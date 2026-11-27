@@ -27,6 +27,13 @@ script is run once per K. A run with the channel on must name its own --checkpoi
 docs/generated/leakage_only_adversary.json and .md, the record of 14 October 2026 on
 graph_full_neuronal_split_binders_drugs_v4_enzymes.
 
+What a checkpoint directory holds. A checkpointed draw is named by its pooling rule and seed only, so the directory also
+holds checkpoint_inputs.json, the inputs its draws were computed on (the graph, evidence and label selection digests,
+the grouping, the bootstrap count, the excluded lockbox and the channel list). A run whose inputs differ from those, or
+that finds draws without that file (a directory written before 27 November 2026), refuses to resume from it, since its
+output would record this run's digests over draws made on other inputs, which is what
+experiments/calibrate_leakage_ceiling.py checks the graph by.
+
 Why pseudo-draws and not the real one. The adversary needs the held-out labels to be *scored*, which the lockbox
 forbids before `runs/confirmatory/SCORED` exists. Development pseudo-draws under the same rule need no lockbox label, so
 this runs before the draw. The pseudo-draw seeds are 0 to --num-draws - 1; experiments/draw_held_out_set.py refuses a
@@ -204,9 +211,10 @@ def main() -> None:
                              "product this script is slowest on")
     parser.add_argument("--checkpoint-dir", type=Path, default=None,
                         help="one JSON per (pooling rule, draw). A draw already written here is skipped, so a run "
-                             "stopped by the background time limit resumes where it left off instead of starting over. "
-                             "Defaults to runs/leakage_only_adversary_draws for the shared seed node run; required with "
-                             "--reached-node-hops")
+                             "stopped by the background time limit resumes where it left off instead of starting over; "
+                             "a directory whose checkpoint_inputs.json names other inputs, or that holds draws without "
+                             "one, is refused. Defaults to runs/leakage_only_adversary_draws for the shared seed node run; "
+                             "required with --reached-node-hops")
     parser.add_argument("--num-bootstrap", type=int, default=1000)
     parser.add_argument("--lockbox", type=Path, default=None,
                         help="a drawn lockbox whose perturbations are excluded, so the calibration reads development rows only")
@@ -252,7 +260,7 @@ def main() -> None:
                "graph_file_sha256": graph_file_sha256(arguments.graph_dir),
                "evidence_records_sha256": sha256_of_file(arguments.evidence_dir / "evidence_records.parquet"),
                "label_selection_sha256": sha256_of_file(arguments.label_selection)}
-    arguments.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    claim_checkpoint_directory(arguments.checkpoint_dir, {key: results[key] for key in CHECKPOINT_INPUT_KEYS})
     completed_draws = 0
     for pooling_rule in arguments.pooling_rules:
         draws = []
@@ -280,6 +288,33 @@ def main() -> None:
 SHARED_SEED_NODE_RUN_DEFAULTS = {"checkpoint_dir": Path("runs/leakage_only_adversary_draws"),
                                  "json_output": Path("docs/generated/leakage_only_adversary.json"),
                                  "markdown_output": Path("docs/generated/leakage_only_adversary.md")}
+# What a checkpointed draw depends on besides its pooling rule and seed, which name its file.
+CHECKPOINT_INPUTS_FILE = "checkpoint_inputs.json"
+CHECKPOINT_INPUT_KEYS = ("graph_file_sha256", "evidence_records_sha256", "label_selection_sha256", "group_by",
+                         "num_bootstrap", "lockbox_excluded", "excluded_lockbox_perturbations", "channels")
+
+
+def claim_checkpoint_directory(checkpoint_dir: Path, inputs: dict) -> None:
+    """Make checkpoint_dir the store of draws computed on inputs, or refuse it.
+
+    A directory whose CHECKPOINT_INPUTS_FILE records other inputs is refused, and so is one holding draws with no such
+    file, since resuming from either would write this run's digests over draws made on other inputs. An empty
+    directory, or a new one, has the file written."""
+    checkpoint_dir = Path(checkpoint_dir)
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    inputs_path = checkpoint_dir / CHECKPOINT_INPUTS_FILE
+    inputs = json.loads(json.dumps(inputs))  # compared as it will read back
+    if inputs_path.exists():
+        recorded = json.loads(inputs_path.read_text())
+        differing = sorted(key for key in set(recorded) | set(inputs) if recorded.get(key) != inputs.get(key))
+        if differing:
+            raise SystemExit(f"{checkpoint_dir} holds draws computed on other inputs ({', '.join(differing)} differ); "
+                             "name another --checkpoint-dir")
+        return
+    if any(checkpoint_dir.glob("*_draw_*.json")):
+        raise SystemExit(f"{checkpoint_dir} holds draws with no {CHECKPOINT_INPUTS_FILE}, so which inputs they were computed "
+                         "on is unknown; name another --checkpoint-dir")
+    inputs_path.write_text(json.dumps(inputs, indent=1, sort_keys=True) + "\n")
 
 
 def parse_type_pairs(texts) -> list[tuple[str, str]]:

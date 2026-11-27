@@ -30,7 +30,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 from calibrate_leakage_ceiling import calibrate, refuse_another_graph  # noqa: E402
 from draw_held_out_set import draw_held_out_set  # noqa: E402
 from measure_leakage_only_adversary import (  # noqa: E402
-    SHARED_SEED_NODE_RUN_DEFAULTS, one_draw, parse_type_pairs, registered_two_sided_draw, resolve_channel_arguments)
+    CHECKPOINT_INPUTS_FILE, SHARED_SEED_NODE_RUN_DEFAULTS, claim_checkpoint_directory, one_draw, parse_type_pairs,
+    registered_two_sided_draw, resolve_channel_arguments)
 
 
 # ---------------------------------------------------------------- the curve and its inversion
@@ -348,3 +349,25 @@ def test_a_measurement_with_the_channel_at_k0_reads_what_the_channel_off_reads()
     assert "seen_reached_node_share" not in off and "seen_reached_node_share" in at_zero
     del at_zero["seen_reached_node_share"]
     assert json.dumps(off, sort_keys=True) == json.dumps(at_zero, sort_keys=True)
+
+
+def test_a_checkpoint_directory_is_resumed_only_on_the_inputs_its_draws_were_computed_on(tmp_path):
+    """A checkpointed draw is named by pooling rule and seed only, so resuming on another graph or with other channels
+    would write this run's digests over draws made on other inputs, which the calibration checks the graph by."""
+    inputs = {"graph_file_sha256": {"nodes.parquet": "n"}, "evidence_records_sha256": "e", "label_selection_sha256": "s",
+              "group_by": "disease_cluster", "num_bootstrap": 20, "lockbox_excluded": None,
+              "excluded_lockbox_perturbations": 0, "channels": registered_channel_list(2, [("gene", "gene")], "stored")}
+    directory = tmp_path / "draws"
+    claim_checkpoint_directory(directory, inputs)
+    assert json.loads((directory / CHECKPOINT_INPUTS_FILE).read_text()) == json.loads(json.dumps(inputs))
+    (directory / "base_rate_shrunk_mean_draw_000.json").write_text("{}")
+    claim_checkpoint_directory(directory, inputs)  # the same inputs resume
+    with pytest.raises(SystemExit, match="graph_file_sha256"):
+        claim_checkpoint_directory(directory, {**inputs, "graph_file_sha256": {"nodes.parquet": "a later graph"}})
+    with pytest.raises(SystemExit, match="channels"):
+        claim_checkpoint_directory(directory, {**inputs, "channels": registered_channel_list(1, [("gene", "gene")], "stored")})
+    legacy = tmp_path / "legacy"
+    legacy.mkdir()
+    (legacy / "base_rate_shrunk_mean_draw_000.json").write_text("{}")
+    with pytest.raises(SystemExit, match=CHECKPOINT_INPUTS_FILE):
+        claim_checkpoint_directory(legacy, inputs)
