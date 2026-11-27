@@ -1,22 +1,42 @@
-"""What can a predictor earn from the open leakage channel alone, under the item 25 split? (Open decision 9.35.)
+"""What can a predictor earn from the open leakage channels alone, under the item 25 split? (Decision 9.35.)
 
-The owner, 14 October 2026: "build the adversary. it's a good control", and then "you can remove the leakage ceiling
-construction since that adversary is being used instead". So this script measures a control and sets no threshold: it
-reports what a lookup-only predictor earns in the units of the registered reading, and the channel counts behind it.
+What it is for now. Decision 9.35 was ruled on 24 November 2026 (the owner: "Use 1.a but not on current graph. On graph
+at time of draw, right?"): the adversary's advantage must stay below one standard error of the test's own reading, with
+the curve fitted on development-set pseudo-draws on the graph the draw is made on. The pseudo-draw records this script
+writes are what experiments/calibrate_leakage_ceiling.py fits that curve on. Until 24 November 2026 the script measured
+a control and set no threshold, on the owner's words of 14 October 2026: "build the adversary. it's a good control", and
+then "you can remove the leakage ceiling construction since that adversary is being used instead"; the ruling of 24
+November sets a ceiling built from this adversary, checked at the draw.
 
 What it does. Over --num-draws pseudo-draws of the item 25 rule on the development data, each draw gives a held-out set
 and a training set. The adversary is fitted on the training labels and scores the held-out rows from the training
-perturbations that share a seed node with them, nothing else. Its advantage over each registered baseline is read in
-macro and micro AUPRC with the paired bootstrap of design section 7, the same reading the confirmatory test uses, so the
-number is comparable with H1's 0.05 requirement and with the measured precision of the readings.
+perturbations that reach them through the channels it is given, nothing else: the shared seed node channel always, and
+the reached-node channel of decision 9.36 when --reached-node-hops is given (off by default, so a run without it is the
+run of 14 October 2026). Its advantage over each registered baseline is read in macro and micro AUPRC with the paired
+bootstrap of design section 7, so the number is comparable with the measured precision of the readings. Until 27
+November 2026 this docstring also said it was comparable "with H1's 0.05 requirement"; that floor was removed on 15
+October 2026. Each draw also records its label-free statistics: seen_target_share always, and seen_reached_node_share
+with the reached-node channel on.
+
+The reached-node channel. With --reached-node-hops K the adversary also counts as a neighbour a training perturbation
+whose forward walk of at most K steps reaches a node the held-out perturbation's walk reaches, over the (held-out type,
+training type) pairs of --reached-node-type-pairs and the edges of --reached-node-edges, both required with it because
+no ruling settles them (9.36 measured the gene side on every stored edge). k is a sensitivity sweep (9.36), so the
+script is run once per K. A run with the channel on must name its own --checkpoint-dir, --json-output and
+--markdown-output, so it can neither resume from the shared seed node run's checkpoints nor overwrite
+docs/generated/leakage_only_adversary.json and .md, the record of 14 October 2026 on
+graph_full_neuronal_split_binders_drugs_v4_enzymes.
 
 Why pseudo-draws and not the real one. The adversary needs the held-out labels to be *scored*, which the lockbox
 forbids before `runs/confirmatory/SCORED` exists. Development pseudo-draws under the same rule need no lockbox label, so
-this runs before the draw and tells the owner whether the channel is worth anything at all - which is what they would
-otherwise learn only after the one scoring they get.
+this runs before the draw. The pseudo-draw seeds are 0 to --num-draws - 1; experiments/draw_held_out_set.py refuses a
+real seed order that repeats one, since a pseudo-draw at the real draw's seed scores the very rows the draw holds out.
 
 Usage:
   python experiments/measure_leakage_only_adversary.py --num-draws 20
+  python experiments/measure_leakage_only_adversary.py --num-draws 20 --reached-node-hops 2 \\
+      --reached-node-type-pairs gene:gene --reached-node-edges stored --checkpoint-dir <dir> \\
+      --json-output <path> --markdown-output <path>
 """
 from __future__ import annotations
 
@@ -27,13 +47,14 @@ from pathlib import Path
 import numpy as np
 
 from mechanistic_pathway_learning.evaluation.experiment_data import EVIDENCED_NEGATIVE_ARRAYS, load_experiment_data
-from mechanistic_pathway_learning.evaluation.perturbation_wise_and_pathway_wise_splits import assign_grouped_folds
+from mechanistic_pathway_learning.evaluation.leakage_ceiling import graph_file_sha256, sha256_of_file
 from mechanistic_pathway_learning.evaluation.leakage_only_adversary import (
-    LeakageOnlyAdversary, POOLING_RULES, channel_breakdown, leaked_neighbours, seed_nodes_of_perturbations,
-    seen_target_share)
+    LeakageOnlyAdversary, POOLING_RULES, REACH_EDGE_SETS, channel_breakdown, neighbours_through_the_channels,
+    reach_edges, reached_nodes_of_perturbations, registered_channel_list, seed_nodes_of_perturbations,
+    seen_reached_node_share, seen_target_share)
 from mechanistic_pathway_learning.evaluation.ranking_and_calibration_metrics import (
     macro_statistic, micro_auprc, paired_bootstrap_macro_difference, paired_bootstrap_micro_difference)
-from mechanistic_pathway_learning.evaluation.target_held_out_split import REGISTERED_HELD_OUT_FRACTION, held_out_perturbations, targets_of_drugs
+from mechanistic_pathway_learning.evaluation.target_held_out_split import targets_of_drugs, two_sided_held_out_perturbations
 from mechanistic_pathway_learning.models.baselines.popularity_baseline import PopularityBaseline
 
 # a 95 percent bootstrap interval is about this many standard errors wide on each side, used only to turn the interval
@@ -51,20 +72,19 @@ def registered_two_sided_draw(data, draw_seed: int) -> tuple[set[str], set[str]]
     pulls a gene in only when its own node is a held-out drug **target**, and no gene node is a drug target on a
     gene/protein-split graph, so every pseudo-draw held out 39, 22 or 30 drugs and **zero** genes. Since 1,414 of the
     1,636 perturbations are genes, the adversary was being scored on 2 percent of the row mix it will meet.
+
+    Since 27 November 2026 the draw itself is target_held_out_split.two_sided_held_out_perturbations, which
+    experiments/draw_held_out_set.py calls too; this keeps the name the script has always used.
     """
-    held_out_ids, held_out_targets = held_out_perturbations(
-        data.perturbation_ids, data.perturbation_types, data.perturbation_seeds, data.node_ids, draw_seed,
-        REGISTERED_HELD_OUT_FRACTION)
-    num_grouped_folds = int(round(1 / REGISTERED_HELD_OUT_FRACTION))
-    fold_of_perturbation = assign_grouped_folds(data.perturbation_ids, data.group_ids, num_grouped_folds, draw_seed)
-    for perturbation_id, kind in zip(data.perturbation_ids, data.perturbation_types):
-        if kind != "drug" and fold_of_perturbation[perturbation_id] == 0:
-            held_out_ids.add(str(perturbation_id))
-    return held_out_ids, held_out_targets
+    return two_sided_held_out_perturbations(data.perturbation_ids, data.perturbation_types, data.perturbation_seeds,
+                                            data.node_ids, data.group_ids, draw_seed)
 
 
-def one_draw(data, draw_seed: int, pooling_rule: str, num_bootstrap: int) -> dict:
-    """One pseudo-draw: the adversary's advantage over popularity and degree-scaled popularity, and the channel counts."""
+def one_draw(data, draw_seed: int, pooling_rule: str, num_bootstrap: int, reached_nodes_of_perturbation=None,
+             reached_node_type_pairs=None) -> dict:
+    """One pseudo-draw: the adversary's advantage over popularity, degree-scaled popularity and type popularity, the
+    channel counts and the label-free statistics. Without reached_nodes_of_perturbation the adversary has the shared
+    seed node channel alone, as in every run before 27 November 2026."""
     held_out_ids, held_out_targets = registered_two_sided_draw(data, draw_seed)
     held_out_rows = np.array([index for index, perturbation_id in enumerate(data.perturbation_ids) if str(perturbation_id) in held_out_ids], dtype=int)
     training_rows = np.array([index for index, perturbation_id in enumerate(data.perturbation_ids) if str(perturbation_id) not in held_out_ids], dtype=int)
@@ -76,8 +96,10 @@ def one_draw(data, draw_seed: int, pooling_rule: str, num_bootstrap: int) -> dic
     label_mask = data.label_mask if data.label_mask is not None else np.ones(data.outcomes.shape, dtype=bool)
 
     seed_nodes_of_perturbation = seed_nodes_of_perturbations(data.perturbation_ids, data.perturbation_seeds, data.node_ids)
-    neighbours = leaked_neighbours(held_out_identifiers, training_identifiers, seed_nodes_of_perturbation)
     perturbation_types_of_id = {str(perturbation_id): kind for perturbation_id, kind in zip(data.perturbation_ids, data.perturbation_types)}
+    neighbours = neighbours_through_the_channels(
+        held_out_identifiers, training_identifiers, seed_nodes_of_perturbation, reached_nodes_of_perturbation,
+        perturbation_types_of_id, reached_node_type_pairs)
 
     adversary = LeakageOnlyAdversary(pooling_rule).fit(training_identifiers, data.outcomes[training_rows], label_mask[training_rows])
     adversary_scores = adversary.predict(held_out_identifiers, neighbours)
@@ -95,12 +117,18 @@ def one_draw(data, draw_seed: int, pooling_rule: str, num_bootstrap: int) -> dic
                   targets_of_drugs(data.perturbation_ids, data.perturbation_types, data.perturbation_seeds, data.node_ids), held_out_identifiers),
               "adversary_macro_auprc": float(macro_average(adversary_scores, held_out_outcomes, held_out_mask)),
               "adversary_micro_auprc": float(micro_auprc(adversary_scores, held_out_outcomes, held_out_mask))}
+    if reached_nodes_of_perturbation is not None:
+        result["seen_reached_node_share"] = seen_reached_node_share(
+            reached_nodes_of_perturbation, held_out_identifiers, training_identifiers, perturbation_types_of_id,
+            reached_node_type_pairs)
     result.update(channel_breakdown(neighbours, perturbation_types_of_id))
 
-    # The drug stratum, approved by the owner 14 October 2026 ("1. yes"). The whole-lockbox reading is diluted: a draw
-    # holds out about 170 genes to 22-39 drugs, no gene shares a seed node with anything, and the adversary falls back
-    # to the base rate on every gene row, so its whole-lockbox macro and micro sit almost on top of popularity whatever
-    # the drug side is doing. The channel exists only among drugs, so the bound has force only where it is read.
+    # The drug stratum, approved by the owner 14 October 2026 ("1. yes"). The whole-lockbox reading is diluted: in the
+    # shared seed node run of 14 October 2026 (graph_full_neuronal_split_binders_drugs_v4_enzymes) a draw held out about
+    # 170 genes to 22-39 drugs, no gene shared a seed node with anything, and the adversary fell back to the base rate
+    # on every gene row, so its whole-lockbox macro and micro sat almost on top of popularity whatever the drug side was
+    # doing. That channel exists only among drugs, so its bound has force only where it is read. With the reached-node
+    # channel on, gene rows can have neighbours, and the gene stratum is read the same way.
     held_out_is_a_drug = np.array([data.perturbation_types[row] == "drug" for row in held_out_rows], dtype=bool)
     strata = {"all_held_out": np.ones(len(held_out_rows), dtype=bool), "drug_stratum": held_out_is_a_drug,
               "gene_stratum": ~held_out_is_a_drug}
@@ -174,15 +202,32 @@ def main() -> None:
     parser.add_argument("--pooling-rules", nargs="+", default=list(POOLING_RULES), choices=list(POOLING_RULES),
                         help="which pooling rules to measure; the default measures all of them, which is the cross "
                              "product this script is slowest on")
-    parser.add_argument("--checkpoint-dir", type=Path, default=Path("runs/leakage_only_adversary_draws"),
+    parser.add_argument("--checkpoint-dir", type=Path, default=None,
                         help="one JSON per (pooling rule, draw). A draw already written here is skipped, so a run "
-                             "stopped by the background time limit resumes where it left off instead of starting over")
+                             "stopped by the background time limit resumes where it left off instead of starting over. "
+                             "Defaults to runs/leakage_only_adversary_draws for the shared seed node run; required with "
+                             "--reached-node-hops")
     parser.add_argument("--num-bootstrap", type=int, default=1000)
     parser.add_argument("--lockbox", type=Path, default=None,
                         help="a drawn lockbox whose perturbations are excluded, so the calibration reads development rows only")
-    parser.add_argument("--json-output", type=Path, default=Path("docs/generated/leakage_only_adversary.json"))
-    parser.add_argument("--markdown-output", type=Path, default=Path("docs/generated/leakage_only_adversary.md"))
+    parser.add_argument("--reached-node-hops", type=int, default=None,
+                        help="switch on the reached-node channel of decision 9.36 with walks of at most this many steps "
+                             "(off by default; 0 reproduces the shared seed node channel). Needs --reached-node-type-pairs "
+                             "and --reached-node-edges")
+    parser.add_argument("--reached-node-type-pairs", nargs="+", default=None, metavar="HELD_OUT_TYPE:TRAINING_TYPE",
+                        help="the (held-out type, training type) pairs the reached-node channel covers, e.g. gene:gene; "
+                             "required with --reached-node-hops, since no ruling says whether drugs enter it")
+    parser.add_argument("--reached-node-edges", choices=list(REACH_EDGE_SETS), default=None,
+                        help="the edges the reached-node walk follows (leakage_only_adversary.REACH_EDGE_SETS); required "
+                             "with --reached-node-hops")
+    parser.add_argument("--json-output", type=Path, default=None,
+                        help="defaults to docs/generated/leakage_only_adversary.json for the shared seed node run; "
+                             "required with --reached-node-hops")
+    parser.add_argument("--markdown-output", type=Path, default=None,
+                        help="defaults to docs/generated/leakage_only_adversary.md for the shared seed node run; "
+                             "required with --reached-node-hops")
     arguments = parser.parse_args()
+    reached_node_type_pairs = resolve_channel_arguments(parser, arguments)
 
     data = load_experiment_data(arguments.graph_dir, arguments.evidence_dir, group_by=arguments.group_by,
                                label_selection=arguments.label_selection)
@@ -191,10 +236,22 @@ def main() -> None:
         excluded_lockbox_perturbations = {str(perturbation_id) for perturbation_id in json.loads(arguments.lockbox.read_text())["perturbation_ids"]}
         keep = [index for index, perturbation_id in enumerate(data.perturbation_ids) if str(perturbation_id) not in excluded_lockbox_perturbations]
         data = _restrict(data, keep)
+    reached_nodes_of_perturbation = None
+    if arguments.reached_node_hops is not None:
+        walk_source, walk_target = reach_edges(data.edge_source, data.edge_target, data.is_currency, arguments.reached_node_edges)
+        reached_nodes_of_perturbation = reached_nodes_of_perturbations(
+            data.perturbation_ids, data.perturbation_seeds, data.node_ids, walk_source, walk_target, arguments.reached_node_hops)
 
     results = {"pooling_rules": {}, "excluded_lockbox_perturbations": len(excluded_lockbox_perturbations),
                "evidence_dir": str(arguments.evidence_dir), "graph_dir": str(arguments.graph_dir),
-               "label_selection": str(arguments.label_selection), "num_draws": arguments.num_draws}
+               "label_selection": str(arguments.label_selection), "num_draws": arguments.num_draws,
+               "pseudo_draw_seeds": list(range(arguments.num_draws)), "group_by": arguments.group_by,
+               "num_bootstrap": arguments.num_bootstrap,
+               "lockbox_excluded": None if arguments.lockbox is None else str(arguments.lockbox),
+               "channels": registered_channel_list(arguments.reached_node_hops, reached_node_type_pairs, arguments.reached_node_edges),
+               "graph_file_sha256": graph_file_sha256(arguments.graph_dir),
+               "evidence_records_sha256": sha256_of_file(arguments.evidence_dir / "evidence_records.parquet"),
+               "label_selection_sha256": sha256_of_file(arguments.label_selection)}
     arguments.checkpoint_dir.mkdir(parents=True, exist_ok=True)
     completed_draws = 0
     for pooling_rule in arguments.pooling_rules:
@@ -204,7 +261,8 @@ def main() -> None:
             if checkpoint_path.exists():
                 draws.append(json.loads(checkpoint_path.read_text()))
                 continue
-            draw = one_draw(data, draw_seed, pooling_rule, arguments.num_bootstrap)
+            draw = one_draw(data, draw_seed, pooling_rule, arguments.num_bootstrap, reached_nodes_of_perturbation,
+                            reached_node_type_pairs)
             checkpoint_path.write_text(json.dumps(draw, indent=1) + "\n")
             draws.append(draw)
             completed_draws += 1
@@ -217,6 +275,52 @@ def main() -> None:
     arguments.json_output.write_text(json.dumps(results, indent=1) + "\n")
     arguments.markdown_output.write_text(_markdown(results, arguments) + "\n")
     print(f"wrote {arguments.json_output} and {arguments.markdown_output}")
+
+
+SHARED_SEED_NODE_RUN_DEFAULTS = {"checkpoint_dir": Path("runs/leakage_only_adversary_draws"),
+                                 "json_output": Path("docs/generated/leakage_only_adversary.json"),
+                                 "markdown_output": Path("docs/generated/leakage_only_adversary.md")}
+
+
+def parse_type_pairs(texts) -> list[tuple[str, str]]:
+    """["gene:gene", "drug:gene"] -> [("gene", "gene"), ("drug", "gene")], held-out type first."""
+    pairs = []
+    for text in texts:
+        held_out_type, separator, training_type = str(text).partition(":")
+        if not separator or not held_out_type or not training_type or ":" in training_type:
+            raise ValueError(f"a reached-node type pair is HELD_OUT_TYPE:TRAINING_TYPE, not {text!r}")
+        pairs.append((held_out_type, training_type))
+    return pairs
+
+
+def resolve_channel_arguments(parser, arguments) -> list[tuple[str, str]] | None:
+    """The reached-node type pairs, after checking the channel's arguments come together, and the output defaults.
+
+    The shared seed node run keeps the paths it always had. A reached-node run must name its own, so it cannot resume
+    from the other run's checkpoints (which are named by pooling rule and seed only) or overwrite the committed
+    record of 14 October 2026."""
+    channel_arguments = (arguments.reached_node_type_pairs, arguments.reached_node_edges)
+    if arguments.reached_node_hops is None:
+        if any(value is not None for value in channel_arguments):
+            parser.error("--reached-node-type-pairs and --reached-node-edges need --reached-node-hops")
+        for name, default in SHARED_SEED_NODE_RUN_DEFAULTS.items():
+            if getattr(arguments, name) is None:
+                setattr(arguments, name, default)
+        return None
+    if arguments.reached_node_hops < 0:
+        parser.error("--reached-node-hops is a number of steps, 0 or more")
+    if any(value is None for value in channel_arguments):
+        parser.error("--reached-node-hops needs --reached-node-type-pairs and --reached-node-edges, which have no default")
+    missing = [f"--{name.replace('_', '-')}" for name in SHARED_SEED_NODE_RUN_DEFAULTS if getattr(arguments, name) is None]
+    if missing:
+        parser.error(f"a run with the reached-node channel must name {', '.join(missing)}")
+    for name, default in SHARED_SEED_NODE_RUN_DEFAULTS.items():
+        if Path(getattr(arguments, name)).resolve() == default.resolve():
+            parser.error(f"--{name.replace('_', '-')} {default} belongs to the shared seed node run; name another path")
+    try:
+        return parse_type_pairs(arguments.reached_node_type_pairs)
+    except ValueError as error:
+        parser.error(str(error))
 
 
 def _restrict(data, keep: list[int]):
@@ -234,6 +338,14 @@ def _restrict(data, keep: list[int]):
 
 
 def _markdown(results: dict, arguments) -> str:
+    """The page. Without the reached-node channel it writes the page of 14 October 2026 word for word, which is what
+    docs/generated/leakage_only_adversary.md holds; that page's comparison with "H1's registered requirement of a 0.05
+    macro and micro difference" and its account of route transfer as "the hypothesis under test rather than a leak" are
+    history (the floor was removed on 15 October 2026, and decision 9.36 put sharing within k hops into the adversary on
+    24 November 2026), kept so the generator still writes the record it generated. A run with the reached-node channel
+    writes the current account instead."""
+    if arguments.reached_node_hops is not None:
+        return _markdown_with_the_reached_node_channel(results, arguments)
     lines = ["# The leakage-only adversary (generated by experiments/measure_leakage_only_adversary.py)", "",
              f"Evidence {arguments.evidence_dir}, label selection {arguments.label_selection}, graph {arguments.graph_dir}; "
              f"{arguments.num_draws} pseudo-draws of the item 25 rule at the registered held-out fraction, "
@@ -246,6 +358,18 @@ def _markdown(results: dict, arguments) -> str:
              "Read against H1's registered requirement of a 0.05 macro and micro difference, and against the measured "
              "precision of the readings (paired-bootstrap 95 percent half-widths of 0.019 to 0.063 macro and 0.018 to "
              "0.041 micro, growing by about 1.4 at Holm's smallest level).", ""]
+    lines += _summary_tables(results)
+    lines += ["## The channel this does not cover", "",
+              "Two perturbations sharing a seed node perturb the same node, so a label transfers by identity and a "
+              "lookup substitutes for mechanism: that is the channel measured here. Two perturbations whose seeds sit "
+              "in one pathway are the hypothesis under test rather than a leak, so transfer along a route is not "
+              "measured and must not be: bounding it would bound the study's own subject. A channel outside both "
+              "descriptions is a disclosed limitation."]
+    return "\n".join(lines)
+
+
+def _summary_tables(results: dict) -> list[str]:
+    lines = []
     for pooling_rule, block in results["pooling_rules"].items():
         summary = block["summary"]
         lines += [f"## {pooling_rule}", "", f"Usable draws: {summary.get('usable_draws', 0)}.", "",
@@ -255,12 +379,28 @@ def _markdown(results: dict, arguments) -> str:
             if isinstance(value, dict):
                 lines.append(f"| {key.replace('_', ' ')} | {value['mean']:.4f} | {value['minimum']:.4f} | {value['maximum']:.4f} |")
         lines.append("")
-    lines += ["## The channel this does not cover", "",
-              "Two perturbations sharing a seed node perturb the same node, so a label transfers by identity and a "
-              "lookup substitutes for mechanism: that is the channel measured here. Two perturbations whose seeds sit "
-              "in one pathway are the hypothesis under test rather than a leak, so transfer along a route is not "
-              "measured and must not be: bounding it would bound the study's own subject. A channel outside both "
-              "descriptions is a disclosed limitation."]
+    return lines
+
+
+def _markdown_with_the_reached_node_channel(results: dict, arguments) -> str:
+    channels = results["channels"]
+    reached = next(channel for channel in channels["scored"] if channel["channel"] == "reached_node")
+    pairs = ", ".join(f"{pair['held_out_type']} held out with {pair['training_type']} in training" for pair in reached["covers"])
+    lines = ["# The leakage-only adversary with the reached-node channel (generated by experiments/measure_leakage_only_adversary.py)", "",
+             f"Evidence {arguments.evidence_dir}, label selection {arguments.label_selection}, graph {arguments.graph_dir}; "
+             f"{arguments.num_draws} pseudo-draws of the item 25 rule at the registered held-out fraction, "
+             f"{arguments.num_bootstrap} bootstrap resamples per reading.", "",
+             "The adversary knows two things: which training perturbations reach the held-out perturbation through the "
+             "channels below, and the training labels. No edge weight or sign, no propagation, no descriptor. It is "
+             "handed the leaked labels directly, so its advantage is an upper bound on what any model could take from "
+             "these channels by lookup. A held-out perturbation with no neighbour takes the training base rate.", "",
+             f"Channels scored: a shared seed node, for every pair; and a node reached by both walks of at most "
+             f"{reached['maximum_hops']} steps over the edges '{reached['reach_edge_set']}' (decision 9.36), for {pairs}. "
+             "Decision 9.35 (ruled 24 November 2026) reads the advantage against one standard error of the test's own "
+             "reading, on the graph the draw is made on; this page measures and sets no ceiling, which "
+             "experiments/calibrate_leakage_ceiling.py fits from these draws.", ""]
+    lines += _summary_tables(results)
+    lines += ["## The channels this does not cover", ""] + [f"- {text}" for text in channels["not_scored"]]
     return "\n".join(lines)
 
 
