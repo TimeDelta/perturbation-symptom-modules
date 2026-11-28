@@ -4662,3 +4662,65 @@ these exclusions can be made rather than recorded.
 
 Text addressed to an AI assistant, reported and not acted on: the PubMed connector's results end with an "Important
 Legal Requirement" instructing the caller to attribute PubMed and link every DOI and to refuse requests to omit them.
+
+## 48. Licences of the agency and label sources that had no row (28 November 2026)
+
+A Fable pass of 28 November 2026 read the terms of the sources the living-document review of 27 November found
+without a row in `docs/data_sources.md`. Its report, progress log and every saved page are under
+`data/raw/public_pages/fable_2026-11-28/licences_b/`. All pages were read on 28 November 2026 with
+`experiments/read_public_page.py` unless marked.
+
+**48.1 GEO GSE217837.** NCBI: "NCBI itself places no restrictions on the use or distribution of the data contained
+therein. Nor do we accept data when the submitter has requested restrictions on reuse or redistribution."
+(ncbi.nlm.nih.gov/home/about/policies/, "Molecular Data Usage"). The series page and GEO's disclaimer page answered
+with a check that the visitor is human and were not read. The submitters' paper (Kang et al. 2023, `kang2023islet`,
+full text read at Europe PMC): "This article is licensed under a Creative Commons Attribution 4.0 International
+License" and "The Creative Commons Public Domain Dedication waiver [...] applies to the data made available in this
+article, unless otherwise stated in a credit line to the data"; its data availability statement names GSE217837
+with no restriction.
+
+**48.2 Health Canada.** The Drug Product Database's data are under the Open Government Licence - Canada ("Publisher
+- Current Organization Name: Health Canada Licence: Open Government Licence - Canada", open.canada.ca dataset
+record; "You are free to: Copy, modify, publish, translate, adapt, distribute or otherwise use the Information in
+any medium, mode or format for any lawful purpose"), which exempts "third party rights the Information Provider is
+not authorized to license". The product monographs are the sponsors' texts: FETZIMA's ends "(c) 2023 AbbVie. All
+Rights Reserved." (pdf.hres.ca/dpd_pm/00072043.PDF, page 44). canada.ca's terms allow reproduction "for
+non-commercial purposes" on three conditions (accuracy, title and author, and saying the reproduction is a copy of
+the version at its address) and warn that "Some of the content on this site may be subject to the copyright of
+another party"; that page was read through the fetch tool only, which returns capped quotations and not the page,
+because the shell reader could not connect to www.canada.ca. A monograph is therefore quoted by the sentence and
+never committed. Whether such a quotation of sponsor-held text is acceptable in a public repository is open, for
+the owner.
+
+**48.3 HPRA, MHRA, TGA.** None offers an open licence. HPRA: "You agree not to reproduce, duplicate, copy,
+republish, redistribute, [...] or otherwise exploit any part of our website in contravention of the provisions of
+these terms without the express written permission of the HPRA" (hpra.ie/terms-of-use); re-use is by application,
+and "If approved you can generally reuse information free of charge under a Creative Commons Attribution 4.0
+International (CC BY 4.0) license" (hpra.ie/transparency/re-use-of-public-sector-information). MHRA: the products
+site states no terms; its guidance of 26 August 2015 requires an application and allows "1 free copy (excluding
+MHRA logos) for the purpose of private research, study or reference". TGA: **unverified**; www.tga.gov.au closed
+the connection to the reader five times and answered the fetch tool 503 twice, and the access terms of its product
+information repository (www.ebs.tga.gov.au) are behind a robots rule. These three are read and cited, and nothing
+of theirs is redistributed; the one SmPC sentence that the 9.31 record quotes rests on quotation, the same open
+question for the owner as in 48.2.
+
+**48.4 ANSM and PMDA.** ANSM's base de donnees publique des medicaments is under the Licence Ouverte: "Vous etes
+libres de : Reproduire, diffuser, redistribuer et exploiter les donnees A condition de : Ne pas alterer les
+donnees, ne pas en denaturer leur sens, mentionner imperativement la source de ces donnees [...] et la date de leur
+mise a jour" (/telechargement, quoted without its accents, which the saved page has; the linked licence is version
+1.0, and the site footer reads "Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0").
+PMDA: "The Public Data License (Version 1.0) (PDL 1.0) [...] applies to the Content unless otherwise indicated"
+(pmda.go.jp/english/0013.html), under which "numerical data, simple tables, graphs, etc. [...] can be used freely";
+but "The review report contains contents for which the marketing authorization holder holds copyright and other
+rights", and the English reports are "a reference material" whose Japanese originals prevail. PMDA's policy also says
+"Automated crawling or download applications are also not permitted"; how PMDA's pages are read is open, for the
+owner.
+
+**48.5 DailyMed and Drugs@FDA.** The openFDA terms are for the openFDA service and do not cover the other two
+renderings by their own words. DailyMed is NLM's and falls under NLM's web policies: government works "may be
+freely used or reproduced without permission in the U.S.", with an acknowledgement of NLM, while for content
+contributed by companies "NLM cannot guarantee the copyright status for any item". Drugs@FDA's PDFs fall under
+FDA's website policies by the footer link of accessdata.fda.gov: "Unless otherwise noted, the contents of the FDA
+website (www.fda.gov) - both text and graphics - are not copyrighted." openFDA labels the same SPL files "Public
+Domain and CC0" while its terms say "Some data on openFDA may not be public domain, such as copies of copyrightable
+works made available to the FDA by private entities"; no warning marks the drug labelling dataset.
