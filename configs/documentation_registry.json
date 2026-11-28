@@ -1235,6 +1235,59 @@
       "class": "draft",
       "recorded": "2026-11-28",
       "what": "the robots questions left by the page reader's fixes of 28 November 2026: RFC 9309 and Google's reading of it against experiments/read_public_page.py at 7d0003c case by case (redirects, 404, 401/403, 429, 5xx, timeout, an HTML body), what is the protocol's, the owner's or an engineering choice; GtoPdb's download page answering without a login, the routes to its licence, and its announced end of keyless /DATA/ downloads; four questions for the owner; read on Fable, quote-checked with two faults corrected, nothing ruled, the reader unchanged"
+    },
+    "docs/records/2026-11/item37a_pass_check_2026-11-28.md": {
+      "class": "record",
+      "recorded": "2026-11-28",
+      "append_only": true,
+      "what": "the independent Fable check of 28 November 2026 of the Fable pass of 27 November 2026 for amendment item 37a ([P 1]): the same-pore table and population list, 99 quotations verbatim, 22 rows corrected, three of the pass's conclusions contradicted (ANO1/ANO2, kainate direction, TRPV5/TRPV6), the table not rebuildable without the v5 graph or the item-37 dry-run build; the check's text as it wrote it, with the faults an independent quote check found in it corrected on commit; its saved pages and values.checked.csv are in data/raw/public_pages/fable_passes_2026-11-27/item37a/, which git ignores; nothing ruled"
+    },
+    "docs/records/2026-11/item37c_pass_check_2026-11-28.md": {
+      "class": "record",
+      "recorded": "2026-11-28",
+      "append_only": true,
+      "what": "the independent Fable check of 28 November 2026 of the Fable pass of 27 November 2026 for amendment item 37c ([P 3] and [P 4]): each population's Pf and P_Ca/P_Na, 37 of 55 rows holding and 16 corrected, the TRPC6 disagreement traced to a zero NMDG permeability, a flagged TRPM6/7 fallback candidate and second sources; the check's text as it wrote it, with the faults an independent quote check found in it corrected on commit; its saved pages and values.checked.csv are in data/raw/public_pages/fable_passes_2026-11-27/item37c/, which git ignores; nothing ruled"
+    },
+    "docs/records/2026-11/item37d_pass_check_2026-11-28.md": {
+      "class": "record",
+      "recorded": "2026-11-28",
+      "append_only": true,
+      "what": "the independent Fable check of 28 November 2026 of the Fable pass of 27 November 2026 for amendment item 37d ([P 5] and [P 6]): the CSF magnesium values and the NMDA receptor block and calcium permeability rows, 50 of 61 holding and 2 corrected, the native Eq. 5 against the oocyte constants, and a GluN1/GluN2B Pf found by the quote check in the check's own saved review; the check's text as it wrote it, with the faults an independent quote check found in it corrected on commit; its saved pages and values.checked.csv are in data/raw/public_pages/fable_passes_2026-11-27/item37d/, which git ignores; nothing ruled"
+    },
+    "docs/records/2026-11/item37e_pass_check_2026-11-28.md": {
+      "class": "record",
+      "recorded": "2026-11-28",
+      "append_only": true,
+      "what": "the independent Fable check of 28 November 2026 of the Fable pass of 27 November 2026 for amendment item 37e ([P 7] and [P 8]): Hill coefficients and spontaneous shares, 28 of 33 rows holding, P2X2's 2.3 an oocyte value, the Sexton 2021 supplement read, and HEK against fibroblast Hill coefficients of one laboratory; the check's text as it wrote it, with the faults an independent quote check found in it corrected on commit; its saved pages and values.checked.csv are in data/raw/public_pages/fable_passes_2026-11-27/item37e/, which git ignores; nothing ruled"
+    },
+    "docs/records/2026-11/item37g_pass_check_2026-11-28.md": {
+      "class": "record",
+      "recorded": "2026-11-28",
+      "append_only": true,
+      "what": "the independent Fable check of 28 November 2026 of the Fable pass of 27 November 2026 for amendment item 37g ([P 9]): the GtoPdb affinity ranges and their ChEMBL comparisons, 333 of 385 rows holding and no value wrong, the HTR1A 9 nM clamp top unsourced, and a second human 5-HT2A depletion study; the check's text as it wrote it, with the faults an independent quote check found in it corrected on commit; its saved pages and values.checked.csv are in data/raw/public_pages/fable_passes_2026-11-27/item37g/, which git ignores; nothing ruled"
+    },
+    "docs/records/2026-11/item37j_pass_check_2026-11-28.md": {
+      "class": "record",
+      "recorded": "2026-11-28",
+      "append_only": true,
+      "what": "the independent Fable check of 28 November 2026 of the Fable pass of 27 November 2026 for amendment item 37j ([P 14]): the plasma carriers, fractions unbound and pKa values, 194 rows with no value failing, the 65 ChEMBL pKa lines citing Settimo et al. 2014, wrong temperatures and cosolvent flags corrected, and full texts of Mazoit and Samii 1999, Man 2019 and Banis 2017; the check's text as it wrote it, with the faults an independent quote check found in it corrected on commit; its saved pages and values.checked.csv are in data/raw/public_pages/fable_passes_2026-11-27/item37j/, which git ignores; nothing ruled"
+    },
+    "docs/records/2026-11/item37k_pass_check_2026-11-28.md": {
+      "class": "record",
+      "recorded": "2026-11-28",
+      "append_only": true,
+      "what": "the independent Fable check of 28 November 2026 of the Fable pass of 27 November 2026 for amendment item 37k ([P 15]): the hepatic dispersion-model quantities, all eleven quotations verbatim, no dispersion number measured in human liver, three cited origins of 0.17, and the list of [P 15]'s quantities still not on record; the check's text as it wrote it, with the faults an independent quote check found in it corrected on commit; its saved pages and values.checked.csv are in data/raw/public_pages/fable_passes_2026-11-27/item37k/, which git ignores; nothing ruled"
+    },
+    "docs/records/2026-11/item37n_projection_pass_2026-11-28.md": {
+      "class": "record",
+      "recorded": "2026-11-28",
+      "append_only": true,
+      "what": "the Fable pass for amendment item 37n ([P 18]), of 27 November 2026 and continued on 28 November 2026 from its log: candidate projection-table rows for the dopamine, noradrenaline, serotonin and histamine classes into the four terminal regions, with quotations (abstract only but Lin et al. 2023), and the nuclei per dissection and class from the pinned Siletti aggregate loom; the pass's text with the three faults an independent quote check found corrected on commit; its saved pages and work files are in data/raw/public_pages/fable_passes_2026-11-27/item37n/, which git ignores; nothing ruled"
+    },
+    "docs/drafts/item37_pass_checks_for_the_owner_2026-11-28.md": {
+      "class": "draft",
+      "recorded": "2026-11-28",
+      "what": "what the independent Fable checks of 28 November 2026 of the item 37a, 37c, 37d, 37e, 37g, 37j and 37k passes, and the item 37n pass, found, with each one's contradictions with the rulings draft or the record and its questions for the owner verbatim, the independent quote checks' notes beneath them, and a link to each record; nothing ruled, the rulings draft not edited"
     }
   }
 }
