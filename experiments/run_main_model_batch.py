@@ -1,8 +1,9 @@
 """Run experiments/run_main_model.py over a named configuration for several splits, sequentially and idempotently.
 
-Each (configuration, split, seed) is one run directory under runs/<configuration>/; a split whose
-DONE marker exists is skipped, so a batch can be resubmitted after an interruption. Configurations
-are named sets of extra arguments (below) and can be extended on the command line with --extra.
+Each (configuration, split, seed) is one run directory under runs/<configuration>_<group-by>/ (with
+_development or _confirmatory after it under --lockbox); a split whose DONE marker exists is skipped,
+so a batch can be resubmitted after an interruption. Configurations are named sets of extra arguments
+(below) and can be extended on the command line with --extra.
 The batch's --group-by names the run directory (<configuration>_<group-by>), so a configuration or
 an --extra that names another --group-by, which the trainer would keep, is refused before any run.
 
