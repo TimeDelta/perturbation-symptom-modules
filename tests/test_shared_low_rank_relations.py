@@ -1,6 +1,8 @@
 """Amendment item 8: one set of relation transforms applied at every round, diagonal plus a rank-2 factorisation for
 the relations enough training examples reach, with an explicit norm bound (the owner, 12 October 2026: "set the
 reduced rank bases with the example share flow through each edge type and 1 repeated layer regardless of depth")."""
+import math
+
 import torch
 
 import pytest
@@ -9,8 +11,12 @@ from mechanistic_pathway_learning.models.relational_message_passing_encoder impo
     DEFAULT_RELATION_NORM_BOUND,
     PERMITTED_RELATION_FACTOR_RANKS,
     RELATION_PARAMETERISATIONS,
+    SELF_AND_RELATION_SHARE_OF_THE_BOUND,
     RelationalMessagePassingEncoder,
 )
+
+# what one relation's transform may spend under shared_low_rank; the self weight holds the other share
+RELATIONS_SHARE_OF_THE_BOUND = DEFAULT_RELATION_NORM_BOUND * SELF_AND_RELATION_SHARE_OF_THE_BOUND
 
 REGISTERED_RELATIONS = ["encodes", "catalyzed_by", "substrate_of", "activates", "product_of", "binds",
                         "regulates_transcription_of", "inhibits", "member_of"] + [f"other_{index}" for index in range(11)]
@@ -56,29 +62,40 @@ def test_depth_stops_being_a_parameter_count():
 
 
 def test_a_relation_without_a_factorisation_is_its_diagonal_alone():
+    """Compared at a nonzero diagonal: relation_diagonal starts at zero, where any scale of the bound gives the same
+    product (until 28 November 2026 this test compared there, and so held with the full bound, twice the share applied)."""
     encoder = build()
+    with torch.no_grad():
+        encoder.relation_diagonal.normal_()
     messages = torch.randn(5, 32)
     plain = encoder.relation_transform(15, 0)(messages)  # one of the eleven
-    diagonal = DEFAULT_RELATION_NORM_BOUND * torch.tanh(encoder.relation_diagonal[15])
+    diagonal = RELATIONS_SHARE_OF_THE_BOUND * torch.tanh(encoder.relation_diagonal[15])
     assert torch.allclose(plain, messages * diagonal)
     factorised = encoder.relation_transform(0, 0)(messages)  # one of the nine
-    assert not torch.allclose(factorised, messages * (DEFAULT_RELATION_NORM_BOUND * torch.tanh(encoder.relation_diagonal[0])))
+    assert not torch.allclose(factorised, messages * (RELATIONS_SHARE_OF_THE_BOUND * torch.tanh(encoder.relation_diagonal[0])))
 
 
 def test_every_transform_stays_inside_the_norm_bound_even_at_large_parameters():
     """The bound is what makes the repeated map a contraction, so the iteration of item 7 has a fixed point to reach.
-    It must hold for parameters far outside their initial scale, since training moves them."""
+    It must hold for parameters far outside their initial scale, since training moves them. And the bound
+    relation_transform_norm_bound states is the one applied: saturated parameters reach it, so a looser stated bound
+    fails here (until 28 November 2026 the method returned the full bound, twice the relations' share)."""
     encoder = build()
     with torch.no_grad():
         encoder.relation_diagonal.mul_(50.0)
         encoder.relation_factor_left.mul_(50.0)
         encoder.relation_factor_right.mul_(50.0)
+    stated_bound = encoder.relation_transform_norm_bound()
     identity = torch.eye(32)
+    largest_induced_norm = 0.0
     for relation_index in (0, 4, 8, 15, 19):
         matrix = encoder.relation_transform(relation_index, 0)(identity)  # rows are the transform's action
         induced = float(torch.linalg.matrix_norm(matrix, ord=2))
-        assert induced <= DEFAULT_RELATION_NORM_BOUND + 1e-5, (relation_index, induced)
-    assert encoder.relation_transform_norm_bound() == DEFAULT_RELATION_NORM_BOUND
+        assert induced <= stated_bound + 1e-5, (relation_index, induced)
+        largest_induced_norm = max(largest_induced_norm, induced)
+    assert largest_induced_norm == pytest.approx(stated_bound, rel=1e-2)  # 0.4487 of 0.45 over these five
+    assert stated_bound == pytest.approx(RELATIONS_SHARE_OF_THE_BOUND)
+    assert build("per_layer_dense").relation_transform_norm_bound() == math.inf  # no bound without shared weights
 
 
 def test_the_shared_transform_runs_and_carries_gradients_to_both_factors():
