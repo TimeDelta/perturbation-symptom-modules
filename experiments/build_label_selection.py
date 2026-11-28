@@ -329,7 +329,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("data/processed/label_selection/better_v1_full.parquet"))
     parser.add_argument("--mask-grades", nargs="*", default=[], help="also mask the pairs whose only evidence is of these grades (C for better_v2)")
     parser.add_argument("--mask-never-above-placebo", action="store_true",
-                        help="set aside the kept drug pairs that no SIDER label with both arms lists as more frequent on the drug than on placebo")
+                        help="set aside the kept drug pairs that no SIDER entry with both arms (a label concept and a preferred term, "
+                             "not one label) lists as more frequent on the drug than on placebo")
     parser.add_argument("--never-above-placebo-as-negative", action="store_true",
                         help="relabel those pairs as negatives in place of setting them aside (excludes --mask-never-above-placebo)")
     parser.add_argument("--sider-dir", type=Path, default=Path("data/raw/sider_4.1"), help="SIDER 4.1 tables, read under either placebo flag")
