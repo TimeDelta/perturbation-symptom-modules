@@ -6,6 +6,8 @@ its definition with scikit-learn. Synthetic arrays only.
 """
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 import pytest
 from sklearn.metrics import average_precision_score, roc_auc_score
@@ -81,6 +83,19 @@ def test_per_symptom_metrics_read_the_labelled_rows_and_auprc_is_nan_without_a_p
     assert per_symptom_auroc(predictions, outcomes, 0, mask) == pytest.approx(roc_auc_score(outcomes[labelled, 0], predictions[labelled, 0])) == 1.0
     assert per_symptom_auprc(predictions, outcomes, 0, mask) == pytest.approx(1.0)
     assert np.isnan(per_symptom_auprc(predictions, np.zeros_like(outcomes), 0))
+
+
+def test_per_symptom_auprc_is_nan_when_only_a_masked_row_holds_the_positive() -> None:
+    """per_symptom_auprc: "NaN when they [the labelled rows] hold no positive", where scikit-learn returns 0.0 and
+    bootstrap_interval would count the resample as a score of 0 instead of leaving it out. Added by the independent check
+    of 28 November 2026: a mutant that looked for a positive in every row, masked ones included, survived every test file
+    that imports the module."""
+    predictions = np.array([[0.9], [0.4], [0.2]])
+    outcomes = np.array([[1.0], [0.0], [0.0]])
+    mask = np.array([[False], [True], [True]])  # the one positive is set aside
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # scikit-learn warns when it is handed no positive
+        assert np.isnan(per_symptom_auprc(predictions, outcomes, 0, mask))
 
 
 def test_a_symptom_is_scorable_with_exactly_the_minimum_positives_and_not_when_every_labelled_row_is_positive() -> None:
