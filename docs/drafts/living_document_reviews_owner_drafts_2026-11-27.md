@@ -248,3 +248,28 @@ The licence-reading question on AEMPS revision dates goes to the owner through t
 - PR2: configs/drugs_acting_as_graph_compounds.csv has three rows (tryptophan, levodopa, melatonin) since daeff3b and bdbe933.
 - PR3: line 1538 came from c0ae91a (2026-11-24 15:07 UTC). ead5262 (18:45 the same day) set the table, and the text 'Set 24 November 2026' is in 8.5's last cell. The sentence sits inside an 'Added 24 November 2026' paragraph, and the setting happened the same day. Whether to rewrite it or add a dated note is the owner's call.
 - **non-blocking (outside this group's scope)** (tests/test_amendment_history.py): I confirmed the reviewer's code defect by reading the test. Its docstring promises '--check in test form' but the body never runs `experiments/generate_amendment_history.py --check`, so no test catches a stale docs/amendment_history.md. Today `--check` passes ('up to date (7 amendments)'), so nothing is stale now. I did not fix it here: it is a test change outside this document review. Once it is fixed, draft C2(b) becomes the true wording for CLAUDE.md line 312.
+
+## Added 28 November 2026: the Fable items above that are now done
+
+Fable passes of 28 November 2026 did these items from the lists "Owed to a Fable pass" above, each with an independent
+quote check:
+
+- The licence rows for GEO GSE217837, Health Canada (the Drug Product Database and the product monographs), HPRA, MHRA
+  and TGA, ANSM and PMDA, and whether openFDA's terms cover DailyMed and Drugs@FDA: rows in `docs/data_sources.md` and
+  `docs/label_source_review.md` section 48 (commit a35fba2). openFDA's terms do not cover the other two, which now have
+  rows of their own. TGA's terms stay unverified (no tga.gov.au address could be reached, and the product-information
+  terms are behind a robots rule), and Health Canada's terms page is held only as the fetch tool's quotations; a
+  further pass retrying both was running when this was written.
+- Item 7's two licence pages, the `yao2021taxonomy` entry, HPA's licence statement for the release of 9.155 (4) and the
+  Allen Institute's CC BY-NC 4.0 listing: `docs/label_source_review.md` section 47, `docs/references.bib`, the queue
+  and the cluster-400 row (commits 57debed and 511915a). The PMC page of Kondapalli 2014 answered with a check that the
+  visitor is human; the publisher's page states CC BY with no version, so the queue's "CC BY 3.0" now rests on the
+  licence address and PMC's metadata. Which licence governs the cluster-400 files, CELLxGENE's CC BY 4.0 or the Allen
+  Institute's CC BY-NC 4.0, is left open for the owner.
+- A cell class for each of the 48 cluster types of 9.155 (1): drafted for the owner's rulings in
+  `docs/drafts/hpa_cluster_type_mapping_2026-11-28.md` (commit 8185b20). Nothing is ruled.
+
+Still owed to Fable from the lists above: the outside sources quoted in CLAUDE.md, the literature claim of line 254 of
+`docs/research_summary.md`, the source claims and licences of items 36 to 40 of `docs/preregistration.md`, the
+quotations and licence statements of `docs/membrane_potential_constants.md`, the R0 and cyclase-table questions of the
+study sheet, and the AEMPS revision dates.
