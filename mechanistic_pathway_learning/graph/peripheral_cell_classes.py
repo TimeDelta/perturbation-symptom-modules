@@ -190,8 +190,9 @@ def peripheral_class_table(cell_class_table: pd.DataFrame, gct_path: Path | None
                            hpa_single_cell_type_path: Path | None = None) -> tuple[pd.DataFrame, dict]:
     """(Ensembl-indexed table with one class_<name> column per peripheral class on the nCPM scale, a summary of the scale
     factors and gene counts). A source whose path is None or absent contributes no column, and the summary says so.
-    hpa_single_cell_type_path, the source of the six pituitary lineage classes, has no default here so that a caller
-    names it (the build scripts pass DEFAULT_HPA_SINGLE_CELL_TYPE_PATH); its columns take no scale factor."""
+    hpa_single_cell_type_path, the source of the six pituitary lineage classes, defaults to None here and not to
+    DEFAULT_HPA_SINGLE_CELL_TYPE_PATH, so a caller that does not name the table gets no pituitary class at all (the
+    command-line defaults of the three build scripts name that path); its columns take no scale factor."""
     reference = hpa_brain_pseudobulk(cell_class_table)
     columns: list[pd.DataFrame] = []
     summary: dict = {"classes": [], "scale_factor_source_units_per_ncpm": {}, "genes_with_a_value": {}}

@@ -467,3 +467,81 @@ def test_the_pituitary_lineages_join_the_class_table_unscaled(tmp_path: Path):
     assert hpa_brain_pseudobulk(table).equals(hpa_brain_pseudobulk(hpa_table())), "the lineages do not move the brain reference"
     without, summary_without = add_peripheral_classes(hpa_table(), gct, geo, tmp_path / "absent.zip")
     assert not any(column.startswith("class_pituitary") for column in without.columns) and summary_without["hpa_single_cell_type"] is None
+
+
+# --- Independent check of the item 37b build (28 November 2026): what the tests above left open ---
+
+def test_a_categorical_missing_value_is_no_subcluster(tmp_path: Path):
+    """AnnData stores a categorical's missing value as code -1; indexed into the categories it would name the last one,
+    so a nucleus with no subcluster could be read into a class. It reads as the empty string instead."""
+    import h5py
+
+    h5ad = tmp_path / "splatter.h5ad"
+    write_atlas_h5ad(h5ad)
+    with h5py.File(h5ad, "r+") as handle:
+        codes = handle["obs"]["subcluster_id"]["codes"]
+        codes[5] = -1  # nucleus 5, whose category "9999" is the last one
+        assert handle["obs"]["subcluster_id"]["categories"][-1] == b"9999"
+    with h5py.File(h5ad, "r") as handle:
+        assert list(siletti_cluster_classes.anndata_column(handle["obs"], "subcluster_id")) == ["1634", "1634", "1635", "1637", "1641", ""]
+    with pytest.raises(ValueError, match="no subcluster 9999"):
+        siletti_cluster_classes.subcluster_class_counts(h5ad, {"last_category": (9999,)})
+
+
+def test_the_cluster_classes_reference_leaves_out_subcluster_classes_joined_first(tmp_path: Path):
+    """add_atlas_cluster_classes leaves every atlas class out of its reference, so its factors do not depend on whether
+    the subcluster classes were joined before it."""
+    loom = tmp_path / "agg.loom"
+    write_cluster_aggregate(loom)
+    brain = pd.DataFrame({"class_neuron": [100.0, 200.0, 300.0, 1.0, 20.0], "class_glia": [100.0, 200.0, 300.0, 1.0, 20.0]},
+                         index=pd.Index([f"ENSG{index:011d}" for index in range(1, 6)], name="ensembl_gene_id"))
+    _, alone = siletti_cluster_classes.add_atlas_cluster_classes(brain, loom, {"noradrenergic_neuron": (398,)})
+    with_subcluster_class = brain.assign(**{"class_" + siletti_cluster_classes.SUBCLUSTER_CLASSES[0]: 1e6})
+    _, after = siletti_cluster_classes.add_atlas_cluster_classes(with_subcluster_class, loom, {"noradrenergic_neuron": (398,)})
+    assert after["scale_factor_source_units_per_ncpm"] == alone["scale_factor_source_units_per_ncpm"]
+
+
+def recording_reader(calls: dict, name: str):
+    def record(table, *paths):
+        calls[name] = paths
+        return table, {}
+    return record
+
+
+def test_the_graph_build_hands_each_class_source_to_its_reader(monkeypatch):
+    """load_cell_class_expression passes the pituitary table to the peripheral reader and the two atlas files to theirs,
+    so the transcription gate reads the classes the weight builder reads."""
+    from mechanistic_pathway_learning.graph import brain_expression_descriptors, build_physiology_graph
+
+    cluster_table = pd.DataFrame({"Gene": ["ENSG00000000001", "ENSG00000000002"], "Gene name": ["G1", "G2"]})
+    brain = pd.DataFrame({"class_neuron": [5.0, 0.0]}, index=pd.Index(["ENSG00000000001", "ENSG00000000002"], name="ensembl_gene_id"))
+    monkeypatch.setattr(brain_expression_descriptors, "read_zipped_table", lambda path: cluster_table)
+    monkeypatch.setattr(brain_expression_descriptors, "hpa_cell_class_table", lambda table: brain)
+    calls: dict = {}
+    monkeypatch.setattr(peripheral_cell_classes, "add_peripheral_classes", recording_reader(calls, "peripheral"))
+    monkeypatch.setattr(siletti_cluster_classes, "add_atlas_cluster_classes", recording_reader(calls, "cluster"))
+    monkeypatch.setattr(siletti_cluster_classes, "add_atlas_subcluster_classes", recording_reader(calls, "subcluster"))
+    expression, summary = build_physiology_graph.load_cell_class_expression(
+        Path("hpa.zip"), Path("gtex.gct"), Path("geo"), Path("aggregate.loom"), Path("single_cell_type.zip"), Path("splatter.h5ad"))
+    assert calls == {"peripheral": (Path("gtex.gct"), Path("geo"), Path("single_cell_type.zip")),
+                     "cluster": (Path("aggregate.loom"),), "subcluster": (Path("splatter.h5ad"),)}
+    assert summary["atlas_cluster_classes"] == {} and summary["atlas_subcluster_classes"] == {} and len(expression) == 2
+
+
+def test_the_weight_builder_hands_each_class_source_to_its_reader(monkeypatch):
+    from experiments import build_cell_class_weights
+
+    brain = pd.DataFrame({"class_neuron": [5.0]}, index=pd.Index(["ENSG00000000001"], name="ensembl_gene_id"))
+    monkeypatch.setattr(build_cell_class_weights, "read_zipped_table", lambda path: None)
+    monkeypatch.setattr(build_cell_class_weights, "hpa_cell_class_table", lambda table: brain)
+    monkeypatch.setattr(build_cell_class_weights.pd, "read_parquet", lambda path: pd.DataFrame({"ncpm_aligned": [1.0]}, index=brain.index))
+    calls: dict = {}
+    monkeypatch.setattr(build_cell_class_weights, "add_peripheral_classes", recording_reader(calls, "peripheral"))
+    monkeypatch.setattr(build_cell_class_weights, "add_atlas_cluster_classes", recording_reader(calls, "cluster"))
+    monkeypatch.setattr(build_cell_class_weights, "add_atlas_subcluster_classes", recording_reader(calls, "subcluster"))
+    class_expression, summary = build_cell_class_weights.assemble_class_expression(
+        Path("hpa.zip"), Path("dopaminergic.parquet"), Path("gtex.gct"), Path("geo"), Path("aggregate.loom"),
+        Path("single_cell_type.zip"), Path("splatter.h5ad"))
+    assert calls == {"peripheral": (Path("gtex.gct"), Path("geo"), Path("single_cell_type.zip")),
+                     "cluster": (Path("aggregate.loom"),), "subcluster": (Path("splatter.h5ad"),)}
+    assert "neuron" in class_expression.columns and set(summary) == {"atlas_cluster_classes", "atlas_subcluster_classes"}

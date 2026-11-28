@@ -146,13 +146,16 @@ def add_atlas_cluster_classes(cell_class_table: pd.DataFrame, loom_path: Path | 
 
 
 def anndata_column(group, name: str) -> np.ndarray:
-    """Values of an AnnData obs or var column as strings, whether stored as a categorical (codes and categories) or plain."""
+    """Values of an AnnData obs or var column as strings, whether stored as a categorical (codes and categories) or plain.
+    A categorical's missing value, code -1, is returned as the empty string, so it matches no named id; indexing the
+    categories with it would return the last category instead."""
     import h5py
 
     column = group[name]
     if isinstance(column, h5py.Group):
         categories = column["categories"][:].astype(str)
-        return categories[column["codes"][:]]
+        codes = column["codes"][:].astype(np.int64)
+        return np.where(codes >= 0, categories[np.maximum(codes, 0)], "")
     return column[:].astype(str)
 
 
