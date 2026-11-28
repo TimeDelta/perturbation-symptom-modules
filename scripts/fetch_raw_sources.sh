@@ -26,8 +26,10 @@
 # neither source has a file to fetch with curl.
 #
 # Usage: bash scripts/fetch_raw_sources.sh [--with-cellxgene]
-#   --with-cellxgene also fetches the four adult human brain atlas dissections (1.24 GB), which only the dopaminergic
-#   cell class needs (experiments/build_dopaminergic_expression.py).
+#   --with-cellxgene also fetches the adult human brain atlas's CZ CELLxGENE files: the four dissections of the
+#   dopaminergic cell class (1.24 GB; experiments/build_dopaminergic_expression.py), and the Splatter supercluster file
+#   with eleven dissections (8.39 GB), the first the source of amendment item 37b's three cholinergic classes
+#   (graph/siletti_cluster_classes.py, SUBCLUSTER_IDS_OF_CLASS), the dissections for the cross-check of their split.
 set -uo pipefail
 repository_root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$repository_root"
@@ -186,7 +188,8 @@ fetch "$raw_directory/geo/GSE217837/GSE217837_graft_vivo_snRNA_count_matrix.csv.
 
 # The adult human brain atlas's genes x clusters aggregate (Siletti et al. 2023, PMID 37824663; the authors' Dropbox link
 # from the README of github.com/linnarsson-lab/adult-human-brain): mean UMI per nucleus for 59,480 genes in the 461
-# clusters, the source of the noradrenergic_neuron class (cluster 398; graph/siletti_cluster_classes.py, decision 9.76).
+# clusters, the source of the noradrenergic_neuron class (cluster 398; graph/siletti_cluster_classes.py, decision 9.76)
+# and of amendment item 37b's serotonergic, Purkinje, medial habenula and histaminergic classes (clusters 397, 314, 334, 432).
 # 307,900,862 bytes. The file states no licence of its own; the same data on CZ CELLxGENE is CC BY 4.0 (docs/data_sources.md).
 # Dropbox's robots file disallows /scl/ for every reader (read 26 October 2026); the file is fetched under the
 # exception in CLAUDE.md "Reading sources" for a data file its provider published for download.
@@ -397,8 +400,9 @@ if [ "$with_cellxgene" = "yes" ]; then
   # The files holding cluster 400, the forebrain cholinergic neurons, for the cholinergic classes split from it: two
   # (striatal and basal forebrain) as the owner ruled on 16 November 2026, three since (striatal, NGFR-negative basal
   # forebrain and NGFR-positive basal forebrain; amendment item 37b, docs/preregistration.md): the Splatter supercluster file, which holds all 769 of the
-  # cluster's nuclei, and the eleven dissections that hold any of them, for the cross-check of the subcluster split
-  # against anatomy ("use all eleven"). Served from datasets.cellxgene.cziscience.com by immutable dataset version id.
+  # cluster's nuclei and which graph/siletti_cluster_classes.py sums the three classes from, and the eleven dissections
+  # that hold any of them, for the cross-check of the subcluster split against anatomy ("use all eleven"). Served
+  # from datasets.cellxgene.cziscience.com by immutable dataset version id.
   # The ids were read on 16 November 2026 from the collection listing of api.cellxgene.cziscience.com, a host the owner
   # ruled a requested block later that day (experiments/read_public_page.py, REQUESTED_BLOCK_HOSTS); the files are
   # data files the provider publishes for download, so CLAUDE.md's exception for a pinned script download covers them.

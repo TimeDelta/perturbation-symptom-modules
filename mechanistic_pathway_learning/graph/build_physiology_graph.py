@@ -38,7 +38,8 @@ Brain expression (GTEx median TPM, --brain-expression) annotates gene nodes with
 body_median_tpm_max, brain_expression_known and brain_expressed, and gives reactions the largest brain value over
 their genes. Cell-class expression (--cell-class-expression, the Human Protein Atlas single-nucleus cluster types
 pooled into the brain classes of brain_expression_descriptors, with the peripheral endocrine classes of
-peripheral_cell_classes joined on) annotates gene nodes with cell_class_ncpm_max and cell_class_expression_known.
+peripheral_cell_classes and the atlas classes of siletti_cluster_classes joined on) annotates gene nodes with
+cell_class_ncpm_max and cell_class_expression_known.
 The transcription gate (restrict_transcription_edges_to_expressed_factors, decision 9.76) drops a factor's regulon
 only when the factor is at 0 in every cell class and below the TPM threshold in every GTEx tissue of the body;
 a factor below the brain TPM threshold whose largest class value is under the detection threshold keeps its edges
@@ -566,22 +567,29 @@ CELL_CLASS_NODE_COLUMNS = ("cell_class_ncpm_max", "cell_class_expression_known",
 
 
 def load_cell_class_expression(hpa_cluster_type_path: Path, gct_path: Path | None = None, geo_pineal_directory: Path | None = None,
-                               siletti_aggregate_path: Path | None = None) -> tuple[pd.DataFrame, dict]:
+                               siletti_aggregate_path: Path | None = None, hpa_single_cell_type_path: Path | None = None,
+                               siletti_splatter_path: Path | None = None) -> tuple[pd.DataFrame, dict]:
     """(one row per gene with ensembl_gene_id, gene_symbol and cell_class_ncpm_max; a summary) from the Human Protein
     Atlas single-nucleus cluster types pooled into the brain classes, with the peripheral endocrine classes of
-    peripheral_cell_classes and the atlas cluster classes of siletti_cluster_classes joined on when their sources are given. cell_class_ncpm_max is the largest raw value over
+    peripheral_cell_classes (the pituitary lineages from hpa_single_cell_type_path) and the atlas cluster and subcluster
+    classes of siletti_cluster_classes (siletti_aggregate_path, siletti_splatter_path) joined on when their sources are
+    given. cell_class_ncpm_max is the largest raw value over
     the classes with a value, the quantity whose zero the weight builder turns into a weight of 0 in every class.
 
     The dopaminergic class the weight builder adds (atlas cluster 395) is not read here, since its count files are
     fetched only for the descriptors stage; cluster 395 belongs to the splatter supercluster, which the other_neuron
-    class pools, so a gene at 0 there is at 0 in the dopaminergic class as well."""
+    class pools, so a gene at 0 there is at 0 in the dopaminergic class as well. The Splatter file of the cholinergic
+    classes is fetched with those count files (scripts/fetch_raw_sources.sh --with-cellxgene), so a base graph built
+    before that fetch, as scripts/rebuild_data_layer.sh orders its stages, reads no cholinergic class and its summary
+    says so."""
     from mechanistic_pathway_learning.graph.brain_expression_descriptors import hpa_cell_class_table, read_zipped_table, unambiguous_symbol_to_ensembl
     from mechanistic_pathway_learning.graph.peripheral_cell_classes import add_peripheral_classes
-    from mechanistic_pathway_learning.graph.siletti_cluster_classes import add_atlas_cluster_classes
+    from mechanistic_pathway_learning.graph.siletti_cluster_classes import add_atlas_cluster_classes, add_atlas_subcluster_classes
 
     cluster_table = read_zipped_table(hpa_cluster_type_path)
-    class_table, summary = add_peripheral_classes(hpa_cell_class_table(cluster_table), gct_path, geo_pineal_directory)
+    class_table, summary = add_peripheral_classes(hpa_cell_class_table(cluster_table), gct_path, geo_pineal_directory, hpa_single_cell_type_path)
     class_table, summary["atlas_cluster_classes"] = add_atlas_cluster_classes(class_table, siletti_aggregate_path)
+    class_table, summary["atlas_subcluster_classes"] = add_atlas_subcluster_classes(class_table, siletti_splatter_path)
     symbol_to_ensembl = unambiguous_symbol_to_ensembl(cluster_table["Gene name"], cluster_table["Gene"])
     ensembl_to_symbol = {ensembl: symbol for symbol, ensembl in symbol_to_ensembl.items()}
     expression = pd.DataFrame({"ensembl_gene_id": class_table.index.astype(str),
@@ -760,6 +768,8 @@ def build_physiology_graph(
     siletti_aggregate_path: Path | None = None,
     detection_threshold_ncpm: float = DETECTION_THRESHOLD_NCPM,
     typed_coupling_relations: bool = True,
+    hpa_single_cell_type_path: Path | None = None,
+    siletti_splatter_path: Path | None = None,
 ) -> dict:
     model = load_human_gem(model_path)
     nodes, edges = build_metabolic_layer(model, gene_symbols_from_table(genes_table_path), model_yaml_path)
@@ -786,7 +796,8 @@ def build_physiology_graph(
         nodes = annotate_brain_expression(nodes, load_brain_expression(brain_expression_path), brain_expression_minimum_tpm)
         cell_class_summary = None
         if cell_class_expression_path is not None and cell_class_expression_path.exists():
-            cell_class_expression, cell_class_summary = load_cell_class_expression(cell_class_expression_path, brain_expression_path, geo_pineal_directory, siletti_aggregate_path)
+            cell_class_expression, cell_class_summary = load_cell_class_expression(cell_class_expression_path, brain_expression_path, geo_pineal_directory, siletti_aggregate_path,
+                                                                                   hpa_single_cell_type_path, siletti_splatter_path)
             nodes = annotate_cell_class_expression(nodes, cell_class_expression, brain_expression_minimum_tpm, detection_threshold_ncpm)
         else:
             print(f"no cell-class expression table at {cell_class_expression_path}: the transcription gate reads GTEx alone, so no factor is dropped "
@@ -845,9 +856,13 @@ def main() -> None:
     parser.add_argument("--cell-class-expression", type=Path, default=Path("data/raw/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip"),
                         help="Human Protein Atlas single-nucleus cluster types, pooled into the brain cell classes; with --brain-expression, the transcription gate drops a factor's regulon only when the factor is at 0 in every class and below the TPM threshold in every tissue of the body (decision 9.76)")
     parser.add_argument("--geo-pineal-dir", type=Path, default=Path("data/raw/geo/GSE100472"),
-                        help="GEO GSE100472 raw counts and NCBI annotation (owner-supplied; GEO refuses automated readers), the source of the pineal class; the thyroid, pancreatic islet and pituitary classes come from the GTEx file. Pass an absent path to build the classes without the pineal")
+                        help="GEO GSE100472 raw counts and NCBI annotation (owner-supplied; GEO refuses automated readers), the source of the pineal class; the thyroid and pancreatic islet classes come from the GTEx file. Pass an absent path to build the classes without the pineal")
+    parser.add_argument("--hpa-single-cell-type", type=Path, default=Path("data/raw/hpa/rna_single_cell_type/rna_single_cell_type.tsv.zip"),
+                        help="the Human Protein Atlas single-cell-type table, the source of the six pituitary lineage classes (amendment item 37b); pass an absent path to build without them")
     parser.add_argument("--siletti-aggregate", type=Path, default=Path("data/raw/siletti_cluster_aggregate/adult_human_20221007_Pool_Clean.agg.loom"),
-                        help="the adult human brain atlas's genes x clusters aggregate (Siletti et al. 2023), the source of the noradrenergic_neuron class (cluster 398); pass an absent path to build without it")
+                        help="the adult human brain atlas's genes x clusters aggregate (Siletti et al. 2023), the source of the noradrenergic_neuron class (cluster 398) and of item 37b's serotonergic, Purkinje, medial habenula and histaminergic classes (clusters 397, 314, 334, 432); pass an absent path to build without them")
+    parser.add_argument("--siletti-splatter", type=Path, default=Path("data/raw/siletti_cellxgene/supercluster_splatter.h5ad"),
+                        help="the atlas's CELLxGENE Splatter supercluster file (scripts/fetch_raw_sources.sh --with-cellxgene), the source of item 37b's three cholinergic classes (subclusters of cluster 400); pass an absent path to build without them")
     parser.add_argument("--cell-class-detection-threshold-ncpm", type=float, default=DETECTION_THRESHOLD_NCPM,
                         help="a factor below the brain TPM threshold whose largest cell-class value is under this keeps its regulon with expression_below_detection set, which lowers its edges' prior (configs/edge_prior_tiers.csv)")
     parser.add_argument("--curated-edge-sign-overrides", type=Path, default=DEFAULT_CURATED_EDGE_SIGN_OVERRIDES_PATH,
@@ -864,7 +879,8 @@ def main() -> None:
                                      arguments.curated_edge_sign_overrides,
                                      arguments.admitted_receptor_g_alpha_coupling,
                                      arguments.cell_class_expression, arguments.geo_pineal_dir, arguments.siletti_aggregate,
-                                     arguments.cell_class_detection_threshold_ncpm, arguments.typed_coupling_relations)
+                                     arguments.cell_class_detection_threshold_ncpm, arguments.typed_coupling_relations,
+                                     arguments.hpa_single_cell_type, arguments.siletti_splatter)
     print(json.dumps(summary, indent=1))
 
 

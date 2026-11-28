@@ -164,7 +164,8 @@ from mechanistic_pathway_learning.graph.peripheral_cell_classes import (  # noqa
 
 
 def write_peripheral_sources(directory: Path) -> tuple[Path, Path]:
-    """A GTEx GCT with two brain tissues and the three peripheral tissues, and a GEO directory with raw counts and an
+    """A GTEx GCT with two brain tissues, the two peripheral tissues the classes read and Pituitary, which no class reads
+    since amendment item 37b, and a GEO directory with raw counts and an
     annotation table. The GTEx brain columns sit at twice the HPA pseudobulk, so its scale factor is 2; the pineal counts
     are laid out so that each gene's mean CPM is twice the HPA pseudobulk too, except G4 (pineal-specific) and G1 (silent)."""
     genes = [f"G{index}" for index in range(1, 13)]
@@ -201,7 +202,8 @@ def hpa_table() -> pd.DataFrame:
 def test_the_gtex_tissues_are_read_per_class(tmp_path: Path):
     gct, _ = write_peripheral_sources(tmp_path)
     gtex, gtex_brain = gtex_profiles(gct)
-    assert list(gtex.columns) == ["thyroid", "pancreatic_islet", "pituitary"] and gtex.loc["ENSG00000000001", "thyroid"] == 600.0
+    assert list(gtex.columns) == ["thyroid", "pancreatic_islet"] and gtex.loc["ENSG00000000001", "thyroid"] == 600.0, \
+        "GTEx's Pituitary column is not read: item 37b takes the pituitary from HPA's lineages"
     assert gtex_brain.loc["ENSG00000000002"] == 40.0, "the mean over the Brain_ tissues, the liver left out"
 
 
@@ -230,11 +232,12 @@ def test_a_source_is_placed_on_the_ncpm_scale_by_its_own_brain_samples(tmp_path:
 def test_the_peripheral_classes_join_the_brain_table_over_its_own_genes(tmp_path: Path):
     gct, geo = write_peripheral_sources(tmp_path)
     table, summary = add_peripheral_classes(hpa_table(), gct, geo)
-    assert list(table.columns) == ["class_neuron", "class_glia", "class_thyroid", "class_pancreatic_islet", "class_pituitary", "class_pineal"]
+    assert list(table.columns) == ["class_neuron", "class_glia", "class_thyroid", "class_pancreatic_islet", "class_pineal"]
     assert len(table) == 12, "a gene the brain table lacks is not added"
     assert np.isnan(table.loc["ENSG00000000012", "class_pineal"]), "G12 is unknown to the pineal source"
     assert table.loc["ENSG00000000004", "class_pineal"] > table.loc["ENSG00000000004", "class_neuron"]
-    assert summary["classes"] == ["thyroid", "pancreatic_islet", "pituitary", "pineal"] and np.isclose(summary["scale_factor_source_units_per_ncpm"]["gtex"], 2.0)
+    assert summary["classes"] == ["thyroid", "pancreatic_islet", "pineal"] and np.isclose(summary["scale_factor_source_units_per_ncpm"]["gtex"], 2.0)
+    assert summary["hpa_single_cell_type"] is None, "no single-cell-type table named: no pituitary lineage class"
     assert summary["scale_factor_source_units_per_ncpm"]["geo_pineal"] > 0, "estimated from the pineal profile itself: the series has no brain sample"
     without_pineal, summary_without = add_peripheral_classes(hpa_table(), gct, tmp_path / "absent")
     assert "class_pineal" not in without_pineal.columns and summary_without["geo_pineal"] is None
@@ -293,7 +296,9 @@ def test_the_cluster_aggregate_is_read_as_pseudobulk_cpm_per_class(tmp_path: Pat
         cluster_class_profiles(loom, {"missing": (7,)})
     brain = pd.DataFrame({"class_neuron": [100.0, 200.0, 300.0, 1.0, 20.0], "class_glia": [100.0, 200.0, 300.0, 1.0, 20.0]},
                          index=pd.Index([f"ENSG{index:011d}" for index in range(1, 6)], name="ensembl_gene_id"))
-    table, summary = add_atlas_cluster_classes(brain, loom)
+    with pytest.raises(ValueError, match="no cluster 397"):
+        add_atlas_cluster_classes(brain, loom)  # the default classes include item 37b's, which this aggregate lacks
+    table, summary = add_atlas_cluster_classes(brain, loom, {"noradrenergic_neuron": (398,)})
     assert list(table.columns) == ["class_neuron", "class_glia", "class_noradrenergic_neuron"] and len(table) == 5, "joined over the brain table's genes; G6 is not added"
     assert summary["classes"] == ["noradrenergic_neuron"] and summary["nuclei"] == {"noradrenergic_neuron": 100} and summary["scale_factor_source_units_per_ncpm"]["noradrenergic_neuron"] > 0
     assert table["class_noradrenergic_neuron"].idxmax() == "ENSG00000000004", "the cluster's marker is the class's top gene"
@@ -312,3 +317,153 @@ def test_the_scale_reference_is_the_brain_classes_whatever_the_table_already_car
     with_peripheral["class_noradrenergic_neuron"] = 1e6
     assert hpa_brain_pseudobulk(with_peripheral, excluded_classes=("noradrenergic_neuron",)).equals(hpa_brain_pseudobulk(brain))
     assert not hpa_brain_pseudobulk(with_peripheral).equals(hpa_brain_pseudobulk(brain)), "an unnamed extra class would move it"
+
+
+# --- Amendment item 37b (registered 23 November 2026): the classes the region rule needs ---
+
+import zipfile  # noqa: E402
+
+from mechanistic_pathway_learning.graph import peripheral_cell_classes, siletti_cluster_classes  # noqa: E402
+
+
+def test_the_atlas_classes_are_the_ones_item_37b_registers():
+    """The ids are the registration's and the rulings draft's (docs/preregistration.md item 37b; docs/
+    item37_rulings_draft_2026-11-13.md sections 7 and 12), so a change to them fails here first."""
+    assert siletti_cluster_classes.CLUSTER_IDS_OF_CLASS == {
+        "noradrenergic_neuron": (398,), "serotonergic_neuron": (397,), "purkinje_neuron": (314,),
+        "medial_habenula_neuron": (334,), "histaminergic_neuron": (432,)}
+    assert siletti_cluster_classes.SUBCLUSTER_IDS_OF_CLASS == {
+        "striatal_cholinergic_neuron": (1634, 1635, 1636),
+        "ngfr_negative_basal_forebrain_cholinergic_neuron": (1637, 1638),
+        "ngfr_positive_basal_forebrain_cholinergic_neuron": (1640, 1641, 1642)}
+    all_subclusters = [subcluster for ids in siletti_cluster_classes.SUBCLUSTER_IDS_OF_CLASS.values() for subcluster in ids]
+    assert len(all_subclusters) == len(set(all_subclusters)), "no subcluster is in two classes"
+    assert set(siletti_cluster_classes.ATLAS_CLASSES) == set(siletti_cluster_classes.CLUSTER_IDS_OF_CLASS) | set(siletti_cluster_classes.SUBCLUSTER_IDS_OF_CLASS)
+
+
+def test_the_pituitary_is_six_hpa_lineage_classes_and_not_a_gtex_tissue():
+    assert "pituitary" not in peripheral_cell_classes.GTEX_TISSUE_OF_CLASS
+    assert list(peripheral_cell_classes.HPA_PITUITARY_CELL_TYPE_OF_CLASS.values()) == [
+        "somatotrophs", "lactotrophs", "corticotrophs", "gonadotrophs", "thyrotrophs", "pituitary stem cells"]
+    assert set(peripheral_cell_classes.PITUITARY_CLASSES) <= set(peripheral_cell_classes.PERIPHERAL_CLASSES), \
+        "the lineages are left out of the brain reference the scale factors are estimated against"
+
+
+def write_atlas_h5ad(path: Path, data: np.ndarray | None = None, encoding: str = "csr_matrix") -> None:
+    """An AnnData-shaped HDF5 file of the CELLxGENE layout: six nuclei by four genes, X a CSR matrix of raw counts, obs
+    holding cluster_id and subcluster_id as categoricals, var indexed by Ensembl id. Nuclei 0-1 are subcluster 1634,
+    2 is 1635, 3 is 1637, 4 is 1641 (all cluster 400), 5 is 9999 (cluster 7); G2's accession carries a version suffix
+    and G4 is a second accession of G2, so the reader keeps the larger of the two. Summed, nuclei 0-2 give G1 to G3
+    2, 4 and 6 and nuclei 3-4 give 1, 2 and 3, both in proportion to the brain table of the join test."""
+    import h5py
+
+    dense = np.array([[1, 2, 3, 0], [1, 1, 1, 0], [0, 1, 2, 1], [1, 1, 3, 2], [0, 1, 0, 0], [9, 9, 9, 9]], dtype=float) if data is None else data
+    indptr, indices, values = [0], [], []
+    for row in dense:
+        nonzero = np.flatnonzero(row)
+        indices.extend(nonzero.tolist())
+        values.extend(row[nonzero].tolist())
+        indptr.append(len(indices))
+    with h5py.File(path, "w") as handle:
+        matrix = handle.create_group("X")
+        matrix.attrs["encoding-type"] = encoding
+        matrix.attrs["shape"] = np.array(dense.shape)
+        matrix.create_dataset("data", data=np.array(values, dtype=np.float32))
+        matrix.create_dataset("indices", data=np.array(indices, dtype=np.int32))
+        matrix.create_dataset("indptr", data=np.array(indptr, dtype=np.int64))
+        obs = handle.create_group("obs")
+        for name, labels in (("subcluster_id", ["1634", "1634", "1635", "1637", "1641", "9999"]), ("cluster_id", ["400"] * 5 + ["7"])):
+            categories = sorted(set(labels))
+            column = obs.create_group(name)
+            column.create_dataset("categories", data=np.array(categories, dtype="S"))
+            column.create_dataset("codes", data=np.array([categories.index(label) for label in labels], dtype=np.int8))
+        var = handle.create_group("var")
+        var.attrs["_index"] = "_index"
+        var.create_dataset("_index", data=np.array(["ENSG00000000001", "ENSG00000000002.3", "ENSG00000000003", "ENSG00000000002.4"], dtype="S"))
+
+
+FIXTURE_SUBCLUSTER_CLASSES = {"striatal": (1634, 1635), "basal_forebrain": (1637, 1641)}
+
+
+def test_the_subcluster_classes_sum_their_nuclei_counts(tmp_path: Path):
+    h5ad = tmp_path / "splatter.h5ad"
+    write_atlas_h5ad(h5ad)
+    counts, read = siletti_cluster_classes.subcluster_class_counts(h5ad, FIXTURE_SUBCLUSTER_CLASSES)
+    assert list(counts.columns) == ["striatal", "basal_forebrain"] and list(counts.index) == ["ENSG00000000001", "ENSG00000000002", "ENSG00000000003"]
+    assert counts.loc["ENSG00000000001", "striatal"] == 2.0 and counts.loc["ENSG00000000003", "basal_forebrain"] == 3.0
+    assert counts.loc["ENSG00000000002", "striatal"] == 4.0, "the version suffix dropped; of two accessions the larger sum (4 against 1)"
+    assert counts.loc["ENSG00000000002", "basal_forebrain"] == 2.0
+    assert read["striatal"] == {"nuclei": 3, "nuclei_by_subcluster": {"1634": 2, "1635": 1}, "clusters": ["400"]}
+    assert read["basal_forebrain"]["nuclei"] == 2 and read["basal_forebrain"]["clusters"] == ["400"], "subcluster 9999's nucleus is not read"
+    with pytest.raises(ValueError, match="no subcluster 1642"):
+        siletti_cluster_classes.subcluster_class_counts(h5ad, {"missing": (1641, 1642)})
+    fractional = tmp_path / "normalised.h5ad"
+    write_atlas_h5ad(fractional, data=np.array([[0.5, 0, 0, 0]] * 6))
+    with pytest.raises(ValueError, match="non-integer"):
+        siletti_cluster_classes.subcluster_class_counts(fractional, {"striatal": (1634,)})
+    dense = tmp_path / "dense.h5ad"
+    write_atlas_h5ad(dense, encoding="array")
+    with pytest.raises(ValueError, match="expected csr_matrix"):
+        siletti_cluster_classes.subcluster_class_counts(dense, {"striatal": (1634,)})
+
+
+def test_the_subcluster_classes_join_on_the_ncpm_scale_against_the_brain_reference(tmp_path: Path):
+    h5ad = tmp_path / "splatter.h5ad"
+    write_atlas_h5ad(h5ad)
+    brain = pd.DataFrame({"class_neuron": [100.0, 200.0, 300.0, 5.0], "class_glia": [100.0, 200.0, 300.0, 5.0]},
+                         index=pd.Index([f"ENSG{index:011d}" for index in range(1, 5)], name="ensembl_gene_id"))
+    table, summary = siletti_cluster_classes.add_atlas_subcluster_classes(brain, h5ad, FIXTURE_SUBCLUSTER_CLASSES)
+    assert list(table.columns) == ["class_neuron", "class_glia", "class_striatal", "class_basal_forebrain"] and len(table) == 4
+    assert np.isnan(table.loc["ENSG00000000004", "class_striatal"]), "a gene the file lacks is missing, not 0"
+    factor = summary["scale_factor_source_units_per_ncpm"]["striatal"]
+    assert np.isclose(factor, 2.0 / 12.0 * 1e6 / 100.0), "counts per million of the summed counts, against the brain reference"
+    assert np.allclose(table.loc[[f"ENSG{index:011d}" for index in range(1, 4)], "class_striatal"], [100.0, 200.0, 300.0])
+    assert summary["nuclei"] == {"striatal": 3, "basal_forebrain": 2} and summary["siletti_cellxgene_file"] == str(h5ad)
+    with_cluster_class = brain.assign(class_noradrenergic_neuron=1e6)
+    _, summary_after_cluster_class = siletti_cluster_classes.add_atlas_subcluster_classes(with_cluster_class, h5ad, FIXTURE_SUBCLUSTER_CLASSES)
+    assert summary_after_cluster_class["scale_factor_source_units_per_ncpm"] == summary["scale_factor_source_units_per_ncpm"], \
+        "the reference leaves out the cluster classes joined before"
+    same, summary_without = siletti_cluster_classes.add_atlas_subcluster_classes(brain, tmp_path / "absent.h5ad")
+    assert same is brain and summary_without["siletti_cellxgene_file"] is None and summary_without["classes"] == []
+
+
+def write_hpa_single_cell_type(path: Path, cell_types: list[str] | None = None, value_column: str = "nCPM") -> None:
+    cell_types = list(peripheral_cell_classes.HPA_PITUITARY_CELL_TYPE_OF_CLASS.values()) + ["hepatocytes"] if cell_types is None else cell_types
+    rows = ["\t".join(["Gene", "Gene name", "Cell type", value_column])]
+    for gene_index in range(1, 4):
+        for type_index, cell_type in enumerate(cell_types):
+            rows.append("\t".join([f"ENSG{gene_index:011d}", f"G{gene_index}", cell_type, str(10.0 * gene_index + type_index)]))
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("rna_single_cell_type.tsv", "\n".join(rows) + "\n")
+
+
+def test_the_pituitary_lineages_are_read_as_hpa_gives_them(tmp_path: Path):
+    table_path = tmp_path / "rna_single_cell_type.tsv.zip"
+    write_hpa_single_cell_type(table_path)
+    profiles = peripheral_cell_classes.hpa_pituitary_profiles(table_path)
+    assert list(profiles.columns) == list(peripheral_cell_classes.PITUITARY_CLASSES) and len(profiles) == 3
+    assert profiles.loc["ENSG00000000002", "pituitary_lactotroph"] == 21.0, "nCPM as read: no scale factor"
+    assert "hepatocytes" not in profiles.columns
+    renamed = tmp_path / "renamed.tsv.zip"
+    write_hpa_single_cell_type(renamed, ["somatotrophs", "lactotroph cells", "corticotrophs", "gonadotrophs", "thyrotrophs", "pituitary stem cells"])
+    with pytest.raises(ValueError, match="no cell type 'lactotrophs'.*lactotroph cells"):
+        peripheral_cell_classes.hpa_pituitary_profiles(renamed)
+    other_scale = tmp_path / "ntpm.tsv.zip"
+    write_hpa_single_cell_type(other_scale, value_column="nTPM")
+    with pytest.raises(ValueError, match="no column 'nCPM'"):
+        peripheral_cell_classes.hpa_pituitary_profiles(other_scale)
+
+
+def test_the_pituitary_lineages_join_the_class_table_unscaled(tmp_path: Path):
+    gct, geo = write_peripheral_sources(tmp_path)
+    table_path = tmp_path / "rna_single_cell_type.tsv.zip"
+    write_hpa_single_cell_type(table_path)
+    table, summary = add_peripheral_classes(hpa_table(), gct, geo, table_path)
+    lineage_columns = ["class_" + name for name in peripheral_cell_classes.PITUITARY_CLASSES]
+    assert list(table.columns) == ["class_neuron", "class_glia", "class_thyroid", "class_pancreatic_islet", "class_pineal", *lineage_columns]
+    assert table.loc["ENSG00000000003", "class_pituitary_stem_cell"] == 35.0 and np.isnan(table.loc["ENSG00000000004", "class_pituitary_somatotroph"])
+    assert summary["hpa_single_cell_type"] == str(table_path) and summary["classes"][-6:] == list(peripheral_cell_classes.PITUITARY_CLASSES)
+    assert "hpa_single_cell_type" not in summary["scale_factor_source_units_per_ncpm"]
+    assert hpa_brain_pseudobulk(table).equals(hpa_brain_pseudobulk(hpa_table())), "the lineages do not move the brain reference"
+    without, summary_without = add_peripheral_classes(hpa_table(), gct, geo, tmp_path / "absent.zip")
+    assert not any(column.startswith("class_pituitary") for column in without.columns) and summary_without["hpa_single_cell_type"] is None
