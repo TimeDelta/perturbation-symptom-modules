@@ -13080,3 +13080,1458 @@
   pmcid   = {PMC8195859},
   note    = {docs/exploration_queue.md item 8: the paper behind the Allen mouse cortex and hippocampus atlas whose per-cluster aggregates were read on 7 November 2026 for the Vamp1/(Vamp1+Vamp2) shares. Mouse; single-cell RNA-seq, SMART-seq and 10x; peer reviewed (Cell). "We profiled ∼1.3 million cells covering the entire adult mouse isocortex and HPF and derived a transcriptomic cell-type taxonomy revealing a comprehensive repertoire of glutamatergic and GABAergic neuron types." (abstract). Where its data are: "The raw and processed sequencing data is deposited in the NeMO Archive for the BRAIN Initiative Cell Census Network (https://assets.nemoarchive.org/dat-jb2f34y). [...] Transcriptomic data can be visualized and analyzed using the Transcriptomics Explorer at https://portal.brain-map.org/atlases-and-data/rnaseq." (STAR Methods, "Data and code availability"); the Key Resources Table gives the processed count files at portal.brain-map.org/atlases-and-data/rnaseq/mouse-whole-cortex-and-hippocampus-smart-seq and .../mouse-whole-cortex-and-hippocampus-10x. Every field read from the PubMed record (39 authors) and confirmed against Europe PMC on 28 November 2026; the two agree on every field of this entry (the publication date is 10 June 2021 in PubMed and June 2021 in Europe PMC, the day being in PubMed's record only; electronic publication 17 May 2021 in both). THE FULL TEXT IS HELD (the PMC author manuscript PMC8195859, through the PubMed connector's full-text tool, 28 November 2026) BUT WAS READ ONLY IN PART: the abstract, the data and code availability statement and the Key Resources Table's deposited-data rows; nothing else is asserted from it, and the paper states no Vamp1 or Vamp2 figure that this entry vouches for (the shares in item 8 are the repository's own computation on the Allen aggregates). The article is not open access: "Copyright © 2021 Elsevier Inc. All rights reserved." (PubMed's copyright record; Europe PMC isOpenAccess N, no licence). The data are under the Allen Institute's Terms of Use, read 28 November 2026 at alleninstitute.org/legal/terms-of-use: "You may use, copy, distribute, publicly perform, publicly display, or create derivative works of the Content [...] for research or other noncommercial purposes."}
 }
+
+% Sources of the dated addition of 28 November 2026 to docs/drafts/held_out_draw_methods_2026-11-28.md, read on Fable
+% by the passes draw_literature_a, b and c and merged by the pass draw_literature_synthesis (62 entries, from
+% data/raw/public_pages/fable_2026-11-28/draw_literature_synthesis/bib_entries.bib). Keys already above are not repeated.
+% Corrected on commit after the independent quote check of that day: four pmcid fields restored, Abadie et al. dated
+% 2022 (key abadie2022clustering), the Saeb et al. quotation placed in the Introduction; and Cawley and Talbot given
+% the url its note names, since it had no locator.
+
+@article{pahikkala2015realistic,
+  author  = {Pahikkala, Tapio and Airola, Antti and Pietil{\"a}, Sami and Shakyawar, Sushil and Szwajda, Agnieszka and
+             Tang, Jing and Aittokallio, Tero},
+  title   = {Toward more realistic drug-target interaction predictions},
+  journal = {Briefings in Bioinformatics},
+  year    = {2015},
+  volume  = {16},
+  number  = {2},
+  pages   = {325--337},
+  pmid    = {24723570},
+  doi     = {10.1093/bib/bbu010},
+  note    = {Source for section 6 item 1 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (what a cold-target
+             split closes; M1). FULL TEXT HELD: Europe PMC fullTextXML of PMC4364066 (CC BY), read in full
+             on Fable on 28 November 2026 (saved under
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_a/pages, 1da72bd71eeabbbb). Quoted:
+             setting S3, "the target x\_t is unseen in the training phase" (Experimental settings); "if a drug-target
+             pair x = (x\_d,x\_t) belongs to the test fold, the training set must not include any such
+             drug-target pairs that contain x\_d. Otherwise, the performance estimate may become optimistically
+             biased. An analogous situation occurs in the setting S3" (Cross-validation); "in each train-test
+             split, one has a portion of data that can belong neither to the training nor the test sets"
+             (Cross-validation, on S4); "in the settings S3 and S4, successful learning always required the use of
+             target-target similarities" (Experimental results). Table 3, AUC-PR on the enzymes data: 82.9 (S1),
+             36.1 (S2), 77.2 (S3), 25.0 (S4). The paper is about drug-target pairs; it does not treat one
+             mechanism entering as two kinds of perturbation. Every field read from the PubMed record (PubMed
+             connector, 28 November 2026) and confirmed against Europe PMC's core record on the same day (same
+             title, authors, volume, issue, pages and DOI).}
+}
+
+@article{park2012flaws,
+  author  = {Park, Yungki and Marcotte, Edward M.},
+  title   = {Flaws in evaluation schemes for pair-input computational predictions},
+  journal = {Nature Methods},
+  year    = {2012},
+  volume  = {9},
+  number  = {12},
+  pages   = {1134--1136},
+  pmid    = {23223166},
+  pmcid   = {PMC3531800},
+  doi     = {10.1038/nmeth.2259},
+  note    = {Source for section 6 item 1 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md. A
+             correspondence. FULL TEXT HELD: Europe PMC fullTextXML of PMC3531800 (the author manuscript, whose
+             title reads "A flaw in the typical evaluation scheme for pair-input computational predictions"; the
+             title here is PubMed's), read in full on Fable on 28 November 2026 (pages/f08a01aa6c2a404c). Quoted:
+             "pair-input methods tend to perform much better for test pairs that share components with a training
+             set than for those that do not. As a result, it is necessary to distinguish test pairs based on
+             their component-level overlap when evaluating performance"; "we propose that predictive performances
+             should be reported separately for each distinct test class". Every field read from the PubMed record
+             (PubMed connector, 28 November 2026) and confirmed against Europe PMC's core record on the same day
+             (same title, authors, volume, issue, pages and DOI). ALSO READ BY PASS draw_literature_b (28 November
+             2026), whose note is: The precedent for M5 of docs/drafts/held_out_draw_methods_2026-11-28.md (section 6
+             items 8 and 9): report by what a test item shares with the training set. "it is imperative to distinguish
+             distinct classes of test pairs, and we propose that predictive performances should be reported separately
+             for each distinct test class [...] In the case of protein-drug interaction prediction methods, one should
+             report four independent predictive performances"; "computational predictions [...] that are tested by
+             cross-validation on non-representative subsets should not be expected to generalize to the full test
+             populations" (final paragraphs; a letter with no numbered sections). FULL TEXT READ on Fable on 28
+             November 2026 in the author manuscript served by Europe PMC's full-text service (saved
+             f08a01aa6c2a404c.txt), whose title reads "A flaw in the typical evaluation scheme for pair-input
+             computational predictions"; the title above is the published one, from PubMed. The supplementary tables
+             that hold the numbers were not read. The PubMed record holds no abstract. Every field read from the
+             PubMed record and confirmed against Europe PMC on 28 November 2026 (PubMed abbreviates the pages as
+             1134-6) ALSO READ BY PASS draw_literature_c (28 November 2026), whose note is: Held: the full text, read
+             28 November 2026 from Europe PMC (PMC3531800, fullTextXML through experiments/read\_public\_page.py,
+             saved as data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/f08a01aa6c2a404c.txt) (author
+             manuscript; a letter, which PubMed holds without an abstract). "We found that pair-input methods tend to
+             perform much better for test pairs that share components with a training set than for those that do not"
+             and "we propose that predictive performances should be reported separately for each distinct test class".
+             PubMed gives the title as "Flaws in evaluation schemes for pair-input computational predictions"; the PMC
+             manuscript is headed "A flaw in the typical evaluation scheme for pair-input computational predictions".
+             Read for item 10 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md. Every field read from the PubMed
+             record (PubMed connector, 28 November 2026) and confirmed against the Europe PMC record the same day}
+}
+
+@article{nguyen2019phenotypes,
+  author  = {Nguyen, Phuong A. and Born, David A. and Deaton, Aimee M. and Nioi, Paul and Ward, Lucas D.},
+  title   = {Phenotypes associated with genes encoding drug targets are predictive of clinical trial side effects},
+  journal = {Nature Communications},
+  year    = {2019},
+  volume  = {10},
+  number  = {1},
+  pages   = {1579},
+  pmid    = {30952858},
+  doi     = {10.1038/s41467-019-09407-3},
+  note    = {Source for section 6 items 1 and 2 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md. FULL TEXT
+             HELD: Europe PMC fullTextXML of PMC6450952 (CC BY), read on Fable on 28 November 2026
+             (pages/4d635b090d60dd51). Quoted: "drug side effects are more likely to occur in organ systems where
+             there is genetic evidence of a link between the drug target and a phenotype involving that organ
+             system, compared to when there is no such genetic evidence (30.0 vs 19.2\%; OR = 1.80)" (abstract);
+             off-indication "from 15.6 to 22.4\% (OR = 1.55; 95\% CI = 1.45-1.66" (Results, Enrichment analysis);
+             "different drugs in the model often share target genes, resulting in shared genetic information
+             between the training and test sets", closed by "a custom leave-one-target-set-out cross-validation
+             procedure" (Results, Cross validation); "The one model of the six tested that did not cross-validate
+             (the model predicting mental side effects)" (same section); "Here we do not estimate the direction
+             of genetic effect (e.g., gain- or loss-of function) because this data is not available for the
+             majority of our genetic signals" (Discussion). Matching is at 21 MedDRA system organ classes, not at
+             symptom level. An Author Correction (PMID 31068582) corrects the colour key of Figure 2 only (its
+             PubMed abstract, read 28 November 2026). Every field read from the PubMed record (PubMed connector,
+             28 November 2026) and confirmed against Europe PMC's core record on the same day (same title,
+             authors, volume, issue, pages and DOI).}
+}
+
+@article{minikel2025sideeffects,
+  author  = {Minikel, Eric Vallabh and Nelson, Matthew R.},
+  title   = {Human genetic evidence enriched for side effects of approved drugs},
+  journal = {PLoS Genetics},
+  year    = {2025},
+  volume  = {21},
+  number  = {3},
+  pages   = {e1011638},
+  pmid    = {40163513},
+  doi     = {10.1371/journal.pgen.1011638},
+  note    = {Source for section 6 item 2 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md. FULL TEXT HELD:
+             Europe PMC fullTextXML of PMC11977994 (CC BY), read on Fable on 28 November 2026
+             (pages/f324c75e2e606d22). Quoted: "SEs were 2.0 times more likely to occur for drugs whose target
+             possessed human genetic evidence for a trait similar to the SE" (abstract); "our analysis does not
+             account for direction of effect, either of the drug (agonist vs. antagonist) or of the genetic
+             association. This is primarily due to a lack of annotations in the source databases we used"; "many
+             SEs that are genuinely drug-related will result from off-target and not on-target effects"; "genetic
+             evidence has relatively limited positive predictive value (PPV)" (all Discussion). Side effects are
+             SIDER's labelled ones, matched to traits by MeSH similarity of 0.9 or more. Every field read from
+             the PubMed record (PubMed connector, 28 November 2026) and confirmed against Europe PMC's core
+             record on the same day (same title, authors, volume, issue, pages and DOI).}
+}
+
+@article{duffy2020tissue,
+  author  = {Duffy, {\'A}ine and Verbanck, Marie and Dobbyn, Amanda and Won, Hong-Hee and Rein, Joshua L. and Forrest,
+             Iain S. and Nadkarni, Girish and Rocheleau, Ghislain and Do, Ron},
+  title   = {Tissue-specific genetic features inform prediction of drug side effects in clinical trials},
+  journal = {Science Advances},
+  year    = {2020},
+  volume  = {6},
+  number  = {37},
+  pages   = {eabb6242},
+  pmid    = {32917698},
+  doi     = {10.1126/sciadv.abb6242},
+  note    = {Source for section 6 item 2 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md. FULL TEXT HELD:
+             Europe PMC fullTextXML of PMC11206454 (CC BY-NC), saved 28 November 2026 (pages/18948341d27f015e);
+             only the abstract and the passages on the headline result were read, on Fable. Quoted: "drug target
+             genes with five genetic features---tissue specificity of gene expression, Mendelian associations,
+             phenotype- and tissue-level effects of genome-wide association (GWA) loci driven by eQTL, and
+             genetic constraint---confer a 2.6-fold greater risk of side effects, compared to genes without such
+             features" (abstract). The text has no occurrence of "agonist", "antagonist" or "direction of": it
+             does not analyse the sign of drug action. Every field read from the PubMed record (PubMed connector,
+             28 November 2026) and confirmed against Europe PMC's core record on the same day (same title,
+             authors, volume, issue, pages and DOI).}
+}
+
+@article{minikel2020lof,
+  author  = {Minikel, Eric Vallabh and Karczewski, Konrad J. and Martin, Hilary C. and Cummings, Beryl B. and Whiffin,
+             Nicola and Rhodes, Daniel and Alf{\"o}ldi, Jessica and Trembath, Richard C. and van Heel, David A. and
+             Daly, Mark J. and {Genome Aggregation Database Production Team} and {Genome Aggregation Database
+             Consortium} and Schreiber, Stuart L. and MacArthur, Daniel G.},
+  title   = {Evaluating drug targets through human loss-of-function genetic variation},
+  journal = {Nature},
+  year    = {2020},
+  volume  = {581},
+  number  = {7809},
+  pages   = {459--464},
+  pmid    = {32461653},
+  doi     = {10.1038/s41586-020-2267-z},
+  note    = {Source for section 6 item 2 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (timing: lifelong
+             loss against a drug). FULL TEXT HELD: Europe PMC fullTextXML of PMC7272226 (CC BY), read on Fable on
+             28 November 2026 (pages/0140d1aca6f47e16; the Discussion read in full, the rest searched). Quoted,
+             Discussion: "There may be several reasons why some genes apparently tolerate pharmacological
+             inhibition but not genetic inactivation. LoF variants in constitutive exons should affect all
+             tissues for life, whereas drugs differ in tissue distribution and timing and duration of use";
+             "Actions of small-molecule drugs may not map one-to-one onto genes". An Author Correction exists
+             (PMID 33536628, Nature 590:E56), not read: PubMed holds no abstract for it. Every field read from
+             the PubMed record (PubMed connector, 28 November 2026) and confirmed against Europe PMC's core
+             record on the same day (same title, authors, volume, issue, pages and DOI).}
+}
+
+@article{weiss2007rnai,
+  author  = {Weiss, William A. and Taylor, Stephen S. and Shokat, Kevan M.},
+  title   = {Recognizing and exploiting differences between {RNAi} and small-molecule inhibitors},
+  journal = {Nature Chemical Biology},
+  year    = {2007},
+  volume  = {3},
+  number  = {12},
+  pages   = {739--744},
+  pmid    = {18007642},
+  doi     = {10.1038/nchembio1207-739},
+  note    = {Source for section 6 item 2 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (loss of a
+             protein against inhibition of it). A commentary. FULL TEXT HELD: the PubMed Central page of
+             PMC2924165 (author manuscript), read in full on Fable on 28 November 2026 with
+             experiments/read\_public\_page.py (pages/5e3e80a575fbea36.html); Europe PMC's fullTextXML answered
+             500 and the PubMed connector returned no full text for it. Quoted: "In most cases, phenotypes do
+             typically align. However, when such experiments are not congruent, the lack of alignment may reflect
+             a true difference in biology between RNAi and pharmacological approaches"; "A protein treated with a
+             small-molecule inhibitor may still act as a scaffold for protein-protein interactions that would be
+             disrupted by siRNA treatment" (section Phenotypes do not always align); "The failure of concordance
+             between siRNA and inhibitor studies, as depicted in both of these examples, occurs infrequently but
+             has important implications in biology" (closing section). Europe PMC isOpenAccess N: quotation only.
+             Every field read from the PubMed record (PubMed connector, 28 November 2026) and confirmed against
+             Europe PMC's core record on the same day (same title, authors, volume, issue, pages and DOI).}
+}
+
+@article{knight2007chemicalgenetics,
+  author  = {Knight, Zachary A. and Shokat, Kevan M.},
+  title   = {Chemical genetics: where genetics and pharmacology meet},
+  journal = {Cell},
+  year    = {2007},
+  volume  = {128},
+  number  = {3},
+  pages   = {425--430},
+  pmid    = {17289560},
+  doi     = {10.1016/j.cell.2007.01.021},
+  note    = {Source for section 6 item 2 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md. An essay.
+             ABSTRACT ONLY (PubMed record, read on Fable on 28 November 2026; no PMC record, publisher page not
+             tried): "Genetics and pharmacology can elicit surprisingly different phenotypes despite targeting
+             the same protein. This Essay explores these unexpected differences and their implications for
+             biology and medicine." Nothing beyond that sentence is asserted from it. Every field read from the
+             PubMed record (PubMed connector, 28 November 2026) and confirmed against Europe PMC's core record on
+             the same day (same title, authors, volume, issue, pages and DOI).}
+}
+
+@article{carss2023safety,
+  author  = {Carss, Keren J. and Deaton, Aimee M. and Del Rio-Espinola, Alberto and Diogo, Doroth{\'e}e and Fielden,
+             Mark and Kulkarni, Diptee A. and Moggs, Jonathan and Newham, Peter and Nelson, Matthew R. and Sistare,
+             Frank D. and Ward, Lucas D. and Yuan, Jing},
+  title   = {Using human genetics to improve safety assessment of therapeutics},
+  journal = {Nature Reviews Drug Discovery},
+  year    = {2023},
+  volume  = {22},
+  number  = {2},
+  pages   = {145--162},
+  pmid    = {36261593},
+  doi     = {10.1038/s41573-022-00561-w},
+  note    = {Source for section 6 item 2 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md. A review.
+             ABSTRACT ONLY (PubMed record, read on Fable on 28 November 2026; no PMC record, publisher page not
+             tried): "Human genetic variants can be used as a model to anticipate the effect of lifelong
+             modulation of therapeutic targets and identify the potential risk for on-target adverse events."
+             Every field read from the PubMed record (PubMed connector, 28 November 2026) and confirmed against
+             Europe PMC's core record on the same day (same title, authors, volume, issue, pages and DOI).}
+}
+
+@article{kapoor2023leakage,
+  author  = {Kapoor, Sayash and Narayanan, Arvind},
+  title   = {Leakage and the reproducibility crisis in machine-learning-based science},
+  journal = {Patterns},
+  year    = {2023},
+  volume  = {4},
+  number  = {9},
+  pages   = {100804},
+  pmid    = {37720327},
+  pmcid   = {PMC10499856},
+  doi     = {10.1016/j.patter.2023.100804},
+  note    = {Source for section 6 items 1 and 3 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md. FULL TEXT
+             HELD: read in full on Fable on 28 November 2026 by the PubMed connector's full-text tool
+             (PMC10499856, CC BY), and saved from Europe PMC's fullTextXML (pages/aab2d4bcc58efe6f). Quoted, from
+             the taxonomy of leakage: L3.2 "Nonindependence between training and test samples constitutes
+             leakage, unless the scientific claim is about a distribution that has the same dependence
+             structure"; L3.3 "Sampling bias in the choice of test dataset can lead to data leakage [...]
+             selection bias, which entails choosing a non-representative subset of the dataset for evaluation";
+             L3 "The distribution of data on which the performance of an ML model is evaluated differs from the
+             distribution of data about which the scientific claims are made". PubMed gives the journal as
+             "Patterns (New York, N.Y.)". Every field read from the PubMed record (PubMed connector, 28 November
+             2026) and confirmed against Europe PMC's core record on the same day (same title, authors, volume,
+             issue, pages and DOI). ALSO READ BY PASS draw_literature_b (28 November 2026), whose note is: A taxonomy
+             of leakage; source for section 6 items 6, 8 and 9 of docs/drafts/held_out_draw_methods_2026-11-28.md.
+             "[L1.2] Pre-processing on training and test set. Using the entire dataset for any pre-processing steps
+             [...] results in leakage"; "[L3] Test set is not drawn from the distribution of scientific interest";
+             "[L3.2] Nonindependence between training and test samples constitutes leakage, unless the scientific
+             claim is about a distribution that has the same dependence structure"; "[L3.3] [...] selection bias,
+             which entails choosing a non-representative subset of the dataset for evaluation" (section "Toward a
+             solution: A taxonomy of data leakage"). FULL TEXT READ on Fable on 28 November 2026 from Europe PMC's
+             full-text service (saved aab2d4bcc58efe6f.txt). Open access, CC BY per Europe PMC's licence field. Every
+             field read from the PubMed record and confirmed against Europe PMC on 28 November 2026; year 2023 is the
+             issue date (8 September 2023), the electronic publication 4 August 2023}
+}
+
+@article{joeres2025datasail,
+  author  = {Joeres, Roman and Blumenthal, David B. and Kalinina, Olga V.},
+  title   = {Data splitting to avoid information leakage with {DataSAIL}},
+  journal = {Nature Communications},
+  year    = {2025},
+  volume  = {16},
+  number  = {1},
+  pages   = {3337},
+  pmid    = {40199913},
+  pmcid   = {PMC11978981},
+  doi     = {10.1038/s41467-025-58606-8},
+  note    = {Source for section 6 items 1 and 3 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (it also
+             bears on item 8, not read for that). FULL TEXT HELD: read on Fable on 28 November 2026 by the PubMed
+             connector's full-text tool (PMC11978981, CC BY; pages/PMC11978981\_joeres2025\_datasail.txt); the
+             main text read, the NP-hardness proof and Methods not. Quoted: "In identity-based splittings, the
+             similarity between molecules is not considered, whereas in similarity-based splittings, it is
+             accounted for"; fold sizes as a constraint, "respects the split fractions s\_i up to a relative
+             error"; "Feature vector-label pairs (x\_j, y\_j) with conflicting assignments for different data
+             points represented by x\_j are discarded"; "minimizing L(pi) as implemented in DataSAIL indeed leads
+             to harder splits" (Results); "DataSAIL's implementation also cannot handle similarities between
+             entities of different types, although the theoretical framework allows for that"; "will lead to
+             overly pessimistic results" when the inference data resemble the training data (Discussion). Every
+             field read from the PubMed record (PubMed connector, 28 November 2026) and confirmed against Europe
+             PMC's core record on the same day (same title, authors, volume, issue, pages and DOI). ALSO READ BY PASS
+             draw_literature_b (28 November 2026), whose note is: The leakage-minimising split by integer programming,
+             which is method M17 of docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 items 5 and 8).
+             "Overall, we observe that smaller values of L(pi) are associated with larger drops in test performance in
+             comparison to random splits [...] minimizing L(pi) as implemented in DataSAIL indeed leads to harder
+             splits" (Results, "Splitting biomolecular datasets"); "Which choice of sim is most appropriate depends on
+             the intended deployment scenario for the evaluated ML model" and, of unstratified splits, "may again lead
+             to overly pessimistic performance estimates" (Discussion); the problem is NP-hard and split fractions are
+             respected "up to a relative error" (Results, "The (k, R, C)-DataSAIL problem"). The authors present such
+             splits as the realistic evaluation for out-of-distribution use, which is the opposite emphasis to the
+             note's. FULL TEXT READ on Fable on 28 November 2026 from Europe PMC's full-text service (saved
+             3ac559a5dd9aec02.txt). An addendum exists (PMID 41688426, Nature Communications 2026) and was not read.
+             Open access, CC BY per Europe PMC's licence field. Every field read from the PubMed record and confirmed
+             against Europe PMC on 28 November 2026}
+}
+
+@article{saeb2017usecase,
+  author  = {Saeb, Sohrab and Lonini, Luca and Jayaraman, Arun and Mohr, David C. and Kording, Konrad P.},
+  title   = {The need to approximate the use-case in clinical machine learning},
+  journal = {GigaScience},
+  year    = {2017},
+  volume  = {6},
+  number  = {5},
+  pages   = {1--9},
+  pmid    = {28327985},
+  doi     = {10.1093/gigascience/gix019},
+  note    = {Source for section 6 item 3 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (grouped
+             splitting). FULL TEXT HELD: Europe PMC fullTextXML of PMC5441397 (CC BY), saved 28 November 2026
+             (pages/0aa8040872f142e4); the abstract and the Introduction (which the pass called Background) read
+             on Fable, the rest searched. Quoted: "the relationship between the training and the validation set
+             should mimic the relationship between the training set and the dataset expected for the clinical
+             use"; "record-wise CV often massively overestimates the prediction accuracy of the algorithms"
+             (abstract); "For CV to be valid, training and test sets need to be independent [30]. The definition
+             of independence, however, depends on the use-case scenario" (Introduction; corrected on commit, the
+             pass gave Background, and the saved text has no section of that name). Every field read from the PubMed record (PubMed connector, 28
+             November 2026) and confirmed against Europe PMC's core record on the same day (same title, authors,
+             volume, issue, pages and DOI).}
+}
+
+@article{moulton2004constrained,
+  author  = {Moulton, Lawrence H.},
+  title   = {Covariate-based constrained randomization of group-randomized trials},
+  journal = {Clinical Trials},
+  year    = {2004},
+  volume  = {1},
+  number  = {3},
+  pages   = {297--305},
+  pmid    = {16279255},
+  doi     = {10.1191/1740774504cn024oa},
+  note    = {Source for section 6 item 3 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (what a
+             constraint does to a randomisation of whole groups). ABSTRACT ONLY (PubMed record, read on Fable on
+             28 November 2026; no PMC record, publisher page not tried): "Simulation results indicate that this
+             method has good frequency properties, but some care may be needed not to overly constrain the
+             randomization. There is a trade-off between achieving good balance through a highly constrained
+             design, and jeopardizing the appearance of impartiality of the investigator and potentially
+             departing from the nominal Type I error." The paper is about balancing covariates across trial arms,
+             not about forced inclusion in a held-out set; it is carried over by analogy. PubMed gives the
+             journal as "Clinical trials (London, England)". Every field read from the PubMed record (PubMed
+             connector, 28 November 2026) and confirmed against Europe PMC's core record on the same day (same
+             title, authors, volume, issue, pages and DOI). ALSO READ BY PASS draw_literature_b (28 November 2026),
+             whose note is: Source for M7 and section 4 of docs/drafts/held_out_draw_methods_2026-11-28.md (section 6
+             items 5 and 7). "This article describes a procedure--random selection from a list of acceptable
+             allocations [...] Simulation results indicate that this method has good frequency properties, but some
+             care may be needed not to overly constrain the randomization. There is a trade-off between achieving good
+             balance through a highly constrained design, and jeopardizing the appearance of impartiality of the
+             investigator and potentially departing from the nominal Type I error" (abstract, PubMed 16279255, read 28
+             November 2026). ABSTRACT ONLY is held; the full text was not reached (no PubMed Central copy; Europe PMC
+             isOpenAccess N). Every field read from the PubMed record and confirmed against Europe PMC on 28 November
+             2026}
+}
+
+@article{li2016constrained,
+  author  = {Li, Fan and Lokhnygina, Yuliya and Murray, David M. and Heagerty, Patrick J. and DeLong, Elizabeth R.},
+  title   = {An evaluation of constrained randomization for the design and analysis of group-randomized trials},
+  journal = {Statistics in Medicine},
+  year    = {2016},
+  volume  = {35},
+  number  = {10},
+  pages   = {1565--1579},
+  pmid    = {26598212},
+  pmcid   = {PMC4826850},
+  doi     = {10.1002/sim.6813},
+  note    = {Source for section 6 item 3 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (the reference
+             distribution must obey the constraint the draw obeys). FULL TEXT HELD: the PubMed Central page of
+             PMC4826850 (author manuscript), saved 28 November 2026 with experiments/read\_public\_page.py
+             (pages/41aecef46fb7302c.html); the abstract, sections 3.3 and 4.5 read on Fable, the rest searched.
+             Quoted: "the unadjusted permutation test carries the desired type I error rate as long as the
+             candidate set size is not too small" (abstract); "This permutation test should be performed such
+             that only the constrained subset is used to calculate the permutational (sampling) distribution,
+             rather than using the entire randomization space"; "the adjusted permutation test carried an
+             inflated type I error rate under misspecification" (section 4.5). Europe PMC isOpenAccess N:
+             quotation only. Every field read from the PubMed record (PubMed connector, 28 November 2026) and
+             confirmed against Europe PMC's core record on the same day (same title, authors, volume, issue,
+             pages and DOI). ALSO READ BY PASS draw_literature_b, under the key li2016constrainedrandomization (28
+             November 2026), whose note is: Source for M7 and section 4 of
+             docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item 7). "the unadjusted permutation test
+             carries the desired type I error rate as long as the candidate set size is not too small [...] Finally,
+             we caution against the inappropriate specification of permutation distribution under constrained
+             randomization" (abstract, PubMed 26598212, read 28 November 2026). ABSTRACT ONLY is held: an author
+             manuscript is in PubMed Central (PMC4826850) but Europe PMC's full-text service answered HTTP 500 on 28
+             November 2026 and it was not read. Not open access (Europe PMC isOpenAccess N). Every field read from the
+             PubMed record and confirmed against Europe PMC on 28 November 2026; year 2016 is the issue date (10 May
+             2016), the electronic publication 23 November 2015}
+}
+
+@article{roberts2017crossvalidation,
+  author  = {Roberts, David R. and Bahn, Volker and Ciuti, Simone and Boyce, Mark S. and Elith, Jane and
+             Guillera-Arroita, Gurutzeta and Hauenstein, Severin and Lahoz-Monfort, Jos{\'e} J. and Schr{\"o}der,
+             Boris and Thuiller, Wilfried and Warton, David I. and Wintle, Brendan A. and Hartig, Florian and Dormann,
+             Carsten F.},
+  title   = {Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure},
+  journal = {Ecography},
+  year    = {2017},
+  volume  = {40},
+  number  = {8},
+  pages   = {913--929},
+  doi     = {10.1111/ecog.02881},
+  note    = {Source for section 6 item 3 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (what blocking
+             costs). ABSTRACT ONLY, read on Fable on 28 November 2026 in the Crossref record
+             (pages/dcb232e6d3bde8bc); the publisher's page was not tried. Quoted: "Blocking in space, time,
+             random effects or phylogenetic distance, while accounting for dependencies in the data, may also
+             unwittingly induce extrapolations by restricting the ranges or combinations of predictor variables
+             available for model training, thus overestimating interpolation errors"; "We recommend that block
+             cross-validation be used wherever dependence structures exist in a dataset". PubMed does not hold
+             this work: every field read from Crossref and confirmed against OpenAlex on 28 November 2026 (same
+             title, authors, journal, volume, issue, pages, year and DOI).}
+}
+
+@article{cameron2015practitioner,
+  author  = {Cameron, A. Colin and Miller, Douglas L.},
+  title   = {A Practitioner's Guide to Cluster-Robust Inference},
+  journal = {Journal of Human Resources},
+  year    = {2015},
+  volume  = {50},
+  number  = {2},
+  pages   = {317--372},
+  doi     = {10.3368/jhr.50.2.317},
+  note    = {Source for section 6 item 4 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (which rows form
+             a bootstrap unit; few units). FULL TEXT HELD in the authors' copy dated February 2015, from the
+             first author's page at cameron.econ.ucdavis.edu (pages/a2d6ef5622b5597e.pdf, read with
+             experiments/read\_public\_page.py on 28 November 2026); it is not the journal's typeset text, so
+             quotations give the authors' section numbers and no page. Sections IV, V and the start of VI read on
+             Fable, the rest searched. Quoted: "default standard errors can greatly overstate estimator
+             precision" (abstract); "we should think about clustering defined in a broad enough way to account
+             for that clustering"; "larger and fewer clusters have less bias but more variability [...] The
+             consensus is to be conservative and avoid bias and use bigger and more aggregate clusters when
+             possible, up to and including the point at which there is concern about having too few clusters"
+             (IV.A); "when clusters are non-nested, traditional cluster-robust inference can only deal with one
+             of the dimensions" (V); with few clusters, "confidence intervals that are too narrow" and, from
+             Bertrand, Duflo and Mullainathan, rejection rates ".063, .058, .080, and .115 for number of states
+             (G) equal to, respectively, 50, 20, 10 and 6" (VI). About regression coefficients, not AUPRC.
+             Crossref gives the first author as "Colin Cameron, A."; OpenAlex and the paper give A. Colin
+             Cameron. PubMed does not hold this work: every field read from Crossref and confirmed against
+             OpenAlex on 28 November 2026 (same title, authors, journal, volume, issue, pages, year and DOI).}
+}
+
+@article{owen2012bootstrapping,
+  author  = {Owen, Art B. and Eckles, Dean},
+  title   = {Bootstrapping data arrays of arbitrary order},
+  journal = {The Annals of Applied Statistics},
+  year    = {2012},
+  volume  = {6},
+  number  = {3},
+  pages   = {895--927},
+  doi     = {10.1214/12-AOAS547},
+  note    = {Source for section 6 item 4 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (dependence that
+             crosses bootstrap units). FULL TEXT HELD: the journal's electronic reprint on arXiv (1106.2125v3,
+             pages/2292aba23e87a87c.pdf, read with experiments/read\_public\_page.py on 28 November 2026); the
+             abstract and sections 1 and 3 read on Fable, the proofs not. Quoted: "naive bootstrap methods that
+             simply resample or reweight the observations as if they were IID [...] seriously underestimate the
+             true variance unless the only nonzero variance component is that of the highest order interaction"
+             (section 1); the product-weight bootstrap is "mildly conservative, meaning biased toward
+             overestimating the variance" (abstract). About the variance of a mean over crossed random effects,
+             not AUPRC. PubMed does not hold this work: every field read from Crossref and confirmed against
+             OpenAlex on 28 November 2026 (same title, authors, journal, volume, issue, pages, year and DOI).}
+}
+
+@article{abadie2022clustering,
+  author  = {Abadie, Alberto and Athey, Susan and Imbens, Guido W. and Wooldridge, Jeffrey M.},
+  title   = {When Should You Adjust Standard Errors for Clustering?},
+  journal = {The Quarterly Journal of Economics},
+  year    = {2022},
+  volume  = {138},
+  number  = {1},
+  pages   = {1--35},
+  doi     = {10.1093/qje/qjac038},
+  note    = {Source for section 6 item 4 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (the unit follows
+             the sampling or assignment mechanism). FULL TEXT HELD in the authors' arXiv copy 1710.02926v4 of 20
+             September 2022 (pages/dafaefd9a25e45d7.pdf, read with experiments/read\_public\_page.py on 28
+             November 2026), not the journal's typeset text; sections 1, 7 and 8 read on Fable, the derivations
+             not. Quoted: "it is the sampling process and the treatment assignment mechanism that solely
+             determine the correct level of clustering; the presence of cluster-level unobserved components of
+             the outcome variable becomes irrelevant for the choice of clustering level"; "The harm in clustering
+             in this case is that confidence intervals will be unnecessarily conservative, possibly by a wide
+             margin" (section 1); "With clustered assignment, one should cluster the standard errors at the level
+             of assignment" (section 7). Crossref dates the article issued and online 6 October 2022 and in print
+             15 December 2022, and OpenAlex gives 2022 as the year; it is volume 138, issue 1. Year and key
+             corrected on commit: the pass's entry gave 2023 under the key abadie2023clustering, and the issue
+             as of February 2023, which no saved record supports (pages/b32b43b8c532b23b and
+             pages/12cb6798c3865cac). PubMed does not hold this work: every field read from Crossref and
+             confirmed against OpenAlex on 28 November 2026 (same title, authors, journal, volume, issue, pages,
+             year and DOI).}
+}
+
+@article{ying2022roc,
+  author  = {Ying, Gui-Shuang and Maguire, Maureen G. and Glynn, Robert J. and Rosner, Bernard},
+  title   = {Tutorial on Biostatistics: Receiver-Operating Characteristic ({ROC}) Analysis for Correlated Eye Data},
+  journal = {Ophthalmic Epidemiology},
+  year    = {2022},
+  volume  = {29},
+  number  = {2},
+  pages   = {117--127},
+  pmid    = {33977829},
+  doi     = {10.1080/09286586.2021.1921226},
+  note    = {Source for section 6 item 4 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (a cluster
+             bootstrap for a ranking metric on clustered test rows). FULL TEXT HELD: the PubMed Central page of
+             PMC8586066 (author manuscript), saved 28 November 2026 with experiments/read\_public\_page.py
+             (pages/e9b5a84480271544.html); Europe PMC's fullTextXML answered 500. The abstract and Methods read
+             on Fable. Quoted: "For the bootstrap of correlated eye data, the same number of subjects as that in
+             a given sample are randomly selected with replacement. For each subject selected, all eligible eyes
+             are included in the bootstrapped sample" (Methods); "ignoring inter-eye correlation leads to
+             narrower 95\% CI with under-estimation dependent on magnitude of inter-eye correlation" (abstract).
+             Intervals for the AUC, naive against cluster bootstrap: 0.622-0.792 against 0.614-0.797 at inter-eye
+             kappa 0.13; 0.769-0.835 against 0.755-0.845 at kappa 0.98 (abstract). For the area under the ROC
+             curve, not AUPRC. Europe PMC isOpenAccess N: quotation only. Every field read from the PubMed record
+             (PubMed connector, 28 November 2026) and confirmed against Europe PMC's core record on the same day
+             (same title, authors, volume, issue, pages and DOI).}
+}
+
+@article{bouwmeester2013clustered,
+  author  = {Bouwmeester, W. and Moons, K. G. M. and Kappen, T. H. and van Klei, W. A. and Twisk, J. W. R. and
+             Eijkemans, M. J. C. and Vergouwe, Y.},
+  title   = {Internal validation of risk models in clustered data: a comparison of bootstrap schemes},
+  journal = {American Journal of Epidemiology},
+  year    = {2013},
+  volume  = {177},
+  number  = {11},
+  pages   = {1209--1217},
+  pmid    = {23660796},
+  doi     = {10.1093/aje/kws396},
+  note    = {Source for section 6 item 4 of docs/drafts/held\_out\_draw\_methods\_2026-11-28.md (resampling rows
+             against resampling clusters). ABSTRACT ONLY (PubMed record, read on Fable on 28 November 2026; no
+             PMC record, publisher page not tried): "Resampling of only patients or only clusters showed accurate
+             estimates of optimism in model performance. The 2-step approach overestimated the optimism in model
+             performance. If the number of centers or intraclass correlation coefficient was high, resampling of
+             clusters showed more accurate estimates than resampling of patients." About the optimism of a
+             model's performance, not its standard error. PubMed gives the authors by initials only. Every field
+             read from the PubMed record (PubMed connector, 28 November 2026) and confirmed against Europe PMC's
+             core record on the same day (same title, authors, volume, issue, pages and DOI).}
+}
+
+@article{varma2006biascv,
+  author  = {Varma, Sudhir and Simon, Richard},
+  title   = {Bias in error estimation when using cross-validation for model selection},
+  journal = {BMC Bioinformatics},
+  year    = {2006},
+  volume  = {7},
+  pages   = {91},
+  pmid    = {16504092},
+  pmcid   = {PMC1397873},
+  doi     = {10.1186/1471-2105-7-91},
+  note    = {Nested cross-validation; source for M3 (nested calibration) of
+             docs/drafts/held_out_draw_methods_2026-11-28.md, section 6 item 6. "Proper use of CV for estimating true
+             error of a classifier developed using a well defined algorithm requires that all steps of the algorithm,
+             including classifier parameter tuning, be repeated in each CV loop. A nested CV procedure provides an
+             almost unbiased estimate of the true error" (Abstract, Conclusion). On the cost of a smaller inner
+             training set: "The mean nested CV error estimate is a slight overestimate of the true error (54.2%
+             compared to 50.0%), since the classifier used in each nested CV iteration is based on 39 samples, while
+             the classifier used on the test set is trained on 40 samples" (Results, "Nested CV with shrunken
+             centroids and SVM"). FULL TEXT READ on Fable on 28 November 2026 from Europe PMC's full-text service
+             (saved 376cbb34734c73a9.txt). Open access, CC BY per Europe PMC's licence field. Every field read from
+             the PubMed record and confirmed against Europe PMC on 28 November 2026}
+}
+
+@article{cawley2010overfitting,
+  author  = {Cawley, Gavin C. and Talbot, Nicola L. C.},
+  title   = {On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation},
+  journal = {Journal of Machine Learning Research},
+  year    = {2010},
+  volume  = {11},
+  pages   = {2079--2107},
+  url     = {https://www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf},
+  note    = {Source for M3 of docs/drafts/held_out_draw_methods_2026-11-28.md, section 6 item 6. "In order to avoid
+             this bias, model selection must be treated as an integral part of the model fitting process and performed
+             afresh every time a model is fitted to a new sample of data" (section 1); "model selection should be
+             viewed as an integral part of the model fitting procedure, and should be conducted independently in each
+             trial in order to prevent selection bias" (section 6). FULL TEXT READ on Fable on 28 November 2026 from
+             the publisher's PDF at www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf (saved db01ac8fabef3064.pdf).
+             NOT IN PUBMED, AND NOT IN CROSSREF: the journal registers no DOIs (a Crossref search on 28 November 2026
+             returned other works only). Fields are from the article's own header ("Journal of Machine Learning
+             Research 11 (2010) 2079-2107", "Submitted 10/09; Revised 3/10; Published 7/10") confirmed against
+             OpenAlex (volume 11, pages 2079-2107; OpenAlex's "issue 70" is the journal's paper number and its
+             identifier 10.5555/1756006.1859921 is an ACM Digital Library handle, not a Crossref DOI). dblp.org
+             answered HTTP 202 to the reader, which is a refusal, so dblp was not read. Peer-reviewed journal (action
+             editor named in the header). The url field was added on commit: it is the address the pass read, named
+             above and in the saved page's record, and the entry had no locator, which this file's bibliography test
+             asks of every record}
+}
+
+@article{ambroise2002selectionbias,
+  author  = {Ambroise, Christophe and McLachlan, Geoffrey J.},
+  title   = {Selection bias in gene extraction on the basis of microarray gene-expression data},
+  journal = {Proceedings of the National Academy of Sciences of the United States of America},
+  year    = {2002},
+  volume  = {99},
+  number  = {10},
+  pages   = {6562--6566},
+  pmid    = {11983868},
+  pmcid   = {PMC124442},
+  doi     = {10.1073/pnas.102102699},
+  note    = {Source for M3 of docs/drafts/held_out_draw_methods_2026-11-28.md, section 6 item 6. "There is no
+             allowance because the rule is either tested on tissue samples that were used in the first instance to
+             select the genes being used in the rule or because the cross-validation of the rule is not external to
+             the selection process [...] We describe how in practice the selection bias can be assessed and corrected
+             for by either performing a cross-validation or applying the bootstrap external to the selection process"
+             (abstract, PubMed 11983868, read 28 November 2026). ABSTRACT ONLY is held: the full text is in PubMed
+             Central (PMC124442) but Europe PMC's full-text service answered HTTP 500 on 28 November 2026 and it was
+             not read. Every field read from the PubMed record and confirmed against Europe PMC on 28 November 2026}
+}
+
+@article{morgan2012rerandomization,
+  author  = {Morgan, Kari Lock and Rubin, Donald B.},
+  title   = {Rerandomization to improve covariate balance in experiments},
+  journal = {The Annals of Statistics},
+  year    = {2012},
+  volume  = {40},
+  number  = {2},
+  pages   = {1263--1282},
+  doi     = {10.1214/12-AOS1008},
+  note    = {The founding paper on rerandomisation with a pre-specified criterion; source for 9.35, M4, M7 and section
+             4 of docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item 7). "We only advocate
+             rerandomization if the decision to rerandomize or not is based on a pre-specified criterion" (section 1);
+             "(6) Analyze the results using a randomization test, keeping only simulated randomizations that satisfy
+             the balance criterion specified in Step (2)" (section 2.1); Theorem 2.1 gives unbiasedness only for equal
+             group sizes and a criterion symmetric in the groups, and "if the treatment groups are of unequal size,
+             tau-hat will not necessarily be an unbiased estimate after rerandomization" (section 2.3); "The chosen pa
+             must leave enough acceptable randomizations to perform a randomization test" (section 2.2). So its
+             unbiasedness result does NOT transfer to a one-seventh held-out draw gated by a one-sided ceiling. FULL
+             TEXT READ on Fable on 28 November 2026 in the Institute of Mathematical Statistics' typeset copy on arXiv
+             (1207.5625v1, which carries the journal header "The Annals of Statistics 2012, Vol. 40, No. 2, 1263-1282"
+             and the DOI; saved 4dbf8197ef9f57a8.pdf). NOT IN PUBMED: fields from Crossref confirmed against OpenAlex
+             on 28 November 2026 (OpenAlex agrees on volume, issue and pages but gives the year 2011 and the title of
+             the SSRN version; Crossref's issued date is 2012-04 and the article's own header reads 2012, which is
+             used)}
+}
+
+@article{li2018asymptoticrerandomization,
+  author  = {Li, Xinran and Ding, Peng and Rubin, Donald B.},
+  title   = {Asymptotic theory of rerandomization in treatment-control experiments},
+  journal = {Proceedings of the National Academy of Sciences of the United States of America},
+  year    = {2018},
+  volume  = {115},
+  number  = {37},
+  pages   = {9157--9162},
+  pmid    = {30150408},
+  pmcid   = {PMC6140533},
+  doi     = {10.1073/pnas.1808191115},
+  note    = {Source for the truncated-normal arithmetic of section 4 of
+             docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item 7). "Rerandomization discards
+             randomizations that do not satisfy a predetermined covariate balance criterion [...] a non-Gaussian
+             asymptotic distribution for this estimator, specifically a linear combination of a Gaussian random
+             variable and truncated Gaussian random variables. This distribution follows because rerandomization
+             affects only the projection of potential outcomes onto the covariate space but does not affect the
+             corresponding orthogonal residuals" (abstract, PubMed 30150408, read 28 November 2026). THE PEER-REVIEWED
+             TEXT HELD IS THE ABSTRACT ONLY: Europe PMC's full-text service timed out and then answered HTTP 500, the
+             PubMed connector's full-text tool returned "PMC sent no full text for PMC6140533", and pnas.org answered
+             HTTP 403 (a refusal, respected). The authors' arXiv version 1604.00698v4 (12 August 2017, not the
+             journal's typesetting; saved ee31e556f23698cf.pdf) was read in its place and says "the asymptotic
+             distribution in (2) is symmetric around 0, implying that tau-hat_Y is asymptotically unbiased" (section
+             3) and "Neyman (1923)'s interval is not accurate if rerandomization is used, except in an asymptotic
+             conservative sense" (section 2); quote those two only as the authors' version. Not open access (Europe
+             PMC isOpenAccess N). Every field read from the PubMed record and confirmed against Europe PMC on 28
+             November 2026; year 2018 is the issue date (11 September 2018), the electronic publication 27 August
+             2018}
+}
+
+@article{ivers2012allocation,
+  author  = {Ivers, Noah M. and Halperin, Ilana J. and Barnsley, Jan and Grimshaw, Jeremy M. and Shah, Baiju R. and
+             Tu, Karen and Upshur, Ross and Zwarenstein, Merrick},
+  title   = {Allocation techniques for balance at baseline in cluster randomized trials: a methodological review},
+  journal = {Trials},
+  year    = {2012},
+  volume  = {13},
+  pages   = {120},
+  pmid    = {22853820},
+  pmcid   = {PMC3503622},
+  doi     = {10.1186/1745-6215-13-120},
+  note    = {A review; source for M2, M7 and section 4 of docs/drafts/held_out_draw_methods_2026-11-28.md (section 6
+             items 5 and 7). On a deterministic balancing rule: commentators "warn against the use of minimization
+             mainly due to higher risk of selection bias that comes with predictability of deterministic assignment
+             [...] A random component may be added to the minimization procedure" (section "Minimization"). On a small
+             acceptable set: "Over-constraint due to strict balancing requirements that result in very few eligible
+             allocations may force certain clusters together [...] the allocation is no longer truly random and this
+             situation may invite skepticism regarding active manipulation by the investigator" (section
+             "Covariate-constrained randomization"). FULL TEXT READ on Fable on 28 November 2026 from Europe PMC's
+             full-text service (saved 0600f0a4622d8f79.txt). Open access, CC BY per Europe PMC's licence field. Every
+             field read from the PubMed record and confirmed against Europe PMC on 28 November 2026}
+}
+
+@article{bruhn2009pursuit,
+  author  = {Bruhn, Miriam and McKenzie, David},
+  title   = {In Pursuit of Balance: Randomization in Practice in Development Field Experiments},
+  journal = {American Economic Journal: Applied Economics},
+  year    = {2009},
+  volume  = {1},
+  number  = {4},
+  pages   = {200--232},
+  doi     = {10.1257/app.1.4.200},
+  note    = {Source for section 4 of docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item 7). "for very
+             persistent outcome variables, and in smaller samples, pair-wise matching and stratification perform best
+             and appear to dominate the rerandomization methods commonly used in practice" (abstract, read on the
+             publisher's article page www.aeaweb.org/articles?id=10.1257/app.1.4.200 on 28 November 2026; saved
+             1d7f229d20d9e12a.html). ABSTRACT ONLY is held; the full text was not read. Weak support, one abstract
+             about field experiments. NOT IN PUBMED: fields from Crossref confirmed against OpenAlex on 28 November
+             2026}
+}
+
+@article{bernett2024cracking,
+  author  = {Bernett, Judith and Blumenthal, David B. and List, Markus},
+  title   = {Cracking the black box of deep sequence-based protein-protein interaction prediction},
+  journal = {Briefings in Bioinformatics},
+  year    = {2024},
+  volume  = {25},
+  number  = {2},
+  pages   = {bbae076},
+  pmid    = {38446741},
+  pmcid   = {PMC10939362},
+  doi     = {10.1093/bib/bbae076},
+  note    = {Source for section 4, M15 to M17 and M5 of docs/drafts/held_out_draw_methods_2026-11-28.md (section 6
+             items 8 and 9). "if pairwise sequence similarities are minimized between disjoint training and test sets,
+             performance is random" (Introduction); "Notably, all training dataset sizes were approximately halved
+             because of the partitioning strategy" (Results, "Partitioning tests"), so a fall after such a partition
+             mixes less leakage with less training; "we advocate that any improvements should be reported relative to
+             baseline methods" (Abstract). FULL TEXT READ on Fable on 28 November 2026 from Europe PMC's full-text
+             service (saved fd77493107f40c3b.txt). Open access, CC BY per Europe PMC's licence field. Every field read
+             from the PubMed record and confirmed against Europe PMC on 28 November 2026; the PubMed record gives no
+             page range, and bbae076 is the article number Europe PMC gives ALSO READ BY PASS draw_literature_c (28
+             November 2026), whose note is: Held: the full text, read 28 November 2026 from Europe PMC (PMC10939362,
+             fullTextXML through experiments/read\_public\_page.py, saved as
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/fd77493107f40c3b.txt). "When data
+             leakage is avoided by minimizing sequence similarities between training and test set, performances become
+             random. Moreover, baseline models directly leveraging sequence similarity and network topology show good
+             performances at a fraction of the computational cost. Thus, we advocate that any improvements should be
+             reported relative to baseline methods in the future" (abstract, confirmed in the full text). Read for
+             item 10 of the held-out draw note. Every field read from the PubMed record (PubMed connector, 28 November
+             2026) and confirmed against the Europe PMC record the same day (Europe PMC supplies the article number as
+             the page, which PubMed leaves empty)}
+}
+
+@article{sheridan2013timesplit,
+  author  = {Sheridan, Robert P.},
+  title   = {Time-split cross-validation as a method for estimating the goodness of prospective prediction},
+  journal = {Journal of Chemical Information and Modeling},
+  year    = {2013},
+  volume  = {53},
+  number  = {4},
+  pages   = {783--790},
+  pmid    = {23521722},
+  doi     = {10.1021/ci400084k},
+  note    = {Source for section 4 of docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item 8): a split can
+             be too easy or too hard for the intended use. "This estimate of predictivity can be optimistic or
+             pessimistic compared to true prospective prediction, depending how compounds in the test set are
+             selected. Here, we show that time-split selection gives an R(2) that is more like that of true
+             prospective prediction than the R(2) from random selection (too optimistic) or from our analog of
+             leave-class-out selection (too pessimistic)" (abstract, PubMed 23521722, read 28 November 2026). ABSTRACT
+             ONLY is held; the full text was not reached (ACS, no PubMed Central copy; Europe PMC isOpenAccess N). The
+             author is at Merck Research Laboratories. Every field read from the PubMed record and confirmed against
+             Europe PMC on 28 November 2026}
+}
+
+@article{sundar2020debiasing,
+  author  = {Sundar, Vikram and Colwell, Lucy},
+  title   = {The Effect of Debiasing Protein-Ligand Binding Data on Generalization},
+  journal = {Journal of Chemical Information and Modeling},
+  year    = {2020},
+  volume  = {60},
+  number  = {1},
+  pages   = {56--62},
+  pmid    = {31825609},
+  doi     = {10.1021/acs.jcim.9b00415},
+  note    = {Source for the rejection of M15 to M17 in docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item
+             8). "We first confirm that models perform better for randomly split held-out sets than for distant
+             held-out sets. We then debias the data and find, surprisingly, that debiasing typically reduces the
+             ability of models to make accurate predictions for distant held-out test sets and that model performance
+             measured after debiasing is not representative of the ability of a model to generalize. These results
+             suggest that debiasing reduces the information available to a model" (abstract, PubMed 31825609, read 28
+             November 2026). ABSTRACT ONLY is held; the full text was not reached (ACS, no PubMed Central copy; Europe
+             PMC isOpenAccess N). Every field read from the PubMed record and confirmed against Europe PMC on 28
+             November 2026; year 2020 is the issue date (27 January 2020), the electronic publication 24 December
+             2019}
+}
+
+@article{wallach2018memorization,
+  author  = {Wallach, Izhar and Heifets, Abraham},
+  title   = {Most Ligand-Based Classification Benchmarks Reward Memorization Rather than Generalization},
+  journal = {Journal of Chemical Information and Modeling},
+  year    = {2018},
+  volume  = {58},
+  number  = {5},
+  pages   = {916--932},
+  pmid    = {29698607},
+  doi     = {10.1021/acs.jcim.7b00403},
+  note    = {Source for section 4 of docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item 8): a redundancy
+             statistic of the split goes with the measured performance. "the amount of AVE bias strongly correlates
+             with the performance of ligand-based predictive methods irrespective of the predicted property, chemical
+             fingerprint, similarity measure, or previously applied unbiasing techniques" (abstract, PubMed 29698607,
+             read 28 November 2026). AVE is computed from the active and inactive labels, so it is not a label-free
+             statistic of the kind decision 9.35 gates on. ABSTRACT ONLY is held; the full text was not reached (ACS,
+             no PubMed Central copy; Europe PMC isOpenAccess N). Both authors are at Atomwise Inc., a company selling
+             virtual-screening models. Every field read from the PubMed record and confirmed against Europe PMC on 28
+             November 2026 ALSO READ BY PASS draw_literature_c, under the key wallach2018most (28 November 2026),
+             whose note is: Held: the abstract only (not in PubMed Central). "Undetected overfitting can occur when
+             there are significant redundancies between training and validation data" and "the previously reported
+             performance of most ligand-based methods can be explained by overfitting to benchmarks rather than good
+             prospective accuracy" (abstract, Europe PMC record saved as pages/53ab25ad89a8d55c.txt). Read for item 10
+             of the held-out draw note. Every field read from the PubMed record (PubMed connector, 28 November 2026)
+             and confirmed against the Europe PMC record the same day}
+}
+
+@article{martin2012rationalselection,
+  author  = {Martin, Todd M. and Harten, Paul and Young, Douglas M. and Muratov, Eugene N. and Golbraikh, Alexander
+             and Zhu, Hao and Tropsha, Alexander},
+  title   = {Does rational selection of training and test sets improve the outcome of {QSAR} modeling?},
+  journal = {Journal of Chemical Information and Modeling},
+  year    = {2012},
+  volume  = {52},
+  number  = {10},
+  pages   = {2570--2578},
+  pmid    = {23030316},
+  doi     = {10.1021/ci300338w},
+  note    = {Source for section 4 of docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item 8): choosing the
+             test set by a property of the split moves the test statistic without moving predictive power. "models
+             based on rational division methods generate better statistical results for the test sets than models
+             based on random division, but the predictive power of both types of models are comparable" (abstract,
+             PubMed 23030316, read 28 November 2026). ABSTRACT ONLY is held; the full text was not reached (ACS, no
+             PubMed Central copy; Europe PMC isOpenAccess N). Every field read from the PubMed record and confirmed
+             against Europe PMC on 28 November 2026}
+}
+
+@inproceedings{sogaard2021randomsplits,
+  author    = {S{\o}gaard, Anders and Ebert, Sebastian and Bastings, Jasmijn and Filippova, Katja},
+  title     = {We Need To Talk About Random Splits},
+  booktitle = {Proceedings of the 16th Conference of the European Chapter of the Association for Computational
+             Linguistics: Main Volume},
+  year      = {2021},
+  pages     = {1823--1832},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2021.eacl-main.156},
+  note      = {A peer-reviewed conference paper (EACL 2021, main volume); it QUALIFIES section 4 of
+             docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item 8), where a leakage-minimising draw is
+             called biased downward. "We show that random splits consistently over-estimate performance at test time"
+             (section 1); "While adversarial splits are very challenging, results on adversarial splits are more
+             optimistic than on new samples in 4/7 cases" (section 3); "In the absence of multiple held-out samples,
+             using biased splits better approximates real-world performance and can help determine what data
+             characteristics affect performance" (Discussion). Its tasks are language-processing tasks, so it bears on
+             the note by analogy. FULL TEXT READ on Fable on 28 November 2026 from the ACL Anthology PDF
+             aclanthology.org/2021.eacl-main.156.pdf (saved fee0e52a9d248eb9.pdf). NOT IN PUBMED: fields from Crossref
+             confirmed against OpenAlex on 28 November 2026}
+}
+
+@article{sheridan2004similarity,
+  author  = {Sheridan, Robert P. and Feuston, Bradley P. and Maiorov, Vladimir N. and Kearsley, Simon K.},
+  title   = {Similarity to molecules in the training set is a good discriminator for prediction accuracy in {QSAR}},
+  journal = {Journal of Chemical Information and Computer Sciences},
+  year    = {2004},
+  volume  = {44},
+  number  = {6},
+  pages   = {1912--1928},
+  pmid    = {15554660},
+  doi     = {10.1021/ci049782w},
+  note    = {Source for M5 of docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item 9): the number of
+             training neighbours discriminates accuracy. "two seem useful: the similarity of the molecule to be
+             predicted to the nearest molecule in the training set and/or the number of neighbors in the training set,
+             where neighbors are those more similar than a user-chosen cutoff. The molecules with the highest
+             similarity and/or the most neighbors are the best-predicted" (abstract, PubMed 15554660, read 28 November
+             2026). ABSTRACT ONLY is held; the full text was not reached (ACS, no PubMed Central copy; Europe PMC
+             isOpenAccess N). The authors are at Merck Research Laboratories. Every field read from the PubMed record
+             and confirmed against Europe PMC on 28 November 2026}
+}
+
+@article{sheridan2012threedimensions,
+  author  = {Sheridan, Robert P.},
+  title   = {Three useful dimensions for domain applicability in {QSAR} models using random forest},
+  journal = {Journal of Chemical Information and Modeling},
+  year    = {2012},
+  volume  = {52},
+  number  = {3},
+  pages   = {814--823},
+  pmid    = {22385389},
+  doi     = {10.1021/ci300004n},
+  note    = {Source for the caveat of M5 in docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item 9), that
+             an exposure gradient is not a leakage-corrected estimate. "More recent work in the field has indicated
+             that other parameters might be equally or more important than similarity"; one of the two it adds is "the
+             prediction itself (certain ranges of activity are intrinsically easier to predict than others)"
+             (abstract, PubMed 22385389, read 28 November 2026). ABSTRACT ONLY is held; the full text was not reached
+             (ACS, no PubMed Central copy; Europe PMC isOpenAccess N). Every field read from the PubMed record and
+             confirmed against Europe PMC on 28 November 2026}
+}
+
+@article{hanczar2010smallsampleroc,
+  author  = {Hanczar, Blaise and Hua, Jianping and Sima, Chao and Weinstein, John and Bittner, Michael and Dougherty,
+             Edward R.},
+  title   = {Small-sample precision of {ROC}-related estimates},
+  journal = {Bioinformatics},
+  year    = {2010},
+  volume  = {26},
+  number  = {6},
+  pages   = {822--830},
+  pmid    = {20130029},
+  doi     = {10.1093/bioinformatics/btq037},
+  note    = {Source for the thin strata of M5 in docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item 9).
+             "(i) for small samples the root mean square differences of the estimated and true metrics are
+             considerable; (ii) even for large samples, there is only weak correlation between the true and estimated
+             metrics" (abstract, PubMed 20130029, read 28 November 2026). It is about the area under the ROC curve;
+             the project's reading is an AUPRC, for which no source was read. ABSTRACT ONLY is held; the full text was
+             not reached (Europe PMC isOpenAccess N, no PubMed Central copy). Every field read from the PubMed record
+             and confirmed against Europe PMC on 28 November 2026}
+}
+
+@article{burke2015subgroup,
+  author  = {Burke, James F. and Sussman, Jeremy B. and Kent, David M. and Hayward, Rodney A.},
+  title   = {Three simple rules to ensure reasonably credible subgroup analyses},
+  journal = {BMJ},
+  year    = {2015},
+  volume  = {351},
+  pages   = {h5651},
+  pmid    = {26537915},
+  pmcid   = {PMC4632208},
+  doi     = {10.1136/bmj.h5651},
+  note    = {Source for M5 being descriptive, with one gradient per side, in
+             docs/drafts/held_out_draw_methods_2026-11-28.md (section 6 item 9). "A positive, hypothesis testing
+             analysis can directly influence patient care whereas a positive hypothesis generating analysis only calls
+             for confirmatory research" (introductory text); "Even under optimal circumstances, a subgroup analysis of
+             a categorical variable will rarely have greater than 50% statistical power to detect a moderate subgroup
+             effect, and more often is closer to 20%" (Rule of thumb 1); "Rarely should more than one to two primary
+             categorical subgroup analyses be performed" (Rule of thumb 2); "testing a continuous variable [...] along
+             its continuum will substantially improve statistical power" (Rule of thumb 3). About clinical trials, so
+             it bears on strata of a held-out set by analogy. FULL TEXT READ on Fable on 28 November 2026 from Europe
+             PMC's full-text service (saved 895aee68ccc94514.txt). Open access, CC BY-NC per Europe PMC's licence
+             field. Every field read from the PubMed record and confirmed against Europe PMC on 28 November 2026}
+}
+
+@article{chatterjee2023improving,
+  author  = {Chatterjee, Ayan and Walters, Robin and Shafi, Zohair and Ahmed, Omair Shafi and Sebek, Michael and Gysi,
+             Deisy and Yu, Rose and Eliassi-Rad, Tina and Barab{\'a}si, Albert-L{\'a}szl{\'o} and Menichetti, Giulia},
+  title   = {Improving the generalizability of protein-ligand binding predictions with AI-Bind},
+  journal = {Nat Commun},
+  year    = {2023},
+  volume  = {14},
+  number  = {1},
+  pages   = {1989},
+  doi     = {10.1038/s41467-023-37572-z},
+  pmid    = {37031187},
+  note    = {Held: the full text, read 28 November 2026 from Europe PMC (PMC10082765, fullTextXML through
+             experiments/read\_public\_page.py, saved as
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/c2308d40c0f541d9.txt). A degree-only
+             configuration model matches a deep model under cross-validation: "the top-performing DeepPurpose
+             architecture, Transformer-CNN, achieves AUROC of 0.86 ($\pm$0.005) and AUPRC of 0.64 ($\pm$0.009). At the
+             same time, the network configuration model on the same data achieves an AUROC of 0.86 ($\pm$0.005) and
+             AUPRC of 0.61 ($\pm$0.009)" and "we must use inductive testing to evaluate the true performance of ML
+             models" (Results). Read for item 10 of the held-out draw note. Every field read from the PubMed record
+             (PubMed connector, 28 November 2026) and confirmed against the Europe PMC record the same day}
+}
+
+@article{vanlaarhoven2013predicting,
+  author  = {van Laarhoven, Twan and Marchiori, Elena},
+  title   = {Predicting Drug-Target Interactions for New Drug Compounds Using a Weighted Nearest Neighbor Profile},
+  journal = {PLoS One},
+  year    = {2013},
+  volume  = {8},
+  number  = {6},
+  pages   = {e66952},
+  doi     = {10.1371/journal.pone.0066952},
+  pmid    = {23840562},
+  note    = {Held: the full text, read 28 November 2026 from Europe PMC (PMC3694117, fullTextXML through
+             experiments/read\_public\_page.py, saved as
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/1422cfedafd44c70.txt). "We show that a
+             simple weighted nearest neighbor procedure is highly effective for this task" (abstract); the paper also
+             shows a constant profile ("Const") scoring well through a bias in the data. Read for item 10 of the
+             held-out draw note. Every field read from the PubMed record (PubMed connector, 28 November 2026) and
+             confirmed against the Europe PMC record the same day}
+}
+
+@article{ahlmanneltze2025deep,
+  author  = {Ahlmann-Eltze, Constantin and Huber, Wolfgang and Anders, Simon},
+  title   = {Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines},
+  journal = {Nat Methods},
+  year    = {2025},
+  volume  = {22},
+  number  = {8},
+  pages   = {1657--1661},
+  doi     = {10.1038/s41592-025-02772-6},
+  pmid    = {40759747},
+  note    = {Held: the full text, read 28 November 2026 from Europe PMC (PMC12328236, fullTextXML through
+             experiments/read\_public\_page.py, saved as
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/dc5ccf62cb51d301.txt). "None
+             outperformed the baselines, which highlights the importance of critical benchmarking in directing and
+             evaluating method development" (abstract). Read for item 10 of the held-out draw note. Every field read
+             from the PubMed record (PubMed connector, 28 November 2026) and confirmed against the Europe PMC record
+             the same day}
+}
+
+@article{laska1989testing,
+  author  = {Laska, E M and Meisner, M J},
+  title   = {Testing whether an identified treatment is best},
+  journal = {Biometrics},
+  year    = {1989},
+  volume  = {45},
+  number  = {4},
+  pages   = {1139--1151},
+  doi     = {10.2307/2531766},
+  pmid    = {2611321},
+  note    = {Held: the abstract only (not in PubMed Central). "The min test is defined to be the alpha-level procedure
+             that rejects the null hypothesis that the identified treatment is not best when, for all i, Si rejects
+             the one-sided hypothesis, at the alpha-level, that the identified treatment is not better than the ith
+             treatment" and "regardless of their covariance structure the min test is an optimal alpha-level test"
+             (abstract, Europe PMC record saved as pages/64dd90adc1b894e5.txt). PubMed holds no DOI for this record;
+             the DOI is Europe PMC's. Read for item 10 of the held-out draw note: testing a model against each of K
+             baselines at level alpha is a level-alpha test for any K. Every field read from the PubMed record (PubMed
+             connector, 28 November 2026) and confirmed against the Europe PMC record the same day}
+}
+
+@article{chuangstein2007challenge,
+  author  = {Chuang-Stein, Christy and Stryszak, Paul and Dmitrienko, Alex and Offen, Walter},
+  title   = {Challenge of multiple co-primary endpoints: a new approach},
+  journal = {Stat Med},
+  year    = {2007},
+  volume  = {26},
+  number  = {6},
+  pages   = {1181--1192},
+  doi     = {10.1002/sim.2604},
+  pmid    = {16927251},
+  note    = {Held: the abstract only (not in PubMed Central). "This requirement, rooted in the intersection-union (IU)
+             test, has led many researchers to increase the study sample size to make up for the reduction in the
+             statistical power at the study level" (abstract, Europe PMC record saved as pages/219c8a854c176355.txt).
+             Read for item 10 of the held-out draw note: a further must-win comparison costs power, not level. Every
+             field read from the PubMed record (PubMed connector, 28 November 2026) and confirmed against the Europe
+             PMC record the same day}
+}
+
+@article{schoenen2024impact,
+  author  = {Schoenen, Stefanie and Heussen, Nicole and Verbeeck, Johan and Hilgers, Ralf-Dieter},
+  title   = {The impact of allocation bias on test decisions in clinical trials with multiple endpoints using multiple
+             testing strategies},
+  journal = {BMC Med Res Methodol},
+  year    = {2024},
+  volume  = {24},
+  number  = {1},
+  pages   = {223},
+  doi     = {10.1186/s12874-024-02335-x},
+  pmid    = {39350102},
+  note    = {Held: the full text, read 28 November 2026 from Europe PMC (PMC11441119, fullTextXML through
+             experiments/read\_public\_page.py, saved as
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/e861de6a6be1ebe3.txt). "co-primary
+             endpoints are used when efficacy of a treatment effect must be established for all components. In this
+             case, the components are still analyzed simultaneously, but no adjustment of significance levels is
+             required due to the strict decision rule" (Background), citing Berger 1982 (berger1982multiparameter) for
+             the rejection probability. Used as the open full-text statement of the intersection-union rule after
+             Project Euclid refused Berger and Hsu 1996 with a check that the visitor is human. Read for item 10 of
+             the held-out draw note. Every field read from the PubMed record (PubMed connector, 28 November 2026) and
+             confirmed against the Europe PMC record the same day}
+}
+
+@article{chen2013human,
+  author  = {Chen, Wei-Hua and Zhao, Xing-Ming and van Noort, Vera and Bork, Peer},
+  title   = {Human monogenic disease genes have frequently functionally redundant paralogs},
+  journal = {PLoS Comput Biol},
+  year    = {2013},
+  volume  = {9},
+  number  = {5},
+  pages   = {e1003073},
+  doi     = {10.1371/journal.pcbi.1003073},
+  pmid    = {23696728},
+  note    = {Held: the full text, read 28 November 2026 from Europe PMC (PMC3656685, fullTextXML through
+             experiments/read\_public\_page.py, saved as
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/0253ab910eee9a97.txt). "genes involved
+             in human genetic disorders are enriched in duplicates" and "duplicated disease genes tend to have higher
+             functional similarities with their closest paralogs in contrast to duplicated non-disease genes of
+             similar age"; "functional compensation by duplication of genes masks the phenotypic effects of
+             deleterious mutations" (abstract). Functional similarity is measured on Gene Ontology annotations, not on
+             disease phenotypes. Read for item 11 of the held-out draw note. Every field read from the PubMed record
+             (PubMed connector, 28 November 2026) and confirmed against the Europe PMC record the same day}
+}
+
+@article{vandriel2006text,
+  author  = {van Driel, Marc A and Bruggeman, Jorn and Vriend, Gert and Brunner, Han G and Leunissen, Jack A M},
+  title   = {A text-mining analysis of the human phenome},
+  journal = {Eur J Hum Genet},
+  year    = {2006},
+  volume  = {14},
+  number  = {5},
+  pages   = {535--542},
+  doi     = {10.1038/sj.ejhg.5201585},
+  pmid    = {16493445},
+  note    = {Held: the abstract only (not in PubMed Central). "We find that similarity between phenotypes reflects
+             biological modules of interacting functionally related genes. These similarities are positively
+             correlated with a number of measures of gene function, including relatedness at the level of protein
+             sequence, protein motifs, functional annotation, and direct protein-protein interaction" (abstract,
+             Europe PMC record saved as pages/205400174feb4d1e.txt). Read for item 11 of the held-out draw note. Every
+             field read from the PubMed record (PubMed connector, 28 November 2026) and confirmed against the Europe
+             PMC record the same day}
+}
+
+@article{lal2020gene,
+  author  = {Lal, Dennis and May, Patrick and Perez-Palma, Eduardo and Samocha, Kaitlin E and Kosmicki, Jack A and
+             Robinson, Elise B and M{\o}ller, Rikke S and Krause, Roland and N{\"u}rnberg, Peter and Weckhuysen, Sarah
+             and De Jonghe, Peter and Guerrini, Renzo and Niestroj, Lisa M and Du, Juliana and Marini, Carla and
+             EuroEPINOMICS-RES Consortium and Ware, James S and Kurki, Mitja and Gormley, Padhraig and Tang, Sha and
+             Wu, Sitao and Biskup, Saskia and Poduri, Annapurna and Neubauer, Bernd A and Koeleman, Bobby P C and
+             Helbig, Katherine L and Weber, Yvonne G and Helbig, Ingo and Majithia, Amit R and Palotie, Aarno and
+             Daly, Mark J},
+  title   = {Gene family information facilitates variant interpretation and identification of disease-associated genes
+             in neurodevelopmental disorders},
+  journal = {Genome Med},
+  year    = {2020},
+  volume  = {12},
+  number  = {1},
+  pages   = {28},
+  doi     = {10.1186/s13073-020-00725-6},
+  pmid    = {32183904},
+  note    = {Held: the full text, read 28 November 2026 from Europe PMC (PMC7079346, fullTextXML through
+             experiments/read\_public\_page.py, saved as
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/f98c291edee40a44.txt). "We demonstrate
+             that disease-associated missense variants are enriched at paralog-conserved sites across all disease
+             groups and inheritance models tested" (abstract) and, of two earlier studies, "Both studies showed
+             improved variant interpretation by comparing corresponding mutations in paralogs in patients with the
+             same phenotype" (Background). Read for item 11 of the held-out draw note. Every field read from the
+             PubMed record (PubMed connector, 28 November 2026) and confirmed against the Europe PMC record the same
+             day}
+}
+
+@article{barshir2018role,
+  author  = {Barshir, Ruth and Hekselman, Idan and Shemesh, Netta and Sharon, Moran and Novack, Lena and Yeger-Lotem,
+             Esti},
+  title   = {Role of duplicate genes in determining the tissue-selectivity of hereditary diseases},
+  journal = {PLoS Genet},
+  year    = {2018},
+  volume  = {14},
+  number  = {5},
+  pages   = {e1007327},
+  doi     = {10.1371/journal.pgen.1007327},
+  pmid    = {29723191},
+  note    = {Held: the full text, read 28 November 2026 from Europe PMC (PMC5953478, fullTextXML through
+             experiments/read\_public\_page.py, saved as
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/f281a4555a1d3c83.txt). "We focused on
+             paralogs of disease-causing genes, which share their functionality and may compensate for their
+             aberration" and "paralogs of causal genes are down-regulated relative to the disease-causing gene
+             preferentially in the respective disease-manifesting tissue" (author summary). Read for item 11 of the
+             held-out draw note: a paralogue can mask a loss as well as mirror it. Every field read from the PubMed
+             record (PubMed connector, 28 November 2026) and confirmed against the Europe PMC record the same day}
+}
+
+@article{hutcheson2011serotonin,
+  author  = {Hutcheson, Joshua D and Setola, Vincent and Roth, Bryan L and Merryman, W David},
+  title   = {Serotonin receptors and heart valve disease--it was meant 2B},
+  journal = {Pharmacol Ther},
+  year    = {2011},
+  volume  = {132},
+  number  = {2},
+  pages   = {146--157},
+  doi     = {10.1016/j.pharmthera.2011.03.008},
+  pmid    = {21440001},
+  note    = {Held: the abstract only (in PubMed Central as PMC3179857 but outside the open-access subset; Europe PMC's
+             fullTextXML answered HTTP 500 on 28 November 2026). "studies led to the identification of the 5-HT(2B)
+             receptor as the likely molecular target leading to heart valve tissue fibrosis" and the review covers
+             "factors that differentiate the 5-HT(2B) receptor from other 5-HT receptor subtypes" (abstract, Europe
+             PMC record saved as pages/2ceed5412a94d3ea.txt). Review. Read for item 11 of the held-out draw note: an
+             adverse effect specific to one receptor subtype. Every field read from the PubMed record (PubMed
+             connector, 28 November 2026) and confirmed against the Europe PMC record the same day}
+}
+
+@article{lucano2026orphanet,
+  author  = {Lucano, Caterina and Lagorce, David and Olry, Annie and Ali, Houda and Lanneau, Val{\'e}rie and De
+             Carvalho, Mickael and Dilsizoglu Senol, Aysegul and Fructuoso, Marta and Gaillard, Emilie and Gaillard,
+             Marie-C{\'e}cile and Mihic, Seed and Tannoury, Mariana and Sauvage, Florence and Rodwell, Charlotte and
+             Maiella, Sylvie and Hanauer, Marc and Rath, Ana},
+  title   = {The Orphanet Nomenclature and Classification of Rare Diseases for Improved Patient Recognition and Data
+             Interoperability: Qualitative and Quantitative Analysis},
+  journal = {JMIR Med Inform},
+  year    = {2026},
+  volume  = {14},
+  pages   = {e84553},
+  doi     = {10.2196/84553},
+  pmid    = {42417450},
+  note    = {Held: the full text, read 28 November 2026 from Europe PMC (PMC13392525, fullTextXML through
+             experiments/read\_public\_page.py, saved as
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/945fe563a55c17a0.txt). "The Orphanet
+             classification system is composed of the 3 above-mentioned classification levels, namely group of
+             disorders, disorder, and subtype of disorder"; "As of July 2025, the Orphanet Nomenclature of RDs
+             includes a total of 9784 active clinical entities, including 6527 disorders (corresponding to the RDs
+             definition), 1084 subtypes of disorders, and 2173 groups of disorders"; and OMIM is described as
+             "frequently splitting a single clinically defined disease into multiple molecular entries" (Discussion).
+             Written by the Orphanet team. Read for item 12 of the held-out draw note. Every field read from the
+             PubMed record (PubMed connector, 28 November 2026) and confirmed against the Europe PMC record the same
+             day}
+}
+
+@article{kohler2021human,
+  author  = {K{\"o}hler, Sebastian and Gargano, Michael and Matentzoglu, Nicolas and Carmody, Leigh C and Lewis-Smith,
+             David and Vasilevsky, Nicole A and Danis, Daniel and Balagura, Ganna and Baynam, Gareth and Brower, Amy M
+             and Callahan, Tiffany J and Chute, Christopher G and Est, Johanna L and Galer, Peter D and Ganesan, Shiva
+             and Griese, Matthias and Haimel, Matthias and Pazmandi, Julia and Hanauer, Marc and Harris, Nomi L and
+             Hartnett, Michael J and Hastreiter, Maximilian and Hauck, Fabian and He, Yongqun and Jeske, Tim and
+             Kearney, Hugh and Kindle, Gerhard and Klein, Christoph and Knoflach, Katrin and Krause, Roland and
+             Lagorce, David and McMurry, Julie A and Miller, Jillian A and Munoz-Torres, Monica C and Peters, Rebecca
+             L and Rapp, Christina K and Rath, Ana M and Rind, Shahmir A and Rosenberg, Avi Z and Segal, Michael M and
+             Seidel, Markus G and Smedley, Damian and Talmy, Tomer and Thomas, Yarlalu and Wiafe, Samuel A and Xian,
+             Julie and Y{\"u}ksel, Zafer and Helbig, Ingo and Mungall, Christopher J and Haendel, Melissa A and
+             Robinson, Peter N},
+  title   = {The Human Phenotype Ontology in 2021},
+  journal = {Nucleic Acids Res},
+  year    = {2021},
+  volume  = {49},
+  number  = {D1},
+  pages   = {D1207--D1217},
+  doi     = {10.1093/nar/gkaa1043},
+  pmid    = {33264411},
+  note    = {Held: the full text, read 28 November 2026 from Europe PMC (PMC7778952, fullTextXML through
+             experiments/read\_public\_page.py, saved as
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/7d9a4c02bc9d9c9f.txt). "Orphanet
+             contains information about non-Mendelian rare diseases and defines diseases primarily based on clinical
+             criteria, thereby providing a complementary resource". Read for item 12 of the held-out draw note. The
+             2024 successor is ref17\_gargano2024. Every field read from the PubMed record (PubMed connector, 28
+             November 2026) and confirmed against the Europe PMC record the same day}
+}
+
+@article{kulmanov2020deeppheno,
+  author  = {Kulmanov, Maxat and Hoehndorf, Robert},
+  title   = {DeepPheno: Predicting single gene loss-of-function phenotypes using an ontology-aware hierarchical
+             classifier},
+  journal = {PLoS Comput Biol},
+  year    = {2020},
+  volume  = {16},
+  number  = {11},
+  pages   = {e1008453},
+  doi     = {10.1371/journal.pcbi.1008453},
+  pmid    = {33206638},
+  note    = {Held: the full text, read 28 November 2026 from Europe PMC (PMC7710064, fullTextXML through
+             experiments/read\_public\_page.py, saved as
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/059a9aa0f4889f6a.txt). "The naive
+             method predicts the most frequently annotated phenotype classes in the training set for all genes in the
+             testing set. It achieves an F max of 0.378 which is close to our results and higher than the
+             state-of-the-art methods in the CAFA2 challenge" (Results), and competing methods use "disease causing
+             variants associated through gene-disease associations from HPO" (Discussion). Read for item 12 of the
+             held-out draw note. Every field read from the PubMed record (PubMed connector, 28 November 2026) and
+             confirmed against the Europe PMC record the same day}
+}
+
+@article{jiang2016expanded,
+  author  = {Jiang, Yuxiang and Oron, Tal Ronnen and Clark, Wyatt T and Bankapur, Asma R and D'Andrea, Daniel and
+             Lepore, Rosalba and Funk, Christopher S and Kahanda, Indika and Verspoor, Karin M and Ben-Hur, Asa and
+             Koo, Da Chen Emily and Penfold-Brown, Duncan and Shasha, Dennis and Youngs, Noah and Bonneau, Richard and
+             Lin, Alexandra and Sahraeian, Sayed M E and Martelli, Pier Luigi and Profiti, Giuseppe and Casadio, Rita
+             and Cao, Renzhi and Zhong, Zhaolong and Cheng, Jianlin and Altenhoff, Adrian and Skunca, Nives and
+             Dessimoz, Christophe and Dogan, Tunca and Hakala, Kai and Kaewphan, Suwisa and Mehryary, Farrokh and
+             Salakoski, Tapio and Ginter, Filip and Fang, Hai and Smithers, Ben and Oates, Matt and Gough, Julian and
+             T{\"o}r{\"o}nen, Petri and Koskinen, Patrik and Holm, Liisa and Chen, Ching-Tai and Hsu, Wen-Lian and
+             Bryson, Kevin and Cozzetto, Domenico and Minneci, Federico and Jones, David T and Chapman, Samuel and
+             Bkc, Dukka and Khan, Ishita K and Kihara, Daisuke and Ofer, Dan and Rappoport, Nadav and Stern, Amos and
+             Cibrian-Uhalte, Elena and Denny, Paul and Foulger, Rebecca E and Hieta, Reija and Legge, Duncan and
+             Lovering, Ruth C and Magrane, Michele and Melidoni, Anna N and Mutowo-Meullenet, Prudence and Pichler,
+             Klemens and Shypitsyna, Aleksandra and Li, Biao and Zakeri, Pooya and ElShal, Sarah and Tranchevent,
+             L{\'e}on-Charles and Das, Sayoni and Dawson, Natalie L and Lee, David and Lees, Jonathan G and Sillitoe,
+             Ian and Bhat, Prajwal and Nepusz, Tam{\'a}s and Romero, Alfonso E and Sasidharan, Rajkumar and Yang,
+             Haixuan and Paccanaro, Alberto and Gillis, Jesse and Sede{\~n}o-Cort{\'e}s, Adriana E and Pavlidis, Paul
+             and Feng, Shou and Cejuela, Juan M and Goldberg, Tatyana and Hamp, Tobias and Richter, Lothar and
+             Salamov, Asaf and Gabaldon, Toni and Marcet-Houben, Marina and Supek, Fran and Gong, Qingtian and Ning,
+             Wei and Zhou, Yuanpeng and Tian, Weidong and Falda, Marco and Fontana, Paolo and Lavezzo, Enrico and
+             Toppo, Stefano and Ferrari, Carlo and Giollo, Manuel and Piovesan, Damiano and Tosatto, Silvio C E and
+             Del Pozo, Angela and Fern{\'a}ndez, Jos{\'e} M and Maietta, Paolo and Valencia, Alfonso and Tress,
+             Michael L and Benso, Alfredo and Di Carlo, Stefano and Politano, Gianfranco and Savino, Alessandro and
+             Rehman, Hafeez Ur and Re, Matteo and Mesiti, Marco and Valentini, Giorgio and Bargsten, Joachim W and van
+             Dijk, Aalt D J and Gemovic, Branislava and Glisic, Sanja and Perovic, Vladmir and Veljkovic, Veljko and
+             Veljkovic, Nevena and Almeida-E-Silva, Danillo C and Vencio, Ricardo Z N and Sharan, Malvika and Vogel,
+             J{\"o}rg and Kansakar, Lakesh and Zhang, Shanshan and Vucetic, Slobodan and Wang, Zheng and Sternberg,
+             Michael J E and Wass, Mark N and Huntley, Rachael P and Martin, Maria J and O'Donovan, Claire and
+             Robinson, Peter N and Moreau, Yves and Tramontano, Anna and Babbitt, Patricia C and Brenner, Steven E and
+             Linial, Michal and Orengo, Christine A and Rost, Burkhard and Greene, Casey S and Mooney, Sean D and
+             Friedberg, Iddo and Radivojac, Predrag},
+  title   = {An expanded evaluation of protein function prediction methods shows an improvement in accuracy},
+  journal = {Genome Biol},
+  year    = {2016},
+  volume  = {17},
+  number  = {1},
+  pages   = {184},
+  doi     = {10.1186/s13059-016-1037-6},
+  pmid    = {27604469},
+  note    = {Held: the full text, read 28 November 2026 from Europe PMC (PMC5015320, fullTextXML through
+             experiments/read\_public\_page.py, saved as
+             data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_c/pages/4f0f85d910b9aa04.txt). CAFA2; on the
+             Human Phenotype Ontology benchmark: "the mean number of annotations per protein in HPO is 84, while for
+             MFO, BPO, and CCO, the mean number of annotations per protein is 10, 39, and 14, respectively". Read for
+             item 12 of the held-out draw note. Every field read from the PubMed record (PubMed connector, 28 November
+             2026) and confirmed against the Europe PMC record the same day}
+}
+
+@article{panagiotou2011different,
+  author  = {Panagiotou, Orestis A and Contopoulos-Ioannidis, Despina G and Papanikolaou, Panagiotis N and Ntzani,
+             Evangelia E and Ioannidis, John P A},
+  title   = {Different black box warning labeling for same-class drugs},
+  journal = {J Gen Intern Med},
+  year    = {2011},
+  volume  = {26},
+  number  = {6},
+  pages   = {603--610},
+  doi     = {10.1007/s11606-011-1633-9},
+  pmid    = {21286838},
+  note    = {Held: the abstract only (in PubMed Central as PMC3101972, but the PubMed connector's full-text tool
+             returned no text: "PMC sent no full text for PMC3101972"; record saved as pages/PMC3101972.txt).
+             "Differences were identified in 9 of the 20 classes corresponding to 15 BBWs that were not present in all
+             drugs of the same class. The information for 10 of the 15 different BBWs were included in the labels of
+             same-class drugs as simple warnings or text, while it was absent entirely in 5 BBWs" (abstract). Read for
+             item 13 of the held-out draw note. Every field read from the PubMed record (PubMed connector, 28 November
+             2026) and confirmed against the Europe PMC record the same day}
+}
+
+@misc{fda2011warningsguidance,
+  author       = {{U.S. Food and Drug Administration}},
+  title        = {Guidance for Industry: Warnings and Precautions, Contraindications, and Boxed Warning Sections of
+             Labeling for Human Prescription Drug and Biological Products --- Content and Format},
+  year         = {2011},
+  month        = oct,
+  howpublished = {\url{https://www.fda.gov/media/71866/download}},
+  note         = {Held: the full text (saved as pages/9a0546384c4e570b.pdf). Section II.A.3: the Warnings and
+             Precautions section should include serious adverse reactions "anticipated to occur with a drug if: It
+             appears likely that the adverse reaction will occur with the drug based on what is known about the
+             pharmacology, chemistry, or class of the drug"; section IV.A: a contraindication in pregnancy based on
+             evidence "that drugs in a pharmacologic class pose a serious risk of developmental toxicity during
+             pregnancy would usually be in a boxed warning for all drugs in that class, even those in which the
+             adverse reaction has not been observed". Read for item 13 of
+             docs/drafts/held\_out\_draw\_methods\_2026-11-28.md}
+}
+
+@misc{fda2006adversereactionsguidance,
+  author       = {{U.S. Food and Drug Administration}},
+  title        = {Guidance for Industry: Adverse Reactions Section of Labeling for Human Prescription Drug and
+             Biological Products --- Content and Format},
+  year         = {2006},
+  month        = jan,
+  howpublished = {\url{https://www.fda.gov/media/72139/download}},
+  note         = {Held: the full text (saved as pages/6daed123bf6df018.pdf). Section III: "The ADVERSE REACTIONS
+             section is required to list the adverse reactions that occur with the drug and with drugs in the same
+             pharmacologically active and chemically related class, if applicable (\S 201.57(c)(7)(i))". Read for item
+             13 of the held-out draw note}
+}
+
+@misc{fda2013plrguidance,
+  author       = {{U.S. Food and Drug Administration}},
+  title        = {Guidance for Industry: Labeling for Human Prescription Drug and Biological Products --- Implementing
+             the PLR Content and Format Requirements},
+  year         = {2013},
+  month        = feb,
+  howpublished = {\url{https://www.fda.gov/media/71836/download}},
+  note         = {Held: the full text (saved as pages/0e217acff2110d4c.pdf). Section F, "Class Labeling": "In some
+             cases, the labeling of all members of a class of drugs includes identical statements, even though they
+             are not mandated by regulation. These class labeling statements describe a risk or effect that is
+             typically associated with members of the class, based on what is known about the pharmacology or
+             chemistry of the drugs" and "FDA will determine the appropriate content and location of a class labeling
+             statement in Highlights and the FPI". Read for item 13 of the held-out draw note}
+}
+
+@misc{cfr2017title21sec20157,
+  author       = {{U.S. Government Publishing Office}},
+  title        = {Code of Federal Regulations, Title 21, section 201.57: Specific requirements on content and format
+             of labeling for human prescription drug and biological products described in section 201.56(b)(1)},
+  year         = {2017},
+  howpublished =
+             {\url{https://www.govinfo.gov/content/pkg/CFR-2017-title21-vol4/pdf/CFR-2017-title21-vol4-sec201-57.pdf}},
+  note         = {Held: the full text of the edition revised as of 1 April 2017 (saved as pages/4ea5d71ca3313bcb.pdf);
+             the current text on ecfr.gov was not read, its robots file disallowing the address (28 November 2026).
+             Paragraph (c)(6)(i): Warnings and Precautions must describe "other potential safety hazards (including
+             those that are expected for the pharmacological class or those resulting from drug/drug interactions)";
+             paragraph (c)(7)(i): "This section must list the adverse reactions that occur with the drug and with
+             drugs in the same pharmacologically active and chemically related class, if applicable". Read for item 13
+             of the held-out draw note}
+}
+
+@misc{ec2009smpcguideline,
+  author       = {{European Commission}},
+  title        = {A Guideline on Summary of Product Characteristics ({SmPC}), Revision 2. Notice to Applicants, Volume
+             {2C}},
+  year         = {2009},
+  month        = sep,
+  howpublished = {\url{https://health.ec.europa.eu/document/download/6a043dea-7d0f-4252-947b-cef58f53d37e_en}},
+  note         = {Held: the full text (saved as pages/b72a4721d5779a90.pdf). Principles: the SmPC "should not include
+             reference to other medicinal products (e.g. through statement such as ``Like other medicines of the same
+             class ...'') except when it is a class warning recommended by a competent authority"; section 4.8,
+             sub-section c: "This section should also inform on adverse reactions with very low frequency or with
+             delayed onset of symptoms which may not have been observed in relation to the product, but which are
+             considered to be related to the same therapeutic, chemical or pharmacological class. The fact that this
+             is a class attribution should be mentioned". Read for item 13 of the held-out draw note}
+}
+
+@misc{mhlw2017packageinsertinstructions,
+  author       = {{Ministry of Health, Labour and Welfare (Japan)}},
+  title        = {Instructions for Package Inserts of Prescription Drugs. {PSEHB} Notification No. 0608-1, with Points
+             to Consider, {PSEHB/SD} Notification No. 0608-1, both of 8 June 2017},
+  year         = {2017},
+  howpublished =
+             {\url{https://www.phrma-jp.org/wordpress/wp-content/uploads/2019/05/PSEHB-Notification-No.0608-1_E_1.1.pdf}
+             and
+             \url{https://www.phrma-jp.org/wordpress/wp-content/uploads/2019/05/PSEHBSD-Notification-No.0608-1_E_1.1.pdf}},
+  note         = {Held: the full text of the English reference translations (saved as pages/8611b6cd2c41c925.pdf and
+             pages/593fddb16d6d1889.pdf), "Translated by PhRMA Japan ... and EFPIA Japan ... with consultation to MHLW
+             ... and PMDA"; "In the event of inconsistency between the Japanese original and this English translation,
+             the former shall prevail". The Japanese original was not read, and the copies are hosted by the
+             translators, not by the PMDA. Section 11 (3) [4]: "Clinically significant adverse reactions known to
+             occur with similar drugs shall be included only when the same precautions are found to be necessary";
+             Points to Consider, section 11 (4): they "shall be presented in the same manner as those that are known
+             for the concerned drug without mentioning ``similar drugs.''" Read for item 13 of the held-out draw note}
+}
+
+@misc{mhra2025modifiedreleaseopioids,
+  author       = {{Medicines and Healthcare products Regulatory Agency}},
+  title        = {Modified Release Opioids and Treatment of Post-operative Pain: Public Assessment Report},
+  year         = {2025},
+  month        = mar,
+  howpublished =
+             {\url{https://assets.publishing.service.gov.uk/media/67d01193d5ec5ed9e09f5ef4/Modified_Release_Opioids_and_Treatment_of_Post-operative_Pain.pdf}},
+  note         = {Held: the full text (saved as pages/ca5bb682ad7678da.pdf), published 12 March 2025. One example of a
+             class-wide warning in the United Kingdom: the Commission on Human Medicines recommended that "warnings
+             for PPOU and OIVI should be added to the product information for all modified release opioids", the
+             wording going into "Section 4.4: Special warnings and precautions". An example, not a general rule: no
+             MHRA guidance stating a rule for class labelling was found. Read for item 13 of the held-out draw note}
+}
+
+@misc{orphadata2025productdescription,
+  author       = {{Orphanet}},
+  title        = {Orphadata Science Product Description, V2},
+  year         = {2025},
+  month        = jun,
+  howpublished = {\url{https://sciences.orphadata.com/docs/OrphadataFreeAccessProductsDescription.pdf}},
+  note         = {Held: the full text (saved as pages/47b7d325cb9aa115.pdf). Table 2: a group of disorders is a
+             "Collection of clinical entities sharing a set of common features. It can be a category or a clinical
+             group"; a disorder is a "Clinical entity characterised by a set of homogeneous phenotypic abnormalities
+             and evolution allowing a definitive clinical diagnosis"; a subtype of disorder is a "Subdivision of a
+             disorder according to a positive criterion. It can be a clinical subtype, an etiological subtype or a
+             histopathological subtype". Section IV: "The Orphanet inventory of rare diseases is annotated with Human
+             Phenotype Ontology (HPO) terms". The data file is ref31\_orphadata2026product6. Read for item 12 of the
+             held-out draw note}
+}
+
+@misc{hpo2026genestophenotypedoc,
+  author       = {{Human Phenotype Ontology Consortium}},
+  title        = {genes\_to\_phenotype.txt (documentation of the {HPO} annotation files)},
+  year         = {2026},
+  howpublished = {\url{https://obophenotype.github.io/human-phenotype-ontology/annotations/genes_to_phenotype/}},
+  note         = {Held: the page (saved as pages/89e63605f9b3d348.html, read 28 November 2026). "The HPO resource
+             offers annotations made by the HPO team (using disease identifiers from OMIM) as well as annotations
+             provided by the Orphanet team (using ORPHA disease identifiers). In this case, gene to phenotype
+             annotations are shown separately". Each row names the disease through which the gene has the term (column
+             disease\_id). Read for item 12 of the held-out draw note}
+}
