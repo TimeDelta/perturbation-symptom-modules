@@ -9,8 +9,13 @@ objective; flux variability is computed with fraction_of_optimum=0 for the same
 reason.
 
 Written for Slurm array jobs on a runtime-limited cluster: one gene per task,
-idempotent (skips when the output file exists), with the unperturbed baseline
-computed once by task 0 and read by the rest.
+idempotent (skips when the output file exists). The gene order and the
+unperturbed baseline (samples and flux variability) are computed by the first
+task that finds them missing, which is task 0 when it is submitted alone first
+(slurm/flux_sampling_array.sbatch), and read by the rest; the baseline is
+recomputed unless both of its files exist. Every file is written under a
+temporary name and renamed into place, so a task killed mid-write leaves no
+partial file that a later task would take as finished.
 
 Usage:
   python -m mechanistic_pathway_learning.perturbation.flux_sampling_perturbation_features \
@@ -23,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 
@@ -53,6 +59,18 @@ def summarize_shift(baseline_samples, perturbed_samples, baseline_fva, perturbed
     )
 
 
+def write_then_rename(path: Path, write_to) -> None:
+    """Call write_to on a temporary path beside path and rename the result onto path, so that path holds either nothing
+    or the whole file. A temporary file left by a task that was killed is never read."""
+    temporary_path = path.with_name(f".{path.name}.{os.getpid()}.partial")
+    try:
+        write_to(temporary_path)
+    except BaseException:
+        temporary_path.unlink(missing_ok=True)
+        raise
+    os.replace(temporary_path, path)
+
+
 def run_for_gene_index(model_path: Path, output_directory: Path, gene_index: int, num_samples: int, processes: int, random_seed: int) -> Path:
     from mechanistic_pathway_learning.graph.human_gem_corrections import read_human_gem_cobra_model
 
@@ -61,13 +79,17 @@ def run_for_gene_index(model_path: Path, output_directory: Path, gene_index: int
     model = read_human_gem_cobra_model(model_path)
     gene_list_path = output_directory / "gene_order.json"
     if not gene_list_path.exists():
-        gene_list_path.write_text(json.dumps([gene.id for gene in model.genes]))
+        gene_ids_in_model_order = json.dumps([gene.id for gene in model.genes])
+        write_then_rename(gene_list_path, lambda temporary_path: temporary_path.write_text(gene_ids_in_model_order))
     gene_order = json.loads(gene_list_path.read_text())
     baseline_samples_path = output_directory / "baseline_samples.parquet"
     baseline_fva_path = output_directory / "baseline_fva.parquet"
-    if not baseline_samples_path.exists():
-        sample_fluxes(model, num_samples, processes, random_seed).to_parquet(baseline_samples_path)
-        flux_variability(model).to_parquet(baseline_fva_path)
+    # both files or neither: a task killed between the two renames leaves one without the other, so it is recomputed
+    if not (baseline_samples_path.exists() and baseline_fva_path.exists()):
+        computed_baseline_samples = sample_fluxes(model, num_samples, processes, random_seed)
+        computed_baseline_fva = flux_variability(model)
+        write_then_rename(baseline_samples_path, computed_baseline_samples.to_parquet)
+        write_then_rename(baseline_fva_path, computed_baseline_fva.to_parquet)
     import pandas as pd
 
     gene_id = gene_order[gene_index]
@@ -80,7 +102,7 @@ def run_for_gene_index(model_path: Path, output_directory: Path, gene_index: int
         model.genes.get_by_id(gene_id).knock_out()
         perturbed_samples = sample_fluxes(model, num_samples, processes, random_seed)
         perturbed_fva = flux_variability(model)
-    summarize_shift(baseline_samples, perturbed_samples, baseline_fva, perturbed_fva).to_parquet(output_path)
+    write_then_rename(output_path, summarize_shift(baseline_samples, perturbed_samples, baseline_fva, perturbed_fva).to_parquet)
     return output_path
 
 
