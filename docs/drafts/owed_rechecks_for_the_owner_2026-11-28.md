@@ -48,7 +48,10 @@ since `4f72e77`).
 
 Note: what 20260816ubuntu0.24.04.1 ships was not read: that package is no longer in the archive index, and the
 statement about G3 rests on the changelog inside the .2 package, which records only the blacklisting of G3 (the
-recheck's failures list; S5 and its quote check).
+recheck's failures list; S5 and its quote check). The settling pass's dated addition to
+`recheck_claude_md_sources/pages/ubuntu_ca_certificates_emsign_evidence.txt` ends by saying that .1 shipped the G1
+root "rests on its changelog entry above", which says more than that entry shows; the corrected texts do not rely on
+it (the settling pass's quote check, finding 4). The file is under `data/raw/` and was not edited in landing.
 
 **O2** (GtoPdb's target pages): the settling pass's text (S11), in place of the recheck's.
 
@@ -375,6 +378,10 @@ on Selfe et al. 2024 is answered by S4, whose note is applied.
   document's statements about it (corpus 1973-2025, the render_contract text) were not rechecked.
 - The document writes Fatima-Shad & Barry's glycine value as 0.40; the project's own record of 7 November transcribes
   the table cell as 0.4 +/- 0.02. I did not propose a replacement because I could not read the table myself.
+- Selfe et al. 2024 (S4): nothing in the document is wrong. The paper writes the driving force as V_m minus E_GABAA
+  and the document writes E_GABA minus V_rest, so the paper's figures carry the opposite signs; a six-line note is
+  proposed. (The note is applied, with the quote check's fix: the caption ending "-DF GABAA values plotted" is also
+  Fig. 5's, so it does not explain the sign.)
 
 ## The AEMPS revision dates (`aemps_revision_dates`)
 
@@ -514,18 +521,19 @@ R0, the rate-invariance check of section 5 of
 be: the script it would rerun, `experiments/check_linear_response_signs.py`, is pinned to the 7 October regime and the
 metabolic slice, and a converged run with a per-node step needs code that does not exist. The 24 October 2026 cyclase
 reading now has a Fable reading of every source decision 9.97 names: Sadana and Dessauer 2009 and Baldwin et al. 2019
-were read in full on 28 November, with the abstracts of nine further papers as second sources. The reading stands as
-what the reviews report, with qualifications, and Baldwin 2019 adds purified-protein negatives for GNAI1, GNAI3 and
-GNAO1 into ADCY9 and a direct test of GNAS into ADCY9. Dated additions are made to `docs/development_sessions.md`, to
-`docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md` (as proposals for the owner, the table unchanged) and
-to the 27 November drafts file; they record the pass's reading of the owner's rulings, so under the pushing rule they
-wait for the owner's confirmation before they are pushed. The additions were corrected before they were applied where
-the pass's quote check found them going beyond the sources: in the 8 November record, the joint attribution of the
-COS-7 sentence, pertussis-toxin sensitivity credited to Avidor-Reiss 1997, the G beta gamma route given as the
-sources' statement, two reports of one laboratory counted apart, "ten abstracts" where nine are cited, the panel of
-the Fig. 2 quotation, and 12 of 18 credited to the record rather than to 9.97; in `docs/development_sessions.md`,
-"reread in full on 2 and 8 November" for Dessauer 2017, which was read in full on 2 November and extended edge by edge
-on 8 November.
+were read in full on 28 November, with the abstracts of eleven further papers as second sources, nine of them given
+bibliography entries. The reading stands as what the reviews report, with qualifications, and Baldwin 2019 adds
+purified-protein negatives for GNAI1, GNAI3 and GNAO1 into ADCY9 and a direct test of GNAS into ADCY9. Dated additions
+are made to `docs/development_sessions.md`, to `docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md` (as
+proposals for the owner, the table unchanged) and to the 27 November drafts file; they record the pass's reading of
+the owner's rulings, so under the pushing rule they wait for the owner's confirmation before they are pushed. The
+additions were corrected before they were applied where the pass's quote check found them going beyond the sources: in
+the 8 November record, the joint attribution of the COS-7 sentence, pertussis-toxin sensitivity credited to
+Avidor-Reiss 1997, the G beta gamma route given as the sources' statement, two reports of one laboratory counted
+apart, "ten abstracts" (eleven are saved; the record names the nine given bibliography entries, eight of them cited in
+the addition), the panel of the Fig. 2 quotation, and 12 of 18 credited to the record rather than to 9.97; in
+`docs/development_sessions.md`, "reread in full on 2 and 8 November" for Dessauer 2017, which was read in full on 2
+November and extended edge by edge on 8 November.
 
 ### Proposed text for the study sheet and decision 9.97
 
@@ -636,7 +644,14 @@ acted on as an instruction, by the passes or in landing them.
   crawler policy, not as instructions.
 - Found none: `aemps_revision_dates` and its quote check; `recheck_prereg_36_40`, on any page it read (NLM, Europe
   PMC, Crossref, OpenAlex, Google Groups, University of Copenhagen); `study_sheet_r0_cyclase`, in the two PMC pages,
-  the Europe PMC records or the study-sheet blocks.
+  the Europe PMC records or the study-sheet blocks; `recheck_claude_md_sources`: "No page read carries an instruction
+  addressed to an AI assistant that asks for an action."; `recheck_membrane_constants`: "No web page read in this pass
+  held text addressed to an AI assistant."; `settle_owed_rechecks`: "No other saved copy read in this pass (the Macri,
+  Alvarez, Selfe, Sato and Yu full texts, the Hodgkin and Katz page scans, PubChem's robots file) holds text addressed
+  to an AI assistant. PubChem's robots file names AI agents as crawler policy, not as instructions." The quote check
+  of `study_sheet_r0_cyclase` found neither the connector notice nor the Claude Docs instructions in that pass's saved
+  copies ("The connector transcriptions say "the tool's legal notice left out", so the pass's report of them cannot be
+  checked against disk").
 
 ## Pages that carry a third party's details
 
