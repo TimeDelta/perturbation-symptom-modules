@@ -60,6 +60,8 @@ def test_a_grouping_that_would_override_the_batch_value_is_refused_before_any_ru
     (["--configuration", CONFIGURATION_NAMING_A_GROUPING, "--group-by", "disease_cluster_and_targets"], "disease_cluster_and_targets"),
     (["--configuration", CONFIGURATION_NAMING_NO_GROUPING, "--group-by", "gene"], "gene"),
     (["--configuration", CONFIGURATION_NAMING_NO_GROUPING, "--group-by", "gene", "--extra", "--group-by", "gene"], "gene"),
+    # the configuration and --extra both name a grouping: --extra comes last, so the trainer keeps its value
+    (["--configuration", CONFIGURATION_NAMING_A_GROUPING, "--group-by", "gene", "--extra", "--group-by", "gene"], "gene"),
 ])
 def test_a_run_directory_is_named_after_the_grouping_its_runs_are_trained_with(monkeypatch, launched_commands, batch_command_line,
                                                                               expected_group_by) -> None:
