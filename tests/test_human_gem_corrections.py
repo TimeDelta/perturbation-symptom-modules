@@ -268,8 +268,8 @@ def test_the_small_molecule_layer_joins_through_the_corrected_table(tmp_path, me
 def test_the_small_molecule_layer_writes_the_relation_and_sign_of_interaction_sign_as_its_docstring_says(tmp_path, metabolites_path, monkeypatch):
     """The small-molecule layer takes relation and sign from interaction_sign: an OmniPath row flagged as stimulation is
     activates at +1, one flagged as inhibition inhibits at -1, and only an unsigned row binds at 0. Until 28 November
-    2026 the module docstring said the layer writes binds edges, which on the v0.4 graph_full (built 6 October 2026)
-    held for 436 of its 440 small-molecule edges, the other 4 being inhibits."""
+    2026 the module docstring said the layer writes binds edges, which on the v0.4 graph_full (built 6 October 2026,
+    counted 28 November 2026) held for 436 of its 440 small-molecule edges, the other 4 being inhibits."""
     import mechanistic_pathway_learning.graph.build_physiology_graph as graph_builder
 
     monkeypatch.setattr(graph_builder, "read_human_gem_metabolites",
