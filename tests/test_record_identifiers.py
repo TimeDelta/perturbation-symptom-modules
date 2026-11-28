@@ -78,6 +78,29 @@ def test_two_services_disagreeing_on_a_doi_leaves_the_record_unmerged_rather_tha
     assert result.merged_across_identifier_types == {}
 
 
+def test_a_doi_holding_brackets_or_a_sici_semicolon_is_read_whole_and_distinct_works_stay_distinct():
+    """A SICI DOI holds "(", ")", "<", ">" and ";", and an Elsevier DOI a bracketed year. Before 28 November 2026 the
+    pattern stopped at the first ")", so every SICI DOI of a registrant keyed as "doi:10.1002/(sici" and two papers of
+    one Elsevier journal-year shared a key. The first SICI DOI is docs/references.bib's; the second is synthetic, of
+    the same shape. The two Elsevier DOIs are the one fetch_record_identifier_crosswalk.py names for PMID 1279089 and
+    one from docs/references.bib."""
+    first_sici_doi = "10.1002/(sici)1520-6394(1997)6:1<26::aid-da4>3.0.co;2-3"
+    second_sici_doi = "10.1002/(sici)1234-5678(1999)1:1<1::aid-test1>3.0.co;2-x"
+    parsed = parse_record_identifiers(f"PMID:1;{first_sici_doi};PMID:2 doi:{second_sici_doi}.")
+    assert parsed == [RecordIdentifier(PUBMED_ID_KIND, "1"), RecordIdentifier(DOI_KIND, first_sici_doi),
+                      RecordIdentifier(PUBMED_ID_KIND, "2"), RecordIdentifier(DOI_KIND, second_sici_doi)]
+    two_sici_works = deduplicate_reference_list(f"{first_sici_doi} {second_sici_doi}", IdentifierCrosswalk())
+    assert two_sici_works.distinct_count == 2 and two_sici_works.repeated_same_identifier == {}
+    two_elsevier_works = deduplicate_reference_list("10.1016/s0022-2275(20)40768-0;10.1016/S0022-2275(20)36723-7", IdentifierCrosswalk())
+    assert two_elsevier_works.distinct_keys == ["doi:10.1016/s0022-2275(20)40768-0", "doi:10.1016/s0022-2275(20)36723-7"]
+    # a DOI cited inside brackets still ends before the closing bracket
+    assert parse_record_identifiers("(doi:10.1016/s0022-2275(20)40768-0)") == [RecordIdentifier(DOI_KIND, "10.1016/s0022-2275(20)40768-0")]
+    assert parse_record_identifiers(f"<{first_sici_doi}>") == [RecordIdentifier(DOI_KIND, first_sici_doi)]
+    # and the PubMed id of a SICI paper merges with its DOI, which the crosswalk holds whole
+    crosswalk = IdentifierCrosswalk(doi_by_pubmed_id={"1": first_sici_doi})
+    assert deduplicate_reference_list(f"PMID:1;{first_sici_doi}", crosswalk).distinct_count == 1
+
+
 def test_the_same_identifier_twice_is_reported_apart_from_a_cross_type_merge():
     """The two collapses mean different things: a repeat is a defect in the source's list, a merge is the crosswalk
     working. MAR04740 of Human-GEM names 30 tokens that are 3 papers."""
