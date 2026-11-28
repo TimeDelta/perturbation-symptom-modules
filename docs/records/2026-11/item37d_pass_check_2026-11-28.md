@@ -112,7 +112,7 @@ second value probably exists in the paper, but it is not in any text read, and t
 answered with a human check today). The row now carries only ~0.82 at 0.07 mM and above. The 0.82 is what the report
 used, so no derived number changes.
 
-### 3.2 Row 55, Pf of GluN2B: three bearing values, none a fluorometric measurement on the diheteromer
+### 3.2 Row 55, Pf of GluN2B: three bearing values, none a fluorometric measurement on the diheteromer (and a fourth, not yet weighed; corrected on commit)
 - The repository already held one. `traynelis2010glutamate` in `docs/references.bib` records Table 18 with
   "GluN1-GluN2B 3.6, Pf 15.9%", with a caution that the columns were flattened. Re-read today on the typeset table
   (`pages/21f30904089db05d.html`): "GluN1-GluN2B f | | 3.6 | 3.6 | 15.9" under the columns Pore Diameter, PCa/PX,
