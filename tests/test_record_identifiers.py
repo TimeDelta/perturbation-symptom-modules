@@ -101,6 +101,18 @@ def test_a_doi_holding_brackets_or_a_sici_semicolon_is_read_whole_and_distinct_w
     assert deduplicate_reference_list(f"PMID:1;{first_sici_doi}", crosswalk).distinct_count == 1
 
 
+def test_a_markup_tag_written_against_a_doi_ends_it_and_the_identifiers_after_it_are_kept():
+    """The angle-bracket pair a DOI keeps is SICI's, which holds a colon. On 28 November 2026, before the colon was
+    required, "<br/>" after a DOI was read into it, and with it the PubMed id that followed, which was then lost."""
+    assert parse_record_identifiers("doi:10.1038/nature12345<br/>PMID:123") == [
+        RecordIdentifier(DOI_KIND, "10.1038/nature12345"), RecordIdentifier(PUBMED_ID_KIND, "123")]
+    assert parse_record_identifiers("<i>doi:10.1038/nature12345</i> PMID:5") == [
+        RecordIdentifier(DOI_KIND, "10.1038/nature12345"), RecordIdentifier(PUBMED_ID_KIND, "5")]
+    # a SICI DOI followed by a tag keeps its own angle-bracket pair and ends at the tag
+    sici_doi = "10.1002/(sici)1520-6394(1997)6:1<26::aid-da4>3.0.co;2-3"
+    assert parse_record_identifiers(f"{sici_doi}<br/>PMID:9") == [RecordIdentifier(DOI_KIND, sici_doi), RecordIdentifier(PUBMED_ID_KIND, "9")]
+
+
 def test_the_same_identifier_twice_is_reported_apart_from_a_cross_type_merge():
     """The two collapses mean different things: a repeat is a defect in the source's list, a merge is the crosswalk
     working. MAR04740 of Human-GEM names 30 tokens that are 3 papers."""
