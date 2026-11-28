@@ -6,10 +6,20 @@ percent on placebo is a positive like any other; docs/evidence_reports_spec.md r
 at or below the placebo frequency is not counted as evidence against"). This module makes the comparison, and
 experiments/build_label_selection.py --mask-never-above-placebo sets aside the pairs it finds.
 
-The comparison is made inside one label and one preferred term at a time, because only those two arms come from the
-same trials and count the same event. A (drug, symptom) pair is "never above placebo" when at least one of its
-(label, preferred term) entries gives both arms and in none of them the drug arm's mean frequency is above the placebo
-arm's. A pair with no placebo arm anywhere is not judged.
+The comparison is made inside one entry at a time: one STITCH flat id, one value of the file's label concept column
+(column 3, UMLS_label_cui in load_drug_label_events; SiderFrequencyRow.label_cui) and one preferred term. An entry is
+not one label. meddra_freq.tsv.gz has no column that names a label, and the label concept column holds a UMLS concept
+that many drugs carry: on the pinned SIDER 4.1 file 2,364 of its 3,775 values are carried by more than one drug, and
+on 126,000 of its 154,507 preferred-term rows it is the preferred term's own concept (measured 28 November 2026). So an entry
+pools every row of the compound that states the preferred term under that concept, across its STITCH stereo ids
+(citalopram's anxiety entry, flat id CID100002771, holds the arms of stereo ids CID000002771 and CID000146570), and
+its two arms are not known to come from the same trials; and rows that state one preferred term under two concepts
+form two entries. Until 28 November 2026 this paragraph said the comparison was made "inside one label and one
+preferred term at a time, because only those two arms come from the same trials", which this file cannot give.
+Keying an entry otherwise (by stereo id, for one) would change the pairs judged never above placebo, which is the
+owner's to decide, so the key is unchanged. A (drug, symptom) pair is "never above placebo" when at least one of its
+(label concept, preferred term) entries gives both arms and in none of them the drug arm's mean frequency is above
+the placebo arm's. A pair with no placebo arm anywhere is not judged.
 
 Only rows that state a number enter an arm (decision 9.124, the owner, 8 November 2026: "Non-numeric bands exclusion
 accepted"). SIDER gives a qualitative band a range ("common" 0.01 to 1.0, "rare" 0 to 0.001), and its midpoint is not a
@@ -35,7 +45,8 @@ def states_a_number(frequency_row: SiderFrequencyRow) -> bool:
 
 @dataclass(frozen=True)
 class PlaceboArmComparison:
-    """Over the (label, preferred term) entries of one (drug, symptom) pair that give a drug arm and a placebo arm."""
+    """Over the (label concept, preferred term) entries of one (drug, symptom) pair that give a drug arm and a placebo
+    arm (an entry is not one label: see the module docstring)."""
 
     entries_with_both_arms: int
     entries_with_drug_arm_above: int
@@ -52,9 +63,10 @@ def compare_drug_arm_with_placebo_arm(
     """(STITCH flat id, target symptom) -> the comparison, for every pair with an entry that gives both arms.
 
     frequency_rows_by_pair is load_sider_frequency_rows' result, keyed by (STITCH flat id, preferred term lowercase);
-    preferred_term_to_symptom is read_preferred_term_to_target_symptom's. An arm's frequency in an entry is the mean of
-    the range midpoints of its rows that state a number (states_a_number); an entry whose rows in one arm are all
-    qualitative has no frequency in that arm and is not compared.
+    preferred_term_to_symptom is read_preferred_term_to_target_symptom's. An entry is (STITCH flat id, label concept,
+    preferred term), as the module docstring says, and pools the compound's stereo ids. An arm's frequency in an entry
+    is the mean of the range midpoints of its rows that state a number (states_a_number); an entry whose rows in one
+    arm are all qualitative has no frequency in that arm and is not compared.
     """
     arm_midpoints: dict[tuple[str, str, str, str], tuple[list[float], list[float]]] = defaultdict(lambda: ([], []))
     for (stitch_flat_id, preferred_term), frequency_rows in frequency_rows_by_pair.items():

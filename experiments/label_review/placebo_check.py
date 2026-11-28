@@ -39,7 +39,10 @@ for label, subset in (("all pairs with both arms", both), ("kept positives with 
 print(both[both.kept & both.not_above_placebo].sort_values("symptom").head(25).to_string(index=False))
 print("kept positives by symptom with both arms and not above placebo:", both[both.kept & both.not_above_placebo].symptom.value_counts().to_dict())
 
-# the same comparison inside one label at a time: a drug arm and a placebo arm of the same label come from the same trials
+# the same comparison inside one label concept at a time. label_concept is column 3 of meddra_freq, a UMLS concept many
+# drugs carry and not a label (the file names none), so the two arms of a group are not known to come from the same
+# trials; "label" in the printed lines below means that concept (evidence/placebo_arm_comparison.py; this comment said
+# "inside one label at a time" until 28 November 2026)
 within = study.groupby(["stitch_flat", "symptom", "label_concept", "is_placebo"]).midpoint.mean().unstack("is_placebo").dropna()
 within.columns = ["drug", "placebo"]
 within = within.reset_index()

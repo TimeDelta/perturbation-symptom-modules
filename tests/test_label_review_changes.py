@@ -109,15 +109,15 @@ def test_onsides_ingredients_qualify_by_the_same_written_list() -> None:
 
 
 FREQUENCY_ROWS = [
-    # drug A, insomnia: one label, drug arm below its placebo arm
+    # drug A, insomnia: one label concept (column 3), drug arm below its placebo arm
     "CID100000001\tCID000000001\tLABEL1\t\t4%\t0.04\t0.04\tPT\tC0917801\tInsomnia",
     "CID100000001\tCID000000001\tLABEL1\tplacebo\t6%\t0.06\t0.06\tPT\tC0917801\tInsomnia",
-    # drug A, anxiety: below placebo in one label, above it in another
+    # drug A, anxiety: below placebo under one label concept, above it under another
     "CID100000001\tCID000000001\tLABEL1\t\t2%\t0.02\t0.02\tPT\tC0003467\tAnxiety",
     "CID100000001\tCID000000001\tLABEL1\tplacebo\t3%\t0.03\t0.03\tPT\tC0003467\tAnxiety",
     "CID100000001\tCID000000001\tLABEL2\t\t5%\t0.05\t0.05\tPT\tC0003467\tAnxiety",
     "CID100000001\tCID000000001\tLABEL2\tplacebo\t3%\t0.03\t0.03\tPT\tC0003467\tAnxiety",
-    # drug B, insomnia: a drug arm in one label and a placebo arm in another, so no entry gives both
+    # drug B, insomnia: a drug arm under one label concept and a placebo arm under another, so no entry gives both
     "CID100000002\tCID000000002\tLABEL3\t\t4%\t0.04\t0.04\tPT\tC0917801\tInsomnia",
     "CID100000002\tCID000000002\tLABEL4\tplacebo\t9%\t0.09\t0.09\tPT\tC0917801\tInsomnia",
     # drug B, anxiety: equal arms count as not above
@@ -136,7 +136,7 @@ def write_frequency_table(directory: Path) -> Path:
     return directory
 
 
-def test_arms_are_compared_within_one_label_and_one_term(tmp_path: Path) -> None:
+def test_arms_are_compared_within_one_label_concept_and_one_term(tmp_path: Path) -> None:
     comparisons = compare_drug_arm_with_placebo_arm(load_sider_frequency_rows(write_frequency_table(tmp_path / "sider")), {"insomnia": "insomnia", "anxiety": "anxiety"})
     assert comparisons == {
         ("CID100000001", "insomnia"): PlaceboArmComparison(1, 0),
@@ -144,6 +144,32 @@ def test_arms_are_compared_within_one_label_and_one_term(tmp_path: Path) -> None
         ("CID100000002", "anxiety"): PlaceboArmComparison(1, 0),
     }
     assert pairs_never_above_placebo(comparisons) == {("CID100000001", "insomnia"), ("CID100000002", "anxiety")}
+
+
+def test_an_entry_is_a_label_concept_and_pools_the_stereo_ids_of_a_compound(tmp_path: Path) -> None:
+    """What placebo_arm_comparison's docstring states since 28 November 2026: an entry is (STITCH flat id, label
+    concept, preferred term), not one label. Column 3 of meddra_freq is a UMLS concept that many drugs carry, and the
+    file names no label, so the rows of two STITCH stereo ids of one compound under one concept are one entry, and one
+    preferred term found under two concepts is two entries. The rows are synthetic."""
+    directory = tmp_path / "sider"
+    directory.mkdir()
+    with gzip.open(directory / "meddra_freq.tsv.gz", "wt", encoding="utf-8") as frequency_file:
+        frequency_file.write("\n".join([
+            # one compound, two stereo ids, one concept: below placebo in the first, above it in the second
+            "CID100000001\tCID000000001\tC0003467\t\t1%\t0.01\t0.01\tPT\tC0003467\tAnxiety",
+            "CID100000001\tCID000000001\tC0003467\tplacebo\t3%\t0.03\t0.03\tPT\tC0003467\tAnxiety",
+            "CID100000001\tCID000000099\tC0003467\t\t5%\t0.05\t0.05\tPT\tC0003467\tAnxiety",
+            "CID100000001\tCID000000099\tC0003467\tplacebo\t4%\t0.04\t0.04\tPT\tC0003467\tAnxiety",
+            # another compound, one preferred term under two concepts
+            "CID100000002\tCID000000002\tC0917801\t\t2%\t0.02\t0.02\tPT\tC0917801\tInsomnia",
+            "CID100000002\tCID000000002\tC0917801\tplacebo\t1%\t0.01\t0.01\tPT\tC0917801\tInsomnia",
+            "CID100000002\tCID000000002\tC0000001\t\t1%\t0.01\t0.01\tPT\tC0917801\tInsomnia",
+            "CID100000002\tCID000000002\tC0000001\tplacebo\t2%\t0.02\t0.02\tPT\tC0917801\tInsomnia",
+        ]) + "\n")
+    comparisons = compare_drug_arm_with_placebo_arm(load_sider_frequency_rows(directory), {"anxiety": "anxiety", "insomnia": "insomnia"})
+    # pooled: drug arm mean 3 percent against placebo 3.5 percent, one entry, never above placebo
+    assert comparisons[("CID100000001", "anxiety")] == PlaceboArmComparison(1, 0)
+    assert comparisons[("CID100000002", "insomnia")] == PlaceboArmComparison(2, 1)
 
 
 def test_two_terms_of_one_symptom_are_not_pooled(tmp_path: Path) -> None:
@@ -191,7 +217,7 @@ def test_the_selection_sets_aside_kept_drug_pairs_never_above_placebo_only_with_
     set_aside = masked[plain.keep & ~masked.keep]
     assert sorted(set_aside.index) == [("CID100000001", "insomnia"), ("CID100000002", "anxiety")]
     assert set_aside.reason.str.startswith("drug pair never more frequent on the drug than on placebo").all()
-    assert masked.loc[("CID100000001", "anxiety"), "keep"]  # above placebo in one of its two labels
+    assert masked.loc[("CID100000001", "anxiety"), "keep"]  # above placebo in one of its two entries
     assert masked.loc[("CID100000002", "insomnia"), "keep"]  # no entry with both arms: not judged
     assert masked.loc[("GENEA", "insomnia"), "keep"]  # a gene pair is never judged
     assert masked.loc[("CID100000002", "fatigue"), "reason"] == plain.loc[("CID100000002", "fatigue"), "reason"]  # already set aside for its frequency
