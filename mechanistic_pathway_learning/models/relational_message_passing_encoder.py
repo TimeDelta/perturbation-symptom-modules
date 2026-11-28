@@ -102,8 +102,9 @@ DEFAULT_RELATION_FACTOR_RANK = 2
 PERMITTED_RELATION_FACTOR_RANKS: tuple[int, ...] = (2, 4)
 # The norm bound item 8 registers, for the same reason item 7 bounds the linear encoder: one set of weights applied at
 # every round is a repeated map, and without a bound on its gain the iteration has no fixed point to run to. The
-# diagonal is passed through tanh and scaled by the bound, and the factor is rescaled whenever the product of its two
-# sides' spectral norms would exceed it, so the whole transform's induced norm stays at or below the bound.
+# diagonal is passed through tanh and scaled by the relations' share of the bound (SELF_AND_RELATION_SHARE_OF_THE_BOUND
+# below, the self weight holding the other share), and the factor is rescaled whenever the product of its two sides'
+# spectral norms would carry the transform past that share, so each transform's induced norm stays at or below it.
 DEFAULT_RELATION_NORM_BOUND = 0.9
 RELATION_NORM_EPSILON = 1e-12
 # Amendment item 7, for this encoder: the rounds run until the relative change of the state falls below a tolerance
@@ -324,9 +325,10 @@ class RelationalMessagePassingEncoder(nn.Module):
         """The transform of one relation at one round, as a function of [*, node_state_dim] messages.
 
         Under "per_layer_dense" this is that layer's matrix for the relation. Under "shared_low_rank" it is
-        diag(d) + L R^T, bounded: the diagonal is tanh scaled by relation_norm_bound, and the factor is rescaled when
-        the product of its sides' spectral norms would carry the transform past the bound. The matrix is never built,
-        so the cost is two thin products rather than one square one."""
+        diag(d) + L R^T, bounded: the diagonal is tanh scaled by the relations' share of relation_norm_bound
+        (relation_norm_bound * SELF_AND_RELATION_SHARE_OF_THE_BOUND), and the factor is rescaled when the product of its
+        sides' spectral norms would carry the transform past that share. The matrix is never built, so the cost is two
+        thin products rather than one square one."""
         if self.relation_parameterisation == "per_layer_dense":
             weight = self.relation_weight[layer_index, relation_index]
             return lambda messages: messages @ weight
@@ -339,7 +341,7 @@ class RelationalMessagePassingEncoder(nn.Module):
         left, right = self.relation_factor_left[row], self.relation_factor_right[row]
         left_norm = torch.linalg.matrix_norm(left, ord=2).clamp_min(RELATION_NORM_EPSILON)
         right_norm = torch.linalg.matrix_norm(right, ord=2).clamp_min(RELATION_NORM_EPSILON)
-        # the diagonal already spends up to relation_norm_bound, so the factor is held to what is left of it
+        # the diagonal already spends up to that share, so the factor is held to what is left of it
         room = (bound - diagonal.abs().max()).clamp_min(0.0)
         rescale = torch.clamp(room / (left_norm * right_norm), max=1.0)
         return lambda messages: messages * diagonal + ((messages @ left) @ right.transpose(0, 1)) * rescale
@@ -357,9 +359,13 @@ class RelationalMessagePassingEncoder(nn.Module):
         return weight * torch.clamp(bound / norm, max=1.0)
 
     def relation_transform_norm_bound(self) -> float:
-        """The largest induced norm any relation's transform can have, which is what makes the repeated map a
-        contraction and so gives the iteration of amendment item 7 a fixed point to reach."""
-        return float(self.relation_norm_bound)
+        """The largest induced norm any relation's transform can have. Under "shared_low_rank" that is the relations'
+        share of relation_norm_bound, the self weight holding the other share (the comment above
+        SELF_AND_RELATION_SHARE_OF_THE_BOUND says why); under "per_layer_dense" the transforms are not bounded and this is
+        infinite. Until 28 November 2026 it returned relation_norm_bound under both."""
+        if not self.bounds_the_update:
+            return math.inf
+        return float(self.relation_norm_bound * SELF_AND_RELATION_SHARE_OF_THE_BOUND)
 
     def descriptor_parameters(self) -> list[nn.Parameter]:
         """The parameters that read the descriptor columns on their own (zero_init_slow), for their own learning rate."""
