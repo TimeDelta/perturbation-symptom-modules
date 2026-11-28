@@ -265,6 +265,33 @@ def test_the_small_molecule_layer_joins_through_the_corrected_table(tmp_path, me
     assert set(edges.source_id) == {"MAM00008c", "MAM00001r"}, "PubChem 11 is read as text (not 11.0) and reaches the renamed row"
 
 
+def test_the_small_molecule_layer_writes_the_relation_and_sign_of_interaction_sign_as_its_docstring_says(tmp_path, metabolites_path, monkeypatch):
+    """The small-molecule layer takes relation and sign from interaction_sign: an OmniPath row flagged as stimulation is
+    activates at +1, one flagged as inhibition inhibits at -1, and only an unsigned row binds at 0. Until 28 November
+    2026 the module docstring said the layer writes binds edges, which on the v0.4 graph_full (built 6 October 2026)
+    held for 436 of its 440 small-molecule edges, the other 4 being inhibits."""
+    import mechanistic_pathway_learning.graph.build_physiology_graph as graph_builder
+
+    monkeypatch.setattr(graph_builder, "read_human_gem_metabolites",
+                        lambda path, **arguments: read_human_gem_metabolites(path, None, **arguments))
+    small_molecules = tmp_path / "small_molecule.tsv"
+    small_molecules.write_text("source\ttarget_genesymbol\tis_stimulation\tis_inhibition\tconsensus_stimulation\tconsensus_inhibition\n"
+                               "11\tDRD1\tTrue\tFalse\tTrue\tFalse\n"
+                               "11\tMAOA\tFalse\tTrue\tFalse\tTrue\n"
+                               "11\tRXRB\tFalse\tFalse\tFalse\tFalse\n")
+    nodes = pd.DataFrame({"node_id": ["MAM00001c"], "node_type": ["metabolite"]})
+    _, edges = graph_builder.build_small_molecule_layer(nodes, small_molecules, metabolites_path)
+    relation_and_sign_by_target = {target: (relation, sign) for target, relation, sign in zip(edges.target_id, edges.relation_type, edges.sign)}
+    assert relation_and_sign_by_target == {"GENE:DRD1": ("activates", 1.0), "GENE:MAOA": ("inhibits", -1.0), "GENE:RXRB": ("binds", 0.0)}
+    assert set(edges.source_id) == {"MAM00001c"}, "every small-molecule edge runs metabolite -> gene, binds included"
+
+    module_docstring = " ".join(graph_builder.__doc__.split())
+    small_molecule_paragraph = module_docstring[module_docstring.index("small molecule OmniPath small_molecule_protein"):
+                                                module_docstring.index("transcription CollecTRI")]
+    for relation in ("activates", "inhibits", "binds"):
+        assert relation in small_molecule_paragraph, f"the module docstring's small-molecule layer does not name {relation}"
+
+
 def test_the_repository_table_parses():
     corrections = read_human_gem_corrections(DEFAULT_CORRECTIONS_PATH)
     assert corrections.species_ids == {"MAM03652c": "MAM03885c", "MAM20077m": "MAM20089m"}

@@ -8,10 +8,11 @@ non-esterified fatty acids and bilirubin, transthyretin's and thyroxine-binding 
 hormones, the steroid-binding globulins' carriage of cortisol and the sex steroids, retinol-binding protein's carriage
 of retinol. This module adds that carriage.
 
-Direction and sign follow the graph's own convention for a small molecule that binds a protein: the full graph's 436
-small_molecule_protein edges from OmniPath run metabolite -> gene with relation binds, and all 31,118 binds edges carry
-sign 0, which is the right reading for a carrier, since it moves a substrate without acting on it. Only the
-extracellular copy of a cargo is joined, because plasma is the extracellular compartment.
+Direction and sign follow the graph's own convention for a small molecule that binds a protein: the small-molecule
+layer's OmniPath edges run metabolite -> gene, with relation binds where OmniPath gives no sign (436 of the 440
+small_molecule_protein edges of the v0.4 graph_full, built 6 October 2026; the other 4 are inhibits), and all 31,118
+binds edges of that graph carry sign 0, which is the right reading for a carrier, since it moves a substrate without
+acting on it. Only the extracellular copy of a cargo is joined, because plasma is the extracellular compartment.
 
 That reading of sign 0 is not the only one in this build: graph/brenda_enzyme_regulation.py reads the same sign on
 the same relation as "unknown". Open decision 9.98 (26 October 2026) records the conflict - a measured no-effect
