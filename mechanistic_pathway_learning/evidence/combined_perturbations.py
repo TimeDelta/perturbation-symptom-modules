@@ -46,7 +46,9 @@ DRUG_ROW_KINDS: tuple[str, ...] = ("drug", COMBINATION_PERTURBATION_TYPE)
 # pharmacology at all - no exposure, occupancy, route or plasma binding - so the row is identifiable from its inputs
 # alone while 43 percent of its labels are one symptom (cognitive impairment, against 14.4 percent of all kept
 # positives). A model could rank that symptom from the row's type rather than from any mechanism. So the type is
-# never scored: see never_scored_rows below for what that means precisely, which is not the same as "always trained".
+# never scored: see never_scored_rows and withhold_never_scored_rows in experiments/run_main_model.py for what that
+# means precisely, which is not the same as "always trained". The type is a row's and not a part's: read_parts reads
+# such a row as one gene part, and a combination cannot hold one.
 RECEPTOR_ACTIVATION_PERTURBATION_TYPE = "receptor_activation"
 PERTURBATION_TYPES_NEVER_SCORED: tuple[str, ...] = (RECEPTOR_ACTIVATION_PERTURBATION_TYPE,)
 
@@ -135,13 +137,17 @@ def read_parts(perturbation_id: str, perturbation_type: str, perturbation_nodes:
     """The parts of a row, for a single perturbation as well as for a combination.
 
     A row that is not a combination has one part: itself, with its own kind and its own triples. So every caller can
-    read parts and none needs to branch on the type. A combination without a parts column is an error rather than a
+    read parts and none needs to branch on the type. The one row type that is not a part kind is
+    RECEPTOR_ACTIVATION_PERTURBATION_TYPE: such a row is seeded +1 at its gene node (preregistration item 12b), which
+    is how a gene part is routed, so its part is a gene part, while the row keeps its own type in perturbation_type
+    for run_main_model.never_scored_rows to read. A combination without a parts column is an error rather than a
     guess, because the parts cannot be recovered from the union of the triples: which triples belong to which part, and
     each part's kind, are exactly what the union loses.
     """
     triples = tuple((str(node_id), float(sign), float(magnitude)) for node_id, sign, magnitude in json.loads(perturbation_nodes or "[]"))
     if perturbation_type != COMBINATION_PERTURBATION_TYPE:
-        return [PerturbationPart(perturbation_id, perturbation_type, triples)]
+        part_kind_of_the_row = "gene" if perturbation_type == RECEPTOR_ACTIVATION_PERTURBATION_TYPE else perturbation_type
+        return [PerturbationPart(perturbation_id, part_kind_of_the_row, triples)]
     if not perturbation_parts:
         raise ValueError(f"{perturbation_id} is a {COMBINATION_PERTURBATION_TYPE} with no {PARTS_COLUMN}; the parts cannot be read from the union of the triples")
     parts = [PerturbationPart(entry["part_id"], entry["part_kind"],
