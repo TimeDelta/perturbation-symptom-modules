@@ -1,8 +1,9 @@
 """Cell classes taken from single clusters of the adult human brain atlas, beside the pooled HPA classes (decision 9.76,
 the owner, 21 October 2026: "add the Siletti atlas").
 
-Why (21 October 2026). The Human Protein Atlas single-nucleus download of the time was at supercluster level: its 34
-cluster types were the atlas's superclusters, so the noradrenergic neurons of the locus coeruleus and the medulla were
+Why (21 October 2026). The Human Protein Atlas single-nucleus download of the time was at supercluster level: HPA based
+its 34 cluster types "on the 31 superclusters, as well as the provided assigned cell types" of the atlas (HPA's ciliated
+and immune cell-type pages, read on Fable on 28 November 2026), 26 of them named after a supercluster, so the noradrenergic neurons of the locus coeruleus and the medulla were
 absorbed into "splatter" (DBH at most 0.7 nCPM, PHOX2A 0.4), and PHOX2A, which drives DBH, TH and SLC6A2 in those
 neurons (Morin et al. 1997, PMID 9115735), fell under the detection threshold in every class. The HPA release used since
 27 November 2026 (decision 9.155) names 48 cluster types; how they bear on these classes is owed under that decision. The atlas itself (Siletti et al. 2023, "Transcriptomic
