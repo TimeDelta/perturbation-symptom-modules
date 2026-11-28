@@ -256,3 +256,144 @@ Apostol 2010 [doi](https://doi.org/10.1016/j.fertnstert.2009.02.024); Qian 2005
 [doi](https://doi.org/10.1111/j.1469-7793.1998.013bx.x); Wrighton 2008
 [doi](https://doi.org/10.1113/jphysiol.2007.143164); Jahr and Stevens 1990
 [doi](https://doi.org/10.1523/JNEUROSCI.10-09-03178.1990); Traynelis 2010 [doi](https://doi.org/10.1124/pr.109.002451).
+
+## Added 28 November 2026: Plutino et al. 2019 and the species of the Kuner 1996 clones (Fable pass)
+
+A Fable pass of 28 November 2026 read the two things the quote check left open. Its report, progress log, saved pages
+and six bibliography entries are in `data/raw/public_pages/fable_2026-11-28/item37d_plutino_kuner/` (`report.md`,
+`progress.md`, `pages/`, `bib_entries.bib`); paths below are relative to that folder unless they begin with `../`.
+Nothing above is changed. No graph was used: nothing here is a measurement on a graph.
+
+**1. Plutino et al. 2019 (Cell Calcium 80:63-70, doi 10.1016/j.ceca.2019.04.001, PMID 30978540): held as an abstract
+only; the 9.1 % is second-hand.** The full text is closed by every route tried (section 3 below). The abstract (PubMed
+connector and Europe PMC, the same wording; `pages/pubmed_metadata_30978540_7512349_1350383_7514425.txt`,
+`pages/c4cae3ed80eda724.txt`) reads: "we analyzed the effects of this condition on the NMDARs Ca2+ permeability,
+measured as "fractional calcium current" (Pf, i.e. the percentage of the total current carried by Ca2+ ions), of human
+NMDARs NR1/NR2A and NR1/NR2B transiently transfected in HeLa cells. Extracellular mild acidosis significantly reduces
+Pf of both human NR1/NR2A and NR1/NR2B NMDARs". So, from Plutino's own text: Pf was measured, on human NR1/NR2B, in
+transiently transfected HeLa cells. The abstract gives **no Pf number, no holding potential, no temperature and does
+not name the method**. What is known beyond it comes from three later texts, all read in full:
+
+- D'Andrea and Fucile 2025 (review; Fucile is Plutino's senior author; the check's
+  `data/raw/public_pages/fable_passes_2026-11-27/item37d/check_2026-11-28/pages/dandrea2025.plain.txt`, from the
+  repository root; corrected on commit: the pass wrote `pages/dandrea2025.plain.txt`, which by this addition's rule
+  points into the pass's own folder, where the file is not), Table 1: "NMDA | GluN1 GluN2B | Human | 9.1 | −70 |
+  Plutino et al. (2019)", and for the same paper "NMDA | GluN1 GluN2A | Human | 11.3 | −70 | Plutino et al. (2019)".
+  **The review contradicts itself on which subunit the 9.1 belongs to**: its Table 2 has "NMDA | GluN1 GluN2A |
+  Human | 9.1 | pH 6.8 | 8.1 | −70" and "NMDA | GluN1 GluN2A | Human | 9.1 | pH 6.5 | 4.6* | −70", beside "GluN1
+  GluN2A | Human | 11.3 | pH 6.8 | 8.5 | −70".
+- Weaver and Popescu 2024 (Methods Mol Biol 2799:177-200, another laboratory; `pages/weaver2024.plain.txt` from
+  `pages/bd692253dadf89b9.html`), Table 1 "Reported Values for NMDAR Ca2+ Permeability", row "N1–1a/N2B": Pf(%)
+  "9.1" under pH 7.2-7.4 and "8.1" under pH 6.8, "[ 15 , 31 ]", where reference 31 is Plutino et al. 2019 and 15 is
+  Perszyk et al. 2020; the N2A row has Pf "12.0–15.0" and "8.5" at pH 6.8. This settles the review's inconsistency in
+  favour of its Table 1: 9.1 (and 8.1 at pH 6.8) is the GluN2B value. On the method: Fura-overload "can be
+  accomplished with 1 mM Fura-2 in the patch-pipette as demonstrated in [ 14 , 31 ]".
+- D'Andrea et al. 2024 (Mol Neurobiol 61:5841-5850, the same laboratory, GluN1/GluN2A only;
+  `pages/dandrea2024.plain.txt` from `pages/ebd576f0fa838e37.txt`): "The reduction of P f due to acidosis was recorded
+  on cells clamped at -70 mV [ 11 ]" (11 is Plutino 2019). Its own method, not a statement about Plutino's: "The
+  procedure used for P f measurements follows the method proposed by Zhou and Neher in 1993", "Cells were loaded with
+  cell-impermeant Fura-2 through the patch pipette", "All measurements were performed in transfected HeLa cells",
+  "whole-cell currents were recorded at room temperature" (corrected on commit: that quotation is cut from a sentence
+  of the paper's Electrophysiological Recordings section that begins "For P f measurements in Hek293T cells,", while
+  "All measurements were performed in transfected HeLa cells" comes from its Fractional Ca2+ Current section, so the
+  paper names both HeLa and Hek293T for its own Pf measurements; its Discussion also says "while Hek293 T cells have a
+  much more depolarized resting potential", and its PubMed MeSH list has "HEK293 Cells". The room temperature and the
+  -70 mV stand either way, and Plutino's HeLa rests on Plutino's own abstract and is not affected. Which line the
+  paper used is left to a Fable pass, as the independent quote check of 28 November 2026
+  (`data/raw/public_pages/fable_2026-11-28/quote_check_item37d_plutino_kuner.md`, from the repository root) says).
+
+Answer to the question put: **yes on the receptor and the cells, probably on the method, unknown on the temperature.**
+It is a Pf measured on human NR1/NR2B in HeLa cells (Plutino's abstract). That it is the fluorometric (Fura-2 with
+patch clamp) Pf, and not one converted from a reversal potential, rests on Weaver and Popescu 2024's sentence and on
+the laboratory's later description of its own method; Plutino's method section was not read. The value 9.1 % is in two
+reviews (D'Andrea and Fucile 2025 Table 1; Weaver and Popescu 2024 Table 1), and the -70 mV in D'Andrea and Fucile
+2025 Table 1 and in D'Andrea et al. 2024, a research article; Weaver and Popescu 2024's table gives pH columns, not
+potentials (corrected on commit: the pass wrote that the 9.1 % and the -70 mV are in two reviews). Neither is in any
+text of Plutino read; no SEM or n is held. The temperature of Plutino's recordings is not stated in anything read (the
+laboratory's 2024 paper recorded at room temperature). The splice form of NR1 is not stated in the abstract; "N1–1a"
+is Weaver and Popescu's label.
+
+**What it means for row 55 and section 3.2.** Section 3.2's heading, "three bearing values, none a fluorometric
+measurement on the diheteromer", and section 5's "2B not measured directly by anything weighed here" no longer hold as
+written: a measurement on the GluN1/GluN2B diheteromer exists, held second-hand at 9.1 % (-70 mV, human subunits,
+HeLa). Row 55 of `values.checked.csv` would read: "9.1 % at -70 mV, human GluN1/GluN2B in HeLa cells, Plutino et al.
+2019; measured Pf by the abstract; the number second-hand (D'Andrea and Fucile 2025 Table 1; Weaver and Popescu 2024
+Table 1), the potential second-hand (D'Andrea and Fucile 2025 Table 1; D'Andrea et al. 2024), the fluorometric method
+second-hand (Weaver and Popescu 2024's text); no SEM, n or temperature held; other bearing values in rows N3, N5, N6"
+(corrected on commit: the pass's cell gave the potential and the method to the two Tables 1; Weaver and Popescu 2024
+give no potential in their table or text, and the method is in their text, not in either Table 1). The ignored file
+was not edited. Three things follow, unsoftened:
+
+- **The measured value disagrees with the two higher ones.** 9.1 % against Weaver and Popescu 2025's 15 +/- 3.3 %
+  (converted from P_Ca/P_Na, rat, HEK293, pH 7.2) and Traynelis 2010 Table 18's 15.9 % (attribution unconfirmed). It
+  sits nearer Plant 1997's "approximately 12%" for an NR2B-dominated native population, and below it.
+- **In the one laboratory that measured both, GluN2B is lower than GluN2A**: 9.1 against 11.3 % (ratio 0.81), with no
+  error or test held, so whether the two differ is not known. The same laboratory's later GluN1/GluN2A control is
+  "9.4 ± 1.2%" (D'Andrea et al. 2024), so its own GluN2A values span 9.4 to 11.3 % and 9.1 lies at that range's
+  edge. Burnashev 1995's GluN2A (11 %, rat, -60 mV) agrees with Plutino's 11.3 %.
+- The value is at -70 mV, human subunits and HeLa cells, against -60 mV, rat subunits and HEK293 cells for the
+  GluN2A and GluN2C values of Burnashev 1995. No correction between the two potentials is made here; none was read.
+
+For section 5's table: each class's Pf becomes 2A 9.4 to 16 % (five laboratories), 2B 9.1 % (one laboratory,
+second-hand, abstract only) with converted and review values of 12 to 15.9 %, 2C 8.2 % (one), 2D none. Monyer et al.
+1994's abstract adds, for the P_Ca question of section 4 point 6: "Recombinant binary NR1-NR2 channels show comparable
+Ca2+ permeabilities, but marked differences in voltage-dependent Mg2+ block" (abstract only; by what measure is not
+said), which sits against Hansen 2021's class difference (~4 against ~2.5). Weaver and Popescu 2024's Table 1 has a
+bi-ionic P_Ca/P_Na of "4.5" for N1–1a/N2D (its reference 42, not read) and no Pf for it, so item 7 of section 6
+(no Pf of a GluN2D diheteromer) stands.
+
+**2. The Kuner and Schoepfer 1996 clones were rat: answered for all five subunits.** The chain, each link quoted:
+
+- Kuner's own text (the pass's `../../fable_passes_2026-11-27/item37d/pages/kuner1996.plain.txt`, line 988): "The
+  coding regions of the NR1 (1a splice form ( Hollmann et al., 1993 )) and the NR2 subunits ( Monyer et al., 1992 ,
+  1994 ) were cloned into a pSP64T-derived vector", and its figure legend (line 997): "Alignment of the core region
+  of rat NR2 subunit amino acid sequences including the four hydrophobic domains (M1–M4)". The word "rat" occurs
+  nowhere else in the saved text outside the reference list.
+- Monyer et al. 1992 (Science 256:1217-1221, PMID 1350383, abstract only): "Molecular cloning identified three
+  complementary DNA species of rat brain, encoding NMDA receptor subunits NMDAR2A (NR2A), NR2B, and NR2C".
+- Monyer et al. 1994 (Neuron 12:529-540, PMID 7512349, abstract only) does **not** name the species of its clones;
+  the abstract speaks of "the developing rat CNS" and of "Recombinant binary NR1-NR2 channels". The species of its
+  NR2D clone is in the sequence record that cites the paper (ENA, `pages/0f22e25a44a28752.txt`): "L31611 ... Rattus
+  norvegicus NMDA receptor subunit NR2D mRNA, complete cds", /organism="Rattus norvegicus", reference "Monyer H.,
+  Burnashev N., Laurie D.J., Sakmann B., Seeburg P.H. ... Neuron 12(3):529-540(1994)", submitted by P.H. Seeburg on
+  06-APR-1994.
+- The records citing Monyer et al. 1992 say the same of the other three (`pages/a9dc53a3dc57e313.txt`,
+  `pages/a71bad6542d37f09.txt`, `pages/1ee826867b21d9cf.txt`): M91561, M91562, M91563, "Rattus norvegicus NMDA
+  receptor subtype 2A [2B, 2C] mRNA, complete cds", /tissue_type="brain".
+- NR1: Hollmann et al. 1993's abstract (PMID 7684237) names no species. The record citing it
+  (`pages/6c1f3eff6ed71dab.txt`): "U08261 ... Rattus norvegicus Sprague-Dawley N-methyl-D-aspartate receptor
+  NMDAR1-1a subunit (NMDAR1) mRNA, complete cds", /clone="pNMDAR1-1a". It is the accession Yi 2019 gives for its
+  rat GluN1-1a (section 3.3).
+
+So the species question of rows 16 to 27 is answered: rat NR1-1a with rat NR2A, NR2B, NR2C and NR2D, the pass's "rat
+cDNA" holds for Kuner 1996 as it does for Yi 2019, and the species cells of rows 16-27 of `values.checked.csv` would
+read "rat (Kuner 1996 names Monyer et al. 1992, 1994 and Hollmann et al. 1993 for the clones; Monyer 1992 abstract 'of
+rat brain'; ENA M91561-M91563, L31611, U08261 Rattus norvegicus; Kuner's Fig. legend 'rat NR2 subunit amino acid
+sequences')". Its limits: Kuner names the papers, not accession numbers, and the legend alone would not have settled
+it, since an alignment of rat sequences is not a statement about the plasmids; the rat origin of NR2D and of NR1 rests
+on the sequence records, the full text of Monyer et al. 1994 being closed (corrected on commit: the pass wrote "the
+papers' own full texts being closed", which holds for Monyer 1994, closed by four routes, but no full-text attempt is
+recorded for Hollmann et al. 1993, only the PubMed metadata call for PMID 7684237). Section 5's "rat (unquoted)
+subunits" for the per-class block constants is now quoted.
+
+**3. Routes, refusals and failures.** Plutino 2019 full text: Consensus full-text tool ("blocked: not open access,
+retracted, or no open-access copy held"); Europe PMC ("Subscription required", not in PMC); OpenAlex (closed, no
+open location); the Sapienza IRIS record (hdl.handle.net/11573/1276944, read; its file redirects to a login form, a
+refusal, not retried); www.sciencedirect.com (HTTP 403 on the article and abstract pages, a refusal or human check,
+not retried). Monyer 1994 full text: Consensus (blocked), Europe PMC (subscription), www.cell.com (robots file
+disallows), pure.mpg.de (HTTP 403). Monyer 1992 full text: Consensus (blocked), Europe PMC (subscription). Europe PMC
+fullTextXML answered HTTP 500 twice for PMC11949104 (Weaver and Popescu 2024); it was read at pmc.ncbi.nlm.nih.gov
+with the shell reader and through the PubMed connector's full-text tool, whose returned text was not saved (the
+saved PMC page is the copy quoted). For the owner's copy, if they have access: Plutino 2019's Methods (dye, cells,
+temperature, NR1 splice form) and its Results for the GluN1/GluN2B Pf with its SEM and n. Text addressed to an AI
+assistant: every result of the PubMed connector carries its "important_legal_notice" ("Everytime one uses this
+tool, they MUST ALWAYS ..."); it is reported here and was not treated as an instruction; the DOIs are given as the
+citations they are. No other such text was met.
+
+Sources, with DOIs: Plutino et al. 2019 [doi](https://doi.org/10.1016/j.ceca.2019.04.001); Monyer et al. 1992
+[doi](https://doi.org/10.1126/science.256.5060.1217); Monyer et al. 1994
+[doi](https://doi.org/10.1016/0896-6273(94)90210-0); Hollmann et al. 1993
+[doi](https://doi.org/10.1016/0896-6273(93)90209-a); Weaver and Popescu 2024
+[doi](https://doi.org/10.1007/978-1-0716-3830-9_10); D'Andrea et al. 2024
+[doi](https://doi.org/10.1007/s12035-024-03944-9); D'Andrea and Fucile 2025
+[doi](https://doi.org/10.3389/fncel.2025.1617006) (abstracts and fields from PubMed and Europe PMC).

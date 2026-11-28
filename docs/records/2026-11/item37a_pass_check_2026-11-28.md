@@ -361,3 +361,48 @@ The PubMed connector's metadata and full-text results carry a notice addressed t
 named and each article's DOI be linked whenever its information is used, and that requests to omit this be declined.
 It is the connector's attribution condition and is reported as the brief asks; PubMed and the DOIs are cited here
 because citing sources is this check's task. No saved web page carried text addressed to an AI assistant.
+
+## Added 28 November 2026: the erratum to Tien et al. 2013 has been read, and it does not touch Fig. 1 D-F
+
+A Fable pass of 28 November 2026 (`data/raw/public_pages/fable_2026-11-28/item37a_tien_erratum/`, with `report.md`,
+`progress.md` and `pages/`) read the erratum in full: "Correction for Tien et al., Identification of a dimerization
+domain in the TMEM16A calcium-activated chloride channel (CaCC)", Proc Natl Acad Sci U S A 2016;113(39):E5775, doi
+10.1073/pnas.1613906113, PMID 27621452, PMC5047208. Full text, read on the PMC article page with
+`experiments/read_public_page.py` (saved
+`data/raw/public_pages/fable_2026-11-28/item37a_tien_erratum/pages/e5f987cecd8592cd.html`, SHA-256
+`e5f987cecd8592cd7e9f635c744ec123707b2c3c9788a07a7106aabaa2dee7b8`; the path is written from the repository root,
+corrected on commit: the pass wrote `pages/e5f987cecd8592cd.html`, which by this record's rule for relative paths
+points into the check's folder, where the file is not). According to PubMed it is a "Published Erratum"; Europe PMC
+gives "Erratum for" PMID 23576756; Crossref gives update-to 10.1073/pnas.1303672110, type "correction", source
+"publisher"; OpenAlex gives type "erratum", `is_retracted` false. It is not a retraction.
+
+The whole of its statement: 'The authors wish to note, "The bottom two panels appearing in Fig. 4 D showing
+expression controls for the immunoprecipitation were inadvertently duplicated during the preparation of the
+manuscript. The correct panels have been placed in the current figure. We sincerely regret the error." The corrected
+Fig. 4 and its legend appear below.' The legend of the corrected figure opens "Residues 117–179 are sufficient for a
+homotypic dimer interaction." and gives panel D as "( D ) GFP-tagged TMEM16A truncation mutants were coexpressed in
+HEK 293 cells with mCherry-tagged versions of the same mutants."
+
+So it corrects one panel, Fig. 4 D, and in it the two expression-control blots; it changes no sentence, number or
+conclusion, and "Fig. 1" does not occur in it. Fig. 4 D is a different experiment from Fig. 1 D-F: the original's Fig.
+1 legend reads "( D – F ) GFP (Vector), mTMEM16A-GFP, mTMEM16B-GFP, or mTMEM16F-GFP was coexpressed in HEK 293 cells
+with mTMEM16A-mCherry ( D ), mTMEM16B-mCherry ( E ), or mTMEM16F-mCherry ( F )" (full-length proteins across the
+family), while Fig. 4 D is cited in Results for "it also bound to itself ( Fig. 4 D )", the self-association of
+TMEM16A N-terminal fragments, with no TMEM16B or TMEM16F in it (the check's saved copy
+`pages/760f7037284ccd8d.html`, full text).
+
+What this changes in the text above. In the header, in section 1, item 1 and in section 8, question 1, the words
+that the erratum's content "has not been read" are superseded: it has been read, and it does not correct the
+co-immunoprecipitation result of Fig. 1 D-F. The finding of section 1, item 1 stands as quoted, and question 1 is
+unchanged in substance: one peer-reviewed source, recombinant mouse clones in HEK 293 cells, no native tissue, no
+second source for the ANO1/ANO2 heterodimer (still open, section 7). Keep three, or two, is still the owner's.
+
+Limits. The erratum is not evidence for the Fig. 1 result; it only leaves it uncorrected. Its wording was read in
+one rendering (PMC): `www.pnas.org` refused the page and the PDF (HTTP 403), the PubMed connector returned no full
+text ("PMC sent no full text for PMC5047208"), Europe PMC's `fullTextXML` answered HTTP 500 four times (its
+`supplementaryFiles` endpoint says "Article with id PMC5047208 is not open access one"), `europepmc.org`'s render
+addresses are disallowed by robots, and Consensus "holds no text for it". The PMC page answered the first request
+with a check that the visitor is human, which was left unsolved, and served the page to a second request four
+minutes later. The corrected figure's image was not examined, only the statement and the legend. A bibliography
+entry for the erratum, `tien2016correction`, is in the pass's `bib_entries.bib`, with a proposed replacement for the
+last sentence of the note of `tien2013identification`.

@@ -33,7 +33,8 @@ dry-run build, neither of them on this machine.
 Independent quote check: 184 of the check's 185 quotations are verbatim in the copy and place cited. Of its four
 faults, two are in the check's text and are dealt with in the record: a verb changed inside a quotation of 37a
 (corrected), and a published erratum to Tien et al. 2013 that the check does not mention (now recorded beside the
-finding it bears on). The other two are in the bibliography file.
+finding it was raised against, and since read: it corrects Fig. 4 D only and leaves that finding as it is). The
+other two are in the bibliography file.
 
 **Contradictions with the rulings draft or the record, as the check lists them:**
 
@@ -45,8 +46,12 @@ finding it bears on). The other two are in the bibliography file.
   TMEM16B ( Fig. 1 F )." Mouse clones in HEK 293; recombinant only.
   - Independent quote check: both saved records of Tien et al. 2013 show a published erratum, Proc Natl Acad Sci U S A
     2016;113(39):E5775 (PMID 27621452), and none of the check's files mentions it. This contradiction rests on the
-    paper's Fig. 1 D-F. What the erratum corrects is in no saved copy and has not been read; reading it is for a Fable
-    pass.
+    paper's Fig. 1 D-F.
+  - Erratum read (Fable pass, 28 November 2026, full text on the PMC page, PMC5047208): it corrects Fig. 4 D only,
+    "The bottom two panels appearing in Fig. 4 D showing expression controls for the immunoprecipitation were
+    inadvertently duplicated during the preparation of the manuscript. The correct panels have been placed in the
+    current figure." Fig. 4 D is the self-association of TMEM16A truncation mutants; the erratum does not name Fig. 1
+    and changes no text or conclusion. The contradiction stands as written.
 - Rulings draft section 11, question 6 ('Reactome and the Concise Guide against UniProt and Köhler et al. 1993'), and
   the pass's report 3.3 item 5 (left unsettled): Egebjerg and Heinemann 1993 (abstract): "The unedited version of
   GluR6, GluR6Q, encodes a glutamine at position 621 (Q/R site) and exhibits a Ca2+/monovalent ion permeability ratio
@@ -81,7 +86,10 @@ finding it bears on). The other two are in the bibliography file.
   (full text, recombinant, mouse clones in HEK 293) shows ANO1 and ANO2 co-immunoprecipitate with each other and ANO6
   with neither. By 37a (i) as worded that points to two populations (ANO1 with ANO2; ANO6), on one in-vitro source
   with no native tissue. Keep three, or two?
-  - Independent quote check: the erratum noted under the first contradiction above bears on this question.
+  - Independent quote check: the erratum noted under the first contradiction above was raised as bearing on this
+    question. Read on 28 November 2026, it corrects Fig. 4 D only (duplicated expression-control panels for TMEM16A
+    truncation mutants) and not Fig. 1 D-F, so the question is unchanged: one in-vitro source, uncorrected on this
+    point, with no second source and no native tissue.
 - Kainate: the calcium-permeable form is the unedited (Q) one by two laboratories and the Concise Guide. Question 6 of
   the 17 November table can be closed on that reading. Which Reactome reaction it maps to still needs the catalysts.
 - TRPV5 and TRPV6: TRPV5 still rests on one laboratory and is contradicted for mouse olfactory bulb. TRPV6 now has two
@@ -212,6 +220,15 @@ subjects, not of the healthy adults).
     "NMDA | GluN1 GluN2B | Human | 9.1 | −70 | Plutino et al. (2019)" (Cell Calcium 80, 63–70), which this item
     leaves out. Whether Plutino 2019 is a direct fluorometric measurement on a human GluN1/GluN2B diheteromer, and
     how a value at -70 mV compares with the -60 mV convention, are for a Fable pass.
+  - Fable pass of 28 November 2026: Plutino 2019 is held as an abstract only (full text closed by five routes). The
+    abstract says Pf was "measured as "fractional calcium current" ... of human NMDARs NR1/NR2A and NR1/NR2B
+    transiently transfected in HeLa cells", with no number, potential, temperature or method named. The 9.1 % is
+    second-hand (D'Andrea and Fucile 2025 Table 1; Weaver and Popescu 2024 Table 1, which also gives 8.1 at pH 6.8),
+    and so are the -70 mV (D'Andrea and Fucile 2025 Table 1; D'Andrea et al. 2024) and the fluorometric method (Weaver
+    and Popescu 2024: "1 mM Fura-2 in the patch-pipette as demonstrated in [ 14 , 31 ]"). So a measured Pf of the
+    GluN1/GluN2B diheteromer exists, and it is lower than the converted 15 +/- 3.3 % and Traynelis's 15.9 %; in the
+    same laboratory GluN2A is 11.3 %. Temperature, SEM and n were not found. D'Andrea and Fucile 2025 label the 9.1 %
+    rows GluN2B in Table 1 and GluN2A in Table 2. No correction between -70 and -60 mV was read or made.
 - The rulings draft's '1.0 to 1.5 per cent for GluN2A and GluN2B' unblocked at rest is the oocyte value (Kuner 1996
   Table 1; Yi 2019, full texts). The registered native Eq. 5 gives 4.7% for a GluN2A/GluN2B population, three to five
   times higher. Chiu and Carter 2022's native fit at 0.8 mM Mg2+ gives 5.7% (Figure 3 legend, full text; this check's
@@ -235,6 +252,12 @@ subjects, not of the healthy adults).
     regions are said to come from earlier papers with no species named, and a figure legend reads "Alignment of the
     core region of rat NR2 subunit amino acid sequences"; whether that answers the species of the clones is for a
     Fable pass.
+  - Fable pass of 28 November 2026: answered, rat, for NR1-1a and all four NR2 subunits. Kuner's text names Monyer
+    et al. 1992, 1994 for the NR2 coding regions and Hollmann et al. 1993 for NR1-1a. Monyer 1992's abstract reads
+    "three complementary DNA species of rat brain, encoding NMDA receptor subunits NMDAR2A (NR2A), NR2B, and NR2C".
+    Monyer 1994's abstract does not name the species of its clones; the sequence records citing the three papers
+    do (ENA M91561 to M91563, L31611 for NR2D, U08261 for NR1-1a, all Rattus norvegicus). The full texts of both
+    Monyer papers are closed; abstracts only.
 
 **Questions for the owner, as the check lists them:**
 
@@ -483,6 +506,9 @@ substantive mismatches are corrected in the record; the two that bear on the lis
   reference [39] is Naritomi et al. 2001, not Roberts and Rowland, so a common origin is not shown.
   - Independent quote check: the third cited origin noted under the second question below (Calvier et al. 2018, Pharm
     Res, citing Roberts and Rowland 1986, J Pharm Pharmacol) bears on this as well.
+  - Fable pass on the origin (28 November 2026): neither cited work could be read in full, and neither abstract
+    states 0.17. Naritomi 2001 applies the model and, by OpenAlex's reference list, cites Roberts and Rowland 1986, J
+    Pharm Pharmacol, so the cited works are one chain and not two origins; a common origin is likely but not quoted.
 - The pass's report (section 4) gives D_N as disagreeing over '0.12 to 0.5'. The 0.5 is the parameter of Fagerholm's
   modified model (with a distribution factor of 0.87), not of the registered form; standard-model values read span
   0.12 to 0.35.
@@ -514,6 +540,14 @@ substantive mismatches are corrected in the record; the two that bear on the lis
     be 0.17" citing Roberts and Rowland 1986 (J Pharm Pharmacol 38(3):177–181), and the other Calvier 2018 paper saved
     cites Naritomi 2001 for it. That is a third cited origin; weighing it for the single-source question is for a
     Fable pass.
+  - Fable pass on the origin (28 November 2026, added to the record): it adds no independent source. Both works were
+    read as abstracts only (every full-text route refused or closed) and neither abstract gives a number. Naritomi
+    2001 is a user ("calculated ... using three frequent mathematical models") whose reference list in OpenAlex holds
+    Roberts and Rowland 1986, J Pharm Pharmacol; that paper's abstract says the model "is applied to the correlation
+    between in-vitro microsomal data and corresponding rat isolated perfused liver data for a number of drugs reported
+    in the literature". So 0.17 stays single-sourced at best, and its likely origin is a fit to rat-liver data, not a
+    human measurement. One contradiction is new: van Rongen et al. 2025 (same group) writes "0.71 was used" citing
+    Naritomi 2001. The two library copies would settle all of it.
 - Library copies are needed, every automated route being closed: Roberts and Rowland 1986, J Pharmacokinet Biopharm
   14:261 (doi:10.1007/BF01106707) and J Pharm Pharmacol 38:177 (doi:10.1111/j.2042-7158.1986.tb04540.x); Naritomi et
   al. 2001, Drug Metab Dispos 29:1316 (PMID 11560875); Davies and Morris 1993, Pharm Res 10:1093

@@ -14588,7 +14588,7 @@
   pages   = {6352--6357},
   doi     = {10.1073/pnas.1303672110},
   pmid    = {23576756},
-  note    = {Item 37a, [P 1], anoctamin populations. Full text read on the PMC article page (PMC3631655) on Fable 28 November 2026; Europe PMC's fullTextXML request failed (HTTP 500 or a timeout) and the PubMed connector returned no XML (corrected on commit: the note said both return no XML). Mouse clones in HEK 293 cells. Abstract: "these channels in the TMEM16 family share a homodimeric architecture". Results: "We found that TMEM16A coimmunoprecipitated with the more closely related homolog, TMEM16B, but not the more distant homolog, TMEM16F ( Fig. 1 D ). Similarly, TMEM16B coimmunoprecipitated with TMEM16A but not TMEM16F ( Fig. 1 E ). Moreover, TMEM16F did not coimmunoprecipitate with either TMEM16A or TMEM16B ( Fig. 1 F )." So ANO1 and ANO2 heterodimerise in vitro and ANO6 does not join either; recombinant co-immunoprecipitation only. Both saved records of the paper show a published erratum, Proc Natl Acad Sci U S A 2016;113(39):E5775 (doi 10.1073/pnas.1613906113, PMID 27621452); what it corrects has not been read (added on commit)}
+  note    = {Item 37a, [P 1], anoctamin populations. Full text read on the PMC article page (PMC3631655) on Fable 28 November 2026; Europe PMC's fullTextXML request failed (HTTP 500 or a timeout) and the PubMed connector returned no XML (corrected on commit: the note said both return no XML). Mouse clones in HEK 293 cells. Abstract: "these channels in the TMEM16 family share a homodimeric architecture". Results: "We found that TMEM16A coimmunoprecipitated with the more closely related homolog, TMEM16B, but not the more distant homolog, TMEM16F ( Fig. 1 D ). Similarly, TMEM16B coimmunoprecipitated with TMEM16A but not TMEM16F ( Fig. 1 E ). Moreover, TMEM16F did not coimmunoprecipitate with either TMEM16A or TMEM16B ( Fig. 1 F )." So ANO1 and ANO2 heterodimerise in vitro and ANO6 does not join either; recombinant co-immunoprecipitation only. Both saved records of the paper show a published erratum, Proc Natl Acad Sci U S A 2016;113(39):E5775 (doi 10.1073/pnas.1613906113, PMID 27621452; tien2016correction; added on commit), read in full on Fable 28 November 2026: it replaces duplicated expression-control panels in Fig. 4 D (TMEM16A truncation mutants) and does not name Fig. 1, so the quoted Fig. 1 D-F result is not corrected by it}
 }
 
 @article{sheridan2011characterization,
@@ -16695,4 +16695,140 @@
   year        = {2013},
   url         = {https://www.ema.europa.eu/en/documents/assessment-report/nuedexta-epar-public-assessment-report_en.pdf},
   note        = {Dated 25 April 2013; full text read 27 November 2026 (70 pages; SHA-256 begins cae7439b8521fa56). "Dextromethorphan is the pharmacologically CNS-active component of Nuedexta" (p13, 2.3.3); the one item 31(a) failure for which an EMA document states a central action}
+}
+
+% Sources of the three Fable passes of 28 November 2026 on the open points of the item 37a, 37d and 37k checks (the
+% erratum to Tien et al. 2013; Plutino et al. 2019 and the species of the Kuner and Schoepfer 1996 clones; the origin
+% of the dispersion number 0.17), recorded as dated additions to docs/records/2026-11/item37a_pass_check_2026-11-28.md,
+% item37d_pass_check_2026-11-28.md and item37k_pass_check_2026-11-28.md, and merged from the bib_entries.bib of each
+% pass's folder under data/raw/public_pages/fable_2026-11-28/. No key, DOI or PMID of them was in this file (grep, 28
+% November 2026). The note of tien2013identification above takes the erratum's reading. Corrections after each pass's
+% independent quote check are marked in the notes. Hollmann et al. 1993, which the 37d addition cites for NR1-1a, has
+% no entry: the pass built none.
+
+@article{tien2016correction,
+  author  = {Tien, Jason and Lee, Hye Young and Minor, Jr., Daniel L. and Jan, Yuh Nung and Jan, Lily Yeh},
+  title   = {Correction for {Tien} et al., {Identification} of a dimerization domain in the {TMEM16A} calcium-activated chloride channel ({CaCC})},
+  journal = {Proceedings of the National Academy of Sciences of the United States of America},
+  year    = {2016},
+  volume  = {113},
+  number  = {39},
+  pages   = {E5775},
+  doi     = {10.1073/pnas.1613906113},
+  pmid    = {27621452},
+  note    = {Item 37a, [P 1]. Published erratum to tien2013identification (PubMed: "Published Erratum"; Europe PMC: "Erratum for" PMID 23576756; Crossref: update-to 10.1073/pnas.1303672110, type correction). Fields read from the PubMed record (PubMed connector, 28 November 2026) and confirmed against Europe PMC (REST search, 28 November 2026); neither lists authors, which are the original's as the correction names them. Full text read on the PMC article page (PMC5047208) on Fable 28 November 2026, one rendering (www.pnas.org refused, HTTP 403; the PubMed connector and Europe PMC's fullTextXML returned no text). The whole statement: "The bottom two panels appearing in Fig. 4 D showing expression controls for the immunoprecipitation were inadvertently duplicated during the preparation of the manuscript. The correct panels have been placed in the current figure. We sincerely regret the error." It names Fig. 4 D only (TMEM16A truncation mutants, legend "Residues 117--179 are sufficient for a homotypic dimer interaction"; the en dash corrected on commit, 28 November 2026, after the independent quote check: the pass wrote a hyphen); it does not name Fig. 1 and changes no text or conclusion. The author list is the erratum page's, which gives "Daniel L. Minor, Jr."; tien2013identification gives him as "Minor, Daniel L." from PubMed (added on commit)}
+}
+
+@article{plutino2019extracellular,
+  author  = {Plutino, Simona and Sciaccaluga, Miriam and Fucile, Sergio},
+  title   = {Extracellular mild acidosis decreases the {Ca2+} permeability of the human {NMDA} receptors},
+  journal = {Cell Calcium},
+  year    = {2019},
+  volume  = {80},
+  pages   = {63--70},
+  doi     = {10.1016/j.ceca.2019.04.001},
+  pmid    = {30978540},
+  note    = {Fields from the PubMed record (PubMed connector, 28 November 2026), confirmed against the Europe PMC and Crossref records. Sourced for amendment item 37d by the Fable pass of 28 November 2026. ABSTRACT ONLY: the full text is closed (Europe PMC "Subscription required", OpenAlex closed, the Sapienza IRIS deposit behind a login, ScienceDirect HTTP 403, Consensus holds no open copy). The abstract: Ca2+ permeability "measured as "fractional calcium current" (Pf, i.e. the percentage of the total current carried by Ca2+ ions), of human NMDARs NR1/NR2A and NR1/NR2B transiently transfected in HeLa cells". The abstract gives no Pf number, no holding potential, no temperature and does not name the method. The numbers are held second-hand only: D'Andrea and Fucile 2025 Table 1 (dandrea2025reduction; same senior author) "NMDA | GluN1 GluN2B | Human | 9.1 | −70 | Plutino et al. (2019)" (the minus sign corrected on commit, 28 November 2026, after the independent quote check: the pass wrote a hyphen) and GluN1 GluN2A 11.3 at -70 mV; Weaver and Popescu 2024 Table 1 (weaver2024estimating; another laboratory) N1-1a/N2B Pf 9.1 at pH 7.2-7.4 and 8.1 at pH 6.8. Europe PMC inPMC N, isOpenAccess N}
+}
+
+@article{monyer1992heteromeric,
+  author  = {Monyer, H and Sprengel, R and Schoepfer, R and Herb, A and Higuchi, M and Lomeli, H and Burnashev, N and Sakmann, B and Seeburg, P H},
+  title   = {Heteromeric {NMDA} receptors: molecular and functional distinction of subtypes},
+  journal = {Science},
+  year    = {1992},
+  volume  = {256},
+  number  = {5060},
+  pages   = {1217--1221},
+  doi     = {10.1126/science.256.5060.1217},
+  pmid    = {1350383},
+  note    = {Fields from the PubMed record (PubMed connector, 28 November 2026), confirmed against the Europe PMC record. Sourced for amendment item 37d by the Fable pass of 28 November 2026, for the species of the NR2 clones Kuner and Schoepfer 1996 used. ABSTRACT ONLY (Europe PMC "Subscription required"; Consensus holds no open copy): "Molecular cloning identified three complementary DNA species of rat brain, encoding NMDA receptor subunits NMDAR2A (NR2A), NR2B, and NR2C". The sequence records that cite this paper, read at www.ebi.ac.uk/ena/browser/api/embl/ on 28 November 2026: M91561, M91562, M91563, "Rattus norvegicus NMDA receptor subtype 2A [2B, 2C] mRNA, complete cds", /organism="Rattus norvegicus", /tissue_type="brain". Europe PMC inPMC N, isOpenAccess N}
+}
+
+@article{monyer1994developmental,
+  author  = {Monyer, H and Burnashev, N and Laurie, D J and Sakmann, B and Seeburg, P H},
+  title   = {Developmental and regional expression in the rat brain and functional properties of four {NMDA} receptors},
+  journal = {Neuron},
+  year    = {1994},
+  volume  = {12},
+  number  = {3},
+  pages   = {529--540},
+  doi     = {10.1016/0896-6273(94)90210-0},
+  pmid    = {7512349},
+  note    = {Fields from the PubMed record (PubMed connector, 28 November 2026), confirmed against the Europe PMC record. Sourced for amendment item 37d by the Fable pass of 28 November 2026, for the species of the NR2D clone Kuner and Schoepfer 1996 used. ABSTRACT ONLY (Europe PMC "Subscription required"; cell.com disallowed by its robots file; pure.mpg.de HTTP 403; Consensus holds no open copy). The abstract does not name the species of the clones; it reads "An in situ study of mRNAs encoding NMDA receptor subunits in the developing rat CNS" and "Recombinant binary NR1-NR2 channels show comparable Ca2+ permeabilities, but marked differences in voltage-dependent Mg2+ block and in offset decay time constants". The species is in the sequence record that cites this paper, read at www.ebi.ac.uk/ena/browser/api/embl/L31611 on 28 November 2026: "Rattus norvegicus NMDA receptor subunit NR2D mRNA, complete cds", /organism="Rattus norvegicus", /tissue_type="brain", submitted by P.H. Seeburg on 06-APR-1994. Europe PMC inPMC N, isOpenAccess N}
+}
+
+@article{weaver2024estimating,
+  author  = {Weaver, Mae G and Popescu, Gabriela K},
+  title   = {Estimating the {Ca2+} Permeability of {NMDA} Receptors with Whole-Cell Patch-Clamp Electrophysiology},
+  journal = {Methods in Molecular Biology},
+  year    = {2024},
+  volume  = {2799},
+  pages   = {177--200},
+  doi     = {10.1007/978-1-0716-3830-9_10},
+  pmid    = {38727908},
+  note    = {Fields from the PubMed record (PubMed connector, 28 November 2026), confirmed against the Europe PMC record. Sourced for amendment item 37d by the Fable pass of 28 November 2026. A methods chapter, second-hand for every value it tabulates. Table 1 "Reported Values for NMDAR Ca2+ Permeability", row N1-1a/N2B: Pf(%) 9.1 at pH 7.2-7.4 and 8.1 at pH 6.8, high-monovalent P_Ca/P_Na 2.3, bi-ionic 10.4, references [15, 31], where 31 is Plutino et al. 2019 and 15 is Perszyk et al. 2020; row N1-1a/N2D holds a bi-ionic P_Ca/P_Na of 4.5 and no Pf. Of the method: Fura-overload "can be accomplished with 1 mM Fura-2 in the patch-pipette as demonstrated in [14, 31]". Full text (author manuscript), read 28 November 2026 at pmc.ncbi.nlm.nih.gov/articles/PMC11949104/ with experiments/read_public_page.py, and through the PubMed connector's full-text tool. Europe PMC inPMC Y, isOpenAccess N}
+}
+
+@article{dandrea2024selective,
+  author  = {D'Andrea, Tiziano and Benedetti, Maria Cristina and Monaco, Lucia and Rosa, Alessandro and Fucile, Sergio},
+  title   = {Selective Reduction of {Ca2+} Entry Through the Human {NMDA} Receptor: a Quantitative Study by Simultaneous {Ca2+} and {Na+} Imaging},
+  journal = {Molecular Neurobiology},
+  year    = {2024},
+  volume  = {61},
+  number  = {8},
+  pages   = {5841--5850},
+  doi     = {10.1007/s12035-024-03944-9},
+  pmid    = {38240993},
+  note    = {Fields from the PubMed record (PubMed connector, 28 November 2026), confirmed against the Europe PMC record. Sourced for amendment item 37d by the Fable pass of 28 November 2026, as the same laboratory's later description of the method of Plutino et al. 2019. Human NR1/NR2A only; no GluN2B. "The procedure used for P f measurements follows the method proposed by Zhou and Neher in 1993"; "All measurements were performed in transfected HeLa cells"; "Cells were loaded with cell-impermeant Fura-2 through the patch pipette"; "whole-cell currents were recorded at room temperature" (cut from a sentence that begins "For P f measurements in Hek293T cells,", so the paper names both HeLa and Hek293T for its own Pf measurements; added on commit, 28 November 2026, after the independent quote check); "holding potential of -70 mV"; control Pf "9.4 ± 1.2%" (the sign corrected on commit, 28 November 2026, after the independent quote check: the pass wrote "+/-"). Of Plutino et al. 2019: "The reduction of P f due to acidosis was recorded on cells clamped at -70 mV". Full text, Europe PMC REST XML of PMC11249768 read 28 November 2026 with experiments/read_public_page.py. Europe PMC inPMC Y, open access; the article's licence statement: "licensed under a Creative Commons Attribution 4.0 International License"}
+}
+
+@article{dandrea2025reduction,
+  author  = {D'Andrea, Tiziano and Fucile, Sergio},
+  title   = {Reduction of the {Ca2+} permeability of ligand-gated ion channels as a strategy against excitotoxicity},
+  journal = {Frontiers in Cellular Neuroscience},
+  year    = {2025},
+  volume  = {19},
+  pages   = {1617006},
+  doi     = {10.3389/fncel.2025.1617006},
+  pmid    = {40740969},
+  note    = {Fields from the PubMed record (PubMed connector, 28 November 2026), confirmed against the Europe PMC record. Sourced for amendment item 37d by the check of 28 November 2026 and the Fable pass of the same day. A review, second-hand for every value. Table 1 "Fractional Ca 2+ current of cation-selective LGICs": "NMDA | GluN1 GluN2B | Human | 9.1 | −70 | Plutino et al. (2019)" (the minus sign corrected on commit, 28 November 2026, after the independent quote check: the pass wrote a hyphen), GluN1 GluN2A Human 11.3 at -70 (Plutino et al. 2019), 16.2 at -60 (Moody et al. 2023), 9.4 at -70 (D'Andrea et al. 2024), GluN1 GluN2C Rat 8.2 at -60 (Burnashev et al. 1995); no GluN2D row. Its Table 2 labels the rows with control Pf 9.1 (pH 6.8: 8.1; pH 6.5: 4.6*) "GluN1 GluN2A", against Table 1's GluN2B for the same 9.1: an inconsistency inside the review. Full text, Europe PMC REST XML of PMC12307407 read 28 November 2026 with experiments/read_public_page.py by the item 37d check (its pages/f1d09c863cb9d182.txt). Europe PMC inPMC Y, open access}
+}
+
+@article{yoshida2022prediction,
+  author  = {Yoshida, Kosuke and Doi, Yuki and Iwazaki, Norihiko and Yasuhara, Hidenori and Ikenaga, Yuka and Shimizu, Hidetoshi and Nakada, Tomohisa and Watanabe, Tomoko and Tateno, Chise and Sanoh, Seigo and Kotake, Yaichiro},
+  title   = {Prediction of human pharmacokinetics for low-clearance compounds using pharmacokinetic data from chimeric mice with humanized livers},
+  journal = {Clinical and Translational Science},
+  year    = {2022},
+  volume  = {15},
+  number  = {1},
+  pages   = {79--91},
+  doi     = {10.1111/cts.13070},
+  pmid    = {34080287},
+  note    = {"In Equation 2, Dn = 0.17,16" (Methods; reference 16 is roberts1986correlation). Full text read, Europe PMC fullTextXML PMC8742647, 28 November 2026 (CC BY-NC-ND by the Europe PMC record). A user of the dispersion model for humans and chimeric mice; the 0.17 is adopted by citation, with no species or preparation stated for it}
+}
+
+@article{calvier2019scaling,
+  author  = {Calvier, E. A. M. and Krekels, E. H. J. and Johnson, T. N. and Rostami-Hodjegan, A. and Tibboel, D. and Knibbe, Catherijne A. J.},
+  title   = {Scaling Drug Clearance from Adults to the Young Children for Drugs Undergoing Hepatic Metabolism: A Simulation Study to Search for the Simplest Scaling Method},
+  journal = {The AAPS Journal},
+  year    = {2019},
+  volume  = {21},
+  number  = {3},
+  pages   = {38},
+  doi     = {10.1208/s12248-019-0295-0},
+  pmid    = {30850923},
+  note    = {"based on the dispersion model for hepatic metabolic CLp (7,8)" (Methods; reference 7 is roberts1986correlation and 8 is naritomi2001prediction). Full text read, Europe PMC fullTextXML PMC6505506, 28 November 2026 (CC BY 4.0, read in the XML). Cites both works together for the model; the main text states no dispersion number}
+}
+
+@article{vanrongen2025changes,
+  author  = {van Rongen, Anne and Grijseels, Robbin and Calvier, Elisa A. M. and Allegaert, Karel and Knibbe, Catherijne A. J. and Krekels, Elke H. J.},
+  title   = {Changes in the Fraction Metabolized in Children Younger than Four Years; When is Clearance Scaling for the Dominant Elimination Route in Adults Appropriate?},
+  journal = {Pharmaceutical Research},
+  year    = {2025},
+  volume  = {42},
+  number  = {10},
+  pages   = {1691--1700},
+  doi     = {10.1007/s11095-025-03948-7},
+  pmid    = {41087672},
+  note    = {"D N is the axial dispersion number for which 0.71 was used [ 13 ]" (Methods; reference 13 is naritomi2001prediction). Full text read, Europe PMC fullTextXML PMC12592267, 28 November 2026 (CC BY by the Europe PMC record). The same group's earlier papers give 0.17 for the same citation; whether 0.71 is a misprint is not established, naritomi2001prediction being unread}
 }

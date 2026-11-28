@@ -140,3 +140,77 @@ human drugs).
    "unphysiologic". The same abstract says the well-stirred model "is the only model that can describe all
    trustworthy published available data". It does not contradict the registration, which rests on physiology, but it
    belongs beside it.
+
+## Added 28 November 2026: the origin of 0.17, and what it means for the single-source question (Fable)
+
+A Fable pass of 28 November 2026 (files in `data/raw/public_pages/fable_2026-11-28/item37k_origin_017/`, which git
+does not track: `report.md`, `progress.md`, `bib_entries.bib`, saved pages under `pages/`) tried to read the two works
+the Calvier group cites for the dispersion number 0.17. Nothing here is ruled. The paths below are written from the
+repository root (corrected on commit: the pass wrote one by this record's rule, relative to the check's folder, and
+five relative to its own folder, which by that rule point into the check's `pages/`, where none of them is).
+
+**Neither work could be read in full, and neither abstract states 0.17.** Roberts and Rowland 1986, J Pharm Pharmacol
+38(3):177-181 (PMID 2871151, doi:10.1111/j.2042-7158.1986.tb04540.x): abstract only (PubMed). Naritomi et al. 2001,
+Drug Metab Dispos 29(10):1316-1324 (PMID 11560875): abstract only (PubMed). Routes tried for the full texts: Europe
+PMC (neither is in it), OpenAlex (both "closed", no repository copy), the Consensus full-text tool ("blocked: not open
+access" for the first; the second not marked as held), the publishers' pages by the shell reader (dmd.aspetjournals.org closed
+by its robots file; academic.oup.com and onlinelibrary.wiley.com answered HTTP 403), and, for a second-hand quotation,
+five papers in PMC that Europe PMC's search finds naming Roberts and Rowland with 0.17 (none is open access; Europe
+PMC's full-text service answered HTTP 500 for the two requested, the PubMed connector "PMC sent no full text" for a
+third, and the PMC page a check that the visitor is human). So whether either work states 0.17 is still not
+established by a quotation from it.
+
+**What the pass could establish about the origin:**
+
+1. Naritomi 2001 is a user of the model, not a measurement of the number. Its abstract: "CL(int,in vivo) was
+   calculated from in vivo pharmacokinetic data using three frequent mathematical models (the well stirred,
+   parallel-tube, and dispersion models)"; it describes microsomal incubations and in vivo pharmacokinetics of eight
+   compounds and no experiment that would yield a dispersion number.
+2. Naritomi 2001 cites Roberts and Rowland 1986, J Pharm Pharmacol. OpenAlex's reference list for Naritomi 2001 (40
+   works, `data/raw/public_pages/fable_2026-11-28/item37k_origin_017/pages/b4f29ed7d3c4cda9.txt` and
+   `data/raw/public_pages/fable_2026-11-28/item37k_origin_017/pages/6b1fc08ba32fc02b.txt`) holds that paper and
+   neither of the two J Pharmacokinet Biopharm papers. This is an index's list, not a reading of the paper, and it
+   does not say what the citation is for.
+3. Roberts and Rowland 1986, J Pharm Pharmacol, is a fit of the model to rat data from the literature. Its abstract:
+   the model "is applied to the correlation between in-vitro microsomal data and corresponding rat isolated perfused
+   liver data for a number of drugs reported in the literature, whose extraction ratio varies over the range of 0.01
+   to 0.995". Roberts 2010 (full text, the item 37k pass's
+   `data/raw/public_pages/fable_passes_2026-11-27/item37k/pages/ea0e0dbc7ec3752a.txt`), by its first author, describes
+   it the same way, Fig. 7e: "Availabilities (F) observed after perfusion of drugs through rat isolated perfused
+   livers versus the estimated efficiency number (RN) determined from in vitro microsomal data. (adapted from [85]",
+   and says the correspondence is "consistent with intermediate dispersion numbers", adding "The importance of the
+   latter is in scaling up human microsomal and hepatocyte data to predict hepatic extraction in vivo as exemplified
+   by Sugiyama’s group [86, 87]" (Sugiyama is the last author of Naritomi 2001; the source's apostrophe in
+   "Sugiyama’s" corrected on commit). Roberts 2010 gives no 0.17 anywhere.
+4. Two more users cite the J Pharm Pharmacol paper for the number or the model: Yoshida et al. 2022 (PMID 34080287,
+   full text, `data/raw/public_pages/fable_2026-11-28/item37k_origin_017/pages/b4f9740d5842c380.txt`): "In Equation 2,
+   Dn = 0.17,16", reference 16 being that paper; and Calvier et al. 2019, AAPS J (PMID 30850923, full text,
+   `data/raw/public_pages/fable_2026-11-28/item37k_origin_017/pages/a094d12a79096617.txt`), which cites the two works
+   together: "based on the dispersion model for hepatic metabolic CLp (7,8)", 7 being Roberts and Rowland 1986, J
+   Pharm Pharmacol, and 8 Naritomi 2001.
+
+**Reading, as inference and not as a quotation of the origin:** the two works the Calvier group cites are one chain,
+not two origins. Naritomi 2001 applies the dispersion model and cites Roberts and Rowland 1986, J Pharm Pharmacol;
+the citations that name a primary work for 0.17 name that paper (Calvier 2018 Pharm Res, Yoshida 2022) or its
+companion, part 1 (Kim and Lee 2022). The most likely origin is therefore Roberts and Rowland 1986, J Pharm Pharmacol.
+If so, 0.17 is a value fitted to isolated perfused rat liver data collected from the literature, not a measurement in
+human liver.
+
+**For the single-source question:** it stays "single-sourced at best" (section 4), and the "third cited origin" of
+section 3, item 1 does not add a source. Every statement of 0.17 read (Calvier 2017, the two Calvier 2018 papers, Kim
+and Lee 2022, Yoshida 2022) adopts it by citation; none reports a measurement and none is independent of Roberts and
+Rowland's 1986 work. Section 7, item 2 stands and is sharpened: the one candidate origin is a rat-liver fit.
+
+**A contradiction found, not resolved:** van Rongen et al. 2025, Pharm Res (PMID 41087672, full text,
+`data/raw/public_pages/fable_2026-11-28/item37k_origin_017/pages/94b55c2ed7fe1804.txt`; Calvier, Knibbe and Krekels
+are authors) writes "D N is the axial dispersion number for which 0.71 was used [ 13 ]", its reference 13 being
+Naritomi 2001, where the group's earlier papers give 0.17 for the same citation. Whether 0.71 is a misprint cannot be
+told without Naritomi 2001.
+
+**Still open:** the library copies of section 7, item 3 are still needed, and the first two to read are Roberts and
+Rowland 1986, J Pharm Pharmacol 38:177 (does it state 0.17, from which data and with what uncertainty) and Naritomi
+2001 (what value it uses and whom it cites for it). Bibliography entries for Yoshida 2022, Calvier 2019 and van Rongen
+2025 are in the pass's `data/raw/public_pages/fable_2026-11-28/item37k_origin_017/bib_entries.bib`; the notes of
+`roberts1986correlation` and `naritomi2001prediction` in `docs/references.bib` ("Whether this paper gives 0.17 is
+unread"; "what it gives and whom it cites is unread") stay true except that OpenAlex lists the first among the
+second's references.
