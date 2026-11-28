@@ -396,6 +396,16 @@ DEFAULT_LABEL_GRADES: tuple[str, ...] = ("A", "B")  # grades that count as posit
 SOFT_PRIOR_ONLY_GRADES: tuple[str, ...] = ("D", "E")  # literature grades: soft priors by design (section 4.2), never labels and never evaluation positives
 
 
+def rows_of_label_grades(table: pd.DataFrame, label_grades: tuple[str, ...] | None) -> pd.DataFrame:
+    """The rows whose grade may make a positive label: those of label_grades, or under None those of every grade but
+    SOFT_PRIOR_ONLY_GRADES, which are never labels whatever is asked. A table with no grade column is returned whole."""
+    if "grade" not in table.columns:
+        return table
+    if label_grades is None:
+        return table[~table.grade.isin(SOFT_PRIOR_ONLY_GRADES)]
+    return table[table.grade.isin(label_grades)]
+
+
 def drop_entry_nodes(nodes: pd.DataFrame, edges: pd.DataFrame, relation_types: list[str]) -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     """The graph without what the drug-entry build added: the source graph the entry nodes were added to.
 
@@ -436,9 +446,7 @@ def evidence_with_combinations(evidence: pd.DataFrame, combined_perturbations: P
     not_a_combination = sorted(set(table.perturbation_type) - {COMBINATION_PERTURBATION_TYPE})
     if not_a_combination:
         raise ValueError(f"{combined_perturbations} holds perturbation types {not_a_combination}; every row of it is a {COMBINATION_PERTURBATION_TYPE}")
-    table = table[table.relation == relation]
-    if label_grades is not None:
-        table = table[table.grade.isin(label_grades)]
+    table = rows_of_label_grades(table[table.relation == relation], label_grades)
     already_there = sorted(set(table.perturbation_id) & set(evidence.perturbation_id))
     if already_there:
         raise ValueError(f"{combined_perturbations}: {len(already_there)} perturbation ids are already in the evidence table, e.g. {already_there[:3]}")
@@ -467,8 +475,9 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
     """group_by selects the leakage group for the grouped split: "gene" (the gene itself; drugs by dominant
     target), "disease_cluster" (genes sharing a disease entry in HPO are held out together) or "disease_cluster_and_targets"
     (disease clusters with each drug joined to the genes it targets and to the drugs sharing a target: merge_drugs_with_their_targets). label_grades restricts
-    the rows that become positive labels (default A and B; None keeps every grade, which the version 0.3 ablation
-    table of grade C weight-0 positives relies on).
+    the rows that become positive labels (default A and B; None keeps every label grade, grade C among them, which the
+    version 0.3 ablation table of grade C weight-0 positives relies on). Grades D and E (SOFT_PRIOR_ONLY_GRADES) never
+    become labels: None leaves them out and a tuple naming one is refused (rows_of_label_grades).
 
     label_selection is a parquet of (perturbation_id, symptom, keep) written by experiments/build_label_selection.py.
     A positive pair with keep False stays a positive in outcomes but is masked out (label_mask False): the trainer gives
@@ -521,8 +530,7 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
         evidence = evidence[evidence.positive_report_count > 0]
     if label_grades is not None and set(label_grades) & set(SOFT_PRIOR_ONLY_GRADES):
         raise ValueError(f"label_grades {sorted(label_grades)} include a literature grade; grades {SOFT_PRIOR_ONLY_GRADES} are soft priors and never labels (design section 4.2)")
-    if label_grades is not None and "grade" in evidence.columns:
-        evidence = evidence[evidence.grade.isin(label_grades)]
+    evidence = rows_of_label_grades(evidence, label_grades)
     if combined_perturbations is not None:
         evidence = evidence_with_combinations(evidence, Path(combined_perturbations), relation=relation, label_grades=label_grades)
     if group_column not in evidence.columns:  # evidence tables written before disease clusters existed
