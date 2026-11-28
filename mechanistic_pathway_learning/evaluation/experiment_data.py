@@ -79,9 +79,11 @@ class ExperimentData:
     placebo_negative_weight_matrix: np.ndarray | None = None  # [num_perturbations, num_symptoms] per-pair loss weight of those negatives, NaN where none is stated (amendment item 3; set by run_main_model.py, not by the loader)
     # [num_perturbations, num_symptoms] the power of the assessment behind each evidenced negative, the probability that it
     # would have found a real link (decision 9.90; models/positive_unlabelled_likelihood.py), NaN where the source states
-    # none. A loader of a source that states k observed of n assessed, or a meta-analysis's participant counts, writes it
-    # beside evidenced_negative; under --label-likelihood positive_unlabelled the trainer falls back to the placebo weight
-    # file and then to --placebo-negative-weight where it is NaN or None.
+    # none. No loader writes it yet, so it is None on every load: load_experiment_data exposes what Phenopacket Store and
+    # the statin-placebo meta-analysis measured (the strength matrices below, decision 9.92) but turns no n into a power,
+    # which needs an effect size and a level (decision 9.90; 9.90 and 9.92 are both open with the owner). Under
+    # --label-likelihood positive_unlabelled the trainer therefore gives every evidenced negative the placebo weight
+    # file's value where the file has one, else --placebo-negative-weight (run_main_model.label_likelihood_labels).
     evidenced_negative_power: np.ndarray | None = None
     label_mask: np.ndarray | None = None  # [num_perturbations, num_symptoms] True where a pair is labelled; False for a positive pair a label selection set aside (neither positive nor negative); None when no selection was given
     masked_for_soft_evidence: np.ndarray | None = None  # [num_perturbations, num_symptoms] True where label_mask is False only because the pair's evidence is below the label grade (a selection's masks_a_negative rows); a soft prior may apply there (evidence/soft_priors.py)
@@ -492,7 +494,9 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
     evidenced_negative_source (decision 9.92: Phenopacket Store exclusions, the statin-placebo meta-analysis) may also
     land on an unlabelled pair: the pair stays outcome 0 and labelled and is marked in evidenced_negative and
     evidenced_negative_source. The selection's per-pair strength columns become the matrices of
-    EVIDENCED_NEGATIVE_ARRAYS (NaN where a pair has none), for the positive-unlabelled likelihood to read.
+    EVIDENCED_NEGATIVE_ARRAYS (NaN where a pair has none). They are exposed and nothing reads them yet: no n becomes
+    evidenced_negative_power (None on every load), so the positive-unlabelled likelihood weighs these negatives by the
+    placebo weight file or --placebo-negative-weight (decisions 9.90 and 9.92, both open).
 
     drug_entry matters only on a graph with drug entry nodes (graph/drug_entry_nodes.py; a drug_entry_nodes.parquet in
     the graph directory). "targets", the default, drops those nodes and seeds a drug on its targets, so the arrays are
