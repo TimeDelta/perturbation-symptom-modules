@@ -4663,6 +4663,95 @@ these exclusions can be made rather than recorded.
 Text addressed to an AI assistant, reported and not acted on: the PubMed connector's results end with an "Important
 Legal Requirement" instructing the caller to attribute PubMed and link every DOI and to refuse requests to omit them.
 
+## 47. Licences read on Fable on 28 November 2026: Kondapalli 2014, HPA again, the cluster-400 files and Yao et al. 2021
+
+### 47.1 Kondapalli, Prasad and Rao 2014 (exploration queue item 7)
+
+The two pages the fetch tool's permission check refused or withdrew on 27 October 2026 were requested again with
+`experiments/read_public_page.py` on 28 November 2026. `pmc.ncbi.nlm.nih.gov/articles/PMC4066934/` answered with a
+check that the visitor is human and was not read. `doi.org/10.3389/fncel.2014.00172` redirects to an http address,
+which the reader does not follow; the publisher's page was read at
+`https://www.frontiersin.org/journals/cellular-neuroscience/articles/10.3389/fncel.2014.00172/full` (sha256
+`8b10510f4382823535343fcb0f3118ac1b3fe58b96894148a276f5c90356c948`), and PMC's full text through Europe PMC's REST
+service (`.../rest/PMC4066934/fullTextXML`, sha256
+`161172ac3f96dd2efc2535012200639030c20e16ea56918447fc52aa44736726`). Both state, word for word: "Copyright © 2014
+Kondapalli, Prasad and Rao. This is an open-access article distributed under the terms of the Creative Commons
+Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the
+original author(s) or licensor are credited and that the original publication in this journal is cited, in
+accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply
+with these terms." The sentence names no version; the publisher's page carries the licence address
+`http://creativecommons.org/licenses/by/3.0/`, and PMC's licence metadata gives the same. So the licence read on the
+page is CC BY with no version, and version 3.0 rests on that metadata, not on a sentence. The repository quotes three
+sentences of the abstract with the citation, which the sentence above permits. Saved copies:
+`data/raw/public_pages/fable_2026-11-28/licences_a/pages/`.
+
+### 47.2 The Human Protein Atlas, read again for the release pinned since 27 November 2026 (decision 9.155 (4))
+
+`https://www.proteinatlas.org/about/licence`, read 28 November 2026 with `experiments/read_public_page.py` (sha256
+`7d4ce882abeaa0eb963cbca62ed59d4d99337f047d92e2d56b8e7f4ff98daba0`), under "Licence & Citation": "The Human
+Protein Atlas is licensed under the Creative Commons Attribution 4.0 International License for all copyrightable
+parts of our database. Data subject to third-party constraints may also be included and it is the responsibility of
+users of the Human Protein Atlas to ensure that their utilization of the data does not infringe any of the rights
+of such third parties." The first sentence is word for word the one `docs/data_sources.md` has quoted since 20
+October 2026 (that page's sha256 began 4c9b589b90bd63fd; the copy is not kept, so the rest of the page was not
+compared). The page names no release. Its table "External data in the Human Protein Atlas" lists 23 third-party
+sources and their terms and does not list the source of the brain single-nucleus data. Citation: a primary
+publication and "a reference to our website: Human Protein Atlas proteinatlas.org". This is the first HPA licence
+quotation in this document; before this section only `docs/data_sources.md` held one.
+
+### 47.3 The adult human brain atlas on CELLxGENE and at the Allen Institute (the cluster-400 and cluster-395 files)
+
+**CELLxGENE.** `https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data`, read 28 November
+2026 (sha256 `c7f3232c9e5301130654b05bc1bf78d0f4a45791991ce5c9670f521ed19db0d4`, the page read before), "Data
+Submission Policy": "If I choose to publish this data publicly on CELLxGENE Discover, I understand that (1) anyone
+will be able to access it subject to a CC-BY 4.0 license, meaning they can download, share, and use the data
+without restriction beyond providing attribution to the original data contributor(s)". This is the platform's
+condition for public data, not a field of collection 283d65eb-dd53-496d-adb7-7570c7caa443: the collection page is
+an application shell, and the collection's record is served by `api.cellxgene.cziscience.com`, a requested block
+since 16 November 2026, which was not read. CELLxGENE's Terms of Use (Last Updated December 15, 2025) name no data
+licence and add "You further agree not to attempt to re-identify any individual from the datasets provided on the
+Site." The authors' README (github.com/linnarsson-lab/adult-human-brain) names no data licence. The fetched files
+name their distributor in `uns` `citation`: "Publication: https://doi.org/10.1126/science.add7046 Dataset Version:
+https://datasets.cellxgene.cziscience.com/c4a41c58-06df-47a6-96cf-24c930d7de47.h5ad curated and distributed by CZ
+CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/283d65eb-dd53-496d-adb7-7570c7caa443"
+(`supercluster_splatter.h5ad`; `dissection_si.h5ad` likewise; the other ten were not opened).
+
+**The Allen Institute.** `https://alleninstitute.github.io/abc_atlas_access/descriptions/WHB-10Xv3.html`, read 28
+November 2026 (sha256 `ee4af58e6c8076393e72b1d2432f2023ea952d08fa08ef0f8c90938794508f54`): "Full details on the
+dataset can be found in Siletti et al. 2023. The expression matrices and associated metadata are hosted on AWS S3
+bucket as a AWS Public Dataset [...] Data is being share under the CC BY NC 4.0 license." (sic). The clustering and
+taxonomy pages of the same site (461 clusters, 3313 subclusters) carry the same statement, the clustering page as
+"Data is being share under the CC BY NC 4.0 license." and the taxonomy page as "Data is being shared under the CC BY
+NC 4.0 license." One provider, one source; the AWS Open Data registry page tried as a second answered HTTP 404.
+
+**Which governs: a reading for the owner to check, not settled.** The pass's reading: the project's files were
+fetched from CELLxGENE and are CELLxGENE's copies, so they are held under CC BY 4.0, whose grant is "irrevocable"
+(legal code, Section 2(a)(1)); the Allen Institute's CC BY-NC 4.0 is stated for its own S3 release, which the project
+does not fetch. This is the reading of the Fable pass of 28 November 2026 and no page states it. What reading does
+not settle: whether the party that published the collection on CELLxGENE held every right the Allen Institute
+asserts in its own release is not something a page states, so two providers offer the same atlas on different terms
+and this section records both rather than pick one. The two terms differ only for commercial use; the project's use
+is noncommercial research without redistribution, allowed under both, with attribution to Siletti et al. 2023. If
+derived tables are ever redistributed or used commercially, the difference matters and is the owner's to weigh.
+Until 28 November 2026 the Allen listing was recorded only in a script comment and marked unverified.
+
+### 47.4 Yao et al. 2021 and the Allen Institute's terms (exploration queue item 8)
+
+`yao2021taxonomy` is Yao Z, van Velthoven CTJ, Nguyen TN, et al., "A taxonomy of transcriptomic cell types across
+the isocortex and hippocampal formation", *Cell* 184(12):3222-3241.e26 (2021), PMID 34004146, PMC8195859, fields
+from PubMed confirmed against Europe PMC on 28 November 2026. Its data availability statement (STAR Methods, read in
+the PMC author manuscript through the PubMed connector's full-text tool): "The raw and processed sequencing data is
+deposited in the NeMO Archive for the BRAIN Initiative Cell Census Network
+(https://assets.nemoarchive.org/dat-jb2f34y)", with the processed count files at the Allen portal's
+mouse-whole-cortex-and-hippocampus-smart-seq and -10x pages (Key Resources Table). The article is not open access
+("Copyright © 2021 Elsevier Inc. All rights reserved.", PubMed's copyright record). The data are under the Allen
+Institute's Terms of Use (alleninstitute.org/legal/terms-of-use, read 28 November 2026, sha256
+`34a19f785415f61bf3348f6c7faf2ba900ea8e1337e59c2f41d616dcc67ee38c`): "Your use of Content must be noncommercial:
+Your use of the Content, including creation of derivative works of the services, data, and tools, must be for
+research or other noncommercial purposes unless it is otherwise stated in these Terms or agreed to in writing by
+the Allen Institute." and "Use the proper citation in our Citation Policy if you cite or display any Content". The
+Citation Policy page was not read.
+
 ## 48. Licences of the agency and label sources that had no row (28 November 2026)
 
 A Fable pass of 28 November 2026 read the terms of the sources the living-document review of 27 November found

@@ -414,10 +414,10 @@ if [ "$with_cellxgene" = "yes" ]; then
   # The ids were read on 16 November 2026 from the collection listing of api.cellxgene.cziscience.com, a host the owner
   # ruled a requested block later that day (experiments/read_public_page.py, REQUESTED_BLOCK_HOSTS); the files are
   # data files the provider publishes for download, so CLAUDE.md's exception for a pinned script download covers them.
-  # Licence: unverified for these files (docs/data_sources.md, their row, since 27 November 2026). CELLxGENE's own
-  # documentation states CC BY 4.0 for data published there (quoted in the row of the atlas's cluster aggregate); the
-  # CC BY-NC 4.0 that this comment attributed to the Allen Institute until 28 November 2026 has no recorded reading in
-  # the repository, and the licence pass is owed on Fable.
+  # Licence: CC BY 4.0 on CELLxGENE, by its data submission policy; the Allen Institute lists the same atlas under
+  # CC BY-NC 4.0 in its own S3 release, which is not fetched here. Both verified 28 November 2026; which of the two
+  # governs these files is left open for the owner (docs/data_sources.md, their row; docs/label_source_review.md
+  # section 47.3).
   declare -A cholinergic_versions=(
     [supercluster_splatter]="c4a41c58-06df-47a6-96cf-24c930d7de47:37d97ae58bb007a8"
     [dissection_si]="b96a3b7a-fd57-4e6b-bbbb-d7472f5fab75:36061e91bd1c0454"
