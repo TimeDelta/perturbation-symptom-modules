@@ -258,8 +258,9 @@ def test_the_start_is_the_counted_once_optimum_under_the_likelihood():
 
 def test_the_start_under_each_derived_propensity_is_what_weighted_constant_optimum_says():
     """Under 'derived' a type's start is its weighted optimum r / (r + w (1 - r)) for every symptom; under
-    'derived_by_type' only for its most-labelled symptom, the others starting below it; with two types the one constant
-    of a symptom lies between the types' own optima. Until 28 November 2026 the docstring gave derived_by_type's
+    'derived_by_type' only for its most-labelled symptom, the others starting below it; under --equal-drug-shares a
+    drug type's start is its weighted labelled share over pi_0 instead; with two types the one constant of a symptom
+    lies between the types' own optima. Until 28 November 2026 the docstring gave derived_by_type's
     behaviour to 'derived' (finding F3 of the models review), so the last assertion reads the docstring itself: the
     behaviour was always as it says now, and only the text can fail."""
     negative_weight = 0.2
@@ -279,6 +280,16 @@ def test_the_start_under_each_derived_propensity_is_what_weighted_constant_optim
     assert start["derived_by_type"][most_labelled] == pytest.approx(weighted_optimum[most_labelled], abs=1e-5)
     assert (start["derived_by_type"][less_labelled] < weighted_optimum[less_labelled] - 1e-3).all()
 
+    arguments = likelihood_arguments(start_at_weighted_optimum=True, head="noisy_or", labelling_propensity="derived",
+                                     negative_weight=negative_weight, equal_drug_shares=True)
+    labels, _, _ = label_likelihood_labels(one_type, None, arguments, np.arange(10))
+    start_with_drug_shares = weighted_constant_optimum(one_type, np.arange(10), None, arguments, labels)
+    pair_weights = loss_pair_weights(one_type, None, arguments, np.arange(10))
+    weighted_share = (pair_weights * (one_type.outcomes > 0)).sum(axis=0) / pair_weights.sum(axis=0)
+    derived_anchor = negative_weight + (1 - negative_weight) * shares
+    assert np.allclose(start_with_drug_shares, weighted_share / derived_anchor, atol=1e-5)
+    assert not np.allclose(start_with_drug_shares, weighted_optimum, atol=1e-3)  # 0.932 against 0.882 on the first
+
     two_types = small_data(with_negatives=False)  # six drugs and four genes
     arguments = likelihood_arguments(start_at_weighted_optimum=True, head="noisy_or", labelling_propensity="derived",
                                      negative_weight=negative_weight)
@@ -290,6 +301,7 @@ def test_the_start_under_each_derived_propensity_is_what_weighted_constant_optim
 
     statement = " ".join(weighted_constant_optimum.__doc__.split())
     assert "under derived_by_type it is the weighted optimum for each type's most-labelled symptom" in statement
+    assert "Under --equal-drug-shares" in statement
 
 
 def test_the_flag_and_its_settings_stay_out_of_the_fingerprint_while_it_is_off():
