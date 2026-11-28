@@ -12,7 +12,8 @@ Joins the monogenic records (HPO x Human-GEM) and the pharmacological records
                          whole phenotype profile); drugs keep their group_id here
   symptom                target symptom from docs/symptom_crosswalk.csv
   relation               "induces" or "relieves"
-  evidence_class         "monogenic" or "pharmacological"
+  evidence_class         the pair's primary class (primary_report): "monogenic", "pharmacological", or for a pair whose
+                         positive reports are all of a soft class, that class ("human_association", "animal", "literature")
   grade, weight          from assign_evidence_grades over the pair's positive reports plus its 0 of N patient-fraction
                          rows, which the version 0.4 loader counted as frequency-0 rows and which the grade weighting
                          keeps so its weights stay comparable (--weighting grade, the default), or
@@ -211,8 +212,9 @@ def disease_cluster_ids_from_reports(reports: pd.DataFrame, max_genes_per_linkin
     return disease_cluster_ids(records, max_genes_per_linking_entry)
 
 
-# The classes a pair's reports may carry, best first. A pair's primary class is the best one present, whatever the
-# order the reports arrived in, so a label pair stays a label pair however many soft sources join it later.
+# The classes a pair's reports may carry, best first. A pair's primary class is the best one among its positive
+# reports (the best one present when it has none), whatever the order the reports arrived in, so a label pair stays a
+# label pair however many soft sources join it later (primary_report).
 # "human_association" (grade C) and "animal" (grade D) are the soft classes the design names and the trial-arm,
 # FAERS and IMPC sources use: they enter the reliability fit and the priors and never the grade of a label.
 # "open_targets" is ranked for the soft priors (soft_priors.resolve_pairs); primary_report never makes it a pair's
@@ -222,7 +224,13 @@ SOFT_EVIDENCE_CLASSES: tuple[str, ...] = ("human_association", "animal")
 
 
 def primary_report(pair_reports: pd.DataFrame) -> pd.Series:
-    """The first report of the best class the pair carries (EVIDENCE_CLASS_RANK); the class that decides the grade.
+    """The first report, in arrival order, of the class that decides the grade: the best class (EVIDENCE_CLASS_RANK)
+    among the pair's positive reports (report_value 1), or among all its reports when it has none.
+
+    The class is read from the positive reports because positive_report_count, which makes the pair a label in
+    load_experiment_data, counts the positives of every class, while the grade reads the primary class's rows only. A
+    better class that reports nothing but absences (a monogenic "0 of N patients" row beside a knockout) would otherwise
+    grade the pair on the absence and let a soft class's positive make it a label.
 
     An Open Targets statement (OPEN_TARGETS_EVIDENCE_CLASS) never decides it. The class joins only an item another
     class already reports positive (load_open_targets_statements.reliability_reports) and reaches the reliability fit
@@ -232,7 +240,9 @@ def primary_report(pair_reports: pd.DataFrame) -> pd.Series:
     if candidates.empty:
         candidates = pair_reports
     ranks = candidates.evidence_class.map(lambda name: EVIDENCE_CLASS_RANK.get(str(name), len(EVIDENCE_CLASS_RANK)))
-    return candidates.loc[ranks.idxmin()]
+    positive_ranks = ranks[candidates.report_value == 1]
+    deciding_rank = positive_ranks.min() if len(positive_ranks) else ranks.min()
+    return candidates.loc[(ranks == deciding_rank).idxmax()]
 
 
 def grade_weighting_rows(pair_reports: pd.DataFrame) -> pd.DataFrame:
