@@ -29,9 +29,10 @@ so it discriminates nothing), the definitional and derived edges (encodes, the m
 layers, drug mechanism edges with their own magnitude, the plasma carriage edges from UniProt binding sites, the
 manganese extension's UniProt cofactor edges, Reactome's neuronal layer). A family without a row in the tier table is
 ungated: its edges carry exactly what they carry today. Until 28 November 2026 this paragraph said "plasma binders,
-cofactors" here without naming the edges' source, and that never held for the curated plasma carriage edges (gated as
-curated, above) or for BRENDA's cofactor_of edges (gated as enzyme regulation); whether the curated carriage edges
-should enter is open for the owner.
+cofactors" here without naming the edges' source. Of the plasma binders, it never held for the curated carriage edges
+(gated as curated, above). The cofactors it fits are the manganese extension's: BRENDA's cofactor_of edges are enzyme
+regulation, which enters (above), and are gated with it. Whether the curated carriage edges should enter is open for
+the owner.
 
 The tier table (configs/edge_prior_tiers.csv) gives each (family, kind) a prior probability that the edge is present
 and a unit strength; the strength of an edge's prior is unit_strength * min(n, cap) ** tempering over its distinct
