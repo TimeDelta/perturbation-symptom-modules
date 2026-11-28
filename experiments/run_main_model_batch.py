@@ -3,6 +3,8 @@
 Each (configuration, split, seed) is one run directory under runs/<configuration>/; a split whose
 DONE marker exists is skipped, so a batch can be resubmitted after an interruption. Configurations
 are named sets of extra arguments (below) and can be extended on the command line with --extra.
+The batch's --group-by names the run directory (<configuration>_<group-by>), so a configuration or
+an --extra that names another --group-by, which the trainer would keep, is refused before any run.
 
 Usage:
   python experiments/run_main_model_batch.py --configuration b6_default --folds 0 1 2 3 4
@@ -335,6 +337,15 @@ CONFIGURATIONS: dict[str, list[str]] = {
 }
 
 
+def group_by_named_in(trainer_arguments: list[str]) -> str | None:
+    """The last --group-by that trainer_arguments name ("--group-by x" or "--group-by=x", read by argparse as the
+    trainer reads them), or None when they name none."""
+    group_by_parser = argparse.ArgumentParser(add_help=False)
+    group_by_parser.add_argument("--group-by", default=None)
+    named_arguments, _ = group_by_parser.parse_known_args(trainer_arguments)
+    return named_arguments.group_by
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--configuration", choices=sorted(CONFIGURATIONS), required=True)
@@ -342,7 +353,9 @@ def main() -> None:
     parser.add_argument("--holdout-modules", nargs="*", default=[])
     parser.add_argument("--holdout-subsystems", nargs="*", default=[])
     parser.add_argument("--seeds", type=int, nargs="*", default=[0])
-    parser.add_argument("--group-by", choices=["gene", "disease_cluster", "disease_cluster_and_targets"], default="disease_cluster")
+    parser.add_argument("--group-by", choices=["gene", "disease_cluster", "disease_cluster_and_targets"], default="disease_cluster",
+                        help="the grouping passed to the trainer and the run directory's name (<configuration>_<group-by>); a call whose "
+                             "configuration or --extra names another --group-by is refused (default: disease_cluster)")
     parser.add_argument("--run-root", type=Path, default=Path("runs"))
     parser.add_argument("--lockbox", type=Path, default=None,
                         help="lockbox file (experiments/draw_lockbox.py): pilots run on the development set into <configuration>_<group-by>_development")
@@ -352,6 +365,13 @@ def main() -> None:
     arguments = parser.parse_args()
     if arguments.score_lockbox and arguments.lockbox is None:
         raise SystemExit("--score-lockbox needs --lockbox")
+    # the configuration's flags and --extra follow the batch's --group-by on the trainer's command line, and argparse keeps
+    # the last value, so a grouping they name would train every run under it while the directory is named after the batch's
+    group_by_the_trainer_would_keep = group_by_named_in([*CONFIGURATIONS[arguments.configuration], *arguments.extra])
+    if group_by_the_trainer_would_keep not in (None, arguments.group_by):
+        raise SystemExit(f"--group-by {arguments.group_by} would not be used: --configuration {arguments.configuration} or --extra names "
+                         f"--group-by {group_by_the_trainer_would_keep}, which the trainer keeps, while the run directory would be named "
+                         f"after {arguments.group_by}; pass --group-by {group_by_the_trainer_would_keep} to the batch")
     suffix = "" if arguments.lockbox is None else ("_confirmatory" if arguments.score_lockbox else "_development")  # fold numbers differ once the lockbox is removed
     run_directory = arguments.run_root / f"{arguments.configuration}_{arguments.group_by}{suffix}"
     lockbox_arguments = [] if arguments.lockbox is None else ["--lockbox", str(arguments.lockbox)] + (["--score-lockbox"] if arguments.score_lockbox else [])
