@@ -1621,8 +1621,11 @@ def weighted_constant_optimum(data, fit_indices: np.ndarray, label_mask, argumen
     --negative-weight, a pair set aside by the selection at zero) and targets (--positive-target, or the frequency under
     --positive-target-from-frequency). With negatives at 0.2 it is about three times the raw base rate (0.204 against
     0.064 on the full-graph development pool, docs/records/2026-10/best_epoch_zero.md). Under the positive-unlabelled likelihood it is
-    the constant f that minimises the summed code length at the propensity's starting value (constant_optimum); under the
-    derived propensity it is the weighted optimum for each type's most-labelled symptom and below it for the others."""
+    the constant f that minimises the summed code length at the propensity's starting value (constant_optimum). With no
+    false reports and no evidenced negatives a type's own optimum is r / pi_0, r its labelled share of the symptom: under
+    the derived propensity (pi_0 = w + (1 - w) r(t, s)) that is the type's weighted optimum r / (r + w (1 - r)) for every
+    symptom, and under derived_by_type it is the weighted optimum for each type's most-labelled symptom and below it for
+    the others. The one constant of a symptom lies between its types' own optima."""
     if label_likelihood is not None:
         rows = np.asarray(fit_indices, dtype=int)
         weights = loss_pair_weights(data, label_mask, arguments, fit_indices)[rows]
