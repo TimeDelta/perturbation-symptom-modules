@@ -15,7 +15,9 @@ variant is served by one table:
   transcription (CollecTRI)    the distinct PubMed ids; an edge whose only supporting resources are the ExTRI text-
                                mining layers is text-mined only
   enzyme regulation (BRENDA)   the reference count the build wrote into evidence_source
-  curated (this project)       one PubMed id, the one evidence_source names
+  curated (this project)       every evidence source that begins "curated": the distinct PubMed ids its text names
+                               (CURATED_PMID); the edges of "curated plasma carriage" (graph/plasma_binding.py) name
+                               none, so they count as one record (edge_priors reads 0 as 1)
   IntAct curated absence       a pair of proteins curators recorded as not interacting: an absence observation on
                                every edge between them, in either direction (graph/edge_negatives.py). Only a record
                                between two whole proteins, canonical entries of UniProt's reviewed proteome, counts; a
@@ -24,8 +26,12 @@ variant is served by one table:
 
 What does not enter: Human-GEM's metabolic edges (its reaction confidence score is 0 for 12,828 of 12,877 reactions,
 so it discriminates nothing), the definitional and derived edges (encodes, the membrane-potential and ion-pool
-layers, drug mechanism edges with their own magnitude, plasma binders, cofactors, Reactome's neuronal layer). A
-family without a row in the tier table is ungated: its edges carry exactly what they carry today.
+layers, drug mechanism edges with their own magnitude, the plasma carriage edges from UniProt binding sites, the
+manganese extension's UniProt cofactor edges, Reactome's neuronal layer). A family without a row in the tier table is
+ungated: its edges carry exactly what they carry today. Until 28 November 2026 this paragraph said "plasma binders,
+cofactors" here without naming the edges' source, and that never held for the curated plasma carriage edges (gated as
+curated, above) or for BRENDA's cofactor_of edges (gated as enzyme regulation); whether the curated carriage edges
+should enter is open for the owner.
 
 The tier table (configs/edge_prior_tiers.csv) gives each (family, kind) a prior probability that the edge is present
 and a unit strength; the strength of an edge's prior is unit_strength * min(n, cap) ** tempering over its distinct

@@ -118,6 +118,34 @@ def test_priors_are_tiered_tempered_capped_and_updated_by_a_curated_absence():
     assert summary["gated"] == 4 and summary["contested"] == 1 and summary["by_family_and_kind"]["other:none"]["mean_prior"] is None
 
 
+def test_the_plasma_carriage_edges_split_by_source_as_the_module_docstring_says():
+    """The curated plasma carriage edges (graph/plasma_binding.py CURATED_EVIDENCE, "curated plasma carriage") match
+    the curated family by prefix and are gated at the committed curated tier with one record, since their evidence
+    string names no PubMed id; the UniProt-derived carriage edges fall to "other" and stay ungated. Until 28 November
+    2026 the module docstring listed plasma binders among what does not enter. Which of the two is meant is the owner's
+    to say; this pins what the code does and what the docstring says of it."""
+    from mechanistic_pathway_learning.graph import edge_evidence, plasma_binding
+
+    carriage_edges = pd.DataFrame([
+        {"source_id": "MAM01615e", "target_id": "GENE:SERPINA6", "relation_type": "binds", "sign": 0.0, "evidence_source": plasma_binding.CURATED_EVIDENCE},
+        {"source_id": "MAM01615e", "target_id": "GENE:SERPINA6", "relation_type": "binds", "sign": 0.0, "evidence_source": plasma_binding.UNIPROT_EVIDENCE},
+    ])
+    evidence = edge_evidence_table(carriage_edges, pd.DataFrame(), set())
+    assert list(evidence.family) == ["curated", "other"] and list(evidence.kind) == ["curated", "none"] and list(evidence.records) == [0, 0]
+    committed_tiers = read_edge_tiers()
+    gated, probability, strength = edge_priors(evidence, committed_tiers)
+    curated_tier = committed_tiers[("curated", "curated")]
+    assert gated.tolist() == [True, False]
+    assert probability[0] == pytest.approx(curated_tier.prior_probability) and strength[0] == pytest.approx(curated_tier.unit_strength)
+    assert not curated_edge_labels(evidence.assign(human_records=0)).any(), "no PubMed id, so never an edge label"
+
+    docstring = " ".join(edge_evidence.__doc__.split())
+    what_enters = docstring[docstring.index("What enters"):docstring.index("What does not enter:")]
+    what_does_not_enter = docstring[docstring.index("What does not enter:"):docstring.index("A family without a row in the tier table")]
+    assert "curated plasma carriage" in what_enters
+    assert "plasma carriage edges from UniProt binding sites" in what_does_not_enter and "plasma binders" not in what_does_not_enter
+
+
 def test_the_permuted_control_shuffles_priors_within_a_relation_and_keeps_the_rest():
     gated = np.array([True, True, True, False, True, True])
     probability = np.array([0.9, 0.6, 0.7, np.nan, 0.85, 0.55])
