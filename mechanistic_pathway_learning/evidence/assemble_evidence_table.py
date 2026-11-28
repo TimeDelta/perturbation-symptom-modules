@@ -217,8 +217,9 @@ def disease_cluster_ids_from_reports(reports: pd.DataFrame, max_genes_per_linkin
 # label pair however many soft sources join it later (primary_report).
 # "human_association" (grade C) and "animal" (grade D) are the soft classes the design names and the trial-arm,
 # FAERS and IMPC sources use: they enter the reliability fit and the priors and never the grade of a label.
-# "open_targets" is ranked for the soft priors (soft_priors.resolve_pairs); primary_report never makes it a pair's
-# primary class.
+# "open_targets" decides no pair's class that assemble() builds: primary_report passes it over whenever the pair
+# carries a report of another class, which every pair a statement joins does, and configs/soft_prior_tiers.csv gives
+# it no tier for soft_priors.resolve_pairs to rank.
 EVIDENCE_CLASS_RANK: dict[str, int] = {"monogenic": 0, "pharmacological": 1, "open_targets": 2, "human_association": 3, "animal": 4, "literature": 5}
 SOFT_EVIDENCE_CLASSES: tuple[str, ...] = ("human_association", "animal")
 

@@ -400,7 +400,8 @@ SOFT_PRIOR_ONLY_GRADES: tuple[str, ...] = ("D", "E")  # literature grades: soft 
 
 def rows_of_label_grades(table: pd.DataFrame, label_grades: tuple[str, ...] | None) -> pd.DataFrame:
     """The rows whose grade may make a positive label: those of label_grades, or under None those of every grade but
-    SOFT_PRIOR_ONLY_GRADES, which are never labels whatever is asked. A table with no grade column is returned whole."""
+    SOFT_PRIOR_ONLY_GRADES, which are never labels (load_experiment_data refuses a label_grades tuple naming one before
+    it calls this). A table with no grade column is returned whole."""
     if "grade" not in table.columns:
         return table
     if label_grades is None:
