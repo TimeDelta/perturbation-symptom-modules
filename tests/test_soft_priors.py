@@ -112,6 +112,32 @@ def test_record_evidence_takes_the_soft_grades_with_their_reference_counts():
     assert rows == {("G1", "positive"): 3, ("G3", "positive"): 1, ("G3", "negative"): 1}, "grade A is a label; the relieves row is another relation; G3 is contested"
 
 
+def test_a_soft_class_enters_from_its_report_table_and_not_again_from_the_evidence_table():
+    """A trial table joined to the evidence table through --extra-reports gives grade-C records of class
+    human_association, and the same table passed as --soft-prior-reports gives its reports. The records used to enter
+    too, with no interval test (admit_trial_arm_reports): an excess whose lower bound is below 0 still took a prior, and
+    resolve_pairs summed one supported arm into two records. Only the monogenic records (the HPO annotations that missed
+    grade A) enter from the evidence table; every soft class enters from its report table, where its rules apply."""
+    trial_arm = {"relation": "induces", "evidence_class": "human_association", "source": "ClinicalTrials-arms", "report_value": 1, "references": ""}
+    reports = pd.DataFrame([
+        {**trial_arm, "report_id": "t1", "perturbation_id": "DRUG1", "symptom": "insomnia", "source_record_id": "NCT1", "risk_difference_lower_95": -0.01, "risk_difference_upper_95": 0.04},
+        {**trial_arm, "report_id": "t2", "perturbation_id": "DRUG2", "symptom": "insomnia", "source_record_id": "NCT2", "risk_difference_lower_95": 0.02, "risk_difference_upper_95": 0.09},
+    ])
+    records = pd.DataFrame([
+        *({"perturbation_id": drug, "symptom": "insomnia", "relation": "induces", "evidence_class": "human_association", "grade": "C", "positive_report_count": 1,
+           "negative_report_count": 0, "distinct_pubmed_reference_count": None, "source": "ClinicalTrials-arms"} for drug in ("DRUG1", "DRUG2")),
+        {"perturbation_id": "G1", "symptom": "anxiety", "relation": "induces", "evidence_class": "monogenic", "grade": "C", "positive_report_count": 2,
+         "negative_report_count": 0, "distinct_pubmed_reference_count": 1, "source": "HPO genes_to_phenotype"},
+    ])
+    from_records = soft_evidence_from_records(records, grades=("C",), relation="induces")
+    assert from_records.perturbation_id.tolist() == ["G1"]
+    resolved = resolve_pairs(pd.concat([from_records, soft_evidence_from_reports(reports, "induces")], ignore_index=True), TIERS, tempering_exponent=0.5, count_cap=2)
+    pairs = {row.perturbation_id: row for row in resolved.pairs.itertuples(index=False)}
+    assert set(pairs) == {"DRUG2", "G1"}, "DRUG1's excess is not supported by its interval"
+    assert pairs["DRUG2"].n_distinct == 1 and pairs["DRUG2"].strength == pytest.approx(0.5), "one arm is one record"
+    assert pairs["G1"].evidence_class == "monogenic" and pairs["G1"].n_distinct == 2
+
+
 def test_resolution_takes_the_highest_ranked_class_and_sets_contested_pairs_aside():
     evidence = pd.DataFrame([
         {"perturbation_id": "D", "symptom": "anxiety", "evidence_class": "literature", "direction": "positive", "n_distinct": 9, "sources": "PubTator3-cause"},

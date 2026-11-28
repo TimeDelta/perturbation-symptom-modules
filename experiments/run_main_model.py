@@ -2109,7 +2109,9 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--soft-prior-tiers", type=Path, default=DEFAULT_TIERS_PATH, help="per evidence class and direction: prior probability and unit strength")
     parser.add_argument("--soft-prior-tempering", type=float, default=DEFAULT_TEMPERING_EXPONENT, help="exponent on the capped count of independent records")
     parser.add_argument("--soft-prior-count-cap", type=int, default=DEFAULT_COUNT_CAP, help="records beyond this count add nothing")
-    parser.add_argument("--soft-prior-record-grades", nargs="*", default=list(DEFAULT_RECORD_GRADES), help="grades of the evidence table that become soft priors")
+    parser.add_argument("--soft-prior-record-grades", nargs="*", default=list(DEFAULT_RECORD_GRADES),
+                        help="grades of the evidence table's monogenic records that become soft priors; a soft class or literature record of a joined "
+                             "table is left out, since its own report table, passed in --soft-prior-reports, is where it enters (soft_priors.RECORD_EVIDENCE_CLASSES)")
     parser.add_argument("--soft-prior-probability", choices=("tier", "calibrated"), default="tier",
                         help="what a prior's target probability is: the tier table's fixed value, or (decision 9.59) a logistic regression of the label outcome on the "
                              "prior's features, fitted on the rows each fit trains on and read at the median popularity; the tiers' strengths apply either way")
