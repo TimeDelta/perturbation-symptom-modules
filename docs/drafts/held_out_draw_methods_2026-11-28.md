@@ -568,8 +568,8 @@ and saved copies. Nothing here is ruled or built. The passes edited no tracked f
 
 **Corrected on commit.** An independent check of 28 November 2026 compared every quotation and bibliography field of
 the passes with their saved copies (`data/raw/public_pages/fable_2026-11-28/quote_check_draw_literature.md`). Where it
-found a fault that reaches this text, the text was corrected when it was committed, and each such place says "(corrected
-on commit)". The check was not run on Fable; it says that if the owner counts a quotation check as research, it needs a
+found a fault that reaches this text, the text was corrected when it was committed, and each such place says "corrected
+on commit". The check was not run on Fable; it says that if the owner counts a quotation check as research, it needs a
 Fable recheck before anything relies on it.
 
 **Where the work is.** Under `data/raw/public_pages/fable_2026-11-28/` (data/raw is gitignored): `draw_literature_a`
