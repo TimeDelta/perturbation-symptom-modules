@@ -256,6 +256,42 @@ def test_the_start_is_the_counted_once_optimum_under_the_likelihood():
     assert np.allclose(start, share / 0.6, atol=1e-5)
 
 
+def test_the_start_under_each_derived_propensity_is_what_weighted_constant_optimum_says():
+    """Under 'derived' a type's start is its weighted optimum r / (r + w (1 - r)) for every symptom; under
+    'derived_by_type' only for its most-labelled symptom, the others starting below it; with two types the one constant
+    of a symptom lies between the types' own optima. Until 28 November 2026 the docstring gave derived_by_type's
+    behaviour to 'derived' (finding F3 of the models review), so the last assertion reads the docstring itself: the
+    behaviour was always as it says now, and only the text can fail."""
+    negative_weight = 0.2
+    one_type = small_data(with_negatives=False)
+    one_type.perturbation_types = ["drug"] * 10
+    shares = one_type.outcomes.mean(axis=0)  # 0.6, 0.2, 0.2, 0.4
+    weighted_optimum = shares / (shares + negative_weight * (1 - shares))
+    start = {}
+    for propensity in ("derived", "derived_by_type"):
+        arguments = likelihood_arguments(start_at_weighted_optimum=True, head="noisy_or", labelling_propensity=propensity,
+                                         negative_weight=negative_weight)
+        labels, _, _ = label_likelihood_labels(one_type, None, arguments, np.arange(10))
+        start[propensity] = weighted_constant_optimum(one_type, np.arange(10), None, arguments, labels)
+    assert np.allclose(start["derived"], weighted_optimum, atol=1e-5)
+    most_labelled = int(shares.argmax())
+    less_labelled = shares < shares[most_labelled]
+    assert start["derived_by_type"][most_labelled] == pytest.approx(weighted_optimum[most_labelled], abs=1e-5)
+    assert (start["derived_by_type"][less_labelled] < weighted_optimum[less_labelled] - 1e-3).all()
+
+    two_types = small_data(with_negatives=False)  # six drugs and four genes
+    arguments = likelihood_arguments(start_at_weighted_optimum=True, head="noisy_or", labelling_propensity="derived",
+                                     negative_weight=negative_weight)
+    labels, _, _ = label_likelihood_labels(two_types, None, arguments, np.arange(10))
+    pooled_start = weighted_constant_optimum(two_types, np.arange(10), None, arguments, labels)
+    own_optima = np.stack([type_shares / (type_shares + negative_weight * (1 - type_shares))
+                           for type_shares in (two_types.outcomes[:6].mean(axis=0), two_types.outcomes[6:].mean(axis=0))])
+    assert ((pooled_start >= own_optima.min(axis=0) - 1e-5) & (pooled_start <= own_optima.max(axis=0) + 1e-5)).all()
+
+    statement = " ".join(weighted_constant_optimum.__doc__.split())
+    assert "under derived_by_type it is the weighted optimum for each type's most-labelled symptom" in statement
+
+
 def test_the_flag_and_its_settings_stay_out_of_the_fingerprint_while_it_is_off():
     data = Namespace(outcomes=np.zeros((2, 2)), weights=np.zeros((2, 2)), edge_source=np.array([0]), edge_target=np.array([1]), edge_relation=np.array([0]),
                      perturbation_seeds=[np.array([0]), np.array([1])], perturbation_signs=[np.array([-1.0])] * 2, perturbation_magnitudes=[np.array([1.0])] * 2)
