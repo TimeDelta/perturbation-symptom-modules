@@ -691,7 +691,7 @@ data/raw/public_pages/fable_2026-11-28/q1_owed_readings/report.md.
 | row | read on 28 November 2026 | direction | bearing | weight | against the row above |
 |---|---|---|---|---|---|
 | 17646318 | full text in Consensus's copy (the publisher answered 403 twice), and the authors' data file | `supports` | `analogous_mechanism` | `weak` | grade stands |
-| 10.64898/2026.04.29.721775 (not peer reviewed) | full text of version 2 from PMC (PMC13192585) and Supplementary Tables 3 to 12 | `supports` | `same_construct_other_domain` | `moderate` | direction was `mixed`; the quote check found `mixed` at least as defensible (on binary clinical response the best model by AUROC is the unsigned DGI), a grade question for a Fable recheck or the owner |
+| 10.64898/2026.04.29.721775 (not peer reviewed) | full text of version 2 from PMC (PMC13192585) and Supplementary Tables 3 to 12 | `supports` | `same_construct_other_domain` | `moderate` | direction was `mixed`; the quote check found the move open to question under the scheme's definition of `mixed` (on binary clinical response the best model by AUROC and AUPRC is the unsigned DGI), a grade question for a Fable recheck or the owner |
 | 25015298 | Tables 7 and 8 as tables in the Europe PMC XML, and Additional file 1 (Tables S1, S2) | `mixed` | `analogous_mechanism` | `moderate` | grade stands |
 | 39322717 | the supplementary information (Note 4, Tables S1 to S3) and Fig. 3 | `mixed` | `same_construct_other_domain` | `moderate` | was `supports`, `strong` |
 | 31289271 | Europe PMC XML with the exponents, the Peer Review File, Supplementary Data 1, Fig. 5 | `supports` | `same_construct_other_domain` | `moderate` | grade stands |
