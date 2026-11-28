@@ -171,7 +171,8 @@ def test_seed_masked_message_passing_feeds_a_noisy_or_head_and_trains() -> None:
 def test_descriptor_blocks_cover_every_column_once() -> None:
     columns = ["metabolite_logp", "reaction_ec_class_1", "reaction_has_ec", "reaction_brain_region_pons", "protein_rrr_1", "gene_brain_has_expression"]
     assert descriptor_blocks(columns) == {"metabolite": ["metabolite_logp"], "reaction_ec": ["reaction_ec_class_1", "reaction_has_ec"],
-                                          "reaction_brain": ["reaction_brain_region_pons"], "protein": ["protein_rrr_1"], "gene_brain": ["gene_brain_has_expression"]}
+                                          "reaction_brain": ["reaction_brain_region_pons"], "protein": ["protein_rrr_1"], "gene_brain": ["gene_brain_has_expression"],
+                                          "complex": []}
     with pytest.raises(ValueError):
         descriptor_blocks(["unknown_column"])
 
