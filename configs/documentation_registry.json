@@ -1230,6 +1230,11 @@
       "class": "draft",
       "recorded": "2026-11-28",
       "what": "nineteen bibliography entries for the sources of decision 9.156 (the pineal class and the blood-brain barrier), built on Fable by the recheck of that row and quote-checked, each field read from PubMed and confirmed against Europe PMC; held for the owner to say which papers are kept, as the row owes entries only for those"
+    },
+    "docs/drafts/robots_protocol_questions_2026-11-28.md": {
+      "class": "draft",
+      "recorded": "2026-11-28",
+      "what": "the robots questions left by the page reader's fixes of 28 November 2026: RFC 9309 and Google's reading of it against experiments/read_public_page.py at 7d0003c case by case (redirects, 404, 401/403, 429, 5xx, timeout, an HTML body), what is the protocol's, the owner's or an engineering choice; GtoPdb's download page answering without a login, the routes to its licence, and its announced end of keyless /DATA/ downloads; four questions for the owner; read on Fable, quote-checked with two faults corrected, nothing ruled, the reader unchanged"
     }
   }
 }
