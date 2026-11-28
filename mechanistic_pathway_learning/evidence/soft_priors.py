@@ -191,9 +191,8 @@ def soft_evidence_from_records(records: pd.DataFrame, grades=DEFAULT_RECORD_GRAD
     A record of a soft class or of the literature is left out: such a record exists only where that class's report
     table was joined to the evidence table through --extra-reports, it would bypass the admission rules of
     soft_evidence_from_reports (the trial-arm interval, the admitted literature sources), and beside the same table
-    passed as --soft-prior-reports resolve_pairs would count each of its records twice. A table without an
-    evidence_class column (written before the soft classes existed) holds monogenic and pharmacological rows only and is
-    read whole.
+    passed as --soft-prior-reports resolve_pairs would count each of its records twice. The class is read from the
+    evidence_class column, which every table the assembler has written carries.
 
     A record is positive when it holds positive reports and no negative one, negative when the reverse; both is
     contested and is kept as two rows so resolve_pairs can list it. The count is the distinct PubMed references where
@@ -202,9 +201,7 @@ def soft_evidence_from_records(records: pd.DataFrame, grades=DEFAULT_RECORD_GRAD
     columns = ["perturbation_id", "symptom", "evidence_class", "direction", "n_distinct", "sources"]
     if records.empty or "grade" not in records.columns:
         return pd.DataFrame(columns=columns)
-    table = records[(records.relation == relation) & records.grade.isin(grades)]
-    if "evidence_class" in table.columns:
-        table = table[table.evidence_class.isin(RECORD_EVIDENCE_CLASSES)]
+    table = records[(records.relation == relation) & records.grade.isin(grades) & records.evidence_class.isin(RECORD_EVIDENCE_CLASSES)]
     rows = []
     for row in table.itertuples(index=False):
         positive = int(getattr(row, "positive_report_count", 1) or 0)
