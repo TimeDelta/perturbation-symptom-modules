@@ -112,11 +112,13 @@ RELATION_NORM_EPSILON = 1e-12
 # arbitrary, not physiological"; "Propagation window is settled. It goes to a fixed point to simulate steady state").
 # This needs shared weights, which is why it waited on item 8: with one set per layer the depth IS the parameter
 # count, and a run to convergence would be a different model at every round. With one shared set, bounded by
-# DEFAULT_RELATION_NORM_BOUND, the update is the same contraction each round and the limit is what the encoder means.
+# DEFAULT_RELATION_NORM_BOUND, the update is the same map each round, a contraction where the bound covers the whole of
+# it (the comment above SELF_AND_RELATION_SHARE_OF_THE_BOUND says where it does not), and the limit is what the
+# encoder means.
 # Unlike in the linear encoder, the perturbation is NOT held on at every round (until 21 October 2026 this comment said
 # it was, "given once, a stable shared layer forgets it", which is what happens): a seed's input enters
-# only the initial state (initial_node_state_field), and the update is a contraction, so its fixed point does not
-# depend on the initial state and the stable shared layer forgets the perturbation. On the toy graph of
+# only the initial state (initial_node_state_field), and where the update is a contraction its fixed point does not
+# depend on the initial state, so the stable shared layer forgets the perturbation. On the toy graph of
 # tests/test_shared_low_rank_relations.py (21 October 2026) the difference field falls from 0.77 after one round to
 # about 2e-18 at the tolerance of 1e-3. Only a drug's entry edges, which send at every round, act as a sustained input.
 MESSAGE_PASSING_FIXED_POINT_NORM_EPSILON = 1e-12
@@ -127,9 +129,16 @@ MESSAGE_PASSING_FIXED_POINT_NORM_EPSILON = 1e-12
 # Lipschitz constant is therefore ||self|| + R * relation bound, which is above 1 for any R worth having.
 # Two things follow, and both are what the linear-response encoder already does. The summed relation messages are
 # divided by the number of relations feeding the node, so the aggregate is bounded by one transform; and the self
-# weight is spectrally bounded. The two then share relation_norm_bound, half each, so the whole update is bounded by
-# it and the iteration contracts. Without shared weights none of this arises, because there is no repeated map, so the
-# division and the self bound apply under "shared_low_rank" only and every earlier run is untouched.
+# weight is spectrally bounded. The two then share relation_norm_bound, half each, so the self term and the stacked
+# relations' messages together are bounded by it. That is not the whole update: propagate adds the conjunction
+# relations' messages (conjunction_messages), the entry edges' and the change-only edges' to the self term, outside the
+# division by the relations feeding a node, and the bound does not cover them. The entry edges' act as the sustained
+# input the comment above names; but a node fed by a conjunction relation (on by default: --conjunction-relations
+# member_of, --conjunction-aggregation minimum) or by change-only edges beside a stacked relation can have a one-round
+# gain above 1, and the iteration then need not contract. Found in the review of 28 November 2026 and left for the
+# owner, since counting those messages in the division changes what the robustness model computes. Without shared
+# weights none of this arises, because there is no repeated map, so the division and the self bound apply under
+# "shared_low_rank" only and every earlier run is untouched.
 SELF_AND_RELATION_SHARE_OF_THE_BOUND = 0.5
 
 
