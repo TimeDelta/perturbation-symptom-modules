@@ -106,9 +106,16 @@ def read_curated_modules(curated_modules_path) -> dict[str, list[str]]:
 
 
 def perturbations_anchored_in_module(perturbation_seed_node_indices: Sequence, module_node_indices: set[int]) -> list[bool]:
-    """True for every perturbation that writes onto at least one node of the module (a module gene, or a drug targeting one).
+    """True for every perturbation that writes onto at least one node of the module.
 
-    This is the pathway-wise hold-out set: all of them leave the training data together.
+    This is the pathway-wise hold-out set: all of them leave the training data together. On a merged graph a gene's
+    knockout and a drug targeting the gene both write onto the gene node, so a set of module gene nodes catches both.
+    On a graph split by graph/gene_protein_split.py a knockout seeds the gene node and a drug seeds the gene's protein
+    nodes (experiment_data.drug_seeds_on_proteins), so a set of gene nodes alone catches the knockouts and not the
+    drugs. On a graph with drug entry nodes read with drug_entry "nodes" (run_main_model.py's default there) a drug
+    seeds its own node, which no module node set holds. The callers in experiments/run_baselines.py
+    (pathway_wise_test_masks) and experiments/run_main_model.py (--holdout-module) pass gene nodes alone; found 28
+    November 2026 and not yet changed, because the change alters what their hold-out runs write.
     """
     return [any(int(node_index) in module_node_indices for node_index in seeds) for seeds in perturbation_seed_node_indices]
 
@@ -146,6 +153,13 @@ def primary_subsystem_by_gene_node(
     subsystems (transport, exchange, isolated reactions) are not pathways: a gene is assigned to its most
     frequent pathway subsystem when it has one, and to the catch-all only when it has nothing else, so
     that a transporter of the urea cycle is held out with the urea cycle and not with every transporter.
+
+    The keys are the source nodes of the catalyzed_by edges. On a merged graph those are gene nodes. On a graph split by
+    graph/gene_protein_split.py catalyzed_by runs from the protein, so the keys are protein nodes (and any gene node
+    that kept its edges for want of a reviewed UniProt entry), and a knockout, which seeds the gene node,
+    matches none of them. The callers (experiments/run_baselines.py subsystem_test_masks, experiments/run_main_model.py
+    --holdout-subsystem, experiments/score_by_pathway_split.py, experiments/measure_fold_mechanism_sharing.py) do not
+    hop across encodes; found 28 November 2026 and not yet changed, because the change alters what they write.
     """
     from collections import Counter, defaultdict
 
@@ -170,7 +184,10 @@ def subsystem_holdout_masks(
     outcomes_per_perturbation: Sequence[float],
     min_holdout_positives: int,
 ) -> dict[str, list[bool]]:
-    """Subsystem -> mask of perturbations whose seed nodes include a gene of that primary subsystem, keeping subsystems with enough positives.
+    """Subsystem -> mask of perturbations whose seed nodes include a node of that primary subsystem, keeping subsystems with enough positives.
+
+    The nodes are the keys of primary_subsystem: gene nodes on a merged graph, protein nodes on a split graph (see
+    primary_subsystem_by_gene_node, and perturbations_anchored_in_module on which seeds reach them).
 
     With a label selection, outcomes_per_perturbation should count the kept positives only (outcomes x label mask): the
     pairs set aside are not scored, so they cannot make a hold-out scorable."""
