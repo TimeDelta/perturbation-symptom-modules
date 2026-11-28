@@ -273,3 +273,42 @@ Still owed to Fable from the lists above: the outside sources quoted in CLAUDE.m
 `docs/research_summary.md`, the source claims and licences of items 36 to 40 of `docs/preregistration.md`, the
 quotations and licence statements of `docs/membrane_potential_constants.md`, the R0 and cyclase-table questions of the
 study sheet, and the AEMPS revision dates.
+
+## Added 28 November 2026 (later): the remaining Fable items
+
+The six items that the last paragraph of the section above lists as still owed to Fable are now done, each by a Fable
+pass of 28 November 2026 with an independent quote check, and a seventh Fable pass of the same day settled the points
+those checks left: the outside sources quoted in CLAUDE.md (`recheck_claude_md_sources`), the literature claim of line
+254 of `docs/research_summary.md` (`recheck_research_summary_q1`), the source claims and licences of items 36 to 40 of
+`docs/preregistration.md` (`recheck_prereg_36_40`), the quotations and licence statements of
+`docs/membrane_potential_constants.md` (`recheck_membrane_constants`), the R0 and cyclase-table questions of the study
+sheet (`study_sheet_r0_cyclase`, which also answers the bullet of the study-sheet section above) and the AEMPS
+revision dates (`aemps_revision_dates`, which also answers the AEMPS section above). Their reports, logs and saved
+pages are under `data/raw/public_pages/fable_2026-11-28/`, which is not tracked. What a session may correct is in the
+commits "Apply the corrections of the owed Fable rechecks of 28 November 2026" and "Add the bibliography entries of
+the owed Fable rechecks of 28 November 2026". The owner's part (proposed text for CLAUDE.md, the preregistration,
+decision 9.97, the study sheet and the AEMPS cells of the curated tables, and the passes' questions) is in
+[`docs/drafts/owed_rechecks_for_the_owner_2026-11-28.md`](owed_rechecks_for_the_owner_2026-11-28.md); nothing in it is
+ruled.
+
+What stays owed, and why:
+
+- Langthaler 2023, Kazmi 2026 and Wang 2014 (item 36): their full texts could not be read again (the owner's PDFs are
+  not in this container, Kazmi 2026 is closed, and the Wiley Scholar Gateway connector needs authorising), so their
+  full-text figures rest on the single earlier readings.
+- Lu et al. 2007 and the Fatima-Shad and Barry 1993 table (`docs/membrane_potential_constants.md`): the owner-supplied
+  PDFs are not on this machine and every other route was closed.
+- The Hodgkin and Katz 1949 page numbers and the Bormann et al. 1987 reading rest on the page-scan images that PubMed
+  Central's article page displays; whether those images fall under the ruling on the PDF's proof-of-work gate is the
+  owner's question.
+- Lynn et al. 2025 was read only as the running text Consensus serves, without section headings, tables, figures or
+  supplement; the PMC copy answers the reader with a check that the visitor is human.
+- The Radboud Repository's PDF of Fenckova et al. 2019 answers 403, so its page-294 licence sentence was not read
+  again; the licence stays verified by Crossref, Europe PMC and OpenAlex.
+- For Q1: the figures and supplements of Yu et al. 2016 and Paull et al. 2013, the full text of Zhang et al. 2012
+  (closed), the read of PMID 40446589's publisher page that waited on an unanswered permission request on 7 October
+  2026, and the staging file's unread queue.
+- For the cyclase reading: the full text of Steiner et al. 2006 (no PMC record), and the 24 October table's own rows,
+  since its public transcript serves no text to the shell reader.
+- Xenobiotica's review model, whose page refused the reader: the owner opening it settles item 36's sentence.
+- R0 was not run, as the pass was told; whether it is still wanted is the owner's question.

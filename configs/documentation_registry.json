@@ -1242,6 +1242,11 @@
       "recorded": "2026-11-28",
       "what": "the robots questions left by the page reader's fixes of 28 November 2026: RFC 9309 and Google's reading of it against experiments/read_public_page.py at 7d0003c case by case (redirects, 404, 401/403, 429, 5xx, timeout, an HTML body), what is the protocol's, the owner's or an engineering choice; GtoPdb's download page answering without a login, the routes to its licence, and its announced end of keyless /DATA/ downloads; four questions for the owner; read on Fable, quote-checked with two faults corrected, nothing ruled, the reader unchanged"
     },
+    "docs/drafts/owed_rechecks_for_the_owner_2026-11-28.md": {
+      "class": "draft",
+      "recorded": "2026-11-28",
+      "what": "the owner's part of the six items the living-document reviews of 27 November 2026 left owed to Fable, rechecked on Fable on 28 November 2026 (the outside sources quoted in CLAUDE.md, line 254 of docs/research_summary.md, items 36 to 40 of docs/preregistration.md, docs/membrane_potential_constants.md, the AEMPS revision dates, the study sheet's R0 and cyclase table) and settled by a seventh pass: proposed text for CLAUDE.md, the preregistration, decision 9.97, the study sheet and the AEMPS cells of the curated tables, verbatim with each quote check's fixes named beside them; each pass's questions; every report of text addressed to an AI assistant; and two saved pages that carry a third party's details; nothing ruled"
+    },
     "docs/records/2026-11/item37a_pass_check_2026-11-28.md": {
       "class": "record",
       "recorded": "2026-11-28",
