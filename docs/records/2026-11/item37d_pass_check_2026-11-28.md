@@ -316,7 +316,10 @@ is Weaver and Popescu's label.
 **What it means for row 55 and section 3.2.** Section 3.2's heading, "three bearing values, none a fluorometric
 measurement on the diheteromer", and section 5's "2B not measured directly by anything weighed here" no longer hold as
 written: a measurement on the GluN1/GluN2B diheteromer exists, held second-hand at 9.1 % (-70 mV, human subunits,
-HeLa). Row 55 of `values.checked.csv` would read: "9.1 % at -70 mV, human GluN1/GluN2B in HeLa cells, Plutino et al.
+HeLa). Row 55 of
+`data/raw/public_pages/fable_passes_2026-11-27/item37d/check_2026-11-28/values.checked.csv` (from the repository root;
+corrected on commit: by this addition's rule the bare name points into the pass's folder, where the file is not)
+would read: "9.1 % at -70 mV, human GluN1/GluN2B in HeLa cells, Plutino et al.
 2019; measured Pf by the abstract; the number second-hand (D'Andrea and Fucile 2025 Table 1; Weaver and Popescu 2024
 Table 1), the potential second-hand (D'Andrea and Fucile 2025 Table 1; D'Andrea et al. 2024), the fluorometric method
 second-hand (Weaver and Popescu 2024's text); no SEM, n or temperature held; other bearing values in rows N3, N5, N6"
@@ -366,7 +369,9 @@ bi-ionic P_Ca/P_Na of "4.5" for N1–1a/N2D (its reference 42, not read) and no 
   rat GluN1-1a (section 3.3).
 
 So the species question of rows 16 to 27 is answered: rat NR1-1a with rat NR2A, NR2B, NR2C and NR2D, the pass's "rat
-cDNA" holds for Kuner 1996 as it does for Yi 2019, and the species cells of rows 16-27 of `values.checked.csv` would
+cDNA" holds for Kuner 1996 as it does for Yi 2019, and the species cells of rows 16-27 of
+`data/raw/public_pages/fable_passes_2026-11-27/item37d/check_2026-11-28/values.checked.csv` (corrected on commit, as for
+row 55) would
 read "rat (Kuner 1996 names Monyer et al. 1992, 1994 and Hollmann et al. 1993 for the clones; Monyer 1992 abstract 'of
 rat brain'; ENA M91561-M91563, L31611, U08261 Rattus norvegicus; Kuner's Fig. legend 'rat NR2 subunit amino acid
 sequences')". Its limits: Kuner names the papers, not accession numbers, and the legend alone would not have settled

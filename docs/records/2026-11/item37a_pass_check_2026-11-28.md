@@ -404,5 +404,8 @@ text ("PMC sent no full text for PMC5047208"), Europe PMC's `fullTextXML` answer
 addresses are disallowed by robots, and Consensus "holds no text for it". The PMC page answered the first request
 with a check that the visitor is human, which was left unsolved, and served the page to a second request four
 minutes later. The corrected figure's image was not examined, only the statement and the legend. A bibliography
-entry for the erratum, `tien2016correction`, is in the pass's `bib_entries.bib`, with a proposed replacement for the
+entry for the erratum, `tien2016correction`, is in the pass's
+`data/raw/public_pages/fable_2026-11-28/item37a_tien_erratum/bib_entries.bib` (from the repository root; corrected on
+commit: by this record's rule for relative paths the bare name is the check's own `bib_entries.bib`, which does not
+hold it), with a proposed replacement for the
 last sentence of the note of `tien2013identification`.
