@@ -38,6 +38,13 @@ transcript address, then the dates of the session, then its summary.
   reconstructed incorrectly. Q2 and Q3 received no slot. Fourteen appraised sources were added to
   docs/references.bib. Mellina Andreu 2025 was graded from its abstract because a permission request went
   unanswered, which under the rule of 11 October is not a finding; its full text is still to be read.
+  Added 28 November 2026: a Fable pass did the six readings this session left owed
+  (data/raw/public_pages/fable_2026-11-28/q1_owed_readings/report.md; its grades are its own and unreviewed by the
+  owner). By them Huang 2024 is `mixed` at `moderate`, not strong: its diffusion baselines score at the 0.5 chance
+  level (0.5 being an inference for the test sets, the quote check found) and the plain typed network matches them for
+  indications on held-out diseases. Silverbush 2019's unoriented baseline has no directions at all, the curated ones
+  included. Mellina Andreu 2025 was read as the authors' arXiv manuscript; the publisher answered 403 and the version
+  of record is still to be read.
 - https://claude.ai/share/de207981-68b8-49cf-826b-c0a201a84135 — 10 to 15 October 2026. Six days of design
   work toward the confirmatory test; the lockbox was not drawn. Model: drug entry nodes that exist only where
   seeded (confirmed by the owner); the owner ruled out a third encoder and extra confirmatory variants

@@ -631,6 +631,180 @@ graphs, not a mechanistic network. The literal wording for signs is therefore st
 mechanistic network, with one near case by shortest paths; the strict form stays open. Record:
 data/raw/public_pages/fable_2026-11-28/recheck_research_summary_q1/report.md.
 
+Added 28 November 2026 (a Fable pass that read the queue above; outside the slot cap of 7 October 2026; every grade
+below is that pass's own and unreviewed by the owner; record and saved pages:
+data/raw/public_pages/fable_2026-11-28/q1_queue/report.md). The six queued sources from the slot 16 and slot 12
+searches were read, and the two set-aside sources were read for the design question. Still unread: the full text of
+40446589 and the superseded records of the original PubMed queue. (The quote check found this sentence overtaken by
+the two additions below: the next reads 40446589 as the authors' arXiv manuscript, its version of record still unread,
+and the one after triages the superseded records.)
+
+| PMID / DOI | question | direction | bearing | weight | quoted sentence | to settle | leaves open |
+|---|---|---|---|---|---|---|---|
+| [10.1038/s41551-025-01598-z](https://doi.org/10.1038/s41551-025-01598-z) (PMID 41559192) | Q1 | `no_bearing` | `background` | `moderate` | "BioPathNet outperforms or matches existing methods across diverse tasks including gene function annotation, drug–disease indication, synthetic lethality and lncRNA–target interaction prediction." | the same model with every relation of the background graph merged into one type, and a diffusion or personalised PageRank baseline with a trained readout, on the zero-shot disease-area split | full text read (main text and methods; figures and supplement not). Every baseline is typed or task-specific (R-GCN, HGT, RAGAT, NBFNet, three embedding models, TxGNN, DREAMwalk, BIONIC, KR4SL, DeepLGP); no untyped network and no diffusion is run, so Q1 is not tested. The one analysis near it removes edges, not types: taking out each of the five largest relation types of the background graph "had no noticeable effect" on indication prediction but for one, and the authors conclude "the connectivity of the graph, augmented by the BRG, seems to be more critical for performance, rather than individual relation types", a reading that leans against typing mattering without testing it. Messages pass over the training label edges together with the background graph ("aggregate and send messages across all edges G1 ∪ G2"), so check 2 fails in part as in 39322717; check 3 holds for the drug task (TxGNN's disease-area split, five seeds) and fails for the gene-function and lncRNA tasks |
+| PMID 40949928 (Proc Mach Learn Res 261:162-182; the peer-reviewed version of bioRxiv 10.1101/2024.09.24.614782) | Q1 | `no_bearing` | `background` | `weak` | "Interestingly, in the Random Split test case, SRG performed the best." | the same graph with and without relation-specific weights; the paper has neither | full text read on the PMC author manuscript (case study and appendix tables not). "Multi-relational" here means a graph holding seven association types; the network is a plain GCN with type-specific input layers for node types and text embeddings as node features, so edges are not typed in message passing. The "single-relation" baseline is the same network on one association type's edges, which is less graph, not an untyped model. Gene-drug AUC: isolated gene 0.95 against 0.31, isolated drug 0.92 against 0.81, random split 0.91 against 0.97. One run, no spread; the graph is the label graph (checks 2 and 5 fail; check 3 holds for the isolated-node sets) |
+| [10.1093/bioadv/vbaf187](https://doi.org/10.1093/bioadv/vbaf187) (PMID 40980552) | Q1 | `mixed` | `same_construct_other_domain` | `weak` | "the general purpose graph embedding methods such as GraRep, Struc2Vec, LINE, etc. seem to be able to represent biomedical entities well, and outperform complex HGNNs in DDA and DDI prediction task" | the typed and the untyped models on the same multi-relation graph with seeds, and an entity-disjoint split | full text read (Figures 2 to 5 and the supplement not). A benchmark of nine typed networks and 33 baselines on eight link-prediction sets, one run each with no spread, the predicted edge type inside the graph (checks 2 and 3 fail, but for one leave-one-virus-family-out set). Table 6, AUC, best typed network against best general-purpose untyped embedding (the biomedical method BioERP left aside): CTD-DDA 0.947 against 0.965, DrugBank-DDI 0.908 against 0.925, NDFRT-DDA 0.977 against 0.963, STRING-PPI 0.972 against 0.909; those four sets hold one relation type, so what they show is that untyped embeddings are a strong baseline, not that typing fails. On the multi-relation ProGO-Net the typed networks rank well ahead of DeepWalk and node2vec (mean rank 936 against 1,861 or more). A random walk with restart is listed among the baselines; its figures are in plots that were not served |
+| [10.1038/s41467-023-39301-y](https://doi.org/10.1038/s41467-023-39301-y) (PMID 37322032) | Q1 | `mixed` | `same_construct_other_domain` | `moderate` | "Compared to state-of-the-art link prediction models, our approach improves drug-disease association prediction accuracy by up to 16.8%." | the paper's own walk with the edge-type transition matrix switched off and nothing else changed, on the disease-category split; and a diffusion with a trained readout as a further arm | full text read (results on prediction and ablation, discussion, methods; other results skimmed) with the Source Data workbook. The design passes checks 2 and 3 for typing: "all the drug-disease treatment edges were removed from the biomedKG" before embedding, and one split holds out whole disease categories. Two of its baselines differ in edge typing: edge2vec, a walk with an edge-type transition matrix, and node2vec, an untyped walk. Their AUROC and AUPR figures are in the plots only; means over the ten runs of the Source Data, computed by this pass, AUROC edge2vec against node2vec: MSI random split 0.688 against 0.693, MSI disease-category split 0.615 (SD 0.064) against 0.575 (SD 0.040), HetioNet 0.763 against 0.750, KEGG 0.795 against 0.792. So edge typing alone gives no gain distinguishable from the spread, on graphs without the labels. The quote check found that this holds on unpaired means, and that paired by the Source Data's seed column HetioNet favours edge2vec by 0.013 AUROC (paired t 2.30, 9 df; ahead in 9 of 10 seeds), the text read not saying whether a seed is the same split for both models; for a Fable recheck. The paper's gain (0.944, and 0.820 on the disease split) comes from teleporting between drugs of similar ATC class and diseases of similar MeSH class: 0.905 without teleport, 0.885 with random teleport. ATC classes are themselves therapeutic groupings, so that layer is close to the label (an inference of this pass). Walk embeddings with a boosted-tree readout, not a diffusion or a message-passing encoder; the outcome is drug-disease treatment |
+| [10.1093/bioinformatics/btw464](https://doi.org/10.1093/bioinformatics/btw464) (PMID 27587699) | Q1 | `no_bearing` | `background` | `weak` | "AUC values of the edgetic sensitivity measure were 0.628 and 0.609 in KEGG and WANG networks, respectively, whereas those of the node-based sensitivity were 0.516 and 0.501, respectively." | degree, betweenness or a diffusion score ranked on the same drug-target lists, and the same dynamics with all links made positive | full text read through Consensus (supplement not). Both arms are Boolean dynamics on the same signed network, edge removal against node knockout; no unsigned or structural measure is scored on drug targets (degree, feedback loops and betweenness appear only as correlates of sensitive edges), so Q1 is not reached, as the slot 12 triage expected. The update rules are random nested canalyzing functions, so the signs set the dynamics only through random logic; the node-based arm is at chance and the edge-based one at 0.61 to 0.63 |
+| [10.1073/pnas.2022598118](https://doi.org/10.1073/pnas.2022598118) (PMID 33737396) | Q1 | `supports` | `analogous_mechanism` | `weak` | "the rank correlation of ιij(t) with the effective graph model, MEG (red), is consistently better than with the interaction graph model, MIG (blue)" | the two spreading models scored on an outcome outside the model (a drug response or a phenotype), with a diffusion as the plain baseline and the correlations printed with their spread | main text read on the PMC page (SI and figures not). The edge attribute is a logic-derived weight between 0 and 1, not a sign, and both arms are unsigned: paths weighted by edge effectiveness against a reachability cone on the plain interaction graph. The truth is the Boolean model's own simulated response to a bit flip and the weights are computed from that model's own rules, so the limit of 29925605 applies; it is the strength-of-response comparison that row lacked, with logic weights in place of signs. Shown for random networks, the 15-gene Arabidopsis model and seven drugs of a breast cancer model; every figure is in a plot. Support for the premise that mechanistic edge detail beyond topology predicts how far a perturbation spreads, none for a phenotype |
+
+Where Q1 stands after these six, in this pass's reading. Signs: unchanged. None of the six runs a signed propagation
+beside an unsigned one, so the literal wording stays "not shown" for diffusion on a mechanistic network (with the near
+case of Yu et al. 2016, above) and the strict form stays open. Relation types, literal wording: still supported by
+39322717 alone among the strong rows (the quote check found that the next addition regrades 39322717 to `mixed` at
+`moderate`, which leaves no strong row, so the two are to be read together); 41559192 beats that model for indications
+on the same split with another typed model and adds no untyped arm. Relation types, strict form: still open, and the
+first like-for-like evidence on a substrate without the labels (37322032, source data) shows an edge-typed walk level
+with an untyped one; the authors of 41559192 credit connectivity over relation types; 40980552 has untyped embeddings
+ahead of typed networks by AUC on two of four single-relation sets. None of the three is a message-passing encoder
+compared with its own untyped variant on held-out entities, which is what would settle it.
+
+For the design question on conflicting signs (note on 17646318), from the two sources set aside in slot 12; abstracts
+read, with the passages below taken from the full texts, which were searched and not read whole:
+
+- Thiele 2015 (PMID 26510976, `thiele2015extended`) offers a vocabulary between resolving a conflict and abstaining.
+  A prediction is whatever holds in every labelling consistent with the network and the data, and the abstract
+  separates "strong predictions (e.g. increase of a node level) and weak predictions (e.g., node level increases or
+  remains unchanged)". The text adds weak increase "when a species does not decrease, but increases in at least one
+  admissible behavior, and does not change in another". For the encoder this is a third output at a mixed-sign
+  destination: a one-sided statement (not down, or not up) where the admissible outcomes exclude one direction,
+  instead of a forced sign or an undecided pair. It is a logical method on a discretised E. coli regulatory
+  network, with no accuracy figure in the abstract, so it supplies the categories and no evidence that they score
+  better.
+- Le Bars 2023 (PMID 37626282) resolves the conflict by majority and keeps the margin. Its rules: "A node is signed
+  “+” or “−”, following the majority sign from all its received influences", and "A node is signed “0”, either if it
+  only receives 0-influences or if it receives the same proportion of signed { “−”, “+”} influences"; the weight is
+  "the percentage ratio between the sum of the positive influences and the total number of parents". That is the
+  second, sign-invariant quantity the note on 25015298 asked for, in its simplest form: the signed value with the
+  share of inputs behind it, so an exact tie is reported as a tie and not as an absence of signal. Limits: influences
+  are counted, not weighted by strength; the test is one pathway (HIF-1) with two expression data sets; and "MajS can
+  predict 100% of unobserved species" is coverage, not accuracy.
+
+Text addressed to an assistant: none in any article. The PubMed connector's replies carry an "Important Legal
+Requirement" block telling the assistant how to attribute; it is tool boilerplate and was reported, not acted on.
+
+Added 28 November 2026 (a Fable pass that did the six readings listed above under "What to check by hand first", each
+from the source and not from a relay; outside the slot cap of 7 October, every grade below is that pass's own and
+unreviewed by the owner; the rows and notes above are left as written). Record, with the saved copies and the quotes:
+data/raw/public_pages/fable_2026-11-28/q1_owed_readings/report.md.
+
+| row | read on 28 November 2026 | direction | bearing | weight | against the row above |
+|---|---|---|---|---|---|
+| 17646318 | full text in Consensus's copy (the publisher answered 403 twice), and the authors' data file | `supports` | `analogous_mechanism` | `weak` | grade stands |
+| 10.64898/2026.04.29.721775 (not peer reviewed) | full text of version 2 from PMC (PMC13192585) and Supplementary Tables 3 to 12 | `supports` | `same_construct_other_domain` | `moderate` | direction was `mixed`; the quote check found `mixed` at least as defensible (on binary clinical response the best model by AUROC is the unsigned DGI), a grade question for a Fable recheck or the owner |
+| 25015298 | Tables 7 and 8 as tables in the Europe PMC XML, and Additional file 1 (Tables S1, S2) | `mixed` | `analogous_mechanism` | `moderate` | grade stands |
+| 39322717 | the supplementary information (Note 4, Tables S1 to S3) and Fig. 3 | `mixed` | `same_construct_other_domain` | `moderate` | was `supports`, `strong` |
+| 31289271 | Europe PMC XML with the exponents, the Peer Review File, Supplementary Data 1, Fig. 5 | `supports` | `same_construct_other_domain` | `moderate` | grade stands |
+| 40446589 | the authors' arXiv manuscript (arXiv:2402.01809v1, 2 February 2024), whole; the version of record is still unread | `supports` | `same_construct_other_domain` | `weak` | was `no_bearing`, `background`, `weak`; provisional; the quote check found `no_bearing`, or an `analogous_mechanism` bearing, as consistent with the text (the diffusion-type baselines are copied from another paper and typing is never isolated), a grade question for a Fable recheck or the owner |
+
+1. 17646318. Table 1 as relayed is right in every cell (97.1, 2.9, 0 and 98, 1, 1 of 103; 96.5, 3.5, 0 and 96.9, 0.4,
+   2.7 of 200 trials of five), and the whole counts in the note stand. The note's rule for undecided pairs is wrong. A
+   hidden pair "was considered to be successfully predicted if all explanatory paths for it were consistent with its
+   true effect", and pairs "remain undecided in the SPINE application since no explanatory path for them is predicted
+   confidently": undecided means the fitted signs are not confident, not that the paths disagree. The nearer precedent
+   for conflicting signs is the relaxed criterion of Table 2, a reliability-weighted majority of paths with "if the
+   numbers are equal, we consider the pair as undecided". Table 2 also holds the coverage lesson in one row: the edge
+   variant maximising the number of satisfied pairs is 47.6% correct, 0% incorrect, 52.4% undecided, "accuracy" 100%.
+   The node variant, the one the paper recommends, scores 89.3%, not the abstract's 99%. No up or down counts are in
+   the article; the authors' data file gives 63.3% up among the 24,457 genome-wide pairs (computed by the pass, not
+   for the 103 mating pairs).
+2. 10.64898/2026.04.29.721775. Posted 4 May 2026, version 2 on 11 May 2026, no peer-reviewed version in bioRxiv,
+   Crossref, Europe PMC or OpenAlex on 28 November 2026: kept under the owner's 18 months, not peer reviewed, recheck
+   by 4 November 2027. The label counts are confirmed ("11,896 indication and 148,061 contraindication edges (approx.
+   1 : 12.4 ratio)"), so the 0.9256 base rate stands, and no majority-class score is printed. Supplementary Table 7
+   puts the unsigned models at 0.956 to 0.965 accuracy (InfoGraph 0.689), the signed at 0.985 to 0.989, and on AUROC
+   the best of all ten models is the unsigned DGI (0.9940; FLASH 0.9827). The drug-disjoint split holds out one drug
+   of a pair, with 1:1 negatives. The note's p = 0.20 is FLASH against the runner-up, the relational HGATE; signed
+   against unsigned there is 0.7960 against 0.7560 AUROC on DrugBank (p = 0.0164) and 0.7679 against 0.7388 on MUDI
+   (p = 0.0116; one-sided Welch tests on three runs, as Methods 4.8 has them, though the captions of Supplementary
+   Table 3 say two-sided, a contradiction in the source that the quote check found; best model of each class chosen
+   per metric), on labels that are not in the graph. Hence `supports`, for signs and relation types together against
+   neither: no run removes or permutes signs, the relational baselines hold the signs as relation types and tie the
+   signed ones on DrugBank, and the classifier's hyperparameters were tuned on FLASH's embeddings. The relayed
+   "stratification performed only by sign", "Table ??", "[?]" and empty balance section are not in version 2.
+3. 25015298. Every number in the row and note is paired with the right method. Not in the note: for infliximab the
+   transcript-layer genes score 0.80, 0.66, 0.72, 0.65, 0.68; the supplementary standard errors cover only the
+   within-cohort cross-validation, so the cross-cohort figures carry none; one more patient classified correctly
+   moves the backbone's 0.83 to the table's best, 0.85.
+4. 39322717. Negatives equal the positives in number in training (Supplementary Note 4.3), and Supplementary Fig. 18
+   varies the test ratio without naming the default, so the AUPRC base rate is 0.5 by inference: the quote check found
+   that no saved text states the test ratio behind Supplementary Tables S1 and S2, and the untrained statistics' 0.41
+   to 0.56 corroborate it. Diffusion state distance, proximity and the two divergence statistics score 0.41 to 0.56 in
+   every split of Supplementary Tables S1 and S2: chance. The plain relational network scores 0.50 for indications on
+   held-out diseases and a mean of 0.52 over the nine areas (0.64 for contraindications), so typed message passing
+   alone is at the diffusion baselines' level for held-out indications, and TxGNN's lead there comes from its
+   disease-similarity module (without it "the performance drops to 0.4 AUPRC"; the quote check found that the caption
+   of Supplementary Fig. 12 names no task or split for the 0.4 and the panel was not viewed, so that the 0.4 is for
+   held-out indications is an inference). For cardiovascular indications TxGNN (0.64) is below BioBERT (0.66) and Fig.
+   3f prints "Comparable performance", against the row's quoted sentence. `moderate` by this file's wording for a
+   baseline weaker than ours, as for 31289271. Check 7 is now judged: the base rate is 0.5 and is not printed beside
+   the scores.
+5. 31289271. The drug-target comparison is "Wilcoxon signed-rank test, p-value < 10^−12"; the driver lists 10^−37,
+   10^−29, 10^−40 and 10^−47 against the gene background. "Completely unoriented" strips the curated directions: the
+   authors' reply in the Peer Review File is "the unoriented network is a network with no directions", and
+   Supplementary Data 1 holds the 33,756 curated directions among the 124,389 directed edges of the oriented network
+   (27%), so the comparison is curated plus inferred directions against none. A random ranking was added to Fig. 5a in
+   review, but its box runs to rank 20,000 on a network of 15,501 genes, so the note's arithmetic (8,837 against an
+   expected 7,751) stands and the figure gives no like-for-like chance level. Fig. 5b, top 1% in AML, unoriented then
+   oriented: AGO 0.387 and 0.490, CGC 0.219 and 0.297, the union list 0.510 and 0.632.
+6. 40446589. The publisher page answered 403 to the shell reader; the article is not in PMC or Europe PMC, so the
+   PubMed connector's full-text tool has nothing to serve; Consensus serves the arXiv manuscript, which was read whole
+   at arXiv. The graph is the label graph (the HPO hierarchy plus 721,540 gene-phenotype links), typed by two edge
+   kinds, split over random links; the baselines of its Table 1 (label propagation and GeneMANIA among them) are
+   "extracted from" the HPODNets paper, on another HPO release, proteins instead of genes and 26 negatives per
+   positive instead of 4 in training. In the temporal validation every AUCPR (0.59 to 0.80) is 9 to 12 points below
+   the share of positives in its test set (0.69 to 0.89, computed by the pass from Table 2). Checks 2, 3, 5 and 7
+   fail.
+
+What this does to "State of Q1 when the cap was spent". Relation types, literal wording: no row of `strong` weight is
+left; 39322717 is `mixed` at `moderate`, 42635203 `weak`, 40446589 `weak` on a manuscript. Signs, literal wording:
+"not shown" stands for diffusion on a mechanistic network; the preprint supports signs and types together against
+neither, on drug-drug interaction. The strict form stays open for both. Edge direction: one `moderate` row whose
+baseline has no directions at all. Still owed: the version of record of 40446589.
+
+Added 28 November 2026 (a Fable pass on the superseded records of the original PubMed queue; outside the slot cap of
+7 October 2026; every grade below is that pass's own and unreviewed by the owner). The query under "Queue for Q1" was
+rerun through the PubMed connector on 28 November 2026 and now returns 20 records, not 19. Besides the six appraised,
+the four set aside and the five named as superseded, it holds five the file never named: 41758185, 42817499, 36044509
+and 41904904 are "the four records beyond the first fifteen" (in PubMed since 27 February 2026, 1 October 2026, 31
+August 2022 and 29 March 2026 by Europe PMC's creation dates), and 42994034 is new (created 6 November 2026). All ten
+were triaged on their abstracts.
+
+Set aside as out of scope on the abstract, with the reason:
+
+- 35364845 (Yang 2022, Chaos), 36049951 (Li 2022, Chaos), 40103114 (Vendeville 2025, Phys Rev E): opinion and
+  information dynamics on signed social networks (a triplex competition model, a Potts model, echo chambers); no
+  biological network and no phenotype readout, as 28297881 and 31661504.
+- 40680519 (Gu 2025, Neural Netw): node embeddings for signed bipartite graphs from e-commerce and peer review,
+  scored on "link sign prediction"; the sign is the label (check 1), as 35131567.
+- 36044509 (Shen 2023, IEEE Trans Cybern), 41904904 (Li 2026, Neural Netw): bipartite synchronisation control of
+  coupled reaction-diffusion neural networks under a signed graph, as 28129187 and 33906083.
+- 42817499 (Xiao 2026, Sensors): activity recognition from Wi-Fi channel state information; signed relations between
+  subcarriers.
+
+In scope, read and graded (two from the full text, one on its abstract):
+
+| PMID / DOI | question | direction | bearing | weight | quoted sentence | to settle | leaves open |
+|---|---|---|---|---|---|---|---|
+| [10.1142/9789819824755_0057](https://doi.org/10.1142/9789819824755_0057) (PMID 41758185) | Q1 | `mixed` | `same_construct_other_domain` | `weak` | "Under the adjusted R2 criterion, 56, 57, and 55 models (out of 61) were correctly identified for the undirected, directed, and directed signed propagation methods, respectively (Table 1, Columns 1 and 2)." | the per-model results for the three networks so that the pairs that differ can be counted and tested, more than one perturbation per model, the chance rate of ranking the perturbed node first in networks of 7 to 77 nodes, and a readout that is a phenotype and not the perturbed node | Krishnan et al. 2026 (NORSP, Pacific Symposium on Biocomputing 31:784-798, a proceedings paper indexed in PubMed, CC BY-NC), read from the proceedings' own PDF: the methods, the BioModels results with Table 1 and the discussion in full, the knock-down application and the noise simulations skimmed; the supplementary table was not read, nor was the meeting's statement of its review. The one row at HEAD that runs one propagation on unsigned and signed versions of the same mechanistic networks: "For each Biomodel, three networks were constructed from the Jacobian: undirected, directed, and directed signed", 61 kinetic models from BioModels, sensitivity matrix S = (1 − α)(I − αG′)−1. The gaps are one to three models of 61 and change order with the criterion (perturbed node selected: 56, 57, 55; ranked first: "48, 49, and 51"; control of the dynamical system by the top-ranked node: 35/48, 33/49, 36/51), with no test, spread or seeds, so signs neither help nor hurt measurably. One knock-out per model (the species with the highest concentration), and nothing is held out ("it is not possible to use data splitting or cross-validation without changing the structure"). The task is the inverse one, recovering which node was perturbed from the shift in steady state, not predicting a phenotype. The networks, signs included, are read off each model's own Jacobian, so no curated sign can be wrong, which is the favourable case for signs |
+| [10.1038/s41598-026-62819-2](https://doi.org/10.1038/s41598-026-62819-2) (PMID 42481621) | Q1 | `supports` | `analogous_mechanism` | `weak` | "Using generalized Lotka-Volterra dynamics, we find a strong correlation between negative net effects and species extinction." | the same extinction simulations scored with an unsigned measure beside the signed one (the net effect of the absolute-value matrix, or degree), with the extinction rate of an arbitrary species as the base rate, on empirical food webs and not only random matrices | Gómez-Ambrosi and Calleja-Solanas 2026 (Sci Rep), read as the authors' arXiv manuscript 2501.09190 version 3 of 16 November 2026, for its extinction application, discussion and methods, the formal sections skimmed (the journal's page is closed to this reader by its robots file, and the two texts were not compared). `supports` for the premise only, as 29925605: a signed, weighted, directed propagation measure (the Katz and PageRank family extended to signs) tracks an outcome of the dynamics the same matrix generates. No unsigned comparator is run, so Q1 is not reached; the networks are random ("our applications were tested on random interactions"), the result is a figure of extinction probabilities with no number in the text, and extinction in a simulated community is not a phenotype label |
+| [10.1016/j.compbiolchem.2026.109551](https://doi.org/10.1016/j.compbiolchem.2026.109551) (PMID 42994034) | Q1 | `no_bearing` | `background` | `weak` | "These findings generate testable hypotheses; they do not establish clinical efficacy, pharmacological synergy or optimal doses." | the full text: whether any simulated quantity is scored against an outcome that was not used to build the network, and whether an unsigned variant is run | Tang et al. 2026 (Comput Biol Chem), the new record, graded on the PubMed abstract alone; the article is closed (OpenAlex: closed, no repository copy). A hand-curated signed regulatory network for prurigo nodularis ("158 molecular states and 125 regulatory relations") with "Static simulations" of 21 pairs of interventions. The abstract reports no comparison with an unsigned propagation and no held-out score, and the direction is `no_bearing` as reported in the abstract, as for 40446589 (the quote check found that the addition above on the owed readings regrades 40446589 on its author manuscript; the comparison is with its grade on the abstract) |
+
+Against the checks, for 41758185: check 1 holds (the signs are those of the model's Jacobian). Check 2 holds in that
+no label is an edge, with the caution that the network is derived from the system that generates the outcome. Check 3
+does not hold: nothing is held out, by the authors' statement. Check 4 does not arise: no balance assumption is
+stated. Check 5 holds, and this is the row's value: the same pipeline on the same networks without direction, with
+direction, and with direction and sign. Check 6 holds, since the signs are not fitted to the outcome. Check 7 fails:
+no chance rate is given beside the counts.
+
+Where this leaves Q1. The superseded records do not change the answer under "State of Q1 when the cap was spent". For
+signs in the literal wording it is still "not shown" for a phenotype or clinical label. 41758185 is nearer than any
+row above in one respect, the isolation of the sign on a mechanistic network (check 5), and it shows no measurable
+difference in either direction on a task that is not a phenotype; so it is a small null for the strict form, not an
+answer to it. The original PubMed queue is now read or set aside in full: 20 of 20 records. No instruction-like text
+was found in the three sources read; the PubMed connector's replies carry its standing notice to the assistant about
+attribution, which was not acted on. Record: data/raw/public_pages/fable_2026-11-28/steiner_and_superseded/report.md.
+
 Q2 and Q3 had no slot. For Q2, no appraised source reports the fraction of nodes that receive messages of both
 signs. For Q3, nothing was searched.
 

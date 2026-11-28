@@ -717,3 +717,62 @@ for the owner.
   sourced 1, unsourced 29 (above: 23, 6, 1, 1, 32). Of the Gi/o edges with a stated test, 12 of 21 are supported
   (9.97 states 12 of 18, which the tables above give); 12 of 25 if four ADCY8 edges are counted once Steiner 2006
   is read in full.
+
+## Added 28 November 2026, second addition: Steiner et al. 2006 and the ADCY8 edges
+
+A second pass on Fable of 28 November 2026 (pages, report and log under
+`data/raw/public_pages/fable_2026-11-28/steiner_and_superseded/`), on the point the addition above left open. These
+are proposals for the owner; nothing in the table above is changed.
+
+- **The full text of Steiner et al. 2006 (PMID 15925485) is not open by any route, so the subunits it tested are
+  still not named.** Tried on 28 November 2026: Europe PMC (isOpenAccess N, not in PMC, "Subscription required";
+  its full-text service answers 404); the PubMed connector (no PMC record, so its full-text tool has nothing to
+  fetch); Crossref (Elsevier's text-mining licence only) and Elsevier's API (400 without a key); OpenAlex
+  (oa_status closed, no repository copy); Semantic Scholar (CLOSED); the publisher's page (ScienceDirect, 403, a
+  refusal); Consensus ("blocked: not open access ... or no open-access copy held"); the Weizmann Institute's
+  repository (403, a refusal). No author manuscript was found. What is known is still the abstract and the
+  record's indexing: "in intact mammalian cell system", COS cells, "constitutively active alphai/o subunits do not".
+- **No second source tests ADCY8 against a named G alpha i/o subunit with purified proteins or membranes.** Searched:
+  PubMed (two queries, 15 records), Europe PMC (full-text search, 140 hits, and the 34 records citing Steiner
+  2006), Consensus (two searches, 39 records). What exists, by the tiers of Q1 above:
+  - *Transfected intact cells, receptor level, full text read:* Nielsen et al. 1996 (PMID 8969190), HEK 293 cells
+    stably expressing the enzyme, cAMP accumulation. "Concentrations of somatostatin as high as 500 nM, which
+    inhibited I-AC, did not inhibit VIII-AC at any concentration of A23187"; with the D2L receptor at 1500 to 2000
+    fmol/mg, "VIII-AC was only inhibited 15% by 1 µM dopamine"; "somatostatin did not inhibit VIII-AC in four
+    independent HEK 293 cell lines". No alpha subunit was expressed or added: the paper only presumes which act in
+    its cells ("Giα1 and Giα3 are expressed at relatively high levels in HEK 293 cells compared with Goα2"), and its
+    Table I gives "Inhibition by Giα·GTPγS" as "Yes" for type I and "ND", not determined, for type VIII. So in 1996
+    the direct test had not been done, by this paper's own table. Read through Consensus, which serves the Journal
+    of Biological Chemistry's text; Greek letters arrive as Latin and are restored here, and Table I arrives with
+    its cells misaligned, so the "ND" is read from two merged rows and wants a look at the printed page.
+  - *Purified protein, G beta gamma only; full text held, read for its biochemical characterisation, its assay
+    methods and every mention of Gαi and Gβγ:* Khanppnavar et al. 2024 (PMID 38351373, EMBO Rep 25:1513-1540, CC
+    BY), full-length bovine AC8 purified in detergent from HEK293 cells, 20 to 30 nM enzyme: "The
+    GTPγS-bound Gαs activated AC8 with high affinity (EC50 of 25.5 nM; Fig. 1F). AC8 was inhibited by Gβ1γ2
+    subunits"; "Gβγ inhibits AC8 with lower micromolar affinity with an IC50 of 0.4 μM (Fig. 1E,F)". No G alpha i/o
+    subunit was tested; Gαi appears once, in the introduction. The assay mix holds Mn2+ beside Mg2+ (the cation
+    D17 says can uncouple Gi, p. 98), which does not touch a G beta gamma positive.
+  - *Review statement:* Ostrom et al. 2022 (PMID 34698552, Physiol Rev 102:815-857; Dessauer, Watts, R. S. Ostrom and
+    Seifert are authors of both, so not independent of D17), Table 1 lists the inhibitors of AC8 as G beta gamma and
+    PKA, citing Steiner 2006, and the text reads "Gαi inhibits AC1, AC5, and AC6 (65, 66) and may have minor influence
+    on the activity of other isoforms that is counteracted by the stimulatory effects of coincident activation of
+    Gβγ". Only Table 1 and that sentence were read.
+- **Edges: no reassignment is proposed.** GNAI1, GNAI2, GNAI3, GNAO1 and GNAZ into ADCY8 (5 edges) stay unsourced at
+  the level of the subunit, with one stated negative for the class in transfected cells (Steiner 2006, abstract) and
+  one receptor-level negative in transfected cells (Nielsen 1996, full text), against receptor-level inhibition that
+  its authors assign to G beta gamma (Steiner 2006; Steiner et al. 2005, PMID 16186630, abstract; both from one
+  laboratory). The counts stay as the addition above gives them: supported 23, contradicted 9, unresolved 1, weakly
+  sourced 1, unsourced 29 if the ADCY9 proposal is accepted (23, 6, 1, 1, 32 as tabled), and 12 of 21 tested Gi/o
+  edges supported. **If the owner reads "alphai/o subunits" as covering the class** without the names, GNAI1, GNAI2,
+  GNAI3 and GNAO1 into ADCY8 move from unsourced to contradicted (4 edges): supported 23, contradicted 13, unresolved
+  1, weakly sourced 1, unsourced 25, and 12 of 25 tested. GNAZ into ADCY8 stays unsourced on either reading. Under the
+  rulings of 2 and 8 November 2026 neither reading removes an edge.
+- **G beta gamma into ADCY8 (inhibition) now has a purified-protein test.** The row "Gβγ -> ADCY8 | - | No | full
+  weight, not Gs-weighted" of the option 4 table above rested on D17's Table 3 (Taussig 1993b; Diel 2006) and on
+  Sunahara's "perhaps VIII". Khanppnavar 2024 is a direct test at the tier Table 3's legend calls direct, and Steiner
+  2006 adds the transfected result with the pairs named in its abstract ("Gbeta1gamma2 or Gbeta2gamma2 being more
+  efficient than Gbeta3gamma2 and Gbeta4gamma2, while Gbeta5 (transfected with gamma2) had no effect").
+- **What would close it.** The article itself, Cell Signal 18(1):62-68, doi 10.1016/j.cellsig.2005.03.014, supplied by
+  the owner; and Steiner et al. 2005 (Biochem J 386:341-348, PMC1134799), the one other full text Europe PMC matches
+  for "constitutively active" with AC-VIII and G alpha i among records naming Steiner, which is free on PMC but
+  answered this reader with a check that the visitor is human and came back empty from the PubMed connector.

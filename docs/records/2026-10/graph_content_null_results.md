@@ -226,3 +226,13 @@ more from rewiring than the random walk's 0.043. If it loses the same amount, th
 stoichiometry add nothing that degree does not on the graph it is run on; run on the slice, that would not decide
 the question for the full graph (amendment of 7 October in docs/preregistration.md).
 That is a five-fold run and it bears on the experiment's central claim, so it waits for the user.
+
+Added 28 November 2026 (a Fable reading of two sources this record cites, from their supplements; record:
+data/raw/public_pages/fable_2026-11-28/q1_owed_readings/report.md; the text above is left as written). Huang et al.
+2024: the untrained diffusion statistics it compares with (diffusion state distance, proximity) score 0.41 to 0.56
+AUPRC at a base rate of 0.5 (an inference for the test sets: the quote check found that no saved text states their
+ratio) in every split of its Supplementary Tables S1 and S2, so they carry no signal on that task, and its plain typed
+network scores 0.50 for indications on held-out diseases; the confound named above stands. Silverbush and Sharan 2019:
+the unoriented network it compares with is, in the authors' words in the Peer Review File, "a network with no
+directions", so the curated directions (33,756 of the 124,389 directed edges of its oriented network, by its
+Supplementary Data 1) are removed together with the inferred ones.
