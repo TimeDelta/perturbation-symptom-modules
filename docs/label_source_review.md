@@ -4777,7 +4777,17 @@ to license". The product monographs are the sponsors' texts: FETZIMA's ends "(c)
 three conditions (accuracy, title and author, and saying the reproduction is a copy of the version at its address)
 and warn that "Some of the content on this site may be subject to the copyright of another party"; that page was read
 through the fetch tool only, which returns capped quotations and not the page, because the shell reader could not
-connect to www.canada.ca. A monograph is therefore quoted by the sentence and never committed. Whether such a
+connect to www.canada.ca (nine attempts on that page and at least twelve on the host on 28 November 2026, across two
+passes; a connection failure, not a refusal, and the saved copy is still owed). A second Fable pass of that day
+(`data/raw/public_pages/fable_2026-11-28/terms_retry/`) read the second route in full: the portal's machine-readable
+record of the dataset names the same licence ("license_id": "ca-ogl-lgo", "license_title": "Open Government Licence -
+Canada", "restrictions": "unrestricted") and lists the data extract and the database's API endpoints (in English on
+health-products.canada.ca, most French ones on produits-sante.canada.ca) among its resources, and no monograph; the
+licence grants use "including for commercial purposes". The two texts differ on their face, the terms page allowing
+reproduction for non-commercial purposes only, and do not contradict each other: both clauses of the terms page open
+"Unless otherwise specified", and the portal's record specifies otherwise for the database's data and not for the
+monographs. By the fetch tool's account the terms page does not itself mention the Open Government Licence. A
+monograph is therefore quoted by the sentence and never committed. Whether such a
 quotation of sponsor-held text is acceptable in a public repository is open, for the owner.
 
 **48.3 HPRA, MHRA, TGA.** None offers an open licence. HPRA: "You agree not to reproduce, duplicate, copy,
@@ -4786,9 +4796,20 @@ these terms without the express written permission of the HPRA" (hpra.ie/terms-o
 and "If approved you can generally reuse information free of charge under a Creative Commons Attribution 4.0
 International (CC BY 4.0) license" (hpra.ie/transparency/re-use-of-public-sector-information). MHRA: the products
 site states no terms; its guidance of 26 August 2015 requires an application and allows "1 free copy (excluding
-MHRA logos) for the purpose of private research, study or reference". TGA: **unverified**; www.tga.gov.au closed
-the connection to the reader five times and answered the fetch tool 503 twice, and the access terms of its product
-information repository (www.ebs.tga.gov.au) are behind a robots rule. These three are read and cited, and nothing
+MHRA logos) for the purpose of private research, study or reference". TGA: **partly verified**. Its
+website's copyright page is unread (www.tga.gov.au closed the connection to the reader twelve times on 28 November
+2026 and answered the fetch tool 503 four times; connection failures, not refusals), and the access terms of its
+product information repository (www.ebs.tga.gov.au) are behind a robots rule, as is its listing on data.gov.au. A
+second Fable pass of that day (`data/raw/public_pages/fable_2026-11-28/terms_retry/`) read the notice the TGA prints
+in its own documents, the same word for word in two consultation papers of 2025 and 2026 on consultations.tga.gov.au
+(page 2 of each): "This work is copyright. You may reproduce the whole or part of this work in unaltered form for
+your own personal use or, if you are part of an organisation, for internal use within your organisation, but only if
+you or your organisation do not use the reproduction for any commercial purpose and retain this copyright notice and
+all disclaimer notices as part of that reproduction. Apart from rights to use as permitted by the Copyright Act 1968
+or allowed by this copyright notice, all other rights are reserved and you are not allowed to reproduce the whole or
+any part of this work in any way (electronic or otherwise) without first being given specific written permission
+from the Commonwealth to do so." No AusPAR was opened, so that an AusPAR carries this notice is not established.
+These three are read and cited, and nothing
 of theirs is redistributed; the one SmPC sentence that the 9.31 record quotes rests on quotation, the same open
 question for the owner as in 48.2.
 
