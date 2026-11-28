@@ -37,9 +37,9 @@
         "decision:9.78": "7791147af80ca5f00d53f87da3efdda4086c376d3e6aca620d58ac106bf731d2",
         "decision:9.81": "33511840655b15385ceead94c46564812f35535d9f08c2259a764f5d07a905c9",
         "decision:9.90": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
-        "file:experiments/run_main_model_batch.py": "9064c6c3814d68d2f0d1ad9e16c8918d9be8ac4ac31f9437ba79cebbf4783d8c",
+        "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a",
         "file:scripts/rebuild_data_layer.sh": "4177b11d18d487cd22e690f6c50956effeb0f2ff678e0f88aa94d1771753bc48",
-        "file:mechanistic_pathway_learning/evidence/assemble_evidence_table.py": "c1a380303aeeeda244158de32d15e340bf836db7430c63bbe68c32b17002e1ec",
+        "file:mechanistic_pathway_learning/evidence/assemble_evidence_table.py": "bb94b43e861364d29ab917fc0e2f1f3e5b63709fdbfae40aad0a3afeb5d272f9",
         "file:mechanistic_pathway_learning/evidence/curated_drug_wiring.py": "b488df1504f14cbde7c43cafb45dfcf000ef5dbfcced77b7d6976adb4be84d2c",
         "file:mechanistic_pathway_learning/evidence/curated_label_events.py": "6245a8874d2020c44c0a90913f30ab71842ccf412682ff239eb8a85a349d6e94",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
@@ -48,7 +48,7 @@
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
       "checked": "2026-11-28",
-      "checked_at_commit": "afb90f9",
+      "checked_at_commit": "72d9604",
       "partner": "64d7b2e6-81e2"
     },
     "2d0e94ac-2bbc": {
@@ -84,12 +84,12 @@
         "item:26": "eef717ea6f3b0aab4c6924210f7fe746bb2300fa3692593be349a3bcc6f5ccad",
         "item:38": "366e6ef6dc2abab7bb7fafef4b8771339402bd51c385dbe4ce54caeaa4992baa",
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
-        "file:experiments/run_main_model.py": "3d879678e54e7135b3b44e16cc5d4780c4a2ac7a2bc614942c4e06c22cd47821",
-        "file:experiments/run_baselines.py": "427b892b4a957c226dc929c90b54b82cb5bb4ec9eeeb9cb5ba637add8e8f8b57",
+        "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af",
+        "file:experiments/run_baselines.py": "ad05f3ed6f32a4b4c999cbea99872cdd127de6b6440d7206aeb5e307ae1b5e1d",
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
       "checked": "2026-11-28",
-      "checked_at_commit": "afb90f9"
+      "checked_at_commit": "72d9604"
     },
     "236f9823-56fb": {
       "title": "What the graph holds, as decided (v5 and 9.112 additions dashed)",
@@ -247,10 +247,10 @@
         "item:37f": "869e97c1471d1325793f7bb9b60a64073f7494183eebc16026114e90560c74b5",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:experiments/build_cell_class_weights.py": "50e62b43618c3cf1d002772f88c9ccaed4acae86dcd802d10ac72a18c10383b5",
-        "file:experiments/run_main_model.py": "3d879678e54e7135b3b44e16cc5d4780c4a2ac7a2bc614942c4e06c22cd47821"
+        "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
-      "checked": "2026-11-27",
-      "checked_at_commit": "1300401",
+      "checked": "2026-11-28",
+      "checked_at_commit": "72d9604",
       "partner": "098c9a09-8f0f"
     },
     "098c9a09-8f0f": {
@@ -441,11 +441,11 @@
         "item:39": "ac00e0a15fdb541f4cf0cd11e5bd2e2740776ee6c125812b149bdf8d8c53a064",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
-        "file:experiments/run_main_model.py": "3d879678e54e7135b3b44e16cc5d4780c4a2ac7a2bc614942c4e06c22cd47821",
-        "file:experiments/run_main_model_batch.py": "9064c6c3814d68d2f0d1ad9e16c8918d9be8ac4ac31f9437ba79cebbf4783d8c"
+        "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af",
+        "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a"
       },
       "checked": "2026-11-28",
-      "checked_at_commit": "a70f311"
+      "checked_at_commit": "72d9604"
     },
     "e45d7aa9-175e": {
       "title": "Robustness and exploratory arms",
@@ -476,10 +476,10 @@
         "item:8": "39f13becda3758e73e12fffae12d49af7fd15ca8b9826120aa74fca7b7a21e2b",
         "file:mechanistic_pathway_learning/models/edge_gates.py": "7a51d15609e849a4f98c000233001500cdc3e088623adf12b849c7c29db3ca40",
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df",
-        "file:experiments/run_main_model_batch.py": "9064c6c3814d68d2f0d1ad9e16c8918d9be8ac4ac31f9437ba79cebbf4783d8c"
+        "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a"
       },
       "checked": "2026-11-28",
-      "checked_at_commit": "a70f311",
+      "checked_at_commit": "72d9604",
       "partner": "a2c305c9-428b"
     },
     "a7538790-dcbd": {
@@ -598,9 +598,9 @@
         "item:37m": "1768d4708dea48aeeba85a5381ca1f74384b638208fa48bb724c0fe52e97e230",
         "item:37o": "c2b27e0c25a6146f96f6af086ce0cfa7631fae726415c4b519e10bd19ddff362",
         "item:40": "ca591844df64736fc223e9cbc5be22e970afb973ba2a5dbe63a54a4ed982dbf1",
-        "file:experiments/run_main_model_batch.py": "9064c6c3814d68d2f0d1ad9e16c8918d9be8ac4ac31f9437ba79cebbf4783d8c",
+        "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a",
         "file:scripts/rebuild_data_layer.sh": "4177b11d18d487cd22e690f6c50956effeb0f2ff678e0f88aa94d1771753bc48",
-        "file:mechanistic_pathway_learning/evidence/assemble_evidence_table.py": "c1a380303aeeeda244158de32d15e340bf836db7430c63bbe68c32b17002e1ec",
+        "file:mechanistic_pathway_learning/evidence/assemble_evidence_table.py": "bb94b43e861364d29ab917fc0e2f1f3e5b63709fdbfae40aad0a3afeb5d272f9",
         "file:mechanistic_pathway_learning/evidence/curated_drug_wiring.py": "b488df1504f14cbde7c43cafb45dfcf000ef5dbfcced77b7d6976adb4be84d2c",
         "file:mechanistic_pathway_learning/evidence/curated_label_events.py": "6245a8874d2020c44c0a90913f30ab71842ccf412682ff239eb8a85a349d6e94",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
@@ -609,7 +609,7 @@
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
       "checked": "2026-11-28",
-      "checked_at_commit": "afb90f9"
+      "checked_at_commit": "72d9604"
     },
     "a2c305c9-428b": {
       "title": "Robustness and exploratory arms, as decided (9.122)",
@@ -680,11 +680,11 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:mechanistic_pathway_learning/models/edge_gates.py": "7a51d15609e849a4f98c000233001500cdc3e088623adf12b849c7c29db3ca40",
-        "file:experiments/run_main_model.py": "3d879678e54e7135b3b44e16cc5d4780c4a2ac7a2bc614942c4e06c22cd47821",
-        "file:experiments/run_main_model_batch.py": "9064c6c3814d68d2f0d1ad9e16c8918d9be8ac4ac31f9437ba79cebbf4783d8c"
+        "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af",
+        "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a"
       },
       "checked": "2026-11-28",
-      "checked_at_commit": "a70f311"
+      "checked_at_commit": "72d9604"
     }
   },
   "records": {
@@ -1002,10 +1002,10 @@
         "item:39": "ac00e0a15fdb541f4cf0cd11e5bd2e2740776ee6c125812b149bdf8d8c53a064",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
-        "file:experiments/run_main_model.py": "3d879678e54e7135b3b44e16cc5d4780c4a2ac7a2bc614942c4e06c22cd47821"
+        "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
-      "checked": "2026-11-27",
-      "checked_at_commit": "1300401"
+      "checked": "2026-11-28",
+      "checked_at_commit": "72d9604"
     },
     "mtp7zsmsxgy.21164": {
       "title": "what each quantity means (lead and table .21371)",
@@ -1363,10 +1363,10 @@
         "item:39": "ac00e0a15fdb541f4cf0cd11e5bd2e2740776ee6c125812b149bdf8d8c53a064",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
-        "file:experiments/run_main_model.py": "3d879678e54e7135b3b44e16cc5d4780c4a2ac7a2bc614942c4e06c22cd47821"
+        "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
-      "checked": "2026-11-27",
-      "checked_at_commit": "1300401"
+      "checked": "2026-11-28",
+      "checked_at_commit": "72d9604"
     },
     "mtp7zsmsxgy.1602": {
       "title": "the registered model (lead and table .1944)",
