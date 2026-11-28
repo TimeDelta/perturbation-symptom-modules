@@ -4,7 +4,9 @@ a task that found no baseline_samples.parquet wrote the samples and then the flu
 written in place: a task killed between the two writes, or during one, left a file that every later task took as
 finished, and the array then failed on every resubmission until the file was deleted by hand. Here cobra and Human-GEM
 are replaced by a fake model and fake sampling, so the test needs neither; the kill is a KeyboardInterrupt raised at
-the point the wall-time limit would stop the task."""
+the point the wall-time limit would stop the task. A kill by signal (SIGTERM, then SIGKILL) runs no Python cleanup, so
+the tests of a kill during a write also check what sits under the final name at the moment of the kill, which is what
+the next task finds whatever the killed task would have cleaned up."""
 import io
 from pathlib import Path
 
@@ -94,6 +96,7 @@ def test_a_task_killed_while_it_writes_a_file_leaves_no_partial_file_for_the_nex
                                                                                          file_name_killed_during_its_write) -> None:
     output_directory = tmp_path / "interrupted"
     writing_parquet = pd.DataFrame.to_parquet
+    final_name_held_a_file_when_killed = []
 
     def killed_halfway_through_one_write(frame, path, *arguments, **keyword_arguments):
         # "in" rather than "==": the file may be written under a temporary name that holds its own
@@ -103,11 +106,14 @@ def test_a_task_killed_while_it_writes_a_file_leaves_no_partial_file_for_the_nex
         writing_parquet(frame, whole_file, *arguments, **keyword_arguments)
         with open(path, "wb") as partial_file:
             partial_file.write(whole_file.getvalue()[: len(whole_file.getvalue()) // 2])
+        # a kill by signal stops the task here with no cleanup, so this is what the next task would find
+        final_name_held_a_file_when_killed.append((output_directory / file_name_killed_during_its_write).exists())
         raise KeyboardInterrupt(f"the wall-time limit, halfway through writing {file_name_killed_during_its_write}")
 
     monkeypatch.setattr(pd.DataFrame, "to_parquet", killed_halfway_through_one_write)
     with pytest.raises(KeyboardInterrupt):
         run_task(output_directory, gene_index=1)
+    assert final_name_held_a_file_when_killed == [False]
     assert not (output_directory / file_name_killed_during_its_write).exists()
     monkeypatch.setattr(pd.DataFrame, "to_parquet", writing_parquet)
     resubmitted_output = pd.read_parquet(run_task(output_directory, gene_index=1))
