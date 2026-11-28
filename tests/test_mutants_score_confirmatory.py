@@ -8,10 +8,10 @@ genes on a one-reaction graph, two baselines and two models whose prediction fil
 reading the scorer reports can be recomputed here from its definition in the module docstring. The twelve lockbox genes
 share one leakage group, so the deciding group bootstrap draws the same rows every time: each interval is the point
 difference itself, and each p-value is 1 / (B + 1) for a difference above zero and 1 for one at or below it. The
-sensitivity bootstrap over perturbations is recomputed draw by draw. One test builds the same world with a label
+sensitivity bootstrap over perturbations is recomputed draw by draw. Two tests build the same world with a label
 selection that sets two positives aside and with higher degrees for the development genes, so that the label mask and
-the degree strata of all perturbations both matter to the readings. Synthetic data only: nothing here reads the
-lockbox, a run or a measurement.
+the degree strata of all perturbations both matter to the readings and to the resampling. Synthetic data only:
+nothing here reads the lockbox, a run or a measurement.
 """
 from __future__ import annotations
 
@@ -504,6 +504,75 @@ def test_main_scores_an_incomplete_model_only_with_allow_incomplete_and_does_not
     assert len(robustness["missing_runs"]) == 1 and robustness["missing_runs"][0].endswith("lockbox_seed1_rewired: not finished")
     assert "readings" not in robustness and output["models"][TESTED_MODEL]["complete"] is True
     assert output["scorings"][-1]["incomplete_allowed"] is True
+
+
+def test_main_resamples_the_label_mask_with_the_rows_in_the_perturbation_bootstrap(tmp_path, monkeypatch) -> None:
+    """The module docstring: the paired bootstrap draws "the same resampled rows for every model, seed, baseline and
+    labelling", the sensitivity reading over single perturbations is drawn the same way, and a pair the selection set
+    aside is neither a positive nor a negative, so the label mask is drawn with its rows. The sensitivity bootstrap is
+    recomputed draw by draw, as in test_main_resamples_perturbations_for_the_sensitivity_reading_from_the_bootstrap_seed,
+    on the world with a label selection (the one-group deciding bootstrap draws the lockbox itself, where a mask left in
+    place would not show). Added by the independent check of 28 November 2026: a mutant that kept the mask in place
+    survived every test file that imports the script."""
+    monkeypatch.chdir(tmp_path)
+    world = SyntheticLockbox(tmp_path, with_label_selection=True)
+    output = world.score(monkeypatch, "--num-bootstrap", "19")
+    generator = np.random.default_rng(BOOTSTRAP_SEED + 1)
+    best = world.best_baselines()
+    resampled = {reading: [] for reading in score_confirmatory.H1_READINGS}
+    for _ in range(19):
+        rows = generator.integers(0, len(world.rows), len(world.rows))
+        for reading, value in world.h1_differences(TESTED_MODEL, rows, best).items():
+            resampled[reading].append(value)
+    sensitivity = output["models"][TESTED_MODEL]["sensitivity_bootstrap"]["readings"]
+    for reading, values in resampled.items():
+        finite = np.array(values)[np.isfinite(values)]
+        assert sensitivity[reading]["lower_95"] == pytest.approx(np.quantile(finite, 0.025)), reading
+        assert sensitivity[reading]["upper_95"] == pytest.approx(np.quantile(finite, 0.975)), reading
+
+
+def test_main_reports_each_model_score_on_its_own_runs_and_labels(scored_lockbox) -> None:
+    """Beside the differences the output reports the model's own seed-mean score of each reading for each variant (the
+    real runs, the permuted runs on the permuted labels, the rewired runs on the real labels) and its score per seed on
+    the real runs. Added by the independent check of 28 November 2026: mutants that reported the real runs for every
+    variant, or the rewired runs as the real ones, survived every test file that imports the script."""
+    world, output = scored_lockbox
+    labelling_of_variant = {"real": "real", "permuted": "permuted", "rewired": "real"}
+    for model in (TESTED_MODEL, ROBUSTNESS_MODEL):
+        entry = output["models"][model]
+        for variant, labelling in labelling_of_variant.items():
+            per_seed = world.per_seed_scores(model, labelling, variant)
+            expected = {reading: float(np.mean([per_seed[seed][0][reading] for seed in SEEDS])) for reading in score_confirmatory.H1_READINGS}
+            assert entry["model_scores"][variant] == pytest.approx(expected), (model, variant)
+        real = world.per_seed_scores(model, "real", "real")
+        assert entry["seed_scores_real"] == {str(seed): pytest.approx(real[seed][0]) for seed in SEEDS}, model
+
+
+def test_main_writes_each_reading_and_decision_into_its_cell_of_the_markdown_table(synthetic_lockbox, monkeypatch) -> None:
+    """The markdown table carries the result a reader sees, one row per model. Here the tested model's rewired runs predict
+    what its real runs predict, so both rewiring differences are zero and their p-values 1: H1 is confirmed (p(H1) =
+    1 / (B + 1)) and H2 is not (p(H2) = 1). Holm then tests P1's p-value (0.03), the smaller, at 0.025 first, fails it and
+    stops, so H2 faced the full 0.05 and P1 is not claimed. Each cell is checked against lockbox_scores.json. Added by the
+    independent check of 28 November 2026: mutants that wrote p(H2) in the p(H1) cell, or P1's level in the "level H2
+    faced" cell, survived every test file that imports the script."""
+    world = synthetic_lockbox
+    for seed in SEEDS:
+        np.save(world.run_directory(TESTED_MODEL, "rewired", seed) / "test_predictions.npy", world.model_predictions(TESTED_MODEL, "real", seed))
+    entry = world.score(monkeypatch)["models"][TESTED_MODEL]
+    assert entry["readings"]["macro_rewiring"]["difference"] == entry["readings"]["micro_rewiring"]["difference"] == 0.0
+    assert entry["H1_confirmed"] and not entry["H2_confirmed"] and entry["p_h1"] == pytest.approx(1 / (NUM_BOOTSTRAP + 1)) and entry["p_h2"] == 1.0
+    assert entry["second_stage_holm"]["P1"] == {"rejected": False, "level": 0.025, "p_one_sided": 0.03} and entry["second_stage_holm"]["H2"]["level"] == 0.05
+    lines = world.markdown_output.read_text().splitlines()
+    header = next(line for line in lines if line.startswith("| model | complete |"))
+    columns = [cell.strip() for cell in header.strip("|").split("|")]
+    row = next(line for line in lines if line.startswith(f"| {TESTED_MODEL} |"))
+    cells = dict(zip(columns, [cell.strip() for cell in row.strip("|").split("|")], strict=True))
+    for reading, column in zip(score_confirmatory.ALL_READINGS, columns[2:10], strict=True):
+        values = entry["readings"][reading]
+        assert cells[column] == f"{values['difference']:+.3f} [{values['lower_95']:+.3f}, {values['upper_95']:+.3f}]", column
+    assert (cells["complete"], cells["p(H1)"], cells["H1 confirmed"], cells["p(H2)"], cells["level H2 faced"], cells["H2 confirmed"]) == (
+        "yes", f"{1 / (NUM_BOOTSTRAP + 1):.4f}", "yes", "1.0000", "0.0500", "no")
+    assert (cells["p(P1)"], cells["P1 gates"], cells["P1 confirmed"]) == ("0.0300", "failed", "no")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
