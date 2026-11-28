@@ -1,7 +1,8 @@
 """Phase 2: baselines B0 (popularity, degree-scaled popularity), B1 (random walk with restart) and,
 with --with-kg-embedding, B2 (TransE knowledge-graph embedding over the graph plus training evidence
-triples) and, with --with-type-popularity, popularity and degree_popularity fitted per perturbation type
-(type_popularity, type_degree_popularity; docs/generated/perturbation_type_offset.md) under the grouped perturbation-wise split and the pathway-wise splits (design sections 5.6
+triples), and popularity and degree_popularity fitted per perturbation type (type_popularity,
+type_degree_popularity; docs/generated/perturbation_type_offset.md), which BASELINE_NAMES has held since decision 4.6
+(14 October 2026), so they run without --with-type-popularity, under the grouped perturbation-wise split and the pathway-wise splits (design sections 5.6
 and 6.1), with the label-permutation negative control (section 6.3). B2 is trained once per split
 (seconds to a minute on CPU) and, unless --kg-embedding-all-splits is given, only for the grouped
 split, its permutation control and the time split.
@@ -448,8 +449,10 @@ def main() -> None:
                         help="also run the input-size baseline, which sees a perturbation's number of seeds and total input magnitude and nothing else "
                              "(the control for the input-size objection, docs/label_source_review.md 13.1)")
     parser.add_argument("--with-type-popularity", action="store_true",
-                        help="also run popularity and degree_popularity fitted per perturbation type (drug or gene), the graph-free reading of the type offset "
-                             "(docs/generated/perturbation_type_offset.md); off by default, so the confirmatory baseline set is unchanged unless the scorer is given these names")
+                        help="popularity and degree_popularity fitted per perturbation type (drug or gene), the graph-free reading of the type offset "
+                             "(docs/generated/perturbation_type_offset.md), run without this flag: BASELINE_NAMES has held them since decision 4.6 "
+                             "(14 October 2026). With it they are fitted a second time, to the same predictions, and results.json's type_popularity "
+                             "records the flag rather than whether they ran. Until 14 October 2026 the flag was off by default and switched them on")
     parser.add_argument("--kg-embedding-all-splits", action="store_true", help="run B2 on the pathway hold-outs too (many fits)")
     parser.add_argument("--metabolic-layer-only", action="store_true")
     parser.add_argument("--output-dir", type=Path, default=Path("runs/baselines"))
