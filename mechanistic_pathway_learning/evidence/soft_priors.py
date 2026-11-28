@@ -47,6 +47,10 @@ DEFAULT_TIERS_PATH = Path("configs/soft_prior_tiers.csv")
 DEFAULT_TEMPERING_EXPONENT = 0.5
 DEFAULT_COUNT_CAP = 2
 DEFAULT_RECORD_GRADES = ("C",)
+# The classes whose soft evidence is read from the evidence table's records (soft_evidence_from_records): the HPO
+# annotations that missed the grade-A criteria. Every soft class and the literature enter from their own report
+# tables (soft_evidence_from_reports), where their admission rules apply and each record is counted once.
+RECORD_EVIDENCE_CLASSES = ("monogenic",)
 # the literature relations admitted as evidence of induction; co-mention ("associated_with") is not a direction
 LITERATURE_SOURCES_ADMITTED = ("PubTator3-cause", "PubTator3-stimulate", "PubTator3-inhibit", "CTD-curated")
 # A trial-arm comparison is positive in its report table on any excess over placebo (3 of 100 against 2 of 100 counts),
@@ -181,7 +185,15 @@ def with_most_informative_statistic(evidence: pd.DataFrame, rows: pd.DataFrame) 
 
 
 def soft_evidence_from_records(records: pd.DataFrame, grades=DEFAULT_RECORD_GRADES, relation: str = "induces") -> pd.DataFrame:
-    """The evidence_records rows of the soft grades (grade C by default), in the same shape as the report evidence.
+    """The evidence_records rows of the soft grades (grade C by default) and of RECORD_EVIDENCE_CLASSES, in the same
+    shape as the report evidence.
+
+    A record of a soft class or of the literature is left out: such a record exists only where that class's report
+    table was joined to the evidence table through --extra-reports, it would bypass the admission rules of
+    soft_evidence_from_reports (the trial-arm interval, the admitted literature sources), and beside the same table
+    passed as --soft-prior-reports resolve_pairs would count each of its records twice. A table without an
+    evidence_class column (written before the soft classes existed) holds monogenic and pharmacological rows only and is
+    read whole.
 
     A record is positive when it holds positive reports and no negative one, negative when the reverse; both is
     contested and is kept as two rows so resolve_pairs can list it. The count is the distinct PubMed references where
@@ -191,6 +203,8 @@ def soft_evidence_from_records(records: pd.DataFrame, grades=DEFAULT_RECORD_GRAD
     if records.empty or "grade" not in records.columns:
         return pd.DataFrame(columns=columns)
     table = records[(records.relation == relation) & records.grade.isin(grades)]
+    if "evidence_class" in table.columns:
+        table = table[table.evidence_class.isin(RECORD_EVIDENCE_CLASSES)]
     rows = []
     for row in table.itertuples(index=False):
         positive = int(getattr(row, "positive_report_count", 1) or 0)
