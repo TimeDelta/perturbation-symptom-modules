@@ -5,7 +5,7 @@ import pandas as pd
 
 from mechanistic_pathway_learning.graph.complex_descriptors import (entity_annotation_rows, member_genes_of_entity,
                                                                     standardise_with_proteome_statistics)
-from mechanistic_pathway_learning.graph.node_descriptors import assemble_node_descriptor_table
+from mechanistic_pathway_learning.graph.node_descriptors import assemble_node_descriptor_table, descriptor_blocks
 
 BLOCK_COLUMNS = {"pfam": ["pfam:PF1", "pfam:PF2"], "go_component": ["go_component:GO:1", "go_component:GO:2"]}
 MEMBER_GENES = ["AAA", "BBB", "CCC"]
@@ -96,3 +96,24 @@ def test_entities_get_their_own_block_when_the_columns_differ():
     table = assemble_node_descriptor_table(nodes, protein_table=protein_table, complex_table=complex_table)
     assert "complex_annotation_1" in table.columns and "complex_has_complex_descriptors" in table.columns
     assert table.loc["GENE:AAA", "complex_annotation_1"] == 0.0
+
+
+def test_the_entities_own_block_is_a_block_that_can_be_dropped():
+    """The entities' own block (prefix complex_) is one of DESCRIPTOR_BLOCK_PREFIXES, so a table built by either route
+    that writes it (complex and protein columns differ, or no protein table at all: experiments/build_node_descriptors.py
+    --no-proteins --complex-descriptors) splits into blocks. Until 28 November 2026 it was missing, and descriptor_blocks,
+    which experiments/run_main_model.py --drop-descriptor-blocks and experiments/write_descriptor_column_doc.py call,
+    raised on such a table."""
+    nodes = pd.DataFrame({"node_id": ["GENE:AAA", "RCTE_1"], "node_type": ["gene", "protein_entity"], "gene_symbol": ["AAA", None]})
+    complex_table = pd.DataFrame([[1.5, 2.5]], index=pd.Index(["RCTE_1"], name="node_id"), columns=["annotation_1", "annotation_2"])
+    protein_table_with_other_columns = pd.DataFrame([[0.5]], index=pd.Index(["AAA"], name="gene"), columns=["rrr_1"])
+    entity_block_columns = ["complex_annotation_1", "complex_annotation_2", "complex_has_complex_descriptors"]
+    for protein_table in (protein_table_with_other_columns, None):
+        table = assemble_node_descriptor_table(nodes, protein_table=protein_table, complex_table=complex_table)
+        blocks = descriptor_blocks(table.columns)
+        assert blocks["complex"] == entity_block_columns
+        assert blocks["protein"] == ([] if protein_table is None else ["protein_rrr_1", "protein_has_protein_descriptors"])
+    shared_block_table = assemble_node_descriptor_table(nodes, protein_table=pd.DataFrame([[0.5, -0.5]], index=pd.Index(["AAA"], name="gene"),
+                                                                                         columns=["annotation_1", "annotation_2"]),
+                                                        complex_table=complex_table)
+    assert descriptor_blocks(shared_block_table.columns)["complex"] == [], "entities that share the protein block leave their own block empty"

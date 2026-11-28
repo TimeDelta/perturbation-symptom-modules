@@ -36,13 +36,17 @@ REACTION_PATTERN = re.compile(r'<reaction [^>]*id="R_([^"]+)"')
 EC_PATTERN = re.compile(r"ec-code/(\d)\.")
 # The blocks of an assembled descriptor table (this module, then brain_expression_descriptors.py), by column prefix, so a
 # configuration can leave whole blocks out (experiments/run_main_model.py --drop-descriptor-blocks). reaction_brain is
-# gene expression carried onto the reactions the genes catalyse (the gene rule), so it describes genes too.
+# gene expression carried onto the reactions the genes catalyse (the gene rule), so it describes genes too. complex is
+# the Reactome protein entities' own block, which assemble_node_descriptor_table writes only when their vectors do not
+# share the protein descriptors' columns; when they do, they sit in the protein block and complex has no column (added
+# 28 November 2026: until then a table with complex_ columns could not be split into blocks).
 DESCRIPTOR_BLOCK_PREFIXES = {
     "metabolite": ("metabolite_",),
     "reaction_ec": ("reaction_ec_", "reaction_has_ec"),
     "reaction_brain": ("reaction_brain_",),
     "protein": ("protein_",),
     "gene_brain": ("gene_brain_",),
+    "complex": ("complex_",),
 }
 
 
