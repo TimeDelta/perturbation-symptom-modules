@@ -166,3 +166,33 @@ def test_an_open_targets_statement_leaves_a_monogenic_label_as_it_was():
     row = aggregate_reports_to_observations(with_an_open_targets_statement([omim]), "curated_synopsis_provenance", {}, set()).iloc[0]
     assert (row.evidence_class, row.grade, row.weight) == ("monogenic", "A", expected.weight)
     assert row.positive_report_count == 2 and row.source == "HPO genes_to_phenotype; diseases=OMIM:126450; Open Targets target safety"
+
+
+def no_patient_of_five(**overrides) -> dict:
+    """A phenotype.hpoa row stating that 0 of 5 patients had the symptom: an absence report (report_value 0)."""
+    return gene_report(report_id="o|0of5", evidence_class="monogenic", source="HPO-OMIM", evidence_code="PCS", source_record_id="OMIM:126450",
+                       references="OMIM:126450", report_value=0, frequency=0.0, frequency_denominator=5, rubric_curated_synopsis=1.0, **overrides)
+
+
+def test_an_absence_of_a_better_class_does_not_lend_its_grade_to_a_soft_positive():
+    """The class that decides the grade is the best one among the pair's positive reports. A monogenic "0 of 5 patients"
+    row outranks a knockout, and the grade weighting reads it (grade_weighting_rows), so the pair used to be graded A on
+    an absence statement with the knockout as its only positive: a grade A label resting on soft evidence."""
+    knockout = gene_report(report_id="k|1", evidence_class="animal", source="IMPC-knockout", evidence_code="impc_significant", source_record_id="MGI:1")
+    for rows in ([no_patient_of_five(), knockout], [knockout, no_patient_of_five()]):
+        table = pd.DataFrame(rows, columns=list(REPORT_COLUMNS))
+        table["rubric_weight"] = rubric_weights_for_table(table, RubricWeightDefaults())
+        assert primary_report(table).evidence_class == "animal"
+        row = aggregate_reports_to_observations(table, "curated_synopsis_provenance", {"DRD2": "cluster:DRD2"}, set()).iloc[0]
+        assert row.evidence_class == "animal" and row.grade == "D" and row.grade not in DEFAULT_LABEL_GRADES
+        assert row.positive_report_count == 1 and row.negative_report_count == 1
+        assert row.disease_identifiers == "OMIM:126450"  # the provenance columns still read every monogenic report
+
+
+def test_a_pair_with_absences_only_keeps_the_best_class_present():
+    table = pd.DataFrame([gene_report(report_id="k|0", evidence_class="animal", source="IMPC-knockout", evidence_code="impc_not_significant",
+                                      source_record_id="MGI:1", report_value=0), no_patient_of_five()], columns=list(REPORT_COLUMNS))
+    table["rubric_weight"] = rubric_weights_for_table(table, RubricWeightDefaults())
+    assert primary_report(table).evidence_class == "monogenic"
+    row = aggregate_reports_to_observations(table, "curated_synopsis_provenance", {}, set()).iloc[0]
+    assert row.evidence_class == "monogenic" and row.positive_report_count == 0  # never a label: load_experiment_data needs a positive report
