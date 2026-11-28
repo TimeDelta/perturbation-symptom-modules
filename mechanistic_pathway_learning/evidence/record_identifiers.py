@@ -47,8 +47,18 @@ PUBMED_ID_KIND, DOI_KIND, PMC_ID_KIND = "pubmed", "doi", "pmcid"
 # digits in a separator-joined field; this project's curated rows write "PMID 123" inside a prose evidence_source.
 PUBMED_ID_PATTERN = re.compile(r"\b(?:PMID|PubMed|pubmed)\s*[:=]?\s*(\d{1,9})\b")
 # A DOI is "10." then a registrant code, a slash and a suffix. The suffix may hold almost anything, so the pattern
-# stops at whitespace, a semicolon or a closing bracket, and trailing sentence punctuation is stripped afterwards.
-DOI_PATTERN = re.compile(r"\b(10\.\d{4,9}/[^\s;,)\]}<>\"']+)")
+# stops at whitespace, a comma, a quote, a semicolon, a closing bracket or an angle bracket, and trailing sentence
+# punctuation is stripped afterwards. Three things a suffix holds are kept, so that a bracket or a semicolon inside a DOI does not
+# end it: a balanced pair of round brackets (SICI's "(sici)", Elsevier's bracketed year "(20)"), a balanced pair of
+# angle brackets (SICI's "<26::aid-da4>"), and a semicolon followed by a digit and a hyphen (SICI's closing ";2-3").
+# The balanced pairs are tried before a single character, so "(" opens a pair whenever one closes, and a DOI cited
+# inside brackets still ends before the bracket that closes the citation. Before 28 November 2026 the pattern ended
+# at the first ")", so every SICI DOI of one registrant keyed as "doi:10.1002/(sici".
+DOI_SUFFIX_UNIT = (r"\([^\s()]*\)"            # a balanced pair of round brackets
+                   r"|<[^\s<>]*>"             # a balanced pair of angle brackets
+                   r"|;(?=\d-)"               # a semicolon followed by a digit and a hyphen
+                   r"|[^\s;,)\]}<>\"']")      # any other character but a separator, a closing bracket or a quote
+DOI_PATTERN = re.compile(rf"\b(10\.\d{{4,9}}/(?:{DOI_SUFFIX_UNIT})+)")
 PMC_ID_PATTERN = re.compile(r"\b(PMC\d{4,9})\b", re.IGNORECASE)
 TRAILING_PUNCTUATION = ".,;:)]}>\"'"
 
