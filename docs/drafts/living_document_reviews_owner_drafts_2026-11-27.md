@@ -200,7 +200,7 @@ CHECKER'S CORRECTION (not part of the verbatim drafts): the 9.97 item of suggest
 - Re-read item 7's two licence pages, which the fetch tool's permission check refused or withdrew on 27 October 2026. Under CLAUDE.md "An unanswered permission request is not a finding", they are to be read again, for example with experiments/read_public_page.py:
   - https://pmc.ncbi.nlm.nih.gov/articles/PMC4066934/
   - https://doi.org/10.3389/fncel.2014.00172
-- Left by the reviewer for a Fable or owner read: whether R0 has been run (study sheet .1401), and whether the Fable recheck of the 24 October cyclase table (study-sheet critique item 3) is done.
+- Left by the reviewer for a Fable or owner read: whether R0 has been run (study sheet .1401), and whether the Fable recheck of the 24 October cyclase table (study-sheet critique item 3) is done. **Answered by the Fable pass of 28 November 2026** (`data/raw/public_pages/fable_2026-11-28/study_sheet_r0_cyclase/report.md`): R0 has not been run and as written cannot be (`docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md`, the status section of 27 October 2026); the cyclase reading's five sources now all have a Fable full-text reading, the last two (Sadana and Dessauer 2009, Baldwin et al. 2019) read on 28 November 2026, and the reading stands as what the reviews report.
 
 ## docs/data_sources.md: the AEMPS revision dates
 

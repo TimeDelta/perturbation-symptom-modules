@@ -3976,7 +3976,14 @@ the record says so rather than implying corroboration:
   laboratories, suggesting that use of different methods may be needed across different physicochemical
   properties" - **not an interlaboratory measurement of its own**, since the assays were run in one laboratory and
   the cross-laboratory statement arises from the paper's comparison with literature values, so it is a
-  property-dependent qualitative claim and not a figure. Note that it points the opposite way from
+  property-dependent qualitative claim and not a figure. (Added 28 November 2026: "the assays were run in one
+  laboratory" was written here from the abstract alone and is this project's inference. The full text, read that
+  day through Consensus, names no laboratory for the assays; it describes one protocol, a contract to RTI
+  International, and a separately generated trout dataset, "STAR". That the paper measures no between-laboratory
+  spread of its own holds: its claim comes from comparing its values with collated literature values. Saved copy:
+  `consensus_fulltext_10.1016_j.tiv.2025.106036.txt` in
+  `data/raw/public_pages/fable_2026-11-28/settle_owed_rechecks/pages/`.)
+  Note that it points the opposite way from
   `kazmi2026iqconsortium` on whether low fu means noisy fu ("binding measurements for highly bound compounds do not
   necessarily show greater variability", p. 10); the two reconcile only in that Kazmi's laboratories qualified their
   assays for the range and Lynn's literature comparators did not, which is the distinction item 36 turns on. These

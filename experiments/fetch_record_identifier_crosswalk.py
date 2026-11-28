@@ -46,11 +46,11 @@ available ... Content is distributed under the EMBL-EBI Terms of Use available a
 places no additional restrictions on the use or redistribution of the data available via its Data Resources and Tools
 other than those provided by the original data owners", with attribution "expected ... in accordance with good
 scientific practice". So the binding restrictions on these identifiers are NLM's, above. No terms page or API
-document states a rate limit; Europe PMC staff state one in the Europe PMC Developer Forum on EBI's own domain ("we
-can't increase the current rate limit of 10 requests per second (or 500 per minute)", 1 October 2024), which is a
-weaker citation than a terms page. Since 23 November 2026 the script paces Europe PMC at one request a second, a
-tenth of that limit, and backs off when the service answers 429 or 503 (`EUROPEPMC_PAUSE_SECONDS`, `slowed_pause`).
-No API key and no registration are needed.
+document states a rate limit; Europe PMC staff state one in the Europe PMC Developer Forum, a Google Group of the
+ebi.ac.uk organisation ("we can't increase the current rate limit of 10 requests per second (or 500 per minute)", 1
+October 2024), which is a weaker citation than a terms page. Since 23 November 2026 the script paces Europe PMC at one
+request a second, a tenth of that limit, and backs off when the service answers 429 or 503 (`EUROPEPMC_PAUSE_SECONDS`,
+`slowed_pause`). No API key and no registration are needed.
 
 Two measured limits that shape the batch sizes. A 200-id `EXT_ID:x OR EXT_ID:y` query is served; 500 ids answers HTTP
 414 (9 November 2026). And a 200-id query returned 208 records, because `EXT_ID` matches more than one record for some

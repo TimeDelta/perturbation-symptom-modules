@@ -1,9 +1,10 @@
 """The one extra root scripts/fetch_raw_sources.sh trusts, and only for zfin.org.
 
-zfin.org's certificate chains to emSign Root CA - G1, which Ubuntu's current ca-certificates no longer ships; the owner
-asked on 4 November 2026 that it be trusted again ("add those ZFIN back to the trusted certificates please"). These
-tests keep the three things that make that safe from drifting apart: the committed root is the one the script pins, the
-script refuses any other root, and the extra bundle reaches the zfin.org fetches and no other.
+zfin.org's certificate chains to emSign Root CA - G1, which the container's trust store lacks although Ubuntu's
+ca-certificates 20260816ubuntu0.24.04.2 ships it (read 28 November 2026); the owner asked on 4 November 2026 that it
+be trusted again ("add those ZFIN back to the trusted certificates please"). These tests keep the three things that
+make that safe from drifting apart: the committed root is the one the script pins, the script refuses any other root,
+and the extra bundle reaches the zfin.org fetches and no other.
 """
 import re
 import shutil

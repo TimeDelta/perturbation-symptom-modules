@@ -674,3 +674,46 @@ that's the standard test then I accept it"); this pass found that the claim hold
 removing an edge, so the condition is not met and no edge is removed on insensitivity in reconstituted or transfected
 systems, which is also the owner's ruling of 2 November 2026 ("transfected and reconstituted cases are too weak of
 evidence to stand alone"). Decision 9.97 records that, the G beta gamma design point and the questions this pass raises.
+
+## Added 28 November 2026
+
+A pass on Fable of 28 November 2026 (pages, report and log under
+`data/raw/public_pages/fable_2026-11-28/study_sheet_r0_cyclase/`). It read in full the two sources of the 24 October
+2026 reading that no Fable pass had read, Sadana and Dessauer 2009 (PMID 18948702) and Baldwin et al. 2019 (PMID
+30696718), on their PMC pages, and the abstracts of nine further papers as second sources (read through the PubMed
+connector, whose replies were not saved, and confirmed against the saved Europe PMC records). With it every source
+decision 9.97 names for that reading has a Fable reading. Nothing is changed in the table above; these are proposals
+for the owner.
+
+- **GNAI1, GNAI3 and GNAO1 into ADCY9: a stated negative with purified proteins, so contradicted, not unsourced (3
+  edges).** Baldwin 2019, Sf9 membranes: "No inhibition of AC9 activity was observed (Fig. 3D) when incubated with
+  Gαi1 or Gαi3, despite observed inhibition to AC6 activity (Fig. 3E). Gαo likewise did not alter basal or
+  Gαs-stimulated AC9 activity"; COS-7: "both endogenous and overexpressed AC9 were insensitive to µOR-coupled
+  Gi/o". Second negative, HEK-293: "insensitive to forskolin, Ca2+ and somatostatin" (Hacker et al. 1998, PMID
+  9628827, abstract). Contrary transfected positive: D2L activation "inhibits Galpha(s) stimulation of AC9 by
+  approximately 50%", pertussis-toxin sensitive (Cumbay and Watts 2004, PMID 14996950, abstract). Gαi2 and Gαz were
+  not tested, so GNAI2 and GNAZ into ADCY9 stay unsourced.
+- **GNAS into ADCY9: the flag above is answered.** Baldwin 2019 tests it directly ("AC9 is directly regulated by Gαs
+  with weak, conditional activation by forskolin"; Fig. 2A, under the Fig. 2 legend's title "AC9 is less sensitive to
+  Gαs compared with AC6"); Chen and Antoni 2023 stays as the one contrary report.
+- **G beta gamma and ADCY9:** "insensitive to Gβγ" (Baldwin 2019, Fig. 2 legend), where this record had nothing.
+- **ADCY8: a stated negative for the alpha subunits, abstract only.** "G(betagamma) subunits inhibit AC-VIII
+  activity, while constitutively active alphai/o subunits do not" (Steiner et al. 2006, PMID 15925485, intact
+  transfected cells); the abstract does not name the subunits, so no edge is reassigned until its full text is read.
+  At the receptor level the reports disagree: inhibited by the mu-opioid receptor (Steiner 2006, pertussis-toxin
+  sensitive; Avidor-Reiss et al. 1997, PMID 9030567; both from one laboratory), against "was not inhibited by
+  Gi-coupled receptors" (Nielsen et al. 1996, PMID 8969190).
+- **ADCY4 and ADCY7: still no direct test of a G alpha i/o subunit.** At the receptor level in COS-7 "types II, IV,
+  and VII were stimulated and type III was not affected" (Avidor-Reiss 1997 and Nevo et al. 1998, PMID 9687584; one
+  laboratory, abstracts; Rhee et al. 1998, PMID 9751186, from the same laboratory, reports type III inhibited "only
+  when forskolin was used as stimulant"). The pass reads this as the G beta gamma route, which the abstracts do not
+  state, and it says nothing direct about the alpha subunit.
+- **Sadana and Dessauer 2009 adds a second review statement of the universal negative, again unreferenced:** "AC5
+  and 6 are inhibited by Giα (1, 2, 3) and Gzα, most potently at reduced levels of activation [34]. All other ACs
+  are insensitive to Giα." It is the same laboratory as D17 and S96 and not an independent source. Its Table 1
+  lists Gαz for AC6; Kozasa and Gilman 1995 (PMID 7829508, abstract) names only "type I and type V", so GNAZ into
+  ADCY6 stays unresolved.
+- **Counts, if the ADCY9 proposal is accepted:** of the 63 edges, supported 23, contradicted 9, unresolved 1, weakly
+  sourced 1, unsourced 29 (above: 23, 6, 1, 1, 32). Of the Gi/o edges with a stated test, 12 of 21 are supported
+  (9.97 states 12 of 18, which the tables above give); 12 of 25 if four ADCY8 edges are counted once Steiner 2006
+  is read in full.

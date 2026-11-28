@@ -612,6 +612,25 @@ Queued and unread:
   (10.1186/s12859-015-0733-7) and Le Bars 2023 (10.1186/s12859-023-05429-3).
 - From the original PubMed queue: the records listed as superseded unread under "Queue for Q1".
 
+Added 28 November 2026 (a Fable recheck of Q1 for docs/research_summary.md; fifteen queries on Consensus, PubMed and
+Europe PMC, outside the slot cap of 7 October and not graded by the checks above). Three sources not in the rows bear
+on the signs half of Q1. Yu et al. 2016 (PMID 26818006, doi 10.1186/s12918-015-0243-2, full text read, figures and
+supplement not): a signed directed KEGG network (edge weight +1 or -1), a drug-disease score over signed shortest
+paths, and its own unsigned variant ("without 'effect type', paths ... without 'effect type' and 'effect direction',
+and disease genes without their regulated states"), scored on CTD therapeutic drug-disease associations: "PDOD shows
+better performance than PDD in the prediction of answer drugs for diseases except for Parkinson disease" (nine
+diseases); shortest paths and not diffusion, signs removed together with direction and disease-gene states, no AUC
+values or tests in the text; proposed grade `supports`, `analogous_mechanism`, `weak` to `moderate`. Paull et al. 2013
+(TieDIE, PMID 23986566, doi 10.1093/bioinformatics/btt471, main text read, Fig. 3 and supplement not): SPIA, "which
+incorporates both directionality and the excitatory and inhibitory nature of the interactions", tried beside
+undirected heat diffusion and PageRank on recovering paths without decoy links, not on a phenotype; "Diffusion
+strategies performed comparably with the three competing methods" and the authors "opted to use the heat-diffusion
+approach". Zhang et al. 2012 (doi 10.1145/2382936.2382979, abstract only): "Signed-NP and Signed-NPBi perform better
+classification of gene expression and CNV data than standard network propagation", on co-expression correlation
+graphs, not a mechanistic network. The literal wording for signs is therefore still "not shown" for diffusion on a
+mechanistic network, with one near case by shortest paths; the strict form stays open. Record:
+data/raw/public_pages/fable_2026-11-28/recheck_research_summary_q1/report.md.
+
 Q2 and Q3 had no slot. For Q2, no appraised source reports the fraction of nodes that receive messages of both
 signs. For Q3, nothing was searched.
 

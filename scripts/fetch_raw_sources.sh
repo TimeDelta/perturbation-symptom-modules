@@ -200,8 +200,9 @@ fetch "$raw_directory/geo/GSE217837/GSE217837_graft_vivo_snRNA_count_matrix.csv.
 # from the README of github.com/linnarsson-lab/adult-human-brain): mean UMI per nucleus for 59,480 genes in the 461
 # clusters, the source of the noradrenergic_neuron class (cluster 398; graph/siletti_cluster_classes.py, decision 9.76).
 # 307,900,862 bytes. The file states no licence of its own; the same data on CZ CELLxGENE is CC BY 4.0 (docs/data_sources.md).
-# Dropbox's robots file disallows /scl/ for every reader (read 26 October 2026); the file is fetched under the
-# exception in CLAUDE.md "Reading sources" for a data file its provider published for download.
+# Dropbox's robots file disallows /scl/ for every reader it does not name (read 26 October and 28 November 2026); the
+# file is fetched under the exception in CLAUDE.md "Reading sources" for a data file its provider published for
+# download.
 fetch "$raw_directory/siletti_cluster_aggregate/adult_human_20221007_Pool_Clean.agg.loom" "https://www.dropbox.com/scl/fi/tptj8x85e2cxqeycfiuv2/adult_human_20221007_Pool_Clean.agg.loom?rlkey=ou88fbu0exgn6okh4h3hrqfub&st=4p0jfd91&dl=1" 98e60952faecbdefd9d3461fef9930b1f158be2c8dc3dd0d8887243d213ae129
 
 # Orphadata product 6: gene-disease association types.
@@ -344,10 +345,12 @@ fetch "$raw_directory/flybase/genotype_phenotype_data_fb_2026_03.tsv.gz" "https:
 # ZFIN's Fish with Abnormal and Normal Phenotypes and Fish Components (the downloads of 23 October 2026); CC BY 4.0
 # ("ZFIN data and data annotations are licensed under a Creative Commons Attribution 4.0 International License").
 # Rolling: a later fetch reports DRIFT.
-# zfin.org's certificate chains to emSign Root CA - G1, which Ubuntu's ca-certificates no longer ships, so curl cannot
-# verify it with the default bundle. The owner asked on 4 November 2026 that it be trusted again ("add those ZFIN back
-# to the trusted certificates please"); it is trusted for these two fetches alone, from configs/tls/emsign_root_ca_g1.pem
-# (its provenance is in the file) and only when its fingerprint matches the pin here.
+# zfin.org's certificate chains to emSign Root CA - G1, which the container's trust store lacks: Ubuntu's
+# ca-certificates 20260816ubuntu0.24.04.2 ships the root, but its file is missing in the container and
+# /etc/ca-certificates.conf deselects it (read 28 November 2026), so curl cannot verify zfin.org with the default
+# bundle. The owner asked on 4 November 2026 that it be trusted again ("add those ZFIN back to the trusted
+# certificates please"); it is trusted for these two fetches alone, from configs/tls/emsign_root_ca_g1.pem (its
+# provenance is in the file) and only when its fingerprint matches the pin here.
 zfin_trust_anchor="configs/tls/emsign_root_ca_g1.pem"
 zfin_trust_anchor_fingerprint="40:F6:AF:03:46:A9:9A:A1:CD:1D:55:5A:4E:9C:CE:62:C7:F9:63:46:03:EE:40:66:15:83:3D:C8:C8:D0:03:67"
 if zfin_ca_bundle="$(bundle_with_trust_anchor "$zfin_trust_anchor" "$zfin_trust_anchor_fingerprint")"; then

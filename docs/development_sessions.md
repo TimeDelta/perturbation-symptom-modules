@@ -169,7 +169,12 @@ transcript address, then the dates of the session, then its summary.
   the work" (9.97). Decision ids collided twice with other branches and were renumbered under the rule now in
   CLAUDE.md. This session ran on Claude Opus 5.5, and its literature readings predate the rule of 25 October
   2026 that research is done on Fable: 9.79's was rechecked on Fable on 26 October (9.99), and the cyclase
-  reading still awaits that recheck. A handover note is in the project as
+  reading still awaits that recheck (**added 28 November 2026:** it no longer does. Taussig 1994, Sunahara 1996 and
+  Dessauer 2017 were read in full on Fable on 26 October, 1 November and 2 November 2026
+  (`docs/label_source_review.md` sections 37, 40 and 43), the Dessauer 2017 reading was extended edge by edge on 8
+  November (`docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md`), and Sadana and Dessauer 2009 and Baldwin
+  et al. 2019 were read in full on 28 November 2026; the reading stands as what the reviews report, with the
+  qualifications in that record's addition of 28 November 2026). A handover note is in the project as
   the Project note `claude/handoff_g_alpha_cyclase_2026-10-25.md` (deleted on 27 October 2026; the session's public transcript holds it).
 - https://claude.ai/share/43da3596-a160-4bbd-882a-d0752d8f296a — 21 to 27 October 2026. Where linearity binds,
   entmax, and the working rules for comments and modelling. The owner asked whether to merge the two encoders,

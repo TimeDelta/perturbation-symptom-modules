@@ -95,15 +95,18 @@ They attribute it to "Goldman, 1943; Schleifer et al., 2012". Their own referenc
 as "Novel pyrazole compounds for pharmacological discrimination between receptor-operated and store-operated Ca(2+)
 entry pathways", *British Journal of Pharmacology* 167:1712–1722 — a pharmacology paper on channel blockers, which
 is cited elsewhere in the same methods section for the blockers Pyr3/Pyr10. The attribution of the permeability
-ratio to it therefore looks doubtful and was **not** followed up in this pass.
+ratio to it therefore looks doubtful and was **not** followed up in this pass. **Followed up on 28 November 2026
+(Fable recheck):** the full text of Schleifer et al. 2012 (Europe PMC XML of PMC3525873) contains no "Goldman", no
+K:Na:Cl permeability ratio and no "0.45", so the ratio is not in it; Goldman 1943 is still unread, and the ratio rests
+on Um et al.'s use of it alone.
 
 ### Set D — classic primary value, squid giant axon (clearly labelled as such)
 
 | Quantity | Value | Unit | Source of the number | Where it was read | Date read |
 |---|---|---|---|---|---|
-| P_K / P_Na / P_Cl at rest, **squid giant axon** | 1 : 0.04 : 0.45 | ratio | Hodgkin & Katz 1949, *J. Physiol.* 108(1):37–77; doi 10.1113/jphysiol.1949.sp004310; PMID 18128147 — **read in the original**, the owner supplied the PDF on 13 October 2026 | p. 69: "there is reasonable agreement between all the results obtained with resting nerve and those predicted by the theory for PK: PNa: PCl = 1: 0.04: 0.45" | 2026-10-13 |
-| P_K / P_Na / P_Cl during the refractory period, **squid giant axon** | **1.8 : 0 : 0.45** | ratio | Hodgkin & Katz 1949, as above — **read in the original**; the second-hand value recorded here until 13 October 2026 was 1 : 0 : 0.45 and the potassium term was wrong | p. 72: "deviations between theory and experiment which can be resolved by making PK:PNa:PCl = 1.8:0:0.45. These values have been adopted in Table 7". H&K add their own caveat: "The agreement may be fortuitous and can hardly be used as evidence for a differential action on potassium and chloride permeability" | 2026-10-13 |
-| P_K / P_Na / P_Cl at the peak of the action potential, **squid giant axon** | 1 : 20 : 0.45 | ratio | Hodgkin & Katz 1949, as above — read in the original | p. 71: "change from a resting condition in which PK: PNa: PCl = 1:0.04:0.45 to an active condition in which PK:PNa:PCl = 1:20:0.45" | 2026-10-13 |
+| P_K / P_Na / P_Cl at rest, **squid giant axon** | 1 : 0.04 : 0.45 | ratio | Hodgkin & Katz 1949, *J. Physiol.* 108(1):37–77; doi 10.1113/jphysiol.1949.sp004310; PMID 18128147 — **read in the original**, the owner supplied the PDF on 13 October 2026 | p. 68: "there is reasonable agreement between all the results obtained with resting nerve and those predicted by the theory for PK: PNa: PCl = 1: 0.04: 0.45" | 2026-10-13 |
+| P_K / P_Na / P_Cl during the refractory period, **squid giant axon** | **1.8 : 0 : 0.45** | ratio | Hodgkin & Katz 1949, as above — **read in the original**; the second-hand value recorded here until 13 October 2026 was 1 : 0 : 0.45 and the potassium term was wrong | p. 70: "deviations between theory and experiment which can be resolved by making PK:PNa:PCl = 1.8:0:0.45. These values have been adopted in Table 7". H&K add their own caveat: "The agreement may be fortuitous and can hardly be used as evidence for a differential action on potassium and chloride permeability" | 2026-10-13 |
+| P_K / P_Na / P_Cl at the peak of the action potential, **squid giant axon** | 1 : 20 : 0.45 | ratio | Hodgkin & Katz 1949, as above — read in the original | p. 69: "change from a resting condition in which PK: PNa: PCl = 1:0.04:0.45 to an active condition in which PK:PNa:PCl = 1:20:0.45" | 2026-10-13 |
 | Squid axon K⁺ concentrations used for the Goldman current figure | 440 (intracellular), 10 (extracellular) | mM | Alvarez & Latorre 2017 | Figure 3 caption | 2026-10-12 |
 | Squid axon Na⁺ concentrations used for the Goldman current figure | 50 (intracellular), 440 (extracellular) | mM | Alvarez & Latorre 2017 | Figure 3 caption | 2026-10-12 |
 
@@ -241,7 +244,8 @@ service on 12 October 2026, not from a licence landing page.
   `xlink:href="http://creativecommons.org/licenses/by/4.0/"`.
 - **Um et al. 2021 (eLife): CC BY 4.0, verified.** "© 2021, Um et al [...] This article is distributed under the
   terms of the Creative Commons Attribution License, which permits unrestricted use and redistribution provided
-  that the original author and source are credited." Same `by/4.0/` href.
+  that the original author and source are credited." The same `by/4.0/` address, here on the `ali:license_ref` element
+  and on the link inside the sentence (as https); the `<license>` element itself carries no href.
 - **Raimondo et al. 2015 (Frontiers): CC BY, verified.** "Copyright © 2015 Raimondo, Burman, Katz and Akerman. This
   is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The
   use, distribution and reproduction in other forums is permitted, provided the original author(s) or licensor are
@@ -252,13 +256,16 @@ service on 12 October 2026, not from a licence landing page.
   Attribution–Noncommercial–Share Alike–No Mirror Sites license for the first six months after the publication date
   (see http://www.rupress.org/terms/). After six months it is available under a Creative Commons License
   (Attribution–Noncommercial–Share Alike 4.0 International license, as described at
-  https://creativecommons.org/licenses/by-nc-sa/4.0/)." Published 20 September 2017, so the six months have long
-  passed and CC BY-NC-SA 4.0 applies. **Non-commercial and share-alike**: quoting the sentences above is within it,
-  redistributing the article is not.
+  https://creativecommons.org/licenses/by-nc-sa/4.0/)." Published online 20 September 2017 (issue date 2 October
+  2017), so the six months have long passed and CC BY-NC-SA 4.0 applies. **Non-commercial and share-alike**: quoting
+  the sentences above is within it, redistributing the article is not.
 - **Hodgkin & Katz 1949 (J. Physiol.): licence not verified.** On 12 October 2026 the article had not been read and
   nothing from it was reproduced beyond the two ratios as quoted by Alvarez & Latorre 2017. On 13 October it was read in
   the original from the PDF the owner supplied; no licence statement was read in it, so the licence stays unverified, and
-  what is reproduced from it is the three short sentences quoted in the set D table (pp. 69, 71 and 72).
+  what is reproduced from it is the three short sentences quoted in the set D table (pp. 68, 69 and 70; the page
+  numbers were corrected on 28 November 2026 from 69, 71 and 72, on the page-scan images that PubMed Central's article
+  page displays, and whether those images fall under the ruling on the PDF's proof-of-work gate is open with the
+  owner, as the hodgkin1949sodium note in docs/references.bib records).
 
 ## What could not be verified
 
@@ -514,14 +521,14 @@ g_total, in mV, at the constants above. "script" = the 5 November script's value
 | --- | --- | --- | --- | --- | --- |
 | **nicotinic, neuronal** | E_rev +2.2 mV (P_K = P_Na), weight 19.09 | E_rev **-2.1 mV** | **-2.1 mV** (P_K/P_Na 1.2), weight 18.83; second sources -2.7 mV (1.23) and -5.8 to +4.1 mV (1.40 to 0.92) | Haghighi and Cooper 2000, Materials and Methods: "P K /P Na was 1.2 (our unpublished observations)" - full text, PMC6772427, read 5 Nov 2026 by the earlier pass, reread here in its saved page. Nutter and Adams 1995, Results: "The selectivity sequence of the neuronal nAChR channel for monovalent cations follows the order; NH4+ > Cs+ > K+ > Rb+ > Na+ > Li+, with permeability ratios of 2.09, 1.27, 1.23, 1.11, 1.00, and 0.75, respectively" (Table I gives K+ 1.23) - Europe PMC full-text XML of PMC2216957, read 6 Nov 2026 with `experiments/read_public_page.py`. Sacchi et al. 2011, abstract: "Postsynaptic neuron hyperpolarization (from -40 to -90 mV) resulted in a change of the synaptic potassium/sodium permeability ratio (P K /P Na ) from 1.40 to 0.92" - Europe PMC full-text XML of PMC3045433, read 6 Nov 2026 | **Different ratio.** The script used an acknowledged placeholder (P_K = P_Na); the report used the read ratio 1.2. **The report's -2.1 mV is right.** Both are GHK computations on the same constants, so no concentration set or equation difference is involved |
 | **NALCN** | E_rev +8.2 mV (P_Na/P_K 1.3), weight 19.44 | E_rev **+2 mV** | **+2.2 mV** (P_Na = P_K), weight 19.09; magnitude is a lower bound - P_Na is a little above P_K | Ren 2011: "NALCN is the only nonselective channel found in the 24-TM channel family and is equally permeable to Na+, K+, and Cs+. At RMPs, which are normally close to EK, the major charge-carrying ion for NALCN is Na+" - full text, PMC3247702, read 5 Nov 2026, reread here in its saved page. Chua et al. 2020: "The permeability ratios ( P Na / P X ) calculated on the basis of the E rev s revealed a permeability sequence of Na+ ~ Li+ > K+ > Cs+", with K+ current "89 +/- 11%" of Na+ at -80 mV; the numeric P_Na/P_K is only in Fig. 2D, a figure, not read - Europe PMC full-text XML of PMC7182417, read 6 Nov 2026 | **Different ratio, the script's unsourced.** 1.3 appears in no source read; Ren 2011's quoted equality gives +2.2 mV. **The report's +2 mV is right as the value backed by a quotation**, though Chua et al. 2020 shows P_Na slightly above P_K, so a few mV more positive is not excluded and +8.2 mV is the extreme of that direction. Lu et al. 2007's full text stays unread: cell.com's robots file disallows the article page (refusal respected) and Europe PMC records "Subscription required", so the second-source rule was followed with Ren 2011 and Chua et al. 2020 |
-| AMPA, GluA2-containing and GluA2-lacking | -0.8 mV, weight 18.91 | "within a few mV of 0" | -0.8 mV (P_Na/P_Cs 0.88); -1.9 mV on the CA3 value 0.84 | Jonas and Sakmann 1992: "The current reversed close to 0 mV"; "P Na /P Cs = 0.88 and 0.84" - abstract, PMID 1338788, read 5 Nov 2026 | No disagreement. Caesium stands in for potassium, which is the script's stated assumption, not a source's |
+| AMPA, GluA2-containing and GluA2-lacking | -0.8 mV, weight 18.91 | "within a few mV of 0" | -0.8 mV (P_Na/P_Cs 0.88); -1.9 mV on the CA3 value 0.84 | Jonas and Sakmann 1992: "The current reversed close to 0 mV"; "P Na /P Cs = 0.88 and 0.84" - abstract, PMID 1282929, read 5 Nov 2026 (the PMID here read 1338788 until 28 Nov 2026; that is Colquhoun, Jonas and Sakmann 1992, J Physiol 458:261-287, which holds neither sentence) | No disagreement. Caesium stands in for potassium, which is the script's stated assumption, not a source's |
 | kainate, edited GluK1/GluK2 | -0.8 mV, weight 18.91 | "within a few mV of 0" | -0.8 mV | treated as the edited AMPA case, as the script says | No disagreement |
 | NMDA | +2.2 mV, weight 19.09 | "within a few mV of 0" | +2.2 mV, with P_K = P_Na the pass's stated assumption | Mayer and Westbrook 1987: "we calculate a value of PCa/PNa = 10.6" - abstract, PMID 2451020, read 5 Nov 2026; the monovalent ratio is not in it | No disagreement; the monovalent assumption is still unread and should be marked as such |
 | nicotinic, muscle | +2.2 mV, weight 19.09 | "within a few mV of 0" | **-0.1 mV** (P_K/P_Na 1.1), weight 18.95 | Adams, Dwyer and Hille 1980: "The selectivity among alkali metals is weak with a sequence, Cs+ greater than Rb+ greater than K+ greater than Na+ greater than Li+, and permeability ratios of 1.4, 1.3, 1.1, 1.0, and 0.9" - abstract, PMID 6247423, read 5 Nov 2026 | Same cause as the neuronal case: the script assumed P_K = P_Na while the read ratio is 1.1. Shifts E_rev by 2.3 mV, the weight by 0.14 mV, no sign |
 | 5-HT3, HTR3A homomer | -0.1 mV, weight 18.95 | "-2.2 mV" quoted | -0.1 mV computed (Yang 1990, 1.10), -0.9 mV with its P_Cl/P_Na 0.04; -2.2 mV measured | Yang 1990: "permeability ratios PX/PNa of 1.22, 1.10, 1.01, 1.00, and 0.99 for Cs+, K+, Li+, Na+, and Rb+"; "Small anions, NO3-, Cl-, and F-, were slightly permeant with permeability ratios of 0.08, 0.04" - PMC2229030, read 5 Nov 2026. Brown et al. 1998: "5-HT-induced currents ... reversed in sign (E5-HT) at a potential of -2.2 mV" - abstract, PMID 9508827, read 5 Nov 2026 | Not a disagreement but **a measured value against a computed one**: the row quotes Brown's measurement in a different solution, the script computes at the registered concentrations. 2 mV apart, same sign |
-| P2X2 | +2.2 mV, weight 19.09 | "Evans et al. 1996, PK/PNa 1.0" | +2.2 mV | Evans et al. 1996: "The relative permeabilities (PX/PNa) were 2.3, 1.0, 1.0, 0.95 ... for guanidinium, potassium, sodium, methylamine" - PMC1160993, read 5 Nov 2026 | No disagreement |
+| P2X2 | +2.2 mV, weight 19.09 | "Evans et al. 1996, PK/PNa 1.0" | +2.2 mV | Evans et al. 1996: "The relative permeabilities (PX/PNa) were 2.3, 1.0, 1.0, 0.95 ... for guanidinium, potassium, sodium, methylamine" - abstract, PMID 8961184 (Europe PMC lists the article as not in PMC, and the PubMed connector returned an empty full text for PMC1160993 on 28 Nov 2026), read 5 Nov 2026 | No disagreement |
 | TRPM4/TRPM5 | +2.2 mV, weight 19.09 | "within a few mV of 0" | +2.2 mV, P_K = P_Na the pass's assumption | Launay et al. 2002: "It conducts monovalent cations such as Na+ and K+ without significant permeation of Ca2+" - abstract, PMID 12015988, read 5 Nov 2026; no ratio in it | No disagreement; the assumption is unread and should be marked as such |
-| HCN | -24.3 mV (0.33) and -36.2 mV (0.20); weights 16.87 and 14.76 | "-25 to -35 mV" | **-23 to -33 mV** (Macri's own 0.35 and 0.23); weights 17.06 and 15.45; measured -24.6 mV | Macri et al. 2012: "The measured reversal potentials were -24.6 +/- 1.8 mV for HCN2 (n = 12 cells, squares)"; "Permeability ratios (P Na /P K ) ... were 0.35 +/- 0.02 (n = 12 cells)"; Fig. 3, low extracellular K+: "-25.5 +/- 2.6 mV and 0.23 +/- 0.02" - Europe PMC full-text XML of PMC3506978, read 5 Nov 2026, reread here. Wollmuth and Hille 1992: "PX/PK ... Na+, 0.33" - abstract and PMC2229118, read 5 Nov 2026 | **A third disagreement, small and changing no sign.** The row's range mixes Macri's measured -24.6 with the script's unsourced 0.20 lower end; the salamander 0.33 is also not the mammalian value. On Macri's two ratios the computed range is -23 to -33 mV, with the measurement inside it |
+| HCN | -24.3 mV (0.33) and -36.2 mV (0.20); weights 16.87 and 14.76 | "-25 to -35 mV" | **-23 to -33 mV** (Macri's own 0.35 and 0.23); weights 17.06 and 15.45; measured -24.6 mV | Macri et al. 2012: "The measured reversal potentials were -24.6 +/- 1.8 mV for HCN2 (n = 12 cells, squares)"; "Permeability ratios (P Na /P K ) ... were 0.35 +/- 0.02 (n = 12 cells)"; Fig. 4 caption (panel A), low extracellular K+: "-25.5 +/- 2.6 mV and 0.23 +/- 0.02" - Europe PMC full-text XML of PMC3506978, read 5 Nov 2026, reread here. Wollmuth and Hille 1992: "PX/PK ... Na+, 0.33" - abstract and PMC2229118, read 5 Nov 2026 | **A third disagreement, small and changing no sign.** The row's range mixes Macri's measured -24.6 with the script's unsourced 0.20 lower end; the salamander 0.33 is also not the mammalian value. On Macri's two ratios the computed range is -23 to -33 mV, with the measurement inside it |
 | Nav (single-ion check) | +47.9 mV, weight 22.77 | "+48 mV, not E_Na +62.5" | +47.9 mV | Hille 1972: "The ratio P(K)/P(Na) is 1/12" - abstract PMID 5025743 and PMC2203202, read 5 Nov 2026 | No disagreement |
 
 A fourth, consequential only in wording: with both placeholders dropped, the mixed pores depolarise at rest by
@@ -662,7 +669,12 @@ et al. 1987, 0.44 and 0.40 in Fatima-Shad and Barry 1993. At the registered cons
 -6.6 to +12.6 mV, mixed in sign, and the sign changes at a ratio of 0.156 to 0.283, the band Bormann's GABA_A value
 falls in. Measured E_GABA - V_rest also differs in sign between preparations and between cells of one class (Kaila et
 al. 1993, +6.0 mV in rat neocortex; Selfe et al. 2024, -4.5 to -5.9 mV in mouse hippocampal pyramidal neurons and both
-signs across interneurons in vivo).
+signs across interneurons in vivo). Note added 28 November 2026 on the signs: Selfe et al. define the driving force
+the other way round, "DF GABAA = V m – E GABAA" (Fig. 1b caption), so their figures print the pyramidal values as 5.85
+mV (Fig. 2c) and 4.52 mV (Fig. 5c) and the astrocyte value as -11.73 mV (Fig. 5c), while Fig. 2f prints the same 51
+pyramidal cells as -4.52 mV (its caption ends "-DF GABAA values plotted", as Fig. 5's does). The signs in this
+document are E_GABA - V_rest throughout, the negative of the paper's DF, and agree with the paper's words:
+"hyperpolarizing DF GABAA" in pyramidal neurons and "a strong depolarising DF GABAA at rest" in astrocytes.
 
 The owner asked for per-cell-class chloride data, the encoder running one channel per cell class, and otherwise the
 recommendation. The search found sourced mature values for 7 of the 17 classes (one only qualitative), disagreement
