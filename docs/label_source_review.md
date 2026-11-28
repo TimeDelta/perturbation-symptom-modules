@@ -4679,18 +4679,17 @@ License" and "The Creative Commons Public Domain Dedication waiver [...] applies
 article, unless otherwise stated in a credit line to the data"; its data availability statement names GSE217837
 with no restriction.
 
-**48.2 Health Canada.** The Drug Product Database's data are under the Open Government Licence - Canada ("Publisher
-- Current Organization Name: Health Canada Licence: Open Government Licence - Canada", open.canada.ca dataset
-record; "You are free to: Copy, modify, publish, translate, adapt, distribute or otherwise use the Information in
-any medium, mode or format for any lawful purpose"), which exempts "third party rights the Information Provider is
-not authorized to license". The product monographs are the sponsors' texts: FETZIMA's ends "(c) 2023 AbbVie. All
-Rights Reserved." (pdf.hres.ca/dpd_pm/00072043.PDF, page 44). canada.ca's terms allow reproduction "for
-non-commercial purposes" on three conditions (accuracy, title and author, and saying the reproduction is a copy of
-the version at its address) and warn that "Some of the content on this site may be subject to the copyright of
-another party"; that page was read through the fetch tool only, which returns capped quotations and not the page,
-because the shell reader could not connect to www.canada.ca. A monograph is therefore quoted by the sentence and
-never committed. Whether such a quotation of sponsor-held text is acceptable in a public repository is open, for
-the owner.
+**48.2 Health Canada.** The Drug Product Database's data are under the Open Government Licence - Canada ("Publisher -
+Current Organization Name: Health Canada Licence: Open Government Licence - Canada", open.canada.ca dataset record;
+"You are free to: Copy, modify, publish, translate, adapt, distribute or otherwise use the Information in any medium,
+mode or format for any lawful purpose"), which exempts "third party rights the Information Provider is not authorized
+to license". The product monographs are the sponsors' texts: FETZIMA's ends "(c) 2023 AbbVie. All Rights Reserved."
+(pdf.hres.ca/dpd_pm/00072043.PDF, page 44). canada.ca's terms allow reproduction "for non-commercial purposes" on
+three conditions (accuracy, title and author, and saying the reproduction is a copy of the version at its address)
+and warn that "Some of the content on this site may be subject to the copyright of another party"; that page was read
+through the fetch tool only, which returns capped quotations and not the page, because the shell reader could not
+connect to www.canada.ca. A monograph is therefore quoted by the sentence and never committed. Whether such a
+quotation of sponsor-held text is acceptable in a public repository is open, for the owner.
 
 **48.3 HPRA, MHRA, TGA.** None offers an open licence. HPRA: "You agree not to reproduce, duplicate, copy,
 republish, redistribute, [...] or otherwise exploit any part of our website in contravention of the provisions of
