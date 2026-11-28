@@ -522,8 +522,8 @@ Added on commit, 28 November 2026, from `data/raw/public_pages/fable_2026-11-28/
 | fault | what the check found | corrected in |
 |---|---|---|
 | M1 | the "[...]" in the Reagila p43 quotation removed the sentence where the report moves from study RGH-MD-14 to study RGH-PK-15, so the 1 and 3 mg/day figures read as RGH-MD-14's; the quotation is on p43, not p42-43 | section 3, cariprazine |
-| M2 | guanfacine said to have nothing on brain distribution; Intuniv p16-17 has literature-based rat and foetal brain sentences, with no ratio | sections 2, 3 (guanfacine), 7a and 7e; the readings table, guanfacine `brain_exposure_kind` |
-| M3 | agomelatine's in vivo "The levels in the CNS were relatively low and quickly eliminated." (Valdoxan p9) missed, so the count of its CNS sentences and the list of reports that read against high penetration were wrong | sections 2, 3 (agomelatine), 7a and 7e; the readings table, agomelatine `brain_exposure_kind` |
+| M2 | guanfacine said to have nothing on brain distribution; Intuniv p16-17 has literature-based rat and foetal brain sentences, with no ratio | sections 2, 3 (guanfacine), 7a and 7e, and question 6 below; the readings table, guanfacine `brain_exposure_kind` |
+| M3 | agomelatine's in vivo "The levels in the CNS were relatively low and quickly eliminated." (Valdoxan p9) missed, so the count of its CNS sentences and the list of reports that read against high penetration were wrong | sections 2, 3 (agomelatine), 7a and 7e, and question 6 below; the readings table, agomelatine `brain_exposure_kind` |
 | M4 | bupropion's verdict said not to be in the `bb9895c` table; it is there, "admitted", Kp,uu,brain 2.0 (1.0 to 3.3) | section 7e |
 | M5 | ">= 7.6-fold" for the source's "≥ 7.6-fold" | sections 1 and 2; the notes of `gyertyan2011cariprazine` and `ema2017reagila` in `docs/references.bib` |
 | M6 | the `girgis2016cariprazine` note's `(~4 \%)` for the source's "(∼4 %)": in BibTeX `~` is a tie and would print as a space, dropping the "approximately" | `docs/references.bib` |
@@ -548,8 +548,8 @@ bibliography entries match the saved Europe PMC records or the EMA documents' co
   "[Abstract not available]" for PMID 21985522 exist only in the pass's own transcription,
   `pages/pubmed_connector_2026-11-28.txt`.
 - **U3.** The Health Canada query for brand "bextra" is not on disk. The file name is the content hash and every empty
-  answer has the same hash, so a second empty answer saved to the same name and overwrote its sidecar;
-  `pages/4f53cda18c2baa0c.*` supports only the `ingredientname=valdecoxib` query.
+  answer has the same hash, so the brand query, if it was made, saved to the same name and its sidecar was
+  overwritten; `pages/4f53cda18c2baa0c.*` supports only the `ingredientname=valdecoxib` query.
 - **U4.** Study identities stated as fact appear in no saved copy: Girgis et al. 2016 is RGH-PK-15; Girgis et al. 2020
   (NCT01854944, in its Europe PMC record) is 331-09-219, and the Rxulti report names no NCT number; Brooks et al. 2008
   is 6002-EU06; Wong et al. 2013 is D1050180. Each is consistent with the designs and figures in the saved texts.
