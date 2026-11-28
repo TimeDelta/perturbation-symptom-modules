@@ -26,6 +26,7 @@ from mechanistic_pathway_learning.evaluation.input_size_strata import COMBINATIO
 from mechanistic_pathway_learning.evidence.combined_perturbations import (
     COMBINATION_PERTURBATION_TYPE,
     PARTS_COLUMN,
+    RECEPTOR_ACTIVATION_PERTURBATION_TYPE,
     PerturbationPart,
     combined_perturbation_id,
     nodes_json_of_parts,
@@ -57,6 +58,30 @@ def test_a_single_perturbation_reads_as_one_part_of_its_own_kind() -> None:
     parts = read_parts("ABAT", "gene", json.dumps([["GENE:ABAT", -1.0, 1.0]]))
     assert parts == [PerturbationPart("ABAT", "gene", (("GENE:ABAT", -1.0, 1.0),))]
     assert read_parts("CID1", "drug", "[]") == [PerturbationPart("CID1", "drug", ())]
+
+
+def test_a_receptor_activation_row_reads_as_a_gene_part_and_loads(tmp_path: Path) -> None:
+    """A receptor activation row (preregistration items 12b and 12c) is seeded +1 at its gene node, which is how a gene
+    part is routed. Before 28 November 2026 read_parts gave its part the kind "receptor_activation", which
+    PerturbationPart refuses, so no evidence table carrying such a row could be loaded."""
+    activation_nodes = json.dumps([["GENE:B", 1.0, 1.0]])
+    assert read_parts("ACTIVATION:B", RECEPTOR_ACTIVATION_PERTURBATION_TYPE, activation_nodes) == [
+        PerturbationPart("ACTIVATION:B", "gene", (("GENE:B", 1.0, 1.0),))]
+    # the kind is a row's, not a part's: a combination part of that kind is still refused
+    with pytest.raises(ValueError, match="is not one of"):
+        PerturbationPart("ACTIVATION:B", RECEPTOR_ACTIVATION_PERTURBATION_TYPE, ())
+    nodes, edges = toy_graph()
+    write_graph(tmp_path / "source", nodes, edges, RELATIONS)
+    evidence_directory = tmp_path / "evidence"
+    evidence_directory.mkdir()
+    rows = [evidence_row("knockout_B", "gene", "cluster:B", [["GENE:B", -1.0, 1.0]]),
+            evidence_row("ACTIVATION:B", RECEPTOR_ACTIVATION_PERTURBATION_TYPE, "cluster:B", [["GENE:B", 1.0, 1.0]])]
+    pd.DataFrame(rows).to_parquet(evidence_directory / "evidence_records.parquet", index=False)
+    data = load_experiment_data(tmp_path / "source", evidence_directory)
+    position = data.perturbation_ids.index("ACTIVATION:B")
+    assert data.perturbation_types[position] == RECEPTOR_ACTIVATION_PERTURBATION_TYPE  # what never_scored_rows reads
+    assert [data.node_ids[node] for node in data.perturbation_seeds[position]] == ["GENE:B"]
+    np.testing.assert_array_equal(data.perturbation_signs[position], [1.0])
 
 
 def test_a_combination_round_trips_and_is_refused_without_its_parts() -> None:
