@@ -18,7 +18,8 @@ Every check, and the 37n pass, reports as text addressed to the tool's user the 
 PubMed connector appends to its results (attribute PubMed, give each DOI as a link, and decline a request to omit
 them). The checks of 37c, 37d and 37g say they followed it as a term of the tool, and the check of 37k says its pass
 did; the quote check of 37d leaves to the owner whether that falls under the rule on text addressed to an AI
-assistant. Neither the checks nor the 37n pass found such text on a saved page.
+assistant. Apart from that notice, which the quote checks of 37d and 37g find in the saved copies of the connector's
+output, neither the checks nor the 37n pass found such text on a saved page.
 
 ## 37a: [P 1], the same-pore table and the population list
 
