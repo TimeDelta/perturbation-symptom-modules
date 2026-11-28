@@ -154,6 +154,66 @@ def test_main_permutes_the_labels_within_the_lockbox_and_within_the_development_
     assert not np.array_equal(world.in_lockbox[unpartitioned], world.in_lockbox)  # without the partition labels would cross
 
 
+def test_score_lockbox_fits_on_the_development_set_and_predicts_the_lockbox_alone(synthetic_lockbox, monkeypatch) -> None:
+    """The module docstring: "--lockbox with --score-lockbox fits once on the development set and scores the lockbox". So
+    popularity predicts every lockbox perturbation at the development base rates, which differ from the lockbox's own
+    here, and predicts no development perturbation. Added by the independent check of 28 November 2026: a mutant that
+    fitted on the lockbox and predicted the development set survived every test file that imports the script."""
+    world = synthetic_lockbox
+    output_directory = world.root / "lockbox_baselines"
+    results = run_baselines_main(world, monkeypatch, output_directory, "--score-lockbox", "--seed", "0", "--skip-permutation-control")
+    development_base_rates = world.data.outcomes[~world.in_lockbox].mean(axis=0)
+    assert not np.allclose(development_base_rates, world.data.outcomes[world.in_lockbox].mean(axis=0))
+    popularity = np.load(output_directory / "predictions_lockbox_popularity.npy")
+    np.testing.assert_allclose(popularity[world.in_lockbox], np.tile(development_base_rates, (len(LOCKBOX_IDS), 1)))
+    assert (popularity[~world.in_lockbox] == 0).all()
+    assert np.load(output_directory / "scored_rows_lockbox.npy").tolist() == world.in_lockbox.tolist()
+    assert results["splits"]["lockbox"]["popularity"]["num_scored_perturbations"] == len(LOCKBOX_IDS)
+
+
+def test_the_permutation_control_is_fitted_on_the_permuted_labels(synthetic_lockbox, monkeypatch) -> None:
+    """The module docstring: the label-permutation control reruns the fit "on the permuted labels" (Negative controls,
+    (1)), and the scorer's permutation reading needs model and baseline "both trained and scored on the permuted labels"
+    (score_confirmatory.py). Every popularity baseline reads only each symptom's count of positives, which a permutation
+    within the development set keeps, and on this one-reaction graph so does the random walk, so the check is made on
+    TransE, whose embedding reads which perturbation carries which label. Added by the independent check of 28 November
+    2026: a mutant that fitted the permutation control on the real labels survived every test file that imports the
+    script."""
+    world = synthetic_lockbox
+    output_directory = world.root / "lockbox_baselines"
+    run_baselines_main(world, monkeypatch, output_directory, "--score-lockbox", "--seed", "1", "--with-kg-embedding")
+    source_row = np.load(output_directory / "permutation_source_rows.npy")
+    development, lockbox = ~world.in_lockbox, world.in_lockbox
+    transe = run_baselines.KG_EMBEDDING_NAME
+    on_permuted_labels = run_baselines.fit_and_predict(world.data, world.data.outcomes[source_row], development, lockbox, transe, 0.3, None, random_seed=1)
+    on_real_labels = run_baselines.fit_and_predict(world.data, world.data.outcomes, development, lockbox, transe, 0.3, None, random_seed=1)
+    assert not np.allclose(on_permuted_labels, on_real_labels)  # so the check below can tell the two apart
+    np.testing.assert_allclose(np.load(output_directory / f"predictions_lockbox_label_permutation_{transe}.npy")[lockbox], on_permuted_labels)
+    np.testing.assert_allclose(np.load(output_directory / f"predictions_lockbox_{transe}.npy")[lockbox], on_real_labels)
+
+
+def test_the_permutation_control_moves_the_label_mask_with_the_permuted_rows(tmp_path, monkeypatch) -> None:
+    """The comment above the permutation in main: "rows move whole, so a pair keeps its label-mask entry". With the label
+    selection of the synthetic lockbox, which sets aside a development insomnia positive, popularity on the permuted
+    labels is the base rate of the kept positives among the labelled pairs after both have moved; a fit that kept the real
+    mask in place would count the moved set-aside positive and give insomnia another base rate. Added by the independent
+    check of 28 November 2026: a mutant that kept the real mask for the permutation control survived every test file
+    that imports the script."""
+    monkeypatch.chdir(tmp_path)
+    world = SyntheticLockbox(tmp_path, with_label_selection=True)
+    output_directory = world.root / "lockbox_baselines"
+    run_baselines_main(world, monkeypatch, output_directory, "--score-lockbox", "--seed", "0", "--label-selection", str(world.label_selection))
+    source_row = np.load(output_directory / "permutation_source_rows.npy")
+    development, real_mask = ~world.in_lockbox, world.data.label_mask
+    permuted_outcomes, permuted_mask = world.data.outcomes[source_row], real_mask[source_row]
+    assert not np.array_equal(permuted_mask[development], real_mask[development])  # the set-aside development pair moved
+    expected = (permuted_outcomes * permuted_mask)[development].sum(axis=0) / permuted_mask[development].sum(axis=0)
+    with_the_mask_in_place = (permuted_outcomes * real_mask)[development].sum(axis=0) / real_mask[development].sum(axis=0)
+    assert not np.allclose(expected, with_the_mask_in_place)  # so the check below can tell the two apart
+    written = np.load(output_directory / "predictions_lockbox_label_permutation_popularity.npy")
+    np.testing.assert_allclose(written[world.in_lockbox], np.tile(expected, (len(LOCKBOX_IDS), 1)))
+
+
 def test_the_scorer_reads_what_run_baselines_writes_for_the_lockbox(synthetic_lockbox, monkeypatch) -> None:
     """The scorer reads run_baselines.py --lockbox ... --score-lockbox --seed <k> from <baseline-root>/seed<k>
     (score_confirmatory.py, --baseline-root): its prediction files for the six baselines of item 38 (b), its
