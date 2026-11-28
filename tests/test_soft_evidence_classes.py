@@ -121,3 +121,48 @@ def test_a_gene_label_pair_with_a_knockout_report_keeps_its_disease_provenance()
 def test_the_grade_ladder_places_the_soft_classes_below_the_labels(evidence_class, grade):
     from mechanistic_pathway_learning.evidence.assign_evidence_grades import EvidenceRecord
     assert assign_evidence_grade(EvidenceRecord("x", "y", "induces", evidence_class)) == grade
+
+
+def gene_report(**overrides) -> dict:
+    return report(perturbation_id="DRD2", perturbation_type="gene", perturbation_label="DRD2", symptom="psychosis",
+                  perturbation_nodes=json.dumps([["GENE:DRD2", -1.0, 1.0]]), **overrides)
+
+
+def with_an_open_targets_statement(rows: list[dict]) -> pd.DataFrame:
+    """The pair's reports with an Open Targets statement joined the way assemble() joins one: the statement's rows are a
+    frame of their own, built by reliability_reports, which writes no perturbation_nodes, concatenated after the rest."""
+    from mechanistic_pathway_learning.evidence.load_open_targets_statements import CuratedStatement, reliability_reports
+
+    reports = pd.DataFrame(rows, columns=list(REPORT_COLUMNS))
+    items_with_a_positive_report = {(row.perturbation_id, row.symptom, row.relation) for row in reports[reports.report_value == 1].itertuples()}
+    statement_rows = reliability_reports([CuratedStatement("DRD2", "inhibition", "psychosis", "some wording", "PMID:1")],
+                                         items_with_a_positive_report, {("DRD2", "inhibition"): "DRD2"})
+    assert len(statement_rows) == 1, "the statement joins the pair, which carries a positive report"
+    table = pd.concat([reports, pd.DataFrame(statement_rows)], ignore_index=True)
+    table["rubric_weight"] = rubric_weights_for_table(table, RubricWeightDefaults())
+    return table
+
+
+@pytest.mark.parametrize("evidence_class, source, grade", [("animal", "IMPC-knockout", "D"), ("literature", "PubTator3-cause", "E")])
+def test_an_open_targets_statement_never_decides_the_grade_of_a_soft_pair(evidence_class, source, grade):
+    """The class joins only an item another class already reports positive and reaches the reliability fit, not the
+    grade (amendment item 12d, decision 8.5; assemble()'s --open-targets-scoped-rows: "reach no grade and no label").
+    Ranked above the soft classes, it used to become the primary class of a pair carried by a knockout or a sentence:
+    graded B at weight 0.6 through the pharmacological branch, a label, or, as assemble() joins the statement, a
+    TypeError on its missing perturbation_nodes."""
+    table = with_an_open_targets_statement([gene_report(report_id="k|1", evidence_class=evidence_class, source=source, evidence_code="soft")])
+    assert primary_report(table).evidence_class == evidence_class
+    row = aggregate_reports_to_observations(table, "curated_synopsis_provenance", {}, set()).iloc[0]
+    assert row.evidence_class == evidence_class and row.grade == grade and row.grade not in DEFAULT_LABEL_GRADES
+    assert row.positive_report_count == 2 and json.loads(row.perturbation_nodes) == [["GENE:DRD2", -1.0, 1.0]]
+
+
+def test_an_open_targets_statement_leaves_a_monogenic_label_as_it_was():
+    omim = gene_report(report_id="o|1", evidence_class="monogenic", source="HPO-OMIM", evidence_code="TAS", source_record_id="OMIM:126450",
+                       references="OMIM:126450", rubric_curated_synopsis=1.0, rubric_evidence_code_tas=1.0)
+    without = pd.DataFrame([omim], columns=list(REPORT_COLUMNS))
+    without["rubric_weight"] = rubric_weights_for_table(without, RubricWeightDefaults())
+    expected = aggregate_reports_to_observations(without, "curated_synopsis_provenance", {}, set()).iloc[0]
+    row = aggregate_reports_to_observations(with_an_open_targets_statement([omim]), "curated_synopsis_provenance", {}, set()).iloc[0]
+    assert (row.evidence_class, row.grade, row.weight) == ("monogenic", "A", expected.weight)
+    assert row.positive_report_count == 2 and row.source == "HPO genes_to_phenotype; diseases=OMIM:126450; Open Targets target safety"

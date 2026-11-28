@@ -55,6 +55,7 @@ import pandas as pd
 from mechanistic_pathway_learning.evidence.assign_evidence_grades import (
     DEFAULT_GRADE_A_POLICY,
     GRADE_A_POLICIES,
+    OPEN_TARGETS_EVIDENCE_CLASS,
     EvidenceRecord,
     assign_evidence_grade,
     loss_weight_for_record,
@@ -214,14 +215,24 @@ def disease_cluster_ids_from_reports(reports: pd.DataFrame, max_genes_per_linkin
 # order the reports arrived in, so a label pair stays a label pair however many soft sources join it later.
 # "human_association" (grade C) and "animal" (grade D) are the soft classes the design names and the trial-arm,
 # FAERS and IMPC sources use: they enter the reliability fit and the priors and never the grade of a label.
+# "open_targets" is ranked for the soft priors (soft_priors.resolve_pairs); primary_report never makes it a pair's
+# primary class.
 EVIDENCE_CLASS_RANK: dict[str, int] = {"monogenic": 0, "pharmacological": 1, "open_targets": 2, "human_association": 3, "animal": 4, "literature": 5}
 SOFT_EVIDENCE_CLASSES: tuple[str, ...] = ("human_association", "animal")
 
 
 def primary_report(pair_reports: pd.DataFrame) -> pd.Series:
-    """The first report of the best class the pair carries (EVIDENCE_CLASS_RANK); the class that decides the grade."""
-    ranks = pair_reports.evidence_class.map(lambda name: EVIDENCE_CLASS_RANK.get(str(name), len(EVIDENCE_CLASS_RANK)))
-    return pair_reports.loc[ranks.idxmin()]
+    """The first report of the best class the pair carries (EVIDENCE_CLASS_RANK); the class that decides the grade.
+
+    An Open Targets statement (OPEN_TARGETS_EVIDENCE_CLASS) never decides it. The class joins only an item another
+    class already reports positive (load_open_targets_statements.reliability_reports) and reaches the reliability fit
+    and not the grade (amendment item 12d, decision 8.5), so the best of the pair's other classes decides. A pair that
+    carries nothing but statements, which assemble() never builds, keeps the statement as its primary report."""
+    candidates = pair_reports[pair_reports.evidence_class != OPEN_TARGETS_EVIDENCE_CLASS]
+    if candidates.empty:
+        candidates = pair_reports
+    ranks = candidates.evidence_class.map(lambda name: EVIDENCE_CLASS_RANK.get(str(name), len(EVIDENCE_CLASS_RANK)))
+    return candidates.loc[ranks.idxmin()]
 
 
 def grade_weighting_rows(pair_reports: pd.DataFrame) -> pd.DataFrame:
