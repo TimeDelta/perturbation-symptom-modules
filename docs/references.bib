@@ -14535,3 +14535,275 @@
              annotations are shown separately". Each row names the disease through which the gene has the term (column
              disease\_id). Read for item 12 of the held-out draw note}
 }
+
+% Sources of docs/records/2026-11/decision_9_28_epar_reading_2026-11-28.md (decision 9.28: one EMA assessment document
+% for each of the 23 drugs of configs/ema_assessment_reports.csv), read on Fable on 27 and 28 November 2026 and taken
+% from data/raw/public_pages/fable_passes_2026-11-27/decision_9_28/bib_entries.bib: 7 papers, each field read, as the
+% pass states, from the PubMed record and confirmed against the saved Europe PMC record (no PubMed record is saved), and
+% 17 EMA documents in the @techreport form of ich2024m12. None of their keys, DOIs, PMIDs, PMCIDs, addresses or EMA
+% document numbers was in this file on 28 November 2026 (checked with grep). Corrected on commit after the independent
+% quote check of that day: the source's ≥, ∼ and ± restored in the notes of gyertyan2011cariprazine, ema2017reagila,
+% girgis2016cariprazine and girgis2020brexpiprazole, and the saved full text's copyright line added to
+% girgis2016cariprazine. The six EMA documents read only for what they do not say (Dynastat for valdecoxib, Onsenal,
+% Diractin, Actos, Rebetol, Pedea) have no entry; their addresses, dates and hashes are rows of
+% docs/records/2026-11/decision_9_28_epar_readings_2026-11-28.csv.
+
+@article{girgis2016cariprazine,
+  author  = {Girgis, Ragy R. and Slifstein, Mark and D'Souza, Deepak and Lee, Yih and Periclou, Antonia and Ghahramani, Parviz and Laszlovszky, Istv{\'a}n and Durgam, Suresh and Adham, Nika and Nabulsi, Nabeel and Huang, Yiyun and Carson, Richard E. and Kiss, B{\'e}la and Kap{\'a}s, Margit and Abi-Dargham, Anissa and Rakhit, Ashok},
+  title   = {Preferential binding to dopamine {D3} over {D2} receptors by cariprazine in patients with schizophrenia using {PET} with the {D3}/{D2} receptor ligand [(11){C}]-(+)-{PHNO}},
+  journal = {Psychopharmacology},
+  year    = {2016},
+  volume  = {233},
+  number  = {19-20},
+  pages   = {3503--3512},
+  doi     = {10.1007/s00213-016-4382-y},
+  pmid    = {27525990},
+  pmcid   = {PMC5035321},
+  note    = {Full text held: read through the PubMed connector's full-text tool and saved from Europe PMC's fullTextXML on 28 November 2026 (SHA-256 begins 51dd3ac0a515f75d). "At the lowest dose of 1 mg/day, mean D3 and D2 receptor occupancy on day 15 was 76 \% (range 58--89 \%) and 45 \% (range, 14--64 \%), respectively. At the intermediate 3-mg/day dose, mean D3 and D2 receptor occupancies were 92 \% (range, 86--96 \%) and 79 \% (range, 68--88 \%), respectively" (Results, PET results). "The CSF/plasma ratio observed in this study was comparable to the free fraction in plasma (∼4 \%), indicating equilibration of free drug and its active metabolites across the blood-brain barrier between plasma and CSF compartments" (Discussion). The study the Reagila assessment report calls RGH-PK-15. Europe PMC marks it open access, licence "cc by"; the licence sentence was not located in the saved XML. The XML's only <permissions> element reads "© Springer-Verlag Berlin Heidelberg 2016": the CC BY reading rests only on Europe PMC's license field, and the saved copy of the article states a publisher's copyright}
+}
+
+@article{gyertyan2011cariprazine,
+  author  = {Gyerty{\'a}n, Istv{\'a}n and Kiss, B{\'e}la and S{\'a}ghy, Katalin and Laszy, Judit and Szab{\'o}, Gy{\"o}rgyi and Szabados, Tam{\'a}s and G{\'e}mesi, Larisza I. and P{\'a}sztor, Gabriella and Z{\'a}jer-Bal{\'a}zs, M{\'a}ria and Kap{\'a}s, Margit and Csongor, Eva {\'A}gai and Dom{\'a}ny, Gy{\"o}rgy and Tihanyi, K{\'a}roly and Szombathelyi, Zsolt},
+  title   = {Cariprazine ({RGH-188}), a potent {D3}/{D2} dopamine receptor partial agonist, binds to dopamine {D3} receptors in vivo and shows antipsychotic-like and procognitive effects in rodents},
+  journal = {Neurochemistry International},
+  year    = {2011},
+  volume  = {59},
+  number  = {6},
+  pages   = {925--935},
+  doi     = {10.1016/j.neuint.2011.07.002},
+  pmid    = {21767587},
+  note    = {Abstract only held (PubMed, confirmed at Europe PMC, 28 November 2026). "Cariprazine 10mg/kg had good blood-brain barrier penetration, with a brain/plasma AUC ratio of 7.6:1" (abstract; rat). A total ratio, not an unbound one; probably the study behind the Reagila assessment report's "brain-to-plasma AUC ratio was ≥ 7.6-fold"}
+}
+
+@article{girgis2020brexpiprazole,
+  author  = {Girgis, Ragy R. and Forbes, Andy and Abi-Dargham, Anissa and Slifstein, Mark},
+  title   = {A positron emission tomography occupancy study of brexpiprazole at dopamine {D2} and {D3} and serotonin 5-{HT1A} and 5-{HT2A} receptors, and serotonin reuptake transporters in subjects with schizophrenia},
+  journal = {Neuropsychopharmacology},
+  year    = {2020},
+  volume  = {45},
+  number  = {5},
+  pages   = {786--792},
+  doi     = {10.1038/s41386-019-0590-6},
+  pmid    = {31847007},
+  pmcid   = {PMC7075883},
+  note    = {Abstract only held (PubMed, confirmed at Europe PMC, 28 November 2026; PMC sent no full text to the connector, Europe PMC's fullTextXML answered HTTP 500 twice, and the publisher's page is closed to automated readers by its robots file). "Dose dependency was observed at D2 receptors, with occupancies reaching 64 ± 8\% (mean +/- SD) following 1 mg/day and 80 ± 12\% following 4 mg/day. D3 receptor availability increased following 1 mg brexpiprazole treatment and did not change with 4 mg" (abstract; NCT01854944, day 10). DISAGREES with the Rxulti assessment report's account of the same study (331-09-219): "67\% vs. 27\% for D2" at 4 and 1 mg/day and D3 "(31\%)" at 4 mg/day (p62). Not settled}
+}
+
+@article{brooks2008kw6002,
+  author  = {Brooks, D. J. and Doder, M. and Osman, S. and Luthra, S. K. and Hirani, E. and Hume, S. and Kase, H. and Kilborn, J. and Martindill, S. and Mori, A.},
+  title   = {Positron emission tomography analysis of [{11C}]{KW-6002} binding to human and rat adenosine {A2A} receptors in the brain},
+  journal = {Synapse},
+  year    = {2008},
+  volume  = {62},
+  number  = {9},
+  pages   = {671--681},
+  doi     = {10.1002/syn.20539},
+  pmid    = {18566974},
+  note    = {Abstract only held (PubMed, confirmed at Europe PMC, 28 November 2026). "the ED(50) of cold KW-6002 was 0.5 mg in the striatum. Over 90\% receptor occupancy was achieved with daily oral doses of greater than 5 mg" (abstract; healthy humans, KW-6002 is istradefylline). The study the Nouryant assessment report calls 6002-EU06. DISAGREES with ishibashi2018istradefylline on the dose for half occupancy (0.5 mg against 10.8 to 28.6 mg). Not settled}
+}
+
+@article{ishibashi2018istradefylline,
+  author  = {Ishibashi, Kenji and Miura, Yoshiharu and Wagatsuma, Kei and Toyohara, Jun and Ishiwata, Kiichi and Ishii, Kenji},
+  title   = {Occupancy of adenosine {A2A} receptors by istradefylline in patients with {Parkinson's} disease using {11C}-preladenant {PET}},
+  journal = {Neuropharmacology},
+  year    = {2018},
+  volume  = {143},
+  pages   = {106--112},
+  doi     = {10.1016/j.neuropharm.2018.09.036},
+  pmid    = {30253174},
+  note    = {Abstract only held (PubMed, confirmed at Europe PMC, 28 November 2026). "Maximal A2AR occupancy and ED50 were 93.5\% and 28.6 mg in the ventral striatum, 69.5\% and 10.8 mg in the caudate, and 66.8\% and 14.8 mg in the putamen, respectively" (abstract; ten patients, istradefylline 20 mg or 40 mg). Already quoted in docs/records/2026-10/pet_occupancy_feasibility.md; see brooks2008kw6002 and ema2021nouryant for the disagreement}
+}
+
+@article{stenkrona2013vortioxetine,
+  author  = {Stenkrona, Per and Halldin, Christer and Lundberg, Johan},
+  title   = {5-{HTT} and 5-{HT}(1{A}) receptor occupancy of the novel substance vortioxetine ({Lu AA21004}). {A} {PET} study in control subjects},
+  journal = {European Neuropsychopharmacology},
+  year    = {2013},
+  volume  = {23},
+  number  = {10},
+  pages   = {1190--1198},
+  doi     = {10.1016/j.euroneuro.2013.01.002},
+  pmid    = {23428337},
+  note    = {Abstract only held (PubMed, confirmed at Europe PMC, 28 November 2026). "5-HTT occupancy ranged from 2 (mean, 2.5 mg day 1) to 97\% (60 mg day 9). The apparent affinity of Lu AA21004 binding to 5-HTT (KD(ND)) was calculated to 16.7 nM (R=0.95), and the corresponding oral dose (KD(ND)-dose) to 8.5 mg (R=0.91). No significant occupancy of 5-HT(1A) receptors was found after dosing of 30 mg Lu AA21004" (abstract). Compatible with the Brintellix assessment report's occupancy figures}
+}
+
+@article{nicolas2016brivaracetam,
+  author  = {Nicolas, Jean-Marie and Hannestad, Jonas and Holden, Daniel and Kervyn, Sophie and Nabulsi, Nabeel and Tytgat, Dominique and Huang, Yiyun and Chanteux, Hugues and Staelens, Ludovicus and Matagne, Alain and Mathy, Fran{\c{c}}ois-Xavier and Mercier, Jo{\"e}l and Stockis, Armel and Carson, Richard E. and Klitgaard, Henrik},
+  title   = {Brivaracetam, a selective high-affinity synaptic vesicle protein {2A} ({SV2A}) ligand with preclinical evidence of high brain permeability and fast onset of action},
+  journal = {Epilepsia},
+  year    = {2016},
+  volume  = {57},
+  number  = {2},
+  pages   = {201--209},
+  doi     = {10.1111/epi.13267},
+  pmid    = {26663401},
+  note    = {Abstract only held (PubMed, confirmed at Europe PMC, 28 November 2026). "In rodents, BRV consistently showed a faster entry into the brain than LEV; this correlated with a faster onset of action against seizures in audiogenic susceptible mice" (abstract). The abstract gives no brain-to-plasma ratio, so the Briviact assessment report's "close to unity" rests on that report alone}
+}
+
+@techreport{ema2008valdoxan,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {{CHMP} assessment report for {Valdoxan} (agomelatine), Procedure No. {EMEA/H/C/000915}},
+  institution = {European Medicines Agency},
+  number      = {EMEA/655251/2008},
+  year        = {2008},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/valdoxan-epar-public-assessment-report_en.pdf},
+  note        = {Dated 20 November 2008; full text read 27 November 2026 (66 pages; SHA-256 begins 8f09ec9f37a40fbc). "In an in vitro blood-brain barrier model, agomelatine and 7DP cross at a high grade" (p10); no in vivo brain concentration and no PET}
+}
+
+@techreport{ema2018rxulti,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report: {Rxulti} (brexpiprazole), Procedure No. {EMEA/H/C/003841/0000}},
+  institution = {European Medicines Agency},
+  number      = {EMA/556923/2018},
+  year        = {2018},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/rxulti-epar-public-assessment-report_en.pdf},
+  note        = {Dated 31 May 2018; full text read 27 November 2026 (172 pages; SHA-256 begins fc214abe90e135ad). "(Omax=89.2\%, EC50=8.13 ng/mL) and 90\% (Omax=95.4\%, EC50=7.75 ng/mL) dopamine D2/D3 receptor occupancy in the putamen and caudate nucleus" (p61); "67\% vs. 27\% for D2" at 4 against 1 mg/day (p62), which girgis2020brexpiprazole reports as 80\% and 64\%; "Concentrations in the CNS were generally lower than in plasma" (p29, rat)}
+}
+
+@techreport{ema2015briviact,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report: {Briviact} (brivaracetam), Procedure No. {EMEA/H/C/003898/0000}},
+  institution = {European Medicines Agency},
+  number      = {EMA/CHMP/822086/2015},
+  year        = {2015},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/briviact-epar-public-assessment-report_en.pdf},
+  note        = {Dated 19 November 2015; full text read 27 November 2026 (121 pages; SHA-256 begins 351b0fb440b19b71). "In mice and rats, brain-to-plasma ratios equilibrated very rapidly and were close to unity irrespective of the dosing route or gender or sampling time" (p24). A total ratio}
+}
+
+@techreport{ema2014mysimba,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report: {Mysimba} (naltrexone/bupropion), Procedure No. {EMEA/H/C/003687}},
+  institution = {European Medicines Agency},
+  number      = {EMA/805547/2015},
+  year        = {2014},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/mysimba-epar-public-assessment-report_en.pdf},
+  note        = {Dated 18 December 2014; full text read 27 November 2026 (135 pages; SHA-256 begins b66c70c005ea33eb). "both bupropion and naltrexone act in the mesolimbic reward system to influence eating behaviour" (p12); no brain distribution statement for bupropion}
+}
+
+@techreport{ema2017reagila,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report: {Reagila} (cariprazine), Procedure No. {EMEA/H/C/002770/0000}},
+  institution = {European Medicines Agency},
+  number      = {EMA/CHMP/353055/2017},
+  year        = {2017},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/reagila-epar-public-assessment-report_en.pdf},
+  note        = {Dated 18 May 2017; full text read 27 November 2026 (162 pages; SHA-256 begins 6496fc3c47c6f838). "Cariprazine readily crosses the blood-brain barrier after oral administration in rats (brain-to-plasma AUC ratio was ≥ 7.6-fold)" (p19); CSF "approximately 5\%-10\%" of plasma (p38); "At the dose of 3 mg/day, mean D3 and D2 occupancy was 92\% (range 86\% to 96\%) and 79\% (range 68\% to 88\%)" (p43), matched by girgis2016cariprazine}
+}
+
+@techreport{ema2007pristiqs,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Withdrawal assessment report for {Pristiqs} (desvenlafaxine), Procedure No. {EMEA/H/C/794}, Day 180 assessment report},
+  institution = {European Medicines Agency},
+  number      = {EMEA/207284/2008},
+  year        = {2007},
+  url         = {https://www.ema.europa.eu/en/documents/withdrawal-report/withdrawal-assessment-report-pristiqs_en.pdf},
+  note        = {Dated 15 November 2007; full text read 27 November 2026 (29 pages; SHA-256 begins a7f207c1ace78b9c). "DVS blocks the reuptake of both 5-HT and NE in the brain" (p6); "the radioactivity tissue: plasma ratio was low in the brain" (p9); no number}
+}
+
+@techreport{ema2015intuniv,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report: {Intuniv} (guanfacine), Procedure No. {EMEA/H/C/003759/0000}},
+  institution = {European Medicines Agency},
+  number      = {EMA/CHMP/534329/2015},
+  year        = {2015},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/intuniv-epar-public-assessment-report_en.pdf},
+  note        = {Dated 23 July 2015; full text read 27 November 2026 (88 pages; SHA-256 begins 2bf257e95744ad7a). "non-clinical data suggest it acts by stimulating alpha2A-adrenoreceptors located in the locus coeruleus (midbrain), which projects to the prefrontal cortex" (p7); no brain distribution value (p16)}
+}
+
+@techreport{ema2021nouryant,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report: {Nouryant} (istradefylline), Procedure No. {EMEA/H/C/005308/0000} (refusal)},
+  institution = {European Medicines Agency},
+  number      = {EMA/CHMP/446813/2021},
+  year        = {2021},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/nouryant-epar-refusal-public-assessment-report_en.pdf},
+  note        = {Dated 11 November 2021; full text read 27 November 2026 (344 pages; SHA-256 begins bb8dad9c6271b20b). "The brain-to-plasma concentration ratios (Kp) for istradefylline and its metabolites ranged from 1.69 to 2.21 for istradefylline" (p25, rat); "PET showed that over 90\% RO was achieved with daily doses of greater than 5 mg istradefylline for 14 days" and ED50 "0.55 mg for caudate ... 0.49 mg for putamen" (p82, healthy men), against ishibashi2018istradefylline}
+}
+
+@techreport{ema2014latuda,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report: {Latuda} (lurasidone), Procedure No. {EMEA/H/C/002713/0000}},
+  institution = {European Medicines Agency},
+  number      = {EMA/113836/2014},
+  year        = {2014},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/latuda-epar-public-assessment-report_en.pdf},
+  note        = {Dated 23 January 2014; full text read 27 November 2026 (147 pages; SHA-256 begins f82ea122ab8c955a). "Mean D2 receptor occupancies for the 3 brain regions ranged from 41.3\%-43.3\% (10 mg), 51.0\%-54.8\% (20 mg), 63.1\%-67.5\% (40 mg), 77.4\%-84.3\% (60 mg), and 72.9\%-78.9\% (80 mg)" (p35)}
+}
+
+@techreport{ema2009impulsor,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Refusal assessment report for {Impulsor} (milnacipran), Procedure No. {EMEA/H/C/001122}},
+  institution = {European Medicines Agency},
+  year        = {2009},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/impulsor-epar-refusal-public-assessment-report_en.pdf},
+  note        = {The cover carries no date and no document reference; the year is that of the refusal as EMA's product page gives it, "refusal of the marketing authorisation on 19 November 2009" (page read 27 November 2026, SHA-256 begins 9fea06b0dda679ed). Full text read 27 November 2026 (50 pages; SHA-256 begins 9b42bfdbffe7a4b8). "the analgesic effects might be related to inhibition of NE and 5-HT uptake at the supraspinal level" (p10); "Cerebral tissues showed labelling in all nonclinical species" (p11)}
+}
+
+@techreport{ema2015wakix,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report: {Wakix} (pitolisant), Procedure No. {EMEA/H/C/002616/0000}},
+  institution = {European Medicines Agency},
+  number      = {EMA/828546/2015},
+  year        = {2015},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/wakix-epar-public-assessment-report_en.pdf},
+  note        = {Dated 19 November 2015; full text read 27 November 2026 (102 pages; SHA-256 begins 8df6c2f6f76fae49). "Pitolisant crosses the blood-brain barrier and elicits histamine release in the whole CNS" (p37); no ratio and no PET}
+}
+
+@techreport{ema2005xyrem,
+  author      = {{European Medicines Agency}},
+  title       = {{Xyrem} (sodium oxybate): {EPAR} scientific discussion},
+  institution = {European Medicines Agency},
+  year        = {2005},
+  url         = {https://www.ema.europa.eu/en/documents/scientific-discussion/xyrem-epar-scientific-discussion_en.pdf},
+  note        = {Undated module; the year is that of the marketing authorisation (13 October 2005, EMA's medicines table), not a date printed on the document. Full text read 27 November 2026 (30 pages; SHA-256 begins 78551abfd816ea9f). "Sodium oxybate is a central nervous system depressant" (p13); "GHB distributed rapidly to the brain of rats, dogs and monkeys" (p5). The authorisation was withdrawn on 21 September 2026}
+}
+
+@techreport{ema2019sunosi,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report: {Sunosi} (solriamfetol), Procedure No. {EMEA/H/C/004893/0000}},
+  institution = {European Medicines Agency},
+  number      = {EMA/686622/2019},
+  year        = {2019},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/sunosi-epar-public-assessment-report_en.pdf},
+  note        = {Dated 14 November 2019; full text read 27 November 2026 (128 pages; SHA-256 begins 8405642e4f121a69). "it crosses the blood-brain barrier with radioactivity concentrations in whole brain similar to blood" (p28); the mechanism "has/have not been fully characterized" (p36)}
+}
+
+@techreport{ema2013qsiva,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report: {Qsiva} (phentermine/topiramate), Procedure No. {EMEA/H/C/002350/0000} (refusal)},
+  institution = {European Medicines Agency},
+  number      = {EMA/CHMP/108692/2013},
+  year        = {2013},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/qsiva-epar-public-assessment-report_en.pdf},
+  note        = {Dated 21 February 2013; full text read 27 November 2026 (91 pages; SHA-256 begins 7fb365805ac41e2d). "TPM has low volume of distribution and distributes readily across blood-brain barrier, placenta and milk" (p17); no site of action stated for topiramate}
+}
+
+@techreport{ema2013brintellix,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report for an initial marketing authorisation application: {Brintellix} (vortioxetine), Procedure No. {EMEA/H/C/002717}},
+  institution = {European Medicines Agency},
+  number      = {EMA/699150/2013},
+  year        = {2013},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/brintellix-epar-public-assessment-report_en.pdf},
+  note        = {Dated 24 October 2013; full text read 27 November 2026 (159 pages; SHA-256 begins 2c01c880ac4273a7). "The mean 5-HT transporter occupancy in the raphe nuclei was approximately 50\% (40-70\% range) at 5 mg/day, 65\% (31-83\% range) at 10 mg/day and increased to above 80\% (71-97\% range) at 20 mg/day" (p44)}
+}
+
+@techreport{ema2025zurzuvae,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report: {Zurzuvae} (zuranolone), Procedure No. {EMEA/H/C/006488/0000}},
+  institution = {European Medicines Agency},
+  number      = {EMA/264858/2025},
+  year        = {2025},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/zurzuvae-epar-public-assessment-report_en.pdf},
+  note        = {Dated 24 July 2025; full text read 27 November 2026 (156 pages; SHA-256 begins 7dfeba31185018a1). "rapid and high distribution to the brain" (p26, mice, rats, dogs); no ratio printed}
+}
+
+@techreport{ema2013nuedexta,
+  author      = {{Committee for Medicinal Products for Human Use}},
+  title       = {Assessment report for an initial marketing authorisation application: {Nuedexta} (dextromethorphan/quinidine), Procedure No. {EMEA/H/C/002560}},
+  institution = {European Medicines Agency},
+  number      = {EMA/CHMP/80029/2013},
+  year        = {2013},
+  url         = {https://www.ema.europa.eu/en/documents/assessment-report/nuedexta-epar-public-assessment-report_en.pdf},
+  note        = {Dated 25 April 2013; full text read 27 November 2026 (70 pages; SHA-256 begins cae7439b8521fa56). "Dextromethorphan is the pharmacologically CNS-active component of Nuedexta" (p13, 2.3.3); the one item 31(a) failure for which an EMA document states a central action}
+}
