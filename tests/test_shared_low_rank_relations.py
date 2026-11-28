@@ -79,21 +79,30 @@ def test_every_transform_stays_inside_the_norm_bound_even_at_large_parameters():
     """The bound is what makes the repeated map a contraction, so the iteration of item 7 has a fixed point to reach.
     It must hold for parameters far outside their initial scale, since training moves them. And the bound
     relation_transform_norm_bound states is the one applied: saturated parameters reach it, so a looser stated bound
-    fails here (until 28 November 2026 the method returned the full bound, twice the relations' share)."""
-    encoder = build()
-    with torch.no_grad():
-        encoder.relation_diagonal.mul_(50.0)
-        encoder.relation_factor_left.mul_(50.0)
-        encoder.relation_factor_right.mul_(50.0)
-    stated_bound = encoder.relation_transform_norm_bound()
-    identity = torch.eye(32)
-    largest_induced_norm = 0.0
-    for relation_index in (0, 4, 8, 15, 19):
-        matrix = encoder.relation_transform(relation_index, 0)(identity)  # rows are the transform's action
-        induced = float(torch.linalg.matrix_norm(matrix, ord=2))
-        assert induced <= stated_bound + 1e-5, (relation_index, induced)
-        largest_induced_norm = max(largest_induced_norm, induced)
-    assert largest_induced_norm == pytest.approx(stated_bound, rel=1e-2)  # 0.4487 of 0.45 over these five
+    fails here (until 28 November 2026 the method returned the full bound, twice the relations' share).
+
+    Checked twice: at the diagonal's zero start, where the factor alone spends the share, and with the diagonal drawn
+    first, where the factor is held to what the diagonal leaves of it. relation_diagonal starts at zero, so scaling it
+    alone moves nothing (until 28 November 2026 this test checked the zero start only, and a factor held to the whole
+    share, whatever the diagonal had spent, passed it)."""
+    for diagonal_start in ("zero", "drawn"):
+        encoder = build()
+        with torch.no_grad():
+            if diagonal_start == "drawn":
+                encoder.relation_diagonal.normal_()
+            encoder.relation_diagonal.mul_(50.0)
+            encoder.relation_factor_left.mul_(50.0)
+            encoder.relation_factor_right.mul_(50.0)
+        stated_bound = encoder.relation_transform_norm_bound()
+        identity = torch.eye(32)
+        largest_induced_norm = 0.0
+        for relation_index in (0, 4, 8, 15, 19):
+            matrix = encoder.relation_transform(relation_index, 0)(identity)  # rows are the transform's action
+            induced = float(torch.linalg.matrix_norm(matrix, ord=2))
+            assert induced <= stated_bound + 1e-5, (diagonal_start, relation_index, induced)
+            largest_induced_norm = max(largest_induced_norm, induced)
+        # 0.4487 of 0.45 over these five at the zero start, 0.45 with the diagonal drawn
+        assert largest_induced_norm == pytest.approx(stated_bound, rel=1e-2), diagonal_start
     assert stated_bound == pytest.approx(RELATIONS_SHARE_OF_THE_BOUND)
     assert build("per_layer_dense").relation_transform_norm_bound() == math.inf  # no bound without shared weights
 
