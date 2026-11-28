@@ -42,7 +42,7 @@ def test_experiment_data_keeps_zero_weight_positives_without_report_counts(tmp_p
     evidence_directory.mkdir()
     pd.DataFrame([evidence_row("A", "psychosis", 1.0), evidence_row("B", "psychosis", 0.0, grade="C")]).to_parquet(evidence_directory / "evidence_records.parquet", index=False)
     data = load_experiment_data(tmp_path / "graph", evidence_directory, label_grades=None)
-    assert data.outcomes.tolist() == [[1.0], [1.0]] and data.weights.tolist() == [[1.0], [0.0]]  # the version 0.3 layout: a grade C row is a test positive only when every grade is requested
+    assert data.outcomes.tolist() == [[1.0], [1.0]] and data.weights.tolist() == [[1.0], [0.0]]  # the version 0.3 layout: a grade C row is a test positive only when every label grade is requested (None)
     default = load_experiment_data(tmp_path / "graph", evidence_directory)
     assert default.perturbation_ids == ["A"] and default.outcomes.tolist() == [[1.0]]  # by default grade C (human association) rows are not labels
 
@@ -77,3 +77,33 @@ def test_the_loader_reads_a_currency_tag_on_a_gene_as_untagged_and_says_so(tmp_p
     flags = dict(zip(data.node_ids, data.is_currency.tolist()))
     assert flags == {"GENE:A": False, "GENE:B": False, "R1": False, "MAM01413c": True}
     assert any("GENE:A" in str(warning.message) and "only a metabolite can be currency" in str(warning.message) for warning in caught)
+
+
+def test_every_grade_still_leaves_out_the_soft_prior_grades(tmp_path: Path) -> None:
+    """label_grades None (a bare --label-grades) keeps every label grade, grade C among them for the version 0.3
+    ablation, and never a grade D or E row: those are soft priors, never labels and never evaluation positives
+    (SOFT_PRIOR_ONLY_GRADES), which a tuple naming them is refused for. None used to keep them as positives."""
+    import pytest
+
+    write_toy_graph(tmp_path / "graph")
+    evidence_directory = tmp_path / "evidence"
+    evidence_directory.mkdir()
+    pd.DataFrame([evidence_row("A", "psychosis", 1.0, grade="A", positive_report_count=1), evidence_row("A", "anxiety", 0.0, grade="D", positive_report_count=1),
+                  evidence_row("B", "psychosis", 0.0, grade="C", positive_report_count=1), evidence_row("B", "anxiety", 0.0, grade="E", positive_report_count=1),
+                  ]).to_parquet(evidence_directory / "evidence_records.parquet", index=False)
+    data = load_experiment_data(tmp_path / "graph", evidence_directory, label_grades=None)
+    assert data.symptoms == ["psychosis"] and data.perturbation_ids == ["A", "B"] and data.outcomes.tolist() == [[1.0], [1.0]]
+    with pytest.raises(ValueError, match="soft priors and never labels"):
+        load_experiment_data(tmp_path / "graph", evidence_directory, label_grades=("A", "D"))
+
+
+def test_every_grade_leaves_out_a_soft_prior_grade_combination(tmp_path: Path) -> None:
+    from mechanistic_pathway_learning.evaluation.experiment_data import evidence_with_combinations
+    from mechanistic_pathway_learning.evidence.combined_perturbations import COMBINATION_PERTURBATION_TYPE, PARTS_COLUMN
+
+    combination = {"perturbation_type": COMBINATION_PERTURBATION_TYPE, "perturbation_label": "a and b", "group_id": "drug_one", "symptom": "psychosis",
+                   "relation": "induces", "weight": 1.0, "perturbation_nodes": "[]", PARTS_COLUMN: "[]", "in_metabolic_layer": False}
+    pd.DataFrame([{**combination, "perturbation_id": "a+b", "grade": "B"}, {**combination, "perturbation_id": "a+c", "grade": "D"}]).to_parquet(tmp_path / "combinations.parquet", index=False)
+    evidence = pd.DataFrame([evidence_row("A", "psychosis", 1.0, positive_report_count=1)])
+    combined = evidence_with_combinations(evidence, tmp_path / "combinations.parquet", relation="induces", label_grades=None)
+    assert combined.perturbation_id.tolist() == ["A", "a+b"]
