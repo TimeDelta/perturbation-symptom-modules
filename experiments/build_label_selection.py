@@ -21,8 +21,10 @@ negative in training. Each gets a row with keep False and masks_a_negative True,
 "neither positive nor negative"; a pair that also has grade A or B evidence is a positive and gets no such row.
 
 --mask-never-above-placebo (the user's decision of 10 October 2026, docs/label_source_review.md section 5) sets aside a
-drug pair the rule above would keep when SIDER gives a drug arm and a placebo arm for it in the same label and in no
-such label is the event more frequent on the drug (mechanistic_pathway_learning/evidence/placebo_arm_comparison.py). The
+drug pair the rule above would keep when SIDER gives a drug arm and a placebo arm for it in the same entry and in no
+such entry is the event more frequent on the drug (mechanistic_pathway_learning/evidence/placebo_arm_comparison.py). An
+entry is one label concept and one preferred term, not one label: meddra_freq names no label, and the module docstring
+says what an entry pools (until 28 November 2026 this paragraph said "in the same label"). The
 pair is masked like any other pair set aside. A pair with no placebo arm in SIDER is not judged, and OnSIDES gives no
 frequencies, so a drug known to OnSIDES alone is never judged.
 
