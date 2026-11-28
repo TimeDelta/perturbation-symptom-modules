@@ -22,9 +22,11 @@ Layers and sources:
                  (binds edges are added in both directions). Protein complexes written as
                  A_B_C are expanded to their member genes.
   small molecule OmniPath small_molecule_protein interactions joined to Human-GEM metabolites
-                 by PubChem identifier (metabolites.tsv, read with configs/human_gem_corrections.csv applied): binds edges from a metabolite node
+                 by PubChem identifier (metabolites.tsv, read with configs/human_gem_corrections.csv applied): edges from a metabolite node
                  (its extracellular instance when present, else every compartment instance)
-                 to the receptor or enzyme node, so dopamine reaches DRD1-5 and so on.
+                 to the receptor or enzyme node, so dopamine reaches DRD1-5 and so on. Relation and sign are
+                 interaction_sign's, as in the signaling layer: activates or inhibits by the consensus sign,
+                 binds when the sign is unknown; every edge, binds included, runs metabolite -> gene only.
   transcription  CollecTRI regulons: regulates_transcription_of with the consensus sign.
   pharmacology   ChEMBL mechanisms: targets, with action type                    (joined downstream)
   attributes     currency tag per metabolite (tag_currency_metabolites); brain expression (--brain-expression, below)
@@ -496,7 +498,7 @@ def build_small_molecule_layer(nodes: pd.DataFrame, small_molecule_path: Path, m
             for target in expand_complex(row["target_genesymbol"]):
                 symbols.add(target)
                 for instance in chosen_instances:
-                    edge_rows.append({"source_id": instance, "target_id": gene_node_id(target), "relation_type": relation if relation != "binds" else "binds", "sign": sign, "evidence_source": "OmniPath small_molecule_protein"})
+                    edge_rows.append({"source_id": instance, "target_id": gene_node_id(target), "relation_type": relation, "sign": sign, "evidence_source": "OmniPath small_molecule_protein"})
     return add_gene_nodes(nodes, symbols), pd.DataFrame(edge_rows).drop_duplicates()
 
 
