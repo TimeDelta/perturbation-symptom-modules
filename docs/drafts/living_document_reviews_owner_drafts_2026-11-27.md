@@ -312,3 +312,15 @@ What stays owed, and why:
   since its public transcript serves no text to the shell reader.
 - Xenobiotica's review model, whose page refused the reader: the owner opening it settles item 36's sentence.
 - R0 was not run, as the pass was told; whether it is still wanted is the owner's question.
+
+Added 2026-11-28: three further Fable passes of 28 November 2026 answered two of the bullets above in part. For Q1,
+`q1_queue` read the staging file's unread queue and `steiner_and_superseded` triaged the superseded records of its
+original PubMed queue, in three dated additions to `docs/literature_appraisal_staging.md` after the recheck paragraph
+of 28 November; `q1_owed_readings` asked again for PMID 40446589's publisher page, which refused the reader with HTTP
+403, and read the authors' arXiv manuscript instead, so the version of record is still owed. For the cyclase reading,
+`steiner_and_superseded` found the full text of Steiner et al. 2006 closed by every open route (a dated addition at
+the end of `docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md`), so it stays owed and needs the owner. The
+figures and supplements of Yu 2016 and Paull 2013, Zhang 2012 and the 24 October table's rows were not taken up. The
+owner's part is in
+[`docs/drafts/owed_rechecks_for_the_owner_2026-11-28.md`](owed_rechecks_for_the_owner_2026-11-28.md), section "Added
+2026-11-28: the Q1 queue, the owed readings and Steiner 2006".
