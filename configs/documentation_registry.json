@@ -1055,6 +1055,12 @@
       "append_only": true,
       "what": "options for reducing the module-support parameters of the noisy-OR head by orders of magnitude (pathway-set supports, candidate sets, amortised and attention supports, graph smoothing, fewer modules, the published interpretable architectures), the count recomputed from the code on v5, the registered and lockbox implications and the owner's questions; read on Fable"
     },
+    "docs/records/2026-11/module_supports_reformed_and_grown_2026-11-29.md": {
+      "class": "record",
+      "recorded": "2026-11-29",
+      "append_only": true,
+      "what": "UNREVIEWED: two Fable passes on the module supports of decision 9.119 (dilated or atrous kernels for supports grown from seeds that merge; keeping training stable when modules are re-formed each epoch from node activation profiles across the training perturbations, with one parameter per module), the owner's questions, and the session's design notes; nothing ruled"
+    },
     "docs/records/2026-11/shunting_inhibition_count_2026-11-07.md": {
       "class": "record",
       "recorded": "2026-11-07",
