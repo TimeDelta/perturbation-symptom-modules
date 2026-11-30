@@ -351,10 +351,10 @@
         "item:37c": "d8409edfc71cfc7a98245aa72a68ef0376770f4aa0065ca5727ad1b18afdd7a2",
         "item:37d": "ef00c0995ebbc303748270b74513ed254d9a3bfff9237392c0c22a5d113c1206",
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "6588127296c6bbf46f9521b8e12a2ba03779048b3a993ea43130eeae31963009",
-        "file:docs/item37_rulings_draft_2026-11-13.md": "dfeb2ac336498b0414869f04993c2e379c84188906c9048717e6b8309a26fe4b"
+        "file:docs/item37_rulings_draft_2026-11-13.md": "6a651e9838e8da6b643a640dd43dae7a0886e4b335e3567ff236c02ed5e00674"
       },
       "checked": "2026-11-30",
-      "checked_at_commit": "84258e9"
+      "checked_at_commit": "e34e14f"
     },
     "15dbd45a-f218": {
       "title": "The head reads the field through sparse modules",
