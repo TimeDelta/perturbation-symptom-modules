@@ -22,10 +22,12 @@ The rules, each as item 40 writes it (docs/preregistration.md, item 40) and how 
     are the branch continued from rest." exposure_fractions gives the levels k / N of the full input, k = 1..N; the
     state at exposure 0 is the rest state the caller supplies, checked to settle there. A gene or allele perturbation
     "has no ramp: it is read at its full level alone, the steady state of 37f reached from rest", which is
-    run_exposure_ramp with lifelong_perturbation_fractions(). **Left to the caller, because item 40 does not say:**
-    whether rest itself is one of the levels the maximum is taken over (rest_is_read, required). Item 40 says the
-    levels run "from 0" and also that a gene perturbation is read "at its full level alone", and the two readings of
-    "from 0" differ whenever a drug lowers a symptom's logit at every level above rest.
+    run_exposure_ramp with lifelong_perturbation_fractions(). **Rest is not one of the levels read** (the owner, 30
+    November 2026: "yes, rest doesn't count for the prediction either"; decision 9.153 and item 40 (1)), so the ruled reading
+    is rest_is_read=False. Until that ruling item 40 left it open: it says the levels run "from 0" and also that a gene
+    perturbation is read "at its full level alone", and the two readings of "from 0" differ whenever a drug lowers a
+    symptom's logit at every level above rest. rest_is_read stays a required argument so that the pilot
+    (experiments/run_exposure_ramp_pilot.py) and the tests can still run the other reading.
 (2) **The readout.** "Each symptom's prediction is its highest logit over the levels, taken hard, so the gradient flows
     through the level that attains it." read_symptom_peaks takes the argmax per symptom over the levels read and
     differentiates the logit at that level alone.
@@ -62,7 +64,7 @@ measurements; none is implemented here.
 
 **What it leaves to the caller, because no ruling settles it, each a required argument with no default**
 (ExposureRampSettings and the ramp's own arguments): the number of levels (item 40 (7) sets it by measured time on the
-confirmatory graph, which waits on the v5 rebuild), whether rest is read, the relaxation's step size (item 40 names
+confirmatory graph, which waits on the v5 rebuild), the relaxation's step size (item 40 names
 the step size as one of the three things a peak over rounds would read, and fixes none), Anderson mixing's memory and
 regularization, the settle tolerance, the iteration caps of Anderson mixing and of the plain relaxation, the number of
 steps of the stability probe, the state-match tolerance of the fold test, the cycle tolerance and the cap on the
@@ -169,8 +171,9 @@ def exposure_fractions(number_of_levels: int, rest_is_read: bool) -> tuple[float
     """Item 40 (1): the levels evenly spaced from 0 to the full exposure, as fractions of the full input.
 
     The levels solved are k / number_of_levels for k = 1..number_of_levels, the last being the full exposure. With
-    rest_is_read the rest state (fraction 0) is also among the levels the maximum is taken over; whether it is, item 40
-    does not say (module docstring, rule (1)), so the caller chooses."""
+    rest_is_read the rest state (fraction 0) is also among the levels the maximum is taken over. The ruled reading is
+    rest_is_read=False (the owner, 30 November 2026; module docstring, rule (1)); True is kept for the pilot and the
+    tests."""
     if number_of_levels < 1 or int(number_of_levels) != number_of_levels:
         raise ValueError("number_of_levels must be a whole number, one or more")
     if not isinstance(rest_is_read, bool):

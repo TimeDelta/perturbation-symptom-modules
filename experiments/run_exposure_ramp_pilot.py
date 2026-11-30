@@ -55,8 +55,9 @@ fixtures only.
 What it leaves to the caller, because no ruling settles it, each a required argument with no default: every setting
 of ExposureRampSettings (the step size, Anderson mixing's memory, regularization and cap, the settle tolerance and the
 relaxation's cap, the probe steps, the fold test's state-match tolerance, the cycle tolerance and cap, the adjoint
-solve's tolerance and cap, the warm start after an oscillating level), the number of levels, whether rest is read, the
-step sizes compared, the finite-difference step and the relative agreement the gradient checks are passed at, the
+solve's tolerance and cap, the warm start after an oscillating level), the number of levels, whether rest is read (the
+owner ruled on 30 November 2026 that it is not, decision 9.153; the flag stays required so the pilot can still run
+the other reading), the step sizes compared, the finite-difference step and the relative agreement the gradient checks are passed at, the
 profile's spacing and number of values, the ODE reference's integration tolerance, settling time and reading time, and
 the timing repeats.
 

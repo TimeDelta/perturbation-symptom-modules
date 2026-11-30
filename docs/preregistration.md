@@ -3026,7 +3026,10 @@ build. **`[R 7]` is withdrawn.** It asked whether the registered `normalisation`
 rule itself on 20 November 2026 ("R7 I'm just saying it's no longer needed so unregister it"), having kept it on
 16 November ("keep forward cone norm"). It is **not** unregistered by this amendment: the damped iteration in use
 needs the divisor to converge, so the rule and its test leave `configs/registered_rules.json` in the commit that
-builds the root-finder, under that commit's own `Amends:` trailer, and item 34a stands until then. **`[R 5]`: whether
+builds the root-finder, under that commit's own `Amends:` trailer, and item 34a stands until then. (Moved by
+decision 9.157, 30 November 2026, the owner: "moving to the commit that adds saturation is fine": the root-finder is built first, on
+the linear encoder, and the rule and its test leave in the commit that puts saturation inside the loop, since a linear
+map without the divisor can have no stable state.) **`[R 5]`: whether
 the per-round readings of the unclamped iteration enter a registered prediction, or stay a reading reported beside
 the tested model.** The owner ruled that both readouts exist; which one the confirmatory prediction uses is the
 noisy-OR across stable steady states above, and the place of the per-round readings is not ruled.
@@ -3835,7 +3838,10 @@ input's own units, their number set by (7). The full exposure is the drug's ther
 once they are built, and until then the input it enters with today. At each level the steady state is solved from the
 previous level's steady state, so the states read are the branch continued from rest. A gene or allele perturbation is
 lifelong and has no ramp: it is read at its full level alone, the steady state of 37f reached from rest (the owner,
-24 November 2026: "Other three draft points confirmed", of this and of the stability and fold rules in (4)).
+24 November 2026: "Other three draft points confirmed", of this and of the stability and fold rules in (4)). **Rest
+is not one of the levels read** (the owner, 30 November 2026: "yes, rest doesn't count for the prediction either"; decision 9.153): the
+levels are k / N of the full exposure, k = 1..N, so a drug that lowers a symptom's logit at every level above rest is
+read at its highest level above rest.
 
 (2) **The readout.** At each level the head maps the whole steady state to symptom logits, so every reading is of one
 state. Each symptom's prediction is its highest logit over the levels, taken hard, so the gradient flows through the
