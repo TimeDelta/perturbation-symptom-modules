@@ -1305,6 +1305,10 @@
       "class": "draft",
       "recorded": "2026-11-28",
       "what": "what the independent Fable checks of 28 November 2026 of the item 37a, 37c, 37d, 37e, 37g, 37j and 37k passes, and the item 37n pass, found, with each one's contradictions with the rulings draft or the record and its questions for the owner verbatim, the independent quote checks' notes beneath them, and a link to each record; nothing ruled, the rulings draft not edited"
+    },
+    "docs/generated/planted_module_readouts.md": {
+      "class": "generated",
+      "generator": "experiments/run_planted_module_readout_test.py"
     }
   }
 }
