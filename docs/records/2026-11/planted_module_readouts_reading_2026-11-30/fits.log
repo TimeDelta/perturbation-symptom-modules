@@ -1,0 +1,48 @@
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_planted_reading_2026-11-30/fits.py:81: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  out["mixture"] = {k: {s: round(float(x), 3) for s, x in zip(model.statistics, mw[k]) if x > 0} for k in range(K)}
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_planted_reading_2026-11-30/fits.py:81: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  out["mixture"] = {k: {s: round(float(x), 3) for s, x in zip(model.statistics, mw[k]) if x > 0} for k in range(K)}
+menu_and_member_weights 0 300 0.0 0.5507
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_planted_reading_2026-11-30/fits.py:81: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  out["mixture"] = {k: {s: round(float(x), 3) for s, x in zip(model.statistics, mw[k]) if x > 0} for k in range(K)}
+menu_and_member_weights 0 300 0.2 0.5977
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_planted_reading_2026-11-30/fits.py:81: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  out["mixture"] = {k: {s: round(float(x), 3) for s, x in zip(model.statistics, mw[k]) if x > 0} for k in range(K)}
+menu_and_member_weights 0 300 0.4 0.6188
+menu_and_member_weights 1 300 0.0 0.5474
+menu_and_member_weights 1 300 0.2 0.5894
+menu_and_member_weights 1 300 0.4 0.612
+menu_and_member_weights 2 300 0.0 0.5103
+menu_and_member_weights 2 300 0.2 0.5492
+menu_and_member_weights 2 300 0.4 0.581
+menu_plus_unsigned 0 300 0.0 0.562
+menu_plus_unsigned 0 300 0.2 0.6034
+menu_plus_unsigned 0 300 0.4 0.6199
+menu_plus_unsigned 1 300 0.0 0.5518
+menu_plus_unsigned 1 300 0.2 0.5903
+menu_plus_unsigned 1 300 0.4 0.6102
+menu_plus_unsigned 2 300 0.0 0.5131
+menu_plus_unsigned 2 300 0.2 0.5469
+menu_plus_unsigned 2 300 0.4 0.5784
+menu 0 300 0.0 0.5674
+menu 0 300 0.2 0.6104
+menu 0 300 0.4 0.6272
+menu 1 300 0.0 0.5598
+menu 1 300 0.2 0.6
+menu 1 300 0.4 0.6171
+menu 2 300 0.0 0.5188
+menu 2 300 0.2 0.5552
+menu 2 300 0.4 0.587
+menu_without_reached_offset 0 300 0.0 0.5939
+menu_without_reached_offset 1 300 0.0 0.5865
+menu_without_reached_offset 2 300 0.0 0.5754
+menu_plus_unsigned 0 1200 0.0 0.5696
+menu_plus_unsigned 1 1200 0.0 0.5632
+menu_plus_unsigned 2 1200 0.0 0.5111
+menu_and_member_weights 0 1200 0.0 0.563
+menu_and_member_weights 1 1200 0.0 0.5572
+menu_and_member_weights 2 1200 0.0 0.5105

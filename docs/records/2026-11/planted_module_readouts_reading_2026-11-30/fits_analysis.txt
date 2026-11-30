@@ -1,0 +1,327 @@
+# reproduction of the run (as_run Spearman, kind mean) against the JSON: max abs difference over kinds
+  menu_and_member_weights        s0 n300 c0.0: 0.0000
+  menu_and_member_weights        s0 n300 c0.2: 0.0000
+  menu_and_member_weights        s0 n300 c0.4: 0.0000
+  menu_and_member_weights        s1 n300 c0.0: 0.0000
+  menu_and_member_weights        s1 n300 c0.2: 0.0000
+  menu_and_member_weights        s1 n300 c0.4: 0.0000
+  menu_and_member_weights        s2 n300 c0.0: 0.0000
+  menu_and_member_weights        s2 n300 c0.2: 0.0000
+  menu_and_member_weights        s2 n300 c0.4: 0.0000
+  menu                           s0 n300 c0.0: 0.0000
+  menu                           s0 n300 c0.2: 0.0000
+  menu                           s0 n300 c0.4: 0.0000
+  menu                           s1 n300 c0.0: 0.0000
+  menu                           s1 n300 c0.2: 0.0000
+  menu                           s1 n300 c0.4: 0.0000
+  menu                           s2 n300 c0.0: 0.0000
+  menu                           s2 n300 c0.2: 0.0000
+  menu                           s2 n300 c0.4: 0.0000
+  menu_without_reached_offset    s0 n300 c0.0: 0.0000
+  menu_without_reached_offset    s1 n300 c0.0: 0.0000
+  menu_without_reached_offset    s2 n300 c0.0: 0.0000
+  menu_and_member_weights        s0 n1200 c0.0: 0.0000
+  menu_and_member_weights        s1 n1200 c0.0: 0.0000
+  menu_and_member_weights        s2 n1200 c0.0: 0.0000
+
+# train churn x test read, Spearman, kind mean, per seed [s0 s1 s2]; test: true members / churn 0.2 / churn 0.4 (5 draws each)
+## menu n=300
+  mean                       train c0.0: true [+0.95 +0.98 +0.93] c0.2 [+0.74 +0.72 +0.72] c0.4 [+0.56 +0.56 +0.53]
+  mean                       train c0.2: true [+0.95 +0.98 +0.93] c0.2 [+0.75 +0.73 +0.72] c0.4 [+0.56 +0.56 +0.54]
+  mean                       train c0.4: true [+0.99 +0.99 +0.94] c0.2 [+0.79 +0.74 +0.73] c0.4 [+0.62 +0.58 +0.56]
+  signed_maximum_magnitude   train c0.0: true [+1.00 +1.00 +1.00] c0.2 [+0.80 +0.73 +0.77] c0.4 [+0.55 +0.57 +0.57]
+  signed_maximum_magnitude   train c0.2: true [+1.00 +0.98 +1.00] c0.2 [+0.80 +0.73 +0.77] c0.4 [+0.55 +0.57 +0.60]
+  signed_maximum_magnitude   train c0.4: true [+0.95 +0.95 +1.00] c0.2 [+0.78 +0.73 +0.78] c0.4 [+0.56 +0.56 +0.62]
+  median                     train c0.0: true [+0.62 +0.63 +0.59] c0.2 [+0.48 +0.53 +0.46] c0.4 [+0.43 +0.35 +0.45]
+  median                     train c0.2: true [+0.63 +0.69 +0.61] c0.2 [+0.48 +0.57 +0.48] c0.4 [+0.44 +0.38 +0.46]
+  median                     train c0.4: true [+0.65 +0.75 +0.61] c0.2 [+0.50 +0.63 +0.47] c0.4 [+0.45 +0.45 +0.45]
+  signed_standard_deviation  train c0.0: true [+0.96 +0.93 +0.97] c0.2 [+0.73 +0.73 +0.75] c0.4 [+0.48 +0.55 +0.51]
+  signed_standard_deviation  train c0.2: true [+0.98 +0.93 +0.97] c0.2 [+0.75 +0.73 +0.75] c0.4 [+0.49 +0.55 +0.52]
+  signed_standard_deviation  train c0.4: true [+0.98 +0.97 +0.95] c0.2 [+0.76 +0.74 +0.74] c0.4 [+0.50 +0.58 +0.53]
+  power_mean                 train c0.0: true [+0.98 +0.96 +0.98] c0.2 [+0.70 +0.79 +0.74] c0.4 [+0.51 +0.71 +0.49]
+  power_mean                 train c0.2: true [+0.98 +0.96 +0.98] c0.2 [+0.70 +0.80 +0.74] c0.4 [+0.51 +0.71 +0.49]
+  power_mean                 train c0.4: true [+0.99 +0.97 +0.94] c0.2 [+0.71 +0.80 +0.76] c0.4 [+0.52 +0.72 +0.51]
+  type_weighted              train c0.0: true [+0.60 +0.65 +0.57] c0.2 [+0.46 +0.55 +0.47] c0.4 [+0.36 +0.49 +0.39]
+  type_weighted              train c0.2: true [+0.61 +0.68 +0.58] c0.2 [+0.45 +0.58 +0.48] c0.4 [+0.35 +0.50 +0.40]
+  type_weighted              train c0.4: true [+0.62 +0.70 +0.57] c0.2 [+0.47 +0.60 +0.47] c0.4 [+0.36 +0.54 +0.39]
+  type_contrast              train c0.0: true [+0.32 +0.00 +0.37] c0.2 [+0.27 -0.01 +0.36] c0.4 [+0.23 -0.06 +0.38]
+  type_contrast              train c0.2: true [+0.33 +0.11 +0.36] c0.2 [+0.28 +0.05 +0.36] c0.4 [+0.26 +0.09 +0.38]
+  type_contrast              train c0.4: true [+0.18 -0.08 +0.41] c0.2 [+0.15 -0.06 +0.36] c0.4 [+0.15 -0.07 +0.37]
+  type_conjunction           train c0.0: true [-0.01 +0.01 -0.00] c0.2 [+0.00 +0.02 +0.01] c0.4 [+0.01 +0.01 +0.02]  | true-members: sp(logit,mean|x|) [-0.02 +0.01 +0.02] sp given both types reached [-0.00 +0.00 +0.01] partial given mean|x| [+0.00 +0.01 -0.03]
+  type_conjunction           train c0.2: true [-0.01 +0.01 +0.02] c0.2 [+0.00 +0.01 +0.03] c0.4 [+0.01 -0.00 +0.04]  | true-members: sp(logit,mean|x|) [-0.01 +0.01 +0.02] sp given both types reached [-0.01 +0.01 +0.02] partial given mean|x| [+0.00 -0.00 +0.01]
+  type_conjunction           train c0.4: true [+0.00 +0.01 +0.02] c0.2 [-0.00 +0.02 +0.03] c0.4 [-0.01 +0.02 +0.04]  | true-members: sp(logit,mean|x|) [-0.00 +0.01 -0.00] sp given both types reached [+0.00 +0.01 +0.02] partial given mean|x| [+0.01 +0.00 +0.04]
+## menu_and_member_weights n=300
+  mean                       train c0.0: true [+0.94 +0.97 +0.90] c0.2 [+0.73 +0.73 +0.69] c0.4 [+0.55 +0.56 +0.51]
+  mean                       train c0.2: true [+0.92 +0.98 +0.93] c0.2 [+0.74 +0.72 +0.71] c0.4 [+0.56 +0.55 +0.53]
+  mean                       train c0.4: true [+0.92 +0.98 +0.84] c0.2 [+0.72 +0.74 +0.67] c0.4 [+0.56 +0.58 +0.50]
+  signed_maximum_magnitude   train c0.0: true [+1.00 +1.00 +1.00] c0.2 [+0.80 +0.73 +0.77] c0.4 [+0.55 +0.57 +0.57]
+  signed_maximum_magnitude   train c0.2: true [+0.94 +0.98 +1.00] c0.2 [+0.76 +0.72 +0.77] c0.4 [+0.54 +0.57 +0.60]
+  signed_maximum_magnitude   train c0.4: true [+0.94 +0.94 +0.93] c0.2 [+0.77 +0.73 +0.73] c0.4 [+0.56 +0.56 +0.58]
+  median                     train c0.0: true [+0.57 +0.65 +0.56] c0.2 [+0.46 +0.54 +0.43] c0.4 [+0.41 +0.36 +0.43]
+  median                     train c0.2: true [+0.49 +0.65 +0.55] c0.2 [+0.45 +0.53 +0.42] c0.4 [+0.37 +0.34 +0.40]
+  median                     train c0.4: true [+0.43 +0.61 +0.46] c0.2 [+0.37 +0.51 +0.35] c0.4 [+0.36 +0.35 +0.35]
+  signed_standard_deviation  train c0.0: true [+0.96 +0.90 +0.97] c0.2 [+0.73 +0.72 +0.75] c0.4 [+0.48 +0.56 +0.51]
+  signed_standard_deviation  train c0.2: true [+0.98 +0.90 +0.96] c0.2 [+0.75 +0.70 +0.74] c0.4 [+0.49 +0.54 +0.51]
+  signed_standard_deviation  train c0.4: true [+0.97 +0.85 +0.83] c0.2 [+0.76 +0.70 +0.68] c0.4 [+0.50 +0.56 +0.49]
+  power_mean                 train c0.0: true [+0.97 +0.95 +0.97] c0.2 [+0.68 +0.78 +0.73] c0.4 [+0.49 +0.70 +0.48]
+  power_mean                 train c0.2: true [+0.97 +0.95 +0.96] c0.2 [+0.68 +0.79 +0.73] c0.4 [+0.49 +0.71 +0.48]
+  power_mean                 train c0.4: true [+0.94 +0.94 +0.88] c0.2 [+0.68 +0.78 +0.70] c0.4 [+0.50 +0.70 +0.47]
+  type_weighted              train c0.0: true [+0.58 +0.68 +0.55] c0.2 [+0.44 +0.60 +0.47] c0.4 [+0.34 +0.49 +0.37]
+  type_weighted              train c0.2: true [+0.59 +0.67 +0.60] c0.2 [+0.45 +0.59 +0.51] c0.4 [+0.35 +0.51 +0.41]
+  type_weighted              train c0.4: true [+0.59 +0.70 +0.47] c0.2 [+0.46 +0.60 +0.42] c0.4 [+0.35 +0.53 +0.37]
+  type_contrast              train c0.0: true [+0.98 +0.68 +0.39] c0.2 [+0.75 +0.47 +0.34] c0.4 [+0.44 +0.30 +0.30]
+  type_contrast              train c0.2: true [+0.90 +0.40 +0.08] c0.2 [+0.75 +0.29 +0.08] c0.4 [+0.47 +0.19 +0.04]
+  type_contrast              train c0.4: true [+0.80 +0.62 -0.01] c0.2 [+0.70 +0.45 -0.02] c0.4 [+0.48 +0.26 -0.01]
+  type_conjunction           train c0.0: true [+0.48 -0.01 +0.49] c0.2 [+0.49 +0.00 +0.51] c0.4 [+0.53 -0.01 +0.53]  | true-members: sp(logit,mean|x|) [+0.50 -0.02 +0.52] sp given both types reached [+0.50 -0.02 +0.58] partial given mean|x| [+0.13 -0.00 +0.15]
+  type_conjunction           train c0.2: true [+0.51 +0.50 +0.48] c0.2 [+0.51 +0.48 +0.50] c0.4 [+0.56 +0.48 +0.47]  | true-members: sp(logit,mean|x|) [+0.53 +0.56 +0.53] sp given both types reached [+0.55 +0.60 +0.58] partial given mean|x| [+0.14 +0.15 +0.12]
+  type_conjunction           train c0.4: true [+0.61 +0.56 +0.73] c0.2 [+0.62 +0.56 +0.72] c0.4 [+0.64 +0.55 +0.69]  | true-members: sp(logit,mean|x|) [+0.68 +0.68 +0.81] sp given both types reached [+0.58 +0.58 +0.74] partial given mean|x| [+0.13 +0.11 +0.22]
+## menu_and_member_weights n=1200
+  mean                       train c0.0: true [+0.92 +0.98 +0.96] c0.2 [+0.72 +0.73 +0.73] c0.4 [+0.53 +0.55 +0.55]
+  signed_maximum_magnitude   train c0.0: true [+1.00 +1.00 +1.00] c0.2 [+0.80 +0.74 +0.77] c0.4 [+0.55 +0.57 +0.57]
+  median                     train c0.0: true [+0.59 +0.60 +0.59] c0.2 [+0.45 +0.49 +0.45] c0.4 [+0.42 +0.35 +0.44]
+  signed_standard_deviation  train c0.0: true [+0.96 +0.93 +0.99] c0.2 [+0.73 +0.73 +0.75] c0.4 [+0.48 +0.55 +0.53]
+  power_mean                 train c0.0: true [+0.98 +0.95 +0.98] c0.2 [+0.70 +0.79 +0.74] c0.4 [+0.51 +0.70 +0.48]
+  type_weighted              train c0.0: true [+0.60 +0.91 +0.58] c0.2 [+0.45 +0.75 +0.48] c0.4 [+0.35 +0.56 +0.39]
+  type_contrast              train c0.0: true [+0.98 +0.92 +0.27] c0.2 [+0.75 +0.66 +0.19] c0.4 [+0.44 +0.38 +0.12]
+  type_conjunction           train c0.0: true [+0.58 +0.04 +0.59] c0.2 [+0.57 +0.03 +0.61] c0.4 [+0.61 +0.03 +0.59]  | true-members: sp(logit,mean|x|) [+0.61 +0.05 +0.64] sp given both types reached [+0.62 +0.05 +0.70] partial given mean|x| [+0.16 -0.00 +0.13]
+## menu_plus_unsigned n=300
+  mean                       train c0.0: true [+0.95 +0.98 +0.92] c0.2 [+0.75 +0.72 +0.72] c0.4 [+0.56 +0.55 +0.53]
+  mean                       train c0.2: true [+0.97 +0.97 +0.95] c0.2 [+0.77 +0.73 +0.73] c0.4 [+0.59 +0.56 +0.55]
+  mean                       train c0.4: true [+0.98 +0.98 +0.69] c0.2 [+0.79 +0.74 +0.56] c0.4 [+0.61 +0.58 +0.45]
+  signed_maximum_magnitude   train c0.0: true [+1.00 +1.00 +1.00] c0.2 [+0.80 +0.73 +0.77] c0.4 [+0.55 +0.57 +0.57]
+  signed_maximum_magnitude   train c0.2: true [+1.00 +0.98 +1.00] c0.2 [+0.80 +0.73 +0.76] c0.4 [+0.55 +0.56 +0.58]
+  signed_maximum_magnitude   train c0.4: true [+0.91 +0.96 +0.92] c0.2 [+0.75 +0.73 +0.73] c0.4 [+0.56 +0.56 +0.58]
+  median                     train c0.0: true [+0.61 +0.65 +0.59] c0.2 [+0.50 +0.54 +0.45] c0.4 [+0.44 +0.37 +0.43]
+  median                     train c0.2: true [+0.43 +0.68 +0.61] c0.2 [+0.40 +0.56 +0.47] c0.4 [+0.34 +0.37 +0.45]
+  median                     train c0.4: true [+0.43 +0.51 +0.50] c0.2 [+0.40 +0.42 +0.39] c0.4 [+0.34 +0.31 +0.39]
+  signed_standard_deviation  train c0.0: true [+0.96 +0.93 +0.97] c0.2 [+0.73 +0.73 +0.75] c0.4 [+0.48 +0.55 +0.51]
+  signed_standard_deviation  train c0.2: true [+0.98 +0.95 +0.97] c0.2 [+0.75 +0.76 +0.75] c0.4 [+0.49 +0.58 +0.52]
+  signed_standard_deviation  train c0.4: true [+0.97 +0.98 +0.95] c0.2 [+0.77 +0.76 +0.74] c0.4 [+0.50 +0.59 +0.53]
+  power_mean                 train c0.0: true [+0.98 +0.97 +0.98] c0.2 [+0.70 +0.80 +0.74] c0.4 [+0.51 +0.71 +0.49]
+  power_mean                 train c0.2: true [+0.98 +0.97 +0.96] c0.2 [+0.70 +0.80 +0.75] c0.4 [+0.51 +0.71 +0.50]
+  power_mean                 train c0.4: true [+0.96 +0.97 +0.89] c0.2 [+0.70 +0.80 +0.73] c0.4 [+0.53 +0.72 +0.51]
+  type_weighted              train c0.0: true [+0.59 +0.65 +0.57] c0.2 [+0.46 +0.55 +0.48] c0.4 [+0.36 +0.49 +0.38]
+  type_weighted              train c0.2: true [+0.62 +0.70 +0.56] c0.2 [+0.46 +0.59 +0.48] c0.4 [+0.36 +0.54 +0.38]
+  type_weighted              train c0.4: true [+0.62 +0.71 +0.52] c0.2 [+0.47 +0.60 +0.45] c0.4 [+0.36 +0.54 +0.36]
+  type_contrast              train c0.0: true [+0.15 +0.00 +0.10] c0.2 [+0.13 +0.01 +0.09] c0.4 [+0.14 -0.08 +0.08]
+  type_contrast              train c0.2: true [+0.24 +0.16 +0.10] c0.2 [+0.20 +0.08 +0.09] c0.4 [+0.17 +0.10 +0.08]
+  type_contrast              train c0.4: true [+0.15 -0.07 -0.00] c0.2 [+0.13 -0.04 -0.00] c0.4 [+0.14 -0.08 -0.01]
+  type_conjunction           train c0.0: true [+0.82 +0.74 +0.84] c0.2 [+0.79 +0.71 +0.82] c0.4 [+0.78 +0.69 +0.79]  | true-members: sp(logit,mean|x|) [+0.99 +0.99 +0.99] sp given both types reached [+0.77 +0.75 +0.86] partial given mean|x| [+0.04 +0.23 +0.18]
+  type_conjunction           train c0.2: true [+0.82 +0.74 +0.84] c0.2 [+0.79 +0.72 +0.82] c0.4 [+0.78 +0.69 +0.79]  | true-members: sp(logit,mean|x|) [+0.99 +0.99 +1.00] sp given both types reached [+0.77 +0.74 +0.86] partial given mean|x| [+0.02 +0.23 +0.19]
+  type_conjunction           train c0.4: true [+0.82 +0.74 +0.84] c0.2 [+0.79 +0.72 +0.82] c0.4 [+0.78 +0.69 +0.79]  | true-members: sp(logit,mean|x|) [+1.00 +0.99 +1.00] sp given both types reached [+0.78 +0.74 +0.86] partial given mean|x| [+0.03 +0.22 +0.18]
+## menu_plus_unsigned n=1200
+  mean                       train c0.0: true [+0.96 +0.98 +0.94] c0.2 [+0.75 +0.72 +0.73] c0.4 [+0.57 +0.56 +0.55]
+  signed_maximum_magnitude   train c0.0: true [+1.00 +1.00 +1.00] c0.2 [+0.80 +0.73 +0.77] c0.4 [+0.55 +0.57 +0.57]
+  median                     train c0.0: true [+0.67 +0.68 +0.59] c0.2 [+0.52 +0.56 +0.45] c0.4 [+0.46 +0.39 +0.44]
+  signed_standard_deviation  train c0.0: true [+0.96 +0.93 +0.99] c0.2 [+0.74 +0.73 +0.75] c0.4 [+0.48 +0.55 +0.53]
+  power_mean                 train c0.0: true [+0.98 +0.95 +0.98] c0.2 [+0.70 +0.78 +0.74] c0.4 [+0.51 +0.70 +0.49]
+  type_weighted              train c0.0: true [+0.61 +0.70 +0.58] c0.2 [+0.47 +0.59 +0.48] c0.4 [+0.35 +0.53 +0.40]
+  type_contrast              train c0.0: true [+0.15 +0.19 +0.10] c0.2 [+0.13 +0.11 +0.09] c0.4 [+0.14 +0.09 +0.09]
+  type_conjunction           train c0.0: true [+0.82 +0.75 +0.84] c0.2 [+0.79 +0.71 +0.82] c0.4 [+0.78 +0.68 +0.79]  | true-members: sp(logit,mean|x|) [+1.00 +0.99 +1.00] sp given both types reached [+0.78 +0.76 +0.86] partial given mean|x| [-0.03 +0.15 +0.12]
+## menu_without_reached_offset n=300
+  mean                       train c0.0: true [+0.95 +0.98 +0.93] c0.2 [+0.75 +0.74 +0.73] c0.4 [+0.56 +0.56 +0.53]
+  signed_maximum_magnitude   train c0.0: true [+1.00 +1.00 +1.00] c0.2 [+0.80 +0.74 +0.77] c0.4 [+0.55 +0.58 +0.57]
+  median                     train c0.0: true [+0.60 +0.58 +0.57] c0.2 [+0.46 +0.51 +0.44] c0.4 [+0.43 +0.34 +0.44]
+  signed_standard_deviation  train c0.0: true [+0.96 +0.93 +0.97] c0.2 [+0.74 +0.73 +0.76] c0.4 [+0.48 +0.55 +0.52]
+  power_mean                 train c0.0: true [+0.98 +0.96 +0.98] c0.2 [+0.70 +0.80 +0.74] c0.4 [+0.51 +0.71 +0.49]
+  type_weighted              train c0.0: true [+0.60 +0.65 +0.57] c0.2 [+0.46 +0.55 +0.48] c0.4 [+0.36 +0.49 +0.40]
+  type_contrast              train c0.0: true [+0.32 +0.04 +0.37] c0.2 [+0.27 +0.03 +0.37] c0.4 [+0.23 -0.06 +0.38]
+  type_conjunction           train c0.0: true [-0.01 +0.02 -0.00] c0.2 [+0.01 +0.02 -0.01] c0.4 [+0.00 +0.02 -0.00]  | true-members: sp(logit,mean|x|) [-0.01 +0.01 +0.02] sp given both types reached [-0.01 +0.01 +0.01] partial given mean|x| [+0.00 +0.01 -0.03]
+
+# AUROC all rows / reached rows only (as_run), against planted all / reached; kind mean over seeds present
+## menu n=300 train c0.0 seeds [0, 1, 2]
+  mean                       auc 0.772 (planted 0.783) | reached only 0.729 (planted 0.739) | per seed auc [0.755 0.767 0.793]
+  signed_maximum_magnitude   auc 0.801 (planted 0.800) | reached only 0.757 (planted 0.757) | per seed auc [0.795 0.792 0.816]
+  median                     auc 0.687 (planted 0.723) | reached only 0.611 (planted 0.651) | per seed auc [0.671 0.683 0.707]
+  signed_standard_deviation  auc 0.775 (planted 0.786) | reached only 0.749 (planted 0.760) | per seed auc [0.771 0.770 0.783]
+  power_mean                 auc 0.797 (planted 0.804) | reached only 0.757 (planted 0.762) | per seed auc [0.783 0.797 0.813]
+  type_weighted              auc 0.710 (planted 0.766) | reached only 0.656 (planted 0.718) | per seed auc [0.692 0.710 0.729]
+  type_contrast              auc 0.663 (planted 0.780) | reached only 0.557 (planted 0.714) | per seed auc [0.609 0.616 0.764]
+  type_conjunction           auc 0.539 (planted 0.713) | reached only 0.501 (planted 0.663) | per seed auc [0.513 0.486 0.617]
+## menu n=300 train c0.2 seeds [0, 1, 2]
+  mean                       auc 0.721 (planted 0.783) | reached only 0.682 (planted 0.739) | per seed auc [0.708 0.700 0.755]
+  signed_maximum_magnitude   auc 0.718 (planted 0.800) | reached only 0.678 (planted 0.757) | per seed auc [0.695 0.721 0.739]
+  median                     auc 0.671 (planted 0.723) | reached only 0.602 (planted 0.651) | per seed auc [0.662 0.657 0.693]
+  signed_standard_deviation  auc 0.727 (planted 0.786) | reached only 0.704 (planted 0.760) | per seed auc [0.749 0.712 0.719]
+  power_mean                 auc 0.740 (planted 0.804) | reached only 0.706 (planted 0.762) | per seed auc [0.700 0.761 0.759]
+  type_weighted              auc 0.664 (planted 0.766) | reached only 0.619 (planted 0.718) | per seed auc [0.651 0.661 0.681]
+  type_contrast              auc 0.639 (planted 0.780) | reached only 0.562 (planted 0.714) | per seed auc [0.571 0.613 0.732]
+  type_conjunction           auc 0.525 (planted 0.713) | reached only 0.501 (planted 0.663) | per seed auc [0.513 0.480 0.581]
+## menu n=300 train c0.4 seeds [0, 1, 2]
+  mean                       auc 0.697 (planted 0.783) | reached only 0.665 (planted 0.739) | per seed auc [0.700 0.670 0.721]
+  signed_maximum_magnitude   auc 0.676 (planted 0.800) | reached only 0.645 (planted 0.757) | per seed auc [0.659 0.690 0.678]
+  median                     auc 0.629 (planted 0.723) | reached only 0.587 (planted 0.651) | per seed auc [0.602 0.632 0.653]
+  signed_standard_deviation  auc 0.656 (planted 0.786) | reached only 0.644 (planted 0.760) | per seed auc [0.661 0.617 0.689]
+  power_mean                 auc 0.687 (planted 0.804) | reached only 0.667 (planted 0.762) | per seed auc [0.641 0.715 0.705]
+  type_weighted              auc 0.629 (planted 0.766) | reached only 0.600 (planted 0.718) | per seed auc [0.583 0.668 0.637]
+  type_contrast              auc 0.604 (planted 0.780) | reached only 0.534 (planted 0.714) | per seed auc [0.555 0.560 0.697]
+  type_conjunction           auc 0.516 (planted 0.713) | reached only 0.502 (planted 0.663) | per seed auc [0.515 0.490 0.542]
+## menu_and_member_weights n=300 train c0.0 seeds [0, 1, 2]
+  mean                       auc 0.769 (planted 0.783) | reached only 0.723 (planted 0.739) | per seed auc [0.749 0.765 0.793]
+  signed_maximum_magnitude   auc 0.801 (planted 0.800) | reached only 0.756 (planted 0.757) | per seed auc [0.795 0.791 0.816]
+  median                     auc 0.687 (planted 0.723) | reached only 0.610 (planted 0.651) | per seed auc [0.671 0.686 0.704]
+  signed_standard_deviation  auc 0.772 (planted 0.786) | reached only 0.747 (planted 0.760) | per seed auc [0.771 0.763 0.783]
+  power_mean                 auc 0.795 (planted 0.804) | reached only 0.754 (planted 0.762) | per seed auc [0.782 0.793 0.811]
+  type_weighted              auc 0.709 (planted 0.766) | reached only 0.653 (planted 0.718) | per seed auc [0.691 0.717 0.719]
+  type_contrast              auc 0.743 (planted 0.780) | reached only 0.656 (planted 0.714) | per seed auc [0.735 0.729 0.765]
+  type_conjunction           auc 0.609 (planted 0.713) | reached only 0.567 (planted 0.663) | per seed auc [0.619 0.491 0.717]
+## menu_and_member_weights n=300 train c0.2 seeds [0, 1, 2]
+  mean                       auc 0.721 (planted 0.783) | reached only 0.680 (planted 0.739) | per seed auc [0.705 0.699 0.759]
+  signed_maximum_magnitude   auc 0.718 (planted 0.800) | reached only 0.676 (planted 0.757) | per seed auc [0.692 0.723 0.740]
+  median                     auc 0.666 (planted 0.723) | reached only 0.589 (planted 0.651) | per seed auc [0.656 0.653 0.688]
+  signed_standard_deviation  auc 0.727 (planted 0.786) | reached only 0.702 (planted 0.760) | per seed auc [0.749 0.710 0.722]
+  power_mean                 auc 0.741 (planted 0.804) | reached only 0.703 (planted 0.762) | per seed auc [0.700 0.764 0.758]
+  type_weighted              auc 0.668 (planted 0.766) | reached only 0.620 (planted 0.718) | per seed auc [0.654 0.664 0.687]
+  type_contrast              auc 0.682 (planted 0.780) | reached only 0.592 (planted 0.714) | per seed auc [0.688 0.667 0.692]
+  type_conjunction           auc 0.656 (planted 0.713) | reached only 0.612 (planted 0.663) | per seed auc [0.636 0.630 0.703]
+## menu_and_member_weights n=300 train c0.4 seeds [0, 1, 2]
+  mean                       auc 0.691 (planted 0.783) | reached only 0.650 (planted 0.739) | per seed auc [0.689 0.669 0.716]
+  signed_maximum_magnitude   auc 0.680 (planted 0.800) | reached only 0.641 (planted 0.757) | per seed auc [0.667 0.689 0.683]
+  median                     auc 0.627 (planted 0.723) | reached only 0.566 (planted 0.651) | per seed auc [0.605 0.621 0.654]
+  signed_standard_deviation  auc 0.662 (planted 0.786) | reached only 0.643 (planted 0.760) | per seed auc [0.662 0.629 0.694]
+  power_mean                 auc 0.687 (planted 0.804) | reached only 0.658 (planted 0.762) | per seed auc [0.651 0.713 0.697]
+  type_weighted              auc 0.637 (planted 0.766) | reached only 0.596 (planted 0.718) | per seed auc [0.596 0.666 0.650]
+  type_contrast              auc 0.658 (planted 0.780) | reached only 0.564 (planted 0.714) | per seed auc [0.651 0.619 0.706]
+  type_conjunction           auc 0.667 (planted 0.713) | reached only 0.627 (planted 0.663) | per seed auc [0.653 0.629 0.719]
+## menu_and_member_weights n=1200 train c0.0 seeds [0, 1, 2]
+  mean                       auc 0.772 (planted 0.783) | reached only 0.728 (planted 0.739) | per seed auc [0.748 0.768 0.801]
+  signed_maximum_magnitude   auc 0.801 (planted 0.800) | reached only 0.757 (planted 0.757) | per seed auc [0.795 0.791 0.815]
+  median                     auc 0.686 (planted 0.723) | reached only 0.606 (planted 0.651) | per seed auc [0.671 0.680 0.707]
+  signed_standard_deviation  auc 0.777 (planted 0.786) | reached only 0.751 (planted 0.760) | per seed auc [0.771 0.769 0.790]
+  power_mean                 auc 0.797 (planted 0.804) | reached only 0.756 (planted 0.762) | per seed auc [0.784 0.794 0.813]
+  type_weighted              auc 0.728 (planted 0.766) | reached only 0.674 (planted 0.718) | per seed auc [0.696 0.759 0.729]
+  type_contrast              auc 0.756 (planted 0.780) | reached only 0.665 (planted 0.714) | per seed auc [0.738 0.779 0.751]
+  type_conjunction           auc 0.629 (planted 0.713) | reached only 0.591 (planted 0.663) | per seed auc [0.645 0.496 0.746]
+## menu_plus_unsigned n=300 train c0.0 seeds [0, 1, 2]
+  mean                       auc 0.772 (planted 0.783) | reached only 0.729 (planted 0.739) | per seed auc [0.755 0.768 0.793]
+  signed_maximum_magnitude   auc 0.801 (planted 0.800) | reached only 0.757 (planted 0.757) | per seed auc [0.795 0.792 0.816]
+  median                     auc 0.689 (planted 0.723) | reached only 0.613 (planted 0.651) | per seed auc [0.672 0.688 0.706]
+  signed_standard_deviation  auc 0.774 (planted 0.786) | reached only 0.749 (planted 0.760) | per seed auc [0.771 0.769 0.783]
+  power_mean                 auc 0.797 (planted 0.804) | reached only 0.758 (planted 0.762) | per seed auc [0.782 0.798 0.812]
+  type_weighted              auc 0.709 (planted 0.766) | reached only 0.654 (planted 0.718) | per seed auc [0.691 0.712 0.725]
+  type_contrast              auc 0.649 (planted 0.780) | reached only 0.529 (planted 0.714) | per seed auc [0.586 0.613 0.747]
+  type_conjunction           auc 0.700 (planted 0.713) | reached only 0.650 (planted 0.663) | per seed auc [0.677 0.670 0.753]
+## menu_plus_unsigned n=300 train c0.2 seeds [0, 1, 2]
+  mean                       auc 0.727 (planted 0.783) | reached only 0.686 (planted 0.739) | per seed auc [0.710 0.704 0.766]
+  signed_maximum_magnitude   auc 0.718 (planted 0.800) | reached only 0.677 (planted 0.757) | per seed auc [0.695 0.721 0.738]
+  median                     auc 0.668 (planted 0.723) | reached only 0.595 (planted 0.651) | per seed auc [0.655 0.655 0.695]
+  signed_standard_deviation  auc 0.729 (planted 0.786) | reached only 0.706 (planted 0.760) | per seed auc [0.749 0.719 0.720]
+  power_mean                 auc 0.741 (planted 0.804) | reached only 0.707 (planted 0.762) | per seed auc [0.701 0.763 0.760]
+  type_weighted              auc 0.669 (planted 0.766) | reached only 0.619 (planted 0.718) | per seed auc [0.655 0.672 0.681]
+  type_contrast              auc 0.644 (planted 0.780) | reached only 0.540 (planted 0.714) | per seed auc [0.570 0.625 0.737]
+  type_conjunction           auc 0.695 (planted 0.713) | reached only 0.647 (planted 0.663) | per seed auc [0.672 0.667 0.744]
+## menu_plus_unsigned n=300 train c0.4 seeds [0, 1, 2]
+  mean                       auc 0.699 (planted 0.783) | reached only 0.650 (planted 0.739) | per seed auc [0.700 0.671 0.724]
+  signed_maximum_magnitude   auc 0.677 (planted 0.800) | reached only 0.634 (planted 0.757) | per seed auc [0.670 0.690 0.672]
+  median                     auc 0.637 (planted 0.723) | reached only 0.570 (planted 0.651) | per seed auc [0.622 0.632 0.657]
+  signed_standard_deviation  auc 0.660 (planted 0.786) | reached only 0.647 (planted 0.760) | per seed auc [0.662 0.627 0.691]
+  power_mean                 auc 0.690 (planted 0.804) | reached only 0.665 (planted 0.762) | per seed auc [0.649 0.715 0.708]
+  type_weighted              auc 0.635 (planted 0.766) | reached only 0.595 (planted 0.718) | per seed auc [0.584 0.669 0.653]
+  type_contrast              auc 0.627 (planted 0.780) | reached only 0.518 (planted 0.714) | per seed auc [0.576 0.588 0.717]
+  type_conjunction           auc 0.690 (planted 0.713) | reached only 0.648 (planted 0.663) | per seed auc [0.674 0.661 0.735]
+## menu_plus_unsigned n=1200 train c0.0 seeds [0, 1, 2]
+  mean                       auc 0.775 (planted 0.783) | reached only 0.731 (planted 0.739) | per seed auc [0.758 0.768 0.798]
+  signed_maximum_magnitude   auc 0.801 (planted 0.800) | reached only 0.757 (planted 0.757) | per seed auc [0.795 0.791 0.816]
+  median                     auc 0.695 (planted 0.723) | reached only 0.616 (planted 0.651) | per seed auc [0.687 0.691 0.708]
+  signed_standard_deviation  auc 0.776 (planted 0.786) | reached only 0.751 (planted 0.760) | per seed auc [0.771 0.769 0.789]
+  power_mean                 auc 0.797 (planted 0.804) | reached only 0.756 (planted 0.762) | per seed auc [0.784 0.793 0.814]
+  type_weighted              auc 0.715 (planted 0.766) | reached only 0.659 (planted 0.718) | per seed auc [0.693 0.721 0.730]
+  type_contrast              auc 0.662 (planted 0.780) | reached only 0.545 (planted 0.714) | per seed auc [0.589 0.651 0.746]
+  type_conjunction           auc 0.702 (planted 0.713) | reached only 0.651 (planted 0.663) | per seed auc [0.682 0.671 0.753]
+## menu_without_reached_offset n=300 train c0.0 seeds [0, 1, 2]
+  mean                       auc 0.709 (planted 0.783) | reached only 0.729 (planted 0.739) | per seed auc [0.741 0.708 0.678]
+  signed_maximum_magnitude   auc 0.730 (planted 0.800) | reached only 0.757 (planted 0.757) | per seed auc [0.739 0.732 0.718]
+  median                     auc 0.601 (planted 0.723) | reached only 0.607 (planted 0.651) | per seed auc [0.603 0.602 0.597]
+  signed_standard_deviation  auc 0.738 (planted 0.786) | reached only 0.749 (planted 0.760) | per seed auc [0.728 0.755 0.731]
+  power_mean                 auc 0.739 (planted 0.804) | reached only 0.757 (planted 0.762) | per seed auc [0.716 0.769 0.733]
+  type_weighted              auc 0.645 (planted 0.766) | reached only 0.656 (planted 0.718) | per seed auc [0.642 0.660 0.632]
+  type_contrast              auc 0.553 (planted 0.780) | reached only 0.560 (planted 0.714) | per seed auc [0.581 0.526 0.552]
+  type_conjunction           auc 0.506 (planted 0.713) | reached only 0.504 (planted 0.663) | per seed auc [0.507 0.496 0.514]
+
+# member-weight network: weight by type and x; signed type weights
+  s0 n300 c0.0: signed [0.974, -0.888, -0.032, 0.008]
+     type 0 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.07 +2.0:12.25 +4.0:13.62
+     type 1 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:7.83 +4.0:8.79
+     type 2 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.06 +2.0:7.65 +4.0:12.62
+     type 3 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:0.02 +4.0:13.49
+  s0 n300 c0.2: signed [0.631, -0.98, -0.126, 0.003]
+     type 0 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:1.39 +2.0:5.42 +4.0:7.25
+     type 1 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:4.54 +4.0:6.83
+     type 2 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.19 +2.0:0.98 +4.0:4.79
+     type 3 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.04 +2.0:1.95 +4.0:5.76
+  s0 n300 c0.4: signed [0.345, -0.992, -0.184, 0.063]
+     type 0 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.45 +2.0:1.41 +4.0:2.22
+     type 1 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.50 +2.0:1.46 +4.0:2.48
+     type 2 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.22 +2.0:0.59 +4.0:0.83
+     type 3 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.38 +2.0:0.90 +4.0:1.56
+  s1 n300 c0.0: signed [0.878, -0.447, 0.069, -0.223]
+     type 0 -4.0:13.35 -2.0:11.54 -0.5:0.11 +0.5:0.00 +2.0:13.43 +4.0:10.56
+     type 1 -4.0:9.85 -2.0:13.63 -0.5:0.00 +0.5:0.00 +2.0:5.84 +4.0:8.96
+     type 2 -4.0:9.49 -2.0:7.04 -0.5:0.08 +0.5:0.03 +2.0:9.21 +4.0:9.20
+     type 3 -4.0:9.60 -2.0:9.47 -0.5:0.00 +0.5:0.00 +2.0:4.82 +4.0:7.27
+  s1 n300 c0.2: signed [0.975, -0.296, 0.021, -0.384]
+     type 0 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:2.44 +2.0:9.32 +4.0:10.25
+     type 1 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:2.28 +2.0:9.37 +4.0:10.39
+     type 2 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:4.70 +4.0:7.85
+     type 3 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:7.16 +4.0:10.08
+  s1 n300 c0.4: signed [0.969, -0.437, -0.069, -0.024]
+     type 0 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.19 +2.0:11.67 +4.0:18.34
+     type 1 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.03 +2.0:10.81 +4.0:18.20
+     type 2 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:1.58 +2.0:13.03 +4.0:18.41
+     type 3 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.01 +2.0:7.99 +4.0:18.03
+  s2 n300 c0.0: signed [-0.228, 0.209, 0.324, 0.341]
+     type 0 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:1.73 +2.0:26.38 +4.0:26.23
+     type 1 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:8.20 +4.0:15.59
+     type 2 -4.0:0.00 -2.0:0.00 -0.5:0.06 +0.5:14.84 +2.0:15.05 +4.0:15.35
+     type 3 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:9.77 +4.0:19.01
+  s2 n300 c0.2: signed [-0.272, 0.21, 0.286, 0.336]
+     type 0 -4.0:0.04 -2.0:1.07 -0.5:6.44 +0.5:15.74 +2.0:21.26 +4.0:21.63
+     type 1 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.03 +2.0:11.57 +4.0:17.95
+     type 2 -4.0:0.00 -2.0:0.00 -0.5:0.02 +0.5:13.11 +2.0:20.22 +4.0:20.94
+     type 3 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:7.35 +4.0:17.92
+  s2 n300 c0.4: signed [-0.418, 0.239, 0.136, 0.244]
+     type 0 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:11.05 +2.0:19.75 +4.0:21.07
+     type 1 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:16.48 +2.0:20.84 +4.0:21.27
+     type 2 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:15.00 +2.0:19.46 +4.0:20.57
+     type 3 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:15.41 +2.0:18.43 +4.0:20.47
+  s0 n1200 c0.0: signed [0.977, -0.951, -0.023, 0.001]
+     type 0 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.88 +2.0:4.95 +4.0:7.78
+     type 1 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:3.25 +4.0:6.41
+     type 2 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.20 +2.0:0.40 +4.0:0.96
+     type 3 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.58 +2.0:0.61 +4.0:6.31
+  s1 n1200 c0.0: signed [0.948, -0.67, 0.032, 0.008]
+     type 0 -4.0:6.42 -2.0:3.45 -0.5:1.58 +0.5:0.96 +2.0:5.13 +4.0:4.13
+     type 1 -4.0:0.31 -2.0:0.44 -0.5:0.00 +0.5:0.00 +2.0:0.00 +4.0:0.00
+     type 2 -4.0:0.10 -2.0:0.06 -0.5:0.00 +0.5:0.00 +2.0:1.20 +4.0:2.96
+     type 3 -4.0:0.69 -2.0:0.45 -0.5:0.00 +0.5:0.00 +2.0:0.07 +4.0:0.39
+  s2 n1200 c0.0: signed [-0.136, 0.247, 0.319, 0.328]
+     type 0 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:1.48 +4.0:3.40
+     type 1 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:0.01 +4.0:0.01
+     type 2 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:0.01 +4.0:0.01
+     type 3 -4.0:0.00 -2.0:0.00 -0.5:0.00 +0.5:0.00 +2.0:0.01 +4.0:0.04
+
+# mixtures of conjunction modules (28-31)
+  menu_and_member_weights s0 n300 c0.0: {'weighted_median': 0.181, 'weighted_power_mean': 0.819} ; {'weighted_mean': 1.0} ; {'weighted_power_mean': 1.0} ; {'weighted_power_mean': 1.0}
+  menu_and_member_weights s0 n300 c0.2: {'weighted_power_mean': 1.0} ; {'weighted_power_mean': 1.0} ; {'weighted_power_mean': 1.0} ; {'weighted_power_mean': 1.0}
+  menu_and_member_weights s0 n300 c0.4: {'weighted_power_mean': 1.0} ; {'weighted_signed_maximum_magnitude': 0.401, 'weighted_power_mean': 0.599} ; {'weighted_mean': 0.182, 'weighted_median': 0.039, 'weighted_power_mean': 0.779} ; {'weighted_power_mean': 1.0}
+  menu_and_member_weights s1 n300 c0.0: {'signed_weighted_mean': 1.0} ; {'signed_standard_deviation': 1.0} ; {'weighted_signed_maximum_magnitude': 1.0} ; {'signed_maximum_magnitude': 1.0}
+  menu_and_member_weights s1 n300 c0.2: {'weighted_median': 1.0} ; {'weighted_power_mean': 1.0} ; {'weighted_power_mean': 1.0} ; {'weighted_signed_maximum_magnitude': 1.0}
+  menu_and_member_weights s1 n300 c0.4: {'weighted_median': 1.0} ; {'weighted_mean': 0.137, 'weighted_median': 0.468, 'weighted_power_mean': 0.395} ; {'weighted_median': 1.0} ; {'weighted_signed_maximum_magnitude': 0.389, 'weighted_median': 0.611}
+  menu_and_member_weights s2 n300 c0.0: {'weighted_mean': 0.11, 'weighted_power_mean': 0.89} ; {'weighted_power_mean': 1.0} ; {'weighted_power_mean': 1.0} ; {'weighted_median': 1.0}
+  menu_and_member_weights s2 n300 c0.2: {'weighted_median': 1.0} ; {'weighted_mean': 0.231, 'weighted_median': 0.098, 'weighted_power_mean': 0.671} ; {'weighted_signed_maximum_magnitude': 1.0} ; {'weighted_mean': 0.2, 'weighted_power_mean': 0.8}
+  menu_and_member_weights s2 n300 c0.4: {'weighted_mean': 0.199, 'weighted_median': 0.47, 'weighted_power_mean': 0.331} ; {'weighted_mean': 0.445, 'weighted_median': 0.035, 'weighted_power_mean': 0.519} ; {'weighted_signed_maximum_magnitude': 0.862, 'weighted_power_mean': 0.138} ; {'weighted_mean': 0.096, 'weighted_median': 0.534, 'weighted_power_mean': 0.37}
+  menu_plus_unsigned s0 n300 c0.0: {'maximum_absolute': 1.0} ; {'maximum_absolute': 1.0} ; {'mean_absolute': 1.0} ; {'mean_absolute': 0.982, 'maximum_absolute': 0.018}
+  menu_plus_unsigned s0 n300 c0.2: {'maximum_absolute': 1.0} ; {'mean_absolute': 0.472, 'maximum_absolute': 0.528} ; {'mean_absolute': 1.0} ; {'mean_absolute': 0.997, 'maximum_absolute': 0.003}
+  menu_plus_unsigned s0 n300 c0.4: {'mean_absolute': 0.74, 'maximum_absolute': 0.26} ; {'mean_absolute': 0.735, 'maximum_absolute': 0.265} ; {'mean_absolute': 1.0} ; {'mean_absolute': 0.964, 'maximum_absolute': 0.036}
+  menu_plus_unsigned s1 n300 c0.0: {'maximum_absolute': 1.0} ; {'mean_absolute': 0.92, 'maximum_absolute': 0.08} ; {'maximum_absolute': 1.0} ; {'maximum_absolute': 1.0}
+  menu_plus_unsigned s1 n300 c0.2: {'maximum_absolute': 1.0} ; {'mean_absolute': 0.804, 'maximum_absolute': 0.196} ; {'maximum_absolute': 1.0} ; {'maximum_absolute': 1.0}
+  menu_plus_unsigned s1 n300 c0.4: {'maximum_absolute': 1.0} ; {'mean_absolute': 0.707, 'maximum_absolute': 0.293} ; {'maximum_absolute': 1.0} ; {'maximum_absolute': 1.0}
+  menu_plus_unsigned s2 n300 c0.0: {'maximum_absolute': 1.0} ; {'mean_absolute': 0.933, 'maximum_absolute': 0.067} ; {'mean': 0.321, 'mean_absolute': 0.637, 'maximum_absolute': 0.042} ; {'mean_absolute': 1.0}
+  menu_plus_unsigned s2 n300 c0.2: {'maximum_absolute': 1.0} ; {'mean_absolute': 0.886, 'maximum_absolute': 0.114} ; {'mean': 0.254, 'mean_absolute': 0.642, 'maximum_absolute': 0.103} ; {'mean_absolute': 1.0}
+  menu_plus_unsigned s2 n300 c0.4: {'maximum_absolute': 1.0} ; {'mean_absolute': 0.844, 'maximum_absolute': 0.156} ; {'mean_absolute': 0.964, 'maximum_absolute': 0.036} ; {'mean_absolute': 1.0}
+  menu_plus_unsigned s0 n1200 c0.0: {'mean_absolute': 0.758, 'maximum_absolute': 0.242} ; {'mean_absolute': 0.941, 'maximum_absolute': 0.059} ; {'mean_absolute': 1.0} ; {'mean_absolute': 1.0}
+  menu_plus_unsigned s1 n1200 c0.0: {'maximum_absolute': 1.0} ; {'mean_absolute': 1.0} ; {'maximum_absolute': 1.0} ; {'mean_absolute': 0.984, 'maximum_absolute': 0.016}
+  menu_plus_unsigned s2 n1200 c0.0: {'maximum_absolute': 1.0} ; {'mean_absolute': 1.0} ; {'mean_absolute': 0.754, 'maximum_absolute': 0.246} ; {'mean_absolute': 1.0}
+  menu_and_member_weights s0 n1200 c0.0: {'weighted_median': 0.228, 'weighted_power_mean': 0.772} ; {'weighted_mean': 0.62, 'weighted_median': 0.38} ; {'weighted_power_mean': 1.0} ; {'weighted_mean': 0.414, 'weighted_power_mean': 0.586}
+  menu_and_member_weights s1 n1200 c0.0: {'weighted_power_mean': 1.0} ; {'weighted_signed_standard_deviation': 1.0} ; {'weighted_signed_maximum_magnitude': 1.0} ; {'weighted_median': 1.0}
+  menu_and_member_weights s2 n1200 c0.0: {'weighted_signed_maximum_magnitude': 1.0} ; {'weighted_mean': 0.181, 'weighted_power_mean': 0.819} ; {'weighted_mean': 0.416, 'weighted_power_mean': 0.584} ; {'weighted_power_mean': 1.0}

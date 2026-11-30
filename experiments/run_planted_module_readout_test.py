@@ -44,8 +44,10 @@ signed statistic sits in the middle of the reached range, so an unreached module
 members respond negatively, although it is the most "off" of all in the planted world. On the perturbations that
 reach a module the menu's AUROC equalled the planted ceiling; the whole gap was the unreached perturbations. The
 convolution's output bias shifts every reached member's value and so gave that readout alone a way to tell reached
-from unreached. The offset gives every readout but the control that capacity. Whether the model itself needs it is
-a question for 9.158, not settled here.
+from unreached. The offset gives every readout but the control that capacity. The Fable reading of 30 November 2026
+(docs/records/2026-11/planted_module_readouts_reading_2026-11-30.md) traced the control's gap to a step this planted
+world itself puts at the reach boundary, and the session withdrew the offset from 9.158's proposals the same day, an
+offset keyed to the threshold being the less physiological form; it stays here as a device of the test only.
 
 Membership churn. A readout sees each module's members with a fraction rho of them replaced, drawn afresh at every
 epoch, by nodes adjacent to the module that are not in it; the test perturbations are read with one further draw at
@@ -58,10 +60,10 @@ AUROC of the readout's symptom probability against the test labels beside the AU
 ceiling the labels allow); and, for the menu modules under the first readout, whether the statistic with the largest
 mixture weight is the planted one.
 
-What it does not test: re-forming modules from profiles (the clustering of 9.158 is not ruled, so churn is simulated
-as random replacement at a set rate); module identity matching; more than one symptom per module; channels beyond
-one; the encoder itself, whose field here is a fixed function of the sources; and the threshold's value, held at
-9.158's provisional 1e-10.
+What it does not test: re-forming modules from profiles (9.158's growth rule, ruled on 30 November 2026 after this
+test was built, is not implemented here, so churn is simulated as random replacement at a set rate); module identity
+matching; more than one symptom per module; channels beyond one; the encoder itself, whose field here is a fixed
+function of the sources; and the threshold's value, held at 9.158's provisional 1e-10.
 
 Writes docs/generated/planted_module_readouts.md and .json. Run from the repository root:
   PYTHONPATH=. python experiments/run_planted_module_readout_test.py

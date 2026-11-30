@@ -1,0 +1,12 @@
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_planted_reading_2026-11-30/fits3.py:82: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  out["mixture"] = {k: {s: round(float(x), 3) for s, x in zip(model.statistics, mw[k]) if x > 0} for k in range(K)}
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_planted_reading_2026-11-30/fits3.py:82: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  out["mixture"] = {k: {s: round(float(x), 3) for s, x in zip(model.statistics, mw[k]) if x > 0} for k in range(K)}
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_planted_reading_2026-11-30/fits3.py:82: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  out["mixture"] = {k: {s: round(float(x), 3) for s, x in zip(model.statistics, mw[k]) if x > 0} for k in range(K)}
+control_plus_unsigned 0 300 0.0 0.5867
+control_plus_unsigned 1 300 0.0 0.5794
+control_plus_unsigned 2 300 0.0 0.5672

@@ -3783,7 +3783,7 @@ set it was trained under and does not compute another.
 grown from seed gates, as decision 9.119 rules and its own amendment will register, a node below the minimum reach
 is never a seed of a module and never a member of one, in the same way as the entry nodes excluded since 20
 November 2026 (commit `27fbeb4`). This clause is registered before it is built: no seed gate exists in the code
-yet, so it has nothing to assert against until 9.119's seed gates are built.
+yet, so it has nothing to assert against until 9.119's seed gates are built. (Superseded in its object by decision 9.158, 30 November 2026, the owner: "yes. i'm going to be adopting the reformed modules": 9.119's seed gates will not be built, and the modules are grown each epoch from seeds by their nodes' response profiles; the rule holds for those seeds and members, as 9.158 (3) states, and its amendment registers it.)
 
 **g. What it does not do, and what is not decided.** The near lookups of (c) are measured after training by
 `experiments/diagnose_module_supports.py` (for each support node, the share of its reading that comes from its

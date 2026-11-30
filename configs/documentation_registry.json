@@ -1001,6 +1001,18 @@
       "append_only": true,
       "what": "the decisive count of exploration item 4: kinase-to-substrate edges on the v5 graph whose substrate SIGNOR annotates with both activating and inhibiting residues for that kinase (34 of 84,866), the licences of the site-level sources, and the verdict by the item's own test; read on Fable"
     },
+    "docs/records/2026-11/planted_module_readouts_reading_2026-11-30.md": {
+      "class": "record",
+      "recorded": "2026-11-30",
+      "append_only": true,
+      "what": "a Fable reading of the planted readout test of decision 9.158 (docs/generated/planted_module_readouts.md, synthetic worlds, seeds 0 to 2): the menu recovers four of its five statistics but never selects the median, member weights and a convolution among members gain nothing as tested, the planted conjunction is magnitude and is recovered once the menu holds even statistics, the reached offset's gain is a step the synthetic world puts at the reach boundary, and training under churn costs the menu little while reading a module on different members costs a lot; its scripts and outputs are in the folder of the same name"
+    },
+    "docs/records/2026-11/planted_module_readouts_reading_2026-11-30.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-30",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-11/planted_module_readouts_reading_2026-11-30.md"
+    },
     "docs/records/2026-11/anticholinergic_indications_faers_2026-11-07.md": {
       "class": "record",
       "recorded": "2026-11-07",
