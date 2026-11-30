@@ -139,3 +139,18 @@ def test_a_short_fit_scores_every_module(readout):
     run = fit_and_score(world, readout, 0.2, 40, seed=0, settings=TrainingSettings(epochs=3))
     assert [module["kind"] for module in run["modules"]] == world.module_kind
     assert all(abs(sum(module["mixture_weight"].values()) - 1.0) < 1e-3 for module in run["modules"])
+
+
+def test_the_reached_offset_applies_only_where_a_member_is_reached_and_not_in_the_control():
+    values = torch.zeros(2, 1, 3)
+    reached = torch.tensor([[[True, False, False]], [[False, False, False]]])
+    member_type = torch.zeros(1, 3, dtype=torch.long)
+    adjacency = torch.zeros(1, 3, 3)
+    with_offset = ModuleReadout("menu", num_modules=1, num_node_types=4, settings=TrainingSettings())
+    with torch.no_grad():
+        with_offset.reached_offset.fill_(2.0)
+    logit = with_offset.activation_logit(values, reached, member_type, adjacency)
+    assert logit[0, 0].item() == 2.0 and logit[1, 0].item() == 0.0
+    control = ModuleReadout("menu_without_reached_offset", num_modules=1, num_node_types=4, settings=TrainingSettings())
+    assert control.reached_offset is None
+    assert torch.all(control.activation_logit(values, reached, member_type, adjacency) == 0.0)

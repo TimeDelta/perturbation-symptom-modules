@@ -24,17 +24,28 @@ What is planted (one world per seed):
       reached").
 
 Readouts compared, each fitted to every module of a world from the same labels:
-  menu: the five statistics of MIXTURE_STATISTICS over the reached members, mixed by weights per module formed by
-    entmax annealed to sparsemax and warm-started near the mean, as CrossRelationAggregator forms them; a learned power
-    mean exponent per module;
-  menu_and_member_weights: the menu, plus the same five statistics weighted by a non-negative weight per member from
-    one small network shared by all modules (input: the member's node type, x and |x|), plus a signed weighted mean
-    whose signed weight comes from the node type alone (so a contrast between types can be formed);
-  menu_member_weights_and_convolution: the second readout after two layers of graph convolution among the reached
+  menu_without_reached_offset: the five statistics of MIXTURE_STATISTICS over the reached members, mixed by weights
+    per module formed by entmax annealed to sparsemax and warm-started near the mean, as CrossRelationAggregator forms
+    them; a learned power mean exponent per module. This is 9.158 as ruled: a module reached at no member has the
+    value 0, which the readout's weight and bias then map like any other value;
+  menu: the same, with a learned offset per module added to the logit when any member is reached (below);
+  menu_and_member_weights: menu, plus the same five statistics weighted by a non-negative weight per member from one
+    small network shared by all modules (input: the member's node type, x and |x|), plus a signed weighted mean whose
+    signed weight comes from the node type alone (so a contrast between types can be formed);
+  menu_member_weights_and_convolution: the third readout after two layers of graph convolution among the reached
     members along the graph's edges inside the module, shared by all modules, whose output is added to x (it starts
-    at zero, so the readout starts as the second).
+    at zero, so the readout starts as the third).
   Each module's pooled value then goes through a readout weight and bias and a sigmoid, and the noisy-OR of
   NoisyOrPathwayModuleHead with one link per module to its own symptom and a leak per symptom.
+
+The reached offset. The first run (30 November 2026, at commit 0c18cff) had no offset in any readout and showed why
+one is needed for a fair comparison: under the value-0 rule an unreached module reads sigmoid(bias), which for a
+signed statistic sits in the middle of the reached range, so an unreached module ranks above a reached one whose
+members respond negatively, although it is the most "off" of all in the planted world. On the perturbations that
+reach a module the menu's AUROC equalled the planted ceiling; the whole gap was the unreached perturbations. The
+convolution's output bias shifts every reached member's value and so gave that readout alone a way to tell reached
+from unreached. The offset gives every readout but the control that capacity. Whether the model itself needs it is
+a question for 9.158, not settled here.
 
 Membership churn. A readout sees each module's members with a fraction rho of them replaced, drawn afresh at every
 epoch, by nodes adjacent to the module that are not in it; the test perturbations are read with one further draw at
@@ -81,7 +92,8 @@ from mechanistic_pathway_learning.models.linear_response_encoder import (
 REACHED_THRESHOLD = 1e-10  # decision 9.158 (3): reached when |h| exceeds it, 1e-10 until measured
 PLANTED_POWER_MEAN_EXPONENT = 3.0
 MODULE_KINDS = MIXTURE_STATISTICS + ("type_weighted", "type_contrast", "type_conjunction")
-READOUTS = ("menu", "menu_and_member_weights", "menu_member_weights_and_convolution")
+READOUTS = ("menu_without_reached_offset", "menu", "menu_and_member_weights", "menu_member_weights_and_convolution")
+READOUTS_WITH_MEMBER_WEIGHTS = ("menu_and_member_weights", "menu_member_weights_and_convolution")
 WEIGHTED_STATISTICS = tuple(f"weighted_{statistic}" for statistic in MIXTURE_STATISTICS) + ("signed_weighted_mean",)
 FIRST_TYPE, SECOND_TYPE = 0, 1  # the two node types the type_* modules read
 SMALLEST_DENOMINATOR = 1e-30
@@ -189,7 +201,7 @@ def signed_weighted_mean(values: Tensor, mask: Tensor, signed_member_weight: Ten
     """sum b_i x_i / sum |b_i| over reached members, b_i in (-1, 1): a contrast between members when the signs differ."""
     weight = mask.to(values.dtype)
     numerator = (signed_member_weight * values * weight).sum(dim=-1)
-    return numerator / (signed_member_weight.abs() * weight).sum(dim=-1).clamp_min(1e-6)
+    return numerator / (signed_member_weight.abs() * weight).sum(dim=-1).clamp_min(1e-3)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -329,7 +341,8 @@ class ModuleReadout(nn.Module):
             raise ValueError(f"readout must be one of {READOUTS}, not {readout!r}")
         self.readout = readout
         self.num_node_types = num_node_types
-        self.statistics = MIXTURE_STATISTICS + (WEIGHTED_STATISTICS if readout != "menu" else ())
+        self.uses_member_weights = readout in READOUTS_WITH_MEMBER_WEIGHTS
+        self.statistics = MIXTURE_STATISTICS + (WEIGHTED_STATISTICS if self.uses_member_weights else ())
         gap = CrossRelationAggregator.warm_start_gap(settings.initial_mean_weight, len(self.statistics), "entmax",
                                                      entmax_exponent=settings.entmax_starting_exponent)
         initial_logit = torch.zeros(num_modules, len(self.statistics))
@@ -339,16 +352,20 @@ class ModuleReadout(nn.Module):
         self.log_power_mean_exponent = nn.Parameter(torch.zeros(num_modules))
         self.readout_weight = nn.Parameter(torch.ones(num_modules))
         self.readout_bias = nn.Parameter(torch.zeros(num_modules))
+        # added to the logit when any member is reached; see "The reached offset" in the module docstring
+        self.reached_offset = None if readout == "menu_without_reached_offset" else nn.Parameter(torch.zeros(num_modules))
         self.link_logit = nn.Parameter(torch.zeros(num_modules))
         self.leak_logit = nn.Parameter(torch.zeros(num_modules))
         convolution_width = settings.convolution_hidden if readout == "menu_member_weights_and_convolution" else 0
-        if readout != "menu":
+        if self.uses_member_weights:
             self.member_weight_network = nn.Sequential(nn.Linear(num_node_types + 2 + convolution_width, settings.member_weight_hidden),
                                                        nn.Tanh(), nn.Linear(settings.member_weight_hidden, 1))
             with torch.no_grad():  # starts every member at weight 1
                 self.member_weight_network[-1].weight.mul_(0.01)
                 self.member_weight_network[-1].bias.fill_(math.log(math.e - 1.0))
-            self.signed_type_weight_logit = nn.Parameter(torch.zeros(num_node_types))
+            # small and nonzero: at exactly zero the signed weighted mean is 0 / floor and its gradient is degenerate,
+            # which is how the first run of 30 November 2026 started it
+            self.signed_type_weight_logit = nn.Parameter(0.5 * torch.randn(num_node_types))
         if convolution_width:
             input_width = num_node_types + 2
             self.self_maps = nn.ModuleList([nn.Linear(input_width if layer == 0 else convolution_width, convolution_width)
@@ -386,7 +403,7 @@ class ModuleReadout(nn.Module):
         if self.readout == "menu_member_weights_and_convolution":
             values, hidden = self.convolved(values, reached, member_type, member_adjacency)
         computed = [masked_statistic(values, reached, statistic, power_exponent) for statistic in MIXTURE_STATISTICS]
-        if self.readout != "menu":
+        if self.uses_member_weights:
             weight_input = self.type_features(values, member_type)
             if hidden is not None:
                 weight_input = torch.cat([weight_input, hidden], dim=-1)
@@ -398,7 +415,10 @@ class ModuleReadout(nn.Module):
         return (stacked * self.mixture_weight()[None]).sum(dim=-1)
 
     def activation_logit(self, values: Tensor, reached: Tensor, member_type: Tensor, member_adjacency: Tensor) -> Tensor:
-        return self.readout_weight * self.pooled(values, reached, member_type, member_adjacency) + self.readout_bias
+        logit = self.readout_weight * self.pooled(values, reached, member_type, member_adjacency) + self.readout_bias
+        if self.reached_offset is not None:
+            logit = logit + self.reached_offset * reached.any(dim=-1).to(logit.dtype)
+        return logit
 
     def symptom_probability(self, activation_logit: Tensor) -> Tensor:
         link, leak = torch.sigmoid(self.link_logit), torch.sigmoid(self.leak_logit)
