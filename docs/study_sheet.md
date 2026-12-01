@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is the version that is kept current; this file is its Markdown copy, refreshed in place by exporting it again (last from revision 197, 25 November 2026; on 27 November 2026 the two lines naming the physiological adherence review were changed in place to its path under `docs/records/2026-10/`, as revision 198 of the doc changed the caption they copy). The text is the doc's own Markdown export; the 25 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is the version that is kept current; this file is its Markdown copy, refreshed in place by exporting it again (last from revision 210, 1 December 2026). The text is the doc's own Markdown export; the 26 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Oct 25, 2026 · @Bryan Nova
 
@@ -63,7 +63,7 @@ As built, the model is four learned transforms around one linear loop: input wei
 
 *encoder, as decided · decision 9.81 and amendment items 37e, 37f, 37g and 40, registered 23 and 24 Nov 2026, not built; the search for other steady states is decision 9.138, deferred*
 
-Key: B perturbations, P seeds per perturbation, N nodes, R relations, Q cell classes, C propagation channels (Q × channels per class), D state channels, F node feature columns, M pathway modules, S symptoms. Under `forward_cone` each seed is propagated as its own column with its own divisor; that is exact only because everything inside the loop is linear in the input. That holds as built. Under item 37f (not built) saturation sits inside the loop, and the forward\_cone rule is withdrawn in the commit that builds the root-finder.
+Key: B perturbations, P seeds per perturbation, N nodes, R relations, Q cell classes, C propagation channels (Q × channels per class), D state channels, F node feature columns, M pathway modules, S symptoms. Under `forward_cone` each seed is propagated as its own column with its own divisor; that is exact only because everything inside the loop is linear in the input. That holds as built. Under item 37f (not built) saturation sits inside the loop, and the forward\_cone rule is withdrawn in the commit that puts saturation inside the loop (decision 9.157).
 
 ![models/noisy_or_pathway_module_model.py and configs/registered_rules.json on main at f54e3e9](study_sheet_figures/06_noisy_or_head.png)
 
@@ -95,15 +95,15 @@ The resting input is the part worth dwelling on. Under the old `total_in_degree`
 
 ### How the modules work
 
-A module is a set of nodes the fit chooses, through a gate per node pushed toward zero, so most nodes end up in no module. Nothing anchors a module to a known pathway: the 16 curated pathway modules in `docs/curated_pathway_modules.csv` are a comparison table, not the model's starting point.
+A module is a set of nodes the fit chooses, through a gate per node pushed toward zero, so most nodes end up in no module. Nothing anchors a module to a known pathway: the 16 curated pathway modules in `docs/curated_pathway_modules.csv` are a comparison table, not the model's starting point. As decided (9.158, adopted 30 November 2026, not built), the gates go: each epoch a module grows from a seed through connected nodes whose responses across the training perturbations match it, so membership has no parameter of its own.
 
 ![noisy_or_pathway_module_model.py on main, --num-modules default 8; sufficiency from docs/records/2026-10/physiological_adherence_review.md section 13](study_sheet_figures/09_modules.png)
 
 *noisy_or_pathway_module_model.py on main, --num-modules default 8; sufficiency from docs/records/2026-10/physiological_adherence_review.md section 13*
 
-![modules, as decided · decision 9.119 ruled 7 Nov 2026 (option 2), not built; design questions open](study_sheet_figures/09b_modules_as_decided.png)
+![modules, as decided · decision 9.158, adopted 30 Nov 2026 in place of 9.119's option 2, not built; seeds, pruning, matching and the stopping window open](study_sheet_figures/09b_modules_as_decided.png)
 
-*modules, as decided · decision 9.119 ruled 7 Nov 2026 (option 2), not built; design questions open*
+*modules, as decided · decision 9.158, adopted 30 Nov 2026 in place of 9.119's option 2, not built; seeds, pruning, matching and the stopping window open*
 
 This is where the nosology would come from, and also where the clearest negative result sits. Modules overlap, so two symptoms become related when one module explains both. But the sufficiency test found the own-ablation interval excluding zero in 0 of 62 symptom-module rows, so no module yet explains any symptom on its own, which is the premise of the noisy-OR form failing on its own terms. Every symptom is also a monotone function of the same 8 activations, so untrained symptoms rank the perturbations identically, at correlation 1.000000.
 
@@ -131,21 +131,27 @@ Three caveats on reading that. These are development pilots, and `docs/generated
 
 Counting the defaults makes the model's shape plain: the physiology is almost parameter-free and the head is almost all of the budget.
 
-![counts derived from the argument defaults in experiments/run_main_model.py and the shapes in models/; not read off a trained run](study_sheet_figures/12_parameter_count.png)
+![counts derived from the argument defaults in experiments/run_main_model.py and the shapes in models/; not read off a trained run](study_sheet_figures/12_parameter_count_as_built.png)
 
 *counts derived from the argument defaults in experiments/run_main_model.py and the shapes in models/; not read off a trained run*
 
-Two things follow. The operator's 476 gains (28 relations × 17 channels) are each shared by every edge of their relation, which is the "one global ratio" problem of the adherence review: one elasticity per relation cannot raise one metabolite and lower another through the same relation pair. And the module supports are the only per-node parameters in the model, which sits oddly beside the design rule that parameters are "never per node, since a per-node parameter is memorisation that cannot transfer to a held-out gene". The held-out split is over perturbations rather than nodes, so a node's gate is still trained by every other perturbation that reaches it; I have not found a document that works that through, so treat it as a question to put rather than a fault to report.
+Two things follow. The operator's 476 gains (28 relations × 17 channels) are each shared by every edge of their relation, which is the "one global ratio" problem of the adherence review: one elasticity per relation cannot raise one metabolite and lower another through the same relation pair. And the module supports are the only per-node parameters in the model, which sits oddly beside the design rule that parameters are "never per node, since a per-node parameter is memorisation that cannot transfer to a held-out gene". The held-out split is over perturbations rather than nodes, so a node's gate is still trained by every other perturbation that reaches it; I have not found a document that works that through, so treat it as a question to put rather than a fault to report. Under 9.158 (adopted 30 November 2026, not built) the question lapses: the supports go, and the model then has no per-node parameter.
+
+![parameters, as decided · 9.158 (6) to (19), ruled 30 Nov and 1 Dec 2026, and items 37f to 37h, registered 23 Nov; not built; counted from the shapes at 8 modules on the sizes of the as-built chart](study_sheet_figures/12a_parameter_count_as_decided.png)
+
+*parameters, as decided · 9.158 (6) to (19), ruled 30 Nov and 1 Dec 2026, and items 37f to 37h, registered 23 Nov; not built; counted from the shapes at 8 modules on the sizes of the as-built chart*
+
+As decided, the supports go and the head's module part, the attention and the links, comes to 895 at 8 modules, with 43 more for each further module; the node gate's 5,216 becomes the largest block, and the total is about 7,232 against 405,908 as built.
 
 ![effective parameters, as built with the decided changes in its key · counted from the code on main at e170c31f and the v5 graph of 5 Nov 2026; no fitted model; methods from the Fable pass of 17 Nov 2026](study_sheet_figures/12b_effective_parameters.png)
 
 *effective parameters, as built with the decided changes in its key · counted from the code on main at e170c31f and the v5 graph of 5 Nov 2026; no fitted model; methods from the Fable pass of 17 Nov 2026*
 
-The labels reach the encoder only through the module activations, so whatever the parameter values, the predictions can move in at most 19,927 independent directions of the 405,908 nominal parameters. The two counts a fit would give, the open gates and the learning coefficient, wait on a trained run, and they answer a different question from the bounds. The nominal count predates the reach rule switched on 24 November 2026 (decision 9.150, amendment item 39), which holds at 0 the supports of nodes fewer than two training seeds can reach (8 × 8,791 on the v5 training rows of fold 0); the bound of 19,927 does not depend on it, and the nominal count is recounted at the next measurement.
+The labels reach the encoder only through the module activations, so whatever the parameter values, the predictions can move in at most 19,927 independent directions of the 405,908 nominal parameters. The two counts a fit would give, the open gates and the learning coefficient, wait on a trained run, and they answer a different question from the bounds. The nominal count predates the reach rule switched on 24 November 2026 (decision 9.150, amendment item 39), which holds at 0 the supports of nodes fewer than two training seeds can reach (8 × 8,791 on the v5 training rows of fold 0); the bound of 19,927 does not depend on it, and the nominal count is recounted at the next measurement. Under 9.158 (adopted 30 November 2026, not built) the 398,672 support gates go and the number of modules is no longer fixed, so the nominal count and the bound are both recounted once it is built. Under its rulings of 1 December 2026 a module then costs a query of two numbers, a scale and a bias plus its open links, and the relieves half goes.
 
 ### What each quantity means
 
-Read top to bottom, this is the diagrams' data flow. Shapes use the key above; "arbitrary units" means the scale is set by the input magnitude and the learned weights, so only sign and ratios carry meaning. The table describes the built encoder. Under item 37f (not built) the gains lose their 0.9 cap, and b and the pH weight act inside the loop.
+Read top to bottom, this is the diagrams' data flow. Shapes use the key above; "arbitrary units" means the scale is set by the input magnitude and the learned weights, so only sign and ratios carry meaning. The table describes the built encoder. Under item 37f (not built) the gains lose their 0.9 cap, and b and the pH weight act inside the loop. Under 9.158 (adopted 30 November 2026, not built) z is no longer learned: modules grow each epoch from response profiles, a is read by an attention over the members a perturbation reaches, with a query of two numbers per module (ruled 1 December 2026 in place of a learned mix of five statistics), each link can be exactly zero, the relieves links and leaks go, and the description length counts members and open links.
 
 | Quantity | Meaning | In biological terms | Range or units |
 | --- | --- | --- | --- |
@@ -178,7 +184,7 @@ Read top to bottom, this is the diagrams' data flow. Shapes use the key above; "
 | description length | Expected number of active support nodes plus the sum of link probabilities: the cost of a larger model | None: a parsimony preference for fewer mechanisms, each with fewer molecules | count |
 | loss | Negative log-likelihood of the labels plus the description length | None: a fitting criterion | scalar |
 
-The modules are the candidate units of the nosology: a module is a set of nodes (z) tied to a set of symptoms (link), so two symptoms share a module when the same mechanism explains both.
+The modules are the candidate units of the nosology: a module is a set of nodes (z as built; grown each epoch from response profiles under 9.158) tied to a set of symptoms (link), so two symptoms share a module when the same mechanism explains both.
 
 ### Equations
 
@@ -188,7 +194,7 @@ Each row gives the formula, what its symbols mean and the file on `main` that de
 | --- | --- | --- | --- |
 | Fixed point | h ← (1−d)·h + d·(Σ\_r g\_r·S\_r·h + u) | d damping 0.5, g\_r relation gain, S\_r signed adjacency, u sustained input; as built. Item 37f (not built) replaces this damped iteration with a root-finder and puts saturation inside the update | [linear\_response\_encoder.py](https://github.com/TimeDelta/perturbation-symptom-modules/blob/main/mechanistic_pathway_learning/models/linear_response_encoder.py) |
 | Contraction bound | \|g\_r\| ≤ 0.9, and each row of Σ\_r \|S\_r\| ≤ 1 | what guarantees one fixed point, as built. Item 37f (not built) removes the 0.9 clamp, so several steady states are possible; item 40 reads the one reached from rest as the exposure rises, and the search for the others, decision 9.138, is deferred | [linear\_response\_encoder.py](https://github.com/TimeDelta/perturbation-symptom-modules/blob/main/mechanistic_pathway_learning/models/linear_response_encoder.py) |
-| Forward-cone divisor | row × (total ÷ cone divisor) | the cone divisor counts only in-edges the seed can reach; the registered normalisation rule as built, withdrawn in the commit that builds item 37f's root-finder | [forward\_cone\_divisor.py](https://github.com/TimeDelta/perturbation-symptom-modules/blob/main/mechanistic_pathway_learning/models/forward_cone_divisor.py) |
+| Forward-cone divisor | row × (total ÷ cone divisor) | the cone divisor counts only in-edges the seed can reach; the registered normalisation rule as built, withdrawn in the commit that puts item 37f's saturation inside the loop (decision 9.157) | [forward\_cone\_divisor.py](https://github.com/TimeDelta/perturbation-symptom-modules/blob/main/mechanistic_pathway_learning/models/forward_cone_divisor.py) |
 | Limiting-step bottleneck | b = max over routes of min over nodes | per cell class, on the unsigned structure, applied after the loop (`class_bottleneck`), as built; item 37f (not built) moves it inside the loop | [linear\_response\_encoder.py](https://github.com/TimeDelta/perturbation-symptom-modules/blob/main/mechanistic_pathway_learning/models/linear_response_encoder.py) |
 | Compartment pH weight | ΔpH = −log10(1 + s·δ), w = exp(−(ΔpH/width)²) | s sensitivity (never calibrated, so ≈ 1), δ proton deviation; applied after the loop as built, inside it under item 37f (not built) | [compartment\_ph.py](https://github.com/TimeDelta/perturbation-symptom-modules/blob/main/mechanistic_pathway_learning/graph/compartment_ph.py) |
 | Module activation | a\_m = sigmoid(Σ\_n z\_mn·field\_n·r\_m + c\_m) | z support, r readout vector, c bias | [noisy\_or\_pathway\_module\_model.py](https://github.com/TimeDelta/perturbation-symptom-modules/blob/main/mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py) |
@@ -351,7 +357,7 @@ Eight cases need a nonlinearity; the in-loop aggregators stay safe only because 
 
 ### 4. Forward-cone normalisation
 
-Each edge is divided by its destination's in-degree over all relations, counting only edges whose source the seed can reach. The divisor is therefore per seed and computed inside the loop. This is the registered normalisation rule as built; it leaves the registered rules in the commit that builds item 37f's root-finder. Two combinations are refused rather than handled: the `softmax_mixture` aggregator and edge gates.
+Each edge is divided by its destination's in-degree over all relations, counting only edges whose source the seed can reach. The divisor is therefore per seed and computed inside the loop. This is the registered normalisation rule as built; it leaves the registered rules in the commit that puts item 37f's saturation inside the loop (decision 9.157). Two combinations are refused rather than handled: the `softmax_mixture` aggregator and edge gates.
 
 ### 5. The counted-once positive-unlabelled likelihood
 
