@@ -184,6 +184,9 @@ against them before it is acted on.
   **A work PubMed does not hold** (a classic statistics paper, a proceedings chapter, a journal outside MEDLINE) takes
   its fields from Crossref, confirmed against OpenAlex, and its `note` names those two indexes (the owner, 24 November
   2026, "Item 15: yes to all", on that proposal from the Fable verification of item 15's literature pass).
+  **A conference paper Crossref does not hold either** takes its fields from the proceedings' own page, confirmed
+  against OpenAlex, and its `note` names both (the owner, 1 December 2026: "4-5. yes", on that proposal after Crossref
+  held no record for the NeurIPS 2020, PMLR 97 and ICLR 2023 papers a Fable pass read that day).
 - **The PubMed connector's full-text tool is a permitted route to an article's full text** (the owner, 24 November
   2026, "Item 15: yes to all", answering whether it counts as one after NCBI's E-utilities refused
   `experiments/read_public_page.py` by its robots file). The reader's other limits hold, and what is read is saved

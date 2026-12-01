@@ -5,6 +5,9 @@ measurement whether the reduce of 9.158 (2), a learned sparse mixture of five st
 members, limits what a module can mean, and whether member weights or a convolution among members recover module
 functions the menu cannot. Nothing here is measured on the project's graph: the graph, the fields and the modules are
 synthetic, so a result says what each readout can recover in principle and not what it recovers on v5.
+On 1 December 2026 decision 9.158 (19) replaced the menu by the attention of (18), one query of two numbers per
+module over its reached members; this script does not implement that attention, its results on the menu stand as
+history, and the planted check of (18) is owed.
 
 What is planted (one world per seed):
   - a Watts-Strogatz ring with rewired shortcuts and signed edges, and a node type drawn at random for every node;

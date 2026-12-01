@@ -1,0 +1,26 @@
+# Progress log
+
+- start: folder created. Next: read reader script usage, then arXiv 2006.15055.
+- 14:54Z read via experiments/read_public_page.py (all saved in pages/ with .json sidecars):
+  - arxiv.org/abs/2006.15055 -> 9451741ce1c27f67.html; arxiv.org/pdf/2006.15055v2 -> ff310f9ee610ce0b.pdf (+.txt)
+  - NeurIPS proceedings abstract page -> 7c6379b0783b2c82.html; proceedings PDF -> 7c1709f3be36e2d2.pdf (+.txt)
+  - PMLR v97 lee19d page -> b6a87ffbc62d4710.html; PDF -> 965aee34a80935c7.pdf
+  - ACL Anthology N19-1357 -> 013705a1fcb41c63.html, PDF 3750735a8bfd5f7d.pdf; D19-1002 -> 7609d1c13b450b2b.html, PDF 874e427b9a56ce57.pdf
+  - arxiv.org/abs/2210.08990 (Jia et al.) -> 1482457f0fb7c199.html; PDF 2fb43cc4f8aeed95.pdf
+  - REFUSALS: openreview.net/forum?id=_-FN9mJsgg redirected to /challenge (human check; saved file c0313d46... is the challenge page only, not the forum); dblp.org search API answered HTTP 202 human check twice. Both respected.
+  - Next: extract quotes from the texts; Crossref + OpenAlex for bib fields; second venue source for Jia (iclr.cc / OpenReview API).
+- Slot attention (NeurIPS proceedings PDF text 7c1709f3be36e2d2.txt): found quotes for init (shared learnable mu, sigma; Alg. 1), softmax axis='slots', weighted mean eq. 2, GRU + optional residual MLP, T=3, Proposition 1 (perm. invariance wrt inputs, equivariance wrt slots), K fixed in training "for easier batching", K=7 -> 11 at test. Abstract: "These slots are exchangeable". Related work says Set Transformers use "learned per-element initialization".
+- Set Transformer (PMLR PDF, reading-order text 965aee34a80935c7.flow.txt): PMA_k(Z)=MAB(S, rFF(Z)), "learnable set of k seed vectors"; Att = omega(QK^T)V "weighted sum of V"; scaled softmax; axis not named explicitly. Next: MAB definition, then Jain & Wallace.
+- Jain & Wallace (ACL Anthology PDF 3750735a8bfd5f7d.flow.txt): setting = encoder (BiRNN predominantly; also CNN and 'average embedding' feed-forward projection) -> ONE attention layer h_alpha = sum_t alpha_t h_t -> dense layer. Claims quoted. Found: correlation with LOO ~0.375 higher for average (feed-forward) encoder; conclusions hedged "at least for RNN encoders". No transformer / multi-layer attention tested.
+- Wiegreffe & Pinter (874e427b9a56ce57.flow.txt): single-layer BiLSTM + additive attention, binary classification only; diagnostic MLP. Next: quote sections, then Jia et al. 2023.
+- Jia et al. arXiv 2210.08990v2 (abs page 1482457f0fb7c199.html, PDF text 2fb43cc4f8aeed95.flow.txt): arXiv comment "Published as a conference paper at ICLR 2023"; quotes on random init vs learnable queries and concept binding found.
+- Crossref (api.crossref.org, saved 96b855e0ea4dde81.txt, 7d6d2b29dd18b002.txt): DOIs for N19-1357 (pp. 3543-3556) and D19-1002 (pp. 11-20). Crossref bibliographic search found NO record for Slot Attention (NeurIPS 2020), Set Transformer (PMLR 97) or Jia et al. (ICLR 2023) (cde92aa7..., ecf3fc45..., 53ca6f37...). OpenAlex has all five (37b28e85..., b1516e16..., 52d060a3..., 82b28ca8..., 8ab351f4...).
+- REFUSALS (more): dblp.org/rec/conf/iclr/JiaLH23.html HTTP 202 human check; api2.openreview.net returned "Verifying your browser" challenge page (file d27885f0a231c618.html is the challenge page, NOT content; likewise c0313d46... for openreview.net). iclr.cc virtual 2023 paper list (282c786cb0447c93.html) lists the Jia paper at /virtual/2023/poster/11686.
+- Next: iclr.cc poster page; Kipf et al. 2022 for a second identity statement; McFee et al. 2018 for Q5.
+- iclr.cc/virtual/2023/poster/11686 (093014f4f2cf3bb5.html): "ICLR Poster", creditText "ICLR 2023", authors Jia, Liu, Huang. Second venue source for Jia et al.
+- Kipf et al. 2022 arXiv 2111.12594 (d74e503da0a2f550.html, ac7cae9602bf0e3b.pdf, kipf.flow.txt): "the ordering of the slots carries no information"; "regular cross-attention ... normalized over the inputs" vs slot attention "over the output (i.e. the slots)". arXiv comment "Published at ICLR 2022".
+- McFee et al. 2018 arXiv 1804.10070v2 (b0729fd3735ad8fd.html, 70b4c7323683e80c.pdf, mcfee.flow.txt): auto-pool alpha=0 mean, alpha=1 softmax, alpha->inf max. OpenAlex (68a07788e394ed46.txt): IEEE/ACM TASLP 26(11):2180-2193, doi 10.1109/taslp.2018.2858559. Crossref answered 429 twice (transient; to retry).
+- No text addressed to an AI assistant on any page read. (arXiv abs pages carry a hidden honeypot link "arxiv.org/IgnoreMe"; not followed.)
+- Next: write report sections and table; retry Crossref for McFee once.
+- 15:00Z Crossref 10.1109/TASLP.2018.2858559 read on third try (pages/fd73b5d49ec03c53.txt): matches OpenAlex.
+- Report complete: sections 0-7 written in report.md. Repository untouched (git status clean of my changes). DONE.

@@ -1013,6 +1013,18 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-11/planted_module_readouts_reading_2026-11-30.md"
     },
+    "docs/records/2026-12/slot_attention_sources_2026-12-01.md": {
+      "class": "record",
+      "recorded": "2026-12-01",
+      "append_only": true,
+      "what": "a Fable source check, with quotes, of the claims behind decision 9.158 (18): slot attention draws its slots from one shared distribution and has them compete for inputs, Set Transformer's pooling uses learned seed queries, learned per-slot queries bind identity only loosely, and the attention-as-explanation papers test one attention pooling over an encoder, with weights a weak guide over contextual encoders; draft bibliography entries; its saved pages are untracked"
+    },
+    "docs/records/2026-12/slot_attention_sources_2026-12-01.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-01",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/slot_attention_sources_2026-12-01.md"
+    },
     "docs/records/2026-11/anticholinergic_indications_faers_2026-11-07.md": {
       "class": "record",
       "recorded": "2026-11-07",

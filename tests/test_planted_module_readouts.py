@@ -1,6 +1,7 @@
 """Checks of experiments/run_planted_module_readout_test.py, the planted test of decision 9.158's module readout.
 
-The test is only evidence about 9.158's menu if its statistics are the menu's, so the first check feeds the same
+The test is only evidence about 9.158's menu (replaced by the attention of 9.158 (19) on 1 December 2026; the
+results stand as history) if its statistics are the menu's, so the first check feeds the same
 values to the experiment's masked statistics and to the encoder's CrossRelationAggregator (members standing in for
 relations) and requires the same answer.
 """
