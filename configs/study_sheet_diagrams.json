@@ -415,7 +415,7 @@
     },
     "15448121-6479": {
       "title": "Almost every parameter is module membership",
-      "state": "built_and_decided",
+      "state": "built",
       "depicts": {
         "decisions": [
           "9.119",
@@ -455,7 +455,53 @@
         "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a"
       },
       "checked": "2026-12-01",
-      "checked_at_commit": "d1be6b9"
+      "checked_at_commit": "3ae9c1e",
+      "partner": "a93e9443-3774"
+    },
+    "a93e9443-3774": {
+      "title": "Parameters, as decided (9.158; items 37f to 37h)",
+      "state": "decided",
+      "depicts": {
+        "decisions": [
+          "9.119",
+          "9.16",
+          "9.81",
+          "9.90",
+          "9.150",
+          "9.158"
+        ],
+        "files": [
+          "mechanistic_pathway_learning/models/linear_response_encoder.py",
+          "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+          "experiments/run_main_model.py",
+          "experiments/run_main_model_batch.py"
+        ],
+        "items": [
+          "37f",
+          "37g",
+          "37h",
+          "39"
+        ]
+      },
+      "fingerprints": {
+        "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
+        "decision:9.16": "5ea908dc33e97c3369abb50eaf2d334c729aa4778ecd7d53f82640220e36ce4e",
+        "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
+        "decision:9.90": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
+        "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
+        "decision:9.158": "cb977f6089988f1a401a4602a6767feae7bb3b2c2839b54272164b4041fcf0c1",
+        "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
+        "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
+        "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
+        "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
+        "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
+        "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af",
+        "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a"
+      },
+      "checked": "2026-12-01",
+      "checked_at_commit": "3ae9c1e",
+      "partner": "15448121-6479"
     },
     "e45d7aa9-175e": {
       "title": "Robustness and exploratory arms",
@@ -1372,6 +1418,39 @@
       },
       "checked": "2026-11-30",
       "checked_at_commit": "84258e9"
+    },
+    "mtp7zsmsxgy.47359": {
+      "title": "the parameter count as decided",
+      "depicts": {
+        "decisions": [
+          "9.119",
+          "9.150",
+          "9.158"
+        ],
+        "files": [
+          "mechanistic_pathway_learning/models/linear_response_encoder.py",
+          "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+          "experiments/run_main_model.py"
+        ],
+        "items": [
+          "37f",
+          "37g",
+          "37h"
+        ]
+      },
+      "fingerprints": {
+        "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
+        "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
+        "decision:9.158": "cb977f6089988f1a401a4602a6767feae7bb3b2c2839b54272164b4041fcf0c1",
+        "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
+        "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
+        "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
+        "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
+        "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
+      },
+      "checked": "2026-12-01",
+      "checked_at_commit": "3ae9c1e"
     },
     "mtp7zsmsxgy.37586": {
       "title": "directions the labels see",
