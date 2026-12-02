@@ -277,6 +277,12 @@ a session starts works this way, and its brief says so:
   an entry declares, an entry lists every decision row, amendment item (`items`, by id such as "37f", fingerprinted
   by the item's own text) and code file its diagram or passage depicts, and a diagram or passage that is added or
   redrawn has its entry checked against what it shows in the same turn.
+- **Layout defects in the owner's docs and artifacts are fixed without asking** (the owner, 2 December 2026: "feel
+  free to just fix things like text running over a box in the future", and on the scope: "yes, all docs and
+  artifacts"). A defect of drawing alone (words running over a box's border or cut off at the frame's edge, labels
+  overlapping, an arrow through a name) is fixed and published when it is found, and the reply says what was fixed.
+  A line break that keeps every word is layout; rewording a label to make it fit is not. A change to what a diagram,
+  passage or page says still goes in as a suggestion or waits for the owner.
 - **A new decision id is the next one free on every branch, not only on the current one** (21 October 2026, after
   9.77 and 9.78 were given to different decisions on two open branches). Before taking an id, fetch and read the
   highest id any branch holds:
