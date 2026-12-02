@@ -3390,7 +3390,7 @@ are built, which is what decision 9.129 left owed and what the owner asked for; 
 `[P n]` and every rule still unsettled is an `[R n]`, so no reader need infer which. It changes no registered rule:
 `configs/registered_rules.json` holds the same twelve rules it held before, which was checked and not assumed, so the
 commit that registers this item carries no `Amends:` trailer; the `normalisation` rule's withdrawal belongs to the
-commit that builds 37f's root-finder, as 37f says. It changes no model, head, threshold, split or level: items 25, 33
+commit that builds 37f's root-finder, as 37f says. (Moved by decision 9.157, 30 November 2026, to the commit that puts saturation inside the loop, since a linear map without the divisor can have no stable state.) It changes no model, head, threshold, split or level: items 25, 33
 and 34 stand word for word, the order H1 then H2 and P1 stands, and the tested model is unchanged until the amendment
 37f's build will need. It is outcome-blind: no lockbox has been drawn, decision 1.1 being open and waiting on the
 owner's go-ahead, so no confirmatory result existed to see. **Seven decisions are recorded with it and are not part of
@@ -3880,7 +3880,7 @@ which the model does not hold; that is a registered limitation.
 (6) **What this replaces in 37f.** 37f (7)'s readout: the root-finder's search for several steady states of the full
 perturbation and the noisy-OR across the stable ones. 37f (1) to (6) stand: saturation, the floor, the headroom and its
 fallback, the clamp removed, and the bottleneck and pH ceiling inside the loop. The `forward_cone` rule still leaves
-`configs/registered_rules.json` in the commit that builds the solver, as 37f says.
+`configs/registered_rules.json` in the commit that builds the solver, as 37f says. (Moved by decision 9.157, 30 November 2026, to the commit that puts saturation inside the loop, since a linear map without the divisor can have no stable state.)
 
 (7) **Before the build**, as for 37f: decision 9.81's four counts and the positive-feedback cycle count on the v5
 rebuild; the scoping of sourced headrooms; 37e's `[P 13]`; a pilot on a small planted network, with one branch of a
