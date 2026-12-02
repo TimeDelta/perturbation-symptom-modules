@@ -374,3 +374,55 @@ Next: rebase onto local `main` (`e8bccb2`).
 - Measured on the way, for the record: the settled state is 1.1e-3 from the fixed point (relative, whole state; per node
   at most 1.9e-3), against the converged transient at round 2000. The settle test bounds the change of one damped round,
   not the distance to the fixed point; this is a number for part 2's placeholder, not read here.
+
+## Step 7 (2 December 2026): the gain-0.85 run, the owner's ruling on the format, and a correction
+
+- **The gain-0.85 run** (`docs/drafts/root_finder_measurement_gain085_2026-12-02.json`, to move to `docs/generated/`):
+  the same synthetic graph and code `341e044` as step 5c, with every relation's gain at 0.85. Reference: float64, 56
+  evaluations, 775,126 entries reached.
+
+  | solver (whole encoder in the format named) | evaluations | forward s | forward+backward s | largest abs | largest rel | median rel | reach disagreements |
+  |---|---|---|---|---|---|---|---|
+  | damped iteration before the build (float32) | 13 rounds | 5.4 | 8.5 | 1.4e-3 | 29.8 | 0.089 | 93 |
+  | root-finder float32, atol 1e-12 | 58 + 0 | 32.5 | 44.4 | 5.8e-8 | 6.0e-5 | 2.6e-7 | 0 |
+  | root-finder float32, atol 1e-10 | 31 + 0 | 17.0 | 25.3 | 5.8e-8 | 1.4e-3 | 1.4e-6 | 2 |
+  | root-finder float32, atol 1e-9 | 24 + 0 | 12.6 | 20.1 | 5.8e-8 | 4.1e-3 | 7.5e-6 | 11 |
+  | root-finder float32, atol 1e-8 | 20 + 0 | 8.4 | 17.5 | 9.4e-8 | 2.8e-2 | 4.2e-5 | 52 |
+  | root-finder float32, atol 1e-7 | 18 + 0 | 8.8 | 19.2 | 4.8e-7 | 0.20 | 3.5e-4 | 77 |
+  | root-finder float64, atol 1e-12 | 30 + 0 | 34.1 | 56.1 | 7.5e-9 | 1.1e-4 | 6.7e-8 | 0 |
+  | root-finder float64, atol 1e-10 | 25 + 0 | 29.2 | 46.7 | 7.5e-9 | 1.3e-3 | 1.1e-6 | 3 |
+  | root-finder float64, atol 1e-9 | 23 + 0 | 25.4 | 46.3 | 1.6e-8 | 5.5e-3 | 7.2e-6 | 12 |
+  | root-finder float64, atol 1e-8 | 20 + 0 | 22.8 | 41.7 | 9.6e-8 | 3.0e-2 | 4.4e-5 | 56 |
+  | root-finder float64, atol 1e-7 | 18 + 0 | 20.2 | 38.4 | 4.8e-7 | 0.20 | 3.5e-4 | 75 |
+
+  Every root-finder setting settled within Anderson mixing, no warning; every adjoint took 18 evaluations. Peak memory
+  rise, float32 forward and backward: damped iteration 3,148 MB, root-finder (atol 1e-12) 1,480 MB. Anderson mixing's
+  58 evaluations at float32, atol 1e-12, are 2 under the cap of 60.
+- **The owner's ruling, relayed by the coordinator** (2 December 2026): "(b) float64 and keep 1e-10", asked whether to
+  raise 9.158 (3)'s reach threshold to 1e-7 in float32 or to solve in float64 and keep 1e-10. Built: `DEFAULT_SOLVE_DTYPE
+  = torch.float64`, the constructor's `solve_dtype`, the trainer's `--solve-dtype` (float64, float32 or parameters).
+  The solve casts the input to float64, so every state the map reads and writes, Anderson's history, the settle test
+  and the adjoint are in float64; the coefficients are computed in the parameters' format and promoted; the stored
+  adjacency is cast for the sparse product, and gated values likewise; the response is cast back to the parameters'
+  format at the end of `response()`, after the seed-column sum, the bottleneck and the weights. A set number of rounds
+  stays in the parameters' format (bit for bit as before). The fallback's cap is raised from 60 to 300 (comment and
+  draft part 3 say why); Anderson's stays 60 (shared with message passing through `--max-propagation-steps`).
+- **Correction (2 December 2026, added after the fact; step 5b's entry is left as written).** Step 5b read the zero
+  node's 1.2e-8 in float32 as "the number format's" floor of the solve, "the float32 map has a fixed point there,
+  F(h) = h to the last bit". That reading was wrong about the cause. Measured on the branch with the float64 solve
+  (fixture `zero_node_encoder`, one thread): float32 parameters with a float32 solve, node 3 at 1.19e-8 (atol 1e-12)
+  and 1.2e-8 (atol 1e-10); float32 parameters with a float64 solve, 1.25e-8 at both; float64 parameters with a float64
+  solve, 4.9e-13 (zero nodes at most 1.3e-12) at atol 1e-12 and 1.0e-10 at atol 1e-10. The fixture is zero only for
+  gain_a = gain_b ** 2 exactly (0.36 and 0.6), which float32 gains cannot hold: under float32 parameters node 3's exact
+  value is about 1.25e-8, and the float64 solve finds it. So the floor was the parameters' rounding, not the solve's
+  arithmetic. A second fixture, `exact_zero_encoder` (two routes with gains a then b against b then a, zero for any
+  gains the parameters hold), separates the two: float32 solve 1.19e-8 after 110 evaluations, float64 solve exactly 0
+  after 5. The coordinator was told at once; they are holding the 9.157 record and putting the corrected cause to the
+  owner, and the parameters' format stays as it is unless the owner asks for float64 parameters.
+- Tests: `exact_zero_encoder` and `test_in_the_default_float64_solve_a_node_that_is_exactly_zero_settles_below_the_reach_threshold`
+  (float32 parameters, default solve: states float64, response float32, zero nodes below 1e-10); 
+  `test_the_solve_runs_in_float64_whatever_the_parameters_format` over the eight configurations (float32 parameters
+  against the whole encoder in float64: response within 1e-5 of the largest, gradients float32 and within 1e-4; solve
+  None reads float32 states; a set number of rounds stays float32); `test_the_solve_format_is_checked`;
+  `zero_node_encoder`'s docstring says what it reads under float32 parameters; the item-7 test checks the settled state
+  is float64 and compares the response after the cast.

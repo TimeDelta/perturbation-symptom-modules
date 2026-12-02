@@ -689,7 +689,9 @@ def test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took(mo
         one_more = solved["round"](state)
     assert settling.propagation_settled is True
     assert 1 < settling.propagation_steps_taken < 60  # it settles, and does so before the cap
-    assert torch.equal(settled.permute(1, 0, 2), one_more)  # the response is the round applied to the settled state
+    assert state.dtype == torch.float64  # the solve's format, whatever the parameters' (DEFAULT_SOLVE_DTYPE)
+    # the response is the round applied to the settled state, cast back to the parameters' format
+    assert torch.equal(settled.permute(1, 0, 2), one_more.to(settled.dtype))
     # another round changes the state by less than the tolerance, which is what settled means: at every node
     allowance = DEFAULT_FIXED_POINT_TOLERANCE * state.abs() + settling.fixed_point_absolute_tolerance
     assert bool(((one_more - state).abs() <= allowance).all())

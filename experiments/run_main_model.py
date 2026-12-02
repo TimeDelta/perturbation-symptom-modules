@@ -762,6 +762,7 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
                                         fixed_point_absolute_tolerance=arguments.fixed_point_absolute_tolerance,
                                         max_propagation_steps=arguments.max_propagation_steps,
                                         max_relaxation_steps=arguments.max_relaxation_steps,
+                                        solve_dtype=None if arguments.solve_dtype == "parameters" else getattr(torch, arguments.solve_dtype),
                                 class_weight_rule=arguments.class_weight_rule, input_weights=arguments.input_weights,
                                         **(compartment_ph_encoder_inputs(data) if arguments.compartment_ph else {}),
                                         **(calcium_store_encoder_inputs(data) if arguments.calcium_stores else {}),
@@ -2008,6 +2009,11 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-relaxation-steps", type=int, default=DEFAULT_MAX_RELAXATION_STEPS,
                         help="linear-response encoder: the cap on the plain relaxation the root-finder falls back to for a perturbation "
                              "Anderson mixing has not settled (decision 9.157)")
+    parser.add_argument("--solve-dtype", choices=["float64", "float32", "parameters"], default="float64",
+                        help="linear-response encoder: the number format the root-finder solves in, forward and backward, whatever the "
+                             "parameters' format; the response returns in the parameters' format. float64 is the default (the owner, 2 December "
+                             "2026: \"(b) float64 and keep 1e-10\", so that a node whose exact value is zero settles below decision 9.158 (3)'s "
+                             "reach threshold); 'parameters' solves in the parameters' format, as every run before then did")
     parser.add_argument("--propagation-channels", type=int, default=4, help="linear-response encoder: channels propagated with their own gains (time scales), expanded linearly to --node-state-dim")
     parser.add_argument("--cofactor-relations", action=argparse.BooleanOptionalAction, default=None,
                         help="linear-response encoder: give carrier edges (cofactor_edges.py) relations of their own, so their coupling gets learned gains. "
