@@ -66,6 +66,19 @@ def test_no_decision_row_has_an_unmatched_emphasis_marker():
     )
 
 
+UNESCAPED_PIPE = re.compile(r"(?<!\\)\|")
+
+
+def test_every_decision_row_has_exactly_three_cells():
+    """A `|` inside a cell must be written `\\|`, code spans included. Until 2 December 2026 five rows carried bare ones
+    (`<gene>|gain_of_function` in 8.5, `|E_Ca - V_rest|` in 9.113 and 9.129, `|v|` in 9.158 and 9.159), so a renderer
+    of GitHub's table syntax split them into extra cells, drops every cell past the third, and showed those rows cut
+    short at the first bare pipe and without their status."""
+    miscut = {identifier: len(UNESCAPED_PIPE.split(line.strip().strip("|"))) for _, identifier, line in decision_rows()
+              if len(UNESCAPED_PIPE.split(line.strip().strip("|"))) != 3}
+    assert not miscut, f"rows with a bare '|' inside a cell (id: cells): {miscut}; write it as '\\|'"
+
+
 def test_the_counter_keeps_a_bold_run_that_ends_in_a_code_span():
     """The bug that made five undamaged rows look unpaired: the code span was stripped to nothing, leaving a
     space-flanked marker that the arithmetic rule then discarded."""
