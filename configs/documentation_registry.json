@@ -1013,6 +1013,18 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-11/planted_module_readouts_reading_2026-11-30.md"
     },
+    "docs/records/2026-12/planted_head_checks_reading_2026-12-01.md": {
+      "class": "record",
+      "recorded": "2026-12-01",
+      "append_only": true,
+      "what": "a Fable reading of the planted checks of decision 9.158 (16) and (18) run on 1 December 2026: as built neither settles its ruling's question; check A's near-empty hard-concrete links are the training (the start and the cost from the first epoch), not the price; check B's flipped arm was scored against functions planted unflipped; a module's overall sign can reverse under churn; questions for the owner, answered in 9.159; its scripts and outputs are in the folder of the same name"
+    },
+    "docs/records/2026-12/planted_head_checks_reading_2026-12-01.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-01",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/planted_head_checks_reading_2026-12-01.md"
+    },
     "docs/records/2026-12/slot_attention_sources_2026-12-01.md": {
       "class": "record",
       "recorded": "2026-12-01",

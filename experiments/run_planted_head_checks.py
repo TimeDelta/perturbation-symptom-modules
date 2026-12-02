@@ -43,8 +43,9 @@ Check A, ruling (16): links that can be exactly zero.
       with that value too, in the JSON.) Started at the log alpha whose expected gate is sigmoid(-3), so both arms
       start at the same expected link.
     hard_concrete_links_from_half_open: the same, started at log alpha 0, where the expected gate is 0.5. This arm is
-      a sensitivity measurement of the start, which the rulings leave open; it is not one of the arms the check was
-      asked for.
+      a sensitivity measurement of the start, which the rulings of 1 December 2026 left open; it is not one of the arms
+      the check was asked for. (Since 2 December 2026 decision 9.159 (8) rules that the links start half open, log alpha
+      0, in the head and in the rerun of this check; the runs on 1 December 2026 were made before that ruling.)
   Description length: (11) counts a module's open links, and 9.158 proposes (1/2) log2 P bits per nonzero link for P
   training perturbations. In nats that is (1/2) log2(P) ln 2 = (1/2) ln P per link. The likelihood is the sum over
   the P x S training entries of the Bernoulli negative log likelihood, in nats; the cost is (1/2) ln P times the

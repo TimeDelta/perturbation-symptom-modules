@@ -1,0 +1,33 @@
+as_built_from_sigmoid_minus3 {'name': 'as_built_from_sigmoid_minus3', 'open': 4, 'open_planted': 4, 'recall': 0.11764705882352941, 'precision': 1.0, 'det_lik': 0.47627052664756775, 'det_objective': 0.47725525954142556, 'share_of_epochs_planted_link_has_likelihood_gradient_first100': 0.11970588484779}
+as_built_from_half_open {'name': 'as_built_from_half_open', 'open': 14, 'open_planted': 13, 'recall': 0.38235294117647056, 'precision': 0.9285714285714286, 'det_lik': 0.45838040113449097, 'det_objective': 0.46182696626299324, 'share_of_epochs_planted_link_has_likelihood_gradient_first100': 0.6155882433056832}
+from_half_open_8000_epochs {'name': 'from_half_open_8000_epochs', 'open': 14, 'open_planted': 13, 'recall': 0.38235294117647056, 'precision': 0.9285714285714286, 'det_lik': 0.4559502899646759, 'det_objective': 0.4593968550931782, 'share_of_epochs_planted_link_has_likelihood_gradient_first100': 0.6155882433056832}
+from_minus3_8000_epochs {'name': 'from_minus3_8000_epochs', 'open': 5, 'open_planted': 5, 'recall': 0.14705882352941177, 'precision': 1.0, 'det_lik': 0.4716385006904602, 'det_objective': 0.47286941680778244, 'share_of_epochs_planted_link_has_likelihood_gradient_first100': 0.11970588484779}
+from_minus3_row_sampling {'name': 'from_minus3_row_sampling', 'open': 4, 'open_planted': 4, 'recall': 0.11764705882352941, 'precision': 1.0, 'det_lik': 0.47604072093963623, 'det_objective': 0.47702545383349404, 'share_of_epochs_planted_link_has_likelihood_gradient_first100': None}
+from_half_open_row_sampling {'name': 'from_half_open_row_sampling', 'open': 15, 'open_planted': 14, 'recall': 0.4117647058823529, 'precision': 0.9333333333333333, 'det_lik': 0.45535629987716675, 'det_objective': 0.45904904822913345, 'share_of_epochs_planted_link_has_likelihood_gradient_first100': None}
+from_half_open_no_price {'name': 'from_half_open_no_price', 'open': 114, 'open_planted': 33, 'recall': 0.9705882352941176, 'precision': 0.2894736842105263, 'det_lik': 0.449795663356781, 'det_objective': 0.477860550831728, 'share_of_epochs_planted_link_has_likelihood_gradient_first100': 0.6176470667123795}
+from_minus3_no_price {'name': 'from_minus3_no_price', 'open': 29, 'open_planted': 26, 'recall': 0.7647058823529411, 'precision': 0.896551724137931, 'det_lik': 0.4453708827495575, 'det_objective': 0.4525101962300265, 'share_of_epochs_planted_link_has_likelihood_gradient_first100': 0.14382353264838457}
+from_half_open_bias_minus3 {'name': 'from_half_open_bias_minus3', 'open': 10, 'open_planted': 10, 'recall': 0.29411764705882354, 'precision': 1.0, 'det_lik': 0.4602997899055481, 'det_objective': 0.46276162214019256, 'share_of_epochs_planted_link_has_likelihood_gradient_first100': 0.6058823618292809}
+from_open_plus2_row_sampling {'name': 'from_open_plus2_row_sampling', 'open': 29, 'open_planted': 22, 'recall': 0.6470588235294118, 'precision': 0.7586206896551724, 'det_lik': 0.4467562139034271, 'det_objective': 0.4538955273838961, 'share_of_epochs_planted_link_has_likelihood_gradient_first100': None}
+{
+ "seed": 0,
+ "P": 1200,
+ "churn": 0.0,
+ "planted": 34,
+ "price_nats": 3.545038417888046,
+ "leak_only_lik_per_entry": 0.49337318539619446,
+ "planted_probability_lik_per_entry": 0.4055945873260498,
+ "oracle_links_at_1.0": {
+  "lik_per_entry": 0.4332375729084015,
+  "objective_per_entry": 0.4416078025061927,
+  "gain_over_leak_only_nats_per_link": 25.46920058306526
+ },
+ "oracle_links_at_0.9": {
+  "lik_per_entry": 0.42510498404502867,
+  "objective_per_entry": 0.4334752136428199,
+  "gain_over_leak_only_nats_per_link": 28.91359116049375
+ }
+}
+
+real	6m52.085s
+user	6m48.167s
+sys	0m0.417s

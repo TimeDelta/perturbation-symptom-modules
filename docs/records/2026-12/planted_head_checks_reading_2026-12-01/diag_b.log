@@ -1,0 +1,40 @@
+flipped_planted attention_unflipped 0.0 0 300 False
+flipped_planted attention_with_type_key_bias 0.0 0 300 False
+flipped_planted attention_as_ruled 0.0 0 300 False
+flipped_planted one_number_pooling 0.0 0 300 False
+flipped_planted attention_unflipped 0.2 0 300 False
+flipped_planted attention_as_ruled 0.2 0 300 False
+flipped_planted attention_with_type_key_bias 0.2 0 300 False
+flipped_planted one_number_pooling 0.2 0 300 False
+original attention_with_type_key_bias 0.0 0 300 True
+original attention_unflipped 0.0 0 1200 False
+flipped_planted attention_as_ruled 0.0 0 1200 False
+flipped_planted attention_with_type_key_bias 0.0 0 1200 False
+flipped_planted attention_as_ruled 0.0 1 300 False
+flipped_planted attention_unflipped 0.0 1 300 False
+flipped_planted attention_with_type_key_bias 0.0 1 300 False
+flipped_planted one_number_pooling 0.0 1 300 False
+flipped_planted attention_as_ruled 0.2 1 300 False
+flipped_planted attention_unflipped 0.2 1 300 False
+flipped_planted attention_with_type_key_bias 0.2 1 300 False
+flipped_planted one_number_pooling 0.2 1 300 False
+original attention_with_type_key_bias 0.0 1 300 True
+original attention_unflipped 0.0 1 1200 False
+flipped_planted attention_as_ruled 0.0 1 1200 False
+flipped_planted attention_with_type_key_bias 0.0 1 1200 False
+flipped_planted attention_as_ruled 0.0 2 300 False
+flipped_planted attention_unflipped 0.0 2 300 False
+flipped_planted one_number_pooling 0.0 2 300 False
+flipped_planted attention_with_type_key_bias 0.0 2 300 False
+flipped_planted attention_as_ruled 0.2 2 300 False
+flipped_planted attention_unflipped 0.2 2 300 False
+flipped_planted attention_with_type_key_bias 0.2 2 300 False
+flipped_planted one_number_pooling 0.2 2 300 False
+original attention_with_type_key_bias 0.0 2 300 True
+original attention_unflipped 0.0 2 1200 False
+flipped_planted attention_as_ruled 0.0 2 1200 False
+flipped_planted attention_with_type_key_bias 0.0 2 1200 False
+
+real	17m25.334s
+user	32m0.545s
+sys	4m8.893s
