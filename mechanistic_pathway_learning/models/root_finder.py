@@ -24,10 +24,11 @@ residuals r_i = F(x_i) - x_i of the last memory + 1 iterates of a column, the co
 subject to sum_i a_i = 1, and the column's next iterate is sum_i a_i F(x_i). The mixing parameter is 1 because the
 encoder's map is already the damped round, (1 - damping) h + damping (messages + input), which is the prototype's
 relaxation step of 0.5 on the undamped map and has the same fixed point. With memory 0 it is the plain iteration
-x <- F(x), the plain relaxation. The residuals' inner products and the small least-squares system are computed in
-float64 whatever the state's dtype, with a regularization added to the Gram matrix's diagonal, relative to its largest
-diagonal entry; a column whose system cannot be solved takes the plain step. The regularization and the memory set how
-fast the iteration settles, not where: a column is accepted only by its settle test, which reads the map itself.
+x <- F(x), the plain relaxation, and keeps no history. The residuals' inner products are accumulated in float64 (after
+a sum over the channels in the state's dtype) and the small least-squares system is solved in float64 whatever the
+state's dtype, with a regularization added to the Gram matrix's diagonal, relative to its largest diagonal entry; a
+column whose system cannot be solved takes the plain step. The regularization and the memory set how fast the
+iteration settles, not where: a column is accepted only by its settle test, which reads the map itself.
 
 Stability. Item 40 (4) reads only stable states ("Stable means the relaxation settles on the state"), and the
 prototype keeps an Anderson state only where the linearized relaxation contracts at it (relaxation_growth_rate). Nothing
@@ -72,8 +73,21 @@ ColumnTest = Callable[[Tensor, Tensor], Tensor]  # (iterate, map value at it) ->
 
 
 def _per_column(tensor: Tensor, column_dim: int, reduce: str) -> Tensor:
-    """[columns]: tensor reduced over every axis but column_dim ("all", "amax" or "sum")."""
+    """[columns]: tensor reduced over every axis but column_dim ("all", "amax", or "sum", returned in float64).
+
+    The last axis, when it is not column_dim, is reduced first and on its own: it is contiguous, so this is several
+    times faster than one reduction over strided axes. A sum takes that first step in the tensor's dtype, over a few
+    entries (the channels), and accumulates the rest in float64."""
+    if tensor.dim() > 1 and column_dim not in (-1, tensor.dim() - 1):
+        if reduce == "all":
+            tensor = tensor.all(dim=-1)
+        elif reduce == "amax":
+            tensor = tensor.amax(dim=-1)
+        else:
+            tensor = tensor.sum(dim=-1)
     other = tuple(axis for axis in range(tensor.dim()) if axis != column_dim)
+    if reduce == "sum":
+        tensor = tensor.to(torch.float64)
     if not other:
         return tensor
     if reduce == "all":
@@ -91,8 +105,8 @@ def _column_shape(state: Tensor, column_dim: int) -> list[int]:
 def settled_by_node(iterate: Tensor, value: Tensor, relative_tolerance: float, absolute_tolerance: float,
                     column_dim: int) -> Tensor:
     """[columns] bool: True where every entry of the column has |F(h) - h| <= rtol * |h| + atol (module docstring)."""
-    within = (value - iterate).abs() <= relative_tolerance * iterate.abs() + absolute_tolerance
-    return _per_column(within, column_dim, "all")
+    allowance = iterate.abs().mul_(relative_tolerance).add_(absolute_tolerance)
+    return _per_column((value - iterate).abs_() <= allowance, column_dim, "all")
 
 
 def settle_ratio(iterate: Tensor, value: Tensor, relative_tolerance: float, absolute_tolerance: float,
@@ -178,16 +192,17 @@ def anderson_by_column(fixed_point_map: FixedPointMap, initial_state: Tensor, co
         settled = settled | column_settled(iterate, value)
         if bool(settled.all()) or evaluation == iteration_cap:
             return ColumnSolve(iterate, settled, evaluation)
+        if memory == 0:  # the plain iteration: no history, no mixing
+            iterate = torch.where(settled.view(shape), iterate, value)
+            continue
         values.append(value)
         residuals.append(residual)
         if len(residuals) > memory + 1:
             del values[0], residuals[0]
             gram = gram[:, 1:, 1:]
         # the Gram matrix of the history's residuals per column, kept from step to step and extended by the new
-        # residual's inner products, taken in float64 (module docstring)
-        newest = residual.to(torch.float64)
-        products = torch.stack([_per_column(newest * earlier.to(torch.float64), column_dim, "sum") for earlier in residuals],
-                               dim=1)  # [columns, k]
+        # residual's inner products, accumulated in float64 (module docstring)
+        products = torch.stack([_per_column(residual * earlier, column_dim, "sum") for earlier in residuals], dim=1)  # [columns, k]
         size = len(residuals)
         extended = torch.zeros(num_columns, size, size, dtype=torch.float64, device=iterate.device)
         extended[:, :-1, :-1] = gram
@@ -198,7 +213,9 @@ def anderson_by_column(fixed_point_map: FixedPointMap, initial_state: Tensor, co
             mixed = value
         else:
             coefficients = _mixing_coefficients(gram, regularization).to(iterate.dtype)  # [columns, k]
-            mixed = sum(coefficients[:, index].view(shape) * earlier_value for index, earlier_value in enumerate(values))
+            mixed = values[0] * coefficients[:, 0].view(shape)
+            for index in range(1, len(values)):
+                mixed.addcmul_(values[index], coefficients[:, index].view(shape))
         iterate = torch.where(settled.view(shape), iterate, mixed)
     raise AssertionError("unreachable: the loop returns at its last evaluation")
 
