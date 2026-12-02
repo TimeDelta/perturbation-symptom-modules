@@ -180,3 +180,43 @@ Model: claude-fable-5-2. Folder: this one. Saved pages under pages/, extracted t
 - Refusals to pass on: Project Euclid (human check) for Le Cam 1973; link.springer.com (robots) for Tsybakov ch. 2
   and Yu 1997. No permission request was left unanswered; the fetch tool was not used.
 - Nothing remains to do in this pass.
+
+## Added 2 December 2026: the progress log of the second pass, on the owner's three PDFs
+
+### Progress log: owner-supplied PDFs against the two-point floor (Fable pass, claude-fable-5-2, 2 December 2026)
+
+- Step 0. sha256sum of the three files (in the owner's uploads folder, not copied):
+  - 72d3230b-LeCam.pdf 4c249a134089d13d86d2f093418af9d278ea21937be644a8779b63a54309168e (355,073 bytes, 7 landscape pages, Canon scan of 20 June 2008, no text layer expected)
+  - c18f220b-Download_1.pdf b17bd2ba9eb4244e341d8e6e479c046e74ddb69a00ca7b0e576251f4f47ee5b4 (1,309,910 bytes, 16 pages)
+  - cdd15597-b13794.pdf fbdd1fc02957aa0014205e23bd20b64ae3df700f37ed8d1584e91d635827a39e (2,655,958 bytes, 222 pages)
+- Step 1. Read docs/records/2026-12/two_point_bound_2026-12-02.md (earlier pass). Next: section 2.3 of weak_links record, then the PDFs.
+- Step 2. Read section 2.3 of weak_links_2026-12-02.md and its addition "after the bound of section 2.3 was checked".
+- Step 3. pdftotext into text/ (scratch only): Tsybakov has a text layer; the other two have none (read as page images with the Read tool).
+- Step 4. THE TWO SMALLER FILE NAMES ARE SWAPPED relative to the brief's guess.
+  - 72d3230b-LeCam.pdf is NOT Le Cam: it is Bin Yu, "Assouad, Fano, and Le Cam", chapter 29, pp. 423-435, scanned two book pages per sheet (7 sheets). Read all 7 sheets.
+    - Lemma 1 (Le Cam's method), pp. 424-425: estimation bound sup_P E_P d(theta-hat, theta(P)) >= delta * sup over P_i in co(P_i) of ||P1 ^ P2||; affinity defined through ||P1 - P2||_1 = 2(1 - ||P1 ^ P2||). Composite/convex hull: yes, this IS the convex-hull version. Proof passes through inf over f_i>=0, f1+f2=1 of (E_P1 f1 + E_P2 f2) = ||P1 ^ P2||.
+    - Remark (ii) p. 425: sup over convex hulls "can be much larger than the supremum over the P_i themselves".
+    - No (1/2) rho^2 inequality anywhere in Yu. Hellinger H^2 = int (sqrt f - sqrt g)^2 (p. 432, unhalved). Product: only iid, p. 431, "2(1 - (1 - 2^-1 H^2(u, f_tau))^n)".
+    - p. 431 display "||u^n - f_tau^n||_1 <= 2H^2(u^n, f_tau^n)" looks wrong as printed (true bound is 2H); to re-check at higher resolution.
+  - c18f220b-Download_1.pdf is Le Cam 1973, Ann. Statist. 1(1):38-53, a JSTOR scan, 16 pages = pp. 38-53. Read all 16.
+    - p. 39: pi(A,B;phi) = sup{[int(1-phi)dP + int phi dQ]; P in A, Q in B}, "the maximum of the sum of the probabilities of error"; pi(A,B) = inf over phi; D(P,Q) = 1/2 int |dP - dQ|.
+    - p. 40: "It has been shown in [2] that when A and B are dominated families of measures the number pi(A,B) is precisely equal to pi(A,B) = 1 - inf{D(P,Q); P in A~, Q in B~} where the sets A~ and B~ are the convex hulls". [2] = Kraft 1955. So Le Cam credits the convex-hull identity to Kraft.
+    - p. 40: single P, Q: "pi = pi(P,Q) is the L1-norm of the infimum P ^ Q. This is related to the affinity rho = rho(P,Q) by the inequalities pi^2 <= rho^2 <= 1 - (1-pi)^2 = pi(2 - pi)." => pi >= 1 - sqrt(1 - rho^2) (tighter floor, first-hand) and pi <= rho. (1/2)rho^2 not written but follows from rho^2 <= pi(2-pi) <= 2 pi.
+    - p. 38: H^2(P,Q) = 1/2 int |sqrt dP - sqrt dQ|^2 = 1 - rho(P,Q), rho = int (dP dQ)^(1/2), "the affinity".
+    - Products: iid only (Lemma 1 proof, rho^n(P,Q); Lemma 3 submultiplicativity rho_{m+n} <= rho_m rho_n for hulls).
+  - No text addressed to an AI assistant in either. JSTOR footer line only.
+- Next: Tsybakov ch. 2 (text layer, then page images of Lemma 2.3 and Theorem 2.2).
+- Step 5. Tsybakov (cdd15597-b13794.pdf): title page = A. B. Tsybakov, Introduction to Nonparametric Estimation, Springer Series in Statistics, (c) 2009, ISBN 978-0-387-79051-0, e-ISBN 978-0-387-79052-7, "DOI 10.1007/978-0-387-79052-7" printed (file name b13794 = the other DOI form). PDF page = book page + 11. Read text layer of 2.2-2.4.2 and page images of book pp. 83-91 (pdf 94-102); the text layer drops the integral and not-equal signs, so quotes are from the page images.
+  - Def 2.3 p. 83: H(P,Q) = (int (sqrt p - sqrt q)^2 dnu)^(1/2); (ii) 0 <= H^2 <= 2; (iii) H^2 = 2(1 - int sqrt(pq) dnu); (iv) product measures P = (x)_{i=1..n} P_i, Q = (x) Q_i: H^2(P,Q) = 2(1 - prod_{i=1..n}(1 - H^2(P_i,Q_i)/2)). Non-identical factors, first-hand.
+  - Def 2.4 p. 83: V(P,Q) = sup_A |P(A) - Q(A)|. Lemma 2.1 (Scheffe) p. 84: V = 1/2 int|p-q| = 1 - int min(dP,dQ).
+  - Lemma 2.3 (Le Cam's inequalities) p. 86: (2.16) int min(dP,dQ) >= 1/2 (int sqrt(dPdQ))^2 = 1/2 (1 - H^2/2)^2; (2.17) 1/2 H^2 <= V <= H sqrt(1 - H^2/4). Proof p. 87 (2.18): (int sqrt pq)^2 <= int min * int max = int min [2 - int min] -- the record's own Cauchy-Schwarz step.
+  - Theorem 2.2 p. 90: (i) V <= alpha < 1 => p_e,1 >= (1-alpha)/2; (ii) H^2 <= alpha < 2 => p_e,1 >= 1/2 (1 - sqrt(alpha(1 - alpha/4))); (iii) Kullback/chi2. p_e,1 = inf_psi max_j P_j(psi != j) (p. 80, 2.10). Proof (2.28) pp. 90-91: p_e,1 >= 1/2 inf_psi (P0(psi != 0) + P1(psi != 1)) = 1/2 (P0(psi* != 0) + P1(psi* != 1)) = (1 - V)/2, psi* the maximum likelihood test: equality for the best rule, first-hand.
+  - With H^2 = 2(1 - rho): alpha(1 - alpha/4) = 1 - rho^2, so (ii) is p_e,1 >= 1/2 (1 - sqrt(1 - rho^2)): the tighter floor is Tsybakov's Hellinger version.
+  - Notes 2.8 p. 131: "Le Cam's (1973) paper dealing mainly with parametric problems introduced important tools such as the inequalities of Lemma 2.3 and the Hellinger/total variation versions of the bounds based on two hypotheses (parts (i) and (ii) of Theorem 2.2)."
+  - The word "affinity": to grep. Composite: to check section 2.7.4 (fuzzy hypotheses).
+- Step 6. Yu p. 431 re-read at 200 dpi (crops/, scratch): the display reads "||u^n - f_tau^n||_1 <= 2H^2(u^n, f_tau^n) = 2(1 - (1 - 2^-1 H^2(u, f_tau))^n)". As printed this is not a valid general inequality (with Yu's H^2 = 2 - 2 rho it would give ||P ^ Q|| >= rho, the reverse of Le Cam's pi <= rho); the correct ||.||_1 <= 2H gives the same rates. Nothing in the record rests on it. Flag in report.
+- Step 7. Tsybakov 2.7.4 (pp. 125-128, pdf 136-139), page images: two "fuzzy hypotheses" mu0, mu1 = priors; "posterior" measures IP_j(S) = int P_theta(S) mu_j(dtheta); (2.98) sup_theta P_theta(...) >= max{int ... mu0, int ... mu1}; Theorem 2.15 (i) V(IP1, IP0) <= alpha => bound (1 - alpha - beta0 - beta1)/2; (ii) Hellinger version (1 - sqrt(alpha(1 - alpha/4)))/2 - (beta0+beta1)/2. "If mu0 and mu1 are Dirac measures, we are back to the case of two simple hypotheses". This is the composite/mixture step in Tsybakov: sup over a set >= average under any prior on it. No "affinity", "Bhattacharyya" or "convex hull" wording anywhere in the book (grep of text layer).
+- Step 8. docs/references.bib: no key or DOI for Tsybakov, Le Cam 1973 or Yu 1997 present (grep tsybakov, lecam, le cam, b13794, 978-0-387-79052, aos/1193342380, 978-1-4612-1880-7_29: no hits).
+- Next: Crossref + OpenAlex metadata; then write report.md and final_entries.bib.
+- Step 9. Crossref and OpenAlex records read by DOI with experiments/read_public_page.py into pages/ (Le Cam W2004060143; Yu chapter W1538452572; Festschrift book W2496316373, editors Pollard, Torgersen, Yang; Tsybakov W1511694993, Crossref 2009 / OpenAlex 2008). 10.1007/978-0-387-79052-7 answers 404 at both. link.springer.com/book/10.1007/b13794 refused by robots, left unread.
+- Step 10. report.md written (sections 1-6) and final_entries.bib (lecam1973convergence, yu1997assouad, tsybakov2009introduction). DONE. text/ and crops/ are derived from the owner's files: delete, do not file.

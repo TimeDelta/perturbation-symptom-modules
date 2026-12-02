@@ -246,3 +246,194 @@ No page read carried text addressed to an AI assistant. No request carried anyth
   L. Wasserman's page, https://www.stat.cmu.edu/~larry/=sml/minimax.pdf (SHA-256
   5b8842ab04b0842e4836c432de2dec6fc848f5da6f1873b95e0824d223d6c6e4).
 - The quotations were not checked by a second pass before filing.
+
+## Added 2 December 2026: the three texts read first-hand
+
+The owner supplied three PDFs on 2 December 2026, and a second Fable pass read them that day against this record.
+Nothing in them contradicts the record: the floor ½ρ², its constant and the tighter 1 − √(1 − ρ²) are now quoted from
+the originals, and the second-hand quotations above of Tsybakov's Lemma 2.3 and Theorem 2.2 and of Yu's Lemma 1 match
+them in wording, constant and page. The pass's report follows as it wrote it, with its headings demoted one level; its
+progress log is appended to `two_point_bound_2026-12-02.progress.md`.
+
+Notation: TV (Tsybakov's V, Le Cam's D) is sup_A |P(A) − Q(A)|; ρ = ∫√(pq) is the affinity; B = −ln ρ.
+
+### 1. The files
+
+**Two of the three file names do not match their contents.** Each file was identified from its title page.
+
+| File as uploaded | What it is | SHA-256 |
+|---|---|---|
+| `72d3230b-LeCam.pdf` (355,073 bytes, 7 sheets) | **Not Le Cam.** Bin Yu, "Assouad, Fano, and Le Cam", chapter 29, pp. 423-435, a photocopy scan with two book pages per sheet; no text layer | `4c249a134089d13d86d2f093418af9d278ea21937be644a8779b63a54309168e` |
+| `c18f220b-Download_1.pdf` (1,309,910 bytes, 16 pages) | **Le Cam 1973.** "Convergence of estimates under dimensionality restrictions", by "L. LeCam", The Annals of Statistics 1973, Vol. 1, No. 1, 38-53; a JSTOR scan (footer "Institute of Mathematical Statistics is collaborating with JSTOR to digitize, preserve, and extend access to The Annals of Statistics"); no usable text layer | `b17bd2ba9eb4244e341d8e6e479c046e74ddb69a00ca7b0e576251f4f47ee5b4` |
+| `cdd15597-b13794.pdf` (2,655,958 bytes, 222 pages) | A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer Series in Statistics, © 2009, ISBN 978-0-387-79051-0, the publisher's PDF with a text layer. PDF page = book page + 11 | `fbdd1fc02957aa0014205e23bd20b64ae3df700f37ed8d1584e91d635827a39e` |
+
+What was read. Yu: all 13 pages. Le Cam: all 16 pages (sections 3 to 5 for the search only; they hold no further
+two-point statement). Tsybakov: chapter 2 only. Sections 2.2 to 2.4.2 (pp. 79-91) and 2.7.4 (pp. 125-128) as page
+images; the two sentences of the notes 2.8 on p. 131 from the text layer. Sections 2.5 to 2.7.3, 2.7.5 and the exercises
+were not read. The book's text layer drops integral and "not equal" signs, so every Tsybakov formula below was taken from
+the page image. Mathematical layout is linearised in all quotations.
+
+### 2. Tsybakov
+
+**Definitions (p. 83).** Definition 2.3: "The Hellinger distance between P and Q is defined as follows:
+H(P, Q) = (∫(√p − √q)² dν)^{1/2}". "Properties of the Hellinger distance ... (ii) 0 ≤ H²(P, Q) ≤ 2. (iii) H²(P, Q) =
+2(1 − ∫√(pq) dν)". So H² = 2 − 2ρ, unhalved, as the earlier pass reported second-hand. **Tsybakov does not use the
+words "affinity" or "Bhattacharyya"** anywhere in the book (search of the text layer); ∫√(pq) appears only inside
+property (iii) and Lemma 2.3. Definition 2.4: "V(P, Q) = sup_{A∈𝒜} |P(A) − Q(A)|". Lemma 2.1 ("Scheffé's theorem",
+p. 84): "V(P, Q) = ½ ∫|p − q| dν = 1 − ∫ min(dP, dQ)".
+
+**Product measures (p. 83), property (iv):** "If P and Q are product measures, P = ⊗_{i=1}^n P_i, Q = ⊗_{i=1}^n Q_i,
+then H²(P, Q) = 2(1 − ∏_{i=1}^n (1 − H²(P_i, Q_i)/2))." The factors carry the index i: independent, not identically
+distributed. With (iii) this is ρ(P, Q) = ∏ ρ(P_i, Q_i), so B = Σ B_i.
+
+**Lemma 2.3 (p. 86), in full:** "Lemma 2.3 (Le Cam's inequalities).
+∫ min(dP, dQ) ≥ ½ (∫√(dP dQ))² = ½ (1 − H²(P, Q)/2)², (2.16)
+½ H²(P, Q) ≤ V(P, Q) ≤ H(P, Q) √(1 − H²(P, Q)/4). (2.17)"
+With Lemma 2.1 the first line is 1 − TV ≥ ½ ρ²: **the record's form and constant, exactly.** The proof (p. 87, eq.
+2.18) is the record's own step: "(∫√(pq))² = (∫√(min(p, q) max(p, q)))² ≤ ∫ min(p, q) ∫ max(p, q) =
+∫ min(p, q) [2 − ∫ min(p, q)]".
+
+**Theorem 2.2 (p. 90).** The quantity bounded is "p_{e,M} = inf_ψ max_{0≤j≤M} P_j(ψ ≠ j)" (p. 80, eq. 2.10), "the
+minimax probability of error", here with M = 1: the larger of the two errors. "Theorem 2.2 Let P0 and P1 be two
+probability measures on (𝒳, 𝒜). (i) If V(P1, P0) ≤ α < 1, then p_{e,1} ≥ (1 − α)/2 (total variation version).
+(ii) If H²(P1, P0) ≤ α < 2, then p_{e,1} ≥ ½ (1 − √(α(1 − α/4))) (Hellinger version). (iii) If K(P1, P0) ≤ α < ∞ (or
+χ²(P1, P0) ≤ α < ∞), then p_{e,1} ≥ max(¼ exp(−α), (1 − √(α/2))/2) (Kullback/χ² version)."
+So: the larger error is at least ½ (1 − TV), as the earlier pass had it from the CMU notes. Part (ii) with α = H² =
+2 − 2ρ has α(1 − α/4) = 1 − ρ², so it reads p_{e,1} ≥ ½ (1 − √(1 − ρ²)): **the tighter floor is Tsybakov's Hellinger
+version**, halved because it bounds the larger error and not the sum.
+
+**The first step is an equality (proof, pp. 90-91):** "p_{e,1} = inf_ψ max_{j=0,1} P_j(ψ ≠ j) ≥ ½ inf_ψ (P0(ψ ≠ 0) +
+P1(ψ ≠ 1)) = ½ (P0(ψ* ≠ 0) + P1(ψ* ≠ 1)) (2.28) where ψ* is the maximum likelihood test"; "Lemma 2.1 gives
+½ (P0(ψ* ≠ 0) + P1(ψ* ≠ 1)) = ½ ∫ min(dP0, dP1) = (1 − V(P0, P1))/2." And after the proof: "we bound the minimax
+probability of error from below by the average error. The average error is always less than or equal to 1/2 and
+therefore the bound also satisfies this restriction."
+
+**Composite step, section 2.7.4 "The method of two fuzzy hypotheses" (pp. 125-128).** Tsybakov has no convex-hull
+statement in those words, but this section is it: two priors μ0, μ1 on the parameter set, "sup_θ P_θ(|F̂ − F(θ)| ≥ s)
+≥ max{∫ P_θ(|F̂ − F(θ)| ≥ s) μ0(dθ), ∫ P_θ(|F̂ − F(θ)| ≥ s) μ1(dθ)} (2.98)", the mixtures "ℙ_j(S) = ∫ P_θ(S) μ_j(dθ)",
+and "If μ0 and μ1 are Dirac measures, we are back to the case of two simple hypotheses analyzed in Sections 2.3 and
+2.4.2." Theorem 2.15 (p. 128) then repeats Theorem 2.2 for the mixtures, e.g. "(ii) If H²(ℙ1, ℙ0) ≤ α < 2, then
+inf_F̂ sup_θ P_θ(|F̂ − F(θ)| ≥ s) ≥ (1 − √(α(1 − α/4)))/2 − (β0 + β1)/2". It is stated for estimating a functional, not
+for a test of a link; the step it supplies is that a worst case over a set is at least the average under any prior on
+the set, a point mass included.
+
+**Attribution (notes 2.8, p. 131):** "Le Cam's (1973) paper dealing mainly with parametric problems introduced important
+tools such as the inequalities of Lemma 2.3 and the Hellinger/total variation versions of the bounds based on two
+hypotheses (parts (i) and (ii) of Theorem 2.2)."
+
+### 3. Yu 1997
+
+**Lemma 1 (pp. 424-425), in full:** "Lemma 1 (Le Cam's method) Let θ̂ be an estimator of θ(P) on 𝒫 taking values in a
+metric space (𝒟, d). Suppose that there are subsets D1 and D2 of 𝒟 that are 2δ-separated, in the sense that,
+d(s1, s2) ≥ 2δ for all s1 ∈ D1 and s2 ∈ D2. Suppose also that 𝒫1 and 𝒫2 are subsets of 𝒫 for which θ(P) ∈ D1 for
+P ∈ 𝒫1 and θ(P) ∈ D2 for P ∈ 𝒫2. Then sup_{P∈𝒫} E_P d(θ̂, θ(P)) ≥ δ · sup_{P_i∈co(𝒫_i)} ‖P1 ∧ P2‖, where the affinity
+‖P1 ∧ P2‖ is defined through ‖P1 − P2‖_1 = 2(1 − ‖P1 ∧ P2‖)."
+
+- **Form and constant.** An estimation bound, constant δ (half the separation), times the affinity ∫ min = 1 − TV. Note
+  the word: Yu's "affinity" is ∫ min(p, q), not the Hellinger affinity ∫√(pq). **Yu states no inequality between
+  ∫ min and ∫√(pq)**; the ½ρ² form is not in this paper.
+- **Composite: yes.** Lemma 1 *is* the convex-hull version ("co(𝒫) the convex hull of 𝒫", p. 424); the two-point case is
+  𝒫1 and 𝒫2 of one element each. Introduced with: "Le Cam (1973) relates the testing problem of two sets of hypotheses
+  to the L¹ distance of the convex hulls of the two hypothesis sets. Roughly speaking, if one wants to test between
+  these two sets well, then their convex hulls have to be well separated." Remark (ii), p. 425: "In many cases, better
+  lower bounds are obtained by considering the convex hulls of the 𝒫_i, because the supremum of ‖P1 ∧ P2‖ over the
+  convex hulls can be much larger than the supremum over the 𝒫_i themselves." That is first-hand support for the
+  earlier pass's "a mixture of models without the link could also only raise" the floor.
+- **The testing step inside the proof (p. 425):** "M ≥ 2δ inf_{f_i≥0; f1+f2=1} (E_{P1} f1 + E_{P2} f2) = 2δ ‖P1 ∧ P2‖",
+  an equality for the best (randomised) rule.
+- **Products.** Only identically distributed observations (p. 431, "2(1 − (1 − 2⁻¹ H²(u, f_τ))ⁿ)"), with
+  "H²(f, g) = ∫ (√f − √g)² dx" (p. 432), unhalved as in Tsybakov.
+- **A slip in Yu, relied on by nothing here.** P. 431 prints "‖uⁿ − f_τⁿ‖_1 ≤ 2H²(uⁿ, f_τⁿ) = 2(1 − (1 − 2⁻¹H²(u, f_τ))ⁿ)"
+  (re-read at 200 dpi). With Yu's own H² = 2 − 2ρ the right side is 2(1 − ρⁿ), which is H², not 2H²; and
+  ‖P − Q‖_1 ≤ 2(1 − ρ) is false in general (it would give ∫ min ≥ ρ, the reverse of Le Cam's π ≤ ρ below; two fair-ish
+  coins at 0.5 and 0.6 give ∫ min = 0.9 < ρ = 0.995). The valid bound is ‖·‖_1 ≤ 2H, and Yu's rates survive it. This is
+  my reading, not a published erratum. **Do not quote that display as a bound.**
+
+### 4. Le Cam 1973
+
+Everything relevant is in the opening of section 2, "Testing against remote alternatives" (pp. 39-40), stated as
+preliminaries, without proof.
+
+- **Definitions (p. 38):** "their Hellinger distance H(P, Q) will be defined by H²(P, Q) = ½ ∫ |(dP)^½ − (dQ)^½|² =
+  1 − ρ(P, Q), where ρ(P, Q) is the affinity ρ(P, Q) = ∫ (dP dQ)^½." Halved: Le Cam's H² is half Tsybakov's and Yu's.
+  P. 39: "Let D(P, Q) be the variation distance D(P, Q) = ½ ∫ |dP − dQ|."
+- **What is bounded (p. 39):** for sets A and B and a test function φ, "π(A, B; φ) = sup {[∫ (1 − φ) dP + ∫ φ dQ];
+  P ∈ A, Q ∈ B}. This represents the maximum of the sum of the probabilities of error when φ is used. Define a number
+  π(A, B) by π(A, B) = inf_φ π(A, B; φ)".
+- **Convex-hull identity (p. 40):** "It has been shown in [2] that when A and B are dominated families of measures the
+  number π(A, B) is precisely equal to π(A, B) = 1 − inf {D(P, Q); P ∈ Ã, Q ∈ B̃} where the sets Ã and B̃ are the convex
+  hulls of A and B respectively." [2] is "Kraft, Charles H. (1955). Some conditions for consistency and uniform
+  consistency of statistical procedures. Univ. California Publ. Statist. 2 125-142" (not read). **Le Cam credits this
+  to Kraft, not to himself**, and states it under a domination condition.
+- **Two points (p. 40):** "if A is reduced to the one element P and B is reduced to the single element Q, then
+  π = π(P, Q) is the L1-norm of the infimum P ∧ Q. This is related to the affinity ρ = ρ(P, Q) by the inequalities
+  π² ≤ ρ² ≤ 1 − (1 − π)² = π(2 − π)."
+  Reading it: π is the smallest achievable sum of the two errors, and it *equals* ∫ min = 1 − TV (the first step, as an
+  equality). ρ² ≤ π(2 − π) solves to **π ≥ 1 − √(1 − ρ²), the tighter floor, first-hand**; π ≤ ρ is the upper side
+  1 − TV ≤ exp(−B). **The form ½ρ² ≤ π is not written in Le Cam 1973**; it follows in one line (π(2 − π) ≤ 2π), and
+  Tsybakov's (2.16) is where it is printed.
+- **Products.** Identically distributed only: Lemma 1's proof uses "ρⁿ(P, Q)" for Pⁿ, Qⁿ (p. 40), and Lemma 3 (p. 42)
+  gives ρ_{m+n} ≤ ρ_m ρ_n for the closed convex hulls of sets of n-fold products. No statement for non-identical rows.
+- **Does it support crediting the inequality to Le Cam?** Partly, and the record's wording survives. The record says
+  "usually credited to Le Cam", which is a statement about usage, and Tsybakov both names the lemma "Le Cam's
+  inequalities" and writes that Le Cam 1973 "introduced" them. In the paper itself the inequalities appear on p. 40 as
+  a remark with no proof and no claim of novelty, in the sharper form and without the ½ρ² line, and the convex-hull
+  identity beside them is credited to Kraft 1955. An exact citation would be: Le Cam 1973, p. 40, for 1 − TV = π and
+  ρ² ≤ π(2 − π); Tsybakov 2009, Lemma 2.3 (2.16), p. 86, for ½ρ²; Tsybakov property (iv), p. 83, for the sum over
+  rows.
+
+### 5. Agreement with the earlier pass
+
+**Nothing in the three texts contradicts any of its five findings.** Each is now first-hand:
+
+| Earlier finding | First-hand |
+|---|---|
+| The inequality stands with constant ½ | Tsybakov (2.16), p. 86; implied by Le Cam p. 40 |
+| The first step is an equality for the best rule | Tsybakov (2.28) with Lemma 2.1, pp. 84, 90-91; Le Cam p. 40 ("π ... is the L1-norm of the infimum P ∧ Q"); Yu p. 425 |
+| The tighter floor is 1 − √(1 − ρ²) | Le Cam p. 40 (ρ² ≤ π(2 − π)); Tsybakov (2.17) right side and Theorem 2.2 (ii) |
+| B sums over independent, non-identical rows | Tsybakov property (iv), p. 83, alone; Le Cam and Yu treat identical observations only |
+| The composite step bounds the error under the model taken as true plus the worst error over the closed set | Le Cam p. 39 (π(A, B; φ) is a supremum of the *sum* over P ∈ A, Q ∈ B; with A = {P} that is the error under P plus the worst over B); Yu Lemma 1 and Remark (ii); Tsybakov (2.98) |
+
+The earlier pass's second-hand quotations of Lemma 2.3 (p. 86), Theorem 2.2 (p. 90) and Yu's Lemma 1 (pp. 424-425)
+match the originals in wording, constant and page.
+
+Four refinements, none changing a number in the record's table:
+
+1. **Three normalisations, two meanings of "affinity".** H² is 2 − 2ρ in Tsybakov and Yu and 1 − ρ in Le Cam. "Affinity"
+   is ∫√(pq) in Le Cam and ∫ min(p, q) in Yu. The record writes the bound in ρ and B directly, so it is unaffected, but
+   a citation should say whose H is meant.
+2. **Origin of the convex-hull identity.** The earlier pass has it credited to Wald 1950 (through Mukherjee et al.);
+   Le Cam credits Kraft 1955. Neither was read. The two attributions are not in conflict and neither is settled here.
+3. **A condition on the convex-hull identity.** Le Cam states it "when A and B are dominated families". The record
+   needs only the easy direction (any one closed model, or any mixture, gives a valid floor), which needs no such
+   condition and is Tsybakov's (2.98). In the planted worlds the labels are finite, so domination holds anyway.
+4. **The larger of the two errors.** Tsybakov's theorem is about max, at least half the floor on the sum; the earlier
+   pass said this. It is the form to quote if the record ever says "one of the two errors is at least ...".
+
+### 6. Not read, limits, and housekeeping
+
+- Kraft 1955, which Le Cam cites for the convex-hull identity, and Le Cam 1986. Not sought.
+- Tsybakov outside the pages named in section 1.
+- Peer review: Le Cam 1973 is a journal article ("Received September 14, 1971", p. 38). Tsybakov is a monograph. Yu is
+  a chapter in an edited Festschrift; the pages read do not say whether chapters were refereed.
+- Licences were not established for any of the three files (Crossref gives none for Le Cam and Yu and a text-mining
+  policy link for Tsybakov; OpenAlex gives licence null, oa_status bronze, closed, closed). Tsybakov's copyright page
+  reads "All rights reserved". None is to be kept in the repository.
+- Springer's book page for 10.1007/b13794 was refused by the site's robots file (via `experiments/read_public_page.py`)
+  and left unread; the book's fields are from Crossref, OpenAlex and its own title and copyright pages.
+- Requests made: Crossref and OpenAlex by DOI only (seven records read, two 404 for the alternative Tsybakov DOI form),
+  and the one Springer address. Nothing of the owner's went into a request.
+- **No text addressed to an AI assistant** was found in any of the three files or in the records fetched.
+
+### Added on filing (2 December 2026, by the session that committed this addition)
+
+- The three PDFs are not in the repository, their licences not being established (Tsybakov's copyright page reads
+  "All rights reserved"); the SHA-256 of each is in the table of section 1 above and in its `docs/references.bib` note.
+- The pass's saved Crossref and OpenAlex records are kept on the machine under
+  `data/raw/public_pages/fable_2026-12-02/two_point_bound_owner_pdfs/`, which git does not track. Its text extraction
+  and page crops, which were derived from the owner's files, were deleted.
+- The three entries of its `final_entries.bib` are in `docs/references.bib` as `lecam1973convergence`, `yu1997assouad`
+  and `tsybakov2009introduction`.
+- Nothing in this record rests on Yu alone: each point taken from Yu is also in Le Cam 1973 or in Tsybakov. Whether
+  Yu's chapter, in an edited Festschrift, was refereed is not stated on the pages read.
+- The quotations of this addition were not checked by a third pass before filing.
