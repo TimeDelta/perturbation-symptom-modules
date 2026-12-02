@@ -125,7 +125,7 @@ TOPICS = (
     ("Design, registration and decisions", ("docs/experiment_design.md", "docs/preregistration*.md", "docs/amendment_history.md", "docs/decision_history.md",
                                              "docs/open_decisions.md", "docs/registered_core.md", "docs/status.md", "docs/file_index.md", "docs/design_review_v04.md", "docs/design_review_2026-*.md", "docs/confirmatory_*.md",
                                              "docs/pathway_test_options.md", "docs/target_split_options.md", "docs/nosology_discovery_options.md",
-                                             "docs/item37_rulings_draft_*.md", "docs/item37_pass_checks_for_the_owner_*.md", "docs/item37?_pass_check_*.md",
+                                             "docs/item37_rulings_draft_*.md", "docs/item37_pass_checks_for_the_owner_*.md", "docs/item37?_pass_check_*.md", "docs/r_rules_*.md",
                                              "docs/item37n_projection_pass_*.md", "docs/amendment_fine_symptom_list_draft*.md", "docs/code_review_findings_*.md", "docs/pineal_9_156_bib_entries_*.md", "docs/owed_rechecks_for_the_owner_*.md",
                                              "docs/exploration_queue.md",
                                              "docs/comparative_checks.md", "docs/open_decision_triage_*.md", "docs/development_sessions.md",

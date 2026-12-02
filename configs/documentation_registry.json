@@ -1061,6 +1061,42 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/schwarz_grunwald_2026-12-02.md"
     },
+    "docs/records/2026-12/r_rules_37j_plasma_binding_2026-12-02.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "a Fable pass (no fallback) setting out, for the owner to rule, the evidence on three open rules of amendment item 37j: [R 2] whether a size of temazepam's free-fraction difference may be relied on (the pass reads neither size as corroborated, the heparin sampling artefact not excluded), [R 3] the correction for a fraction unbound measured away from 37 C (per-drug enthalpy in form, blocked until each value's temperature is recorded under [P 14]), and [R 4] whether a free fraction becomes a modulated quantity (keep parked for the general form, a range for valproate); 24 draft bibliography entries; saved pages untracked; nothing ruled"
+    },
+    "docs/records/2026-12/r_rules_37j_plasma_binding_2026-12-02.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "the working log of the Fable pass(es) that wrote docs/records/2026-12/r_rules_37j_plasma_binding_2026-12-02.md"
+    },
+    "docs/records/2026-12/r_rules_serotonin_peptides_grouping_2026-12-02.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "a Fable pass (no fallback) setting out, for the owner to rule, the evidence on [R 8] and [R 9]: ambient serotonin (microdialysis about 1.4 nM in awake animals against voltammetry 52 to 65 nM in anaesthetised rodents, with the methods differing by more than a constant factor, options from microdialysis to a learned clamp spanning both), the peptide receptor bands (undefined in any tracked file, so the question itself is owed; two readings, picomolar ligand levels against nanomolar affinities), and decision 9.154's grouping rule (four candidates, the pass reading one measurement series as the unit, and four problems in the row's text); 30 draft bibliography entries; saved pages untracked; nothing ruled"
+    },
+    "docs/records/2026-12/r_rules_serotonin_peptides_grouping_2026-12-02.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "the working log of the Fable pass(es) that wrote docs/records/2026-12/r_rules_serotonin_peptides_grouping_2026-12-02.md"
+    },
+    "docs/records/2026-12/r_rules_37i_family_gates_2026-12-02.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "an incomplete Fable record for [R 6] of amendment item 37i (which family-level drugs are \"similar cases\"): three passes fell back from Fable before the interpretive step on 2 December 2026, so the drug list, four criteria, counts and a second-sourced five-family literature sample (all agreeing that the literature names members where the repository's sources do not, the sodium family excepted) are on Fable, and the reasoned reading and the registered-v5 re-run are owed to a future Fable pass; the pivotal repository-versus-literature reading is the owner's; five confirmed bibliography drafts added, seven second-source drafts held below for confirmation; saved pages untracked; nothing ruled"
+    },
+    "docs/records/2026-12/r_rules_37i_family_gates_2026-12-02.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "the working log of the Fable pass(es) that wrote docs/records/2026-12/r_rules_37i_family_gates_2026-12-02.md"
+    },
     "docs/records/2026-12/two_point_bound_2026-12-02.md": {
       "class": "record",
       "recorded": "2026-12-02",
