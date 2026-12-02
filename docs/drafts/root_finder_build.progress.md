@@ -490,3 +490,17 @@ Next: rebase onto local `main` (`e8bccb2`).
   Decision 9.157's row on `main` cites `341e044`, which after landing is `c333de9` (reported to the coordinator).
 - `experiments/generate_docs_index.py` gains `docs/root_finder_*.md` under "Models, pilots and results", the topic the
   docs index needs for this log (and for the draft, when it is committed).
+
+## Step 11 (2 December 2026, about 21:15 UTC): registry, pages, diagram check
+
+- `8dcae4d`: `configs/study_sheet_diagrams.json`, the seven entries naming 9.157 list `models/root_finder.py` (diagrams
+  20cf5467-e80b, 14499161-f021, 64d7b2e6-81e2; passages .14955, .20413, .28782, .13809). Nothing stamped.
+- `f861a7f`: the pages regenerated (README, file index, status; the decision history, amendment history and registered
+  core changed only in their stamps and are left as committed). Documentation tests: 78 passed.
+- `PYTHONPATH=. python experiments/check_study_sheet_diagrams.py` (exit 1, nothing stamped) flags 11 diagrams
+  (d282955a-f81a, 2d0e94ac-2bbc, 081c3c6e-6907, 20cf5467-e80b, 14499161-f021, c642a74c-b09e, 098c9a09-8f0f,
+  15448121-6479, a93e9443-3774, 64d7b2e6-81e2, 682dd4a6-8d52) and 18 passages (mtp7zsmsxgy .14749, .14955, .20142,
+  .20413, .20783, .31403, .32942, .21164, .28782, .24431, .36327, .2802, .3159, .11532, .11974, .13809, .47359,
+  .37586): the encoder, `run_main_model.py` and the root-finder's module changed since each was checked. .13809 is new
+  to the list, through the root-finder's module added to its entry.
+- Next: the full suite.
