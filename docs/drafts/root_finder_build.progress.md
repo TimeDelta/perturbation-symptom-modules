@@ -200,3 +200,84 @@ Next: rebase onto local `main` (`e8bccb2`).
   WIP fixed), so the damped iteration is measured in float32 only, the format every run used. Peak memory is read by
   resetting VmHWM through /proc/self/clear_refs in a fresh subprocess per solver.
 - Next: commit the code, then run the measurement on the 50,000-node synthetic graph.
+
+## Step 4b (2 December 2026): code committed; measurement launched
+
+- WIP folded: `git reset --soft dbaa408`, then one commit `7978361` ("Decision 9.157: the linear-response encoder's
+  fixed point is found by a root-finder") holding the code, the tests, the measurement script, this log and its
+  registry entry. Local `main` has moved on again (to `c9c349b`); the branch is rebased onto it at the end.
+- Launched in the background, one thread each (the machine is shared), the WIP-free code at `7978361` against the
+  damped iteration at `dbaa408`: `experiments/measure_root_finder.py --threads 1 --repeats 2 --gains init` and then
+  `--gains fixed:0.85`, writing `docs/drafts/root_finder_measurement_init_gains_2026-12-02.json` and
+  `docs/drafts/root_finder_measurement_gain085_2026-12-02.json`; logs in the session scratchpad `measure/`.
+  Synthetic graph: 50,000 nodes, 270,000 edges, seed 0; forward_cone; 4 channels; batch 16; atol 1e-12, 1e-10, 1e-9,
+  1e-8, 1e-7 at rtol 1e-3, float32 and float64; memory in float32.
+- Small trial (2,000 nodes, 11,000 edges, init gains, one thread), for the record only: the damped iteration stopped
+  at 10 rounds with a median relative error of 0.14 and a largest of 38.7 over the entries above 1e-6 of their
+  column's largest response; the root-finder at atol 1e-12 took 52 evaluations in float32 (23 in float64) with a
+  median relative error of 1.8e-7 (5.0e-8) and a largest of 4.2e-4 (1.2e-4); at atol 1e-8, 17 evaluations and a
+  largest relative error of 0.022. No reach disagreement at 1e-10 in any. Peak memory rise over forward and backward:
+  155 MB damped, 98 MB root-finder.
+- Next, while it runs: draft the registration (step 6) and list the living documents and the flagged diagrams (step 7).
+
+## Step 5a (2 December 2026): Anderson memory and regularization, a sweep on a 5,000-node synthetic graph
+
+- Why: the WIP's comment claimed memory 5 and regularization 1e-8 were chosen "on small synthetic graphs on 30
+  November 2026" with numbers that are on no disk and could not be checked, so they were removed and the choice
+  re-measured. Graph: `synthetic_graph(5000, 27000, seed 0)` of `experiments/measure_root_finder.py` (synthetic, not a
+  project graph); batch of 16 from `perturbation_batch`; forward_cone, 4 channels; rtol 1e-3; caps 3000 and 1; one
+  thread; map evaluations of Anderson mixing to settle every column (all settled). Output:
+  `docs/drafts/root_finder_mixing_sweep_2026-12-02.json`. The scratch script, verbatim in substance:
+  for gains in (init, fixed:0.85), dtype in (float32, float64), atol in (1e-12, 1e-10), memory in (0, 2, 5, 10), reg in
+  (0, 1e-8, 1e-6) (memory 0 only with reg 0): build(LinearResponseEncoder, graph, gains, dtype, fixed_point_tolerance=1e-3,
+  fixed_point_absolute_tolerance=atol, max_propagation_steps=3000, max_relaxation_steps=1, anderson_memory=memory,
+  anderson_regularization=reg); response under no_grad; record anderson_map_evaluations.
+- Evaluations (memory 0 is the plain relaxation; m = memory, r = regularization):
+
+  | gains | dtype | atol | m0 | m2 r0/1e-8/1e-6 | m5 r0/1e-8/1e-6 | m10 r0/1e-8/1e-6 |
+  |---|---|---|---|---|---|---|
+  | init | float32 | 1e-12 | 45 | 41/42/42 | 54/53/50 | 85/70/74 |
+  | init | float32 | 1e-10 | 40 | 30/32/31 | 29/31/31 | 32/36/39 |
+  | init | float64 | 1e-12 | 45 | 28/28/28 | 22/22/25 | 21/28/33 |
+  | init | float64 | 1e-10 | 40 | 24/24/24 | 19/19/20 | 18/24/29 |
+  | 0.85 | float32 | 1e-12 | 51 | 46/47/50 | 49/52/55 | 76/68/74 |
+  | 0.85 | float32 | 1e-10 | 46 | 34/34/34 | 32/28/31 | 28/29/34 |
+  | 0.85 | float64 | 1e-12 | 51 | 34/34/34 | 28/28/29 | 25/29/34 |
+  | 0.85 | float64 | 1e-10 | 46 | 30/30/30 | 25/25/25 | 22/24/30 |
+
+- Reading (engineering, for the default only): in float64 Anderson mixing halves the plain relaxation's evaluations
+  (memory 5, 1e-8: 22 against 45, 28 against 51); in float32 at atol 1e-12 it gains nothing or loses (53 against 45, 52
+  against 51), because the test there asks nodes to settle at float32's rounding noise, where mixing cannot reduce the
+  residual further and the plain relaxation lands on states float32 cannot move; at atol 1e-10 in float32 it gains a
+  third (28 to 31 against 46). Memory 5 with 1e-8 is kept as the default: the quickest or within about 30 percent of
+  it everywhere but float32 at atol 1e-12, where memory 2 is quickest. The contraction is fast on this graph even at
+  gain 0.85 (51 plain rounds to atol 1e-12), so how much the mixing buys on the real graph depends on its spectral
+  radius, which this graph does not share.
+
+## Step 5b (2 December 2026): Anderson's per-step cost cut; the first 50,000-node run stopped and relaunched
+
+- The first 50,000-node run (init gains, code `7978361`) gave, before it was stopped: the damped iteration 10 rounds,
+  3.4 s forward, 7.6 s forward and backward; the root-finder in float32 at atol 1e-12, 52 evaluations, 49.5 s forward,
+  57.9 s forward and backward. Profiled (one thread, load average about 6.5 on 4 processors): 13.8 s of the 39 s were
+  the map and 25.1 s Anderson's own work, 0.48 s a step against 0.27 s for a map evaluation. Micro-benchmarks on a
+  [50000, 32, 4] float32 tensor: a product summed over two strided axes in float64 took 66 ms, against 15 ms when the
+  contiguous channel axis is summed first in float32 and the node axis in float64 (and 3e-5 against 2.7e-3 absolute
+  error on sums of about 860 relative to a float64 reference); the settle test's strided `all` took 78 ms.
+- Changed in `root_finder.py`: `_per_column` reduces the last (contiguous) axis first, a sum in the state's dtype over
+  the channels and the rest accumulated in float64; `settled_by_node` uses in-place operations; memory 0 keeps no
+  history and computes no Gram matrix; the mixing accumulates in place. Root-finder tests: 44 passed. Profile after:
+  Anderson's own work 11.6 s over 47 steps (0.25 s a step), the map 13.3 s; the plain relaxation (memory 0) 15.8 s in
+  all.
+- The running measurement had imported the code before the change, so it was stopped (`pkill`), to be relaunched on
+  the committed code. Its partial log (init gains) also showed, for the record: float32 at atol 1e-10, 1e-9, 1e-8,
+  1e-7: 37, 22, 16, 14 evaluations; largest relative error over entries above 1e-6 of the column's largest response
+  4.6e-4, 2.7e-3, 0.020, 0.10; reach disagreements at 1e-10: 0, 0, 0, 1. float64 at atol 1e-12: 23 evaluations,
+  largest relative error 2.5e-5. The damped iteration: median relative error 0.15, largest 21, 45 reach disagreements
+  among 775,216 reached entries.
+- **Zero-node fixture in float32** (`tests/test_linear_response_root_finder.py::zero_node_encoder`, a node whose exact
+  value is zero by cancellation): with Anderson mixing at every atol from 1e-12 to 1e-7 the column *passes* the settle
+  test with the zero node at 1.2e-8 (4.8e-8 at 1e-7): the float32 map has a fixed point there, F(h) = h to the last
+  bit, 1.2e-8 away from the exact one, so no settle tolerance can bring that node under the reach threshold of 1e-10.
+  The plain relaxation happened to land at 8.2e-13 at atol 1e-12. In float64 the zero node is at 1.3e-12 at atol 1e-12
+  and at 1e-10 at atol 1e-10. So the float32 limit is the number format's, not the solver's or the tolerance's; for the
+  draft.
