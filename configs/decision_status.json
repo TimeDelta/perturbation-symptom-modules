@@ -754,13 +754,13 @@
   "9.157": {
    "class": "session",
    "reason": "the root-finder build, with the amendment and settle tolerance proposed to you",
-   "row_sha256": "e272fde41c737fb960163bcb15a2be1ad5d37874952c93db6887b59eef6afade",
+   "row_sha256": "ef44f4346a836f6d10e5dcfe5fa6ec46517c6b39d9c29545694f75eada81c628",
    "checked": "2026-12-02"
   },
   "9.158": {
    "class": "owner",
-   "reason": "(3)'s threshold, the profile, X and the stability test, the seeds, the pruning and the others listed",
-   "row_sha256": "905be0b3d0ab32e68eb7cde185a8b3cfcc120a4cd21816857c8af8e4b526b8b2",
+   "reason": "the profile, X and the stability test, the seeds, the pruning and the others listed",
+   "row_sha256": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
    "checked": "2026-12-02"
   },
   "9.159": {
