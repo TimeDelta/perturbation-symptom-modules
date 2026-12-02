@@ -642,9 +642,16 @@ def test_edge_wise_propagation_equals_the_stacked_product_with_gradients():
                 assert torch.allclose(edge_wise_gradient, reference_gradient, atol=1e-5, rtol=1e-4)
 
 
-def test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took():
+def test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took(monkeypatch):
     """Amendment item 7 of 12 October 2026: both encoders iterate until the relative change falls below 1e-3, in place
-    of the fixed eight steps (the owner: "8 steps is arbitrary, not physiological")."""
+    of the fixed eight steps (the owner: "8 steps is arbitrary, not physiological"). Since the build of decision 9.157
+    (2 December 2026) the linear-response encoder finds that fixed point by a root-finder from rest whose per-node settle
+    test, |F(h) - h| <= rtol |h| + atol with F the damped round, carries item 7's 1e-3 as rtol (provisional until the
+    owner rules the amendment of item 7). So settled means that one more damped round applied to the settled state moves
+    no node by more than that, and so moves the whole state by less than 1e-3 relative, item 7's measure. A set number
+    of rounds (num_steps) runs from h(0) = u: it is a transient reading, not further rounds of the solve, so it is not
+    what the settled state is checked against."""
+    from mechanistic_pathway_learning.models import linear_response_encoder as encoder_module
     from mechanistic_pathway_learning.models.linear_response_encoder import (
         DEFAULT_FIXED_POINT_TOLERANCE,
         LinearResponseEncoder,
@@ -666,25 +673,40 @@ def test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took():
     assert fixed.propagation_steps_taken == 8  # a fixed count when the tolerance is turned off explicitly
     assert encoder_with().fixed_point_tolerance == DEFAULT_FIXED_POINT_TOLERANCE  # the fixed point is the default
 
+    # the root-finder hands its settled state and the damped round to attach_implicit_gradient; record both
+    solved = {}
+    attach = encoder_module.attach_implicit_gradient
+
+    def recording(fixed_point_map, fixed_point, *arguments, **keywords):
+        solved["round"], solved["state"] = fixed_point_map, fixed_point
+        return attach(fixed_point_map, fixed_point, *arguments, **keywords)
+
+    monkeypatch.setattr(encoder_module, "attach_implicit_gradient", recording)
     settling = encoder_with(fixed_point_tolerance=DEFAULT_FIXED_POINT_TOLERANCE, max_propagation_steps=60)
     with torch.no_grad():
         settled = settling.response(node_index, sign_and_magnitude)
+        state = solved["state"]  # [N, B, C]
+        one_more = solved["round"](state)
+    assert settling.propagation_settled is True
     assert 1 < settling.propagation_steps_taken < 60  # it settles, and does so before the cap
-    # another round changes the state by less than the tolerance, which is what settled means
-    with torch.no_grad():
-        one_more = settling.response(node_index, sign_and_magnitude, num_steps=settling.propagation_steps_taken + 1)
-    change = torch.linalg.vector_norm(one_more - settled) / torch.linalg.vector_norm(settled)
+    assert torch.equal(settled.permute(1, 0, 2), one_more)  # the response is the round applied to the settled state
+    # another round changes the state by less than the tolerance, which is what settled means: at every node
+    allowance = DEFAULT_FIXED_POINT_TOLERANCE * state.abs() + settling.fixed_point_absolute_tolerance
+    assert bool(((one_more - state).abs() <= allowance).all())
+    # and so over the whole state, item 7's measure
+    change = torch.linalg.vector_norm(one_more - state) / torch.linalg.vector_norm(state)
     assert float(change) < DEFAULT_FIXED_POINT_TOLERANCE
 
-    # a cap of one round stops after one, so a graph that does not settle still terminates
-    capped = encoder_with(fixed_point_tolerance=DEFAULT_FIXED_POINT_TOLERANCE, max_propagation_steps=1)
-    with torch.no_grad():
+    # caps on Anderson mixing and on the plain relaxation after it, so a graph that does not settle still terminates,
+    # and says so rather than returning silently
+    capped = encoder_with(fixed_point_tolerance=DEFAULT_FIXED_POINT_TOLERANCE, max_propagation_steps=1, max_relaxation_steps=1)
+    with torch.no_grad(), pytest.warns(RuntimeWarning, match="did not reach its fixed point"):
         capped.response(node_index, sign_and_magnitude)
-    assert capped.propagation_steps_taken == 1
+    assert capped.propagation_steps_taken == 2 and capped.propagation_settled is False
     # num_steps overrides both, for the measurements that read a chosen round
     with torch.no_grad():
         settling.response(node_index, sign_and_magnitude, num_steps=3)
-    assert settling.propagation_steps_taken == 3
+    assert settling.propagation_steps_taken == 3 and settling.propagation_settled is None
     with pytest.raises(ValueError, match="fixed_point_tolerance must be positive"):
         encoder_with(fixed_point_tolerance=0.0)
     with pytest.raises(ValueError, match="max_propagation_steps must be at least 1"):

@@ -340,3 +340,37 @@ Next: rebase onto local `main` (`e8bccb2`).
   Anderson run at 50,000 nodes, since in float32 at atol 1e-12 Anderson took as many evaluations as the plain
   relaxation on the 5,000-node sweep at about twice the cost per evaluation; the rebase onto `main` (now `6f91cd6`);
   the generators; the full suite; the diagram check after the rebase.
+
+## Resumed (2 December 2026, 20:05 UTC) on the coordinator's message
+
+- Steps asked: the gain-0.85 table; root-cause and fix `test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took`
+  (no skip or xfail); fill ATOL_NOTE, CAPS_NOTE, MIXING_NOTE (tolerances provisional, pending the owner; caps as leaned,
+  with why); move the measurement JSONs to `docs/generated/`, register and commit; draft part 2 holds only measured
+  numbers with graph, commit and date, no reading (a Fable pass takes it); part 3 finished where engineering; nothing
+  registered, `docs/preregistration.md`, `docs/open_decisions.md`, `configs/registered_rules.json` untouched; rebase onto
+  local main only when told (it is at a248bea, waiting on a suite), stop on a conflict; generators and diagram check
+  after the rebase, no stamping; `configs/study_sheet_diagrams.json` entries depicting 9.157 list the root-finder's file,
+  in a commit of its own; the full suite; no push.
+- The gain-0.85 run is still going (reference 56 evaluations; damped iteration 13 rounds, median relative error 0.089,
+  largest 29.8, 93 reach disagreements). The encoder and the measurement script stay unedited until it ends.
+
+## Step 6b (2 December 2026): the item-7 test root-caused and corrected
+
+- `tests/test_linear_response_encoder.py::test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took`
+  failed with a relative change of 0.044 against 1e-3. Cause, measured on the test's 6-node chain (float32,
+  total_in_degree, damping 0.5): the root-finder settled in 9 map evaluations (Anderson mixing from rest), and the test
+  then compared its result with `response(num_steps=10)`, which is ten damped rounds from h(0) = u. Before the build that
+  was the same iteration one round further on; since the build `num_steps` is the transient reading from h(0) = u, a
+  different sequence, and `propagation_steps_taken` counts the solve's map evaluations, so the 0.044 is the transient's
+  distance at round 10 from the fixed point (0.061 at round 9, 0.0016 at round 18, 0 at round 60 against round 2000),
+  not a change between rounds of the solve. Its cap check (`max_propagation_steps=1` gives 1 round) likewise predates
+  the fallback: with the default fallback the solve settled after 1 + 26 evaluations.
+- Not a code fault: the settled state passes the per-node test by construction. Corrected what the test asserts: it
+  records the settled state and the damped round handed to `attach_implicit_gradient` (monkeypatched), applies one more
+  round to the settled state, and checks the per-node allowance at every node and item 7's whole-state relative change
+  below 1e-3; checks the response is that round applied to the settled state; caps both Anderson mixing and the
+  fallback at 1 and checks 2 evaluations, `propagation_settled` False and the RuntimeWarning; `num_steps` gives
+  `propagation_settled` None. Passes.
+- Measured on the way, for the record: the settled state is 1.1e-3 from the fixed point (relative, whole state; per node
+  at most 1.9e-3), against the converged transient at round 2000. The settle test bounds the change of one damped round,
+  not the distance to the fixed point; this is a number for part 2's placeholder, not read here.
