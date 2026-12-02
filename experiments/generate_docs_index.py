@@ -166,7 +166,7 @@ TOPICS = (
                                     "docs/gene_protein_split_results.md", "docs/nonlinearity_inventory.md", "docs/mechanism_cards/*/*.md",
                                     "docs/steady_state_readout_alternatives.md", "docs/relation_timescale_ordering_*.md",
                                     "docs/fixed_point_against_pharmacological_steady_state.md", "docs/deflation_multistart_*.md",
-                                    "docs/exposure_ramp_pilot_*.md")),
+                                    "docs/exposure_ramp_pilot_*.md", "docs/root_finder_*.md")),
 )
 OTHER_TOPIC = "Other documents"
 CARD_FAMILY = re.compile(r"^docs/mechanism_cards/([^/]+)/[^/]+\.md$")

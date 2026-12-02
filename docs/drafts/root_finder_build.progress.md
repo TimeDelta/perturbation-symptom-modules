@@ -477,3 +477,16 @@ Next: rebase onto local `main` (`e8bccb2`).
 - Filled in the encoder's comment (the caps and the mixing) and the draft: part 2 is now the numbers only (2.1 to 2.4,
   each with its source JSON, code, date and gains), part 3 the settings as built. The two unfinished part files are
   removed (untracked, this pass's own).
+
+## Step 10 (2 December 2026, about 21:07 UTC): rebased onto main
+
+- Local `main` had reached `origin/main` at `eb6f765` (checked by `git fetch` and `git merge-base --is-ancestor`), so the
+  branch was rebased onto it: no conflict (the branch and `main` change no file in common since `dbaa408`). The
+  commits took new hashes, and the files the measurements ran are byte for byte the same at each pair (checked with
+  `git diff --stat` over `mechanistic_pathway_learning`, the two measurement scripts, the trainer and the two test
+  files): `7978361` is now `ebf4db9`, `341e044` is `c333de9`, `430680a` is `e210a38`, `2da8185` is `d1becaa`,
+  `4413162` is `5f59f7b`, `f341b19` is `24bbe94`. The JSONs and this log keep the hashes as recorded; the code comments
+  now cite the measurement files, which name the commit they ran, rather than a hash a later rebase would change again.
+  Decision 9.157's row on `main` cites `341e044`, which after landing is `c333de9` (reported to the coordinator).
+- `experiments/generate_docs_index.py` gains `docs/root_finder_*.md` under "Models, pilots and results", the topic the
+  docs index needs for this log (and for the draft, when it is committed).

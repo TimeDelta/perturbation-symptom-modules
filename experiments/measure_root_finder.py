@@ -22,9 +22,10 @@ every round. This script builds both on one graph with the same parameters and r
 The formats. The parameters are in float32, as the trainer runs them, and --solve-dtypes sets the format the
 root-finder solves in (solve_dtype; float64 is the default since the owner's ruling of 2 December 2026, "Running to a
 fixed point" in the encoder). The damped iteration before the build runs in float32, as every run before the build did,
-and the reference is the whole encoder in float64. History: the two runs of 2 December 2026 at code 341e044
-(docs/generated/root_finder_measurement_init_gains_2026-12-02.json and ..._gain085_2026-12-02.json) predate solve_dtype;
-their --dtypes built the whole encoder, parameters included, in each format, and measured memory in float32 only.
+and the reference is the whole encoder in float64. History: the two earlier runs of 2 December 2026
+(docs/generated/root_finder_measurement_init_gains_2026-12-02.json and ..._gain085_2026-12-02.json, whose code field names
+the commit they ran) predate solve_dtype; their --dtypes built the whole encoder, parameters included, in each format,
+and measured memory in float32 only.
 
 The encoder before the build is the module at --before-commit, read with git show and loaded under another name, so the
 comparison is with the code every run before the build used, not with a copy of it.
