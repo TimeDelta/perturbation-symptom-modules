@@ -504,3 +504,13 @@ Next: rebase onto local `main` (`e8bccb2`).
   .37586): the encoder, `run_main_model.py` and the root-finder's module changed since each was checked. .13809 is new
   to the list, through the root-finder's module added to its entry.
 - Next: the full suite.
+
+## Step 12 (2 December 2026, about 21:16 UTC): the full suite, and the handback
+
+- `set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider` at `216d8cc` (OMP_NUM_THREADS=2, the machine
+  being shared): 29 failed, 2602 passed, 51 skipped, in 252 s. All 29 failures are
+  `tests/test_study_sheet_diagrams_current.py`, the 11 diagrams and 18 passages of step 11, waiting on the doc's
+  correction and re-stamping. Nothing else fails; item 7's test passes.
+- The draft `docs/drafts/root_finder_registration_draft.md` stays untracked and unregistered, as asked: part 1 (the
+  amendment's wording), part 2 (numbers only, for a Fable pass), part 3 (the settings as built), part 4 (documents).
+  When it is committed its register entry is needed; its topic is already in `experiments/generate_docs_index.py`.
