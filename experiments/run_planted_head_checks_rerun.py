@@ -2032,7 +2032,10 @@ def main() -> None:
     parser.add_argument("--markdown-output", type=Path, default=Path("docs/generated/planted_head_checks_rerun.md"))
     parser.add_argument("--json-output", type=Path, default=Path("docs/generated/planted_head_checks_rerun.json"))
     arguments = parser.parse_args()
-    arguments.command_line = shlex.join(sys.argv[1:])
+    shown = list(sys.argv[1:])
+    if "--stop-note" in shown[:-1]:  # the note is on the page in full, under Run; the command names it only
+        shown[shown.index("--stop-note") + 1] = "<the note at the end of the list below>"
+    arguments.command_line = shlex.join(shown)
     link_settings = LinkRerunSettings(epochs=arguments.link_epochs)
     attention_settings = AttentionRerunSettings(epochs=arguments.attention_epochs)
     largest = max(arguments.training_sizes)
