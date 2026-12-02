@@ -232,18 +232,60 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     every node and channel has |F(h) - h| <= rtol * |h| + atol, F the damped round, so F(h) - h is the change between
 #     two rounds (the owner, 30 November 2026: "shouldn't it be max relative change in node activation between
 #     rounds?"). rtol carries item 7's registered 1e-3 over to the per-node form. atol lets a node whose settled value
-#     is zero finish, which a purely relative test never does and the negative edges allow. ATOL_NOTE
+#     is zero finish, which a purely relative test never does and the negative edges allow; 1e-12 is the first value
+#     measured, below decision 9.158 (3)'s reach threshold of 1e-10 on |h|. Both are provisional, pending the owner's
+#     ruling on the settle tolerance, owed with the amendment of item 7; the numbers measured for it are in the draft's
+#     part 2, for a Fable pass to read. Since F(h) - h = damping * (G(h) - h) for every state the solve visits (G the
+#     undamped round; the pool and the mask are a linear projection), the test holds the steady-state equation's own
+#     residual to (rtol |h| + atol) / damping; and it bounds the change of one round, not the distance to the fixed
+#     point.
 #   DEFAULT_MAX_PROPAGATION_STEPS and DEFAULT_MAX_RELAXATION_STEPS: the caps on Anderson mixing's map evaluations and on
 #     the plain fallback's, after which a column that has not passed is returned at its last iterate, reported by a
 #     RuntimeWarning, propagation_settled False and propagation_unsettled_calls, and differentiated as though it were
-#     the fixed point. CAPS_NOTE
+#     the fixed point. Anderson mixing's cap stays at 60, the damped iteration's cap, because the trainer's one flag
+#     --max-propagation-steps sets it and the message-passing encoder's round cap (max_message_passing_rounds) together,
+#     and message passing keeps item 7's rule as registered: raising it would change message passing's runs. Its
+#     headroom is small: on a synthetic graph of the current graph's size (50,000 nodes, 270,000 edges, seed 0; code
+#     341e044, 2 December 2026, experiments/measure_root_finder.py), at atol 1e-12, Anderson mixing took 47 evaluations
+#     at the untrained gains and 58 at every gain 0.85 with the whole encoder in float32, and 23 and 30 with it in
+#     float64. The fallback's cap is 300 (60 before 2 December 2026): a column reaches the fallback
+#     only when Anderson mixing has not settled it, and the plain relaxation from rest is the solver here with a
+#     convergence bound. With every row of sum_r |S_r| at most one and the gains under the 0.9 clamp, a damped round
+#     contracts by at most (1 - damping) + 0.9 damping = 0.95 in the max norm, so after k rounds from rest a column is
+#     within 0.95^k of its largest settled value: 0.046 at 60 and 2.1e-7 at 300, below rtol at every node whose value is
+#     at least 2.1e-4 of the largest. The cost falls only on the columns that reach the fallback, and a column still
+#     unsettled after it is reported as before. Both caps are provisional with the tolerances.
 #   DEFAULT_ANDERSON_MEMORY and DEFAULT_ANDERSON_REGULARIZATION: Anderson mixing combines the last memory + 1 rounds of
-#     a column; the regularization is relative to the largest diagonal entry of the residuals' Gram matrix. They set
-#     how fast a solve settles and not where, since a column is accepted only by its settle test. MIXING_NOTE
+#     a column; the regularization is relative to the largest diagonal entry of the residuals' Gram matrix. They set how
+#     fast a solve settles and not where, since a column is accepted only by its settle test. Memory 5 and 1e-8 were the
+#     quickest, or within about 30 per cent of the quickest, in a sweep on a 5,000-node synthetic graph (code 7978361, 2
+#     December 2026; docs/generated/root_finder_mixing_sweep_2026-12-02.json, the table in
+#     docs/drafts/root_finder_build.progress.md, step 5a), except in float32 at atol 1e-12, where memory 2 was quickest
+#     and no setting beat the plain relaxation by much. The Gram matrix and the mixing coefficients are computed in
+#     float64 whatever the state's format. Engineering choices, provisional like the rest.
+#   DEFAULT_SOLVE_DTYPE (float64): the solve runs in float64 whatever format the parameters are in, forward (the state
+#     the map reads and writes, Anderson mixing's history, the settle test) and backward (the adjoint and its transposed
+#     products). The owner, 2 December 2026, chose "(b) float64 and keep 1e-10" over raising decision 9.158 (3)'s reach
+#     threshold to 1e-7 in float32. What a float64 solve removes is the rounding of the arithmetic: a node whose value
+#     is exactly zero under the parameters (tests/test_linear_response_root_finder.py's exact_zero_encoder, two routes
+#     multiplying the same gains in another order) settled at 1.19e-8 in a float32 solve and at exactly 0 in a float64
+#     one (2 December 2026). It does not remove the rounding of the parameters: a zero that holds only for real-valued
+#     gains (zero_node_encoder's, which needs gain_a = gain_b ** 2) reads about 1.25e-8 under float32 parameters in
+#     either format, the exact value of the model those parameters define, and about 1e-12 only with float64 parameters;
+#     the parameters stay in their format. The map's coefficients (gains, divisors, gates, weights) are computed in the
+#     parameters' format and enter the solve promoted to float64, exactly; the stored adjacency is copied to float64 for
+#     the product (adjacency_product). The response is cast back to the parameters' format at the end of response(),
+#     after the seed columns are summed and the bottleneck and the pH and store weights are applied, since those steps
+#     can cancel as well. The cast cannot bring the arithmetic's error back: float32 keeps a small value to its own
+#     relative precision, so a node at 1e-12 is read at 1e-12; what a float32 solve lost was the rounding of large terms
+#     that cancel during the arithmetic. So the reach test of 9.158 (3), which reads the response before the log scale,
+#     reads such a node below 1e-10, and the gate, the scale and the heads after the response stay in the parameters'
+#     format, as before. solve_dtype None solves in the parameters' format, as every run before 2 December 2026 did. A
+#     set number of rounds (the transient reading) runs in the parameters' format, so it stays bit for bit what it was.
 #   DEFAULT_ADJOINT_TOLERANCE and DEFAULT_ADJOINT_MAX_ITERATIONS: the backward pass's adjoint solve stops when its
-#     residual is at most the tolerance times the adjoint's own size, per column in the largest absolute entry; 1e-5 sits
-#     above float32's rounding of the adjoint and below the forward's rtol. A solve that does not settle within the cap
-#     raises, as the exposure-ramp prototype does.
+#     residual is at most the tolerance times the adjoint's own size, per column in the largest absolute entry; 1e-5
+#     sits above the rounding of the adjoint in a float32 solve (solve_dtype float32) and below the forward's rtol. A
+#     solve that does not settle within the cap raises, as the exposure-ramp prototype does.
 # How a cell class's node weights attenuate a response along a path (the owner, 13 October 2026: "min along the path
 # makes WAY more sense to me. do that so it aligns with the physiology").
 #   "product", what every run before 13 October 2026 did: the weight multiplies the messages arriving at a node on
@@ -362,11 +404,12 @@ BOTTLENECK_CHUNK = 32  # columns of the flattened batch-by-class gather taken at
 DEFAULT_FIXED_POINT_TOLERANCE = 1e-3  # rtol of the per-node settle test, item 7's registered number
 DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE = 1e-12  # atol of the per-node settle test
 DEFAULT_MAX_PROPAGATION_STEPS = 60  # Anderson mixing's cap on map evaluations
-DEFAULT_MAX_RELAXATION_STEPS = 60  # the plain fallback's cap on map evaluations
+DEFAULT_MAX_RELAXATION_STEPS = 300  # the plain fallback's cap on map evaluations
 DEFAULT_ANDERSON_MEMORY = 5
 DEFAULT_ANDERSON_REGULARIZATION = 1e-8
 DEFAULT_ADJOINT_TOLERANCE = 1e-5
 DEFAULT_ADJOINT_MAX_ITERATIONS = 200
+DEFAULT_SOLVE_DTYPE = torch.float64  # the root-finder's number format, whatever the parameters' (the owner, 2 December 2026)
 # how the signed adjacency is scaled so the iteration contracts: "in_degree" divides each entry by the
 # destination's in-degree under its relation times the number of relations feeding it, which averages and so
 # decays the response steeply with path length; "spectral" divides every entry by one global constant, the
@@ -698,6 +741,7 @@ class LinearResponseEncoder(nn.Module):
         anderson_regularization: float = DEFAULT_ANDERSON_REGULARIZATION,
         adjoint_tolerance: float = DEFAULT_ADJOINT_TOLERANCE,
         adjoint_max_iterations: int = DEFAULT_ADJOINT_MAX_ITERATIONS,
+        solve_dtype: torch.dtype | None = DEFAULT_SOLVE_DTYPE,
     ) -> None:
         """edge_gates (decision 9.57, models/edge_gates.py): a learnable presence gate per graph edge pulled toward its
         evidence prior; with it the adjacency's values are recomputed each forward from the edges' weights times their
@@ -717,8 +761,10 @@ class LinearResponseEncoder(nn.Module):
         test's relative and absolute parts, max_propagation_steps and max_relaxation_steps the caps on Anderson mixing's
         and the plain fallback's map evaluations, anderson_memory and anderson_regularization Anderson mixing's, and
         adjoint_tolerance and adjoint_max_iterations the implicit backward pass's; all provisional until the owner rules
-        them. fixed_point_tolerance None runs num_propagation_steps damped rounds from h(0) = u instead, a transient
-        reading."""
+        them. solve_dtype is the number format the solve runs in, forward and backward, whatever the parameters' format
+        (float64 by default, the owner's ruling of 2 December 2026), the response being cast back to the parameters'
+        format; None solves in the parameters' format. fixed_point_tolerance None runs num_propagation_steps damped rounds
+        from h(0) = u instead, a transient reading, in the parameters' format."""
         super().__init__()
         self.register_buffer("seed_mask_partner_index", None if seed_mask_partner_index is None else seed_mask_partner_index.long(), persistent=False)
         num_graph_edges = len(edge_sign)  # the gates index the graph's edges, before the entry edges leave the arrays below
@@ -778,6 +824,8 @@ class LinearResponseEncoder(nn.Module):
             raise ValueError("anderson_regularization must be zero or more")
         if not adjoint_tolerance > 0 or adjoint_max_iterations < 1:
             raise ValueError("adjoint_tolerance must be positive and adjoint_max_iterations at least 1")
+        if solve_dtype is not None and not (isinstance(solve_dtype, torch.dtype) and solve_dtype.is_floating_point):
+            raise ValueError("solve_dtype must be a floating-point torch dtype, or None to solve in the parameters' format")
         # the root-finder of decision 9.157 and its settings: "Running to a fixed point" at the top of this module and
         # solve_to_the_fixed_point
         self.fixed_point_tolerance = fixed_point_tolerance
@@ -788,6 +836,7 @@ class LinearResponseEncoder(nn.Module):
         self.anderson_regularization = anderson_regularization
         self.adjoint_settings = AdjointSettings(memory=int(anderson_memory), regularization=anderson_regularization,
                                                 tolerance=adjoint_tolerance, iteration_cap=int(adjoint_max_iterations))
+        self.solve_dtype = solve_dtype
         # for the run record: the map evaluations the last call made (damped rounds on a fixed count), and whether it
         # settled (True or False under the root-finder, None on a fixed count of rounds); the last root-finder call's
         # counts and its backward solves; and, over every root-finder call since construction, how many there were
@@ -1641,7 +1690,12 @@ class LinearResponseEncoder(nn.Module):
                 state = state * presence
             return state
 
+        response_dtype = node_major_input.dtype  # the parameters' format, which the response is returned in
         if num_steps is None and self.fixed_point_tolerance is not None:
+            if self.solve_dtype is not None and node_major_input.dtype != self.solve_dtype:
+                # the solve's format (DEFAULT_SOLVE_DTYPE); propagation_round reads node_major_input by name, so every
+                # state the solve visits is in it, and the coefficients the round multiplies by are promoted to it
+                node_major_input = node_major_input.to(self.solve_dtype)
             state = self.solve_to_the_fixed_point(propagation_round, node_major_input)
         else:  # a transient reading: a set number of damped rounds
             state = node_major_input  # h(0) = u, so after k steps the response reaches k edges from the perturbed nodes
@@ -1668,11 +1722,15 @@ class LinearResponseEncoder(nn.Module):
             state = state * self.compartment_ph_weight(settled)
         if self.store_pool_node_index is not None:
             state = state * self.calcium_store_weight(settled)
-        return state.permute(1, 0, 2)
+        # back to the parameters' format after every step that can cancel (the seed columns' sum, the bottleneck and the
+        # weights); a cast keeps a small value to its relative precision ("Running to a fixed point", DEFAULT_SOLVE_DTYPE)
+        return state.permute(1, 0, 2).to(response_dtype)
 
     def solve_to_the_fixed_point(self, propagation_round, node_major_input: Tensor) -> Tensor:
         """The root-finder of decision 9.157 (models/root_finder.py): the fixed point of propagation_round, [N, B, C], B
-        being the perturbations or a cone normalisation's columns.
+        being the perturbations or a cone normalisation's columns. It runs in node_major_input's format, which
+        response() sets to solve_dtype (float64 by default) before the call, so the rest state, every iterate and the
+        adjoint are in that format.
 
         Forward, under torch.no_grad: Anderson mixing from rest (the zero state; 37f (7) starts from rest, and no state
         is carried over from an earlier call or epoch, 9.157 (e)), with its own coefficients for each column, for at
@@ -1808,7 +1866,12 @@ class LinearResponseEncoder(nn.Module):
         """The "compressed" or "stacked" adjacency times dense: the registered buffers without gates, the gated values
         through edge_gates.sparse_values_product with them."""
         if gated_values is None:
-            return torch.sparse.mm(self.compressed_adjacency if layout == "compressed" else self.stacked_adjacency, dense)
+            adjacency = self.compressed_adjacency if layout == "compressed" else self.stacked_adjacency
+            if adjacency.dtype != dense.dtype:  # the root-finder's solve in solve_dtype, over buffers in the parameters' format
+                adjacency = adjacency.to(dense.dtype)
+            return torch.sparse.mm(adjacency, dense)
+        if gated_values.dtype != dense.dtype:  # likewise; the cast is differentiable, so the gates' gradients still arrive
+            gated_values = gated_values.to(dense.dtype)
         num_rows = self.gate_num_rows if layout == "compressed" else len(self.relation_names) * self.num_graph_nodes
         return sparse_values_product(getattr(self, f"gate_{layout}_indices"), gated_values, dense, num_rows,
                                      getattr(self, f"gate_{layout}_transposed_indices"), getattr(self, f"gate_{layout}_transposed_order"))

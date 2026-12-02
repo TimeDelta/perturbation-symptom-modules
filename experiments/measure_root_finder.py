@@ -15,8 +15,16 @@ every round. This script builds both on one graph with the same parameters and r
     adjoint solve's evaluations;
   - time: wall seconds of a forward pass alone (no gradient) and of a forward and backward pass;
   - memory: the rise of the process's peak resident memory over its resident memory just before a forward and backward
-    pass (the peak reset through /proc/self/clear_refs, so it is Linux only), each measured in a fresh subprocess, in
-    float32, so that one solver's peak does not hide the other's.
+    pass (the peak reset through /proc/self/clear_refs, so it is Linux only), each measured in a fresh subprocess, so
+    that one solver's peak does not hide the other's: the damped iteration, and the root-finder solving in each format
+    of --memory-solve-dtypes.
+
+The formats. The parameters are in float32, as the trainer runs them, and --solve-dtypes sets the format the
+root-finder solves in (solve_dtype; float64 is the default since the owner's ruling of 2 December 2026, "Running to a
+fixed point" in the encoder). The damped iteration before the build runs in float32, as every run before the build did,
+and the reference is the whole encoder in float64. History: the two runs of 2 December 2026 at code 341e044
+(docs/generated/root_finder_measurement_init_gains_2026-12-02.json and ..._gain085_2026-12-02.json) predate solve_dtype;
+their --dtypes built the whole encoder, parameters included, in each format, and measured memory in float32 only.
 
 The encoder before the build is the module at --before-commit, read with git show and loaded under another name, so the
 comparison is with the code every run before the build used, not with a copy of it.
@@ -31,7 +39,8 @@ for the real graph, not a measurement of it. The encoder is the registered norma
 propagation channels and no cell-class weights, edge gates, entry nodes or descriptors.
 
 Usage, from the repository root:
-  PYTHONPATH=. python experiments/measure_root_finder.py --output docs/drafts/root_finder_measurement_2026-12-02.json
+  OMP_NUM_THREADS=1 PYTHONPATH=. python experiments/measure_root_finder.py --threads 1 --repeats 2 --before-commit dbaa408 \
+      --gains init --output docs/generated/root_finder_measurement_float64_solve_init_gains_2026-12-02.json
 """
 from __future__ import annotations
 
@@ -114,6 +123,10 @@ def encoder_before_the_build(commit: str):
 
 
 def build(encoder_class, graph, gains: str, dtype, **settings):
+    """The encoder on graph in dtype; a solve_dtype among settings may be given by name ("float64"), as the memory
+    subprocess receives its settings in JSON."""
+    if isinstance(settings.get("solve_dtype"), str):
+        settings["solve_dtype"] = getattr(torch, settings["solve_dtype"])
     names, source, target, relation, sign = graph
     torch.manual_seed(0)
     num_nodes = int(max(int(source.max()), int(target.max())) + 1)
@@ -166,7 +179,7 @@ def run_child(arguments) -> None:
 def child_memory(arguments, which: str, settings: dict | None) -> dict:
     command = [sys.executable, __file__, "--child", which, "--nodes", str(arguments.nodes), "--edges", str(arguments.edges),
                "--seed", str(arguments.seed), "--batch-size", str(arguments.batch_size), "--gains", arguments.gains,
-               "--dtype", arguments.child_dtype, "--threads", str(arguments.threads), "--before-commit", arguments.before_commit,
+               "--dtype", "float32", "--threads", str(arguments.threads), "--before-commit", arguments.before_commit,
                "--settings", json.dumps(settings or {})]
     completed = subprocess.run(command, cwd=REPOSITORY_ROOT, check=True, capture_output=True, text=True,
                                env={"PYTHONPATH": str(REPOSITORY_ROOT), "PATH": "/usr/bin:/bin"})
@@ -218,7 +231,7 @@ def measure(arguments) -> dict:
         "batch_size": arguments.batch_size, "gains": arguments.gains, "threads": arguments.threads,
         "code": {"after": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPOSITORY_ROOT, capture_output=True, text=True).stdout.strip(),
                  "before": arguments.before_commit},
-        "machine": {"platform": platform.platform(), "torch": torch.__version__, "processors": torch.get_num_threads()},
+        "machine": {"platform": platform.platform(), "torch": torch.__version__, "threads": torch.get_num_threads()},
         "settings_before": BEFORE_SETTINGS,
     }
     index, sign_and_magnitude = perturbation_batch(graph_nodes := record["graph"]["nodes"], arguments.batch_size, arguments.seed)
@@ -257,11 +270,12 @@ def measure(arguments) -> dict:
         "forward_seconds": forward_time, "forward_and_backward_seconds": backward_time,
         "against_the_reference": compare(before_response, reference)}
     print("float32 before", results["damped iteration before the build, float32"], flush=True)
-    for dtype_name in arguments.dtypes:
-        dtype = getattr(torch, dtype_name)
+    for solve_dtype_name in arguments.solve_dtypes:
+        dtype = torch.float32  # the parameters, as the trainer runs them
         inputs = sign_and_magnitude.to(dtype)
         readout = readout64.to(dtype)
         for label, settings in arguments.settings_list:
+            settings = {**settings, "solve_dtype": solve_dtype_name}
             encoder = build(LinearResponseEncoder, graph, arguments.gains, dtype, **settings)
             with torch.no_grad():
                 encoder.cone_columns(index, inputs)
@@ -280,14 +294,15 @@ def measure(arguments) -> dict:
                      "warnings": len(caught), "forward_seconds": forward_time, "forward_and_backward_seconds": backward_time,
                      "against_the_reference": compare(response, reference),
                      "against_the_damped_iteration": compare(response, before_response)}
-            results[f"root-finder {label}, {dtype_name}"] = entry
-            print(dtype_name, label, entry, flush=True)
+            results[f"root-finder {label}, {solve_dtype_name} solve, float32 parameters"] = entry
+            print(solve_dtype_name, "solve", label, entry, flush=True)
     record["results"] = results
 
     if arguments.memory:
-        memory = {"dtype": arguments.child_dtype, "before": child_memory(arguments, "before", None)}
-        for label, settings in arguments.settings_list[:1]:
-            memory[f"root-finder {label}"] = child_memory(arguments, "after", settings)
+        memory = {"parameters": "float32", "before": child_memory(arguments, "before", None)}
+        label, settings = arguments.settings_list[0]
+        for solve_dtype_name in arguments.memory_solve_dtypes:
+            memory[f"root-finder {label}, {solve_dtype_name} solve"] = child_memory(arguments, "after", {**settings, "solve_dtype": solve_dtype_name})
         record["peak_memory_rise_forward_and_backward"] = memory
         print("memory", memory, flush=True)
     return record
@@ -300,14 +315,15 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--batch-size", type=int, default=16, help="the trainer's default --batch-size")
     parser.add_argument("--gains", default="init", help="'init', the untrained draw, or 'fixed:G', every relation's gain G (below 0.9)")
-    parser.add_argument("--dtypes", nargs="+", default=["float32", "float64"])
+    parser.add_argument("--solve-dtypes", nargs="+", default=["float64", "float32"], help="the root-finder's solve_dtype, the parameters in float32")
+    parser.add_argument("--anderson-memories", nargs="+", type=int, default=[5], help="Anderson mixing's memory; 0 is the plain relaxation")
     parser.add_argument("--absolute-tolerances", nargs="+", type=float, default=[1e-12, 1e-10, 1e-9, 1e-8, 1e-7])
     parser.add_argument("--cap", type=int, default=2000, help="Anderson mixing's cap for the measured settings, so a count is read rather than cut")
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--before-commit", default="main")
     parser.add_argument("--memory", action=argparse.BooleanOptionalAction, default=True)
-    parser.add_argument("--child-dtype", default="float32")
+    parser.add_argument("--memory-solve-dtypes", nargs="+", default=["float64", "float32"], help="the solve formats whose peak memory is measured")
     parser.add_argument("--child", choices=["before", "after"], default=None, help=argparse.SUPPRESS)
     parser.add_argument("--dtype", default="float32", help=argparse.SUPPRESS)
     parser.add_argument("--settings", default="{}", help=argparse.SUPPRESS)
@@ -316,9 +332,10 @@ def main() -> None:
     if arguments.child is not None:
         run_child(arguments)
         return
-    arguments.settings_list = [(f"rtol 1e-3, atol {absolute:g}", dict(fixed_point_tolerance=1e-3, fixed_point_absolute_tolerance=absolute,
-                                                                     max_propagation_steps=arguments.cap, max_relaxation_steps=1))
-                               for absolute in arguments.absolute_tolerances]
+    arguments.settings_list = [(f"rtol 1e-3, atol {absolute:g}" + ("" if memory == 5 else f", Anderson memory {memory}"),
+                                dict(fixed_point_tolerance=1e-3, fixed_point_absolute_tolerance=absolute, max_propagation_steps=arguments.cap,
+                                     max_relaxation_steps=1, anderson_memory=memory))
+                               for absolute in arguments.absolute_tolerances for memory in arguments.anderson_memories]
     record = measure(arguments)
     if arguments.output is not None:
         arguments.output.write_text(json.dumps(record, indent=1) + "\n")

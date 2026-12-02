@@ -4,10 +4,12 @@ LinearResponseEncoder.solve_to_the_fixed_point): Anderson mixing per column forw
 It must land on the fixed point the damped iteration converges to, give the gradients autograd gives through the damped
 iteration unrolled to convergence, start from rest, report a solve that does not settle, handle an empty batch and a
 zero input, let a node whose settled value is zero finish through the absolute tolerance, keep no per-round graph, and
-leave a set number of rounds (num_steps, or fixed_point_tolerance None) exactly as it was. The comparisons run in
-float64 so that a disagreement is the solver's and not the number format's."""
+leave a set number of rounds (num_steps, or fixed_point_tolerance None) exactly as it was; and solve in float64
+whatever the parameters' format (the owner's ruling of 2 December 2026). The comparisons run in float64 so that a
+disagreement is the solver's and not the number format's."""
 from __future__ import annotations
 
+import copy
 import math
 
 import numpy as np
@@ -16,7 +18,7 @@ import torch
 from torch import Tensor
 
 from mechanistic_pathway_learning.models.edge_gates import EdgeGates, HardConcreteEdgeGates
-from mechanistic_pathway_learning.models.linear_response_encoder import CONE_NORMALISATIONS, LinearResponseEncoder
+from mechanistic_pathway_learning.models.linear_response_encoder import CONE_NORMALISATIONS, DEFAULT_SOLVE_DTYPE, LinearResponseEncoder
 from mechanistic_pathway_learning.models.root_finder import anderson_by_column, settle_ratio, settled_by_column_norm, settled_by_node
 
 NUM_NODES = 40
@@ -216,7 +218,9 @@ def test_an_empty_batch_and_a_zero_input(name):
 def zero_node_encoder(dtype, **settings) -> LinearResponseEncoder:
     """Node 3 is reached by two routes, 0 -a-> 1 -c-> 3 (+) and 0 -b-> 7 -b-> 2 -c-> 3 (-), with the gain of a equal to
     the square of b's (0.36 and 0.6), so its settled value is exactly zero in exact arithmetic, and so are those of the
-    chain 3 -> 4 -> 5 -> 6 after it; but the two routes arrive at different rounds, so the node moves on the way."""
+    chain 3 -> 4 -> 5 -> 6 after it; but the two routes arrive at different rounds, so the node moves on the way. The
+    zero needs the gains in float64: float32 gains cannot hold gain_a = gain_b ** 2 exactly, and under them node 3's
+    exact value is about 1.25e-8 (exact_zero_encoder is the fixture whose zero survives float32 parameters)."""
     relations = ["route_a", "route_b", "route_c"]
     edges = [(0, 1, 0, 1.0), (0, 7, 1, 1.0), (7, 2, 1, 1.0), (1, 3, 2, 1.0), (2, 3, 2, -1.0), (3, 4, 2, 1.0), (4, 5, 2, 1.0), (5, 6, 2, 1.0)]
     torch.manual_seed(0)
@@ -248,6 +252,94 @@ def test_a_node_whose_settled_value_is_zero_finishes_through_the_absolute_tolera
     assert with_absolute.propagation_solve_record["columns_settled_by_anderson"] == 1
     assert float(settled[[3, 4, 5, 6]].abs().max()) < 1e-10, "the zero nodes stay below the reach threshold of 9.158 (3)"
     assert float(settled[[1, 2]].abs().min()) > 0.1, "the two routes themselves carry the response"
+
+
+def exact_zero_encoder(dtype, **settings) -> LinearResponseEncoder:
+    """Node 3 is reached by two routes with the same gains in the other order, 0 -a-> 1 -b-> 2 -c-> 3 (+) and
+    0 -b-> 4 -a-> 5 -c-> 3 (-), so its settled value, and those of 6 and 7 after it, is exactly zero for whatever gains
+    the parameters hold, float32 included. Only the arithmetic moves it off zero, since the two routes multiply the same
+    factors in another order. zero_node_encoder's zero is of another kind: it needs gain_a = gain_b ** 2 exactly, which
+    float32 gains cannot hold, so under float32 parameters its node 3 is not zero in the model at all."""
+    relations = ["route_a", "route_b", "route_c"]
+    edges = [(0, 1, 0, 1.0), (1, 2, 1, 1.0), (2, 3, 2, 1.0), (0, 4, 1, 1.0), (4, 5, 0, 1.0), (5, 3, 2, -1.0), (3, 6, 2, 1.0), (6, 7, 2, 1.0)]
+    torch.manual_seed(0)
+    encoder = LinearResponseEncoder(8, relations, torch.tensor([edge[0] for edge in edges]), torch.tensor([edge[1] for edge in edges]),
+                                    torch.tensor([edge[2] for edge in edges]), torch.tensor([edge[3] for edge in edges]), torch.eye(8), 4,
+                                    propagation_channels=2, **settings).to(dtype)
+    with torch.no_grad():  # the gain is 0.9 * sigmoid(logit)
+        for relation, gain in enumerate((0.37, 0.61, 0.8)):
+            encoder.gain_logit[relation] = math.log((gain / 0.9) / (1.0 - gain / 0.9))
+    return encoder
+
+
+def test_in_the_default_float64_solve_a_node_that_is_exactly_zero_settles_below_the_reach_threshold():
+    """The owner, 2 December 2026: "(b) float64 and keep 1e-10", over raising decision 9.158 (3)'s reach threshold to
+    1e-7 for a float32 solve. With the parameters in float32, as the trainer runs them, the default solve runs in
+    float64, and at the provisional atol of 1e-12 the nodes of exact_zero_encoder that are exactly zero under those
+    parameters settle below the reach threshold of 1e-10 in the response, which returns in float32. (Measured on 2
+    December 2026: 0 in the float64 solve after 5 evaluations, against 1.19e-8 in a float32 solve after 110. The float64
+    solve removes the rounding of the arithmetic, not that of the parameters: zero_node_encoder's node 3, zero only for
+    gain_a = gain_b ** 2 exactly, reads about 1.25e-8 under float32 parameters in either format, which is the exact value
+    of the model those parameters define; it is read below 1e-10 with float64 parameters, in the test above.)"""
+    assert DEFAULT_SOLVE_DTYPE == torch.float64
+    encoder = exact_zero_encoder(torch.float32)  # every setting at its default
+    assert encoder.solve_dtype == torch.float64 and encoder.fixed_point_absolute_tolerance == 1e-12
+    states = first_states_the_map_reads(encoder)
+    with torch.no_grad():
+        settled = encoder.response(torch.tensor([[0]]), torch.tensor([[[1.0, 1.0]]]))[0]
+    assert all(state.dtype == torch.float64 for state in states), "every state the solve visits is in float64"
+    assert settled.dtype == torch.float32, "the response is returned in the parameters' format"
+    assert encoder.propagation_settled
+    assert float(settled[[3, 6, 7]].abs().max()) < 1e-10, "the zero nodes stay below the reach threshold of 9.158 (3)"
+    assert float(settled[[2, 5]].abs().min()) > 0.01, "the two routes themselves carry the response"
+
+
+@pytest.mark.parametrize("name", CONFIGURATIONS)
+def test_the_solve_runs_in_float64_whatever_the_parameters_format(name):
+    """With float32 parameters the root-finder solves in float64, forward and backward, and returns the response and
+    the gradients in float32: they agree with the whole encoder in float64 to float32's precision. solve_dtype None
+    solves in the parameters' format, as every run before the ruling did, and a set number of rounds stays in it."""
+    encoder = build(name, dtype=torch.float32, **TIGHT_ROOT_FINDER)
+    in_float64 = copy.deepcopy(encoder).to(torch.float64)
+    readout = torch.randn(len(SEEDS), NUM_NODES, encoder.propagation_channels, generator=torch.Generator().manual_seed(2), dtype=torch.float64)
+
+    def response_and_gradients(model, dtype):
+        states = first_states_the_map_reads(model)
+        response = model.response(SEEDS, INPUTS.to(dtype))
+        loss = (response * readout.to(dtype)).sum()
+        parameters = [parameter for parameter in model.parameters() if parameter.requires_grad]
+        return states, response, torch.autograd.grad(loss, parameters, allow_unused=True)
+
+    states, response, gradients = response_and_gradients(encoder, torch.float32)
+    _, expected, expected_gradients = response_and_gradients(in_float64, torch.float64)
+    assert states and all(state.dtype == torch.float64 for state in states)
+    assert response.dtype == torch.float32 and encoder.propagation_settled
+    scale = float(expected.abs().max())
+    assert float((response.double() - expected).abs().max()) <= 1e-5 * scale
+    compared = 0
+    for gradient, expected_gradient in zip(gradients, expected_gradients):
+        assert (gradient is None) == (expected_gradient is None)
+        if gradient is not None and float(expected_gradient.abs().max()) > 0:
+            assert gradient.dtype == torch.float32
+            assert float((gradient.double() - expected_gradient).abs().max()) <= 1e-4 * float(expected_gradient.abs().max())
+            compared += 1
+    assert compared >= 2
+
+    in_parameters_format = build(name, dtype=torch.float32, solve_dtype=None)
+    states = first_states_the_map_reads(in_parameters_format)
+    with torch.no_grad():
+        in_parameters_format.response(SEEDS, INPUTS)
+        assert states and all(state.dtype == torch.float32 for state in states)
+        states = first_states_the_map_reads(encoder)  # the default float64 solve's encoder, on a set number of rounds
+        encoder.response(SEEDS, INPUTS, num_steps=3)
+    assert len(states) == 3 and all(state.dtype == torch.float32 for state in states)
+
+
+def test_the_solve_format_is_checked():
+    with pytest.raises(ValueError, match="solve_dtype must be a floating-point torch dtype"):
+        build("plain", solve_dtype=torch.int64)
+    with pytest.raises(ValueError, match="solve_dtype must be a floating-point torch dtype"):
+        build("plain", solve_dtype="float64")
 
 
 def test_the_settle_tests_read_each_node_and_each_column():
