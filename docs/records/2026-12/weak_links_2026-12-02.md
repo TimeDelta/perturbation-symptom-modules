@@ -659,3 +659,37 @@ Each can be answered without the others. None is answered here.
 - The quotations were not checked by a second pass before filing, and the two-point inequality of section 2.3 is the
   pass's own derivation, not checked against a textbook (the pass says so there). The questions of section 8 were put to
   the owner on 2 December 2026 and are not answered here.
+
+## Added 2 December 2026, after filing
+
+A Fable pass of 2 December 2026, made before the twelve entries of section 7 went into `docs/references.bib`, read four
+of the five entries held as abstracts only in full: Stephens 2017 and Galeano et al. 2020 as their versions of record,
+Urbut et al. 2019 and Ignatiadis et al. 2016 as author manuscripts. Fedorov et al. 2009 is still held as its abstract,
+being subscription-only with no open copy found. Each entry's note in `docs/references.bib` says what was read and what
+was not. The text above stands as written; what the pass found qualifies four passages of it:
+
+- **Section 3.2, on a prior that treats every link alike.** The record says that under such a prior, "the adaptive
+  shrinkage of Stephens 2017, abstract only, is the standard form", "the order of the links by evidence is unchanged;
+  only the cut moves". That holds for each link's own likelihood ratio under the fitted prior. It does not hold for the
+  order by p value or z score, which Stephens says the method can change: "ash can re-order the significance of
+  observations compared with the original p values or z scores" when standard errors differ, and only under its
+  alpha = 1 model are the local false sign rates "monotonic in the p values".
+- **Section 6, on graded labels.** The record says "No source read models a label frequency as a function of mechanism
+  activation". Galeano et al. 2020 score a frequency as "a linear combination of drugs and side effects activation
+  patterns over a set of latent representations", a non-negative matrix factorisation whose components are latent and
+  carry no claim to identify mechanisms, so the sentence stands for mechanisms in this project's sense. The frequencies
+  the paper predicts are five ordinal classes from SIDER 4.1, coded 1 to 5 and "biased towards frequent side effects",
+  not incidence rates.
+- **Section 2, Wainwright 2009.** The record quotes the technical report's "must satisfy for perfect recovery". The
+  published abstract, seen only as OpenAlex's copy, ends that sentence "must satisfy for exact support recovery" and
+  describes general Gaussian measurement matrices and an exhaustive-search decoder, so the article was revised after
+  the report. The published theorems were not read or compared, IEEE Xplore's robots file disallowing its document pages.
+- **Sections 2 and 6, the group-testing monograph.** The record read the 2026 second edition and asked that its
+  equations be checked against the 2019 text. The authors name arXiv v3 as the first edition; equation 3.20, Example 3.3
+  and Theorem 1.1 read the same in v2, v3 and v4, so the quotation holds for the 2019 edition. The second edition is a
+  separate 2026 publication (doi 10.1108/FTCIT-11-2025-0150), and the entry is the first.
+
+The quotation each of the twelve entries carries was checked against the text held, on the same day, and is verbatim;
+Ignatiadis et al.'s is PubMed's abstract of the version of record, from which the manuscript differs by two marks, as
+its note says. The record's other quotations were not part of that check. The pass's report and progress log are kept
+on the machine with the session's scratch files and are not filed.
