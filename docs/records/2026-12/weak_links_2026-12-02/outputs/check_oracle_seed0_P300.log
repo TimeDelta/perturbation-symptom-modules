@@ -1,0 +1,11 @@
+loss of the true planted probabilities: 1486.66259765625
+value: abs mean 0.3544231951236725 sd per module [0.3038, 0.3666, 1.7836, 1.569, 0.2637, 0.3109]
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_weak_links_2026-12-02/scripts/check_oracle.py:27: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if e in (1499, 3000, 6000, 12000, 20000): print("epoch", e + 1, "loss", round(float(loss), 2), "scale", [round(float(x), 1) for x in scale[:5]], "leak p", [round(float(torch.sigmoid(x)), 3) for x in leak[:4]])
+epoch 1500 loss 1533.97 scale [15.1, 9.6, 2.5, 4.5, 15.2] leak p [0.064, 0.226, 0.133, 0.192]
+epoch 3001 loss 1531.42 scale [20.7, 9.8, 2.0, 4.5, 18.5] leak p [0.029, 0.286, 0.146, 0.065]
+epoch 6001 loss 1530.51 scale [22.0, 9.8, 1.9, 4.6, 18.2] leak p [0.006, 0.343, 0.147, 0.016]
+epoch 12001 loss 1530.23 scale [21.5, 9.8, 1.9, 4.7, 18.3] leak p [0.0, 0.351, 0.147, 0.001]
+epoch 20001 loss 1530.23 scale [21.5, 9.8, 1.9, 4.7, 18.3] leak p [0.0, 0.351, 0.147, 0.0]
+corr fitted vs planted activation per module: [0.94, 0.97, 0.98, 0.9, 0.62, 0.69, 0.77, 0.9, 0.96, 0.9, 0.75, 0.96, 0.79, 0.95, 0.97, 0.88]

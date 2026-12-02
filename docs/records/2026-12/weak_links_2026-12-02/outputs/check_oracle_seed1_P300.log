@@ -1,0 +1,9 @@
+loss of the true planted probabilities: 1744.4830322265625
+value: abs mean 0.2900039553642273 sd per module [0.3754, 0.2675, 1.3263, 1.6834, 0.2613, 0.442]
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_weak_links_2026-12-02/scripts/check_oracle.py:27: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if e in (1499, 3000, 6000, 12000, 20000): print("epoch", e + 1, "loss", round(float(loss), 2), "scale", [round(float(x), 1) for x in scale[:5]], "leak p", [round(float(torch.sigmoid(x)), 3) for x in leak[:4]])
+epoch 1500 loss 1818.33 scale [8.8, 14.7, 2.5, 8.3, 6.8] leak p [0.407, 0.236, 0.038, 0.166]
+epoch 3001 loss 1815.49 scale [11.6, 22.3, 2.4, 9.0, 5.1] leak p [0.417, 0.163, 0.014, 0.207]
+epoch 6001 loss 1813.96 scale [22.4, 36.9, 2.4, 9.3, 4.8] leak p [0.461, 0.132, 0.003, 0.242]
+epoch 12001 loss 1812.96 scale [23.4, 84.7, 2.4, 9.3, 4.8] leak p [0.47, 0.128, 0.0, 0.291]

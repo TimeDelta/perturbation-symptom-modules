@@ -1025,6 +1025,18 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/link_price_2026-12-02.md"
     },
+    "docs/records/2026-12/weak_links_2026-12-02.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "a Fable pass on decision 9.160's sixth question: whether some real module-to-symptom links are left out at any price with these labels alone, the correction of the price pass's counts of weak planted links (measured there in a fit that cannot represent the planted world), the ways out (an outside prior per link, pooling across related symptoms, graded labels and others) and what each costs, measured on planted worlds only, proposed bibliography entries and questions for the owner; its scripts and outputs are in the folder of the same name"
+    },
+    "docs/records/2026-12/weak_links_2026-12-02.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/weak_links_2026-12-02.md"
+    },
     "docs/records/2026-12/planted_head_checks_reading_2026-12-01.md": {
       "class": "record",
       "recorded": "2026-12-01",

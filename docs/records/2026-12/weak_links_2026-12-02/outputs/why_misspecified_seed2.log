@@ -1,0 +1,17 @@
+planted_function_values equals world.planted_value on training rows: True
+ 0 mean                   reach 0.94 planted threshold q +0.048 sd 0.335 | activation the form gives an unreached row 0.361 (planted: 0) | unreached rows 19
+ 1 mean                   reach 0.60 planted threshold q +0.008 sd 0.289 | activation the form gives an unreached row 0.471 (planted: 0) | unreached rows 121
+ 2 signed_maximum_magnitude reach 0.73 planted threshold q +0.173 sd 1.663 | activation the form gives an unreached row 0.397 (planted: 0) | unreached rows 81
+ 3 signed_maximum_magnitude reach 0.61 planted threshold q +0.041 sd 1.826 | activation the form gives an unreached row 0.477 (planted: 0) | unreached rows 117
+ 4 median                 reach 0.35 planted threshold q +0.014 sd 0.847 | activation the form gives an unreached row 0.483 (planted: 0) | unreached rows 196
+ 5 median                 reach 0.87 planted threshold q +0.005 sd 0.092 | activation the form gives an unreached row 0.448 (planted: 0) | unreached rows 39
+ 6 signed_standard_deviation reach 0.91 planted threshold q +0.078 sd 0.632 | activation the form gives an unreached row 0.380 (planted: 0) | unreached rows 26
+ 7 signed_standard_deviation reach 0.63 planted threshold q +0.041 sd 0.779 | activation the form gives an unreached row 0.448 (planted: 0) | unreached rows 112
+ 8 power_mean             reach 0.62 planted threshold q +0.049 sd 1.245 | activation the form gives an unreached row 0.461 (planted: 0) | unreached rows 113
+ 9 power_mean             reach 0.91 planted threshold q +0.181 sd 1.136 | activation the form gives an unreached row 0.346 (planted: 0) | unreached rows 28
+10 type_weighted          reach 0.83 planted threshold q +0.036 sd 0.431 | activation the form gives an unreached row 0.417 (planted: 0) | unreached rows 51
+11 type_weighted          reach 0.85 planted threshold q +0.004 sd 0.479 | activation the form gives an unreached row 0.492 (planted: 0) | unreached rows 46
+12 type_contrast          reach 0.88 planted threshold q +0.028 sd 0.630 | activation the form gives an unreached row 0.456 (planted: 0) | unreached rows 36
+13 type_contrast          reach 0.89 planted threshold q +0.021 sd 0.728 | activation the form gives an unreached row 0.471 (planted: 0) | unreached rows 32
+14 type_conjunction       reach 0.86 planted threshold q +0.094 sd 0.845 | activation the form gives an unreached row 0.390 (planted: 0) | unreached rows 42
+15 type_conjunction       reach 0.91 planted threshold q +0.210 sd 0.708 | activation the form gives an unreached row 0.234 (planted: 0) | unreached rows 27
