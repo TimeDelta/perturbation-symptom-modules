@@ -1426,9 +1426,18 @@
       "recorded": "2026-11-28",
       "what": "what the independent Fable checks of 28 November 2026 of the item 37a, 37c, 37d, 37e, 37g, 37j and 37k passes, and the item 37n pass, found, with each one's contradictions with the rulings draft or the record and its questions for the owner verbatim, the independent quote checks' notes beneath them, and a link to each record; nothing ruled, the rulings draft not edited"
     },
+    "docs/drafts/planted_head_checks_rerun_build.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-02",
+      "what": "the working log of the engineering pass that built and ran experiments/run_planted_head_checks_rerun.py, the rerun of the planted head checks of decision 9.158 (16) and (18) under rows 9.159 and 9.160: what was read and built, the smoke runs and their timings, the coordinator's two additions (the three-state readout of 9.160 (17), and the two forms of the floor), and every design choice no ruling fixes, marked CHOICE; no results interpreted"
+    },
     "docs/generated/planted_head_checks.md": {
       "class": "generated",
       "generator": "experiments/run_planted_head_checks.py"
+    },
+    "docs/generated/planted_head_checks_rerun.md": {
+      "class": "generated",
+      "generator": "experiments/run_planted_head_checks_rerun.py"
     },
     "docs/generated/planted_module_readouts.md": {
       "class": "generated",
