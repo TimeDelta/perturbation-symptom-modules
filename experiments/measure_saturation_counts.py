@@ -503,6 +503,7 @@ def main(argv: list[str] | None = None) -> None:
     margins = tuple(sorted({*FIRING_MARGINS, float(encoder.fixed_point_tolerance)}))
     tallies: dict[str, dict] = {}
     rounds_taken: list[int] = []
+    batches_settled: list[bool] = []
     extremes = [math.inf, -math.inf]
     proton_nodes = [index for index, name in enumerate(data.node_display_name) if str(name).strip() == PROTON_DISPLAY_NAME]
     governing = [int(index) for index in compartment_ph_inputs(data).get("ph_proton_node_index", [])]
@@ -519,7 +520,8 @@ def main(argv: list[str] | None = None) -> None:
             _, column_perturbation, reached = encoder.cone_columns(index, sign_and_magnitude)
             state = encoder.response(index, sign_and_magnitude)[:, :, 0].numpy()
         encoder.clear_cone_reach_cache()
-        rounds_taken.append(int(encoder.propagation_steps_taken))
+        rounds_taken.append(int(encoder.propagation_steps_taken))  # map evaluations of the root-finder (decision 9.157)
+        batches_settled.append(bool(encoder.propagation_settled))
         sizes, reaches = reduce_cone_batch(reached.numpy(), node_sets)
         cone_sizes.append(sizes)
         for name, reach in reaches.items():
@@ -541,9 +543,14 @@ def main(argv: list[str] | None = None) -> None:
                                "relation_gains": {name: round(float(value), 6) for name, value in zip(encoder.relation_names, encoder.relation_gain().detach()[:, 0])},
                                "entry_gains": [] if encoder.entry_gain_logit is None else [round(float(value), 6) for value in torch.sigmoid(encoder.entry_gain_logit.detach()[:, 0])],
                                "input_weight": [round(float(value), 6) for value in encoder.injection_weights().detach()],
-                               "loop": {"damping": float(encoder.damping), "tolerance": encoder.fixed_point_tolerance, "max_rounds": int(encoder.max_propagation_steps),
+                               # the root-finder of decision 9.157: its per-node settle test's rtol and atol, Anderson
+                               # mixing's cap (max_rounds) and the fallback's, the map evaluations per batch, and
+                               # whether every batch passed the test
+                               "loop": {"damping": float(encoder.damping), "tolerance": encoder.fixed_point_tolerance,
+                                        "absolute_tolerance": encoder.fixed_point_absolute_tolerance, "max_rounds": int(encoder.max_propagation_steps),
+                                        "max_relaxation_rounds": int(encoder.max_relaxation_steps),
                                         "rounds_taken_per_batch": {"minimum": min(rounds_taken), "maximum": max(rounds_taken)},
-                                        "every_batch_settled": bool(max(rounds_taken) < encoder.max_propagation_steps)},
+                                        "every_batch_settled": all(batches_settled)},
                                "state_minimum": extremes[0], "state_maximum": extremes[1],
                                "headroom": {"kind": ceiling_kind, "nodes": 0 if headroom is None else len(headroom), "sourced": ceiling_kind == "table",
                                             "value": None if ceiling_kind != "uniform" else float(ceiling_value)},

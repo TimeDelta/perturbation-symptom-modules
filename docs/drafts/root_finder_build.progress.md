@@ -1,0 +1,202 @@
+# Progress log: root-finder build of decision 9.157 (amendment item 40 (4))
+
+Engineering pass, started 2 December 2026 on Opus 5.5, in the worktree
+`.claude/worktrees/agent-a49c9376b576bfed0`, branch `worktree-agent-a49c9376b576bfed0`.
+Appended after every step, per CLAUDE.md "Research passes keep their work on disk".
+
+## Step 0 (2 December 2026): orientation
+
+- Branch head `8f820fb` (WIP of the earlier build, no progress log), base `5ed39d1`; local `main` is `e8bccb2`.
+- Merge base of the branch and `main` is `5ed39d1`.
+- Next: read row 9.157, items 7, 37f and 40 of `docs/preregistration.md`, the registered encoder entries and
+  `tests/test_registration_matches_the_code.py`; then review the WIP diff.
+
+## Step 0b (2 December 2026): the rulings read
+
+- Row 9.157 of `docs/open_decisions.md` (main `e8bccb2`), split on unescaped pipes; status "decided 30 November 2026 by
+  the session ...; not built; owed with the build: the amendment of item 7 and the settle tolerance, proposed to the
+  owner". Points that bind this build: root-finder on the linear-response encoder as it stands; (a) per-node test
+  |change| <= rtol*|value| + atol, proposed; (b) `normalisation` rule and the 0.9 gain clamp stay (their removal moves
+  to the saturation commit); (c) no exposure ramp; (d) start from `models/exposure_ramp.py` (Anderson mixing, the
+  fallback to the plain relaxation, the adjoint solve); (e) no warm start from an earlier epoch.
+- Item 7 (prereg line 1335): "Both encoders iterate until the relative change falls below **1e-3**"; contraction
+  bound; 23 steps at the bound. Item 24 notes item 7 is met by the linear-response encoder only (MP does not hold the
+  input on). Item 37f (7): "the damped iteration replaced by a root-finder with implicit differentiation, started
+  from rest". Item 40 (4): "accelerated by Anderson mixing. The backward pass differentiates implicitly, with a
+  matrix-free iterative solve". Item 40 (6) still says the `forward_cone` rule leaves "in the commit that builds the
+  solver, as 37f says", while 37f's text was moved by 9.157 to the saturation commit: a living-document
+  inconsistency to list, not to edit here.
+- `configs/registered_rules.json` (main): **no entry exists for the encoder's damping, tolerance or maximum rounds.**
+  The rules are floor_rule, alpha_one_sided, tested_models, robustness_models, held_out_fraction, bootstrap_unit,
+  num_bootstrap, minimum_positives_to_score, normalisation, validation_fold_rule, label_likelihood,
+  membrane_potential_build, module_support_minimum_reach. `tests/test_registration_matches_the_code.py` has no test of
+  item 7. The test that asserts item 7 is `tests/test_linear_response_encoder.py` (line ~646, "Amendment item 7 of 12
+  October 2026 ...", reading `DEFAULT_FIXED_POINT_TOLERANCE`). So the brief's expectation that
+  `test_registration_matches_the_code.py` fails on item 7 does not hold on main; to be checked after the build.
+- No code files changed on main since the WIP base `5ed39d1` in the encoder or trainer (diff 5ed39d1..main touches
+  other scripts and tests only), so the rebase should be clean.
+- Next: review the WIP diff (root_finder.py, encoder, trainer, test file) and the prototype exposure_ramp.py.
+
+## Step 1 (2 December 2026): review of the WIP `8f820fb` against the rulings
+
+Read in full: `mechanistic_pathway_learning/models/root_finder.py` (223 lines), the encoder diff, the trainer diff,
+`tests/test_linear_response_root_finder.py` (416 lines), and the prototype `models/exposure_ramp.py`
+(`anderson_fixed_point`, `plain_relaxation`, `_settle`, `relaxation_growth_rate`, `_implicitly_differentiated_state`).
+
+**Right.**
+- `root_finder.py`: Anderson mixing type II per column (each perturbation, or each cone column, its own
+  coefficients and its own settle test), so a column's result does not depend on its batch-mates; the per-node mixed
+  test |F(h) - h| <= rtol |h| + atol of 9.157 (a), F being the damped round, so F(h) - h is the owner's "change in node
+  activation between rounds"; forward under `torch.no_grad`; implicit gradient by a hook on one re-attached
+  application of the map, J^T applied matrix-free by reverse-mode products, adjoint solved by the same Anderson mixing,
+  and it raises when the adjoint does not settle (as the prototype). Mixing parameter 1 on the damped round is the
+  prototype's step 0.5 on the undamped map: same fixed point. Adjoint algebra checked: with F_d = (1-d) I + d G,
+  w = g + J_d^T w gives w = (1/d)(I - J_G^T)^-1 g and (dF_d/dtheta)^T w = (dG/dtheta)^T (I - J_G^T)^-1 g, the implicit
+  gradient of the undamped steady state. Correct.
+- Encoder: one `propagation_round` closure used by every path, so the root-finder and the fixed-round path apply the
+  same map; starts from rest (zeros) with no state carried between calls (9.157 (e)); the plain fallback runs from
+  rest (the prototype's fallback is from the same warm start, which here is rest); the bottleneck's `rounds=` reading
+  is only taken on the fixed-round path, so it is unaffected; the cone walk's dtype follows the matrix (float64 works).
+- Tests: agreement with the long damped iteration on eight configurations in float64; implicit gradients against
+  autograd through the unrolled damped iteration in float64; the zero-node fixture; per-column independence; no
+  per-round graph; flip gradients reach the collected gated values; the cap records non-settling; settings checked.
+
+**Wrong or missing.**
+1. **The root-finder is opt-in and the default stays the damped iteration** (`fixed_point_solver="damped_iteration"`),
+   and the trainer never selects it, so no run would use it. 37f (7) reads "replaced", 9.157 "built first". To fix:
+   the root-finder is the forward pass whenever the encoder runs to a fixed point.
+2. **Non-convergence is a flag read from the last call only.** Nothing warns, and the run record's
+   `propagation_reached_the_cap` reads the last batch's call, so a batch that failed mid-training is lost. To fix:
+   a warning naming the unsettled columns and the residual, plus a cumulative count on the encoder for the run record.
+3. **No test that it starts from rest**, and none of an empty batch or an all-zero input (only docstrings say so).
+4. **`fixed_point_tolerance`'s value is not read under the root-finder** ("fixed_point_tolerance's value is then not
+   read"), so the trainer's registered `--fixed-point-tolerance 1e-3` would be a switch whose number does nothing. To
+   fix: make it the per-node test's relative part, carrying item 7's number to the per-node form, with the absolute
+   part a separate setting.
+5. **The caps are the damped iteration's 60**, chosen for the whole-batch Frobenius test at 1e-3 (23 rounds at the
+   bound). Under the per-node test with atol 1e-12 the plain relaxation at contraction 0.95 per round needs hundreds
+   of rounds (ln 1e-12 / ln 0.95 ~ 540), so the fallback as capped can rarely settle what Anderson did not. To set from
+   the measurement.
+6. **The Gram matrix's inner products are taken in the state's dtype** and only then cast to float64; in float32 the
+   mixing system is less accurate than the comment says. To fix: take the products in float64.
+7. **Stability (item 40 (4)) is not checked.** The prototype keeps an Anderson state only when the relaxation
+   contracts at it. On the encoder as it stands the map is a contraction (gains bounded by the 0.9 clamp, rows of the
+   normalised absolute adjacency summing to at most 1; 9.157 (b) keeps both in this build for that reason), so its
+   fixed point is unique and stable and the check would only cost evaluations. It belongs to the saturation build.
+   To record in a comment, not to build here.
+8. **Stale comments**: the encoder's module docstring ("after num_propagation_steps the field approaches the fixed
+   point ... damping sets the transient only"), the trainer's `--fixed-point-tolerance` help, and
+   `experiments/measure_saturation_counts.py`, whose `every_batch_settled` reads `propagation_steps_taken <
+   max_propagation_steps`, which under the root-finder counts map evaluations.
+9. The WIP test `test_the_default_and_the_num_steps_path_are_unchanged_bit_for_bit` pins the damped default; it has
+   to change with item 1, keeping the bit-for-bit check of the fixed-round path.
+
+Next: rebase onto local `main` (`e8bccb2`).
+
+## Step 2 (2 December 2026): rebase
+
+- `git rebase main`: clean, no conflicts. Local `main` had moved on by one commit since the brief, to `dbaa408` (a
+  Fable pass on decision 9.160 (17)), so the branch now sits on `dbaa408`; the WIP is `d4d63b6`. History linear.
+- `dbaa408`'s message records that "only release v0.4 of 6 October 2026 is on this machine" and the owner's answer to
+  wait for the rebuild. `ls data/releases` shows `v0.4` alone (33,964 nodes, 255,367 edges in `graph_full`); no
+  `data/processed` build directory exists. v0.4 predates the decisions that changed the graph (decision 9.82), so the
+  measurement of step 5 runs on a synthetic graph of the current graph's size and says so.
+- Machine: 4 CPUs, 15 GB memory, no GPU, torch 2.15.0.
+
+## Step 3 design choices (2 December 2026), before the code
+
+- **The root-finder is the forward pass whenever the encoder runs to a fixed point** (`fixed_point_tolerance` set,
+  `num_steps` None). The `fixed_point_solver` switch of the WIP is removed: 37f (7) reads "replaced".
+- **What survives of the damped iteration, and why.**
+  (a) The damped round itself, `propagation_round`: it is the map whose fixed point is solved (with damping 0.5 it is
+  the forward-Euler step of dh/dt = F(h) - h, item 40), so it stays as the map.
+  (b) The plain relaxation inside the root-finder, as its fallback when Anderson mixing does not settle a column:
+  9.157 (d) names "the fallback to the plain relaxation" as part of the prototype, and item 40 (4) defines stable as
+  "the relaxation settles on the state".
+  (c) A set number of damped rounds from h(0) = u (`num_steps`, or `fixed_point_tolerance` None): a transient reading
+  at a chosen round, not a solve of the steady state. The measurement scripts that read a chosen round and many test
+  fixtures use it; run long in float64 it is the tests' oracle for the fixed point. Item 40 rules that per-round
+  readings are not a registered prediction, so nothing registered reads it.
+  **Removed:** the whole-batch relative Frobenius stopping rule. It is what 37f (7) replaces, and it made a
+  perturbation's stopping round depend on its batch-mates.
+- **`fixed_point_tolerance` becomes the per-node test's relative part** (rtol), so the registered 1e-3 keeps its
+  number and changes its norm; `fixed_point_absolute_tolerance` is the absolute part. Both provisional until the owner
+  rules (the draft of step 6).
+- **Caps.** `max_propagation_steps` caps Anderson mixing's map evaluations; `max_relaxation_steps` caps the fallback.
+  Defaults set from the measurement of step 5.
+- **Non-convergence is reported**: a `RuntimeWarning` naming the unsettled columns and the worst node's change
+  against its allowance, `propagation_settled` False, and cumulative counts on the encoder that the trainer's run
+  record reads (`propagation_unsettled_calls`), so a batch that failed mid-run is not lost to the last call.
+- **Stability check of item 40 (4) not built**: the map is a contraction on this build (review item 7), so the
+  fixed point is unique and stable. Stated in a comment; it belongs to the saturation build.
+- **A run trained before this build** is rebuilt under the root-finder, which reaches the same fixed point to within
+  the tolerances; no exact replay of the old stopping rule is kept.
+
+## Step 3 (2 December 2026): the build, code written
+
+- `models/root_finder.py`: Gram inner products now taken in float64 (review item 6); `settle_ratio` added for the
+  report of an unsettled column; an empty state returns at once with no map evaluation; the docstring states the
+  stability deferral (review item 7) and that the fixed point, hence the implicit gradient, does not depend on the
+  damping (the pool's mean and the presence mask are projections the fixed point lies in, so
+  h* = P((1-d) h* + d(m + u)) reduces to h* = P(m + u) for every d).
+- `models/linear_response_encoder.py`: `fixed_point_solver` and the WIP's `settle_*` / `anderson_max_iterations`
+  arguments removed; `fixed_point_tolerance` is the per-node rtol, `fixed_point_absolute_tolerance` the atol,
+  `max_propagation_steps` Anderson's cap, `max_relaxation_steps` the fallback's; the root-finder runs whenever
+  `fixed_point_tolerance` is set and `num_steps` is None; the fixed-count path is a set number of damped rounds from
+  h(0) = u with `propagation_settled` None; the Frobenius stopping rule and `FIXED_POINT_NORM_EPSILON` are gone. An
+  unsettled column raises a `RuntimeWarning` with the worst change-to-allowance ratio, and `propagation_calls` /
+  `propagation_unsettled_calls` count over the encoder's life. An empty batch returns rest with no evaluation.
+  `cached_class_bottleneck` returns an empty [N, 0, K] for an empty batch (it raised "stack expects a non-empty
+  TensorList" before, a pre-existing failure the empty-batch test reaches). Module docstring, the "Running to a
+  fixed point" block, `response` and `solve_to_the_fixed_point` docstrings rewritten.
+- `experiments/run_main_model.py`: `--fixed-point-absolute-tolerance` and `--max-relaxation-steps` added and passed;
+  `--fixed-point-tolerance` and `--max-propagation-steps` help rewritten; the run record gains
+  `propagation_settled`, `propagation_calls`, `propagation_unsettled_calls`, and `propagation_reached_the_cap` reads
+  the unsettled count. **Found while rewriting that line:** on `main` the message-passing branch of
+  `propagation_reached_the_cap` read `propagation_steps_taken` and `max_propagation_steps`, which that encoder does not
+  have, so it was `0 >= 0`, always True under a tolerance; it now reads the encoder's `rounds_taken` against
+  `max_message_passing_rounds`.
+- Smoke test (toy 30-node graph): settles in 18 map evaluations, adjoint in 14; zero input settles at the first
+  evaluation with a zero response; an empty batch returns [0, N, C] with no evaluation.
+- Next: rewrite `tests/test_linear_response_root_finder.py` for the new API, adding the tests of starting from rest,
+  of an empty batch and of a zero input, then run it.
+
+## Step 4 (2 December 2026): tests
+
+- `tests/test_linear_response_root_finder.py` rewritten for the new API. Kept from the WIP: agreement with the damped
+  iteration on eight configurations; implicit gradients against autograd through the unrolled damped iteration; the
+  zero-node fixture; per-column independence; no per-round graph; flip gradients; settings checks. Changed: the oracle
+  is now a set number of rounds (800) from h(0) = u in float64, checked converged against 700 rounds (agree to 1e-13 of
+  the largest response), since the Frobenius stopping rule is gone; the bit-for-bit check now covers the fixed-count
+  path only, against a copy of the pre-build fixed-count code. Added: `test_the_root_finder_starts_from_rest` (the
+  first state the map reads is all zeros; with both caps at one evaluation the response is one round from rest,
+  damping times u on the plain configuration, not one round from u; a second call starts from rest again);
+  `test_an_empty_batch_and_a_zero_input` (empty batch: [0, N, D] with no map evaluation; zero input and a
+  padding-only perturbation: zero response, settled at the first evaluation, zero gradients); the non-convergence test
+  now asserts the `RuntimeWarning`, the change-to-allowance ratio above 1 and the cumulative counts; the zero-node test
+  with atol 0 now asserts the warning (neither Anderson nor the fallback settles the zero node).
+- **The machine is shared**: four multiprocessing workers and another pytest of other sessions were running. With
+  torch's four threads under that load, 10 rounds on the 40-node fixture took 1.6 s; with `OMP_NUM_THREADS=1`,
+  100 rounds took 4 ms. So tests and measurements here run on one thread.
+- Result (one thread): `tests/test_linear_response_root_finder.py` 44 passed in 7.7 s. The affected files
+  (`test_linear_response_encoder`, `test_registered_defaults`, `test_measure_saturation_counts`,
+  `test_diagnose_module_supports`, `test_hard_edge_gates`, `test_edge_gates`, `test_forward_cone_normalisation`,
+  `test_exposure_ramp`, `test_drug_entry_nodes`, `test_allele_entry_nodes`): 210 passed, 1 failed:
+  `tests/test_linear_response_encoder.py::test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took`,
+  the test of registered item 7 ("both encoders iterate until the relative change falls below 1e-3"): it compares the
+  root-finder's state with a damped transient of k + 1 rounds from u, k being map evaluations, and finds a relative
+  change of 0.044. A pending failure for the amendment of item 7; not edited.
+- Stale comments fixed (step 7 of the brief, done with the code): `linear_response_encoder.py` (module docstring, the
+  "Running to a fixed point" block, the limiting-step paragraph on bounding by rounds), `exposure_ramp.py` ("the
+  damped iteration the linear-response encoder runs today"), `measure_tissue_saturation.py` (history now dated to 2
+  December), `tests/test_diagnose_module_supports.py` ("the encoder's fixed point stops on the batch's relative
+  change"), `measure_limiting_step_rule.py` (its report said the bottleneck "is taken over that many rounds", already
+  stale on `main` since the cached bottleneck takes every route), `measure_saturation_counts.py` (`every_batch_settled`
+  now reads `propagation_settled`; the record names atol and the fallback cap). **Not fixed:** the figure text of
+  `experiments/make_explanatory_figures.py` ("linear response, to a fixed point (tolerance 1e-3, at most 60 rounds)"),
+  because changing it means regenerating a committed figure; recorded in the commit message.
+- `experiments/measure_root_finder.py` written (the measurement of step 5) and tried on a 2,000-node synthetic graph:
+  the pre-build encoder's cone walk raises in float64 ("expected scalar type Double but found Float", the dtype bug the
+  WIP fixed), so the damped iteration is measured in float32 only, the format every run used. Peak memory is read by
+  resetting VmHWM through /proc/self/clear_refs in a fresh subprocess per solver.
+- Next: commit the code, then run the measurement on the 50,000-node synthetic graph.

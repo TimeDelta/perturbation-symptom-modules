@@ -156,8 +156,10 @@ from mechanistic_pathway_learning.models.linear_response_encoder import (
     CLASS_WEIGHT_RULES,
     CONE_NORMALISATIONS,
     CROSS_RELATION_AGGREGATORS,
+    DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE,
     DEFAULT_FIXED_POINT_TOLERANCE,
     DEFAULT_MAX_PROPAGATION_STEPS,
+    DEFAULT_MAX_RELAXATION_STEPS,
     EDGE_SIGNS,
     INPUT_WEIGHT_FORMS,
     DEFAULT_MIXTURE_ENTMAX_EXPONENT,
@@ -757,7 +759,9 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
                                                               if arguments.reversible_reactions and data.is_reversible_reaction is not None else None),
                                         num_propagation_steps=arguments.propagation_steps,
                                         fixed_point_tolerance=arguments.fixed_point_tolerance,
+                                        fixed_point_absolute_tolerance=arguments.fixed_point_absolute_tolerance,
                                         max_propagation_steps=arguments.max_propagation_steps,
+                                        max_relaxation_steps=arguments.max_relaxation_steps,
                                 class_weight_rule=arguments.class_weight_rule, input_weights=arguments.input_weights,
                                         **(compartment_ph_encoder_inputs(data) if arguments.compartment_ph else {}),
                                         **(calcium_store_encoder_inputs(data) if arguments.calcium_stores else {}),
@@ -1989,12 +1993,21 @@ def build_argument_parser() -> argparse.ArgumentParser:
                         help="give the head the standardised log degree of each perturbation: a degree-dependent leak (noisy-OR) or logit offset (sigmoid), so the field only has to explain what degree does not")
     parser.add_argument("--propagation-steps", type=int, default=8, help="linear-response encoder: steps of the shared transition (the reach in edges); ignored under --fixed-point-tolerance")
     parser.add_argument("--fixed-point-tolerance", type=tolerance_or_none, default=DEFAULT_FIXED_POINT_TOLERANCE,
-                        help="run the propagation until the relative change of the state falls below this, in place of a fixed number of steps "
-                             "(amendment item 7 of 12 October 2026 registers 1e-3, the default). 'none' takes --propagation-steps rounds, which "
-                             "reproduces every run before that date")
+                        help="run the propagation to a fixed point, in place of a fixed number of steps (amendment item 7 of 12 October 2026 "
+                             "registers 1e-3, the default). Linear-response encoder: the relative part of the root-finder's per-node settle "
+                             "test, every node within |change between rounds| <= this * |value| + --fixed-point-absolute-tolerance (decision "
+                             "9.157; provisional until the owner rules the amendment of item 7). Message passing: the relative change of the "
+                             "whole state. 'none' takes --propagation-steps rounds, which reproduces every run before 12 October 2026")
+    parser.add_argument("--fixed-point-absolute-tolerance", type=float, default=DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE,
+                        help="linear-response encoder: the absolute part of the root-finder's per-node settle test, so a node whose settled "
+                             "value is zero can finish (decision 9.157 (a); provisional until the owner rules it)")
     parser.add_argument("--max-propagation-steps", type=int, default=DEFAULT_MAX_PROPAGATION_STEPS,
-                        help="the cap on the rounds under --fixed-point-tolerance, so a graph that does not settle still terminates; a run that "
-                             "reaches it has not settled and the run record says so")
+                        help="the cap under --fixed-point-tolerance, so a graph that does not settle still terminates: the message-passing "
+                             "rounds, or the linear-response root-finder's evaluations of Anderson mixing; a run that reaches it has not "
+                             "settled and the run record says so")
+    parser.add_argument("--max-relaxation-steps", type=int, default=DEFAULT_MAX_RELAXATION_STEPS,
+                        help="linear-response encoder: the cap on the plain relaxation the root-finder falls back to for a perturbation "
+                             "Anderson mixing has not settled (decision 9.157)")
     parser.add_argument("--propagation-channels", type=int, default=4, help="linear-response encoder: channels propagated with their own gains (time scales), expanded linearly to --node-state-dim")
     parser.add_argument("--cofactor-relations", action=argparse.BooleanOptionalAction, default=None,
                         help="linear-response encoder: give carrier edges (cofactor_edges.py) relations of their own, so their coupling gets learned gains. "
@@ -2986,12 +2999,21 @@ def main() -> None:
         "placebo_negative_weights": placebo_negative_weights_summary,
         "combined_perturbations": combined_perturbations_summary,
         "clamped_probabilities": clamped_probabilities,
+        # the linear-response encoder: its last call's map evaluations and settle flag, and its root-finder calls
+        # over the run and how many left a perturbation unsettled (decision 9.157)
         "propagation_steps_taken": getattr(encoder, "propagation_steps_taken", None),
+        "propagation_settled": getattr(encoder, "propagation_settled", None),
+        "propagation_calls": getattr(encoder, "propagation_calls", None),
+        "propagation_unsettled_calls": getattr(encoder, "propagation_unsettled_calls", None),
         "compartment_ph_sensitivity": getattr(encoder, "compartment_ph_sensitivity_report", None),
         "calcium_store_sensitivity": getattr(encoder, "calcium_store_sensitivity_report", None),
         "message_passing_rounds_taken": getattr(encoder, "rounds_taken", None),
-        "propagation_reached_the_cap": bool(getattr(encoder, "fixed_point_tolerance", None) is not None
-                                            and getattr(encoder, "propagation_steps_taken", 0) >= getattr(encoder, "max_propagation_steps", 0)),
+        # whether a cap stopped the propagation short of its fixed point: for the linear-response root-finder, any call
+        # of the run that left a perturbation unsettled; for message passing, its last call reaching the round cap
+        "propagation_reached_the_cap": bool(getattr(encoder, "propagation_unsettled_calls", 0))
+                                       if hasattr(encoder, "propagation_unsettled_calls")
+                                       else bool(getattr(encoder, "fixed_point_tolerance", None) is not None
+                                                 and getattr(encoder, "rounds_taken", 0) >= getattr(encoder, "max_message_passing_rounds", 0)),
         "laboratory_labels": laboratory_results,
         "lockbox": lockbox_summary, "rewiring": rewiring_summary, "refit": refit_summary,
         "soft_priors": None if soft_priors_summary is None else {**soft_priors_summary, "applied_in_fit": soft_priors_applied_in_fit, "applied_in_refit": soft_priors_applied_in_refit,
