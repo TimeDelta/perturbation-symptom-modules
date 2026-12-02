@@ -140,6 +140,7 @@ import itertools
 import json
 import math
 import multiprocessing
+import shlex
 import sys
 import time
 from dataclasses import asdict, dataclass, field, replace
@@ -1694,8 +1695,8 @@ def three_state_rows(cell: list[dict], form: str, cutoff: float) -> list[str]:
 def render_trained(runs: list[dict], sizes: list[int], churn_rates: list[float], price_schedule: str) -> list[str]:
     base = BASE_TRAINED_ARM.name
     lines = ["", "## Check A, layer 2: the head trained with hard-concrete links", "",
-             f"Each cell is over {len({run['world_seed'] for run in runs})} worlds times {len({run['restart'] for run in runs})} restarts, "
-             "mean (sd over fits) unless stated. Open: a link's test-time value above 0. Recall is given for the 0.9 and the "
+             f"Each cell is over up to {len({run['world_seed'] for run in runs})} worlds times {len({run['restart'] for run in runs})} restarts "
+             "(the column of fits with no open link gives each cell's number of fits), mean (sd over fits) unless stated. Open: a link's test-time value above 0. Recall is given for the 0.9 and the "
              "0.3 links apart. Under the expected value (9.159 (16)) the open set is given at two cut-offs, above 0.5 and above "
              "0 (the expected gate is exactly 0 only below a log alpha of about -6.4). Restart agreement (9.159 (10)): the "
              "mean Jaccard index of the open sets of restarts on one world, a pair of empty sets scoring 0, with the number "
@@ -1705,7 +1706,10 @@ def render_trained(runs: list[dict], sizes: list[int], churn_rates: list[float],
              "deterministic objective (likelihood at the test-time links plus the full price, per entry) and of the "
              "predictions (on the training rows, true members, test-time links) over the final epochs.", ""]
     lines += [f"### Starts and schedules (9.159 (8), (9)), under the reference price `{base}`", ""]
-    for size in sizes:
+    finished_sizes = [size for size in sizes if any(run["num_training"] == size for run in runs)]
+    lines += [f"No layer-2 fit at {size} training perturbations finished (see Run)." for size in sizes if size not in finished_sizes]
+    lines += [""] if len(finished_sizes) < len(sizes) else []
+    for size in finished_sizes:
         for churn in churn_rates:
             lines += [f"#### {size} training perturbations, churn {churn:g}", "",
                       "| link form | start | schedule | " + TRAINED_HEADER + " |", "|---" * (3 + TRAINED_HEADER.count("|") + 1) + "|"]
@@ -1721,7 +1725,7 @@ def render_trained(runs: list[dict], sizes: list[int], churn_rates: list[float],
               "The mean Jaccard index of the open sets reached under the three schedules from the same world, restart and "
               "start (two empty sets scoring 0), with the number of pairs.", "",
               "| training perturbations | churn | link form | " + " | ".join(STARTS) + " |", "|---" * (3 + len(STARTS)) + "|"]
-    for size in sizes:
+    for size in finished_sizes:
         for churn in churn_rates:
             for form in LINK_FORMS:
                 cells = []
@@ -1732,7 +1736,7 @@ def render_trained(runs: list[dict], sizes: list[int], churn_rates: list[float],
                     cells.append(f"{agreement:.2f} ({pairs})")
                 lines.append(f"| {size} | {churn:g} | {form} | " + " | ".join(cells) + " |")
     lines += ["", f"### Every trained price arm (9.160), start half_open, schedule {price_schedule}, churn 0", ""]
-    for size in sizes:
+    for size in finished_sizes:
         lines += [f"#### {size} training perturbations", "", "| price arm | link form | " + TRAINED_HEADER + " |",
                   "|---" * (2 + TRAINED_HEADER.count("|") + 1) + "|"]
         for arm in trained_price_arms():
@@ -1934,10 +1938,12 @@ def render(runs: list[dict], arguments: argparse.Namespace, link_settings: LinkR
              f"{sorted({run['restart'] for run in trained})}, training sizes {sorted({run['num_training'] for run in trained})}, "
              f"churn {sorted({run['churn_rate'] for run in trained})}).",
              f"- Check B: {len(attention)} fits (seeds {sorted({run['seed'] for run in attention})}).",
-             f"- {WorldSettings().num_test_perturbations} test perturbations per world; {seconds:.0f} s of wall time with "
-             f"{arguments.workers} workers, {sum(run['seconds'] for run in runs):.0f} s of fitting in all.",
+             f"- {WorldSettings().num_test_perturbations} test perturbations per world; {run_time_text(arguments, seconds)}, "
+             f"{sum(run['seconds'] for run in runs):.0f} s of fitting in all.",
              f"- Check A settings: {json.dumps(asdict(link_settings))}; check B settings: {json.dumps(asdict(attention_settings))}.",
-             f"- Command: `PYTHONPATH=. python experiments/run_planted_head_checks_rerun.py {arguments.command_line}`", "",
+             f"- Command: `PYTHONPATH=. python experiments/run_planted_head_checks_rerun.py {arguments.command_line}`"
+             + (f"; the fits were made by `PYTHONPATH=. python experiments/run_planted_head_checks_rerun.py {arguments.fit_command}`"
+                if arguments.render_only and arguments.fit_command is not None else "") + ".", "",
              "What the run leaves out, so that no cap is silent:", ""]
     lines += [f"- {cut}" for cut in cuts] + [""]
     lines += READINGS_TEXT + choices_text(link_settings, attention_settings, arguments.price_schedule)
@@ -1948,6 +1954,32 @@ def render(runs: list[dict], arguments: argparse.Namespace, link_settings: LinkR
     if attention:
         lines += render_attention(attention, arguments.training_sizes, arguments.attention_churn_rates)
     return "\n".join(lines) + "\n"
+
+
+def run_time_text(arguments: argparse.Namespace, seconds: float | None) -> str:
+    """The run's wall time for the page. A page written by --render-only gives the wall time of the run that made the
+    saved fits only when --wall-seconds states it, the saved fits not recording it."""
+    if seconds is None:
+        return f"the wall time of the run that made the saved fits is not recorded with them ({arguments.workers} workers)"
+    if arguments.render_only:
+        return f"{seconds:.0f} s of wall time with {arguments.workers} workers in the run that made the saved fits"
+    return f"{seconds:.0f} s of wall time with {arguments.workers} workers"
+
+
+def unfinished_text(missing_jobs: list[tuple], total: int, stop_note: str | None) -> str:
+    """The fits of the grid that had not finished, counted by layer and training size, and why where stated."""
+    counts: dict = {}
+    for job in missing_jobs:
+        if job[0] == "static":
+            key = ("layer 1", job[2])
+        elif job[0] == "trained":
+            key = ("layer 2", job[6])
+        else:
+            key = ("check B", job[4])
+        counts[key] = counts.get(key, 0) + 1
+    parts = "; ".join(f"{layer} at {size} training perturbations, {count}" for (layer, size), count in sorted(counts.items()))
+    text = f"{len(missing_jobs)} of the {total} fits of the grid had not finished when this page was written ({parts})."
+    return text + (f" {stop_note}" if stop_note else "")
 
 
 def stated_cuts(arguments: argparse.Namespace) -> list[str]:
@@ -1994,10 +2026,13 @@ def main() -> None:
     parser.add_argument("--results", type=Path, default=Path("data/cache/planted_head_checks_rerun/runs.jsonl"),
                         help="every finished fit is appended here, so a stopped run resumes where it stopped")
     parser.add_argument("--render-only", action="store_true", help="write the page from --results without fitting")
+    parser.add_argument("--fit-command", default=None, help="with --render-only: the arguments of the run that made the saved fits")
+    parser.add_argument("--wall-seconds", type=float, default=None, help="with --render-only: that run's wall time, which the fits do not record")
+    parser.add_argument("--stop-note", default=None, help="a sentence for the page on why fits of the grid are missing")
     parser.add_argument("--markdown-output", type=Path, default=Path("docs/generated/planted_head_checks_rerun.md"))
     parser.add_argument("--json-output", type=Path, default=Path("docs/generated/planted_head_checks_rerun.json"))
     arguments = parser.parse_args()
-    arguments.command_line = " ".join(sys.argv[1:])
+    arguments.command_line = shlex.join(sys.argv[1:])
     link_settings = LinkRerunSettings(epochs=arguments.link_epochs)
     attention_settings = AttentionRerunSettings(epochs=arguments.attention_epochs)
     largest = max(arguments.training_sizes)
@@ -2020,12 +2055,12 @@ def main() -> None:
     seconds = time.time() - started
     runs = [done[job_key(job)] for job in jobs if job_key(job) in done]
     if arguments.render_only:
-        seconds = float(sum(run["seconds"] for run in runs)) / max(arguments.workers, 1)
+        seconds = arguments.wall_seconds
     stamp = provenance_stamp("experiments/run_planted_head_checks_rerun.py", ["synthetic worlds built by the script (no data file)"])
     cuts = stated_cuts(arguments)
-    missing = len(jobs) - len(runs)
-    if missing:
-        cuts.append(f"{missing} of the {len(jobs)} fits of the grid had not finished when this page was written.")
+    missing_jobs = [job for job in jobs if job_key(job) not in done]
+    if missing_jobs:
+        cuts.append(unfinished_text(missing_jobs, len(jobs), arguments.stop_note))
     arguments.markdown_output.write_text(render(runs, arguments, link_settings, attention_settings, stamp, seconds, cuts))
     arguments.json_output.write_text(json.dumps({
         "stamp": stamp, "command": arguments.command_line, "seconds": seconds,

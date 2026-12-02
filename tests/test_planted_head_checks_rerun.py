@@ -48,6 +48,7 @@ from experiments.run_planted_head_checks_rerun import (
     signs_against_centroid,
     strength_grid,
     two_point_floor,
+    unfinished_text,
 )
 from experiments.run_planted_module_readout_test import WorldSettings, build_world, truncated_linear_response
 
@@ -285,3 +286,12 @@ def test_the_two_forms_of_the_floor():
     assert np.all(tighter >= record - 1e-12)
     assert tighter[-1] == pytest.approx(record[-1], rel=0.01)  # at a small floor the two barely differ
     assert two_point_floor(0.0) == 0.5
+
+
+def test_the_page_counts_the_unfinished_fits_by_layer_and_size():
+    missing = [("static", 3, 300), ("trained", "gate", "half_open", "ramp", "a", 0.0, 300, 2, 1),
+               ("trained", "gate", "half_open", "none", "a", 0.2, 300, 2, 0), ("attention", "attention_contrast", "flipped", 0.2, 1200, 1)]
+    text = unfinished_text(missing, 776, "Stopped at the time limit.")
+    assert text.startswith("4 of the 776 fits")
+    assert "check B at 1200 training perturbations, 1; layer 1 at 300 training perturbations, 1; layer 2 at 300 training perturbations, 2" in text
+    assert text.endswith("Stopped at the time limit.")
