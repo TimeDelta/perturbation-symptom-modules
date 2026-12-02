@@ -426,3 +426,54 @@ Next: rebase onto local `main` (`e8bccb2`).
   None reads float32 states; a set number of rounds stays float32); `test_the_solve_format_is_checked`;
   `zero_node_encoder`'s docstring says what it reads under float32 parameters; the item-7 test checks the settled state
   is float64 and compares the response after the cast.
+
+## Step 8 (2 December 2026, about 20:30 UTC): the float64 solve committed and measured
+
+- Committed `4413162` (the float64 solve, the fallback's cap 300, the comments, the tests, the measurement scripts, the
+  three JSONs moved to `docs/generated/`). The tests touching the encoder or the trainer (46 files): 611 passed, before
+  the commit.
+- The zero-node fixtures and item 7's chain: `docs/generated/root_finder_zero_node_fixtures_2026-12-02.json` (code
+  `4413162`, `experiments/measure_zero_node_fixtures.py`). Among them: the chain settles 1.13e-3 from its fixed point over
+  the whole state and 1.87e-3 at the worst node, in either solve format (9 evaluations); under float32 parameters with
+  a float32 solve, `zero_node_encoder`'s plain relaxation lands node 3 at 1.8e-16 (atol 1e-12), while the float64 solve
+  of the same parameters puts it at 1.25e-8, which is the exact value of the float32-parameter model, so the plain
+  float32 relaxation's near-zero is a rounding coincidence and not accuracy.
+- Running (code `4413162`, both at once on one thread each): the 50,000-node measurement with float32 parameters and
+  the solve in float64 and in float32, atol 1e-12 and 1e-10, Anderson memory 5 and 0 (the plain relaxation), and peak
+  memory for the float64 and the float32 solve, at the untrained gains and at every gain 0.85. Outputs:
+  `docs/generated/root_finder_measurement_float64_solve_init_gains_2026-12-02.json` and `..._gain085_2026-12-02.json`.
+- A slip, recorded: a first launch of the gain-0.85 run lost its working directory and its log variable in a
+  backgrounded subshell, so it ran from the main checkout, where the script does not exist, and exited at once with
+  "can't open file". It wrote nothing but its 156-byte error log, at `/f64_gain085.log` (outside the repository); a
+  removal of that file was refused by the shell's safety check, so it is left for the owner. It was relaunched from
+  this worktree with absolute paths.
+
+## Step 9 (2 December 2026, about 20:55 UTC): the float64 solve at 50,000 nodes
+
+- Both runs ended (exit 0), code `4413162`, the same synthetic graph and batch as step 5c, float32 parameters, one
+  thread each, run side by side. Outputs: `docs/generated/root_finder_measurement_float64_solve_init_gains_2026-12-02.json`
+  and `..._gain085_2026-12-02.json`. Atol 1e-12 unless said; "plain" is Anderson memory 0, forward and adjoint.
+
+  | gains | solver | evaluations (adjoint) | forward s | forward+backward s | largest rel | median rel | reach disagreements | peak memory rise |
+  |---|---|---|---|---|---|---|---|---|
+  | init | damped iteration before the build | 10 rounds | 3.6 | 6.3 | 21 | 0.15 | 45 | 2,401 MB |
+  | init | float64 solve (the default) | 23 (14) | 27.7 | 43.3 | 2.5e-5 | 7.1e-8 | 0 | 2,167 MB |
+  | init | float64 solve, plain | 45 (23) | 37.0 | 55.3 | 9.8e-4 | 7.8e-8 | 0 | |
+  | init | float64 solve, atol 1e-10 | 20 (14) | 23.2 | 38.5 | 3.3e-4 | 4.8e-7 | 0 | |
+  | init | float32 solve | 47 (14) | 23.6 | 28.6 | 4.1e-5 | 1.7e-7 | 0 | 1,378 MB |
+  | init | float32 solve, plain | 45 (23) | 14.3 | 22.2 | 9.8e-4 | 1.9e-7 | 0 | |
+  | 0.85 | damped iteration before the build | 13 rounds | 5.3 | 8.7 | 30 | 0.089 | 93 | 3,099 MB |
+  | 0.85 | float64 solve (the default) | 30 (18) | 33.1 | 51.8 | 1.1e-4 | 1.8e-7 | 0 | 2,167 MB |
+  | 0.85 | float64 solve, plain | 55 (26) | 42.0 | 61.0 | 9.8e-4 | 1.8e-7 | 0 | |
+  | 0.85 | float64 solve, atol 1e-10 | 25 (18) | 27.4 | 44.3 | 1.3e-3 | 1.1e-6 | 3 | |
+  | 0.85 | float32 solve | 58 (18) | 27.9 | 36.8 | 6.0e-5 | 2.6e-7 | 0 | 1,480 MB |
+  | 0.85 | float32 solve, plain | 55 (26) | 16.5 | 26.1 | 9.8e-4 | 2.7e-7 | 0 | |
+
+  (The atol 1e-10 rows with the plain relaxation, and the float32 solve at atol 1e-10, are in the JSONs and in the
+  draft's part 2.) Engineering notes, no tolerance read: the default is about 7.6 times the damped iteration's forward
+  time at the untrained gains (27.7 s against 3.6 s) and about 0.9 times its peak memory; in float64 Anderson mixing
+  halves the plain relaxation's evaluations and saves about a quarter of its time, while in float32 the plain
+  relaxation is the quicker; Anderson's 23 and 30 evaluations leave room under the cap of 60.
+- Filled in the encoder's comment (the caps and the mixing) and the draft: part 2 is now the numbers only (2.1 to 2.4,
+  each with its source JSON, code, date and gains), part 3 the settings as built. The two unfinished part files are
+  removed (untracked, this pass's own).
