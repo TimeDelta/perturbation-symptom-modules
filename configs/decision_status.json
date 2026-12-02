@@ -1,0 +1,779 @@
+{
+ "_about": "Who each open decision of docs/open_decisions.md waits on, read from its row (the owner, 2 December 2026: \"1 svg, 2 sort them first\"). Kept current by experiments/check_decision_status.py and tests/test_decision_status_current.py; counted on docs/status.md and drawn on docs/generated/decisions_badge.svg by experiments/generate_status.py. row_sha256 is the row as it read when its class was last set or confirmed.",
+ "classes": {
+  "owner": "waits on the owner now: a ruling, an answer or an action only the owner can take",
+  "session": "owed by a session first: a build, a measurement, an amendment or a Fable pass; a ruling of the owner may follow it",
+  "external": "waits on someone outside the project, such as a reply to a permission request",
+  "record": "nothing owed on this row: a record, ruled and fully built, deferred, or with its open question counted under another row"
+ },
+ "decisions": {
+  "1.1": {
+   "class": "session",
+   "reason": "the ceiling is ruled under 9.35; its amendment item, the rebuild and the draw are owed, and the draw waits on the owner's go-ahead",
+   "row_sha256": "57aadc2afe7a73cb0b68f522fb93bf42e6d6bc7e09296622d094ea2645635992",
+   "checked": "2026-12-02"
+  },
+  "1.2": {
+   "class": "session",
+   "reason": "the rebuild and the redraw",
+   "row_sha256": "59ba7757bcf2e1b7889df0e9ed9a704955ecebcd25631db27062b59b3efeb94d",
+   "checked": "2026-12-02"
+  },
+  "4.1": {
+   "class": "session",
+   "reason": "re-measured after item 37's build and the rebuild, before anything further is decided",
+   "row_sha256": "5e935ad26af01b1e2e43598a6d812d01161d7627c8009d2fae6a96cb2a59e718",
+   "checked": "2026-12-02"
+  },
+  "4.3": {
+   "class": "session",
+   "reason": "quantified after the rebuild",
+   "row_sha256": "1f8ac321af895a488265e2507116d7feeb81415eb7a6865b5ea8974e2b43ce4c",
+   "checked": "2026-12-02"
+  },
+  "4.12b": {
+   "class": "session",
+   "reason": "option (a) decided; the implementation pass",
+   "row_sha256": "1f2e3e15d84ce63e216b02543ece85b6e77607bc7f99bbcd90c23bfbce905293",
+   "checked": "2026-12-02"
+  },
+  "5.2": {
+   "class": "session",
+   "reason": "the power simulation of 8.8 comes first",
+   "row_sha256": "5a6a4872731d809d5a05aca6a26eae59afddd8bd6575b1c89f6cb614c8fa02fc",
+   "checked": "2026-12-02"
+  },
+  "6.1": {
+   "class": "owner",
+   "reason": "the CTD notice is drafted for you to send (docs/ctd_notice_draft.md)",
+   "row_sha256": "3a48d7ac4ae8bb69d67a9ac5c0a20efcac8f0d9a97b9dadf35508815ef978ba2",
+   "checked": "2026-12-02"
+  },
+  "6.2": {
+   "class": "external",
+   "reason": "the Lombardo permission request is sent and waits on their reply",
+   "row_sha256": "d8ccc67a4c69cfa6073c8e918321da278bda6637eef9dd96648ccf217d2937b9",
+   "checked": "2026-12-02"
+  },
+  "8.1": {
+   "class": "session",
+   "reason": "the input path of item 5c",
+   "row_sha256": "6700f630d58333d29d62191880cc0b5b6a6b9b53e44414caa7e6dc4af437c543",
+   "checked": "2026-12-02"
+  },
+  "8.3": {
+   "class": "session",
+   "reason": "decided; the implementation pass of 4.12b",
+   "row_sha256": "2cc95f76a75fb8aa273a28c7935f5da98b3956516b7bfc26db32ddb59ed5c784",
+   "checked": "2026-12-02"
+  },
+  "8.5": {
+   "class": "session",
+   "reason": "ruled and wired; enters at the rebuild",
+   "row_sha256": "3c10b5acd333242a8274bae3ebd3b096c7d6643b3c10db0aac892a8dafc57ec7",
+   "checked": "2026-12-02"
+  },
+  "8.8": {
+   "class": "session",
+   "reason": "the power simulation",
+   "row_sha256": "ffe6ac9a08d8bae6b95ef300d457df5687e5a1ca865b80b7e13d770f777b3e44",
+   "checked": "2026-12-02"
+  },
+  "8.10": {
+   "class": "session",
+   "reason": "built; waits on the runs",
+   "row_sha256": "d41608436269d1bf8287da0fe934ab72ce37242fbc046fad660afc3d8ba4d175",
+   "checked": "2026-12-02"
+  },
+  "9.1": {
+   "class": "record",
+   "reason": "not put to you, since you have not asked for a sharper occupancy instrument",
+   "row_sha256": "0653355c2c1fb6c990866eb830ec348c1f4f7a197214fdb21a8e0cbe5bb2cd5e",
+   "checked": "2026-12-02"
+  },
+  "9.11": {
+   "class": "record",
+   "reason": "marked nothing owed",
+   "row_sha256": "7753defbba0a805e05007dc2f955a8075771e68e8d4467bacf67b80a067ffafe",
+   "checked": "2026-12-02"
+  },
+  "9.12": {
+   "class": "record",
+   "reason": "built; what remains is 9.80, counted there",
+   "row_sha256": "5f4c5d8a6221295d1ab5b1e177ce0ae4c385734ee44b7699af8f32f794fb62f1",
+   "checked": "2026-12-02"
+  },
+  "9.13": {
+   "class": "record",
+   "reason": "marked nothing owed",
+   "row_sha256": "cd6a68e4478ba23f70eaa00653c8e960bbd158f1a72da63eadadccbf5f6fc61f",
+   "checked": "2026-12-02"
+  },
+  "9.14": {
+   "class": "session",
+   "reason": "the orphan layer re-counted on the rebuilt graph, then your ruling on paring it",
+   "row_sha256": "61386df08606b166a4af38df0e28448b50ae39c5cd26d73a217d8928a45408cc",
+   "checked": "2026-12-02"
+  },
+  "9.15": {
+   "class": "record",
+   "reason": "built; the relative weight is 9.80, counted there",
+   "row_sha256": "0e9e09309c702107ee3ca58d6dbed89e9bbdf5c6ae14900e41599a9742288d5d",
+   "checked": "2026-12-02"
+  },
+  "9.17": {
+   "class": "record",
+   "reason": "built 14 October as the charge guard (commit 090f001); the remap the decision cell names was not made",
+   "row_sha256": "024608dbaeb378f3b41b7b4731f743a68b83ee805f47f77fcf6f4a2ee4a7d902",
+   "checked": "2026-12-02"
+  },
+  "9.20": {
+   "class": "owner",
+   "reason": "(b) whether transducer overexpression is the objection that applies, and (c) a +1 seed or gene dosage",
+   "row_sha256": "5690a8f4165e4010ba4b4b2642f9986e3f0e011f468d4ab1302ec97379df83de",
+   "checked": "2026-12-02"
+  },
+  "9.21": {
+   "class": "record",
+   "reason": "superseded by 9.23, which you approved",
+   "row_sha256": "2e8c553cb520160d7fc57d15993a4e36ca8814a0780c23ea7fd5f41bfd395610",
+   "checked": "2026-12-02"
+  },
+  "9.22": {
+   "class": "session",
+   "reason": "the zero-coupling count after 9.23's filter",
+   "row_sha256": "176a480d087c273ecbee89430ed0013b0e50f5edae6d790c918839bd86f6dad0",
+   "checked": "2026-12-02"
+  },
+  "9.23": {
+   "class": "record",
+   "reason": "approved and built 14 October",
+   "row_sha256": "9d0ac5e532cb9fbb69b877ffc909a0a019e6c1b9f2380325c40ef01c5ae88ccf",
+   "checked": "2026-12-02"
+  },
+  "9.25": {
+   "class": "record",
+   "reason": "marked nothing owed",
+   "row_sha256": "ed95efd5bd7b047874c1d8f754c50d6ba3831e3af2bf875a46ad5e0c6b93839a",
+   "checked": "2026-12-02"
+  },
+  "9.26": {
+   "class": "session",
+   "reason": "the ChEBI route over the unmatched ligand names, and the class-level records",
+   "row_sha256": "bf97d3b2d06075b84df65f8752df5743d9e51565446315765440c37776ff6bff",
+   "checked": "2026-12-02"
+  },
+  "9.28": {
+   "class": "session",
+   "reason": "the EPAR reading (Fable) and the excluded-but-plausible stratum",
+   "row_sha256": "4f830067c88a636162402944598264a7e921a55e0d27fafb4ba389814c31b90d",
+   "checked": "2026-12-02"
+  },
+  "9.31": {
+   "class": "session",
+   "reason": "built; prazosin enters at the next fine rebuild",
+   "row_sha256": "0b842c172e872b3c87f87cfece4fc64deaced4f36001a1212ae5bfbec90b2b22",
+   "checked": "2026-12-02"
+  },
+  "9.34": {
+   "class": "record",
+   "reason": "a correction of the session's own reading; the second-agency reading is done under 9.31",
+   "row_sha256": "95e834555046bb57b34378680d039c050eae09b3503133994e81e2777a158ffb",
+   "checked": "2026-12-02"
+  },
+  "9.35": {
+   "class": "session",
+   "reason": "ruled 24 Nov; the amendment item, then the adversary computed on the graph of the draw",
+   "row_sha256": "35cd1b3a35a6f8ee89b24674984b19cb22d99186bb35b2ae973656e6ab725d12",
+   "checked": "2026-12-02"
+  },
+  "9.35b": {
+   "class": "record",
+   "reason": "marked nothing owed",
+   "row_sha256": "1aa87be2f8796bc87a3c89797fef86589fe283425c42412a5cc05f69bde54488",
+   "checked": "2026-12-02"
+  },
+  "9.36": {
+   "class": "session",
+   "reason": "ruled 24 Nov; built with 9.35's adversary",
+   "row_sha256": "5cbcdb12d5b49061ab6017e5b97773413025d949f84609591cb1963f833c19db",
+   "checked": "2026-12-02"
+  },
+  "9.37": {
+   "class": "record",
+   "reason": "marked nothing owed",
+   "row_sha256": "3519dcfd29b338635399bb2a2e66be69bb91388b3bce249e8c1ce6297f0ed02c",
+   "checked": "2026-12-02"
+  },
+  "9.39": {
+   "class": "owner",
+   "reason": "whether to commit the tier rule's form before the rebuild or defer the tier question",
+   "row_sha256": "ef668a74d5d53af2e361c53d8a7cc5b1a85ca0bea7f09900e15519d1d5f307ef",
+   "checked": "2026-12-02"
+  },
+  "9.40": {
+   "class": "owner",
+   "reason": "whether to build the separate-provenance logBB column at all",
+   "row_sha256": "6a61b9f28cf3c694dc75bffca03b37395837aa4bd3936e37d128cbad97f9f8f2",
+   "checked": "2026-12-02"
+  },
+  "9.41": {
+   "class": "owner",
+   "reason": "(a) to (c) on the Kalvass values; the transcription spot-check is also owed",
+   "row_sha256": "06f5b69cdd4c20c502225372ba9097041275df767618fe5e6bb104fe0c6dd7ba",
+   "checked": "2026-12-02"
+  },
+  "9.42": {
+   "class": "owner",
+   "reason": "step 1: collapse the label-derived sources to one sensor, or model their correlation",
+   "row_sha256": "1cb233a15d47fd7bcf61dd4173fabf2cab301ee89c6ec289be841dc5f6c49742",
+   "checked": "2026-12-02"
+  },
+  "9.44": {
+   "class": "session",
+   "reason": "how many of the 11 drugs the rebuilt evidence table admits",
+   "row_sha256": "38978d7fb3c63933397a7e8e14455df6dc44bbab9c6a267946b7d4abe6379cc8",
+   "checked": "2026-12-02"
+  },
+  "9.45": {
+   "class": "record",
+   "reason": "its open question is 9.42 step 1, counted there",
+   "row_sha256": "625551794a38bf84be517e036d5d747c861be3519c5ed48a7e248085dd6d4167",
+   "checked": "2026-12-02"
+  },
+  "9.46": {
+   "class": "record",
+   "reason": "its open question is 9.42 step 1, counted there; the name-resolution test is built",
+   "row_sha256": "1d57383ff46e0f189887d68b10d0c4859292afed0ed6ea78d0c55d177d467870",
+   "checked": "2026-12-02"
+  },
+  "9.47": {
+   "class": "session",
+   "reason": "the pinned name defects rechecked against the rebuilt table",
+   "row_sha256": "64fa5ac59470472cb62002de82e63bfa4e386af006b05d117ba0136d03251d57",
+   "checked": "2026-12-02"
+  },
+  "9.48": {
+   "class": "owner",
+   "reason": "which comparisons enter (A, B or C)",
+   "row_sha256": "c736480e318e105e99052ba5a3da87482d46aee1ddce24be784b1e8afde8b068",
+   "checked": "2026-12-02"
+  },
+  "9.49": {
+   "class": "record",
+   "reason": "marked nothing owed",
+   "row_sha256": "fda2adb0f56b8a698dcf4ac9a837fb63fd16a43c6ae5d3e124fbd6f96aa3d70e",
+   "checked": "2026-12-02"
+  },
+  "9.50": {
+   "class": "session",
+   "reason": "the tier strengths tuned on the development folds; a possible amendment",
+   "row_sha256": "66e52ede97b786a2dda028b348b6cd1e631e7dbd57e559a2583599aff01e82dd",
+   "checked": "2026-12-02"
+  },
+  "9.51": {
+   "class": "session",
+   "reason": "the rebuild",
+   "row_sha256": "19c622293a4dd674cde5174e54aef0dd24edc50a01e9672d7ead3f0c780c096a",
+   "checked": "2026-12-02"
+  },
+  "9.52": {
+   "class": "owner",
+   "reason": "your prioritisation of the technology audit's findings",
+   "row_sha256": "6cb60c2a1bee94f6b082e873aebd8c6d15fd91bd0598ef39beb30120d7aa5439",
+   "checked": "2026-12-02"
+  },
+  "9.53": {
+   "class": "session",
+   "reason": "the v0.5 cut, once the descriptors stage of the rebuild is done",
+   "row_sha256": "345ece6d528afecebff66441b99e0ad0e13e673138192e312b0bca2a1a62a975",
+   "checked": "2026-12-02"
+  },
+  "9.54": {
+   "class": "owner",
+   "reason": "the untyped default for never-recessive pairs, and the neomorph candidates",
+   "row_sha256": "74541955beec6d2b055ef1a0355014d9ee09474f8c27d10f8d454e34fd2717c5",
+   "checked": "2026-12-02"
+  },
+  "9.55": {
+   "class": "owner",
+   "reason": "whether the registered evidence directory should ever be the joined table",
+   "row_sha256": "4241c871c33c8a6e9f15ccaf17b6a5a7f3f6dcb367651afd98579b51b1a50d15",
+   "checked": "2026-12-02"
+  },
+  "9.56": {
+   "class": "record",
+   "reason": "marked nothing owed",
+   "row_sha256": "37b42d86ac48ebfd8e9ee8ec0c438c8507152bd1610de99176a62340539970c1",
+   "checked": "2026-12-02"
+  },
+  "9.57": {
+   "class": "record",
+   "reason": "built; its open parts are held by 9.62, 9.119 and 9.50",
+   "row_sha256": "e503678d8cd66706cb17a12b5735c34cb7207ffdf93a7abd2b68d18ecaf1fc29",
+   "checked": "2026-12-02"
+  },
+  "9.58": {
+   "class": "session",
+   "reason": "the amendment of the registered symptom list, and the literature cache per construct",
+   "row_sha256": "2402cced7a9e4c6fe210d1b7fff0bffdad6db1433ed84f6a2afbe55baf56ea26",
+   "checked": "2026-12-02"
+  },
+  "9.59": {
+   "class": "owner",
+   "reason": "how the regression scores a depletion study for 37g's soft bounds (you deferred it on 19 Nov)",
+   "row_sha256": "574973a228e2af061ccf8ca455435ea019533ca0435dcf7fbfd81a05341ba23e",
+   "checked": "2026-12-02"
+  },
+  "9.60": {
+   "class": "record",
+   "reason": "built; the cell names nothing open",
+   "row_sha256": "e5501d9e7344c9431f37427d75f7869cb7629a091165dd375c55722277a13cac",
+   "checked": "2026-12-02"
+  },
+  "9.61": {
+   "class": "owner",
+   "reason": "(a) to (d) on intellectual disability",
+   "row_sha256": "419ea86a3d3f0f3f666a33b2d74a24ff8291ee3ad4fb2525646a4454655ff7f4",
+   "checked": "2026-12-02"
+  },
+  "9.62": {
+   "class": "owner",
+   "reason": "how closures are read, stability selection, and the annealing default",
+   "row_sha256": "0df230af3831ea935acb135be0916610c4d7c8e92deab199150e6e2c61372764",
+   "checked": "2026-12-02"
+  },
+  "9.63": {
+   "class": "owner",
+   "reason": "what counts as evidence from humans, and the transcription records; (d) is also owed a build",
+   "row_sha256": "6627a4b3261d87cf59281dd98e0c3dc3aa2ffab08336f2918e85886b344e0976",
+   "checked": "2026-12-02"
+  },
+  "9.64": {
+   "class": "owner",
+   "reason": "options (A) to (E) and the three questions",
+   "row_sha256": "0b1f1fd1c7be93ae2e5bddabcac736a96fcb600c411a501a04bc6ac4425b8d3c",
+   "checked": "2026-12-02"
+  },
+  "9.65": {
+   "class": "owner",
+   "reason": "(a) to (c) on the stoichiometric demand",
+   "row_sha256": "c9207f5f20b637938cb7e6d37172253c64251246ae56fc888db53c45c6c32f7c",
+   "checked": "2026-12-02"
+  },
+  "9.66": {
+   "class": "record",
+   "reason": "marked nothing owed",
+   "row_sha256": "b5866292c12c3b97f10f223456266d54ccecb80651f695f28021425c27f20cad",
+   "checked": "2026-12-02"
+  },
+  "9.67": {
+   "class": "record",
+   "reason": "marked nothing owed",
+   "row_sha256": "8dc293b7630d21b7845dd4b91350484232da5ae18189f21df06a09429e8d34d3",
+   "checked": "2026-12-02"
+  },
+  "9.68": {
+   "class": "owner",
+   "reason": "the VAMP1 share (keep 0.145 or another), SERPINA6 and the carriers, (c) and (d)",
+   "row_sha256": "3edda6f26fa2065d35a25a837ba3996f667dbc21c0379f93a3e1479d83e802e9",
+   "checked": "2026-12-02"
+  },
+  "9.69": {
+   "class": "owner",
+   "reason": "re-deriving gabapentin's and pregabalin's targets, and the rest of (a)",
+   "row_sha256": "19df72c5162df7be02335ab65db44b000e35f146f4e06e1d5d15ebf339eb1aaa",
+   "checked": "2026-12-02"
+  },
+  "9.70": {
+   "class": "owner",
+   "reason": "which of the ten changes, and whether (1) to (3) change the 9.63 labels",
+   "row_sha256": "bb2956e1831acdce9d3ee1e90ca7909ae15d5c02c821204c36f18184dc243b61",
+   "checked": "2026-12-02"
+  },
+  "9.72": {
+   "class": "owner",
+   "reason": "(a) to (e) on the CollecTRI signs",
+   "row_sha256": "f71debe93be57c5ba6f2778d25485a2e448dd1f1b1be188cd4ce73881738448f",
+   "checked": "2026-12-02"
+  },
+  "9.73": {
+   "class": "owner",
+   "reason": "(a) to (f) on further label sources",
+   "row_sha256": "88abb7c16401a6a69bf9c7983845442f7585b3c5619e4acd78aaae3a1064812b",
+   "checked": "2026-12-02"
+  },
+  "9.75": {
+   "class": "owner",
+   "reason": "the inert pH ceiling",
+   "row_sha256": "550dcb7b427385b41a8bcca60f79093c964253938654f839e735af96c7e12128",
+   "checked": "2026-12-02"
+  },
+  "9.76": {
+   "class": "owner",
+   "reason": "the peptide-hormone pool and the thyroid hormone receptor edges",
+   "row_sha256": "a1283a44c8f472efb472157de77ced366283fcc7882e45721feb7051892fe2c5",
+   "checked": "2026-12-02"
+  },
+  "9.80": {
+   "class": "owner",
+   "reason": "options (a) to (c) for secondary against primary coupling",
+   "row_sha256": "8835b51fa474b4309b76c265755f9b9ea8482474f80078f8fe7e8c7750ca61c2",
+   "checked": "2026-12-02"
+  },
+  "9.81": {
+   "class": "owner",
+   "reason": "the per-edge normalisation question and the definition of count 3; the four counts are also owed on the rebuild",
+   "row_sha256": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
+   "checked": "2026-12-02"
+  },
+  "9.83": {
+   "class": "record",
+   "reason": "marked nothing owed (deferred by you)",
+   "row_sha256": "bce6006a8b348189c9fc961589b412d6a745756df49436def7b41127fac151d0",
+   "checked": "2026-12-02"
+  },
+  "9.84": {
+   "class": "record",
+   "reason": "marked nothing owed (deferred)",
+   "row_sha256": "8f491f7d5466e497f03e616275aec452554c4bf474c640311fc028bc53f3e0cf",
+   "checked": "2026-12-02"
+  },
+  "9.85": {
+   "class": "owner",
+   "reason": "the construct split, the split-row fix, and POLG, CHCHD2 and MAPT",
+   "row_sha256": "709d6eb605bef89bbf655f0cc6ff86d5345038ec557216ef3661577f35dd2e22",
+   "checked": "2026-12-02"
+  },
+  "9.86": {
+   "class": "record",
+   "reason": "marked nothing owed",
+   "row_sha256": "d90efb25b77cc136e774bfdda3c1232fe491da105fea9b0c05420c67eff16bf5",
+   "checked": "2026-12-02"
+  },
+  "9.88": {
+   "class": "owner",
+   "reason": "the four BRENDA absences beside an edge, and the sign-off on eight activator rows; (c) is also owed by a session",
+   "row_sha256": "e546fe99909340a98ed0be47ed162919ce2bee28d6a45968d69410aab38dc400",
+   "checked": "2026-12-02"
+  },
+  "9.90": {
+   "class": "owner",
+   "reason": "(b) to (h) on the positive-unlabelled likelihood",
+   "row_sha256": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
+   "checked": "2026-12-02"
+  },
+  "9.91": {
+   "class": "owner",
+   "reason": "(c) to (h) on negative edge observations ((a), (b) and (g) only if Negatome's files are obtained)",
+   "row_sha256": "ca67ca5f1da68ff4a523f4cf122d5eae22813ca607d89dff360b4eae375d8e9b",
+   "checked": "2026-12-02"
+  },
+  "9.92": {
+   "class": "owner",
+   "reason": "the flags, the exclusion rule, the ages, pitavastatin, the trial fetcher and negatives-only perturbations",
+   "row_sha256": "775a463bd440209b7f41af7d8495eb8bf3c0347be2d0bc7dc7a222f252a7887d",
+   "checked": "2026-12-02"
+  },
+  "9.93": {
+   "class": "owner",
+   "reason": "the bar of 20 cells, the penalty and five reading questions on the mouse sources",
+   "row_sha256": "e710e43031a477d6d4be8f640f1ef723007914cb6beb2246d3424e25f42dd10d",
+   "checked": "2026-12-02"
+  },
+  "9.94": {
+   "class": "owner",
+   "reason": "the species bar and priority, fly RNAi, the off-by-default classes and RGD's licence",
+   "row_sha256": "1d10f21cec6bbf9770a79c3acd8589f61f6ff5f73392973146a57dd19d5b0bbb",
+   "checked": "2026-12-02"
+  },
+  "9.96": {
+   "class": "owner",
+   "reason": "(a) malformation terms and the questions after it",
+   "row_sha256": "532e20f44d0d5316b78462412fff707fd8ff56f38e7c7feebcf91ead62e63f46",
+   "checked": "2026-12-02"
+  },
+  "9.97": {
+   "class": "session",
+   "reason": "ruled 8 Nov; the edge changes wait for the batched rebuild, then the sign sweep; Option A is counted under 9.81",
+   "row_sha256": "7a14a2f6a27e98537e976dd88d241cc02aea1cd0f784bd11705db0752f1a22e9",
+   "checked": "2026-12-02"
+  },
+  "9.98": {
+   "class": "owner",
+   "reason": "(a), (b) or (c) on the two meanings of sign 0",
+   "row_sha256": "bd0f22f295b46501c5ba0e72c2ec396d53a5ceb90428589b1ed501e074ddf79c",
+   "checked": "2026-12-02"
+  },
+  "9.99": {
+   "class": "session",
+   "reason": "the Fable pass over the 106 receptors",
+   "row_sha256": "37d48ac88ecc4e589aca01473d61dd0fa731906cb6991b30366734f77bfc0754",
+   "checked": "2026-12-02"
+  },
+  "9.100": {
+   "class": "owner",
+   "reason": "whether the disclosure also carries Langthaler's own reading that the human values are the uncertain ones",
+   "row_sha256": "d2fc2df73818b9efd9c1c99a519d58d5d7f530c607ca0004548acb5046c26577",
+   "checked": "2026-12-02"
+  },
+  "9.102": {
+   "class": "owner",
+   "reason": "the Xenobiotica end matter on your library list, and which gap the interspecies pass turns on; the Fable pass is also owed",
+   "row_sha256": "98d87f17f75e7d2c8291cafac8c85a5d61171cf4c0e6391f232d1392c36cc683",
+   "checked": "2026-12-02"
+  },
+  "9.104": {
+   "class": "owner",
+   "reason": "(a) to (d) on 'that time'",
+   "row_sha256": "4e6f127aa94a5e1c647d04a42843426385b71baa43fad7b49f19a000f4786be3",
+   "checked": "2026-12-02"
+  },
+  "9.105": {
+   "class": "record",
+   "reason": "marked nothing owed",
+   "row_sha256": "07142eec443df0ff8905d451070778b55be256469987736f9902cc20748ebb8a",
+   "checked": "2026-12-02"
+  },
+  "9.106": {
+   "class": "owner",
+   "reason": "(a) whether measurements on the 20 October build are history",
+   "row_sha256": "213e04137719b101536b88a677a67f9816c797b31d837ff3a0732a1d0f58ea39",
+   "checked": "2026-12-02"
+  },
+  "9.107": {
+   "class": "owner",
+   "reason": "(a) onward on clearing-enzyme alleles",
+   "row_sha256": "2126c6330163fed54d350774a6e9d29ecc79e262697c93c5febf77050c4e40b7",
+   "checked": "2026-12-02"
+  },
+  "9.108": {
+   "class": "owner",
+   "reason": "(a) and (b) on genome-dependent drug effects",
+   "row_sha256": "17f30258e33a6ca44066a4374cf8666e386c91ea3a9e256301304b27e0ebafc5",
+   "checked": "2026-12-02"
+  },
+  "9.110": {
+   "class": "owner",
+   "reason": "whether a loss-gain asymmetry enters, and where",
+   "row_sha256": "d05df7239d09a25c131a673d25e34da3e940acc4846c85be8a710a6e991766a0",
+   "checked": "2026-12-02"
+  },
+  "9.111": {
+   "class": "session",
+   "reason": "the Reactome pin at the lockbox draw",
+   "row_sha256": "9af7f32f2f223124ad31ee13a836fb453332880b81a84d730b738947a8002d7d",
+   "checked": "2026-12-02"
+  },
+  "9.112": {
+   "class": "session",
+   "reason": "the Amends: switch of membrane_potential_build, then the rebuild",
+   "row_sha256": "dc5e955db4c8126319e694344034f08d3317e6c524404b45969e6316e62fa838",
+   "checked": "2026-12-02"
+  },
+  "9.113": {
+   "class": "session",
+   "reason": "coded; reaches a graph with 9.112's switch and the batched rebuild",
+   "row_sha256": "1b62e66f0b4de7c5cf978b03c5fece3e6f821998222d237d8d858a12e6bbadc9",
+   "checked": "2026-12-02"
+  },
+  "9.114": {
+   "class": "session",
+   "reason": "the literature reading of constants and buffering (Fable) may go ahead; the graph counts wait for the signalling layer, then your ruling",
+   "row_sha256": "b18623f392e5e8bbb12b8f5152bcbc6a35718d2df97fae554632fd7738c61a4f",
+   "checked": "2026-12-02"
+  },
+  "9.117": {
+   "class": "owner",
+   "reason": "dextromethorphan's reading, valbenazine's identifier and targets, deutetrabenazine and sodium oxybate",
+   "row_sha256": "b469b8ed4d24b8a166bf6ee620a2b64773f16581f98393b951bc4c8c939a1434",
+   "checked": "2026-12-02"
+  },
+  "9.118": {
+   "class": "session",
+   "reason": "the two Fable design passes (exploration items 11 and 12) are queued and not run; then yours",
+   "row_sha256": "5842a97273cfac3059a9dcbd157626b2b7013ca4f194405572a6b87497397d2b",
+   "checked": "2026-12-02"
+  },
+  "9.119": {
+   "class": "owner",
+   "reason": "the question of 9 November (tier-prior scaling, exchange pseudo-reactions)",
+   "row_sha256": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
+   "checked": "2026-12-02"
+  },
+  "9.120": {
+   "class": "record",
+   "reason": "Q1 to Q3 all ruled",
+   "row_sha256": "8cff9a867a9773a118a0c071f3eca854c2060ba238ecadf2b12a0b00323b5724",
+   "checked": "2026-12-02"
+  },
+  "9.121": {
+   "class": "owner",
+   "reason": "lisuride, aspirin, diflunisal, C1 and the wrong targets; C2 waits on the own-indication pass",
+   "row_sha256": "faa5cd4cd87078a734100cf93ed4c9212b9d28cfdc0d0d204a1686f11f1eb380",
+   "checked": "2026-12-02"
+  },
+  "9.122": {
+   "class": "owner",
+   "reason": "whether the presynaptic edges join the curated family, among the open parts; the build and its amendment are also owed",
+   "row_sha256": "19c7402a97786136f018ba2e4d8959f4ebac0ee4d0465eae3a74f181f0fac71a",
+   "checked": "2026-12-02"
+  },
+  "9.123": {
+   "class": "owner",
+   "reason": "warfarin, nifedipine's arms, the species the chain takes, and the two bibliography corrections",
+   "row_sha256": "9ad166bb53ced738457a8576b84ecf610a1beca943af53bda982d57c819c4506",
+   "checked": "2026-12-02"
+  },
+  "9.124": {
+   "class": "owner",
+   "reason": "the masking rule, the interval rows, dementia in the crosswalk, Parkinson's fan-out",
+   "row_sha256": "82e50d9185af00f5a6dad3a785ffdc08db8ff9c0f26e1a2a368a80a0568960b2",
+   "checked": "2026-12-02"
+  },
+  "9.125": {
+   "class": "owner",
+   "reason": "the dementia mapping, the two rejections, risperidone, a finer memory construct",
+   "row_sha256": "53f150b6a489bbac03a5b3ff4edc687597fdb6d20ead4b3a7deff91a8a0541ef",
+   "checked": "2026-12-02"
+  },
+  "9.126": {
+   "class": "record",
+   "reason": "the pineal question is 9.156, counted there",
+   "row_sha256": "c126b02ca0a6d93b454ae030d9ad98bd2c9b4e52a14da59bab1e8a6bccdfff51",
+   "checked": "2026-12-02"
+  },
+  "9.127": {
+   "class": "owner",
+   "reason": "cytosolic calcium, NCX, KCC2, amphetamine at VMAT2 and the other listed questions",
+   "row_sha256": "8f3d80bf50f58812a22d4e2e9e9fc43416ca856bdbed88dc04683c59a9ab57a1",
+   "checked": "2026-12-02"
+  },
+  "9.128": {
+   "class": "owner",
+   "reason": "whether dalfampridine and amifampridine are excluded or admitted; the myelin layer is deferred",
+   "row_sha256": "4f4c98f3f2902958ba3e88b424c2bd010d5fdd059d297643c70f060661a9f334",
+   "checked": "2026-12-02"
+  },
+  "9.130": {
+   "class": "record",
+   "reason": "held until the lockbox is evaluated",
+   "row_sha256": "9825632c30062c8b73310ad24d4b87f5848d47bac446f03712cc9af7fe875058",
+   "checked": "2026-12-02"
+  },
+  "9.131": {
+   "class": "owner",
+   "reason": "STAR*D and CATIE access through a faculty lead; the separate experiment comes later",
+   "row_sha256": "6e7a47abc30ca9d1909cc961947e2fed6c75641b697b59f196d0969162f323e5",
+   "checked": "2026-12-02"
+  },
+  "9.132": {
+   "class": "owner",
+   "reason": "the seven [R n] rules of item 37, which only you fill; the [P n] values and the rebuild are also owed",
+   "row_sha256": "22359e833a619b0c5e80be0a3e817c96412e61ab200ca4a0de716957842b2dac",
+   "checked": "2026-12-02"
+  },
+  "9.134": {
+   "class": "session",
+   "reason": "the rule's place in the sourcing scripts",
+   "row_sha256": "6b68b3f936a2eb89f18c22fb520f8cd6c81fa19f23a44e3f9389a711247a10b2",
+   "checked": "2026-12-02"
+  },
+  "9.135": {
+   "class": "owner",
+   "reason": "whether a fixed pH optimum is a defect; the per-enzyme optima are owed before any build",
+   "row_sha256": "9c8ca65e01054ae495f27f29def51e5738c1f68ac0ea85283fc1e5ca55d37489",
+   "checked": "2026-12-02"
+  },
+  "9.136": {
+   "class": "session",
+   "reason": "item 37n's build comes first, then yours",
+   "row_sha256": "b0a817453d8b8b1dde4e663962d2387a84a229cb93bf0451a8208df2584cf6ed",
+   "checked": "2026-12-02"
+  },
+  "9.137": {
+   "class": "owner",
+   "reason": "what a sink is, and how strict 'contain' is",
+   "row_sha256": "923e1b19bd002ca7e1dafeaa2c9e5cafa88c8d2100a14fc638b8ad22b12d712a",
+   "checked": "2026-12-02"
+  },
+  "9.138": {
+   "class": "record",
+   "reason": "deferred by you on 24 Nov",
+   "row_sha256": "46f8df368e63b35f6d0d00ae85bb5fbf5bc9a3a48b8fe1f6d9271f629fdc4c44",
+   "checked": "2026-12-02"
+  },
+  "9.139": {
+   "class": "owner",
+   "reason": "the anchored prior on the module-to-symptom links",
+   "row_sha256": "aca4746ec9acc11251e9f11d89bd7a6a47b1dba0716e91247d02ed9d38f224ce",
+   "checked": "2026-12-02"
+  },
+  "9.150": {
+   "class": "session",
+   "reason": "registered and on; the share of dominated support nodes is to be measured",
+   "row_sha256": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
+   "checked": "2026-12-02"
+  },
+  "9.151": {
+   "class": "session",
+   "reason": "ruled; the Human-GEM update before the draw",
+   "row_sha256": "243f2126c66117e297ee0e83332c020de1deefc49b6063b0bfab892f76f0923b",
+   "checked": "2026-12-02"
+  },
+  "9.152": {
+   "class": "session",
+   "reason": "built; the fine rebuild",
+   "row_sha256": "93c3428df38845d7b89c0937d2fd6632b9e66231860d471b261d6c53ee6d839e",
+   "checked": "2026-12-02"
+  },
+  "9.153": {
+   "class": "session",
+   "reason": "the pilot of item 40 (7), then the build with 37f",
+   "row_sha256": "b538aa30a176495e48b8b2c95b25aa55ce4017f7352998ac09297e6138fb7ecb",
+   "checked": "2026-12-02"
+  },
+  "9.154": {
+   "class": "owner",
+   "reason": "the grouping rule [R 9], and whether the row becomes an amendment item",
+   "row_sha256": "23ee13daf79c53f27f730fdf309229b2bdabe0d73e45dd9c3fdb1971c9e49faf",
+   "checked": "2026-12-02"
+  },
+  "9.155": {
+   "class": "owner",
+   "reason": "question A and B1 to B9 of the HPA cluster-type draft (docs/drafts/hpa_cluster_type_mapping_2026-11-28.md)",
+   "row_sha256": "4cae0b2d330131587c38394ab1b78b320d5725267eb165ddd702b11aed019c7e",
+   "checked": "2026-12-02"
+  },
+  "9.156": {
+   "class": "owner",
+   "reason": "how the pineal class is read, the amendment, route (D), and the other classes",
+   "row_sha256": "9906cc82ee4cf5b821b5422b34bb44b5831341db9e21c9b3f6ffabb03c255325",
+   "checked": "2026-12-02"
+  },
+  "9.157": {
+   "class": "session",
+   "reason": "the root-finder build, with the amendment and settle tolerance proposed to you",
+   "row_sha256": "e272fde41c737fb960163bcb15a2be1ad5d37874952c93db6887b59eef6afade",
+   "checked": "2026-12-02"
+  },
+  "9.158": {
+   "class": "owner",
+   "reason": "(3)'s threshold, the profile, X and the stability test, the seeds, the pruning and the others listed",
+   "row_sha256": "905be0b3d0ab32e68eb7cde185a8b3cfcc120a4cd21816857c8af8e4b526b8b2",
+   "checked": "2026-12-02"
+  },
+  "9.159": {
+   "class": "session",
+   "reason": "the planted-checks rerun, after the Fable pass of 9.160; then the two questions it settles",
+   "row_sha256": "f11174513556da0b5f8e5ec54f10893fa7e026f1e34ed4ff07c91310a87ca99d",
+   "checked": "2026-12-02"
+  },
+  "9.160": {
+   "class": "owner",
+   "reason": "the prior, whether R is smoothed, the form of (4) and the formula; the Q6 Fable pass is running",
+   "row_sha256": "f13a5029e5a9db135fce4dc88aa128e1dde0609dc80f2927fb5a828a07ed995d",
+   "checked": "2026-12-02"
+  }
+ }
+}

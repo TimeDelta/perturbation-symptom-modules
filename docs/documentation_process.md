@@ -199,6 +199,18 @@ state is on a machine's disk and is read there (`bash scripts/resume_jobs.sh --s
   also holds the sheet's prose passages that describe the architecture, under `passages` by block id, and an entry
   lists the amendment items it depicts (`items`, fingerprinted by the item's text) beside its decision rows and code
   files; a passage is checked and stamped as a diagram is (`CLAUDE.md`, Documents).
+- Who each open decision waits on is kept the same way (since 2 December 2026, when the owner asked how many open
+  decisions are left and chose a badge in the repository, with the rows sorted first). `configs/decision_status.json`
+  gives every open row of `docs/open_decisions.md` one class, "owner", "session", "external" or "record", with a
+  reason and a SHA-256 of the row as it read when the class was set; `tests/test_decision_status_current.py` fails
+  while an open row has no class, a closed row keeps one, a **nothing owed** row is not "record", or a row has changed
+  since. A commit that records, changes or closes a decision therefore runs
+  `PYTHONPATH=. python experiments/check_decision_status.py --set <id> <class> "<reason>"`, `--stamp <id>` or
+  `--remove <id>` in the same commit as the row, before the regenerated pages. `experiments/generate_status.py` counts
+  the classes on `docs/status.md` and draws them on `docs/generated/decisions_badge.svg`, which `README.md` shows.
+- Every row of the decision log has exactly three cells: a `|` inside a cell, code spans included, is written `\|`,
+  or a renderer of GitHub's tables cuts the row at it and drops its status (`tests/test_decision_log_integrity.py`,
+  since 2 December 2026, after five rows were found cut that way).
 
 ## Defects repaired, and what is left to the owner
 

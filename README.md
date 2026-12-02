@@ -1,5 +1,7 @@
 # From Molecular Perturbations to Psychiatric Symptoms: Learning Mechanistic Pathways in a Physiological Graph
 
+[![Decisions: how many open decisions wait on the owner, how many are owed by a session, and how many are open and closed](docs/generated/decisions_badge.svg)](docs/status.md#decisions)
+
 Constrained graph learning of symptom-to-mechanism pathways over a compartmentalized
 physiology graph. The model maps a localized molecular perturbation (a monogenic enzyme
 defect, a single-target drug) to a distribution over psychiatric symptoms, explained by

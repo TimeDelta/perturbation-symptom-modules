@@ -3,7 +3,8 @@ the release manifests, configs/registered_rules.json, the git history of the dec
 the git log (docs/documentation_process.md). It also renders the release counts into the block README.md carries
 between `<!-- generated:release_counts -->` markers, so the README restates no number by hand, and writes docs/README.md,
 the landing page of the docs directory (experiments/generate_docs_index.py), so a document added or retitled reaches the
-landing page in the same step.
+landing page in the same step. Since 2 December 2026 it also draws docs/generated/decisions_badge.svg, the badge README.md
+shows, from the sort of the open decisions in configs/decision_status.json (experiments/check_decision_status.py).
 
 What goes in and what stays out. In: the data releases and their counts, the registered rules and their amendments,
 the decisions open and closed, the state of the documents (which are generated and when, which living documents are
@@ -12,8 +13,8 @@ container, a session or a running job. That state lives on a machine's disk (`ba
 and the day it was written into a committed document it was already wrong somewhere else (decision 9.47).
 
 Usage:
-  python experiments/generate_status.py            # writes docs/status.md and the README block
-  python experiments/generate_status.py --check    # fails if either is out of date against the sources
+  python experiments/generate_status.py            # writes docs/status.md, the README block, docs/README.md and the badge
+  python experiments/generate_status.py --check    # fails if any of them is out of date against the sources
   python experiments/generate_status.py --review   # the review diagnostics, which depend on today and on HEAD and are never committed
 """
 from __future__ import annotations
@@ -26,6 +27,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from experiments.check_decision_status import CLASSES, classes_of_open_decisions, read_status
 from experiments.generate_decision_history import read_history, sort_key
 from experiments.generate_docs_index import INDEX_PATH as DOCS_INDEX_PATH
 from experiments.generate_docs_index import index_is_current, rendered_index
@@ -36,7 +38,6 @@ from mechanistic_pathway_learning.documentation import (
     DECISION_LOG_PATH,
     content_change_commits,
     dangling_paths,
-    decision_ids_owing_nothing,
     head_commit,
     last_change_date,
     load_registry,
@@ -55,6 +56,8 @@ REGISTERED_RULES_PATH = REPOSITORY_ROOT / "configs" / "registered_rules.json"
 AMENDMENT_HISTORY_PATH = REPOSITORY_ROOT / "docs" / "amendment_history.md"
 README_BLOCK_START = "<!-- generated:release_counts -->"
 README_BLOCK_END = "<!-- /generated:release_counts -->"
+BADGE_PATH = REPOSITORY_ROOT / "docs" / "generated" / "decisions_badge.svg"
+DECISION_STATUS_PATH = REPOSITORY_ROOT / "configs" / "decision_status.json"
 REVIEW_INTERVAL_DAYS = 60
 
 
@@ -111,12 +114,17 @@ def decisions() -> dict:
     history = read_history()
     timelines = sorted(history.timelines.values(), key=lambda timeline: sort_key(timeline.identifier))
     open_ids = [timeline.identifier for timeline in timelines if timeline.status == "open"]
-    owing_nothing = decision_ids_owing_nothing(DECISION_LOG_PATH.read_text(encoding="utf-8")) if DECISION_LOG_PATH.exists() else set()
-    awaiting_owner_ids = [identifier for identifier in open_ids if identifier not in owing_nothing]
-    owing_nothing_ids = [identifier for identifier in open_ids if identifier in owing_nothing]
+    log_text = DECISION_LOG_PATH.read_text(encoding="utf-8") if DECISION_LOG_PATH.exists() else ""
+    # Who each open row waits on is the sort of configs/decision_status.json (2 December 2026). Before it, every open
+    # row without the **nothing owed** marker was listed as waiting on the owner, which counted rows waiting on a build.
+    sorted_ids = classes_of_open_decisions(log_text, read_status(DECISION_STATUS_PATH) if DECISION_STATUS_PATH.exists() else {})
+    by_class = {name: [identifier for identifier in open_ids if identifier in set(members)] for name, members in sorted_ids.items()}
+    classified = {identifier for name in CLASSES for identifier in sorted_ids[name]}
     closed_ids = [timeline.identifier for timeline in timelines if timeline.status == "closed"]
     latest = sorted(timelines, key=lambda timeline: (timeline.recorded_date, timeline.identifier))[-5:]
-    return {"open": open_ids, "awaiting_owner": awaiting_owner_ids, "owing_nothing": owing_nothing_ids, "closed": closed_ids, "dropped": [timeline.identifier for timeline in timelines if timeline.status == "dropped"],
+    return {"open": open_ids, "awaiting_owner": by_class["owner"], "owed_by_a_session": by_class["session"], "external": by_class["external"],
+            "owing_nothing": by_class["record"], "unsorted": [identifier for identifier in open_ids if identifier not in classified],
+            "closed": closed_ids, "dropped": [timeline.identifier for timeline in timelines if timeline.status == "dropped"],
             "latest": [(timeline.identifier, timeline.recorded_date, timeline.status) for timeline in latest],
             "duplicated": history.duplicated_now, "literal_newlines": history.literal_newlines_now}
 
@@ -210,8 +218,14 @@ def render(stamp: str, summaries: list[dict], rules: dict, decided: dict, docs: 
                   "`docs/amendment_history.md`.", "",
                   "## Decisions", "",
                   f"{len(decided['open'])} open and {len(decided['closed'])} closed in `docs/open_decisions.md` (timeline in `docs/decision_history.md`). "
-                  f"Waiting on the owner ({len(decided['awaiting_owner'])}): {', '.join(decided['awaiting_owner'])}. "
-                  f"Open with nothing owed, kept as a record ({len(decided['owing_nothing'])}): {', '.join(decided['owing_nothing']) or 'none'}.", ""])
+                  "Who each open row waits on is read from the row and kept in `configs/decision_status.json`, with the reason for each "
+                  "(`experiments/check_decision_status.py`).", "",
+                  f"- Waiting on the owner ({len(decided['awaiting_owner'])}): {', '.join(decided['awaiting_owner']) or 'none'}.",
+                  f"- Owed by a session first, a build, a measurement, an amendment or a Fable pass ({len(decided['owed_by_a_session'])}): "
+                  f"{', '.join(decided['owed_by_a_session']) or 'none'}.",
+                  f"- Waiting on someone outside the project ({len(decided['external'])}): {', '.join(decided['external']) or 'none'}.",
+                  f"- Nothing owed on the row, kept as a record ({len(decided['owing_nothing'])}): {', '.join(decided['owing_nothing']) or 'none'}.",
+                  *([f"- Not yet sorted ({len(decided['unsorted'])}): {', '.join(decided['unsorted'])}."] if decided["unsorted"] else []), ""])
     lines.append(LATEST_DECISIONS_PREFIX + "; ".join(f"{identifier} ({recorded}, {status})" for identifier, recorded, status in decided["latest"]) + ".")
     log_defects = []
     if decided["duplicated"]:
@@ -291,6 +305,48 @@ def readme_with_block(readme_text: str, block_lines: list[str]) -> str:
     return before + README_BLOCK_START + "\n" + "\n".join(block_lines) + "\n" + README_BLOCK_END + after
 
 
+# Widths of Verdana at 11 px, the face badges are set in, for the characters the badge uses; anything else counts as
+# 7 px. They only size the segments: each text carries textLength, so a renderer with another face scales the text to
+# the width computed here rather than overflowing it.
+BADGE_CHARACTER_WIDTHS = {**{digit: 7.0 for digit in "0123456789"}, " ": 3.9, ",": 4.0, "a": 6.7, "b": 6.9, "c": 5.8, "d": 6.9,
+                          "e": 6.6, "f": 3.9, "g": 6.9, "h": 7.0, "i": 3.0, "k": 6.5, "l": 3.0, "m": 10.7, "n": 7.0, "o": 6.7,
+                          "p": 6.9, "r": 4.7, "s": 5.8, "t": 4.3, "u": 7.0, "v": 6.5, "w": 9.0, "y": 6.5}
+BADGE_PADDING = 6
+# Each fill keeps white text at a contrast ratio of at least 5:1 (WCAG AA asks 4.5:1 for small text).
+BADGE_FILLS = {"label": "#555555", "owner": "#a84d00", "session": "#0a5ea8", "total": "#4b5563"}
+
+
+def badge_text_width(text: str) -> float:
+    return round(sum(BADGE_CHARACTER_WIDTHS.get(character, 7.0) for character in text), 1)
+
+
+def render_decision_badge(decided: dict) -> str:
+    """docs/generated/decisions_badge.svg: what README.md shows of the decision log. Three counts and the total: the
+    open rows waiting on the owner, those owed by a session first, and open and closed, all from decisions()."""
+    segments = [("decisions", BADGE_FILLS["label"]),
+                (f"{len(decided['awaiting_owner'])} waiting on the owner", BADGE_FILLS["owner"]),
+                (f"{len(decided['owed_by_a_session'])} owed by a session", BADGE_FILLS["session"]),
+                (f"{len(decided['open'])} open, {len(decided['closed'])} closed", BADGE_FILLS["total"])]
+    summary = (f"Decisions: {len(decided['awaiting_owner'])} waiting on the owner, {len(decided['owed_by_a_session'])} owed by a session, "
+               f"{len(decided['open'])} open and {len(decided['closed'])} closed")
+    widths = [badge_text_width(text) + 2 * BADGE_PADDING for text, _ in segments]
+    total_width = round(sum(widths), 1)
+    rectangles, texts, left = [], [], 0.0
+    for (text, fill), width in zip(segments, widths):
+        rectangles.append(f'<rect x="{left:g}" width="{width:g}" height="20" fill="{fill}"/>')
+        middle = left + width / 2
+        texts.append(f'<text x="{middle:g}" y="14" textLength="{width - 2 * BADGE_PADDING:g}" lengthAdjust="spacingAndGlyphs">{text}</text>')
+        left = round(left + width, 1)
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_width:g}" height="20" role="img" aria-label="{summary}">',
+        "<!-- Generated by experiments/generate_status.py from docs/open_decisions.md and configs/decision_status.json; do not edit by hand. -->",
+        f"<title>{summary}</title>",
+        '<clipPath id="rounded"><rect width="100%" height="20" rx="3"/></clipPath>',
+        '<g clip-path="url(#rounded)">', *rectangles, "</g>",
+        '<g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">', *texts, "</g>",
+        "</svg>", ""])
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)
@@ -307,7 +363,8 @@ def main() -> int:
     summaries = release_summaries()
     rendered = render(provenance_stamp("experiments/generate_status.py", ["data/releases/*/MANIFEST.json", "configs/registered_rules.json",
                                                                           "configs/documentation_registry.json", "the git log"]),
-                      summaries, registered_rules(), decisions(), documents(today), today)
+                      summaries, registered_rules(), decided := decisions(), documents(today), today)
+    badge = render_decision_badge(decided)
     readme_text = README_PATH.read_text(encoding="utf-8")
     readme_rendered = readme_with_block(readme_text, render_release_counts(summaries))
     docs_index = rendered_index()
@@ -319,13 +376,16 @@ def main() -> int:
             stale.append("README.md release_counts block")
         if not DOCS_INDEX_PATH.exists() or not index_is_current(DOCS_INDEX_PATH.read_text(encoding="utf-8"), docs_index):
             stale.append("docs/README.md")
+        if not BADGE_PATH.exists() or BADGE_PATH.read_text(encoding="utf-8") != badge:
+            stale.append(str(BADGE_PATH.relative_to(REPOSITORY_ROOT)))
         if stale:
             print("out of date: " + ", ".join(stale) + "; run experiments/generate_status.py")
             return 1
-        print("docs/status.md, the README block and docs/README.md are current")
+        print("docs/status.md, the README block, docs/README.md and the decisions badge are current")
         return 0
     arguments.output.write_text(rendered, encoding="utf-8")
     DOCS_INDEX_PATH.write_text(docs_index, encoding="utf-8")
+    BADGE_PATH.write_text(badge, encoding="utf-8")
     if readme_rendered != readme_text:
         README_PATH.write_text(readme_rendered, encoding="utf-8")
         print("updated the README release_counts block")
