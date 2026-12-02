@@ -245,28 +245,27 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     the fixed point. Anderson mixing's cap stays at 60, the damped iteration's cap, because the trainer's one flag
 #     --max-propagation-steps sets it and the message-passing encoder's round cap (max_message_passing_rounds) together,
 #     and message passing keeps item 7's rule as registered: raising it would change message passing's runs. Its
-#     headroom is small: on a synthetic graph of the current graph's size (50,000 nodes, 270,000 edges, seed 0; code
-#     341e044, 2 December 2026, experiments/measure_root_finder.py), at atol 1e-12, Anderson mixing took 47 evaluations
-#     at the untrained gains and 58 at every gain 0.85 with the whole encoder in float32, and 23 and 30 with it in
-#     float64; in the default, float32 parameters with a float64 solve (code 4413162), 23 and 30. The fallback's cap is
-#     300 (60 in the build's first commits): a column reaches the fallback only when Anderson mixing has not settled it, and
-#     the plain relaxation from rest is the solver here with a convergence bound. With every row of sum_r |S_r| at most
-#     one and the gains under the 0.9 clamp, a damped round contracts by at most (1 - damping) + 0.9 damping = 0.95 in
-#     the max norm, so after k rounds from rest a column is within 0.95^k of its largest settled value: 0.046 at 60 and
-#     2.1e-7 at 300, below rtol at every node whose value is at least 2.1e-4 of the largest. The cost falls only on the
-#     columns that reach the fallback, and a column still unsettled after it is reported as before. Both caps are
-#     provisional with the tolerances.
+#     headroom is small: on a synthetic graph of the current graph's size (50,000 nodes, 270,000 edges, seed 0; 2
+#     December 2026, experiments/measure_root_finder.py; docs/generated/root_finder_measurement_*_2026-12-02.json, which
+#     record the code each ran), at atol 1e-12, Anderson mixing took 47 evaluations at the untrained gains and 58 at
+#     every gain 0.85 with the whole encoder in float32, and 23 and 30 with it in float64; in the default, float32
+#     parameters with a float64 solve, 23 and 30. The fallback's cap is 300 (60 in the build's first commits): a column
+#     reaches the fallback only when Anderson mixing has not settled it, and the plain relaxation from rest is the
+#     solver here with a convergence bound. With every row of sum_r |S_r| at most one and the gains under the 0.9 clamp,
+#     a damped round contracts by at most (1 - damping) + 0.9 damping = 0.95 in the max norm, so after k rounds from
+#     rest a column is within 0.95^k of its largest settled value: 0.046 at 60 and 2.1e-7 at 300, below rtol at every
+#     node whose value is at least 2.1e-4 of the largest. The cost falls only on the columns that reach the fallback,
+#     and a column still unsettled after it is reported as before. Both caps are provisional with the tolerances.
 #   DEFAULT_ANDERSON_MEMORY and DEFAULT_ANDERSON_REGULARIZATION: Anderson mixing combines the last memory + 1 rounds of
 #     a column; the regularization is relative to the largest diagonal entry of the residuals' Gram matrix. They set how
 #     fast a solve settles and not where, since a column is accepted only by its settle test. Memory 5 and 1e-8 were the
-#     quickest, or within about 30 per cent of the quickest, in a sweep on a 5,000-node synthetic graph (code 7978361, 2
-#     December 2026; docs/generated/root_finder_mixing_sweep_2026-12-02.json, the table in
+#     quickest, or within about 30 per cent of the quickest, in a sweep on a 5,000-node synthetic graph (2 December
+#     2026; docs/generated/root_finder_mixing_sweep_2026-12-02.json, with its code and its table in
 #     docs/drafts/root_finder_build.progress.md, step 5a), except in float32 at atol 1e-12, where memory 2 was quickest
 #     and no setting beat the plain relaxation by much. On the 50,000-node synthetic graph in the default float64 solve
-#     (code 4413162, atol 1e-12) memory 5 took 23 and 30 evaluations at the untrained gains and at every gain 0.85,
-#     against the plain relaxation's 45 and 55, and 27.7 and 33.1 seconds forward against 37.0 and 42.0. The Gram matrix
-#     and the mixing coefficients are computed in float64 whatever the state's format. Engineering choices, provisional
-#     like the rest.
+#     (atol 1e-12) memory 5 took 23 and 30 evaluations at the untrained gains and at every gain 0.85, against the plain
+#     relaxation's 45 and 55, and 27.7 and 33.1 seconds forward against 37.0 and 42.0. The Gram matrix and the mixing
+#     coefficients are computed in float64 whatever the state's format. Engineering choices, provisional like the rest.
 #   DEFAULT_SOLVE_DTYPE (float64): the solve runs in float64 whatever format the parameters are in, forward (the state
 #     the map reads and writes, Anderson mixing's history, the settle test) and backward (the adjoint and its transposed
 #     products). The owner, 2 December 2026, chose "(b) float64 and keep 1e-10" over raising decision 9.158 (3)'s reach
