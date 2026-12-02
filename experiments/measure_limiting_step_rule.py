@@ -280,8 +280,9 @@ def write_markdown(record: dict, arguments) -> str:
         "",
         "## The pass",
         "",
-        f"- The propagation settles in {record['propagation_steps']['limiting_step']} rounds at a tolerance of "
-        f"{arguments.fixed_point_tolerance}, and the bottleneck is taken over that many rounds.",
+        f"- The propagation settles in {record['propagation_steps']['limiting_step']} map evaluations of the root-finder "
+        f"(decision 9.157) at a relative tolerance of {arguments.fixed_point_tolerance}, and the bottleneck is taken over "
+        "every route.",
         f"- The bottleneck itself stops changing at round "
         f"{settling['settled_at'] if settling['settled_at'] is not None else f'more than {arguments.settling_cap}'}.",
         f"- It reaches {attenuation['nodes_reached_fraction']:.1%} of the node-by-class entries.",

@@ -12,8 +12,9 @@ headroom) does not exist yet, and the planted networks of experiments/run_exposu
 
 The relaxation. A state h is a node's deviation from rest, and F(h, u) is one application of the update map at the
 input u. The relaxation is dh/dt = F(h, u) - h under equal response rates (item 40, "Why the peak over iteration
-rounds is not used"), stepped forward as h <- h + step_size * (F(h, u) - h); a step of 0.5 is the damped iteration the
-linear-response encoder runs today. A steady state is a fixed point h = F(h, u).
+rounds is not used"), stepped forward as h <- h + step_size * (F(h, u) - h); a step of 0.5 is the linear-response
+encoder's damped round, whose fixed point its root-finder solves (decision 9.157, models/root_finder.py) and which it
+repeated until the state settled before 2 December 2026. A steady state is a fixed point h = F(h, u).
 
 The rules, each as item 40 writes it (docs/preregistration.md, item 40) and how it is implemented here:
 

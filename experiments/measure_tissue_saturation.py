@@ -48,10 +48,11 @@ GTEX_MEDIAN_TPM = Path("data/raw/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_media
 OUTPUT_DOCUMENT = Path("docs/generated/tissue_saturation.md")
 OUTPUT_CURVES = Path("data/processed/tissue_saturation/curves.csv")
 RULE_TOKEN = re.compile(r"[A-Za-z0-9_.-]+")
-# History: every run before 12 October 2026 propagated a fixed 8 steps. Since commit 02cc15b the registered encoder
-# iterates to DEFAULT_FIXED_POINT_TOLERANCE (1e-3) within DEFAULT_MAX_PROPAGATION_STEPS (60), both in
-# mechanistic_pathway_learning/models/linear_response_encoder.py, so the 8-step readings below are a comparison with
-# that earlier window, not with the registered encoder.
+# History: every run before 12 October 2026 propagated a fixed 8 steps. From commit 02cc15b the registered encoder
+# iterated to DEFAULT_FIXED_POINT_TOLERANCE (1e-3) within DEFAULT_MAX_PROPAGATION_STEPS (60), both in
+# mechanistic_pathway_learning/models/linear_response_encoder.py, and since 2 December 2026 it solves for the fixed
+# point by the root-finder of decision 9.157, so the 8-step readings below are a comparison with that earlier window,
+# not with the registered encoder.
 STEPS_BEFORE_FIXED_POINT = 8
 REGISTERED_DAMPING = 0.5
 REGISTERED_CONTRACTION = 0.9  # the encoder bounds every relation gain by this, which is what makes the iteration converge

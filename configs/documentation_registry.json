@@ -1920,6 +1920,11 @@
       "recorded": "2026-12-06",
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/primary_coupling_definition_2026-12-06.md"
+    },
+    "docs/drafts/root_finder_build.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-02",
+      "what": "the working log of the engineering pass that finished the build of decision 9.157's root-finder and wrote docs/drafts/root_finder_registration_draft.md"
     }
   }
 }
