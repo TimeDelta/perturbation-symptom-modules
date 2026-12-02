@@ -134,3 +134,31 @@ rule and the 1 Dec rule.
   alternatives (and both references); a note on the page that the floor bounds the error under the planted (or fitted)
   model plus the largest error over the models without the link, not either alone, and assumes labels independent
   across rows under both models.
+- Step 9 (2 Dec 2026): both floor forms added (`two_point_floor(B, form)`, `half_exp` and `sqrt`); the three-state
+  counts, not-determinable counts and drift are keyed by reference, alternative, form and cut-off; the page carries
+  the note on what the floor bounds and its independence assumption. Tiny end-to-end smoke (1 world, P = 300, 12
+  epochs, 127 fits) rendered every section. Check B set to 600 epochs to fit the time (1200 planned). Committed the
+  script as 92c026c on branch `planted-head-checks-rerun`, then started the full run in the background at 19:02 UTC:
+  `PYTHONPATH=. python experiments/run_planted_head_checks_rerun.py --workers 4`, results appended to
+  `data/cache/planted_head_checks_rerun/runs.jsonl` (ignored by version control), log `full_run.log` in the session's
+  scratchpad. Grid: 776 fits (20 layer-1, 636 layer-2, 120 check-B); estimated 100 minutes. If stopped, rerun the
+  same command: it skips finished fits. Next: tests, registry entry, the draft's registration, while it runs.
+- Step 10 (2 Dec 2026, 19:10 UTC, while the run goes): wrote `tests/test_planted_head_checks_rerun.py`, 17 tests,
+  15 s on one core beside the run (the longest a 6-epoch trained fit, 8 s). They check: the activation without the
+  reach step is sigmoid(bias) on unreached rows and the 1 December activation on reached ones; the head's form at the
+  true parameters gives the planted loss; the number cost against the closed form a ln l + b ln(1 - l) under the
+  uniform (B(a + 1, b + 1)) and arcsine (B(a + 1/2, b + 1/2) / pi) priors, within 5e-3 nats; the number cost is not
+  moved by the link's own value and is never negative; both P forms, and P = 1 for a module reached nowhere; the
+  subset code's stopping rule; every schedule ends at the full cost; two empty open sets score 0 and are counted;
+  a short trained fit in both link forms records both values of each link; the sign carried forward across a change
+  of membership (where the 1 December rule reverses the module and the carried sign does not), the Jaccard matching,
+  and the test-time signs against the last centroid; the per-channel readings equal reading the node state; the
+  two-head contrast forms max - min = 4 on members of mean 0, which one head (a weighted mean) cannot exceed 2;
+  `perturbation_sources` gives build_world's field; a short attention fit in both conventions with the spread
+  modules half up and half down on every reached row; both floor forms. All 17 passed.
+  Registered `docs/generated/planted_head_checks_rerun.md` (class generated, generator the script) beside
+  `docs/generated/planted_head_checks.md`, and this log as a draft beside the last draft entry, in
+  `configs/documentation_registry.json`. This log was committed in 92c026c before it was registered: a gap of one
+  commit, reported. No new topic rule in `experiments/generate_docs_index.py`: its pattern `docs/planted_head_checks*.md`
+  under "Models, pilots and results" already matches the new page once the class folder is stripped (`topic_of`).
+  Next: wait for the run; then render on a clean tree, the generators, the full suite, commit.
