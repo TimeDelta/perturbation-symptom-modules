@@ -281,3 +281,62 @@ Next: rebase onto local `main` (`e8bccb2`).
   The plain relaxation happened to land at 8.2e-13 at atol 1e-12. In float64 the zero node is at 1.3e-12 at atol 1e-12
   and at 1e-10 at atol 1e-10. So the float32 limit is the number format's, not the solver's or the tolerance's; for the
   draft.
+
+## Step 5c (2 December 2026): the 50,000-node measurement, untrained gains
+
+- Run: `OMP_NUM_THREADS=1 PYTHONPATH=. python -W ignore experiments/measure_root_finder.py --threads 1 --repeats 2
+  --before-commit dbaa408 --gains init --output docs/drafts/root_finder_measurement_init_gains_2026-12-02.json`, on code
+  `341e044`, the damped iteration read from `dbaa408` (the base, every run before the build). Graph: **synthetic**,
+  `synthetic_graph(50000, 270000, seed 0)`, 50,000 nodes, 270,000 edges (42,973 negative), ten relations; not a project
+  graph: the v5 rebuild is not on this machine and `data/releases` holds v0.4 alone, which predates the decisions that
+  changed the graph. Batch 16 (32 seed columns under forward_cone), 4 channels, the untrained gain draw. One thread on a
+  shared machine (load average about 5 to 6 on 4 processors from other sessions' jobs), so the seconds are comparable
+  with each other and not with an idle machine. Reference: float64, rtol 1e-12, atol 1e-18, 52 evaluations, settled;
+  775,216 (column, node) entries above the reach threshold 1e-10.
+- Errors are against the reference: largest |difference|; largest and median relative difference over reference entries
+  above 1e-6 of their column's largest response; reach disagreements = entries on the other side of 1e-10.
+
+  | solver | evaluations | forward s | forward+backward s | largest abs | largest rel | median rel | reach disagreements |
+  |---|---|---|---|---|---|---|---|
+  | damped iteration before the build (float32, Frobenius 1e-3) | 10 rounds | 3.8 | 5.8 | 9.0e-4 | 20.9 | 0.147 | 45 |
+  | root-finder float32, atol 1e-12 | 47 + 0 | 24.5 | 33.5 | 7.6e-8 | 4.1e-5 | 1.7e-7 | 0 |
+  | root-finder float32, atol 1e-10 | 34 + 0 | 18.4 | 25.3 | 7.6e-8 | 3.7e-4 | 6.6e-7 | 0 |
+  | root-finder float32, atol 1e-9 | 21 + 0 | 11.0 | 17.7 | 7.6e-8 | 3.9e-3 | 3.7e-6 | 1 |
+  | root-finder float32, atol 1e-8 | 16 + 0 | 8.2 | 15.6 | 1.4e-7 | 2.0e-2 | 2.3e-5 | 0 |
+  | root-finder float32, atol 1e-7 | 14 + 0 | 7.2 | 14.2 | 4.2e-7 | 0.10 | 1.3e-4 | 1 |
+  | root-finder float64, atol 1e-12 | 23 + 0 | 27.6 | 42.8 | 7.5e-9 | 2.5e-5 | 1.8e-8 | 0 |
+  | root-finder float64, atol 1e-10 | 20 + 0 | 24.6 | 40.3 | 7.5e-9 | 3.3e-4 | 4.8e-7 | 0 |
+  | root-finder float64, atol 1e-9 | 18 + 0 | 23.0 | 43.1 | 9.0e-9 | 1.8e-3 | 2.6e-6 | 1 |
+  | root-finder float64, atol 1e-8 | 15 + 0 | 18.5 | 35.2 | 1.3e-7 | 2.1e-2 | 2.5e-5 | 0 |
+  | root-finder float64, atol 1e-7 | 14 + 0 | 17.9 | 36.1 | 4.3e-7 | 0.10 | 1.3e-4 | 1 |
+
+  Every root-finder setting settled within Anderson mixing (no fallback), with no warning; every adjoint solve took 14
+  evaluations. The root-finder against the damped iteration: median relative difference 0.15, largest 14.7, 44 to 46
+  reach disagreements, the damped iteration's own error (it stopped after 10 rounds, when the whole batch's Frobenius
+  change fell below 1e-3, while far nodes were still moving).
+- Peak resident memory rise over a forward and backward pass, float32, fresh subprocess: damped iteration 2,475 MB
+  (autograd kept its 10 rounds); root-finder at atol 1e-12, 1,378 MB.
+- Reading (engineering): the root-finder is about 6 times slower than the damped iteration it replaces at the same
+  float32 (24.5 s against 3.8 s forward) because it does 47 evaluations where the damped iteration stopped at 10, and
+  each costs about 0.52 s (the map about 0.27 s, Anderson's own work about 0.25 s); the damped iteration's 10 rounds
+  were 10 rounds short of a fixed point by 15 percent at the median node. float64 halves the evaluations but costs
+  more per evaluation on this machine, so it is no quicker. With Anderson's cap at 60 the untrained draw leaves 13
+  evaluations of headroom at atol 1e-12. Next: the run at every gain 0.85, then the caps.
+
+## Where the pass stopped (2 December 2026, about 20:05 UTC): handed back on the caller's request, unfinished
+
+- Running in the background, not to be disturbed (its memory subprocesses re-read
+  `experiments/measure_root_finder.py` and the encoder from this worktree at the end, so neither file may be edited
+  until it ends): the gain-0.85 run, `--gains fixed:0.85 --output
+  docs/drafts/root_finder_measurement_gain085_2026-12-02.json`, log ending "gain085 exit N" in the scratchpad's
+  `measure/gain085.log`. Its reference took 56 evaluations (52 at the untrained draw).
+- Not done: Anderson's cap and the fallback's cap (provisional 60 and 60; the pass's leaning was to keep 60 for
+  Anderson, shared with message passing through `--max-propagation-steps`, and raise the fallback's, pending the
+  gain-0.85 run); the comment placeholders `ATOL_NOTE`, `CAPS_NOTE`, `MIXING_NOTE` in
+  `mechanistic_pathway_learning/models/linear_response_encoder.py` "Running to a fixed point"; parts 2 and 3 of
+  `docs/drafts/root_finder_registration_draft.md` (`PART2_PLACEHOLDER`, `PART3_PLACEHOLDER`; unfinished texts in
+  `docs/drafts/root_finder_registration_draft.part2_unfinished.md` and `.part3_unfinished.md`, untracked, numbers
+  still to fill); moving the measurement JSONs to `docs/generated/`; a planned plain-relaxation (memory 0) against
+  Anderson run at 50,000 nodes, since in float32 at atol 1e-12 Anderson took as many evaluations as the plain
+  relaxation on the 5,000-node sweep at about twice the cost per evaluation; the rebase onto `main` (now `6f91cd6`);
+  the generators; the full suite; the diagram check after the rebase.
