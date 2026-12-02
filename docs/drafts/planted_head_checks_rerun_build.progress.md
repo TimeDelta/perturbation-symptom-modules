@@ -143,7 +143,7 @@ rule and the 1 Dec rule.
   `data/cache/planted_head_checks_rerun/runs.jsonl` (ignored by version control), log `full_run.log` in the session's
   scratchpad. Grid: 776 fits (20 layer-1, 636 layer-2, 120 check-B); estimated 100 minutes. If stopped, rerun the
   same command: it skips finished fits. Next: tests, registry entry, the draft's registration, while it runs.
-- Step 10 (2 Dec 2026, 19:10 UTC, while the run goes): wrote `tests/test_planted_head_checks_rerun.py`, 17 tests,
+- Step 10 (2 Dec 2026, 19:08 UTC, while the run goes): wrote `tests/test_planted_head_checks_rerun.py`, 17 tests,
   15 s on one core beside the run (the longest a 6-epoch trained fit, 8 s). They check: the activation without the
   reach step is sigmoid(bias) on unreached rows and the 1 December activation on reached ones; the head's form at the
   true parameters gives the planted loss; the number cost against the closed form a ln l + b ln(1 - l) under the
@@ -162,3 +162,17 @@ rule and the 1 Dec rule.
   commit, reported. No new topic rule in `experiments/generate_docs_index.py`: its pattern `docs/planted_head_checks*.md`
   under "Models, pilots and results" already matches the new page once the class folder is stripped (`topic_of`).
   Next: wait for the run; then render on a clean tree, the generators, the full suite, commit.
+- Step 11 (2 Dec 2026, 19:13 UTC): the coordinator reported that the suite hook, run when this pass's last turn ended,
+  failed three tests of `tests/test_documentation_process.py`: the registry test, the status page and the file
+  index. Rerun here: the registry test fails only because `docs/generated/planted_head_checks_rerun.md` is
+  registered (d617240) but not yet tracked, the run not having written it; the other two because `docs/status.md`
+  and `docs/file_index.md` were not regenerated. The fix is planned for after the run: commit the page, run
+  `generate_status.py` and `generate_file_index.py` with `PYTHONPATH=.`, commit them, run the full suite again.
+  `docs/open_decisions.md` is not edited; the coordinator regenerates the decision history when landing.
+- Step 12 (2 Dec 2026, 20:05 UTC): 189 of 776 fits done after 62 minutes, with no error in the log. The 20 layer-1
+  fits took 34 to 135 s each and the 120 check-B fits 21 to 191 s (P = 1200 about 120 s). The 49 layer-2 fits so far
+  (P = 1200) took 24 to 160 s, median 65 s, about twice the 42 s timed alone in step 7. The cause is the shared
+  machine: 4 cores, load average 6.6, with another session's `experiments/measure_root_finder.py` and a pytest run in
+  the same container, so each of this run's four workers gets about half a core (`ps`, 20:04 UTC). At this rate the
+  remaining 587 layer-2 fits take about 2.5 hours, ending near 22:30 UTC, about 3.5 hours in all against the 100 minutes
+  planned. Nothing is cut: the grid stays as planned and the page will state the duration. Next: wait.
