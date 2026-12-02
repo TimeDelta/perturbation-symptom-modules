@@ -1,0 +1,14 @@
+{"seed": 1, "P": 300, "planted": 32, "n_reached_min_med_max": [147, 248.5, 290]}
+bic_half_ln_P                                 planted price med 2.85 [2.85,2.85]  planted<price(refit) 12  unplanted>price   1 | binary: 13 /   0
+aic_1_nat                                     planted price med 1.00 [1.00,1.00]  planted<price(refit)  8  unplanted>price   3 | binary:  9 /   1
+louizos_0.1_nat                               planted price med 0.10 [0.10,0.10]  planted<price(refit)  6  unplanted>price  34 | binary:  7 /   2
+nml_bernoulli_exact_at_P                      planted price med 3.11 [3.11,3.11]  planted<price(refit) 13  unplanted>price   0 | binary: 13 /   0
+half_ln_P_over_2pi                            planted price med 1.93 [1.93,1.93]  planted<price(refit) 10  unplanted>price   2 | binary: 10 /   0
+half_ln_n_reached                             planted price med 2.76 [2.50,2.83]  planted<price(refit) 12  unplanted>price   1 | binary: 13 /   0
+half_ln_min_events_nonevents_among_reached    planted price med 2.07 [1.39,2.33]  planted<price(refit)  8  unplanted>price   2 | binary: 10 /   0
+laplace_fisher_uniform_prior                  planted price med 1.72 [0.34,6.97]  planted<price(refit) 11  unplanted>price  13 | binary: 11 /   2
+exact_marginal_uniform_prior                  planted price med 1.68 [0.45,2.73]  planted<price(refit)  8  unplanted>price   3 | binary:  9 /   2
+set_code_average_per_link                     planted price med 2.79 [2.79,2.79]  planted<price(refit) 12  unplanted>price   1 | binary: 13 /   0
+set_code_plus_bic                             planted price med 5.64 [5.64,5.64]  planted<price(refit) 14  unplanted>price   0 | binary: 17 /   0
+ebic_gamma_0.5                                planted price med 4.16 [4.16,4.16]  planted<price(refit) 14  unplanted>price   0 | binary: 15 /   0
+ebic_gamma_1                                  planted price med 5.48 [5.48,5.48]  planted<price(refit) 14  unplanted>price   0 | binary: 17 /   0

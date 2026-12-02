@@ -1013,6 +1013,18 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-11/planted_module_readouts_reading_2026-11-30.md"
     },
+    "docs/records/2026-12/link_price_2026-12-02.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "a Fable pass looking again at the price of an open link proposed beside decision 9.158 (11): where (1/2) log P comes from and what it assumes, why those assumptions fail or are doubtful for a link that is its own hard-concrete gate, what each alternative charges in the planted worlds at 300 and 1200 training perturbations, the modelling rule, proposed bibliography entries and questions for the owner, answered in 9.160; its scripts and outputs are in the folder of the same name"
+    },
+    "docs/records/2026-12/link_price_2026-12-02.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/link_price_2026-12-02.md"
+    },
     "docs/records/2026-12/planted_head_checks_reading_2026-12-01.md": {
       "class": "record",
       "recorded": "2026-12-01",
@@ -1024,6 +1036,18 @@
       "recorded": "2026-12-01",
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/planted_head_checks_reading_2026-12-01.md"
+    },
+    "docs/records/2026-12/schwarz_grunwald_2026-12-02.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "a Fable check of Schwarz 1978 read in full from the article the owner supplied, against the price report's restatements of it, with its bibliography entry; the editors of the MIT Press volume holding Grünwald's MDL tutorial and what is stated of its review; and a repeated request for the full text of PMC1470914"
+    },
+    "docs/records/2026-12/schwarz_grunwald_2026-12-02.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/schwarz_grunwald_2026-12-02.md"
     },
     "docs/records/2026-12/slot_attention_sources_2026-12-01.md": {
       "class": "record",
