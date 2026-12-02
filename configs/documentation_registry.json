@@ -1061,6 +1061,18 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/schwarz_grunwald_2026-12-02.md"
     },
+    "docs/records/2026-12/two_point_bound_2026-12-02.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "a Fable check, with quotes, of the two-point floor behind decision 9.160 (17) against published sources: the inequality stands with constant one half and the Bhattacharyya distance summed over independent rows, a tighter floor follows from the same distance, the composite step bounds the error under the model taken as true plus the worst error over the closed set, and no source treats a fitted model standing in for the truth; Tsybakov 2009 and Yu 1997 read only through lecture notes; draft bibliography entries; its saved pages are untracked"
+    },
+    "docs/records/2026-12/two_point_bound_2026-12-02.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/two_point_bound_2026-12-02.md"
+    },
     "docs/records/2026-12/slot_attention_sources_2026-12-01.md": {
       "class": "record",
       "recorded": "2026-12-01",

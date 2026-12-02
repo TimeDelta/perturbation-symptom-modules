@@ -693,3 +693,23 @@ The quotation each of the twelve entries carries was checked against the text he
 Ignatiadis et al.'s is PubMed's abstract of the version of record, from which the manuscript differs by two marks, as
 its note says. The record's other quotations were not part of that check. The pass's report and progress log are kept
 on the machine with the session's scratch files and are not filed.
+
+## Added 2 December 2026, after the bound of section 2.3 was checked
+
+A Fable pass of 2 December 2026 checked the bound of section 2.3 against published sources
+(`docs/records/2026-12/two_point_bound_2026-12-02.md`). The inequality stands as written, with the constant ½ and B a
+sum over rows, and no count in the table changes. Polyanskiy and Wu state it in this record's terms as "¼ exp(−2 d_B) ≤
+P*_e" for the average error. Tsybakov 2009 and Yu 1997, the usual citations, were not read (subscription-only, and
+Springer's robots file disallows the chapter pages); their statements were read through lecture notes. What the check
+adds:
+
+- The first step is an equality for the best rule, so all the slack is in the second.
+- The same distance gives a tighter floor, 1 − √(1 − exp(−2B)). At the table's cut-offs a floor above 0.05 then needs
+  exp(−2B) > 0.0975 rather than > 0.100, and above 0.25 needs > 0.4375 rather than > 0.50, so the 0.25 column would
+  gain links. It was not recomputed here.
+- Two conditions on "the bound for the *closest* such model is a floor for every method that uses the labels alone":
+  the floor bounds the error under the planted model plus the largest error over the models without the link, and not
+  the error under the planted model alone; and B sums over rows only when the labels are independent across rows under
+  both models, as they are in these worlds.
+- "a closer one may exist, which would only raise the counts" is correct, and a mixture of models without the link
+  could also only raise them.

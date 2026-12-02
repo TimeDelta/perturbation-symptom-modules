@@ -771,8 +771,8 @@
   },
   "9.160": {
    "class": "owner",
-   "reason": "the prior on a link's strength, whether R is smoothed, the form of (4), the formula after the price comparison of (12), and (17)'s cut-off, the model its floor is computed against and what the nosology does with a link in the third state",
-   "row_sha256": "cb875dfeed0e472446b1b6203d1847a38fcc6f4b68bf3bf1db3c65e66e6715de",
+   "reason": "the prior on a link's strength, whether R is smoothed, the form of (4), the formula after the price comparison of (12), and (17)'s cut-off, the form of its floor, the model it is computed against and what the nosology does with a link in the third state; (18) waits on the rebuilt graph",
+   "row_sha256": "0f81153768542c9c99cb2e330662e3ac52e92c788e91c0c082ddc01fea4f1739",
    "checked": "2026-12-02"
   }
  }
