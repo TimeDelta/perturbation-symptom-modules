@@ -2990,7 +2990,7 @@ an EC50 comes from HEK cells rather than oocytes where the preparations differ (
 oocytes"), the oocyte values staying recorded beside the rows. The Hill coefficients are `[P 7]`, the
 non-inactivated and agonist-independent shares `[P 8]`, and the headroom of each node `[P 13]`. **`[R 1]`: whether
 the uniform-method rule is also recorded as a decision row of its own and a line in `CLAUDE.md`**, being general
-rather than particular to item 37; this registration does not assume it.
+rather than particular to item 37; this registration does not assume it. (Filled 2 December 2026: the rule is also a line in `CLAUDE.md`, Modelling; the owner: "R1 yes, add it to CLAUDE.md".)
 
 **37f. Saturation goes inside the fixed point, the gain clamp goes, and the damped iteration gives way to a
 root-finder beside an unclamped iteration.** The owner, 21 October 2026 and again while the conductance edges were

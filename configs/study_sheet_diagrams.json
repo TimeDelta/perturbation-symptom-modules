@@ -187,14 +187,14 @@
         "decision:9.138": "46f8df368e63b35f6d0d00ae85bb5fbf5bc9a3a48b8fe1f6d9271f629fdc4c44",
         "decision:9.153": "b538aa30a176495e48b8b2c95b25aa55ce4017f7352998ac09297e6138fb7ecb",
         "decision:9.157": "ef44f4346a836f6d10e5dcfe5fa6ec46517c6b39d9c29545694f75eada81c628",
-        "item:37e": "51d353e3705e3fde9b12fecf4506e547292039fa9d335e67ad0f075aaaa75d23",
+        "item:37e": "f25ed8f94f80ab2abd7128e6bff2cba9a265a6c68f1f85f7fa59168ba363f21c",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "0d032be"
     },
     "14499161-f021": {
       "title": "A knockout travels as signed shares to one fixed point",
@@ -345,7 +345,7 @@
         "decision:9.112": "dc5e955db4c8126319e694344034f08d3317e6c524404b45969e6316e62fa838",
         "decision:9.113": "1b62e66f0b4de7c5cf978b03c5fece3e6f821998222d237d8d858a12e6bbadc9",
         "decision:9.129": "3eecff160c396fb2190188c2d5f2fd478a8d372da66b79e6e8ba2518c9d893cb",
-        "decision:9.132": "22359e833a619b0c5e80be0a3e817c96412e61ab200ca4a0de716957842b2dac",
+        "decision:9.132": "6835a125ed96c11833aea6953b984390f8ad1020a6bcd38cee055a7d875767e8",
         "decision:9.118": "5842a97273cfac3059a9dcbd157626b2b7013ca4f194405572a6b87497397d2b",
         "item:37a": "df25397c0766c8479261eaecb1c4f41a2c7b59b01e30986b052216a15219087f",
         "item:37c": "d8409edfc71cfc7a98245aa72a68ef0376770f4aa0065ca5727ad1b18afdd7a2",
@@ -354,7 +354,7 @@
         "file:docs/item37_rulings_draft_2026-11-13.md": "6a651e9838e8da6b643a640dd43dae7a0886e4b335e3567ff236c02ed5e00674"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "219f3a8"
+      "checked_at_commit": "0d032be"
     },
     "15dbd45a-f218": {
       "title": "The head reads the field through sparse modules",
@@ -652,7 +652,7 @@
         "decision:9.138": "46f8df368e63b35f6d0d00ae85bb5fbf5bc9a3a48b8fe1f6d9271f629fdc4c44",
         "decision:9.153": "b538aa30a176495e48b8b2c95b25aa55ce4017f7352998ac09297e6138fb7ecb",
         "decision:9.157": "ef44f4346a836f6d10e5dcfe5fa6ec46517c6b39d9c29545694f75eada81c628",
-        "item:37e": "51d353e3705e3fde9b12fecf4506e547292039fa9d335e67ad0f075aaaa75d23",
+        "item:37e": "f25ed8f94f80ab2abd7128e6bff2cba9a265a6c68f1f85f7fa59168ba363f21c",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
@@ -673,7 +673,7 @@
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "0d032be"
     },
     "a2c305c9-428b": {
       "title": "Robustness and exploratory arms, as decided (9.122)",
@@ -900,7 +900,7 @@
         "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
         "decision:9.138": "46f8df368e63b35f6d0d00ae85bb5fbf5bc9a3a48b8fe1f6d9271f629fdc4c44",
         "decision:9.153": "b538aa30a176495e48b8b2c95b25aa55ce4017f7352998ac09297e6138fb7ecb",
-        "item:37e": "51d353e3705e3fde9b12fecf4506e547292039fa9d335e67ad0f075aaaa75d23",
+        "item:37e": "f25ed8f94f80ab2abd7128e6bff2cba9a265a6c68f1f85f7fa59168ba363f21c",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
@@ -908,7 +908,7 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "a248bea"
+      "checked_at_commit": "0d032be"
     },
     "mtp7zsmsxgy.20413": {
       "title": "key and forward_cone exactness",

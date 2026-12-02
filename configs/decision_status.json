@@ -669,8 +669,8 @@
   },
   "9.132": {
    "class": "owner",
-   "reason": "the seven [R n] rules of item 37, which only you fill; the [P n] values and the rebuild are also owed",
-   "row_sha256": "22359e833a619b0c5e80be0a3e817c96412e61ab200ca4a0de716957842b2dac",
+   "reason": "the five open [R n] rules of item 37 ([R 2], [R 3], [R 4], [R 6], [R 8]), which only you fill; the [P n] values and the rebuild are also owed",
+   "row_sha256": "6835a125ed96c11833aea6953b984390f8ad1020a6bcd38cee055a7d875767e8",
    "checked": "2026-12-02"
   },
   "9.134": {

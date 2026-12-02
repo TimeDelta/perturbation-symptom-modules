@@ -30,6 +30,18 @@ against them before it is acted on.
 - **Related decisions are decided one by one.** The same message asked that two related decisions (9.68's VAMP1
   membership and 9.81) "each be evaluated on an individual basis". A ruling on one is not precedent for the other;
   each is settled by the physiology of its own case, and the relation is recorded so the two can be read together.
+- **A quantity compared across populations is measured by one method** (the uniform-method rule of amendment item
+  37e, made a standing rule by the owner on 2 December 2026, filling `[R 1]`: "R1 yes, add it to CLAUDE.md"). Where a
+  quantity enters a comparison between populations, the method is uniform across them, or the difference is recorded
+  as method-dependent and not read as physiology; where a better-sourced value exists for only a few populations, both
+  are recorded and the uniform one is used. This holds where the method's bias is plausibly a common monotone
+  transform across the populations compared, as for temperature and the liquid-junction potential. Where it is not,
+  as for quantitative microdialysis across transmitters, whose bias depends on each transmitter's uptake kinetics, each
+  population takes its best evidence, the method is recorded on its row, and cross-method comparisons are marked
+  method-dependent. A preparation is chosen the same way: a Hill coefficient or an EC50 comes from HEK cells rather
+  than oocytes where the two differ, the oocyte values recorded beside the rows. The uniform choice is sometimes the
+  less physiological one; the justification is that mixed methods put a false difference between two nodes, which is
+  itself a physiological error and not a numerical convenience.
 - **A measurement carries the graph it was taken on.** A number is reported with the graph version (release or build
   directory) and the date it was measured. A measurement taken on an earlier graph is reported as history and is not
   cited as evidence about the current graph or encoders: the owner rejected the slice-pilot comparisons with the
