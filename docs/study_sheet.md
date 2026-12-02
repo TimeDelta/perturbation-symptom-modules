@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is the version that is kept current; this file is its Markdown copy, refreshed in place by exporting it again (last from revision 210, 1 December 2026). The text is the doc's own Markdown export; the 26 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is the version that is kept current; this file is its Markdown copy, refreshed in place by exporting it again (last from revision 221, 2 December 2026). The text is the doc's own Markdown export; the 26 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Oct 25, 2026 · @Bryan Nova
 
@@ -8,11 +8,20 @@ Oct 25, 2026 · @Bryan Nova
 
 The project propagates gene and drug perturbations through a signed physiology graph (about 50,000 nodes and 270,000 edges) to a steady state (as built, the fixed point of a damped linear operator; as decided in amendment items 37f and 40, the steady states of a saturating update solved from rest as the exposure rises), then scores the predicted symptoms against public labels; its purpose is the basis for a data-defined psychiatric nosology. Work is pushed straight to `main` with no pull requests, and one model is tested. What is current, among it the registered rules and the decisions waiting on you, is in `docs/status.md`.
 
-Of those 80, only a few gate any work. Rule on these first:
+Of the decisions waiting on you (60 of the 128 open on 2 December 2026, by `docs/status.md`), these gate the most work, judged from what each row says must come before the rebuild, the head build or the lockbox draw, and from how many other open rows wait on it. Suggested order: 9.132's rules first, since nothing on the rebuild path moves without them, then 9.155, then 9.90.
 
-- [ ] **9.97, two questions.** Is insensitivity shown only in reconstituted or transfected systems enough to remove a Gi/o-to-cyclase edge? How should "raises Gs-stimulated activity, no effect alone" (G beta gamma on ADCY2, 4, 5, 6, 7) be represented? Nothing in the cyclase correction starts until both are answered.
-- [ ] **9.87, the membrane-potential build.** Every rebuild still builds `learned_from_reactions`, while item 13 registers `computed_beside_the_reactions`. The rebuild the cyclase work needs runs into this.
-- [ ] **Fagerholm preprint.** Withdraw and record (keep mentions, mark excluded, re-justify item 15 on the repository's own species mix) or delete from the living documents. Needs a decision id and an `Amends:` trailer.
+- [ ] **Rebuild · 9.132, item 37's eight `[R n]` rules.** The row says only you fill them. The largest single block; the 19 `[P n]` values a session owes come after them.
+- [ ] **Rebuild · 9.155, the cell class of the 48 HPA cluster types.** Question A and B1 to B9 in `docs/drafts/hpa_cluster_type_mapping_2026-11-28.md`, which the row says are owed before a rebuild.
+- [ ] **Rebuild · 9.81, the per-edge normalisation and the definition of count 3.** Five open rows wait on it (9.68, 9.83, 9.97, 9.108 and 9.110), more than on any other.
+- [ ] **Rebuild · 9.80, options (a) to (c) for secondary against primary coupling.** Four rows wait on it (9.12, 9.15, 9.86 and 9.97).
+- [ ] **Rebuild · 9.154, the grouping rule `[R 9]`,** and whether it becomes an amendment of item 37g.
+- [ ] **Rebuild · 9.135, whether a pH optimum fixed at the resting pH is a defect.** If it is, per-enzyme optima are owed before that part is built.
+- [ ] **Rebuild · 9.156, how the pineal class is read:** at the unbound plasma concentration, at the brain concentration as now, or between; and whether that is an amendment.
+- [ ] **Head · 9.90 (b) to (h), the positive-unlabelled likelihood,** which is both the training objective and the test's score: π₀, b for drug labels, the power for evidenced negatives, and whether a test is scored on f or on π·f.
+- [ ] **Head · 9.158's open items,** among them (3)'s reach threshold, the profile's representation, X and the stability test of (12), the seeds and the pruning. 9.160 waits on the planted-checks rerun, so nothing there is yours yet.
+- [ ] **Labels · 9.92, the evidenced-negative flags:** whether each goes on, the exclusion rule and the minimum ages. The rerun's evidenced-negatives arm bears on it.
+- [ ] **Labels · 9.124, the masking rule** for a drug whose label lists the condition it treats as an adverse event.
+- [ ] **Quick · 6.1, the CTD notice,** drafted for you to send; CTD's terms ask for it.
 - [ ] **One physical action.** Keep a copy of the four GEO GSE100472 files outside the container; no session can refetch them.
 
 The cheapest experiment nobody has run is **R0**, the rate-invariance check: minutes on a CPU, no training and no new labels (`readout_and_timescales_2026-10-24.md`, section 5).
@@ -29,7 +38,7 @@ A perturbation enters as a signed seed, settles, as built, through one damped li
 
 *registered pipeline, as decided · decisions 9.117 and 9.121 ruled 8 Nov 2026 (targets curated from DrugCentral, GtoPdb, labels and reviews where ChEMBL has none) and the encoder of decision 9.81 and amendment items 37e, 37f and 37g, registered 23 Nov 2026; none of it built*
 
-The nonlinearities switched on by default (bottleneck, pH weight) sit after the loop; the in-loop aggregators and edge gates are off, so none of them can change the route a signal takes, only its size at the end. That describes the built encoder. As decided (item 37f, not built), saturation, the bottleneck and the pH ceiling sit inside the loop.
+As built, the nonlinearities switched on by default (bottleneck, pH weight) sit after the loop; the in-loop aggregators and edge gates are off, so none of them can change the route a signal takes, only its size at the end. As decided (item 37f, not built), saturation, the bottleneck and the pH ceiling sit inside the loop, where a root-finder solves for the fixed point with them in it.
 
 ### How the model is fit and tested
 
@@ -125,7 +134,7 @@ The learned ones are a different story, and this is the part worth knowing befor
 
 So the honest answer to "what is each module" is that, on the pilots, almost none of them is anything yet. 314 of 400 supports are mixed, with no subsystem holding even a quarter of them. Eight take a curated module's name, and every one of those eight is inert: its activation varies by 0.021 or less across the held-out perturbations, six of them by exactly 0.000. A module that never changes cannot explain a symptom, so nothing yet occupies the overlap the nosology needs, where a module is both nameable and responsive.
 
-Three caveats on reading that. These are development pilots, and `docs/generated/module_names.md` does not say which graph build they ran on, so under decision 9.82 they are history rather than evidence about the current graph. The naming rule is strict by design, and "mixed support" is a real result rather than a failure to label. And the runs used 40 modules, not the current default of 8.
+Three caveats on reading that. These are development pilots, and `docs/generated/module_names.md` does not say which graph build they ran on, so under decision 9.82 they are history rather than evidence about the current graph. The naming rule is strict by design, and "mixed support" is a real result rather than a failure to label. And each run had 8 modules, the current default, over 5 folds: 40 supports a run.
 
 ### Where the parameters are
 
