@@ -1,6 +1,6 @@
 # Progress log: root-finder build of decision 9.157 (amendment item 40 (4))
 
-Engineering pass, started 2 December 2026 on Opus 5.5, in the worktree
+Engineering pass, started 2 December 2026, not on Fable, in the worktree
 `.claude/worktrees/agent-a49c9376b576bfed0`, branch `worktree-agent-a49c9376b576bfed0`.
 Appended after every step, per CLAUDE.md "Research passes keep their work on disk".
 
