@@ -191,3 +191,14 @@ rule and the 1 Dec rule.
   with `shlex.join`, and leaves out a layer-2 size with no finished fit instead of printing empty tables. 18 tests
   pass. Next: commit, render the page from the saved fits on a clean tree, regenerate the status page and the file
   index, the full suite, commit.
+- Step 14 (2 Dec 2026, 21:16 UTC): the page's command line now names the stop note instead of repeating it
+  (0124cd8). Rendered on a clean tree from the 347 saved fits: `PYTHONPATH=. python
+  experiments/run_planted_head_checks_rerun.py --render-only --fit-command '--workers 4' --wall-seconds 7200
+  --stop-note <the sentence on the stop>`, stamp at commit 0124cd8, which has the fitting code of 92c026c (only
+  rendering changed since: `git diff 92c026c 0124cd8` touches `render_trained`, `render`, the two new helpers and
+  `main`). Page 100 kB, JSON 6.1 MB (the predecessor's JSON is 2.6 MB; most of this one is check B's per-module records
+  and layer 1's per-arm counts), committed as 190843e. Regenerated `docs/status.md`, `docs/README.md` (by
+  `generate_status.py`) and `docs/file_index.md` (by `generate_file_index.py`) with `PYTHONPATH=.`, the clone not
+  shallow; `tests/test_documentation_process.py` 65 passed; committed as 2660b56. `docs/open_decisions.md` not edited.
+  Full suite at 2660b56, `set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`: 2595 passed,
+  51 skipped, 4 warnings in 396.12 s, exit 0. Next: commit this log, hand back.
