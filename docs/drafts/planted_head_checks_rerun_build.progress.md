@@ -176,3 +176,18 @@ rule and the 1 Dec rule.
   the same container, so each of this run's four workers gets about half a core (`ps`, 20:04 UTC). At this rate the
   remaining 587 layer-2 fits take about 2.5 hours, ending near 22:30 UTC, about 3.5 hours in all against the 100 minutes
   planned. Nothing is cut: the grid stays as planned and the page will state the duration. Next: wait.
+- Step 13 (2 Dec 2026, 21:02 UTC): the run was stopped by the session's limit on a background job, 7200 s, after 347
+  of the 776 fits (log: last fit at 7191 s; the pool's semaphores left behind, no traceback). Finished: all 20 layer-1
+  fits, all 120 check-B fits, and 207 of the 318 layer-2 fits at P = 1200 (worlds 0 and 1, both restarts; world 1
+  restart 1 lacks 5 gate-times-strength fits; world 2 none). Not finished: 111 layer-2 fits at P = 1200 and all 318 at
+  P = 300. The harness's instruction for a job stopped at the longest timeout allowed is not to restart it, so it was
+  not restarted; the page is written from the saved fits and says what is missing. Rerunning the same command
+  resumes from `data/cache/planted_head_checks_rerun/runs.jsonl`, which holds the 347 fits (git ignores it); this is
+  left to the coordinator.
+  Rendering changed for a page written from saved fits (no fitting code changed): `--render-only` had printed the
+  summed fitting time divided by the workers as "wall time"; it now gives the run's wall time only when
+  `--wall-seconds` states it, names the run that made the fits by `--fit-command`, adds a `--stop-note` to the cuts,
+  counts the unfinished fits by layer and training size (`unfinished_text`, one new test), quotes the command line
+  with `shlex.join`, and leaves out a layer-2 size with no finished fit instead of printing empty tables. 18 tests
+  pass. Next: commit, render the page from the saved fits on a clean tree, regenerate the status page and the file
+  index, the full suite, commit.
