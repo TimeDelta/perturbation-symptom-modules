@@ -507,3 +507,12 @@ Each can be answered without the others. None is answered here.
   the article. Europe PMC's full text of PMC1470914 failed a third time and PubMed holds the abstract only; nothing
   relied on it.
 - The owner's answers to section 7 are recorded in decision 9.160 of `docs/open_decisions.md`.
+
+## Added 2 December 2026, after filing
+
+The counts of section 3, what each candidate price leaves out and admits, were measured in a fit that cannot represent
+the planted world: it gives a module `sigmoid(bias)` on a row the module does not reach, where the planted activation
+is 0, and stays 45 to 135 nats above the true model's loss (`docs/records/2026-12/weak_links_2026-12-02.md`, section
+1). They stand as written and are not relied on. In a fit that can represent the world, 7 of 333 planted links over
+ten worlds gain under 0.1 nat at 300 perturbations, where this record counted 3, 6 and 1 in its three worlds; the
+comparison between prices is recomputed in such a fit before a formula is chosen (decision 9.160 (12)).

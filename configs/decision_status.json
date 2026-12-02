@@ -706,7 +706,7 @@
   "9.139": {
    "class": "owner",
    "reason": "the anchored prior on the module-to-symptom links",
-   "row_sha256": "aca4746ec9acc11251e9f11d89bd7a6a47b1dba0716e91247d02ed9d38f224ce",
+   "row_sha256": "2bd2e5d09c9abc0ed869e4668fe5648c41bc51e2b965af00d027af643fd65b5e",
    "checked": "2026-12-02"
   },
   "9.150": {
@@ -765,14 +765,14 @@
   },
   "9.159": {
    "class": "session",
-   "reason": "the planted-checks rerun, after the Fable pass of 9.160; then the two questions it settles",
-   "row_sha256": "f11174513556da0b5f8e5ec54f10893fa7e026f1e34ed4ff07c91310a87ca99d",
+   "reason": "the planted-checks rerun, whose worlds and arms 9.160 (11) to (13) and (16) set; then the two questions it settles",
+   "row_sha256": "89bcdde81800d46b9c33b01336fe05bf6e0654edc071c53a573466579d10e63c",
    "checked": "2026-12-02"
   },
   "9.160": {
    "class": "owner",
-   "reason": "the prior, whether R is smoothed, the form of (4) and the formula; the Q6 Fable pass is running",
-   "row_sha256": "f13a5029e5a9db135fce4dc88aa128e1dde0609dc80f2927fb5a828a07ed995d",
+   "reason": "the prior on a link's strength, whether R is smoothed, the form of (4), and the formula after the price comparison of (12)",
+   "row_sha256": "14aaaf81abfbad330178bf6df4636075d2611d625f3f4f70284db326ee712449",
    "checked": "2026-12-02"
   }
  }
