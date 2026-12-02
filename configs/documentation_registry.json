@@ -1921,6 +1921,11 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/primary_coupling_definition_2026-12-06.md"
     },
+    "docs/drafts/root_finder_registration_draft.md": {
+      "class": "draft",
+      "recorded": "2026-12-02",
+      "what": "the draft, for the owner, of the amendment of item 7 and the settle tolerance owed with decision 9.157's root-finder: the amendment's wording (part 1), the measured numbers for a Fable pass to read (part 2), the settings as built (part 3) and the documents that still describe the damped iteration (part 4); nothing registered is edited by it"
+    },
     "docs/drafts/root_finder_build.progress.md": {
       "class": "draft",
       "recorded": "2026-12-02",
