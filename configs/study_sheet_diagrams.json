@@ -190,7 +190,8 @@
           "9.135"
         ],
         "files": [
-          "mechanistic_pathway_learning/models/linear_response_encoder.py"
+          "mechanistic_pathway_learning/models/linear_response_encoder.py",
+          "mechanistic_pathway_learning/models/root_finder.py"
         ],
         "items": [
           "37e",
@@ -229,6 +230,7 @@
         ],
         "files": [
           "mechanistic_pathway_learning/models/linear_response_encoder.py",
+          "mechanistic_pathway_learning/models/root_finder.py",
           "mechanistic_pathway_learning/models/forward_cone_divisor.py"
         ],
         "items": [
@@ -688,6 +690,7 @@
           "mechanistic_pathway_learning/evidence/curated_drug_wiring.py",
           "mechanistic_pathway_learning/evidence/curated_label_events.py",
           "mechanistic_pathway_learning/models/linear_response_encoder.py",
+          "mechanistic_pathway_learning/models/root_finder.py",
           "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
           "experiments/score_confirmatory.py",
           "configs/registered_rules.json",
@@ -1035,7 +1038,8 @@
           "40"
         ],
         "files": [
-          "mechanistic_pathway_learning/models/linear_response_encoder.py"
+          "mechanistic_pathway_learning/models/linear_response_encoder.py",
+          "mechanistic_pathway_learning/models/root_finder.py"
         ]
       },
       "fingerprints": {
@@ -1142,6 +1146,7 @@
         ],
         "files": [
           "mechanistic_pathway_learning/models/linear_response_encoder.py",
+          "mechanistic_pathway_learning/models/root_finder.py",
           "mechanistic_pathway_learning/models/forward_cone_divisor.py"
         ]
       },
@@ -1384,6 +1389,7 @@
         ],
         "files": [
           "mechanistic_pathway_learning/models/linear_response_encoder.py",
+          "mechanistic_pathway_learning/models/root_finder.py",
           "mechanistic_pathway_learning/models/forward_cone_divisor.py",
           "mechanistic_pathway_learning/graph/compartment_ph.py",
           "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
@@ -1618,7 +1624,8 @@
           "37f"
         ],
         "files": [
-          "mechanistic_pathway_learning/models/forward_cone_divisor.py"
+          "mechanistic_pathway_learning/models/forward_cone_divisor.py",
+          "mechanistic_pathway_learning/models/root_finder.py"
         ]
       },
       "fingerprints": {
