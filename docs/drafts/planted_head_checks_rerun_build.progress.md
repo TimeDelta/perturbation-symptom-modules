@@ -1,0 +1,136 @@
+# Progress log: build and run of the planted head checks rerun
+
+Engineering pass (Opus 5.5), started 2 December 2026, in worktree `.claude/worktrees/agent-ac765bea8edf08318`, local
+branch `planted-head-checks-rerun` off `e6a684e`. Not pushed; the session lands the branch. No interpretation of
+results for 9.158, 9.159 or 9.160 here: that is a Fable reading's.
+
+## Log
+
+- Step 0 (2 Dec 2026): created this log and the branch. Next: read 9.159, 9.160, 9.158, 9.92 in full, then the two
+  records and their scripts, then the two existing scripts.
+- Step 1 (2 Dec 2026): `origin/main` was at `e6a684e`, but local `main` held three newer commits (b2a405b, 4404187,
+  3e60865) with 9.160 (9) to (16), which the brief cites. Fast-forwarded the branch to local `main` at `3e60865`.
+  Read rows 9.159 ((1) to (17), status: open which link value counts and the link form, after the rerun), 9.160
+  ((1) to (16); status: open the prior on a link's strength, smoothing of R, which form of (4), the formula), 9.158
+  ((1) to (19); (8) flip, (10) naming floor log2 N, (11) links count in the MDL cost, (16) hard-concrete link, (17)
+  flip before pooling, (18) attention with keys |v| and learned per-type reading) and 9.92 (evidenced negatives:
+  assessed-absent pairs enter as negatives where the rest of unlabelled pairs are soft/positive-unlabelled).
+  Next: read the link-price and weak-links records and their scripts.
+- Step 2 (2 Dec 2026): read `link_price_2026-12-02.md` sections 0 to 3, 7 and both additions (the price table of
+  section 3 was measured in the misfitting fit and is not relied on); `weak_links_2026-12-02.md` sections 0, 1, 2.2,
+  2.3, 3 and 4 (worlds A/B/C; B plants each placed link at 0.9 or 0.3 with probability 1/2; a well-specified fit
+  takes the planted activations as known; the misfit of the price pass came from `planted_activation` multiplying by
+  `module_reached` while the fitted form gives sigmoid(bias) on unreached rows). Read scripts `check_oracle.py`,
+  `why_misspecified.py`, `limit_mimic.py`, `group_arm_ridge.py`, `pooling_worlds.py` (EB open rate by EM over the
+  log Bayes factors = the "alike" arm, i.e. 9.160 (13)'s data-chosen open rate), `nml_link.py`. Read both existing
+  scripts in full. Next: read the 1 Dec reading's check-B section (module reversal), HardConcreteNodeGate, the
+  existing tests, the documentation process for a generated measurement page, then design.
+- Step 3 (2 Dec 2026): read the 1 Dec reading's sections 3 and 4 (check A's collapse is the start and the cost from
+  epoch 0; check B's as-ruled deficit is the planted convention; a whole module reverses under churn in ~10% of draws
+  at 0.2), `HardConcreteNodeGate`, `tests/test_planted_head_checks.py`, the registry entry and topic rule of
+  `docs/generated/planted_head_checks.md`. The existing topic rule `docs/planted_head_checks*.md` in
+  `experiments/generate_docs_index.py` already matches `docs/generated/planted_head_checks_rerun.md` (topic_of strips
+  the class directory), so no new pattern is needed for the index; noted for the report.
+
+## Design (step 4, 2 Dec 2026), with every choice no ruling fixes marked CHOICE
+
+Worlds (both checks): build_world's world, imported. The planted activation takes the head's form on every row,
+sigmoid(4 (z - q75) / sd) with z = 0 where the module is not reached (9.160 (11)); q75 and sd still over the reaching
+rows. Reach is kept only for counting P (9.160 (4)). Check A: K = 16 modules, S = 12 symptoms, links placed as
+`planted_symptoms` places them, each placed link 0.9 or 0.3 with probability 1/2 (9.159 (2), as world B of the
+weak-links pass). Labels yes/no, observed (9.160 (14), (15): no pooling, no grades).
+
+Check A has two layers.
+- Layer 1, the static price comparison in the fit that can represent the world (9.160 (12)): the head's form fitted
+  jointly (scale, bias, links in [0, 1], leaks) by L-BFGS from the truth; representability = loss at the true
+  parameters equals the planted loss, and the joint fit reaches it or below. Then, activations held at the joint fit,
+  per symptom: the free fit of 16 links and the leak, each link's profile gain G, its number cost R (exact integral on
+  a grid, every other link at the free fit), and every price arm's price; counts of planted links priced out and
+  chance links admitted singly (the price pass's measure, now in a well-specified fit). CHOICE: single-link counts,
+  as both earlier passes used, not a joint search per arm (a joint search per arm was too slow); the subset code is
+  solved exactly for separable scores (sort, take while the marginal code length is paid).
+- Layer 2, the trained head with hard-concrete links (9.158 (16), 9.159 (8) to (10), (16), (17)): Adam 0.02, one gate
+  sample per epoch, full batch so an epoch is one step.
+
+Price arms (all in nats internally; 1 bit = ln 2 nats):
+- (a) original: (1/2) ln P per open link, P = all training perturbations.
+- (b) choice cost readings (9.160 (2)), CHOICE of readings: `log_candidates` ln(K S) per open link (a link named among
+  all K S candidate links, as 9.158 (10) names a member among N nodes); `log_symptoms` ln S per open link (a module
+  names each link among the S symptoms); `subset_code` ln(M + 1) + ln C(M, k) for k open of M = K S (Grunwald and
+  Roos 2019 Example 4, the price pass's D1).
+- (b) number cost (9.160 (7)): R = -ln of the integral over l in [0, 1] of prior(l) exp(L(l) - L(l_max)), the link's
+  own value integrated, every other link at its test-time value, module numbers and leak at their current values,
+  recomputed once per epoch, held fixed with no gradient. CHOICE: other links at their test-time values (the stated
+  model) rather than their expected values. Grid: 64-point midpoint rule on [0, 1] with the maximum refined by a
+  parabola. Priors (CHOICE, open in 9.160): `uniform` Beta(1, 1); `arcsine` Beta(1/2, 1/2), the Jeffreys prior of a
+  Bernoulli probability, which a link is.
+- READINGS (both run, not settled): `P_cancels`: number cost = R (the exact integral already holds the (1/2) ln P term
+  it replaces); `P_kept`: number cost = (1/2) ln P_ks + R. Under P_cancels the P forms of 9.160 (4) do not enter a
+  link's price; under P_kept both forms are arms: `min` = min(n_yes, n_no), `harmonic` = n_yes n_no / n, counted over
+  the training perturbations reaching the module as read that epoch.
+- Gate arm and the number cost: READING: the gate arm also pays the number cost, its value being integrated as the
+  strength (a link of 9.158 (16) is "the link probability itself"); recorded as a reading.
+- Module numbers (9.160 (8)): scale and bias of check A pay the number cost only (exact integral, CHOICE prior
+  normal sd 10), P_module = perturbations reaching the module (P_kept reading); held fixed per epoch with no gradient,
+  so it is a constant in training and does not move the fit: computed at the end and added to the reported
+  description length.
+- (c) data-chosen open rate (9.160 (13)): one rate pi for all candidate links, re-estimated each epoch as the expected
+  open share (static layer: EM over the Bayes factors, the weak-links pass's "alike" arm); choice cost per open link
+  ln((1 - pi) / pi); number cost uniform, P_cancels (the Bayes factor of the weak-links pass).
+- Smoothed R: one arm with R an exponential moving average across epochs (weight 0.9 on the earlier average), CHOICE.
+
+Evidenced negatives (9.160 (16)), CHOICE of label model: positive-unlabelled. A pair's true outcome t ~ Bernoulli(p);
+with probability eps it is assessed and observed as it is (yes: positive; no: evidenced negative); otherwise a yes is
+labelled with propensity c and a no stays unlabelled. Likelihood terms: log p (positive), log(1 - p) (evidenced
+negative), log(1 - c p) (unlabelled), c known. Arms: evidenced negatives used, or treated as unlabelled; c = 0.5,
+eps in {0.1, 0.3}. Measured in layer 1: planted links kept at matched chance counts, by how many other planted
+modules share the symptom.
+
+Check B: build_world's world plus least_moved (as 1 Dec), plus CHOICE `spread` modules (9.159 (7), (14)) whose members
+are synthetic nodes with x = d_p e_pi u_pi, e balanced +/-1 drawn per perturbation, u uniform(0.5, 1.5), d lognormal on
+reaching rows; planted z = root mean square of the reached members' values (even, the same in both conventions).
+Node state of C = 3 channels (9.159 (5)): channel 0 is the world's response, channels 1 and 2 truncated linear
+responses at other gains and hop counts (CHOICE), state s = (x_vec @ E) * g_type, E and g fixed random. CHOICE: a
+`state_weighted` kind, the mean of x weighted by exp(x on channel 1), so that a learned reading of the state has
+something to find. Conventions (9.159 (4)): planted on unflipped responses, and on responses times the flip signs of
+the true members. Arms: as ruled (keys |v| and a learned per-type reading of the signed state before the flip,
+9.159 (15); flip; sign carried forward 9.159 (11)); unflipped (comparison); contrast, two heads with own scale
+(9.159 (6), (12)); key bias per type (9.159 (13)). Sign carry-forward: CHOICE matching = for each module the previous
+epoch's module with the highest Jaccard of membership (greedy, not one-to-one). Reversals reported for the carried
+rule and the 1 Dec rule.
+- Step 5 (2 Dec 2026): wrote the first part of `experiments/run_planted_head_checks_rerun.py` (worlds without the reach
+  step, number cost, P forms, choice readings, price arms, layer 1). Smoke run of layer 1, seed 0, P = 300: the head's
+  form at the true parameters gives the planted loss exactly (1788.6146 against 1788.6146 nats); the joint fit of
+  every number goes 84 to 90 nats below it (236 free numbers at 300 rows). A comparison with the reach-step world needs
+  the links held at the planted strengths (the weak-links pass's set-up), since a fit freeing the links absorbs the
+  misfit (it went 21 nats below the reach-step world's planted loss): to add. Bugs fixed: the unlabelled term divided
+  by zero at propensity 1; `subset_code` with no number cost. Layer 1 took 102 s for one world at P = 300: profiling.
+- Step 6 (2 Dec 2026): the coordinator relayed decision 9.160 (17) (commit 76824c2 on local `main`); branch
+  fast-forwarded to `a822b88`. New arm: each link open, closed or "not determinable from these labels", the last where
+  the floor 1/2 exp(-2 B) of the weak-links record's section 2.3 (B the Bhattacharyya distance between the label
+  distributions with and without the link, summed over rows) exceeds a cut-off. Build: the floor from the fitted model
+  and from the planted truth, each against "oracle" (everything else fixed) and "mimic" (the symptom's other links and
+  leak refitted to come closest, by fitting to the reference probabilities as `limit_mimic.py` does); three-state
+  counts at cut-offs 0.05 and 0.25, both illustrative; how often the fitted-model state disagrees with the truth
+  state. The bound is written as the record's derivation, unchanged. Plan: in layer 1 (static), all world-sizes if the
+  time allows, else the mimic at 300 only, said on the page.
+- Step 7 (2 Dec 2026): layer 2 and check B written; the runner appends every finished fit to
+  `data/cache/planted_head_checks_rerun/runs.jsonl` (git ignores data/cache) so a stopped run resumes. Timings, one
+  thread: scipy's L-BFGS-B ran about 7 times slower with the BLAS threads free (21.8 against 3.1 ms per symptom fit),
+  so every worker limits them with threadpoolctl. Layer 1: about 45 s per world at P = 300 with the floors. Layer 2:
+  about 15 s per fit at P = 300 and 42 s at P = 1200 (400 epochs of 10 steps); one smoke fit at P = 1200 under the
+  reference price from half open, delay_then_ramp: 11 open, all planted, recall 0.69 of the 0.9 links and 0 of the 0.3
+  links; the mostly open start at churn 0.2 was still shrinking at epoch 400 (0.44 switches per epoch). Check B: about
+  90 to 150 ms per epoch at P = 1200 after writing the value and key as per-channel readings (the same numbers as
+  reading the state) and gathering members node by node; first smoke (200 epochs, flipped, churn 0.2): reversals 0.003
+  per epoch and module under the carried sign against 0.107 under the 1 December rule. DESIGN of the grid (cut for
+  time, all stated on the page): layer 1, 10 worlds x {300, 1200}; layer 2, 3 worlds x 2 restarts x {300, 1200}: starts
+  x schedules x forms x churn {0, 0.2} under the reference price, and every other trained price arm x form at the
+  half-open start, delay_then_ramp, churn 0; check B, 3 seeds x {300, 1200} x 2 conventions, 600 epochs planned,
+  arms with and without the flip at churn {0, 0.2, 0.4}, the contrast and key-bias arms at {0, 0.2}.
+- Step 8 (2 Dec 2026): the coordinator relayed a Fable check of the two-point bound: the record's floor 1/2 exp(-2 B)
+  stands; the same B gives a tighter floor 1 - sqrt(1 - exp(-2 B)) (Polyanskiy and Wu eq. 14.19; Sason and Verdu 2016
+  Theorem 19), which form the readout uses being open. To do: three-state counts under both forms, both cut-offs, both
+  alternatives (and both references); a note on the page that the floor bounds the error under the planted (or fitted)
+  model plus the largest error over the models without the link, not either alone, and assumes labels independent
+  across rows under both models.
