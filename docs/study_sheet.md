@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is the version that is kept current; this file is its Markdown copy, refreshed in place by exporting it again (last from revision 221, 2 December 2026). The text is the doc's own Markdown export; the 26 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is the version that is kept current; this file is its Markdown copy, refreshed in place by exporting it again (last from revision 228, 3 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Oct 25, 2026 · @Bryan Nova
 
@@ -10,7 +10,7 @@ The project propagates gene and drug perturbations through a signed physiology g
 
 Of the decisions waiting on you (60 of the 128 open on 2 December 2026, by `docs/status.md`), these gate the most work, judged from what each row says must come before the rebuild, the head build or the lockbox draw, and from how many other open rows wait on it. Suggested order: 9.132's rules first, since nothing on the rebuild path moves without them, then 9.155, then 9.90.
 
-- [ ] **Rebuild · 9.132, item 37's eight `[R n]` rules.** The row says only you fill them. The largest single block; the 19 `[P n]` values a session owes come after them.
+- [ ] **Rebuild · 9.132, item 37's five open `[R n]` rules** (`[R 2]`, `[R 3]`, `[R 4]`, `[R 6]` and `[R 8]`)**.** Only you fill them; `[R 1]` became a line in `CLAUDE.md` on 2 December, item 40 answered `[R 5]` and `[R 7]` was withdrawn. The largest single block; the 19 `[P n]` values a session owes come after them.
 - [ ] **Rebuild · 9.155, the cell class of the 48 HPA cluster types.** Question A and B1 to B9 in `docs/drafts/hpa_cluster_type_mapping_2026-11-28.md`, which the row says are owed before a rebuild.
 - [ ] **Rebuild · 9.81, the per-edge normalisation and the definition of count 3.** Five open rows wait on it (9.68, 9.83, 9.97, 9.108 and 9.110), more than on any other.
 - [ ] **Rebuild · 9.80, options (a) to (c) for secondary against primary coupling.** Four rows wait on it (9.12, 9.15, 9.86 and 9.97).
@@ -18,7 +18,7 @@ Of the decisions waiting on you (60 of the 128 open on 2 December 2026, by `docs
 - [ ] **Rebuild · 9.135, whether a pH optimum fixed at the resting pH is a defect.** If it is, per-enzyme optima are owed before that part is built.
 - [ ] **Rebuild · 9.156, how the pineal class is read:** at the unbound plasma concentration, at the brain concentration as now, or between; and whether that is an amendment.
 - [ ] **Head · 9.90 (b) to (h), the positive-unlabelled likelihood,** which is both the training objective and the test's score: π₀, b for drug labels, the power for evidenced negatives, and whether a test is scored on f or on π·f.
-- [ ] **Head · 9.158's open items,** among them (3)'s reach threshold, the profile's representation, X and the stability test of (12), the seeds and the pruning. 9.160 waits on the planted-checks rerun, so nothing there is yours yet.
+- [ ] **Head · 9.158's open items,** among them the profile's representation, X and the stability test of (12), the seeds and the pruning. 9.160 waits on the planted-checks rerun, so nothing there is yours yet.
 - [ ] **Labels · 9.92, the evidenced-negative flags:** whether each goes on, the exclusion rule and the minimum ages. The rerun's evidenced-negatives arm bears on it.
 - [ ] **Labels · 9.124, the masking rule** for a drug whose label lists the condition it treats as an adverse event.
 - [ ] **Quick · 6.1, the CTD notice,** drafted for you to send; CTD's terms ask for it.
@@ -59,6 +59,12 @@ The lockbox is touched once, after every seed and control has run; until the own
 *graph schema, as decided · solid: the v5 graph of 5 Nov 2026; dashed: decision 9.112, ruled 4 Nov 2026 and not built*
 
 A gene perturbation seeds its gene node (−1 for a loss or untyped allele, +1 for a hypermorph); a drug seeds its own node at +1 and reaches its targets through signed `targets` edges, which skip the divisor. That is as built. As decided in item 37 (not built), a drug's seed is split across its targets by occupancy (37h), and a drug the body makes seeds on the compound it already is (37m).
+
+![drug exposure, occupancy and clearance · items 37h to 37m and 40 (1), as decided, not built; values illustrative](study_sheet_figures/04b_drug_exposure_as_decided.png)
+
+*drug exposure, occupancy and clearance · items 37h to 37m and 40 (1), as decided, not built; values illustrative*
+
+As decided, a drug's seed lands on its targets in proportion to their occupancy at the drug's concentration, plasma carriers sequester part of it, and every clearing enzyme feeds one clearance node through an edge per substrate. None of this is built: today a drug enters at +1 on its own node.
 
 ## Architecture
 
@@ -113,6 +119,18 @@ A module is a set of nodes the fit chooses, through a gate per node pushed towar
 ![modules, as decided · decision 9.158, adopted 30 Nov 2026 in place of 9.119's option 2, not built; seeds, pruning, matching and the stopping window open](study_sheet_figures/09b_modules_as_decided.png)
 
 *modules, as decided · decision 9.158, adopted 30 Nov 2026 in place of 9.119's option 2, not built; seeds, pruning, matching and the stopping window open*
+
+![how a module grows · 9.158 rulings 8 to 10, as decided, not built; values illustrative](study_sheet_figures/09c_module_growth_as_decided.png)
+
+*how a module grows · 9.158 rulings 8 to 10, as decided, not built; values illustrative*
+
+Under 9.158 each module grows on its own: from its seed it takes the most similar connected node, one at a time, until the description-length floor stops it, so a module stays connected, may share nodes with another and may be a single node.
+
+![planted checks · 9.158 (2), (16), (18), 9.159, 9.160 and item 40 (7); synthetic worlds only](study_sheet_figures/09d_planted_checks.png)
+
+*planted checks · 9.158 (2), (16), (18), 9.159, 9.160 and item 40 (7); synthetic worlds only*
+
+The planted checks test the head on synthetic worlds where each module's function and each link are known. They take the modules as given, so the growth rule above gets a planted check of its own, decided as 9.161 and not built, and the dynamics pilot of item 40 (7) needs a network that can switch and oscillate, which these worlds cannot.
 
 This is where the nosology would come from, and also where the clearest negative result sits. Modules overlap, so two symptoms become related when one module explains both. But the sufficiency test found the own-ablation interval excluding zero in 0 of 62 symptom-module rows, so no module yet explains any symptom on its own, which is the premise of the noisy-OR form failing on its own terms. Every symptom is also a monotone function of the same 8 activations, so untrained symptoms rank the perturbations identically, at correlation 1.000000.
 
