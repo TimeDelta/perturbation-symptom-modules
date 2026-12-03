@@ -1434,6 +1434,10 @@
       "class": "generated",
       "generator": "experiments/run_planted_module_readout_test.py"
     },
+    "docs/generated/planted_growth_check.md": {
+      "class": "generated",
+      "generator": "experiments/run_planted_growth_check.py"
+    },
     "docs/drafts/planted_growth_check_build.progress.md": {
       "class": "draft",
       "recorded": "2026-12-03",

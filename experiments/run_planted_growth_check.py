@@ -78,7 +78,7 @@ largest profile norm); divided by its root mean square over the training rows, s
 through a scale and a bias per module (started at 1 and 0) and a sigmoid; into a noisy-OR with
 a sigmoid link per module and symptom, started at the built head's initial link logit (-3), and a leak per symptom,
 started at the symptom's training base rate. Fitted by full-batch Adam at 0.05 on the mean binary cross-entropy of
-the training perturbations, HEAD_EPOCHS epochs; scored by the test AUROC per symptom, beside the planted
+the training perturbations, PlantSettings.head_epochs epochs (300); scored by the test AUROC per symptom, beside the planted
 probability's AUROC (the ceiling the labels allow). The three module sets: the grown modules (each arm), the true
 modules, and random connected groups of candidate nodes with the same sizes as the arm's modules (9.158's control).
 
@@ -89,7 +89,7 @@ share whose grown sign matches the planted sign up to one sign for the whole mod
 least two); the number of grown modules, of them those with at least two members, those matched to a planted module
 (Jaccard at least MATCHED_JACCARD), and the spurious ones (holding no planted member), in all and with at least two
 members; for each pair of planted modules sharing a node, whether the node is in both modules' best matches; and the
-agreement across RESAMPLES bootstrap resamples of the columns (drawn with replacement; in World 2 the reach rule and
+agreement across PlantSettings.resamples bootstrap resamples (5) of the columns (drawn with replacement; in World 2 the reach rule and
 N are recomputed on the resampled perturbations): over each ordered pair of resamples, the mean over one resample's
 modules of at least two members of the largest Jaccard index with the other's modules of at least two members, and,
 for each planted module, the Jaccard index between its best matches in the two resamples. World 2 adds the AUROC
