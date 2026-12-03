@@ -1,0 +1,479 @@
+WORLD 1. Planted modules recovered (best-match Jaccard >= 0.5) of 8, mean over 3 seeds [min, max];
+precision / recall of best matches; modules of two or more; largest module; spurious of two or more.
+
+-- seeds local_peaks, floor n
+noise n c | recovered [min,max] | precision recall | sign | >=2 | largest | spurious>=2 | shared | agree mod/planted
+ 0.5   30 0.0 | 7.3 [7,8] | 0.94 0.93 | 1.00 | 8.3 | 13 | 0.3 | 0.67 | 0.48 / 0.83
+ 0.5   30 0.5 | 7.3 [6,8] | 0.91 0.95 | 1.00 | 19.3 | 17 | 11.3 | 0.17 | 0.46 / 0.78
+ 0.5   30 0.9 | 5.7 [4,7] | 0.68 0.88 | 1.00 | 50.0 | 53 | 35.7 | 0.33 | 0.44 / 0.55
+ 0.5  100 0.0 | 8.0 [8,8] | 1.00 1.00 | 1.00 | 8.0 | 10 | 0.0 | 1.00 | 0.63 / 0.92
+ 0.5  100 0.5 | 5.3 [4,7] | 0.67 0.98 | 1.00 | 43.3 | 94 | 31.0 | 0.83 | 0.41 / 0.61
+ 0.5  100 0.9 | 0.3 [0,1] | 0.11 0.95 | 0.98 | 60.7 | 370 | 13.3 | 1.00 | 0.53 / 0.37
+ 0.5  300 0.0 | 8.0 [8,8] | 1.00 1.00 | 1.00 | 8.3 | 10 | 0.3 | 1.00 | 0.61 / 0.88
+ 0.5  300 0.5 | 1.3 [1,2] | 0.15 0.92 | 0.97 | 57.0 | 419 | 10.7 | 1.00 | 0.62 / 0.45
+ 0.5  300 0.9 | 0.0 [0,0] | 0.02 0.99 | 0.95 | 60.0 | 540 | 0.3 | 1.00 | 0.77 / 0.62
+ 0.5 1000 0.0 | 8.0 [8,8] | 0.86 1.00 | 1.00 | 7.3 | 19 | 0.0 | 1.00 | 0.61 / 0.93
+ 0.5 1000 0.5 | 0.3 [0,1] | 0.06 1.00 | 0.95 | 57.0 | 548 | 0.3 | 1.00 | 0.86 / 0.77
+ 0.5 1000 0.9 | 0.0 [0,0] | 0.02 1.00 | 0.92 | 64.3 | 578 | 0.0 | 1.00 | 0.89 / 0.80
+ 1.0   30 0.0 | 3.3 [2,4] | 1.00 0.46 | 1.00 | 7.7 | 9 | 0.0 | 0.00 | 0.33 / 0.48
+ 1.0   30 0.5 | 3.3 [2,6] | 0.93 0.46 | 1.00 | 17.3 | 10 | 9.0 | 0.00 | 0.36 / 0.48
+ 1.0   30 0.9 | 3.7 [2,5] | 0.71 0.58 | 0.97 | 55.7 | 27 | 40.0 | 0.17 | 0.47 / 0.54
+ 1.0  100 0.0 | 8.0 [8,8] | 1.00 0.99 | 1.00 | 8.7 | 10 | 0.0 | 0.83 | 0.62 / 0.87
+ 1.0  100 0.5 | 5.7 [4,7] | 0.69 0.86 | 1.00 | 53.3 | 70 | 39.0 | 0.50 | 0.39 / 0.48
+ 1.0  100 0.9 | 0.3 [0,1] | 0.25 0.51 | 0.94 | 71.3 | 341 | 14.0 | 0.33 | 0.51 / 0.24
+ 1.0  300 0.0 | 7.7 [7,8] | 0.94 0.96 | 1.00 | 7.7 | 13 | 0.0 | 1.00 | 0.59 / 0.86
+ 1.0  300 0.5 | 1.0 [0,2] | 0.24 0.90 | 0.96 | 65.3 | 407 | 9.3 | 0.67 | 0.58 / 0.31
+ 1.0  300 0.9 | 0.0 [0,0] | 0.02 0.97 | 0.88 | 63.7 | 529 | 0.7 | 1.00 | 0.77 / 0.65
+ 1.0 1000 0.0 | 8.0 [8,8] | 0.98 1.00 | 1.00 | 8.0 | 13 | 0.0 | 1.00 | 0.62 / 0.90
+ 1.0 1000 0.5 | 0.0 [0,0] | 0.02 1.00 | 0.91 | 60.0 | 515 | 0.3 | 1.00 | 0.80 / 0.68
+ 1.0 1000 0.9 | 0.0 [0,0] | 0.02 1.00 | 0.85 | 67.7 | 577 | 0.0 | 1.00 | 0.89 / 0.77
+ 2.0   30 0.0 | 0.0 [0,0] | 0.96 0.10 | nan | 1.0 | 2 | 0.3 | 0.17 | 0.11 / 0.25
+ 2.0   30 0.5 | 0.0 [0,0] | 0.96 0.16 | 1.00 | 15.7 | 3 | 11.3 | 0.00 | 0.30 / 0.34
+ 2.0   30 0.9 | 0.0 [0,0] | 0.61 0.27 | 0.88 | 59.0 | 22 | 42.0 | 0.17 | 0.41 / 0.30
+ 2.0  100 0.0 | 0.7 [0,2] | 1.00 0.20 | 1.00 | 3.7 | 5 | 0.0 | 0.00 | 0.18 / 0.29
+ 2.0  100 0.5 | 1.0 [0,2] | 0.56 0.45 | 0.98 | 57.7 | 34 | 41.3 | 0.17 | 0.40 / 0.30
+ 2.0  100 0.9 | 0.0 [0,0] | 0.24 0.46 | 0.81 | 69.0 | 316 | 14.0 | 0.17 | 0.46 / 0.21
+ 2.0  300 0.0 | 7.0 [6,8] | 1.00 0.82 | 1.00 | 8.3 | 10 | 0.3 | 0.67 | 0.50 / 0.69
+ 2.0  300 0.5 | 0.0 [0,0] | 0.21 0.59 | 0.86 | 63.3 | 369 | 9.7 | 0.17 | 0.54 / 0.20
+ 2.0  300 0.9 | 0.0 [0,0] | 0.07 0.91 | 0.73 | 75.3 | 521 | 1.0 | 0.50 | 0.75 / 0.61
+ 2.0 1000 0.0 | 7.0 [6,8] | 0.89 0.89 | 1.00 | 7.3 | 10 | 0.3 | 1.00 | 0.62 / 0.90
+ 2.0 1000 0.5 | 0.0 [0,0] | 0.02 0.98 | 0.73 | 69.0 | 518 | 0.3 | 1.00 | 0.80 / 0.66
+ 2.0 1000 0.9 | 0.0 [0,0] | 0.02 1.00 | 0.74 | 73.7 | 581 | 0.0 | 1.00 | 0.87 / 0.75
+
+-- seeds local_peaks, floor effective_n
+noise n c | recovered [min,max] | precision recall | sign | >=2 | largest | spurious>=2 | shared | agree mod/planted
+ 0.5   30 0.0 | 7.7 [7,8] | 0.97 0.90 | 1.00 | 9.0 | 10 | 0.0 | 0.50 | 0.60 / 0.55
+ 0.5   30 0.5 | 2.3 [1,4] | 0.96 0.38 | 1.00 | 7.0 | 9 | 0.0 | 0.00 | 0.53 / 0.50
+ 0.5   30 0.9 | 0.3 [0,1] | 1.00 0.15 | nan | 1.7 | 4 | 0.0 | 0.00 | 0.39 / 0.68
+ 0.5  100 0.0 | 8.0 [8,8] | 1.00 0.98 | 1.00 | 8.0 | 10 | 0.0 | 0.67 | 0.94 / 0.94
+ 0.5  100 0.5 | 6.0 [6,6] | 1.00 0.74 | 1.00 | 9.3 | 10 | 0.0 | 0.00 | 0.77 / 0.77
+ 0.5  100 0.9 | 0.3 [0,1] | 1.00 0.15 | 1.00 | 3.3 | 3 | 0.0 | 0.00 | 0.77 / 0.77
+ 0.5  300 0.0 | 8.0 [8,8] | 1.00 1.00 | 1.00 | 8.0 | 10 | 0.0 | 1.00 | 0.96 / 0.95
+ 0.5  300 0.5 | 5.7 [4,7] | 0.92 0.62 | 1.00 | 8.7 | 10 | 0.0 | 0.17 | 0.87 / 0.90
+ 0.5  300 0.9 | 0.0 [0,0] | 1.00 0.14 | nan | 2.7 | 3 | 0.0 | 0.00 | 0.86 / 0.97
+ 0.5 1000 0.0 | 7.7 [7,8] | 0.96 0.96 | 1.00 | 7.7 | 10 | 0.0 | 1.00 | 1.00 / 1.00
+ 0.5 1000 0.5 | 7.7 [7,8] | 1.00 0.81 | 1.00 | 9.3 | 10 | 0.0 | 0.00 | 0.93 / 0.92
+ 0.5 1000 0.9 | 0.7 [0,1] | 1.00 0.18 | 1.00 | 3.3 | 4 | 0.0 | 0.00 | 0.93 / 0.90
+ 1.0   30 0.0 | 3.0 [1,4] | 1.00 0.41 | 1.00 | 6.7 | 9 | 0.0 | 0.00 | 0.16 / 0.38
+ 1.0   30 0.5 | 0.0 [0,0] | 0.96 0.15 | 1.00 | 2.0 | 4 | 0.0 | 0.00 | 0.59 / 0.57
+ 1.0   30 0.9 | 0.0 [0,0] | 1.00 0.10 | nan | 0.3 | 1 | 0.3 | 0.00 | nan / 0.71
+ 1.0  100 0.0 | 8.0 [8,8] | 1.00 0.94 | 1.00 | 9.0 | 10 | 0.0 | 0.50 | 0.69 / 0.67
+ 1.0  100 0.5 | 0.3 [0,1] | 1.00 0.16 | 1.00 | 2.7 | 4 | 0.0 | 0.00 | 0.43 / 0.57
+ 1.0  100 0.9 | 0.0 [0,0] | 1.00 0.10 | nan | 0.0 | 1 | 0.0 | 0.17 | nan / 0.80
+ 1.0  300 0.0 | 7.7 [7,8] | 0.96 0.96 | 1.00 | 8.0 | 10 | 0.0 | 1.00 | 0.93 / 0.93
+ 1.0  300 0.5 | 1.0 [0,2] | 0.96 0.22 | 1.00 | 4.0 | 6 | 0.0 | 0.00 | 0.69 / 0.75
+ 1.0  300 0.9 | 0.0 [0,0] | 1.00 0.10 | nan | 0.3 | 1 | 0.0 | 0.00 | 1.00 / 0.84
+ 1.0 1000 0.0 | 8.0 [8,8] | 1.00 1.00 | 1.00 | 8.0 | 10 | 0.0 | 1.00 | 1.00 / 1.00
+ 1.0 1000 0.5 | 2.3 [2,3] | 1.00 0.30 | 1.00 | 5.7 | 7 | 0.0 | 0.00 | 0.87 / 0.84
+ 1.0 1000 0.9 | 0.0 [0,0] | 0.96 0.11 | nan | 0.7 | 2 | 0.0 | 0.00 | 0.88 / 0.91
+ 2.0   30 0.0 | 0.0 [0,0] | 0.96 0.10 | nan | 0.0 | 1 | 0.0 | 0.17 | 0.00 / 0.31
+ 2.0   30 0.5 | 0.0 [0,0] | 1.00 0.10 | nan | 0.0 | 1 | 0.0 | 0.00 | 0.67 / 0.43
+ 2.0   30 0.9 | 0.0 [0,0] | 0.92 0.09 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 0.55
+ 2.0  100 0.0 | 0.0 [0,0] | 1.00 0.15 | 1.00 | 2.7 | 3 | 0.0 | 0.00 | 0.33 / 0.34
+ 2.0  100 0.5 | 0.0 [0,0] | 0.92 0.09 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 0.49
+ 2.0  100 0.9 | 0.0 [0,0] | 0.83 0.08 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 0.70
+ 2.0  300 0.0 | 5.7 [5,6] | 1.00 0.65 | 1.00 | 7.0 | 10 | 0.0 | 0.17 | 0.56 / 0.51
+ 2.0  300 0.5 | 0.0 [0,0] | 0.96 0.10 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 0.75
+ 2.0  300 0.9 | 0.0 [0,0] | 0.92 0.09 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 0.85
+ 2.0 1000 0.0 | 6.3 [4,8] | 0.91 0.83 | 1.00 | 8.0 | 10 | 0.0 | 1.00 | 0.78 / 0.77
+ 2.0 1000 0.5 | 0.0 [0,0] | 1.00 0.10 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 0.87
+ 2.0 1000 0.9 | 0.0 [0,0] | 0.96 0.10 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 0.93
+
+-- seeds every_node, floor n
+noise n c | recovered [min,max] | precision recall | sign | >=2 | largest | spurious>=2 | shared | agree mod/planted
+ 0.5   30 0.0 | 7.7 [7,8] | 0.98 0.96 | 1.00 | 10.7 | 13 | 1.3 | 0.50 | 0.39 / 0.90
+ 0.5   30 0.5 | 7.3 [6,8] | 0.91 0.95 | 1.00 | 34.3 | 17 | 24.7 | 0.17 | 0.47 / 0.85
+ 0.5   30 0.9 | 5.7 [4,7] | 0.70 0.88 | 1.00 | 150.3 | 73 | 116.0 | 0.33 | 0.54 / 0.62
+ 0.5  100 0.0 | 8.0 [8,8] | 1.00 1.00 | 1.00 | 8.3 | 10 | 0.3 | 1.00 | 0.43 / 0.93
+ 0.5  100 0.5 | 5.3 [4,7] | 0.68 0.99 | 1.00 | 109.0 | 94 | 81.7 | 0.83 | 0.48 / 0.63
+ 0.5  100 0.9 | 0.3 [0,1] | 0.16 0.87 | 0.99 | 188.3 | 379 | 43.3 | 0.67 | 0.57 / 0.35
+ 0.5  300 0.0 | 8.0 [8,8] | 1.00 1.00 | 1.00 | 8.3 | 10 | 0.3 | 1.00 | 0.41 / 0.90
+ 0.5  300 0.5 | 1.3 [1,2] | 0.17 0.92 | 0.99 | 190.7 | 429 | 31.3 | 1.00 | 0.66 / 0.41
+ 0.5  300 0.9 | 0.0 [0,0] | 0.02 0.99 | 0.95 | 189.0 | 558 | 1.3 | 1.00 | 0.79 / 0.60
+ 0.5 1000 0.0 | 8.0 [8,8] | 0.86 1.00 | 1.00 | 8.3 | 19 | 1.0 | 1.00 | 0.43 / 0.93
+ 0.5 1000 0.5 | 0.3 [0,1] | 0.06 1.00 | 0.97 | 200.7 | 556 | 2.0 | 1.00 | 0.87 / 0.74
+ 0.5 1000 0.9 | 0.0 [0,0] | 0.02 1.00 | 0.92 | 183.3 | 585 | 0.0 | 1.00 | 0.90 / 0.78
+ 1.0   30 0.0 | 4.7 [4,6] | 1.00 0.55 | 1.00 | 10.3 | 9 | 0.0 | 0.00 | 0.34 / 0.56
+ 1.0   30 0.5 | 4.7 [3,7] | 0.97 0.55 | 1.00 | 34.3 | 10 | 19.3 | 0.00 | 0.42 / 0.59
+ 1.0   30 0.9 | 4.0 [2,6] | 0.72 0.65 | 0.99 | 158.3 | 30 | 119.7 | 0.17 | 0.59 / 0.56
+ 1.0  100 0.0 | 8.0 [8,8] | 1.00 0.99 | 1.00 | 9.0 | 10 | 0.3 | 0.83 | 0.45 / 0.90
+ 1.0  100 0.5 | 6.0 [5,7] | 0.73 0.91 | 1.00 | 129.0 | 81 | 93.0 | 0.67 | 0.48 / 0.54
+ 1.0  100 0.9 | 0.3 [0,1] | 0.38 0.51 | 0.93 | 200.3 | 344 | 41.0 | 0.33 | 0.56 / 0.25
+ 1.0  300 0.0 | 8.0 [8,8] | 0.98 1.00 | 1.00 | 8.3 | 13 | 0.3 | 1.00 | 0.44 / 0.89
+ 1.0  300 0.5 | 1.3 [0,2] | 0.30 0.75 | 0.95 | 193.0 | 430 | 27.3 | 0.33 | 0.62 / 0.31
+ 1.0  300 0.9 | 0.0 [0,0] | 0.02 0.98 | 0.88 | 188.7 | 533 | 2.3 | 1.00 | 0.78 / 0.62
+ 1.0 1000 0.0 | 8.0 [8,8] | 0.98 1.00 | 1.00 | 8.7 | 13 | 0.7 | 1.00 | 0.40 / 0.90
+ 1.0 1000 0.5 | 0.0 [0,0] | 0.04 0.96 | 0.91 | 211.0 | 524 | 2.0 | 1.00 | 0.83 / 0.65
+ 1.0 1000 0.9 | 0.0 [0,0] | 0.02 1.00 | 0.86 | 198.3 | 588 | 0.0 | 1.00 | 0.89 / 0.76
+ 2.0   30 0.0 | 0.0 [0,0] | 1.00 0.11 | nan | 1.7 | 2 | 1.0 | 0.00 | 0.15 / 0.49
+ 2.0   30 0.5 | 0.7 [0,1] | 0.93 0.19 | 0.96 | 28.7 | 5 | 21.0 | 0.00 | 0.37 / 0.34
+ 2.0   30 0.9 | 0.7 [0,2] | 0.68 0.34 | 0.85 | 164.3 | 27 | 124.0 | 0.33 | 0.53 / 0.37
+ 2.0  100 0.0 | 1.0 [0,2] | 1.00 0.23 | 1.00 | 6.7 | 6 | 0.7 | 0.00 | 0.27 / 0.49
+ 2.0  100 0.5 | 2.3 [2,3] | 0.77 0.53 | 0.98 | 128.3 | 34 | 91.7 | 0.17 | 0.48 / 0.40
+ 2.0  100 0.9 | 0.3 [0,1] | 0.36 0.47 | 0.78 | 200.3 | 329 | 43.3 | 0.17 | 0.52 / 0.28
+ 2.0  300 0.0 | 7.3 [7,8] | 1.00 0.85 | 1.00 | 11.0 | 10 | 1.0 | 0.50 | 0.36 / 0.76
+ 2.0  300 0.5 | 0.0 [0,0] | 0.56 0.40 | 0.95 | 186.7 | 377 | 27.3 | 0.17 | 0.58 / 0.20
+ 2.0  300 0.9 | 0.0 [0,0] | 0.08 0.90 | 0.72 | 206.7 | 532 | 2.0 | 0.83 | 0.77 / 0.57
+ 2.0 1000 0.0 | 8.0 [8,8] | 1.00 1.00 | 1.00 | 8.3 | 10 | 0.3 | 1.00 | 0.43 / 0.92
+ 2.0 1000 0.5 | 0.0 [0,0] | 0.06 0.95 | 0.74 | 224.0 | 522 | 2.0 | 0.83 | 0.82 / 0.63
+ 2.0 1000 0.9 | 0.0 [0,0] | 0.02 1.00 | 0.72 | 210.7 | 587 | 0.0 | 1.00 | 0.88 / 0.73
+
+-- seeds every_node, floor effective_n
+noise n c | recovered [min,max] | precision recall | sign | >=2 | largest | spurious>=2 | shared | agree mod/planted
+ 0.5   30 0.0 | 8.0 [8,8] | 1.00 0.93 | 1.00 | 10.0 | 10 | 0.0 | 0.33 | 0.66 / 0.61
+ 0.5   30 0.5 | 3.0 [1,5] | 1.00 0.45 | 1.00 | 11.0 | 9 | 0.0 | 0.00 | 0.55 / 0.56
+ 0.5   30 0.9 | 0.3 [0,1] | 1.00 0.18 | 1.00 | 5.0 | 4 | 0.0 | 0.00 | 0.63 / 0.82
+ 0.5  100 0.0 | 8.0 [8,8] | 1.00 0.98 | 1.00 | 8.3 | 10 | 0.0 | 0.67 | 0.95 / 0.97
+ 0.5  100 0.5 | 6.0 [6,6] | 1.00 0.75 | 1.00 | 10.3 | 10 | 0.0 | 0.00 | 0.81 / 0.81
+ 0.5  100 0.9 | 0.7 [0,1] | 1.00 0.18 | 1.00 | 5.3 | 5 | 0.0 | 0.00 | 0.72 / 0.81
+ 0.5  300 0.0 | 8.0 [8,8] | 1.00 1.00 | 1.00 | 8.0 | 10 | 0.0 | 1.00 | 0.98 / 0.99
+ 0.5  300 0.5 | 7.3 [7,8] | 1.00 0.75 | 1.00 | 13.7 | 10 | 0.0 | 0.00 | 0.85 / 0.89
+ 0.5  300 0.9 | 0.3 [0,1] | 1.00 0.18 | 1.00 | 5.7 | 4 | 0.0 | 0.00 | 0.86 / 0.89
+ 0.5 1000 0.0 | 8.0 [8,8] | 1.00 1.00 | 1.00 | 8.0 | 10 | 0.0 | 1.00 | 1.00 / 1.00
+ 0.5 1000 0.5 | 8.0 [8,8] | 1.00 0.86 | 1.00 | 11.3 | 10 | 0.0 | 0.00 | 0.95 / 0.96
+ 0.5 1000 0.9 | 0.7 [0,1] | 1.00 0.19 | 1.00 | 5.3 | 5 | 0.0 | 0.00 | 0.95 / 0.95
+ 1.0   30 0.0 | 4.7 [4,6] | 1.00 0.52 | 1.00 | 9.3 | 9 | 0.0 | 0.00 | 0.22 / 0.48
+ 1.0   30 0.5 | 0.0 [0,0] | 1.00 0.15 | 1.00 | 2.0 | 4 | 0.0 | 0.00 | 0.62 / 0.92
+ 1.0   30 0.9 | 0.0 [0,0] | 1.00 0.10 | nan | 0.7 | 1 | 0.3 | 0.00 | 0.25 / 0.95
+ 1.0  100 0.0 | 8.0 [8,8] | 1.00 0.94 | 1.00 | 9.0 | 10 | 0.0 | 0.50 | 0.72 / 0.72
+ 1.0  100 0.5 | 0.7 [0,2] | 1.00 0.20 | 1.00 | 5.0 | 5 | 0.0 | 0.00 | 0.47 / 0.72
+ 1.0  100 0.9 | 0.0 [0,0] | 1.00 0.10 | nan | 0.3 | 1 | 0.3 | 0.00 | 1.00 / 1.00
+ 1.0  300 0.0 | 8.0 [8,8] | 1.00 1.00 | 1.00 | 8.3 | 10 | 0.0 | 0.83 | 0.94 / 0.97
+ 1.0  300 0.5 | 1.3 [1,2] | 1.00 0.25 | 1.00 | 5.7 | 7 | 0.0 | 0.00 | 0.75 / 0.81
+ 1.0  300 0.9 | 0.0 [0,0] | 1.00 0.12 | nan | 0.7 | 2 | 0.0 | 0.00 | 1.00 / 0.96
+ 1.0 1000 0.0 | 8.0 [8,8] | 1.00 1.00 | 1.00 | 8.0 | 10 | 0.0 | 1.00 | 1.00 / 1.00
+ 1.0 1000 0.5 | 2.3 [2,3] | 1.00 0.31 | 1.00 | 6.3 | 7 | 0.0 | 0.00 | 0.84 / 0.91
+ 1.0 1000 0.9 | 0.0 [0,0] | 1.00 0.11 | nan | 0.7 | 2 | 0.0 | 0.00 | 0.93 / 0.98
+ 2.0   30 0.0 | 0.0 [0,0] | 1.00 0.10 | nan | 0.3 | 1 | 0.3 | 0.00 | 0.00 / 0.92
+ 2.0   30 0.5 | 0.0 [0,0] | 1.00 0.10 | nan | 0.0 | 1 | 0.0 | 0.00 | 0.67 / 0.97
+ 2.0   30 0.9 | 0.0 [0,0] | 1.00 0.10 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 0.98
+ 2.0  100 0.0 | 0.0 [0,0] | 1.00 0.17 | 1.00 | 4.3 | 3 | 0.0 | 0.00 | 0.17 / 0.71
+ 2.0  100 0.5 | 0.0 [0,0] | 1.00 0.10 | nan | 0.0 | 1 | 0.0 | 0.00 | 0.00 / 0.98
+ 2.0  100 0.9 | 0.0 [0,0] | 1.00 0.10 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 1.00
+ 2.0  300 0.0 | 6.0 [6,6] | 1.00 0.68 | 1.00 | 8.0 | 10 | 0.0 | 0.17 | 0.62 / 0.63
+ 2.0  300 0.5 | 0.0 [0,0] | 1.00 0.10 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 1.00
+ 2.0  300 0.9 | 0.0 [0,0] | 1.00 0.10 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 1.00
+ 2.0 1000 0.0 | 7.0 [6,8] | 1.00 0.90 | 1.00 | 9.0 | 10 | 0.0 | 0.83 | 0.79 / 0.81
+ 2.0 1000 0.5 | 0.0 [0,0] | 1.00 0.10 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 1.00
+ 2.0 1000 0.9 | 0.0 [0,0] | 1.00 0.10 | nan | 0.0 | 1 | 0.0 | 0.00 | nan / 1.00
+
+WORLD 1. Sign agreement below 1 in a best match, by arm: worlds with any, of 108; and the lowest module value.
+local_peaks n: 50 worlds; lowest 0.50; 775 module values reported; 2 best matches of precision 1 with a sign wrong
+local_peaks effective_n: 0 worlds; lowest 1.00; 381 module values reported; 0 best matches of precision 1 with a sign wrong
+every_node n: 51 worlds; lowest 0.50; 791 module values reported; 5 best matches of precision 1 with a sign wrong
+every_node effective_n: 0 worlds; lowest 1.00; 428 module values reported; 0 best matches of precision 1 with a sign wrong
+
+WORLD 1. Sign agreement against the best match's size (all arms pooled): size band, modules, mean agreement.
+(2, 10): 1549 modules, mean 0.993, share at 1.00 0.981
+(11, 20): 157 modules, mean 0.973, share at 1.00 0.911
+(21, 100): 128 modules, mean 0.939, share at 1.00 0.766
+(101, 600): 541 modules, mean 0.875, share at 1.00 0.455
+
+WORLD 1. Flip pass limit reached, any arm: 0 ; every module connected: True
+
+WORLD 1. Seeds: local_peaks against every_node at c = 0, floor n: recovered, modules >= 2, spurious >= 2, seeds.
+0.5 30 | local_peaks: rec 7.3, >=2 8.3, spur>=2 0.3, matched 7.7, seeds 83, distinct 73 || every_node: rec 7.7, >=2 10.7, spur>=2 1.3, matched 8.7, seeds 600, distinct 532
+0.5 100 | local_peaks: rec 8.0, >=2 8.0, spur>=2 0.0, matched 8.0, seeds 84, distinct 73 || every_node: rec 8.0, >=2 8.3, spur>=2 0.3, matched 8.0, seeds 600, distinct 530
+0.5 300 | local_peaks: rec 8.0, >=2 8.3, spur>=2 0.3, matched 8.0, seeds 84, distinct 74 || every_node: rec 8.0, >=2 8.3, spur>=2 0.3, matched 8.0, seeds 600, distinct 530
+0.5 1000 | local_peaks: rec 8.0, >=2 7.3, spur>=2 0.0, matched 7.3, seeds 79, distinct 69 || every_node: rec 8.0, >=2 8.3, spur>=2 1.0, matched 7.3, seeds 600, distinct 528
+1.0 30 | local_peaks: rec 3.3, >=2 7.7, spur>=2 0.0, matched 3.3, seeds 81, distinct 79 || every_node: rec 4.7, >=2 10.3, spur>=2 0.0, matched 4.7, seeds 600, distinct 577
+1.0 100 | local_peaks: rec 8.0, >=2 8.7, spur>=2 0.0, matched 8.3, seeds 80, distinct 71 || every_node: rec 8.0, >=2 9.0, spur>=2 0.3, matched 8.3, seeds 600, distinct 535
+1.0 300 | local_peaks: rec 7.7, >=2 7.7, spur>=2 0.0, matched 7.7, seeds 82, distinct 69 || every_node: rec 8.0, >=2 8.3, spur>=2 0.3, matched 8.0, seeds 600, distinct 530
+1.0 1000 | local_peaks: rec 8.0, >=2 8.0, spur>=2 0.0, matched 8.0, seeds 78, distinct 67 || every_node: rec 8.0, >=2 8.7, spur>=2 0.7, matched 8.0, seeds 600, distinct 529
+2.0 30 | local_peaks: rec 0.0, >=2 1.0, spur>=2 0.3, matched 0.0, seeds 84, distinct 84 || every_node: rec 0.0, >=2 1.7, spur>=2 1.0, matched 0.0, seeds 600, distinct 598
+2.0 100 | local_peaks: rec 0.7, >=2 3.7, spur>=2 0.0, matched 0.7, seeds 83, distinct 83 || every_node: rec 1.0, >=2 6.7, spur>=2 0.7, matched 1.0, seeds 600, distinct 593
+2.0 300 | local_peaks: rec 7.0, >=2 8.3, spur>=2 0.3, matched 7.0, seeds 85, distinct 79 || every_node: rec 7.3, >=2 11.0, spur>=2 1.0, matched 7.3, seeds 600, distinct 555
+2.0 1000 | local_peaks: rec 7.0, >=2 7.3, spur>=2 0.3, matched 7.0, seeds 81, distinct 72 || every_node: rec 8.0, >=2 8.3, spur>=2 0.3, matched 8.0, seeds 600, distinct 535
+
+WORLD 1. Effective n (participation ratio) by noise, n, c: mean over seeds; and N n / (N + n) for N = 600.
+ 0.5   30 0.0 | effective n    20.3 | N n/(N+n)   28.6
+ 0.5   30 0.5 | effective n    10.1 | N n/(N+n)   28.6
+ 0.5   30 0.9 | effective n     4.9 | N n/(N+n)   28.6
+ 0.5  100 0.0 | effective n    39.2 | N n/(N+n)   85.7
+ 0.5  100 0.5 | effective n    13.8 | N n/(N+n)   85.7
+ 0.5  100 0.9 | effective n     5.7 | N n/(N+n)   85.7
+ 0.5  300 0.0 | effective n    47.4 | N n/(N+n)  200.0
+ 0.5  300 0.5 | effective n    14.2 | N n/(N+n)  200.0
+ 0.5  300 0.9 | effective n     5.7 | N n/(N+n)  200.0
+ 0.5 1000 0.0 | effective n    59.6 | N n/(N+n)  375.0
+ 0.5 1000 0.5 | effective n    16.1 | N n/(N+n)  375.0
+ 0.5 1000 0.9 | effective n     5.8 | N n/(N+n)  375.0
+ 1.0   30 0.0 | effective n    27.4 | N n/(N+n)   28.6
+ 1.0   30 0.5 | effective n    11.6 | N n/(N+n)   28.6
+ 1.0   30 0.9 | effective n     5.4 | N n/(N+n)   28.6
+ 1.0  100 0.0 | effective n    73.9 | N n/(N+n)   85.7
+ 1.0  100 0.5 | effective n    16.0 | N n/(N+n)   85.7
+ 1.0  100 0.9 | effective n     5.9 | N n/(N+n)   85.7
+ 1.0  300 0.0 | effective n   147.2 | N n/(N+n)  200.0
+ 1.0  300 0.5 | effective n    17.6 | N n/(N+n)  200.0
+ 1.0  300 0.9 | effective n     5.9 | N n/(N+n)  200.0
+ 1.0 1000 0.0 | effective n   219.6 | N n/(N+n)  375.0
+ 1.0 1000 0.5 | effective n    18.4 | N n/(N+n)  375.0
+ 1.0 1000 0.9 | effective n     6.0 | N n/(N+n)  375.0
+ 2.0   30 0.0 | effective n    28.5 | N n/(N+n)   28.6
+ 2.0   30 0.5 | effective n    12.5 | N n/(N+n)   28.6
+ 2.0   30 0.9 | effective n     5.3 | N n/(N+n)   28.6
+ 2.0  100 0.0 | effective n    84.9 | N n/(N+n)   85.7
+ 2.0  100 0.5 | effective n    16.9 | N n/(N+n)   85.7
+ 2.0  100 0.9 | effective n     5.9 | N n/(N+n)   85.7
+ 2.0  300 0.0 | effective n   193.8 | N n/(N+n)  200.0
+ 2.0  300 0.5 | effective n    18.4 | N n/(N+n)  200.0
+ 2.0  300 0.9 | effective n     6.0 | N n/(N+n)  200.0
+ 2.0 1000 0.0 | effective n   355.3 | N n/(N+n)  375.0
+ 2.0 1000 0.5 | effective n    19.3 | N n/(N+n)  375.0
+ 2.0 1000 0.9 | effective n     6.1 | N n/(N+n)  375.0
+
+
+WORLD 2. Planted modules recovered (Jaccard >= 0.5) of 8 [min,max over seeds]; best-match Jaccard; precision; recall;
+modules kept; mean size; largest.
+
+-- seeds local_peaks, floor n, pruning none
+kappa 1 P  300 | rec 2.3 [1,3] | J 0.38 | prec 0.52 | rec 0.58 | kept 74.3 | size 10.9 | largest 23 | sign 0.92
+kappa 1 P 1000 | rec 2.0 [1,3] | J 0.37 | prec 0.46 | rec 0.65 | kept 64.0 | size 19.6 | largest 35 | sign 0.86
+kappa 2 P  300 | rec 4.0 [3,6] | J 0.49 | prec 0.68 | rec 0.63 | kept 82.3 | size 6.9 | largest 17 | sign 0.97
+kappa 2 P 1000 | rec 3.7 [3,5] | J 0.48 | prec 0.58 | rec 0.75 | kept 78.7 | size 10.2 | largest 23 | sign 0.92
+kappa 4 P  300 | rec 6.0 [5,7] | J 0.56 | prec 0.82 | rec 0.63 | kept 81.7 | size 3.7 | largest 14 | sign 0.99
+kappa 4 P 1000 | rec 6.3 [5,7] | J 0.61 | prec 0.74 | rec 0.75 | kept 85.0 | size 4.7 | largest 16 | sign 0.91
+
+-- seeds local_peaks, floor n, pruning description_length
+kappa 1 P  300 | rec 0.7 [0,1] | J 0.19 | prec 0.30 | rec 0.27 | kept 5.7 | size 8.7 | largest 11 | sign 0.95
+kappa 1 P 1000 | rec 1.7 [1,3] | J 0.34 | prec 0.43 | rec 0.60 | kept 7.7 | size 14.9 | largest 22 | sign 0.89
+kappa 2 P  300 | rec 2.3 [2,3] | J 0.27 | prec 0.43 | rec 0.34 | kept 6.7 | size 7.0 | largest 12 | sign 1.00
+kappa 2 P 1000 | rec 3.0 [2,4] | J 0.44 | prec 0.54 | rec 0.70 | kept 9.7 | size 11.8 | largest 21 | sign 0.96
+kappa 4 P  300 | rec 2.0 [2,2] | J 0.23 | prec 0.37 | rec 0.25 | kept 8.7 | size 3.8 | largest 8 | sign 0.98
+kappa 4 P 1000 | rec 5.7 [4,7] | J 0.52 | prec 0.64 | rec 0.66 | kept 12.7 | size 6.6 | largest 15 | sign 0.97
+
+-- seeds local_peaks, floor effective_n, pruning none
+kappa 1 P  300 | rec 1.0 [0,2] | J 0.37 | prec 0.60 | rec 0.49 | kept 79.0 | size 7.9 | largest 15 | sign 0.93
+kappa 1 P 1000 | rec 1.3 [0,2] | J 0.35 | prec 0.57 | rec 0.47 | kept 77.0 | size 8.2 | largest 15 | sign 0.89
+kappa 2 P  300 | rec 4.0 [3,5] | J 0.47 | prec 0.75 | rec 0.55 | kept 83.3 | size 5.1 | largest 11 | sign 0.98
+kappa 2 P 1000 | rec 3.7 [3,4] | J 0.45 | prec 0.70 | rec 0.55 | kept 84.3 | size 5.2 | largest 12 | sign 0.93
+kappa 4 P  300 | rec 5.3 [4,6] | J 0.52 | prec 0.86 | rec 0.57 | kept 82.0 | size 3.2 | largest 10 | sign 1.00
+kappa 4 P 1000 | rec 6.0 [6,6] | J 0.53 | prec 0.85 | rec 0.57 | kept 86.0 | size 2.0 | largest 11 | sign 0.94
+
+-- seeds local_peaks, floor effective_n, pruning description_length
+kappa 1 P  300 | rec 0.7 [0,1] | J 0.23 | prec 0.40 | rec 0.30 | kept 7.3 | size 7.5 | largest 10 | sign 0.95
+kappa 1 P 1000 | rec 1.3 [0,2] | J 0.31 | prec 0.55 | rec 0.40 | kept 12.3 | size 7.3 | largest 11 | sign 0.94
+kappa 2 P  300 | rec 2.3 [2,3] | J 0.33 | prec 0.61 | rec 0.38 | kept 8.0 | size 5.5 | largest 10 | sign 0.98
+kappa 2 P 1000 | rec 3.7 [3,4] | J 0.42 | prec 0.63 | rec 0.51 | kept 12.7 | size 6.3 | largest 12 | sign 0.97
+kappa 4 P  300 | rec 2.3 [1,3] | J 0.28 | prec 0.51 | rec 0.30 | kept 9.3 | size 3.7 | largest 9 | sign 1.00
+kappa 4 P 1000 | rec 5.7 [5,6] | J 0.50 | prec 0.79 | rec 0.54 | kept 14.7 | size 4.2 | largest 11 | sign 0.96
+
+-- seeds every_node, floor n, pruning none
+kappa 1 P  300 | rec 2.7 [1,4] | J 0.42 | prec 0.55 | rec 0.63 | kept 166.0 | size 11.0 | largest 23 | sign 0.95
+kappa 1 P 1000 | rec 2.7 [2,3] | J 0.39 | prec 0.47 | rec 0.70 | kept 136.7 | size 20.4 | largest 37 | sign 0.85
+kappa 2 P  300 | rec 5.0 [4,6] | J 0.56 | prec 0.70 | rec 0.73 | kept 246.0 | size 6.7 | largest 17 | sign 0.95
+kappa 2 P 1000 | rec 4.7 [4,6] | J 0.53 | prec 0.61 | rec 0.82 | kept 196.0 | size 10.6 | largest 26 | sign 0.91
+kappa 4 P  300 | rec 7.0 [6,8] | J 0.66 | prec 0.87 | rec 0.74 | kept 406.7 | size 2.8 | largest 15 | sign 0.96
+kappa 4 P 1000 | rec 6.7 [6,7] | J 0.67 | prec 0.81 | rec 0.81 | kept 380.7 | size 3.5 | largest 18 | sign 0.92
+
+-- seeds every_node, floor n, pruning description_length
+kappa 1 P  300 | rec 0.7 [0,2] | J 0.25 | prec 0.39 | rec 0.37 | kept 6.3 | size 9.4 | largest 14 | sign 0.94
+kappa 1 P 1000 | rec 2.0 [1,3] | J 0.34 | prec 0.42 | rec 0.61 | kept 8.0 | size 15.7 | largest 21 | sign 0.88
+kappa 2 P  300 | rec 2.7 [2,3] | J 0.33 | prec 0.45 | rec 0.44 | kept 8.0 | size 7.4 | largest 13 | sign 0.98
+kappa 2 P 1000 | rec 4.0 [3,5] | J 0.49 | prec 0.56 | rec 0.80 | kept 8.3 | size 13.8 | largest 22 | sign 0.91
+kappa 4 P  300 | rec 1.0 [0,2] | J 0.15 | prec 0.24 | rec 0.15 | kept 18.7 | size 1.7 | largest 9 | sign 0.96
+kappa 4 P 1000 | rec 3.3 [1,5] | J 0.34 | prec 0.40 | rec 0.47 | kept 58.7 | size 2.1 | largest 13 | sign 0.97
+
+-- seeds every_node, floor effective_n, pruning none
+kappa 1 P  300 | rec 1.3 [0,3] | J 0.41 | prec 0.65 | rec 0.53 | kept 199.7 | size 7.9 | largest 16 | sign 0.95
+kappa 1 P 1000 | rec 2.0 [1,3] | J 0.40 | prec 0.64 | rec 0.53 | kept 188.3 | size 8.3 | largest 17 | sign 0.90
+kappa 2 P  300 | rec 5.3 [5,6] | J 0.54 | prec 0.77 | rec 0.65 | kept 298.0 | size 4.4 | largest 15 | sign 0.96
+kappa 2 P 1000 | rec 6.7 [6,7] | J 0.58 | prec 0.79 | rec 0.70 | kept 287.3 | size 4.7 | largest 15 | sign 0.95
+kappa 4 P  300 | rec 6.0 [5,7] | J 0.61 | prec 0.89 | rec 0.66 | kept 425.3 | size 2.5 | largest 13 | sign 0.98
+kappa 4 P 1000 | rec 7.3 [7,8] | J 0.68 | prec 0.94 | rec 0.73 | kept 519.7 | size 1.4 | largest 13 | sign 0.93
+
+-- seeds every_node, floor effective_n, pruning description_length
+kappa 1 P  300 | rec 0.7 [0,1] | J 0.26 | prec 0.47 | rec 0.35 | kept 7.3 | size 7.6 | largest 11 | sign 0.99
+kappa 1 P 1000 | rec 1.3 [1,2] | J 0.36 | prec 0.60 | rec 0.48 | kept 12.0 | size 7.5 | largest 13 | sign 0.99
+kappa 2 P  300 | rec 2.0 [1,3] | J 0.28 | prec 0.41 | rec 0.35 | kept 11.3 | size 3.8 | largest 10 | sign 0.97
+kappa 2 P 1000 | rec 4.7 [4,6] | J 0.49 | prec 0.69 | rec 0.60 | kept 22.7 | size 4.5 | largest 13 | sign 0.96
+kappa 4 P  300 | rec 0.7 [0,2] | J 0.12 | prec 0.22 | rec 0.13 | kept 22.0 | size 1.5 | largest 6 | sign 1.00
+kappa 4 P 1000 | rec 2.0 [1,4] | J 0.21 | prec 0.29 | rec 0.26 | kept 79.3 | size 1.3 | largest 12 | sign 1.00
+
+WORLD 2. Test AUROC, mean over 8 symptoms; differences paired within a world (9 worlds per kappa: 3 seeds x ... per cell 3):
+grown - random, grown - true, per cell: mean over seeds [each seed's value].
+
+-- seeds local_peaks, floor n, pruning none
+kappa 1 P  300 | grown 0.712 true 0.781 random 0.685 | grown-random +0.027 [+0.048, +0.011, +0.021] | grown-true -0.069
+kappa 1 P 1000 | grown 0.718 true 0.786 random 0.697 | grown-random +0.021 [-0.003, +0.008, +0.058] | grown-true -0.068
+kappa 2 P  300 | grown 0.717 true 0.780 random 0.693 | grown-random +0.024 [+0.034, +0.022, +0.016] | grown-true -0.063
+kappa 2 P 1000 | grown 0.739 true 0.782 random 0.722 | grown-random +0.017 [-0.006, +0.005, +0.050] | grown-true -0.044
+kappa 4 P  300 | grown 0.703 true 0.773 random 0.691 | grown-random +0.012 [+0.033, +0.024, -0.021] | grown-true -0.070
+kappa 4 P 1000 | grown 0.724 true 0.779 random 0.704 | grown-random +0.021 [+0.036, +0.034, -0.007] | grown-true -0.054
+
+-- seeds local_peaks, floor n, pruning description_length
+kappa 1 P  300 | grown 0.633 true 0.781 random 0.560 | grown-random +0.073 [+0.071, +0.094, +0.053] | grown-true -0.148
+kappa 1 P 1000 | grown 0.685 true 0.786 random 0.610 | grown-random +0.075 [+0.091, +0.080, +0.054] | grown-true -0.100
+kappa 2 P  300 | grown 0.634 true 0.780 random 0.541 | grown-random +0.092 [+0.087, +0.068, +0.122] | grown-true -0.146
+kappa 2 P 1000 | grown 0.728 true 0.782 random 0.585 | grown-random +0.143 [+0.158, +0.129, +0.144] | grown-true -0.054
+kappa 4 P  300 | grown 0.635 true 0.773 random 0.574 | grown-random +0.061 [+0.049, +0.080, +0.054] | grown-true -0.138
+kappa 4 P 1000 | grown 0.722 true 0.779 random 0.590 | grown-random +0.133 [+0.160, +0.132, +0.105] | grown-true -0.056
+
+-- seeds local_peaks, floor effective_n, pruning none
+kappa 1 P  300 | grown 0.713 true 0.781 random 0.686 | grown-random +0.027 [+0.024, +0.046, +0.011] | grown-true -0.068
+kappa 1 P 1000 | grown 0.719 true 0.786 random 0.722 | grown-random -0.002 [+0.003, -0.027, +0.018] | grown-true -0.067
+kappa 2 P  300 | grown 0.720 true 0.780 random 0.695 | grown-random +0.025 [+0.027, +0.052, -0.002] | grown-true -0.059
+kappa 2 P 1000 | grown 0.730 true 0.782 random 0.710 | grown-random +0.020 [-0.009, +0.049, +0.021] | grown-true -0.052
+kappa 4 P  300 | grown 0.714 true 0.773 random 0.670 | grown-random +0.044 [+0.068, +0.047, +0.015] | grown-true -0.059
+kappa 4 P 1000 | grown 0.714 true 0.779 random 0.698 | grown-random +0.016 [+0.024, -0.011, +0.035] | grown-true -0.065
+
+-- seeds local_peaks, floor effective_n, pruning description_length
+kappa 1 P  300 | grown 0.665 true 0.781 random 0.556 | grown-random +0.109 [+0.115, +0.092, +0.120] | grown-true -0.116
+kappa 1 P 1000 | grown 0.701 true 0.786 random 0.594 | grown-random +0.108 [+0.099, +0.087, +0.137] | grown-true -0.084
+kappa 2 P  300 | grown 0.669 true 0.780 random 0.564 | grown-random +0.104 [+0.092, +0.120, +0.101] | grown-true -0.111
+kappa 2 P 1000 | grown 0.715 true 0.782 random 0.577 | grown-random +0.138 [+0.154, +0.132, +0.127] | grown-true -0.068
+kappa 4 P  300 | grown 0.658 true 0.773 random 0.534 | grown-random +0.125 [+0.151, +0.140, +0.083] | grown-true -0.114
+kappa 4 P 1000 | grown 0.710 true 0.779 random 0.598 | grown-random +0.112 [+0.130, +0.051, +0.154] | grown-true -0.069
+
+-- seeds every_node, floor n, pruning none
+kappa 1 P  300 | grown 0.721 true 0.781 random 0.718 | grown-random +0.003 [+0.009, +0.002, -0.002] | grown-true -0.060
+kappa 1 P 1000 | grown 0.720 true 0.786 random 0.719 | grown-random +0.001 [-0.003, -0.009, +0.015] | grown-true -0.066
+kappa 2 P  300 | grown 0.716 true 0.780 random 0.717 | grown-random -0.001 [-0.028, +0.032, -0.007] | grown-true -0.064
+kappa 2 P 1000 | grown 0.746 true 0.782 random 0.744 | grown-random +0.002 [-0.010, -0.010, +0.026] | grown-true -0.037
+kappa 4 P  300 | grown 0.713 true 0.773 random 0.704 | grown-random +0.009 [+0.012, +0.014, +0.002] | grown-true -0.060
+kappa 4 P 1000 | grown 0.717 true 0.779 random 0.717 | grown-random +0.000 [-0.013, -0.000, +0.015] | grown-true -0.061
+
+-- seeds every_node, floor n, pruning description_length
+kappa 1 P  300 | grown 0.648 true 0.781 random 0.560 | grown-random +0.088 [+0.136, +0.086, +0.043] | grown-true -0.133
+kappa 1 P 1000 | grown 0.696 true 0.786 random 0.620 | grown-random +0.076 [+0.040, +0.060, +0.128] | grown-true -0.090
+kappa 2 P  300 | grown 0.650 true 0.780 random 0.597 | grown-random +0.053 [+0.037, +0.067, +0.056] | grown-true -0.129
+kappa 2 P 1000 | grown 0.726 true 0.782 random 0.594 | grown-random +0.133 [+0.148, +0.094, +0.156] | grown-true -0.056
+kappa 4 P  300 | grown 0.644 true 0.773 random 0.597 | grown-random +0.047 [+0.016, +0.083, +0.044] | grown-true -0.129
+kappa 4 P 1000 | grown 0.707 true 0.779 random 0.642 | grown-random +0.064 [+0.023, +0.034, +0.136] | grown-true -0.072
+
+-- seeds every_node, floor effective_n, pruning none
+kappa 1 P  300 | grown 0.722 true 0.781 random 0.741 | grown-random -0.019 [-0.011, -0.017, -0.029] | grown-true -0.059
+kappa 1 P 1000 | grown 0.737 true 0.786 random 0.738 | grown-random -0.001 [+0.010, -0.004, -0.010] | grown-true -0.049
+kappa 2 P  300 | grown 0.719 true 0.780 random 0.719 | grown-random -0.000 [-0.009, +0.010, -0.002] | grown-true -0.061
+kappa 2 P 1000 | grown 0.748 true 0.782 random 0.739 | grown-random +0.009 [+0.011, +0.012, +0.003] | grown-true -0.035
+kappa 4 P  300 | grown 0.705 true 0.773 random 0.697 | grown-random +0.008 [+0.008, +0.011, +0.005] | grown-true -0.068
+kappa 4 P 1000 | grown 0.704 true 0.779 random 0.692 | grown-random +0.013 [+0.013, +0.013, +0.012] | grown-true -0.074
+
+-- seeds every_node, floor effective_n, pruning description_length
+kappa 1 P  300 | grown 0.674 true 0.781 random 0.535 | grown-random +0.139 [+0.130, +0.117, +0.170] | grown-true -0.107
+kappa 1 P 1000 | grown 0.722 true 0.786 random 0.625 | grown-random +0.096 [+0.102, +0.064, +0.123] | grown-true -0.064
+kappa 2 P  300 | grown 0.673 true 0.780 random 0.564 | grown-random +0.109 [+0.102, +0.132, +0.094] | grown-true -0.106
+kappa 2 P 1000 | grown 0.737 true 0.782 random 0.617 | grown-random +0.120 [+0.075, +0.158, +0.128] | grown-true -0.045
+kappa 4 P  300 | grown 0.643 true 0.773 random 0.591 | grown-random +0.052 [+0.068, +0.031, +0.055] | grown-true -0.130
+kappa 4 P 1000 | grown 0.720 true 0.779 random 0.673 | grown-random +0.046 [+0.059, +0.005, +0.075] | grown-true -0.059
+
+WORLD 2. grown - random pooled over the 18 worlds, by arm: mean, sd of the 18 differences, worlds with grown > random.
+local_peaks           n               none: +0.020 (sd 0.022), 14 of 18; by kappa 1: +0.024, 2: +0.020, 4: +0.016
+local_peaks           n description_length: +0.096 (sd 0.037), 18 of 18; by kappa 1: +0.074, 2: +0.118, 4: +0.097
+local_peaks effective_n               none: +0.021 (sd 0.025), 14 of 18; by kappa 1: +0.012, 2: +0.023, 4: +0.030
+local_peaks effective_n description_length: +0.116 (sd 0.028), 18 of 18; by kappa 1: +0.108, 2: +0.121, 4: +0.118
+ every_node           n               none: +0.002 (sd 0.015), 9 of 18; by kappa 1: +0.002, 2: +0.001, 4: +0.005
+ every_node           n description_length: +0.077 (sd 0.046), 18 of 18; by kappa 1: +0.082, 2: +0.093, 4: +0.056
+ every_node effective_n               none: +0.001 (sd 0.012), 11 of 18; by kappa 1: -0.010, 2: +0.004, 4: +0.010
+ every_node effective_n description_length: +0.094 (sd 0.043), 18 of 18; by kappa 1: +0.118, 2: +0.115, 4: +0.049
+
+WORLD 2. The pruning: modules before, kept, removals; gain and cost (bits) of the removed and sizes kept.
+-- seeds local_peaks, floor n
+kappa 1 P  300 | before 74 kept 5.7 | removed gain median 1.7 max 134.7 bits; cost median 102 | kept: one-node 0.0, mean size 8.7, spurious 0.7, recovered 0.7
+kappa 1 P 1000 | before 64 kept 7.7 | removed gain median 5.4 max 155.7 bits; cost median 185 | kept: one-node 0.0, mean size 14.9, spurious 0.3, recovered 1.7
+kappa 2 P  300 | before 82 kept 6.7 | removed gain median 2.2 max 83.4 bits; cost median 55 | kept: one-node 0.0, mean size 7.0, spurious 1.3, recovered 2.3
+kappa 2 P 1000 | before 79 kept 9.7 | removed gain median 3.6 max 85.6 bits; cost median 83 | kept: one-node 0.0, mean size 11.8, spurious 1.7, recovered 3.0
+kappa 4 P  300 | before 82 kept 8.7 | removed gain median 1.7 max 118.4 bits; cost median 28 | kept: one-node 2.7, mean size 3.8, spurious 4.7, recovered 2.0
+kappa 4 P 1000 | before 85 kept 12.7 | removed gain median 2.9 max 76.5 bits; cost median 37 | kept: one-node 3.3, mean size 6.6, spurious 5.3, recovered 5.7
+-- seeds local_peaks, floor effective_n
+kappa 1 P  300 | before 79 kept 7.3 | removed gain median 1.5 max 79.3 bits; cost median 74 | kept: one-node 0.0, mean size 7.5, spurious 0.3, recovered 0.7
+kappa 1 P 1000 | before 77 kept 12.3 | removed gain median 2.9 max 91.2 bits; cost median 74 | kept: one-node 0.0, mean size 7.3, spurious 1.0, recovered 1.3
+kappa 2 P  300 | before 83 kept 8.0 | removed gain median 1.8 max 64.4 bits; cost median 46 | kept: one-node 0.3, mean size 5.5, spurious 1.3, recovered 2.3
+kappa 2 P 1000 | before 84 kept 12.7 | removed gain median 1.8 max 81.6 bits; cost median 46 | kept: one-node 0.7, mean size 6.3, spurious 3.3, recovered 3.7
+kappa 4 P  300 | before 82 kept 9.3 | removed gain median 1.3 max 47.3 bits; cost median 28 | kept: one-node 3.3, mean size 3.7, spurious 4.0, recovered 2.3
+kappa 4 P 1000 | before 86 kept 14.7 | removed gain median 1.4 max 51.4 bits; cost median 9 | kept: one-node 7.0, mean size 4.2, spurious 7.0, recovered 5.7
+-- seeds every_node, floor n
+kappa 1 P  300 | before 166 kept 6.3 | removed gain median 1.1 max 160.0 bits; cost median 102 | kept: one-node 0.0, mean size 9.4, spurious 0.3, recovered 0.7
+kappa 1 P 1000 | before 137 kept 8.0 | removed gain median 3.0 max 148.6 bits; cost median 185 | kept: one-node 0.0, mean size 15.7, spurious 0.3, recovered 2.0
+kappa 2 P  300 | before 246 kept 8.0 | removed gain median 1.3 max 73.3 bits; cost median 55 | kept: one-node 1.7, mean size 7.4, spurious 2.3, recovered 2.7
+kappa 2 P 1000 | before 196 kept 8.3 | removed gain median 2.6 max 58.9 bits; cost median 92 | kept: one-node 0.0, mean size 13.8, spurious 0.0, recovered 4.0
+kappa 4 P  300 | before 407 kept 18.7 | removed gain median 0.7 max 72.1 bits; cost median 18 | kept: one-node 15.0, mean size 1.7, spurious 16.3, recovered 1.0
+kappa 4 P 1000 | before 381 kept 58.7 | removed gain median 1.9 max 79.6 bits; cost median 23 | kept: one-node 54.3, mean size 2.1, spurious 54.3, recovered 3.3
+-- seeds every_node, floor effective_n
+kappa 1 P  300 | before 200 kept 7.3 | removed gain median 0.9 max 78.9 bits; cost median 74 | kept: one-node 0.0, mean size 7.6, spurious 0.3, recovered 0.7
+kappa 1 P 1000 | before 188 kept 12.0 | removed gain median 2.0 max 65.7 bits; cost median 74 | kept: one-node 0.3, mean size 7.5, spurious 0.7, recovered 1.3
+kappa 2 P  300 | before 298 kept 11.3 | removed gain median 0.9 max 44.4 bits; cost median 37 | kept: one-node 6.0, mean size 3.8, spurious 7.0, recovered 2.0
+kappa 2 P 1000 | before 287 kept 22.7 | removed gain median 1.6 max 81.0 bits; cost median 46 | kept: one-node 14.0, mean size 4.5, spurious 14.3, recovered 4.7
+kappa 4 P  300 | before 425 kept 22.0 | removed gain median 0.7 max 65.2 bits; cost median 18 | kept: one-node 19.3, mean size 1.5, spurious 20.0, recovered 0.7
+kappa 4 P 1000 | before 520 kept 79.3 | removed gain median 1.2 max 68.3 bits; cost median 9 | kept: one-node 77.0, mean size 1.3, spurious 77.0, recovered 2.0
+
+WORLD 2. The control: true modules kept by the pruning, per world (seed order), and cost of a 10-member module with one link.
+kappa 1 P  300 | kept [6, 5, 7] | cost 96.4 bits = 0.321 bits per training perturbation
+kappa 1 P 1000 | kept [8, 8, 8] | cost 97.3 bits = 0.097 bits per training perturbation
+kappa 2 P  300 | kept [7, 7, 7] | cost 96.4 bits = 0.321 bits per training perturbation
+kappa 2 P 1000 | kept [8, 8, 8] | cost 97.3 bits = 0.097 bits per training perturbation
+kappa 4 P  300 | kept [6, 6, 8] | cost 96.4 bits = 0.321 bits per training perturbation
+kappa 4 P 1000 | kept [8, 8, 8] | cost 97.3 bits = 0.097 bits per training perturbation
+
+WORLD 2. Resample agreement (no pruning): modules / planted, mean over seeds.
+-- local_peaks n: k1 P300: 0.60/0.53; k1 P1000: 0.58/0.49; k2 P300: 0.54/0.54; k2 P1000: 0.61/0.62; k4 P300: 0.44/0.59; k4 P1000: 0.47/0.61
+-- local_peaks effective_n: k1 P300: 0.58/0.49; k1 P1000: 0.64/0.49; k2 P300: 0.46/0.49; k2 P1000: 0.51/0.55; k4 P300: 0.43/0.54; k4 P1000: 0.35/0.58
+-- every_node n: k1 P300: 0.65/0.59; k1 P1000: 0.62/0.53; k2 P300: 0.64/0.60; k2 P1000: 0.68/0.65; k4 P300: 0.59/0.62; k4 P1000: 0.62/0.72
+-- every_node effective_n: k1 P300: 0.67/0.56; k1 P1000: 0.75/0.56; k2 P300: 0.59/0.57; k2 P1000: 0.67/0.66; k4 P300: 0.58/0.60; k4 P1000: 0.45/0.68
+
+
+EXTRAS. World 1, best matches of precision 1 with a sign wrong: cell, seed, arm, module, size, agreement.
+1.0 100 0.9 1 every_node n 7 2 0.5
+1.0 100 0.9 2 local_peaks n 6 4 0.75
+1.0 100 0.9 2 every_node n 6 4 0.75
+2.0 30 0.9 1 local_peaks n 4 3 0.67
+2.0 30 0.9 1 every_node n 4 3 0.67
+2.0 30 0.9 2 every_node n 1 3 0.67
+2.0 30 0.9 2 every_node n 7 2 0.5
+
+EXTRAS. World 1 at c = 0: planted modules of a sharing pair (modules 0 to 3) whose best match has 15 or more members,
+that is, the pair grown as one module; of 12 per cell (4 modules, 3 seeds), by arm.
+(0.5, 30) {('local_peaks', 'n'): 1, ('local_peaks', 'effective_n'): 0, ('every_node', 'n'): 1, ('every_node', 'effective_n'): 0}
+(0.5, 100) {('local_peaks', 'n'): 0, ('local_peaks', 'effective_n'): 0, ('every_node', 'n'): 0, ('every_node', 'effective_n'): 0}
+(0.5, 300) {('local_peaks', 'n'): 0, ('local_peaks', 'effective_n'): 0, ('every_node', 'n'): 0, ('every_node', 'effective_n'): 0}
+(0.5, 1000) {('local_peaks', 'n'): 7, ('local_peaks', 'effective_n'): 0, ('every_node', 'n'): 7, ('every_node', 'effective_n'): 0}
+(1.0, 30) {('local_peaks', 'n'): 0, ('local_peaks', 'effective_n'): 0, ('every_node', 'n'): 0, ('every_node', 'effective_n'): 0}
+(1.0, 100) {('local_peaks', 'n'): 0, ('local_peaks', 'effective_n'): 0, ('every_node', 'n'): 0, ('every_node', 'effective_n'): 0}
+(1.0, 300) {('local_peaks', 'n'): 1, ('local_peaks', 'effective_n'): 0, ('every_node', 'n'): 1, ('every_node', 'effective_n'): 0}
+(1.0, 1000) {('local_peaks', 'n'): 1, ('local_peaks', 'effective_n'): 0, ('every_node', 'n'): 1, ('every_node', 'effective_n'): 0}
+(2.0, 30) {('local_peaks', 'n'): 0, ('local_peaks', 'effective_n'): 0, ('every_node', 'n'): 0, ('every_node', 'effective_n'): 0}
+(2.0, 100) {('local_peaks', 'n'): 0, ('local_peaks', 'effective_n'): 0, ('every_node', 'n'): 0, ('every_node', 'effective_n'): 0}
+(2.0, 300) {('local_peaks', 'n'): 0, ('local_peaks', 'effective_n'): 0, ('every_node', 'n'): 0, ('every_node', 'effective_n'): 0}
+(2.0, 1000) {('local_peaks', 'n'): 0, ('local_peaks', 'effective_n'): 0, ('every_node', 'n'): 0, ('every_node', 'effective_n'): 0}
+
+EXTRAS. World 1: shared node in both best matches, c = 0, by n (pooled over noise and seeds; 18 pairs per n), by arm.
+(30, 'every_node', 'effective_n') 0.11
+(30, 'every_node', 'n') 0.17
+(30, 'local_peaks', 'effective_n') 0.22
+(30, 'local_peaks', 'n') 0.28
+(100, 'every_node', 'effective_n') 0.39
+(100, 'every_node', 'n') 0.61
+(100, 'local_peaks', 'effective_n') 0.39
+(100, 'local_peaks', 'n') 0.61
+(300, 'every_node', 'effective_n') 0.67
+(300, 'every_node', 'n') 0.83
+(300, 'local_peaks', 'effective_n') 0.72
+(300, 'local_peaks', 'n') 0.89
+(1000, 'every_node', 'effective_n') 0.94
+(1000, 'every_node', 'n') 1.00
+(1000, 'local_peaks', 'effective_n') 1.00
+(1000, 'local_peaks', 'n') 1.00
+
+EXTRAS. World 2: shared node in both, pooled over the 18 worlds (36 pairs), by arm.
+('every_node', 'effective_n', 'description_length') 0.08
+('every_node', 'effective_n', 'none') 0.06
+('every_node', 'n', 'description_length') 0.19
+('every_node', 'n', 'none') 0.14
+('local_peaks', 'effective_n', 'description_length') 0.11
+('local_peaks', 'effective_n', 'none') 0.06
+('local_peaks', 'n', 'description_length') 0.08
+('local_peaks', 'n', 'none') 0.19
+
+EXTRAS. World 2: planted AUROC and true-module AUROC by kappa (mean over P and seeds).
+1.0 [0.791 0.783]
+2.0 [0.788 0.781]
+4.0 [0.785 0.776]
+
+EXTRAS. World 2: one-node modules before pruning, local_peaks and every_node, floor n: all - two or more.
+1.0 300 [('local_peaks', 'n', 73, 0, 85), ('local_peaks', 'effective_n', 81, 0, 85), ('every_node', 'n', 152, 0, 600), ('every_node', 'effective_n', 191, 1, 600)]
+1.0 1000 [('local_peaks', 'n', 62, 0, 82), ('local_peaks', 'effective_n', 75, 0, 82), ('every_node', 'n', 126, 0, 600), ('every_node', 'effective_n', 180, 0, 600)]
+2.0 300 [('local_peaks', 'n', 84, 1, 86), ('local_peaks', 'effective_n', 84, 5, 86), ('every_node', 'n', 256, 14, 600), ('every_node', 'effective_n', 317, 75, 600)]
+2.0 1000 [('local_peaks', 'n', 74, 0, 82), ('local_peaks', 'effective_n', 80, 4, 82), ('every_node', 'n', 201, 0, 600), ('every_node', 'effective_n', 317, 95, 600)]
+4.0 300 [('local_peaks', 'n', 83, 17, 85), ('local_peaks', 'effective_n', 83, 23, 85), ('every_node', 'n', 419, 141, 600), ('every_node', 'effective_n', 433, 172, 600)]
+4.0 1000 [('local_peaks', 'n', 80, 24, 82), ('local_peaks', 'effective_n', 81, 56, 82), ('every_node', 'n', 430, 274, 600), ('every_node', 'effective_n', 524, 454, 600)]
