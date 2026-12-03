@@ -409,8 +409,8 @@
         "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
+      "checked": "2026-12-03",
+      "checked_at_commit": "25a96ee",
       "partner": "713638b8-497a"
     },
     "15448121-6479": {
@@ -673,7 +673,7 @@
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
       "checked": "2026-12-03",
-      "checked_at_commit": "b27036c"
+      "checked_at_commit": "25a96ee"
     },
     "a2c305c9-428b": {
       "title": "Robustness and exploratory arms, as decided (9.122)",
@@ -779,6 +779,72 @@
       },
       "checked": "2026-12-03",
       "checked_at_commit": "39c7cac"
+    },
+    "e14e5c78-5ab9": {
+      "title": "The planted checks fit the head where the right answer is known: build_world's planted worlds and what each check asks (1 December runs as built, the rerun as ruled), with item 40 (7)'s dynamics pilot as decided",
+      "state": "built_and_decided",
+      "depicts": {
+        "decisions": [
+          "9.158",
+          "9.159",
+          "9.160"
+        ],
+        "files": [
+          "experiments/run_planted_module_readout_test.py",
+          "experiments/run_planted_head_checks.py"
+        ],
+        "items": [
+          "40"
+        ]
+      },
+      "fingerprints": {
+        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.159": "89bcdde81800d46b9c33b01336fe05bf6e0654edc071c53a573466579d10e63c",
+        "decision:9.160": "0f81153768542c9c99cb2e330662e3ac52e92c788e91c0c082ddc01fea4f1739",
+        "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
+        "file:experiments/run_planted_module_readout_test.py": "2a652139bb4a693aba2d846ac4cb17ae91b270facbaed5dfa89d25c7139f3c3a",
+        "file:experiments/run_planted_head_checks.py": "2fcbe67bfe061413f9de32c5863094a0bcd31d8b667f5b2c057e345a2b1f835e"
+      },
+      "checked": "2026-12-03",
+      "checked_at_commit": "25a96ee"
+    },
+    "a644aab5-1739": {
+      "title": "Drug exposure, occupancy and clearance as decided (items 37h, 37i, 37j, 37k, 37m and 40 (1); decision 9.133), with the built drug seeding in one line",
+      "state": "built_and_decided",
+      "depicts": {
+        "decisions": [
+          "9.133"
+        ],
+        "files": [
+          "mechanistic_pathway_learning/evaluation/experiment_data.py",
+          "mechanistic_pathway_learning/evidence/curated_drug_wiring.py",
+          "mechanistic_pathway_learning/graph/drug_entry_nodes.py",
+          "mechanistic_pathway_learning/perturbation/occupancy_calibration.py"
+        ],
+        "items": [
+          "37h",
+          "37i",
+          "37j",
+          "37k",
+          "37m",
+          "40"
+        ]
+      },
+      "fingerprints": {
+        "decision:9.133": "f9b13d8f9cc1c2289677021795dd297bf1f76f4ecc7a272791e6c465547e2561",
+        "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
+        "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
+        "item:37j": "5ff99353307ff5d80b3458a5b847d2f1f1bec623215078a2efdcdcbf77b877e2",
+        "item:37k": "04fa77d675c2aa3f070c3c9332d007e974a84cb1483fc5eab91509486bbfefe2",
+        "item:37m": "1768d4708dea48aeeba85a5381ca1f74384b638208fa48bb724c0fe52e97e230",
+        "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
+        "file:mechanistic_pathway_learning/evaluation/experiment_data.py": "2579cce40046e37a0e49272e617c82c9caa28c326984622671ba3c9e5db867c6",
+        "file:mechanistic_pathway_learning/evidence/curated_drug_wiring.py": "b488df1504f14cbde7c43cafb45dfcf000ef5dbfcced77b7d6976adb4be84d2c",
+        "file:mechanistic_pathway_learning/graph/drug_entry_nodes.py": "c0b9a130c76c017b5e42ee67afeac3b5e1437b7461e17ccae2d4e0bf9badba96",
+        "file:mechanistic_pathway_learning/perturbation/occupancy_calibration.py": "319d78ac1d114b28017c837b572c21dc66051e09133cd221df67663733c1c56c"
+      },
+      "checked": "2026-12-03",
+      "checked_at_commit": "25a96ee"
     }
   },
   "records": {
