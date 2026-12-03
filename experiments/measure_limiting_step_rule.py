@@ -69,8 +69,10 @@ def batch_of_perturbations(data, rows: list[int]) -> tuple[torch.Tensor, torch.T
 
 
 def rounds_until_the_bottleneck_settles(encoder: LinearResponseEncoder, node_index: torch.Tensor, cap: int) -> dict:
-    """The round at which the pass stops changing, and the reach it has gained by each round: a bottleneck that is
-    still growing at the propagation's step count means the rule's ceiling is set by the reach and not by the graph."""
+    """The round at which the pass stops changing, and the reach it has gained by each round. At the steady state the
+    encoder takes the bottleneck over every route (class_bottleneck with rounds None), which is this pass run to the
+    round it stops at; a transient reading at a chosen round takes it over that many rounds, and a bottleneck still
+    growing at that round has its ceiling set by the reach and not by the graph."""
     reach_by_round, previous = [], None
     for rounds in range(1, cap + 1):
         with torch.no_grad():
@@ -91,11 +93,13 @@ def timed(call, repeats: int = TIMED_REPEATS) -> float:
     return (time.perf_counter() - started) / repeats
 
 
-def product_rule_attenuation(encoder: LinearResponseEncoder, node_index: torch.Tensor, rounds: int) -> torch.Tensor:
+def product_rule_attenuation(encoder: LinearResponseEncoder, node_index: torch.Tensor, rounds: int | None = None) -> torch.Tensor:
     """[N, B, K]: the product of the class weights along the route the bottleneck chose, computed by the same
     recurrence with the minimum replaced by multiplication, so the two numbers are comparable route by route. This is
     what the product rule charges a response that travels the widest route; the propagation charges it over every
-    route at once, which is why the fields are compared separately below."""
+    route at once, which is why the fields are compared separately below. rounds None runs the recurrence until it
+    stops changing, over every route as the steady-state bottleneck is taken: a product of weights in [0, 1] gains
+    nothing from a cycle, so the best route is a simple path and num_graph_nodes rounds bound it."""
     with torch.no_grad():
         weights = encoder.cell_class_node_weight
         batch_size, num_classes = node_index.shape[0], weights.shape[1]
@@ -106,7 +110,7 @@ def product_rule_attenuation(encoder: LinearResponseEncoder, node_index: torch.T
         flat = along.reshape(encoder.num_graph_nodes, batch_size * num_classes)
         node_limit = weights[:, None, :].expand(-1, batch_size, -1).reshape(encoder.num_graph_nodes, batch_size * num_classes).contiguous()
         source, target = encoder.bottleneck_edge_source, encoder.bottleneck_edge_target
-        for _ in range(rounds):
+        for _ in range(encoder.num_graph_nodes if rounds is None else rounds):
             arriving = torch.zeros_like(flat)
             for start in range(0, flat.shape[1], 32):
                 arriving[:, start : start + 32] = arriving[:, start : start + 32].index_reduce(
@@ -205,16 +209,18 @@ def main() -> None:
 
     with torch.no_grad():
         product_field = encoders["product"].response(node_index, sign_and_magnitude)
-        product_steps = encoders["product"].propagation_steps_taken
+        product_evaluations = encoders["product"].propagation_steps_taken
         limiting_field = limiting.response(node_index, sign_and_magnitude)
-        limiting_steps = limiting.propagation_steps_taken
-    record["propagation_steps"] = {"product": product_steps, "limiting_step": limiting_steps}
+        limiting_evaluations = limiting.propagation_steps_taken
+    # the root-finder's map evaluations (decision 9.157), which are not rounds of the propagation: the steady state's
+    # bottleneck and the product along its route are taken over every route below, as response() takes the bottleneck
+    record["propagation_map_evaluations"] = {"product": product_evaluations, "limiting_step": limiting_evaluations}
 
     record["settling"] = rounds_until_the_bottleneck_settles(limiting, node_index, arguments.settling_cap)
 
     with torch.no_grad():
-        bottleneck = limiting.class_bottleneck(node_index, rounds=limiting_steps)
-        along_the_route = product_rule_attenuation(limiting, node_index, rounds=limiting_steps)
+        bottleneck = limiting.class_bottleneck(node_index)
+        along_the_route = product_rule_attenuation(limiting, node_index)
     reached = bottleneck > 0
     record["attenuation"] = {
         "nodes_reached_fraction": float(reached.to(torch.float32).mean()),
@@ -250,7 +256,7 @@ def main() -> None:
 
     with torch.no_grad():
         record["seconds"] = {
-            "bottleneck_alone": timed(lambda: limiting.class_bottleneck(node_index, rounds=limiting_steps)),
+            "bottleneck_alone": timed(lambda: limiting.class_bottleneck(node_index)),
             "response_product": timed(lambda: encoders["product"].response(node_index, sign_and_magnitude)),
             "response_limiting_step": timed(lambda: limiting.response(node_index, sign_and_magnitude)),
         }
@@ -280,7 +286,7 @@ def write_markdown(record: dict, arguments) -> str:
         "",
         "## The pass",
         "",
-        f"- The propagation settles in {record['propagation_steps']['limiting_step']} map evaluations of the root-finder "
+        f"- The propagation settles in {record['propagation_map_evaluations']['limiting_step']} map evaluations of the root-finder "
         f"(decision 9.157) at a relative tolerance of {arguments.fixed_point_tolerance}, and the bottleneck is taken over "
         "every route.",
         f"- The bottleneck itself stops changing at round "
