@@ -31,15 +31,20 @@ Check A, the links (9.158 (16), 9.159 (2), (8) to (10), (16), (17); 9.160 (1) to
   module's planted function of its kind on the members it is read with, through a learned scale and bias per module,
   so that only the links are under test (as on 1 December).
   Layer 1, the price comparison in a fit that can represent the world (9.160 (12)). Representability first: the
-  head's form at the true parameters gives the planted probabilities exactly, and a joint fit of every scale, bias,
-  link (in [0, 1]) and leak reaches the planted loss or below; the same fit on the world with the reach step is
-  reported beside it. Then, with each module's activation held at the joint fit, per symptom: the free fit of its 16
-  links and its leak; each link's profile gain G (the free fit against the same fit with the link at 0, the rest
-  refitted); its number cost R; and each price arm's price. A link is kept when its gain exceeds its price, as the
-  price pass and the weak-links pass counted (`docs/records/2026-12/link_price_2026-12-02.md`, section 3); the subset
-  code is solved exactly for the gains (sort, keep while the code length of one more link is paid); the data-chosen
-  rate by EM. Also measured there: the evidenced-negatives arm of 9.160 (16) and the cost of a module's own numbers
-  (9.160 (8)).
+  head's form at the true parameters gives the planted probabilities exactly. The joint fit of every scale, bias,
+  link (in [0, 1]) and leak minimises the Bernoulli loss plus 9.160's activation price, the normal-prior (sd 10)
+  description length of every module's scale and bias (`activation_description_length`); the same fit on the world
+  with the reach step is reported beside it. The price is the activation half of 9.160's open-link price ("both flat
+  link price per open link plus activation price combined"): without it the loss has no lower bound in a scale that
+  sharpens sigmoid(scale z + bias) into a step, so the activations ran away and manufactured chance links (the layer-1
+  refit of 3 December 2026, `docs/records/2026-12/layer1_refit_2026-12-03.md`, after the reading's dated addition
+  B.1-B.2). Then, with each module's activation held at the joint fit, per symptom: the free fit of its 16 links and
+  its leak; each link's profile gain G (the free fit against the same fit with the link at 0, the rest refitted); its
+  number cost R; and each price arm's price (the flat per-open-link half). A link is kept when its gain exceeds its
+  price, as the price pass and the weak-links pass counted (`docs/records/2026-12/link_price_2026-12-02.md`, section
+  3); the subset code is solved exactly for the gains (sort, keep while the code length of one more link is paid); the
+  data-chosen rate by EM. Also measured there: the evidenced-negatives arm of 9.160 (16) and the cost of a module's
+  own numbers (9.160 (8)).
   Layer 2, the head trained with hard-concrete links: one log alpha per link in a HardConcreteNodeGate of shape [K, S].
   Link forms: `gate`, the link is its own gate (9.158 (16)); `gate_times_strength`, a gate times a strength
   sigmoid(strength logit), one more parameter per link (9.159 (17)). Starts (9.159 (8)): log alpha 0, half open, as
@@ -87,9 +92,12 @@ Check A, the links (9.158 (16), 9.159 (2), (8) to (10), (16), (17); 9.160 (1) to
         derivative per open link is the subset code's under the same prior and P reading, to within psi(M - k + 1) -
         psi(k + 1) against ln((M - k) / k), so in layer 2 the two are one arm; both are kept.
   Module numbers (9.160 (8)): a module's scale and bias pay the number cost only, with P the training perturbations
-  that reach the module under P_kept and no choice cost; a normal prior of sd 10 on each. In training this cost is
-  held fixed within an epoch with no gradient and does not involve a gate, so it is a constant that cannot move the
-  fit; it is computed in layer 1 at the joint fit and reported there.
+  that reach the module under P_kept and no choice cost; a normal prior of sd 10 on each. This cost, the exact
+  integral R over each number (`module_number_costs`), is computed in layer 1 at the joint fit and reported there; in
+  layer-2 training it is held fixed within an epoch with no gradient and does not involve a gate, so it is a constant
+  that cannot move that fit. The same sd-10 normal prior also enters the layer-1 joint fit itself, as the MAP
+  activation price of `activation_description_length` (the open-link price's activation half, added 3 December 2026),
+  so the fit the number cost is read at no longer runs the scales away.
   Evidenced negatives (9.160 (16), 9.92), layer 1: a positive-unlabelled label model, the session's design. A pair's
   outcome t is drawn from the noisy-OR; with probability eps the pair is assessed and observed as it is (a yes is a
   positive, a no an evidenced negative); otherwise a yes is labelled positive with propensity c and a no stays
@@ -506,14 +514,33 @@ def per_link_price(arm: PriceArm, number: Tensor | None, p_counts: dict | None, 
 # ---------------------------------------------------------------------------------------------------------------------
 
 def head_form_loss(module_value: Tensor, labels: Tensor, scale: Tensor, bias: Tensor, links: Tensor, leak_cost: Tensor) -> Tensor:
-    """The summed Bernoulli loss of the head's form: sigmoid(scale z + bias) into the noisy-OR with leak 1 - exp(-c)."""
+    """The summed Bernoulli loss of the head's form: sigmoid(scale z + bias) into the noisy-OR with leak 1 - exp(-c).
+
+    The Bernoulli loss alone, with no price: the activation price of 9.160 is added on top in `joint_fit`'s objective
+    (`activation_description_length`), not here, so that this stays the pure loss that `module_number_costs` and the
+    representability comparison read."""
     activation = torch.sigmoid(scale * module_value + bias)
     term = (links[None] * activation[:, :, None]).clamp(max=1 - PROBABILITY_FLOOR)
     probability = -torch.expm1(-leak_cost[None] + torch.log1p(-term).sum(dim=1))
     return entry_loss(probability, labels)
 
 
-JOINT_FIT_TOLERANCE = 1e-3  # nats: the joint fit stops when the loss falls by less than this ...
+def activation_description_length(scale: Tensor, bias: Tensor, prior_sd: float = MODULE_NUMBER_PRIOR_SD) -> Tensor:
+    """The activation half of decision 9.160's open-link price ("both flat link price per open link plus activation
+    price combined"): the description-length cost in nats of every module's two activation numbers (its scale and its
+    bias), the ideal code length -ln N(v; 0, prior_sd^2) of each under a normal prior of sd prior_sd about 0, summed
+    over all modules. Per number it is 0.5 (v / prior_sd)^2 + ln(prior_sd sqrt(2 pi)) -- exactly minus the `log_prior`
+    of `one_number_cost` -- so it grows with the square of a number's magnitude and a scale that sharpens
+    sigmoid(scale z + bias) into a step is no longer free. This is the single documented choice for the price's form:
+    the MAP version of the same sd-prior_sd normal prior that `module_number_costs` reports per module as the exact
+    integral R (9.160 (8)). It is added to the loss in `joint_fit`'s objective (so it regularises the joint fit of the
+    activations and links); the flat per-open-link half is charged in the scoring by `per_link_price`, unchanged.
+    prior_sd is MODULE_NUMBER_PRIOR_SD (10), the magnitude 9.160 (8) already assumes for a module's scale and bias."""
+    numbers = scale.numel() + bias.numel()
+    return 0.5 * ((scale / prior_sd) ** 2 + (bias / prior_sd) ** 2).sum() + numbers * math.log(prior_sd * math.sqrt(2 * math.pi))
+
+
+JOINT_FIT_TOLERANCE = 1e-3  # nats: the joint fit stops when the objective falls by less than this ...
 JOINT_FIT_WINDOW = 1000  # ... over this many L-BFGS-B iterations
 JOINT_FIT_CAP = 100_000  # iterations; four fits of a probe on 3 December 2026 stopped after 10,871 to 23,445
 
@@ -523,12 +550,21 @@ def joint_fit(module_value: Tensor, labels: Tensor, start: dict, iterations: int
     """The scales, biases, links (bounded to [0, 1]) and leaks of the head's form fitted jointly by L-BFGS-B; with
     free_links False the links are held at the start's (the weak-links pass's set-up, `check_oracle.py`).
 
-    The fit runs until its loss falls by less than `tolerance` nats over the last `window` iterations, or until L-BFGS-B
-    stops by its own rules (no further reduction at machine precision, ftol 0; every projected gradient component below
-    1e-6), with `iterations` as the cap. Returns, beside the fit, the iterations, whether it converged (stopped by the
-    criterion or L-BFGS-B's own convergence, not by the cap or a failed line search) and why it stopped. Until 3
-    December 2026 the fit stopped at 2000 iterations (ftol 1e-11, gtol 1e-6), and 39 of the 40 fits of the two starts in
-    the run at commit 9fa9515 stopped there."""
+    The objective minimised is the Bernoulli loss plus the activation price of 9.160 (`head_form_loss +
+    activation_description_length`), the normal-prior (sd MODULE_NUMBER_PRIOR_SD) description length of every module's
+    scale and bias. Without it the loss is not bounded below in a scale that sharpens the sigmoid into a step, so the
+    activations ran away (scales to hundreds) and manufactured chance links
+    (`docs/records/2026-12/planted_head_checks_rerun_reading_2026-12-03.md`, dated addition B.1-B.2); the price caps
+    the sharpening. Returns the fitted parameters; `objective`, the minimised value; `loss`, the Bernoulli loss alone
+    at the fit (what the representability comparison reads); and `activation_price`, the price at the fit.
+
+    The fit runs until its objective falls by less than `tolerance` nats over the last `window` iterations, or until
+    L-BFGS-B stops by its own rules (no further reduction at machine precision, ftol 0; every projected gradient
+    component below 1e-6), with `iterations` as the cap. Returns, beside the fit, the iterations, whether it converged
+    (stopped by the criterion or L-BFGS-B's own convergence, not by the cap or a failed line search) and why it
+    stopped. Until 3 December 2026 the fit stopped at 2000 iterations (ftol 1e-11, gtol 1e-6) and carried no activation
+    price; 39 of the 40 fits of the two starts in the run at commit 9fa9515 stopped there, and the layer-1 refit
+    (`docs/records/2026-12/layer1_refit_2026-12-03.md`) added the price and ran to this criterion."""
     module_value, labels = module_value.double(), labels.double()
     num_modules, num_symptoms = start["links"].shape
     held_links = start["links"].double()
@@ -545,24 +581,28 @@ def joint_fit(module_value: Tensor, labels: Tensor, start: dict, iterations: int
 
     def loss_and_gradient(x: np.ndarray):
         tensor = torch.from_numpy(x).requires_grad_(True)
-        loss = head_form_loss(module_value, labels, *unpack(tensor))
-        loss.backward()
-        return loss.item(), tensor.grad.numpy()
+        scale, bias, links, leak_cost = unpack(tensor)
+        objective = head_form_loss(module_value, labels, scale, bias, links, leak_cost) + activation_description_length(scale, bias)
+        objective.backward()
+        return objective.item(), tensor.grad.numpy()
 
-    losses = []
+    objectives = []
 
     def stop_when_level(intermediate_result) -> None:
-        losses.append(float(intermediate_result.fun))
-        if len(losses) > window and losses[-1 - window] - losses[-1] < tolerance:
+        objectives.append(float(intermediate_result.fun))
+        if len(objectives) > window and objectives[-1 - window] - objectives[-1] < tolerance:
             raise StopIteration
 
     result = minimize(loss_and_gradient, x0, jac=True, method="L-BFGS-B", bounds=bounds, callback=stop_when_level,
                       options={"maxiter": iterations, "maxfun": 4 * iterations, "ftol": 0.0, "gtol": 1e-6})
     scale, bias, links, leak_cost = unpack(torch.from_numpy(result.x))
+    loss = float(head_form_loss(module_value, labels, scale, bias, links, leak_cost))  # the Bernoulli loss alone, price removed
+    price = float(activation_description_length(scale, bias))
     # status 99: the callback's criterion; 0: L-BFGS-B's own convergence; 1: the cap; 2: a failed line search
-    stop = {99: "loss change", 0: "L-BFGS-B convergence", 1: "cap"}.get(int(result.status), "abnormal")
-    return {"loss": float(result.fun), "scale": scale, "bias": bias, "links": links, "leak_cost": leak_cost,
-            "iterations": int(result.nit), "converged": stop in ("loss change", "L-BFGS-B convergence"), "stop": stop,
+    stop = {99: "objective change", 0: "L-BFGS-B convergence", 1: "cap"}.get(int(result.status), "abnormal")
+    return {"loss": loss, "objective": float(result.fun), "activation_price": price,
+            "scale": scale, "bias": bias, "links": links, "leak_cost": leak_cost,
+            "iterations": int(result.nit), "converged": stop in ("objective change", "L-BFGS-B convergence"), "stop": stop,
             "message": str(result.message)}
 
 
@@ -872,12 +912,17 @@ def static_layer(seed: int, num_training: int, largest_training_size: int, world
         "with_reach_step_joint_fit_from_truth_loss": with_reach_step["loss"],
         "with_reach_step_links_held_fit_from_truth_loss": with_reach_step_links_held["loss"],
     }
-    joint_fit_convergence = {name: {key: fitted[key] for key in ("iterations", "converged", "stop")}
+    joint_fit_convergence = {name: {key: fitted[key] for key in ("iterations", "converged", "stop", "objective", "activation_price")}
                              for name, fitted in (("from_truth", from_truth), ("from_neutral", from_neutral), ("links_held", links_held),
                                                   ("with_reach_step", with_reach_step), ("with_reach_step_links_held", with_reach_step_links_held))}
 
-    fit = from_truth if from_truth["loss"] <= from_neutral["loss"] else from_neutral
+    # the layer is read at the lower-objective of the two starts (objective = loss + activation price, the minimised value)
+    fit_start = "from_truth" if from_truth["objective"] <= from_neutral["objective"] else "from_neutral"
+    fit = from_truth if fit_start == "from_truth" else from_neutral
     activation = torch.sigmoid(fit["scale"] * module_value + fit["bias"])
+    # a step module: fewer than a tenth of the training rows with the activation strictly between 0.01 and 0.99, the
+    # record's definition (dated addition B.1). With the activation price the scales are bounded and steps are rare.
+    fractional_share = ((activation > 0.01) & (activation < 0.99)).double().mean(dim=0)
     activation_np = activation.numpy()
     labels_np = labels.numpy()
     gains, free_links, leak_costs, log_likelihoods = profile_gains(
@@ -945,6 +990,12 @@ def static_layer(seed: int, num_training: int, largest_training_size: int, world
         "unplanted": int((~planted).sum()), "representability": representability,
         "joint_fit_iterations": [from_truth["iterations"], from_neutral["iterations"]],
         "joint_fit_convergence": joint_fit_convergence,
+        # the activations the layer is read at: which start, the fitted scale and bias, and the step summary (B.1)
+        "fit_start": fit_start,
+        "fit_scale": fit["scale"].numpy().round(4).tolist(), "fit_bias": fit["bias"].numpy().round(4).tolist(),
+        "max_abs_fit_scale": float(fit["scale"].abs().max()),
+        "activation_fractional_share": fractional_share.numpy().round(4).tolist(),
+        "step_modules": int((fractional_share < 0.1).sum()),
         "number_cost_median_planted": {prior: float(value[torch.from_numpy(planted)].median()) for prior, value in number.items()},
         "number_cost_median_unplanted": {prior: float(value[torch.from_numpy(~planted)].median()) for prior, value in number.items()},
         "gain_planted_below_0_1": int((gains[planted] < 0.1).sum()), "gain_planted_below_1": int((gains[planted] < 1).sum()),
@@ -1643,7 +1694,10 @@ def render_static(runs: list[dict], sizes: list[int]) -> list[str]:
              "their true members (churn 0). Totals over the worlds unless stated.", ""]
     lines += ["### Representability (9.160 (11))", "",
               "Loss in nats on the training labels, minus the planted probabilities' loss, mean over worlds (least to "
-              "greatest). A fit that can represent the world reaches 0 or below; the free fits go below it by fitting noise.", "",
+              "greatest). The head's form at the true parameters reaches 0 exactly, so the form can represent the world. "
+              "The fitted columns are the Bernoulli loss alone at the joint fit, which minimises that loss plus 9.160's "
+              f"activation price (normal prior, sd {MODULE_NUMBER_PRIOR_SD:g}, on every scale and bias); the price bounds the "
+              "activations, so the fit no longer drops far below 0 by sharpening them into steps.", "",
               "| training perturbations | head's form at the true parameters | links held at the planted strengths, scales, biases and leaks fitted | everything fitted, from the truth | everything fitted, from a neutral start | 1 December world (reach step): links held | 1 December world: everything fitted |",
               "|---|---|---|---|---|---|---|"]
     for size in sizes:
@@ -1748,11 +1802,11 @@ JOINT_FITS = (("from_truth", "everything fitted, from the truth"), ("from_neutra
 def render_joint_fit_convergence(runs: list[dict], sizes: list[int]) -> list[str]:
     """How each joint fit of layer 1 stopped: the fits that reached the cap, of all, and the iterations taken."""
     recorded = [run for run in runs if "joint_fit_convergence" in run]
-    lines = ["", f"Convergence of these joint fits (L-BFGS-B, stopped when the loss falls by less than {JOINT_FIT_TOLERANCE:g} nats "
-             f"over {JOINT_FIT_WINDOW} iterations, or by L-BFGS-B's own convergence, with a cap of {JOINT_FIT_CAP} iterations; "
-             "\"Choices the session made\"): the fits that reached the cap or stopped on a failed line search, of the fits, and "
-             "the iterations taken (least to greatest). The layer is read at the better of the fits from the truth and from "
-             "the neutral start.", ""]
+    lines = ["", f"Convergence of these joint fits (L-BFGS-B, stopped when the objective -- the Bernoulli loss plus 9.160's "
+             f"activation price -- falls by less than {JOINT_FIT_TOLERANCE:g} nats over {JOINT_FIT_WINDOW} iterations, or by "
+             f"L-BFGS-B's own convergence, with a cap of {JOINT_FIT_CAP} iterations; \"Choices the session made\"): the fits "
+             "that reached the cap or stopped on a failed line search, of the fits, and the iterations taken (least to "
+             "greatest). The layer is read at the lower-objective of the fits from the truth and from the neutral start.", ""]
     if len(recorded) < len(runs):
         lines += [f"{len(runs) - len(recorded)} of the {len(runs)} layer-1 fits on this page were made before convergence was "
                   "recorded and are not counted here.", ""]

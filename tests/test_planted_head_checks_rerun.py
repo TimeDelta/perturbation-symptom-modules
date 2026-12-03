@@ -28,8 +28,10 @@ from experiments.run_planted_head_checks_rerun import (
     SCHEDULES,
     AttentionRerunSettings,
     LinkRerunSettings,
+    MODULE_NUMBER_PRIOR_SD,
     PriceArm,
     RerunAttentionReadout,
+    activation_description_length,
     activation_without_reach_step,
     attention_world,
     best_jaccard_match,
@@ -109,8 +111,28 @@ def test_the_joint_fit_runs_to_its_criterion_and_records_how_it_stopped():
     capped = joint_fit(module_value, labels, truth, iterations=5)
     assert capped["stop"] == "cap" and not capped["converged"] and capped["iterations"] == 5
     fitted = joint_fit(module_value, labels, truth, window=20)
-    assert fitted["converged"] and fitted["stop"] in ("loss change", "L-BFGS-B convergence") and fitted["iterations"] > 5
-    assert fitted["loss"] <= capped["loss"] + 1e-9
+    assert fitted["converged"] and fitted["stop"] in ("objective change", "L-BFGS-B convergence") and fitted["iterations"] > 5
+    # the fit minimises the objective (Bernoulli loss plus 9.160's activation price), so the objective, not the pure
+    # loss, is the quantity that cannot rise as the fit runs longer
+    assert fitted["objective"] <= capped["objective"] + 1e-9
+    assert fitted["objective"] == pytest.approx(fitted["loss"] + fitted["activation_price"])
+
+
+def test_the_activation_price_is_the_sd_10_normal_prior_description_length():
+    """9.160's activation half of the open-link price: per module's scale and bias, the code length -ln N(v; 0, sd^2)
+    under sd MODULE_NUMBER_PRIOR_SD, summed over all modules. It is the MAP form of the same prior module_number_costs
+    integrates (9.160 (8)) and grows with the square of a scale, so a scale that sharpens the sigmoid into a step is no
+    longer free."""
+    sd = MODULE_NUMBER_PRIOR_SD
+    scale = torch.tensor([2.0, -15.0, 370.0], dtype=torch.float64)
+    bias = torch.tensor([-1.0, 4.0, -577.0], dtype=torch.float64)
+    numbers = scale.numel() + bias.numel()
+    expected = 0.5 * ((scale / sd) ** 2 + (bias / sd) ** 2).sum().item() + numbers * math.log(sd * math.sqrt(2 * math.pi))
+    assert float(activation_description_length(scale, bias)) == pytest.approx(expected)
+    # a runaway scale (hundreds) costs hundreds of nats more than a planted-magnitude one, which is why it is capped
+    planted = activation_description_length(torch.tensor([2.0, 4.0], dtype=torch.float64), torch.zeros(2, dtype=torch.float64))
+    runaway = activation_description_length(torch.tensor([2.0, 370.0], dtype=torch.float64), torch.zeros(2, dtype=torch.float64))
+    assert float(runaway) > float(planted) + 500
 
 
 # ---------------------------------------------------------------------------------------------------------------------

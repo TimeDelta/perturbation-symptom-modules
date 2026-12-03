@@ -1505,6 +1505,18 @@
       "recorded": "2026-12-03",
       "append_only": true,
       "what": "the working log of the Fable pass that wrote the dated addition of 3 December 2026 (the layer-1 rerun) to docs/records/2026-12/planted_head_checks_rerun_reading_2026-12-03.md"
+    },
+    "docs/records/2026-12/layer1_refit_2026-12-03.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "an engineering pass that added decision 9.160's activation price (a normal prior of sd 10 on every module's scale and bias, as a description-length cost added to the joint fit's loss) to the layer-1 joint fit of experiments/run_planted_head_checks_rerun.py and refitted the 20 layer-1 fits (10 worlds x 300 and 1200 training perturbations; layer 2 and check B unchanged): the price form, that the activation runaway the reading's dated addition found is gone (fitted scales bounded to tens, step modules down to 18% and 6%), and the new chance-link counts beside the reading's section 4 and B.2 (the original price admits 27 and 11 chance links where it admitted 37 and 15); no result interpreted for the decision; the 20 refitted records are in docs/records/2026-12/layer1_refit_2026-12-03.json"
+    },
+    "docs/records/2026-12/layer1_refit_2026-12-03.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "the working log of the engineering pass that wrote docs/records/2026-12/layer1_refit_2026-12-03.md"
     }
   }
 }
