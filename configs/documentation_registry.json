@@ -1037,6 +1037,12 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_cluster_type_classes_2026-12-03.md"
     },
+    "docs/records/2026-12/noradrenergic_medullary_check_2026-12-03.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "the working log of the Fable follow-up pass that looked in HPA's per-cluster file for a clean medullary noradrenergic or adrenergic cluster and wrote section 10 of docs/records/2026-12/hpa_cluster_type_classes_2026-12-03.md"
+    },
     "docs/records/2026-12/weak_links_2026-12-02.md": {
       "class": "record",
       "recorded": "2026-12-02",

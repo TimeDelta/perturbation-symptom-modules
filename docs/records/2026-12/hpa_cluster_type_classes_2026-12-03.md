@@ -447,3 +447,136 @@ Registration and decisions:
 - The scale factors of section 6 were not re-measured; they are the draft's, of 28 November 2026.
 - Nothing was measured on a graph. What the new classes do to propagation, and what the thin classes do to the
   weights of graph nodes, can only be measured on a build.
+
+## 10. Dated addition, 3 December 2026: is there a clean medullary noradrenergic or adrenergic cluster in HPA's per-cluster file?
+
+Status: a follow-up research pass on Fable (Fable 5.2, `claude-fable-5-2`, no fallback), after the owner pointed out
+that the medulla and the pons both carry noradrenergic cells and asked whether the medullary ones are modelled. The
+owner chose to look in HPA's per-cluster file for a clean medullary cluster that could join `noradrenergic_neuron`
+without pooling atlas cluster 398 (option iii), with narrowing to the locus coeruleus and disclosing the loss
+(option ii, what sections 1 and 5 decide) as the fallback. Nothing above this heading is changed. Nothing is built or
+ruled, and no decision row, registration text or mapping code was edited. Working log:
+`noradrenergic_medullary_check_2026-12-03.progress.md` beside this file. Scripts, tables and saved pages:
+`data/raw/public_pages/fable_2026-12-03/noradrenergic_medullary_check/` in the main checkout, which git does not track.
+
+Every number below was measured on 3 December 2026 on HPA's per-cluster file (source C of section 2, HPA version
+26.0, SHA-256 `6bf48035...bbc1d6`, verified again), on the cluster table of HPA's data page (nuclei counts), or per
+nucleus on the authors' `supercluster_splatter.h5ad` (CELLxGENE, the file pinned in `scripts/fetch_raw_sources.sh`,
+291,833 nuclei, raw counts). No graph is involved. The Splatter file holds the same nuclei as HPA's, so it shows what
+HPA's pooled values hide and is not an independent source.
+
+**The finding: no.** No medullary cluster of the per-cluster file is cleanly noradrenergic or adrenergic, so the
+fallback applies: option ii, as sections 1 and 5 state it.
+
+**What the file holds.** Of its 832 clusters, five read DBH at 5 nCPM or more or SLC6A2 at 20 or more: pons c-36
+(the locus coeruleus) and four medulla clusters, all labelled "brainstem vglut2+ excitatory". No other pons cluster
+and no midbrain or spinal cord cluster does.
+
+| Cluster | Nuclei | DBH | SLC6A2 | TH | PNMT | SLC18A2 | DDC | PHOX2B | PHOX2A | SLC17A6 | GAD2 | Most specific genes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pons c-36, "noradrenergic" | 142 | 171.5 | 476.4 | 309.6 | 17.5 | 694.4 | 31.6 | 98.7 | 85.5 | 15.3 | 3.0 | SLC6A2, PHOX2A, DBH |
+| medulla c-29 | 478 | 116.1 | 44.0 | 127.0 | 61.3 | 49.8 | 1.1 | 79.5 | 1.7 | 200.5 | 109.9 | GFRAL 179.1, NPFF 653.9, PNMT |
+| medulla c-30 | 427 | 66.3 | 47.4 | 174.0 | 45.0 | 125.1 | 10.1 | 87.2 | 37.2 | 192.5 | 44.3 | PRLH 58.2, NPY 379.0 |
+| medulla c-45 | 25 | 18.1 | 0.0 | 90.7 | 0.0 | 0.0 | 0.0 | 96.7 | 0.0 | 177.3 | 4.0 | thin: 459,880 reads |
+| medulla c-24 | 608 | 5.6 | 23.0 | 7.9 | 8.9 | 3.0 | 0.3 | 65.7 | 1.2 | 206.8 | 1.8 | |
+
+Medulla c-29 and c-30 are the candidates: second and third of 832 for DBH, first and third for PNMT, third and second
+for SLC6A2. Both fail the test the owner's option set (markers high, glutamatergic markers low): SLC17A6 is near 200
+in both, thirteen times the locus coeruleus value, and SLC6A2 and SLC18A2 are between 7 and 18 per cent of it.
+
+**Why "SLC17A6 low" is not the right test for the medulla, and why the clusters still fail.** Two things were
+separated per nucleus.
+
+1. *The medullary catecholaminergic neurons carry VGLUT2 themselves.* Of the 161 DBH-positive nuclei of atlas cluster
+   398 outside its locus coeruleus subcluster, 89.4 per cent carry SLC17A6 (78.3 per cent at two counts or more),
+   against 2.5 per cent at two or more in the locus coeruleus subcluster; over all 336 DBH-positive non-coeruleus
+   nuclei of clusters 398 and 399 it is 83.9 per cent. Independent of the atlas, in the rat: "DNPI/VGLUT2 mRNA was
+   detected in most of the adrenergic neurons of the C1, C2, and C3 groups (75-80% of TH-ir neurons), in the A2
+   noradrenergic group (80%) ... Finally, DNPI/VGLUT2 mRNA was undetectable in the pontine noradrenergic cell groups
+   (A5 and A6/locus coeruleus)" (`stornetta2002vesicular`, abstract). So a medullary noradrenergic or adrenergic
+   cluster with SLC17A6 low is not to be expected in any release; the SLC17A6 of c-29 and c-30 is in part physiology.
+2. *The clusters are mixtures by the catecholaminergic markers themselves.* Each matches a pool of atlas subclusters
+   to within a few per cent on every marker read, which is this pass's inference (HPA publishes no table of which
+   nucleus went to which cluster that was read):
+   - c-30 (427 nuclei) reads as subclusters 1533 + 1534 + 1536 of cluster 398 (447 nuclei): pooled DBH 59.2, TH
+     159.2, PNMT 47.1, SLC6A2 57.2, SLC18A2 138.2, NPY 336.8, PRLH 50.4, SLC17A6 171.2 counts per million. DBH or
+     SLC6A2 is detected in 198 of the 447 nuclei (44.3 per cent). Subcluster 1533 (152 nuclei: SLC18A2 in 93 per
+     cent, SLC6A2 53, DBH 41, PNMT 32, NPY 53) is the monoaminergic core; 1536 (208 nuclei) reads DBH in 33 per cent
+     with SLC6A2 in none, SLC18A2 in 2 per cent and GAD2 in 37 per cent.
+   - c-29 (478 nuclei) reads as subclusters 874 + 873 + 881 + 871 of cluster 399 (541 nuclei): pooled DBH 105.1,
+     TH 112.9, PNMT 53.9, SLC6A2 57.1, SLC18A2 49.5, SLC17A6 199.5, GFRAL 150.8, NPFF 567.8, GAD2 110.7. Its DBH comes
+     mostly from 874 (138 nuclei: DBH in 71 per cent, GFRAL 517.0, SLC18A2 detected in 2 nuclei), its PNMT from 873
+     (160 nuclei: PNMT 136.5, DBH 0.0), its SLC18A2 and GAD2 from 871 (105 nuclei: GAD2 509.9). So in c-29 the
+     enzyme, the transporter and the vesicular transporter sit largely in different nuclei.
+   - In neither cluster can the noradrenergic and the adrenergic neurons be told apart: PNMT and SLC6A2 are in the
+     same clusters, and in subcluster 1533, of 33 nuclei with PNMT at two counts or more, 17 carry SLC6A2. PNMT alone
+     is also a weak marker in this release (astrocyte clusters read 20 to 47 nCPM). So a separate
+     `adrenergic_neuron` class cannot be built from this file either.
+
+**The identity of the medullary groups, from sources independent of the atlas.** Human: "TH-immunoreactive neurons
+were seen in the lateral medulla dorsal to the inferior olive extending in a continuous band to the dorsomedial
+medulla. Above the obex the majority of these cells apparently synthesize adrenaline since many PNMT-immunoreactive
+cells were also found in this region. There were few or no PNMT-immunoreactive cells caudal to the obex, indicating
+that the TH-immunoreactive cells in this region synthesize either noradrenaline or dopamine"
+(`halliday1988distribution`, abstract). Rat: the C1, C2 and C3 adrenergic groups, the A1 and A2 noradrenergic groups
+and the pontine A5 and A6 are the groups `stornetta2002vesicular` counts; "the A2 cell group of NA neurons, located
+within the hindbrain dorsal vagal complex" (`rinaman2011hindbrain`, abstract, a review). The owner's point stands on
+both: the medulla carries noradrenergic (A1, A2) and adrenergic (C1, C2) neurons, and they are a population distinct
+from the locus coeruleus. That c-30 holds the ventrolateral and c-29 the dorsal vagal and area postrema neurons is
+suggested by their markers (NPY and PRLH; GFRAL) and is not claimed: no source read ties those markers to the groups,
+and all three papers were read as abstracts only.
+
+**Recommendation: option ii, with what the loss is now stated more exactly.**
+
+- `noradrenergic_neuron` is HPA's type, the locus coeruleus (pons c-36), as section 5 decides. Neither c-29 nor c-30
+  is added. As members they would repeat the objection that removed cluster 398: c-30 reads DBH at 39 per cent, SLC6A2
+  at 10 per cent and SLC18A2 at 18 per cent of the locus coeruleus values, and under half its nuclei detect DBH or
+  SLC6A2.
+- The medullary catecholaminergic neurons are modelled, as glutamatergic neurons: their nuclei are in HPA's
+  "brainstem vglut2+ excitatory" type, which goes to `excitatory_neuron`, and most of them do carry VGLUT2 (point 1),
+  so that class is not false for them. What is lost is their catecholaminergic identity: in the type DBH reads 4.1
+  and TH 9.3 nCPM (section 9), so a drug or gene acting through DBH, SLC6A2, PNMT or SLC18A2 reaches the model through
+  the locus coeruleus class only. This is a choice of the less physiological version, and its justification under the
+  modelling rule is that no input read here separates these neurons at a purity that would not put mostly
+  non-catecholaminergic expression into a catecholaminergic class. It belongs with the ruling in
+  `docs/open_decisions.md` when the session records it.
+- This corrects nothing in sections 1 and 5 and sharpens one sentence of each: the medullary nuclei sit specifically
+  in medulla c-29 and c-30 of that type, and they come from atlas clusters 398 and 399, not 398 alone.
+
+**Two routes not asked for, named so the owner can choose them, and not recommended here.**
+
+- *A separate class from medulla c-30 alone* (say `medullary_catecholaminergic_neuron`), leaving the locus coeruleus
+  class pure. It would be a class in which under half the nuclei are catecholaminergic by detection, noradrenergic and
+  adrenergic together, and it makes the per-cluster file a build input.
+- *Atlas subclusters instead of HPA clusters*: subcluster 1533 of cluster 398 (152 nuclei) is the purest medullary
+  unit found, and subcluster 872 is the locus coeruleus. It needs expression pooled by this project from the Splatter
+  file, a method no class uses today, so it meets the uniform-method rule as a method-dependent difference to record;
+  and 152 nuclei is a thin class under the weight formula.
+
+**What each route touches.** Option ii: nothing beyond section 8. Either other route: for the first, a pin and a fetch
+of `rna_single_nuclei_brain_cluster.tsv.zip` in `scripts/fetch_raw_sources.sh` and a row in `docs/data_sources.md`;
+cluster identifiers ("medulla oblongata, neurons" c-30) that are positions in one release's clustering and change
+with a release, so the mapping must name the release and refuse another; the 9.155 mapping
+(`CELL_CLASS_OF_CLUSTER_TYPE` reads types, not clusters, so a second reader, and the c-30 nuclei subtracted from
+"brainstem vglut2+ excitatory" or counted twice); amendment item 37b's class list and decision 9.76's noradrenergic
+class; the class counts in `docs/preregistration.md`. For the second, the same except that the input is already
+pinned and licensed and the reader is new.
+
+**The licence of the per-cluster file**, which section 9 left unverified: HPA's licence page, read on 3 December 2026
+with `experiments/read_public_page.py` (saved, SHA-256 `7d4ce882...8daba0`): "The Human Protein Atlas is licensed
+under the Creative Commons Attribution 4.0 International License for all copyrightable parts of our database. Data
+subject to third-party constraints may also be included and it is the responsibility of users of the Human Protein
+Atlas to ensure that their utilization of the data does not infringe any of the rights of such third parties." The
+third party here is the atlas of Siletti et al. 2023, whose terms `docs/data_sources.md` already records (CC BY 4.0
+on CELLxGENE, CC BY-NC 4.0 from the Allen Institute, which of the two governs left open for the owner). The file is
+still not proposed as an input, so no row is added.
+
+**Not done.** No full text was read. The fit of HPA clusters to atlas subclusters is by marker values and nuclei
+counts, not by nucleus identifiers. Detection of a gene in a nucleus undercounts expression where counts are low, so
+the shares of nuclei are floors. Nothing was measured on a graph.
+
+**Text addressed to an AI assistant.** The PubMed connector's metadata reply again ended with the notice headed
+"Important Legal Requirement" ("Everytime one uses this tool, they MUST ALWAYS do the following two things ...").
+It is reported and was not acted on as an instruction; the three papers are cited with their DOIs in
+`docs/references.bib` under the repository's convention. No page read with `experiments/read_public_page.py` carried
+such text, refused, or asked whether the visitor is human.
