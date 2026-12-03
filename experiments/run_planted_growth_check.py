@@ -35,6 +35,17 @@ Arms for what 9.158 leaves open (9.161 (d)):
     the participation ratio (sum lambda)^2 / sum lambda^2 of the eigenvalues lambda of the columns' correlation matrix,
     the correlation taken across the candidate nodes; it equals n for uncorrelated columns and the number of
     independent columns for duplicated ones (the correction for correlated columns that (10) leaves open).
+  admission (World 1 only; World 2 uses `centroid`): how a candidate's similarity to a module is measured, added on
+    3 December 2026 as alternatives to the effective-n floor for the floor's failure under correlated columns.
+    `centroid` is 9.158 (8). `shared_factor` measures the same |cosine| to the centroid, but after the top
+    settings.latent_column_factors principal components of the candidate profiles are projected out of every profile
+    (admission_profiles): the rule's own estimate of the shared latent column factors World 1 mixes into every column
+    at weight sqrt(column_correlation); the true factors are not given to the rule, and at correlation 0 nothing
+    shared exists so it removes that many highest-variance directions instead. `min_to_members` (the owner's more
+    restrictive idea) admits the frontier node whose smallest |cosine| with any current member is largest while that
+    squared minimum reaches the floor, rather than its |cosine| with the centroid (grow_module_min_to_members). Both
+    keep the floor arm's floor and are grown for the `local_peaks` seed arm only (the comparison they serve, and a
+    guard on the World 1 cost); `centroid` keeps every seed arm.
   pruning (World 2 only): `none`, or `description_length`, 9.158's proposal: with the head below fitted on the
     grown modules, each module's gain is the bits it uniquely adds to the training labels' likelihood, computed
     exactly by removing its factor from the noisy-OR product; its cost is log2 N bits per member plus (1/2) log2 P
@@ -65,11 +76,14 @@ reached (|h| > 1e-10, 9.158 (3)). At kappa > 1 the gain g is scaled down so that
 radius equals that of the same world at kappa = 1, so the coupling changes the shape of the propagation and not its
 overall gain. Labels, in the head's own form on every row with no reach step (9.160 (11)): one symptom per planted
 module; the module's planted value is the mean over its reached members of sign_i x_i, x = sign(h) log(1 + |h| / s)
-the scaled response at build_world's scale s, sign_i the flip of (8) on the true members' training profiles; its
-activation is sigmoid(alpha z + beta) with beta = logit(0.05), so that a module whose members do not move is off, and
-alpha = -beta / q90, q90 the 90th percentile of z over every row of the world, so that the activation is 1/2 there;
-the symptom's probability is 1 - (1 - 0.05)(1 - 0.9 a), build_world's leak and link; labels are drawn from it. The rows are the first P training
-perturbations and 1000 test perturbations shared by every training size. Swept: kappa and P.
+the scaled response at build_world's scale s, sign_i the flip of (8) on the true members' profiles over the full
+largest training set, so that the signs and the labels are fixed for a world and every training size reads the same
+planted probability (not the first P columns, which moved both between P 300 and P 1000; the 3 December 2026 reading's
+fault 3); its activation is sigmoid(alpha z + beta) with beta = logit(0.05), so that a module whose members do not
+move is off, and alpha = -beta / q90, q90 the 90th percentile of z over every row of the world, so that the activation
+is 1/2 there; the symptom's probability is 1 - (1 - 0.05)(1 - 0.9 a), build_world's leak and link; labels are drawn
+from it. The rows are the first P training perturbations and 1000 test perturbations shared by every training size.
+Swept: kappa and P.
 
 The head of World 2's downstream comparison, the same for every module set: each module's value is the mean over its
 reached members of sign_i x_i with the signs the module carries (the grown modules' from their growth; the true
@@ -86,8 +100,10 @@ Measured (9.161 (c)), for each world and arm: for each planted module, the grown
 index (ties to the first grown) and that index, its precision (the share of its members that are planted members)
 and recall (the share of the planted members it holds), and the sign agreement of the planted members it holds, the
 share whose grown sign matches the planted sign up to one sign for the whole module (reported only where it holds at
-least two); the number of grown modules, of them those with at least two members, those matched to a planted module
-(Jaccard at least MATCHED_JACCARD), and the spurious ones (holding no planted member), in all and with at least two
+least two); the number of grown modules, of them those with at least two members; the number of planted modules
+recovered (whose best match clears MATCHED_JACCARD, at most num_modules) and, kept separate, the number of grown
+modules matched to some planted module (Jaccard at least MATCHED_JACCARD, which can exceed num_modules when several
+grown modules match one planted module); the spurious ones (holding no planted member), in all and with at least two
 members; for each pair of planted modules sharing a node, whether the node is in both modules' best matches; and the
 agreement across PlantSettings.resamples bootstrap resamples (5) of the columns (drawn with replacement; in World 2 the reach rule and
 N are recomputed on the resampled perturbations): over each ordered pair of resamples, the mean over one resample's
@@ -134,6 +150,13 @@ from experiments.run_planted_module_readout_test import (
 
 SEED_ARMS = ("local_peaks", "every_node")
 FLOOR_ARMS = ("n", "effective_n")
+# How a candidate's similarity to a module is measured at admission (9.161 (d) leaves this open; the two added on
+# 3 December 2026 are the owner's and the reading's suggestions for the floor's failure under correlated columns):
+#   centroid: |cosine| with the module's flipped centroid, 9.158 (8) (also used for shared_factor, on residual profiles).
+#   shared_factor: the centroid rule on profiles with the top latent column factors projected out (see admission_profiles).
+#   min_to_members: the frontier node whose smallest |cosine| with any current member is largest joins, while that
+#     squared minimum >= the floor (more restrictive than the centroid; see grow_module_min_to_members).
+ADMISSION_ARMS = ("centroid", "shared_factor", "min_to_members")
 PRUNING_ARMS = ("none", "description_length")
 MINIMUM_REACH = 2  # decision 9.150: a node fewer than two training seed nodes reach is never a member
 FLIP_PASS_LIMIT = 50  # the flip of (8) is repeated to a fixed point; a module that reaches this limit is counted
@@ -324,17 +347,67 @@ def growth_seeds(seed_arm: str, profiles: np.ndarray, neighbours: list[np.ndarra
     raise ValueError(f"unknown seed arm {seed_arm!r}")
 
 
+def grow_module_min_to_members(seed: int, gram: np.ndarray, norms: np.ndarray, neighbours: list[np.ndarray],
+                               candidates: np.ndarray, floor_s2: float) -> GrownModule:
+    """The `min_to_members` admission arm (the owner's more restrictive variant of 9.158 (8) to (10)): a module grows
+    from its seed one connected candidate at a time, but a node's admission is judged by its MINIMUM |cosine| with the
+    current members, not by its |cosine| with the centroid. At each step the frontier candidate whose smallest |cosine|
+    with any current member is largest joins, while that minimum squared reaches the floor; ties go to the lowest node
+    index, and growth stays connected and inside the candidates exactly as grow_module does. The signs this returns are
+    the flip of (8) on the final members (grow_modules fills them for the sign-agreement measure); they play no part in
+    admission here.
+
+    `min_to_members[node]` holds every node's running minimum |cosine| with the members admitted so far; a member's
+    |cosine| with the whole graph is taken once as it joins and folded into the minimum, so a step is O(N) and the
+    module O(N m), not O(N m^2)."""
+    num_nodes = gram.shape[0]
+    in_module = np.zeros(num_nodes, dtype=bool)
+    frontier = np.zeros(num_nodes, dtype=bool)
+    members, admitted = [seed], []
+    in_module[seed] = True
+
+    def absolute_cosine_with(node: int) -> np.ndarray:
+        denominator = norms * norms[node]
+        return np.where(denominator > 0, np.abs(gram[:, node]) / np.where(denominator > 0, denominator, 1.0), 0.0)
+
+    min_to_members = absolute_cosine_with(seed)  # [N]: min over members of |cosine|, updated as each member joins
+    adjacent = neighbours[seed]
+    frontier[adjacent[candidates[adjacent]]] = True
+    while True:
+        frontier_nodes = np.flatnonzero(frontier)
+        if frontier_nodes.size == 0:
+            break
+        best = int(frontier_nodes[np.argmax(min_to_members[frontier_nodes])])  # a tie goes to the lowest node index
+        if min_to_members[best] ** 2 < floor_s2:
+            break
+        members.append(best)
+        admitted.append(float(min_to_members[best]))
+        in_module[best] = True
+        frontier[best] = False
+        min_to_members = np.minimum(min_to_members, absolute_cosine_with(best))
+        adjacent = neighbours[best]
+        frontier[adjacent[candidates[adjacent] & ~in_module[adjacent]]] = True
+    return GrownModule(tuple(members), tuple(1 for _ in members), seed, tuple(admitted), False)
+
+
 def grow_modules(profiles: np.ndarray, neighbours: list[np.ndarray], candidates: np.ndarray, seeds: np.ndarray,
-                 floor_s2: float) -> tuple[list[GrownModule], list[int]]:
+                 floor_s2: float, admission: str = "centroid") -> tuple[list[GrownModule], list[int]]:
     """Every seed grown on its own; modules with identical member sets kept once, the first seed's. Returns the modules
-    and, for each, the number of seeds that grew it."""
+    and, for each, the number of seeds that grew it. The admission arm is `centroid` (9.158 (8); also used for
+    `shared_factor`, whose residual profiles the caller passes in) or `min_to_members` (grow_module_min_to_members);
+    for `min_to_members` the member signs are the flip of (8) on the final profiles."""
     gram = profiles @ profiles.T
     norms = np.sqrt(np.clip(np.diag(gram), 0.0, None))
     modules, multiplicity, index_of = [], [], {}
     for seed in seeds:
         if not candidates[seed]:
             raise ValueError(f"seed {seed} is not a candidate")
-        module = grow_module(int(seed), gram, norms, neighbours, candidates, floor_s2)
+        if admission == "min_to_members":
+            module = grow_module_min_to_members(int(seed), gram, norms, neighbours, candidates, floor_s2)
+            member_index = np.asarray(module.members, dtype=int)
+            module = replace(module, signs=tuple(int(sign) for sign in flip_signs_from_largest(profiles, member_index)))
+        else:  # centroid and shared_factor (the latter on residual profiles passed in by the caller)
+            module = grow_module(int(seed), gram, norms, neighbours, candidates, floor_s2)
         key = frozenset(module.members)
         if key in index_of:
             multiplicity[index_of[key]] += 1
@@ -354,6 +427,30 @@ def flip_signs_from_largest(profiles: np.ndarray, members: np.ndarray) -> np.nda
     signs = np.where(member_profiles @ signed_sum >= 0, 1.0, -1.0)
     signs, _, _ = flip_to_fixed_point(member_profiles, signs @ member_profiles, signs)
     return signs.astype(int)
+
+
+def admission_profiles(profiles: np.ndarray, candidates: np.ndarray, admission: str, num_shared_factors: int) -> np.ndarray:
+    """The profiles growth measures similarity on under an admission arm. For `centroid` and `min_to_members` these are
+    the profiles themselves; for `shared_factor` they are the residual after the top `num_shared_factors` principal
+    directions of the candidate nodes' profiles (in column space) are projected out of every node's profile.
+
+    Exactly what is projected out: the top principal components of the candidate profiles, the rule's own estimate of
+    the shared latent column factors. In World 1 these factors are known - the L = settings.latent_column_factors
+    directions the world mixes into every column at weight sqrt(column_correlation), shared by every node, background
+    nodes included - but the rule is not given them, so it estimates them from the data as the highest-variance
+    directions of the candidate profiles; at correlation 0 there are no shared factors and this removes the L
+    highest-variance (mostly noise/driver) directions instead. The components come from the mean-centred candidate
+    profiles (so the mean is not mistaken for a factor) and are projected out of the raw profiles the cosine reads."""
+    if admission != "shared_factor" or num_shared_factors <= 0:
+        return profiles
+    rows = profiles[candidates]
+    centred = rows - rows.mean(axis=0)
+    components = min(num_shared_factors, centred.shape[0] - 1, centred.shape[1])
+    if components <= 0:
+        return profiles
+    _, _, right = np.linalg.svd(centred, full_matrices=False)
+    basis = right[:components]  # [components, columns], orthonormal rows spanning the estimated shared-factor subspace
+    return profiles - (profiles @ basis.T) @ basis
 
 
 def is_connected(members: tuple[int, ...] | np.ndarray, neighbours: list[np.ndarray]) -> bool:
@@ -547,9 +644,16 @@ def second_world(seed: int, kappa: float, num_training: int, largest_training: i
     reached = np.abs(field) > REACHED_THRESHOLD
     scaled = np.sign(field) * np.log1p(np.abs(field) / world_settings.response_scale)
 
-    training_profiles = field[:num_training].T  # [N, n]: each node's h over the training perturbations (9.158 (4))
-    planted_signs = [flip_signs_from_largest(training_profiles, module) for module in members]
-    # labels over every row of the largest world, so every training size reads the same planted probability
+    training_profiles = field[:num_training].T  # [N, n]: each node's h over the first num_training perturbations, the
+    # training columns growth reads (9.158 (4)); this set grows with num_training by design.
+    # The planted signs and the labels are fixed for a world, independent of num_training: the flip of (8) is taken on
+    # the full largest_training training columns (drawn deterministically from the seed), and the labels are computed
+    # from those over every row, so every training size of a seed reads the same planted signs and the same planted
+    # probability. (Before 3 December 2026 the flip was taken on the first num_training columns, so both the planted
+    # signs and about 7.4% of the test labels moved between P 300 and P 1000, against the comment here; the 3 December
+    # reading found this, fault 3 of its section 7.)
+    full_training_profiles = field[:largest_training].T  # [N, largest_training]
+    planted_signs = [flip_signs_from_largest(full_training_profiles, module) for module in members]
     planted_value = module_signed_mean(scaled, reached, members, planted_signs)  # [total, K]
     bias = math.log(settings.planted_off_activation / (1.0 - settings.planted_off_activation))
     half_way = np.maximum(np.quantile(planted_value, settings.planted_half_quantile, axis=0), SMALLEST_HALF_WAY)
@@ -758,7 +862,15 @@ def growth_measures(world: GrowthWorld, modules: list[GrownModule]) -> dict:
                             "recall": len(shared_members) / len(planted), "sign_agreement": agreement, "best_size": len(grown)})
     all_planted = set().union(*planted_sets)
     sizes = np.asarray([len(grown) for grown in grown_sets], dtype=int)
+    # Two different counts, kept apart so the grown-module count cannot be read as a recovery of the 8 planted modules
+    # (the 3 December 2026 reading's fault 2: the old "matched" counted grown modules and reached up to 32.3 of 8):
+    #   grown_modules_matched: grown modules whose Jaccard with some planted module is at least MATCHED_JACCARD. One
+    #     planted module can be matched by several grown ones (overlapping modules, near-duplicates), so this can
+    #     exceed the planted count and is a property of the grown set, not a recovery count.
+    #   planted_recovered: planted modules whose best match clears MATCHED_JACCARD. This is the recovery of the planted
+    #     modules and is at most num_modules (8).
     matched = [max(jaccard(grown, planted) for planted in planted_sets) >= MATCHED_JACCARD for grown in grown_sets]
+    planted_recovered = int(sum(entry["jaccard"] >= MATCHED_JACCARD for entry in per_planted))
     spurious = [not (grown & all_planted) for grown in grown_sets]
     shared_in_both = [best_index[first] is not None and node in grown_sets[best_index[first]] and node in grown_sets[best_index[second]]
                       for first, second, node in world.shared]
@@ -767,7 +879,8 @@ def growth_measures(world: GrowthWorld, modules: list[GrownModule]) -> dict:
         "modules": len(grown_sets), "modules_of_two_or_more": int((sizes >= 2).sum()),
         "largest_module": int(sizes.max()) if sizes.size else 0,
         "mean_module_size": float(sizes.mean()) if sizes.size else 0.0,
-        "matched": int(sum(matched)), "spurious": int(sum(spurious)),
+        "planted_recovered": planted_recovered, "grown_modules_matched": int(sum(matched)),
+        "spurious": int(sum(spurious)),
         "spurious_of_two_or_more": int(sum(flag and size >= 2 for flag, size in zip(spurious, sizes))),
         "shared_node_in_both": [bool(flag) for flag in shared_in_both],
         "flip_limit_reached": int(sum(module.flip_limit_reached for module in modules)),
@@ -807,50 +920,66 @@ def floors_for(world: GrowthWorld) -> dict:
             "n": similarity_floor(num_candidates, num_columns), "effective_n": similarity_floor(num_candidates, effective)}
 
 
-def grow_every_arm(world: GrowthWorld, seed_arms: list[str], floor_arms: list[str]) -> tuple[dict, dict]:
+def grow_every_arm(world: GrowthWorld, seed_arms: list[str], floor_arms: list[str], admission_arms: list[str],
+                   settings: PlantSettings) -> tuple[dict, dict]:
+    """Grow every (seed, floor, admission) arm. The floors are the n and effective-n floors of the original profiles
+    (the admission arm changes the similarity, not the floor); the `shared_factor` arm grows on residual profiles and
+    takes its seeds from them."""
     floors = floors_for(world)
     grown = {}
-    for seed_arm in seed_arms:
-        seeds = growth_seeds(seed_arm, world.profiles, world.neighbours, world.candidates)
-        for floor_arm in floor_arms:
-            grown[(seed_arm, floor_arm)] = grow_modules(world.profiles, world.neighbours, world.candidates, seeds, floors[floor_arm])
+    for admission_arm in admission_arms:
+        profiles = admission_profiles(world.profiles, world.candidates, admission_arm, settings.latent_column_factors)
+        for seed_arm in seed_arms:
+            # The added admission arms (shared_factor, min_to_members) are grown for the local_peaks seed arm only: that
+            # is the seed arm the reading's World 1 recovery/precision tables compare them against, and pairing them
+            # with every_node (hundreds of overlapping modules, each large under correlated columns) would multiply the
+            # already-dominant World 1 cost for no gain to that comparison. The centroid arm keeps every seed arm.
+            if admission_arm != "centroid" and seed_arm != "local_peaks":
+                continue
+            seeds = growth_seeds(seed_arm, profiles, world.neighbours, world.candidates)
+            for floor_arm in floor_arms:
+                grown[(seed_arm, floor_arm, admission_arm)] = grow_modules(
+                    profiles, world.neighbours, world.candidates, seeds, floors[floor_arm], admission_arm)
     return grown, floors
 
 
 def run_first_world(job: tuple) -> dict:
-    """One World 1 setting and seed: every seed and floor arm, and the bootstrap resamples of the columns."""
-    _, seed, noise, num_columns, correlation, world_settings, settings, seed_arms, floor_arms = job
+    """One World 1 setting and seed: every seed, floor and admission arm, and the bootstrap resamples of the columns."""
+    _, seed, noise, num_columns, correlation, world_settings, settings, seed_arms, floor_arms, admission_arms = job
     started = time.time()
     world = first_world(seed, noise, num_columns, correlation, world_settings, settings)
-    grown, floors = grow_every_arm(world, seed_arms, floor_arms)
+    grown, floors = grow_every_arm(world, seed_arms, floor_arms, admission_arms, settings)
     resample_generator = np.random.default_rng([seed, RESAMPLE_STREAM, num_columns, int(round(1000 * noise)), int(round(1000 * correlation))])
     resampled = {arm: [] for arm in grown}
     for _ in range(settings.resamples):
         columns = resample_generator.integers(num_columns, size=num_columns)
         resampled_world = GrowthWorld(world.neighbours, world.profiles[:, columns], world.candidates, world.planted_members,
                                       world.planted_signs, world.shared)
-        grown_resample, _ = grow_every_arm(resampled_world, seed_arms, floor_arms)
+        grown_resample, _ = grow_every_arm(resampled_world, seed_arms, floor_arms, admission_arms, settings)
         for arm, (modules, _) in grown_resample.items():
             resampled[arm].append([set(module.members) for module in modules])
     arms = []
-    for (seed_arm, floor_arm), (modules, multiplicity) in grown.items():
-        arms.append({"seed_arm": seed_arm, "floor_arm": floor_arm,
+    for (seed_arm, floor_arm, admission_arm), (modules, multiplicity) in grown.items():
+        arms.append({"seed_arm": seed_arm, "floor_arm": floor_arm, "admission_arm": admission_arm,
                      "seeds": int(sum(multiplicity)),
                      **growth_measures(world, modules),
-                     "resample_agreement": resample_agreement(resampled[(seed_arm, floor_arm)], world.planted_members),
+                     "resample_agreement": resample_agreement(resampled[(seed_arm, floor_arm, admission_arm)], world.planted_members),
                      "connected": bool(all(is_connected(module.members, world.neighbours) for module in modules))})
     return {"world": 1, "seed": seed, "noise": noise, "columns": num_columns, "column_correlation": correlation,
             "floors": floors, "arms": arms, "seconds": time.time() - started}
 
 
 def run_second_world(job: tuple) -> dict:
-    """One World 2 coupling, training size and seed: every seed, floor and pruning arm with the head, the true modules
-    and the random groups, and the bootstrap resamples of the training perturbations (growth only)."""
+    """One World 2 coupling, training size and seed: every seed and floor arm (admission `centroid` only; the
+    `shared_factor` and `min_to_members` admission arms are a World 1 investigation) with each pruning arm, the head,
+    the true modules and the random-group control, and the bootstrap resamples of the training perturbations (growth
+    only). For a pruned arm the random control is pruned by the same rule as the grown modules (a like-for-like
+    control, not the unpruned pool of the kept sizes the earlier code read)."""
     _, seed, kappa, num_training, largest_training, world_settings, settings, seed_arms, floor_arms, pruning_arms = job
     started = time.time()
     world = second_world(seed, kappa, num_training, largest_training, world_settings, settings)
     growth = world.growth
-    grown, floors = grow_every_arm(growth, seed_arms, floor_arms)
+    grown, floors = grow_every_arm(growth, seed_arms, floor_arms, ("centroid",), settings)  # admission arms are World 1 only
     planted_values = module_signed_mean(world.scaled_response, world.reached, growth.planted_members, growth.planted_signs)
     true_head, true_inputs, true_aurocs = scored_head(planted_values, world, settings)
     planted_aurocs = symptom_aurocs(world.planted_probability[num_training:], world.labels[num_training:])
@@ -862,28 +991,45 @@ def run_second_world(job: tuple) -> dict:
                                                    num_candidates, num_training)
         world.description["true_modules_kept_by_pruning"] = len(true_kept)
     arms = []
-    for arm_index, ((seed_arm, floor_arm), (modules, multiplicity)) in enumerate(grown.items()):
+    for arm_index, ((seed_arm, floor_arm, admission_arm), (modules, multiplicity)) in enumerate(grown.items()):
         members = [np.asarray(module.members, dtype=int) for module in modules]
         signs = [np.asarray(module.signs, dtype=int) for module in modules]
         values = module_signed_mean(world.scaled_response, world.reached, members, signs)
         head, inputs, grown_aurocs = scored_head(values, world, settings)
+        # The control pool: random connected groups with the sizes of ALL the grown modules (before any pruning), read
+        # by a head fitted on them alone. The same pool serves both pruning arms, so grown-and-pruned is compared with
+        # random-and-pruned under the same rule. Before 3 December 2026 a pruned arm instead drew groups the size of
+        # the already-kept grown modules and read them whole; the kept modules had been selected by the labels and the
+        # groups had not, so it was not a like-for-like control (the 3 December reading's fault 1).
+        group_generator = np.random.default_rng([seed, RANDOM_GROUP_STREAM, arm_index])
+        groups = random_connected_groups([len(module.members) for module in modules], growth.neighbours,
+                                         growth.candidates, group_generator)
+        group_signs = [flip_signs_from_largest(growth.profiles, group) for group in groups]
+        group_values = module_signed_mean(world.scaled_response, world.reached, groups, group_signs)
+        group_head, group_inputs, group_aurocs = scored_head(group_values, world, settings)
         for pruning_arm in pruning_arms:
             if pruning_arm == "none":
                 kept, removals, aurocs = list(range(len(modules))), [], grown_aurocs
+                random_aurocs, random_kept = group_aurocs, len(groups)
             else:
                 activation, links, leak = head_quantities(head, inputs[:num_training])
                 kept, removals = prune_by_description_length(activation, links, leak, world.labels[:num_training],
                                                              np.asarray([len(module.members) for module in modules]),
                                                              num_candidates, num_training)
                 _, _, aurocs = scored_head(values[:, kept], world, settings)
+                # prune the random pool by the same rule, from its own fitted head, then refit on what is kept
+                group_activation, group_links, group_leak = head_quantities(group_head, group_inputs[:num_training])
+                group_kept, _ = prune_by_description_length(group_activation, group_links, group_leak,
+                                                            world.labels[:num_training],
+                                                            np.asarray([len(group) for group in groups]),
+                                                            num_candidates, num_training)
+                _, _, random_aurocs = scored_head(group_values[:, group_kept], world, settings)
+                random_kept = len(group_kept)
             kept_modules = [modules[index] for index in kept]
-            group_generator = np.random.default_rng([seed, RANDOM_GROUP_STREAM, arm_index, PRUNING_ARMS.index(pruning_arm)])
-            groups = random_connected_groups([len(module.members) for module in kept_modules], growth.neighbours,
-                                             growth.candidates, group_generator)
-            group_signs = [flip_signs_from_largest(growth.profiles, group) for group in groups]
-            _, _, random_aurocs = scored_head(module_signed_mean(world.scaled_response, world.reached, groups, group_signs), world, settings)
-            arms.append({"seed_arm": seed_arm, "floor_arm": floor_arm, "pruning_arm": pruning_arm,
-                         "seeds": int(sum(multiplicity)), "grown_before_pruning": len(modules), "removed": removals,
+            arms.append({"seed_arm": seed_arm, "floor_arm": floor_arm, "admission_arm": admission_arm,
+                         "pruning_arm": pruning_arm, "seeds": int(sum(multiplicity)),
+                         "grown_before_pruning": len(modules), "removed": removals,
+                         "random_groups": len(groups), "random_groups_kept": random_kept,
                          **growth_measures(growth, kept_modules),
                          "connected": bool(all(is_connected(module.members, growth.neighbours) for module in kept_modules)),
                          "auroc": aurocs, "true_module_auroc": true_aurocs, "random_group_auroc": random_aurocs,
@@ -892,12 +1038,13 @@ def run_second_world(job: tuple) -> dict:
     resampled = {arm: [] for arm in grown}
     for _ in range(settings.resamples):
         rows = resample_generator.integers(num_training, size=num_training)
-        grown_resample, _ = grow_every_arm(resampled_growth_world(world, rows), seed_arms, floor_arms)
+        grown_resample, _ = grow_every_arm(resampled_growth_world(world, rows), seed_arms, floor_arms, ("centroid",), settings)
         for arm, (modules, _) in grown_resample.items():
             resampled[arm].append([set(module.members) for module in modules])
     for arm in arms:
         if arm["pruning_arm"] == "none":
-            arm["resample_agreement"] = resample_agreement(resampled[(arm["seed_arm"], arm["floor_arm"])], growth.planted_members)
+            arm["resample_agreement"] = resample_agreement(
+                resampled[(arm["seed_arm"], arm["floor_arm"], arm["admission_arm"])], growth.planted_members)
         else:
             arm["resample_agreement"] = {"modules": None, "planted": None}
     return {"world": 2, "seed": seed, "kappa": kappa, "num_training": num_training, "floors": floors,
@@ -939,7 +1086,8 @@ def growth_cells(arms: list[dict]) -> list[str]:
     modules = mean_and_spread([arm["modules"] for arm in arms])[0]
     larger = mean_and_spread([arm["modules_of_two_or_more"] for arm in arms])[0]
     largest = mean_and_spread([arm["largest_module"] for arm in arms])[0]
-    matched = mean_and_spread([arm["matched"] for arm in arms])[0]
+    recovered = mean_and_spread([arm["planted_recovered"] for arm in arms])[0]
+    grown_matched = mean_and_spread([arm["grown_modules_matched"] for arm in arms])[0]
     spurious = mean_and_spread([arm["spurious"] for arm in arms])[0]
     spurious_larger = mean_and_spread([arm["spurious_of_two_or_more"] for arm in arms])[0]
     shared = mean_and_spread([shared_share(arm) for arm in arms])[0]
@@ -950,7 +1098,8 @@ def growth_cells(arms: list[dict]) -> list[str]:
         return "n/a" if math.isnan(value) else f"{value:.{digits}f}"
 
     return [formatted(jaccards, 2), formatted(precision, 2), formatted(recall, 2), formatted(signs, 2),
-            f"{plain(modules, 1)} / {plain(larger, 1)} / {plain(largest, 0)}", plain(matched, 1),
+            f"{plain(modules, 1)} / {plain(larger, 1)} / {plain(largest, 0)}",
+            f"{plain(recovered, 1)} / {plain(grown_matched, 1)}",
             f"{plain(spurious, 1)} / {plain(spurious_larger, 1)}", plain(shared, 2),
             f"{plain(module_agreement, 2)} / {plain(planted_agreement, 2)}"]
 
@@ -961,7 +1110,8 @@ def true_modules_kept(runs: list[dict]) -> str:
 
 
 GROWTH_HEADER = ("best-match Jaccard | precision | recall | sign agreement | modules: all / two or more / largest | "
-                 "matched | spurious: all / two or more | shared node in both | resample agreement: modules / planted")
+                 "recovered of 8 / grown modules matched | spurious: all / two or more | shared node in both | "
+                 "resample agreement: modules / planted")
 
 
 def render_first_world(runs: list[dict], arguments: argparse.Namespace) -> list[str]:
@@ -969,8 +1119,11 @@ def render_first_world(runs: list[dict], arguments: argparse.Namespace) -> list[
              f"{PlantSettings().num_modules} planted modules of {PlantSettings().members_per_module} members on "
              f"{arguments.num_nodes} nodes; {PlantSettings().shared_pairs} pairs share one node. Each cell: mean "
              f"(sd over the {len(arguments.seeds)} world seeds) where an sd is shown, the mean over seeds otherwise; "
-             "a module measure is first averaged over the planted modules. Matched: Jaccard index at least "
-             f"{MATCHED_JACCARD:g} with a planted module. Spurious: no planted member. Shared node in both: the share of "
+             "a module measure is first averaged over the planted modules. Recovered of 8: planted modules whose best "
+             f"match has Jaccard at least {MATCHED_JACCARD:g} (at most {PlantSettings().num_modules}). Grown modules "
+             "matched: grown modules whose Jaccard with some planted module is at least that (can exceed "
+             f"{PlantSettings().num_modules} when several grown modules match one planted module). Spurious: no planted "
+             "member. Shared node in both: the share of "
              "shared pairs whose node is in both modules' best matches. Resample agreement over "
              f"{arguments.resamples} bootstrap resamples of the columns: modules of two or more members / the "
              "planted modules' best matches. Every node is a candidate (no sources, so no reach rule).", "",
@@ -990,18 +1143,22 @@ def render_first_world(runs: list[dict], arguments: argparse.Namespace) -> list[
                              f"| {math.sqrt(np.mean([run['floors']['effective_n'] for run in cell])):.3f} |")
     lines.append("")
     for seed_arm in arguments.seed_arms:
-        for floor_arm in arguments.floor_arms:
-            lines += [f"### Seeds `{seed_arm}`, floor `{floor_arm}`", "",
-                      f"| noise | n | column correlation | {GROWTH_HEADER} |", "|---" * 12 + "|"]
-            for noise in arguments.world1_noise:
-                for num_columns in arguments.world1_columns:
-                    for correlation in arguments.world1_correlations:
-                        cell = [arm for run in runs if run["noise"] == noise and run["columns"] == num_columns
-                                and run["column_correlation"] == correlation for arm in run["arms"]
-                                if arm["seed_arm"] == seed_arm and arm["floor_arm"] == floor_arm]
-                        if cell:
-                            lines.append(f"| {noise:g} | {num_columns} | {correlation:g} | " + " | ".join(growth_cells(cell)) + " |")
-            lines.append("")
+        for admission_arm in arguments.admission_arms:
+            for floor_arm in arguments.floor_arms:
+                rows = []
+                for noise in arguments.world1_noise:
+                    for num_columns in arguments.world1_columns:
+                        for correlation in arguments.world1_correlations:
+                            cell = [arm for run in runs if run["noise"] == noise and run["columns"] == num_columns
+                                    and run["column_correlation"] == correlation for arm in run["arms"]
+                                    if arm["seed_arm"] == seed_arm and arm["floor_arm"] == floor_arm
+                                    and arm["admission_arm"] == admission_arm]
+                            if cell:
+                                rows.append(f"| {noise:g} | {num_columns} | {correlation:g} | " + " | ".join(growth_cells(cell)) + " |")
+                if not rows:  # the added admission arms are grown for local_peaks only, so other seed arms have no rows
+                    continue
+                lines += [f"### Seeds `{seed_arm}`, admission `{admission_arm}`, floor `{floor_arm}`", "",
+                          f"| noise | n | column correlation | {GROWTH_HEADER} |", "|---" * 12 + "|", *rows, ""]
     return lines
 
 
@@ -1009,7 +1166,11 @@ def render_second_world(runs: list[dict], arguments: argparse.Namespace) -> list
     lines = ["## World 2: co-movement from propagation (9.161 (b))", "",
              f"{PlantSettings().num_modules} planted modules of {PlantSettings().members_per_module} members, one symptom "
              f"each; {arguments.test_perturbations} test perturbations. Cells as in World 1. The reach rule of "
-             "9.150 sets the candidates. Resample agreement is measured for the growth without pruning only.", "",
+             "9.150 sets the candidates. Resample agreement is measured for the growth without pruning only. Admission "
+             "is `centroid` throughout (the `shared_factor` and `min_to_members` admission arms are a World 1 "
+             "investigation). The random-group control has the sizes of all the grown modules of the arm; on a pruned "
+             "arm it is pruned by the same rule and refit, so the `AUROC, random groups` cell is a random-and-pruned "
+             "control of a grown-and-pruned arm.", "",
              "### The worlds", "",
              "Mean over seeds. Spectral radius: of the propagation matrix at kappa before the gain is scaled, against "
              "the uncoupled world's; gain factor: the scaling applied. Co-movement: the mean |cosine| between the "
@@ -1042,8 +1203,8 @@ def render_second_world(runs: list[dict], arguments: argparse.Namespace) -> list
         for floor_arm in arguments.floor_arms:
             lines += [f"### Seeds `{seed_arm}`, floor `{floor_arm}`", "",
                       f"| kappa | training perturbations | pruning | {GROWTH_HEADER} |", "|---" * 12 + "|"]
-            auroc_lines = ["| kappa | training perturbations | pruning | modules grown / kept | AUROC, grown | AUROC, true modules "
-                           "| AUROC, random groups | AUROC, planted |", "|---" * 8 + "|"]
+            auroc_lines = ["| kappa | training perturbations | pruning | modules grown / kept | random groups grown / kept "
+                           "| AUROC, grown | AUROC, true modules | AUROC, random groups | AUROC, planted |", "|---" * 9 + "|"]
             for kappa in arguments.world2_couplings:
                 for num_training in arguments.world2_training_sizes:
                     for pruning_arm in arguments.pruning_arms:
@@ -1055,13 +1216,17 @@ def render_second_world(runs: list[dict], arguments: argparse.Namespace) -> list
                         lines.append(f"| {kappa:g} | {num_training} | {pruning_arm} | " + " | ".join(growth_cells(cell)) + " |")
                         grown_count = np.mean([arm["grown_before_pruning"] for arm in cell])
                         kept_count = np.mean([arm["modules"] for arm in cell])
+                        random_grown = np.mean([arm["random_groups"] for arm in cell])
+                        random_kept = np.mean([arm["random_groups_kept"] for arm in cell])
                         auroc_lines.append(
                             f"| {kappa:g} | {num_training} | {pruning_arm} | {grown_count:.1f} / {kept_count:.1f} "
+                            f"| {random_grown:.1f} / {random_kept:.1f} "
                             f"| {formatted(mean_and_spread([mean_auroc(arm['auroc']) for arm in cell]), 3)} "
                             f"| {formatted(mean_and_spread([mean_auroc(arm['true_module_auroc']) for arm in cell]), 3)} "
                             f"| {formatted(mean_and_spread([mean_auroc(arm['random_group_auroc']) for arm in cell]), 3)} "
                             f"| {formatted(mean_and_spread([mean_auroc(arm['planted_auroc']) for arm in cell]), 3)} |")
-            lines += ["", "The head on each module set: test AUROC, mean over the symptoms, then mean (sd) over seeds.", ""]
+            lines += ["", "The head on each module set: test AUROC, mean over the symptoms, then mean (sd) over seeds. "
+                      "The random-group control for a pruned arm is pruned by the same rule and refit.", ""]
             lines += auroc_lines + [""]
     return lines
 
@@ -1119,7 +1284,8 @@ def session_choices(resamples: int, head_epochs: int) -> list[str]:
         "activation sigmoid(alpha z + beta) on every row (the head's own form, no reach step, 9.160 (11)) with beta = "
         "logit(0.05), so that a module whose members do not move is off, and alpha = -beta / q90(z) over every row, so that "
         "the activation is 1/2 at the 90th percentile; link 0.9 and leak 0.05 as build_world's; the planted signs are the "
-        "flip of (8) on the true members' training profiles. build_world's own activation, sigmoid(4 (z - q75) / sd), was "
+        "flip of (8) on the true members' profiles over the full largest training set, so that the signs and labels are "
+        "fixed for a world independent of the training size. build_world's own activation, sigmoid(4 (z - q75) / sd), was "
         "tried first while building and left out: z is about 0 on most rows here, so q75 is about 0 and a module that does "
         "not move had an activation of about 1/2 (planted AUROC 0.58 to 0.76 at kappa 1, seed 0).",
         "The head: each module's value divided by its root mean square over the training rows (a fixed reparametrisation of "
@@ -1128,10 +1294,22 @@ def session_choices(resamples: int, head_epochs: int) -> list[str]:
         "0.317 at kappa 4, seed 0, 1000 training perturbations, and 0.333 in these units at 0.05), a scale and a bias per "
         "module, sigmoid links started at logit -3 (the built head's), leaks started at the base rate, full-batch Adam at "
         f"{PlantSettings().head_learning_rate:g} for {head_epochs} epochs; the "
-        "same head for the grown modules, the true modules and the random groups; the random groups drawn afresh for each "
-        "arm, with the sizes of the modules that arm keeps.",
-        f"Matched means a Jaccard index of at least {MATCHED_JACCARD:g}; sign agreement is reported only where the best match "
-        "holds at least two planted members, up to one sign for the whole module.",
+        "same head for the grown modules, the true modules and the random groups; the random-group control drawn once per "
+        "seed/floor arm with the sizes of all the grown modules (before pruning) and, for a pruned arm, pruned by the same "
+        "rule and refit, so grown-and-pruned is compared with random-and-pruned.",
+        "Admission arms (World 1, added 3 December 2026 for the floor's failure under correlated columns): `centroid` is "
+        "9.158 (8); `shared_factor` measures the same |cosine| to the centroid but on profiles with the top "
+        f"{PlantSettings().latent_column_factors} principal components of the candidate profiles projected out (the "
+        "rule's estimate of the shared latent column factors; the true factors are not given to it), so at correlation 0 "
+        "it instead removes that many highest-variance directions; `min_to_members` admits the frontier node whose "
+        "smallest |cosine| with any current member is largest, while that squared minimum reaches the floor (more "
+        "restrictive, the owner's idea). Both keep the floor of the floor arm, and both are grown for the `local_peaks` "
+        "seed arm only (the seed arm the reading compares them against; pairing them with `every_node` would multiply "
+        "the World 1 cost for no gain to that comparison). World 2 uses `centroid` only.",
+        f"A Jaccard index of at least {MATCHED_JACCARD:g} counts a planted module as recovered (recovered of 8) and a "
+        "grown module as matched (grown modules matched), the two reported apart so the grown-module count is not read "
+        "as a recovery of the 8 planted modules; sign agreement is reported only where the best match holds at least "
+        "two planted members, up to one sign for the whole module.",
         f"Bootstrap: {resamples} resamples of the columns with replacement; n counts the drawn columns, "
         "duplicates included; in World 2 the reach rule and N follow the resampled perturbations, and the planted labels do not change.",
         "Ties in the growth go to the lowest node index; identical modules are kept once in both seed arms; the flip is "
@@ -1153,7 +1331,8 @@ def render(first_runs: list[dict], second_runs: list[dict], arguments: argparse.
              f"{arguments.world1_correlations}; {len(first_runs)} worlds.",
              f"- World 2: coupling kappa {arguments.world2_couplings}, training perturbations {arguments.world2_training_sizes}; "
              f"{len(second_runs)} worlds.",
-             f"- World seeds {arguments.seeds}; seed arms {arguments.seed_arms}; floor arms {arguments.floor_arms}; pruning "
+             f"- World seeds {arguments.seeds}; seed arms {arguments.seed_arms}; floor arms {arguments.floor_arms}; "
+             f"admission arms (World 1) {arguments.admission_arms}; pruning "
              f"arms (World 2) {arguments.pruning_arms}; {arguments.resamples} bootstrap resamples per world; "
              f"head epochs {arguments.head_epochs}; {arguments.num_nodes} nodes; {arguments.test_perturbations} test perturbations in World 2.",
              f"- {seconds:.0f} s with {arguments.workers} workers.",
@@ -1186,6 +1365,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--world2-training-sizes", type=int, nargs="+", default=[300, 1000])
     parser.add_argument("--seed-arms", nargs="+", default=list(SEED_ARMS), choices=SEED_ARMS)
     parser.add_argument("--floor-arms", nargs="+", default=list(FLOOR_ARMS), choices=FLOOR_ARMS)
+    parser.add_argument("--admission-arms", nargs="+", default=list(ADMISSION_ARMS), choices=ADMISSION_ARMS,
+                        help="World 1 only; World 2 always uses centroid")
     parser.add_argument("--pruning-arms", nargs="+", default=list(PRUNING_ARMS), choices=PRUNING_ARMS)
     parser.add_argument("--resamples", type=int, default=PlantSettings.resamples)
     parser.add_argument("--head-epochs", type=int, default=PlantSettings.head_epochs)
@@ -1211,7 +1392,8 @@ def main(argv: list[str] | None = None) -> None:
                  for num_training in sorted(arguments.world2_training_sizes, reverse=True)
                  for kappa in arguments.world2_couplings for seed in arguments.seeds]
     if 1 in arguments.worlds:
-        jobs += [(1, seed, noise, num_columns, correlation, world_settings, settings, arguments.seed_arms, arguments.floor_arms)
+        jobs += [(1, seed, noise, num_columns, correlation, world_settings, settings, arguments.seed_arms,
+                  arguments.floor_arms, arguments.admission_arms)
                  for num_columns in sorted(arguments.world1_columns, reverse=True) for correlation in arguments.world1_correlations
                  for noise in arguments.world1_noise for seed in arguments.seeds]
     started = time.time()
