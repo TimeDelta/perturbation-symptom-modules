@@ -485,3 +485,13 @@ some tables and laboratory for none, and labels and compilations hide both.
 ## Filed 2 December 2026
 
 Filed by the session to preserve the pass's work (the owner, 2 December 2026: "make sure it's pushed to remote"). Nothing here is ruled; `[R 8]` (ambient serotonin and the peptide receptor bands) and `[R 9]` (decision 9.154's grouping rule) stay open for the owner, and the options and the pass's readings above are evidence for that ruling. The pass's saved abstracts and records are kept on the machine under `data/raw/public_pages/fable_2026-12-02/r_rules_serotonin_grouping/`, which git does not track. The pass's 30 bibliography drafts are added to `docs/references.bib` in the same commit. For [R 9] the pass read Crossref and OpenAlex directly from the shell, without reading a robots file for api.crossref.org or api.openalex.org, paced at about one request a second; this is reported for the owner under the rule that a provider's documented API is paced by its stated rate.
+
+## Dated addition, 2 December 2026: the owner on the direct calls to Crossref and OpenAlex
+
+The owner, 2 December 2026, on the report above that the pass called Crossref's and OpenAlex's services without
+reading a robots file: "The r9 fable robots thing is fine". The session read the two robots files afterwards, at
+23:36 UTC. `https://api.openalex.org/robots.txt` reads "User-agent: *" and "Allow: /". `https://api.crossref.org/robots.txt`
+answers HTTP 404 with "Route not found", so that host publishes no robots file. Neither disallows the paths the pass
+called. The copies, with their SHA-256 values, are under
+`data/raw/public_pages/fable_2026-12-02/r_rules_serotonin_grouping/robots_2026-12-02/`, which git does not track. No
+e-mail address or other contact detail appears in the pass's saved records or logs.
