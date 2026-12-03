@@ -18,7 +18,9 @@ import pytest
 
 from experiments.run_planted_growth_check import (
     GrowthWorld,
+    GrownModule,
     PlantSettings,
+    admission_profiles,
     candidate_nodes,
     first_world,
     flip_signs_from_largest,
@@ -401,9 +403,64 @@ def test_growth_measures_on_a_known_case():
     assert first["jaccard"] == pytest.approx(0.5) and first["precision"] == pytest.approx(2 / 3) and first["recall"] == pytest.approx(2 / 3)
     assert first["sign_agreement"] == 1.0  # both signs reversed: one sign for the whole module
     assert second["jaccard"] == 1.0 and second["sign_agreement"] == 1.0
-    assert measures["modules"] == 3 and measures["modules_of_two_or_more"] == 2 and measures["matched"] == 2
+    assert measures["modules"] == 3 and measures["modules_of_two_or_more"] == 2
+    assert measures["grown_modules_matched"] == 2 and measures["planted_recovered"] == 2
     assert measures["spurious"] == 1 and measures["spurious_of_two_or_more"] == 0
     assert measures["shared_node_in_both"] == [False]  # node 2 is in module 1's best match only
+
+
+def test_grown_modules_matched_counts_grown_but_planted_recovered_is_capped_by_the_planted_modules():
+    # one planted module, two grown modules that both match it: grown_modules_matched counts the grown ones (2) and so
+    # could read as a recovery of more than the planted set, while planted_recovered counts the planted modules (1)
+    world = GrowthWorld(path_neighbours(6), np.zeros((6, 1)), np.ones(6, dtype=bool),
+                        [np.array([0, 1, 2, 3, 4])], [np.array([1, 1, 1, 1, 1])], [])
+    modules = [GrownModule((0, 1, 2, 3), (1, 1, 1, 1), 0, (0.9, 0.9, 0.9), False),
+               GrownModule((1, 2, 3, 4), (1, 1, 1, 1), 1, (0.9, 0.9, 0.9), False)]
+    measures = growth_measures(world, modules)
+    assert measures["grown_modules_matched"] == 2  # both grown modules clear MATCHED_JACCARD (Jaccard 4/5 = 0.8)
+    assert measures["planted_recovered"] == 1  # only one planted module exists
+
+
+def test_the_min_to_members_arm_is_more_restrictive_than_the_centroid():
+    # a path 0-1-2-3 of unit profiles 20 degrees apart: the centroid drifts and admits all four, but node 3's minimum
+    # cosine with the members (its cosine with node 0, cos 60 = 0.5) fails the floor, so min_to_members stops at three
+    neighbours = path_neighbours(4)
+    profiles = np.array([at_angle(0.0), at_angle(20.0), at_angle(40.0), at_angle(60.0)])
+    candidates = np.ones(4, dtype=bool)
+    seeds = np.array([0])
+    floor_s2 = 0.3  # between cos(60)^2 = 0.25 and cos(40)^2 = 0.587
+    centroid, _ = grow_modules(profiles, neighbours, candidates, seeds, floor_s2, "centroid")
+    restricted, _ = grow_modules(profiles, neighbours, candidates, seeds, floor_s2, "min_to_members")
+    assert set(centroid[0].members) == {0, 1, 2, 3}
+    assert set(restricted[0].members) == {0, 1, 2}  # node 3 refused: its minimum cosine with the members is below the floor
+    assert len(restricted[0].signs) == len(restricted[0].members)  # signs filled for the sign-agreement measure
+
+
+def test_the_shared_factor_admission_projects_out_the_top_components_of_the_candidate_profiles():
+    # every node loads on one shared direction with a per-node amplitude (high across-node variance), plus small noise;
+    # projecting out the top component removes that direction from every profile
+    generator = np.random.default_rng(0)
+    shared = np.array([1.0, 0.0, 0.0, 0.0, 0.0])
+    amplitude = generator.normal(0.0, 10.0, size=20)
+    profiles = amplitude[:, None] * shared[None, :] + 0.01 * generator.standard_normal((20, 5))
+    candidates = np.ones(20, dtype=bool)
+    residual = admission_profiles(profiles, candidates, "shared_factor", 1)
+    assert np.std(profiles @ shared) > 1.0  # the shared direction carries most of the variance before projection
+    assert np.std(residual @ shared) < 0.1  # and almost none after
+    # centroid and min_to_members leave the profiles untouched
+    assert np.array_equal(admission_profiles(profiles, candidates, "centroid", 1), profiles)
+    assert np.array_equal(admission_profiles(profiles, candidates, "min_to_members", 1), profiles)
+
+
+def test_world_two_signs_and_labels_do_not_move_with_the_training_size():
+    # the 3 December 2026 reading's fault 3: the planted signs and labels must be fixed for a world, independent of how
+    # many training perturbations are drawn (the flip of (8) is taken on the full largest training set)
+    small = second_world(0, 2.0, 60, 120, SMALL_GRAPH, PlantSettings())
+    large = second_world(0, 2.0, 120, 120, SMALL_GRAPH, PlantSettings())
+    assert all(np.array_equal(a, b) for a, b in zip(small.growth.planted_signs, large.growth.planted_signs))
+    test_rows = SMALL_GRAPH.num_test_perturbations
+    assert np.array_equal(small.labels[60:], large.labels[120:])  # the shared test rows
+    assert np.allclose(small.planted_probability[60:], large.planted_probability[120:])
 
 
 def test_resample_agreement_compares_modules_of_two_or_more_and_the_planted_best_matches():
