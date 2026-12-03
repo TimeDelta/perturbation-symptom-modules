@@ -484,8 +484,8 @@ def test_each_node_and_channel_of_a_settled_perturbation_is_within_its_own_allow
     """Paragraph (3): a perturbation has settled when, at every node and channel, |F(h) - h| <= rtol |h| + atol. The
     state the solve returns is read with the map, at the provisional defaults, on an encoder whose channels differ
     (channels_that_differ): every entry of every perturbation's state (under forward_cone the sum of its seed columns)
-    is within its own allowance, the small slow channels included, which a test that pooled a node's channels would let
-    stop at about ten times their allowance."""
+    is within its own allowance, the small slow channels included, which a test that pooled a node's channels lets
+    stop at about fifty times their allowance (48 to 50 times on this fixture, 3 December 2026)."""
     captured = capture_the_solve(monkeypatch)
     encoder = channels_that_differ(name)
     with torch.no_grad():
