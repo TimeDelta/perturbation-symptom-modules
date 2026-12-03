@@ -194,11 +194,33 @@ state is on a machine's disk and is read there (`bash scripts/resume_jobs.sh --s
   with the decision rows and code files it depicts and a SHA-256 of each, taken when a session last checked it;
   `tests/test_study_sheet_diagrams_current.py` fails while any of them has changed since. A commit that changes a
   depicted row or file therefore checks the diagram in the doc, corrects it there if it is wrong, and re-stamps it with
-  `PYTHONPATH=. python experiments/check_study_sheet_diagrams.py --stamp <widget id>`. Each diagram shows the
+  `PYTHONPATH=. python experiments/check_study_sheet_diagrams.py --stamp <widget id> --revision <doc revision>`. Each
+  diagram shows the
   architecture as last built or as decided, with one of each where the two differ. Since 24 November 2026 the register
   also holds the sheet's prose passages that describe the architecture, under `passages` by block id, and an entry
   lists the amendment items it depicts (`items`, fingerprinted by the item's text) beside its decision rows and code
   files; a passage is checked and stamped as a diagram is (`CLAUDE.md`, Documents).
+- The repository's copy of the study sheet, `docs/study_sheet.md` with its figures in `docs/study_sheet_figures/`, is
+  the one the owner reads (the owner, 3 December 2026: "The repository copy is always the one I mean"), so it is
+  refreshed and pushed in the same turn as every change to the doc (`CLAUDE.md`, Documents). The steps:
+  1. Read each changed widget through the docs connector (`read` with `engine` "widget" and a node ref), read the
+     view of the prose node (`payload` kind "view"), and export the tab as Markdown, all at the doc's new revision.
+  2. `PYTHONPATH=. python experiments/extract_study_sheet_reads.py --sources <widget ids> --view-out <scratch>/view.xml
+     --export-out <scratch>/export.md` saves each source byte-exact to `docs/study_sheet_figures/sources/<widget
+     id>.jsx` and writes the view and the export, refusing if they are of different revisions. It reads the
+     connector's answers from the session transcripts, the one place they land.
+  3. A new diagram gets its entry in `configs/study_sheet_diagrams.json` first, with `figure`, its PNG's name.
+     `node scripts/study_sheet/render_figures.mjs <widget ids>` (after `npm install` in `scripts/study_sheet/`) renders
+     each into `docs/study_sheet_figures/<figure>.png` and records the SHA-256 of its source and its PNG in
+     `docs/study_sheet_figures/rendered_from.json`. Look at each PNG before committing it.
+  4. `PYTHONPATH=. python experiments/build_study_sheet_copy.py --export <scratch>/export.md --view <scratch>/view.xml`
+     writes the copy, each figure in its diagram's place followed by its caption, and states the revision.
+  5. Each changed diagram, record or passage is checked and stamped with `--stamp <id> --revision <doc revision>`,
+     which records its source's SHA-256 and the revision.
+  `tests/test_study_sheet_copy_current.py` then fails while a registered diagram or record has no PNG shown once in
+  the copy, its PNG was rendered from another source than the one stamped or changed after rendering, the saved
+  source differs from the one stamped, a figure or source belongs to no entry, or the copy was exported at a revision
+  older than a stamp. It cannot see the doc: a change made there and never saved or stamped rests on the rule alone.
 - Who each open decision waits on is kept the same way (since 2 December 2026, when the owner asked how many open
   decisions are left and chose a badge in the repository, with the rows sorted first). `configs/decision_status.json`
   gives every open row of `docs/open_decisions.md` one class, "owner", "session", "external" or "record", with a

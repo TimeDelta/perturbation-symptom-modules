@@ -1,0 +1,10 @@
+{
+  "name": "study-sheet-figures",
+  "private": true,
+  "description": "Renders the study sheet's diagrams for its repository copy; see scripts/study_sheet/render_figures.mjs",
+  "dependencies": {
+    "esbuild": "0.21.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

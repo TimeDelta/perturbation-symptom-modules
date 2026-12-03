@@ -69,8 +69,9 @@ READ_FIRST = (
 )
 REFERENCE = (
     ("README.md", "Project overview", "what the project builds, how to run it, the current data release"),
-    ("docs/study_sheet.md", "Study sheet", "the owner's study sheet in Claude Docs, the version kept current: the architecture, "
-                                           "the quantities, the equations, the concepts and a critique, with the diagrams"),
+    ("docs/study_sheet.md", "Study sheet", "the owner's study sheet, the copy the owner reads, refreshed with every change to "
+                                           "the Claude Docs doc: the architecture, the quantities, the equations, the "
+                                           "concepts and a critique, with the diagrams"),
     ("docs/experiment_design.md", "Experiment design", "the design (version 0.4) the registration rests on"),
     ("docs/exploration_queue.md", "Exploration queue", "the ideas parked for later and the order to explore them in; nothing in it is "
                                                        "registered"),
@@ -208,10 +209,10 @@ def study_sheet_address(root: Path = REPOSITORY_ROOT) -> str:
 
 
 def start_line(path: str, label: str, reason: str, root: Path = REPOSITORY_ROOT) -> str:
-    """One line of the start lists. The study sheet's links the doc, which is the version kept current, and then the
-    Markdown copy in the repository; every other line links its document."""
+    """One line of the start lists. The study sheet's links the Markdown copy in the repository, the one the owner reads
+    (3 December 2026), and then the Claude Docs doc it is exported from; every other line links its document."""
     if path == STUDY_SHEET_COPY:
-        return f"- [{label}]({study_sheet_address(root)}): {reason} ([its Markdown copy]({link(path)}), refreshed by exporting the doc)"
+        return f"- [{label}]({link(path)}): {reason} ([the Claude Docs doc]({study_sheet_address(root)}), where it is edited)"
     return f"- [{label}]({link(path)}): {reason}"
 
 

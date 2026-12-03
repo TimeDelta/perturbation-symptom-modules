@@ -1,0 +1,13 @@
+:root {
+  --cds-text-primary: #1f1e1b; --cds-text-secondary: #6b6a63; --cds-text-tertiary: #8d8c84;
+  --cds-chart-axis: #bdbcb3; --cds-chart-grid: #e4e3dc;
+  --cds-chart-categorical-1: #2c74d6; --cds-chart-categorical-2: #d9772b; --cds-chart-categorical-3: #2f9a6a;
+  --cds-chart-categorical-4: #b0479c; --cds-chart-categorical-5: #c9a227; --cds-chart-categorical-6: #6a5acd;
+  --cds-chart-categorical-7: #3aa0b4; --cds-chart-categorical-8: #a2574a;
+  --cds-chart-positive: #2f9a6a; --cds-chart-negative: #c94a3f;
+  --cds-chart-muted: #b3b1a8; --cds-chart-status-good: #2f9a6a; --cds-chart-status-critical: #c94a3f;
+  --cds-background-primary: #ffffff; --cds-background-secondary: #f6f5f0; --cds-border: #d8d7cf;
+}
+html, body { margin: 0; background: #ffffff; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; }
+#root { display: inline-block; width: 760px; padding: 0; background: #ffffff; }
+#root svg { display: block; width: 760px; height: auto; }

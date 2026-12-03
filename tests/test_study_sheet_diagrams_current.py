@@ -2,8 +2,10 @@
 
 The guard of experiments/check_study_sheet_diagrams.py: a commit that changes a decision row, an amendment item or a
 code file a diagram or a prose passage depicts fails here until it is checked and stamped again with
-`PYTHONPATH=. python experiments/check_study_sheet_diagrams.py --stamp <widget or block id>`. Passages and amendment
-items were added on 24 November 2026, when the guard was found to have missed diagrams that declared too little.
+`PYTHONPATH=. python experiments/check_study_sheet_diagrams.py --stamp <widget or block id> --revision <doc revision>`.
+Passages and amendment items were added on 24 November 2026, when the guard was found to have missed diagrams that
+declared too little; the doc revision on 3 December 2026, with the guard of the repository's copy in
+tests/test_study_sheet_copy_current.py.
 """
 from __future__ import annotations
 
@@ -24,7 +26,7 @@ def test_the_diagram_was_checked_against_what_it_depicts_now(widget_id):
     stale = diagrams.stale_items(entry)
     assert not stale, (f"study-sheet diagram {widget_id} ({entry.get('title', '')}) was checked before these changed: {stale}. "
                        "Check it in the doc, correct it there if it is wrong, then run "
-                       f"PYTHONPATH=. python experiments/check_study_sheet_diagrams.py --stamp {widget_id}")
+                       f"PYTHONPATH=. python experiments/check_study_sheet_diagrams.py --stamp {widget_id} --revision <doc revision>")
 
 
 def test_a_pair_is_one_built_and_one_decided_diagram():
@@ -61,7 +63,7 @@ def test_the_passage_was_checked_against_what_it_depicts_now(block_id):
     stale = diagrams.stale_items(entry)
     assert not stale, (f"study-sheet passage {block_id} ({entry.get('title', '')}) was checked before these changed: {stale}. "
                        "Check it in the doc, correct it there if it is wrong, then run "
-                       f"PYTHONPATH=. python experiments/check_study_sheet_diagrams.py --stamp {block_id}")
+                       f"PYTHONPATH=. python experiments/check_study_sheet_diagrams.py --stamp {block_id} --revision <doc revision>")
 
 
 REGISTRATION_SAMPLE = """Amendment, 1 January 2026, first.

@@ -30,9 +30,21 @@ everything its diagram or passage depicts.
   item's own text, so a diagram can depict one registered ruling without going stale at every amendment, as
   depicting the whole file does.
 
+Since 3 December 2026 the guard also checks the repository's copy of the sheet, docs/study_sheet.md with its figures
+in docs/study_sheet_figures/, because the copy is the one the owner reads ("The repository copy is always the one I
+mean", after diagrams drawn in the doc on 2 and 3 December were missing from it; "add the guard test please"). Every
+diagram and record carries the name of its figure, the SHA-256 of its source as saved in
+docs/study_sheet_figures/sources/<widget id>.jsx when it was stamped, and the doc revision it was stamped at; every
+passage carries that revision. tests/test_study_sheet_copy_current.py fails while a registered diagram has no figure in
+the copy, a figure was rendered from another source than the one stamped (docs/study_sheet_figures/rendered_from.json
+records what each PNG was rendered from), the saved source differs from the one stamped, a figure or source belongs to
+no entry, or the copy was exported at a revision older than an entry's stamp. What the test cannot see is the doc
+itself: a change made in the doc and never saved or stamped is caught only by the rule in CLAUDE.md (Documents).
+
 Usage:
-  PYTHONPATH=. python experiments/check_study_sheet_diagrams.py               # report what is out of date
-  PYTHONPATH=. python experiments/check_study_sheet_diagrams.py --stamp ID    # after checking diagram ID (widget id)
+  PYTHONPATH=. python experiments/check_study_sheet_diagrams.py                          # report what is out of date
+  PYTHONPATH=. python experiments/check_study_sheet_diagrams.py --stamp ID --revision N  # after checking diagram,
+      # record or passage ID (widget or block id) at doc revision N; a diagram or record's source must be saved first
 """
 from __future__ import annotations
 
@@ -50,6 +62,16 @@ REGISTRY_PATH = REPOSITORY_ROOT / "configs" / "study_sheet_diagrams.json"
 DECISION_LOG_PATH = REPOSITORY_ROOT / "docs" / "open_decisions.md"
 REGISTRATION_PATH = REPOSITORY_ROOT / "docs" / "preregistration.md"
 ENTRY_SECTIONS = ("diagrams", "passages")
+# The repository's copy of the sheet, which the owner reads (3 December 2026), and what each figure was rendered from.
+STUDY_SHEET_COPY_PATH = REPOSITORY_ROOT / "docs" / "study_sheet.md"
+FIGURES_DIRECTORY = REPOSITORY_ROOT / "docs" / "study_sheet_figures"
+SOURCES_DIRECTORY = FIGURES_DIRECTORY / "sources"
+RENDERED_FROM_PATH = FIGURES_DIRECTORY / "rendered_from.json"
+# Sections whose entries are drawn as a figure in the copy: the checked diagrams and the dated records.
+FIGURE_SECTIONS = ("diagrams", "records")
+# The copy's first paragraph names the revision it was exported from: "(last from revision 228, 3 December 2026)".
+COPY_REVISION = re.compile(r"last from revision (\d+),")
+FIGURE_LINK = re.compile(r"\]\(study_sheet_figures/([^)/]+)\.png\)")
 # An amendment item's heading, `**37f. ...` or, for a sub-item added later inside a bullet, `- **23a. ...`, the form
 # mechanistic_pathway_learning.documentation.item_ids_in_registration reads.
 ITEM_HEADING = re.compile(r"^(?:- )?\*\*(?P<id>\d+[a-z]?)\.\s")
@@ -141,6 +163,11 @@ def registry_problems(registry: dict) -> list[str]:
             problems.append(f"{block_id}: a passage depicts at least one decision, amendment item or file")
     shared = set(registry["diagrams"]) & set(registry.get("passages", {}))
     problems += [f"{entry_id}: listed both as a diagram and as a passage" for entry_id in sorted(shared)]
+    shared_with_records = set(registry["diagrams"]) & set(registry.get("records", {}))
+    problems += [f"{entry_id}: listed both as a diagram and as a record" for entry_id in sorted(shared_with_records)]
+    for widget_id, entry in registry.get("records", {}).items():
+        if not isinstance(entry, dict) or not entry.get("title"):
+            problems.append(f"{widget_id}: a record is an object with a title (the date it stands for)")
     return problems
 
 
@@ -165,34 +192,131 @@ def entries(registry: dict):
             yield section, entry_id, entry
 
 
-def stamp(widget_id: str) -> None:
-    """Record that the diagram (by widget id) or passage (by block id) was checked against what it depicts now."""
+def sha256_of_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def figure_entries(registry: dict):
+    """(section, widget id, entry) for every diagram and record, each drawn as one figure in the copy."""
+    for section in FIGURE_SECTIONS:
+        for widget_id, entry in registry.get(section, {}).items():
+            yield section, widget_id, entry
+
+
+def copy_revision(copy_text: str) -> int | None:
+    """The doc revision the copy says it was exported from, or None if its first paragraph names none."""
+    match = COPY_REVISION.search(copy_text)
+    return int(match.group(1)) if match else None
+
+
+def copy_problems(registry: dict, figures_directory: Path = FIGURES_DIRECTORY,
+                  copy_path: Path = STUDY_SHEET_COPY_PATH) -> list[str]:
+    """Where the repository's copy of the sheet does not hold what the registry says was stamped (3 December 2026)."""
+    problems = []
+    sources_directory = figures_directory / "sources"
+    rendered_from_path = figures_directory / "rendered_from.json"
+    rendered_from = json.loads(rendered_from_path.read_text(encoding="utf-8")) if rendered_from_path.is_file() else {}
+    copy_text = copy_path.read_text(encoding="utf-8") if copy_path.is_file() else ""
+    exported_at = copy_revision(copy_text)
+    if exported_at is None:
+        problems.append(f"{copy_path.name} names no doc revision in its first paragraph (\"last from revision N, ...\")")
+    linked_figures = FIGURE_LINK.findall(copy_text)
+    figure_owner: dict[str, str] = {}
+    for section, widget_id, entry in figure_entries(registry):
+        label = f"{widget_id} ({entry.get('title', '')})"
+        figure = entry.get("figure")
+        if not figure:
+            problems.append(f"{label}: no figure named; render it into the copy and name it in the registry")
+            continue
+        if figure in figure_owner:
+            problems.append(f"{label}: figure {figure} is also {figure_owner[figure]}'s")
+        figure_owner[figure] = widget_id
+        source_path = sources_directory / f"{widget_id}.jsx"
+        stamped_source = entry.get("source_sha256")
+        if not source_path.is_file():
+            problems.append(f"{label}: its source is not saved at {source_path.relative_to(figures_directory.parent.parent)}")
+        elif sha256_of_file(source_path) != stamped_source:
+            problems.append(f"{label}: the saved source is not the one stamped; check the diagram, then stamp it again")
+        rendered = rendered_from.get(figure)
+        png_path = figures_directory / f"{figure}.png"
+        if not png_path.is_file():
+            problems.append(f"{label}: {figure}.png is missing from the copy")
+        elif not rendered or rendered.get("widget") != widget_id or rendered.get("source_sha256") != stamped_source:
+            problems.append(f"{label}: {figure}.png was not rendered from the source stamped; render it again")
+        elif rendered.get("png_sha256") != sha256_of_file(png_path):
+            problems.append(f"{label}: {figure}.png is not the image rendered_from.json records; render it again")
+        if linked_figures.count(figure) != 1:
+            problems.append(f"{label}: {copy_path.name} shows {figure}.png {linked_figures.count(figure)} times, not once")
+        revision = entry.get("revision")
+        if not isinstance(revision, int):
+            problems.append(f"{label}: no doc revision stamped")
+        elif exported_at is not None and revision > exported_at:
+            problems.append(f"{label}: stamped at doc revision {revision}, after the copy's export at {exported_at}; export again")
+    for block_id, entry in registry.get("passages", {}).items():
+        revision = entry.get("revision")
+        if not isinstance(revision, int):
+            problems.append(f"{block_id} ({entry.get('title', '')}): no doc revision stamped")
+        elif exported_at is not None and revision > exported_at:
+            problems.append(f"{block_id} ({entry.get('title', '')}): stamped at doc revision {revision}, after the copy's "
+                            f"export at {exported_at}; export again")
+    for figure in sorted(set(linked_figures) - set(figure_owner)):
+        problems.append(f"{copy_path.name} shows {figure}.png, which no diagram or record of the registry names")
+    for png_path in sorted(figures_directory.glob("*.png")):
+        if png_path.stem not in figure_owner:
+            problems.append(f"{png_path.name} belongs to no diagram or record of the registry")
+    registered_widgets = {widget_id for _, widget_id, _ in figure_entries(registry)}
+    for source_path in sorted(sources_directory.glob("*")) if sources_directory.is_dir() else []:
+        if source_path.suffix != ".jsx" or source_path.stem not in registered_widgets:
+            problems.append(f"sources/{source_path.name} belongs to no diagram or record of the registry")
+    for figure in sorted(set(rendered_from) - set(figure_owner)):
+        problems.append(f"rendered_from.json records {figure}, which no diagram or record of the registry names")
+    return problems
+
+
+def stamp(widget_id: str, revision: int) -> None:
+    """Record that the diagram or record (by widget id) or passage (by block id) was checked, at doc revision
+    `revision`, against what it depicts now; for a diagram or record, also the SHA-256 of its source as saved in
+    docs/study_sheet_figures/sources/. A record depicts nothing, so it gets no fingerprints."""
     registry = read_registry()
-    sections = [section for section in ENTRY_SECTIONS if widget_id in registry.get(section, {})]
+    sections = [section for section in ENTRY_SECTIONS + ("records",) if widget_id in registry.get(section, {})]
     if not sections:
         raise SystemExit(f"{widget_id} is not in {REGISTRY_PATH.relative_to(REPOSITORY_ROOT)}")
-    entry = registry[sections[0]][widget_id]
-    entry["fingerprints"] = current_fingerprints(entry.get("depicts", {}))
+    section = sections[0]
+    entry = registry[section][widget_id]
+    if section in FIGURE_SECTIONS:
+        source_path = SOURCES_DIRECTORY / f"{widget_id}.jsx"
+        if not source_path.is_file():
+            raise SystemExit(f"save the diagram's current source at {source_path.relative_to(REPOSITORY_ROOT)} first "
+                             "(experiments/extract_study_sheet_reads.py)")
+        entry["source_sha256"] = sha256_of_file(source_path)
+    if section in ENTRY_SECTIONS:
+        entry["fingerprints"] = current_fingerprints(entry.get("depicts", {}))
+    entry["revision"] = revision
     entry["checked"] = datetime.date.today().isoformat()
     entry["checked_at_commit"] = head_commit()
     REGISTRY_PATH.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"stamped {widget_id} ({entry.get('title', '')}) at {entry['checked_at_commit']}")
+    print(f"stamped {widget_id} ({entry.get('title', '')}) at {entry['checked_at_commit']}, doc revision {revision}")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--stamp", metavar="ID", help="record that this diagram (widget id) or passage (block id) was checked "
-                                                     "against what it depicts now")
+    parser.add_argument("--stamp", metavar="ID", help="record that this diagram or record (widget id) or passage (block "
+                                                     "id) was checked against what it depicts now")
+    parser.add_argument("--revision", type=int, help="with --stamp: the doc revision the entry was checked at")
     arguments = parser.parse_args()
     if arguments.stamp:
-        stamp(arguments.stamp)
+        if arguments.revision is None:
+            parser.error("--stamp needs --revision, the doc revision the entry was checked at")
+        stamp(arguments.stamp, arguments.revision)
         return 0
     registry = read_registry()
     problems = registry_problems(registry)
     for section, entry_id, entry in entries(registry):
         for item in stale_items(entry):
             problems.append(f"{entry_id} ({entry.get('title', '')}): {item} changed since it was checked")
-    print("\n".join(problems) if problems else "every study-sheet diagram and passage is current with what it depicts")
+    problems += copy_problems(registry)
+    print("\n".join(problems) if problems else "every study-sheet diagram and passage is current with what it depicts, "
+                                                "and the repository's copy holds them")
     return 1 if problems else 0
 
 

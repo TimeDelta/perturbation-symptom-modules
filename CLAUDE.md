@@ -289,7 +289,8 @@ a session starts works this way, and its brief says so:
   diagram with the decision rows and code files it depicts, and `tests/test_study_sheet_diagrams_current.py` fails
   while any of them has changed since the diagram was last checked. So a commit that records or rules a decision, or
   changes depicted code, also checks the diagrams the test names, corrects them in the doc where they are wrong, and
-  re-stamps them with `PYTHONPATH=. python experiments/check_study_sheet_diagrams.py --stamp <widget id>`. A decision
+  re-stamps them with `PYTHONPATH=. python experiments/check_study_sheet_diagrams.py --stamp <widget id> --revision
+  <doc revision>`. A decision
   that changes the architecture and that no diagram depicts yet is added to a diagram, and to the registry, in the
   same turn.
   **Extended on 24 November 2026 to the prose, and to everything an entry depicts** (the owner: "2 yes", after
@@ -299,6 +300,16 @@ a session starts works this way, and its brief says so:
   an entry declares, an entry lists every decision row, amendment item (`items`, by id such as "37f", fingerprinted
   by the item's own text) and code file its diagram or passage depicts, and a diagram or passage that is added or
   redrawn has its entry checked against what it shows in the same turn.
+- **The repository copy of the study sheet is the one the owner means** (the owner, 3 December 2026: "The repository
+  copy is always the one I mean", after diagrams drawn in the doc on 2 and 3 December were missing from
+  `docs/study_sheet.md`). A change to the doc (a diagram added, redrawn or relabelled, a passage edited) is finished
+  only when `docs/study_sheet.md` and `docs/study_sheet_figures/` on `main` carry it: the session exports the doc
+  again, renders the changed diagrams and pushes the copy in the same turn. A report to the owner that a diagram was
+  made or changed names its file in `docs/study_sheet_figures/`. The owner then asked for a guard ("add the guard test
+  please"): `tests/test_study_sheet_copy_current.py` fails while a registered diagram has no PNG in the copy, a PNG was
+  rendered from another source than the one stamped, or the copy was exported before a stamp's doc revision. The
+  steps and tools are in `docs/documentation_process.md`; the test cannot see the doc, so a doc change never saved or
+  stamped rests on this rule alone.
 - **Layout defects in the owner's docs and artifacts are fixed without asking** (the owner, 2 December 2026: "feel
   free to just fix things like text running over a box in the future", and on the scope: "yes, all docs and
   artifacts"). A defect of drawing alone (words running over a box's border or cut off at the frame's edge, labels

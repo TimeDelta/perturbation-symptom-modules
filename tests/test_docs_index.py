@@ -168,8 +168,9 @@ def test_the_page_reads_first_in_the_order_of_the_start_here_list():
 
 def test_the_reference_list_holds_the_exploration_queue_and_the_study_sheet_at_its_address():
     """Asked on 20 November 2026 whether the exploration queue and the study sheet should join the reference list,
-    the owner answered "sure". The study sheet is kept current in Claude Docs, so its line links the doc at the
-    address configs/study_sheet_diagrams.json records, then the registered Markdown copy."""
+    the owner answered "sure". The repository's copy of the study sheet is the one the owner reads (3 December 2026:
+    "The repository copy is always the one I mean"), so its line links the copy, then the Claude Docs doc at the
+    address configs/study_sheet_diagrams.json records."""
     import json
 
     lines = rendered_lines()
@@ -177,8 +178,8 @@ def test_the_reference_list_holds_the_exploration_queue_and_the_study_sheet_at_i
     address = json.loads((REPOSITORY_ROOT / "configs" / "study_sheet_diagrams.json").read_text(encoding="utf-8"))["doc"]
     assert address.startswith("https://claude.ai/")
     assert sum(line.startswith("- [Exploration queue](exploration_queue.md): ") for line in reference) == 1
-    sheet = [line for line in reference if line.startswith(f"- [Study sheet]({address}): ")]
-    assert len(sheet) == 1 and "](study_sheet.md)" in sheet[0], reference
+    sheet = [line for line in reference if line.startswith("- [Study sheet](study_sheet.md): ")]
+    assert len(sheet) == 1 and f"]({address})" in sheet[0], reference
 
 
 def test_the_page_says_where_a_new_document_goes():

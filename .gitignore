@@ -24,3 +24,6 @@ slurm-*.out
 # directory with its own checkout, never project content, and committing one would nest a repository
 .claude/worktrees/
 session_archives/
+
+# The study sheet renderer's packages (scripts/study_sheet/package.json; npm install there)
+scripts/study_sheet/node_modules/

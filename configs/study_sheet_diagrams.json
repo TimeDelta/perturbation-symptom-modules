@@ -1,5 +1,5 @@
 {
-  "_what_this_is": "The study sheet's diagrams and what each depicts, for experiments/check_study_sheet_diagrams.py and tests/test_study_sheet_diagrams_current.py (the owner, 5 November 2026; CLAUDE.md, Documents). state: built, decided or built_and_decided; partner: the diagram of the other state where the two differ; depicts: decision ids of docs/open_decisions.md and repository files; fingerprints: their SHA-256 when the diagram was last checked. records: diagrams that stand for one date (a plan, a measurement on a named graph), listed and not checked.",
+  "_what_this_is": "The study sheet's diagrams and what each depicts, for experiments/check_study_sheet_diagrams.py and tests/test_study_sheet_diagrams_current.py (the owner, 5 November 2026; CLAUDE.md, Documents). state: built, decided or built_and_decided; partner: the diagram of the other state where the two differ; depicts: decision ids of docs/open_decisions.md and repository files; fingerprints: their SHA-256 when the diagram was last checked. records: diagrams that stand for one date (a plan, a measurement on a named graph), listed with that date in their title and not checked against the decisions. Since 3 December 2026 (the owner: \"The repository copy is always the one I mean\"), for tests/test_study_sheet_copy_current.py: figure: the PNG's name in docs/study_sheet_figures/ (diagrams and records); source_sha256: the SHA-256 of the widget source saved in docs/study_sheet_figures/sources/ when it was stamped; revision: the doc revision an entry was stamped at, which docs/study_sheet.md must have been exported at or after. Entries stamped before 3 December 2026 carry revision 228, the revision of the first copy that held them all.",
   "doc": "https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65",
   "diagrams": {
     "d282955a-f81a": {
@@ -49,7 +49,10 @@
       },
       "checked": "2026-12-02",
       "checked_at_commit": "30bf4d0",
-      "partner": "64d7b2e6-81e2"
+      "partner": "64d7b2e6-81e2",
+      "figure": "01_pipeline",
+      "source_sha256": "57a9368c5aadf835100dab7c56b0ca5c0f64d13b09d8562e17728046e81aa270",
+      "revision": 228
     },
     "2d0e94ac-2bbc": {
       "title": "How the model is fit and tested",
@@ -89,7 +92,10 @@
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "30bf4d0"
+      "checked_at_commit": "30bf4d0",
+      "figure": "02_fit_and_test",
+      "source_sha256": "581b78359d720cbbcba5476223043efdddb5d072fe686fd7f6a7f120cef5fa0d",
+      "revision": 228
     },
     "236f9823-56fb": {
       "title": "What the graph holds, as decided (v5 and 9.112 additions dashed)",
@@ -128,7 +134,10 @@
       },
       "checked": "2026-12-03",
       "checked_at_commit": "b27036c",
-      "partner": "a7538790-dcbd"
+      "partner": "a7538790-dcbd",
+      "figure": "04_graph_as_decided",
+      "source_sha256": "e90de1a8ff22472c36509e62b026c70495e22b91937d9142230e5df5c922fa5d",
+      "revision": 228
     },
     "081c3c6e-6907": {
       "title": "The encoder settles one linear field, then scales it",
@@ -159,7 +168,10 @@
       },
       "checked": "2026-11-30",
       "checked_at_commit": "84258e9",
-      "partner": "20cf5467-e80b"
+      "partner": "20cf5467-e80b",
+      "figure": "05_encoder_as_built",
+      "source_sha256": "87e0936fc823a84b9adad43cbc10451d0d7c8cb498c1de50c7ed446e38d0349e",
+      "revision": 228
     },
     "20cf5467-e80b": {
       "title": "The encoder, as decided (9.81, item 37f)",
@@ -194,7 +206,10 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "0d032be"
+      "checked_at_commit": "0d032be",
+      "figure": "05b_encoder_as_decided",
+      "source_sha256": "1794c152c51d2ec36693b46287e705fd95cd3851ac1255acab1dcb3a31da3135",
+      "revision": 228
     },
     "14499161-f021": {
       "title": "A knockout travels as signed shares to one fixed point",
@@ -226,7 +241,10 @@
         "file:mechanistic_pathway_learning/models/forward_cone_divisor.py": "f0b02f592ce982abb0fbe2668a9836b67814ec4a8977737263c91c9c47ad52cc"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "figure": "08_propagation",
+      "source_sha256": "b78af0d484416e182ace58e5e73dae3b8b19698ce60973ad3f1efd6d351f4653",
+      "revision": 228
     },
     "c642a74c-b09e": {
       "title": "Propagation channels: one lane per cell class",
@@ -255,7 +273,10 @@
       },
       "checked": "2026-11-30",
       "checked_at_commit": "84258e9",
-      "partner": "098c9a09-8f0f"
+      "partner": "098c9a09-8f0f",
+      "figure": "13_propagation_channels_as_built",
+      "source_sha256": "85a2565d66fe2f67625476c04ff7cec889584a37906b41463ccf6a4dee8df665",
+      "revision": 228
     },
     "098c9a09-8f0f": {
       "title": "Propagation channels, as decided (items 37b, 37f, 37n)",
@@ -294,7 +315,10 @@
         "file:experiments/build_cell_class_weights.py": "50e62b43618c3cf1d002772f88c9ccaed4acae86dcd802d10ac72a18c10383b5"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "a248bea"
+      "checked_at_commit": "a248bea",
+      "figure": "13b_propagation_channels_as_decided",
+      "source_sha256": "aa26f1a7615105d4400c7a499fc265ff8e9833b3cd8ead7c510b845ae829219d",
+      "revision": 228
     },
     "7d950678-d77c": {
       "title": "Membrane potential, as built",
@@ -317,7 +341,10 @@
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "91f29a24a6b07e368aaf299dfb368f9b861d46c2d076dafab488b4bd8db3b156"
       },
       "checked": "2026-11-28",
-      "checked_at_commit": "a70f311"
+      "checked_at_commit": "a70f311",
+      "figure": "14_membrane_potential_as_built",
+      "source_sha256": "f7a7da32638c6c611c972030099285994270219e2cb7ec100d27b0d506ef20ad",
+      "revision": 228
     },
     "88631e83-33d4": {
       "title": "Membrane potential, as decided (9.112, 9.113)",
@@ -354,7 +381,10 @@
         "file:docs/item37_rulings_draft_2026-11-13.md": "6a651e9838e8da6b643a640dd43dae7a0886e4b335e3567ff236c02ed5e00674"
       },
       "checked": "2026-12-03",
-      "checked_at_commit": "b27036c"
+      "checked_at_commit": "b27036c",
+      "figure": "15_membrane_potential_as_decided",
+      "source_sha256": "4c5e67c3a81e08e8bdaa22d06e15f18b3e47cfc2e33f887e916f19460742366e",
+      "revision": 228
     },
     "15dbd45a-f218": {
       "title": "The head reads the field through sparse modules",
@@ -390,7 +420,10 @@
         "file:mechanistic_pathway_learning/models/minimum_description_length_selection.py": "20eaeb3ca2c3e5a903fcd019917fc0f5aba9d658ec2913ba9c046f41ef990ea5"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "figure": "06_noisy_or_head",
+      "source_sha256": "34b87e37daad49a7c9e8f954d08554fb8d408ab70570e83660bab7399492768e",
+      "revision": 228
     },
     "012dc8f5-8ee9": {
       "title": "A module is a learned set of nodes",
@@ -411,7 +444,10 @@
       },
       "checked": "2026-12-03",
       "checked_at_commit": "25a96ee",
-      "partner": "713638b8-497a"
+      "partner": "713638b8-497a",
+      "figure": "09_modules",
+      "source_sha256": "233c1b02dce0af4e2d8efd435d5f712b6e31aa24ed8e2df5393507a55a939506",
+      "revision": 228
     },
     "15448121-6479": {
       "title": "Almost every parameter is module membership",
@@ -456,7 +492,10 @@
       },
       "checked": "2026-12-02",
       "checked_at_commit": "bae899e",
-      "partner": "a93e9443-3774"
+      "partner": "a93e9443-3774",
+      "figure": "12_parameter_count_as_built",
+      "source_sha256": "e7e38f4f161f9849dfe16b73c06728d3f80dfded9951f8deeab58e1a62480408",
+      "revision": 228
     },
     "a93e9443-3774": {
       "title": "Parameters, as decided (9.158; items 37f to 37h)",
@@ -501,7 +540,10 @@
       },
       "checked": "2026-12-02",
       "checked_at_commit": "bae899e",
-      "partner": "15448121-6479"
+      "partner": "15448121-6479",
+      "figure": "12a_parameter_count_as_decided",
+      "source_sha256": "d3e809c379c44219eda5c7a6370a55972a5ef8396a184e2e017b43ef943a93fe",
+      "revision": 228
     },
     "e45d7aa9-175e": {
       "title": "Robustness and exploratory arms",
@@ -536,7 +578,10 @@
       },
       "checked": "2026-11-28",
       "checked_at_commit": "72d9604",
-      "partner": "a2c305c9-428b"
+      "partner": "a2c305c9-428b",
+      "figure": "07_robustness_arms",
+      "source_sha256": "9110af778739ce5a2c617ba89c39696caae604edf38c55769e81e8b3295862da",
+      "revision": 228
     },
     "a7538790-dcbd": {
       "title": "What the graph holds, as built",
@@ -563,7 +608,10 @@
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "91f29a24a6b07e368aaf299dfb368f9b861d46c2d076dafab488b4bd8db3b156"
       },
       "checked": "2026-11-28",
-      "checked_at_commit": "a70f311"
+      "checked_at_commit": "a70f311",
+      "figure": "03_graph_as_built",
+      "source_sha256": "3cc74b0c359919ecbc4ad66436ba135c5c866f2851b72a94dc2d783525f393a6",
+      "revision": 228
     },
     "713638b8-497a": {
       "title": "Modules, as decided (9.158)",
@@ -598,7 +646,10 @@
         "file:mechanistic_pathway_learning/models/support_reach.py": "e2017488abed23e948fa963233246fab69417a05a6ed56f6c684a22f61c7a484"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "figure": "09b_modules_as_decided",
+      "source_sha256": "fe3f60489969014a4e1aa985559517bb23ab4ed90f2440bf5e06bc713202ea2a",
+      "revision": 228
     },
     "64d7b2e6-81e2": {
       "title": "Seven stages, as decided (9.117, 9.121)",
@@ -673,7 +724,10 @@
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
       "checked": "2026-12-03",
-      "checked_at_commit": "25a96ee"
+      "checked_at_commit": "25a96ee",
+      "figure": "01b_pipeline_as_decided",
+      "source_sha256": "885cd12e2e76c94f330824a7525964f88c2eff43e05d01f1944969efd1b49bb3",
+      "revision": 228
     },
     "a2c305c9-428b": {
       "title": "Robustness and exploratory arms, as decided (9.122)",
@@ -708,7 +762,10 @@
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
       "checked": "2026-12-03",
-      "checked_at_commit": "b27036c"
+      "checked_at_commit": "b27036c",
+      "figure": "07b_robustness_arms_as_decided",
+      "source_sha256": "f341e9a1f45379bd5f7011cadab84fff057eca36081c4e6cc220c70c5bfbc11a",
+      "revision": 228
     },
     "682dd4a6-8d52": {
       "title": "The labels see far fewer directions than there are parameters",
@@ -750,7 +807,10 @@
         "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "figure": "12b_effective_parameters",
+      "source_sha256": "ae3ed916ec980d304399e9216cfe8d5cc5333a5d275ddc608f59ddda8795cbc3",
+      "revision": 228
     },
     "28b5ac4a-e053": {
       "title": "How a module grows, as decided (9.158), with the built model in one line",
@@ -778,7 +838,10 @@
         "file:mechanistic_pathway_learning/models/support_reach.py": "e2017488abed23e948fa963233246fab69417a05a6ed56f6c684a22f61c7a484"
       },
       "checked": "2026-12-03",
-      "checked_at_commit": "39c7cac"
+      "checked_at_commit": "39c7cac",
+      "figure": "09c_module_growth_as_decided",
+      "source_sha256": "fd45f14716c77e846fd5000b7d56b9636d44f6d9150d9812923013581188acf0",
+      "revision": 228
     },
     "e14e5c78-5ab9": {
       "title": "The planted checks fit the head where the right answer is known: build_world's planted worlds and what each check asks (1 December runs as built, the rerun as ruled), with item 40 (7)'s dynamics pilot and 9.161's growth check as decided",
@@ -808,7 +871,10 @@
         "file:experiments/run_planted_head_checks.py": "2fcbe67bfe061413f9de32c5863094a0bcd31d8b667f5b2c057e345a2b1f835e"
       },
       "checked": "2026-12-03",
-      "checked_at_commit": "4cc4752"
+      "checked_at_commit": "4cc4752",
+      "figure": "09d_planted_checks",
+      "source_sha256": "178897bcf831731d807fbeaa8b9d361f5d1540b373f3ddf46aac925c6a2baf68",
+      "revision": 228
     },
     "a644aab5-1739": {
       "title": "Drug exposure, occupancy and clearance as decided (items 37h, 37i, 37j, 37k, 37m and 40 (1); decision 9.133), with the built drug seeding in one line",
@@ -846,16 +912,49 @@
         "file:mechanistic_pathway_learning/perturbation/occupancy_calibration.py": "319d78ac1d114b28017c837b572c21dc66051e09133cd221df67663733c1c56c"
       },
       "checked": "2026-12-03",
-      "checked_at_commit": "25a96ee"
+      "checked_at_commit": "25a96ee",
+      "figure": "04b_drug_exposure_as_decided",
+      "source_sha256": "4151926b21b6abd232abd973f3d15ca8b964ddb4f436e47a42bdd3669e7c732b",
+      "revision": 228
     }
   },
   "records": {
-    "680a4e54-9f5d": "curated modules, docs/curated_pathway_modules.csv as of 25 Oct 2026",
-    "0e9a66a5-331e": "learned module names, ten development pilot runs (docs/module_names.md as of 9 Oct 2026)",
-    "cccce978-0e9e": "timeline of the project to 25 Oct 2026",
-    "15e96261-d2b5": "label balance on the 22 Oct 2026 v5 build (lost)",
-    "aee8c545-01ba": "soft absence reports on the 22 Oct 2026 v5 build (lost)",
-    "3e86560a-d52d": "critical paths, the plan of 25 Oct 2026 (two labels corrected 5 Nov 2026)"
+    "680a4e54-9f5d": {
+      "title": "curated modules, docs/curated_pathway_modules.csv as of 25 Oct 2026",
+      "figure": "10_curated_modules",
+      "source_sha256": "59b905549a6c96b72adf5fe677962ad5a56e3025e49a89a841b36182aa2a7eae",
+      "revision": 228
+    },
+    "0e9a66a5-331e": {
+      "title": "learned module names, ten development pilot runs (docs/module_names.md as of 9 Oct 2026)",
+      "figure": "11_learned_module_names",
+      "source_sha256": "9ccf2fcfc7bb87359a4b555d1810bb810084fa0a6f2fc6ed05ebb6b0a8e1f4a8",
+      "revision": 228
+    },
+    "cccce978-0e9e": {
+      "title": "timeline of the project to 25 Oct 2026",
+      "figure": "16_timeline",
+      "source_sha256": "3a14bd43f971d196c003325d812b82422773b348c92e5656f4551ce37654c711",
+      "revision": 228
+    },
+    "15e96261-d2b5": {
+      "title": "label balance on the 22 Oct 2026 v5 build (lost)",
+      "figure": "17_v5_labels",
+      "source_sha256": "5e378c1298115e6655289a7d99ba39b28864561284f6d19f73d43d8e8881c727",
+      "revision": 228
+    },
+    "aee8c545-01ba": {
+      "title": "soft absence reports on the 22 Oct 2026 v5 build (lost)",
+      "figure": "18_soft_absences",
+      "source_sha256": "e9e6e1c0dea125aeb283146ef0e18867ebfad725c7d0e5f74464885eaebf30eb",
+      "revision": 228
+    },
+    "3e86560a-d52d": {
+      "title": "critical paths, the plan of 25 Oct 2026 (two labels corrected 5 Nov 2026)",
+      "figure": "19_critical_paths",
+      "source_sha256": "97fd4de2b023b2d4f2946ea20318ba5b32111f4370558c6c03bae8d60bad52c4",
+      "revision": 228
+    }
   },
   "passages": {
     "mtp7zsmsxgy.70": {
@@ -877,7 +976,8 @@
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "a248bea"
+      "checked_at_commit": "a248bea",
+      "revision": 228
     },
     "mtp7zsmsxgy.14749": {
       "title": "pipeline lead",
@@ -902,7 +1002,8 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "a248bea"
+      "checked_at_commit": "a248bea",
+      "revision": 228
     },
     "mtp7zsmsxgy.14955": {
       "title": "nonlinearities after the loop as built, inside it with a root-finder as decided",
@@ -927,7 +1028,8 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "revision": 228
     },
     "mtp7zsmsxgy.36665": {
       "title": "lockbox touched once",
@@ -948,7 +1050,8 @@
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "30bf4d0"
+      "checked_at_commit": "30bf4d0",
+      "revision": 228
     },
     "mtp7zsmsxgy.36818": {
       "title": "how genes and drugs seed",
@@ -971,7 +1074,8 @@
         "file:mechanistic_pathway_learning/graph/drug_entry_nodes.py": "c0b9a130c76c017b5e42ee67afeac3b5e1437b7461e17ccae2d4e0bf9badba96"
       },
       "checked": "2026-11-28",
-      "checked_at_commit": "a70f311"
+      "checked_at_commit": "a70f311",
+      "revision": 228
     },
     "mtp7zsmsxgy.20142": {
       "title": "architecture lead",
@@ -1004,7 +1108,8 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "0d032be"
+      "checked_at_commit": "0d032be",
+      "revision": 228
     },
     "mtp7zsmsxgy.20413": {
       "title": "key and forward_cone exactness",
@@ -1031,7 +1136,8 @@
         "file:mechanistic_pathway_learning/models/forward_cone_divisor.py": "f0b02f592ce982abb0fbe2668a9836b67814ec4a8977737263c91c9c47ad52cc"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "revision": 228
     },
     "mtp7zsmsxgy.20783": {
       "title": "bottleneck and pH facts",
@@ -1054,7 +1160,8 @@
         "file:mechanistic_pathway_learning/graph/compartment_ph.py": "3d1408db544e6dedc830f1f7a4a65fb6b504b33e89215b87a8eb26dd818ed264"
       },
       "checked": "2026-11-30",
-      "checked_at_commit": "84258e9"
+      "checked_at_commit": "84258e9",
+      "revision": 228
     },
     "mtp7zsmsxgy.37414": {
       "title": "arms cannot change the verdict",
@@ -1081,7 +1188,8 @@
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
       "checked": "2026-12-03",
-      "checked_at_commit": "b27036c"
+      "checked_at_commit": "b27036c",
+      "revision": 228
     },
     "mtp7zsmsxgy.31403": {
       "title": "how the propagation works",
@@ -1102,7 +1210,8 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce"
       },
       "checked": "2026-11-30",
-      "checked_at_commit": "84258e9"
+      "checked_at_commit": "84258e9",
+      "revision": 228
     },
     "mtp7zsmsxgy.31942": {
       "title": "what a module is",
@@ -1121,7 +1230,8 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "revision": 228
     },
     "mtp7zsmsxgy.32234": {
       "title": "nosology and the sufficiency result",
@@ -1144,7 +1254,8 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "revision": 228
     },
     "mtp7zsmsxgy.32942": {
       "title": "where the parameters are",
@@ -1179,7 +1290,8 @@
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "revision": 228
     },
     "mtp7zsmsxgy.21164": {
       "title": "what each quantity means (lead and table .21371)",
@@ -1212,7 +1324,8 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "revision": 228
     },
     "mtp7zsmsxgy.24243": {
       "title": "modules as nosology units",
@@ -1231,7 +1344,8 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "revision": 228
     },
     "mtp7zsmsxgy.28782": {
       "title": "equations table",
@@ -1272,7 +1386,8 @@
         "file:mechanistic_pathway_learning/models/minimum_description_length_selection.py": "20eaeb3ca2c3e5a903fcd019917fc0f5aba9d658ec2913ba9c046f41ef990ea5"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "revision": 228
     },
     "mtp7zsmsxgy.24431": {
       "title": "the word \"time scale\"",
@@ -1293,7 +1408,8 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce"
       },
       "checked": "2026-11-30",
-      "checked_at_commit": "84258e9"
+      "checked_at_commit": "84258e9",
+      "revision": 228
     },
     "mtp7zsmsxgy.36327": {
       "title": "lanes",
@@ -1320,7 +1436,8 @@
         "file:experiments/build_cell_class_weights.py": "50e62b43618c3cf1d002772f88c9ccaed4acae86dcd802d10ac72a18c10383b5"
       },
       "checked": "2026-11-30",
-      "checked_at_commit": "84258e9"
+      "checked_at_commit": "84258e9",
+      "revision": 228
     },
     "mtp7zsmsxgy.37074": {
       "title": "membrane potential terms",
@@ -1343,7 +1460,8 @@
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "6588127296c6bbf46f9521b8e12a2ba03779048b3a993ea43130eeae31963009"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "219f3a8"
+      "checked_at_commit": "219f3a8",
+      "revision": 228
     },
     "mtp7zsmsxgy.2802": {
       "title": "why the linear encoder",
@@ -1366,7 +1484,8 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce"
       },
       "checked": "2026-11-30",
-      "checked_at_commit": "84258e9"
+      "checked_at_commit": "84258e9",
+      "revision": 228
     },
     "mtp7zsmsxgy.3159": {
       "title": "the pH ceiling is inert",
@@ -1387,7 +1506,8 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce"
       },
       "checked": "2026-11-30",
-      "checked_at_commit": "84258e9"
+      "checked_at_commit": "84258e9",
+      "revision": 228
     },
     "mtp7zsmsxgy.11532": {
       "title": "concept 1, the fixed point (heading .11513, formula .11854)",
@@ -1414,7 +1534,8 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "a248bea"
+      "checked_at_commit": "a248bea",
+      "revision": 228
     },
     "mtp7zsmsxgy.11974": {
       "title": "concept 2, rates drop out (formula .12205)",
@@ -1431,7 +1552,8 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce"
       },
       "checked": "2026-11-30",
-      "checked_at_commit": "84258e9"
+      "checked_at_commit": "84258e9",
+      "revision": 228
     },
     "mtp7zsmsxgy.13026": {
       "title": "concept 3, where linearity binds (table .13192)",
@@ -1460,7 +1582,8 @@
         "file:docs/nonlinearity_inventory.md": "9d886b59fceb4556f1e6bd33a25af782205648c28ff5e55694a34fdb1ec3c5a3"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "a248bea"
+      "checked_at_commit": "a248bea",
+      "revision": 228
     },
     "mtp7zsmsxgy.13809": {
       "title": "concept 4, forward-cone normalisation",
@@ -1483,7 +1606,8 @@
         "file:mechanistic_pathway_learning/models/forward_cone_divisor.py": "f0b02f592ce982abb0fbe2668a9836b67814ec4a8977737263c91c9c47ad52cc"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "revision": 228
     },
     "mtp7zsmsxgy.14146": {
       "title": "concept 5, the PU likelihood (formula .14366)",
@@ -1500,7 +1624,8 @@
         "file:mechanistic_pathway_learning/models/positive_unlabelled_likelihood.py": "ebca2603d042c271fa9f20fdae4bc0430c5916093b8316870582ad7a36be8569"
       },
       "checked": "2026-11-24",
-      "checked_at_commit": "571d1d1"
+      "checked_at_commit": "571d1d1",
+      "revision": 228
     },
     "mtp7zsmsxgy.31639": {
       "title": "resting input and forward_cone",
@@ -1521,7 +1646,8 @@
         "file:mechanistic_pathway_learning/models/forward_cone_divisor.py": "f0b02f592ce982abb0fbe2668a9836b67814ec4a8977737263c91c9c47ad52cc"
       },
       "checked": "2026-11-30",
-      "checked_at_commit": "84258e9"
+      "checked_at_commit": "84258e9",
+      "revision": 228
     },
     "mtp7zsmsxgy.47359": {
       "title": "the parameter count as decided",
@@ -1554,7 +1680,8 @@
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "revision": 228
     },
     "mtp7zsmsxgy.37586": {
       "title": "directions the labels see",
@@ -1583,7 +1710,8 @@
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
       "checked": "2026-12-02",
-      "checked_at_commit": "bae899e"
+      "checked_at_commit": "bae899e",
+      "revision": 228
     },
     "mtp7zsmsxgy.1602": {
       "title": "the registered model (lead and table .1944)",
@@ -1608,7 +1736,8 @@
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
       "checked": "2026-11-30",
-      "checked_at_commit": "84258e9"
+      "checked_at_commit": "84258e9",
+      "revision": 228
     }
   }
 }
