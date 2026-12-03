@@ -103,6 +103,11 @@ The machine was shared with other sessions' jobs (load average 5 to 6 on 4 proce
 In 2.3, a row with "Anderson memory 0" runs the plain relaxation forward and in the adjoint, since the adjoint takes
 Anderson mixing's memory.
 
+**A note of 3 December 2026 on 2.1 to 2.3.** These were measured with the settle test applied to each seed column on
+its own. Since 3 December 2026 the test reads each perturbation's response, the sum of its seed columns (part 3, "The
+settle test"), and the batch here has 32 seed columns in 16 perturbations, so the evaluation counts, timings and errors
+of the root-finder's rows are of the earlier test. They have not been measured again.
+
 ### 2.1 Untrained gains, the whole encoder in one format (before the float64 solve)
 
 Source: `docs/generated/root_finder_measurement_init_gains_2026-12-02.json`; code `341e044` (the damped iteration from
@@ -261,6 +266,13 @@ caps at their defaults. Largest |h| over the nodes that are zero (exactly, or fo
 | `exact_zero_encoder` | float64 | float64 | 1e-07 | 5 | True | 5 | 3.7e-18 | 3.7e-18 |
 | `exact_zero_encoder` | float64 | float64 | 1e-07 | 0 | True | 17 | 7.0e-19 | 1.7e-18 |
 
+*A note of 3 December 2026 on 2.4.* Each fixture is one perturbation of one seed, under the default `total_in_degree`
+normalisation, so the change of that day to the settle test (part 3) does not touch the table. The change of the same
+day to the fallback under Anderson memory 0 does touch two rows: the 121 and 122 evaluations of `zero_node_encoder` at
+atol 1e-12 with memory 0 were Anderson mixing's 60 and the fallback's 61 and 62, repeated from rest. Under memory 0 the
+fallback now continues the plain relaxation (part 3, "The caps"), which visits the same states, so the same two rows
+read 61 and 62 evaluations with the same values (rerun on 3 December 2026 on the code of that change).
+
 The six-node chain of item 7's test (float32 parameters, defaults), settled state against 2,000 damped rounds in
 float64:
 
@@ -272,15 +284,23 @@ float64:
 ## 3. The settings the build runs on (engineering; every value provisional)
 
 What the code does, with the value each setting has on the branch and why. None is in
-`configs/registered_rules.json`. Each is a constant of `mechanistic_pathway_learning/models/linear_response_encoder.py`
-and a flag of `experiments/run_main_model.py`. rtol and atol are the settle tolerance owed to the owner (9.157 (a)) and
-are **provisional, pending the owner's ruling**. The numbers measured for that ruling are in part 2.
+`configs/registered_rules.json`. Each is a constant of `mechanistic_pathway_learning/models/linear_response_encoder.py`.
+rtol, atol, the two caps and the solve's number format are also flags of `experiments/run_main_model.py`
+(`--fixed-point-tolerance`, `--fixed-point-absolute-tolerance`, `--max-propagation-steps`, `--max-relaxation-steps` and
+`--solve-dtype`). Anderson mixing's memory and regularization and the adjoint solve's tolerance and cap have no flag:
+the trainer runs them at the constants. rtol and atol are the settle tolerance owed to the owner (9.157 (a)) and are
+**provisional, pending the owner's ruling**. The numbers measured for that ruling are in part 2.
 
-**The settle test** (`root_finder.settled_by_node`). A column (a perturbation, or a seed column under forward_cone)
-passes when, at every node and channel, |F(h) - h| <= rtol |h| + atol, F being the damped round
-(`propagation_round`). The state returned is F applied once more to the iterate that passed, with the parameters
-attached for the implicit backward pass. Two properties of the test as built, both arithmetic and not readings of a
-measurement:
+**The settle test** (`root_finder.settled_by_node`). A perturbation passes when, at every node and channel of its
+state, |F(h) - h| <= rtol |h| + atol, F being the damped round (`propagation_round`). Under forward_cone a
+perturbation's state is the sum of its seed columns, which is its response: the test reads that sum, and its verdict is
+given to each of the perturbation's columns, which are frozen together, while Anderson mixing keeps its coefficients
+per column. So a node that is zero in the response because two seeds' contributions cancel settles at atol, as a zero
+within one column does. From 2 to 3 December 2026 the test read each seed column on its own, which left such a node at
+the columns' own error, above the reach threshold of 9.158 (3) on the forward_cone fixtures of
+`tests/test_linear_response_root_finder.py` that now test it. The state returned is F applied once more to the iterate
+that passed, with the parameters attached for the implicit backward pass. Two properties of the test as built, both
+arithmetic and not readings of a measurement:
 
 - Every state the solve visits lies in the range of P, the extracellular pool's mean and the presence mask. P is a
   linear projection, so F(h) - h = d (G(h) - h), where G(h) = P(sum_r gain_r S_r h + u) is the undamped round. The test
@@ -328,8 +348,9 @@ parameters.
   encoder's round cap (`max_message_passing_rounds`). Message passing keeps item 7's rule as registered, and raising
   the cap would change its runs too. The headroom under 60 is small: on the synthetic graph of part 2, Anderson mixing
   took 47 evaluations at the untrained gains and 58 at every gain 0.85 (whole encoder in float32, atol 1e-12), and 23
-  and 30 in the default, float32 parameters with a float64 solve (part 2, 2.3). A graph that contracts more slowly
-  sends more columns to the fallback, and the run record shows them.
+  and 30 in the default, float32 parameters with a float64 solve (part 2, 2.3; measured with the settle test per seed
+  column, see the note of 3 December 2026 in part 2). A graph that contracts more slowly sends more columns to the
+  fallback, and the run record shows them.
 - *The plain relaxation after it: 300 map evaluations* (`DEFAULT_MAX_RELAXATION_STEPS`, `--max-relaxation-steps`; 60
   in the build's first commits). A column reaches the fallback only when Anderson mixing has not settled it, and the
   plain relaxation from rest is the solver here with a convergence bound:
@@ -340,6 +361,9 @@ parameters.
   - At 300 that is below rtol at every node whose value is at least 2.1e-4 of the largest.
   - The cost falls only on the columns that reach the fallback, and a column still unsettled after it is reported as
     before.
+  - With Anderson memory 0, Anderson mixing is itself the plain relaxation from rest, so the fallback continues it from
+    its next round instead of repeating it from rest (since 3 December 2026; before then it restarted from rest and
+    repeated the first 60 evaluations).
 
 **Anderson mixing: memory 5, regularization 1e-8** (`DEFAULT_ANDERSON_MEMORY`, `DEFAULT_ANDERSON_REGULARIZATION`). These
 set how fast a solve settles, not where, since a column is accepted only by its settle test. In a sweep on a 5,000-node
@@ -348,7 +372,8 @@ the data are in `docs/generated/root_finder_mixing_sweep_2026-12-02.json` and th
 `docs/drafts/root_finder_build.progress.md`, step 5a). The exception was a float32 solve at atol 1e-12, where memory 2
 was quickest and no setting beat the plain relaxation by much. On the 50,000-node graph, in the default float64 solve
 at atol 1e-12, memory 5 took 23 and 30 evaluations (untrained gains, every gain 0.85) against the plain relaxation's
-45 and 55 (part 2, 2.3). The Gram matrix and the mixing coefficients are computed in float64.
+45 and 55 (part 2, 2.3). Both the sweep and these counts were measured with the settle test per seed column (the note
+of 3 December 2026 in part 2). The Gram matrix and the mixing coefficients are computed in float64.
 
 **The adjoint solve** (`DEFAULT_ADJOINT_TOLERANCE`, `DEFAULT_ADJOINT_MAX_ITERATIONS`) stops at a relative change of 1e-5
 per column in the max norm, after at most 200 evaluations. An adjoint that does not settle stops the run with a
@@ -356,9 +381,9 @@ RuntimeError, because a gradient from an unsettled adjoint would be wrong with n
 
 **What a run records**:
 - `propagation_steps_taken`: the last call's map evaluations.
-- `propagation_settled`: whether the last call settled every column.
+- `propagation_settled`: whether the last call settled every perturbation.
 - `propagation_calls` and `propagation_unsettled_calls`: cumulative over the run.
-- `propagation_reached_the_cap`: true if any call left a column unsettled.
+- `propagation_reached_the_cap`: true if any call left a perturbation unsettled.
 
 The last call's solve record gives the evaluations of each solver and the columns each settled. For an unsettled call
 it also gives the largest change at a node over its allowance, which the RuntimeWarning repeats.
