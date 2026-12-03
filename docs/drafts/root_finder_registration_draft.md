@@ -24,10 +24,13 @@ The item's number is taken when it is registered (the fine-symptom-list draft ho
 > differentiates implicitly, with a matrix-free iterative solve"), and built first on the encoder as it stands, before
 > 37f's saturation, floor and headroom (decision 9.157, 30 November 2026).
 >
-> (1) **What is solved.** The steady state is the fixed point of the encoder's damped round,
-> h = P((1 - d) h + d (sum_r gain_r S_r h + u)), P being the extracellular pool's mean and the presence mask. It is the
-> fixed point item 7's iteration converged to: the map is unchanged and, with the 0.9 gain clamp and the normalisation
-> that 9.157 (b) keeps in this build, a contraction with one fixed point. The damping d does not move the fixed point.
+> (1) **What is solved.** A fixed point of the encoder's damped round, h = P((1 - d) h + d (sum_r gain_r S_r h + u)),
+> P being the extracellular pool's mean and the presence mask. **In this build only**, the 0.9 gain clamp and the
+> `normalisation` divisor stay (9.157 (b)), because a linear map without them can have no stable state. With them the
+> map is a contraction with one fixed point, the one item 7's iteration reached, so the solver can be checked against
+> it. The registered design is otherwise: 37f (5) removes the clamp, and item 40 (5) admits several stable states and
+> reads the branch continued from rest. From the saturation commit on, the solver does not assume uniqueness. The
+> damping d does not move a fixed point.
 >
 > (2) **How.** From rest (the zero state; no state is carried from an earlier call or epoch, 9.157 (e)), by Anderson
 > mixing of the damped round with coefficients per perturbation (per seed column under the registered forward_cone
@@ -48,8 +51,10 @@ The item's number is taken when it is registered (the fine-symptom-list draft ho
 >
 > (4) **When it does not settle.** A perturbation that has settled neither within Anderson mixing's cap nor within the
 > fallback's is not returned silently: a warning gives the worst node's change against its allowance, the run record
-> counts the calls that left one unsettled, and its last state is differentiated as though it were the fixed point. An
-> adjoint solve that does not settle stops the run.
+> counts the calls that left one unsettled, and its last state is differentiated as though it were the fixed point.
+> **This holds until the saturation commit**, after which item 40 (4) replaces it: a level that does not settle is read
+> at the centre of its oscillation, flagged, and its gradient is taken by unrolling one cycle. An adjoint solve that
+> does not settle stops the run.
 >
 > (5) **What does not change.** The message-passing encoder keeps item 7's rule as registered (the relative change of
 > its whole state below 1e-3): 9.157 builds the root-finder on the linear-response encoder only, and item 24 already
