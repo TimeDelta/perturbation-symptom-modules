@@ -751,6 +751,34 @@
       },
       "checked": "2026-12-02",
       "checked_at_commit": "bae899e"
+    },
+    "28b5ac4a-e053": {
+      "title": "How a module grows, as decided (9.158), with the built model in one line",
+      "state": "built_and_decided",
+      "depicts": {
+        "decisions": [
+          "9.119",
+          "9.150",
+          "9.158"
+        ],
+        "files": [
+          "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+          "mechanistic_pathway_learning/models/support_reach.py"
+        ],
+        "items": [
+          "39"
+        ]
+      },
+      "fingerprints": {
+        "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
+        "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
+        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
+        "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
+        "file:mechanistic_pathway_learning/models/support_reach.py": "e2017488abed23e948fa963233246fab69417a05a6ed56f6c684a22f61c7a484"
+      },
+      "checked": "2026-12-03",
+      "checked_at_commit": "39c7cac"
     }
   },
   "records": {
