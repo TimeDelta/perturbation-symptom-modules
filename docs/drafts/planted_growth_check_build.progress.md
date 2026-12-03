@@ -55,3 +55,25 @@ to `growth-check-9161-wip`, never to `main`.
 - 2026-12-03, step 7. Stopped that run after 16 s: the log append of step 6 was written while the run was still
   importing, before its stamp is read, so the stamp could have said "-dirty". Committing this log and relaunching,
   with no tracked file touched until the stamp has been read.
+- 2026-12-03, step 8. Relaunched the run at 14:28 on `d433c4c` (pool started 14:28; the stamp is read before the
+  pool). Registered `docs/generated/planted_growth_check.md` in `configs/documentation_registry.json` while it runs.
+  Found two docstring names that are not symbols in the script, HEAD_EPOCHS and RESAMPLES (they are
+  PlantSettings.head_epochs and PlantSettings.resamples); to be corrected once the run has finished, not while its
+  workers run.
+- 2026-12-03, step 9. The run finished at 15:15, exit 0, in 2866 s with 4 workers (about 48 minutes, the machine
+  shared with another planted check's refit at a load of 5 to 10): 108 World 1 worlds and 18 World 2 worlds, the full
+  grid, nothing cut. Its page `docs/generated/planted_growth_check.md` is stamped at commit `d433c4c`, clean; its JSON
+  is 2.6 MB, about the size of `docs/generated/planted_head_checks.json`. In its records every grown module is
+  connected and no module reached the flip's pass limit. Then corrected the two docstring names (HEAD_EPOCHS and
+  RESAMPLES read PlantSettings.head_epochs and PlantSettings.resamples); no behaviour changed, so the page stands for
+  the committed script. Next: regenerate the status page and the file index, run the full suite.
+- 2026-12-03, step 10. Regenerated `docs/status.md`, `docs/README.md` (written by generate_status.py) and
+  `docs/file_index.md`: more than the stamp line changed (the new draft and page counted and listed), so they are
+  kept. The first regeneration ran before the page was staged and reported it as registered but untracked; staged
+  it and regenerated. The docs index put both new documents under "Other documents"; added
+  `docs/planted_growth_check*.md` to the "Models, pilots and results" rule of TOPICS in
+  `experiments/generate_docs_index.py`, beside `docs/planted_head_checks*.md`. Next: the full suite.
+- 2026-12-03, step 11. Full suite (`set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`): 2615
+  passed, 51 skipped, in 298 s. Next: commit the page, its JSON, the registrations, the regenerated pages and this
+  log, and push to `growth-check-9161-wip`. Interpreting the page is a research step for a Fable pass and is not done
+  here.
