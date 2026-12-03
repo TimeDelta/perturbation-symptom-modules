@@ -6,9 +6,10 @@ head's own form on every row once the reach step is gone (9.160 (11)); the numbe
 link's strength under the stated prior (9.160 (7)); P is counted in both of 9.160 (4)'s forms; a module's sign is
 carried forward across a change of membership (9.159 (11)); the two-head arm can form a difference within a module
 (9.159 (6), (12)); two empty open sets count as a failure of agreement (9.159 (10)); layer 1's joint fit runs to its
-stated criterion and records how it stopped; each arm of 9.160 (16) is fitted with the propensity its labels were made
-with; a trained fit saves the gate and the strength apart; and the page says which fits came from the results file and
-what each time covers. No full run is made here.
+stated criterion and records how it stopped; a module's number cost is the exact integral even far out in the prior's
+tail (9.160 (8)); each arm of 9.160 (16) is fitted with the propensity its labels were made with; a trained fit saves
+the gate and the strength apart; and the page says which fits came from the results file and what each time covers.
+No full run is made here.
 """
 from __future__ import annotations
 
@@ -47,8 +48,10 @@ from experiments.run_planted_head_checks_rerun import (
     label_counts_on_reaching_rows,
     link_log_likelihood_grid,
     link_world,
+    log_linear_integral,
     module_reversals,
     number_cost,
+    one_number_cost,
     perturbation_sources,
     planted_activation_parameters,
     restart_agreement,
@@ -140,6 +143,24 @@ def test_the_number_cost_does_not_depend_on_the_links_own_value_and_is_not_negat
     second = number_cost(link_log_likelihood_grid(activation, moved, torch.zeros(2, dtype=torch.float64), labels, strength_grid()), "uniform")
     assert float(first[1, 0]) == pytest.approx(float(second[1, 0]), abs=1e-9)
     assert torch.all(first > -1e-6)
+
+
+@pytest.mark.parametrize("mode, curvature", [(0.0, 1.0), (5.0, 100.0), (900.0, 0.001), (900.0, 10.0), (-300.0, 0.5), (3.0, 0.0)])
+def test_a_modules_number_cost_is_the_exact_integral_even_far_out_in_the_priors_tail(mode, curvature):
+    """9.160 (8): with a Gaussian log likelihood of curvature c about m and a normal prior of sd s about 0, the cost is
+    (1/2) ln(1 + c s^2) + (1/2) m^2 / (s^2 + 1/c), and 0 when the likelihood does not depend on the number. A value
+    90 prior standard deviations out, as converged fits reached, made the earlier version take the logarithm of 0."""
+    sd = 10.0
+    exact = 0.5 * math.log1p(curvature * sd ** 2) + (0.5 * mode ** 2 / (sd ** 2 + 1 / curvature) if curvature > 0 else 0.0)
+    cost = one_number_cost(lambda value: -0.5 * curvature * (value - mode) ** 2 - 1234.5, mode, sd)
+    assert cost == pytest.approx(exact, abs=1e-3)
+
+
+def test_the_log_linear_integral_is_exact_for_an_exponential_tail():
+    points = np.array([0.0, 0.5, 40.0])
+    log_values = -2.0 * points  # exp(-2 v) on [0, 40]: 1/2 (1 - exp(-80)); the trapezoid rule on the values gives about 0.375 + 9.9
+    assert log_linear_integral(points, log_values) == pytest.approx(0.5, rel=1e-9)
+    assert log_linear_integral(np.array([0.0, 1.0]), np.zeros(2)) == pytest.approx(1.0)
 
 
 def test_both_forms_of_p_count_the_labels_of_the_perturbations_reaching_the_module():

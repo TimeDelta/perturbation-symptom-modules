@@ -154,7 +154,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from scipy.optimize import minimize
+from scipy.optimize import minimize, minimize_scalar
 from scipy.special import betainc, betaln
 from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
@@ -687,11 +687,73 @@ def kept_by_price(arm: PriceArm, gains: np.ndarray, number: dict, p_counts: dict
     return gains > price.numpy()
 
 
+def one_number_cost(log_likelihood, centre: float, prior_sd: float = MODULE_NUMBER_PRIOR_SD, points: int = 129) -> float:
+    """R = max L - ln of the integral of prior(v) exp(L(v)) over one number v, the rest held, under a normal prior of
+    sd prior_sd about 0 (9.160 (8)); log_likelihood(v) gives L, and centre is the fitted value. By the trapezoid rule
+    on the union of four grids of `points` points, with the logarithm of the integrand taken linear between
+    neighbouring points (`log_linear_integral`): 8 standard deviations of the likelihood either side of the fit (its
+    curvature there by a central difference); 8 standard deviations either side of the mode of the Gaussian
+    approximation to the integrand, likelihood times prior; 8 prior standard deviations either side of 0; and 8
+    standard deviations of the integrand either side of its peak, found on the first three grids and refined between
+    the points beside it; and then 4 `points` evenly over the stretch where the integrand on those grids is within 30
+    nats of its largest value, for a likelihood with more than one bump (a module with a steep activation, whose
+    likelihood in its bias steps as the threshold passes the perturbations' values). The sum is scaled by the integrand's largest value, so that a fitted value far out in the
+    prior's tail gives a large cost and not the logarithm of 0."""
+    def log_prior(value):
+        return -0.5 * (np.asarray(value) / prior_sd) ** 2 - math.log(prior_sd * math.sqrt(2 * math.pi))
+
+    def second_difference(function, at: float, step: float) -> float:
+        return -(function(at + step) - 2 * function(at) + function(at - step)) / step ** 2
+
+    curvature = max(second_difference(log_likelihood, centre, 1e-3 * max(1.0, abs(centre))), 0.0)
+    width = 8.0 / math.sqrt(max(curvature, 1e-8))
+    precision = curvature + 1.0 / prior_sd ** 2  # of the Gaussian approximation to likelihood times prior
+    mode = centre * curvature / precision
+    grid = np.unique(np.concatenate([np.linspace(centre - width, centre + width, points),
+                                     np.linspace(mode - 8.0 / math.sqrt(precision), mode + 8.0 / math.sqrt(precision), points),
+                                     np.linspace(-8.0 * prior_sd, 8.0 * prior_sd, points)]))
+    values = {float(point): log_likelihood(float(point)) for point in grid}
+    integrand = np.array([values[float(point)] for point in grid]) + log_prior(grid)
+    top = int(np.argmax(integrand))
+    lower, upper = float(grid[max(top - 1, 0)]), float(grid[min(top + 1, len(grid) - 1)])
+    peak = minimize_scalar(lambda value: -(log_likelihood(value) + float(log_prior(value))), bounds=(lower, upper), method="bounded",
+                           options={"xatol": 1e-6 * max(1.0, abs(lower), abs(upper))}).x
+    peak_curvature = max(second_difference(lambda value: log_likelihood(value) + float(log_prior(value)), peak, 1e-4 * max(1.0, abs(peak))),
+                         1.0 / prior_sd ** 2)
+    for point in np.linspace(peak - 8.0 / math.sqrt(peak_curvature), peak + 8.0 / math.sqrt(peak_curvature), points):
+        values.setdefault(float(point), log_likelihood(float(point)))
+    values.setdefault(float(centre), log_likelihood(float(centre)))
+    grid = np.array(sorted(values))
+    integrand = np.array([values[point] for point in grid]) + log_prior(grid)
+    significant = np.flatnonzero(integrand > integrand.max() - 30.0)
+    for point in np.linspace(grid[max(significant[0] - 1, 0)], grid[min(significant[-1] + 1, len(grid) - 1)], 4 * points):
+        values.setdefault(float(point), log_likelihood(float(point)))
+    grid = np.array(sorted(values))
+    likelihood = np.array([values[point] for point in grid])
+    integrand = likelihood + log_prior(grid)
+    largest = integrand.max()
+    return float(likelihood.max() - (largest + math.log(log_linear_integral(grid, integrand - largest))))
+
+
+def log_linear_integral(points: np.ndarray, log_values: np.ndarray) -> float:
+    """The integral of exp(f) over sorted points, f taken linear between neighbouring points and at most 0 (the caller
+    subtracts its largest value), so that an exponential tail between a fine grid and a distant coarse point is not overstated as the
+    trapezoid rule on the values overstates it."""
+    width, rise = np.diff(points), np.diff(log_values)
+    small = np.abs(rise) < 1e-6
+    exact = (np.exp(log_values[1:]) - np.exp(log_values[:-1])) / np.where(small, 1.0, rise)  # no overflow: f <= 0 here
+    return float((width * np.where(small, np.exp((log_values[1:] + log_values[:-1]) / 2.0), exact)).sum())
+
+
 def module_number_costs(module_value: Tensor, labels: Tensor, fit: dict, reach_counts: Tensor) -> dict:
     """9.160 (8): per module, the number cost of its scale and of its bias, each the exact integral over that number
-    under a normal prior of sd MODULE_NUMBER_PRIOR_SD with everything else at the joint fit, on a grid of 129 points
-    over 8 standard deviations of the likelihood either side of the fit. Returns the mean over modules, in nats, under
-    P_cancels and under P_kept (adding (1/2) ln P per number, P the training perturbations reaching the module)."""
+    under a normal prior of sd MODULE_NUMBER_PRIOR_SD with everything else at the joint fit (`one_number_cost`).
+    Returns the mean over modules, in nats, under P_cancels and under P_kept (adding (1/2) ln P per number, P the
+    training perturbations reaching the module). Until 3 December 2026 the integral was taken on one grid of 129 points
+    over 8 standard deviations of the likelihood either side of the fit, scaled by the likelihood's largest value; once
+    the joint fit ran to convergence, fitted scales of up to about 900, some 90 prior standard deviations from 0, made
+    the prior underflow at every point of that grid (the logarithm of 0 stopped the run) and put the integrand's mass
+    outside it."""
     module_value, labels = module_value.double(), labels.double()
     costs = []
     for k in range(module_value.shape[1]):
@@ -700,16 +762,7 @@ def module_number_costs(module_value: Tensor, labels: Tensor, fit: dict, reach_c
                 parameters = {key: fit[key].clone() for key in ("scale", "bias", "links", "leak_cost")}
                 parameters[name][k] = value
                 return -head_form_loss(module_value, labels, parameters["scale"], parameters["bias"], parameters["links"], parameters["leak_cost"]).item()
-            centre = float(fit[name][k])
-            step = 1e-3 * max(1.0, abs(centre))
-            curvature = -(log_likelihood(centre + step) - 2 * log_likelihood(centre) + log_likelihood(centre - step)) / step ** 2
-            width = 8.0 / math.sqrt(max(curvature, 1e-8))
-            points = np.linspace(centre - width, centre + width, 129)
-            values = np.array([log_likelihood(float(point)) for point in points])
-            log_prior = -0.5 * (points / MODULE_NUMBER_PRIOR_SD) ** 2 - math.log(MODULE_NUMBER_PRIOR_SD * math.sqrt(2 * math.pi))
-            best = values.max()
-            log_integral = best + math.log(np.trapezoid(np.exp(values + log_prior - best), points))
-            costs.append((k, name, best - log_integral))
+            costs.append((k, name, one_number_cost(log_likelihood, float(fit[name][k]))))
     by_module = np.array([[cost for module, _, cost in costs if module == k] for k in range(module_value.shape[1])])  # [K, 2]
     half_log_p = 0.5 * np.log(np.maximum(reach_counts.double().numpy(), 1.0))
     return {"P_cancels": float(by_module.sum(axis=1).mean()), "P_kept": float((by_module + half_log_p[:, None]).sum(axis=1).mean()),
@@ -1649,12 +1702,15 @@ def render_static(runs: list[dict], sizes: list[int]) -> list[str]:
     lines += ["", "### A module's own numbers (9.160 (8))", "",
               f"The number cost of a module's scale and bias at the joint fit (normal prior, sd {MODULE_NUMBER_PRIOR_SD:g}), nats per "
               "module, mean over modules and worlds. It is the same whichever links are open, so it does not move a link's choice; in "
-              "training it is a constant with no gradient.", "",
-              "| training perturbations | P cancels | P kept |", "|---|---|---|"]
+              "training it is a constant with no gradient. Beside the mean under P cancels, the median and the greatest over "
+              "the modules of all worlds.", "",
+              "| training perturbations | P cancels: mean (median; greatest) | P kept |", "|---|---|---|"]
     for size in sizes:
         cell = [run for run in runs if run["num_training"] == size]
         if cell:
+            per_module = [cost for run in cell for cost in run["module_number_cost"]["per_module_P_cancels"]]
             lines.append(f"| {size} | {np.mean([run['module_number_cost']['P_cancels'] for run in cell]):.2f} "
+                         f"({np.median(per_module):.2f}; {max(per_module):.2f}) "
                          f"| {np.mean([run['module_number_cost']['P_kept'] for run in cell]):.2f} |")
     lines += ["", "### Evidenced negatives (9.160 (16), 9.92)", "",
               "The label model is the session's design (see the choices above). Planted links kept when at most 0 / 2 / 5 "
