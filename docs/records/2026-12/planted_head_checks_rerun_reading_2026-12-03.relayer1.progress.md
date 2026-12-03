@@ -167,3 +167,8 @@ the end of `planted_head_checks_rerun_reading_2026-12-03.md`; new scripts are `r
 - Step 16. Wrote the dated addition at the end of the record (sections A, B, C), checked each figure in it against the
   outputs, registered this log in `configs/documentation_registry.json`. Next: regenerate status, README and file
   index; documentation tests; full suite; commit; push.
+- Step 17. Regenerated `docs/status.md`, `docs/README.md` and `docs/file_index.md` (real changes: one more record,
+  21 more files); the decision-history, amendment-history and registered-core pages changed only their stamp lines
+  and were discarded. Committed as 5b9bf51. Full suite at 5b9bf51,
+  `set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`: 2605 passed, 51 skipped, 4 warnings in
+  388.19 s, exit 0. Next: commit this last entry, push to planted-head-checks-rerun-wip (fast-forward), hand back.
