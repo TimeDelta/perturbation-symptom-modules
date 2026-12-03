@@ -1,0 +1,54 @@
+deterministic objective at the end (nats total = per entry x n x 12), ref price, churn 0; mean over 6 fits, relative to half_open/delay_then_ramp of same form
+300 gate half_open           none             obj-ref nats: mean     46.2 [    25.5,    67.3]
+300 gate half_open           ramp             obj-ref nats: mean     18.2 [     4.8,    38.7]
+300 gate half_open           delay_then_ramp  obj-ref nats: mean      0.0 [     0.0,     0.0]
+300 gate built_expected_link none             obj-ref nats: mean     46.1 [    25.5,    67.3]
+300 gate built_expected_link ramp             obj-ref nats: mean     41.3 [    19.2,    67.3]
+300 gate built_expected_link delay_then_ramp  obj-ref nats: mean     -1.8 [   -24.7,    29.8]
+300 gate mostly_open         none             obj-ref nats: mean      5.8 [    -9.2,    24.4]
+300 gate mostly_open         ramp             obj-ref nats: mean      5.6 [    -5.9,    12.5]
+300 gate mostly_open         delay_then_ramp  obj-ref nats: mean     37.5 [    17.8,    73.2]
+300 gate_ half_open           none             obj-ref nats: mean     37.8 [    -5.2,    77.6]
+300 gate_ half_open           ramp             obj-ref nats: mean    -21.0 [   -57.8,    10.8]
+300 gate_ half_open           delay_then_ramp  obj-ref nats: mean      0.0 [     0.0,     0.0]
+300 gate_ built_expected_link none             obj-ref nats: mean     47.3 [    12.1,    77.6]
+300 gate_ built_expected_link ramp             obj-ref nats: mean     32.8 [   -17.7,    77.6]
+300 gate_ built_expected_link delay_then_ramp  obj-ref nats: mean    -24.0 [   -33.1,    -8.1]
+300 gate_ mostly_open         none             obj-ref nats: mean    -11.7 [   -31.3,     7.1]
+300 gate_ mostly_open         ramp             obj-ref nats: mean      4.9 [   -15.4,    26.5]
+300 gate_ mostly_open         delay_then_ramp  obj-ref nats: mean     51.9 [    28.6,    76.0]
+1200 gate half_open           none             obj-ref nats: mean    209.2 [    85.9,   276.2]
+1200 gate half_open           ramp             obj-ref nats: mean    122.2 [    59.2,   197.2]
+1200 gate half_open           delay_then_ramp  obj-ref nats: mean      0.0 [     0.0,     0.0]
+1200 gate built_expected_link none             obj-ref nats: mean    346.6 [   272.9,   485.5]
+1200 gate built_expected_link ramp             obj-ref nats: mean    310.3 [   262.5,   413.6]
+1200 gate built_expected_link delay_then_ramp  obj-ref nats: mean     62.1 [    -5.5,   115.7]
+1200 gate mostly_open         none             obj-ref nats: mean     40.1 [     9.9,    82.7]
+1200 gate mostly_open         ramp             obj-ref nats: mean     46.3 [     8.2,    83.0]
+1200 gate mostly_open         delay_then_ramp  obj-ref nats: mean     92.9 [    44.1,   175.3]
+1200 gate_ half_open           none             obj-ref nats: mean    169.8 [    81.9,   284.0]
+1200 gate_ half_open           ramp             obj-ref nats: mean     46.2 [     0.8,    75.2]
+1200 gate_ half_open           delay_then_ramp  obj-ref nats: mean      0.0 [     0.0,     0.0]
+1200 gate_ built_expected_link none             obj-ref nats: mean    382.0 [   294.9,   539.6]
+1200 gate_ built_expected_link ramp             obj-ref nats: mean    349.0 [   294.8,   441.2]
+1200 gate_ built_expected_link delay_then_ramp  obj-ref nats: mean     20.5 [   -56.8,    79.6]
+1200 gate_ mostly_open         none             obj-ref nats: mean     43.6 [     4.2,    77.1]
+1200 gate_ mostly_open         ramp             obj-ref nats: mean     33.7 [     5.6,    77.0]
+1200 gate_ mostly_open         delay_then_ramp  obj-ref nats: mean     45.2 [    32.9,    52.0]
+
+300 gts minus gate objective nats (half_open delay): [13.8, 13.3, -17.8, -20.2, -7.4, -15.2]
+1200 gts minus gate objective nats (half_open delay): [-114.3, -116.6, -128.0, -163.4, -135.0, -135.1]
+
+layer-1 keep set under ref price (gain > ln192 + R_uniform) vs trained open sets (half_open, delay_then_ramp, churn 0, ref price)
+n=300 world 0: layer1 keeps strong 8/16 weak 0/18 false 1 | gate r0: S10 W0 F2 both 8 trained-only 4 (planted 3) layer1-only 1 (planted 1) | gate r1: S11 W0 F2 both 8 trained-only 5 (planted 4) layer1-only 1 (planted 1) | gate r0: S13 W1 F6 both 8 trained-only 12 (planted 7) layer1-only 1 (planted 1) | gate r1: S13 W1 F6 both 8 trained-only 12 (planted 7) layer1-only 1 (planted 1)
+n=300 world 1: layer1 keeps strong 9/23 weak 0/9 false 0 | gate r0: S16 W1 F8 both 8 trained-only 17 (planted 9) layer1-only 1 (planted 1) | gate r1: S17 W1 F7 both 8 trained-only 17 (planted 10) layer1-only 1 (planted 1) | gate r0: S19 W5 F7 both 8 trained-only 23 (planted 16) layer1-only 1 (planted 1) | gate r1: S18 W4 F8 both 8 trained-only 22 (planted 14) layer1-only 1 (planted 1)
+n=300 world 2: layer1 keeps strong 11/17 weak 1/14 false 0 | gate r0: S10 W1 F2 both 9 trained-only 4 (planted 2) layer1-only 3 (planted 3) | gate r1: S11 W1 F2 both 9 trained-only 5 (planted 3) layer1-only 3 (planted 3) | gate r0: S11 W2 F6 both 9 trained-only 10 (planted 4) layer1-only 3 (planted 3) | gate r1: S11 W1 F6 both 9 trained-only 9 (planted 3) layer1-only 3 (planted 3)
+n=1200 world 0: layer1 keeps strong 15/16 weak 2/18 false 1 | gate r0: S11 W0 F0 both 11 trained-only 0 (planted 0) layer1-only 7 (planted 6) | gate r1: S12 W0 F0 both 12 trained-only 0 (planted 0) layer1-only 6 (planted 5) | gate r0: S16 W3 F0 both 17 trained-only 2 (planted 2) layer1-only 1 (planted 0) | gate r1: S16 W3 F0 both 17 trained-only 2 (planted 2) layer1-only 1 (planted 0)
+n=1200 world 1: layer1 keeps strong 18/23 weak 1/9 false 0 | gate r0: S19 W0 F0 both 17 trained-only 2 (planted 2) layer1-only 2 (planted 2) | gate r1: S19 W0 F0 both 16 trained-only 3 (planted 3) layer1-only 3 (planted 3) | gate r0: S21 W3 F1 both 18 trained-only 7 (planted 6) layer1-only 1 (planted 1) | gate r1: S21 W2 F1 both 18 trained-only 6 (planted 5) layer1-only 1 (planted 1)
+n=1200 world 2: layer1 keeps strong 17/17 weak 2/14 false 0 | gate r0: S13 W0 F0 both 13 trained-only 0 (planted 0) layer1-only 6 (planted 6) | gate r1: S13 W0 F0 both 13 trained-only 0 (planted 0) layer1-only 6 (planted 6) | gate r0: S15 W2 F3 both 15 trained-only 5 (planted 2) layer1-only 4 (planted 4) | gate r1: S15 W2 F3 both 15 trained-only 5 (planted 2) layer1-only 4 (planted 4)
+
+layer-1 profile gain of unplanted links the trained head opens (same arm), and of planted strong links it leaves closed
+300 gate false-open gains: n 23 median 2.83 share<1 nat 0.39 | missed strong gains: n 37 median 3.75 share<1 nat 0.32 share>7 0.27
+300 gate_times_strength false-open gains: n 39 median 2.8 share<1 nat 0.23 | missed strong gains: n 27 median 1.66 share<1 nat 0.41 share>7 0.37
+1200 gate false-open gains: n 0 median None share<1 nat None | missed strong gains: n 25 median 12.98 share<1 nat 0.12 share>7 0.72
+1200 gate_times_strength false-open gains: n 8 median 0.46 share<1 nat 0.75 | missed strong gains: n 8 median 7.5 share<1 nat 0.25 share>7 0.75

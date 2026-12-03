@@ -1,0 +1,29 @@
+joint fit iterations: Counter({(21669, 10871): 1, (50468, 44014): 1, (9776, 13443): 1, (29587, 21849): 1, (25161, 6231): 1, (10617, 33903): 1, (52925, 5281): 1, (24289, 18291): 1, (15922, 25041): 1, (66064, 27597): 1, (37735, 12027): 1, (20624, 28603): 1, (18041, 24369): 1, (30055, 15948): 1, (15804, 41051): 1, (17199, 23445): 1, (29515, 56930): 1, (21095, 22127): 1, (13238, 21867): 1, (22985, 22192): 1})
+300 eps 0.1 chance 0 used 57 unlabelled 52 observed 111 | diff per world [1, 0, 0, 0, 0, 3, 0, 0, 1, 0] worlds +3/-0/=7
+300 eps 0.1 chance 2 used 89 unlabelled 74 observed 162 | diff per world [4, 2, 0, 0, -2, 3, -2, 3, 8, -1] worlds +5/-3/=2
+300 eps 0.1 chance 5 used 112 unlabelled 99 observed 186 | diff per world [2, 1, -1, 1, 2, 5, -1, -1, 4, 1] worlds +7/-3/=0
+    sharing 0-1 used 47 unl 42 obs 57 of 90 diff per world [1, 1, 0, 0, 1, 2, 0, 0, 1, -1] worlds +5/-1/=4
+    sharing 2-3 used 33 unl 26 obs 79 of 156 diff per world [3, 1, 0, 0, -3, 1, -2, 2, 5, 0] worlds +5/-2/=3
+    sharing 4-more used 9 unl 6 obs 26 of 87 diff per world [0, 0, 0, 0, 0, 0, 0, 1, 2, 0] worlds +2/-0/=8
+   evidenced negatives per world 118 199  of entries 3600
+300 eps 0.3 chance 0 used 85 unlabelled 68 observed 111 | diff per world [3, 3, 0, 1, 4, -4, 4, 0, 5, 1] worlds +7/-1/=2
+300 eps 0.3 chance 2 used 113 unlabelled 94 observed 162 | diff per world [3, 1, -1, 0, 3, -1, 4, 1, 7, 2] worlds +7/-2/=1
+300 eps 0.3 chance 5 used 128 unlabelled 107 observed 186 | diff per world [2, 2, 1, 1, 2, 1, 4, 1, 5, 2] worlds +10/-0/=0
+    sharing 0-1 used 49 unl 48 obs 57 of 90 diff per world [0, 1, -1, 0, 1, -1, 0, 1, 0, 0] worlds +3/-2/=5
+    sharing 2-3 used 51 unl 38 obs 79 of 156 diff per world [2, -1, 0, 0, 2, 1, 3, 0, 5, 1] worlds +6/-1/=3
+    sharing 4-more used 13 unl 8 obs 26 of 87 diff per world [1, 1, 0, 0, 0, -1, 1, 0, 2, 1] worlds +5/-1/=4
+   evidenced negatives per world 390 611  of entries 3600
+1200 eps 0.1 chance 0 used 179 unlabelled 164 observed 227 | diff per world [1, 3, -1, 1, 9, 0, -1, 0, 3, 0] worlds +5/-2/=3
+1200 eps 0.1 chance 2 used 212 unlabelled 188 observed 241 | diff per world [1, 6, -1, -3, 6, 2, 5, 2, 3, 3] worlds +8/-2/=0
+1200 eps 0.1 chance 5 used 228 unlabelled 212 observed 253 | diff per world [0, 3, -1, 0, 5, 1, 1, 2, 3, 2] worlds +7/-1/=2
+    sharing 0-1 used 74 unl 72 obs 79 of 90 diff per world [0, 2, -1, -1, 0, 1, 0, 1, 0, 0] worlds +3/-2/=5
+    sharing 2-3 used 101 unl 86 obs 113 of 156 diff per world [1, 1, 0, -1, 6, 1, 1, 1, 2, 3] worlds +8/-1/=1
+    sharing 4-more used 37 unl 30 obs 49 of 87 diff per world [0, 3, 0, -1, 0, 0, 4, 0, 1, 0] worlds +3/-1/=6
+   evidenced negatives per world 495 785  of entries 14400
+1200 eps 0.3 chance 0 used 186 unlabelled 166 observed 227 | diff per world [0, 2, -1, 7, 5, 0, 3, 5, 1, -2] worlds +6/-2/=2
+1200 eps 0.3 chance 2 used 207 unlabelled 188 observed 241 | diff per world [2, 3, 1, 4, 1, 1, 0, 3, 2, 2] worlds +9/-0/=1
+1200 eps 0.3 chance 5 used 232 unlabelled 213 observed 253 | diff per world [2, 2, 0, 2, 2, 1, -3, 5, 3, 5] worlds +8/-1/=1
+    sharing 0-1 used 74 unl 74 obs 79 of 90 diff per world [0, 0, 2, 0, 0, 0, -1, -1, 0, 0] worlds +1/-2/=7
+    sharing 2-3 used 96 unl 90 obs 113 of 156 diff per world [0, 0, -1, 2, 1, 1, 1, 0, 1, 1] worlds +6/-1/=3
+    sharing 4-more used 37 unl 24 obs 49 of 87 diff per world [2, 3, 0, 2, 0, 0, 0, 4, 1, 1] worlds +6/-0/=4
+   evidenced negatives per world 1566 2279  of entries 14400

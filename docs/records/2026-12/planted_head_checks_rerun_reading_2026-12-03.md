@@ -256,3 +256,113 @@ Checked against the script before listing; none is a fault in the fits themselve
 9. **The run block's times**: "2806 s of wall time with 4 workers, 39859 s of fitting" cannot both describe one session (4 x 2806 = 11224). The run was resumed from the cache of an earlier, partial run (commit 190843e holds a page from 347 fits); the fit code did not change between the two (the script's last change, 0124cd8, precedes both and touched rendering). The wall time is the resumed session's.
 10. **The page's low-gain planted links (64 and 110 at 300; 28 and 57 at 1200) are not comparable with 9.160 (9)'s 7 and 32 and none**: these worlds hold 155 links of 0.3, which make up 55 of the 64, 95 of the 110, all 28 and 55 of the 57. For the 0.9 links alone the counts are 9 and 15 of 178 at 300 and 0 and 2 at 1200.
 11. The page stamp names commit 9378722 and the branch head is 9fa9515: the first is the commit the page was generated at, and the second changed only the page, the JSON and the build log.
+
+## Dated addition, 3 December 2026: the layer-1 rerun
+
+A research pass on Fable (claude-fable-5-2), 3 December 2026, later the same day. The text above is kept as written; it describes the page at commit 9fa9515. This addition re-reads it against the page and JSON at commit 076cf76 (stamp 384dbcf), after three commits: d35a3f4 (the faults of section 8 that the session was asked to fix), 384dbcf (a module's number cost integrated in log space) and 076cf76 (layer 1 refitted with its joint fits run to convergence, the page re-rendered). Every number is from synthetic worlds built by `experiments/run_planted_head_checks_rerun.py` on 3 December 2026; nothing is measured on the project's graph or labels, and nothing is evidence about v5. "Old" is the JSON at 9fa9515 and "new" the JSON at 076cf76. The pass changed no code and not the page. Its scripts are `relayer1_*.py` in the folder beside this file, their outputs `relayer1_out_*.txt` there, and its log `planted_head_checks_rerun_reading_2026-12-03.relayer1.progress.md`.
+
+What changed between the two JSONs: the 20 layer-1 records only. The 636 layer-2 and 120 check-B records are identical (compared record by record), so sections 1, 2, 3 and 7 can change only where they cite layer 1. In layer 1 two things changed at once: the joint fit behind every number (2000 iterations before, 5281 to 66064 now in the two starts the layer is read at), and the propensity of the evidenced-negatives comparison arm.
+
+### A. The record's answers, one by one
+
+**Section 0, items 1 to 3 and 7; sections 1, 3 and 7: stand.** They rest on layer 2 and check B, which did not change. Their layer-1 references:
+
+- Section 2, "the reference price keeps 25 of 155 weak links at 1200 (16%) and 6 of 155 at 300": now 26 of 155 (17%) and 6. "On the three trained worlds alone layer 1 keeps 5 of 41 weak links at 1200": unchanged. Stands.
+- Section 3, the trained set against layer 1's set on worlds 0 to 2: at 300 the gate head opens 4 to 17 links per fit that layer 1's rule rejects (2 to 10 planted) and misses 1 to 3 it keeps; at 1200 it opens 0 to 3 and misses 2 to 6 planted links (median layer-1 gain of the missed 0.9 links 12.98 nats, was 13.04). Unchanged but for world 0, where layer 1 now keeps 8 of 16 0.9 links at 300 (was 7) and one unplanted link at 1200 (was none). Stands.
+- Section 4's layer-2 bullets: "that range of price moves 30 of the 0.9 links at 300 (102 kept to 72)" is now 31 (104 to 73); "layer 1 admits 1 over the same three worlds" at 300 is unchanged. Stand.
+
+**Section 4 and item 4 of section 0 (the price): the answer stands; five numbers change, and one sub-claim no longer holds as worded.** New layer-1 table, as in section 4 (kept, and chance links with the range per world):
+
+| arm | 300: 0.9 kept | 300: 0.3 kept | 300: chance in (per world) | 1200: 0.9 kept | 1200: 0.3 kept | 1200: chance in (per world) |
+|---|---|---|---|---|---|---|
+| a: (1/2) ln P (original) | 147 | 31 | 37 (1 to 6) | 173 | 58 | 15 (0 to 4) |
+| b: log_symptoms, uniform, P_cancels | 128 | 13 | 22 (1 to 4) | 172 | 52 | 8 (0 to 3) |
+| b: subset_code, uniform, P_cancels | 136 | 16 | 30 (1 to 6) | 173 | 57 | 19 (0 to 6) |
+| b: log_candidates, uniform, P_cancels | 86 | 6 | 2 (0 to 1) | 168 | 26 | 1 (0 to 1) |
+| b: log_candidates, arcsine, P_cancels | 89 | 5 | 1 (0 to 1) | 166 | 25 | 1 (0 to 1) |
+| b: log_candidates, uniform, P_kept (min) | 73 | 3 | 0 | 157 | 13 | 0 |
+| b: log_candidates, uniform, P_kept (harmonic) | 73 | 3 | 0 | 157 | 16 | 0 |
+| b: log_candidates, no number cost | 104 | 8 | 8 (0 to 2) | 172 | 43 | 2 (0 to 2) |
+| c: data-chosen rate, uniform | 147 | 30 | 63 (1 to 16) | 174 | 60 | 24 (0 to 8) |
+
+- Largest moves from the old table: the original price keeps 31 of the 0.3 links at 300 (was 23); the reference admits a chance link at 1200 (was none) and 2 at 300 (was 3); the data-chosen rate admits 24 at 1200 (was 21) and the subset code 19 (was 15). Every other cell moved by at most 3.
+- "One trade-off": stands for the arms that admit two or more chance links (against a flat threshold admitting as many, -17 to +7 links at 300 as before, and -3 to +2 at 1200). At 1200 the comparison can no longer be made for the arms that admit none or one: the greatest unplanted gain is now a single link at 7.37 nats with the next at 5.86, so a flat threshold "at one chance link" sits far below those arms' prices and they fall 12 to 22 links short of it. R still does not rank links (correlation with the gain 0.08 and 0.04; median 1.30 on 0.3 links against 1.58 on unplanted at 300).
+- The frontier: with no chance link admitted, 84 of 178 and 5 of 155 at 300 (were 79 and 3), 165 and 26 at 1200 (were 168 and 29); with 13 chance links, 113 and 12 at 300 (were 122 and 13), 173 and 55 at 1200 (173 and 56). So "the 0.3 links cannot be kept without chance links (3 of 155 at zero chance at 300, 29 at 1200)" stands with 5 and 26.
+- "The weak links are below the chance links": stands. Best chance link per world 5.88 nats on average at 300 (greatest 7.21; were 5.70 and 7.95) and 4.47 at 1200 (7.37; were 4.26 and 6.59). 0.3 links: median gain 0.61 at 300 (94 under 1 nat, 147 under 5.26) and 2.10 at 1200 (56 and 112). 0.9 links: median 6.84 at 300 (15 under 1 nat, 74 under 5.26) and 28.03 at 1200 (3 and 6); those under 1 nat sit on a symptom with 4 or 5 other planted modules in 12 of 15 and 3 of 3.
+- Separated, paired over the 10 worlds: `log_symptoms` against `log_candidates` 10 of 10 on both counts at 300 (unchanged); the original price against the reference 10 of 10 on 0.9 links and chance links at 300, and at 1200 fewer 0.3 links out in 10 of 10 and more chance links in 9 (was 8); P_kept against P_cancels more 0.9 links out in 6 worlds at 300 (was 8) and more 0.3 links out in 7 at 1200 (unchanged). Stands; section 4's "7 to 10 of 10 worlds" becomes 6 to 10.
+- **"P_kept at 1200 is dominated" no longer holds as worded.** It rested on both readings admitting no chance link. The reference now admits one, so at 1200 P_kept removes 1 chance link and leaves out 11 more 0.9 links and 13 more 0.3 links; at 300 it removes the reference's 2 chance links and leaves out 13 more 0.9 links and 3 more 0.3 links. The one chance link at 1200 is the 7.37-nat link of world 0, which the old fit had at 6.59 (B.2 below says where it comes from).
+- Not separated: uniform against arcsine (a difference in at most 5 worlds, totals within 5 links, both directions); `min` against `harmonic` (at most 2 worlds); the data-chosen rate against the original price on planted links (it admits more chance links, 63 against 37 at 300 in 7 worlds, 24 against 15 at 1200). Stands.
+- **A module's own numbers (9.160 (8)): the figures change.** The record gave 8.41 nats per module with P cancelling and 13.92 with P kept at 300, 6.79 and 13.69 at 1200. The page now gives 16.27 and 21.78, 18.76 and 25.66. The median per module barely moved (6.65 and 7.08; old 6.31 and 6.80); the mean is carried by a tail (greatest 186.68 and 1211.06 nats; 37 and 18 of 160 modules over 20 nats; without those the mean is 7.49 and 7.34). B.3 below says which modules. The statement that these numbers "bear on no comparison here" stands.
+- "How sure": the joint fit is now 88.5 and 89.5 nats below the planted loss on average at 300 (from the truth, from neutral) and 79.8 and 76.0 at 1200; convergence lowered the better fit by 3.1 and 3.2 nats on average (0.8 to 6.8 by world). "Its convergence is not shown" is answered: all 40 fits of the two starts converged by the script's rule (27 by the change in loss, 13 by L-BFGS-B's own). The two starts did not come together: they end 2.95 nats apart on average at 300 (greatest 7.11) and 5.50 at 1200 (greatest 14.93), against 2.78 and 4.88 before (B.1).
+
+**Section 5 and item 5 of section 0 (evidenced negatives): the direction stands; the size at eps 0.3 is about half what the record gave, as it suspected; where the gain falls is less sharp.** The comparison arm is now fitted with propensity 0.55 and 0.65 (stored in the JSON; I checked the three likelihood terms in `symptom_negative_log_likelihood` against the label model in `link_world`, and they match for both arms). Planted links kept at 2 chance links per world, of 333:
+
+| training perturbations | eps | used | as unlabelled | worlds more / fewer | fully observed labels | old: used / as unlabelled |
+|---|---|---|---|---|---|---|
+| 300 | 0.1 | 89 | 74 | 5 / 3 | 162 | 85 / 77 |
+| 300 | 0.3 | 113 | 94 | 7 / 2 | 162 | 113 / 76 |
+| 1200 | 0.1 | 212 | 188 | 8 / 2 | 241 | 212 / 187 |
+| 1200 | 0.3 | 207 | 188 | 9 / 0 | 241 | 208 / 154 |
+
+By how many other planted modules share the link's symptom (used / as unlabelled / fully observed):
+
+| training perturbations | eps | 0 or 1 other (of 90) | 2 or 3 others (of 156) | 4 or more (of 87) |
+|---|---|---|---|---|
+| 300 | 0.1 | 47 / 42 / 57 | 33 / 26 / 79 | 9 / 6 / 26 |
+| 300 | 0.3 | 49 / 48 / 57 | 51 / 38 / 79 | 13 / 8 / 26 |
+| 1200 | 0.1 | 74 / 72 / 79 | 101 / 86 / 113 | 37 / 30 / 49 |
+| 1200 | 0.3 | 74 / 74 / 79 | 96 / 90 / 113 | 37 / 24 / 49 |
+
+- The difference at eps 0.3 is 19 links at both sizes (was 37 and 54). The baseline no longer falls as eps rises (74 to 94 at 300; 188 and 188 at 1200), so the sign the record pointed to is gone.
+- By sharing: 0 to 5 links of 90 with at most one other module (was 2 to 4), 6 to 15 of 156 with 2 or 3 others (was 5 to 28), 3 to 13 of 87 with 4 or more (was -1 to 24). The per-world difference is positive for the 2-or-3 class in 6 and 6 of 10 worlds at eps 0.3 (was 10 and 8) and 5 and 8 at eps 0.1; for the 4-or-more class in 5 and 6 at eps 0.3 and 2 and 3 at eps 0.1. So "almost only on shared symptoms" stands as a direction and is weaker than the record's tables showed: item 5's "38 against 14 of 87" at 1200 and eps 0.3 is now 37 against 24, and "75 against 73 of 90" is 74 against 74.
+- At 0 chance links: 57 against 52 at 300 and eps 0.1 (3 worlds up, none down), 85 against 68 at eps 0.3 (7 up, 1 down), 179 against 164 at 1200 and eps 0.1 (5 up, 2 down, one world +9), 186 against 166 at eps 0.3 (6 up, 2 down).
+- Not in the record: at 1200 the benefit does not grow with the assessment rate (24 links at eps 0.1, 19 at eps 0.3; the "used" arm 212 and 207), and at 300 it is 15 and 19.
+- Used negatives still do not reach the fully observed labels (207 of 241 at 1200 and eps 0.3; 113 of 162 at 300). The three dependences the record lists stand; the first (activations held at the joint fit) matters more than it said (B.2).
+
+**Section 6 and item 6 of section 0 (not determinable): stands; no count moves by more than 4 among planted links.** Fitted model, cut-off 0.05, `half_exp`: all 192 candidates per world 159 to 168 (oracle) and 171 to 179 (mimic) at 300, 153 to 161 and 165 to 174 at 1200 (the record: 160 to 180 and 152 to 174). Totals, 0.9 / 0.3 / unplanted:
+
+| training perturbations | fitted, oracle | fitted, mimic | truth, oracle | truth, mimic |
+|---|---|---|---|---|
+| 300 | 28 / 115 / 1500 | 49 / 139 / 1560 | 1 / 97 / 1385 | 58 / 155 / 1541 |
+| 1200 | 2 / 70 / 1509 | 6 / 105 / 1581 | 0 / 19 / 1478 | 1 / 120 / 1570 |
+
+- Under the reference price with the fitted mimic: 94 open, 78 closed and 1748 not determinable of 1920 at 300 (were 95, 71, 1754); 195, 33 and 1692 at 1200 (192, 37, 1691). "Closed almost disappears" stands. Open links with a high floor: 0 under the reference at both sizes, 18 of the 0.9 links under the original price at 300 (was 19).
+- Cut-off 0.25, fitted mimic: 15 / 104 / 1413 at 300 and 3 / 65 / 1500 at 1200. The `sqrt` form still differs by at most 2 in a class.
+- Fitted against true model: unchanged on the 0.9 links (45 of 178 at 300 under the mimic, 18 and 27; 5 and 2 at 1200); on the 0.3 links 56 of 155 at 300 under the oracle (37 and 19; was 59), and at 1200 31 under the mimic (8 and 23) and 59 under the oracle (55 and 4). The truth says 19 at 1200 and the fit 70. So the fitted model's misstatement did not come from the fit stopping early.
+- A correction to the record's wording, not caused by the rerun: "95% to 99% of unplanted links" holds for the fitted model (94.5% to 99.6% now); for the truth-oracle row at 300 it is 87% (1385 of 1587; 1383 before).
+
+**Section 8.** 8.1: the page now says so under "Every trained price arm"; nothing was refitted. 8.2: fixed (above). 8.3: the page now says the column is not compared across forms; the 312 gate-times-strength fits on the page predate the change, so the expected gate alone still cannot be read for them. 8.5: the column is gone. 8.7: fixed (above). 8.9: the run block now adds up (3909 s of wall time with 4 workers for 15457 s of fitting). 8.10: the page gives the split, 63 (8; 55) under 0.1 nat and 109 (15; 94) under 1 nat at 300, 27 (0; 27) and 59 (3; 56) at 1200. 8.4, 8.6, 8.8 and 8.11 are as they were.
+
+### B. What the record did not ask about and a reader of 9.160 needs
+
+**B.1. The converged joint fit's activations are not the planted ones, and the layer is read at whichever start ends lower.** The JSON does not hold the fitted scales and biases, so `relayer1_scales.py` repeated the two joint fits of world 0 at both sizes with the script's own functions (the losses reproduce the JSON's to four decimals, and the gains exactly). In the fit the layer is read at, 9 of 16 modules at 300 and 6 of 16 at 1200 have a step for an activation (under a tenth of the training rows strictly between 0.01 and 0.99, where the planted activations have 78% to 96%), with scales up to 113 and 370 against planted 2 to 15 and biases down to -129 and -577. Four modules at each size correlate under 0.5 with their planted activation (0.13 to 0.45 at 300; 0.17 to 0.43 at 1200), and are active on a handful of rows: at 1200, modules 1, 4, 13 and 15 are on in 19, 12, 16 and 6 rows of 1200 where the planted activation is over 0.5 in 269 to 292. At 1200 the step modules are the five with no 0.9 link and one with a single 0.9 link; the ten others correlate with their planted activation at 0.93 or more. The fit from the truth start has no module under 0.54 at either size but ends 4.2 and 7.0 nats higher, so the layer is read at the neutral start in this world. The two starts' gains differ by more than 1 nat on 19 of 192 links at 300 and 14 at 1200, and their sets over ln 192 differ in 2 links and 1. This was already so in the old fit (after 2000 iterations: 7 and 5 step modules at the neutral start, the same four under 0.5); convergence sharpened it and did not cause it. Two worlds of twenty were inspected, both seed 0.
+
+**B.2. The chance links of layer 1 come with those free activations.** `relayer1_truth_gains.py` computes the same profile gains with the module activations held at the planted ones (links and leaks free), for all 20 world-sizes. Pooled over the ten worlds:
+
+| training perturbations | activations | best chance gain per world, mean (greatest) | unplanted links over 1 nat | flat ln 192: 0.9 / 0.3 / chance | flat (1/2) ln n: 0.9 / 0.3 / chance | no chance link: 0.9 / 0.3 | 13 chance links: 0.9 / 0.3 |
+|---|---|---|---|---|---|---|---|
+| 300 | old joint fit | 5.70 (7.95) | 202 | 102 / 8 / 6 | 148 / 23 / 37 | 79 / 3 | 122 / 13 |
+| 300 | converged joint fit | 5.88 (7.21) | 209 | 104 / 8 / 8 | 147 / 31 / 37 | 84 / 5 | 113 / 12 |
+| 300 | planted | 2.48 (4.94) | 32 | 82 / 2 / 0 | 119 / 7 / 3 | 86 / 2 | 151 / 23 |
+| 1200 | old joint fit | 4.26 (6.59) | 123 | 172 / 40 / 1 | 173 / 55 / 13 | 168 / 29 | 173 / 56 |
+| 1200 | converged joint fit | 4.47 (7.37) | 135 | 172 / 43 / 2 | 173 / 58 / 15 | 165 / 26 | 173 / 55 |
+| 1200 | planted | 2.15 (3.47) | 33 | 169 / 34 / 0 | 173 / 44 / 0 | 173 / 44 | 176 / 75 |
+
+- With the activations known no unplanted link passes ln 192 at either size, and the original price admits 3 and 0 chance links where layer 1 reports 37 and 15. The joint fit raises the gain of a 0.9 link by 1.7 and 2.0 nats on average and puts 169 and 85 unplanted links more than 1 nat above their gain at the planted activations (2 and 0 below).
+- The modules with 0.3 links only (41 of 160) carry a disproportionate share: 14.3% of their unplanted links gain over 1 nat at the fit at 1200 against 6.4% on the other modules (2.1% on both at the planted activations), both unplanted links over ln 192 at 1200 are theirs, and of the 20 greatest unplanted gains 10 are theirs at 1200 and 8 at 300 (they hold 27% of the unplanted links).
+- What this bears on in section 4: the ordering of the arms by chance links admitted is a statement about the price with freely fitted activations. The record's "its gains include fitted noise" is this, now with a size. The 0.3 links are few under either: with no chance link, 5 and 26 of 155 at the fit, 2 and 44 at the planted activations. The number cost R and the P_kept arms were not recomputed at the planted activations, so only the flat thresholds are compared.
+- It bears on section 5 the same way: the evidenced-negatives arms and their fully observed reference (162 and 241 of 333 at 2 chance links per world) are measured at the joint fit's activations; at the planted activations the fully observed reference is 184 and 257.
+
+**B.3. The module-number figures (9.160 (8)) now measure the runaway modules.** The heavy tail of B.1's steps is the tail of the table: module 15 of world 0 at 1200 (scale 160.8, bias -577.0, on in 6 rows) costs 1211.06 nats by itself. Over 20 nats: 14 of the 41 modules with 0.3 links only against 4 of the 119 others at 1200, 17 against 20 at 300; nine modules over 50 nats at 300 and four at 1200, in 5 and 4 of the ten worlds. The cost is taken one number at a time with the other held, under a normal prior of sd 10 on a scale and a bias the joint fit leaves unpenalised, so for these modules it reads mostly how far the fit ran, which the stopping rule sets. The median (6.65 and 7.08 nats per module) is the figure that describes a module whose activation the labels pin down.
+
+**B.4. Layer 1's counts move by several links with the fit.** Between the old and the converged fit, gains correlate at 0.998 (300) and 0.9999 (1200) and no planted link at 1200 moved by 2 nats, yet the original price's 0.3 links at 300 went from 23 to 31, the zero-chance frontier from 79 to 84 and 168 to 165 of the 0.9 links, and the 13-chance frontier at 300 from 122 to 113. Differences between arms of fewer than about ten links pooled over the worlds are inside that movement unless they are paired and one-directional by construction (a higher price keeps a subset).
+
+### C. What looks wrong
+
+1. **"Converged" does not mean a stationary point for the step modules.** 27 of the 40 fits the layer is read at stopped because the loss fell by less than 0.001 nats in 1000 iterations, with scales still in the hundreds; the page itself notes the loss "still falling slowly" in its probe. The two starts end up to 14.9 nats apart, more than before. The loss is not bounded below in a scale that sharpens a step, so no cap would settle it; the fit has no penalty on scale or bias. The page's convergence table is accurate as a report of the rule; it should not be read as "one optimum was found".
+2. **The mean in the module-numbers table is not a typical value** (B.3). The page gives the median and the greatest beside it, which is enough to see it; a reader taking 16.27 or 18.76 as "the cost of a module's two numbers" would be wrong by a factor of 2.5.
+3. **The page's layer-1 heading still says "a fit that can represent the world".** The form can (the head's form at the true parameters reproduces the planted loss, +0.00). The fit the layer is read at is a different model from the planted one in a quarter to a half of the modules of the world inspected (B.1), and its chance links are its own (B.2). Nothing on the page says so.
+4. **8.3 is fixed for future fits only**: no fit on this page has the gate and the strength apart.
+5. **One figure of the record's section 6 was loose before the rerun** (the 87% cell, above).
+
+None of these is an error of arithmetic in the page that I found: the tables I recomputed from the JSON (every arm, the evidenced negatives, the three states, the drift) agree with the page.

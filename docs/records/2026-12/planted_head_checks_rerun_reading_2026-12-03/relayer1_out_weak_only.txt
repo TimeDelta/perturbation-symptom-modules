@@ -1,0 +1,16 @@
+== training perturbations 300 | modules with a 0.9 link: 119 without: 41 of 160 (every module has a planted link: True )
+  modules with a 0.9 link: number cost median 6.28, mean 11.32, over 20 nats in 20 of 119
+     0.3 links: 91; median gain at the fit 0.38, at the planted activations 0.05; over ln 192: fit 3, planted activations 1; over 1 nat: fit 32, planted activations 14
+     unplanted links: 1159; over 1 nat: fit 134 (11.6%), planted activations 21 (1.8%); over ln 192: fit 3, planted activations 0; greatest gain fit 7.15, planted activations 4.94
+  modules with 0.3 links only: number cost median 16.88, mean 30.65, over 20 nats in 17 of 41
+     0.3 links: 64; median gain at the fit 0.81, at the planted activations 0.08; over ln 192: fit 5, planted activations 1; over 1 nat: fit 29, planted activations 15
+     unplanted links: 428; over 1 nat: fit 75 (17.5%), planted activations 11 (2.6%); over ln 192: fit 5, planted activations 0; greatest gain fit 7.21, planted activations 2.05
+  the 20 greatest unplanted gains at the fit: on modules with 0.3 links only: 8 of 20 (such modules hold 27% of unplanted links)
+== training perturbations 1200 | modules with a 0.9 link: 119 without: 41 of 160 (every module has a planted link: True )
+  modules with a 0.9 link: number cost median 7.04, mean 7.84, over 20 nats in 4 of 119
+     0.3 links: 91; median gain at the fit 1.80, at the planted activations 1.08; over ln 192: fit 24, planted activations 19; over 1 nat: fit 54, planted activations 49
+     unplanted links: 1159; over 1 nat: fit 74 (6.4%), planted activations 24 (2.1%); over ln 192: fit 0, planted activations 0; greatest gain fit 4.41, planted activations 3.47
+  modules with 0.3 links only: number cost median 11.91, mean 50.45, over 20 nats in 14 of 41
+     0.3 links: 64; median gain at the fit 2.51, at the planted activations 1.77; over ln 192: fit 19, planted activations 15; over 1 nat: fit 45, planted activations 40
+     unplanted links: 428; over 1 nat: fit 61 (14.3%), planted activations 9 (2.1%); over ln 192: fit 2, planted activations 0; greatest gain fit 7.37, planted activations 2.17
+  the 20 greatest unplanted gains at the fit: on modules with 0.3 links only: 10 of 20 (such modules hold 27% of unplanted links)

@@ -1,0 +1,78 @@
+n 300 flat-threshold frontier (pooled over 10 worlds): chance in -> strong kept, weak kept, threshold
+    0 (84, 5, np.float64(7.2088))
+    3 (90, 6, np.float64(6.7182))
+    6 (97, 8, np.float64(5.9355))
+    13 (113, 12, np.float64(4.4827))
+    22 (137, 20, np.float64(3.4895))
+    37 (148, 31, np.float64(2.8251))
+    63 (152, 36, np.float64(2.2799))
+    132 (157, 46, np.float64(1.5415))
+  arm: strong kept, weak kept, chance in | flat threshold at same chance: strong, weak
+   a: (1/2) ln P                                    147  31  37 | 148  31  (diff total -1)
+   b: log_candidates, uniform, P_cancels             86   6   2 |  89   5  (diff total -2)
+   b: log_candidates, uniform, P_kept (min)          73   3   0 |  84   5  (diff total -13)
+   b: log_candidates, uniform, P_kept (harmonic)     73   3   0 |  84   5  (diff total -13)
+   b: log_candidates, arcsine, P_cancels             89   5   1 |  84   5  (diff total +5)
+   b: log_candidates, arcsine, P_kept (min)          75   3   0 |  84   5  (diff total -11)
+   b: log_candidates, arcsine, P_kept (harmonic)     76   3   0 |  84   5  (diff total -10)
+   b: log_symptoms, uniform, P_cancels              128  13  22 | 137  20  (diff total -16)
+   b: log_symptoms, uniform, P_kept (min)            92   7   5 |  94   8  (diff total -3)
+   b: log_symptoms, uniform, P_kept (harmonic)       95   7   6 |  97   8  (diff total -3)
+   b: log_symptoms, arcsine, P_cancels              133  12  18 | 125  15  (diff total +5)
+   b: log_symptoms, arcsine, P_kept (min)            95   7   3 |  90   6  (diff total +6)
+   b: log_symptoms, arcsine, P_kept (harmonic)       96   7   3 |  90   6  (diff total +7)
+   b: subset_code, uniform, P_cancels               136  16  30 | 141  23  (diff total -12)
+   b: subset_code, uniform, P_kept (min)             88   6   3 |  90   6  (diff total -2)
+   b: subset_code, uniform, P_kept (harmonic)        90   6   5 |  94   8  (diff total -6)
+   b: subset_code, arcsine, P_cancels               137  12  24 | 138  20  (diff total -9)
+   b: subset_code, arcsine, P_kept (min)             92   6   3 |  90   6  (diff total +2)
+   b: subset_code, arcsine, P_kept (harmonic)        93   7   3 |  90   6  (diff total +4)
+   c: data-chosen rate, uniform                     147  30  63 | 152  36  (diff total -11)
+   c: data-chosen rate, arcsine                     147  24  57 | 152  36  (diff total -17)
+   b: log_candidates, no number cost                104   8   8 | 106   9  (diff total -3)
+   b: log_symptoms, no number cost                  151  34  53 | 151  34  (diff total +0)
+   b: subset_code, no number cost                   159  48 140 | 157  46  (diff total +4)
+  R uniform planted 0.9 q10/50/90 [0.76 1.7  2.52]
+  R uniform planted 0.3 q10/50/90 [0.59 1.3  2.04]
+  R uniform planted 0.0 q10/50/90 [0.6  1.58 2.68]
+  corr(R, gain) over all links: 0.08  Spearman-like: R for gain>5: 1.95  R for gain<1: 1.63
+n 1200 flat-threshold frontier (pooled over 10 worlds): chance in -> strong kept, weak kept, threshold
+    0 (165, 26, np.float64(7.3744))
+    3 (172, 44, np.float64(4.835))
+    6 (172, 49, np.float64(4.4114))
+    13 (173, 55, np.float64(3.815))
+    22 (173, 62, np.float64(3.1343))
+    37 (175, 69, np.float64(2.4792))
+    63 (175, 81, np.float64(1.8531))
+    132 (175, 99, np.float64(1.0222))
+  arm: strong kept, weak kept, chance in | flat threshold at same chance: strong, weak
+   a: (1/2) ln P                                    173  58  15 | 173  58  (diff total +0)
+   b: log_candidates, uniform, P_cancels            168  26   1 | 171  40  (diff total -17)
+   b: log_candidates, uniform, P_kept (min)         157  13   0 | 165  26  (diff total -21)
+   b: log_candidates, uniform, P_kept (harmonic)    157  16   0 | 165  26  (diff total -18)
+   b: log_candidates, arcsine, P_cancels            166  25   1 | 171  40  (diff total -20)
+   b: log_candidates, arcsine, P_kept (min)         157  12   0 | 165  26  (diff total -22)
+   b: log_candidates, arcsine, P_kept (harmonic)    157  13   0 | 165  26  (diff total -21)
+   b: log_symptoms, uniform, P_cancels              172  52   8 | 172  50  (diff total +2)
+   b: log_symptoms, uniform, P_kept (min)           169  25   1 | 171  40  (diff total -17)
+   b: log_symptoms, uniform, P_kept (harmonic)      170  26   1 | 171  40  (diff total -15)
+   b: log_symptoms, arcsine, P_cancels              172  49   7 | 172  49  (diff total +0)
+   b: log_symptoms, arcsine, P_kept (min)           167  25   1 | 171  40  (diff total -19)
+   b: log_symptoms, arcsine, P_kept (harmonic)      169  25   1 | 171  40  (diff total -17)
+   b: subset_code, uniform, P_cancels               173  57  19 | 173  60  (diff total -3)
+   b: subset_code, uniform, P_kept (min)            171  26   1 | 171  40  (diff total -14)
+   b: subset_code, uniform, P_kept (harmonic)       171  28   1 | 171  40  (diff total -12)
+   b: subset_code, arcsine, P_cancels               172  56  13 | 173  55  (diff total +0)
+   b: subset_code, arcsine, P_kept (min)            171  25   1 | 171  40  (diff total -15)
+   b: subset_code, arcsine, P_kept (harmonic)       171  25   1 | 171  40  (diff total -15)
+   c: data-chosen rate, uniform                     174  60  24 | 173  63  (diff total -2)
+   c: data-chosen rate, arcsine                     175  59  20 | 173  61  (diff total +0)
+   b: log_candidates, no number cost                172  43   2 | 172  44  (diff total -1)
+   b: log_symptoms, no number cost                  175  68  37 | 175  69  (diff total -1)
+   b: subset_code, no number cost                   175  88  80 | 175  88  (diff total +0)
+  R uniform planted 0.9 q10/50/90 [1.66 2.35 2.85]
+  R uniform planted 0.3 q10/50/90 [1.12 1.77 2.44]
+  R uniform planted 0.0 q10/50/90 [1.39 2.45 3.44]
+  corr(R, gain) over all links: 0.04  Spearman-like: R for gain>5: 2.32  R for gain<1: 2.49
+{'planted_out_strong': 3, 'planted_out_weak': 15, 'chance_in': 6, 'median_price_planted': 2.8518912373281005, 'median_price_unplanted': 2.8518912373281005, 'three_state': {'fitted oracle half_exp 0.05': {'strong': {'open': 12, 'closed': 0, 'not_determinable': 4}, 'weak': {'open': 3, 'closed': 1, 'not_determinable': 14}, 'unplanted': {'open': 4, 'closed': 4, 'not_determinable': 150}}, 'fitted oracle half_exp 0.25': {'strong': {'open': 13, 'closed': 2, 'not_determinable': 1}, 'weak': {'open': 3, 'closed': 9, 'not_determinable': 6}, 'unplanted': {'open': 6, 'closed': 22, 'not_determinable': 130}}, 'fitted oracle sqrt 0.05': {'strong': {'open': 12, 'closed': 0, 'not_determinable': 4}, 'weak': {'open': 3, 'closed': 1, 'not_determinable': 14}, 'unplanted': {'open': 4, 'closed': 4, 'not_determinable': 150}}, 'fitted oracle sqrt 0.25': {'strong': {'open': 13, 'closed': 2, 'not_determinable': 1}, 'weak': {'open': 3, 'closed': 8, 'not_determinable': 7}, 'unplanted': {'open': 6, 'closed': 21, 'not_determinable': 131}}, 'fitted mimic half_exp 0.05': {'strong': {'open': 12, 'closed': 0, 'not_determinable': 4}, 'weak': {'open': 2, 'closed': 0, 'not_determinable': 16}, 'unplanted': {'open': 3, 'closed': 1, 'not_determinable': 154}}, 'fitted mimic half_exp 0.25': {'strong': {'open': 13, 'closed': 2, 'not_determinable': 1}, 'weak': {'open': 3, 'closed': 5, 'not_determinable': 10}, 'unplanted': {'open': 6, 'closed': 16, 'not_determinable': 136}}, 'fitted mimic sqrt 0.05': {'strong': {'open': 12, 'closed': 0, 'not_determinable': 4}, 'weak': {'open': 2, 'closed': 0, 'not_determinable': 16}, 'unplanted': {'open': 3, 'closed': 1, 'not_determinable': 154}}, 'fitted mimic sqrt 0.25': {'strong': {'open': 13, 'closed': 2, 'not_determinable': 1}, 'weak': {'open': 3, 'closed': 4, 'not_determinable': 11}, 'unplanted': {'open': 6, 'closed': 12, 'not_determinable': 140}}, 'truth oracle half_exp 0.05': {'strong': {'open': 13, 'closed': 3, 'not_determinable': 0}, 'weak': {'open': 1, 'closed': 3, 'not_determinable': 14}, 'unplanted': {'open': 4, 'closed': 26, 'not_determinable': 128}}, 'truth oracle half_exp 0.25': {'strong': {'open': 13, 'closed': 3, 'not_determinable': 0}, 'weak': {'open': 3, 'closed': 11, 'not_determinable': 4}, 'unplanted': {'open': 6, 'closed': 43, 'not_determinable': 109}}, 'truth oracle sqrt 0.05': {'strong': {'open': 13, 'closed': 3, 'not_determinable': 0}, 'weak': {'open': 1, 'closed': 3, 'not_determinable': 14}, 'unplanted': {'open': 4, 'closed': 26, 'not_determinable': 128}}, 'truth oracle sqrt 0.25': {'strong': {'open': 13, 'closed': 3, 'not_determinable': 0}, 'weak': {'open': 3, 'closed': 9, 'not_determinable': 6}, 'unplanted': {'open': 6, 'closed': 40, 'not_determinable': 112}}, 'truth mimic half_exp 0.05': {'strong': {'open': 11, 'closed': 1, 'not_determinable': 4}, 'weak': {'open': 0, 'closed': 0, 'not_determinable': 18}, 'unplanted': {'open': 1, 'closed': 14, 'not_determinable': 143}}, 'truth mimic half_exp 0.25': {'strong': {'open': 13, 'closed': 3, 'not_determinable': 0}, 'weak': {'open': 1, 'closed': 3, 'not_determinable': 14}, 'unplanted': {'open': 3, 'closed': 16, 'not_determinable': 139}}, 'truth mimic sqrt 0.05': {'strong': {'open': 11, 'closed': 1, 'not_determinable': 4}, 'weak': {'open': 0, 'closed': 0, 'not_determinable': 18}, 'unplanted': {'open': 1, 'closed': 14, 'not_determinable': 143}}, 'truth mimic sqrt 0.25': {'strong': {'open': 13, 'closed': 3, 'not_determinable': 0}, 'weak': {'open': 1, 'closed': 2, 'not_determinable': 15}, 'unplanted': {'open': 1, 'closed': 14, 'not_determinable': 143}}}}
+{'planted_out_strong': 2, 'planted_out_weak': 15, 'chance_in': 10, 'median_price_planted': None, 'median_price_unplanted': None, 'three_state': {'fitted oracle half_exp 0.05': {'strong': {'open': 12, 'closed': 0, 'not_determinable': 4}, 'weak': {'open': 2, 'closed': 2, 'not_determinable': 14}, 'unplanted': {'open': 6, 'closed': 2, 'not_determinable': 150}}, 'fitted oracle half_exp 0.25': {'strong': {'open': 14, 'closed': 1, 'not_determinable': 1}, 'weak': {'open': 3, 'closed': 9, 'not_determinable': 6}, 'unplanted': {'open': 10, 'closed': 18, 'not_determinable': 130}}, 'fitted oracle sqrt 0.05': {'strong': {'open': 12, 'closed': 0, 'not_determinable': 4}, 'weak': {'open': 2, 'closed': 2, 'not_determinable': 14}, 'unplanted': {'open': 6, 'closed': 2, 'not_determinable': 150}}, 'fitted oracle sqrt 0.25': {'strong': {'open': 14, 'closed': 1, 'not_determinable': 1}, 'weak': {'open': 3, 'closed': 8, 'not_determinable': 7}, 'unplanted': {'open': 10, 'closed': 17, 'not_determinable': 131}}, 'fitted mimic half_exp 0.05': {'strong': {'open': 12, 'closed': 0, 'not_determinable': 4}, 'weak': {'open': 2, 'closed': 0, 'not_determinable': 16}, 'unplanted': {'open': 4, 'closed': 0, 'not_determinable': 154}}, 'fitted mimic half_exp 0.25': {'strong': {'open': 14, 'closed': 1, 'not_determinable': 1}, 'weak': {'open': 3, 'closed': 5, 'not_determinable': 10}, 'unplanted': {'open': 10, 'closed': 12, 'not_determinable': 136}}, 'fitted mimic sqrt 0.05': {'strong': {'open': 12, 'closed': 0, 'not_determinable': 4}, 'weak': {'open': 2, 'closed': 0, 'not_determinable': 16}, 'unplanted': {'open': 4, 'closed': 0, 'not_determinable': 154}}, 'fitted mimic sqrt 0.25': {'strong': {'open': 14, 'closed': 1, 'not_determinable': 1}, 'weak': {'open': 3, 'closed': 4, 'not_determinable': 11}, 'unplanted': {'open': 10, 'closed': 8, 'not_determinable': 140}}, 'truth oracle half_exp 0.05': {'strong': {'open': 14, 'closed': 2, 'not_determinable': 0}, 'weak': {'open': 0, 'closed': 4, 'not_determinable': 14}, 'unplanted': {'open': 8, 'closed': 22, 'not_determinable': 128}}, 'truth oracle half_exp 0.25': {'strong': {'open': 14, 'closed': 2, 'not_determinable': 0}, 'weak': {'open': 3, 'closed': 11, 'not_determinable': 4}, 'unplanted': {'open': 10, 'closed': 39, 'not_determinable': 109}}, 'truth oracle sqrt 0.05': {'strong': {'open': 14, 'closed': 2, 'not_determinable': 0}, 'weak': {'open': 0, 'closed': 4, 'not_determinable': 14}, 'unplanted': {'open': 8, 'closed': 22, 'not_determinable': 128}}, 'truth oracle sqrt 0.25': {'strong': {'open': 14, 'closed': 2, 'not_determinable': 0}, 'weak': {'open': 3, 'closed': 9, 'not_determinable': 6}, 'unplanted': {'open': 10, 'closed': 36, 'not_determinable': 112}}, 'truth mimic half_exp 0.05': {'strong': {'open': 12, 'closed': 0, 'not_determinable': 4}, 'weak': {'open': 0, 'closed': 0, 'not_determinable': 18}, 'unplanted': {'open': 3, 'closed': 12, 'not_determinable': 143}}, 'truth mimic half_exp 0.25': {'strong': {'open': 14, 'closed': 2, 'not_determinable': 0}, 'weak': {'open': 0, 'closed': 4, 'not_determinable': 14}, 'unplanted': {'open': 6, 'closed': 13, 'not_determinable': 139}}, 'truth mimic sqrt 0.05': {'strong': {'open': 12, 'closed': 0, 'not_determinable': 4}, 'weak': {'open': 0, 'closed': 0, 'not_determinable': 18}, 'unplanted': {'open': 3, 'closed': 12, 'not_determinable': 143}}, 'truth mimic sqrt 0.25': {'strong': {'open': 14, 'closed': 2, 'not_determinable': 0}, 'weak': {'open': 0, 'closed': 3, 'not_determinable': 15}, 'unplanted': {'open': 3, 'closed': 12, 'not_determinable': 143}}}}

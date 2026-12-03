@@ -1,0 +1,85 @@
+300 planted 0.9 n 178 gain <0.1: 8 <1: 15 <ln192=5.26: 74 median 6.84 q25-75 [ 3.65 12.98] max 53.68
+300 planted 0.3 n 155 gain <0.1: 55 <1: 94 <ln192=5.26: 147 median 0.61 q25-75 [0.   2.05] max 10.66
+300 planted 0.0 n 1587 gain <0.1: 1050 <1: 1378 <ln192=5.26: 1579 median 0.00 q25-75 [0.   0.34] max 7.21
+  strong links with gain<1 by number of other planted modules on the symptom: {2: 1, 3: 2, 4: 10, 5: 2}
+  all strong links by sharing: {0: 11, 1: 40, 2: 37, 3: 45, 4: 40, 5: 5}
+1200 planted 0.9 n 178 gain <0.1: 0 <1: 3 <ln192=5.26: 6 median 28.03 q25-75 [14.24 47.66] max 156.05
+1200 planted 0.3 n 155 gain <0.1: 27 <1: 56 <ln192=5.26: 112 median 2.10 q25-75 [0.5  5.94] max 19.33
+1200 planted 0.0 n 1587 gain <0.1: 1170 <1: 1452 <ln192=5.26: 1585 median 0.00 q25-75 [0.   0.11] max 7.37
+  strong links with gain<1 by number of other planted modules on the symptom: {4: 3}
+  all strong links by sharing: {0: 11, 1: 40, 2: 37, 3: 45, 4: 40, 5: 5}
+
+n 300 per-arm totals and range over 10 worlds: strong out | weak out | chance in
+  a: (1/2) ln P                                     31 [0-6] | 124 [6-19] |  37 [1-6]
+  b: log_candidates, uniform, P_cancels             92 [4-14] | 149 [9-23] |   2 [0-1]
+  b: log_candidates, uniform, P_kept (min)         105 [4-15] | 152 [9-23] |   0 [0-0]
+  b: log_candidates, uniform, P_kept (harmonic)    105 [4-15] | 152 [9-23] |   0 [0-0]
+  b: log_candidates, arcsine, P_cancels             89 [3-14] | 150 [9-23] |   1 [0-1]
+  b: log_candidates, arcsine, P_kept (min)         103 [4-15] | 152 [9-23] |   0 [0-0]
+  b: log_candidates, arcsine, P_kept (harmonic)    102 [4-15] | 152 [9-23] |   0 [0-0]
+  b: log_symptoms, uniform, P_cancels               50 [1-10] | 142 [7-22] |  22 [1-4]
+  b: log_symptoms, uniform, P_kept (min)            86 [3-13] | 148 [8-23] |   5 [0-1]
+  b: log_symptoms, uniform, P_kept (harmonic)       83 [3-13] | 148 [8-23] |   6 [0-1]
+  b: log_symptoms, arcsine, P_cancels               45 [1-8] | 143 [7-23] |  18 [0-4]
+  b: log_symptoms, arcsine, P_kept (min)            83 [3-13] | 148 [8-23] |   3 [0-1]
+  b: log_symptoms, arcsine, P_kept (harmonic)       82 [3-13] | 148 [8-23] |   3 [0-1]
+  b: subset_code, uniform, P_cancels                42 [1-7] | 139 [7-22] |  30 [1-6]
+  b: subset_code, uniform, P_kept (min)             90 [3-14] | 149 [9-23] |   3 [0-1]
+  b: subset_code, uniform, P_kept (harmonic)        88 [3-14] | 149 [9-23] |   5 [0-1]
+  b: subset_code, arcsine, P_cancels                41 [1-8] | 143 [7-23] |  24 [1-6]
+  b: subset_code, arcsine, P_kept (min)             86 [3-13] | 149 [8-23] |   3 [0-1]
+  b: subset_code, arcsine, P_kept (harmonic)        85 [3-13] | 148 [8-23] |   3 [0-1]
+  c: data-chosen rate, uniform                      31 [1-6] | 125 [5-20] |  63 [1-16]
+  c: data-chosen rate, arcsine                      31 [1-6] | 131 [5-22] |  57 [1-16]
+  b: log_candidates, no number cost                 74 [2-13] | 147 [8-23] |   8 [0-2]
+  b: log_symptoms, no number cost                   27 [0-6] | 121 [5-19] |  53 [1-8]
+  b: subset_code, no number cost                    19 [0-4] | 107 [4-17] | 140 [2-27]
+n 1200 per-arm totals and range over 10 worlds: strong out | weak out | chance in
+  a: (1/2) ln P                                      5 [0-3] |  97 [2-17] |  15 [0-4]
+  b: log_candidates, uniform, P_cancels             10 [0-5] | 129 [8-20] |   1 [0-1]
+  b: log_candidates, uniform, P_kept (min)          21 [0-7] | 142 [8-22] |   0 [0-0]
+  b: log_candidates, uniform, P_kept (harmonic)     21 [0-7] | 139 [8-22] |   0 [0-0]
+  b: log_candidates, arcsine, P_cancels             12 [0-5] | 130 [8-21] |   1 [0-1]
+  b: log_candidates, arcsine, P_kept (min)          21 [0-7] | 143 [8-22] |   0 [0-0]
+  b: log_candidates, arcsine, P_kept (harmonic)     21 [0-7] | 142 [8-22] |   0 [0-0]
+  b: log_symptoms, uniform, P_cancels                6 [0-4] | 103 [3-18] |   8 [0-3]
+  b: log_symptoms, uniform, P_kept (min)             9 [0-5] | 130 [8-21] |   1 [0-1]
+  b: log_symptoms, uniform, P_kept (harmonic)        8 [0-4] | 129 [8-20] |   1 [0-1]
+  b: log_symptoms, arcsine, P_cancels                6 [0-4] | 106 [4-18] |   7 [0-3]
+  b: log_symptoms, arcsine, P_kept (min)            11 [0-5] | 130 [8-21] |   1 [0-1]
+  b: log_symptoms, arcsine, P_kept (harmonic)        9 [0-5] | 130 [8-21] |   1 [0-1]
+  b: subset_code, uniform, P_cancels                 5 [0-3] |  98 [3-17] |  19 [0-6]
+  b: subset_code, uniform, P_kept (min)              7 [0-4] | 129 [8-20] |   1 [0-1]
+  b: subset_code, uniform, P_kept (harmonic)         7 [0-4] | 127 [8-19] |   1 [0-1]
+  b: subset_code, arcsine, P_cancels                 6 [0-4] |  99 [3-17] |  13 [0-4]
+  b: subset_code, arcsine, P_kept (min)              7 [0-4] | 130 [8-21] |   1 [0-1]
+  b: subset_code, arcsine, P_kept (harmonic)         7 [0-4] | 130 [8-21] |   1 [0-1]
+  c: data-chosen rate, uniform                       4 [0-2] |  95 [2-17] |  24 [0-8]
+  c: data-chosen rate, arcsine                       3 [0-2] |  96 [3-17] |  20 [0-7]
+  b: log_candidates, no number cost                  6 [0-4] | 112 [5-19] |   2 [0-2]
+  b: log_symptoms, no number cost                    3 [0-2] |  87 [1-16] |  37 [0-11]
+  b: subset_code, no number cost                     3 [0-2] |  67 [0-12] |  80 [2-14]
+
+paired comparisons over the 10 worlds (differences in planted out / chance in)
+  n=300 [b: log_candidates, uniform, P_kept (min)] minus [b: log_candidates, uniform, P_cancels]: strong: sum +13, worlds +6/-0/=4; weak: sum +3, worlds +3/-0/=7; chance: sum -2, worlds +0/-2/=8
+  n=300 [b: log_candidates, uniform, P_kept (harmonic)] minus [b: log_candidates, uniform, P_kept (min)]: strong: sum +0, worlds +0/-0/=10; weak: sum +0, worlds +0/-0/=10; chance: sum +0, worlds +0/-0/=10
+  n=300 [b: log_candidates, arcsine, P_cancels] minus [b: log_candidates, uniform, P_cancels]: strong: sum -3, worlds +0/-3/=7; weak: sum +1, worlds +1/-0/=9; chance: sum -1, worlds +1/-2/=7
+  n=300 [b: log_symptoms, arcsine, P_cancels] minus [b: log_symptoms, uniform, P_cancels]: strong: sum -5, worlds +1/-4/=5; weak: sum +1, worlds +1/-0/=9; chance: sum -4, worlds +0/-4/=6
+  n=300 [b: log_symptoms, uniform, P_cancels] minus [b: log_candidates, uniform, P_cancels]: strong: sum -42, worlds +0/-10/=0; weak: sum -7, worlds +0/-6/=4; chance: sum +20, worlds +10/-0/=0
+  n=300 [b: subset_code, uniform, P_cancels] minus [b: log_symptoms, uniform, P_cancels]: strong: sum -8, worlds +0/-4/=6; weak: sum -3, worlds +0/-2/=8; chance: sum +8, worlds +5/-0/=5
+  n=300 [a: (1/2) ln P] minus [b: log_candidates, uniform, P_cancels]: strong: sum -61, worlds +0/-10/=0; weak: sum -25, worlds +0/-9/=1; chance: sum +35, worlds +10/-0/=0
+  n=300 [a: (1/2) ln P] minus [b: log_symptoms, uniform, P_cancels]: strong: sum -19, worlds +0/-9/=1; weak: sum -18, worlds +0/-9/=1; chance: sum +15, worlds +8/-0/=2
+  n=300 [c: data-chosen rate, uniform] minus [a: (1/2) ln P]: strong: sum +0, worlds +3/-3/=4; weak: sum +1, worlds +3/-3/=4; chance: sum +26, worlds +7/-0/=3
+  n=300 [c: data-chosen rate, uniform] minus [b: subset_code, uniform, P_cancels]: strong: sum -11, worlds +0/-5/=5; weak: sum -14, worlds +0/-8/=2; chance: sum +33, worlds +8/-0/=2
+  n=300 [b: log_candidates, no number cost] minus [b: log_candidates, uniform, P_cancels]: strong: sum -18, worlds +0/-8/=2; weak: sum -2, worlds +0/-2/=8; chance: sum +6, worlds +6/-0/=4
+  n=1200 [b: log_candidates, uniform, P_kept (min)] minus [b: log_candidates, uniform, P_cancels]: strong: sum +11, worlds +5/-0/=5; weak: sum +13, worlds +7/-0/=3; chance: sum -1, worlds +0/-1/=9
+  n=1200 [b: log_candidates, uniform, P_kept (harmonic)] minus [b: log_candidates, uniform, P_kept (min)]: strong: sum +0, worlds +0/-0/=10; weak: sum -3, worlds +0/-2/=8; chance: sum +0, worlds +0/-0/=10
+  n=1200 [b: log_candidates, arcsine, P_cancels] minus [b: log_candidates, uniform, P_cancels]: strong: sum +2, worlds +2/-0/=8; weak: sum +1, worlds +1/-0/=9; chance: sum +0, worlds +0/-0/=10
+  n=1200 [b: log_symptoms, arcsine, P_cancels] minus [b: log_symptoms, uniform, P_cancels]: strong: sum +0, worlds +0/-0/=10; weak: sum +3, worlds +3/-0/=7; chance: sum -1, worlds +0/-1/=9
+  n=1200 [b: log_symptoms, uniform, P_cancels] minus [b: log_candidates, uniform, P_cancels]: strong: sum -4, worlds +0/-4/=6; weak: sum -26, worlds +0/-9/=1; chance: sum +7, worlds +6/-0/=4
+  n=1200 [b: subset_code, uniform, P_cancels] minus [b: log_symptoms, uniform, P_cancels]: strong: sum -1, worlds +0/-1/=9; weak: sum -5, worlds +0/-4/=6; chance: sum +11, worlds +5/-0/=5
+  n=1200 [a: (1/2) ln P] minus [b: log_candidates, uniform, P_cancels]: strong: sum -5, worlds +0/-4/=6; weak: sum -32, worlds +0/-10/=0; chance: sum +14, worlds +9/-0/=1
+  n=1200 [a: (1/2) ln P] minus [b: log_symptoms, uniform, P_cancels]: strong: sum -1, worlds +0/-1/=9; weak: sum -6, worlds +0/-5/=5; chance: sum +7, worlds +7/-0/=3
+  n=1200 [c: data-chosen rate, uniform] minus [a: (1/2) ln P]: strong: sum -1, worlds +0/-1/=9; weak: sum -2, worlds +1/-1/=8; chance: sum +9, worlds +5/-2/=3
+  n=1200 [c: data-chosen rate, uniform] minus [b: subset_code, uniform, P_cancels]: strong: sum -1, worlds +0/-1/=9; weak: sum -3, worlds +0/-2/=8; chance: sum +5, worlds +4/-0/=6
+  n=1200 [b: log_candidates, no number cost] minus [b: log_candidates, uniform, P_cancels]: strong: sum -4, worlds +0/-4/=6; weak: sum -17, worlds +0/-7/=3; chance: sum +1, worlds +1/-0/=9
