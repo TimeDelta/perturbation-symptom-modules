@@ -5,12 +5,17 @@ The rerun is only evidence about the rulings if its pieces do what the rulings s
 head's own form on every row once the reach step is gone (9.160 (11)); the number cost is the exact integral over a
 link's strength under the stated prior (9.160 (7)); P is counted in both of 9.160 (4)'s forms; a module's sign is
 carried forward across a change of membership (9.159 (11)); the two-head arm can form a difference within a module
-(9.159 (6), (12)); and two empty open sets count as a failure of agreement (9.159 (10)). No full run is made here.
+(9.159 (6), (12)); two empty open sets count as a failure of agreement (9.159 (10)); layer 1's joint fit runs to its
+stated criterion and records how it stopped; each arm of 9.160 (16) is fitted with the propensity its labels were made
+with; a trained fit saves the gate and the strength apart; and the page says which fits came from the results file and
+what each time covers. No full run is made here.
 """
 from __future__ import annotations
 
 import math
+from argparse import Namespace
 from dataclasses import replace
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -29,11 +34,14 @@ from experiments.run_planted_head_checks_rerun import (
     best_jaccard_match,
     carried_signs,
     cost_weight,
+    evidenced_negatives_propensity,
     fit_attention_rerun,
     fit_trained_links,
     fixed_channel_expansion,
     flip_signs_and_centroid,
     head_form_loss,
+    joint_fit,
+    job_key,
     kept_by_price,
     label_count_p,
     label_counts_on_reaching_rows,
@@ -44,6 +52,7 @@ from experiments.run_planted_head_checks_rerun import (
     perturbation_sources,
     planted_activation_parameters,
     restart_agreement,
+    run_time_text,
     schedule_agreement,
     signs_against_centroid,
     strength_grid,
@@ -85,6 +94,20 @@ def test_the_heads_form_at_the_true_parameters_gives_the_planted_loss():
     planted_loss = entry_loss(lw.symptom_probability[train].double(), lw.symptom_labels[train].double())
     assert float(truth_loss) == pytest.approx(float(planted_loss), rel=1e-5)
     assert set(np.unique(lw.planted_strength)) <= {0.0, 0.3, 0.9}  # 9.159 (2)
+
+
+def test_the_joint_fit_runs_to_its_criterion_and_records_how_it_stopped():
+    lw = link_world(0, 100, 50, SMALL_WORLD, LinkRerunSettings())
+    train = slice(0, 50)
+    num_symptoms = lw.planted_strength.shape[1]
+    truth = {"scale": lw.true_scale.double(), "bias": lw.true_bias.double(), "links": torch.from_numpy(lw.planted_strength).double(),
+             "leak_cost": torch.full((num_symptoms,), -math.log1p(-lw.leak), dtype=torch.float64)}
+    module_value, labels = lw.world.planted_value[train], lw.symptom_labels[train]
+    capped = joint_fit(module_value, labels, truth, iterations=5)
+    assert capped["stop"] == "cap" and not capped["converged"] and capped["iterations"] == 5
+    fitted = joint_fit(module_value, labels, truth, window=20)
+    assert fitted["converged"] and fitted["stop"] in ("loss change", "L-BFGS-B convergence") and fitted["iterations"] > 5
+    assert fitted["loss"] <= capped["loss"] + 1e-9
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -141,6 +164,23 @@ def test_the_subset_code_keeps_links_while_the_next_ones_code_length_is_paid():
     assert kept_by_price(PriceArm("original"), gains, {}, {}, 100).sum() == 1  # (1/2) ln 100 = 2.30
 
 
+def test_each_evidenced_negatives_arm_is_fitted_with_the_propensity_its_labels_were_made_with():
+    """9.160 (16)'s arm: a yes is labelled when assessed (eps) or else with propensity c, so treating the evidenced
+    negatives as unlabelled leaves a yes labelled with eps + (1 - eps) c, and that arm is fitted with it."""
+    settings = LinkRerunSettings()
+    c = settings.label_propensity
+    for eps in settings.assessment_rates:
+        assert evidenced_negatives_propensity(True, eps, c) == c
+        assert evidenced_negatives_propensity(False, eps, c) == pytest.approx(eps + (1 - eps) * c)
+    assert evidenced_negatives_propensity(False, 0.1, 0.5) == pytest.approx(0.55)
+    assert evidenced_negatives_propensity(False, 0.3, 0.5) == pytest.approx(0.65)
+    lw = link_world(0, 400, 400, SMALL_WORLD, settings)  # the labelled share of the yes labels, as the world draws them
+    yes = lw.symptom_labels > 0.5
+    for eps in settings.assessment_rates:
+        share = float((lw.observations[eps][yes] == 1).double().mean())
+        assert share == pytest.approx(evidenced_negatives_propensity(False, eps, c), abs=0.03)
+
+
 def test_every_schedule_ends_at_the_full_cost_and_none_starts_there():
     epochs = 400
     for schedule in SCHEDULES:
@@ -177,6 +217,12 @@ def test_a_short_trained_fit_records_both_values_of_every_link_and_its_stability
         assert np.all(test_time[~open_mask] == 0) and np.all(test_time[open_mask] >= 0)  # the values are rounded to 4 places
         assert np.all(expected >= 0) and np.all(expected <= 1)
         assert result["epochs_since_last_change"] >= 0 and result["switches_per_epoch_after_burn_in"] is not None
+        # the gate and the strength saved apart: the expected link is the expected gate times the strength
+        expected_gate = np.array(result["expected_gate_values"])
+        strength = np.ones_like(expected_gate) if result["strength_values"] is None else np.array(result["strength_values"])
+        assert (result["strength_values"] is None) == (form == "gate")
+        assert np.allclose(expected_gate * strength, expected, atol=2e-4)
+        assert np.allclose(np.array(result["test_time_gate_values"]) * strength, test_time, atol=2e-4)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -295,3 +341,15 @@ def test_the_page_counts_the_unfinished_fits_by_layer_and_size():
     assert text.startswith("4 of the 776 fits")
     assert "check B at 1200 training perturbations, 1; layer 1 at 300 training perturbations, 1; layer 2 at 300 training perturbations, 2" in text
     assert text.endswith("Stopped at the time limit.")
+
+
+def test_the_page_says_which_fits_came_from_the_results_file_and_what_each_time_covers():
+    runs = [{"job": ["static", 0, 300], "seconds": 40.0}, {"job": ["static", 1, 300], "seconds": 60.0},
+            {"job": ["attention", "attention_as_ruled", "flipped", 0.0, 300, 0], "seconds": 5.0}]
+    arguments = Namespace(results=Path("data/cache/x.jsonl"), workers=4, render_only=False)
+    text = run_time_text(arguments, 70.0, runs, {job_key(("static", 0, 300)), job_key(("static", 1, 300))})
+    assert text.startswith("Of the 3 fits on this page, 2 were fitted in this run and 1 were taken from `data/cache/x.jsonl`")
+    assert "70 s of wall time with 4 workers, covering this run only and so only its 2 fits" in text
+    assert text.endswith("100 s for the fits of this run, 5 s for those from the results file, 105 s in all.")
+    rendered = run_time_text(Namespace(results=Path("data/cache/x.jsonl"), workers=4, render_only=True), None, runs, set())
+    assert "0 were fitted in this run and 3 were taken" in rendered and "is not recorded with them" in rendered
