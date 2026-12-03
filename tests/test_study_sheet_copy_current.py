@@ -6,8 +6,9 @@ them; "add the guard test please". The checks are experiments/check_study_sheet_
 registered diagram and record has its PNG in docs/study_sheet_figures/, shown once in the copy, rendered from the
 source saved in docs/study_sheet_figures/sources/ (scripts/study_sheet/render_figures.mjs records which source in
 rendered_from.json), that source is the one stamped, nothing in the figures or sources belongs to no entry, and the copy
-was exported at or after the doc revision of every stamp. What none of this can see is the doc itself, so a change
-made in the doc and never saved or stamped is left to the rule in CLAUDE.md (Documents).
+was exported at or after the doc revision of every stamp. What none of this can see is the doc itself: a diagram a
+session edits there is held to the copy by the Stop hook .claude/hooks/study_sheet_edit_guard.py
+(tests/test_study_sheet_edit_hook.py), and an edit made outside these sessions only by the rule in CLAUDE.md.
 """
 from __future__ import annotations
 

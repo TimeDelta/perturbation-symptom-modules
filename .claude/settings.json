@@ -21,6 +21,16 @@
             "statusMessage": "Running the test suite once, because the code changed"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/study_sheet_edit_guard.py\" check",
+            "timeout": 60,
+            "statusMessage": "Checking that study-sheet diagrams edited this session are in the copy on main"
+          }
+        ]
       }
     ],
     "SubagentStop": [
@@ -46,6 +56,16 @@
             "asyncRewake": true,
             "timeout": 120,
             "statusMessage": "Checking the documents against the register, the manifests and the git log"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*Claude_Docs__(read|update|batch)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/study_sheet_edit_guard.py\" record",
+            "timeout": 30
           }
         ]
       }

@@ -39,7 +39,9 @@ passage carries that revision. tests/test_study_sheet_copy_current.py fails whil
 the copy, a figure was rendered from another source than the one stamped (docs/study_sheet_figures/rendered_from.json
 records what each PNG was rendered from), the saved source differs from the one stamped, a figure or source belongs to
 no entry, or the copy was exported at a revision older than an entry's stamp. What the test cannot see is the doc
-itself: a change made in the doc and never saved or stamped is caught only by the rule in CLAUDE.md (Documents).
+itself: a diagram a session edits in the doc is held to the copy by the Stop hook
+.claude/hooks/study_sheet_edit_guard.py, and an edit made outside these sessions only by the rule in CLAUDE.md
+(Documents).
 
 Usage:
   PYTHONPATH=. python experiments/check_study_sheet_diagrams.py                          # report what is out of date

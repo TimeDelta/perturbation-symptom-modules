@@ -308,8 +308,10 @@ a session starts works this way, and its brief says so:
   made or changed names its file in `docs/study_sheet_figures/`. The owner then asked for a guard ("add the guard test
   please"): `tests/test_study_sheet_copy_current.py` fails while a registered diagram has no PNG in the copy, a PNG was
   rendered from another source than the one stamped, or the copy was exported before a stamp's doc revision. The
-  steps and tools are in `docs/documentation_process.md`; the test cannot see the doc, so a doc change never saved or
-  stamped rests on this rule alone.
+  steps and tools are in `docs/documentation_process.md`. The test cannot see the doc, so on the owner's "yes, add the
+  hook please" a Stop hook, `.claude/hooks/study_sheet_edit_guard.py`, holds a turn open once while a diagram the
+  session edited or created in the doc is not, as the doc now holds it, the source stamped on `main`. Edits made
+  outside these sessions (the owner's own, in the app) and edits to the prose rest on this rule alone.
 - **Layout defects in the owner's docs and artifacts are fixed without asking** (the owner, 2 December 2026: "feel
   free to just fix things like text running over a box in the future", and on the scope: "yes, all docs and
   artifacts"). A defect of drawing alone (words running over a box's border or cut off at the frame's edge, labels

@@ -220,7 +220,12 @@ state is on a machine's disk and is read there (`bash scripts/resume_jobs.sh --s
   `tests/test_study_sheet_copy_current.py` then fails while a registered diagram or record has no PNG shown once in
   the copy, its PNG was rendered from another source than the one stamped or changed after rendering, the saved
   source differs from the one stamped, a figure or source belongs to no entry, or the copy was exported at a revision
-  older than a stamp. It cannot see the doc: a change made there and never saved or stamped rests on the rule alone.
+  older than a stamp. It cannot see the doc, so a Stop hook does what it can there (the owner, 3 December 2026: "yes,
+  add the hook please"): `.claude/hooks/study_sheet_edit_guard.py` logs every study-sheet widget a session publishes
+  or creates through the docs connector and the source of every widget read, and at the end of a turn blocks the stop
+  once while a widget edited in that session has not been read since, or its source as read is not the one main
+  stamps; a second stop goes through with a warning, so a turn that has to wait is never trapped. Edits made outside
+  these sessions (the owner's own, in the app) and edits to the prose rest on the rule alone.
 - Who each open decision waits on is kept the same way (since 2 December 2026, when the owner asked how many open
   decisions are left and chose a badge in the repository, with the rows sorted first). `configs/decision_status.json`
   gives every open row of `docs/open_decisions.md` one class, "owner", "session", "external" or "record", with a
