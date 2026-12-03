@@ -46,3 +46,12 @@ to `growth-check-9161-wip`, never to `main`.
   `tests/test_documentation_process.py`: the status page and the file index are out of date (regenerated after the
   run); the rest passed. Registered this log in `configs/documentation_registry.json`. Next: commit the work in
   progress, push it to `growth-check-9161-wip`, and launch the full run in the background.
+- 2026-12-03, step 6. Committed the work in progress as `f8ffbd1` and pushed it to `growth-check-9161-wip`. Launched
+  the full run at about 14:30 (`PYTHONPATH=. python experiments/run_planted_growth_check.py --workers 4`: World 1 at
+  noise 0.5, 1, 2, n 30, 100, 300, 1000, column correlation 0, 0.5, 0.9; World 2 at kappa 1, 2, 4 and 300 and 1000
+  training perturbations; seeds 0, 1, 2; 5 resamples; 108 + 18 worlds), its log in the session's scratchpad
+  (`growth9161/full_run.log`). The stamp is read before the run, so this log's appends do not mark it dirty. Next:
+  wait for the run, then regenerate the status page and the file index and run the full suite.
+- 2026-12-03, step 7. Stopped that run after 16 s: the log append of step 6 was written while the run was still
+  importing, before its stamp is read, so the stamp could have said "-dirty". Committing this log and relaunching,
+  with no tracked file touched until the stamp has been read.
