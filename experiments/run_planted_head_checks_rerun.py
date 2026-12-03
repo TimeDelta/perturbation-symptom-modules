@@ -53,7 +53,9 @@ Check A, the links (9.158 (16), 9.159 (2), (8) to (10), (16), (17); 9.160 (1) to
   open sets of restarts on one world, a pair of empty sets counting as a failure; secondary, the levelling of the
   deterministic objective and of the predictions over the final epochs. Both values of every link (9.159 (16)): the
   test-time value (Louizos et al.'s estimator) and the expected value (the mean of the training gate distribution),
-  with the open set's precision and recall under each.
+  with the open set's precision and recall under each; in gate_times_strength each is the gate's value times the
+  strength, so a cut-off on the expected value is not comparable between the forms, and each fit also saves the
+  gate's two values and the strength apart.
 
   Prices (nats inside the script; 1 bit = ln 2 nats), each charged on the expected number of open links in training
   (the L0 expectation of HardConcreteNodeGate), and on the test-time open links in the deterministic objective:
@@ -81,7 +83,9 @@ Check A, the links (9.158 (16), 9.159 (2), (8) to (10), (16), (17); 9.160 (1) to
         link's strength.
     (c) `data_chosen` (9.160 (13)): one open rate pi for every candidate link, re-estimated each epoch as the expected
         open share (in layer 1, by EM over the links' evidence, the weak-links pass's "alike" arm), a choice cost of
-        ln((1 - pi) / pi) per open link, and the number cost under the uniform prior with P cancelling.
+        ln((1 - pi) / pi) per open link, and the number cost under the uniform prior with P cancelling. In training its
+        derivative per open link is the subset code's under the same prior and P reading, to within psi(M - k + 1) -
+        psi(k + 1) against ln((M - k) / k), so in layer 2 the two are one arm; both are kept.
   Module numbers (9.160 (8)): a module's scale and bias pay the number cost only, with P the training perturbations
   that reach the module under P_kept and no choice cost; a normal prior of sd 10 on each. In training this cost is
   held fixed within an epoch with no gradient and does not involve a gate, so it is a constant that cannot move the
@@ -91,8 +95,10 @@ Check A, the links (9.158 (16), 9.159 (2), (8) to (10), (16), (17); 9.160 (1) to
   positive, a no an evidenced negative); otherwise a yes is labelled positive with propensity c and a no stays
   unlabelled. The likelihood, c known, is log p for a positive, log(1 - p) for an evidenced negative and
   log(1 - c p) for an unlabelled pair. Two arms, evidenced negatives used or treated as unlabelled, at c = 0.5 and eps
-  0.1 and 0.3; measured as the planted links kept when at most 0, 2 or 5 chance links per world are admitted, by how
-  many other planted modules share the link's symptom.
+  0.1 and 0.3; each is fitted with the propensity that matches how its labels were made: c where the evidenced
+  negatives are used, and eps + (1 - eps) c where they are treated as unlabelled, an assessed yes being labelled
+  whatever c (`evidenced_negatives_propensity`). Measured as the planted links kept when at most 0, 2 or 5 chance
+  links per world are admitted, by how many other planted modules share the link's symptom.
 
 Check B, the attention (9.158 (14), (17), (18); 9.159 (4) to (7), (11) to (15))
   World: build_world's world (four modules of each of its eight kinds), the four least_moved modules of the 1 December
@@ -225,7 +231,7 @@ class LinkRerunSettings:
     burn_in_fraction: float = 0.6  # every schedule is at the full cost by half the epochs
     levelling_window: int = 40
     initial_strength_logit: float = 2.0  # gate_times_strength: strength about 0.88, near the gate form's start
-    label_propensity: float = 0.5  # 9.160 (16)'s arm: c
+    label_propensity: float = 0.5  # 9.160 (16)'s arm: c (the arm treating evidenced negatives as unlabelled fits eps + (1 - eps) c)
     assessment_rates: tuple = (0.1, 0.3)  # 9.160 (16)'s arm: eps
 
 
@@ -460,7 +466,9 @@ BASE_TRAINED_ARM = PriceArm("ruled", "log_candidates", "uniform", "P_cancels")  
 
 
 def trained_price_arms() -> list[PriceArm]:
-    """The price arms of layer 2: the reference of the sweeps, and each reading varied from it one at a time."""
+    """The price arms of layer 2: the reference of the sweeps, and each reading varied from it one at a time. The
+    subset-code arm and the data-chosen arm are one arm in training, their derivatives per link agreeing to within the
+    difference between psi and ln (SAME_ARM_IN_TRAINING_TEXT); both are kept."""
     return [BASE_TRAINED_ARM,
             PriceArm("original"),
             replace(BASE_TRAINED_ARM, choice="log_symptoms"),
@@ -505,9 +513,22 @@ def head_form_loss(module_value: Tensor, labels: Tensor, scale: Tensor, bias: Te
     return entry_loss(probability, labels)
 
 
-def joint_fit(module_value: Tensor, labels: Tensor, start: dict, iterations: int = 2000, free_links: bool = True) -> dict:
+JOINT_FIT_TOLERANCE = 1e-3  # nats: the joint fit stops when the loss falls by less than this ...
+JOINT_FIT_WINDOW = 1000  # ... over this many L-BFGS-B iterations
+JOINT_FIT_CAP = 100_000  # iterations; four fits of a probe on 3 December 2026 stopped after 10,871 to 23,445
+
+
+def joint_fit(module_value: Tensor, labels: Tensor, start: dict, iterations: int = JOINT_FIT_CAP, free_links: bool = True,
+              tolerance: float = JOINT_FIT_TOLERANCE, window: int = JOINT_FIT_WINDOW) -> dict:
     """The scales, biases, links (bounded to [0, 1]) and leaks of the head's form fitted jointly by L-BFGS-B; with
-    free_links False the links are held at the start's (the weak-links pass's set-up, `check_oracle.py`)."""
+    free_links False the links are held at the start's (the weak-links pass's set-up, `check_oracle.py`).
+
+    The fit runs until its loss falls by less than `tolerance` nats over the last `window` iterations, or until L-BFGS-B
+    stops by its own rules (no further reduction at machine precision, ftol 0; every projected gradient component below
+    1e-6), with `iterations` as the cap. Returns, beside the fit, the iterations, whether it converged (stopped by the
+    criterion or L-BFGS-B's own convergence, not by the cap or a failed line search) and why it stopped. Until 3
+    December 2026 the fit stopped at 2000 iterations (ftol 1e-11, gtol 1e-6), and 39 of the 40 fits of the two starts in
+    the run at commit 9fa9515 stopped there."""
     module_value, labels = module_value.double(), labels.double()
     num_modules, num_symptoms = start["links"].shape
     held_links = start["links"].double()
@@ -528,11 +549,21 @@ def joint_fit(module_value: Tensor, labels: Tensor, start: dict, iterations: int
         loss.backward()
         return loss.item(), tensor.grad.numpy()
 
-    result = minimize(loss_and_gradient, x0, jac=True, method="L-BFGS-B", bounds=bounds,
-                      options={"maxiter": iterations, "ftol": 1e-11, "gtol": 1e-6})
+    losses = []
+
+    def stop_when_level(intermediate_result) -> None:
+        losses.append(float(intermediate_result.fun))
+        if len(losses) > window and losses[-1 - window] - losses[-1] < tolerance:
+            raise StopIteration
+
+    result = minimize(loss_and_gradient, x0, jac=True, method="L-BFGS-B", bounds=bounds, callback=stop_when_level,
+                      options={"maxiter": iterations, "maxfun": 4 * iterations, "ftol": 0.0, "gtol": 1e-6})
     scale, bias, links, leak_cost = unpack(torch.from_numpy(result.x))
+    # status 99: the callback's criterion; 0: L-BFGS-B's own convergence; 1: the cap; 2: a failed line search
+    stop = {99: "loss change", 0: "L-BFGS-B convergence", 1: "cap"}.get(int(result.status), "abnormal")
     return {"loss": float(result.fun), "scale": scale, "bias": bias, "links": links, "leak_cost": leak_cost,
-            "iterations": int(result.nit)}
+            "iterations": int(result.nit), "converged": stop in ("loss change", "L-BFGS-B convergence"), "stop": stop,
+            "message": str(result.message)}
 
 
 def symptom_negative_log_likelihood(x: np.ndarray, free: np.ndarray, fixed_links: np.ndarray, activation: np.ndarray,
@@ -586,6 +617,19 @@ def positive_unlabelled_rows(code: np.ndarray, use_evidenced_negatives: bool) ->
     if use_evidenced_negatives:
         return positive, evidenced, unlabelled
     return positive, np.zeros_like(evidenced), unlabelled + evidenced
+
+
+def evidenced_negatives_propensity(use_evidenced_negatives: bool, assessment_rate: float, label_propensity: float) -> float:
+    """The propensity each arm of 9.160 (16) is fitted with, the one that matches how its labels were made. A yes is
+    labelled positive when assessed (eps) or, if not, with propensity c. Using the evidenced negatives, the pairs left
+    unlabelled are the unassessed ones, labelled with c: P(positive) = p (eps + (1 - eps) c), P(evidenced negative) =
+    eps (1 - p), P(unlabelled) = (1 - eps)(1 - c p), so c is the propensity. Treating the evidenced negatives as
+    unlabelled, P(positive) = p (eps + (1 - eps) c) and P(not positive) = 1 - (eps + (1 - eps) c) p, so the propensity
+    is eps + (1 - eps) c (0.55 and 0.65 at c = 0.5 and eps 0.1 and 0.3). Until the correction of 3 December 2026 the
+    second arm was fitted with c (the page at commit 9fa9515, which the Fable reading of that day read)."""
+    if use_evidenced_negatives:
+        return label_propensity
+    return assessment_rate + (1.0 - assessment_rate) * label_propensity
 
 
 def profile_gains(activation: np.ndarray, rows_per_symptom: list, start_links: np.ndarray, start_leak_cost: np.ndarray,
@@ -764,14 +808,20 @@ def static_layer(seed: int, num_training: int, largest_training_size: int, world
     from_neutral = joint_fit(module_value, labels, neutral)
     old_labels = lw.labels_with_reach_step[train].double()
     old_planted_loss = float(entry_loss(lw.probability_with_reach_step[train].double(), old_labels))
+    links_held = joint_fit(module_value, labels, truth, free_links=False)
+    with_reach_step = joint_fit(module_value, old_labels, truth)
+    with_reach_step_links_held = joint_fit(module_value, old_labels, truth, free_links=False)
     representability = {
         "planted_loss": planted_loss, "head_form_at_truth_loss": truth_loss,
         "joint_fit_from_truth_loss": from_truth["loss"], "joint_fit_from_neutral_loss": from_neutral["loss"],
-        "links_held_fit_from_truth_loss": joint_fit(module_value, labels, truth, free_links=False)["loss"],
+        "links_held_fit_from_truth_loss": links_held["loss"],
         "with_reach_step_planted_loss": old_planted_loss,
-        "with_reach_step_joint_fit_from_truth_loss": joint_fit(module_value, old_labels, truth)["loss"],
-        "with_reach_step_links_held_fit_from_truth_loss": joint_fit(module_value, old_labels, truth, free_links=False)["loss"],
+        "with_reach_step_joint_fit_from_truth_loss": with_reach_step["loss"],
+        "with_reach_step_links_held_fit_from_truth_loss": with_reach_step_links_held["loss"],
     }
+    joint_fit_convergence = {name: {key: fitted[key] for key in ("iterations", "converged", "stop")}
+                             for name, fitted in (("from_truth", from_truth), ("from_neutral", from_neutral), ("links_held", links_held),
+                                                  ("with_reach_step", with_reach_step), ("with_reach_step_links_held", with_reach_step_links_held))}
 
     fit = from_truth if from_truth["loss"] <= from_neutral["loss"] else from_neutral
     activation = torch.sigmoid(fit["scale"] * module_value + fit["bias"])
@@ -829,19 +879,25 @@ def static_layer(seed: int, num_training: int, largest_training_size: int, world
         code = lw.observations[eps][train].numpy()
         for use in (True, False):
             key = f"eps {eps:g}, evidenced negatives {'used' if use else 'as unlabelled'}"
+            propensity = evidenced_negatives_propensity(use, eps, settings.label_propensity)
             gain_pu, _, _, _ = profile_gains(activation_np, [positive_unlabelled_rows(code[:, s], use) for s in range(num_symptoms)],
-                                             fit["links"].numpy(), fit["leak_cost"].numpy(), settings.label_propensity)
+                                             fit["links"].numpy(), fit["leak_cost"].numpy(), propensity)
             evidenced[key] = {str(c): int(kept_at_chance(gain_pu, planted, c).sum()) for c in (0, 2, 5)}
             evidenced_by_sharing[key] = by_sharing(kept_at_chance(gain_pu, planted, 2), planted, others_on_symptom)
             evidenced[key]["evidenced_negatives"] = int((code == -1).sum())
+            evidenced[key]["propensity"] = propensity
     return {
         "layer": "static", "seed": seed, "num_training": num_training,
         "planted_strong": int((lw.planted_strength == STRONG_LINK).sum()), "planted_weak": int((lw.planted_strength == WEAK_LINK).sum()),
         "unplanted": int((~planted).sum()), "representability": representability,
         "joint_fit_iterations": [from_truth["iterations"], from_neutral["iterations"]],
+        "joint_fit_convergence": joint_fit_convergence,
         "number_cost_median_planted": {prior: float(value[torch.from_numpy(planted)].median()) for prior, value in number.items()},
         "number_cost_median_unplanted": {prior: float(value[torch.from_numpy(~planted)].median()) for prior, value in number.items()},
         "gain_planted_below_0_1": int((gains[planted] < 0.1).sum()), "gain_planted_below_1": int((gains[planted] < 1).sum()),
+        "gain_planted_below_by_strength": {threshold: {name: int((gains[lw.planted_strength == strength] < float(threshold)).sum())
+                                                       for name, strength in (("strong", STRONG_LINK), ("weak", WEAK_LINK))}
+                                           for threshold in ("0.1", "1")},
         "best_chance_gain": float(gains[~planted].max()),
         "arms": arms, "evidenced_negatives": evidenced, "evidenced_negatives_by_sharing": evidenced_by_sharing,
         "module_number_cost": module_number_costs(module_value, labels, fit, module_reached.sum(dim=0)),
@@ -1037,6 +1093,10 @@ def fit_trained_links(lw: LinkWorld, link_form: str, start: str, schedule: str, 
         test_value = planted_function_values(world, test, test_members)
         test_activation = head.activation(test_value)
         test_time, expected = head.test_time_links(), head.expected_links()
+        # the gate and the strength apart, so that the expected gate alone can be read off for gate_times_strength,
+        # whose expected link is the product (saved from 3 December 2026; the fits cached before then lack them)
+        expected_gate, test_time_gate = head.link_gate.expected_gate(), head.link_gate.louizos_test_time_gate()
+        link_strength = head.strength() if link_form == "gate_times_strength" else None
         probability_test_time = head.symptom_probability(test_activation, test_time)
         probability_expected = head.symptom_probability(test_activation, expected)
     strength = lw.planted_strength
@@ -1050,6 +1110,8 @@ def fit_trained_links(lw: LinkWorld, link_form: str, start: str, schedule: str, 
         "open_expected_above_half": open_set_quality((expected > EXPECTED_OPEN_THRESHOLD).numpy(), strength),
         "open_links": [[int(k), int(s)] for k, s in zip(*np.nonzero((test_time > 0).numpy()))],
         "test_time_values": test_time.numpy().round(4).tolist(), "expected_values": expected.numpy().round(4).tolist(),
+        "expected_gate_values": expected_gate.numpy().round(4).tolist(), "test_time_gate_values": test_time_gate.numpy().round(4).tolist(),
+        "strength_values": None if link_strength is None else link_strength.numpy().round(4).tolist(),
         "fractional_test_time_links": int(((test_time > 0) & (test_time < 1)).sum()) if link_form == "gate" else None,
         "auroc_test_time": mean_auroc(probability_test_time, test_labels, strength > 0),
         "auroc_expected": mean_auroc(probability_expected, test_labels, strength > 0),
@@ -1356,6 +1418,8 @@ def fit_attention_rerun(aw: AttentionWorld, arm: str, churn_rate: float, num_tra
             channels, reached, member_type, _ = gathered_channels(test_block, members)
             weight, value = model.weights_and_values(channels, reached, member_type, signs)
             readings[draw] = (members, signs, match, reached, weight, value, model.activation_logit(weight, value))
+        # 0 by construction once the flip has settled: the test signs are taken against the last epoch's centroid, and
+        # the last epoch's signs are signs against it; kept in the record and not put on the page (3 December 2026)
         test_reversed = module_reversals(readings["churned"][1], readings["churned"][0], previous_signs, last_members, readings["churned"][2])
         probability = model.symptom_probability(readings["churned"][6])
     members, signs, _, reached, weight, value, logit = readings["churned"]
@@ -1539,8 +1603,12 @@ def render_static(runs: list[dict], sizes: list[int]) -> list[str]:
         lines.append(f"| {size} | {gap('head_form_at_truth_loss')} | {gap('links_held_fit_from_truth_loss')} | {gap('joint_fit_from_truth_loss')} "
                      f"| {gap('joint_fit_from_neutral_loss')} | {gap('with_reach_step_links_held_fit_from_truth_loss', 'with_reach_step_planted_loss')} "
                      f"| {gap('with_reach_step_joint_fit_from_truth_loss', 'with_reach_step_planted_loss')} |")
+    lines += render_joint_fit_convergence(runs, sizes)
     lines += ["", "### What the links are worth in that fit", "",
-              "| training perturbations | planted 0.9 / 0.3 links | planted links gaining under 0.1 nat / under 1 nat | best chance link's gain, mean (greatest) | median number cost R, planted / unplanted: uniform | arcsine |",
+              "Planted links gaining under 0.1 nat or under 1 nat: all planted links, then in brackets the 0.9 links; the 0.3 "
+              "links. These worlds plant links of 0.9 and of 0.3 (9.159 (2)), so the total mixes the two strengths and is "
+              "not comparable with a count over links of one strength; the split gives each.", "",
+              "| training perturbations | planted 0.9 / 0.3 links | planted links gaining under 0.1 nat / under 1 nat: all (0.9; 0.3) | best chance link's gain, mean (greatest) | median number cost R, planted / unplanted: uniform | arcsine |",
               "|---|---|---|---|---|---|"]
     for size in sizes:
         cell = [run for run in runs if run["num_training"] == size]
@@ -1548,8 +1616,14 @@ def render_static(runs: list[dict], sizes: list[int]) -> list[str]:
             continue
         best = [run["best_chance_gain"] for run in cell]
         median = lambda key, prior: np.mean([run[key][prior] for run in cell])
+        def below(threshold: str, total_key: str) -> str:
+            total = sum(run[total_key] for run in cell)
+            if not all("gain_planted_below_by_strength" in run for run in cell):
+                return f"{total} (by strength not recorded)"
+            strong, weak = (sum(run["gain_planted_below_by_strength"][threshold][name] for run in cell) for name in ("strong", "weak"))
+            return f"{total} ({strong}; {weak})"
         lines.append(f"| {size} | {sum(run['planted_strong'] for run in cell)} / {sum(run['planted_weak'] for run in cell)} "
-                     f"| {sum(run['gain_planted_below_0_1'] for run in cell)} / {sum(run['gain_planted_below_1'] for run in cell)} "
+                     f"| {below('0.1', 'gain_planted_below_0_1')} / {below('1', 'gain_planted_below_1')} "
                      f"| {np.mean(best):.2f} ({max(best):.2f}) | {median('number_cost_median_planted', 'uniform'):.2f} / {median('number_cost_median_unplanted', 'uniform'):.2f} "
                      f"| {median('number_cost_median_planted', 'arcsine'):.2f} / {median('number_cost_median_unplanted', 'arcsine'):.2f} |")
     lines += ["", "### Every price arm (9.160 (1) to (8), (13))", "",
@@ -1602,8 +1676,49 @@ def render_static(runs: list[dict], sizes: list[int]) -> list[str]:
                 total_bin = sum(run["evidenced_negatives_by_sharing"][key][bin_name][1] for run in cell)
                 sharing.append(f"{kept_bin} of {total_bin}")
             label = "observed yes or no (reference)" if key == "observed" else key
+            propensities = {run["evidenced_negatives"][key].get("propensity") for run in cell}
+            if key != "observed" and len(propensities) == 1 and None not in propensities:
+                label += f", fitted with propensity {propensities.pop():g}"
             lines.append(f"| {size} | {label} | {' / '.join(map(str, kept))} | {negatives if key != 'observed' else 'n/a'} | " + " | ".join(sharing) + " |")
     lines += render_determinability(runs, sizes)
+    return lines
+
+
+JOINT_FITS = (("from_truth", "everything fitted, from the truth"), ("from_neutral", "everything fitted, from a neutral start"),
+              ("links_held", "links held"), ("with_reach_step_links_held", "1 December world: links held"),
+              ("with_reach_step", "1 December world: everything fitted"))
+
+
+def render_joint_fit_convergence(runs: list[dict], sizes: list[int]) -> list[str]:
+    """How each joint fit of layer 1 stopped: the fits that reached the cap, of all, and the iterations taken."""
+    recorded = [run for run in runs if "joint_fit_convergence" in run]
+    lines = ["", f"Convergence of these joint fits (L-BFGS-B, stopped when the loss falls by less than {JOINT_FIT_TOLERANCE:g} nats "
+             f"over {JOINT_FIT_WINDOW} iterations, or by L-BFGS-B's own convergence, with a cap of {JOINT_FIT_CAP} iterations; "
+             "\"Choices the session made\"): the fits that reached the cap or stopped on a failed line search, of the fits, and "
+             "the iterations taken (least to greatest). The layer is read at the better of the fits from the truth and from "
+             "the neutral start.", ""]
+    if len(recorded) < len(runs):
+        lines += [f"{len(runs) - len(recorded)} of the {len(runs)} layer-1 fits on this page were made before convergence was "
+                  "recorded and are not counted here.", ""]
+    if not recorded:
+        return lines
+    lines += ["| training perturbations | " + " | ".join(label for _, label in JOINT_FITS) + " |", "|---" * (1 + len(JOINT_FITS)) + "|"]
+    for size in sizes:
+        cell = [run["joint_fit_convergence"] for run in recorded if run["num_training"] == size]
+        if not cell:
+            continue
+        cells = []
+        for name, _ in JOINT_FITS:
+            records = [record[name] for record in cell]
+            capped = sum(record["stop"] == "cap" for record in records)
+            abnormal = sum(record["stop"] == "abnormal" for record in records)
+            iterations = [record["iterations"] for record in records]
+            cells.append(f"{capped} at the cap" + (f", {abnormal} failed line search" if abnormal else "")
+                         + f" of {len(records)}; {min(iterations)} to {max(iterations)}")
+        lines.append(f"| {size} | " + " | ".join(cells) + " |")
+    every = [record[name] for run in recorded for record in [run["joint_fit_convergence"]] for name, _ in JOINT_FITS]
+    lines += ["", f"In all, {sum(record['stop'] == 'cap' for record in every)} of the {len(every)} joint fits reached the cap "
+              f"and {sum(not record['converged'] for record in every)} did not converge."]
     return lines
 
 
@@ -1692,13 +1807,41 @@ def three_state_rows(cell: list[dict], form: str, cutoff: float) -> list[str]:
     return lines
 
 
+SAME_ARM_IN_TRAINING_TEXT = (
+    f"In training, `{replace(BASE_TRAINED_ARM, choice='subset_code').name}` and `{PriceArm('data_chosen', None, 'uniform', 'P_cancels').name}` "
+    "are one arm, not two readings: both charge R under the uniform prior with P cancelling, and the subset code's "
+    "derivative in the expected open count k, d/dk ln C(M, k) = psi(M - k + 1) - psi(k + 1), is the data-chosen rate's "
+    "ln((1 - pi) / pi) at pi = k / M (formed once per epoch) to within 0.1 nat while 5 or more links are expected open, "
+    "so the gates move under nearly the same derivative per link. Both are kept, so the layer-2 tables hold nine distinct "
+    "price arms and not ten. In layer 1 they are computed differently (the subset code solved exactly for the gains, the "
+    "rate by EM over the links' evidence).")
+
+
+def separate_gate_text(runs: list[dict]) -> str:
+    """Why "expected value above 0.5" is not compared across the link forms, and which fits save the gate and the
+    strength apart."""
+    text = ("A link's expected value is its expected gate in the gate form and its expected gate times its strength in "
+            "gate_times_strength, so in that form a link learned at 0.3 cannot pass 0.5: the column \"expected value above "
+            "0.5\" is not comparable between the two link forms, and the comparison is not made across forms.")
+    product_runs = [run for run in runs if run["link_form"] == "gate_times_strength"]
+    without = sum("expected_gate_values" not in run for run in product_runs)
+    if without == len(product_runs) and product_runs:
+        return text + (f" The {without} gate-times-strength fits on this page were made before the gate and the strength were "
+                       "saved apart (3 December 2026), so their expected gate alone cannot be read off.")
+    if without:
+        return text + (f" Of the {len(product_runs)} gate-times-strength fits on this page, {without} were made before the gate and "
+                       "the strength were saved apart (3 December 2026) and do not have them.")
+    return text + (" Every fit saves the expected gate, the test-time gate and the strength apart (`expected_gate_values`, "
+                   "`test_time_gate_values`, `strength_values` in the JSON).")
+
+
 def render_trained(runs: list[dict], sizes: list[int], churn_rates: list[float], price_schedule: str) -> list[str]:
     base = BASE_TRAINED_ARM.name
     lines = ["", "## Check A, layer 2: the head trained with hard-concrete links", "",
              f"Each cell is over up to {len({run['world_seed'] for run in runs})} worlds times {len({run['restart'] for run in runs})} restarts "
              "(the column of fits with no open link gives each cell's number of fits), mean (sd over fits) unless stated. Open: a link's test-time value above 0. Recall is given for the 0.9 and the "
              "0.3 links apart. Under the expected value (9.159 (16)) the open set is given at two cut-offs, above 0.5 and above "
-             "0 (the expected gate is exactly 0 only below a log alpha of about -6.4). Restart agreement (9.159 (10)): the "
+             "0 (the expected gate is exactly 0 only below a log alpha of about -6.4). " + separate_gate_text(runs) + " Restart agreement (9.159 (10)): the "
              "mean Jaccard index of the open sets of restarts on one world, a pair of empty sets scoring 0, with the number "
              "of such pairs. Switches and epochs since the last change are read on the open set at the end of every epoch, "
              "after the burn-in. AUROC: mean over the symptoms with a planted link, on the test rows read on one membership "
@@ -1735,7 +1878,8 @@ def render_trained(runs: list[dict], sizes: list[int], churn_rates: list[float],
                     agreement, pairs = schedule_agreement(cell)
                     cells.append(f"{agreement:.2f} ({pairs})")
                 lines.append(f"| {size} | {churn:g} | {form} | " + " | ".join(cells) + " |")
-    lines += ["", f"### Every trained price arm (9.160), start half_open, schedule {price_schedule}, churn 0", ""]
+    lines += ["", f"### Every trained price arm (9.160), start half_open, schedule {price_schedule}, churn 0", "",
+              SAME_ARM_IN_TRAINING_TEXT, ""]
     for size in finished_sizes:
         lines += [f"#### {size} training perturbations", "", "| price arm | link form | " + TRAINED_HEADER + " |",
                   "|---" * (2 + TRAINED_HEADER.count("|") + 1) + "|"]
@@ -1762,6 +1906,12 @@ def summarise_attention(runs: list[dict], measure: str) -> dict:
             if values:
                 by_cell.setdefault((run["num_training"], kind, run["arm"], run["convention"], run["churn_rate"]), []).append(float(np.mean(values)))
     return {cell: (float(np.mean(values)), float(np.std(values))) for cell, values in by_cell.items()}
+
+
+def reversal_at_test_count_text(runs: list[dict]) -> str:
+    """How many module records of check B reverse at the test draw against the last epoch (`reversed_at_test`)."""
+    records = [module["reversed_at_test"] for run in runs for module in run["modules"]]
+    return f"{sum(records)} of the {len(records)} module records on this page reverse there"
 
 
 def render_attention(runs: list[dict], sizes: list[int], churn_rates: list[float]) -> list[str]:
@@ -1810,9 +1960,12 @@ def render_attention(runs: list[dict], sizes: list[int], churn_rates: list[float
               "The share of (epoch, module) pairs in which more than half of the members a module keeps from its matched "
               "module of the epoch before change sign: under the carried sign (used by the flipping arms) and under the 1 "
               "December rule (each epoch's centroid started at the member with the largest profile norm), computed beside it "
-              "on the same draws; and the share of modules reversed at the test draw against the last epoch. Mean over "
-              "modules and seeds.", "",
-              "| training perturbations | arm | convention | " + " | ".join(f"churn {churn:g}: carried / 1 December rule / test" for churn in churn_rates) + " |",
+              "on the same draws. Mean over modules and seeds. No column is given for the test draw: at test each member's "
+              "sign is taken against the last training epoch's centroid, and the last epoch's signs are themselves signs "
+              "against that centroid once the flip has settled, so a reversal of the test draw against the last epoch is 0 "
+              f"by construction ({reversal_at_test_count_text(runs)}) and does not say whether a module is read with the sign its "
+              "readout learned. That would need a reference the fits do not save, so it is not computed from the saved fits.", "",
+              "| training perturbations | arm | convention | " + " | ".join(f"churn {churn:g}: carried / 1 December rule" for churn in churn_rates) + " |",
               "|---" * (3 + len(churn_rates)) + "|"]
     for size in sizes:
         for arm in ("attention_as_ruled",):
@@ -1824,8 +1977,7 @@ def render_attention(runs: list[dict], sizes: list[int], churn_rates: list[float
                     if not modules:
                         cells.append("n/a")
                         continue
-                    cells.append(f"{np.mean([m['reversal_share_carried'] for m in modules]):.3f} / {np.mean([m['reversal_share_1_december_rule'] for m in modules]):.3f} / "
-                                 f"{np.mean([m['reversed_at_test'] for m in modules]):.3f}")
+                    cells.append(f"{np.mean([m['reversal_share_carried'] for m in modules]):.3f} / {np.mean([m['reversal_share_1_december_rule'] for m in modules]):.3f}")
                 lines.append(f"| {size} | {arm} | {convention} | " + " | ".join(cells) + " |")
     share = summarise_attention(runs, "share_on_most_moved_member")
     effective = summarise_attention(runs, "effective_members")
@@ -1900,9 +2052,21 @@ def choices_text(link_settings: LinkRerunSettings, attention_settings: Attention
         f"- A second open set under the expected value, above {EXPECTED_OPEN_THRESHOLD:g}, beside \"above 0\".",
         "- Layer 1 counts each price arm's keeps link by link against the profile gain (as the price pass and the weak-links "
         "pass did), not by a joint search per arm; the subset code is solved exactly for the gains.",
+        f"- Layer 1's joint fits (L-BFGS-B) stop when the loss falls by less than {JOINT_FIT_TOLERANCE:g} nats over {JOINT_FIT_WINDOW} "
+        "iterations, or when L-BFGS-B stops by its own rules (no further reduction at machine precision; every projected "
+        f"gradient component below 1e-6), with a cap of {JOINT_FIT_CAP} iterations; each fit records whether it converged and in "
+        "how many iterations, and the counts are given under layer 1. On four fits of a probe on 3 December 2026 (world 0 at "
+        "300 and world 7 at 1200 training perturbations, from the truth and from the neutral start) it stopped after 10871 to "
+        "23445 iterations, and at 1200 the loss was still falling slowly there, by 0.04 and 0.06 nats more by 30000 "
+        "iterations. Until 3 December 2026 the joint fits stopped at 2000 iterations.",
         f"- Evidenced negatives: a positive-unlabelled label model with propensity c = {link_settings.label_propensity:g} known to the "
         f"fit and assessment rates eps = {', '.join(f'{eps:g}' for eps in link_settings.assessment_rates)}; an assessed pair is observed "
-        "as it is; measured in layer 1 only, by the profile gain at matched numbers of chance links.",
+        "as it is; measured in layer 1 only, by the profile gain at matched numbers of chance links. Each arm is fitted with "
+        "the propensity that matches how its labels were made: c where the evidenced negatives are used, and "
+        "eps + (1 - eps) c where they are treated as unlabelled, since an assessed yes is labelled whatever c ("
+        + ", ".join(f"{evidenced_negatives_propensity(False, eps, link_settings.label_propensity):g} at eps {eps:g}"
+                    for eps in link_settings.assessment_rates)
+        + "). The run at commit 9fa9515 (3 December 2026) fitted the second arm with c.",
         "- 9.160 (17): for an unplanted link the floor from the truth puts the link at the strength the fit gives it, the "
         "truth having none; the mimic is fitted from two starts, keeping the closer, as the weak-links pass did.",
         f"- Check B's node state: {attention_settings.channels} channels at gains {attention_settings.channel_gains} and hop counts "
@@ -1921,7 +2085,9 @@ def choices_text(link_settings: LinkRerunSettings, attention_settings: Attention
 
 
 def render(runs: list[dict], arguments: argparse.Namespace, link_settings: LinkRerunSettings, attention_settings: AttentionRerunSettings,
-           stamp: str, seconds: float, cuts: list[str]) -> str:
+           stamp: str, seconds: float, cuts: list[str], fitted_now: set | None = None) -> str:
+    """The page. fitted_now holds the job keys of the fits made in this run; the others came from the results file."""
+    fitted_now = fitted_now or set()
     static = [run for run in runs if run.get("layer") == "static"]
     trained = [run for run in runs if run.get("layer") == "trained"]
     attention = [run for run in runs if run.get("check") == "attention"]
@@ -1938,8 +2104,8 @@ def render(runs: list[dict], arguments: argparse.Namespace, link_settings: LinkR
              f"{sorted({run['restart'] for run in trained})}, training sizes {sorted({run['num_training'] for run in trained})}, "
              f"churn {sorted({run['churn_rate'] for run in trained})}).",
              f"- Check B: {len(attention)} fits (seeds {sorted({run['seed'] for run in attention})}).",
-             f"- {WorldSettings().num_test_perturbations} test perturbations per world; {run_time_text(arguments, seconds)}, "
-             f"{sum(run['seconds'] for run in runs):.0f} s of fitting in all.",
+             f"- {WorldSettings().num_test_perturbations} test perturbations per world.",
+             f"- {run_time_text(arguments, seconds, runs, fitted_now)}",
              f"- Check A settings: {json.dumps(asdict(link_settings))}; check B settings: {json.dumps(asdict(attention_settings))}.",
              f"- Command: `PYTHONPATH=. python experiments/run_planted_head_checks_rerun.py {arguments.command_line}`"
              + (f"; the fits were made by `PYTHONPATH=. python experiments/run_planted_head_checks_rerun.py {arguments.fit_command}`"
@@ -1956,14 +2122,24 @@ def render(runs: list[dict], arguments: argparse.Namespace, link_settings: LinkR
     return "\n".join(lines) + "\n"
 
 
-def run_time_text(arguments: argparse.Namespace, seconds: float | None) -> str:
-    """The run's wall time for the page. A page written by --render-only gives the wall time of the run that made the
-    saved fits only when --wall-seconds states it, the saved fits not recording it."""
-    if seconds is None:
-        return f"the wall time of the run that made the saved fits is not recorded with them ({arguments.workers} workers)"
+def run_time_text(arguments: argparse.Namespace, seconds: float | None, runs: list[dict], fitted_now: set) -> str:
+    """Where the page's fits came from and what each time covers: how many were fitted in this run and how many were
+    taken from the results file (fitted by earlier runs, which it resumes), the wall time and the summed time of
+    fitting. A page written by --render-only fits nothing, and gives the wall time of the run that made the saved fits
+    only when --wall-seconds states it, the saved fits not recording it. Until 3 December 2026 the page gave one wall
+    time and one summed time without saying that the wall time covered only the fits of the resumed run."""
+    now = [run for run in runs if job_key(tuple(run["job"])) in fitted_now]
+    cached = [run for run in runs if job_key(tuple(run["job"])) not in fitted_now]
+    text = (f"Of the {len(runs)} fits on this page, {len(now)} were fitted in this run and {len(cached)} were taken from "
+            f"`{arguments.results}`, where earlier runs of this script saved them. ")
     if arguments.render_only:
-        return f"{seconds:.0f} s of wall time with {arguments.workers} workers in the run that made the saved fits"
-    return f"{seconds:.0f} s of wall time with {arguments.workers} workers"
+        wall = (f"The wall time of the run that made the saved fits is not recorded with them ({arguments.workers} workers). "
+                if seconds is None else f"{seconds:.0f} s of wall time with {arguments.workers} workers in the run that made the saved fits, as stated to --wall-seconds. ")
+    else:
+        wall = f"{seconds:.0f} s of wall time with {arguments.workers} workers, covering this run only and so only its {len(now)} fits. "
+    return (text + wall + "The time of fitting is each fit's own time in its worker, recorded with the fit and summed: "
+            f"{sum(run['seconds'] for run in now):.0f} s for the fits of this run, {sum(run['seconds'] for run in cached):.0f} s for "
+            f"those from the results file, {sum(run['seconds'] for run in runs):.0f} s in all.")
 
 
 def unfinished_text(missing_jobs: list[tuple], total: int, stop_note: str | None) -> str:
@@ -1996,6 +2172,21 @@ def stated_cuts(arguments: argparse.Namespace) -> list[str]:
         "and training size of that layer, and not for the trained head's links.",
         "Module numbers' cost (9.160 (8)) is computed in layer 1 only: in training it is a constant without gradient.",
     ]
+
+
+def joint_fit_cap_cuts(static_runs: list[dict]) -> list[str]:
+    """For the list of caps: how many of layer 1's joint fits reached the iteration cap, and how many layer-1 fits
+    were made before that was recorded."""
+    recorded = [run["joint_fit_convergence"] for run in static_runs if "joint_fit_convergence" in run]
+    every = [record for convergence in recorded for record in convergence.values()]
+    cuts = []
+    if every:
+        cuts.append(f"Layer 1's joint fits: {sum(record['stop'] == 'cap' for record in every)} of {len(every)} reached the cap of "
+                    f"{JOINT_FIT_CAP} iterations (five joint fits per world and training size; by fit under layer 1).")
+    if len(recorded) < len(static_runs):
+        cuts.append(f"{len(static_runs) - len(recorded)} of the {len(static_runs)} layer-1 fits were made before the joint fits "
+                    "recorded their convergence (until 3 December 2026 they stopped at 2000 iterations).")
+    return cuts
 
 
 def load_results(path: Path) -> dict:
@@ -2047,6 +2238,7 @@ def main() -> None:
     cost = {"static": 3, "attention": 2, "trained": 1}
     pending.sort(key=lambda job: (-cost[job[0]], -job[6] if job[0] == "trained" else -(job[4] if job[0] == "attention" else job[2])))
     started = time.time()
+    fitted_now = set()  # the job keys fitted in this run, so that the page can tell them from those of the results file
     if pending and not arguments.render_only:
         print(f"{len(jobs)} jobs, {len(done)} done before, {len(pending)} to run", flush=True)
         with multiprocessing.get_context("spawn").Pool(arguments.workers) as pool, arguments.results.open("a") as sink:
@@ -2054,6 +2246,7 @@ def main() -> None:
                 sink.write(json.dumps(result) + "\n")
                 sink.flush()
                 done[job_key(tuple(result["job"]))] = result
+                fitted_now.add(job_key(tuple(result["job"])))
                 print(f"{finished}/{len(pending)} {result['job']} {result['seconds']:.0f} s, {time.time() - started:.0f} s elapsed", flush=True)
     seconds = time.time() - started
     runs = [done[job_key(job)] for job in jobs if job_key(job) in done]
@@ -2064,9 +2257,12 @@ def main() -> None:
     missing_jobs = [job for job in jobs if job_key(job) not in done]
     if missing_jobs:
         cuts.append(unfinished_text(missing_jobs, len(jobs), arguments.stop_note))
-    arguments.markdown_output.write_text(render(runs, arguments, link_settings, attention_settings, stamp, seconds, cuts))
+    cuts += joint_fit_cap_cuts([run for run in runs if run.get("layer") == "static"])
+    arguments.markdown_output.write_text(render(runs, arguments, link_settings, attention_settings, stamp, seconds, cuts, fitted_now))
     arguments.json_output.write_text(json.dumps({
         "stamp": stamp, "command": arguments.command_line, "seconds": seconds,
+        "fits_fitted_in_this_run": sum(job_key(tuple(run["job"])) in fitted_now for run in runs),
+        "fits_from_results_file": sum(job_key(tuple(run["job"])) not in fitted_now for run in runs),
         "link_settings": asdict(link_settings), "attention_settings": asdict(attention_settings),
         "world_settings": asdict(WorldSettings()), "cuts": cuts, "runs": runs}) + "\n")
 
