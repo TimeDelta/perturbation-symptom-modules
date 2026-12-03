@@ -283,3 +283,15 @@ Filed by the session to preserve the pass's work (the owner, 2 December 2026: "m
   note    = {PMID 24283699; PMC3925043. Direct member-level source for the classic anticonvulsants on human brain Nav1.1/1.2/1.3/1.6. Carbamazepine, phenytoin and lamotrigine modulate all four alpha-subunits with only SUBTLE differences in binding kinetics (lamotrigine shows a modest subunit-specific response, faster binding to Nav1.1). Supports 37i's "broad, state-dependent rather than isoform-selective" framing for the anticonvulsant sodium case while naming the brain members. Fields from PubMed only; Europe PMC confirmation PENDING (Fable).}
 }
 ```
+
+## Dated addition, 3 December 2026: the owner's ruling
+
+The owner, 3 December 2026: "R6 reading 2", and, asked to confirm that reading 2 is the whole peer-reviewed
+literature and not only the repository's ChEMBL and GtoPdb sources, "R6 correct". Item 37i carries a dated note at
+`[R 6]` in `docs/preregistration.md`, worded as shown to the owner and confirmed. Under this reading a family-level
+drug is a similar case only where no peer-reviewed source names a member; by the sample read above, the GABA-A,
+T-type, NMDA and alpha-2-delta drugs leave the set and the sodium family stays.
+
+Owed to a Fable pass, since this record is incomplete: the exact count under this reading on the v5 build (the list
+above is of a 257-drug scratch build), the Europe PMC confirmation of the second-source drafts above, and the glycine
+and D2-like literature, which the passes did not read.

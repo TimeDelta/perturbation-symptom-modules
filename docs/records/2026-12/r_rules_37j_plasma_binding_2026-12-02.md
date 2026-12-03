@@ -278,3 +278,23 @@ saved Consensus and Europe PMC files.
 ## Filed 2 December 2026
 
 Filed by the session to preserve the pass's work (the owner, 2 December 2026: "make sure it's pushed to remote"). Nothing here is ruled; `[R 2]`, `[R 3]` and `[R 4]` of item 37j stay open for the owner, and the options and the pass's readings above are evidence for that ruling. The pass's saved abstracts and records are kept on the machine under `data/raw/public_pages/fable_2026-12-02/r_rules_plasma_binding/`, which git does not track. The pass's 24 bibliography drafts are added to `docs/references.bib` in the same commit; van Steveninck 1994 was not re-read first-hand (the PDF is not held) and Naranjo 1980 (BJCP 9:103-5) is cited title-only and unread, as their notes say.
+
+## Dated addition, 3 December 2026: the owner's rulings
+
+The owner, 3 December 2026: "R2 option a", "R3 option iii" and "R4 option c" (the last given again after a
+discussion of splitting labels by target, which the owner said concerned Kp,uu,bbb and not the free fraction:
+"Oops. I was thinking of kp,uu,bbb not fu"). Item 37j carries a dated note at each of `[R 2]`, `[R 3]` and `[R 4]`
+in `docs/preregistration.md`, worded as shown to the owner and confirmed.
+
+- `[R 2]`: neither size is relied on and the direction is kept. The within-arm 27 per cent and the between-arm 44 per
+  cent are both left as reported and neither is used as a magnitude.
+- `[R 3]`: the drug's own binding enthalpy where measured, otherwise the class value by albumin site carried with its
+  range as bounds, the ladder 37j registers for acid dissociation constants. As the `[R 3]` section above reads it,
+  the form cannot be applied until each value's measurement temperature is recorded under `[P 14]`, so until then
+  off-temperature values are flagged and left uncorrected.
+- `[R 4]`: the free fraction stays a constant in the confirmatory model. A sourced range is carried as bounds only
+  where a physiological swing has been measured for the drug (valproate, diazepam and the few AGP ligands of the
+  `[R 4]` section above); option (B)'s modulation forms stay parked as item 17 of `docs/exploration_queue.md`.
+
+The label-splitting thought is carried, as a Kp,uu,bbb question, by a new item of `docs/exploration_queue.md`
+(graded brain exposure in place of the on/off filter), not by this record.

@@ -3163,7 +3163,7 @@ loading and reversal together, and whose sign is set against the five existing r
 isolation. The reduced weight itself comes from a sourced within-family affinity spread, a sourcing effort the owner
 asked to start no earlier than 21 November 2026; it is `[P 12]`. **`[R 6]`: whether every drug whose mechanism is
 known only at family level takes a gate of this form, or only the cases already curated until each of the others is
-sourced.** The owner ruled the form, and "only similar cases"; which of the 130 are similar cases is not ruled.
+sourced.** The owner ruled the form, and "only similar cases"; which of the 130 are similar cases is not ruled. (Ruled 3 December 2026: "source" in "no source naming a member" is read as the whole peer-reviewed literature, not only the repository's ChEMBL and GtoPdb sources — reading 2; the owner: "R6 reading 2". So a family-level drug is a similar case only where no peer-reviewed source names a member; GABA-A, T-type, NMDA and alpha-2-delta drugs leave the set, the sodium family stays. The exact count under this reading, the confirming second sources, the glycine and D2-like literature and the re-run on the v5 build are research owed to a Fable pass.)
 
 **37j. Plasma binding: a sequestration edge weighs the bound fraction times the carrier's share, and the share's
 class is the drug's ion state at the compartment's sourced in vivo pH.** The owner: "use option a for the per-carrier
@@ -3214,12 +3214,13 @@ drugs are listed for sourcing. Every carrier identity, share, free fraction and 
 be sourced is `[P 14]`. **`[R 2]`: whether either size of the temazepam free-fraction difference, the 44 per cent
 between arms or the 27 per cent within one arm, may be relied on.** The full text, read on 23 November 2026, leaves
 the heparin caveat standing, narrowed to addressed by the authors by citation and not excluded by their methods, and
-the reading reported is that the paper supports the direction and not a size free of that question. **`[R 3]`: the
+the reading reported is that the paper supports the direction and not a size free of that question. (Ruled 3 December 2026: rely on neither size, keep the direction only — option (a); the owner: "R2 option a". The within-arm 27 per cent and the between-arm 44 per cent are both left as reported and neither is used as a magnitude.) **`[R 3]`: the
 correction for a fraction-unbound measurement taken away from 37 degrees C**, to be ruled once the sourced values and
-binding enthalpies are in (the owner, 20 November 2026, "yes" to sourcing them). **`[R 4]`: whether a free fraction
+binding enthalpies are in (the owner, 20 November 2026, "yes" to sourcing them). (Ruled 3 December 2026: correct with the drug's own binding enthalpy where measured, otherwise the class value by albumin site, carried with its range as bounds — option (iii), the ladder 37j registers for acid dissociation constants; the owner: "R3 option iii". The form is ruled; it cannot be applied until each value's measurement temperature is recorded under [P 14], so until then off-temperature values are flagged and left uncorrected.) **`[R 4]`: whether a free fraction
 becomes a modulated quantity** rather than a constant, which is what temazepam's fatty-acid dependence argues for and
 which would reach every drug bound at the same albumin site; it is parked in `docs/exploration_queue.md` and is not
 registered here.
+(Ruled 3 December 2026: `fu` stays a constant in the confirmatory model — option (c); the owner: "R4 option c". A sourced range is carried as bounds only where a physiological swing has been measured for the drug (valproate, diazepam and the few AGP ligands), per 37j's rule that a spread bounds a learned parameter or is propagated and is not merely recorded; option (B)'s modulation forms stay parked as item 17 of the exploration queue.)
 
 **37k. Clearance is registered in the confirmatory model, on the dispersion model of hepatic clearance, through one
 universal clearance node.** The owner, 18 November 2026: "just REGISTER it. i don't care how. no clearance, etc. is

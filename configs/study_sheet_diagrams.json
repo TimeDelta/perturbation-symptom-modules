@@ -116,8 +116,8 @@
       "fingerprints": {
         "decision:9.106": "213e04137719b101536b88a677a67f9816c797b31d837ff3a0732a1d0f58ea39",
         "decision:9.112": "dc5e955db4c8126319e694344034f08d3317e6c524404b45969e6316e62fa838",
-        "item:37i": "c613e6c32b245eb4a942716038dae2b65ae843271a80a26467bb657932281f3d",
-        "item:37j": "1196e2b6329e90c3c573b15c985f6cb7eb6818d2a0228503a8fc12423910ad13",
+        "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
+        "item:37j": "5ff99353307ff5d80b3458a5b847d2f1f1bec623215078a2efdcdcbf77b877e2",
         "item:37k": "04fa77d675c2aa3f070c3c9332d007e974a84cb1483fc5eab91509486bbfefe2",
         "item:37m": "1768d4708dea48aeeba85a5381ca1f74384b638208fa48bb724c0fe52e97e230",
         "item:37o": "a3753f0d033ebc89ea06f3c7ace564fc7f2250c0a041044478113aa9ed1b423c",
@@ -126,8 +126,8 @@
         "file:mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py": "0409c5bc91200e8333c2086978510bb030a8c82bc9e82aa193f02138a2b40695",
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "6588127296c6bbf46f9521b8e12a2ba03779048b3a993ea43130eeae31963009"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "a248bea",
+      "checked": "2026-12-03",
+      "checked_at_commit": "b27036c",
       "partner": "a7538790-dcbd"
     },
     "081c3c6e-6907": {
@@ -345,7 +345,7 @@
         "decision:9.112": "dc5e955db4c8126319e694344034f08d3317e6c524404b45969e6316e62fa838",
         "decision:9.113": "1b62e66f0b4de7c5cf978b03c5fece3e6f821998222d237d8d858a12e6bbadc9",
         "decision:9.129": "3eecff160c396fb2190188c2d5f2fd478a8d372da66b79e6e8ba2518c9d893cb",
-        "decision:9.132": "6835a125ed96c11833aea6953b984390f8ad1020a6bcd38cee055a7d875767e8",
+        "decision:9.132": "7c839c156dbe299c07ada01a6dc745b77f1b3bd7408a13af83b3a0f76f5849cb",
         "decision:9.118": "5842a97273cfac3059a9dcbd157626b2b7013ca4f194405572a6b87497397d2b",
         "item:37a": "df25397c0766c8479261eaecb1c4f41a2c7b59b01e30986b052216a15219087f",
         "item:37c": "d8409edfc71cfc7a98245aa72a68ef0376770f4aa0065ca5727ad1b18afdd7a2",
@@ -353,8 +353,8 @@
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "6588127296c6bbf46f9521b8e12a2ba03779048b3a993ea43130eeae31963009",
         "file:docs/item37_rulings_draft_2026-11-13.md": "6a651e9838e8da6b643a640dd43dae7a0886e4b335e3567ff236c02ed5e00674"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "0d032be"
+      "checked": "2026-12-03",
+      "checked_at_commit": "b27036c"
     },
     "15dbd45a-f218": {
       "title": "The head reads the field through sparse modules",
@@ -656,8 +656,8 @@
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
-        "item:37i": "c613e6c32b245eb4a942716038dae2b65ae843271a80a26467bb657932281f3d",
-        "item:37j": "1196e2b6329e90c3c573b15c985f6cb7eb6818d2a0228503a8fc12423910ad13",
+        "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
+        "item:37j": "5ff99353307ff5d80b3458a5b847d2f1f1bec623215078a2efdcdcbf77b877e2",
         "item:37k": "04fa77d675c2aa3f070c3c9332d007e974a84cb1483fc5eab91509486bbfefe2",
         "item:37m": "1768d4708dea48aeeba85a5381ca1f74384b638208fa48bb724c0fe52e97e230",
         "item:37o": "a3753f0d033ebc89ea06f3c7ace564fc7f2250c0a041044478113aa9ed1b423c",
@@ -672,8 +672,8 @@
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "0d032be"
+      "checked": "2026-12-03",
+      "checked_at_commit": "b27036c"
     },
     "a2c305c9-428b": {
       "title": "Robustness and exploratory arms, as decided (9.122)",
@@ -703,12 +703,12 @@
         "decision:9.122": "19c7402a97786136f018ba2e4d8959f4ebac0ee4d0465eae3a74f181f0fac71a",
         "item:7": "8084c468c854ea6fc64c054a521bc9f4aaca70cd87bc259e88a88c5a875ff278",
         "item:8": "39f13becda3758e73e12fffae12d49af7fd15ca8b9826120aa74fca7b7a21e2b",
-        "item:37i": "c613e6c32b245eb4a942716038dae2b65ae843271a80a26467bb657932281f3d",
+        "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "file:mechanistic_pathway_learning/models/edge_gates.py": "7a51d15609e849a4f98c000233001500cdc3e088623adf12b849c7c29db3ca40",
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
-      "checked": "2026-11-24",
-      "checked_at_commit": "d2e746d"
+      "checked": "2026-12-03",
+      "checked_at_commit": "b27036c"
     },
     "682dd4a6-8d52": {
       "title": "The labels see far fewer directions than there are parameters",
@@ -981,11 +981,11 @@
         "decision:9.62": "0df230af3831ea935acb135be0916610c4d7c8e92deab199150e6e2c61372764",
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
         "decision:9.122": "19c7402a97786136f018ba2e4d8959f4ebac0ee4d0465eae3a74f181f0fac71a",
-        "item:37i": "c613e6c32b245eb4a942716038dae2b65ae843271a80a26467bb657932281f3d",
+        "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
-      "checked": "2026-11-24",
-      "checked_at_commit": "d2e746d"
+      "checked": "2026-12-03",
+      "checked_at_commit": "b27036c"
     },
     "mtp7zsmsxgy.31403": {
       "title": "how the propagation works",

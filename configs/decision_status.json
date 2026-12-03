@@ -669,9 +669,9 @@
   },
   "9.132": {
    "class": "owner",
-   "reason": "the five open [R n] rules of item 37 ([R 2], [R 3], [R 4], [R 6], [R 8]), which only you fill; the [P n] values and the rebuild are also owed",
-   "row_sha256": "6835a125ed96c11833aea6953b984390f8ad1020a6bcd38cee055a7d875767e8",
-   "checked": "2026-12-02"
+   "reason": "the open [R n] rule of item 37 ([R 8]: ambient serotonin and the peptide receptor bands), which only you fill; the [P n] values and the rebuild are also owed. [R 2], [R 3], [R 4] and [R 6] ruled 3 December 2026",
+   "row_sha256": "7c839c156dbe299c07ada01a6dc745b77f1b3bd7408a13af83b3a0f76f5849cb",
+   "checked": "2026-12-03"
   },
   "9.134": {
    "class": "session",

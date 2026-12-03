@@ -10,7 +10,7 @@ This document moved into the repository on 26 October 2026 from the Project note
 under the owner's standing rule that sources are recorded in the repository. Items 1 to 4 are carried over as they
 were tagged; items 5 and 6 are new, both added on 26 October 2026, items 7 and 8 were added on 27 October 2026, item 9 on 28 October 2026, item 10 on 4 November 2026, and items 11, 12 and 13 on 7 November 2026.
 Since then item 14 was added on 9 November 2026, item 15 on 18 November, item 16 on 19 November, items 17 to 23 on
-20 November, items 24 and 25 on 21 November, item 26 on 22 November and item 27 on 23 November 2026.
+20 November, items 24 and 25 on 21 November, item 26 on 22 November, item 27 on 23 November and item 28 on 3 December 2026.
 
 Checked against `main` at `0b976bf` on 26 October 2026, and again at `0fd0139` on 4 November 2026; reviewed against
 the repository at `aa35ab0` on 7 November 2026 and at `eec6e85` on 27 November 2026 (the register,
@@ -1591,3 +1591,43 @@ A time split shows that links are found before they are recorded, not that they 
 labels with a causal design behind them, which the gene side has in part (a pair is labelled only when a gene-disease
 association behind it is disease-causing, `docs/experiment_design.md` section 4.3) and the drug side lacks (adverse
 events "are confounded by indication", assumption A4).
+
+## 28. Graded brain exposure in place of the on/off admission filter
+
+Tagged 3 December 2026, from the owner's thought on the item 37 rulings that a per-drug–symptom label might be
+split by sourcing its individual targets, which the owner then placed on Kp,uu,bbb rather than the free fraction
+("Oops. I was thinking of kp,uu,bbb not fu") and narrowed to the graded-exposure half: "might as well drop piece b
+but piece a sounds good". Nothing here is started. The state below was read from the repository; the reasoning about
+cost is the session's own and is not sourced. This item is distinct from item 26 (the barrier as a propagating
+structure); it changes how the existing per-drug Kp,uu,brain number is used, not whether the barrier is a structure.
+
+**The idea (piece a).** Kp,uu,brain enters admission as a binary gate: a drug is admitted when a mechanism target of
+it is a brain-expressed node and its measured whole-brain Kp,uu,brain is at or above 0.1
+(`docs/generated/central_action_rule.md`; the owner set the threshold on 12 October 2026 off the beta blockers'
+distribution). The move, to be designed outcome-blind before the decision 1.1 draw: replace the hard filter with the
+measured value and its uncertainty as a weight on, or bounds for, the drug's entry strength, so that a drug just over
+0.1 and one near 1 are not treated alike. This revisits the 12 October filter ruling and sits beside decision 9.123,
+which holds the Kp,uu,brain corrections open, so it would need a decision row and an amendment; the occupancy anchor
+of item 5 already uses Kp,uu,brain as a multiplier, so the weight form has a precedent in the registered model.
+
+**Piece b, dropped.** A region-resolved exposure (a Kp,uu,bbb per target region in place of one whole-brain scalar)
+was considered and dropped on a Fable check of 3 December 2026 (the pass started on Fable 5.2 and stopped on a
+fallback to Opus; what follows was gathered and quote-verified on Fable before the stop; its progress log and saved
+full texts are under `data/raw/public_pages/fable_2026-12-03/kp_uu_regional/`, which git does not track). The check's
+reading: a region-resolved unbound brain-to-plasma ratio is rare, almost entirely preclinical (rat), and produced at
+scale by essentially one group (Uppsala, by the Combinatory Mapping Approach for Regions of Interest and later
+mass-spectrometry imaging); the pass found no human region-resolved value for any drug, and about fourteen CNS drugs
+with a region-by-region number, all rat. The project's own method (brain-homogenate fraction unbound feeding a
+whole-brain Kp,uu) averages over regions by construction, and regional microdialysis reports only the one region its
+probe sits in. One supporting quote, verified on Fable against the saved full text of Luptáková et al. 2021 (Mol
+Psychiatry, doi 10.1038/s41380-021-01267-y): "the results of cerebral microdialysis analyses of specific brain
+regions cannot be directly extrapolated to other regions or the entire brain." The labels are per drug–symptom pair,
+so splitting one label by target region would also impute the pair's outcome across the split, a label-construction
+change that is outcome-relevant and could not be made freely while decision 1.1 is open. For those two reasons —
+no data for many drugs and the outcome-imputation risk — piece b is not carried.
+
+**A first step that costs little**, if piece a is taken up: over the admitted drugs, plot the measured Kp,uu,brain
+distribution against the 0.1 threshold to see how many drugs sit near the cut and would move under a graded form, and
+how many are admitted on a value far above it; this reads `configs/centrally_acting_drugs.csv` and needs no rebuild.
+The Fable follow-ups the check left open (licence sentences for the rat regional papers, the Svane 2024 full text,
+and second-source confirmation of two abstract-only hits) are owed only if piece b is ever revisited.
