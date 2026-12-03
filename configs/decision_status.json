@@ -774,6 +774,12 @@
    "reason": "the prior on a link's strength, whether R is smoothed, the form of (4), the formula after the price comparison of (12), and (17)'s cut-off, the form of its floor, the model it is computed against and what the nosology does with a link in the third state; (18) waits on the rebuilt graph",
    "row_sha256": "0f81153768542c9c99cb2e330662e3ac52e92c788e91c0c082ddc01fea4f1739",
    "checked": "2026-12-02"
+  },
+  "9.161": {
+   "class": "session",
+   "reason": "the build and run of the growth check of (a) to (f), then a Fable reading of its results",
+   "row_sha256": "fa8e9dae82e0157a8c4eacff47aca0dd9ac826c91e10d65077abeea88e70c679",
+   "checked": "2026-12-03"
   }
  }
 }

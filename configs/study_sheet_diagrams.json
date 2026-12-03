@@ -781,13 +781,14 @@
       "checked_at_commit": "39c7cac"
     },
     "e14e5c78-5ab9": {
-      "title": "The planted checks fit the head where the right answer is known: build_world's planted worlds and what each check asks (1 December runs as built, the rerun as ruled), with item 40 (7)'s dynamics pilot as decided",
+      "title": "The planted checks fit the head where the right answer is known: build_world's planted worlds and what each check asks (1 December runs as built, the rerun as ruled), with item 40 (7)'s dynamics pilot and 9.161's growth check as decided",
       "state": "built_and_decided",
       "depicts": {
         "decisions": [
           "9.158",
           "9.159",
-          "9.160"
+          "9.160",
+          "9.161"
         ],
         "files": [
           "experiments/run_planted_module_readout_test.py",
@@ -801,12 +802,13 @@
         "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
         "decision:9.159": "89bcdde81800d46b9c33b01336fe05bf6e0654edc071c53a573466579d10e63c",
         "decision:9.160": "0f81153768542c9c99cb2e330662e3ac52e92c788e91c0c082ddc01fea4f1739",
+        "decision:9.161": "fa8e9dae82e0157a8c4eacff47aca0dd9ac826c91e10d65077abeea88e70c679",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
         "file:experiments/run_planted_module_readout_test.py": "2a652139bb4a693aba2d846ac4cb17ae91b270facbaed5dfa89d25c7139f3c3a",
         "file:experiments/run_planted_head_checks.py": "2fcbe67bfe061413f9de32c5863094a0bcd31d8b667f5b2c057e345a2b1f835e"
       },
       "checked": "2026-12-03",
-      "checked_at_commit": "25a96ee"
+      "checked_at_commit": "4cc4752"
     },
     "a644aab5-1739": {
       "title": "Drug exposure, occupancy and clearance as decided (items 37h, 37i, 37j, 37k, 37m and 40 (1); decision 9.133), with the built drug seeding in one line",
