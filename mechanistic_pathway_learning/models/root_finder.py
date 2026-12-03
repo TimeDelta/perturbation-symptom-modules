@@ -14,10 +14,14 @@ Columns. The encoder's map F acts on a state [nodes, columns, channels], and not
 column is a perturbation, or one seed's column under a cone normalisation): the sparse products act on the node axis,
 the extracellular pool mixes channels within a column, and the presence mask, the input and the cone divisor are per
 column. So each column is its own fixed-point problem, and anderson_by_column gives each column its own Anderson
-coefficients and its own settle test, so that one slow perturbation does not set the mixing of the rest and no
-perturbation's result depends on the batch it shares. A column is frozen at the first iterate that passes its test. The
-map is still evaluated on the whole batch at each step, so a call costs as many map evaluations as its slowest column
-needs.
+coefficients, so that one slow perturbation does not set the mixing of the rest. Whether a column has settled is the
+caller's test, which returns a verdict per column; as long as a column's verdict reads nothing outside its own
+perturbation's columns, no perturbation's result depends on the batch it shares. The encoder's test reads a
+perturbation as a whole: under forward_cone a perturbation's columns are its seeds and its response is their sum, so the
+test is applied to that sum and its verdict given to each of the perturbation's columns
+(LinearResponseEncoder.solve_to_the_fixed_point). A column is frozen at the first iterate that passes its test, the
+columns of one perturbation together. The map is still evaluated on the whole batch at each step, so a call costs as
+many map evaluations as its slowest column needs.
 
 Anderson mixing (type II, the constrained least-squares form, as anderson_fixed_point in exposure_ramp.py): with the
 residuals r_i = F(x_i) - x_i of the last memory + 1 iterates of a column, the coefficients a minimise |sum_i a_i r_i|^2
@@ -37,14 +41,15 @@ clamp and every row of the normalised absolute adjacency sums to at most one, bo
 its fixed point is unique and the relaxation settles on it from anywhere. The check belongs with saturation inside the
 loop (37f (1)), which can make several states.
 
-The settle tests. Forward, settled_by_node: every node and channel of a column within |F(h) - h| <= rtol * |h| + atol,
-the per-node form decision 9.157 (a) proposes for the amendment of item 7, after the owner asked on 30 November 2026
-"shouldn't it be max relative change in node activation between rounds?"; F(h) - h is the change between two rounds
-of the damped iteration. The absolute part is there because a purely relative test never ends at a node whose
-settled value is zero, which the negative edges allow. settle_ratio gives, per column, the largest ratio of a node's
-change to its allowance, which is at most 1 exactly where the column passes; the encoder reports it for a column that
-does not. Backward, settled_by_column_norm: the adjoint's residual, largest absolute entry per column, at most a
-tolerance times the adjoint's own largest entry, since a gradient has no natural absolute scale.
+The settle tests. Forward, settled_by_node: every node and channel of a column of the state it is given within
+|F(h) - h| <= rtol * |h| + atol (the encoder gives it each perturbation's state, the sum of its seed columns under
+forward_cone), the per-node form decision 9.157 (a) proposes for the amendment of item 7, after the owner asked on 30
+November 2026 "shouldn't it be max relative change in node activation between rounds?"; F(h) - h is the change between
+two rounds of the damped iteration. The absolute part is there because a purely relative test never ends at a node
+whose settled value is zero, which the negative edges allow. settle_ratio gives, per column, the largest ratio of a
+node's change to its allowance, which is at most 1 exactly where the column passes; the encoder reports it for a
+perturbation that does not. Backward, settled_by_column_norm: the adjoint's residual, largest absolute entry per
+column, at most a tolerance times the adjoint's own largest entry, since a gradient has no natural absolute scale.
 
 Implicit differentiation (attach_implicit_gradient). At a fixed point h* = F(h*, theta) the gradient of a loss L is
 dL/dtheta = (dF/dtheta)^T w with w solving w = g + J^T w, where g = dL/dh and J = dF/dh at h*. This is the derivative
@@ -72,13 +77,23 @@ FixedPointMap = Callable[[Tensor], Tensor]
 ColumnTest = Callable[[Tensor, Tensor], Tensor]  # (iterate, map value at it) -> [columns] bool, True where settled
 
 
+def _axis(column_dim: int, num_axes: int) -> int:
+    """column_dim as an axis from 0 of a tensor with num_axes axes; a negative one counts from the last axis, as in
+    torch, and one out of range raises IndexError."""
+    if not -num_axes <= column_dim < num_axes:
+        raise IndexError(f"column_dim {column_dim} is out of range for a tensor with {num_axes} axes")
+    return column_dim % num_axes
+
+
 def _per_column(tensor: Tensor, column_dim: int, reduce: str) -> Tensor:
-    """[columns]: tensor reduced over every axis but column_dim ("all", "amax", or "sum", returned in float64).
+    """[columns]: tensor reduced over every axis but column_dim ("all", "amax", or "sum", returned in float64);
+    column_dim may count from the end (-1 is the last axis).
 
     The last axis, when it is not column_dim, is reduced first and on its own: it is contiguous, so this is several
     times faster than one reduction over strided axes. A sum takes that first step in the tensor's dtype, over a few
     entries (the channels), and accumulates the rest in float64."""
-    if tensor.dim() > 1 and column_dim not in (-1, tensor.dim() - 1):
+    column_dim = _axis(column_dim, tensor.dim())
+    if tensor.dim() > 1 and column_dim != tensor.dim() - 1:
         if reduce == "all":
             tensor = tensor.all(dim=-1)
         elif reduce == "amax":
@@ -98,7 +113,9 @@ def _per_column(tensor: Tensor, column_dim: int, reduce: str) -> Tensor:
 
 
 def _column_shape(state: Tensor, column_dim: int) -> list[int]:
-    """The shape that puts a [columns] vector on column_dim and broadcasts it over every other axis."""
+    """The shape that puts a [columns] vector on column_dim (which may count from the end) and broadcasts it over every
+    other axis."""
+    column_dim = _axis(column_dim, state.dim())
     return [-1 if axis == column_dim else 1 for axis in range(state.dim())]
 
 
@@ -134,11 +151,15 @@ def settled_by_column_norm(iterate: Tensor, value: Tensor, relative_tolerance: f
 @dataclasses.dataclass(frozen=True)
 class ColumnSolve:
     """The outcome of anderson_by_column: the state (each settled column at the iterate that passed its test, each
-    other column at the last iterate), which columns settled, and the map evaluations made."""
+    other column at the last iterate), which columns settled, the map evaluations made, and last_value, the map's value
+    at the state, F(state), from the last evaluation (None when the map was not evaluated). Under the plain iteration
+    (memory 0) last_value is the next iterate of every column not settled, so a caller can continue the iteration from
+    it without evaluating the map again."""
 
     state: Tensor
     settled: Tensor
     map_evaluations: int
+    last_value: Tensor | None = None
 
 
 def _mixing_coefficients(gram: Tensor, regularization: float) -> Tensor:
@@ -169,7 +190,7 @@ def anderson_by_column(fixed_point_map: FixedPointMap, initial_state: Tensor, co
     with the columns that have not passed at their last iterate. frozen_columns ([columns] bool) are held at their
     initial value and count as settled from the start (the plain fallback after Anderson mixing uses it to keep the
     columns Anderson mixing settled). A state with no columns is returned at once, with no map evaluation. Run it
-    under torch.no_grad for a forward solve; the map's values are detached."""
+    under torch.no_grad for a forward solve; the map's values are detached. column_dim may count from the end."""
     if memory < 0 or int(memory) != memory:
         raise ValueError("memory must be a whole number, zero or more")
     if regularization < 0.0:
@@ -177,6 +198,7 @@ def anderson_by_column(fixed_point_map: FixedPointMap, initial_state: Tensor, co
     if iteration_cap < 1 or int(iteration_cap) != iteration_cap:
         raise ValueError("iteration_cap must be a whole number, one or more")
     iterate = initial_state.detach().clone()
+    column_dim = _axis(column_dim, iterate.dim())
     num_columns = iterate.shape[column_dim]
     shape = _column_shape(iterate, column_dim)
     settled = (torch.zeros(num_columns, dtype=torch.bool, device=iterate.device) if frozen_columns is None
@@ -191,7 +213,7 @@ def anderson_by_column(fixed_point_map: FixedPointMap, initial_state: Tensor, co
         residual = value - iterate
         settled = settled | column_settled(iterate, value)
         if bool(settled.all()) or evaluation == iteration_cap:
-            return ColumnSolve(iterate, settled, evaluation)
+            return ColumnSolve(iterate, settled, evaluation, value)
         if memory == 0:  # the plain iteration: no history, no mixing
             iterate = torch.where(settled.view(shape), iterate, value)
             continue

@@ -216,32 +216,38 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 # Running to a fixed point (amendment item 7 of 12 October 2026). The steady state is the fixed point of the damped
 # round, h = (1 - damping) h + damping (messages + u), followed by the extracellular pool and the presence mask
 # (response, propagation_round), and since 2 December 2026 it is found by the root-finder of decision 9.157
-# (models/root_finder.py, solve_to_the_fixed_point): Anderson mixing from rest (the zero state), with coefficients and a
-# settle test per perturbation (per seed column under a cone normalisation), the plain relaxation from rest as its
-# fallback for a column Anderson mixing has not settled, and implicit differentiation backward, so the backward pass
-# keeps no per-round graph. It replaces the damped iteration of every run before that date, which repeated the round
-# from h(0) = u until the relative change of the state between rounds, in the Frobenius norm over the whole batch, fell
-# below fixed_point_tolerance (37f (7): "the damped iteration replaced by a root-finder with implicit differentiation,
-# started from rest"). The map is the same, and it is a contraction (the module docstring), so the two reach the same
-# fixed point; what changes is how far the state is from it when each stops, and that a perturbation's stopping no
-# longer depends on the batch it shares. A set number of damped rounds from h(0) = u (num_steps, or
-# fixed_point_tolerance None) is kept as a transient reading at a chosen round; it solves no steady state.
+# (models/root_finder.py, solve_to_the_fixed_point): Anderson mixing from rest (the zero state), with coefficients per
+# perturbation (per seed column under forward_cone) and a settle test per perturbation (under forward_cone on the sum of
+# its seed columns, its response; from 2 to 3 December 2026 the test read each seed column on its own), the plain
+# relaxation from rest as its fallback for a perturbation Anderson mixing has not settled, and implicit differentiation
+# backward, so the backward pass keeps no per-round graph. It replaces the damped iteration of every run before 2
+# December 2026, which repeated the round from h(0) = u until the relative change of the state between rounds, in the
+# Frobenius norm over the whole batch, fell below fixed_point_tolerance (37f (7): "the damped iteration replaced by a
+# root-finder with implicit differentiation, started from rest"). The map is the same, and it is a contraction (the
+# module docstring), so the two reach the same fixed point; what changes is how far the state is from it when each
+# stops, and that a perturbation's stopping no longer depends on the batch it shares. A set number of damped rounds from
+# h(0) = u (num_steps, or fixed_point_tolerance None) is kept as a transient reading at a chosen round; it solves no
+# steady state.
 # The settings below are provisional: the amendment of item 7 and the settle tolerance are owed to the owner with the
-# build (9.157 (a)), drafted in docs/drafts/root_finder_registration_draft.md.
-#   DEFAULT_FIXED_POINT_TOLERANCE and DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE (rtol, atol). A column has settled when
-#     every node and channel has |F(h) - h| <= rtol * |h| + atol, F the damped round, so F(h) - h is the change between
-#     two rounds (the owner, 30 November 2026: "shouldn't it be max relative change in node activation between
-#     rounds?"). rtol carries item 7's registered 1e-3 over to the per-node form. atol lets a node whose settled value
-#     is zero finish, which a purely relative test never does and the negative edges allow; 1e-12 is the first value
-#     measured, below decision 9.158 (3)'s reach threshold of 1e-10 on |h|. Both are provisional, pending the owner's
+# build (9.157 (a)), drafted in docs/drafts/root_finder_registration_draft.md. The evaluation counts and timings quoted
+# below were measured on 2 December 2026, under forward_cone, with the settle test applied to each seed column on its
+# own; since 3 December 2026 it reads each perturbation's sum of its seed columns, and they have not been measured
+# again.
+#   DEFAULT_FIXED_POINT_TOLERANCE and DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE (rtol, atol). A perturbation has settled
+#     when every node and channel of its state (under forward_cone the sum of its seed columns, which is its response)
+#     has |F(h) - h| <= rtol * |h| + atol, F the damped round, so F(h) - h is the change between two rounds (the owner,
+#     30 November 2026: "shouldn't it be max relative change in node activation between rounds?"). rtol carries item
+#     7's registered 1e-3 over to the per-node form. atol lets a node whose settled value is zero finish, which a purely
+#     relative test never does and the negative edges allow; 1e-12 is the first value measured, below decision 9.158
+#     (3)'s reach threshold of 1e-10 on |h|. Both are provisional, pending the owner's
 #     ruling on the settle tolerance, owed with the amendment of item 7; the numbers measured for it are in the draft's
 #     part 2, for a Fable pass to read. Since F(h) - h = damping * (G(h) - h) for every state the solve visits (G the
 #     undamped round; the pool and the mask are a linear projection), the test holds the steady-state equation's own
 #     residual to (rtol |h| + atol) / damping; and it bounds the change of one round, not the distance to the fixed
 #     point.
 #   DEFAULT_MAX_PROPAGATION_STEPS and DEFAULT_MAX_RELAXATION_STEPS: the caps on Anderson mixing's map evaluations and on
-#     the plain fallback's, after which a column that has not passed is returned at its last iterate, reported by a
-#     RuntimeWarning, propagation_settled False and propagation_unsettled_calls, and differentiated as though it were
+#     the plain fallback's, after which a perturbation that has not passed is returned at its last iterate, reported by
+#     a RuntimeWarning, propagation_settled False and propagation_unsettled_calls, and differentiated as though it were
 #     the fixed point. Anderson mixing's cap stays at 60, the damped iteration's cap, because the trainer's one flag
 #     --max-propagation-steps sets it and the message-passing encoder's round cap (max_message_passing_rounds) together,
 #     and message passing keeps item 7's rule as registered: raising it would change message passing's runs. Its
@@ -255,7 +261,10 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     a damped round contracts by at most (1 - damping) + 0.9 damping = 0.95 in the max norm, so after k rounds from
 #     rest a column is within 0.95^k of its largest settled value: 0.046 at 60 and 2.1e-7 at 300, below rtol at every
 #     node whose value is at least 2.1e-4 of the largest. The cost falls only on the columns that reach the fallback,
-#     and a column still unsettled after it is reported as before. Both caps are provisional with the tolerances.
+#     and a column still unsettled after it is reported as before. With anderson_memory 0, Anderson mixing is itself the
+#     plain relaxation from rest, so the fallback continues it rather than repeating it from rest (since 3 December
+#     2026; before, it restarted from rest and repeated the first evaluations). Both caps are provisional with the
+#     tolerances.
 #   DEFAULT_ANDERSON_MEMORY and DEFAULT_ANDERSON_REGULARIZATION: Anderson mixing combines the last memory + 1 rounds of
 #     a column; the regularization is relative to the largest diagonal entry of the residuals' Gram matrix. They set how
 #     fast a solve settles and not where, since a column is accepted only by its settle test. Memory 5 and 1e-8 were the
@@ -772,8 +781,9 @@ class LinearResponseEncoder(nn.Module):
         adjoint_tolerance and adjoint_max_iterations the implicit backward pass's; all provisional until the owner rules
         them. solve_dtype is the number format the solve runs in, forward and backward, whatever the parameters' format
         (float64 by default, the owner's ruling of 2 December 2026), the response being cast back to the parameters'
-        format; None solves in the parameters' format. fixed_point_tolerance None runs num_propagation_steps damped rounds
-        from h(0) = u instead, a transient reading, in the parameters' format."""
+        format; None solves in the parameters' format, and a format coarser than the parameters' is refused
+        (check_solve_dtype). fixed_point_tolerance None runs num_propagation_steps damped rounds from h(0) = u instead,
+        a transient reading, in the parameters' format."""
         super().__init__()
         self.register_buffer("seed_mask_partner_index", None if seed_mask_partner_index is None else seed_mask_partner_index.long(), persistent=False)
         num_graph_edges = len(edge_sign)  # the gates index the graph's edges, before the entry edges leave the arrays below
@@ -848,8 +858,9 @@ class LinearResponseEncoder(nn.Module):
         self.solve_dtype = solve_dtype
         # for the run record: the map evaluations the last call made (damped rounds on a fixed count), and whether it
         # settled (True or False under the root-finder, None on a fixed count of rounds); the last root-finder call's
-        # counts and its backward solves; and, over every root-finder call since construction, how many there were
-        # and how many left a column unsettled, so a batch that failed mid-run is not lost to the last call
+        # counts, and the backward solves run since that call began (solve_to_the_fixed_point); and, over every
+        # root-finder call since construction, how many there were and how many left a perturbation unsettled, so a
+        # batch that failed mid-run is not lost to the last call
         self.propagation_steps_taken = 0
         self.propagation_settled: bool | None = None
         self.propagation_solve_record: dict | None = None
@@ -1111,6 +1122,18 @@ class LinearResponseEncoder(nn.Module):
             self.cross_relation_mixture = None
         # created last and only with entry edges, so an encoder without them draws the parameters it always drew
         self.entry_gain_logit = nn.Parameter(torch.randn(num_entry_relations, propagation_channels)) if num_entry_relations else None
+        self.check_solve_dtype()
+
+    def check_solve_dtype(self) -> None:
+        """Raises ValueError when solve_dtype is coarser than the parameters' format (float32 under float64 parameters,
+        or float16 or bfloat16 under float32 ones). The round's coefficients are computed in the parameters' format and
+        promoted into the solve, which works only when the solve's format holds the parameters' exactly; a coarser one
+        would mix the two formats in the sparse products, which refuse it. Checked at construction and again by each
+        solve, since the parameters' format can change afterwards (module.to)."""
+        parameters_dtype = self.gain_logit.dtype
+        if self.solve_dtype is not None and torch.promote_types(self.solve_dtype, parameters_dtype) != self.solve_dtype:
+            raise ValueError(f"solve_dtype {self.solve_dtype} is coarser than the parameters' format {parameters_dtype}: give a "
+                             "solve_dtype at least as fine as the parameters' format, or None to solve in it")
 
     @staticmethod
     def spectral_radius_of_unsigned_aggregate(num_graph_nodes: int, source: Tensor, target: Tensor, iterations: int = 200) -> float:
@@ -1619,15 +1642,15 @@ class LinearResponseEncoder(nn.Module):
 
         With fixed_point_tolerance set (amendment item 7 of 12 October 2026; the owner: "Use the convergence instead of
         8 steps. 8 steps is arbitrary, not physiological"), the default, the fixed point is found by the root-finder of
-        decision 9.157 (solve_to_the_fixed_point: Anderson mixing from rest with a per-node settle test for each column,
-        implicit differentiation backward, so no per-round graph is kept); the map evaluations it made are kept in
-        propagation_steps_taken and whether every column settled in propagation_settled. It replaced, on 2 December
-        2026, the damped iteration every run before then used, which repeated the round from h(0) = u until the relative
-        change of the state, in the Frobenius norm over the whole batch, fell below fixed_point_tolerance, so that one
-        number decided for the batch. With fixed_point_tolerance None the round is repeated num_propagation_steps times
-        from h(0) = u, which is what every run before 12 October 2026 did, and num_steps overrides both with that many
-        rounds, for the measurements that read the state at a chosen round; these are transient readings, not steady
-        states, and propagation_settled is then None.
+        decision 9.157 (solve_to_the_fixed_point: Anderson mixing from rest with a per-node settle test for each
+        perturbation, implicit differentiation backward, so no per-round graph is kept); the map evaluations it made are
+        kept in propagation_steps_taken and whether every perturbation settled in propagation_settled. It replaced, on 2
+        December 2026, the damped iteration every run before then used, which repeated the round from h(0) = u until the
+        relative change of the state, in the Frobenius norm over the whole batch, fell below fixed_point_tolerance, so
+        that one number decided for the batch. With fixed_point_tolerance None the round is repeated
+        num_propagation_steps times from h(0) = u, which is what every run before 12 October 2026 did, and num_steps
+        overrides both with that many rounds, for the measurements that read the state at a chosen round; these are
+        transient readings, not steady states, and propagation_settled is then None.
 
         The update is a contraction by construction (the gains are bounded and the adjacency is normalised), so it has
         one fixed point and the relaxation settles on it from any start: the bound is what makes the settle test a
@@ -1636,11 +1659,12 @@ class LinearResponseEncoder(nn.Module):
 
         Under a cone normalisation the propagation runs over columns rather than perturbations (cone_columns): one per
         seed for forward_cone, each with its own divisor, summed into its perturbation after the solve and before the
-        bottleneck and the pH weight, which read the perturbation's settled state as before. The root-finder settles
-        each column on its own. A column's state is zero outside its cone at rest and at every round, since an edge from
-        inside the cone ends inside it. A row's entries from outside the cone, which its rescaled divisor no longer
-        counts, therefore multiply only zeros, and the entries that do carry sum to at most one per row, so the
-        contraction holds on every state the solve visits."""
+        bottleneck and the pH weight, which read the perturbation's settled state as before. The root-finder mixes each
+        column with its own coefficients and settles a perturbation on the sum of its columns, its response, so its
+        columns settle together (solve_to_the_fixed_point). A column's state is zero outside its cone at rest and at
+        every round, since an edge from inside the cone ends inside it. A row's entries from outside the cone, which its
+        rescaled divisor no longer counts, therefore multiply only zeros, and the entries that do carry sum to at most
+        one per row, so the contraction holds on every state the solve visits."""
         cone_row_ratio = None
         if self.normalisation in CONE_NORMALISATIONS:
             sustained, column_perturbation, reached = self.cone_columns(perturbation_node_index, perturbation_sign_and_magnitude)
@@ -1701,11 +1725,13 @@ class LinearResponseEncoder(nn.Module):
 
         response_dtype = node_major_input.dtype  # the parameters' format, which the response is returned in
         if num_steps is None and self.fixed_point_tolerance is not None:
+            self.check_solve_dtype()
             if self.solve_dtype is not None and node_major_input.dtype != self.solve_dtype:
                 # the solve's format (DEFAULT_SOLVE_DTYPE); propagation_round reads node_major_input by name, so every
                 # state the solve visits is in it, and the coefficients the round multiplies by are promoted to it
                 node_major_input = node_major_input.to(self.solve_dtype)
-            state = self.solve_to_the_fixed_point(propagation_round, node_major_input)
+            state = self.solve_to_the_fixed_point(propagation_round, node_major_input, column_perturbation,
+                                                  perturbation_node_index.shape[0])
         else:  # a transient reading: a set number of damped rounds
             state = node_major_input  # h(0) = u, so after k steps the response reaches k edges from the perturbed nodes
             rounds = self.num_propagation_steps if num_steps is None else num_steps
@@ -1735,69 +1761,98 @@ class LinearResponseEncoder(nn.Module):
         # weights); a cast keeps a small value to its relative precision ("Running to a fixed point", DEFAULT_SOLVE_DTYPE)
         return state.permute(1, 0, 2).to(response_dtype)
 
-    def solve_to_the_fixed_point(self, propagation_round, node_major_input: Tensor) -> Tensor:
-        """The root-finder of decision 9.157 (models/root_finder.py): the fixed point of propagation_round, [N, B, C], B
-        being the perturbations or a cone normalisation's columns. It runs in node_major_input's format, which
-        response() sets to solve_dtype (float64 by default) before the call, so the rest state, every iterate and the
-        adjoint are in that format.
+    def solve_to_the_fixed_point(self, propagation_round, node_major_input: Tensor, column_perturbation: Tensor | None = None,
+                                 num_perturbations: int | None = None) -> Tensor:
+        """The root-finder of decision 9.157 (models/root_finder.py): the fixed point of propagation_round, [N, M, C], M
+        being the perturbations or a cone normalisation's columns; column_perturbation ([M], None when the columns are
+        the perturbations) gives the perturbation each column belongs to, out of num_perturbations. It runs in
+        node_major_input's format, which response() sets to solve_dtype (float64 by default) before the call, so the
+        rest state, every iterate and the adjoint are in that format.
 
         Forward, under torch.no_grad: Anderson mixing from rest (the zero state; 37f (7) starts from rest, and no state
         is carried over from an earlier call or epoch, 9.157 (e)), with its own coefficients for each column, for at
-        most max_propagation_steps map evaluations; a column passes when every node and channel has
-        |F(h) - h| <= fixed_point_tolerance * |h| + fixed_point_absolute_tolerance, F being propagation_round. A column
-        that has not passed by then is run by the plain relaxation (the damped round repeated) from rest, for at most
-        max_relaxation_steps more evaluations: 9.157 (d) takes the prototype's fallback with it, and the plain relaxation
-        settling is what item 40 (4) means by stable. propagation_steps_taken is the number of map evaluations made,
-        propagation_settled whether every column passed, and propagation_solve_record the counts.
+        most max_propagation_steps map evaluations. A perturbation passes when every node and channel of its state has
+        |F(h) - h| <= fixed_point_tolerance * |h| + fixed_point_absolute_tolerance, F being propagation_round; under
+        forward_cone a perturbation's state is the sum of its seed columns, its response, so the test reads that sum and
+        its verdict is given to each of its columns, which are frozen together. So a node that is zero in the
+        perturbation's response because two seeds' contributions cancel settles at the absolute tolerance, as one made
+        within a column does; the test of each seed column on its own that every call before 3 December 2026 made left
+        such a node at the columns' own error. A perturbation's verdict reads only its own columns, so no result depends
+        on its batch (9.157 (c)). A perturbation that has not passed by then is run by the plain relaxation (the damped
+        round repeated) from rest, for at most max_relaxation_steps more evaluations: 9.157 (d) takes the prototype's
+        fallback with it, and the plain relaxation settling is what item 40 (4) means by stable. With anderson_memory 0,
+        Anderson mixing is that relaxation from rest already, so the fallback continues it from its next round instead
+        of repeating it from rest. propagation_steps_taken is the number of map evaluations made, propagation_settled
+        whether every perturbation passed, and propagation_solve_record the counts, of columns.
 
-        A column that has passed neither is not returned silently: a RuntimeWarning names how many columns did not
-        settle and the largest ratio of a node's change to its allowance among them (root_finder.settle_ratio, above 1
-        where a column fails), propagation_settled is False, propagation_unsettled_calls counts the call, and the run
-        record reads both. Its last iterate is returned and differentiated as though it were the fixed point, which it
-        is only approximately.
+        A perturbation that has passed neither is not returned silently: a RuntimeWarning names how many columns did not
+        settle and the largest ratio of a node's change to its allowance among their perturbations
+        (root_finder.settle_ratio on the perturbation's state, above 1 where it fails), propagation_settled is False,
+        propagation_unsettled_calls counts the call, and the run record reads both. Its last iterate is returned and
+        differentiated as though it were the fixed point, which it is only approximately.
 
         Backward: the settled state is returned as one application of the map to it with the parameters attached, and
         its incoming gradient is replaced by the solution of the adjoint system (root_finder.attach_implicit_gradient,
-        adjoint_settings), so no per-round graph is kept; each solve is appended to adjoint_solve_record, which this
-        call empties, and an adjoint that does not settle raises."""
+        adjoint_settings), per column, so no per-round graph is kept; an adjoint that does not settle raises. Each
+        adjoint solve is appended to adjoint_solve_record when the backward pass runs it. Each call empties that list in
+        place first, so it holds the solves run since the last call began, an earlier call's among them when that
+        call's response is differentiated afterwards."""
         rest = torch.zeros_like(node_major_input)
         relative, absolute = self.fixed_point_tolerance, self.fixed_point_absolute_tolerance
+        self.adjoint_solve_record.clear()
         if node_major_input.shape[1] == 0:  # no columns: nothing to solve, and the map is not evaluated
             self.propagation_steps_taken, self.propagation_settled, self.propagation_calls = 0, True, self.propagation_calls + 1
             self.propagation_solve_record = {"anderson_map_evaluations": 0, "plain_map_evaluations": 0, "columns": 0, "columns_settled_by_anderson": 0,
                                              "columns_settled": 0, "largest_change_to_allowance_unsettled": None}
-            self.adjoint_solve_record = []
             return rest
+        # the settle test reads each perturbation's state: the sum of its columns where a perturbation has several (seed
+        # columns under forward_cone); where every perturbation has one column, in order, the sum is that column itself
+        summed = column_perturbation is not None and not torch.equal(
+            column_perturbation, torch.arange(num_perturbations, dtype=column_perturbation.dtype, device=column_perturbation.device))
+
+        def perturbation_state(state: Tensor) -> Tensor:  # [N, M, C] -> [N, num_perturbations, C]
+            if not summed:
+                return state
+            return torch.zeros(state.shape[0], num_perturbations, state.shape[2], dtype=state.dtype,
+                               device=state.device).index_add(1, column_perturbation, state)
+
+        def to_columns(per_perturbation: Tensor) -> Tensor:  # each perturbation's verdict, or ratio, to its columns
+            return per_perturbation[column_perturbation] if summed else per_perturbation
 
         def column_settled(iterate: Tensor, value: Tensor) -> Tensor:
-            return settled_by_node(iterate, value, relative, absolute, column_dim=1)
+            return to_columns(settled_by_node(perturbation_state(iterate), perturbation_state(value), relative, absolute, column_dim=1))
 
         with torch.no_grad():
             anderson = anderson_by_column(propagation_round, rest, 1, self.anderson_memory, self.anderson_regularization, column_settled,
                                           self.max_propagation_steps)
             state, settled, plain_evaluations = anderson.state, anderson.settled, 0
-            if not bool(settled.all()):  # the fallback: the plain relaxation, from rest, for the columns not yet settled
-                plain = anderson_by_column(propagation_round, torch.where(settled[None, :, None], state, rest), 1, 0, 0.0, column_settled,
-                                           self.max_relaxation_steps, frozen_columns=settled)
+            anderson_evaluations, settled_by_anderson = anderson.map_evaluations, int(anderson.settled.sum())
+            if not bool(settled.all()):
+                # the fallback: the plain relaxation, from rest, for the columns not yet settled; with memory 0 Anderson
+                # mixing was that relaxation, so the fallback continues it from its next round, the map's last value
+                restart = anderson.last_value if self.anderson_memory == 0 else rest
+                plain = anderson_by_column(propagation_round, torch.where(settled[None, :, None], state, restart), 1, 0, 0.0,
+                                           column_settled, self.max_relaxation_steps, frozen_columns=settled)
                 state, settled, plain_evaluations = plain.state, plain.settled, plain.map_evaluations
+            del anderson
             worst_ratio = None
             if not bool(settled.all()):
-                ratio = settle_ratio(state, propagation_round(state), relative, absolute, column_dim=1)
+                ratio = to_columns(settle_ratio(perturbation_state(state), perturbation_state(propagation_round(state)), relative, absolute,
+                                                column_dim=1))
                 worst_ratio = float(ratio[~settled].max())
-        self.propagation_steps_taken = anderson.map_evaluations + plain_evaluations
+        self.propagation_steps_taken = anderson_evaluations + plain_evaluations
         self.propagation_settled = bool(settled.all())
         self.propagation_calls += 1
         self.propagation_solve_record = {
-            "anderson_map_evaluations": anderson.map_evaluations, "plain_map_evaluations": plain_evaluations,
-            "columns": int(settled.numel()), "columns_settled_by_anderson": int(anderson.settled.sum()), "columns_settled": int(settled.sum()),
+            "anderson_map_evaluations": anderson_evaluations, "plain_map_evaluations": plain_evaluations,
+            "columns": int(settled.numel()), "columns_settled_by_anderson": settled_by_anderson, "columns_settled": int(settled.sum()),
             "largest_change_to_allowance_unsettled": worst_ratio}
         if not self.propagation_settled:
             self.propagation_unsettled_calls += 1
             warnings.warn(f"the propagation did not reach its fixed point: {int((~settled).sum())} of {settled.numel()} columns unsettled after "
-                          f"{anderson.map_evaluations} evaluations of Anderson mixing and {plain_evaluations} of the plain relaxation; the "
+                          f"{anderson_evaluations} evaluations of Anderson mixing and {plain_evaluations} of the plain relaxation; the "
                           f"largest change at a node is {worst_ratio:.3g} times its allowance (rtol {relative:g}, atol {absolute:g})",
                           RuntimeWarning, stacklevel=3)
-        self.adjoint_solve_record = []
         return attach_implicit_gradient(propagation_round, state, 1, self.adjoint_settings, self.adjoint_solve_record)
 
     def present_nodes(self, perturbation_node_index: Tensor) -> Tensor | None:
