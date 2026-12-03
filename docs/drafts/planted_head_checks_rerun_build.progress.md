@@ -212,3 +212,42 @@ rule and the 1 Dec rule.
   is the resumed run's alone; its "39859 s of fitting in all" sums the fit times recorded for all 776. Page re-rendered
   at 05:28 UTC. Full suite on the re-rendered page: 2595 passed, 51 skipped, 4 warnings in 358.34 s, exit 0. Not
   read: interpreting the numbers is a research step for a Fable pass.
+
+- 3 December 2026, the faults of the Fable reading fixed and layer 1 rerun (engineering, Opus 5.5). The owner: "fix
+  them all, then rerun layer 1". The faults are section 8 of
+  `docs/records/2026-12/planted_head_checks_rerun_reading_2026-12-03.md`; each was checked against the script first.
+  Fixed (commit d35a3f4): 8.1, the page now says under "Every trained price arm" that the subset-code and data-chosen
+  arms are one arm in training (psi(M - k + 1) - psi(k + 1) against ln((1 - pi) / pi), within 0.1 nat while 5 or more
+  links are expected open), both kept; 8.2, the "as unlabelled" arm of the evidenced negatives is fitted with
+  eps + (1 - eps) c (0.55, 0.65), the propensity its labels were made with, and the "used" arm keeps c, which is right
+  for it (`evidenced_negatives_propensity`); 8.3, trained fits now save `expected_gate_values`,
+  `test_time_gate_values` and `strength_values`, and the page says "expected value above 0.5" is not compared across
+  link forms and that the 312 cached gate-times-strength fits lack the separate values; 8.5, check B's "test" reversal
+  column is removed from the page with the reason (0 by construction, 0 of 5280 module records; a meaningful reading
+  needs a reference the fits do not save), check B not refitted; 8.7, layer 1's joint fit runs until its loss falls
+  by less than 0.001 nats over 1000 iterations, or L-BFGS-B's own convergence (ftol 0, gtol 1e-6), cap 100000
+  iterations, each of its five joint fits recording iterations, convergence and why it stopped, with a table and the
+  count at the cap on the page and the criterion under "Choices the session made" (a probe on four fits: 10871 to
+  23445 iterations); 8.9, the run block says how many fits were fitted in the run and how many came from the results
+  file, and what the wall time and the summed time each cover; 8.10, the low-gain planted counts are given by planted
+  strength beside the total. Not changed: 8.8 (a finding) and 8.11 (by design), as the brief says; 8.4 and 8.6 were not
+  in the brief. Tests added.
+  The first rerun stopped at its first fit: `module_number_costs` took the logarithm of 0. Run to convergence, some
+  modules' scales reach about 270 to 900 and biases -565 to -700, 30 to 90 prior standard deviations from 0, where the
+  old grid's sum underflowed and missed the integrand's mass. Fixed (commit 384dbcf): `one_number_cost` integrates in
+  log space over a union of grids about the fit, the Gaussian approximation's mode, 0 and the integrand's refined
+  peak, plus even points over the stretch within 30 nats of the peak, with the log of the integrand linear between
+  points; checked against Gaussian closed forms (within 1e-4 nats) and against a dense grid on 16 numbers of four
+  converged fits (within 0.01 nats); the page's module-numbers table adds the median and greatest per module.
+  The rerun: the cache was copied to `data/cache/planted_head_checks_rerun/runs.before_layer1_rerun_2026-12-03.jsonl`
+  (776 fits, SHA-256 e6020b40...7dfe), the 20 layer-1 entries removed from `runs.jsonl` and nothing else; job keys are
+  the job tuples alone, and a dry count gave 20 jobs to run, all layer 1, with the 636 layer-2 and 120 check-B fits
+  reused. `PYTHONPATH=. python experiments/run_planted_head_checks_rerun.py --workers 4`, 14:03 to 15:08 UTC, 3909 s
+  wall with 4 workers on a machine shared with another session's jobs (load about 8), 15457 s of fitting for the 20.
+  The cache holds 776 fits again; its 756 layer-2 and check-B lines are identical to the backup's. Joint fits: 99 of
+  100 converged (82 by the change in loss, 17 by L-BFGS-B's own rule); the one at the cap is the 1 December world's
+  everything-fitted fit of world 9 at 1200; the two starts the layer is read at converged in all 40, in 5281 to 66064
+  iterations. The page and its JSON were re-rendered by the run, stamp at 384dbcf. `generate_status.py` and
+  `generate_file_index.py` changed only their stamp lines, which were discarded. Full suite on the re-rendered page,
+  `set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`: 2605 passed, 51 skipped, 4 warnings in
+  282.46 s, exit 0. Not read: interpreting the numbers is a research step for a Fable pass.
