@@ -1025,6 +1025,18 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/link_price_2026-12-02.md"
     },
+    "docs/records/2026-12/hpa_cluster_type_classes_2026-12-03.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "the Fable pass on decision 9.155 (1) that decides, on the owner's instruction of 3 December 2026 and a generally inclusive preference, the questions the draft of 28 November 2026 put to the owner: the cell class of each of HPA's 48 single-nucleus cluster types as one table with sources, Question A, B1 to B9 and the reference type of the dopaminergic step, what HPA's per-cluster file shows about the mixed types, what a thin type costs under the weight formula, and what the decisions touch in code and registration; nothing in it is built or ruled"
+    },
+    "docs/records/2026-12/hpa_cluster_type_classes_2026-12-03.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_cluster_type_classes_2026-12-03.md"
+    },
     "docs/records/2026-12/weak_links_2026-12-02.md": {
       "class": "record",
       "recorded": "2026-12-02",
