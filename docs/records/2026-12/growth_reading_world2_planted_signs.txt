@@ -1,0 +1,5 @@
+kappa 1: modules with the same signs up to one sign for the module 6 of 24; members whose sign differs 51 of 240; share of test labels that differ between the two training sizes, by seed 0.080, 0.119, 0.071
+kappa 2: modules with the same signs up to one sign for the module 7 of 24; members whose sign differs 49 of 240; share of test labels that differ between the two training sizes, by seed 0.075, 0.076, 0.071
+kappa 4: modules with the same signs up to one sign for the module 10 of 24; members whose sign differs 35 of 240; share of test labels that differ between the two training sizes, by seed 0.061, 0.069, 0.044
+all: 72 modules; identical signs 20; every sign reversed 3; members whose sign differs up to the module's sign 135 of 720; share of test labels differing, mean over the 9 pairs of worlds 0.074
+|cosine| with the centroid of the other members (1000 training perturbations): members whose sign differs, median 0.108 (q90 0.287, n 135); members whose sign is the same, median 0.275 (q10 0.077, n 585)

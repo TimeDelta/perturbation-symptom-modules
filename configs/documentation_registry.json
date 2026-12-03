@@ -1442,6 +1442,18 @@
       "class": "draft",
       "recorded": "2026-12-03",
       "what": "the working log of the engineering session that built and ran the planted check of 9.158's growth rule that decision 9.161 rules (experiments/run_planted_growth_check.py, docs/generated/planted_growth_check.md); engineering only, the numbers not interpreted"
+    },
+    "docs/records/2026-12/planted_growth_check_reading_2026-12-03.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "a Fable reading of the planted check of 9.158's growth rule that decision 9.161 rules (docs/generated/planted_growth_check.md, synthetic worlds only): with independent columns the floor of (10) recovers the planted modules as its derivation says; with columns sharing common factors it grows one module of most of the graph and the participation-ratio effective n overcorrects; the flip and overlap hold; the head's AUROC does not tell grown modules from random groups and the pruned arms' advantage is selection by the labels; growth on the scaled response finds nothing; faults in the check's labels and controls; its scripts and outputs (growth_reading_*) are beside it"
+    },
+    "docs/records/2026-12/planted_growth_check_reading_2026-12-03.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/planted_growth_check_reading_2026-12-03.md"
     }
   }
 }
