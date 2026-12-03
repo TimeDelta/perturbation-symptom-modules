@@ -1454,6 +1454,18 @@
       "recorded": "2026-12-03",
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/planted_growth_check_reading_2026-12-03.md"
+    },
+    "docs/records/2026-12/growth_fixes_2026-12-03.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "a factual engineering note of the rerun of the planted growth check (experiments/run_planted_growth_check.py, docs/generated/planted_growth_check.md) after the 3 December 2026 fixes and two new admission arms: World 2's planted signs and labels no longer move with the training size; the pruned arms get a like-for-like random-and-pruned control (grown minus random falls from the page's +0.08/+0.12 to -0.01 to +0.03); the matched count is split into planted_recovered (at most 8) and grown_modules_matched; and the shared_factor and min_to_members admission arms' recovery and precision against the n and effective-n floors at column correlation 0, 0.5, 0.9; numbers reported, not interpreted for the decision"
+    },
+    "docs/records/2026-12/growth_fixes_2026-12-03.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "the working log of the engineering pass that made the 3 December 2026 growth-check fixes (experiments/run_planted_growth_check.py) and reran the check"
     }
   }
 }
