@@ -1,0 +1,16 @@
+world 0 size 300 planted loss 1788.61
+from_truth, converged            loss minus planted -88.27; modules whose activation is a step (under a tenth of the rows between 0.01 and 0.99): 8 of 16; correlation with the planted activation per module: median 0.92, under 0.5 in 0, least 0.54; mean absolute difference from the planted activation 0.227
+      per module correlation: [0.9, 0.99, 0.64, 1.0, 0.54, 0.99, 0.9, 0.97, 1.0, 0.86, 0.68, 0.84, 0.93, 0.68, 0.93, 0.94]
+from_neutral, converged          loss minus planted -92.49; modules whose activation is a step (under a tenth of the rows between 0.01 and 0.99): 9 of 16; correlation with the planted activation per module: median 0.77, under 0.5 in 4, least 0.13; mean absolute difference from the planted activation 0.261
+      per module correlation: [0.45, 0.13, 0.64, 1.0, 0.54, 0.99, 0.91, 0.97, 1.0, 0.86, 0.68, 0.99, 0.91, 0.31, 0.31, 0.57]
+from_truth, 2000 iterations      loss minus planted -83.60; modules whose activation is a step (under a tenth of the rows between 0.01 and 0.99): 5 of 16; correlation with the planted activation per module: median 0.91, under 0.5 in 0, least 0.54; mean absolute difference from the planted activation 0.226
+      per module correlation: [0.88, 0.97, 0.64, 1.0, 0.54, 0.99, 0.9, 0.97, 1.0, 0.88, 0.7, 0.89, 0.92, 0.77, 0.95, 0.95]
+from_neutral, 2000 iterations    loss minus planted -89.22; modules whose activation is a step (under a tenth of the rows between 0.01 and 0.99): 7 of 16; correlation with the planted activation per module: median 0.80, under 0.5 in 4, least 0.13; mean absolute difference from the planted activation 0.265
+      per module correlation: [0.46, 0.13, 0.64, 1.0, 0.54, 0.99, 0.84, 0.96, 0.99, 0.88, 0.75, 0.99, 0.91, 0.31, 0.33, 0.65]
+the page reads from_neutral, converged ; greatest absolute difference of its gains from the JSON's: 0.0000
+from_truth, converged            best chance gain 6.71; unplanted over 1 nat 16 | half ln n: 0.9 kept 13 of 16, 0.3 kept 3 of 18, chance 7 | ln 192: 0.9 kept 11 of 16, 0.3 kept 0 of 18, chance 1 | above every chance link: 0.9 11, 0.3 0
+from_neutral, converged          best chance gain 7.15; unplanted over 1 nat 25 | half ln n: 0.9 kept 13 of 16, 0.3 kept 3 of 18, chance 6 | ln 192: 0.9 kept 10 of 16, 0.3 kept 0 of 18, chance 2 | above every chance link: 0.9 7, 0.3 0
+from_truth, 2000 iterations      best chance gain 6.67; unplanted over 1 nat 16 | half ln n: 0.9 kept 13 of 16, 0.3 kept 3 of 18, chance 7 | ln 192: 0.9 kept 11 of 16, 0.3 kept 0 of 18, chance 1 | above every chance link: 0.9 10, 0.3 0
+from_neutral, 2000 iterations    best chance gain 7.08; unplanted over 1 nat 23 | half ln n: 0.9 kept 13 of 16, 0.3 kept 2 of 18, chance 5 | ln 192: 0.9 kept 10 of 16, 0.3 kept 0 of 18, chance 2 | above every chance link: 0.9 7, 0.3 0
+planted activations              best chance gain 4.94; unplanted over 1 nat 6 | half ln n: 0.9 kept 13 of 16, 0.3 kept 0 of 18, chance 1 | ln 192: 0.9 kept 5 of 16, 0.3 kept 0 of 18, chance 0 | above every chance link: 0.9 5, 0.3 0
+gains at the two converged starts: correlation 0.971; differ by over 1 nat on 19 of 192 links (planted 6), over 2 nats on 7; the sets over ln 192 differ in 2 links, over half ln n in 7

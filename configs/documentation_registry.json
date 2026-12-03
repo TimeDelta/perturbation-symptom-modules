@@ -1399,13 +1399,19 @@
       "class": "record",
       "recorded": "2026-12-03",
       "append_only": true,
-      "what": "a Fable reading of the rerun of the planted head checks (decisions 9.159 and 9.160; 776 fits at commit 9fa9515, synthetic worlds): the test-time and expected values of a gate link name the same open set; gate times strength finds more links of both strengths and opens more unplanted ones; only the delayed cost schedule trains stably from the half-open start; the price arms differ by where a threshold on the gain falls, and weak links cannot be kept without chance links; evidenced negatives help on crowded symptoms; nearly every candidate is not determinable at the illustrative cut-off; the carried sign cuts but does not prevent module reversals; nine possible faults in the run, none in the fits; its scripts are in the folder of the same name"
+      "what": "a Fable reading of the rerun of the planted head checks (decisions 9.159 and 9.160; 776 fits at commit 9fa9515, synthetic worlds): the test-time and expected values of a gate link name the same open set; gate times strength finds more links of both strengths and opens more unplanted ones; only the delayed cost schedule trains stably from the half-open start; the price arms differ by where a threshold on the gain falls, and weak links cannot be kept without chance links; evidenced negatives help on crowded symptoms; nearly every candidate is not determinable at the illustrative cut-off; the carried sign cuts but does not prevent module reversals; nine possible faults in the run, none in the fits; its scripts are in the folder of the same name; a dated addition of 3 December 2026 re-reads the layer-1 answers after the layer-1 rerun (commit 076cf76) and adds what the joint fit's free activations do to layer 1's chance links"
     },
     "docs/records/2026-12/planted_head_checks_rerun_reading_2026-12-03.progress.md": {
       "class": "record",
       "recorded": "2026-12-03",
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/planted_head_checks_rerun_reading_2026-12-03.md"
+    },
+    "docs/records/2026-12/planted_head_checks_rerun_reading_2026-12-03.relayer1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote the dated addition of 3 December 2026 (the layer-1 rerun) to docs/records/2026-12/planted_head_checks_rerun_reading_2026-12-03.md"
     }
   }
 }
