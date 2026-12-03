@@ -1085,6 +1085,18 @@
       "append_only": true,
       "what": "the working log of the Fable pass(es) that wrote docs/records/2026-12/r_rules_serotonin_peptides_grouping_2026-12-02.md"
     },
+    "docs/records/2026-12/r8_choice_2026-12-03.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "a Fable pass (no fallback) making the choice the owner delegated on [R 8] (3 December 2026: \"can you please ask fable to choose between A-E?\"): ambient serotonin takes option A, zero-net-flux microdialysis at 1.4 nM (evidence range 0.7 to 2.8 nM), with voltammetry's 40 to 77 nM recorded beside it and not used, the reasons (the node needs a tissue-wide awake resting level, the voltammetric calibration is unvalidated in tissue, and in vivo receptor evidence fits low nanomolar), the gaps of the 2 December record closed or still open, and a recommendation for the owner to confirm on the peptide receptor bands (a per-peptide band from dialysate level and recovery, with no ambient value where none is sourced); nothing is ruled or registered by it"
+    },
+    "docs/records/2026-12/r8_choice_2026-12-03.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "the working log of the Fable pass(es) that wrote docs/records/2026-12/r8_choice_2026-12-03.md"
+    },
     "docs/records/2026-12/r_rules_37i_family_gates_2026-12-02.md": {
       "class": "record",
       "recorded": "2026-12-02",
