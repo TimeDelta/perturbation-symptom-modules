@@ -202,3 +202,13 @@ rule and the 1 Dec rule.
   shallow; `tests/test_documentation_process.py` 65 passed; committed as 2660b56. `docs/open_decisions.md` not edited.
   Full suite at 2660b56, `set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`: 2595 passed,
   51 skipped, 4 warnings in 396.12 s, exit 0. Next: commit this log, hand back.
+
+- 3 December 2026, the full grid. The first full run was stopped before it finished; the owner asked that it be
+  resumed and not rerun, its cache kept ("I wanted to cancel only the clearing of that cache. If it can be resumed
+  within risking the experiment, then do so"). The fitting code is unchanged since the cached fits (only the page's
+  rendering changed after them), so the run was resumed from the cache's 347 fits,
+  `PYTHONPATH=. python experiments/run_planted_head_checks_rerun.py --workers 4`, and fitted the other 429; the cache
+  `data/cache/planted_head_checks_rerun/runs.jsonl` holds 776 fits, the whole grid. The page's "2806 s of wall time"
+  is the resumed run's alone; its "39859 s of fitting in all" sums the fit times recorded for all 776. Page re-rendered
+  at 05:28 UTC. Full suite on the re-rendered page: 2595 passed, 51 skipped, 4 warnings in 358.34 s, exit 0. Not
+  read: interpreting the numbers is a research step for a Fable pass.
