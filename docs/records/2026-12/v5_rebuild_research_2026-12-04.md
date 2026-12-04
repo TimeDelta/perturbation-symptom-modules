@@ -230,3 +230,208 @@ is out of this item's scope, but it will be stale once the mapping of 9.155 (6) 
 - I did not compare the two per-type files again; the differences quoted are the measurement of 28 November 2026.
 - No page read for this item refused, asked whether the visitor is human, or carried text addressed to an AI
   assistant.
+
+## 2. Pitavastatin: identity, ATC code and mechanism (decision 9.92 (c))
+
+All pages were read on 4 December 2026 between 20:42 and 20:47 UTC with `experiments/read_public_page.py`, the
+GtoPdb REST service with the owner's key as the proxy injects it (no saved file holds it). The saved file of each is
+named by the first 16 characters given. In scope: identity, ATC, mechanism. Out of scope and not done: the rule-14
+admission parts, affinity values for a target row, the label events, and the wiring itself.
+
+### 2.0 Verdict
+
+| Field | Value | Sources that agree | Disagreement |
+|---|---|---|---|
+| ChEMBL parent | **CHEMBL1201753** (PITAVASTATIN), as row 123 of `configs/chembl_parent_corrections.csv` holds | ChEMBL_37 (its own hierarchy); GtoPdb ligand 3035 (link and identical InChIKey); DrugCentral 2214 | none on the parent; four notes on the neighbouring identifiers (2.1) |
+| ATC code | **C10AA08** (HMG CoA reductase inhibitors) | WHO ATC/DDD index; KEGG DRUG D01862; ChEMBL_37; DrugCentral; SIDER 4.1 `drug_atc.tsv`; RxNav gives the fourth level C10AA | none. Two combination codes also hold it (C10BA13, C10BA14). No code in group N |
+| Mechanism target | **HMGCR** (human, UniProt P04035, ChEMBL target CHEMBL402, GtoPdb target 639) and no other | ChEMBL_37 mechanisms (from the US label); the current US label; GtoPdb; KEGG DRUG; DrugCentral | GtoPdb does not tag it the primary target, for want of public human data (2.3) |
+| Action type | **INHIBITOR** (competitive) | ChEMBL_37 INHIBITOR; GtoPdb "Inhibitor" / "Inhibition"; US label "an inhibitor of"; KEGG; WHO's class text "competitive inhibitors" | none |
+
+### 2.1 Identity and the ChEMBL parent
+
+**ChEMBL_37** (the pinned release: `data/raw/chembl/chembl_release.json` in the main checkout and the live
+`status.json`, `29dc1fb09487a8d2`, both read "ChEMBL_37", release date 2026-05-01).
+
+- `molecule/CHEMBL1201753.json` (`69a4d8710325e852`): pref_name PITAVASTATIN, max_phase 4, first_approval 2009,
+  synonyms "Pitavastatin" of types INN and ATC, parent_chembl_id CHEMBL1201753 (its own parent), C25H24FNO4, InChIKey
+  `VGYFMXBACGZSIL-MCBHFWOFSA-N`.
+- `molecule_form/CHEMBL1201753.json` (`db0a3899a7462a15`): four forms, CHEMBL1201753 (is_parent true) and three
+  salts, CHEMBL1237061 PITAVASTATIN CALCIUM (`2f77207ba3a564a8`), CHEMBL3989920 PITAVASTATIN SODIUM
+  (`e1d8b81595295be2`) and CHEMBL3989923 PITAVASTATIN MAGNESIUM (`e45851bfb529b986`), each with parent_chembl_id
+  CHEMBL1201753.
+- `molecule/CHEMBL3392031.json` (`f4590cd962baee8f`), the second cache id of row 123: pref_name null, max_phase null,
+  no synonyms, **its own parent in ChEMBL**, InChIKey `VGYFMXBACGZSIL-RTBURBONSA-N`. The first block of the key is
+  pitavastatin's, so the atoms and bonds are the same; the SMILES carries both stereocentres and draws the 6,7 double
+  bond without geometry (`C=C` where the parent has `/C=C/`). It is a second ChEMBL record of the pitavastatin
+  skeleton with the E geometry left unstated, and ChEMBL does not link it to CHEMBL1201753.
+
+**GtoPdb** (independent curation). `services/ligands?name=pitavastatin` (`f096e03c8a5ac3b5`): ligandId 3035, INN
+pitavastatin, approved, "FDA (2009)". `services/ligands/3035/structure` (`41bc3d4b13044dea`): IUPAC name
+"(E,3R,5S)-7-[2-cyclopropyl-4-(4-fluorophenyl)quinolin-3-yl]-3,5-dihydroxyhept-6-enoic acid", InChIKey
+`VGYFMXBACGZSIL-MCBHFWOFSA-N`, identical to the ChEMBL parent's. `services/ligands/3035/databaseLinks`
+(`cbf55da14c324c23`): "ChEMBL Ligand" CHEMBL1201753; CAS 147511-69-1; PubChem CID 5282452; DrugCentral 2214.
+
+**DrugCentral** (`drugcentral.org/drugcard/2214`, `e68930adb968eec3`): pitavastatin, CAS 147511-69-1, ChEMBL_ID
+CHEMBL1201753 and CHEMBL1237061, IUPHAR_LIGAND_ID 3035, PUBCHEM_CID 5282452, UNII M5681Q5F9P.
+
+**Reading.** The parent is CHEMBL1201753 by ChEMBL's own hierarchy for the calcium salt, and two independent
+curations (GtoPdb, DrugCentral) point at the same record, GtoPdb with a structure that matches key for key. Row 123
+stands as it is.
+
+**Notes, none of which changes the parent:**
+
+1. **CHEMBL3392031 is joined to pitavastatin by the correction row, not by ChEMBL.** ChEMBL keeps it as its own
+   parent with no name and no mechanism. Row 123's sources sentence names ChEMBL's hierarchy for CHEMBL1237061 only;
+   for CHEMBL3392031 the ground is the shared skeleton (same first InChIKey block, both stereocentres, double-bond
+   geometry unstated). Proposed addition to row 123's `sources`: "CHEMBL3392031 is its own parent in ChEMBL_37 with
+   no name; it is the same skeleton with the 6,7 double bond drawn without geometry (InChIKey
+   VGYFMXBACGZSIL-RTBURBONSA-N against the parent's VGYFMXBACGZSIL-MCBHFWOFSA-N); GtoPdb ligand 3035 links
+   CHEMBL1201753 with the parent's InChIKey (Fable pass of 4 December 2026)".
+2. **PubChem CID: the repository keys pitavastatin on 132804 (`CID100132804`); GtoPdb and DrugCentral both give
+   5282452.** Not resolved here: PubChem is outside what `experiments/read_public_page.py` may request (only the pKa
+   records), and Wikidata's API is closed by its robots file. A SIDER id of the form `CID1...` is STITCH's merged
+   ("flat") compound, which need not be the stereo-specific CID a curated database links, and CHEMBL3392031's
+   unstated geometry fits that; this is my inference, not something read. SIDER 4.1 itself files `CID100132804`
+   under C10AA08 (`data/raw/sider_4.1/drug_atc.tsv`, line 1336, main checkout), so within SIDER the id is
+   pitavastatin's. It bears on the perturbation id only, and not on the ChEMBL parent.
+3. **RxNorm**: RxNav gives 861634 as pitavastatin, type IN (`ae16566f4f5e4de1`), which is the OnSIDES ingredient row
+   123 names. DrugCentral lists "861612 RXNORM", which RxNav gives as Livalo, type BN (`ee8182039b1c3f28`): DrugCentral
+   holds the brand concept, not a different ingredient.
+4. KEGG DRUG has no entry for the free acid: D01862 is the calcium salt (CAS 147526-32-7), D10568 the calcium
+   hydrate, D11092 the magnesium salt (`7235db9b855a7eb9`). The CAS numbers differ from GtoPdb's for that reason.
+
+### 2.2 ATC code
+
+- **WHO ATC/DDD index** (the classification's owner). `https://atcddd.fhi.no/atc_ddd_index/?code=C10AA08`
+  (`d2d4d68f36b4ee1b`): "C10AA08 pitavastatin", DDD 2 mg O, under "C10AA HMG CoA reductase inhibitors".
+  `https://atcddd.fhi.no/atc_ddd_index/?name=pitavastatin` (`3d9397f0536a3cff`): "Found 3 entries starting with
+  'pitavastatin'": C10AA08 pitavastatin, C10BA13 pitavastatin and ezetimibe, C10BA14 pitavastatin and fenofibrate;
+  "Last updated: 2026-01-20".
+- **KEGG DRUG** `rest.kegg.jp/get/D01862` (`c5a9a7149a42e6aa`): "REMARK ATC code: C10AA08".
+- **ChEMBL_37** `molecule/CHEMBL1201753.json`: atc_classifications ["C10AA08"]; `atc_class.json?level5=C10AA08`
+  (`7045494811fb8dbf`): who_name pitavastatin. The salt records carry no ATC code, so a lookup by the cache id
+  CHEMBL1237061 finds none.
+- **DrugCentral**: ATC C10AA08, C10BA13, C10BA14.
+- **SIDER 4.1** `drug_atc.tsv` (the pinned copy in the main checkout): `CID100132804	C10AA08`, its only row for the
+  drug. So the repository already holds the code and no row of `configs/atc_code_supplements.csv` is needed.
+- **RxNav** `rxclass/class/byRxcui.json?rxcui=861634&relaSource=ATC` (`cb17223ea5d7a111`): class C10AA "HMG CoA
+  reductase inhibitors" (RxNav files ingredients at the fourth level).
+
+All agree. Every one of these takes the code from WHO in the end, so they are independent as records and not as
+judgements, which is all an ATC code admits. No regulator's document was read for it: the UK eMC holds no pitavastatin
+product (`www.medicines.org.uk/emc/search?q=pitavastatin`, `5a029c92ab8e649b`: "No search results for pitavastatin"),
+the US label carries no ATC code, and `configs/ema_assessment_reports.csv` has no pitavastatin row.
+
+The code is in group C, so pitavastatin does not enter by the group-N rule, as decision 9.92 (c) already says: what
+the wiring needs is an admission outside group N (the shape of the substance rows of
+`configs/admitted_atc_prefixes.csv`), whose grounds are not in this item's scope.
+
+### 2.3 Mechanism target and action type
+
+- **ChEMBL_37, pinned** (`data/raw/chembl/mechanisms.json`, main checkout) and the live service
+  (`mechanism.json?parent_molecule_chembl_id=CHEMBL1201753`, `4e076bfe4f242aa1`, total_count 3), identical: three
+  rows, mec_id 1054 (molecule CHEMBL1237061, calcium), 6914 (CHEMBL3989923, magnesium) and 6915 (CHEMBL3989920,
+  sodium), each parent_molecule_chembl_id CHEMBL1201753, target_chembl_id **CHEMBL402**, action_type **INHIBITOR**,
+  mechanism_of_action "HMG-CoA reductase inhibitor", direct_interaction 1, disease_efficacy 1, reference the FDA
+  label `label/2013/022363s012lbl.pdf`. **No row is keyed by CHEMBL1201753 as the molecule, and none by
+  CHEMBL3392031**: the mechanism is found through the parent column or through the cache id CHEMBL1237061.
+  CHEMBL402 (`target/CHEMBL402.json`, `4cb945dfc24a3179`, and the pinned `targets.json`):
+  "3-hydroxy-3-methylglutaryl-coenzyme A reductase", SINGLE PROTEIN, Homo sapiens, P04035, HMGCR.
+- **The US label** (the source ChEMBL cites, read in its current version): DailyMed set
+  44dcbf97-99ec-427c-ba50-207e0069d6d2, LIVALO, version 12, effective 31 March 2026 (`62d763d66d086f4f`), section
+  12.1: "Pitavastatin is an inhibitor of 3-hydroxy-3-methylglutaryl-coenzyme A (HMG-CoA) reductase, the enzyme that
+  catalyzes the conversion of HMG-CoA to mevalonate, a rate-limiting step in the biosynthetic pathway for
+  cholesterol." The section names no other target.
+- **GtoPdb** (independent of the label lineage). `services/ligands/3035/comments` (`cc80a9d99e0a2911`),
+  mechanismOfAction: "Like other statins, pitavastatin inhibits HMG CoA reductase (HMGCR) activity. As this enzyme is
+  responsible for catalysing the first step of cholesterol synthesis, its inhibition reduces the amount of
+  cholesterol produced." `services/ligands/3035/interactions` (`ff75c828921c0762`): one interaction, target 639
+  "hydroxymethylglutaryl-CoA reductase", type "Inhibitor", action "Inhibition", selectivity "Selective", species Rat,
+  primaryTarget false. Target 639 (`0077d57bc46686e5`, `4b7c3a620f75e7e2`): HGNC HMGCR, human UniProt P04035, ChEMBL
+  target CHEMBL402.
+- **KEGG DRUG** D01862: "TARGET HMGCR [HSA:3156] [KO:K00021]"; "EFFICACY Antihyperlipidemic, HMG-CoA reductase
+  inhibitor".
+- **WHO**, the C10AA class text: "This group comprises agents which act as competitive inhibitors of
+  3-hydroxy-3-methylglutaryl coenzyme A reductase (HMG CoA reductase)."
+- **DrugCentral**: one mechanism row, "3-hydroxy-3-methylglutaryl-coenzyme A reductase", P04035, HMDH_HUMAN,
+  INHIBITOR, with "MoA source" CHEMBL, so it is ChEMBL's row again and not a further source.
+
+Lineages: (i) the US label, with ChEMBL and DrugCentral resting on it; (ii) GtoPdb; (iii) KEGG; (iv) WHO's class
+definition. They agree on one target, HMGCR, and one action, inhibition.
+
+**Disagreements and gaps, recorded and not settled:**
+
+1. **GtoPdb does not tag HMGCR as pitavastatin's primary target.** Its bioactivityComments: "We have been unable to
+   find publicly available bioactivity for this drug at its proposed human target, therefore we have not tagged a
+   primary drug target in this instance." Its one interaction is on the rat enzyme. This is a statement about the
+   data GtoPdb found, and its own mechanism comment names HMGCR; it is not a different target. A build that reads
+   GtoPdb's `primaryTarget` flag would find none for this drug.
+2. **One measurement, filed three ways.** GtoPdb's interaction cites Zhao, Zhou and Liu 2009 (PMID 19879766,
+   doi:10.1016/j.bmc.2009.10.021; according to PubMed, its MeSH terms include "Rats" and "Liver") as "Ki" 8.9x10^-6,
+   pKi 5.1, rat, with "Note this assay used the pitavastatin calcium salt." ChEMBL files the same paper's value for
+   CHEMBL1237061 as "IC50 = 8900 nM" against CHEMBL402 (`ca99b7d9f00b07b7`), the assay marked "Homologous protein
+   target assigned" (`29dd8072067a98dc`), which is ChEMBL's way of saying the enzyme was not human. DrugCentral shows
+   HMDH_RAT IC50 4.98 from ChEMBL. So the parameter is a Ki in one and an IC50 in the others, and 8.9 micromolar
+   gives 5.05, which GtoPdb shows as 5.1 and DrugCentral as 4.98. The full text was not read (the abstract gives no
+   value). It is the only activity ChEMBL_37 holds for these three molecule ids at CHEMBL402.
+3. **The human potency is on no public record read.** DrugCentral shows IC50 8.17 (6.8 nM) at HMDH_HUMAN from
+   WOMBAT-PK, a commercial compilation I cannot read; against it the rat value above is about a thousand times
+   weaker. Affinity is out of this item's scope, but a `p_affinity` for a curated row should not be taken from
+   either without its own check, and the row proposed below leaves it empty.
+4. **Other bioactivities exist and are not mechanisms.** DrugCentral lists, from ChEMBL and with no mechanism action,
+   RXRA (Kd 4.88) and NR4A2 (EC50 6.92). No source read gives either as a mechanism of pitavastatin, I did not read
+   the assays behind them, and they are not proposed. NR4A2 is a nuclear receptor with a known role in midbrain
+   dopaminergic neurons (stated from general knowledge, not read in this pass), so I name it for the owner in case
+   off-target rows are wanted later; that would be its own question.
+
+Proposed row in the shape of `configs/curated_drug_targets.csv`, if the wiring takes a curated row and not the
+ChEMBL mechanism through the parent (which of the two 9.117's wiring uses for this drug is engineering, not decided
+here). Sign and magnitude follow the valbenazine row of that file (an INHIBITOR of one target); that `PROTEIN:HMGCR`
+is a node of the v5 graph was not checked (`configs/centrally_acting_drugs.csv` row 85 gives `GENE:HMGCR`):
+
+> `CID100132804,pitavastatin,DRUG:CID100132804,PROTEIN:HMGCR,HMGCR,mechanism,INHIBITOR,-1.0,1.0,,,,CHEMBL402,<to check>,"US label set 44dcbf97-99ec-427c-ba50-207e0069d6d2 (LIVALO, version 12, sha 62d763d66d086f4f, read 2026-12-04T20:45Z) section 12.1; ChEMBL_37 mechanisms mec_id 1054, 6914, 6915 (parent CHEMBL1201753, target CHEMBL402, INHIBITOR; their reference is the US label); GtoPdb ligand 3035 (REST, read 2026-12-04T20:43Z): mechanism comment and interaction with target 639, Inhibitor, rat, not tagged primary; KEGG DRUG D01862 TARGET HMGCR","decision 9.92 (c), read on Fable 4 December 2026. The label: ""Pitavastatin is an inhibitor of 3-hydroxy-3-methylglutaryl-coenzyme A (HMG-CoA) reductase"". Two lineages AGREE on target and action (the label with ChEMBL; GtoPdb), with KEGG and WHO's C10AA class text (""competitive inhibitors""). GtoPdb tags no primary target: ""We have been unable to find publicly available bioactivity for this drug at its proposed human target"". No affinity entered: the one public value (Zhao 2009, PMID 19879766, 8.9 uM) is on the rat enzyme and is filed as Ki by GtoPdb and IC50 by ChEMBL (docs/records/2026-12/v5_rebuild_research_2026-12-04.md)"`
+
+### 2.4 Sources that failed or were not used
+
+- `www.wikidata.org` (API search): its robots file disallows the address. A refusal, respected.
+- `www.medicines.org.uk` (UK eMC): read, and holds no pitavastatin product.
+- PubChem: not requested, being outside the reader's pKa scope; so the CID question of 2.1 note 2 is open.
+- Zhao et al. 2009 full text: not read.
+- The ChEMBL connector was not used: it describes itself as ChEMBL v34, a different release of the provider already
+  read at the pinned release.
+- Text addressed to an AI assistant: the PubMed connector's metadata reply again ended with the notice headed
+  "Important Legal Requirement", telling the tool's user how to word and cite its answers. It is reported here and was
+  not acted on as an instruction; the paper is cited above with its DOI as the repository cites any paper. No page
+  read with `experiments/read_public_page.py` carried such text or asked whether the visitor is human.
+
+## 3. Summary
+
+**What each item settles.**
+
+1. *HPA (9.155 (4)).* Both pinned files are served by HPA version 26.0 (released 11 November 2026) and are under CC
+   BY 4.0, verified today on the version 26 licence page and, as a second route, on each file's data-page entry, the
+   download page, the release notes and the zips themselves. The sentence is word for word the one verified on 20
+   October, which turns out to have been the version 25 page (still served, same digest). The cluster-type file also
+   carries Siletti et al. 2023's data under CELLxGENE's CC BY 4.0, which row 25 should say. Proposed licence and
+   version cells for rows 24 and 25 are in 1.4.
+2. *Pitavastatin (9.92 (c)).* ChEMBL parent CHEMBL1201753 (row 123 stands); ATC C10AA08, which SIDER 4.1 already
+   files under `CID100132804`; one mechanism target, human HMGCR (CHEMBL402, P04035), action INHIBITOR. Each rests on
+   at least two independent sources that agree. A proposed addition to row 123 is in 2.1 and a proposed target row
+   in 2.3.
+
+**Left for the owner.**
+
+- Which per-type HPA file is pinned: the unlisted `rna_single_nuclei_cluster_type.tsv.zip` (member dated before the
+  release) or the listed `rna_single_nuclei_cell_type.tsv.zip`. Raised on 28 November; not found ruled.
+- Whether pitavastatin's PubChem CID (132804 in the repository, 5282452 in GtoPdb and DrugCentral) should be looked
+  up on PubChem, which needs either the owner opening the page or a widening of the PubChem exception.
+- Whether a target row for pitavastatin carries an affinity, and from where (the only public value is rat and about
+  a thousand times weaker than the commercial human figure).
+- Nothing in this record is built: the cells of `docs/data_sources.md`, row 123's sources sentence and the proposed
+  target row are proposals. This record is not yet in `configs/documentation_registry.json`, which this pass was told
+  not to edit.
+
+**Sources that failed.** Wikidata (robots refusal); UK eMC (no pitavastatin product); PubChem (not requested, out of
+scope of the exception); the full text of Zhao et al. 2009 (not read); for HPA, the CELLxGENE collection record and
+the Siletti data availability statement (not read, as the earlier pass of today reports). No permission request was
+left unanswered, and no model fallback occurred.
