@@ -31,6 +31,10 @@
 # (data/raw/uniprot/uniprot_human_reviewed.tsv.gz), the Reactome export (data/raw/reactome/current) and
 # data/raw/chembl/targets.json.
 #
+# Since 4 December 2026 every stage that runs to its end then runs experiments/report_build_exclusions.py, which writes
+# docs/generated/build_exclusions.md from whatever the stages have written so far: what was left out, how many, and why.
+# A stage stopped earlier (under set -e, a failed step) does not reach it.
+#
 # Since 27 November 2026 the raw fetch, the first shared step, stops every stage: the HPA release decision 9.155
 # pinned names 48 single-nucleus cluster types that CELL_CLASS_OF_CLUSTER_TYPE
 # (mechanistic_pathway_learning/graph/brain_expression_descriptors.py) does not map, so experiments/check_hpa_downloads.py
@@ -462,5 +466,19 @@ count of absence rows that also exist as edges; docs/generated/brenda_regulation
 DOWNSTREAM
   fi
 fi
+
+# --- what the build left out, and why (the owner, 4 December 2026) -------------------------------------------------
+# "can you please add to the build a step that identifies how many of which things get excluded for what reasons?"
+# experiments/report_build_exclusions.py reads the summaries the steps above wrote (and the committed configs that
+# decide admission) and writes docs/generated/build_exclusions.md and $processed/build_exclusions.json: stage by stage,
+# what was left out, how many, and the reason the code records. It runs after every stage, not as a step: the skip
+# rule would keep the page of an earlier run. An output of a stage this run did not build, or that is absent for any
+# other reason, makes its section say "not built in this run", so a missing input never fails the rebuild; a crash of
+# the report itself does, as the brenda stage's mapper does.
+echo "building the report of what the build left out (docs/generated/build_exclusions.md)"
+python experiments/report_build_exclusions.py --processed-dir "$processed" > "$log_directory/build_exclusions.log" 2>&1 || {
+  echo "FAILED   the report of what the build left out; see $log_directory/build_exclusions.log" >&2
+  exit 1
+}
 
 echo "done: $stage"
