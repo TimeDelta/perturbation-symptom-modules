@@ -3,7 +3,9 @@
 
 The rule. A drug is admitted when both hold:
 
-  1. a mechanism target of it is a node of the confirmatory graph that GTEx calls brain-expressed, and
+  1. a mechanism target of it is a node of the confirmatory graph that the graph's expression annotation calls
+     brain-expressed (GTEx when the rule was approved; on a graph built since 4 December 2026, GTEx or HPA's regional
+     bulk, amendment item 37b's region rule, since the script reads the graph's brain_expressed column), and
   2. the drug has a measured unbound brain-to-plasma ratio, Kp,uu,brain, at or above --minimum-kpuu-brain.
 
 The threshold is not decoration. Without it the rule tests that a measurement exists rather than what it says, and the
@@ -90,7 +92,8 @@ def name_keys(drugs: pd.DataFrame) -> tuple[dict[str, str], list[str]]:
 
 
 def brain_expressed_nodes(graph_directory: Path) -> set[str]:
-    """The node ids the graph's GTEx annotation calls brain-expressed."""
+    """The node ids the graph's expression annotation calls brain-expressed (GTEx, and on a graph built since 4 December
+    2026 HPA's regional bulk too, amendment item 37b's region rule)."""
     nodes = pd.read_parquet(graph_directory / "nodes.parquet")
     if "brain_expressed" not in nodes.columns:
         raise ValueError(f"{graph_directory} has no brain_expressed column; build it with experiments/build_brain_expression_descriptors.py")

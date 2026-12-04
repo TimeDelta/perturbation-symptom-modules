@@ -61,7 +61,7 @@ def node_section(nodes: pd.DataFrame, edges: pd.DataFrame) -> list[str]:
     flags = []
     for column, label in (("is_currency", "currency metabolites (they receive but send nothing in the linear-response encoder)"),
                           ("is_transport", "transport reactions"), ("reversible", "reversible reactions"),
-                          ("brain_expressed", "genes and proteins expressed in at least one brain tissue (GTEx)"),
+                          ("brain_expressed", "genes and proteins expressed in at least one brain tissue (GTEx, and since amendment item 37b's rebuild an HPA brain region)"),
                           ("in_metabolic_layer", "nodes of the metabolic layer")):
         if column == "is_currency" and column in nodes.columns:  # metabolites only, as the loader reads it (the fourth currency defect)
             flags.append(f"{count(int(currency_flags(nodes).sum()))} {label}")

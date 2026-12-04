@@ -29,24 +29,34 @@ Layers and sources:
                  binds when the sign is unknown; every edge, binds included, runs metabolite -> gene only.
   transcription  CollecTRI regulons: regulates_transcription_of with the consensus sign.
   pharmacology   ChEMBL mechanisms: targets, with action type                    (joined downstream)
-  attributes     currency tag per metabolite (tag_currency_metabolites); brain expression (--brain-expression, below)
+  attributes     currency tag per metabolite (tag_currency_metabolites); brain expression (--brain-expression and
+                 --hpa-brain-region, below)
 
 Gene and protein nodes share one identifier space, GENE:<symbol>: metabolic genes with a
 symbol in genes.tsv are remapped from their Ensembl identifier, and signaling or
 transcription participants that are not in Human-GEM become gene nodes with
 in_metabolic_layer false. Metabolic genes without a symbol keep the Ensembl identifier.
 
-Brain expression (GTEx median TPM, --brain-expression) annotates gene nodes with brain_median_tpm_max,
-body_median_tpm_max, brain_expression_known and brain_expressed, and gives reactions the largest brain value over
-the genes that catalyze them, with brain_expression_known, and brain_expressed when any of those genes carries it
+Brain expression (GTEx median TPM, --brain-expression, and the Human Protein Atlas regional bulk, --hpa-brain-region)
+annotates gene nodes with brain_median_tpm_max and body_median_tpm_max (GTEx), hpa_brain_region_max (HPA),
+brain_expression_known (the gene is in either table) and brain_expressed: the threshold reached in any brain tissue of
+GTEx or in any brain region of HPA's regional bulk (amendment item 37b, registered 23 November 2026 and built here on
+4 December 2026; until then GTEx alone). Which of the HPA file's TPM, pTPM and nTPM columns meets the threshold is open (37b; decision 9.155 (3)), so
+the column is HPA_BRAIN_REGION_THRESHOLD_COLUMN and --hpa-brain-region-column. Reactions take the largest brain value
+over the genes that catalyze them, with brain_expression_known, and brain_expressed when any of those genes carries it
 (propagate_brain_expression_to_reactions).
 Cell-class expression (--cell-class-expression, the Human Protein Atlas single-nucleus cluster types
 pooled into the brain classes of decision 9.155, siletti_cluster_classes.brain_cell_class_table, with the peripheral
 endocrine classes of peripheral_cell_classes and the atlas-derived classes of siletti_cluster_classes joined on)
 annotates gene nodes with cell_class_ncpm_max and cell_class_expression_known.
+The values are attached by attach_expression_values, here and again by experiments/build_neuronal_graph_variant.py
+once it has added its gene nodes, since that is the last build stage that adds any (37b: until 4 December 2026 they
+were attached here only, so every gene node a later stage added carried none, 182 of them on the build of
+12 November 2026 being in the GTEx file by symbol). gene_nodes_missing_expression is the check that none is left
+without.
 The transcription gate (restrict_transcription_edges_to_expressed_factors, decision 9.76) drops a factor's regulon
 only when the factor is at 0 in every cell class and below the TPM threshold in every GTEx tissue of the body;
-a factor below the brain TPM threshold whose largest class value is under the detection threshold keeps its edges
+a factor that is not brain-expressed and whose largest class value is under the detection threshold keeps its edges
 with expression_below_detection set, which the edge evidence reads to lower their prior.
 
 Hard structural constraints are enforced here, not in the model: no other edge types,
@@ -66,6 +76,7 @@ import argparse
 import csv
 import json
 from collections import defaultdict, deque
+from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
@@ -511,6 +522,28 @@ def build_small_molecule_layer(nodes: pd.DataFrame, small_molecule_path: Path, m
 
 
 GTEX_BRAIN_TISSUE_PREFIX = "Brain_"
+# The build's brain expression threshold, a build default and not a value of configs/registered_rules.json: a median
+# TPM in GTEx, and the same number on HPA's regional bulk under amendment item 37b ("reaches the threshold in any brain
+# region of GTEx or of HPA's regional bulk"). experiments/build_neuronal_graph_variant.py takes the same default.
+BRAIN_EXPRESSION_MINIMUM_TPM = 1.0
+# The inputs the expression columns are read from, the defaults of this module's command line and of
+# experiments/build_neuronal_graph_variant.py, which attaches the same values again after it adds gene nodes.
+DEFAULT_GTEX_MEDIAN_TPM_PATH = Path("data/raw/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz")
+DEFAULT_HPA_BRAIN_REGION_PATH = Path("data/raw/hpa/rna_brain_region_hpa/rna_brain_region_hpa.tsv.zip")
+DEFAULT_CELL_CLASS_EXPRESSION_PATH = Path("data/raw/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip")
+DEFAULT_GEO_PINEAL_DIRECTORY = Path("data/raw/geo/GSE100472")
+DEFAULT_SILETTI_AGGREGATE_PATH = Path("data/raw/siletti_cluster_aggregate/adult_human_20221007_Pool_Clean.agg.loom")
+DEFAULT_SILETTI_SPLATTER_PATH = Path("data/raw/siletti_cellxgene/supercluster_splatter.h5ad")
+# HPA's regional bulk (rna_brain_region_hpa) gives each gene and region three values: "transcripts per million
+# ("TPM"), protein-transcripts per million ("pTPM") and normalized expression ("nTPM")" (HPA's data page, read on
+# 4 December 2026, docs/records/2026-12/v5_rebuild_research_2026-12-04.md section 1.2). Which of them meets the
+# threshold under item 37b is open: decision 9.155 (3), "Which of the file's TPM, pTPM and nTPM columns meets the
+# threshold is still open in 37b and is not settled by this row". Until the owner rules it the build reads TPM, the
+# column in GTEx's own unit, so the one threshold is compared with one kind of value on both sides; this is the
+# default of a question still open, not a ruling, and --hpa-brain-region-column changes it.
+HPA_BRAIN_REGION_VALUE_COLUMNS = ("TPM", "pTPM", "nTPM")
+HPA_BRAIN_REGION_THRESHOLD_COLUMN = "TPM"
+HPA_BRAIN_REGION_NODE_COLUMN = "hpa_brain_region_max"
 
 
 def load_brain_expression(gct_path: Path) -> pd.DataFrame:
@@ -538,6 +571,36 @@ def load_brain_expression(gct_path: Path) -> pd.DataFrame:
     return expression.sort_values("brain_median_tpm_max", ascending=False)
 
 
+def load_hpa_brain_region_expression(region_path: Path, value_column: str = HPA_BRAIN_REGION_THRESHOLD_COLUMN) -> pd.DataFrame:
+    """Per-gene largest value over the brain regions of HPA's regional bulk (rna_brain_region_hpa, zipped as HPA serves
+    it or unzipped), the second table of amendment item 37b's region rule.
+
+    Returns one row per Ensembl id with ensembl_gene_id, gene_symbol, hpa_brain_region_max (the largest value of
+    value_column, one of HPA_BRAIN_REGION_VALUE_COLUMNS, over the regions) and hpa_brain_region_count (the regions the
+    file holds: 11 in the release pinned since 27 November 2026, decision 9.155 (3)). A gene with no value in any region
+    has no row. Sorted by the value, largest first, as load_brain_expression's table is, so a symbol several Ensembl ids
+    share takes its largest value when a gene node is matched by symbol (gene_node_values)."""
+    if value_column not in HPA_BRAIN_REGION_VALUE_COLUMNS:
+        raise ValueError(f"the HPA brain region column must be one of {HPA_BRAIN_REGION_VALUE_COLUMNS}, not {value_column!r}")
+    if region_path.suffix == ".zip":
+        from mechanistic_pathway_learning.graph.brain_expression_descriptors import read_zipped_table
+
+        table = read_zipped_table(region_path)
+    else:
+        table = pd.read_csv(region_path, sep="\t")
+    missing = {"Gene", "Gene name", "Brain region", value_column} - set(table.columns)
+    if missing:
+        raise ValueError(f"{region_path} has no column {sorted(missing)}; its columns are {list(table.columns)}")
+    per_row = pd.DataFrame({"ensembl_gene_id": table["Gene"].astype(str).str.split(".").str[0],
+                            "gene_symbol": table["Gene name"].fillna("").astype(str),
+                            "value": pd.to_numeric(table[value_column], errors="coerce")})
+    per_gene = per_row.groupby("ensembl_gene_id", as_index=False).agg(gene_symbol=("gene_symbol", "first"),
+                                                                        hpa_brain_region_max=("value", "max"))
+    per_gene = per_gene[per_gene.hpa_brain_region_max.notna()].copy()
+    per_gene["hpa_brain_region_count"] = int(table["Brain region"].nunique())
+    return per_gene.sort_values("hpa_brain_region_max", ascending=False, kind="stable").reset_index(drop=True)
+
+
 def gene_node_values(nodes: pd.DataFrame, expression: pd.DataFrame, column: str) -> pd.Series:
     """expression[column] per gene node, matched by Ensembl id when the node has one and by symbol otherwise, indexed
     like nodes (missing outside the gene nodes and for a gene the table lacks)."""
@@ -551,24 +614,35 @@ def gene_node_values(nodes: pd.DataFrame, expression: pd.DataFrame, column: str)
     return pd.to_numeric(values, errors="coerce")
 
 
-def annotate_brain_expression(nodes: pd.DataFrame, expression: pd.DataFrame, minimum_tpm: float) -> pd.DataFrame:
-    """Add brain_median_tpm_max, body_median_tpm_max, brain_expression_known and brain_expressed to gene nodes.
+def annotate_brain_expression(nodes: pd.DataFrame, expression: pd.DataFrame, minimum_tpm: float,
+                              hpa_brain_region_expression: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Add brain_median_tpm_max, body_median_tpm_max, hpa_brain_region_max, brain_expression_known and brain_expressed
+    to gene nodes (every other node takes a missing value and both flags False).
 
-    A gene node is matched by its Ensembl id when it has one (metabolic genes) and by symbol otherwise
-    (signaling and transcription genes). brain_expressed is median TPM >= minimum_tpm in at least one
-    brain tissue; it is False when the gene is known and below the threshold and also False when the
-    gene is not in GTEx, with brain_expression_known separating the two cases. body_median_tpm_max is the
-    largest median over every GTEx tissue, which the transcription gate reads (decision 9.76). Reaction nodes
-    take the largest brain value over the genes that catalyze them, with brain_expression_known, and brain_expressed
-    when any of those genes carries it, later in the build (propagate_brain_expression_to_reactions), so a reaction's
-    brain weight is available to readers; the False this function gives a reaction is replaced there.
+    expression is load_brain_expression's GTEx table and hpa_brain_region_expression load_hpa_brain_region_expression's
+    HPA table. A gene node is matched in each by its Ensembl id when it has one (metabolic genes) and by symbol
+    otherwise (signaling and transcription genes). brain_expressed is amendment item 37b's region rule: the GTEx median
+    TPM is >= minimum_tpm in at least one brain tissue, or the HPA value is >= minimum_tpm in at least one brain region.
+    It is False when the gene is known and below the threshold in both and also False when the gene is in neither
+    table, with brain_expression_known (in either table) separating the two cases. Without an HPA table the rule reads
+    GTEx alone, the rule before item 37b, and hpa_brain_region_max is missing throughout. brain_median_tpm_max stays
+    GTEx's value, the one the loader reads as a feature (evaluation/experiment_data.py); body_median_tpm_max is the
+    largest median over every GTEx tissue, which the transcription gate reads (decision 9.76).
+    Reaction nodes take the largest brain value over the genes that catalyze them, with brain_expression_known, and
+    brain_expressed when any of those genes carries it, later in the build (propagate_brain_expression_to_reactions), so
+    a reaction's brain weight is available to readers; the False this function gives a reaction is replaced there.
     """
     nodes = nodes.copy()
     nodes["brain_median_tpm_max"] = gene_node_values(nodes, expression, "brain_median_tpm_max")
     if "body_median_tpm_max" in expression.columns:
         nodes["body_median_tpm_max"] = gene_node_values(nodes, expression, "body_median_tpm_max")
-    nodes["brain_expression_known"] = nodes["brain_median_tpm_max"].notna()
-    nodes["brain_expressed"] = nodes["brain_median_tpm_max"].fillna(-1.0) >= minimum_tpm
+    if hpa_brain_region_expression is not None:
+        nodes[HPA_BRAIN_REGION_NODE_COLUMN] = gene_node_values(nodes, hpa_brain_region_expression, HPA_BRAIN_REGION_NODE_COLUMN)
+    else:
+        nodes[HPA_BRAIN_REGION_NODE_COLUMN] = pd.Series(float("nan"), index=nodes.index, dtype=float)
+    gtex, hpa = nodes["brain_median_tpm_max"], nodes[HPA_BRAIN_REGION_NODE_COLUMN]
+    nodes["brain_expression_known"] = gtex.notna() | hpa.notna()
+    nodes["brain_expressed"] = (gtex.fillna(-1.0) >= minimum_tpm) | (hpa.fillna(-1.0) >= minimum_tpm)
     return nodes
 
 
@@ -622,13 +696,16 @@ def annotate_cell_class_expression(nodes: pd.DataFrame, expression: pd.DataFrame
                                    detection_threshold_ncpm: float = DETECTION_THRESHOLD_NCPM) -> pd.DataFrame:
     """Add cell_class_ncpm_max, cell_class_expression_known and expression_below_detection to gene nodes.
 
-    expression_below_detection (decision 9.76) is True for a gene known in GTEx and below minimum_tpm in every brain
-    tissue whose largest cell-class value is under detection_threshold_ncpm, or unknown: the sources the model's
-    channels read show no class, brain or peripheral, where it is detected. A transcription edge whose factor carries
-    the flag keeps its place in the graph and takes the lowered prior of configs/edge_prior_tiers.csv
-    (graph/edge_evidence.py), so the data estimates its reliability rather than the build deciding it. The flag needs
-    the brain expression columns, so annotate_brain_expression runs first. Every row takes the flag from its own
-    columns (expression_below_detection_flags), and a reaction row takes it False whatever the stage order."""
+    expression_below_detection (decision 9.76) is True for a gene whose brain expression is known and that is not
+    brain-expressed (annotate_brain_expression: since amendment item 37b, below minimum_tpm in every brain tissue of
+    GTEx and in every brain region of HPA's regional bulk; until then GTEx alone) and whose largest cell-class value is
+    under detection_threshold_ncpm, or unknown: the sources the model's channels read show no class, brain or
+    peripheral, where it is detected. A transcription edge whose factor carries the flag keeps its place in the graph
+    and takes the lowered prior of configs/edge_prior_tiers.csv (graph/edge_evidence.py), so the data estimates its
+    reliability rather than the build deciding it. The flag reads brain_expression_known and brain_expressed, so
+    annotate_brain_expression runs first; the threshold is applied there, and minimum_tpm is not read here. Every row takes the
+    flag from its own columns (expression_below_detection_flags), and a reaction row takes it False whatever the stage
+    order."""
     nodes = nodes.copy()
     nodes["cell_class_ncpm_max"] = gene_node_values(nodes, expression, "cell_class_ncpm_max")
     nodes["cell_class_expression_known"] = nodes["cell_class_ncpm_max"].notna()
@@ -656,24 +733,29 @@ def expression_below_detection_flags(nodes: pd.DataFrame, detection_threshold_nc
 
 def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataFrame,
                                             detection_threshold_ncpm: float = DETECTION_THRESHOLD_NCPM) -> pd.DataFrame:
-    """Reaction nodes take the largest brain_median_tpm_max over the gene nodes linked to them by catalyzed_by edges,
-    and brain_expression_known with it, and brain_expressed when any of those genes carries it; a reaction none of
-    whose catalysing genes has a value, or with no catalyst, keeps NaN and brain_expression_known False, and a reaction
-    none of whose catalysing genes is flagged, or with no catalyst, takes brain_expressed False. Only reaction rows
-    change: every other node keeps the brain_expression_known and brain_expressed it came with.
+    """Reaction nodes take the largest brain_median_tpm_max, and the largest hpa_brain_region_max where the nodes carry
+    it, over the gene nodes linked to them by catalyzed_by edges, brain_expression_known when either is known, and
+    brain_expressed when any of those genes carries it; a reaction none of whose catalysing genes has a value, or with no
+    catalyst, keeps NaN and brain_expression_known False, and a reaction none of whose catalysing genes is flagged, or
+    with no catalyst, takes brain_expressed False. Only reaction rows change: every other node keeps the
+    brain_expression_known and brain_expressed it came with (until 12 December 2026 this function recomputed
+    brain_expression_known for every node from brain_median_tpm_max, which under item 37b's region rule would have unset
+    it on a gene known to HPA alone).
 
     The two ends of an edge are told apart by node type, the reaction end being the reaction node and the catalyst end
     the gene node, so the result does not depend on which way the edge runs (every writer stores catalyzed_by as
-    catalyst -> reaction). The build calls this on the merged graph, where the catalysts are gene nodes and carry the
-    value and the flag; the Reactome import, whose catalysts may be complexes, and the gene and protein split run later,
-    on the built graph, and the split keeps the expression columns where they are (gene and reaction nodes; a protein
-    node takes the flags as False). No later stage calls this again: a reaction a later stage adds (the manganese
-    extension, the neuronal variant) has no value and no flag, which the loader reads as not expressed, except a
-    population node of amendment item 37a's split of a Human-GEM reaction (graph/reactome_import.py, only under
-    --membrane-potential pores_and_clamped_pools), which takes the largest value over its own catalysts and
-    brain_expressed when any of them carries it; and a catalysis edge the neuronal variant removes
-    (experiments/build_neuronal_graph_variant.py, HUMAN_GEM_CATALYSIS_REMOVED) still counts in its reaction's value and
-    flag.
+    catalyst -> reaction); a catalyst that is not a gene node (a complex of the Reactome import, a protein_entity node)
+    does not count. The base build calls this on the merged graph, through attach_expression_values, and
+    experiments/build_neuronal_graph_variant.py calls it again on its finished table in the same way (amendment item
+    37b), so every reaction of that table takes its value and flag from the catalysis edges that table holds: a reaction
+    the manganese extension or the neuronal variant adds, a catalysis edge the neuronal variant adds (GENE:MMACHC ->
+    MAR08613, docs/curated_dead_end_mechanisms.csv), and a population node of amendment item 37a's split of a Human-GEM
+    reaction (graph/reactome_import.py, only under --membrane-potential pores_and_clamped_pools), whose catalysis edges
+    are those of its own catalysts; a catalysis edge the neuronal variant removes (HUMAN_GEM_CATALYSIS_REMOVED) no longer
+    counts. The gene and protein split runs later and keeps the expression columns where they are (gene and reaction
+    nodes; a protein node takes the flags as False). The manganese variant's own table
+    (experiments/build_manganese_graph_variant.py) is not passed through this function, so a reaction it adds has no
+    value and no flag there, which the loader reads as not expressed.
 
     brain_expressed on a reaction is the owner's ruling of 8 December 2026 on question 14 (decision 9.169): a reaction
     takes the flag when any of its catalysing genes is flagged, a gene with unknown expression read as not flagged. The
@@ -696,7 +778,7 @@ def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataF
     carries brain_expressed True on a reaction."""
     nodes = nodes.copy()
     by_id = nodes.drop_duplicates("node_id").set_index("node_id")
-    node_type, value = by_id["node_type"], by_id["brain_median_tpm_max"]
+    node_type = by_id["node_type"]
     expressed = by_id["brain_expressed"].eq(True)  # unknown reads as not expressed
     catalysis = edges.loc[edges.relation_type == "catalyzed_by", ["source_id", "target_id"]]
     source_type, target_type = catalysis.source_id.map(node_type), catalysis.target_id.map(node_type)
@@ -704,16 +786,120 @@ def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataF
     reaction_to_gene = (source_type == "reaction") & (target_type == "gene")
     reaction_end = pd.concat([catalysis.target_id[gene_to_reaction], catalysis.source_id[reaction_to_gene]])
     gene_end = pd.concat([catalysis.source_id[gene_to_reaction], catalysis.target_id[reaction_to_gene]])
-    per_reaction = pd.DataFrame({"reaction": reaction_end.values, "value": gene_end.map(value).values}).dropna().groupby("reaction")["value"].max()
     flagged_reactions = set(reaction_end.to_numpy()[gene_end.map(expressed).to_numpy(dtype=bool)])
     reaction_mask = nodes.node_type == "reaction"
     reaction_ids = nodes.loc[reaction_mask, "node_id"]
-    nodes.loc[reaction_mask, "brain_median_tpm_max"] = reaction_ids.map(per_reaction).values
-    nodes.loc[reaction_mask, "brain_expression_known"] = nodes.loc[reaction_mask, "brain_median_tpm_max"].notna().values
+    known = pd.Series(False, index=reaction_ids.index)
+    for column in ("brain_median_tpm_max", HPA_BRAIN_REGION_NODE_COLUMN):
+        if column not in nodes.columns:
+            continue
+        gene_values = pd.to_numeric(by_id[column], errors="coerce")
+        per_reaction = pd.DataFrame({"reaction": reaction_end.values, "value": gene_end.map(gene_values).values}).dropna().groupby("reaction")["value"].max()
+        nodes.loc[reaction_mask, column] = reaction_ids.map(per_reaction).values
+        known |= reaction_ids.map(per_reaction).notna()
+    nodes.loc[reaction_mask, "brain_expression_known"] = known.values
     nodes.loc[reaction_mask, "brain_expressed"] = reaction_ids.isin(flagged_reactions).values
     if "expression_below_detection" in nodes.columns:
         nodes.loc[reaction_mask, "expression_below_detection"] = expression_below_detection_flags(nodes.loc[reaction_mask], detection_threshold_ncpm).values
     return nodes
+
+
+@dataclass(frozen=True)
+class ExpressionTables:
+    """The per-gene tables the expression columns of the gene nodes are read from (load_expression_tables): gtex
+    (load_brain_expression), hpa_brain_region (load_hpa_brain_region_expression, None for the rule before item 37b),
+    cell_class (load_cell_class_expression, empty when the build has no class table) and a summary of what was read."""
+    gtex: pd.DataFrame
+    hpa_brain_region: pd.DataFrame | None
+    cell_class: pd.DataFrame
+    summary: dict
+
+
+EMPTY_CELL_CLASS_TABLE_COLUMNS = ["ensembl_gene_id", "gene_symbol", "cell_class_ncpm_max"]
+
+
+def load_expression_tables(gtex_path: Path, hpa_brain_region_path: Path | None, hpa_brain_region_column: str = HPA_BRAIN_REGION_THRESHOLD_COLUMN,
+                           cell_class_expression_path: Path | None = None, geo_pineal_directory: Path | None = None,
+                           siletti_aggregate_path: Path | None = None, siletti_splatter_path: Path | None = None,
+                           hpa_brain_cluster_path: Path | None = None) -> ExpressionTables:
+    """The tables attach_expression_values reads, from the same inputs wherever the values are attached. The cell-class
+    inputs are load_cell_class_expression's, hpa_brain_cluster_path among them (HPA's per-cluster file, the scale of the
+    atlas-derived classes, decision 9.155 (15)).
+
+    hpa_brain_region_path None reads GTEx alone, the rule before amendment item 37b; a path that does not exist is
+    refused, since the build would otherwise apply that earlier rule without saying so (scripts/fetch_raw_sources.sh
+    fetches the file). A cell-class table that is not given (None, read silently) or does not exist (said on stdout, as
+    the base build always has) is read as empty: the transcription gate then drops no factor and
+    expression_below_detection follows the brain threshold alone."""
+    if hpa_brain_region_path is not None and not hpa_brain_region_path.exists():
+        raise FileNotFoundError(f"{hpa_brain_region_path} is missing, and amendment item 37b's region rule reads it (HPA's regional bulk, "
+                                "fetched by scripts/fetch_raw_sources.sh)")
+    hpa = load_hpa_brain_region_expression(hpa_brain_region_path, hpa_brain_region_column) if hpa_brain_region_path is not None else None
+    hpa_summary = ({"path": str(hpa_brain_region_path), "value_column": hpa_brain_region_column, "genes": int(len(hpa)),
+                    "regions": int(hpa.hpa_brain_region_count.iloc[0]) if len(hpa) else 0}
+                   if hpa is not None else "not read: brain_expressed follows GTEx alone, the rule before amendment item 37b")
+    if cell_class_expression_path is not None and cell_class_expression_path.exists():
+        cell_class, cell_class_summary = load_cell_class_expression(cell_class_expression_path, gtex_path, geo_pineal_directory,
+                                                                    siletti_aggregate_path, siletti_splatter_path, hpa_brain_cluster_path)
+    else:
+        if cell_class_expression_path is not None:
+            print(f"no cell-class expression table at {cell_class_expression_path}: the transcription gate reads GTEx alone, so no factor is dropped "
+                  "(a factor's class expression is unknown) and expression_below_detection follows the brain threshold alone")
+        cell_class, cell_class_summary = pd.DataFrame(columns=EMPTY_CELL_CLASS_TABLE_COLUMNS), None
+    return ExpressionTables(load_brain_expression(gtex_path), hpa, cell_class,
+                            {"hpa_brain_region": hpa_summary, "cell_class_expression": cell_class_summary})
+
+
+def brain_expressed_symbols(tables: ExpressionTables, minimum_tpm: float) -> set[str]:
+    """The gene symbols item 37b's region rule calls brain-expressed, read from the tables rather than from a graph's
+    nodes: at least minimum_tpm in a brain tissue of GTEx or in a brain region of HPA's regional bulk. The neuronal
+    variant's gate on Human-GEM reactions (graph/reactome_import.py, brain_expressed_genes) reads it."""
+    symbols = set(tables.gtex.loc[tables.gtex.brain_median_tpm_max >= minimum_tpm, "gene_symbol"])
+    if tables.hpa_brain_region is not None:
+        hpa = tables.hpa_brain_region
+        symbols |= set(hpa.loc[hpa[HPA_BRAIN_REGION_NODE_COLUMN] >= minimum_tpm, "gene_symbol"])
+    return {symbol for symbol in symbols if isinstance(symbol, str) and symbol}
+
+
+def attach_expression_values(nodes: pd.DataFrame, edges: pd.DataFrame, tables: ExpressionTables, minimum_tpm: float,
+                             detection_threshold_ncpm: float = DETECTION_THRESHOLD_NCPM) -> pd.DataFrame:
+    """Every expression column of the nodes, from the tables: annotate_brain_expression (the region rule of amendment
+    item 37b), annotate_cell_class_expression and propagate_brain_expression_to_reactions, in that order.
+
+    Item 37b rules that the values are attached after the last build stage that adds gene nodes. The base build calls
+    this once its layers are built, and experiments/build_neuronal_graph_variant.py, the last stage that adds gene nodes
+    (the gene and protein split adds protein nodes, the drug entry variant drug and allele nodes), calls it again on
+    its finished table, so a gene node the manganese or neuronal stage added takes its values like any other. Every
+    gene node is annotated afresh, so with the same tables a node the base build annotated keeps its values, and every
+    reaction takes its value and flag again from the catalysis edges of the table it is called on."""
+    nodes = annotate_brain_expression(nodes, tables.gtex, minimum_tpm, tables.hpa_brain_region)
+    nodes = annotate_cell_class_expression(nodes, tables.cell_class, minimum_tpm, detection_threshold_ncpm)
+    return propagate_brain_expression_to_reactions(nodes, edges, detection_threshold_ncpm)
+
+
+def gene_nodes_missing_expression(nodes: pd.DataFrame, tables: ExpressionTables) -> dict[str, list[str]]:
+    """The check item 37b asks for: per expression column, the gene nodes whose symbol (or Ensembl id) is in that
+    column's table and that carry no value in it, sorted. Every list is empty on a graph whose values were attached
+    after its last gene node was added; a column the nodes do not have counts as missing on every such node.
+
+    Columns and tables: brain_median_tpm_max (GTEx), hpa_brain_region_max (HPA's regional bulk, when read),
+    cell_class_ncpm_max (the cell-class table, when it holds rows)."""
+    genes = nodes[nodes.node_type == "gene"]
+    pairs = [("brain_median_tpm_max", tables.gtex)]
+    if tables.hpa_brain_region is not None:
+        pairs.append((HPA_BRAIN_REGION_NODE_COLUMN, tables.hpa_brain_region))
+    if len(tables.cell_class):
+        pairs.append(("cell_class_ncpm_max", tables.cell_class))
+    missing: dict[str, list[str]] = {}
+    for column, table in pairs:
+        symbols = set(table.gene_symbol.dropna().astype(str)) - {""}
+        ensembl_ids = set(table.ensembl_gene_id.dropna().astype(str))
+        in_table = genes.gene_symbol.isin(symbols)
+        if "ensembl_gene_id" in genes.columns:
+            in_table |= genes.ensembl_gene_id.isin(ensembl_ids)
+        values = pd.to_numeric(genes[column], errors="coerce") if column in genes.columns else pd.Series(float("nan"), index=genes.index)
+        missing[column] = sorted(genes.node_id[in_table & values.isna()].astype(str))
+    return missing
 
 
 def restrict_transcription_edges_to_expressed_factors(nodes: pd.DataFrame, edges: pd.DataFrame, minimum_tpm: float) -> tuple[pd.DataFrame, dict]:
@@ -725,33 +911,45 @@ def restrict_transcription_edges_to_expressed_factors(nodes: pd.DataFrame, edges
     absence. Until 20 October 2026 the gate dropped every factor known below minimum_tpm in every brain tissue
     (design section 3.3), which lost 213 edges of 16 factors on the v5 build, among them PHOX2A (locus coeruleus),
     CRX (pineal) and TBX1, which bulk GTEx cannot see, and FOXE1, whose thyroid hormone reaches the brain; the counts
-    of that rule are returned beside the new ones so a build summary records both.
+    of that rule are returned beside the new ones so a build summary records both. They read GTEx's
+    brain_median_tpm_max and not brain_expressed, so that amendment item 37b's region rule, which brain_expressed
+    follows since 4 December 2026, does not change what they count.
 
-    Returned counts: the edges before; the edges and factors the gate drops; the edges and factors the brain-TPM gate
-    would have dropped, split into those now kept because a cell class expresses the factor, those kept because a
-    tissue of the body does and those still dropped; the edges whose factor carries expression_below_detection (kept,
-    with the lowered prior); and the edges whose factor is unknown to both tables."""
+    The gate itself reads neither brain_expressed nor HPA's regional bulk, as decision 9.76 words it, so a factor that
+    the region rule calls brain-expressed on HPA's value alone is still dropped when it is at 0 in every class and below
+    minimum_tpm in every GTEx tissue. Whether item 37b reaches the gate is not ruled; the edges and factors so dropped
+    are counted, so the build shows whether the question arises.
+
+    Returned counts: the edges before; the edges and factors the gate drops, and those of them whose factor is
+    brain-expressed on HPA's regional bulk alone; the edges and factors the brain-TPM gate would have dropped, split
+    into those now kept because a cell class expresses the factor, those kept because a tissue of the body does and
+    those still dropped; the edges whose factor carries expression_below_detection (kept, with the lowered prior); and
+    the edges whose factor is unknown to both tables (GTEx and the cell-class table)."""
     by_id = nodes.set_index("node_id")
     is_transcription = edges.relation_type == "regulates_transcription_of"
     column = lambda name, default: edges.source_id.map(by_id[name]).fillna(default) if name in by_id.columns else pd.Series(default, index=edges.index)  # noqa: E731
-    brain_known = column("brain_expression_known", False).astype(bool)
-    brain_expressed = column("brain_expressed", False).astype(bool)
+    gtex_brain_known = column("brain_median_tpm_max", float("nan")).notna()
+    gtex_brain_expressed = column("brain_median_tpm_max", -1.0).astype(float) >= minimum_tpm
+    hpa_region_expressed = column(HPA_BRAIN_REGION_NODE_COLUMN, -1.0).astype(float) >= minimum_tpm
     body_known = column("body_median_tpm_max", float("nan")).notna()
     body_expressed = column("body_median_tpm_max", -1.0).astype(float) >= minimum_tpm
     class_known = column("cell_class_expression_known", False).astype(bool)
     class_max = column("cell_class_ncpm_max", float("nan")).astype(float)
     below_detection = column("expression_below_detection", False).astype(bool)
-    brain_gate_would_drop = is_transcription & brain_known & ~brain_expressed
+    brain_gate_would_drop = is_transcription & gtex_brain_known & ~gtex_brain_expressed
     dropped = is_transcription & class_known & (class_max == 0.0) & body_known & ~body_expressed
     kept_by_class = brain_gate_would_drop & ~dropped & class_known & (class_max > 0.0)
     kept_by_body = brain_gate_would_drop & ~dropped & ~kept_by_class & body_known & body_expressed
-    kept_unknown_to_both = is_transcription & ~brain_known & ~class_known
+    dropped_brain_expressed_by_hpa = dropped & hpa_region_expressed
+    kept_unknown_to_both = is_transcription & ~gtex_brain_known & ~class_known
     flagged = is_transcription & ~dropped & below_detection
     factors = lambda mask: int(edges.loc[mask, "source_id"].nunique())  # noqa: E731
     counts = {
         "transcription_edges_before": int(is_transcription.sum()),
         "transcription_edges_dropped_factor_unexpressed": int(dropped.sum()),
         "transcription_factors_dropped": factors(dropped),
+        "transcription_edges_dropped_factor_brain_expressed_by_hpa_brain_region": int(dropped_brain_expressed_by_hpa.sum()),
+        "transcription_factors_dropped_brain_expressed_by_hpa_brain_region": factors(dropped_brain_expressed_by_hpa),
         "transcription_edges_the_brain_tpm_gate_would_have_dropped": int(brain_gate_would_drop.sum()),
         "transcription_factors_the_brain_tpm_gate_would_have_dropped": factors(brain_gate_would_drop),
         "transcription_edges_kept_by_cell_class_expression": int(kept_by_class.sum()),
@@ -860,7 +1058,7 @@ def build_physiology_graph(
     metabolites_table_path: Path | None = None,
     model_yaml_path: Path | None = None,
     brain_expression_path: Path | None = None,
-    brain_expression_minimum_tpm: float = 1.0,
+    brain_expression_minimum_tpm: float = BRAIN_EXPRESSION_MINIMUM_TPM,
     curated_edge_sign_overrides_path: Path | None = DEFAULT_CURATED_EDGE_SIGN_OVERRIDES_PATH,
     admitted_receptor_g_alpha_coupling_path: Path | None = DEFAULT_ADMITTED_RECEPTOR_G_ALPHA_COUPLING_PATH,
     cell_class_expression_path: Path | None = None,
@@ -870,7 +1068,12 @@ def build_physiology_graph(
     typed_coupling_relations: bool = True,
     siletti_splatter_path: Path | None = None,
     hpa_brain_cluster_path: Path | None = None,
+    hpa_brain_region_path: Path | None = None,
+    hpa_brain_region_column: str = HPA_BRAIN_REGION_THRESHOLD_COLUMN,
 ) -> dict:
+    """Build the graph into output_directory and return its summary (module docstring). hpa_brain_region_path is HPA's
+    regional bulk, the second table of amendment item 37b's region rule; None builds brain_expressed on GTEx alone, the
+    rule before item 37b, which the command line never does."""
     model = load_human_gem(model_path)
     nodes, edges = build_metabolic_layer(model, gene_symbols_from_table(genes_table_path), model_yaml_path)
     edge_tables = [edges]
@@ -892,29 +1095,25 @@ def build_physiology_graph(
     edges, edges_without_a_node_at_an_end = join_edge_layers(nodes, edge_tables)
     brain_expression_counts: dict = {}
     if brain_expression_path is not None and brain_expression_path.exists():
-        nodes = annotate_brain_expression(nodes, load_brain_expression(brain_expression_path), brain_expression_minimum_tpm)
-        cell_class_summary = None
-        if cell_class_expression_path is not None and cell_class_expression_path.exists():
-            cell_class_expression, cell_class_summary = load_cell_class_expression(cell_class_expression_path, brain_expression_path, geo_pineal_directory,
-                                                                                   siletti_aggregate_path, siletti_splatter_path,
-                                                                                   hpa_brain_cluster_path)
-            nodes = annotate_cell_class_expression(nodes, cell_class_expression, brain_expression_minimum_tpm, detection_threshold_ncpm)
-        else:
-            print(f"no cell-class expression table at {cell_class_expression_path}: the transcription gate reads GTEx alone, so no factor is dropped "
-                  "(a factor's class expression is unknown) and expression_below_detection follows the brain TPM threshold alone")
-            nodes = annotate_cell_class_expression(nodes, pd.DataFrame(columns=["ensembl_gene_id", "gene_symbol", "cell_class_ncpm_max"]),
-                                                   brain_expression_minimum_tpm, detection_threshold_ncpm)
+        tables = load_expression_tables(brain_expression_path, hpa_brain_region_path, hpa_brain_region_column, cell_class_expression_path,
+                                        geo_pineal_directory, siletti_aggregate_path, siletti_splatter_path, hpa_brain_cluster_path)
+        # the reactions take their values before the gate runs, which drops regulates_transcription_of edges only and
+        # so leaves every catalyzed_by edge the propagation reads
+        nodes = attach_expression_values(nodes, edges, tables, brain_expression_minimum_tpm, detection_threshold_ncpm)
         edges, brain_expression_counts = restrict_transcription_edges_to_expressed_factors(nodes, edges, brain_expression_minimum_tpm)
-        nodes = propagate_brain_expression_to_reactions(nodes, edges, detection_threshold_ncpm)
         genes = nodes[nodes.node_type == "gene"]
+        by_gtex = genes.brain_median_tpm_max.fillna(-1.0) >= brain_expression_minimum_tpm
         brain_expression_counts.update({
             "brain_expression_minimum_tpm": brain_expression_minimum_tpm,
             "cell_class_detection_threshold_ncpm": detection_threshold_ncpm,
             "gene_nodes_with_brain_expression_known": int(genes.brain_expression_known.sum()),
             "gene_nodes_brain_expressed": int(genes.brain_expressed.sum()),
+            "gene_nodes_brain_expressed_by_gtex": int(by_gtex.sum()),
+            "gene_nodes_brain_expressed_by_hpa_brain_region_alone": int((genes.brain_expressed & ~by_gtex).sum()),
             "gene_nodes_with_cell_class_expression_known": int(genes.cell_class_expression_known.sum()),
             "gene_nodes_expression_below_detection": int(genes.expression_below_detection.sum()),
-            "cell_class_expression": cell_class_summary,
+            "hpa_brain_region": tables.summary["hpa_brain_region"],
+            "cell_class_expression": tables.summary["cell_class_expression"],
         })
         print(f"transcription gate: {brain_expression_counts}")
     degree = pd.concat([edges.source_id, edges.target_id]).value_counts()
@@ -952,21 +1151,29 @@ def main() -> None:
     parser.add_argument("--small-molecule", type=Path, default=Path("data/raw/omnipath/small_molecule_protein.tsv"))
     parser.add_argument("--metabolites-table", type=Path, default=Path("data/raw/Human-GEM/model/metabolites.tsv"))
     parser.add_argument("--model-yaml", type=Path, default=Path("data/raw/Human-GEM/model/Human-GEM.yml"), help="source of reaction subsystems when the SBML has no groups")
-    parser.add_argument("--brain-expression", type=Path, default=Path("data/raw/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz"),
+    parser.add_argument("--brain-expression", type=Path, default=DEFAULT_GTEX_MEDIAN_TPM_PATH,
                         help="GTEx median-TPM GCT file; gene nodes get brain and whole-body expression attributes, and the transcription gate reads the body maximum")
-    parser.add_argument("--brain-expression-minimum-tpm", type=float, default=1.0, help="median TPM in at least one brain tissue that counts as brain expression evidence; the same threshold over every tissue of the body in the transcription gate")
-    parser.add_argument("--cell-class-expression", type=Path, default=Path("data/raw/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip"),
+    parser.add_argument("--hpa-brain-region", type=Path, default=DEFAULT_HPA_BRAIN_REGION_PATH,
+                        help="the Human Protein Atlas regional bulk (rna_brain_region_hpa), the second table of amendment item 37b's region rule: a gene is "
+                             "brain-expressed when it reaches the threshold in any brain tissue of GTEx or any brain region of this file. Refused when absent")
+    parser.add_argument("--hpa-brain-region-column", choices=HPA_BRAIN_REGION_VALUE_COLUMNS, default=HPA_BRAIN_REGION_THRESHOLD_COLUMN,
+                        help="which of the regional file's columns meets the threshold, open in item 37b (decision 9.155 (3)); the default is "
+                             "HPA_BRAIN_REGION_THRESHOLD_COLUMN, whose comment says why it stands until the owner rules")
+    parser.add_argument("--brain-expression-minimum-tpm", type=float, default=BRAIN_EXPRESSION_MINIMUM_TPM,
+                        help="the brain expression threshold: a GTEx median TPM in at least one brain tissue, or the same value of --hpa-brain-region-column in "
+                             "at least one HPA brain region (item 37b); the same threshold over every GTEx tissue of the body in the transcription gate")
+    parser.add_argument("--cell-class-expression", type=Path, default=DEFAULT_CELL_CLASS_EXPRESSION_PATH,
                         help="Human Protein Atlas single-nucleus cluster types, pooled into the brain cell classes; with --brain-expression, the transcription gate drops a factor's regulon only when the factor is at 0 in every class and below the TPM threshold in every tissue of the body (decision 9.76)")
-    parser.add_argument("--geo-pineal-dir", type=Path, default=Path("data/raw/geo/GSE100472"),
+    parser.add_argument("--geo-pineal-dir", type=Path, default=DEFAULT_GEO_PINEAL_DIRECTORY,
                         help="GEO GSE100472 raw counts and NCBI annotation (owner-supplied; GEO refuses automated readers), the source of the pineal class; the thyroid, pancreatic islet and pituitary classes come from the GTEx file. Pass an absent path to build the classes without the pineal")
-    parser.add_argument("--siletti-aggregate", type=Path, default=Path("data/raw/siletti_cluster_aggregate/adult_human_20221007_Pool_Clean.agg.loom"),
+    parser.add_argument("--siletti-aggregate", type=Path, default=DEFAULT_SILETTI_AGGREGATE_PATH,
                         help="the adult human brain atlas's genes x clusters aggregate (Siletti et al. 2023), the source of the 31 nuclei of cluster 314 that purkinje_neuron takes beside HPA's 11 (decision 9.155 (13)) and of the serotonergic and medial habenula classes (clusters 397 and 334, amendment item 37b); pass an absent path to build without them")
-    parser.add_argument("--siletti-splatter", type=Path, default=Path("data/raw/siletti_cellxgene/supercluster_splatter.h5ad"),
+    parser.add_argument("--siletti-splatter", type=Path, default=DEFAULT_SILETTI_SPLATTER_PATH,
                         help="the atlas's CELLxGENE Splatter supercluster file (scripts/fetch_raw_sources.sh --with-cellxgene), the source of item 37b's three cholinergic classes (subclusters of cluster 400); pass an absent path to build without them")
     parser.add_argument("--hpa-brain-cluster", type=Path, default=Path("data/raw/hpa/rna_single_nuclei_brain_cluster/rna_single_nuclei_brain_cluster.tsv.zip"),
                         help="HPA's per-cluster file of version 26.0 (scripts/fetch_raw_sources.sh), whose clusters give HPA's own normalisation, the scale of every atlas-derived class (decision 9.155 (15)); without it those classes and purkinje_neuron are left out")
     parser.add_argument("--cell-class-detection-threshold-ncpm", type=float, default=DETECTION_THRESHOLD_NCPM,
-                        help="a factor below the brain TPM threshold whose largest cell-class value is under this keeps its regulon with expression_below_detection set, which lowers its edges' prior (configs/edge_prior_tiers.csv)")
+                        help="a factor that is not brain-expressed and whose largest cell-class value is under this keeps its regulon with expression_below_detection set, which lowers its edges' prior (configs/edge_prior_tiers.csv)")
     parser.add_argument("--curated-edge-sign-overrides", type=Path, default=DEFAULT_CURATED_EDGE_SIGN_OVERRIDES_PATH,
                         help="signs the source annotates one way and the physiology requires the other way (decision 9.10a); pass an absent path to build without them")
     parser.add_argument("--admitted-receptor-g-alpha-coupling", type=Path, default=DEFAULT_ADMITTED_RECEPTOR_G_ALPHA_COUPLING_PATH,
@@ -982,7 +1189,8 @@ def main() -> None:
                                      arguments.admitted_receptor_g_alpha_coupling,
                                      arguments.cell_class_expression, arguments.geo_pineal_dir, arguments.siletti_aggregate,
                                      arguments.cell_class_detection_threshold_ncpm, arguments.typed_coupling_relations,
-                                     arguments.siletti_splatter, arguments.hpa_brain_cluster)
+                                     arguments.siletti_splatter, arguments.hpa_brain_cluster, arguments.hpa_brain_region,
+                                     arguments.hpa_brain_region_column)
     print(json.dumps(summary, indent=1))
 
 

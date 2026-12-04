@@ -55,7 +55,9 @@ def occupancy_at(concentration_micromolar: float, p_affinity: float) -> float:
 
 
 def brain_expressed_genes(graph_directory: Path) -> set[str]:
-    """Gene symbols the graph records as expressed in at least one brain tissue (GTEx, the build's threshold).
+    """Gene symbols the graph records as brain-expressed: the build's threshold reached in at least one GTEx brain tissue
+    or, on a graph built since 4 December 2026, in one brain region of HPA's regional bulk (amendment item 37b's region
+    rule, graph/build_physiology_graph.annotate_brain_expression).
 
     Used to pick the site a target's concentration is read at: a target expressed in the brain is behind the
     blood-brain barrier, so its concentration is the unbound brain concentration; any other target is read in plasma.

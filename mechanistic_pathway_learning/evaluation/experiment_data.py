@@ -68,10 +68,13 @@ class ExperimentData:
     node_compartment: np.ndarray | None = None  # compartment string per node ("" when none; "c;m" for a transport reaction)
     node_is_transport: np.ndarray | None = None
     node_is_reversible: np.ndarray | None = None
-    node_brain_expression: np.ndarray | None = None  # log1p of the largest GTEx brain median TPM per node (genes, and reactions through their genes); 0 when unknown
-    node_brain_expressed: np.ndarray | None = None  # median TPM at least the build threshold in one brain tissue; False when unknown
-    # a reaction's is True when any gene that catalyses it is flagged (build_physiology_graph.propagate_brain_expression_to_reactions),
-    # on a graph built since 12 December 2026 (decision 9.169); on one built before, False on every reaction
+    # log1p of the largest GTEx brain median TPM per node (genes, and reactions through their genes); 0 when unknown
+    node_brain_expression: np.ndarray | None = None
+    # amendment item 37b's region rule: at least the build threshold in one GTEx brain tissue or one brain region of HPA's
+    # regional bulk (GTEx alone on a graph built before 4 December 2026); False when unknown; a reaction's is True when
+    # any gene that catalyses it is flagged (build_physiology_graph.propagate_brain_expression_to_reactions), on a graph
+    # built since 12 December 2026 (decision 9.169); on one built before, False on every reaction
+    node_brain_expressed: np.ndarray | None = None
     edge_sign: np.ndarray | None = None  # +1 activating, -1 inhibiting or repressing, 0 unsigned (binds); +1 where the graph has no sign column
     edge_stoichiometric_coefficient: np.ndarray | None = None  # item 20: copies of the source one turnover uses;
     # 1.0 where the graph states none, and None entirely on a graph built before the column existed
