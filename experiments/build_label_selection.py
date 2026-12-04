@@ -55,6 +55,10 @@ statin_trial_negatives.csv: the Cholesterol Treatment Trialists' meta-analysis o
 trials, Lancet 2026, PMID 41655587) and makes each of its (statin, symptom) pairs an evidenced negative: a positive is
 relabelled as --never-above-placebo-as-negative relabels one, and an unlabelled pair gets a row as above. The trials
 used six statins; a statin of the table that none of them used enters only with --admit-class-extrapolation.
+Decision 9.92 (c), ruled 4 December 2026, switches both on for the two v5 selections of scripts/rebuild_data_layer.sh.
+Until pitavastatin is wired as a perturbation they enter nothing there: no statin is a perturbation of the v5 tables,
+so load_experiment_data places none of the rows this writes. Whether a row entered by class extrapolation may relabel
+the drug's own label positive, as apply_statin_trial_negatives does for every row, is open to the owner under 9.92.
 
 Usage:
   python experiments/build_label_selection.py --evidence-dir data/processed/evidence_full \
