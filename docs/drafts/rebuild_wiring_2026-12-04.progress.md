@@ -122,3 +122,33 @@ This log is appended after every file read or test run: what was read, what it s
   ruled flags on the v5 label selections; 4, amendment item 37k, wire `--clearing-enzymes` into v5 only if 37k or a
   decision it cites says the current rows apply to the next build, else stop and report the deciding sentence. Next:
   targeted tests for item 1.
+- Step 11. Targeted tests on item 1: `tests/test_registration_matches_the_code.py tests/test_reactome_import.py
+  tests/test_chloride_charge_sum.py`: 64 passed, 6 skipped (the built-variant tests, no graph here). Committed
+  `d5ba757` (the switch, `Amends: membrane_potential_build` with `From:`/`To:`) and `d4cad47` (the five generators
+  rerun: amendment history, registered core, status and README, decision history, file index). Next: item 2, row 9.92
+  of `docs/open_decisions.md` and `experiments/build_label_selection.py`.
+- Step 12. Read row 9.92 (line 212, 11,249 characters) in full. "Ruled 4 December 2026": (a) the three Phenopacket
+  flags on under `root_or_study_complete`, broader ancestors not counted; (b) the minimum ages approved as proposed;
+  (c) `--statin-trial-negatives-as-negative` on with `--admit-class-extrapolation` for pitavastatin, and pitavastatin
+  wired as a perturbation, "Until it is, the flags enter nothing on v5"; (d) an extrapolated row keeps the fallback
+  power 0.5 ("As built this already holds"). Status: "(a) to (d) ruled 4 December 2026, not built
+  (`scripts/rebuild_data_layer.sh`, and pitavastatin's wiring as a perturbation)"; open to the owner: "whether an
+  extrapolated statin row may relabel the drug's own label positive". Read `experiments/build_label_selection.py`
+  (docstring, `apply_statin_trial_negatives`, `with_evidenced_negative_sources`, `main`): under the statin flag every
+  row of `configs/statin_trial_negatives.csv` is written into the selection (a positive relabelled, else a row added),
+  whether or not its statin is a perturbation; `load_experiment_data`
+  (`mechanistic_pathway_learning/evaluation/experiment_data.py` 604-640) places a row only where its perturbation is
+  in the outcome matrix and counts the rest as `named_rows_not_placed`. The two v5 selections are
+  `scripts/rebuild_data_layer.sh` lines 360-365 (`better_v2_full_v5`, `better_v2_full_v5_placebo_negative`). Next: add
+  the two statin flags to both, with the comment the brief asks for.
+- Step 13. Item 2 changes: `scripts/rebuild_data_layer.sh`, both v5 selections take `--statin-trial-negatives-as-negative
+  --admit-class-extrapolation`, with a comment above them quoting 9.92 (c), saying the flags enter nothing on v5 until
+  pitavastatin is wired (no statin is a perturbation, the loader places none of the rows) and that whether an
+  extrapolated row may relabel the drug's own label positive is open to the owner under 9.92;
+  `experiments/build_label_selection.py`'s docstring says the same beside the statin paragraph;
+  `experiments/report_build_exclusions.py`'s two strings that said the rebuild does not pass the statin flag now say it
+  passes it to the two v5 selections alone. Found while reading: `experiments/check_rebuild_inputs.py` compares
+  modification times only, so a step whose output already exists is skipped whatever flags it now takes; existing v5
+  label selections, and an existing `graph_full_neuronal` and everything built from it, are kept by the rebuild until
+  deleted. Targeted tests (`test_report_build_exclusions.py`, `test_label_negative_sources.py`,
+  `test_check_rebuild_inputs.py`, `test_registration_matches_the_code.py`): 93 passed. Next: commit item 2.

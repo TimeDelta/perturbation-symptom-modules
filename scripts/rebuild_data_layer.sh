@@ -357,11 +357,22 @@ if [ "$stage" = "fine" ]; then
       --onsides-bridge data/raw/onsides/v3.1.1/ingredient_identifier_bridge.json --max-drug-targets 0 --allele-perturbations \
       --rejected-indications configs/rejected_sider_indications.csv --curated-label-events configs/curated_label_events.csv \
       --open-targets-scoped-rows "$open_targets_rows" --open-targets-fine-constructs configs/open_targets_fine_constructs.csv --weighting reliability $drug_wiring
+  # The statin-placebo negatives of decision 9.92 (c), ruled 4 December 2026 (the owner: "then turn on statins.
+  # pitavastatin is included."): every (statin, symptom) of configs/statin_trial_negatives.csv becomes an evidenced
+  # negative, and --admit-class-extrapolation lets in the statins none of the trials used (pitavastatin, cerivastatin),
+  # each such row at the registered fallback power of 0.5 (9.92 (d)). UNTIL PITAVASTATIN IS WIRED AS A PERTURBATION
+  # THESE FLAGS ENTER NOTHING ON V5: no statin is a perturbation of the v5 tables, so the selection carries the table's
+  # rows and load_experiment_data places none of them (it counts them as named rows not placed); pitavastatin's wiring,
+  # which 9.92 (c) also rules, is a separate step. OPEN TO THE OWNER under 9.92: whether a row entered by class
+  # extrapolation may relabel the drug's own label positive for the same symptom, which apply_statin_trial_negatives in
+  # experiments/build_label_selection.py does for every row of the table, extrapolated or not.
   step "$processed/label_selection/better_v2_full_v5.parquet" "label selection better_v2 on v5, never-above-placebo pairs set aside" \
     python experiments/build_label_selection.py --evidence-dir "$processed/evidence_full_v5" --crosswalk docs/symptom_crosswalk_fine.csv --mask-grades C --mask-never-above-placebo \
+      --statin-trial-negatives-as-negative --admit-class-extrapolation \
       --output "$processed/label_selection/better_v2_full_v5.parquet"
   step "$processed/label_selection/better_v2_full_v5_placebo_negative.parquet" "label selection better_v2 on v5, never-above-placebo pairs as negatives" \
     python experiments/build_label_selection.py --evidence-dir "$processed/evidence_full_v5" --crosswalk docs/symptom_crosswalk_fine.csv --mask-grades C --never-above-placebo-as-negative \
+      --statin-trial-negatives-as-negative --admit-class-extrapolation \
       --output "$processed/label_selection/better_v2_full_v5_placebo_negative.parquet"
   step "$processed/graph_full_neuronal_split_binders_drugs_v5/nodes.parquet" "drug entry nodes and neomorphic allele nodes for the v5 table" \
     python experiments/build_drug_entry_node_variant.py --graph-dir "$processed/graph_full_neuronal_split_binders" --evidence-dir "$processed/evidence_full_v5" \

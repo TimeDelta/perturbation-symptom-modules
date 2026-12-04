@@ -563,15 +563,17 @@ def label_selection_section(processed_directory: Path, selection_name: str) -> S
         section.notes.append(f"Positive pairs {positive}, kept {kept} (`{summary_path}`). A pair set aside is masked, neither a positive nor "
                              "a negative; a reason ending \", counted as a negative\" is a pair relabelled as a negative instead.")
     if value_at(summary, ("evidenced_negative_sources",)) is _ABSENT:
-        section.notes.append("The selection was written without `--phenopacket-counts` and `--statin-trial-negatives-as-negative` (the rebuild "
-                             "passes neither), so it records no Phenopacket or statin counts.")
+        section.notes.append("The selection was written without `--phenopacket-counts` and `--statin-trial-negatives-as-negative`, so it "
+                             "records no Phenopacket or statin counts (since 4 December 2026 the rebuild passes the statin flag to the "
+                             "two v5 selections alone, decision 9.92 (c)).")
     return section
 
 
 def statin_trial_table_section(repository_root: Path) -> Section:
     table_path = repository_root / DEFAULT_STATIN_TRIAL_NEGATIVES
     section = Section("statin_trial_negatives", LABEL_GROUP, "Statin trial negatives (the committed table)",
-                      "read by experiments/build_label_selection.py under --statin-trial-negatives-as-negative, which the rebuild does not pass",
+                      "read by experiments/build_label_selection.py under --statin-trial-negatives-as-negative, which the rebuild passes "
+                      "to the two v5 selections alone, with --admit-class-extrapolation (decision 9.92 (c), since 4 December 2026)",
                       [str(DEFAULT_STATIN_TRIAL_NEGATIVES)])
     if not table_path.is_file():
         return mark_not_built(section, [str(DEFAULT_STATIN_TRIAL_NEGATIVES)])
