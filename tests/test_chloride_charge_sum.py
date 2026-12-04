@@ -63,11 +63,13 @@ def test_the_ligand_gated_chloride_channels_move_chloride_into_the_cell(graph):
     was dropped they had no electrical edge at all; the rebuild of 15 October 2026 gave each a
     `changes_membrane_potential` edge at -1. Under decision 9.87 (`computed_from_the_pools`) no reaction carries that
     edge, so since the rebuild of 4 November 2026 each carries `changes_ion_pool` edges only: +1 into the cytosolic
-    chloride pool and -1 into the extracellular one."""
+    chloride pool and -1 into the extracellular one. That holds under `pores_and_clamped_pools` too, the registered
+    build since 4 December 2026 (decisions 9.112 and 9.113): what it adds for a chloride pore is a conductance edge
+    into VM_c under `driving_force`, which is not one of the relations counted here."""
     _, edges = graph
     for reaction, what in (("RCT_975340", "GABA_A heteropentamer"), ("RCT_975389", "glycine receptor")):
         electrical = edges[(edges.source_id == reaction) & edges.relation_type.isin(ELECTRICAL)]
-        assert set(electrical.relation_type) == {"changes_ion_pool"}, f"{what} ({reaction}) reaches the potential through the pools only (9.87)"
+        assert set(electrical.relation_type) == {"changes_ion_pool"}, f"{what} ({reaction}) carries no reaction charge edge (9.87), only its pool edges"
         sign_into_pool = dict(zip(electrical.target_id, electrical.sign.astype(float)))
         assert sign_into_pool == {"NEURON_MAM01442c": 1.0, "NEURON_MAM01442e": -1.0}, f"{what} ({reaction}) moves chloride inward"
 

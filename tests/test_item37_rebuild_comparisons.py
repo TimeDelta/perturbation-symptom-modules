@@ -73,8 +73,10 @@ def test_pores_are_reactions_with_an_edge_into_vm_c_and_catalysts_the_sources_of
 
 
 def test_a_build_whose_conductance_edges_come_from_the_pools_is_not_recorded_as_a_build_with_no_edge():
-    """graph_full_neuronal_split_binders_drugs_v5 has 0 pores by this rule: its 6 edges into VM_c are driving_force
-    from metabolite pool nodes, which the breakdown says and the pore count alone would not."""
+    """graph_full_neuronal_split_binders_drugs_v5 as built on 12 November 2026, under computed_from_the_pools, has 0 pores
+    by this rule: its 6 edges into VM_c are driving_force from metabolite pool nodes, which the breakdown says and the
+    pore count alone would not. The registered build since 4 December 2026, pores_and_clamped_pools, gives the next v5
+    build conductance edges from reactions as well."""
     edges, nodes = membrane_graph()
     pools_only = edges[~edges.source_id.isin(["MAR_NAV", "MAR_KIR"])]
     pores, _, into = pores_and_catalysts(pools_only, nodes)
