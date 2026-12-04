@@ -1,0 +1,35 @@
+(a) tfap2b+ inhibitory markers: rate in the cerebellar clusters of that type (reads pooled), expected reads from ONE such nucleus of R's mean depth (23,238 reads), observed in R and in H
+  TFAP2B: rate 285.7 per million; expected from one nucleus 6.64 reads; observed R 0, H 0
+  SLC6A5: rate 34.1 per million; expected from one nucleus 0.79 reads; observed R 0, H 0
+  PAX2: rate 63.3 per million; expected from one nucleus 1.47 reads; observed R 0, H 1
+  TFAP2A: rate 66.2 per million; expected from one nucleus 1.54 reads; observed R 8, H 9
+  GAD2: rate 501.6 per million; expected from one nucleus 11.66 reads; observed R 146, H 114
+  SLC32A1: rate 52.5 per million; expected from one nucleus 1.22 reads; observed R 17, H 9
+  the three markers HPA's own Purkinje cluster lacks (TFAP2B, SLC6A5, PAX2: 0, 0 and 1 read in H; TFAP2A is read in H as well and is left out): expected from one such nucleus 8.90 reads, observed in R 0; Poisson probability of that few or fewer 0.0001
+
+(b) choroid plexus RNA from TTR alone
+  TTR is 0.0390 of the pons and medulla choroid plexus clusters' reads; R reads 305 of 720385 (423 per million), so choroid plexus RNA is about 0.0109 of R's reads; H reads 0
+
+(c) the authors' cluster table
+  DoubletFinder score: cluster 314 0.0810; share of the 461 clusters below it 0.898; median 0.0357
+  Fraction cells from top donor: cluster 314 0.6905; share of the 461 clusters below it 0.868; median 0.4556
+  Fraction mitochondrial: cluster 314 0.0030; share of the 461 clusters below it 0.117; median 0.0070
+  Fraction unspliced: cluster 314 0.6914; share of the 461 clusters below it 0.395; median 0.7032
+  Total UMI: cluster 314 38316.8571; share of the 461 clusters below it 0.872; median 20820.7854
+  Number of cells: cluster 314 42.0000; share of the 461 clusters below it 0.002; median 2924.0000
+  donors of cluster 314 (nuclei): {'H19.30.002': 9, 'H19.30.001': 29, 'H18.30.002': 4, 'H18.30.001': 0}
+  H's 11 nuclei can hold between 0 and 11 nuclei of donor H19.30.001; R's 31 between 18 and 29
+  among the 361 neuronal clusters: median fraction from the top donor 0.432; clusters with 3 donors or fewer 164
+
+(d) genes that are non-zero in B and zero under a rule that needs reads in both sets
+  2239 genes; by B's reads: 1 read 1308, 2 464, 3 192, 4 to 10 257, more than 10 18
+  those with more than 10 reads: TTR (0/305), ZNF521 (32/0), FER1L6 (0/23), NID1 (0/19), PCDH7 (0/19), LPAR6 (0/17), TDRD1 (0/17), FAM20A (0/17), PCBP3 (15/0), ARHGAP6 (0/15), FAT2 (14/0), NTRK2 (14/0), LXN (0/13), MYO3A (0/13), APBB1IP (0/12), ADAMTS12 (0/11), CCDC88B (11/0), LUZP2 (0/11)
+  expected by chance if H and R were one profile (50 random splits): 1976 genes one-sided; observed 2239
+
+(e) HPA's factor against depth: cluster 314's reads thinned
+  1,285,455 reads: factor 1.3463 (10 draws, range 1.3463 to 1.3463); relative to full depth 1.0000
+  1,000,000 reads: factor 1.3347 (10 draws, range 1.3292 to 1.3388); relative to full depth 0.9914
+    565,070 reads: factor 1.3072 (10 draws, range 1.3030 to 1.3152); relative to full depth 0.9710
+    250,000 reads: factor 1.2478 (10 draws, range 1.2429 to 1.2564); relative to full depth 0.9268
+    100,000 reads: factor 1.1053 (10 draws, range 1.0937 to 1.1111); relative to full depth 0.8210
+     76,849 reads: factor 1.0245 (10 draws, range 1.0176 to 1.0371); relative to full depth 0.7610

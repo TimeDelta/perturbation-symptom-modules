@@ -1,0 +1,65 @@
+(a) the constant of HPA's factor
+  columns of the earlier per-cluster factor table: ['key', 'cell_type', 'total_reads', 'factor', 'max_abs_residual', 'max_rel_residual_beyond_rounding', 'zero_reads_nonzero_ncpm', 'genes_with_reads', 'tmm_vs_median_profile', 'tmm_genes_kept', 'implied_scalar']
+  TMM over the 832 clusters: geometric mean 1.07560, arithmetic mean 1.10964, median 1.07355; 1 / geometric mean of (1 / TMM) 1.07560
+
+(b) route C applied to HPA's own values (already nCPM): 1 / trimmed_mean_scale_factor = how far the route would move them
+               reference  clusters_median  clusters_5th  clusters_95th  types_median  types_min  types_max
+  mean of the 18 classes            1.292         1.171          1.390         1.268      1.145      1.472
+    mean of the 48 types            1.130         1.028          1.208         1.109      1.018      1.268
+  median of the 48 types            0.998         0.916          1.052         0.981      0.909      1.116
+median of the 18 classes            1.093         1.002          1.156         1.073      0.997      1.225
+  by type, against the mean of the 18 classes (selected): {'dopaminergic': 1.312, 'noradrenergic': 1.289, 'monoaminergic': 1.266, 'cerebellar purkinje cells': 1.339, 'serotonergic': 1.254, 'cholinergic': 1.244, 'astrocytes': 1.281, 'oligodendrocytes': 1.145, 'forebrain projection neurons': 1.256, 'schwann cells': 1.337, 'microglia': 1.196}
+
+(c) the scalar that takes an atlas cluster's counts per million (all rows) to nCPM, by route, and each route over B
+ atlas      B  mean of the 18 classes / B  mean of the 48 types / B  median of the 48 types / B  median of the 18 classes / B
+   397 1.1172                       1.270                     1.117                       0.990                         1.076
+   334 1.0903                       1.297                     1.139                       0.999                         1.098
+   400 1.2055                       1.260                     1.108                       0.985                         1.073
+   314 1.6855                       1.308                     1.155                       1.011                         1.103
+   395 1.1074                       1.284                     1.127                       1.002                         1.086
+   398 1.0603                       1.295                     1.135                       1.007                         1.099
+   432 1.2409                       1.276                     1.122                       0.990                         1.076
+   396 1.0868                       1.268                     1.109                       0.983                         1.077
+   410 1.0264                       1.284                     1.128                       0.996                         1.085
+   399 1.0285                       1.307                     1.148                       1.011                         1.105
+
+(d) route C's scalar for cluster 397 as the class table changes (the reference is the mean over whatever classes the table holds)
+  the 18 classes (18 columns): scalar 1.4192, 1.000 of the 18-class value
+  without schwann_cell (17 columns): scalar 1.4412, 1.016 of the 18-class value
+  without the four new classes (cholinergic, orexinergic, neurosecretory, schwann) (14 columns): scalar 1.4903, 1.050 of the 18-class value
+  without the eight monoamine, peptide and thin classes (10 columns): scalar 1.5956, 1.124 of the 18-class value
+  classes as the mean (not the largest) over their types (18 columns): scalar 1.2350, 0.870 of the 18-class value
+
+(e) a mixture: all 832 HPA clusters' reads pooled, as a stand-in for a bulk brain profile
+  route C against the mean of the 18 classes: 1.390 times HPA's method
+  route C against the mean of the 48 types: 1.195 times HPA's method
+  route C against the median of the 48 types: 1.056 times HPA's method
+  route C against the median of the 18 classes: 1.156 times HPA's method
+  the same for the neuronal clusters pooled, against the mean of the 18 classes: 1.346
+
+(f) class weights with the atlas classes added to the 18-class table, scaled by B and by C
+  serotonergic_neuron: own weight up by more than 0.05 for 8903 genes, by more than 0.1 for 5101, by more than 0.2 for 127; median C/B of the own weight where it is not the top class and at least 0.05: 1.270; genes where it is the top class 1139
+  medial_habenula_neuron: own weight up by more than 0.05 for 9256 genes, by more than 0.1 for 5667, by more than 0.2 for 486; median C/B of the own weight where it is not the top class and at least 0.05: 1.297; genes where it is the top class 1280
+  forebrain_cholinergic (cluster 400, standing in for its three subcluster classes): own weight up by more than 0.05 for 8683 genes, by more than 0.1 for 4687, by more than 0.2 for 46; median C/B of the own weight where it is not the top class and at least 0.05: 1.260; genes where it is the top class 1239
+  HPA classes: genes where some HPA class's weight falls by more than 0.05: 1339, by more than 0.1: 894, by more than 0.2: 116; largest fall -0.226
+  genes whose top class changes between B and C: 1308 of 18568; of them to an atlas class under C: 1308
+    TPH2: top class B serotonergic_neuron / C serotonergic_neuron; serotonergic weight B 1.000 C 1.000; habenula B 0.001 C 0.001
+    SLC6A4: top class B serotonergic_neuron / C serotonergic_neuron; serotonergic weight B 0.999 C 0.999; habenula B 0.001 C 0.001
+    FEV: top class B serotonergic_neuron / C serotonergic_neuron; serotonergic weight B 0.989 C 0.991; habenula B 0.005 C 0.005
+    CHAT: top class B forebrain_cholinergic (cluster 400, standing in for its three subcluster classes) / C forebrain_cholinergic (cluster 400, standing in for its three subcluster classes); serotonergic weight B 0.001 C 0.001; habenula B 0.379 C 0.390
+    SLC18A3: top class B forebrain_cholinergic (cluster 400, standing in for its three subcluster classes) / C forebrain_cholinergic (cluster 400, standing in for its three subcluster classes); serotonergic weight B 0.000 C 0.000; habenula B 0.099 C 0.123
+    GNG8: top class B medial_habenula_neuron / C medial_habenula_neuron; serotonergic weight B 0.001 C 0.001; habenula B 0.997 C 0.998
+    CHRNB3: top class B medial_habenula_neuron / C medial_habenula_neuron; serotonergic weight B 0.001 C 0.001; habenula B 0.998 C 0.998
+    TAC1: top class B excitatory_neuron / C excitatory_neuron; serotonergic weight B 0.281 C 0.357; habenula B 0.485 C 0.628
+    GAPDH: top class B dopaminergic_neuron / C dopaminergic_neuron; serotonergic weight B 0.566 C 0.719; habenula B 0.603 C 0.782
+    ACTB: top class B vascular / C vascular; serotonergic weight B 0.063 C 0.080; habenula B 0.080 C 0.103
+    SNAP25: top class B excitatory_neuron / C excitatory_neuron; serotonergic weight B 0.223 C 0.283; habenula B 0.252 C 0.327
+    MAOA: top class B vascular / C vascular; serotonergic weight B 0.103 C 0.131; habenula B 0.525 C 0.680
+    HTR1A: top class B serotonergic_neuron / C serotonergic_neuron; serotonergic weight B 0.920 C 0.936; habenula B 0.000 C 0.000
+    SLC17A8: top class B excitatory_neuron / C excitatory_neuron; serotonergic weight B 0.477 C 0.606; habenula B 0.082 C 0.107
+
+(g) the atlas cluster by HPA's method beside HPA's own cluster of the same nuclei (genes at 20 or more in both)
+  397 against pons, neurons | c-25: 7327 genes; by B: HPA's cluster / atlas median 1.004, median absolute log2 deviation 0.033, beyond 2-fold 0.0004; by C: median 0.791
+  334 against thalamus, neurons | c-36: 7269 genes; by B: HPA's cluster / atlas median 1.003, median absolute log2 deviation 0.014, beyond 2-fold 0.0000; by C: median 0.774
+  400 against basal ganglia, neurons | c-45: 7257 genes; by B: HPA's cluster / atlas median 0.997, median absolute log2 deviation 0.034, beyond 2-fold 0.0000; by C: median 0.791
+  314 against cerebellum, neurons | c-16: 6473 genes; by B: HPA's cluster / atlas median 1.021, median absolute log2 deviation 0.186, beyond 2-fold 0.0108; by C: median 0.786

@@ -140,7 +140,7 @@ TOPICS = (
                               "docs/binds_resource_precision.md", "docs/coproduct_of_de_novo_split_*.md", "docs/study_sheet.md", "docs/study_sheet_audit_*.md",
                               "docs/item21_human_gem_sweep_*.md", "docs/hpa_cluster_type_mapping_*.md", "docs/hpa_cluster_type_classes_*.md", "docs/noradrenergic_medullary_check_*.md",
                               "docs/knowledge_graph_practices_review.md", "docs/channel_conduction_audit.md", "docs/regulation_sign_recuration.md",
-                              "docs/node_descriptor_columns.md", "docs/protein_descriptor_report.md", "docs/brain_expression_descriptors.md", "docs/brain_expression_pipeline_map.md", "docs/hpa_siletti_monotone_*.md", "docs/hpa_per_cluster_file_licence_*.md",
+                              "docs/node_descriptor_columns.md", "docs/protein_descriptor_report.md", "docs/brain_expression_descriptors.md", "docs/brain_expression_pipeline_map.md", "docs/hpa_siletti_monotone_*.md", "docs/hpa_per_cluster_file_licence_*.md", "docs/hpa_purkinje_combination_and_atlas_scaling_*.md",
                               "docs/linear_response_sign_check.md", "docs/tissue_saturation.md", "docs/data_sources.md", "docs/alternative_sources.md",
                               "docs/curation_candidates_*.md", "docs/krebs_oxidant_*.md", "docs/endosomal_nhe_*.md", "docs/exploration_item*_design_*.md", "docs/phosphosite_*.md", "docs/shunting_inhibition_*.md", "docs/nalcn_extracellular_calcium_*.md", "docs/signor_disputed_signs_*.md", "docs/collectri_sign_recuration_*.md",
                               "docs/zero_coupling_receptors_*.md")),
