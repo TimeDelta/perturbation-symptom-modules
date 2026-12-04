@@ -1607,6 +1607,17 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/v5_rebuild_research_2026-12-04.md"
     },
+    "docs/records/2026-12/owner_upload_paper_2026-12-04.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "what": "the Fable reading of the paper the owner uploaded on 4 December 2026, van Harten 1993 (Clin Pharmacokinet 24:203-220), the review that ruling C9 of amendment item 37 traced Preskorn's protein-binding paragraph to: what it says of the carriers of sertraline and paroxetine and where the repository asks for it; proposed text only"
+    },
+    "docs/records/2026-12/owner_upload_paper_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/owner_upload_paper_2026-12-04.md"
+    },
     "docs/records/2026-12/statin_kpuu_search_2026-12-04.progress.md": {
       "class": "record",
       "recorded": "2026-12-04",
