@@ -210,3 +210,19 @@ This log is appended after every file read or test run: what was read, what it s
   edge) updated. New test `test_the_rebuild_passes_the_clearing_enzymes_to_the_v4_enzymes_and_v5_drug_graphs` in
   `tests/test_clearance_edges.py`. Targeted tests (five files): 99 passed. Next: commit item 4, then a small follow-up
   for the item-1 docstring in `tests/test_item37_rebuild_comparisons.py`, the generators and the full suite.
+- Step 19. Committed item 4 as `a441419`; a follow-up `ec370c4` dated two test docstrings that described the November
+  v5 build's membrane layer as current (`tests/test_item37_rebuild_comparisons.py`, `tests/test_chloride_charge_sum.py`;
+  no assertion changed), missed by `d5ba757`. Regenerated `docs/generated/build_exclusions.md`
+  (`report_build_exclusions.py --json none`; 3 of 49 sections, no data on this disk, as the committed page was) and the
+  five pages, committed as `bd95364`. Full suite (`set -o pipefail; PYTHONPATH=. python -m pytest -q -p
+  no:cacheprovider`) at `bd95364`: see the next step.
+- Step 20. Full suite at `bd95364`: 17 failed, 2684 passed, 51 skipped, 4 warnings in 631.15s. Fifteen are the
+  study-sheet guards (ten diagrams, five passages) that declare a changed file or decision, left to the coordinator as
+  the brief says. Two are this branch's: `tests/test_docs_index.py` (the progress log matched no rule of
+  `experiments/generate_docs_index.py`'s `TOPICS`; it now falls under "Documentation and jobs" by
+  `docs/rebuild_wiring_*.md`), and `test_the_registered_core_page_is_current`, because
+  `experiments/generate_registered_core.py`'s `origin_of` sorted items by their number alone, so "37" and "37d", both
+  named by the new rule text, came out in set order and the page could differ from run to run; the key is now the
+  number and then the whole id (decisions too), and three runs under different `PYTHONHASHSEED` values gave the same
+  page. Regenerated `docs/registered_core.md`, `docs/status.md`, `docs/README.md` and `docs/file_index.md`. Next:
+  commit, rerun the suite.

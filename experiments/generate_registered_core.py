@@ -115,9 +115,12 @@ def baseline_lines(text: str) -> list[str]:
 
 
 def origin_of(rule_text: str) -> dict:
-    decisions = sorted(decision_references(rule_text), key=lambda identifier: [int(part) for part in
-                                                                              re.findall(r"\d+", identifier)])
-    items = sorted(item_references(rule_text), key=lambda identifier: int(re.match(r"\d+", identifier).group()))
+    # Sorted by number and then by the whole id, so that an item and its sub-item (37 and 37d) or a decision and its
+    # lettered sub-decision come out in one order on every run; until 4 December 2026 the number alone was the key,
+    # which left such a pair in set order and the page differing between runs once a rule named both.
+    decisions = sorted(decision_references(rule_text), key=lambda identifier: ([int(part) for part in
+                                                                               re.findall(r"\d+", identifier)], identifier))
+    items = sorted(item_references(rule_text), key=lambda identifier: (int(re.match(r"\d+", identifier).group()), identifier))
     return {"decisions": decisions, "items": items, "baseline": baseline_lines(rule_text),
             "date": dated_registration(rule_text)}
 
