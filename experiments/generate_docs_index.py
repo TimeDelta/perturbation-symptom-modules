@@ -147,7 +147,7 @@ TOPICS = (
     ("Drugs: targets, exposure and entry", ("docs/drug_*.md", "docs/central_action_rule.md", "docs/statin_kpuu_search_*.md", "docs/item931_second_agency_*.md", "docs/decision_9_28_epar_reading_*.md", "docs/prazosin_atc_*.md", "docs/ot_fine_construct_map_*.md", "docs/label_central_action*.md", "docs/effect_site_data_coverage.md",
                                             "docs/fraction_unbound_coverage.md", "docs/occupancy_*.md", "docs/target_occupancy_measured.md", "docs/off_target*.md",
                                             "docs/pet_occupancy_feasibility.md", "docs/pk_coverage_check_*.md", "docs/placeholder_concentration_calibration.md", "docs/orosomucoid_label_stake.md",
-                                            "docs/special_population_carrier_signal.md", "docs/rodent_readout_human_evidence.md",
+                                            "docs/special_population_carrier_signal.md", "docs/rodent_readout_human_evidence.md", "docs/owner_upload_paper_*.md",
                                             "docs/psychiatric_drug_additions.md", "docs/four_held_drugs_search.md", "docs/gtopdb_target_rederivation.md",
                                             "docs/brain_exposure_data_feasibility.md", "docs/exposure_sources/*.md", "docs/label_plasma_binders*.md",
                                             "docs/item14_drug_target_curation_*.md")),
