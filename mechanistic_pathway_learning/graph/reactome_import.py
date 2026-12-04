@@ -98,8 +98,12 @@ HYPERPOLARISATION_ACTIVATED_PATTERN = re.compile(r"^HCN[1-4]$")
 
 # Effect of a rise in each neuronal pool on the membrane potential through the ion's Nernst potential (cations:
 # E = (RT/zF) ln([out]/[in]), so a cytosolic rise lowers it and an extracellular rise raises it; chloride the
-# reverse). Cytosolic Ca2+ is a signal (release, Ca2+-activated channels) rather than a driving force here: E_Ca lies so
-# far from rest that its relative change is small.
+# reverse). Cytosolic Ca2+ is a signal (release, Ca2+-activated channels) rather than a driving force here: its pool
+# has no edge into the potential under any build, and under pores_and_clamped_pools calcium reaches VM_c through the
+# conductance edges of its pores instead (decision 9.113). Until 4 December 2026 this comment gave as the reason that
+# E_Ca lies so far from rest that its relative change is small; decision 9.113 corrected that on 8 November 2026: the
+# concentration term is g_Ca / g_total whatever E_Ca is, and what keeps it small is calcium's small resting
+# conductance (graph/membrane_potential.py).
 #
 # Three builds of this layer exist and the sign of every edge is the same in all of them; what differs is the weight
 # and what else reaches the potential (membrane_potential_build below):
@@ -155,17 +159,20 @@ NEURONAL_POOL_DRIVING_FORCE = {("Na+", "c"): -1.0, ("K+", "c"): -1.0, ("K+", "e"
 #     many inputs; the draft of item 37 states that limit with the numbers a build of this version measures.
 MEMBRANE_POTENTIAL_BUILDS: tuple[str, ...] = ("learned_from_reactions", "computed_from_the_pools",
                                               "computed_beside_the_reactions", "pores_and_clamped_pools")
-# Not the build the rebuild asks for. Since 26 October 2026 scripts/rebuild_data_layer.sh passes
-# --membrane-potential computed_from_the_pools to both neuronal variant builds, on the owner's ruling in decision 9.87
-# ("so then definitely compute it by the pools"), which amendment item 35 registers and the rule
-# membrane_potential_build of configs/registered_rules.json holds, asserted by
-# tests/test_registration_matches_the_code.py. Under it the conductance law arrives whole, where the item 13 build
-# divided it by 1 + R. What every rebuild before 26 October 2026 carried is this default: four unit-weight pool edges,
-# no extracellular sodium or chloride pool, and one edge from each charge-moving reaction. The default is left as it
-# is, so a run that passes no flag still reproduces those graphs
+# Not the build the rebuild asks for. Since 4 December 2026 scripts/rebuild_data_layer.sh passes
+# --membrane-potential pores_and_clamped_pools to both neuronal variant builds, on the owner's rulings in decisions
+# 9.112 and 9.113, and the rule membrane_potential_build of configs/registered_rules.json holds it, asserted by
+# tests/test_registration_matches_the_code.py. From 26 October to 4 December 2026 it passed computed_from_the_pools, on
+# the owner's ruling in decision 9.87 ("so then definitely compute it by the pools"), which amendment item 35
+# registered; under it the conductance law arrived whole, where the item 13 build divided it by 1 + R, and every graph
+# built in that period carries it, the v5 builds of 5 and 12 November 2026 among them. What every rebuild before
+# 26 October 2026 carried is this default: four unit-weight pool edges, no extracellular sodium or chloride pool, and
+# one edge from each charge-moving reaction. The default is left as it is, so a run that passes no flag still
+# reproduces those graphs
 DEFAULT_MEMBRANE_POTENTIAL_BUILD = "learned_from_reactions"
-# The pools the computed build needs that the registered build does not: the extracellular side of sodium and of
-# chloride. Potassium already has both sides. No extracellular calcium pool is added: calcium has no pool route to
+# The pools the three computed builds need that the default learned_from_reactions build does not (this comment called
+# that one "the registered build" until 4 December 2026, which it stopped being on 26 October 2026): the extracellular
+# side of sodium and of chloride. Potassium already has both sides. No extracellular calcium pool is added: calcium has no pool route to
 # VM_c under any build, and under pores_and_clamped_pools it reaches the potential as a conductive pore instead,
 # which needs no pool of its own (decision 9.113, graph/membrane_potential.py).
 POOLS_ADDED_BY_THE_COMPUTED_BUILD = {("Na+", "e"): 1.0, ("Cl-", "e"): -1.0}
@@ -397,9 +404,11 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     cytosol-to-extracellular shortcuts lose their catalysis. replaced_human_gem_reactions: {reaction id: why}, the
     Human-GEM reactions the curated set replaces, deleted with every edge they carry (a reaction that lumps channel
     families whose voltage dependence differs). membrane_potential_build is one of MEMBRANE_POTENTIAL_BUILDS and
-    defaults to the registered one. pore_genes: the gene symbols annotated with monoatomic ion channel activity,
-    GO:0005216 propagated (graph/protein_descriptors.genes_annotated_with_go_term). Only the
-    pores_and_clamped_pools build reads it, to decide which reactions get a conductance edge into VM_c; it is
+    defaults to DEFAULT_MEMBRANE_POTENTIAL_BUILD, which is not the registered one: the rebuild passes the rule
+    membrane_potential_build of configs/registered_rules.json (until 4 December 2026 this said the default was the
+    registered build, which it stopped being on 26 October 2026). pore_genes: the gene symbols annotated with
+    monoatomic ion channel activity, GO:0005216 propagated (graph/protein_descriptors.genes_annotated_with_go_term).
+    Only the pores_and_clamped_pools build reads it, to decide which reactions get a conductance edge into VM_c; it is
     required for that build and ignored by the others. pore_genes_by_ion: ion name -> the gene symbols annotated
     with that ion's channel term (graph/protein_descriptors.CHANNEL_ACTIVITY_OF_ION), read by the same build alone: a
     single-ion pore takes a conductance edge only when a catalyst is in its own ion's set (decision 9.129 (2)), which
