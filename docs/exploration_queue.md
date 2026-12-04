@@ -1308,7 +1308,9 @@ the cytosol, which ruling Q5d moved to the lysosome.
 **Status.** Swept on Fable on 24 November 2026 (`docs/records/2026-11/item21_human_gem_sweep_2026-11-24.md`). Ruled
 the same day as decision 9.151: the pin stays at v2.0.1 for now and is moved to the latest upstream release before
 the lockbox draw, with the changes on routes to labelled nodes, or touching transmitter and calcium nodes,
-adjudicated one by one and the rest adopted and disclosed. Not built.
+adjudicated one by one and the rest adopted and disclosed. Not built. **Added 4 December 2026:** steps (1) and (2) of
+9.151 are built: the pin is v2.1.1 (commit `6812be2a5c15`), and the corrections table is re-anchored to it, five of its
+rows waiting for the adjudication of step (3); the description above, of the v2.0.1 pin, is history.
 
 ---
 

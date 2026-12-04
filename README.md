@@ -89,13 +89,14 @@ is regenerated afterwards by `bash scripts/rebuild_data_layer.sh brenda`, which 
 the stage prints the graphs to delete before the first run is repeated (decision 9.88). The script's header lists its other stages, and
 `experiments/check_rebuild_inputs.py`, which it runs first, reports what would be skipped and what is stale.
 
-Reproduce the data layer by hand (downloads about 110 MB; raw files stay out of git). Human-GEM and the HPO files are fetched by tag: the `main` branch
-of Human-GEM moved to 2.1.1 on 7 October 2026 and no longer gives the graph of data/releases/v0.4.
+Reproduce the data layer by hand (downloads about 110 MB; raw files stay out of git). Human-GEM and the HPO files are fetched by tag. Human-GEM is
+pinned to v2.1.1 since 4 December 2026 (decision 9.151; `scripts/fetch_raw_sources.sh` checks each file's SHA-256), so these commands no longer
+give the graph of data/releases/v0.4, which was built from v2.0.1.
 
 ```
 mkdir -p data/raw/hpo data/raw/Human-GEM/model data/raw/sider_4.1 data/raw/omnipath
 for f in hp.obo genes_to_phenotype.txt phenotype.hpoa genes_to_disease.txt; do curl -L -o data/raw/hpo/$f https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/$f; done
-for f in Human-GEM.xml Human-GEM.yml genes.tsv metabolites.tsv reactions.tsv; do curl -L -o data/raw/Human-GEM/model/$f https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/v2.0.1/model/$f; done
+for f in Human-GEM.xml Human-GEM.yml genes.tsv metabolites.tsv reactions.tsv; do curl -L -o data/raw/Human-GEM/model/$f https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/v2.1.1/model/$f; done
 for f in meddra_all_se.tsv.gz meddra_freq.tsv.gz meddra_all_indications.tsv.gz drug_names.tsv drug_atc.tsv; do curl -L -o data/raw/sider_4.1/$f https://sideeffects.embl.de/media/download/$f; done
 curl -L -o data/raw/omnipath/omnipath_interactions.tsv "https://omnipathdb.org/interactions?datasets=omnipath,pathwayextra,ligrecextra&genesymbols=1&fields=sources,references,type,curation_effort&organisms=9606&format=tsv"   # the service dropped the field n_references by 15 October 2026 (scripts/fetch_raw_sources.sh)
 curl -L -o data/raw/omnipath/collectri_interactions.tsv "https://omnipathdb.org/interactions?datasets=collectri&genesymbols=1&fields=sources,references&organisms=9606&format=tsv"

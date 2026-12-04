@@ -14,7 +14,8 @@
 # short error message served with a success code), which is moved aside to DESTINATION.short so that no build reads it
 # and the next run fetches it again; and UNREADABLE, when experiments/check_hpa_downloads.py, which runs the build's own
 # HPA readers, cannot read the two HPA files. A hash pin does not catch the second, since proteinatlas.org serves the
-# current release at an unversioned address.
+# current release at an unversioned address. A row with status SUPERSEDED (since 4 December 2026, Human-GEM only) is a
+# held file of another release that was moved aside before the pinned one was fetched; it does not stop the script.
 #
 # Sources with their own script are not fetched here: experiments/fetch_chembl_drug_targets.py,
 # fetch_node_descriptor_sources.py (UniProt proteome, GO, hp-base.owl, ChEBI), fetch_reactome_pathways.py,
@@ -120,12 +121,39 @@ for hpo_file in hp.obo genes_to_phenotype.txt phenotype.hpoa genes_to_disease.tx
   fetch "$raw_directory/hpo/$hpo_file" "$hpo_release_url/$hpo_file"
 done
 
-# Human-GEM 2.0.1 by its tag (commit 93e8d292a0cb). The README used to fetch the main branch, which moved to 2.1.1 on
-# 7 October 2026: a build from main on 10 October gave 12,748 reactions and 8,374 metabolites against the 12,877 and
-# 8,460 of data/releases/v0.4/graph_full, so the branch is not a pin.
-human_gem_tag="v2.0.1"
+# Human-GEM 2.1.1 by its tag (commit 6812be2a5c15 of 7 October 2026), the latest upstream release on 4 December 2026,
+# each file pinned by its SHA-256 (decision 9.151 (1): before the lockbox draw the pin moves to the latest release then
+# published, not to the develop branch). Upstream's README says to "download the latest release" and that the model is
+# in the model/ directory; these are the model files at the release's tag, and raw.githubusercontent.com served no
+# robots file on 4 December 2026, so no exception of CLAUDE.md is needed. configs/human_gem_corrections.csv is written
+# against this release (graph/human_gem_corrections.py, PINNED_HUMAN_GEM_RELEASE, holds the same tag and hashes, and
+# tests/test_human_gem_identifier_guards.py checks that the two agree). Until 4 December 2026 the pin was the tag v2.0.1
+# (commit 93e8d292a0cb) with no hash recorded. Before 10 October 2026 the README fetched the main branch, which moved to
+# 2.1.1 on 7 October 2026: a build from main on 10 October gave 12,748 reactions and 8,374 metabolites against the
+# 12,877 and 8,460 of data/releases/v0.4/graph_full (v2.0.1), so a branch is not a pin.
+# A held file whose SHA-256 is not the pinned one is a file of another release, not drift of this one, so it is moved
+# aside to <file>.sha256-<its first 12 digits> and the pinned file fetched in its place; fetch() alone would keep it
+# and report DRIFT, and the build would then read the old release under corrections written for this one.
+human_gem_tag="v2.1.1"
+declare -A human_gem_sha256=(
+  [Human-GEM.xml]=dc0efd8009a8b680bde7040440f2e3592027dd118833445092ebd8d7bc425ddf
+  [Human-GEM.yml]=daee00ca38930ffbfd2739b6c3be5e58dde4c11dd36b192b0b30ff7ee2c5a904
+  [genes.tsv]=3d56ce634b26f7d327702e0bee2b309533e9e4b75435b9d2b063af8238ccf0e4
+  [metabolites.tsv]=0b7509a37fe4e92bea3d1cbf2d0e7f87183ecf7bda81173770fa4a1a1ee32a96
+  [reactions.tsv]=fc24110e552538a88a0c40fbdcae4be4adc00485824b0d6c8773a08a3420405e
+)
 for human_gem_file in Human-GEM.xml Human-GEM.yml genes.tsv metabolites.tsv reactions.tsv; do
-  fetch "$raw_directory/Human-GEM/model/$human_gem_file" "https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/$human_gem_tag/model/$human_gem_file"
+  human_gem_path="$raw_directory/Human-GEM/model/$human_gem_file"
+  if [ -s "$human_gem_path" ]; then
+    held_sha256="$(sha256sum "$human_gem_path" | cut -d' ' -f1)"
+    if [ "$held_sha256" != "${human_gem_sha256[$human_gem_file]}" ]; then
+      superseded_path="$human_gem_path.sha256-${held_sha256:0:12}"
+      mv "$human_gem_path" "$superseded_path"
+      printf '%s\t%s\t%s\t%s\tSUPERSEDED\n' "$superseded_path" "$(stat -c %s "$superseded_path")" "$held_sha256" "${human_gem_sha256[$human_gem_file]}" >> "$report_path"
+      echo "SUPERSEDED $human_gem_path: not the pinned Human-GEM $human_gem_tag, moved aside to $superseded_path"
+    fi
+  fi
+  fetch "$human_gem_path" "https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/$human_gem_tag/model/$human_gem_file" "${human_gem_sha256[$human_gem_file]}"
 done
 
 # SIDER 4.1.

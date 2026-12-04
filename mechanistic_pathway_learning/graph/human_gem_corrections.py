@@ -1,38 +1,53 @@
 """Corrections to the pinned Human-GEM model, applied where the model is read (rulings Q1, Q5a-b and Q5d of 20 November
 2026, and the MAM00373, MAM02766, pristanic acid and 15(R)-HEPE repairs, NAAA's other reactions and the
 palmitoylethanolamide transport the owner accepted the same day; docs/item37_rulings_draft_2026-11-13.md sections 21
-and 22).
+and 22), re-anchored to Human-GEM v2.1.1 on 4 December 2026 (decision 9.151 (2)).
 
-The pinned files under data/raw/Human-GEM/model/ (Human-GEM v2.0.1, scripts/fetch_raw_sources.sh) are never edited.
-configs/human_gem_corrections.csv lists each repair, and every reader of the model's metabolite table, of its species
-or of its reactions reads through this module, so the repair holds wherever the model is read. The repairs in the
-table, by kind:
+The pinned files under data/raw/Human-GEM/model/ (Human-GEM v2.1.1 since 4 December 2026, PINNED_HUMAN_GEM_RELEASE
+below and scripts/fetch_raw_sources.sh; v2.0.1 before) are never edited. configs/human_gem_corrections.csv lists each
+repair, and every reader of the model's metabolite table, of its species or of its reactions reads through this
+module, so the repair holds wherever the model is read.
 
-- A cell of metabolites.tsv that holds the wrong value: an identifier naming the wrong compound, or a structure. Q1:
-  six metabolites, ten compartment rows, whose metChEBIID is a deuterated internal standard rather than the compound
-  (diazepam carried diazepam-d8, CHEBI:194180, and so on). Q5a and Q5b: the HMDB, LIPID MAPS and MetaNetX ids of MAM03652e and the KEGG and
-  MetaNetX ids of MAM20077n, which belong to the compound the other compartment row of the same id really is, and
-  the BiGG id of the moved row MAM03652c. MAM00373 (15(R)-HEPE): the c, n, r and x rows carry the structure of a
-  16-hydroxy positional isomer, and take the 15(R) structure and CHEBI:90819 that the e row already holds. MAM02766
-  ((2S)-pristanic acid): the c, e, r and x rows take the (2S,6R,10R) structure and the ChEBI cell
-  "CHEBI:761004;CHEBI:77268" (two ids separated by ";", the form four pinned rows already have; every reader of
-  metChEBIID splits the cell on ";").
-- A model name that disagrees with the other compartment rows of one compound: MAM02766r "pristanic acid" becomes
-  "(2S)-pristanic acid", the name of its c, e and x rows.
-- A compartment row filed under the wrong metabolite id (Q5a, Q5b). Node ids, base_metabolite_id and the
-  stoichiometry come from the model's species, so such a row is renamed as a species: in the metabolite table, in the
-  SBML text (species id, metaid, annotation anchor and every speciesReference) and in a cobra model. MAM03652c, which
-  is palmitoylethanolamide, becomes MAM03885c (the id upstream gave it in Human-GEM 2.1.0) beside the extracellular
-  MAM03885e the pinned model already has; MAM20077m, the thiamine-diphosphate adduct of the 2-oxoadipate
-  dehydrogenase step, becomes MAM20089m, an id unused in the pinned files. A rename changes a node id, so a graph
-  built with it is a new graph version.
+The move to v2.1.1 (4 December 2026, decision 9.151 (2): "a row upstream now agrees with dropped and a row it still
+differs on kept"). The table was written against v2.0.1, and each of its 82 rows was compared with v2.1.1 by its
+identifiers. 28 rows whose corrected value v2.1.1 already holds were dropped, upstream having made each repair in
+2.1.0: MAM01511's blank ChEBI id (two rows), the species renames of Q5a and Q5b (MAM03652c to MAM03885c and MAM20077m
+to MAM20089m) with the seven name, BiGG, HMDB, LIPID MAPS, MetaNetX and KEGG cells that went with them (nine rows),
+the structures of MAM00373 (eight rows) and of MAM02766 (eight rows) and MAM02766r's name. 48 rows whose pinned value
+v2.1.1 still holds at the same identifier carry over unchanged, and MAR20093's substrate row now names MAM03885c, the
+id that ruling Q5a gave the participant and upstream gave it too. Five rows whose target v2.1.1 changed or no longer
+has are left as written against v2.0.1 until they are adjudicated (decision 9.151 (3)): MAM03787c's ChEBI id (v2.1.1
+has no MAM03787), the added MAM20076l and MAR20096's substrate (v2.1.1 renamed their template MAM20076n to
+MAM20076c), and the gene rules of MAR20096 and MAR20097 (v2.1.1 writes ASAH1 or ACER2 or ASAH2 or NAAA where the rows
+were written against NAAA alone). So until then the metabolite table of v2.1.1 reads through the table (the first two
+are skipped as absent and corrections_without_their_row reports them), and the SBML text and the cobra model raise
+at MAR20096, by design: a correction does not apply to a cell that no longer holds what it was written against.
+tests/test_human_gem_identifier_guards.py lists the five by name.
+
+The repairs in the table, by kind (as of 4 December 2026, on v2.1.1):
+
+- A cell of metabolites.tsv that holds the wrong value: an identifier naming the wrong compound. Q1: metabolites
+  whose metChEBIID is a deuterated internal standard rather than the compound (diazepam carries diazepam-d8,
+  CHEBI:194180, and so on): MAM03323 (c, r), MAM02505c, MAM02973 (c, m, r) and MAM03796e, which v2.1.1 still
+  carries, and MAM03787c, pending (above). MAM00373 (15(R)-HEPE): the c, n, r and x rows take CHEBI:90819, which the
+  e row holds and which v2.1.1 leaves blank on them. MAM02766 ((2S)-pristanic acid): the c, e, r and x rows take the
+  ChEBI cell "CHEBI:761004;CHEBI:77268" (two ids separated by ";", the form four pinned rows already have; every reader
+  of metChEBIID splits the cell on ";"), where v2.1.1 keeps CHEBI:77268 alone.
+- A model name that disagrees with the other compartment rows of one compound (kind "species_name"): no row since 4
+  December 2026. The one it held, MAM02766r "pristanic acid" to "(2S)-pristanic acid", is upstream's own name in v2.1.1.
+- A compartment row filed under the wrong metabolite id (kind "species_id"): no row since 4 December 2026. Node ids,
+  base_metabolite_id and the stoichiometry come from the model's species, so such a row is renamed as a species: in
+  the metabolite table, in the SBML text (species id, metaid, annotation anchor and every speciesReference) and in a
+  cobra model, and a graph built with a rename is a new graph version. On v2.0.1 the table renamed MAM03652c
+  (palmitoylethanolamide) to MAM03885c and MAM20077m (the thiamine-diphosphate adduct of the 2-oxoadipate
+  dehydrogenase step) to MAM20089m (rulings Q5a and Q5b); v2.1.1 holds both under those ids.
 - A species the pinned model lacks, added as another compartment row of a metabolite it has (Q5d): MAM03885l
   (palmitoylethanolamide, copied from MAM03885e) and MAM01797l (ethanolamine, copied from MAM01797c), the lysosomal
   substrate and product of MAR20093 (MAM01797l is also the product of MAR20094 and MAR20095, and MAM03885l is in the
   transport MAR90001); and, for NAAA's other reactions, the lysosomal substrates MAM03550l (N-dodecanoylethanolamine,
   from MAM03550c), MAM03977l (N-tetradecanoylethanolamine, from MAM03977c), MAM20075l (N-dodecanoylsphingosine, from
-  MAM20075c) and MAM20076l (N-hexadecanoylsphingosine, from MAM20076n, the pinned model's only row of it: its id ends
-  in n but its compartment field is c in the yml and the SBML, a typo upstream renamed MAM20076c in Human-GEM 2.1.0).
+  MAM20075c) and MAM20076l (N-hexadecanoylsphingosine, written against MAM20076n, v2.0.1's only row of it, whose id
+  ended in n while its compartment field was c; pending, above).
   Each added species is added once and used by every reaction that needs it. The new row copies every cell of its
   template's metabolite-table row as corrected, except mets, metsNoComp and the two cells that name one compartment row (metHMR2ID, metRetired, left
   empty: no earlier model had the row), and its template's SBML species and cobra metabolite (name, formula, charge,
@@ -40,18 +55,19 @@ table, by kind:
 - A reaction's participant moved to another species of the same formula and charge (Q5d, and NAAA's other
   reactions): MAR20093, NAAA's palmitoylethanolamide hydrolysis, moves from the cytosol to the lysosome, every
   participant with its coefficient, and so do NAAA's other four reactions, the N-dodecanoyl- and
-  N-tetradecanoylethanolamine hydrolyses MAR20094 and MAR20095 and the C16 and C12 ceramide hydrolyses MAR20096 and
-  MAR20097. The move compares formula and charge, never the compartment letter of an id, so MAR20096's substrate
-  MAM20076n (compartment c) moves to MAM20076l. After the moves MAM03550c, MAM03977c, MAM20075c and MAM20076n, each in
-  the one reaction that moved, are in no reaction; they keep their rows and species, and the corrections remove
-  nothing. MAM03885c (the Q5a rename of MAM03652c, whose only reaction MAR20093 was) is in the transport MAR90001.
+  N-tetradecanoylethanolamine hydrolyses MAR20094 and MAR20095 and the C16 and C12 ceramide hydrolyses MAR20096
+  (pending, above) and MAR20097. The move compares formula and charge, never the compartment letter of an id. After
+  the moves MAM03550c, MAM03977c and MAM20075c, each in the one reaction that moved, are in no reaction; they keep
+  their rows and species, and the corrections remove nothing. MAM03885c, whose only reaction in v2.1.1 is MAR20093, is
+  in the transport MAR90001.
 - A reaction's equation, gene rule or name (15(R)-HEPE): MAR02560 (c) and MAR02571 (r), written "15(R)-HEPE
   hydrolysis", 15(R)-HEPE + H2O <=> 15(R)-HpEPE + 2 H+, off by +2 in charge, become the one-way glutathione-dependent
   reduction 15(R)-HpEPE + 2 GSH -> 15(R)-HEPE + GSSG + H2O, with the nine glutathione peroxidase genes of MAR00988
   and the name "Glutathione: 15(R)-HpEPE oxidoreductase". The nuclear and peroxisomal copies MAR02567 and MAR02577 are
   left as pinned, flagged for follow-up (the owner, 20 November 2026): those compartments hold no GSSG in the model.
-  NAAA's other reactions: ASAH1 (ENSG00000104763) joins NAAA on the ceramide hydrolyses MAR20096 and MAR20097, and
-  NAAA leaves MAR05339 (an N-acetyl-cysteine-S-conjugate hydrolysis, EC 3.5.1.-), whose other eleven genes stay.
+  NAAA's other reactions: ASAH1 (ENSG00000104763) joins NAAA on the ceramide hydrolyses MAR20096 and MAR20097 (both
+  rows pending, above), and NAAA leaves MAR05339 (an N-acetyl-cysteine-S-conjugate hydrolysis, EC 3.5.1.-), whose
+  other eleven genes stay.
 - A reaction the pinned model lacks (the palmitoylethanolamide transport): MAR90001, MAM03885c <=> MAM03885l,
   "transport of palmitoylethanolamide (cytosol to lysosome)", written as the pinned model writes its gene-free lipid
   transports across this membrane (MAR00798, sphingosine): reversible, bounds -1000 and 1000, no gene rule, subsystem
@@ -88,8 +104,9 @@ tests/test_config_csvs_parse.py reads each with pandas and csv.DictReader alike,
                    MAM02039c", and compared as participants, coefficients and direction ("<=>" reversible, "->" one
                    way, as read from the SBML reversible attribute or the cobra lower bound); a gene rule is compared
                    after its and/or terms are put in one order.
-  corrected_value  what replaces it. Empty for a value correction blanks the cell (MAM01511 cholesterol-STAR: giving
-                   it cholesterol's CHEBI:16113 would move three HPO cholesterol labels onto it, see the row's note).
+  corrected_value  what replaces it. Empty for a value correction blanks the cell (on v2.0.1 the MAM01511
+                   cholesterol-STAR rows did, since giving it cholesterol's CHEBI:16113 would have moved three HPO
+                   cholesterol labels onto it; v2.1.1 holds the cell blank, so those rows were dropped).
                    For "species_added", the pinned species of the same metabolite the new row copies. A
                    "reaction_species" participant must have the same formula and charge as the one it replaces, so
                    the move leaves the reaction's balance as it was. A "->" equation sets the lower flux bound to 0
@@ -103,10 +120,11 @@ tests/test_config_csvs_parse.py reads each with pandas and csv.DictReader alike,
 
 Every species id the species and reaction corrections name is a pinned id or an added one, so the kinds apply in
 this order: value cells and species names, then the added species (which copy their template as corrected), then the
-reaction corrections, then the renames, which reach every speciesReference, the rewritten ones included. MAR20093's substrate is therefore
-written MAM03652c (pinned) -> MAM03885l (added), and the rename of MAM03652c to MAM03885c follows. The added
-reactions come after the renames, so their equations name species by the corrected ids (MAM03885c <=> MAM03885l), and
-a pinned id that a row renames is refused there. A reaction takes either "reaction_species" rows or one
+reaction corrections, then the renames, which reach every speciesReference, the rewritten ones included. On v2.0.1
+MAR20093's substrate was therefore written MAM03652c (pinned) -> MAM03885l (added), and the rename of MAM03652c to
+MAM03885c followed; on v2.1.1 it is MAM03885c (pinned) -> MAM03885l. The added reactions come after the renames, so
+their equations name species by the corrected ids (MAM03885c <=> MAM03885l), and a pinned id that a row renames is
+refused there. A reaction takes either "reaction_species" rows or one
 "reaction_equation" row, not both, and an added reaction takes no other kind.
 
 A correction whose row is not in the table it is applied to is skipped, because tests and partial tables pass through
@@ -150,6 +168,17 @@ from xml.sax.saxutils import escape, quoteattr
 import pandas as pd
 
 DEFAULT_CORRECTIONS_PATH = Path(__file__).resolve().parents[2] / "configs" / "human_gem_corrections.csv"
+# The release the table is written against and the SHA-256 of each file scripts/fetch_raw_sources.sh pins for it
+# (decision 9.151 (1), 4 December 2026; commit 6812be2a5c15). tests/test_human_gem_identifier_guards.py checks that the
+# fetch script holds the same tag and hashes, and runs its guards only on files that are this release.
+PINNED_HUMAN_GEM_RELEASE = "v2.1.1"
+PINNED_HUMAN_GEM_SHA256 = {
+    "Human-GEM.xml": "dc0efd8009a8b680bde7040440f2e3592027dd118833445092ebd8d7bc425ddf",
+    "Human-GEM.yml": "daee00ca38930ffbfd2739b6c3be5e58dde4c11dd36b192b0b30ff7ee2c5a904",
+    "genes.tsv": "3d56ce634b26f7d327702e0bee2b309533e9e4b75435b9d2b063af8238ccf0e4",
+    "metabolites.tsv": "0b7509a37fe4e92bea3d1cbf2d0e7f87183ecf7bda81173770fa4a1a1ee32a96",
+    "reactions.tsv": "fc24110e552538a88a0c40fbdcae4be4adc00485824b0d6c8773a08a3420405e",
+}
 CORRECTION_COLUMNS = ["kind", "row_id", "column", "pinned_value", "corrected_value", "source_1", "source_2", "ruling", "note"]
 CORRECTION_KINDS = ("value", "species_id", "species_name", "species_added", "reaction_species", "reaction_equation",
                     "reaction_gene_rule", "reaction_name", "reaction_added")

@@ -35,8 +35,9 @@ def blocked_reactions(model_path: Path, cache_path: Path) -> list[str]:
 
     from mechanistic_pathway_learning.graph.human_gem_corrections import read_human_gem_cobra_model
 
-    # with configs/human_gem_corrections.csv applied. The cache is not keyed on that table, so one written before the
-    # table last changed holds another model's list (before 20 November 2026, the pinned model's)
+    # with configs/human_gem_corrections.csv applied. The cache is keyed on neither that table nor the Human-GEM
+    # release, so one written before either last changed holds another model's list (before 20 November 2026, the
+    # uncorrected v2.0.1's; before 4 December 2026, when the pin moved to v2.1.1, v2.0.1's)
     model = read_human_gem_cobra_model(model_path)
     blocked = sorted(find_blocked_reactions(model, open_exchanges=True, processes=1))
     cache_path.parent.mkdir(parents=True, exist_ok=True)

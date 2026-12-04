@@ -293,33 +293,32 @@ def test_the_small_molecule_layer_writes_the_relation_and_sign_of_interaction_si
 
 
 def test_the_repository_table_parses():
+    """The table as re-anchored to Human-GEM v2.1.1 on 4 December 2026 (decision 9.151 (2)): the rows v2.1.1 agrees with
+    are dropped, so it renames no species, names none and corrects no structure; five rows written against v2.0.1 wait
+    for adjudication (tests/test_human_gem_identifier_guards.py, ROWS_PENDING_ADJUDICATION) and are read here as written."""
     corrections = read_human_gem_corrections(DEFAULT_CORRECTIONS_PATH)
-    assert corrections.species_ids == {"MAM03652c": "MAM03885c", "MAM20077m": "MAM20089m"}
-    assert corrections.species_names == {"MAM03652c": ("Hexadecenoyl Ethanolamide, C16:1-Ethanolamide (Delta 9)", "Palmitoylethanolamide"),
-                                         "MAM02766r": ("pristanic acid", "(2S)-pristanic acid")}
+    assert corrections.species_ids == {} and corrections.species_names == {}
     chebi = {row_id: corrected for row_id, column, _, corrected in corrections.values if column == "metChEBIID"}
     assert chebi == {"MAM03323c": "CHEBI:49575", "MAM03323r": "CHEBI:49575", "MAM02505c": "CHEBI:27410", "MAM02973c": "CHEBI:84634",
                      "MAM02973m": "CHEBI:84634", "MAM02973r": "CHEBI:84634", "MAM03787c": "CHEBI:30245", "MAM03796e": "CHEBI:71466",
-                     "MAM01511c": "", "MAM01511m": "",
                      "MAM00373c": "CHEBI:90819", "MAM00373n": "CHEBI:90819", "MAM00373r": "CHEBI:90819", "MAM00373x": "CHEBI:90819",
                      "MAM02766c": "CHEBI:761004;CHEBI:77268", "MAM02766e": "CHEBI:761004;CHEBI:77268",
                      "MAM02766r": "CHEBI:761004;CHEBI:77268", "MAM02766x": "CHEBI:761004;CHEBI:77268"}
-    pristanate = "CC(C)CCC[C@@H](C)CCC[C@@H](C)CCC[C@H](C)C(=O)[O-]"
-    assert {row_id for row_id, column, _, corrected in corrections.values if column == "metSmiles" and corrected == pristanate} == {
-        "MAM02766c", "MAM02766e", "MAM02766r", "MAM02766x"}
+    assert {column for _, column, _, _ in corrections.values} == {"metChEBIID"}, "v2.1.1 holds every structure the table corrected"
     # Q5d: MAR20093 moves to the lysosome, on two added species; NAAA's other reactions: MAR20094 to MAR20097 move there
     # too, on four more added species and the added MAM01797l; 15(R)-HEPE: MAR02560 and MAR02571 are rewritten, and
     # their nuclear and peroxisomal copies MAR02567 and MAR02577 are left as pinned, flagged for follow-up
     assert corrections.species_added == {"MAM03885l": "MAM03885e", "MAM01797l": "MAM01797c", "MAM03550l": "MAM03550c", "MAM03977l": "MAM03977c",
                                          "MAM20076l": "MAM20076n", "MAM20075l": "MAM20075c"}
     water = {"MAM02040c": "MAM02040l"}
+    # MAR20093's substrate is MAM03885c in v2.1.1, the id ruling Q5a gave it; MAR20096's MAM20076n is v2.0.1's id of a
+    # species v2.1.1 calls MAM20076c, pending adjudication with the template of MAM20076l
     assert corrections.reaction_species == {
-        "MAR20093": {"MAM03652c": "MAM03885l", **water, "MAM01797c": "MAM01797l", "MAM02674c": "MAM02674l"},
+        "MAR20093": {"MAM03885c": "MAM03885l", **water, "MAM01797c": "MAM01797l", "MAM02674c": "MAM02674l"},
         "MAR20094": {"MAM03550c": "MAM03550l", **water, "MAM01797c": "MAM01797l", "MAM02344c": "MAM02344l"},
         "MAR20095": {"MAM03977c": "MAM03977l", **water, "MAM01797c": "MAM01797l", "MAM02494c": "MAM02494l"},
         "MAR20096": {"MAM20076n": "MAM20076l", **water, "MAM02674c": "MAM02674l", "MAM02929c": "MAM02929l"},
         "MAR20097": {"MAM20075c": "MAM20075l", **water, "MAM02344c": "MAM02344l", "MAM02929c": "MAM02929l"}}
-    assert "MAM20076n" not in corrections.species_ids, "the alternative rename MAM20076n -> MAM20076c was not chosen"
     assert corrections.reaction_equations == {
         "MAR02560": ("MAM00373c + MAM02040c <=> MAM00375c + 2 MAM02039c", "MAM00375c + 2 MAM02026c -> MAM00373c + MAM02027c + MAM02040c"),
         "MAR02571": ("MAM00373r + MAM02040r <=> MAM00375r + 2 MAM02039r", "MAM00375r + 2 MAM02026r -> MAM00373r + MAM02027r + MAM02040r")}

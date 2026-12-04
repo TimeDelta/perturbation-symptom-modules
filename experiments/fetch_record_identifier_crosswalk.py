@@ -113,8 +113,8 @@ HUMAN_GEM_PUBMED_ID = re.compile(r"(?:PMID|PubMed):(\d+)")
 
 
 def human_gem_pubmed_ids(yaml_path: Path) -> set[str]:
-    """Every PubMed id Human-GEM's reaction references name. Release 2.0.1 writes nine of them as "PubMed:" rather
-    than "PMID:", and some tokens are an empty "PMID:", which yields nothing."""
+    """Every PubMed id Human-GEM's reaction references name. Releases 2.0.1 and 2.1.1 (the pin since 4 December 2026)
+    write nine of them as "PubMed:" rather than "PMID:", and some tokens are an empty "PMID:", which yields nothing."""
     if not yaml_path.exists():
         return set()
     text = yaml_path.read_text(encoding="utf-8")

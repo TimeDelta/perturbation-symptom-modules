@@ -3,15 +3,28 @@ applied (rulings Q2 and Q5c of 20 November 2026, docs/item37_rulings_draft_2026-
 15(R)-HEPE repair, NAAA's other reactions and the palmitoylethanolamide transport of the same day, section 22).
 
 Q2: no metChEBIID may resolve to an isotopically labelled ChEBI record, or be absent from the pinned ChEBI release
-(data/raw/chebi/chebi_core.obo.gz, release 257). A pass of 20 November 2026 found six metabolites (ten compartment
-rows) annotated with a deuterated internal standard in place of the compound, diazepam-d8 for diazepam among them; the
-corrections table repairs them. A record counts as labelled on any of the three signals that pass used: an isotopic
-layer in its InChI, an isotope atom in its SMILES, or descent by is_a from CHEBI:139358 "isotopically modified
-compound" (which holds the deuterated and tritiated classes).
+(data/raw/chebi/chebi_core.obo.gz: release 257 when the guard was written; the expectations below for Human-GEM
+v2.1.1 were measured on 4 December 2026 against release 258, fetched that day). A pass of 20 November 2026 found six
+metabolites (ten compartment rows of v2.0.1) annotated with a deuterated internal standard in place of the compound,
+diazepam-d8 for diazepam among them; the corrections table repairs the four that v2.1.1 still carries, and the fifth
+and sixth are upstream's own repair (MAM01511) or pending adjudication (MAM03787, absent from v2.1.1). A record counts
+as labelled on any of the three signals that pass used: an isotopic layer in its InChI, an isotope atom in its SMILES,
+or descent by is_a from CHEBI:139358 "isotopically modified compound" (which holds the deuterated and tritiated
+classes).
 
 Q5c: the compartment rows that share one metsNoComp must agree on the first block of the InChIKey of their own InChI
-and on their model name (the SBML name). Before the corrections both cases of ruling Q5 fail it: MAM03652's cytosolic
-row is palmitoylethanolamide, a different key, and MAM20077's two rows carry the names of two unrelated compounds.
+and on their model name (the SBML name). In v2.0.1 both cases of ruling Q5 failed it (MAM03652's cytosolic row was
+palmitoylethanolamide, a different key, and MAM20077's two rows carried the names of two unrelated compounds), as did
+MAM00373 and MAM02766; v2.1.1 holds upstream's repair of all four, and the guard finds no case in it.
+
+The pinned release is Human-GEM v2.1.1 since 4 December 2026 (decision 9.151 (1) and (2); PINNED_HUMAN_GEM_RELEASE in
+graph/human_gem_corrections.py, which test_the_fetch_script_pins_the_release_the_corrections_are_written_against ties
+to scripts/fetch_raw_sources.sh). The guards on the files run only on that release: files of another release on disk
+(v2.0.1, in a checkout that has not fetched again) skip them, since the corrections are written against v2.1.1. Five
+rows of the corrections table whose target v2.1.1 changed or no longer has wait for the adjudication of decision
+9.151 (3) (ROWS_PENDING_ADJUDICATION, below); the guards read the model through the table without them, and
+test_the_rows_pending_adjudication_are_the_ones_the_pinned_release_no_longer_matches checks that the full table stops
+exactly at them.
 
 Q5d, 15(R)-HEPE, NAAA's other reactions and the transport: the corrected reactions are what the rulings say (MAR20093
 to MAR20097 wholly in the lysosome, MAR20096 and MAR20097 with ASAH1 beside NAAA, MAR05339 without NAAA; MAR02560 and
@@ -27,22 +40,31 @@ The tests read gitignored raw data and skip when it is not on disk (scripts/fetc
 """
 from __future__ import annotations
 
+import csv
 import gzip
+import hashlib
 import html
 import re
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
 from mechanistic_pathway_learning.graph.human_gem_corrections import (
+    DEFAULT_CORRECTIONS_PATH,
+    PINNED_HUMAN_GEM_RELEASE,
+    PINNED_HUMAN_GEM_SHA256,
+    correct_metabolites_table,
+    correct_sbml_text,
     corrections_without_their_row,
+    parse_corrections,
     read_human_gem_corrections,
     read_human_gem_metabolites,
-    read_human_gem_sbml_text,
 )
 
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 HUMAN_GEM_DIRECTORY = Path("data/raw/Human-GEM/model")
 METABOLITES_PATH = HUMAN_GEM_DIRECTORY / "metabolites.tsv"
 SBML_PATH = HUMAN_GEM_DIRECTORY / "Human-GEM.xml"
@@ -51,28 +73,14 @@ CHEBI_PATH = Path("data/raw/chebi/chebi_core.obo.gz")
 ISOTOPICALLY_MODIFIED_COMPOUND = "CHEBI:139358"
 SMILES_ISOTOPE_ATOM = re.compile(r"\[\d+[A-Za-z]")
 
-# Q2. The 17 metabolites whose metChEBIID is in no record of ChEBI 257, found by the pass of 20 November 2026
-# (human_gem_chebi_audit.csv of that pass). Ruling Q3: each takes upstream Human-GEM's replacement, checked one by one;
-# until that curation is done they stay here.
-ABSENT_FROM_CHEBI_PENDING_Q3 = {
-    ("MAM00341", "CHEBI:1038735"): "13,16,19-docosatrienoic acid; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM00604", "CHEBI:805752"): "21-hydroxyallopregnanolone; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM00623", "CHEBI:387060"): "26-hydroxycholesterol; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM00664", "CHEBI:240943"): "2-methylbutyrylglycine; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM00821", "CHEBI:742324"): "3-methoxytyramine; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM01161", "CHEBI:308079"): "6-hydroxymelatonin; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM01315", "CHEBI:730073"): "alloxan; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM01450", "CHEBI:1307929"): "cholesterol; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM01597", "CHEBI:1146900"): "CoA; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM01766", "CHEBI:708641"): "ecgonine; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM02744", "CHEBI:583972"): "phylloquinone; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM03136", "CHEBI:1127735"): "vanillylmandelate; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM03142", "CHEBI:283119"): "vitamin D3; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM03155", "CHEBI:1305691"): "xylitol; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM03569", "CHEBI:603631"): "cis,cis-11,14-eicosadienoic acid; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM03630", "CHEBI:356660"): "Glycylproline; Q3 curation pending (upstream replacement, checked one by one)",
-    ("MAM03813", "CHEBI:580913"): "1-Heptadecanoylglycerophosphocholine; Q3 curation pending (upstream replacement, checked one by one)",
-}
+# Q2. Metabolites whose metChEBIID is in no record of the ChEBI release on disk. Empty on v2.1.1 (measured 4 December
+# 2026 against ChEBI 258). On v2.0.1 the pass of 20 November 2026 found 17 against ChEBI 257 (human_gem_chebi_audit.csv
+# of that pass), and ruling Q3 is that each takes upstream Human-GEM's replacement, checked one by one. v2.1.1 holds
+# upstream's replacement of 16 of them and a blank cell for the 17th (MAM03569, cis,cis-11,14-eicosadienoic acid), so
+# the pin move adopted them on upstream's authority; the check of each one by one that Q3 asks for has not been made
+# (4 December 2026), and the guard no longer shows them. The 17 and what v2.1.1 holds for each are in
+# docs/drafts/human_gem_update_2026-12-04.progress.md.
+ABSENT_FROM_CHEBI_PENDING_Q3: dict[tuple[str, str], str] = {}
 # Q2. H+ is annotated as CHEBI:24636 "proton", the 1H ion, whose InChI and SMILES are isotopic by construction, where
 # Reactome uses hydron, CHEBI:15378. Ruling Q4 (amendment item 37o) is that the duplicate proton is merged into one
 # node per compartment; the merge is not yet built, so the guard exempts the proton until it lands.
@@ -82,9 +90,26 @@ LABELLED_PENDING_Q4 = {
 # Q5c. Disagreements the guard finds in the corrected model that are not yet adjudicated. Empty since 20 November 2026:
 # the two the guard found that day beyond ruling Q5, the c, n, r and x structure of MAM00373 (15(R)-HEPE) and the name
 # of MAM02766r, were repaired in configs/human_gem_corrections.csv when the owner accepted them ("MAM00373 and MAM02766
-# suggestions accepted").
+# suggestions accepted"); since 4 December 2026 v2.1.1 holds those repairs itself.
 INCHIKEY_DISAGREEMENTS_NOT_YET_ADJUDICATED: dict[str, str] = {}
 NAME_DISAGREEMENTS_NOT_YET_ADJUDICATED: dict[str, str] = {}
+# Decision 9.151 (2), 4 December 2026: the rows of configs/human_gem_corrections.csv whose target Human-GEM v2.1.1
+# changed or no longer has. They are left as written against v2.0.1 until step (3) adjudicates them, so the full table
+# skips the first two on v2.1.1 and raises at the other three; each reason gives the v2.0.1 and v2.1.1 records. A row
+# adjudicated and re-anchored leaves this list, and the assertions below that describe the interim state change with it.
+ROWS_PENDING_ADJUDICATION = {
+    ("value", "MAM03787c", "metChEBIID"): "v2.0.1 holds CHEBI:137735 on MAM03787c, octadecadienoate (N-C18:2); v2.1.1 has no "
+                                          "MAM03787 in any compartment; the row corrects it to CHEBI:30245",
+    ("species_added", "MAM20076l", "copy_of"): "the template MAM20076n of v2.0.1 (N-hexadecanoylsphing-4-enine, compartment c despite "
+                                              "its n suffix) is MAM20076c in v2.1.1, every other cell the same; the rename was the "
+                                              "alternative not chosen on 20 November 2026",
+    ("reaction_species", "MAR20096", "MAM20076n"): "v2.0.1 MAM02040c + MAM20076n -> MAM02674c + MAM02929c; v2.1.1 MAM02040c + MAM20076c "
+                                                   "-> MAM02674c + MAM02929c; the row moves the substrate to MAM20076l",
+    ("reaction_gene_rule", "MAR20096", "gene_reaction_rule"): "v2.0.1 NAAA alone; v2.1.1 ASAH1 or ACER2 or ASAH2 or NAAA; the row, "
+                                                              "written against NAAA alone, gives ASAH1 or NAAA",
+    ("reaction_gene_rule", "MAR20097", "gene_reaction_rule"): "v2.0.1 NAAA alone; v2.1.1 ASAH1 or ACER2 or ASAH2 or NAAA; the row, "
+                                                              "written against NAAA alone, gives ASAH1 or NAAA",
+}
 # 15(R)-HEPE. The nuclear and peroxisomal copies of "15(R)-HEPE hydrolysis", off by +2 in charge as MAR02560 and
 # MAR02571 were; the owner, 20 November 2026: they stay as pinned and are "flagged for follow-up". The model has no
 # GSSG in either compartment, so the rewrite of the other two would need species there.
@@ -96,14 +121,15 @@ LEFT_AS_PINNED_FLAGGED_FOR_FOLLOW_UP = {
 # NAAA's reactions, which was its only reaction and moved to the lysosome (the owner, 20 November 2026: "accept the
 # five NAAA verdicts"). Whether the rows should stay is not ruled, so they stay and are listed. MAM03885c, the
 # cytosolic palmitoylethanolamide row ruling Q5a gave MAM03652c, was listed here until the transport MAR90001 (the
-# owner, 20 November 2026: "yes, option 1 as long as it passes the check") put it in a reaction again.
+# owner, 20 November 2026: "yes, option 1 as long as it passes the check") put it in a reaction again. MAM20076n,
+# MAR20096's substrate, was listed here on v2.0.1; on v2.1.1 MAR20096's move is pending adjudication
+# (ROWS_PENDING_ADJUDICATION), so its substrate, MAM20076c there, stays in it.
 SPECIES_IN_NO_REACTION_NOT_YET_ADJUDICATED = {
     "MAM03550c": "cytosolic N-dodecanoylethanolamine, whose only reaction MAR20094 moved to the lysosome; unadjudicated",
     "MAM03977c": "cytosolic N-tetradecanoylethanolamine, whose only reaction MAR20095 moved to the lysosome; unadjudicated",
     "MAM20075c": "cytosolic N-dodecanoylsphingosine, whose only reaction MAR20097 moved to the lysosome; unadjudicated",
-    "MAM20076n": "N-hexadecanoylsphingosine, compartment c despite its n suffix, whose only reaction MAR20096 moved to the lysosome; unadjudicated",
 }
-NAAA, ASAH1 = "ENSG00000138744", "ENSG00000104763"
+NAAA, ASAH1, ACER2, ASAH2 = "ENSG00000138744", "ENSG00000104763", "ENSG00000177076", "ENSG00000188611"
 GLUTATHIONE_PEROXIDASES = {"ENSG00000116157", "ENSG00000117592", "ENSG00000164294", "ENSG00000167468", "ENSG00000176153",
                            "ENSG00000198704", "ENSG00000211445", "ENSG00000224586", "ENSG00000233276"}
 
@@ -261,44 +287,94 @@ def test_compartment_rows_are_compared_on_key_block_and_name():
 
 # The guards on the pinned files.
 
-needs_model = pytest.mark.skipif(not (METABOLITES_PATH.exists() and SBML_PATH.exists()), reason="the pinned Human-GEM model is not present")
+@lru_cache(maxsize=None)
+def is_the_pinned_release(path: Path) -> bool:
+    """Whether path holds the file of the pinned Human-GEM release (PINNED_HUMAN_GEM_SHA256)."""
+    return path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == PINNED_HUMAN_GEM_SHA256[path.name]
+
+
+needs_model = pytest.mark.skipif(
+    not (is_the_pinned_release(METABOLITES_PATH) and is_the_pinned_release(SBML_PATH)),
+    reason=f"data/raw/Human-GEM/model does not hold the pinned Human-GEM {PINNED_HUMAN_GEM_RELEASE} (scripts/fetch_raw_sources.sh fetches it)")
 needs_chebi = pytest.mark.skipif(not CHEBI_PATH.exists(), reason="the pinned ChEBI ontology is not present")
+
+
+def correction_rows() -> list[dict[str, str]]:
+    with open(DEFAULT_CORRECTIONS_PATH, newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def corrections_without_the_pending_rows():
+    """The table without ROWS_PENDING_ADJUDICATION and without the other participant moves of a reaction one of them
+    moves (MAR20096's water, palmitate and sphingosine), since a reaction's participants move together."""
+    held_reactions = {row_id for kind, row_id, _ in ROWS_PENDING_ADJUDICATION if kind == "reaction_species"}
+    return parse_corrections([row for row in correction_rows()
+                              if (row["kind"], row["row_id"], row["column"]) not in ROWS_PENDING_ADJUDICATION
+                              and not (row["kind"] == "reaction_species" and row["row_id"] in held_reactions)])
 
 
 @pytest.fixture(scope="module")
 def corrected_metabolites() -> pd.DataFrame:
-    return read_human_gem_metabolites(METABOLITES_PATH, dtype=str, keep_default_na=False)
+    pinned = pd.read_csv(METABOLITES_PATH, sep="\t", dtype=str, keep_default_na=False)
+    return correct_metabolites_table(pinned, corrections_without_the_pending_rows(), "")
 
 
 @pytest.fixture(scope="module")
 def corrected_sbml_text() -> str:
-    return read_human_gem_sbml_text(SBML_PATH)
+    return correct_sbml_text(SBML_PATH.read_text(), corrections_without_the_pending_rows())
+
+
+def test_the_fetch_script_pins_the_release_the_corrections_are_written_against():
+    """Decision 9.151 (1): scripts/fetch_raw_sources.sh fetches the tag and checks the hashes this module's guards and
+    the corrections table are written against."""
+    script = (REPOSITORY_ROOT / "scripts" / "fetch_raw_sources.sh").read_text()
+    assert f'human_gem_tag="{PINNED_HUMAN_GEM_RELEASE}"' in script
+    for name, digest in PINNED_HUMAN_GEM_SHA256.items():
+        assert f"[{name}]={digest}" in script, f"scripts/fetch_raw_sources.sh does not pin {name} at {digest}"
 
 
 @needs_model
-def test_every_correction_finds_its_row_in_the_pinned_files(corrected_sbml_text):
+def test_the_rows_pending_adjudication_are_the_ones_the_pinned_release_no_longer_matches():
+    """Decision 9.151 (2): the full table, read against the pinned release, skips the two pending rows whose target is
+    absent and raises at each pending reaction row, and nowhere else."""
     pinned = pd.read_csv(METABOLITES_PATH, sep="\t", dtype=str, keep_default_na=False)
-    assert corrections_without_their_row(pinned, SBML_PATH.read_text(), read_human_gem_corrections()) == []
+    sbml_text = SBML_PATH.read_text()
+    assert corrections_without_their_row(pinned, sbml_text, read_human_gem_corrections()) == ["value MAM03787c", "species_added MAM20076l"]
+    with pytest.raises(ValueError, match="MAR20096"):
+        correct_sbml_text(sbml_text, read_human_gem_corrections())
+    for row in correction_rows():
+        key = (row["kind"], row["row_id"], row["column"])
+        if key in ROWS_PENDING_ADJUDICATION and row["kind"].startswith("reaction_"):
+            with pytest.raises(ValueError, match=row["row_id"]):
+                correct_sbml_text(sbml_text, parse_corrections([row]))
+    assert set(ROWS_PENDING_ADJUDICATION) <= {(row["kind"], row["row_id"], row["column"]) for row in correction_rows()}
 
 
 @needs_model
-def test_the_renamed_ids_are_unused_in_the_pinned_files_and_used_once_after():
+def test_every_correction_but_the_pending_ones_finds_its_row_in_the_pinned_files(corrected_sbml_text):
+    pinned = pd.read_csv(METABOLITES_PATH, sep="\t", dtype=str, keep_default_na=False)
+    assert corrections_without_their_row(pinned, SBML_PATH.read_text(), corrections_without_the_pending_rows()) == []
+
+
+@needs_model
+def test_the_added_ids_are_unused_in_the_pinned_files():
     corrections = read_human_gem_corrections()
     texts = [path.read_text() for path in (METABOLITES_PATH, SBML_PATH, YAML_PATH) if path.exists()]
     for new in list(corrections.species_ids.values()) + list(corrections.species_added) + list(corrections.reactions_added):
         assert all(new not in text for text in texts), f"{new} is already in a pinned Human-GEM file"
-    assert "MAM20089" not in "".join(texts), "MAM20089 was to be an id unused by the pinned model"
 
 
 @needs_model
-def test_the_renames_reach_the_table_and_the_sbml(corrected_metabolites, corrected_sbml_text):
+def test_the_pinned_release_holds_the_two_renames_of_rulings_q5a_and_q5b(corrected_metabolites, corrected_sbml_text):
+    """On v2.0.1 the table renamed MAM03652c to MAM03885c and MAM20077m to MAM20089m; v2.1.1 holds both itself
+    (upstream's own repair in 2.1.0), so the rows were dropped on 4 December 2026 and the table renames nothing."""
+    assert read_human_gem_corrections().species_ids == {}
     rows = corrected_metabolites.set_index("mets")
     assert rows.at["MAM03885c", "metsNoComp"] == "MAM03885" and rows.at["MAM03885c", "metChEBIID"] == "CHEBI:71464"
     assert rows.at["MAM20089m", "metsNoComp"] == "MAM20089" and rows.at["MAM20089m", "metChEBIID"] == "CHEBI:29144"
     assert "MAM03652c" not in rows.index and "MAM20077m" not in rows.index
     names = model_names(corrected_sbml_text)
     assert names["MAM03885c"] == "Palmitoylethanolamide" and "MAM03652c" not in names and "MAM20077m" not in names
-    # the renames reach every speciesReference: no reference to an old id is left. MAM20089m keeps its reactions
     assert 'species="M_MAM20089m"' in corrected_sbml_text and 'species="M_MAM03885l"' in corrected_sbml_text
     # MAM03885c's only reaction, MAR20093, moved to the lysosome (Q5d); it is in the added transport MAR90001 alone
     assert 'species="M_MAM03652c"' not in corrected_sbml_text and 'species="M_MAM20077m"' not in corrected_sbml_text
@@ -317,14 +393,14 @@ def test_no_chebi_id_is_isotopically_labelled_or_absent_from_the_pinned_release(
 
 @needs_model
 @needs_chebi
-def test_the_guard_catches_the_six_deuterated_annotations_in_the_pinned_table():
-    """The guard checked against the defect it was written for: without the corrections it finds all six."""
+def test_the_guard_catches_the_deuterated_annotations_in_the_pinned_table():
+    """The guard checked against the defect it was written for: without the corrections it finds the four of the six
+    that v2.1.1 still carries (on v2.0.1 it found all six; upstream blanked MAM01511's and has no MAM03787)."""
     records, primary_of = read_chebi_records(CHEBI_PATH)
     pinned = pd.read_csv(METABOLITES_PATH, sep="\t", dtype=str, keep_default_na=False)
     _, labelled = chebi_problems(pinned, records, primary_of)
     assert set(labelled) - set(LABELLED_PENDING_Q4) == {
-        ("MAM03323", "CHEBI:194180"), ("MAM01511", "CHEBI:140435"), ("MAM02505", "CHEBI:145118"),
-        ("MAM02973", "CHEBI:192250"), ("MAM03787", "CHEBI:137735"), ("MAM03796", "CHEBI:230390")}
+        ("MAM03323", "CHEBI:194180"), ("MAM02505", "CHEBI:145118"), ("MAM02973", "CHEBI:192250"), ("MAM03796", "CHEBI:230390")}
 
 
 def inchikey_reader():
@@ -344,13 +420,15 @@ def test_compartment_rows_of_one_metabolite_agree_on_structure_and_name(correcte
 
 
 @needs_model
-def test_the_compartment_guard_catches_every_repaired_case_in_the_pinned_files():
-    """Without the corrections the guard finds the two cases of ruling Q5 (MAM03652, MAM20077) and the two it found
-    itself on 20 November 2026 (MAM00373, MAM02766), and nothing else."""
+def test_the_compartment_guard_finds_no_case_in_the_pinned_files():
+    """On v2.0.1 the guard found, without the corrections, the two cases of ruling Q5 (MAM03652, MAM20077) and the two
+    it found itself on 20 November 2026 (MAM00373, MAM02766), and nothing else. v2.1.1 holds upstream's repair of all
+    four, so without the corrections it finds none; its logic is checked on written records by
+    test_compartment_rows_are_compared_on_key_block_and_name."""
     pinned = pd.read_csv(METABOLITES_PATH, sep="\t", dtype=str, keep_default_na=False)
     key_disagreements, name_disagreements = compartment_disagreements(pinned, model_names(SBML_PATH.read_text()), inchikey_reader())
-    assert set(key_disagreements) - set(INCHIKEY_DISAGREEMENTS_NOT_YET_ADJUDICATED) == {"MAM03652", "MAM00373"}
-    assert set(name_disagreements) - set(NAME_DISAGREEMENTS_NOT_YET_ADJUDICATED) == {"MAM20077", "MAM02766"}
+    assert set(key_disagreements) - set(INCHIKEY_DISAGREEMENTS_NOT_YET_ADJUDICATED) == set()
+    assert set(name_disagreements) - set(NAME_DISAGREEMENTS_NOT_YET_ADJUDICATED) == set()
 
 
 def species_properties(sbml_text: str) -> dict[str, tuple[int | None, str]]:
@@ -402,7 +480,8 @@ def reaction_genes(sbml_text: str, reaction: str) -> set[str]:
 
 @needs_model
 def test_the_corrected_reactions_are_what_the_rulings_say(corrected_sbml_text, corrected_metabolites):
-    """Q5d and 15(R)-HEPE, read from the corrected SBML (cobra reads the same model: tests/test_human_gem_corrections.py)."""
+    """Q5d and 15(R)-HEPE, read from the corrected SBML (cobra reads the same model: tests/test_human_gem_corrections.py),
+    with the rows pending adjudication left out (ROWS_PENDING_ADJUDICATION)."""
     reactions = reaction_participants(corrected_sbml_text)
     assert reactions["MAR20093"] == {"MAM02040l": -1.0, "MAM03885l": -1.0, "MAM01797l": 1.0, "MAM02674l": 1.0}
     assert reaction_genes(corrected_sbml_text, "MAR20093") == {"ENSG00000138744"}, "NAAA alone, as pinned"
@@ -419,30 +498,31 @@ def test_the_corrected_reactions_are_what_the_rulings_say(corrected_sbml_text, c
     rows = corrected_metabolites.set_index("mets")
     assert rows.at["MAM03885l", "metChEBIID"] == "CHEBI:71464" and rows.at["MAM01797l", "metChEBIID"] == "CHEBI:16000"
     assert rows.at["MAM03885l", "metHMR2ID"] == "" and rows.at["MAM01797l", "metRetired"] == ""
-    # NAAA's other reactions: each wholly in the lysosome, on the added species, every coefficient as pinned
+    # NAAA's other reactions: each wholly in the lysosome, on the added species, every coefficient as pinned. MAR20096's
+    # move and the ASAH1 or NAAA rule of MAR20096 and MAR20097 are pending adjudication on v2.1.1
+    # (ROWS_PENDING_ADJUDICATION), so here MAR20096 is as pinned and MAR20097 keeps v2.1.1's four-gene rule
+    pinned_text = SBML_PATH.read_text()
+    pinned = reaction_participants(pinned_text)
     assert reactions["MAR20094"] == {"MAM02040l": -1.0, "MAM03550l": -1.0, "MAM01797l": 1.0, "MAM02344l": 1.0}
     assert reactions["MAR20095"] == {"MAM02040l": -1.0, "MAM03977l": -1.0, "MAM01797l": 1.0, "MAM02494l": 1.0}
-    assert reactions["MAR20096"] == {"MAM02040l": -1.0, "MAM20076l": -1.0, "MAM02674l": 1.0, "MAM02929l": 1.0}
+    assert reactions["MAR20096"] == pinned["MAR20096"] == {"MAM02040c": -1.0, "MAM20076c": -1.0, "MAM02674c": 1.0, "MAM02929c": 1.0}
     assert reactions["MAR20097"] == {"MAM02040l": -1.0, "MAM20075l": -1.0, "MAM02344l": 1.0, "MAM02929l": 1.0}
     for reaction in ("MAR20094", "MAR20095"):
         assert reaction_genes(corrected_sbml_text, reaction) == {NAAA}
     for reaction in ("MAR20096", "MAR20097"):
-        assert reaction_genes(corrected_sbml_text, reaction) == {ASAH1, NAAA}
+        assert reaction_genes(corrected_sbml_text, reaction) == reaction_genes(pinned_text, reaction) == {ASAH1, NAAA, ACER2, ASAH2}
     for reaction in ("MAR20093", "MAR20094", "MAR20095", "MAR20096", "MAR20097"):
         assert 'fbc:lowerFluxBound="cobra_0_bound"' in reaction_opening(corrected_sbml_text, reaction)
-    assert reaction_genes(corrected_sbml_text, "MAR05339") == reaction_genes(SBML_PATH.read_text(), "MAR05339") - {NAAA}
+    assert reaction_genes(corrected_sbml_text, "MAR05339") == reaction_genes(pinned_text, "MAR05339") - {NAAA}
     assert len(reaction_genes(corrected_sbml_text, "MAR05339")) == 11
     # the palmitoylethanolamide transport, added
     assert reactions["MAR90001"] == {"MAM03885c": -1.0, "MAM03885l": 1.0} and reaction_genes(corrected_sbml_text, "MAR90001") == set()
     opening = reaction_opening(corrected_sbml_text, "MAR90001")
     assert 'reversible="true"' in opening and 'fbc:lowerFluxBound="cobra_default_lb"' in opening and 'fbc:upperFluxBound="cobra_default_ub"' in opening
     assert 'name="transport of palmitoylethanolamide (cytosol to lysosome)"' in opening
-    for species, name in (("MAM03550l", "C12:0-Ethanolamide, Didecanoyl Ethanolamide"), ("MAM20076l", "N-hexadecanoylsphing-4-enine")):
-        assert names[species] == name
-    assert rows.at["MAM20076l", "metChEBIID"] == "CHEBI:72959" and rows.at["MAM03550l", "metsNoComp"] == "MAM03550"
-    assert re.search(r'<species [^>]*id="M_MAM20076l"[^>]*compartment="l"', corrected_sbml_text)
-    assert "MAM20076c" not in rows.index, "the alternative rename was not chosen"
-    pinned = reaction_participants(SBML_PATH.read_text())
+    assert names["MAM03550l"] == "C12:0-Ethanolamide, Didecanoyl Ethanolamide" and rows.at["MAM03550l", "metsNoComp"] == "MAM03550"
+    assert re.search(r'<species [^>]*id="M_MAM03550l"[^>]*compartment="l"', corrected_sbml_text)
+    assert "MAM20076l" not in rows.index and "MAM20076n" not in rows.index, "MAM20076l waits for its template's adjudication"
     for reaction in LEFT_AS_PINNED_FLAGGED_FOR_FOLLOW_UP:
         assert reactions[reaction] == pinned[reaction], f"{reaction} is to stay as pinned"
         assert reaction not in read_human_gem_corrections().corrected_reactions()
@@ -455,9 +535,10 @@ def test_no_reaction_is_less_balanced_in_charge_after_the_corrections(corrected_
     pinned_text = SBML_PATH.read_text()
     pinned, corrected = reaction_participants(pinned_text), reaction_participants(corrected_sbml_text)
     pinned_properties, corrected_properties = species_properties(pinned_text), species_properties(corrected_sbml_text)
-    added = set(read_human_gem_corrections().reactions_added)
+    applied = corrections_without_the_pending_rows()
+    added = set(applied.reactions_added)
     assert set(corrected) == set(pinned) | added and not set(pinned) & added
-    touched = read_human_gem_corrections().corrected_reactions() | added
+    touched = applied.corrected_reactions() | added
     for reaction in sorted(touched):
         charge, elements = imbalance(corrected[reaction], corrected_properties)
         assert charge == 0 and elements == {}, f"{reaction} does not balance after its correction: charge {charge}, elements {elements}"
