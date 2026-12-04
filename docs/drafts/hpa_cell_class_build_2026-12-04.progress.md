@@ -102,3 +102,15 @@ step.
   medial habenula 1,998 (0.6955); striatal cholinergic 269 nuclei (1634: 67, 1635: 130, 1636: 72; factor 0.6539),
   NGFR-negative basal forebrain 217 (1637: 143, 1638: 74; 0.6754), NGFR-positive 283 (1640: 21, 1641: 131, 1642: 131;
   0.6026), all in cluster 400; PCP2 779.7 nCPM in purkinje_neuron. Next: commit, register this log, full suite.
+- Step 11. Committed 03e67b6 (build scripts, tests, data_sources rows, registry entry for this log) and 0235385 (index
+  pages; `experiments/generate_docs_index.py` files this log under "The physiology graph"). Full suite started.
+- Step 12. Scan of the registered living, generated and frozen documents for the classes built before 4 December
+  2026 (scratch script): corrected the weights row of `docs/data_sources.md` (line 82), added a dated note under figure
+  4 of `docs/figures.md`, and a clause in `docs/gene_protein_split.md` item 5; `experiments/write_descriptor_column_doc.py`
+  now discloses beside `class_other_inhibitory_neuron` the 31 Purkinje nuclei diluted in "tfap2b+ inhibitory" (9.155
+  (13)). Left for the report (not mine to edit or needing a built table): `docs/preregistration.md` lines 68 and 167-168
+  (the confirmatory specification's class list: ten HPA classes, the dopaminergic class, all cells), row 9.155's status
+  cell ("owed before a rebuild: the mapping ... and the class builds") and its part (1) ("None of them is a key"),
+  `docs/generated/node_descriptor_columns.md` (needs the rebuilt table), the study sheet's diagrams c642a74c-b09e and
+  098c9a09-8f0f and passage mtp7zsmsxgy.36327 (lane counts), and `docs/research_summary.md` line 272 (a dated
+  history row, left).
