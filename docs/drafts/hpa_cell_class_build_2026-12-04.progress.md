@@ -114,3 +114,8 @@ step.
   `docs/generated/node_descriptor_columns.md` (needs the rebuilt table), the study sheet's diagrams c642a74c-b09e and
   098c9a09-8f0f and passage mtp7zsmsxgy.36327 (lane counts), and `docs/research_summary.md` line 272 (a dated
   history row, left).
+- Step 13. Committed the document corrections (the commit after 0235385); the generated pages were current with no
+  content change. Full suite on that commit: "9 failed, 2702 passed, 51 skipped, 4 warnings in 1203.35s (0:20:03)",
+  all nine failures in `tests/test_study_sheet_diagrams_current.py` (diagrams 098c9a09-8f0f, 15448121-6479,
+  64d7b2e6-81e2, 682dd4a6-8d52, a93e9443-3774, c642a74c-b09e, d282955a-f81a, e45d7aa9-175e; passage
+  mtp7zsmsxgy.36327), left to the session that started this pass as its brief says. Pass done; nothing pushed.
