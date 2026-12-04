@@ -85,3 +85,9 @@ Model: Fable 5.2 (claude-fable-5-2). Worktree `.claude/worktrees/ternary-design`
   pages left untracked (they include publishers' abstracts and a CC BY-NC full text) and copied to
   `data/raw/public_pages/ternary_labels_design_2026-12-04/` in the main checkout. Next: generators, docs tests, commit,
   full suite, push to `ternary-design-wip`.
+- Step 9: committed as `9ea2484`; the full suite then failed on one test,
+  `tests/test_docs_index.py::test_the_start_list_names_registered_documents_and_every_registered_document_has_a_topic`
+  (2,602 passed, 51 skipped): a registered document needs a topic rule. Added `docs/ternary_labels_design_*.md` to the
+  "Labels, evidence and symptoms" rule of `experiments/generate_docs_index.py` (the index's own table, as every new
+  record's name is added there; no model, registration or decision code) and regenerated `docs/README.md`. Next:
+  commit, full suite again, push to `ternary-design-wip`.
