@@ -171,3 +171,17 @@ This log is appended after every file read or test run: what was read, what it s
   `build-exclusion-report`. Generated `docs/generated/build_exclusions.md` on the clean tree at 90a1f4e ("3 of 49
   sections built; 5 gaps"; no JSON, since data/processed does not exist here) and registered it as generated. Next:
   commit the page, run the index generators in their own commit, then the full suite.
+- Step 16. Committed the page and its registration as dec8b09. The clone is not shallow. Ran the six generators
+  (status, decision history, amendment history, registered core, file index, docs index): decision history, amendment
+  history and registered core changed only in their stamp lines and were restored; `docs/README.md`,
+  `docs/file_index.md` and `docs/status.md` changed in content (the two new documents). Started the full suite
+  (`PYTHONPATH=. python -m pytest -q -p no:cacheprovider`; pytest-xdist is not installed, so it runs serially). Next:
+  read its result, then commit the regenerated pages.
+- Step 17. While the suite ran, read `curated_label_events.curated_label_reports` (lines 75-87) to check the page's
+  claim that a label drug qualifies only with an admitted ATC code: the curated label rows of v5 take no ATC test, and
+  a row whose drug has no graph node is dropped with no count. Stopped the suite (at about 10 per cent, nothing
+  failed so far) to correct the code first rather than test a tree about to change: the admitted-prefixes note now
+  says "a SIDER or OnSIDES drug" and names the curated rows; the central-action note names the curated rows as the
+  other way in and says "No step of the build reads the table"; a sixth gap records the dropped curated rows. The 28
+  tests pass. Set aside the regenerated index pages (restored) so the page's stamp is taken on a clean tree. Next:
+  commit the fix, regenerate the page, commit it, run the generators, commit them, run the full suite.
