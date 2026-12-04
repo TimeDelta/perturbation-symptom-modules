@@ -1601,6 +1601,11 @@
       "recorded": "2026-12-04",
       "append_only": true,
       "what": "the working log of the Fable pass for a measured Kp,uu,brain of the five statins the trials used (decision 9.92 (e)), which stopped on a model fallback; parked by the owner (docs/exploration_queue.md item 29)"
+    },
+    "docs/drafts/build_exclusion_report.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-04",
+      "what": "the working log of the engineering pass that built experiments/report_build_exclusions.py and its rebuild step (docs/generated/build_exclusions.md): what each stage writes about what it leaves out, read from the code, and the stages that record no reason or no count; engineering only, no count interpreted"
     }
   }
 }
