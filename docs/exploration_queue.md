@@ -10,7 +10,7 @@ This document moved into the repository on 26 October 2026 from the Project note
 under the owner's standing rule that sources are recorded in the repository. Items 1 to 4 are carried over as they
 were tagged; items 5 and 6 are new, both added on 26 October 2026, items 7 and 8 were added on 27 October 2026, item 9 on 28 October 2026, item 10 on 4 November 2026, and items 11, 12 and 13 on 7 November 2026.
 Since then item 14 was added on 9 November 2026, item 15 on 18 November, item 16 on 19 November, items 17 to 23 on
-20 November, items 24 and 25 on 21 November, item 26 on 22 November, item 27 on 23 November and item 28 on 3 December 2026.
+20 November, items 24 and 25 on 21 November, item 26 on 22 November, item 27 on 23 November, item 28 on 3 December and item 29 on 4 December 2026.
 
 Checked against `main` at `0b976bf` on 26 October 2026, and again at `0fd0139` on 4 November 2026; reviewed against
 the repository at `aa35ab0` on 7 November 2026 and at `eec6e85` on 27 November 2026 (the register,
@@ -1631,3 +1631,25 @@ distribution against the 0.1 threshold to see how many drugs sit near the cut an
 how many are admitted on a value far above it; this reads `configs/centrally_acting_drugs.csv` and needs no rebuild.
 The Fable follow-ups the check left open (licence sentences for the rat regional papers, the Svane 2024 full text,
 and second-source confirmation of two abstract-only hits) are owed only if piece b is ever revisited.
+
+
+## 29. A measured Kp,uu,brain for the drugs that have none, and the statin search
+
+Tagged 4 December 2026 and parked the same day by the owner, who chose to leave both passes below parked with their
+notes (the owner: "3", against reading either now on a waiver or retrying later). Neither has been read on Fable;
+nothing here is relied on. Item 28 above uses the same number for a different purpose.
+
+**The owner's paper.** The owner uploaded a paper (the file `11095_2025_Article_3828.pdf`, not in the repository) and
+asked whether it "can be used to allow more drugs in that were excluded by lack of measured kp,uu,bbb". It has not been
+read: the attempts to start a Fable pass on it were each stopped by an automated check before the pass ran. What it
+would bear on: the drugs the central-action rule marks "target only, no measured Kp,uu,brain" (492 not already
+admitted, `docs/generated/central_action_rule.md`, a table decision 9.117 records as stale). A measured value would
+enter as any study's does; admitting a drug on a predicted value changes the rule of 12 October 2026, which is the
+owner's.
+
+**The statin search (decision 9.92 (e)).** A Fable pass for a measured Kp,uu,brain of the five statins the trials used
+stopped when its model fell back from Fable, correctly leaving its work on disk
+(`docs/records/2026-12/statin_kpuu_search_2026-12-04.progress.md`; its saved pages are under
+`data/raw/public_pages/fable_2026-12-04/statin_kpuu/`, which git does not track). It confirmed no whole-brain Kp,uu for
+any of the five; its open leads and the sources still to read are in the progress log. A value at or above 0.1 for one
+of them would let that statin enter with its own trial negatives rather than by class extrapolation to pitavastatin.

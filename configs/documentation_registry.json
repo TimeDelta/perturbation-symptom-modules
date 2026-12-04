@@ -1595,6 +1595,12 @@
       "recorded": "2026-12-04",
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md"
+    },
+    "docs/records/2026-12/statin_kpuu_search_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass for a measured Kp,uu,brain of the five statins the trials used (decision 9.92 (e)), which stopped on a model fallback; parked by the owner (docs/exploration_queue.md item 29)"
     }
   }
 }
