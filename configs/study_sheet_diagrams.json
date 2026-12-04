@@ -265,18 +265,18 @@
       },
       "fingerprints": {
         "decision:9.76": "a1283a44c8f472efb472157de77ced366283fcc7882e45721feb7051892fe2c5",
-        "item:37b": "8b036e4e549e8bd84b4f039d3bb8ed978d8c78ff21d74967ebe8463c6c64e6b0",
+        "item:37b": "52660b0e2ec9b46bce38be00dfdc960862cc8c6f5f578992d6869a0837373e4f",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:experiments/build_cell_class_weights.py": "50e62b43618c3cf1d002772f88c9ccaed4acae86dcd802d10ac72a18c10383b5",
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
-      "checked": "2026-11-30",
-      "checked_at_commit": "84258e9",
+      "checked": "2026-12-04",
+      "checked_at_commit": "54f6a61",
       "partner": "098c9a09-8f0f",
       "figure": "13_propagation_channels_as_built",
-      "source_sha256": "85a2565d66fe2f67625476c04ff7cec889584a37906b41463ccf6a4dee8df665",
-      "revision": 228
+      "source_sha256": "28a72fe85a3526189fee44179e1411b8c223869be17a0ce89a2a0a1b9e281a97",
+      "revision": 230
     },
     "098c9a09-8f0f": {
       "title": "Propagation channels, as decided (items 37b, 37f, 37n)",
@@ -287,7 +287,8 @@
           "9.76",
           "9.81",
           "9.136",
-          "9.153"
+          "9.153",
+          "9.155"
         ],
         "files": [
           "mechanistic_pathway_learning/models/linear_response_encoder.py",
@@ -306,7 +307,8 @@
         "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
         "decision:9.136": "b0a817453d8b8b1dde4e663962d2387a84a229cb93bf0451a8208df2584cf6ed",
         "decision:9.153": "b538aa30a176495e48b8b2c95b25aa55ce4017f7352998ac09297e6138fb7ecb",
-        "item:37b": "8b036e4e549e8bd84b4f039d3bb8ed978d8c78ff21d74967ebe8463c6c64e6b0",
+        "decision:9.155": "40a425612cc89a28b6c11ee14d25ce86718ff05927feeffc31fabfd9bd32464b",
+        "item:37b": "52660b0e2ec9b46bce38be00dfdc960862cc8c6f5f578992d6869a0837373e4f",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37l": "7e7c1cb324abcdefd7186de2111405bf62a1d781ea9e4b75d758691ca308e973",
         "item:37n": "24d9dc4bb3b1b78fcfd2320fc876a800f06a9e112a6a3763634b48b372904fc6",
@@ -314,11 +316,11 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:experiments/build_cell_class_weights.py": "50e62b43618c3cf1d002772f88c9ccaed4acae86dcd802d10ac72a18c10383b5"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "a248bea",
+      "checked": "2026-12-04",
+      "checked_at_commit": "54f6a61",
       "figure": "13b_propagation_channels_as_decided",
-      "source_sha256": "aa26f1a7615105d4400c7a499fc265ff8e9833b3cd8ead7c510b845ae829219d",
-      "revision": 228
+      "source_sha256": "dadcb429c425d90cc3c9f6a74cccdad6e2c2022d3083311ae294d452f32f9eb2",
+      "revision": 230
     },
     "7d950678-d77c": {
       "title": "Membrane potential, as built",
@@ -639,14 +641,14 @@
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
         "decision:9.137": "923e1b19bd002ca7e1dafeaa2c9e5cafa88c8d2100a14fc638b8ad22b12d712a",
         "decision:9.158": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
-        "decision:9.159": "a25e7f805cd33f07afc2fbdfdb3d89000048b66255ddf4971e8626d114bbd9b2",
+        "decision:9.159": "9406b87e797a067b85ad478dadffc1e0e131b42ba2438dc0698442ca9b0ed28a",
         "decision:9.160": "97d5b12bbf4d0ed9114868d0c66fd5bc7b48bb73ccf2f58fbd9d83f8f98d2941",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:mechanistic_pathway_learning/models/support_reach.py": "e2017488abed23e948fa963233246fab69417a05a6ed56f6c684a22f61c7a484"
       },
       "checked": "2026-12-04",
-      "checked_at_commit": "1442d68",
+      "checked_at_commit": "d2aadc3",
       "figure": "09b_modules_as_decided",
       "source_sha256": "d67006cc139b0b2d9c20d6984c7b6c1f94fdc85f2273a9611c327d182b799a1f",
       "revision": 230
@@ -863,7 +865,7 @@
       },
       "fingerprints": {
         "decision:9.158": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
-        "decision:9.159": "a25e7f805cd33f07afc2fbdfdb3d89000048b66255ddf4971e8626d114bbd9b2",
+        "decision:9.159": "9406b87e797a067b85ad478dadffc1e0e131b42ba2438dc0698442ca9b0ed28a",
         "decision:9.160": "97d5b12bbf4d0ed9114868d0c66fd5bc7b48bb73ccf2f58fbd9d83f8f98d2941",
         "decision:9.161": "06cfe41d386306ad6eaa2e42521102575ab42a743532602ef9393ed3b84ba5b0",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
@@ -871,7 +873,7 @@
         "file:experiments/run_planted_head_checks.py": "2fcbe67bfe061413f9de32c5863094a0bcd31d8b667f5b2c057e345a2b1f835e"
       },
       "checked": "2026-12-04",
-      "checked_at_commit": "1442d68",
+      "checked_at_commit": "d2aadc3",
       "figure": "09d_planted_checks",
       "source_sha256": "f5ea508ce5d09bbe06749067c9766256abd0114edd7c32fb4dcf86ba00f3534b",
       "revision": 230
@@ -1430,14 +1432,14 @@
       "fingerprints": {
         "decision:9.76": "a1283a44c8f472efb472157de77ced366283fcc7882e45721feb7051892fe2c5",
         "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
-        "item:37b": "8b036e4e549e8bd84b4f039d3bb8ed978d8c78ff21d74967ebe8463c6c64e6b0",
+        "item:37b": "52660b0e2ec9b46bce38be00dfdc960862cc8c6f5f578992d6869a0837373e4f",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:experiments/build_cell_class_weights.py": "50e62b43618c3cf1d002772f88c9ccaed4acae86dcd802d10ac72a18c10383b5"
       },
-      "checked": "2026-11-30",
-      "checked_at_commit": "84258e9",
-      "revision": 228
+      "checked": "2026-12-04",
+      "checked_at_commit": "d2aadc3",
+      "revision": 230
     },
     "mtp7zsmsxgy.37074": {
       "title": "membrane potential terms",

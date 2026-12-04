@@ -127,15 +127,15 @@
   },
   "13_propagation_channels_as_built": {
     "widget": "c642a74c-b09e",
-    "source_sha256": "85a2565d66fe2f67625476c04ff7cec889584a37906b41463ccf6a4dee8df665",
-    "png_sha256": "0a7e296f81ba15ea6a1d344b659eaa2bbc06780b1ef57a9a04fe32b8ddbc5540",
-    "rendered": "2026-12-03"
+    "source_sha256": "28a72fe85a3526189fee44179e1411b8c223869be17a0ce89a2a0a1b9e281a97",
+    "png_sha256": "14e7e50765e4018d22bbde6ae7939e28364f5df7814036108ab9f038a49c1d06",
+    "rendered": "2026-12-04"
   },
   "13b_propagation_channels_as_decided": {
     "widget": "098c9a09-8f0f",
-    "source_sha256": "aa26f1a7615105d4400c7a499fc265ff8e9833b3cd8ead7c510b845ae829219d",
-    "png_sha256": "d4a8743cb112ddb74a4466730e2e73252c062dfbbc61ae38bb952756874dfaa6",
-    "rendered": "2026-12-03"
+    "source_sha256": "dadcb429c425d90cc3c9f6a74cccdad6e2c2022d3083311ae294d452f32f9eb2",
+    "png_sha256": "2db01ec52fce4bdbf1d94aa80afcf40eb58a99fe902e7e7ec103ec377c134c77",
+    "rendered": "2026-12-04"
   },
   "14_membrane_potential_as_built": {
     "widget": "7d950678-d77c",
