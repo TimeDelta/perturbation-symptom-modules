@@ -19,7 +19,9 @@ What is added to a graph:
     drug node (the user, 11 October 2026: "Add the enzyme labels as the carrier twin instead then"). It is the carrier's
     edge with another relation name: more enzyme, less drug. Added only when a table of clearing enzymes is passed
     (configs/drug_clearing_enzymes.csv, experiments/build_drug_clearing_enzymes.py), so a build without one is the build
-    it was.
+    it was. scripts/rebuild_data_layer.sh passes it to the v4 _enzymes variant and, since 4 December 2026, to the v5
+    drug graph, by amendment item 37k ("is applied in the next build"). Item 37k's own form, one universal clearance
+    node with an edge from each clearing enzyme per substrate, is registered and not built.
 
 A drug that is itself a graph compound gets no node (the user: "it just has to interact with the endogenous and
 exogenous drug nodes consistently"). Its perturbation stays seeded on the compound's own metabolite nodes, and a

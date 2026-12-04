@@ -193,3 +193,19 @@ def test_a_row_of_the_regulator_s_table_gives_an_edge_only_when_it_states_the_di
     assert edge_decision("bupropion", "CYP2D6", "poor metabolizers", "Results in higher systemic concentrations of dextromethorphan and may result in higher adverse reaction risk.") == (
         False, "the row is about dextromethorphan, another ingredient")
     assert json.dumps(edge_decision("phenytoin", "CYP2C9", "intermediate or poor metabolizers", "May result in higher systemic concentrations and higher adverse reaction risk (central nervous system toxicity).")[0]) == "true"
+
+
+def test_the_rebuild_passes_the_clearing_enzymes_to_the_v4_enzymes_and_v5_drug_graphs():
+    """Amendment item 37k (registered 23 November 2026): "`configs/drug_clearing_enzymes.csv`, the 44 FDA
+    pharmacogenetic rows, is applied in the next build". The rebuild passes the table to the v5 drug graph since
+    4 December 2026, beside the v4 _enzymes variant that alone carried it until then, and to no other drug
+    graph, so the comparison graphs stay the builds they were."""
+    import re
+
+    script = (Path(__file__).resolve().parents[1] / "scripts" / "rebuild_data_layer.sh").read_text()
+    builds = [line for line in script.replace("\\\n", " ").splitlines()
+              if re.search(r"python\s+experiments/build_drug_entry_node_variant\.py", line) and "--tables-only" not in line
+              and not line.lstrip().startswith("#")]
+    with_table = {re.search(r'--output-dir\s+"\$processed/(\S+)"', line).group(1) for line in builds
+                  if "--clearing-enzymes configs/drug_clearing_enzymes.csv" in line}
+    assert with_table == {"graph_full_neuronal_split_binders_drugs_v4_enzymes", "graph_full_neuronal_split_binders_drugs_v5"}

@@ -388,9 +388,19 @@ if [ "$stage" = "fine" ]; then
     python experiments/build_label_selection.py --evidence-dir "$processed/evidence_full_v5" --crosswalk docs/symptom_crosswalk_fine.csv --mask-grades C --never-above-placebo-as-negative \
       --statin-trial-negatives-as-negative --admit-class-extrapolation $phenopacket_flags \
       --output "$processed/label_selection/better_v2_full_v5_placebo_negative.parquet"
-  step "$processed/graph_full_neuronal_split_binders_drugs_v5/nodes.parquet" "drug entry nodes and neomorphic allele nodes for the v5 table" \
+  # The clearing enzymes, by amendment item 37k (registered 23 November 2026, decision 9.133):
+  # "`configs/drug_clearing_enzymes.csv`, the 44 FDA pharmacogenetic rows, is applied in the next build, carrying out
+  # a ruling of 11 October 2026 that was never built". So since 4 December 2026 the v5 drug graph takes each row marked
+  # gives_an_edge as a clears edge, sign -1, from the enzyme to the drug it clears, the form of that ruling ("Add the
+  # enzyme labels as the carrier twin instead then", graph/drug_entry_nodes.py), which until then only the v4 _enzymes
+  # variant above carried. 37k's own form, one universal clearance node on the dispersion model with the seed split of
+  # 37h, is registered and not built: its quantities are item 37's [P 15]. The table lists the FDA's pharmacogenetic
+  # associations, not which enzymes clear each drug, and holds no CYP3A4 and no UGT row (docs/exploration_queue.md,
+  # item 24).
+  step "$processed/graph_full_neuronal_split_binders_drugs_v5/nodes.parquet" "drug entry nodes, neomorphic allele nodes and clearance edges for the v5 table" \
     python experiments/build_drug_entry_node_variant.py --graph-dir "$processed/graph_full_neuronal_split_binders" --evidence-dir "$processed/evidence_full_v5" \
       --carrier-table configs/drug_plasma_carriers_v4.csv --neomorphic-alleles configs/neomorphic_alleles.csv \
+      --clearing-enzymes configs/drug_clearing_enzymes.csv \
       --output-dir "$processed/graph_full_neuronal_split_binders_drugs_v5"
   step data/raw/icite/.complete_v5 "species of the papers behind the v5 graph's curated edges (NIH iCite)" \
     bash -c "python experiments/fetch_icite_species.py && touch data/raw/icite/.complete_v5"

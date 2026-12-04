@@ -178,3 +178,35 @@ This log is appended after every file read or test run: what was read, what it s
   passes both flags to the v5 selections alone. New test
   `test_the_rebuild_passes_the_ruled_flags_to_the_v5_selections_and_no_other` in `tests/test_label_negative_sources.py`.
   Targeted tests (the four files): 94 passed. Next: commit item 3, then item 4 (37k).
+- Step 16. Committed item 3 as `e3fd235`. Item 4: read 37k of `docs/preregistration.md` in full. The sentence on the
+  rows: "`configs/drug_clearing_enzymes.csv`, the 44 FDA pharmacogenetic rows, is applied in the next build, carrying
+  out a ruling of 11 October 2026 that was never built: the build holds no `clears` edge, no drug-to-enzyme edge and no
+  drug-to-metabolite edge, so no drug's metabolism is represented today". The ruled form: "one universal clearance
+  node", "a separate edge from clearing enzyme to the clearance node for each substrate that the enzyme clears", the
+  dispersion model, the seed split of 37h, quantities `[P 15]`; "Decision 9.133 records the ruling and is closed with
+  its build owed." Next: row 9.133, the 11 October ruling, and what `drug_entry_nodes.py` builds from the rows.
+- Step 17. Read row 9.133 (struck, closed 23 November 2026): status "the build, the enzyme table's application and
+  `[P 15]`'s sourcing are owed", three owed things, the table's application listed apart from the clearance-node build;
+  its body repeats 37k's sentence. Read `mechanistic_pathway_learning/graph/drug_entry_nodes.py` (docstring, constants,
+  lines 300-325): the `clears` edge is the 11 October 2026 form, enzyme node -> drug node, sign -1, "the carrier's
+  twin", built only when `--clearing-enzymes` is passed, appended last, the node table unchanged. Read
+  `docs/records/2026-10/drug_entry_nodes.md` section "The clearance edge, 11 October 2026" (the ruling's words: "Add
+  the enzyme labels as the carrier twin instead then"; 23 edges on the v4 table), item 27 of
+  `docs/item37_rulings_draft_2026-11-13.md` (the same sentence as 37k), and items 24 and 25 of
+  `docs/exploration_queue.md` (the table is FDA pharmacogenetic associations, not a clearance table: no CYP3A4, no UGT;
+  not started). Rebuild: only the v4 `_enzymes` step passes the table (line ~217), "read by the comparative checks
+  only"; the v5 drug-entry step does not. The v5 edge-evidence step already runs on the v4 `_enzymes` graph's `clears`
+  edges in the graphs-stage loop, and the preflight's `INPUTS_OF_OUTPUT` already watches the table for every "drugs"
+  output. **Reading:** 37k's sentence says the current rows apply to the next build, in the form of the 11 October
+  ruling, and 9.133 lists the table's application apart from the clearance-node build that `[P 15]` holds up; nothing
+  in 37k or 9.133 withdraws the 11 October edge. So the coordinator's condition for wiring is met, and item 4
+  proceeds; the reading is flagged in the report for confirmation before a push. Next: wire it.
+- Step 18. Item 4 changes: `scripts/rebuild_data_layer.sh`, the v5 drug-entry step takes `--clearing-enzymes
+  configs/drug_clearing_enzymes.csv`, with a comment quoting 37k's sentence and saying which form is built (the
+  11 October enzyme-to-drug `clears` edge), that 37k's clearance node is registered and not built (`[P 15]`), and that
+  the table is pharmacogenetic associations with no CYP3A4 or UGT row (exploration queue item 24); its step
+  description now names the clearance edges. The `--tables-only` step needs nothing (clearance edges add no node).
+  `drug_entry_nodes.py`'s docstring and `docs/experiment_design.md` (the sentence on which builds carry a clearance
+  edge) updated. New test `test_the_rebuild_passes_the_clearing_enzymes_to_the_v4_enzymes_and_v5_drug_graphs` in
+  `tests/test_clearance_edges.py`. Targeted tests (five files): 99 passed. Next: commit item 4, then a small follow-up
+  for the item-1 docstring in `tests/test_item37_rebuild_comparisons.py`, the generators and the full suite.
