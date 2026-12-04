@@ -91,9 +91,9 @@
   },
   "09d_planted_checks": {
     "widget": "e14e5c78-5ab9",
-    "source_sha256": "178897bcf831731d807fbeaa8b9d361f5d1540b373f3ddf46aac925c6a2baf68",
-    "png_sha256": "1e586c0a4e294788e9b66ee48b913b8bdf68d9033b980d2df81e6f59dd10b0ef",
-    "rendered": "2026-12-03"
+    "source_sha256": "f5ea508ce5d09bbe06749067c9766256abd0114edd7c32fb4dcf86ba00f3534b",
+    "png_sha256": "d6998477b4e50b795d6f05c97da06ebe739448d3073346cc5387b1910a162ca6",
+    "rendered": "2026-12-04"
   },
   "10_curated_modules": {
     "widget": "680a4e54-9f5d",
