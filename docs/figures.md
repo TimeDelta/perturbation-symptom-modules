@@ -118,6 +118,10 @@ hundreds of nCPM and GAD1 and AQP4 below 3. Data: CC BY 4.0 (Siletti et al. 2023
 cluster-type file has 48 types, one of them named `dopaminergic`, none yet mapped to a cell class
 (`docs/data_layer_rebuild.md`, addition of 27 November 2026). The figure has not been drawn on that release.
 
+**Added 4 December 2026.** Since decision 9.155 (8) the dopaminergic class is HPA's own `dopaminergic` type, with
+cluster 395 recorded beside it, and the build no longer runs `experiments/build_dopaminergic_expression.py`; the
+figure above still draws the class the build used until that date, and is not redrawn here.
+
 ## 5. Slice pilot: one-change comparisons
 
 ![slice twin comparisons](figures/slice_twin_comparisons.png)

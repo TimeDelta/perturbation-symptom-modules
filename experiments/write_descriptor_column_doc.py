@@ -91,8 +91,12 @@ def meaning(column: str, component_names: dict | None = None) -> str:
                         "(the second put on the HPA nCPM scale by the route that waits on decision 9.155 (15)), log1p, "
                         f"standardised{via_rule}")
             if name.startswith("class_"):
+                # decision 9.155 (13) discloses beside other_inhibitory_neuron that the 31 Purkinje nuclei of cluster 314
+                # outside HPA's Purkinje type sit, diluted, in its "tfap2b+ inhibitory" type
+                disclosure = ("; it holds, diluted in HPA's \"tfap2b+ inhibitory\" type, the 31 Purkinje nuclei of cluster 314 "
+                              "that HPA's Purkinje type does not (decision 9.155 (13))") if name == "class_other_inhibitory_neuron" else ""
                 return (f"Human Protein Atlas single-nucleus nCPM, largest over the cluster types of the class "
-                        f"{name[len('class_'):].replace('_', ' ')}, log1p, standardised{via_rule}")
+                        f"{name[len('class_'):].replace('_', ' ')}{disclosure}, log1p, standardised{via_rule}")
     return ""
 
 
