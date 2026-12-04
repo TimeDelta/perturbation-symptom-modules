@@ -1466,6 +1466,18 @@
       "recorded": "2026-12-03",
       "append_only": true,
       "what": "the working log of the engineering pass that made the 3 December 2026 growth-check fixes (experiments/run_planted_growth_check.py) and reran the check"
+    },
+    "docs/records/2026-12/growth_reading_2026-12-04.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "a Fable reading of the rerun of the planted growth check (docs/generated/planted_growth_check.md at f361fd5, synthetic worlds only) for 9.158's open growth items, with recommendations and no ruling: removing shared factors is the right correction for (10) but not as built (a fixed count of five raw components); a count decided by the median squared cosine of node pairs against its independent value, on unit-length profiles, equals the ruled rule under independent columns and the removal of the true factors under shared ones on fresh seeds, where the participation ratio cannot key it; near-copy columns need the other correction (n over that ratio in the floor); the pruning step shows no benefit like for like and the evidence backs dropping it; min-to-members is preferable to the shared-factor arm only as built; the seeds are unchanged in direction; sections 1 and 3 rest on World 1 and local_peaks alone; its scripts and outputs (growth_reading_2026-12-04_*) are beside it"
+    },
+    "docs/records/2026-12/growth_reading_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/growth_reading_2026-12-04.md"
     }
   }
 }
