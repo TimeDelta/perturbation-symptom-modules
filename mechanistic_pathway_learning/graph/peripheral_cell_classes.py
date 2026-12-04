@@ -32,8 +32,8 @@ How a tissue-level class is made commensurate with the single-nucleus classes. T
 Atlas single-nucleus pseudobulk nCPM, and a gene's weight in a class is its expression relative to its largest class
 with a half-saturation at HPA's detection threshold of 1 nCPM (brain_expression_weights.relative_expression_weights), so
 the peripheral columns have to sit on the nCPM scale before the maximum over classes is taken. Each source is placed
-there by the trimmed mean of M values (brain_expression_descriptors.trimmed_mean_scale_factor, the step the dopaminergic
-class already uses), with the source's own adult brain samples as the values and the mean over the HPA brain classes as
+there by the trimmed mean of M values (brain_expression_descriptors.trimmed_mean_scale_factor, the step the
+atlas-derived classes of siletti_cluster_classes use too), with the source's own adult brain samples as the values and the mean over the HPA brain classes as
 the reference: for GTEx the mean of the thirteen brain tissue medians. The factor so found divides the source's
 peripheral columns. The GEO series has no brain sample, so the pineal's factor is estimated from the pineal profile
 itself against the HPA brain-class mean; that rests on most genes not differing between the pineal and the brain
@@ -117,7 +117,14 @@ def geo_pineal_profile(directory: Path) -> pd.DataFrame:
 def hpa_brain_pseudobulk(cell_class_table: pd.DataFrame, excluded_classes: tuple[str, ...] = ()) -> pd.Series:
     """The mean nCPM over the brain cell classes per gene, the reference the scale factors are estimated against. The
     peripheral classes of this module and any class named in excluded_classes are left out, so a table that already
-    carries scaled classes gives the same reference as the HPA table alone."""
+    carries scaled classes gives the same reference as the HPA table alone.
+
+    Each HPA class column is the largest value over the class's cluster types, so this is a mean of class maxima and not
+    a pseudobulk of nuclei, whatever the name says. The Fable pass of 4 December 2026
+    (docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md, sections 6 and 7) measured that it
+    sits above a single cluster for most genes, so a profile scaled against it reads 26 to 31 per cent above HPA's own
+    normalisation of the same nuclei; how the atlas-derived classes are put on HPA's scale is open under decision 9.155
+    (15), and this reference is kept for them until then."""
     left_out = set(PERIPHERAL_CLASSES) | set(excluded_classes)
     columns = [column for column in cell_class_table.columns
                if column.startswith(CLASS_COLUMN_PREFIX) and column[len(CLASS_COLUMN_PREFIX):] not in left_out]
@@ -171,7 +178,8 @@ def add_peripheral_classes(cell_class_table: pd.DataFrame, gct_path: Path | None
                            geo_pineal_directory: Path | None = DEFAULT_GEO_PINEAL_DIRECTORY) -> tuple[pd.DataFrame, dict]:
     """The cell-class table (class_ columns, Ensembl-indexed) with the peripheral classes joined on over its own genes:
     a gene the brain table lacks stays unknown in every class, so the gene set the weights cover does not change, and a
-    gene a peripheral source lacks is missing in that class, as the dopaminergic join leaves a gene its profile lacks."""
+    gene a peripheral source lacks is missing in that class, as the join of an atlas-derived class leaves a gene its
+    profile lacks (siletti_cluster_classes)."""
     peripheral, summary = peripheral_class_table(cell_class_table, gct_path, geo_pineal_directory)
     if peripheral.empty:
         return cell_class_table, summary
