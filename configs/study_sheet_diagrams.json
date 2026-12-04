@@ -38,7 +38,7 @@
         "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
         "decision:9.90": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
         "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a",
-        "file:scripts/rebuild_data_layer.sh": "4177b11d18d487cd22e690f6c50956effeb0f2ff678e0f88aa94d1771753bc48",
+        "file:scripts/rebuild_data_layer.sh": "6c94de6c5a808f39b7120aeeefe82f3812be15749c1c8c0a06424e45c0fa0433",
         "file:mechanistic_pathway_learning/evidence/assemble_evidence_table.py": "bb94b43e861364d29ab917fc0e2f1f3e5b63709fdbfae40aad0a3afeb5d272f9",
         "file:mechanistic_pathway_learning/evidence/curated_drug_wiring.py": "b488df1504f14cbde7c43cafb45dfcf000ef5dbfcced77b7d6976adb4be84d2c",
         "file:mechanistic_pathway_learning/evidence/curated_label_events.py": "6245a8874d2020c44c0a90913f30ab71842ccf412682ff239eb8a85a349d6e94",
@@ -47,12 +47,12 @@
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "30bf4d0",
+      "checked": "2026-12-04",
+      "checked_at_commit": "16c71f1",
       "partner": "64d7b2e6-81e2",
       "figure": "01_pipeline",
       "source_sha256": "57a9368c5aadf835100dab7c56b0ca5c0f64d13b09d8562e17728046e81aa270",
-      "revision": 228
+      "revision": 230
     },
     "2d0e94ac-2bbc": {
       "title": "How the model is fit and tested",
@@ -716,7 +716,7 @@
         "item:37o": "a3753f0d033ebc89ea06f3c7ace564fc7f2250c0a041044478113aa9ed1b423c",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
         "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a",
-        "file:scripts/rebuild_data_layer.sh": "4177b11d18d487cd22e690f6c50956effeb0f2ff678e0f88aa94d1771753bc48",
+        "file:scripts/rebuild_data_layer.sh": "6c94de6c5a808f39b7120aeeefe82f3812be15749c1c8c0a06424e45c0fa0433",
         "file:mechanistic_pathway_learning/evidence/assemble_evidence_table.py": "bb94b43e861364d29ab917fc0e2f1f3e5b63709fdbfae40aad0a3afeb5d272f9",
         "file:mechanistic_pathway_learning/evidence/curated_drug_wiring.py": "b488df1504f14cbde7c43cafb45dfcf000ef5dbfcced77b7d6976adb4be84d2c",
         "file:mechanistic_pathway_learning/evidence/curated_label_events.py": "6245a8874d2020c44c0a90913f30ab71842ccf412682ff239eb8a85a349d6e94",
@@ -725,11 +725,11 @@
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
-      "checked": "2026-12-03",
-      "checked_at_commit": "25a96ee",
+      "checked": "2026-12-04",
+      "checked_at_commit": "16c71f1",
       "figure": "01b_pipeline_as_decided",
       "source_sha256": "885cd12e2e76c94f330824a7525964f88c2eff43e05d01f1944969efd1b49bb3",
-      "revision": 228
+      "revision": 230
     },
     "a2c305c9-428b": {
       "title": "Robustness and exploratory arms, as decided (9.122)",
