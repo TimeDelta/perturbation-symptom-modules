@@ -1,0 +1,221 @@
+commit 6ce747e6c64c75d99535aacd4d35052d05b33950
+Author: Eduard Kerkhoven
+Date: Mon Sep 28 21:34:34 2026 +0200
+
+fix: pre-existing reaction and GPR errors found in the curation review (#1106)
+
+* fix: corrections to #1039, #1041, #1040, #1090, #1028, #1099 and #1038 from the curation review
+
+- MAR20193: MCT1 carries succinate with 2 H+ (UniProt P53985, RHEA:29303,
+  PMID:32946811); MCT4 has no succinate evidence, so the GPR is SLC16A1.
+- Vesicular secretion goes back to the HMR stoichiometries (2 ATP per 3
+  amines or acetylcholine, 1 ATP per 3 GABA, glycine or beta-alanine): VMAT
+  exchanges 2 H+ per amine and the V-ATPase pumps about 10 H+ per 3 ATP
+  (PMID:32165585), so 1 ATP per molecule overestimates the cost.
+- BGT1 (SLC6A12) couples 3 Na+ and 2 Cl- (human BGT-1, PMID:7589472).
+- MAR01857/MAR01861 exported bile salts straight from the peroxisome with
+  2 ATP and no gene; ABCB11 uses 1 ATP (RHEA:50052/50064), as in
+  MAR01870/MAR01872.
+- Kept reactions record the reactions #1040 and #1041 deprecated into them.
+- #1090 GPR unions: MAR01762 and MAR01605 are CYP27A1 only, MAR01765 is
+  CYP7B1 (CH25H only 25-hydroxylates, CYP2E1 and CYP27A1 do not
+  7alpha-hydroxylate); duplicate genes removed from joined GPRs.
+- MAR08607 has the cross-references and EC of glutamine transaminase K
+  (RHEA:30391, EC 2.6.1.117); HCl keeps MNXM735978; MAM03543 has the
+  (2E,4Z) structure its name and DECR1 require; renamed ids are recorded in
+  metRetired; MAR00751 is merged into MAR06346 with its gene; MAR00036 uses
+  one 15-deoxy-PGD2.
+- MAR00483 and MAR03838 carry the ids of their quinone reactions, and no
+  deprecated reaction lists them as retired any more.
+- MAR08433/MAR08434 carry the BiGG/MetaNetX ids of their glycine cleavage
+  steps.
+- LDHD, a mitochondrial FAD (R)-2-hydroxyacid dehydrogenase (UniProt Q86WU2),
+  is removed from the NADH reactions MAR11476/MAR11479.
+
+* fix: corrections to #1101, #1103, #1084, #1086 and #1087 from the curation review
+
+- H2O2 crosses the plasma, ER and inner mitochondrial membranes through
+  peroxiporins, as water does through aquaporins in the model: MAR08408
+  AQP3/AQP8/AQP9, MAR13002 AQP11/AQP8, MAR03946 AQP8 (PMID:20724658,
+  PMID:31546170, PMID:22910329); no longer flagged spontaneous. AQP11 is
+  added as a gene.
+- Histone import (MAR08024) is by importin-4 (PMID:36103578): GPR IPO4 (new
+  gene), cytosol to nucleus only, not spontaneous.
+- Prostacyclin and thromboxane A2 hydrolysis are one-way (PMID:29320,
+  PMID:1059088); MAR06877 is written as the spontaneous addition of cysteine
+  to dopaquinone.
+- Leu-Gly-type errors of #1084: palmitoleoylcarnitine and selenohomocysteine
+  get their own structures back.
+- ModelSEED ids of a different reaction (proton-pumping variants on plain
+  hydrolases, 18:2 on 18:3 elongation, degenerate or plant reactions) or
+  compound are removed or corrected.
+- #1087: unrelated ids on the NH4+/NH3 and xanthurenate protonation
+  reactions removed; the respiratory chain BiGG ids NADH2_u10mi, CYOR_u10mi,
+  CYOOm2i and CYOOm3i restored; the carnitine-shuttle MetaNetX ids it added
+  use (R)-carnitine; ids inherited from misannotated metabolites removed;
+  D-ribulose 1-phosphate ids removed from the D-xylulose 1-phosphate
+  aldolase; RHEA:10160 restored on MAR09470.
+- PubChem ids that #1087 took from wrong model structures (a different
+  compound, D-peptides, all-trans lipids) are replaced by the correct one
+  where verified, otherwise removed; 14,15-DiHETE has CHEBI:133916 and
+  13(S)-HODE loses the 13R LIPID MAPS id.
+
+* fix: remaining corrections from the curation review (deprecated rows, #1099 ids, LDH GPRs, notes)
+
+- Deprecated rows of MAR00449, MAR08610 and MAM01690m are complete copies of
+  their last model rows.
+- MAR08441 (choline to ubiquinone) loses the ids of the FAD reaction and cites
+  the evidence for the quinone route (PMID:1218095, PMID:9630673,
+  PMID:34428349).
+- #1099: the apo H protein is named as such (CHEBI:29969); the aminomethyl H
+  protein has CHEBI:83143 and KEGG C01242 and records MAM02878m as retired;
+  S-propanoyldihydrolipoamide loses the protein-bound ids; MAR20168 is named
+  after LIPT1 and filed under lipoic acid metabolism.
+- TPO iodination (MAR06793/MAR06794) is tyrosine metabolism.
+- The 40 PXMP2 pore reactions note that Pxmp2 loss only partly restricts
+  peroxisomal permeability (PMID:19352492).
+- MAR11476, MAR11479 and MAR05351 get every LDH with demonstrated activity
+  (LDHA, LDHB, LDHC, LDHAL6A): LDH reduces the branched-chain 2-oxo acid
+  (PMID:26014429) and 2-oxobutyrate (PMID:26059096); LDHAL6B has no
+  demonstrated activity.
+
+* fix: remaining low-priority corrections from the curation review
+
+Diffusion and non-enzymatic reactions (#1101, #1103):
+- 14 missed diffusion transports (CO, ethanol, methanol, acetaldehyde,
+  formaldehyde) flagged spontaneous; acetone diffuses mitochondria <=>
+  cytosol <=> extracellular (MAR02222, MAR08364) and is not an MCT1
+  substrate (MAR08365 deprecated).
+- Plasma-membrane NH3 transport also by RHBG and RHCG (PMID:24077989); the
+  NH4+ Rhea id is removed from NH3 transports.
+- Lipid nuclear transports named for what they move, with a note on lateral
+  diffusion in the ER/nuclear envelope; flagged nuclear diffusions reversible.
+- MAM01739 is 5,6-dihydroxyindole (its ChEBI, KEGG and structure); the
+  reactions that used it as aminochrome now use aminochrome (MAM02160); the
+  two resulting duplicates are merged into the NQO1 and GSTM2 reactions, and
+  the two glutathionyl-aminochrome ids into MAM01136.
+- MAR04840 (thiosulfate hydrolysis) has no chemical or enzymatic basis and is
+  deprecated; H2S2O3 is merged into thiosulfate; mitochondrial TST transfers
+  sulfur from GSSH to sulfite (MAR20203, RHEA:55976, PMID:25225291).
+- Further non-enzymatic reactions flagged (statin lactonisation, 1-pyrroline,
+  aminochrome tautomerisation, mevalonolactone, PAH diols); Pictet-Spengler
+  condensations are written as condensations.
+
+Annotations (#1084, #1086, #1087, #1090, #1033):
+- Deprecated MetaNetX reaction ids replaced by their matching successor or
+  removed; R_-prefixed BiGG ids removed; KEGG ids of the lipoamide
+  half-reactions and chloro-compound hydrolyses restored; ModelSEED ids that
+  differ in proton coupling removed.
+- L-form PubChem/ChEBI ids for stereo-less amino-acid derivatives; iodide,
+  ammonium and ascorbate ids of the ionic forms.
+- Chemically sensible protonation sites in 11 re-protonated SMILES;
+  synaptamide structure; more precise names for kept ids of #1090 merges;
+  (11Z)- and (7Z)-octadecenoylcarnitine and cis-vaccenoyl-CoA structures.
+- Gene rows of the Ca2+ channels, IPO4 and AQP11 completed; TRPV5 and TRPV6
+  added to MAR11311 (UniProt RHEA:29671, PMIDs 11097838, 19261737).
+- Genes without evidence removed from #1090 unions: CYP2J2 (MAR06700),
+  ALDH3A1/ALDH9A1 (MAR01611); MAR04049 keeps CYP1A1 and CYP1B1.
+
+* chore: update model QC results [skip ci]
+
+* fix: pre-existing reaction and GPR errors found in the curation review
+
+- MAR01453 hydroxypyruvate reductase is 1:1 (it made reducing equivalents),
+  with LDHA/LDHB (PMID:16198644).
+- No cytosolic NAD+ choline dehydrogenase or NAD+ D-lactate dehydrogenase
+  exists in human: MAR04696 (with the cytosolic betaine aldehyde reactions
+  MAR04697/MAR04698) and MAR08512 are deprecated; LDHD is removed from NAD
+  reactions; choline is oxidised by CHDH in mitochondria.
+- CH25H only 25-hydroxylates cholesterol: the ER 26- and 20-hydroxylations
+  MAR01785/MAR01781 (and MAR01783, which followed from 20-hydroxycholesterol)
+  are deprecated.
+- NIS carries 2 Na+ per iodide (MAR06989 into MAR08924); pendrin exchanges
+  1 Cl- per I- (RHEA:72379); the H+/K+-ATPase exports its proton
+  (MAR08892; MAR01444 merged into it).
+- HCl is replaced by chloride + H+; hydrogen bromide was bromide already and
+  is renamed and re-annotated.
+- 15-deoxy-PGD2 forms by dehydration of PGD2 (one-way, spontaneous); the
+  1-pyrroline-5-carboxylate ring openings are non-enzymatic (no ALDH4A1);
+  nuclear transports of CMP-Neu5Ac, UTP and deoxycytidine are diffusion,
+  like the other nucleotides (NUP62CL and NUP210L, left on no reaction, are
+  removed); MAR01597 and MAR10395 are deprecated.
+- CYP27A1 steps are mitochondrial monooxygenations; 15-oxo-PGE2 13-reduction
+  by PTGR3 (MAR20018) is written in its direction.
+- 2-hydroxyglutarate: L- (MAM03188) and D-2-hydroxyglutarate (MAM20012) are
+  separate; L2HGDH oxidises L-2HG in mitochondria (ubiquinone), new D2HGDH
+  (MAR20204, via ETF) oxidises D-2HG; PHGDH makes D-2HG; MDH2 and
+  LDHA/MDH1 make L-2HG; OAT1/NaDC3 transports.
+- MAR08773 is named for D-xylulose 1-phosphate.
+
+* fix: bile acid, globoside, 2-hydroxyglutarate export and PGD2 dehydration reactions
+
+- No human enzyme makes beta-GalNAc-globoside (para-Forssman): B3GALNT1 only
+  makes globoside and B3GALNT2 does not act on glycolipids (PMID:14724282);
+  its synthesis, reversed lysosomal breakdown and transports are deprecated.
+  NAGA hydrolyses alpha-GalNAc-globoside with water (RHEA:48412).
+- MAR01787, MAR03259, MAR02184 and MAR02881 turned sterols without a
+  7alpha-hydroxyl into 7alpha-hydroxycholest-4-en-3-one; HSD3B7 acts only on
+  7alpha-hydroxylated sterols (PMID:11067870); deprecated.
+- CYP27A1 is mitochondrial (UniProt Q02318): duplicate and cytosolic copies
+  of its steps are merged into the mitochondrial reactions.
+- 2-hydroxyglutarate efflux (MAR11733) is OAT4 exchange with estrone sulfate
+  (PMID:18365245).
+- PGD2 dehydrates to delta-12-PGJ2 and PGJ2 non-enzymatically (one-way;
+  PMID:6578214, PMID:11786541).
+
+* fix: review corrections on the reaction branch
+
+- Deprecations left dead ends: the Golgi GalNAc transport MAR08193, and
+  MAR01578/MAR02895 (20-hydroxycholesterol and 7alpha-hydroxycholest-4-en-3-one
+  in mitochondria, each in one reaction only) are deprecated with their
+  metabolites.
+- OAT4 also exchanges D-2-hydroxyglutarate (MAR20211, PMID:18365245).
+- The L-glycerate ids MNXR100701/HPYRR2x belong to the LDH hydroxypyruvate
+  reduction (MAR01453), not to GRHPR's D-glycerate reaction (MAR08782).
+- Pendrin 1:1 exchange cited (PMID:18565999); an unrelated citation removed
+  from MAR11731; MAR02184 is deprecated without a merge target; chloride
+  records the HMR id of the merged HCl.
+
+* chore: update model QC results [skip ci]
+
+* fix: MAR01453 lists its BiGG id once
+
+* chore: update model QC results [skip ci]
+
+* fix: deprecate the blocked ER copy MAR20031 of 4-nitrophenol hydroxylation into MAR08034
+
+MAR20031 is MAR08034 (CYP2E1, RHEA:26205, MNXR102281) in the ER, where PNP
+and 4-nitrocatechol have no other reaction or transport, so it cannot carry
+flux. MAR08034 keeps the connected cytosolic copy and records MAR20031 in
+rxnRetired; PNP[r] and 4-nitrocatechol[r] are deprecated.
+
+* chore: update model QC results [skip ci]
+
+* fix: cholesterol synthesis goes through HSD17B7 and MSMO1 in the ER copy
+
+The Recon3D ER copy of the second C4 demethylation lumped it into
+3-keto-4-methylzymosterol + O2 -> zymosterone (MAR00117, MAR00118) and
+had a gene-less hydrolytic demethylation (MAR02302), which bypassed
+HSD17B7 and MSMO1; these are deprecated and replaced by MSMO1 (MAR20217)
+and NSDHL (MAR20218) steps with the new MAM00955r. MAR00115 gets HSD17B7
+instead of HSD17B4, MAR01500 and MAR02301 reduce with NADPH instead of
+producing it, and MAR00116 gets EC 1.14.18.9.
+
+* chore: update model QC results [skip ci]
+
+* fix: do not complete the ER copy of cholesterol synthesis
+
+The MSMO1 and NSDHL steps in the ER (and 4alpha-carboxyzymosterol[r])
+are dropped: the cytosolic and ER copies of the pathway are to be
+reconciled into one, and cholesterol is made by the complete cytosolic
+copy.
+
+* chore: update model QC results [skip ci]
+
+* chore: update model QC results [skip ci]
+
+* chore: add gene essentiality test result [skip ci]
+
+---------
+
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>

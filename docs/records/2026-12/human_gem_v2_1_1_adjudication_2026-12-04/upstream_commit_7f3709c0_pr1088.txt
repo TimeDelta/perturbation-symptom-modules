@@ -1,0 +1,26 @@
+commit 7f3709c011f32aa9656ebfba89cccd56cfa51d91
+Author: Eduard Kerkhoven
+Date: Sun Sep 27 08:50:07 2026 +0200
+
+fix: correct two metabolite compartments and curate the NAAA ceramidase GPRs (#1088)
+
+* fix: correct two metabolite compartments and curate the NAAA ceramidase GPRs
+
+- MAM00208m ([protein]-N6-(dihydrolipoyl)lysine) had compartment c; all its
+  reactions (MAR06403, MAR06404, MAR08434) are mitochondrial: now m.
+- MAM20076n (N-hexadecanoylsphing-4-enine) was cytosolic but had an n suffix,
+  a typo from addAAnewRxn20230518.m whose input lists it in c: renamed to
+  MAM20076c, and MAM20076n added to the deprecated metabolites.
+- MAR20096 and MAR20097 (C16 and C12 ceramide hydrolysis) had NAAA only. UniProt
+  assigns RHEA:38891 and RHEA:41291 to NAAA, ASAH1, ASAH2 and ACER2: the GPR is
+  now ASAH1 or ASAH2 or ACER2 or NAAA.
+
+* chore: update model QC results [skip ci]
+
+* chore: update model QC results [skip ci]
+
+* chore: add gene essentiality test result [skip ci]
+
+---------
+
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
