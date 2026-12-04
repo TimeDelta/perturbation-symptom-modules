@@ -1,0 +1,64 @@
+subset null (H an independent draw of 565,070 reads from 314's profile, 200 draws): genes with H > A: median 689 min 632 ; observed 0
+factor by HPA's method: H 1.3483 (published values imply 1.3483); whole cluster 314 1.3463; remainder R 1.3031
+check, H by this script against HPA's published type values: largest |difference| 0.05 nCPM; largest relative, values >= 20: 0.00175
+factor of cluster 314 thinned to H's 565,070 reads (20 draws): mean 1.3100, range 1.3017-1.3215
+one read is 2.39 nCPM in H and 1.05 in B
+B (HPA's method on 314): median ratio to H over well-measured genes 0.980; median ratio to B 1.000
+C (repository's trimmed mean, factor 0.4463): median ratio to H over well-measured genes 1.292; median ratio to B 1.329
+S (shared scalar 1.0969): median ratio to H over well-measured genes 0.647; median ratio to B 0.651
+H: zeros 6902; genes >= 1 nCPM 12678; genes where another class's weight falls by more than 0.2 when the class is added 720, of them on 3 reads or fewer 60; genes where Purkinje is the top class 1213, of them on 3 reads or fewer 165; genes with Purkinje weight >= 0.5: 3972
+B: zeros 5500; genes >= 1 nCPM 14080; genes where another class's weight falls by more than 0.2 when the class is added 618, of them on 3 reads or fewer 7; genes where Purkinje is the top class 1098, of them on 3 reads or fewer 159; genes with Purkinje weight >= 0.5: 4150
+B against H: genes whose Purkinje weight moves by more than 0.2: 1430 (up 934 , down 496 ); genes where some other class's weight moves by more than 0.2: 187
+  of the genes whose Purkinje weight moves by more than 0.2: with 3 reads or fewer in H: 796 ; with more than 10 reads in H: 260
+S against B: genes whose Purkinje weight moves by more than 0.1: 6904 ; some other class's by more than 0.1: 705
+        H_reads  A_reads    H_ncpm    B_ncpm    S_ncpm    w_H    w_B
+gene                                                                
+PCP2        234      629    558.32    658.76    428.74  0.998  0.998
+CALB1       550     1612   1312.30   1688.28   1098.76  0.999  0.999
+CA8        1743     4276   4158.79   4478.34   2914.58  1.000  1.000
+SKOR2        37      103     88.28    107.87     70.21  0.989  0.991
+GRM1       1304     2920   3111.34   3058.17   1990.31  1.000  1.000
+SLC1A6      405     1481    966.33   1551.08   1009.47  0.999  0.999
+ITPR1      6864    15633  16377.49  16372.74  10655.67  1.000  1.000
+TTR           0      305      0.00    319.43    207.89  0.000  0.010
+RELN         23       24     54.88     25.14     16.36  0.027  0.013
+RBFOX3       47       51    112.14     53.41     34.76  0.084  0.040
+CADPS2       72       78    171.79     81.69     53.17  0.035  0.017
+MBP           1       19      2.39     19.90     12.95  0.000  0.004
+MT-CO2      189     1030    450.95   1078.74    702.06  0.115  0.275
+GAPDH        41      240     97.83    251.36    163.59  0.099  0.255
+largest Purkinje weight changes B - H among genes with more than 10 reads in H:
+                      gene  H_reads  A_reads  H_ncpm   B_ncpm  S_ncpm    w_H    w_B     dw
+Gene                                                                                      
+ENSG00000108819    PPP1R9B       12       14   28.63    14.66    9.54  0.966  0.526 -0.441
+ENSG00000160741      CRTC2       12       15   28.63    15.71   10.22  0.966  0.569 -0.397
+ENSG00000115042     FAHD2A       15       20   35.79    20.95   13.63  0.939  0.550 -0.390
+ENSG00000153574       RPIA       12       16   28.63    16.76   10.91  0.939  0.549 -0.389
+ENSG00000173040       EVC2       23       31   54.88    32.47   21.13  0.943  0.558 -0.385
+ENSG00000172007     RAB33B       11       14   26.25    14.66    9.54  0.861  0.481 -0.380
+ENSG00000100296      THOC5       12       14   28.63    14.66    9.54  0.966  0.598 -0.368
+ENSG00000107404       DVL1       12       16   28.63    16.76   10.91  0.966  0.605 -0.361
+ENSG00000034713  GABARAPL2       37      154   88.28   161.29  104.97  0.491  0.897  0.406
+ENSG00000151778      SERP2       14       59   33.40    61.79   40.22  0.493  0.913  0.419
+ENSG00000001626       CFTR       27      164   64.42   171.76  111.78  0.254  0.677  0.423
+ENSG00000152457    DCLRE1C       17       75   40.56    78.55   51.12  0.467  0.904  0.437
+ENSG00000138663      COPS4       12       59   28.63    61.79   40.22  0.385  0.831  0.446
+ENSG00000136156      ITM2B      247     1086  589.34  1137.39  740.23  0.523  0.999  0.476
+ENSG00000156273      BACH1       90      519  214.74   543.56  353.76  0.320  0.810  0.490
+ENSG00000118816       CCNI       91      433  217.13   453.49  295.14  0.465  0.971  0.506
+
+HPA clusters by PCP2:
+                                        PCP2_ncpm  PCP2_reads                               type  total_reads
+key                                                                                                          
+cerebellum, neurons | c-16                  558.3         234          cerebellar purkinje cells       565070
+pons, neurons | c-38                        201.4         199                 tfap2b+ inhibitory       968529
+medulla oblongata, neurons | c-21            38.6         186                 tfap2b+ inhibitory      4658610
+medulla oblongata, non-neuronal | c-22        6.4           3                      bergmann glia       449341
+medulla oblongata, neurons | c-2              6.3          85  upper rhombic lip-derived neurons     11862957
+cerebellum, non-neuronal | c-7                6.2          92                      bergmann glia     15710834
+pons, neurons | c-15                          5.6          51  upper rhombic lip-derived neurons      9408281
+medulla oblongata, neurons | c-44             4.4           1           other excitatory neurons       201532
+medulla oblongata, non-neuronal | c-11        3.1          21    choroid plexus epithelial cells      6659431
+cerebellum, non-neuronal | c-19               2.9           4            macrophages & monocytes      1253394
+pons, non-neuronal | c-19                     2.8           2                      bergmann glia       675031
+thalamus, non-neuronal | c-22                 2.8           2            macrophages & monocytes       664209

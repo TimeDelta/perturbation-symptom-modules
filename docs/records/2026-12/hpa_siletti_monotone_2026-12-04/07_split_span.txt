@@ -1,0 +1,8 @@
+genes: 6986 ; Spearman of log2(H/R) with gene span: 0.101 ; with transcript length: 0.055
+span
+(295.999, 23245.4]      -0.14
+(23245.4, 46356.4]      -0.01
+(46356.4, 82988.0]       0.02
+(82988.0, 159448.8]      0.02
+(159448.8, 2473538.0]    0.04
+median log2(H/R): mitochondrial -1.75 n 11 ; ribosomal protein 0.08 n 64
