@@ -1618,6 +1618,27 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/owner_upload_paper_2026-12-04.md"
     },
+    "docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "what": "the Fable adjudication of Human-GEM v2.1.1 against v2.0.1 for decision 9.151 step (3): the five corrections rows written against v2.0.1, MAR07629's catalysis removals, chloride and hydrogen chloride (decisions 9.4 and 9.17), the vanished ids, Q3 of item 37o id by id, and the licence of v2.1.1; proposals only, three rulings left for the owner"
+    },
+    "docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md"
+    },
+    "docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04/q3_chebi258_check.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "what": "the ChEBI release 258 check of the 17 ChEBI ids of item 37o's Q3 and their replacements in Human-GEM v2.1.1, saved by the Fable pass of docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md"
+    },
+    "docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04/items_1_3_4_chebi258_check.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "what": "the v2.0.1 and v2.1.1 rows of the species read for sections 1, 3 and 4 of docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md beside their ChEBI release 258 entries, saved by that Fable pass"
+    },
     "docs/records/2026-12/statin_kpuu_search_2026-12-04.progress.md": {
       "class": "record",
       "recorded": "2026-12-04",

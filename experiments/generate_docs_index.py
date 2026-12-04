@@ -138,7 +138,7 @@ TOPICS = (
                               "docs/superfluous_physiology_review.md", "docs/missing_physiology_review.md", "docs/physiological_adherence_review.md",
                               "docs/physiology_audit.md", "docs/family_in_graph.md", "docs/edge_priors.md", "docs/edge_gate_simulation.md",
                               "docs/binds_resource_precision.md", "docs/coproduct_of_de_novo_split_*.md", "docs/study_sheet.md", "docs/study_sheet_audit_*.md",
-                              "docs/item21_human_gem_sweep_*.md", "docs/hpa_cluster_type_mapping_*.md", "docs/hpa_cluster_type_classes_*.md", "docs/hpa_cell_class_build_*.md", "docs/noradrenergic_medullary_check_*.md",
+                              "docs/item21_human_gem_sweep_*.md", "docs/human_gem_v2_1_1_adjudication_*.md", "docs/human_gem_v2_1_1_adjudication_*/*.md", "docs/hpa_cluster_type_mapping_*.md", "docs/hpa_cluster_type_classes_*.md", "docs/hpa_cell_class_build_*.md", "docs/noradrenergic_medullary_check_*.md",
                               "docs/knowledge_graph_practices_review.md", "docs/channel_conduction_audit.md", "docs/regulation_sign_recuration.md",
                               "docs/node_descriptor_columns.md", "docs/protein_descriptor_report.md", "docs/brain_expression_descriptors.md", "docs/brain_expression_pipeline_map.md", "docs/hpa_siletti_monotone_*.md", "docs/hpa_per_cluster_file_licence_*.md", "docs/hpa_purkinje_combination_and_atlas_scaling_*.md",
                               "docs/linear_response_sign_check.md", "docs/tissue_saturation.md", "docs/data_sources.md", "docs/alternative_sources.md",
