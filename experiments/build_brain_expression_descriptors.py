@@ -4,6 +4,15 @@ to a graph's node descriptor table, for --node-descriptors of experiments/run_ma
 Writes a new table outside the graph directory, so the graph that running jobs read is not touched, and a JSON summary
 beside it with the coverage of the gene and reaction blocks and the values of a few anchor genes.
 
+The class columns are the brain classes of decision 9.155 (graph/siletti_cluster_classes.brain_cell_class_table): the
+17 classes of HPA's cluster types, purkinje_neuron among them as the class 9.155 (13) rules, which needs the atlas
+aggregate (--siletti-aggregate; without it the Purkinje column is left out and the summary says so). The table stored
+beside purkinje_neuron is written beside the output (<output>.purkinje_neuron.parquet) and its summary goes in the JSON.
+The classes taken from the atlas alone (serotonergic, medial habenula, the three cholinergic ones) and the peripheral
+classes are not descriptor columns; they are cell-class weights only (experiments/build_cell_class_weights.py), as the
+noradrenergic atlas class was until 4 December 2026. Until 4 December 2026 class_dopaminergic_neuron came from
+experiments/build_dopaminergic_expression.py (--dopaminergic-expression); it is HPA's own type since 9.155 (8).
+
 Usage:
   python experiments/build_brain_expression_descriptors.py --graph-dir data/processed/graph \
       --output data/processed/node_descriptors/slice_descriptors_brain_expression.parquet
@@ -18,8 +27,9 @@ import numpy as np
 import pandas as pd
 
 from mechanistic_pathway_learning.graph.brain_expression_descriptors import (
-    add_dopaminergic_class, brain_expression_blocks, gene_node_ensembl_ids, gtex_brain_and_other_maximum, hpa_cell_class_table,
-    hpa_region_table, read_zipped_table, unambiguous_symbol_to_ensembl)
+    brain_expression_blocks, gene_node_ensembl_ids, gtex_brain_and_other_maximum, hpa_region_table, read_zipped_table,
+    unambiguous_symbol_to_ensembl)
+from mechanistic_pathway_learning.graph.siletti_cluster_classes import DEFAULT_SILETTI_AGGREGATE_PATH, PURKINJE_CLASS, brain_cell_class_table
 
 ANCHOR_GENES = ["PAH", "OTC", "CPS1", "GCH1", "TH", "DDC", "DBH", "MAOA", "COMT", "SLC6A3", "SLC18A2", "GAD1", "ALDH5A1",
                 "ATP1A3", "SLC12A5"]
@@ -34,17 +44,15 @@ def main() -> None:
     parser.add_argument("--gtex", type=Path, default=Path("data/raw/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz"))
     parser.add_argument("--hpa-region", type=Path, default=Path("data/raw/hpa/rna_brain_region_hpa/rna_brain_region_hpa.tsv.zip"))
     parser.add_argument("--hpa-cluster-type", type=Path, default=Path("data/raw/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip"))
-    parser.add_argument("--dopaminergic-expression", type=Path, default=Path("data/processed/brain_expression/dopaminergic_siletti_cluster395.parquet"),
-                        help="ncpm_aligned of experiments/build_dopaminergic_expression.py, the class_dopaminergic_neuron column; --no-dopaminergic-class leaves it out")
-    parser.add_argument("--no-dopaminergic-class", action="store_true")
+    parser.add_argument("--siletti-aggregate", type=Path, default=DEFAULT_SILETTI_AGGREGATE_PATH,
+                        help="the adult human brain atlas's genes x clusters aggregate: the 31 nuclei of cluster 314 that purkinje_neuron "
+                             "takes beside HPA's 11 (decision 9.155 (13)); an absent path leaves the Purkinje column out")
     parser.add_argument("--output", type=Path, default=Path("data/processed/node_descriptors/slice_descriptors_brain_expression.parquet"))
     arguments = parser.parse_args()
 
     nodes = pd.read_parquet(arguments.graph_dir / "nodes.parquet")
     region_table = read_zipped_table(arguments.hpa_region)
-    cell_class_table = hpa_cell_class_table(read_zipped_table(arguments.hpa_cluster_type))
-    if not arguments.no_dopaminergic_class:
-        cell_class_table = add_dopaminergic_class(cell_class_table, pd.read_parquet(arguments.dopaminergic_expression)["ncpm_aligned"])
+    cell_class_table, purkinje_stored, class_summary = brain_cell_class_table(read_zipped_table(arguments.hpa_cluster_type), arguments.siletti_aggregate)
     gene_expression = pd.concat([
         gtex_brain_and_other_maximum(arguments.gtex),
         hpa_region_table(region_table),
@@ -60,6 +68,8 @@ def main() -> None:
         table = pd.concat([base.loc[blocks.index], blocks], axis=1)
     arguments.output.parent.mkdir(parents=True, exist_ok=True)
     table.to_parquet(arguments.output)
+    if purkinje_stored is not None:
+        purkinje_stored.to_parquet(arguments.output.with_suffix(f".{PURKINJE_CLASS}.parquet"))
 
     is_gene = (nodes.node_type == "gene").to_numpy()
     is_reaction = (nodes.node_type == "reaction").to_numpy()
@@ -78,7 +88,8 @@ def main() -> None:
         anchors[symbol]["top_cell_class"] = str(raw[class_columns].astype(float).idxmax()) if raw[class_columns].notna().any() else None
     summary = {
         "output": str(arguments.output), "graph_dir": str(arguments.graph_dir), "nodes": len(table), "columns": len(table.columns),
-        "dopaminergic_expression": None if arguments.no_dopaminergic_class else str(arguments.dopaminergic_expression),
+        "cell_classes": class_summary,
+        "purkinje_neuron_stored": None if purkinje_stored is None else str(arguments.output.with_suffix(f".{PURKINJE_CLASS}.parquet")),
         "brain_columns": [column for column in blocks.columns],
         "gene_nodes": int(is_gene.sum()), "gene_nodes_without_own_ensembl_id": int(nodes.ensembl_gene_id[is_gene].isna().sum()),
         "gene_nodes_resolved_by_symbol": int((nodes.ensembl_gene_id[is_gene].isna() & gene_ensembl.notna().to_numpy()).sum()),

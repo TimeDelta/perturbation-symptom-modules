@@ -78,3 +78,27 @@ step.
   peripheral classes are thyroid, pancreatic islet and pituitary (no GEO pineal files in the main checkout); the atlas
   cluster classes serotonergic (1,316 nuclei, factor 0.6918) and medial habenula (1,998, factor 0.6955); 22 class
   columns before the cholinergic classes. Next: the build scripts.
+- Step 7. Build scripts and their callers: `experiments/build_cell_class_weights.py` (`assemble_class_expression`
+  returns the table, the summary and the table stored beside purkinje_neuron; `--siletti-splatter`; anchor genes PCP2,
+  TPH2, HCRT, AVP, HDC, CHAT), `experiments/build_brain_expression_descriptors.py` (`--siletti-aggregate` replaces
+  `--dopaminergic-expression` and `--no-dopaminergic-class`), `experiments/write_expression_tables.py`,
+  `graph/build_physiology_graph.py` (`load_cell_class_expression` reads the same classes in the same order;
+  `--siletti-splatter`), `experiments/check_hpa_downloads.py` (no flag; names an unmapped type, a ruled type the file
+  lacks and a Purkinje type whose reads cannot be recovered), `scripts/fetch_raw_sources.sh` (the dopaminergic
+  reference flag gone), `scripts/rebuild_data_layer.sh` (header paragraph; the dopaminergic step replaced by a dated
+  comment; `bash scripts/resume_jobs.sh --status` showed no job before the edit). Comments and docstrings corrected in
+  `make_explanatory_figures.py`, `measure_ambient_rna_hpa.py`, `run_main_model_batch.py`,
+  `write_descriptor_column_doc.py`, `brain_expression_weights.py`, `build_dopaminergic_expression.py`. Every changed
+  script imports.
+- Step 8. Tests: `tests/test_brain_expression_descriptors.py` (the 48 types of the pinned release, the classes of
+  9.155), `tests/test_fetch_raw_sources_guards.py` (the check on the ruled release), `tests/test_brain_expression_weights.py`
+  (the atlas cluster classes, the parked branch's subcluster tests adapted, the Purkinje class, the wiring of the graph
+  build and the weight builder): 27 + 10 + 10 pass; the related files, 142 pass.
+- Step 9. `docs/data_sources.md`: the use cells of the HPA cluster-type row, the per-dissection row, the aggregate row
+  and the cluster-400 row say what the code reads since 4 December 2026, the earlier use kept as history.
+- Step 10. Smoke run of `assemble_class_expression` on the main checkout's pinned files (scratch script, not
+  committed): 19,580 genes x 25 classes (17 brain, thyroid, pancreatic islet, pituitary, serotonergic, medial habenula,
+  three cholinergic; no GEO pineal files on disk); Purkinje as in step 6; serotonergic 1,316 nuclei (factor 0.6918),
+  medial habenula 1,998 (0.6955); striatal cholinergic 269 nuclei (1634: 67, 1635: 130, 1636: 72; factor 0.6539),
+  NGFR-negative basal forebrain 217 (1637: 143, 1638: 74; 0.6754), NGFR-positive 283 (1640: 21, 1641: 131, 1642: 131;
+  0.6026), all in cluster 400; PCP2 779.7 nCPM in purkinje_neuron. Next: commit, register this log, full suite.
