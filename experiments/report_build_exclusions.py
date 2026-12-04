@@ -268,11 +268,12 @@ def drug_admission_configs_section(repository_root: Path) -> Section:
         "`excluded_by_curation` before any other test, and the SIDER route skips its events (`--excluded-drug-perturbations`).",
         f"`{REJECTED_SIDER_INDICATIONS_TABLE}` ({len(rejected)} rows): the SIDER route drops these indication rows "
         "(relation relieves) and keeps the same term as an adverse event (`--rejected-indications`).",
-        f"`{ADMITTED_ATC_PREFIXES_TABLE}` ({len(prefixes)} prefixes): a label drug qualifies only with an ATC code under one "
-        f"of them; {len(groups)} anatomical group ({', '.join(groups.atc_prefix)}) and {len(substances)} substances named one by "
+        f"`{ADMITTED_ATC_PREFIXES_TABLE}` ({len(prefixes)} prefixes): a SIDER or OnSIDES drug qualifies only with an ATC code "
+        f"under one of them; {len(groups)} anatomical group ({', '.join(groups.atc_prefix)}) and {len(substances)} substances named one by "
         f"one ({', '.join(f'{name} {code}' for name, code in zip(substances.name, substances.atc_prefix))}). A table built "
         "without the file (v3 and v4) admits group N alone (`NERVOUS_SYSTEM_ATC_PREFIXES`). The list admits; a drug outside "
-        "it is not counted here but under the label routes below (`atc_not_admitted`, `atc_not_nervous_system`).",
+        "it is not counted here but under the label routes below (`atc_not_admitted`, `atc_not_nervous_system`). The rows of "
+        "`configs/curated_label_events.csv` (v5) are added without the ATC test, for drugs whose curated targets have graph nodes.",
     ]
     return section
 
@@ -346,14 +347,15 @@ def central_action_rule_section(repository_root: Path) -> Section:
         f"Kp,uu,brain of at least {DEFAULT_MINIMUM_KPUU_BRAIN}, \"{CENTRAL_ACTION_VERDICTS[1]}\" with a measured value under it, and "
         f"\"{CENTRAL_ACTION_VERDICTS[2]}\" with no measured value at all, which the script calls \"a gap in the exposure tables and not a "
         "finding about the drug\".",
-        "What the build does with a verdict: nothing. No build code reads the table or its verdicts, the script is not a step "
-        "of `scripts/rebuild_data_layer.sh`, and its page says \"Nothing is applied by this script\". The rule is an admission "
-        "rule for drugs the nervous-system filter left out and \"is not proposed as a filter on the drugs already in\". A drug "
-        f"enters the perturbation set only through the label routes below: an ATC code under a prefix of `{ADMITTED_ATC_PREFIXES_TABLE}` "
-        "(group N, or a substance named there one by one under rule 14 by decision 9.117's wiring) and a mechanism target in "
-        f"the graph. So a drug whose verdict is \"{CENTRAL_ACTION_VERDICTS[2]}\" and that is not already admitted is not admitted by the "
-        "rule, and is in the perturbation set only if its ATC code falls under a listed prefix; one already admitted with "
-        "that verdict stays in. No drug is removed from the set for want of a measured Kp,uu,brain.",
+        "What the build does with a verdict: nothing. No step of the build reads the table or its verdicts, the script is not "
+        "a step of `scripts/rebuild_data_layer.sh`, and its page says \"Nothing is applied by this script\". The rule is an "
+        "admission rule for drugs the nervous-system filter left out and \"is not proposed as a filter on the drugs already in\". "
+        "A drug enters the perturbation set only through the label routes below: an ATC code under a prefix of "
+        f"`{ADMITTED_ATC_PREFIXES_TABLE}` (group N, or a substance named there one by one under rule 14 by decision 9.117's "
+        "wiring) and a mechanism target in the graph, or (v5) hand-curated rows of `configs/curated_label_events.csv`. So a "
+        f"drug whose verdict is \"{CENTRAL_ACTION_VERDICTS[2]}\" and that is not already admitted is not admitted by the rule, "
+        "and is in the perturbation set only if its ATC code falls under a listed prefix or curated rows name it; one already "
+        "admitted with that verdict stays in. No drug is removed from the set for want of a measured Kp,uu,brain.",
     ]
     if passages:
         section.notes.append(f"The table is stale. Every count in this section is read from the table as committed, before the corrections "
@@ -457,6 +459,8 @@ ASSEMBLER_GAPS = (
     "not a graph gene is skipped with no count.",
     "Open Targets statements (`--open-targets-scoped-rows`): a statement that joins no perturbation already carrying a "
     "positive report is not appended; the count appended is printed to the build log, not written to the summary.",
+    "Curated label rows (`curated_label_events.curated_label_reports`, `--curated-label-events`, v5): a row whose drug has "
+    "no graph node is dropped with no count; the summary counts the rows of the file, not the rows that land.",
 )
 
 
