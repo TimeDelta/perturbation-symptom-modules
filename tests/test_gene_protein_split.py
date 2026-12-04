@@ -1,7 +1,8 @@
 """Tests: the gene and protein split (graph/gene_protein_split.py, docs/gene_protein_split.md) reroutes every relation
 onto the protein nodes except the target end of transcription, gives genes of one shared UniProt entry one protein node
 and a gene with several entries one protein node per group of entries the data tell apart (edge ends going to the
-groups their source names) or one node for all of them, resolves renamed symbols, leaves genes without an entry as they
+groups their source names, an OmniPath row matched to the edge the graph build re-signed or retyped from it) or one node
+for all of them, resolves renamed symbols, leaves genes without an entry as they
 were, keeps
 the gene brain expression block and expression columns on the genes and puts the protein block on the protein nodes,
 makes the loader seed a drug's proteins and a knockout's gene with the leakage groups of the merged graph, widens seed
@@ -13,9 +14,11 @@ import numpy as np
 import pandas as pd
 import torch
 
+from experiments.build_gene_protein_split import edge_end_records, omnipath_relations_of_member_pair
 from experiments.run_main_model import rewiring_fixed_relations
 from mechanistic_pathway_learning.evaluation.experiment_data import GENE_TO_PROTEIN_FILE, load_experiment_data
 from mechanistic_pathway_learning.evaluation.negative_controls import fast_degree_preserving_rewiring
+from mechanistic_pathway_learning.graph.build_physiology_graph import relations_a_built_edge_may_carry
 from mechanistic_pathway_learning.graph.gene_protein_split import (
     ENCODES_RELATION,
     PROTEIN_NODE_TYPE,
@@ -178,6 +181,63 @@ def test_interaction_rows_name_the_entry_of_each_end_and_both_directions_of_bind
                      ("GENE:M", "GENE:D", "binds", "OmniPath", "source"): {"PM2"},
                      ("GENE:D", "GENE:M", "binds", "OmniPath", "target"): {"PM2"},
                      ("GENE:D", "GENE:M", "inhibits", "OmniPath", "target"): {"PM1"}}
+
+
+def test_an_edge_the_build_retyped_or_resigned_at_a_gene_with_two_entries_goes_to_the_entry_its_row_names() -> None:
+    """Before 4 December 2026 the split keyed an OmniPath row by the relation the row states alone, so an edge the
+    graph build retyped (decisions 9.86 and 9.97) or re-signed (decision 9.10(a)) matched no row, and its end at a gene
+    with several entries went to every protein node of the gene. Here GNAS has two entries, told apart by two ChEMBL
+    targets; a row naming P63092 states that GNAS activates ADCY5, which the build types g_alpha_regulates_effector, and
+    a row naming Q5JWF2 states that GNAS activates X, which a (toy) curated override re-signs to inhibits."""
+    uniprot = pd.DataFrame({"Entry": ["P63092", "Q5JWF2", "O95622", "PX"], "Gene Names (primary)": ["GNAS", "GNAS", "ADCY5", "X"]})
+    entries = entries_of_gene_symbol(uniprot)
+    nodes = pd.DataFrame({"node_id": ["GENE:GNAS", "GENE:ADCY5", "GENE:X"], "node_type": ["gene"] * 3, "gene_symbol": ["GNAS", "ADCY5", "X"],
+                          "is_currency": [False] * 3, "degree": [0] * 3})
+    edges = pd.DataFrame({"source_id": ["GENE:GNAS", "GENE:GNAS"], "target_id": ["GENE:ADCY5", "GENE:X"],
+                          "relation_type": ["g_alpha_regulates_effector", "inhibits"], "sign": [1.0, -1.0], "evidence_source": ["OmniPath", "OmniPath"]})
+    rows = [{"source": "P63092", "target": "O95622", "source_genesymbol": "GNAS", "target_genesymbol": "ADCY5", "relation": "activates"},
+            {"source": "Q5JWF2", "target": "PX", "source_genesymbol": "GNAS", "target_genesymbol": "X", "relation": "activates"}]
+    overrides = {("GNAS", "X"): ("inhibits", -1.0, "activates", 1.0)}  # (corrected relation and sign, sourced relation and sign)
+    symbol_of_node = dict(zip(nodes.node_id, nodes.gene_symbol))
+
+    def split_with(relations_of_member_pair):
+        named = entries_named_by_interaction_rows(rows, "OmniPath", entries, lambda row: row["relation"], relations_of_member_pair=relations_of_member_pair)
+        records = edge_end_records(edges, named, entries, symbol_of_node)
+        for accession, target in (("P63092", "CHEMBL_T1"), ("Q5JWF2", "CHEMBL_T2")):
+            records.setdefault(accession, set()).add(("ChEMBL target", target))
+        assignment = protein_node_assignment(nodes, uniprot, records_of_entry=records)
+        _, split_edges, _, summary = split_graph(nodes, edges, ["activates", "inhibits", "g_alpha_regulates_effector"], assignment, named)
+        return named, assignment, set(zip(split_edges.source_id, split_edges.target_id, split_edges.relation_type)), summary
+
+    named, assignment, triples, summary = split_with(None)  # as the split did before 4 December 2026
+    assert set(named) == {("GENE:GNAS", "GENE:ADCY5", "activates", "OmniPath", "source"), ("GENE:GNAS", "GENE:X", "activates", "OmniPath", "source")}
+    assert sorted(assignment[assignment.gene_node_id == "GENE:GNAS"].protein_node_id) == ["PROTEIN:GNAS:P63092", "PROTEIN:GNAS:Q5JWF2"]
+    assert {("PROTEIN:GNAS:P63092", "PROTEIN:ADCY5", "g_alpha_regulates_effector"), ("PROTEIN:GNAS:Q5JWF2", "PROTEIN:ADCY5", "g_alpha_regulates_effector"),
+            ("PROTEIN:GNAS:P63092", "PROTEIN:X", "inhibits"), ("PROTEIN:GNAS:Q5JWF2", "PROTEIN:X", "inhibits")} <= triples  # every entry
+    assert summary["edge_ends_at_genes_with_several_proteins"] == {"named_subset": 0, "named_all": 0, "unresolved_all": 2}
+
+    relations = lambda relation, source, target: relations_a_built_edge_may_carry(source, target, relation, overrides)  # noqa: E731
+    named, assignment, triples, summary = split_with(relations)
+    assert named[("GENE:GNAS", "GENE:ADCY5", "g_alpha_regulates_effector", "OmniPath", "source")] == {"P63092"}
+    assert named[("GENE:GNAS", "GENE:X", "inhibits", "OmniPath", "source")] == {"Q5JWF2"}
+    assert sorted(assignment[assignment.gene_node_id == "GENE:GNAS"].protein_node_id) == ["PROTEIN:GNAS:P63092", "PROTEIN:GNAS:Q5JWF2"]
+    assert ("PROTEIN:GNAS:P63092", "PROTEIN:ADCY5", "g_alpha_regulates_effector") in triples
+    assert ("PROTEIN:GNAS:Q5JWF2", "PROTEIN:ADCY5", "g_alpha_regulates_effector") not in triples
+    assert ("PROTEIN:GNAS:Q5JWF2", "PROTEIN:X", "inhibits") in triples and ("PROTEIN:GNAS:P63092", "PROTEIN:X", "inhibits") not in triples
+    assert summary["edge_ends_at_genes_with_several_proteins"] == {"named_subset": 2, "named_all": 0, "unresolved_all": 0}
+
+    # with the tables the graph build reads: the stated, corrected and typed relations, and the stated one alone for a
+    # pair that is neither re-signed nor retyped, so the rows of the other test key exactly as without them
+    of_member_pair = omnipath_relations_of_member_pair()
+    assert of_member_pair("activates", "GNAS", "ADCY5") == ("activates", "g_alpha_regulates_effector")
+    assert of_member_pair("inhibits", "GNG2", "ADCY5") == ("inhibits", "activates", "g_beta_gamma_conditionally_stimulates_effector")
+    assert of_member_pair("activates", "GRK1", "ADRB2") == ("activates", "inhibits")
+    assert of_member_pair("binds", "GNAS", "ADCY5") == ("binds",) and of_member_pair("inhibits", "GNB1", "ADCY1") == ("inhibits",)
+    other_rows = [{"source": "PM1", "target": "PD", "source_genesymbol": "M", "target_genesymbol": "D", "relation": "activates"},
+                  {"source": "COMPLEX:PM2_PTF", "target": "PD", "source_genesymbol": "M_TF", "target_genesymbol": "D", "relation": "binds"}]
+    other_entries = entries_of_gene_symbol(UNIPROT_ENTRIES)
+    assert (entries_named_by_interaction_rows(other_rows, "OmniPath", other_entries, lambda row: row["relation"], relations_of_member_pair=of_member_pair)
+            == entries_named_by_interaction_rows(other_rows, "OmniPath", other_entries, lambda row: row["relation"]))
 
 
 def write_graph(directory: Path, nodes: pd.DataFrame, edges: pd.DataFrame, relations: list[str], assignment: pd.DataFrame | None = None) -> None:

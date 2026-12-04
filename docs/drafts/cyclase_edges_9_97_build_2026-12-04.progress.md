@@ -158,3 +158,44 @@ disk").
     worktree without data/raw): "2715 passed, 53 skipped, 4 warnings in 1327.01s (0:22:07)", exit 0. Then one
     docstring paragraph of `edge_evidence.py` rewrapped (no code change) and the three edge-evidence test files rerun
     (46 passed, 2 skipped). Pass complete; branch `worktree-agent-ad1bb3625b6b60fc4`, not pushed.
+
+## Follow-up: the split's row matching (asked by the coordinator, 4 December 2026)
+
+14. 2026-12-04: asked to fix `experiments/build_gene_protein_split.entries_named_by_sources`, which keys OmniPath rows
+    by `interaction_sign`'s relation, so an edge the build retyped (9.86, 9.97) or re-signed (9.10(a)) matches no
+    row at a gene with several reviewed entries. Plan: one function in build_physiology_graph gives the corrections
+    (overrides, then 9.97's ruled edge) and build_signaling_layer uses it; the split keys each OmniPath member pair under
+    every relation a graph built from the row may carry it with (as stated, as corrected, as corrected and typed), so
+    an edge neither retyped nor re-signed keeps exactly its one key. On disk: no built graph but the v0.4 release
+    (6 October 2026, before 9.10(a) and 9.86), and no UniProt reviewed proteome (`data/raw/uniprot` holds only the
+    manganese cofactor file); fetching the proteome to the scratchpad (`agent_ad1bb_raw/`) with the project's
+    `download_and_pin` for the measurement.
+15. 2026-12-04: built. `build_physiology_graph.corrected_signalling_relation` holds the overrides and 9.97's ruled
+    edge (build_signaling_layer now calls it, counts unchanged); `relations_a_built_edge_may_carry` gives the stated,
+    corrected and typed relations of a member pair; `gene_protein_split.entries_named_by_interaction_rows` takes
+    `relations_of_member_pair` and keys a row under each; `experiments/build_gene_protein_split.py` passes
+    `omnipath_relations_of_member_pair` (new arguments `--curated-edge-sign-overrides`,
+    `--admitted-receptor-g-alpha-coupling`, defaulting to the tables the graph build reads). CollecTRI rows keep their
+    one relation. UniProt reviewed proteome fetched to the scratchpad: release 2026_04, 2026-12-04T21:46:36Z,
+    sha256 2e424af8c40e..., 8,297,806 bytes.
+16. 2026-12-04: measured on the v0.4 release `graph_full` (data/releases/v0.4, 6 October 2026, built before 9.10(a)
+    and 9.86), UniProt 2026_04, the raw OmniPath, CollecTRI, Reactome and ChEMBL files on disk: named keys 1,640 before
+    and 1,698 after; keys matching a graph edge 1,604 and 1,604; 0 matched edge ends changed; 0 genes regrouped; split
+    edges 267,909 before and after, identical. So nothing changes on a graph built before the corrections.
+17. 2026-12-04: built a current base graph from this branch into the scratchpad (`agent_ad1bb_graph_full_2026-12-04`,
+    without HPA, GEO and Siletti, which are not on disk; 245,229 edges; signalling counts: 33 overrides applied, typed
+    707 couples_primary, 110 couples_secondary, 90 g_alpha_regulates_effector, 2 conditional, 1 ruled edge made
+    stimulatory; 580/86/63/2 typed edges after deduplication). Measured: named keys 1,640 and 1,698; keys matching a
+    graph edge 1,541 before and 1,599 after; 58 matched edge ends changed, all at GNAS: 41 couples_primary and 8
+    couples_secondary target ends (receptor to GNAS) and 9 g_alpha_regulates_effector source ends (GNAS to ADCY1 to
+    ADCY9), each from no row matched to all four GNAS entries (O95467, P63092, P84996, Q5JWF2); 0 genes
+    regrouped (genes_with_several_protein_nodes 0 before and after); split edges 257,771 before and after, identical.
+    So on today's graph the fix corrects the records of 58 GNAS ends but routes no edge differently, because the rows
+    name all of GNAS's entries together and no gene of this graph has several protein nodes.
+18. 2026-12-04: test added to `tests/test_gene_protein_split.py` (GNAS with two entries told apart by two ChEMBL
+    targets; a retyped GNAS -> ADCY5 edge and a re-signed GNAS -> X edge go to every protein node without the fix and to
+    the named entry with it; the real tables' relations; keys of untouched rows identical with and without). 9 passed.
+    Not changed: `experiments/check_rebuild_inputs.py` does not list the two tables as inputs of the split outputs
+    (the slice's `graph_split` is not covered by its "neuronal" entry); left to the coordinator.
+19. 2026-12-04: full suite on the uncommitted fix (`set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`):
+    "2716 passed, 53 skipped, 4 warnings in 1055.08s (0:17:35)", exit 0. Committed on the branch, not pushed.

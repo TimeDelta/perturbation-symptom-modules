@@ -16,7 +16,10 @@ HGNC or an accession take their entries' protein descriptors, so a merged twin c
 A gene with several entries gets a protein node per group of entries the data tell apart (mechanistic_pathway_learning/
 graph/gene_protein_split.py, entry_groups_of_gene): the records are the graph's edge ends whose source names some of
 the gene's entries and not all (the accession columns of the OmniPath and CollecTRI files the graph was built from, the
-member accessions of the Reactome entities) and the ChEMBL targets that do the same. An edge end at a split gene goes to
+member accessions of the Reactome entities) and the ChEMBL targets that do the same. An OmniPath row is matched to the
+edge the graph build made of it, whose relation can differ from the one the row states: the build re-signs some edges
+(decision 9.10(a), --curated-edge-sign-overrides) and gives others an edge type of their own (decisions 9.86 and 9.97,
+--admitted-receptor-g-alpha-coupling); before 4 December 2026 such a row matched no edge. An edge end at a split gene goes to
 the groups its source names, and a drug acting on it seeds the groups its ChEMBL target components name. Gene symbols
 no reviewed entry lists are resolved through the HGNC table's previous symbols.
 
@@ -37,7 +40,16 @@ import numpy as np
 import pandas as pd
 
 from mechanistic_pathway_learning.evaluation.experiment_data import GENE_TO_PROTEIN_FILE
-from mechanistic_pathway_learning.graph.build_physiology_graph import interaction_sign
+from mechanistic_pathway_learning.graph.build_physiology_graph import (
+    DEFAULT_ADMITTED_RECEPTOR_G_ALPHA_COUPLING_PATH,
+    DEFAULT_CURATED_EDGE_SIGN_OVERRIDES_PATH,
+    G_BETA_GAMMA_STIMULATION_RULED_EDGES,
+    interaction_sign,
+    load_admitted_receptor_g_alpha_coupling,
+    load_curated_edge_sign_overrides,
+    load_receptor_g_alpha_transducer_roles,
+    relations_a_built_edge_may_carry,
+)
 from mechanistic_pathway_learning.graph.gene_protein_split import (
     ENTRY_SEPARATOR,
     PROTEIN_DESCRIPTOR_FLAG,
@@ -74,15 +86,34 @@ def refuse_existing(path: Path, overwrite: bool) -> None:
         raise SystemExit(f"{path} exists; a split is written to a new place (pass --overwrite only when no job reads it)")
 
 
+def omnipath_relations_of_member_pair(curated_edge_sign_overrides_path: Path | None = DEFAULT_CURATED_EDGE_SIGN_OVERRIDES_PATH,
+                                      admitted_receptor_g_alpha_coupling_path: Path | None = DEFAULT_ADMITTED_RECEPTOR_G_ALPHA_COUPLING_PATH):
+    """relations_of_member_pair for the OmniPath rows: every relation build_physiology_graph can give the edge a row
+    states between two members (relations_a_built_edge_may_carry), read with the tables the graph build reads by
+    default: the curated sign overrides (decision 9.10(a)), decision 9.97's ruled G beta gamma edge and the admitted
+    receptor-to-G-alpha coupling whose transducer roles type the coupling edges (decision 9.86). Before 4 December 2026
+    the split keyed OmniPath rows by the stated relation alone, so the ends of the edges those rules re-sign or retype
+    at a gene with several entries (GNAS among the G-alpha-to-cyclase edges) matched no row."""
+    overrides = load_curated_edge_sign_overrides(curated_edge_sign_overrides_path)
+    _, annotated_receptors = load_admitted_receptor_g_alpha_coupling(admitted_receptor_g_alpha_coupling_path)
+    roles = load_receptor_g_alpha_transducer_roles(admitted_receptor_g_alpha_coupling_path)
+    return lambda relation, source, target: relations_a_built_edge_may_carry(source, target, relation, overrides, G_BETA_GAMMA_STIMULATION_RULED_EDGES,
+                                                                              roles, annotated_receptors)
+
+
 def entries_named_by_sources(edges: pd.DataFrame, entries_of_symbol: dict[str, list[str]], omnipath_path: Path, collectri_path: Path,
-                             reactome_directory: Path) -> dict[tuple[str, str, str, str, str], set[str]]:
-    """split_graph's named_entries from the raw files the graph was built from (only ends at genes with several entries)."""
+                             reactome_directory: Path, omnipath_relations=None) -> dict[tuple[str, str, str, str, str], set[str]]:
+    """split_graph's named_entries from the raw files the graph was built from (only ends at genes with several entries).
+    omnipath_relations is relations_of_member_pair for the OmniPath rows (omnipath_relations_of_member_pair); None keys
+    each row by the relation it states alone, which is what the split did before 4 December 2026."""
     named: dict[tuple[str, str, str, str, str], set[str]] = {}
-    for path, evidence_source, relation_of_row in ((omnipath_path, "OmniPath", lambda row: interaction_sign(row)[0]),
-                                                   (collectri_path, "CollecTRI", lambda row: "regulates_transcription_of")):
+    for path, evidence_source, relation_of_row, relations_of_member_pair in (
+            (omnipath_path, "OmniPath", lambda row: interaction_sign(row)[0], omnipath_relations),
+            (collectri_path, "CollecTRI", lambda row: "regulates_transcription_of", None)):
         if path.exists():
             with open(path, encoding="utf-8") as handle:
-                named.update(entries_named_by_interaction_rows(csv.DictReader(handle, delimiter="\t"), evidence_source, entries_of_symbol, relation_of_row))
+                named.update(entries_named_by_interaction_rows(csv.DictReader(handle, delimiter="\t"), evidence_source, entries_of_symbol, relation_of_row,
+                                                               relations_of_member_pair=relations_of_member_pair))
     member_edges = edges[(edges.relation_type == REACTOME_MEMBER_RELATION) & edges.target_id.astype(str).str.startswith(REACTOME_ENTITY_PREFIX)]
     # a graph with Reactome member edges needs the release they came from; before 4 November 2026 a missing directory
     # skipped this silently and the split lost Reactome's entry names
@@ -171,6 +202,10 @@ def main() -> None:
     parser.add_argument("--cell-class-weights", type=source_and_destination, action="append", default=[])
     parser.add_argument("--merged-descriptor-table", type=source_and_destination, action="append", default=[],
                         help="source:destination; a merged-graph copy with the protein descriptors of the resolved genes filled")
+    parser.add_argument("--curated-edge-sign-overrides", type=Path, default=DEFAULT_CURATED_EDGE_SIGN_OVERRIDES_PATH,
+                        help="the sign overrides the graph build applied (decision 9.10a), so an OmniPath row is matched to the edge the build re-signed")
+    parser.add_argument("--admitted-receptor-g-alpha-coupling", type=Path, default=DEFAULT_ADMITTED_RECEPTOR_G_ALPHA_COUPLING_PATH,
+                        help="the coupling table whose transducer roles typed the coupling edges (decision 9.86), so an OmniPath row is matched to the retyped edge")
     parser.add_argument("--overwrite", action="store_true")
     arguments = parser.parse_args()
 
@@ -188,7 +223,8 @@ def main() -> None:
     resolved, how_resolved = resolve_entries_of_gene_symbols(set(symbol_of_node.values()), uniprot_entries, hgnc_table)
     entries_of_symbol = {**entries_of_gene_symbol(uniprot_entries), **{symbol: entries for symbol, entries in resolved.items() if entries}}
     drug_target_entries, conflicting_drug_target_genes = drug_target_entries_from_chembl(arguments.chembl_targets, entries_of_symbol)
-    named_entries = entries_named_by_sources(edges, entries_of_symbol, arguments.omnipath_interactions, arguments.collectri_interactions, arguments.reactome_dir)
+    named_entries = entries_named_by_sources(edges, entries_of_symbol, arguments.omnipath_interactions, arguments.collectri_interactions, arguments.reactome_dir,
+                                             omnipath_relations_of_member_pair(arguments.curated_edge_sign_overrides, arguments.admitted_receptor_g_alpha_coupling))
     records_of_entry = edge_end_records(edges, named_entries, entries_of_symbol, symbol_of_node)
     for accession, records in chembl_target_records(arguments.chembl_targets, entries_of_symbol).items():
         records_of_entry.setdefault(accession, set()).update(records)

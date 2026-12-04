@@ -441,6 +441,58 @@ def typed_coupling_relation(source_symbol: str, target_symbol: str, relation: st
     return relation
 
 
+def corrected_signalling_relation(source_symbol: str, target_symbol: str, relation: str, sign: float,
+                                  curated_sign_overrides: dict[tuple[str, str], tuple[str, float, str, float]] | None = None,
+                                  g_beta_gamma_stimulation_ruled_edges: dict[tuple[str, str], tuple[str, float]] | None = None,
+                                  ) -> tuple[str, float, str, str]:
+    """The relation and sign build_signaling_layer gives the edge between two members of an OmniPath row that states
+    (relation, sign), before the coupling filter and the edge types: first the curated sign override of the pair
+    (decision 9.10(a)), applied only while the row states the override's sourced value, then decision 9.97's ruled
+    G beta gamma stimulation, applied only while the relation so far is the one the ruling is keyed to. The last two
+    values say what happened to each: "applied", "skipped" (the pair has one and the row no longer states its sourced
+    value) or "" (the pair has none), which build_signaling_layer counts. The gene and protein split
+    (experiments/build_gene_protein_split.py) reads it too, so that it matches a row to the edge the build made of it."""
+    relation_now, sign_now, override_outcome, ruled_outcome = relation, sign, "", ""
+    override = (curated_sign_overrides or {}).get((source_symbol, target_symbol))
+    if override is not None:
+        corrected_relation, corrected_sign, sourced_relation, sourced_sign = override
+        if (relation, sign) == (sourced_relation, sourced_sign):
+            relation_now, sign_now, override_outcome = corrected_relation, corrected_sign, "applied"
+        else:
+            override_outcome = "skipped"
+    ruled = (g_beta_gamma_stimulation_ruled_edges or {}).get((source_symbol, target_symbol))
+    if ruled is not None:
+        if (relation_now, sign_now) == ruled:
+            relation_now, sign_now, ruled_outcome = "activates", 1.0, "applied"
+        else:
+            ruled_outcome = "skipped"
+    return relation_now, sign_now, override_outcome, ruled_outcome
+
+
+SIGN_OF_STATED_RELATION = {"activates": 1.0, "inhibits": -1.0, "binds": 0.0}  # interaction_sign's three outcomes
+
+
+def relations_a_built_edge_may_carry(source_symbol: str, target_symbol: str, relation: str,
+                                     curated_sign_overrides: dict[tuple[str, str], tuple[str, float, str, float]] | None = None,
+                                     g_beta_gamma_stimulation_ruled_edges: dict[tuple[str, str], tuple[str, float]] | None = None,
+                                     transducer_role_of_pair: dict[tuple[str, str], str] | None = None,
+                                     annotated_receptors: set[str] | None = None) -> tuple[str, ...]:
+    """Every relation an edge built from an OmniPath row that states `relation` (interaction_sign's) between two members
+    can carry in a graph of this project: the relation as stated (a graph built before the corrections, such as the
+    v0.4 release of 6 October 2026), as corrected (corrected_signalling_relation: the ablation without the edge types),
+    and as corrected and typed (typed_coupling_relation, what build_physiology_graph builds by default). For an edge
+    that is neither re-signed nor retyped the three are one relation, so it is returned alone. The gene and protein
+    split keys a row's entries under each, since the graph's edge does not record which build made it. In a graph built
+    with the corrections, with or without the edge types, a key under a relation that build did not make matches no
+    edge, because the build re-signs or types every row of the pair that states the same value; in a graph built before
+    them, a corrected or typed key could meet an edge that another row of the same pair states in that relation, and
+    would add this row's entries to that edge's end."""
+    corrected, corrected_sign, _, _ = corrected_signalling_relation(source_symbol, target_symbol, relation, SIGN_OF_STATED_RELATION[relation],
+                                                                    curated_sign_overrides, g_beta_gamma_stimulation_ruled_edges)
+    typed = typed_coupling_relation(source_symbol, target_symbol, corrected, corrected_sign, transducer_role_of_pair or {}, annotated_receptors or set())
+    return tuple(dict.fromkeys((relation, corrected, typed)))
+
+
 def add_gene_nodes(nodes: pd.DataFrame, symbols: set[str]) -> pd.DataFrame:
     existing = set(nodes.node_id)
     new_rows = [{"node_id": gene_node_id(symbol), "node_type": "gene", "display_name": symbol, "gene_symbol": symbol, "in_metabolic_layer": False, "degree": 0}
@@ -499,24 +551,18 @@ def build_signaling_layer(nodes: pd.DataFrame, interactions_path: Path,
                 for target in targets:
                     if source == target:
                         continue
-                    relation_for_this_edge, sign_for_this_edge = relation, sign
-                    override = overrides.get((source, target))
-                    if override is not None:
-                        corrected_relation, corrected_sign, sourced_relation, sourced_sign = override
-                        if (relation, sign) == (sourced_relation, sourced_sign):
-                            relation_for_this_edge, sign_for_this_edge = corrected_relation, corrected_sign
-                            override_counts["edges_corrected"] += 1
-                            override_keys_that_matched.add((source, target))
-                        else:
-                            override_counts["overrides_skipped_because_the_source_no_longer_agrees"] += 1
-                    ruled = ruled_stimulations.get((source, target))
-                    if ruled is not None:
-                        if (relation_for_this_edge, sign_for_this_edge) == ruled:
-                            relation_for_this_edge, sign_for_this_edge = "activates", 1.0
-                            override_counts["g_beta_gamma_edges_made_stimulatory"] += 1
-                            ruled_keys_that_matched.add((source, target))
-                        else:
-                            override_counts["g_beta_gamma_ruled_edges_skipped_because_the_source_no_longer_agrees"] += 1
+                    relation_for_this_edge, sign_for_this_edge, override_outcome, ruled_outcome = corrected_signalling_relation(
+                        source, target, relation, sign, overrides, ruled_stimulations)
+                    if override_outcome == "applied":
+                        override_counts["edges_corrected"] += 1
+                        override_keys_that_matched.add((source, target))
+                    elif override_outcome == "skipped":
+                        override_counts["overrides_skipped_because_the_source_no_longer_agrees"] += 1
+                    if ruled_outcome == "applied":
+                        override_counts["g_beta_gamma_edges_made_stimulatory"] += 1
+                        ruled_keys_that_matched.add((source, target))
+                    elif ruled_outcome == "skipped":
+                        override_counts["g_beta_gamma_ruled_edges_skipped_because_the_source_no_longer_agrees"] += 1
                     if receptor_g_alpha_edge_is_dropped(source, target, sign_for_this_edge, admitted_pairs, annotated_receptors):
                         override_counts["receptor_g_alpha_edges_dropped_as_unlisted"] += 1
                         continue

@@ -82,26 +82,34 @@ def interaction_members(symbol_field: str, accession_field: str, entries_of_symb
 
 
 def entries_named_by_interaction_rows(rows, evidence_source: str, entries_of_symbol: dict[str, list[str]], relation_of_row,
-                                      gene_node_prefix: str = "GENE:") -> dict[tuple[str, str, str, str, str], set[str]]:
+                                      gene_node_prefix: str = "GENE:", relations_of_member_pair=None) -> dict[tuple[str, str, str, str, str], set[str]]:
     """For OmniPath-format rows (source, target, source_genesymbol, target_genesymbol): the accessions each graph edge's
     rows name at an end whose gene has several entries, keyed as split_graph's named_entries. relation_of_row gives the
-    relation build_physiology_graph makes of a row; binds edges exist in both directions, as it builds them."""
+    relation the row states. relations_of_member_pair(relation, source symbol, target symbol), when given, gives every
+    relation the build can make of that statement between two members, since the build re-signs some edges (decision
+    9.10(a)) and gives others an edge type of their own (decisions 9.86 and 9.97) after reading the row; the row's
+    entries are keyed under each, so the edge is found whichever relation it carries. Without it, and for every member
+    pair the build neither re-signs nor retypes, the key is the stated relation alone, as it was before 4 December 2026,
+    when a retyped or re-signed edge matched no row and its end at a gene with several entries went to every protein
+    node of the gene. binds edges exist in both directions, as the build makes them."""
     named: dict[tuple[str, str, str, str, str], set[str]] = defaultdict(set)
     for row in rows:
-        relation = relation_of_row(row)
+        stated = relation_of_row(row)
         for source, source_accession in interaction_members(row["source_genesymbol"], row["source"], entries_of_symbol):
             for target, target_accession in interaction_members(row["target_genesymbol"], row["target"], entries_of_symbol):
                 if source == target:
                     continue
-                directions = [(source, source_accession, target, target_accession)]
-                if relation == "binds":
-                    directions.append((target, target_accession, source, source_accession))
-                for first, first_accession, second, second_accession in directions:
-                    key = (gene_node_prefix + first, gene_node_prefix + second, relation, evidence_source)
-                    if first_accession and len(entries_of_symbol.get(first, [])) > 1:
-                        named[(*key, "source")].add(first_accession)
-                    if second_accession and len(entries_of_symbol.get(second, [])) > 1:
-                        named[(*key, "target")].add(second_accession)
+                relations = relations_of_member_pair(stated, source, target) if relations_of_member_pair is not None else (stated,)
+                for relation in relations:
+                    directions = [(source, source_accession, target, target_accession)]
+                    if relation == "binds":
+                        directions.append((target, target_accession, source, source_accession))
+                    for first, first_accession, second, second_accession in directions:
+                        key = (gene_node_prefix + first, gene_node_prefix + second, relation, evidence_source)
+                        if first_accession and len(entries_of_symbol.get(first, [])) > 1:
+                            named[(*key, "source")].add(first_accession)
+                        if second_accession and len(entries_of_symbol.get(second, [])) > 1:
+                            named[(*key, "target")].add(second_accession)
     return dict(named)
 
 
