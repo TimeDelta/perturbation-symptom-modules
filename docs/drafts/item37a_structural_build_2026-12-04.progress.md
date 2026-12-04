@@ -118,3 +118,12 @@ Against 37a as registered (the registration governs over the inventory):
   `MAR05433` are Human-GEM's four genes each (if not, the build stops). Weight count changes at `VM_c` under
   `pores_and_clamped_pools`: Nax adds one NALCN-class unit; `MAR05433`'s one potassium unit becomes two;
   `MAR06534`'s one chloride unit moves to its pore node and the carrier node takes none.
+- 2026-12-04, step 5. Step 4 committed as `f7c79ba`. The first full suite, at `f7c79ba`, failed 9: the five study-sheet
+  diagram and passage stamps, and four index checks because the log matched no topic in
+  `experiments/generate_docs_index.py`. Fixed in `3085ac4`, which files the log under "The physiology graph" and corrects
+  `docs/membrane_potential_constants.md`, which said the NALCN class reaches `MAR_SODIUM_LEAK` "until 37a's split of
+  SCN7A out of it is built". The pages were regenerated in `e789337`. The second full suite, at `e789337`:
+  `5 failed, 2724 passed, 51 skipped, 4 warnings in 1308.56s (0:21:48)`. The five failures are the stamps of
+  7d950678-d77c, 88631e83-33d4, 236f9823-56fb and a7538790-dcbd, and of passage mtp7zsmsxgy.37074, which
+  `graph/membrane_potential.py` and `graph/reactome_import.py` changed. They are left to the session that started
+  this build. Nothing is pushed.
