@@ -1,0 +1,69 @@
+# Build log: the structural parts of amendment item 37a (4 December 2026)
+
+The working log of the engineering session that builds the structural parts of amendment item 37a
+(`docs/preregistration.md`, item 37a) into the `pores_and_clamped_pools` path of the membrane-potential build. Kept
+under the owner's rule of 18 November 2026 that a pass keeps its work on disk; appended after every read, build step
+and test run. Engineering only: interpreting a source is research and is not done here. The population weights wait on
+value `[P 1]` (the same-pore table and the population list), which is not filled, so no weight that needs it is
+changed. Where 37a leaves a structural choice open, or a piece depends on an `[R n]` or `[P n]`, the piece is stopped
+and listed, not built.
+
+Worktree `.claude/worktrees/agent-abd4b2171043eaba3`, branch `worktree-agent-abd4b2171043eaba3`, started from `main`
+at `5461e1d`. Not pushed. Another agent is switching the registered `membrane_potential_build` to
+`pores_and_clamped_pools` (decision 9.112) in `configs/registered_rules.json` and `scripts/rebuild_data_layer.sh`;
+this session does not edit those two files, nor `docs/open_decisions.md`, `docs/preregistration.md` or the study
+sheet.
+
+## Log
+
+- 2026-12-04, step 1. Read item 37a of `docs/preregistration.md` (lines 2835 to 2873) and the 37a section of
+  `docs/drafts/item37_pass_checks_for_the_owner_2026-11-28.md` (lines 24 to 110): [P 1] is not filled; the checks
+  leave open ANO1/ANO2 (three populations or two), the kainate editing direction's reaction, TRPV5/TRPV6, Kir6.1's
+  reason, K_ATP co-assembly, and 47 against 52 populations. Next: read the code the inventory names
+  (`mechanistic_pathway_learning/graph/membrane_potential.py`, `experiments/build_neuronal_graph_variant.py`,
+  `mechanistic_pathway_learning/graph/reactome_import.py`).
+- 2026-12-04, step 2. Read the code: `mechanistic_pathway_learning/graph/membrane_potential.py` (the class table,
+  `MIXED_PORE_GENE_PREFIXES`, and the comment at lines 410-446 on the first-catalyst choice and SCN7A),
+  `mechanistic_pathway_learning/graph/reactome_import.py` (`import_reactome_layer`; the class choice is at lines
+  694-696, `next(... for gene in sorted(catalyst_genes) ...)`), `experiments/build_neuronal_graph_variant.py`
+  (`REACTOME_ENTITY_MEMBERS_REMOVED`, its "Owed and not here" comment at lines 127-129, `CURATED_REACTIONS`),
+  `tests/test_reactome_import.py` and `tests/test_mixed_pore_weights.py`; the rulings draft
+  `docs/item37_rulings_draft_2026-11-13.md` sections 1 to 12; the 37a check record
+  `docs/records/2026-11/item37a_pass_check_2026-11-28.md` sections 1 to 3. Found: no Reactome export and no built
+  graph are on this machine (`data/raw` holds no `reactome` directory; no `graph_*` directory exists), and the check
+  record says Reactome's content service refused the reader by its robots file on 28 November 2026, with the owner's
+  word on a build-time fetch still asked for. So no Reactome entity id that the repository does not already record can
+  be read here, and nothing can be measured on v5. Human-GEM is on disk: `MAR06534` is catalysed by SLC26A2, SLC26A7,
+  SLC26A8 and SLC26A9 (1 Cl- in, 2 HCO3- out), and `MAR05433` (K+ out) by (ABCC8 and KCNJ8) or (ABCC9 and KCNJ8) or
+  (ABCC8 and KCNJ11) or (ABCC9 and KCNJ11), both read from `data/raw/Human-GEM/model/Human-GEM.xml` and `genes.tsv`
+  and matching the record's section 2.2. Next: write the plan below and start on the class rule.
+
+### Plan, 4 December 2026 (step 2)
+
+Against 37a as registered (the registration governs over the inventory):
+
+- 37a (i), build: the class choice by the first catalyst in sorted order is replaced by the set of classes the
+  catalysts assemble, read from the existing gene-to-class table (`MIXED_PORE_GENE_PREFIXES`, checked by a Fable pass
+  on 9 November 2026). One class: the reaction takes it, which is what the sorted choice gave whenever one class was
+  present. Two or more with no split row: no conductance edge, and the reaction is listed in the summary (the
+  existing pattern for a pore the build cannot classify), never one class picked by order. Recorded as a limit: a
+  class "assembles" here when one of its subunits is a catalyst; an obligate-partner test (GluN1 with a GluN2) is not
+  in 37a and no table of defining subunits exists, so it is listed as open, not built.
+- 37a (ii), build the mechanism: a split table (`reaction_splits`) whose rows name each population node and the
+  catalysts that assemble it, applied under `pores_and_clamped_pools` alone. Built for reactions catalysed by gene
+  nodes directly (curated and Human-GEM). Stopped for Reactome reactions, whose catalysis runs through an entity node
+  that binding reactions form: 37a does not say whether a split node takes child entities, direct gene catalysis or
+  the parent entity, nor what happens to the binding route, and the entity structure is on the export this machine
+  does not hold.
+- 37a (v), rows built: SCN7A out of `MAR_SODIUM_LEAK` (curated); `MAR06534` into a chloride pore node and the carrier
+  node; `MAR05433`'s Kir6.1 and Kir6.2 populations (Human-GEM). The anoctamin removal from `RCT_2684901` by a
+  reaction-keyed table resolved to the catalyst entity at import time, refusing when that entity is used by any other
+  reaction. Stopped: the alpha-7 split of `RCT_629595`, the TRP split of `RCT_3295579`, ANO1, ANO2 and ANO6 as three
+  populations, the two Reactome K_ATP reactions (Reactome entity splits, above; the TRP populations are the
+  population list, `[P 1]`; CHRNA7's override is a curated value, research); the six Kir2, Kir4 and Kir5 genes
+  (neither the genes nor the GIRK entity is recorded in the repository).
+- 37a (vi), build: SLC26A8 and SLC26A2 excluded from the pore test as carriers by functional description, under
+  `pores_and_clamped_pools`.
+- Weights: every node keeps the build's per-node rule (one unit of its class or ion); a node a split adds takes that
+  rule too, and the merging of units across the reactions of one population (the same-pore table, 37a (iv) and
+  (vii)) waits on `[P 1]`, marked in code. Nothing applies under the other three builds.
