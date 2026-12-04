@@ -1571,6 +1571,18 @@
       "recorded": "2026-12-04",
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_siletti_monotone_2026-12-04.md"
+    },
+    "docs/records/2026-12/hpa_per_cluster_file_licence_2026-12-04.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "a Fable pass verifying the licence of HPA's per-cluster file rna_single_nuclei_brain_cluster.tsv.zip (version 26.0), asked for by the owner on 4 December 2026: HPA's CC BY 4.0 covers it as it covers the other downloads, the third-party data inside it is the Siletti atlas as HPA downloaded it from CZ CELLxGENE (CC BY 4.0, attribution to Siletti et al. 2023), what was not verified and the routes tried, and a proposed row for docs/data_sources.md; no table, script or decision is edited"
+    },
+    "docs/records/2026-12/hpa_per_cluster_file_licence_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_per_cluster_file_licence_2026-12-04.md"
     }
   }
 }
