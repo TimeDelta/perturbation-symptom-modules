@@ -784,7 +784,10 @@ def test_the_member_removals_of_amendment_37a_are_the_ruled_rows_and_no_others()
     (docs/item37_rulings_draft_2026-11-13.md, the appendix and section 5). (iii): the muscle-type nicotinic subunits
     leave the six neuronal entities a Fable pass of 13 November 2026 found them in, and CHRNB1, a member of no entity,
     has no row. (v): TRPC4AP, TRPV5 and TRPV6 leave the plasma-membrane TRP set beside the mucolipins of decision 9.75.
-    The anoctamins and the six Kir genes of (v) are owed and not here, so this test changes when they are added."""
+    The seven anoctamins of (v) are not rows of this table: since 4 December 2026 they are
+    REACTOME_REACTION_CATALYSTS_REMOVED, keyed by RCT_2684901 because the repository records no id for its catalyst
+    entity (tests/test_item37a_structure.py). The six Kir genes of (v) are owed and not here, so this test changes when
+    they are added."""
     from experiments.build_neuronal_graph_variant import REACTOME_ENTITY_MEMBERS_REMOVED
 
     muscle_subunit_rows = ({("CHRNA1", entity) for entity in ("RCTE_629600", "RCTE_629592", "RCTE_629586", "RCTE_629581")}
@@ -798,7 +801,7 @@ def test_the_member_removals_of_amendment_37a_are_the_ruled_rows_and_no_others()
         "each row's reason names where its ruling and sources are recorded"
     genes_removed = {gene for gene, _ in REACTOME_ENTITY_MEMBERS_REMOVED}
     assert "CHRNB1" not in genes_removed
-    assert not any(gene.startswith(("ANO", "KCNJ")) for gene in genes_removed), "the anoctamin and Kir rows are owed"
+    assert not any(gene.startswith(("ANO", "KCNJ")) for gene in genes_removed), "the anoctamins are keyed by reaction; the Kir rows are owed"
 
 
 def test_a_release_directory_without_exports_is_refused(tmp_path):

@@ -411,12 +411,13 @@ def mixed_pore_weight_millivolts(permeability: dict[str, float]) -> float:
 # applies the owner's ruling the filing decides no weight.** The alpha1 and beta1 subunits assemble the MUSCLE
 # receptor (UniProt P02708 and P11230, "Pentamer of two alpha chains, and one each of the beta, delta, and gamma (in
 # immature muscle) or epsilon (in mature muscle) chains"; the Concise Guide's junctional stoichiometry
-# "(alpha1)2beta1deltaepsilon"). graph/reactome_import.py still gives a reaction the class of its first catalyst gene
-# in sorted order, and Reactome's nicotinic entities mix muscle and neuronal subunits. Measured on the v5 graph,
-# 9 November 2026: RCT_622326 and RCT_629595 were each decided by CHRNA1 while every other member of each is
-# neuronal, so moving CHRNA1 then would have flipped two overwhelmingly neuronal reactions to the muscle weight on an
-# alphabetical accident; and "nicotinic, muscle" was selected by no v5 reaction either way, since CHRND, CHRNE and
-# CHRNG occur only in RCT_622325, where CHRNA3 sorts first. CHRNB1 catalyses nothing in v5.
+# "(alpha1)2beta1deltaepsilon"). What every build before 4 December 2026 did, as history: graph/reactome_import.py
+# gave a reaction the class of its first catalyst gene in sorted order, and Reactome's nicotinic entities mix muscle
+# and neuronal subunits. Measured on the v5 graph, 9 November 2026: RCT_622326 and RCT_629595 were each decided by
+# CHRNA1 while every other member of each is neuronal, so moving CHRNA1 then would have flipped two overwhelmingly
+# neuronal reactions to the muscle weight on an alphabetical accident; and "nicotinic, muscle" was selected by no v5
+# reaction either way, since CHRND, CHRNE and CHRNG occur only in RCT_622325, where CHRNA3 sorts first. CHRNB1
+# catalyses nothing in v5.
 #
 # Until 27 November 2026 this comment said the repair was the owner's to make. The owner made it on 13 November 2026,
 # registered as amendment item 37a (iii): the muscle-type receptor sits on no central cell class, is not added, and
@@ -425,9 +426,11 @@ def mixed_pore_weight_millivolts(permeability: dict[str, float]) -> float:
 # RCTE_629581 and CHRND, CHRNE and CHRNG out of RCTE_629590 and RCTE_629576, the six entities a Fable pass of
 # 13 November 2026 found them in (docs/item37_rulings_draft_2026-11-13.md, appendix); CHRNB1 is a member of none. So
 # on a build that applies the removals CHRNA1 decides neither RCT_622326 nor RCT_629595, and no reaction of those
-# entities takes its class from a muscle subunit. The filing above is left as it was: moving CHRNA1 and CHRNB1 to
-# "nicotinic, muscle" would change no reaction of that build, the ruling does not settle it, and the rule that
-# replaces the first-catalyst choice, 37a (i)'s classes by assembly, is registered and not built.
+# entities takes its class from a muscle subunit. Since 4 December 2026 the first-catalyst choice is replaced by 37a
+# (i)'s classes by assembly (mixed_pore_classes_assembled below), under which a reaction holding CHRNA1 beside a
+# muscle subunit assembles two classes and takes no class by order. The filing above is left as it was: moving
+# CHRNA1 and CHRNB1 to "nicotinic, muscle" would change no reaction of a build that applies the removals, and the
+# ruling does not settle it.
 #
 # The delta glutamate receptors (GRID1, GRID2) are absent, and that absence stands, but the reason once given for it
 # does not: whether GluD conducts is **contested**. Against: the Concise Guide, "They do not form a functional
@@ -442,8 +445,11 @@ def mixed_pore_weight_millivolts(permeability: dict[str, float]) -> float:
 # takes the NALCN class through the curated reaction MAR_SODIUM_LEAK it shares with NALCN, which is consistent with
 # Noland et al. 2022 (PMC8931054) finding the Nax construct "non-selective among monovalent cations". Since 23 November
 # 2026 that choice is no longer the registered one: amendment item 37a (v) splits SCN7A out of MAR_SODIUM_LEAK as its
-# own population, a different pore from NALCN, with its conductance flagged. That split is not built, so on the current
-# build SCN7A still takes the NALCN class as described here.
+# own population, a different pore from NALCN, with its conductance flagged. The split is built since 4 December 2026,
+# under pores_and_clamped_pools alone (POPULATION_SPLITS in experiments/build_neuronal_graph_variant.py): SCN7A
+# catalyses its own node, MAR_NAX_SODIUM, which matches no prefix below and so is GIVEN the NALCN class by the split's
+# row, the weight it carried inside MAR_SODIUM_LEAK, flagged in the edge's evidence and waiting on [P 1]. Under the
+# other three builds MAR_SODIUM_LEAK is not split.
 NOT_MIXED_PORE_GENES: frozenset[str] = frozenset({"GRINA"})
 
 MIXED_PORE_GENE_PREFIXES: tuple[tuple[str, str], ...] = (
@@ -471,6 +477,30 @@ def mixed_pore_class_of_gene(gene_symbol: str) -> str | None:
         if symbol.startswith(prefix):
             return pore_class
     return None
+
+
+def mixed_pore_classes_assembled(catalyst_genes) -> dict[str, frozenset[str]]:
+    """The mixed-cation pore classes a reaction's catalysts assemble, each with the catalysts that assemble it:
+    amendment item 37a (i), "The classes a reaction can contain are those whose defining subunits can assemble from
+    its catalysts", built on 4 December 2026.
+
+    It replaces the choice graph/reactome_import.py made until then, the class of the first catalyst gene in sorted
+    order, which gave a reaction whose catalysts span two classes whichever class sorted first. The caller now sees
+    every class present: one class is the reaction's class, and two or more are split into one node per class (37a
+    (ii)) or, where no split is built, given no conductance edge and listed, never one picked by order.
+
+    **What "assemble" means here, and its limit.** A class assembles when one of its subunits, by
+    MIXED_PORE_GENE_PREFIXES, is among the catalysts. 37a names no table of the subunits each class needs together,
+    so an obligate partner (a GluN1 beside a GluN2 for NMDA, an alpha beside a beta for a heteromeric nicotinic
+    receptor) is not required: a reaction holding a class's subunits without their partner still assembles it. That
+    test is open and not built.
+    """
+    assembled: dict[str, set[str]] = {}
+    for gene in catalyst_genes:
+        pore_class = mixed_pore_class_of_gene(gene)
+        if pore_class is not None:
+            assembled.setdefault(pore_class, set()).add(gene)
+    return {pore_class: frozenset(genes) for pore_class, genes in sorted(assembled.items())}
 
 
 def single_ion_pore_conductance_microsiemens_per_square_centimetre(ion: str) -> float:

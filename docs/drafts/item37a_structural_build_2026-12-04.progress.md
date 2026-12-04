@@ -67,3 +67,27 @@ Against 37a as registered (the registration governs over the inventory):
 - Weights: every node keeps the build's per-node rule (one unit of its class or ion); a node a split adds takes that
   rule too, and the merging of units across the reactions of one population (the same-pore table, 37a (iv) and
   (vii)) waits on `[P 1]`, marked in code. Nothing applies under the other three builds.
+- 2026-12-04, step 3. Built, with tests (`tests/test_item37a_structure.py`, 30 tests; the four importer and report
+  test files pass, 153 and 2 skipped):
+  - `graph/membrane_potential.mixed_pore_classes_assembled` (37a (i)); `graph/reactome_import.import_reactome_layer`
+    reads it in place of the sorted first-catalyst choice. A reaction assembling two or more classes with no split row
+    takes no conductance edge and is listed (`pores_assembling_several_classes`); one class beside pore catalysts of
+    no class keeps that class and is listed (`classes_assembled_beside_unclassed_pore_catalysts`). A deleted
+    reaction (one the curated set replaces) is no longer read in the electrical pass, which would otherwise have
+    listed MAR01527 as assembling three classes; its edges were refused before as now, so no graph changes.
+  - `PopulationNode`, `ReactionSplit`, `validate_reaction_splits` and the `reaction_splits` argument (37a (ii), (v)),
+    for curated and Human-GEM reactions; a Reactome row is refused with the reason. A Human-GEM population node takes a
+    copy of the reaction's edges less the catalysis of genes that do not assemble it and, with `ions_kept`, less the
+    participants it does not carry; its gene rule is restricted to the alternatives its catalysts carry out
+    (`restrict_gene_rule`), because the cell-class weights and brain descriptors of a reaction are evaluated from
+    that rule (`graph/brain_expression_weights.node_cell_class_weights`), and its brain expression is the largest
+    over its catalysts, as `propagate_brain_expression_to_reactions` gives a reaction. CHOICE: a population with no
+    class of its own (Nax) is given a class by its row (`pore_class`) so that its weight stays as it was.
+  - `pore_test_carriers` (37a (vi)) and `reaction_catalysts_removed` (37a (v), resolved to the catalyst entity at
+    import, refused when the entity takes part in another reaction).
+  - Rows in `experiments/build_neuronal_graph_variant.py`: `POPULATION_SPLITS` (MAR_SODIUM_LEAK, MAR06534,
+    MAR05433), `PORE_TEST_CARRIERS` (SLC26A8, SLC26A2), `REACTOME_REACTION_CATALYSTS_REMOVED` (ANO3, ANO4, ANO5, ANO7,
+    ANO8, ANO9, ANO10 from RCT_2684901), each with the ruling and record it rests on. All read under
+    `pores_and_clamped_pools` alone. `experiments/report_build_exclusions.py` reads the two new summary keys that
+    are exclusions. Comments updated in the four files and the two older test files.
+  Next: commit, then run the full suite.

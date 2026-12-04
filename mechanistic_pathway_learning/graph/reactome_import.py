@@ -71,10 +71,11 @@ from pathlib import Path
 
 import pandas as pd
 
+from mechanistic_pathway_learning.graph.brain_expression_descriptors import RULE_TOKEN
 from mechanistic_pathway_learning.graph.tag_currency_metabolites import retag_currency_by_name
 from mechanistic_pathway_learning.graph.membrane_potential import (
     clamped_pool_edge_weights, conductance_edge_for_a_pore, driving_force_edge_weights,
-    IONS_WITH_A_CONDUCTANCE_TERM, mixed_pore_class_of_gene)
+    IONS_WITH_A_CONDUCTANCE_TERM, MIXED_PORE_PERMEABILITIES, mixed_pore_classes_assembled)
 
 SBML_NAMESPACE = {"sbml": "http://www.sbml.org/sbml/level3/version1/core"}
 SMALL_MOLECULE_KINDS = {"SimpleEntity", "ChemicalDrug"}
@@ -141,7 +142,10 @@ NEURONAL_POOL_DRIVING_FORCE = {("Na+", "c"): -1.0, ("K+", "c"): -1.0, ("K+", "e"
 #     three cytosolic pool edges in the same unit, c_i S_i g_i |E_i - V_rest| in millivolts with the pump-clamped
 #     pool sensitivities S_i (decision 9.129 (1)), and the three extracellular pools at 0. It
 #     exists because the pool route alone carries the opposite of the electrical sign for 376 of 382 charge-moving
-#     reactions (9.112).
+#     reactions (9.112). Since 4 December 2026 it alone also carries the structural parts of amendment item 37a that
+#     are built: a pore's class from what its catalysts assemble, the population splits of curated and Human-GEM
+#     reactions, the carriers out of the pore test and the anoctamins RCT_2684901 loses (import_reactome_layer's
+#     reaction_splits, pore_test_carriers and reaction_catalysts_removed).
 #     **The divisor at VM_c does NOT stay 1 under this build, and an earlier version of this comment said it did.**
 #     No changes_membrane_potential edge is made, which is what kept the divisor at 1 under computed_from_the_pools,
 #     but the conductance edges enter under driving_force and so enter the divisor: amendment item 28's
@@ -236,6 +240,38 @@ class CuratedReaction:
     catalysis_relation: str = "catalyzed_by"
     activators: tuple[str, ...] = ()
     activates_reactions: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class PopulationNode:
+    """One node of a reaction that amendment item 37a (ii) splits: "Where two classes can both assemble, the reaction
+    is split into one node per class, each taking the catalysts that assemble it", and (v) sets apart the populations
+    the rulings name. node_id is the node's id; the population whose node_id is the reaction's own keeps that node,
+    and when none does the reaction is replaced by its populations. catalysts are the gene symbols that assemble this
+    population. pore_class names a mixed-cation class of graph/membrane_potential.MIXED_PORE_PERMEABILITIES stated for
+    the node rather than assembled from its catalysts (used where a population's own class is not sourced and it keeps
+    the class it carried before the split). ions_kept names the ions (by ion_bases name) whose participants the node
+    keeps, for a pore node that carries one ion of a reaction that moves several species (37a (v)'s chloride pore of
+    MAR06534); None keeps every participant. why says where the population is registered and what it rests on."""
+    node_id: str
+    catalysts: tuple[str, ...]
+    why: str
+    display_name: str | None = None
+    pore_class: str | None = None
+    ions_kept: tuple[str, ...] | None = None
+
+
+@dataclass(frozen=True)
+class ReactionSplit:
+    """A reaction split into population nodes (amendment item 37a (ii) and (v)). The populations' catalysts together
+    must be exactly the reaction's, so a source that adds or drops a catalyst stops the build instead of leaving a gene
+    on no node or on a node it does not assemble. Built for reactions their gene nodes catalyse directly (curated and
+    Human-GEM) and refused for a Reactome reaction, whose catalysis runs through an entity node that binding reactions
+    form: 37a does not say how such a split node takes its catalysts (a child entity, direct gene catalysis, or the
+    parent entity) nor what becomes of the binding route into the entity, so that split is not built."""
+    reaction_id: str
+    populations: tuple[PopulationNode, ...]
+    why: str
 
 
 def compartment_letter(name: str) -> str:
@@ -376,6 +412,127 @@ def neuronal_pool_id(base: str, letter: str) -> str:
     return f"NEURON_{base}{letter}"
 
 
+def restrict_gene_rule(rule: str, kept_genes: set[str]) -> str:
+    """The gene-protein-reaction rule with every alternative that needs a gene outside kept_genes removed.
+
+    A population node of a split Human-GEM reaction takes the alternatives its own catalysts can carry out: for
+    MAR05433, "(ABCC8 and KCNJ8) or (ABCC9 and KCNJ8) or (ABCC8 and KCNJ11) or (ABCC9 and KCNJ11)" is "(ABCC8 and
+    KCNJ8) or (ABCC9 and KCNJ8)" for its Kir6.1 node (written with Ensembl ids in the graph). The reaction's brain
+    descriptors and cell-class weights are evaluated from this rule (graph/brain_expression_weights.
+    node_cell_class_weights, graph/brain_expression_descriptors.evaluate_gene_rule), which is how a population is
+    weighted by its own class expression. A gene outside kept_genes makes its 'and' false and drops out of an 'or';
+    'and' binds tighter than 'or', as evaluate_gene_rule reads it. Returns "" when nothing is left."""
+    tokens = RULE_TOKEN.findall(rule or "")
+    position = 0
+
+    def parse_or():
+        nonlocal position
+        operands = [parse_and()]
+        while position < len(tokens) and tokens[position] == "or":
+            position += 1
+            operands.append(parse_and())
+        kept = [operand for operand in operands if operand is not None]
+        return None if not kept else kept[0] if len(kept) == 1 else ("or", kept)
+
+    def parse_and():
+        nonlocal position
+        operands = [parse_atom()]
+        while position < len(tokens) and tokens[position] == "and":
+            position += 1
+            operands.append(parse_atom())
+        return None if any(operand is None for operand in operands) else operands[0] if len(operands) == 1 else ("and", operands)
+
+    def parse_atom():
+        nonlocal position
+        token = tokens[position]
+        position += 1
+        if token == "(":
+            inner = parse_or()
+            position += 1  # the closing parenthesis
+            return inner
+        return token if token in kept_genes else None
+
+    def render(node, inside_and: bool = False) -> str:
+        if isinstance(node, str):
+            return node
+        operator, operands = node
+        text = f" {operator} ".join(render(operand, operator == "and") for operand in operands)
+        return f"({text})" if (operator == "or" and inside_and) or (operator == "and" and not inside_and and len(operands) > 1) else text
+
+    if not tokens:
+        return ""
+    tree = parse_or()
+    if tree is None:
+        return ""
+    if isinstance(tree, tuple) and tree[0] == "and":
+        return " and ".join(render(operand, True) for operand in tree[1])
+    return render(tree)
+
+
+def resolve_reaction_catalysts_removed(reaction_catalysts_removed: dict[tuple[str, str], str], species: dict[str, ReactomeSpecies],
+                                       reactions: dict[str, ReactomeReaction], gene_of_uniprot: dict[str, str]) -> dict[tuple[str, str], str]:
+    """{(gene, entity node id): why}: each (gene, Reactome reaction node id) row resolved to the catalyst entities of
+    that reaction that hold the gene, as entity_members_removed rows.
+
+    Refused, and the build stopped, when the reaction is not in the export, when no catalyst of it holds the gene, or
+    when a catalyst entity holding the gene takes part in any other reaction in any role. The last is what keeps the
+    removal whole: an entity that another reaction forms (a ligand-bound complex made from an unbound set) would keep
+    the gene on the route into it, and an entity another reaction uses would lose the member there too. The
+    nicotinic rows of REACTOME_ENTITY_MEMBERS_REMOVED (experiments/build_neuronal_graph_variant.py) name the unbound
+    sets beside the bound entities for that reason, and a refusal here asks for rows of that kind."""
+    resolved: dict[tuple[str, str], str] = {}
+    for (gene, reaction_node), why in sorted(dict(reaction_catalysts_removed).items()):
+        reaction = reactions.get(reaction_node.removeprefix("RCT_"))
+        if reaction is None or not reaction_node.startswith("RCT_"):
+            raise ValueError(f"reaction_catalysts_removed names {reaction_node}, which is not a Reactome reaction of the export read")
+        holding = [species_id for species_id in reaction.catalysts if species_id in species
+                   and gene in {gene_of_uniprot.get(accession) for accession in species[species_id].uniprot_ids}]
+        if not holding:
+            raise ValueError(f"reaction_catalysts_removed names {gene} -> {reaction_node}, and no catalyst of the reaction holds {gene}")
+        for species_id in holding:
+            entity = f"RCTE_{species_id.split('_')[-1]}"
+            elsewhere = sorted(f"RCT_{other.reaction_id}" for other in reactions.values() if other.reaction_id != reaction.reaction_id
+                               and species_id in {name for name, _ in other.reactants + other.products}
+                               | set(other.catalysts) | set(other.stimulators) | set(other.inhibitors))
+            if elsewhere:
+                raise ValueError(f"reaction_catalysts_removed: {gene} -> {reaction_node} resolves to {entity}, which also takes part in "
+                                 f"{', '.join(elsewhere)}; removing the member there would reach those reactions, or leave the gene on a "
+                                 "route that forms the entity, so the removal needs rows naming each entity (entity_members_removed)")
+            resolved[(gene, entity)] = f"{why} (resolved from {reaction_node} to its catalyst {entity})"
+    return resolved
+
+
+def validate_reaction_splits(reaction_splits) -> dict[str, ReactionSplit]:
+    """{reaction id: its split}, after the checks a split table can fail before any graph is read: one row per
+    reaction, every population with catalysts, no node id used twice, a stated class that the permeability table
+    holds, an ion list that is not empty, and no Reactome reaction (ReactionSplit says why that split is not built)."""
+    split_of_reaction: dict[str, ReactionSplit] = {}
+    node_ids: set[str] = set()
+    for split in reaction_splits:
+        if split.reaction_id in split_of_reaction:
+            raise ValueError(f"{split.reaction_id} has two split rows")
+        if split.reaction_id.startswith("RCT_"):
+            raise ValueError(f"{split.reaction_id} is a Reactome reaction, catalysed through an entity node; the split of such a "
+                             "reaction is not built, because amendment item 37a does not say how its population nodes take their "
+                             "catalysts or what becomes of the binding reactions that form the entity")
+        if len(split.populations) < 2:
+            raise ValueError(f"{split.reaction_id}: a split needs two or more populations")
+        for population in split.populations:
+            if not population.catalysts:
+                raise ValueError(f"{split.reaction_id}: population {population.node_id} names no catalyst")
+            if population.node_id in node_ids:
+                raise ValueError(f"{population.node_id} is named by two populations")
+            if population.node_id != split.reaction_id and population.node_id.startswith("RCT_"):
+                raise ValueError(f"{population.node_id}: a population node takes no Reactome id")
+            if population.pore_class is not None and population.pore_class not in MIXED_PORE_PERMEABILITIES:
+                raise ValueError(f"{population.node_id}: {population.pore_class!r} is not a mixed-cation class")
+            if population.ions_kept is not None and not population.ions_kept:
+                raise ValueError(f"{population.node_id}: ions_kept is empty; use None to keep every participant")
+            node_ids.add(population.node_id)
+        split_of_reaction[split.reaction_id] = split
+    return split_of_reaction
+
+
 def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.DataFrame, relation_types: list[str], gene_of_uniprot: dict[str, str],
                           map_chebi_to_human_gem, ion_bases: dict[str, str], ion_charges: dict[str, int], human_gem_participants: dict[str, list],
                           brain_expressed_genes: set[str], transmitter_bases: set[str], vesicular_transporter_genes: set[str] = frozenset(),
@@ -386,7 +543,10 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                           catalysis_removed: dict[tuple[str, str], str] = (),
                           entity_members_removed: dict[tuple[str, str], str] = (),
                           pore_genes: set[str] = frozenset(),
-                          pore_genes_by_ion: dict[str, set[str]] | None = None) -> tuple[pd.DataFrame, pd.DataFrame, list[str], dict]:
+                          pore_genes_by_ion: dict[str, set[str]] | None = None,
+                          reaction_splits: tuple[ReactionSplit, ...] = (),
+                          pore_test_carriers: dict[str, str] = (),
+                          reaction_catalysts_removed: dict[tuple[str, str], str] = ()) -> tuple[pd.DataFrame, pd.DataFrame, list[str], dict]:
     """The graph with the Reactome entities and reactions, the curated reactions, the neuronal ion pools, the calcium
     stores, the membrane potential node and their edges.
 
@@ -415,7 +575,19 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     entity node id): why}, a member Reactome gives a set whose reaction the protein does not carry at that membrane
     (the lysosomal mucolipins in the plasma-membrane TRP set), or, since 27 November 2026, a member amendment item 37a
     takes out of a pore (the muscle-type nicotinic subunits, the scaffold TRPC4AP, TRPV5 and TRPV6), which keeps the
-    gene node and its other edges."""
+    gene node and its other edges.
+
+    The structural parts of amendment item 37a built on 4 December 2026, read by the pores_and_clamped_pools build
+    alone and ignored by the other three, so that a graph those builds made before is made again unchanged.
+    reaction_splits: the ReactionSplit rows, each reaction split into one node per population (37a (ii) and (v)),
+    each node taking the catalysts that assemble it; a curated or Human-GEM reaction only, a Reactome reaction being
+    refused (ReactionSplit says why). pore_test_carriers: {gene: why}, catalysts classed as carriers by their
+    functional description (37a (vi)), taken out of pore_genes and every set of pore_genes_by_ion so that no reaction
+    is a pore through them. reaction_catalysts_removed: {(gene, Reactome reaction node id): why}, a catalyst a
+    reaction loses under 37a (v) where the repository names the reaction and not its catalyst entity; each row is
+    resolved at import to the reaction's catalyst entity that holds the gene and applied as an entity_members_removed
+    row, and refused when that entity takes part in any other reaction, because removing the member there would reach
+    those reactions too, and a binding reaction that forms the entity would keep the gene on the route into it."""
     if membrane_potential_build not in MEMBRANE_POTENTIAL_BUILDS:
         raise ValueError(f"membrane_potential_build must be one of {MEMBRANE_POTENTIAL_BUILDS}, not {membrane_potential_build!r}")
     if membrane_potential_build == "pores_and_clamped_pools" and not pore_genes_by_ion:
@@ -434,6 +606,18 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     potential_is_computed = membrane_potential_build in ("computed_from_the_pools", "computed_beside_the_reactions",
                                                          "pores_and_clamped_pools")
     pores_tell_the_potential = membrane_potential_build == "pores_and_clamped_pools"
+    # Amendment item 37a's structure (4 December 2026) belongs to the item-37 build alone: under the other three the
+    # tables are ignored, as pore_genes is, so their graphs are reproduced as they were.
+    if not pores_tell_the_potential:
+        reaction_splits, pore_test_carriers, reaction_catalysts_removed = (), {}, {}
+    reaction_splits, pore_test_carriers = tuple(reaction_splits), dict(pore_test_carriers)
+    reaction_catalysts_removed = dict(reaction_catalysts_removed)
+    split_of_reaction = validate_reaction_splits(reaction_splits)
+    # 37a (vi): a catalyst classed as a carrier by its functional description is not a pore, whatever GO annotates
+    carriers_named = [f"{gene} ({'annotated' if gene in set(pore_genes) else 'not annotated'} with GO:0005216): {why}"
+                      for gene, why in sorted(pore_test_carriers.items())]
+    pore_genes = set(pore_genes) - set(pore_test_carriers)
+    pore_genes_by_ion = {ion: genes - set(pore_test_carriers) for ion, genes in pore_genes_by_ion.items()}
     # Under pores_and_clamped_pools a reaction still makes no changes_membrane_potential edge: what it makes is a
     # driving_force edge when it is a conductive pore. That does NOT keep the divisor at VM_c at 1, as an earlier
     # version of this comment said: the conductance edges enter the divisor like any other entering edge, which the
@@ -445,6 +629,11 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
         file_species, file_reactions = parse_reactome_sbml(text)
         species.update(file_species)
         reactions.update({reaction.reaction_id: reaction for reaction in file_reactions})
+    catalysts_removed_from_reactions = resolve_reaction_catalysts_removed(reaction_catalysts_removed, species, reactions, gene_of_uniprot)
+    for row, why in catalysts_removed_from_reactions.items():
+        if row in entity_members_removed:
+            raise ValueError(f"{row[0]} -> {row[1]} is named by entity_members_removed and by reaction_catalysts_removed")
+        entity_members_removed[row] = why
     existing = set(nodes.node_id)
     blank = {column: None for column in nodes.columns}
     new_nodes: dict[str, dict] = {}
@@ -595,6 +784,55 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     curated_reactions = [dataclasses.replace(curated, substrates=tuple(on_a_pool(node) for node in curated.substrates),
                                              products=tuple(on_a_pool(node) for node in curated.products))
                          for curated in curated_reactions]
+
+    def kept_ion_bases(population: PopulationNode) -> set[str] | None:
+        """The ion base ids a population node keeps the participants of, or None for every participant."""
+        if population.ions_kept is None:
+            return None
+        unknown = [ion for ion in population.ions_kept if ion not in ion_bases]
+        if unknown:
+            raise ValueError(f"{population.node_id}: ions_kept names {unknown}, which are not ions of this build")
+        return {ion_bases[ion] for ion in population.ions_kept}
+
+    def check_split_catalysts(split: ReactionSplit, catalysts: set[str]) -> None:
+        """The populations' catalysts together must be the reaction's: a gene left on no node, or a node given a gene
+        the reaction does not hold, means the source has moved since the row was written."""
+        named = set().union(*(set(population.catalysts) for population in split.populations))
+        if named != set(catalysts):
+            raise ValueError(f"the split of {split.reaction_id} names catalysts {sorted(named)}, and the reaction holds "
+                             f"{sorted(catalysts)}; every catalyst must be on a population node and no other")
+
+    # Amendment item 37a (ii) and (v), for the curated reactions: each population becomes a curated reaction of its
+    # own with the parent's chemistry and the catalysts that assemble it (pores_and_clamped_pools only; the table is
+    # empty under the other builds).
+    population_splits: dict[str, list[str]] = {}
+    stated_pore_class: dict[str, str] = {}
+    curated_ids = {curated.reaction_id for curated in curated_reactions}
+    split_curated: list[CuratedReaction] = []
+    for curated in curated_reactions:
+        split = split_of_reaction.get(curated.reaction_id)
+        if split is None:
+            split_curated.append(curated)
+            continue
+        check_split_catalysts(split, set(curated.catalysts))
+        for population in split.populations:
+            if population.node_id != curated.reaction_id and population.node_id in curated_ids:
+                raise ValueError(f"{population.node_id} is already a curated reaction")
+            bases = kept_ion_bases(population)
+
+            def kept(node: str) -> bool:
+                return bases is None or (base_of_node.get(node) or str(node)[:-1]) in bases
+
+            split_curated.append(dataclasses.replace(
+                curated, reaction_id=population.node_id, display_name=population.display_name or curated.display_name,
+                substrates=tuple(node for node in curated.substrates if kept(node)),
+                products=tuple(node for node in curated.products if kept(node)),
+                catalysts=tuple(population.catalysts),
+                evidence=f"{curated.evidence}; population of {curated.reaction_id} (amendment item 37a): {population.why}"))
+            if population.pore_class is not None:
+                stated_pore_class[population.node_id] = population.pore_class
+        population_splits[curated.reaction_id] = [population.node_id for population in split.populations]
+    curated_reactions = split_curated
     curated_membrane_signs: dict[str, float] = {}
     for curated in curated_reactions:
         for node in curated.substrates + curated.products:  # a compartment copy of a metabolite the base graph lacks (a transmitter in the vesicle lumen)
@@ -652,13 +890,93 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                 removed_edges.add((f"GENE:{gene}", reaction_node, "catalyzed_by"))
                 shortcut_catalysis_removed.append(f"{gene} -> {reaction_node} ({name_of_node.get(reaction_node)})")
             catalysts_of[reaction_node] = genes - set(vesicular_transporter_genes)
+    # Amendment item 37a (ii) and (v), for a reaction of the base graph (Human-GEM's): each population node takes a
+    # copy of every edge of the reaction except the catalysis of the genes that do not assemble it and, for a node
+    # that keeps some ions only, the participants it does not carry. A population whose node_id is the reaction's own
+    # keeps the reaction and loses those edges; when none does, the reaction is deleted with its edges.
+    # A population node's gene rule and brain expression are its own catalysts', not the reaction's: the rule is what
+    # the reaction's descriptors and cell-class weights are evaluated from (restrict_gene_rule), and the expression is
+    # the largest over its catalysts, as graph/build_physiology_graph.propagate_brain_expression_to_reactions gives a
+    # reaction. Written over the node table at the end, for a population that keeps the reaction as for a new node.
+    human_gem_participants = dict(human_gem_participants)
+    base_nodes = nodes.set_index("node_id", drop=False)
+    split_node_values: dict[str, dict] = {}
+    rule_tokens_of_gene = ({gene: {gene, ensembl} for gene, ensembl in zip(nodes.node_id, nodes.ensembl_gene_id) if isinstance(ensembl, str)}
+                           if "ensembl_gene_id" in nodes.columns else {})
+    for reaction_id, split in split_of_reaction.items():
+        if reaction_id in population_splits:
+            continue  # a curated reaction, split above
+        if reaction_id not in base_nodes.index or base_nodes.loc[reaction_id, "node_type"] != "reaction" or reaction_id in deleted_nodes:
+            raise ValueError(f"the split of {reaction_id} names a reaction that is not a reaction node of the graph")
+        check_split_catalysts(split, catalysts_of.get(reaction_id, set()))
+        incident = [row for row in edges[(edges.source_id == reaction_id) | (edges.target_id == reaction_id)].to_dict("records")
+                    if (row["source_id"], row["target_id"], row["relation_type"]) not in removed_edges]
+        parent_participants = human_gem_participants.get(reaction_id, [])
+        kept_by_a_population = False
+        for population in split.populations:
+            bases, genes = kept_ion_bases(population), set(population.catalysts)
+
+            def belongs(row: dict) -> bool:
+                other = row["target_id"] if row["source_id"] == reaction_id else row["source_id"]
+                if row["relation_type"] == "catalyzed_by" and str(other).startswith("GENE:"):
+                    return other[5:] in genes
+                if row["relation_type"] in ("substrate_of", "product_of") and bases is not None:
+                    return base_of_node.get(other) in bases
+                return True
+
+            participants = [entry for entry in parent_participants if bases is None or entry[1] in bases]
+            if population.node_id == reaction_id:
+                kept_by_a_population = True
+                removed_edges.update((row["source_id"], row["target_id"], row["relation_type"]) for row in incident if not belongs(row))
+            else:
+                if population.node_id in existing or population.node_id in new_nodes:
+                    raise ValueError(f"{population.node_id} is already a node of the graph")
+                values = {column: value for column, value in base_nodes.loc[reaction_id].to_dict().items()
+                          if column not in ("node_id", "degree")}
+                add_node(population.node_id, **{**values, "display_name": population.display_name or f"{values.get('display_name')} ({population.node_id})"})
+                for row in incident:
+                    if belongs(row) and row["source_id"] not in deleted_nodes and row["target_id"] not in deleted_nodes:
+                        copied = {**row, "source_id": population.node_id if row["source_id"] == reaction_id else row["source_id"],
+                                  "target_id": population.node_id if row["target_id"] == reaction_id else row["target_id"]}
+                        copied["weight"] = 1.0 if pd.isna(row.get("weight", 1.0)) else row.get("weight", 1.0)
+                        new_edges.append(copied)
+            values_of_node: dict = {}
+            if "gene_reaction_rule" in nodes.columns and isinstance(base_nodes.loc[reaction_id, "gene_reaction_rule"], str) \
+                    and base_nodes.loc[reaction_id, "gene_reaction_rule"]:
+                kept_tokens = set(genes).union(*(rule_tokens_of_gene.get(f"GENE:{gene}", set()) for gene in genes))
+                rule = restrict_gene_rule(base_nodes.loc[reaction_id, "gene_reaction_rule"], kept_tokens)
+                if not rule:
+                    raise ValueError(f"the gene rule of {reaction_id} holds no alternative that {population.node_id}'s catalysts "
+                                     f"{sorted(genes)} carry out")
+                values_of_node["gene_reaction_rule"] = rule
+            if "brain_median_tpm_max" in nodes.columns:
+                expression = pd.to_numeric(base_nodes.reindex([f"GENE:{gene}" for gene in genes]).brain_median_tpm_max, errors="coerce")
+                values_of_node["brain_median_tpm_max"] = expression.max() if expression.notna().any() else float("nan")
+                if "brain_expression_known" in nodes.columns:
+                    values_of_node["brain_expression_known"] = bool(expression.notna().any())
+            split_node_values[population.node_id] = values_of_node
+            catalysts_of[population.node_id] = genes
+            if participants:
+                human_gem_participants[population.node_id] = participants
+            else:  # a population that moves no tracked ion takes no part in the electrical pass
+                human_gem_participants.pop(population.node_id, None)
+            if population.pore_class is not None:
+                stated_pore_class[population.node_id] = population.pore_class
+        if not kept_by_a_population:
+            deleted_nodes.add(reaction_id)
+            human_gem_participants.pop(reaction_id, None)
+        population_splits[reaction_id] = [population.node_id for population in split.populations]
+    # A deleted reaction (one the curated set replaces, a vesicular shortcut, a split reaction no population keeps) is
+    # passed over: its edges would be refused, and since 4 December 2026 it would otherwise be read for its class and
+    # listed in the summary as a pore it is not, MAR01527's catalysts assembling three classes.
     for reaction_id, participants in human_gem_participants.items():
         genes = catalysts_of.get(reaction_id, set())
-        if reaction_id in letter_of_node and genes & brain_expressed_genes:
+        if reaction_id in letter_of_node and reaction_id not in deleted_nodes and genes & brain_expressed_genes:
             reaction_records[reaction_id] = (participants, genes, [], [], "Human-GEM")
 
     membrane_edges, pool_edges, gating_edges = defaultdict(int), 0, defaultdict(int)
     conductance_edges, pores_unclassified, carriers_excluded = defaultdict(int), [], []
+    pores_assembling_several_classes, classes_beside_unclassed_pore_catalysts = [], []
     for reaction_node, (participants, catalyst_genes, _, _, source) in reaction_records.items():
         moved = ions_moved_inward(participants, ion_set)
         inward_charge = sum(ion_charges.get(base, 0) * amount for base, amount in moved.items())
@@ -687,13 +1005,37 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
         # (decision 9.129 (2)) and it is applied below to a single-ion pore; a named mixed-cation class is untouched.
         # Every reaction it turns away is listed in the summary. Its limits, recorded with the ruling: SLC26A7 and
         # SLC26A8 pass beside SLC26A9 because their uncoupled conductance is the ion they move, and a real pore
-        # annotated only with a generic term would fail.
+        # annotated only with a generic term would fail. Since 4 December 2026 SLC26A8 no longer passes: amendment
+        # item 37a (vi) classes it as a carrier by its functional description and takes it out of the pore test
+        # (pore_test_carriers), and 37a (v) splits MAR06534, the reaction it shared with SLC26A9, into a chloride pore
+        # node and a carrier node (reaction_splits).
         # A reaction that is a pore by GO but neither
         # single-ion nor a named class is recorded in the summary rather than given an edge, so the gap is
         # counted instead of guessed.
-        if pores_tell_the_potential and moved and (catalyst_genes & set(pore_genes)):
-            pore_class = next((found for gene in sorted(catalyst_genes)
-                               if (found := mixed_pore_class_of_gene(gene)) is not None), None)
+        #
+        # The class is the one the catalysts assemble, amendment item 37a (i) (graph/membrane_potential.
+        # mixed_pore_classes_assembled), or the class a split row states for a population node whose own class is not
+        # sourced. What every build before 4 December 2026 did, as history: the class of the first catalyst gene in
+        # sorted order, so a reaction whose catalysts span two classes took whichever sorted first. Now a reaction that
+        # assembles two or more classes is split into one node per class by its row (37a (ii)), and one with no row
+        # takes no conductance edge and is listed, rather than one class being picked by order. A reaction that
+        # assembles one class beside pore catalysts of no class (Reactome's TRP set holds TRPM4 and TRPM5 beside the
+        # TRPC, TRPV and other TRPM channels) takes that class, as the sorted choice gave it, and is listed: its split
+        # into co-assembled populations (37a (v)) needs the population list, [P 1], which is not filled.
+        # **Weights waiting on [P 1].** Every pore node, a population node included, takes one unit of its class or
+        # ion, the per-node rule of every build since 7 November 2026; 37a (iv) and (vii) give one weight per
+        # population over the reactions that are the same pore, by a curated same-pore table that is [P 1] and not
+        # filled, so the units of one population on several reactions are not merged, and the shared unit of the
+        # three nicotinic reactions with its calcium share (37a (iv)) is not built.
+        if pores_tell_the_potential and moved and (catalyst_genes & pore_genes):
+            assembled = {} if reaction_node in stated_pore_class else mixed_pore_classes_assembled(catalyst_genes)
+            several_classes = len(assembled) > 1
+            pore_class = stated_pore_class.get(reaction_node) or (next(iter(assembled)) if len(assembled) == 1 else None)
+            unclassed = sorted((catalyst_genes & pore_genes) - set().union(*assembled.values()))
+            if len(assembled) == 1 and unclassed:
+                classes_beside_unclassed_pore_catalysts.append(
+                    f"{reaction_node} ({name_of_node.get(reaction_node)}): {pore_class} "
+                    f"({', '.join(sorted(assembled[pore_class]))}) beside {', '.join(unclassed)}")
             # The ion's alias is resolved BEFORE its name is looked up. Reactome's chloride entity has no pool of its
             # own and shares Human-GEM's (ion_pool_aliases, decision 9.75), so ion_names renders it "Cl- (Reactome)",
             # which is not in IONS_WITH_A_CONDUCTANCE_TERM. An earlier version of this test looked the name up first
@@ -706,13 +1048,20 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
             single_ion = next(iter(moved_ions)) if len(moved_ions) == 1 else None
             if single_ion is not None and single_ion not in IONS_WITH_A_CONDUCTANCE_TERM:
                 single_ion = None
-            turned_away_by_the_ion_matched_test = (pore_class is None and single_ion is not None
+            turned_away_by_the_ion_matched_test = (pore_class is None and not several_classes and single_ion is not None
                                                    and not catalyst_genes & pore_genes_by_ion.get(single_ion, set()))
-            if turned_away_by_the_ion_matched_test:
+            if several_classes:
+                pores_assembling_several_classes.append(
+                    f"{reaction_node} ({name_of_node.get(reaction_node)}): "
+                    + "; ".join(f"{found} ({', '.join(sorted(genes))})" for found, genes in assembled.items()))
+            elif turned_away_by_the_ion_matched_test:
                 carriers_excluded.append(f"{reaction_node} ({name_of_node.get(reaction_node)}): moves {single_ion}, "
                                          f"catalysed by {', '.join(sorted(catalyst_genes & set(pore_genes)))}")
             elif pore_class is not None or single_ion is not None:
                 pore_sign, pore_weight, pore_evidence = conductance_edge_for_a_pore(single_ion, pore_class)
+                if reaction_node in stated_pore_class:  # the flag 37a (v) asks for where a population's conductance is not its own
+                    pore_evidence += ("; class stated by the population's split row, not assembled from its catalysts: its own "
+                                      "conductance is not sourced and is flagged (amendment item 37a), and its weight waits on [P 1]")
                 if add_edge(reaction_node, MEMBRANE_POTENTIAL_NODE, "driving_force", pore_sign,
                             f"{pore_evidence} ({source})", pore_weight):
                     conductance_edges[pore_class or single_ion] += 1
@@ -758,6 +1107,9 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
             add_edge(calcium_pool, reaction_node, "activates", 1.0, "Ca2+-triggered exocytosis")
 
     node_table = pd.concat([nodes[~nodes.node_id.isin(deleted_nodes)], pd.DataFrame(list(new_nodes.values()), columns=nodes.columns)], ignore_index=True)
+    for node_id, values in split_node_values.items():  # a population node's own rule and expression (amendment item 37a)
+        for column, value in values.items():
+            node_table.loc[node_table.node_id == node_id, column] = value
     kept = (~pd.Series(list(zip(edges.source_id, edges.target_id, edges.relation_type))).isin(removed_edges).to_numpy()
             & ~edges.source_id.isin(deleted_nodes).to_numpy() & ~edges.target_id.isin(deleted_nodes).to_numpy())
     # The weight column exists only when an edge carries a weight other than 1, which today is the computed
@@ -781,6 +1133,12 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                "conductance_edges": dict(sorted(conductance_edges.items())),
                "pores_without_a_conductance_edge": sorted(pores_unclassified),
                "excluded_by_the_ion_matched_test": sorted(carriers_excluded),
+               # amendment item 37a's structure, built 4 December 2026 for pores_and_clamped_pools (empty otherwise)
+               "pores_assembling_several_classes": sorted(pores_assembling_several_classes),
+               "classes_assembled_beside_unclassed_pore_catalysts": sorted(classes_beside_unclassed_pore_catalysts),
+               "population_splits": dict(sorted(population_splits.items())),
+               "pore_test_carriers": carriers_named,
+               "reaction_catalysts_removed": [f"{gene} -> {entity}: {why}" for (gene, entity), why in sorted(catalysts_removed_from_reactions.items())],
                "reactome_reactions": len(reactions), "reactome_species": len(species), "curated_reactions": len(curated_reactions),
                "nodes_added": len(node_table) - len(nodes) + len(deleted_nodes), "nodes_deleted": len(deleted_nodes),
                "edges_added": len(edge_table) - len(edges) + int((~kept).sum()), "edges_removed": int((~kept).sum()),

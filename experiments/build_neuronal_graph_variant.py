@@ -54,6 +54,8 @@ from mechanistic_pathway_learning.graph.reactome_import import (
     DEFAULT_MEMBRANE_POTENTIAL_BUILD,
     MEMBRANE_POTENTIAL_BUILDS,
     CuratedReaction,
+    PopulationNode,
+    ReactionSplit,
     import_reactome_layer,
     reactome_export_paths,
     read_human_gem_participants,
@@ -123,10 +125,12 @@ HUMAN_GEM_CATALYSIS_REMOVED = {
 # The importer raises when the release it reads does not give an entity a member named here, so a release that
 # renumbers or regroups these entities stops the build instead of leaving a subunit in place, and every gene keeps
 # its gene node and its other edges. The table is applied under every --membrane-potential build, so these removals
-# change the member_of edges of the registered computed_from_the_pools build as well as of pores_and_clamped_pools.
-# Owed and not here: the seven anoctamins RCT_2684901 loses under 37a (v), ANO3, ANO4, ANO5, ANO7, ANO8, ANO9 and
-# ANO10, whose catalyst entity id needs a Reactome export this commit did not read; and the six Kir2, Kir4 and Kir5
-# genes that leave Reactome's GIRK entity, which the repository does not yet name.
+# change the member_of edges of the computed_from_the_pools build as well as of pores_and_clamped_pools.
+# The seven anoctamins RCT_2684901 loses under 37a (v) are not here: since 4 December 2026 they are
+# REACTOME_REACTION_CATALYSTS_REMOVED below, keyed by the reaction because the repository records no id for its
+# catalyst entity, and applied under pores_and_clamped_pools alone. Owed and not anywhere: the six Kir2, Kir4 and Kir5
+# genes that leave Reactome's GIRK entity, which the repository names neither by gene nor by entity or reaction id,
+# and which no Reactome export on the machine of 4 December 2026 could supply.
 NEURONAL_ENTITIES_HOLDING_A_MUSCLE_NICOTINIC_SUBUNIT = {
     "CHRNA1": ("RCTE_629600", "RCTE_629592", "RCTE_629586", "RCTE_629581"),
     **{gene: ("RCTE_629590", "RCTE_629576") for gene in ("CHRND", "CHRNE", "CHRNG")},
@@ -144,6 +148,94 @@ REACTOME_ENTITY_MEMBERS_REMOVED = {
                                "docs/item37_rulings_draft_2026-11-13.md, section 5, which records the ruling and no source read for it)"
        for gene in ("TRPV5", "TRPV6")},
 }
+
+# The structural parts of amendment item 37a that the repository records enough to build, coded on 4 December 2026
+# and read by mechanistic_pathway_learning/graph/reactome_import.py under --membrane-potential pores_and_clamped_pools
+# alone (the other three builds ignore them, so their graphs are reproduced unchanged). Engineering only: each row
+# carries the ruling and the record it rests on, and no source was read for it.
+#
+# 37a (v): RCT_2684901 "keeps ANO1, ANO2 and ANO6 as three populations and loses ANO3, ANO4, ANO5, ANO7, ANO8, ANO9 and
+# ANO10, those genes staying in the graph" (the owner: "use corrected 8b"). The grounds are the corrected 8b of
+# docs/item37_rulings_draft_2026-11-13.md, section 8. The importer resolves each row to the catalyst entity of
+# RCT_2684901 that holds the gene, and stops the build if that entity takes part in any other reaction, since a
+# binding reaction forming it would keep the gene on the route into it; that could not be checked here, the Reactome
+# export not being on the machine of 4 December 2026. ANO1, ANO2 and ANO6 as three populations (a split of a Reactome
+# reaction, which is not built) is not here; the check of 28 November 2026 also asks whether they are two
+# (docs/drafts/item37_pass_checks_for_the_owner_2026-11-28.md, 37a).
+ANOCTAMINS_THAT_ARE_NOT_THIS_PORE = {
+    "ANO3": "not a chloride channel, by TCDB and UniProt",
+    "ANO4": "TCDB calls it a cation channel as well as a scramblase, so it does not carry the chloride this reaction moves",
+    "ANO5": "TCDB calls it an intracellular calcium-activated chloride channel, not this plasma-membrane pore (its disagreement with UniProt recorded there)",
+    "ANO7": "a scramblase, by TCDB and UniProt",
+    "ANO8": "not a chloride channel, by TCDB and UniProt",
+    "ANO9": "neither source supports a function, and it is below the expression threshold",
+    "ANO10": "not a chloride channel, by TCDB and UniProt",
+}
+REACTOME_REACTION_CATALYSTS_REMOVED = {
+    (gene, "RCT_2684901"): f"{grounds} (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b)"
+    for gene, grounds in ANOCTAMINS_THAT_ARE_NOT_THIS_PORE.items()
+}
+# 37a (vi): "A pore catalyst is classed by what TCDB's entry text and UniProt say it does, not by its TC class
+# number"; and (v): "SLC26A8 being kept as a carrier and excluded from the pore test (the owner: "SLC26A8
+# accepted.")". SLC26A2 is the second carrier the functional-description screen found on MAR06534
+# (docs/item37_rulings_draft_2026-11-13.md, section 8). Both rest on UniProt and TCDB's entry text, which the check of
+# 28 November 2026 found to agree (docs/records/2026-11/item37a_pass_check_2026-11-28.md, rows 98, 99, new12 and
+# new13, and its table of second sources).
+PORE_TEST_CARRIERS = {
+    "SLC26A8": "a brain-expressed carrier, an anion exchanger by UniProt Q96RN1 and TCDB 2.A.53.2.14 (amendment item 37a (v) and (vi); "
+               "docs/records/2026-11/item37a_pass_check_2026-11-28.md, rows 98 and new12)",
+    "SLC26A2": "a carrier, an anion exchanger by UniProt P50443 and TCDB 2.A.53.2.1 (amendment item 37a (vi); "
+               "docs/item37_rulings_draft_2026-11-13.md, section 8; docs/records/2026-11/item37a_pass_check_2026-11-28.md, rows 99 and new13)",
+}
+# 37a (ii) and (v): the reactions split into one node per population, each node taking the catalysts that assemble
+# it. Only reactions their genes catalyse directly are split (graph/reactome_import.ReactionSplit says why the
+# Reactome ones are not); the importer stops the build when a row's catalysts are not exactly the reaction's.
+# WEIGHTS WAIT ON [P 1]. Each population node takes one unit of its class or ion, the per-node rule of the build, so
+# these splits add a unit at VM_c for Nax (MAR_SODIUM_LEAK's one becomes two) and for K_ATP (MAR05433's one becomes
+# two) and none for MAR06534 (its carrier node takes none). 37a (iv) and (vii) give one weight per population over
+# the reactions that are the same pore, by the curated same-pore table, which is [P 1] and not filled: the K_ATP
+# populations on Reactome's two K_ATP reactions and NALCN on Reactome's RCT_2730664 are not merged with these nodes.
+POPULATION_SPLITS = (
+    ReactionSplit(
+        "MAR_SODIUM_LEAK",
+        (PopulationNode("MAR_SODIUM_LEAK", ("NALCN",), "NALCN keeps the leak reaction"),
+         PopulationNode("MAR_NAX_SODIUM", ("SCN7A",),
+                        "Nax, its own population and a different pore from NALCN, with its conductance flagged; no class of its own is "
+                        "sourced, so it keeps the NALCN class it carried inside MAR_SODIUM_LEAK and its weight is unchanged, flagged, "
+                        "and waiting on [P 1]",
+                        display_name="sodium leak into the cytosol through Nax (SCN7A)", pore_class="NALCN")),
+        "SCN7A (Nax) is split out of MAR_SODIUM_LEAK as its own population, a different pore from NALCN, with its conductance flagged "
+        "(amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 11, item 3); one source for Nax's subunit "
+        "composition (docs/records/2026-11/item37a_pass_check_2026-11-28.md, table of second sources)"),
+    ReactionSplit(
+        "MAR06534",
+        (PopulationNode("MAR06534", ("SLC26A2", "SLC26A8"),
+                        "the carrier node, keeping Human-GEM's 1 Cl- : 2 HCO3- exchange; both catalysts are carriers by their functional "
+                        "description (PORE_TEST_CARRIERS), so it takes no conductance edge"),
+         PopulationNode("MAR06534_CHLORIDE_PORE", ("SLC26A7", "SLC26A9"),
+                        "the pore node, carrying chloride alone; SLC26A7 and SLC26A9 are channels by UniProt and TCDB's entry text "
+                        "(docs/records/2026-11/item37a_pass_check_2026-11-28.md, rows 93 to 97 and new14, new15). The record reads them "
+                        "as homodimers and not a heteromer (row 97), so this one node holds two populations, whose units wait on [P 1]",
+                        display_name="transport of chloride (extracellular to cytosol) through SLC26A7 and SLC26A9, the pore node of MAR06534",
+                        ions_kept=("Cl-",))),
+        "MAR06534 is split into a pore node carrying chloride alone and a carrier node carrying the 1 Cl- : 2 HCO3- stoichiometry, "
+        "SLC26A8 being kept as a carrier and excluded from the pore test (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, "
+        "sections 8 and 11, item 5)"),
+    ReactionSplit(
+        "MAR05433",
+        (PopulationNode("MAR05433_KIR6_1", ("KCNJ8", "ABCC8", "ABCC9"),
+                        "Kir6.1 (KCNJ8) with the sulfonylurea receptors Human-GEM pairs it with, its own population weighted by class "
+                        "expression, its reason corrected to mostly non-neuronal (the weighting waits on [P 1])",
+                        display_name="potassium efflux through K_ATP channels of Kir6.1 (KCNJ8), a population of MAR05433"),
+         PopulationNode("MAR05433_KIR6_2", ("KCNJ11", "ABCC8", "ABCC9"),
+                        "Kir6.2 (KCNJ11) with the sulfonylurea receptors Human-GEM pairs it with",
+                        display_name="potassium efflux through K_ATP channels of Kir6.2 (KCNJ11), a population of MAR05433")),
+        "K_ATP's three reactions are two populations, Kir6.1 (KCNJ8) and Kir6.2 (KCNJ11) (amendment item 37a (v); "
+        "docs/item37_rulings_draft_2026-11-13.md, section 11, item 1). Human-GEM's rule for MAR05433 is (ABCC8 and KCNJ8) or "
+        "(ABCC9 and KCNJ8) or (ABCC8 and KCNJ11) or (ABCC9 and KCNJ11) (data/raw/Human-GEM/model/Human-GEM.xml; "
+        "docs/records/2026-11/item37a_pass_check_2026-11-28.md, section 2.2), so each population takes its Kir6 subunit and both "
+        "receptors. Reactome's two K_ATP reactions are not split here: a Reactome split is not built, and their ids are not recorded"),
+)
 # The charge guard the owner approved on 14 October 2026 ("good call on prophylactically changing the mapper to
 # ChEBl term Reactome names"). It turned out to be the substantive fix rather than a precaution, because NEITHER
 # Human-GEM entity is chloride by its own annotation: MAM02144 is `InChI=1S/ClH/h1H`, hydrogen chloride, CHEBI:17883
@@ -272,6 +364,8 @@ CURATED_REACTIONS = [
     CuratedReaction("MAR_HCN_CURRENT", "mixed sodium and potassium current through HCN channels", ("MAM02519e", "NEURON_MAM02200c"),
                     ("NEURON_MAM02519c", "NEURON_MAM02200e"), ("HCN1", "HCN2", "HCN3", "HCN4"),
                     "hyperpolarisation-activated cation channel, I_h (PMID 19584315)", membrane_potential_sign=1.0),
+    # Under --membrane-potential pores_and_clamped_pools this reaction is split by POPULATION_SPLITS (amendment item
+    # 37a (v)): NALCN keeps it and SCN7A (Nax) catalyses MAR_NAX_SODIUM; the other builds keep it whole.
     CuratedReaction("MAR_SODIUM_LEAK", "sodium leak into the cytosol", ("MAM02519e",), ("NEURON_MAM02519c",), ("NALCN", "SCN7A"),
                     "sodium leak channel, not voltage-gated (PMID 33199904)"),
     CuratedReaction("MAR_ENAC_SODIUM", "sodium entry through epithelial sodium channels", ("MAM02519e",), ("NEURON_MAM02519c",),
@@ -378,8 +472,9 @@ def main() -> None:
                              "computed_from_the_pools, which amendment item 35 registers (decision 9.87). "
                              "pores_and_clamped_pools, which amendment item 37 registers (decisions 9.112 and 9.113): a conductance "
                              "edge from each conductive pore joins the pool edges, the pool edges carry the same unit with the "
-                             "pump-clamped pool sensitivities (decision 9.129) and the three extracellular pools take weight 0. That build "
-                             "reads --go-annotations "
+                             "pump-clamped pool sensitivities (decision 9.129) and the three extracellular pools take weight 0, and "
+                             "the structural parts of amendment item 37a that are built apply (POPULATION_SPLITS, PORE_TEST_CARRIERS, "
+                             "REACTOME_REACTION_CATALYSTS_REMOVED). That build reads --go-annotations "
                              "and --go-ontology to find the pores "
                              "(mechanistic_pathway_learning/graph/membrane_potential.py, docs/membrane_potential_constants.md)")
     arguments = parser.parse_args()
@@ -432,7 +527,10 @@ def main() -> None:
         read_human_gem_participants(human_gem_sbml, set(INORGANIC_IONS.values())), brain_expressed_genes, set(TRANSMITTER_BASES),
         VESICULAR_TRANSPORTER_GENES, CURATED_REACTIONS, REPLACED_HUMAN_GEM_REACTIONS, arguments.membrane_potential,
         ion_pool_aliases=ION_POOL_ALIASES, catalysis_removed=HUMAN_GEM_CATALYSIS_REMOVED, entity_members_removed=REACTOME_ENTITY_MEMBERS_REMOVED,
-        pore_genes=pore_genes, pore_genes_by_ion=pore_genes_by_ion)
+        pore_genes=pore_genes, pore_genes_by_ion=pore_genes_by_ion,
+        # amendment item 37a's structure: read by the importer under pores_and_clamped_pools alone
+        reaction_splits=POPULATION_SPLITS, pore_test_carriers=PORE_TEST_CARRIERS,
+        reaction_catalysts_removed=REACTOME_REACTION_CATALYSTS_REMOVED)
 
     release_reactions_of_transmitter: dict[str, list[str]] = {}
     for reaction, released in summary["release_reactions"].items():
