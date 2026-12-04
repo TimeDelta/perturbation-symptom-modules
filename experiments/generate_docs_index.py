@@ -156,7 +156,7 @@ TOPICS = (
                                        "docs/fine_symptom_constructs.md", "docs/parkinsonism_symptom.md", "docs/tardive_dyskinesia_*.md", "docs/anticholinergic_indications_*.md", "docs/hpo_term_audit.md", "docs/onsides_label_slice*.md",
                                        "docs/literature_*.md", "docs/clinical_trial_*.md", "docs/faers_*.md", "docs/impc_*.md", "docs/laboratory_label_coverage.md",
                                        "docs/open_targets_class_composition.md", "docs/combined_perturbations.md", "docs/set_aside_pair_sensitivity.md",
-                                       "docs/ctd_notice_draft.md", "docs/label_negative_sources_measured.md", "docs/mouse_sources_measured_*.md",
+                                       "docs/ctd_notice_draft.md", "docs/label_negative_sources_measured.md", "docs/ternary_labels_design_*.md", "docs/mouse_sources_measured_*.md",
                                        "docs/item15_literature_bias_verification_*.md", "docs/robots_protocol_questions_*.md")),
     ("Splits and leakage", ("docs/leakage_*.md", "docs/rebuild_leakage_cost.md", "docs/gtopdb_leakage_cost.md", "docs/fold_mechanism_sharing.md",
                         "docs/held_out_draw_methods_*.md")),
