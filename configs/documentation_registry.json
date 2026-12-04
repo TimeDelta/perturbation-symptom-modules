@@ -1127,6 +1127,18 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/two_point_bound_2026-12-02.md"
     },
+    "docs/records/2026-12/ternary_labels_design_2026-12-04.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "a Fable design and sourcing pass, for the owner to rule on, for confirmed negatives stored as -1 (ternary symptom outcomes): the registered likelihood already holds the third term, a power defined as one minus a likelihood ratio is recommended, draft amendment text for the registered label_likelihood, a fall-and-rise definition of decision 9.81's count 3, the evaluation and item 38 wording, and the scope of additional confirmed-negative sources with counts on provider files; nothing ruled, no code, registered value or decision changed; draft bibliography entries; its saved pages are untracked"
+    },
+    "docs/records/2026-12/ternary_labels_design_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/ternary_labels_design_2026-12-04.md"
+    },
     "docs/records/2026-12/slot_attention_sources_2026-12-01.md": {
       "class": "record",
       "recorded": "2026-12-01",
