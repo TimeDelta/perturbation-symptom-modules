@@ -1,0 +1,15 @@
+seed 0: R_0..R_12 4.04 4.09 4.14 4.19 4.21 4.26 4.30 4.34 4.39 4.42 4.49 4.52 4.58; the 1.25 rule removes 12 (stop reached: False); n / R_0 = 74.2
+   floor at n = 300, nothing removed: recovered 8 of 8, precision 0.81, largest module 19, spurious of two or more 21
+   floor at n / R_0, nothing removed: recovered 8 of 8, precision 1.00, largest module 10, spurious of two or more 0
+   floor at n = 300 after the rule's removal: recovered 4 of 8, precision 0.88, largest module 10, spurious of two or more 31
+   the 75 distinct columns alone, floor at n = 75: recovered 8 of 8, precision 1.00, largest module 10, spurious of two or more 0
+seed 1: R_0..R_12 4.04 4.10 4.16 4.20 4.25 4.30 4.37 4.40 4.45 4.49 4.56 4.60 4.66; the 1.25 rule removes 12 (stop reached: False); n / R_0 = 74.2
+   floor at n = 300, nothing removed: recovered 7 of 8, precision 0.86, largest module 21, spurious of two or more 26
+   floor at n / R_0, nothing removed: recovered 7 of 8, precision 1.00, largest module 10, spurious of two or more 0
+   floor at n = 300 after the rule's removal: recovered 5 of 8, precision 0.67, largest module 15, spurious of two or more 29
+   the 75 distinct columns alone, floor at n = 75: recovered 7 of 8, precision 1.00, largest module 10, spurious of two or more 0
+seed 2: R_0..R_12 4.05 4.09 4.12 4.20 4.24 4.27 4.31 4.36 4.38 4.43 4.49 4.53 4.59; the 1.25 rule removes 12 (stop reached: False); n / R_0 = 74.1
+   floor at n = 300, nothing removed: recovered 6 of 8, precision 0.69, largest module 24, spurious of two or more 25
+   floor at n / R_0, nothing removed: recovered 7 of 8, precision 0.88, largest module 10, spurious of two or more 0
+   floor at n = 300 after the rule's removal: recovered 7 of 8, precision 0.83, largest module 13, spurious of two or more 41
+   the 75 distinct columns alone, floor at n = 75: recovered 7 of 8, precision 0.88, largest module 10, spurious of two or more 0

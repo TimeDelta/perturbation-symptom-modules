@@ -1,0 +1,247 @@
+== Probe 1 (seeds 0-2): page mismatches (centroid, raw_L5 against the page's centroid and shared_factor): []
+
+== Probe 1: mean recovered of 8 by column correlation (36 worlds each) and over all 108 ==
+arm | c=0 | c=0.5 | c=0.9 | all | mean precision c=0 / 0.5 / 0.9 | mean largest module c=0 / 0.5 / 0.9
+centroid | 6.08 | 2.11 | 0.83 | 3.01 | 0.96 / 0.45 / 0.23 | 10 / 250 / 371
+raw_L1 | 5.58 | 2.11 | 0.61 | 2.77 | 0.91 / 0.47 / 0.20 | 12 / 249 / 379
+raw_L2 | 4.89 | 2.33 | 0.36 | 2.53 | 0.90 / 0.50 / 0.17 | 14 / 246 / 408
+raw_L3 | 3.92 | 2.56 | 0.22 | 2.23 | 0.86 / 0.53 / 0.14 | 14 / 231 / 435
+raw_L5 | 2.22 | 5.42 | 5.50 | 4.38 | 0.80 / 0.89 / 0.90 | 13 / 16 / 14
+raw_L8 | 0.00 | 2.89 | 3.17 | 2.02 | 0.76 / 0.78 / 0.81 | 2 / 29 / 20
+raw_L13 | 0.00 | 0.00 | 0.00 | 0.00 | 0.76 / 0.74 / 0.79 | 2 / 2 / 2
+oracle | 6.08 | 6.47 | 6.19 | 6.25 | 0.96 / 0.97 / 0.95 | 10 / 11 / 11
+unit_L5 | 3.28 | 6.28 | 6.22 | 5.26 | 0.86 / 0.96 / 0.94 | 15 / 12 / 11
+adaptive_n10 | 4.19 | 6.28 | 6.22 | 5.56 | 0.89 / 0.96 / 0.94 | 13 / 12 / 11
+adaptive_n20 | 2.36 | 6.14 | 6.22 | 4.91 | 0.91 / 0.95 / 0.94 | 9 / 12 / 11
+adaptive_n5 | 5.50 | 6.28 | 6.22 | 6.00 | 0.94 / 0.96 / 0.94 | 11 / 12 / 11
+adaptive_eig | 1.83 | 5.53 | 6.22 | 4.53 | 0.93 / 0.94 / 0.94 | 6 / 12 / 11
+
+== Probe 1: per cell, recovered / precision (mean of 3 seeds): centroid | raw_L3 | raw_L5 | raw_L8 | oracle | unit_L5 ==
+noise 0.5 c 0.0 n 30: 7.3 / 0.94 | 5.0 / 0.98 | 2.3 / 0.90 | 0.0 / 0.92 | 7.3 / 0.94 | 5.3 / 1.00
+noise 0.5 c 0.0 n 100: 8.0 / 1.00 | 6.7 / 0.83 | 3.0 / 0.65 | 0.0 / 0.81 | 8.0 / 1.00 | 7.3 / 0.86
+noise 0.5 c 0.0 n 300: 8.0 / 1.00 | 5.3 / 0.76 | 4.7 / 0.62 | 0.0 / 0.67 | 8.0 / 1.00 | 5.0 / 0.62
+noise 0.5 c 0.0 n 1000: 8.0 / 0.86 | 6.3 / 0.67 | 4.0 / 0.59 | 0.0 / 0.44 | 8.0 / 0.86 | 3.3 / 0.55
+noise 0.5 c 0.5 n 30: 7.3 / 0.91 | 7.3 / 0.99 | 7.0 / 0.96 | 3.3 / 0.93 | 7.7 / 1.00 | 7.7 / 1.00
+noise 0.5 c 0.5 n 100: 5.3 / 0.67 | 5.3 / 0.77 | 8.0 / 0.92 | 5.7 / 0.88 | 8.0 / 1.00 | 8.0 / 1.00
+noise 0.5 c 0.5 n 300: 1.3 / 0.15 | 2.0 / 0.31 | 4.3 / 0.67 | 3.0 / 0.54 | 8.0 / 0.98 | 8.0 / 0.96
+noise 0.5 c 0.5 n 1000: 0.3 / 0.06 | 0.7 / 0.09 | 2.3 / 0.45 | 0.3 / 0.18 | 8.0 / 0.92 | 7.0 / 0.84
+noise 0.5 c 0.9 n 30: 5.7 / 0.68 | 1.7 / 0.50 | 7.0 / 0.90 | 3.0 / 0.96 | 7.3 / 0.91 | 7.3 / 0.94
+noise 0.5 c 0.9 n 100: 0.3 / 0.11 | 0.3 / 0.09 | 8.0 / 0.95 | 5.7 / 0.79 | 8.0 / 1.00 | 8.0 / 1.00
+noise 0.5 c 0.9 n 300: 0.0 / 0.02 | 0.0 / 0.02 | 5.7 / 0.78 | 4.3 / 0.61 | 8.0 / 0.98 | 8.0 / 0.96
+noise 0.5 c 0.9 n 1000: 0.0 / 0.02 | 0.0 / 0.02 | 3.7 / 0.58 | 1.7 / 0.37 | 8.0 / 0.84 | 8.0 / 0.76
+noise 1.0 c 0.0 n 30: 3.3 / 1.00 | 0.3 / 1.00 | 0.0 / 1.00 | 0.0 / 1.00 | 3.3 / 1.00 | 0.7 / 1.00
+noise 1.0 c 0.0 n 100: 8.0 / 1.00 | 5.0 / 0.92 | 2.3 / 0.85 | 0.0 / 0.83 | 8.0 / 1.00 | 4.0 / 0.92
+noise 1.0 c 0.0 n 300: 7.7 / 0.94 | 5.3 / 0.76 | 3.0 / 0.86 | 0.0 / 0.54 | 7.7 / 0.94 | 5.3 / 0.88
+noise 1.0 c 0.0 n 1000: 8.0 / 0.98 | 5.7 / 0.77 | 4.0 / 0.63 | 0.0 / 0.57 | 8.0 / 0.98 | 4.7 / 0.68
+noise 1.0 c 0.5 n 30: 3.3 / 0.93 | 2.0 / 0.99 | 2.0 / 1.00 | 0.0 / 0.94 | 3.3 / 1.00 | 3.3 / 1.00
+noise 1.0 c 0.5 n 100: 5.7 / 0.69 | 6.3 / 0.86 | 8.0 / 1.00 | 4.7 / 0.91 | 8.0 / 1.00 | 8.0 / 1.00
+noise 1.0 c 0.5 n 300: 1.0 / 0.24 | 2.3 / 0.34 | 8.0 / 0.96 | 6.3 / 0.87 | 8.0 / 0.96 | 8.0 / 0.96
+noise 1.0 c 0.5 n 1000: 0.0 / 0.02 | 2.0 / 0.22 | 7.3 / 0.80 | 3.7 / 0.56 | 8.0 / 0.94 | 7.3 / 0.87
+noise 1.0 c 0.9 n 30: 3.7 / 0.71 | 0.0 / 0.28 | 2.7 / 0.95 | 0.0 / 0.96 | 4.3 / 0.92 | 4.3 / 0.92
+noise 1.0 c 0.9 n 100: 0.3 / 0.25 | 0.0 / 0.05 | 7.7 / 0.96 | 4.3 / 0.90 | 8.0 / 0.96 | 7.7 / 0.94
+noise 1.0 c 0.9 n 300: 0.0 / 0.02 | 0.0 / 0.02 | 8.0 / 0.95 | 6.3 / 0.72 | 8.0 / 1.00 | 8.0 / 0.98
+noise 1.0 c 0.9 n 1000: 0.0 / 0.02 | 0.0 / 0.02 | 8.0 / 0.90 | 4.3 / 0.69 | 8.0 / 0.96 | 8.0 / 0.96
+noise 2.0 c 0.0 n 30: 0.0 / 0.96 | 0.0 / 0.92 | 0.0 / 0.92 | 0.0 / 0.96 | 0.0 / 0.96 | 0.0 / 0.96
+noise 2.0 c 0.0 n 100: 0.7 / 1.00 | 0.0 / 0.92 | 0.0 / 0.96 | 0.0 / 0.92 | 0.7 / 1.00 | 0.0 / 1.00
+noise 2.0 c 0.0 n 300: 7.0 / 1.00 | 2.3 / 0.96 | 0.3 / 0.92 | 0.0 / 0.79 | 7.0 / 1.00 | 1.0 / 1.00
+noise 2.0 c 0.0 n 1000: 7.0 / 0.89 | 5.0 / 0.84 | 3.0 / 0.76 | 0.0 / 0.62 | 7.0 / 0.89 | 2.7 / 0.80
+noise 2.0 c 0.5 n 30: 0.0 / 0.96 | 0.0 / 0.97 | 0.0 / 0.98 | 0.0 / 0.98 | 0.0 / 0.96 | 0.0 / 1.00
+noise 2.0 c 0.5 n 100: 1.0 / 0.56 | 2.0 / 0.57 | 2.3 / 1.00 | 0.0 / 0.98 | 3.0 / 1.00 | 2.3 / 1.00
+noise 2.0 c 0.5 n 300: 0.0 / 0.21 | 0.7 / 0.27 | 8.0 / 1.00 | 2.7 / 0.84 | 8.0 / 1.00 | 8.0 / 1.00
+noise 2.0 c 0.5 n 1000: 0.0 / 0.02 | 0.0 / 0.02 | 7.7 / 0.93 | 5.0 / 0.79 | 7.7 / 0.94 | 7.7 / 0.94
+noise 2.0 c 0.9 n 30: 0.0 / 0.61 | 0.7 / 0.62 | 0.0 / 1.00 | 0.0 / 0.96 | 0.0 / 1.00 | 0.0 / 1.00
+noise 2.0 c 0.9 n 100: 0.0 / 0.24 | 0.0 / 0.02 | 0.7 / 0.92 | 0.0 / 0.92 | 0.3 / 0.92 | 0.7 / 0.96
+noise 2.0 c 0.9 n 300: 0.0 / 0.07 | 0.0 / 0.02 | 7.0 / 0.93 | 3.3 / 0.96 | 7.0 / 1.00 | 7.3 / 1.00
+noise 2.0 c 0.9 n 1000: 0.0 / 0.02 | 0.0 / 0.02 | 7.7 / 0.94 | 5.0 / 0.83 | 7.3 / 0.91 | 7.3 / 0.91
+
+== Probe 1: share of the true shared subspace inside the top-5 components, raw against unit-length profiles (c > 0; mean [min] of 3 seeds) ==
+noise 0.5 c 0.5 n 30: raw 0.898 [0.884] unit 0.982 [0.980]; recovered raw_L5 7.0 unit_L5 7.7 oracle 7.7
+noise 0.5 c 0.5 n 100: raw 0.878 [0.862] unit 0.982 [0.981]; recovered raw_L5 8.0 unit_L5 8.0 oracle 8.0
+noise 0.5 c 0.5 n 300: raw 0.900 [0.897] unit 0.984 [0.984]; recovered raw_L5 4.3 unit_L5 8.0 oracle 8.0
+noise 0.5 c 0.5 n 1000: raw 0.900 [0.892] unit 0.984 [0.983]; recovered raw_L5 2.3 unit_L5 7.0 oracle 8.0
+noise 0.5 c 0.9 n 30: raw 0.991 [0.988] unit 0.998 [0.998]; recovered raw_L5 7.0 unit_L5 7.3 oracle 7.3
+noise 0.5 c 0.9 n 100: raw 0.992 [0.991] unit 0.998 [0.998]; recovered raw_L5 8.0 unit_L5 8.0 oracle 8.0
+noise 0.5 c 0.9 n 300: raw 0.992 [0.991] unit 0.998 [0.998]; recovered raw_L5 5.7 unit_L5 8.0 oracle 8.0
+noise 0.5 c 0.9 n 1000: raw 0.992 [0.992] unit 0.998 [0.998]; recovered raw_L5 3.7 unit_L5 8.0 oracle 8.0
+noise 1.0 c 0.5 n 30: raw 0.979 [0.976] unit 0.987 [0.986]; recovered raw_L5 2.0 unit_L5 3.3 oracle 3.3
+noise 1.0 c 0.5 n 100: raw 0.982 [0.980] unit 0.989 [0.988]; recovered raw_L5 8.0 unit_L5 8.0 oracle 8.0
+noise 1.0 c 0.5 n 300: raw 0.982 [0.981] unit 0.989 [0.989]; recovered raw_L5 8.0 unit_L5 8.0 oracle 8.0
+noise 1.0 c 0.5 n 1000: raw 0.982 [0.980] unit 0.989 [0.988]; recovered raw_L5 7.3 unit_L5 7.3 oracle 8.0
+noise 1.0 c 0.9 n 30: raw 0.998 [0.998] unit 0.999 [0.998]; recovered raw_L5 2.7 unit_L5 4.3 oracle 4.3
+noise 1.0 c 0.9 n 100: raw 0.998 [0.998] unit 0.998 [0.998]; recovered raw_L5 7.7 unit_L5 7.7 oracle 8.0
+noise 1.0 c 0.9 n 300: raw 0.998 [0.998] unit 0.998 [0.998]; recovered raw_L5 8.0 unit_L5 8.0 oracle 8.0
+noise 1.0 c 0.9 n 1000: raw 0.998 [0.998] unit 0.998 [0.998]; recovered raw_L5 8.0 unit_L5 8.0 oracle 8.0
+noise 2.0 c 0.5 n 30: raw 0.989 [0.988] unit 0.988 [0.987]; recovered raw_L5 0.0 unit_L5 0.0 oracle 0.0
+noise 2.0 c 0.5 n 100: raw 0.991 [0.990] unit 0.991 [0.990]; recovered raw_L5 2.3 unit_L5 2.3 oracle 3.0
+noise 2.0 c 0.5 n 300: raw 0.991 [0.991] unit 0.990 [0.990]; recovered raw_L5 8.0 unit_L5 8.0 oracle 8.0
+noise 2.0 c 0.5 n 1000: raw 0.991 [0.990] unit 0.990 [0.990]; recovered raw_L5 7.7 unit_L5 7.7 oracle 7.7
+noise 2.0 c 0.9 n 30: raw 0.999 [0.999] unit 0.999 [0.999]; recovered raw_L5 0.0 unit_L5 0.0 oracle 0.0
+noise 2.0 c 0.9 n 100: raw 0.999 [0.999] unit 0.999 [0.999]; recovered raw_L5 0.7 unit_L5 0.7 oracle 0.3
+noise 2.0 c 0.9 n 300: raw 0.999 [0.999] unit 0.999 [0.999]; recovered raw_L5 7.0 unit_L5 7.3 oracle 7.0
+noise 2.0 c 0.9 n 1000: raw 0.999 [0.999] unit 0.999 [0.999]; recovered raw_L5 7.7 unit_L5 7.3 oracle 7.3
+
+== Probe 1: raw eigenvalues, 5th / 6th (the gap the page's arm cuts at), by cell (mean of 3 seeds) ==
+noise 0.5 c 0.0 n 30: raw 1.09 unit 1.03
+noise 0.5 c 0.0 n 100: raw 1.11 unit 1.04
+noise 0.5 c 0.0 n 300: raw 1.11 unit 1.03
+noise 0.5 c 0.0 n 1000: raw 1.05 unit 1.04
+noise 0.5 c 0.5 n 30: raw 1.83 unit 2.40
+noise 0.5 c 0.5 n 100: raw 2.18 unit 5.07
+noise 0.5 c 0.5 n 300: raw 2.84 unit 6.99
+noise 0.5 c 0.5 n 1000: raw 2.66 unit 7.35
+noise 0.5 c 0.9 n 30: raw 9.64 unit 12.80
+noise 0.5 c 0.9 n 100: raw 13.91 unit 23.90
+noise 0.5 c 0.9 n 300: raw 21.09 unit 35.02
+noise 0.5 c 0.9 n 1000: raw 21.75 unit 51.05
+noise 1.0 c 0.0 n 30: raw 1.04 unit 1.04
+noise 1.0 c 0.0 n 100: raw 1.05 unit 1.03
+noise 1.0 c 0.0 n 300: raw 1.11 unit 1.05
+noise 1.0 c 0.0 n 1000: raw 1.09 unit 1.05
+noise 1.0 c 0.5 n 30: raw 2.51 unit 2.56
+noise 1.0 c 0.5 n 100: raw 5.12 unit 6.30
+noise 1.0 c 0.5 n 300: raw 6.64 unit 8.97
+noise 1.0 c 0.5 n 1000: raw 7.41 unit 11.25
+noise 1.0 c 0.9 n 30: raw 18.29 unit 16.56
+noise 1.0 c 0.9 n 100: raw 40.45 unit 38.28
+noise 1.0 c 0.9 n 300: raw 56.35 unit 52.84
+noise 1.0 c 0.9 n 1000: raw 70.76 unit 74.90
+noise 2.0 c 0.0 n 30: raw 1.04 unit 1.03
+noise 2.0 c 0.0 n 100: raw 1.01 unit 1.02
+noise 2.0 c 0.0 n 300: raw 1.03 unit 1.02
+noise 2.0 c 0.0 n 1000: raw 1.02 unit 1.01
+noise 2.0 c 0.5 n 30: raw 3.17 unit 2.80
+noise 2.0 c 0.5 n 100: raw 7.81 unit 6.95
+noise 2.0 c 0.5 n 300: raw 14.63 unit 13.49
+noise 2.0 c 0.5 n 1000: raw 19.79 unit 20.04
+noise 2.0 c 0.9 n 30: raw 21.47 unit 14.60
+noise 2.0 c 0.9 n 100: raw 61.47 unit 40.05
+noise 2.0 c 0.9 n 300: raw 123.67 unit 77.01
+noise 2.0 c 0.9 n 1000: raw 191.93 unit 98.25
+
+== Probe 1: unit-length components: eigenvalue / permutation threshold and node participation, the 5 true shared components (c > 0, components 1-5) against the others among the top 13, by n (all noise levels and seeds): min-max ==
+n 30: shared ratio 1.14-5.44, participation 213-325; others ratio up to 1.23, participation among those above the threshold 161-228; others passing both tests (ratio > 1, participation >= N/10): 15
+n 100: shared ratio 3.62-11.63, participation 227-308; others ratio up to 1.46, participation among those above the threshold 55-222; others passing both tests (ratio > 1, participation >= N/10): 36
+n 300: shared ratio 7.61-22.94, participation 227-311; others ratio up to 2.08, participation among those above the threshold 19-171; others passing both tests (ratio > 1, participation >= N/10): 35
+n 1000: shared ratio 13.57-39.95, participation 229-301; others ratio up to 3.10, participation among those above the threshold 12-103; others passing both tests (ratio > 1, participation >= N/10): 18
+components removed by adaptive_n10 / adaptive_n5 / adaptive_eig at c = 0, by n (mean over 9 worlds):
+  n 30: 1.7 / 1.7 / 1.7
+  n 100: 4.0 / 3.0 / 4.1
+  n 300: 3.9 / 0.9 / 6.3
+  n 1000: 2.0 / 0.0 / 7.9
+
+== The participation ratio the check computes (page's JSON, floors.effective_columns), by c: min-max over the 36 worlds, and by n ==
+c 0.0: 19.5-355.9; as a share of n 0.057-0.955; n 30: 19.5-28.7; n 100: 38.0-85.2; n 300: 46.3-194.7; n 1000: 56.9-355.9
+c 0.5: 9.2-19.5; as a share of n 0.014-0.428; n 30: 9.2-12.8; n 100: 12.6-17.0; n 300: 13.2-18.7; n 1000: 14.4-19.5
+c 0.9: 4.8-6.1; as a share of n 0.006-0.184; n 30: 4.8-5.5; n 100: 5.6-6.0; n 300: 5.6-6.0; n 1000: 5.7-6.1
+
+== Probe 2: the ratio R_k (median squared cosine of node pairs / independent value) ==
+design seeds 0-2: c=0, R_0 0.983-1.029
+   c=0.5: R_0 2.17-49.2; R_4 1.111-8.9; R_5 0.997-1.158; R_8 0.992-1.168; n / R_0 by n: 30: 13.2, 100: 18.8, 300: 20.4, 1000: 21.8
+   c=0.9: R_0 5.95-198.3; R_4 3.981-238.4; R_5 0.999-1.153; R_8 0.993-1.126; n / R_0 by n: 30: 4.7, 100: 5.1, 300: 5.1, 1000: 5.2
+   stop 1.25, c=0.0: components removed -> worlds {0: 36}; not the true count (noise, n, seed, removed): []
+   stop 1.25, c=0.5: components removed -> worlds {4: 6, 5: 30}; not the true count (noise, n, seed, removed): [(2.0, 30, 0, 4), (0.5, 30, 1, 4), (1.0, 30, 1, 4), (0.5, 30, 2, 4), (1.0, 30, 2, 4), (2.0, 30, 2, 4)]
+   stop 1.25, c=0.9: components removed -> worlds {5: 36}; not the true count (noise, n, seed, removed): []
+   stop 1.15, c=0.0: components removed -> worlds {0: 36}; not the true count (noise, n, seed, removed): []
+   stop 1.15, c=0.5: components removed -> worlds {4: 1, 5: 34, 10: 1}; not the true count (noise, n, seed, removed): [(0.5, 30, 1, 4), (0.5, 1000, 1, 10)]
+   stop 1.15, c=0.9: components removed -> worlds {5: 35, 6: 1}; not the true count (noise, n, seed, removed): [(0.5, 1000, 2, 6)]
+test seeds 3-5: c=0, R_0 0.990-1.017
+   c=0.5: R_0 2.21-48.6; R_4 1.138-10.9; R_5 0.990-1.151; R_8 0.984-1.133; n / R_0 by n: 30: 13.2, 100: 18.5, 300: 20.3, 1000: 21.6
+   c=0.9: R_0 5.96-198.7; R_4 3.570-255.5; R_5 0.996-1.174; R_8 0.989-1.150; n / R_0 by n: 30: 4.8, 100: 5.0, 300: 5.2, 1000: 5.2
+   stop 1.25, c=0.0: components removed -> worlds {0: 36}; not the true count (noise, n, seed, removed): []
+   stop 1.25, c=0.5: components removed -> worlds {4: 8, 5: 28}; not the true count (noise, n, seed, removed): [(1.0, 30, 3, 4), (2.0, 30, 3, 4), (0.5, 30, 4, 4), (1.0, 30, 4, 4), (2.0, 30, 4, 4), (0.5, 30, 5, 4), (1.0, 30, 5, 4), (2.0, 30, 5, 4)]
+   stop 1.25, c=0.9: components removed -> worlds {5: 36}; not the true count (noise, n, seed, removed): []
+   stop 1.15, c=0.0: components removed -> worlds {0: 36}; not the true count (noise, n, seed, removed): []
+   stop 1.15, c=0.5: components removed -> worlds {4: 1, 5: 34, 8: 1}; not the true count (noise, n, seed, removed): [(1.0, 30, 3, 4), (0.5, 1000, 4, 8)]
+   stop 1.15, c=0.9: components removed -> worlds {5: 34, 7: 1, 8: 1}; not the true count (noise, n, seed, removed): [(0.5, 1000, 3, 8), (0.5, 1000, 5, 7)]
+
+== Probe 2: mean recovered of 8 / precision, by column correlation; design seeds 0-2 and test seeds 3-5 (36 worlds per entry) ==
+-- design seeds 0-2
+centroid | 6.08 / 0.96 | 2.11 / 0.45 | 0.83 / 0.23 | all 3.01
+raw_L5 | 2.22 / 0.80 | 5.42 / 0.89 | 5.50 / 0.90 | all 4.38
+unit_L5 | 3.28 / 0.86 | 6.28 / 0.96 | 6.22 / 0.94 | all 5.26
+oracle | 6.08 / 0.96 | 6.47 / 0.97 | 6.19 / 0.95 | all 6.25
+min_to_members | 5.17 / 0.98 | 4.44 / 0.89 | 3.14 / 0.71 | all 4.25
+median_rule_125 | 6.08 / 0.96 | 6.25 / 0.96 | 6.22 / 0.94 | all 6.19
+median_rule_115 | 6.08 / 0.96 | 6.28 / 0.96 | 6.22 / 0.94 | all 6.19
+median_rule_125_nk | 6.08 / 0.96 | 6.08 / 0.96 | 6.11 / 0.95 | all 6.09
+-- test seeds 3-5
+centroid | 6.39 / 0.98 | 1.89 / 0.42 | 0.67 / 0.22 | all 2.98
+raw_L5 | 2.19 / 0.78 | 5.47 / 0.91 | 5.42 / 0.91 | all 4.36
+unit_L5 | 3.00 / 0.82 | 6.11 / 0.97 | 6.28 / 0.97 | all 5.13
+oracle | 6.39 / 0.98 | 6.14 / 0.97 | 6.31 / 0.96 | all 6.28
+min_to_members | 5.36 / 0.99 | 4.50 / 0.89 | 3.33 / 0.72 | all 4.40
+median_rule_125 | 6.39 / 0.98 | 6.14 / 0.98 | 6.28 / 0.97 | all 6.27
+median_rule_115 | 6.39 / 0.98 | 6.06 / 0.97 | 6.11 / 0.95 | all 6.19
+median_rule_125_nk | 6.39 / 0.98 | 6.00 / 0.98 | 6.08 / 0.97 | all 6.16
+-- all six
+centroid | 6.24 / 0.97 | 2.00 / 0.44 | 0.75 / 0.23 | all 3.00
+raw_L5 | 2.21 / 0.79 | 5.44 / 0.90 | 5.46 / 0.90 | all 4.37
+unit_L5 | 3.14 / 0.84 | 6.19 / 0.97 | 6.25 / 0.95 | all 5.19
+oracle | 6.24 / 0.97 | 6.31 / 0.97 | 6.25 / 0.96 | all 6.26
+min_to_members | 5.26 / 0.99 | 4.47 / 0.89 | 3.24 / 0.72 | all 4.32
+median_rule_125 | 6.24 / 0.97 | 6.19 / 0.97 | 6.25 / 0.95 | all 6.23
+median_rule_115 | 6.24 / 0.97 | 6.17 / 0.96 | 6.17 / 0.95 | all 6.19
+median_rule_125_nk | 6.24 / 0.97 | 6.04 / 0.97 | 6.10 / 0.96 | all 6.12
+
+== Probe 2, test seeds 3-5: per cell recovered / precision / spurious modules of two or more: centroid | raw_L5 | oracle | median_rule_125 | median_rule_115 | min_to_members ==
+noise 0.5 c 0.0 n 30: 8.0 / 1.00 / 0.0 | 2.7 / 0.84 / 1.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 7.7 / 1.00 / 0.0
+noise 0.5 c 0.0 n 100: 7.7 / 1.00 / 0.3 | 4.7 / 0.68 / 0.3 | 7.7 / 1.00 / 0.3 | 7.7 / 1.00 / 0.3 | 7.7 / 1.00 / 0.3 | 7.7 / 1.00 / 0.3
+noise 0.5 c 0.0 n 300: 8.0 / 1.00 / 0.0 | 2.7 / 0.50 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0
+noise 0.5 c 0.0 n 1000: 7.7 / 0.88 / 0.0 | 4.0 / 0.51 / 0.0 | 7.7 / 0.88 / 0.0 | 7.7 / 0.88 / 0.0 | 7.7 / 0.88 / 0.0 | 7.7 / 0.96 / 0.0
+noise 0.5 c 0.5 n 30: 7.3 / 0.89 / 12.7 | 7.3 / 0.99 / 0.3 | 8.0 / 1.00 / 0.7 | 8.0 / 0.97 / 1.7 | 8.0 / 1.00 / 0.7 | 6.7 / 0.93 / 12.7
+noise 0.5 c 0.5 n 100: 6.0 / 0.65 / 36.3 | 7.7 / 0.90 / 0.0 | 8.0 / 1.00 / 0.3 | 8.0 / 1.00 / 0.3 | 8.0 / 1.00 / 0.3 | 8.0 / 0.97 / 44.7
+noise 0.5 c 0.5 n 300: 0.3 / 0.09 / 12.3 | 7.0 / 0.76 / 2.7 | 7.7 / 0.96 / 0.0 | 7.7 / 0.94 / 0.0 | 7.7 / 0.94 / 0.0 | 7.7 / 0.88 / 53.7
+noise 0.5 c 0.5 n 1000: 0.0 / 0.02 / 1.0 | 3.3 / 0.51 / 8.7 | 8.0 / 0.92 / 0.0 | 8.0 / 0.94 / 0.0 | 6.7 / 0.86 / 0.0 | 7.7 / 0.83 / 50.7
+noise 0.5 c 0.9 n 30: 4.3 / 0.64 / 42.3 | 6.7 / 0.98 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 4.7 / 0.87 / 46.7
+noise 0.5 c 0.9 n 100: 0.0 / 0.11 / 15.3 | 8.0 / 0.93 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 7.3 / 0.80 / 55.0
+noise 0.5 c 0.9 n 300: 0.0 / 0.02 / 0.3 | 5.7 / 0.72 / 1.3 | 8.0 / 0.94 / 0.0 | 8.0 / 0.92 / 0.0 | 8.0 / 0.92 / 0.0 | 5.7 / 0.65 / 57.3
+noise 0.5 c 0.9 n 1000: 0.0 / 0.02 / 0.0 | 3.0 / 0.56 / 6.3 | 8.0 / 0.90 / 0.0 | 8.0 / 0.90 / 0.0 | 6.0 / 0.77 / 0.0 | 6.0 / 0.61 / 46.0
+noise 1.0 c 0.0 n 30: 5.3 / 1.00 / 0.0 | 0.0 / 1.00 / 1.0 | 5.3 / 1.00 / 0.0 | 5.3 / 1.00 / 0.0 | 5.3 / 1.00 / 0.0 | 1.0 / 1.00 / 0.0
+noise 1.0 c 0.0 n 100: 7.7 / 1.00 / 0.7 | 3.0 / 0.96 / 0.3 | 7.7 / 1.00 / 0.7 | 7.7 / 1.00 / 0.7 | 7.7 / 1.00 / 0.7 | 7.0 / 1.00 / 0.7
+noise 1.0 c 0.0 n 300: 8.0 / 1.00 / 0.0 | 2.7 / 0.67 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 7.7 / 1.00 / 0.0
+noise 1.0 c 0.0 n 1000: 8.0 / 0.90 / 1.0 | 3.0 / 0.56 / 0.7 | 8.0 / 0.90 / 1.0 | 8.0 / 0.90 / 1.0 | 8.0 / 0.90 / 1.0 | 8.0 / 1.00 / 1.0
+noise 1.0 c 0.5 n 30: 3.7 / 0.91 / 10.3 | 2.0 / 1.00 / 1.0 | 2.7 / 1.00 / 0.3 | 3.0 / 1.00 / 1.3 | 3.3 / 1.00 / 1.0 | 0.7 / 0.97 / 10.7
+noise 1.0 c 0.5 n 100: 5.0 / 0.65 / 31.0 | 7.3 / 0.96 / 0.7 | 7.7 / 0.96 / 0.3 | 7.7 / 0.96 / 0.3 | 7.7 / 0.96 / 0.3 | 6.3 / 0.99 / 38.7
+noise 1.0 c 0.5 n 300: 0.0 / 0.08 / 11.7 | 7.7 / 0.96 / 0.7 | 7.7 / 0.94 / 0.7 | 7.7 / 0.96 / 0.7 | 7.7 / 0.96 / 0.7 | 7.7 / 0.95 / 56.3
+noise 1.0 c 0.5 n 1000: 0.0 / 0.02 / 1.3 | 8.0 / 0.91 / 0.3 | 8.0 / 0.92 / 0.3 | 8.0 / 0.96 / 0.3 | 8.0 / 0.96 / 0.3 | 6.7 / 0.82 / 56.0
+noise 1.0 c 0.9 n 30: 2.7 / 0.67 / 40.3 | 3.7 / 0.96 / 0.7 | 4.0 / 1.00 / 1.0 | 4.0 / 0.99 / 0.3 | 4.0 / 0.99 / 0.3 | 2.0 / 0.89 / 44.7
+noise 1.0 c 0.9 n 100: 0.3 / 0.22 / 10.3 | 6.7 / 0.96 / 0.3 | 7.3 / 0.96 / 0.0 | 7.3 / 0.96 / 0.3 | 7.3 / 0.96 / 0.3 | 4.0 / 0.80 / 55.3
+noise 1.0 c 0.9 n 300: 0.0 / 0.02 / 1.0 | 8.0 / 0.98 / 0.0 | 8.0 / 0.98 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 3.0 / 0.69 / 57.0
+noise 1.0 c 0.9 n 1000: 0.0 / 0.02 / 0.0 | 8.0 / 0.80 / 0.0 | 8.0 / 0.88 / 0.3 | 8.0 / 0.88 / 0.3 | 8.0 / 0.88 / 0.3 | 4.0 / 0.60 / 48.0
+noise 2.0 c 0.0 n 30: 0.0 / 0.96 / 0.0 | 0.0 / 0.96 / 0.7 | 0.0 / 0.96 / 0.0 | 0.0 / 0.96 / 0.0 | 0.0 / 0.96 / 0.0 | 0.0 / 0.96 / 0.0
+noise 2.0 c 0.0 n 100: 1.0 / 1.00 / 0.0 | 0.0 / 0.96 / 0.7 | 1.0 / 1.00 / 0.0 | 1.0 / 1.00 / 0.0 | 1.0 / 1.00 / 0.0 | 0.0 / 1.00 / 0.0
+noise 2.0 c 0.0 n 300: 7.3 / 1.00 / 0.0 | 0.7 / 0.96 / 0.0 | 7.3 / 1.00 / 0.0 | 7.3 / 1.00 / 0.0 | 7.3 / 1.00 / 0.0 | 2.7 / 1.00 / 0.0
+noise 2.0 c 0.0 n 1000: 8.0 / 1.00 / 0.0 | 3.0 / 0.80 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 8.0 / 1.00 / 0.0 | 7.0 / 1.00 / 0.0
+noise 2.0 c 0.5 n 30: 0.0 / 0.99 / 12.3 | 0.0 / 0.96 / 0.7 | 0.0 / 1.00 / 0.3 | 0.0 / 1.00 / 1.0 | 0.0 / 0.96 / 0.7 | 0.0 / 1.00 / 13.0
+noise 2.0 c 0.5 n 100: 0.3 / 0.54 / 34.3 | 1.0 / 0.97 / 0.0 | 1.3 / 1.00 / 0.0 | 1.3 / 0.97 / 0.0 | 1.3 / 0.97 / 0.0 | 0.0 / 0.84 / 43.7
+noise 2.0 c 0.5 n 300: 0.0 / 0.23 / 12.3 | 6.3 / 1.00 / 0.3 | 6.7 / 1.00 / 0.0 | 6.3 / 1.00 / 0.3 | 6.3 / 1.00 / 0.3 | 1.7 / 0.82 / 56.3
+noise 2.0 c 0.5 n 1000: 0.0 / 0.02 / 0.7 | 8.0 / 1.00 / 0.7 | 8.0 / 1.00 / 0.7 | 8.0 / 1.00 / 0.7 | 8.0 / 1.00 / 0.7 | 1.0 / 0.69 / 50.7
+noise 2.0 c 0.9 n 30: 0.3 / 0.64 / 39.3 | 0.0 / 1.00 / 0.7 | 0.0 / 1.00 / 0.3 | 0.0 / 1.00 / 0.7 | 0.0 / 1.00 / 0.7 | 0.0 / 0.78 / 47.0
+noise 2.0 c 0.9 n 100: 0.3 / 0.24 / 15.0 | 0.7 / 1.00 / 0.3 | 1.3 / 1.00 / 0.3 | 1.3 / 1.00 / 0.3 | 1.3 / 1.00 / 0.3 | 1.0 / 0.79 / 57.7
+noise 2.0 c 0.9 n 300: 0.0 / 0.04 / 0.3 | 7.0 / 1.00 / 0.0 | 7.3 / 0.96 / 0.0 | 7.0 / 0.96 / 0.0 | 7.0 / 0.96 / 0.0 | 0.7 / 0.59 / 56.0
+noise 2.0 c 0.9 n 1000: 0.0 / 0.02 / 0.0 | 7.7 / 0.98 / 0.0 | 7.7 / 0.96 / 0.0 | 7.7 / 0.98 / 0.0 | 7.7 / 0.98 / 0.0 | 1.7 / 0.56 / 45.3
+
+== Probe 2: head-to-head over worlds, planted_recovered ==
+median_rule_125 vs centroid, design seeds: c=0.0: more 0, equal 36, fewer 0 (mean +0.00); c=0.5: more 28, equal 5, fewer 3 (mean +4.14); c=0.9: more 30, equal 5, fewer 1 (mean +5.39)
+median_rule_125 vs centroid, test seeds: c=0.0: more 0, equal 36, fewer 0 (mean +0.00); c=0.5: more 27, equal 7, fewer 2 (mean +4.25); c=0.9: more 32, equal 3, fewer 1 (mean +5.61)
+median_rule_125 vs raw_L5, design seeds: c=0.0: more 31, equal 5, fewer 0 (mean +3.86); c=0.5: more 10, equal 26, fewer 0 (mean +0.83); c=0.9: more 10, equal 24, fewer 2 (mean +0.72)
+median_rule_125 vs raw_L5, test seeds: c=0.0: more 31, equal 5, fewer 0 (mean +4.19); c=0.5: more 10, equal 26, fewer 0 (mean +0.67); c=0.9: more 13, equal 22, fewer 1 (mean +0.86)
+median_rule_125 vs oracle, design seeds: c=0.0: more 0, equal 36, fewer 0 (mean +0.00); c=0.5: more 1, equal 30, fewer 5 (mean -0.22); c=0.9: more 3, equal 31, fewer 2 (mean +0.03)
+median_rule_125 vs oracle, test seeds: c=0.0: more 0, equal 36, fewer 0 (mean +0.00); c=0.5: more 2, equal 31, fewer 3 (mean +0.00); c=0.9: more 1, equal 33, fewer 2 (mean -0.03)
+median_rule_125 vs min_to_members, design seeds: c=0.0: more 14, equal 21, fewer 1 (mean +0.92); c=0.5: more 21, equal 13, fewer 2 (mean +1.81); c=0.9: more 30, equal 5, fewer 1 (mean +3.08)
+median_rule_125 vs min_to_members, test seeds: c=0.0: more 12, equal 24, fewer 0 (mean +1.03); c=0.5: more 19, equal 16, fewer 1 (mean +1.64); c=0.9: more 29, equal 7, fewer 0 (mean +2.94)
+median_rule_125 vs median_rule_115, design seeds: c=0.0: more 0, equal 36, fewer 0 (mean +0.00); c=0.5: more 1, equal 34, fewer 1 (mean -0.03); c=0.9: more 0, equal 36, fewer 0 (mean +0.00)
+median_rule_125 vs median_rule_115, test seeds: c=0.0: more 0, equal 36, fewer 0 (mean +0.00); c=0.5: more 1, equal 34, fewer 1 (mean +0.08); c=0.9: more 2, equal 34, fewer 0 (mean +0.17)
+median_rule_125_nk vs median_rule_125, design seeds: c=0.0: more 0, equal 36, fewer 0 (mean +0.00); c=0.5: more 0, equal 32, fewer 4 (mean -0.17); c=0.9: more 1, equal 32, fewer 3 (mean -0.11)
+median_rule_125_nk vs median_rule_125, test seeds: c=0.0: more 0, equal 36, fewer 0 (mean +0.00); c=0.5: more 0, equal 32, fewer 4 (mean -0.14); c=0.9: more 0, equal 32, fewer 4 (mean -0.19)
+min_to_members vs raw_L5, design seeds: c=0.0: more 27, equal 9, fewer 0 (mean +2.94); c=0.5: more 8, equal 10, fewer 18 (mean -0.97); c=0.9: more 5, equal 10, fewer 21 (mean -2.36)
+min_to_members vs raw_L5, test seeds: c=0.0: more 28, equal 8, fewer 0 (mean +3.17); c=0.5: more 7, equal 13, fewer 16 (mean -0.97); c=0.9: more 5, equal 9, fewer 22 (mean -2.08)
+min_to_members vs centroid, design seeds: c=0.0: more 1, equal 21, fewer 14 (mean -0.92); c=0.5: more 23, equal 5, fewer 8 (mean +2.33); c=0.9: more 21, equal 12, fewer 3 (mean +2.31)
+min_to_members vs centroid, test seeds: c=0.0: more 0, equal 24, fewer 12 (mean -1.03); c=0.5: more 21, equal 10, fewer 5 (mean +2.61); c=0.9: more 24, equal 9, fewer 3 (mean +2.67)
+
+== Probe 2, all six seeds: cells (mean of 6 worlds) where min_to_members recovers more than median_rule_125, and its spurious modules ==
+noise 0.5 c 0.5 n 1000: min_to_members 7.67 median_rule_125 7.50 centroid 0.17
+c=0.0: spurious modules of two or more, mean a world: centroid 0.2, raw_L5 0.3, median_rule_125 0.2, min_to_members 0.2; recall: centroid 0.79, raw_L5 0.44, median_rule_125 0.79, min_to_members 0.65; shared node in both best matches: centroid 0.67, median_rule_125 0.67, min_to_members 0.44
+c=0.5: spurious modules of two or more, mean a world: centroid 14.6, raw_L5 1.4, median_rule_125 0.5, min_to_members 40.9; recall: centroid 0.77, raw_L5 0.76, median_rule_125 0.79, min_to_members 0.59; shared node in both best matches: centroid 0.58, median_rule_125 0.65, min_to_members 0.24
+c=0.9: spurious modules of two or more, mean a world: centroid 13.6, raw_L5 0.8, median_rule_125 0.2, min_to_members 51.6; recall: centroid 0.80, raw_L5 0.76, median_rule_125 0.78, min_to_members 0.56; shared node in both best matches: centroid 0.64, median_rule_125 0.64, min_to_members 0.22
+shared node in both best matches at c=0 by n (centroid / min_to_members / median_rule_125): n 30: 0.25 / 0.06 / 0.25; n 100: 0.53 / 0.22 / 0.53; n 300: 0.92 / 0.64 / 0.92; n 1000: 1.00 / 0.86 / 1.00
