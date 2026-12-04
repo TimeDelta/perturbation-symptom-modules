@@ -385,3 +385,21 @@ Stated for the session; none of it is done here.
 - No new literature search was run; the two papers quoted were already in `docs/references.bib`, and one was read in
   full text for this pass. No bibliography entry was added or changed.
 - The weights were computed on a stand-in class table. Nothing was measured on a graph or a build.
+
+## 9. Dated addition, 4 December 2026: claims of this record checked by a later pass
+
+A later Fable pass of the same day, `docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md`
+(section 4), checked this record's claims. The text above is left as written; read these with it:
+
+- Section 5's "under counting noise the minimum-variance estimate of a shared rate is the pooled count" is true as
+  worded and incomplete. With the spread between dissections that section 5 itself measured, the weight on HPA's 11
+  nuclei that minimises the variance is 0.47 to 0.50, against B's 0.44. B is within 0.6 per cent of that optimum, so
+  the recommendation stands, but the sentence is not to be cited as its reason.
+- The ambient RNA that B brings in and the cerebellar ambient that it halves are right in direction, and the sizes
+  change the reading: cerebellar granule-cell RNA is 3.4 per cent of the reads of HPA's 11 nuclei, and choroid plexus
+  RNA about 1.1 per cent of the other 31 nuclei's reads, so pooling removes more ambient RNA than it adds; and no
+  gene's class weight moves by ambient RNA under any option.
+- "The factor moves by under 4 per cent between subsets and depths" holds at the depths measured here; the factor does
+  depend on depth (0.971 at the depth of HPA's 11 nuclei, 0.821 at 100,000 reads), which this record did not say.
+- The constant 1.0756, "measured and not explained" in sections 0 and 8, is the geometric mean of the 832 clusters'
+  TMM values.
