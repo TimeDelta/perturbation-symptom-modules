@@ -1559,6 +1559,18 @@
       "recorded": "2026-12-04",
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_siletti_monotone_2026-12-04.md"
+    },
+    "docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "a Fable pass on decision 9.155 answering two things the owner put to Fable on 4 December 2026: their view that combining the two sources for purkinje_neuron mitigates errors from both, and the scaling of the classes that stay atlas-derived; every linear combination of HPA's 11 Purkinje nuclei with the atlas cluster's other 31 is one weight, pooling by reads and the plain mean of the two sets are within 1 per cent of the variance-minimising weight and give the same class weights, HPA's cluster alone carries about twice that variance, and the earlier record's minimum-variance sentence is corrected; the repository's trimmed-mean route reads 26 to 31 per cent above HPA's own method because of its reference, and the recommendation, for the owner to rule, of HPA's own method for the atlas-derived classes; nothing in it is built or ruled; scripts and outputs in the folder of the same name"
+    },
+    "docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md"
     }
   }
 }

@@ -1,0 +1,64 @@
+region datasets: ['amygdala, neurons', 'amygdala, non-neuronal', 'basal ganglia, neurons', 'basal ganglia, non-neuronal', 'cerebellum, neurons', 'cerebellum, non-neuronal', 'cerebral cortex, neurons', 'cerebral cortex, non-neuronal', 'hippocampal formation, neurons', 'hippocampal formation, non-neuronal', 'hypothalamus, neurons', 'hypothalamus, non-neuronal', 'medulla oblongata, neurons', 'medulla oblongata, non-neuronal', 'midbrain, neurons', 'midbrain, non-neuronal', 'pons, neurons', 'pons, non-neuronal', 'spinal cord, neurons', 'spinal cord, non-neuronal', 'thalamus, neurons', 'thalamus, non-neuronal']
+
+(a) share of each set's reads that is a neighbour's RNA: sum of the set's rate over marker genes / sum of the source's rate over them
+    marker genes of a source: the 100 highest in the source among genes where the lower of rate(H), rate(R) is at most 1% of the source's rate
+  cerebellum, all clusters pooled           : H 0.0387 (median per gene 0.0306; 833 reads), R 0.0092 (median 0.0060; 251 reads); first markers NKAIN2, FSTL5, CADPS2, ADGRL3, ZFPM2, UNC13C, PDE1A, CA10
+  cerebellar granule cells                  : H 0.0342 (median per gene 0.0356; 1042 reads), R 0.0037 (median 0.0014; 145 reads); first markers CADPS2, FSTL5, NKAIN2, TIAM1, UNC13C, ZFPM2, PDE1A, CA10
+  cerebellum, bergmann glia and astrocytes  : H 0.0103 (median per gene 0.0076; 497 reads), R 0.0062 (median 0.0048; 383 reads); first markers TRPM3, SLC1A3, ADGRL3, SLC4A4, ADAMTSL1, CDH20, CTNNA3, LAMA2
+  pons and medulla, all clusters pooled     : H 0.0235 (median per gene 0.0060; 503 reads), R 0.0220 (median 0.0062; 600 reads); first markers KCNQ5, ADGRL3, NKAIN2, FSTL5, PCDH7, MARCHF1, CA10, THSD7B
+  pons and medulla, oligodendrocytes        : H 0.0054 (median per gene 0.0034; 336 reads), R 0.0068 (median 0.0057; 536 reads); first markers QKI, CTNNA3, PLP1, MBP, ST18, PDE4B, NKAIN2, RNF220
+  pons and medulla, choroid plexus          : H 0.0053 (median per gene 0.0046; 414 reads), R 0.0061 (median 0.0047; 599 reads); first markers TTR, TRPM3, HTR2C, GRM8, SLC38A11, PRLR, RBM47, PDZRN3
+  pons and medulla, astrocytes              : H 0.0104 (median per gene 0.0076; 526 reads), R 0.0098 (median 0.0038; 636 reads); first markers NRG3, TRPM3, HPSE2, GFAP, PITPNC1, SLC1A2, RYR3, NTRK2
+  mitochondrial protein-coding genes (13): share of reads H 0.0016, R 0.0050
+  excess used below: granule RNA in H over R 0.0305; oligodendrocyte RNA in R over H 0.0014; choroid plexus RNA in R over H 0.0007
+
+(c) against B, median ratio over the genes at 20 nCPM or more in B; first under counting noise alone (50 random splits of cluster 314's reads at H's and R's depths), then observed
+  E: noise alone 0.977 (zeros 5500); observed 0.985 (zeros 5500)
+  G: noise alone 0.976 (zeros 7476); observed 0.980 (zeros 7739)
+  MIN: noise alone 0.899 (zeros 7476); observed 0.864 (zeros 7739)
+  genes at 20 to 50 nCPM in B (3056): observed median MIN/B 0.820, G/B 0.974, H/B 0.991, R/B 0.976
+  genes at 50 to 200 nCPM in B (2960): observed median MIN/B 0.873, G/B 0.981, H/B 1.001, R/B 0.968
+  genes at 200 to 1e+09 nCPM in B (970): observed median MIN/B 0.908, G/B 0.985, H/B 1.012, R/B 0.960
+
+(d) each option as the purkinje_neuron column of the 18-class stand-in table
+option  zeros  at_1_or_more  others_fall_02  of_them_3_reads_or_fewer  purkinje_top  top_on_3_reads_or_fewer  weight_half_or_more  ambient_half_or_more_of_value  of_them_weight_02_or_more  of_them_lower_another_by_02
+     H   6902         12678             720                        60          1213                      165                 3972                          285.0                        0.0                          0.0
+     M   5500         13312             648                        12          1140                      147                 4053                          221.0                        0.0                          0.0
+     E   5500         13312             606                        10          1069                      154                 4006                          159.0                        0.0                          0.0
+     B   5500         14080             618                         7          1098                      159                 4150                          172.0                        0.0                          0.0
+     G   7739         11841             556                         5           886                       31                 3661                            NaN                        NaN                          NaN
+   MIN   7739         11841             410                         1           661                       25                 2721                            NaN                        NaN                          NaN
+     R   6337         13243             605                        46          1100                      204                 4028                           10.0                        0.0                          0.0
+
+marker and ambient genes, nCPM (weight in purkinje_neuron)
+          reads H / R                H                M                E                B                G              MIN                R
+PCP2        234 / 395    558.3 (0.998)    608.5 (0.998)    636.4 (0.998)    658.8 (0.998)    631.6 (0.998)    558.3 (0.998)    714.5 (0.999)
+CALB1      550 / 1062   1312.3 (0.999)   1500.3 (0.999)   1616.7 (0.999)   1688.3 (0.999)   1587.8 (0.999)   1312.3 (0.999)   1921.1 (0.999)
+CA8       1743 / 2533   4158.8 (1.000)   4318.6 (1.000)   4370.4 (1.000)   4478.3 (1.000)   4365.3 (1.000)   4158.8 (1.000)   4582.1 (1.000)
+GRM1      1304 / 1616   3111.3 (1.000)   3084.8 (1.000)   3017.3 (1.000)   3058.2 (1.000)   3015.8 (1.000)   2923.3 (1.000)   2923.3 (1.000)
+ITPR1     6864 / 8769  16377.5 (1.000)  16375.1 (1.000)  16120.1 (1.000)  16372.7 (1.000)  16118.0 (1.000)  15862.6 (1.000)  15862.6 (1.000)
+ALDOC       334 / 786    796.9 (0.999)    985.0 (0.999)   1109.4 (0.999)   1173.0 (0.999)   1064.5 (0.999)    796.9 (0.999)   1421.8 (0.999)
+RELN           23 / 1     54.9 (0.027)     40.0 (0.020)     28.3 (0.014)     25.1 (0.013)     10.0 (0.005)      1.8 (0.001)      1.8 (0.001)
+CADPS2         72 / 6    171.8 (0.035)    126.7 (0.026)     91.3 (0.019)     81.7 (0.017)     43.2 (0.009)     10.9 (0.002)     10.9 (0.002)
+RBFOX3         47 / 4    112.1 (0.084)     82.8 (0.062)     59.7 (0.045)     53.4 (0.040)     28.5 (0.021)      7.2 (0.005)      7.2 (0.005)
+FAT2           14 / 0     33.4 (0.076)     24.0 (0.055)     16.7 (0.038)     14.7 (0.033)      0.0 (0.000)      0.0 (0.000)      0.0 (0.000)
+TTR           0 / 305      0.0 (0.000)    159.7 (0.005)    275.9 (0.009)    319.4 (0.010)      0.0 (0.000)      0.0 (0.000)    551.7 (0.018)
+MBP            1 / 18      2.4 (0.000)     11.1 (0.002)     17.5 (0.003)     19.9 (0.004)      8.8 (0.002)      2.4 (0.000)     32.6 (0.006)
+PLP1           4 / 14      9.5 (0.001)     14.2 (0.002)     17.4 (0.002)     18.9 (0.003)     15.5 (0.002)      9.5 (0.001)     25.3 (0.004)
+MOBP            1 / 8      2.4 (0.001)      5.9 (0.002)      8.4 (0.003)      9.4 (0.003)      5.9 (0.002)      2.4 (0.001)     14.5 (0.005)
+MT-CO2      189 / 841    451.0 (0.115)    764.8 (0.195)    986.1 (0.252)   1078.7 (0.275)    828.3 (0.212)    451.0 (0.115)   1521.3 (0.388)
+MT-ND3       56 / 373    133.6 (0.060)    291.5 (0.131)    404.2 (0.182)    449.3 (0.202)    300.3 (0.135)    133.6 (0.060)    674.7 (0.304)
+GAPDH        41 / 199     97.8 (0.099)    174.6 (0.177)    228.9 (0.232)    251.4 (0.255)    187.7 (0.190)     97.8 (0.099)    360.0 (0.365)
+HSP90AB1     59 / 203    140.8 (0.184)    207.6 (0.271)    254.0 (0.332)    274.4 (0.358)    227.4 (0.297)    140.8 (0.184)    367.2 (0.479)
+
+pairwise: genes whose purkinje weight differs by more than 0.2 (and, after the slash, genes where another class's weight differs by more than 0.2)
+              H           M           E           B           G         MIN           R
+H         0 / 0    303 / 20  1098 / 156  1430 / 187   952 / 184  1642 / 296  3428 / 487
+M      303 / 20       0 / 0     74 / 12    282 / 35    547 / 41  1401 / 190  2231 / 314
+E    1098 / 156     74 / 12       0 / 0       0 / 0    563 / 18  1342 / 123  1144 / 150
+B    1430 / 187    282 / 35       0 / 0       0 / 0    626 / 22  1450 / 131   818 / 106
+G     952 / 184    547 / 41    563 / 18    626 / 22       0 / 0    407 / 69  1246 / 164
+MIN  1642 / 296  1401 / 190  1342 / 123  1450 / 131    407 / 69       0 / 0  1786 / 191
+R    3428 / 487  2231 / 314  1144 / 150   818 / 106  1246 / 164  1786 / 191       0 / 0
+
+MIN against B: 1450 genes move the purkinje weight by more than 0.2; of them with 3 reads or fewer in the lower set 948; with more than 10 reads in both sets 200

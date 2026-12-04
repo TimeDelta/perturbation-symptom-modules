@@ -1,0 +1,36 @@
+X = max(H, B): median X / B over genes at 20 nCPM or more in B: observed 1.000; from counting noise alone (H a random 44 per cent of B's reads) 1.000
+   X takes H's value for 6829 genes and B's for 7251; X is above B by more than 1.25-fold for 2956 genes, by 2-fold or more for 869
+SW: switches at H's 3 reads; genes from H 9456, from B 10124; median SW / B over well-measured genes 1.000
+option  zeros  at_1_or_more  others_fall_02  of_them_3_reads_or_fewer  purkinje_top  weight_half_or_more
+     H   6902         12678             720                        60          1213                 3972
+     B   5500         14080             618                         7          1098                 4150
+     E   5500         13312             606                        10          1069                 4006
+     X   5500         14080             810                        42          1442                 4741
+    SW   5500         14080             705                         7          1282                 4132
+     R   6337         13243             605                        46          1100                 4028
+                     H               B               E               X              SW               R
+PCP2     558.3 (0.998)   658.8 (0.998)   636.4 (0.998)   658.8 (0.998)   558.3 (0.998)   714.5 (0.999)
+CALB1   1312.3 (0.999)  1688.3 (0.999)  1616.7 (0.999)  1688.3 (0.999)  1312.3 (0.999)  1921.1 (0.999)
+CA8     4158.8 (1.000)  4478.3 (1.000)  4370.4 (1.000)  4478.3 (1.000)  4158.8 (1.000)  4582.1 (1.000)
+GRM1    3111.3 (1.000)  3058.2 (1.000)  3017.3 (1.000)  3111.3 (1.000)  3111.3 (1.000)  2923.3 (1.000)
+RELN      54.9 (0.027)    25.1 (0.013)    28.3 (0.014)    54.9 (0.027)    54.9 (0.027)     1.8 (0.001)
+CADPS2   171.8 (0.035)    81.7 (0.017)    91.3 (0.019)   171.8 (0.035)   171.8 (0.035)    10.9 (0.002)
+RBFOX3   112.1 (0.084)    53.4 (0.040)    59.7 (0.045)   112.1 (0.084)   112.1 (0.084)     7.2 (0.005)
+FAT2      33.4 (0.076)    14.7 (0.033)    16.7 (0.038)    33.4 (0.076)    33.4 (0.076)     0.0 (0.000)
+TTR        0.0 (0.000)   319.4 (0.010)   275.9 (0.009)   319.4 (0.010)   319.4 (0.010)   551.7 (0.018)
+MBP        2.4 (0.000)    19.9 (0.004)    17.5 (0.003)    19.9 (0.004)    19.9 (0.004)    32.6 (0.006)
+MT-CO2   451.0 (0.115)  1078.7 (0.275)   986.1 (0.252)  1078.7 (0.275)   451.0 (0.115)  1521.3 (0.388)
+GAPDH     97.8 (0.099)   251.4 (0.255)   228.9 (0.232)   251.4 (0.255)    97.8 (0.099)   360.0 (0.365)
+
+pairwise: genes whose purkinje weight differs by more than 0.2 / genes where another class's weight differs by more than 0.2
+             H           B           E           X          SW           R
+H        0 / 0  1430 / 187  1098 / 156    934 / 71    796 / 42  3428 / 487
+B   1430 / 187       0 / 0       0 / 0   496 / 116   634 / 145   818 / 106
+E   1098 / 156       0 / 0       0 / 0   380 / 104   442 / 120  1144 / 150
+X     934 / 71   496 / 116   380 / 104       0 / 0    460 / 63  1944 / 342
+SW    796 / 42   634 / 145   442 / 120    460 / 63       0 / 0  2469 / 387
+R   3428 / 487   818 / 106  1144 / 150  1944 / 342  2469 / 387       0 / 0
+
+SW's step: genes with 2 to 5 reads in H (2937); median H / B among those with 3 reads 0.976 and with 4 reads 1.013 (SW uses B for the first and H for the second)
+dropping R (the 31) from B: purkinje weight moves by more than 0.2 for 1430 genes; among genes with more than 10 reads in both sets 183
+dropping H (the 11) from B: purkinje weight moves by more than 0.2 for 818 genes; among genes with more than 10 reads in both sets 107
