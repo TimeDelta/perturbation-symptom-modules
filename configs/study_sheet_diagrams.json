@@ -639,16 +639,16 @@
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
         "decision:9.137": "923e1b19bd002ca7e1dafeaa2c9e5cafa88c8d2100a14fc638b8ad22b12d712a",
         "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
-        "decision:9.159": "89bcdde81800d46b9c33b01336fe05bf6e0654edc071c53a573466579d10e63c",
+        "decision:9.159": "a25e7f805cd33f07afc2fbdfdb3d89000048b66255ddf4971e8626d114bbd9b2",
         "decision:9.160": "1acdff383df1079f7b553467b2611e2675ea8f0356158f851989cb0b62e107bf",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:mechanistic_pathway_learning/models/support_reach.py": "e2017488abed23e948fa963233246fab69417a05a6ed56f6c684a22f61c7a484"
       },
       "checked": "2026-12-04",
-      "checked_at_commit": "7fcf476",
+      "checked_at_commit": "e094755",
       "figure": "09b_modules_as_decided",
-      "source_sha256": "525a44f3d2642827ae714214156e6d782a6c8677874c220e5982e6cde4efcd3e",
+      "source_sha256": "d67006cc139b0b2d9c20d6984c7b6c1f94fdc85f2273a9611c327d182b799a1f",
       "revision": 230
     },
     "64d7b2e6-81e2": {
@@ -863,7 +863,7 @@
       },
       "fingerprints": {
         "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
-        "decision:9.159": "89bcdde81800d46b9c33b01336fe05bf6e0654edc071c53a573466579d10e63c",
+        "decision:9.159": "a25e7f805cd33f07afc2fbdfdb3d89000048b66255ddf4971e8626d114bbd9b2",
         "decision:9.160": "1acdff383df1079f7b553467b2611e2675ea8f0356158f851989cb0b62e107bf",
         "decision:9.161": "22c92b568381517b0a7e376e22be33a1c529f146de05bb7b4a486970e898e4fc",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
@@ -871,7 +871,7 @@
         "file:experiments/run_planted_head_checks.py": "2fcbe67bfe061413f9de32c5863094a0bcd31d8b667f5b2c057e345a2b1f835e"
       },
       "checked": "2026-12-04",
-      "checked_at_commit": "7fcf476",
+      "checked_at_commit": "e094755",
       "figure": "09d_planted_checks",
       "source_sha256": "178897bcf831731d807fbeaa8b9d361f5d1540b373f3ddf46aac925c6a2baf68",
       "revision": 230

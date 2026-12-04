@@ -123,7 +123,9 @@ Check B, the attention (9.158 (14), (17), (18); 9.159 (4) to (7), (11) to (15))
   same graph and responses, on the responses times the flip signs of the true members (formed as in (8) from the
   first 1200 rows, the training rows of the largest size); each arm is run on both.
   Arms, each a scale and bias per module into a sigmoid and the noisy-OR to the module's own symptom:
-    `attention_as_ruled` (9.158 (18), 9.159 (15)): a query (q1, q2) per module; key 1 = |v| with no parameter; key 2 =
+    `attention_as_ruled` (9.158 (18), 9.159 (15)): a query (q1, q2) per module; key 1 = |v| with no parameter (as ruled
+      until 4 December 2026, when 9.159 (18) divided it by the RMS of |v| over the reached members of its node type,
+      once per epoch; this check, run before, uses |v|); key 2 =
       a learned reading per node type of the signed node state, read before the flip, w_type . s / |w_type|; a softmax
       over the reached members; the module's value is sum a_i v_i over the flipped v (9.158 (17)). The module's sign is
       carried forward (9.159 (11)): the members are flipped against the epoch's centroid as on 1 December, then the
@@ -1395,7 +1397,8 @@ def fixed_channel_expansion(seed: int, settings: AttentionRerunSettings, num_nod
 
 class RerunAttentionReadout(nn.Module):
     """9.158 (14), (17), (18) on a node state of several channels: a pointwise value per member, an attention whose
-    first key is |v| and second a learned reading per node type of the signed state read before the flip, the flip with
+    first key is |v| (9.159 (18) of 4 December 2026 divides it by its node type's RMS; this check predates that) and
+    second a learned reading per node type of the signed state read before the flip, the flip with
     the sign carried forward, a scale per head and a bias per module into a sigmoid, and the noisy-OR to the module's
     own symptom."""
 
