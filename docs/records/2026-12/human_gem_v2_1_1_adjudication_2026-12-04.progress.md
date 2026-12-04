@@ -179,3 +179,15 @@ decision row; it proposes text in the report. This log is appended after every s
   for leaving ASAH2 and ACER2 off a lysosomal reaction still reads as written. v2.1.1 yml: ASAH2 and ACER2 stay on the
   generic ceramidase reactions MAR00716 and MAR00753 (both releases, same rule), MAM20076c is in MAR20096 alone, and
   MAR08211 (lysosomal ceramide pool) is ASAH1 alone. Next: write the report.
+- Step 16. Smaller checks before the report. `configs/brenda_metabolite_enzyme_regulation.csv`: the 22 MAM02144 rows
+  ("Cl-") and the 5 MAM01442 rows ("chloride") share one enzyme, P05164 (myeloperoxidase): "chloride" activates,
+  "Cl-" inhibits. `LICENSE.md` at v2.0.1 has the same SHA-256 as at v2.1.1; its last change is `b6a8caef` (6 April
+  2018, "fix: replace MIT license with CC-BY"). The Zenodo page the engineering pass saved (v1.19.0, sha256
+  355c7df3...) states rights "Creative Commons Attribution 4.0 International", `cc-by-4.0`. MAM00189c
+  "[methionine synthase]-methylcob(I)alamin" (KEGG C06410, no ChEBI id) is in MAR09550 (MTRR) alone in both
+  releases. PubMed, abstract only: Watkins and Rosenblatt 1988, PMID 3384945, doi:10.1172/JCI113507, "low levels of
+  methylcobalamin synthesis in cultured cells", "the methylcobalamin-dependent enzyme, methionine synthase". Decisions
+  9.113, 9.114 and 9.127 name "`MAR00119` and `MAR07629`" as the PMCA's two reactions on v5 (history, v2.0.1). On
+  `main`, MAM03569 is named only by the guard test's list of the 17.
+- Step 17. Report written: `human_gem_v2_1_1_adjudication_2026-12-04.md`, sections 1 to 7. Not registered in
+  `configs/documentation_registry.json` (no config edited, as briefed). Pass complete; no model fallback occurred.
