@@ -87,8 +87,11 @@ EVIDENCE_TABLE_NAMES = ("v5", "v4", "v3_parkinsonism", "v3")
 STEP_NAME_OF_TABLE = {"v5": "v5 (fine constructs)"}
 LABEL_SELECTION_NAMES = ("better_v2_full_v5", "better_v2_full_v5_placebo_negative", "better_v2_full_v4",
                          "better_v2_full_v4_placebo_negative", "better_v2_full_v3_parkinsonism", "better_v2_full_v3")
-# experiments/build_phenopacket_counts.py's usage names these two output directories; no rebuild step runs it
+# experiments/build_phenopacket_counts.py's usage names these two output directories. Since 6 December 2026 the fine
+# stage of scripts/rebuild_data_layer.sh writes phenopacket_store_v5 (decision 9.92 (a) and (b)); no rebuild step writes
+# phenopacket_store_v04
 PHENOPACKET_COUNT_DIRECTORIES = ("phenopacket_store_v5", "phenopacket_store_v04")
+PHENOPACKET_COUNT_DIRECTORIES_THE_REBUILD_WRITES = ("phenopacket_store_v5",)
 
 # The groups of the page, in order; every section names one.
 DRUG_GROUP = "Drugs: which enter the perturbation set"
@@ -629,8 +632,8 @@ def label_selection_section(processed_directory: Path, selection_name: str) -> S
                              "a negative; a reason ending \", counted as a negative\" is a pair relabelled as a negative instead.")
     if value_at(summary, ("evidenced_negative_sources",)) is _ABSENT:
         section.notes.append("The selection was written without `--phenopacket-counts` and `--statin-trial-negatives-as-negative`, so it "
-                             "records no Phenopacket or statin counts (since 6 December 2026 the rebuild passes the statin flag to the "
-                             "two v5 selections alone, decision 9.92 (c)).")
+                             "records no Phenopacket or statin counts (since 6 December 2026 the rebuild passes both to the two v5 "
+                             "selections alone, decision 9.92 (a) and (c)).")
     return section
 
 
@@ -659,7 +662,9 @@ def statin_trial_table_section(repository_root: Path) -> Section:
 def phenopacket_section(processed_directory: Path, directory_name: str) -> Section:
     summary_path = processed_directory / directory_name / "phenopacket_summary.json"
     section = Section(f"phenopacket_{directory_name}", LABEL_GROUP, f"Phenopacket Store counts, {directory_name}",
-                      "experiments/build_phenopacket_counts.py; no step of scripts/rebuild_data_layer.sh runs it", [str(summary_path)])
+                      ("experiments/build_phenopacket_counts.py, the fine stage of scripts/rebuild_data_layer.sh (decision 9.92)"
+                       if directory_name in PHENOPACKET_COUNT_DIRECTORIES_THE_REBUILD_WRITES
+                       else "experiments/build_phenopacket_counts.py; no step of scripts/rebuild_data_layer.sh runs it"), [str(summary_path)])
     summary = read_json_if_present(summary_path)
     if summary is None:
         return mark_not_built(section, [str(summary_path)])

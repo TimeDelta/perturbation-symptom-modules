@@ -369,6 +369,20 @@ if [ "$stage" = "fine" ]; then
       --onsides-bridge data/raw/onsides/v3.1.1/ingredient_identifier_bridge.json --max-drug-targets 0 --allele-perturbations \
       --rejected-indications configs/rejected_sider_indications.csv --curated-label-events configs/curated_label_events.csv \
       --open-targets-scoped-rows "$open_targets_rows" --open-targets-fine-constructs configs/open_targets_fine_constructs.csv --weighting reliability $drug_wiring
+  # Phenopacket Store's case-level counts for the v5 tables (decision 9.92 (a) and (b), ruled 4 December 2026; the
+  # owner: "9.92 switch on with narrow rule only" and "min ages approved"): k observed of n assessed per (allele,
+  # construct), keyed as the v5 assembler keys monogenic labels (--key allele, the script's default) on graph_full's
+  # gene nodes, under the narrow exclusion rule root_or_study_complete (broader ancestors not counted), an exclusion
+  # counting only at or above the minimum ages of configs/symptom_minimum_assessment_age.csv. Both are the script's
+  # defaults and are passed so the rebuild states them. The summary is written last, so it marks the step done.
+  step "$processed/phenopacket_store_v5/phenopacket_summary.json" "Phenopacket Store counts at the fine level (decision 9.92)" \
+    python experiments/build_phenopacket_counts.py --graph-dir "$processed/graph_full" --crosswalk docs/symptom_crosswalk_fine.csv \
+      --exclusion-rule root_or_study_complete --minimum-ages configs/symptom_minimum_assessment_age.csv \
+      --output-dir "$processed/phenopacket_store_v5"
+  phenopacket_flags="--phenopacket-counts $processed/phenopacket_store_v5/phenopacket_pair_counts.parquet --phenopacket-exclusions-as-negative --phenopacket-frequency"
+  # Both v5 selections take the counts (9.92 (a)): k and n beside each gene pair they cover; a pair with assessed
+  # individuals, none observed, none observed in a carved-out descendant and no positive record of any grade becomes an
+  # evidenced negative; and a gene pair HPO gives no frequency takes k/n and the 0.30 rule.
   # The statin-placebo negatives of decision 9.92 (c), ruled 4 December 2026 (the owner: "then turn on statins.
   # pitavastatin is included."): every (statin, symptom) of configs/statin_trial_negatives.csv becomes an evidenced
   # negative, and --admit-class-extrapolation lets in the statins none of the trials used (pitavastatin, cerivastatin),
@@ -380,11 +394,11 @@ if [ "$stage" = "fine" ]; then
   # experiments/build_label_selection.py does for every row of the table, extrapolated or not.
   step "$processed/label_selection/better_v2_full_v5.parquet" "label selection better_v2 on v5, never-above-placebo pairs set aside" \
     python experiments/build_label_selection.py --evidence-dir "$processed/evidence_full_v5" --crosswalk docs/symptom_crosswalk_fine.csv --mask-grades C --mask-never-above-placebo \
-      --statin-trial-negatives-as-negative --admit-class-extrapolation \
+      --statin-trial-negatives-as-negative --admit-class-extrapolation $phenopacket_flags \
       --output "$processed/label_selection/better_v2_full_v5.parquet"
   step "$processed/label_selection/better_v2_full_v5_placebo_negative.parquet" "label selection better_v2 on v5, never-above-placebo pairs as negatives" \
     python experiments/build_label_selection.py --evidence-dir "$processed/evidence_full_v5" --crosswalk docs/symptom_crosswalk_fine.csv --mask-grades C --never-above-placebo-as-negative \
-      --statin-trial-negatives-as-negative --admit-class-extrapolation \
+      --statin-trial-negatives-as-negative --admit-class-extrapolation $phenopacket_flags \
       --output "$processed/label_selection/better_v2_full_v5_placebo_negative.parquet"
   step "$processed/graph_full_neuronal_split_binders_drugs_v5/nodes.parquet" "drug entry nodes and neomorphic allele nodes for the v5 table" \
     python experiments/build_drug_entry_node_variant.py --graph-dir "$processed/graph_full_neuronal_split_binders" --evidence-dir "$processed/evidence_full_v5" \

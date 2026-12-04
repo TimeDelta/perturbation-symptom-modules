@@ -49,7 +49,8 @@ k nor n, and make the pair ineligible as an evidenced negative.
 Age (the owner, 22 October 2026: the age distribution is fine "as long as the results aren't specifically
 toddlers"). No individual is excluded by age. An exclusion counts only if the individual was old enough for the
 symptom to be assessable: at least the construct's minimum age in configs/symptom_minimum_assessment_age.csv (its
-sources are quoted there; the table is the owner's to confirm). The age is the age at last encounter; failing it, the
+sources are quoted there; the owner approved the table as proposed on 4 December 2026, decision 9.92 (b), where until
+then it was theirs to confirm). The age is the age at last encounter; failing it, the
 latest onset among the individual's features (a lower bound, since an onset precedes the last encounter); an HPO
 onset class is read at the lower bound of its definition. An exclusion with no age, or below the minimum, is counted
 under `exclusion_age_unknown` or `exclusion_below_minimum_age` and enters nothing. Observations are counted at any
