@@ -185,3 +185,14 @@ This log is appended after every file read or test run: what was read, what it s
   other way in and says "No step of the build reads the table"; a sixth gap records the dropped curated rows. The 28
   tests pass. Set aside the regenerated index pages (restored) so the page's stamp is taken on a clean tree. Next:
   commit the fix, regenerate the page, commit it, run the generators, commit them, run the full suite.
+- Step 18. Committed the fix as 45aa7fd, regenerated the page on the clean tree ("3 of 49 sections built; 6 gaps")
+  and committed it as 3bd26d1, ran the six generators (decision history, amendment history and registered core again
+  stamp-only, restored) and committed `docs/README.md`, `docs/file_index.md` and `docs/status.md` as 4f2a51f. Started
+  the full suite on the final tree (log in the session scratchpad, `full_suite.log`). Next: read its result.
+- Step 19. The full suite on 4f2a51f (`set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`):
+  "2 failed, 2697 passed, 51 skipped, 4 warnings in 396.18s (0:06:36)", exit 1. The two failures are
+  `tests/test_study_sheet_diagrams_current.py::test_the_diagram_was_checked_against_what_it_depicts_now[64d7b2e6-81e2]`
+  and `[d282955a-f81a]`, each "was checked before these changed: ['file:scripts/rebuild_data_layer.sh']": the two
+  pipeline diagrams declare the rebuild script, which this branch changed. The coordinator ruled that they are left to
+  the parent session, unstamped and with the registry unedited, since a stamp asserts the diagram was checked against
+  the doc. No other test failed. Next: commit this log and report.
