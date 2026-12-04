@@ -1529,6 +1529,18 @@
       "recorded": "2026-12-04",
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/r9160_reading_2026-12-04.md"
+    },
+    "docs/records/2026-12/hpa_siletti_monotone_2026-12-04.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "a Fable pass on point 37b.2 of decision 9.155, answering the owner's condition of 4 December 2026 on a monotone transform between HPA's nCPM and the Siletti atlas cluster values: the two sources are the same UMI counts, nCPM is one TMM scalar per cluster times the read count, the scalar is not shared across the ten matched pairs (Purkinje is the outlier), HPA's 11 Purkinje nuclei are inside atlas cluster 314's 42, and the recommendation, for the owner to rule, of cluster 314 through HPA's own normalisation in place of a fitted transform, with the serotonergic exception unchanged; nothing in it is built or ruled; scripts and outputs in the folder of the same name"
+    },
+    "docs/records/2026-12/hpa_siletti_monotone_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_siletti_monotone_2026-12-04.md"
     }
   }
 }

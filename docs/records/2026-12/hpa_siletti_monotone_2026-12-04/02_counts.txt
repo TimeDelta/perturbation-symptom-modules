@@ -1,0 +1,19 @@
+atlas rows: 59480 ; distinct Ensembl ids: 59436 ; valid rows: 45602
+atlas rows whose Ensembl id occurs more than once: 88
+HPA genes: 19580 ; found in the atlas by Ensembl id: 19580 ; not found: 0
+of the HPA genes not found by id, found by symbol: 0
+share of all HPA reads on genes absent from the atlas by id: 0.00e+00
+ids in both: 19580 ; same symbol: 0.9814
+
+per pair: atlas total UMI over all 59,480 rows, share of it on HPA's genes, MALAT1 and MT- shares
+   atlas  n_atlas       umi_all  share_on_hpa_genes  malat1_share  mt_share  max_dist_from_integer                                    hpa_clusters   hpa_reads  atlas_umi_on_hpa_genes  genes_hpa_exceeds_atlas  reads_in_excess  genes_equal  genes_hpa_gt0
+0    314       42  1.609308e+06            0.798763      0.121908  0.003160           2.273737e-13                                 cerebellum c-16    565070.0               1285455.0                      0.0              0.0       6337.0        12678.0
+1    395      998  3.179260e+07            0.863545      0.049504  0.005410           3.637979e-12                                   midbrain c-31  34130482.0              27454343.0                  16366.0        6679662.0       2970.0        17468.0
+2    396     1608  3.976607e+07            0.885200      0.030519  0.011421           1.455192e-11                                       pons c-28  18089121.0              35200925.0                    218.0           9381.0       2564.0        16749.0
+3    397     1316  4.947423e+07            0.852303      0.054233  0.006958           2.910383e-11  pons c-25+medulla oblongata c-37+amygdala c-47  42599115.0              42167028.0                   8401.0        1305524.0       3141.0        17526.0
+4    398     2093  5.042083e+07            0.878821      0.031909  0.008353           7.275958e-12                                       pons c-36   5927642.0              44310880.0                      1.0              1.0       2020.0        15973.0
+5    432     2555  9.318288e+07            0.832178      0.065068  0.008598           2.910383e-11                 hypothalamus c-34+midbrain c-44  68565036.0              77544727.0                     18.0             20.0       3151.0        17713.0
+6    410     2511  4.634709e+07            0.881446      0.032020  0.024941           5.820766e-11                                             NaN         NaN                     NaN                      NaN              NaN          NaN            NaN
+7    334     1998  3.584571e+07            0.876525      0.029477  0.021686           7.275958e-12                                   thalamus c-36  28853838.0              31419674.0                    249.0            586.0       4294.0        17215.0
+8    400      769  3.779919e+07            0.867186      0.044855  0.012169           2.910383e-11                              basal ganglia c-45  23351719.0              32778946.0                     46.0             78.0       3269.0        17049.0
+9    399     1007  1.449962e+07            0.888669      0.026003  0.011303           3.637979e-12                          medulla oblongata c-29   6814368.0              12885359.0                     12.0             17.0       3369.0        16269.0

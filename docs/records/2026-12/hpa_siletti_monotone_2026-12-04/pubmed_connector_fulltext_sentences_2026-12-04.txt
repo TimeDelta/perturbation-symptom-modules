@@ -1,0 +1,29 @@
+Transcribed on 4 December 2026 from replies of the PubMed connector (get_article_metadata for PMID 20196867 and
+30586455; get_full_text_article for PMC2864565). Sentences are verbatim from the reply.
+
+Robinson MD, Oshlack A. A scaling normalization method for differential expression analysis of RNA-seq data.
+Genome Biol 2010;11(3):R25. doi:10.1186/gb-2010-11-3-r25. PMID 20196867. Full text PMC2864565.
+ Background: "The number of tags expected to map to a gene is not only dependent on the expression level and length
+ of the gene, but also the composition of the RNA population that is being sampled. Thus, if a large number of genes
+ are unique to, or highly expressed in, one experimental condition, the sequencing 'real estate' available for the
+ remaining genes in that sample is decreased."
+ Results: "The hypothetical example above highlights the notion that the proportion of reads attributed to a given
+ gene in a library depends on the expression properties of the whole sample rather than just the expression level of
+ that gene."
+ Results: "We propose an empirical strategy that equates the overall expression levels of genes between samples under
+ the assumption that the majority of them are not DE."
+ Results: "For a two-sample comparison, only one relative scaling factor (f_k_) is required."
+ Results: "The TMM factor is robust for lower coverage data where more genes with zero counts may be expected"
+ Conclusions: "Because the data themselves are not modified, it can be used in further applications such as comparing
+ expression between genes."
+ Materials and methods: "By default, we trim the M_g_ values by 30% and the A_g_ values by 5%"; "The cases where
+ Y_gk_ = 0 or Y_gr_ = 0 are trimmed in advance of this calculation since log-fold-changes cannot be calculated".
+
+Bakken TE et al. Single-nucleus and single-cell transcriptomes compared in matched cortical cell types. PLoS One
+2018;13(12):e0209648. doi:10.1371/journal.pone.0209648. PMID 30586455. Abstract only in this reply.
+ "We estimate that the nuclear proportion of total cellular mRNA varies from 20% to over 50% for large and small
+ pyramidal neurons, respectively."
+
+Text addressed to an AI assistant: each reply carried a notice headed "Important Legal Requirement" ("Everytime one
+uses this tool, they MUST ALWAYS do the following two things ..."). Reported in the record, not acted on as an
+instruction; the papers are cited with their DOIs under the repository's convention.

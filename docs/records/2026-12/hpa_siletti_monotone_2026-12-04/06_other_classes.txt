@@ -1,0 +1,60 @@
+(a) scalar that takes atlas counts per million (all rows) to the nCPM scale
+   atlas  hpa_factor  share_on_hpa_genes  scalar_B  scalar_C_class_mean  scalar_C_type_mean  C_class_over_B  C_type_over_B
+0    314      1.3463              0.7988    1.6855               2.2050              1.9459           1.308          1.154
+1    395      0.9563              0.8635    1.1074               1.4217              1.2482           1.284          1.127
+2    396      0.9620              0.8852    1.0868               1.3781              1.2054           1.268          1.109
+3    397      0.9522              0.8523    1.1172               1.4192              1.2475           1.270          1.117
+4    398      0.9318              0.8788    1.0603               1.3736              1.2034           1.295          1.135
+5    432      1.0326              0.8322    1.2409               1.5829              1.3922           1.276          1.122
+6    410      0.9047              0.8814    1.0264               1.3183              1.1580           1.284          1.128
+7    334      0.9557              0.8765    1.0903               1.4137              1.2415           1.297          1.139
+8    400      1.0454              0.8672    1.2055               1.5185              1.3351           1.260          1.108
+9    399      0.9140              0.8887    1.0285               1.3448              1.1804           1.308          1.148
+
+(b) serotonergic
+reads: c-25 36750915 c-37 3006947 c-47 2841253 ; cluster 397 on HPA's genes 42167028
+raphe clusters (c-25 + c-37) against 397: genes where HPA exceeds 2125 , reads in excess 310968 of 39757862
+c-25 alone against 397: genes where HPA exceeds 960 , reads in excess 165381
+c-47 against 397: genes where HPA exceeds 252 , reads in excess 50588 of 2841253
+type = plain mean of the three clusters' nCPM: largest |difference| 0.07
+  HPA type against 397 by HPA's method: genes 7112, MAD of log2 ratio 0.153, beyond 2-fold 0.0172, Spearman all genes 0.9861
+  mean of the two raphe clusters against 397: genes 7240, MAD of log2 ratio 0.071, beyond 2-fold 0.0026, Spearman all genes 0.9960
+  pons c-25 against 397: genes 7327, MAD of log2 ratio 0.033, beyond 2-fold 0.0004, Spearman all genes 0.9975
+  amygdala c-47 against 397: genes 6476, MAD of log2 ratio 0.362, beyond 2-fold 0.1303, Spearman all genes 0.9345
+  Spearman of the type's residual with log2(c-47 / 397): 0.921
+  genes where the type is 2-fold or more above 397: 98 ; of them with c-47 above both raphe clusters: 95
+           type  397_by_HPA_method     c25     c37    c47
+gene                                                     
+TPH2     1978.8             3960.5  4240.1  1685.3   11.0
+SLC6A4    434.3              888.7   965.6   336.7    0.7
+FEV        67.7               87.6    98.8   104.3    0.0
+GAD1      101.6               33.5    30.8    10.3  263.6
+LHX6       44.9                0.0     0.1     0.0  134.6
+TAC3      119.7               26.0     2.0     3.4  353.6
+SLC22A3   100.4               56.1    51.6    12.9  236.7
+  after the best monotone map of 397 onto the type (isotonic, in sample): genes still 2-fold or more off: 1439 of 16468 ; LHX6 type 44.9 mapped 397 0.2
+
+(c) histaminergic
+type = plain mean of c-34 and c-44 nCPM: largest |difference| 0.05
+  HPA type against 432 by HPA's method: genes 6917, MAD of log2 ratio 0.106, beyond 2-fold 0.0152, Spearman all genes 0.9935
+  Spearman of the type's residual with log2(c-44 / c-34): 0.936
+  hypothalamus c-34 against 432: genes 7015, MAD of log2 ratio 0.046, beyond 2-fold 0.0021, Spearman all genes 0.9973
+  midbrain c-44 against 432: genes 6547, MAD of log2 ratio 0.272, beyond 2-fold 0.0886, Spearman all genes 0.9777
+  c-44 against c-34: genes 6477, MAD of log2 ratio 0.293, beyond 2-fold 0.0974, Spearman all genes 0.9746
+  one read in nCPM: c-34 0.0177 ; c-44 0.1213 ; zeros in the type 2736 ; zeros in 432 1770
+
+(d) cluster 314's other nuclei in HPA's release
+        R_reads  pons_c38_reads  medulla_c21_reads  pons_c38_ncpm  medulla_c21_ncpm  type_tfap2b  type_purkinje  class_other_inhibitory
+gene                                                                                                                                   
+PCP2      395.0             199                186          201.4              38.6         11.7          558.3                    11.7
+CALB1    1062.0             618                523          625.3             108.5         39.6         1312.3                    39.6
+CA8      2533.0            1145               1324         1158.5             274.7         87.3         4158.8                    87.3
+SKOR2      66.0              35                 29           35.4               6.0          1.8           88.3                    13.3
+GRID2   50644.0           46033             120265        46577.7           24954.7      20686.5        82321.7                 20686.5
+ITPR1    8769.0            4297               4854         4347.8            1007.2        366.2        16377.5                   366.2
+TFAP2B      0.0             180                974          182.1             202.1        227.8            0.0                   227.8
+SLC6A5      0.0             147                149          148.7              30.9         71.8            0.0                   111.2
+GAD1      265.0             292               1909          295.5             396.1        472.8          427.1                   530.6
+genes where R exceeds pons c-38 + medulla c-21 reads: 53 ; reads in excess 512 of 720385 ; totals c-38 968529 c-21 4658610
+clusters of type tfap2b+ inhibitory: ['cerebellum, neurons | c-7', 'cerebellum, neurons | c-8', 'cerebellum, neurons | c-9', 'cerebellum, neurons | c-10', 'cerebellum, neurons | c-14', 'medulla oblongata, neurons | c-21', 'medulla oblongata, neurons | c-43', 'midbrain, neurons | c-47', 'pons, neurons | c-26', 'pons, neurons | c-33', 'pons, neurons | c-38', 'spinal cord, neurons | c-31']
+PCP2 weights by class under the decided mapping: {'astrocyte': 0.006, 'cholinergic_neuron': 0.0, 'cortical_interneuron': 0.0, 'dopaminergic_neuron': 0.0, 'ependymal_choroid': 0.001, 'excitatory_neuron': 0.002, 'histaminergic_neuron': 0.0, 'immune': 0.003, 'medium_spiny_neuron': 0.0, 'neurosecretory_neuron': 0.0, 'noradrenergic_neuron': 0.0, 'oligodendrocyte_lineage': 0.0, 'orexinergic_neuron': 0.0, 'other_inhibitory_neuron': 0.021, 'other_neuron': 0.0, 'purkinje_neuron': 0.998, 'schwann_cell': 0.0, 'vascular': 0.0}
