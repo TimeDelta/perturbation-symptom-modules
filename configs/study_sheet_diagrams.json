@@ -412,18 +412,18 @@
         "decision:9.90": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
         "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
         "decision:9.153": "b538aa30a176495e48b8b2c95b25aa55ce4017f7352998ac09297e6138fb7ecb",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:mechanistic_pathway_learning/models/positive_unlabelled_likelihood.py": "ebca2603d042c271fa9f20fdae4bc0430c5916093b8316870582ad7a36be8569",
         "file:mechanistic_pathway_learning/models/minimum_description_length_selection.py": "20eaeb3ca2c3e5a903fcd019917fc0f5aba9d658ec2913ba9c046f41ef990ea5"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
       "figure": "06_noisy_or_head",
       "source_sha256": "34b87e37daad49a7c9e8f954d08554fb8d408ab70570e83660bab7399492768e",
-      "revision": 228
+      "revision": 230
     },
     "012dc8f5-8ee9": {
       "title": "A module is a learned set of nodes",
@@ -439,15 +439,15 @@
       },
       "fingerprints": {
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
-      "checked": "2026-12-03",
-      "checked_at_commit": "25a96ee",
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
       "partner": "713638b8-497a",
       "figure": "09_modules",
       "source_sha256": "233c1b02dce0af4e2d8efd435d5f712b6e31aa24ed8e2df5393507a55a939506",
-      "revision": 228
+      "revision": 230
     },
     "15448121-6479": {
       "title": "Almost every parameter is module membership",
@@ -480,7 +480,7 @@
         "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
         "decision:9.90": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
@@ -490,12 +490,12 @@
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af",
         "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
       "partner": "a93e9443-3774",
       "figure": "12_parameter_count_as_built",
       "source_sha256": "e7e38f4f161f9849dfe16b73c06728d3f80dfded9951f8deeab58e1a62480408",
-      "revision": 228
+      "revision": 230
     },
     "a93e9443-3774": {
       "title": "Parameters, as decided (9.158; items 37f to 37h)",
@@ -528,7 +528,7 @@
         "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
         "decision:9.90": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
@@ -538,12 +538,12 @@
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af",
         "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
       "partner": "15448121-6479",
       "figure": "12a_parameter_count_as_decided",
       "source_sha256": "d3e809c379c44219eda5c7a6370a55972a5ef8396a184e2e017b43ef943a93fe",
-      "revision": 228
+      "revision": 230
     },
     "e45d7aa9-175e": {
       "title": "Robustness and exploratory arms",
@@ -638,18 +638,18 @@
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
         "decision:9.137": "923e1b19bd002ca7e1dafeaa2c9e5cafa88c8d2100a14fc638b8ad22b12d712a",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "decision:9.159": "89bcdde81800d46b9c33b01336fe05bf6e0654edc071c53a573466579d10e63c",
-        "decision:9.160": "0f81153768542c9c99cb2e330662e3ac52e92c788e91c0c082ddc01fea4f1739",
+        "decision:9.160": "1acdff383df1079f7b553467b2611e2675ea8f0356158f851989cb0b62e107bf",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:mechanistic_pathway_learning/models/support_reach.py": "e2017488abed23e948fa963233246fab69417a05a6ed56f6c684a22f61c7a484"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
       "figure": "09b_modules_as_decided",
-      "source_sha256": "fe3f60489969014a4e1aa985559517bb23ab4ed90f2440bf5e06bc713202ea2a",
-      "revision": 228
+      "source_sha256": "525a44f3d2642827ae714214156e6d782a6c8677874c220e5982e6cde4efcd3e",
+      "revision": 230
     },
     "64d7b2e6-81e2": {
       "title": "Seven stages, as decided (9.117, 9.121)",
@@ -795,7 +795,7 @@
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
         "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
@@ -806,11 +806,11 @@
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af",
         "file:experiments/run_main_model_batch.py": "dc75af33cadad37a38a0fada96c17ce0a64692e03aacd721d3cdc3d6c14dbf0a"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
       "figure": "12b_effective_parameters",
       "source_sha256": "ae3ed916ec980d304399e9216cfe8d5cc5333a5d275ddc608f59ddda8795cbc3",
-      "revision": 228
+      "revision": 230
     },
     "28b5ac4a-e053": {
       "title": "How a module grows, as decided (9.158), with the built model in one line",
@@ -832,16 +832,16 @@
       "fingerprints": {
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:mechanistic_pathway_learning/models/support_reach.py": "e2017488abed23e948fa963233246fab69417a05a6ed56f6c684a22f61c7a484"
       },
-      "checked": "2026-12-03",
-      "checked_at_commit": "39c7cac",
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
       "figure": "09c_module_growth_as_decided",
-      "source_sha256": "fd45f14716c77e846fd5000b7d56b9636d44f6d9150d9812923013581188acf0",
-      "revision": 228
+      "source_sha256": "a4612d56bc2e06860e427488bfa628507a6ec4b505565e30222d2ce4d68ee407",
+      "revision": 230
     },
     "e14e5c78-5ab9": {
       "title": "The planted checks fit the head where the right answer is known: build_world's planted worlds and what each check asks (1 December runs as built, the rerun as ruled), with item 40 (7)'s dynamics pilot and 9.161's growth check as decided",
@@ -862,19 +862,19 @@
         ]
       },
       "fingerprints": {
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "decision:9.159": "89bcdde81800d46b9c33b01336fe05bf6e0654edc071c53a573466579d10e63c",
-        "decision:9.160": "0f81153768542c9c99cb2e330662e3ac52e92c788e91c0c082ddc01fea4f1739",
-        "decision:9.161": "fa8e9dae82e0157a8c4eacff47aca0dd9ac826c91e10d65077abeea88e70c679",
+        "decision:9.160": "1acdff383df1079f7b553467b2611e2675ea8f0356158f851989cb0b62e107bf",
+        "decision:9.161": "22c92b568381517b0a7e376e22be33a1c529f146de05bb7b4a486970e898e4fc",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
         "file:experiments/run_planted_module_readout_test.py": "2a652139bb4a693aba2d846ac4cb17ae91b270facbaed5dfa89d25c7139f3c3a",
         "file:experiments/run_planted_head_checks.py": "2fcbe67bfe061413f9de32c5863094a0bcd31d8b667f5b2c057e345a2b1f835e"
       },
-      "checked": "2026-12-03",
-      "checked_at_commit": "4cc4752",
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
       "figure": "09d_planted_checks",
       "source_sha256": "178897bcf831731d807fbeaa8b9d361f5d1540b373f3ddf46aac925c6a2baf68",
-      "revision": 228
+      "revision": 230
     },
     "a644aab5-1739": {
       "title": "Drug exposure, occupancy and clearance as decided (items 37h, 37i, 37j, 37k, 37m and 40 (1); decision 9.133), with the built drug seeding in one line",
@@ -1226,12 +1226,12 @@
       },
       "fingerprints": {
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
-      "revision": 228
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
+      "revision": 230
     },
     "mtp7zsmsxgy.32234": {
       "title": "nosology and the sufficiency result",
@@ -1249,13 +1249,13 @@
       },
       "fingerprints": {
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "item:38": "366e6ef6dc2abab7bb7fafef4b8771339402bd51c385dbe4ce54caeaa4992baa",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
-      "revision": 228
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
+      "revision": 230
     },
     "mtp7zsmsxgy.32942": {
       "title": "where the parameters are",
@@ -1281,7 +1281,7 @@
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
         "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
@@ -1289,9 +1289,9 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
-      "revision": 228
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
+      "revision": 230
     },
     "mtp7zsmsxgy.21164": {
       "title": "what each quantity means (lead and table .21371)",
@@ -1318,14 +1318,14 @@
         "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
         "decision:9.90": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
-      "revision": 228
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
+      "revision": 230
     },
     "mtp7zsmsxgy.24243": {
       "title": "modules as nosology units",
@@ -1340,12 +1340,12 @@
       },
       "fingerprints": {
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
-      "revision": 228
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
+      "revision": 230
     },
     "mtp7zsmsxgy.28782": {
       "title": "equations table",
@@ -1671,7 +1671,7 @@
       "fingerprints": {
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
@@ -1679,9 +1679,9 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
-      "revision": 228
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
+      "revision": 230
     },
     "mtp7zsmsxgy.37586": {
       "title": "directions the labels see",
@@ -1703,15 +1703,15 @@
       "fingerprints": {
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
-        "decision:9.158": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
+        "decision:9.158": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
-      "checked": "2026-12-02",
-      "checked_at_commit": "bae899e",
-      "revision": 228
+      "checked": "2026-12-04",
+      "checked_at_commit": "7fcf476",
+      "revision": 230
     },
     "mtp7zsmsxgy.1602": {
       "title": "the registered model (lead and table .1944)",

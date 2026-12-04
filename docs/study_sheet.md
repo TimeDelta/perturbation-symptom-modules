@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 228, 3 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 230, 4 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Oct 25, 2026 · @Bryan Nova
 
@@ -18,7 +18,7 @@ Of the decisions waiting on you (60 of the 128 open on 2 December 2026, by `docs
 - [ ] **Rebuild · 9.135, whether a pH optimum fixed at the resting pH is a defect.** If it is, per-enzyme optima are owed before that part is built.
 - [ ] **Rebuild · 9.156, how the pineal class is read:** at the unbound plasma concentration, at the brain concentration as now, or between; and whether that is an amendment.
 - [ ] **Head · 9.90 (b) to (h), the positive-unlabelled likelihood,** which is both the training objective and the test's score: π₀, b for drug labels, the power for evidenced negatives, and whether a test is scored on f or on π·f.
-- [ ] **Head · 9.158's open items,** among them the profile's representation, X and the stability test of (12), the seeds and the pruning. 9.160 waits on the planted-checks rerun, so nothing there is yours yet.
+- [ ] **Head · 9.158's open items,** among them the profile's representation, X and the stability test of (12) and the seeds (the pruning was dropped on 4 December). 9.160: whether (7)'s remainder R is kept beside the price ruled on 4 December.
 - [ ] **Labels · 9.92, the evidenced-negative flags:** whether each goes on, the exclusion rule and the minimum ages. The rerun's evidenced-negatives arm bears on it.
 - [ ] **Labels · 9.124, the masking rule** for a drug whose label lists the condition it treats as an adverse event.
 - [ ] **Quick · 6.1, the CTD notice,** drafted for you to send; CTD's terms ask for it.
@@ -116,9 +116,9 @@ A module is a set of nodes the fit chooses, through a gate per node pushed towar
 
 *noisy_or_pathway_module_model.py on main, --num-modules default 8; sufficiency from docs/records/2026-10/physiological_adherence_review.md section 13*
 
-![modules, as decided · decision 9.158, adopted 30 Nov 2026 in place of 9.119's option 2, not built; seeds, pruning, matching and the stopping window open](study_sheet_figures/09b_modules_as_decided.png)
+![modules, as decided · decision 9.158, adopted 30 Nov 2026 in place of 9.119's option 2, not built; pruning dropped 4 Dec 2026 (9.161 (h)); seeds, matching and the stopping window open](study_sheet_figures/09b_modules_as_decided.png)
 
-*modules, as decided · decision 9.158, adopted 30 Nov 2026 in place of 9.119's option 2, not built; seeds, pruning, matching and the stopping window open*
+*modules, as decided · decision 9.158, adopted 30 Nov 2026 in place of 9.119's option 2, not built; pruning dropped 4 Dec 2026 (9.161 (h)); seeds, matching and the stopping window open*
 
 ![how a module grows · 9.158 rulings 8 to 10, as decided, not built; values illustrative](study_sheet_figures/09c_module_growth_as_decided.png)
 

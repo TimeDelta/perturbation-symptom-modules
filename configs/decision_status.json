@@ -759,9 +759,9 @@
   },
   "9.158": {
    "class": "owner",
-   "reason": "the profile, X and the stability test, the seeds, the pruning and the others listed",
-   "row_sha256": "3173effab897dd77525e18ce725b71645d1310389071c941f329abed9eda57dd",
-   "checked": "2026-12-02"
+   "reason": "the profile, X and the stability test, the seeds, whether the reduce gains an even statistic or spread, and the others listed; 9.161 (g)'s follow-up is a session's to build first",
+   "row_sha256": "498b840de45b97e80ca07510f91e37be6c5285c29cb7d4544a7a9be1be299cb8",
+   "checked": "2026-12-04"
   },
   "9.159": {
    "class": "session",
@@ -771,15 +771,15 @@
   },
   "9.160": {
    "class": "owner",
-   "reason": "the prior on a link's strength, whether R is smoothed, the form of (4), the formula after the price comparison of (12), and (17)'s cut-off, the form of its floor, the model it is computed against and what the nosology does with a link in the third state; (18) waits on the rebuilt graph",
-   "row_sha256": "0f81153768542c9c99cb2e330662e3ac52e92c788e91c0c082ddc01fea4f1739",
-   "checked": "2026-12-02"
+   "reason": "whether (7)'s remainder R is kept beside (19)'s price, the form of (4), and (17)'s cut-off, the form of its floor, the model it is computed against and what the nosology does with a link in the third state; (18) waits on the rebuilt graph",
+   "row_sha256": "1acdff383df1079f7b553467b2611e2675ea8f0356158f851989cb0b62e107bf",
+   "checked": "2026-12-04"
   },
   "9.161": {
    "class": "session",
-   "reason": "the build and run of the growth check of (a) to (f), then a Fable reading of its results",
-   "row_sha256": "fa8e9dae82e0157a8c4eacff47aca0dd9ac826c91e10d65077abeea88e70c679",
-   "checked": "2026-12-03"
+   "reason": "the follow-up of (g): the rule joining removal and n over the ratio for near-copy columns, built and tested as an arm of the check with its threshold, then a Fable reading",
+   "row_sha256": "22c92b568381517b0a7e376e22be33a1c529f146de05bb7b4a486970e898e4fc",
+   "checked": "2026-12-04"
   }
  }
 }
