@@ -35,12 +35,15 @@
 # docs/generated/build_exclusions.md from whatever the stages have written so far: what was left out, how many, and why.
 # A stage stopped earlier (under set -e, a failed step) does not reach it.
 #
-# Since 27 November 2026 the raw fetch, the first shared step, stops every stage: the HPA release decision 9.155
-# pinned names 48 single-nucleus cluster types that CELL_CLASS_OF_CLUSTER_TYPE
-# (mechanistic_pathway_learning/graph/brain_expression_descriptors.py) does not map, so experiments/check_hpa_downloads.py
-# fails, scripts/fetch_raw_sources.sh exits 1 and, under set -e, the rebuild stops there, before the base graph, whose
-# hpa_cell_class_table would raise on the same file. It runs past that step once those cluster types have a cell class
-# (owed under 9.155 (1)).
+# From 27 November to 4 December 2026 the raw fetch, the first shared step, stopped every stage: the HPA release
+# decision 9.155 pinned names 48 single-nucleus cluster types that CELL_CLASS_OF_CLUSTER_TYPE
+# (mechanistic_pathway_learning/graph/brain_expression_descriptors.py) did not map, so experiments/check_hpa_downloads.py
+# failed, scripts/fetch_raw_sources.sh exited 1 and, under set -e, the rebuild stopped there, before the base graph.
+# Since 4 December 2026 each of the 48 types has a class or is ruled into none (9.155 (6) to (13)), so the check and the
+# base graph read the release. The brain classes are then 17 (graph/siletti_cluster_classes.brain_cell_class_table),
+# purkinje_neuron among them, which reads the atlas aggregate the raw fetch brings; the descriptors stage no longer
+# builds a dopaminergic class from the atlas (the class is HPA's own type, 9.155 (8)) and its cell-class weights add
+# the classes that stay atlas-derived, whose scale waits on 9.155 (15).
 #
 # Library versions matter for the file hashes: the tables of data/releases/v0.4 were written by pandas 2.3.3 and
 # pyarrow 25.0.1, and with those two the rebuilt tables that have a recorded hash and no fitted column match it
@@ -272,10 +275,9 @@ if [ "$stage" = "descriptors" ]; then
     env OMP_NUM_THREADS=2 python experiments/build_complex_descriptors.py --report "$log_directory/complex_descriptors.md"
   step "$processed/graph_full_neuronal/node_descriptors.parquet" "node descriptors of the merged neuronal graph (84 columns)" \
     python experiments/build_node_descriptors.py --graph-dir "$processed/graph_full_neuronal" --complex-descriptors "$descriptors/complex_descriptors.parquet"
-  atlas="data/raw/siletti_cellxgene"
-  step "$processed/brain_expression/dopaminergic_siletti_cluster395.parquet" "dopaminergic class from the brain atlas (872 nuclei of cluster 395)" \
-    python experiments/build_dopaminergic_expression.py --h5ad "$atlas/dissection_sn_rn.h5ad" "$atlas/dissection_sn.h5ad" "$atlas/dissection_pag_dr.h5ad" "$atlas/dissection_pag.h5ad" \
-      --output "$processed/brain_expression/dopaminergic_siletti_cluster395.parquet"
+  # Until 4 December 2026 a step here built the dopaminergic class from atlas cluster 395
+  # (experiments/build_dopaminergic_expression.py); the class is HPA's own type since decision 9.155 (8), so the
+  # descriptors and the weights read it from the HPA table and the step is not run.
   step "$descriptors/full_neuronal_descriptors_brain_expression.parquet" "brain expression descriptors of the merged neuronal graph" \
     python experiments/build_brain_expression_descriptors.py --graph-dir "$processed/graph_full_neuronal" --output "$descriptors/full_neuronal_descriptors_brain_expression.parquet"
   weights="$processed/cell_class_weights"

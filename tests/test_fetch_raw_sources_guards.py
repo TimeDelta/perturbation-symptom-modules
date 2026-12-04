@@ -4,7 +4,9 @@ too small to be a real download, and UNREADABLE, when experiments/check_hpa_down
 with the build's own readers.
 
 The fetch function is taken from the script itself and run by bash against file:// addresses, so the test exercises
-the code the script runs rather than a copy of it.
+the code the script runs rather than a copy of it. Since 4 December 2026 the 48 cluster types of the pinned release take
+a class or none (decision 9.155), so the release reads, and the check also names a missing ruled type and a Purkinje type
+whose reads cannot be recovered.
 """
 import hashlib
 import re
@@ -17,7 +19,8 @@ import pandas as pd
 import pytest
 
 from experiments.check_hpa_downloads import problems_reading_hpa_downloads
-from mechanistic_pathway_learning.graph.brain_expression_descriptors import CELL_CLASS_OF_CLUSTER_TYPE
+from mechanistic_pathway_learning.graph.brain_expression_descriptors import CELL_CLASS_OF_CLUSTER_TYPE, CLUSTER_TYPES_IN_NO_CLASS
+from mechanistic_pathway_learning.graph.siletti_cluster_classes import PURKINJE_CLUSTER_TYPE
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 FETCH_SCRIPT_TEXT = (REPOSITORY_ROOT / "scripts" / "fetch_raw_sources.sh").read_text()
@@ -87,77 +90,70 @@ def region_table_path(tmp_path):
         "TPM": [1.0, 2.0], "pTPM": [1.0, 2.0], "nTPM": [1.0, 2.0]}))
 
 
-def test_cluster_types_the_code_maps_read(tmp_path, region_table_path):
-    mapped_cluster_type = sorted(CELL_CLASS_OF_CLUSTER_TYPE)[0]
-    cluster_type_table_path = write_zipped_table(tmp_path / "rna_single_nuclei_cluster_type.tsv.zip", pd.DataFrame({
-        "Gene": ["ENSG01"], "Gene name": ["A"], "Cluster type": [mapped_cluster_type], "nCPM": [3.0]}))
+def release_table(cluster_types: list[str], purkinje_values: tuple[float, ...] = (2.4, 4.8, 0.0)) -> pd.DataFrame:
+    """A cluster-type table holding the named types for three genes, each at 3.0 nCPM, except the Purkinje type, whose
+    values are whole numbers of one-read steps as one cluster's are (siletti_cluster_classes.hpa_type_reads)."""
+    rows = []
+    for cluster_type in cluster_types:
+        values = purkinje_values if cluster_type == PURKINJE_CLUSTER_TYPE else (3.0, 3.0, 3.0)
+        for gene_index, value in enumerate(values):
+            rows.append({"Gene": f"ENSG0{gene_index}", "Gene name": f"G{gene_index}", "Cluster type": cluster_type, "nCPM": value})
+    return pd.DataFrame(rows)
+
+
+RULED_CLUSTER_TYPES = sorted(set(CELL_CLASS_OF_CLUSTER_TYPE) | set(CLUSTER_TYPES_IN_NO_CLASS))
+
+
+def test_the_release_decision_9155_rules_on_reads(tmp_path, region_table_path):
+    cluster_type_table_path = write_zipped_table(tmp_path / "rna_single_nuclei_cluster_type.tsv.zip", release_table(RULED_CLUSTER_TYPES))
     assert problems_reading_hpa_downloads(region_table_path, cluster_type_table_path) == []
 
 
 def test_a_cluster_type_the_code_does_not_map_is_named(tmp_path, region_table_path):
-    cluster_type_table_path = write_zipped_table(tmp_path / "rna_single_nuclei_cluster_type.tsv.zip", pd.DataFrame({
-        "Gene": ["ENSG01"], "Gene name": ["A"], "Cluster type": ["a cluster type of a later release"], "nCPM": [3.0]}))
+    cluster_type_table_path = write_zipped_table(tmp_path / "rna_single_nuclei_cluster_type.tsv.zip",
+                                                 release_table(RULED_CLUSTER_TYPES + ["a cluster type of a later release"]))
     problems = problems_reading_hpa_downloads(region_table_path, cluster_type_table_path)
     assert len(problems) == 1
     assert "cluster types with no cell class" in problems[0]
     assert "a cluster type of a later release" in problems[0]
 
 
-def test_with_the_dopaminergic_reference_a_release_without_it_is_named(tmp_path, region_table_path):
-    """--with-dopaminergic-reference (28 November 2026): a cluster-type file the base graph's readers accept but
-    experiments/build_dopaminergic_expression.py cannot scale against is named at fetch time."""
-    pytest.importorskip("h5py")  # the dopaminergic step's module imports it; it is in the experiments extra
-    from experiments.build_dopaminergic_expression import REFERENCE_CLUSTER_TYPE
-    mapped_cluster_type_other_than_the_reference = next(
-        cluster_type for cluster_type in sorted(CELL_CLASS_OF_CLUSTER_TYPE) if cluster_type != REFERENCE_CLUSTER_TYPE)
-    cluster_type_table_path = write_zipped_table(tmp_path / "rna_single_nuclei_cluster_type.tsv.zip", pd.DataFrame({
-        "Gene": ["ENSG01"], "Gene name": ["A"], "Cluster type": [mapped_cluster_type_other_than_the_reference], "nCPM": [3.0]}))
-    assert problems_reading_hpa_downloads(region_table_path, cluster_type_table_path) == [], "without the flag, as before"
-    problems = problems_reading_hpa_downloads(region_table_path, cluster_type_table_path, check_dopaminergic_reference=True)
-    assert len(problems) == 1
-    assert f"reference cluster type {REFERENCE_CLUSTER_TYPE!r}" in problems[0]
-    assert mapped_cluster_type_other_than_the_reference in problems[0]
+def test_a_release_without_a_ruled_type_is_named(tmp_path, region_table_path):
+    """A release that drops or renames a type 9.155 rules on passes hpa_cell_class_table, which refuses only an unknown
+    type, and would build without it; the check names it (4 December 2026)."""
+    without = [cluster_type for cluster_type in RULED_CLUSTER_TYPES if cluster_type != "orexinergic"]
+    cluster_type_table_path = write_zipped_table(tmp_path / "rna_single_nuclei_cluster_type.tsv.zip", release_table(without))
+    problems = problems_reading_hpa_downloads(region_table_path, cluster_type_table_path)
+    assert problems == [f"{cluster_type_table_path}: no rows of cluster types decision 9.155 rules on: ['orexinergic']"]
 
 
-def test_with_the_dopaminergic_reference_a_release_holding_it_reads(tmp_path, region_table_path):
-    pytest.importorskip("h5py")  # the dopaminergic step's module imports it; it is in the experiments extra
-    from experiments.build_dopaminergic_expression import REFERENCE_CLUSTER_TYPE
-    assert REFERENCE_CLUSTER_TYPE in CELL_CLASS_OF_CLUSTER_TYPE
-    cluster_type_table_path = write_zipped_table(tmp_path / "rna_single_nuclei_cluster_type.tsv.zip", pd.DataFrame({
-        "Gene": ["ENSG01"], "Gene name": ["A"], "Cluster type": [REFERENCE_CLUSTER_TYPE], "nCPM": [3.0]}))
-    assert problems_reading_hpa_downloads(region_table_path, cluster_type_table_path, check_dopaminergic_reference=True) == []
+def test_a_purkinje_type_that_is_not_one_clusters_reads_is_named(tmp_path, region_table_path):
+    """purkinje_neuron needs HPA's Purkinje reads back from the published values (9.155 (13)); values that are not whole
+    numbers of one step are named at fetch time."""
+    cluster_type_table_path = write_zipped_table(tmp_path / "rna_single_nuclei_cluster_type.tsv.zip",
+                                                 release_table(RULED_CLUSTER_TYPES, purkinje_values=(2.4, 4.8, 7.2, 9.6, 12.0, 13.2, 0.0)))
+    problems = problems_reading_hpa_downloads(region_table_path, cluster_type_table_path)
+    assert len(problems) == 1 and PURKINJE_CLUSTER_TYPE in problems[0] and "not one cluster's counts" in problems[0]
 
 
-def test_the_script_asks_for_the_dopaminergic_reference_under_with_cellxgene_alone():
-    """The flag is set from the script's own block, run by bash, and the HPA check is given it."""
-    flag_block = re.search(r'^hpa_check_dopaminergic_reference_flag="".*?^fi\n', FETCH_SCRIPT_TEXT, re.MULTILINE | re.DOTALL).group(0)
-    for with_cellxgene, expected_flag in (("yes", "--with-dopaminergic-reference"), ("no", "")):
-        bash_source = f'set -u\nwith_cellxgene="{with_cellxgene}"\n{flag_block}printf "%s" "$hpa_check_dopaminergic_reference_flag"\n'
-        completed = subprocess.run(["bash", "-c", bash_source], capture_output=True, text=True, check=True)
-        assert completed.stdout == expected_flag, with_cellxgene
-    check_line = next(line for line in FETCH_SCRIPT_TEXT.splitlines() if "experiments/check_hpa_downloads.py --region-table" in line)
-    assert check_line.rstrip().endswith("$hpa_check_dopaminergic_reference_flag; then")
-    assert FETCH_SCRIPT_TEXT.index(flag_block) < FETCH_SCRIPT_TEXT.index(check_line)
-
-
-def test_the_check_run_as_the_fetch_script_runs_it_honours_the_flag(tmp_path, region_table_path):
+def test_the_check_run_as_the_fetch_script_runs_it(tmp_path, region_table_path):
     """experiments/check_hpa_downloads.py run as scripts/fetch_raw_sources.sh runs it (PYTHONPATH=. from the root, as a
-    file), on a cluster-type file the base graph's readers accept and that lacks the reference: exit 0 without
-    --with-dopaminergic-reference, exit 1 naming the reference with it. The tests above call the function, so a main()
-    that dropped the flag, or a step module the script could not import from experiments/, would pass them."""
-    pytest.importorskip("h5py")  # the dopaminergic step's module imports it; it is in the experiments extra
-    from experiments.build_dopaminergic_expression import REFERENCE_CLUSTER_TYPE
-    mapped_cluster_type_other_than_the_reference = next(
-        cluster_type for cluster_type in sorted(CELL_CLASS_OF_CLUSTER_TYPE) if cluster_type != REFERENCE_CLUSTER_TYPE)
-    cluster_type_table_path = write_zipped_table(tmp_path / "rna_single_nuclei_cluster_type.tsv.zip", pd.DataFrame({
-        "Gene": ["ENSG01"], "Gene name": ["A"], "Cluster type": [mapped_cluster_type_other_than_the_reference], "nCPM": [3.0]}))
-    check_command = [sys.executable, "experiments/check_hpa_downloads.py", "--region-table", str(region_table_path),
-                     "--cluster-type-table", str(cluster_type_table_path)]
+    file, with no flag): exit 0 on a release that reads, exit 1 naming the problem on one that does not. The tests above
+    call the function, so a main() or an import the script could not resolve would pass them."""
+    readable = write_zipped_table(tmp_path / "readable.tsv.zip", release_table(RULED_CLUSTER_TYPES))
+    unreadable = write_zipped_table(tmp_path / "unreadable.tsv.zip", release_table(RULED_CLUSTER_TYPES + ["splatter"]))
     environment = {"PYTHONPATH": ".", "PATH": "/usr/bin:/bin:/usr/local/bin"}
-    without_the_flag = subprocess.run(check_command, cwd=REPOSITORY_ROOT, env=environment, capture_output=True, text=True)
-    assert without_the_flag.returncode == 0, without_the_flag.stderr
-    with_the_flag = subprocess.run(check_command + ["--with-dopaminergic-reference"], cwd=REPOSITORY_ROOT, env=environment,
-                                   capture_output=True, text=True)
-    assert with_the_flag.returncode == 1
-    assert f"UNREADABLE {cluster_type_table_path}: ValueError: " in with_the_flag.stderr
-    assert f"reference cluster type {REFERENCE_CLUSTER_TYPE!r}" in with_the_flag.stderr
+    for path, expected_status in ((readable, 0), (unreadable, 1)):
+        completed = subprocess.run([sys.executable, "experiments/check_hpa_downloads.py", "--region-table", str(region_table_path),
+                                    "--cluster-type-table", str(path)], cwd=REPOSITORY_ROOT, env=environment, capture_output=True, text=True)
+        assert completed.returncode == expected_status, completed.stderr
+    assert f"UNREADABLE {unreadable}: ValueError: cluster types with no cell class: ['splatter']" in completed.stderr
+
+
+def test_the_script_runs_the_check_with_no_flag():
+    """From 28 November to 4 December 2026 the script passed --with-dopaminergic-reference under --with-cellxgene; the
+    dopaminergic class is HPA's own type since decision 9.155 (8) and the flag is gone from both."""
+    check_line = next(line for line in FETCH_SCRIPT_TEXT.splitlines() if "experiments/check_hpa_downloads.py --region-table" in line)
+    assert check_line.rstrip().endswith('--cluster-type-table "$hpa_cluster_type_table_path"; then')
+    assert "hpa_check_dopaminergic_reference_flag" not in FETCH_SCRIPT_TEXT
+    assert "--with-dopaminergic-reference" not in (REPOSITORY_ROOT / "experiments" / "check_hpa_downloads.py").read_text().split('"""')[2]

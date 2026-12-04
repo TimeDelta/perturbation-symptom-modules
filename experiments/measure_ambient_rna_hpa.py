@@ -1,7 +1,11 @@
 """Ambient RNA in HPA's single-nucleus brain cluster types, and what it can and cannot do to the VAMP1 share.
 
 Written for the ambient RNA check of 24 October 2026 (decision 9.68; graph/brain_expression_weights.py docstring).
-It reads only the HPA cluster-type table and prints; it writes nothing.
+It reads only the HPA cluster-type table and prints; it writes nothing. It names the cluster types of the HPA release
+read until 23 November 2026 (MARKER_ON_TARGET_CLUSTER_TYPE and the two lists below it) and that release's five neuron
+classes (NEURON_CLASSES), so on the release pinned since 27 November 2026, whose 48 types take 17 classes or none since
+4 December 2026 (decision 9.155), it stops at the first of those names and its numbers are history; it is not brought up
+to that release here.
 
 1. Off-target signal of markers: for genes confined to one cell type, the nCPM in other cluster types as a fraction
    of the on-target value. Ambient RNA, and doublets, give that fraction a floor.

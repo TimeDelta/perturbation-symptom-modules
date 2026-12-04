@@ -1,9 +1,18 @@
 """Pseudobulk expression of the dopaminergic neuron cluster of the adult human brain atlas (Siletti et al. 2023), on the
-Human Protein Atlas nCPM scale, for the class_dopaminergic_neuron column of the brain expression descriptors.
+Human Protein Atlas nCPM scale; until 4 December 2026 the class_dopaminergic_neuron column of the brain expression
+descriptors and of the cell-class weights.
+
+Not part of the build since 4 December 2026. Decision 9.155 (8) (ruled 3 and 4 December 2026) builds
+dopaminergic_neuron from HPA's own "dopaminergic" type, with atlas cluster 395 recorded beside it
+(graph/brain_expression_descriptors.ATLAS_CLUSTER_RECORDED_BESIDE_CLASS), and says the reference type of this step is
+then not needed; so scripts/rebuild_data_layer.sh no longer runs it and no builder reads its output. The script is kept
+and not changed because whether it stays as a check of the atlas column is not ruled: the Fable pass of 3 December 2026
+(docs/records/2026-12/hpa_cluster_type_classes_2026-12-03.md, section 6) names that option and says its reference would
+then be the mean over the HPA brain classes. Everything below describes the script as it stands.
 
 Until 23 November 2026 HPA's single-nucleus brain table grouped the atlas's clusters into 34 cluster types, none of them
-dopaminergic (the release used since, decision 9.155, names 48, one of them called "dopaminergic"; what that means for
-this class is owed under that decision), so the cluster is summed here from the atlas's per-dissection count files on CZ CELLxGENE (collection
+dopaminergic (the release used since, decision 9.155, names 48, one of them called "dopaminergic"), so the cluster is
+summed here from the atlas's per-dissection count files on CZ CELLxGENE (collection
 283d65eb-dd53-496d-adb7-7570c7caa443, CC BY 4.0; X holds raw UMI counts). Cluster 395 ("DA VGLUT2" in the atlas's
 tables/cluster_annotation.xlsx, 998 nuclei from 3 donors, 93 percent of them in midbrain dissections) is the
 dopaminergic cluster. Four dissections hold most of its nuclei: SN-RN, SN, PAG-DR and PAG.
@@ -17,10 +26,9 @@ memory stays small.
 The release used since 27 November 2026 (decision 9.155) has no cluster type named "splatter". On it the script stops
 before reading any count file, naming the missing reference type and the types the file holds
 (reference_cluster_type_profile, since 28 November 2026; until then it read every count file and then stopped inside
-trimmed_mean_scale_factor with "no gene reaches minimum_value in both profiles", which named the wrong cause). Which
-reference the class is scaled against on that release is not chosen, and decision 9.155 does not list it among what it
-owes. experiments/check_hpa_downloads.py makes the same check at fetch time when given --with-dopaminergic-reference,
-which scripts/fetch_raw_sources.sh passes under --with-cellxgene.
+trimmed_mean_scale_factor with "no gene reaches minimum_value in both profiles", which named the wrong cause). From 28
+November to 4 December 2026 experiments/check_hpa_downloads.py made the same check at fetch time under a flag,
+--with-dopaminergic-reference, which is gone with the step.
 
 Usage:
   python experiments/build_dopaminergic_expression.py \

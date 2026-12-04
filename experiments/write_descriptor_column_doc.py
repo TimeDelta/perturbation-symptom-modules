@@ -84,8 +84,11 @@ def meaning(column: str, component_names: dict | None = None) -> str:
                 return BRAIN_MEANINGS[name] + ("" if name == "has_expression" else ", log1p, standardised") + via_rule
             if name.startswith("region_"):
                 return f"Human Protein Atlas consensus nTPM in the {name[len('region_'):].replace('_', ' ')}, log1p, standardised{via_rule}"
-            if name == "class_dopaminergic_neuron":
-                return ("dopaminergic cluster 395 of Siletti et al. 2023 (CELLxGENE counts put on the HPA nCPM scale), log1p, "
+            # until 4 December 2026 class_dopaminergic_neuron was atlas cluster 395 and had its own sentence here; since
+            # decision 9.155 (8) it is HPA's own type and takes the sentence of every HPA class below
+            if name == "class_purkinje_neuron":
+                return ("the plain mean of HPA's 11 Purkinje nuclei and the other 31 nuclei of cluster 314 of Siletti et al. 2023 "
+                        "(the second put on the HPA nCPM scale by the route that waits on decision 9.155 (15)), log1p, "
                         f"standardised{via_rule}")
             if name.startswith("class_"):
                 return (f"Human Protein Atlas single-nucleus nCPM, largest over the cluster types of the class "
@@ -191,8 +194,8 @@ def main() -> None:
         "Rerun the script after any change to the table; it reads the column names and their placement from the table.", "",
         f"This document covers the final descriptor table only: `{FINAL_TABLE}` (graph `{FINAL_GRAPH_DIR}`, the full graph with the "
         f"neuronal variant and with genes and proteins as separate nodes), used by {FINAL_TABLE_USE}. It holds every block: protein "
-        "components on the protein nodes, brain expression by GTEx tissue, Human Protein Atlas region and cell class (with the "
-        "dopaminergic neuron class) on the gene and reaction nodes, metabolite properties and reaction EC classes. "
+        "components on the protein nodes, brain expression by GTEx tissue, Human Protein Atlas region and cell class on the gene "
+        "and reaction nodes, metabolite properties and reaction EC classes. "
         f"{table.shape[1]} columns; SHA-256 `{file_sha256(Path(FINAL_TABLE))[:16]}`.", "",
         "Every node gets the same descriptor columns. Each node type fills its own block and is 0 in the others, so the "
         "encoder's input layer acts as one linear map per node type and nothing is learned per node "

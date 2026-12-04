@@ -266,7 +266,8 @@ CONFIGURATIONS: dict[str, list[str]] = {
     # the confirmatory family (docs/preregistration.md, specification of 8 October 2026): two encoders by two heads, every one
     # on graph_full_neuronal with the node descriptors (protein, metabolite and reaction properties, brain region and
     # cell-class expression) and the better_v1 selection of the expanded labels; the linear-response encoder also
-    # propagates once per cell class (the HPA classes, the dopaminergic class and all cells) with the extracellular
+    # propagates once per cell class (each class of the --cell-class-weights table, experiments/build_cell_class_weights.py,
+    # and all cells; when this comment was written, the HPA classes and the dopaminergic class) with the extracellular
     # metabolites shared between classes. Run with --group-by disease_cluster_and_targets --lockbox configs/lockbox_v1.json.
     "confirmatory_message_passing_noisy_or": ["--head", "noisy_or", "--field", "difference", "--pooling", "sum", *MESSAGE_PASSING_ENCODER,
                                               *FULL_GRAPH_ARGUMENTS, "--node-descriptors", FULL_GRAPH_NODE_PROPERTIES, *NOISY_OR_SETTINGS, *CONFIRMATORY_VALIDATION],
