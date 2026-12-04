@@ -80,8 +80,9 @@ whether an edge's evidence status (supported, contradicted, unresolved, unsource
 estimation, and ruled, as row 9.97 records it, that the status enters the edge evidence of 9.57 as a family of its own,
 the unsourced edges taking the measured precision of the rule that made them, 12 of the 18 tested Gi/o edges supported
 (the owner: "2 yes because most isomers tested were supported"), and that the 6 edges a stated negative contradicts
-stay, labelled contradicted with a low prior (the owner: "Contradicted"). configs/g_protein_cyclase_edge_evidence.csv gives each of the 63 G-alpha-to-cyclase edges its status, with the
-sources the Fable pass of 8 November 2026 read for it (docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md).
+stay, labelled contradicted with a low prior (the owner: "Contradicted"). configs/g_protein_cyclase_edge_evidence.csv
+gives each of the 63 G-alpha-to-cyclase edges its status, with the sources the Fable pass of 8 November 2026 read for
+it (docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md).
 Each signalling edge between a pair the table names carries the status in the cyclase_evidence_status column, takes
 the (g_protein_cyclase, status) row of the tier table in place of its kind's where the table has that row, and is
 never an edge label, since the family exists to estimate how reliable the edge is. A tier table without the row leaves

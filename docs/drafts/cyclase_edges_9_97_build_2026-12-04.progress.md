@@ -149,3 +149,12 @@ disk").
 - GNG2>ADCY5 carries no evidence status (none ruled for it).
 - The record's proposals of 28 November 2026 (ADCY9 negatives, Steiner 2006 on ADCY8) are unruled; the table and a
   test pin the 8 November counts.
+12. 2026-12-04: the first full-suite run was stopped: its log file in the session scratchpad (`full_suite.log`) was
+    overwritten by other agents' suite runs writing to the same name, so its output could not be read. Rerun on
+    `397f9b2` with a log of its own name (`agent_ad1bb_cyclase_9_97_full_suite.log` in the scratchpad). Meanwhile:
+    `tests/test_study_sheet_diagrams_current.py` and `tests/test_study_sheet_copy_current.py` pass (74), since no
+    registered diagram declares a file this build changed.
+13. 2026-12-04: full suite on `397f9b2` (`set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`,
+    worktree without data/raw): "2715 passed, 53 skipped, 4 warnings in 1327.01s (0:22:07)", exit 0. Then one
+    docstring paragraph of `edge_evidence.py` rewrapped (no code change) and the three edge-evidence test files rerun
+    (46 passed, 2 skipped). Pass complete; branch `worktree-agent-ad1bb3625b6b60fc4`, not pushed.
