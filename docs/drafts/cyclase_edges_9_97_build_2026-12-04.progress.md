@@ -122,3 +122,30 @@ disk").
    18,071; `activates` 68,544 -> 68,543. The other eight G beta gamma edges into cyclases stay `inhibits`.
    Registered this log in `configs/documentation_registry.json`.
    Next: commit; then the full suite and the generators.
+10. 2026-12-04: committed `d46a1d1` (the build) and `4015788` (the log's index topic in
+    `experiments/generate_docs_index.py`, and docs/README.md, docs/file_index.md, docs/status.md regenerated; the
+    decision and amendment history and registered core pages changed only in their stamps and were not committed).
+    `tests/test_documentation_process.py` and `tests/test_docs_index.py`: 78 passed.
+    Next: the full suite.
+11. 2026-12-04: full suite started (`set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`, in the
+    worktree, where data/raw is absent so the raw-data tests skip). A comment rewrap fixed in build_physiology_graph.py
+    meanwhile. Checked, for the report: the G beta gamma genes that feed a cyclase take their signed inputs mostly as
+    `activates` from receptors and other sources (GNB1 36, GNB2 31, GNB5 7, GNG2 25, GNGT1 19 signed in-edges; one from
+    GNAI1 into GNB1, one from GNAS into GNG2), so nothing in the graph makes them follow Gi/o activation specifically;
+    the row describes the inhibitory beta-gamma as "driven by Gi/o-derived G beta gamma" and asks no build of it.
+
+## Left to the owner (stopped, not built)
+
+- Tier rows of the `g_protein_cyclase` family. Ruled: the unsourced probability, 12/18. Not ruled: the prior of a
+  contradicted edge ("a low prior", no number), of a supported, unresolved or weakly sourced edge, and the unit
+  strength of every status; also whether the strength should count the edge's OmniPath records, as every tier does,
+  or the record's sources. Until rows exist the 63 edges keep their signalling tier; they are no longer edge labels.
+- The other G beta gamma edges OmniPath states as inhibition of AC5 or AC6: GNB1>ADCY5 (same complex row,
+  GNB1_GNG2, as the ruled GNG2>ADCY5), GNB5>ADCY5, GNB1>ADCY6, GNG2>ADCY6. Left `inhibits`.
+- GNB2>ADCY2 (`activates` in the source) is typed into the new relation by the class rule; the ruling was taken when
+  the record believed GNG2>ADCY5 the only beta-gamma edge, so this is flagged for confirmation.
+- G beta gamma into ADCY3, ADCY4 or ADCY8: no source edge exists; adding one needs source genes the row does not name.
+- AC7 outside the conditional class (the record: "leave unsourced / mark"); no edge exists today.
+- GNG2>ADCY5 carries no evidence status (none ruled for it).
+- The record's proposals of 28 November 2026 (ADCY9 negatives, Steiner 2006 on ADCY8) are unruled; the table and a
+  test pin the 8 November counts.

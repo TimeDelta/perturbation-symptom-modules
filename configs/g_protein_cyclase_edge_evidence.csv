@@ -18,7 +18,7 @@ GNAL,ADCY7,unsourced,,no source read addresses this edge; the record's table of 
 GNAL,ADCY8,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAL,ADCY9,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAI1,ADCY1,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
-GNAI1,ADCY2,contradicted,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",stated negative in reconstituted systems (Taussig 1994 hedges it); kept under the ruling of 2 November 2026
+GNAI1,ADCY2,contradicted,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",stated negatives in reconstituted and transfected systems (Taussig 1994 hedges its own); kept under the ruling of 2 November 2026
 GNAI1,ADCY3,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAI1,ADCY4,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAI1,ADCY5,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
@@ -27,7 +27,7 @@ GNAI1,ADCY7,unsourced,,no source read addresses this edge; the record's table of
 GNAI1,ADCY8,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAI1,ADCY9,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAI2,ADCY1,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
-GNAI2,ADCY2,contradicted,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955); Chen and Iyengar 1993 (PMID 8389756; abstract)",stated negative in reconstituted systems (Taussig 1994 hedges it); Chen and Iyengar 1993 reports the opposite for Gi2 alpha in transfected cells; kept under the ruling of 2 November 2026
+GNAI2,ADCY2,contradicted,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955); Chen and Iyengar 1993 (PMID 8389756; abstract)",stated negatives in reconstituted and transfected systems (Taussig 1994 hedges its own); Chen and Iyengar 1993 reports the opposite for Gi2 alpha in transfected cells; kept under the ruling of 2 November 2026
 GNAI2,ADCY3,weakly_sourced,Chen and Iyengar 1993 (PMID 8389756; abstract),"one transfected positive, full text unread; one source"
 GNAI2,ADCY4,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAI2,ADCY5,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
@@ -36,7 +36,7 @@ GNAI2,ADCY7,unsourced,,no source read addresses this edge; the record's table of
 GNAI2,ADCY8,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAI2,ADCY9,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAI3,ADCY1,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
-GNAI3,ADCY2,contradicted,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",stated negative in reconstituted systems (Taussig 1994 hedges it); kept under the ruling of 2 November 2026
+GNAI3,ADCY2,contradicted,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",stated negatives in reconstituted and transfected systems (Taussig 1994 hedges its own); kept under the ruling of 2 November 2026
 GNAI3,ADCY3,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAI3,ADCY4,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAI3,ADCY5,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
@@ -48,8 +48,8 @@ GNAO1,ADCY1,supported,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussi
 GNAO1,ADCY2,contradicted,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Chen and Iyengar 1993 (PMID 8389756; abstract)","stated negatives, reconstituted and transfected, and no positive from any source read; kept under the ruling of 2 November 2026"
 GNAO1,ADCY3,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAO1,ADCY4,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
-GNAO1,ADCY5,contradicted,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",stated negatives in reconstituted systems and no positive from any source read; kept under the ruling of 2 November 2026
-GNAO1,ADCY6,contradicted,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",stated negatives in reconstituted systems and no positive from any source read; kept under the ruling of 2 November 2026
+GNAO1,ADCY5,contradicted,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",stated negatives in reconstituted or transfected systems and no positive from any source read; kept under the ruling of 2 November 2026
+GNAO1,ADCY6,contradicted,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",stated negatives in reconstituted or transfected systems and no positive from any source read; kept under the ruling of 2 November 2026
 GNAO1,ADCY7,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAO1,ADCY8,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
 GNAO1,ADCY9,unsourced,,no source read addresses this edge; the record's table of second sources names what to try

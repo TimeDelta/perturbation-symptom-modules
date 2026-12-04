@@ -311,9 +311,9 @@ G_ALPHA_GENE_SYMBOLS = frozenset(gene for members in G_ALPHA_FAMILY_MEMBERS.valu
 # 8 November 2026, keeps all 63 edges: no edge is removed on insensitivity shown in reconstituted or transfected
 # systems alone (the owner's ruling of 2 November 2026), the 6 contradicted by a stated negative stay, labelled
 # contradicted with a low prior (the owner: "Contradicted"), and the 32 no source addresses stay ("keep"), marked
-# unsourced under 9.99. Each edge's
-# evidence status (configs/g_protein_cyclase_edge_evidence.csv) enters the edge evidence of decision 9.57 as a family
-# of its own (graph/edge_evidence.py), which bears on the edge-gate arm and not on the tested propagation.
+# unsourced under 9.99. Each edge's evidence status (configs/g_protein_cyclase_edge_evidence.csv) enters the edge
+# evidence of decision 9.57 as a family of its own (graph/edge_evidence.py), which bears on the edge-gate arm and not
+# on the tested propagation.
 ADENYLYL_CYCLASE_SYMBOLS = frozenset(f"ADCY{number}" for number in range(1, 10))
 # The G beta and G gamma genes, as HGNC groups them: 1430 "G protein subunits beta" and 1432 "G protein subunits gamma"
 # (data/raw/hgnc/hgnc_complete_set.txt, pinned 2 October 2026, read 4 December 2026). tests/test_cyclase_edges_9_97.py
