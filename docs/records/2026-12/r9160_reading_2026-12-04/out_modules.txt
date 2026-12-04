@@ -1,0 +1,66 @@
+
+== 300
+planted scale per world (min, max): [(2.3, 14.6), (2.5, 15.3), (2.2, 43.4), (2.4, 21.7), (2.3, 22.8), (2.3, 38.6), (2.3, 29.9), (2.3, 20.7), (2.3, 22.4), (2.3, 13.1)]
+planted scale quantiles 0/25/50/75/90/100: [ 2.2  4.4  5.8 10.2 13.8 43.4]  over 15: 14 of 160
+fitted |scale| quantiles: [ 1.6  4.9  7.3 10.2 13.2 28.4]  over 15: 9 ; fitted over twice planted: 25 ; fitted under half planted: 20 ; negative fitted scale: 2
+modules with fitted |scale| over 15: (planted, fitted)  [(10.1, 17.3), (21.7, 20.6), (12.6, 17.2), (11.5, 16.6), (38.6, 28.4), (17.4, 16.3), (21.0, 20.5), (9.9, 19.9), (22.4, 15.0)]
+planted bias range -2.8 to -0.0; fitted -13.5 to 3.3
+ threshold (1/2) ln n: chance at refit 27, at planted activations 3 (in both 3); Wilks half-chi-square reference 0.5 P(chi2_1 > 2t) x 1587 = 13.4
+    step                                             modules  29, unplanted links  300, chance at refit  8 (2.7%), at planted 0
+    correlation under 0.9                            modules  59, unplanted links  597, chance at refit 16 (2.7%), at planted 0
+    step or correlation under 0.9                    modules  60, unplanted links  607, chance at refit 16 (2.6%), at planted 0
+    weak-only                                        modules  41, unplanted links  428, chance at refit  9 (2.1%), at planted 0
+    fitted scale over twice planted                  modules  25, unplanted links  245, chance at refit  6 (2.4%), at planted 1
+    well fitted (not step, correlation 0.9 or more)  modules 100, unplanted links  980, chance at refit 11 (1.1%), at planted 3
+    well fitted and has a 0.9 link                   modules  89, unplanted links  866, chance at refit 10 (1.2%), at planted 3
+    weak-only and not well fitted                    modules  30, unplanted links  314, chance at refit  8 (2.5%), at planted 0
+    weak-only and well fitted                        modules  11, unplanted links  114, chance at refit  1 (0.9%), at planted 0
+    has a 0.9 link and not well fitted               modules  30, unplanted links  293, chance at refit  8 (2.7%), at planted 0
+ threshold ln 192: chance at refit 3, at planted activations 0 (in both 0); Wilks half-chi-square reference 0.5 P(chi2_1 > 2t) x 1587 = 0.9
+    step                                             modules  29, unplanted links  300, chance at refit  0 (0.0%), at planted 0
+    correlation under 0.9                            modules  59, unplanted links  597, chance at refit  1 (0.2%), at planted 0
+    step or correlation under 0.9                    modules  60, unplanted links  607, chance at refit  1 (0.2%), at planted 0
+    weak-only                                        modules  41, unplanted links  428, chance at refit  2 (0.5%), at planted 0
+    fitted scale over twice planted                  modules  25, unplanted links  245, chance at refit  1 (0.4%), at planted 0
+    well fitted (not step, correlation 0.9 or more)  modules 100, unplanted links  980, chance at refit  2 (0.2%), at planted 0
+    well fitted and has a 0.9 link                   modules  89, unplanted links  866, chance at refit  1 (0.1%), at planted 0
+    weak-only and not well fitted                    modules  30, unplanted links  314, chance at refit  1 (0.3%), at planted 0
+    weak-only and well fitted                        modules  11, unplanted links  114, chance at refit  1 (0.9%), at planted 0
+    has a 0.9 link and not well fitted               modules  30, unplanted links  293, chance at refit  0 (0.0%), at planted 0
+ worlds with chance links, original price (per world): [4, 4, 3, 6, 1, 0, 1, 4, 1, 3]
+ fit start read at: ['from_neutral', 'from_neutral', 'from_truth', 'from_neutral', 'from_neutral', 'from_neutral', 'from_truth', 'from_neutral', 'from_truth', 'from_neutral']
+ two starts apart in objective (nats): [0.35, 4.61, 0.98, 0.57, 0.34, 1.72, 15.42, 3.19, 0.33, 3.05]
+ activation price at the fit read (nats): mean 111.0; at planted scale and bias: mean 111.4
+
+== 1200
+planted scale per world (min, max): [(2.3, 14.6), (2.5, 15.3), (2.2, 43.4), (2.4, 21.7), (2.3, 22.8), (2.3, 38.6), (2.3, 29.9), (2.3, 20.7), (2.3, 22.4), (2.3, 13.1)]
+planted scale quantiles 0/25/50/75/90/100: [ 2.2  4.4  5.8 10.2 13.8 43.4]  over 15: 14 of 160
+fitted |scale| quantiles: [ 0.9  4.3  6.9 11.1 15.  38.5]  over 15: 15 ; fitted over twice planted: 13 ; fitted under half planted: 11 ; negative fitted scale: 0
+modules with fitted |scale| over 15: (planted, fitted)  [(12.3, 15.5), (21.7, 16.8), (13.0, 15.6), (13.6, 16.4), (22.8, 17.1), (8.1, 15.2), (11.5, 16.3), (38.6, 38.5), (15.1, 15.9), (29.9, 23.9), (17.4, 16.1), (21.0, 25.9), (9.9, 16.9), (17.4, 17.9), (7.7, 15.8)]
+planted bias range -2.8 to -0.0; fitted -12.3 to 3.5
+ threshold (1/2) ln n: chance at refit 11, at planted activations 0 (in both 0); Wilks half-chi-square reference 0.5 P(chi2_1 > 2t) x 1587 = 6.2
+    step                                             modules   9, unplanted links   94, chance at refit  3 (3.2%), at planted 0
+    correlation under 0.9                            modules  26, unplanted links  275, chance at refit  5 (1.8%), at planted 0
+    step or correlation under 0.9                    modules  27, unplanted links  284, chance at refit  5 (1.8%), at planted 0
+    weak-only                                        modules  41, unplanted links  428, chance at refit  6 (1.4%), at planted 0
+    fitted scale over twice planted                  modules  13, unplanted links  130, chance at refit  2 (1.5%), at planted 0
+    well fitted (not step, correlation 0.9 or more)  modules 133, unplanted links 1303, chance at refit  6 (0.5%), at planted 0
+    well fitted and has a 0.9 link                   modules 113, unplanted links 1098, chance at refit  5 (0.5%), at planted 0
+    weak-only and not well fitted                    modules  21, unplanted links  223, chance at refit  5 (2.2%), at planted 0
+    weak-only and well fitted                        modules  20, unplanted links  205, chance at refit  1 (0.5%), at planted 0
+    has a 0.9 link and not well fitted               modules   6, unplanted links   61, chance at refit  0 (0.0%), at planted 0
+ threshold ln 192: chance at refit 2, at planted activations 0 (in both 0); Wilks half-chi-square reference 0.5 P(chi2_1 > 2t) x 1587 = 0.9
+    step                                             modules   9, unplanted links   94, chance at refit  1 (1.1%), at planted 0
+    correlation under 0.9                            modules  26, unplanted links  275, chance at refit  2 (0.7%), at planted 0
+    step or correlation under 0.9                    modules  27, unplanted links  284, chance at refit  2 (0.7%), at planted 0
+    weak-only                                        modules  41, unplanted links  428, chance at refit  2 (0.5%), at planted 0
+    fitted scale over twice planted                  modules  13, unplanted links  130, chance at refit  1 (0.8%), at planted 0
+    well fitted (not step, correlation 0.9 or more)  modules 133, unplanted links 1303, chance at refit  0 (0.0%), at planted 0
+    well fitted and has a 0.9 link                   modules 113, unplanted links 1098, chance at refit  0 (0.0%), at planted 0
+    weak-only and not well fitted                    modules  21, unplanted links  223, chance at refit  2 (0.9%), at planted 0
+    weak-only and well fitted                        modules  20, unplanted links  205, chance at refit  0 (0.0%), at planted 0
+    has a 0.9 link and not well fitted               modules   6, unplanted links   61, chance at refit  0 (0.0%), at planted 0
+ worlds with chance links, original price (per world): [4, 0, 1, 1, 1, 2, 0, 1, 0, 1]
+ fit start read at: ['from_neutral', 'from_neutral', 'from_truth', 'from_truth', 'from_truth', 'from_truth', 'from_truth', 'from_truth', 'from_truth', 'from_truth']
+ two starts apart in objective (nats): [1.77, 1.91, 7.74, 1.14, 0.3, 0.69, 10.42, 11.66, 4.82, 0.0]
+ activation price at the fit read (nats): mean 111.2; at planted scale and bias: mean 111.4

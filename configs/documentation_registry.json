@@ -1517,6 +1517,18 @@
       "recorded": "2026-12-03",
       "append_only": true,
       "what": "the working log of the engineering pass that wrote docs/records/2026-12/layer1_refit_2026-12-03.md"
+    },
+    "docs/records/2026-12/r9160_reading_2026-12-04.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "a Fable reading for decision 9.160's open-link price on the layer-1 refit of 3 December 2026 (synthetic worlds, 10 per size; layer 2 not refitted): the section-4 and B.2 tables recomputed at the page's fit, the refit with the activation price and the planted activations, every arm scored at the planted activations; every arm but P_kept is still a level on one trade-off; the recommendation, for the owner to rule, of ln(K S) per open link plus the activation price in the fit, with R on top as 9.160 (7) rules, and not (1/2) ln P; and that the residual chance links (27 and 11 against 3 and 0) are not the runaway (the planted scales reach 43.4 over the ten worlds, not 15), about a third of them in excess on mis-fitted modules and the rest the price's behaviour under a fitted activation; scripts and outputs in docs/records/2026-12/r9160_reading_2026-12-04/"
+    },
+    "docs/records/2026-12/r9160_reading_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/r9160_reading_2026-12-04.md"
     }
   }
 }

@@ -1,0 +1,206 @@
+
+================ 300 training perturbations; planted 0.9 178, 0.3 155, unplanted 1587
+
+-- T1. arms: 0.9 kept / 0.3 kept / chance in (range per world) [precision of the open set] at page | refit | planted
+a: (1/2) ln P                                  147 / 31 / 37 (1 to 6) [0.83] | 142 / 23 / 27 (0 to 6) [0.86] | 119 /  7 /  3 (0 to 1) [0.98]
+b: log_symptoms, no number cost                151 / 34 / 53 (1 to 8) [0.78] | 147 / 29 / 41 (0 to 8) [0.81] | 131 / 11 /  4 (0 to 1) [0.97]
+b: log_symptoms, uniform, P_cancels            128 / 13 / 22 (1 to 4) [0.87] | 120 / 11 / 12 (0 to 3) [0.92] |  95 /  3 /  1 (0 to 1) [0.99]
+b: log_symptoms, uniform, P_kept (min)          92 /  7 /  5 (0 to 1) [0.95] |  91 /  5 /  3 (0 to 1) [0.97] |  75 /  2 /  0 (0 to 0) [1.00]
+b: log_symptoms, uniform, P_kept (harmonic)     95 /  7 /  6 (0 to 1) [0.94] |  93 /  5 /  3 (0 to 1) [0.97] |  75 /  2 /  0 (0 to 0) [1.00]
+b: subset_code, uniform, P_cancels             136 / 16 / 30 (1 to 6) [0.84] | 118 / 12 / 12 (0 to 3) [0.92] |  88 /  3 /  1 (0 to 1) [0.99]
+b: subset_code, no number cost                 159 / 48 /140 (2 to 27) [0.60] | 155 / 36 / 79 (1 to 17) [0.71] | 129 / 15 /  4 (0 to 1) [0.97]
+b: log_candidates, no number cost              104 /  8 /  8 (0 to 2) [0.93] | 103 /  5 /  3 (0 to 1) [0.97] |  82 /  2 /  0 (0 to 0) [1.00]
+b: log_candidates, uniform, P_cancels           86 /  6 /  2 (0 to 1) [0.98] |  86 /  5 /  1 (0 to 1) [0.99] |  69 /  2 /  0 (0 to 0) [1.00]
+b: log_candidates, arcsine, P_cancels           89 /  5 /  1 (0 to 1) [0.99] |  87 /  5 /  0 (0 to 0) [1.00] |  73 /  1 /  0 (0 to 0) [1.00]
+b: log_candidates, uniform, P_kept (min)        73 /  3 /  0 (0 to 0) [1.00] |  69 /  4 /  0 (0 to 0) [1.00] |  52 /  0 /  0 (0 to 0) [1.00]
+b: log_candidates, uniform, P_kept (harmonic)   73 /  3 /  0 (0 to 0) [1.00] |  70 /  4 /  0 (0 to 0) [1.00] |  52 /  0 /  0 (0 to 0) [1.00]
+c: data-chosen rate, uniform                   147 / 30 / 63 (1 to 16) [0.74] | 142 / 25 / 38 (0 to 9) [0.81] |  93 /  3 /  1 (0 to 1) [0.99]
+
+-- T2. B.2 rows: best chance gain per world mean (greatest); unplanted over 1 nat; flat ln192; flat (1/2)ln n; flat ln12; frontier 0, 3, 13 chance
+page     5.88 (7.21) | 209 | 104 / 8 / 8 | 147 / 31 / 37 | 151 / 34 / 53 | 84 / 5 ; 90 / 6 ; 113 / 12
+         median gain 0.9 6.84 (under 1 nat 15, under 5.26 74); 0.3 0.61 (under 1 nat 94, under 5.26 147); R: corr with gain 0.08, median on 0.9 1.70, 0.3 1.30, unplanted 1.58
+refit    4.92 (7.00) | 173 | 103 / 5 / 3 | 142 / 23 / 27 | 147 / 29 / 41 | 84 / 5 ; 103 / 7 ; 125 / 16
+         median gain 0.9 6.69 (under 1 nat 16, under 5.26 75); 0.3 0.43 (under 1 nat 98, under 5.26 150); R: corr with gain 0.12, median on 0.9 1.72, 0.3 1.19, unplanted 1.55
+planted  2.48 (4.94) | 32 | 82 / 2 / 0 | 119 / 7 / 3 | 131 / 11 / 4 | 86 / 2 ; 129 / 9 ; 151 / 23
+         median gain 0.9 4.47 (under 1 nat 18, under 5.26 96); 0.3 0.05 (under 1 nat 126, under 5.26 153); R: corr with gain -0.00, median on 0.9 1.65, 0.3 1.57, unplanted 2.08
+
+-- T3. each arm against the flat threshold (pooled) admitting as many chance links: arm planted kept minus frontier planted kept (0.9, 0.3)
+refit
+   a: (1/2) ln P: chance 27, arm 142/23, frontier 142/23, diff +0
+   b: log_symptoms, no number cost: chance 41, arm 147/29, frontier 148/29, diff -1
+   b: log_symptoms, uniform, P_cancels: chance 12, arm 120/11, frontier 115/13, diff +3
+   b: log_symptoms, uniform, P_kept (min): chance 3, arm 91/5, frontier 103/7, diff -14
+   b: log_symptoms, uniform, P_kept (harm: chance 3, arm 93/5, frontier 103/7, diff -12
+   b: subset_code, uniform, P_cancels: chance 12, arm 118/12, frontier 115/13, diff +2
+   b: subset_code, no number cost: chance 79, arm 155/36, frontier 154/41, diff -4
+   b: log_candidates, no number cost: chance 3, arm 103/5, frontier 103/7, diff -2
+   b: log_candidates, uniform, P_cancels: chance 1, arm 86/5, frontier 86/5, diff +0
+   b: log_candidates, arcsine, P_cancels: chance 0, arm 87/5, frontier 84/5, diff +3
+   b: log_candidates, uniform, P_kept (mi: chance 0, arm 69/4, frontier 84/5, diff -16
+   b: log_candidates, uniform, P_kept (ha: chance 0, arm 70/4, frontier 84/5, diff -15
+   c: data-chosen rate, uniform: chance 38, arm 142/25, frontier 146/27, diff -6
+planted
+   a: (1/2) ln P: chance 3, arm 119/7, frontier 129/9, diff -12
+   b: log_symptoms, no number cost: chance 4, arm 131/11, frontier 133/16, diff -7
+   b: log_symptoms, uniform, P_cancels: chance 1, arm 95/3, frontier 110/4, diff -16
+   b: log_symptoms, uniform, P_kept (min): chance 0, arm 75/2, frontier 86/2, diff -11
+   b: log_symptoms, uniform, P_kept (harm: chance 0, arm 75/2, frontier 86/2, diff -11
+   b: subset_code, uniform, P_cancels: chance 1, arm 88/3, frontier 110/4, diff -23
+   b: subset_code, no number cost: chance 4, arm 129/15, frontier 133/16, diff -5
+   b: log_candidates, no number cost: chance 0, arm 82/2, frontier 86/2, diff -4
+   b: log_candidates, uniform, P_cancels: chance 0, arm 69/2, frontier 86/2, diff -17
+   b: log_candidates, arcsine, P_cancels: chance 0, arm 73/1, frontier 86/2, diff -14
+   b: log_candidates, uniform, P_kept (mi: chance 0, arm 52/0, frontier 86/2, diff -36
+   b: log_candidates, uniform, P_kept (ha: chance 0, arm 52/0, frontier 86/2, diff -36
+   c: data-chosen rate, uniform: chance 1, arm 93/3, frontier 110/4, diff -18
+
+-- T4. paired over worlds at the refit: worlds where arm A keeps more 0.9 / more 0.3 / admits more chance than arm B (A>B, A<B)
+a: (1/2) ln P                            vs b: log_candidates, no number cost          0.9 (10,0) 0.3 (10,0) chance (9,0); totals +39 +18 +24
+a: (1/2) ln P                            vs b: log_candidates, uniform, P_cancels      0.9 (10,0) 0.3 (10,0) chance (9,0); totals +56 +18 +26
+b: log_symptoms, uniform, P_cancels      vs b: log_candidates, uniform, P_cancels      0.9 (10,0) 0.3 (4,0) chance (8,0); totals +34 +6 +11
+a: (1/2) ln P                            vs b: log_symptoms, uniform, P_cancels        0.9 (8,0) 0.3 (8,0) chance (7,0); totals +22 +12 +15
+b: log_candidates, no number cost        vs b: log_candidates, uniform, P_cancels      0.9 (7,0) 0.3 (0,0) chance (2,0); totals +17 +0 +2
+b: log_candidates, uniform, P_cancels    vs b: log_candidates, uniform, P_kept (min)   0.9 (7,0) 0.3 (1,0) chance (1,0); totals +17 +1 +1
+b: log_candidates, uniform, P_cancels    vs b: log_candidates, arcsine, P_cancels      0.9 (1,2) 0.3 (0,0) chance (1,0); totals -1 +0 +1
+b: log_candidates, uniform, P_kept (min) vs b: log_candidates, uniform, P_kept (harmon 0.9 (0,1) 0.3 (0,0) chance (0,0); totals -1 +0 +0
+c: data-chosen rate, uniform             vs a: (1/2) ln P                              0.9 (2,2) 0.3 (2,1) chance (6,0); totals +0 +2 +11
+
+-- T5. activations at the refit: modules by class
+modules 160: step 29; |scale| over 15 9; correlation with planted activation under 0.9: 59, under 0.5: 17; weak-only 41; no planted link 0; step or low-corr 60
+planted scale range 2.2 to 43.4; fitted |scale| median 7.3, max 28.4; fitted/planted scale ratio median 1.10; corr median 0.939
+weak-only modules: step 19, low-corr 29 of 41; others: step 10, low-corr 30 of 119
+unplanted links on step-or-low-corr modules: 607 of 1587 (38%); on weak-only modules 428
+
+-- T6. the refit's chance links under flat thresholds and the uniform P_cancels arms: how many sit on a step-or-low-corr module, on a weak-only module; how many also pass at the planted activations; their gain at planted activations
+(1/2) ln n                     chance 27: on step/low-corr module 16, weak-only module 9; also chance at planted 3 (planted-activation chance total 3); gain at planted activations of these: median 0.64, under 1 nat 16, over (1/2)ln n 3
+                                 chance rate on step/low-corr modules 2.6% (16 of 607), on the others 1.1% (11 of 980); planted activations overall 0.19%
+ln 12 (log_symptoms, no R)     chance 41: on step/low-corr module 25, weak-only module 15; also chance at planted 4 (planted-activation chance total 4); gain at planted activations of these: median 0.28, under 1 nat 29, over (1/2)ln n 3
+                                 chance rate on step/low-corr modules 4.1% (25 of 607), on the others 1.6% (16 of 980); planted activations overall 0.25%
+ln 192 (log_candidates, no R)  chance 3: on step/low-corr module 1, weak-only module 2; also chance at planted 0 (planted-activation chance total 0); gain at planted activations of these: median 1.30, under 1 nat 0, over (1/2)ln n 1
+                                 chance rate on step/low-corr modules 0.2% (1 of 607), on the others 0.2% (2 of 980); planted activations overall 0.00%
+ln 12 + R                      chance 12: on step/low-corr module 5, weak-only module 3; also chance at planted 1 (planted-activation chance total 1); gain at planted activations of these: median 1.13, under 1 nat 5, over (1/2)ln n 2
+                                 chance rate on step/low-corr modules 0.8% (5 of 607), on the others 0.7% (7 of 980); planted activations overall 0.06%
+ln 192 + R                     chance 1: on step/low-corr module 0, weak-only module 1; also chance at planted 0 (planted-activation chance total 0); gain at planted activations of these: median 1.15, under 1 nat 0, over (1/2)ln n 0
+                                 chance rate on step/low-corr modules 0.0% (0 of 607), on the others 0.1% (1 of 980); planted activations overall 0.00%
+gain at refit minus gain at planted activations, planted 0.9: mean +1.41 median +1.49; over +1 nat 107, under -1 nat 21 of 178
+gain at refit minus gain at planted activations, planted 0.3: mean +0.60 median +0.17; over +1 nat 37, under -1 nat 2 of 155
+gain at refit minus gain at planted activations, planted 0.0: mean +0.24 median +0.00; over +1 nat 131, under -1 nat 2 of 1587
+   unplanted on step/low-corr modules: mean +0.39, over +1 nat 90 of 607; on the others: mean +0.14, over +1 nat 41 of 980
+   page (no activation price) minus planted, unplanted: over +1 nat 169
+   page: best joint fit below the planted loss by mean 90.5 nats (77.1 to 107.4)
+   refit: best joint fit below the planted loss by mean 77.5 nats (65.4 to 91.6)
+   refit module_number_cost P_cancels mean 5.40
+   median price per link at refit (planted/unplanted), mean over worlds:
+      a: (1/2) ln P                                  2.85 / 2.85
+      b: log_symptoms, no number cost                2.48 / 2.48
+      b: log_symptoms, uniform, P_cancels            3.91 / 4.01
+      b: log_symptoms, uniform, P_kept (min)         6.05 / 6.18
+      b: log_symptoms, uniform, P_kept (harmonic)    5.84 / 5.98
+      b: log_candidates, no number cost              5.26 / 5.26
+      b: log_candidates, uniform, P_cancels          6.68 / 6.78
+      b: log_candidates, arcsine, P_cancels          6.66 / 6.55
+      b: log_candidates, uniform, P_kept (min)       8.83 / 8.95
+      b: log_candidates, uniform, P_kept (harmonic)  8.62 / 8.75
+
+================ 1200 training perturbations; planted 0.9 178, 0.3 155, unplanted 1587
+
+-- T1. arms: 0.9 kept / 0.3 kept / chance in (range per world) [precision of the open set] at page | refit | planted
+a: (1/2) ln P                                  173 / 58 / 15 (0 to 4) [0.94] | 173 / 54 / 11 (0 to 4) [0.95] | 173 / 44 /  0 (0 to 0) [1.00]
+b: log_symptoms, no number cost                175 / 68 / 37 (0 to 11) [0.87] | 175 / 69 / 24 (0 to 7) [0.91] | 175 / 54 /  4 (0 to 1) [0.98]
+b: log_symptoms, uniform, P_cancels            172 / 52 /  8 (0 to 3) [0.97] | 173 / 48 /  4 (0 to 2) [0.98] | 171 / 36 /  0 (0 to 0) [1.00]
+b: log_symptoms, uniform, P_kept (min)         169 / 25 /  1 (0 to 1) [0.99] | 168 / 24 /  0 (0 to 0) [1.00] | 164 / 19 /  0 (0 to 0) [1.00]
+b: log_symptoms, uniform, P_kept (harmonic)    170 / 26 /  1 (0 to 1) [0.99] | 168 / 24 /  0 (0 to 0) [1.00] | 164 / 21 /  0 (0 to 0) [1.00]
+b: subset_code, uniform, P_cancels             173 / 57 / 19 (0 to 6) [0.92] | 173 / 55 / 10 (0 to 4) [0.96] | 172 / 39 /  0 (0 to 0) [1.00]
+b: subset_code, no number cost                 175 / 88 / 80 (2 to 14) [0.77] | 176 / 86 / 64 (2 to 11) [0.80] | 176 / 66 /  9 (0 to 3) [0.96]
+b: log_candidates, no number cost              172 / 43 /  2 (0 to 2) [0.99] | 172 / 40 /  2 (0 to 1) [0.99] | 169 / 34 /  0 (0 to 0) [1.00]
+b: log_candidates, uniform, P_cancels          168 / 26 /  1 (0 to 1) [0.99] | 166 / 24 /  0 (0 to 0) [1.00] | 161 / 20 /  0 (0 to 0) [1.00]
+b: log_candidates, arcsine, P_cancels          166 / 25 /  1 (0 to 1) [0.99] | 165 / 22 /  0 (0 to 0) [1.00] | 163 / 18 /  0 (0 to 0) [1.00]
+b: log_candidates, uniform, P_kept (min)       157 / 13 /  0 (0 to 0) [1.00] | 157 / 12 /  0 (0 to 0) [1.00] | 151 /  8 /  0 (0 to 0) [1.00]
+b: log_candidates, uniform, P_kept (harmonic)  157 / 16 /  0 (0 to 0) [1.00] | 157 / 12 /  0 (0 to 0) [1.00] | 152 /  8 /  0 (0 to 0) [1.00]
+c: data-chosen rate, uniform                   174 / 60 / 24 (0 to 8) [0.91] | 174 / 57 / 14 (0 to 5) [0.94] | 174 / 40 /  0 (0 to 0) [1.00]
+
+-- T2. B.2 rows: best chance gain per world mean (greatest); unplanted over 1 nat; flat ln192; flat (1/2)ln n; flat ln12; frontier 0, 3, 13 chance
+page     4.47 (7.37) | 135 | 172 / 43 / 2 | 173 / 58 / 15 | 175 / 68 / 37 | 165 / 26 ; 172 / 44 ; 173 / 55
+         median gain 0.9 28.03 (under 1 nat 3, under 5.26 6); 0.3 2.10 (under 1 nat 56, under 5.26 112); R: corr with gain 0.04, median on 0.9 2.35, 0.3 1.77, unplanted 2.45
+refit    3.93 (6.28) | 114 | 172 / 40 / 2 | 173 / 54 / 11 | 175 / 69 / 24 | 167 / 29 ; 173 / 44 ; 173 / 56
+         median gain 0.9 27.66 (under 1 nat 1, under 5.26 6); 0.3 1.88 (under 1 nat 57, under 5.26 115); R: corr with gain 0.05, median on 0.9 2.35, 0.3 1.77, unplanted 2.46
+planted  2.15 (3.47) | 33 | 169 / 34 / 0 | 173 / 44 / 0 | 175 / 54 / 4 | 173 / 44 ; 175 / 54 ; 176 / 75
+         median gain 0.9 26.44 (under 1 nat 2, under 5.26 9); 0.3 1.49 (under 1 nat 66, under 5.26 121); R: corr with gain -0.05, median on 0.9 2.36, 0.3 2.02, unplanted 2.74
+
+-- T3. each arm against the flat threshold (pooled) admitting as many chance links: arm planted kept minus frontier planted kept (0.9, 0.3)
+refit
+   a: (1/2) ln P: chance 11, arm 173/54, frontier 173/55, diff -1
+   b: log_symptoms, no number cost: chance 24, arm 175/69, frontier 175/70, diff -1
+   b: log_symptoms, uniform, P_cancels: chance 4, arm 173/48, frontier 173/46, diff +2
+   b: log_symptoms, uniform, P_kept (min): chance 0, arm 168/24, frontier 167/29, diff -4
+   b: log_symptoms, uniform, P_kept (harm: chance 0, arm 168/24, frontier 167/29, diff -4
+   b: subset_code, uniform, P_cancels: chance 10, arm 173/55, frontier 173/54, diff +1
+   b: subset_code, no number cost: chance 64, arm 176/86, frontier 176/85, diff +1
+   b: log_candidates, no number cost: chance 2, arm 172/40, frontier 172/42, diff -2
+   b: log_candidates, uniform, P_cancels: chance 0, arm 166/24, frontier 167/29, diff -6
+   b: log_candidates, arcsine, P_cancels: chance 0, arm 165/22, frontier 167/29, diff -9
+   b: log_candidates, uniform, P_kept (mi: chance 0, arm 157/12, frontier 167/29, diff -27
+   b: log_candidates, uniform, P_kept (ha: chance 0, arm 157/12, frontier 167/29, diff -27
+   c: data-chosen rate, uniform: chance 14, arm 174/57, frontier 173/58, diff +0
+planted
+   a: (1/2) ln P: chance 0, arm 173/44, frontier 173/44, diff +0
+   b: log_symptoms, no number cost: chance 4, arm 175/54, frontier 175/54, diff +0
+   b: log_symptoms, uniform, P_cancels: chance 0, arm 171/36, frontier 173/44, diff -10
+   b: log_symptoms, uniform, P_kept (min): chance 0, arm 164/19, frontier 173/44, diff -34
+   b: log_symptoms, uniform, P_kept (harm: chance 0, arm 164/21, frontier 173/44, diff -32
+   b: subset_code, uniform, P_cancels: chance 0, arm 172/39, frontier 173/44, diff -6
+   b: subset_code, no number cost: chance 9, arm 176/66, frontier 176/68, diff -2
+   b: log_candidates, no number cost: chance 0, arm 169/34, frontier 173/44, diff -14
+   b: log_candidates, uniform, P_cancels: chance 0, arm 161/20, frontier 173/44, diff -36
+   b: log_candidates, arcsine, P_cancels: chance 0, arm 163/18, frontier 173/44, diff -36
+   b: log_candidates, uniform, P_kept (mi: chance 0, arm 151/8, frontier 173/44, diff -58
+   b: log_candidates, uniform, P_kept (ha: chance 0, arm 152/8, frontier 173/44, diff -57
+   c: data-chosen rate, uniform: chance 0, arm 174/40, frontier 173/44, diff -3
+
+-- T4. paired over worlds at the refit: worlds where arm A keeps more 0.9 / more 0.3 / admits more chance than arm B (A>B, A<B)
+a: (1/2) ln P                            vs b: log_candidates, no number cost          0.9 (1,0) 0.3 (9,0) chance (6,0); totals +1 +14 +9
+a: (1/2) ln P                            vs b: log_candidates, uniform, P_cancels      0.9 (6,0) 0.3 (10,0) chance (7,0); totals +7 +30 +11
+b: log_symptoms, uniform, P_cancels      vs b: log_candidates, uniform, P_cancels      0.9 (6,0) 0.3 (9,0) chance (3,0); totals +7 +24 +4
+a: (1/2) ln P                            vs b: log_symptoms, uniform, P_cancels        0.9 (0,0) 0.3 (5,0) chance (5,0); totals +0 +6 +7
+b: log_candidates, no number cost        vs b: log_candidates, uniform, P_cancels      0.9 (6,0) 0.3 (7,0) chance (2,0); totals +6 +16 +2
+b: log_candidates, uniform, P_cancels    vs b: log_candidates, uniform, P_kept (min)   0.9 (4,0) 0.3 (7,0) chance (0,0); totals +9 +12 +0
+b: log_candidates, uniform, P_cancels    vs b: log_candidates, arcsine, P_cancels      0.9 (1,0) 0.3 (2,0) chance (0,0); totals +1 +2 +0
+b: log_candidates, uniform, P_kept (min) vs b: log_candidates, uniform, P_kept (harmon 0.9 (0,0) 0.3 (0,0) chance (0,0); totals +0 +0 +0
+c: data-chosen rate, uniform             vs a: (1/2) ln P                              0.9 (1,0) 0.3 (3,0) chance (3,2); totals +1 +3 +3
+
+-- T5. activations at the refit: modules by class
+modules 160: step 9; |scale| over 15 15; correlation with planted activation under 0.9: 26, under 0.5: 8; weak-only 41; no planted link 0; step or low-corr 27
+planted scale range 2.2 to 43.4; fitted |scale| median 6.9, max 38.5; fitted/planted scale ratio median 1.09; corr median 0.991
+weak-only modules: step 7, low-corr 21 of 41; others: step 2, low-corr 5 of 119
+unplanted links on step-or-low-corr modules: 284 of 1587 (18%); on weak-only modules 428
+
+-- T6. the refit's chance links under flat thresholds and the uniform P_cancels arms: how many sit on a step-or-low-corr module, on a weak-only module; how many also pass at the planted activations; their gain at planted activations
+(1/2) ln n                     chance 11: on step/low-corr module 5, weak-only module 6; also chance at planted 0 (planted-activation chance total 0); gain at planted activations of these: median 1.58, under 1 nat 5, over (1/2)ln n 0
+                                 chance rate on step/low-corr modules 1.8% (5 of 284), on the others 0.5% (6 of 1303); planted activations overall 0.00%
+ln 12 (log_symptoms, no R)     chance 24: on step/low-corr module 10, weak-only module 11; also chance at planted 3 (planted-activation chance total 4); gain at planted activations of these: median 0.71, under 1 nat 13, over (1/2)ln n 0
+                                 chance rate on step/low-corr modules 3.5% (10 of 284), on the others 1.1% (14 of 1303); planted activations overall 0.25%
+ln 192 (log_candidates, no R)  chance 2: on step/low-corr module 2, weak-only module 2; also chance at planted 0 (planted-activation chance total 0); gain at planted activations of these: median 0.98, under 1 nat 1, over (1/2)ln n 0
+                                 chance rate on step/low-corr modules 0.7% (2 of 284), on the others 0.0% (0 of 1303); planted activations overall 0.00%
+ln 12 + R                      chance 4: on step/low-corr module 4, weak-only module 4; also chance at planted 0 (planted-activation chance total 0); gain at planted activations of these: median 0.05, under 1 nat 3, over (1/2)ln n 0
+                                 chance rate on step/low-corr modules 1.4% (4 of 284), on the others 0.0% (0 of 1303); planted activations overall 0.00%
+ln 192 + R                     chance 0: on step/low-corr module 0, weak-only module 0; also chance at planted 0 (planted-activation chance total 0); gain at planted activations of these: median nan, under 1 nat 0, over (1/2)ln n 0
+                                 chance rate on step/low-corr modules 0.0% (0 of 284), on the others 0.0% (0 of 1303); planted activations overall 0.00%
+gain at refit minus gain at planted activations, planted 0.9: mean +1.72 median +1.45; over +1 nat 116, under -1 nat 8 of 178
+gain at refit minus gain at planted activations, planted 0.3: mean +0.50 median +0.22; over +1 nat 34, under -1 nat 5 of 155
+gain at refit minus gain at planted activations, planted 0.0: mean +0.13 median +0.00; over +1 nat 61, under -1 nat 0 of 1587
+   unplanted on step/low-corr modules: mean +0.32, over +1 nat 29 of 284; on the others: mean +0.09, over +1 nat 32 of 1303
+   page (no activation price) minus planted, unplanted: over +1 nat 85
+   page: best joint fit below the planted loss by mean 80.6 nats (61.8 to 97.3)
+   refit: best joint fit below the planted loss by mean 73.5 nats (57.9 to 91.8)
+   refit module_number_cost P_cancels mean 6.38
+   median price per link at refit (planted/unplanted), mean over worlds:
+      a: (1/2) ln P                                  3.55 / 3.55
+      b: log_symptoms, no number cost                2.48 / 2.48
+      b: log_symptoms, uniform, P_cancels            4.58 / 4.94
+      b: log_symptoms, uniform, P_kept (min)         7.38 / 7.82
+      b: log_symptoms, uniform, P_kept (harmonic)    7.17 / 7.60
+      b: log_candidates, no number cost              5.26 / 5.26
+      b: log_candidates, uniform, P_cancels          7.35 / 7.72
+      b: log_candidates, arcsine, P_cancels          7.34 / 7.06
+      b: log_candidates, uniform, P_kept (min)       10.15 / 10.60
+      b: log_candidates, uniform, P_kept (harmonic)  9.95 / 10.37
