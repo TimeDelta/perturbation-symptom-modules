@@ -185,3 +185,33 @@ This log is appended after every source read, file read or test run: what was re
   (0:23:15)", the one failure `test_every_tracked_document_is_registered_and_every_entry_is_tracked`, this log being
   registered and not yet added to git. No diagram-stamp failure. Next: add this log, regenerate, documentation test,
   commit 1; then Q4.
+- Step 19. Commit 1 made, `a987ef1` (generators run again with this log added; the stamp-only changes to the three
+  history pages reverted; `tests/test_documentation_process.py`, `tests/test_docs_index.py` and the two Human-GEM test
+  files: 156 passed). Q4 built: `REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM` (CHEBI:15378 -> MAM02039, CHEBI:1582 ->
+  MAM00821, CHEBI:57287 -> MAM01597) and `reactome_small_molecule_mapper` in `experiments/build_neuronal_graph_variant.py`,
+  the merges taken before the ChEBI bridge, and a merge target missing from the metabolite table raising. Each target
+  is the one base id with its KEGG id (C00080, C05587, C00010) and BiGG id (h, 3moxtyr, coa) in both releases. Not
+  put in `MANUAL_HUMAN_GEM_MAPPINGS`, which the HPO labels also read. The proton's annotation (CHEBI:24636) is left as
+  Human-GEM gives it, since another id would be a curated identifier; the guard's exemption is renamed
+  `LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT`. Two tests added (the mapper with and without data); both pass on v2.1.1 with
+  ChEBI 258. Measured from the import's own output: the Reactome hydron nodes were already currency by the name rule
+  (all seven, "H+"), so the 13 October sentence of `graph/compartment_ph.py` that only the Reactome copy propagated was
+  stale; that docstring and `docs/cell_state_representation.md` (which also named `v` the vacuole; the importer's `v`
+  is a vesicle lumen) rewritten with the history dated. The CoA-SH second nodes were not currency and MAM01597 is, so
+  CoA's 4 Reactome edges now reach a node that sends nothing. Next: merged measurement on both releases.
+- Step 20. Merged measurement (`hg_update/measure_duplicate_nodes.py --merge`, which calls the build's own
+  `reactome_small_molecule_mapper`; outputs `hg_update/merged_v2.0.1.json`, `merged_v2.1.1.json`,
+  `nomerge_v2.1.1.json`). v2.0.1, table as of 5461e1d: second nodes 62 -> 52, the import's nodes 26,911 -> 26,902
+  (ten second nodes gone, `MAM02039v` added) and edges 83,400 -> 83,400 (every edge re-pointed, none lost to the
+  de-duplication); no CHEBI15378, CHEBI1582 or CHEBI57287 node; the 90 hydron edges (46 substrate_of, 44 product_of)
+  on MAM02039 c 43, m 14, v 14, e 8, i 6, l 3, r 2; MAM00821c 3 edges (2 product_of, 1 substrate_of); MAM01597 c 3
+  and n 1 (all product_of); `MAM02039v` named "H+" and currency like the other nine. v2.1.1 with the table less the
+  five pending rows and MAR20096's coupled moves, and less the five MAR07629 rows of `HUMAN_GEM_CATALYSIS_REMOVED`
+  for this measurement only (the importer raises on them): without the merge 57 second nodes, hydron 7 nodes and 90
+  edges, 3MT and CoA-SH already on MAM00821 and MAM01597 through v2.1.1's ids; with it 50 second nodes, nodes 26,710
+  -> 26,704, edges 82,421 -> 82,421, and the same per-node counts as v2.0.1. Next: generators, full suite, commit 2.
+- Step 21. Generators run (stamp-only changes, reverted). Full suite on the commit-2 state: "3 failed, 2714 passed, 37
+  skipped, 4 warnings in 1281.58s (0:21:21)", the three being
+  `test_study_sheet_diagrams_current.py` for diagram 081c3c6e-6907 and passages mtp7zsmsxgy.20783 and
+  mtp7zsmsxgy.28782, which depict `graph/compartment_ph.py` (its docstring changed; the computation did not). Left to
+  the coordinator, as briefed. Next: commit 2, report.
