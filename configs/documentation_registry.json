@@ -1596,6 +1596,17 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md"
     },
+    "docs/records/2026-12/v5_rebuild_research_2026-12-04.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "what": "the Fable pass on the research owed before the v5 rebuild: the licence of the two HPA downloads pinned for release 26.0 (decision 9.155 (4)) and pitavastatin's ChEMBL parent, ATC code and mechanism target, each from two sources (decision 9.92 (c))"
+    },
+    "docs/records/2026-12/v5_rebuild_research_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/v5_rebuild_research_2026-12-04.md"
+    },
     "docs/records/2026-12/statin_kpuu_search_2026-12-04.progress.md": {
       "class": "record",
       "recorded": "2026-12-04",
