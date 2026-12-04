@@ -165,3 +165,9 @@ This log is appended after every file read or test run: what was read, what it s
   rules, the page's dedupe of shared notes and gaps, a guard that every summary key read is written somewhere in the
   code, and the rebuild's invocation after its last step). Ran them: 28 passed in 4.68s. Next: register the page and
   this log, add the docs-index pattern, generate the page, run the generators and the full suite.
+- Step 15. Registered this log (draft) and added `docs/build_exclusion*.md` to the "Documentation and jobs" topic of
+  `experiments/generate_docs_index.py`; reran the new tests with `tests/test_check_rebuild_inputs.py` and
+  `tests/test_registration_matches_the_code.py` (81 passed). Committed the code as 90a1f4e on branch
+  `build-exclusion-report`. Generated `docs/generated/build_exclusions.md` on the clean tree at 90a1f4e ("3 of 49
+  sections built; 5 gaps"; no JSON, since data/processed does not exist here) and registered it as generated. Next:
+  commit the page, run the index generators in their own commit, then the full suite.
