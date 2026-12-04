@@ -152,3 +152,29 @@ This log is appended after every file read or test run: what was read, what it s
   label selections, and an existing `graph_full_neuronal` and everything built from it, are kept by the rebuild until
   deleted. Targeted tests (`test_report_build_exclusions.py`, `test_label_negative_sources.py`,
   `test_check_rebuild_inputs.py`, `test_registration_matches_the_code.py`): 93 passed. Next: commit item 2.
+- Step 14. Committed item 2 as `b35038d`. Item 3 (the coordinator's message): read `experiments/build_phenopacket_counts.py`
+  (all; output `phenopacket_store_v5/` by its own usage line, `--key allele` default for v5, `--graph-dir
+  data/processed/graph_full`, `--exclusion-rule` default `root_or_study_complete`, `--minimum-ages` default
+  `configs/symptom_minimum_assessment_age.csv`; writes the two parquets, then `phenopacket_summary.json` last). Its
+  inputs are all fetched by `scripts/fetch_raw_sources.sh` (Phenopacket Store 0.1.27 archive line 224, hp.obo line
+  119-120, HGNC line 248, Orphadata products 6 and 1 lines 209-212, Gene2Phenotype line 218). The report's
+  `PHENOPACKET_COUNT_DIRECTORIES` reads `phenopacket_store_v5`, and `phenopacket_section` says "no step of
+  scripts/rebuild_data_layer.sh runs it". `configs/symptom_minimum_assessment_age.csv` has a `status` column that
+  read code does not use: 43 rows "proposed 22 October 2026 (decision 9.92); the owner's to confirm", 3 rows "proposed
+  7 November 2026 with the parkinsonism row's floor (decision 9.92); the owner's to confirm"; 9.92 (b) approves "the
+  minimum ages of `configs/symptom_minimum_assessment_age.csv` ... as proposed". Next: add the counts step to the
+  fine stage, the three Phenopacket flags to both v5 selections, update the report strings and the status column.
+- Step 15. Item 3 changes: `scripts/rebuild_data_layer.sh`, a new fine-stage step "Phenopacket Store counts at the fine
+  level (decision 9.92)" (`build_phenopacket_counts.py --graph-dir "$processed/graph_full" --crosswalk
+  docs/symptom_crosswalk_fine.csv --exclusion-rule root_or_study_complete --minimum-ages
+  configs/symptom_minimum_assessment_age.csv --output-dir "$processed/phenopacket_store_v5"`, marked done by
+  `phenopacket_summary.json`, written last), before the v5 selections, which now take `--phenopacket-counts
+  .../phenopacket_pair_counts.parquet --phenopacket-exclusions-as-negative --phenopacket-frequency` through a
+  `phenopacket_flags` variable; `configs/symptom_minimum_assessment_age.csv`, the `status` of all 46 rows gains
+  "approved by the owner 4 December 2026 (decision 9.92 (b))" in place of "the owner's to confirm" (bytes replaced,
+  CRLF line endings kept; a first attempt through `read_text` lost them and was reverted); the docstrings of
+  `build_label_selection.py` and `phenopacket_store.py` (the age table "the owner's to confirm"); the report's
+  Phenopacket section names the fine stage for `phenopacket_store_v5`, and its label-selection note says the rebuild
+  passes both flags to the v5 selections alone. New test
+  `test_the_rebuild_passes_the_ruled_flags_to_the_v5_selections_and_no_other` in `tests/test_label_negative_sources.py`.
+  Targeted tests (the four files): 94 passed. Next: commit item 3, then item 4 (37k).

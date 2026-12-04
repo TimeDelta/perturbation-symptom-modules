@@ -48,7 +48,9 @@ a carved-out descendant of the construct, and no positive record of any grade in
 counts_as_negative True and evidenced_negative_source "Phenopacket-Store", which the loader reads as an evidenced
 negative on an otherwise unlabelled pair (mechanistic_pathway_learning/evidence/phenopacket_store.py states when an
 exclusion counts). With --phenopacket-frequency, a gene pair HPO gives no frequency takes k/n as its frequency and
-goes through the 0.30 rule, as HPO's own counted frequencies do.
+goes through the 0.30 rule, as HPO's own counted frequencies do. Decision 9.92 (a), ruled 4 December 2026, switches
+all three on for the two v5 selections of scripts/rebuild_data_layer.sh, with counts written under the narrow exclusion
+rule root_or_study_complete by the rebuild's own Phenopacket step (phenopacket_store_v5).
 
 --statin-trial-negatives-as-negative reads the curated table (--statin-trial-negatives, configs/
 statin_trial_negatives.csv: the Cholesterol Treatment Trialists' meta-analysis of 19 double-blind statin-placebo

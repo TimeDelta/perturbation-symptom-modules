@@ -372,3 +372,34 @@ def test_the_trial_arm_measurement_reads_the_cache_only_and_splits_absences_by_a
     check = result["development_label_check"]
     assert check["absence_pairs"] == {"pairs": 2, "label_positive": 1, "percent": 50.0}
     assert check["absence_pairs_not_systematically_assessed"] == {"pairs": 1, "label_positive": 1, "percent": 100.0}
+
+
+def test_the_rebuild_passes_the_ruled_flags_to_the_v5_selections_and_no_other():
+    """Decision 9.92 (a) to (c), ruled 4 December 2026: the two v5 label selections of scripts/rebuild_data_layer.sh
+    take the three Phenopacket flags, with counts the rebuild writes itself under the narrow exclusion rule, and the
+    statin flag with class extrapolation; the v3 and v4 selections take none of them. Until 4 December 2026 no
+    selection of the rebuild took any, and nothing checked the rulings against the script, which is the drift this
+    guards (as tests/test_registration_matches_the_code.py guards the membrane-potential build)."""
+    import re
+
+    script = (Path(__file__).resolve().parents[1] / "scripts" / "rebuild_data_layer.sh").read_text()
+    logical_lines = script.replace("\\\n", " ").splitlines()
+    variables = dict(re.findall(r'^\s*(\w+)="([^"]*)"\s*$', script, flags=re.MULTILINE))
+    expand = lambda line: re.sub(r"\$(\w+)", lambda match: variables.get(match.group(1), match.group(0)), line)
+    selections = [expand(line) for line in logical_lines
+                  if re.search(r"python\s+experiments/build_label_selection\.py", line) and not line.lstrip().startswith("#")]
+    v5 = [line for line in selections if "evidence_full_v5" in line]
+    assert len(v5) == 2 and len(selections) > len(v5)
+    ruled = ("--phenopacket-exclusions-as-negative", "--phenopacket-frequency", "--statin-trial-negatives-as-negative", "--admit-class-extrapolation")
+    for line in v5:
+        assert all(flag in line.split() for flag in ruled), line
+        assert "--phenopacket-counts $processed/phenopacket_store_v5/phenopacket_pair_counts.parquet" in line, line
+    for line in selections:
+        if line not in v5:
+            assert not any(flag in line for flag in (*ruled, "--phenopacket-counts")), line
+    counts_steps = [line for line in logical_lines if re.search(r"python\s+experiments/build_phenopacket_counts\.py", line)
+                    and not line.lstrip().startswith("#")]
+    assert len(counts_steps) == 1
+    assert re.search(r"--exclusion-rule\s+root_or_study_complete\b", counts_steps[0])
+    assert re.search(r'--output-dir\s+"\$processed/phenopacket_store_v5"', counts_steps[0])
+    assert script.index("build_phenopacket_counts.py") < script.index("better_v2_full_v5.parquet")
