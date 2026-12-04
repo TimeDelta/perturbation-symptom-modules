@@ -20,7 +20,11 @@ Layers and sources:
   signaling      OmniPath post-translational interactions (omnipath, pathwayextra, ligrecextra):
                  activates or inhibits by the consensus sign, binds when the sign is unknown
                  (binds edges are added in both directions). Protein complexes written as
-                 A_B_C are expanded to their member genes.
+                 A_B_C are expanded to their member genes. G-protein edges take their own types
+                 (typed_coupling_relation): receptor-to-G-alpha coupling and G alpha into a transmembrane
+                 adenylyl cyclase (decision 9.86), and G beta gamma's conditional stimulation of ADCY2, 4, 5
+                 and 6 (decision 9.97), with GNG2 into ADCY5 written as that stimulation whatever sign the
+                 source states.
   small molecule OmniPath small_molecule_protein interactions joined to Human-GEM metabolites
                  by PubChem identifier (metabolites.tsv, read with configs/human_gem_corrections.csv applied): edges from a metabolite node
                  (its extracellular instance when present, else every compartment instance)
@@ -88,6 +92,9 @@ RELATION_TYPES: list[str] = [
     "couples_primary",
     "couples_secondary",
     "g_alpha_regulates_effector",
+    # decision 9.97 (ruled 8 November 2026, option C), appended for the same reason; the relations the derived graphs
+    # append after these (cofactor_of onward) move one place, so a checkpoint trained on an older graph does not load
+    "g_beta_gamma_conditionally_stimulates_effector",
 ]
 
 
@@ -296,12 +303,46 @@ G_ALPHA_FAMILY_MEMBERS: dict[str, tuple[str, ...]] = {
     "G12/13": ("GNA12", "GNA13"),
 }
 G_ALPHA_GENE_SYMBOLS = frozenset(gene for members in G_ALPHA_FAMILY_MEMBERS.values() for gene in members)
-# The transmembrane adenylyl cyclases. Gs stimulates all of them; Gi/o does NOT, and the uniform signs this
-# module gives every isoform are decision 9.97's open correction - Sunahara et al. 1996 (PMID 8725398, read 1
-# November 2026) states that Gi alpha does not inhibit type II and that Go alpha inhibits type I alone among
-# those tested, and leaves types VII and IX untested. ADCY10 is the soluble cyclase, regulated
-# by bicarbonate and calcium rather than by G proteins, and is left out.
+# The transmembrane adenylyl cyclases. ADCY10 is the soluble cyclase, regulated by bicarbonate and calcium rather
+# than by G proteins, and is left out. Every G alpha edge the source states into one of these keeps the sign of its
+# family (+1 Gs, -1 Gi/o), the same for every isoform, although the sources do not support that for every isoform:
+# Sunahara et al. 1996 (PMID 8725398, read 1 November 2026) states that Gi alpha does not inhibit type II and that
+# Go alpha inhibits type I alone among those tested, and leaves types VII and IX untested. Decision 9.97, ruled
+# 8 November 2026, keeps all 63 edges: no edge is removed on insensitivity shown in reconstituted or transfected
+# systems alone (the owner's ruling of 2 November 2026), the 6 contradicted by a stated negative stay, labelled
+# contradicted with a low prior (the owner: "Contradicted"), and the 32 no source addresses stay ("keep"), marked
+# unsourced under 9.99. Each edge's
+# evidence status (configs/g_protein_cyclase_edge_evidence.csv) enters the edge evidence of decision 9.57 as a family
+# of its own (graph/edge_evidence.py), which bears on the edge-gate arm and not on the tested propagation.
 ADENYLYL_CYCLASE_SYMBOLS = frozenset(f"ADCY{number}" for number in range(1, 10))
+# The G beta and G gamma genes, as HGNC groups them: 1430 "G protein subunits beta" and 1432 "G protein subunits gamma"
+# (data/raw/hgnc/hgnc_complete_set.txt, pinned 2 October 2026, read 4 December 2026). tests/test_cyclase_edges_9_97.py
+# holds this set to HGNC.
+G_BETA_GAMMA_GENE_SYMBOLS = frozenset({"GNB1", "GNB2", "GNB3", "GNB4", "GNB5",
+                                       "GNG2", "GNG3", "GNG4", "GNG5", "GNG7", "GNG8", "GNG10", "GNG11", "GNG12", "GNG13",
+                                       "GNG14", "GNGT1", "GNGT2"})
+# Decision 9.97 (ruled 8 November 2026). G beta gamma's stimulation of AC2, AC4, AC5 and AC6 is conditional: its
+# stimulatory effects "typically require the presence of another activator such as Gαs or FSK" (Dessauer et al. 2017,
+# PMID 28255005, p. 112, and Table 3, as the Fable pass of 8 November 2026 read them:
+# docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md). Q2 was ruled as plain positive edges weighted by
+# resting Gs activity, the conjunction linearised at rest ("fourth option accepted"), and the weight as option C ("Option
+# c"), which row 9.97 records as the conditional G beta gamma stimulations being a relation type of their own whose
+# per-channel relation gain learns the weight from the data. So a positively signed edge from a G beta gamma gene into
+# one of these four becomes g_beta_gamma_conditionally_stimulates_effector, with sign +1 and one learned gain per
+# channel; it is not a conjunction relation in either encoder. AC7, "a Gβγ-sensitive isoform" in the review's prose only
+# (p. 111) and absent from its Table 3, is left out, as the record's "leave unsourced / mark" has it; whether to add it
+# is the owner's. G beta gamma's inhibition of AC1, AC3 and AC8 carries no Gs condition and stays a plain inhibits edge
+# at full weight, as the row has it; it is not retyped.
+G_BETA_GAMMA_CONDITIONALLY_STIMULATED_CYCLASES = frozenset({"ADCY2", "ADCY4", "ADCY5", "ADCY6"})
+# The G beta gamma edges into a cyclase whose sign decision 9.97 changed, keyed (source, target) to the relation and sign
+# the source states. The owner, 8 November 2026, on GNG2 into ADCY5 stated as inhibits: "Why not change the edge to
+# stimulate instead?", so the edge becomes the conditional stimulation, as purified proteins show for AC5 and AC6
+# (Dessauer et al. 2017, p. 112), and is not removed. As with the curated sign overrides, the build applies the change
+# only while the source still states the sourced value, and counts a skip, so a refresh of the source that changes what
+# it states cannot be silently overwritten. The ruling names this one edge; the other G beta gamma edges OmniPath
+# states as inhibition of AC5 or AC6 (GNB1 into ADCY5, from the same GNB1_GNG2 complex row, and GNB5 into ADCY5, GNB1
+# and GNG2 into ADCY6) are not ruled and are left as the source states them.
+G_BETA_GAMMA_STIMULATION_RULED_EDGES: dict[tuple[str, str], tuple[str, float]] = {("GNG2", "ADCY5"): ("inhibits", -1.0)}
 # Decision 9.86 (the owner, 21 October 2026: "build the suggested change"). Each edge type carries its own learned
 # gain in the linear-response encoder, so these separate what was one gain for every activates edge:
 #   couples_primary / couples_secondary: an annotated receptor's admitted, positively signed edge into a G alpha of a
@@ -315,6 +356,10 @@ COUPLES_PRIMARY_RELATION = "couples_primary"
 COUPLES_SECONDARY_RELATION = "couples_secondary"
 G_ALPHA_REGULATES_EFFECTOR_RELATION = "g_alpha_regulates_effector"
 COUPLING_RELATIONS: tuple[str, ...] = (COUPLES_PRIMARY_RELATION, COUPLES_SECONDARY_RELATION, G_ALPHA_REGULATES_EFFECTOR_RELATION)
+# Decision 9.97: G beta gamma's conditional stimulation of a cyclase (G_BETA_GAMMA_CONDITIONALLY_STIMULATED_CYCLASES).
+G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION = "g_beta_gamma_conditionally_stimulates_effector"
+# Every relation typed_coupling_relation can give an edge, in the order RELATION_TYPES appends them.
+TYPED_G_PROTEIN_RELATIONS: tuple[str, ...] = COUPLING_RELATIONS + (G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION,)
 
 
 def load_admitted_receptor_g_alpha_coupling(coupling_path: Path | None) -> tuple[set[tuple[str, str]], set[str]]:
@@ -371,17 +416,22 @@ def load_receptor_g_alpha_transducer_roles(coupling_path: Path | None) -> dict[t
 
 def typed_coupling_relation(source_symbol: str, target_symbol: str, relation: str, sign: float,
                             transducer_role_of_pair: dict[tuple[str, str], str], annotated_receptors: set[str]) -> str:
-    """The edge type of decision 9.86 for a signalling edge, or its relation unchanged.
+    """The edge type of decisions 9.86 and 9.97 for a signalling edge, or its relation unchanged.
 
     An annotated receptor's positively signed edge into an admitted G alpha becomes couples_primary or
     couples_secondary by the pair's transducer role; a signed edge from a G alpha into a transmembrane adenylyl cyclase
-    becomes g_alpha_regulates_effector with its sign. An unsigned edge (binds) is never retyped, and neither is a
-    receptor's negatively signed edge into a G alpha, which is not a coupling."""
+    becomes g_alpha_regulates_effector with its sign; a positively signed edge from a G beta or G gamma gene into ADCY2,
+    ADCY4, ADCY5 or ADCY6 becomes g_beta_gamma_conditionally_stimulates_effector (decision 9.97, option C). A G beta
+    gamma edge into any other cyclase, or a negatively signed one, keeps its relation: the inhibition of AC1, AC3 and AC8
+    stays a plain inhibits edge. An unsigned edge (binds) is never retyped, and neither is a receptor's negatively
+    signed edge into a G alpha, which is not a coupling."""
     if sign == 0.0:
         return relation
     source_upper, target_upper = source_symbol.upper(), target_symbol.upper()
     if source_upper in G_ALPHA_GENE_SYMBOLS and target_upper in ADENYLYL_CYCLASE_SYMBOLS:
         return G_ALPHA_REGULATES_EFFECTOR_RELATION
+    if sign > 0 and source_upper in G_BETA_GAMMA_GENE_SYMBOLS and target_upper in G_BETA_GAMMA_CONDITIONALLY_STIMULATED_CYCLASES:
+        return G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION
     if sign > 0 and target_upper in G_ALPHA_GENE_SYMBOLS and source_upper in annotated_receptors:
         role = transducer_role_of_pair.get((source_upper, target_upper))
         if role == "primary":
@@ -402,16 +452,28 @@ def build_signaling_layer(nodes: pd.DataFrame, interactions_path: Path,
                           curated_sign_overrides: dict | None = None,
                           admitted_receptor_g_alpha_coupling: tuple[set, set] | None = None,
                           transducer_role_of_pair: dict[tuple[str, str], str] | None = None,
-                          typed_coupling_relations: bool = False) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+                          typed_coupling_relations: bool = False,
+                          g_beta_gamma_stimulation_ruled_edges: dict[tuple[str, str], tuple[str, float]] | None = None,
+                          ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """curated_sign_overrides (decision 9.10(a), built 14 October 2026) corrects a sign the source states the other
     way round; load_curated_edge_sign_overrides documents why the GRK and arrestin edges need it. The third return
     value counts what was applied and what was skipped, so a build log records both.
 
-    typed_coupling_relations (decision 9.86) gives receptor-to-G-alpha coupling and G-alpha-to-cyclase edges their own
-    edge types (typed_coupling_relation); transducer_role_of_pair is load_receptor_g_alpha_transducer_roles. It is
-    off here so a caller that names neither builds the layer it always built; build_physiology_graph turns it on.
+    typed_coupling_relations (decisions 9.86 and 9.97) gives receptor-to-G-alpha coupling, G-alpha-to-cyclase edges and
+    G beta gamma's conditional stimulation of a cyclase their own edge types (typed_coupling_relation);
+    transducer_role_of_pair is load_receptor_g_alpha_transducer_roles.
+
+    g_beta_gamma_stimulation_ruled_edges (decision 9.97, G_BETA_GAMMA_STIMULATION_RULED_EDGES) writes each named G beta
+    gamma edge into a cyclase as a stimulation, sign +1, while the source states the relation and sign it is keyed to,
+    and counts a skip otherwise; with typed_coupling_relations on, the edge then takes the conditional stimulation's
+    type, and with it off (the ablation) it is activates. The sign is changed in either case: the ablation removes the
+    edge types, not the ruling.
+
+    Both are off here so a caller that names neither builds the layer it always built; build_physiology_graph turns
+    both on.
     """
     overrides = curated_sign_overrides or {}
+    ruled_stimulations = g_beta_gamma_stimulation_ruled_edges or {}
     admitted_pairs, annotated_receptors = admitted_receptor_g_alpha_coupling or (set(), set())
     edge_rows: list[dict] = []
     symbols: set[str] = set()
@@ -419,10 +481,14 @@ def build_signaling_layer(nodes: pd.DataFrame, interactions_path: Path,
                        "overrides_skipped_because_the_source_no_longer_agrees": 0, "overrides_never_matched": 0,
                        "admitted_coupling_pairs_loaded": len(admitted_pairs),
                        "receptor_g_alpha_edges_dropped_as_unlisted": 0,
-                       **{f"edges_typed_{name}": 0 for name in COUPLING_RELATIONS},
-                       "receptor_g_alpha_edges_left_inhibits": 0}
+                       **{f"edges_typed_{name}": 0 for name in TYPED_G_PROTEIN_RELATIONS},
+                       "receptor_g_alpha_edges_left_inhibits": 0,
+                       "g_beta_gamma_ruled_edges_loaded": len(ruled_stimulations), "g_beta_gamma_edges_made_stimulatory": 0,
+                       "g_beta_gamma_ruled_edges_skipped_because_the_source_no_longer_agrees": 0,
+                       "g_beta_gamma_ruled_edges_never_matched": 0}
     roles = transducer_role_of_pair or {}
     override_keys_that_matched: set[tuple[str, str]] = set()
+    ruled_keys_that_matched: set[tuple[str, str]] = set()
     with open(interactions_path, encoding="utf-8") as interactions_file:
         for row in csv.DictReader(interactions_file, delimiter="\t"):
             relation, sign = interaction_sign(row)
@@ -443,6 +509,14 @@ def build_signaling_layer(nodes: pd.DataFrame, interactions_path: Path,
                             override_keys_that_matched.add((source, target))
                         else:
                             override_counts["overrides_skipped_because_the_source_no_longer_agrees"] += 1
+                    ruled = ruled_stimulations.get((source, target))
+                    if ruled is not None:
+                        if (relation_for_this_edge, sign_for_this_edge) == ruled:
+                            relation_for_this_edge, sign_for_this_edge = "activates", 1.0
+                            override_counts["g_beta_gamma_edges_made_stimulatory"] += 1
+                            ruled_keys_that_matched.add((source, target))
+                        else:
+                            override_counts["g_beta_gamma_ruled_edges_skipped_because_the_source_no_longer_agrees"] += 1
                     if receptor_g_alpha_edge_is_dropped(source, target, sign_for_this_edge, admitted_pairs, annotated_receptors):
                         override_counts["receptor_g_alpha_edges_dropped_as_unlisted"] += 1
                         continue
@@ -457,6 +531,7 @@ def build_signaling_layer(nodes: pd.DataFrame, interactions_path: Path,
                     if relation_for_this_edge == "binds":
                         edge_rows.append({"source_id": gene_node_id(target), "target_id": gene_node_id(source), "relation_type": relation_for_this_edge, "sign": sign_for_this_edge, "evidence_source": "OmniPath"})
     override_counts["overrides_never_matched"] = len(set(overrides) - override_keys_that_matched)
+    override_counts["g_beta_gamma_ruled_edges_never_matched"] = len(set(ruled_stimulations) - ruled_keys_that_matched)
     return add_gene_nodes(nodes, symbols), pd.DataFrame(edge_rows).drop_duplicates(), override_counts
 
 
@@ -772,7 +847,8 @@ def build_physiology_graph(
             curated_sign_overrides=load_curated_edge_sign_overrides(curated_edge_sign_overrides_path),
             admitted_receptor_g_alpha_coupling=load_admitted_receptor_g_alpha_coupling(admitted_receptor_g_alpha_coupling_path),
             transducer_role_of_pair=load_receptor_g_alpha_transducer_roles(admitted_receptor_g_alpha_coupling_path),
-            typed_coupling_relations=typed_coupling_relations)
+            typed_coupling_relations=typed_coupling_relations,
+            g_beta_gamma_stimulation_ruled_edges=G_BETA_GAMMA_STIMULATION_RULED_EDGES)
         print(f"curated edge sign overrides: {sign_override_counts}")
         edge_tables.append(signaling_edges)
     if transcription_regulons_path is not None and transcription_regulons_path.exists():
@@ -824,7 +900,8 @@ def build_physiology_graph(
     summary["reactions_with_subsystem"] = int((reactions.subsystem.fillna("") != "").sum())
     summary["distinct_subsystems"] = int(reactions.subsystem.fillna("").replace("", pd.NA).nunique())
     summary["brain_expression"] = brain_expression_counts
-    # the sign overrides, the coupling filter and the coupling edge types, so the graph records what its build did
+    # the sign overrides, the coupling filter, the G-protein edge types and decision 9.97's G beta gamma sign change, so
+    # the graph records what its build did
     summary["signaling_layer_counts"] = sign_override_counts if signaling_interactions_path is not None and signaling_interactions_path.exists() else {}
     (output_directory / "graph_summary.json").write_text(json.dumps(summary, indent=1))
     return summary
@@ -857,8 +934,9 @@ def main() -> None:
     parser.add_argument("--admitted-receptor-g-alpha-coupling", type=Path, default=DEFAULT_ADMITTED_RECEPTOR_G_ALPHA_COUPLING_PATH,
                         help="GtoPdb primary and secondary transducers per receptor (decision 9.23); a signed edge from an annotated receptor into a G alpha the annotation does not list is dropped. Pass an absent path to keep every coupling edge")
     parser.add_argument("--no-typed-coupling-relations", dest="typed_coupling_relations", action="store_false",
-                        help="leave receptor-to-G-alpha coupling and G-alpha-to-cyclase edges as activates and inhibits, the graph before decision 9.86, "
-                             "for the ablation of the coupling edge types")
+                        help="leave receptor-to-G-alpha coupling, G-alpha-to-cyclase and G beta gamma-to-cyclase edges as activates and inhibits, the "
+                             "graph before decisions 9.86 and 9.97 typed them, for the ablation of the G-protein edge types; decision 9.97's sign change "
+                             "of GNG2 into ADCY5 is kept, as activates")
     arguments = parser.parse_args()
     summary = build_physiology_graph(arguments.model_path, arguments.output_dir, arguments.genes_table, arguments.degree_quantile_threshold,
                                      arguments.signaling, arguments.transcription, arguments.small_molecule, arguments.metabolites_table, arguments.model_yaml,

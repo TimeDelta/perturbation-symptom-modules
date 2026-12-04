@@ -66,7 +66,9 @@ STEP_LINE = re.compile(r"^\s*step\s+(?P<output>\"[^\"]+\"|\S+)\s")
 
 # Which committed tables each kind of output is built from. The key is a substring of the output path, so one entry
 # covers every variant whose name holds it; the values are the inputs whose regeneration makes that output stale.
-# Taken from the defaults of experiments/build_neuronal_graph_variant.py, which is what the rebuild calls.
+# Taken from the defaults of experiments/build_neuronal_graph_variant.py, which is what the rebuild calls, and, for the
+# per-edge evidence tables, from those of experiments/build_edge_evidence.py (the G-protein-to-cyclase evidence status
+# of decision 9.97, added 4 December 2026).
 INPUTS_OF_OUTPUT: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("neuronal", ("configs/brenda_metabolite_enzyme_regulation.csv",
                   "docs/curated_presynaptic_receptors.csv",
@@ -74,6 +76,7 @@ INPUTS_OF_OUTPUT: tuple[tuple[str, tuple[str, ...]], ...] = (
                   "docs/curated_oxidant_sources.csv",
                   "configs/admitted_receptor_g_alpha_coupling.csv")),
     ("drugs", ("configs/drug_clearing_enzymes.csv",)),
+    ("edge_evidence", ("configs/g_protein_cyclase_edge_evidence.csv",)),
 )
 
 

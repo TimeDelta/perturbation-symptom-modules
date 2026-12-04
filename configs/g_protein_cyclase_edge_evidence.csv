@@ -1,0 +1,64 @@
+g_protein_symbol,cyclase_symbol,evidence_status,sources,note
+GNAS,ADCY1,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398)","reconstituted Gs alpha stimulation, the tier the record confirms for admitting an effect"
+GNAS,ADCY2,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398)","reconstituted Gs alpha stimulation, the tier the record confirms for admitting an effect"
+GNAS,ADCY3,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398)","reconstituted Gs alpha stimulation, the tier the record confirms for admitting an effect"
+GNAS,ADCY4,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398)","reconstituted Gs alpha stimulation, the tier the record confirms for admitting an effect"
+GNAS,ADCY5,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398)","reconstituted Gs alpha stimulation, the tier the record confirms for admitting an effect"
+GNAS,ADCY6,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398)","reconstituted Gs alpha stimulation, the tier the record confirms for admitting an effect"
+GNAS,ADCY7,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398)","reconstituted Gs alpha stimulation, the tier the record confirms for admitting an effect"
+GNAS,ADCY8,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398)","reconstituted Gs alpha stimulation, the tier the record confirms for admitting an effect"
+GNAS,ADCY9,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398)","flagged in the record: the review's universal is unreferenced for AC9, and Chen and Antoni 2023 (PMID 36657828, transfected) reports AC9 not regulated by heterotrimeric G proteins; the record's addition of 28 November 2026 reads Baldwin et al. 2019 (PMID 30696718) as a direct test, a proposal not ruled"
+GNAL,ADCY1,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAL,ADCY2,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAL,ADCY3,supported,Dessauer et al. 2017 (PMID 28255005),native olfactory tissue and an AC3 knockout (indirect: no reconstitution); one source
+GNAL,ADCY4,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAL,ADCY5,supported,Herve et al. 1993 (PMID 8478697; abstract); Drinnan et al. 1991 (PMID 19912784; abstract); Dessauer et al. 2017 (PMID 28255005),"native striatum (Golf the stimulatory G protein) and an AC5 knockout, in different papers (indirect: no reconstitution)"
+GNAL,ADCY6,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAL,ADCY7,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAL,ADCY8,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAL,ADCY9,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI1,ADCY1,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
+GNAI1,ADCY2,contradicted,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",stated negative in reconstituted systems (Taussig 1994 hedges it); kept under the ruling of 2 November 2026
+GNAI1,ADCY3,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI1,ADCY4,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI1,ADCY5,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
+GNAI1,ADCY6,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
+GNAI1,ADCY7,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI1,ADCY8,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI1,ADCY9,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI2,ADCY1,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
+GNAI2,ADCY2,contradicted,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955); Chen and Iyengar 1993 (PMID 8389756; abstract)",stated negative in reconstituted systems (Taussig 1994 hedges it); Chen and Iyengar 1993 reports the opposite for Gi2 alpha in transfected cells; kept under the ruling of 2 November 2026
+GNAI2,ADCY3,weakly_sourced,Chen and Iyengar 1993 (PMID 8389756; abstract),"one transfected positive, full text unread; one source"
+GNAI2,ADCY4,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI2,ADCY5,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
+GNAI2,ADCY6,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955); Chen and Iyengar 1993 (PMID 8389756; abstract)","purified and reconstituted, per subunit in Taussig 1994; Chen and Iyengar 1993 adds Gi2 alpha in transfected cells"
+GNAI2,ADCY7,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI2,ADCY8,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI2,ADCY9,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI3,ADCY1,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
+GNAI3,ADCY2,contradicted,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",stated negative in reconstituted systems (Taussig 1994 hedges it); kept under the ruling of 2 November 2026
+GNAI3,ADCY3,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI3,ADCY4,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI3,ADCY5,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
+GNAI3,ADCY6,supported,"Dessauer et al. 2017 (PMID 28255005); Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)","purified and reconstituted, per subunit in Taussig 1994"
+GNAI3,ADCY7,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI3,ADCY8,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAI3,ADCY9,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAO1,ADCY1,supported,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",purified and reconstituted; Go alpha inhibits type I alone among the isoforms tested
+GNAO1,ADCY2,contradicted,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Chen and Iyengar 1993 (PMID 8389756; abstract)","stated negatives, reconstituted and transfected, and no positive from any source read; kept under the ruling of 2 November 2026"
+GNAO1,ADCY3,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAO1,ADCY4,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAO1,ADCY5,contradicted,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",stated negatives in reconstituted systems and no positive from any source read; kept under the ruling of 2 November 2026
+GNAO1,ADCY6,contradicted,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Taussig et al. 1994 (PMID 8119955)",stated negatives in reconstituted systems and no positive from any source read; kept under the ruling of 2 November 2026
+GNAO1,ADCY7,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAO1,ADCY8,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAO1,ADCY9,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAZ,ADCY1,supported,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Kozasa and Gilman 1995 (PMID 7829508; abstract)",Taussig 1994 never tested Gz alpha and is not cited for it
+GNAZ,ADCY2,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAZ,ADCY3,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAZ,ADCY4,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAZ,ADCY5,supported,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398); Kozasa and Gilman 1995 (PMID 7829508; abstract)",Taussig 1994 never tested Gz alpha and is not cited for it
+GNAZ,ADCY6,unresolved,"Sunahara, Dessauer and Gilman 1996 (PMID 8725398)",Sunahara 1996's table omits it while its text groups Gz alpha with Gi for type V or VI; its references 54 and 63 are unread; one source
+GNAZ,ADCY7,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAZ,ADCY8,unsourced,,no source read addresses this edge; the record's table of second sources names what to try
+GNAZ,ADCY9,unsourced,,no source read addresses this edge; the record's table of second sources names what to try

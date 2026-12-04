@@ -130,7 +130,9 @@ def test_the_unlisted_gq_family_coupling_of_a_gs_receptor_is_now_dropped():
 
 
 def test_the_coupling_edge_types_are_appended_after_every_existing_relation():
-    assert RELATION_TYPES[-3:] == [COUPLES_PRIMARY_RELATION, COUPLES_SECONDARY_RELATION, G_ALPHA_REGULATES_EFFECTOR_RELATION]
+    """Decision 9.86 appended its three after targets; decision 9.97's relation comes after them
+    (tests/test_cyclase_edges_9_97.py), so none of the three moved."""
+    assert RELATION_TYPES[8:11] == [COUPLES_PRIMARY_RELATION, COUPLES_SECONDARY_RELATION, G_ALPHA_REGULATES_EFFECTOR_RELATION]
     assert RELATION_TYPES.index("targets") == 7, "an existing relation moved, which would change the encoder's relation indices"
 
 

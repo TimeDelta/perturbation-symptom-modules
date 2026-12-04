@@ -1611,6 +1611,11 @@
       "class": "draft",
       "recorded": "2026-12-04",
       "what": "the working log of the engineering pass that built experiments/report_build_exclusions.py and its rebuild step (docs/generated/build_exclusions.md): what each stage writes about what it leaves out, read from the code, and the stages that record no reason or no count; engineering only, no count interpreted"
+    },
+    "docs/drafts/cyclase_edges_9_97_build_2026-12-04.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-04",
+      "what": "the working log of the engineering pass that built decision 9.97 as ruled on 8 November 2026: GNG2 into ADCY5 as G beta gamma's conditional stimulation, a relation type of its own, and the G-protein-to-cyclase evidence status as a family of the edge evidence of 9.57 (configs/g_protein_cyclase_edge_evidence.csv), with what the row leaves to the owner; engineering only, no source read or interpreted"
     }
   }
 }

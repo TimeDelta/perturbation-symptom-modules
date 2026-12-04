@@ -74,6 +74,21 @@ edge's iCite species counts, and 8,554 of the 47,669 referenced transcription ed
 have every record scored animal-only by iCite; applying that rule is a decision for the owner, and the count is in the
 summary the builder writes. Should CollecTRI add a human record to a flagged edge, the flag lapses, since the row's ids
 no longer cover the edge's.
+
+The evidence status of a G-protein-to-adenylyl-cyclase edge (decision 9.97, ruled 8 November 2026). The owner asked
+whether an edge's evidence status (supported, contradicted, unresolved, unsourced) could enter the reliability
+estimation, and ruled, as row 9.97 records it, that the status enters the edge evidence of 9.57 as a family of its own,
+the unsourced edges taking the measured precision of the rule that made them, 12 of the 18 tested Gi/o edges supported
+(the owner: "2 yes because most isomers tested were supported"), and that the 6 edges a stated negative contradicts
+stay, labelled contradicted with a low prior (the owner: "Contradicted"). configs/g_protein_cyclase_edge_evidence.csv gives each of the 63 G-alpha-to-cyclase edges its status, with the
+sources the Fable pass of 8 November 2026 read for it (docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md).
+Each signalling edge between a pair the table names carries the status in the cyclase_evidence_status column, takes
+the (g_protein_cyclase, status) row of the tier table in place of its kind's where the table has that row, and is
+never an edge label, since the family exists to estimate how reliable the edge is. A tier table without the row leaves
+the kind's prior in force, which is the behaviour before the decision; on 4 December 2026 configs/edge_prior_tiers.csv
+holds no g_protein_cyclase row, because the ruling gives no value for a contradicted, supported, unresolved or weakly
+sourced edge and no unit strength for any status, and those are the owner's to set (an unsourced row's probability is
+the ruled 12 / 18, UNSOURCED_CYCLASE_EDGE_PRECISION). It bears on the edge-gate arm and not on the tested propagation.
 """
 from __future__ import annotations
 
@@ -119,6 +134,15 @@ NODE_BELOW_DETECTION_COLUMN = "expression_below_detection"  # the gene-node colu
 NONHUMAN_ONLY_EVIDENCE_KIND = "nonhuman_only_evidence"
 NONHUMAN_ONLY_EVIDENCE_COLUMN = "nonhuman_only_evidence"
 DEFAULT_CURATED_EDGE_SPECIES_PATH = Path("docs/curated_edge_species.csv")
+# Decision 9.97 (ruled 8 November 2026): the evidence status of each G-protein-to-adenylyl-cyclase edge, its own family
+CYCLASE_EVIDENCE_FAMILY = "g_protein_cyclase"
+CYCLASE_EVIDENCE_STATUS_COLUMN = "cyclase_evidence_status"
+CYCLASE_EVIDENCE_STATUSES = ("supported", "contradicted", "unresolved", "weakly_sourced", "unsourced")
+CYCLASE_EVIDENCE_EDGE_FAMILY = "signalling"  # the family of the edges the status is carried on (OmniPath's)
+DEFAULT_CYCLASE_EDGE_EVIDENCE_PATH = Path("configs/g_protein_cyclase_edge_evidence.csv")
+# "the unsourced edges taking the measured precision of the rule that made them": 12 of the 18 Gi/o edges a source
+# tested are supported (decision 9.97, the Fable reading of Sunahara et al. 1996 of 1 November 2026)
+UNSOURCED_CYCLASE_EDGE_PRECISION = 12 / 18
 
 
 @dataclass(frozen=True)
@@ -378,7 +402,8 @@ def curated_edge_labels(evidence: pd.DataFrame, minimum_records: int = DEFAULT_L
     signs, or one of which states both, is not a label (graph/sign_evidence.py, sign_disputed).
 
     A transcription edge flagged factor_below_detection or nonhuman_only_evidence (decision 9.76) is never a label,
-    whatever its records.
+    whatever its records, and neither is an edge carrying a G-protein-to-cyclase evidence status (decision 9.97), whose
+    family is there to estimate its reliability.
 
     bulk_papers (decision 9.70 (3), "count" by default): how an edge's bulk papers count toward minimum_records,
     records_with_bulk_papers."""
@@ -391,6 +416,7 @@ def curated_edge_labels(evidence: pd.DataFrame, minimum_records: int = DEFAULT_L
     for column in (FACTOR_BELOW_DETECTION_COLUMN, NONHUMAN_ONLY_EVIDENCE_COLUMN):  # decision 9.76: neither is known to act in the human adult
         if column in evidence.columns:
             labels &= ~evidence[column].fillna(False).astype(bool).to_numpy()
+    labels &= ~has_cyclase_evidence_status(evidence)  # decision 9.97: the status family estimates these edges' reliability
     if minimum_sign_records is not None:
         from mechanistic_pathway_learning.graph.sign_evidence import sign_is_evidenced
 
@@ -441,11 +467,57 @@ def nonhuman_only_evidence_flags(evidence: pd.DataFrame, curated_species: dict[t
     return flags
 
 
+def read_cyclase_edge_evidence(path: Path = DEFAULT_CYCLASE_EDGE_EVIDENCE_PATH) -> dict[tuple[str, str], str]:
+    """configs/g_protein_cyclase_edge_evidence.csv as {(G protein symbol, cyclase symbol): evidence status} (decision
+    9.97). A status outside CYCLASE_EVIDENCE_STATUSES, or a pair named twice, raises."""
+    statuses: dict[tuple[str, str], str] = {}
+    with open(path, newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            pair = (row["g_protein_symbol"].strip(), row["cyclase_symbol"].strip())
+            status = row["evidence_status"].strip()
+            if status not in CYCLASE_EVIDENCE_STATUSES:
+                raise ValueError(f"{path}: {pair} has evidence_status {status!r}, not one of {CYCLASE_EVIDENCE_STATUSES}")
+            if pair in statuses:
+                raise ValueError(f"{path}: {pair} is named twice")
+            statuses[pair] = status
+    return statuses
+
+
+def cyclase_evidence_status(evidence: pd.DataFrame, statuses: dict[tuple[str, str], str]) -> np.ndarray:
+    """Per edge of the evidence table (which carries source_id, target_id and relation_type): the decision 9.97 status
+    of a signed signalling edge between a pair the table names, '' for every other edge. The pair is matched by gene
+    symbol, so the split graph's protein nodes (PROTEIN:GNAS:P63092) read their gene's status, and on any relation but
+    binds, so the edge carries it whether the build typed it g_alpha_regulates_effector or the ablation of decision 9.86
+    left it activates or inhibits."""
+    status = np.full(len(evidence), "", dtype=object)
+    if not statuses or "source_id" not in evidence.columns:
+        return status
+    for position, (family, source, target, relation) in enumerate(zip(evidence["family"], evidence["source_id"], evidence["target_id"],
+                                                                      evidence["relation_type"])):
+        if family != CYCLASE_EVIDENCE_EDGE_FAMILY or str(relation) in UNDIRECTED_RELATIONS:
+            continue
+        status[position] = statuses.get((symbol_of(source), symbol_of(target)), "")
+    return status
+
+
+def has_cyclase_evidence_status(evidence: pd.DataFrame) -> np.ndarray:
+    """True for an edge carrying a decision 9.97 status; False everywhere when the table has no such column."""
+    if CYCLASE_EVIDENCE_STATUS_COLUMN not in evidence.columns:
+        return np.zeros(len(evidence), dtype=bool)
+    return evidence[CYCLASE_EVIDENCE_STATUS_COLUMN].fillna("").astype(str).ne("").to_numpy()
+
+
 def tier_of_edge(row, tiers: dict[tuple[str, str], EdgeTier]) -> EdgeTier | None:
-    """The tier an evidence row takes: for a transcription edge with a tier of its own kind, the (transcription,
-    factor_below_detection) row when the edge is flagged so and the table has it, else the (transcription,
-    nonhuman_only_evidence) row under the same conditions (decision 9.76); else the row of the edge's own family and
-    kind; None when there is none (ungated)."""
+    """The tier an evidence row takes: for an edge carrying a G-protein-to-cyclase evidence status, the
+    (g_protein_cyclase, status) row when the table has it (decision 9.97); for a transcription edge with a tier of its
+    own kind, the (transcription, factor_below_detection) row when the edge is flagged so and the table has it, else the
+    (transcription, nonhuman_only_evidence) row under the same conditions (decision 9.76); else the row of the edge's own
+    family and kind; None when there is none (ungated)."""
+    status = getattr(row, CYCLASE_EVIDENCE_STATUS_COLUMN, "")
+    if isinstance(status, str) and status:
+        cyclase_tier = tiers.get((CYCLASE_EVIDENCE_FAMILY, status))
+        if cyclase_tier is not None:
+            return cyclase_tier
     own = tiers.get((row.family, row.kind))
     if row.family == FACTOR_BELOW_DETECTION_FAMILY and own is not None:
         for column, kind in ((FACTOR_BELOW_DETECTION_COLUMN, FACTOR_BELOW_DETECTION_KIND), (NONHUMAN_ONLY_EVIDENCE_COLUMN, NONHUMAN_ONLY_EVIDENCE_KIND)):
@@ -461,7 +533,8 @@ def edge_priors(evidence: pd.DataFrame, tiers: dict[tuple[str, str], EdgeTier], 
     ungated edge carries NaN and 0. A record count of 0 still gives the tier's unit strength once (min(n, cap) is read
     as max(n, 1) so an unreferenced tier is not a zero prior); an IntAct absence is a Beta update on the gated edge.
     A transcription edge flagged factor_below_detection takes the (transcription, factor_below_detection) tier in
-    place of its kind's when the table has one (tier_of_edge, decision 9.76)."""
+    place of its kind's when the table has one (tier_of_edge, decision 9.76), and an edge carrying a G-protein-to-cyclase
+    evidence status the (g_protein_cyclase, status) tier (decision 9.97)."""
     gated = np.zeros(len(evidence), dtype=bool)
     probability = np.full(len(evidence), np.nan)
     strength = np.zeros(len(evidence))
@@ -512,6 +585,8 @@ def summarise(evidence: pd.DataFrame, gated: np.ndarray, probability: np.ndarray
     nonhuman = evidence[NONHUMAN_ONLY_EVIDENCE_COLUMN].fillna(False).astype(bool).to_numpy() if NONHUMAN_ONLY_EVIDENCE_COLUMN in evidence.columns \
         else np.zeros(len(evidence), dtype=bool)
     animal_only_by_icite = animal_only_evidence_by_icite(evidence)
+    cyclase_status = evidence[CYCLASE_EVIDENCE_STATUS_COLUMN].fillna("").astype(str).to_numpy() if CYCLASE_EVIDENCE_STATUS_COLUMN in evidence.columns \
+        else np.full(len(evidence), "", dtype=object)
     return {"edges": int(len(evidence)), "gated": int(gated.sum()), "contested": int(evidence.contested.sum()),
             "by_family_and_kind": {f"{family}:{kind}": {"edges": int(len(group)), "gated": int(group.gated.sum()),
                                                         "mean_prior": None if not group.gated.any() else float(group.probability[group.gated].mean()),
@@ -522,4 +597,8 @@ def summarise(evidence: pd.DataFrame, gated: np.ndarray, probability: np.ndarray
                                             "factors": int(evidence.loc[flagged, "source_id"].nunique()) if "source_id" in evidence.columns and flagged.any() else 0},
             NONHUMAN_ONLY_EVIDENCE_COLUMN: {"edges": int(nonhuman.sum()), "gated": int((nonhuman & gated).sum()),
                                             "mean_prior": None if not (nonhuman & gated).any() else float(np.nanmean(probability[nonhuman & gated])),
-                                            "edges_every_record_animal_only_by_icite": int(animal_only_by_icite.sum())}}
+                                            "edges_every_record_animal_only_by_icite": int(animal_only_by_icite.sum())},
+            CYCLASE_EVIDENCE_STATUS_COLUMN: {status: {"edges": int((cyclase_status == status).sum()), "gated": int(((cyclase_status == status) & gated).sum()),
+                                                      "mean_prior": None if not ((cyclase_status == status) & gated).any()
+                                                      else float(np.nanmean(probability[(cyclase_status == status) & gated]))}
+                                             for status in CYCLASE_EVIDENCE_STATUSES}}

@@ -7,7 +7,9 @@ edges.parquet row for row (family, kind, records, contested, the PubMed ids the 
 that state the edge, the edge's own source_id, target_id and relation_type, which the trainer checks against the graph
 before it reads a row, factor_below_detection for a transcription edge whose factor's gene node carries
 expression_below_detection in nodes.parquet (decision 9.76: such an edge takes the lowered tier and is never a label),
-and, with the species cache of experiments/fetch_icite_species.py, how many of its records iCite
+cyclase_evidence_status for a G-protein-to-adenylyl-cyclase edge configs/g_protein_cyclase_edge_evidence.csv names
+(decision 9.97: such an edge takes its status's g_protein_cyclase tier where the tier table has one and is never a
+label), and, with the species cache of experiments/fetch_icite_species.py, how many of its records iCite
 scored, how many are human evidence and how many record animals and no human, and, with the OmniPath evidences
 downloads, the PubMed ids behind each signed edge's sign, how CollecTRI decided a regulation's sign and whether its
 two CollecTRI releases dispute it: graph/sign_evidence.py, decisions 9.70 and 9.72, and, for every source of decision 9.91
@@ -31,16 +33,20 @@ from pathlib import Path
 import pandas as pd
 
 from mechanistic_pathway_learning.graph.edge_evidence import (
+    CYCLASE_EVIDENCE_STATUS_COLUMN,
+    DEFAULT_CYCLASE_EDGE_EVIDENCE_PATH,
     DEFAULT_TIERS_PATH,
     DEFAULT_CURATED_EDGE_SPECIES_PATH,
     FACTOR_BELOW_DETECTION_COLUMN,
     NONHUMAN_ONLY_EVIDENCE_COLUMN,
     curated_edge_labels,
+    cyclase_evidence_status,
     edge_evidence_table,
     edge_priors,
     factor_below_detection_flags,
     nonhuman_only_evidence_flags,
     read_curated_edge_species,
+    read_cyclase_edge_evidence,
     read_edge_tiers,
     read_species,
     signalling_references,
@@ -110,6 +116,9 @@ def main() -> int:
                         help="the same for the CollecTRI dataset, which carries CollecTRI's sign_decision")
     parser.add_argument("--curated-edge-species", type=Path, default=DEFAULT_CURATED_EDGE_SPECIES_PATH,
                         help="the edges whose every cited record is non-human, with the sentence that says so (decision 9.76); such an edge takes the nonhuman_only_evidence tier")
+    parser.add_argument("--cyclase-edge-evidence", type=Path, default=DEFAULT_CYCLASE_EDGE_EVIDENCE_PATH,
+                        help="the evidence status of each G-protein-to-adenylyl-cyclase edge (decision 9.97); such an edge takes its status's "
+                             "g_protein_cyclase tier where the tier table has one and is never a label. Pass an absent path to build without it")
     parser.add_argument("--species", type=Path, default=DEFAULT_SPECIES,
                         help="iCite's species scores per PubMed id (experiments/fetch_icite_species.py); without it the table has no species columns and "
                              "the trainer cannot take curated edges as labels (decision 9.63)")
@@ -129,6 +138,10 @@ def main() -> int:
     evidence[FACTOR_BELOW_DETECTION_COLUMN] = factor_below_detection_flags(evidence, nodes)
     curated_species = read_curated_edge_species(arguments.curated_edge_species) if arguments.curated_edge_species.is_file() else {}
     evidence[NONHUMAN_ONLY_EVIDENCE_COLUMN] = nonhuman_only_evidence_flags(evidence, curated_species)
+    cyclase_statuses = read_cyclase_edge_evidence(arguments.cyclase_edge_evidence) if arguments.cyclase_edge_evidence.is_file() else {}
+    evidence[CYCLASE_EVIDENCE_STATUS_COLUMN] = cyclase_evidence_status(evidence, cyclase_statuses)
+    if not cyclase_statuses:
+        print(f"no G-protein-to-cyclase evidence table at {arguments.cyclase_edge_evidence}: no edge carries a decision 9.97 status", file=sys.stderr)
     if "expression_below_detection" not in nodes.columns:
         print(f"{arguments.graph_dir}/nodes.parquet has no expression_below_detection column (built before decision 9.76): no transcription edge takes the lowered tier",
               file=sys.stderr)
@@ -177,7 +190,9 @@ def main() -> int:
     print(f"wrote {arguments.graph_dir / 'edge_evidence.parquet'}: {summary['gated']:,} of {summary['edges']:,} edges gated, {summary['contested']} contested"
           + ("" if labels is None else f"; {labels['labels']:,} curated edges are labels under decision 9.63 (b)")
           + f"; {summary[FACTOR_BELOW_DETECTION_COLUMN]['edges']:,} transcription edges of {summary[FACTOR_BELOW_DETECTION_COLUMN]['factors']} factors below detection take the lowered tier"
-          + f"; {summary[NONHUMAN_ONLY_EVIDENCE_COLUMN]['edges']} edges cite non-human records only (curated), {summary[NONHUMAN_ONLY_EVIDENCE_COLUMN]['edges_every_record_animal_only_by_icite']:,} would under iCite's scores")
+          + f"; {summary[NONHUMAN_ONLY_EVIDENCE_COLUMN]['edges']} edges cite non-human records only (curated), {summary[NONHUMAN_ONLY_EVIDENCE_COLUMN]['edges_every_record_animal_only_by_icite']:,} would under iCite's scores"
+          + "; G-protein-to-cyclase evidence status (decision 9.97): "
+          + ", ".join(f"{status} {record['edges']}" for status, record in summary[CYCLASE_EVIDENCE_STATUS_COLUMN].items()))
     for key, value in summary["by_family_and_kind"].items():
         print(f"  {key:34s} {value['edges']:7,} edges, mean prior {value['mean_prior'] if value['mean_prior'] is None else round(value['mean_prior'], 3)}, mean strength {value['mean_strength']:.3f}")
     return 0
