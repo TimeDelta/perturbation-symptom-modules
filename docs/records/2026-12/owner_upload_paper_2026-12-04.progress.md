@@ -27,3 +27,18 @@ The PDF is the owner's upload (`1ea60478-239061317.pdf`, 18 pages, Adobe Acrobat
    sertraline 99 (Ronfeld et al. 1988), citalopram 50 (Milne & Goa 1991). No carrier named for paroxetine.
    Next: read the rest of C9, rulings 23 and A1 in the draft, rows 9.123 and 1.2; then sections 4.3-4.4 and 6 of the
    paper; then PubMed and Europe PMC for the bib fields.
+5. Read the draft's C9 (line 1416 on, with its additions of 20, 25 and 30 November), ruling 23 (line 1156) and
+   ruling A1 (line 1542); `configs/drug_label_protein_binding.csv` and `configs/drug_plasma_carriers.csv` SSRI rows.
+   C9 is the only place that wants the paper; ruling 23 (sertraline "albumin alone", AAG "unsourced") is what the
+   p. 207 sentence bears on. Rows 9.123 and 1.2 do not want it.
+6. Read the rest of the text layer and the images of pp. 205, 206, 208 and 215. p. 215: warfarin AUC increased and
+   "a significant (p = 0.02) increase in prothrombin time of 8.9% (FDA Hearing 1990; Wilner et al. 1991)"; nothing on
+   unbound warfarin. pp. 205-206, 208: metabolite sentences for A1; Table III's sertraline "active metabolite"
+   62-104 h against "clinically inactive" on p. 208. No protein named for paroxetine anywhere.
+7. Bib fields: PubMed connector, PMID 8384945 (DOI 10.2165/00003088-199324030-00003, Clin Pharmacokinet 1993 Mar,
+   24(3):203-20, Review); Europe PMC REST read with `experiments/read_public_page.py` (saved
+   `data/raw/public_pages/81ba84c95fa84f38.txt`, SHA-256 81ba84c9...0ee; pages 203-220, not open access, not in
+   Europe PMC). The two agree.
+8. Report written in full (`owner_upload_paper_2026-12-04.md`, sections 1-7). Not done by this pass, by its brief:
+   no edit to the draft's C9 or ruling 23, to `docs/references.bib` or to any config; the two new files are not yet
+   registered in `configs/documentation_registry.json`, which the session landing them must do. Pass finished.
