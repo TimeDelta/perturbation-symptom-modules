@@ -134,7 +134,8 @@ HUMAN_GEM_CATALYSIS_REMOVED = {
 # The importer raises when the release it reads does not give an entity a member named here, so a release that
 # renumbers or regroups these entities stops the build instead of leaving a subunit in place, and every gene keeps
 # its gene node and its other edges. The table is applied under every --membrane-potential build, so these removals
-# change the member_of edges of the registered computed_from_the_pools build as well as of pores_and_clamped_pools.
+# change the member_of edges of computed_from_the_pools (the registered build when they were written) as well as of
+# pores_and_clamped_pools (the registered build since 7 December 2026).
 # Owed and not here: the seven anoctamins RCT_2684901 loses under 37a (v), ANO3, ANO4, ANO5, ANO7, ANO8, ANO9 and
 # ANO10, whose catalyst entity id needs a Reactome export this commit did not read; and the six Kir2, Kir4 and Kir5
 # genes that leave Reactome's GIRK entity, which the repository does not yet name.
@@ -440,10 +441,11 @@ def main() -> None:
                              "sets out with what reaches VM_c under each. learned_from_reactions (the default, and the build registered up to "
                              "12 October 2026): one edge from each reaction that moves net charge, which the encoder averages. "
                              "computed_from_the_pools: the six ion pools feed it with the weights of the linearised parallel-conductance "
-                             "equation and the reaction edges are not made. computed_beside_the_reactions: the same six weighted pool edges "
-                             "with the reaction edges kept, which amendment item 13 registered until 26 October 2026. The rebuild passes "
-                             "computed_from_the_pools, which amendment item 35 registers (decision 9.87). "
-                             "pores_and_clamped_pools, which amendment item 37 registers (decisions 9.112 and 9.113): a conductance "
+                             "equation and the reaction edges are not made, which amendment item 35 registered from 26 October to "
+                             "7 December 2026 (decision 9.87). computed_beside_the_reactions: the same six weighted pool edges "
+                             "with the reaction edges kept, which amendment item 13 registered until 26 October 2026. "
+                             "pores_and_clamped_pools, the registered build since 7 December 2026 and the one the rebuild passes "
+                             "(decisions 9.112 and 9.113, amendment item 37): a conductance "
                              "edge from each conductive pore joins the pool edges, the pool edges carry the same unit with the "
                              "pump-clamped pool sensitivities (decision 9.129), the three extracellular pools take weight 0, and each "
                              "such pore's ions are turned to the direction they flow at rest (decision 9.112 (c), as corrected by "

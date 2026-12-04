@@ -121,8 +121,10 @@ def test_the_minimum_positives_to_score_agree_between_the_rule_and_the_scorer(re
     assert registered_rules["minimum_positives_to_score"]["value"] == scorer.MINIMUM_POSITIVES_TO_SCORE
 
 
-def test_the_membrane_potential_is_computed_from_the_pools_in_the_rebuild(registered_rules):
-    """Amendment item 35, the owner's ruling of 26 October 2026 in decision 9.87.
+def test_the_membrane_potential_takes_the_pores_and_the_clamped_pools_in_the_rebuild(registered_rules):
+    """Decisions 9.112 and 9.113, switched on 7 December 2026: `pores_and_clamped_pools`, a conductance edge from each
+    conductive pore beside the pump-clamped cytosolic pools. From 26 October 2026 until then the registered build was
+    amendment item 35's `computed_from_the_pools` (decision 9.87), and this test was named for it.
 
     The rule the registration lost before: item 13 registered `computed_beside_the_reactions` while the data layer
     built `learned_from_reactions`, and no rule named the build, so nothing here could see the drift (9.87). This
@@ -133,8 +135,9 @@ def test_the_membrane_potential_is_computed_from_the_pools_in_the_rebuild(regist
     from mechanistic_pathway_learning.graph.reactome_import import MEMBRANE_POTENTIAL_BUILDS
 
     registered = registered_rules["membrane_potential_build"]["value"]
-    assert registered == "computed_from_the_pools"
+    assert registered == "pores_and_clamped_pools"
     assert registered in MEMBRANE_POTENTIAL_BUILDS
+    assert "computed_from_the_pools" in " ".join(registered_rules["membrane_potential_build"]["superseded"])
     rebuild_script = (REPOSITORY_ROOT / "scripts" / "rebuild_data_layer.sh").read_text()
     builds_passed = re.findall(r"--membrane-potential\s+(\S+)", rebuild_script)
     assert set(builds_passed) == {registered}

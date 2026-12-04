@@ -21,6 +21,13 @@ So each ion pool feeds `VM_c` one edge whose weight is that ion's conductance sh
 side it sits on. The weights are fixed numbers from a cited source and are not fitted, which is the point: the
 aggregation stops being a learned mean over 405 edges and becomes a stated physical law over six.
 
+That six-edge form is amendment item 35's computed_from_the_pools (driving_force_edge_weights), the registered
+membrane_potential_build from 26 October to 7 December 2026. It keeps the law's concentration term and holds every
+conductance fixed, so it carries the opposite of the electrical sign for nearly every charge-moving reaction (decision
+9.112). The registered build since 7 December 2026 is pores_and_clamped_pools (decisions 9.112 and 9.113): a
+conductance edge from each conductive pore (conductance_edge_for_a_pore) and the three cytosolic pool edges in the same
+unit with the pump-clamped pool sensitivities (clamped_pool_edge_weights), the extracellular pools at 0.
+
 Why the parallel-conductance equation and not Goldman-Hodgkin-Katz. GHK weights each ion by a permeability, and no
 measured permeability ratio for a mammalian central neuron was found (docs/membrane_potential_constants.md names the
 routes tried). The source used here states conductances, not permeabilities, and says so: "Leak currents were
@@ -73,8 +80,10 @@ REPORTED_RESTING_POTENTIAL_MILLIVOLTS = -72.6  # Table 1, row Vm, of the same so
 # conductance term and no pool term, and what holds its conductance term small is its small resting conductance and
 # not the law. The pores_and_clamped_pools build of item 37 now calls the constants and weight functions below
 # (graph/reactome_import.py); an earlier version of this comment said nothing did, which was true when it was
-# written and stopped being true when the build was wired. The REGISTERED value membrane_potential_build is still
-# item 35's computed_from_the_pools, under which calcium has neither route, and no graph carries item 37 yet.
+# written and stopped being true when the build was wired. It is the registered value of membrane_potential_build
+# since 7 December 2026 (decisions 9.112 and 9.113). From 26 October 2026 until then the registered value was item
+# 35's computed_from_the_pools, under which calcium has neither route, and every graph built before the rebuild that
+# follows the switch carries that build, not this one.
 IONS_IN_THE_VOLTAGE_EQUATION: tuple[str, ...] = ("Na+", "K+", "Cl-")  # the pool (concentration) route
 IONS_WITH_A_CONDUCTANCE_TERM: tuple[str, ...] = ("Na+", "K+", "Cl-", "Ca2+")
 
@@ -255,8 +264,9 @@ def clamped_pool_edge_weights() -> dict[tuple[str, str], tuple[float, float]]:
     """(ion, compartment letter) -> (sign, weight in millivolts) for the pool's edge into VM_c under amendment item 37.
 
     This replaces driving_force_edge_weights() for the pores_and_clamped_pools build, which graph/reactome_import.py
-    calls. No committed graph carries it: the registered membrane_potential_build is still item 35's
-    computed_from_the_pools.
+    calls, and which is the registered membrane_potential_build since 7 December 2026 (decisions 9.112 and 9.113).
+    Item 35's computed_from_the_pools, registered from 26 October 2026 until then, calls driving_force_edge_weights()
+    instead, and every graph built before the rebuild that follows the switch carries it.
 
     The cytosolic weight is c_i S_i g_i |E_i - V_rest| (decision 9.129 (1), the owner, 12 November 2026), in
     magnitude Na+ 1.306, K+ 0.094 and Cl- 0.896 mV:
@@ -306,7 +316,8 @@ def clamped_pool_edge_weights() -> dict[tuple[str, str], tuple[float, float]]:
 # caesium, P_Na/P_Cs 1.3 and P_K/P_Cs 1.2 (p. 374; caesium is the denominator by p. 381, equation 1), so P_K/P_Na is
 # 1.2/1.3 = 0.923, which the ruling states rounded as 0.92; rounding first would move E_rev by 0.08 mV and the
 # weight by 0.005 mV. These ratios enter only through conductance_edge_for_a_pore, which the pores_and_clamped_pools
-# build alone calls, so the registered computed_from_the_pools build does not change. Each entry is {ion:
+# build alone calls, so they changed no graph of computed_from_the_pools, the build registered when they were coded;
+# pores_and_clamped_pools is the registered build since 7 December 2026. Each entry is {ion:
 # permeability}, in arbitrary units since only the ratios enter; "assumed" in the comment marks a ratio no source
 # states, which the item carries as a stated assumption rather than a reading.
 MIXED_PORE_PERMEABILITIES: dict[str, dict[str, float]] = {

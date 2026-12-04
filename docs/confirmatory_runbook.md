@@ -38,14 +38,16 @@ steps are kept as written and a step that one of these changes touches says so w
   registered on 9 October 2026; no lockbox run has been made on either.
 - The descriptor treatment is decided (amendment item 21, 13 October 2026): `seed_masked` in both encoders, which is
   the trainer's default with `--node-descriptors`. Step 2b's wait for the user's confirmation ended with it.
-- The membrane potential is computed from the pools (decision 9.87, 26 October 2026): the registered rule
-  `membrane_potential_build` is `computed_from_the_pools`, and `scripts/rebuild_data_layer.sh` passes it to every
-  neuronal variant it builds, so the graph a run reads is the one that script writes.
+- The membrane potential takes a conductance edge from each conductive pore beside the pump-clamped cytosolic pools
+  (decisions 9.112 and 9.113): the registered rule `membrane_potential_build` is `pores_and_clamped_pools` since
+  7 December 2026, and `scripts/rebuild_data_layer.sh` passes it to every neuronal variant it builds, so the graph a
+  run reads is the one that script writes. From 26 October to 7 December 2026 the rule was `computed_from_the_pools`
+  (decision 9.87).
 - The graph named above, `graph_full_neuronal_split_binders_drugs_v5`, was built by `scripts/rebuild_data_layer.sh` on
-  5 November 2026 (decision 9.106) and rebuilt on 12 November 2026 from `graph_full_neuronal` down, still with
+  5 November 2026 (decision 9.106) and rebuilt on 12 November 2026 from `graph_full_neuronal` down, both times with
   `computed_from_the_pools` (`docs/data_layer_rebuild.md`, "The rebuild of 12 November 2026"). Both builds carry the
-  membrane-potential layer that decision 9.112 ruled on and has not built, so 9.112's rebuild from `graph_full_neuronal`
-  is still owed, and no run reads the graph as the registered graph before then. The directories of that name written
+  membrane-potential layer that decision 9.112 ruled on, so 9.112's rebuild from `graph_full_neuronal` under the
+  registered `pores_and_clamped_pools` is still owed, and no run reads the graph as the registered graph before then. The directories of that name written
   on 20 October 2026 came from a build the owner had not asked for and are not v5. Whether the measurements taken on the 20 October build are reported as history only, as `CLAUDE.md`
   ("A measurement carries the graph it was taken on") points toward, is the owner's open question 9.106 (a).
 - The Reactome release is the latest Reactome serves until the lockbox is drawn (decision 9.111, 4 November 2026). **Before

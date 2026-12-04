@@ -209,7 +209,7 @@ Consequences of the user's decision:
   graph_full_neuronal_split_binders_drugs_v5 (scripts/rebuild_data_layer.sh). The directories of that name written on
   20 October 2026 came from a build the owner had not asked for and are not v5 (decision 9.106). A graph of that name
   was built on 5 November 2026 and rebuilt on 12 November 2026 from graph_full_neuronal down
-  (docs/data_layer_rebuild.md), both times with the registered `--membrane-potential computed_from_the_pools`; decision
+  (docs/data_layer_rebuild.md), both times with the then-registered `--membrane-potential computed_from_the_pools`; decision
   9.112's change to that layer is not yet built, and the graph is rebuilt again when it is (decision 9.106). The degree
   check on the full split graph is done and `encodes` is held fixed in the H2 rewiring (point 8 above, the user's
   second amendment of 9 October 2026); the development pilots on the split graph come before any lockbox run.

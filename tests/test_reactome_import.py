@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from mechanistic_pathway_learning.graph.membrane_potential import clamped_pool_edge_weights
 from mechanistic_pathway_learning.graph.reactome_import import (
     MEMBRANE_POTENTIAL_NODE,
     CuratedReaction,
@@ -318,19 +319,31 @@ def test_built_variant_is_consistent_when_present(built_neuronal_variant):
     assert summary["voltage_gating_edges"]["Reactome"] > 0
     # Until 20 November 2026 this test also asserted summary["membrane_potential_edges"]["Reactome"] > 0, which held on
     # every build before 26 October 2026: a Reactome reaction moving net charge across the plasma membrane carried a
-    # changes_membrane_potential edge into VM_c. The registered build, computed_from_the_pools (decision 9.87,
-    # amendment item 35), makes no reaction edge into VM_c: the six ion pools alone enter it, with the weights of the
-    # linearised parallel-conductance equation, which sum to 1, and a reaction reaches the potential through a pool it
-    # fills. So the test asserts that build, and that the Reactome layer still reaches the potential, through the pools.
+    # changes_membrane_potential edge into VM_c. From 26 October to 7 December 2026 the registered build was
+    # computed_from_the_pools (decision 9.87, amendment item 35), and this test asserted its six pool edges, weights
+    # summing to 1, as the only entries to VM_c. The registered build since 7 December 2026, pores_and_clamped_pools
+    # (decisions 9.112 and 9.113), also makes no reaction charge edge; what enters VM_c is the three cytosolic pool
+    # edges in millivolts (the three extracellular pools take weight 0 and get none) and a conductance edge from each
+    # conductive pore, all under driving_force. A graph built before that date fails the build check below, which is
+    # what it should do: the rebuild that decision 9.112 needs is what makes it pass.
     registered = json.loads(REGISTERED_RULES.read_text())["rules"]["membrane_potential_build"]["value"]
-    assert registered == "computed_from_the_pools", f"the checks below are those of computed_from_the_pools; write those of {registered!r}"
+    assert registered == "pores_and_clamped_pools", f"the checks below are those of pores_and_clamped_pools; write those of {registered!r}"
     assert summary["membrane_potential_build"] == registered, \
         f"{NEURONAL_VARIANT.name} was built under {summary['membrane_potential_build']!r}, not the registered {registered!r}"
     assert not summary["membrane_potential_edges"] and not (edges.relation_type == "changes_membrane_potential").any()
     entering = edges[edges.target_id == MEMBRANE_POTENTIAL_NODE]
-    assert set(entering.relation_type) == {"driving_force"} and len(entering) == 6
-    assert entering.weight.sum() == pytest.approx(1.0)
-    assert (edges.source_id.str.startswith("RCT_") & edges.target_id.isin(set(entering.source_id))).any(), \
+    assert set(entering.relation_type) == {"driving_force"}
+    pools = entering[entering.source_id.str.startswith("NEURON_")].set_index("source_id")
+    ion_base = {"Na+": SODIUM, "K+": POTASSIUM, "Cl-": CHLORIDE}
+    expected_pools = {neuronal_pool_id(ion_base[ion], letter): (sign, weight)
+                      for (ion, letter), (sign, weight) in clamped_pool_edge_weights().items() if weight}
+    assert set(pools.index) == set(expected_pools), "the three cytosolic pools alone enter VM_c"
+    for pool, (sign, weight) in expected_pools.items():
+        assert pools.loc[pool, "sign"] == sign and pools.loc[pool, "weight"] == pytest.approx(weight)
+    pores = entering[~entering.source_id.str.startswith("NEURON_")]
+    assert len(pores) == sum(summary["conductance_edges"].values()) and (pores.weight > 0).all()
+    assert pores.source_id.str.startswith("RCT_").any(), "no Reactome reaction takes a conductance edge into VM_c"
+    assert (edges.source_id.str.startswith("RCT_") & edges.target_id.isin(set(pools.index))).any(), \
         "no Reactome reaction fills a pool that enters the membrane potential"
 
 
@@ -436,8 +449,11 @@ def test_a_curated_reaction_defaults_to_ordinary_catalysis():
 
 
 # The computed membrane potential (graph/membrane_potential.py; the owner, 12 October 2026: "Why not just change the
-# VM_c to e.g. the Nernst equation", then "Fix the electrical layer"). The registered build is unchanged by default, so
-# every test above runs on it; these name the other build explicitly.
+# VM_c to e.g. the Nernst equation", then "Fix the electrical layer"). The importer's default is still
+# learned_from_reactions (DEFAULT_MEMBRANE_POTENTIAL_BUILD), so every test above that names no build runs on it; these
+# name the other builds explicitly. Until 7 December 2026 this comment called the default "the registered build",
+# which it stopped being on 26 October 2026 (decision 9.87); the registered build is the rule membrane_potential_build
+# of configs/registered_rules.json.
 
 
 def test_the_computed_build_replaces_the_reaction_edges_with_six_weighted_pool_edges():
@@ -471,11 +487,11 @@ def test_the_computed_build_moves_an_extracellular_ion_of_a_curated_reaction_ont
     curated = [CuratedReaction(reaction_id="MAR_TEST_SODIUM", display_name="sodium entry for the test",
                                substrates=(f"{SODIUM}e",), products=(neuronal_pool_id(SODIUM, "c"),), catalysts=("SCN1A",),
                                evidence="test")]
-    _, registered, _, _ = run_import(curated_reactions=curated)
+    _, default_build, _, _ = run_import(curated_reactions=curated)
     _, computed, _, _ = run_import(curated_reactions=curated, membrane_potential_build="computed_from_the_pools")
-    # the registered build draws the current from the generic extracellular sodium, a currency metabolite that passes
+    # the default build draws the current from the generic extracellular sodium, a currency metabolite that passes
     # nothing on; the computed build draws it from the neuronal extracellular pool, which feeds the potential
-    assert ((registered.source_id == f"{SODIUM}e") & (registered.target_id == "MAR_TEST_SODIUM")).any()
+    assert ((default_build.source_id == f"{SODIUM}e") & (default_build.target_id == "MAR_TEST_SODIUM")).any()
     assert not ((computed.source_id == f"{SODIUM}e") & (computed.target_id == "MAR_TEST_SODIUM")).any()
     assert ((computed.source_id == neuronal_pool_id(SODIUM, "e")) & (computed.target_id == "MAR_TEST_SODIUM")
             & (computed.relation_type == "substrate_of")).any()
@@ -483,9 +499,9 @@ def test_the_computed_build_moves_an_extracellular_ion_of_a_curated_reaction_ont
 
 def test_the_potential_reaches_every_reaction_it_did_through_the_pools_it_moves():
     """No reaction that told the potential directly loses its route to it: it moves a pool, and the pools feed VM_c."""
-    _, registered, _, _ = run_import()
+    _, default_build, _, _ = run_import()
     _, computed, _, _ = run_import(membrane_potential_build="computed_from_the_pools")
-    told_the_potential = set(registered[registered.relation_type == "changes_membrane_potential"].source_id)
+    told_the_potential = set(default_build[default_build.relation_type == "changes_membrane_potential"].source_id)
     pools = set(computed[computed.relation_type == "driving_force"].source_id)
     reaches_a_pool = set(computed[computed.target_id.isin(pools) | computed.source_id.isin(pools)].source_id) | set(
         computed[computed.target_id.isin(pools)].source_id) | set(computed[computed.source_id.isin(pools)].target_id)

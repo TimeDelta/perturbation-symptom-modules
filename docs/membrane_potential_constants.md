@@ -598,8 +598,9 @@ rather than a review's rounded 1.0 ("yes to 0.92"). `MIXED_PORE_PERMEABILITIES` 
 These are computations at the registered constants with the module's own functions, made on 27 November 2026, and
 not measurements on a graph. Entering the rounded 0.92 instead of the paper's two ratios would give +4.1 mV and
 19.20 mV, 0.08 mV and 0.005 mV higher. No sign changes, and both weights stay between the ruled Na+ and K+ terms. Only
-the `pores_and_clamped_pools` build reads these ratios, through `conductance_edge_for_a_pore`, so the registered
-`computed_from_the_pools` build does not change and no committed graph carries the new values. The NALCN class also
+the `pores_and_clamped_pools` build reads these ratios, through `conductance_edge_for_a_pore`, so the
+`computed_from_the_pools` build registered on that date did not change and no committed graph carries the new values.
+(`pores_and_clamped_pools` is the registered build since 7 December 2026, so the next rebuild carries them.) The NALCN class also
 reaches `MAR_SODIUM_LEAK`, which SCN7A shares with NALCN, until 37a's split of SCN7A out of it is built. The values
 18.83 and 19.09 mV for these two pores, in the reconciliation table above and in the rulings of 7 November 2026
 below, are kept as the history of the code before this date; `tests/test_mixed_pore_weights.py` holds the new values
