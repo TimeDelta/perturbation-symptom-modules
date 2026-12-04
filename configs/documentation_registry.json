@@ -1596,6 +1596,11 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md"
     },
+    "docs/generated/build_exclusions.md": {
+      "class": "generated",
+      "generator": "experiments/report_build_exclusions.py",
+      "what": "what the data-layer build leaves out, stage by stage: how many, and the reason the code records, read from the stages' summaries and the committed configs (the owner, 4 December 2026); scripts/rebuild_data_layer.sh writes it after the last step of each stage it builds"
+    },
     "docs/drafts/build_exclusion_report.progress.md": {
       "class": "draft",
       "recorded": "2026-12-04",
