@@ -7,8 +7,9 @@ type representation?"
 
 What a saturation reading needs is a map from every node to the tissues it belongs to, so that "how much of tissue T
 has moved" is a quantity. The graph carries nothing of the kind today: one scalar per gene, brain_median_tpm_max, the
-maximum median expression over GTEx's brain tissues, and a boolean derived from it. This script measures the options
-that the data already on disk would support, and the one number that decides whether any of them answers the
+maximum median expression over GTEx's brain tissues, and a boolean derived from it (on a graph built since 4 December
+2026, from it or from hpa_brain_region_max, the maximum over HPA's brain regions: amendment item 37b's region rule). This
+script measures the options that the data already on disk would support, and the one number that decides whether any of them answers the
 question: how many tissues a gene is expressed in. A gene expressed everywhere cannot tell one tissue from another,
 so if the median gene is expressed in most tissues then a tissue partition of the nodes does not exist and only a
 weighted reading does.
@@ -183,8 +184,9 @@ def main() -> None:
                   f"brain share {brain_share[gene]:.2f}")
 
         # Whether a tissue share would change the site a target's concentration is read at, which is the only place
-        # a tissue label touches a number today. brain_expressed is a threshold on the maximum brain median TPM, and
-        # a gene can clear that threshold while almost all of its expression sits in another tissue.
+        # a tissue label touches a number today. brain_expressed is a threshold on the maximum brain median TPM (and,
+        # on a graph built since amendment item 37b's rebuild, on the maximum over HPA's brain regions), and a gene can
+        # clear that threshold while almost all of its expression sits in another tissue.
         brain_flag_of_gene = dict(zip(nodes.gene_symbol[nodes.node_type == "gene"],
                                       nodes.brain_expressed[nodes.node_type == "gene"]))
         flagged_brain = pd.Series({gene: bool(brain_flag_of_gene.get(gene) is True) for gene in in_gtex})

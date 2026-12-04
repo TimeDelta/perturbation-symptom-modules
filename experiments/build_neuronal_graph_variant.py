@@ -6,10 +6,21 @@
 Inputs: the Reactome exports of the release experiments/fetch_reactome_pathways.py fetched, through the link
 data/raw/reactome/current (the latest release until the lockbox is drawn, decision 9.111), UniProt for
 accession -> gene symbol, ChEBI for the ChEBI -> Human-GEM bridge of the laboratory labels, Human-GEM's SBML for ion
-charges and transport stoichiometry, GTEx median TPM for the brain-expressed catalysts, and the curated tables
-docs/curated_presynaptic_receptors.csv, docs/curated_oxidant_targets.csv and docs/curated_oxidant_sources.csv. The
-organelle channel reactions of decision 9.75 rest on UniProt's catalytic activities, pinned by
-experiments/fetch_organelle_channel_annotations.py and checked by tests/test_organelle_channel_annotations.py.
+charges and transport stoichiometry, GTEx median TPM and the Human Protein Atlas regional bulk for the brain-expressed
+catalysts (amendment item 37b's region rule, build_physiology_graph.brain_expressed_symbols; GTEx alone until
+4 December 2026), and the curated tables docs/curated_presynaptic_receptors.csv, docs/curated_oxidant_targets.csv and
+docs/curated_oxidant_sources.csv. The organelle channel reactions of decision 9.75 rest on UniProt's catalytic
+activities, pinned by experiments/fetch_organelle_channel_annotations.py and checked by
+tests/test_organelle_channel_annotations.py.
+
+This is the last build stage that adds gene nodes (the gene and protein split after it adds protein nodes, the drug
+entry variant drug and allele nodes), so once every layer is added it attaches the expression values again to the
+finished table (build_physiology_graph.attach_expression_values, from the same inputs and with the same defaults as
+the base build, the cell-class inputs included), and refuses to write a table on which a gene node whose symbol is in
+an expression table carries no value (build_physiology_graph.gene_nodes_missing_expression). Amendment item 37b: until
+4 December 2026 the values were attached by the base build only, so the gene nodes the manganese variant and this stage
+added carried none. A base graph that carries no expression columns (the slice lineage, copied from data/releases/v0.4)
+is written without them, as before.
 
 Usage:
   python experiments/build_neuronal_graph_variant.py --base-graph-dir data/processed/graph_manganese --output-dir data/processed/graph_neuronal
@@ -29,7 +40,23 @@ from mechanistic_pathway_learning.evidence.laboratory_abnormality_labels import 
     map_definition_to_metabolites,
     read_chebi_relations,
 )
-from mechanistic_pathway_learning.graph.build_physiology_graph import load_brain_expression
+from mechanistic_pathway_learning.graph.build_physiology_graph import (
+    BRAIN_EXPRESSION_MINIMUM_TPM,
+    DEFAULT_CELL_CLASS_EXPRESSION_PATH,
+    DEFAULT_GEO_PINEAL_DIRECTORY,
+    DEFAULT_GTEX_MEDIAN_TPM_PATH,
+    DEFAULT_HPA_BRAIN_REGION_PATH,
+    DEFAULT_SILETTI_AGGREGATE_PATH,
+    DEFAULT_SILETTI_SPLATTER_PATH,
+    DETECTION_THRESHOLD_NCPM,
+    HPA_BRAIN_REGION_THRESHOLD_COLUMN,
+    HPA_BRAIN_REGION_VALUE_COLUMNS,
+    ExpressionTables,
+    attach_expression_values,
+    brain_expressed_symbols,
+    gene_nodes_missing_expression,
+    load_expression_tables,
+)
 from mechanistic_pathway_learning.graph.human_gem_corrections import read_human_gem_metabolites, read_human_gem_sbml_text
 from mechanistic_pathway_learning.graph.neurotransmission_regulation import add_release_regulation
 from mechanistic_pathway_learning.graph.node_descriptors import metabolite_charges_from_sbml
@@ -337,6 +364,41 @@ REPLACED_HUMAN_GEM_REACTIONS = {"MAR01527": "Sodium Transport (Uniport) lumps th
                                             "split into MAR_NAV_SODIUM, MAR_HCN_CURRENT, MAR_SODIUM_LEAK and MAR_ENAC_SODIUM"}
 
 
+def attach_expression_after_the_last_gene_node(nodes: pd.DataFrame, edges: pd.DataFrame, tables: ExpressionTables, base_is_annotated: bool,
+                                               minimum_tpm: float, detection_threshold_ncpm: float) -> tuple[pd.DataFrame, dict | str]:
+    """(the nodes with every expression column attached, a record of what that did) for the finished table of this
+    variant (amendment item 37b; module docstring).
+
+    The gene nodes a later stage added are those whose brain_expression_known is missing: the manganese variant and this
+    stage build a new row from a blank one. The record counts them and what they now carry, and counts the gene nodes
+    the base build had annotated whose brain_expressed changes here, which is 0 when the base graph was built on the
+    same tables and rule (a base graph built before item 37b's region rule changes on the genes the rule adds). It
+    raises rather than write a table on which a gene node whose symbol is in an expression table carries no value.
+    A base graph with no expression columns is returned as it is, with a record that says so."""
+    if not base_is_annotated:
+        return nodes, "not attached: the base graph carries no expression columns (the slice lineage), so this variant carries none either"
+    is_gene = (nodes.node_type == "gene").to_numpy()
+    added_later = is_gene & nodes["brain_expression_known"].isna().to_numpy()
+    flag_before = nodes["brain_expressed"].where(nodes["brain_expressed"].notna(), False).astype(bool).to_numpy()
+    annotated = attach_expression_values(nodes, edges, tables, minimum_tpm, detection_threshold_ncpm)
+    missing = gene_nodes_missing_expression(annotated, tables)
+    if any(missing.values()):
+        raise RuntimeError(f"gene nodes in an expression table carry no value after the expression values were attached: "
+                           f"{ {column: genes[:20] for column, genes in missing.items() if genes} }")
+    flag_after = annotated["brain_expressed"].astype(bool).to_numpy()
+    later = annotated[added_later]
+    return annotated, {
+        "attached_after_the_last_stage_that_adds_gene_nodes": True,
+        "gene_nodes": int(is_gene.sum()),
+        "gene_nodes_added_after_the_base_annotation": int(added_later.sum()),
+        "of_which_brain_expression_known": int(later.brain_expression_known.sum()),
+        "of_which_brain_expressed": int(later.brain_expressed.sum()),
+        "of_which_cell_class_expression_known": int(later.cell_class_expression_known.sum()),
+        "base_gene_nodes_whose_brain_expressed_changed": int((is_gene & ~added_later & (flag_before != flag_after)).sum()),
+        "gene_nodes_brain_expressed": int(flag_after[is_gene].sum()),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base-graph-dir", type=Path, default=Path("data/processed/graph_manganese"))
@@ -346,8 +408,22 @@ def main() -> None:
     parser.add_argument("--chebi-obo", type=Path, default=Path("data/raw/chebi/chebi_core.obo.gz"))
     parser.add_argument("--human-gem-metabolites", type=Path, default=Path("data/raw/Human-GEM/model/metabolites.tsv"))
     parser.add_argument("--human-gem-sbml", type=Path, default=Path("data/raw/Human-GEM/model/Human-GEM.xml"))
-    parser.add_argument("--brain-expression", type=Path, default=Path("data/raw/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz"))
-    parser.add_argument("--minimum-brain-tpm", type=float, default=1.0)
+    parser.add_argument("--brain-expression", type=Path, default=DEFAULT_GTEX_MEDIAN_TPM_PATH)
+    parser.add_argument("--hpa-brain-region", type=Path, default=DEFAULT_HPA_BRAIN_REGION_PATH,
+                        help="the Human Protein Atlas regional bulk, the second table of amendment item 37b's region rule, read for the "
+                             "brain-expressed catalysts and for the expression values attached at the end; refused when absent")
+    parser.add_argument("--hpa-brain-region-column", choices=HPA_BRAIN_REGION_VALUE_COLUMNS, default=HPA_BRAIN_REGION_THRESHOLD_COLUMN,
+                        help="which of the regional file's columns meets the threshold, open in item 37b (decision 9.155 (3)); "
+                             "build_physiology_graph.HPA_BRAIN_REGION_THRESHOLD_COLUMN is the default, as in the base build")
+    parser.add_argument("--minimum-brain-tpm", type=float, default=BRAIN_EXPRESSION_MINIMUM_TPM,
+                        help="the brain expression threshold of the region rule, the base build's --brain-expression-minimum-tpm")
+    parser.add_argument("--cell-class-expression", type=Path, default=DEFAULT_CELL_CLASS_EXPRESSION_PATH,
+                        help="the base build's cell-class inputs (this and the three below), read only to attach the cell-class values to "
+                             "the finished table; build_physiology_graph's options of the same names say what each is")
+    parser.add_argument("--geo-pineal-dir", type=Path, default=DEFAULT_GEO_PINEAL_DIRECTORY)
+    parser.add_argument("--siletti-aggregate", type=Path, default=DEFAULT_SILETTI_AGGREGATE_PATH)
+    parser.add_argument("--siletti-splatter", type=Path, default=DEFAULT_SILETTI_SPLATTER_PATH)
+    parser.add_argument("--cell-class-detection-threshold-ncpm", type=float, default=DETECTION_THRESHOLD_NCPM)
     parser.add_argument("--receptor-table", type=Path, default=Path("docs/curated_presynaptic_receptors.csv"))
     parser.add_argument("--oxidant-target-table", type=Path, default=Path("docs/curated_oxidant_targets.csv"))
     parser.add_argument("--oxidant-source-table", type=Path, default=Path("docs/curated_oxidant_sources.csv"))
@@ -414,8 +490,14 @@ def main() -> None:
             charges_taken_from_chebi[base] = chebi_charges[chebi_term]
             ion_charges[base] = chebi_charges[chebi_term]
     print(f"ion charges read from the ChEBI term Reactome names: {charges_taken_from_chebi}")
-    expression = load_brain_expression(arguments.brain_expression)
-    brain_expressed_genes = set(expression.loc[expression.brain_median_tpm_max >= arguments.minimum_brain_tpm, "gene_symbol"])
+    # the base graph carries expression columns when build_physiology_graph annotated it; only then are the values
+    # attached to the finished table below, so the cell-class inputs are read only then
+    base_is_annotated = "brain_expression_known" in nodes.columns
+    expression_tables = load_expression_tables(
+        arguments.brain_expression, arguments.hpa_brain_region, arguments.hpa_brain_region_column,
+        arguments.cell_class_expression if base_is_annotated else None, arguments.geo_pineal_dir, arguments.siletti_aggregate, arguments.siletti_splatter)
+    expression = expression_tables.gtex  # GTEx's table, which the alternative members' share reads (curated_mechanisms.alternative_share)
+    brain_expressed_genes = brain_expressed_symbols(expression_tables, arguments.minimum_brain_tpm)
     sbml_texts = [path.read_text() for path in reactome_export_paths(arguments.reactome_dir)]
     # The conductive pores, read only for the build that needs them: propagating the ontology and scanning the
     # annotations costs seconds that the other three builds would pay for nothing. GO:0005216 admits a reaction to the
@@ -459,6 +541,11 @@ def main() -> None:
         rows = new_nodes.base_metabolite_id.eq(base) & (new_nodes.compartment.isin(compartments) if compartments else True)
         new_nodes.loc[rows, "is_currency"] = False
 
+    # Amendment item 37b: the expression values are attached after the last stage that adds gene nodes, which is this
+    # one, so nothing that adds a node may come after this block.
+    new_nodes, expression_annotation = attach_expression_after_the_last_gene_node(
+        new_nodes, new_edges, expression_tables, base_is_annotated, arguments.minimum_brain_tpm, arguments.cell_class_detection_threshold_ncpm)
+
     arguments.output_dir.mkdir(parents=True, exist_ok=True)
     new_nodes.to_parquet(arguments.output_dir / "nodes.parquet")
     new_edges.to_parquet(arguments.output_dir / "edges.parquet")
@@ -467,6 +554,7 @@ def main() -> None:
                    release_regulation=receptor_summary, oxidative_regulation=oxidative_summary, brenda_enzyme_regulation=brenda_summary,
                    curated_dead_end_mechanisms=curated_mechanisms_summary, curated_alternative_members=alternative_members_summary,
                    redox_pools=redox_summary, minimum_brain_tpm=arguments.minimum_brain_tpm,
+                   expression_tables_read=expression_tables.summary, expression_annotation=expression_annotation,
                    nodes_added_in_total=len(new_nodes) - len(nodes), edges_added_in_total=len(new_edges) - len(edges),
                    nodes_by_type=new_nodes.node_type.value_counts().to_dict(), edges_by_relation=new_edges.relation_type.value_counts().to_dict())
     (arguments.output_dir / "neuronal_variant_summary.json").write_text(json.dumps(summary, indent=1) + "\n")

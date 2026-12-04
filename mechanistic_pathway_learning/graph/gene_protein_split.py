@@ -44,7 +44,7 @@ PROTEIN_NODE_TYPE = "protein"
 PROTEIN_NODE_PREFIX = "PROTEIN:"
 ENCODES_RELATION = "encodes"
 GENE_TARGET_RELATIONS = frozenset({"regulates_transcription_of"})  # the target end of these relations stays at the gene
-EXPRESSION_NODE_COLUMNS = ("brain_median_tpm_max", "body_median_tpm_max", "brain_expression_known", "brain_expressed",
+EXPRESSION_NODE_COLUMNS = ("brain_median_tpm_max", "body_median_tpm_max", "hpa_brain_region_max", "brain_expression_known", "brain_expressed",
                            "cell_class_ncpm_max", "cell_class_expression_known", "expression_below_detection")  # stay on the gene nodes
 PROTEIN_DESCRIPTOR_PREFIX = "protein_"
 PROTEIN_DESCRIPTOR_FLAG = "protein_has_protein_descriptors"

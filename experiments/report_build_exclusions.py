@@ -342,7 +342,8 @@ def central_action_rule_section(repository_root: Path) -> Section:
         "not this build: its candidates are the drugs of the table it was run over and `already_admitted` marks the drugs of "
         "the table then in use; `docs/generated/central_action_rule.md` names both.",
         "What each verdict says (the docstring of `experiments/apply_central_action_rule.py`): the first test is whether a "
-        "mechanism target of the drug is a node the graph's GTEx annotation calls brain-expressed; a drug failing it is "
+        "mechanism target of the drug is a node the graph's expression annotation calls brain-expressed (GTEx, and on a graph built "
+        "since 4 December 2026 HPA's regional bulk too: amendment item 37b's region rule); a drug failing it is "
         f"\"{CENTRAL_ACTION_VERDICTS[3]}\" whether or not it has a measured value. A drug passing it is \"{CENTRAL_ACTION_VERDICTS[0]}\" with a measured "
         f"Kp,uu,brain of at least {DEFAULT_MINIMUM_KPUU_BRAIN}, \"{CENTRAL_ACTION_VERDICTS[1]}\" with a measured value under it, and "
         f"\"{CENTRAL_ACTION_VERDICTS[2]}\" with no measured value at all, which the script calls \"a gap in the exposure tables and not a "
