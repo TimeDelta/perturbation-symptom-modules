@@ -91,3 +91,30 @@ Against 37a as registered (the registration governs over the inventory):
     `pores_and_clamped_pools` alone. `experiments/report_build_exclusions.py` reads the two new summary keys that
     are exclusions. Comments updated in the four files and the two older test files.
   Next: commit, then run the full suite.
+- 2026-12-04, step 4. Committed as `8a4d2fc`. The full suite is running. What is stopped, and why:
+  1. The alpha-7 split of `RCT_629595`: a Reactome reaction, catalysed through `RCTE_629592`, which binding forms
+     from `RCTE_629581`; 37a does not say whether a population node takes a child entity, direct gene catalysis or
+     the parent entity, nor what becomes of that binding route. CHRNA7's override against GTEx is a curated value
+     naming two sources (research). Alpha-7's own Pf is `[P 3]`; the heteromer node's shared nicotinic unit is 37a
+     (iv), `[P 1]`.
+  2. The TRP split of `RCT_3295579`: a Reactome split, as in 1, and its populations beyond TRPC1/4 and TRPC1/5 are the
+     population list, `[P 1]`; the set's members are on the export.
+  3. ANO1, ANO2 and ANO6 as three populations of `RCT_2684901`: a Reactome split; the check of 28 November 2026 also
+     asks the owner whether they are two.
+  4. K_ATP's two Reactome reactions: their ids are not recorded, a Reactome split is not built, and grouping the
+     three reactions into two populations is the same-pore table, `[P 1]`.
+  5. The six Kir2, Kir4 and Kir5 genes out of Reactome's GIRK entity: neither the genes nor the entity or reaction id
+     is recorded, and the export is not on this machine.
+  6. An obligate-partner test in 37a (i) ("defining subunits can assemble"): 37a gives no table of defining
+     subunits; built as one subunit of the class present.
+  7. 37a (iv) and (vii), one weight per population over the same-pore reactions, and the nicotinic reactions' shared
+     unit with its calcium share: `[P 1]` and `[P 3]`.
+  8. Kir6.1 "weighted by class expression": its node's gene rule is restricted to its own alternatives, so the
+     existing cell-class weights read Kir6.1's expression; whether that is the whole of the weighting 37a means is
+     population weighting, `[P 1]`.
+  Outside 37a and not built: 37d's split of `RCT_432164` per GluN2 class (a Reactome split; per-class constants are
+  `[P 6]`). Not checkable here: whether `RCT_2684901`'s catalyst entity takes part in another reaction (if it does,
+  the pores build stops and asks for entity rows), and whether the base graph's catalysts of `MAR06534` and
+  `MAR05433` are Human-GEM's four genes each (if not, the build stops). Weight count changes at `VM_c` under
+  `pores_and_clamped_pools`: Nax adds one NALCN-class unit; `MAR05433`'s one potassium unit becomes two;
+  `MAR06534`'s one chloride unit moves to its pore node and the carrier node takes none.
