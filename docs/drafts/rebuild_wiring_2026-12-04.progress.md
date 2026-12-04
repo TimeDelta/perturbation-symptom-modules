@@ -226,3 +226,9 @@ This log is appended after every file read or test run: what was read, what it s
   number and then the whole id (decisions too), and three runs under different `PYTHONHASHSEED` values gave the same
   page. Regenerated `docs/registered_core.md`, `docs/status.md`, `docs/README.md` and `docs/file_index.md`. Next:
   commit, rerun the suite.
+- Step 21. Committed the two fixes and the pages as `f8c21d5`. Full suite (`set -o pipefail; PYTHONPATH=. python -m
+  pytest -q -p no:cacheprovider`) at `f8c21d5`: "15 failed, 2686 passed, 51 skipped, 4 warnings in 1159.81s
+  (0:19:19)", all fifteen the study-sheet guards (diagrams 236f9823-56fb, 2d0e94ac-2bbc, 64d7b2e6-81e2,
+  7d950678-d77c, 88631e83-33d4, a2c305c9-428b, a644aab5-1739, a7538790-dcbd, d282955a-f81a, e45d7aa9-175e; passages
+  mtp7zsmsxgy.13026, .1602, .36818, .37074, .37414), left to the coordinator as the brief says. Nothing pushed. Done;
+  report handed back.
