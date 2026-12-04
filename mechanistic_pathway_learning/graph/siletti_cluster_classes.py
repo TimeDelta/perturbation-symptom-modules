@@ -35,6 +35,11 @@ structures), top enriched genes PHOX2B-AS1, SLC6A2, DBH, TH, PHOX2A, LINC00682, 
 cluster level, so the class is the brainstem noradrenergic and adrenergic neurons together (A1, A2, C1, C2 and the
 locus coeruleus), not the locus coeruleus alone; a subcluster aggregate would separate them and the authors publish
 none.
+
+Decided, not built (decision 9.155 (9), 4 December 2026): noradrenergic_neuron is narrowed to HPA's "LC Noradrenergic"
+cluster type, with cluster 398 recorded beside it and no longer a member; until that is built, CLUSTER_IDS_OF_CLASS
+below still builds the class from cluster 398 as described above. How the classes that stay atlas-derived are put on
+the nCPM scale is open under 9.155 (15).
 """
 from __future__ import annotations
 

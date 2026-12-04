@@ -471,9 +471,9 @@
   },
   "9.92": {
    "class": "owner",
-   "reason": "the flags, the exclusion rule, the ages, pitavastatin, the trial fetcher and negatives-only perturbations",
-   "row_sha256": "775a463bd440209b7f41af7d8495eb8bf3c0347be2d0bc7dc7a222f252a7887d",
-   "checked": "2026-12-02"
+   "reason": "the statin flag and its extension to pitavastatin, and how a perturbation without a label-grade positive enters (put to the owner 4 December 2026); the trial fetcher and the robots file; (a) and (b) are ruled and not built",
+   "row_sha256": "9fe251abd6c5f31141619a93db03947bc08eabc6f83898c3c43d761de90148eb",
+   "checked": "2026-12-04"
   },
   "9.93": {
    "class": "owner",
@@ -741,9 +741,9 @@
   },
   "9.155": {
    "class": "owner",
-   "reason": "question A and B1 to B9 of the HPA cluster-type draft (docs/drafts/hpa_cluster_type_mapping_2026-11-28.md)",
-   "row_sha256": "4cae0b2d330131587c38394ab1b78b320d5725267eb165ddd702b11aed019c7e",
-   "checked": "2026-12-02"
+   "reason": "how the atlas-derived classes of (15) are put on HPA's scale, and whether HPA's per-cluster file becomes a build input; then the build of (6) to (13)",
+   "row_sha256": "40a425612cc89a28b6c11ee14d25ce86718ff05927feeffc31fabfd9bd32464b",
+   "checked": "2026-12-04"
   },
   "9.156": {
    "class": "owner",
@@ -766,7 +766,7 @@
   "9.159": {
    "class": "session",
    "reason": "the planted-checks rerun, whose worlds and arms 9.160 (11) to (13) and (16) set; then the two questions it settles",
-   "row_sha256": "a25e7f805cd33f07afc2fbdfdb3d89000048b66255ddf4971e8626d114bbd9b2",
+   "row_sha256": "9406b87e797a067b85ad478dadffc1e0e131b42ba2438dc0698442ca9b0ed28a",
    "checked": "2026-12-04"
   },
   "9.160": {
