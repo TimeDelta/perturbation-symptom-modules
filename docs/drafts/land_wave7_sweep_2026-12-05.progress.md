@@ -85,3 +85,44 @@ Engineering only; no outside source is read. Not pushed: the session reviews and
 - `experiments/check_decision_status.py`: `--set` with the class unchanged for the six with a proposed reason (9.159,
   9.36, 9.22, 9.28, 9.134, 9.153; 9.22's names 9.99 too, 9.134's dates the draft); `--stamp` for the other 13. No row
   opens with **nothing owed**. The checker then reports every open decision sorted. Next: commit, then the diagrams.
+- Committed: `da6b0df9` (this log, registered), `e813a1f6` (the 19 rows and their status entries).
+- Diagrams. `experiments/check_study_sheet_diagrams.py` flags 11 diagrams and 10 passages. The doc
+  (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65, slug `ca62724b-f293-4abd-8c07-651176a9d6de`, body
+  `d9e8351f-e3f9`) read through the docs connector, read only: a `sinceRev` 232 view shows the prose at revision 232
+  with nothing changed since, the revision `docs/study_sheet.md` was exported at, so stamps at 232 keep the copy
+  current. Each flagged widget read (`engine` "widget"), each flagged passage read by its block id.
+  `experiments/extract_study_sheet_reads.py --transcripts <this agent's transcript> --sources <the 11>`: every
+  source "same" as `docs/study_sheet_figures/sources/<id>.jsx`, so no figure is rendered again. Checked:
+  - `e14e5c78-5ab9` (planted checks; wave 7's two runner files and 9.159): wave 7's diff of
+    `run_planted_head_checks.py` and `run_planted_module_readout_test.py` changes docstrings and the page writer only,
+    nothing drawn. But the diagram is wrong: its "Dynamics check, item 40 (7): decided, not built (dashed)" box is the
+    pilot whose planted-network half was built and run on 27 November 2026
+    (`docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md`, `mechanistic_pathway_learning/models/exposure_ramp.py`,
+    `experiments/run_exposure_ramp_pilot.py`); and checks A and B end "a rerun is ruled", where 9.159 now records the
+    rerun built, run on 2 and 3 December and read. NOT STAMPED. (It does not list 9.153 among what it depicts.)
+  - `d282955a-f81a` (seven stages, as built; 9.106, 9.117, 9.121): subtitle "As built: v5 drug graph of 5 Nov
+    (49,834 nodes), before 9.112 and 9.117"; the last build is of 12 November (49,864 nodes) and carries the 9.117 and
+    9.121 wiring. NOT STAMPED.
+  - `64d7b2e6-81e2` (seven stages, as decided; 9.106, 9.117, 9.121, 9.153, 9.157): "Ruled 8 to 24 Nov, not built.
+    Underlined: curated targets and curated labels", and "methylphenidate split (9.117)" among the not built; those
+    are wired and in the v5 tables of 12 November. 9.153 and 9.157 hold (decided, not built on main). NOT STAMPED.
+  - `a7538790-dcbd` (what the graph holds, as built; 9.106): "The v5 drug graph of 5 Nov 2026, 49,834 nodes,
+    275,006 edges" and its per-relation counts; the last build is of 12 November (49,864, 275,194), whose
+    per-relation counts the repository does not hold. NOT STAMPED.
+  - `236f9823-56fb` (what the graph holds, as decided; 9.106): its solid part is the same 5 November graph ("Solid:
+    built (the v5 drug graph of 5 Nov)", "allele (v5) built 5 Nov"). NOT STAMPED.
+  - `713638b8-497a` (modules, as decided; 9.159): draws the head as ruled and not built; the rerun is not drawn.
+    Holds. (Aside, not from this change: its subtitle says "head ruled 1 and 2 Dec (9.159)" while it draws 9.159
+    (18), ruled 4 December.) Stamped.
+  - `20cf5467-e80b`, `14499161-f021` (9.153, 9.157): item 40 and the root-finder drawn as decided, not built; the
+    root-finder is on an unmerged branch and the ramp prototype is not wired into the encoder, so "not built" holds
+    for main. `14499161-f021` gives 13,803 reactions "on the v5 drug graph of 5 Nov 2026", dated, and does not depict
+    9.106. Stamped.
+  - `098c9a09-8f0f`, `15dbd45a-f218` (9.153): the exposure-ramp steady states as decided. Hold. Stamped.
+  - `88631e83-33d4` (9.132): "coded, not passed", the ratios read; nothing says item 37 is unbuilt. Holds. Stamped.
+  - Passages `mtp7zsmsxgy.70`, `.14749`, `.20142`, `.11532`, `.13026` (9.153), `.14955`, `.20413`, `.13809` (9.157),
+    `.28782` (both), `.36818` (9.106): each says items 37f and 40 or the root-finder are decided and not built, or
+    describes seeding with no graph count. All hold. Stamped.
+  Stamped at doc revision 232 (16 entries), first at `da6b0df9` and again after the decision commit so that each
+  records `e813a1f6`. The five unstamped keep `tests/test_study_sheet_diagrams_current.py` failing until the doc is
+  corrected (not by this pass: the doc is the owner's and was read only) and they are stamped.
