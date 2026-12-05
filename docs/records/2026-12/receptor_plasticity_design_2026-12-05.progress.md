@@ -386,3 +386,19 @@ Model: Fable 5.2 (claude-fable-5-2). Worktree `agent-a500ee98123344dfd`. Saved p
   17-29% blockade with number alone; how slow, time constant 8 d so a 6-week endpoint is at the adapted plateau, not
   mid-course; sourcing coupling; one sign for every adaptive relation; TD as the proving case; the module sign).
 - Next: commit; Europe PMC confirmation of the two alpha-2 records cited in 5.2; sections 11 and 12.
+
+## Step 22 (sections 11 and 12 written)
+- Europe PMC confirmation of the two alpha-2 records cited in 5.2, with the reader (19:27Z): 2176517 Hamilton et al.
+  1990 (saved 66bfaa066bcc6473.txt) and 2867226 Cerrito and Preziosi 1985 (ba41dea2492830c5.txt; DOI
+  10.1002/jnr.490140405). Fields agree with the log's. So 42 Europe PMC records and 2 full texts (the earlier "3 full
+  texts" in step 16 named two; two is the count).
+- Section 11 generated from the saved records (a table of 42 sources with PMID, PMCID, DOI, where used, how read and
+  the saved file), then refusals and routes, what was quoted from the item 11 record, what was read and not used.
+  Section 12: 39 bibliography entries generated from the saved Europe PMC records in the 8ad304c convention; none of
+  their keys or DOIs is in docs/references.bib; references.bib NOT edited.
+- Quote check by script over sections 2.4-10 against the saved abstracts, the two full texts, the item 11 record and
+  the repository texts quoted: all found. Corrected on the way: 37g's quotation ("a param with no bound", not
+  "parameter"); the Tadokoro quotation's "D2".
+- Checking methods cells against abstracts found one cell in 2.3 that the abstract does not support (Bristow 1982's
+  ligand is not named in the abstract); to correct with the header and sections 0-2.3.
+- Next: commit; correct the header and sections 0-2.3 against the finished body.
