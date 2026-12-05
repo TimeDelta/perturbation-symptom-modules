@@ -200,3 +200,6 @@ subtitle to read the head as ruled on 1, 2 and 4 December. Same procedure; befor
   and `09b_modules_as_decided.png` rendered and looked at, `docs/study_sheet.md` rebuilt (unchanged). Both stamped
   at revision 232 (at `99840876`, which `origin/main` now holds); the checker reports everything current and the two
   study-sheet tests pass (74). Next: fetch `origin/main` again, commit on top of it, the generators, the suite.
+- `origin/main` moved to `8dc61f7f` (the 9.161 (g) arm, `70521085`, and its pages). The fixes' commit rebased onto it
+  unchanged (`15d4dd9a`), the generators rerun (`86812c89`), the checkers report everything current. Full suite at
+  `86812c89`: 3299 passed, 51 skipped, no failure (10 min 32 s). End of the pass; not pushed.
