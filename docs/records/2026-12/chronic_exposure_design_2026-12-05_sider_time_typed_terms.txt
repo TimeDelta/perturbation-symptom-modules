@@ -1,0 +1,25 @@
+rows of configs/centrally_acting_drugs.csv: 924; verdict admitted: 110
+name pattern: withdraw|rebound|discontinuation|tolerance|dependence|tachyphyla|tardive
+excluded by: glucose tolerance|intolerance|lactose|exercise tolerance|food|contact lens|orthostatic|heat|cold
+SIDER compounds with any side effect: 1430; of the admitted set: 109
+preferred term	SIDER compounds	admitted compounds
+Tardive dyskinesia	42	22
+Drug withdrawal syndrome	57	20
+Withdrawal syndrome	46	17
+Dependence	28	11
+Drug dependence	33	8
+Drug tolerance	16	8
+Drug withdrawal syndrome neonatal	12	6
+Drug withdrawal convulsions	5	4
+Carbohydrate tolerance decreased	18	1
+Withdrawal bleed	6	1
+Drug tolerance decreased	5	1
+Withdrawal hypertension	4	1
+Alcohol withdrawal syndrome	2	1
+Rebound effect	2	1
+Steroid withdrawal syndrome	8	0
+Abnormal withdrawal bleeding	7	0
+Tachyphylaxis	2	0
+Nicotine dependence	1	0
+Tobacco withdrawal symptoms	1	0
+admitted compounds with at least one such term: 48
