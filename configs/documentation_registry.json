@@ -1698,6 +1698,17 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/ion_currency_constants_buffering_2026-12-05.md"
     },
+    "docs/records/2026-12/chronic_exposure_design_2026-12-05.md": {
+      "class": "record",
+      "recorded": "2026-12-05",
+      "what": "the Fable design pass of decision 9.118 for exploration item 11, chronic exposure as a represented quantity: how 9.157, item 40's exposure ramp and the rest ruling change the item's questions, the pharmacology of exposure duration, the labels that carry onset or duration, seven candidate designs and a recommendation (plateau readings), not a ruling; nothing measured on a graph; nine questions for the owner"
+    },
+    "docs/records/2026-12/chronic_exposure_design_2026-12-05.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-05",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/chronic_exposure_design_2026-12-05.md"
+    },
     "docs/generated/build_exclusions.md": {
       "class": "generated",
       "generator": "experiments/report_build_exclusions.py",
