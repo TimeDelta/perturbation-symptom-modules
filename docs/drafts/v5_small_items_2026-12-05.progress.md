@@ -83,3 +83,5 @@ Items:
   `generate_docs_index.py`. The docs index filed this log under "Other documents": `docs/v5_small_items_*.md` added to
   the "Documentation and jobs" topic rule beside `docs/build_exclusion*.md`. Stamp-only pages discarded.
   Next: commit the pages, run the full suite.
+- step 9 (suite): pages committed (`555c9696`); `check_decision_status.py` sorts every open row; the full suite at
+  `555c9696`: 3234 passed, 51 skipped, exit 0 (6 min 14 s). Branch `v5-small-items-2026-12-05`, local, not pushed.
