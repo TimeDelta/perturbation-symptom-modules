@@ -166,3 +166,122 @@ Model: Fable 5.2 (claude-fable-5-2). Worktree `agent-a500ee98123344dfd`. Saved p
   already computed), 7 (saturation 9.81/37f and modules 9.158), 8 (the graph count owed), 9 (recommendation),
   10 (where it disagrees with item 11), 11 (sources + Europe PMC), 12 (bibliography entries). All source readings
   are in this log with PMIDs, DOIs, PMCIDs and quotes.
+
+## Step 10 (RESUMED on Fable 5.2, 5 December 2026, a new pass; the owner: "resume item 12")
+- Read first, as the rule for restarted passes asks: this log, the record through section 2.4, the SIDER output, and
+  the saved pages. The item 11 record is now on `main` (`origin/main:docs/records/2026-12/chronic_exposure_design_2026-12-05.md`);
+  re-read its sections 0, 4.2-4.3, 5, 6, 8, 9, 10.
+- Saved pages checked against the records of steps 3-7: 29 pages, each a Europe PMC core record with hitCount 1, one
+  per PMID, all 29 PMIDs of this log present (32574, 197419, 199185, 213556, 220405, 1969270, 2455789, 2563750,
+  2839660, 2934516, 2952771, 2982011, 3346676, 6102572, 6251550, 6283349, 6322004, 6587399, 7808431, 10435604,
+  10456233, 10575045, 11136637, 11750789, 18688210, 21402722, 22536226, 23321159, 36303070). So the background job
+  did finish (last page 17:07:30Z). Authors, journal, year, volume, issue, pages agree with the log for all 29.
+  Europe PMC holds no abstract for 197419 and 199185 (as PubMed). Europe PMC gives a DOI where PubMed gave none for the
+  six JPET papers and Pinto 1994 (retro-registered 10.1016/s0022-3565(25)... and 10.1016/s0026-895x(25)09858-x);
+  none for Buckholtz 1990.
+- Every quotation in sections 2.1-2.3 was matched by script against the saved Europe PMC abstracts: all found, except
+  those marked in the record as taken from the item 11 record (Burt, Samaha, Silvestri) and from the Tadokoro full
+  text (connector; no saved copy).
+- Carried over from the stopped pass's transcript (its report was written on Opus after the fallback, so every point is
+  a lead to check, not a finding): drive = net signalling; product not sum; amount node + gain in a second pass;
+  limits (number not the whole; TD a poor first test; drive+response measured for D2 only; amount proportional to its
+  receptor in the adapted linear reading); default for unmeasured nodes not specified.
+- Two things in the record's header to correct: "on Fable throughout; no fallback occurred" is false for the first
+  pass; and the item 11 record is on `main` now.
+- Next: D2 turnover half-life (Norman 1987 and Leff 1984 full texts through Europe PMC with the reader; a second source).
+
+## Step 11 (D2 turnover half-life: full-text routes through the reader, 19:03-19:05Z)
+- `www.ebi.ac.uk/europepmc/webservices/rest/PMC6568818/fullTextXML` (Norman 1987): HTTP 500 twice (transient by the
+  reader's classing; Europe PMC lists the article as not open access, so its XML service may simply not serve it).
+  Same for `.../PMC345332/fullTextXML` (Leff 1984): HTTP 500.
+- `europepmc.org/articles/PMC6568818?pdf=render` and `.../PMC345332?pdf=render`: robots file disallows; left unread.
+- `www.jneurosci.org/content/jneuro/7/5/1484.full.pdf`: HTTP 403, a refusal; respected.
+- Next: the PubMed connector's full text for PMC345332; then a second source with the number in its abstract.
+
+## Step 12 (D2 turnover half-life FOUND in two independent abstracts; connector then Europe PMC, 19:10Z)
+- PubMed connector full text for PMC345332 and PMC6568818 again: "PMC sent no full text" for both. So Norman 1987's
+  and Leff 1984's own numbers stay unread (routes tried: connector; Europe PMC fullTextXML, 500; Europe PMC PDF render,
+  robots; jneurosci.org PDF, 403). Second sources sought and found:
+- PMID 3156659 Neve, Loeschen, Marshall 1985 Brain Res 329(1-2):225-31, doi 10.1016/0006-8993(85)90528-1. Rat
+  striatum, [3H]spiroperidol after EEDQ 10 mg/kg i.p.: "Recovery ... occurred at a rate of approximately 9% of
+  control binding per day"; "the receptor degradation rate constant in the denervated striatum (0.0054/h) was equal
+  to that in the intact striatum (0.0052/h). Thus, only the receptor reappearance rate was elevated in the denervated
+  striatum (3.8 fmol/mg protein/h) relative to the intact striatum (2.8 fmol/mg protein/h)". => half-life
+  ln2/0.0052 = 133 h = 5.6 d (this pass's arithmetic); time constant 1/k = 192 h = 8.0 d. Denervation raises number
+  by PRODUCTION (x1.36), degradation unchanged; steady state r/k 538 -> 704 fmol/mg, +31% (arithmetic).
+  Saved 3881c01bf5e4bdf8.txt.
+- PMID 9863137 Zou, Cai, Jin 1996 Zhongguo Yao Li Xue Bao (Acta Pharmacol Sin) 17(6):485-9, no DOI. Rat striatum,
+  EEDQ; vehicle D2: "k = 0.0049.h-1; r = 1.10 pmol.h-1/g protein", half time of recovery 141.4 h (5.9 d); after
+  (-)-stepholidine 20 mg/kg/d x 21 d: D2 density +43.7%, k = 0.0082, r = 2.65, half time 84.5 h. D1 vehicle 144.4 h.
+  => a second laboratory, same method family, agrees: about 0.005 /h, 5.6-5.9 d. And here the rise is by production
+  (x2.4) partly offset by faster degradation (x1.67); r/k ratio 1.44 = the +43.7% (arithmetic). Saved 8c016b526c5dcc2f.txt.
+- PMID 9153003 Dewar, Paquet, Reader 1997 Neurochem Int 30(6):613-21, doi 10.1016/s0197-0186(96)00069-1: D1 recovery
+  half-life 53 h in controls ([3H]SCH23390); no D2 number in the abstract ("No differences ... D2"). Saved fd32c2711e336f02.txt.
+- PMID 3320818 Fuxe et al. 1987 Neurosci Lett 81(1-2):183-7, doi 10.1016/0304-3940(87)90362-4: D1 k 0.0163-0.0315 /h
+  by autoradiography; "considerably faster turnover than the D2 receptor". DISAGREES with Zou 1996's D1 (k 0.0048,
+  144 h) and Dewar's 53 h: method-dependent (autoradiography v homogenate; ligand). Saved bc1fda6c9588a831.txt.
+- PMID 1674586 Levesque & Di Paolo 1991 Mol Pharmacol 39(5):659-65: no number for D2 in the abstract; not used.
+- Consistency check: Ginovart's two points (35% at 1 wk, 20% at 2 wk after stopping) give a half-life of about 9 d;
+  the EEDQ turnover gives 5.6-5.9 d in rat. Same order; different species and method (method-dependent).
+- Next: second sources for the single-source rows (opioid, SERT, nicotinic, adenosine).
+
+## Step 13 (second sources for the single-source rows; abstracts through the PubMed connector, 5 Dec 2026)
+- OPIOID. PMID 3020228 Yoburn, Nunes, Adler, Pasternak, Inturrisi 1986 JPET 239(1):132-5. Mouse, naltrexone pellet
+  8 d: "a 41% [3H][D-Ala2-D-Leu5]enkephalin and 55% [3H] [D-Ala2-MePhe4-Gly(ol)5]enkephalin increase in radiolabeled
+  opioid binding"; morphine analgesic potency and lethality "increased 2.5 times"; "Treatment for 1 day did not
+  produce any significant increases". Second laboratory for Tempel 1985's direction and days-scale; size DISAGREES
+  (1.4-1.55-fold v 1.9-fold): species, ligand, dose differ; method-dependent.
+- ADENOSINE. PMID 3003150 Green & Stiles 1986 J Clin Invest 77(1):222-7, doi 10.1172/JCI112280, PMC423330. Rat cortex,
+  0.1% caffeine 28 d: A1 receptors "all ... shifted to the high affinity state" (33% in controls), "a 35% enhancement"
+  of A1-mediated cyclase inhibition; beta-receptors 233 -> 190 fmol/mg (-18%, arithmetic). An affinity-state change,
+  not number. PMID 2989634 Chou et al. 1985 Life Sci 36(24):2347-58, doi 10.1016/0024-3205(85)90325-x: rat reticular
+  formation, 5-10 mg/kg/d 2 wk: "an increase in the number of binding sites for [3H]-CHA ... without any change in
+  receptor affinity" (no size). PMID 1846425 Holtzman, Mante, Minneman 1991 JPET 256(1):62-8: rat cortex, 60-75
+  mg/kg/d, complete tolerance, "no differences ... in number and affinity of adenosine binding sites"; "up-regulation
+  of adenosine receptors is not the mechanism of tolerance". DISAGREES with Shi & Daly 1999 and Chou 1985 on number.
+- NICOTINIC. PMID 10336551 Perry, Davila-Garcia, Stockmeier, Kellar 1999 JPET 289(3):1545-52. Human postmortem,
+  smokers v non-smokers: [3H]epibatidine and [3H]cytisine binding "significantly higher (250-300%)" in prefrontal and
+  temporal cortex homogenates; autoradiography "300 to 400% of control"; hippocampus 160-290% of control. Second
+  laboratory for Benwell 1988's direction, with sizes.
+- SERT. PMID 8182457 Pineyro, Blier, Dennis, de Montigny 1994 J Neurosci 14(5 Pt 2):3036-47,
+  doi 10.1523/JNEUROSCI.14-05-03036.1994, PMC6577511. Rat, paroxetine 10 mg/kg/d 21 d, 48 h washout: [3H]paroxetine
+  "Bmax values were reduced by 70% and 60% in hippocampal and cortical membranes", Kd unchanged; [3H]5-HT uptake down
+  50% and 60%. Independent laboratory (McGill) for Benmansour 1999 (80-90%, autoradiography). Also PMID 14744474
+  Benmansour et al. 2004 Biol Psychiatry 55(3):313-6, doi 10.1016/s0006-3223(03)00676-0: desipramine lowers NET
+  binding and uptake, paroxetine does not, NET mRNA unchanged (same laboratory as Benmansour 1999: one source with it).
+  PMID 16650830 Gould 2007 (same laboratory again): not used.
+- PMID 12242088 Gullapalli & Ramarao 2002: not used (calcium channels).
+- Europe PMC confirmation of the seven new records run with the reader (output in the next step).
+- Next: finish section 2.4 and write on.
+
+## Step 14 (full texts saved; an alpha-2 look; 19:07-19:12Z)
+- Europe PMC confirmations of the seven records of step 13 saved: 3020228 (035aa24e916e83cf), 3003150
+  (586cd72a9b2185c1), 2989634 (0b1885138940d704), 1846425 (2591a04d7c0a769b), 10336551 (3e8d2bc5418dd651), 8182457
+  (af4c3222e9226c22), 14744474 (dc164426adf722de). Fields agree with PubMed. So 40 Europe PMC records in all.
+- Vinkers & Olivier 2012 FULL TEXT (PMC3321276, Europe PMC fullTextXML, saved bda6307e1b2eb505.txt). Quotes:
+  "the majority of the studies essentially do not show any significant difference in subunit expression"; "a general
+  central downregulation or even consistent region-specific changes in GABA A receptor expression after chronic
+  benzodiazepine use are not supported by the literature"; of Gallager 1984: "a 50% decrease in the GABA enhancement
+  of benzodiazepine-binding without significant changes in benzodiazepine-binding site density or affinity";
+  "the observed uncoupling after chronic benzodiazepine treatment is rapidly reversed by a brief exposure in vivo to
+  the benzodiazepine antagonist flumazenil"; "tolerance and withdrawal symptoms may constitute separate entities".
+  => the review sides with Gallager, against a general fall in number; the adaptation it holds best supported is
+  uncoupling (a change of gain without a change of number).
+- Tadokoro 2012 FULL TEXT now saved (PMC3446226, 632eca97d03fe595....txt); the Bmax quotations of step 7 found in it
+  ("averaged 153% and 126% higher"; "averaged 240% and 97% higher"; "an average of 49% lower"). **It did not measure
+  occupancy** (the word occurs only for Kapur's dosing argument), and it says "it is still controversial whether ARI
+  is a D 2 receptor partial agonist". So "aripiprazole occupied D2 and did not raise it" (record 0.3, and the stopped
+  pass's lead) overstates: occupancy under aripiprazole is assumed from the dose, not measured there. The stronger
+  evidence that signalling drives D2 number is depletion and denervation (Norman 1987, Leff 1984, Neve 1985), where
+  no compound sits on the receptor.
+- Alpha-2 (the class with a withdrawal term on 3 of 3 admitted compounds): PMID 2176517 Hamilton et al. 1990 Br J Clin
+  Pharmacol 30 Suppl 1:131S-134S, doi 10.1111/j.1365-2125.1990.tb05484.x, PMC1368114: rabbit, clonidine 6 d by
+  minipump "decreased binding in hindbrain" ([3H]yohimbine); a journal supplement, review status not determined, so
+  not cited alone. PMID 2867226 Cerrito & Preziosi 1985 J Neurosci Res 14(4):423-31: yohimbine or mianserin 12 d,
+  autoreceptor function up in hypothalamus, [3H]p-aminoclonidine binding "the same as in controls". PMID 2847126 Pilc
+  1987 (review): not used. => alpha-2: one usable primary source a side; no edge under the two-source rule.
+- Compounds behind two SIDER zeros (read from `configs/centrally_acting_drugs.csv`, admitted rows; this line was first
+  written before the output was read and named wrong compounds, corrected at once): ADRB = metoprolol, oxprenolol,
+  pindolol, propranolol; SLC6A4 = "Lu" (the file's `drug` field as it parses), amoxapine, trazodone, vilazodone. So
+  the SLC6A4 class of the SIDER count holds no selective serotonin reuptake inhibitor.
+- Next: correct the header and section 0 at the end; finish 2.4; write 2.5-2.7; arithmetic script.

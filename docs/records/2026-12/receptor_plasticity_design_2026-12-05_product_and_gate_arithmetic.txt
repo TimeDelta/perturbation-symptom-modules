@@ -1,0 +1,57 @@
+1. Product against sum: signalling deviation of a receptor blocked by share b whose amount rose by a
+b	a	product	sum	rescue(product)	rescue(sum)	rescue(product)/b
+0.60	0.20	-0.520	-0.400	0.080	0.200	0.133
+0.70	0.20	-0.640	-0.500	0.060	0.200	0.086
+0.80	0.20	-0.760	-0.600	0.040	0.200	0.050
+0.90	0.20	-0.880	-0.700	0.020	0.200	0.022
+0.95	0.20	-0.940	-0.750	0.010	0.200	0.011
+1.00	0.20	-1.000	-0.800	0.000	0.200	0.000
+0.60	0.35	-0.460	-0.250	0.140	0.350	0.233
+0.70	0.35	-0.595	-0.350	0.105	0.350	0.150
+0.80	0.35	-0.730	-0.450	0.070	0.350	0.088
+0.90	0.35	-0.865	-0.550	0.035	0.350	0.039
+0.95	0.35	-0.932	-0.600	0.018	0.350	0.018
+1.00	0.35	-1.000	-0.650	0.000	0.350	0.000
+0.60	0.40	-0.440	-0.200	0.160	0.400	0.267
+0.70	0.40	-0.580	-0.300	0.120	0.400	0.171
+0.80	0.40	-0.720	-0.400	0.080	0.400	0.100
+0.90	0.40	-0.860	-0.500	0.040	0.400	0.044
+0.95	0.40	-0.930	-0.550	0.020	0.400	0.021
+1.00	0.40	-1.000	-0.600	0.000	0.400	0.000
+
+2. Lowered reading: the blockade below which signalling is above rest, amount held at 1 + a
+a=0.20	product: b < 0.167	sum: b < 0.200	at b=0: +0.20 in both
+a=0.35	product: b < 0.259	sum: b < 0.350	at b=0: +0.35 in both
+a=0.40	product: b < 0.286	sum: b < 0.400	at b=0: +0.40 in both
+a=0.90	product: b < 0.474	sum: b < 0.900	at b=0: +0.90 in both
+
+3. A log-linear homeostat A = S^(-kappa), fitted to +35% at 80% blockade (Ginovart et al. 2009)
+closed-loop exponent 0.1865; open-loop kappa 0.2292; adapted signalling 0.270
+  bound from a rise of 20%: closed-loop 0.113, kappa 0.128
+  bound from a rise of 40%: closed-loop 0.209, kappa 0.264
+  the same exponent at 60% blockade predicts amount 1.186; measured: no rise
+  linear-fractional gain a / (-deviation): 0.479
+
+4. The gate read from a first pass and held, against the self-consistent amount (kappa as in 3)
+  after pass 1: amount 1.4461, signalling 0.2892
+  after pass 2: amount 1.3289, signalling 0.2658
+  after pass 3: amount 1.3549, signalling 0.2710
+  after pass 4: amount 1.3489, signalling 0.2698
+  after pass 5: amount 1.3503, signalling 0.2701
+  after pass 6: amount 1.3499, signalling 0.2700
+  after pass 7: amount 1.3500, signalling 0.2700
+  after pass 8: amount 1.3500, signalling 0.2700
+  self-consistent: amount 1.3500, signalling 0.2700
+
+5. Turnover (production r, first-order loss k): half-life ln2/k, time constant 1/k
+  D2, Neve et al. 1985, intact striatum: k=0.0052/h, half-life 133 h = 5.6 d, 1/k = 8.0 d; share of a step complete at 14 d 0.83, 42 d 0.995, 56 d 0.999
+  D2, Zou et al. 1996, vehicle: k=0.0049/h, half-life 141 h = 5.9 d, 1/k = 8.5 d; share of a step complete at 14 d 0.81, 42 d 0.993, 56 d 0.999
+  5-HT1A, Pinto and Battaglia 1994: k=0.0056/h, half-life 124 h = 5.2 d, 1/k = 7.4 d; share of a step complete at 14 d 0.85, 42 d 0.996, 56 d 0.999
+  5-HT1B, Pinto and Battaglia 1994: k=0.0033/h, half-life 210 h = 8.8 d, 1/k = 12.6 d; share of a step complete at 14 d 0.67, 42 d 0.964, 56 d 0.988
+  Ginovart et al. 2009, 35% at 1 week and 20% at 2 weeks after stopping: half-life 8.7 d if exponential
+  Neve et al. 1985 steady state r/k: intact 538, denervated 704 fmol/mg, ratio 1.31
+  Zou et al. 1996 steady state r/k: vehicle 224, treated 323, ratio 1.44 (measured rise 43.7%)
+
+6. Other sizes
+  Green and Stiles 1986, beta-receptors 233 to 190 fmol/mg: -18.5%
+  agonist deficit of 0.8 with amount lowered by 0.4: product -0.88, sum -1.20 (below the floor)
