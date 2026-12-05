@@ -2,13 +2,21 @@
 
 # Receptor-number plasticity: the design pass of exploration item 12 (decision 9.118)
 
-Research pass of 5 December 2026, on Fable (`claude-fable-5-2`) throughout; no fallback occurred. Read against the
-worktree's `main` at `665c34b0`. **This record rules nothing and changes no code, rule or registered document.** The
-design is the owner's (row 9.118 of `docs/open_decisions.md`); what follows is what is measured, three candidate
-designs with what each needs and costs, and a recommendation. Its progress log is
-`receptor_plasticity_design_2026-12-05.progress.md` beside it, and the pages it read are saved in
-`data/raw/public_pages/receptor_plasticity_2026-12-05/` of the main checkout (not committed), each with its address,
-time and SHA-256.
+Research pass of 5 December 2026, on Fable (`claude-fable-5-2`), **in three passes, because the model fell back
+twice.** The first pass wrote through the start of section 2.4 and stopped at about 17:08 UTC when its model
+changed from Fable to Opus; the second wrote sections 2.4 to 2.7 and stopped at about 19:15 UTC on the same
+fallback; the third wrote sections 3 to 12 and corrected the header and sections 0 to 2.3 against the finished
+body. **Nothing in this record was written on Opus.** What was written on Opus is the two stop notes in the
+progress log (its steps 9 and 16), the two commits that saved the work at each stop, and the stopped passes'
+hand-back reports, which the later passes treated as leads to check against the log and not as findings. A safety
+classifier also stopped one turn in the second pass and one in the third; neither is a fallback and nothing was
+lost. Read against the worktree's `main` at `665c34b0`.
+
+**This record rules nothing and changes no code, rule or registered document.** The design is the owner's (row
+9.118 of `docs/open_decisions.md`); what follows is what is measured, three candidate designs with what each needs
+and costs, and a recommendation. Its progress log is `receptor_plasticity_design_2026-12-05.progress.md` beside it,
+and the pages it read are saved in `data/raw/public_pages/receptor_plasticity_2026-12-05/` of the main checkout
+(not committed), each with its address, time and SHA-256.
 
 **Wording.** "Compound", "medication" or "treatment" is used in place of the word the 5 December 2026 wording rule
 avoids. The word is kept only inside quotations, titles, file names, identifiers and field names.
@@ -16,15 +24,17 @@ avoids. The word is kept only inside quotations, titles, file names, identifiers
 **What was and was not measured.** No built graph and no `data/processed` directory exists on this container, so
 **nothing here is measured on any graph**; section 8 says what a graph measurement would decide. One count was taken,
 not on a graph: the SIDER 4.1 terms that name a time course, split by the receptor class a compound enters at
-(section 6.2). The sums in sections 2.7 and 4 are arithmetic on published numbers and are marked as this pass's own.
+(section 6.2). The sums in sections 2.7, 3, 4 and 7 are arithmetic on published numbers
+(`receptor_plasticity_design_2026-12-05_product_and_gate_arithmetic.py`, output beside it) and are marked as this
+pass's own.
 
-**Its companion.** The item 11 pass finished the same day
-(`docs/records/2026-12/chronic_exposure_design_2026-12-05.md`, in worktree `agent-a0f343b033db06262`, not yet on
-`main` when this was written). It recommends *plateau readings*: each compound read on up to three families of steady
-states, *acute* (the slow adaptive relations held at rest), *adapted* (the registered readout) and *lowered* (the slow
-states held at their adapted values while the exposure is stepped back down). Those readings need an adaptive process
-to read, and it leaves that process to this pass. This record builds on it and does not repeat its sections on time,
-on the reading-point costs or on the accounts of tardive dyskinesia; section 10 lists where the two disagree.
+**Its companion.** The item 11 pass finished the same day and its record is on `main`
+(`docs/records/2026-12/chronic_exposure_design_2026-12-05.md`). It recommends *plateau readings*: each compound read
+on up to three families of steady states, *acute* (the slow adaptive relations held at rest), *adapted* (the
+registered readout) and *lowered* (the slow states held at their adapted values while the exposure is stepped back
+down). Those readings need an adaptive process to read, and it leaves that process to this pass. This record builds
+on it and does not repeat its sections on time, on the reading-point costs or on the accounts of tardive
+dyskinesia; section 10 lists the eight points where the two differ.
 
 ---
 
@@ -33,39 +43,50 @@ on the reading-point costs or on the accounts of tardive dyskinesia; section 10 
 1. **Receptor number does change under sustained exposure, by tens of per cent, within days to about two weeks, and
    it reverses on the same scale.** Striatal D2 binding rises 20 to 40 per cent under sustained antagonism in rat, cat
    and man (one rat study reports far more); cortical beta-adrenoceptors fall 35 to 40 per cent under desipramine
-   within 5 to 7 days and return within 7; brain mu and delta opioid receptors rise 1.9-fold by day 8 of naltrexone
-   and return in 6 days; cortical 5-HT2A binding falls about 10 per cent in young patients after 6 weeks of
-   paroxetine. Section 2 gives each with species, method and region.
+   within 5 to 7 days and return within 7; brain mu and delta opioid receptors rise 1.4- to 1.9-fold by day 8 of
+   naltrexone and return in 6 days; cortical 5-HT2A binding falls about 10 per cent in young patients after 6 weeks
+   of paroxetine. The D2 receptor's turnover, measured in two laboratories, has a half-life of 5.6 to 5.9 days.
+   Section 2 gives each with species, method and region.
 2. **The sign is not always the homeostatic one, so no default sign is safe.** D2, beta-adrenoceptors and mu/delta
    opioid receptors move against the change in their signalling. Three of the cases read do not: 5-HT2A falls under
-   antagonists as well as agonists; nicotinic binding rises under the agonist nicotine; and the serotonin transporter
-   is lost under its own inhibitors. The benzodiazepine site is disputed between two laboratories.
-3. **What drives the change is the receptor's signalling, not the compound's occupancy.** Aripiprazole, a partial
-   agonist, occupied D2 receptors and raised their number not at all where haloperidol did; desipramine lowered
-   beta-adrenoceptors it does not bind, and not after the noradrenergic terminals were removed. So the adaptive state
-   has to be driven by the propagated field at the receptor, which rules out an adaptation term at entry as the
-   general form.
-4. **Number times occupancy is a product.** A receptor population that is 80 per cent blocked and 35 per cent larger
-   signals at 0.27 of rest, not at 0.55: more receptors that are nearly all blocked rescue little. The graph's own
-   receptor nodes take the product as a sum to first order (the docstring of
-   `mechanistic_pathway_learning/graph/neurotransmission_regulation.py`), which is five times too generous at that
-   occupancy under the fractional reading of the state. This decides between the designs.
-5. **Recommendation (section 9): a receptor-amount node whose adaptive input is a curated edge from the receptor's
-   own activity, and whose effect on the receptor is a gain applied in a second pass, not an added edge.** It is
-   design 2's object read by design 1's device. It gives the three plateau families of the item 11 record with one
-   further linear solve each, keeps each pass linear in the field, holds the product exactly, and works for a
-   receptor a compound reaches only through propagation and for a gene perturbation. Edges are entered only where a
-   measurement gives the sign, with two sources a row; a receptor with no measurement gets no adaptive edge, which is
-   what the model does today.
-6. **The limits to say out loud.** (i) Number is not the whole adaptation: chronic diazepam lowered GABA sensitivity
-   with no change in binding-site number, and D2 receptors shift affinity state as well as number. (ii) Receptor
-   number is the wrong first test for tardive dyskinesia: it rises within weeks where the disorder takes months, and
-   in the one human post-mortem series read, binding did not differ between patients with and without movement
-   disorders. The design is better tested on withdrawal-emergent effects, where the measurements are direct.
-   (iii) Both the drive and the response are measured together for one receptor only (D2, in the cat), so every other
-   gain would be learned inside a bound or shared. (iv) An amount node is, in the adapted reading of a linear field,
-   proportional to its receptor across every compound, so it gives the head nothing new there; what is new comes from
-   the acute and lowered readings and from the product.
+   antagonists as well as agonists; nicotinic binding is higher in users of the agonist nicotine; and the serotonin
+   transporter is lost under its own inhibitors. The number of the benzodiazepine site and of the adenosine A1
+   receptor is disputed between laboratories.
+3. **What drives the change is the receptor's signalling, not a compound sitting on it, where the two were
+   separated, which is at two receptors.** Desipramine lowers beta-adrenoceptors it does not bind, and not after
+   the noradrenergic terminals are removed; depleting dopamine, or removing its terminals, raises D2 number, and
+   the rise comes through production with the loss rate unchanged. (The first pass also cited aripiprazole against
+   haloperidol for this; that study did not measure occupancy and is used for its ordering only, 3.3.) So for these
+   receptors the adaptive state has to be driven by the propagated field, which rules out an adaptation term at
+   entry as the general form. It is the natural form for the cases where binding itself is held to drive the
+   change (5-HT2A; the transporters).
+4. **Number times signalling is a product, and neither an added edge nor a row gain is that product.** A receptor
+   population that is 80 per cent blocked and 35 per cent larger signals at 0.27 of rest, not at 0.55: more
+   receptors that are nearly all blocked restore 9 per cent of the blockade. The graph's receptor nodes take the
+   product as a sum to first order, which is five times too generous there. A gain on the rows into the node
+   errs the other way and gives no rebound at all after stopping. The product is the two together (3.1, 4.3). All
+   of this is under the fractional reading of the state that 37f (2)'s floor at -1 implies; in logarithms, which
+   the item 11 record uses, the product is the sum, and which holds is a question for the owner (4.4).
+5. **Recommendation (section 9): a receptor-amount node, driven by a curated slow edge from the receptor's own
+   propagated activity, acting on the receptor as the product.** On the linear encoder as built that is a two-pass
+   gate with the amount read from the acute solve; under 37f the amount can be a state inside the solve. Edges now
+   for two receptors, D2 and the beta-adrenoceptors, the only ones with a sourced homeostatic sign and the drive
+   separated from binding; one exponent, learned inside D2's measured bounds (0.11 to 0.21).
+6. **The default for a node with no measurement: no adaptive edge, the amount at rest, the target listed as
+   unmeasured** (5.3). A homeostatic default would assert a direction that 3 of the 8 receptor classes read here
+   contradict, and an absent edge errs in the one direction amendment item 40 (3) already registers.
+7. **The limits to say out loud.** (i) Number is a small part of the adaptation: under the product it restores 5 to
+   10 per cent of an 80 per cent blockade, so the adapted reading will differ little from the acute one, and what
+   the design adds is almost wholly the lowered reading. D2 receptors also shift affinity state (one laboratory),
+   and at GABA_A the best-supported change is of coupling, not number. (ii) With number alone, D2 signalling is
+   above rest only below a blockade of 17 to 29 per cent: the design speaks to stopping a compound, not to reducing
+   it. (iii) It is not a model of tardive dyskinesia: number rises within one to two weeks where the disorder takes
+   months, and in the one human post-mortem series read, binding did not differ between patients with and without
+   movement disorders. (iv) No label the project holds tests it with power; the withdrawal state is measured
+   directly for four receptor classes, and those measurements are the test (section 6). (v) The rise was measured
+   against its drive for one receptor in one study. (vi) Whether a compound's entry node and the node its
+   transmitter acts on are one state in the built graph is not known here, and nothing attaches until it is
+   (section 8, measurement 1).
 
 ---
 
@@ -106,7 +127,8 @@ this pass directly.
 ## 2. What is measured
 
 Read 5 December 2026. Abstracts through the PubMed connector, each record's bibliographic fields confirmed against
-its Europe PMC record; one full text (Tadokoro et al. 2012). Every source is a journal article; none is a preprint.
+its Europe PMC record; two full texts (Tadokoro et al. 2012; Vinkers and Olivier 2012). Every source is a journal
+article; none is a preprint (section 11).
 "Number" below means the density of binding sites (Bmax or a binding potential), which is what these methods see.
 **Each row is one method in one preparation, and no two rows of different receptors share a method, so a comparison of
 magnitudes across receptors is method-dependent in the sense of the uniform-method rule and is not read as
@@ -138,7 +160,9 @@ is high and sustained: none at a continuous 60 per cent, none at a transient 80 
 behavioural form of the same finding (Turrone et al. 2003, 2005). (iv) It forms within 2 to 4 weeks and decays over
 weeks: from 35 to 20 per cent between the first and second week after stopping in the cat (two points, which if the
 decay were exponential would be a half-life of about 9 days; this pass's arithmetic), and gone by 3 months in man.
-(v) A partial agonist at the same receptor does not raise it.
+(v) In one study a partial agonist given at the same receptor did not raise it; that study took occupancy from the dose
+and did not measure it (3.3), so it shows an ordering and is not the evidence for what drives the rise. That
+evidence is the reserpine row here and the denervation row of 2.6.
 
 ### 2.2 5-HT2A under antidepressants and other compounds
 
@@ -161,8 +185,9 @@ a reading to check in the full text, which was not read.
 **What the 5-HT2A rows say.** Agonist drive lowers the number, quickly (3 days under LSD) and reversibly (gone by
 96 hours), and a reuptake inhibitor that raises serotonin does the same in young patients, by about 10 per cent.
 **Antagonists lower it too.** So 5-HT2A number is not a decreasing function of the receptor's signalling, and a
-homeostatic edge at `HTR2A` would give the wrong sign for 16 of the 110 admitted compounds of
-`configs/centrally_acting_drugs.csv` that list it, most of them antagonists there.
+homeostatic edge at `HTR2A` would give the wrong sign for every antagonist among the 16 admitted compounds (of
+110) of `configs/centrally_acting_drugs.csv` that list it (the file's columns read here do not give the action, so
+how many of the 16 are antagonists was not counted).
 
 ### 2.3 Beta-adrenoceptors
 
@@ -171,7 +196,7 @@ homeostatic edge at `HTR2A` would give the wrong sign for 16 of the 110 admitted
 | "a 35 to 40% decrease in the density of beta adrenergic receptors"; isoproterenol-stimulated cAMP down 35 to 45 per cent, EC50 unchanged; "maximal decreases being observed within 5 to 7 days"; "Within 7 days after cessation ... returned to normal"; blocked by neonatal 6-hydroxydopamine; propranolol "led to increases in maximal ISO-stimulated cAMP accumulations and beta adrenergic receptor density" | rat, cerebral cortex | [125I]iodohydroxybenzylpindolol binding; cAMP in slices | desipramine 7 to 21 days; pargyline; iprindole; propranolol | Wolfe et al. 1978 |
 | Cortical density decreased "After 1 week" and "throughout a 12-week administration period"; subcortical only "after 6 weeks"; hippocampus lowered, striatum not; alpha binding unchanged | rat | [3H]dihydroalprenolol binding | desipramine 6 mg/kg/d | Bergstrom and Kellar 1979 |
 | "By day 5 of propranolol administration the density of beta-adrenergic receptors had increased 43 +/- 4%"; after abrupt withdrawal the compound left plasma "within 24 h" and density "did not return to pretreatment level for several days"; orthostatic rise in heart rate increased "during the first 48 h after propranolol withdrawal" | human, lymphocyte membranes | [125I]iodohydroxybenzylpindolol binding | propranolol 160 mg/d, 8 days | Aarons et al. 1980 |
-| "a 50 to 56 per cent reduction in beta-receptor density, a 45 per cent reduction in maximal isoproterenol-mediated adenylate cyclase stimulation" | human, failing left ventricle, 11 against 6 | [3H]dihydroalprenolol binding | heart failure, not a compound | Bristow et al. 1982 |
+| "a 50 to 56 per cent reduction in beta-receptor density, a 45 per cent reduction in maximal isoproterenol-mediated adenylate cyclase stimulation" | human, failing left ventricle, 11 against 6 | radioligand binding (the ligand is not named in the abstract) | heart failure, not a compound | Bristow et al. 1982 |
 
 Banerjee et al. 1977 (*Nature* 268:455) and Glaubiger and Lefkowitz 1977 (*Biochem Biophys Res Commun* 78:720) are the
 first reports of the two directions; PubMed holds no abstract for either, so nothing is quoted from them and they are
