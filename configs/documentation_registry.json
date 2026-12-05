@@ -1678,6 +1678,10 @@
       "class": "draft",
       "recorded": "2026-12-05",
       "what": "the working log of the engineering pass that built the scoring of tests 2 and 3 of decision 9.162 (the input formats, loaders, scoring and run scripts for guideline distinctions and trial item effects) and checked it on synthetic inputs only; the choices 9.162 leaves open are listed as proposals for the owner; engineering only, no source read"
+    },
+    "docs/generated/treatment_guideline_distinctions_synthetic.md": {
+      "class": "generated",
+      "generator": "experiments/run_guideline_distinctions_test.py"
     }
   }
 }
