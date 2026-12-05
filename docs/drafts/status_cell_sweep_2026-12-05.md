@@ -14,8 +14,9 @@ refers to it. A claim about a build on a container's disk is checked against wha
 
 **Counts.** 101 rows checked. 21 claims in 21 rows no longer match `main`: 11 are contradicted by it (part A1) and 10
 are true as worded but leave out a later build, run or draft that a reader acting on the row would need (part A2).
-Six of the 21 also raise a question only the owner can answer, mostly who the row waits on once the fact is corrected
-(part B); one further question for the owner, on 4.12b and 8.3, comes from no stale claim. The other 80 rows hold;
+Eight of the 21 (in 9.159, 9.158, 9.35, 9.36, 9.28, 9.58, 9.134 and 9.51) also raise a question only the owner can
+answer, mostly who the row waits on once the fact is corrected: six questions, part B; one further question for the
+owner, on 4.12b and 8.3, comes from no stale claim. The other 80 rows hold;
 they are listed at the end.
 
 **How to read an entry.** Each entry gives the row id, the claim quoted, the evidence and a proposed wording. A
@@ -294,7 +295,7 @@ bottleneck is ruled nowhere on `main`. The status cells of 4.12b and 8.3 are fac
   pinned name defects rechecked against the rebuilt table".
 - **Evidence:** `d829e13d` (16 October 2026) rebuilt `drug_names.csv` from the registered v4 set (222 drugs) and made
   the dronabinol and etonogestrel pins apply only where the table holds them, the two being outside the v4 set
-  (`tests/test_drug_name_resolution.py` l.41-50). No recheck on the v5 tables of 12 November 2026 is recorded.
+  (`tests/test_drug_name_resolution.py` l.42-50). No recheck on the v5 tables of 12 November 2026 is recorded.
 - **Proposed status wording:** append "(16 October 2026: the table was rebuilt from the v4 set and the two pins
   outside it apply only where a table holds them, `d829e13d`; no recheck on the v5 tables of 12 November 2026 is
   recorded)".
