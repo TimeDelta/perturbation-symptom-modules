@@ -104,3 +104,34 @@ Appended after each step.
   same value, so no number would have changed). It now takes the planted links as an argument. The docstring's
   pointer to this log names its path. Tests and ruff pass.
 - Next: commit, then the one full run.
+
+## Step 8 (5 December 2026): the one full run, at commit e888a50
+
+- `PYTHONPATH=. python experiments/run_planted_treatment_differentiation.py --workers 4`: seeds 0 to 4, kappa 1 and
+  4, 1000 training and 1000 test perturbations, 600 nodes, 10 worlds, 57 s. Stamp at commit e888a50 (clean). Wrote
+  `docs/generated/planted_treatment_differentiation.md` and `.json`.
+- Primary reading (joint, activation_fall), pooled mean own rank over 5 worlds (chance 4.5; pooled p of 20,000 draws):
+  kappa 1: planted truth 1.00 (p 5e-05), planted 1.00, true modules 1.00, grown 2.05 (p 5e-05; 5.4 of 8 classes
+  ranked first); negative control 4.65 (p 0.68), 4.62 (0.66), 4.55 (0.57), 4.70 (0.73), no world at p <= 0.05.
+  kappa 4: planted truth 1.00, planted 1.00, true modules 1.02, grown 1.98 (p 5e-05; 5.6 of 8); negative control
+  4.85 (0.87), 4.72 (0.76), 4.45 (0.46), 5.03 (0.95), no world at p <= 0.05.
+- Other readings: mean_link is worse on the fitted heads (true modules 1.15 / 1.62 at kappa 1 / 4 with
+  activation_fall; grown 3.00 / 2.80); logit and activation_fall differ by at most 0.15. The planted arm is 1.00 under
+  every reading. Negative control pooled p 0.057 to 0.97 across every arm and reading.
+- Induces fit: test AUROC true modules 0.781 / 0.775, grown 0.701 / 0.713, planted 0.780 / 0.779 (kappa 1 / 4); grown
+  modules 65.2 / 83.0, planted recovered 1.6 / 6.0 of 8.
+- Grown arm failures are whole classes ranked 6 to 8 in some worlds (for example seed 0, classes 1 and 6 at kappa 1),
+  not a general shift.
+- Next: commit the page, the JSON and this log; run the full suite.
+
+## Step 9 (5 December 2026): the full suite
+
+- `set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider` at 0a04eb8: 3 failed, 2743 passed, 51
+  skipped (the baseline at 83d7992, before this work: 2711 passed, 51 skipped). The three failures are all in
+  `tests/test_documentation_process.py` and all from the two new pages not being registered:
+  `test_every_tracked_document_is_registered_and_every_entry_is_tracked` (names
+  `docs/drafts/planted_treatment_differentiation_build.progress.md` and
+  `docs/generated/planted_treatment_differentiation.md`), `test_the_status_page_and_the_readme_block_are_current` (the
+  regenerated status page differs only by its stamp and a "Register defects: unregistered ..." line naming the same
+  two pages; regenerated to check, then restored) and `test_the_file_index_is_current`. Left for the session that
+  registers the pages and regenerates the index pages. No study-sheet stamp test fails.
