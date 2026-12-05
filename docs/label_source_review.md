@@ -4840,3 +4840,59 @@ FDA's website policies by the footer link of accessdata.fda.gov: "Unless otherwi
 website (www.fda.gov) - both text and graphics - are not copyrighted." openFDA labels the same SPL files "Public
 Domain and CC0" while its terms say "Some data on openFDA may not be public domain, such as copies of copyrightable
 works made available to the FDA by private entities"; no warning marks the drug labelling dataset.
+
+## 49. The two pinned Human Protein Atlas downloads, verified on Fable on 4 December 2026 (decision 9.155 (4))
+
+Copied on 5 December 2026 from the record of the Fable pass of 4 December 2026,
+`docs/records/2026-12/v5_rebuild_research_2026-12-04.md`, section 1 (no page was read again for this section). Each
+page below was read on 4 December 2026 with `experiments/read_public_page.py`; the saved copies are named by the first
+16 characters of their SHA-256 in the worktree the record names. The cells these quotations support are rows 24 and 25
+of `docs/data_sources.md` (the brain-regions and cluster-type downloads). Section 47.2 holds the reading of 28 November
+2026.
+
+**The licence, for both files.** `https://www.proteinatlas.org/about/licence` (sha256
+`d42a414190930de7095e17ebc035d06e8a433df3af1fdd4d2675a7c2738e6c7e`), to which
+`https://v26.proteinatlas.org/about/licence` redirects: "The Human Protein Atlas is licensed under the Creative
+Commons Attribution 4.0 International License for all copyrightable parts of our database. Data subject to
+third-party constraints may also be included and it is the responsibility of users of the Human Protein Atlas to
+ensure that their utilization of the data does not infringe any of the rights of such third parties." The version 25
+page, still served at `https://v25.proteinatlas.org/about/licence` (sha256
+`4c9b589b90bd63fd0b1fe63ea528e7df80287ede333ab8762960742c13301678`), carries the same sentence word for word, and its
+digest is the one `docs/data_sources.md` recorded for the reading of 20 October 2026, so that reading was of the
+version 25 page and the licence did not change between the two releases.
+
+**The release.** `https://www.proteinatlas.org/about/releases` (sha256
+`2c371b785aa480c22d7818695cdb9a98c0a36b3c5e21364408ee41456db6b347`): "Protein Atlas version 26.0", "Release date:
+2026.11.11", "Ensembl version: 109"; the entry before it is "Protein Atlas version 25.1", "Release date: 2026.05.25".
+The release notes state no change of licence or terms. `https://www.proteinatlas.org/about/download` (sha256
+`75dc39a3eb19594c5695cec932e7378fc27122cff0386e1cb085fe1521f74ffc`): "The data files represented here includes data
+available in the Human Protein Atlas version 26.0."; it states no licence for any file.
+
+**The brain-regions file, its own entry.** `https://www.proteinatlas.org/humanproteome/brain/data` (sha256
+`5ce2b6a117babfd53bd6a75a348fe5299c8b2d81037a96ab81281b01240c18f5`), the entry followed by the link
+`rna_brain_region_hpa.tsv.zip`: "Transcript expression levels summarized per gene in 11 regions based on samples from
+the Human Brain Tissue Bank (HBTB; Semmelweis University, Budapest) analysed with RNA-seq on the MGI platform. [...]
+The data is based on The Human Protein Atlas version 26.0 and Ensembl version 109." The entry states no licence and no
+condition, and the data are HPA's own, so no third-party term that HPA names reaches the file.
+
+**The cluster-type file, its third-party term.** `https://www.proteinatlas.org/humanproteome/brain/cell+type/method`
+(sha256 `fedddc260c20e4f41c1a9e609401a0b1a5bffa798537e020b36ec3fd8cdc3385`): "The Single Nuclei Brain Section
+incorporates data generated externally by Siletti K et al. (2023)" and "The entire filtered snRNA-seq dataset (~3
+million nuclei) was downloaded from the CellxGene browsing tool (", linking collection
+283d65eb-dd53-496d-adb7-7570c7caa443. CELLxGENE's condition for public data,
+`https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data` (sha256
+`c7f3232c9e5301130654b05bc1bf78d0f4a45791991ce5c9670f521ed19db0d4`, unchanged since section 47.3): "If I choose to
+publish this data publicly on CELLxGENE Discover, I understand that (1) anyone will be able to access it subject to a
+CC-BY 4.0 license, meaning they can download, share, and use the data without restriction beyond providing
+attribution to the original data contributor(s)". HPA's data page,
+`https://www.proteinatlas.org/humanproteome/brain/cell+type/data` (sha256
+`4f57189d9c798f5660061096bad725211f1353283a22baadb62338f8e5bc5d54`), states no term for the per-type table. So the
+file is used under CC BY 4.0 twice: cite the Human Protein Atlas, version 26.0, and Siletti et al. 2023.
+
+**The files themselves.** Both pinned addresses served the pinned bytes again on 4 December 2026; each zip holds one
+member, with no archive or member comment, and neither file holds a licence text, a readme or a version string.
+
+**Not read**, as the record reports: the CELLxGENE collection's own record and the Siletti paper's data availability
+statement. **For the owner**, from the record's section 1.5: the pinned `rna_single_nuclei_cluster_type.tsv.zip` is
+not listed on HPA's version 26.0 data page, which documents `rna_single_nuclei_cell_type.tsv.zip` instead; the licence
+is the same for both, and which of the two is pinned is the owner's.

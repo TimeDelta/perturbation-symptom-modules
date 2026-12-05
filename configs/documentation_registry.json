@@ -1668,6 +1668,11 @@
       "class": "draft",
       "recorded": "2026-12-04",
       "what": "the working log of the engineering pass that built decision 9.155 (6) to (13): the class of each of the pinned HPA release's 48 cluster types, purkinje_neuron as option E, the classes that stay atlas-derived (their scale waiting on 9.155 (15)), the build scripts and the fetch check; the design choices it made and the pieces it stopped on; engineering only, no source interpreted"
+    },
+    "docs/drafts/v5_small_items_2026-12-05.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-05",
+      "what": "the working log of the engineering pass of 5 December 2026 on three items owed before the v5 rebuild: the HPA release 26.0 licence and version cells of docs/data_sources.md copied from the Fable record of decision 9.155 (4), counts for the build's uncounted drop sites in experiments/report_build_exclusions.py, and the status cells of decisions 9.26 and 9.132; engineering only, no source read"
     }
   }
 }

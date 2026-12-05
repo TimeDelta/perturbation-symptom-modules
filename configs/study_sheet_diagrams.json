@@ -307,7 +307,7 @@
         "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
         "decision:9.136": "b0a817453d8b8b1dde4e663962d2387a84a229cb93bf0451a8208df2584cf6ed",
         "decision:9.153": "b538aa30a176495e48b8b2c95b25aa55ce4017f7352998ac09297e6138fb7ecb",
-        "decision:9.155": "1b0b07bf455713f41f08c6404e954124149838af1d2c372c0f2c288e52159d0e",
+        "decision:9.155": "8510a82b0cbe6d941dc7d2166235722bad9725dea42c1c4360ebd27280c161b2",
         "item:37b": "52660b0e2ec9b46bce38be00dfdc960862cc8c6f5f578992d6869a0837373e4f",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37l": "7e7c1cb324abcdefd7186de2111405bf62a1d781ea9e4b75d758691ca308e973",
@@ -316,8 +316,8 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:experiments/build_cell_class_weights.py": "3b30111a36fbdb6c7ead96aa9601def513670a009d8642cdf1ef8cc92f1b3a69"
       },
-      "checked": "2026-12-04",
-      "checked_at_commit": "bba0b96",
+      "checked": "2026-12-05",
+      "checked_at_commit": "1fa8e83",
       "figure": "13b_propagation_channels_as_decided",
       "source_sha256": "6032423c7a01fd26723269a7dd399cb15c04a70d56223e5bdb0d45b1cd151c4b",
       "revision": 232
@@ -374,7 +374,7 @@
         "decision:9.112": "dc5e955db4c8126319e694344034f08d3317e6c524404b45969e6316e62fa838",
         "decision:9.113": "1b62e66f0b4de7c5cf978b03c5fece3e6f821998222d237d8d858a12e6bbadc9",
         "decision:9.129": "3eecff160c396fb2190188c2d5f2fd478a8d372da66b79e6e8ba2518c9d893cb",
-        "decision:9.132": "7c839c156dbe299c07ada01a6dc745b77f1b3bd7408a13af83b3a0f76f5849cb",
+        "decision:9.132": "54315fee4217a0182c7b3bc8c86eca46e75a13944af77070542917def9b8b3b1",
         "decision:9.118": "5842a97273cfac3059a9dcbd157626b2b7013ca4f194405572a6b87497397d2b",
         "item:37a": "df25397c0766c8479261eaecb1c4f41a2c7b59b01e30986b052216a15219087f",
         "item:37c": "d8409edfc71cfc7a98245aa72a68ef0376770f4aa0065ca5727ad1b18afdd7a2",
@@ -382,11 +382,11 @@
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "6588127296c6bbf46f9521b8e12a2ba03779048b3a993ea43130eeae31963009",
         "file:docs/item37_rulings_draft_2026-11-13.md": "6a651e9838e8da6b643a640dd43dae7a0886e4b335e3567ff236c02ed5e00674"
       },
-      "checked": "2026-12-03",
-      "checked_at_commit": "b27036c",
+      "checked": "2026-12-05",
+      "checked_at_commit": "1fa8e83",
       "figure": "15_membrane_potential_as_decided",
       "source_sha256": "4c5e67c3a81e08e8bdaa22d06e15f18b3e47cfc2e33f887e916f19460742366e",
-      "revision": 228
+      "revision": 232
     },
     "15dbd45a-f218": {
       "title": "The head reads the field through sparse modules",
