@@ -285,6 +285,8 @@ which for ANO1 alone ranges twentyfold across the literature.
 - Resting Na+ in neurons (9-10 mM) and astrocytes (10-17 mM); resting Cl- in adult cortical neurons (6-7 mM).
 - Ca2+ activation of BEST1 (141 and about 150 nM) and of RyR2 (0.22-0.26 uM by two assays in one paper).
 - GIRK's Na+ constant (27-44 mM against GtoPdb's 25-40 mM) and the Na,K-ATPase's K+ and Na+ constants as ranges.
+  A caution on GIRK: the review cites Ho and Murrell-Lagnado 1999 and GtoPdb's rows cite PMID 10085101, which was not
+  opened and may be that same paper; if so the two are one primary reached through two curators, not two sources.
 - That TTYH2/3 are not channels (two structural papers) and that NALCN's calcium is extracellular (the row, and
   GtoPdb's citation of the same paper).
 
