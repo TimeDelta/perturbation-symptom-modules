@@ -22,8 +22,8 @@
   "4.1": {
    "class": "session",
    "reason": "re-measured after item 37's build and the rebuild, before anything further is decided",
-   "row_sha256": "5e935ad26af01b1e2e43598a6d812d01161d7627c8009d2fae6a96cb2a59e718",
-   "checked": "2026-12-02"
+   "row_sha256": "6adca91a07162dd11cc0a96ccf5c9543d48dc547443a6d662c8e910106f7dd2e",
+   "checked": "2026-12-05"
   },
   "4.3": {
    "class": "session",
@@ -141,9 +141,9 @@
   },
   "9.22": {
    "class": "session",
-   "reason": "the zero-coupling count after 9.23's filter",
-   "row_sha256": "176a480d087c273ecbee89430ed0013b0e50f5edae6d790c918839bd86f6dad0",
-   "checked": "2026-12-02"
+   "reason": "the zero-coupling count retaken on the v5 rebuild and after 9.99's pass (taken on the filter's inputs on 27 Nov)",
+   "row_sha256": "277eb32a4ef13557afa2e689c8ba11da2f2c322fe5e2a77d809fd83efa43538f",
+   "checked": "2026-12-05"
   },
   "9.23": {
    "class": "record",
@@ -165,9 +165,9 @@
   },
   "9.28": {
    "class": "session",
-   "reason": "the EPAR reading (Fable) and the excluded-but-plausible stratum",
-   "row_sha256": "4f830067c88a636162402944598264a7e921a55e0d27fafb4ba389814c31b90d",
-   "checked": "2026-12-02"
+   "reason": "the excluded-but-plausible stratum; the questions of the EPAR reading of 28 Nov",
+   "row_sha256": "618bb1a838ea4186785930bcd0112174790391626245475693643cef574b3d89",
+   "checked": "2026-12-05"
   },
   "9.31": {
    "class": "session",
@@ -184,8 +184,8 @@
   "9.35": {
    "class": "session",
    "reason": "ruled 24 Nov; the amendment item, then the adversary computed on the graph of the draw",
-   "row_sha256": "35cd1b3a35a6f8ee89b24674984b19cb22d99186bb35b2ae973656e6ab725d12",
-   "checked": "2026-12-02"
+   "row_sha256": "2a620e5d82ee43ce49b88a55e97c0a60c73fc81f93e282979b3c9a85132ceecc",
+   "checked": "2026-12-05"
   },
   "9.35b": {
    "class": "record",
@@ -195,9 +195,9 @@
   },
   "9.36": {
    "class": "session",
-   "reason": "ruled 24 Nov; built with 9.35's adversary",
-   "row_sha256": "5cbcdb12d5b49061ab6017e5b97773413025d949f84609591cb1963f833c19db",
-   "checked": "2026-12-02"
+   "reason": "ruled 24 Nov; built 27 Nov, off by default; measured with 9.35's adversary on the graph of the draw",
+   "row_sha256": "35d1efe93f009f4ae780baa3a31a4cf91ed9a4a1966b56243ee45171a15793ff",
+   "checked": "2026-12-05"
   },
   "9.37": {
    "class": "record",
@@ -232,8 +232,8 @@
   "9.44": {
    "class": "session",
    "reason": "how many of the 11 drugs the rebuilt evidence table admits",
-   "row_sha256": "38978d7fb3c63933397a7e8e14455df6dc44bbab9c6a267946b7d4abe6379cc8",
-   "checked": "2026-12-02"
+   "row_sha256": "208e8fd3c86f910e498471850d300ad786b63742aaeb421fdbaa393d36c5dea6",
+   "checked": "2026-12-05"
   },
   "9.45": {
    "class": "record",
@@ -250,8 +250,8 @@
   "9.47": {
    "class": "session",
    "reason": "the pinned name defects rechecked against the rebuilt table",
-   "row_sha256": "64fa5ac59470472cb62002de82e63bfa4e386af006b05d117ba0136d03251d57",
-   "checked": "2026-12-02"
+   "row_sha256": "118ac2f79132d7b415db0ad63d5691bb385b9e884c6a7542cb211f5da4c44734",
+   "checked": "2026-12-05"
   },
   "9.48": {
    "class": "owner",
@@ -274,8 +274,8 @@
   "9.51": {
    "class": "session",
    "reason": "the rebuild",
-   "row_sha256": "19c622293a4dd674cde5174e54aef0dd24edc50a01e9672d7ead3f0c780c096a",
-   "checked": "2026-12-02"
+   "row_sha256": "f16b35fc9e8e1baf3567b46e496e2f9053b54486839af3bd0afb46ef3100debf",
+   "checked": "2026-12-05"
   },
   "9.52": {
    "class": "owner",
@@ -316,8 +316,8 @@
   "9.58": {
    "class": "session",
    "reason": "the amendment of the registered symptom list, and the literature cache per construct",
-   "row_sha256": "2402cced7a9e4c6fe210d1b7fff0bffdad6db1433ed84f6a2afbe55baf56ea26",
-   "checked": "2026-12-02"
+   "row_sha256": "7e5bdaeeb40b96e80ae46cad34633ab857b09d5ff9bd6d43377c3502f30b0b7a",
+   "checked": "2026-12-05"
   },
   "9.59": {
    "class": "owner",
@@ -454,8 +454,8 @@
   "9.88": {
    "class": "owner",
    "reason": "the four BRENDA absences beside an edge, and the sign-off on eight activator rows; (c) is also owed by a session",
-   "row_sha256": "e546fe99909340a98ed0be47ed162919ce2bee28d6a45968d69410aab38dc400",
-   "checked": "2026-12-02"
+   "row_sha256": "07e40c1d8a44c5693ffbc83d76c1629e8652198d39bf4d3c3d27509d92778fba",
+   "checked": "2026-12-05"
   },
   "9.90": {
    "class": "owner",
@@ -538,14 +538,14 @@
   "9.106": {
    "class": "owner",
    "reason": "(a) whether measurements on the 20 October build are history",
-   "row_sha256": "213e04137719b101536b88a677a67f9816c797b31d837ff3a0732a1d0f58ea39",
-   "checked": "2026-12-02"
+   "row_sha256": "b865a9598cea1a1acdb4be44fa4981aaf9b4f7a80a4cb8074e13b66976f71032",
+   "checked": "2026-12-05"
   },
   "9.107": {
    "class": "owner",
    "reason": "(a) onward on clearing-enzyme alleles",
-   "row_sha256": "2126c6330163fed54d350774a6e9d29ecc79e262697c93c5febf77050c4e40b7",
-   "checked": "2026-12-02"
+   "row_sha256": "a2d4ec10442bc6d66c03aba5583b6d4c9fe8d5c549ed1ccbf852e22fe1acfa21",
+   "checked": "2026-12-05"
   },
   "9.108": {
    "class": "owner",
@@ -586,8 +586,8 @@
   "9.117": {
    "class": "owner",
    "reason": "dextromethorphan's reading, valbenazine's identifier and targets, deutetrabenazine and sodium oxybate",
-   "row_sha256": "b469b8ed4d24b8a166bf6ee620a2b64773f16581f98393b951bc4c8c939a1434",
-   "checked": "2026-12-02"
+   "row_sha256": "735ff143504fe1dadf92e3a3ea06b6476a377d7a11513702a25618ba9f96f822",
+   "checked": "2026-12-05"
   },
   "9.118": {
    "class": "session",
@@ -610,8 +610,8 @@
   "9.121": {
    "class": "owner",
    "reason": "lisuride, aspirin, diflunisal, C1 and the wrong targets; C2 waits on the own-indication pass",
-   "row_sha256": "faa5cd4cd87078a734100cf93ed4c9212b9d28cfdc0d0d204a1686f11f1eb380",
-   "checked": "2026-12-02"
+   "row_sha256": "3ddf6f4b72a47511b6c7c864bbe3d20eaa3b44276cac47a8ec95e087eb431417",
+   "checked": "2026-12-05"
   },
   "9.122": {
    "class": "owner",
@@ -670,14 +670,14 @@
   "9.132": {
    "class": "owner",
    "reason": "the open [R n] rule of item 37 ([R 8]: ambient serotonin and the peptide receptor bands), which only you fill; the [P n] values, the records the row lists and the rebuild are also owed. [R 2], [R 3], [R 4] and [R 6] ruled 3 December 2026; the ChEMBL identifier-cache repair the row listed as owed was built 20 November 2026 (corrected 5 December 2026)",
-   "row_sha256": "54315fee4217a0182c7b3bc8c86eca46e75a13944af77070542917def9b8b3b1",
+   "row_sha256": "e237d3fed08ce53cd33f7d42cb577038b98fe7287cff58e9a2938efee5e2f47f",
    "checked": "2026-12-05"
   },
   "9.134": {
    "class": "session",
-   "reason": "the rule's place in the sourcing scripts",
-   "row_sha256": "6b68b3f936a2eb89f18c22fb520f8cd6c81fa19f23a44e3f9389a711247a10b2",
-   "checked": "2026-12-02"
+   "reason": "the owner's review of the sampler draft (28 Nov); a place for any later sampling pass",
+   "row_sha256": "cf6d502fa57b61857294c6f2ad93dbb9d292c20f088c1a2afa090054a31cdcd6",
+   "checked": "2026-12-05"
   },
   "9.135": {
    "class": "owner",
@@ -729,9 +729,9 @@
   },
   "9.153": {
    "class": "session",
-   "reason": "the pilot of item 40 (7), then the build with 37f",
-   "row_sha256": "b538aa30a176495e48b8b2c95b25aa55ce4017f7352998ac09297e6138fb7ecb",
-   "checked": "2026-12-02"
+   "reason": "the timing half of item 40 (7)'s pilot, then the build with 37f",
+   "row_sha256": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
+   "checked": "2026-12-05"
   },
   "9.154": {
    "class": "owner",
@@ -754,8 +754,8 @@
   "9.157": {
    "class": "session",
    "reason": "the root-finder build, with the amendment and settle tolerance proposed to you",
-   "row_sha256": "ef44f4346a836f6d10e5dcfe5fa6ec46517c6b39d9c29545694f75eada81c628",
-   "checked": "2026-12-02"
+   "row_sha256": "bd1f57b78838bb9292c1b925b4ae0ab55a815f345fb9c96a0f1debf497dc2686",
+   "checked": "2026-12-05"
   },
   "9.158": {
    "class": "owner",
@@ -765,9 +765,9 @@
   },
   "9.159": {
    "class": "session",
-   "reason": "the planted-checks rerun, whose worlds and arms 9.160 (11) to (13) and (16) set; then the two questions it settles",
-   "row_sha256": "9406b87e797a067b85ad478dadffc1e0e131b42ba2438dc0698442ca9b0ed28a",
-   "checked": "2026-12-04"
+   "reason": "the rerun is built, run and read (3 December 2026); the two questions it bears on, which value of a link counts and the form of a link, are open",
+   "row_sha256": "2af4a5eae3ea15c9d1f1f40e951738cb5ff5663c4205ecda2b4116623a74b756",
+   "checked": "2026-12-05"
   },
   "9.160": {
    "class": "owner",
