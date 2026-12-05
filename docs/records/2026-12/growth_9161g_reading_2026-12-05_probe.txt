@@ -1,0 +1,247 @@
+Probe of the 9.161 (g) follow-up reading, measured on 2026-12-05 at commit 587d0c29 on synthetic worlds only; 1684 s. Every number below is the probe's, not the page's. Seeds `local_peaks`, centroid admission. World seeds 0 to 2.
+Check against the page (World 1): floor alone, adopted (g) and joined regrown here differ from the page's arms (recovered, modules, largest, spurious of two or more) in 0 of 324 world-arms.
+Check against the page (near-copy): floor alone, adopted (g) and joined regrown here differ from the page's arms (recovered, modules, largest, spurious of two or more) in 0 of 243 world-arms.
+
+==== WORLD 1 ====
+
+WORLD 1, c = 0.0; 36 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean | resample agreement modules / planted
+  floor_alone       6.08 (2.95) | 0.96 | 0.78 |   7.0 |   10.3 |   0.1 | 0.69 | 1.000 |  0.0
+  adopted_g         6.08 (2.95) | 0.96 | 0.78 |   7.0 |   10.3 |   0.1 | 0.69 | 1.000 |  0.0
+  joined            6.08 (2.95) | 0.96 | 0.78 |   7.0 |   10.3 |   0.1 | 0.69 | 1.000 |  0.0 | 0.71 / 0.71
+  n_over_r_alone    6.08 (2.95) | 0.96 | 0.78 |   7.0 |   10.3 |   0.1 | 0.69 | 1.000 |  0.0 | 0.71 / 0.71
+  composed          6.08 (2.95) | 0.96 | 0.78 |   7.0 |   10.3 |   0.1 | 0.69 | 1.000 |  0.0 | 0.71 / 0.71
+  composed: branches {'within_threshold': 36}; removed [0]
+  composed minus joined: mean +0.00; more / same / fewer in 0 / 36 / 0 of 36
+  composed minus adopted_g: mean +0.00; more / same / fewer in 0 / 36 / 0 of 36
+  composed minus floor_alone: mean +0.00; more / same / fewer in 0 / 36 / 0 of 36
+  n_over_r_alone minus floor_alone: mean +0.00; more / same / fewer in 0 / 36 / 0 of 36
+  n_over_r_alone minus joined: mean +0.00; more / same / fewer in 0 / 36 / 0 of 36
+  composed on the resamples: branches {'n_over_ratio': 180}; removed 0 to 0 (mean 0.00); floor's columns as a share of n 0.37 to 0.63 (mean 0.50)
+
+WORLD 1, c = 0.5; 36 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean | resample agreement modules / planted
+  floor_alone       2.11 (2.70) | 0.45 | 0.77 |  48.2 |  250.3 |  14.5 | 0.54 | 1.000 |  0.0
+  adopted_g         6.25 (2.82) | 0.96 | 0.80 |   7.8 |   11.9 |   0.4 | 0.67 | 1.000 |  4.8
+  joined            6.25 (2.82) | 0.96 | 0.80 |   7.8 |   11.9 |   0.4 | 0.67 | 1.000 |  4.8 | 0.72 / 0.70
+  n_over_r_alone    2.89 (3.32) | 0.97 | 0.39 |   4.4 |    5.8 |   0.1 | 0.04 | 0.180 |  0.0 | 0.72 / 0.70
+  composed          6.25 (2.82) | 0.96 | 0.80 |   7.8 |   11.9 |   0.4 | 0.67 | 1.000 |  4.8 | 0.67 / 0.69
+  composed: branches {'removed': 36}; removed [4, 5]
+  composed minus joined: mean +0.00; more / same / fewer in 0 / 36 / 0 of 36
+  composed minus adopted_g: mean +0.00; more / same / fewer in 0 / 36 / 0 of 36
+  composed minus floor_alone: mean +4.14; more / same / fewer in 28 / 5 / 3 of 36
+  n_over_r_alone minus floor_alone: mean +0.78; more / same / fewer in 13 / 14 / 9 of 36
+  n_over_r_alone minus joined: mean -3.36; more / same / fewer in 1 / 9 / 26 of 36
+  composed on the resamples: branches {'removed_then_n_over_ratio': 179, 'n_over_ratio': 1}; removed 0 to 5 (mean 4.43); floor's columns as a share of n 0.25 to 0.53 (mean 0.46)
+
+WORLD 1, c = 0.9; 36 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean | resample agreement modules / planted
+  floor_alone       0.83 (1.87) | 0.23 | 0.79 |  64.2 |  371.2 |  13.4 | 0.64 | 1.000 |  0.0
+  adopted_g         6.22 (2.89) | 0.94 | 0.78 |   7.2 |   11.4 |   0.2 | 0.65 | 1.000 |  5.0
+  joined            6.22 (2.89) | 0.94 | 0.78 |   7.2 |   11.4 |   0.2 | 0.65 | 1.000 |  5.0 | 0.79 / 0.80
+  n_over_r_alone    0.03 (0.17) | 0.97 | 0.11 |   0.6 |    1.5 |   0.0 | 0.01 | 0.058 |  0.0 | 0.79 / 0.80
+  composed          6.22 (2.89) | 0.94 | 0.78 |   7.2 |   11.4 |   0.2 | 0.65 | 1.000 |  5.0 | 0.70 / 0.70
+  composed: branches {'removed': 36}; removed [5]
+  composed minus joined: mean +0.00; more / same / fewer in 0 / 36 / 0 of 36
+  composed minus adopted_g: mean +0.00; more / same / fewer in 0 / 36 / 0 of 36
+  composed minus floor_alone: mean +5.39; more / same / fewer in 30 / 5 / 1 of 36
+  n_over_r_alone minus floor_alone: mean -0.81; more / same / fewer in 1 / 27 / 8 of 36
+  n_over_r_alone minus joined: mean -6.19; more / same / fewer in 0 / 4 / 32 of 36
+  composed on the resamples: branches {'removed_then_n_over_ratio': 180}; removed 5 to 5 (mean 5.00); floor's columns as a share of n 0.32 to 0.55 (mean 0.46)
+
+-- WORLD 1 by c and n: recovered of 8 / spurious of two or more, for floor_alone; adopted_g; joined; n_over_r_alone; composed
+  c 0.0 n 30: 3.56 / 0.2; 3.56 / 0.2; 3.56 / 0.2; 3.56 / 0.2; 3.56 / 0.2
+  c 0.0 n 100: 5.56 / 0.0; 5.56 / 0.0; 5.56 / 0.0; 5.56 / 0.0; 5.56 / 0.0
+  c 0.0 n 300: 7.56 / 0.2; 7.56 / 0.2; 7.56 / 0.2; 7.56 / 0.2; 7.56 / 0.2
+  c 0.0 n 1000: 7.67 / 0.1; 7.67 / 0.1; 7.67 / 0.1; 7.67 / 0.1; 7.67 / 0.1
+  c 0.5 n 30: 3.56 / 10.6; 3.56 / 1.6; 3.56 / 1.6; 2.33 / 0.2; 3.56 / 1.6
+  c 0.5 n 100: 4.00 / 37.1; 6.11 / 0.1; 6.11 / 0.1; 2.89 / 0.0; 6.11 / 0.1
+  c 0.5 n 300: 0.78 / 9.9; 8.00 / 0.0; 8.00 / 0.0; 2.89 / 0.0; 8.00 / 0.0
+  c 0.5 n 1000: 0.11 / 0.3; 7.33 / 0.0; 7.33 / 0.0; 3.44 / 0.1; 7.33 / 0.0
+  c 0.9 n 30: 3.11 / 39.2; 3.89 / 0.3; 3.89 / 0.3; 0.00 / 0.0; 3.89 / 0.3
+  c 0.9 n 100: 0.22 / 13.8; 5.44 / 0.2; 5.44 / 0.2; 0.00 / 0.0; 5.44 / 0.2
+  c 0.9 n 300: 0.00 / 0.7; 7.78 / 0.1; 7.78 / 0.1; 0.00 / 0.0; 7.78 / 0.1
+  c 0.9 n 1000: 0.00 / 0.0; 7.78 / 0.0; 7.78 / 0.0; 0.11 / 0.0; 7.78 / 0.0
+
+==== NEAR-COPY WORLDS (exact copies, 4 of each distinct column) ====
+
+NEAR-COPY WORLDS (exact copies, 4 of each distinct column), c = 0.0; 27 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean
+  floor_alone       6.15 (1.85) | 0.80 | 0.88 |  32.6 |   19.8 |  23.7 | 0.81 | 1.000 |  0.0
+  adopted_g         2.96 (2.28) | 0.75 | 0.53 |  46.1 |   19.8 |  32.7 | 0.35 | 1.000 | 12.0
+  joined            5.19 (3.33) | 0.97 | 0.66 |   6.4 |    8.8 |   0.1 | 0.46 | 0.245 |  0.0
+  n_over_r_alone    5.19 (3.33) | 0.97 | 0.66 |   6.4 |    8.8 |   0.1 | 0.46 | 0.245 |  0.0
+  composed          5.19 (3.33) | 0.97 | 0.66 |   6.4 |    8.8 |   0.1 | 0.46 | 0.245 |  0.0
+  composed: branches {'n_over_ratio': 27}; removed [0]
+  composed minus joined: mean +0.00; more / same / fewer in 0 / 27 / 0 of 27
+  composed minus adopted_g: mean +2.22; more / same / fewer in 18 / 5 / 4 of 27
+  composed minus floor_alone: mean -0.96; more / same / fewer in 10 / 5 / 12 of 27
+  n_over_r_alone minus floor_alone: mean -0.96; more / same / fewer in 10 / 5 / 12 of 27
+  n_over_r_alone minus joined: mean +0.00; more / same / fewer in 0 / 27 / 0 of 27
+
+NEAR-COPY WORLDS (exact copies, 4 of each distinct column), c = 0.5; 27 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean
+  floor_alone       1.07 (1.71) | 0.20 | 0.87 |  60.5 |  391.9 |  14.4 | 0.72 | 1.000 |  0.0
+  adopted_g         3.33 (1.75) | 0.68 | 0.67 |  46.0 |   30.6 |  33.0 | 0.46 | 1.000 | 12.0
+  joined            2.33 (2.90) | 0.99 | 0.33 |   3.8 |    5.4 |   0.1 | 0.17 | 0.065 |  0.0
+  n_over_r_alone    2.33 (2.90) | 0.99 | 0.33 |   3.8 |    5.4 |   0.1 | 0.17 | 0.065 |  0.0
+  composed          5.07 (3.35) | 0.97 | 0.62 |   6.3 |    8.6 |   0.3 | 0.33 | 0.209 |  4.6
+  composed: branches {'removed_then_n_over_ratio': 27}; removed [3, 4, 5]
+  composed minus joined: mean +2.74; more / same / fewer in 21 / 6 / 0 of 27
+  composed minus adopted_g: mean +1.74; more / same / fewer in 17 / 4 / 6 of 27
+  composed minus floor_alone: mean +4.00; more / same / fewer in 20 / 2 / 5 of 27
+  n_over_r_alone minus floor_alone: mean +1.26; more / same / fewer in 12 / 10 / 5 of 27
+  n_over_r_alone minus joined: mean +0.00; more / same / fewer in 0 / 27 / 0 of 27
+
+NEAR-COPY WORLDS (exact copies, 4 of each distinct column), c = 0.9; 27 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean
+  floor_alone       0.11 (0.32) | 0.07 | 0.91 |  63.0 |  496.0 |   3.7 | 0.87 | 1.000 |  0.0
+  adopted_g         4.26 (1.95) | 0.68 | 0.76 |  45.0 |   28.8 |  32.1 | 0.54 | 1.000 | 12.0
+  joined            0.00 (0.00) | 1.00 | 0.11 |   0.5 |    1.3 |   0.0 | 0.02 | 0.022 |  0.0
+  n_over_r_alone    0.00 (0.00) | 1.00 | 0.11 |   0.5 |    1.3 |   0.0 | 0.02 | 0.022 |  0.0
+  composed          5.00 (3.66) | 0.99 | 0.64 |   6.2 |    8.1 |   0.2 | 0.43 | 0.218 |  5.0
+  composed: branches {'removed_then_n_over_ratio': 27}; removed [5]
+  composed minus joined: mean +5.00; more / same / fewer in 18 / 9 / 0 of 27
+  composed minus adopted_g: mean +0.74; more / same / fewer in 15 / 3 / 9 of 27
+  composed minus floor_alone: mean +4.89; more / same / fewer in 18 / 7 / 2 of 27
+  n_over_r_alone minus floor_alone: mean -0.11; more / same / fewer in 0 / 24 / 3 of 27
+  n_over_r_alone minus joined: mean +0.00; more / same / fewer in 0 / 27 / 0 of 27
+
+-- NEAR-COPY WORLDS (exact copies, 4 of each distinct column) by c and n: recovered of 8 / spurious of two or more, for floor_alone; adopted_g; joined; n_over_r_alone; composed
+  c 0.0 n 100: 5.11 / 22.4; 1.56 / 42.7; 3.22 / 0.1; 3.22 / 0.1; 3.22 / 0.1
+  c 0.0 n 300: 6.89 / 23.8; 4.78 / 31.3; 5.22 / 0.0; 5.22 / 0.0; 5.22 / 0.0
+  c 0.0 n 1000: 6.44 / 24.8; 2.56 / 24.0; 7.11 / 0.1; 7.11 / 0.1; 7.11 / 0.1
+  c 0.5 n 100: 3.00 / 34.3; 1.89 / 43.7; 1.78 / 0.1; 1.78 / 0.1; 2.56 / 0.2
+  c 0.5 n 300: 0.22 / 8.8; 4.78 / 29.2; 2.56 / 0.2; 2.56 / 0.2; 5.44 / 0.3
+  c 0.5 n 1000: 0.00 / 0.1; 3.33 / 26.2; 2.67 / 0.1; 2.67 / 0.1; 7.22 / 0.2
+  c 0.9 n 100: 0.33 / 10.8; 2.11 / 41.9; 0.00 / 0.0; 0.00 / 0.0; 2.56 / 0.2
+  c 0.9 n 300: 0.00 / 0.3; 5.00 / 28.3; 0.00 / 0.0; 0.00 / 0.0; 5.11 / 0.2
+  c 0.9 n 1000: 0.00 / 0.0; 5.67 / 26.1; 0.00 / 0.0; 0.00 / 0.0; 7.33 / 0.1
+
+-- near-copy, composed: the floor's columns against the distinct columns n / 4 (ratio), by c
+  c 0.0: 0.947 to 0.997, mean 0.978
+  c 0.5: 0.636 to 0.972, mean 0.838
+  c 0.9: 0.742 to 0.977, mean 0.873
+
+==== CLASS-CORRELATED COLUMNS (blocks of 4, correlation rho with the block's first column; not copies) ====
+
+class-correlated, c = 0.0, rho = 0.5; 27 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean
+  floor_alone       7.00 (2.34) | 0.96 | 0.88 |   9.1 |   11.7 |   1.3 | 0.80 | 1.000 |  0.0
+  adopted_g         3.07 (3.06) | 0.96 | 0.42 |   7.0 |    6.8 |   1.2 | 0.35 | 1.000 | 12.0
+  joined            6.81 (2.56) | 0.98 | 0.85 |   7.7 |   10.4 |   0.1 | 0.70 | 0.678 |  0.0
+  n_over_r_alone    6.81 (2.56) | 0.98 | 0.85 |   7.7 |   10.4 |   0.1 | 0.70 | 0.678 |  0.0
+  composed          6.81 (2.56) | 0.98 | 0.85 |   7.7 |   10.4 |   0.1 | 0.70 | 0.678 |  0.0
+  R_0 1.45 to 1.51 (mean 1.48); for independent columns the block structure alone gives 1 + 1.5 rho^2 + 1.5 rho^4 = 1.47
+  lowest R_k over k = 0..12: 1.30 to 1.50
+  branches: {'joined': {'fell_back_limit': 27}, 'composed': {'n_over_ratio': 27}}
+  composed minus joined: mean +0.00; more / same / fewer in 0 / 27 / 0 of 27
+  composed minus adopted_g: mean +3.74; more / same / fewer in 22 / 5 / 0 of 27
+  composed minus floor_alone: mean -0.19; more / same / fewer in 0 / 23 / 4 of 27
+  joined minus floor_alone: mean -0.19; more / same / fewer in 0 / 23 / 4 of 27
+
+class-correlated, c = 0.0, rho = 0.7; 27 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean
+  floor_alone       7.07 (2.13) | 0.94 | 0.89 |  14.1 |   13.4 |   6.0 | 0.80 | 1.000 |  0.0
+  adopted_g         3.96 (3.01) | 0.94 | 0.52 |  14.2 |    9.2 |   6.6 | 0.46 | 1.000 | 12.0
+  joined            6.56 (2.65) | 0.99 | 0.81 |   7.4 |    9.8 |   0.1 | 0.59 | 0.474 |  0.0
+  n_over_r_alone    6.56 (2.65) | 0.99 | 0.81 |   7.4 |    9.8 |   0.1 | 0.59 | 0.474 |  0.0
+  composed          6.56 (2.65) | 0.99 | 0.81 |   7.4 |    9.8 |   0.1 | 0.59 | 0.474 |  0.0
+  R_0 2.07 to 2.14 (mean 2.11); for independent columns the block structure alone gives 1 + 1.5 rho^2 + 1.5 rho^4 = 2.10
+  lowest R_k over k = 0..12: 1.97 to 2.13
+  branches: {'joined': {'fell_back_limit': 27}, 'composed': {'n_over_ratio': 27}}
+  composed minus joined: mean +0.00; more / same / fewer in 0 / 27 / 0 of 27
+  composed minus adopted_g: mean +2.59; more / same / fewer in 17 / 9 / 1 of 27
+  composed minus floor_alone: mean -0.52; more / same / fewer in 1 / 18 / 8 of 27
+  joined minus floor_alone: mean -0.52; more / same / fewer in 1 / 18 / 8 of 27
+
+class-correlated, c = 0.0, rho = 0.9; 27 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean
+  floor_alone       6.52 (1.91) | 0.86 | 0.87 |  22.9 |   16.0 |  14.5 | 0.81 | 1.000 |  0.0
+  adopted_g         3.74 (2.70) | 0.85 | 0.53 |  32.8 |   13.6 |  22.2 | 0.30 | 1.000 | 12.0
+  joined            5.59 (3.04) | 0.98 | 0.71 |   7.0 |    9.1 |   0.1 | 0.54 | 0.308 |  0.0
+  n_over_r_alone    5.59 (3.04) | 0.98 | 0.71 |   7.0 |    9.1 |   0.1 | 0.54 | 0.308 |  0.0
+  composed          5.59 (3.04) | 0.98 | 0.71 |   7.0 |    9.1 |   0.1 | 0.54 | 0.308 |  0.0
+  R_0 3.18 to 3.30 (mean 3.25); for independent columns the block structure alone gives 1 + 1.5 rho^2 + 1.5 rho^4 = 3.20
+  lowest R_k over k = 0..12: 3.18 to 3.30
+  branches: {'joined': {'fell_back_limit': 27}, 'composed': {'n_over_ratio': 27}}
+  composed minus joined: mean +0.00; more / same / fewer in 0 / 27 / 0 of 27
+  composed minus adopted_g: mean +1.85; more / same / fewer in 17 / 5 / 5 of 27
+  composed minus floor_alone: mean -0.93; more / same / fewer in 7 / 9 / 11 of 27
+  joined minus floor_alone: mean -0.93; more / same / fewer in 7 / 9 / 11 of 27
+
+class-correlated, c = 0.5, rho = 0.5; 27 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean
+  floor_alone       1.56 (2.12) | 0.28 | 0.84 |  58.8 |  340.5 |  15.0 | 0.67 | 1.000 |  0.0
+  adopted_g         4.11 (2.52) | 0.91 | 0.58 |   8.4 |   14.3 |   1.5 | 0.39 | 1.000 | 12.0
+  joined            3.00 (3.35) | 0.97 | 0.41 |   4.6 |    5.8 |   0.0 | 0.06 | 0.087 |  0.0
+  n_over_r_alone    3.00 (3.35) | 0.97 | 0.41 |   4.6 |    5.8 |   0.0 | 0.06 | 0.087 |  0.0
+  composed          6.59 (2.52) | 0.97 | 0.83 |   7.5 |   11.0 |   0.1 | 0.72 | 0.653 |  5.0
+  R_0 5.48 to 50.43 (mean 22.35); for independent columns the block structure alone gives 1 + 1.5 rho^2 + 1.5 rho^4 = 1.47
+  lowest R_k over k = 0..12: 1.34 to 1.58
+  branches: {'joined': {'fell_back_limit': 27}, 'composed': {'removed_then_n_over_ratio': 27}}
+  composed minus joined: mean +3.59; more / same / fewer in 20 / 7 / 0 of 27
+  composed minus adopted_g: mean +2.48; more / same / fewer in 18 / 3 / 6 of 27
+  composed minus floor_alone: mean +5.04; more / same / fewer in 24 / 1 / 2 of 27
+  joined minus floor_alone: mean +1.44; more / same / fewer in 13 / 8 / 6 of 27
+
+class-correlated, c = 0.5, rho = 0.7; 27 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean
+  floor_alone       1.37 (1.92) | 0.27 | 0.84 |  60.5 |  356.3 |  15.4 | 0.69 | 1.000 |  0.0
+  adopted_g         4.78 (2.29) | 0.87 | 0.65 |  14.9 |   15.2 |   6.8 | 0.44 | 1.000 | 12.0
+  joined            2.89 (3.26) | 0.97 | 0.40 |   4.5 |    5.6 |   0.0 | 0.06 | 0.080 |  0.0
+  n_over_r_alone    2.89 (3.26) | 0.97 | 0.40 |   4.5 |    5.6 |   0.0 | 0.06 | 0.080 |  0.0
+  composed          6.22 (2.72) | 0.98 | 0.78 |   7.1 |   10.4 |   0.1 | 0.59 | 0.457 |  5.0
+  R_0 6.12 to 51.50 (mean 22.98); for independent columns the block structure alone gives 1 + 1.5 rho^2 + 1.5 rho^4 = 2.10
+  lowest R_k over k = 0..12: 1.96 to 2.24
+  branches: {'joined': {'fell_back_limit': 27}, 'composed': {'removed_then_n_over_ratio': 27}}
+  composed minus joined: mean +3.33; more / same / fewer in 22 / 5 / 0 of 27
+  composed minus adopted_g: mean +1.44; more / same / fewer in 17 / 3 / 7 of 27
+  composed minus floor_alone: mean +4.85; more / same / fewer in 23 / 2 / 2 of 27
+  joined minus floor_alone: mean +1.52; more / same / fewer in 14 / 6 / 7 of 27
+
+class-correlated, c = 0.5, rho = 0.9; 27 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean
+  floor_alone       1.22 (1.74) | 0.24 | 0.84 |  60.7 |  367.7 |  14.8 | 0.69 | 1.000 |  0.0
+  adopted_g         4.56 (2.19) | 0.78 | 0.68 |  32.4 |   20.0 |  22.7 | 0.46 | 1.000 | 12.0
+  joined            2.74 (3.17) | 0.96 | 0.38 |   4.4 |    5.5 |   0.0 | 0.04 | 0.071 |  0.0
+  n_over_r_alone    2.74 (3.17) | 0.96 | 0.38 |   4.4 |    5.5 |   0.0 | 0.04 | 0.071 |  0.0
+  composed          5.52 (3.24) | 0.98 | 0.69 |   6.7 |    9.0 |   0.1 | 0.52 | 0.278 |  4.7
+  R_0 7.20 to 52.80 (mean 24.14); for independent columns the block structure alone gives 1 + 1.5 rho^2 + 1.5 rho^4 = 3.20
+  lowest R_k over k = 0..12: 3.26 to 3.66
+  branches: {'joined': {'fell_back_limit': 27}, 'composed': {'removed_then_n_over_ratio': 27}}
+  composed minus joined: mean +2.78; more / same / fewer in 20 / 7 / 0 of 27
+  composed minus adopted_g: mean +0.96; more / same / fewer in 14 / 4 / 9 of 27
+  composed minus floor_alone: mean +4.30; more / same / fewer in 20 / 1 / 6 of 27
+  joined minus floor_alone: mean +1.52; more / same / fewer in 14 / 7 / 6 of 27
+
+==== WORLD 2 (18 worlds) ====
+  seed kappa P | zero share | median squared cosine | R_0 (Gaussian reference) | R (permuted reference) | on the scaled response x: R_0 | R (permuted reference) | 4 copies of each column: R_0 | R (permuted reference)
+  0 1.0 300 | 0.531 | 5.98e-06 | 0.00393 | 0.408 | 0.404 | 0.688 | 0.01577 | 0.143
+  1 1.0 300 | 0.434 | 7.25e-06 | 0.00476 | 0.468 | 0.456 | 0.763 | 0.01911 | 0.179
+  2 1.0 300 | 0.522 | 6.55e-06 | 0.00430 | 0.467 | 0.441 | 0.763 | 0.01726 | 0.163
+  0 1.0 1000 | 0.531 | 8.89e-06 | 0.01952 | 0.489 | 0.750 | 0.857 | 0.07816 | 0.407
+  1 1.0 1000 | 0.431 | 9.47e-06 | 0.02078 | 0.510 | 0.778 | 0.876 | 0.08319 | 0.429
+  2 1.0 1000 | 0.523 | 9.88e-06 | 0.02169 | 0.508 | 0.772 | 0.879 | 0.08686 | 0.429
+  0 2.0 300 | 0.530 | 4.00e-07 | 0.00026 | 0.283 | 0.109 | 0.464 | 0.00105 | 0.038
+  1 2.0 300 | 0.432 | 1.26e-06 | 0.00083 | 0.378 | 0.204 | 0.592 | 0.00332 | 0.078
+  2 2.0 300 | 0.520 | 6.45e-07 | 0.00042 | 0.350 | 0.144 | 0.556 | 0.00170 | 0.052
+  0 2.0 1000 | 0.530 | 1.01e-06 | 0.00221 | 0.392 | 0.463 | 0.682 | 0.00886 | 0.142
+  1 2.0 1000 | 0.429 | 2.19e-06 | 0.00480 | 0.426 | 0.557 | 0.734 | 0.01921 | 0.214
+  2 2.0 1000 | 0.522 | 1.42e-06 | 0.00312 | 0.421 | 0.509 | 0.718 | 0.01247 | 0.170
+  0 4.0 300 | 0.530 | 1.65e-08 | 0.00001 | 0.185 | 0.014 | 0.318 | 0.00004 | 0.008
+  1 4.0 300 | 0.432 | 5.69e-08 | 0.00004 | 0.258 | 0.030 | 0.402 | 0.00015 | 0.018
+  2 4.0 300 | 0.519 | 2.97e-08 | 0.00002 | 0.237 | 0.020 | 0.389 | 0.00008 | 0.012
+  0 4.0 1000 | 0.530 | 7.67e-08 | 0.00017 | 0.325 | 0.223 | 0.543 | 0.00067 | 0.040
+  1 4.0 1000 | 0.429 | 1.59e-07 | 0.00035 | 0.341 | 0.274 | 0.566 | 0.00140 | 0.058
+  2 4.0 1000 | 0.521 | 1.07e-07 | 0.00023 | 0.342 | 0.248 | 0.565 | 0.00094 | 0.048
+  zero_share: 0.42898 to 0.53119, mean 0.49419
+  ratio_0: 0.00001 to 0.02169, mean 0.00486
+  ratio_permuted_reference: 0.18514 to 0.51013, mean 0.37713
+  scaled_response_ratio_0: 0.01358 to 0.77804, mean 0.35529
+  scaled_response_ratio_permuted_reference: 0.31844 to 0.87946, mean 0.63077
+  repeated_ratio_0: 0.00004 to 0.08686, mean 0.01946
+  repeated_ratio_permuted_reference: 0.00788 to 0.42898, mean 0.14592
+
+World 2, the distinct columns; 18 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean
+  floor_alone       4.06 (1.98) | 0.63 | 0.66 |  73.0 |   21.3 |  49.1 | 0.19 | 1.000 |  0.0
+  joined            4.06 (1.98) | 0.63 | 0.66 |  73.0 |   21.3 |  49.1 | 0.19 | 1.000 |  0.0
+  composed          4.06 (1.98) | 0.63 | 0.66 |  73.0 |   21.3 |  49.1 | 0.19 | 1.000 |  0.0
+
+World 2, every column repeated 4 times (n = 4 P); 18 worlds; recovered of 8, mean (sd over the worlds) | precision | recall | modules of two or more | largest | spurious of two or more | shared node in both | floor's columns as a share of n, mean | removed, mean
+  floor_alone       2.11 (2.27) | 0.39 | 0.85 |  69.9 |   67.3 |  33.1 | 0.47 | 1.000 |  0.0
+  joined            2.11 (2.27) | 0.39 | 0.85 |  69.9 |   67.3 |  33.1 | 0.47 | 1.000 |  0.0
+  composed          2.11 (2.27) | 0.39 | 0.85 |  69.9 |   67.3 |  33.1 | 0.47 | 1.000 |  0.0
+  branches on the repeated columns: {'joined': {'within_threshold': 18}, 'composed': {'within_threshold': 18}}
+  floor alone, repeated minus distinct, recovered: mean -1.94; more / same / fewer in 0 / 3 / 15 of 18
+  floor alone, repeated minus distinct, precision: mean -0.24; higher in 0, lower in 18 of 18
+  floor alone, repeated minus distinct, spurious_of_two_or_more: mean -16.00; higher in 5, lower in 13 of 18
+  floor alone, repeated minus distinct, modules_of_two_or_more: mean -3.11; higher in 6, lower in 12 of 18

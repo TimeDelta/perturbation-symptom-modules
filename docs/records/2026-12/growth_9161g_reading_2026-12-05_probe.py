@@ -30,9 +30,14 @@ Growth is the centroid admission of 9.158 (8) with `local_peaks` seeds only. The
 (`remove_to_limit`, 1.25) and `joined` (`n_over_ratio`, test `limit`, 1.25) are grown again here so that the probe can
 be checked against the page world by world (the check is printed).
 
-Run from the checkout's root (about 10 minutes on 4 workers):
+Run from the checkout's root (1,684 s on 4 workers on 5 December 2026, on a machine other sessions were loading):
 
     PYTHONPATH=. python docs/records/2026-12/growth_9161g_reading_2026-12-05_probe.py
+
+With `--fresh` the World 1, near-copy and class-correlated worlds are built for seeds 3 to 5 instead, which the page
+does not hold and which no run had built when the `composed` rule above was worded (it was worded after reading the
+page's R_k on seeds 0 to 2); no resamples, no World 2, no check against the page; output
+growth_9161g_reading_2026-12-05_probe_fresh_seeds.json. `--report` prints the tables again from a saved JSON.
 """
 from __future__ import annotations
 
@@ -244,9 +249,10 @@ def paired(runs: list[dict], first: str, second: str) -> str:
             f"{sum(d > 0 for d in differences)} / {sum(d == 0 for d in differences)} / {sum(d < 0 for d in differences)} of {len(runs)}")
 
 
-def report(records: list[dict], commit: str, seconds: float) -> None:
+def report(records: list[dict], commit: str, seconds: float, fresh: bool = False) -> None:
     print(f"Probe of the 9.161 (g) follow-up reading, measured on 2026-12-05 at commit {commit} on synthetic worlds only; "
-          f"{seconds:.0f} s. Every number below is the probe's, not the page's. Seeds `local_peaks`, centroid admission.")
+          f"{seconds:.0f} s. Every number below is the probe's, not the page's. Seeds `local_peaks`, centroid admission."
+          + (" World seeds 3 to 5 (fresh: not on the page, built after the `composed` rule was worded)." if fresh else " World seeds 0 to 2."))
     first = [run for run in records if run["family"] == "world1"]
     copies = [run for run in records if run["family"] == "near_copy"]
     classes = [run for run in records if run["family"] == "class_correlated"]
@@ -254,7 +260,7 @@ def report(records: list[dict], commit: str, seconds: float) -> None:
 
     page = json.loads(PAGE.read_text())
     names = {"floor_alone": None, "adopted_g": "remove_to_limit, threshold 1.25", "joined": "n_over_ratio, test limit, threshold 1.25"}
-    for label, runs, page_runs in (("World 1", first, page["world1_runs"]), ("near-copy", copies, page["world1_copy_runs"])):
+    for label, runs, page_runs in (() if fresh else (("World 1", first, page["world1_runs"]), ("near-copy", copies, page["world1_copy_runs"]))):
         index = {(run["seed"], run["noise"], run["columns"], run["column_correlation"]): run for run in page_runs}
         mismatches = 0
         for run in runs:
@@ -328,6 +334,8 @@ def report(records: list[dict], commit: str, seconds: float) -> None:
             for first_name, second_name in (("composed", "joined"), ("composed", "adopted_g"), ("composed", "floor_alone"), ("joined", "floor_alone")):
                 print(paired(cell, first_name, second_name))
 
+    if not second:
+        return
     print("\n==== WORLD 2 (18 worlds) ====")
     print("  seed kappa P | zero share | median squared cosine | R_0 (Gaussian reference) | R (permuted reference) | "
           "on the scaled response x: R_0 | R (permuted reference) | 4 copies of each column: R_0 | R (permuted reference)")
@@ -365,17 +373,21 @@ def report(records: list[dict], commit: str, seconds: float) -> None:
 
 
 def main() -> None:
+    fresh = "--fresh" in sys.argv
+    output = OUTPUT.with_name(OUTPUT.stem + "_fresh_seeds.json") if fresh else OUTPUT
+    seeds = (3, 4, 5) if fresh else SEEDS
     if "--report" in sys.argv:  # print the tables again from the saved JSON
-        saved = json.loads(OUTPUT.read_text())
-        report(saved["records"], saved["commit"], saved["seconds"])
+        saved = json.loads(output.read_text())
+        report(saved["records"], saved["commit"], saved["seconds"], fresh)
         return
     commit = subprocess.run(["git", "rev-parse", "--short=8", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-    jobs = [("world2", seed, kappa, num_training) for num_training in (1000, 300) for kappa in (1.0, 2.0, 4.0) for seed in SEEDS]
+    jobs = [] if fresh else [("world2", seed, kappa, num_training) for num_training in (1000, 300) for kappa in (1.0, 2.0, 4.0)
+                             for seed in seeds]
     for num_columns in (1000, 300, 100, 30):
         for correlation in CORRELATIONS:
             for noise in NOISES:
-                for seed in SEEDS:
-                    jobs.append(("world1", seed, noise, num_columns, correlation, None, True))
+                for seed in seeds:
+                    jobs.append(("world1", seed, noise, num_columns, correlation, None, not fresh))
                     if num_columns >= 100:
                         jobs.append(("near_copy", seed, noise, num_columns, correlation, None, False))
                         if correlation < 0.9:
@@ -388,9 +400,10 @@ def main() -> None:
             if count % 50 == 0:
                 print(f"{count} of {len(jobs)} jobs, {time.time() - started:.0f} s", file=sys.stderr, flush=True)
     seconds = time.time() - started
-    OUTPUT.write_text(json.dumps({"measured_on": "synthetic worlds only; the probe's numbers, not the page's",
-                                  "date": "2026-12-05", "commit": commit, "seconds": seconds, "records": records}, indent=1) + "\n")
-    report(records, commit, seconds)
+    output.write_text(json.dumps({"measured_on": "synthetic worlds only; the probe's numbers, not the page's",
+                                  "date": "2026-12-05", "commit": commit, "seeds": list(seeds), "seconds": seconds,
+                                  "records": records}, indent=1) + "\n")
+    report(records, commit, seconds, fresh)
 
 
 if __name__ == "__main__":

@@ -75,3 +75,28 @@ Record: `growth_9161g_reading_2026-12-05.md`. Appended to after every reading or
   rises after. So the residual's R after five removals is the copies' 4, which is what the `composed` rule reads.
 - World 2's R_0 on the page, exact: 1.1e-5 to 0.0217.
 - Probe still running (machine loaded). Next: commit; then the probe's output.
+
+## Step 5 (the probe's run: 1,684 s at `587d0c29`; output saved)
+- Saved: `growth_9161g_reading_2026-12-05_probe.json` (369 records) and `.txt` (tables). Check against the page:
+  floor alone, (g) and joined regrown by the probe differ from the page's arms in 0 of 567 world-arms.
+- The probe's numbers (recovered of 8, `local_peaks`, seeds 0 to 2):
+  - n over R alone, World 1: 6.08 / 2.89 / 0.03 at c 0 / 0.5 / 0.9 (joined 6.08 / 6.25 / 6.22).
+  - `composed`: World 1 the same as joined and (g) in 108 of 108; near-copy c 0 the same as joined in 27 of 27;
+    near-copy c 0.5: 5.07 (precision 0.97, 0.3 false modules) against joined 2.33 and (g) 3.33; c 0.9: 5.00 (0.99,
+    0.2) against 0.00 and 4.26. Its floor's columns are 0.64 to 0.98 of the distinct columns (means 0.98, 0.84, 0.87).
+    On World 1's resamples it removes 4 or 5 and then uses about n / 2 (179 of 180 at c 0.5, 180 of 180 at c 0.9);
+    resample agreement modules / planted 0.71 / 0.71, 0.67 / 0.69, 0.70 / 0.70.
+  - Class-correlated columns (not copies), c 0: R_0 1.48 / 2.11 / 3.25 at rho 0.5 / 0.7 / 0.9 against the derived
+    1.47 / 2.10 / 3.20; removal does not bring R to 1.25 (lowest R_k 1.30 at rho 0.5). Floor alone 7.00 / 7.07 / 6.52
+    with 1.3 / 6.0 / 14.5 false modules; (g) 3.07 / 3.96 / 3.74 (removes 12 in 81 of 81); joined = composed 6.81 /
+    6.56 / 5.59 with 0.1 false. With c 0.5 as well: floor alone 1.56 / 1.37 / 1.22; (g) 4.11 / 4.78 / 4.56; joined
+    3.00 / 2.89 / 2.74; composed 6.59 / 6.22 / 5.52.
+  - World 2: zero share of profile entries 0.43 to 0.53; median squared cosine 1.7e-8 to 9.9e-6; R_0 1e-5 to 0.022;
+    0.19 to 0.51 against a permuted reference; on the scaled response x 0.014 to 0.78 (0.32 to 0.88 permuted). With
+    every column repeated 4 times R_0 is 4e-5 to 0.087, joined and composed are within the threshold in 18 of 18,
+    and the floor at 4 P recovers 2.11 against 4.06 (fewer in 15 of 18), precision 0.39 against 0.63 (lower in 18 of
+    18), largest module 67 against 21. The permuted reference moves the wrong way under copies (0.008 to 0.43).
+- Correction to the record's section 1 owed: n over R alone at c 0.5 is 2.89, not the 1.75 written before the run.
+- The `composed` rule was worded after reading the page's R_k on seeds 0 to 2, so its numbers above are on the
+  seeds it was shaped on. Added `--fresh` to the probe (seeds 3 to 5, no resamples, no World 2); the rule's code is
+  unchanged by the edit. Next: commit, launch the fresh run, write sections 4 and 5.
