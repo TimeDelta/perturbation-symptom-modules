@@ -783,7 +783,7 @@
   },
   "9.162": {
    "class": "session",
-   "reason": "test 1 is being built on planted worlds; tests 2 and 3 are sourced by Fable passes",
+   "reason": "test 1 built and run on planted worlds on 5 December 2026; its Fable reading and the Fable passes sourcing tests 2 and 3 come next, and its design choices are the owner's",
    "row_sha256": "81fd7de9a727067c76a35cfac0f365464b41a392395579cb529bc11af55b58d5",
    "checked": "2026-12-05"
   }
