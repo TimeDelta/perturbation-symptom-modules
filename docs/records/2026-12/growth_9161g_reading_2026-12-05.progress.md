@@ -100,3 +100,13 @@ Record: `growth_9161g_reading_2026-12-05.md`. Appended to after every reading or
 - The `composed` rule was worded after reading the page's R_k on seeds 0 to 2, so its numbers above are on the
   seeds it was shaped on. Added `--fresh` to the probe (seeds 3 to 5, no resamples, no World 2); the rule's code is
   unchanged by the edit. Next: commit, launch the fresh run, write sections 4 and 5.
+
+## Step 6 (sections 4, 5 and 6 written; fresh-seed run launched at `76ca4a39`)
+- Section 4: the left-out list item by item, with the probe's World 2 numbers. Section 5: the probe on seeds 0 to 2.
+  Section 6: agreement and seven points of disagreement with the 4 December reading.
+- Checked on the probe's JSON: the composed rule and the joined rule take different decisions in 135 of 351 worlds,
+  all of them the mixed worlds (54 exact-copy worlds at c > 0, 81 class-correlated at c 0.5); the same in all 108
+  World 1 worlds and all 108 single-fault copy and class worlds.
+- Fresh-seed run (`--fresh`, seeds 3 to 5, 351 worlds, no resamples) running in the background; output will be
+  `growth_9161g_reading_2026-12-05_probe_fresh_seeds.json` and `.txt`. Next: its tables into section 5, then the
+  recommendation and the owner's questions, then section 0.

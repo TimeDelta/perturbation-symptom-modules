@@ -329,3 +329,47 @@ What the probe shows on seeds 0 to 2:
   0.50 to 0.73 (the page).
 - **In World 2 it is as silent as the joined rule**, with and without copied columns (section 4, point 2). The
   composed rule answers the mixed case in World 1; it does not answer World 2.
+
+## 6. Where this run agrees and disagrees with the 4 December reading
+
+Agrees:
+
+- The page reproduces that reading's adaptive removal on the design seeds exactly (6.08 / 6.25 / 6.22 of 8 at c = 0 /
+  0.5 / 0.9) with the check's own code, and extends it to `every_node` seeds (6.39 / 6.44 / 6.39) with nothing
+  changing in direction.
+- Its three near-copy worlds hold up as 27: n / R_0 is the distinct column count within 5%, the fallback grows what
+  the distinct columns alone grow in 26 of 27 worlds, and removal alone runs to its limit and does harm.
+- 1.25 against 1.15: nothing on the page speaks against its preference for 1.25.
+
+Disagrees, or corrects:
+
+1. **"A rule that does both (remove while that lowers R to the threshold; otherwise remove nothing and use n / R in
+   the floor) is what the two results point to"** (its section 1.6, point 1; the wording row 9.161 (g) took). Built
+   as worded, the rule alternates between the two repairs, and with both faults present it takes the wrong one:
+   2.33 and 0.00 of 8. The two results point to applying both in turn, which that reading did not consider and the
+   page lists as not run.
+2. **"R tells them apart by whether removal brings it down."** True of each fault alone. With both, removal does
+   bring R down, from 17 to 4.3, and the rule as built still falls back because 4.3 is not 1.25. What tells the
+   faults apart is the level R settles at under removal, not whether it falls.
+3. **The guard "stop when removal no longer lowers R", which "covers that case in principle"** (points 1 and 3).
+   Tested as the `no_decrease` setting, it is the worst arm on the page (0.03 of 8 at c = 0.9), because under strong
+   factors R rises before it falls.
+4. **n / R as a repair of recovery.** Its three worlds (noise 1, n = 300) read 8, 7, 7 against the floor alone's 8,
+   7, 6, which looks like a small gain. Over 27 worlds the corrected floor recovers fewer planted modules than the
+   floor alone (−0.96 on average; fewer in 12, more in 10), and what it repairs is precision (0.97 against 0.80) and
+   false modules (0.1 against 23.7). The three worlds were a cell where the cost did not show.
+5. **The run it asked for before ruling** ("the adaptive rule as an arm of the check itself (both seed arms, the
+   resamples, World 2 with the head)") has now been done, and two of its three parts turn out not to be tests of the
+   rule: a bootstrap of the columns is a near-copy world, so the resamples measure the rules on copies; and in World
+   2 R is near zero, so the rule never acts and the head reads the floor-alone modules.
+6. **"R on the real profiles would say"** which fault they have (point 5). Only if the Gaussian reference describes
+   them. In World 2 it does not (section 4, point 1), and there R says nothing even when every column is repeated
+   four times.
+7. **Removal alone where R is high for another reason.** That reading recorded that removal "does harm" in its three
+   near-copy worlds; row 9.161 (g) records only that near-copy columns "are not repaired by removal". The page and
+   the probe show the stronger statement holds generally: (g) as adopted halves the recovery of the floor alone under
+   exact copies (2.96 against 6.15), under mild class correlation (3.07 against 7.00 at rho 0.5, the probe) and on
+   every bootstrap resample.
+
+Not retested here: leaving the floor at n after removal instead of n − k (that reading's section 1.5); the oracle
+removal of the true factors; min-to-members.
