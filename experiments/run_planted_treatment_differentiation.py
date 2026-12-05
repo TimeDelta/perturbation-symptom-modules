@@ -33,8 +33,9 @@ sources give module k minus its half-way value, so that in the planted model eve
 is beta, taking a half-active module to the off activation 0.05. A node shared by two planted modules is never a
 source, so each reliever acts on one module's support. Its field is propagated as every perturbation's is
 (compound_field), and relievers are never perturbations of the training rows. The dose is matched because with a
-fixed size the planted drive on a reliever's own module ran from about -100 to -60,000 logits between modules (the
-build's progress log, step 4), a difference of potency the planted classes were not meant to carry.
+fixed size the planted drive on a reliever's own module ran from about -100 to -60,000 logits between modules
+(docs/drafts/planted_treatment_differentiation_build.progress.md, step 4), a difference of potency the planted
+classes were not meant to carry.
 The negative control (every_module_relievers): the same number of relievers on the same fitted model, each with
 reliever_sources opposing sources on every planted module, the members drawn afresh for each reliever and each
 module's sources at the dose that alone gives that module minus its half-way value; so every reliever opposes every
@@ -294,13 +295,11 @@ def planted_drive(world: TreatmentWorld, scaled: np.ndarray, reached: np.ndarray
     return world.planted_scale[None, :] * module_signed_mean(scaled, reached, growth.planted_members, growth.planted_signs)
 
 
-def planted_patient_relief(world: TreatmentWorld, drive: np.ndarray, leak: float) -> np.ndarray:
+def planted_patient_relief(world: TreatmentWorld, drive: np.ndarray, links: np.ndarray, leak: float) -> np.ndarray:
     """[C, D], the planted truth: class k's patient has planted module k at logit 0 and every other at rest (beta); a
     compound adds its planted drive [D, K] to every module's logit; relief is the fall of the planted noisy-OR's
-    probability of each of the construct's symptoms (links 0.9 on the placement, the given leak), averaged over the
-    construct."""
+    probability of each of the construct's symptoms (the planted links [K, S] and leak), averaged over the construct."""
     num_modules = len(world.planted_scale)
-    links = 0.9 * world.placement
     relief = np.zeros((num_modules, drive.shape[0]))
     for k in range(num_modules):
         patient_logit = np.full(num_modules, world.planted_bias)
@@ -389,11 +388,13 @@ def run_world(job: tuple) -> dict:
     draws = settings.pooled_permutations
 
     planted = {name: planted_drive(world, scaled, reached) for name, (scaled, reached) in compounds.items()}
-    truth = {name: differentiation(planted_patient_relief(world, drive, world_settings.planted_leak), permutation_generator, draws)
+    planted_links = world_settings.planted_link * constructs.astype(float)
+    truth = {name: differentiation(planted_patient_relief(world, drive, planted_links, world_settings.planted_leak),
+                                   permutation_generator, draws)
              for name, drive in planted.items()}
     # each arm: (drive per reliever set [D, K], links [K, S], leaks [S], test AUROC per symptom or None, modules)
-    arms = {"planted": (planted, world_settings.planted_link * constructs.astype(float),
-                        np.full(num_symptoms, world_settings.planted_leak), None, len(growth.planted_members))}
+    arms = {"planted": (planted, planted_links, np.full(num_symptoms, world_settings.planted_leak), None,
+                        len(growth.planted_members))}
     grown, _ = grow_every_arm(growth, [GROWTH_ARM[0]], [GROWTH_ARM[1]], (GROWTH_ARM[2],), plant_settings)
     grown_modules, _ = grown[GROWTH_ARM]
     for arm, members, signs in (

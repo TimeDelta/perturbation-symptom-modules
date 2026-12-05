@@ -96,3 +96,11 @@ Appended after each step.
   1.00, true modules 1.00, grown 2.88; negative control 3.50, 3.38, 3.25. In the negative control the arms follow the
   planted truth's own chance ordering of that world, as they should.
 - Next: commit the code, then run seeds 0 to 4 at kappa 1 and 4, 1000 training perturbations, 4 workers.
+
+## Step 7 (5 December 2026): first full run stopped before it wrote anything; a fix
+
+- Started the full run at commit 3339b7b and stopped it before any world finished (nothing written), to fix
+  `planted_patient_relief`, which took the planted link as a literal 0.9 rather than the world's planted link (the
+  same value, so no number would have changed). It now takes the planted links as an argument. The docstring's
+  pointer to this log names its path. Tests and ruff pass.
+- Next: commit, then the one full run.

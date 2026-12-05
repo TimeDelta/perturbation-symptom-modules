@@ -149,7 +149,7 @@ def test_the_planted_truth_relieves_a_class_only_through_its_own_module(world):
     drive = np.zeros((2, 8))
     drive[0, 3] = -50.0  # shuts module 3
     drive[1, 3] = 50.0  # turns module 3 fully on
-    relief = planted_patient_relief(world, drive, 0.05)
+    relief = planted_patient_relief(world, drive, 0.9 * world.placement, 0.05)
     patient = expit(np.where(np.arange(8) == 3, 0.0, world.planted_bias))
     before = noisy_or(patient[None], 0.9 * world.placement, 0.05)[0]
     shut = patient.copy()
