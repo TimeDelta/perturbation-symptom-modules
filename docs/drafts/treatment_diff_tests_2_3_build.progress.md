@@ -202,3 +202,17 @@ and listed here and on the page as proposals for the owner, not decisions. Appen
   most 0.05 in 4.8 per cent, mean p 0.533; items permuted, mean score 0.000, null mean 0.001, p at most 0.05 in 3.0
   per cent, mean p 0.502. No shuffled row was rejected.
 - Registered the page as generated. Next: commit, the generators, the full suite.
+
+## Step 12 (5 December 2026): the generators and the full suite
+
+- Committed test 3's page at `eb4c4b4e`; ran `generate_status.py`, `generate_decision_history.py`,
+  `generate_amendment_history.py`, `generate_registered_core.py`, `generate_file_index.py` and
+  `generate_docs_index.py` (the clone is not shallow: 207 decisions over 372 versions, 7 amendments); the docs index
+  files this log and both pages under "Models, pilots and results". Committed at `07930c67`.
+- Full suite at `07930c67`: 1 failed, 3272 passed, 51 skipped (27 min). The failure:
+  `tests/test_documentation_process.py::test_the_code_names_only_items_the_registration_holds`, because a fictional
+  rating-scale item in `tests/test_trial_item_effects.py` was labelled with the word item and a number, which the guard
+  reads as an amendment item of `docs/preregistration.md`. Relabelled `q0`. `tests/test_documentation_process.py`
+  and both new test files then pass (104 tests). The synthetic generator's item labels are written by an f-string and
+  the guard reads only code, so they are left as they are.
+- Next: commit, and the full suite again at the head.
