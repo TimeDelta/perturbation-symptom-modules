@@ -547,3 +547,204 @@ while the exposure is held") by different arithmetic. Second, the crossing moves
 "immediately following dose reduction", would begin to be expressed. So whether a *reduction*, and not only a
 *stop*, flips the sign at D2 depends on the coupling change and not on the number, and the coupling change has one
 source.
+
+---
+
+## 5. Which nodes have any measurement, and what the rest take
+
+Item 12's known limit: "Receptor number is not observed for most nodes, so a design that needs it per node needs a
+prior or a default, and the pass should say which nodes have any measurement at all."
+
+### 5.1 Two kinds of measurement, kept apart
+
+- **A resting density.** Hansen et al. 2022 collate PET data "from more than 1,200 healthy individuals" into an
+  atlas of "19 receptors and transporters across nine different neurotransmitter systems", replicated "in an
+  independently collected autoradiography dataset" (abstract; the 19 are not named there and the full text was not
+  read, so they are not listed here). That is a baseline, by region. **The design does not need it.** In a
+  deviation field the amount node is a deviation from its own rest, and a rise of 35 per cent is the same number
+  whatever the resting density. A baseline would matter only for comparing amounts between receptors, which the
+  uniform-method rule would mark method-dependent anyway (a different tracer for each).
+- **A change under sustained exposure.** This is what an adaptive edge needs: a direction, tied to a drive, from
+  two independent sources. Section 2 is this pass's reading of it.
+
+### 5.2 The table
+
+"Admitted compounds" counts the rows of `configs/centrally_acting_drugs.csv` with verdict `admitted` (110) whose
+mechanism targets include the gene; it is a stand-in for the entry table of the built graph, which was not on this
+container, and is not a count on any graph. The file lists 159 distinct mechanism targets. **This pass searched the
+receptors item 12 names and a few it met on the way, so a row marked "not searched" is exactly that and is not a
+finding that no measurement exists.**
+
+| target (admitted compounds) | change under sustained exposure | sources | drive separated from binding? | standing for an edge |
+| --- | --- | --- | --- | --- |
+| DRD2 (19) | rises 20 to 40 per cent under blockade and under depletion; turnover measured | seven for the direction (2.1), in three species; two laboratories for turnover | yes (reserpine, denervation) | **sign and size sourced; homeostatic** |
+| ADRB1, ADRB2 (4, 3) | falls 35 to 40 per cent under raised transmitter, rises 43 per cent under a blocker | Wolfe 1978, Bergstrom and Kellar 1979, Aarons 1980, Bristow 1982 | yes (desipramine does not bind it; lesion removes the effect) | **sign sourced; homeostatic**; the abstracts read do not separate the two subtypes; size against drive not measured |
+| OPRM1 (8), OPRD1 | rise 1.4- to 1.9-fold under an antagonist | Tempel 1985, Yoburn 1986 | no | sign sourced for blockade only; for agonists, which the admitted compounds are, the review read does not put the loss of function down to number |
+| OPRK1 | no change under the same antagonist | Tempel 1985 (one source) | | a measured null, one source |
+| HTR2A (16) | falls under agonists, under raised serotonin, **and** under antagonists | Peroutka and Snyder 1980, Meyer 2001, Yatham 1999, Buckholtz 1990, Gray and Roth 2001; one disagreeing abstract | no | **no signed edge from activity fits**; binding-driven candidate (3.3) |
+| GABA_A subunits (8 to 10 each) | function falls under a positive modulator; number disputed | Miller 1988 against Gallager 1984 and Vinkers and Olivier 2012 | no | number not agreed; what is agreed is a change of coupling |
+| SLC6A4 (4) | lost by 60 to 90 per cent under its own inhibitors | Benmansour 1999, Pineyro 1994 | no (2.5) | sign sourced; **not homeostatic** |
+| SLC6A2 (4) | lost under its own inhibitor | Benmansour 2004 (one laboratory) | no | one source |
+| CHRNA4, CHRNB2 (1) | binding 1.6 to 4 times higher in smokers | Benwell 1988, Perry 1999 | no | direction sourced in man; the tie to these two subunits is not made in the abstracts; **not homeostatic for an agonist** |
+| ADORA1, ADORA2A (2) | disputed: raised, shifted in affinity state, or unchanged | Chou 1985, Shi and Daly 1999, Green and Stiles 1986, Holtzman 1991 | no | not agreed |
+| ADRA2A to C (3) | one usable primary source a direction | Cerrito and Preziosi 1985; Hamilton 1990 (review status not determined, not cited alone) | no | below the two-source rule |
+| HTR1A (4), HTR1B | turnover measured; unchanged under five days of LSD | Pinto and Battaglia 1994; Buckholtz 1990 | | no adaptation measured; the null is one source |
+| DRD1 | turnover measured, three values that disagree | Dewar 1997, Zou 1996, Fuxe 1987 | | no adaptation read |
+| HTR2C (10), L-type calcium channels (10), DRD3 (9), DRD4 (9), sodium channels (6), HRH1 (4), NMDA subunits (2 to 3), every other target | | | | **not searched** |
+
+One caution on the DRD2 row: the ligands of the binding studies (spiperone, spiroperidol, raclopride) are what the
+sources call D2 ligands; whether they separate D2 from D3 and D4 was not read here, so the row does not say that
+D3 and D4 do not change.
+
+**Count.** Of the 159 targets, two have a sourced, homeostatic sign with the drive separated from binding (DRD2;
+the beta-adrenoceptors, subtypes not separated). One more has a sourced homeostatic sign for blockade only (mu and
+delta opioid). Three have a sourced direction that is not homeostatic (HTR2A, SLC6A4, the nicotinic site). Two are
+disputed (GABA_A number, adenosine A1). **A size measured against the size of its drive exists for one, D2, in one
+study** (the cat PET study, at two occupancies).
+
+### 5.3 The default for a node with no measurement
+
+Three defaults are possible.
+
+- **(a) No adaptive edge: the amount stays at rest.** What the model does today for every node.
+- **(b) A homeostatic default: every receptor node adapts against its own signalling, with a shared size.**
+- **(c) A learned default per relation or receptor class, sign free.**
+
+**Recommended: (a), with the unmeasured targets listed as unmeasured and not as non-adapting.** The justification,
+as the modelling rule asks, and it is not a numerical one:
+
+1. *The rule asks for the version closest to physiology, and for an unmeasured receptor the physiology is not
+   known.* The default that looks most physiological, (b), asserts a direction. Of the eight receptor classes this
+   pass read with a sourced or disputed direction, three move the non-homeostatic way, two are disputed and one
+   member of an adapting family did not move at all (kappa beside mu and delta). So on what was read, a homeostatic
+   default would put a wrong-signed or unsupported edge on a large share of the receptors it was applied to. A
+   wrong-signed adaptive edge is a physiological error with consequences: in the lowered reading it predicts a
+   rebound of the opposite direction. That sample is the receptors people chose to study and argue about, not a
+   random one, so the share is not an estimate; it is enough to show the direction cannot be assumed.
+2. *An absent edge errs in a known direction.* It under-states adaptation. That is the limitation amendment item
+   40 (3) already registers: "Chronic adaptation (receptor up- or down-regulation over weeks) is represented only
+   where the graph holds its edges." (b) would replace a registered, one-sided limitation with an unregistered
+   error of unknown sign.
+3. *The manual curation rule applies to an adaptive edge as to any curated edge*: two independent sources a row.
+   A default edge is a curated edge with no source.
+4. *37g gives the same answer for (c)*: "a parameter with no bound should stay fixed only because there's no data
+   on its bounds and leaving it unbounded leaves the amount of error it absorbs unbounded". A learned adaptation
+   size for an unmeasured receptor has no bound from evidence, and with the sign free it could absorb any
+   difference between the acute and lowered families.
+
+What (a) costs, to be recorded with the decision if it is taken: receptors that do adapt are read as if they did
+not, so their acute, adapted and lowered readings coincide; a compound acting at an unmeasured receptor gets no
+withdrawal reading; and the list of measured receptors reflects where the literature looked, which is at the
+targets of older medications.
+
+**The prior for a node with a sign and no size.** The beta-adrenoceptor edge has a sourced sign, and sizes (35 to
+40 per cent down, 43 per cent up), but the size of the drive behind those sizes was not read, so its exponent has
+no bound of its own. Two options, for the owner: the exponent shared with D2's and clamped to D2's bounds (0.11 to
+0.21, soft because the study is in an animal, by 37g's rule), stated as a prior borrowed from the one receptor
+where the rise was measured against the blockade; or the edge held back until its own drive is sourced
+(propranolol's occupancy at the dose of Aarons et al. 1980 would give it). The first is recommended, because the
+borrowed quantity is a dimensionless exponent and not a magnitude compared between two receptors, and because the
+edge's sign, which is what the lowered reading turns on, is sourced. It is an extrapolation and is to be marked as
+one on the row.
+
+---
+
+## 6. Whether an adapted pass can predict withdrawal-emergent effects on the labels the project holds
+
+Item 12: "Whether an adapted pass can predict withdrawal-emergent effects (a supersensitive receptor after the
+drug is stopped), which would give the design a test on labels the project already holds."
+
+### 6.1 The state is measured, directly, for four receptor classes
+
+These are the measurements a lowered reading would have to reproduce, and none needs a symptom label.
+
+| receptor | after stopping | source |
+| --- | --- | --- |
+| beta-adrenoceptor, human lymphocytes | the compound left plasma "within 24 h"; density "did not return to pretreatment level for several days"; the orthostatic rise in heart rate was increased "during the first 48 h" | Aarons et al. 1980 |
+| mu and delta opioid, rat and mouse | density back "to nearly control levels ... in a period of 6 days"; the response to morphine enhanced and falling "in parallel to opioid receptor density"; potency "increased 2.5 times" | Tempel et al. 1985; Yoburn et al. 1986 |
+| D2, cat and man | up 35 per cent at one week and 20 per cent at two weeks after stopping; binding potential up 34 per cent at 14 days | Ginovart et al. 2009; Silvestri et al. 2000 (from the item 11 record) |
+| benzodiazepine site, mouse | at control by day 2, *above* control at day 4 with raised activity, at control by day 7 | Miller et al. 1988 (II), one laboratory |
+
+The first three are what the lowered family says: the compound gone, the amount still changed, the response to the
+receptor's own agonist changed in the same direction as the amount, both relaxing over days. The human
+beta-adrenoceptor study has all of it in one experiment. The fourth is not what the lowered family says. The amount
+there was *lowered* by the treatment, and after stopping it does not relax up to control: it passes through and
+overshoots. A lowered reading that holds the adapted amount would predict a reduced benzodiazepine site after
+stopping, the opposite of what was found at day 4. One slow state cannot pass through its set point (2.4), so that
+finding, if it stands, needs a second.
+
+### 6.2 The labels (counted 5 December 2026 on the raw SIDER 4.1 file; not on any evidence table)
+
+`receptor_plasticity_design_2026-12-05_sider_terms_by_entry_receptor.py`, output beside it. Admitted compounds of
+`configs/centrally_acting_drugs.csv` (110; 109 with any SIDER side effect), by the receptor class they list, with
+a term naming a withdrawal or rebound (the six preferred terms in the output; "neonatal" terms left out). A
+compound with several targets is counted in each class.
+
+| entry class | admitted | withdrawal or rebound term | tardive dyskinesia | an adaptive edge with a sourced sign? |
+| --- | --- | --- | --- | --- |
+| DRD2 | 19 | 5 | 16 | yes |
+| HTR2A | 16 | 7 | 13 | no (3.2) |
+| GABA_A subunit | 10 (9 in SIDER) | 5 | 0 | no (number disputed) |
+| OPRM1 | 8 | 8 | 0 | for blockade only |
+| ADRB1 or ADRB2 | 4 | 0 | 0 | yes |
+| SLC6A4 | 4 | 0 | 2 | not a homeostatic one |
+| HTR1A | 4 | 0 | 1 | no |
+| ADRA2A to C | 3 | 3 | 0 | no (below two sources) |
+| ADORA1 or ADORA2A | 2 | 0 | 0 | no (disputed) |
+| CHRNA4 or CHRNB2 | 1 | 1 | 0 | not a homeostatic one |
+
+### 6.3 What the counts allow
+
+**In principle, yes: the lowered reading is a prediction about withdrawal and nothing else in the model is.** **On
+the labels held today, no test with any power, for four reasons.**
+
+1. *The classes with labels and the classes with a sourced edge barely meet.* The two classes whose every admitted
+   compound carries a term (OPRM1, 8 of 8; alpha-2, 3 of 3) have no sourced homeostatic edge for what those
+   compounds do: the opioid compounds are agonists but for one, and the sources read measure the rise under an
+   antagonist; alpha-2 is below the two-source rule. A fit that reproduced those labels through an adaptive edge
+   would be reproducing them through an edge the evidence does not support. The class with the best human
+   measurement of the withdrawal state, the beta-adrenoceptor, has **0 of 4** compounds with a term (metoprolol,
+   oxprenolol, pindolol, propranolol). So the one place the mechanism is measured in man would score, on these
+   labels, as four false predictions. Whether SIDER records the state after stopping a beta-blocker under terms the
+   name pattern does not catch was not checked.
+2. *The classes are small.* 19, 16, 10, 8, 4, 4, 4, 3, 2, 1, and DRD2 and HTR2A share most of their members (the
+   antipsychotics), so 5 of 19 and 7 of 16 are not two tests. One class, DRD2, has both a sourced edge and
+   compounds on both sides of the label.
+3. *A withdrawal term is a syndrome, not a construct.* As the item 11 record says (its Q6), scoring a reading on
+   "Drug withdrawal syndrome" needs the term tied to the constructs the syndrome consists of, a crosswalk decision
+   not taken. The eight opioid compounds and the five GABA_A compounds carry the same term for different states.
+4. *Two of the lists hold compounds whose term describes someone else's adaptation.* Naltrexone (OPRM1) and
+   flumazenil (GABA_A) are antagonists; the withdrawal on their labels is precipitated in a person adapted to
+   another compound. The lowered family reads one compound's own history and cannot express that. It is the
+   registered limitation of item 40 (5), "a state only another history reaches".
+
+And the SLC6A4 class of the configuration file holds no selective serotonin reuptake inhibitor (its four admitted
+rows are amoxapine, trazodone, vilazodone and one the file's own field names "Lu"), so the transporter case of 2.5
+cannot be tried on it at all.
+
+**Tardive dyskinesia is not the test either.** 16 of the 19 DRD2 compounds carry the term, so within the class it
+barely varies. The disorder appears after months where the number rises within one to two weeks (2.6; Muller and
+Seeman 1978: "a single dose of a neuroleptic can elicit dopaminergic supersensitivity in animals. On the other
+hand, the clinical syndrome of tardive dyskinesia takes many months of years to develop"). And in the one human
+post-mortem series read, binding showed "no difference ... between patients with and without movement disorders
+(tardive dyskinesia or extrapyramidal symptoms)" (Kornhuber et al. 1989). Silvestri et al. 2000 point the other
+way for one patient. So receptor number is at most a necessary background to the disorder and does not mark who
+has it; a design built on number should not be judged by it.
+
+### 6.4 The tests that are available
+
+In the order they could be run, none needing a label:
+
+1. **Signs at the node.** With the D2 edge in: more D2 amount and less net deficit in the adapted reading than the
+   acute one; D2 signalling above rest in the fully lowered reading. With the beta edge in: the same under a
+   blocker, and the reverse under a compound that raises norepinephrine, which reaches the receptor only through
+   propagation. The second is the sharper check, because an entry-driven design fails it.
+2. **Sizes at the node, D2 only.** The adapted amount at an input equal to 80 per cent blockade within 1.20 to 1.40;
+   signalling there -0.76 to -0.72 under the product.
+3. **Time courses are not testable** (the model holds no time), but the *ordering* is: the adapted amount is
+   reached in days (2.6), so a label observed at a trial's six-week endpoint is at the adapted plateau and a
+   first-dose effect at the acute one.
+
+A test on labels becomes possible with (i) the crosswalk of the item 11 record's Q6, (ii) the entry table of the
+built graph in place of the configuration stand-in, and (iii) either more classes with sourced edges or the
+decision to test on DRD2 alone, which is 19 compounds.

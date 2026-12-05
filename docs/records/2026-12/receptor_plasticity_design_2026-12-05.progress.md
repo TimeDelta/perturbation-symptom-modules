@@ -343,3 +343,18 @@ Model: Fable 5.2 (claude-fable-5-2). Worktree `agent-a500ee98123344dfd`. Saved p
   a fractional floor; the item 11 record's exactness is in logarithms; both cannot hold at one node), and the
   arithmetic with the affinity state (2.4- to 3.6-fold; crossing at 58-73% blockade; one laboratory).
 - Next: commit; then sections 5 and 6.
+
+## Step 19 (sections 5 and 6 written)
+- Section 5: resting density (Hansen 2022; not needed by a deviation design) kept apart from change under exposure;
+  a table of every target class read, with sources, whether the drive was separated from binding, and its standing
+  for an edge; the count (2 of 159 targets with a sourced homeostatic sign and the drive separated: DRD2 and the
+  beta-adrenoceptors; 1 for blockade only; 3 non-homeostatic; 2 disputed; a size against its drive for D2 only); the
+  rest NOT SEARCHED, said as such. Default recommended: no adaptive edge, amount at rest, listed as unmeasured;
+  justification written under the physiology-first rule (a homeostatic default asserts a sign the evidence read
+  contradicts for 3 of 8 classes; absence errs in the one direction item 40 (3) already registers; two-source rule;
+  37g). Prior for a sourced sign with no size (beta): D2's exponent, shared and clamped, marked as an extrapolation.
+- Section 6: the withdrawal state is measured directly for four classes (Aarons 1980 the cleanest; Miller 1988 II
+  contradicts a one-state lowered reading); on the SIDER counts no label test has power (classes with labels and
+  classes with sourced edges barely meet: ADRB 0 of 4 despite the best human measurement; OPRM1 8 of 8 are agonists;
+  DRD2 the one class with both); TD is not the test (16 of 19; Kornhuber 1989; months v days). Label-free tests listed.
+- Next: commit; sections 7 and 8.
