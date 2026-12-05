@@ -26,8 +26,14 @@ selection's own rule (build_label_selection.read_statin_trial_negatives).
 
 A missing input never fails the report: its section says "not built in this run" and names the file. Where a stage
 drops something and records no reason or no count for it, the section lists that under "Gaps", and the page gathers
-every gap at its end, so that a later change can make the stage write them. Nothing here is interpreted for a
-decision; the page states what the code does with each reason, read from the code.
+every gap at its end, so that a later change can make the stage write them. The six gaps the first version of the page
+named on 4 December 2026 were closed on 5 December 2026, each stage now counting what it skips without changing which
+rows it skips: the SIDER route's qualification failures, excluded drugs and rejected indication rows, the HPO
+annotations whose gene is not a graph gene, the curated label rows whose drug has no node and the Open Targets
+statements that join no item (evidence_summary.json, "left_out"), and the base graph's edges with an end that is not a
+node and its signaling self-loops (graph_summary.json). A summary written before that date lacks those keys, and its
+rows say the key is not in the file. Nothing here is interpreted for a decision; the page states what the code does
+with each reason, read from the code.
 
 Outputs: docs/generated/build_exclusions.md (--page) and build_exclusions.json in the processed directory (--json),
 which holds the same sections as data. Without --json the JSON is written only when the processed directory exists.
@@ -54,6 +60,7 @@ from mechanistic_pathway_learning.evidence.load_onsides_label_events import (
     TARGET_RECORD_MISSING_REASON,
 )
 from mechanistic_pathway_learning.documentation import provenance_stamp
+from mechanistic_pathway_learning.evidence.assemble_evidence_table import EXCLUDED_BY_CURATION_REASON, REJECTED_INDICATION_REASON
 from mechanistic_pathway_learning.evidence.phenopacket_store import EXCLUSION_RULES, OBSERVED, STATUSES
 
 GENERATOR = "experiments/report_build_exclusions.py"
@@ -195,8 +202,9 @@ def counts_recorded_in(summary: dict, summary_label: str, recorded: tuple[Record
             continue
         value = value_at(summary, entry.key_path)
         if value is _ABSENT:
-            if not entry.optional:
-                rows.append(ExclusionCount(entry.left_out, entry.reason, None, f"`{summary_label}`: {dotted(entry.key_path)} is not in the file"))
+            if not entry.optional:  # a per-reason entry with no reason prefix is named for what it would have held
+                reason = entry.reason or ("by reason" if entry.each_entry_is_a_reason else "")
+                rows.append(ExclusionCount(entry.left_out, reason, None, f"`{summary_label}`: {dotted(entry.key_path)} is not in the file"))
             continue
         if entry.each_entry_is_a_reason and isinstance(value, dict):
             for reason_key, reason_value in sorted(value.items()):
@@ -265,9 +273,10 @@ def drug_admission_configs_section(repository_root: Path) -> Section:
     substances = prefixes[prefixes.kind.str.startswith("substance")]
     section.notes += [
         f"`{EXCLUDED_DRUG_PERTURBATIONS_TABLE}` ({len(excluded)} drugs): the OnSIDES route fails each such drug with "
-        "`excluded_by_curation` before any other test, and the SIDER route skips its events (`--excluded-drug-perturbations`).",
+        f"`{EXCLUDED_BY_CURATION_REASON}` before any other test, and the SIDER route skips its events (`--excluded-drug-perturbations`), "
+        "counting them under the same reason.",
         f"`{REJECTED_SIDER_INDICATIONS_TABLE}` ({len(rejected)} rows): the SIDER route drops these indication rows "
-        "(relation relieves) and keeps the same term as an adverse event (`--rejected-indications`).",
+        f"(relation relieves), counted as `{REJECTED_INDICATION_REASON}`, and keeps the same term as an adverse event (`--rejected-indications`).",
         f"`{ADMITTED_ATC_PREFIXES_TABLE}` ({len(prefixes)} prefixes): a SIDER or OnSIDES drug qualifies only with an ATC code "
         f"under one of them; {len(groups)} anatomical group ({', '.join(groups.atc_prefix)}) and {len(substances)} substances named one by "
         f"one ({', '.join(f'{name} {code}' for name, code in zip(substances.name, substances.atc_prefix))}). A table built "
@@ -439,7 +448,8 @@ def onsides_route_section(processed_directory: Path, table_name: str) -> Section
                                              f"`{reports_path}` rows and the drug perturbations of `{records_path}`"))
     section.notes.append(f"A drug the OnSIDES route leaves out still enters the table when its SIDER labels qualify, or when "
                          f"`configs/curated_label_events.csv` names it (v5); the last rows count the drugs `{records_path}` does not hold, "
-                         "with the reasons the OnSIDES route records, since the SIDER route records none (see Gaps). "
+                         "with the reasons the OnSIDES route records. The SIDER route counts its own reasons, per event and per drug, "
+                         f"in the section on the SIDER label route for table {table_name}; a drug both routes leave out is counted in each. "
                          f"Drug perturbations in the table: {len(drugs_in_table)}.")
     return section
 
@@ -448,19 +458,32 @@ def onsides_route_section(processed_directory: Path, table_name: str) -> Section
 # drugs and genes: the assembler (the SIDER label route and the HPO gene route)
 
 
-ASSEMBLER_GAPS = (
-    "SIDER route of `assemble_evidence_table.assemble`: a drug that fails the mechanism-target test (`has_dominant_target`) "
-    "or the ATC test (`has_admitted_atc_code`) is skipped with no reason and no count. The OnSIDES route records the same "
-    "tests per statement, so a drug that SIDER alone holds is counted nowhere.",
-    "SIDER route: the events of a drug on `--excluded-drug-perturbations` and the indication rows of `--rejected-indications` "
-    "are skipped without a count; the summary names the excluded drugs, not their rows, and does not name the "
-    "rejected-indications file.",
-    "HPO gene route (`load_monogenic_phenotype_annotations.monogenic_evidence_reports`): an annotation row whose gene is "
-    "not a graph gene is skipped with no count.",
-    "Open Targets statements (`--open-targets-scoped-rows`): a statement that joins no perturbation already carrying a "
-    "positive report is not appended; the count appended is printed to the build log, not written to the summary.",
-    "Curated label rows (`curated_label_events.curated_label_reports`, `--curated-label-events`, v5): a row whose drug has "
-    "no graph node is dropped with no count; the summary counts the rows of the file, not the rows that land.",
+# The counts the assembler writes to evidence_summary.json's "left_out" block (assemble_evidence_table.left_out_counts,
+# since 5 December 2026). The SIDER and HPO blocks are written on every build; the curated-label and Open Targets blocks
+# only under their flags, so they are optional here.
+ASSEMBLER_LEFT_OUT_RECORDED = (
+    RecordedKey(("left_out", "sider_route", "events_left_out_by_reason"), "SIDER drug-symptom events", "", each_entry_is_a_reason=True),
+    RecordedKey(("left_out", "sider_route", "drugs_left_out_by_reason"), "drugs (SIDER route), every event left out", "",
+                each_entry_is_a_reason=True),
+    RecordedKey(("left_out", "hpo_gene_route", "annotations_gene_not_in_graph"),
+                "HPO gene-phenotype annotations on a target symptom (gene, disease, term)", "the gene is not a graph gene"),
+    RecordedKey(("left_out", "hpo_gene_route", "genes_not_in_graph"), "genes with annotations on a target symptom", "not a graph gene"),
+    RecordedKey(("left_out", "curated_label_rows", "rows_without_graph_nodes"), "curated label rows (`--curated-label-events`)",
+                "the drug's curated targets have no graph node", optional=True),
+    RecordedKey(("left_out", "curated_label_rows", "drugs_without_graph_nodes"), "drugs of the curated label rows",
+                "the drug's curated targets have no graph node", optional=True),
+    RecordedKey(("left_out", "open_targets", "statement_constructs_skipped_by_reason"),
+                "Open Targets statements, per construct (`--open-targets-scoped-rows`), not appended", "", each_entry_is_a_reason=True, optional=True),
+)
+
+SIDER_REASONS_NOTE = (
+    "The SIDER route's reasons, in the order the code tests them (`assemble_evidence_table.assemble`, then "
+    "`sider_disqualification_reason`), the first that applies being counted: "
+    f"`{EXCLUDED_BY_CURATION_REASON}` (`--excluded-drug-perturbations`), `{REJECTED_INDICATION_REASON}` (an indication row of "
+    "`--rejected-indications`; the drug's other events stay in, so it gives no drug count), and the OnSIDES route's names for "
+    f"the same tests: `{ACTION_CONFLICT_REASON}`, `no_single_mechanism_target`, `no_atc_code`, `atc_not_nervous_system` or "
+    "`atc_not_admitted`. A drug-level reason skips every event of the drug. A drug that passes and whose targets have no "
+    "graph node is counted in the unmapped rows instead."
 )
 
 
@@ -471,7 +494,8 @@ def assembler_section(processed_directory: Path, table_name: str) -> Section:
     records_path = evidence_directory / "evidence_records.parquet"
     section = Section(f"assembler_{table_name}", DRUG_GROUP, f"The SIDER label route and the HPO gene route, table {table_name}",
                       f"mechanistic_pathway_learning/evidence/assemble_evidence_table.py (step \"evidence table {table_name}\")",
-                      [str(summary_path), str(unmapped_path), str(records_path)], gaps=list(ASSEMBLER_GAPS))
+                      [str(summary_path), str(unmapped_path), str(records_path)])
+    section.notes.append(SIDER_REASONS_NOTE)
     summary = read_json_if_present(summary_path)
     if summary is None:
         return mark_not_built(section, [str(summary_path)])
@@ -482,7 +506,13 @@ def assembler_section(processed_directory: Path, table_name: str) -> Section:
         RecordedKey(("reports", "reports_dropped_unknown_provenance"), "HPO gene-phenotype rows", "the disease identifier is neither OMIM: nor ORPHA:"),
         RecordedKey(("chembl_action_conflicts", "drug_target_pairs_withheld"), "drug-target pairs",
                     "the ChEMBL rows give more than one action and no curated resolution exists (withheld)", optional=True),
+        *ASSEMBLER_LEFT_OUT_RECORDED,
     ))
+    open_targets = value_at(summary, ("left_out", "open_targets"))
+    if isinstance(open_targets, dict):
+        section.notes.append(f"Open Targets statements read {open_targets.get('curated_statements')}, reports appended "
+                             f"{open_targets.get('reports_appended')} (`{summary_path}`: left_out.open_targets). A statement joins only an item "
+                             "that already carries a positive report, and reaches the reliability fit, not a grade or a label.")
     if unmapped_path.is_file():
         unmapped = pd.read_parquet(unmapped_path)
         drugs_without_a_node = unmapped.perturbation_id[unmapped.perturbation_type == "drug"].nunique() if len(unmapped) else 0
@@ -639,12 +669,6 @@ def drug_entry_source(graph_name: str, table_name: str) -> SummarySource:
         ))
 
 
-GRAPH_GAPS = (
-    "Base graph (`build_physiology_graph`): an edge whose source or target is not a node is dropped when the layers are "
-    "joined, and the signaling source's self-loops are skipped; neither is counted.",
-)
-
-
 SUMMARY_SOURCES = (
     drug_entry_source("graph_full_neuronal_split_binders_drugs_v5", "v5"),
     drug_entry_source("graph_full_neuronal_split_binders_drugs_v4", "v4"),
@@ -663,8 +687,13 @@ SUMMARY_SOURCES = (
             RecordedKey(("signaling_layer_counts", "overrides_skipped_because_the_source_no_longer_agrees"), "curated sign overrides, not applied",
                         "the source no longer states the sign the override corrects"),
             RecordedKey(("signaling_layer_counts", "overrides_never_matched"), "curated sign overrides, not applied", "no edge of the source matched"),
-        ),
-        gaps=GRAPH_GAPS),
+            RecordedKey(("signaling_layer_counts", "self_loops_skipped"), "signaling edges",
+                        "the source and target are one gene (a complex member paired with itself): a self-loop, skipped"),
+            RecordedKey(("edges_dropped_without_a_node_at_an_end", "edges"), "edges, when the layers are joined",
+                        "an end is not a node of the graph"),
+            RecordedKey(("edges_dropped_without_a_node_at_an_end", "by_evidence_source"), "of them, by the layer's source",
+                        "an end is not a node of the graph; source ", each_entry_is_a_reason=True),
+        )),
     SummarySource(
         "manganese_variant", GRAPH_GROUP, "Manganese variant (graph_full_manganese)", "experiments/build_manganese_graph_variant.py",
         "graph_full_manganese/manganese_extension_summary.json",

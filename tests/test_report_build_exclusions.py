@@ -182,7 +182,8 @@ def test_the_graph_and_report_source_sections_read_the_keys_their_stages_write(t
     write_json(tmp_path / "graph_full" / "graph_summary.json", {
         "brain_expression": {"transcription_edges_dropped_factor_unexpressed": 12, "transcription_factors_dropped": 3},
         "signaling_layer_counts": {"receptor_g_alpha_edges_dropped_as_unlisted": 7, "overrides_skipped_because_the_source_no_longer_agrees": 0,
-                                   "overrides_never_matched": 1}})
+                                   "overrides_never_matched": 1, "self_loops_skipped": 4},
+        "edges_dropped_without_a_node_at_an_end": {"edges": 9, "by_evidence_source": {"OmniPath": 5, "CollecTRI": 4}}})
     write_json(tmp_path / "graph_full_neuronal" / "neuronal_variant_summary.json", {
         "nodes_deleted": 2, "release_regulation": {"conflicting_signs_left_out": ["A on B"], "rows_without_a_release_reaction": ["r"]},
         "brenda_enzyme_regulation": {"skipped": {"metabolite_absent": 4, "enzyme_absent": 6}}})
@@ -193,8 +194,11 @@ def test_the_graph_and_report_source_sections_read_the_keys_their_stages_write(t
     sections = {section.identifier: section for section in (summary_section(tmp_path, source) for source in report.SUMMARY_SOURCES)}
     base = rows_of(sections["base_graph"])
     assert base[("transcription edges", next(reason for left_out, reason in base if left_out == "transcription edges"))] == 12
-    assert sorted(count for count in base.values()) == [0, 1, 3, 7, 12]
-    assert sections["base_graph"].gaps == list(report.GRAPH_GAPS)
+    assert sorted(count for count in base.values()) == [0, 1, 3, 4, 4, 5, 7, 9, 12]
+    assert base[("signaling edges", next(reason for left_out, reason in base if left_out == "signaling edges"))] == 4
+    assert base[("edges, when the layers are joined", "an end is not a node of the graph")] == 9
+    assert base[("of them, by the layer's source", "an end is not a node of the graph; source `OmniPath`")] == 5
+    assert sections["base_graph"].gaps == []
     neuronal = rows_of(sections["neuronal_variant"])
     assert neuronal[("BRENDA regulation rows", "skipped: `enzyme_absent`")] == 6
     assert neuronal[("release-regulation pairs", "conflicting signs: left out")] == 1
@@ -313,11 +317,19 @@ def test_the_onsides_route_without_the_evidence_table_counts_drugs_but_not_which
     assert section.missing_inputs == [str(tmp_path / "evidence_full_v5" / "evidence_records.parquet")]
 
 
-def test_the_assembler_counts_unmapped_drugs_and_records_its_gaps(tmp_path):
+def test_the_assembler_counts_unmapped_drugs_and_what_each_route_left_out(tmp_path):
     directory = tmp_path / "evidence_full_v5"
     write_json(directory / "evidence_summary.json", {"unmapped": 4, "reports": {"reports_dropped_unknown_provenance": 6},
                                                      "excluded_drug_perturbations": {"file": "x", "perturbations": {"CID1": "outside", "CID2": "outside"}},
-                                                     "chembl_action_conflicts": {"drug_target_pairs_withheld": 0}})
+                                                     "chembl_action_conflicts": {"drug_target_pairs_withheld": 0},
+                                                     "left_out": {
+                                                         "sider_route": {"events_left_out_by_reason": {"excluded_by_curation": 30, "no_atc_code": 12, "rejected_indication": 2},
+                                                                         "drugs_left_out_by_reason": {"excluded_by_curation": 2, "no_atc_code": 3}},
+                                                         "hpo_gene_route": {"annotations_gene_not_in_graph": 40, "genes_not_in_graph": 11},
+                                                         "curated_label_rows": {"rows_without_graph_nodes": 5, "drugs_without_graph_nodes": 1},
+                                                         "open_targets": {"curated_statements": 20, "reports_appended": 8,
+                                                                          "statement_constructs_skipped_by_reason": {"no_positive_report_on_the_item": 9,
+                                                                                                                     "no_perturbation_for_the_target_and_direction": 3}}}})
     pd.DataFrame({"perturbation_id": ["S1", "S1", "S2", "S3"], "perturbation_type": ["drug"] * 4}).to_parquet(directory / "unmapped_records.parquet")
     pd.DataFrame({"perturbation_id": ["S9", "G1", "G1"], "perturbation_type": ["drug", "gene", "gene"]}).to_parquet(directory / "evidence_records.parquet")
     section = assembler_section(tmp_path, "v5")
@@ -326,8 +338,26 @@ def test_the_assembler_counts_unmapped_drugs_and_records_its_gaps(tmp_path):
     assert counts[("drugs (SIDER route)", "the drug's mechanism targets have no graph node")] == 3
     assert counts[("HPO gene-phenotype rows", "the disease identifier is neither OMIM: nor ORPHA:")] == 6
     assert counts[("drugs", "listed in `configs/excluded_drug_perturbations.csv`: their SIDER events skipped")] == 2
-    assert section.gaps == list(report.ASSEMBLER_GAPS)
+    assert counts[("SIDER drug-symptom events", "`no_atc_code`")] == 12 and counts[("SIDER drug-symptom events", "`rejected_indication`")] == 2
+    assert counts[("drugs (SIDER route), every event left out", "`excluded_by_curation`")] == 2
+    assert counts[("HPO gene-phenotype annotations on a target symptom (gene, disease, term)", "the gene is not a graph gene")] == 40
+    assert counts[("genes with annotations on a target symptom", "not a graph gene")] == 11
+    assert counts[("curated label rows (`--curated-label-events`)", "the drug's curated targets have no graph node")] == 5
+    assert counts[("Open Targets statements, per construct (`--open-targets-scoped-rows`), not appended", "`no_positive_report_on_the_item`")] == 9
+    assert section.gaps == []
+    assert any(note.startswith("Open Targets statements read 20, reports appended 8") for note in section.notes)
     assert any(note.startswith("Perturbations the table holds, by type: drug 1, gene 1") for note in section.notes)
+
+
+def test_an_assembler_summary_written_before_the_counts_says_each_is_not_in_the_file(tmp_path):
+    """A table assembled before 5 December 2026 has no left_out block: the rows the build always writes say so, and the
+    blocks written only under a flag give no row."""
+    write_json(tmp_path / "evidence_full_v4" / "evidence_summary.json", {"unmapped": 0, "reports": {"reports_dropped_unknown_provenance": 0}})
+    section = assembler_section(tmp_path, "v4")
+    not_in_the_file = {(row.left_out, row.reason) for row in section.counts if row.count is None}
+    assert not_in_the_file == {("SIDER drug-symptom events", "by reason"), ("drugs (SIDER route), every event left out", "by reason"),
+                               ("HPO gene-phenotype annotations on a target symptom (gene, disease, term)", "the gene is not a graph gene"),
+                               ("genes with annotations on a target symptom", "not a graph gene")}
 
 
 def test_a_v4_assembler_summary_without_the_curated_exclusions_gives_no_row_for_them(tmp_path):
@@ -435,7 +465,8 @@ def test_every_summary_key_the_report_reads_is_written_somewhere_in_the_code():
     code = "\n".join(path.read_text(encoding="utf-8") for directory in ("mechanistic_pathway_learning", "experiments")
                      for path in (REPOSITORY_ROOT / directory).rglob("*.py") if path.name != "report_build_exclusions.py")
     keys = set()
-    recorded = [entry for source in report.SUMMARY_SOURCES for entry in source.recorded] + list(report.LABEL_SELECTION_RECORDED)
+    recorded = ([entry for source in report.SUMMARY_SOURCES for entry in source.recorded] + list(report.LABEL_SELECTION_RECORDED)
+                + list(report.ASSEMBLER_LEFT_OUT_RECORDED))
     for entry in recorded:
         for path in ((entry.key_path,) if isinstance(entry, RecordedKey) else (entry.total_path, entry.kept_path)):
             keys.update(path)

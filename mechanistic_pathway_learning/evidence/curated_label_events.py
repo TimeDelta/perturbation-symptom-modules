@@ -72,9 +72,11 @@ def read_curated_label_events(path: Path = CURATED_LABEL_EVENTS_PATH) -> list[di
     return rows
 
 
-def curated_label_reports(rows: list[dict], perturbation_nodes_by_id: dict[str, str]) -> list[EvidenceReport]:
+def curated_label_reports(rows: list[dict], perturbation_nodes_by_id: dict[str, str],
+                          dropped_rows: list[dict] | None = None) -> list[EvidenceReport]:
     """One report per curated row whose perturbation has graph nodes; a row whose drug has none is dropped, as a SIDER
-    drug with no mapped target is.
+    drug with no mapped target is, and appended to dropped_rows when a list is given (the assembler writes the count to
+    evidence_summary.json); the list changes no report.
 
     A row with a numeric frequency in both arms is evidence_code placebo_controlled_frequency and carries the drug
     arm's frequency, as the SIDER route does; a row with the drug arm alone is frequency; a row with neither is
@@ -84,6 +86,8 @@ def curated_label_reports(rows: list[dict], perturbation_nodes_by_id: dict[str, 
     for ordinal, row in enumerate(rows):
         perturbation_nodes = perturbation_nodes_by_id.get(row["perturbation_id"])
         if not perturbation_nodes:
+            if dropped_rows is not None:
+                dropped_rows.append(row)
             continue
         drug_arm, placebo_arm = _fraction(row["frequency"]), _fraction(row["placebo_frequency"])
         relieves = row["relation"] == "relieves"

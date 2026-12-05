@@ -463,6 +463,7 @@ def monogenic_evidence_reports(
     publication_dates_by_pmid: Mapping[str, date] | None = None,
     dropped_unknown_provenance: list[dict[str, str]] | None = None,
     association_types: Mapping[tuple[str, str], tuple[str, bool | None]] | None = None,
+    dropped_gene_not_in_graph: list[dict[str, str]] | None = None,
 ) -> list[EvidenceReport]:
     """One EvidenceReport per phenotype.hpoa row behind each (gene in the graph, target symptom), in file order.
 
@@ -472,16 +473,24 @@ def monogenic_evidence_reports(
     for the key, the genes_to_phenotype row itself becomes one report with evidence_code "unjoined". A term in
     the expansion of two target symptoms yields one report per symptom. Rows whose disease prefix is neither
     OMIM: nor ORPHA: are dropped and, when a list is given, appended to dropped_unknown_provenance.
+    A row whose gene is not in genes_in_graph is dropped; when dropped_gene_not_in_graph is given, each distinct
+    (gene_symbol, disease_id, hpo_id) triple among them whose term is on a target symptom is appended to it, once
+    (the rows that would otherwise have been read; experiments/report_build_exclusions.py counts them). The list
+    changes no report.
     perturbation_nodes is left empty for the assembler to fill.
     """
     symptoms_by_term = expand_symptom_terms(target_symptom_to_hpo_ids, parents_by_term, excluded_hpo_ids_by_symptom)
     seen_triples: set[tuple[str, str, str]] = set()
+    dropped_triples: set[tuple[str, str, str]] = set()
     reports: list[EvidenceReport] = []
     for row in annotation_rows:
         gene_symbol = row.get("gene_symbol", "")
         hpo_id = row.get("hpo_id", "")
         disease_id = row.get("disease_id", "")
         if gene_symbol not in genes_in_graph:
+            if dropped_gene_not_in_graph is not None and symptoms_by_term.get(hpo_id) and (gene_symbol, disease_id, hpo_id) not in dropped_triples:
+                dropped_triples.add((gene_symbol, disease_id, hpo_id))
+                dropped_gene_not_in_graph.append(dict(row))
             continue
         target_symptoms = symptoms_by_term.get(hpo_id)
         if not target_symptoms:

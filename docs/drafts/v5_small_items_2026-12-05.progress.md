@@ -54,3 +54,25 @@ Items:
   cells, the per-type file or the ChEMBL cache; both still read true ("of these only 9.155's lanes are built"; "what
   is owed is 9.132"). Stamped both at revision 232. The four study-sheet and decision tests pass. Next: commit the
   log and the documents, then item 2.
+- step 6 (item 2, read): `docs/drafts/build_exclusion_report.progress.md` and the report's six gaps read. Each drop is
+  made by a function whose kept rows can be left untouched while the dropped ones are collected, so all six can be
+  counted without changing which rows are dropped:
+  the SIDER route's qualification (one expression, `has_dominant_target and has_admitted_atc_code`, replaced by
+  `sider_disqualification_reason`, which returns None exactly when that expression was true and otherwise the OnSIDES
+  route's reason names); the SIDER route's excluded drugs and rejected indication rows (counted where they are
+  skipped); the HPO annotations whose gene is not a graph gene (`monogenic_evidence_reports`, optional list); the
+  curated label rows whose drug has no node (`curated_label_reports`, optional list); the Open Targets statements that
+  join no item (`reliability_reports`, optional dict by reason); the base graph's join (`join_edge_layers` and
+  `dropped_edge_counts`, the same expression moved into a function) and its signaling self-loops
+  (`build_signaling_layer`'s counts gain `self_loops_skipped`).
+- step 7 (item 2, written): the assembler writes `left_out` in evidence_summary.json (and `rejected_indications` when
+  the flag is given); the graph writes `edges_dropped_without_a_node_at_an_end` and `self_loops_skipped` in
+  graph_summary.json. `experiments/report_build_exclusions.py` reads them (ASSEMBLER_LEFT_OUT_RECORDED and three base
+  graph keys); its two gap lists are removed; a summary written before 5 December 2026 shows "the key is not in the
+  file" on the rows the build always writes. Tests: `tests/test_build_exclusion_counts.py` (new: the qualification
+  grid against the old expression, each stage's kept rows unchanged with the counting and its counts, the summary
+  read back through the report) and `tests/test_report_build_exclusions.py` (updated); the related loader, graph and
+  Open Targets tests pass (112 passed, 2 skipped). The edit made two diagrams stale, 64d7b2e6-81e2 and d282955a-f81a
+  (they depict `assemble_evidence_table.py` and `curated_label_events.py`); the doc reads revision 232, both widgets
+  read and saved byte-identical to their stamped sources, neither depicts what a stage counts; stamped at 232.
+  Next: commit the code, regenerate `docs/generated/build_exclusions.md`, run the generators and the full suite.

@@ -406,7 +406,8 @@ def build_signaling_layer(nodes: pd.DataFrame, interactions_path: Path,
                           typed_coupling_relations: bool = False) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """curated_sign_overrides (decision 9.10(a), built 14 October 2026) corrects a sign the source states the other
     way round; load_curated_edge_sign_overrides documents why the GRK and arrestin edges need it. The third return
-    value counts what was applied and what was skipped, so a build log records both.
+    value counts what was applied and what was skipped, so a build log records both; it also counts the self-loops
+    skipped (self_loops_skipped: a complex member paired with itself, or an interaction of a gene with itself).
 
     typed_coupling_relations (decision 9.86) gives receptor-to-G-alpha coupling and G-alpha-to-cyclase edges their own
     edge types (typed_coupling_relation); transducer_role_of_pair is load_receptor_g_alpha_transducer_roles. It is
@@ -421,7 +422,8 @@ def build_signaling_layer(nodes: pd.DataFrame, interactions_path: Path,
                        "admitted_coupling_pairs_loaded": len(admitted_pairs),
                        "receptor_g_alpha_edges_dropped_as_unlisted": 0,
                        **{f"edges_typed_{name}": 0 for name in COUPLING_RELATIONS},
-                       "receptor_g_alpha_edges_left_inhibits": 0}
+                       "receptor_g_alpha_edges_left_inhibits": 0,
+                       "self_loops_skipped": 0}
     roles = transducer_role_of_pair or {}
     override_keys_that_matched: set[tuple[str, str]] = set()
     with open(interactions_path, encoding="utf-8") as interactions_file:
@@ -433,6 +435,7 @@ def build_signaling_layer(nodes: pd.DataFrame, interactions_path: Path,
             for source in sources:
                 for target in targets:
                     if source == target:
+                        override_counts["self_loops_skipped"] += 1
                         continue
                     relation_for_this_edge, sign_for_this_edge = relation, sign
                     override = overrides.get((source, target))
@@ -752,6 +755,24 @@ def summarize(nodes: pd.DataFrame, edges: pd.DataFrame) -> dict:
     }
 
 
+def join_edge_layers(nodes: pd.DataFrame, edge_tables: list[pd.DataFrame]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """The layers' edges joined and deduplicated, split into those whose two ends are nodes, which the graph keeps,
+    and those with an end that is not a node, which it drops (dropped_edge_counts counts them for graph_summary.json).
+    The kept edges are the ones every build has kept; counting the dropped ones began on 5 December 2026."""
+    edges = pd.concat(edge_tables, ignore_index=True).drop_duplicates()
+    node_ids = set(nodes.node_id)
+    has_a_node_at_both_ends = edges.source_id.isin(node_ids) & edges.target_id.isin(node_ids)
+    return edges[has_a_node_at_both_ends], edges[~has_a_node_at_both_ends]
+
+
+def dropped_edge_counts(dropped: pd.DataFrame) -> dict:
+    """graph_summary.json's edges_dropped_without_a_node_at_an_end: how many edges join_edge_layers dropped, in all
+    and by the evidence_source of their layer."""
+    sources = dropped.evidence_source.fillna("unrecorded") if "evidence_source" in dropped else pd.Series(["unrecorded"] * len(dropped), dtype=object)
+    return {"edges": int(len(dropped)),
+            "by_evidence_source": {str(source): int(count) for source, count in sources.value_counts().sort_index().items()}}
+
+
 def build_physiology_graph(
     model_path: Path,
     output_directory: Path,
@@ -791,8 +812,7 @@ def build_physiology_graph(
     if small_molecule_path is not None and small_molecule_path.exists() and metabolites_table_path is not None:
         nodes, small_molecule_edges = build_small_molecule_layer(nodes, small_molecule_path, metabolites_table_path)
         edge_tables.append(small_molecule_edges)
-    edges = pd.concat(edge_tables, ignore_index=True).drop_duplicates()
-    edges = edges[edges.source_id.isin(set(nodes.node_id)) & edges.target_id.isin(set(nodes.node_id))]
+    edges, edges_without_a_node_at_an_end = join_edge_layers(nodes, edge_tables)
     brain_expression_counts: dict = {}
     if brain_expression_path is not None and brain_expression_path.exists():
         nodes = annotate_brain_expression(nodes, load_brain_expression(brain_expression_path), brain_expression_minimum_tpm)
@@ -837,6 +857,8 @@ def build_physiology_graph(
     summary["brain_expression"] = brain_expression_counts
     # the sign overrides, the coupling filter and the coupling edge types, so the graph records what its build did
     summary["signaling_layer_counts"] = sign_override_counts if signaling_interactions_path is not None and signaling_interactions_path.exists() else {}
+    # the edges dropped when the layers are joined because an end is not a node (experiments/report_build_exclusions.py)
+    summary["edges_dropped_without_a_node_at_an_end"] = dropped_edge_counts(edges_without_a_node_at_an_end)
     (output_directory / "graph_summary.json").write_text(json.dumps(summary, indent=1))
     return summary
 
