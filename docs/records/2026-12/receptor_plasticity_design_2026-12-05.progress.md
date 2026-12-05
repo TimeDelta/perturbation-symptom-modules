@@ -358,3 +358,16 @@ Model: Fable 5.2 (claude-fable-5-2). Worktree `agent-a500ee98123344dfd`. Saved p
   classes with sourced edges barely meet: ADRB 0 of 4 despite the best human measurement; OPRM1 8 of 8 are agonists;
   DRD2 the one class with both); TD is not the test (16 of 19; Kornhuber 1989; months v days). Label-free tests listed.
 - Next: commit; sections 7 and 8.
+
+## Step 20 (sections 7 and 8 written)
+- Section 7.1 (saturation): on the linear encoder the product needs the two-pass gate (9.81 review (ii)); under 37f
+  the product respects the floor by construction, the gate sits OUTSIDE the edge's saturation (review (3)), the
+  sourced headroom scales with the amount (D2: 8.1 -> 11.3 at +35%; binds for agonists after a fall, not blockers),
+  the amount can be a state inside the solve for a homeostatic loop (single monotone solution), and a
+  non-homeostatic edge is a positive loop (folds; adds to item 40 (7)'s cycle count). 7.2 (modules): the amount must
+  be a node to have a profile; it joins its receptor's module under (8); the epoch-fixed sign of (17) makes receptor
+  and amount ADD in the adapted state and CANCEL in the lowered one (a consequence of the rulings as written; for a
+  planted check, not asserted as a result); reach; columns.
+- Section 8: nothing measured (no built graph); nine measurements and what each decides; measurement 1 (is the entry
+  node the node the transmitter acts on) comes first.
+- Next: commit; sections 9 and 10.
