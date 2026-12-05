@@ -1725,6 +1725,17 @@
       "append_only": true,
       "what": "the working log of the Fable passes that wrote docs/records/2026-12/receptor_plasticity_design_2026-12-05.md"
     },
+    "docs/records/2026-12/growth_9161g_reading_2026-12-05.md": {
+      "class": "record",
+      "recorded": "2026-12-05",
+      "what": "the Fable reading of the ratio rule's arm for the follow-up of decision 9.161 (g), on synthetic worlds only: the joined rule (removal, else n over R) against the floor alone and the adopted removal in independent, correlated, near-copy and World 2 worlds; the threshold; a probe of a composed reading on fresh seeds; a recommendation to run further arms first, not a ruling; nine questions for the owner"
+    },
+    "docs/records/2026-12/growth_9161g_reading_2026-12-05.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-05",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/growth_9161g_reading_2026-12-05.md"
+    },
     "docs/generated/build_exclusions.md": {
       "class": "generated",
       "generator": "experiments/report_build_exclusions.py",
