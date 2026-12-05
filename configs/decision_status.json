@@ -741,8 +741,8 @@
   },
   "9.155": {
    "class": "owner",
-   "reason": "how the atlas-derived classes of (15) are put on HPA's scale, and whether HPA's per-cluster file becomes a build input; then the build of (6) to (13)",
-   "row_sha256": "40a425612cc89a28b6c11ee14d25ce86718ff05927feeffc31fabfd9bd32464b",
+   "reason": "open: (15), how atlas-derived classes are put on HPA's scale, and whether HPA's per-cluster file becomes a build input; the classes of (6) to (13) built 4 December 2026",
+   "row_sha256": "1b0b07bf455713f41f08c6404e954124149838af1d2c372c0f2c288e52159d0e",
    "checked": "2026-12-04"
   },
   "9.156": {

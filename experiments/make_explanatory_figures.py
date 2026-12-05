@@ -4,6 +4,9 @@
   2. cell_class_channels: the cell-class channels of LinearResponseEncoder on a six-node chain, computed by the encoder;
   3. label_selection: the better_v2 label selection per symptom and the reasons pairs were set aside;
   4. dopaminergic_class: marker genes in the dopaminergic class against the highest Human Protein Atlas cluster type;
+     it draws the class from atlas cluster 395 (experiments/build_dopaminergic_expression.py), which the build used
+     until 4 December 2026 and no longer runs (the class is HPA's own type, decision 9.155 (8)), and HPA's earlier
+     release; its caption and figure 1's box 4 still describe that class and are not redrawn here;
   5. slice_twin_comparisons: the one-change twin comparisons of the slice pilot (runs/twin_comparisons.json);
   6. slice_baselines_and_models: per-fold macro AUPRC of the slice baselines and model configurations;
   7. gene_protein_split: gene and protein nodes of graph_full_neuronal_split, with its counts;

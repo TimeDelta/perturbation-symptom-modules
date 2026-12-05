@@ -1596,6 +1596,49 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md"
     },
+    "docs/records/2026-12/v5_rebuild_research_2026-12-04.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "what": "the Fable pass on the research owed before the v5 rebuild: the licence of the two HPA downloads pinned for release 26.0 (decision 9.155 (4)) and pitavastatin's ChEMBL parent, ATC code and mechanism target, each from two sources (decision 9.92 (c))"
+    },
+    "docs/records/2026-12/v5_rebuild_research_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/v5_rebuild_research_2026-12-04.md"
+    },
+    "docs/records/2026-12/owner_upload_paper_2026-12-04.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "what": "the Fable reading of the paper the owner uploaded on 4 December 2026, van Harten 1993 (Clin Pharmacokinet 24:203-220), the review that ruling C9 of amendment item 37 traced Preskorn's protein-binding paragraph to: what it says of the carriers of sertraline and paroxetine and where the repository asks for it; proposed text only"
+    },
+    "docs/records/2026-12/owner_upload_paper_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/owner_upload_paper_2026-12-04.md"
+    },
+    "docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "what": "the Fable adjudication of Human-GEM v2.1.1 against v2.0.1 for decision 9.151 step (3): the five corrections rows written against v2.0.1, MAR07629's catalysis removals, chloride and hydrogen chloride (decisions 9.4 and 9.17), the vanished ids, Q3 of item 37o id by id, and the licence of v2.1.1; proposals only, three rulings left for the owner"
+    },
+    "docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md"
+    },
+    "docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04/q3_chebi258_check.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "what": "the ChEBI release 258 check of the 17 ChEBI ids of item 37o's Q3 and their replacements in Human-GEM v2.1.1, saved by the Fable pass of docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md"
+    },
+    "docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04/items_1_3_4_chebi258_check.md": {
+      "class": "record",
+      "recorded": "2026-12-04",
+      "what": "the v2.0.1 and v2.1.1 rows of the species read for sections 1, 3 and 4 of docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md beside their ChEBI release 258 entries, saved by that Fable pass"
+    },
     "docs/records/2026-12/statin_kpuu_search_2026-12-04.progress.md": {
       "class": "record",
       "recorded": "2026-12-04",
@@ -1616,6 +1659,11 @@
       "class": "draft",
       "recorded": "2026-12-04",
       "what": "the working log of the engineering pass that moved the Human-GEM pin to v2.1.1 and re-anchored configs/human_gem_corrections.csv to it (decision 9.151, steps 1 and 2), listing the rows whose target changed or vanished for the adjudication of step 3, and built the merge of the duplicate proton, 3-methoxytyramine and coenzyme A nodes (amendment item 37o, Q4); engineering only, nothing adjudicated"
+    },
+    "docs/drafts/hpa_cell_class_build_2026-12-04.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-04",
+      "what": "the working log of the engineering pass that built decision 9.155 (6) to (13): the class of each of the pinned HPA release's 48 cluster types, purkinje_neuron as option E, the classes that stay atlas-derived (their scale waiting on 9.155 (15)), the build scripts and the fetch check; the design choices it made and the pieces it stopped on; engineering only, no source interpreted"
     }
   }
 }

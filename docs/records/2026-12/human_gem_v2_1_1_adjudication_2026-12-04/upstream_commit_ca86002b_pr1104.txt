@@ -1,0 +1,104 @@
+commit ca86002b4a13180d0563c105e59c2fa0d91e2303
+Author: Eduard Kerkhoven
+Date: Mon Sep 28 12:43:49 2026 +0200
+
+fix: curate metabolite structure, formula and identity inconsistencies (#1085) (#1104)
+
+* fix: metabolite identity, structure and formula inconsistencies from #1085
+
+- The 2-oxoadipate/BCKDH thiamine adduct gets its own id, MAM20089m, since
+  MAM20077 is 2-O-acetyl-ADP-D-ribose; the copied KEGG and MetaNetX ids of
+  that compound are dropped.
+- Structures that differed between compartments of one metabolite now match
+  the fully specified one (elaidate, 15(R)-HEPE, all-trans-decaprenyl
+  diphosphate, 3-methylhistidine, lysophosphatidylethanolamines and others).
+- MAM03652c is C16:1-ethanolamide, as in [e], and its hydrolysis (MAR20093)
+  gives palmitoleate.
+- MAM00270 is 20-HETE (structure, KEGG, LIPID MAPS and its reactions); it was
+  named 10-HETE.
+- H2S has the HS- structure the model uses; (2R)/(2S)-pristanic acid and
+  pristanal get their (6R,10R) structures.
+- Cholesterol ester formula uses R, not X.
+
+* fix: curate metabolites whose structure contradicts their formula (#1085)
+
+Each metabolite flagged by the structure consistency check, other than a plain
+proton shift, was checked against its name, its reactions and its
+cross-references:
+
+- Structure of a different compound replaced (e.g. 2-bromopyridine on an
+  epoxy-alkoxyl radical, 3-hydroxybutyrate on (2R)-pristanoyl-CoA, 11-cis-
+  retinyl palmitate on 11-peroxy-DHA, oxypurinol on alloxan, neutral atoms on
+  chloride and K+), and the cross-references that belonged to that compound
+  removed. Lipid peroxy intermediates get peroxyl radical structures, as
+  their formulas and reactions require.
+- Formula or charge corrected where the structure was right: the
+  lysophosphatidylcholines and sphingomyelins (zwitterions, one H less),
+  paclitaxel and 6-hydroxypaclitaxel (20 H), insulin, somatostatin, peptide
+  charges, methylcobalamin, and the eicosanoid charges that differed between
+  compartments.
+- Structures removed from polymers, protein-bound glycans and the dolichol
+  family, whose chain length varies.
+- MAR01070, MAR05427, MAR06350, MAR08993 and MAR12993 get the reactants their
+  corrected metabolites need to balance.
+- His-Gly-Lys, docosatrienoic acid and docosatetraenoylcarnitine renamed to
+  match their reactions and structures.
+
+No reaction becomes imbalanced; 12 become balanced. The structure check drops
+from 315 to 71 rows, mostly plain proton shifts.
+
+* chore: update model QC results [skip ci]
+
+* fix: MAR20093 hydrolyses palmitoylethanolamide; ThDP adduct and O-acetyl-ADP-ribose ids; review corrections
+
+MAR20093 is NAAA's palmitoylethanolamide hydrolysis (RHEA:45064), and its
+substrate was added in 2023 as palmitoylethanolamide (CHEBI:71464) under the
+C16:1-ethanolamide base id. It now uses MAM03885c (palmitoylethanolamide)
+and gives palmitate again; MAM03652c is deprecated into it.
+
+- KEGG C22667 and MNXM37367 are the ThDP adduct and move to MAM20089m, which
+  records MAM20077m as retired; 2-O-acetyl-ADP-ribose (MAM20077n) gets KEGG
+  C20658 and MNXM732228.
+- Dopachrome o-semiquinone has the L (2S) configuration of L-dopachrome.
+- Chloride uses MNXM735978 (MNXM43 is deprecated in MetaNetX).
+- ModelSEED ids of Leu-Gly (cpd32743) and C16:1-ethanolamide (cpd40310)
+  corrected; those of GalN-6-P, oxypurinol and retinyl palmitate removed from
+  galactosamine, alloxan and 11-peroxy-DHA.
+- LPE(18:2) PubChem 90657442 (9Z,12Z); ubiquinol-10 CHEBI:64183.
+- Pristanoyl-CoA (MAM03887) leaves C2 undefined, as a generic metabolite.
+
+* chore: update model QC results [skip ci]
+
+* fix: merge MAM20017n into MAM20015 (13,14-dihydro-15-oxo-PGE2)
+
+MAM20015g and MAM20017n have the same name, structure, formula, charge and
+cross-references (CHEBI:57402, MNXM733372) in disjoint compartments, a pair
+from #626 that #1090 missed. The nuclear one becomes MAM20015n and records
+MAM20017n as retired.
+
+* fix: MAR20019 reduces 15-oxo-PGE2; deprecate the free-cobalamin methionine synthase MAR03138
+
+- MAR20019 is PTGR3's 15-oxoprostaglandin 13-reductase (UniProt Q8N4Q0,
+  RHEA:11912), written in the NADPH-reducing direction with a single gene.
+- MAR03138 methylated free cob(II)alamin with SAM, duplicating the MTRR
+  reactivation of methionine synthase already modelled with the enzyme-bound
+  cofactor (MAR09550); its product methylcobalamin had no other reaction.
+  Both are deprecated.
+
+* chore: update model QC results [skip ci]
+
+* chore: add gene essentiality test result [skip ci]
+
+* fix: peptide charges follow the model convention; Asp/Glu peptides named correctly
+
+Lys-Arg-Leu is +2, Pro-His-Tyr and Trp-Pro-Gly are 0 (termini as
+zwitterion, charge from the side chains), with the H+ of their hydrolysis
+reactions adjusted. MAM03464, MAM03606 and MAM03607 are the Asp-Ala-Arg,
+Glu-Arg-Leu and Glu-Asn-Leu that their structures, formulas, reactions and
+Recon3D ids describe.
+
+* chore: update model QC results [skip ci]
+
+---------
+
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>

@@ -127,14 +127,14 @@
   },
   "13_propagation_channels_as_built": {
     "widget": "c642a74c-b09e",
-    "source_sha256": "28a72fe85a3526189fee44179e1411b8c223869be17a0ce89a2a0a1b9e281a97",
-    "png_sha256": "14e7e50765e4018d22bbde6ae7939e28364f5df7814036108ab9f038a49c1d06",
+    "source_sha256": "ef250cbb6c0f8d29eb7f83f3d34fa641fe41793dda2e851adbe6997f7bf22f4e",
+    "png_sha256": "888cb65fec8a53b0d814bd4a39e235b5a9358ec5eeb37db05434017de82f7b09",
     "rendered": "2026-12-04"
   },
   "13b_propagation_channels_as_decided": {
     "widget": "098c9a09-8f0f",
-    "source_sha256": "dadcb429c425d90cc3c9f6a74cccdad6e2c2022d3083311ae294d452f32f9eb2",
-    "png_sha256": "2db01ec52fce4bdbf1d94aa80afcf40eb58a99fe902e7e7ec103ec377c134c77",
+    "source_sha256": "6032423c7a01fd26723269a7dd399cb15c04a70d56223e5bdb0d45b1cd151c4b",
+    "png_sha256": "00c468d74cf7bda8810fb97accdae4ac8fdae80314bb9df9e1945d47817e6530",
     "rendered": "2026-12-04"
   },
   "14_membrane_potential_as_built": {
