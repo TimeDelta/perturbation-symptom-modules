@@ -810,7 +810,7 @@ reduce the module supports symptom parameters bears on this though".
 tardive dyskinesia is the held mechanism, not the only one proposed, and the pass should say which accounts the
 literature holds before a design is chosen for one of them.
 
-**Status.** Queued for a Fable pass; not started.
+**Status.** Fable design pass done on 5 December 2026: `docs/records/2026-12/chronic_exposure_design_2026-12-05.md`, a recommendation (plateau readings), not a ruling; the design is the owner's (decision 9.118). Until 5 December 2026 this line read "Queued for a Fable pass; not started."
 
 ---
 
@@ -838,7 +838,7 @@ to that receptor does: a change of gain, as the shunt of item 10 is, rather than
 most nodes, so a design that needs it per node needs a prior or a default, and the pass should say which nodes have any
 measurement at all.
 
-**Status.** Queued for a Fable pass; not started.
+**Status.** Fable design pass done on 5 December 2026, in three passes, the first two stopped at a fallback from Fable: `docs/records/2026-12/receptor_plasticity_design_2026-12-05.md`, a recommendation (an amount node acting as the product of number and occupancy), not a ruling; the design is the owner's (decision 9.118). Until 5 December 2026 this line read "Queued for a Fable pass; not started."
 
 ---
 

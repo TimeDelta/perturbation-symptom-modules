@@ -1714,6 +1714,17 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/chronic_exposure_design_2026-12-05.md"
     },
+    "docs/records/2026-12/receptor_plasticity_design_2026-12-05.md": {
+      "class": "record",
+      "recorded": "2026-12-05",
+      "what": "the Fable design pass of decision 9.118 for exploration item 12, receptor-number plasticity: measured up- and down-regulation for D2, 5-HT2A, beta-adrenoceptors, GABA_A, opioid, transporter, nicotinic and adenosine receptors, the D2 turnover half-life, the product of number and occupancy against the graph's sum, three candidate designs and a recommendation (an amount node acting as the product), not a ruling; nothing measured on a graph; nine questions for the owner. Written by three passes, the first two stopped at a fallback from Fable"
+    },
+    "docs/records/2026-12/receptor_plasticity_design_2026-12-05.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-05",
+      "append_only": true,
+      "what": "the working log of the Fable passes that wrote docs/records/2026-12/receptor_plasticity_design_2026-12-05.md"
+    },
     "docs/generated/build_exclusions.md": {
       "class": "generated",
       "generator": "experiments/report_build_exclusions.py",

@@ -590,10 +590,10 @@
    "checked": "2026-12-05"
   },
   "9.118": {
-   "class": "session",
-   "reason": "the two Fable design passes (exploration items 11 and 12) are queued and not run; then yours",
+   "class": "owner",
+   "reason": "both Fable design passes have reported (items 11 and 12, records of 5 December 2026); the design is yours",
    "row_sha256": "5842a97273cfac3059a9dcbd157626b2b7013ca4f194405572a6b87497397d2b",
-   "checked": "2026-12-02"
+   "checked": "2026-12-05"
   },
   "9.119": {
    "class": "owner",
