@@ -184,3 +184,21 @@ and listed here and on the page as proposals for the owner, not decisions. Appen
 - Shuffled inputs, 500 (100 per world, 1,000 draws): mean score 0.510 (sd 0.152), p at most 0.05 in 5.6 per cent,
   mean p 0.481.
 - Registered the page as generated. Next: commit, then test 3's run.
+
+## Step 11 (5 December 2026): test 3's synthetic run
+
+- `PYTHONPATH=. python experiments/run_trial_item_effects_test.py --synthetic --workers 4` at `801059d6` (clean
+  stamp; the code is unchanged since `6b020a51`): seeds 0 to 4, every row of every world kept (117, 108, 104, 114,
+  97), 15 analyses per world on average. Wrote `docs/generated/treatment_trial_item_effects_synthetic.md`, `.json` and
+  `_rows.csv`.
+- Under the defaults, mean score (sd) over the worlds against the mean null mean: planted 0.622 (0.138) against 0.212,
+  p 0.037, 5e-05, 5e-05, 5e-05, 0.0042; noisy 0.368 (0.139) against 0.118, p at most 0.05 in 4 of 5; unrelated -0.087
+  (0.109) against 0.014, p 0.21 to 1. The null mean is above 0 because of the item effect every compound shares,
+  which is what the compounds null is for; under the items null it is 0.000.
+- Every choice keeps the planted readout significant in every world: Pearson 0.706, Kendall 0.510, `own_rank` 2.69
+  against a null of 5.39 (10 compounds), `per_analysis` 0.644; the readings differ by at most 0.014 on the planted
+  readout.
+- Shuffled inputs, 500 each (1,000 draws): compounds permuted, mean score 0.199 against a mean null mean 0.212, p at
+  most 0.05 in 4.8 per cent, mean p 0.533; items permuted, mean score 0.000, null mean 0.001, p at most 0.05 in 3.0
+  per cent, mean p 0.502. No shuffled row was rejected.
+- Registered the page as generated. Next: commit, the generators, the full suite.

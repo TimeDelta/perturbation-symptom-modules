@@ -1715,6 +1715,10 @@
     "docs/generated/treatment_guideline_distinctions_synthetic.md": {
       "class": "generated",
       "generator": "experiments/run_guideline_distinctions_test.py"
+    },
+    "docs/generated/treatment_trial_item_effects_synthetic.md": {
+      "class": "generated",
+      "generator": "experiments/run_trial_item_effects_test.py"
     }
   }
 }
