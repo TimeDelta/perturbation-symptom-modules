@@ -1673,6 +1673,16 @@
       "class": "draft",
       "recorded": "2026-12-05",
       "what": "the working log of the engineering pass of 5 December 2026 on three items owed before the v5 rebuild: the HPA release 26.0 licence and version cells of docs/data_sources.md copied from the Fable record of decision 9.155 (4), counts for the build's uncounted drop sites in experiments/report_build_exclusions.py, and the status cells of decisions 9.26 and 9.132; engineering only, no source read"
+    },
+    "docs/drafts/status_cell_sweep_2026-12-05.md": {
+      "class": "draft",
+      "recorded": "2026-12-05",
+      "what": "the status-cell sweep of 5 December 2026: every claim of the status cells and stored reasons of the 101 open decision rows of class session or owner that something is or is not built, run, measured, fetched, registered or read, checked against main at f7daf230; the stale claims with their evidence and proposed wordings, the factual corrections apart from the questions for the owner, and the verdict on whether decision 4.12b's build is still wanted; engineering only, no row edited"
+    },
+    "docs/drafts/status_cell_sweep_2026-12-05.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-05",
+      "what": "the working log of the status-cell sweep of 5 December 2026: for each of the 101 rows checked, the claims read, the commits, files and generated pages they were checked against, and whether each holds; engineering only, no row edited"
     }
   }
 }
