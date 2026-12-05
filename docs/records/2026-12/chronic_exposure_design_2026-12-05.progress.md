@@ -246,3 +246,16 @@ Labels with onset or duration (5 December 2026):
   re-read; the pharmacology families and which sit on the graph). Next: sections 5 (candidate designs and MDL cost),
   6 (labels, module bearing), 7 (the return count, specified not measured), 8 (tardive dyskinesia accounts and the
   extracellular clearance), 9 (recommendation), 10 (owner questions), 11 (sources, refusals), 12 (bibliography).
+- Record sections 5-7 written (candidate designs A-G; MDL cost table; labels and the SIDER count; module bearing under 9.158; the return count specified). Next: 8 (tardive dyskinesia accounts; extracellular clearance), 9 (recommendation), 10-12.
+- Europe PMC fullTextXML retried at 16:52 UTC for PMC2751452 and PMC274067: HTTP 500 again (transient per the reader);
+  both articles had been read at pmc.ncbi.nlm.nih.gov.
+- Record sections 8-12 written (accounts of tardive dyskinesia; the extracellular clearance class; recommendation:
+  plateau readings in stages; nine questions for the owner; sources, refusals; 18 proposed bibliography entries).
+  Two anchored corrections to sections 0 and 3 so the summary matches section 9 (acute family joins the maximum;
+  lowered family reported beside it first, then a per-symptom gate).
+
+## State at the end of the pass (5 December 2026)
+
+Complete. Not registered in `configs/documentation_registry.json` (the brief: do not register), not pushed.
+`docs/references.bib` untouched. Not done, and why: the return count of item 11 (no built graph on the container);
+FAERS field completeness (no per-report fetch exists); the item 12 question of which receptors adapt.
