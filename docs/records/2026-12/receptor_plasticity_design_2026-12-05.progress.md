@@ -402,3 +402,18 @@ Model: Fable 5.2 (claude-fable-5-2). Worktree `agent-a500ee98123344dfd`. Saved p
 - Checking methods cells against abstracts found one cell in 2.3 that the abstract does not support (Bristow 1982's
   ligand is not named in the abstract); to correct with the header and sections 0-2.3.
 - Next: commit; correct the header and sections 0-2.3 against the finished body.
+
+## Step 23 (header and sections 0-2.3 corrected against the finished body; the record is complete)
+- Header: "on Fable throughout; no fallback occurred" replaced by what happened: three passes, two fallbacks to Opus
+  (about 17:08 and 19:15 UTC), nothing of the record written on Opus (only the stop notes of steps 9 and 16, the two
+  stop commits and the hand-back reports, treated as leads), two classifier stops that were not fallbacks. The item 11
+  record is on `main`. The arithmetic script is named.
+- Section 0 rewritten against the body: point 3 no longer rests on aripiprazole (occupancy not measured there) and
+  says the drive was separated from binding at two receptors only; point 4 says neither an added edge nor a row gain
+  is the product; point 5 is the recommendation as section 9 has it; point 6 the default; point 7 the limits.
+- Section 2: "one full text" -> two; 2.1 (v) corrected (the partial-agonist study did not measure occupancy); 2.2's
+  "most of them antagonists there" removed (the file's columns read do not give the action; not counted); 2.3's
+  Bristow row no longer names a ligand the abstract does not name.
+- Not done, by the brief: nothing pushed, nothing registered, `docs/references.bib` not edited. The three
+  documentation-process tests that need registration are expected to fail until the session registers the documents.
+- Nothing remains of the list in step 16.
