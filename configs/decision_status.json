@@ -664,7 +664,7 @@
   "9.131": {
    "class": "owner",
    "reason": "STAR*D and CATIE access through a faculty lead; the separate experiment comes later",
-   "row_sha256": "ae6a8484e83f71eb1b5de73f770e62ba47f16b4f34103523c4ac01f1883563ee",
+   "row_sha256": "753e2661bf8b03e2f7e0a9377bc63a204ed834417c65ce01e9c53450459daf56",
    "checked": "2026-12-05"
   },
   "9.132": {
@@ -784,7 +784,7 @@
   "9.162": {
    "class": "session",
    "reason": "test 1 is being built on planted worlds; tests 2 and 3 are sourced by Fable passes",
-   "row_sha256": "7337ab82843ec14c7e49b558f7f0a6391d31b13b311d694091d5386526567df8",
+   "row_sha256": "81fd7de9a727067c76a35cfac0f365464b41a392395579cb529bc11af55b58d5",
    "checked": "2026-12-05"
   }
  }
