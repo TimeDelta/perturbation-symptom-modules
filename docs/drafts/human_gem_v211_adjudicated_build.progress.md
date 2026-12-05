@@ -106,3 +106,14 @@ Engineering pass of 5 December 2026 (Opus 5.5; engineering only, no source read 
     chloride, charge-guard and Reactome-import files, BRENDA mapping and regulation, config CSVs, laboratory labels,
     neuronal regulation and rebuild-input checks: 209 passed and 1 skipped in one run, 59 passed and 6 skipped in the
     other (graph-reading tests skip: no graph built). Next: commit the work, regenerate the pages, full suite.
+11. Committed locally (1b98e2e the build, 8c9c06f the regenerated index pages; nothing pushed). Full suite on 8c9c06f,
+    5 December 2026 (`set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`): 6 failed, 2725 passed,
+    37 skipped in 342 s. Every failure is one the brief allows: `test_documentation_process.py::
+    test_every_tracked_document_is_registered_and_every_entry_is_tracked` names this log alone (unregistered, as
+    briefed); and five study-sheet stamps. Two depict `graph/reactome_import.py`, whose change here is comments and
+    docstrings only: diagrams 7d950678-d77c ("Membrane potential, as built", 4 November 2026 graph) and a7538790-dcbd
+    ("What the graph holds, as built", v5 graph of 5 November 2026); both stand for graphs built before this change, so
+    their numbers are unchanged until a rebuild (option A will move Reactome's chloride off changes_ion_pool onto
+    substrate_of and product_of, which a v2.1.1 build's counts will show). Three were already stale at the base 16201d7,
+    on `graph/compartment_ph.py`, which this branch does not touch: diagram 081c3c6e-6907 and passages
+    mtp7zsmsxgy.20783 and mtp7zsmsxgy.28782. None was restamped (the study sheet is not this pass's). Done.
