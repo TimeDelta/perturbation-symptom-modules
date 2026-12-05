@@ -54,6 +54,26 @@ Arms for what 9.158 leaves open (9.161 (d)):
     and so on until none falls below. The head is then fitted again on the modules that remain. A sigmoid link is
     never exactly zero, so a link counts as nonzero when its fitted value exceeds LINK_OPEN_THRESHOLD.
 
+The ratio rule, the follow-up of 9.161 (g) (added 5 December 2026; RatioRule, ratio_sequence, ratio_rule_decision,
+grow_ratio_rule_arms). (g) adopts a correction of (10) keyed to R, the median over pairs of candidate nodes of the
+squared cosine of their profiles divided by the median independent profiles of n columns would give (the median of
+Beta(1/2, (n - 1)/2)), and leaves to a follow-up "a rule doing both (remove while that brings the ratio to the
+threshold, otherwise use n over the ratio)", to be built and tested as an arm with its threshold. As built: R_0 is
+measured on the candidate profiles; R_k after the first k principal components of the mean-centred unit-length
+candidate profiles are projected out of every profile, with n - k reference columns, for k up to the largest removal
+(capped at n - 2). Within the threshold at R_0 nothing is removed and (10) is unchanged; otherwise the first k with
+R_k at or below the threshold is removed and growth runs on the residual with the floor at n (the half (g) adopted);
+where removal does not bring R to the threshold the rule falls back (`n_over_ratio`) to removing nothing with the
+floor computed for n / R_0 columns. How the rule tells that removal does not bring R to the threshold is the
+`near_copy_test`: `limit` (no R_k within the largest removal reaches it) or `no_decrease` (also at the first removal
+that does not lower R). `remove_to_limit` is (g) as adopted, with no second half: where the threshold is never reached
+it removes the largest removal with the floor at n; it runs as the reference. Growth under the rule is the centroid
+admission of (8) on the residual, with seeds taken from it, for each seed arm; in World 2 the rule's modules are read
+by the head beside a random-group control of their own sizes, and are not pruned (9.161 (h) dropped the pruning); on
+each bootstrap resample the rule is decided again from that resample's own R. The thresholds, the tests and the
+largest removal run are those row 9.161 or the 4 December 2026 Fable reading proposes (RATIO_THRESHOLDS,
+NEAR_COPY_TESTS, ADOPTED_RATIO_THRESHOLDS, LARGEST_REMOVAL); none is picked here.
+
 World 1, co-moving by construction (9.161 (a)). The graph is the signed ring with shortcuts of
 experiments/run_planted_module_readout_test.py (ring_with_shortcuts at its WorldSettings, 600 nodes; the edge signs
 are not used). Eight planted modules of ten members are grown along edges from random seeds by adding a random
@@ -66,6 +86,12 @@ and the n columns used are sqrt(1 - c) times the first n plus sqrt(c) times the 
 with unit-norm columns, so that every column keeps its variance and the columns share L latent factors (c = 0 leaves
 them independent). The graph and the planted modules depend on the world seed alone, so a seed's settings differ only
 in their profiles. Swept: sigma, n and c.
+
+Near-copy worlds (copied_columns_world, added 5 December 2026 for the ratio rule): World 1 built with n / r distinct
+columns, each then repeated r times in blocks, the construction of the 4 December 2026 reading's section 1.6 (exact
+repeats; COPIES, COPY_COLUMNS). They run the centroid admission with the floor arms, the ratio rule, and, as a
+reference, the centroid growth on the distinct columns alone with the floor at n / r (no resamples); swept like World
+1 over sigma and c, at the n of COPY_COLUMNS. Their records are kept apart from World 1's (world1_copy_runs).
 
 World 2, co-movement from propagation (9.161 (b)). The same graph with its signed edges; eight planted modules of ten
 members, planted as in World 1; the edges inside a planted module carry their gain multiplied by a coupling factor
@@ -113,7 +139,9 @@ above, the number of modules pruning keeps, how many of the true modules the pru
 head fitted on them (a control), and descriptions of the world: the candidates, the nodes the reach rule
 excludes, the effective n, the floors, the spectral radius and the gain's scaling, how often a planted module is
 reached, and the mean absolute cosine between the training profiles of adjacent members of a planted module against
-that between a member and an adjacent non-member.
+that between a member and an adjacent non-member. The ratio rule's arms get the same measures (in World 2 with the
+AUROC, without the pruning), and its decisions are recorded on each world and each resample: R_0 ... R_K, the
+components removed, the floor's column count and the branch taken.
 
 Writes docs/generated/planted_growth_check.md and .json. Run from the repository root:
   PYTHONPATH=. python experiments/run_planted_growth_check.py --workers 4
@@ -137,6 +165,7 @@ import torch
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import shortest_path
 from scipy.special import expit
+from scipy.stats import beta as beta_distribution
 from sklearn.metrics import roc_auc_score
 from torch import nn
 
@@ -158,6 +187,17 @@ FLOOR_ARMS = ("n", "effective_n")
 #     squared minimum >= the floor (more restrictive than the centroid; see grow_module_min_to_members).
 ADMISSION_ARMS = ("centroid", "shared_factor", "min_to_members")
 PRUNING_ARMS = ("none", "description_length")
+# The follow-up of 9.161 (g), the ratio rule (RatioRule, ratio_rule_decision). Each open choice is a parameter; the
+# values the page runs are those row 9.161 or the 4 December 2026 Fable reading proposes, and none is picked here:
+#   NEAR_COPY_TESTS: how the rule tells that removal does not bring R to the threshold (see ratio_rule_decision).
+#   RATIO_FALLBACKS: n_over_ratio is the follow-up's second half; remove_to_limit is 9.161 (g) as adopted, the reference.
+NEAR_COPY_TESTS = ("limit", "no_decrease")
+RATIO_FALLBACKS = ("n_over_ratio", "remove_to_limit")
+RATIO_THRESHOLDS = (1.25, 1.15)  # 1.25: row 9.161 (g); 1.15: the reading's check on sensitivity (its section 1.5)
+ADOPTED_RATIO_THRESHOLDS = (1.25,)  # the threshold (g) adopted, at which its removal-only rule runs as the reference
+LARGEST_REMOVAL = 12  # K_MAX of the reading's probe: at most this many components are removed
+COPY_COLUMNS = (100, 300, 1000)  # near-copy worlds: n, each of n / r distinct columns repeated r times
+COPIES = (4,)  # r: the reading's near-copy world repeated each of 75 distinct columns 4 times (n = 300)
 MINIMUM_REACH = 2  # decision 9.150: a node fewer than two training seed nodes reach is never a member
 FLIP_PASS_LIMIT = 50  # the flip of (8) is repeated to a fixed point; a module that reaches this limit is counted
 GRAM_REFRESH = 32  # grow_module recomputes its running inner products from the Gram matrix every this many admissions
@@ -169,6 +209,7 @@ SMALLEST_HALF_WAY = 1e-6  # World 2: the planted value at which the activation i
 # shares them
 GRAPH_STREAM, PROFILE_STREAM, SOURCE_STREAM, LABEL_STREAM, RESAMPLE_STREAM, RANDOM_GROUP_STREAM = (
     21_000, 22_000, 23_000, 24_000, 25_000, 26_000)
+RATIO_GROUP_STREAM = 27_000  # the random-group control of the ratio rule's World 2 arms, apart from the other arms'
 
 
 @dataclass(frozen=True)
@@ -467,6 +508,134 @@ def is_connected(members: tuple[int, ...] | np.ndarray, neighbours: list[np.ndar
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# The follow-up of 9.161 (g): the ratio rule
+# ---------------------------------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class RatioRule:
+    """One setting of the ratio rule (see the module docstring and ratio_rule_decision). threshold: R at or below it
+    counts as "unrelated nodes look unrelated". near_copy_test: how the rule tells that removal does not bring R to the
+    threshold, `limit` (no R_k <= threshold within largest_removal removals) or `no_decrease` (also at the first removal
+    that does not lower R). fallback: what it does then, `n_over_ratio` (remove nothing, the floor's column count n / R_0:
+    the follow-up's rule) or `remove_to_limit` (keep removing to largest_removal with the floor at n: 9.161 (g) as
+    adopted, which has no second half; only with the `limit` test)."""
+    threshold: float
+    near_copy_test: str = "limit"
+    fallback: str = "n_over_ratio"
+    largest_removal: int = LARGEST_REMOVAL
+
+    def __post_init__(self) -> None:
+        if self.near_copy_test not in NEAR_COPY_TESTS:
+            raise ValueError(f"unknown near-copy test {self.near_copy_test!r}")
+        if self.fallback not in RATIO_FALLBACKS:
+            raise ValueError(f"unknown fallback {self.fallback!r}")
+        if self.fallback == "remove_to_limit" and self.near_copy_test != "limit":
+            raise ValueError("remove_to_limit is 9.161 (g) as adopted, which has no near-copy test; use the limit test")
+        if self.threshold < 1.0 or self.largest_removal < 0:
+            raise ValueError("the threshold is at least 1 and the largest removal is not negative")
+
+    @property
+    def name(self) -> str:
+        if self.fallback == "remove_to_limit":
+            return f"remove_to_limit, threshold {self.threshold:g}"
+        return f"n_over_ratio, test {self.near_copy_test}, threshold {self.threshold:g}"
+
+    def record(self) -> dict:
+        return {"name": self.name, "threshold": self.threshold, "near_copy_test": self.near_copy_test,
+                "fallback": self.fallback, "largest_removal": self.largest_removal}
+
+
+def unit_rows(rows: np.ndarray) -> np.ndarray:
+    """Each row scaled to unit length; a zero row stays zero."""
+    norms = np.linalg.norm(rows, axis=1, keepdims=True)
+    return rows / np.where(norms > 0, norms, 1.0)
+
+
+def unrelated_ratio(rows: np.ndarray, num_columns: float) -> float:
+    """R (9.161 (g)): the median over all pairs of the rows of their squared cosine, divided by the median that
+    independent profiles of num_columns entries would give, the median of a Beta(1/2, (num_columns - 1)/2) variable.
+    R = 1 when unrelated nodes look unrelated; n / R is the number of independent columns as a pair of unrelated nodes
+    sees them. As `unrelated_ratio` of docs/records/2026-12/growth_reading_2026-12-04_median_rule_probe.py."""
+    unit = unit_rows(rows)
+    squared = (unit @ unit.T)[np.triu_indices(rows.shape[0], 1)] ** 2
+    return float(np.median(squared) / beta_distribution.median(0.5, (num_columns - 1) / 2.0))
+
+
+def ratio_sequence(profiles: np.ndarray, candidates: np.ndarray, largest_removal: int) -> tuple[list[float], np.ndarray]:
+    """R_0, R_1, ..., R_K on the candidate profiles and the components removed: R_k is R of the residual after the first
+    k principal components of the mean-centred unit-length candidate profiles are projected out of every profile, with
+    n - k reference columns (as the 4 December probe). K is largest_removal, capped at n - 2 and at the number of
+    components. Returns the ratios and the components [K, n] in order."""
+    rows = profiles[candidates]
+    num_columns = profiles.shape[1]
+    unit = unit_rows(rows)
+    _, _, right = np.linalg.svd(unit - unit.mean(axis=0), full_matrices=False)
+    largest = max(0, min(largest_removal, num_columns - 2, right.shape[0]))
+    ratios = [unrelated_ratio(rows, num_columns)]
+    for count in range(1, largest + 1):
+        basis = right[:count]
+        ratios.append(unrelated_ratio(rows - (rows @ basis.T) @ basis, num_columns - count))
+    return ratios, right[:largest]
+
+
+def ratio_rule_decision(ratios: list[float], num_columns: int, rule: RatioRule) -> dict:
+    """What the rule does given R_0 ... R_K: the number of components removed, the column count of (10)'s floor and the
+    branch taken.
+      within_threshold: R_0 <= threshold; nothing is removed and the floor stays at n ((10) unchanged).
+      removed: the first k >= 1 with R_k <= threshold; k components removed, the floor at n (the half (g) adopted).
+      otherwise removal did not bring R to the threshold, which the near-copy test decides: `limit` when no R_k within
+      the K computed reaches it, `no_decrease` also at the first k with R_k >= R_(k-1). Then the fallback:
+      fell_back_limit / fell_back_no_decrease (n_over_ratio): nothing removed, the floor's column count n / R_0;
+      limit_reached (remove_to_limit): K components removed, the floor at n."""
+    threshold = rule.threshold
+    if ratios[0] <= threshold:
+        return {"removed": 0, "floor_columns": float(num_columns), "branch": "within_threshold"}
+    usable = ratios[:min(len(ratios), rule.largest_removal + 1)]
+    stop = "limit"
+    for count in range(1, len(usable)):
+        if rule.near_copy_test == "no_decrease" and usable[count] >= usable[count - 1]:
+            stop = "no_decrease"
+            break
+        if usable[count] <= threshold:
+            return {"removed": count, "floor_columns": float(num_columns), "branch": "removed"}
+    if rule.fallback == "n_over_ratio":
+        return {"removed": 0, "floor_columns": num_columns / ratios[0], "branch": f"fell_back_{stop}"}
+    return {"removed": len(usable) - 1, "floor_columns": float(num_columns), "branch": "limit_reached"}
+
+
+def residual_profiles(profiles: np.ndarray, components: np.ndarray, removed: int) -> np.ndarray:
+    """The profiles with the first `removed` components projected out (the profiles themselves when none is)."""
+    if removed == 0:
+        return profiles
+    basis = components[:removed]
+    return profiles - (profiles @ basis.T) @ basis
+
+
+def grow_ratio_rule_arms(world: GrowthWorld, seed_arms: list[str], rules: list[RatioRule]) -> tuple[dict, dict, list[float]]:
+    """Every (seed arm, rule) grown under the ratio rule: the centroid admission of 9.158 (8) and (9) on the residual
+    the rule leaves, seeds taken from it, with the floor of (10) at the rule's column count. Rules that leave the same
+    removal and column count share one growth. Returns the grown modules keyed (seed arm, rule name), each rule's
+    decision keyed by its name, and R_0 ... R_K."""
+    num_columns = world.profiles.shape[1]
+    num_candidates = int(world.candidates.sum())
+    largest = max((rule.largest_removal for rule in rules), default=0)
+    ratios, components = ratio_sequence(world.profiles, world.candidates, largest)
+    decisions, grown, cache = {}, {}, {}
+    for rule in rules:
+        decision = ratio_rule_decision(ratios, num_columns, rule)
+        decision["floor_s2"] = similarity_floor(num_candidates, decision["floor_columns"])
+        decisions[rule.name] = decision
+        profiles = residual_profiles(world.profiles, components, decision["removed"])
+        for seed_arm in seed_arms:
+            key = (seed_arm, decision["removed"], decision["floor_columns"])
+            if key not in cache:
+                seeds = growth_seeds(seed_arm, profiles, world.neighbours, world.candidates)
+                cache[key] = grow_modules(profiles, world.neighbours, world.candidates, seeds, decision["floor_s2"])
+            grown[(seed_arm, rule.name)] = cache[key]
+    return grown, decisions, ratios
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # Planting modules
 # ---------------------------------------------------------------------------------------------------------------------
 
@@ -570,6 +739,19 @@ def first_world(seed: int, noise: float, num_columns: int, column_correlation: f
     else:
         profiles = raw[:, :num_columns]
     return GrowthWorld(neighbours, profiles, candidate_nodes(num_nodes), members, planted_signs, shared)
+
+
+def copied_columns_world(seed: int, noise: float, num_columns: int, column_correlation: float, copies: int,
+                         world_settings: WorldSettings, settings: PlantSettings) -> tuple[GrowthWorld, GrowthWorld]:
+    """World 1 with near-copy columns, the 4 December reading's construction (its section 1.6): the world of
+    num_columns / copies distinct columns, each column repeated `copies` times (exact repeats, in blocks, as np.tile
+    lays them out). Returns the world with the repeated columns and the world of the distinct columns alone."""
+    if copies < 1 or num_columns % copies:
+        raise ValueError(f"{num_columns} columns cannot be {copies} copies of whole columns")
+    distinct = first_world(seed, noise, num_columns // copies, column_correlation, world_settings, settings)
+    repeated = GrowthWorld(distinct.neighbours, np.tile(distinct.profiles, (1, copies)), distinct.candidates,
+                           distinct.planted_members, distinct.planted_signs, distinct.shared)
+    return repeated, distinct
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -943,14 +1125,32 @@ def grow_every_arm(world: GrowthWorld, seed_arms: list[str], floor_arms: list[st
     return grown, floors
 
 
+def decision_record(decisions: dict) -> dict:
+    """The ratio rule's decisions as the JSON keeps them for a resample: removed, floor columns and branch."""
+    return {name: {key: decision[key] for key in ("removed", "floor_columns", "branch")} for name, decision in decisions.items()}
+
+
+def ratio_rule_record(ratios: list[float], decisions: dict, arms: list[dict], resamples: list[dict]) -> dict:
+    return {"ratios": ratios, "decisions": decisions, "arms": arms, "resamples": resamples}
+
+
 def run_first_world(job: tuple) -> dict:
-    """One World 1 setting and seed: every seed, floor and admission arm, and the bootstrap resamples of the columns."""
-    _, seed, noise, num_columns, correlation, world_settings, settings, seed_arms, floor_arms, admission_arms = job
+    """One World 1 setting and seed: every seed, floor and admission arm, the ratio rule's arms, and the bootstrap
+    resamples of the columns. With copies > 1 the world is the near-copy world of copied_columns_world, and the
+    centroid growth on its distinct columns alone (floor at n / copies, no resamples) is added as a reference."""
+    (_, seed, noise, num_columns, correlation, world_settings, settings, seed_arms, floor_arms, admission_arms,
+     rules, copies) = job
     started = time.time()
-    world = first_world(seed, noise, num_columns, correlation, world_settings, settings)
+    if copies == 1:
+        world = first_world(seed, noise, num_columns, correlation, world_settings, settings)
+    else:
+        world, distinct = copied_columns_world(seed, noise, num_columns, correlation, copies, world_settings, settings)
     grown, floors = grow_every_arm(world, seed_arms, floor_arms, admission_arms, settings)
-    resample_generator = np.random.default_rng([seed, RESAMPLE_STREAM, num_columns, int(round(1000 * noise)), int(round(1000 * correlation))])
+    rule_grown, rule_decisions, ratios = grow_ratio_rule_arms(world, seed_arms, rules) if rules else ({}, {}, [])
+    stream = [seed, RESAMPLE_STREAM, num_columns, int(round(1000 * noise)), int(round(1000 * correlation))]
+    resample_generator = np.random.default_rng(stream if copies == 1 else stream + [copies])
     resampled = {arm: [] for arm in grown}
+    rule_resampled, rule_resample_decisions = {arm: [] for arm in rule_grown}, []
     for _ in range(settings.resamples):
         columns = resample_generator.integers(num_columns, size=num_columns)
         resampled_world = GrowthWorld(world.neighbours, world.profiles[:, columns], world.candidates, world.planted_members,
@@ -958,6 +1158,11 @@ def run_first_world(job: tuple) -> dict:
         grown_resample, _ = grow_every_arm(resampled_world, seed_arms, floor_arms, admission_arms, settings)
         for arm, (modules, _) in grown_resample.items():
             resampled[arm].append([set(module.members) for module in modules])
+        if rules:  # the rule decided again on the resample, from its own R
+            rule_resample, decisions, resample_ratios = grow_ratio_rule_arms(resampled_world, seed_arms, rules)
+            for arm, (modules, _) in rule_resample.items():
+                rule_resampled[arm].append([set(module.members) for module in modules])
+            rule_resample_decisions.append({"ratio_0": resample_ratios[0], "decisions": decision_record(decisions)})
     arms = []
     for (seed_arm, floor_arm, admission_arm), (modules, multiplicity) in grown.items():
         arms.append({"seed_arm": seed_arm, "floor_arm": floor_arm, "admission_arm": admission_arm,
@@ -965,8 +1170,28 @@ def run_first_world(job: tuple) -> dict:
                      **growth_measures(world, modules),
                      "resample_agreement": resample_agreement(resampled[(seed_arm, floor_arm, admission_arm)], world.planted_members),
                      "connected": bool(all(is_connected(module.members, world.neighbours) for module in modules))})
-    return {"world": 1, "seed": seed, "noise": noise, "columns": num_columns, "column_correlation": correlation,
-            "floors": floors, "arms": arms, "seconds": time.time() - started}
+    rule_arms = [{"seed_arm": seed_arm, "rule": name, "seeds": int(sum(multiplicity)), **growth_measures(world, modules),
+                  "resample_agreement": resample_agreement(rule_resampled[(seed_arm, name)], world.planted_members),
+                  "connected": bool(all(is_connected(module.members, world.neighbours) for module in modules))}
+                 for (seed_arm, name), (modules, multiplicity) in rule_grown.items()]
+    result = {"world": 1, "seed": seed, "noise": noise, "columns": num_columns, "column_correlation": correlation,
+              "floors": floors, "arms": arms,
+              "ratio_rule": ratio_rule_record(ratios, rule_decisions, rule_arms, rule_resample_decisions)}
+    if copies > 1:
+        reference_floor = similarity_floor(int(distinct.candidates.sum()), distinct.profiles.shape[1])
+        reference = []
+        for seed_arm in seed_arms:
+            seeds = growth_seeds(seed_arm, distinct.profiles, distinct.neighbours, distinct.candidates)
+            modules, multiplicity = grow_modules(distinct.profiles, distinct.neighbours, distinct.candidates, seeds, reference_floor)
+            reference.append({"seed_arm": seed_arm, "floor_arm": "n", "admission_arm": "centroid",
+                              "columns": distinct.profiles.shape[1], "seeds": int(sum(multiplicity)),
+                              **growth_measures(distinct, modules),
+                              "resample_agreement": {"modules": None, "planted": None},  # not resampled
+                              "connected": bool(all(is_connected(module.members, distinct.neighbours) for module in modules))})
+        result["copies"] = copies
+        result["distinct_reference"] = reference
+    result["seconds"] = time.time() - started
+    return result
 
 
 def run_second_world(job: tuple) -> dict:
@@ -974,8 +1199,11 @@ def run_second_world(job: tuple) -> dict:
     `shared_factor` and `min_to_members` admission arms are a World 1 investigation) with each pruning arm, the head,
     the true modules and the random-group control, and the bootstrap resamples of the training perturbations (growth
     only). For a pruned arm the random control is pruned by the same rule as the grown modules (a like-for-like
-    control, not the unpruned pool of the kept sizes the earlier code read)."""
-    _, seed, kappa, num_training, largest_training, world_settings, settings, seed_arms, floor_arms, pruning_arms = job
+    control, not the unpruned pool of the kept sizes the earlier code read). The ratio rule's arms are grown, read by
+    the same head beside their own random-group control, and regrown on the resamples; they are not pruned (9.161 (h)
+    dropped the pruning)."""
+    (_, seed, kappa, num_training, largest_training, world_settings, settings, seed_arms, floor_arms, pruning_arms,
+     rules) = job
     started = time.time()
     world = second_world(seed, kappa, num_training, largest_training, world_settings, settings)
     growth = world.growth
@@ -1034,21 +1262,56 @@ def run_second_world(job: tuple) -> dict:
                          "connected": bool(all(is_connected(module.members, growth.neighbours) for module in kept_modules)),
                          "auroc": aurocs, "true_module_auroc": true_aurocs, "random_group_auroc": random_aurocs,
                          "planted_auroc": planted_aurocs})
+    rule_grown, rule_decisions, ratios = grow_ratio_rule_arms(growth, seed_arms, rules) if rules else ({}, {}, [])
+    rule_arms, scored = [], {}
+    for (seed_arm, name), (modules, multiplicity) in rule_grown.items():
+        decision = rule_decisions[name]
+        key = (seed_arm, decision["removed"], decision["floor_columns"])
+        if key not in scored:  # rules that grew the same modules share their head and their random-group control
+            members = [np.asarray(module.members, dtype=int) for module in modules]
+            signs = [np.asarray(module.signs, dtype=int) for module in modules]
+            _, _, grown_aurocs = scored_head(module_signed_mean(world.scaled_response, world.reached, members, signs),
+                                             world, settings)
+            group_generator = np.random.default_rng([seed, RATIO_GROUP_STREAM, SEED_ARMS.index(seed_arm),
+                                                     decision["removed"], int(round(1000 * decision["floor_columns"]))])
+            groups = random_connected_groups([len(module.members) for module in modules], growth.neighbours,
+                                             growth.candidates, group_generator)
+            group_signs = [flip_signs_from_largest(growth.profiles, group) for group in groups]
+            _, _, group_aurocs = scored_head(module_signed_mean(world.scaled_response, world.reached, groups, group_signs),
+                                             world, settings)
+            scored[key] = (grown_aurocs, group_aurocs, len(groups))
+        grown_aurocs, group_aurocs, group_count = scored[key]
+        rule_arms.append({"seed_arm": seed_arm, "rule": name, "seeds": int(sum(multiplicity)), "random_groups": group_count,
+                          **growth_measures(growth, modules),
+                          "connected": bool(all(is_connected(module.members, growth.neighbours) for module in modules)),
+                          "auroc": grown_aurocs, "true_module_auroc": true_aurocs, "random_group_auroc": group_aurocs,
+                          "planted_auroc": planted_aurocs})
     resample_generator = np.random.default_rng([seed, RESAMPLE_STREAM, num_training, int(round(1000 * kappa))])
     resampled = {arm: [] for arm in grown}
+    rule_resampled, rule_resample_decisions = {arm: [] for arm in rule_grown}, []
     for _ in range(settings.resamples):
         rows = resample_generator.integers(num_training, size=num_training)
-        grown_resample, _ = grow_every_arm(resampled_growth_world(world, rows), seed_arms, floor_arms, ("centroid",), settings)
+        resampled_world = resampled_growth_world(world, rows)
+        grown_resample, _ = grow_every_arm(resampled_world, seed_arms, floor_arms, ("centroid",), settings)
         for arm, (modules, _) in grown_resample.items():
             resampled[arm].append([set(module.members) for module in modules])
+        if rules:  # the rule decided again on the resample, from its own R and candidates
+            rule_resample, decisions, resample_ratios = grow_ratio_rule_arms(resampled_world, seed_arms, rules)
+            for arm, (modules, _) in rule_resample.items():
+                rule_resampled[arm].append([set(module.members) for module in modules])
+            rule_resample_decisions.append({"ratio_0": resample_ratios[0], "decisions": decision_record(decisions)})
     for arm in arms:
         if arm["pruning_arm"] == "none":
             arm["resample_agreement"] = resample_agreement(
                 resampled[(arm["seed_arm"], arm["floor_arm"], arm["admission_arm"])], growth.planted_members)
         else:
             arm["resample_agreement"] = {"modules": None, "planted": None}
+    for arm in rule_arms:
+        arm["resample_agreement"] = resample_agreement(rule_resampled[(arm["seed_arm"], arm["rule"])], growth.planted_members)
     return {"world": 2, "seed": seed, "kappa": kappa, "num_training": num_training, "floors": floors,
-            "description": world.description, "arms": arms, "seconds": time.time() - started}
+            "description": world.description, "arms": arms,
+            "ratio_rule": ratio_rule_record(ratios, rule_decisions, rule_arms, rule_resample_decisions),
+            "seconds": time.time() - started}
 
 
 def run_one_job(job: tuple) -> dict:
@@ -1317,8 +1580,233 @@ def session_choices(resamples: int, head_epochs: int) -> list[str]:
     ]
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Report: the follow-up of 9.161 (g)
+# ---------------------------------------------------------------------------------------------------------------------
+
+def ratio_rules(thresholds: list[float], near_copy_tests: list[str], adopted_thresholds: list[float],
+                largest_removal: int) -> list[RatioRule]:
+    """The follow-up's rules (n_over_ratio, every threshold and near-copy test) and then 9.161 (g) as adopted
+    (remove_to_limit) at each adopted threshold, the reference."""
+    rules = [RatioRule(threshold, test, "n_over_ratio", largest_removal) for threshold in thresholds for test in near_copy_tests]
+    rules += [RatioRule(threshold, "limit", "remove_to_limit", largest_removal) for threshold in adopted_thresholds]
+    return rules
+
+
+RATIO_RULE_LEFT_OUT = [
+    "The ratio rule is measured on these synthetic worlds only, not on the project's own profiles, which do not exist "
+    "yet (9.161 (g) asks for R on them \"once they exist\").",
+    "Near-copy columns are exact repeats of a distinct column (the 4 December reading's construction); copies that "
+    "carry noise of their own are not run, and World 2 has no near-copy perturbations.",
+    "The ratio rule's arms use the centroid admission of 9.158 (8) only (not min_to_members, which 9.161 (i) keeps as "
+    "an arm of its own), and they are not pruned (9.161 (h) dropped the pruning). In the near-copy worlds the "
+    "shared_factor and min_to_members admission arms are not run, and the growth on the distinct columns alone has no "
+    "resamples.",
+    "Keeping the components whose removal lowered R before the rule falls back, with the floor at n over the residual's "
+    "R, is not run (see the proposals of the ratio rule's section).",
+]
+
+
+def ratio_rule_proposals(arguments: argparse.Namespace) -> list[str]:
+    """The ratio rule's open choices, each with the values run, as the page states them for the owner. None is picked."""
+    copies = ", ".join(str(copy) for copy in arguments.world1_copies) or "none"
+    return [
+        f"**The threshold.** Values run: {arguments.ratio_thresholds} for the follow-up's rule"
+        f" and {arguments.adopted_ratio_thresholds} for 9.161 (g) as adopted. 1.25 is the value (g) adopted for the "
+        "removal (the 4 December reading set it after computing R, and no recovery, on seeds 0 to 2 of World 1); 1.15 is "
+        "the reading's check on sensitivity (its section 1.5). Which threshold the follow-up keeps is the owner's.",
+        f"**How the rule tells that removal does not bring R to the threshold** (how near-copy columns are told). Values "
+        f"run: {arguments.near_copy_tests}. `limit`: no R_k at or below the threshold for k up to the largest removal "
+        "(the row's \"remove while that brings the ratio to the threshold, otherwise use n over the ratio\"). "
+        "`no_decrease`: also at the first removal that does not lower R, R_k >= R_(k-1) (the reading's guard, its section "
+        "1.6 points 1 and 3: \"stop when removal no longer lowers R\", untested there). Which test the rule keeps is the "
+        "owner's.",
+        f"**The largest removal.** {arguments.largest_removal} components, the K_MAX of the reading's probe, capped at "
+        "n - 2; no other value is run.",
+        "**What the rule does then.** `n_over_ratio`: nothing is removed and the floor of (10) is computed with n / R_0 "
+        "columns, R_0 being R before any removal with n reference columns (the reading's \"otherwise remove nothing and "
+        "use n / R in the floor\"). This is the follow-up's rule. `remove_to_limit` is 9.161 (g) as adopted, which has no "
+        "second half: where the threshold is never reached it removes the largest removal and keeps the floor at n (as "
+        "the probe's median_rule_125 did); it runs as the reference. The other reading of the row's words, keeping the "
+        "components whose removal lowered R and then using n over the residual's R, is not run.",
+        "**What R is measured on.** The candidate nodes' profiles: R_0 with n reference columns; R_k after the first k "
+        "principal components of the mean-centred unit-length candidate profiles are projected out of every profile, "
+        "with n - k reference columns (the probe's); the floor's N is the number of candidates as in (10). Seeds are "
+        "taken from the profiles the rule leaves, as the shared_factor arm takes them.",
+        f"**The near-copy worlds.** World 1 with n / r distinct columns, each repeated r = {copies} times in blocks, "
+        f"at n {arguments.world1_copy_columns} and every noise and column correlation of World 1; the reading built "
+        "this kind of world at c 0, noise 1 and n 300 (75 distinct columns repeated 4 times). Beside the ratio rule they "
+        "run the centroid arms of the floor arms, and the centroid growth on the distinct columns alone with the floor "
+        "at n / r (the reading's reference).",
+        "**The resamples.** The rule is decided again on each bootstrap resample from that resample's own R, n counting "
+        "the drawn columns, duplicates included, as for the other arms. A resample drawn with replacement holds repeated "
+        "columns, so the decisions on the resamples are reported beside those on the worlds.",
+    ]
+
+
+def rule_cell(decisions: list[dict]) -> str:
+    """Over the decisions given: the mean number of components removed; the mean column count of the floor; and how
+    many took each branch of ratio_rule_decision, within the threshold / removed to it / fell back / removed to the
+    limit."""
+    if not decisions:
+        return "n/a"
+    branches = [decision["branch"] for decision in decisions]
+    counts = [branches.count("within_threshold"), branches.count("removed"),
+              sum(branch.startswith("fell_back") for branch in branches), branches.count("limit_reached")]
+    removed = float(np.mean([decision["removed"] for decision in decisions]))
+    floor_columns = float(np.mean([decision["floor_columns"] for decision in decisions]))
+    return f"{removed:.1f}; {floor_columns:.1f}; " + " / ".join(str(count) for count in counts)
+
+
+def ratio_range(values: list[float]) -> str:
+    return f"{np.mean(values):.2f} ({min(values):.2f} to {max(values):.2f})" if values else "n/a"
+
+
+def rule_decision_tables(cells: list[tuple[str, list[dict]]], key_header: str, rules: list[RatioRule]) -> list[str]:
+    """Two tables: the rule's decisions on the worlds and on their resamples, one row per cell of runs."""
+    names = [rule.name for rule in rules]
+    header = f"| {key_header} | R_0, mean (range) | " + " | ".join(f"`{name}`" for name in names) + " |"
+    rule_line = "|---" * (key_header.count("|") + 2 + len(names)) + "|"
+    on_worlds, on_resamples = [header, rule_line], [header, rule_line]
+    for label, runs in cells:
+        records = [run["ratio_rule"] for run in runs]
+        on_worlds.append(f"| {label} | {ratio_range([record['ratios'][0] for record in records])} | "
+                         + " | ".join(rule_cell([record["decisions"][name] for record in records]) for name in names) + " |")
+        resamples = [resample for record in records for resample in record["resamples"]]
+        on_resamples.append(f"| {label} | {ratio_range([resample['ratio_0'] for resample in resamples])} | "
+                            + " | ".join(rule_cell([resample["decisions"][name] for resample in resamples]) for name in names) + " |")
+    return (["Each rule's cell: the mean number of components removed; the mean column count of the floor of (10); and "
+             "how many worlds took each branch: within the threshold at R_0 / removed to the threshold / fell back to n / "
+             "R_0 / removed to the largest removal without reaching the threshold (`remove_to_limit` only). On the "
+             "worlds:", ""] + on_worlds
+            + ["", "On their bootstrap resamples (each resample decided from its own R):", ""] + on_resamples + [""])
+
+
+def world_one_cells(runs: list[dict], arguments: argparse.Namespace, columns: list[int]) -> list[tuple[tuple, list[dict]]]:
+    cells = []
+    for noise in arguments.world1_noise:
+        for num_columns in columns:
+            for correlation in arguments.world1_correlations:
+                cell = [run for run in runs if run["noise"] == noise and run["columns"] == num_columns
+                        and run["column_correlation"] == correlation]
+                if cell:
+                    cells.append(((noise, num_columns, correlation), cell))
+    return cells
+
+
+def growth_table(title: str, key_header: str, rows: list[tuple[str, list[dict]]]) -> list[str]:
+    columns = key_header.count("|") + 1 + GROWTH_HEADER.count("|") + 1
+    lines = [f"### {title}", "", f"| {key_header} | {GROWTH_HEADER} |", "|---" * columns + "|"]
+    lines += [f"| {label} | " + " | ".join(growth_cells(arms)) + " |" for label, arms in rows if arms]
+    return lines + [""]
+
+
+def rule_arms_of(runs: list[dict], seed_arm: str, name: str) -> list[dict]:
+    return [arm for run in runs for arm in run["ratio_rule"]["arms"] if arm["seed_arm"] == seed_arm and arm["rule"] == name]
+
+
+def render_ratio_rule(first_runs: list[dict], copy_runs: list[dict], second_runs: list[dict],
+                      arguments: argparse.Namespace) -> list[str]:
+    """The section of the ratio rule, the follow-up of 9.161 (g): its proposals, its decisions and its growth in World
+    1, the near-copy worlds and World 2."""
+    rules = arguments.rules
+    lines = ["## The follow-up of 9.161 (g): the ratio rule as an arm of the check", "",
+             "Row 9.161 (g) adopts a correction of (10) for correlated columns keyed to R, the median over pairs of "
+             "candidate nodes of the squared cosine of their profiles divided by the median independent profiles of n "
+             "columns would give: while R is above the threshold, principal components of the unit-length profiles are "
+             "removed one at a time and growth runs on the residual with the floor at n. It leaves to this follow-up "
+             "\"a rule doing both (remove while that brings the ratio to the threshold, otherwise use n over the ratio)\", "
+             "\"to be built and tested as an arm, with its threshold, before it is relied on\". The rule as built is "
+             "`ratio_rule_decision` of `experiments/run_planted_growth_check.py`: within the threshold at R_0 nothing is "
+             "removed; otherwise the first k with R_k at or below the threshold is removed with the floor at n; where "
+             "removal does not bring R to the threshold, the rule falls back to removing nothing with the floor's column "
+             "count n / R_0. Every open choice below is a parameter, the values run are those the row or the 4 December "
+             "reading proposes, and none is picked here: each is the owner's. The numbers are reported, not "
+             "interpreted; reading them is owed to a Fable pass (9.161's status).", "",
+             "### Proposals for the owner: the rule's open choices and the values run", ""]
+    lines += [f"- {item}" for item in ratio_rule_proposals(arguments)]
+    lines += ["", "The rules run, as the tables name them: " + "; ".join(f"`{rule.name}`" for rule in rules) + ".", ""]
+    world_header = "noise | n | column correlation"
+    if first_runs:
+        cells = world_one_cells(first_runs, arguments, arguments.world1_columns)
+        lines += ["### World 1: the rule's decisions", "",
+                  "Mean (range) over the world seeds of R_0, and each rule's decision.", ""]
+        lines += rule_decision_tables([(f"{noise:g} | {n} | {c:g}", runs) for (noise, n, c), runs in cells], world_header, rules)
+        for seed_arm in arguments.seed_arms:
+            for rule in rules:
+                lines += growth_table(f"World 1, ratio rule `{rule.name}`, seeds `{seed_arm}`", world_header,
+                                      [(f"{noise:g} | {n} | {c:g}", rule_arms_of(runs, seed_arm, rule.name))
+                                       for (noise, n, c), runs in cells])
+    for copies in sorted({run["copies"] for run in copy_runs}):
+        runs_of_copies = [run for run in copy_runs if run["copies"] == copies]
+        cells = world_one_cells(runs_of_copies, arguments, arguments.world1_copy_columns)
+        rows = [(f"{noise:g} | {n} | {c:g}", runs) for (noise, n, c), runs in cells]
+        lines += [f"### Near-copy columns, each column repeated {copies} times: the rule's decisions", "",
+                  f"World 1 with n / {copies} distinct columns, each repeated {copies} times in blocks; n is the column "
+                  "count with the repeats. The planted modules and the graph are those of the world seed. Cells as in "
+                  "World 1.", ""]
+        lines += rule_decision_tables(rows, world_header, rules)
+        for seed_arm in arguments.seed_arms:
+            for floor_arm in arguments.floor_arms:
+                lines += growth_table(f"Near-copy columns ({copies} copies), seeds `{seed_arm}`, admission `centroid`, "
+                                      f"floor `{floor_arm}`", world_header,
+                                      [(label, [arm for run in runs for arm in run["arms"] if arm["seed_arm"] == seed_arm
+                                                and arm["floor_arm"] == floor_arm and arm["admission_arm"] == "centroid"])
+                                       for label, runs in rows])
+            lines += growth_table(f"Near-copy columns ({copies} copies), seeds `{seed_arm}`, the distinct columns alone "
+                                  f"(n / {copies} columns, floor at n / {copies}, no resamples)", world_header,
+                                  [(label, [arm for run in runs for arm in run["distinct_reference"] if arm["seed_arm"] == seed_arm])
+                                   for label, runs in rows])
+            for rule in rules:
+                lines += growth_table(f"Near-copy columns ({copies} copies), ratio rule `{rule.name}`, seeds `{seed_arm}`",
+                                      world_header, [(label, rule_arms_of(runs, seed_arm, rule.name)) for label, runs in rows])
+    if second_runs:
+        rows = []
+        for kappa in arguments.world2_couplings:
+            for num_training in arguments.world2_training_sizes:
+                runs = [run for run in second_runs if run["kappa"] == kappa and run["num_training"] == num_training]
+                if runs:
+                    rows.append((f"{kappa:g} | {num_training}", runs))
+        lines += ["### World 2: the rule's decisions", "",
+                  "R on the candidate nodes' training profiles (the propagated response h over the training "
+                  "perturbations). The rule's arms are read by the same head as the other arms, beside a random-group "
+                  "control with the sizes of the rule's modules, and are not pruned.", ""]
+        lines += rule_decision_tables(rows, "kappa | training perturbations", rules)
+        for seed_arm in arguments.seed_arms:
+            for rule in rules:
+                lines += growth_table(f"World 2, ratio rule `{rule.name}`, seeds `{seed_arm}`", "kappa | training perturbations",
+                                      [(label, rule_arms_of(runs, seed_arm, rule.name)) for label, runs in rows])
+                auroc_lines = ["The head on each module set: test AUROC, mean over the symptoms, then mean (sd) over seeds.", "",
+                               "| kappa | training perturbations | modules grown | random groups | AUROC, grown | AUROC, true "
+                               "modules | AUROC, random groups | AUROC, planted |", "|---" * 8 + "|"]
+                for label, runs in rows:
+                    arms = rule_arms_of(runs, seed_arm, rule.name)
+                    auroc_lines.append(
+                        f"| {label} | {np.mean([arm['modules'] for arm in arms]):.1f} "
+                        f"| {np.mean([arm['random_groups'] for arm in arms]):.1f} "
+                        f"| {formatted(mean_and_spread([mean_auroc(arm['auroc']) for arm in arms]), 3)} "
+                        f"| {formatted(mean_and_spread([mean_auroc(arm['true_module_auroc']) for arm in arms]), 3)} "
+                        f"| {formatted(mean_and_spread([mean_auroc(arm['random_group_auroc']) for arm in arms]), 3)} "
+                        f"| {formatted(mean_and_spread([mean_auroc(arm['planted_auroc']) for arm in arms]), 3)} |")
+                lines += auroc_lines + [""]
+    return lines
+
+
+def ratio_rule_run_lines(arguments: argparse.Namespace, copy_runs: list[dict]) -> list[str]:
+    """The Run section's lines for the ratio rule's arms (the follow-up of 9.161 (g)), none when no rule is run."""
+    rules = getattr(arguments, "rules", None)
+    if not rules:
+        return []
+    return ["- The ratio rule (the follow-up of 9.161 (g), its own section below): rules "
+            + "; ".join(f"`{rule.name}`" for rule in rules)
+            + f"; largest removal {arguments.largest_removal}; seed arms {arguments.seed_arms}; centroid admission; no "
+            "pruning; in World 1, the near-copy worlds and World 2.",
+            f"- Near-copy worlds (World 1 with each column repeated {arguments.world1_copies} times): n "
+            f"{arguments.world1_copy_columns}, noise and column correlation as World 1; {len(copy_runs)} worlds."]
+
+
 def render(first_runs: list[dict], second_runs: list[dict], arguments: argparse.Namespace, stamp: str, commit: str,
-           today: str, seconds: float, left_out: list[str]) -> str:
+           today: str, seconds: float, left_out: list[str], copy_runs: list[dict] | None = None) -> str:
     lines = [f"<!-- {stamp} -->", "", "# Planted check of the growth rule (decision 9.161)", "", stamp, "",
              f"Every number on this page was measured by this run, on {today} at commit {commit}, on synthetic worlds "
              "built by the script. Nothing here is measured on v5 or on any release of the project's graph or labels "
@@ -1335,6 +1823,7 @@ def render(first_runs: list[dict], second_runs: list[dict], arguments: argparse.
              f"admission arms (World 1) {arguments.admission_arms}; pruning "
              f"arms (World 2) {arguments.pruning_arms}; {arguments.resamples} bootstrap resamples per world; "
              f"head epochs {arguments.head_epochs}; {arguments.num_nodes} nodes; {arguments.test_perturbations} test perturbations in World 2.",
+             *ratio_rule_run_lines(arguments, copy_runs or []),
              f"- {seconds:.0f} s with {arguments.workers} workers.",
              f"- Command: `PYTHONPATH=. python experiments/run_planted_growth_check.py {arguments.command_line}`", "",
              "What the run leaves out, so that no cap is silent:", ""]
@@ -1349,6 +1838,8 @@ def render(first_runs: list[dict], second_runs: list[dict], arguments: argparse.
         lines += render_first_world(first_runs, arguments)
     if second_runs:
         lines += render_second_world(second_runs, arguments)
+    if getattr(arguments, "rules", None):
+        lines += render_ratio_rule(first_runs, copy_runs or [], second_runs, arguments)
     return "\n".join(lines) + "\n"
 
 
@@ -1368,6 +1859,18 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--admission-arms", nargs="+", default=list(ADMISSION_ARMS), choices=ADMISSION_ARMS,
                         help="World 1 only; World 2 always uses centroid")
     parser.add_argument("--pruning-arms", nargs="+", default=list(PRUNING_ARMS), choices=PRUNING_ARMS)
+    parser.add_argument("--ratio-thresholds", type=float, nargs="*", default=list(RATIO_THRESHOLDS),
+                        help="the ratio rule's thresholds (the follow-up of 9.161 (g)); none runs no follow-up arm")
+    parser.add_argument("--near-copy-tests", nargs="*", default=list(NEAR_COPY_TESTS), choices=NEAR_COPY_TESTS,
+                        help="how the ratio rule tells that removal does not bring R to the threshold")
+    parser.add_argument("--adopted-ratio-thresholds", type=float, nargs="*", default=list(ADOPTED_RATIO_THRESHOLDS),
+                        help="thresholds at which 9.161 (g) as adopted (remove_to_limit) runs as the reference")
+    parser.add_argument("--largest-removal", type=int, default=LARGEST_REMOVAL,
+                        help="the most components the ratio rule removes")
+    parser.add_argument("--world1-copies", type=int, nargs="*", default=list(COPIES),
+                        help="near-copy worlds: each distinct column repeated this many times; none runs no such world")
+    parser.add_argument("--world1-copy-columns", type=int, nargs="+", default=list(COPY_COLUMNS),
+                        help="near-copy worlds: n, a multiple of every --world1-copies value")
     parser.add_argument("--resamples", type=int, default=PlantSettings.resamples)
     parser.add_argument("--head-epochs", type=int, default=PlantSettings.head_epochs)
     parser.add_argument("--num-nodes", type=int, default=WorldSettings.num_nodes, help="smaller only for tests")
@@ -1384,24 +1887,38 @@ def main(argv: list[str] | None = None) -> None:
     today = date.today().isoformat()
     world_settings = WorldSettings(num_nodes=arguments.num_nodes, num_test_perturbations=arguments.test_perturbations)
     settings = PlantSettings(resamples=arguments.resamples, head_epochs=arguments.head_epochs)
+    rules = ratio_rules(arguments.ratio_thresholds, arguments.near_copy_tests, arguments.adopted_ratio_thresholds,
+                        arguments.largest_removal)
+    arguments.rules = rules
+    for copies in arguments.world1_copies:
+        for num_columns in arguments.world1_copy_columns:
+            if copies < 2 or num_columns % copies:
+                parser.error(f"a near-copy world needs at least 2 copies of whole columns, not {copies} of {num_columns}")
     jobs = []
     if 2 in arguments.worlds:  # the longer jobs first, so the pool's tail is short
         largest = max(arguments.world2_training_sizes)
         jobs += [(2, seed, kappa, num_training, largest, world_settings, settings, arguments.seed_arms, arguments.floor_arms,
-                  arguments.pruning_arms)
+                  arguments.pruning_arms, rules)
                  for num_training in sorted(arguments.world2_training_sizes, reverse=True)
                  for kappa in arguments.world2_couplings for seed in arguments.seeds]
     if 1 in arguments.worlds:
+        # (columns, copies) pairs, the largest n first; copies 1 is World 1 as before, more is a near-copy world, which
+        # runs the centroid admission alone beside the ratio rule
+        shapes = [(num_columns, 1) for num_columns in arguments.world1_columns]
+        shapes += [(num_columns, copies) for copies in arguments.world1_copies for num_columns in arguments.world1_copy_columns]
         jobs += [(1, seed, noise, num_columns, correlation, world_settings, settings, arguments.seed_arms,
-                  arguments.floor_arms, arguments.admission_arms)
-                 for num_columns in sorted(arguments.world1_columns, reverse=True) for correlation in arguments.world1_correlations
+                  arguments.floor_arms, arguments.admission_arms if copies == 1 else ["centroid"], rules, copies)
+                 for num_columns, copies in sorted(shapes, reverse=True) for correlation in arguments.world1_correlations
                  for noise in arguments.world1_noise for seed in arguments.seeds]
     started = time.time()
-    first_runs, second_runs = [], []
+    first_runs, second_runs, copy_runs = [], [], []
 
     def collect(run: dict) -> None:
-        (first_runs if run["world"] == 1 else second_runs).append(run)
-        keys = ("world", "seed", "noise", "columns", "column_correlation", "kappa", "num_training")
+        if run["world"] == 2:
+            second_runs.append(run)
+        else:
+            (copy_runs if run.get("copies", 1) > 1 else first_runs).append(run)
+        keys = ("world", "seed", "noise", "columns", "column_correlation", "copies", "kappa", "num_training")
         print(json.dumps({key: run[key] for key in keys if key in run}), f"{run['seconds']:.0f} s in the job,",
               f"{time.time() - started:.0f} s elapsed", flush=True)
 
@@ -1414,16 +1931,20 @@ def main(argv: list[str] | None = None) -> None:
             collect(run_one_job(job))
     seconds = time.time() - started
     first_runs.sort(key=lambda run: (run["noise"], run["columns"], run["column_correlation"], run["seed"]))
+    copy_runs.sort(key=lambda run: (run["copies"], run["noise"], run["columns"], run["column_correlation"], run["seed"]))
     second_runs.sort(key=lambda run: (run["kappa"], run["num_training"], run["seed"]))
-    left_out = LEFT_OUT + list(arguments.left_out)
-    arguments.markdown_output.write_text(render(first_runs, second_runs, arguments, stamp, commit, today, seconds, left_out))
+    left_out = LEFT_OUT + (RATIO_RULE_LEFT_OUT if rules else []) + list(arguments.left_out)
+    arguments.markdown_output.write_text(render(first_runs, second_runs, arguments, stamp, commit, today, seconds, left_out,
+                                                copy_runs))
     arguments.json_output.write_text(json.dumps({
         "stamp": stamp, "commit": commit, "date": today, "command": arguments.command_line, "seconds": seconds,
         "measured_on": "synthetic worlds only; nothing here is measured on v5",
         "world_settings": world_settings.__dict__, "plant_settings": settings.__dict__,
         "matched_jaccard": MATCHED_JACCARD, "link_open_threshold": LINK_OPEN_THRESHOLD, "minimum_reach": MINIMUM_REACH,
         "left_out": left_out, "readings": READINGS, "choices": session_choices(arguments.resamples, arguments.head_epochs),
-        "world1_runs": first_runs, "world2_runs": second_runs}, indent=1) + "\n")
+        "ratio_rule": {"rules": [rule.record() for rule in rules], "proposals": ratio_rule_proposals(arguments),
+                       "copies": arguments.world1_copies, "copy_columns": arguments.world1_copy_columns},
+        "world1_runs": first_runs, "world1_copy_runs": copy_runs, "world2_runs": second_runs}, indent=1) + "\n")
 
 
 if __name__ == "__main__":

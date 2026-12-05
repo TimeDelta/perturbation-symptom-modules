@@ -1486,6 +1486,11 @@
       "recorded": "2026-12-05",
       "what": "the working log of the engineering session that built and ran test 1 of decision 9.162, the planted check of treatment differentiation by derived relief (experiments/run_planted_treatment_differentiation.py, docs/generated/planted_treatment_differentiation.md); engineering only, the numbers not interpreted"
     },
+    "docs/drafts/growth_9161g_arm_build.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-05",
+      "what": "the working log of the engineering session that built and ran the follow-up of decision 9.161 (g), the ratio rule joining the removal of shared components and n over the ratio for near-copy columns, as an arm of the planted growth check (experiments/run_planted_growth_check.py, docs/generated/planted_growth_check.md); engineering only, the numbers not interpreted"
+    },
     "docs/drafts/planted_growth_check_build.progress.md": {
       "class": "draft",
       "recorded": "2026-12-03",
