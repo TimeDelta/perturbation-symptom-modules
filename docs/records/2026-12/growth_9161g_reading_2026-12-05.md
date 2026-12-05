@@ -126,7 +126,8 @@ What the page shows, family by family:
   is not reassuring).
 
 **n over R alone** is on the page only where a rule falls back: the near-copy rows above, and the `no_decrease` rule
-at c = 0.9, where it recovers 0.03 of 8. The probe runs it everywhere (section 5): 6.08 / 2.89 / 0.03 in World 1 at c = 0 / 0.5 / 0.9.
+at c = 0.9, where it recovers 0.03 of 8. The probe runs it everywhere (section 5): 6.08 / 2.89 / 0.03 in World 1 at
+c = 0 / 0.5 / 0.9.
 It is the right correction for copies and the wrong one for shared factors.
 
 **The resamples, where the joined rule and (g) do differ in World 1.** A bootstrap resample of the columns holds
@@ -165,7 +166,8 @@ n = 30, c = 0.5, where R_4 is 1.18 to 1.245: 1.25 stops at 4 and 1.15 goes on to
 n = 1000, where the residual settles at 1.153 and 1.158 with the right five removed: 1.25 stops at 5 and 1.15 runs on
 to 6 and to 10. Recovered counts differ in 2 of the 7 (1 against 3 and 3 against 2 of 8, both at n = 30; mean +0.03
 for 1.15 at c = 0.5, 0.00 elsewhere). The two run-ons cost nothing here (8 against 8, 5 against 5), where on the 4
-December reading's fresh seeds three run-ons lowered two cells' means from 8.0 to 6.7 and 6.0. The page does not contradict that reading;
+December reading's fresh seeds three run-ons lowered two cells' means from 8.0 to 6.7 and 6.0. The page does not
+contradict that reading;
 it has two run-ons where that had three, and these two happened not to remove a module.
 
 **What bounds the threshold from below depends on the world.** The R that the residual settles at once the shared
