@@ -126,3 +126,12 @@ Engineering only; no outside source is read. Not pushed: the session reviews and
   Stamped at doc revision 232 (16 entries), first at `da6b0df9` and again after the decision commit so that each
   records `e813a1f6`. The five unstamped keep `tests/test_study_sheet_diagrams_current.py` failing until the doc is
   corrected (not by this pass: the doc is the owner's and was read only) and they are stamped.
+- Committed: `99807250` (the 16 stamps and this log), `6e0d6a13` (the regenerated pages: status, decision history,
+  amendment history, registered core, file index, docs index; the decision history now reads 373 versions of the
+  log).
+- Full suite at `6e0d6a13` (`set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`, 13 min 55 s):
+  3241 passed, 51 skipped, 5 failed. The five failures are
+  `tests/test_study_sheet_diagrams_current.py::test_the_diagram_was_checked_against_what_it_depicts_now` for the five
+  diagrams left unstamped above (`236f9823-56fb`, `64d7b2e6-81e2`, `a7538790-dcbd`, `d282955a-f81a`,
+  `e14e5c78-5ab9`), and nothing else. They pass once the doc is corrected and each is stamped; until then the branch
+  does not meet the rule that a failing suite is not pushed. End of the pass; not pushed.
