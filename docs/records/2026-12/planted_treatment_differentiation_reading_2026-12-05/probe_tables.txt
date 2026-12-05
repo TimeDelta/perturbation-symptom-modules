@@ -1,0 +1,370 @@
+== 0. The probe's standard measures against the page's JSON, seeds 0-4: own ranks of every arm, reading and reliever set ==
+260 rank lists compared, 0 differ
+patterns redrawn after calibrated_dose refused one (the script itself stops at the first), per world:
+   seed 5 kappa 1: one_module_each 1 of 8 patterns, every_module_equally 0 of 64
+   seed 8 kappa 4: one_module_each 0 of 8 patterns, every_module_equally 1 of 64
+largest departure of a reliever's planted drive on its own module from beta = -2.944, over all worlds: 5.3e-15
+
+== 1. Standard run: mean own rank, mean (sd) over worlds; chance 4.5 ==
+-- seeds 0-4 (the page's), kappa 1, 5 worlds
+   one_module_each: planted_patient 1.00 (0.00)
+      planted      joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.00 (0.00) | mean_link/logit 1.00 (0.00)
+      true_modules joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.15 (0.14) | mean_link/logit 1.27 (0.27)
+      grown        joint/activation_fall 2.05 (0.68) | joint/logit 2.15 (0.61) | mean_link/activation_fall 3.00 (0.88) | mean_link/logit 3.08 (0.88)
+   every_module_equally: planted_patient 4.65 (0.76)
+      planted      joint/activation_fall 4.62 (0.71) | joint/logit 4.58 (0.83) | mean_link/activation_fall 4.53 (0.21) | mean_link/logit 4.33 (0.50)
+      true_modules joint/activation_fall 4.55 (0.78) | joint/logit 4.53 (0.75) | mean_link/activation_fall 4.33 (0.14) | mean_link/logit 4.40 (0.32)
+      grown        joint/activation_fall 4.70 (1.23) | joint/logit 4.40 (1.26) | mean_link/activation_fall 4.20 (0.64) | mean_link/logit 4.12 (0.39)
+   one_module_each, ranked first of 8 (primary): planted 8.0, true_modules 8.0, grown 5.4
+   one_module_each, worlds with exact p <= 0.05 (primary): planted 5, true_modules 5, grown 5
+   every_module_equally, worlds with exact p <= 0.05 (primary): planted 0, true_modules 0, grown 0
+   one_module_each, mean Spearman with the planted truth: planted: joint/activation_fall 0.88 (0.05), joint/logit 0.88 (0.04), mean_link/activation_fall 0.84 (0.09), mean_link/logit 0.82 (0.11); true_modules: joint/activation_fall 0.84 (0.04), joint/logit 0.84 (0.06), mean_link/activation_fall 0.80 (0.05), mean_link/logit 0.75 (0.04); grown: joint/activation_fall 0.53 (0.20), joint/logit 0.51 (0.24), mean_link/activation_fall 0.43 (0.30), mean_link/logit 0.41 (0.30)
+-- seeds 0-4 (the page's), kappa 4, 5 worlds
+   one_module_each: planted_patient 1.00 (0.00)
+      planted      joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.00 (0.00) | mean_link/logit 1.00 (0.00)
+      true_modules joint/activation_fall 1.02 (0.06) | joint/logit 1.05 (0.11) | mean_link/activation_fall 1.62 (0.42) | mean_link/logit 1.77 (0.48)
+      grown        joint/activation_fall 1.98 (0.63) | joint/logit 1.98 (0.63) | mean_link/activation_fall 2.80 (0.76) | mean_link/logit 2.95 (0.74)
+   every_module_equally: planted_patient 4.85 (0.88)
+      planted      joint/activation_fall 4.72 (0.93) | joint/logit 4.62 (0.94) | mean_link/activation_fall 4.58 (0.77) | mean_link/logit 4.60 (0.76)
+      true_modules joint/activation_fall 4.45 (0.93) | joint/logit 4.47 (0.91) | mean_link/activation_fall 4.50 (0.54) | mean_link/logit 4.60 (0.49)
+      grown        joint/activation_fall 5.03 (0.85) | joint/logit 5.12 (1.04) | mean_link/activation_fall 4.58 (0.34) | mean_link/logit 4.70 (0.34)
+   one_module_each, ranked first of 8 (primary): planted 8.0, true_modules 7.8, grown 5.6
+   one_module_each, worlds with exact p <= 0.05 (primary): planted 5, true_modules 5, grown 5
+   every_module_equally, worlds with exact p <= 0.05 (primary): planted 0, true_modules 0, grown 0
+   one_module_each, mean Spearman with the planted truth: planted: joint/activation_fall 0.91 (0.06), joint/logit 0.92 (0.06), mean_link/activation_fall 0.88 (0.10), mean_link/logit 0.88 (0.11); true_modules: joint/activation_fall 0.83 (0.08), joint/logit 0.84 (0.08), mean_link/activation_fall 0.70 (0.06), mean_link/logit 0.66 (0.05); grown: joint/activation_fall 0.66 (0.11), joint/logit 0.65 (0.11), mean_link/activation_fall 0.51 (0.08), mean_link/logit 0.49 (0.08)
+-- seeds 5-9 (new), kappa 1, 5 worlds
+   one_module_each: planted_patient 1.00 (0.00)
+      planted      joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.00 (0.00) | mean_link/logit 1.00 (0.00)
+      true_modules joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.12 (0.22) | mean_link/logit 1.20 (0.21)
+      grown        joint/activation_fall 1.80 (0.66) | joint/logit 1.77 (0.62) | mean_link/activation_fall 2.42 (0.49) | mean_link/logit 2.48 (0.44)
+   every_module_equally: planted_patient 4.42 (0.42)
+      planted      joint/activation_fall 4.28 (0.54) | joint/logit 4.22 (0.58) | mean_link/activation_fall 4.53 (0.73) | mean_link/logit 4.47 (0.76)
+      true_modules joint/activation_fall 4.30 (0.55) | joint/logit 4.30 (0.48) | mean_link/activation_fall 4.38 (0.52) | mean_link/logit 4.50 (0.68)
+      grown        joint/activation_fall 4.45 (0.87) | joint/logit 4.47 (0.94) | mean_link/activation_fall 4.62 (0.68) | mean_link/logit 4.65 (0.58)
+   one_module_each, ranked first of 8 (primary): planted 8.0, true_modules 8.0, grown 6.2
+   one_module_each, worlds with exact p <= 0.05 (primary): planted 5, true_modules 5, grown 5
+   every_module_equally, worlds with exact p <= 0.05 (primary): planted 0, true_modules 0, grown 0
+   one_module_each, mean Spearman with the planted truth: planted: joint/activation_fall 0.92 (0.04), joint/logit 0.93 (0.03), mean_link/activation_fall 0.90 (0.08), mean_link/logit 0.90 (0.08); true_modules: joint/activation_fall 0.87 (0.05), joint/logit 0.87 (0.04), mean_link/activation_fall 0.85 (0.10), mean_link/logit 0.81 (0.11); grown: joint/activation_fall 0.58 (0.20), joint/logit 0.59 (0.20), mean_link/activation_fall 0.62 (0.18), mean_link/logit 0.61 (0.17)
+-- seeds 5-9 (new), kappa 4, 5 worlds
+   one_module_each: planted_patient 1.00 (0.00)
+      planted      joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.05 (0.11) | mean_link/logit 1.05 (0.11)
+      true_modules joint/activation_fall 1.02 (0.06) | joint/logit 1.02 (0.06) | mean_link/activation_fall 2.12 (0.38) | mean_link/logit 2.15 (0.37)
+      grown        joint/activation_fall 1.70 (0.43) | joint/logit 1.73 (0.39) | mean_link/activation_fall 2.70 (0.39) | mean_link/logit 2.75 (0.35)
+   every_module_equally: planted_patient 5.05 (0.33)
+      planted      joint/activation_fall 4.83 (0.46) | joint/logit 4.78 (0.30) | mean_link/activation_fall 4.53 (0.35) | mean_link/logit 4.60 (0.21)
+      true_modules joint/activation_fall 4.88 (0.40) | joint/logit 4.85 (0.36) | mean_link/activation_fall 4.72 (0.48) | mean_link/logit 4.88 (0.27)
+      grown        joint/activation_fall 5.15 (0.82) | joint/logit 5.17 (0.80) | mean_link/activation_fall 4.72 (0.50) | mean_link/logit 4.72 (0.50)
+   one_module_each, ranked first of 8 (primary): planted 8.0, true_modules 7.8, grown 6.4
+   one_module_each, worlds with exact p <= 0.05 (primary): planted 5, true_modules 5, grown 5
+   every_module_equally, worlds with exact p <= 0.05 (primary): planted 0, true_modules 0, grown 0
+   one_module_each, mean Spearman with the planted truth: planted: joint/activation_fall 0.93 (0.05), joint/logit 0.93 (0.05), mean_link/activation_fall 0.91 (0.04), mean_link/logit 0.91 (0.04); true_modules: joint/activation_fall 0.80 (0.08), joint/logit 0.80 (0.09), mean_link/activation_fall 0.58 (0.15), mean_link/logit 0.58 (0.16); grown: joint/activation_fall 0.65 (0.20), joint/logit 0.65 (0.20), mean_link/activation_fall 0.51 (0.18), mean_link/logit 0.51 (0.18)
+-- seeds 0-9, kappa 1, 10 worlds
+   one_module_each: planted_patient 1.00 (0.00)
+      planted      joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.00 (0.00) | mean_link/logit 1.00 (0.00)
+      true_modules joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.14 (0.17) | mean_link/logit 1.24 (0.23)
+      grown        joint/activation_fall 1.93 (0.65) | joint/logit 1.96 (0.61) | mean_link/activation_fall 2.71 (0.73) | mean_link/logit 2.77 (0.73)
+   every_module_equally: planted_patient 4.54 (0.59)
+      planted      joint/activation_fall 4.45 (0.62) | joint/logit 4.40 (0.70) | mean_link/activation_fall 4.53 (0.50) | mean_link/logit 4.40 (0.61)
+      true_modules joint/activation_fall 4.42 (0.65) | joint/logit 4.41 (0.60) | mean_link/activation_fall 4.35 (0.36) | mean_link/logit 4.45 (0.50)
+      grown        joint/activation_fall 4.58 (1.01) | joint/logit 4.44 (1.05) | mean_link/activation_fall 4.41 (0.66) | mean_link/logit 4.39 (0.54)
+   one_module_each, ranked first of 8 (primary): planted 8.0, true_modules 8.0, grown 5.8
+   one_module_each, worlds with exact p <= 0.05 (primary): planted 10, true_modules 10, grown 10
+   every_module_equally, worlds with exact p <= 0.05 (primary): planted 0, true_modules 0, grown 0
+   one_module_each, mean Spearman with the planted truth: planted: joint/activation_fall 0.90 (0.04), joint/logit 0.91 (0.04), mean_link/activation_fall 0.87 (0.09), mean_link/logit 0.86 (0.10); true_modules: joint/activation_fall 0.86 (0.05), joint/logit 0.85 (0.05), mean_link/activation_fall 0.83 (0.08), mean_link/logit 0.78 (0.08); grown: joint/activation_fall 0.56 (0.19), joint/logit 0.55 (0.21), mean_link/activation_fall 0.52 (0.26), mean_link/logit 0.51 (0.25)
+-- seeds 0-9, kappa 4, 10 worlds
+   one_module_each: planted_patient 1.00 (0.00)
+      planted      joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.02 (0.08) | mean_link/logit 1.02 (0.08)
+      true_modules joint/activation_fall 1.02 (0.05) | joint/logit 1.04 (0.08) | mean_link/activation_fall 1.88 (0.46) | mean_link/logit 1.96 (0.45)
+      grown        joint/activation_fall 1.84 (0.53) | joint/logit 1.85 (0.51) | mean_link/activation_fall 2.75 (0.57) | mean_link/logit 2.85 (0.56)
+   every_module_equally: planted_patient 4.95 (0.64)
+      planted      joint/activation_fall 4.78 (0.69) | joint/logit 4.70 (0.66) | mean_link/activation_fall 4.55 (0.57) | mean_link/logit 4.60 (0.52)
+      true_modules joint/activation_fall 4.66 (0.71) | joint/logit 4.66 (0.68) | mean_link/activation_fall 4.61 (0.50) | mean_link/logit 4.74 (0.40)
+      grown        joint/activation_fall 5.09 (0.79) | joint/logit 5.15 (0.88) | mean_link/activation_fall 4.65 (0.41) | mean_link/logit 4.71 (0.40)
+   one_module_each, ranked first of 8 (primary): planted 8.0, true_modules 7.8, grown 6.0
+   one_module_each, worlds with exact p <= 0.05 (primary): planted 10, true_modules 10, grown 10
+   every_module_equally, worlds with exact p <= 0.05 (primary): planted 0, true_modules 0, grown 0
+   one_module_each, mean Spearman with the planted truth: planted: joint/activation_fall 0.92 (0.05), joint/logit 0.93 (0.05), mean_link/activation_fall 0.89 (0.08), mean_link/logit 0.90 (0.08); true_modules: joint/activation_fall 0.82 (0.08), joint/logit 0.82 (0.08), mean_link/activation_fall 0.64 (0.13), mean_link/logit 0.62 (0.12); grown: joint/activation_fall 0.65 (0.15), joint/logit 0.65 (0.15), mean_link/activation_fall 0.51 (0.13), mean_link/logit 0.50 (0.13)
+
+== 2. Scale of the relievers (seeds 0-9) ==
+kappa 1: dose min 9.63e-05 median 0.00393 max 0.00904 (a training source: median 1); nodes reached by a reliever median 220 (min 57, max 372), by a training perturbation median 306; largest |x| of a reliever median 0.402 (max 0.713), of a training perturbation median 5.14
+   training rows with a module's planted value at or below minus its half-way value: mean share 0.100 (min 0.074); at or above plus: 0.100
+   planted drive of a reliever on another class's module: median |.| over pairs, median over worlds 0.000456; largest |.| per world: median 0.852, max 1.92; most negative -1.92, most positive 0.952 (own drive: -2.944)
+kappa 4: dose min 1.48e-06 median 0.000521 max 0.00236 (a training source: median 1); nodes reached by a reliever median 191 (min 24, max 370), by a training perturbation median 307; largest |x| of a reliever median 0.0715 (max 0.27), of a training perturbation median 5.04
+   training rows with a module's planted value at or below minus its half-way value: mean share 0.099 (min 0.067); at or above plus: 0.100
+   planted drive of a reliever on another class's module: median |.| over pairs, median over worlds 7.58e-06; largest |.| per world: median 0.566, max 5.94; most negative -0.843, most positive 5.94 (own drive: -2.944)
+
+== 3. Drives in the fitted heads (seeds 0-9) ==
+kappa 1: true-module head, own reliever's drive on its module (planted: -2.944): min -4.47, 10th pct -3.6, median -3.01, 90th pct -2.3, max -0.219; share weaker than -0.5: 0.01; positive: 0 of 80
+   grown head: modules 65.4, with a negative scale 31.8; grown modules a reliever drives by more than 0.1 logit: median 3, none for 2 of 80 relievers; a reliever's largest opposition on any grown module: median 0.792 logit, below 0.1 for 8 of 80
+   negative control, planted drive of a control reliever on a module (intended: -2.944 on each): min -9.1, max -1.3, sd across the modules within a reliever, mean 0.407
+kappa 4: true-module head, own reliever's drive on its module (planted: -2.944): min -2.89, 10th pct -2.28, median -1.08, 90th pct -0.139, max -0.00338; share weaker than -0.5: 0.20; positive: 0 of 80
+   grown head: modules 81.7, with a negative scale 38.6; grown modules a reliever drives by more than 0.1 logit: median 2, none for 12 of 80 relievers; a reliever's largest opposition on any grown module: median 0.511 logit, below 0.1 for 17 of 80
+   negative control, planted drive of a control reliever on a module (intended: -2.944 on each): min -5.35, max 3.19, sd across the modules within a reliever, mean 0.368
+
+== 4. Deliberately broken derivations, primary reading otherwise: mean own rank, mean (sd) over worlds, seeds 0-9 ==
+sign_flipped                 kappa 1: one_module_each: planted 8.00 (0.00), true_modules 8.00 (0.00), grown 7.08 (0.65) | every_module_equally: planted 4.55 (0.62), true_modules 4.58 (0.65), grown 4.42 (1.01)
+sign_flipped                 kappa 4: one_module_each: planted 8.00 (0.00), true_modules 7.97 (0.05), grown 7.16 (0.53) | every_module_equally: planted 4.22 (0.69), true_modules 4.34 (0.71), grown 3.91 (0.79)
+sign_ignored                 kappa 1: one_module_each: planted 1.00 (0.00), true_modules 1.00 (0.00), grown 1.59 (0.68) | every_module_equally: planted 4.45 (0.62), true_modules 4.42 (0.65), grown 4.62 (0.86)
+sign_ignored                 kappa 4: one_module_each: planted 1.01 (0.04), true_modules 1.06 (0.09), grown 1.66 (0.40) | every_module_equally: planted 4.74 (0.72), true_modules 4.66 (0.68), grown 4.88 (1.01)
+links_permuted_over_modules  kappa 1: one_module_each: planted 4.39 (1.14), true_modules 4.38 (0.95), grown 4.34 (0.59) | every_module_equally: planted 4.19 (0.84), true_modules 4.08 (0.86), grown 4.21 (0.91)
+links_permuted_over_modules  kappa 4: one_module_each: planted 4.42 (0.84), true_modules 4.60 (0.87), grown 4.54 (0.46) | every_module_equally: planted 4.71 (0.82), true_modules 4.76 (0.95), grown 4.36 (0.56)
+links_ignored                kappa 1: one_module_each: planted 4.50 (0.00), true_modules 4.50 (0.00), grown 4.50 (0.00) | every_module_equally: planted 4.50 (0.00), true_modules 4.50 (0.00), grown 4.50 (0.00)
+links_ignored                kappa 4: one_module_each: planted 4.50 (0.00), true_modules 4.50 (0.00), grown 4.50 (0.00) | every_module_equally: planted 4.50 (0.00), true_modules 4.50 (0.00), grown 4.50 (0.00)
+worlds (of 10 per coupling) in which the broken derivation's exact p is <= 0.05, grown arm: sign_ignored: one_module_each kappa 1 10, one_module_each kappa 4 10, every_module_equally kappa 1 0, every_module_equally kappa 4 1; links_permuted_over_modules: one_module_each kappa 1 0, one_module_each kappa 4 0, every_module_equally kappa 1 2, every_module_equally kappa 4 0
+
+== 5. Inducers (the relievers' sources with the sign reversed): mean own rank; 8 is last; seeds 0-9 ==
+kappa 1: planted_patient 8.00 (0.00)
+   planted      joint/activation_fall 8.00 (0.00) | joint/logit 8.00 (0.00) | mean_link/activation_fall 8.00 (0.00) | mean_link/logit 8.00 (0.00)
+   true_modules joint/activation_fall 8.00 (0.00) | joint/logit 8.00 (0.00) | mean_link/activation_fall 7.86 (0.17) | mean_link/logit 7.76 (0.23)
+   grown        joint/activation_fall 7.08 (0.65) | joint/logit 7.04 (0.61) | mean_link/activation_fall 6.29 (0.73) | mean_link/logit 6.22 (0.73)
+kappa 4: planted_patient 8.00 (0.00)
+   planted      joint/activation_fall 8.00 (0.00) | joint/logit 8.00 (0.00) | mean_link/activation_fall 7.97 (0.08) | mean_link/logit 7.97 (0.08)
+   true_modules joint/activation_fall 7.97 (0.05) | joint/logit 7.96 (0.08) | mean_link/activation_fall 7.12 (0.46) | mean_link/logit 7.04 (0.45)
+   grown        joint/activation_fall 7.16 (0.53) | joint/logit 7.15 (0.51) | mean_link/activation_fall 6.25 (0.57) | mean_link/logit 6.15 (0.56)
+
+== 6. Other doses (seeds 0-9). Own rank; Spearman with the planted truth (mean over classes); share of classes whose top reliever is the truth's ==
+   all_times_0.1, kappa 1: planted own drive from -0.398 to -0.296; nodes reached median 216
+   all_times_0.1, kappa 4: planted own drive from -0.323 to -0.294; nodes reached median 134
+   all_times_10, kappa 1: planted own drive from -28.3 to -10.3; nodes reached median 216
+   all_times_10, kappa 4: planted own drive from -29.4 to -17.9; nodes reached median 213
+   all_times_100, kappa 1: planted own drive from -216 to -19.5; nodes reached median 216
+   all_times_100, kappa 4: planted own drive from -292 to -56.8; nodes reached median 216
+   all_times_1000, kappa 1: planted own drive from -906 to -32.1; nodes reached median 216
+   all_times_1000, kappa 4: planted own drive from -2.75e+03 to -115; nodes reached median 216
+   unit_size_1, kappa 1: planted own drive from -2.13e+03 to -20.7; nodes reached median 216
+   unit_size_1, kappa 4: planted own drive from -1.28e+05 to -91.6; nodes reached median 216
+   random_factor_0.1_to_10, kappa 1: planted own drive from -19.9 to -0.361; nodes reached median 216
+   random_factor_0.1_to_10, kappa 4: planted own drive from -25.1 to -0.31; nodes reached median 175
+   random_factor_0.01_to_100, kappa 1: planted own drive from -73.3 to -0.0381; nodes reached median 216
+   random_factor_0.01_to_100, kappa 4: planted own drive from -199 to -0.0317; nodes reached median 170
+-- all_times_0.1, kappa 1, 10 worlds: planted_patient own rank 1.00 (0.00)
+      planted      own rank: joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.00 (0.00) | mean_link/logit 1.00 (0.00)
+                   Spearman with truth: joint/activation_fall 0.92 (0.03) | joint/logit 0.92 (0.03) | mean_link/activation_fall 0.91 (0.06) | mean_link/logit 0.91 (0.06)
+                   top reliever is the truth's: joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.00 (0.00) | mean_link/logit 1.00 (0.00)
+      true_modules own rank: joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.25 (0.24) | mean_link/logit 1.25 (0.24)
+                   Spearman with truth: joint/activation_fall 0.87 (0.03) | joint/logit 0.87 (0.03) | mean_link/activation_fall 0.84 (0.05) | mean_link/logit 0.84 (0.05)
+                   top reliever is the truth's: joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 0.89 (0.11) | mean_link/logit 0.89 (0.11)
+      grown        own rank: joint/activation_fall 1.98 (0.66) | joint/logit 1.98 (0.66) | mean_link/activation_fall 2.76 (0.71) | mean_link/logit 2.76 (0.71)
+                   Spearman with truth: joint/activation_fall 0.54 (0.19) | joint/logit 0.54 (0.19) | mean_link/activation_fall 0.52 (0.24) | mean_link/logit 0.52 (0.24)
+                   top reliever is the truth's: joint/activation_fall 0.71 (0.18) | joint/logit 0.71 (0.18) | mean_link/activation_fall 0.47 (0.17) | mean_link/logit 0.47 (0.17)
+-- all_times_0.1, kappa 4, 10 worlds: planted_patient own rank 1.00 (0.00)
+      planted      own rank: joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.02 (0.08) | mean_link/logit 1.02 (0.08)
+                   Spearman with truth: joint/activation_fall 0.91 (0.04) | joint/logit 0.91 (0.04) | mean_link/activation_fall 0.92 (0.06) | mean_link/logit 0.92 (0.06)
+                   top reliever is the truth's: joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 0.99 (0.04) | mean_link/logit 0.99 (0.04)
+      true_modules own rank: joint/activation_fall 1.04 (0.08) | joint/logit 1.04 (0.08) | mean_link/activation_fall 1.98 (0.46) | mean_link/logit 1.98 (0.46)
+                   Spearman with truth: joint/activation_fall 0.82 (0.07) | joint/logit 0.82 (0.07) | mean_link/activation_fall 0.69 (0.10) | mean_link/logit 0.69 (0.10)
+                   top reliever is the truth's: joint/activation_fall 0.97 (0.05) | joint/logit 0.97 (0.05) | mean_link/activation_fall 0.66 (0.13) | mean_link/logit 0.66 (0.13)
+      grown        own rank: joint/activation_fall 1.85 (0.51) | joint/logit 1.85 (0.51) | mean_link/activation_fall 2.85 (0.56) | mean_link/logit 2.85 (0.56)
+                   Spearman with truth: joint/activation_fall 0.65 (0.13) | joint/logit 0.65 (0.13) | mean_link/activation_fall 0.52 (0.15) | mean_link/logit 0.52 (0.15)
+                   top reliever is the truth's: joint/activation_fall 0.74 (0.11) | joint/logit 0.74 (0.11) | mean_link/activation_fall 0.44 (0.12) | mean_link/logit 0.44 (0.12)
+-- all_times_10, kappa 1, 10 worlds: planted_patient own rank 1.09 (0.06)
+      planted      own rank: joint/activation_fall 1.05 (0.06) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.31 (0.43) | mean_link/logit 1.07 (0.12)
+                   Spearman with truth: joint/activation_fall 0.86 (0.07) | joint/logit 0.82 (0.08) | mean_link/activation_fall 0.82 (0.09) | mean_link/logit 0.65 (0.13)
+                   top reliever is the truth's: joint/activation_fall 0.96 (0.06) | joint/logit 0.91 (0.06) | mean_link/activation_fall 0.85 (0.18) | mean_link/logit 0.85 (0.13)
+      true_modules own rank: joint/activation_fall 1.05 (0.06) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.35 (0.44) | mean_link/logit 1.16 (0.20)
+                   Spearman with truth: joint/activation_fall 0.84 (0.05) | joint/logit 0.79 (0.09) | mean_link/activation_fall 0.81 (0.08) | mean_link/logit 0.62 (0.12)
+                   top reliever is the truth's: joint/activation_fall 0.96 (0.06) | joint/logit 0.91 (0.06) | mean_link/activation_fall 0.84 (0.20) | mean_link/logit 0.85 (0.13)
+      grown        own rank: joint/activation_fall 1.90 (0.74) | joint/logit 1.93 (0.66) | mean_link/activation_fall 2.48 (0.61) | mean_link/logit 2.70 (0.67)
+                   Spearman with truth: joint/activation_fall 0.53 (0.19) | joint/logit 0.52 (0.21) | mean_link/activation_fall 0.52 (0.19) | mean_link/logit 0.45 (0.24)
+                   top reliever is the truth's: joint/activation_fall 0.71 (0.10) | joint/logit 0.68 (0.19) | mean_link/activation_fall 0.55 (0.12) | mean_link/logit 0.50 (0.19)
+-- all_times_10, kappa 4, 10 worlds: planted_patient own rank 1.09 (0.28)
+      planted      own rank: joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.19 (0.20) | mean_link/logit 1.02 (0.08)
+                   Spearman with truth: joint/activation_fall 0.90 (0.06) | joint/logit 0.84 (0.08) | mean_link/activation_fall 0.87 (0.07) | mean_link/logit 0.71 (0.15)
+                   top reliever is the truth's: joint/activation_fall 0.99 (0.04) | joint/logit 0.99 (0.04) | mean_link/activation_fall 0.85 (0.16) | mean_link/logit 1.00 (0.00)
+      true_modules own rank: joint/activation_fall 1.01 (0.04) | joint/logit 1.02 (0.05) | mean_link/activation_fall 1.35 (0.31) | mean_link/logit 1.85 (0.45)
+                   Spearman with truth: joint/activation_fall 0.82 (0.10) | joint/logit 0.79 (0.11) | mean_link/activation_fall 0.72 (0.11) | mean_link/logit 0.52 (0.15)
+                   top reliever is the truth's: joint/activation_fall 0.97 (0.05) | joint/logit 0.96 (0.06) | mean_link/activation_fall 0.80 (0.16) | mean_link/logit 0.70 (0.15)
+      grown        own rank: joint/activation_fall 1.74 (0.58) | joint/logit 1.80 (0.58) | mean_link/activation_fall 2.36 (0.56) | mean_link/logit 2.77 (0.55)
+                   Spearman with truth: joint/activation_fall 0.65 (0.18) | joint/logit 0.62 (0.17) | mean_link/activation_fall 0.55 (0.17) | mean_link/logit 0.46 (0.17)
+                   top reliever is the truth's: joint/activation_fall 0.78 (0.13) | joint/logit 0.76 (0.11) | mean_link/activation_fall 0.60 (0.14) | mean_link/logit 0.47 (0.13)
+-- all_times_100, kappa 1, 10 worlds: planted_patient own rank 1.38 (0.40)
+      planted      own rank: joint/activation_fall 1.15 (0.13) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.86 (0.77) | mean_link/logit 1.26 (0.27)
+                   Spearman with truth: joint/activation_fall 0.82 (0.06) | joint/logit 0.73 (0.08) | mean_link/activation_fall 0.81 (0.06) | mean_link/logit 0.50 (0.14)
+                   top reliever is the truth's: joint/activation_fall 0.89 (0.14) | joint/logit 0.74 (0.21) | mean_link/activation_fall 0.76 (0.21) | mean_link/logit 0.60 (0.22)
+      true_modules own rank: joint/activation_fall 1.16 (0.17) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.94 (0.77) | mean_link/logit 1.12 (0.16)
+                   Spearman with truth: joint/activation_fall 0.82 (0.05) | joint/logit 0.73 (0.08) | mean_link/activation_fall 0.79 (0.07) | mean_link/logit 0.50 (0.14)
+                   top reliever is the truth's: joint/activation_fall 0.90 (0.14) | joint/logit 0.74 (0.21) | mean_link/activation_fall 0.75 (0.22) | mean_link/logit 0.70 (0.19)
+      grown        own rank: joint/activation_fall 1.95 (0.77) | joint/logit 1.90 (0.74) | mean_link/activation_fall 2.62 (0.92) | mean_link/logit 2.62 (0.69)
+                   Spearman with truth: joint/activation_fall 0.51 (0.14) | joint/logit 0.49 (0.18) | mean_link/activation_fall 0.46 (0.16) | mean_link/logit 0.39 (0.21)
+                   top reliever is the truth's: joint/activation_fall 0.64 (0.16) | joint/logit 0.62 (0.21) | mean_link/activation_fall 0.44 (0.19) | mean_link/logit 0.47 (0.19)
+-- all_times_100, kappa 4, 10 worlds: planted_patient own rank 1.38 (0.25)
+      planted      own rank: joint/activation_fall 1.14 (0.14) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.75 (0.58) | mean_link/logit 1.35 (0.28)
+                   Spearman with truth: joint/activation_fall 0.88 (0.07) | joint/logit 0.73 (0.11) | mean_link/activation_fall 0.88 (0.08) | mean_link/logit 0.56 (0.20)
+                   top reliever is the truth's: joint/activation_fall 0.89 (0.11) | joint/logit 0.78 (0.11) | mean_link/activation_fall 0.78 (0.21) | mean_link/logit 0.60 (0.14)
+      true_modules own rank: joint/activation_fall 1.07 (0.12) | joint/logit 1.01 (0.04) | mean_link/activation_fall 1.55 (0.57) | mean_link/logit 1.64 (0.44)
+                   Spearman with truth: joint/activation_fall 0.80 (0.09) | joint/logit 0.72 (0.15) | mean_link/activation_fall 0.82 (0.08) | mean_link/logit 0.44 (0.18)
+                   top reliever is the truth's: joint/activation_fall 0.82 (0.09) | joint/logit 0.76 (0.11) | mean_link/activation_fall 0.82 (0.17) | mean_link/logit 0.61 (0.15)
+      grown        own rank: joint/activation_fall 1.48 (0.54) | joint/logit 1.76 (0.59) | mean_link/activation_fall 2.19 (0.49) | mean_link/logit 2.61 (0.54)
+                   Spearman with truth: joint/activation_fall 0.67 (0.14) | joint/logit 0.59 (0.17) | mean_link/activation_fall 0.57 (0.20) | mean_link/logit 0.44 (0.18)
+                   top reliever is the truth's: joint/activation_fall 0.74 (0.15) | joint/logit 0.62 (0.20) | mean_link/activation_fall 0.65 (0.21) | mean_link/logit 0.47 (0.20)
+-- all_times_1000, kappa 1, 10 worlds: planted_patient own rank 1.94 (0.73)
+      planted      own rank: joint/activation_fall 1.39 (0.25) | joint/logit 1.00 (0.00) | mean_link/activation_fall 2.65 (0.88) | mean_link/logit 1.38 (0.29)
+                   Spearman with truth: joint/activation_fall 0.84 (0.09) | joint/logit 0.72 (0.14) | mean_link/activation_fall 0.85 (0.04) | mean_link/logit 0.42 (0.17)
+                   top reliever is the truth's: joint/activation_fall 0.80 (0.26) | joint/logit 0.54 (0.24) | mean_link/activation_fall 0.68 (0.15) | mean_link/logit 0.42 (0.29)
+      true_modules own rank: joint/activation_fall 1.40 (0.33) | joint/logit 1.00 (0.00) | mean_link/activation_fall 2.67 (0.86) | mean_link/logit 1.20 (0.18)
+                   Spearman with truth: joint/activation_fall 0.83 (0.08) | joint/logit 0.72 (0.15) | mean_link/activation_fall 0.84 (0.04) | mean_link/logit 0.43 (0.15)
+                   top reliever is the truth's: joint/activation_fall 0.76 (0.19) | joint/logit 0.54 (0.24) | mean_link/activation_fall 0.71 (0.13) | mean_link/logit 0.49 (0.23)
+      grown        own rank: joint/activation_fall 2.12 (0.74) | joint/logit 1.81 (0.78) | mean_link/activation_fall 2.91 (0.79) | mean_link/logit 2.60 (0.68)
+                   Spearman with truth: joint/activation_fall 0.51 (0.10) | joint/logit 0.50 (0.15) | mean_link/activation_fall 0.44 (0.14) | mean_link/logit 0.37 (0.20)
+                   top reliever is the truth's: joint/activation_fall 0.51 (0.18) | joint/logit 0.45 (0.15) | mean_link/activation_fall 0.39 (0.19) | mean_link/logit 0.36 (0.18)
+-- all_times_1000, kappa 4, 10 worlds: planted_patient own rank 1.85 (0.50)
+      planted      own rank: joint/activation_fall 1.39 (0.29) | joint/logit 1.00 (0.00) | mean_link/activation_fall 2.09 (0.68) | mean_link/logit 1.68 (0.59)
+                   Spearman with truth: joint/activation_fall 0.82 (0.07) | joint/logit 0.68 (0.13) | mean_link/activation_fall 0.88 (0.04) | mean_link/logit 0.47 (0.23)
+                   top reliever is the truth's: joint/activation_fall 0.88 (0.13) | joint/logit 0.60 (0.28) | mean_link/activation_fall 0.74 (0.15) | mean_link/logit 0.36 (0.17)
+      true_modules own rank: joint/activation_fall 1.30 (0.25) | joint/logit 1.01 (0.04) | mean_link/activation_fall 2.16 (0.75) | mean_link/logit 1.39 (0.26)
+                   Spearman with truth: joint/activation_fall 0.78 (0.08) | joint/logit 0.68 (0.16) | mean_link/activation_fall 0.83 (0.05) | mean_link/logit 0.41 (0.18)
+                   top reliever is the truth's: joint/activation_fall 0.81 (0.18) | joint/logit 0.59 (0.26) | mean_link/activation_fall 0.74 (0.17) | mean_link/logit 0.53 (0.23)
+      grown        own rank: joint/activation_fall 1.48 (0.39) | joint/logit 1.65 (0.52) | mean_link/activation_fall 2.12 (0.75) | mean_link/logit 2.50 (0.56)
+                   Spearman with truth: joint/activation_fall 0.63 (0.16) | joint/logit 0.56 (0.19) | mean_link/activation_fall 0.58 (0.19) | mean_link/logit 0.39 (0.21)
+                   top reliever is the truth's: joint/activation_fall 0.71 (0.23) | joint/logit 0.57 (0.21) | mean_link/activation_fall 0.71 (0.20) | mean_link/logit 0.45 (0.18)
+-- unit_size_1, kappa 1, 10 worlds: planted_patient own rank 1.66 (0.53)
+      planted      own rank: joint/activation_fall 1.20 (0.22) | joint/logit 1.00 (0.00) | mean_link/activation_fall 2.04 (0.78) | mean_link/logit 1.46 (0.34)
+                   Spearman with truth: joint/activation_fall 0.84 (0.05) | joint/logit 0.71 (0.12) | mean_link/activation_fall 0.82 (0.04) | mean_link/logit 0.40 (0.16)
+                   top reliever is the truth's: joint/activation_fall 0.81 (0.18) | joint/logit 0.66 (0.21) | mean_link/activation_fall 0.66 (0.22) | mean_link/logit 0.44 (0.21)
+      true_modules own rank: joint/activation_fall 1.19 (0.21) | joint/logit 1.00 (0.00) | mean_link/activation_fall 2.10 (0.76) | mean_link/logit 1.34 (0.24)
+                   Spearman with truth: joint/activation_fall 0.82 (0.05) | joint/logit 0.71 (0.11) | mean_link/activation_fall 0.80 (0.04) | mean_link/logit 0.40 (0.17)
+                   top reliever is the truth's: joint/activation_fall 0.79 (0.18) | joint/logit 0.66 (0.21) | mean_link/activation_fall 0.65 (0.21) | mean_link/logit 0.51 (0.23)
+      grown        own rank: joint/activation_fall 1.99 (0.73) | joint/logit 1.91 (0.74) | mean_link/activation_fall 2.70 (0.82) | mean_link/logit 2.61 (0.57)
+                   Spearman with truth: joint/activation_fall 0.50 (0.13) | joint/logit 0.45 (0.18) | mean_link/activation_fall 0.44 (0.15) | mean_link/logit 0.34 (0.20)
+                   top reliever is the truth's: joint/activation_fall 0.55 (0.15) | joint/logit 0.56 (0.17) | mean_link/activation_fall 0.38 (0.18) | mean_link/logit 0.39 (0.17)
+-- unit_size_1, kappa 4, 10 worlds: planted_patient own rank 1.88 (0.50)
+      planted      own rank: joint/activation_fall 1.36 (0.25) | joint/logit 1.10 (0.17) | mean_link/activation_fall 2.12 (0.66) | mean_link/logit 2.02 (0.52)
+                   Spearman with truth: joint/activation_fall 0.82 (0.07) | joint/logit 0.65 (0.15) | mean_link/activation_fall 0.87 (0.06) | mean_link/logit 0.42 (0.23)
+                   top reliever is the truth's: joint/activation_fall 0.88 (0.16) | joint/logit 0.55 (0.25) | mean_link/activation_fall 0.76 (0.12) | mean_link/logit 0.29 (0.17)
+      true_modules own rank: joint/activation_fall 1.29 (0.22) | joint/logit 1.00 (0.00) | mean_link/activation_fall 2.10 (0.67) | mean_link/logit 1.09 (0.16)
+                   Spearman with truth: joint/activation_fall 0.77 (0.07) | joint/logit 0.69 (0.14) | mean_link/activation_fall 0.82 (0.06) | mean_link/logit 0.44 (0.21)
+                   top reliever is the truth's: joint/activation_fall 0.82 (0.17) | joint/logit 0.60 (0.28) | mean_link/activation_fall 0.71 (0.18) | mean_link/logit 0.57 (0.26)
+      grown        own rank: joint/activation_fall 1.48 (0.36) | joint/logit 1.55 (0.53) | mean_link/activation_fall 2.15 (0.73) | mean_link/logit 2.34 (0.52)
+                   Spearman with truth: joint/activation_fall 0.61 (0.15) | joint/logit 0.56 (0.20) | mean_link/activation_fall 0.59 (0.16) | mean_link/logit 0.37 (0.24)
+                   top reliever is the truth's: joint/activation_fall 0.70 (0.26) | joint/logit 0.56 (0.23) | mean_link/activation_fall 0.66 (0.31) | mean_link/logit 0.46 (0.19)
+-- random_factor_0.1_to_10, kappa 1, 10 worlds: planted_patient own rank 1.05 (0.06)
+      planted      own rank: joint/activation_fall 1.04 (0.06) | joint/logit 1.10 (0.11) | mean_link/activation_fall 1.77 (0.34) | mean_link/logit 2.42 (0.38)
+                   Spearman with truth: joint/activation_fall 0.83 (0.08) | joint/logit 0.81 (0.09) | mean_link/activation_fall 0.79 (0.10) | mean_link/logit 0.59 (0.14)
+                   top reliever is the truth's: joint/activation_fall 0.99 (0.04) | joint/logit 0.94 (0.09) | mean_link/activation_fall 0.71 (0.12) | mean_link/logit 0.47 (0.11)
+      true_modules own rank: joint/activation_fall 1.04 (0.06) | joint/logit 1.09 (0.13) | mean_link/activation_fall 1.85 (0.39) | mean_link/logit 2.46 (0.29)
+                   Spearman with truth: joint/activation_fall 0.82 (0.07) | joint/logit 0.79 (0.09) | mean_link/activation_fall 0.75 (0.09) | mean_link/logit 0.56 (0.12)
+                   top reliever is the truth's: joint/activation_fall 0.99 (0.04) | joint/logit 0.95 (0.06) | mean_link/activation_fall 0.72 (0.11) | mean_link/logit 0.46 (0.13)
+      grown        own rank: joint/activation_fall 2.02 (0.61) | joint/logit 2.06 (0.57) | mean_link/activation_fall 3.06 (0.50) | mean_link/logit 3.23 (0.38)
+                   Spearman with truth: joint/activation_fall 0.51 (0.19) | joint/logit 0.50 (0.20) | mean_link/activation_fall 0.45 (0.19) | mean_link/logit 0.41 (0.21)
+                   top reliever is the truth's: joint/activation_fall 0.68 (0.19) | joint/logit 0.68 (0.18) | mean_link/activation_fall 0.42 (0.11) | mean_link/logit 0.33 (0.17)
+-- random_factor_0.1_to_10, kappa 4, 10 worlds: planted_patient own rank 1.04 (0.08)
+      planted      own rank: joint/activation_fall 1.04 (0.08) | joint/logit 1.16 (0.16) | mean_link/activation_fall 1.86 (0.33) | mean_link/logit 2.58 (0.36)
+                   Spearman with truth: joint/activation_fall 0.91 (0.05) | joint/logit 0.87 (0.07) | mean_link/activation_fall 0.83 (0.08) | mean_link/logit 0.66 (0.19)
+                   top reliever is the truth's: joint/activation_fall 1.00 (0.00) | joint/logit 0.88 (0.14) | mean_link/activation_fall 0.71 (0.10) | mean_link/logit 0.40 (0.10)
+      true_modules own rank: joint/activation_fall 1.06 (0.09) | joint/logit 1.14 (0.16) | mean_link/activation_fall 2.35 (0.46) | mean_link/logit 2.65 (0.43)
+                   Spearman with truth: joint/activation_fall 0.84 (0.08) | joint/logit 0.82 (0.09) | mean_link/activation_fall 0.66 (0.14) | mean_link/logit 0.58 (0.18)
+                   top reliever is the truth's: joint/activation_fall 0.97 (0.05) | joint/logit 0.93 (0.09) | mean_link/activation_fall 0.59 (0.14) | mean_link/logit 0.36 (0.14)
+      grown        own rank: joint/activation_fall 1.82 (0.57) | joint/logit 1.86 (0.57) | mean_link/activation_fall 3.00 (0.50) | mean_link/logit 3.16 (0.53)
+                   Spearman with truth: joint/activation_fall 0.65 (0.17) | joint/logit 0.64 (0.16) | mean_link/activation_fall 0.52 (0.17) | mean_link/logit 0.48 (0.19)
+                   top reliever is the truth's: joint/activation_fall 0.76 (0.09) | joint/logit 0.74 (0.11) | mean_link/activation_fall 0.44 (0.11) | mean_link/logit 0.39 (0.14)
+-- random_factor_0.01_to_100, kappa 1, 10 worlds: planted_patient own rank 1.40 (0.38)
+      planted      own rank: joint/activation_fall 1.26 (0.22) | joint/logit 1.48 (0.23) | mean_link/activation_fall 2.41 (0.61) | mean_link/logit 2.94 (0.47)
+                   Spearman with truth: joint/activation_fall 0.81 (0.08) | joint/logit 0.75 (0.11) | mean_link/activation_fall 0.74 (0.09) | mean_link/logit 0.53 (0.17)
+                   top reliever is the truth's: joint/activation_fall 0.93 (0.11) | joint/logit 0.79 (0.19) | mean_link/activation_fall 0.65 (0.20) | mean_link/logit 0.36 (0.17)
+      true_modules own rank: joint/activation_fall 1.25 (0.23) | joint/logit 1.50 (0.28) | mean_link/activation_fall 2.52 (0.64) | mean_link/logit 3.11 (0.41)
+                   Spearman with truth: joint/activation_fall 0.79 (0.07) | joint/logit 0.71 (0.12) | mean_link/activation_fall 0.71 (0.10) | mean_link/logit 0.45 (0.14)
+                   top reliever is the truth's: joint/activation_fall 0.91 (0.12) | joint/logit 0.76 (0.19) | mean_link/activation_fall 0.62 (0.17) | mean_link/logit 0.38 (0.18)
+      grown        own rank: joint/activation_fall 2.39 (0.72) | joint/logit 2.51 (0.54) | mean_link/activation_fall 3.35 (0.46) | mean_link/logit 3.59 (0.32)
+                   Spearman with truth: joint/activation_fall 0.47 (0.20) | joint/logit 0.44 (0.21) | mean_link/activation_fall 0.42 (0.22) | mean_link/logit 0.35 (0.22)
+                   top reliever is the truth's: joint/activation_fall 0.64 (0.19) | joint/logit 0.60 (0.20) | mean_link/activation_fall 0.45 (0.16) | mean_link/logit 0.34 (0.17)
+-- random_factor_0.01_to_100, kappa 4, 10 worlds: planted_patient own rank 1.32 (0.28)
+      planted      own rank: joint/activation_fall 1.24 (0.25) | joint/logit 1.64 (0.39) | mean_link/activation_fall 2.41 (0.57) | mean_link/logit 2.92 (0.47)
+                   Spearman with truth: joint/activation_fall 0.86 (0.07) | joint/logit 0.76 (0.17) | mean_link/activation_fall 0.82 (0.10) | mean_link/logit 0.60 (0.25)
+                   top reliever is the truth's: joint/activation_fall 0.91 (0.10) | joint/logit 0.75 (0.18) | mean_link/activation_fall 0.68 (0.16) | mean_link/logit 0.42 (0.11)
+      true_modules own rank: joint/activation_fall 1.31 (0.19) | joint/logit 1.52 (0.37) | mean_link/activation_fall 2.67 (0.49) | mean_link/logit 3.16 (0.37)
+                   Spearman with truth: joint/activation_fall 0.78 (0.09) | joint/logit 0.73 (0.13) | mean_link/activation_fall 0.69 (0.14) | mean_link/logit 0.48 (0.22)
+                   top reliever is the truth's: joint/activation_fall 0.88 (0.10) | joint/logit 0.79 (0.13) | mean_link/activation_fall 0.62 (0.10) | mean_link/logit 0.38 (0.12)
+      grown        own rank: joint/activation_fall 2.02 (0.63) | joint/logit 2.26 (0.68) | mean_link/activation_fall 3.20 (0.54) | mean_link/logit 3.52 (0.42)
+                   Spearman with truth: joint/activation_fall 0.57 (0.18) | joint/logit 0.55 (0.21) | mean_link/activation_fall 0.46 (0.23) | mean_link/logit 0.38 (0.27)
+                   top reliever is the truth's: joint/activation_fall 0.71 (0.13) | joint/logit 0.66 (0.19) | mean_link/activation_fall 0.42 (0.15) | mean_link/logit 0.36 (0.12)
+-- for comparison, the matched dose (section 1) Spearman and top agreement, seeds 0-9:
+      kappa 1 planted      Spearman: joint/activation_fall 0.90 (0.04) | joint/logit 0.91 (0.04) | mean_link/activation_fall 0.87 (0.09) | mean_link/logit 0.86 (0.10) ; top: 1.00 (0.00) | 1.00 (0.00) | 1.00 (0.00) | 1.00 (0.00)
+      kappa 1 true_modules Spearman: joint/activation_fall 0.86 (0.05) | joint/logit 0.85 (0.05) | mean_link/activation_fall 0.83 (0.08) | mean_link/logit 0.78 (0.08) ; top: 1.00 (0.00) | 1.00 (0.00) | 0.93 (0.09) | 0.89 (0.09)
+      kappa 1 grown        Spearman: joint/activation_fall 0.56 (0.19) | joint/logit 0.55 (0.21) | mean_link/activation_fall 0.52 (0.26) | mean_link/logit 0.51 (0.25) ; top: 0.72 (0.16) | 0.72 (0.14) | 0.49 (0.19) | 0.49 (0.19)
+      kappa 4 planted      Spearman: joint/activation_fall 0.92 (0.05) | joint/logit 0.93 (0.05) | mean_link/activation_fall 0.89 (0.08) | mean_link/logit 0.90 (0.08) ; top: 1.00 (0.00) | 1.00 (0.00) | 0.99 (0.04) | 0.99 (0.04)
+      kappa 4 true_modules Spearman: joint/activation_fall 0.82 (0.08) | joint/logit 0.82 (0.08) | mean_link/activation_fall 0.64 (0.13) | mean_link/logit 0.62 (0.12) ; top: 0.97 (0.05) | 0.97 (0.05) | 0.70 (0.15) | 0.66 (0.13)
+      kappa 4 grown        Spearman: joint/activation_fall 0.65 (0.15) | joint/logit 0.65 (0.15) | mean_link/activation_fall 0.51 (0.13) | mean_link/logit 0.50 (0.13) ; top: 0.75 (0.12) | 0.74 (0.11) | 0.49 (0.14) | 0.44 (0.12)
+
+== 7. Other constructs (seeds 0-9) ==
+-- one_symptom_dropped, kappa 1, 10 worlds: planted_patient own rank 1.00 (0.00)
+      planted      own rank: joint/activation_fall 1.15 (0.13) | joint/logit 1.15 (0.13) | mean_link/activation_fall 1.18 (0.13) | mean_link/logit 1.15 (0.13)
+                   Spearman with truth: joint/activation_fall 0.95 (0.04) | joint/logit 0.95 (0.04) | mean_link/activation_fall 0.88 (0.06) | mean_link/logit 0.88 (0.06)
+                   top reliever is the truth's: joint/activation_fall 0.88 (0.10) | joint/logit 0.88 (0.10) | mean_link/activation_fall 0.86 (0.09) | mean_link/logit 0.88 (0.10)
+      true_modules own rank: joint/activation_fall 1.20 (0.16) | joint/logit 1.18 (0.16) | mean_link/activation_fall 1.27 (0.17) | mean_link/logit 1.29 (0.21)
+                   Spearman with truth: joint/activation_fall 0.88 (0.06) | joint/logit 0.86 (0.06) | mean_link/activation_fall 0.82 (0.06) | mean_link/logit 0.80 (0.05)
+                   top reliever is the truth's: joint/activation_fall 0.82 (0.13) | joint/logit 0.84 (0.14) | mean_link/activation_fall 0.79 (0.12) | mean_link/logit 0.79 (0.14)
+      grown        own rank: joint/activation_fall 2.27 (0.57) | joint/logit 2.30 (0.60) | mean_link/activation_fall 2.77 (0.63) | mean_link/logit 2.79 (0.64)
+                   Spearman with truth: joint/activation_fall 0.62 (0.18) | joint/logit 0.61 (0.18) | mean_link/activation_fall 0.56 (0.17) | mean_link/logit 0.56 (0.17)
+                   top reliever is the truth's: joint/activation_fall 0.57 (0.16) | joint/logit 0.59 (0.16) | mean_link/activation_fall 0.39 (0.16) | mean_link/logit 0.40 (0.18)
+-- one_symptom_dropped, kappa 4, 10 worlds: planted_patient own rank 1.00 (0.00)
+      planted      own rank: joint/activation_fall 1.18 (0.17) | joint/logit 1.18 (0.17) | mean_link/activation_fall 1.16 (0.18) | mean_link/logit 1.16 (0.18)
+                   Spearman with truth: joint/activation_fall 0.96 (0.02) | joint/logit 0.95 (0.03) | mean_link/activation_fall 0.92 (0.05) | mean_link/logit 0.92 (0.05)
+                   top reliever is the truth's: joint/activation_fall 0.85 (0.15) | joint/logit 0.85 (0.15) | mean_link/activation_fall 0.86 (0.16) | mean_link/logit 0.86 (0.16)
+      true_modules own rank: joint/activation_fall 1.29 (0.23) | joint/logit 1.27 (0.23) | mean_link/activation_fall 1.77 (0.37) | mean_link/logit 1.95 (0.35)
+                   Spearman with truth: joint/activation_fall 0.82 (0.10) | joint/logit 0.81 (0.10) | mean_link/activation_fall 0.71 (0.14) | mean_link/logit 0.68 (0.14)
+                   top reliever is the truth's: joint/activation_fall 0.80 (0.13) | joint/logit 0.81 (0.14) | mean_link/activation_fall 0.66 (0.16) | mean_link/logit 0.61 (0.14)
+      grown        own rank: joint/activation_fall 2.10 (0.62) | joint/logit 2.11 (0.60) | mean_link/activation_fall 2.73 (0.58) | mean_link/logit 2.75 (0.57)
+                   Spearman with truth: joint/activation_fall 0.64 (0.13) | joint/logit 0.64 (0.13) | mean_link/activation_fall 0.55 (0.13) | mean_link/logit 0.55 (0.13)
+                   top reliever is the truth's: joint/activation_fall 0.61 (0.19) | joint/logit 0.60 (0.17) | mean_link/activation_fall 0.42 (0.13) | mean_link/logit 0.41 (0.12)
+-- one_foreign_symptom_added, kappa 1, 10 worlds: planted_patient own rank 1.00 (0.00)
+      planted      own rank: joint/activation_fall 1.06 (0.09) | joint/logit 1.06 (0.09) | mean_link/activation_fall 1.10 (0.13) | mean_link/logit 1.06 (0.07)
+                   Spearman with truth: joint/activation_fall 0.90 (0.04) | joint/logit 0.91 (0.04) | mean_link/activation_fall 0.86 (0.09) | mean_link/logit 0.85 (0.10)
+                   top reliever is the truth's: joint/activation_fall 0.94 (0.09) | joint/logit 0.94 (0.09) | mean_link/activation_fall 0.90 (0.13) | mean_link/logit 0.94 (0.07)
+      true_modules own rank: joint/activation_fall 1.07 (0.11) | joint/logit 1.06 (0.09) | mean_link/activation_fall 1.27 (0.28) | mean_link/logit 1.40 (0.31)
+                   Spearman with truth: joint/activation_fall 0.87 (0.03) | joint/logit 0.87 (0.05) | mean_link/activation_fall 0.82 (0.07) | mean_link/logit 0.76 (0.08)
+                   top reliever is the truth's: joint/activation_fall 0.94 (0.09) | joint/logit 0.94 (0.09) | mean_link/activation_fall 0.80 (0.18) | mean_link/logit 0.74 (0.17)
+      grown        own rank: joint/activation_fall 2.16 (0.81) | joint/logit 2.15 (0.78) | mean_link/activation_fall 2.95 (0.74) | mean_link/logit 3.00 (0.73)
+                   Spearman with truth: joint/activation_fall 0.58 (0.16) | joint/logit 0.58 (0.17) | mean_link/activation_fall 0.48 (0.19) | mean_link/logit 0.46 (0.19)
+                   top reliever is the truth's: joint/activation_fall 0.56 (0.21) | joint/logit 0.59 (0.19) | mean_link/activation_fall 0.46 (0.17) | mean_link/logit 0.45 (0.16)
+-- one_foreign_symptom_added, kappa 4, 10 worlds: planted_patient own rank 1.00 (0.00)
+      planted      own rank: joint/activation_fall 1.06 (0.07) | joint/logit 1.06 (0.07) | mean_link/activation_fall 1.06 (0.09) | mean_link/logit 1.06 (0.09)
+                   Spearman with truth: joint/activation_fall 0.90 (0.04) | joint/logit 0.90 (0.04) | mean_link/activation_fall 0.90 (0.04) | mean_link/logit 0.89 (0.05)
+                   top reliever is the truth's: joint/activation_fall 0.94 (0.07) | joint/logit 0.94 (0.07) | mean_link/activation_fall 0.95 (0.06) | mean_link/logit 0.95 (0.06)
+      true_modules own rank: joint/activation_fall 1.11 (0.07) | joint/logit 1.15 (0.11) | mean_link/activation_fall 2.11 (0.51) | mean_link/logit 2.20 (0.51)
+                   Spearman with truth: joint/activation_fall 0.81 (0.07) | joint/logit 0.81 (0.09) | mean_link/activation_fall 0.61 (0.14) | mean_link/logit 0.57 (0.13)
+                   top reliever is the truth's: joint/activation_fall 0.89 (0.07) | joint/logit 0.88 (0.08) | mean_link/activation_fall 0.62 (0.17) | mean_link/logit 0.60 (0.14)
+      grown        own rank: joint/activation_fall 2.04 (0.47) | joint/logit 2.04 (0.45) | mean_link/activation_fall 3.02 (0.59) | mean_link/logit 3.08 (0.57)
+                   Spearman with truth: joint/activation_fall 0.65 (0.15) | joint/logit 0.65 (0.15) | mean_link/activation_fall 0.46 (0.14) | mean_link/logit 0.45 (0.14)
+                   top reliever is the truth's: joint/activation_fall 0.65 (0.15) | joint/logit 0.65 (0.14) | mean_link/activation_fall 0.40 (0.15) | mean_link/logit 0.39 (0.15)
+distinct constructs of 8, min over worlds: one_symptom_dropped 6, one_foreign_symptom_added 8
+
+== 8. Upstream relievers: sources outside every planted module, each adjacent to a member (seeds 0-9) ==
+worlds in which a module could not be given such a reliever: 4 of 20
+   seed 2 kappa 1: module 2: the pattern cannot take module 2 to minus its half-way value
+   seed 5 kappa 1: module 7: the pattern cannot take module 7 to minus its half-way value
+   seed 9 kappa 1: module 5: the pattern cannot take module 5 to minus its half-way value
+   seed 1 kappa 4: module 0: the pattern cannot take module 0 to minus its half-way value
+kappa 1: dose min 0.000856 median 0.0195 max 0.0956; nodes reached median 248
+kappa 4: dose min 4.67e-05 median 0.0124 max 0.0892; nodes reached median 250
+-- upstream, kappa 1, 7 worlds: planted_patient own rank 1.02 (0.05)
+      planted      own rank: joint/activation_fall 1.02 (0.05) | joint/logit 1.02 (0.05) | mean_link/activation_fall 1.02 (0.05) | mean_link/logit 1.04 (0.09)
+                   Spearman with truth: joint/activation_fall 0.88 (0.05) | joint/logit 0.89 (0.05) | mean_link/activation_fall 0.83 (0.09) | mean_link/logit 0.82 (0.10)
+                   top reliever is the truth's: joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 1.00 (0.00) | mean_link/logit 0.98 (0.05)
+      true_modules own rank: joint/activation_fall 1.02 (0.05) | joint/logit 1.02 (0.05) | mean_link/activation_fall 1.16 (0.17) | mean_link/logit 1.27 (0.20)
+                   Spearman with truth: joint/activation_fall 0.88 (0.09) | joint/logit 0.88 (0.09) | mean_link/activation_fall 0.78 (0.08) | mean_link/logit 0.73 (0.10)
+                   top reliever is the truth's: joint/activation_fall 1.00 (0.00) | joint/logit 1.00 (0.00) | mean_link/activation_fall 0.93 (0.07) | mean_link/logit 0.86 (0.09)
+      grown        own rank: joint/activation_fall 2.05 (0.52) | joint/logit 2.04 (0.45) | mean_link/activation_fall 2.79 (0.41) | mean_link/logit 2.93 (0.47)
+                   Spearman with truth: joint/activation_fall 0.44 (0.17) | joint/logit 0.43 (0.19) | mean_link/activation_fall 0.35 (0.22) | mean_link/logit 0.33 (0.22)
+                   top reliever is the truth's: joint/activation_fall 0.68 (0.12) | joint/logit 0.64 (0.17) | mean_link/activation_fall 0.45 (0.12) | mean_link/logit 0.45 (0.17)
+-- upstream, kappa 4, 9 worlds: planted_patient own rank 1.06 (0.07)
+      planted      own rank: joint/activation_fall 1.04 (0.06) | joint/logit 1.04 (0.06) | mean_link/activation_fall 1.14 (0.15) | mean_link/logit 1.12 (0.15)
+                   Spearman with truth: joint/activation_fall 0.92 (0.02) | joint/logit 0.93 (0.02) | mean_link/activation_fall 0.90 (0.03) | mean_link/logit 0.88 (0.04)
+                   top reliever is the truth's: joint/activation_fall 0.99 (0.04) | joint/logit 0.99 (0.04) | mean_link/activation_fall 0.92 (0.12) | mean_link/logit 0.93 (0.13)
+      true_modules own rank: joint/activation_fall 1.08 (0.09) | joint/logit 1.10 (0.10) | mean_link/activation_fall 2.03 (0.43) | mean_link/logit 2.15 (0.44)
+                   Spearman with truth: joint/activation_fall 0.82 (0.08) | joint/logit 0.81 (0.09) | mean_link/activation_fall 0.69 (0.10) | mean_link/logit 0.66 (0.09)
+                   top reliever is the truth's: joint/activation_fall 0.96 (0.09) | joint/logit 0.96 (0.09) | mean_link/activation_fall 0.64 (0.12) | mean_link/logit 0.61 (0.12)
+      grown        own rank: joint/activation_fall 2.01 (0.58) | joint/logit 2.04 (0.54) | mean_link/activation_fall 2.90 (0.55) | mean_link/logit 2.97 (0.57)
+                   Spearman with truth: joint/activation_fall 0.55 (0.15) | joint/logit 0.54 (0.15) | mean_link/activation_fall 0.41 (0.23) | mean_link/logit 0.41 (0.21)
+                   top reliever is the truth's: joint/activation_fall 0.69 (0.09) | joint/logit 0.69 (0.09) | mean_link/activation_fall 0.49 (0.08) | mean_link/logit 0.40 (0.10)
+
+== 9. A reading with no modules (cosine of the compound's field with the training fields, times their labels): mean own rank, seeds 0-9 ==
+kappa 1: one_module_each 1.56 (0.51), every_module_equally 4.69 (0.82), inducers 7.44 (0.51), upstream 1.59 (0.28); ranked first of 8, one_module_each 5.6; beside the grown arm's primary reading 1.93 (0.65)
+kappa 4: one_module_each 1.55 (0.37), every_module_equally 4.66 (0.59), inducers 7.45 (0.37), upstream 1.56 (0.40); ranked first of 8, one_module_each 5.4; beside the grown arm's primary reading 1.84 (0.53)
+   seeds 0-4 (the page's): kappa 1 baseline 1.75 (0.66) against grown 2.05 (0.68); kappa 4 baseline 1.68 (0.42) against grown 1.98 (0.63)
+   seeds 5-9 (new): kappa 1 baseline 1.38 (0.25) against grown 1.80 (0.66); kappa 4 baseline 1.43 (0.31) against grown 1.70 (0.43)
+
+== 10. How concentrated each weighting is over modules (seeds 0-9): participation ratio of w[class, :] and the top module's share ==
+true_modules kappa 1: joint: participation median 1.12 (max 2.1), top share median 0.95, largest weight median 0.741 (min 0.602); mean_link: participation median 4.55 (max 7.1), top share median 0.35, largest weight median 0.902 (min 0.842); fitted leak from 0.00777 to 0.111
+true_modules kappa 4: joint: participation median 1.05 (max 1.6), top share median 0.97, largest weight median 0.774 (min 0.65); mean_link: participation median 4.62 (max 7.1), top share median 0.36, largest weight median 0.917 (min 0.865); fitted leak from 0.00572 to 0.0637
+grown        kappa 1: joint: participation median 1.74 (max 8.6), top share median 0.73, largest weight median 0.356 (min 0.0291); mean_link: participation median 11.66 (max 22.5), top share median 0.19, largest weight median 0.701 (min 0.274); fitted leak from 0.00211 to 0.157
+grown        kappa 4: joint: participation median 1.60 (max 5.9), top share median 0.78, largest weight median 0.515 (min 0.0381); mean_link: participation median 11.08 (max 19.0), top share median 0.20, largest weight median 0.798 (min 0.453); fitted leak from 0.00173 to 0.151
