@@ -160,3 +160,27 @@ and listed here and on the page as proposals for the owner, not decisions. Appen
   0.04, 0.045.
 - ruff clean on every new file; both test files pass (39 tests).
 - Next: register the pages and this log, add the docs-index topic, run both scripts, then the generators and the suite.
+
+## Step 9 (5 December 2026): the code committed, the runs started
+
+- Committed locally at `6b020a51`: the four modules, the two run scripts, the two test files, this log registered as
+  a draft in `configs/documentation_registry.json`, and the docs-index patterns (`docs/treatment_guideline_distinctions*.md`,
+  `docs/treatment_trial_item_effects*.md`, `docs/treatment_diff_tests_*.md`) under "Models, pilots and results" in
+  `experiments/generate_docs_index.py`.
+- Started `PYTHONPATH=. python experiments/run_guideline_distinctions_test.py --synthetic --workers 4` (seeds 0 to 4,
+  20,000 draws, 100 shuffles per world at 1,000 draws). Test 3's run follows it.
+
+## Step 10 (5 December 2026): test 2's synthetic run
+
+- `PYTHONPATH=. python experiments/run_guideline_distinctions_test.py --synthetic --workers 4` at `6b020a51` (clean
+  stamp): seeds 0 to 4, every row of every world kept by the loader (68, 71, 69, 69, 68), worlds 34 to 134 s each.
+  Wrote `docs/generated/treatment_guideline_distinctions_synthetic.md`, `.json` and `_rows.csv`.
+- Under the defaults, mean score (sd) over the 5 worlds, chance 0.5, 173 contrasts on average: planted 0.942 (0.023),
+  p at most 1e-04 in every world; noisy 0.803 (0.082), p 0.0012 to 0.026; unrelated 0.517 (0.159), p 0.91, 0.46,
+  0.62, 0.43, 0.025 (one world of five at p <= 0.05).
+- Every choice keeps the planted readout at 0.87 to 0.98 and significant in every world; `coding = for_against` is the
+  weakest (planted 0.872, noisy 0.719, significant in 2 of 5 worlds), `unit = within_presentation` the highest on the
+  planted readout (0.978). The unrelated readout stays between 0.497 and 0.614 under every choice.
+- Shuffled inputs, 500 (100 per world, 1,000 draws): mean score 0.510 (sd 0.152), p at most 0.05 in 5.6 per cent,
+  mean p 0.481.
+- Registered the page as generated. Next: commit, then test 3's run.
