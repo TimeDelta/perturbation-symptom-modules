@@ -115,3 +115,47 @@ origin/main `f7daf230`; not pushed.
   it is launched instead. Next: commit the code, tests, this log and the registrations, then launch the full run with
   the default grid (`PYTHONPATH=. python experiments/run_planted_growth_check.py --workers 4`), not touching a tracked
   file until its stamp has been read.
+- 2026-12-05, step 8. Committed the code, the tests, this log and the registrations as `7b195191`. Launched the full
+  run at 15:17 UTC on `7b195191`, detached (`setsid nohup`), `PYTHONPATH=. python experiments/run_planted_growth_check.py
+  --workers 4`: the existing grid unchanged (World 1 noise 0.5, 1, 2, n 30, 100, 300, 1000, column correlation 0,
+  0.5, 0.9; World 2 kappa 1, 2, 4 at 300 and 1000 training perturbations; seeds 0, 1, 2; 5 resamples; 108 + 18
+  worlds) plus the ratio rule's five settings in every world and 81 near-copy worlds (4 copies, n 100, 300, 1000, every
+  noise and column correlation, seeds 0 to 2). Its log is `g9161/full_run.log` in the session's scratchpad. The four
+  workers were up at 15:17:33, after the stamp is read, before this entry was written. Next: wait for the run, then
+  compare its existing sections and records with the committed page and JSON
+  (`g9161/compare_pages.py`, against the committed files kept by git at `7b195191`).
+- 2026-12-05, step 9. At 15:28 the run had finished no world yet: the machine stood at a load of about 19.5 on 4 CPUs
+  (other sessions' full suites, generators and a planted check of their own), and each of the run's four workers had
+  had about 70 CPU-seconds in 11 minutes. Nothing is cut: the run is left to finish. Next: wait for it.
+- 2026-12-05, step 10. At 15:54 the run had finished 7 of 207 worlds in 35 minutes (World 2 at 1000 training
+  perturbations took 822 to 1398 s each, World 2 at 300 about 207 s), the load still 14 to 23 on 4 CPUs from other
+  sessions. Nothing is cut. Next: wait for the run's exit.
+- 2026-12-05, step 11. At 16:35 the run had finished 39 of 207 worlds in 76 minutes: all 18 World 2 worlds (822 to
+  1398 s each at 1000 training perturbations, 188 to 254 s at 300), the near-copy worlds at n 1000 and c 0 (13 to 23 s
+  each) and at c 0.5 (352 to 575 s each), and three at c 0.9 (514 to 550 s each); the load had fallen to 5 to 10.
+  Next: wait for the run's exit.
+- 2026-12-05, step 12. The run finished at 17:36 UTC, exit 0, no traceback, in 8335 s with 4 workers (2 h 19 min; the
+  machine shared at a load of 4 to 23 throughout): 108 World 1 worlds (8241 CPU-s in the jobs), 81 near-copy worlds
+  (12544 CPU-s) and 18 World 2 worlds (12496 CPU-s). The page `docs/generated/planted_growth_check.md` (1924 lines) is
+  stamped clean at `7b195191`; its JSON is 9.6 MB (3.4 MB before). In the records every one of the 2070 ratio-rule
+  arms and the 486 near-copy reference arms is connected and no module reached the flip's pass limit. Compared with
+  the committed page and JSON (`g9161/compare_pages.py`): the World 1 and World 2 sections (528 lines) are byte for
+  byte identical; "Readings the session chose between" and "Choices the session made" are identical; every earlier
+  "left out" item is kept; the 108 World 1 and 18 World 2 runs have identical `arms` and `floors` (and, in World 2,
+  `description`) records, and the readings, choices and settings in the JSON are identical. What changed above the
+  World 1 section: the stamp, the date and commit, two Run lines for the new arm, the run's seconds (1488 then, 8335
+  now), and four "left out" items for the new arm. Noted, not fixed: the legend of the decision tables writes the third
+  branch as "fell back to n / R_0" inside a list separated by " / ", which a reader has to count through; changing it
+  means a rerun of 2 h or more, so it is left for the next regeneration. Next: the generators, the documentation
+  test, the full suite, the commit.
+- 2026-12-05, step 13. Ran the generators (`generate_status.py`, `generate_decision_history.py`,
+  `generate_amendment_history.py`, `generate_registered_core.py`, `generate_file_index.py`, `generate_docs_index.py`).
+  Kept `docs/status.md` (draft count 22 to 23), `docs/file_index.md` and `docs/README.md` (the new log listed under
+  "Models, pilots and results", 94 to 95 documents there); dropped the decision history, amendment history and
+  registered core, whose only change was the stamp line. `tests/test_documentation_process.py`,
+  `tests/test_study_sheet_diagrams_current.py` and `tests/test_planted_growth_check.py` pass (180 tests): no
+  study-sheet diagram depicts `experiments/run_planted_growth_check.py`, so no widget is flagged. Next: the full suite.
+- 2026-12-05, step 14. Full suite (`set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`): 3248
+  passed, 51 skipped, in 285 s. Next: commit the page, its JSON, the regenerated pages and this log on the local
+  branch `growth-9161g-arm-2026-12-05` (not pushed). The numbers are not interpreted here; the Fable reading that
+  9.161's status names is owed next.
