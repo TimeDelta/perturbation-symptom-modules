@@ -307,7 +307,7 @@ def test_a_sourced_run_scores_one_file_against_one_readout(tmp_path):
                                         "measured_on": "a fictional graph build", "measured_date": "2026-12-01"}))
     bibliography.write_text(f"@misc{{{FICTIONAL_KEY},\n title={{fictional}}\n}}\n")
     rows = [{**entry, **sourced()} for entry in analysis_rows("S1", "A", [3, 0, 1]) + analysis_rows("S2", "B", [0, 3, 1])]
-    rows.append({**item_row("S3", "A", "item 0", "X0", 1.0, effect_measure="percent"), **sourced()})
+    rows.append({**item_row("S3", "A", "q0", "X0", 1.0, effect_measure="percent"), **sourced()})
     write_rows(rows_path, TRIAL_ITEM_COLUMNS, rows)
     page, data = tmp_path / "page.md", tmp_path / "page.json"
     main(["--input", str(rows_path), "--readout", str(readout_path), "--bibliography", str(bibliography), "--draws", "100",
