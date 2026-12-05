@@ -329,3 +329,221 @@ amount a, the deviation from rest is (1 + a)(1 - b) - 1 = a - b - ab.
 - The coordinate matters for these sizes. The item 11 record made the same comparison in logarithms (a rise of 20 to
   40 per cent restores 9 to 28 per cent of a 70 to 88 per cent blockade); in fractions the same rows give 4 to 17 per
   cent. Both say number alone is a small share. Section 10 takes up which coordinate the registered state is in.
+
+---
+
+## 3. The three designs of item 12
+
+Item 12 names three designs "that keep the propagation linear in the field". Each is given here with what it needs,
+its parameters, and how it serves the three plateau families of the item 11 record: *acute* (slow states held at
+rest), *adapted* (the registered readout) and *lowered* (slow states held at their adapted values while the exposure
+is stepped back down). Notation as in 2.7: at a receptor node, x is the deviation from rest that its other inputs
+(transmitter, compound) give, a is the rise in amount, and b a blockade.
+
+### 3.1 Design 1: a slow per-node gain, read in a second, adapted pass
+
+**What it is.** The device row 9.81's review names for a product of two states: "a two-pass gate (the gate read
+from a settled first pass and held fixed in a second, each pass a contraction)". A first solve is run with every
+gain at 1. Each adapting receptor's settled state is read, a gain g = f(state) is formed, held, and a second solve
+is run with the receptor's rows multiplied by g.
+
+**What it needs.**
+- A list of adapting receptors and, for each, the function f: at least a sign and one size.
+- A statement of *which* rows the gain multiplies and how. This is not a detail. Item 12 describes the adaptation
+  as "a change of gain, as the shunt of item 10 is, rather than of value", and a gain on the rows into a node of a
+  deviation field multiplies the deviation: (1 + a) x. That is **not** what more receptors do. More receptors
+  multiply the signalling, 1 + x, so the deviation is (1 + a)(1 + x) - 1 = x + a + a x. The row gain is missing the
+  term a, the resting tone carried by the added receptors, and that term is the whole of the withdrawal state: at
+  x = 0 the row gain gives 0 where the product gives +0.35. It is also wrong during exposure, in the wrong
+  direction: at a blockade of 0.8 it gives -1.08, a *deeper* deficit than the acute one and below the floor, where
+  the product gives -0.73 (the arithmetic script's part 9). So design 1 taken literally, as a gain on a deviation,
+  fits neither the adapted nor the lowered family. It has to be a gain on the node's *level*, which in deviation
+  terms is a row gain **and** an added input a at the node.
+- The occupancy-driven version item 12 words ("driven by integrated occupancy") needs each compound's occupancy at
+  each receptor, which is not built (row 9.81, the review's point (vi): "no model path computes an occupancy"). The
+  activity-driven version needs only the first pass.
+
+**Parameters.** One function per adapting receptor, or one shared. With the power-law form of 2.7 that is one
+exponent. Because the gain is read from the *acute* state, the exponent that reproduces a measured rise is the one
+the experiments report directly, the rise against the acute blockade (0.19 for D2 from the cat study, with 0.11 to
+0.21 from rises of 20 to 40 per cent); read instead as the exponent of a self-consistent loop (0.23), the same two
+passes overshoot, giving an amount of 1.45 against the measured 1.35 (the script's parts 3 and 4).
+
+**Fit to the families.**
+- *Acute*: the first pass. It is computed anyway, so the acute family costs nothing extra.
+- *Adapted*: the second pass. One further linear solve.
+- *Lowered*: the gains held, the exposure stepped down; one further linear solve a level. With the gain on the level
+  it gives +a at zero exposure. With the gain on the deviation it gives nothing.
+
+**What it does not give.** The gain is not a node. It has no state the head or a module can read, no profile under
+9.158, and nothing a gene perturbation of the receptor can act on. And a pass-two change at one receptor does not
+feed the gain of another: an adaptation that follows from another adaptation (the fall in beta-receptors under
+caffeine, 2.5) needs a third pass.
+
+### 3.2 Design 2: a receptor-amount node with an adaptive edge
+
+**What it is.** A node for the receptor's amount, an edge from the receptor's activity into it (sign -1 where the
+adaptation is homeostatic) marked slow, and the amount feeding the receptor (+1). The second edge already exists in
+form: the gene "feeds it (member_of, +1)" at each `RCPT_<gene>` node (section 1). In a linear field this is the
+two-edge loop of the item 11 record's section 4.2, with loop gain kappa: acute x, adapted x / (1 + kappa), lowered
+-kappa x / (1 + kappa) at zero exposure.
+
+**What it needs.**
+- The amount nodes and the adaptive edges, curated, each with a sign and two sources (the manual curation rule).
+  Whether the gene node can serve as the amount node, or a separate node is needed so that a gene perturbation
+  (a change in production) and the adapted amount stay distinct, is a question for the graph (section 8).
+- The slow marking of the item 11 record on each adaptive edge. Section 2.6 gives it a measured basis: time
+  constants of about 8 days for D2 and 7 to 13 for two 5-HT1 subtypes, against synaptic transmission.
+
+**Parameters.** One gain an adaptive edge, or one for the relation.
+
+**Fit to the families.** All three, by clamping: the edge held at rest, free, and the amount held at its adapted
+value. No pass beyond the item 11 record's own.
+
+**Where it matches what is measured.** The amount is a quantity with a production and a loss, and where the route
+of a change was measured the change came through production (Neve et al. 1985; Zou et al. 1996; 2.6). An edge into
+an amount node is that, read at steady state. The edge is driven by the propagated state at the receptor, so it
+works for a receptor the compound reaches only through the network (desipramine and the beta-adrenoceptor, 2.3),
+for depletion and denervation (reserpine and D2, 2.1), and for a gene perturbation. And the node has a state: a
+module can hold it and a perturbation of the receptor's gene acts on it.
+
+**Where it does not.**
+- *It is the sum.* The amount enters the receptor by an added edge, so the adapted deviation is x + a. Under the
+  fractional reading that credits the rise with five times what it restores at a blockade of 0.8, leaves a receptor
+  with no free site signalling at -0.65, and for an agonist with a lowered amount can pass below the floor (2.7 and
+  section 4).
+- *One linear gain has no threshold.* The cat study found no rise at a continuous 60 per cent and 35 per cent at 80
+  (2.1); a linear edge gives three quarters of the 80 per cent rise at 60.
+- *The edge's sign cannot express a change that follows the size of a deviation and not its direction.* 5-HT2A
+  number falls under agonists and antagonists alike (2.2). No signed edge from the receptor's activity does that.
+- *In the adapted family the amount is proportional to its receptor's state for every compound*, so it tells the
+  head nothing the receptor did not. What is new is in the other two families.
+
+### 3.3 Design 3: an adaptation term at entry
+
+**What it is.** A per-perturbation scaling of the seed: a compound that enters at a receptor with input u is given
+the adapted input, (1 + a(u))(1 + u) - 1, in an adapted reading, and +a(u) in a lowered one.
+
+**What it needs.** A function a(u) per entry receptor. To mean anything it needs u to be an occupancy (37h and 37k,
+not built). No new node, no edge, no second solve: the adapted and lowered inputs are computed before propagation.
+
+**Parameters.** One function per entry receptor, or one shared.
+
+**Fit to the families.** It can produce an input for each of the three. But on a linear field a rescaled seed
+rescales everything downstream of it alike, so for a compound with one target the acute and adapted fields differ by
+a factor and predict the same symptoms in the same order; it changes only the balance between the targets of a
+compound with several. The lowered input is the one place it gives something new, a seed of opposite sign at the
+receptor the compound blocked.
+
+**Why it cannot be the general form.** What drives the change is the receptor's signalling and not the compound
+sitting on it, and the clean evidence is the cases where no compound sits on it:
+- desipramine lowers cortical beta-adrenoceptors, which it does not bind, and not after the noradrenergic terminals
+  are removed (Wolfe et al. 1978);
+- depleting dopamine with reserpine raises D2 number (Norman et al. 1987; Leff et al. 1984), and denervation raises
+  D2 production (Neve et al. 1985);
+- chronic caffeine was followed by fewer beta-receptors in one study (Green and Stiles 1986; that caffeine does
+  not itself bind them was not read here, so this is the weakest of the three).
+
+The first two have no entry at the adapting receptor, so an entry term adapts nothing in them; nor in a gene
+perturbation, which has no seed at a receptor it reaches by propagation. An entry term also leaves the receptor's
+response to every *other* input unchanged, which is what item 12 says the adapted amount changes ("what every later
+input to that receptor does").
+
+*A correction to the first pass's wording, which the section 0 of this record carried until it was revised.*
+Tadokoro et al. 2012 was read there as showing that aripiprazole "occupied D2 receptors and raised their number not
+at all". The full text does not measure occupancy; it takes it from the dose, and says "it is still controversial
+whether ARI is a D 2 receptor partial agonist". The study shows an ordering (haloperidol raised number,
+aripiprazole did not) that fits a signalling drive, and is not the evidence for it.
+
+**Where it is the right form.** The three non-homeostatic cases of section 2 are the ones an activity-driven edge
+cannot hold, and in two of them the sources read tie the change to the ligand on the protein: "antagonist-induced
+internalization of 5-HT(2A) receptors" (Gray and Roth 2001, a review), and the loss of each transporter under its
+own inhibitor and not under the other's (Benmansour et al. 1999, 2004; Pineyro et al. 1994), though 2.5 notes the
+inhibitor and the raised transmitter are not separated there. So design 3 is not empty: it is the candidate form
+for a change driven by binding, receptor by receptor, each its own decision. It is not proposed for D2 or the
+beta-adrenoceptor.
+
+### 3.4 The three side by side
+
+| | design 1: second-pass gain | design 2: amount node, adaptive edge | design 3: term at entry |
+| --- | --- | --- | --- |
+| driven by | the receptor's settled state (or occupancy, not built) | the receptor's propagated state | the compound's own input |
+| reaches a receptor the compound does not bind | yes | yes | no |
+| gene perturbations | yes, by the first pass | yes | no |
+| amount times signalling | the product, if the gain is on the level; wrong in both families if on the deviation | the sum | the product, at the seed only |
+| a threshold in the drive | any function of the first pass | not with one linear gain | any function of the seed |
+| a state a module or the head can read | none | the amount node | none |
+| changes the response to other inputs | yes | no (added, not multiplied) | no |
+| acute family | the first pass, free | edge held at rest | the seed as it is |
+| adapted family | second pass | the registered solve | rescaled seed: one target, the same field scaled |
+| lowered family | gains held; +a at zero only if on the level | amount held; +a at zero | a seed of +a |
+| new parameters | a function a receptor | a gain an edge | a function a receptor |
+| extra solves | one a family | none beyond the families | none |
+| a non-homeostatic sign | any function, but not one tied to binding | a positive edge (a positive loop); not an even response | the natural form where binding drives it |
+
+No one of the three fits what is measured. Design 2 has the right object (an amount with a production, driven by
+signalling) and the wrong arithmetic; design 1 has the right arithmetic and no object; design 3 has neither for the
+homeostatic receptors and is the natural form for the binding-driven ones. Section 9 recommends the combination and
+says what it rests on.
+
+---
+
+## 4. Product against sum
+
+Section 2.7 has the table. This section says what follows for the design, and where the answer depends on a
+reading that is the owner's to settle.
+
+**4.1 The two forms differ by one term, and the term is the design question.** With the amount at 1 + a and the
+receptor's other inputs at x, the product is x + a + a x and the sum is x + a. The graph takes the sum today, and
+says so: "the linearisation of occupancy x expression around baseline is the sum of the two"
+(`neurotransmission_regulation.py`). A linearisation around baseline is good near baseline. The cases this item
+exists for are not near it: an antipsychotic at 60 to 80 per cent occupancy has x between -0.6 and -0.8, and there
+the cross term a x is 60 to 80 per cent of a, with the opposite sign.
+
+**4.2 What the sum gets wrong, in the fractional reading.**
+
+| quantity | product | sum | consequence of using the sum |
+| --- | --- | --- | --- |
+| signalling under 80 per cent blockade with a rise of 35 per cent | -0.73 | -0.45 | tolerance during exposure overstated five times |
+| the same at full blockade | -1.00 | -0.65 | a receptor with no free site signals at a third of rest |
+| the blockade below which signalling is above rest | 26 per cent | 35 per cent | a dose reduction reads as a rebound too early |
+| an agonist deficit of 0.8 with the amount down 0.4 | -0.88 | -1.20 | below the floor of 37f (2), which would clip it and hide the error |
+| zero exposure, amount still raised | +0.35 | +0.35 | none: the forms agree |
+
+So the sum is exact for the fully withdrawn state and wrong, always toward too much adaptation, wherever the
+compound is still present. For the *lowered* family that matters at every level but the last: stepping the exposure
+down through the item 40 levels, the sum crosses rest at b = a and the product at b = a / (1 + a).
+
+**4.3 What the product needs.** The term a x: the amount's rise times the receptor's other inputs. That is a gain
+on the rows into the receptor node, set by the amount. Held fixed within a solve, it leaves the solve linear in the
+field, which is the condition item 12 set. So the product is the sum the graph already has (the amount's added
+edge) plus design 1's gate on the receptor's other rows, with the factor read from the amount node. Neither alone is
+the product (the script's part 9): the added edge alone is the sum, and the row gain alone is zero at rest and
+deepens a blockade.
+
+**4.4 The coordinate decides whether any of this is needed, and the two records differ on it.** The item 11 record
+works in logarithms, where amount times occupancy *is* amount plus occupancy, exactly, and the two-edge loop needs
+no gate ("the moderator model sits on the signed graph exactly, as one slow node and two edges"). This record works
+in fractions of rest, where it is not. Both are right about their own coordinate. Which one the registered state is
+in is settled, as far as the registered text goes, by amendment item 37f (2): "a floor at -1 for every node,
+activity not being able to fall below zero". A logarithmic deviation has no floor at -1: a quantity at 10 per cent
+of rest is at -2.3 and one at zero is at minus infinity. A fractional one has exactly that floor. Row 9.81's review
+says the same from the other side: "Under the fractional reading a floor at -1 needs no base state". So under 37f
+the state is a fraction, the product is not a sum, and the gate is needed. On the linear encoder as built, which
+has no floor, either reading can be held, and the two differ little for small deviations: at x = -0.1 the cross
+term is a tenth of a. **This record does not rule which reading holds; it points out that 37f's floor and the item
+11 record's exactness cannot both be used at one node.** Section 10 lists it.
+
+**4.5 With the affinity state counted as well as the number.** The item 11 record asked that this pass source the
+adaptation as a whole. One laboratory reports, during ongoing treatment in the rat, "20-40% increases in D2
+receptor number and 100-160% increases in the proportion of D2 receptors in the high-affinity state" (Samaha et
+al. 2007, quoted from the item 11 record, not re-read). If the functional amount is number times the high-affinity
+share, it rises 2.4- to 3.6-fold (this pass's arithmetic, the script's part 7). Under the product that puts
+signalling at 80 per cent blockade at -0.52 to -0.27, still below rest, and above rest below a blockade of 58 to 73
+per cent. Two things follow, both conditional on one laboratory's sizes. First, the conclusion that the adaptation
+does not cancel a high blockade survives the larger number; it is the item 11 record's limit ("cannot overshoot
+while the exposure is held") by different arithmetic. Second, the crossing moves from "nearly full withdrawal" to
+"a reduction to about 60 per cent", which is where the clinical statement the item 11 record quotes, a worsening
+"immediately following dose reduction", would begin to be expressed. So whether a *reduction*, and not only a
+*stop*, flips the sign at D2 depends on the coupling change and not on the number, and the coupling change has one
+source.

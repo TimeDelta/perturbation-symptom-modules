@@ -62,6 +62,27 @@ def main() -> None:
     print(f"  Green and Stiles 1986, beta-receptors 233 to 190 fmol/mg: {190 / 233 - 1:+.1%}")
     print(f"  agonist deficit of 0.8 with amount lowered by 0.4: product {(0.6 * 0.2) - 1:+.2f}, sum {-0.4 - 0.8:+.2f} (below the floor)")
 
+    print("\n7. Number with affinity state (Samaha et al. 2007, as quoted in the item 11 record; one laboratory)")
+    for n, h in ((1.2, 2.0), (1.4, 2.6)):
+        eff = n * h
+        print(f"  number x{n}, share in the high-affinity state x{h}: effective amount x{eff:.2f}; signalling at 80% "
+              f"blockade {eff * 0.2 - 1:+.2f}, at 60% {eff * 0.4 - 1:+.2f}; above rest below a blockade of {1 - 1 / eff:.2f}")
+
+    print("\n8. Headroom (amendment item 37g: D2 headroom 8.1, bounds 3.8 and 11.5): the ceiling when the amount is 1 + a")
+    for a in (0.20, 0.35, 0.40):
+        print(f"  a={a:.2f}: ceiling (1 + a)(1 + H) - 1 = {(1 + a) * 9.1 - 1:.1f} at H = 8.1 "
+              f"({(1 + a) * 4.8 - 1:.1f} at 3.8, {(1 + a) * 12.5 - 1:.1f} at 11.5)")
+
+    print("\n9. Three ways to apply an amount 1 + a = 1.35 to a receptor whose other inputs sum to x (deviation from rest)")
+    print("x\tadded edge (x + a)\trow gain ((1 + a) x)\tproduct ((1 + a)(1 + x) - 1)")
+    for x in (-1.0, -0.8, -0.6, -0.26, 0.0, 0.5):
+        print(f"{x:+.2f}\t{x + 0.35:+.3f}\t{1.35 * x:+.3f}\t{1.35 * (1 + x) - 1:+.3f}")
+    print("  the product is the added edge plus a times x; the row gain alone is zero at x = 0, so it shows no rebound")
+
+    print("\n10. Share of an adaptation complete at a trial endpoint, D2 time constant 8.0 to 8.5 d")
+    for days in (1, 3, 7, 14, 28, 42, 56):
+        print(f"  day {days}: {1 - math.exp(-days / 8.0):.3f} to {1 - math.exp(-days / 8.5):.3f}")
+
 
 if __name__ == "__main__":
     main()
