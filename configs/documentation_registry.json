@@ -1665,6 +1665,17 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/item_level_trial_effects_2026-12-05.md"
     },
+    "docs/records/2026-12/repeated_draw_inference_2026-12-05.md": {
+      "class": "record",
+      "recorded": "2026-12-05",
+      "what": "the Fable literature pass on inference across repeated or overlapping held-out draws: how a paired comparison is decided with a known type I error, what human choices made after seeing real-label performance do to the estimate, accepting several draws by a label-free criterion, and an absolute against a relative acceptance bar; with 30 proposed bibliography entries not yet built"
+    },
+    "docs/records/2026-12/repeated_draw_inference_2026-12-05.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-05",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/repeated_draw_inference_2026-12-05.md"
+    },
     "docs/generated/build_exclusions.md": {
       "class": "generated",
       "generator": "experiments/report_build_exclusions.py",

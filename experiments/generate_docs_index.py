@@ -159,7 +159,7 @@ TOPICS = (
                                        "docs/ctd_notice_draft.md", "docs/label_negative_sources_measured.md", "docs/ternary_labels_design_*.md", "docs/mouse_sources_measured_*.md",
                                        "docs/item15_literature_bias_verification_*.md", "docs/robots_protocol_questions_*.md")),
     ("Splits and leakage", ("docs/leakage_*.md", "docs/rebuild_leakage_cost.md", "docs/gtopdb_leakage_cost.md", "docs/fold_mechanism_sharing.md",
-                        "docs/held_out_draw_methods_*.md")),
+                        "docs/held_out_draw_methods_*.md", "docs/repeated_draw_inference_*.md")),
     ("Models, pilots and results", ("docs/phase*_*.md", "docs/b6_*.md", "docs/module_*.md", "docs/planted_module_*.md", "docs/planted_head_checks*.md", "docs/layer1_refit_*.md", "docs/r9160_reading_*.md", "docs/planted_growth_check*.md", "docs/planted_treatment_differentiation*.md", "docs/item_level_trial_effects_*.md", "docs/growth_fixes_*.md", "docs/growth_reading_*.md", "docs/link_price_*.md", "docs/schwarz_grunwald_*.md", "docs/weak_links_*.md", "docs/two_point_bound_*.md", "docs/slot_attention_sources_*.md", "docs/graph_grown_module_supports_*.md", "docs/twin_comparisons.md", "docs/descriptor_*.md",
                                     "docs/directed_random_walk.md", "docs/rewiring_null_distribution*.md", "docs/trained_diffusion_readout.md", "docs/score_by_*.md",
                                     "docs/graph_content_null_results.md", "docs/sign_and_typing_ablations.md", "docs/best_epoch_zero.md",
