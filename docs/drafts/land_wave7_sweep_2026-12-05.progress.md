@@ -183,3 +183,20 @@ stamps, the generators and the suite, not pushed.
   index).
 - Full suite at `13b8b6f2` (`set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`, 7 min 47 s):
   3285 passed, 51 skipped, no failure. End of the pass; not pushed.
+
+## Third part: three further lines (the owner: "yes, fix those two lines and the subtitle too")
+
+The coordinator relayed the owner's approval: `d282955a-f81a`'s stage 1 and stage 6 lines to agree with its corrected
+subtitle (the 12 November tables carry 9.117's and 9.121's curated targets and labels), and `713638b8-497a`'s
+subtitle to read the head as ruled on 1, 2 and 4 December. Same procedure; before committing, rebase onto whatever
+`origin/main` holds then (two commits, `70521085` and `8dc61f7f`, are about to land there). Next: the two widgets.
+- `d282955a-f81a`: stage 1 "Metabolism: Human-GEM. Drug targets: ChEMBL, GtoPdb" -> "... ChEMBL, GtoPdb, curated";
+  stage 6 "Drug and monogenic" -> "Drug, monogenic, curated labels" (the as-decided diagram's own words for that
+  line). `713638b8-497a`: subtitle "head ruled 1 and 2 Dec (9.159)" -> "head ruled 1, 2 and 4 Dec (9.159)". Drafted
+  locally, staged with `draft-edit`, looked at through the connector's screenshots, published (`d282955a-f81a` pub 9,
+  `713638b8-497a` pub 21), read again: each source byte for byte the draft. No layout change was needed. Not
+  changed, for the owner: `713638b8-497a`'s key line still reads "(adopted 30 Nov, head ruled 1 and 2 Dec)".
+- The doc's prose still at revision 232. View and export read again, the two sources extracted, `01_pipeline.png`
+  and `09b_modules_as_decided.png` rendered and looked at, `docs/study_sheet.md` rebuilt (unchanged). Both stamped
+  at revision 232 (at `99840876`, which `origin/main` now holds); the checker reports everything current and the two
+  study-sheet tests pass (74). Next: fetch `origin/main` again, commit on top of it, the generators, the suite.
