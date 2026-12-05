@@ -45,3 +45,19 @@ Record: `growth_9161g_reading_2026-12-05.md`. Appended to after every reading or
   R) on the mixed worlds, where the joined rule fails; (3) copies that are not exact; (4) why R is near 0 in World 2
   and whether the rule could see near-copy perturbations there.
 - Next: commit, then write the probe.
+
+## Step 3 (probe written and launched; record's header and section 1 written)
+- Probe `growth_9161g_reading_2026-12-05_probe.py`, committed at `587d0c29` before its run so its stamp names a
+  commit that holds it. Rules: floor alone, adopted (g) and joined regrown (checked against the page world by
+  world), `n_over_r_alone`, and `composed` (this pass's wording of the reading of the row the page lists as not run:
+  remove the fewest components that bring R within a factor 1.25 of the lowest R any removal up to 12 reaches; the
+  floor's columns n if that R is at most 1.25, else (n - k) / R_k). Worlds: World 1 (108, with the page's own
+  resamples), near-copy (81), class-correlated columns (162: blocks of 4 at rho 0.5, 0.7, 0.9, c 0 and 0.5, this
+  pass's construction), World 2 (18: zero share, R against a permuted reference, R on the scaled response, R and
+  growth with every column repeated 4 times). `local_peaks` only. 369 jobs on 4 workers.
+- A try on five worlds before the launch (scratchpad, not saved as results): near-copy c 0.5, noise 1, n 300, seed
+  0: composed removes 5 then uses 68.4 columns and recovers 7 of 8 (joined 1, (g) 5 with 35 false modules); World 2
+  kappa 4 P 300 seed 0: median squared cosine 1.6e-8, R_0 1.1e-5, 0.19 against a permuted reference, zero share 0.53.
+- The machine is at a load of 13 on 4 CPUs from other sessions; 50 of 369 jobs after 414 s.
+- Wrote the record's header and section 1 (the page's comparison by family). Next: sections 2 to 4 from the page
+  while the probe runs, then the probe's section.
