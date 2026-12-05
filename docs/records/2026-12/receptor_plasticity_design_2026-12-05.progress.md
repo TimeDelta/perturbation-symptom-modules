@@ -371,3 +371,18 @@ Model: Fable 5.2 (claude-fable-5-2). Worktree `agent-a500ee98123344dfd`. Saved p
 - Section 8: nothing measured (no built graph); nine measurements and what each decides; measurement 1 (is the entry
   node the node the transmitter acts on) comes first.
 - Next: commit; sections 9 and 10.
+
+## Step 21 (sections 9 and 10 written)
+- Section 9: recommendation = amount node + curated slow edge from the receptor's own propagated activity, acting
+  as the PRODUCT (added edge + gain on the receptor's other rows read from the amount; two-pass on the linear
+  encoder, in-solve under 37f). Edges now: DRD2 and the beta-adrenoceptors only. One exponent, D2's bounds 0.11-0.21
+  (soft), threshold recorded not built. Default: no edge. Order: measurement 1 of section 8, planted network,
+  label-free checks, then item 11's Q2/Q3. Tables of what each part rests on; the physiology-first justifications
+  (six departures, one of them numerical: the two-pass gate); eight limits; nine questions R1-R9.
+- Checked against the leads and NOT simply adopted: the lead said "applied as a gain in a second pass"; a gain alone
+  is wrong in both families (section 3.1), so the recommendation keeps the added edge too. The lead's Tadokoro
+  reading is corrected. The lead did not give a default or the edge list.
+- Section 10: eight differences from the item 11 record (coordinate; parameters and passes; where the sign flips,
+  17-29% blockade with number alone; how slow, time constant 8 d so a 6-week endpoint is at the adapted plateau, not
+  mid-course; sourcing coupling; one sign for every adaptive relation; TD as the proving case; the module sign).
+- Next: commit; Europe PMC confirmation of the two alpha-2 records cited in 5.2; sections 11 and 12.

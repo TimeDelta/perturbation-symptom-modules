@@ -853,3 +853,169 @@ measurement would decide:
 
 Measurement 1 comes first: it can be answered by reading the built edge table and decides whether the rest are
 worth taking.
+
+---
+
+## 9. Recommendation
+
+For the owner to rule on; nothing here is decided, and each numbered part is its own decision.
+
+### 9.1 What is recommended
+
+**A receptor-amount node, driven by a curated slow edge from the receptor's own propagated activity, and acting on
+the receptor as a product: the added edge the graph's receptor nodes already have, plus a gain on the receptor's
+other rows read from the amount.** It is design 2's object with design 1's device, and neither alone.
+
+1. **The object: an amount node for each receptor with a sourced edge.** Because amount is a quantity with a
+   production and a loss, the change was measured to come through production (2.6), and a node is the only form the
+   head, a module or a gene perturbation can reach (3.2, 7.2).
+2. **The drive: the receptor node's propagated state, not the compound's occupancy.** Because the cases that
+   separate the two say so (3.3): depletion, denervation, and a compound that changes a receptor it does not bind.
+3. **The action: the product.** Because at the blockades where these compounds work the sum overstates the
+   adaptation five times and the row gain alone has the wrong sign (3.1, 4.2). On the linear encoder as built this
+   is a two-pass gate, the amount read from the acute solve and held; under 37f the amount can be a state inside
+   the solve (7.1). If the owner holds the state to be logarithmic, the product is the sum and part 3 falls away
+   (4.4); that is a question to settle first.
+4. **Edges now: two.** `DRD2` and the beta-adrenoceptors, both homeostatic, both with the sign from several
+   sources and the drive separated from binding. Mu and delta opioid for blockade is a third candidate whose drive
+   is not separated. No edge for 5-HT2A, the GABA_A site, the adenosine receptors, the nicotinic site or the
+   transporters: the first and the last three do not follow the homeostatic sign, and the other two are disputed.
+   Each of those is its own decision, and for the binding-driven ones the candidate form is an entry term (3.3).
+5. **The size.** One exponent for the relation, learned inside D2's bounds under 37g, 0.11 to 0.21 as measured
+   against the acute blockade, soft because the study is in the cat; shared with the beta edge as a marked
+   extrapolation (5.3). The threshold the cat study shows between 60 and 80 per cent occupancy is recorded and not
+   built: it rests on one study with two points.
+6. **The default: no adaptive edge, the amount at rest, the target listed as unmeasured** (5.3).
+7. **The order.** (i) Measurement 1 of section 8, on the built graph: without it nothing attaches. (ii) A planted
+   network, as the item 11 record's step 4 asks, with one homeostatic loop, checking the three families' signs and
+   sizes against 6.4, the floor, and the cancellation of 7.2 (3). (iii) The label-free checks of 6.4 on the graph.
+   (iv) Only then the families' place in the prediction, which is the item 11 record's recommendation and Q2 and
+   Q3, not this record's.
+
+### 9.2 What it rests on, and how far each support goes
+
+| part | rests on | how far it goes |
+| --- | --- | --- |
+| the amount as a produced quantity | Neve et al. 1985; Zou et al. 1996 (two laboratories, one method family, rat striatum) | D2 only; abstracts; the model form is also Norman et al. 1987's, whose numbers were not read |
+| the drive is signalling | Wolfe et al. 1978 (beta); Norman 1987, Leff 1984, Neve 1985 (D2) | two receptors. For every other receptor the drive is not separated from binding in what was read |
+| the product | arithmetic under the fractional reading of 37f (2); no experiment read measures signalling under blockade with a raised amount | an identity if the reading holds, and nothing if the state is logarithmic |
+| the sizes | 20 to 40 per cent, four studies; against its drive, Ginovart et al. 2009 alone | one receptor, one study for the exponent |
+| slow | time constants of 7 to 13 days by turnover (two laboratories for D2) | rat; in man, binding normal by three months and "a slower reduction of Bmax" than of affinity (Kornhuber et al. 1989) is all that was read |
+| the default | 3 of 8 classes read non-homeostatic, 2 disputed | a sample chosen by the literature, not an estimate |
+
+It rests on **no measurement on any graph**, and on no fit. Whether it changes a single prediction depends on
+section 8's measurements 3 to 5.
+
+### 9.3 The justification the modelling rule asks for
+
+Each place the recommendation is not the version closest to physiology, and why:
+
+- *A steady state in place of a time course.* The amount has measured rates for D2 (2.6), so here, unlike most of
+  the graph, a kinetic node could be sourced. It is not recommended because the readings the item 11 record
+  defines are steady states of the amount and do not depend on the rate, and no label carries a time to read a
+  rate against. The rate is used for one thing, the slow marking.
+- *One exponent in place of a threshold.* The measured form is a threshold. It is one study; the exponent form
+  over-states adaptation at moderate blockade, by a rise of 19 per cent at 60 per cent occupancy where none was
+  found. An evidence reason, not a numerical one, and the bias is in a stated direction.
+- *Number in place of the whole adaptation.* The node is bounded by number, which has two or more sources. The
+  change of affinity state would raise the exponent to 0.54 to 0.80 (this pass's arithmetic from one laboratory's
+  figures, 4.5), and uncoupling at GABA_A is not number at all. So the node under-states adaptation at D2 and
+  holds none of it at GABA_A. The alternative, for the owner, is to name the node the *functional* amount and widen
+  D2's soft upper bound to 0.80 on that one source.
+- *A two-pass gate in place of a self-consistent amount*, on the linear encoder only. This one is a numerical
+  reason: the contraction. Its justification is that with the exponent defined against the acute state the two
+  passes reproduce the measured amount exactly at the measured point (3.1), and that it is replaced by the
+  in-solve state when 37f is built.
+- *One slow state a receptor.* It cannot pass through its set point, so it cannot hold the overshoot after
+  stopping that one laboratory reports for the benzodiazepine site (2.4). No edge is proposed there.
+- *No edge by default.* 5.3.
+
+### 9.4 Known limits, in one place
+
+1. Two receptors. Everything else is unmeasured, disputed, or of a sign the design does not hold.
+2. Number is a small part of the adaptation where it is measured against function (4.5), and under the product it
+   restores 5 to 10 per cent of an 80 per cent blockade. So the adapted reading will differ little from the acute
+   one at the receptor. What the design adds is almost wholly the lowered reading.
+3. With number alone the lowered reading puts D2 signalling above rest only below about a quarter blockade (2.7):
+   it speaks to stopping, not to reducing.
+4. It is not a model of tardive dyskinesia (6.3), and no label held today tests it with power (6.3).
+5. It needs the entry node and the transmitter's node to be one state (section 8, measurement 1), and it needs an
+   input in occupancy units for its sizes to mean what 2.7 says (37h, 37k, not built).
+6. The amount, in the adapted family, is a function of its receptor for every compound (3.2).
+7. A compound that leaves the body no faster than the amount relaxes never visits the lowered plateau (2.6).
+8. Under 9.158 a module holding receptor and amount may cancel in the lowered state (7.2 (3)).
+
+### 9.5 Questions for the owner
+
+Each is its own decision; none is ruled here.
+
+- **R1.** The direction: the combination of 9.1, or one of designs 1 to 3 alone, or none (the item 11 record's
+  design A).
+- **R2.** The coordinate at a receptor node: a fraction of rest, as 37f (2)'s floor implies, or a logarithm, as the
+  item 11 record's derivation uses (4.4). Parts 3 and 5 of 9.1 depend on it.
+- **R3.** Which edges: `DRD2` and the beta-adrenoceptors (recommended); whether mu and delta opioid enter on
+  antagonist evidence alone.
+- **R4.** Whether the node stands for number (bounds 0.11 to 0.21) or functional amount (upper bound 0.80, one
+  laboratory).
+- **R5.** One exponent or a threshold.
+- **R6.** The default for an unmeasured target: no edge (recommended), a homeostatic default, or a learned one.
+- **R7.** Whether the beta edge borrows D2's exponent or waits for its own drive to be sourced.
+- **R8.** Whether the binding-driven cases (5-HT2A, the transporters, the nicotinic site) are taken up as entry
+  terms, one decision each, or left as a stated limit.
+- **R9.** That section 8's measurement 1 is taken on the v5 rebuild before anything is built.
+
+---
+
+## 10. Where this record and the item 11 record differ
+
+The two agree on the frame: no time axis, steady states, three families, the amount as the slow state, gene
+perturbations read adapted only, and the limit that a homeostatic loop does not overshoot while exposure is held.
+They differ on eight points. Each quotation is from
+`docs/records/2026-12/chronic_exposure_design_2026-12-05.md` as it stands on `main`.
+
+1. **The coordinate.** It: "In the logarithmic coordinates the linear-response encoder is written in, that model is
+   a two-edge signed loop, exactly linear." This record: 37f (2)'s floor at -1 is the floor of a fraction, not of a
+   logarithm, so under the registered direction the loop is a product and the two-edge loop is its linearisation
+   near rest (4.4). The item 11 record does note that under 37f "the two are no longer additive near the floor";
+   this record's point is that the antipsychotic rows sit there, so the exception is the main case.
+2. **Parameters and passes.** It: the design "costs no parameters beyond item 12's edges and up to three times the
+   solves". Under the product on the linear encoder the adapted family needs the first solve as well (the gate),
+   and what it adds beside the edge's gain is the gate itself, an operator to be counted under row 9.81's count 2.
+3. **Where the sign flips.** It: plateau readings "separate tardive dyskinesia from parkinsonism by the *lowered*
+   reading (where the sign at the receptor flips), which fits the clinical facts that a dose increase masks tardive
+   dyskinesia and a dose reduction worsens it". With the measured rise in number and the product, the sign at D2
+   flips only below a blockade of 17 to 29 per cent (2.7), so a *reduction* that leaves most receptors blocked does
+   not flip it. It flips at about 60 per cent only if the change of affinity state is counted, which has one source
+   (4.5). The fully withdrawn state agrees in both records.
+4. **How slow.** It: "A relation is marked *slow* when it stands for an adaptive process that takes weeks", and "a
+   receptor adaptation that takes weeks is mid-course at a 6 to 8 week trial endpoint, so the trial's `relieves`
+   labels are observed between the acute and adapted plateaux". The turnover measurements give a time constant of
+   about 8 days for D2 and 7 to 13 for two 5-HT1 subtypes, and the adaptation studies agree (5 to 7 days, day 8,
+   day 7, 3 days; 2.6). A step with that constant is 96 to 97 per cent complete at 4 weeks and more than 99 per cent at 6
+   (the script's part 10). So for receptor number a six-week endpoint is at the adapted plateau, and the place a
+   label falls between plateaux is the first one to two weeks. The measurements are in the rat; the human data
+   read give only "within 2 weeks" for affinity and slower for number.
+5. **Sourcing the whole adaptation.** It asks this pass "that it source the adaptation as a whole (number and
+   coupling), since number alone is a small share". This record agrees on the share and could not do it to the
+   two-source standard: the coupling sizes for D2 are one laboratory's, and for GABA_A the review that holds
+   uncoupling best supported gives no size that could bound an edge. So it sources number, says so, and puts the
+   wider reading to the owner as R4.
+6. **One sign for every adaptive relation.** Its design C treats item 12's edges as negative loops throughout
+   (its limit (3): "every compound with an adaptive loop gains predicted symptoms of the opposite sign from its
+   lowered reading"). Three of the eight receptor classes read here do not adapt that way. For the transporters the
+   lowered reading is of the *same* sign as the exposure (transport still reduced after stopping), and for 5-HT2A no
+   signed loop from activity fits. The item 11 record's table does hold positive slow loops, under sensitisation;
+   the point is that which receptors are which is not known in advance and for most is not known at all.
+7. **Tardive dyskinesia as the proving case.** Its order of work tests the families on "Tardive dyskinesia against
+   parkinsonism for the same compounds". It lists the limits itself (its 9.4, points 1, 2 and 8). This record adds
+   two findings it did not have: binding did not differ between patients with and without movement disorders in the
+   one post-mortem series read (Kornhuber et al. 1989), and 16 of the 19 DRD2 compounds of the stand-in list carry
+   the term, so it barely varies within the class (6.3). The withdrawal state has direct measurements (6.1) and is
+   the better first target, with no label needed.
+8. **The module.** It: "the loop's nodes would co-activate across families and be grown into one module, which is
+   the unit one would want". Grown, yes; but under 9.158 (17) the sign each member takes is fixed for the epoch, and
+   receptor and amount move oppositely in the adapted state and together in the lowered one, so pooled with one
+   sign they add in the first and cancel in the second (7.2 (3)). To be checked on a planted network.
+
+One further thing neither record's design holds: the overshoot above control after stopping that Miller et al.
+1988 report for the benzodiazepine site. The item 11 record's lowered plateau relaxes to rest; so does this one's.
