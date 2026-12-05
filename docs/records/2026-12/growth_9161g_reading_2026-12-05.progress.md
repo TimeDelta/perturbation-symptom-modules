@@ -61,3 +61,17 @@ Record: `growth_9161g_reading_2026-12-05.md`. Appended to after every reading or
 - The machine is at a load of 13 on 4 CPUs from other sessions; 50 of 369 jobs after 414 s.
 - Wrote the record's header and section 1 (the page's comparison by family). Next: sections 2 to 4 from the page
   while the probe runs, then the probe's section.
+
+## Step 4 (record's sections 2 and 3 written, from the page)
+- Section 2 (threshold): no world or resample on the page has R_0 between 1.03 and 1.58, so 1.15 and 1.25 are not
+  told apart as the test at R_0; as the stopping value they differ in 7 of 108 World 1 worlds, recovered in 2 (mean
+  +0.03 for 1.15 at c 0.5). Residual R at the right count by cell (the page): 1.00 to 1.03 at n <= 100, up to 1.07,
+  and 1.12 to 1.16 at noise 0.5, n 1000. R_4 at n 30, c 0.5: 1.111, 1.177, 1.203, 1.204, 1.229, 1.245, 1.262, 1.263,
+  1.294. `no_decrease` at 1.15 falls back in one c 0.5 world (seed 1, noise 0.5, n 1000; 20.3 columns; recovers 7
+  against 5).
+- Section 3 (failures and costs), from the tables file.
+- Near-copy worlds' R_k (the page, seed 0, noise 1): at c 0 R rises with every removal (n 100: 4.18 to 7.33); at
+  c 0.5 and 0.9 it falls to its lowest at k = 5 (5.00, 5.01 at n 100; 4.31, 4.28 at n 300; 4.17, 4.17 at n 1000) and
+  rises after. So the residual's R after five removals is the copies' 4, which is what the `composed` rule reads.
+- World 2's R_0 on the page, exact: 1.1e-5 to 0.0217.
+- Probe still running (machine loaded). Next: commit; then the probe's output.

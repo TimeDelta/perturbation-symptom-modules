@@ -116,3 +116,74 @@ that check open) would measure this artefact. Second, the joined rule's agreemen
 fallback, n / R_0 with the shared factors charged to the columns, which recovers little (1.75 and 0.03 on the worlds
 themselves in the probe); it is agreement among mostly empty answers, and says nothing about the stability of
 modules grown on a residual, which the 4 December reading asked for and which is still not measured on the page.
+
+## 2. The threshold (the page)
+
+Three things are called the threshold's job, and the page tests them unequally.
+
+**As the test at R_0 (act or do not act), no value between 1.04 and 1.5 is told from another.** The page's worlds
+are bimodal in R_0: 0.98 to 1.03 with independent columns, 2.17 or more with shared factors, 4.01 or more with
+copied columns, 1.58 or more on every bootstrap resample of World 1, and 0.00 to 0.02 in World 2. No world or
+resample has R_0 between 1.03 and 1.58. So 1.15 and 1.25 take the same first decision in all 207 World 1 and
+near-copy worlds, all 18 World 2 worlds and every resample, and the page cannot say where between the two modes the
+line belongs. (Derivation, not measured: with exact copies R_0 is close to the sum of the squared numbers of copies
+over n; doubling one column in ten gives R_0 = 1.18 and one in five gives 1.33, so 1.25 tolerates up to about one
+column in seven being a second copy before the rule acts. Whether that dead band is wanted is a choice.)
+
+**As the value removal stops at, 1.25 and 1.15 differ in 7 of 108 World 1 worlds and it barely shows.** Five are at
+n = 30, c = 0.5, where R_4 is 1.18 to 1.245: 1.25 stops at 4 and 1.15 goes on to the true 5. Two are at noise 0.5,
+n = 1000, where the residual settles at 1.153 and 1.158 with the right five removed: 1.25 stops at 5 and 1.15 runs on
+to 6 and to 10. Recovered counts differ in 2 of the 7 (1 against 3 and 3 against 2 of 8, both at n = 30; mean +0.03
+for 1.15 at c = 0.5, 0.00 elsewhere). The two run-ons cost nothing here (8 against 8, 5 against 5), where on the 4
+December reading's fresh seeds three run-ons lowered two cells' means from 8.0 to 6.7 and 6.0. The page does not contradict that reading;
+it has two run-ons where that had three, and these two happened not to remove a module.
+
+**What bounds the threshold from below depends on the world.** The R that the residual settles at once the shared
+factors are out is not 1 everywhere: by cell it is 1.00 to 1.03 at n ≤ 100, up to 1.07 at noise 0.5, n = 300 and
+at noise 1, n = 1000, and 1.12 to 1.16 at noise 0.5, n = 1000 (the page; the 4 December reading saw 1.17). Strong
+modules over many columns lift the median pair. A threshold has to sit above that level or the rule does not stop,
+and how high that level is on real profiles is not known. From above, 1.25 sits between R_4 of 1.245 in one n = 30
+world and 1.262 in another, so at n = 30 whether it stops at 4 or 5 is settled by the third decimal; the 4 December
+reading found stopping one short at n = 30 harmless, and nothing here says otherwise.
+
+**For the joined rule the threshold's failure is worse than for (g).** Under (g), a threshold below the residual's
+level means running on to 12 components. Under the joined rule it means falling back to n / R_0 with the shared
+factors charged to the columns, which is the row that recovers 0.03 of 8. The page shows one case: with the
+`no_decrease` test at 1.15, seed 1, noise 0.5, n = 1000, c = 0.5 falls back (R_5 to R_8 are 1.158, 1.156, 1.155,
+1.168) to 20 columns in place of 1000 (it happens to recover 7 against 5 there; the same fallback at c = 0.9
+recovers nothing). With the `limit` test no World 1 world falls back at either threshold.
+
+**So: stable across the worlds run, and not shown to be right.** Between 1.15 and 1.25 the evidence favours 1.25
+only by the 4 December reading's three run-ons and by the margin above 1.158; this page adds no world that separates
+them by more than 0.03 of a module. The choice does depend on the world in two ways the page shows: the level the
+residual settles at rises with module strength and n, and in World 2 R is near zero, where no threshold of this kind
+means anything (section 4).
+
+## 3. Where the joined rule fails or costs (the page)
+
+1. **The `no_decrease` test fails outright where the factors are strong.** At c = 0.9 R rises at the first removal in
+   36 of 36 worlds (for example 194, 231, 274, 293, 208, then 1.15), because the first components taken out are not
+   yet the whole shared subspace. The test reads that as "removal does not help", falls back to n / R_0 of about 5
+   columns, and recovers 0.03 of 8 against 6.22 (fewer in 32 of 36 worlds, both seed arms). The 4 December reading
+   proposed this guard as untested (its section 1.6, points 1 and 3); **tested, it is the worst arm on the page and
+   should not be kept.** The build log had already found R rising at the first removal in the probe's JSON.
+2. **Copied columns together with shared factors: 2.33 and 0.00 of 8** (section 1). The fallback's n / R_0 is right
+   only when copies are the sole reason R is high.
+3. **With copies alone it recovers fewer planted modules than doing nothing at n = 100 and n = 300** (3.22 against
+   5.11 and 5.22 against 6.89), and loses overlap: the shared node is in both best matches in 0.46 of pairs against
+   0.81 for the floor alone (0.48 for the distinct columns alone), recall 0.66 against 0.88. This is the price of an
+   honest column count, not a fault of the rule: the floor alone reaches those modules with a floor four times too
+   low, and pays with precision 0.80 and 22 to 25 false modules a world. Which side of that trade the project wants
+   is a question for the owner (question 4).
+4. **Independent columns: no cost on the worlds** (0 of 36 differ from the floor alone, either seed arm), and on
+   their resamples the rule falls back to n / R_0 of about n / 2, which is what a bootstrap resample holds; resample
+   agreement of modules rises from 0.49 to 0.71 and of planted modules is 0.71 against 0.73.
+5. **World 2's held-out AUROC: no cost and no evidence.** The modules are identical to the floor alone's, so test
+   AUROC is 0.720 in every arm (true modules 0.780) under `local_peaks` and 0.720 under `every_node`.
+6. **Module counts: no change of note.** World 2: 77.7 modules a world, 73.0 of two or more, in every arm. World 1 at
+   c > 0: the joined rule and (g) grow 73 to 74 modules of which 7 to 8 have two or more nodes, against 48 to 64 of
+   two or more for the floor alone. Near-copy, c = 0: 6.4 of two or more against 32.6 (floor alone) and 46.1 ((g)).
+   The count of single-node modules (about 65 a world) is untouched by any of this.
+7. **What the joined rule repairs in (g)**, for the other side of the ledger: with copies alone (g) recovers 2.96
+   against the joined rule's 5.19 and grows 32.7 false modules against 0.1; and on every bootstrap resample (g) runs
+   to 12 removals (section 1).
