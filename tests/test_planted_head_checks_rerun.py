@@ -207,6 +207,18 @@ def test_the_subset_code_keeps_links_while_the_next_ones_code_length_is_paid():
     assert kept_by_price(PriceArm("original"), gains, {}, {}, 100).sum() == 1  # (1/2) ln 100 = 2.30
 
 
+def test_the_subset_code_is_greedy_and_stops_at_the_first_link_that_does_not_pay():
+    """kept_by_price's docstring (corrected 5 December 2026, which until then called the pass exact): with M = 4 the
+    k-th link must pay ln((5 - k) / k), which is 1.39, 0.41, -0.41 and -1.39, so gains 2.0, 0.3, 0.3, 0.3 have margins
+    0.61, -0.11, 0.71 and 1.69. The pass stops at the second link and keeps one; the exact minimum of the code keeps all
+    four, the running sum of the margins being largest there."""
+    gains = np.array([[2.0, 0.3], [0.3, 0.3]])
+    kept = kept_by_price(PriceArm("choice_only", "subset_code"), gains, {}, {}, 100)
+    assert kept[0, 0] and kept.sum() == 1
+    margins = np.sort(gains.ravel())[::-1] - np.log((4 - np.arange(1, 5) + 1) / np.arange(1, 5))
+    assert int(np.argmax(np.cumsum(margins))) + 1 == 4, "the exact minimum keeps every link"
+
+
 def test_each_evidenced_negatives_arm_is_fitted_with_the_propensity_its_labels_were_made_with():
     """9.160 (16)'s arm: a yes is labelled when assessed (eps) or else with propensity c, so treating the evidenced
     negatives as unlabelled leaves a yes labelled with eps + (1 - eps) c, and that arm is fitted with it."""

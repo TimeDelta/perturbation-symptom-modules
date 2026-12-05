@@ -60,8 +60,11 @@ Check A, ruling (16): links that can be exactly zero.
   samples once per call. 2000 epochs and not the existing test's 300: a trace on world 0 at churn 0 (1 December 2026,
   while this script was built) showed the hard-concrete arms' open sets still changing at epoch 600 and settled by
   about 2000, the sigmoid arm's settled by 600.
-  Seeds: three worlds (seeds 0, 1, 2), each fitted from three restarts (0, 1, 2: the parameters' start, the gates'
-  noise and the churn draws), so that the open-link sets of restarts on one world can be compared.
+  Seeds: three worlds (seeds 0, 1, 2), each fitted from three restarts (0, 1, 2: the gates' start, the gates' noise
+  and the churn draws), so that the open-link sets of restarts on one world can be compared. Only the hard-concrete
+  gates start at a random value (HardConcreteNodeGate's initial_log_alpha_noise); the sigmoid arm's links, and every
+  arm's scales, biases and leaks, start at fixed values, so the sigmoid arm at churn 0 draws nothing at random and its
+  three restarts are the same fit: its restart Jaccard is 1 by construction, not a measured stability.
   Measured per fit: the precision and recall of the open-link set against the planted links; the number of open
   links; the expected open count at the end; the number of links whose test-time value is strictly between 0 and 1;
   the test AUROC per symptom beside the planted probability's AUROC (the ceiling the labels allow); and stability:

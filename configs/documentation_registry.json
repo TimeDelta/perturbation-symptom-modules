@@ -1673,6 +1673,16 @@
       "class": "draft",
       "recorded": "2026-12-05",
       "what": "the working log of the engineering pass of 5 December 2026 on three items owed before the v5 rebuild: the HPA release 26.0 licence and version cells of docs/data_sources.md copied from the Fable record of decision 9.155 (4), counts for the build's uncounted drop sites in experiments/report_build_exclusions.py, and the status cells of decisions 9.26 and 9.132; engineering only, no source read"
+    },
+    "docs/drafts/code_review_findings_for_the_owner_2026-12-05.md": {
+      "class": "draft",
+      "recorded": "2026-12-05",
+      "what": "the correctness bugs the code review of 5 December 2026 (wave 7) found in the code landed on main since 9a16108 and did not fix, because each fix would change a registered value, a number on a committed generated page or a ruled behaviour: file and line, the failure case and what a fix would change; engineering, no outside source read"
+    },
+    "docs/drafts/code_review_wave7_2026-12-05.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-05",
+      "what": "the working log of the code review of 5 December 2026 (wave 7) of every .py and .sh file changed on main since 9a16108: the files read, the findings verified and the output-neutral fixes made; engineering only, no source read"
     }
   }
 }

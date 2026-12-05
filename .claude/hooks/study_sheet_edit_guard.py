@@ -12,8 +12,11 @@ please" (3 December 2026).
 Two hooks of .claude/settings.json run this script:
 - `record` (PostToolUse on the docs connector's read, update and batch tools) appends to a log in the git common
   directory, shared by every worktree of the checkout: an "edit" for each study-sheet widget an update publishes (a
-  registered widget's id as the update's node ref, with the answer's outcome "published") or a batch creates in the
-  sheet (an ack's "minted" id), and a "read" with the SHA-256 of the source each allowed widget read returns.
+  registered widget's id as the update's node ref, with the answer's outcome "published"), a batch creates in the
+  sheet (an ack's "minted" id) or a batch on the sheet names in an operation other than a create (a registered
+  widget's id as the operation's node ref, counted whatever the connector answered: unlike an update, a refused batch
+  or one that only stages a draft counts too, and holds the stop once with nothing to settle), and a "read" with the
+  SHA-256 of the source each allowed widget read returns.
 - `check` (Stop) takes the session's edits not yet settled and, for each widget, the last read after its last edit.
   An edit is settled when that read's source is the one main stamps for the widget (`source_sha256` in the registry
   on origin/main, fetched first), which tests/test_study_sheet_copy_current.py ties to the PNG and the copy. Settled

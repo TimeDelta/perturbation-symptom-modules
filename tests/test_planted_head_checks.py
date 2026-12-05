@@ -248,7 +248,12 @@ def test_short_fits_of_both_checks_score_and_render():
     link_settings = LinkCheckSettings(epochs=4, burn_in_epochs=1, final_window_epochs=2)
     link_runs = [fit_link_check(trimmed_world(link_world, 40, SMALL_WORLD.num_test_perturbations), trimmed_symptoms, arm, 0.2, 40, 5, restart, link_settings)
                  for arm in LINK_ARMS for restart in (0, 1)]
-    assert all(run["recall"] is not None and len(run["symptoms"]) == link_settings.num_symptoms for run in link_runs)
+    # until 5 December 2026 this asserted only that recall is not None, which it always is (planted links exist)
+    for run in link_runs:
+        assert len(run["symptoms"]) == link_settings.num_symptoms and run["open_link_count"] == len(run["open_links"])
+        true_open = run["recall"] * run["planted_link_count"]
+        assert 0.0 <= run["recall"] <= 1.0 and true_open == pytest.approx(round(true_open)), "a share of the planted links"
+        assert run["precision"] is None or run["precision"] * run["open_link_count"] == pytest.approx(true_open)
     attention_world = trimmed_world(with_least_moved_modules(build_world(SMALL_WORLD, 100, seed=5), SMALL_WORLD, seed=5), 40,
                                     SMALL_WORLD.num_test_perturbations)
     attention_runs = [fit_attention_check(attention_world, arm, 0.2, 40, 0, AttentionCheckSettings(epochs=3)) for arm in ATTENTION_ARMS]

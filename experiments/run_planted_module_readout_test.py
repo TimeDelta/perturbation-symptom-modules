@@ -57,11 +57,12 @@ epoch, by nodes adjacent to the module that are not in it; the test perturbation
 the same rate. Module identity is kept by construction: module k stays module k, which assumes the matching across
 epochs that 9.158 proposes works perfectly.
 
-What is measured, per module and on the test perturbations that reach it: the Spearman correlation between the
-readout's activation logit and the planted z (1 means the planted function is recovered up to a monotone map); the
-AUROC of the readout's symptom probability against the test labels beside the AUROC of the planted probability (the
-ceiling the labels allow); and, for the menu modules under the first readout, whether the statistic with the largest
-mixture weight is the planted one.
+What is measured, per module: on the test perturbations that reach it, the Spearman correlation between the
+readout's activation logit and the planted z (1 means the planted function is recovered up to a monotone map); on
+every test perturbation, reached or not, the AUROC of the readout's symptom probability against the test labels beside
+the AUROC of the planted probability (the ceiling the labels allow); and, for the menu modules under the `menu`
+readout (the second of READOUTS since the control without the reached offset was put first), whether the statistic
+with the largest mixture weight is the planted one.
 
 What it does not test: re-forming modules from profiles (9.158's growth rule, ruled on 30 November 2026 after this
 test was built, is not implemented here, so churn is simulated as random replacement at a set rate); module identity
@@ -174,7 +175,9 @@ def masked_statistic(values: Tensor, mask: Tensor, statistic: str, power_exponen
 
 def weighted_statistic(values: Tensor, mask: Tensor, member_weight: Tensor, statistic: str,
                        power_exponent: Tensor | float = 1.0) -> Tensor:
-    """The same statistics with a non-negative weight per member; equal weights give the unweighted ones."""
+    """The same statistics with a non-negative weight per member. Equal weights give the unweighted ones except the
+    median: at an even count of reached members the weighted median takes the lower of the two middle values, where
+    the unweighted one averages them (tests/test_planted_module_readouts.py pins both)."""
     weight = member_weight * mask.to(values.dtype)
     total = weight.sum(dim=-1)
     is_reached = (mask.sum(dim=-1) > 0).to(values.dtype)
@@ -538,13 +541,19 @@ def render(runs: list[dict], world_settings: WorldSettings, training_settings: T
         header = "| module kind | planted | " + " | ".join(f"{readout}, churn {churn:g}" for readout in READOUTS for churn in churn_rates) + " |"
         lines += [header, "|---" * (2 + len(READOUTS) * len(churn_rates)) + "|"]
         for kind in MODULE_KINDS:
-            ceiling = planted_auroc.get((num_training, kind, READOUTS[0], churn_rates[0]), (float("nan"), 0.0))[0]
+            # the planted ceiling does not depend on the readout: it is read from the first readout that was run, so
+            # that a run without READOUTS[0] (--readouts) still shows it (until 5 December 2026 it then read nan)
+            ceiling = next((planted_auroc[(num_training, kind, readout, churn_rates[0])][0] for readout in READOUTS
+                            if (num_training, kind, readout, churn_rates[0]) in planted_auroc), float("nan"))
             cells = []
             for readout in READOUTS:
                 for churn in churn_rates:
                     mean, spread = auroc.get((num_training, kind, readout, churn), (float("nan"), float("nan")))
                     cells.append(f"{mean:.3f} ({spread:.3f})")
             lines.append(f"| {kind} | {ceiling:.3f} | " + " | ".join(cells) + " |")
+        if not any(run["num_training"] == num_training and run["readout"] == "menu" for run in runs):
+            lines.append("")  # the `menu` readout was not run (--readouts), so there is no mixture table
+            continue
         lines += ["", "Menu modules under the `menu` readout: the share of modules whose largest mixture weight is on the "
                   "planted statistic, over seeds.", ""]
         lines += ["| planted statistic | " + " | ".join(f"churn {churn:g}" for churn in churn_rates) + " | largest weight, churn 0 (count over seeds) |",

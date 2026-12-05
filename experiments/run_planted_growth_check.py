@@ -28,7 +28,11 @@ The growth rule as implemented (grow_module, grow_modules):
     A node that is not a candidate is never a seed or a member, and growth does not pass through it.
   - Modules are formed once, from fixed profiles (9.161 (e)).
 
-Arms for what 9.158 leaves open (9.161 (d)):
+Arms for what 9.158 left open when the check was built (9.161 (d)). Since 4 December 2026 two of those questions are
+ruled, so on them this script and its page are history: 9.161 (g) adopts the correction for correlated columns in an
+adaptive form, removing principal components one at a time while the ratio it defines is above 1.25 and keeping the
+floor at n, which no arm below implements (`effective_n` replaces n, and `shared_factor` removes a fixed number of
+components); and 9.161 (h) drops 9.158's pruning, the `description_length` arm.
   seeds: `local_peaks`, the candidates whose profile norm exceeds every candidate neighbour's (9.158's proposal), or
     `every_node`, every candidate a seed; duplicates are removed in both.
   floor: `n`, the floor with n the number of profile columns as ruled in (10), or `effective_n`, with n replaced by
@@ -87,8 +91,9 @@ Swept: kappa and P.
 
 The head of World 2's downstream comparison, the same for every module set: each module's value is the mean over its
 reached members of sign_i x_i with the signs the module carries (the grown modules' from their growth; the true
-modules' and the random groups' from the flip of (8) on the training profiles, started at the member with the
-largest profile norm); divided by its root mean square over the training rows, so that the scale is in those units;
+modules' the planted signs, the flip of (8) on the full largest training set as above, so at a smaller P they read
+training columns the head is not fitted on; the random groups' from the flip of (8) on the P training profiles; each
+flip started at the member with the largest profile norm); divided by its root mean square over the training rows, so that the scale is in those units;
 through a scale and a bias per module (started at 1 and 0) and a sigmoid; into a noisy-OR with
 a sigmoid link per module and symptom, started at the built head's initial link logit (-3), and a leak per symptom,
 started at the symptom's training base rate. Fitted by full-batch Adam at 0.05 on the mean binary cross-entropy of

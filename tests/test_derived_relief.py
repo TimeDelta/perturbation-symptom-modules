@@ -1,6 +1,6 @@
 """Checks of mechanistic_pathway_learning/models/derived_relief.py, relief derived from an induces-trained model by
-route (b) of decision 9.131 (the owner, 5 December 2026: derived, no relief labels trained): a compound relieves a
-construct when its predicted effect opposes the modules that induce the construct. Every case is computed by hand."""
+route (b) of decision 9.131, derived with no relief label trained (the owner's "3 b" of 5 December 2026, recorded in
+decision 9.162): a compound relieves a construct when its predicted effect opposes the modules that induce the construct. Every case is computed by hand."""
 from __future__ import annotations
 
 import itertools

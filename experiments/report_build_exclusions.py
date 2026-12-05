@@ -32,8 +32,12 @@ rows it skips: the SIDER route's qualification failures, excluded drugs and reje
 annotations whose gene is not a graph gene, the curated label rows whose drug has no node and the Open Targets
 statements that join no item (evidence_summary.json, "left_out"), and the base graph's edges with an end that is not a
 node and its signaling self-loops (graph_summary.json). A summary written before that date lacks those keys, and its
-rows say the key is not in the file. Nothing here is interpreted for a decision; the page states what the code does
-with each reason, read from the code.
+rows say the key is not in the file. The gaps are listed by hand in this generator from a reading of the code; nothing
+detects one, so an empty list says only that none is listed. The MGI, SFARI and cross-species builders write their
+counts as a defaultdict(int), with no key for a reason that never occurred: their keys read as 0 when absent, and the
+skips they record one key per reason (`not_read:<reason>`, `model_not_read:<reason>`) give a row per key (both since
+5 December 2026; before that date a zero read "not recorded" or gave no row, and the per-reason skips were not shown).
+Nothing here is interpreted for a decision; the page states what the code does with each reason, read from the code.
 
 Outputs: docs/generated/build_exclusions.md (--page) and build_exclusions.json in the processed directory (--json),
 which holds the same sections as data. Without --json the JSON is written only when the processed directory exists.
@@ -78,6 +82,9 @@ OPEN_DECISIONS_LOG = Path("docs/open_decisions.md")
 # The tables scripts/rebuild_data_layer.sh builds, the current one (v5, the fine stage) first. OnSIDES reports sit in
 # onsides_<name>, the assembled table in evidence_full_<name>, the label selections in label_selection/<selection>.
 EVIDENCE_TABLE_NAMES = ("v5", "v4", "v3_parkinsonism", "v3")
+# How scripts/rebuild_data_layer.sh names each table in its step names ("OnSIDES reports v5 (fine constructs)"), so
+# that a stage line quotes a name the build log holds.
+STEP_NAME_OF_TABLE = {"v5": "v5 (fine constructs)"}
 LABEL_SELECTION_NAMES = ("better_v2_full_v5", "better_v2_full_v5_placebo_negative", "better_v2_full_v4",
                          "better_v2_full_v4_placebo_negative", "better_v2_full_v3_parkinsonism", "better_v2_full_v3")
 # experiments/build_phenopacket_counts.py's usage names these two output directories; no rebuild step runs it
@@ -171,12 +178,27 @@ class RecordedKey:
     """An exclusion a summary records under key_path. A list or a mapping counts by its length. With
     each_entry_is_a_reason the value is a {reason: count} mapping and gives one row per entry. With optional, a summary
     without the key gives no row: the stage writes the key only under a flag, or a builder that shares its counts across
-    sources writes only the keys that apply; without optional the row says the key is not in the file."""
+    sources writes only the keys that apply; without optional the row says the key is not in the file. With
+    zero_when_absent, an absent key under a mapping that is in the file reads as 0: the stage counts in a
+    defaultdict(int) and writes it as it is, so a reason that never occurred has no key (used only for keys the writer
+    has counted since it was first committed, so that the absence cannot mean a summary older than the key)."""
     key_path: tuple[str, ...]
     left_out: str
     reason: str
     each_entry_is_a_reason: bool = False
     optional: bool = False
+    zero_when_absent: bool = False
+
+
+@dataclass(frozen=True)
+class RecordedPrefix:
+    """Exclusions a summary records as one key per reason, `<prefix><reason>`, in the mapping at parent_path (the
+    mouse and cross-species builders' `not_read:<reason>`): one row per such key, none when the stage skipped nothing
+    for these reasons."""
+    parent_path: tuple[str, ...]
+    prefix: str
+    left_out: str
+    reason: str
 
 
 @dataclass(frozen=True)
@@ -189,9 +211,20 @@ class RecordedDifference:
     optional: bool = False
 
 
-def counts_recorded_in(summary: dict, summary_label: str, recorded: tuple[RecordedKey | RecordedDifference, ...]) -> list[ExclusionCount]:
+def counts_recorded_in(summary: dict, summary_label: str, recorded: tuple[RecordedKey | RecordedDifference | RecordedPrefix, ...]) -> list[ExclusionCount]:
     rows: list[ExclusionCount] = []
     for entry in recorded:
+        if isinstance(entry, RecordedPrefix):
+            parent = value_at(summary, entry.parent_path)
+            if not isinstance(parent, dict):
+                rows.append(ExclusionCount(entry.left_out, entry.reason + "by reason", None,
+                                           f"`{summary_label}`: {dotted(entry.parent_path)} is not in the file"))
+                continue
+            for key, value in sorted(parent.items()):
+                if key.startswith(entry.prefix):
+                    rows.append(ExclusionCount(entry.left_out, f"{entry.reason}`{key[len(entry.prefix):]}`", count_of(value),
+                                               f"`{summary_label}`: {dotted(entry.parent_path)}[\"{key}\"]"))
+            continue
         if isinstance(entry, RecordedDifference):
             total, kept = value_at(summary, entry.total_path), value_at(summary, entry.kept_path)
             if (total is _ABSENT or kept is _ABSENT) and entry.optional:
@@ -201,6 +234,8 @@ def counts_recorded_in(summary: dict, summary_label: str, recorded: tuple[Record
                                        f"`{summary_label}`: {dotted(entry.total_path)} minus {dotted(entry.kept_path)} (derived)"))
             continue
         value = value_at(summary, entry.key_path)
+        if value is _ABSENT and entry.zero_when_absent and isinstance(value_at(summary, entry.key_path[:-1]), dict):
+            value = 0
         if value is _ABSENT:
             if not entry.optional:  # a per-reason entry with no reason prefix is named for what it would have held
                 reason = entry.reason or ("by reason" if entry.each_entry_is_a_reason else "")
@@ -224,7 +259,7 @@ class SummarySource:
     heading: str
     stage: str
     summary_relative_path: str
-    recorded: tuple[RecordedKey | RecordedDifference, ...]
+    recorded: tuple[RecordedKey | RecordedDifference | RecordedPrefix, ...]
     notes: tuple[str, ...] = ()
     gaps: tuple[str, ...] = ()
 
@@ -412,7 +447,7 @@ def onsides_route_section(processed_directory: Path, table_name: str) -> Section
     reports_path = onsides_directory / "onsides_reports.parquet"
     records_path = processed_directory / f"evidence_full_{table_name}" / "evidence_records.parquet"
     section = Section(f"onsides_route_{table_name}", DRUG_GROUP, f"The OnSIDES label route, table {table_name}",
-                      f"experiments/build_onsides_reports.py (step \"OnSIDES reports {table_name}\")",
+                      f"experiments/build_onsides_reports.py (step \"OnSIDES reports {STEP_NAME_OF_TABLE.get(table_name, table_name)}\")",
                       [str(summary_path), str(reports_path), str(records_path)])
     section.notes.append(ONSIDES_REASONS_NOTE)
     summary = read_json_if_present(summary_path)
@@ -493,7 +528,7 @@ def assembler_section(processed_directory: Path, table_name: str) -> Section:
     unmapped_path = evidence_directory / "unmapped_records.parquet"
     records_path = evidence_directory / "evidence_records.parquet"
     section = Section(f"assembler_{table_name}", DRUG_GROUP, f"The SIDER label route and the HPO gene route, table {table_name}",
-                      f"mechanistic_pathway_learning/evidence/assemble_evidence_table.py (step \"evidence table {table_name}\")",
+                      f"mechanistic_pathway_learning/evidence/assemble_evidence_table.py (step \"evidence table {STEP_NAME_OF_TABLE.get(table_name, table_name)}\")",
                       [str(summary_path), str(unmapped_path), str(records_path)])
     section.notes.append(SIDER_REASONS_NOTE)
     summary = read_json_if_present(summary_path)
@@ -660,13 +695,53 @@ def drug_entry_source(graph_name: str, table_name: str) -> SummarySource:
         "experiments/build_drug_entry_node_variant.py (graph/drug_entry_nodes.py)", f"{graph_name}/drug_entry_summary.json",
         (
             RecordedKey(("drugs_without_a_seed_in_this_graph",), "drugs of the evidence table", "no seed node of the drug is in this graph: no drug node"),
-            RecordedKey(("drugs_with_a_seed_absent_from_this_graph",), "drugs of the evidence table (kept)", "some seed nodes absent from this graph: those seeds dropped"),
+            RecordedKey(("drugs_with_a_seed_absent_from_this_graph",), "drugs of the evidence table",
+                        "a seed node of the drug is absent from this graph: that seed dropped, the drug kept if another seed is present "
+                        "(includes the drugs of the row above, none of whose seeds is present)"),
             RecordedKey(("carrier_genes_without_a_node",), "plasma carrier genes", "no node in this graph: no sequestration edge"),
             RecordedKey(("known_carriers_of_drugs_absent_from_this_graph",), "drugs of the carrier table", "not a drug of this evidence table"),
             RecordedKey(("enzyme_genes_without_a_node",), "clearing-enzyme genes", "no node in this graph: no clearance edge", optional=True),
             RecordedKey(("known_enzymes_of_drugs_absent_from_this_graph",), "drugs of the clearing-enzyme table", "not a drug of this evidence table", optional=True),
             RecordedKey(("allele_targets_absent_from_this_graph",), "neomorphic allele edges", "the target is absent from this graph", optional=True),
         ))
+
+
+FAERS_REACTIONS_NOTE = (
+    "`reactions_on_a_symptom` counts the reactions on a crosswalked symptom among those openFDA lists for the drug and "
+    "those of the background, which holds the crosswalk's preferred terms (`faers_disproportionality.disproportionalities`), "
+    "so the two rows on a symptom include crosswalk terms the drug's list leaves out, entered at 0 or at the unlisted bound. "
+    "No key records how many of the drug's listed reactions are on no crosswalked symptom: `reactions_with_drug` minus "
+    "`reactions_on_a_symptom` counts two different sets, and this section printed it as that count until 5 December 2026 "
+    "(negative for a drug that lists fewer reactions than the background holds).")
+
+# Which of the counts each cross-species builder writes (mechanistic_pathway_learning/evidence/cross_species_reports.py);
+# every one of them has been counted since the file was first committed (24 October 2026), so an absent key is a 0.
+CROSS_SPECIES_RECORDED = {
+    "no_one_to_one_human_gene_in_the_graph": RecordedKey(("counts", "no_one_to_one_human_gene_in_the_graph"), "rows",
+                                                         "no one-to-one human orthologue in the graph", zero_when_absent=True),
+    "human_gene_not_in_graph": RecordedKey(("counts", "human_gene_not_in_graph"), "genes", "the human gene is not a graph gene", zero_when_absent=True),
+    "absences_blocked_by_a_call_of_the_fish": RecordedKey(("counts", "absences_blocked_by_a_call_of_the_fish"), "absences",
+                                                          "a call of the same fish on the symptom", zero_when_absent=True),
+    "absences_blocked_by_a_call_of_the_gene": RecordedKey(("counts", "absences_blocked_by_a_call_of_the_gene"), "absences",
+                                                          "a call of the same gene on the symptom", zero_when_absent=True),
+}
+# Each source: the unit its builder counts its not_read:<reason> skips in, and the other keys it writes.
+CROSS_SPECIES_KEYS_OF_SOURCE = {
+    "rgd_rat": ("annotation rows", ("no_one_to_one_human_gene_in_the_graph",)),  # build_rgd_rat
+    "chembl_rat_in_vivo": ("activities", ()),  # build_chembl_rat records its skips as not_read:<reason> only
+    "flybase_classical": ("rows", ("no_one_to_one_human_gene_in_the_graph",)),  # build_flybase
+    "flybase_rnai": ("rows", ("no_one_to_one_human_gene_in_the_graph",)),
+    "fenckova_2019": ("genes", ("human_gene_not_in_graph",)),  # build_fenckova
+    "zfin_mutant": ("rows", ("no_one_to_one_human_gene_in_the_graph", "absences_blocked_by_a_call_of_the_fish")),  # build_zfin
+    "zfin_morpholino": ("rows", ("no_one_to_one_human_gene_in_the_graph", "absences_blocked_by_a_call_of_the_fish")),
+    "wormbase_variation": ("rows", ("no_one_to_one_human_gene_in_the_graph", "absences_blocked_by_a_call_of_the_gene")),  # build_wormbase
+    "wormbase_rnai": ("rows", ("no_one_to_one_human_gene_in_the_graph", "absences_blocked_by_a_call_of_the_gene")),
+}
+CROSS_SPECIES_SOURCES_SHARING_COUNTS = {"flybase_classical", "flybase_rnai", "zfin_mutant", "zfin_morpholino", "wormbase_variation", "wormbase_rnai"}
+CROSS_SPECIES_SHARED_COUNTS_NOTE = (
+    "FlyBase classical and RNAi, ZFIN mutant and morpholino, and WormBase variation and RNAi are each read from one file by one "
+    "builder, and experiments/build_cross_species_reports.py writes that builder's counts into both sources' summaries: the "
+    "counts here cover both sources of the pair.")
 
 
 SUMMARY_SOURCES = (
@@ -684,11 +759,13 @@ SUMMARY_SOURCES = (
                         "the factor is expressed in no cell class and no body tissue"),
             RecordedKey(("signaling_layer_counts", "receptor_g_alpha_edges_dropped_as_unlisted"), "receptor-to-G-alpha edges",
                         "the pair is not in the admitted coupling list"),
-            RecordedKey(("signaling_layer_counts", "overrides_skipped_because_the_source_no_longer_agrees"), "curated sign overrides, not applied",
-                        "the source no longer states the sign the override corrects"),
-            RecordedKey(("signaling_layer_counts", "overrides_never_matched"), "curated sign overrides, not applied", "no edge of the source matched"),
+            RecordedKey(("signaling_layer_counts", "overrides_skipped_because_the_source_no_longer_agrees"), "signaling edges a curated sign override names",
+                        "the source no longer states the sign the override corrects: the edge kept as the source states it (one count per edge)"),
+            RecordedKey(("signaling_layer_counts", "overrides_never_matched"), "curated sign overrides",
+                        "applied to no edge: no edge of the source names the pair, or the source no longer states the sign on any edge that does "
+                        "(includes the overrides of the row above that no edge took)"),
             RecordedKey(("signaling_layer_counts", "self_loops_skipped"), "signaling edges",
-                        "the source and target are one gene (a complex member paired with itself): a self-loop, skipped"),
+                        "the source and target are one gene (an interaction of a gene with itself, or a complex member paired with itself): a self-loop, skipped"),
             RecordedKey(("edges_dropped_without_a_node_at_an_end", "edges"), "edges, when the layers are joined",
                         "an end is not a node of the graph"),
             RecordedKey(("edges_dropped_without_a_node_at_an_end", "by_evidence_source"), "of them, by the layer's source",
@@ -718,6 +795,9 @@ SUMMARY_SOURCES = (
             RecordedKey(("release_regulation", "conflicting_signs_left_out"), "release-regulation pairs", "conflicting signs: left out", optional=True),
             RecordedKey(("release_regulation", "rows_without_a_release_reaction"), "release-regulation rows", "no release reaction to place them on", optional=True),
             RecordedKey(("oxidative_regulation", "conflicting_signs_left_out"), "oxidative-regulation pairs", "conflicting signs: left out", optional=True),
+            RecordedKey(("oxidative_regulation", "species_without_a_human_gem_metabolite"), "curated oxidative rows (distinct oxidant and gene)",
+                        "the oxidant has no node in this graph: no edge (`species_without_a_human_gem_metabolite`)", optional=True),
+            RecordedKey(("oxidative_regulation", "genes_absent_from_the_graph"), "genes of curated oxidative rows", "not a graph gene: no edge", optional=True),
             RecordedKey(("brenda_enzyme_regulation", "skipped"), "BRENDA regulation rows", "skipped: ", each_entry_is_a_reason=True, optional=True),
         )),
     SummarySource(
@@ -756,10 +836,10 @@ SUMMARY_SOURCES = (
         f"faers_{directory}", REPORT_SOURCE_GROUP, f"FAERS disproportionality ({directory})", "experiments/fetch_faers_disproportionality.py",
         f"{directory}/faers_summary.json",
         (
-            RecordedDifference(("totals", "reactions_with_drug"), ("totals", "reactions_on_a_symptom"), "reactions reported with the drug", "on no crosswalked symptom"),
             RecordedKey(("totals", "indication_confounded"), "reactions on a symptom", "the symptom is an indication of the drug (confounded)"),
             RecordedKey(("totals", "neither"), "reactions on a symptom", "neither a signal nor an absence under the thresholds"),
-        )) for directory in ("faers_v5", "faers")),
+        ),
+        notes=(FAERS_REACTIONS_NOTE,)) for directory in ("faers_v5", "faers")),
     *(SummarySource(
         f"impc_{directory}", REPORT_SOURCE_GROUP, f"IMPC knockouts ({directory})", "experiments/build_impc_reports.py",
         f"{directory}/impc_summary.json",
@@ -781,31 +861,31 @@ SUMMARY_SOURCES = (
         f"{name}_v5", REPORT_SOURCE_GROUP, f"MGI {origin} annotations ({name}_v5)", "experiments/build_mouse_source_reports.py",
         f"{name}_v5/{name}_summary.json",
         (
-            RecordedKey(("counts", "not_one_gene_or_allele_unresolved"), "genotype annotation rows", "not one gene, or the allele is unresolved"),
-            RecordedKey(("counts", "no_one_to_one_human_gene"), "genotype annotation rows", "no one-to-one human orthologue"),
-            RecordedKey(("counts", "human_gene_not_in_graph"), "genotype annotation rows", "the human orthologue is not a graph gene"),
-            RecordedKey(("counts", "absences_blocked_by_a_call"), "absences", "a call of the same genotype on the symptom"),
+            RecordedKey(("counts", "not_one_gene_or_allele_unresolved"), "genotype annotation rows", "not one gene, or the allele is unresolved", zero_when_absent=True),
+            RecordedPrefix(("counts",), "allele_not_read:", "genotype annotation rows", "allele not read: "),
+            RecordedKey(("counts", "no_one_to_one_human_gene"), "genotype annotation rows", "no one-to-one human orthologue", zero_when_absent=True),
+            RecordedKey(("counts", "human_gene_not_in_graph"), "genotype annotation rows", "the human orthologue is not a graph gene", zero_when_absent=True),
+            RecordedKey(("counts", "absences_blocked_by_a_call"), "absences", "a call of the same genotype on the symptom", zero_when_absent=True),
         )) for name, origin in (("mgi_literature", "literature"), ("mgi_screen", "screen"))),
     SummarySource(
         "sfari_v5", REPORT_SOURCE_GROUP, "SFARI mouse models (sfari_v5)", "experiments/build_mouse_source_reports.py",
         "sfari_v5/sfari_summary.json",
         (
-            RecordedKey(("counts", "genes_without_a_one_to_one_mouse_orthologue"), "genes", "no one-to-one mouse orthologue"),
-            RecordedKey(("counts", "genes_not_in_graph"), "genes", "not a graph gene"),
-            RecordedKey(("counts", "row_untested"), "model rows", "untested"),
-            RecordedKey(("counts", "absences_not_read_for_a_narrow_test"), "absences", "the test is narrower than the construct"),
-            RecordedKey(("counts", "absences_blocked_by_a_call_of_the_model"), "absences", "a call of the same model on the symptom"),
+            RecordedKey(("counts", "genes_without_a_one_to_one_mouse_orthologue"), "genes", "no one-to-one mouse orthologue", zero_when_absent=True),
+            RecordedKey(("counts", "genes_not_in_graph"), "genes", "not a graph gene", zero_when_absent=True),
+            RecordedPrefix(("counts",), "model_not_read:", "models", "not read: "),
+            RecordedPrefix(("counts",), "row_dropped:", "model rows", "a rescue or treatment result, dropped: change "),
+            RecordedKey(("counts", "row_untested"), "model rows", "untested", zero_when_absent=True),
+            RecordedPrefix(("counts",), "row_not_read:", "model rows", "neither a call nor an absence: change "),
+            RecordedKey(("counts", "absences_not_read_for_a_narrow_test"), "absences", "the test is narrower than the construct", zero_when_absent=True),
+            RecordedKey(("counts", "absences_blocked_by_a_call_of_the_model"), "absences", "a call of the same model on the symptom", zero_when_absent=True),
         )),
     *(SummarySource(
         f"{name}_v5", REPORT_SOURCE_GROUP, f"Cross-species source {name}_v5", "experiments/build_cross_species_reports.py",
         f"{name}_v5/{name}_summary.json",
-        (
-            RecordedKey(("counts", "no_one_to_one_human_gene_in_the_graph"), "rows", "no one-to-one human orthologue in the graph", optional=True),
-            RecordedKey(("counts", "human_gene_not_in_graph"), "genes", "the human gene is not a graph gene", optional=True),
-            RecordedKey(("counts", "absences_blocked_by_a_call_of_the_fish"), "absences", "a call of the same fish on the symptom", optional=True),
-            RecordedKey(("counts", "absences_blocked_by_a_call_of_the_gene"), "absences", "a call of the same gene on the symptom", optional=True),
-        )) for name in ("rgd_rat", "chembl_rat_in_vivo", "flybase_classical", "flybase_rnai", "fenckova_2019", "zfin_mutant",
-                        "zfin_morpholino", "wormbase_variation", "wormbase_rnai")),
+        tuple(CROSS_SPECIES_RECORDED[key] for key in keys) + (RecordedPrefix(("counts",), "not_read:", unit, "not read: "),),
+        notes=(CROSS_SPECIES_SHARED_COUNTS_NOTE,) if name in CROSS_SPECIES_SOURCES_SHARING_COUNTS else ())
+      for name, (unit, keys) in CROSS_SPECIES_KEYS_OF_SOURCE.items()),
 )
 
 
@@ -882,8 +962,9 @@ def render_page(sections: list[Section], stamp: str, processed_directory: Path) 
     gaps = every_gap(sections)
     lines += ["## Gaps: what a stage drops without recording a reason or a count", "",
               "Each is a place in the code where rows are skipped and nothing records how many or why; a later change can make "
-              "the stage write them to its summary.", ""]
-    lines += [f"- {gap}" for gap in gaps] if gaps else ["None found."]
+              "the stage write them to its summary. The list is kept by hand in the generator (each section's gaps), not found "
+              "by a check of the code.", ""]
+    lines += [f"- {gap}" for gap in gaps] if gaps else ["None listed."]
     lines.append("")
     return "\n".join(lines)
 
