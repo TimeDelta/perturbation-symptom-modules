@@ -123,3 +123,15 @@ Appended after each step.
 - Grown arm failures are whole classes ranked 6 to 8 in some worlds (for example seed 0, classes 1 and 6 at kappa 1),
   not a general shift.
 - Next: commit the page, the JSON and this log; run the full suite.
+
+## Step 9 (5 December 2026): the full suite
+
+- `set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider` at 0a04eb8: 3 failed, 2743 passed, 51
+  skipped (the baseline at 83d7992, before this work: 2711 passed, 51 skipped). The three failures are all in
+  `tests/test_documentation_process.py` and all from the two new pages not being registered:
+  `test_every_tracked_document_is_registered_and_every_entry_is_tracked` (names
+  `docs/drafts/planted_treatment_differentiation_build.progress.md` and
+  `docs/generated/planted_treatment_differentiation.md`), `test_the_status_page_and_the_readme_block_are_current` (the
+  regenerated status page differs only by its stamp and a "Register defects: unregistered ..." line naming the same
+  two pages; regenerated to check, then restored) and `test_the_file_index_is_current`. Left for the session that
+  registers the pages and regenerates the index pages. No study-sheet stamp test fails.
