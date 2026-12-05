@@ -110,3 +110,18 @@ Record: `growth_9161g_reading_2026-12-05.md`. Appended to after every reading or
 - Fresh-seed run (`--fresh`, seeds 3 to 5, 351 worlds, no resamples) running in the background; output will be
   `growth_9161g_reading_2026-12-05_probe_fresh_seeds.json` and `.txt`. Next: its tables into section 5, then the
   recommendation and the owner's questions, then section 0.
+
+## Step 7 (fresh-seed run: 729 s at `76ca4a39`; sections 5.1, 5.2, 7 and 0 written; record complete)
+- Saved `growth_9161g_reading_2026-12-05_probe_fresh_seeds.json` (351 records, seeds 3 to 5) and `.txt`.
+- Fresh seeds, recovered of 8: World 1 removal / joined / composed 6.39 / 6.14 / 6.28 (the 4 December reading's own
+  fresh-seed row); exact copies c 0 / 0.5 / 0.9: joined 5.33 / 2.44 / 0.07, (g) 3.22 / 3.33 / 4.44, composed 5.33 /
+  4.63 / 5.15; class-correlated at c 0.5, rho 0.5 / 0.7 / 0.9: joined 2.74 / 2.56 / 2.41, (g) 4.15 / 4.59 / 4.63,
+  composed 6.44 / 6.00 / 5.26. Composed against joined over the 135 mixed worlds: more in 101, same in 31, fewer in
+  3 (design seeds: fewer in none).
+- Section 7: recommendation (run something further first) and nine questions for the owner. Section 0: short
+  answers.
+- Model: Fable (claude-fable-5-2) from the first step to the last; no fallback, no usage-limit refusal, no
+  classifier stop.
+- Not done: documents not registered and nothing pushed (as briefed); `every_node` and a head are not in the probe;
+  no World 2 arm with a planted shared factor was built; the full test suite was not run (no code or registered
+  document changed; the three documentation tests on unregistered documents are expected to fail).

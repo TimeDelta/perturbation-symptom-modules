@@ -44,6 +44,36 @@ The arms compared, and what the page calls them:
 | the joined rule, `no_decrease` | `n_over_ratio, test no_decrease, ...` | also falls back at the first removal that does not lower R |
 | n over R alone | not an arm of the page | the probe's `n_over_r_alone`: never removes; n / R_0 columns in the floor when R_0 > 1.25 |
 
+## 0. Short answers
+
+1. **Does the joined rule recover planted modules?** Where one fault is present, yes, and no better than its halves:
+   with shared factors it is the adopted (g) in 108 of 108 World 1 worlds (6.08 / 6.25 / 6.22 of 8 at c = 0 / 0.5 /
+   0.9 against 6.08 / 2.11 / 0.83 for the floor alone); with copied columns alone it falls back in 27 of 27 worlds
+   and grows what the distinct columns alone grow (5.19 against 5.22; removal alone 2.96). Where both faults are
+   present it fails: 2.33 and 0.00 of 8. In World 2 it never acts (R_0 is 0.00 to 0.02) and every arm is the floor
+   alone, AUROC included (the page).
+2. **The threshold.** 1.15 and 1.25 are barely told apart (they differ in 7 of 108 World 1 worlds, by 0.03 of a
+   module), and neither is tested as the line between acting and not acting, because no world or resample on the
+   page has R_0 between 1.03 and 1.58. The choice is stable across the worlds run and depends on the world in two
+   ways: the level R settles at after removal rises with module strength and n (up to 1.16), and in World 2 R is
+   near zero.
+3. **Failures and costs.** The `no_decrease` test recovers 0.03 of 8 at c = 0.9 and should be dropped. Both faults
+   together defeat the rule. With copies alone it recovers fewer planted modules than the uncorrected floor (−0.96)
+   and buys precision (0.97 against 0.80) and the loss of 23.7 false modules a world. Independent columns, World 2's
+   AUROC and the module counts are untouched. Separately, the adopted (g) as it stands halves recovery wherever R is
+   high for a reason other than shared factors, bootstrap resamples included.
+4. **What it rests on.** Synthetic worlds of one Gaussian kind on the design seeds. The propagation world does not
+   exercise it, and the probe shows why that matters: there R's reference fails, copied columns halve recovery
+   (2.11 against 4.06) and the rule does not see them. Centroid admission only; exact copies only on the page (the
+   probe's class-correlated columns behave as copies do); the other reading of the row not run on the page (the
+   probe ran it: it repairs the mixed case, 4.63 to 6.59 of 8 where the joined rule gets 0.00 to 3.00, on design and
+   fresh seeds).
+5. **Recommendation.** Run something further first: World 2 with the faults planted and a reference for R that fits
+   propagation profiles; the composed reading as an arm; R on the project's profiles. Settle now, if wished: drop
+   `no_decrease`, keep 1.25. Do not adopt the joined rule as built as "the rule doing both"; if (g) must be run in
+   the meantime, the joined rule with `limit` and 1.25 is the safer of the two the page holds. Nine questions for
+   the owner are in section 7.
+
 ## 1. Does the joined rule recover planted modules? (the page)
 
 Mean recovered of 8 over the worlds of a family (standard deviation across those worlds), then precision and, where
@@ -394,7 +424,7 @@ precision, false modules a world:
 | class-correlated, rho 0.7, c = 0.5 | 1.30, 0.24, 15.2 | 4.59, 0.90, 6.8 | 2.56, 0.97, 0.2 | 2.56, 0.97, 0.2 | **6.00, 0.98, 0.1** |
 | class-correlated, rho 0.9, c = 0.5 | 0.89, 0.21, 14.6 | 4.63, 0.80, 22.3 | 2.41, 0.97, 0.2 | 2.41, 0.97, 0.2 | **5.26, 0.98, 0.2** |
 
-- Every direction of section 5 holds on the fresh seeds, and the means are within 0.45 of a module of the design
+- Every direction of section 5 holds on the fresh seeds, and the means are within 0.5 of a module of the design
   seeds'. World 1's row for removal (6.39 / 6.14 / 6.28) is the 4 December reading's own fresh-seed row, to the
   digit, from the check's code.
 - The composed rule takes the joined rule's decision in all 108 World 1 worlds and all 108 single-fault worlds
@@ -418,3 +448,91 @@ precision, false modules a world:
   case it repairs is a mixture of the two faults this check already knew how to plant.
 - The probe is not an arm of the check and has no tests of its own beyond the comparison with the page (0
   differences in 567 world-arms). A number from it should not be cited as the check's.
+
+## 7. Recommendation
+
+Recommended, not ruled; the decision is the owner's. Of the three courses asked about (adopt the joined rule with a
+stated threshold; keep the adopted (g) unchanged; run something further first), this pass recommends **running
+something further first**, and says below what, and what could be settled now without it.
+
+**Why not adopt the joined rule as built** (`n_over_ratio`, test `limit`, threshold 1.25). It is the adopted (g) in
+every World 1 and World 2 world on the page and it repairs copied columns, so on the page it is never worse than (g)
+except where both faults are present. But there it recovers 2.33 and 0.00 of 8 (the page), and that case is not a
+corner: a set of profiles with a network-wide factor and with compounds of one class is the case one would expect
+(inference), and 9.158 (5) will itself give one compound several columns. A rule adopted as "the one doing both"
+that does one or the other would be relied on for exactly the case it fails.
+
+**Why not keep (g) unchanged as the rule relied on.** (g) stands as ruled, and nothing here says its removal is
+wrong where shared factors are the fault: the page confirms it. What the page and the probe add is that (g) without
+a second half is unsafe to run, not only incomplete: wherever R is above 1.25 for another reason it removes 12
+components and loses about half the planted modules (2.96 against 6.15 with copies, the page; 3.07 against 7.00 with
+mild class correlation, the probe; every bootstrap resample, the page). The row already says the second half is
+needed "before it is relied on"; this is the measured size of that caution.
+
+**What to run first**, in the order that would change the decision most:
+
+1. **World 2 with the two faults planted, and a reference for R that fits propagation profiles.** This is the larger
+   gap. Every form of the rule is silent in World 2 because R is 0.00001 to 0.022 there, it stays silent when every
+   column is repeated four times, and that repetition halves recovery (the probe). Until R, or whatever replaces it,
+   reads about 1 on unrelated nodes of a propagation world and rises under planted copies and planted shared
+   factors, no version of the correction can be said to work on the kind of profile the project will have. This
+   needs a design step, not only an arm: what the reference is, and on which representation of the response (9.158's
+   open item). The probe's one attempt, permuting each node's entries, is recorded as not working.
+2. **The composed reading as an arm of the check**, in the owner's wording or the probe's: both seed arms, fresh
+   seeds, the resamples, its two arbitrary parts varied (the factor for "near the lowest R", the largest removal),
+   worlds with more factors than five and with weak factors, and the class-correlated and mixed families as families
+   of the check. On the probe it equals the joined rule wherever the joined rule works and recovers 4.63 to 6.59 of
+   8 at precision 0.97 to 0.99 where the joined rule recovers 0.00 to 3.00, on design and fresh seeds alike. That is
+   a probe by the pass proposing the rule; it earns an arm, not a ruling.
+3. **R on the project's own profiles once they exist**, as the row asks, read together with item 1 so that a value
+   far below 1 is not taken for independence.
+
+**What can be settled now from the page alone**, if the owner wishes:
+
+- **Drop the `no_decrease` test.** It recovers 0.03 of 8 at c = 0.9 in both seed arms. No further run is needed.
+- **Keep 1.25 rather than 1.15** as the value removal stops at. The page separates them by 0.03 of a module; the 4
+  December reading's run-ons and the residual's level of up to 1.16 are the reasons, and they are weak ones. The
+  threshold as the test at R_0 is untested between 1.03 and 1.58.
+- **An interim form, if (g) is to be run before the further work is done.** The smallest change the page supports is
+  the joined rule with the `limit` test at 1.25: world for world it is (g) in World 1 and World 2, and it stops (g)'s
+  run to 12 components on copied columns and on resamples. Its failure with both faults present would need recording
+  with it, as (g)'s near-copy limit was. This pass does not recommend relying on it; it is the better of the two
+  rules the page holds.
+
+**The modelling rule (the version closest to physiology is used; a numerical choice needs its justification
+recorded).** Both halves are corrections to how much evidence the floor of (10) thinks it has, and neither changes
+the response the head reads. Removal sets aside, in the similarity only, a factor every node carries; (g) already
+records why. n over R does not touch the similarity at all: it says that four near-identical perturbations are not
+four independent observations of which nodes move together. Counting them as four is the non-physiological reading,
+since it lets the number of similar compounds in the training set, and not the nodes' behaviour, decide how easily a
+node joins a module. If a second half is ruled, that is the justification this pass would record beside it. The
+cost recorded with it should be the one in section 3, point 3: with copies alone the corrected floor recovers fewer
+planted modules than the uncorrected one (−0.96 on the page) while removing its false modules (23.7 to 0.1).
+
+### Questions for the owner
+
+1. **The `no_decrease` test.** Drop it now? (This pass: yes; section 3, point 1.)
+2. **The threshold.** Keep 1.25 as the value removal stops at? And is the dead band it implies as the test at R_0
+   acceptable, about one column in seven being a second copy before the rule acts (a derivation; no world on the
+   page has R_0 between 1.03 and 1.58)?
+3. **The rule as built.** Three choices: (a) leave (g) as ruled and rely on neither until the further runs; (b) rule
+   the joined rule (`limit`, 1.25) as an interim second half, with its failure under both faults recorded; (c) wait
+   for the composed reading to be run as an arm and decide between them then. (This pass: (a) or (c); (b) only if
+   (g) has to be run in the meantime.)
+4. **Precision or recovery under copied columns.** With copied or class-correlated columns alone, the corrected floor
+   recovers fewer planted modules than doing nothing (−0.96 with exact copies on the page; −0.19, −0.52 and −0.93 at
+   rho 0.5, 0.7 and 0.9 in the probe) and removes nearly all false modules (23.7 to 0.1; 1.3, 6.0 and 14.5 to 0.1).
+   Is that the side of the trade the project wants, including for mild correlation, where the floor alone grows
+   only 1.3 false modules a world?
+5. **The composed reading.** Build it as an arm of the check? If so, in the probe's wording (section 5) or another,
+   and with which of its two arbitrary parts varied?
+6. **World 2 and R's reference.** Should the follow-up be widened to (a) World 2 arms with copied perturbations and
+   with a planted shared factor, and (b) a design step on what R is measured against, and on which representation
+   of the response, for propagation profiles? (This pass: yes to both, and before item 5 if only one can be done.)
+7. **Resampling.** A bootstrap of the columns reads as copies (R_0 about 2) and (g) removes 12 components on every
+   resample. Should the stability test of 9.158 (12), and the check's own resamples, draw without replacement (a
+   subsample), or should the correction be required to handle a bootstrap?
+8. **Admission.** Should the correction be run with min-to-members before 9.161 (i)'s one admission rule is chosen,
+   or only with whichever rule is chosen?
+9. **Weighted columns.** Under 9.158 (5) one compound will have several weighted columns. How should the weights
+   enter R and the column count? (Not urgent: until 37f's encoder is built a compound has one column.)
