@@ -129,7 +129,7 @@ TOPICS = (
                                              "docs/item37_rulings_draft_*.md", "docs/item37_pass_checks_for_the_owner_*.md", "docs/item37?_pass_check_*.md", "docs/r_rules_*.md",
                                              "docs/item37n_projection_pass_*.md", "docs/amendment_fine_symptom_list_draft*.md", "docs/code_review_findings_*.md", "docs/code_review_wave*.md", "docs/pineal_9_156_bib_entries_*.md", "docs/owed_rechecks_for_the_owner_*.md",
                                              "docs/exploration_queue.md",
-                                             "docs/comparative_checks.md", "docs/open_decision_triage_*.md", "docs/development_sessions.md",
+                                             "docs/comparative_checks.md", "docs/open_decision_triage_*.md", "docs/status_cell_sweep_*.md", "docs/development_sessions.md",
                                              "docs/reconstruction_errata.md", "docs/research_summary.md", "docs/exam_real_world_problems_*.md", "README.md", "CLAUDE.md")),
     ("Documentation and jobs", ("docs/documentation_process.md", "docs/job_harness.md", "docs/figures.md", "docs/data_layer_rebuild.md", "docs/build_exclusion*.md", "docs/v5_rebuild_research_*.md",
                                 "docs/v5_small_items_*.md", "docs/technology_audit.md", "docs/living_document_reviews_*.md")),
