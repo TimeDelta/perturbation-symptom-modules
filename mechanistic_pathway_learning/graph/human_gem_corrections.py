@@ -1,7 +1,9 @@
 """Corrections to the pinned Human-GEM model, applied where the model is read (rulings Q1, Q5a-b and Q5d of 20 November
 2026, and the MAM00373, MAM02766, pristanic acid and 15(R)-HEPE repairs, NAAA's other reactions and the
 palmitoylethanolamide transport the owner accepted the same day; docs/item37_rulings_draft_2026-11-13.md sections 21
-and 22), re-anchored to Human-GEM v2.1.1 on 4 December 2026 (decision 9.151 (2)).
+and 22), re-anchored to Human-GEM v2.1.1 on 4 December 2026 (decision 9.151 (2)) and, for the five rows left pending
+then, on 5 December 2026 (decision 9.151 (3); docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md,
+section 1).
 
 The pinned files under data/raw/Human-GEM/model/ (Human-GEM v2.1.1 since 4 December 2026, PINNED_HUMAN_GEM_RELEASE
 below and scripts/fetch_raw_sources.sh; v2.0.1 before) are never edited. configs/human_gem_corrections.csv lists each
@@ -16,21 +18,21 @@ to MAM20089m) with the seven name, BiGG, HMDB, LIPID MAPS, MetaNetX and KEGG cel
 the structures of MAM00373 (eight rows) and of MAM02766 (eight rows) and MAM02766r's name. 48 rows whose pinned value
 v2.1.1 still holds at the same identifier carry over unchanged, and MAR20093's substrate row now names MAM03885c, the
 id that ruling Q5a gave the participant and upstream gave it too. Five rows whose target v2.1.1 changed or no longer
-has are left as written against v2.0.1 until they are adjudicated (decision 9.151 (3)): MAM03787c's ChEBI id (v2.1.1
-has no MAM03787), the added MAM20076l and MAR20096's substrate (v2.1.1 renamed their template MAM20076n to
-MAM20076c), and the gene rules of MAR20096 and MAR20097 (v2.1.1 writes ASAH1 or ACER2 or ASAH2 or NAAA where the rows
-were written against NAAA alone). So until then the metabolite table of v2.1.1 reads through the table (the first two
-are skipped as absent and corrections_without_their_row reports them), and the SBML text and the cobra model raise
-at MAR20096, by design: a correction does not apply to a cell that no longer holds what it was written against.
-tests/test_human_gem_identifier_guards.py lists the five by name.
+had were left as written against v2.0.1 from 4 to 5 December 2026, while the SBML text and the cobra model raised at
+MAR20096 by design, and were adjudicated on the sources on 5 December 2026 (decision 9.151 (3)): MAM03787c's ChEBI id
+was dropped (v2.1.1 merged MAM03787 into MAM02387, linoleate, which carries an unlabelled ChEBI id); the added
+MAM20076l and MAR20096's substrate were re-anchored from MAM20076n to MAM20076c (upstream's rename of the same
+species, PR #1088); and the gene rules of MAR20096 and MAR20097 were re-anchored to v2.1.1's ASAH1 or ACER2 or ASAH2
+or NAAA, so on v2.1.1 the rows remove ASAH2 and ACER2 from upstream's rule where on v2.0.1 they added ASAH1 to NAAA.
+Since then every row of the table applies to the pinned files (tests/test_human_gem_identifier_guards.py).
 
-The repairs in the table, by kind (as of 4 December 2026, on v2.1.1):
+The repairs in the table, by kind (as of 5 December 2026, on v2.1.1):
 
 - A cell of metabolites.tsv that holds the wrong value: an identifier naming the wrong compound. Q1: metabolites
   whose metChEBIID is a deuterated internal standard rather than the compound (diazepam carries diazepam-d8,
   CHEBI:194180, and so on): MAM03323 (c, r), MAM02505c, MAM02973 (c, m, r) and MAM03796e, which v2.1.1 still
-  carries, and MAM03787c, pending (above). MAM00373 (15(R)-HEPE): the c, n, r and x rows take CHEBI:90819, which the
-  e row holds and which v2.1.1 leaves blank on them. MAM02766 ((2S)-pristanic acid): the c, e, r and x rows take the
+  carries. The row for MAM03787c, the sixth on v2.0.1, was dropped on 5 December 2026 (above). MAM00373
+  (15(R)-HEPE): the c, n, r and x rows take CHEBI:90819, which the e row holds and which v2.1.1 leaves blank on them. MAM02766 ((2S)-pristanic acid): the c, e, r and x rows take the
   ChEBI cell "CHEBI:761004;CHEBI:77268" (two ids separated by ";", the form four pinned rows already have; every reader
   of metChEBIID splits the cell on ";"), where v2.1.1 keeps CHEBI:77268 alone.
 - A model name that disagrees with the other compartment rows of one compound (kind "species_name"): no row since 4
@@ -46,8 +48,8 @@ The repairs in the table, by kind (as of 4 December 2026, on v2.1.1):
   substrate and product of MAR20093 (MAM01797l is also the product of MAR20094 and MAR20095, and MAM03885l is in the
   transport MAR90001); and, for NAAA's other reactions, the lysosomal substrates MAM03550l (N-dodecanoylethanolamine,
   from MAM03550c), MAM03977l (N-tetradecanoylethanolamine, from MAM03977c), MAM20075l (N-dodecanoylsphingosine, from
-  MAM20075c) and MAM20076l (N-hexadecanoylsphingosine, written against MAM20076n, v2.0.1's only row of it, whose id
-  ended in n while its compartment field was c; pending, above).
+  MAM20075c) and MAM20076l (N-hexadecanoylsphingosine, from MAM20076c, v2.1.1's only row of it; on v2.0.1 the
+  template was MAM20076n, whose id ended in n while its compartment field was c, and upstream renamed it).
   Each added species is added once and used by every reaction that needs it. The new row copies every cell of its
   template's metabolite-table row as corrected, except mets, metsNoComp and the two cells that name one compartment row (metHMR2ID, metRetired, left
   empty: no earlier model had the row), and its template's SBML species and cobra metabolite (name, formula, charge,
@@ -55,18 +57,19 @@ The repairs in the table, by kind (as of 4 December 2026, on v2.1.1):
 - A reaction's participant moved to another species of the same formula and charge (Q5d, and NAAA's other
   reactions): MAR20093, NAAA's palmitoylethanolamide hydrolysis, moves from the cytosol to the lysosome, every
   participant with its coefficient, and so do NAAA's other four reactions, the N-dodecanoyl- and
-  N-tetradecanoylethanolamine hydrolyses MAR20094 and MAR20095 and the C16 and C12 ceramide hydrolyses MAR20096
-  (pending, above) and MAR20097. The move compares formula and charge, never the compartment letter of an id. After
-  the moves MAM03550c, MAM03977c and MAM20075c, each in the one reaction that moved, are in no reaction; they keep
-  their rows and species, and the corrections remove nothing. MAM03885c, whose only reaction in v2.1.1 is MAR20093, is
+  N-tetradecanoylethanolamine hydrolyses MAR20094 and MAR20095 and the C16 and C12 ceramide hydrolyses MAR20096 and
+  MAR20097. The move compares formula and charge, never the compartment letter of an id. After the moves MAM03550c,
+  MAM03977c, MAM20075c and MAM20076c, each in the one reaction that moved, are in no reaction; they keep their rows
+  and species, and the corrections remove nothing. MAM03885c, whose only reaction in v2.1.1 is MAR20093, is
   in the transport MAR90001.
 - A reaction's equation, gene rule or name (15(R)-HEPE): MAR02560 (c) and MAR02571 (r), written "15(R)-HEPE
   hydrolysis", 15(R)-HEPE + H2O <=> 15(R)-HpEPE + 2 H+, off by +2 in charge, become the one-way glutathione-dependent
   reduction 15(R)-HpEPE + 2 GSH -> 15(R)-HEPE + GSSG + H2O, with the nine glutathione peroxidase genes of MAR00988
   and the name "Glutathione: 15(R)-HpEPE oxidoreductase". The nuclear and peroxisomal copies MAR02567 and MAR02577 are
   left as pinned, flagged for follow-up (the owner, 20 November 2026): those compartments hold no GSSG in the model.
-  NAAA's other reactions: ASAH1 (ENSG00000104763) joins NAAA on the ceramide hydrolyses MAR20096 and MAR20097 (both
-  rows pending, above), and NAAA leaves MAR05339 (an N-acetyl-cysteine-S-conjugate hydrolysis, EC 3.5.1.-), whose
+  NAAA's other reactions: the ceramide hydrolyses MAR20096 and MAR20097 take ASAH1 (ENSG00000104763) or NAAA, which
+  on v2.1.1 removes ASAH2 and ACER2 from upstream's four-gene rule (on v2.0.1 it added ASAH1 to NAAA alone), and
+  NAAA leaves MAR05339 (an N-acetyl-cysteine-S-conjugate hydrolysis, EC 3.5.1.-), whose
   other eleven genes stay.
 - A reaction the pinned model lacks (the palmitoylethanolamide transport): MAR90001, MAM03885c <=> MAM03885l,
   "transport of palmitoylethanolamide (cytosol to lysosome)", written as the pinned model writes its gene-free lipid

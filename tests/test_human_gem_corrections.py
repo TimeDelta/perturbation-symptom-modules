@@ -294,13 +294,15 @@ def test_the_small_molecule_layer_writes_the_relation_and_sign_of_interaction_si
 
 def test_the_repository_table_parses():
     """The table as re-anchored to Human-GEM v2.1.1 on 4 December 2026 (decision 9.151 (2)): the rows v2.1.1 agrees with
-    are dropped, so it renames no species, names none and corrects no structure; five rows written against v2.0.1 wait
-    for adjudication (tests/test_human_gem_identifier_guards.py, ROWS_PENDING_ADJUDICATION) and are read here as written."""
+    are dropped, so it renames no species, names none and corrects no structure. The five rows left written against
+    v2.0.1 that day were adjudicated on 5 December 2026 (decision 9.151 (3)): MAM03787c's ChEBI row is dropped, MAM20076l
+    copies MAM20076c and MAR20096 moves it, and the gene rules of MAR20096 and MAR20097 are written against v2.1.1's
+    four-gene rule."""
     corrections = read_human_gem_corrections(DEFAULT_CORRECTIONS_PATH)
     assert corrections.species_ids == {} and corrections.species_names == {}
     chebi = {row_id: corrected for row_id, column, _, corrected in corrections.values if column == "metChEBIID"}
     assert chebi == {"MAM03323c": "CHEBI:49575", "MAM03323r": "CHEBI:49575", "MAM02505c": "CHEBI:27410", "MAM02973c": "CHEBI:84634",
-                     "MAM02973m": "CHEBI:84634", "MAM02973r": "CHEBI:84634", "MAM03787c": "CHEBI:30245", "MAM03796e": "CHEBI:71466",
+                     "MAM02973m": "CHEBI:84634", "MAM02973r": "CHEBI:84634", "MAM03796e": "CHEBI:71466",
                      "MAM00373c": "CHEBI:90819", "MAM00373n": "CHEBI:90819", "MAM00373r": "CHEBI:90819", "MAM00373x": "CHEBI:90819",
                      "MAM02766c": "CHEBI:761004;CHEBI:77268", "MAM02766e": "CHEBI:761004;CHEBI:77268",
                      "MAM02766r": "CHEBI:761004;CHEBI:77268", "MAM02766x": "CHEBI:761004;CHEBI:77268"}
@@ -309,26 +311,28 @@ def test_the_repository_table_parses():
     # too, on four more added species and the added MAM01797l; 15(R)-HEPE: MAR02560 and MAR02571 are rewritten, and
     # their nuclear and peroxisomal copies MAR02567 and MAR02577 are left as pinned, flagged for follow-up
     assert corrections.species_added == {"MAM03885l": "MAM03885e", "MAM01797l": "MAM01797c", "MAM03550l": "MAM03550c", "MAM03977l": "MAM03977c",
-                                         "MAM20076l": "MAM20076n", "MAM20075l": "MAM20075c"}
+                                         "MAM20076l": "MAM20076c", "MAM20075l": "MAM20075c"}
     water = {"MAM02040c": "MAM02040l"}
-    # MAR20093's substrate is MAM03885c in v2.1.1, the id ruling Q5a gave it; MAR20096's MAM20076n is v2.0.1's id of a
-    # species v2.1.1 calls MAM20076c, pending adjudication with the template of MAM20076l
+    # MAR20093's substrate is MAM03885c in v2.1.1, the id ruling Q5a gave it; MAR20096's is MAM20076c, which v2.0.1
+    # called MAM20076n (upstream PR #1088; re-anchored 5 December 2026)
     assert corrections.reaction_species == {
         "MAR20093": {"MAM03885c": "MAM03885l", **water, "MAM01797c": "MAM01797l", "MAM02674c": "MAM02674l"},
         "MAR20094": {"MAM03550c": "MAM03550l", **water, "MAM01797c": "MAM01797l", "MAM02344c": "MAM02344l"},
         "MAR20095": {"MAM03977c": "MAM03977l", **water, "MAM01797c": "MAM01797l", "MAM02494c": "MAM02494l"},
-        "MAR20096": {"MAM20076n": "MAM20076l", **water, "MAM02674c": "MAM02674l", "MAM02929c": "MAM02929l"},
+        "MAR20096": {"MAM20076c": "MAM20076l", **water, "MAM02674c": "MAM02674l", "MAM02929c": "MAM02929l"},
         "MAR20097": {"MAM20075c": "MAM20075l", **water, "MAM02344c": "MAM02344l", "MAM02929c": "MAM02929l"}}
     assert corrections.reaction_equations == {
         "MAR02560": ("MAM00373c + MAM02040c <=> MAM00375c + 2 MAM02039c", "MAM00375c + 2 MAM02026c -> MAM00373c + MAM02027c + MAM02040c"),
         "MAR02571": ("MAM00373r + MAM02040r <=> MAM00375r + 2 MAM02039r", "MAM00375r + 2 MAM02026r -> MAM00373r + MAM02027r + MAM02040r")}
     peroxidases = " or ".join(["ENSG00000116157", "ENSG00000117592", "ENSG00000164294", "ENSG00000167468", "ENSG00000176153",
                                "ENSG00000198704", "ENSG00000211445", "ENSG00000224586", "ENSG00000233276"])
-    naaa, asah1 = "ENSG00000138744", "ENSG00000104763"
+    naaa, asah1, acer2, asah2 = "ENSG00000138744", "ENSG00000104763", "ENSG00000177076", "ENSG00000188611"
+    pinned_ceramidases = f"{asah1} or {naaa} or {acer2} or {asah2}"  # v2.1.1's rule of MAR20096 and MAR20097, as its yml writes it
     mar05339_rest = ["ENSG00000068903", "ENSG00000077463", "ENSG00000096717", "ENSG00000124523", "ENSG00000124596", "ENSG00000132744",
                      "ENSG00000133315", "ENSG00000142082", "ENSG00000157045", "ENSG00000172264", "ENSG00000187531"]
     assert corrections.reaction_gene_rules == {"MAR02560": ("", peroxidases), "MAR02571": ("", peroxidases),
-                                               "MAR20096": (naaa, f"{asah1} or {naaa}"), "MAR20097": (naaa, f"{asah1} or {naaa}"),
+                                               "MAR20096": (pinned_ceramidases, f"{asah1} or {naaa}"),
+                                               "MAR20097": (pinned_ceramidases, f"{asah1} or {naaa}"),
                                                "MAR05339": (" or ".join(sorted(mar05339_rest + [naaa])), " or ".join(mar05339_rest))}
     # the palmitoylethanolamide transport, the one added reaction
     assert corrections.reactions_added == {"MAR90001": {"equation": "MAM03885c <=> MAM03885l", "name": "transport of palmitoylethanolamide (cytosol to lysosome)",

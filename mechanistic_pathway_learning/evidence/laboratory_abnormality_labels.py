@@ -81,7 +81,11 @@ MANUAL_HUMAN_GEM_MAPPINGS: dict[str, frozenset[str]] = {
     "CHEBI:12777": frozenset({"MAM02834", "MAM20001"}),  # vitamin A -> retinol (both Human-GEM entries)
     "CHEBI:33234": frozenset({"MAM01327"}),  # vitamin E -> alpha-tocopherol (the measured form)
     "CHEBI:23641": frozenset({"MAM01673"}),  # deoxyuridine phosphate, the entity of HP:0034277 'elevated circulating deoxyuridine' -> deoxyuridine
-    "CHEBI:32797": frozenset({"MAM00653"}),  # (S)-2-hydroxyglutaric acid -> 2-hydroxyglutarate (the L2HGDH substrate; the R form is MAM20012)
+    # (S)-2-hydroxyglutaric acid -> (S)-2-hydroxyglutarate, the L2HGDH substrate (MAR00718); the R form is MAM20012.
+    # Since Human-GEM v2.1.1 the base is MAM03188 (CHEBI:16782, the acid's conjugate base, so the bridge's equivalent
+    # route reaches it before this entry is read); on v2.0.1 it was MAM00653, 2-hydroxyglutarate without stereo, which
+    # upstream merged into MAM03188 (PR #1090). Repointed 5 December 2026 (decision 9.151 (3)).
+    "CHEBI:32797": frozenset({"MAM03188"}),
     # a class name to the members a clinical test measures
     "CHEBI:17087": frozenset({"MAM01253", "MAM00157", "MAM01256"}),  # ketone -> ketone bodies: acetoacetate, (R)-3-hydroxybutanoate, acetone
     "CHEBI:33567": frozenset({"MAM01290", "MAM02617", "MAM01736"}),  # catecholamine -> adrenaline, noradrenaline, dopamine

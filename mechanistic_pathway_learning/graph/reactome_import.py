@@ -20,10 +20,13 @@ the electrical layer:
     a signal on, since through them every transporter would reach every other in two steps. The neuron's own pools are
     separate nodes NEURON_<base><compartment> (cytosolic Na+, K+, chloride and Ca2+; extracellular K+). Reactome ion
     species in those compartments map to the pools; a Human-GEM reaction that moves the ion across the plasma membrane
-    reaches the pool through changes_ion_pool (+1 into the pool, -1 out of it). Reactome's chloride is a second entity
-    (ion_pool_aliases), kept apart from Human-GEM's as decision 9.4 ruled, and a Reactome reaction that moves it across
-    the plasma membrane reaches the chloride pool through the same changes_ion_pool edge (decision 9.75): before that
-    the GABA-A and glycine receptor reactions told the potential and never loaded the pool.
+    reaches the pool through changes_ion_pool (+1 into the pool, -1 out of it). A Reactome ion entity that maps to no
+    pool's base can share a pool through ion_pool_aliases, and a Reactome reaction that moves it across the plasma
+    membrane then reaches that pool through the same changes_ion_pool edge (decision 9.75). Reactome's chloride was
+    such an entity on Human-GEM v2.0.1 (MAM02144, kept apart from Human-GEM's chloride as decision 9.4 ruled; before
+    9.75 the GABA-A and glycine receptor reactions told the potential and never loaded the pool). Since 5 December 2026
+    it maps to Human-GEM's chloride, MAM01442, and its species are the chloride pools themselves (decision 9.151 (3),
+    option A), so the build passes no alias.
   - Calcium stores (decision 9.75). The organelle sides of the intracellular calcium channels are pools of the same
     kind (ORGANELLE_CALCIUM_STORES): the endoplasmic and sarcoplasmic reticulum lumen, the mitochondrial matrix, the
     intermembrane space and the endolysosome. Before this each was a currency node, so the ryanodine and IP3 receptors,
@@ -172,7 +175,13 @@ POOLS_ADDED_BY_THE_COMPUTED_BUILD = {("Na+", "e"): 1.0, ("Cl-", "e"): -1.0}
 # The organelle calcium stores (decision 9.75): pools with no driving force on VM_c, built under every membrane
 # potential build. Reactome's luminal calcium species map to them as the cytosolic species map to the cytosolic pool,
 # so the intracellular channels consume and fill a store that propagates instead of a currency sink. The Golgi is left
-# out: the graph holds its uptake pump (ATP2C1/2) and no release from it, so a Golgi pool would be a sink with one edge.
+# out: when 9.75 was ruled, on Human-GEM v2.0.1, the graph held its uptake pump (ATP2C1/2, Reactome's) and no release
+# from it, so a Golgi pool would have been a sink with one edge. Human-GEM v2.1.1 (pinned 4 December 2026) adds its own
+# store reactions MAR20212 to MAR20216, among them SERCA and SPCA uptake into Ca2+[g] and IP3-receptor and
+# ryanodine-receptor release from it; they stay in the metabolic layer on Human-GEM's calcium nodes, which are currency
+# by name, and reach no store pool here, since this module routes Human-GEM ion movements to a pool only across the
+# plasma membrane. Whether they are kept, de-duplicated against Reactome's or given a Golgi store is the owner's
+# (decision 9.151 (3); docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md, section 2).
 ORGANELLE_CALCIUM_STORES = {("Ca2+", "r"): 0.0, ("Ca2+", "m"): 0.0, ("Ca2+", "i"): 0.0, ("Ca2+", "l"): 0.0}
 # The store sensors (decision 9.75): (ion, compartment) of the store -> the genes whose product the store's content
 # inhibits, so that depletion activates them. STIM1 and STIM2 sense the ER store: "Depletion of Ca(2+) from the ER
@@ -408,10 +417,12 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
 
     The three tables of decision 9.75, each {key: why}, and each raising on a key the graph does not hold so that a
     table cannot drift from its source silently. ion_pool_aliases: {base id: base id of the pool it shares}, for an ion
-    entity of Reactome's with no pool of its own (its chloride), whose Reactome reactions then reach the pool through
-    changes_ion_pool as Human-GEM's do. catalysis_removed: {(gene, Human-GEM reaction id): why}, a gene association
-    Human-GEM states for a membrane the protein does not sit on (SERCA on a plasma-membrane calcium efflux), removed
-    before the electrical pass so the reaction's current is not the gene's. entity_members_removed: {(gene, Reactome
+    entity of Reactome's with no pool of its own (its chloride on Human-GEM v2.0.1; the build passes none since 5
+    December 2026), whose Reactome reactions then reach the pool through changes_ion_pool as Human-GEM's do.
+    catalysis_removed: {(gene, Human-GEM reaction id): why}, a gene association Human-GEM states for a membrane the
+    protein does not sit on (NCLX, the mitochondrial Na+/Ca2+ exchanger, on a plasma-membrane efflux; on Human-GEM
+    v2.0.1 also SERCA and SPCA on a plasma-membrane calcium efflux), removed before the electrical pass so the
+    reaction's current is not the gene's. entity_members_removed: {(gene, Reactome
     entity node id): why}, a member Reactome gives a set whose reaction the protein does not carry at that membrane
     (the lysosomal mucolipins in the plasma-membrane TRP set), or, since 27 November 2026, a member amendment item 37a
     takes out of a pore (the muscle-type nicotinic subunits, the scaffold TRPC4AP, TRPV5 and TRPV6), which keeps the
@@ -694,14 +705,16 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
         if pores_tell_the_potential and moved and (catalyst_genes & set(pore_genes)):
             pore_class = next((found for gene in sorted(catalyst_genes)
                                if (found := mixed_pore_class_of_gene(gene)) is not None), None)
-            # The ion's alias is resolved BEFORE its name is looked up. Reactome's chloride entity has no pool of its
-            # own and shares Human-GEM's (ion_pool_aliases, decision 9.75), so ion_names renders it "Cl- (Reactome)",
-            # which is not in IONS_WITH_A_CONDUCTANCE_TERM. An earlier version of this test looked the name up first
-            # and so gave no conductance edge to any Reactome chloride pore: the dry run of 12 November 2026 found
-            # nine of them excluded, among them GABA_A (RCT_975340, RCT_975449), the glycine receptor (RCT_975389),
-            # CLCN1/2/KA/KB, the anoctamins, the tweetys and the bestrophins - the very pores decision 9.112 was
-            # opened on. Resolving over the whole set, rather than only a single entry, also keeps a reaction that
-            # moves both spellings of one ion from being read as moving two ions.
+            # The ion's alias is resolved BEFORE its name is looked up. An ion entity with no pool of its own that
+            # shares another's (ion_pool_aliases, decision 9.75) has a name of its own in ion_names, which is not in
+            # IONS_WITH_A_CONDUCTANCE_TERM. That was Reactome's chloride on Human-GEM v2.0.1 (MAM02144, "Cl-
+            # (Reactome)"), and an earlier version of this test looked the name up first and so gave no conductance
+            # edge to any Reactome chloride pore: the dry run of 12 November 2026 found nine of them excluded, among
+            # them GABA_A (RCT_975340, RCT_975449), the glycine receptor (RCT_975389), CLCN1/2/KA/KB, the anoctamins,
+            # the tweetys and the bestrophins - the very pores decision 9.112 was opened on. Since 5 December 2026
+            # Reactome's chloride is MAM01442 itself, "Cl-" (decision 9.151 (3), option A), and the build passes no
+            # alias. Resolving over the whole set, rather than only a single entry, also keeps a reaction that moves
+            # both spellings of one ion from being read as moving two ions.
             moved_ions = {ion_names[ion_pool_aliases.get(base, base)] for base in moved}
             single_ion = next(iter(moved_ions)) if len(moved_ions) == 1 else None
             if single_ion is not None and single_ion not in IONS_WITH_A_CONDUCTANCE_TERM:
@@ -720,8 +733,9 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                 pores_unclassified.append(f"{reaction_node} ({name_of_node.get(reaction_node)}): "
                                           f"moves {sorted(ion_names[base] for base in moved)}")
         # Reactome and curated reactions reach the pools through their own substrate and product edges, since their
-        # ion species are the pool nodes; only Human-GEM, whose ions are currency nodes, needs these edges, and the
-        # Reactome ion entity that has no pool of its own and shares another's (its chloride, decision 9.75)
+        # ion species are the pool nodes; only Human-GEM, whose ions are currency nodes, needs these edges, and a
+        # Reactome ion entity that has no pool of its own and shares another's (ion_pool_aliases, decision 9.75; its
+        # chloride on Human-GEM v2.0.1, none since 5 December 2026)
         for base, amount in moved.items():
             for letter, direction in (("c", 1.0), ("e", -1.0)):
                 if source == "Human-GEM" and (base, letter) in pools:

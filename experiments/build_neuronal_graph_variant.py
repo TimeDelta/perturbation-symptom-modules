@@ -63,39 +63,58 @@ from mechanistic_pathway_learning.graph.redox_pools import add_redox_pools
 
 # the inorganic ions whose movement across the plasma membrane carries current, with the Human-GEM base id of each
 INORGANIC_IONS = {"Na+": "MAM02519", "K+": "MAM02200", "Ca2+": "MAM01413", "Cl-": "MAM01442", "Mg2+": "MAM02482"}
-# Reactome's chloride is a second base id that no Human-GEM table holds, so it had no charge and was not counted as
-# an ion moved (decision 9.4, the owner on 14 October 2026: "Definitely the second fix for chloride so it's separate
-# from hcl"). MAM02144 is chloride: three of its four compartments are display-named "Cl-", and the cytosolic one
-# reads "hydrochloride" only as a naming artefact - `RCT_975340` is "GABR heteropentamers:GABA transport **Cl-** from
-# extracellular region to cytosol" and moves MAM02144e to MAM02144c. It is given chloride's charge and counted as an
-# ion WITHOUT being merged into MAM01442 and without becoming a second chloride pool, which is the owner's choice of
-# the two fixes: the two base ids stay separate entities and only the charge arithmetic is repaired.
-# The charge is -1 per chloride and never -2 (the owner asked on 14 October 2026 whether it should be -1 rather than
-# -2). Where -2 appears it is NKCC1's arithmetic, Na+ (+1) + K+ (+1) + 2 Cl- (2 x -1), which sums to 0 and so drops
-# the current; the per-species charge below is -1. One limit now stated: Human-GEM annotates MAM02144 as
-# `InChI=1S/ClH/h1H`, hydrogen chloride, which is formally neutral, so -1 is a judgement that the Reactome reactions
-# use the entity as chloride and not a value read from a charge table. MAM01442, BiGG `cl`, is the entity that
-# carries chloride's charge in Human-GEM, and the owner chose to keep the two separate rather than merge them.
-IONS_WITHOUT_A_HUMAN_GEM_CHARGE = {"Cl- (Reactome)": ("MAM02144", -1)}
-# Reactome's chloride shares the neuronal chloride pool (decision 9.75) without being merged into MAM01442: the two
-# entities stay apart, as decision 9.4 ruled, and a Reactome reaction that moves MAM02144 across the plasma membrane
-# gets a changes_ion_pool edge to NEURON_MAM01442c, as a Human-GEM reaction does. Measured on v5 before this: the 23
-# Reactome reactions on MAM02144, the GABA-A and glycine receptor currents among them, told VM_c and none loaded the
-# pool, whose 32 edges all came from Human-GEM.
-ION_POOL_ALIASES = {"MAM02144": "MAM01442"}
+# Reactome ion entities that no Human-GEM ion table holds, {name: (base id, charge)}, given a charge here so that
+# ions_moved_inward counts them and the net charge sees them; none has a pool of its own. Empty since 5 December 2026.
+# History, as built on Human-GEM v2.0.1 (14 October to 5 December 2026): the ChEBI bridge could not map Reactome's
+# chloride (CHEBI:17996) to MAM01442, which v2.0.1 annotated CHEBI:29311, the chlorine radical, and mapped it through
+# the conjugate relation to MAM02144, which v2.0.1 annotated hydrogen chloride (`InChI=1S/ClH/h1H`, CHEBI:17883,
+# cytosol only); three of its four compartments in the graph were display-named "Cl-", and `RCT_975340`, "GABR
+# heteropentamers:GABA transport **Cl-** from extracellular region to cytosol", moved MAM02144e to MAM02144c. No
+# Human-GEM table held that base id, so it had no charge and was not counted as an ion moved. Decision 9.4 (the owner,
+# 14 October 2026: "Definitely the second fix for chloride so it's separate from hcl") gave it chloride's charge and
+# counted it as an ion WITHOUT merging it into MAM01442 and without a second chloride pool: this table held
+# {"Cl- (Reactome)": ("MAM02144", -1)}. The charge was -1 per chloride and never -2 (the owner asked on 14 October 2026
+# whether it should be -1 rather than -2); where -2 appears it is NKCC1's arithmetic, Na+ (+1) + K+ (+1) + 2 Cl-
+# (2 x -1), which sums to 0 and so drops the current. Decision 9.17 recorded that the remap to MAM01442 was the fix and
+# could not be made while MAM01442 carried the radical's id.
+# Human-GEM v2.1.1 removed both premises (PRs #1104 and #1106): MAM01442 is annotated chloride, CHEBI:17996, and
+# hydrogen chloride is gone, replaced in its five reactions by chloride and H+ (MAM02144c is among MAM01442c's retired
+# ids). The bridge maps Reactome's chloride to MAM01442 by its exact id, and the owner chose one chloride (decision
+# 9.151 (3), option A of docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md, section 3; the owner, 5
+# December 2026: "I accept fix A for chloride"). So Reactome's chloride is Human-GEM's MAM01442 in every compartment,
+# INORGANIC_IONS["Cl-"] counts it, its charge is read from the SBML (-1) and from ION_CHEBI_TERM_OF_BASE (CHEBI:17996,
+# -1), and the arithmetic 9.4 fixed is unchanged: GABA-A -1, NKCC1 0, KCC2 0 (tests/test_chloride_charge_fix.py).
+IONS_WITHOUT_A_HUMAN_GEM_CHARGE: dict[str, tuple[str, int]] = {}
+# Reactome ion entities without a pool of their own that share another ion's neuronal pool, {base id: base id of the
+# pool} (graph/reactome_import.import_reactome_layer). Empty since 5 December 2026. History: decision 9.75 let
+# Reactome's chloride, MAM02144 on Human-GEM v2.0.1 (above), share the neuronal chloride pool without being merged
+# into MAM01442, as decision 9.4 ruled, so that a Reactome reaction moving it across the plasma membrane got a
+# changes_ion_pool edge to NEURON_MAM01442c, as a Human-GEM reaction does; measured on v5 before that, the 23 Reactome
+# reactions on MAM02144, the GABA-A and glycine receptor currents among them, told VM_c and none loaded the pool, whose
+# 32 edges all came from Human-GEM. The table held {"MAM02144": "MAM01442"} until 5 December 2026. With one chloride
+# (decision 9.151 (3), option A, above) Reactome's chloride species in the cytosol, and under the computed builds
+# outside the cell, are the chloride pool nodes themselves, so its reactions load the pools through their own
+# substrate and product edges, as Reactome's Na+ and K+ reactions do, and need no alias.
+ION_POOL_ALIASES: dict[str, str] = {}
 # Gene associations Human-GEM states for a membrane the protein does not sit on (decision 9.75), removed before the
-# electrical pass so the current is not the gene's. MAR07629 "transport of Ca2+ (cytosol to extracellular)" is the
-# plasma-membrane calcium ATPase, PMCA (ATP2B1-4, "Cell membrane", UniProt P20020), and Human-GEM also lists the SR
-# and ER pump SERCA (ATP2A1-3, "Endoplasmic reticulum membrane ... Sarcoplasmic reticulum membrane", UniProt P16615)
-# and the Golgi pump SPCA (ATP2C1-2, "Golgi apparatus, trans-Golgi network membrane", UniProt P98194), each of which
-# Reactome carries at its own membrane (RCT_427910, RCT_936883). MAR09580 "transport
-# of Li+ (cytosol to extracellular)" lists SLC8B1, NCLX, which is the mitochondrial Na+/Ca2+ exchanger ("Mitochondrion
-# inner membrane", UniProt Q6J4K2; Reactome RCT_8949688); the reaction keeps no catalyst, and the plasma-membrane
-# Na+/Ca2+ exchangers NCX1-3 carry Human-GEM's other exchange reactions. The locations were read from the pinned
-# UniProt proteome (data/raw/uniprot/uniprot_human_reviewed.tsv.gz, release 2026_03).
+# electrical pass so the current is not the gene's. MAR09580 "transport of Li+ (cytosol to extracellular)" lists
+# SLC8B1, NCLX, which is the mitochondrial Na+/Ca2+ exchanger ("Mitochondrion inner membrane", UniProt Q6J4K2;
+# Reactome RCT_8949688); the reaction keeps no catalyst, and the plasma-membrane Na+/Ca2+ exchangers NCX1-3 carry
+# Human-GEM's other exchange reactions. The location was read from the pinned UniProt proteome
+# (data/raw/uniprot/uniprot_human_reviewed.tsv.gz, release 2026_03). Human-GEM v2.1.1 gives MAR09580 SLC8B1 alone, as
+# v2.0.1 did.
+# History, as built on Human-GEM v2.0.1 (decision 9.75 to 5 December 2026): the table also removed the SR and ER pump
+# SERCA (ATP2A1-3, "Endoplasmic reticulum membrane ... Sarcoplasmic reticulum membrane", UniProt P16615) and the Golgi
+# pump SPCA (ATP2C1-2, "Golgi apparatus, trans-Golgi network membrane", UniProt P98194) from MAR07629 "transport of
+# Ca2+ (cytosol to extracellular)", a plasma-membrane calcium ATPase reaction (2 Ca2+ per ATP) whose gene rule held
+# every Ca2+ ATPase family; Reactome carries each pump at its own membrane (RCT_427910, RCT_936883). Human-GEM v2.1.1
+# (PR #1116) deprecated MAR07629 into MAR00119, "transport of Ca2+ (cytosol to extracellular), PMCA", with ATP2B1-4
+# alone ("Cell membrane", UniProt P20020) and one Ca2+ per ATP, so upstream made those removals itself and the five
+# rows went on 5 December 2026 (decision 9.151 (3); docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md,
+# section 2). On v2.0.1 graphs each PMCA gene catalysed two extrusion reactions, MAR00119 and MAR07629; on v2.1.1 it
+# catalyses one. v2.1.1 also gives SERCA, SPCA, the IP3 and ryanodine receptors and TMCO1 the store reactions MAR20212
+# to MAR20216; they stay as v2.1.1 gives them until the owner rules on them (decision 9.151 (3), record section 2).
 HUMAN_GEM_CATALYSIS_REMOVED = {
-    **{(gene, "MAR07629"): "SERCA pumps calcium into the SR and ER lumen (RCT_427910), not out of the cell" for gene in ("ATP2A1", "ATP2A2", "ATP2A3")},
-    **{(gene, "MAR07629"): "SPCA pumps calcium into the Golgi lumen (RCT_936883), not out of the cell" for gene in ("ATP2C1", "ATP2C2")},
     ("SLC8B1", "MAR09580"): "NCLX is the mitochondrial Na+/Ca2+ exchanger (RCT_8949688), not a plasma-membrane one",
 }
 # A member Reactome gives a set whose reaction the protein does not carry at that membrane (decision 9.75). Reactome's
@@ -146,22 +165,26 @@ REACTOME_ENTITY_MEMBERS_REMOVED = {
        for gene in ("TRPV5", "TRPV6")},
 }
 # The charge guard the owner approved on 14 October 2026 ("good call on prophylactically changing the mapper to
-# ChEBl term Reactome names"). It turned out to be the substantive fix rather than a precaution, because NEITHER
-# Human-GEM entity is chloride by its own annotation: MAM02144 is `InChI=1S/ClH/h1H`, hydrogen chloride, CHEBI:17883
-# at charge 0, and MAM01442 is CHEBI:29311, "chlorine(.)", a radical, also at charge 0. Reactome names CHEBI:17996,
-# chloride, at charge -1, and that is the charge the current needs. Every identifier and charge below was read from
-# the pinned `data/raw/chebi/chebi_core.obo.gz` rather than recalled.
+# ChEBl term Reactome names"). On Human-GEM v2.0.1 it turned out to be the substantive fix rather than a precaution,
+# because NEITHER Human-GEM entity Reactome's chloride could land on was chloride by its own annotation: MAM02144 was
+# `InChI=1S/ClH/h1H`, hydrogen chloride, CHEBI:17883 at charge 0, and MAM01442 was CHEBI:29311, "chlorine(.)", a
+# radical, also at charge 0. Reactome names CHEBI:17996, chloride, at charge -1, and that is the charge the current
+# needs. Since Human-GEM v2.1.1 (PR #1104) MAM01442 is annotated CHEBI:17996 itself, with SBML charge -1, and MAM02144
+# is gone (PR #1106); the row that gave MAM02144 chloride's term was retired on 5 December 2026 (decision 9.151 (3),
+# option A; IONS_WITHOUT_A_HUMAN_GEM_CHARGE above). Every identifier and charge below was read from the pinned
+# `data/raw/chebi/chebi_core.obo.gz` rather than recalled.
 # Reading the charge from the term Reactome names, rather than from whichever Human-GEM entity the conjugate-acid
 # step in `equivalent_forms` landed on, fixes the whole class: a mapping that crosses a conjugate acid or base
-# changes the charge by one proton, and only chloride happens to be affected today because the other tracked ions
-# are monatomic cations with no protonated form (decision 9.17).
+# changes the charge by one proton. Only chloride was affected, on v2.0.1, because the other tracked ions are
+# monatomic cations with no protonated form (decision 9.17); since v2.1.1 the bridge maps Reactome's chloride to
+# MAM01442 by its exact id, so no tracked ion crosses a conjugate relation, and the guard stays for a release that
+# would make one cross again.
 ION_CHEBI_TERM_OF_BASE = {
     "MAM02519": "CHEBI:29101",  # sodium(1+)
     "MAM02200": "CHEBI:29103",  # potassium(1+)
     "MAM01413": "CHEBI:29108",  # calcium(2+)
-    "MAM01442": "CHEBI:17996",  # chloride, where Human-GEM's own annotation is the chlorine radical
+    "MAM01442": "CHEBI:17996",  # chloride, Human-GEM's own annotation since v2.1.1 (v2.0.1: CHEBI:29311, the chlorine radical)
     "MAM02482": "CHEBI:18420",  # magnesium(2+)
-    "MAM02144": "CHEBI:17996",  # Reactome's chloride, which Human-GEM holds only as hydrogen chloride
 }
 TRANSMITTER_BASES = {"MAM01736": "dopamine", "MAM02897": "serotonin", "MAM02617": "noradrenaline", "MAM01290": "adrenaline", "MAM01260": "acetylcholine",
                      "MAM02124": "histamine", "MAM01974": "glutamate", "MAM00970": "GABA", "MAM01986": "glycine"}
@@ -437,8 +460,9 @@ def main() -> None:
 
     human_gem_sbml = read_human_gem_sbml_text(arguments.human_gem_sbml)  # with configs/human_gem_corrections.csv applied
     ion_charges = {base: charge for base, charge in metabolite_charges_from_sbml(human_gem_sbml).items() if base in set(INORGANIC_IONS.values())}
-    # the Reactome-only ions. They join ion_bases so `ions_moved_inward` counts them and ion_charges so the net charge
-    # sees them; they are absent from NEURONAL_POOL_DRIVING_FORCE, so no pool node is built for them.
+    # the Reactome-only ions (none since 5 December 2026; IONS_WITHOUT_A_HUMAN_GEM_CHARGE). They join ion_bases so
+    # `ions_moved_inward` counts them and ion_charges so the net charge sees them; they are absent from
+    # NEURONAL_POOL_DRIVING_FORCE, so no pool node is built for them.
     ion_bases = dict(INORGANIC_IONS)
     for name, (base, charge) in IONS_WITHOUT_A_HUMAN_GEM_CHARGE.items():
         ion_bases[name] = base

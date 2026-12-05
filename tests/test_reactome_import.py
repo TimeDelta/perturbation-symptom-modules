@@ -675,15 +675,27 @@ STORE_SBML = """<?xml version="1.0" encoding="UTF-8"?>
  </model>
 </sbml>
 """
-REACTOME_CHLORIDE = "MAM02144"
+# An ion entity with no pool of its own, for the alias mechanism of decision 9.75 (ion_pool_aliases). Reactome's chloride
+# was this base id on Human-GEM v2.0.1 (hydrogen chloride's, reached through the conjugate relation); since 5 December
+# 2026 it maps to Human-GEM's chloride itself (decision 9.151 (3), option A), as run_store_import maps it, and the build
+# passes no alias.
+ALIASED_CHLORIDE_ENTITY = "MAM02144"
 
 
 def run_store_import(**overrides):
     arguments = dict(sbml_texts=[STORE_SBML], gene_of_uniprot={"P21817": "RYR1", "Q9GZU1": "MCOLN1"},
-                     map_chebi_to_human_gem={"CHEBI:29108": CALCIUM, "CHEBI:17996": REACTOME_CHLORIDE}.get,
-                     ion_bases={**ION_BASES, "Cl- (Reactome)": REACTOME_CHLORIDE}, ion_charges={**ION_CHARGES, REACTOME_CHLORIDE: -1})
+                     map_chebi_to_human_gem={"CHEBI:29108": CALCIUM, "CHEBI:17996": CHLORIDE}.get)
     arguments.update(overrides)
     return run_import(**arguments)
+
+
+def run_aliased_chloride_import(**overrides):
+    """The Human-GEM v2.0.1 arrangement: Reactome's chloride a second entity, with chloride's charge and no pool of its own."""
+    arguments = dict(map_chebi_to_human_gem={"CHEBI:29108": CALCIUM, "CHEBI:17996": ALIASED_CHLORIDE_ENTITY}.get,
+                     ion_bases={**ION_BASES, "Cl- (Reactome)": ALIASED_CHLORIDE_ENTITY},
+                     ion_charges={**ION_CHARGES, ALIASED_CHLORIDE_ENTITY: -1})
+    arguments.update(overrides)
+    return run_store_import(**arguments)
 
 
 def test_the_dense_tubular_network_is_the_platelets_endoplasmic_reticulum():
@@ -714,17 +726,40 @@ def test_a_fuller_er_store_inhibits_the_stim_sensors():
     assert summary["store_sensor_edges"] == 2
 
 
-def test_reactomes_chloride_loads_the_chloride_pool_without_being_merged_into_it():
-    nodes, edges, _, _ = run_store_import(ion_pool_aliases={REACTOME_CHLORIDE: CHLORIDE})
+def test_reactomes_chloride_is_human_gems_chloride_and_fills_the_pool_through_its_own_edges():
+    """Decision 9.151 (3), option A (the owner, 5 December 2026: "I accept fix A for chloride"): Reactome's chloride maps
+    to Human-GEM's, so the GABA-A reaction's cytosolic chloride is the chloride pool itself, filled by the reaction's
+    product edge as Reactome's Na+ and K+ reactions fill theirs, with no alias and no changes_ion_pool edge. Its current
+    is -1, the arithmetic decision 9.4 fixed. Under the computed build the extracellular side is a pool as well, and the
+    reaction draws on it."""
+    nodes, edges, _, _ = run_store_import()
+    pool = neuronal_pool_id(CHLORIDE, "c")
+    assert ((edges.source_id == "RCT_602") & (edges.target_id == pool) & (edges.relation_type == "product_of")).any()
+    assert ((edges.source_id == f"{CHLORIDE}e") & (edges.target_id == "RCT_602") & (edges.relation_type == "substrate_of")).any()
+    assert not ((edges.source_id == "RCT_602") & (edges.relation_type == "changes_ion_pool")).any()
+    membrane = edges[(edges.source_id == "RCT_602") & (edges.target_id == MEMBRANE_POTENTIAL_NODE)]
+    assert membrane.relation_type.tolist() == ["changes_membrane_potential"] and membrane.sign.tolist() == [-1.0]
+    assert not nodes.node_id.astype(str).str.startswith(ALIASED_CHLORIDE_ENTITY).any(), "one chloride, no second entity"
+    _, computed, _, _ = run_store_import(membrane_potential_build="computed_from_the_pools")
+    assert ((computed.source_id == neuronal_pool_id(CHLORIDE, "e")) & (computed.target_id == "RCT_602") & (computed.relation_type == "substrate_of")).any()
+    assert ((computed.source_id == "RCT_602") & (computed.target_id == pool) & (computed.relation_type == "product_of")).any()
+    assert not ((computed.source_id == "RCT_602") & computed.relation_type.isin(["changes_ion_pool", "changes_membrane_potential"])).any()
+
+
+def test_an_ion_entity_without_a_pool_of_its_own_loads_the_pool_it_shares():
+    """The alias mechanism of decision 9.75, on the arrangement it was written for: Reactome's chloride as a second
+    entity, kept apart as decision 9.4 ruled (Human-GEM v2.0.1). The build passes no alias since 5 December 2026; the
+    mechanism stays in graph/reactome_import.py and is held here."""
+    nodes, edges, _, _ = run_aliased_chloride_import(ion_pool_aliases={ALIASED_CHLORIDE_ENTITY: CHLORIDE})
     pool_edge = edges[(edges.source_id == "RCT_602") & (edges.relation_type == "changes_ion_pool")]
     assert pool_edge.target_id.tolist() == [neuronal_pool_id(CHLORIDE, "c")] and pool_edge.sign.tolist() == [1.0]
     assert ((edges.source_id == "RCT_602") & (edges.target_id == MEMBRANE_POTENTIAL_NODE) & (edges.sign == -1.0)).any()
-    assert f"{REACTOME_CHLORIDE}c" in set(nodes.node_id), "the Reactome entity keeps its own node (decision 9.4)"
+    assert f"{ALIASED_CHLORIDE_ENTITY}c" in set(nodes.node_id), "the aliased entity keeps its own node (decision 9.4)"
     # without the alias the current tells the potential and the pool hears nothing, which was the state before 9.75
-    _, edges_before, _, _ = run_store_import()
+    _, edges_before, _, _ = run_aliased_chloride_import()
     assert not ((edges_before.source_id == "RCT_602") & (edges_before.relation_type == "changes_ion_pool")).any()
     with pytest.raises(ValueError, match="must be ion bases"):
-        run_store_import(ion_pool_aliases={"MAM00001": CHLORIDE})
+        run_aliased_chloride_import(ion_pool_aliases={"MAM00001": CHLORIDE})
 
 
 def test_a_misplaced_human_gem_catalysis_is_removed_before_the_electrical_pass():
@@ -765,10 +800,13 @@ def test_the_lysosomal_release_of_the_curated_set_draws_on_the_lysosomal_store()
     organelle = [curated for curated in CURATED_REACTIONS
                  if curated.reaction_id in ("MAR_TRPML_CALCIUM_RELEASE", "MAR_TRIC_A_POTASSIUM", "MAR_TRIC_B_POTASSIUM", "MAR_TMEM175_POTASSIUM")]
     assert len(organelle) == 4
-    assert ION_POOL_ALIASES == {"MAM02144": "MAM01442"}
+    # one chloride since 5 December 2026 (decision 9.151 (3), option A); {"MAM02144": "MAM01442"} on Human-GEM v2.0.1
+    assert ION_POOL_ALIASES == {}
     assert {(gene, entity) for gene, entity in REACTOME_ENTITY_MEMBERS_REMOVED if gene.startswith("MCOLN")} == {
         ("MCOLN1", "RCTE_3295582"), ("MCOLN2", "RCTE_3295582"), ("MCOLN3", "RCTE_3295582")}
-    assert {reaction for _, reaction in HUMAN_GEM_CATALYSIS_REMOVED} == {"MAR07629", "MAR09580"}
+    # MAR07629's five SERCA and SPCA rows went with v2.1.1, which deprecated MAR07629 into the PMCA reaction MAR00119
+    # (decision 9.151 (3)); NCLX's row stays
+    assert set(HUMAN_GEM_CATALYSIS_REMOVED) == {("SLC8B1", "MAR09580")}
     # the ER release reactions the TRIC currents activate are Reactome's, absent from this small graph, so only the lysosomal one is imported here
     _, edges, _, _ = run_store_import(curated_reactions=[curated for curated in organelle if curated.reaction_id == "MAR_TRPML_CALCIUM_RELEASE"])
     assert ((edges.source_id == neuronal_pool_id(CALCIUM, "l")) & (edges.target_id == "MAR_TRPML_CALCIUM_RELEASE") & (edges.relation_type == "substrate_of")).any()
