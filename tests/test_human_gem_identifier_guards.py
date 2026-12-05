@@ -106,7 +106,9 @@ NAME_DISAGREEMENTS_NOT_YET_ADJUDICATED: dict[str, str] = {}
 # added MAM20076l and MAR20096's substrate, written against MAM20076n, and the gene rules of MAR20096 and MAR20097,
 # written against NAAA alone), read the model through the table without them, and checked that the full table stopped
 # exactly at them. The adjudication of 5 December 2026 dropped the first and re-anchored the other four
-# (docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md, section 1), and the list went with it.
+# (docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md, section 1), and the list went with it. Decision
+# 9.151 lists the two gene-rule rows (lines 74 and 79 of the table on v2.0.1) among the step (3) items the owner has
+# not ruled: the record holds them settled by the standing ruling, their effect on v2.1.1 now a removal of ASAH2 and ACER2.
 # 15(R)-HEPE. The nuclear and peroxisomal copies of "15(R)-HEPE hydrolysis", off by +2 in charge as MAR02560 and
 # MAR02571 were; the owner, 20 November 2026: they stay as pinned and are "flagged for follow-up". The model has no
 # GSSG in either compartment, so the rewrite of the other two would need species there.
@@ -526,7 +528,8 @@ def test_the_corrected_reactions_are_what_the_rulings_say(corrected_sbml_text, c
     assert rows.at["MAM03885l", "metHMR2ID"] == "" and rows.at["MAM01797l", "metRetired"] == ""
     # NAAA's other reactions: each wholly in the lysosome, on the added species, every coefficient as pinned. The ceramide
     # hydrolyses MAR20096 and MAR20097 take ASAH1 or NAAA, which on v2.1.1 removes ASAH2 and ACER2 from upstream's rule
-    # (re-anchored 5 December 2026, decision 9.151 (3)); ASAH2 and ACER2 keep the generic ceramidase reactions
+    # (re-anchored 5 December 2026, decision 9.151 (3), which lists these two rows as not ruled by the owner); ASAH2
+    # and ACER2 keep the generic ceramidase reactions
     pinned_text = SBML_PATH.read_text()
     pinned = reaction_participants(pinned_text)
     assert reactions["MAR20094"] == {"MAM02040l": -1.0, "MAM03550l": -1.0, "MAM01797l": 1.0, "MAM02344l": 1.0}

@@ -61,13 +61,16 @@ steps are kept as written and a step that one of these changes touches says so w
   SHA-256 in `scripts/fetch_raw_sources.sh`), and `configs/human_gem_corrections.csv` is re-anchored to it, 54 rows of the
   82, of which five whose target v2.1.1 changed or no longer had stopped a build from 4 to 5 December 2026. On 5 December
   2026 the parts of step (3) the adjudication record (`docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md`)
-  calls settled by the sources, and chloride's option A, were built: the five rows re-anchored or dropped (53 rows, every
-  one applying to v2.1.1) and the code's MAR07629, MAM02144 and MAM00653 entries brought to v2.1.1.
+  calls settled by the sources, and chloride's option A, which the owner ruled that day (9.151, "I accept fix A for
+  chloride"), were built: the five rows re-anchored or dropped (53 rows, every one applying to v2.1.1) and the code's
+  MAR07629, MAM02144 and MAM00653 entries brought to v2.1.1.
   `configs/brenda_metabolite_enzyme_regulation.csv` is not yet regenerated on v2.1.1: its generator reads a
   gene-and-protein split graph, so the rebuild's `brenda` stage regenerates it after the graphs stage, and until then a
   build skips its 25 rows on ids v2.1.1 no longer has (MAM02144, MAM00625, MAM01391, MAM03322) as metabolites the graph
-  does not hold. Still open in step (3): the calcium store reactions MAR20212 to MAR20216, methylcobalamin's label and
-  the counts on a v2.1.1 graph. Until 4 December 2026 the pin was v2.0.1 (commit `93e8d292a0cb`). The row's steps: "**Before the draw, in order:** (1) the pin moves to the latest
+  does not hold. Still open in step (3), as 9.151 lists what the owner has not ruled: the calcium store reactions
+  MAR20212 to MAR20216, methylcobalamin's label, the two gene-rule rows of MAR20096 and MAR20097 (lines 74 and 79 of the
+  table on v2.0.1; built as the record re-anchored them, their effect on v2.1.1 now a removal of ASAH2 and ACER2) and
+  the GitHub pages the pass could not read; and the counts on a v2.1.1 graph. Until 4 December 2026 the pin was v2.0.1 (commit `93e8d292a0cb`). The row's steps: "**Before the draw, in order:** (1) the pin moves to the latest
   upstream release then published, not `develop`; (2) the corrections table is re-anchored to it, a row upstream now
   agrees with dropped and a row it still differs on kept, so the owner's earlier rulings (NAAA's compartment, MAR20093
   under Q5d) stand against upstream; (3) a graph is built on the new release, and the changes that touch transmitter or

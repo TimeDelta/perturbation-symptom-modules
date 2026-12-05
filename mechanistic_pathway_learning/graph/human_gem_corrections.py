@@ -24,7 +24,11 @@ was dropped (v2.1.1 merged MAM03787 into MAM02387, linoleate, which carries an u
 MAM20076l and MAR20096's substrate were re-anchored from MAM20076n to MAM20076c (upstream's rename of the same
 species, PR #1088); and the gene rules of MAR20096 and MAR20097 were re-anchored to v2.1.1's ASAH1 or ACER2 or ASAH2
 or NAAA, so on v2.1.1 the rows remove ASAH2 and ACER2 from upstream's rule where on v2.0.1 they added ASAH1 to NAAA.
-Since then every row of the table applies to the pinned files (tests/test_human_gem_identifier_guards.py).
+The record holds those two rows settled by the standing ruling (their corrected value, ASAH1 or NAAA, is unchanged);
+decision 9.151 lists them (lines 74 and 79 of the table on v2.0.1) among the step (3) items the owner has not ruled,
+beside the calcium store reactions MAR20212 to MAR20216 and methylcobalamin's label; chloride is the step (3) item the
+owner ruled, on 5 December 2026 (option A). Since the re-anchoring every row of the table applies to the pinned files
+(tests/test_human_gem_identifier_guards.py).
 
 The repairs in the table, by kind (as of 5 December 2026, on v2.1.1):
 

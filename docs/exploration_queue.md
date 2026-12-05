@@ -1310,7 +1310,10 @@ the same day as decision 9.151: the pin stays at v2.0.1 for now and is moved to 
 the lockbox draw, with the changes on routes to labelled nodes, or touching transmitter and calcium nodes,
 adjudicated one by one and the rest adopted and disclosed. Not built. **Added 4 December 2026:** steps (1) and (2) of
 9.151 are built: the pin is v2.1.1 (commit `6812be2a5c15`), and the corrections table is re-anchored to it, five of its
-rows waiting for the adjudication of step (3); the description above, of the v2.0.1 pin, is history.
+rows waiting for the adjudication of step (3); the description above, of the v2.0.1 pin, is history. **Added 5
+December 2026:** the five rows are re-anchored or dropped as `docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md`
+(section 1) reads them, and chloride's option A, which the owner ruled that day, is built; 9.151 lists what step (3)
+still holds unruled.
 
 ---
 

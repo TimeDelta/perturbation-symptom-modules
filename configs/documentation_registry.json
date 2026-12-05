@@ -1669,6 +1669,11 @@
       "recorded": "2026-12-04",
       "what": "the working log of the engineering pass that moved the Human-GEM pin to v2.1.1 and re-anchored configs/human_gem_corrections.csv to it (decision 9.151, steps 1 and 2), listing the rows whose target changed or vanished for the adjudication of step 3, and built the merge of the duplicate proton, 3-methoxytyramine and coenzyme A nodes (amendment item 37o, Q4); engineering only, nothing adjudicated"
     },
+    "docs/drafts/human_gem_v211_adjudicated_build.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-05",
+      "what": "the working log of the engineering pass of 5 December 2026 that built, on the branch humangem-v211-adjudicated, the items docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md calls settled by the sources (the five corrections rows re-anchored or dropped, MAR07629's five rows, CHEBI:32797's manual mapping, the licence cell) and chloride option A, which the owner ruled that day (decision 9.151 (3)): what was changed and checked on the pinned files, the BRENDA table left for the rebuild's brenda stage, and the full suite; engineering only, no graph built"
+    },
     "docs/drafts/hpa_cell_class_build_2026-12-04.progress.md": {
       "class": "draft",
       "recorded": "2026-12-04",

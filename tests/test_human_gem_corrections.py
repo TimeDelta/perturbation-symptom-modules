@@ -297,7 +297,8 @@ def test_the_repository_table_parses():
     are dropped, so it renames no species, names none and corrects no structure. The five rows left written against
     v2.0.1 that day were adjudicated on 5 December 2026 (decision 9.151 (3)): MAM03787c's ChEBI row is dropped, MAM20076l
     copies MAM20076c and MAR20096 moves it, and the gene rules of MAR20096 and MAR20097 are written against v2.1.1's
-    four-gene rule."""
+    four-gene rule (their corrected value unchanged; decision 9.151 lists these two rows among the step (3) items the
+    owner has not ruled)."""
     corrections = read_human_gem_corrections(DEFAULT_CORRECTIONS_PATH)
     assert corrections.species_ids == {} and corrections.species_names == {}
     chebi = {row_id: corrected for row_id, column, _, corrected in corrections.values if column == "metChEBIID"}
