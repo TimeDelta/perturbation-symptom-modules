@@ -272,3 +272,9 @@ scratchpad (`rows.py`, `cells.py`), not committed.
   101, no row missing or doubled. Registered both files in `configs/documentation_registry.json` as drafts; topic
   `docs/status_cell_sweep_*.md` under "Design, registration and decisions" in `experiments/generate_docs_index.py`.
   Next: commit, run the generators, `tests/test_documentation_process.py`, then the full suite.
+- Committed `597df3ef` (the report, this log, the registry entries, the docs-index topic) and `4e1753ee` (the
+  regenerated `docs/status.md`, `docs/decision_history.md`, `docs/amendment_history.md`, `docs/registered_core.md`,
+  `docs/file_index.md`, `docs/README.md`). `tests/test_documentation_process.py`: 65 passed. Full suite at
+  `4e1753ee`: 3234 passed, 51 skipped, 4 warnings (34 min). Then two wording fixes in the report (the count of rows
+  with an owner's question, eight in six questions; a line range) and this entry, committed on their own. Not pushed.
+  End of the pass.
