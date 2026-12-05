@@ -1,0 +1,26 @@
+admitted compounds: 110
+term group 'withdrawal or rebound': withdrawal syndrome|withdrawal convulsions|withdrawal hypertension|rebound
+term group 'tardive dyskinesia': ^tardive dyskinesia$
+term group 'tolerance': ^drug tolerance|tachyphyla
+term group 'dependence': dependence
+terms matching 'neonatal' are left out (the exposed person is not the one with the symptom)
+admitted compounds with any SIDER side effect: 109
+terms counted under 'withdrawal or rebound': ['Alcohol withdrawal syndrome', 'Drug withdrawal convulsions', 'Drug withdrawal syndrome', 'Rebound effect', 'Withdrawal hypertension', 'Withdrawal syndrome']
+terms counted under 'tardive dyskinesia': ['Tardive dyskinesia']
+terms counted under 'tolerance': ['Drug tolerance', 'Drug tolerance decreased']
+terms counted under 'dependence': ['Dependence', 'Drug dependence']
+entry receptor class	admitted	in SIDER	withdrawal or rebound	tardive dyskinesia	tolerance	dependence
+DRD2	19	19	5	16	2	2
+HTR2A	16	16	7	13	3	3
+GABA_A subunit (GABR*)	10	9	5	0	1	4
+ADRB1 or ADRB2	4	4	0	0	0	0
+OPRM1	8	8	8	0	4	3
+SLC6A4	4	4	0	2	0	0
+ADRA2A-C	3	3	3	0	1	1
+HTR1A	4	4	0	1	0	0
+ADORA1 or ADORA2A	2	2	0	0	0	0
+CHRNA4 or CHRNB2	1	1	1	0	0	0
+ADRB1 or ADRB2, compounds with a withdrawal or rebound term: []
+GABA_A subunit (GABR*), compounds with a withdrawal or rebound term: ['alprazolam', 'diazepam', 'flumazenil', 'midazolam', 'zolpidem']
+OPRM1, compounds with a withdrawal or rebound term: ['codeine', 'hydrocodone', 'morphine', 'naltrexone', 'oxycodone', 'oxymorphone', 'propoxyphene', 'tramadol']
+ADRA2A-C, compounds with a withdrawal or rebound term: ['clonidine', 'dexmedetomidine', 'mirtazapine']
