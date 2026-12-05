@@ -748,3 +748,108 @@ In the order they could be run, none needing a label:
 A test on labels becomes possible with (i) the crosswalk of the item 11 record's Q6, (ii) the entry table of the
 built graph in place of the configuration stand-in, and (iii) either more classes with sourced edges or the
 decision to test on DRD2 alone, which is 19 compounds.
+
+---
+
+## 7. Saturation (decision 9.81, amendment item 37f) and the re-formed modules (decision 9.158)
+
+### 7.1 Saturation
+
+Nothing in 37f is built; 9.157 builds the root-finder first, on the linear encoder. So there are two encoders to
+fit, in order.
+
+**On the linear encoder as built (the first build of 9.157).** The map is a contraction with one fixed point, and
+a product of two states inside it "has no 1-Lipschitz bound, so uniqueness is no longer guaranteed" (row 9.81, the
+review's point (ii)). The amount therefore cannot be a free state multiplying another inside one solve. It can be
+read from one solve and held in the next, which is the two-pass gate. With the gate read from the acute state the
+measured size is reproduced in two passes if the exponent is the one measured against the acute blockade (3.1);
+iterating the passes to self-consistency takes about six for three figures (the script's part 4) and is not needed.
+
+**Under 37f.** Five points.
+
+1. *The floor.* 37f (2) puts a floor at -1. The product respects it by construction: (1 + a)(1 - b)(1 + x) - 1 is
+   never below -1 for an amount, a free share and a transmitter level that are each non-negative. The sum does not
+   (4.2), and the floor would then clip it, which hides the error instead of removing it.
+2. *The order of operations.* The review's point (3): "Saturation belongs to the edge, not the node": the binding
+   step saturates, ligand by ligand. The amount multiplies what comes out of that step. So the receptor node's
+   level is amount times the saturating occupancy function of its ligands, and the gate sits *outside* the
+   saturation. Put inside it, a raised amount would be read as more ligand and would itself saturate.
+3. *The headroom moves with the amount.* 37g gives D2 "a headroom of 8.1 with bounds 3.8 and 11.5". If the
+   headroom is the ceiling of signalling over rest, a population 35 per cent larger has a ceiling of
+   (1.35)(9.1) - 1 = 11.3 (the script's part 8), at the edge of the registered bounds. For a blocker this never
+   binds: the lowered state is +0.35, far below any ceiling. It binds for an agonist or a releasing compound after
+   the amount has *fallen*: the ceiling falls with it, which is tolerance at the top of the range, and a design
+   that left the headroom fixed would miss exactly that. So the sourced headroom has to be read as the headroom of
+   the resting amount, and scaled.
+4. *The contraction is already gone, and a homeostatic product loop does not need it.* 37f (5) removes the gain
+   clamp and item 40 accepts several steady states, folds and oscillations. Under that encoder the amount can be a
+   state inside the solve. For the homeostatic sign this is benign: the loop amount = signalling^(-kappa),
+   signalling = amount times drive, has the single solution signalling = drive^(1 / (1 + kappa)), monotone in the
+   drive. Then the three families are the item 11 record's clamps (amount at rest; free; amount at its adapted
+   value) and no gate from an earlier pass is needed. **A non-homeostatic edge is a positive loop**: an inhibitor
+   that removes its own transporter deepens its own effect, and an agonist that raises its receptor's number
+   raises its own signal. With saturation a positive loop can have a fold, which item 40 keeps and flags. Each
+   such edge adds to the positive-feedback cycle count item 40 (7) owes before the build.
+5. *The ramp.* Item 40 reads steady states at levels k / N of the full exposure. In the adapted family the amount
+   adapts at each level; with a threshold in the drive (2.7) it stays at rest through the low levels and moves
+   only near the top. The lowered family starts from the top level's amount and steps down, so it has as many
+   states as the ramp has levels and one more if zero exposure is read; whether that last state counts as "rest",
+   which is not read (9.153), is the item 11 record's Q5. It is not rest: it differs from rest by a at every
+   adapted receptor, and it is the state of 6.1.
+
+**Cost.** In the lowered family the held amounts depend on the parameters through the adapted solve, so a gradient
+through a lowered reading chains two implicit solves, as the item 11 record notes. With the two-pass gate on the
+linear encoder the adapted family has the same chain (the gate depends on the first pass). Neither is measured.
+
+### 7.2 The re-formed modules
+
+Row 9.158 forms modules from each node's profile of responses across training perturbations. Five points.
+
+1. *The amount has to be a node to be in a module at all.* A gate that is only a factor has no response and no
+   profile. This is the main reason section 9 keeps design 2's node and does not recommend design 1 alone.
+2. *Where it would be grown.* Under 9.158 (8), "a node that falls when its neighbour rises counts as similar". In
+   the adapted family the amount is a function of its receptor's state, so its profile is the receptor's, flipped,
+   and it would join the receptor's module at once. The item 11 record counts this as a help: the loop becomes one
+   module.
+3. *The sign fixed for the epoch can work against it.* Under (17) a member's value "is multiplied by the sign (8)
+   gives it against the module's centroid, fixed for the epoch, so that members moving in opposite directions add
+   rather than cancel". In the adapted state the receptor is below rest and the amount above it, so the amount is
+   flipped and the two add. In the lowered state both are above rest (the receptor at +a because the amount is at
+   +a), and with the same flip they *cancel* in any weighted mean. So a module holding the receptor and its amount
+   would read the withdrawal state as near nothing, unless the attention of (18) puts its weight on one of them.
+   This follows from the rulings as written; whether it happens in a fit is for a planted check, not asserted here.
+   It does not arise while the lowered family is only reported beside the prediction, since that family then
+   forms no profile column and the head's reading of it is not scored.
+4. *Reach.* A member is reached when its response exceeds 1e-10 (9.158 (3)). A smooth law such as a power law
+   moves the amount node, by a minute quantity, for every perturbation whose field touches the receptor at all, so
+   it is reached wherever the receptor is. A threshold law leaves it unreached below the threshold. Under either,
+   the amount node's reached set is its receptor's or a subset of it.
+5. *Columns.* More families mean more columns for a compound's profile only where a symptom's maximum falls in
+   them (9.158 (5)), and the columns of one compound's families are strongly correlated, which bears on the
+   correction of (10)'s floor that 9.161 (g) holds. The item 11 record's section 6.5 has the arithmetic and this
+   pass has nothing to add to it.
+
+---
+
+## 8. The graph count owed
+
+**Nothing was measured on a graph.** No built graph and no `data/processed` directory exists on this container. A
+count on an earlier graph would be history and not evidence about the current one (decision 9.82), so none is
+substituted. The counts quoted in sections 1 and 5 are from a configuration file and from earlier records, each
+named with its graph and date where it has one. What a session with the v5 rebuild would measure, and what each
+measurement would decide:
+
+| measurement, reported with the graph directory and date | what it decides |
+| --- | --- |
+| 1. For each adapting receptor gene: whether a compound's entry node (`PROTEIN:<gene>`) and the receptor's activation node (`RCPT_<gene>`) are one state, two joined by an edge, or unconnected; and whether an `RCPT_` node exists at all (the module's docstring describes the *presynaptic* receptor genes). | Where the gate and the adaptive edge attach. If the entry node is not the node the transmitter acts on, a compound's blockade and the transmitter never meet at one state, and no design here can form their product. |
+| 2. Whether the gene node feeding a receptor can serve as the amount node: what else it feeds, and whether a gene perturbation seeds it. | One node or two (3.2). If the gene node fans out to other states, an adaptive edge into it would move them too. |
+| 3. The entry table: how many compound perturbations enter at each receptor with a sourced edge, in place of the configuration stand-in of 5.2. | How many compounds the design touches by entry. |
+| 4. For each such receptor: how many perturbations, compound and gene, reach it by propagation without entering at it, and with what size of response. | How many predictions change beyond the entry compounds. This is the count that separates an activity-driven design from an entry term (design 3 changes none of them). |
+| 5. The size of the acute deviation at each adapting receptor for each compound, once the seed is an occupancy (37h, 37k). | Whether a threshold between 60 and 80 per cent blockade would fire for any compound, or for all; and whether the deviations are large enough for product and sum to differ (4.1). |
+| 6. The cycles through each proposed adaptive edge, with the product of their signs. | The count item 40 (7) owes ("the positive-feedback cycle count on the v5 rebuild"), with the new edges in; and the item 11 record's count 3, the number of plateau families a compound can have. |
+| 7. The existing kinase and arrestin edges into receptor genes, by sign. | An earlier review found 94 of 116 signed as activating (14 October 2026, `graph_full_neuronal`; history). If v5 still holds them so, each is a fast loop of the wrong sign beside the slow one this item adds, and it should be settled first. |
+| 8. Row 9.81's count 2 for the gate: "per candidate operator, the (perturbation, node) pairs at which it fires". | Whether the gate is a robustness reading on a handful of pairs or a change to the tested model. |
+| 9. At the nodes downstream of D2 that the tardive dyskinesia and parkinsonism constructs read: the sign of the response in the acute, adapted and lowered readings. | Whether the lowered reading separates the two constructs at all, which is the question that raised 9.118. |
+
+Measurement 1 comes first: it can be answered by reading the built edge table and decides whether the rest are
+worth taking.
