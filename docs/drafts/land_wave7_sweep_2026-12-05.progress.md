@@ -135,3 +135,46 @@ Engineering only; no outside source is read. Not pushed: the session reviews and
   diagrams left unstamped above (`236f9823-56fb`, `64d7b2e6-81e2`, `a7538790-dcbd`, `d282955a-f81a`,
   `e14e5c78-5ab9`), and nothing else. They pass once the doc is corrected and each is stamped; until then the branch
   does not meet the rule that a failing suite is not pushed. End of the pass; not pushed.
+
+## Second part: the five diagrams (the owner: "yes, correct the five diagrams")
+
+The coordinator relayed the owner's approval to correct the five diagrams left unstamped, changing only what was
+reported wrong, with layout fixes allowed and `713638b8-497a`'s subtitle left alone; then the repository copy, the
+stamps, the generators and the suite, not pushed.
+
+- Rebase. `origin/main` fetched at `906ddf78` (14 commits past `8d0137fd`, none touching `docs/open_decisions.md`,
+  `configs/decision_status.json` or `configs/study_sheet_diagrams.json`). The generated-pages commit dropped
+  (`git rebase --onto 99807250 6e0d6a13`), then the branch rebased onto `906ddf78`. One conflict, the end of
+  `configs/documentation_registry.json` in wave 7's commit, resolved by keeping both sides; wave 7's message now says
+  "landed onto main" without the old base. The rest applied cleanly. After it the decision checker reports every
+  open decision sorted, and the diagram guard flags the same five diagrams. The 16 stamps name `e813a1f6`, a hash
+  from before the rebase; they are stamped again at the end. Next: the docs guide, then the five widgets.
+- Docs guide read (`topic.editing`, `topic.diagram`, `topic.suggestions`): a widget takes no suggestion, so the
+  corrections go in as plain edits (`draft-edit`, then `publish`), the owner having approved them. A `sinceRev` 232
+  view of the doc shows nothing changed since 232.
+- The edits drafted as exact code quotes (scratch `diagram_edits.py`) on the saved sources, rendered locally with the
+  repository's harness and looked at. Text only, except: `e14e5c78-5ab9`'s pilot box goes from dashed to solid (its
+  planted half is built and run) and gains one quiet line on its name row for the date and the timing half;
+  `a7538790-dcbd` gains a second subtitle line, and everything under it moves down 16 (a `translate` group, viewBox
+  632 to 648) because the new line otherwise sat on the protein-to-protein label (layout the edit caused). In
+  `64d7b2e6-81e2` the subtitle's second "curated" is dropped so the line keeps inside the frame.
+  Not changed, though now at odds with its corrected subtitle: `d282955a-f81a`'s stage 1 still reads "Drug targets:
+  ChEMBL, GtoPdb" and stage 6 "Drug and monogenic", while the 12 November tables carry 9.117's and 9.121's curated
+  targets and labels; that was not among what was reported wrong, so it is left for the owner. Next: the doc.
+- The doc. Each widget's edits staged with `draft-edit` (every quote matched once; no diagnostics), the two with a
+  layout risk (`64d7b2e6-81e2`, `a7538790-dcbd`) and `e14e5c78-5ab9` looked at through the connector's screenshot of
+  the draft, then each published: `e14e5c78-5ab9` pub 4, `d282955a-f81a` pub 8, `a7538790-dcbd` pub 6,
+  `236f9823-56fb` pub 12, `64d7b2e6-81e2` pub 15. Each read again after publishing (the Stop hook's condition), and
+  each source as read is byte for byte the local draft. A widget publish does not move the prose revision: the doc
+  is still at revision 232, the revision the copy was exported at.
+- The copy. The prose view and the Markdown export read again at revision 232;
+  `experiments/extract_study_sheet_reads.py` saved the five sources ("changed") and the view and export;
+  `node scripts/study_sheet/render_figures.mjs` rendered `09d_planted_checks.png`, `01_pipeline.png`,
+  `03_graph_as_built.png`, `04_graph_as_decided.png` and `01b_pipeline_as_decided.png`, each looked at;
+  `experiments/build_study_sheet_copy.py` rewrote `docs/study_sheet.md` (only its export date moves, to 5 December).
+- `configs/study_sheet_diagrams.json`: `9.153` added to what `e14e5c78-5ab9` depicts, and its title brought up to
+  date (the rerun and the pilot's planted half built and run, the timing half waiting on the v5 rebuild). The five
+  stamped at revision 232, and the 16 entries stamped earlier stamped again so that each names `a128d665`, a commit
+  on this branch, not `e813a1f6` from before the rebase. The diagram checker reports every diagram and passage
+  current; `tests/test_study_sheet_copy_current.py` and `tests/test_study_sheet_diagrams_current.py`: 74 passed.
+  Next: commit, the generators, the full suite.

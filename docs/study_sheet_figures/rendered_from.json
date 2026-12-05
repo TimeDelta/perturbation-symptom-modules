@@ -1,15 +1,15 @@
 {
   "01_pipeline": {
     "widget": "d282955a-f81a",
-    "source_sha256": "57a9368c5aadf835100dab7c56b0ca5c0f64d13b09d8562e17728046e81aa270",
-    "png_sha256": "887395a33b99c3048c390f904e17816d073e8b64094f500d4e75ba8fec7b40b5",
-    "rendered": "2026-12-03"
+    "source_sha256": "cdc6ce05d956c813fca5cd4a967c04b68581acea7f81ac4430bc8dc879c8d16f",
+    "png_sha256": "e0349255b2b293aefa1490c829506171eb0d6268792351acb2a765611bd9241b",
+    "rendered": "2026-12-05"
   },
   "01b_pipeline_as_decided": {
     "widget": "64d7b2e6-81e2",
-    "source_sha256": "885cd12e2e76c94f330824a7525964f88c2eff43e05d01f1944969efd1b49bb3",
-    "png_sha256": "d15e90cbae0971c4c156a19ef976b07f9b611729c51174122e3a71ed700241a4",
-    "rendered": "2026-12-03"
+    "source_sha256": "f6f13b8ae7a503b8f699b6004baeb55c36ca83c9154c74c89b6370dad1b3ca12",
+    "png_sha256": "41723c2015e5ef20e0bec71d028f490f77478af0b44bbdd2f4db3bc59176d7e6",
+    "rendered": "2026-12-05"
   },
   "02_fit_and_test": {
     "widget": "2d0e94ac-2bbc",
@@ -19,15 +19,15 @@
   },
   "03_graph_as_built": {
     "widget": "a7538790-dcbd",
-    "source_sha256": "3cc74b0c359919ecbc4ad66436ba135c5c866f2851b72a94dc2d783525f393a6",
-    "png_sha256": "e7d75ab18295efe1958565ef6f8f1f77fadbbf801bd1f0bd43700ffc396670ca",
-    "rendered": "2026-12-03"
+    "source_sha256": "ca70256406d9aae4aa82f648aae110329a6b229f57bb1a4ef2872abf273500f1",
+    "png_sha256": "382290ec1c162dcfea8fbd13c9124f6397c214b694014d393f817f4e8c233256",
+    "rendered": "2026-12-05"
   },
   "04_graph_as_decided": {
     "widget": "236f9823-56fb",
-    "source_sha256": "e90de1a8ff22472c36509e62b026c70495e22b91937d9142230e5df5c922fa5d",
-    "png_sha256": "375fbcd77b123ddb63c46718a22d41fe4736a8e1d605535a94d17baf6f4e25da",
-    "rendered": "2026-12-03"
+    "source_sha256": "e8a2e8be3d31ff3ae4f416245f1e4cdf9a4721ec8ae5f2552b128963d3343cda",
+    "png_sha256": "6a8d576028426dec590411697895d55aa58444f6e6e0b6e457096feae3cb8d9f",
+    "rendered": "2026-12-05"
   },
   "04b_drug_exposure_as_decided": {
     "widget": "a644aab5-1739",
@@ -91,9 +91,9 @@
   },
   "09d_planted_checks": {
     "widget": "e14e5c78-5ab9",
-    "source_sha256": "f5ea508ce5d09bbe06749067c9766256abd0114edd7c32fb4dcf86ba00f3534b",
-    "png_sha256": "d6998477b4e50b795d6f05c97da06ebe739448d3073346cc5387b1910a162ca6",
-    "rendered": "2026-12-04"
+    "source_sha256": "62e11480a335b07d1d37689947c98f5d6d8015ba2f3a85d085d2c1dfaf015f56",
+    "png_sha256": "64da561a9504f07c274f350d2c4a99093f64e205820ffb1af96cf9db7231cc26",
+    "rendered": "2026-12-05"
   },
   "10_curated_modules": {
     "widget": "680a4e54-9f5d",
