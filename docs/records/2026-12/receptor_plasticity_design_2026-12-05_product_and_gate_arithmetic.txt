@@ -55,3 +55,31 @@ closed-loop exponent 0.1865; open-loop kappa 0.2292; adapted signalling 0.270
 6. Other sizes
   Green and Stiles 1986, beta-receptors 233 to 190 fmol/mg: -18.5%
   agonist deficit of 0.8 with amount lowered by 0.4: product -0.88, sum -1.20 (below the floor)
+
+7. Number with affinity state (Samaha et al. 2007, as quoted in the item 11 record; one laboratory)
+  number x1.2, share in the high-affinity state x2.0: effective amount x2.40; signalling at 80% blockade -0.52, at 60% -0.04; above rest below a blockade of 0.58
+  number x1.4, share in the high-affinity state x2.6: effective amount x3.64; signalling at 80% blockade -0.27, at 60% +0.46; above rest below a blockade of 0.73
+
+8. Headroom (amendment item 37g: D2 headroom 8.1, bounds 3.8 and 11.5): the ceiling when the amount is 1 + a
+  a=0.20: ceiling (1 + a)(1 + H) - 1 = 9.9 at H = 8.1 (4.8 at 3.8, 14.0 at 11.5)
+  a=0.35: ceiling (1 + a)(1 + H) - 1 = 11.3 at H = 8.1 (5.5 at 3.8, 15.9 at 11.5)
+  a=0.40: ceiling (1 + a)(1 + H) - 1 = 11.7 at H = 8.1 (5.7 at 3.8, 16.5 at 11.5)
+
+9. Three ways to apply an amount 1 + a = 1.35 to a receptor whose other inputs sum to x (deviation from rest)
+x	added edge (x + a)	row gain ((1 + a) x)	product ((1 + a)(1 + x) - 1)
+-1.00	-0.650	-1.350	-1.000
+-0.80	-0.450	-1.080	-0.730
+-0.60	-0.250	-0.810	-0.460
+-0.26	+0.090	-0.351	-0.001
++0.00	+0.350	+0.000	+0.350
++0.50	+0.850	+0.675	+1.025
+  the product is the added edge plus a times x; the row gain alone is zero at x = 0, so it shows no rebound
+
+10. Share of an adaptation complete at a trial endpoint, D2 time constant 8.0 to 8.5 d
+  day 1: 0.118 to 0.111
+  day 3: 0.313 to 0.297
+  day 7: 0.583 to 0.561
+  day 14: 0.826 to 0.807
+  day 28: 0.970 to 0.963
+  day 42: 0.995 to 0.993
+  day 56: 0.999 to 0.999

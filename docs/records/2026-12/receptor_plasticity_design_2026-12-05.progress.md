@@ -319,3 +319,27 @@ Model: Fable 5.2 (claude-fable-5-2). Worktree `agent-a500ee98123344dfd`. Saved p
   disputed, uncoupling best supported); Tadokoro 2012 full text (it did NOT measure occupancy -- the stopped pass's
   "aripiprazole occupied D2 without raising it" overstates; the depletion/denervation studies are the clean evidence
   that signalling, not occupancy, drives D2 number).
+
+## Step 17 (RESUMED on Fable 5.2, 5 December 2026, third pass; the owner: "resume item 12")
+- Read first: this log whole, the record through 2.7, both script outputs, the item 11 record on `main`
+  (sections 0, 4.2-4.3, 5, 6.3-6.5, 7, 8, 9, 10), item 12 of the queue, amendment items 37f, 37g and 40, rows 9.118,
+  9.153, 9.157, 9.158 and the review points of 9.81.
+- A classifier stopped one turn during this reading (after the rows were printed, before anything was written). The
+  model is still Fable 5.2, so this is not a fallback; logged and carried on. Nothing was lost.
+- Next: section 3 (the three designs), then 4.
+
+## Step 18 (sections 3 and 4 written)
+- Arithmetic script extended (parts 7-10: number x affinity state; the ceiling under a raised amount; added edge v
+  row gain v product; share of a step complete by day) and its `.txt` regenerated.
+- Section 3: the three designs, each with needs, parameters and fit to the acute/adapted/lowered families, and a
+  side-by-side table. New points found while writing, not in the earlier passes' leads: (i) a gain on the rows into
+  a node of a DEVIATION field is not the product: it gives (1+a)x, which is 0 at zero exposure (no rebound) and
+  -1.08 at 80% blockade (deeper, below the floor); the product is the added edge PLUS the row gain, a x; (ii) the
+  two-pass gate reads the acute state, so the exponent that reproduces a measured rise is the directly measured one
+  (0.19), not the self-consistent loop's (0.23), which overshoots to 1.45; (iii) design 3 is the natural form for the
+  binding-driven, non-homeostatic cases (5-HT2A internalisation; transporters), not empty.
+- The first pass's reading of Tadokoro 2012 ("aripiprazole occupied D2...") is corrected inside section 3.3.
+- Section 4: product v sum, what the sum gets wrong, what the product needs, the coordinate (37f (2)'s floor at -1 is
+  a fractional floor; the item 11 record's exactness is in logarithms; both cannot hold at one node), and the
+  arithmetic with the affinity state (2.4- to 3.6-fold; crossing at 58-73% blockade; one laboratory).
+- Next: commit; then sections 5 and 6.
