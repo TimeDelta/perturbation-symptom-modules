@@ -178,3 +178,8 @@ stamps, the generators and the suite, not pushed.
   on this branch, not `e813a1f6` from before the rebase. The diagram checker reports every diagram and passage
   current; `tests/test_study_sheet_copy_current.py` and `tests/test_study_sheet_diagrams_current.py`: 74 passed.
   Next: commit, the generators, the full suite.
+- Committed: `8b39f4fd` (the five diagrams' sources, figures, copy, registry and stamps, and this log), `13b8b6f2` (the
+  regenerated pages: status, decision history at 373 versions, amendment history, registered core, file index, docs
+  index).
+- Full suite at `13b8b6f2` (`set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`, 7 min 47 s):
+  3285 passed, 51 skipped, no failure. End of the pass; not pushed.
