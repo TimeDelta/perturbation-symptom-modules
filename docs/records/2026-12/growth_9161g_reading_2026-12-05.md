@@ -96,7 +96,7 @@ What the page shows, family by family:
   is not reassuring).
 
 **n over R alone** is on the page only where a rule falls back: the near-copy rows above, and the `no_decrease` rule
-at c = 0.9, where it recovers 0.03 of 8. The probe runs it everywhere (section 5): 6.08 / 1.75 / 0.03 in World 1.
+at c = 0.9, where it recovers 0.03 of 8. The probe runs it everywhere (section 5): 6.08 / 2.89 / 0.03 in World 1 at c = 0 / 0.5 / 0.9.
 It is the right correction for copies and the wrong one for shared factors.
 
 **The resamples, where the joined rule and (g) do differ in World 1.** A bootstrap resample of the columns holds
@@ -113,7 +113,7 @@ Two readings follow, both inference from these counts. First, **the adopted (g) 
 bootstrap of the columns**: on every resample it runs to its limit and removes 12 components, at c = 0 as well, where
 it removes none on the world itself. Any stability check by resampling perturbations (9.158 (12) leaves the form of
 that check open) would measure this artefact. Second, the joined rule's agreement at c > 0 is the agreement of its
-fallback, n / R_0 with the shared factors charged to the columns, which recovers little (1.75 and 0.03 on the worlds
+fallback, n / R_0 with the shared factors charged to the columns, which recovers little (2.89 and 0.03 on the worlds
 themselves in the probe); it is agreement among mostly empty answers, and says nothing about the stability of
 modules grown on a residual, which the 4 December reading asked for and which is still not measured on the page.
 
@@ -187,3 +187,145 @@ means anything (section 4).
 7. **What the joined rule repairs in (g)**, for the other side of the ledger: with copies alone (g) recovers 2.96
    against the joined rule's 5.19 and grows 32.7 false modules against 0.1; and on every bootstrap resample (g) runs
    to 12 removals (section 1).
+
+## 4. What the result rests on, and what it does not show
+
+The page's "left out" list, item by item where it bears on the rule, with what each limit leaves open. Numbers
+marked "the probe" are this pass's (section 5 describes the probe).
+
+1. **Synthetic worlds only; R is not measured on the project's own profiles, which do not exist yet.** This leaves
+   open whether the rule would ever act on real profiles, and the probe makes the gap wider than the 4 December
+   reading took it to be. That reading expected R on the real profiles to say which fault they have. But R's
+   reference is independent Gaussian entries, and in World 2, the one family whose profiles come from propagation as
+   the project's will, R_0 is 0.00001 to 0.022 (the page and the probe): the median pair of nodes is about fifty
+   to a hundred thousand times less alike than the reference says unrelated nodes should be. The probe measured why,
+   as far as three numbers go: 0.43 to 0.53 of the profile entries are exactly zero (the reach rule); the entries
+   are heavy-tailed (on the scaled response x that the head reads, R_0 is 0.014 to 0.78); and unrelated nodes share
+   fewer perturbations than chance (against a reference made by permuting each node's own entries across the columns,
+   R is 0.19 to 0.51). R also falls as the coupling rises (kappa 4: 0.00001 to 0.00035). So an R far below 1 on the
+   project's profiles would not mean their columns are independent; it would mean the reference does not describe
+   them. **What R is measured against on propagation profiles has to be settled before any rule keyed to R is
+   relied on there**, and it is tied to an item 9.158 still lists as open, which representation of the response
+   forms a profile.
+2. **World 2 has no near-copy perturbations.** Left open: whether the rule sees copies where R starts near zero. The
+   probe repeated every World 2 training column four times. R_0 becomes 0.00004 to 0.087, the joined rule (and the
+   probe's composed rule) is within its threshold in 18 of 18 worlds and does nothing, and the floor at n = 4 P does
+   real harm: 2.11 of 8 recovered against 4.06 on the distinct columns (fewer in 15 of 18, more in none), precision
+   0.39 against 0.63 (lower in 18 of 18), largest module 67 against 21. **In the propagation world the fault the
+   follow-up is about is present and costly, and the rule is blind to it.** A reference taken from the profiles
+   themselves does not rescue it as tried: the permuted-reference ratio falls under copies (0.008 to 0.43) where it
+   should rise fourfold. No arm of the page and no rule in the probe handles this case.
+3. **Exact copies, not copies that carry noise of their own.** Left open: whether n / R counts columns rightly when
+   columns are correlated without being identical, as the responses to compounds of one class would be. The probe's
+   class-correlated worlds (blocks of 4, correlation rho with the block's first column) say it does where the columns
+   are otherwise independent: R_0 is 1.48, 2.11 and 3.25 at rho 0.5, 0.7 and 0.9 against the derived 1.47, 2.10 and
+   3.20, removal does not bring it to 1.25, and the fallback recovers 6.81, 6.56 and 5.59 with 0.1 false modules
+   against the floor alone's 7.00, 7.07 and 6.52 with 1.3, 6.0 and 14.5 (section 5). Still open: classes of unequal
+   size; copies in World 2; and compounds of one class that also move the same nodes, where the column correlation
+   and the node structure are one fact and not two.
+4. **Centroid admission only; `min_to_members` is not run with the rule.** 9.161 (i) keeps min-to-members as an arm
+   until one admission rule is chosen before the held-out evaluation. Removal changes the similarity every admission
+   rule reads and n / R changes the floor both use, and the 4 December reading found min-to-members growing 41 to 52
+   small false modules a world under shared factors. Left open: if the one option chosen under (i) is
+   min-to-members, the correction has never been run with it.
+5. **No pruning.** 9.161 (h) dropped it, so this is the design and not a gap. What it leaves is the count: every arm
+   hands the head what growth leaves, 78 modules a world in World 2 under `local_peaks` and 255 under `every_node`,
+   about 65 single nodes a world in World 1, and the rule changes none of that.
+6. **"Keeping the components whose removal lowered R before the rule falls back, with the floor at n over the
+   residual's R, is not run."** This is the other reading of the row's words, and it is the one the page's own
+   failure asks for. With copies and shared factors together R falls under removal to the copies' level and stops
+   there (the page, seed 0, noise 1, n = 300, c = 0.5: 17.2, 15.3, 12.7, 9.6, 7.1, then 4.31, 4.36, ...; with copies
+   alone it never falls: 4.04, 4.09, ... 4.58). The probe ran it (section 5).
+7. **Modules are formed once from fixed profiles.** Under 9.158 (1) the profiles are a moving average and modules are
+   re-formed each epoch, so the rule's decision (how many components, which column count) is taken again each epoch.
+   Left open: whether that decision is steady from epoch to epoch or flips between branches near a threshold, which
+   would move every module at once. Nothing on the page bears on it.
+8. **One column per perturbation, not 9.158 (5)'s weighted columns.** Under (5) a compound's columns are the states
+   behind its winning symptom logits, weighted so that the compound counts once in total, and (10) records that n is
+   then the number of columns. Several states of one compound are near-copy columns by construction (inference; not
+   run), so the fault the follow-up addresses is expected in the design and not only possible, once 37f's encoder
+   gives a compound more than one column. R as built is unweighted; how the weights enter R and n is not defined.
+9. **The resamples.** Drawn with replacement, they hold repeated columns (R_0 about 2), so on the page they test the
+   rules' behaviour on copies and not the stability of the modules (section 1). Left open: 9.158 (12)'s stability
+   test needs a resampling that the correction does not read as a fault, or a correction that handles it.
+10. **Seeds 0 to 2, five shared factors of equal strength, largest removal 12.** The page's worlds are the seeds on
+    which 1.25 was set (the 4 December reading tested removal alone on seeds 3 to 5; the page has no fresh seeds).
+    Every World 1 world has exactly five factors, all strong enough for R to drop from 4 or more to about 1 at the
+    fifth. Left open: more factors than the largest removal, where the joined rule would fall back to n / R_0 with
+    the factors charged to the columns (the row that recovers 0.03); and weak or unequal factors, whose removal
+    lowers R gradually and gives the threshold a real decision to take.
+
+## 5. The probe: n over R alone, the other reading of the row, and columns that are not exact copies
+
+Everything in this section is the probe's (measured on 5 December 2026 at `587d0c29`, seeds 0 to 2, and at
+`76ca4a39`, seeds 3 to 5; the check's code is `70521085`'s at both), `local_peaks` seeds, centroid admission, one
+growth per world. The probe regrows the floor alone, (g) and the joined rule and gets the page's arms in every world
+(recovered, modules, largest module and false modules equal in 567 of 567 world-arms), so its other rules differ from
+the page's only in the decision taken.
+
+Two rules are added:
+
+- **n over R alone** (`n_over_r_alone`): never removes; the floor's column count is n / R_0 when R_0 is above 1.25.
+- **The composed rule** (`composed`), this pass's wording of the reading the page lists as not run, with the one
+  threshold T = 1.25 used twice. Within T at R_0, nothing is done. Otherwise the fewest components k are removed
+  that bring R_k within a factor T of the lowest R any removal up to 12 reaches; then the floor's column count is n
+  if R_k is at most T, and (n − k) / R_k if it is not. Where removal reaches about 1 this is (g); where removal
+  lowers nothing, k is 0 and it is n / R_0; where removal lowers R to a level above T, both are applied. **How it was
+  set, so the test can be read for what it is:** it was worded after this pass had read the page's R_k on seeds 0 to
+  2 and before any growth under it was run; nothing in it was changed after its first run. Seeds 3 to 5 were built
+  afterwards.
+
+One kind of world is added, **class-correlated columns**: World 1 with its n columns in blocks of 4, each column
+after a block's first replaced by rho times the first plus √(1 − rho²) times itself. No column is a copy; a pair of
+unrelated nodes then sees n / (1 + 1.5 rho² + 1.5 rho⁴) independent columns (derivation: n² over the sum of the
+squared column correlations).
+
+Mean recovered of 8, precision, false modules a world; seeds 0 to 2; 36 worlds a row in World 1 and 27 elsewhere:
+
+| family | floor alone | removal alone, (g) | the joined rule | n over R alone | the composed rule |
+|---|---|---|---|---|---|
+| World 1, c = 0 | 6.08, 0.96, 0.1 | 6.08, 0.96, 0.1 | 6.08, 0.96, 0.1 | 6.08, 0.96, 0.1 | 6.08, 0.96, 0.1 |
+| World 1, c = 0.5 | 2.11, 0.45, 14.5 | 6.25, 0.96, 0.4 | 6.25, 0.96, 0.4 | 2.89, 0.97, 0.1 | 6.25, 0.96, 0.4 |
+| World 1, c = 0.9 | 0.83, 0.23, 13.4 | 6.22, 0.94, 0.2 | 6.22, 0.94, 0.2 | 0.03, 0.97, 0.0 | 6.22, 0.94, 0.2 |
+| exact copies, c = 0 | 6.15, 0.80, 23.7 | 2.96, 0.75, 32.7 | 5.19, 0.97, 0.1 | 5.19, 0.97, 0.1 | 5.19, 0.97, 0.1 |
+| exact copies, c = 0.5 | 1.07, 0.20, 14.4 | 3.33, 0.68, 33.0 | 2.33, 0.99, 0.1 | 2.33, 0.99, 0.1 | **5.07, 0.97, 0.3** |
+| exact copies, c = 0.9 | 0.11, 0.07, 3.7 | 4.26, 0.68, 32.1 | 0.00, 1.00, 0.0 | 0.00, 1.00, 0.0 | **5.00, 0.99, 0.2** |
+| class-correlated, rho 0.5, c = 0 | 7.00, 0.96, 1.3 | **3.07**, 0.96, 1.2 | 6.81, 0.98, 0.1 | 6.81, 0.98, 0.1 | 6.81, 0.98, 0.1 |
+| class-correlated, rho 0.7, c = 0 | 7.07, 0.94, 6.0 | **3.96**, 0.94, 6.6 | 6.56, 0.99, 0.1 | 6.56, 0.99, 0.1 | 6.56, 0.99, 0.1 |
+| class-correlated, rho 0.9, c = 0 | 6.52, 0.86, 14.5 | **3.74**, 0.85, 22.2 | 5.59, 0.98, 0.1 | 5.59, 0.98, 0.1 | 5.59, 0.98, 0.1 |
+| class-correlated, rho 0.5, c = 0.5 | 1.56, 0.28, 15.0 | 4.11, 0.91, 1.5 | 3.00, 0.97, 0.0 | 3.00, 0.97, 0.0 | **6.59, 0.97, 0.1** |
+| class-correlated, rho 0.7, c = 0.5 | 1.37, 0.27, 15.4 | 4.78, 0.87, 6.8 | 2.89, 0.97, 0.0 | 2.89, 0.97, 0.0 | **6.22, 0.98, 0.1** |
+| class-correlated, rho 0.9, c = 0.5 | 1.22, 0.24, 14.8 | 4.56, 0.78, 22.7 | 2.74, 0.96, 0.0 | 2.74, 0.96, 0.0 | **5.52, 0.98, 0.1** |
+
+What the probe shows on seeds 0 to 2:
+
+- **n over R alone** is the floor alone under independent columns, the right correction under copies or
+  class-correlated columns, and the wrong one under shared factors: 2.89 and 0.03 of 8 at c = 0.5 and 0.9 against
+  6.25 and 6.22 (fewer than the joined rule in 26 and 32 of 36 worlds). It cures the giant module (largest 5.8 and
+  1.5 nodes) by a floor so high that almost nothing joins. This answers the comparison asked for: each half alone
+  fails in the other half's family, and the joined rule as built is each half in its own family.
+- **Removal alone, the adopted (g), is harmful wherever R is high for a reason other than shared factors**, not
+  merely unrepaired there. With columns correlated in blocks and no shared factor at all it removes 12 components in
+  81 of 81 worlds and recovers 3.07, 3.96 and 3.74 where doing nothing recovers 7.00, 7.07 and 6.52. At rho 0.5 the
+  fault it is reacting to is mild (R_0 1.48; the floor alone grows 1.3 false modules a world) and its reaction costs
+  3.9 modules.
+- **The composed rule equals the joined rule wherever the joined rule works and repairs the two families where it
+  fails.** It takes the same decision as the joined rule in 108 of 108 World 1 worlds and in all 108 single-fault
+  copy and class-correlated worlds (27 exact-copy worlds at c = 0 and 81 class-correlated at c = 0). With both faults
+  it removes 3 to 5 components and then counts the columns from the residual's R: 5.07 and 5.00 with exact copies
+  (the joined rule 2.33 and 0.00; never fewer than the joined rule in any of the 54 worlds, more in 39), which is
+  what copies alone allow (5.19 at c = 0), and 6.59, 6.22 and 5.52 with class-correlated columns (the joined rule
+  3.00, 2.89, 2.74; more in 62 of 81, fewer in none), which is what class correlation alone allows (6.81, 6.56,
+  5.59). Precision is 0.97 to 0.99 and false modules 0.1 to 0.3 a world throughout. Against (g) it recovers more in
+  every mixed family (+0.74 to +2.48) without (g)'s 1.5 to 33 false modules.
+- **Its column count is close and errs low.** With exact copies it is 0.95 to 1.00 of the distinct columns at c = 0
+  and 0.64 to 0.98 (means 0.84 and 0.87) at c = 0.5 and 0.9, the low end at n = 100, where the residual's R after
+  five removals is about 5 and not 4. With class-correlated columns at c = 0.5 it is 0.65, 0.46 and 0.28 of n against
+  the derived 0.68, 0.48 and 0.31.
+- **On the page's own resamples it gives the first measure of modules grown on a residual.** On World 1's resamples
+  it removes 4 or 5 components and then uses about n / 2 columns (179 of 180 resamples at c = 0.5, 180 of 180 at
+  c = 0.9; none removed at c = 0). Resample agreement, modules / planted: 0.71 / 0.71, 0.67 / 0.69 and 0.70 / 0.70 at
+  c = 0, 0.5 and 0.9, level across c, where (g) gives 0.28 to 0.38 / 0.41 to 0.56 and the floor alone 0.49 to 0.65 /
+  0.50 to 0.73 (the page).
+- **In World 2 it is as silent as the joined rule**, with and without copied columns (section 4, point 2). The
+  composed rule answers the mixed case in World 1; it does not answer World 2.
