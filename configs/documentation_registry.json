@@ -1687,6 +1687,17 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-05.md"
     },
+    "docs/records/2026-12/ion_currency_constants_buffering_2026-12-05.md": {
+      "class": "record",
+      "recorded": "2026-12-05",
+      "what": "the Fable literature pass of decision 9.114 on the four ion currency nodes (Ca2+, Na+, K+, Cl-): resting cytosolic concentrations, buffering capacities, regulation constants outside BRENDA for the targets the row names, and elasticities at the physiological concentration computed from them; no graph opened; 41 proposed bibliography entries not yet built"
+    },
+    "docs/records/2026-12/ion_currency_constants_buffering_2026-12-05.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-05",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/ion_currency_constants_buffering_2026-12-05.md"
+    },
     "docs/generated/build_exclusions.md": {
       "class": "generated",
       "generator": "experiments/report_build_exclusions.py",
