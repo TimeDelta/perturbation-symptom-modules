@@ -12,6 +12,7 @@ import pandas as pd
 import pytest
 
 from experiments.build_neuronal_graph_variant import attach_expression_after_the_last_gene_node
+from experiments.set_aside_predating_graphs import EXPRESSION_COLUMN, graph_predates_region_rule, node_columns
 from mechanistic_pathway_learning.graph.build_physiology_graph import (
     DEFAULT_GTEX_MEDIAN_TPM_PATH,
     DEFAULT_HPA_BRAIN_REGION_PATH,
@@ -219,26 +220,37 @@ def test_no_stage_adds_a_node_after_the_values_are_attached() -> None:
     assert len(attachment) == 1 and layers and max(layers) < attachment[0], assigned
 
 
-def test_no_gene_node_of_a_built_graph_on_disk_lacks_a_value_its_expression_table_holds() -> None:
-    """A guard on the graphs the rebuild writes. It fails on a graph built before item 37b's rebuild (the build of
-    12 November 2026 held 182 such gene nodes, and no hpa_brain_region_max column), which the rebuild's skip rule would
-    otherwise keep: delete the graph directories and rerun scripts/rebuild_data_layer.sh. The cell-class column is
-    checked by the fixture test above; reading its table needs the brain atlas files."""
-    processed = REPOSITORY_ROOT / "data" / "processed"
-    graphs = sorted(path.parent for path in processed.glob("graph*/nodes.parquet"))
-    if not graphs or not (REPOSITORY_ROOT / DEFAULT_GTEX_MEDIAN_TPM_PATH).exists():
-        pytest.skip(f"no built graph and GTEx file on disk ({processed})")  # a file that is there but will not read fails, not skips
+PROCESSED = REPOSITORY_ROOT / "data" / "processed"
+BUILT_GRAPHS = sorted(path.parent for path in PROCESSED.glob("graph*/nodes.parquet"))
+
+
+@pytest.fixture(scope="module")
+def expression_tables_on_disk() -> ExpressionTables:
+    """The pinned expression tables, read once for every built graph checked; skipped when the GTEx file is absent (a
+    file that is there but will not read fails, not skips)."""
+    if not (REPOSITORY_ROOT / DEFAULT_GTEX_MEDIAN_TPM_PATH).exists():
+        pytest.skip(f"the GTEx file is not on disk ({DEFAULT_GTEX_MEDIAN_TPM_PATH})")
     hpa_path = REPOSITORY_ROOT / DEFAULT_HPA_BRAIN_REGION_PATH
-    read = load_expression_tables(REPOSITORY_ROOT / DEFAULT_GTEX_MEDIAN_TPM_PATH, hpa_path if hpa_path.exists() else None)
-    failures, checked = {}, 0
-    for graph in graphs:
-        nodes = pd.read_parquet(graph / "nodes.parquet")
-        if "brain_expression_known" not in nodes.columns:
-            continue  # the slice lineage carries no expression columns
-        checked += 1
-        missing = {column: genes for column, genes in gene_nodes_missing_expression(nodes, read).items() if genes}
-        if missing:
-            failures[graph.name] = {column: f"{len(genes)}, among them {genes[:5]}" for column, genes in missing.items()}
-    if not checked:
-        pytest.skip("no built graph on disk carries expression columns")
-    assert not failures, f"gene nodes carry no value although their expression table holds one: {failures}"
+    return load_expression_tables(REPOSITORY_ROOT / DEFAULT_GTEX_MEDIAN_TPM_PATH, hpa_path if hpa_path.exists() else None)
+
+
+@pytest.mark.parametrize("graph", BUILT_GRAPHS or [None], ids=lambda graph: graph.name if graph is not None else "no-graph-on-disk")
+def test_no_gene_node_of_a_built_graph_on_disk_lacks_a_value_its_expression_table_holds(graph: Path | None, request) -> None:
+    """A guard on the graphs the rebuild writes, one case per graph directory on disk. A graph built before item 37b's
+    rebuild has no hpa_brain_region_max column (the build of 12 November 2026 also held 182 gene nodes without a GTEx
+    value): it is skipped, not failed, because scripts/rebuild_data_layer.sh no longer keeps it but sets it aside in
+    data/processed/predates_region_rule and builds it again (experiments/set_aside_predating_graphs.py), so it says
+    nothing about the current build. The slice lineage carries no expression columns and is skipped too. The cell-class
+    column is checked by the fixture test above; reading its table needs the brain atlas files."""
+    if graph is None:
+        pytest.skip(f"no built graph on disk ({PROCESSED})")
+    if EXPRESSION_COLUMN not in node_columns(graph / "nodes.parquet"):
+        pytest.skip(f"{graph.name}: the slice lineage carries no expression columns")
+    if graph_predates_region_rule(graph / "nodes.parquet"):
+        pytest.skip(f"{graph.name} predates amendment item 37b (its nodes have no {HPA_BRAIN_REGION_NODE_COLUMN}): it was built "
+                    "under the rule before the region rule, and the next run of scripts/rebuild_data_layer.sh sets it aside in "
+                    "data/processed/predates_region_rule and builds it again")
+    read = request.getfixturevalue("expression_tables_on_disk")
+    nodes = pd.read_parquet(graph / "nodes.parquet")
+    missing = {column: f"{len(genes)}, among them {genes[:5]}" for column, genes in gene_nodes_missing_expression(nodes, read).items() if genes}
+    assert not missing, f"{graph.name}: gene nodes carry no value although their expression table holds one: {missing}"

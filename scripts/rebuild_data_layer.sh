@@ -4,7 +4,9 @@
 # data/raw, data/processed and runs/ are not in git, so a new container starts with none of them. This is the chain
 # that was run on 10 October 2026 to get the confirmatory inputs back, with the commands the documents left out
 # (docs/data_layer_rebuild.md gives what each step reproduced and what it did not). Every step is skipped when its
-# output exists, so the script can be rerun after a stop. Run it from the repository root:
+# output exists, so the script can be rerun after a stop. The one exception, since 5 December 2026, is an output
+# that predates amendment item 37b's region rule, which step() below sets aside and builds again. Run it from the
+# repository root:
 #
 #   bash scripts/rebuild_data_layer.sh            # graphs, evidence tables, label selections, drug entry nodes, and the
 #                                                   # evidence sources that record absences (trial arms, FAERS, IMPC)
@@ -58,7 +60,8 @@ log_directory="$processed/rebuild_logs"
 mkdir -p "$log_directory"
 
 # The preflight (experiments/check_rebuild_inputs.py): lists the step outputs that already exist and so will be
-# skipped, and refuses to start when one of them is older than a table that builds it. Both traps have cost a build:
+# skipped (and the graphs among them that predate item 37b's region rule, which step() sets aside and rebuilds), and
+# refuses to start when one of them is older than a table that builds it. Both traps have cost a build:
 # decision 9.106 records that an unasked build of 20 October 2026 wrote the directory names the real v5 will write, so
 # a rebuild on that disk keeps its graphs; and the derived BRENDA table feeds build_neuronal_graph_variant.py, so
 # regenerating it after a neuronal graph is built leaves that graph describing the old table while the skip rule keeps
@@ -74,6 +77,15 @@ step() {
   # step OUTPUT_PATH DESCRIPTION COMMAND...   runs the command unless OUTPUT_PATH exists
   local output_path="$1" description="$2"
   shift 2
+  # Since 5 December 2026 an existing output under data/processed is first checked for amendment item 37b's region
+  # rule: a graph whose nodes carry brain_expression_known but not hpa_brain_region_max was built before it, and an
+  # output built from a graph set aside for that reason is stale with it. Such an output is moved to
+  # $processed/predates_region_rule (kept, not deleted: it is the "before" of experiments/compare_expression_rebuild.py)
+  # and the step builds it again; anything else is kept as before. experiments/set_aside_predating_graphs.py has the rules.
+  if [ -e "$output_path" ] && [ "${output_path#"$processed"/}" != "$output_path" ]; then
+    python experiments/set_aside_predating_graphs.py --processed-dir "$processed" "$output_path" -- "$@" \
+      || { echo "FAILED   the region-rule check of $description ($output_path); see above" >&2; exit 1; }
+  fi
   if [ -e "$output_path" ]; then
     echo "present  $description ($output_path)"
     return 0

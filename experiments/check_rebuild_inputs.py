@@ -36,6 +36,12 @@ Commits, not modification times, because on a fresh clone every tracked file car
 modification-time comparison between two tracked files says nothing. In a shallow clone the table's last commit may lie
 beyond the clone's boundary, so the comparison is not made there and the script says so.
 
+**A graph built before amendment item 37b's region rule is not skipped.** Since 5 December 2026 step() in the rebuild
+script sets aside a graph whose nodes carry brain_expression_known but not hpa_brain_region_max, and every output built
+from it, and builds them again (experiments/set_aside_predating_graphs.py). This script lists those graphs apart from the
+outputs that will be skipped, so its count of what is kept stays true; which other outputs follow them is decided as the
+rebuild runs, from the commands that name them.
+
 What it does not do: it does not check that an input's *contents* are current, only its modification time, so a table
 edited and restored looks unchanged. On a fresh clone every tracked file carries the checkout time, which is earlier
 than anything built afterwards, so the comparison is only ever triggered by a regeneration during or after a build,
@@ -52,6 +58,8 @@ import ast
 import re
 import subprocess
 from pathlib import Path
+
+from experiments.set_aside_predating_graphs import SET_ASIDE_DIRECTORY, graph_directory_of, graph_predates_region_rule
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 REBUILD_SCRIPT = REPOSITORY_ROOT / "scripts" / "rebuild_data_layer.sh"
@@ -239,6 +247,14 @@ def stale_outputs(root: Path = REPOSITORY_ROOT) -> list[tuple[str, str]]:
     return stale
 
 
+def predating_graphs(existing: list[str], root: Path = REPOSITORY_ROOT) -> list[str]:
+    """The existing step outputs that are a graph's nodes.parquet built before item 37b's region rule, which the rebuild
+    does not skip (module docstring)."""
+    processed = root / SHELL_VARIABLES["processed"]
+    return [output for output in existing
+            if graph_directory_of(root / output, processed) is not None and graph_predates_region_rule(root / output)]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--quiet", action="store_true", help="print the failures only, for a call from the rebuild script")
@@ -246,14 +262,22 @@ def main() -> None:
 
     outputs = step_outputs(REBUILD_SCRIPT.read_text())
     resolved, dynamic = resolved_and_dynamic(outputs)
-    present = [output for output in resolved if (REPOSITORY_ROOT / output).exists()]
+    existing = [output for output in resolved if (REPOSITORY_ROOT / output).exists()]
+    predating = predating_graphs(existing)
+    present = [output for output in existing if output not in predating]
     if not arguments.quiet:
         print(f"{len(outputs)} steps, of which {len(resolved)} have a path this check can resolve: "
               f"{len(present)} of those already exist and would be SKIPPED, {len(resolved) - len(present)} would be built")
         for output in present:
             print(f"   skipped  {output}")
-        if not present:
+        if not existing:
             print("   (none of the resolvable outputs exists: this is a clean rebuild)")
+        if predating:
+            print(f"{len(predating)} existing graphs predate amendment item 37b's region rule (no hpa_brain_region_max); "
+                  f"the rebuild sets each aside in {SHELL_VARIABLES['processed']}/{SET_ASIDE_DIRECTORY} and builds it again, "
+                  "with the outputs built from it:")
+            for output in predating:
+                print(f"   rebuilt  {output}")
         if dynamic:
             print(f"{len(dynamic)} steps build their output path at run time and are NOT checked here:")
             for output in dynamic:

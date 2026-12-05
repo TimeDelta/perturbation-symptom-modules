@@ -1,0 +1,58 @@
+# Held branches made ready to land: progress log
+
+Engineering pass (not research), started 5 December 2026 on Opus 5.5, in the worktree
+`.claude/worktrees/agent-a7a547fe019adf3ca`. Brief: make the two branches held for the owner's rulings ready to land
+the moment those come, by merging `origin/main` into each on a new local branch, registering their drafts, and running
+the generators and the full suite. Commits are local; nothing is pushed. No open question of either branch is settled
+here.
+
+- A. `item37b-region-rule-build` (head `01a4a9c`) -> `item37b-ready`.
+- B. `humangem-v211-adjudicated` (head `ac43b9b`) -> `humangem-v211-ready`.
+
+## Log
+
+- Step 1 (5 December 2026). `git fetch`; `origin/main` at `1fa8e83`; the clone is not shallow.
+  `bash scripts/resume_jobs.sh --status`: 0 active jobs, so no script is being run by a job. Branch A is one commit
+  ahead of `origin/main` (`01a4a9c`); branch B is six (`a987ef1` .. `ac43b9b`, including a merge of main at `cf7d65e`).
+  Created `item37b-ready` from `01a4a9c` and merged `origin/main` with `--no-edit`: no conflict (merge commit
+  `0db8fa0`). Next: register this log and `docs/drafts/item37b_region_rule_build.progress.md`; read the stale-graph
+  test and the rebuild's skip rule.
+- Step 2 (A). Read the data test (`tests/test_expression_after_the_last_gene_stage.py`, the last test), `step()` and the
+  graph, descriptors and brenda stages of `scripts/rebuild_data_layer.sh`, `experiments/check_rebuild_inputs.py` (the
+  preflight; it "changes nothing and runs no step") and `experiments/compare_expression_rebuild.py`, which needs the
+  graph built *before* the region rule as its `--before`. Findings that shape the change:
+  - A graph that predates the column is recognisable from its schema alone: it carries `brain_expression_known` (the
+    slice lineage does not, and keeps no expression column by design) but not `hpa_brain_region_max`.
+  - The builders of the split and the drug-entry graphs refuse an existing output without `--overwrite`, so a stale
+    graph has to be out of the way before its step runs.
+  - Deleting it would lose the "before" side of the owner's before-and-after comparison, and the brenda stage's
+    precedent is that the script "deletes nothing itself". So the stale directory is moved aside, to
+    `data/processed/predates_region_rule/<name>`, which the test's `graph*/nodes.parquet` glob does not reach.
+  - Outputs outside a graph directory that were built from a graph rebuilt this way would be kept by the skip rule
+    while describing the old graph: the descriptors stage's per-node tables and cell-class weights are keyed by the
+    neuronal graph's nodes, and the region rule changes that node set (brain_expressed_symbols decides which
+    Human-GEM reactions join the electrical layer). So a step whose command names, as an argument, a graph directory
+    that was set aside, and whose output is older than the moment it was set aside, is stale too. A marker file
+    `<name>.set_aside` beside the moved directory records that moment. Beyond the brief's letter; reported.
+  Next: write the helper (`experiments/set_aside_predating_graphs.py`), call it from `step()`, change the test.
+- Step 3 (A). Built the rule. New `experiments/set_aside_predating_graphs.py` (imports nothing from the package, so the
+  preflight can import it; its two column names are held to the package's by a test): rule 1, a graph's
+  `nodes.parquet` directly under `data/processed` whose schema has `brain_expression_known` but not
+  `hpa_brain_region_max`; rule 2, an output whose command names as an argument a `data/processed/<name>` that has a
+  `predates_region_rule/<name>.set_aside` marker and that is older than the marker. A stale graph's directory moves to
+  `data/processed/predates_region_rule/<name>` (marker written after the move); any other stale output moves to
+  `predates_region_rule/<its path under data/processed>`; an existing destination is refused (exit 1), nothing moved.
+  `step()` in `scripts/rebuild_data_layer.sh` calls it for every existing output under `$processed` before the skip
+  test; the header and the preflight comment say so (the sentence the preflight's docstring quotes is kept).
+  `experiments/check_rebuild_inputs.py` lists such graphs apart ("rebuilt") from the outputs it reports as skipped.
+  Checked on the graphs in git: `data/releases/v0.4/graph_full` reads as predating, the slice `data/releases/v0.4/graph`
+  does not. Rule 2 does not fire in the steady state: the descriptors stage's binders, built after the split was set
+  aside, are newer than its marker, so the second split with `--overwrite` does not make them stale.
+- Step 4 (A). The data test is now one case per graph directory on disk (`BUILT_GRAPHS`, a single
+  `no-graph-on-disk` case when there is none); a graph that predates the column is skipped with a message naming
+  the rebuild's rule, the slice lineage is skipped as before, and the GTEx tables are read once (module fixture) and
+  only when a graph is checked. New `tests/test_set_aside_predating_graphs.py` (10 cases, including `step()` cut out of
+  the script and run in bash on a scratch `data/processed`). Both files pass with
+  `tests/test_check_rebuild_inputs.py` (43 passed, 1 skipped; then 10 passed). Registered both drafts after
+  `docs/drafts/brain_expression_pipeline_map.md` (class draft) and gave them topics in `generate_docs_index.py`
+  ("The physiology graph"; "Documentation and jobs"). Next: generators, full suite, commit.

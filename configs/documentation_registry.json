@@ -1363,6 +1363,16 @@
       "recorded": "2026-11-27",
       "what": "a map of the rebuild stages, the gene nodes each adds and every reader of the brain-expression columns, for amendment item 37b part (c), with three ways to attach the values after the last stage that adds gene nodes, not chosen between; read against 342c8b8"
     },
+    "docs/drafts/item37b_region_rule_build.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-04",
+      "what": "the working log of the engineering pass of 4 December 2026 that built amendment item 37b's two code parts on the branch item37b-region-rule-build (the GTEx-or-HPA region rule, with the HPA column left as an open default, and the expression values attached after the last stage that adds gene nodes, with its test): what was read and changed, the reaction-propagation defect found and not fixed, and the questions left for the owner; engineering only, no rebuild run"
+    },
+    "docs/drafts/held_branches_ready_2026-12-05.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-05",
+      "what": "the working log of the engineering pass of 5 December 2026 that made the two branches held for the owner's rulings (item 37b's region rule; the Human-GEM v2.1.1 pin with the adjudicated corrections and chloride option A) ready to land: the merges of main, the rebuild's rule for graphs that predate item 37b's column, the registrations, and the suite's remaining failures; engineering only, no open question settled"
+    },
     "docs/drafts/living_document_reviews_owner_drafts_2026-11-27.md": {
       "class": "draft",
       "recorded": "2026-11-28",
