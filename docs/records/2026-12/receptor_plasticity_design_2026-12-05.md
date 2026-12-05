@@ -452,7 +452,7 @@ input to that receptor does").
 *A correction to the first pass's wording, which the section 0 of this record carried until it was revised.*
 Tadokoro et al. 2012 was read there as showing that aripiprazole "occupied D2 receptors and raised their number not
 at all". The full text does not measure occupancy; it takes it from the dose, and says "it is still controversial
-whether ARI is a D 2 receptor partial agonist". The study shows an ordering (haloperidol raised number,
+whether ARI is a D2 receptor partial agonist". The study shows an ordering (haloperidol raised number,
 aripiprazole did not) that fits a signalling drive, and is not the evidence for it.
 
 **Where it is the right form.** The three non-homeostatic cases of section 2 are the ones an activity-driven edge
@@ -627,7 +627,7 @@ as the modelling rule asks, and it is not a numerical one:
    error of unknown sign.
 3. *The manual curation rule applies to an adaptive edge as to any curated edge*: two independent sources a row.
    A default edge is a curated edge with no source.
-4. *37g gives the same answer for (c)*: "a parameter with no bound should stay fixed only because there's no data
+4. *37g gives the same answer for (c)*: "a param with no bound should stay fixed only because there's no data
    on its bounds and leaving it unbounded leaves the amount of error it absorbs unbounded". A learned adaptation
    size for an unmeasured receptor has no bound from evidence, and with the sign free it could absorb any
    difference between the acute and lowered families.
@@ -1019,3 +1019,625 @@ They differ on eight points. Each quotation is from
 
 One further thing neither record's design holds: the overshoot above control after stopping that Miller et al.
 1988 report for the benzodiazepine site. The item 11 record's lowered plateau relaxes to rest; so does this one's.
+
+---
+
+## 11. Sources, how each was read, refusals
+
+### 11.1 The sources
+
+Read 5 December 2026. Each abstract was read through the PubMed connector, and each record's bibliographic fields
+were then confirmed against its Europe PMC core record, fetched with `experiments/read_public_page.py` from
+`www.ebi.ac.uk/europepmc/webservices/rest/search` and saved in
+`data/raw/public_pages/receptor_plasticity_2026-12-05/` of the main checkout (not committed) with its address, time
+and SHA-256 in a `.json` file beside it. 42 records, each with a hit count of 1; authors, journal, year, volume,
+issue and pages agree with PubMed for all. Europe PMC gives a DOI where PubMed gave none for the eight papers in
+the *Journal of Pharmacology and Experimental Therapeutics* and for Pinto and Battaglia 1994 (DOIs registered
+later by the publisher); neither holds one for Buckholtz et al. 1990 or Zou et al. 1996. Two full texts were read
+and saved, both open access in Europe PMC's XML service. Every quotation in sections 2 to 10 from these sources was
+matched by script against the saved abstract or full text.
+
+Every source is a journal article and none is a preprint. One, Hamilton et al. 1990, is in a journal supplement
+whose review status is not stated where it was read; it is cited only beside Cerrito and Preziosi 1985 and nothing
+rests on it (the rule of 2 December 2026).
+
+| source | PMID | PMCID | DOI (Europe PMC) | used in | how read | Europe PMC record |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ginovart et al. 2009, *Neuropsychopharmacology* 34(3):662-671 | 18688210 |  | 10.1038/npp.2008.116 | 2.1 | abstract | `3af803cbb2a7834c.txt` |
+| Muller and Seeman 1978, *Psychopharmacology (Berl)* 60(1):1-11 | 32574 |  | 10.1007/bf00429171 | 2.1 | abstract | `23158b3dc7e6477d.txt` |
+| Tadokoro et al. 2012, *Schizophr Bull* 38(5):1012-1020 | 21402722 | PMC3446226 | 10.1093/schbul/sbr006 | 2.1, 3.3 | FULL TEXT, Europe PMC XML of PMC3446226, saved `632eca97d03fe595.txt` | `9014fcde5222d680.txt` |
+| Kornhuber et al. 1989, *J Neural Transm* 75(1):1-10 | 2563750 |  | 10.1007/bf01250639 | 2.1, 6.3 | abstract | `d57746f19e48e855.txt` |
+| Norman et al. 1987, *J Neurosci* 7(5):1484-1491 | 2952771 | PMC6568818 | 10.1523/jneurosci.07-05-01484.1987 | 2.1, 2.6 | abstract; full text refused or not served by every route tried (11.2) | `84a13b70af08e5b5.txt` |
+| Leff et al. 1984, *Proc Natl Acad Sci U S A* 81(12):3910-3914 | 6587399 | PMC345332 | 10.1073/pnas.81.12.3910 | 2.6 | abstract; full text not served (11.2) | `65432e228da0fe78.txt` |
+| Neve et al. 1985, *Brain Res* 329(1-2):225-231 | 3156659 |  | 10.1016/0006-8993(85)90528-1 | 2.6 | abstract | `3881c01bf5e4bdf8.txt` |
+| Zou et al. 1996, *Zhongguo Yao Li Xue Bao* 17(6):485-489 | 9863137 |  | none | 2.6 | abstract | `8c016b526c5dcc2f.txt` |
+| Dewar et al. 1997, *Neurochem Int* 30(6):613-621 | 9153003 |  | 10.1016/s0197-0186(96)00069-1 | 2.6 | abstract | `fd32c2711e336f02.txt` |
+| Fuxe et al. 1987, *Neurosci Lett* 81(1-2):183-187 | 3320818 |  | 10.1016/0304-3940(87)90362-4 | 2.6 | abstract | `bc1fda6c9588a831.txt` |
+| Peroutka and Snyder 1980, *Science* 210(4465):88-90 | 6251550 |  | 10.1126/science.6251550 | 2.2 | abstract | `f35b5b1ea210cdcf.txt` |
+| Meyer et al. 2001, *Am J Psychiatry* 158(1):78-85 | 11136637 |  | 10.1176/appi.ajp.158.1.78 | 2.2 | abstract | `08497a5d523b7d99.txt` |
+| Yatham et al. 1999, *Arch Gen Psychiatry* 56(8):705-711 | 10435604 |  | 10.1001/archpsyc.56.8.705 | 2.2 | abstract | `a5395b32efcb7e3e.txt` |
+| Buckholtz et al. 1990, *Neuropsychopharmacology* 3(2):137-148 | 1969270 |  | none | 2.2, 5.2 | abstract | `dda7779ab01cf246.txt` |
+| Gray and Roth 2001, *Brain Res Bull* 56(5):441-451 | 11750789 |  | 10.1016/s0361-9230(01)00623-2 | 2.2, 3.3 | abstract | `7b8bd38407a77b01.txt` |
+| Battaglia et al. 1986, *J Neurochem* 46(2):589-593 | 2934516 |  | 10.1111/j.1471-4159.1986.tb13008.x | 2.2, 2.6 | abstract | `58685d9dfd7a4ac7.txt` |
+| Pinto and Battaglia 1994, *Mol Pharmacol* 46(6):1111-1119 | 7808431 |  | 10.1016/s0026-895x(25)09858-x | 2.6 | abstract | `33f3a8cede0b2af5.txt` |
+| Wolfe et al. 1978, *J Pharmacol Exp Ther* 207(2):446-457 | 213556 |  | 10.1016/s0022-3565(25)31441-2 | 2.3, 3.3 | abstract | `f0d69974c6cd51fa.txt` |
+| Bergstrom and Kellar 1979, *J Pharmacol Exp Ther* 209(2):256-261 | 220405 |  | 10.1016/s0022-3565(25)31650-2 | 2.2, 2.3 | abstract | `1c751c1ea58618f8.txt` |
+| Aarons et al. 1980, *J Clin Invest* 65(5):949-957 | 6102572 | PMC371424 | 10.1172/jci109781 | 2.3, 6.1 | abstract | `00f8cf773714ad89.txt` |
+| Bristow et al. 1982, *N Engl J Med* 307(4):205-211 | 6283349 |  | 10.1056/nejm198207223070401 | 2.3 | abstract | `6b7ed71f490d6d1c.txt` |
+| Banerjee et al. 1977, *Nature* 268(5619):455-456 | 197419 |  | 10.1038/268455a0 | 2.3 | NO ABSTRACT in PubMed or Europe PMC; title only; nothing quoted | `5734a2c7c85ca08d.txt` |
+| Glaubiger and Lefkowitz 1977, *Biochem Biophys Res Commun* 78(2):720-725 | 199185 |  | 10.1016/0006-291x(77)90238-8 | 2.3 | NO ABSTRACT in PubMed or Europe PMC; title only; nothing quoted | `d631001cf88d10c7.txt` |
+| Miller et al. 1988, *J Pharmacol Exp Ther* 246(1):170-176 | 2839660 |  | 10.1016/s0022-3565(25)20998-3 | 2.4 | abstract | `536470849753b606.txt` |
+| Miller et al. 1988, *J Pharmacol Exp Ther* 246(1):177-182 | 2455789 |  | 10.1016/s0022-3565(25)20999-5 | 2.4, 6.1 | abstract | `a01760214dc0940f.txt` |
+| Gallager et al. 1984, *Nature* 308(5954):74-77 | 6322004 |  | 10.1038/308074a0 | 2.4 | abstract | `a5058d3ff95bc004.txt` |
+| Vinkers and Olivier 2012, *Adv Pharmacol Sci* 2012:416864 | 22536226 | PMC3321276 | 10.1155/2012/416864 | 2.4 | FULL TEXT, Europe PMC XML of PMC3321276, saved `bda6307e1b2eb505.txt` | `8a4557e70d57317c.txt` |
+| Tempel et al. 1985, *J Pharmacol Exp Ther* 232(2):439-444 | 2982011 |  | 10.1016/s0022-3565(25)20595-x | 2.5, 6.1 | abstract | `a509627320f13277.txt` |
+| Yoburn et al. 1986, *J Pharmacol Exp Ther* 239(1):132-135 | 3020228 |  | 10.1016/s0022-3565(25)23908-8 | 2.5, 6.1 | abstract | `035aa24e916e83cf.txt` |
+| Williams et al. 2013, *Pharmacol Rev* 65(1):223-254 | 23321159 | PMC3565916 | 10.1124/pr.112.005942 | 2.5 | abstract | `3b7b58a02573e4a7.txt` |
+| Benmansour et al. 1999, *J Neurosci* 19(23):10494-10501 | 10575045 | PMC6782424 | 10.1523/jneurosci.19-23-10494.1999 | 2.5 | abstract | `b4256015f04c65c6.txt` |
+| Piñeyro et al. 1994, *J Neurosci* 14(5 Pt 2):3036-3047 | 8182457 | PMC6577511 | 10.1523/jneurosci.14-05-03036.1994 | 2.5 | abstract | `af4c3222e9226c22.txt` |
+| Benmansour et al. 2004, *Biol Psychiatry* 55(3):313-316 | 14744474 |  | 10.1016/s0006-3223(03)00676-0 | 2.5 | abstract | `dc164426adf722de.txt` |
+| Benwell et al. 1988, *J Neurochem* 50(4):1243-1247 | 3346676 |  | 10.1111/j.1471-4159.1988.tb10600.x | 2.5 | abstract | `cf0ec4e855c6ff65.txt` |
+| Perry et al. 1999, *J Pharmacol Exp Ther* 289(3):1545-1552 | 10336551 |  | 10.1016/s0022-3565(24)38304-1 | 2.5 | abstract | `3e8d2bc5418dd651.txt` |
+| Shi and Daly 1999, *Cell Mol Neurobiol* 19(6):719-732 | 10456233 | PMC11545639 | 10.1023/a:1006901005925 | 2.5 | abstract | `52c27b19302a4860.txt` |
+| Chou et al. 1985, *Life Sci* 36(24):2347-2358 | 2989634 |  | 10.1016/0024-3205(85)90325-x | 2.5 | abstract | `0b1885138940d704.txt` |
+| Green and Stiles 1986, *J Clin Invest* 77(1):222-227 | 3003150 | PMC423330 | 10.1172/jci112280 | 2.5, 3.3 | abstract | `586cd72a9b2185c1.txt` |
+| Holtzman et al. 1991, *J Pharmacol Exp Ther* 256(1):62-68 | 1846425 |  | 10.1016/s0022-3565(25)23061-0 | 2.5 | abstract | `2591a04d7c0a769b.txt` |
+| Hansen et al. 2022, *Nat Neurosci* 25(11):1569-1581 | 36303070 | PMC9630096 | 10.1038/s41593-022-01186-3 | 5.1 | abstract | `a5f9e041f10738f7.txt` |
+| Hamilton et al. 1990, *Br J Clin Pharmacol* 30 Suppl 1:131S-134S | 2176517 | PMC1368114 | 10.1111/j.1365-2125.1990.tb05484.x | 5.2 | abstract | `66bfaa066bcc6473.txt` |
+| Cerrito and Preziosi 1985, *J Neurosci Res* 14(4):423-431 | 2867226 |  | 10.1002/jnr.490140405 | 5.2 | abstract | `ba41dea2492830c5.txt` |
+
+### 11.2 Refusals and routes that did not serve
+
+- **Norman, Battaglia and Creese 1987 (PMC6568818) and Leff, Gariano and Creese 1984 (PMC345332), full text.** The
+  PubMed connector's full-text tool: "PMC sent no full text", twice for each. Europe PMC `fullTextXML`: HTTP 500 for
+  both (Europe PMC lists neither as open access). `europepmc.org/articles/<id>?pdf=render`: disallowed by the
+  site's robots file, left unread. `www.jneurosci.org/content/jneuro/7/5/1484.full.pdf`: HTTP 403, a refusal,
+  respected. So their own rate constants were not read. Under the rule that a failed source is not a finished
+  search, the D2 turnover was sought elsewhere and found in two independent abstracts (Neve et al. 1985; Zou et al.
+  1996), which are the sources of the value. For the owner to open, if their numbers are wanted:
+  `https://www.jneurosci.org/content/7/5/1484` and `https://www.pnas.org/doi/10.1073/pnas.81.12.3910`.
+- **Banerjee et al. 1977 and Glaubiger and Lefkowitz 1977.** Neither PubMed nor Europe PMC holds an abstract.
+  Nothing is quoted from them; the two directions at the beta-adrenoceptor rest on Wolfe et al. 1978 and Aarons et
+  al. 1980.
+- No permission request was left unanswered, and no page was read past a refusal.
+
+### 11.3 Quoted from the item 11 record and not re-read
+
+Burt, Creese and Snyder 1977 (held as `burt1977antischizophrenic`); Samaha et al. 2007; Silvestri et al. 2000;
+Turrone et al. 2003 and 2005; Takeuchi, Mori and Tsutsumi 2022; Ward and Citrome 2018; Gabrielsson and Peletier
+2008. Each is marked where it appears. The item 11 record's section 11 says how each was read, and its section 12
+proposes their bibliography entries, which are not repeated in section 12 here.
+
+### 11.4 Read and not used
+
+Levesque and Di Paolo 1991 (PMID 1674586; no D2 number in the abstract); Gullapalli and Ramarao 2002 (PMID
+12242088; calcium channels); Gould et al. 2007 (PMID 16650830; the laboratory of Benmansour 1999); Pilc 1987 (PMID
+2847126; a review). No Europe PMC record was saved for them and none is proposed for the bibliography.
+
+### 11.5 Repository documents read
+
+`docs/open_decisions.md` rows 9.81, 9.110, 9.118, 9.153, 9.157, 9.158; `docs/preregistration.md` items 37f, 37g and
+40; `docs/exploration_queue.md` items 11 and 12; `docs/nonlinearity_inventory.md` case 4;
+`docs/records/2026-10/missing_physiology_review.md`;
+`docs/records/2026-11/tardive_dyskinesia_construct_2026-11-07.md`;
+`docs/records/2026-12/chronic_exposure_design_2026-12-05.md` as on `origin/main`;
+`mechanistic_pathway_learning/graph/neurotransmission_regulation.py` (its docstring);
+`configs/centrally_acting_drugs.csv`; the raw SIDER 4.1 file through the count script.
+
+---
+
+## 12. Bibliography entries proposed (not applied; `docs/references.bib` is unchanged)
+
+In the convention of commit `8ad304c`: every field from the paper's PubMed record, confirmed against its Europe PMC
+record (5 December 2026), with a note that says what is held. The entries below were generated from the saved
+Europe PMC records, so author names are in the form those records give (initials for the older papers). 39
+entries. None of these keys or DOIs is in `docs/references.bib` today. Not proposed: Banerjee et al. 1977 and
+Glaubiger and Lefkowitz 1977 (no abstract, nothing quoted); Vinkers and Olivier 2012, already held (its DOI,
+10.1155/2012/416864, is in the file). Every note opens with what is held, in capitals. If the owner takes these up,
+building the entries into the file is a research step and goes through a Fable pass.
+
+```bibtex
+@article{ginovart2009d2,
+  author  = {Ginovart, Nathalie and Wilson, Alan A. and Hussey, Doug and Houle, Sylvain and Kapur, Shitij},
+  title   = {D2-receptor upregulation is dependent upon temporal course of D2-occupancy: a longitudinal [11C]-raclopride PET study in cats},
+  journal = {Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology},
+  year    = {2009},
+  volume  = {34},
+  number  = {3},
+  pages   = {662--671},
+  doi     = {10.1038/npp.2008.116},
+  pmid    = {18688210},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). D2 number against occupancy in the cat by PET: +35% at one week and +20% at two weeks after continuous 80% occupancy, none at continuous 60% or transient 80%. The one study with the rise measured against its drive. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.1}
+}
+
+@article{muller1978dopaminergic,
+  author  = {Muller, P. and Seeman, P.},
+  title   = {Dopaminergic supersensitivity after neuroleptics: time-course and specificity},
+  journal = {Psychopharmacology},
+  year    = {1978},
+  volume  = {60},
+  number  = {1},
+  pages   = {1--11},
+  doi     = {10.1007/bf00429171},
+  pmid    = {32574},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Review: supersensitivity after a single dose in animals against months to years for the clinical disorder. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.1}
+}
+
+@article{tadokoro2012chronic,
+  author  = {Tadokoro, Shigenori and Okamura, Naoe and Sekine, Yoshimoto and Kanahara, Nobuhisa and Hashimoto, Kenji and Iyo, Masaomi},
+  title   = {Chronic treatment with aripiprazole prevents development of dopamine supersensitivity and potentially supersensitivity psychosis},
+  journal = {Schizophrenia bulletin},
+  year    = {2012},
+  volume  = {38},
+  number  = {5},
+  pages   = {1012--1020},
+  doi     = {10.1093/schbul/sbr006},
+  pmid    = {21402722},
+  note    = {FULL TEXT HELD (full text read in the Europe PMC XML of PMC3446226, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess Y). D2 Bmax after 14 and 28 days of haloperidol or aripiprazole by minipump in the rat. Used for the ordering only: its sizes (2.5- to 3.4-fold) disagree with four other studies (1.2- to 1.4-fold), and it did not measure occupancy. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.1, 3.3}
+}
+
+@article{kornhuber1989spiperone,
+  author  = {Kornhuber, J. and Riederer, P. and Reynolds, G. P. and Beckmann, H. and Jellinger, K. and Gabriel, E.},
+  title   = {3H-spiperone binding sites in post-mortem brains from schizophrenic patients: relationship to neuroleptic drug treatment, abnormal movements, and positive symptoms},
+  journal = {Journal of neural transmission},
+  year    = {1989},
+  volume  = {75},
+  number  = {1},
+  pages   = {1--10},
+  doi     = {10.1007/bf01250639},
+  pmid    = {2563750},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Human post-mortem putamen, 27 v 27: Bmax raised only with medication within three months of death; no difference between patients with and without movement disorders. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.1, 6.3}
+}
+
+@article{norman1987differential,
+  author  = {Norman, A. B. and Battaglia, G. and Creese, I.},
+  title   = {Differential recovery rates of rat D2 dopamine receptors as a function of aging and chronic reserpine treatment following irreversible modification: a key to receptor regulatory mechanisms},
+  journal = {The Journal of neuroscience : the official journal of the Society for Neuroscience},
+  year    = {1987},
+  volume  = {7},
+  number  = {5},
+  pages   = {1484--1491},
+  doi     = {10.1523/jneurosci.07-05-01484.1987},
+  pmid    = {2952771},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Model form of D2 repopulation after EEDQ (constant production, loss proportional to amount); +21% under reserpine. ITS RATE CONSTANTS WERE NOT READ. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.1, 2.6}
+}
+
+@article{leff1984dopamine,
+  author  = {Leff, S. E. and Gariano, R. and Creese, I.},
+  title   = {Dopamine receptor turnover rates in rat striatum are age-dependent},
+  journal = {Proceedings of the National Academy of Sciences of the United States of America},
+  year    = {1984},
+  volume  = {81},
+  number  = {12},
+  pages   = {3910--3914},
+  doi     = {10.1073/pnas.81.12.3910},
+  pmid    = {6587399},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Reserpine raises D2 number and speeds recovery after EEDQ. No rate in the abstract. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.6}
+}
+
+@article{neve1985denervation,
+  author  = {Neve, K. A. and Loeschen, S. and Marshall, J. F.},
+  title   = {Denervation accelerates the reappearance of neostriatal D-2 receptors after irreversible receptor blockade},
+  journal = {Brain research},
+  year    = {1985},
+  volume  = {329},
+  number  = {1-2},
+  pages   = {225--231},
+  doi     = {10.1016/0006-8993(85)90528-1},
+  pmid    = {3156659},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). D2 turnover in rat striatum after EEDQ: loss constant 0.0052/h intact and 0.0054/h denervated, reappearance 2.8 v 3.8 fmol/mg protein/h. The source of the D2 half-life (5.6 d) and of the rise coming through production. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.6}
+}
+
+@article{zou1996chronic,
+  author  = {Zou, L. L. and Cai, S. T. and Jin, G. Z.},
+  title   = {Chronic treatment with (-)-stepholidine alters density and turnover of D1 and D2 receptors in striatum},
+  journal = {Zhongguo yao li xue bao = Acta pharmacologica Sinica},
+  year    = {1996},
+  volume  = {17},
+  number  = {6},
+  pages   = {485--489},
+  pmid    = {9863137},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). No DOI in PubMed or Europe PMC. Second laboratory for D2 turnover: k = 0.0049/h, half-time 141.4 h; after 21 days of (-)-stepholidine +43.7% with k = 0.0082 and r = 2.65. Also D1. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.6}
+}
+
+@article{dewar1997alterations,
+  author  = {Dewar, K. M. and Paquet, M. and Reader, T. A.},
+  title   = {Alterations in the turnover rate of dopamine D1 but not D2 receptors in the adult rat neostriatum after a neonatal dopamine denervation},
+  journal = {Neurochemistry international},
+  year    = {1997},
+  volume  = {30},
+  number  = {6},
+  pages   = {613--621},
+  doi     = {10.1016/s0197-0186(96)00069-1},
+  pmid    = {9153003},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). D1 recovery half-life 53 h after EEDQ; one of three D1 values that disagree. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.6}
+}
+
+@article{fuxe1987evidence,
+  author  = {Fuxe, K. and Agnati, L. F. and Merlo Pich, E. and Meller, E. and Goldstein, M.},
+  title   = {Evidence for a fast receptor turnover of D1 dopamine receptors in various forebrain regions of the rat},
+  journal = {Neuroscience letters},
+  year    = {1987},
+  volume  = {81},
+  number  = {1-2},
+  pages   = {183--187},
+  doi     = {10.1016/0304-3940(87)90362-4},
+  pmid    = {3320818},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). D1 turnover by autoradiography, k 0.0163 to 0.0315/h; disagrees with Zou 1996 and Dewar 1997. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.6}
+}
+
+@article{peroutka1980long,
+  author  = {Peroutka, S. J. and Snyder, S. H.},
+  title   = {Long-term antidepressant treatment decreases spiroperidol-labeled serotonin receptor binding},
+  journal = {Science (New York, N.Y.)},
+  year    = {1980},
+  volume  = {210},
+  number  = {4465},
+  pages   = {88--90},
+  doi     = {10.1126/science.6251550},
+  pmid    = {6251550},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Long-term antidepressant treatment lowers serotonin ([3H]spiroperidol-labelled) and beta-adrenergic receptor numbers in rat frontal cortex; no size in the abstract. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.2}
+}
+
+@article{meyer2001paroxetine,
+  author  = {Meyer, J. H. and Kapur, S. and Eisfeld, B. and Brown, G. M. and Houle, S. and DaSilva, J. and Wilson, A. A. and Rafi-Tari, S. and Mayberg, H. S. and Kennedy, S. H.},
+  title   = {The effect of paroxetine on 5-HT(2A) receptors in depression: an [(18)F]setoperone PET imaging study},
+  journal = {The American journal of psychiatry},
+  year    = {2001},
+  volume  = {158},
+  number  = {1},
+  pages   = {78--85},
+  doi     = {10.1176/appi.ajp.158.1.78},
+  pmid    = {11136637},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Human PET: 10% lower cortical 5-HT2A binding potential after 6 weeks of paroxetine at age 20 to 30, none at 30 to 40. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.2}
+}
+
+@article{yatham1999decrease,
+  author  = {Yatham, L. N. and Liddle, P. F. and Dennie, J. and Shiah, I. S. and Adam, M. J. and Lane, C. J. and Lam, R. W. and Ruth, T. J.},
+  title   = {Decrease in brain serotonin 2 receptor binding in patients with major depression following desipramine treatment: a positron emission tomography study with fluorine-18-labeled setoperone},
+  journal = {Archives of general psychiatry},
+  year    = {1999},
+  volume  = {56},
+  number  = {8},
+  pages   = {705--711},
+  doi     = {10.1001/archpsyc.56.8.705},
+  pmid    = {10435604},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Human PET: lower cortical 5-HT2 binding after 3 to 4 weeks of desipramine; no size in the abstract. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.2}
+}
+
+@article{buckholtz1990lysergic,
+  author  = {Buckholtz, N. S. and Zhou, D. F. and Freedman, D. X. and Potter, W. Z.},
+  title   = {Lysergic acid diethylamide (LSD) administration selectively downregulates serotonin2 receptors in rat brain},
+  journal = {Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology},
+  year    = {1990},
+  volume  = {3},
+  number  = {2},
+  pages   = {137--148},
+  pmid    = {1969270},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). No DOI in PubMed or Europe PMC. 5-HT2 binding lower within 3 days of LSD in rat cortex, gone 96 h after; 5-HT1A, 5-HT1B, beta, alpha and D2 binding unchanged. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.2, 5.2}
+}
+
+@article{gray2001paradoxical,
+  author  = {Gray, J. A. and Roth, B. L.},
+  title   = {Paradoxical trafficking and regulation of 5-HT(2A) receptors by agonists and antagonists},
+  journal = {Brain research bulletin},
+  year    = {2001},
+  volume  = {56},
+  number  = {5},
+  pages   = {441--451},
+  doi     = {10.1016/s0361-9230(01)00623-2},
+  pmid    = {11750789},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Review: 5-HT2A falls under antidepressants and antipsychotics alike; antagonist-induced internalisation. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.2, 3.3}
+}
+
+@article{battaglia1986vitro,
+  author  = {Battaglia, G. and Norman, A. B. and Newton, P. L. and Creese, I.},
+  title   = {In vitro and in vivo irreversible blockade of cortical S2 serotonin receptors by N-ethoxycarbonyl-2-ethoxy-1,2-dihydroquinoline: a technique for investigating S2 serotonin receptor recovery},
+  journal = {Journal of neurochemistry},
+  year    = {1986},
+  volume  = {46},
+  number  = {2},
+  pages   = {589--593},
+  doi     = {10.1111/j.1471-4159.1986.tb13008.x},
+  pmid    = {2934516},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). 5-HT2 recovery after EEDQ in rat cortex: back to 74% at 7 days. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.2, 2.6}
+}
+
+@article{pinto1994comparative,
+  author  = {Pinto, W. and Battaglia, G.},
+  title   = {Comparative recovery kinetics of 5-hydroxytryptamine 1A, 1B, and 2A receptor subtypes in rat cortex after receptor inactivation: evidence for differences in receptor production and degradation},
+  journal = {Molecular pharmacology},
+  year    = {1994},
+  volume  = {46},
+  number  = {6},
+  pages   = {1111--1119},
+  doi     = {10.1016/s0026-895x(25)09858-x},
+  pmid    = {7808431},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). The DOI is from Europe PMC; the PubMed record gave none. Recovery half-lives after EEDQ: 124.1 h (5-HT1A), 212.5 h (5-HT1B); 5-HT2A faster. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.6}
+}
+
+@article{wolfe1978presynaptic,
+  author  = {Wolfe, B. B. and Harden, T. K. and Sporn, J. R. and Molinoff, P. B.},
+  title   = {Presynaptic modulation of beta adrenergic receptors in rat cerebral cortex after treatment with antidepressants},
+  journal = {The Journal of pharmacology and experimental therapeutics},
+  year    = {1978},
+  volume  = {207},
+  number  = {2},
+  pages   = {446--457},
+  doi     = {10.1016/s0022-3565(25)31441-2},
+  pmid    = {213556},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). The DOI is from Europe PMC; the PubMed record gave none. Desipramine lowers rat cortical beta-receptor density 35 to 40% within 5 to 7 days, back within 7; blocked by neonatal 6-hydroxydopamine; propranolol raises it. The source for the drive being the transmitter and not the compound. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.3, 3.3}
+}
+
+@article{bergstrom1979adrenergic,
+  author  = {Bergstrom, D. A. and Kellar, K. J.},
+  title   = {Adrenergic and serotonergic receptor binding in rat brain after chronic desmethylimipramine treatment},
+  journal = {The Journal of pharmacology and experimental therapeutics},
+  year    = {1979},
+  volume  = {209},
+  number  = {2},
+  pages   = {256--261},
+  doi     = {10.1016/s0022-3565(25)31650-2},
+  pmid    = {220405},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). The DOI is from Europe PMC; the PubMed record gave none. Desipramine up to 12 weeks: cortical beta density down from week 1; alpha unchanged; "no consistent alteration" in cortical serotonin receptor density (disagrees in wording with Peroutka and Snyder 1980; ligand not named in the abstract). Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.2, 2.3}
+}
+
+@article{aarons1980elevation,
+  author  = {Aarons, R. D. and Nies, A. S. and Gal, J. and Hegstrand, L. R. and Molinoff, P. B.},
+  title   = {Elevation of beta-adrenergic receptor density in human lymphocytes after propranolol administration},
+  journal = {The Journal of clinical investigation},
+  year    = {1980},
+  volume  = {65},
+  number  = {5},
+  pages   = {949--957},
+  doi     = {10.1172/jci109781},
+  pmid    = {6102572},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Human lymphocytes: beta-receptor density +43% by day 5 of propranolol; after stopping, the compound gone within 24 h, density raised for several days, orthostatic heart-rate response raised for 48 h. The cleanest measurement of a withdrawal state. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.3, 6.1}
+}
+
+@article{bristow1982decreased,
+  author  = {Bristow, M. R. and Ginsburg, R. and Minobe, W. and Cubicciotti, R. S. and Sageman, W. S. and Lurie, K. and Billingham, M. E. and Harrison, D. C. and Stinson, E. B.},
+  title   = {Decreased catecholamine sensitivity and beta-adrenergic-receptor density in failing human hearts},
+  journal = {The New England journal of medicine},
+  year    = {1982},
+  volume  = {307},
+  number  = {4},
+  pages   = {205--211},
+  doi     = {10.1056/nejm198207223070401},
+  pmid    = {6283349},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Failing human left ventricle: beta-receptor density down 50 to 56%. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.3}
+}
+
+@article{miller1988tolerance,
+  author  = {Miller, L. G. and Greenblatt, D. J. and Barnhill, J. G. and Shader, R. I.},
+  title   = {Chronic benzodiazepine administration. I. Tolerance is associated with benzodiazepine receptor downregulation and decreased gamma-aminobutyric acidA receptor function},
+  journal = {The Journal of pharmacology and experimental therapeutics},
+  year    = {1988},
+  volume  = {246},
+  number  = {1},
+  pages   = {170--176},
+  doi     = {10.1016/s0022-3565(25)20998-3},
+  pmid    = {2839660},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). The DOI is from Europe PMC; the PubMed record gave none. Mouse, lorazepam by pump: benzodiazepine-site binding down about 50% by day 7 with tolerance. Disagrees with Gallager 1984 and with the conclusion of Vinkers and Olivier 2012. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.4}
+}
+
+@article{miller1988discontinuation,
+  author  = {Miller, L. G. and Greenblatt, D. J. and Roy, R. B. and Summer, W. R. and Shader, R. I.},
+  title   = {Chronic benzodiazepine administration. II. Discontinuation syndrome is associated with upregulation of gamma-aminobutyric acidA receptor complex binding and function},
+  journal = {The Journal of pharmacology and experimental therapeutics},
+  year    = {1988},
+  volume  = {246},
+  number  = {1},
+  pages   = {177--182},
+  doi     = {10.1016/s0022-3565(25)20999-5},
+  pmid    = {2455789},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). The DOI is from Europe PMC; the PubMed record gave none. After stopping lorazepam: binding at control by day 2, above control at day 4, control by day 7. One laboratory; an overshoot a single slow state cannot give. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.4, 6.1}
+}
+
+@article{gallager1984chronic,
+  author  = {Gallager, D. W. and Lakoski, J. M. and Gonsalves, S. F. and Rauch, S. L.},
+  title   = {Chronic benzodiazepine treatment decreases postsynaptic GABA sensitivity},
+  journal = {Nature},
+  year    = {1984},
+  volume  = {308},
+  number  = {5954},
+  pages   = {74--77},
+  doi     = {10.1038/308074a0},
+  pmid    = {6322004},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Rat, diazepam 3 weeks or more: GABA subsensitivity reversed rapidly by Ro15-1788, with no change in benzodiazepine binding-site density or affinity. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.4}
+}
+
+@article{tempel1985neurochemical,
+  author  = {Tempel, A. and Gardner, E. L. and Zukin, R. S.},
+  title   = {Neurochemical and functional correlates of naltrexone-induced opiate receptor up-regulation},
+  journal = {The Journal of pharmacology and experimental therapeutics},
+  year    = {1985},
+  volume  = {232},
+  number  = {2},
+  pages   = {439--444},
+  doi     = {10.1016/s0022-3565(25)20595-x},
+  pmid    = {2982011},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). The DOI is from Europe PMC; the PubMed record gave none. Rat, chronic naltrexone: brain opioid receptors 1.9-fold by day 8; mu and delta up, kappa and sigma not; back in 6 days. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.5, 6.1}
+}
+
+@article{yoburn1986pharmacodynamic,
+  author  = {Yoburn, B. C. and Nunes, F. A. and Adler, B. and Pasternak, G. W. and Inturrisi, C. E.},
+  title   = {Pharmacodynamic supersensitivity and opioid receptor upregulation in the mouse},
+  journal = {The Journal of pharmacology and experimental therapeutics},
+  year    = {1986},
+  volume  = {239},
+  number  = {1},
+  pages   = {132--135},
+  doi     = {10.1016/s0022-3565(25)23908-8},
+  pmid    = {3020228},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). The DOI is from Europe PMC; the PubMed record gave none. Mouse, naltrexone pellet 8 days: binding +41% and +55%; morphine potency 2.5 times; nothing after 1 day. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.5, 6.1}
+}
+
+@article{williams2013regulation,
+  author  = {Williams, John T. and Ingram, Susan L. and Henderson, Graeme and Chavkin, Charles and von Zastrow, Mark and Schulz, Stefan and Koch, Thomas and Evans, Christopher J. and Christie, Macdonald J.},
+  title   = {Regulation of μ-opioid receptors: desensitization, phosphorylation, internalization, and tolerance},
+  journal = {Pharmacological reviews},
+  year    = {2013},
+  volume  = {65},
+  number  = {1},
+  pages   = {223--254},
+  doi     = {10.1124/pr.112.005942},
+  pmid    = {23321159},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Review: the loss of mu-opioid receptor function under agonists is not explained. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.5}
+}
+
+@article{benmansour1999chronic,
+  author  = {Benmansour, S. and Cecchi, M. and Morilak, D. A. and Gerhardt, G. A. and Javors, M. A. and Gould, G. G. and Frazer, A.},
+  title   = {Effects of chronic antidepressant treatments on serotonin transporter function, density, and mRNA level},
+  journal = {The Journal of neuroscience : the official journal of the Society for Neuroscience},
+  year    = {1999},
+  volume  = {19},
+  number  = {23},
+  pages   = {10494--10501},
+  doi     = {10.1523/jneurosci.19-23-10494.1999},
+  pmid    = {10575045},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Rat, 21 days of paroxetine or sertraline: SERT density in CA3 down 80 to 90%, mRNA unchanged; not with desipramine or phenelzine. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.5}
+}
+
+@article{pineyro1994desensitization,
+  author  = {Piñeyro, G. and Blier, P. and Dennis, T. and de Montigny, C.},
+  title   = {Desensitization of the neuronal 5-HT carrier following its long-term blockade},
+  journal = {The Journal of neuroscience : the official journal of the Society for Neuroscience},
+  year    = {1994},
+  volume  = {14},
+  number  = {5 Pt 2},
+  pages   = {3036--3047},
+  doi     = {10.1523/jneurosci.14-05-03036.1994},
+  pmid    = {8182457},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Independent laboratory for the SERT loss: [3H]paroxetine Bmax down 70% and 60% after 21 days of paroxetine, Kd unchanged. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.5}
+}
+
+@article{benmansour2004regulation,
+  author  = {Benmansour, Saloua and Altamirano, Alfonso V. and Jones, David J. and Sanchez, Teresa A. and Gould, Georgianna G. and Pardon, Marie Christine and Morilak, David A. and Frazer, Alan},
+  title   = {Regulation of the norepinephrine transporter by chronic administration of antidepressants},
+  journal = {Biological psychiatry},
+  year    = {2004},
+  volume  = {55},
+  number  = {3},
+  pages   = {313--316},
+  doi     = {10.1016/s0006-3223(03)00676-0},
+  pmid    = {14744474},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Desipramine lowers norepinephrine-transporter binding and uptake, paroxetine does not. The laboratory of Benmansour 1999, so one source with it. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.5}
+}
+
+@article{benwell1988evidence,
+  author  = {Benwell, M. E. and Balfour, D. J. and Anderson, J. M.},
+  title   = {Evidence that tobacco smoking increases the density of (-)-[3H]nicotine binding sites in human brain},
+  journal = {Journal of neurochemistry},
+  year    = {1988},
+  volume  = {50},
+  number  = {4},
+  pages   = {1243--1247},
+  doi     = {10.1111/j.1471-4159.1988.tb10600.x},
+  pmid    = {3346676},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Human post mortem: smoking raises [3H]nicotine binding density; no size in the abstract. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.5}
+}
+
+@article{perry1999increased,
+  author  = {Perry, D. C. and Dávila-García, M. I. and Stockmeier, C. A. and Kellar, K. J.},
+  title   = {Increased nicotinic receptors in brains from smokers: membrane binding and autoradiography studies},
+  journal = {The Journal of pharmacology and experimental therapeutics},
+  year    = {1999},
+  volume  = {289},
+  number  = {3},
+  pages   = {1545--1552},
+  doi     = {10.1016/s0022-3565(24)38304-1},
+  pmid    = {10336551},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). The DOI is from Europe PMC; the PubMed record gave none. Human post mortem: nicotinic binding 250 to 400% of control in cortex of smokers; second laboratory for Benwell 1988. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.5}
+}
+
+@article{shi1999chronic,
+  author  = {Shi, D. and Daly, J. W.},
+  title   = {Chronic effects of xanthines on levels of central receptors in mice},
+  journal = {Cellular and molecular neurobiology},
+  year    = {1999},
+  volume  = {19},
+  number  = {6},
+  pages   = {719--732},
+  doi     = {10.1023/a:1006901005925},
+  pmid    = {10456233},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Mouse cortex, chronic caffeine: A1, nicotinic, muscarinic, serotonergic, GABA_A receptors and L-type channels raised; no sizes in the abstract. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.5}
+}
+
+@article{chou1985caffeine,
+  author  = {Chou, D. T. and Khan, S. and Forde, J. and Hirsh, K. R.},
+  title   = {Caffeine tolerance: behavioral, electrophysiological and neurochemical evidence},
+  journal = {Life sciences},
+  year    = {1985},
+  volume  = {36},
+  number  = {24},
+  pages   = {2347--2358},
+  doi     = {10.1016/0024-3205(85)90325-x},
+  pmid    = {2989634},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Rat, caffeine 2 weeks: more [3H]-CHA binding sites, affinity unchanged; no size. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.5}
+}
+
+@article{green1986chronic,
+  author  = {Green, R. M. and Stiles, G. L.},
+  title   = {Chronic caffeine ingestion sensitizes the A1 adenosine receptor-adenylate cyclase system in rat cerebral cortex},
+  journal = {The Journal of clinical investigation},
+  year    = {1986},
+  volume  = {77},
+  number  = {1},
+  pages   = {222--227},
+  doi     = {10.1172/jci112280},
+  pmid    = {3003150},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Rat cortex, caffeine 28 days: A1 receptors shifted to the high-affinity state; beta-receptors 233 to 190 fmol/mg. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.5, 3.3}
+}
+
+@article{holtzman1991role,
+  author  = {Holtzman, S. G. and Mante, S. and Minneman, K. P.},
+  title   = {Role of adenosine receptors in caffeine tolerance},
+  journal = {The Journal of pharmacology and experimental therapeutics},
+  year    = {1991},
+  volume  = {256},
+  number  = {1},
+  pages   = {62--68},
+  doi     = {10.1016/s0022-3565(25)23061-0},
+  pmid    = {1846425},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). The DOI is from Europe PMC; the PubMed record gave none. Rat cortex, caffeine to complete tolerance: no change in number or affinity of adenosine sites; disagrees with Chou 1985 and Shi and Daly 1999. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 2.5}
+}
+
+@article{hansen2022mapping,
+  author  = {Hansen, Justine Y. and Shafiei, Golia and Markello, Ross D. and Smart, Kelly and Cox, Sylvia M. L. and Nørgaard, Martin and Beliveau, Vincent and Wu, Yanjun and Gallezot, Jean-Dominique and Aumont, Étienne and Servaes, Stijn and Scala, Stephanie G. and DuBois, Jonathan M. and Wainstein, Gabriel and Bezgin, Gleb and Funck, Thomas and Schmitz, Taylor W. and Spreng, R. Nathan and Galovic, Marian and Koepp, Matthias J. and Duncan, John S. and Coles, Jonathan P. and Fryer, Tim D. and Aigbirhio, Franklin I. and McGinnity, Colm J. and Hammers, Alexander and Soucy, Jean-Paul and Baillet, Sylvain and Guimond, Synthia and Hietala, Jarmo and Bedard, Marc-André and Leyton, Marco and Kobayashi, Eliane and Rosa-Neto, Pedro and Ganz, Melanie and Knudsen, Gitte M. and Palomero-Gallagher, Nicola and Shine, James M. and Carson, Richard E. and Tuominen, Lauri and Dagher, Alain and Misic, Bratislav},
+  title   = {Mapping neurotransmitter systems to the structural and functional organization of the human neocortex},
+  journal = {Nature neuroscience},
+  year    = {2022},
+  volume  = {25},
+  number  = {11},
+  pages   = {1569--1581},
+  doi     = {10.1038/s41593-022-01186-3},
+  pmid    = {36303070},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess Y). PET atlas of the resting density of 19 receptors and transporters in more than 1,200 people; a baseline, not plasticity; the 19 are not named in the abstract. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 5.1}
+}
+
+@article{hamilton1990desensitization,
+  author  = {Hamilton, C. A. and Yakubu, M. A. and Howie, C. A. and Jardine, E. and Reid, J. L.},
+  title   = {Desensitization and down-regulation of brain alpha 2-adrenoceptors by centrally acting antihypertensive drugs},
+  journal = {British journal of clinical pharmacology},
+  year    = {1990},
+  volume  = {30 Suppl 1},
+  pages   = {131S--134S},
+  doi     = {10.1111/j.1365-2125.1990.tb05484.x},
+  pmid    = {2176517},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Rabbit, clonidine 6 days: [3H]yohimbine binding lower in hindbrain. A JOURNAL SUPPLEMENT WHOSE REVIEW STATUS IS NOT DETERMINED: never cited alone (the rule of 2 December 2026). Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 5.2}
+}
+
+@article{cerrito1985rat,
+  author  = {Cerrito, F. and Preziosi, P.},
+  title   = {Rat brain alpha 2-pre- and postsynaptic receptors are different or differently modulated?},
+  journal = {Journal of neuroscience research},
+  year    = {1985},
+  volume  = {14},
+  number  = {4},
+  pages   = {423--431},
+  doi     = {10.1002/jnr.490140405},
+  pmid    = {2867226},
+  note    = {ABSTRACT ONLY (abstract read through the PubMed connector, 5 December 2026; fields from the PubMed record, confirmed against the Europe PMC record the same day; Europe PMC isOpenAccess N). Rat, yohimbine or mianserin 12 days: alpha-2 autoreceptor function raised in hypothalamus, [3H]p-aminoclonidine binding unchanged. Cited in docs/records/2026-12/receptor_plasticity_design_2026-12-05.md, section 5.2}
+}
+```
