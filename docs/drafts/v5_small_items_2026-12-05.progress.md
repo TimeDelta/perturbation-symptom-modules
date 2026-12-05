@@ -76,3 +76,10 @@ Items:
   (they depict `assemble_evidence_table.py` and `curated_label_events.py`); the doc reads revision 232, both widgets
   read and saved byte-identical to their stamped sources, neither depicts what a stage counts; stamped at 232.
   Next: commit the code, regenerate `docs/generated/build_exclusions.md`, run the generators and the full suite.
+- step 8 (pages): `origin/main` had moved by five commits (test 1 of 9.162, to `567c1ff`); the branch was rebased onto
+  it, `docs/generated/build_exclusions.md` regenerated at the rebased code commit (3 of 49 sections built, no
+  `data/processed` here; 0 gaps). The clone was shallow at depth 1000 (1,099 commits reachable), so the history
+  generators refused; `git fetch --unshallow origin main`, then every generator under "Documents" and
+  `generate_docs_index.py`. The docs index filed this log under "Other documents": `docs/v5_small_items_*.md` added to
+  the "Documentation and jobs" topic rule beside `docs/build_exclusion*.md`. Stamp-only pages discarded.
+  Next: commit the pages, run the full suite.
