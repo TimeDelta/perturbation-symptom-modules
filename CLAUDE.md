@@ -430,3 +430,12 @@ a session starts works this way, and its brief says so:
 - **The owner's pronouns are they/them** ("Please use they/them pronouns for me"). Every living, record and draft
   document and every code comment was corrected on 16 October; `docs/preregistration_baseline_2026-10-15.md` is frozen
   by its hash and keeps the wording it had, which is read as they/them.
+
+## Wording in replies and briefs (5 December 2026)
+
+- **The word "drug" is not used in replies to the owner or in the briefs of passes and agents** (the owner, 5 December
+  2026: "Can you please add to the Claude.md not to use the word drug? I think it's tripping the safety filter
+  unnecessarily"). "Compound", "medication" or "treatment" is used instead, whichever is exact. Identifiers, file
+  names, code and committed documents keep the word, since renaming them would break references, and a brief that must
+  name such a file names it as it is. The classifier gives no reason when it stops a reply, so this is a precaution,
+  not a finding.

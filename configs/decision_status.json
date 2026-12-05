@@ -122,10 +122,10 @@
    "checked": "2026-12-02"
   },
   "9.17": {
-   "class": "record",
-   "reason": "built 14 October as the charge guard (commit 090f001); the remap the decision cell names was not made",
-   "row_sha256": "024608dbaeb378f3b41b7b4731f743a68b83ee805f47f77fcf6f4a2ee4a7d902",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "the remap to MAM01442, ruled 5 December 2026 under 9.151 step (3), is built with the pin's move to v2.1.1",
+   "row_sha256": "620b3e3ea7efc96cce7ccb4cb4abb1a446af668e35c991ae2a1896f35fdea13c",
+   "checked": "2026-12-05"
   },
   "9.20": {
    "class": "owner",
@@ -664,8 +664,8 @@
   "9.131": {
    "class": "owner",
    "reason": "STAR*D and CATIE access through a faculty lead; the separate experiment comes later",
-   "row_sha256": "6e7a47abc30ca9d1909cc961947e2fed6c75641b697b59f196d0969162f323e5",
-   "checked": "2026-12-02"
+   "row_sha256": "753e2661bf8b03e2f7e0a9377bc63a204ed834417c65ce01e9c53450459daf56",
+   "checked": "2026-12-05"
   },
   "9.132": {
    "class": "owner",
@@ -716,10 +716,10 @@
    "checked": "2026-12-02"
   },
   "9.151": {
-   "class": "session",
-   "reason": "ruled; the Human-GEM update before the draw",
-   "row_sha256": "243f2126c66117e297ee0e83332c020de1deefc49b6063b0bfab892f76f0923b",
-   "checked": "2026-12-02"
+   "class": "owner",
+   "reason": "step (3): chloride ruled 5 December 2026 (option A); the calcium-store reactions, methylcobalamin's label, corrections lines 74 and 79 and the unread GitHub pages wait on the owner",
+   "row_sha256": "9a3325418a8d3ed7ea14404831efc3d5f46a69adfd32a4e867938f6aca4c8e33",
+   "checked": "2026-12-05"
   },
   "9.152": {
    "class": "session",
@@ -780,6 +780,12 @@
    "reason": "the follow-up of (g): the rule joining removal and n over the ratio for near-copy columns, built and tested as an arm of the check with its threshold, then a Fable reading; (i)'s min-to-members stays a pre-confirmatory arm until one admission rule is chosen before the held-out evaluation",
    "row_sha256": "06cfe41d386306ad6eaa2e42521102575ab42a743532602ef9393ed3b84ba5b0",
    "checked": "2026-12-04"
+  },
+  "9.162": {
+   "class": "session",
+   "reason": "test 1 is being built on planted worlds; tests 2 and 3 are sourced by Fable passes",
+   "row_sha256": "81fd7de9a727067c76a35cfac0f365464b41a392395579cb529bc11af55b58d5",
+   "checked": "2026-12-05"
   }
  }
 }
