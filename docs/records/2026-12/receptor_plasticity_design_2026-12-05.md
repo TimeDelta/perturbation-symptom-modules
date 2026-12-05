@@ -188,4 +188,144 @@ within a day, the receptors still raised for several, and a raised response in t
 
 | finding | species, region | method | exposure | source |
 | --- | --- | --- | --- | --- |
-| Benzodiazepine-site binding decreased "primarily between days 4 and 7, with an approximately 50% decrement in each region by day 7"; "Apparent affinity in vivo ... was unchanged"; tolerance on the rotarod over the same days; muscimol-stimulated chloride uptake decreased at day 7 | mouse; cortex, hypothalamus, hippocampus | specific uptake of [3H]Ro15-1788 in vivo; membranes; synaptoneurosomes | lorazepam by osmotic pump, 14 days | Miller et
+| Benzodiazepine-site binding decreased "primarily between days 4 and 7, with an approximately 50% decrement in each region by day 7"; "Apparent affinity in vivo at the receptor was unchanged in cortex"; tolerance on the rotarod over the same days; "Muscimol-stimulated chloride uptake into cortical synaptoneurosomes was decreased at day 7" | mouse; cortex, hypothalamus, hippocampus | specific uptake of [3H]Ro15-1788 in vivo; "Similar results were observed in membrane preparations" | lorazepam by osmotic pump, 1 to 10 mg/kg/d, 14 days | Miller et al. 1988 (I) |
+| After stopping: binding "returned to control levels by day 2 ... but had increased above controls at day 4", and "returned to control levels by day 7"; open-field activity "increased at 4 days", control by day 7; chloride uptake "increased at day 4" | mouse, several regions | the same, and [3H]flunitrazepam on membranes | lorazepam 2 mg/kg/d for 7 days, then stopped | Miller et al. 1988 (II) |
+| "decreased postsynaptic sensitivity to GABA", "seen when diazepam administration was three weeks or longer", reversed "rapidly" by the antagonist Ro15-1788; "a decrease in the ability of GABA to enhance benzodiazepine binding ... without significant changes in benzodiazepine binding site density or affinity" | rat; dorsal raphe (iontophoresis), cerebral cortex (binding) | iontophoresis of GABA onto single cells; radioligand binding | diazepam, 3 weeks or longer | Gallager et al. 1984 |
+| "the majority of the studies essentially do not show any significant difference in subunit expression"; "a general central downregulation or even consistent region-specific changes in GABA A receptor expression after chronic benzodiazepine use are not supported by the literature"; of the 1984 study, "a 50% decrease in the GABA enhancement of benzodiazepine-binding" | review of animal and human work | | | Vinkers and Olivier 2012 (full text) |
+
+**Disagreement, recorded beside the rows.** Miller et al. found the benzodiazepine site halved in the mouse within a
+week of lorazepam; Gallager et al. found no change in its density in the rat after three weeks of diazepam, and the
+2012 review, which had the later literature, concludes that a general fall in number is not supported. Species,
+compound, route, duration and assay all differ, so the disagreement is method-dependent and is not settled here; the
+review itself notes that results depend on whether the compound is given by daily injection or by minipump.
+
+**What the GABA_A rows say.** (i) The function adapts in the homeostatic direction in both laboratories: less
+response to GABA or to muscimol after weeks of a positive modulator. (ii) Whether the *number* changes is disputed,
+and the adaptation the review holds best supported is uncoupling, "a decreased ability of benzodiazepines to enhance
+GABA-induced IPSPs", which is a change of gain with no change of number and is reversed within minutes by an
+antagonist. So for this receptor a node that stands for number alone would have nothing agreed to hold. (iii) After
+stopping, binding and function do not relax back to control: they pass through it and are *above* control at day 4,
+with raised activity on the same day. A state that relaxes at one rate toward a set point cannot pass through it, so
+this needs a second slow state, or two processes of different speed. It is one laboratory's finding in one species.
+(iv) The review separates the two things the lowered reading would join: "tolerance and withdrawal symptoms may
+constitute separate entities" (zolpidem giving withdrawal with little tolerance).
+
+### 2.5 Opioid receptors, transporters, nicotinic receptors, adenosine receptors
+
+| finding | species, region | method | exposure | source |
+| --- | --- | --- | --- | --- |
+| "Total brain opioid receptors increased 1.9-fold by day 8 of naltrexone administration, after which no further increase was observed"; "a coordinated up-regulation of brain mu and delta receptors, but did not cause a significant change in the density or affinity of kappa or sigma receptors"; after stopping, "a return to nearly control levels ... in a period of 6 days"; morphine analgesia enhanced and falling "in parallel to opioid receptor density" | rat, whole brain | radioligand binding | naltrexone, chronic | Tempel, Gardner and Zukin 1985 |
+| "a 41% [3H][D-Ala2-D-Leu5]enkephalin and 55% [3H] [D-Ala2-MePhe4-Gly(ol)5]enkephalin increase in radiolabeled opioid binding"; morphine's analgesic potency and lethality "increased 2.5 times"; "Treatment for 1 day did not produce any significant increases" | mouse, brain | radioligand binding | naltrexone pellet, 8 days | Yoburn et al. 1986 |
+| "there are large gaps in understanding the molecular processes responsible for loss of MOR function after chronic exposure to opioids" | review | | agonists | Williams et al. 2013 |
+| SERT density "decreased by 80-90% in SSRI-treated rats but not in those treated with phenelzine or DMI"; the test inhibitor "had no effect on the clearance of serotonin in SSRI-treated rats"; SERT mRNA "unaltered" | rat, hippocampus CA3 (binding), raphe (mRNA) | [3H]cyanoimipramine autoradiography; in vivo electrochemistry | minipump 21 days, paroxetine or sertraline | Benmansour et al. 1999 |
+| "Bmax values were reduced by 70% and 60% in hippocampal and cortical membranes", Kd unchanged; "a 50% and 60% reduction of the in vitro 3H-5-HT uptake"; the prolongation of serotonin's effect "significantly greater" after 2 days of treatment than after 21 | rat, hippocampus, cortex, dorsal raphe | [3H]paroxetine binding on membranes, 48 hours after stopping; uptake in slices; unit recording | paroxetine 10 mg/kg/d, 21 days | Pineyro et al. 1994 |
+| Norepinephrine-transporter binding and uptake "decreased in hippocampus and cortex after treatment with desipramine"; none with paroxetine; its mRNA "unchanged" | rat | [3H]nisoxetine binding; uptake | minipump 3 to 6 weeks | Benmansour et al. 2004 (the laboratory of the 1999 study) |
+| "increased (-)-[3H]nicotine binding" in five of six regions; "an increase in the density of the receptors rather than a change in their affinity" (no size in the abstract) | human post mortem | [3H]nicotine binding on membranes | smoking | Benwell, Balfour and Anderson 1988 |
+| Binding "significantly higher (250-300%)" in prefrontal and temporal cortex; "300 to 400% of control" by autoradiography; hippocampus 160 to 290 per cent of control | human post mortem, smokers against matched non-smokers | [3H]epibatidine and [3H]cytisine, homogenate and autoradiography | smoking | Perry et al. 1999 |
+| "a significant increase in levels of A1-adenosine, nicotinic and muscarinic receptors, serotonergic receptors, GABAA receptors and L-type calcium channels" (no sizes in the abstract); a weaker antagonist "caused only an increase in levels of A1-adenosine receptors" | mouse, cerebral cortex | radioligand binding | caffeine and other xanthines by mouth | Shi and Daly 1999 |
+| "an increase in the number of binding sites for [3H]-CHA ... without any change in receptor affinity" (no size), with tolerance of reticular neurons and of locomotion | rat, mesencephalic reticular formation | [3H]cyclohexyladenosine binding; unit recording | caffeine 5 to 10 mg/kg/d, 2 weeks | Chou et al. 1985 |
+| A1 receptors "all ... shifted to the high affinity state" (33 per cent of them in controls); "a 35% enhancement" of A1-mediated inhibition of adenylate cyclase; beta-receptors 233 to 190 fmol/mg protein | rat, cerebral cortex | agonist binding with guanine nucleotide; cyclase; [125I]iodocyanopindolol | caffeine 0.1 per cent in water, 28 days | Green and Stiles 1986 |
+| Complete tolerance, yet "no differences ... in number and affinity of adenosine binding sites or in receptor-mediated increases (A2 adenosine receptor) and decreases (A1 adenosine receptor) in cAMP accumulation"; "up-regulation of adenosine receptors is not the mechanism of tolerance" | rat, cerebral cortex | radioligand binding; cAMP | caffeine 60 to 75 mg/kg/d | Holtzman, Mante and Minneman 1991 |
+
+**Disagreements, recorded beside the rows.** (a) *Opioid size*: 1.9-fold in the rat against 1.4- to 1.55-fold in the
+mouse at the same day; species, ligand and dose differ (method-dependent). (b) *Adenosine*: Chou et al. and Shi and
+Daly found the A1 number raised, Green and Stiles a shift of affinity state with a larger response, and Holtzman et
+al. neither a change of number nor of response in the same region at a higher dose. Not settled here. (c) *SERT
+size*: 80 to 90 per cent by autoradiography in CA3 against 60 to 70 per cent on membranes; two laboratories, two
+ligands, the same direction.
+
+**What these rows say.**
+
+- *Opioid.* An antagonist raises mu and delta number within about 8 days, the response to an agonist rises with it
+  and both return in about 6 days: the homeostatic sign, in two laboratories and two species. **The kappa receptor
+  did not change under the same treatment**, so a measurement on one member of a receptor family does not carry to
+  its neighbours. For *agonists*, which is what the admitted opioid compounds are, the review read does not put loss
+  of function down to number.
+- *Transporters.* The serotonin transporter is lost under its own inhibitors, by 60 to 90 per cent, with its
+  transcript unchanged, and the norepinephrine transporter under its own inhibitor likewise. The loss followed the
+  transporter's own inhibitor and not antidepressant treatment in general. **Whether it follows the inhibitor on the
+  transporter or the raised transmitter is not separated by what was read**: phenelzine, which did not lower the
+  transporter, would separate them only if it raised extracellular serotonin as much, and that was not read. Either
+  way this is not a homeostatic response to less transport, which would be more transporters. Its consequence for
+  the lowered reading is the opposite of a rebound: after stopping, transport is still reduced.
+- *Nicotinic.* The agonist's users have 1.6 to 4 times the binding, in two laboratories, in man. The abstracts name
+  the ligands and not the subunits, so tying this to `CHRNA4` and `CHRNB2` is a curation step not done here. The sign
+  is the non-homeostatic one for an agonist. (That nicotine desensitises the receptor, which would make this a
+  homeostatic response to less signalling, is a common account; no source for it was read in this pass, so it is
+  not asserted.)
+- *Adenosine.* Disputed in number. One study shows adaptation spreading well beyond the receptor the compound
+  blocks, and another a fall in beta-receptors under caffeine, which is adaptation at a receptor the compound
+  reaches only through the network.
+
+### 2.6 How fast: turnover in physical units
+
+The item 11 record asks that each slow marking rest on sources. The repopulation of a receptor after irreversible
+inactivation gives its turnover directly: production at a rate r, loss at a rate constant k times the amount, so a
+change in either moves the amount to its new level with time constant 1/k.
+
+| receptor | value | species, region | method | source |
+| --- | --- | --- | --- | --- |
+| D2 | "the receptor degradation rate constant in the denervated striatum (0.0054/h) was equal to that in the intact striatum (0.0052/h)"; reappearance 2.8 fmol/mg protein/h intact, 3.8 denervated; recovery "approximately 9% of control binding per day" | rat, striatum | [3H]spiroperidol after EEDQ | Neve, Loeschen and Marshall 1985 |
+| D2 | vehicle "k = 0.0049.h-1; r = 1.10 pmol.h-1/g protein", half-time of recovery 141.4 h; after 21 days of (-)-stepholidine, density up 43.7 per cent with k = 0.0082 and r = 2.65, half-time 84.5 h | rat, striatum | radioligand binding after EEDQ | Zou, Cai and Jin 1996 |
+| D2 | the model form: "a constant rate of receptor production and a rate of degradation that was dependent on receptor concentration"; reserpine: density up 21 per cent "accompanied by an increase in the initial recovery rate" | rat, striatum | [3H]spiperone after EEDQ | Norman, Battaglia and Creese 1987; Leff, Gariano and Creese 1984 ("chronic reserpine treatment, which produces dopamine receptor up regulation, also produces accelerated receptor recovery") |
+| D1 | half-life 53 h (controls) | rat, neostriatum | [3H]SCH23390 after EEDQ | Dewar, Paquet and Reader 1997 |
+| D1 | k 0.0048 /h, half-time 144.4 h | rat, striatum | binding after EEDQ | Zou, Cai and Jin 1996 |
+| D1 | k "from 0.0163 to 0.0315 h-1"; "a considerably faster turnover than the D2 receptor" | rat, four forebrain regions | [3H]SCH23390 autoradiography after EEDQ | Fuxe et al. 1987 |
+| 5-HT1A, 5-HT1B | "half-lives of receptor recovery (124.1 versus 212.5 hr)", k = 0.0056 and 0.0033 /h | rat, cortex | binding after EEDQ | Pinto and Battaglia 1994 |
+| 5-HT2A | production and loss "markedly greater than the respective values for the 5-HT1 subtypes"; back to 74 per cent of the original population at 7 days after about 90 per cent loss | rat, cortex | [3H]ketanserin after EEDQ | Pinto and Battaglia 1994; Battaglia et al. 1986 (one laboratory) |
+
+**The D2 half-life.** Two laboratories, the same kind of experiment: k of 0.0052 and 0.0049 per hour, a half-life of
+133 to 141 hours (**5.6 to 5.9 days**) and a time constant 1/k of 8.0 to 8.5 days (this pass's arithmetic from the
+first; the second states its half-time). Norman et al. 1987 and Leff et al. 1984 hold their own numbers in full texts
+this pass could not read (section 11, refusals); they give the model form and the direction and are not the source
+of the value. The cat PET decay after withdrawal, from 35 to 20 per cent in a week, is a half-life of 8.7 days if
+exponential: the same order, by another method in another species (method-dependent).
+
+**Disagreement, recorded beside the rows.** The three D1 values span a half-life of 22 to 144 hours; homogenate
+against autoradiography and the ligand differ. D1 is not an entry receptor of the cases this record turns on and the
+spread is not settled here.
+
+**What the turnover rows say.** (i) Receptor amount is a quantity with a production and a loss, and **where the
+route of a change was measured, the rise came through production**: denervation raised D2 reappearance by a third
+with the loss constant unchanged (a steady state r/k of 704 against 538 fmol/mg, a rise of 31 per cent by this
+pass's arithmetic); stepholidine raised production 2.4-fold against a 1.7-fold faster loss (a ratio of 1.44, the
+measured 43.7 per cent). So an amount node with an input on its production is the measured form, not a device.
+(ii) The time constants are **days**: about 8 for D2, 7 and 13 for 5-HT1A and 5-HT1B, less for 5-HT2A. That agrees
+with the adaptation rows above: beta-receptors within 5 to 7 days, opioid by day 8, the benzodiazepine site by day
+7, 5-HT2A within 3. With a time constant of 8 days a step is 83 per cent complete at 2 weeks and more than 99 per
+cent at 6. (iii) So the slow marking of the item 11 record has a measured basis: these states are four or more
+orders of magnitude slower than synaptic transmission and one or two slower than most compounds leave the body. Where
+a compound leaves no faster than the receptor relaxes (a depot formulation, a half-life of days), the two are not
+separated and the lowered plateau is never visited.
+
+### 2.7 Number times occupancy: the arithmetic the designs turn on
+
+This pass's own arithmetic on the numbers above
+(`receptor_plasticity_design_2026-12-05_product_and_gate_arithmetic.py`, output beside it; it reads no graph).
+Read a receptor's signalling, relative to rest, as amount times unblocked share. Then for a blockade b and a rise in
+amount a, the deviation from rest is (1 + a)(1 - b) - 1 = a - b - ab.
+
+| blockade b | rise a | product | sum (a - b) | share of the blockade the rise restores, product |
+| --- | --- | --- | --- | --- |
+| 0.60 | 0.35 | -0.46 | -0.25 | 23 per cent |
+| 0.80 | 0.20 | -0.76 | -0.60 | 5 per cent |
+| 0.80 | 0.35 | -0.73 | -0.45 | 9 per cent |
+| 0.80 | 0.40 | -0.72 | -0.40 | 10 per cent |
+| 0.95 | 0.35 | -0.93 | -0.60 | 2 per cent |
+| 1.00 | 0.35 | -1.00 | -0.65 | none |
+
+- **During exposure, more receptors rescue little.** At the occupancy where the rise is measured (80 per cent, in
+  the cat) the 35 per cent rise restores 0.07 of the 0.80 lost. The sum credits it with 0.35, five times as much,
+  and at full blockade leaves a receptor with no free site signalling at a third of rest.
+- **After exposure, the whole rise shows.** At b = 0 product and sum agree: +0.35. The two forms differ only by the
+  cross term ab, which is largest exactly where the antipsychotic rows sit.
+- **Signalling is above rest only below a blockade of a/(1 + a)**: 17, 26 and 29 per cent for rises of 20, 35 and 40
+  per cent. So with number alone a dose *reduction* that leaves occupancy at, say, 60 per cent does not put D2
+  signalling above rest (-0.46); only something close to a full withdrawal does. The sum would put the crossing at
+  b = a and so overstates how early it comes.
+- **A single gain does not fit the two occupancies measured.** If the amount followed the signalling as a power law
+  through the 80 per cent point, the same law predicts a rise of 19 per cent at 60 per cent occupancy, where the cat
+  study found none. With two points the form is a threshold somewhere between 60 and 80 per cent and nothing finer.
+- The coordinate matters for these sizes. The item 11 record made the same comparison in logarithms (a rise of 20 to
+  40 per cent restores 9 to 28 per cent of a 70 to 88 per cent blockade); in fractions the same rows give 4 to 17 per
+  cent. Both say number alone is a small share. Section 10 takes up which coordinate the registered state is in.
