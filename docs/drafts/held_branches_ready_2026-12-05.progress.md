@@ -65,3 +65,50 @@ here.
   `a644aab5-1739` depicts `mechanistic_pathway_learning/evaluation/experiment_data.py` (item 37b's own comment change,
   as its log of 4 December recorded). The data test ran as its `no-graph-on-disk` case (skipped; no `data/processed`
   here). Branch A is ready. Next: branch B, `humangem-v211-ready` from `ac43b9b`, merge `origin/main`.
+- Step 6 (B). Created `humangem-v211-ready` from `ac43b9b` and merged `origin/main`, which had moved to `567c1ff` (five
+  commits of test 1 of 9.162 since `1fa8e83`; none touches 9.151, 9.17 or 9.4). Conflicts only in generated pages
+  (`docs/README.md`, `docs/file_index.md`, `docs/status.md`): main's text taken, to be regenerated; the registry and
+  `generate_docs_index.py` merged without conflict and the registry parses. Merge commit `53748dd`. (This log is kept
+  in the session scratchpad while branch B is checked out, and copied back to branch A at the end.) Read for B: the
+  build log `docs/drafts/human_gem_v211_adjudicated_build.progress.md`, the record's sections 1d, 6 and 7, and main's
+  rows 9.151, 9.17 and 9.4. What main's 9.151 says that the branch's text must agree with: chloride option A ruled
+  on 5 December 2026 ("I accept fix A for chloride"), the remap 9.17 named as the fix, the arithmetic of 9.4 checked
+  with MAM01442; and "The record's other step (3) items are not ruled: the five calcium-store reactions MAR20212 to
+  MAR20216, methylcobalamin's label (CHEBI:28115), lines 74 and 79 of `configs/human_gem_corrections.csv` [main's
+  numbering: the gene-rule rows of MAR20096 and MAR20097, lines 45 and 50 on the branch], and the GitHub pages the
+  pass could not read." Found on the branch: the chloride comments agree; five places call the gene-rule rows
+  "adjudicated" with no word that 9.151 lists their new effect as not ruled; the runbook's "Still open in step (3)"
+  omits those rows and the GitHub pages; and the module docstring of `graph/build_physiology_graph.py` still says
+  the MAR20096/MAR20097 rows "wait for adjudication" and that reading the model "raises at MAR20096 until then", stale
+  since the branch's own `1b98e2e`. Next: those edits, the licence row, the registration.
+- Step 7 (B). Edits, committed as `4645a11`: registered `docs/drafts/human_gem_v211_adjudicated_build.progress.md`
+  (class draft, after the branch's other Human-GEM log) with the topic pattern `docs/human_gem_v211_*.md` ("The
+  physiology graph"); added a dated row for Human-GEM v2.1.1 to the licence table of `docs/label_source_review.md`
+  section 11.2, from the record's section 6 (the provider's words checked against the saved page
+  `pages/bb5e0179a1e9bdb5.txt` and its `.json` beside it: headed "Attribution 4.0 International", operative title
+  "Creative Commons Attribution 4.0 International Public License", sha256 `bb5e0179...531c`, address
+  `raw.githubusercontent.com/SysBioChalmers/Human-GEM/v2.1.1/LICENSE.md`, read 2026-12-04T22:18:31Z), and a dated note
+  under the table that its 11 October sentence calling CTD "the one source in this table that the study uses" is
+  history; the record's own words "Attribution is the condition; the project already cites the model" are quoted there
+  (the model is `ref15_robinson2020`). Text brought in line with 9.151: the corrections module docstring, two guard
+  comments and one test docstring now say 9.151 lists the gene-rule rows of MAR20096 and MAR20097 as not ruled; the
+  runbook's "Still open in step (3)" names them and the GitHub pages and says chloride was ruled; a dated line in item
+  21 of `docs/exploration_queue.md`; the stale module docstring of `graph/build_physiology_graph.py` corrected. The
+  chloride comments (`IONS_WITHOUT_A_HUMAN_GEM_CHARGE`, `ION_POOL_ALIASES`, `ION_CHEBI_TERM_OF_BASE`, the Reactome
+  import and the chloride tests) already agreed with 9.151, 9.17 and 9.4 and were not changed. The touched test files
+  pass (79 passed, 12 skipped).
+- Step 8 (B). Generators run, stamp-only pages discarded, the rest committed (`c926094`). Full suite at `c926094`: first
+  run 6 failed, 2744 passed, 53 skipped (341 s): `test_documentation_process.py::
+  test_the_status_page_and_the_readme_block_are_current` and five study-sheet stamps. The status check passed when run
+  by hand straight after (`generate_status.py --check`: current) and the file alone passed (65 passed); a second full
+  run gave 5 failed, 2745 passed, 53 skipped (337 s), the five stamps only. So the status failure was transient, cause
+  not found (no file of this worktree changed between the runs; a script in the session scratchpad was rewritten by
+  another process meanwhile, which may mean another session was running generators). The five stamps, none stamped:
+  `081c3c6e-6907`, `mtp7zsmsxgy.20783`, `mtp7zsmsxgy.28782` (on `graph/compartment_ph.py`, stale at the branch's base
+  as its own log says) and `7d950678-d77c`, `a7538790-dcbd` (on `graph/reactome_import.py`, the branch's comment
+  changes). Branch B is ready. Next: back to branch A, merge `origin/main` again (it moved to `567c1ff` after A's
+  first merge), regenerate, suite, and copy this log back.
+- Step 9 (A). Back on `item37b-ready`; this log copied back from the scratchpad. Merged `origin/main` (`567c1ff`) again,
+  so the branch carries main's state as of this pass: conflicts only in `docs/README.md`, `docs/file_index.md` and
+  `docs/status.md` (main's text taken, regenerated next); the registry and `generate_docs_index.py` merged without
+  conflict. Merge commit `cfef67c`. Next: generators, suite.
