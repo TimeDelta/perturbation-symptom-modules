@@ -1761,6 +1761,11 @@
       "class": "draft",
       "recorded": "2026-12-05",
       "what": "the working log of the status-cell sweep of 5 December 2026: for each of the 101 rows checked, the claims read, the commits, files and generated pages they were checked against, and whether each holds; engineering only, no row edited"
+    },
+    "docs/drafts/land_wave7_sweep_2026-12-05.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-05",
+      "what": "the working log of the engineering pass of 5 December 2026 that landed code review wave 7 and the status-cell sweep's draft on main and applied the sweep's factual corrections (parts A1 and A2, and two claims outside the cells) to docs/open_decisions.md and configs/decision_status.json: the evidence checked for each row, the rows edited and left, and the study-sheet diagrams checked and stamped; engineering only, no source read"
     }
   }
 }
