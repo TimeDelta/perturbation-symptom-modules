@@ -203,3 +203,9 @@ subtitle to read the head as ruled on 1, 2 and 4 December. Same procedure; befor
 - `origin/main` moved to `8dc61f7f` (the 9.161 (g) arm, `70521085`, and its pages). The fixes' commit rebased onto it
   unchanged (`15d4dd9a`), the generators rerun (`86812c89`), the checkers report everything current. Full suite at
   `86812c89`: 3299 passed, 51 skipped, no failure (10 min 32 s). End of the pass; not pushed.
+- The key line too (the owner: "yes, fix the key line too"). `713638b8-497a`'s key "(adopted 30 Nov, head ruled 1 and 2
+  Dec)" -> "(adopted 30 Nov, head ruled 1, 2 and 4 Dec)"; staged, looked at in the connector's screenshot, published
+  (pub 22), read again, source saved; `09b_modules_as_decided.png` rendered and looked at (the line fits the frame);
+  `docs/study_sheet.md` rebuilt (unchanged, revision 232); stamped at revision 232 at `4bc84e10`. Checker current;
+  the two study-sheet tests pass (74). `origin/main` fetched: `86812c89`, under `4bc84e10`. Next: commit, the
+  generators, the suite.

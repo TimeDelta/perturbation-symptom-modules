@@ -648,9 +648,9 @@
         "file:mechanistic_pathway_learning/models/support_reach.py": "e2017488abed23e948fa963233246fab69417a05a6ed56f6c684a22f61c7a484"
       },
       "checked": "2026-12-05",
-      "checked_at_commit": "99840876",
+      "checked_at_commit": "4bc84e10",
       "figure": "09b_modules_as_decided",
-      "source_sha256": "8fa4906b4bd62038412274464fc7bde0133997b2b3f7539af792f6d91582487d",
+      "source_sha256": "3e1070ecc29ab551b92a93d7b6e4a88fb03aa25dbc0e79f814d722b55fe6013f",
       "revision": 232
     },
     "64d7b2e6-81e2": {
