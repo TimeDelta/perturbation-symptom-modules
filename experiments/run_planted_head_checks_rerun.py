@@ -42,8 +42,9 @@ Check A, the links (9.158 (16), 9.159 (2), (8) to (10), (16), (17); 9.160 (1) to
   its leak; each link's profile gain G (the free fit against the same fit with the link at 0, the rest refitted); its
   number cost R; and each price arm's price (the flat per-open-link half). A link is kept when its gain exceeds its
   price, as the price pass and the weak-links pass counted (`docs/records/2026-12/link_price_2026-12-02.md`, section
-  3); the subset code is solved exactly for the gains (sort, keep while the code length of one more link is paid); the
-  data-chosen rate by EM. Also measured there: the evidenced-negatives arm of 9.160 (16) and the cost of a module's
+  3); the subset code by a greedy pass over the gains (sort, keep while the code length of one more link is paid, and
+  stop at the first link that does not pay), which is the first local optimum and not always the exact minimum of
+  the code (kept_by_price); the data-chosen rate by EM. Also measured there: the evidenced-negatives arm of 9.160 (16) and the cost of a module's
   own numbers (9.160 (8)).
   Layer 2, the head trained with hard-concrete links: one log alpha per link in a HardConcreteNodeGate of shape [K, S].
   Link forms: `gate`, the link is its own gate (9.158 (16)); `gate_times_strength`, a gate times a strength
@@ -88,7 +89,8 @@ Check A, the links (9.158 (16), 9.159 (2), (8) to (10), (16), (17); 9.160 (1) to
         link's strength.
     (c) `data_chosen` (9.160 (13)): one open rate pi for every candidate link, re-estimated each epoch as the expected
         open share (in layer 1, by EM over the links' evidence, the weak-links pass's "alike" arm), a choice cost of
-        ln((1 - pi) / pi) per open link, and the number cost under the uniform prior with P cancelling. In training its
+        ln((1 - pi) / pi) per open link, and the number cost with P cancelling, under the uniform prior in layer 2 and
+        under each prior, one arm each, in layer 1 (static_price_arms). In training its
         derivative per open link is the subset code's under the same prior and P reading, to within psi(M - k + 1) -
         psi(k + 1) against ln((M - k) / k), so in layer 2 the two are one arm; both are kept.
   Module numbers (9.160 (8)): a module's scale and bias pay the number cost only, with P the training perturbations
@@ -210,7 +212,9 @@ from mechanistic_pathway_learning.models.noisy_or_pathway_module_model import (
 )
 
 STRONG_LINK, WEAK_LINK = 0.9, 0.3  # 9.159 (2): links of 0.3 planted beside 0.9
-MOSTLY_OPEN_LOG_ALPHA = 2.0  # 9.159 (8)'s "mostly open" start; expected gate about 0.82, the 1 December reading's probe
+# 9.159 (8)'s "mostly open" start, the 1 December reading's probe: expected gate 0.857 (HardConcreteNodeGate's
+# expected_gate; that reading wrote "about 0.82")
+MOSTLY_OPEN_LOG_ALPHA = 2.0
 STARTS = ("half_open", "built_expected_link", "mostly_open")  # 9.159 (8); half_open is the ruled start
 SCHEDULES = ("none", "ramp", "delay_then_ramp")  # 9.159 (9); each ends at the full cost
 LINK_FORMS = ("gate", "gate_times_strength")  # 9.158 (16) and 9.159 (17)
@@ -697,10 +701,14 @@ def kept_at_chance(score: np.ndarray, planted: np.ndarray, chance: int) -> np.nd
 
 
 def kept_by_price(arm: PriceArm, gains: np.ndarray, number: dict, p_counts: dict, num_training: int) -> np.ndarray:
-    """[K, S] bool: the links a price keeps, each against its gain. The subset code is solved exactly for these gains:
+    """[K, S] bool: the links a price keeps, each against its gain. The subset code is solved greedily for these gains:
     the links in order of gain less number cost, kept while that exceeds the code length of one more link,
-    ln((M - k + 1) / k) for the k-th. The data-chosen rate is the fixed point of EM over the links' evidence, gain less
-    number cost (the weak-links pass's "alike" arm)."""
+    ln((M - k + 1) / k) for the k-th, and stopped at the first that does not. Both that score and that increment fall
+    with k, the increment below 0 past k = (M + 1) / 2, so a later link can pay again after one that does not, and the
+    exact minimum (the k that maximises the running sum of the margins, its top k kept) can keep more links: it opens
+    every link when the gains are all non-negative and no number cost is charged. Until 5 December 2026 this docstring
+    and the page called the greedy pass exact. The data-chosen rate is the fixed point of EM over the links' evidence,
+    gain less number cost (the weak-links pass's "alike" arm)."""
     num_modules, num_symptoms = gains.shape
     candidates = num_modules * num_symptoms
     if arm.kind == "data_chosen":
@@ -1924,10 +1932,10 @@ SAME_ARM_IN_TRAINING_TEXT = (
     f"In training, `{replace(BASE_TRAINED_ARM, choice='subset_code').name}` and `{PriceArm('data_chosen', None, 'uniform', 'P_cancels').name}` "
     "are one arm, not two readings: both charge R under the uniform prior with P cancelling, and the subset code's "
     "derivative in the expected open count k, d/dk ln C(M, k) = psi(M - k + 1) - psi(k + 1), is the data-chosen rate's "
-    "ln((1 - pi) / pi) at pi = k / M (formed once per epoch) to within 0.1 nat while 5 or more links are expected open, "
+    "ln((1 - pi) / pi) at pi = k / M (formed once per epoch) to within 0.1 nat while 5 or more links are expected open and 5 or more closed, "
     "so the gates move under nearly the same derivative per link. Both are kept, so the layer-2 tables hold nine distinct "
-    "price arms and not ten. In layer 1 they are computed differently (the subset code solved exactly for the gains, the "
-    "rate by EM over the links' evidence).")
+    "price arms and not ten. In layer 1 they are computed differently (the subset code by a greedy pass over the gains, "
+    "stopped at the first link that does not pay its code length, the rate by EM over the links' evidence).")
 
 
 def separate_gate_text(runs: list[dict]) -> str:
@@ -2161,11 +2169,13 @@ def choices_text(link_settings: LinkRerunSettings, attention_settings: Attention
         f"The prior on a module's scale and bias: normal, sd {MODULE_NUMBER_PRIOR_SD:g}. P below 1 is taken as 1.",
         f"- The smoothed-R arm averages R across epochs with weight {SMOOTHING_WEIGHT:g} on the earlier average.",
         "- The data-chosen rate is re-estimated each epoch as the mean probability of a link being open; in layer 1, by EM "
-        "over each link's gain less its number cost (uniform prior).",
+        "over each link's gain less its number cost, under each prior (one arm per prior).",
         f"- A second open set under the expected value, above {EXPECTED_OPEN_THRESHOLD:g}, beside \"above 0\".",
         "- Layer 1 counts each price arm's keeps link by link against the profile gain (as the price pass and the weak-links "
-        "pass did), not by a joint search per arm; the subset code is solved exactly for the gains.",
-        f"- Layer 1's joint fits (L-BFGS-B) stop when the loss falls by less than {JOINT_FIT_TOLERANCE:g} nats over {JOINT_FIT_WINDOW} "
+        "pass did), not by a joint search per arm; the subset code by a greedy pass over the gains, kept in order while each next "
+        "link pays its code length and stopped at the first that does not, which is not always the code's exact minimum.",
+        f"- Layer 1's joint fits (L-BFGS-B) stop when the objective (the loss plus 9.160's activation price, since 3 December "
+        f"2026) falls by less than {JOINT_FIT_TOLERANCE:g} nats over {JOINT_FIT_WINDOW} "
         "iterations, or when L-BFGS-B stops by its own rules (no further reduction at machine precision; every projected "
         f"gradient component below 1e-6), with a cap of {JOINT_FIT_CAP} iterations; each fit records whether it converged and in "
         "how many iterations, and the counts are given under layer 1. On four fits of a probe on 3 December 2026 (world 0 at "

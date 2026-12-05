@@ -127,6 +127,16 @@ def test_every_negative_control_reliever_opposes_every_module_with_three_sources
     assert not np.allclose(relievers[0], relievers[1])  # members drawn afresh per reliever
 
 
+def test_the_negative_controls_drive_is_not_equal_across_modules(world):
+    """The docstring of every_module_relievers (corrected 5 December 2026): each module's sources are dosed to give that
+    module minus its half-way value alone, but summed with the other modules' sources they spill over, so a control
+    reliever's planted drive differs between modules, unlike a positive reliever's drive on its own module (beta)."""
+    scaled, reached = compound_field(world, every_module_relievers(world, TreatmentSettings()))[1:]
+    drive_over_beta = planted_drive(world, scaled, reached) / world.planted_bias
+    assert np.all(drive_over_beta > 0), "every control reliever lowers every module"
+    assert drive_over_beta.max() - drive_over_beta.min() > 0.1, "not one drive for every module"
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Drives and the planted truth
 # ---------------------------------------------------------------------------------------------------------------------
@@ -176,6 +186,15 @@ def test_perfect_differentiation_has_the_smallest_exact_p():
     record = differentiation(relief, np.random.default_rng(0), 100)
     assert record["mean_rank"] == 1.0 and record["ranked_first"] == 4 and record["normalised"] == 1.0
     assert record["p_assignment"] == pytest.approx(1 / math.factorial(4)) and record["assignments"] == "exact"
+
+
+def test_a_drawn_null_counts_the_observed_assignment_in():
+    """Past EXACT_PERMUTATION_LIMIT (9! assignments) the null is drawn and need not hold the identity, so p is
+    (1 + count) / (1 + draws), as pooled_differentiation's; until 5 December 2026 perfect differentiation gave p = 0."""
+    relief = np.eye(9) + 0.01 * np.random.default_rng(0).random((9, 9))
+    record = differentiation(relief, np.random.default_rng(0), 1000)
+    assert record["assignments"] == "1000 drawn" and record["mean_rank"] == 1.0
+    assert record["p_assignment"] == pytest.approx(1 / 1001)
 
 
 def test_relief_that_does_not_depend_on_the_class_shows_no_differentiation():

@@ -1,8 +1,8 @@
 """Planted check of treatment differentiation by derived relief: test 1 of the plan the owner approved on 5 December
 2026, whether the method recovers classes that differ in treatment response. It validates the method, not the model.
 
-Relief is derived by route (b) of decision 9.131, as the owner ruled it on 5 December 2026 ("derived, no relief labels
-trained"): a compound relieves a symptom construct when its predicted effect opposes the modules that induce that
+Relief is derived by route (b) of decision 9.131, derived with no relief label trained, which the owner chose on 5
+December 2026 ("3 b", recorded in decision 9.162): a compound relieves a symptom construct when its predicted effect opposes the modules that induce that
 construct. The derivation is `derived_relief` of `mechanistic_pathway_learning/models/derived_relief.py` (its
 docstring states it and its readings), read here over a head fitted to planted `induces` labels alone; no relief label
 exists in these worlds and nothing is fitted to one. Nothing here is measured on the project's graph or labels: the
@@ -38,8 +38,12 @@ fixed size the planted drive on a reliever's own module ran from about -100 to -
 classes were not meant to carry.
 The negative control (every_module_relievers): the same number of relievers on the same fitted model, each with
 reliever_sources opposing sources on every planted module, the members drawn afresh for each reliever and each
-module's sources at the dose that alone gives that module minus its half-way value; so every reliever opposes every
-module equally, no reliever belongs to one class more than another, and no differentiation exists.
+module's sources at the dose that alone gives that module minus its half-way value; so every reliever is built by
+the same draw for every module, no reliever belongs to one class more than another, and no class-specific
+differentiation exists. The planted drive is not equal across modules: each module's sources also spill onto the other
+modules, so a reliever's summed drive on a module is not beta (on 5 December 2026, world seed 0 at kappa 1: 0.44 to
+3.09 times beta with 600 nodes and 1000 training perturbations, 0.56 to 1.28 with 120 and 80); the control's null
+rests on the relievers being exchangeable, not on that drive being equal.
 
 The planted truth (planted_patient_relief), a check of the classes rather than of the method: class k's patient has
 planted module k half active (logit 0) and every other module at rest (logit beta); a compound adds its planted drive
@@ -68,7 +72,8 @@ of classes whose own reliever ranks first, and the normalised score (C - mean ra
 relievers the own reliever outranks (1 perfect, 0.5 chance); and a permutation null over reliever-to-class
 assignments: the mean own rank under every assignment of the relievers to the classes (exact, all C! of them, when
 C! <= EXACT_PERMUTATION_LIMIT, else TreatmentSettings.pooled_permutations random ones), p the share of assignments
-whose mean rank is at most the observed one, the observed assignment included. Pooled over the worlds of one coupling:
+whose mean rank is at most the observed one, the observed assignment included (among the C! when exact; counted in,
+(1 + count) / (1 + draws), when drawn). Pooled over the worlds of one coupling:
 the mean of the worlds' mean ranks against TreatmentSettings.pooled_permutations draws of an independent assignment per
 world, p = (1 + count) / (1 + draws). Beside it, each head's test AUROC per symptom against the planted probability's
 (the induces fit itself), and the grown modules' count and recovery of the planted modules.
@@ -271,7 +276,9 @@ def one_module_relievers(world: TreatmentWorld, settings: TreatmentSettings) -> 
 def every_module_relievers(world: TreatmentWorld, settings: TreatmentSettings) -> np.ndarray:
     """[K, N], the negative control: every reliever has, on every planted module, settings.reliever_sources opposing
     sources on unshared members drawn afresh for each reliever, each module's sources at the dose that alone gives that
-    module minus its planted half-way value; so every reliever opposes every module equally."""
+    module minus its planted half-way value; so every reliever opposes every module by the same construction (its
+    summed planted drive on a module is not equal across modules, since each module's sources spill onto the others;
+    module docstring)."""
     generator = np.random.default_rng([world.seed, NEGATIVE_RELIEVER_STREAM])
     num_nodes = world.base.scaled_response.shape[1]
     per_module = unshared_members(world)
@@ -346,10 +353,15 @@ def differentiation(relief: np.ndarray, generator: np.random.Generator, draws: i
     num_classes = len(own)
     null = assignment_null(ranks, generator, draws)
     mean_rank = float(own.mean())
+    at_most = int((null <= mean_rank + 1e-12).sum())
+    exact = math.factorial(num_classes) <= EXACT_PERMUTATION_LIMIT
+    # The exact null holds the observed assignment among its C! assignments; drawn assignments need not, so it is
+    # counted in, as pooled_differentiation counts it (until 5 December 2026 a drawn null could give p = 0).
+    p_assignment = at_most / len(null) if exact else (1 + at_most) / (1 + len(null))
     return {"own_rank": own.tolist(), "mean_rank": mean_rank, "ranked_first": int((own == 1.0).sum()),
             "normalised": (num_classes - mean_rank) / (num_classes - 1),
-            "p_assignment": float((null <= mean_rank + 1e-12).mean()),
-            "assignments": "exact" if math.factorial(num_classes) <= EXACT_PERMUTATION_LIMIT else f"{draws} drawn",
+            "p_assignment": float(p_assignment),
+            "assignments": "exact" if exact else f"{draws} drawn",
             "relief": relief.tolist()}
 
 
@@ -596,7 +608,9 @@ def render(runs: list[dict], pooled: dict, arguments: argparse.Namespace, stamp:
               "classes in each world. Worlds with p <= 0.05: by the exact null of each world (all 8! assignments). "
               f"`{PLANTED_TRUTH}` is the planted truth (the planted noisy-OR's relief of a class's patient), a check of "
               "the classes and not of the method; `planted` is the derivation on the planted model, the method's ceiling; "
-              "`every_module_equally` is the negative control, in which no differentiation exists.", ""]
+              "`every_module_equally` is the negative control, in which every reliever is drawn alike for every module, so no "
+              "reliever belongs to one class more than another (the drive each gives a module is not equal, since each module's "
+              "sources spill onto the others).", ""]
     lines += primary_rows(runs, pooled)
     lines += ["", "## Every reading", "",
               "Pooled mean own rank (pooled p) of each reading of the derivation, construct weighting / opposition.", ""]
