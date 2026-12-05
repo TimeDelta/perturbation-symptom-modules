@@ -285,3 +285,37 @@ Model: Fable 5.2 (claude-fable-5-2). Worktree `agent-a500ee98123344dfd`. Saved p
   pindolol, propranolol; SLC6A4 = "Lu" (the file's `drug` field as it parses), amoxapine, trazodone, vilazodone. So
   the SLC6A4 class of the SIDER count holds no selective serotonin reuptake inhibitor.
 - Next: correct the header and section 0 at the end; finish 2.4; write 2.5-2.7; arithmetic script.
+
+## Step 15 (record: sections 2.4-2.7 written; arithmetic script; committed locally)
+- `receptor_plasticity_design_2026-12-05_product_and_gate_arithmetic.py` and `.txt` beside the record: product v sum
+  table; crossing blockade a/(1+a); closed-loop exponent 0.1865 and open-loop 0.229 from +35% at 80%; the same law
+  predicts +19% at 60% where Ginovart found none (a threshold, not one gain); the gate read from a first pass gives
+  amount 1.446 against the self-consistent 1.35, converging in about 6 passes; turnover half-lives.
+- Sections 2.4 (finished), 2.5, 2.6 (turnover; new), 2.7 written. Next: sections 3-12, then correct header and 0-2.3.
+
+## Step 16 (a classifier stop, then a model fallback; STOPPED)
+- A safety classifier stopped a turn while it was committing section 2.7 (the arithmetic step). The commit c26108cc
+  had already landed, so nothing was lost; per the brief this is not a fallback and the pass logged it and carried on.
+- On the very next turn the model changed from Fable 5.2 to Opus 4.8. Per CLAUDE.md ("Fable only ... for research")
+  and the pass brief, research is not continued on the fallback model. The pass stops here.
+- STATE ON DISK AND COMMITTED (c26108cc on branch worktree-agent-a500ee98123344dfd):
+  - record written through section 2.7 (header and sections 0-2.3 NOT yet corrected against the finished body, per the
+    brief's note; section 0 still says "on Fable throughout; no fallback occurred", which is now false for both passes,
+    and still needs the item-11-on-main correction);
+  - the arithmetic script and its output beside the record;
+  - the SIDER-by-receptor script and output (from the first pass);
+  - 40 Europe PMC confirmation pages and 3 full texts (Vinkers 2012 PMC3321276, Tadokoro 2012 PMC3446226) in
+    data/raw/public_pages/receptor_plasticity_2026-12-05/ of the main checkout.
+- STILL TO DO (a Fable pass resumes here): sections 3 (three designs), 4 (product v sum), 5 (nodes with a measurement
+  and the default), 6 (withdrawal prediction; SIDER counts done), 7 (saturation 9.81/37f, modules 9.158), 8 (graph
+  count owed), 9 (recommendation), 10 (where it disagrees with item 11), 11 (sources + Europe PMC), 12 (bibliography).
+  Then correct the header and sections 0-2.3. All source readings for sections 3-12 are already in this log (steps
+  3-14); sections 3-10 are design/synthesis on the measured numbers and need no new reading, section 11 lists the
+  sources in this log, section 12 builds bibliography entries from the Europe PMC records already saved.
+- NEW since the first pass (all in this log, confirmed against Europe PMC): D2 turnover half-life 5.6-5.9 d (Neve 1985
+  k=0.0052/h; Zou 1996 k=0.0049/h) with the rise coming through production; opioid second source (Yoburn 1986);
+  nicotinic second source (Perry 1999, 250-400%); SERT second source (Pineyro 1994, Bmax -60 to -70%); adenosine
+  dispute (Green & Stiles 1986 affinity-state not number; Holtzman 1991 no change); Vinkers 2012 full text (number
+  disputed, uncoupling best supported); Tadokoro 2012 full text (it did NOT measure occupancy -- the stopped pass's
+  "aripiprazole occupied D2 without raising it" overstates; the depletion/denervation studies are the clean evidence
+  that signalling, not occupancy, drives D2 number).
