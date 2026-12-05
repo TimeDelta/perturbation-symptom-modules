@@ -373,3 +373,48 @@ Disagrees, or corrects:
 
 Not retested here: leaving the floor at n after removal instead of n − k (that reading's section 1.5); the oracle
 removal of the true factors; min-to-members.
+
+### 5.1 The same on fresh seeds (the probe, seeds 3 to 5, measured at `76ca4a39`)
+
+These 351 worlds were built after the composed rule was worded and are not on the page. Mean recovered of 8,
+precision, false modules a world:
+
+| family | floor alone | removal alone, (g) | the joined rule | n over R alone | the composed rule |
+|---|---|---|---|---|---|
+| World 1, c = 0 | 6.39, 0.98, 0.2 | 6.39, 0.98, 0.2 | 6.39, 0.98, 0.2 | 6.39, 0.98, 0.2 | 6.39, 0.98, 0.2 |
+| World 1, c = 0.5 | 1.89, 0.42, 14.7 | 6.14, 0.98, 0.6 | 6.14, 0.98, 0.6 | 2.69, 0.98, 0.1 | 6.14, 0.98, 0.6 |
+| World 1, c = 0.9 | 0.67, 0.22, 13.7 | 6.28, 0.97, 0.2 | 6.28, 0.97, 0.2 | 0.11, 0.97, 0.0 | 6.28, 0.97, 0.2 |
+| exact copies, c = 0 | 5.74, 0.79, 22.7 | 3.22, 0.72, 32.5 | 5.33, 0.99, 0.2 | 5.33, 0.99, 0.2 | 5.33, 0.99, 0.2 |
+| exact copies, c = 0.5 | 0.59, 0.18, 14.3 | 3.33, 0.67, 33.8 | 2.44, 0.98, 0.1 | 2.44, 0.98, 0.1 | **4.63, 0.99, 0.2** |
+| exact copies, c = 0.9 | 0.04, 0.05, 2.3 | 4.44, 0.69, 31.7 | 0.07, 0.97, 0.0 | 0.07, 0.97, 0.0 | **5.15, 0.99, 0.1** |
+| class-correlated, rho 0.5, c = 0 | 7.15, 0.97, 1.7 | 3.15, 0.96, 1.6 | 6.81, 0.98, 0.1 | 6.81, 0.98, 0.1 | 6.81, 0.98, 0.1 |
+| class-correlated, rho 0.7, c = 0 | 7.07, 0.94, 5.9 | 3.59, 0.95, 6.9 | 6.44, 0.99, 0.1 | 6.44, 0.99, 0.1 | 6.44, 0.99, 0.1 |
+| class-correlated, rho 0.9, c = 0 | 6.41, 0.84, 15.4 | 3.85, 0.86, 22.6 | 5.74, 0.99, 0.1 | 5.74, 0.99, 0.1 | 5.74, 0.99, 0.1 |
+| class-correlated, rho 0.5, c = 0.5 | 1.37, 0.27, 15.1 | 4.15, 0.91, 1.4 | 2.74, 0.97, 0.2 | 2.74, 0.97, 0.2 | **6.44, 0.98, 0.1** |
+| class-correlated, rho 0.7, c = 0.5 | 1.30, 0.24, 15.2 | 4.59, 0.90, 6.8 | 2.56, 0.97, 0.2 | 2.56, 0.97, 0.2 | **6.00, 0.98, 0.1** |
+| class-correlated, rho 0.9, c = 0.5 | 0.89, 0.21, 14.6 | 4.63, 0.80, 22.3 | 2.41, 0.97, 0.2 | 2.41, 0.97, 0.2 | **5.26, 0.98, 0.2** |
+
+- Every direction of section 5 holds on the fresh seeds, and the means are within 0.45 of a module of the design
+  seeds'. World 1's row for removal (6.39 / 6.14 / 6.28) is the 4 December reading's own fresh-seed row, to the
+  digit, from the check's code.
+- The composed rule takes the joined rule's decision in all 108 World 1 worlds and all 108 single-fault worlds
+  again, and a different one in the 135 mixed worlds. There it recovers more than the joined rule in 101, the same
+  in 31 and **fewer in 3** (all three with exact copies at c = 0.5; on the design seeds, fewer in none), by +2.19 to
+  +5.07 modules a family. Against (g) it recovers more by +0.63 to +2.30 a family, but not world for world: with
+  class-correlated columns at rho 0.9 and c = 0.5 it is more in 14 and fewer in 11 of 27. What separates the two
+  there is not the count but what comes with it: (g) recovers its modules at precision 0.80 beside 22.3 false
+  modules a world, the composed rule at 0.98 beside 0.2.
+- Its column count with exact copies is 0.95 to 1.00 of the distinct columns at c = 0 and 0.63 to 0.97 (means 0.85
+  and 0.87) with shared factors as well, as on the design seeds.
+
+### 5.2 What the probe does not show
+
+- `local_peaks` only; no `every_node`, no head, no World 2 in which it acts. Resamples for World 1 on seeds 0 to 2
+  only.
+- The composed rule is one wording, by the pass that then tested it, and it has two arbitrary parts: the same 1.25
+  for "near the lowest R" as for "near 1", and the lowest R taken over at most 12 removals. Neither was varied. With
+  more shared factors than the largest removal its "lowest R" would not be the settled level.
+- Its worlds are World 1's: five equal factors every node carries, blocks of exactly 4, Gaussian entries. The mixed
+  case it repairs is a mixture of the two faults this check already knew how to plant.
+- The probe is not an arm of the check and has no tests of its own beyond the comparison with the page (0
+  differences in 567 world-arms). A number from it should not be cited as the check's.
