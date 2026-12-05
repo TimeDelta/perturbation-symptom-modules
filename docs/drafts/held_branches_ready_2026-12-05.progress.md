@@ -56,3 +56,12 @@ here.
   `tests/test_check_rebuild_inputs.py` (43 passed, 1 skipped; then 10 passed). Registered both drafts after
   `docs/drafts/brain_expression_pipeline_map.md` (class draft) and gave them topics in `generate_docs_index.py`
   ("The physiology graph"; "Documentation and jobs"). Next: generators, full suite, commit.
+- Step 5 (A). Committed `90eb6f7` (the rule, the tests, the registrations), ran the generators (CLAUDE.md
+  "Documents", and `generate_docs_index.py`), discarded the stamp-only changes (`docs/amendment_history.md`,
+  `docs/decision_history.md`, `docs/registered_core.md`) and committed the rest (`3e424d1`: `docs/status.md`,
+  `docs/README.md`, `docs/file_index.md`). Full suite at `3e424d1` (`set -o pipefail; PYTHONPATH=. python -m pytest -q
+  -p no:cacheprovider`): 3 failed, 2724 passed, 52 skipped, in 230 s. All three are study-sheet stamps, not stamped:
+  `64d7b2e6-81e2` and `d282955a-f81a` depict `scripts/rebuild_data_layer.sh` (this pass's `step()` change), and
+  `a644aab5-1739` depicts `mechanistic_pathway_learning/evaluation/experiment_data.py` (item 37b's own comment change,
+  as its log of 4 December recorded). The data test ran as its `no-graph-on-disk` case (skipped; no `data/processed`
+  here). Branch A is ready. Next: branch B, `humangem-v211-ready` from `ac43b9b`, merge `origin/main`.
