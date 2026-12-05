@@ -216,3 +216,30 @@ and listed here and on the page as proposals for the owner, not decisions. Appen
   and both new test files then pass (104 tests). The synthetic generator's item labels are written by an f-string and
   the guard reads only code, so they are left as they are.
 - Next: commit, and the full suite again at the head.
+
+## Step 13 (5 December 2026): the full suite passes; the proposals for the owner
+
+- Full suite at `2e35a245` (`set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`): 3273 passed, 51
+  skipped, exit 0. Nothing pushed.
+- Proposals for the owner, none of them a decision (each is a parameter, its default proposed and the alternatives
+  built; both synthetic pages list them under "Choices for the owner" and run every alternative):
+  - Both tests: the reading of derived relief, `joint` / `activation_fall` (test 1's primary, already the owner's open
+    choice from test 1).
+  - Test 2: unit `interaction` (two presentations, two treatments whose order the guideline reverses or breaks; the
+    sign of the model's difference in differences), against `within_presentation`; coding `ordinal` (`against` below
+    every tier), against `first_tier` and `for_against`; tier distances never read; unlisted `missing`, against
+    `below_every_listed` (a guideline's silence read as not preferring); ties `half` (tolerance 1e-12), against `drop`
+    and `disagree`; aggregate `per_guideline`, against `per_contrast`; null `treatments`, against `presentations`;
+    group relief `mean`, against `max`; guidelines that disagree scored as each draws them, their conflicts counted.
+  - Test 3: unit one analysis (one arm against one comparator, one time point, one scale); effect coding as reported
+    with its sign turned by `improvement_is`, one measure within an analysis; comparator subtracted, placebo and no
+    treatment as zero drive; correlation `spearman`, against `pearson` and `kendall`; `min_items` 3; undefined
+    correlation `zero`, against `drop`; statistic `mean_correlation`, against `own_rank`; aggregate `per_compound`,
+    against `per_analysis`; null `compounds` (no analysis given its own comparator), against `items`; standard errors
+    kept, not used.
+  - Formats: `source` a key of `docs/references.bib` (checked in a sourced run), a file wholly synthetic or wholly
+    sourced, the fixed `effect_measure` list, the readout format `relief_readout/1` and the sourced pages' paths
+    (`docs/generated/treatment_guideline_distinctions.md`, `docs/generated/treatment_trial_item_effects.md`), apart
+    from the synthetic pages.
+- Not done here: the status cell of 9.162 in `docs/open_decisions.md` still says "tests 2 and 3 being sourced"; it is
+  not edited, since what to record there is the owner's and the session's to confirm.
