@@ -112,3 +112,9 @@ here.
   so the branch carries main's state as of this pass: conflicts only in `docs/README.md`, `docs/file_index.md` and
   `docs/status.md` (main's text taken, regenerated next); the registry and `generate_docs_index.py` merged without
   conflict. Merge commit `cfef67c`. Next: generators, suite.
+- Step 10 (A). Generators run, stamp-only pages discarded, the rest committed (`4cb0fe3`). Full suite at `4cb0fe3`:
+  3 failed, 2759 passed, 52 skipped, in 334 s; the same three study-sheet stamps as in step 5 (`64d7b2e6-81e2`,
+  `d282955a-f81a` on `scripts/rebuild_data_layer.sh`; `a644aab5-1739` on `evaluation/experiment_data.py`), none
+  stamped. Done: `item37b-ready` and `humangem-v211-ready` are local, not pushed. The two branches both change
+  `experiments/build_neuronal_graph_variant.py`, `mechanistic_pathway_learning/graph/build_physiology_graph.py`,
+  the registry and `generate_docs_index.py`, so whichever lands second merges `main` again.
