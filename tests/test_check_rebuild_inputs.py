@@ -124,6 +124,50 @@ def test_every_key_of_the_guard_matches_an_output_of_the_real_script(marker, inp
     assert any(marker in output for output in resolved), marker
 
 
+def test_the_v5_label_tables_are_watched_for_every_committed_table_their_steps_read():
+    """Since 6 December 2026 the fine stage passes decision 9.92's flags: the two v5 label selections read the
+    statin-trial negatives (9.92 (c), the flag's default table), and their labels take the Phenopacket counts of a step
+    that reads the minimum assessment ages (9.92 (a) and (b)) and, under its default --key allele, the mechanism
+    adjudications and the neomorphic alleles. Each committed table those steps name on their command lines or read by
+    default is watched for the step's own output, so an edit to one after a build reports the output stale rather than
+    leaving the skip rule to keep it. Read from the script and the readers' defaults, so a table added to either and not
+    to the guard fails here."""
+    import re
+
+    from experiments.build_label_selection import DEFAULT_STATIN_TRIAL_NEGATIVES
+    from experiments.check_rebuild_inputs import REBUILD_SCRIPT as real_script, STEP_LINE, expand
+    from mechanistic_pathway_learning.evidence.phenopacket_store import DEFAULT_MINIMUM_AGE_TABLE
+
+    command_of_output = {}
+    for line in Path(real_script).read_text().replace("\\\n", " ").splitlines():
+        match = STEP_LINE.match(line)
+        if match:
+            command_of_output[expand(match.group("output"))] = line
+    named_tables = lambda line: set(re.findall(r"(?:configs|docs)/[\w./-]+\.csv", line))
+    watched = lambda output: {name for marker, inputs in INPUTS_OF_OUTPUT if marker in output for name in inputs}
+
+    selections = [f"data/processed/label_selection/better_v2_full_v5{suffix}.parquet" for suffix in ("", "_placebo_negative")]
+    for output in selections:
+        command = command_of_output[output]
+        assert "--statin-trial-negatives-as-negative" in command.split() and "--statin-trial-negatives " not in command, command
+        expected = named_tables(command) | {DEFAULT_STATIN_TRIAL_NEGATIVES.as_posix()}
+        assert expected <= watched(output), (output, expected - watched(output))
+
+    counts = "data/processed/phenopacket_store_v5/phenopacket_summary.json"
+    command = command_of_output[counts]
+    assert "--key" not in command.split() or "--key allele" in command, command
+    counts_source = (REPOSITORY_ROOT / "experiments" / "build_phenopacket_counts.py").read_text()
+    defaults = set(re.findall(r'default=Path\("((?:configs|docs)/[^"]+\.csv)"\)', counts_source))
+    assert {"configs/allele_mechanism_adjudications.csv", "configs/neomorphic_alleles.csv"} <= defaults, defaults
+    expected = named_tables(command) | defaults | {DEFAULT_MINIMUM_AGE_TABLE.as_posix()}
+    assert expected <= watched(counts), expected - watched(counts)
+
+    # the v3 and v4 selections take no statin flag, so the statin table is not watched for them
+    for output in command_of_output:
+        if "label_selection/" in output and output not in selections:
+            assert "configs/statin_trial_negatives.csv" not in watched(output), output
+
+
 def test_an_output_older_than_an_input_that_builds_it_is_stale(tmp_path):
     marker, inputs = INPUTS_OF_OUTPUT[0]
     input_name = inputs[0]

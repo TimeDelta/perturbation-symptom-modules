@@ -90,7 +90,20 @@ RUN_TIME_VARIABLES = ("graph", "suffix")
 #     for the two v4 graphs, and the neomorphic alleles for the v5 graph; the v5 assembler reads the neomorphic alleles
 #     too, under --allele-perturbations. The v5 carrier table is not listed: the fine stage writes it, so it is in the
 #     tree only once a session commits it, and the test that every input named here exists would fail before then.
-#     The clearing enzymes stay under the coarser "drugs", as they were before 6 December 2026.
+#     The clearing enzymes stay under the coarser "drugs", as they were before 6 December 2026;
+#   the v5 label tables (watched since 6 December 2026, when the fine stage began passing decision 9.92's flags): the
+#     two v5 label selections (key better_v2_full_v5) read the statin-trial negatives under
+#     --statin-trial-negatives-as-negative (9.92 (c)) and the fine crosswalk under their placebo flags;
+#     experiments/build_phenopacket_counts.py (phenopacket_store_v5, 9.92 (a) and (b)) reads the minimum assessment
+#     ages, the fine crosswalk, and under its default --key allele the mechanism adjudications and the neomorphic
+#     alleles; the v5 assembler (evidence_full_v5, and evidence_full_v5_reliability, which holds the key) reads the
+#     mechanism adjudications as well as the neomorphic alleles under --allele-perturbations, and the fine crosswalk;
+#     and the OnSIDES, placebo-arm and FAERS steps of the fine stage read the fine crosswalk.
+#   These are keyed to the outputs that read each input themselves. Staleness is followed from one output to another
+#   only where a path holds the key of what it is built on, as the graphs built on graph_full and on the neuronal graph
+#   do: the v5 selections, built from the Phenopacket counts and the v5 evidence table, and the v5 drug graph, built
+#   from that table, are not reported when only those are stale. The coarse crosswalk and the IMPC crosswalks are not
+#   watched.
 INPUTS_OF_OUTPUT: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("graph_full", ("configs/human_gem_corrections.csv",
                     "configs/curated_edge_sign_overrides.csv",
@@ -104,8 +117,19 @@ INPUTS_OF_OUTPUT: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("binders_drugs/", ("configs/drug_plasma_carriers.csv",)),
     ("binders_drugs_v4", ("configs/drug_plasma_carriers_v4.csv",)),
     ("binders_drugs_v5", ("configs/neomorphic_alleles.csv",)),
-    ("evidence_full_v5", ("configs/neomorphic_alleles.csv",)),
+    ("evidence_full_v5", ("configs/neomorphic_alleles.csv",
+                          "configs/allele_mechanism_adjudications.csv",
+                          "docs/symptom_crosswalk_fine.csv")),
     ("drugs", ("configs/drug_clearing_enzymes.csv",)),
+    ("better_v2_full_v5", ("configs/statin_trial_negatives.csv",
+                           "docs/symptom_crosswalk_fine.csv")),
+    ("phenopacket_store_v5", ("configs/symptom_minimum_assessment_age.csv",
+                              "docs/symptom_crosswalk_fine.csv",
+                              "configs/allele_mechanism_adjudications.csv",
+                              "configs/neomorphic_alleles.csv")),
+    ("onsides_v5", ("docs/symptom_crosswalk_fine.csv",)),
+    ("clinical_trials_v5", ("docs/symptom_crosswalk_fine.csv",)),
+    ("faers_v5", ("docs/symptom_crosswalk_fine.csv",)),
 )
 
 
