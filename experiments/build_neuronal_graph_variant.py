@@ -116,19 +116,20 @@ HUMAN_GEM_CATALYSIS_REMOVED = {
 #   13 November 2026 found them in on the Reactome v98 export R-HSA-112316.sbml, the muscle composition being read in
 #   UniProt P11230 and in the Concise Guide 2023/24 (PMC11339754), whose "(alpha1)2beta1deltaepsilon" is transliterated
 #   here; CHRNB1 is a member of no entity (docs/item37_rulings_draft_2026-11-13.md, appendix).
-# - 37a (v): TRPC4AP, "a scaffold rather than a pore subunit", leaves the TRP set (the owner, on the proposal that
-#   removed it: "that makes way more sense for c. confirm c split."), and TRPV5 and TRPV6 stay out of it "until a
-#   pass shows one of them on a central cell class" (the owner, 20 November 2026: "Yea"; the draft, section 5). A
-#   Fable pass of 27 November 2026 read sources for these rows and an independent Fable check of 28 November 2026
+# - 37a (v): TRPC4AP, "a scaffold rather than a pore subunit", leaves the TRP set (the owner, 13 November 2026, on the
+#   proposal that removed it: "that makes way more sense for c. confirm c split."), and TRPV5 and TRPV6 stay out of it
+#   "until a pass shows one of them on a central cell class" (the owner, 20 November 2026: "Yea"; the draft, section 5).
+#   A Fable pass of 27 November 2026 read sources for these rows and an independent Fable check of 28 November 2026
 #   checked it (docs/records/2026-11/item37a_pass_check_2026-11-28.md; the pass's quotations are in its values table
-#   under data/raw/, which git does not track). TRPC4AP's row rests on UniProt Q8TEL6, and the check found its
-#   quotation in the saved copy and the row holding (section 3, row 13). For TRPV5 and TRPV6 the two found rodent
-#   evidence, and it splits (sections 1, 5 and 8): TRPV5 has one laboratory for it in brain (Kumar et al. 2017 in
-#   rat and 2018 in mouse) and one that did not detect it in mouse olfactory bulb (Dong et al. 2012); TRPV6 has two
-#   laboratories in mouse hippocampus (Kumar et al. 2017, Jeong et al. 2024), neither with a recorded current, and
-#   Dong et al. 2012 found its mRNA in bulb tissue but in none of three identified bulb neuron types; neither has
-#   human tissue. Whether that meets 37a (v) is the owner's question (section 8, question 3), so both stay out as
-#   ruled. Until 6 December 2026 this comment said the three rows rested on the rulings alone and were owed to a
+#   under data/raw/, which git does not track). TRPC4AP's removal was ruled on 13 November 2026; the pass of 27 November
+#   then read UniProt Q8TEL6 for its row, and the check of 28 November found that entry's line, which supports "not a
+#   pore subunit (E3 ligase component)", in the saved copy and the row holding (section 3, row 13). For TRPV5 and TRPV6
+#   the two found rodent evidence, and it splits (sections 1, 5 and 8): TRPV5 has one laboratory for it in brain (Kumar
+#   et al. 2017 in rat and 2018 in mouse) and one that did not detect it in mouse olfactory bulb (Dong et al. 2012);
+#   TRPV6 has two laboratories in mouse hippocampus (Kumar et al. 2017, Jeong et al. 2024), neither with a recorded
+#   current, and Dong et al. 2012 found its mRNA in bulb tissue but in none of three identified bulb neuron types;
+#   neither has human tissue. Whether that meets 37a (v) is the owner's question (section 8, question 3), so both stay
+#   out as ruled. Until 6 December 2026 this comment said the three rows rested on the rulings alone and were owed to a
 #   Fable check.
 # The importer raises when the release it reads does not give an entity a member named here, so a release that
 # renumbers or regroups these entities stops the build instead of leaving a subunit in place, and every gene keeps
@@ -148,9 +149,10 @@ REACTOME_ENTITY_MEMBERS_REMOVED = {
                        "(amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the "
                        "Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)"
        for gene, entities in NEURONAL_ENTITIES_HOLDING_A_MUSCLE_NICOTINIC_SUBUNIT.items() for entity in entities},
-    ("TRPC4AP", "RCTE_3295582"): "a scaffold rather than a pore subunit (amendment item 37a (v); the ruling in "
-                                 "docs/item37_rulings_draft_2026-11-13.md, section 5; its source, UniProt Q8TEL6, found to hold by the Fable "
-                                 "check of 28 November 2026, docs/records/2026-11/item37a_pass_check_2026-11-28.md, section 3, row 13)",
+    ("TRPC4AP", "RCTE_3295582"): "a scaffold rather than a pore subunit (amendment item 37a (v), ruled on 13 November 2026; the ruling in "
+                                 "docs/item37_rulings_draft_2026-11-13.md, section 5). The Fable pass and check of 27 and 28 November 2026 "
+                                 "found that UniProt Q8TEL6's line supports \"not a pore subunit (E3 ligase component)\" "
+                                 "(docs/records/2026-11/item37a_pass_check_2026-11-28.md, section 3, row 13)",
     ("TRPV5", "RCTE_3295582"): "out until a pass shows it on a central cell class (amendment item 37a (v); the ruling in "
                                "docs/item37_rulings_draft_2026-11-13.md, section 5). Fable passes of 27 and 28 November 2026 found rodent "
                                "evidence that splits: one laboratory for it in rat and mouse brain, one not detecting it in mouse olfactory "

@@ -93,3 +93,31 @@ each for a page this pass does not regenerate or for this unregistered log:
 (9.114's status entry changed) and `test_the_file_index_is_current` (this progress log is a new file).
 `tests/test_study_sheet_diagrams_current.py`: 61 passed, 1 failed, `a7538790-dcbd` on `decision:9.114` only (step 1).
 Next: commit; return the result.
+
+## Round 2: the review's four findings (6 December 2026)
+
+Started from `8c517e2e`. Read the review of round 1 (four minor findings) and checked each against the repository
+before acting on it.
+
+### (b) TRPC4AP's wording in `experiments/build_neuronal_graph_variant.py`
+
+Read: section 5 of `docs/item37_rulings_draft_2026-11-13.md` (the session's proposal and the owner's "that makes way
+more sense for c. confirm c split."; the text was first committed in `008b2f99`, "Keep the owner's rulings of 13
+November 2026 on amendment item 37 in a registered draft"); row 13 of section 3 of
+`docs/records/2026-11/item37a_pass_check_2026-11-28.md` ("TRPC4AP | UniProt Q8TEL6 | holds | Quotation found."); and,
+read only, row 13 of the pass's untracked values table (`data/raw/public_pages/fable_passes_2026-11-27/item37a/
+values.csv` in the main checkout and its `check_2026-11-28/values.checked.csv`): value "not a pore subunit: E3
+ubiquitin ligase component", quotation from Q8TEL6's "Subunit structure" field, verdict "holds".
+Found: the finding holds. Q8TEL6 is the source the 27 November pass read for the row, not the ruling's own source,
+and its line backs "not a pore subunit (E3 ligase component)"; round 1's wording ("TRPC4AP's row rests on UniProt
+Q8TEL6"; reason "its source, UniProt Q8TEL6") made it sound like the ruling's.
+Done: the comment now says the owner's words are of 13 November 2026, that the removal was ruled then, that the pass
+of 27 November then read Q8TEL6 for the row and that the check of 28 November found that entry's line, which supports
+"not a pore subunit (E3 ligase component)", in the saved copy and the row holding (section 3, row 13); the bullet
+rewrapped to 120 columns with no word lost (checked by script). The reason string says "ruled on 13 November 2026"
+and that the pass and check of 27 and 28 November found Q8TEL6's line supports "not a pore subunit (E3 ligase
+component)", keeping "37a (v)", the rulings draft path and the check record path that
+`tests/test_reactome_import.py` asserts. No test reads the changed words, so no test changed; `git grep` finds no
+copy of the old wording. The old wording was on this branch only, so no dated history line is added for it.
+Tests: the eight test files that import the script: 144 passed, 6 skipped.
+Next: commit; then (a), the registry entry and the topic.
