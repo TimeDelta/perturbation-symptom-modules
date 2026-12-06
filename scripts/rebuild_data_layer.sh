@@ -203,8 +203,9 @@ step data/raw/fda_labels/.complete "FDA label protein-binding sentences" bash -c
 step data/raw/fda_labels/.complete_v4 "FDA label protein-binding sentences for the drugs v4 adds" bash -c "python experiments/fetch_fda_label_protein_binding.py --evidence-dir $processed/evidence_full_v4 && touch data/raw/fda_labels/.complete_v4"
 # configs/drug_plasma_carriers.csv and configs/drug_plasma_carriers_v4.csv are committed. experiments/scope_label_plasma_binder_coverage.py rewrites
 # each from the label sentences and the fraction-unbound database, with --evidence-dir naming the table whose drugs are read (the label cache holds
-# more drugs than any one table). The variant holds the drug nodes, their mechanism edges and the carriers' sequestration edges;
-# both arms of the ablation are read from it (run_main_model.py --drug-entry nodes or targets).
+# more drugs than any one table). The v5 table is written by the same two scripts in two steps of the fine stage, below, since 6 December
+# 2026; until then the v5 drug graph read the v4 table. The variant holds the drug nodes, their mechanism edges and the carriers'
+# sequestration edges; both arms of the ablation are read from it (run_main_model.py --drug-entry nodes or targets).
 if [ "$stage" = "graphs" ]; then
   step "$processed/graph_full_neuronal_split_binders_drugs/nodes.parquet" "drug entry nodes on the confirmatory graph" \
     python experiments/build_drug_entry_node_variant.py --graph-dir "$processed/graph_full_neuronal_split_binders" --evidence-dir "$processed/evidence_full_v3_parkinsonism"
@@ -341,6 +342,20 @@ if [ "$stage" = "fine" ]; then
       --onsides-bridge data/raw/onsides/v3.1.1/ingredient_identifier_bridge.json --max-drug-targets 0 --allele-perturbations \
       --rejected-indications configs/rejected_sider_indications.csv --curated-label-events configs/curated_label_events.csv \
       --open-targets-scoped-rows "$open_targets_rows" --open-targets-fine-constructs configs/open_targets_fine_constructs.csv $drug_wiring
+  # The plasma carriers of the v5 table's drugs, which its drug graph below reads to give a drug its carrier's
+  # sequestration edge (the edge amendment item 37j weighs). Written by the method of the v3 and v4 tables, so that one
+  # carrier is read one way across the tables (CLAUDE.md, the uniform-method rule): openFDA's label protein-binding
+  # sentences for each drug of evidence_full_v5 the label cache does not hold yet, then
+  # experiments/scope_label_plasma_binder_coverage.py over the cached labels of this table's drugs and the pinned
+  # fraction-unbound database. The table and its page are written into the tree, as v4's are, and committed by a session
+  # after the rebuild. Until 6 December 2026 the v5 drug graph read the v4 table, so a drug that table does not hold took
+  # no carrier. The rows read here for the drugs v5 adds are the reader's own; item 37j registers every carrier identity
+  # still to be sourced as [P 14].
+  step data/raw/fda_labels/.complete_v5 "FDA label protein-binding sentences for the drugs v5 adds" \
+    bash -c "python experiments/fetch_fda_label_protein_binding.py --evidence-dir $processed/evidence_full_v5 && touch data/raw/fda_labels/.complete_v5"
+  step configs/drug_plasma_carriers_v5.csv "plasma carriers of the v5 table's drugs, from the labels and the fraction-unbound database" \
+    python experiments/scope_label_plasma_binder_coverage.py --evidence-dir "$processed/evidence_full_v5" \
+      --carrier-table configs/drug_plasma_carriers_v5.csv --document docs/generated/label_plasma_binders_v5.md
   # The same table with --weighting reliability: each pair's weight is the global scale times its Dawid-Skene posterior,
   # the registered default of configs/evidence_assembly.yaml (mode: learned_reliability) and of amendment item 12d
   # ("Under the registered default weighting the class's weight comes from the fit"). Since decision 9.90 the
@@ -373,7 +388,7 @@ if [ "$stage" = "fine" ]; then
       --output "$processed/label_selection/better_v2_full_v5_placebo_negative.parquet"
   step "$processed/graph_full_neuronal_split_binders_drugs_v5/nodes.parquet" "drug entry nodes and neomorphic allele nodes for the v5 table" \
     python experiments/build_drug_entry_node_variant.py --graph-dir "$processed/graph_full_neuronal_split_binders" --evidence-dir "$processed/evidence_full_v5" \
-      --carrier-table configs/drug_plasma_carriers_v4.csv --neomorphic-alleles configs/neomorphic_alleles.csv \
+      --carrier-table configs/drug_plasma_carriers_v5.csv --neomorphic-alleles configs/neomorphic_alleles.csv \
       --output-dir "$processed/graph_full_neuronal_split_binders_drugs_v5"
   step data/raw/icite/.complete_v5 "species of the papers behind the v5 graph's curated edges (NIH iCite)" \
     bash -c "python experiments/fetch_icite_species.py && touch data/raw/icite/.complete_v5"

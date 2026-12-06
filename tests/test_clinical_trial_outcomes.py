@@ -154,7 +154,8 @@ def test_the_fine_stage_of_the_rebuild_reads_the_v5_evidence_table_in_every_step
     start = script.index('if [ "$stage" = "fine" ]; then')
     block = script[start:start + re.search(r"^fi$", script[start:], flags=re.MULTILINE).start()]
     commands = [line for line in re.sub(r"\\\n", " ", block).splitlines() if line.strip() and not line.strip().startswith("#")]
-    evidence_directories = [match for command in commands for match in re.findall(r"--evidence-dir\s+(\S+)", command)]
-    assert evidence_directories and set(evidence_directories) == {'"$processed/evidence_full_v5"'}, evidence_directories
+    # a step that runs its command through `bash -c "..."` names the directory unquoted
+    evidence_directories = [match.strip('"') for command in commands for match in re.findall(r"--evidence-dir\s+(\S+)", command)]
+    assert evidence_directories and set(evidence_directories) == {"$processed/evidence_full_v5"}, evidence_directories
     outcomes = [command for command in commands if "fetch_clinicaltrials_outcomes.py" in command]
     assert len(outcomes) == 1 and '--evidence-dir "$processed/evidence_full_v5"' in outcomes[0], outcomes

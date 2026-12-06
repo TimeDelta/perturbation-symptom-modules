@@ -55,7 +55,10 @@ def test_the_real_rebuild_scripts_steps_are_all_read():
     outputs = step_outputs(Path(real_script).read_text())
     resolved, dynamic = resolved_and_dynamic(outputs)
     assert len(outputs) > 50, len(outputs)
-    assert all(output.startswith(("data/raw/", "data/processed/")) for output in resolved), resolved
+    # every step writes under data/, but for the one committed table a step writes into the tree: the v5 carrier table,
+    # which the fine stage writes as the v3 and v4 tables were written by hand (since 6 December 2026)
+    written_into_the_tree = {"configs/drug_plasma_carriers_v5.csv"}
+    assert all(output.startswith(("data/raw/", "data/processed/")) or output in written_into_the_tree for output in resolved), resolved
     # the only paths the parser may leave unresolved are the ones the rebuild builds at run time, from a function
     # argument or a loop variable; anything else means a variable assignment was added and SHELL_VARIABLES not updated,
     # which would silently shrink what the guard covers
