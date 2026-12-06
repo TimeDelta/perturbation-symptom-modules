@@ -121,3 +121,23 @@ component)", keeping "37a (v)", the rulings draft path and the check record path
 copy of the old wording. The old wording was on this branch only, so no dated history line is added for it.
 Tests: the eight test files that import the script: 144 passed, 6 skipped.
 Next: commit; then (a), the registry entry and the topic.
+
+Committed as the commit after `8c517e2e` ("37a (v) TRPC4AP: say the removal was ruled on 13 November and what Q8TEL6's
+line supports").
+
+### (a) Registering this log
+
+Read: the entries the other branches of this round added for their logs (`v5-pore-flux-9112c` and
+`v5-rebuild-wiring`), and `tests/test_docs_index.py`, which requires every registered document to have a topic.
+Found: the finding holds; the log was committed unregistered, which is what
+`test_every_tracked_document_is_registered_and_every_entry_is_tracked` failed on. `topic_of` gave the log "Other
+documents", which `test_the_start_list_names_registered_documents_and_every_registered_document_has_a_topic` refuses
+once the log is registered (the logs of `v5-pore-flux-9112c` and `v5-rebuild-wiring` get "Other documents" too, and
+neither branch adds a rule; left to them).
+Done: an entry under "documents" in `configs/documentation_registry.json` (class `draft`, recorded 2026-12-06, a
+"what" in the form of the other logs), written with `json.dumps(indent=2, ensure_ascii=False)` and a trailing newline
+after checking the file round-trips unchanged; and a rule `docs/v5_small_fixes_*.md` in `TOPICS` of
+`experiments/generate_docs_index.py`, beside `docs/v5_small_items_*.md` under "Documentation and jobs".
+Tests: `tests/test_docs_index.py`: 12 passed, 1 failed, `test_the_committed_page_is_current` (docs/README.md, a
+generated page this pass does not regenerate).
+Next: commit; then (c), the 9.114 addition.

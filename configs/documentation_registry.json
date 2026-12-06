@@ -1808,6 +1808,11 @@
       "class": "draft",
       "recorded": "2026-12-06",
       "what": "the working log of the engineering pass of 6 December 2026 that wired decision 9.92 into scripts/rebuild_data_layer.sh. First round: (c)'s statin flags, cherry-picked from the held branch of 4 December 2026; the fine stage's trial-outcome step pointed at the v5 evidence table; fine-stage steps that will write a v5 carrier table (configs/drug_plasma_carriers_v5.csv, for amendment item 37j's sequestration edge), which the v5 drug graph reads; experiments/check_rebuild_inputs.py taught the rebuild's run-time step paths and the inputs it missed; scripts/rebuild_v5_job.sh written (not registered with scripts/resume_jobs.sh); the wiring recorded in 9.92's status. Second round: (a) and (b)'s Phenopacket counts step and flags, cherry-picked from the same held branch; the v5 label tables' inputs watched in the preflight; the job's queries named; the brenda stage's delete list completed. Third round: the review's corrections and two tests. Engineering only, nothing built or run"
+    },
+    "docs/drafts/v5_small_fixes_2026-12-06.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-06",
+      "what": "the working log of the engineering pass of 6 December 2026 that recorded in decision 9.114 and its status entry that the Fable reading of the constants and buffering capacities is done, said in the 37a (v) removal rows of experiments/build_neuronal_graph_variant.py what the Fable pass and check of 27 and 28 November 2026 found, and brought the quotation of 9.132's status in docs/confirmatory_runbook.md up to date; in a second round, after review, it registered this log, corrected the TRPC4AP wording and the 9.114 addition's account of the record's coverage, and brought the runbook's quotation of 9.153's status up to date; engineering only, no source read"
     }
   }
 }
