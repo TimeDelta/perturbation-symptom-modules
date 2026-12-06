@@ -80,6 +80,9 @@ by where they are written and not repeated in full.
    "coded, not built". The Start-here checklist still lists as open [R 2], [R 3], [R 4] and [R 6] (ruled 3 December),
    9.155's classes (ruled 3 and 4 December) and 9.92 (a) to (d) (ruled 4 December). May a session correct those
    lines, and in future correct a checklist line in the turn that records the ruling closing it?
+   **Answered 6 December 2026:** "yes, as long as that clearly follows from my intention, which it does in this
+   case", now a rule in `CLAUDE.md` (Documents). The "coded, not built" wording of the two diagrams was not asked
+   and stays a suggestion.
 
 ## 3. Other questions the sweep found open, not gating the rebuild itself
 

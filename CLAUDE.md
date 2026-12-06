@@ -331,6 +331,14 @@ a session starts works this way, and its brief says so:
   overlapping, an arrow through a name) is fixed and published when it is found, and the reply says what was fixed.
   A line break that keeps every word is layout; rewording a label to make it fit is not. A change to what a diagram,
   passage or page says still goes in as a suggestion or waits for the owner.
+- **A study-sheet line that lists something waiting on the owner is corrected in the turn that records the ruling
+  closing it** (the owner, 6 December 2026, to "May a session correct those lines, and in future correct a checklist
+  line in the turn that records the ruling closing it?": "yes, as long as that clearly follows from my intention,
+  which it does in this case"). It covers the Start-here checklist and the table of things only the owner can do.
+  The corrected line says what the recorded ruling says and no more, and the line is removed when nothing in it is
+  left open; `docs/study_sheet.md` is exported again in the same turn, as for any change to the doc. A correction
+  that would need the session to interpret the owner, rather than repeat a recorded ruling, waits for the owner as
+  before.
 - **A new decision id is the next one free on every branch, not only on the current one** (21 October 2026, after
   9.77 and 9.78 were given to different decisions on two open branches). Before taking an id, fetch and read the
   highest id any branch holds:
