@@ -7,6 +7,7 @@ handoff of 26 October 2026, live again because decision 9.88's no-activation rul
 """
 import ast
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -417,20 +418,62 @@ def test_the_brenda_stage_regenerates_the_table_the_neuronal_step_reads():
     assert "rm -rf" in brenda_stage and "DOWNSTREAM" in brenda_stage
 
 
+def brenda_delete_list(script_text):
+    """The paths the brenda stage's DOWNSTREAM message tells an operator to delete, with the script's variables filled
+    in: every word after `rm -rf` on the message's lines, a line continued with a backslash read as one."""
+    from experiments.check_rebuild_inputs import expand
+
+    message = script_text.split("cat <<DOWNSTREAM\n", 1)[1].split("\nDOWNSTREAM\n", 1)[0]
+    return [expand(word) for line in message.replace("\\\\\n", " ").splitlines() if line.strip().startswith("rm -rf")
+            for word in line.split()[2:]]
+
+
+def is_deleted_by(path, deleted):
+    """True when a path is one of the deleted paths, lies inside a deleted directory or matches a deleted glob."""
+    import fnmatch
+
+    return any(path == name or path.startswith(name + "/") or fnmatch.fnmatch(path, name) for name in deleted)
+
+
+DEFAULT_PATH_ARGUMENT = re.compile(r'add_argument\(\s*"(?P<flag>--[\w-]+)"[^\n]*?default=Path\("(?P<path>data/processed/[^"]+)"\)')
+
+
+def outputs_built_by_default_from(script_text, deleted):
+    """The outputs of every step whose script reads a deleted path by its own default: the step's output and each
+    default of a flag naming an output (`--...output...`) that the step's command line does not set. A flag's default is
+    read where the script writes it as `default=Path("data/processed/...")` on the add_argument line, which is how
+    experiments/write_expression_tables.py names the per-node tables it reads; a default held in a constant or written
+    on another line is not read here. A step whose command line sets the flag reads what the line names instead."""
+    from experiments.check_rebuild_inputs import STEP_LINE, expand
+
+    built = set()
+    for line in script_text.replace("\\\n", " ").splitlines():
+        match = STEP_LINE.match(line)
+        if not match:
+            continue
+        command = line[match.end():]
+        scripts = re.findall(r"experiments/\w+\.py", command)
+        scripts += [module.replace(".", "/") + ".py" for module in re.findall(r"-m\s+([\w.]+)", command)]
+        inputs, outputs = [], [expand(match.group("output"))]
+        for script in scripts:
+            for default in DEFAULT_PATH_ARGUMENT.finditer((REPOSITORY_ROOT / script).read_text()):
+                if default.group("flag") in command.split():
+                    continue
+                (outputs if "output" in default.group("flag") else inputs).append(default.group("path"))
+        if any(is_deleted_by(path, deleted) for path in inputs):
+            built.update(outputs)
+    return built
+
+
 def test_the_brenda_stage_lists_every_output_the_preflight_watches_the_table_for():
     """When the derived BRENDA table changes, the brenda stage prints what to delete (its DOWNSTREAM message). Every step
     output the preflight watches the table for must be on that list, or the next run is refused on what the list left.
     Until 6 December 2026 it named the six graphs of the graphs stage alone, leaving the v5 drug graph and the per-node
     tables under node_descriptors/full_neuronal_* and cell_class_weights/full_neuronal_*. And nothing the table does not
-    feed is on it."""
-    import fnmatch
-
-    from experiments.check_rebuild_inputs import expand
-
+    feed is on it: a path on the list either holds the key the preflight watches the table under or is built, by its
+    step's defaults, from a path on the list (the next test)."""
     script_text = Path(REBUILD_SCRIPT).read_text()
-    message = script_text.split("cat <<DOWNSTREAM\n", 1)[1].split("\nDOWNSTREAM\n", 1)[0]
-    deleted = [expand(word) for line in message.replace("\\\\\n", " ").splitlines() if line.strip().startswith("rm -rf")
-               for word in line.split()[2:]]
+    deleted = brenda_delete_list(script_text)
     markers = [marker for marker, inputs in INPUTS_OF_OUTPUT if "configs/brenda_metabolite_enzyme_regulation.csv" in inputs]
     assert markers and deleted
     resolved, _ = resolved_and_dynamic(step_outputs(script_text))
@@ -440,6 +483,23 @@ def test_the_brenda_stage_lists_every_output_the_preflight_watches_the_table_for
                    "data/processed/node_descriptors/full_neuronal_descriptors_brain_expression.parquet"):
         assert output in watched, output
     for output in watched:
-        assert any(output.startswith(path + "/") or fnmatch.fnmatch(output, path) for path in deleted), output
+        assert is_deleted_by(output, deleted), output
+    built_from_the_list = outputs_built_by_default_from(script_text, deleted)
     for path in deleted:
-        assert any(marker in path for marker in markers), path
+        assert any(marker in path for marker in markers) or path in built_from_the_list, path
+
+
+def test_the_brenda_stage_lists_what_a_step_builds_by_default_from_a_path_it_deletes():
+    """A step whose script reads a deleted path by its own default, and not on its command line, is invisible to the
+    preflight when its output's path does not hold the key, and the skip rule keeps its output. That is
+    experiments/write_expression_tables.py: it reads the merged neuronal graph and its brain-expression descriptors and
+    cell-class weights, which the list deletes, and writes brain_expression/gene_expression_for_descriptors.parquet (its
+    step's marker) and class_expression_for_weights.parquet, refusing to overwrite either. The build of 12 November 2026
+    deleted the two by hand for this reason (docs/data_layer_rebuild.md); until 6 December 2026 the list left them out."""
+    script_text = Path(REBUILD_SCRIPT).read_text()
+    deleted = brenda_delete_list(script_text)
+    built_from_the_list = outputs_built_by_default_from(script_text, deleted)
+    for table in ("gene_expression_for_descriptors", "class_expression_for_weights"):
+        assert f"data/processed/brain_expression/{table}.parquet" in built_from_the_list, (table, built_from_the_list)
+    for output in built_from_the_list:
+        assert is_deleted_by(output, deleted), output

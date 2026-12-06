@@ -473,8 +473,14 @@ fi
 # the six graphs the graphs stage builds, the v5 drug graph of the fine stage, and the per-node tables under
 # node_descriptors/full_neuronal_* and cell_class_weights/full_neuronal_* that the descriptors and fine stages write
 # (the merged graph's node_descriptors.parquet sits inside graph_full_neuronal), with the slice stage's graph_neuronal,
-# which reads the table too, named apart. Until 6 December 2026 the list named the six graphs alone, so after a deletion
-# by it the preflight refused the next run on the outputs it left.
+# which reads the table too, named apart. It also lists the two expression tables of the descriptors stage,
+# brain_expression/gene_expression_for_descriptors.parquet and class_expression_for_weights.parquet, which
+# experiments/write_expression_tables.py builds from the merged graph and its per-node tables: their paths do not hold
+# the key, so the preflight does not watch them, but the first is their step's marker and the script refuses to
+# overwrite either, so a rerun left with them would keep tables describing the deleted per-node tables
+# (docs/data_layer_rebuild.md records that the build of 12 November 2026 deleted them by hand for this reason). Until
+# 6 December 2026 the list named the six graphs alone, so after a deletion by it the preflight refused the next run on
+# the outputs it left and the expression tables were kept.
 #
 # The extraction reads the cut-down human subset rather than the 709,658,292-byte release, which gives byte-identical
 # records (tests/test_brenda_human_subset.py holds that property; decision 9.88, 1 November 2026).
@@ -513,14 +519,17 @@ if [ "$stage" = "brenda" ]; then
 the derived BRENDA table CHANGED. The copy taken before this stage is $table_before.
 experiments/build_neuronal_graph_variant.py read the old table, so the neuronal graph, every graph built from it and
 their per-node tables describe it, and the preflight refuses the next run while any of them is older than the table.
-Delete them:
+The two expression tables experiments/write_expression_tables.py builds from those per-node tables describe it too,
+and their step is skipped while they exist. Delete them all:
   rm -rf $processed/graph_full_neuronal $processed/graph_full_neuronal_split \\
          $processed/graph_full_neuronal_split_binders $processed/graph_full_neuronal_split_binders_drugs \\
          $processed/graph_full_neuronal_split_binders_drugs_v4 $processed/graph_full_neuronal_split_binders_drugs_v4_enzymes \\
          $processed/graph_full_neuronal_split_binders_drugs_v5 \\
-         $processed/node_descriptors/full_neuronal_* $processed/cell_class_weights/full_neuronal_*
+         $processed/node_descriptors/full_neuronal_* $processed/cell_class_weights/full_neuronal_* \\
+         $processed/brain_expression/gene_expression_for_descriptors.parquet $processed/brain_expression/class_expression_for_weights.parquet
 and rerun, of these stages, each that had been run, in this order: the graphs stage (the graphs), the descriptors stage
-(the per-node tables) and the fine stage (the v5 drug graph and its per-node tables), which rebuild them on the new table:
+(the per-node tables and the expression tables) and the fine stage (the v5 drug graph and its per-node tables), which
+rebuild them on the new table:
   bash scripts/rebuild_data_layer.sh
   bash scripts/rebuild_data_layer.sh descriptors
   bash scripts/rebuild_data_layer.sh fine

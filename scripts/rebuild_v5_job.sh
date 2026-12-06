@@ -15,13 +15,17 @@
 # than the graphs stage 1 built, and the preflight that opens every stage (experiments/check_rebuild_inputs.py) compares
 # modification times only: it would refuse stage 4 on any output holding "neuronal" that is older than the table,
 # changed or not. So stage 3 deletes, whatever the table's content, the outputs of the graphs, descriptors and fine
-# stages that the brenda stage's message lists (since 6 December 2026 every one whose path holds "neuronal"; until then
-# the message left out the last two sets below): the six graphs graph_full_neuronal, graph_full_neuronal_split,
-# graph_full_neuronal_split_binders and its drugs, drugs_v4 and drugs_v4_enzymes variants; the v5 drug graph
-# graph_full_neuronal_split_binders_drugs_v5 (the fine stage's, present when an earlier build left one on the disk);
-# and the per-node tables of the neuronal graphs, data/processed/node_descriptors/full_neuronal_* (the brain-expression
-# descriptors) and data/processed/cell_class_weights/full_neuronal_* (the cell-class weights), which the descriptors
-# stage writes again in stage 5. It does not delete the protein embeddings, the protein and complex descriptors, or
+# stages that the brenda stage's message lists (since 6 December 2026 every one whose path holds "neuronal", and the
+# two expression tables built from them; until then the message left out the last three sets below): the six graphs
+# graph_full_neuronal, graph_full_neuronal_split, graph_full_neuronal_split_binders and its drugs, drugs_v4 and
+# drugs_v4_enzymes variants; the v5 drug graph graph_full_neuronal_split_binders_drugs_v5 (the fine stage's, present
+# when an earlier build left one on the disk); the per-node tables of the neuronal graphs,
+# data/processed/node_descriptors/full_neuronal_* (the brain-expression descriptors) and
+# data/processed/cell_class_weights/full_neuronal_* (the cell-class weights), which the descriptors stage writes again
+# in stage 5; and the two expression tables experiments/write_expression_tables.py builds from those per-node tables,
+# data/processed/brain_expression/gene_expression_for_descriptors.parquet and class_expression_for_weights.parquet,
+# which stage 5 also writes again (their paths do not hold "neuronal", so the preflight would not refuse on them, but
+# the skip rule would keep them). It does not delete the protein embeddings, the protein and complex descriptors, or
 # anything the slice stage builds: a slice graph data/processed/graph_neuronal on the disk also reads the BRENDA table
 # (the brenda stage's message names it apart), so stage 4's preflight refuses on it, the job stops with its failed
 # marker, and a person decides. Stage 3 has its own marker, written once the deletion is done, so a relaunch never
@@ -31,15 +35,32 @@
 # runs/rebuild/v5/<n>_<stage>.log; a stage whose marker exists is skipped, so a relaunch continues where the job stopped
 # (each stage of scripts/rebuild_data_layer.sh also skips a step whose output exists). The job writes
 # runs/jobs/rebuild_v5.done when every stage is done, and runs/jobs/rebuild_v5.failed, naming the stage and its exit
-# status, when one fails; the harness never relaunches a failed job. Both are removed when the job starts, as
-# runs/fetch_raw_sources_job.sh does. runs/ is not in git.
+# status, when one fails; the harness never relaunches a failed job. Both are removed when the job starts, so that a
+# marker an earlier run left never stands for this one: docs/job_harness.md counts a registered job as active only while
+# it is running or unfinished with neither marker. runs/ is not in git.
 #
 # DRY_RUN=1 bash scripts/rebuild_v5_job.sh prints the stages in order, each with its command, its marker and whether it
 # would run or be skipped, and runs nothing, creates nothing and deletes nothing.
 #
-# What the stages query, for the owner to read before the go-ahead. ClinicalTrials.gov's /api/v2/studies, which the
-# site's robots file disallows for every reader; whether the trial fetchers may keep querying /api/ is a question
-# decision 9.92 leaves to the owner, so starting this job is also an answer to it. Stage 1 (the graphs stage) runs
+# What the stages query, for the owner to read before the go-ahead. First, the fetches every stage shares. Each stage
+# of scripts/rebuild_data_layer.sh begins with scripts/fetch_raw_sources.sh, which downloads the pinned files of
+# docs/data_sources.md from their providers and skips each one already on the disk, but whose two page fetchers,
+# experiments/fetch_sfari_mouse_models.py (SFARI Gene's gene list, and the pages its manifest does not pin) and
+# experiments/fetch_chembl_rat_behaviour.py (ChEMBL's web service), query their sites in every stage. Then come the
+# shared fetch steps its header lists, each run only while its output is missing, so on a fresh disk stage 1 runs them
+# and the later stages find them done: experiments/fetch_chembl_drug_targets.py (ChEMBL and UniChem),
+# experiments/fetch_node_descriptor_sources.py (UniProt, Gene Ontology, hp-base.owl and ChEBI),
+# experiments/fetch_reactome_pathways.py (Reactome), experiments/fetch_plasma_binder_annotations.py and
+# experiments/fetch_organelle_channel_annotations.py (UniProt), experiments/fetch_fraction_unbound_database.py
+# (figshare), experiments/fetch_onsides_identifier_bridge.py (RxNav, UniChem and ChEMBL) and the gene identifier map,
+# mechanistic_pathway_learning.evidence.gene_identifier_map (HGNC). The graphs stage (stage 1; stage 4 finds its
+# marker) and the fine stage (stage 6) each run experiments/fetch_icite_species.py (NIH iCite) once, and the
+# descriptors stage (stage 5) runs scripts/fetch_raw_sources.sh --with-cellxgene, which adds the CELLxGENE brain atlas
+# files (9.63 GB).
+#
+# Then the queries this wiring bears on. ClinicalTrials.gov's /api/v2/studies, which the site's robots file disallows
+# for every reader; whether the trial fetchers may keep querying /api/ is a question decision 9.92 leaves to the owner,
+# so starting this job is also an answer to it. Stage 1 (the graphs stage) runs
 # experiments/fetch_clinicaltrials_adverse_events.py for the drugs of the v4 table, and stage 6 (fine) runs it for the
 # drugs of the v5 table, then experiments/fetch_clinicaltrials_outcomes.py for the same drugs; each queries every drug
 # its cache under data/raw does not hold yet, which on a fresh disk is every drug. Stage 4 reruns the graphs stage and
@@ -48,6 +69,24 @@
 # runs among the steps every stage shares, for the drugs of the v3 and v4 tables (so in stage 1 on a fresh disk), and in
 # stage 6 for the drugs of the v5 table. openFDA's adverse-event endpoint (api.fda.gov/drug/event.json) is queried by
 # the FAERS steps of stages 1 and 6.
+#
+# A disk holding an earlier build. Every step of scripts/rebuild_data_layer.sh is skipped while its output exists, and
+# stage 3 deletes only what the brenda stage's message lists, so the outputs below, which the wiring of 6 December 2026
+# changes and the message does not list, would be kept from an earlier build, and the new flags and steps would not
+# reach them. The job does not delete them; on such a disk, delete them before starting it:
+#   rm -f data/processed/label_selection/better_v2_full_v5.parquet \
+#     data/processed/label_selection/better_v2_full_v5.summary.json \
+#     data/processed/label_selection/better_v2_full_v5_placebo_negative.parquet \
+#     data/processed/label_selection/better_v2_full_v5_placebo_negative.summary.json
+#   rm -rf data/processed/phenopacket_store_v5 data/processed/clinical_trial_outcomes
+# The two v5 label selections, because their steps now pass (c)'s statin flags and (a)'s Phenopacket flags of decision
+# 9.92; the Phenopacket counts, because no rebuild step wrote phenopacket_store_v5 before 6 December 2026, so one on the
+# disk was built by hand, with whatever graph, crosswalk, rule and ages that run used; and the trial outcome reports,
+# which until this wiring were built for the drugs of evidence_full_v4 and are now built for those of evidence_full_v5
+# (the per-drug cache under data/raw/clinicaltrials_outcomes is kept, and only the drugs it does not hold are queried).
+# The v5 drug graph, which now reads the v5 carrier table, and the two brain-expression tables are deleted by stage 3;
+# the v5 carrier table and its label fetch (configs/drug_plasma_carriers_v5.csv and the marker
+# data/raw/fda_labels/.complete_v5) are new, so no earlier build left them.
 #
 # What this script does not do. It never commits and never pushes. The files the stages write into the tree (the
 # regenerated BRENDA tables and docs/generated/brenda_regulation_mapping.json from stage 2; the v5 carrier table
@@ -72,7 +111,7 @@ failed_marker="runs/jobs/rebuild_v5.failed"
 processed="data/processed"
 
 # The graphs the brenda stage lists for deletion when its table changes; delete_the_graphs_on_the_old_table also
-# deletes the per-node tables the list names
+# deletes the per-node tables and the two expression tables the list names (expression_tables_on_the_old_table)
 graphs_on_the_old_table=(
   "$processed/graph_full_neuronal"
   "$processed/graph_full_neuronal_split"
@@ -82,11 +121,16 @@ graphs_on_the_old_table=(
   "$processed/graph_full_neuronal_split_binders_drugs_v4_enzymes"
   "$processed/graph_full_neuronal_split_binders_drugs_v5"
 )
+expression_tables_on_the_old_table=(
+  "$processed/brain_expression/gene_expression_for_descriptors.parquet"
+  "$processed/brain_expression/class_expression_for_weights.parquet"
+)
 
 delete_the_graphs_on_the_old_table() {
   rm -rf -- "${graphs_on_the_old_table[@]}" || return 1
   rm -f -- "$processed"/node_descriptors/full_neuronal_* "$processed"/cell_class_weights/full_neuronal_* || return 1
-  echo "deleted: ${graphs_on_the_old_table[*]} $processed/node_descriptors/full_neuronal_* $processed/cell_class_weights/full_neuronal_*"
+  rm -f -- "${expression_tables_on_the_old_table[@]}" || return 1
+  echo "deleted: ${graphs_on_the_old_table[*]} $processed/node_descriptors/full_neuronal_* $processed/cell_class_weights/full_neuronal_* ${expression_tables_on_the_old_table[*]}"
 }
 
 # name | command; the stage number orders the markers
@@ -113,6 +157,7 @@ if [ "$dry_run" = "1" ]; then
     if [ "$name" = "delete" ]; then
       echo "       deletes: ${graphs_on_the_old_table[*]}"
       echo "                $processed/node_descriptors/full_neuronal_* $processed/cell_class_weights/full_neuronal_*"
+      echo "                ${expression_tables_on_the_old_table[*]}"
     fi
   done
   echo "  then: $done_marker when every stage is done, or $failed_marker naming the stage that failed"
