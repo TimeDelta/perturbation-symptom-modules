@@ -261,3 +261,20 @@
   test_the_status_page_and_the_readme_block_are_current (docs/status.md, docs/README.md) and
   test_the_file_index_is_current. tests/test_study_sheet_diagrams_current.py: 2 failed (d282955a-f81a, 64d7b2e6-81e2,
   both on file:scripts/rebuild_data_layer.sh alone), 60 passed; not re-stamped, as instructed.
+
+## Round 3: the round-2 review's items for this branch (6 December 2026)
+
+- Brief: six items (registry wording; the v5 job's header (a) to (c); the brenda message's expression tables; the
+  preflight's limit sentence; 9.92's letters and the v5 scope in experiments/build_label_selection.py; two test gaps).
+  Not in it: experiments/generate_docs_index.py (the landing session adds the topic rule), the page generators, stamps.
+- Verified before editing: e3fd235d and b35038d8 are contained only in the local branch
+  worktree-agent-a2e095203a58a21f3 (`git branch -a --contains`), both committed 4 December 2026; the registry's "what"
+  names e3fd235d and says the pass "wrote the v5 carrier table", which does not exist (the fine stage's step writes it).
+  experiments/write_expression_tables.py reads graph_full_neuronal, node_descriptors/full_neuronal_descriptors_brain_expression.parquet
+  and cell_class_weights/full_neuronal_cell_class_weights.parquet by default (all on the brenda list), writes
+  brain_expression/gene_expression_for_descriptors.parquet (its step's marker) and class_expression_for_weights.parquet,
+  and refuses to overwrite either; neither path holds "neuronal". docs/data_layer_rebuild.md records the 12 November
+  deletion by hand. Row 9.92's ruling letters: (a) the three Phenopacket flags, (b) the minimum ages, (c) the statin flag
+  with class extrapolation, (d) the 0.5 fallback power, (e) the Fable search; build_label_selection.py lines 187 and 349
+  call the frequency use "(b)".
+- Next: item 3 (brenda message, comment, test, and the job's delete stage, which its header ties to the message).
