@@ -1754,7 +1754,7 @@
     "docs/drafts/v5_proton_merge_37o_2026-12-06.progress.md": {
       "class": "draft",
       "recorded": "2026-12-06",
-      "what": "the working log of the engineering pass of 6 December 2026 that ported commit 16201d7d, the merge of Reactome's hydron, 3-methoxytyramine and coenzyme A into Human-GEM's nodes (amendment item 37o, ruling Q4), onto main's Human-GEM v2.0.1 pin: the comments reframed for main, the guard tests rewritten for v2.0.1, the stale statements found, and the counts of that commit's 4 December 2026 measurement; engineering only, no source read"
+      "what": "the working log of the engineering pass of 6 December 2026 that ported the merge of Reactome's hydron, 3-methoxytyramine and coenzyme A into Human-GEM's nodes (amendment item 37o, ruling Q4), first built on 4 December 2026 on the held Human-GEM branch, onto main's Human-GEM v2.0.1 pin: the comments reframed for main, the guard tests rewritten for v2.0.1, the stale statements found, and the counts of that first build's 4 December 2026 measurement; engineering only, no source read"
     },
     "docs/drafts/v5_small_items_2026-12-05.progress.md": {
       "class": "draft",

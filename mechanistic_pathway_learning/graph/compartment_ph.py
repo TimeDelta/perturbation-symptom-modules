@@ -6,8 +6,11 @@ reactions that produce or consume them: on graph_full_neuronal_split_binders_dru
 1,281 consuming reactions at the cytosolic proton alone. So a perturbation's effect on a compartment's proton balance
 is already computed. Two things stopped it being used, and the first still does.
 
-- **It goes nowhere.** The Human-GEM proton nodes carry `is_currency` (nine, and ten in a graph built from main since
-  6 December 2026, which adds the vesicle lumen's `MAM02039v`), and a currency node's outgoing edges are dropped
+- **It goes nowhere.** The Human-GEM proton nodes carry `is_currency`: nine in the base graph, and a tenth, the
+  vesicle lumen's `MAM02039v`, only in a graph that goes through the Reactome import
+  (reactome_import.import_reactome_layer, which experiments/build_neuronal_graph_variant.py runs) from main since
+  6 December 2026, and only while the chosen Reactome pathways name hydron in a vesicle lumen (those of Reactome v98
+  did, measured on 4 December 2026). A currency node's outgoing edges are dropped
   (linear_response_encoder.signed_stacked_adjacency), so the node still *receives* and its deviation is computed, but
   it sends nothing. That is the right call for a message: a node touching 3,329 reactions that sent freely would
   couple the graph to itself through H+ and make every pair of reactions neighbours.

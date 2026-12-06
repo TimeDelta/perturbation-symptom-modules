@@ -71,9 +71,11 @@ The graph describes some species twice, from two sources, with no edge between t
 
 - **Protons.** Until 6 December 2026, Human-GEM's `MAM02039*` against Reactome's `CHEBI15378*`, the Human-GEM copy
   holding 50 to 100 times the reactions in every compartment both describe. For the pH weight item 22a settled which
-  governs: the Human-GEM node in the nine compartments it describes, and Reactome's in the vesicle lumen (`v`), which
-  only Reactome names. Since 6 December 2026 the Reactome import on main maps hydron onto `MAM02039` (amendment item
-  37o, ruling Q4; first built on 4 December 2026 on a branch main does not hold, whose counts
+  governs: the Human-GEM node in the nine compartments it describes, and Reactome's in compartment `v`, which only
+  Reactome names. Registered item 22a calls `v` the vacuole; the importer's `v` is a vesicle lumen
+  (`reactome_import.compartment_letter`: "vesicle lumens become v"), and this section uses the importer's meaning.
+  Since 6 December 2026 the Reactome import on main maps hydron onto `MAM02039` (amendment item 37o, ruling Q4; first
+  built on 4 December 2026 on a branch main does not hold, whose counts
   `docs/drafts/v5_proton_merge_37o_2026-12-06.progress.md` holds as history), so a graph built from main since has one
   proton node per compartment, the vesicle lumen's being `MAM02039v`; a graph built before keeps both copies and item
   22a's rule.
