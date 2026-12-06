@@ -106,6 +106,8 @@ other two are in the bibliography file.
   exports stands beside the robots rule for this purpose. **Answered 6 December 2026:** the fetch goes past the robots
   rule (the owner's go-ahead to the v5 job; CLAUDE.md, "Reading sources"), and asked whether the release-98 exports
   fetched on 4 December 2026 may list the pore reactions, the owner answered "for 37a, list the 56 pore reactions".
+  The list is `docs/records/2026-12/item37a_pore_reactions_2026-12-06.md` (56 reactions; engineering, nothing in it
+  interpreted for `[P 1]`).
 - 47 populations (37a vii, from the 16 November conductance pass) against 52 (rulings draft section 11, the 17
   November table): the repository gives both and nothing on this machine says which is current.
 

@@ -1823,6 +1823,48 @@
       "class": "record",
       "recorded": "2026-12-06",
       "what": "the paragraph of decision 9.112 moved verbatim out of the row on 6 December 2026 when the row reached its length ceiling (the owner: \"record\"): the Fable reading of 5 November 2026 of the mixed-cation reversal potentials, the proposed weight for a mixed pore, the corrections before the build and the two single-ion findings"
+    },
+    "docs/records/2026-12/item37a_pore_reactions_2026-12-06.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the 56 pore reactions of the pores_and_clamped_pools build that amendment item 37a asks for, listed at the owner's request of 6 December 2026 (\"for 37a, list the 56 pore reactions\") from a scratch build at commit 4fc91c9c on the Reactome release-98 exports of 4 December 2026 and Human-GEM 2.0.1, with their classes, conductance edges and catalyst genes; checked by an independent recount and against the code of 12 November 2026, which builds the same 56 on the same inputs (260 catalyst genes against 267, from the 37a (iii) and (v) removals); what was found on the way, among it the brain-expression gate applying to Human-GEM reactions only; engineering, nothing interpreted for [P 1]; the CSV tables and scripts beside it"
+    },
+    "docs/records/2026-12/item37a_pore_reactions_2026-12-06_build.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the report of the engineering pass of 6 December 2026 that built the scratch graphs for docs/records/2026-12/item37a_pore_reactions_2026-12-06.md: inputs with SHA-256, commands, timings and counts"
+    },
+    "docs/records/2026-12/item37a_pore_reactions_2026-12-06_build.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/item37a_pore_reactions_2026-12-06_build.md"
+    },
+    "docs/records/2026-12/item37a_pore_reactions_2026-12-06_recount.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the independent recount of 6 December 2026 of the pore reactions of docs/records/2026-12/item37a_pore_reactions_2026-12-06.md from the built graph, GO, GTEx and Human-GEM, which agrees on all 56 rows"
+    },
+    "docs/records/2026-12/item37a_pore_reactions_2026-12-06_recount.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/item37a_pore_reactions_2026-12-06_recount.md"
+    },
+    "docs/records/2026-12/item37a_pore_reactions_2026-12-06_reconcile.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the reconciliation of 6 December 2026 of the pore reactions of docs/records/2026-12/item37a_pore_reactions_2026-12-06.md with decision 9.129's dry run of 12 November 2026, by rebuilding the neuronal step with the code of 22e7e6e9, 18ce04cf and 2c3696d1 on the same inputs"
+    },
+    "docs/records/2026-12/item37a_pore_reactions_2026-12-06_reconcile.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/item37a_pore_reactions_2026-12-06_reconcile.md"
     }
   }
 }
