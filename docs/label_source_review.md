@@ -2338,14 +2338,15 @@ it without testing it. Decision 9.112 found on 4 November 2026 that the pool rou
 the electrical sign for nearly every charge-moving reaction: on its recount on the graph of that day, 376 of the 382
 reactions that reach a driving-force pool with both signs nonzero. The build that deletes the reaction edges,
 `computed_from_the_pools` (decision 9.87, amendment item 35), is unchanged and is still the registered
-`membrane_potential_build`. What is built in answer is the `pores_and_clamped_pools` build of
+`membrane_potential_build`. What is coded in answer is the `pores_and_clamped_pools` build of
 `mechanistic_pathway_learning/graph/reactome_import.py` (amendment item 37): each conductive pore reaches `VM_c` through
 its own `driving_force` conductance edge, the cytosolic pool edges carry the pump-clamped sensitivities
-(`clamped_pool_edge_weights` in `mechanistic_pathway_learning/graph/membrane_potential.py`, decision 9.129 (1)), and,
-since 6 December 2026, each pore's ions are turned to the direction they flow at rest, sign(z_i (V_rest - E_i))
-(`pore_ion_flux_sign`; construction (c) of 9.112, as corrected by 9.129 (iii)); before that date this build, like every
-other, loaded a pore's pools in the direction its source writes. It takes effect only once the registered build is
-switched to `pores_and_clamped_pools`, which row 9.112 holds open, and the graph is rebuilt.
+(`clamped_pool_edge_weights` in `mechanistic_pathway_learning/graph/membrane_potential.py`, decision 9.129 (1)), and, on
+`main` since 6 December 2026, each pore's ions are turned to the direction they flow at rest, sign(z_i (V_rest - E_i))
+(`pore_ion_flux_sign`; construction (c) of 9.112, as corrected by 9.129 (iii)); before that date the code of this build,
+like every other, loaded a pore's pools in the direction its source writes. None of it is built: no graph carries it
+until the registered `membrane_potential_build` is switched to `pores_and_clamped_pools`, which row 9.112 holds open,
+and the graph is rebuilt.
 
 The other 8 reactions that change an ion pool and not the potential are chloride co-transporters and neurotransmitter
 symporters, which carry no net charge, so their having no voltage edge is correct and is a small check that the
