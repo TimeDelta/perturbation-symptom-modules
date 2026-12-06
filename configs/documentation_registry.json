@@ -1793,6 +1793,11 @@
       "class": "draft",
       "recorded": "2026-12-05",
       "what": "the working log of the engineering pass of 5 December 2026 that landed code review wave 7 and the status-cell sweep's draft on main and applied the sweep's factual corrections (parts A1 and A2, and two claims outside the cells) to docs/open_decisions.md and configs/decision_status.json: the evidence checked for each row, the rows edited and left, and the study-sheet diagrams checked and stamped; engineering only, no source read"
+    },
+    "docs/drafts/v5_small_fixes_2026-12-06.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-06",
+      "what": "the working log of the engineering pass of 6 December 2026 that recorded in decision 9.114 and its status entry that the Fable reading of the constants and buffering capacities is done, said in the 37a (v) removal rows of experiments/build_neuronal_graph_variant.py what the Fable pass and check of 27 and 28 November 2026 found, and brought the quotation of 9.132's status in docs/confirmatory_runbook.md up to date; in a second round, after review, it registered this log, corrected the TRPC4AP wording and the 9.114 addition's account of the record's coverage, and brought the runbook's quotation of 9.153's status up to date; engineering only, no source read"
     }
   }
 }
