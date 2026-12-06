@@ -290,3 +290,28 @@
   unlisted. Tests: test_check_rebuild_inputs, test_registration_matches_the_code, test_report_build_exclusions,
   test_clinical_trial_outcomes, test_label_negative_sources: 150 passed. bash -n and DRY_RUN=1 pass.
 - Next: item 4 (the preflight's limit sentence).
+- Item 4 done (commit ff41359f): the comment above INPUTS_OF_OUTPUT and the module docstring say only the listed inputs
+  are watched, and name the committed tables the step command lines read that are not (coarse crosswalk, IMPC
+  crosswalks, the v5 assembler's rejected indications, curated label events and Open Targets fine constructs, the
+  $drug_wiring configs of 9.117 and 9.121 on the assembler and v5 OnSIDES lines, and the scale crosswalk the outcome
+  step reads by default), listed by a script over the step lines with $drug_wiring expanded and checked against
+  docs/data_layer_rebuild.md's 12 November list (which holds all of them but the Open Targets constructs and the
+  coarse crosswalk). Comments only. test_check_rebuild_inputs: 77 passed.
+- Item 5 done (commit 3ff3c4de): apply_phenopacket_frequency's docstring and --phenopacket-frequency's help say (a),
+  phenopacket_negative_rows names its flag and (a), the statin flag's help says (c); the module docstring and the
+  ruled-flags test's docstring say the ruling switches the flags on and that passing them to the v5 selections alone
+  is the rebuild's own choice since 6 December 2026. The test name describes the rebuild and was kept.
+- Item 6 done (commit cbb0a2d7): the ruled-flags test asserts every variable a v5 selection names is assigned on an
+  earlier line (moving phenopacket_flags below the selections fails it; restored), and that the counts step passes the
+  minimum ages. New test test_the_v5_drug_graph_reads_the_v5_carrier_table_the_fine_stage_writes_before_it; three
+  mutations (graph on the v4 table, writer after the graph, writer before the evidence table) each fail it.
+  test_check_rebuild_inputs + test_label_negative_sources: 91 passed.
+- Item 1 done (commit e87e8cce): the registry's "what" names the held branch of 4 December 2026 for both cherry-picks,
+  without hashes, and says the carrier steps will write the table. This log keeps its hashes as a dated record.
+- Final run: tests/test_decision_log_integrity.py, test_decision_status_current, test_registration_matches_the_code,
+  test_report_build_exclusions, test_clinical_trial_outcomes, test_open_targets_reaches_the_rebuild: 83 passed.
+  tests/test_documentation_process.py: 62 passed, 3 failed, the generated pages not regenerated here
+  (test_the_decision_history_is_current, test_the_status_page_and_the_readme_block_are_current,
+  test_the_file_index_is_current). tests/test_study_sheet_diagrams_current.py: 2 failed (64d7b2e6-81e2, d282955a-f81a,
+  on file:scripts/rebuild_data_layer.sh), 60 passed; not re-stamped. tests/test_docs_index.py's topic rule for this log
+  is the landing session's (experiments/generate_docs_index.py not edited). bash -n and DRY_RUN=1 pass.
