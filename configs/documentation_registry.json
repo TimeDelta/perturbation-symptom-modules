@@ -1756,6 +1756,11 @@
       "recorded": "2026-12-05",
       "what": "the working log of the engineering pass of 5 December 2026 on three items owed before the v5 rebuild: the HPA release 26.0 licence and version cells of docs/data_sources.md copied from the Fable record of decision 9.155 (4), counts for the build's uncounted drop sites in experiments/report_build_exclusions.py, and the status cells of decisions 9.26 and 9.132; engineering only, no source read"
     },
+    "docs/drafts/v5_pore_flux_9112c_2026-12-06.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-06",
+      "what": "the working log of the engineering pass that built construction (c) of decision 9.112 as corrected by 9.129 (iii): under membrane_potential_build pores_and_clamped_pools, each pore's ion participants re-oriented by pore_ion_flux_sign and its changes_ion_pool edges signed by it, the tests written before the change, the dated correction to 9.129 (iii), the addition to 9.112 prepared and stopped on the row-length ceiling, and the study-sheet entries read; engineering only, no source read"
+    },
     "docs/drafts/treatment_diff_tests_2_3_build.progress.md": {
       "class": "draft",
       "recorded": "2026-12-05",
