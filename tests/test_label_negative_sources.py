@@ -375,11 +375,14 @@ def test_the_trial_arm_measurement_reads_the_cache_only_and_splits_absences_by_a
 
 
 def test_the_rebuild_passes_the_ruled_flags_to_the_v5_selections_and_no_other():
-    """Decision 9.92 (a) to (c), ruled 4 December 2026: the two v5 label selections of scripts/rebuild_data_layer.sh
-    take the three Phenopacket flags, with counts the rebuild writes itself under the narrow exclusion rule, and the
-    statin flag with class extrapolation; the v3 and v4 selections take none of them. Until 6 December 2026 no
-    selection of the rebuild took any, and nothing checked the rulings against the script, which is the drift this
-    guards (as tests/test_registration_matches_the_code.py guards the membrane-potential build)."""
+    """Decision 9.92 (a) to (c), ruled 4 December 2026, switch on the three Phenopacket flags under the narrow
+    exclusion rule, approve the minimum ages, and switch on the statin flag with class extrapolation; the ruled text
+    names no version of the tables. Passing them to the two v5 label selections of scripts/rebuild_data_layer.sh alone,
+    with counts the rebuild writes itself under that rule and those ages, is the rebuild's own choice since 6 December
+    2026, and the v3 and v4 selections take none of them; this test holds the script to the rulings and to that
+    choice. Until 6 December 2026 no selection of the rebuild took any, and nothing checked the rulings against the
+    script, which is the drift this guards (as tests/test_registration_matches_the_code.py guards the membrane-potential
+    build)."""
     import re
 
     script = (Path(__file__).resolve().parents[1] / "scripts" / "rebuild_data_layer.sh").read_text()

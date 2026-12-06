@@ -49,18 +49,22 @@ counts_as_negative True and evidenced_negative_source "Phenopacket-Store", which
 negative on an otherwise unlabelled pair (mechanistic_pathway_learning/evidence/phenopacket_store.py states when an
 exclusion counts). With --phenopacket-frequency, a gene pair HPO gives no frequency takes k/n as its frequency and
 goes through the 0.30 rule, as HPO's own counted frequencies do. Decision 9.92 (a), ruled 4 December 2026, switches
-all three on for the two v5 selections of scripts/rebuild_data_layer.sh, with counts written under the narrow exclusion
-rule root_or_study_complete by the rebuild's own Phenopacket step (phenopacket_store_v5).
+all three on under the narrow exclusion rule root_or_study_complete. The ruled text names no version of the tables:
+passing them to the two v5 selections of scripts/rebuild_data_layer.sh alone is the rebuild's own choice, since
+6 December 2026, where its own Phenopacket step writes counts under that rule keyed as the v5 tables key genes, by
+allele on the fine constructs (phenopacket_store_v5). The v3 and v4 selections are left as built.
 
 --statin-trial-negatives-as-negative reads the curated table (--statin-trial-negatives, configs/
 statin_trial_negatives.csv: the Cholesterol Treatment Trialists' meta-analysis of 19 double-blind statin-placebo
 trials, Lancet 2026, PMID 41655587) and makes each of its (statin, symptom) pairs an evidenced negative: a positive is
 relabelled as --never-above-placebo-as-negative relabels one, and an unlabelled pair gets a row as above. The trials
 used six statins; a statin of the table that none of them used enters only with --admit-class-extrapolation.
-Decision 9.92 (c), ruled 4 December 2026, switches both on for the two v5 selections of scripts/rebuild_data_layer.sh.
-Until pitavastatin is wired as a perturbation they enter nothing there: no statin is a perturbation of the v5 tables,
-so load_experiment_data places none of the rows this writes. Whether a row entered by class extrapolation may relabel
-the drug's own label positive, as apply_statin_trial_negatives does for every row, is open to the owner under 9.92.
+Decision 9.92 (c), ruled 4 December 2026, switches both on; the ruled text names no version of the tables, and passing
+them to the two v5 selections of scripts/rebuild_data_layer.sh alone is the rebuild's own choice, since 6 December
+2026. Until pitavastatin is wired as a perturbation they enter nothing there: no statin is a perturbation of the v5
+tables, so load_experiment_data places none of the rows this writes. Whether a row entered by class extrapolation may
+relabel the drug's own label positive, as apply_statin_trial_negatives does for every row, is open to the owner under
+9.92.
 
 Usage:
   python experiments/build_label_selection.py --evidence-dir data/processed/evidence_full \
@@ -184,8 +188,9 @@ def with_phenopacket_counts(selection: pd.DataFrame, counts: pd.DataFrame) -> pd
 
 
 def apply_phenopacket_frequency(selection: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
-    """Use (b) of decision 9.92: a gene pair HPO gives no frequency takes k/n as its frequency and the registered 0.30
-    rule decides it, as HPO's counted frequencies ("3/7") are decided. Pairs with an HPO frequency keep it."""
+    """--phenopacket-frequency, one of the three Phenopacket flags decision 9.92 (a) switches on: a gene pair HPO
+    gives no frequency takes k/n as its frequency and the registered 0.30 rule decides it, as HPO's counted frequencies
+    ("3/7") are decided. Pairs with an HPO frequency keep it."""
     selection = selection.copy()
     # a relabelled pair, or a grade-C-only pair the selection masks
     not_a_positive = boolean_column(selection, "counts_as_negative") | boolean_column(selection, "masks_a_negative")
@@ -206,7 +211,8 @@ def apply_phenopacket_frequency(selection: pd.DataFrame) -> tuple[pd.DataFrame, 
 
 
 def phenopacket_negative_rows(counts: pd.DataFrame, records: pd.DataFrame) -> pd.DataFrame:
-    """Use (a) of decision 9.92: one counts_as_negative row per clean pair (phenopacket_store.clean_negative_pairs)."""
+    """--phenopacket-exclusions-as-negative, one of the three Phenopacket flags decision 9.92 (a) switches on: one
+    counts_as_negative row per clean pair (phenopacket_store.clean_negative_pairs)."""
     clean = clean_negative_pairs(counts, positive_pairs_of_any_grade(records))
     rows = [{"perturbation_id": row.perturbation_id, "symptom": row.symptom, "perturbation_type": "gene", "label_frequency": float("nan"), "keep": False,
              "reason": (f"Phenopacket Store: 0 of {int(getattr(row, INDIVIDUALS_ASSESSED_COLUMN))} assessed individuals observed "
@@ -346,9 +352,9 @@ def main() -> None:
     parser.add_argument("--phenopacket-exclusions-as-negative", action="store_true",
                         help="decision 9.92 (a): a pair with assessed individuals, none observed and no positive record becomes an evidenced negative")
     parser.add_argument("--phenopacket-frequency", action="store_true",
-                        help="decision 9.92 (b): a gene pair HPO gives no frequency takes k/n and the 0.30 rule decides it")
+                        help="decision 9.92 (a): a gene pair HPO gives no frequency takes k/n and the 0.30 rule decides it")
     parser.add_argument("--statin-trial-negatives-as-negative", action="store_true",
-                        help="decision 9.92: the curated statin-placebo meta-analysis negatives become evidenced negatives")
+                        help="decision 9.92 (c): the curated statin-placebo meta-analysis negatives become evidenced negatives")
     parser.add_argument("--statin-trial-negatives", type=Path, default=DEFAULT_STATIN_TRIAL_NEGATIVES)
     parser.add_argument("--admit-class-extrapolation", action="store_true",
                         help="also enter the statins of the table that none of the trials used (pitavastatin, cerivastatin)")
