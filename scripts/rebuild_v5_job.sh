@@ -10,21 +10,22 @@
 #   5. descriptors   bash scripts/rebuild_data_layer.sh descriptors: node descriptors and cell-class weights
 #   6. fine          bash scripts/rebuild_data_layer.sh fine: the v5 tables on the fine constructs, once
 #
-# Why stage 3 deletes unconditionally. The brenda stage prints the directories to delete only when the table's content
-# changed, but experiments/map_brenda_regulation_to_graph.py writes the table on every run, so its modification time is
-# always newer than the graphs stage 1 built, and the preflight that opens every stage
-# (experiments/check_rebuild_inputs.py) compares modification times only: it would refuse stage 4 on any output holding
-# "neuronal" that is older than the table, changed or not. So stage 3 deletes, whatever the table's content, the six
-# directories the brenda stage lists (graph_full_neuronal, graph_full_neuronal_split, graph_full_neuronal_split_binders
-# and its drugs, drugs_v4 and drugs_v4_enzymes variants), and two more sets its message leaves out, each of which holds
-# "neuronal" in its path and is built from those graphs: the v5 drug graph graph_full_neuronal_split_binders_drugs_v5
-# (the fine stage's, present when an earlier build left one on the disk) and the per-node tables of the neuronal graphs,
-# data/processed/node_descriptors/full_neuronal_* (the brain-expression descriptors) and
-# data/processed/cell_class_weights/full_neuronal_* (the cell-class weights), which the descriptors stage writes again in
-# stage 5. It does not delete the protein embeddings, the protein and complex descriptors, or anything the slice stage
-# builds: a slice graph data/processed/graph_neuronal on the disk also reads the BRENDA table, so stage 4's preflight
-# refuses on it, the job stops with its failed marker, and a person decides. Stage 3 has its own marker, written once
-# the deletion is done, so a relaunch never deletes again once stage 4 has started.
+# Why stage 3 deletes unconditionally. The brenda stage prints what to delete only when the table's content changed, but
+# experiments/map_brenda_regulation_to_graph.py writes the table on every run, so its modification time is always newer
+# than the graphs stage 1 built, and the preflight that opens every stage (experiments/check_rebuild_inputs.py) compares
+# modification times only: it would refuse stage 4 on any output holding "neuronal" that is older than the table,
+# changed or not. So stage 3 deletes, whatever the table's content, the outputs of the graphs, descriptors and fine
+# stages that the brenda stage's message lists (since 6 December 2026 every one whose path holds "neuronal"; until then
+# the message left out the last two sets below): the six graphs graph_full_neuronal, graph_full_neuronal_split,
+# graph_full_neuronal_split_binders and its drugs, drugs_v4 and drugs_v4_enzymes variants; the v5 drug graph
+# graph_full_neuronal_split_binders_drugs_v5 (the fine stage's, present when an earlier build left one on the disk);
+# and the per-node tables of the neuronal graphs, data/processed/node_descriptors/full_neuronal_* (the brain-expression
+# descriptors) and data/processed/cell_class_weights/full_neuronal_* (the cell-class weights), which the descriptors
+# stage writes again in stage 5. It does not delete the protein embeddings, the protein and complex descriptors, or
+# anything the slice stage builds: a slice graph data/processed/graph_neuronal on the disk also reads the BRENDA table
+# (the brenda stage's message names it apart), so stage 4's preflight refuses on it, the job stops with its failed
+# marker, and a person decides. Stage 3 has its own marker, written once the deletion is done, so a relaunch never
+# deletes again once stage 4 has started.
 #
 # Markers. Each stage writes runs/rebuild/v5/<n>_<stage>.done when it ends with status 0 and logs to
 # runs/rebuild/v5/<n>_<stage>.log; a stage whose marker exists is skipped, so a relaunch continues where the job stopped
@@ -70,7 +71,8 @@ done_marker="runs/jobs/rebuild_v5.done"
 failed_marker="runs/jobs/rebuild_v5.failed"
 processed="data/processed"
 
-# The directories the brenda stage lists when its table changes, then the v5 drug graph built from them
+# The graphs the brenda stage lists for deletion when its table changes; delete_the_graphs_on_the_old_table also
+# deletes the per-node tables the list names
 graphs_on_the_old_table=(
   "$processed/graph_full_neuronal"
   "$processed/graph_full_neuronal_split"

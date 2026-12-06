@@ -467,8 +467,14 @@ fi
 # describe a table nobody regenerated.
 #
 # So: the graphs stage builds through the split graph on the committed table; this stage regenerates the table from that
-# split graph; and when the table changes it prints the directories to delete, so that a rerun of the graphs stage builds
-# the neuronal graph and everything below it on the new table. It deletes nothing itself.
+# split graph; and when the table changes it prints what to delete, so that reruns of the graphs, descriptors and fine
+# stages build the neuronal graph and everything below it on the new table. It deletes nothing itself. The list is every
+# step output whose path holds "neuronal", the key under which experiments/check_rebuild_inputs.py watches the table:
+# the six graphs the graphs stage builds, the v5 drug graph of the fine stage, and the per-node tables under
+# node_descriptors/full_neuronal_* and cell_class_weights/full_neuronal_* that the descriptors and fine stages write
+# (the merged graph's node_descriptors.parquet sits inside graph_full_neuronal), with the slice stage's graph_neuronal,
+# which reads the table too, named apart. Until 6 December 2026 the list named the six graphs alone, so after a deletion
+# by it the preflight refused the next run on the outputs it left.
 #
 # The extraction reads the cut-down human subset rather than the 709,658,292-byte release, which gives byte-identical
 # records (tests/test_brenda_human_subset.py holds that property; decision 9.88, 1 November 2026).
@@ -505,12 +511,23 @@ if [ "$stage" = "brenda" ]; then
   else
     cat <<DOWNSTREAM
 the derived BRENDA table CHANGED. The copy taken before this stage is $table_before.
-experiments/build_neuronal_graph_variant.py read the old table, so the neuronal graph and every variant built from it
-describe it. Delete them and rerun the graphs stage, which rebuilds them on the new table:
+experiments/build_neuronal_graph_variant.py read the old table, so the neuronal graph, every graph built from it and
+their per-node tables describe it, and the preflight refuses the next run while any of them is older than the table.
+Delete them:
   rm -rf $processed/graph_full_neuronal $processed/graph_full_neuronal_split \\
          $processed/graph_full_neuronal_split_binders $processed/graph_full_neuronal_split_binders_drugs \\
-         $processed/graph_full_neuronal_split_binders_drugs_v4 $processed/graph_full_neuronal_split_binders_drugs_v4_enzymes
+         $processed/graph_full_neuronal_split_binders_drugs_v4 $processed/graph_full_neuronal_split_binders_drugs_v4_enzymes \\
+         $processed/graph_full_neuronal_split_binders_drugs_v5 \\
+         $processed/node_descriptors/full_neuronal_* $processed/cell_class_weights/full_neuronal_*
+and rerun, of these stages, each that had been run, in this order: the graphs stage (the graphs), the descriptors stage
+(the per-node tables) and the fine stage (the v5 drug graph and its per-node tables), which rebuild them on the new table:
   bash scripts/rebuild_data_layer.sh
+  bash scripts/rebuild_data_layer.sh descriptors
+  bash scripts/rebuild_data_layer.sh fine
+A slice graph $processed/graph_neuronal, if the slice stage built one, read the old table too; delete it, and rerun
+that stage if the slice is wanted:
+  rm -rf $processed/graph_neuronal
+  bash scripts/rebuild_data_layer.sh slice
 Then commit the regenerated table, regenerate the generated pages and run the suite. Decision 9.88 owes the owner the
 count of absence rows that also exist as edges; docs/generated/brenda_regulation_mapping.json holds it.
 DOWNSTREAM

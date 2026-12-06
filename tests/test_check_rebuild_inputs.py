@@ -415,3 +415,31 @@ def test_the_brenda_stage_regenerates_the_table_the_neuronal_step_reads():
         assert required in brenda_stage, required
     # the stage must not delete the downstream graphs itself; it prints what to delete and leaves the choice
     assert "rm -rf" in brenda_stage and "DOWNSTREAM" in brenda_stage
+
+
+def test_the_brenda_stage_lists_every_output_the_preflight_watches_the_table_for():
+    """When the derived BRENDA table changes, the brenda stage prints what to delete (its DOWNSTREAM message). Every step
+    output the preflight watches the table for must be on that list, or the next run is refused on what the list left.
+    Until 6 December 2026 it named the six graphs of the graphs stage alone, leaving the v5 drug graph and the per-node
+    tables under node_descriptors/full_neuronal_* and cell_class_weights/full_neuronal_*. And nothing the table does not
+    feed is on it."""
+    import fnmatch
+
+    from experiments.check_rebuild_inputs import expand
+
+    script_text = Path(REBUILD_SCRIPT).read_text()
+    message = script_text.split("cat <<DOWNSTREAM\n", 1)[1].split("\nDOWNSTREAM\n", 1)[0]
+    deleted = [expand(word) for line in message.replace("\\\\\n", " ").splitlines() if line.strip().startswith("rm -rf")
+               for word in line.split()[2:]]
+    markers = [marker for marker, inputs in INPUTS_OF_OUTPUT if "configs/brenda_metabolite_enzyme_regulation.csv" in inputs]
+    assert markers and deleted
+    resolved, _ = resolved_and_dynamic(step_outputs(script_text))
+    watched = [output for output in resolved if any(marker in output for marker in markers)]
+    for output in ("data/processed/graph_full_neuronal_split_binders_drugs_v5/nodes.parquet",
+                   "data/processed/cell_class_weights/full_neuronal_split_drugs_v5_cell_class_weights.parquet",
+                   "data/processed/node_descriptors/full_neuronal_descriptors_brain_expression.parquet"):
+        assert output in watched, output
+    for output in watched:
+        assert any(output.startswith(path + "/") or fnmatch.fnmatch(output, path) for path in deleted), output
+    for path in deleted:
+        assert any(marker in path for marker in markers), path
