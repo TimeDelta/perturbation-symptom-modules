@@ -206,12 +206,17 @@ class RecordedPrefix:
 
 @dataclass(frozen=True)
 class RecordedDifference:
-    """A derived count: the value at total_path minus the value at kept_path, both recorded in one summary."""
+    """A derived count: the value at total_path minus the value at kept_path, both recorded in one summary. With
+    optional, a summary without either key gives no row. With kept_zero_when_absent, a summary without the key at
+    kept_path reads it as 0: used only for a count of something no build did before the key was first written, so
+    that a summary older than the key has nothing to subtract (the Human-GEM pore edges turned round,
+    `human_gem_pore_edges_turned`, written since 6 December 2026, when the turning was coded)."""
     total_path: tuple[str, ...]
     kept_path: tuple[str, ...]
     left_out: str
     reason: str
     optional: bool = False
+    kept_zero_when_absent: bool = False
 
 
 def counts_recorded_in(summary: dict, summary_label: str, recorded: tuple[RecordedKey | RecordedDifference | RecordedPrefix, ...]) -> list[ExclusionCount]:
@@ -230,11 +235,15 @@ def counts_recorded_in(summary: dict, summary_label: str, recorded: tuple[Record
             continue
         if isinstance(entry, RecordedDifference):
             total, kept = value_at(summary, entry.total_path), value_at(summary, entry.kept_path)
+            kept_read_as_zero = kept is _ABSENT and entry.kept_zero_when_absent
+            if kept_read_as_zero:
+                kept = 0
             if (total is _ABSENT or kept is _ABSENT) and entry.optional:
                 continue
             count = total - kept if isinstance(total, int) and isinstance(kept, int) else None
+            how = f"derived; {dotted(entry.kept_path)} is not in the file and reads as 0" if kept_read_as_zero else "derived"
             rows.append(ExclusionCount(entry.left_out, entry.reason, count,
-                                       f"`{summary_label}`: {dotted(entry.total_path)} minus {dotted(entry.kept_path)} (derived)"))
+                                       f"`{summary_label}`: {dotted(entry.total_path)} minus {dotted(entry.kept_path)} ({how})"))
             continue
         value = value_at(summary, entry.key_path)
         if value is _ABSENT and entry.zero_when_absent and isinstance(value_at(summary, entry.key_path[:-1]), dict):
@@ -790,7 +799,14 @@ SUMMARY_SOURCES = (
         "graph_full_neuronal/neuronal_variant_summary.json",
         (
             RecordedKey(("nodes_deleted",), "nodes", "deleted by the Reactome import (`nodes_deleted`)", optional=True),
-            RecordedKey(("edges_removed",), "edges", "removed by the Reactome import (`edges_removed`)", optional=True),
+            # A Human-GEM pore edge that construction (c) of decision 9.112 turned round to the flux at rest is in
+            # edges_removed as written though it is in the graph, added back turned
+            # (mechanistic_pathway_learning/graph/reactome_import.py), so the row subtracts human_gem_pore_edges_turned.
+            # Until 6 December 2026 the row read edges_removed alone; no build turned an edge before then.
+            RecordedDifference(("edges_removed",), ("human_gem_pore_edges_turned",), "edges",
+                               "removed by the Reactome import (`edges_removed`, less the Human-GEM pore edges turned round "
+                               "to the flux at rest and added back, `human_gem_pore_edges_turned`)",
+                               optional=True, kept_zero_when_absent=True),
             RecordedKey(("vesicular_shortcut_reactions_deleted",), "reactions", "vesicular shortcut reactions deleted", optional=True),
             RecordedKey(("human_gem_reactions_replaced_by_curated_ones",), "Human-GEM reactions", "replaced by curated ones", optional=True),
             RecordedKey(("vesicular_shortcut_catalysis_removed",), "catalysis edges", "vesicular shortcut catalysis removed", optional=True),

@@ -600,3 +600,37 @@ def test_the_stage_lines_quote_the_step_names_the_rebuild_uses():
     for table_name in ("v5", "v4"):
         step_name = report.STEP_NAME_OF_TABLE.get(table_name, table_name)
         assert f'"OnSIDES reports {step_name}"' in rebuild and f'"evidence table {step_name}"' in rebuild
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# construction (c) of decision 9.112 (6 December 2026)
+
+
+def test_a_difference_reads_an_absent_kept_key_as_zero_only_when_told_to():
+    zero = RecordedDifference(("total",), ("turned",), "edges", "read as zero", optional=True, kept_zero_when_absent=True)
+    plain = RecordedDifference(("total",), ("turned",), "edges", "plain", optional=True)
+    rows = counts_recorded_in({"total": 7}, "s.json", (zero, plain))
+    assert [(row.reason, row.count) for row in rows] == [("read as zero", 7)]
+    assert rows[0].read_from == "`s.json`: total minus turned (derived; turned is not in the file and reads as 0)"
+    assert counts_recorded_in({"turned": 2}, "s.json", (zero,)) == [], "an absent total still gives no row"
+    present = counts_recorded_in({"total": 7, "turned": 2}, "s.json", (zero,))
+    assert [row.count for row in present] == [5] and present[0].read_from == "`s.json`: total minus turned (derived)"
+
+
+def test_the_neuronal_variant_does_not_count_a_turned_pore_edge_as_removed(tmp_path):
+    """Under pores_and_clamped_pools a Human-GEM pore edge turned round to the flux at rest is in edges_removed as
+    written though the graph still holds it, turned; the import counts those under human_gem_pore_edges_turned, and
+    the report subtracts them. A summary written before 6 December 2026 has no such key and turned no edge."""
+    source = next(source for source in report.SUMMARY_SOURCES if source.identifier == "neuronal_variant")
+    summary_path = tmp_path / "graph_full_neuronal" / "neuronal_variant_summary.json"
+
+    def edges_row(summary: dict):
+        write_json(summary_path, summary)
+        return next(row for row in summary_section(tmp_path, source).counts if row.left_out == "edges")
+
+    turned = edges_row({"edges_removed": 10, "human_gem_pore_edges_turned": 4})
+    assert turned.count == 6 and "edges_removed minus human_gem_pore_edges_turned" in turned.read_from
+    assert "human_gem_pore_edges_turned" in turned.reason
+    assert edges_row({"edges_removed": 10, "human_gem_pore_edges_turned": 0}).count == 10
+    older = edges_row({"edges_removed": 10})
+    assert older.count == 10 and "is not in the file and reads as 0" in older.read_from

@@ -1287,6 +1287,20 @@ def test_a_turned_human_gem_pore_edge_keeps_its_stoichiometric_coefficient():
     assert as_written.stoichiometric_coefficient.tolist() == [1.0, 1.0]
 
 
+def test_the_turned_human_gem_pore_edges_are_counted_apart_from_what_the_import_left_out():
+    """A turned Human-GEM pore edge is in edges_removed as written though the graph still holds it, turned, so the
+    summary counts those input rows under human_gem_pore_edges_turned (experiments/report_build_exclusions.py
+    subtracts them). MARK0002's two potassium edges are the only ones turned; the Reactome pores' edges are turned in
+    place and were never in the input table. Less the turned rows, edges_removed is what the other builds remove."""
+    _, _, _, summary = run_human_gem_pore_flux_import()
+    assert summary["human_gem_pore_edges_turned"] == 2
+    _, _, _, as_written = run_human_gem_pore_flux_import(membrane_potential_build="computed_from_the_pools")
+    assert as_written["human_gem_pore_edges_turned"] == 0
+    assert summary["edges_removed"] - summary["human_gem_pore_edges_turned"] == as_written["edges_removed"]
+    _, _, _, reactome = run_pore_flux_import()
+    assert reactome[PORE_FLUX_SUMMARY_KEY] and reactome["human_gem_pore_edges_turned"] == 0
+
+
 # The cases the ruled text does not settle. Decision 9.112 (c) sets "a pore's flux direction" by sign(V_rest - E_i),
 # corrected by 9.129 (iii) to sign(z_i (V_rest - E_i)); neither says how to orient a reversible pore, a pore that moves
 # one ion both ways, or a pore that moves an ion with no registered charge and concentrations (magnesium). The build
