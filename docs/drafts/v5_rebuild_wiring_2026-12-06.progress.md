@@ -171,3 +171,28 @@
   before this fix (the same run at 780ab210 failed 4: these three and the registration test), there on docs/status.md
   alone; with the new entry `generate_status.py --check` also names docs/README.md, whose index lists every
   registered document. The registration test passes.
+
+## Round 2, step 1: decision 9.92 (a) and (b) taken (6 December 2026)
+
+- Checked the two files outside the first brief before taking e3fd235d. configs/symptom_minimum_assessment_age.csv:
+  parsed both versions with csv; header and every column but `status` identical on all 46 rows, and the status changes
+  only from "... the owner's to confirm" to "... approved by the owner 4 December 2026 (decision 9.92 (b))" (two
+  proposal dates, 22 October and 7 November). This branch's copy equals e3fd235d's parent. Row 9.92 records the
+  ruling ("min ages approved"). mechanistic_pathway_learning/evidence/phenopacket_store.py: one docstring sentence ("the
+  table is the owner's to confirm" becomes the approval of 4 December 2026). Nothing else changes in either.
+- `git cherry-pick e3fd235d`: modify/delete on docs/drafts/rebuild_wiring_2026-12-04.progress.md resolved by `git rm`
+  (the held branch's log is not on this branch); content conflict in experiments/report_build_exclusions.py resolved by
+  keeping step 1's "since 6 December 2026" and dating the Phenopacket wiring the same way, in the label-selection note
+  and in the comment above PHENOPACKET_COUNT_DIRECTORIES (the held commit said 4 December). Also dated the new test's
+  docstring "Until 6 December 2026" (it said 4 December). scripts/rebuild_data_layer.sh merged cleanly.
+- tests/test_label_negative_sources.py::test_the_rebuild_passes_the_ruled_flags_to_the_v5_selections_and_no_other
+  passes; it checks `--statin-trial-negatives-as-negative` and `--admit-class-extrapolation` of (c) on both v5
+  selections and on no other, as well as the Phenopacket flags of (a) and the counts step's narrow rule and order.
+  Mutation check: removing the statin flag from the first v5 selection makes it fail; restored.
+  tests/test_label_negative_sources.py + test_report_build_exclusions.py: 49 passed; test_check_rebuild_inputs.py,
+  test_clinical_trial_outcomes.py, test_registration_matches_the_code.py: 82 passed; `bash -n` passes.
+- Commit 169bc642. Slip: `git cherry-pick --continue` was run with the held commit's own message, so the note the
+  brief asks for ("Cherry-picked from e3fd235d on the held branch worktree-agent-a2e095203a58a21f3; that branch's
+  9.112 switch is not taken.") and the conflict resolution are in the message of the commit holding this entry, not in
+  169bc642's; not amended (the brief allows new commits only).
+- Next: regenerate docs/generated/build_exclusions.md (step 2).
