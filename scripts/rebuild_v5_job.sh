@@ -36,6 +36,18 @@
 # DRY_RUN=1 bash scripts/rebuild_v5_job.sh prints the stages in order, each with its command, its marker and whether it
 # would run or be skipped, and runs nothing, creates nothing and deletes nothing.
 #
+# What the stages query, for the owner to read before the go-ahead. ClinicalTrials.gov's /api/v2/studies, which the
+# site's robots file disallows for every reader; whether the trial fetchers may keep querying /api/ is a question
+# decision 9.92 leaves to the owner, so starting this job is also an answer to it. Stage 1 (the graphs stage) runs
+# experiments/fetch_clinicaltrials_adverse_events.py for the drugs of the v4 table, and stage 6 (fine) runs it for the
+# drugs of the v5 table, then experiments/fetch_clinicaltrials_outcomes.py for the same drugs; each queries every drug
+# its cache under data/raw does not hold yet, which on a fresh disk is every drug. Stage 4 reruns the graphs stage and
+# finds stage 1's trial output built, so it queries nothing there. openFDA's drug labels (api.fda.gov/drug/label.json),
+# for the protein-binding sentences the carrier tables are read from: experiments/fetch_fda_label_protein_binding.py
+# runs among the steps every stage shares, for the drugs of the v3 and v4 tables (so in stage 1 on a fresh disk), and in
+# stage 6 for the drugs of the v5 table. openFDA's adverse-event endpoint (api.fda.gov/drug/event.json) is queried by
+# the FAERS steps of stages 1 and 6.
+#
 # What this script does not do. It never commits and never pushes. The files the stages write into the tree (the
 # regenerated BRENDA tables and docs/generated/brenda_regulation_mapping.json from stage 2; the v5 carrier table
 # configs/drug_plasma_carriers_v5.csv and its page from stage 6; docs/generated/build_exclusions.md, which every stage
