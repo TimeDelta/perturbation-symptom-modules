@@ -567,9 +567,9 @@
   },
   "9.112": {
    "class": "session",
-   "reason": "the Amends: switch of membrane_potential_build, then the rebuild",
+   "reason": "the Amends: switch of membrane_potential_build, then the rebuild; construction (c), the pores' flux direction, is coded since 6 December 2026 and takes effect with the switch",
    "row_sha256": "dc5e955db4c8126319e694344034f08d3317e6c524404b45969e6316e62fa838",
-   "checked": "2026-12-02"
+   "checked": "2026-12-06"
   },
   "9.113": {
    "class": "session",
