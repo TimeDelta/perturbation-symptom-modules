@@ -172,19 +172,23 @@ MANGANESE_CHEBI = "CHEBI:29035"
 # Reactome small molecules merged into the Human-GEM metabolite of the same species, taken before the ChEBI bridge is
 # tried (amendment item 37o, ruling Q4; the owner: "i thought they NEEDED to be merged ... no other valid options
 # exist"). The import gives each the Human-GEM base id and keeps Reactome's compartment letter, so a species has one
-# node per compartment; a compartment Human-GEM does not describe gets a node of the Human-GEM base id there. Hydron
-# is the one the bridge cannot reach: Human-GEM annotates H+ (MAM02039) as CHEBI:24636, proton, where Reactome names
-# CHEBI:15378, hydron. Every build before this merge landed on main on 6 December 2026 gave hydron a second node in
-# each compartment Reactome names it in: 7 nodes and 90 Reactome edges beside Human-GEM's H+, measured on 4 December
-# 2026 on Human-GEM v2.0.1, ChEBI 258 and Reactome v98 (the message of commit 16201d7d, which first built the merge,
-# copied in docs/drafts/v5_proton_merge_37o_2026-12-06.progress.md). On the v2.0.1 release
-# scripts/fetch_raw_sources.sh pins, the bridge reaches neither 3-methoxytyramine nor coenzyme A either, because
-# MAM00821 and MAM01597 carry ChEBI ids absent from ChEBI (the ABSENT_FROM_CHEBI_PENDING_Q3 rows of
-# tests/test_human_gem_identifier_guards.py, ruling Q3), so Reactome's "3MT" (one node and 3 edges) and "CoA-SH" (two
-# nodes and 4 edges) had second nodes too on that measurement. Upstream's v2.1.1 annotates the two CHEBI:192089 and
-# CHEBI:57287, which the bridge reaches, so these two rows keep the merge from resting on upstream's identifiers. Each
-# target is the one Human-GEM base id with its KEGG and BiGG ids in v2.0.1 and in v2.1.1 (the comments give them). A
-# target the Human-GEM metabolite table does not hold stops the build (reactome_small_molecule_mapper).
+# node per compartment; a compartment Human-GEM does not describe gets a node of the Human-GEM base id there. On the
+# v2.0.1 release scripts/fetch_raw_sources.sh pins, the bridge reaches none of the three. Hydron it reaches on neither
+# v2.0.1 nor upstream's v2.1.1: Human-GEM annotates H+ (MAM02039) as CHEBI:24636, proton, where Reactome names
+# CHEBI:15378, hydron. 3-methoxytyramine and coenzyme A it does not reach on v2.0.1 because MAM00821 and MAM01597 carry
+# ChEBI ids absent from ChEBI (the ABSENT_FROM_CHEBI_PENDING_Q3 rows of tests/test_human_gem_identifier_guards.py,
+# ruling Q3); upstream's v2.1.1 annotates the two CHEBI:192089 and CHEBI:57287, which the bridge reaches, so these two
+# rows keep the merge from resting on upstream's identifiers. Every build before this merge landed on main on 6
+# December 2026 gave hydron a second node in each compartment Reactome names it in: 7 nodes and 90 Reactome edges
+# beside Human-GEM's H+, measured on 4 December 2026 on Human-GEM v2.0.1, ChEBI 258 and Reactome v98, when Reactome's
+# "3MT" (one node and 3 edges) and "CoA-SH" (two nodes, c and n, and 4 edges) had second nodes too (the counts are held
+# as history in docs/drafts/v5_proton_merge_37o_2026-12-06.progress.md). Two consequences of the merge, on that
+# measurement: a node Human-GEM does not describe appears, MAM02039v, the vesicle lumen's proton, currency like the
+# other nine proton nodes and carrying 14 of the 90 hydron edges; and coenzyme A's 4 Reactome edges move from
+# CHEBI57287c and CHEBI57287n, which were not currency, onto MAM01597c and MAM01597n, which are (the name list of
+# tag_currency_metabolites holds "coa"), so the coenzyme A of those Reactome reactions receives and no longer sends.
+# Each target is the one Human-GEM base id with its KEGG and BiGG ids in v2.0.1 and in v2.1.1 (the comments give
+# them). A target the Human-GEM metabolite table does not hold stops the build (reactome_small_molecule_mapper).
 REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM = {
     "CHEBI:15378": "MAM02039",  # hydron -> H+ (KEGG C00080, BiGG h)
     "CHEBI:1582": "MAM00821",  # 3-methoxytyramine (KEGG C05587, BiGG 3moxtyr)

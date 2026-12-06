@@ -21,9 +21,11 @@ balances in elements and charge, and no reaction of the model is less balanced i
 
 The cases these guards find that no ruling has repaired yet are listed below by name, each with its reason, so the
 tests pass now and fail on any new case. A listed case that no longer occurs fails as well, so the list is shortened
-when its ruling lands rather than left stale. One case is listed for good rather than until a ruling lands: the
-proton's annotation, which ruling Q4 repairs where Reactome is imported and not in the metabolite table
-(LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT, below).
+when its ruling lands rather than left stale. One case is listed while Human-GEM annotates H+ as CHEBI:24636 rather
+than until a ruling lands (LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT, below): ruling Q4 merges the duplicate node that
+annotation caused, where Reactome is imported, and leaving the annotation itself as Human-GEM gives it is a choice of
+the session that first built the merge, on 4 December 2026, kept on main, not a ruling. A pinned release that
+annotates H+ otherwise makes the listed case disappear, and the test then fails until the list is shortened.
 
 The tests read gitignored raw data and skip when it is not on disk (scripts/fetch_raw_sources.sh fetches it).
 """
@@ -81,7 +83,8 @@ ABSENT_FROM_CHEBI_PENDING_Q3 = {
 # node per compartment, and since 6 December 2026 the merge is built on main where Reactome is imported
 # (REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM in experiments/build_neuronal_graph_variant.py), not by changing this
 # annotation: no row of configs/human_gem_corrections.csv gives MAM02039 another ChEBI id, which would be a curated
-# identifier, so the guard still finds the proton and exempts it here.
+# identifier, so the guard still finds the proton and exempts it here. Leaving the annotation is a choice of the
+# session that first built the merge (4 December 2026), not part of the ruling.
 LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT = {
     ("MAM02039", "CHEBI:24636"): "H+ annotated as proton rather than hydron; the duplicate node it caused is merged in the Reactome "
                                  "import (Q4, item 37o)",
@@ -356,7 +359,8 @@ def test_on_the_pinned_release_the_bridge_alone_reaches_no_target_and_each_targe
     unmapped. Hydron, because Human-GEM's H+ is CHEBI:24636, proton (LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT);
     3-methoxytyramine and coenzyme A, because MAM00821 and MAM01597 carry ChEBI ids absent from ChEBI
     (ABSENT_FROM_CHEBI_PENDING_Q3, ruling Q3). Upstream's v2.1.1 annotates the two CHEBI:192089 and CHEBI:57287 and the
-    bridge alone reaches them there (measured on 4 December 2026, commit 16201d7d), so this expectation changes with the
+    bridge alone reaches them there (measured on 4 December 2026; the counts are held as history in
+    docs/drafts/v5_proton_merge_37o_2026-12-06.progress.md), so this expectation changes with the
     pin move of decision 9.151, and the two rows keep the merge from resting on upstream's identifiers. Each target is
     the one base id holding its KEGG id, so the merge joins one species and not a class of them."""
     from experiments.build_neuronal_graph_variant import REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM, reactome_small_molecule_mapper
