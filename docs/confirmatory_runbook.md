@@ -80,9 +80,11 @@ steps are kept as written and a step that one of these changes touches says so w
   without it, a disclosed limitation of item 39 (g); every run before that date was made without the rule".
 - Items 37, 38 and 40 were also registered after 7 November 2026. They are cited here by number, date and the status
   their rows give; what each changes in the steps below is not stated here.
-  - Item 37 (amendment of 23 November 2026, sub-items 37a to 37o). Decision 9.132's status: "registered 23 Nov 2026;
-    open: the eight `[R n]` rules (`[R 7]` withdrawn), the nineteen `[P n]` values, and the records and rebuild listed
-    here".
+  - Item 37 (amendment of 23 November 2026, sub-items 37a to 37o). Decision 9.132's status, as its row reads on
+    6 December 2026 ("here" being the row): "registered 23 Nov 2026; open: `[R 8]` (`[R 1]` filled 2 December 2026 by
+    a line in CLAUDE.md, `[R 2]`, `[R 3]`, `[R 4]` and `[R 6]` ruled 3 December 2026, `[R 5]` answered by item 40,
+    `[R 7]` withdrawn), the nineteen `[P n]` values, and the records and rebuild listed here, except the ChEMBL
+    identifier-cache repair, built 20 November 2026 (commit `f71a3aa`; listed here as owed until 5 December 2026)".
   - Item 38 (amendment of 23 November 2026 (second)). The part of decision 9.131's status dated that day: "23 Nov, the
     owner: hypothesis mining and the recovery of causal hypotheses are not claimed for now and need a separate
     experiment with its own held-out draw; the date a pair was established is not irrelevant and is reported apart,
