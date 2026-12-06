@@ -783,8 +783,10 @@ def test_the_member_removals_of_amendment_37a_are_the_ruled_rows_and_no_others()
     """Amendment item 37a, coded on 27 November 2026 for the rows whose Reactome entity the repository names
     (docs/item37_rulings_draft_2026-11-13.md, the appendix and section 5). (iii): the muscle-type nicotinic subunits
     leave the six neuronal entities a Fable pass of 13 November 2026 found them in, and CHRNB1, a member of no entity,
-    has no row. (v): TRPC4AP, TRPV5 and TRPV6 leave the plasma-membrane TRP set beside the mucolipins of decision 9.75.
-    The anoctamins and the six Kir genes of (v) are owed and not here, so this test changes when they are added."""
+    has no row. (v): TRPC4AP, TRPV5 and TRPV6 leave the plasma-membrane TRP set beside the mucolipins of decision 9.75,
+    each reason naming the Fable check of 28 November 2026 that read their sources
+    (docs/records/2026-11/item37a_pass_check_2026-11-28.md). The anoctamins and the six Kir genes of (v) are owed and
+    not here, so this test changes when they are added."""
     from experiments.build_neuronal_graph_variant import REACTOME_ENTITY_MEMBERS_REMOVED
 
     muscle_subunit_rows = ({("CHRNA1", entity) for entity in ("RCTE_629600", "RCTE_629592", "RCTE_629586", "RCTE_629581")}
@@ -793,6 +795,8 @@ def test_the_member_removals_of_amendment_37a_are_the_ruled_rows_and_no_others()
     assert set(REACTOME_ENTITY_MEMBERS_REMOVED) == muscle_subunit_rows | trp_set_rows
     assert all("37a (iii)" in REACTOME_ENTITY_MEMBERS_REMOVED[row] for row in muscle_subunit_rows)
     assert all("37a (v)" in REACTOME_ENTITY_MEMBERS_REMOVED[(gene, "RCTE_3295582")] for gene in ("TRPC4AP", "TRPV5", "TRPV6"))
+    assert all("docs/records/2026-11/item37a_pass_check_2026-11-28.md" in REACTOME_ENTITY_MEMBERS_REMOVED[(gene, "RCTE_3295582")]
+               for gene in ("TRPC4AP", "TRPV5", "TRPV6")), "each 37a (v) row names the check that read its sources"
     rows_of_37a = muscle_subunit_rows | {(gene, "RCTE_3295582") for gene in ("TRPC4AP", "TRPV5", "TRPV6")}
     assert all("docs/item37_rulings_draft_2026-11-13.md" in REACTOME_ENTITY_MEMBERS_REMOVED[row] for row in rows_of_37a), \
         "each row's reason names where its ruling and sources are recorded"
