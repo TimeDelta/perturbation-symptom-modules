@@ -1214,7 +1214,9 @@ PORE_FLUX_HUMAN_GEM_SBML = SINGLE_ION_HUMAN_GEM_SBML.replace("</model></sbml>", 
 </model></sbml>""")
 
 
-def run_human_gem_pore_flux_import(reversible: bool = False, **overrides):
+def run_human_gem_pore_flux_import(reversible: bool = False, ion_coefficient: float | None = None, **overrides):
+    """ion_coefficient: when given, the input edges carry a stoichiometric_coefficient column, as the built graph's
+    do (graph/build_physiology_graph.py), at 1 on every edge and at this value on MARK0002's two ion edges."""
     nodes, edges, _ = base_graph()
     reaction_rows = [{"node_id": reaction, "node_type": "reaction", "display_name": reaction, "compartment": "c;e",
                       "is_transport": True, "reversible": reversible and reaction == "MARK0002",
@@ -1231,6 +1233,10 @@ def run_human_gem_pore_flux_import(reversible: bool = False, **overrides):
     edges = pd.concat([edges, pd.DataFrame([{"source_id": source, "target_id": target, "relation_type": relation, "sign": 1.0,
                                              "evidence_source": "Human-GEM"} for source, target, relation in written],
                                            columns=EDGE_COLUMNS)], ignore_index=True)
+    if ion_coefficient is not None:
+        written_ion_edges = (((edges.source_id == f"{POTASSIUM}e") & (edges.target_id == "MARK0002"))
+                             | ((edges.source_id == "MARK0002") & (edges.target_id == f"{POTASSIUM}c")))
+        edges = edges.assign(stoichiometric_coefficient=written_ion_edges.map({True: ion_coefficient, False: 1.0}))
     arguments = dict(nodes=nodes, edges=edges, membrane_potential_build="pores_and_clamped_pools",
                      human_gem_participants=read_human_gem_participants(PORE_FLUX_HUMAN_GEM_SBML, set(ION_BASES.values())),
                      brain_expressed_genes={"ATP1A3", "SLC12A2", "SLC18A2", "KCNJ2", "SLC1A4"},
@@ -1259,6 +1265,26 @@ def test_a_human_gem_pores_pool_edges_follow_the_flux_sign():
     pump = pool_edge_signs(edges, "MAR05429")
     assert pump[neuronal_pool_id(SODIUM, "c")] == -1.0 and pump[neuronal_pool_id(POTASSIUM, "c")] == 1.0
     assert [entry.split(" ")[0] for entry in summary[PORE_FLUX_SUMMARY_KEY]] == ["MARK0002"]
+
+
+def test_a_turned_human_gem_pore_edge_keeps_its_stoichiometric_coefficient():
+    """A Human-GEM pore's participant edge lives in the input table, so turning it round removes the row and adds it
+    back the other way. The row's other columns go with it, the stoichiometric_coefficient that the item-20
+    limiting-step pass divides by among them (evaluation/experiment_data.py reads a missing one as 1, so a lost
+    coefficient would pass unseen). Before 6 December 2026 the turned edge came out with no coefficient. The value is
+    2 here only so that it cannot be mistaken for that fill."""
+    _, edges, _, summary = run_human_gem_pore_flux_import(ion_coefficient=2.0)
+    assert [entry.split(" ")[0] for entry in summary[PORE_FLUX_SUMMARY_KEY]] == ["MARK0002"]
+    turned = edges[((edges.source_id == f"{POTASSIUM}c") & (edges.target_id == "MARK0002")
+                    & (edges.relation_type == "substrate_of"))
+                   | ((edges.source_id == "MARK0002") & (edges.target_id == f"{POTASSIUM}e")
+                      & (edges.relation_type == "product_of"))]
+    assert len(turned) == 2
+    assert turned.stoichiometric_coefficient.tolist() == [2.0, 2.0]
+    assert turned.evidence_source.str.contains("re-oriented to the pore's flux at rest", regex=False).all()
+    as_written = edges[((edges.source_id == f"{POTASSIUM}c") & (edges.target_id == "MARK0001"))
+                       | ((edges.source_id == "MARK0001") & (edges.target_id == f"{POTASSIUM}e"))]
+    assert as_written.stoichiometric_coefficient.tolist() == [1.0, 1.0]
 
 
 # The cases the ruled text does not settle. Decision 9.112 (c) sets "a pore's flux direction" by sign(V_rest - E_i),

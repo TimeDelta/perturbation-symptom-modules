@@ -412,9 +412,10 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     their ions turned to the direction they flow at rest (construction (c) of decision 9.112, listed in the summary
     under pores_reoriented_to_the_flux_at_rest); it is required for that build and ignored by the others.
     pore_genes_by_ion: ion name -> the gene symbols annotated with that ion's channel term
-    (graph/protein_descriptors.CHANNEL_ACTIVITY_OF_ION), read by the same build alone: a single-ion pore takes a conductance edge only when a catalyst is in its own ion's set (decision 9.129 (2)), which
-    excludes the carriers the root term and the single-ion rule both admit. The named mixed-cation classes are
-    tested on pore_genes alone, as before (amendment item 37).
+    (graph/protein_descriptors.CHANNEL_ACTIVITY_OF_ION), read by the same build alone: a single-ion pore takes a
+    conductance edge only when a catalyst is in its own ion's set (decision 9.129 (2)), which excludes the carriers the
+    root term and the single-ion rule both admit. The named mixed-cation classes are tested on pore_genes alone, as
+    before (amendment item 37).
 
     The three tables of decision 9.75, each {key: why}, and each raising on a key the graph does not hold so that a
     table cannot drift from its source silently. ion_pool_aliases: {base id: base id of the pool it shares}, for an ion
@@ -490,14 +491,20 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
             letter_of_node[node_id] = values.get("compartment")
             name_of_node[node_id] = values.get("display_name")
 
-    def add_edge(source: str, target: str, relation: str, sign: float, evidence: str, weight: float = 1.0) -> bool:
+    def add_edge(source: str, target: str, relation: str, sign: float, evidence: str, weight: float = 1.0,
+                 carried: dict | None = None) -> bool:
         """True when the edge was added; a reaction the curated set replaces gets no edges of its own.
 
         weight is the edge's own strength, read by the encoder as sign x weight. It is 1 for every edge but the
-        driving-force edges of the computed membrane-potential build, whose weights come from a physical law."""
+        driving-force edges of the computed membrane-potential build, whose weights come from a physical law.
+        carried is a row of the input edge table whose other columns the new edge keeps, its stoichiometric_coefficient
+        among them; the arguments above take the place of its ends, relation, sign, evidence and weight. Only a
+        Human-GEM pore edge turned round to the flux at rest is re-added this way (reorient_ion_participants below);
+        every other new edge leaves the input table's extra columns empty."""
         if source in deleted_nodes or target in deleted_nodes:
             return False
-        new_edges.append({"source_id": source, "target_id": target, "relation_type": relation, "sign": sign, "evidence_source": evidence, "weight": weight})
+        new_edges.append({**(carried or {}), "source_id": source, "target_id": target, "relation_type": relation,
+                          "sign": sign, "evidence_source": evidence, "weight": weight})
         return True
 
     add_node(MEMBRANE_POTENTIAL_NODE, node_type="membrane_potential", display_name="neuronal membrane potential", compartment="c", is_currency=False)
@@ -722,7 +729,9 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
         return signs
 
     def reorient_ion_participants(reaction_node: str, base: str, source: str) -> None:
-        """Swap the reaction's substrate_of and product_of edges on the plasma-membrane sides of one ion base."""
+        """Swap the reaction's substrate_of and product_of edges on the plasma-membrane sides of one ion base. An edge
+        added above is turned in place; a Human-GEM edge lives in the input table, so its row is removed and added
+        back turned round with every other column it carries, its stoichiometric_coefficient among them."""
         note = "; re-oriented to the pore's flux at rest, sign(z (V_rest - E)) (decisions 9.112 (c) and 9.129 (iii))"
         other_relation = {"substrate_of": "product_of", "product_of": "substrate_of"}
         for index in participant_edges_of_reaction.get(reaction_node, ()):
@@ -738,13 +747,13 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                                         & (input_participant_edges.target_id == reaction_node))
                                        | ((input_participant_edges.relation_type == "product_of")
                                           & (input_participant_edges.source_id == reaction_node))]
-        weights = rows.weight if "weight" in rows.columns else pd.Series(1.0, index=rows.index)
-        for edge_source, edge_target, relation, edge_sign, edge_evidence, edge_weight in zip(
-                rows.source_id, rows.target_id, rows.relation_type, rows.sign, rows.evidence_source, weights):
+        for row in rows.to_dict("records"):
+            edge_source, edge_target, relation = row["source_id"], row["target_id"], row["relation_type"]
             participant = edge_source if relation == "substrate_of" else edge_target
             if base_of_node.get(participant) == base and letter_of_node.get(participant) in ("c", "e"):
                 removed_edges.add((edge_source, edge_target, relation))
-                add_edge(edge_target, edge_source, other_relation[relation], edge_sign, f"{edge_evidence}{note}", edge_weight)
+                add_edge(edge_target, edge_source, other_relation[relation], row["sign"],
+                         f"{row['evidence_source']}{note}", row.get("weight", 1.0), carried=row)
 
     for reaction_node, (participants, catalyst_genes, _, _, source) in reaction_records.items():
         moved = ions_moved_inward(participants, ion_set)
@@ -754,13 +763,15 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
         sign = curated_sign if curated_sign is not None else (1.0 if inward_charge > 0 else -1.0)
         evidence = ("net current of a channel permeable to more than one ion (curated)" if curated_sign is not None
                     else f"net charge across the plasma membrane ({source})")
-        # Under computed_from_the_pools and pores_and_clamped_pools the reaction does not tell the potential directly:
-        # it moves an ion, and the ions set the potential. Until 6 December 2026 this comment went on "348 of the 405
+        # Under computed_from_the_pools and pores_and_clamped_pools the reaction makes no changes_membrane_potential
+        # edge: it moves an ion, and the ions set the potential through their pools. Under pores_and_clamped_pools a
+        # conductive pore also reaches VM_c directly, through its own driving_force conductance edge below; under
+        # computed_from_the_pools no reaction does. Until 6 December 2026 this comment went on "348 of the 405
         # reactions that carried such an edge already move a tracked pool, and the rest reach a pool through their own
         # substrate and product edges, so nothing is lost but the 405-way mean". Decision 9.112 found that wrong on
         # 4 November 2026: the pool route carries the opposite of the electrical sign for 376 of the 382 reactions
         # that reach a driving-force pool with both signs nonzero (its recount on the graph of that day), which is
-        # what the conductance edges of pores_and_clamped_pools below are for.
+        # what those conductance edges are for.
         if reactions_tell_the_potential and (curated_sign is not None or inward_charge) and add_edge(
                 reaction_node, MEMBRANE_POTENTIAL_NODE, "changes_membrane_potential", sign, evidence):
             membrane_edges[source] += 1
