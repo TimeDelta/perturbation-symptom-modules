@@ -36,10 +36,12 @@ Commits, not modification times, because on a fresh clone every tracked file car
 modification-time comparison between two tracked files says nothing. In a shallow clone the table's last commit may lie
 beyond the clone's boundary, so the comparison is not made there and the script says so.
 
-What it does not do: it does not check that an input's *contents* are current, only its modification time, so a table
-edited and restored looks unchanged. On a fresh clone every tracked file carries the checkout time, which is earlier
-than anything built afterwards, so the comparison is only ever triggered by a regeneration during or after a build,
-which is the case that matters. It changes nothing and runs no step.
+What it does not do: it watches only the inputs INPUTS_OF_OUTPUT lists, and a committed table a step reads that the list
+leaves out is not watched (the comment above it names those left out on 6 December 2026). It does not check that an
+input's *contents* are current, only its modification time, so a table edited and restored looks unchanged. On a fresh
+clone every tracked file carries the checkout time, which is earlier than anything built afterwards, so the comparison
+is only ever triggered by a regeneration during or after a build, which is the case that matters. It changes nothing
+and runs no step.
 
 Usage, from the repository root:
   PYTHONPATH=. python experiments/check_rebuild_inputs.py            # report, and fail on a stale output
@@ -99,11 +101,22 @@ RUN_TIME_VARIABLES = ("graph", "suffix")
 #     alleles; the v5 assembler (evidence_full_v5, and evidence_full_v5_reliability, which holds the key) reads the
 #     mechanism adjudications as well as the neomorphic alleles under --allele-perturbations, and the fine crosswalk;
 #     and the OnSIDES, placebo-arm and FAERS steps of the fine stage read the fine crosswalk.
-#   These are keyed to the outputs that read each input themselves. Staleness is followed from one output to another
-#   only where a path holds the key of what it is built on, as the graphs built on graph_full and on the neuronal graph
-#   do: the v5 selections, built from the Phenopacket counts and the v5 evidence table, and the v5 drug graph, built
-#   from that table, are not reported when only those are stale. The coarse crosswalk and the IMPC crosswalks are not
-#   watched.
+#   These are keyed to the outputs that read each input themselves. Only the inputs listed here are watched, each for
+#   the outputs whose path holds its key. A committed table a step reads that is not listed is not watched, and many are
+#   not (checked 6 December 2026 against the step command lines): the coarse crosswalk docs/symptom_crosswalk.csv; the
+#   IMPC crosswalks, configs/impc_symptom_crosswalk_fine.csv among them; on the v5 assembler's command lines,
+#   configs/rejected_sider_indications.csv, configs/curated_label_events.csv and
+#   configs/open_targets_fine_constructs.csv; on those lines and the v5 OnSIDES step's, the drug wiring of decisions
+#   9.117 and 9.121 (the script's $drug_wiring: configs/admitted_atc_prefixes.csv, configs/atc_code_supplements.csv,
+#   configs/perturbation_identity_overrides.csv, configs/excluded_drug_perturbations.csv,
+#   configs/psychiatric_drug_additions_v4_draft.csv and configs/curated_drug_targets.csv); and
+#   configs/trial_outcome_scale_crosswalk.csv, which the trial outcome step reads by default. The drug wiring, the
+#   rejected indications, the curated label events, the fine IMPC crosswalk and the scale crosswalk are among the
+#   configs docs/data_layer_rebuild.md names as the reason every v5 table was rebuilt on 12 November 2026. An edit to a
+#   table not listed here after a build is not reported, and the skip rule keeps the outputs built on the old version.
+#   Staleness is also followed from one output to another only where a path holds the key of what it is built on, as the
+#   graphs built on graph_full and on the neuronal graph do: the v5 selections, built from the Phenopacket counts and
+#   the v5 evidence table, and the v5 drug graph, built from that table, are not reported when only those are stale.
 INPUTS_OF_OUTPUT: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("graph_full", ("configs/human_gem_corrections.csv",
                     "configs/curated_edge_sign_overrides.csv",
