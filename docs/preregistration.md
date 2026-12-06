@@ -3384,7 +3384,17 @@ as pinned and flagged for follow-up, those compartments carrying no oxidised glu
 factor this registration does not split, and the peptide receptor bands. Both were deferred by the owner on
 19 November 2026 and neither is filled here. The third deferral the owner made with them, how the calibrated
 regression scores a depletion study for a soft bound, is not item 37's and has moved to decision 9.59, where that
-regression lives.
+regression lives. (Ruled 6 December 2026: the Fable choice and recommendation of `docs/records/2026-12/r8_choice_2026-12-03.md` are
+accepted; the owner: "accept its R8 recommendation". Ambient serotonin takes option A: 1.4 nM, zero-net-flux
+microdialysis in the frontal cortex of awake mice (Mathews et al. 2004). **It is learned inside its evidence range,
+0.7 to 2.8 nM** (the four zero-net-flux values, two laboratories and two species), seeded at 1.4 nM; the owner:
+"learned serotonin only if it has known bounds, else fixed", and on the wording shown, "Yes for serotonin range learn",
+so an ambient value with no sourced range would be fixed at its value. The voltammetry values (40 to 77 nM) are
+recorded beside the row and not used, and a comparison of serotonin's ambient level with another transmitter's is
+marked method-dependent. The peptide receptor bands take option (b) per peptide, with (c) as its fallback: where a
+peptide's extracellular level is sourced, its ambient value is a band from the measured dialysate concentration to
+that concentration divided by the lowest sourced recovery for that peptide, learned inside the band under 37g; where
+none is sourced, the receptor takes 37f (4)'s learned per-relation-type fallback headroom.)
 
 **What this amendment changes in the registration, and what it does not.** It registers the rules above before they
 are built, which is what decision 9.129 left owed and what the owner asked for; every number a rule still needs is a

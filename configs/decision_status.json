@@ -668,10 +668,10 @@
    "checked": "2026-12-05"
   },
   "9.132": {
-   "class": "owner",
-   "reason": "the open [R n] rule of item 37 ([R 8]: ambient serotonin and the peptide receptor bands), which only you fill; the [P n] values, the records the row lists and the rebuild are also owed. [R 2], [R 3], [R 4] and [R 6] ruled 3 December 2026; the ChEMBL identifier-cache repair the row listed as owed was built 20 November 2026 (corrected 5 December 2026)",
-   "row_sha256": "e237d3fed08ce53cd33f7d42cb577038b98fe7287cff58e9a2938efee5e2f47f",
-   "checked": "2026-12-05"
+   "class": "session",
+   "reason": "the nineteen [P n] values, the records the row lists and the rebuild, which a session owes; item 37's [R n] rules are all settled ([R 2], [R 3], [R 4] and [R 6] ruled 3 December 2026, [R 8] ruled 6 December 2026); the ChEMBL identifier-cache repair the row listed as owed was built 20 November 2026 (corrected 5 December 2026)",
+   "row_sha256": "b27142456e288051fb672e6286aad1db896fa0cca21fc5621b6b7fb5d22db1a8",
+   "checked": "2026-12-06"
   },
   "9.134": {
    "class": "session",

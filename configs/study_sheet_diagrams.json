@@ -127,7 +127,7 @@
         "item:37j": "5ff99353307ff5d80b3458a5b847d2f1f1bec623215078a2efdcdcbf77b877e2",
         "item:37k": "04fa77d675c2aa3f070c3c9332d007e974a84cb1483fc5eab91509486bbfefe2",
         "item:37m": "1768d4708dea48aeeba85a5381ca1f74384b638208fa48bb724c0fe52e97e230",
-        "item:37o": "a3753f0d033ebc89ea06f3c7ace564fc7f2250c0a041044478113aa9ed1b423c",
+        "item:37o": "23eb980a3f1e6ca4bc3366fe7dd4f307e31db8392d1c5caf40d7580315f85ca3",
         "file:mechanistic_pathway_learning/graph/drug_entry_nodes.py": "c0b9a130c76c017b5e42ee67afeac3b5e1437b7461e17ccae2d4e0bf9badba96",
         "file:configs/neomorphic_alleles.csv": "dfa3bf20dbae061d4a788364ddf199f10c83820022f3af062c4ce63718e4effb",
         "file:mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py": "0409c5bc91200e8333c2086978510bb030a8c82bc9e82aa193f02138a2b40695",
@@ -135,7 +135,7 @@
         "file:experiments/build_neuronal_graph_variant.py": "4470493ca1f6ccec389b197ab5623055d0f3405be452f4f8edd0ad1b14600634"
       },
       "checked": "2026-12-06",
-      "checked_at_commit": "c5f81c79",
+      "checked_at_commit": "de95b42d",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
       "source_sha256": "5992c24fde9dbafe7411524932ee2a0769b28cdda71abffe363e44073a60dc14",
@@ -377,7 +377,7 @@
         "decision:9.112": "f6d5b7017f31b0f45dedaea2a74c39a9f3665c8b55face58070d255fe1cd604e",
         "decision:9.113": "1b62e66f0b4de7c5cf978b03c5fece3e6f821998222d237d8d858a12e6bbadc9",
         "decision:9.129": "4eef0bc91f4c6b84914a899576f6076e3b93e289d9dab6ae993d8fce9941b47d",
-        "decision:9.132": "e237d3fed08ce53cd33f7d42cb577038b98fe7287cff58e9a2938efee5e2f47f",
+        "decision:9.132": "b27142456e288051fb672e6286aad1db896fa0cca21fc5621b6b7fb5d22db1a8",
         "decision:9.118": "5842a97273cfac3059a9dcbd157626b2b7013ca4f194405572a6b87497397d2b",
         "item:37a": "df25397c0766c8479261eaecb1c4f41a2c7b59b01e30986b052216a15219087f",
         "item:37c": "d8409edfc71cfc7a98245aa72a68ef0376770f4aa0065ca5727ad1b18afdd7a2",
@@ -387,10 +387,10 @@
         "file:docs/item37_rulings_draft_2026-11-13.md": "ce766718e876bc74ab7171272280b79c5f06db2cecacf3fae43b1bda49a2db4d"
       },
       "checked": "2026-12-06",
-      "checked_at_commit": "e7dfc488",
+      "checked_at_commit": "de95b42d",
       "figure": "15_membrane_potential_as_decided",
       "source_sha256": "4c5e67c3a81e08e8bdaa22d06e15f18b3e47cfc2e33f887e916f19460742366e",
-      "revision": 233
+      "revision": 242
     },
     "15dbd45a-f218": {
       "title": "The head reads the field through sparse modules",
@@ -718,7 +718,7 @@
         "item:37j": "5ff99353307ff5d80b3458a5b847d2f1f1bec623215078a2efdcdcbf77b877e2",
         "item:37k": "04fa77d675c2aa3f070c3c9332d007e974a84cb1483fc5eab91509486bbfefe2",
         "item:37m": "1768d4708dea48aeeba85a5381ca1f74384b638208fa48bb724c0fe52e97e230",
-        "item:37o": "a3753f0d033ebc89ea06f3c7ace564fc7f2250c0a041044478113aa9ed1b423c",
+        "item:37o": "23eb980a3f1e6ca4bc3366fe7dd4f307e31db8392d1c5caf40d7580315f85ca3",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
         "file:experiments/run_main_model_batch.py": "1fce11b2b862fddf7bcbc4ee06acf873d6fd67b2fe162230023dc15f34d5e703",
         "file:scripts/rebuild_data_layer.sh": "0ad868e16e8634ea0c25ce33f5629312dfdbd853d71d546241922b9f38d65c91",
@@ -732,7 +732,7 @@
         "file:experiments/build_neuronal_graph_variant.py": "4470493ca1f6ccec389b197ab5623055d0f3405be452f4f8edd0ad1b14600634"
       },
       "checked": "2026-12-06",
-      "checked_at_commit": "c5f81c79",
+      "checked_at_commit": "de95b42d",
       "figure": "01b_pipeline_as_decided",
       "source_sha256": "b321a8a684c6bc3f22cd202bb6e1943b934eed90339774c83688bc713e380494",
       "revision": 242
