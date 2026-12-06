@@ -1865,6 +1865,42 @@
       "recorded": "2026-12-06",
       "append_only": true,
       "what": "the working log of the pass that wrote docs/records/2026-12/item37a_pore_reactions_2026-12-06_reconcile.md"
+    },
+    "docs/records/2026-12/hpa_latest_release_2026-12-06.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "a Fable pass for decision 9.155 on the latest released Human Protein Atlas version and what a build would pin for it: that the latest release is 26.0 of 11 November 2026, the per-type file rna_single_nuclei_cell_type.tsv.zip and the per-cluster file rna_single_nuclei_brain_cluster.tsv.zip it lists with their sizes and SHA-256, that the file pinned on 27 November was written under version 25's names before the release, that the 48 type names are unchanged and the column is now Cell type, and what the move would touch; nothing is built or ruled"
+    },
+    "docs/records/2026-12/hpa_latest_release_2026-12-06.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_latest_release_2026-12-06.md"
+    },
+    "docs/records/2026-12/item37o_vesicle_lumen_ph_2026-12-06.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "a Fable pass sourcing the resting pH of the vesicle lumens held in compartment v for amendment item 37o: what v holds in the 6 December scratch build, the measured values found for each lumen with their preparations and methods, that none is at the table's 4.7 and that no neuronal measurement was found for serotonin or histamine vesicles, the readings made by routes CLAUDE.md does not permit and their repair, and options and questions for the owner; nothing is built or ruled"
+    },
+    "docs/records/2026-12/item37o_vesicle_lumen_ph_2026-12-06.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/item37o_vesicle_lumen_ph_2026-12-06.md, holding its nine parts' own logs"
+    },
+    "docs/records/2026-12/primary_coupling_definition_2026-12-06.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "a Fable pass on whether decision 9.80's option (a), the primary transduction coupling being at least as strong as the secondary, holds by definition: GtoPdb's definitions of primary and secondary transduction, the counts of a secondary family sitting above the primary one in the measured GPCRdb and GproteinDb datasets with and without HRH2, the cardiomyocyte beta2 exception and a reading for the owner; nothing is built or ruled"
+    },
+    "docs/records/2026-12/primary_coupling_definition_2026-12-06.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/primary_coupling_definition_2026-12-06.md"
     }
   }
 }
