@@ -21,7 +21,9 @@ balances in elements and charge, and no reaction of the model is less balanced i
 
 The cases these guards find that no ruling has repaired yet are listed below by name, each with its reason, so the
 tests pass now and fail on any new case. A listed case that no longer occurs fails as well, so the list is shortened
-when its ruling lands rather than left stale.
+when its ruling lands rather than left stale. One case is listed for good rather than until a ruling lands: the
+proton's annotation, which ruling Q4 repairs where Reactome is imported and not in the metabolite table
+(LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT, below).
 
 The tests read gitignored raw data and skip when it is not on disk (scripts/fetch_raw_sources.sh fetches it).
 """
@@ -36,6 +38,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from mechanistic_pathway_learning.evidence.laboratory_abnormality_labels import human_gem_metabolites_by_chebi, read_chebi_relations
 from mechanistic_pathway_learning.graph.human_gem_corrections import (
     corrections_without_their_row,
     read_human_gem_corrections,
@@ -75,9 +78,13 @@ ABSENT_FROM_CHEBI_PENDING_Q3 = {
 }
 # Q2. H+ is annotated as CHEBI:24636 "proton", the 1H ion, whose InChI and SMILES are isotopic by construction, where
 # Reactome uses hydron, CHEBI:15378. Ruling Q4 (amendment item 37o) is that the duplicate proton is merged into one
-# node per compartment; the merge is not yet built, so the guard exempts the proton until it lands.
-LABELLED_PENDING_Q4 = {
-    ("MAM02039", "CHEBI:24636"): "H+ annotated as proton rather than hydron; ruled a merge (Q4, item 37o), not yet built",
+# node per compartment, and since 6 December 2026 the merge is built on main where Reactome is imported
+# (REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM in experiments/build_neuronal_graph_variant.py), not by changing this
+# annotation: no row of configs/human_gem_corrections.csv gives MAM02039 another ChEBI id, which would be a curated
+# identifier, so the guard still finds the proton and exempts it here.
+LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT = {
+    ("MAM02039", "CHEBI:24636"): "H+ annotated as proton rather than hydron; the duplicate node it caused is merged in the Reactome "
+                                 "import (Q4, item 37o)",
 }
 # Q5c. Disagreements the guard finds in the corrected model that are not yet adjudicated. Empty since 20 November 2026:
 # the two the guard found that day beyond ruling Q5, the c, n, r and x structure of MAM00373 (15(R)-HEPE) and the name
@@ -312,7 +319,7 @@ def test_no_chebi_id_is_isotopically_labelled_or_absent_from_the_pinned_release(
     records, primary_of = read_chebi_records(CHEBI_PATH)
     absent, labelled = chebi_problems(corrected_metabolites, records, primary_of)
     compare_with_known(absent, ABSENT_FROM_CHEBI_PENDING_Q3, "a metChEBIID absent from ChEBI 257")
-    compare_with_known(labelled, LABELLED_PENDING_Q4, "a metChEBIID that is an isotopically labelled ChEBI record")
+    compare_with_known(labelled, LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT, "a metChEBIID that is an isotopically labelled ChEBI record")
 
 
 @needs_model
@@ -322,9 +329,49 @@ def test_the_guard_catches_the_six_deuterated_annotations_in_the_pinned_table():
     records, primary_of = read_chebi_records(CHEBI_PATH)
     pinned = pd.read_csv(METABOLITES_PATH, sep="\t", dtype=str, keep_default_na=False)
     _, labelled = chebi_problems(pinned, records, primary_of)
-    assert set(labelled) - set(LABELLED_PENDING_Q4) == {
+    assert set(labelled) - set(LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT) == {
         ("MAM03323", "CHEBI:194180"), ("MAM01511", "CHEBI:140435"), ("MAM02505", "CHEBI:145118"),
         ("MAM02973", "CHEBI:192250"), ("MAM03787", "CHEBI:137735"), ("MAM03796", "CHEBI:230390")}
+
+
+def test_the_reactome_mapper_takes_the_merges_of_ruling_q4_before_the_bridge():
+    """Ruling Q4 (amendment item 37o): Reactome's hydron, 3-methoxytyramine and coenzyme A take Human-GEM's H+,
+    3-methoxytyramine and CoA whatever the bridge would give, another id still goes through the bridge, and a release
+    without a target stops the build."""
+    from experiments.build_neuronal_graph_variant import REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM, reactome_small_molecule_mapper
+
+    assert REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM == {"CHEBI:15378": "MAM02039", "CHEBI:1582": "MAM00821", "CHEBI:57287": "MAM01597"}
+    targets = set(REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM.values())
+    mapper = reactome_small_molecule_mapper({}, {}, {}, {"CHEBI:15378": {"MAM99998"}, "CHEBI:16236": {"MAM99999"}}, targets | {"MAM99998", "MAM99999"})
+    assert {chebi: mapper(chebi) for chebi in REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM} == REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM
+    assert mapper("CHEBI:16236") == "MAM99999" and mapper("CHEBI:1") is None
+    with pytest.raises(ValueError, match="MAM00821"):
+        reactome_small_molecule_mapper({}, {}, {}, {}, targets - {"MAM00821"})
+
+
+@needs_model
+@needs_chebi
+def test_on_the_pinned_release_the_bridge_alone_reaches_no_target_and_each_target_is_one_species(corrected_metabolites):
+    """Why each row is there: on the pinned release, Human-GEM v2.0.1, the bridge alone leaves all three ChEBI ids
+    unmapped. Hydron, because Human-GEM's H+ is CHEBI:24636, proton (LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT);
+    3-methoxytyramine and coenzyme A, because MAM00821 and MAM01597 carry ChEBI ids absent from ChEBI
+    (ABSENT_FROM_CHEBI_PENDING_Q3, ruling Q3). Upstream's v2.1.1 annotates the two CHEBI:192089 and CHEBI:57287 and the
+    bridge alone reaches them there (measured on 4 December 2026, commit 16201d7d), so this expectation changes with the
+    pin move of decision 9.151, and the two rows keep the merge from resting on upstream's identifiers. Each target is
+    the one base id holding its KEGG id, so the merge joins one species and not a class of them."""
+    from experiments.build_neuronal_graph_variant import REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM, reactome_small_molecule_mapper
+
+    assert {("MAM00821", "CHEBI:742324"), ("MAM01597", "CHEBI:1146900")} <= set(ABSENT_FROM_CHEBI_PENDING_Q3)
+    names, neighbours, children = read_chebi_relations(CHEBI_PATH)
+    by_chebi = human_gem_metabolites_by_chebi(corrected_metabolites)
+    bases = set(corrected_metabolites.metsNoComp)
+    bridge = reactome_small_molecule_mapper(names, neighbours, children, by_chebi, bases, merges={})
+    assert {chebi: bridge(chebi) for chebi in REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM} == {
+        "CHEBI:15378": None, "CHEBI:1582": None, "CHEBI:57287": None}
+    merged = reactome_small_molecule_mapper(names, neighbours, children, by_chebi, bases)
+    assert {chebi: merged(chebi) for chebi in REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM} == REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM
+    for base, kegg in {"MAM02039": "C00080", "MAM00821": "C05587", "MAM01597": "C00010"}.items():
+        assert set(corrected_metabolites.metsNoComp[corrected_metabolites.metKEGGID == kegg]) == {base}
 
 
 def inchikey_reader():
@@ -485,7 +532,6 @@ def test_every_species_is_in_a_reaction_but_the_listed_ones(corrected_sbml_text)
 def test_both_readers_of_metchebiid_split_the_two_id_cell_of_pristanic_acid():
     """MAM02766 carries "CHEBI:761004;CHEBI:77268" (the owner, 20 November 2026: "Pristanic acid accept"). Every reader of
     the column goes through one of these two, and each id reaches the base."""
-    from mechanistic_pathway_learning.evidence.laboratory_abnormality_labels import human_gem_metabolites_by_chebi
     from mechanistic_pathway_learning.graph.chembl_activity_negatives import chebi_of_base
 
     table = read_human_gem_metabolites(METABOLITES_PATH)

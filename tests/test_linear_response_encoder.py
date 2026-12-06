@@ -1116,7 +1116,8 @@ def test_an_encoder_without_ph_inputs_has_no_ph_width_parameter():
 
 
 def test_the_governing_proton_node_is_the_pool_the_reactions_use():
-    """Two pools describe one species: Human-GEM's node carries 50 to 100 times the reactions of Reactome's in every
+    """On a graph built before the hydron merge reached main on 6 December 2026 (amendment item 37o, ruling Q4), two
+    pools describe one species: Human-GEM's node carries 50 to 100 times the reactions of Reactome's in every
     compartment both describe, so it governs; a compartment only Reactome names is governed by its node."""
     from mechanistic_pathway_learning.graph.compartment_ph import compartment_index_per_node, proton_node_of_compartment
 
@@ -1124,7 +1125,7 @@ def test_the_governing_proton_node_is_the_pool_the_reactions_use():
     display = ["H+", "H+", "H+", "H+", "A", "r1"]
     compartments = ["c", "c", "v", "e", "", "c;e"]
     governing = proton_node_of_compartment(node_ids, display, compartments, [3329, 44, 14, 719, 2, 2])
-    assert governing == {"c": 0, "v": 2, "e": 3}  # Human-GEM wins in c; the vacuole is Reactome's alone
+    assert governing == {"c": 0, "v": 2, "e": 3}  # Human-GEM wins in c; the vesicle lumen is Reactome's alone
     order = sorted(governing)
     assert list(compartment_index_per_node(compartments, order)) == [0, 0, 2, 1, -1, -1]  # the transport reaction has none
 

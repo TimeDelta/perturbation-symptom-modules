@@ -5,8 +5,9 @@
 
 Inputs: the Reactome exports of the release experiments/fetch_reactome_pathways.py fetched, through the link
 data/raw/reactome/current (the latest release until the lockbox is drawn, decision 9.111), UniProt for
-accession -> gene symbol, ChEBI for the ChEBI -> Human-GEM bridge of the laboratory labels, Human-GEM's SBML for ion
-charges and transport stoichiometry, GTEx median TPM for the brain-expressed catalysts, and the curated tables
+accession -> gene symbol, ChEBI for the ChEBI -> Human-GEM bridge of the laboratory labels (after the merges of
+REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM, amendment item 37o, ruling Q4), Human-GEM's SBML for ion charges and transport
+stoichiometry, GTEx median TPM for the brain-expressed catalysts, and the curated tables
 docs/curated_presynaptic_receptors.csv, docs/curated_oxidant_targets.csv and docs/curated_oxidant_sources.csv. The
 organelle channel reactions of decision 9.75 rest on UniProt's catalytic activities, pinned by
 experiments/fetch_organelle_channel_annotations.py and checked by tests/test_organelle_channel_annotations.py.
@@ -168,6 +169,27 @@ VESICULAR_TRANSPORTER_GENES = {"SLC18A1", "SLC18A2", "SLC18A3", "SLC32A1", "SLC1
 # H2O2 everywhere (it diffuses and signals); glycine outside the cell and in vesicles (it is a transmitter)
 SIGNALLING_METABOLITES = {"MAM02041": None, "MAM01986": {"e", "v"}}
 MANGANESE_CHEBI = "CHEBI:29035"
+# Reactome small molecules merged into the Human-GEM metabolite of the same species, taken before the ChEBI bridge is
+# tried (amendment item 37o, ruling Q4; the owner: "i thought they NEEDED to be merged ... no other valid options
+# exist"). The import gives each the Human-GEM base id and keeps Reactome's compartment letter, so a species has one
+# node per compartment; a compartment Human-GEM does not describe gets a node of the Human-GEM base id there. Hydron
+# is the one the bridge cannot reach: Human-GEM annotates H+ (MAM02039) as CHEBI:24636, proton, where Reactome names
+# CHEBI:15378, hydron. Every build before this merge landed on main on 6 December 2026 gave hydron a second node in
+# each compartment Reactome names it in: 7 nodes and 90 Reactome edges beside Human-GEM's H+, measured on 4 December
+# 2026 on Human-GEM v2.0.1, ChEBI 258 and Reactome v98 (the message of commit 16201d7d, which first built the merge,
+# copied in docs/drafts/v5_proton_merge_37o_2026-12-06.progress.md). On the v2.0.1 release
+# scripts/fetch_raw_sources.sh pins, the bridge reaches neither 3-methoxytyramine nor coenzyme A either, because
+# MAM00821 and MAM01597 carry ChEBI ids absent from ChEBI (the ABSENT_FROM_CHEBI_PENDING_Q3 rows of
+# tests/test_human_gem_identifier_guards.py, ruling Q3), so Reactome's "3MT" (one node and 3 edges) and "CoA-SH" (two
+# nodes and 4 edges) had second nodes too on that measurement. Upstream's v2.1.1 annotates the two CHEBI:192089 and
+# CHEBI:57287, which the bridge reaches, so these two rows keep the merge from resting on upstream's identifiers. Each
+# target is the one Human-GEM base id with its KEGG and BiGG ids in v2.0.1 and in v2.1.1 (the comments give them). A
+# target the Human-GEM metabolite table does not hold stops the build (reactome_small_molecule_mapper).
+REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM = {
+    "CHEBI:15378": "MAM02039",  # hydron -> H+ (KEGG C00080, BiGG h)
+    "CHEBI:1582": "MAM00821",  # 3-methoxytyramine (KEGG C05587, BiGG 3moxtyr)
+    "CHEBI:57287": "MAM01597",  # coenzyme A(4-) -> CoA (KEGG C00010, BiGG coa)
+}
 
 # Vesicle loading, release and reverse transport Reactome's chosen pathways leave out, in Human-GEM's form.
 # Loading is VMAT2 alone: central, peripheral and enteric neurons express only VMAT2, while VMAT1 (SLC18A1) is
@@ -337,6 +359,25 @@ REPLACED_HUMAN_GEM_REACTIONS = {"MAR01527": "Sodium Transport (Uniport) lumps th
                                             "split into MAR_NAV_SODIUM, MAR_HCN_CURRENT, MAR_SODIUM_LEAK and MAR_ENAC_SODIUM"}
 
 
+def reactome_small_molecule_mapper(names, neighbours, children, metabolites_by_chebi, human_gem_bases,
+                                   merges=REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM):
+    """The import's map from a Reactome small molecule's ChEBI id to a Human-GEM base id: a merge of `merges` first,
+    then the bridge of the laboratory labels (map_definition_to_metabolites); None leaves the small molecule a node of
+    its own. Raises when a merge names a base id that human_gem_bases (the base ids of the Human-GEM metabolite table)
+    lacks, so a release that renumbers one stops the build instead of creating nodes for an id it no longer has."""
+    missing = sorted(set(merges.values()) - set(human_gem_bases))
+    if missing:
+        raise ValueError(f"REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM names base ids the Human-GEM metabolite table does not hold: {missing}")
+
+    def map_chebi_to_human_gem(chebi_id: str) -> str | None:
+        if chebi_id in merges:
+            return merges[chebi_id]
+        mapped, _ = map_definition_to_metabolites(ChemicalDefinition("", (chebi_id,), 0, ""), names, neighbours, children, metabolites_by_chebi)
+        return sorted(mapped)[0] if mapped else None
+
+    return map_chebi_to_human_gem
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base-graph-dir", type=Path, default=Path("data/processed/graph_manganese"))
@@ -390,13 +431,12 @@ def main() -> None:
     uniprot = pd.read_csv(arguments.uniprot_table, sep="\t")
     gene_of_uniprot = {accession: gene for accession, gene in zip(uniprot["Entry"], uniprot["Gene Names (primary)"]) if isinstance(gene, str)}
     names, neighbours, children = read_chebi_relations(arguments.chebi_obo)
-    metabolites_by_chebi = human_gem_metabolites_by_chebi(read_human_gem_metabolites(arguments.human_gem_metabolites))
+    human_gem_metabolites = read_human_gem_metabolites(arguments.human_gem_metabolites)
+    metabolites_by_chebi = human_gem_metabolites_by_chebi(human_gem_metabolites)
     if "MN2" in set(nodes.base_metabolite_id.dropna()):
         metabolites_by_chebi[MANGANESE_CHEBI] = {"MN2"}  # Mn(2+) of the manganese variant
-
-    def map_chebi_to_human_gem(chebi_id: str) -> str | None:
-        mapped, _ = map_definition_to_metabolites(ChemicalDefinition("", (chebi_id,), 0, ""), names, neighbours, children, metabolites_by_chebi)
-        return sorted(mapped)[0] if mapped else None
+    map_chebi_to_human_gem = reactome_small_molecule_mapper(names, neighbours, children, metabolites_by_chebi,
+                                                            set(human_gem_metabolites.metsNoComp))
 
     human_gem_sbml = read_human_gem_sbml_text(arguments.human_gem_sbml)  # with configs/human_gem_corrections.csv applied
     ion_charges = {base: charge for base, charge in metabolite_charges_from_sbml(human_gem_sbml).items() if base in set(INORGANIC_IONS.values())}
@@ -463,7 +503,8 @@ def main() -> None:
     new_nodes.to_parquet(arguments.output_dir / "nodes.parquet")
     new_edges.to_parquet(arguments.output_dir / "edges.parquet")
     (arguments.output_dir / "relation_types.json").write_text(json.dumps(new_relations, indent=1) + "\n")
-    summary.update(base_graph=str(arguments.base_graph_dir), reactome_pathways=json.loads((arguments.reactome_dir / "pathways.json").read_text()),
+    summary.update(base_graph=str(arguments.base_graph_dir), reactome_small_molecules_merged_into_human_gem=REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM,
+                   reactome_pathways=json.loads((arguments.reactome_dir / "pathways.json").read_text()),
                    release_regulation=receptor_summary, oxidative_regulation=oxidative_summary, brenda_enzyme_regulation=brenda_summary,
                    curated_dead_end_mechanisms=curated_mechanisms_summary, curated_alternative_members=alternative_members_summary,
                    redox_pools=redox_summary, minimum_brain_tpm=arguments.minimum_brain_tpm,
