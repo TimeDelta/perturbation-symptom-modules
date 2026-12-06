@@ -153,3 +153,21 @@
   216 passed, 2 failed, both pages not regenerated here: test_the_decision_history_is_current (the 9.92 commit) and
   test_the_file_index_is_current (the new job script, and check_rebuild_inputs.py now naming two docs/ CSVs). This
   log is untracked during that run; once committed, its registration is owed (configs/documentation_registry.json).
+
+## Review fix: the progress log's registration (6 December 2026)
+
+- Finding verified: configs/documentation_registry.json held no entry for this log after commit 780ab210, so
+  tests/test_documentation_process.py::test_every_tracked_document_is_registered_and_every_entry_is_tracked failed on
+  it, while every other docs/drafts/*.progress.md on main is registered with class "draft" (for example
+  docs/drafts/growth_9161g_arm_build.progress.md).
+- Fixed: one entry added at the end of the register (written by `registry_text`, so only its own five lines change):
+  class "draft", recorded 2026-12-06, and a "what" that names the steps done and says that step 2 (the Phenopacket
+  counts step of 9.92 (a) and (b)) stopped. Not written by `register_documents.py --add-missing`, whose guessed class
+  and "confirmed": false the suite would refuse until edited.
+- Next: run tests/test_documentation_process.py; the failures expected are the pages not regenerated here.
+- Ran tests/test_documentation_process.py and tests/test_decision_log_integrity.py: 71 passed, 3 failed, all pages not
+  regenerated here (the session regenerates them at landing): test_the_decision_history_is_current (the 9.92 commit),
+  test_the_file_index_is_current, and test_the_status_page_and_the_readme_block_are_current. The last also failed
+  before this fix (the same run at 780ab210 failed 4: these three and the registration test), there on docs/status.md
+  alone; with the new entry `generate_status.py --check` also names docs/README.md, whose index lists every
+  registered document. The registration test passes.
