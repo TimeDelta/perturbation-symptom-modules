@@ -411,9 +411,17 @@ if [ "$stage" = "fine" ]; then
       --drug-tables "$processed/evidence_full_v5/evidence_reports.parquet" --output-root "$processed" --suffix _v5
   step "$processed/literature_v5/literature_reports.parquet" "literature reports re-keyed to the fine namesakes" \
     python experiments/rekey_literature_to_fine.py --input data/releases/v0.4/literature/literature_reports.parquet --output "$processed/literature_v5/literature_reports.parquet"
-  # trial outcome measures (decision 9.60): the per-drug cache under data/raw/clinicaltrials_outcomes is reused; fine constructs
+  # Trial outcome measures (decision 9.60) at the fine constructs, for the compounds of the v5 table: the fetcher
+  # queries each drug of evidence_full_v5 that has no file in the per-drug cache under data/raw/clinicaltrials_outcomes
+  # and reads a cached drug from its file. Until 6 December 2026 this step read evidence_full_v4, so it queried v4's
+  # drugs while naming the fine constructs, where the fetcher's own usage gives v4 only with --symptom-level coarse
+  # (tests/test_clinical_trial_outcomes.py now holds every --evidence-dir of this stage to v5). Its queries go to
+  # ClinicalTrials.gov's /api/v2/studies (the address it imports from the placebo-arm fetcher above), which the site's
+  # robots file disallows for every reader: whether the trial fetchers may keep querying /api/ is a question decision
+  # 9.92 leaves to the owner, so every query this step makes for a drug not yet cached is subject to that open question,
+  # as the placebo-arm step's are.
   step "$processed/clinical_trial_outcomes/clinical_trial_outcome_reports.parquet" "trial outcome measures on crosswalked scales" \
-    python experiments/fetch_clinicaltrials_outcomes.py --evidence-dir "$processed/evidence_full_v4"
+    python experiments/fetch_clinicaltrials_outcomes.py --evidence-dir "$processed/evidence_full_v5"
 fi
 
 # --- the derived BRENDA table (decision 9.88) -------------------------------------------------------------------------

@@ -141,3 +141,20 @@ def test_the_committed_scale_crosswalk_reads_and_orders_its_rules():
     assert rule_for(aims, rules, "Aripiprazole in the Treatment of Patients With Psychosis Associated With Dementia").construct == "tardive_dyskinesia"
     assert rule_for(aims, rules, "Levodopa-Carbidopa Intestinal Gel Open-Label Study in Advanced Parkinson's Disease") is None, "9.115: no levodopa-induced dyskinesia"
     assert rule_for("Anesthesia Information Management System (AIMS) record", rules) is None, "the bare AIMS is an anaesthesia record system"
+
+
+def test_the_fine_stage_of_the_rebuild_reads_the_v5_evidence_table_in_every_step():
+    """The fine stage of scripts/rebuild_data_layer.sh builds the v5 tables, and every step of it that takes an
+    --evidence-dir reads evidence_full_v5. The fetcher's own usage gives evidence_full_v5 for the fine level and v4 only
+    with --symptom-level coarse; until 6 December 2026 the fine stage's trial-outcome step passed evidence_full_v4, so it
+    queried v4's drugs and named the fine constructs in its reports, the drift this guards."""
+    from pathlib import Path
+
+    script = (Path(__file__).resolve().parents[1] / "scripts" / "rebuild_data_layer.sh").read_text()
+    start = script.index('if [ "$stage" = "fine" ]; then')
+    block = script[start:start + re.search(r"^fi$", script[start:], flags=re.MULTILINE).start()]
+    commands = [line for line in re.sub(r"\\\n", " ", block).splitlines() if line.strip() and not line.strip().startswith("#")]
+    evidence_directories = [match for command in commands for match in re.findall(r"--evidence-dir\s+(\S+)", command)]
+    assert evidence_directories and set(evidence_directories) == {'"$processed/evidence_full_v5"'}, evidence_directories
+    outcomes = [command for command in commands if "fetch_clinicaltrials_outcomes.py" in command]
+    assert len(outcomes) == 1 and '--evidence-dir "$processed/evidence_full_v5"' in outcomes[0], outcomes
