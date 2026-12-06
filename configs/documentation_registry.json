@@ -1813,6 +1813,11 @@
       "class": "draft",
       "recorded": "2026-12-06",
       "what": "the working log of the engineering pass of 6 December 2026 that recorded in decision 9.114 and its status entry that the Fable reading of the constants and buffering capacities is done, said in the 37a (v) removal rows of experiments/build_neuronal_graph_variant.py what the Fable pass and check of 27 and 28 November 2026 found, and brought the quotation of 9.132's status in docs/confirmatory_runbook.md up to date; in a second round, after review, it registered this log, corrected the TRPC4AP wording and the 9.114 addition's account of the record's coverage, and brought the runbook's quotation of 9.153's status up to date; in a third round it named TTYH2 and TTYH3 among the targets the record found no constant for, in the row and in the record's registry entry, and replaced a quotation no record holds in the TRPC4AP row; engineering only, no source read"
+    },
+    "docs/drafts/v5_blockers_for_the_owner_2026-12-06.md": {
+      "class": "draft",
+      "recorded": "2026-12-06",
+      "what": "what the v5 data-layer rebuild still waits on from the owner after the sweep and the engineering of 6 December 2026: the go-ahead to start the rebuild job and the two robots questions starting it answers, the held branches, decision 9.151 (3)'s counting rules and unread pages, the item 37 dry run and BRENDA's graph; the choices the day's work made, for information; and the other open questions the sweep found, each pointing to where it is written"
     }
   }
 }
