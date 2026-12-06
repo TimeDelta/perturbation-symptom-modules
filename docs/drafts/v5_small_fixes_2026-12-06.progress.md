@@ -173,3 +173,19 @@ planted-network part built and run in `23aef69` and `d637572`; the confirmatory-
 time budget not done) is still true and kept. A script confirms each status the runbook quotes is in its row's cell:
 9.132 and 9.153 verbatim and whole, and the quoted parts of 9.131 and 9.150. The commits and files the new quotation
 and the bullet name exist on `origin/main`.
+
+Committed as `32d3977d` ("Confirmatory runbook: quote 9.153's current status").
+
+### Round 2 tests (6 December 2026, at `32d3977d`)
+
+`tests/test_decision_log_integrity.py`, `tests/test_decision_status_current.py`, `tests/test_docs_index.py`,
+`tests/test_reactome_import.py` and `tests/test_documentation_process.py` together: 140 passed, 2 skipped, 4 failed,
+each on a generated page this pass does not regenerate: `test_the_committed_page_is_current` (docs/README.md),
+`test_the_decision_history_is_current` (9.114 changed), `test_the_status_page_and_the_readme_block_are_current`
+(docs/status.md and docs/README.md) and `test_the_file_index_is_current`. The registration test that failed in round
+1 now passes. `tests/test_study_sheet_diagrams_current.py`: 61 passed, 1 failed, `a7538790-dcbd` on `decision:9.114`
+as in round 1; what it shows ("Limit (9.114, open): BRENDA's Ca2+, Na+ and K+ regulation sits on currency copies that
+send nothing.") stays true after (c), which changes the account of a literature record and no graph; the landing
+session re-stamps it. The eight test files that import `experiments/build_neuronal_graph_variant.py`: 144 passed, 6
+skipped (step (b)).
+Left for the landing session: the generated pages and the stamp above. Not pushed.
