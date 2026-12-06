@@ -97,3 +97,11 @@ of decision 9.151 is taken. Committed locally, not pushed.
   then registered as a draft in `configs/documentation_registry.json` (CLAUDE.md: a new document is registered before
   it is committed), which makes the generated index pages stale until the session regenerates them at landing; no
   generator is run here. Next: commit, then the documentation tests again on the committed state.
+- step 8: committed as `14a55ed1`. On the committed state: `tests/test_decision_log_integrity.py` and
+  `tests/test_documentation_process.py` gave "2 failed, 72 passed in 162.19s", the two being
+  `test_the_status_page_and_the_readme_block_are_current` and `test_the_file_index_is_current`, both generated pages
+  this pass does not regenerate (the new draft is registered and tracked, so `docs/status.md`, the README block and
+  `docs/file_index.md` would list it); `tests/test_human_gem_identifier_guards.py` and
+  `tests/test_study_sheet_diagrams_current.py` gave "3 failed, 75 passed", the three the study-sheet entries of
+  step 6. Nothing pushed. Done; the session regenerates the pages, checks and re-stamps the three study-sheet entries
+  and runs the full suite at landing.
