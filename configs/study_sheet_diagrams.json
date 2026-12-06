@@ -121,7 +121,7 @@
       },
       "fingerprints": {
         "decision:9.106": "b865a9598cea1a1acdb4be44fa4981aaf9b4f7a80a4cb8074e13b66976f71032",
-        "decision:9.112": "dc5e955db4c8126319e694344034f08d3317e6c524404b45969e6316e62fa838",
+        "decision:9.112": "f6d5b7017f31b0f45dedaea2a74c39a9f3665c8b55face58070d255fe1cd604e",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "item:37j": "5ff99353307ff5d80b3458a5b847d2f1f1bec623215078a2efdcdcbf77b877e2",
         "item:37k": "04fa77d675c2aa3f070c3c9332d007e974a84cb1483fc5eab91509486bbfefe2",
@@ -133,7 +133,7 @@
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "090275419ea184bcedd830a18bb1d29155bc96730608d1f9446d3c28e8bacadb"
       },
       "checked": "2026-12-06",
-      "checked_at_commit": "819b3b00",
+      "checked_at_commit": "501ceccd",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
       "source_sha256": "e8a2e8be3d31ff3ae4f416245f1e4cdf9a4721ec8ae5f2552b128963d3343cda",
@@ -338,12 +338,12 @@
       },
       "fingerprints": {
         "decision:9.87": "2f673c985cb0f855e65257c81fcf9011c75aed4632eca129550cd58b3408f4fb",
-        "decision:9.112": "dc5e955db4c8126319e694344034f08d3317e6c524404b45969e6316e62fa838",
+        "decision:9.112": "f6d5b7017f31b0f45dedaea2a74c39a9f3665c8b55face58070d255fe1cd604e",
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "090275419ea184bcedd830a18bb1d29155bc96730608d1f9446d3c28e8bacadb",
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "e3bd942f0b9bd18ae999df18abd1519390e3bc55e14e96be59c305f77615ff26"
       },
       "checked": "2026-12-06",
-      "checked_at_commit": "819b3b00",
+      "checked_at_commit": "501ceccd",
       "figure": "14_membrane_potential_as_built",
       "source_sha256": "f7a7da32638c6c611c972030099285994270219e2cb7ec100d27b0d506ef20ad",
       "revision": 232
@@ -372,7 +372,7 @@
         ]
       },
       "fingerprints": {
-        "decision:9.112": "dc5e955db4c8126319e694344034f08d3317e6c524404b45969e6316e62fa838",
+        "decision:9.112": "f6d5b7017f31b0f45dedaea2a74c39a9f3665c8b55face58070d255fe1cd604e",
         "decision:9.113": "1b62e66f0b4de7c5cf978b03c5fece3e6f821998222d237d8d858a12e6bbadc9",
         "decision:9.129": "4eef0bc91f4c6b84914a899576f6076e3b93e289d9dab6ae993d8fce9941b47d",
         "decision:9.132": "e237d3fed08ce53cd33f7d42cb577038b98fe7287cff58e9a2938efee5e2f47f",
@@ -385,7 +385,7 @@
         "file:docs/item37_rulings_draft_2026-11-13.md": "6a651e9838e8da6b643a640dd43dae7a0886e4b335e3567ff236c02ed5e00674"
       },
       "checked": "2026-12-06",
-      "checked_at_commit": "819b3b00",
+      "checked_at_commit": "501ceccd",
       "figure": "15_membrane_potential_as_decided",
       "source_sha256": "4c5e67c3a81e08e8bdaa22d06e15f18b3e47cfc2e33f887e916f19460742366e",
       "revision": 232
@@ -1460,13 +1460,13 @@
         ]
       },
       "fingerprints": {
-        "decision:9.112": "dc5e955db4c8126319e694344034f08d3317e6c524404b45969e6316e62fa838",
+        "decision:9.112": "f6d5b7017f31b0f45dedaea2a74c39a9f3665c8b55face58070d255fe1cd604e",
         "decision:9.129": "4eef0bc91f4c6b84914a899576f6076e3b93e289d9dab6ae993d8fce9941b47d",
         "item:37d": "ef00c0995ebbc303748270b74513ed254d9a3bfff9237392c0c22a5d113c1206",
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "090275419ea184bcedd830a18bb1d29155bc96730608d1f9446d3c28e8bacadb"
       },
       "checked": "2026-12-06",
-      "checked_at_commit": "819b3b00",
+      "checked_at_commit": "501ceccd",
       "revision": 232
     },
     "mtp7zsmsxgy.2802": {
