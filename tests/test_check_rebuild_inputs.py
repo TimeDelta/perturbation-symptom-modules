@@ -59,15 +59,69 @@ def test_the_real_rebuild_scripts_steps_are_all_read():
     # which the fine stage writes as the v3 and v4 tables were written by hand (since 6 December 2026)
     written_into_the_tree = {"configs/drug_plasma_carriers_v5.csv"}
     assert all(output.startswith(("data/raw/", "data/processed/")) or output in written_into_the_tree for output in resolved), resolved
-    # the only paths the parser may leave unresolved are the ones the rebuild builds at run time, from a function
-    # argument or a loop variable; anything else means a variable assignment was added and SHELL_VARIABLES not updated,
-    # which would silently shrink what the guard covers
-    assert sorted(dynamic) == sorted([
-        "data/processed/onsides_v3$suffix/onsides_reports.parquet",
-        "data/processed/evidence_full_v3$suffix/evidence_records.parquet",
-        "data/processed/label_selection/better_v2_full_v3$suffix.parquet",
-        "data/processed/$graph/edge_evidence.parquet",
-    ]), dynamic
+    # Since 6 December 2026 the parser expands the two run-time forms from the script's own text, so nothing is left
+    # unresolved; a path left now means a variable assignment was added and SHELL_VARIABLES not updated, which would
+    # silently shrink what the guard covers. Until that date the three evidence_build steps and the loop's step were
+    # reported here as unchecked.
+    assert dynamic == [], dynamic
+    for suffix in ("", "_parkinsonism"):
+        for path in (f"data/processed/onsides_v3{suffix}/onsides_reports.parquet",
+                     f"data/processed/evidence_full_v3{suffix}/evidence_records.parquet",
+                     f"data/processed/label_selection/better_v2_full_v3{suffix}.parquet"):
+            assert path in resolved, path
+    for graph in ("graph_full_neuronal", "graph_full_neuronal_split_binders_drugs", "graph_full_neuronal_split_binders_drugs_v4",
+                  "graph_full_neuronal_split_binders_drugs_v4_enzymes"):
+        assert f"data/processed/{graph}/edge_evidence.parquet" in resolved, graph
+    # the evidence_build steps are read at each call, in the order the script runs them
+    assert resolved.index("data/processed/label_selection/better_v2_full_v3.parquet") < resolved.index(
+        "data/processed/onsides_v3_parkinsonism/onsides_reports.parquet")
+
+
+def test_a_loop_over_graphs_and_the_evidence_build_calls_are_expanded_from_the_scripts_text():
+    script = ('processed="data/processed"\n'
+              'evidence_build() {\n'
+              '  local suffix="$1"\n'
+              '  step "$processed/evidence_v3$suffix/records.parquet" "evidence" python a.py\n'
+              '}\n'
+              'evidence_build "" crosswalk.csv\n'
+              'for pass in 1 2; do python b.py; done\n'
+              'if [ "$stage" = "graphs" ]; then\n'
+              '  evidence_build "_x" other.csv\n'
+              '  for graph in one two; do\n'
+              '    step "$processed/$graph/edge_evidence.parquet" "edges of $graph" python c.py --graph-dir "$processed/$graph"\n'
+              '  done\n'
+              '  step "$processed/after/out.parquet" "after the loop" python d.py\n'
+              'fi\n')
+    assert step_outputs(script) == ["data/processed/evidence_v3/records.parquet", "data/processed/evidence_v3_x/records.parquet",
+                                    "data/processed/one/edge_evidence.parquet", "data/processed/two/edge_evidence.parquet",
+                                    "data/processed/after/out.parquet"]
+
+
+@pytest.mark.parametrize("script", [
+    # a loop whose words are built at run time
+    'for graph in $(ls data); do\n  step "$processed/$graph/x.parquet" "x" python x.py\ndone\n',
+    # a step that names $graph outside any loop
+    'step "$processed/$graph/x.parquet" "x" python x.py\n',
+    # an evidence_build call whose suffix is a variable
+    'evidence_build() {\n  step "$processed/e$suffix/r.parquet" "e" python e.py\n}\nevidence_build "$name" c.csv\n',
+    # the function with steps and no call read
+    'evidence_build() {\n  step "$processed/e$suffix/r.parquet" "e" python e.py\n}\n',
+    # a loop never closed
+    'for graph in one two; do\n  step "$processed/$graph/x.parquet" "x" python x.py\n',
+])
+def test_a_run_time_form_the_parser_cannot_read_fails_loudly(script):
+    with pytest.raises(ValueError):
+        step_outputs('processed="data/processed"\n' + script)
+
+
+@pytest.mark.parametrize("marker, inputs", INPUTS_OF_OUTPUT)
+def test_every_key_of_the_guard_matches_an_output_of_the_real_script(marker, inputs):
+    """A key is a substring of an output path, so one that matches no step output (a renamed directory, a typo) would
+    silently stop the guard watching its inputs."""
+    from experiments.check_rebuild_inputs import REBUILD_SCRIPT as real_script
+
+    resolved, _ = resolved_and_dynamic(step_outputs(Path(real_script).read_text()))
+    assert any(marker in output for output in resolved), marker
 
 
 def test_an_output_older_than_an_input_that_builds_it_is_stale(tmp_path):
