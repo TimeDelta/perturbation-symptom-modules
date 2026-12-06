@@ -203,6 +203,13 @@ def pore_ion_flux_sign(ion: str) -> float:
 
     At the registered constants sodium, calcium and chloride move inward at rest and potassium moves outward.
 
+    Who calls it. Since 6 December 2026 graph/reactome_import.py does, under the pores_and_clamped_pools build alone:
+    every pore that takes a conductance edge has each ion it moves turned to this direction (its substrate_of and
+    product_of edges swapped where the source writes the ion the other way) and its changes_ion_pool edges signed by
+    it. Before that date nothing but tests/test_pore_signs.py called it, so a pore loaded its pools in the direction
+    the source writes under every build. It is defined only for an ion with a registered charge and both
+    concentrations, Na+, K+, Cl- and Ca2+; the importer refuses a pore that moves any other ion rather than guess.
+
     This is NOT the sign of the pore's edge into VM_c, which is pore_conductance_edge_sign below. The two come apart
     for chloride: its flux is inward while its conductance hyperpolarises, because what the potential responds to is
     where E_i sits relative to rest, not which way the ion goes.

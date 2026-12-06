@@ -4,7 +4,11 @@ Why these tests exist. Item 37 repairs a sign: the pool route gave the opposite 
 charge-moving reactions (decision 9.112). Its draft of 8 November 2026 then wrote a pore's flux direction as
 sign(V_rest - E_i), which is the convention for a cation and reads chloride as efflux, the very error the item was
 opened on. graph/membrane_potential.py has computed sign(z_i (V_rest - E_i)) since commit 73b5e1ee, but until
-12 November 2026 no test held it, so nothing would have caught a change back to the draft's wording.
+12 November 2026 no test held it, so nothing would have caught a change back to the draft's wording. And until
+6 December 2026 no build called it either: the function was computed and tested while every pore still loaded its
+pools in the direction the source writes. Since then graph/reactome_import.py turns each pore's ions to the direction
+pore_ion_flux_sign gives under the pores_and_clamped_pools build, which tests/test_reactome_import.py holds (the tests
+built on its pore_flux_sbml fixture); these tests hold the sign itself.
 
 Two signs are pinned because they come apart for chloride: its ion moves inward while its conductance hyperpolarises,
 since what the potential responds to is where E_i sits relative to rest, not which way the ion goes.

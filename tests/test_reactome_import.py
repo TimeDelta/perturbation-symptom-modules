@@ -1016,3 +1016,270 @@ def test_the_other_builds_are_untouched_by_the_pore_genes_arguments():
     _, with_genes, _, _ = run_import(membrane_potential_build="computed_from_the_pools", pore_genes={"SCN1A"},
                                      pore_genes_by_ion={**NO_ION_CHANNEL_GENES, "Na+": {"SCN1A"}})
     assert without.equals(with_genes)
+
+
+# Construction (c) of decision 9.112, as corrected by decision 9.129 (iii): under pores_and_clamped_pools a pore's ion
+# moves the way the electrochemistry sends it at rest, sign(z_i (V_rest - E_i)) (graph/membrane_potential.
+# pore_ion_flux_sign), and not the way the source writes it. Until 6 December 2026 no build called that function, so a
+# pore written against the electrochemistry (row 9.112 names the six chloride channels Reactome writes as efflux, and
+# RCT_1296046 written as influx) loaded its pools the wrong way under every build. The fixture holds a chloride pore
+# written as efflux, an inward-rectifier potassium pore written as influx, a chloride carrier and a mixed-cation pore,
+# beside the Nav pore of REACTOME_SBML, which Reactome writes in the direction its ion flows.
+PORE_FLUX_SPECIES = "".join(
+    f'<species id="{species_id}" name="{name}" compartment="{compartment}"><notes><p>Derived from a Reactome SimpleEntity</p></notes>'
+    f'<annotation><rdf:RDF xmlns:rdf="x"><bqbiol:is xmlns:bqbiol="y">chebiId=CHEBI:{chebi}</bqbiol:is></rdf:RDF></annotation></species>\n'
+    for species_id, name, compartment, chebi in (
+        ("species_5000", "Cl- [extracellular region]", "compartment_300", "17996"),
+        ("species_5001", "Cl- [cytosol]", "compartment_70101", "17996"),
+        ("species_5002", "K+ [extracellular region]", "compartment_300", "29103"),
+        ("species_5003", "K+ [cytosol]", "compartment_70101", "29103"),
+        ("species_5004", "Na+ [extracellular region]", "compartment_300", "29101"),
+        ("species_5005", "Na+ [cytosol]", "compartment_70101", "29101"),
+        ("species_5006", "Mg2+ [extracellular region]", "compartment_300", "18420"),
+        ("species_5007", "Mg2+ [cytosol]", "compartment_70101", "18420"))) + "".join(
+    f'<species id="{species_id}" name="{name}" compartment="compartment_70101"><notes><p>Derived from a Reactome DefinedSet</p></notes>'
+    f'<annotation><rdf:RDF xmlns:rdf="x"><bqbiol:hasPart xmlns:bqbiol="y">identifiers.org/uniprot:{accession}</bqbiol:hasPart></rdf:RDF></annotation></species>\n'
+    for species_id, name, accession in (
+        ("species_6000", "chloride channel [plasma membrane]", "FIXTURECLCN2"),
+        ("species_6001", "inward rectifier [plasma membrane]", "FIXTUREKCNJ2"),
+        ("species_6002", "chloride carrier [plasma membrane]", "FIXTURESLC4A3"),
+        ("species_6003", "HCN channel [plasma membrane]", "FIXTUREHCN1")))
+
+
+def pore_flux_reaction(number: int, name: str, catalyst: str, reactants: tuple, products: tuple) -> str:
+    """One Reactome reaction in SBML; reactants and products are (species id, stoichiometry) pairs."""
+    def references(pairs):
+        return "".join(f'<speciesReference species="{species}" stoichiometry="{amount}" constant="true"/>' for species, amount in pairs)
+    return (f'<reaction id="reaction_{number}" name="{name}" reversible="false"><listOfReactants>{references(reactants)}</listOfReactants>'
+            f'<listOfProducts>{references(products)}</listOfProducts><listOfModifiers>'
+            f'<modifierSpeciesReference species="{catalyst}" sboTerm="SBO:0000013"/></listOfModifiers></reaction>\n')
+
+
+PORE_FLUX_REACTIONS = (
+    pore_flux_reaction(700, "chloride channel transports Cl- from the cytosol to the extracellular region", "species_6000",
+                       (("species_5001", 1),), (("species_5000", 1),)),
+    pore_flux_reaction(701, "inward rectifier transports K+ from the extracellular region to the cytosol", "species_6001",
+                       (("species_5002", 1),), (("species_5003", 1),)),
+    pore_flux_reaction(702, "a carrier transports Cl- from the cytosol to the extracellular region", "species_6002",
+                       (("species_5001", 1),), (("species_5000", 1),)),
+    pore_flux_reaction(703, "HCN channel transports Na+ and K+ from the extracellular region to the cytosol", "species_6003",
+                       (("species_5004", 1), ("species_5002", 1)), (("species_5005", 1), ("species_5003", 1))))
+
+
+def pore_flux_sbml(extra_reactions: str = "") -> str:
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" level="3" version="1">
+ <model id="pore_flux">
+  <listOfCompartments>
+   <compartment id="compartment_70101" name="cytosol"/>
+   <compartment id="compartment_300" name="extracellular region"/>
+  </listOfCompartments>
+  <listOfSpecies>
+{PORE_FLUX_SPECIES}  </listOfSpecies>
+  <listOfReactions>
+{''.join(PORE_FLUX_REACTIONS)}{extra_reactions}  </listOfReactions>
+ </model>
+</sbml>
+"""
+
+
+PORE_FLUX_CHANNEL_GENES = {"Na+": set(), "K+": {"KCNJ2"}, "Cl-": {"CLCN2"}, "Ca2+": set()}
+PORE_FLUX_SUMMARY_KEY = "pores_reoriented_to_the_flux_at_rest"
+OTHER_MEMBRANE_POTENTIAL_BUILDS = ("learned_from_reactions", "computed_from_the_pools", "computed_beside_the_reactions")
+
+
+def run_pore_flux_import(chloride_alias: bool = True, extra_reactions: str = "", **overrides):
+    """The pore fixture through the importer. With chloride_alias, Reactome's chloride is its own entity sharing the
+    Human-GEM pool, as the build gives it (ION_POOL_ALIASES); without it, the chloride species are the pool nodes
+    themselves, as Reactome's sodium and potassium are."""
+    chloride_base = REACTOME_CHLORIDE if chloride_alias else CHLORIDE
+    arguments = dict(sbml_texts=[REACTOME_SBML, pore_flux_sbml(extra_reactions)],
+                     gene_of_uniprot={"P35498": "SCN1A", "P21579": "SYT1", "FIXTURECLCN2": "CLCN2", "FIXTUREKCNJ2": "KCNJ2",
+                                      "FIXTURESLC4A3": "SLC4A3", "FIXTUREHCN1": "HCN1"},
+                     map_chebi_to_human_gem={"CHEBI:29101": SODIUM, "CHEBI:29103": POTASSIUM, "CHEBI:17996": chloride_base,
+                                             "CHEBI:18420": MAGNESIUM, "CHEBI:18243": "MAM01736"}.get,
+                     membrane_potential_build="pores_and_clamped_pools", pore_genes={"SCN1A", "CLCN2", "KCNJ2", "HCN1"},
+                     pore_genes_by_ion=PORE_FLUX_CHANNEL_GENES)
+    if chloride_alias:
+        arguments.update(ion_bases={**ION_BASES, "Cl- (Reactome)": REACTOME_CHLORIDE},
+                         ion_charges={**ION_CHARGES, REACTOME_CHLORIDE: -1}, ion_pool_aliases={REACTOME_CHLORIDE: CHLORIDE})
+    arguments.update(overrides)
+    return run_import(**arguments)
+
+
+def is_substrate(edges: pd.DataFrame, node: str, reaction: str) -> bool:
+    return bool(((edges.source_id == node) & (edges.target_id == reaction) & (edges.relation_type == "substrate_of")).any())
+
+
+def is_product(edges: pd.DataFrame, reaction: str, node: str) -> bool:
+    return bool(((edges.source_id == reaction) & (edges.target_id == node) & (edges.relation_type == "product_of")).any())
+
+
+def pool_edge_signs(edges: pd.DataFrame, reaction: str) -> dict[str, float]:
+    rows = edges[(edges.source_id == reaction) & (edges.relation_type == "changes_ion_pool")]
+    return dict(zip(rows.target_id, rows.sign))
+
+
+def reoriented_ions(summary: dict, reaction: str) -> list[str]:
+    """What the summary says was turned round on one reaction, the part after its name (which may itself name ions)."""
+    return [entry.rsplit("): ", 1)[1] for entry in summary[PORE_FLUX_SUMMARY_KEY] if entry.startswith(f"{reaction} (")]
+
+
+def test_the_flux_signs_the_tests_below_rest_on():
+    from mechanistic_pathway_learning.graph.membrane_potential import pore_ion_flux_sign
+
+    assert pore_ion_flux_sign("Cl-") == -1.0 and pore_ion_flux_sign("Na+") == -1.0, "inward at rest"
+    assert pore_ion_flux_sign("K+") == 1.0, "outward at rest"
+
+
+@pytest.mark.parametrize("chloride_alias", [True, False])
+def test_a_chloride_pore_written_as_efflux_loads_the_cytosolic_pool_inward(chloride_alias):
+    """RCT_700 is written Cl- cytosol -> extracellular and its catalyst carries the chloride channel term. Chloride moves
+    inward through an open pore at rest, so the cytosolic side becomes the product and the extracellular side the
+    substrate; under the alias the changes_ion_pool edges take the same direction."""
+    _, edges, _, summary = run_pore_flux_import(chloride_alias=chloride_alias)
+    cytosolic_pool, extracellular_pool = neuronal_pool_id(CHLORIDE, "c"), neuronal_pool_id(CHLORIDE, "e")
+    inside, outside = ((f"{REACTOME_CHLORIDE}c", f"{REACTOME_CHLORIDE}e") if chloride_alias
+                       else (cytosolic_pool, extracellular_pool))
+    assert is_substrate(edges, outside, "RCT_700") and is_product(edges, "RCT_700", inside)
+    assert not is_substrate(edges, inside, "RCT_700") and not is_product(edges, "RCT_700", outside)
+    if chloride_alias:
+        assert pool_edge_signs(edges, "RCT_700") == {cytosolic_pool: 1.0, extracellular_pool: -1.0}
+    else:
+        assert pool_edge_signs(edges, "RCT_700") == {}, "the species are the pools, reached by their own edges"
+    assert reoriented_ions(summary, "RCT_700") == ["Cl- written outward, moves inward at rest"]
+    assert summary["conductance_edges"].get("Cl-") == 1, "the conductance edge is made as before"
+
+
+def test_a_potassium_pore_written_as_influx_depletes_the_cytosolic_pool():
+    """RCT_701 is written K+ extracellular -> cytosol. Potassium leaves through an open pore at rest, so the cytosolic
+    pool becomes the substrate (the encoder derives its depletion from substrate_of) and the extracellular pool the
+    product."""
+    _, edges, _, summary = run_pore_flux_import()
+    cytosolic_pool, extracellular_pool = neuronal_pool_id(POTASSIUM, "c"), neuronal_pool_id(POTASSIUM, "e")
+    assert is_substrate(edges, cytosolic_pool, "RCT_701") and is_product(edges, "RCT_701", extracellular_pool)
+    assert not is_substrate(edges, extracellular_pool, "RCT_701") and not is_product(edges, "RCT_701", cytosolic_pool)
+    assert reoriented_ions(summary, "RCT_701") == ["K+ written inward, moves outward at rest"]
+
+
+def test_a_mixed_cation_pore_is_oriented_ion_by_ion():
+    """RCT_703 (HCN, a named mixed-cation class) is written with both Na+ and K+ entering. Sodium enters at rest and
+    keeps its edges; potassium leaves at rest and alone is turned round."""
+    _, edges, _, summary = run_pore_flux_import()
+    assert is_substrate(edges, neuronal_pool_id(SODIUM, "e"), "RCT_703") and is_product(edges, "RCT_703", neuronal_pool_id(SODIUM, "c"))
+    assert is_substrate(edges, neuronal_pool_id(POTASSIUM, "c"), "RCT_703") and is_product(edges, "RCT_703", neuronal_pool_id(POTASSIUM, "e"))
+    assert not is_substrate(edges, neuronal_pool_id(POTASSIUM, "e"), "RCT_703")
+    assert reoriented_ions(summary, "RCT_703") == ["K+ written inward, moves outward at rest"]
+
+
+def test_a_pore_written_the_way_its_ion_flows_and_every_non_pore_reaction_keep_their_direction():
+    """RCT_500 (Nav) is written Na+ inward, which is the flux at rest, so nothing changes and it is not listed.
+    RCT_702 moves chloride out like RCT_700 but its catalyst is not a pore, so it keeps the direction written; the
+    Human-GEM Na+/K+-ATPase moves potassium in, against a potassium pore's flux, and keeps that too."""
+    _, edges, _, summary = run_pore_flux_import()
+    assert is_substrate(edges, neuronal_pool_id(SODIUM, "e"), "RCT_500") and is_product(edges, "RCT_500", neuronal_pool_id(SODIUM, "c"))
+    assert is_substrate(edges, f"{REACTOME_CHLORIDE}c", "RCT_702") and is_product(edges, "RCT_702", f"{REACTOME_CHLORIDE}e")
+    assert pool_edge_signs(edges, "RCT_702") == {neuronal_pool_id(CHLORIDE, "c"): -1.0, neuronal_pool_id(CHLORIDE, "e"): 1.0}
+    assert pool_edge_signs(edges, "MAR05429")[neuronal_pool_id(POTASSIUM, "c")] == 1.0
+    listed = {entry.split(" ")[0] for entry in summary[PORE_FLUX_SUMMARY_KEY]}
+    assert listed == {"RCT_700", "RCT_701", "RCT_703"}
+
+
+@pytest.mark.parametrize("build", OTHER_MEMBRANE_POTENTIAL_BUILDS)
+def test_the_other_builds_keep_every_pore_as_written(build):
+    """The re-orientation belongs to pores_and_clamped_pools alone: under every other build the chloride and potassium
+    pores keep the direction Reactome writes, nothing is listed, and the pore arguments change nothing."""
+    _, edges, _, summary = run_pore_flux_import(membrane_potential_build=build)
+    assert is_substrate(edges, f"{REACTOME_CHLORIDE}c", "RCT_700") and is_product(edges, "RCT_700", f"{REACTOME_CHLORIDE}e")
+    assert pool_edge_signs(edges, "RCT_700")[neuronal_pool_id(CHLORIDE, "c")] == -1.0
+    assert is_substrate(edges, neuronal_pool_id(POTASSIUM, "e"), "RCT_701") and is_product(edges, "RCT_701", neuronal_pool_id(POTASSIUM, "c"))
+    assert summary[PORE_FLUX_SUMMARY_KEY] == []
+    _, without_pore_arguments, _, _ = run_pore_flux_import(membrane_potential_build=build, pore_genes=frozenset(),
+                                                           pore_genes_by_ion=None)
+    assert edges.equals(without_pore_arguments)
+
+
+# Two more Human-GEM reactions for the flux direction, beside the single-ion pair above: a potassium INFLUX catalysed by
+# KCNJ2, which the potassium flux at rest turns round, and a sodium EFFLUX catalysed by SLC1A4, which the ion-matched
+# test turns away as a carrier (it carries the chloride channel term, not the sodium one) and which so keeps its
+# direction. Each has its participant edges on Human-GEM's currency ions, as the built graph gives them.
+PORE_FLUX_HUMAN_GEM_SBML = SINGLE_ION_HUMAN_GEM_SBML.replace("</model></sbml>", """ <reaction id="R_MARK0002" name="potassium influx" reversible="false">
+  <listOfReactants><speciesReference species="M_MAM02200e" stoichiometry="1" constant="true"/></listOfReactants>
+  <listOfProducts><speciesReference species="M_MAM02200c" stoichiometry="1" constant="true"/></listOfProducts>
+ </reaction>
+ <reaction id="R_MARN0002" name="sodium efflux by an amino acid exchanger" reversible="false">
+  <listOfReactants><speciesReference species="M_MAM02519c" stoichiometry="1" constant="true"/></listOfReactants>
+  <listOfProducts><speciesReference species="M_MAM02519e" stoichiometry="1" constant="true"/></listOfProducts>
+ </reaction>
+</model></sbml>""")
+
+
+def run_human_gem_pore_flux_import(reversible: bool = False, **overrides):
+    nodes, edges, _ = base_graph()
+    reaction_rows = [{"node_id": reaction, "node_type": "reaction", "display_name": reaction, "compartment": "c;e",
+                      "is_transport": True, "reversible": reversible and reaction == "MARK0002",
+                      "subsystem": "Transport reactions", "is_currency": False, "degree": 0}
+                     for reaction in ("MARK0001", "MARN0001", "MARK0002", "MARN0002")]
+    gene_rows = [{"node_id": f"GENE:{gene}", "node_type": "gene", "display_name": gene, "gene_symbol": gene,
+                  "in_metabolic_layer": True, "degree": 0} for gene in ("KCNJ2", "SLC1A4")]
+    nodes = pd.concat([nodes, pd.DataFrame(reaction_rows + gene_rows).reindex(columns=NODE_COLUMNS)], ignore_index=True)
+    written = [("GENE:KCNJ2", "MARK0001", "catalyzed_by"), ("GENE:SLC1A4", "MARN0001", "catalyzed_by"),
+               ("GENE:KCNJ2", "MARK0002", "catalyzed_by"), ("GENE:SLC1A4", "MARN0002", "catalyzed_by"),
+               (f"{POTASSIUM}c", "MARK0001", "substrate_of"), ("MARK0001", f"{POTASSIUM}e", "product_of"),
+               (f"{POTASSIUM}e", "MARK0002", "substrate_of"), ("MARK0002", f"{POTASSIUM}c", "product_of"),
+               (f"{SODIUM}c", "MARN0002", "substrate_of"), ("MARN0002", f"{SODIUM}e", "product_of")]
+    edges = pd.concat([edges, pd.DataFrame([{"source_id": source, "target_id": target, "relation_type": relation, "sign": 1.0,
+                                             "evidence_source": "Human-GEM"} for source, target, relation in written],
+                                           columns=EDGE_COLUMNS)], ignore_index=True)
+    arguments = dict(nodes=nodes, edges=edges, membrane_potential_build="pores_and_clamped_pools",
+                     human_gem_participants=read_human_gem_participants(PORE_FLUX_HUMAN_GEM_SBML, set(ION_BASES.values())),
+                     brain_expressed_genes={"ATP1A3", "SLC12A2", "SLC18A2", "KCNJ2", "SLC1A4"},
+                     pore_genes={"KCNJ2", "SLC1A4"}, pore_genes_by_ion={**NO_ION_CHANNEL_GENES, "K+": {"KCNJ2"}, "Cl-": {"SLC1A4"}})
+    arguments.update(overrides)
+    return run_import(**arguments)
+
+
+def test_a_human_gem_pores_pool_edges_follow_the_flux_sign():
+    """MARK0002 is a KCNJ2 pore written as potassium influx: its changes_ion_pool edges take pore_ion_flux_sign (the
+    cytosolic pool loses, the extracellular one gains) and its own participant edges on the currency ions turn round
+    with them. MARK0001, the same pore written as efflux, is unchanged. MARN0002, a sodium efflux the ion-matched test
+    turns away, and the Na+/K+-ATPase, which is no pore, keep the direction Human-GEM writes."""
+    from mechanistic_pathway_learning.graph.membrane_potential import pore_ion_flux_sign
+
+    _, edges, _, summary = run_human_gem_pore_flux_import()
+    potassium_flux = pore_ion_flux_sign("K+")
+    expected = {neuronal_pool_id(POTASSIUM, "c"): -potassium_flux, neuronal_pool_id(POTASSIUM, "e"): potassium_flux}
+    assert pool_edge_signs(edges, "MARK0002") == expected
+    assert pool_edge_signs(edges, "MARK0001") == expected
+    assert is_substrate(edges, f"{POTASSIUM}c", "MARK0002") and is_product(edges, "MARK0002", f"{POTASSIUM}e")
+    assert not is_substrate(edges, f"{POTASSIUM}e", "MARK0002") and not is_product(edges, "MARK0002", f"{POTASSIUM}c")
+    assert pool_edge_signs(edges, "MARN0002") == {neuronal_pool_id(SODIUM, "c"): -1.0, neuronal_pool_id(SODIUM, "e"): 1.0}
+    assert is_substrate(edges, f"{SODIUM}c", "MARN0002") and is_product(edges, "MARN0002", f"{SODIUM}e")
+    assert any(entry.startswith("MARN0002") for entry in summary["excluded_by_the_ion_matched_test"])
+    pump = pool_edge_signs(edges, "MAR05429")
+    assert pump[neuronal_pool_id(SODIUM, "c")] == -1.0 and pump[neuronal_pool_id(POTASSIUM, "c")] == 1.0
+    assert [entry.split(" ")[0] for entry in summary[PORE_FLUX_SUMMARY_KEY]] == ["MARK0002"]
+
+
+# The cases the ruled text does not settle. Decision 9.112 (c) sets "a pore's flux direction" by sign(V_rest - E_i),
+# corrected by 9.129 (iii) to sign(z_i (V_rest - E_i)); neither says how to orient a reversible pore, a pore that moves
+# one ion both ways, or a pore that moves an ion with no registered charge and concentrations (magnesium). The build
+# refuses each and names it, rather than choosing.
+
+
+def test_a_reversible_pore_is_refused():
+    with pytest.raises(ValueError, match=r"MARK0002 .*reversible"):
+        run_human_gem_pore_flux_import(reversible=True)
+
+
+def test_a_pore_that_moves_one_ion_both_ways_is_refused():
+    both_ways = pore_flux_reaction(704, "chloride channel moves Cl- both ways", "species_6000",
+                                   (("species_5001", 2), ("species_5000", 1)), (("species_5000", 2), ("species_5001", 1)))
+    with pytest.raises(ValueError, match=r"RCT_704 .*both ways"):
+        run_pore_flux_import(extra_reactions=both_ways)
+
+
+def test_a_pore_that_moves_an_ion_without_constants_is_refused():
+    magnesium = pore_flux_reaction(705, "HCN channel moves Mg2+ in", "species_6003", (("species_5006", 1),), (("species_5007", 1),))
+    with pytest.raises(ValueError, match=r"RCT_705 .*Mg2\+.*no registered"):
+        run_pore_flux_import(extra_reactions=magnesium)
