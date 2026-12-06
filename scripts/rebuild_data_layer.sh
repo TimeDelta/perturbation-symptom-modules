@@ -446,9 +446,8 @@ if [ "$stage" = "fine" ]; then
   # drugs while naming the fine constructs, where the fetcher's own usage gives v4 only with --symptom-level coarse
   # (tests/test_clinical_trial_outcomes.py now holds every --evidence-dir of this stage to v5). Its queries go to
   # ClinicalTrials.gov's /api/v2/studies (the address it imports from the placebo-arm fetcher above), which the site's
-  # robots file disallows for every reader: whether the trial fetchers may keep querying /api/ is a question decision
-  # 9.92 leaves to the owner, so every query this step makes for a drug not yet cached is subject to that open question,
-  # as the placebo-arm step's are.
+  # robots file disallows for every reader; the owner allowed the trial fetchers' queries of /api/ on 6 December 2026
+  # (CLAUDE.md, Reading sources; decision 9.92), for this step and the placebo-arm step alike.
   step "$processed/clinical_trial_outcomes/clinical_trial_outcome_reports.parquet" "trial outcome measures on crosswalked scales" \
     python experiments/fetch_clinicaltrials_outcomes.py --evidence-dir "$processed/evidence_full_v5"
 fi

@@ -539,9 +539,10 @@ GWAS. **The premise of this item is corrected: Reactome release 98 is current an
 SLC9A7, a membership question like 9.68's) on the early endosome and SLC9A9 on the late endosome, with the early
 endosome, late endosome and plasma membrane as separate compartments. So no later release is needed; what is missing
 is fetching that pathway, keeping its plasma-membrane reaction distinct from the endosomal ones, and a pH node. Two
-frictions the record names: reactome.org's robots file blocks the reader (the SBML export route was used, respected),
-so a fetch needs its hash pinned; and Reactome's late-endosome compartment for NHE9 follows a 2005 reading that a 2013
-astrocyte study puts on recycling endosomes instead, a disagreement to rule on rather than import unseen.
+frictions the record names: reactome.org's robots file blocks the reader (the SBML export route was used, respected), so
+a fetch needed its hash pinned until the owner allowed the export fetch past the robots rule on 6 December 2026; and
+Reactome's late-endosome compartment for NHE9 follows a 2005 reading that a 2013 astrocyte study puts on recycling
+endosomes instead, a disagreement to rule on rather than import unseen.
 
 **What fetching `R-HSA-425986` as the importer stands would do (engineering, on Opus, 7 November 2026; code and v5
 read, the pathway's SBML export parsed from the pass's scratchpad copy, sha256 `5bc23c49...c33f6e`).** The export

@@ -103,7 +103,9 @@ other two are in the bibliography file.
   match).
 - The table cannot be rebuilt from sources alone. It needs the v5 graph or the item-37 dry-run build on this machine,
   or the 17 November session's scratchpad copy. It also needs your word on whether a build-time fetch of Reactome's
-  exports stands beside the robots rule for this purpose.
+  exports stands beside the robots rule for this purpose. **Answered 6 December 2026:** the fetch goes past the robots
+  rule (the owner's go-ahead to the v5 job; CLAUDE.md, "Reading sources"), and asked whether the release-98 exports
+  fetched on 4 December 2026 may list the pore reactions, the owner answered "for 37a, list the 56 pore reactions".
 - 47 populations (37a vii, from the 16 November conductance pass) against 52 (rulings draft section 11, the 17
   November table): the repository gives both and nothing on this machine says which is current.
 

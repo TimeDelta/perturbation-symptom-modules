@@ -155,6 +155,19 @@ against them before it is acted on.
   rule and `experiments/read_public_page.py`, and a check that the visitor is human or a login stays a refusal. The
   first case is the Siletti et al. 2023 cluster aggregate: the authors' README links it at a Dropbox address under
   `/scl/`, which Dropbox's robots file disallows for every reader (read 26 October 2026).
+- **The rebuild's trial and Reactome fetchers go past their hosts' robots rules** (the owner, 6 December 2026: "1 go
+  ahead", answering whether a session may register and start `scripts/rebuild_v5_job.sh` once the held branches have
+  landed, a question put with the note that starting the job also answers the two robots questions its stages raise).
+  ClinicalTrials.gov's robots file reads "User-agent: *" then "Disallow: /api/" (read 22 October 2026), and
+  `experiments/fetch_clinicaltrials_adverse_events.py` and `experiments/fetch_clinicaltrials_outcomes.py` query
+  `clinicaltrials.gov/api/v2/studies` (decision 9.92). reactome.org's robots file admits "User-agent: *" and disallows
+  every path for ClaudeBot, anthropic-ai and Claude-Web (read 7 November 2026), and
+  `experiments/fetch_reactome_pathways.py` fetches the SBML exports under `reactome.org/ContentService/exporter/sbml/`
+  and the release number at `/ContentService/data/database/version` (decision 9.111). The exception covers those three
+  scripts' requests to those paths and nothing else: pages of either site are read with
+  `experiments/read_public_page.py` under the robots rule, so its refusals of reactome.org's
+  `/ContentService/data/query/` pages on 7 November 2026 stand, and a check that the visitor is human or a login stays
+  a refusal.
 - **GtoPdb is read with the owner's API key, and its website login stays a refusal** (the owner, 28 October 2026).
   GtoPdb now puts its target pages behind a website login, which answer 302 to `/login.jsp`, and its REST API behind
   an API key: "To use an API Key we recommend passing the key in a request header", `GTP-API-Key`

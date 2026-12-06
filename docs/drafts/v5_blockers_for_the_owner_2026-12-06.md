@@ -23,6 +23,10 @@ by where they are written and not repeated in full.
      pinned by SHA-256. The release-98 exports fetched on 4 December 2026 are kept, with their SHA-256 values, in
      `data/raw/_held_copies_2026-12-04/` on this container (not in git); nothing points the build at them.
    The job's header names the hosts its stages query.
+   **Answered 6 December 2026: "1 go ahead".** Both robots questions are settled with it: the trial and Reactome
+   fetchers go past the two robots rules (CLAUDE.md, "Reading sources"; decisions 9.92 and 9.111). The job is
+   registered and started once the held branches of item 2 have landed. Asked separately for item 37a, the owner
+   answered "list the 56 pore reactions", so the release-98 exports are used for that list.
 2. **The held branches** wait on the questions already put: the 9.112 switch with 37k's clearance edge
    (worktree-agent-a2e095203a58a21f3), 9.97's cyclase edges, 37a's pore splits, 37b (`item37b-ready`: the HPA
    column, the lanes diagrams, rule 14 (b)), Human-GEM v2.1.1 (`humangem-v211-ready`: 9.151 step (3)), 9.155's
@@ -52,6 +56,8 @@ by where they are written and not repeated in full.
    The dated addition recording that construction (c) is coded is 588 characters. Raise the ceiling, or move part of
    the row into a record as was done on 7 November 2026? The prepared text is in step 4 of
    `docs/drafts/v5_pore_flux_9112c_2026-12-06.progress.md`. The correction to 9.129 (iii) fits and is on `main`.
+   **Answered 6 December 2026: "record".** The 5 November reading moved to
+   `docs/records/2026-12/decision_9_112_text_moved_2026-12-06.md` and the addition went in (commit `501ceccd`).
 2. **9.112 (c) as coded** (`mechanistic_pathway_learning/graph/reactome_import.py`). Choices the build made:
    a Human-GEM pore's own `substrate_of` and `product_of` edges on the currency ions are turned as well as its
    `changes_ion_pool` edges; "classed as a pore" is read as "takes a conductance edge", so a carrier the ion-matched

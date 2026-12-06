@@ -51,7 +51,8 @@
 # shared fetch steps its header lists, each run only while its output is missing, so on a fresh disk stage 1 runs them
 # and the later stages find them done: experiments/fetch_chembl_drug_targets.py (ChEMBL and UniChem),
 # experiments/fetch_node_descriptor_sources.py (UniProt, Gene Ontology, hp-base.owl and ChEBI),
-# experiments/fetch_reactome_pathways.py (Reactome), experiments/fetch_plasma_binder_annotations.py and
+# experiments/fetch_reactome_pathways.py (Reactome's ContentService, past reactome.org's robots rule on the owner's
+# go-ahead of 6 December 2026; CLAUDE.md, Reading sources), experiments/fetch_plasma_binder_annotations.py and
 # experiments/fetch_organelle_channel_annotations.py (UniProt), experiments/fetch_fraction_unbound_database.py
 # (figshare), experiments/fetch_onsides_identifier_bridge.py (RxNav, UniChem and ChEMBL) and the gene identifier map,
 # mechanistic_pathway_learning.evidence.gene_identifier_map (HGNC). The graphs stage (stage 1; stage 4 finds its
@@ -60,8 +61,8 @@
 # files (9.63 GB).
 #
 # Then the queries this wiring bears on. ClinicalTrials.gov's /api/v2/studies, which the site's robots file disallows
-# for every reader; whether the trial fetchers may keep querying /api/ is a question decision 9.92 leaves to the owner,
-# so starting this job is also an answer to it. Stage 1 (the graphs stage) runs
+# for every reader; the owner allowed the trial fetchers' queries of /api/ on 6 December 2026, with the go-ahead to
+# register and start this job (CLAUDE.md, Reading sources; decision 9.92). Stage 1 (the graphs stage) runs
 # experiments/fetch_clinicaltrials_adverse_events.py for the drugs of the v4 table, and stage 6 (fine) runs it for the
 # drugs of the v5 table, then experiments/fetch_clinicaltrials_outcomes.py for the same drugs; each queries every drug
 # its cache under data/raw does not hold yet, which on a fresh disk is every drug. Stage 4 reruns the graphs stage and
@@ -94,9 +95,11 @@
 # configs/drug_plasma_carriers_v5.csv and its page from stage 6; docs/generated/build_exclusions.md, which every stage
 # rewrites; the generated page of the trial outcome step) are committed by a session afterwards, which also registers
 # the new generated pages, runs the page generators and the suite (CLAUDE.md, Documents and Pushing). It is not
-# registered: registering it with scripts/resume_jobs.sh and starting it wait for the owner's go-ahead, as the harness's
-# own check-ins wait for it before a next stage ("starting no next stage without the owner's go-ahead in their own
-# message", docs/job_harness.md). Once the owner agrees, the registration is one simple command, as the harness requires:
+# registered yet. The owner's go-ahead of 6 December 2026 ("1 go ahead") lets a session register it with
+# scripts/resume_jobs.sh and start it once the held branches of docs/drafts/v5_blockers_for_the_owner_2026-12-06.md
+# (section 1, item 2) have landed; the harness's own check-ins still wait for the owner before a next stage ("starting
+# no next stage without the owner's go-ahead in their own message", docs/job_harness.md). The registration is one
+# simple command, as the harness requires:
 #   bash scripts/resume_jobs.sh --register rebuild_v5 "bash scripts/rebuild_v5_job.sh" runs/jobs/rebuild_v5.done \
 #     runs/jobs/rebuild_v5.failed "v5 rebuild: graphs, brenda, delete, graphs, descriptors, fine"
 # and the session that registers it enables the check-in routines bound to itself (docs/job_harness.md). Commit the code
