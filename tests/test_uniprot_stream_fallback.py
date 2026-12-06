@@ -85,3 +85,14 @@ def test_an_error_other_than_unavailable_is_raised_at_once(monkeypatch, tmp_path
     with pytest.raises(urllib.error.HTTPError):
         fetcher.download_and_pin(tmp_path, "uniprot", "proteome.tsv.gz", STREAM_URL, refresh=False)
     assert len(asked) == 1
+
+
+def test_a_500_is_retried_as_a_503_is(monkeypatch, tmp_path):
+    """A 500 says the service failed, not that it closed itself to this reader, so it is retried like a 429 or a 503
+    (CLAUDE.md, "Reading sources"; the owner, 6 December 2026: "retrying 503 also counts for 500")."""
+    body = gzip.compress(b"Entry\tGene Names (primary)\nP04637\tTP53\n")
+    asked = serve(monkeypatch, [urllib.error.HTTPError(STREAM_URL, 500, "Internal Server Error", {}, None),
+                                FakeResponse(body, {"X-UniProt-Release": "2026_04"})])
+    pin = fetcher.download_and_pin(tmp_path, "uniprot", "proteome.tsv.gz", STREAM_URL, refresh=False)
+    assert pin["retrieved_by"] == "stream"
+    assert len(asked) == 2

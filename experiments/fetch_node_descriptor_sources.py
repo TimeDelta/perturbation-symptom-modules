@@ -21,7 +21,7 @@ route; the pin records which route served the file. Added 4 November 2026, when 
 temporarily unavailable" (from UniProt's own cache server, with Retry-After 5) for minutes at a time and stopped the
 rebuild at this step. experiments/fetch_plasma_binder_annotations.py and fetch_organelle_channel_annotations.py fetch
 through `download_and_pin` too and take the same fallback. The other sources of this script are retried the same
-way on a 503 or 429 (`open_with_retries`) and have no second route.
+way on a 429, 500 or 503 (`open_with_retries`) and have no second route.
 
 Usage:
   python experiments/fetch_node_descriptor_sources.py [--refresh]
@@ -67,19 +67,24 @@ UNIPROT_STREAM_PREFIX = "https://rest.uniprot.org/uniprotkb/stream?"
 UNIPROT_SEARCH_PREFIX = "https://rest.uniprot.org/uniprotkb/search?"
 UNIPROT_PAGE_SIZE = 500  # the largest page UniProt's search endpoint serves
 UNAVAILABLE_ATTEMPTS = 4  # tries of one request before it counts as unavailable
+# The statuses that say a service is busy or failed rather than closed to this reader, so the request is retried and
+# never counted as a refusal (CLAUDE.md, "Reading sources"; decision 9.163; the owner, 17 November 2026: "429 and 503
+# status codes should not count as refusals"; 6 December 2026: "retrying 503 also counts for 500"). Until 6 December
+# 2026 a 500 was raised at once here.
+RETRIED_STATUSES = (429, 500, 503)
 LONGEST_RETRY_WAIT_SECONDS = 60
 NEXT_PAGE_LINK = re.compile(r'<([^>]+)>;\s*rel="next"')
 
 
 def open_with_retries(url: str, attempts: int = UNAVAILABLE_ATTEMPTS):
-    """urlopen, retrying a 503 or 429 at the interval its Retry-After names (at least 5 s, at most a minute); the last
-    such error is raised when every attempt answered it, and any other error at once."""
+    """urlopen, retrying a 429, 500 or 503 at the interval its Retry-After names (at least 5 s, at most a minute); the
+    last such error is raised when every attempt answered it, and any other error at once."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for attempt in range(1, attempts + 1):
         try:
             return urllib.request.urlopen(request, timeout=300)
         except urllib.error.HTTPError as error:
-            if error.code not in (429, 503) or attempt == attempts:
+            if error.code not in RETRIED_STATUSES or attempt == attempts:
                 raise
             retry_after = error.headers.get("Retry-After", "") if error.headers else ""
             wait = int(retry_after) if retry_after.isdigit() else 5
@@ -106,7 +111,7 @@ def retrieve_uniprot(stream_url: str, partial_path: Path) -> tuple[dict, dict]:
             shutil.copyfileobj(response, handle, length=1 << 20)
         return headers, {"retrieved_by": "stream"}
     except urllib.error.HTTPError as error:
-        if error.code not in (429, 503):
+        if error.code not in RETRIED_STATUSES:
             raise
     search_url, compressed = paged_search_url(stream_url)
     first_headers: dict = {}
@@ -133,7 +138,7 @@ def retrieve_uniprot(stream_url: str, partial_path: Path) -> tuple[dict, dict]:
     expected = first_headers.get("x-total-results")
     if expected is not None and int(expected) != rows:
         raise RuntimeError(f"UniProt paged search gave {rows} rows where X-Total-Results says {expected}: {search_url}")
-    return first_headers, {"retrieved_by": "paged search, because the stream answered 503 or 429 on every attempt",
+    return first_headers, {"retrieved_by": "paged search, because the stream answered 429, 500 or 503 on every attempt",
                            "retrieval_url": search_url, "pages": pages, "rows": rows}
 
 

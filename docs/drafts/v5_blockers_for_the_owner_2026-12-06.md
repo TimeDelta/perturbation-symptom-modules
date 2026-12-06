@@ -103,6 +103,10 @@ Each is written in full where named.
 - **[R 8]**: the Fable choice on branch `r8-choice` (ambient serotonin 1.4 nM, and the per-peptide band).
 - **9.28**: the named stratum's members and part (c) (`docs/records/2026-11/decision_9_28_epar_reading_2026-11-28.md`).
 - **Reading rules**: whether retrying HTTP 429 and 503 also covers 500 and a timeout, and whether a publisher's own
-  copy of an agency document (JAPIC for PMDA) is not a mirror.
+  copy of an agency document (JAPIC for PMDA) is not a mirror. **Answered for 500 on 6 December 2026:** "retrying 503
+  also counts for 500" (decision 9.163; `CLAUDE.md`, "Reading sources"). The timeout and the JAPIC question stay open,
+  and so does whether amendment item 38's back-off covers a 500 (9.163).
 - **OmniPath's resources**, if a licence check finds ones under non-commercial terms: dropped before the rebuild, as
-  OLIDA was (9.18), or kept and recorded as a constraint?
+  OLIDA was (9.18), or kept and recorded as a constraint? **Answered 6 December 2026:** "omnipath license should matter
+  other than for redistribution not for the research", read and confirmed as: such a resource stays in the graph and
+  its licence limits only what the repository redistributes (decision 9.164; the per-resource check is owed).

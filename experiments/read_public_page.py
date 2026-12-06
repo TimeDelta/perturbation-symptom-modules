@@ -17,8 +17,9 @@ This script is that fallback with its limits written into code, so that a resear
   2. a page that answers with a check that the visitor is human is reported as refused and not saved. A status that
      says the service is busy or down rather than closed to this reader (429, 503, and 500 and a timeout with them)
      is reported as transient and not as a refusal, so the caller may wait and request the same address on the same
-     host again (the owner, 17 November 2026: "429 and 503 status codes should not count as refusals"; 500 and the
-     timeout as the item 37 rulings draft records, section 13);
+     host again (the owner, 17 November 2026: "429 and 503 status codes should not count as refusals"; 6 December
+     2026: "retrying 503 also counts for 500", decision 9.163; the timeout as the item 37 rulings draft records,
+     section 13);
   3. an address that carries a personal identifier (an e-mail address) is not requested;
   4. every page read is saved with its address, time and SHA-256, in a directory that holds nothing else.
 
@@ -85,7 +86,8 @@ CHALLENGE_STATUS_CODES = frozenset({401, 403, 407})
 # draft records beside the owner's repeat of the ruling (section 13, 18 November 2026: "they don't count as blocks so
 # retry them"; "The session treats 500 and a timeout the same way"), confirmed with the draft on 20 November 2026:
 # both say the service failed, not that it closed itself to this reader. Europe PMC answered 500 to a research pass of
-# 20 November 2026 (section 22).
+# 20 November 2026 (section 22). The owner ruled on 500 in their own words on 6 December 2026: "retrying 503 also
+# counts for 500" (decision 9.163); the timeout rests on the draft's reading.
 TRANSIENT_STATUS_CODES = frozenset({429, 500, 503})
 # Redirects are followed by PublicPageReader.read and not by urllib. Until 27 November 2026 request_bytes let urllib
 # follow them, so the robots file was read for the host first named and never for the host a redirect led to: a Fable

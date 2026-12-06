@@ -961,6 +961,8 @@ commit. Graph counts are on the build directory `graph_full_neuronal_split_binde
 - **429 and 503 are not refusals.** The owner: "i already ruled on the 429/503 error codes. they don't count as blocks
   so retry them". The session treats 500 and a timeout the same way. Still to be written as its own decision row and a
   line in `CLAUDE.md`, with the reader's missed case (PubMed's HTTP 203 human check is reported as a plain status).
+  (Added 6 December 2026: written as decision 9.163 and a line in `CLAUDE.md`, "Reading sources", after the owner's
+  "retrying 503 also counts for 500"; the timeout stays as this draft reads it.)
 
 ## 14. Rulings of 19 November 2026 on the class for the occupancy split's learned fallback
 

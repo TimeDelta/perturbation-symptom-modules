@@ -120,6 +120,13 @@ against them before it is acted on.
   with backoff"; amendment item 38, `experiments/fetch_record_identifier_crosswalk.py`), with the host's crawl delay
   of 10 seconds kept as the ceiling a backed-off pace slows to. Only the crawl delay gives way: a robots rule that
   disallows a path, and a check that the visitor is human, stay refusals as the bullet above says.
+- **429, 503 and 500 are not refusals; the request is retried** (the owner, 17 November 2026: "429 and 503 status
+  codes should not count as refusals"; 18 November 2026: "i already ruled on the 429/503 error codes. they don't count
+  as blocks so retry them"; 6 December 2026: "retrying 503 also counts for 500"). Such an answer says the service is
+  busy or failed, not that it closed itself to this reader, so the same address on the same host is requested again
+  after a wait, never through a cache, a mirror or another host. A page that carries a check that the visitor is
+  human stays a refusal at any status. A request that times out is treated the same way in
+  `experiments/read_public_page.py`, on the item 37 rulings draft (section 13).
 - **Three hosts are exceptions to the robots rule, each on its own ruling.** The third is `pubchem.ncbi.nlm.nih.gov`,
   **for its measured pKa records only** (the owner, 19 November 2026, answering "yes" to extending the exception to
   them). PubChem's programmatic service refused `experiments/read_public_page.py` on 18 and 19 November 2026 during
