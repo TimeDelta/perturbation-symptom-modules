@@ -68,3 +68,28 @@ or passage depicts the script or the test (the diagram test still flags only `a7
 Left as history: the rulings draft's dated addition of 20 November 2026 ("Whether either channel sits on any central
 cell class is to be checked on Fable"), which is framed with its date.
 Next: commit; then step 3, `docs/confirmatory_runbook.md` lines 80-90 and 9.132's status cell.
+
+Committed as `137e92ed` ("37a (v) removal rows: say what the Fable check of 28 November found").
+
+## Step 3: 9.132's status in `docs/confirmatory_runbook.md` (6 December 2026)
+
+Read: the runbook's list of items registered after 7 November 2026 (lines 80-100) and 9.132's status cell (the last
+cell of its row in `docs/open_decisions.md`, split on unescaped pipes). The runbook quoted "registered 23 Nov 2026;
+open: the eight `[R n]` rules (`[R 7]` withdrawn), the nineteen `[P n]` values, and the records and rebuild listed
+here"; the cell now names `[R 8]` alone as open, with `[R 1]`-`[R 6]` filled, ruled or answered, and the ChEMBL
+identifier-cache repair built (commit `f71a3aa`, which exists).
+Done: the quotation replaced by the current cell, verbatim (checked by script: the cell, in quotes, is a substring of
+the runbook with its line wraps joined), and the lead-in made "Decision 9.132's status, as its row reads on 6 December
+2026 ("here" being the row):", so the sentence stays true after the row changes again and the cell's "listed here"
+is not read as the runbook.
+Found, not fixed (outside this step): the runbook's quotation of 9.153's status (item 40, lines 97-99 now) no longer
+matches its cell, which since 5 December 2026 reads "owed before the build: the rest of the pilot of item 40 (7), the
+timing of a level and a cycle on the confirmatory graph, which waits on the v5 rebuild ...". The quotations of 9.131
+(the part dated 23 November) and 9.150 are still in their cells.
+Tests: `tests/test_decision_log_integrity.py` passes (9). `tests/test_documentation_process.py`: 70 passed, 4 failed,
+each for a page this pass does not regenerate or for this unregistered log:
+`test_every_tracked_document_is_registered_and_every_entry_is_tracked` (this progress log),
+`test_the_decision_history_is_current` (the 9.114 row changed), `test_the_status_page_and_the_readme_block_are_current`
+(9.114's status entry changed) and `test_the_file_index_is_current` (this progress log is a new file).
+`tests/test_study_sheet_diagrams_current.py`: 61 passed, 1 failed, `a7538790-dcbd` on `decision:9.114` only (step 1).
+Next: commit; return the result.
