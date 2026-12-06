@@ -389,8 +389,19 @@ def test_the_rebuild_passes_the_ruled_flags_to_the_v5_selections_and_no_other():
     logical_lines = script.replace("\\\n", " ").splitlines()
     variables = dict(re.findall(r'^\s*(\w+)="([^"]*)"\s*$', script, flags=re.MULTILINE))
     expand = lambda line: re.sub(r"\$(\w+)", lambda match: variables.get(match.group(1), match.group(0)), line)
-    selections = [expand(line) for line in logical_lines
-                  if re.search(r"python\s+experiments/build_label_selection\.py", line) and not line.lstrip().startswith("#")]
+    selection_indices = [index for index, line in enumerate(logical_lines)
+                         if re.search(r"python\s+experiments/build_label_selection\.py", line) and not line.lstrip().startswith("#")]
+    # bash reads a variable when the line runs, so every variable a v5 selection names (the one carrying (a)'s flags
+    # among them) must be assigned on an earlier line, or the selection runs with it empty; the expansion below reads
+    # every assignment in the file wherever it sits, so it would not see a variable assigned too late
+    for index in selection_indices:
+        if "evidence_full_v5" not in logical_lines[index]:
+            continue
+        for name in set(re.findall(r"\$\{?(\w+)", logical_lines[index])):
+            assigned = [earlier for earlier, line in enumerate(logical_lines)
+                        if re.match(rf"\s*(?:local\s+)?{name}=", line)]
+            assert assigned and min(assigned) < index, (name, logical_lines[index])
+    selections = [expand(logical_lines[index]) for index in selection_indices]
     v5 = [line for line in selections if "evidence_full_v5" in line]
     assert len(v5) == 2 and len(selections) > len(v5)
     ruled = ("--phenopacket-exclusions-as-negative", "--phenopacket-frequency", "--statin-trial-negatives-as-negative", "--admit-class-extrapolation")
@@ -404,5 +415,6 @@ def test_the_rebuild_passes_the_ruled_flags_to_the_v5_selections_and_no_other():
                     and not line.lstrip().startswith("#")]
     assert len(counts_steps) == 1
     assert re.search(r"--exclusion-rule\s+root_or_study_complete\b", counts_steps[0])
+    assert re.search(r"--minimum-ages\s+configs/symptom_minimum_assessment_age\.csv\b", counts_steps[0])
     assert re.search(r'--output-dir\s+"\$processed/phenopacket_store_v5"', counts_steps[0])
     assert script.index("build_phenopacket_counts.py") < script.index("better_v2_full_v5.parquet")

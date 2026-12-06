@@ -503,3 +503,42 @@ def test_the_brenda_stage_lists_what_a_step_builds_by_default_from_a_path_it_del
         assert f"data/processed/brain_expression/{table}.parquet" in built_from_the_list, (table, built_from_the_list)
     for output in built_from_the_list:
         assert is_deleted_by(output, deleted), output
+
+
+def test_the_v5_drug_graph_reads_the_v5_carrier_table_the_fine_stage_writes_before_it():
+    """Since 6 December 2026 the fine stage writes configs/drug_plasma_carriers_v5.csv from the label sentences of the
+    v5 evidence table's drugs and the fraction-unbound database, and the v5 drug graph's step reads it; until then that
+    step read the v4 table, so a drug the v4 table does not hold took no carrier. The graph step must name the table the
+    fine stage writes, and the step writing it must run after the v5 evidence table whose drugs it reads, after the
+    label fetch for those drugs, and before the graph, all within the fine stage. Read from the script's text in the
+    order the steps run."""
+    from experiments.check_rebuild_inputs import STEP_LINE, expand
+
+    lines = Path(REBUILD_SCRIPT).read_text().replace("\\\n", " ").splitlines()
+    fine_start = lines.index('if [ "$stage" = "fine" ]; then')
+    fine_end = next(index for index in range(fine_start, len(lines)) if lines[index] == "fi")
+    steps = []
+    for index, line in enumerate(lines):
+        match = STEP_LINE.match(line)
+        if match:
+            steps.append((index, expand(match.group("output")), line[match.end():]))
+    index_of = lambda output: next(index for index, step_output, _ in steps if step_output == output)
+    command_of = lambda output: next(command for _, step_output, command in steps if step_output == output)
+
+    graph = "data/processed/graph_full_neuronal_split_binders_drugs_v5/nodes.parquet"
+    carrier_tables = re.findall(r"--carrier-table\s+(\S+)", command_of(graph))
+    assert carrier_tables == ["configs/drug_plasma_carriers_v5.csv"], carrier_tables
+    table = carrier_tables[0]
+    writers = [step for step in steps if step[1] == table]
+    assert len(writers) == 1, writers
+    writer_command = command_of(table)
+    assert "experiments/scope_label_plasma_binder_coverage.py" in writer_command, writer_command
+    assert re.search(r"--carrier-table\s+" + re.escape(table) + r"(\s|$)", writer_command), writer_command
+    assert re.search(r'--evidence-dir\s+"\$processed/evidence_full_v5"(\s|$)', writer_command), writer_command
+    label_fetch = "data/raw/fda_labels/.complete_v5"
+    assert re.search(r"fetch_fda_label_protein_binding\.py\s+--evidence-dir\s+\$processed/evidence_full_v5(\s|$)",
+                     command_of(label_fetch)), command_of(label_fetch)
+    evidence = "data/processed/evidence_full_v5/evidence_records.parquet"
+    order = [index_of(output) for output in (evidence, label_fetch, table, graph)]
+    assert order == sorted(order) and len(set(order)) == 4, order
+    assert all(fine_start < index < fine_end for index in order), (fine_start, order, fine_end)
