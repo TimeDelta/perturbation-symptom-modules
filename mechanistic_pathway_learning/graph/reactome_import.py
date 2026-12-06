@@ -15,12 +15,16 @@ the electrical layer:
   - Reactions. Each becomes a reaction node RCT_<id>: inputs substrate_of (consumed, so the linear-response encoder
     derives depletion), outputs product_of, catalysts catalyzed_by, positive regulators activates (+1), negative
     regulators inhibits (-1). Curated reactions (vesicle loading Reactome lacks; experiments/build_neuronal_graph_variant.py)
-    are added in the same form.
+    are added in the same form. Inputs and outputs are as the source writes them, with one exception: under the
+    pores_and_clamped_pools build a conductive pore's ions are turned to the direction they flow at rest,
+    sign(z_i (V_rest - E_i)) (construction (c) of decision 9.112, as corrected by decision 9.129 (iii)), Human-GEM's
+    pores included.
   - Neuronal ion pools. Human-GEM's Na+, K+, Ca2+ and chloride are currency metabolites: they receive but do not pass
     a signal on, since through them every transporter would reach every other in two steps. The neuron's own pools are
     separate nodes NEURON_<base><compartment> (cytosolic Na+, K+, chloride and Ca2+; extracellular K+). Reactome ion
     species in those compartments map to the pools; a Human-GEM reaction that moves the ion across the plasma membrane
-    reaches the pool through changes_ion_pool (+1 into the pool, -1 out of it). Reactome's chloride is a second entity
+    reaches the pool through changes_ion_pool (+1 into the pool, -1 out of it, in the written direction except for a
+    pore under pores_and_clamped_pools, as above). Reactome's chloride is a second entity
     (ion_pool_aliases), kept apart from Human-GEM's as decision 9.4 ruled, and a Reactome reaction that moves it across
     the plasma membrane reaches the chloride pool through the same changes_ion_pool edge (decision 9.75): before that
     the GABA-A and glycine receptor reactions told the potential and never loaded the pool.
@@ -73,8 +77,8 @@ import pandas as pd
 
 from mechanistic_pathway_learning.graph.tag_currency_metabolites import retag_currency_by_name
 from mechanistic_pathway_learning.graph.membrane_potential import (
-    clamped_pool_edge_weights, conductance_edge_for_a_pore, driving_force_edge_weights,
-    IONS_WITH_A_CONDUCTANCE_TERM, mixed_pore_class_of_gene)
+    clamped_pool_edge_weights, conductance_edge_for_a_pore, driving_force_edge_weights, ION_CHARGE,
+    IONS_WITH_A_CONDUCTANCE_TERM, mixed_pore_class_of_gene, pore_ion_flux_sign, RESTING_CONCENTRATION_MILLIMOLAR)
 
 SBML_NAMESPACE = {"sbml": "http://www.sbml.org/sbml/level3/version1/core"}
 SMALL_MOLECULE_KINDS = {"SimpleEntity", "ChemicalDrug"}
@@ -139,7 +143,12 @@ NEURONAL_POOL_DRIVING_FORCE = {("Na+", "c"): -1.0, ("K+", "c"): -1.0, ("K+", "e"
 #     taking a relation of its own, weighted g_i |E_i - V_rest| / g_total with the sign of E_i - V_rest, given to a
 #     single-ion pore only when a catalyst carries the channel term of the ion it moves (decision 9.129 (2)); the
 #     three cytosolic pool edges in the same unit, c_i S_i g_i |E_i - V_rest| in millivolts with the pump-clamped
-#     pool sensitivities S_i (decision 9.129 (1)), and the three extracellular pools at 0. It
+#     pool sensitivities S_i (decision 9.129 (1)), and the three extracellular pools at 0. Each pore that takes a
+#     conductance edge also has its ions turned to the direction they flow at rest, sign(z_i (V_rest - E_i)) by
+#     graph/membrane_potential.pore_ion_flux_sign, ion by ion: its substrate_of and product_of edges swapped where
+#     the written direction disagrees, and its changes_ion_pool edges signed by that direction (construction (c) of
+#     9.112, as corrected by 9.129 (iii); built 6 December 2026). A pore the rule does not settle (reversible, moving
+#     one ion both ways, or moving an ion with no registered constants) is refused, not oriented by choice. It
 #     exists because the pool route alone carries the opposite of the electrical sign for 376 of 382 charge-moving
 #     reactions (9.112).
 #     **The divisor at VM_c does NOT stay 1 under this build, and an earlier version of this comment said it did.**
@@ -399,10 +408,11 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     families whose voltage dependence differs). membrane_potential_build is one of MEMBRANE_POTENTIAL_BUILDS and
     defaults to the registered one. pore_genes: the gene symbols annotated with monoatomic ion channel activity,
     GO:0005216 propagated (graph/protein_descriptors.genes_annotated_with_go_term). Only the
-    pores_and_clamped_pools build reads it, to decide which reactions get a conductance edge into VM_c; it is
-    required for that build and ignored by the others. pore_genes_by_ion: ion name -> the gene symbols annotated
-    with that ion's channel term (graph/protein_descriptors.CHANNEL_ACTIVITY_OF_ION), read by the same build alone: a
-    single-ion pore takes a conductance edge only when a catalyst is in its own ion's set (decision 9.129 (2)), which
+    pores_and_clamped_pools build reads it, to decide which reactions get a conductance edge into VM_c and so have
+    their ions turned to the direction they flow at rest (construction (c) of decision 9.112, listed in the summary
+    under pores_reoriented_to_the_flux_at_rest); it is required for that build and ignored by the others.
+    pore_genes_by_ion: ion name -> the gene symbols annotated with that ion's channel term
+    (graph/protein_descriptors.CHANNEL_ACTIVITY_OF_ION), read by the same build alone: a single-ion pore takes a conductance edge only when a catalyst is in its own ion's set (decision 9.129 (2)), which
     excludes the carriers the root term and the single-ion rule both admit. The named mixed-cation classes are
     tested on pore_genes alone, as before (amendment item 37).
 
@@ -659,16 +669,98 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
 
     membrane_edges, pool_edges, gating_edges = defaultdict(int), 0, defaultdict(int)
     conductance_edges, pores_unclassified, carriers_excluded = defaultdict(int), [], []
+    pores_reoriented, pores_unsettled = [], []
+    # Construction (c) of decision 9.112, as corrected by decision 9.129 (iii), under pores_and_clamped_pools alone: a
+    # pore's ion moves the way the electrochemistry sends it at rest, sign(z_i (V_rest - E_i))
+    # (graph/membrane_potential.pore_ion_flux_sign), and not the way the source writes it. Row 9.112 names the six
+    # chloride channels Reactome writes as efflux and RCT_1296046 written as influx. Until 6 December 2026 no build
+    # called pore_ion_flux_sign, so such a pore loaded its pools the way it was written under every build. Where the
+    # written direction of an ion and its flux disagree, that ion's substrate_of and product_of edges on the reaction
+    # are swapped (the reaction is re-oriented, so the encoder's reading of the two relations, mass action from the
+    # substrate and depletion of it, production into the product, is kept as it is), and the changes_ion_pool edges
+    # take the flux direction. These indices find a reaction's participant edges: Reactome's and the curated set's
+    # were added above, Human-GEM's are in the input table. reaction_records keeps the participants as written; the
+    # release rule below is all that reads them after this pass.
+    participant_edges_of_reaction: dict[str, list[int]] = defaultdict(list)
+    input_participant_edges = edges.iloc[0:0]
+    reversible_reactions: set[str] = set()
+    if pores_tell_the_potential:
+        for index, edge in enumerate(new_edges):
+            if edge["relation_type"] == "substrate_of":
+                participant_edges_of_reaction[edge["target_id"]].append(index)
+            elif edge["relation_type"] == "product_of":
+                participant_edges_of_reaction[edge["source_id"]].append(index)
+        input_participant_edges = edges[edges.relation_type.isin(("substrate_of", "product_of"))]
+        if "reversible" in nodes.columns:  # Reactome and curated reactions are built irreversible
+            reversible_reactions = set(nodes.node_id[nodes.reversible.astype("boolean").fillna(False).astype(bool)])
+
+    def pore_flux_inward_signs(reaction_node: str, participants: list, moved: dict[str, float]) -> dict[str, float] | None:
+        """{ion base: +1 when the pore's ion enters the cytosol at rest, -1 when it leaves}, or None, with the reason
+        recorded, for a pore the ruled rule does not settle. Neither decision 9.112 (c) nor 9.129 (iii) says how to
+        orient a reversible pore, a pore that moves one ion both ways across the plasma membrane, or a pore that moves
+        an ion with no registered charge and concentrations (magnesium), so the build refuses these below rather than
+        choosing a direction for them."""
+        problems = []
+        if reaction_node in reversible_reactions:
+            problems.append("is reversible")
+        for base in sorted(ion_set):
+            def amount(role: str, letter: str) -> float:
+                return sum(stoichiometry for row_role, row_base, row_letter, stoichiometry in participants
+                           if row_role == role and row_base == base and row_letter == letter)
+            if min(amount("in", "e"), amount("out", "c")) > 0 and min(amount("in", "c"), amount("out", "e")) > 0:
+                problems.append(f"moves {ion_names[ion_pool_aliases.get(base, base)]} both ways across the plasma membrane")
+        signs = {}
+        for base in sorted(moved):
+            ion = ion_names[ion_pool_aliases.get(base, base)]
+            if ion in ION_CHARGE and all((ion, letter) in RESTING_CONCENTRATION_MILLIMOLAR for letter in ("c", "e")):
+                signs[base] = -pore_ion_flux_sign(ion)  # pore_ion_flux_sign is -1 for inward
+            else:
+                problems.append(f"moves {ion}, which has no registered charge and concentrations")
+        if problems:
+            pores_unsettled.append(f"{reaction_node} ({name_of_node.get(reaction_node)}): {'; '.join(problems)}")
+            return None
+        return signs
+
+    def reorient_ion_participants(reaction_node: str, base: str, source: str) -> None:
+        """Swap the reaction's substrate_of and product_of edges on the plasma-membrane sides of one ion base."""
+        note = "; re-oriented to the pore's flux at rest, sign(z (V_rest - E)) (decisions 9.112 (c) and 9.129 (iii))"
+        other_relation = {"substrate_of": "product_of", "product_of": "substrate_of"}
+        for index in participant_edges_of_reaction.get(reaction_node, ()):
+            edge = new_edges[index]
+            participant = edge["source_id"] if edge["relation_type"] == "substrate_of" else edge["target_id"]
+            if base_of_node.get(participant) == base and letter_of_node.get(participant) in ("c", "e"):
+                edge["source_id"], edge["target_id"] = edge["target_id"], edge["source_id"]
+                edge["relation_type"] = other_relation[edge["relation_type"]]
+                edge["evidence_source"] = f"{edge['evidence_source']}{note}"
+        if source != "Human-GEM":
+            return
+        rows = input_participant_edges[((input_participant_edges.relation_type == "substrate_of")
+                                        & (input_participant_edges.target_id == reaction_node))
+                                       | ((input_participant_edges.relation_type == "product_of")
+                                          & (input_participant_edges.source_id == reaction_node))]
+        weights = rows.weight if "weight" in rows.columns else pd.Series(1.0, index=rows.index)
+        for edge_source, edge_target, relation, edge_sign, edge_evidence, edge_weight in zip(
+                rows.source_id, rows.target_id, rows.relation_type, rows.sign, rows.evidence_source, weights):
+            participant = edge_source if relation == "substrate_of" else edge_target
+            if base_of_node.get(participant) == base and letter_of_node.get(participant) in ("c", "e"):
+                removed_edges.add((edge_source, edge_target, relation))
+                add_edge(edge_target, edge_source, other_relation[relation], edge_sign, f"{edge_evidence}{note}", edge_weight)
+
     for reaction_node, (participants, catalyst_genes, _, _, source) in reaction_records.items():
         moved = ions_moved_inward(participants, ion_set)
+        flux_inward_sign: dict[str, float] = {}  # filled for a pore under pores_and_clamped_pools alone
         inward_charge = sum(ion_charges.get(base, 0) * amount for base, amount in moved.items())
         curated_sign = curated_membrane_signs.get(reaction_node)
         sign = curated_sign if curated_sign is not None else (1.0 if inward_charge > 0 else -1.0)
         evidence = ("net current of a channel permeable to more than one ion (curated)" if curated_sign is not None
                     else f"net charge across the plasma membrane ({source})")
-        # Under the computed build the reaction does not tell the potential directly: it moves an ion, and the ions
-        # set the potential. 348 of the 405 reactions that carried such an edge already move a tracked pool, and the
-        # rest reach a pool through their own substrate and product edges, so nothing is lost but the 405-way mean.
+        # Under computed_from_the_pools and pores_and_clamped_pools the reaction does not tell the potential directly:
+        # it moves an ion, and the ions set the potential. Until 6 December 2026 this comment went on "348 of the 405
+        # reactions that carried such an edge already move a tracked pool, and the rest reach a pool through their own
+        # substrate and product edges, so nothing is lost but the 405-way mean". Decision 9.112 found that wrong on
+        # 4 November 2026: the pool route carries the opposite of the electrical sign for 376 of the 382 reactions
+        # that reach a driving-force pool with both signs nonzero (its recount on the graph of that day), which is
+        # what the conductance edges of pores_and_clamped_pools below are for.
         if reactions_tell_the_potential and (curated_sign is not None or inward_charge) and add_edge(
                 reaction_node, MEMBRANE_POTENTIAL_NODE, "changes_membrane_potential", sign, evidence):
             membrane_edges[source] += 1
@@ -716,13 +808,32 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                 if add_edge(reaction_node, MEMBRANE_POTENTIAL_NODE, "driving_force", pore_sign,
                             f"{pore_evidence} ({source})", pore_weight):
                     conductance_edges[pore_class or single_ion] += 1
+                    # Construction (c) of decision 9.112 (see above the loop): ion by ion, so a mixed-cation pore
+                    # turns round only the ions written against their flux. A pore the rule does not settle is
+                    # recorded, left as written for now, and refused after the loop.
+                    flux_inward_sign = pore_flux_inward_signs(reaction_node, participants, moved) or {}
+                    turned = []
+                    for base, inward in sorted(flux_inward_sign.items()):
+                        if inward != (1.0 if moved[base] > 0 else -1.0):
+                            reorient_ion_participants(reaction_node, base, source)
+                            turned.append(f"{ion_names[ion_pool_aliases.get(base, base)]} written "
+                                          f"{'inward' if moved[base] > 0 else 'outward'}, moves "
+                                          f"{'inward' if inward > 0 else 'outward'} at rest")
+                    if turned:
+                        pores_reoriented.append(f"{reaction_node} ({name_of_node.get(reaction_node)}): {'; '.join(turned)}")
             else:
                 pores_unclassified.append(f"{reaction_node} ({name_of_node.get(reaction_node)}): "
                                           f"moves {sorted(ion_names[base] for base in moved)}")
-        # Reactome and curated reactions reach the pools through their own substrate and product edges, since their
-        # ion species are the pool nodes; only Human-GEM, whose ions are currency nodes, needs these edges, and the
-        # Reactome ion entity that has no pool of its own and shares another's (its chloride, decision 9.75)
+        # The changes_ion_pool edges. Reactome and curated reactions reach the pools through their own substrate and
+        # product edges, since their ion species are the pool nodes, so they need none. Two kinds of reaction do:
+        # Human-GEM's, whose ions are currency nodes, and those that move the Reactome ion entity that has no pool of
+        # its own and shares another's (its chloride, decision 9.75), whose substrate and product edges land on the
+        # entity's own nodes and not on the pool. Each edge is +1 into the side the ion arrives on and -1 out of the
+        # side it leaves. The direction is the written one, except for a pore under pores_and_clamped_pools, whose ion
+        # takes the direction pore_ion_flux_sign gives (construction (c) of decision 9.112, above), as its substrate
+        # and product edges were turned to.
         for base, amount in moved.items():
+            inward = flux_inward_sign.get(base, 1.0 if amount > 0 else -1.0)
             for letter, direction in (("c", 1.0), ("e", -1.0)):
                 if source == "Human-GEM" and (base, letter) in pools:
                     pool, evidence = neuronal_pool_id(base, letter), f"ion moved across the plasma membrane ({source})"
@@ -730,11 +841,17 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                     pool, evidence = pool_of_alias[(base, letter)], f"ion moved across the plasma membrane ({source}); the entity shares the pool (decision 9.75)"
                 else:
                     continue
-                if add_edge(reaction_node, pool, "changes_ion_pool", direction * (1.0 if amount > 0 else -1.0), evidence):
+                if base in flux_inward_sign:
+                    evidence += "; in the direction of the pore's flux at rest (decisions 9.112 (c) and 9.129 (iii))"
+                if add_edge(reaction_node, pool, "changes_ion_pool", direction * inward, evidence):
                     pool_edges += 1
         gating = voltage_gating_sign(catalyst_genes) if moves_ions_across_a_membrane(participants, ion_set | {base for base in ion_charges}) else 0.0
         if gating and add_edge(MEMBRANE_POTENTIAL_NODE, reaction_node, "voltage_gates", gating, "voltage-gated pore"):
             gating_edges[source] += 1
+    if pores_unsettled:
+        raise ValueError("pores_and_clamped_pools orients a pore's ions by sign(z_i (V_rest - E_i)) (decision 9.112 (c), "
+                         "corrected by 9.129 (iii)), and the ruled text does not say how to orient these, so the build "
+                         f"refuses rather than choosing a direction: {'; '.join(sorted(pores_unsettled))}")
 
     calcium_pool = neuronal_pool_id(ion_bases["Ca2+"], "c") if "Ca2+" in ion_bases else None
     release_reactions = {}
@@ -781,6 +898,10 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                "conductance_edges": dict(sorted(conductance_edges.items())),
                "pores_without_a_conductance_edge": sorted(pores_unclassified),
                "excluded_by_the_ion_matched_test": sorted(carriers_excluded),
+               # the pores whose ions construction (c) of decision 9.112 turned round, each with the ions it turned;
+               # empty under every build but pores_and_clamped_pools. A turned Human-GEM participant edge is counted
+               # in edges_removed as written and in edges_added as turned, since it lives in the input table.
+               "pores_reoriented_to_the_flux_at_rest": sorted(pores_reoriented),
                "reactome_reactions": len(reactions), "reactome_species": len(species), "curated_reactions": len(curated_reactions),
                "nodes_added": len(node_table) - len(nodes) + len(deleted_nodes), "nodes_deleted": len(deleted_nodes),
                "edges_added": len(edge_table) - len(edges) + int((~kept).sum()), "edges_removed": int((~kept).sum()),

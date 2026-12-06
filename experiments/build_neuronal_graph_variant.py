@@ -378,7 +378,9 @@ def main() -> None:
                              "computed_from_the_pools, which amendment item 35 registers (decision 9.87). "
                              "pores_and_clamped_pools, which amendment item 37 registers (decisions 9.112 and 9.113): a conductance "
                              "edge from each conductive pore joins the pool edges, the pool edges carry the same unit with the "
-                             "pump-clamped pool sensitivities (decision 9.129) and the three extracellular pools take weight 0. That build "
+                             "pump-clamped pool sensitivities (decision 9.129), the three extracellular pools take weight 0, and each "
+                             "such pore's ions are turned to the direction they flow at rest (decision 9.112 (c), as corrected by "
+                             "9.129 (iii)). That build "
                              "reads --go-annotations "
                              "and --go-ontology to find the pores "
                              "(mechanistic_pathway_learning/graph/membrane_potential.py, docs/membrane_potential_constants.md)")
