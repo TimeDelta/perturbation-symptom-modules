@@ -147,10 +147,11 @@ NEURONAL_POOL_DRIVING_FORCE = {("Na+", "c"): -1.0, ("K+", "c"): -1.0, ("K+", "e"
 #     conductance edge also has its ions turned to the direction they flow at rest, sign(z_i (V_rest - E_i)) by
 #     graph/membrane_potential.pore_ion_flux_sign, ion by ion: its substrate_of and product_of edges swapped where
 #     the written direction disagrees, and its changes_ion_pool edges signed by that direction (construction (c) of
-#     9.112, as corrected by 9.129 (iii); built 6 December 2026). A pore the rule does not settle (reversible, moving
-#     one ion both ways, or moving an ion with no registered constants) is refused, not oriented by choice. It
-#     exists because the pool route alone carries the opposite of the electrical sign for 376 of 382 charge-moving
-#     reactions (9.112).
+#     9.112, as corrected by 9.129 (iii); coded 6 December 2026, and carried by no graph until the registered
+#     membrane_potential_build is switched to this build and the graph rebuilt). A pore the rule does not settle
+#     (reversible, moving one ion both ways, or moving an ion with no registered constants) is refused, not oriented
+#     by choice. It exists because the pool route alone carries the opposite of the electrical sign for 376 of 382
+#     charge-moving reactions (9.112).
 #     **The divisor at VM_c does NOT stay 1 under this build, and an earlier version of this comment said it did.**
 #     No changes_membrane_potential edge is made, which is what kept the divisor at 1 under computed_from_the_pools,
 #     but the conductance edges enter under driving_force and so enter the divisor: amendment item 28's
@@ -406,11 +407,14 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     cytosol-to-extracellular shortcuts lose their catalysis. replaced_human_gem_reactions: {reaction id: why}, the
     Human-GEM reactions the curated set replaces, deleted with every edge they carry (a reaction that lumps channel
     families whose voltage dependence differs). membrane_potential_build is one of MEMBRANE_POTENTIAL_BUILDS and
-    defaults to the registered one. pore_genes: the gene symbols annotated with monoatomic ion channel activity,
-    GO:0005216 propagated (graph/protein_descriptors.genes_annotated_with_go_term). Only the
-    pores_and_clamped_pools build reads it, to decide which reactions get a conductance edge into VM_c and so have
-    their ions turned to the direction they flow at rest (construction (c) of decision 9.112, listed in the summary
-    under pores_reoriented_to_the_flux_at_rest); it is required for that build and ignored by the others.
+    defaults to DEFAULT_MEMBRANE_POTENTIAL_BUILD, learned_from_reactions, which is not the registered build: the
+    registered one is membrane_potential_build in configs/registered_rules.json, and scripts/rebuild_data_layer.sh
+    passes it. pore_genes: the gene symbols annotated with monoatomic ion channel activity, GO:0005216 propagated
+    (graph/protein_descriptors.genes_annotated_with_go_term). Only the pores_and_clamped_pools build reads it, to
+    decide which reactions get a conductance edge into VM_c and so have their ions turned to the direction they flow
+    at rest (construction (c) of decision 9.112, listed in the summary under pores_reoriented_to_the_flux_at_rest,
+    with the Human-GEM participant edges turned counted under human_gem_pore_edges_turned); it is required for that
+    build and ignored by the others.
     pore_genes_by_ion: ion name -> the gene symbols annotated with that ion's channel term
     (graph/protein_descriptors.CHANNEL_ACTIVITY_OF_ION), read by the same build alone: a single-ion pore takes a
     conductance edge only when a catalyst is in its own ion's set (decision 9.129 (2)), which excludes the carriers the
@@ -677,6 +681,7 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     membrane_edges, pool_edges, gating_edges = defaultdict(int), 0, defaultdict(int)
     conductance_edges, pores_unclassified, carriers_excluded = defaultdict(int), [], []
     pores_reoriented, pores_unsettled = [], []
+    human_gem_edges_turned: list[tuple[str, str, str]] = []  # input-table rows removed as written and added back turned
     # Construction (c) of decision 9.112, as corrected by decision 9.129 (iii), under pores_and_clamped_pools alone: a
     # pore's ion moves the way the electrochemistry sends it at rest, sign(z_i (V_rest - E_i))
     # (graph/membrane_potential.pore_ion_flux_sign), and not the way the source writes it. Row 9.112 names the six
@@ -731,7 +736,8 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     def reorient_ion_participants(reaction_node: str, base: str, source: str) -> None:
         """Swap the reaction's substrate_of and product_of edges on the plasma-membrane sides of one ion base. An edge
         added above is turned in place; a Human-GEM edge lives in the input table, so its row is removed and added
-        back turned round with every other column it carries, its stoichiometric_coefficient among them."""
+        back turned round with every other column it carries, its stoichiometric_coefficient among them, and is listed
+        in human_gem_edges_turned, which the summary counts."""
         note = "; re-oriented to the pore's flux at rest, sign(z (V_rest - E)) (decisions 9.112 (c) and 9.129 (iii))"
         other_relation = {"substrate_of": "product_of", "product_of": "substrate_of"}
         for index in participant_edges_of_reaction.get(reaction_node, ()):
@@ -752,6 +758,7 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
             participant = edge_source if relation == "substrate_of" else edge_target
             if base_of_node.get(participant) == base and letter_of_node.get(participant) in ("c", "e"):
                 removed_edges.add((edge_source, edge_target, relation))
+                human_gem_edges_turned.append((edge_source, edge_target, relation))
                 add_edge(edge_target, edge_source, other_relation[relation], row["sign"],
                          f"{row['evidence_source']}{note}", row.get("weight", 1.0), carried=row)
 
@@ -911,8 +918,12 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                "excluded_by_the_ion_matched_test": sorted(carriers_excluded),
                # the pores whose ions construction (c) of decision 9.112 turned round, each with the ions it turned;
                # empty under every build but pores_and_clamped_pools. A turned Human-GEM participant edge is counted
-               # in edges_removed as written and in edges_added as turned, since it lives in the input table.
+               # in edges_removed as written and in edges_added as turned, since it lives in the input table;
+               # human_gem_pore_edges_turned counts those input rows (0 under every other build), so that
+               # edges_removed less it is what the import left out, which experiments/report_build_exclusions.py
+               # reports.
                "pores_reoriented_to_the_flux_at_rest": sorted(pores_reoriented),
+               "human_gem_pore_edges_turned": len(human_gem_edges_turned),
                "reactome_reactions": len(reactions), "reactome_species": len(species), "curated_reactions": len(curated_reactions),
                "nodes_added": len(node_table) - len(nodes) + len(deleted_nodes), "nodes_deleted": len(deleted_nodes),
                "edges_added": len(edge_table) - len(edges) + int((~kept).sum()), "edges_removed": int((~kept).sum()),
