@@ -362,6 +362,7 @@
         ],
         "files": [
           "mechanistic_pathway_learning/graph/membrane_potential.py",
+          "mechanistic_pathway_learning/graph/reactome_import.py",
           "docs/item37_rulings_draft_2026-11-13.md"
         ],
         "items": [
