@@ -189,3 +189,66 @@ send nothing.") stays true after (c), which changes the account of a literature 
 session re-stamps it. The eight test files that import `experiments/build_neuronal_graph_variant.py`: 144 passed, 6
 skipped (step (b)).
 Left for the landing session: the generated pages and the stamp above. Not pushed.
+
+## Round 3, after the second review (6 December 2026)
+
+Four items from the round 2 review, each verified before it was done. Engineering only; no outside source read.
+
+### (1) The 9.114 addition's list of targets without a constant
+
+Read: the addition of 6 December 2026 in row 9.114 and sections 3 and 5 of
+`docs/records/2026-12/ion_currency_constants_buffering_2026-12-05.md`.
+Found: the finding holds. The parenthetical named ARSB, HAO1 and ACE2 and left out TTYH2 and TTYH3, which the record
+also gives no constant (row 3.5, "none", "not anion channels; the Ca2+ they bind is extracellular"; section 5, "That
+TTYH2/3 are not channels (two structural papers)"). The record's own list of the row's targets (its GtoPdb paragraph:
+NALCN, RyR1-3, calmodulin, ANO1, the bestrophins, TTYH, MPO, ARSB, CA3, HAO1, ACE, ACE2) has a constant for every
+other one (calmodulin 3.1-3.2, ANO1 3.3, BEST1 3.4, the RYRs 3.6-3.8, NALCN 3.11, ACE 3.18-3.19, MPO 3.21, CA3 3.22).
+No other target the row names is listed in the record without a constant (the WNK kinases of row 3.25, a rank order
+with no constant, are not named in the row).
+Done: one anchored replacement in row 9.114 (anchor "(none for ARSB and HAO1 in Europe PMC or PubMed, and for ACE2 a
+fold change, not a constant)", asserted once; a check confirmed the rest of the row is unchanged), so it reads "(none
+for TTYH2 and TTYH3, which two structural papers find are not channels; none for ARSB and HAO1 in Europe PMC or
+PubMed; and for ACE2 a fold change, not a constant)". Row now 18,931 characters, under the 19,000 ceiling. Status
+entry re-stamped with `check_decision_status.py --stamp 9.114`, class and reason unchanged. Committed alone with
+`configs/decision_status.json` as `24463125`. Its message says every other target "the row names" has a constant;
+read that as the targets the record takes as the row's own (the list above), since the row also names proteins the
+record did not take up (PMCA, CASR's route and others).
+Tests: `tests/test_decision_log_integrity.py` and `tests/test_decision_status_current.py`: 18 passed.
+
+### (2) The registry's description of the record
+
+Found: the finding holds; the "what" of the record in `configs/documentation_registry.json` said "regulation
+constants outside BRENDA for the targets the row names".
+Done: one anchored replacement in the string (asserted once; the file still parses), so it reads "for some of the
+targets the row names and none for others (none for TTYH2 and TTYH3, ARSB and HAO1, and for ACE2 a fold change, not
+a constant)". Committed alone as `ebcb51cc`. `docs/README.md` shows this text and is a generated page, left for the
+landing session.
+Tests: `tests/test_docs_index.py` and `tests/test_documentation_process.py`: 74 passed, 4 failed, the same four
+generated pages as round 2.
+
+### (3) TRPC4AP's wording and the naming of the pass and its check
+
+Read: row 13 of `data/raw/public_pages/fable_passes_2026-11-27/item37a/values.csv` in the main checkout, read-only
+(value "not a pore subunit: E3 ubiquitin ligase component"; quotation from UniProt Q8TEL6's subunit structure); the
+tracked check record, section 3, row 13 ("TRPC4AP | UniProt Q8TEL6 | holds | Quotation found.") and its status line
+("the independent Fable check of 28 November 2026 of the Fable pass of 27 November 2026"). `git grep` finds the
+row's value in no tracked file, so it is not quoted.
+Found: both findings hold. "not a pore subunit (E3 ligase component)" was in quotation marks in the comment and the
+reason string, and no file holds it; the TRPV5 and TRPV6 reasons said "Fable passes of 27 and 28 November 2026".
+Done: in `experiments/build_neuronal_graph_variant.py` the comment now says the pass read Q8TEL6 for the row, "whose
+value in the values table is that TRPC4AP is not a pore subunit but an E3 ubiquitin ligase component", and that the
+check found the row's quotation of that entry in the saved copy and the row holding; the bullet is rewrapped to 120
+columns with no word lost. The three 37a (v) reasons name "the Fable pass of 27 November 2026" and "its independent
+Fable check of 28 November 2026"; TRPC4AP's says the value without quotation marks. The three literals are rewrapped
+under 140 columns. `tests/test_reactome_import.py` asserts each 37a (v) reason names the pass and its check, and its
+docstring says so. Committed as `d334bbf4`.
+Tests: the eight test files that import the script and `tests/test_decision_log_integrity.py`: 153 passed, 6 skipped.
+
+### Round 3 tests (6 December 2026)
+
+Besides the above: `tests/test_study_sheet_diagrams_current.py`, `tests/test_decision_status_current.py` and
+`tests/test_decision_log_integrity.py`: 79 passed, 1 failed, `a7538790-dcbd` on `decision:9.114`, as in rounds 1 and
+2; its one 9.114 text stays true, and the landing session re-stamps it. The registry "what" of this log describes
+rounds 1 and 2 and not this round; the landing session may extend it. Not pushed.
+
+The hashes above are of the branch before it landed on main on 6 December 2026; on main they differ.
