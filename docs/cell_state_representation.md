@@ -73,8 +73,10 @@ The graph describes some species twice, from two sources, with no edge between t
   holding 50 to 100 times the reactions in every compartment both describe. For the pH weight item 22a settled which
   governs: the Human-GEM node in the nine compartments it describes, and Reactome's in the vesicle lumen (`v`), which
   only Reactome names. Since 6 December 2026 the Reactome import on main maps hydron onto `MAM02039` (amendment item
-  37o, ruling Q4; built on 4 December 2026 in commit 16201d7d), so a graph built from main since has one proton node
-  per compartment, the vesicle lumen's being `MAM02039v`; a graph built before keeps both copies and item 22a's rule.
+  37o, ruling Q4; first built on 4 December 2026 on a branch main does not hold, whose counts
+  `docs/drafts/v5_proton_merge_37o_2026-12-06.progress.md` holds as history), so a graph built from main since has one
+  proton node per compartment, the vesicle lumen's being `MAM02039v`; a graph built before keeps both copies and item
+  22a's rule.
 - **Ions.** The membrane potential reads `NEURON_`-prefixed pools — `NEURON_MAM02519c` (Na+, 369 edges), K+ cytosolic
   and extracellular, Cl-, Ca2+ — which are not currency and do propagate. The metabolic pools are different nodes:
   `MAM02519c` (Na+, 601 edges), currency. **Zero edges join them.** So a perturbation that changes sodium through

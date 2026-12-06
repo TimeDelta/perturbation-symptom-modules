@@ -16,7 +16,8 @@ is already computed. Two things stopped it being used, and the first still does.
   different base metabolite ids, so they never merged, and the Human-GEM copy held 50 to 100 times the reactions of
   the Reactome copy in every compartment both describe. Since then the Reactome import maps hydron onto `MAM02039`
   (amendment item 37o, ruling Q4; REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM in experiments/build_neuronal_graph_variant.py,
-  built on 4 December 2026 in commit 16201d7d and on main since 6 December 2026), so a graph built from main since
+  first built on 4 December 2026 on a branch main does not hold, on main since 6 December 2026; the 4 December counts
+  are held as history in docs/drafts/v5_proton_merge_37o_2026-12-06.progress.md), so a graph built from main since
   has one proton node per compartment. What this paragraph said on 13 October 2026, that only the Reactome copy
   propagated, stopped holding once the name rule of tag_currency_metabolites was applied over the completed import:
   the Reactome copy is named "H+", and all seven of its nodes were currency on an import over Human-GEM v2.0.1 and

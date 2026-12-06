@@ -105,3 +105,56 @@ of decision 9.151 is taken. Committed locally, not pushed.
   `tests/test_study_sheet_diagrams_current.py` gave "3 failed, 75 passed", the three the study-sheet entries of
   step 6. Nothing pushed. Done; the session regenerates the pages, checks and re-stamps the three study-sheet entries
   and runs the full suite at landing.
+- step 9, 6 December 2026, fix round after the review of the port (engineering on Opus 5.5, no source read). Each
+  finding was checked before it was acted on.
+  - Citations. Commit `16201d7d` is on no remote ref (`git branch -a --contains 16201d7d`: `humangem-v211-ready`,
+    `humangem-v211-adjudicated` and one worktree branch, all local) and is not an ancestor of `origin/main`, so a
+    comment citing it would not resolve on main. The comments of `graph/compartment_ph.py`,
+    `docs/cell_state_representation.md`, `experiments/build_neuronal_graph_variant.py` and the docstring of
+    `test_on_the_pinned_release_the_bridge_alone_reaches_no_target_and_each_target_is_one_species` now say the merge
+    was first built on 4 December 2026 on a branch main does not hold, and cite this log, which holds its counts as
+    history (step 2), in place of the hash. This log keeps naming `16201d7d` as the commit it ported, which is the
+    record of what was done. The registry line of this log in `configs/documentation_registry.json` also names it; it
+    is not a code comment and is left for the session to decide.
+  - Two consequences of the merge, as that commit's message stated them for the 4 December 2026 measurement on
+    Human-GEM v2.0.1 (recorded here so a file on main holds them). First, a node Human-GEM does not describe appears:
+    `MAM02039v`, the vesicle lumen's proton, currency like the other nine proton nodes, carrying 14 of the 90 hydron
+    edges. Second, coenzyme A's 4 Reactome edges move from `CHEBI57287c` and `CHEBI57287n` (Reactome's "CoA-SH",
+    which were not currency) onto `MAM01597c` and `MAM01597n`, which are, so the coenzyme A of those Reactome reactions
+    receives and no longer sends. Checked against the code: Human-GEM's SBML names `M_MAM01597c` "CoA", which
+    `tag_currency_metabolites.normalised_names` lowers to "coa", a member of `DEFAULT_CURRENCY_METABOLITE_NAMES`; and
+    the importer keys a mapped small molecule's node as the base plus Reactome's compartment letter
+    (`graph/reactome_import.py`, `f"{base}{letter}"`), so `MAM02039v` is made though Human-GEM describes no `v`.
+    The same message gave, for upstream's v2.1.1: "the bridge already reaches 3MT and CoA-SH through upstream's new
+    ids, so only hydron had second nodes". Both consequences are now also in the comment beside
+    `REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM`.
+  - `graph/reactome_import.py` module docstring: it said every Reactome small molecule maps through the ChEBI bridge.
+    It now says the map the build passes in (`reactome_small_molecule_mapper`) takes the merges of
+    `REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM` first and the bridge after, and that the compartment is Reactome's even
+    where Human-GEM does not describe the species there.
+  - Build-script comment: it said hydron is "the one" the bridge cannot reach and then that on v2.0.1 the bridge
+    reaches neither 3-methoxytyramine nor coenzyme A "either". It now says the bridge reaches none of the three on the
+    pinned v2.0.1, hydron on neither v2.0.1 nor v2.1.1, and the other two not on v2.0.1 for the Q3 rows.
+  - `tests/test_human_gem_identifier_guards.py`: the module docstring said the proton's case is listed "for good" and
+    that ruling Q4 "repairs" the annotation. Item 37o rules only that the duplicates "become one node per compartment"
+    (`docs/preregistration.md`, line 3362). It now says the case is listed while Human-GEM annotates H+ as CHEBI:24636,
+    that leaving the annotation is a choice of the session that first built the merge (4 December 2026), kept on main,
+    not a ruling, and that a release annotating H+ otherwise fails the test until the list is shortened. The comment
+    above `LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT` says the same in one sentence.
+  - Tests: `PYTHONPATH=. python -m pytest -p no:cacheprovider -v -rs tests/test_human_gem_identifier_guards.py`: "16
+    passed in 17.11s", none skipped, on `data/raw/chebi` (`data-version: chebi/258`, the held copy of 4 December 2026)
+    and `data/raw/Human-GEM` (`version: 2.0.1`); every ChEBI-dependent test PASSED. The eight files naming the build
+    script or the importer: "147 passed, 3 skipped" (as in step 6). `tests/test_reactome_import.py` with
+    `tests/test_linear_response_encoder.py -k "ph or proton or reactome or import"`: "58 passed, 2 skipped".
+    `tests/test_study_sheet_diagrams_current.py`: "5 failed, 57 passed", the three of step 6 and two more, diagrams
+    `7d950678-d77c` ("Membrane potential, as built") and `a7538790-dcbd` ("What the graph holds, as built"), both for
+    `file:mechanistic_pathway_learning/graph/reactome_import.py`, whose docstring alone changed. Read: neither depicts
+    how a small molecule is mapped. `7d950678-d77c` shows the ion pools, their weights and VM_c on the graph of 4
+    November 2026; `a7538790-dcbd` shows the node and relation counts of the v5 drug graph of 5 November 2026
+    ("metabolite 8,585, ion pools among them"), which no graph built since has replaced. Both stay true; none is
+    re-stamped (left to the session).
+  - `PYTHONPATH=. python -m pytest -q -p no:cacheprovider tests/test_decision_log_integrity.py
+    tests/test_documentation_process.py`: "2 failed, 72 passed in 160.25s", the same two as step 8
+    (`test_the_status_page_and_the_readme_block_are_current`, `test_the_file_index_is_current`), generated pages this
+    pass does not regenerate. No row of `docs/open_decisions.md` and no entry of `configs/decision_status.json` is
+    changed. Committed locally, not pushed.

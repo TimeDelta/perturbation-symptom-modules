@@ -6,12 +6,16 @@ and its inorganic ions are currency metabolites, so nothing in the graph carries
 imports the reactions of chosen Reactome pathways (experiments/fetch_reactome_pathways.py) in Human-GEM's form and adds
 the electrical layer:
 
-  - Entities. A Reactome small molecule maps to a Human-GEM metabolite through the ChEBI bridge of the laboratory
-    labels (conjugate forms, manual entries, named stereo forms), in the Human-GEM compartment that corresponds to its
-    Reactome compartment (vesicle lumens become a vesicle compartment v); one Human-GEM lacks becomes a metabolite node
-    CHEBI<number><compartment>. A protein, complex or set becomes an entity node RCTE_<id> of its own, so the states of
-    one protein stay apart (free NRF2, KEAP1:NRF2, nuclear NRF2), and every member gene feeds it (member_of, +1);
-    genes missing from the graph are added.
+  - Entities. A Reactome small molecule maps to a Human-GEM metabolite through the map the build passes in
+    (map_chebi_to_human_gem; experiments/build_neuronal_graph_variant.py, reactome_small_molecule_mapper), in the
+    Human-GEM compartment that corresponds to its Reactome compartment (vesicle lumens become a vesicle compartment v),
+    the compartment taken from Reactome even where Human-GEM does not describe the species there. That map takes the
+    merges of REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM first (hydron, 3-methoxytyramine and coenzyme A onto the Human-GEM
+    node of the same species; amendment item 37o, ruling Q4, on main since 6 December 2026) and then the ChEBI bridge
+    of the laboratory labels (conjugate forms, manual entries, named stereo forms). A small molecule neither reaches
+    becomes a metabolite node CHEBI<number><compartment>. A protein, complex or set becomes an entity node RCTE_<id> of
+    its own, so the states of one protein stay apart (free NRF2, KEAP1:NRF2, nuclear NRF2), and every member gene feeds
+    it (member_of, +1); genes missing from the graph are added.
   - Reactions. Each becomes a reaction node RCT_<id>: inputs substrate_of (consumed, so the linear-response encoder
     derives depletion), outputs product_of, catalysts catalyzed_by, positive regulators activates (+1), negative
     regulators inhibits (-1). Curated reactions (vesicle loading Reactome lacks; experiments/build_neuronal_graph_variant.py)
