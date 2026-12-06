@@ -115,11 +115,12 @@ against them before it is acted on.
 - **A provider's documented API is paced by the provider's stated rate, not by a robots crawl delay** (the owner, 23
   November 2026: "General rule is fine", on the proposal that for a provider's documented API the provider's stated
   rate governs a search, not a robots crawl delay, which is a directive to crawlers). A search keeps a margin under
-  that rate and backs off when the service answers 429 or 503; the first case is Europe PMC's REST service on
-  `www.ebi.ac.uk`, run at one request a second, a tenth of the 10 a second its staff state (the owner: "1 a second
-  with backoff"; amendment item 38, `experiments/fetch_record_identifier_crosswalk.py`), with the host's crawl delay
-  of 10 seconds kept as the ceiling a backed-off pace slows to. Only the crawl delay gives way: a robots rule that
-  disallows a path, and a check that the visitor is human, stay refusals as the bullet above says.
+  that rate and backs off when the service answers 429, 500 or 503 (500 since 6 December 2026, decision 9.163); the
+  first case is Europe PMC's REST service on `www.ebi.ac.uk`, run at one request a second, a tenth of the 10 a second
+  its staff state (the owner: "1 a second with backoff"; amendment item 38,
+  `experiments/fetch_record_identifier_crosswalk.py`), with the host's crawl delay of 10 seconds kept as the ceiling a
+  backed-off pace slows to. Only the crawl delay gives way: a robots rule that disallows a path, and a check that the
+  visitor is human, stay refusals as the bullet above says.
 - **429, 503 and 500 are not refusals; the request is retried** (the owner, 17 November 2026: "429 and 503 status
   codes should not count as refusals"; 18 November 2026: "i already ruled on the 429/503 error codes. they don't count
   as blocks so retry them"; 6 December 2026: "retrying 503 also counts for 500"). Such an answer says the service is

@@ -3585,7 +3585,12 @@ file's crawl delay, a directive to crawlers; a staff post in a forum is a weaker
 terms page states a limit. A request the service refuses with HTTP 429 or 503 is retried after the delay its
 Retry-After header gives, or else after 10 seconds doubling with each attempt, and the spacing then doubles for the
 rest of the run, up to the 10 seconds the crawl delay states; `experiments/fetch_record_identifier_crosswalk.py`
-carries the same rule. At one second the search is estimated at about a day and a half of continuous running, with
+carries the same rule. **Amended 6 December 2026: a 500 is backed off as a 429 or a 503 is** (the owner: "yes, amend
+item 38 for 500", after ruling that "retrying 503 also counts for 500"; decision 9.163). A request answered with HTTP
+500 is retried after the delay its Retry-After header gives, or else after 10 seconds doubling with each attempt, and
+the spacing then doubles for the rest of the run up to the same ceiling of 10 seconds. Before this amendment a 500 was
+retried after 10, 20 and 30 seconds, as any other failure is, and did not slow the pace. None of the three answers is a
+refusal (`CLAUDE.md`, "Reading sources"). At one second the search is estimated at about a day and a half of continuous running, with
 the further counts `[P 23]` needs. The 10-second spacing and the 13 days above are superseded and kept as the record. The text-mined count of the released literature table
 (`data/releases/v0.4/literature/literature_reports.parquet`, distinct `pmid` per cell, as
 `experiments/rekey_literature_to_fine.py` re-keys it) is kept beside the search's count and does not replace it.

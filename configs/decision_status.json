@@ -787,12 +787,6 @@
    "row_sha256": "81fd7de9a727067c76a35cfac0f365464b41a392395579cb529bc11af55b58d5",
    "checked": "2026-12-05"
   },
-  "9.163": {
-   "class": "owner",
-   "reason": "whether amendment item 38's back-off (Retry-After or a doubling delay, and a doubled spacing) also covers a 500, which would amend registered text",
-   "row_sha256": "129f247363834b023ef19aacd3f789b98858f09b7062a1412ea6dc919a8b19d5",
-   "checked": "2026-12-06"
-  },
   "9.164": {
    "class": "session",
    "reason": "the per-resource licence check of OmniPath (research, Fable); then, for any restricted resource, a ruling on what the repository publishes",

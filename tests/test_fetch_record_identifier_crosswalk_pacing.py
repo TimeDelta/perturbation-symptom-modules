@@ -1,5 +1,6 @@
 """The Europe PMC pace of experiments/fetch_record_identifier_crosswalk.py: one request a second, with backoff on a
-throttling answer (the owner, 23 November 2026: "1 a second with backoff"; amendment item 38)."""
+429, 500 or 503 answer (the owner, 23 November 2026: "1 a second with backoff"; 6 December 2026, for the 500: "yes,
+amend item 38 for 500"; amendment item 38)."""
 from __future__ import annotations
 
 import email.message
@@ -55,6 +56,19 @@ def test_with_retries_reports_throttling_so_the_caller_can_slow_down(monkeypatch
             raise answer
         return answer
 
-    throttled = []
-    assert crosswalk.with_retries(fetch, ["1"], "test", on_throttled=lambda: throttled.append(True)) == {"1": {"doi": "", "pmc": ""}}
-    assert throttled == [True]
+    backed_off = []
+    assert crosswalk.with_retries(fetch, ["1"], "test", on_back_off=lambda: backed_off.append(True)) == {"1": {"doi": "", "pmc": ""}}
+    assert backed_off == [True]
+
+
+def test_a_500_is_backed_off_as_a_503_is():
+    """Amendment item 38, 6 December 2026 (decision 9.163): a 500 takes the doubling delay and slows the pace."""
+    assert crosswalk.BACK_OFF_STATUSES == (429, 500, 503)
+    assert [crosswalk.retry_delay_seconds(http_error(500), attempt) for attempt in range(3)] == [10.0, 20.0, 40.0]
+    assert crosswalk.retry_delay_seconds(http_error(500, "12"), attempt=0) == 12.0
+    assert crosswalk.calls_for_back_off(http_error(500))
+
+
+def test_other_http_failures_do_not_slow_the_pace():
+    assert not crosswalk.calls_for_back_off(http_error(404))
+    assert [crosswalk.retry_delay_seconds(http_error(502), attempt) for attempt in range(3)] == [10.0, 20.0, 30.0]
