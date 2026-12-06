@@ -1797,7 +1797,7 @@
     "docs/drafts/v5_rebuild_wiring_2026-12-06.progress.md": {
       "class": "draft",
       "recorded": "2026-12-06",
-      "what": "the working log of the engineering pass of 6 December 2026 that wired decision 9.92 (c)'s statin flags into scripts/rebuild_data_layer.sh and, in a second round, took the Phenopacket counts step and flags of (a) and (b) from the held commit e3fd235d, pointed the fine stage's trial-outcome step at the v5 evidence table, wrote the v5 carrier table of amendment item 37j, taught experiments/check_rebuild_inputs.py the rebuild's run-time step paths and the inputs it missed, wrote scripts/rebuild_v5_job.sh (not registered with scripts/resume_jobs.sh) and recorded the wiring in 9.92's status; engineering only, nothing built or run"
+      "what": "the working log of the engineering pass of 6 December 2026 that wired decision 9.92 (c)'s statin flags into scripts/rebuild_data_layer.sh and, in a second round, took the Phenopacket counts step and flags of (a) and (b) from the held commit e3fd235d, pointed the fine stage's trial-outcome step at the v5 evidence table, wrote the v5 carrier table of amendment item 37j, taught experiments/check_rebuild_inputs.py the rebuild's run-time step paths and the inputs it missed, wrote scripts/rebuild_v5_job.sh (not registered with scripts/resume_jobs.sh) and recorded the wiring in 9.92's status, then in the second round watched the v5 label tables' inputs in the preflight, named in the job's header the stages that query ClinicalTrials.gov and openFDA, and completed the brenda stage's delete list; engineering only, nothing built or run"
     }
   }
 }

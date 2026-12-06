@@ -196,3 +196,58 @@
   9.112 switch is not taken.") and the conflict resolution are in the message of the commit holding this entry, not in
   169bc642's; not amended (the brief allows new commits only).
 - Next: regenerate docs/generated/build_exclusions.md (step 2).
+
+## Round 2, step 2: docs/generated/build_exclusions.md regenerated (6 December 2026)
+
+- `PYTHONPATH=. python experiments/report_build_exclusions.py` at ba6553d6: no data/processed, 3 of 49 sections built
+  (as before). The phenopacket_store_v5 Stage line now names the fine stage; phenopacket_store_v04's still says no
+  rebuild step runs the counts script (true). Commit 5b7d4f2a.
+
+## Round 2, step 3: the review's minor findings (6 December 2026)
+
+- Preflight. Read experiments/build_phenopacket_counts.py: besides data/raw inputs (archive, hp.obo, HGNC, Orphadata
+  products 6 and 1, Gene2Phenotype) and graph_full's nodes, it reads the committed configs/symptom_minimum_assessment_age.csv
+  (--minimum-ages), docs/symptom_crosswalk_fine.csv (--crosswalk) and, under its default --key allele,
+  configs/allele_mechanism_adjudications.csv and configs/neomorphic_alleles.csv (allele_keys). The v5 assembler reads the
+  adjudications too (assemble_evidence_table, mechanism_adjudications_path under --allele-perturbations), which nothing
+  watched. The fine crosswalk is read by onsides_v5, evidence_full_v5 (both), phenopacket_store_v5, the two v5
+  selections (under their placebo flags), clinical_trials_v5 and faers_v5; the literature rekey reads the coarse one and
+  the outcome fetcher reads the fine one only with --symptom-level coarse.
+- Added to INPUTS_OF_OUTPUT, each keyed to the outputs whose step reads it: better_v2_full_v5 (statin table, fine
+  crosswalk), phenopacket_store_v5 (age table, fine crosswalk, adjudications, neomorphic alleles), evidence_full_v5
+  (adjudications and fine crosswalk added to the neomorphic alleles), onsides_v5, clinical_trials_v5, faers_v5 (fine
+  crosswalk). Comment states the limit: staleness is not followed from the counts or the v5 evidence table to the
+  selections; the coarse and IMPC crosswalks are not watched. New test
+  test_the_v5_label_tables_are_watched_for_every_committed_table_their_steps_read, mutation-checked (statin table,
+  age table). tests/test_check_rebuild_inputs.py: 75 passed. Real script: 73 step outputs, all resolved. Commit b2281769.
+- Job header: scripts/rebuild_v5_job.sh now says stage 1 runs the placebo-arm fetcher (ClinicalTrials.gov
+  /api/v2/studies) for v4's drugs, stage 6 runs it and the outcome fetcher for v5's (stage 4 finds stage 1's output
+  built), openFDA labels are fetched among the shared steps (v3, v4 drugs; stage 1 on a fresh disk) and in stage 6 (v5),
+  and FAERS (openFDA's event endpoint) in stages 1 and 6. Read from scripts/rebuild_data_layer.sh and the fetchers'
+  endpoint constants. `bash -n` and DRY_RUN=1 pass. Commit 9d7b8ef2.
+
+## Round 2, step 4: the brenda stage's delete list (6 December 2026)
+
+- Verified: the resolved step outputs holding "neuronal" (the key the preflight watches the BRENDA table under) are the
+  six graphs, graph_full_neuronal_split_binders_drugs_v5 (fine), node_descriptors/full_neuronal_* and
+  cell_class_weights/full_neuronal_* (descriptors and fine), graph_full_neuronal/node_descriptors.parquet (inside a
+  listed directory) and the slice's graph_neuronal. The DOWNSTREAM message listed only the six graphs.
+- Fixed the message (adds the v5 drug graph and the two globs to its rm -rf; rerun graphs, descriptors, fine in that
+  order, each that had been run; the slice graph named apart with its own delete and the slice stage), the comment above
+  the stage, and the v5 job's header and array comment (which said the message leaves those out). The heredoc prints
+  the globs literally (checked by rendering it). New test
+  test_the_brenda_stage_lists_every_output_the_preflight_watches_the_table_for; fails on HEAD's script and with the v5
+  graph removed. Commit a24b311b.
+- Checked and left: experiments/build_complex_descriptors.py reads both neuronal graphs by default, but only protein
+  entity nodes and member_of edges; the table's relations are activates, cofactor_of and inhibits. Not changed either:
+  the unchanged-table branch says nothing needs rebuilding, while the mapping rewrites the table on every run, so the
+  preflight's mtime check refuses the next run anyway (noted in the commit message).
+
+## Round 2, step 5: row 9.92 and configs/decision_status.json (6 December 2026)
+
+- One uniquely-anchored replacement (asserted once) in 9.92's status cell: "and (a) and (b)'s Phenopacket counts step
+  and flags are not yet in it" became the counts step and (a)'s three flags passed to the same two selections (commit
+  169bc642), beside (c)'s (7c203575); "(a) to (d) ruled 4 December 2026, not built:" kept; every open question kept word
+  for word; nothing on rule 14. `check_decision_status.py --set 9.92 owner ...` with the build clause updated, class
+  kept. tests/test_decision_log_integrity.py + test_decision_status_current.py: 18 passed. Commit ec146bff.
+- The cell names 7c203575 and 169bc642; a landing rebase changes both, and the cell must then follow.
