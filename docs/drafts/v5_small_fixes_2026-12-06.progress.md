@@ -141,3 +141,35 @@ after checking the file round-trips unchanged; and a rule `docs/v5_small_fixes_*
 Tests: `tests/test_docs_index.py`: 12 passed, 1 failed, `test_the_committed_page_is_current` (docs/README.md, a
 generated page this pass does not regenerate).
 Next: commit; then (c), the 9.114 addition.
+
+Committed as `787b960a` ("Register the v5 small fixes pass's progress log as a draft and give it a topic"); step (b)
+was `26b2db38`.
+
+### (c) The reach of the 9.114 addition
+
+Read: the addition of 6 December 2026 in row 9.114 and sections 3 and 5 of
+`docs/records/2026-12/ion_currency_constants_buffering_2026-12-05.md`.
+Found: the finding holds. The addition said the record tabulates "regulation constants outside BRENDA for the
+targets this row names"; the record finds none for ARSB and HAO1 (rows 3.23 and 3.24, "not found outside BRENDA",
+and section 5, "ARSB and HAO1: no chloride constant in Europe PMC or PubMed (two indexes each)") and for ACE2 a fold
+change, not a constant (row 3.20; section 5, "ACE2 (a fold change, no constant)").
+Done: one anchored replacement in row 9.114 (anchor "regulation constants outside BRENDA for the targets this row
+names, and elasticities", asserted once; a line-by-line comparison shows only that fragment changed), so it reads
+"for some of the targets this row names and none for others (none for ARSB and HAO1 in Europe PMC or PubMed, and for
+ACE2 a fold change, not a constant)". Row now 18,854 characters, under the 19,000 ceiling. Status entry re-stamped
+with `check_decision_status.py --stamp 9.114`, class and reason unchanged (the reason does not state the coverage).
+Committed alone with `configs/decision_status.json` as `f3b84fbb`.
+Tests: `tests/test_decision_log_integrity.py` and `tests/test_decision_status_current.py`: 18 passed.
+Next: (d), the runbook's quotation of 9.153.
+
+### (d) 9.153's status in `docs/confirmatory_runbook.md`
+
+Read: the runbook's item 40 bullet and 9.153's status cell (the last cell of its row, split on unescaped pipes).
+Found: the finding holds; the runbook quoted the cell as it read before 5 December 2026 ("owed before the build: the
+pilot of item 40 (7), which proposes the tolerance and the time budget for the owner").
+Done: the quotation replaced by the current cell verbatim, with the lead-in "Decision 9.153's status, as its row reads
+on 6 December 2026:", as round 1 did for 9.132; the bullet rewrapped to 120 columns. The sentence after it (the
+planted-network part built and run in `23aef69` and `d637572`; the confirmatory-graph part, the tolerance and the
+time budget not done) is still true and kept. A script confirms each status the runbook quotes is in its row's cell:
+9.132 and 9.153 verbatim and whole, and the quoted parts of 9.131 and 9.150. The commits and files the new quotation
+and the bullet name exist on `origin/main`.

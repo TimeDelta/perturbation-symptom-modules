@@ -94,12 +94,15 @@ steps are kept as written and a step that one of these changes touches says so w
     `mechanistic_pathway_learning/evaluation/research_strata_and_eras.py`); that commit lists as not built "a step for
     these scripts in docs/confirmatory_runbook.md", and item 38 says "The search of (g) is owed after the rebuild and
     before the draw."
-  - Item 40 (amendment of 24 November 2026 (second); it amends 37f (7)). Decision 9.153's status: "ruled 24 November
-    2026 and registered as item 40; not built: it is built with 37f's encoder; owed before the build: the pilot of
-    item 40 (7), which proposes the tolerance and the time budget for the owner". The planted-network part of that
-    pilot was built and run on 27 November 2026 (commits `23aef69` and `d637572`,
-    `docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md`); its confirmatory-graph part, and the tolerance and time
-    budget it proposes, are not done.
+  - Item 40 (amendment of 24 November 2026 (second); it amends 37f (7)). Decision 9.153's status, as its row reads on 6
+    December 2026: "ruled 24 November 2026 and registered as item 40; not built: it is built with 37f's encoder; owed
+    before the build: the rest of the pilot of item 40 (7), the timing of a level and a cycle on the confirmatory graph,
+    which waits on the v5 rebuild and with which the tolerance and the time budget are proposed for the owner; its
+    planted-network half ran on 27 November 2026 (`docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md`), with six
+    results not as item 40 writes them (corrected 5 December 2026 by the status sweep,
+    `docs/drafts/status_cell_sweep_2026-12-05.md`)". The planted-network part of that pilot was built and run on 27
+    November 2026 (commits `23aef69` and `d637572`, `docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md`); its
+    confirmatory-graph part, and the tolerance and time budget it proposes, are not done.
 
 ## Steps
 
