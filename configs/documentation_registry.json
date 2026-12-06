@@ -1818,6 +1818,11 @@
       "class": "draft",
       "recorded": "2026-12-06",
       "what": "what the v5 data-layer rebuild still waits on from the owner after the sweep and the engineering of 6 December 2026: the go-ahead to start the rebuild job and the two robots questions starting it answers, the held branches, decision 9.151 (3)'s counting rules and unread pages, the item 37 dry run and BRENDA's graph; the choices the day's work made, for information; and the other open questions the sweep found, each pointing to where it is written"
+    },
+    "docs/records/2026-12/decision_9_112_text_moved_2026-12-06.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "what": "the paragraph of decision 9.112 moved verbatim out of the row on 6 December 2026 when the row reached its length ceiling (the owner: \"record\"): the Fable reading of 5 November 2026 of the mixed-cation reversal potentials, the proposed weight for a mixed pore, the corrections before the build and the two single-ion findings"
     }
   }
 }

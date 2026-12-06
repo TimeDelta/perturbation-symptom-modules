@@ -515,7 +515,9 @@ Both are unread placeholders flagged as such in the script; the report used the 
 ### 2. Reconciliation table
 
 Weights are the proposed mixed-pore weight, the chord-conductance sum times the absolute driving force over
-g_total, in mV, at the constants above. "script" = the 5 November script's value, "row" = the value in row 9.112.
+g_total, in mV, at the constants above. "script" = the 5 November script's value, "row" = the value in row 9.112's
+reading of 5 November 2026, which moved on 6 December 2026, for length, to
+`docs/records/2026-12/decision_9_112_text_moved_2026-12-06.md`.
 
 | channel | script value | report / row value | reconciled value | source quote and where read | reason for the difference |
 | --- | --- | --- | --- | --- | --- |
