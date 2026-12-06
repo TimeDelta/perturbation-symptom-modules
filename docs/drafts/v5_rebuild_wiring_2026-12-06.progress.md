@@ -251,3 +251,13 @@
   for word; nothing on rule 14. `check_decision_status.py --set 9.92 owner ...` with the build clause updated, class
   kept. tests/test_decision_log_integrity.py + test_decision_status_current.py: 18 passed. Commit ec146bff.
 - The cell names 7c203575 and 169bc642; a landing rebase changes both, and the cell must then follow.
+
+## Round 2, final run (6 December 2026)
+
+- tests/test_documentation_process.py, test_decision_log_integrity.py, test_decision_status_current.py,
+  test_check_rebuild_inputs.py, test_label_negative_sources.py, test_report_build_exclusions.py,
+  test_clinical_trial_outcomes.py, test_registration_matches_the_code.py, test_open_targets_reaches_the_rebuild.py at
+  a9593f1c: 234 passed, 3 failed, all pages not regenerated here: test_the_decision_history_is_current,
+  test_the_status_page_and_the_readme_block_are_current (docs/status.md, docs/README.md) and
+  test_the_file_index_is_current. tests/test_study_sheet_diagrams_current.py: 2 failed (d282955a-f81a, 64d7b2e6-81e2,
+  both on file:scripts/rebuild_data_layer.sh alone), 60 passed; not re-stamped, as instructed.
