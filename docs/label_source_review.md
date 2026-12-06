@@ -2332,6 +2332,21 @@ a `changes_ion_pool` edge**: the same transport reaction tells `VM_c` directly a
 computed potential the direct edge is redundant, because the reaction moves the ion and the ions set the potential.
 That deletes 405 edges and the 405-way mean of 22.3 with them.
 
+**Added 6 December 2026 (decision 9.112).** The premise of the paragraph above, that "the direct edge is redundant"
+under a computed potential, is wrong as written, and row 9.112 names this passage as one of the two places that asserted
+it without testing it. Decision 9.112 found on 4 November 2026 that the pool route into `VM_c` carries the opposite of
+the electrical sign for nearly every charge-moving reaction: on its recount on the graph of that day, 376 of the 382
+reactions that reach a driving-force pool with both signs nonzero. The build that deletes the reaction edges,
+`computed_from_the_pools` (decision 9.87, amendment item 35), is unchanged and is still the registered
+`membrane_potential_build`. What is built in answer is the `pores_and_clamped_pools` build of
+`mechanistic_pathway_learning/graph/reactome_import.py` (amendment item 37): each conductive pore reaches `VM_c` through
+its own `driving_force` conductance edge, the cytosolic pool edges carry the pump-clamped sensitivities
+(`clamped_pool_edge_weights` in `mechanistic_pathway_learning/graph/membrane_potential.py`, decision 9.129 (1)), and,
+since 6 December 2026, each pore's ions are turned to the direction they flow at rest, sign(z_i (V_rest - E_i))
+(`pore_ion_flux_sign`; construction (c) of 9.112, as corrected by 9.129 (iii)); before that date this build, like every
+other, loaded a pore's pools in the direction its source writes. It takes effect only once the registered build is
+switched to `pores_and_clamped_pools`, which row 9.112 holds open, and the graph is rebuilt.
+
 The other 8 reactions that change an ion pool and not the potential are chloride co-transporters and neurotransmitter
 symporters, which carry no net charge, so their having no voltage edge is correct and is a small check that the
 existing wiring is sane.
