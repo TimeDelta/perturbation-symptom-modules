@@ -118,9 +118,18 @@ HUMAN_GEM_CATALYSIS_REMOVED = {
 #   here; CHRNB1 is a member of no entity (docs/item37_rulings_draft_2026-11-13.md, appendix).
 # - 37a (v): TRPC4AP, "a scaffold rather than a pore subunit", leaves the TRP set (the owner, on the proposal that
 #   removed it: "that makes way more sense for c. confirm c split."), and TRPV5 and TRPV6 stay out of it "until a
-#   pass shows one of them on a central cell class" (the owner, 20 November 2026: "Yea"; the draft, section 5). The
-#   repository records these rulings and their grounds but not the sources read for them, so these three rows rest
-#   on the rulings and are owed to a Fable check.
+#   pass shows one of them on a central cell class" (the owner, 20 November 2026: "Yea"; the draft, section 5). A
+#   Fable pass of 27 November 2026 read sources for these rows and an independent Fable check of 28 November 2026
+#   checked it (docs/records/2026-11/item37a_pass_check_2026-11-28.md; the pass's quotations are in its values table
+#   under data/raw/, which git does not track). TRPC4AP's row rests on UniProt Q8TEL6, and the check found its
+#   quotation in the saved copy and the row holding (section 3, row 13). For TRPV5 and TRPV6 the two found rodent
+#   evidence, and it splits (sections 1, 5 and 8): TRPV5 has one laboratory for it in brain (Kumar et al. 2017 in
+#   rat and 2018 in mouse) and one that did not detect it in mouse olfactory bulb (Dong et al. 2012); TRPV6 has two
+#   laboratories in mouse hippocampus (Kumar et al. 2017, Jeong et al. 2024), neither with a recorded current, and
+#   Dong et al. 2012 found its mRNA in bulb tissue but in none of three identified bulb neuron types; neither has
+#   human tissue. Whether that meets 37a (v) is the owner's question (section 8, question 3), so both stay out as
+#   ruled. Until 6 December 2026 this comment said the three rows rested on the rulings alone and were owed to a
+#   Fable check.
 # The importer raises when the release it reads does not give an entity a member named here, so a release that
 # renumbers or regroups these entities stops the build instead of leaving a subunit in place, and every gene keeps
 # its gene node and its other edges. The table is applied under every --membrane-potential build, so these removals
@@ -139,11 +148,20 @@ REACTOME_ENTITY_MEMBERS_REMOVED = {
                        "(amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the "
                        "Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)"
        for gene, entities in NEURONAL_ENTITIES_HOLDING_A_MUSCLE_NICOTINIC_SUBUNIT.items() for entity in entities},
-    ("TRPC4AP", "RCTE_3295582"): "a scaffold rather than a pore subunit (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, "
-                                 "section 5, which records the ruling and no source read for it)",
-    **{(gene, "RCTE_3295582"): "no pass has shown it on a central cell class, and it stays out until one does (amendment item 37a (v); "
-                               "docs/item37_rulings_draft_2026-11-13.md, section 5, which records the ruling and no source read for it)"
-       for gene in ("TRPV5", "TRPV6")},
+    ("TRPC4AP", "RCTE_3295582"): "a scaffold rather than a pore subunit (amendment item 37a (v); the ruling in "
+                                 "docs/item37_rulings_draft_2026-11-13.md, section 5; its source, UniProt Q8TEL6, found to hold by the Fable "
+                                 "check of 28 November 2026, docs/records/2026-11/item37a_pass_check_2026-11-28.md, section 3, row 13)",
+    ("TRPV5", "RCTE_3295582"): "out until a pass shows it on a central cell class (amendment item 37a (v); the ruling in "
+                               "docs/item37_rulings_draft_2026-11-13.md, section 5). Fable passes of 27 and 28 November 2026 found rodent "
+                               "evidence that splits: one laboratory for it in rat and mouse brain, one not detecting it in mouse olfactory "
+                               "bulb, no recorded current and no human tissue. Whether that meets 37a (v) is the owner's question, so it "
+                               "stays out as ruled (docs/records/2026-11/item37a_pass_check_2026-11-28.md, sections 1, 5 and 8)",
+    ("TRPV6", "RCTE_3295582"): "out until a pass shows it on a central cell class (amendment item 37a (v); the ruling in "
+                               "docs/item37_rulings_draft_2026-11-13.md, section 5). Fable passes of 27 and 28 November 2026 found rodent "
+                               "evidence: two laboratories in mouse hippocampus, neither with a recorded current, one finding its mRNA in "
+                               "mouse olfactory bulb tissue but in none of three identified bulb neuron types, and no human tissue. Whether "
+                               "that meets 37a (v) is the owner's question, so it stays out as ruled "
+                               "(docs/records/2026-11/item37a_pass_check_2026-11-28.md, sections 1, 5 and 8)",
 }
 # The charge guard the owner approved on 14 October 2026 ("good call on prophylactically changing the mapper to
 # ChEBl term Reactome names"). It turned out to be the substantive fix rather than a precaution, because NEITHER
