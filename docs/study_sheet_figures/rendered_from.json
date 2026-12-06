@@ -7,9 +7,9 @@
   },
   "01b_pipeline_as_decided": {
     "widget": "64d7b2e6-81e2",
-    "source_sha256": "f6f13b8ae7a503b8f699b6004baeb55c36ca83c9154c74c89b6370dad1b3ca12",
-    "png_sha256": "41723c2015e5ef20e0bec71d028f490f77478af0b44bbdd2f4db3bc59176d7e6",
-    "rendered": "2026-12-05"
+    "source_sha256": "b321a8a684c6bc3f22cd202bb6e1943b934eed90339774c83688bc713e380494",
+    "png_sha256": "e4fe39e8e78cfef8e36b2d8afae4baa45f81ef9837b81fe39675354ea195d575",
+    "rendered": "2026-12-06"
   },
   "02_fit_and_test": {
     "widget": "2d0e94ac-2bbc",
@@ -25,9 +25,9 @@
   },
   "04_graph_as_decided": {
     "widget": "236f9823-56fb",
-    "source_sha256": "e8a2e8be3d31ff3ae4f416245f1e4cdf9a4721ec8ae5f2552b128963d3343cda",
-    "png_sha256": "6a8d576028426dec590411697895d55aa58444f6e6e0b6e457096feae3cb8d9f",
-    "rendered": "2026-12-05"
+    "source_sha256": "5992c24fde9dbafe7411524932ee2a0769b28cdda71abffe363e44073a60dc14",
+    "png_sha256": "a39b39a5fd62543cd30efb23c088523fa86c99a9c8f8a8b0cb4d2d1aebbb72e1",
+    "rendered": "2026-12-06"
   },
   "04b_drug_exposure_as_decided": {
     "widget": "a644aab5-1739",

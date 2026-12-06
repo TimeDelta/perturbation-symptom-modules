@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 233, 6 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 242, 6 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Oct 25, 2026 · @Bryan Nova
 
@@ -8,11 +8,11 @@ Oct 25, 2026 · @Bryan Nova
 
 The project propagates gene and drug perturbations through a signed physiology graph (about 50,000 nodes and 270,000 edges) to a steady state (as built, the fixed point of a damped linear operator; as decided in amendment items 37f and 40, the steady states of a saturating update solved from rest as the exposure rises), then scores the predicted symptoms against public labels; its purpose is the basis for a data-defined psychiatric nosology. Work is pushed straight to `main` with no pull requests, and one model is tested. What is current, among it the registered rules and the decisions waiting on you, is in `docs/status.md`.
 
-Of the decisions waiting on you (60 of the 128 open on 2 December 2026, by `docs/status.md`), these gate the most work, judged from what each row says must come before the rebuild, the head build or the lockbox draw, and from how many other open rows wait on it. Suggested order: 9.132's rules first, since nothing on the rebuild path moves without them, then 9.155, then 9.90.
+Of the decisions waiting on you (63 of the 131 open on 6 December 2026, by `docs/status.md`), these gate the most work, judged from what each row says must come before the rebuild, the head build or the lockbox draw, and from how many other open rows wait on it. Suggested order: 9.155 first, since the rebuild starts once the held branches have landed and one of them waits on 9.155's (15) and per-type file, then 9.158, whose amendment is owed before the lockbox draw.
 
 - [ ] **Rebuild · 9.132, item 37's one open `[R n]` rule** (`[R 8]`)**.** Only you fill it; `[R 1]` became a line in `CLAUDE.md` on 2 December, you ruled `[R 2]`, `[R 3]`, `[R 4]` and `[R 6]` on 3 December, item 40 answered `[R 5]` and `[R 7]` was withdrawn. The 19 `[P n]` values a session owes come after it.
 - [ ] **Rebuild · 9.155, how the atlas-derived classes of (15) are put on HPA's scale,** whether HPA's per-cluster file becomes a build input, and which per-type file is pinned (`docs/drafts/hpa_cluster_type_mapping_2026-11-28.md`, section 6). The cell classes of the 48 HPA cluster types, Question A and B1 to B9, were ruled on 3 and 4 December.
-- [ ] **Rebuild · 9.81, the per-edge normalisation and the definition of count 3.** Five open rows wait on it (9.68, 9.83, 9.97, 9.108 and 9.110), more than on any other.
+- [ ] **Rebuild · 9.81, the per-edge normalisation and the definition of count 3.** No other open row says it waits on either question, though eight name 9.81 (9.68, 9.83, 9.97, 9.108, 9.110, 9.118, 9.153 and 9.157).
 - [ ] **Rebuild · 9.80, options (a) to (c) for secondary against primary coupling.** Four rows wait on it (9.12, 9.15, 9.86 and 9.97).
 - [ ] **Rebuild · 9.154, the grouping rule `[R 9]`,** and whether it becomes an amendment of item 37g.
 - [ ] **Rebuild · 9.135, whether a pH optimum fixed at the resting pH is a defect.** If it is, per-enzyme optima are owed before that part is built.
@@ -24,7 +24,7 @@ Of the decisions waiting on you (60 of the 128 open on 2 December 2026, by `docs
 - [ ] **Quick · 6.1, the CTD notice,** drafted for you to send; CTD's terms ask for it.
 - [ ] **One physical action.** Keep a copy of the four GEO GSE100472 files outside the container; no session can refetch them.
 
-The cheapest experiment nobody has run is **R0**, the rate-invariance check: minutes on a CPU, no training and no new labels (`readout_and_timescales_2026-10-24.md`, section 5).
+The cheapest experiment nobody has run is **R0**, the rate-invariance check: minutes on a CPU, no training and no new labels (`docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md`, section 5).
 
 ## The pipeline
 
@@ -285,9 +285,9 @@ One registered piece does not act: the pH ceiling is inert because no trainer ca
 
 In ten days the project went from draft pull requests awaiting review to one registered model on `main`, with no pull requests left open.
 
-![session notes of 17, 21, 24 and 25 October 2026 and the git log of main](study_sheet_figures/16_timeline.png)
+![session notes of 17, 21, 24 and 25 October 2026 (Project notes deleted on 27 October 2026) and the git log of main](study_sheet_figures/16_timeline.png)
 
-*session notes of 17, 21, 24 and 25 October 2026 and the git log of main*
+*session notes of 17, 21, 24 and 25 October 2026 (Project notes deleted on 27 October 2026) and the git log of main*
 
 Two rules changed how work happens: since 24 October work is pushed to `main` once the full suite passes, and since 25 October research runs on Fable only, with engineering on any model.
 
@@ -295,15 +295,15 @@ Two rules changed how work happens: since 24 October work is pushed to `main` on
 
 The v5 label table holds 2,705 perturbations by 39 symptoms; 4,446 positives are kept and 70 pairs are evidenced negatives. Every count here comes from the 22 October build, which was lost with its container, so treat them as approximate until the rebuild.
 
-![session_2026-10-22_to_24.md, label table better_v2_full_v5_placebo_negative, 22 Oct v5 build (lost)](study_sheet_figures/17_v5_labels.png)
+![session_2026-10-22_to_24.md (Project note deleted on 27 Oct 2026; docs/development_sessions.md lists the transcript that holds it), label table better_v2_full_v5_placebo_negative, 22 Oct v5 build (lost)](study_sheet_figures/17_v5_labels.png)
 
-*session_2026-10-22_to_24.md, label table better_v2_full_v5_placebo_negative, 22 Oct v5 build (lost)*
+*session_2026-10-22_to_24.md (Project note deleted on 27 Oct 2026; docs/development_sessions.md lists the transcript that holds it), label table better_v2_full_v5_placebo_negative, 22 Oct v5 build (lost)*
 
 Soft reports are priors, never labels. Their absences are dominated by one species, which matters because 9.94 calibrates mouse on its own fit (139 positive and 2,848 negative cells) and pools fly, rat and zebrafish with the human cells.
 
-![session_2026-10-22_to_24.md, soft absence reports on the 22 Oct v5 build (lost)](study_sheet_figures/18_soft_absences.png)
+![session_2026-10-22_to_24.md (Project note deleted on 27 Oct 2026; docs/development_sessions.md lists the transcript that holds it), soft absence reports on the 22 Oct v5 build (lost)](study_sheet_figures/18_soft_absences.png)
 
-*session_2026-10-22_to_24.md, soft absence reports on the 22 Oct v5 build (lost)*
+*session_2026-10-22_to_24.md (Project note deleted on 27 Oct 2026; docs/development_sessions.md lists the transcript that holds it), soft absence reports on the 22 Oct v5 build (lost)*
 
 Edges carry their own negatives: HuRI tested-not-detected on 5,218 `binds` edges, Perturb-seq no response on 13,900 (143 with the edge's sign, 171 against), ChEMBL 96 negative against 400 positive, GO NOT on 127 and IntAct on 16. Negatome contributes none; you stated on 24 October that its data is not available.
 
@@ -311,11 +311,11 @@ Edges carry their own negatives: HuRI tested-not-detected on 5,218 `binds` edges
 
 Three paths need a rebuilt v5 graph, so ordering them saves work: if the cyclase correction lands before the rebuild, one rebuild serves the cyclase sweep, the lockbox work and the steady-state tests.
 
-![handoff_g_alpha_cyclase_2026-10-25.md, handoff_v5_session_2026-10-24.md, readout_and_timescales_2026-10-24.md](study_sheet_figures/19_critical_paths.png)
+![handoff_g_alpha_cyclase_2026-10-25.md, handoff_v5_session_2026-10-24.md, readout_and_timescales_2026-10-24.md (Project notes deleted on 27 Oct 2026; docs/development_sessions.md lists the transcripts that hold the two handoffs)](study_sheet_figures/19_critical_paths.png)
 
-*handoff_g_alpha_cyclase_2026-10-25.md, handoff_v5_session_2026-10-24.md, readout_and_timescales_2026-10-24.md*
+*handoff_g_alpha_cyclase_2026-10-25.md, handoff_v5_session_2026-10-24.md, readout_and_timescales_2026-10-24.md (Project notes deleted on 27 Oct 2026; docs/development_sessions.md lists the transcripts that hold the two handoffs)*
 
-The order is my suggestion, not a ruling: the handoffs list the rebuild separately under each path. Two traps apply whatever the order. `scripts/rebuild_data_layer.sh` skips every step whose output exists, so it must build into an empty directory. In the coupling sweep, unsigned `binds` must stay at gain 0, because a negative base logit through 0.9 tanh reverses signs across the graph.
+The order is my suggestion, not a ruling: the handoffs of 24 and 25 October 2026 (Project notes deleted on 27 October 2026) listed the rebuild separately under each path. Two traps apply whatever the order. `scripts/rebuild_data_layer.sh` skips every step whose output exists, so it must build into an empty directory. In the coupling sweep, unsigned `binds` must stay at gain 0, because a negative base logit through 0.9 tanh reverses signs across the graph.
 
 After the sweep, 9.80 has four options, from a zero-parameter cap of the secondary gain at the primary gain to 668 per-edge strengths on both coupling types. Your scope of 24 October: "I don’t need full per edge coupling strengths though, just on certain relation types, right?"
 
@@ -325,10 +325,10 @@ Five items need a human: two are files to keep or open, one is a licence check a
 
 | Item | Why only you | Blocks | Note |
 | --- | --- | --- | --- |
-| Keep a copy of GEO GSE100472 (four files, 6.1 MB) outside the container | NCBI refuses automated readers | pineal class of 9.76 on every rebuild | `session_2026-10-20_to_21.md` |
+| Keep a copy of GEO GSE100472 (four files, 6.1 MB) outside the container | NCBI refuses automated readers | pineal class of 9.76 on every rebuild | `docs/data_sources.md`, the GSE100472 row |
 | Open Zou et al. 2025, AAPS J, and its 2026 correction | not open access | the only paper covering this project's drug classes for Kp,uu,brain | [doi](https://doi.org/10.1208/s12248-025-01035-8), [correction](https://doi.org/10.1208/s12248-026-01256-5) |
-| Open RGD's citing page | robots-blocked for the reader | 9.94 item 6, the rat licence | https://rgd.mcw.edu/wg/citing-rgd/ |
-| Rule on WormBase read through EBI's mirror | CLAUDE.md forbids mirrors | worm classes (off by default) | 9.94 item 1 |
+| Open RGD's citing page | robots-blocked for the reader | 9.94, the rat licence | https://rgd.mcw.edu/wg/citing-rgd/ |
+| Rule on WormBase read through EBI's mirror | CLAUDE.md forbids mirrors | worm classes (off by default) | 9.94, source (5) |
 | Lockbox go-ahead | your rule: "Don't finalize the lockbox until I've given the go ahead" | 1.1, after 1.2 | do not run `draw_lockbox.py` before it |
 
 The Siletti cluster aggregate (294 MB) has a fetch line, but it points at a Dropbox address that may rot; keeping a copy is cheap insurance.
@@ -374,7 +374,7 @@ Eight cases need a nonlinearity; the in-loop aggregators stay safe only because 
 | 3 | Complex members: all needed or any one | 542 conjunctions, 238 disjunctions, not told apart | **Needed once marked.** An all-members complex is a minimum and an any-member one a maximum; a weighted sum is neither. The message-passing encoder already uses `conjunction_aggregation = "minimum"`, and the review calls the gap "a live difference between the two registered encoders". The data step comes first: the graph does not yet mark which entities are conjunctions. |
 | 4 | Receptor adaptation | not represented anywhere | **Partly.** Desensitisation scales a receptor's gain by its own occupancy, a product of states. But a linear negative-feedback loop already gives partial adaptation, and integral feedback gives perfect adaptation: "integral control in some form is necessary for a robust implementation of perfect adaptation" ([Yi et al. 2000](https://doi.org/10.1073/pnas.97.9.4649)). Review section 11 calls adaptation "the largest unrepresented piece of pharmacology in the study". |
 | 5 | Knockout against inhibitor (no occupancy) | 154 of 222 drugs carry total input 1 | **Weak for propagation.** Occupancy C / (C + K) saturates in concentration, but each drug enters at one therapeutic concentration, so occupancy can be a per-drug input weight computed before the loop. The fault is in the input: 154 of 222 drugs enter at 1, the size of a complete knockout or full activation, whatever their dose. |
-| 6 | Compartment pH ceiling | registered but inert | **Conditional.** pH is the log of \[H+\], and the registered form ΔpH = −log10(1 + s × deviation) is nonlinear; item 22b exists because it broke evenness. It needs to be inside the loop only if pH feeds back on other nodes, such as lysosomal enzymes. At cytosolic H+ the settled field is of order 1e-11, so the case may be moot (inventory open question 3). Ruled since: inside the loop (item 37f, part 6; not built). |
+| 6 | Compartment pH ceiling | registered but inert | **Conditional.** pH is the log of \[H+\], and the registered form ΔpH = −log10(1 + s × deviation) is nonlinear; item 22b exists because it broke evenness. It needs to be inside the loop only if pH feeds back on other nodes, such as lysosomal enzymes. At cytosolic H+ the settled field is of order 1e-11, so the case may be moot (`docs/nonlinearity_inventory.md`, section 8, question 3). Ruled since: inside the loop (item 37f, part 6; not built). |
 | 7 | Dosage asymmetry | every gene perturbation | **Strongest.** Loss saturates at zero activity and gain does not, while the linear response is odd by construction. Item 37f registers a floor at −1 for every node (not built), which breaks the mirror on the loss side. Human genetics is not symmetric: according to PubMed, Collins et al. 2022 identify "2,987 haploinsufficient and 1,559 triplosensitive genes", 648 of them uniquely triplosensitive ([doi](https://doi.org/10.1016/j.cell.2022.06.036)), and MECP2 duplication overlaps Rett syndrome rather than mirroring it ([Ramocki et al. 2010](https://doi.org/10.1002/ajmg.a.33184)). |
 | 8 | Multistability, hysteresis, oscillation | excluded by the contraction bound as built; item 37f removes the gain clamp (not built) | **Needed if the labels depend on it.** A linear system has one fixed point or a continuum and no isolated limit cycle, so bistable switches and the circadian clock cannot be represented. That is the built encoder. As decided (items 37f and 40, not built), the update saturates, so a switch can hold two steady states; the prediction follows the one reached from rest as the exposure rises, a fold jump carries it to the other, and a sustained oscillation is read at its centre. Clock edges exist in CollecTRI. Whether any label depends on these dynamics is unmeasured. |
 
@@ -400,27 +400,27 @@ Seven statements made in earlier sessions were later shown wrong; if you see the
 
 | Stale | Correct | Source |
 | --- | --- | --- |
-| Sign check 0.615 against 0.806 | **0.593 over 83% of pairs against a 0.757 majority** at convergence; 0.615 was an 8-round transient over 59% of pairs | `readout_and_timescales_2026-10-24.md` section 2 |
-| Heterogeneous relaxation rates break the zero-row-sum cancellations | They cannot; rates drop out of the fixed point under dimensionless couplings | same, section 1 |
-| "HPA ranks the classes opposite to mouse" | Aggregation artifact (per-gene maximum over cluster types); per cluster type HPA follows the mouse direction | `session_2026-10-22_to_24.md` |
-| Kalvass et al. 2007 still not retrievable | You supplied it on 15 October 2026 (9.41) | `README.md` of the notes |
+| Sign check 0.615 against 0.806 | **0.593 over 83% of pairs against a 0.757 majority** at convergence; 0.615 was an 8-round transient over 59% of pairs | `docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md` section 1.4 |
+| Heterogeneous relaxation rates break the zero-row-sum cancellations | They cannot; rates drop out of the fixed point under dimensionless couplings | same, sections 2.4 and 2.5 |
+| "HPA ranks the classes opposite to mouse" | Aggregation artifact (per-gene maximum over cluster types); per cluster type HPA follows the mouse direction | `docs/development_sessions.md`, session of 22 to 24 October 2026 |
+| Kalvass et al. 2007 still not retrievable | You supplied it on 15 October 2026 (9.41) | `docs/development_sessions.md`, clean-up session of 25 to 27 October 2026 |
 | Section 30.6 filter widening waits on a ruling | You accepted it on 12 October 2026 (89 to 94 drugs) | same |
-| Message-passing encoder has a softmax mixture | `softmax_mixture` lives in the linear encoder's `CrossRelationAggregator` | `nonlinearity_inventory_2026-10-21.md` section 2 |
+| Message-passing encoder has a softmax mixture | `softmax_mixture` lives in the linear encoder's `CrossRelationAggregator` | `docs/nonlinearity_inventory.md` sections 2 and 3 |
 | Fenckova et al. 2019 "all rights reserved" | CC BY-NC-ND 4.0, read on the version of record | commit `77b87fa` |
 
-One interpretive point travels with the Fagerholm exclusion: the preprint's author blames the noisy **human** measurements for the rat-to-human R² of 0.01, not the rat values, while the repository read it the other way. His conclusion: "available human Kp,uu,brain-data are too uncertain to be applicable for validation" (`fagerholm_exclusion_2026-10-25.md` section 3).
+One interpretive point travels with the Fagerholm exclusion: the preprint's author blames the noisy **human** measurements for the rat-to-human R² of 0.01, not the rat values, while the repository read it the other way. His conclusion: "available human Kp,uu,brain-data are too uncertain to be applicable for validation" (`docs/label_source_review.md` section 38).
 
 ## Critique: where the project is weakest
 
 The largest risk is not a missing feature: at convergence the graph's signs predict symptom direction worse than always guessing the majority sign (0.593 against 0.757). Until R1 or R5 moves that number, the operator has not yet shown it carries sign information the labels can see.
 
 1. **No current graph exists.** The only data release is v0.4 (33,964 nodes), which you called outdated on 20 October. The name `graph_full_neuronal_split_binders_drugs_v5` covers two builds, and the 22 October build that every v5 count rests on was lost with its container, from an unrecorded commit. Every number in the label section below is unreproducible until the rebuild.
-2. **Mirror symmetry is a nosology problem, not only a physiology one.** The linear operator makes a gain of dosage the exact opposite of a loss (inventory case 7). Clinical genetics does not behave that way. According to PubMed, MECP2 duplication in males causes hypotonia, severe intellectual disability, autistic features, epilepsy and regression ([Ramocki et al. 2010](https://doi.org/10.1002/ajmg.a.33184)), which overlaps loss-of-function Rett syndrome rather than mirroring it. A nosology built on the registered operator would place such pairs on opposite sides by construction. Whether items 20 and 22 keep the mirror property is still open (inventory open question 4).
+2. **Mirror symmetry is a nosology problem, not only a physiology one.** The linear operator makes a gain of dosage the exact opposite of a loss (case 7 of `docs/nonlinearity_inventory.md`). Clinical genetics does not behave that way. According to PubMed, MECP2 duplication in males causes hypotonia, severe intellectual disability, autistic features, epilepsy and regression ([Ramocki et al. 2010](https://doi.org/10.1002/ajmg.a.33184)), which overlaps loss-of-function Rett syndrome rather than mirroring it. A nosology built on the registered operator would place such pairs on opposite sides by construction. Whether items 20 and 22 keep the mirror property is still open (inventory open question 4).
 3. **The cyclase error is probably not unique.** All nine adenylyl cyclases received the same five inhibitory Gi/o edges, although at least ADCY2, 4, 7, 3, 8 and 9 are reported Gi-insensitive in the 24 October table, which still awaits its Fable recheck. A uniform pattern across isoforms looks like family-level filling; #11 brought whole HGNC G-alpha families into the 9.23 filter, and 9.22 asks the receptor-side version of the same question. Expect the same class of error wherever an effector family was filled in uniformly.
 4. **Negative evidence is thin where it counts.** Of the 105,495 pairs on v5 (2,705 perturbations × 39 symptoms), 70 are evidenced negatives (drugs never above placebo), against 4,446 kept positives. The positive-unlabelled likelihood handlesk this honestly, but per-source reliability measured on negatives (your stated preference, 22 October) has little to be measured on.
 5. **Exposure rests mostly on rodents.** Kp,uu,brain exists for 94 of 222 drugs and is human for 13. Any occupancy or exposure layer inherits that.
 6. **The 8.2% binds-edge precision depends on an open assumption.** It is measured against HuRI, whose sensitivity (2% or 14.1%) is still undecided in 9.91; quote the two together.
-7. **The decision log grows faster than it closes.** 90 open against 60 closed, with 80 waiting on you. The inventory note itself warns that some recurring problems are "partly the same analysis being re-derived". A tag in `docs/open_decisions.md` that separates *gates work* from *record only* would cut the list you need to hold in mind to a handful.
+7. **The decision log grows faster than it closes.** 90 open against 60 closed, with 80 waiting on you. The nonlinearity inventory itself warns that "the sense that the problem keeps coming back is partly the same analysis being made again" (`docs/nonlinearity_inventory.md`, section 1). A tag in `docs/open_decisions.md` that separates *gates work* from *record only* would cut the list you need to hold in mind to a handful.
 
 ## Parked ideas and sources
 
@@ -430,7 +430,7 @@ Three ideas are parked behind the qualifying exam and none is started (`explorat
 | --- | --- | --- |
 | Sensitivity-matrix rank | Rank of label sensitivities to the 3,795 sign-disputed edges bounds how many independent questions the branch multiverse holds | one adjoint solve per labelled outcome on the linear encoder |
 | Larger CollecTRI recuration | 11 decidable pairs give a posterior of roughly 0.35 to 0.85 for the stored sign | a larger seeded sample |
-| Protein electrostatics | Maps onto inventory cases 1, 2, 4, 5 and 8; the graph has no rate constants, so no clock to read from | a structure-based affinity prior on `binds` edges |
+| Protein electrostatics | Maps onto cases 1, 2, 4, 5 and 8 of `docs/nonlinearity_inventory.md`; the graph has no rate constants, so no clock to read from | a structure-based affinity prior on `binds` edges |
 
 The PK layer is decided in outline: no QSAR for half-life (172 of 222 drugs already covered, and 97 sit inside the Obach training set), extract FDA label PK instead, and treat Kp,uu,brain as the binding constraint.
 

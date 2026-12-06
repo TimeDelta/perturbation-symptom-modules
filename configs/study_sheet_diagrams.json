@@ -109,7 +109,8 @@
           "mechanistic_pathway_learning/graph/drug_entry_nodes.py",
           "configs/neomorphic_alleles.csv",
           "mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py",
-          "mechanistic_pathway_learning/graph/membrane_potential.py"
+          "mechanistic_pathway_learning/graph/membrane_potential.py",
+          "experiments/build_neuronal_graph_variant.py"
         ],
         "items": [
           "37i",
@@ -130,14 +131,15 @@
         "file:mechanistic_pathway_learning/graph/drug_entry_nodes.py": "c0b9a130c76c017b5e42ee67afeac3b5e1437b7461e17ccae2d4e0bf9badba96",
         "file:configs/neomorphic_alleles.csv": "dfa3bf20dbae061d4a788364ddf199f10c83820022f3af062c4ce63718e4effb",
         "file:mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py": "0409c5bc91200e8333c2086978510bb030a8c82bc9e82aa193f02138a2b40695",
-        "file:mechanistic_pathway_learning/graph/membrane_potential.py": "090275419ea184bcedd830a18bb1d29155bc96730608d1f9446d3c28e8bacadb"
+        "file:mechanistic_pathway_learning/graph/membrane_potential.py": "090275419ea184bcedd830a18bb1d29155bc96730608d1f9446d3c28e8bacadb",
+        "file:experiments/build_neuronal_graph_variant.py": "4470493ca1f6ccec389b197ab5623055d0f3405be452f4f8edd0ad1b14600634"
       },
       "checked": "2026-12-06",
-      "checked_at_commit": "501ceccd",
+      "checked_at_commit": "c5f81c79",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
-      "source_sha256": "e8a2e8be3d31ff3ae4f416245f1e4cdf9a4721ec8ae5f2552b128963d3343cda",
-      "revision": 232
+      "source_sha256": "5992c24fde9dbafe7411524932ee2a0769b28cdda71abffe363e44073a60dc14",
+      "revision": 242
     },
     "081c3c6e-6907": {
       "title": "The encoder settles one linear field, then scales it",
@@ -681,7 +683,8 @@
           "mechanistic_pathway_learning/models/linear_response_encoder.py",
           "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
           "experiments/score_confirmatory.py",
-          "configs/registered_rules.json"
+          "configs/registered_rules.json",
+          "experiments/build_neuronal_graph_variant.py"
         ],
         "items": [
           "37e",
@@ -725,13 +728,14 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
-        "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
+        "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df",
+        "file:experiments/build_neuronal_graph_variant.py": "4470493ca1f6ccec389b197ab5623055d0f3405be452f4f8edd0ad1b14600634"
       },
       "checked": "2026-12-06",
-      "checked_at_commit": "b7dd161e",
+      "checked_at_commit": "c5f81c79",
       "figure": "01b_pipeline_as_decided",
-      "source_sha256": "f6f13b8ae7a503b8f699b6004baeb55c36ca83c9154c74c89b6370dad1b3ca12",
-      "revision": 232
+      "source_sha256": "b321a8a684c6bc3f22cd202bb6e1943b934eed90339774c83688bc713e380494",
+      "revision": 242
     },
     "a2c305c9-428b": {
       "title": "Robustness and exploratory arms, as decided (9.122)",
