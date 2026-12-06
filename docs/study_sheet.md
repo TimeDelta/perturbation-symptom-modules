@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 232, 5 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 233, 6 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Oct 25, 2026 · @Bryan Nova
 
@@ -10,8 +10,8 @@ The project propagates gene and drug perturbations through a signed physiology g
 
 Of the decisions waiting on you (60 of the 128 open on 2 December 2026, by `docs/status.md`), these gate the most work, judged from what each row says must come before the rebuild, the head build or the lockbox draw, and from how many other open rows wait on it. Suggested order: 9.132's rules first, since nothing on the rebuild path moves without them, then 9.155, then 9.90.
 
-- [ ] **Rebuild · 9.132, item 37's five open `[R n]` rules** (`[R 2]`, `[R 3]`, `[R 4]`, `[R 6]` and `[R 8]`)**.** Only you fill them; `[R 1]` became a line in `CLAUDE.md` on 2 December, item 40 answered `[R 5]` and `[R 7]` was withdrawn. The largest single block; the 19 `[P n]` values a session owes come after them.
-- [ ] **Rebuild · 9.155, the cell class of the 48 HPA cluster types.** Question A and B1 to B9 in `docs/drafts/hpa_cluster_type_mapping_2026-11-28.md`, which the row says are owed before a rebuild.
+- [ ] **Rebuild · 9.132, item 37's one open `[R n]` rule** (`[R 8]`)**.** Only you fill it; `[R 1]` became a line in `CLAUDE.md` on 2 December, you ruled `[R 2]`, `[R 3]`, `[R 4]` and `[R 6]` on 3 December, item 40 answered `[R 5]` and `[R 7]` was withdrawn. The 19 `[P n]` values a session owes come after it.
+- [ ] **Rebuild · 9.155, how the atlas-derived classes of (15) are put on HPA's scale,** whether HPA's per-cluster file becomes a build input, and which per-type file is pinned (`docs/drafts/hpa_cluster_type_mapping_2026-11-28.md`, section 6). The cell classes of the 48 HPA cluster types, Question A and B1 to B9, were ruled on 3 and 4 December.
 - [ ] **Rebuild · 9.81, the per-edge normalisation and the definition of count 3.** Five open rows wait on it (9.68, 9.83, 9.97, 9.108 and 9.110), more than on any other.
 - [ ] **Rebuild · 9.80, options (a) to (c) for secondary against primary coupling.** Four rows wait on it (9.12, 9.15, 9.86 and 9.97).
 - [ ] **Rebuild · 9.154, the grouping rule `[R 9]`,** and whether it becomes an amendment of item 37g.
@@ -19,7 +19,7 @@ Of the decisions waiting on you (60 of the 128 open on 2 December 2026, by `docs
 - [ ] **Rebuild · 9.156, how the pineal class is read:** at the unbound plasma concentration, at the brain concentration as now, or between; and whether that is an amendment.
 - [ ] **Head · 9.90 (b) to (h), the positive-unlabelled likelihood,** which is both the training objective and the test's score: π₀, b for drug labels, the power for evidenced negatives, and whether a test is scored on f or on π·f.
 - [ ] **Head · 9.158's open items,** among them the profile's representation, X and the stability test of (12) and the seeds (the pruning was dropped on 4 December). 9.160: whether (7)'s remainder R is kept beside the price ruled on 4 December.
-- [ ] **Labels · 9.92, the evidenced-negative flags:** whether each goes on, the exclusion rule and the minimum ages. The rerun's evidenced-negatives arm bears on it.
+- [ ] **Labels · 9.92, what is left after the flags, the exclusion rule and the minimum ages were ruled on 4 December:** whether an extrapolated statin row may relabel that statin's own label positive, and whether a perturbation without a label-grade positive enters the perturbation set for its evidenced negatives. The rerun's evidenced-negatives arm bears on it.
 - [ ] **Labels · 9.124, the masking rule** for a drug whose label lists the condition it treats as an adverse event.
 - [ ] **Quick · 6.1, the CTD notice,** drafted for you to send; CTD's terms ask for it.
 - [ ] **One physical action.** Keep a copy of the four GEO GSE100472 files outside the container; no session can refetch them.
@@ -321,18 +321,14 @@ After the sweep, 9.80 has four options, from a zero-parameter cap of the seconda
 
 ## Things only you can do
 
-Nine items need a human: three are files to keep or open, three are licence or robots checks and three are rulings that unblock a source.
+Five items need a human: two are files to keep or open, one is a licence check and two are rulings.
 
 | Item | Why only you | Blocks | Note |
 | --- | --- | --- | --- |
 | Keep a copy of GEO GSE100472 (four files, 6.1 MB) outside the container | NCBI refuses automated readers | pineal class of 9.76 on every rebuild | `session_2026-10-20_to_21.md` |
-| Tick the licence on BRENDA's download page | a click-through licence | regenerating #14's BRENDA table (9.88) | `session_2026-10-22_to_24.md` |
 | Open Zou et al. 2025, AAPS J, and its 2026 correction | not open access | the only paper covering this project's drug classes for Kp,uu,brain | [doi](https://doi.org/10.1208/s12248-025-01035-8), [correction](https://doi.org/10.1208/s12248-026-01256-5) |
-| Open Dessauer et al. 2017, Pharmacol Rev 69:93 | PMC and the publisher blocked automated reading | step 1 of 9.97 if no other source covers every cyclase isoform | [doi](https://doi.org/10.1124/pr.116.013078) |
 | Open RGD's citing page | robots-blocked for the reader | 9.94 item 6, the rat licence | https://rgd.mcw.edu/wg/citing-rgd/ |
-| Rule on ClinicalTrials.gov's robots file, which disallows `/api/` | your call, as for EBI's FTP | the trial fetcher (API v2) | `session_2026-10-22_to_24.md` |
 | Rule on WormBase read through EBI's mirror | CLAUDE.md forbids mirrors | worm classes (off by default) | 9.94 item 1 |
-| Fagerholm: withdraw-and-record or delete | your plain-reading instruction meets the documentation rules | item 15's disclosure text | `fagerholm_exclusion_2026-10-25.md` |
 | Lockbox go-ahead | your rule: "Don't finalize the lockbox until I've given the go ahead" | 1.1, after 1.2 | do not run `draw_lockbox.py` before it |
 
 The Siletti cluster aggregate (294 MB) has a fetch line, but it points at a Dropbox address that may rot; keeping a copy is cheap insurance.
