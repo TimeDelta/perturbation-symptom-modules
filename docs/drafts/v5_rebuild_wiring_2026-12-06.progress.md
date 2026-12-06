@@ -278,3 +278,15 @@
   with class extrapolation, (d) the 0.5 fallback power, (e) the Fable search; build_label_selection.py lines 187 and 349
   call the frequency use "(b)".
 - Next: item 3 (brenda message, comment, test, and the job's delete stage, which its header ties to the message).
+- Items 2 and 3 done (commit 7ab3413f). The brenda message and its comment list the two expression tables; the v5 job's
+  stage 3 deletes them too (its header ties stage 3 to the message's list, so leaving them out of the job would have
+  made the header false), so its "earlier build" list names the v5 selections with their .summary.json files,
+  phenopacket_store_v5 and clinical_trial_outcomes only. Header (a): the markers' removal cites docs/job_harness.md's
+  "active" rule; (b): fetch_raw_sources.sh's page fetchers (SFARI Gene's gene list, ChEMBL's web service) run in every
+  stage (read: they do not skip on a held copy), the shared fetch steps on a fresh disk, iCite in stages 1 and 6, the
+  CELLxGENE files in stage 5. Verified the label selection writes `<output>.summary.json` (line 409) and the outcome
+  fetcher writes three files into data/processed/clinical_trial_outcomes. New helper test reads defaults written
+  `default=Path("data/processed/...")`; on origin/main's list and with the two tables removed it reports both
+  unlisted. Tests: test_check_rebuild_inputs, test_registration_matches_the_code, test_report_build_exclusions,
+  test_clinical_trial_outcomes, test_label_negative_sources: 150 passed. bash -n and DRY_RUN=1 pass.
+- Next: item 4 (the preflight's limit sentence).
