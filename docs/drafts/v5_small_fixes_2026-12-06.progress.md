@@ -251,4 +251,4 @@ Besides the above: `tests/test_study_sheet_diagrams_current.py`, `tests/test_dec
 2; its one 9.114 text stays true, and the landing session re-stamps it. The registry "what" of this log describes
 rounds 1 and 2 and not this round; the landing session may extend it. Not pushed.
 
-The hashes above are of the branch before it landed on main on 6 December 2026; on main they differ.
+At landing on main on 6 December 2026 the commits were replayed and the hashes above rewritten to the commits on main.

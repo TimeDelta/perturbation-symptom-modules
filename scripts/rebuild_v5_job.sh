@@ -5,7 +5,8 @@
 #                    graph on the committed BRENDA table, the v3 and v4 tables and drug graphs
 #   2. brenda        bash scripts/rebuild_data_layer.sh brenda: regenerates configs/brenda_metabolite_enzyme_regulation.csv
 #                    from the split graph stage 1 built (decision 9.88)
-#   3. delete        deletes the graphs built on the old table, and the per-node tables of those graphs (below)
+#   3. delete        deletes the graphs built on the old table, the per-node tables of those graphs and the two
+#                    expression tables built from them (below)
 #   4. graphs again  the graphs stage on the regenerated table
 #   5. descriptors   bash scripts/rebuild_data_layer.sh descriptors: node descriptors and cell-class weights
 #   6. fine          bash scripts/rebuild_data_layer.sh fine: the v5 tables on the fine constructs, once
