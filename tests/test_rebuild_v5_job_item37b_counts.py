@@ -3,8 +3,9 @@ after stage 1 and before stage 3 deletes the stage-1 graphs (the owner, 7 Decemb
 
 The job is run in a sandbox: a temporary directory laid out as the repository, holding copies of the two scripts, a
 stub scripts/rebuild_data_layer.sh that writes empty graph directories and logs each stage it is asked for, and a stub
-experiments/compare_expression_rebuild.py that logs each graph it is asked to compare. So the order of the stages and of
-the count step, the skip without a before build and the job going on after a failed count are checked without a build.
+experiments/compare_expression_rebuild.py that logs each graph it is asked to compare and records the two directories it
+was given. So the order of the stages and of the count step, the directory each side of a count is read from, a relaunch
+before stage 3, the skip without a before build and the job going on after a failed count are checked without a build.
 The stage's real lists are held to the rebuild script's own by the first test.
 """
 from __future__ import annotations
@@ -75,7 +76,7 @@ with open("calls.log", "a") as log:
 if os.environ.get("STUB_COMPARE_FAILS") == "1":
     sys.exit(1)
 Path(arguments.output).write_text(json.dumps({"after_nodes_present": (Path(arguments.after) / "nodes.parquet").exists(),
-                                              "before": arguments.before}))
+                                              "before": arguments.before, "after": str(Path(arguments.after).resolve())}))
 """
 
 
@@ -159,6 +160,8 @@ def test_the_counts_are_taken_on_the_stage_1_graphs_before_stage_3_deletes_them(
     for graph in graphs:
         record = json.loads((counts / f"{graph}.json").read_text())
         assert record["after_nodes_present"] and record["before"] == str(before.resolve() / graph)
+        # the after side is the job's own data/processed, the graphs stage 1 built, and not the before build again
+        assert record["after"] == str((sandbox / "data" / "processed" / graph).resolve())
     rows = [line.split("\t") for line in (counts / "summary.tsv").read_text().splitlines() if not line.startswith("#")]
     assert rows[0] == ["graph", "status", "detail"]
     assert [row[:2] for row in rows[1:]] == [[graph, "compared"] for graph in graphs] + [[V5_COMPOUND_GRAPH, "not_taken"]]
@@ -170,6 +173,35 @@ def test_the_counts_are_taken_on_the_stage_1_graphs_before_stage_3_deletes_them(
     again = run_job(sandbox, str(before))
     assert again.returncode == 0 and not (sandbox / "calls.log").exists()
     assert "skipped  item 37b counts: runs/rebuild/v5/1b_counts_37b.done exists" in again.stdout
+
+
+def test_a_relative_before_build_is_read_where_the_job_was_started(sandbox, tmp_path):
+    """The job moves to the repository root, so a relative path is made absolute first, against the directory the job
+    was started from (the harness starts it from the repository root, scripts/resume_jobs.sh)."""
+    before = before_build(tmp_path)
+    result = run_job(sandbox, os.path.relpath(before, tmp_path))
+    assert result.returncode == 0, result.stderr
+    record = json.loads((sandbox / "runs/rebuild/v5/counts_37b" / f"{default_graphs()[0]}.json").read_text())
+    assert record["before"] == str(before.resolve() / default_graphs()[0])
+
+
+def test_a_relaunch_after_stage_2_takes_the_counts_missed_before_stage_3_deletes_the_graphs(sandbox, tmp_path):
+    """A count that did not finish (a failure, or the container replaced) is taken by a relaunch that finds stages 1
+    and 2 done, on the graphs stage 1 left, before stage 3 deletes them."""
+    stage_directory = sandbox / "runs/rebuild/v5"
+    stage_directory.mkdir(parents=True)
+    for marker in ("1_graphs.done", "2_brenda.done"):
+        (stage_directory / marker).write_text("2026-12-07T00:00:00Z\n")
+    for graph in default_graphs():
+        (sandbox / "data/processed" / graph).mkdir(parents=True)
+        (sandbox / "data/processed" / graph / "nodes.parquet").write_bytes(b"")
+    result = run_job(sandbox, str(before_build(tmp_path)))
+    assert result.returncode == 0, result.stderr
+    assert calls(sandbox) == [f"count {graph}" for graph in default_graphs()] + ["rebuild graphs", "rebuild descriptors", "rebuild fine"]
+    # each count saw its graph, so it ran before stage 3 deleted the graphs (stage 4's stub builds them again later)
+    for graph in default_graphs():
+        assert json.loads((stage_directory / "counts_37b" / f"{graph}.json").read_text())["after_nodes_present"], graph
+    assert (stage_directory / "1b_counts_37b.done").exists() and "deleted: " in (stage_directory / "3_delete.log").read_text()
 
 
 def test_a_failed_count_is_logged_and_the_job_goes_on(sandbox, tmp_path):
