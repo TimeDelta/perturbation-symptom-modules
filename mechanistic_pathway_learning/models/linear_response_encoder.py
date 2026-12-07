@@ -319,9 +319,13 @@ STORE_SENSITIVITY_TARGET_ARGUMENT = 0.5
 # w = low + (high - low) * sigmoid(logit) rather than by projection after a step, which item 37's clamped-learning
 # ruling prefers for its vanishing rather than dead gradients at the bound (18 November 2026). Every compartment of a
 # run before 20 November 2026 was seeded at 1.0, unbounded, which sat near the 24th percentile and made a typical
-# enzyme more pH-sensitive than the median curve. Still not built: an enzyme with a sourced curve taking its own optimum
-# and width, which waits on the optima being sourced per EC number (decision 9.135, ruling S3b of item 37, ruled on
-# 6 December 2026 that centring every enzyme on its compartment's resting pH is a defect to repair).
+# enzyme more pH-sensitive than the median curve. Still not built (decision 9.135, ruling S3b of item 37): an enzyme
+# with a measured optimum (the human protein's, else the same protein's in another species) taking its own optimum and
+# width, and every other protein an optimum and width learned per protein and shared across the compartments it acts in,
+# the optimum started at the mean resting pH of the compartments it appears in. Ruled on 6 December 2026 (centring every
+# enzyme on its compartment's resting pH is a defect to repair) and 7 December 2026 (the fallback, curation per protein
+# and the starting value); it waits on the optima being curated per protein. The per-compartment width above is what
+# the encoder does until then.
 DEFAULT_PH_ACTIVITY_WIDTH = 1.5  # pH units, the seed; see the comment above
 PH_ACTIVITY_WIDTH_BOUNDS = (0.7, 2.8)  # pH units, the tenth and ninetieth percentiles of the sourced widths
 SMALLEST_PROTON_FRACTION = -0.999999

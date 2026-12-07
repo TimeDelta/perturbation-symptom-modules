@@ -44,17 +44,17 @@
         "file:mechanistic_pathway_learning/evidence/assemble_evidence_table.py": "180fb6fe072ab9ed87043910494b7e2f957b974b5135bde308c6af86946282b0",
         "file:mechanistic_pathway_learning/evidence/curated_drug_wiring.py": "b488df1504f14cbde7c43cafb45dfcf000ef5dbfcced77b7d6976adb4be84d2c",
         "file:mechanistic_pathway_learning/evidence/curated_label_events.py": "0b833bb06cb9569408f292a20352cfa98b4be575f40b4f6bb9cc46db2887f4ed",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "ebd7f8a2",
+      "checked_at_commit": "f79c98c4",
       "partner": "64d7b2e6-81e2",
       "figure": "01_pipeline",
       "source_sha256": "a4730738a539b6e08bf5047dd798f810da5f18f6216f52e0533d7275a33e604a",
-      "revision": 251
+      "revision": 255
     },
     "2d0e94ac-2bbc": {
       "title": "How the model is fit and tested",
@@ -166,16 +166,16 @@
         "decision:9.81": "2528e4bd6b07205f263069e005433bb4e69727ca13c64962ca9c4dcf419f1b98",
         "decision:9.76": "a1283a44c8f472efb472157de77ced366283fcc7882e45721feb7051892fe2c5",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/forward_cone_divisor.py": "f0b02f592ce982abb0fbe2668a9836b67814ec4a8977737263c91c9c47ad52cc",
-        "file:mechanistic_pathway_learning/graph/compartment_ph.py": "4cee8e1dcea3d4f8003cca9de54dbdc94d69a2dddc1015a4ddbd814014d2510d"
+        "file:mechanistic_pathway_learning/graph/compartment_ph.py": "fe8eee0c8058d30d2f347eac2cde7486e34e63cf96542db8bbe098ad0d18675c"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
+      "checked_at_commit": "f79c98c4",
       "partner": "20cf5467-e80b",
       "figure": "05_encoder_as_built",
       "source_sha256": "87e0936fc823a84b9adad43cbc10451d0d7c8cb498c1de50c7ed446e38d0349e",
-      "revision": 251
+      "revision": 255
     },
     "20cf5467-e80b": {
       "title": "The encoder, as decided (9.81, item 37f)",
@@ -204,18 +204,18 @@
         "decision:9.138": "46f8df368e63b35f6d0d00ae85bb5fbf5bc9a3a48b8fe1f6d9271f629fdc4c44",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "decision:9.157": "bd1f57b78838bb9292c1b925b4ae0ab55a815f345fb9c96a0f1debf497dc2686",
-        "decision:9.135": "f0c846703f23a3dcfd061a1870364b08c1b0dfb0337f8dea13f95a3d52c87e13",
+        "decision:9.135": "cae3d7a8aca9d874db59976473689a7596f563a39a2f25ad319354556309763c",
         "item:37e": "f25ed8f94f80ab2abd7128e6bff2cba9a265a6c68f1f85f7fa59168ba363f21c",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b"
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "1ae27351",
+      "checked_at_commit": "f79c98c4",
       "figure": "05b_encoder_as_decided",
-      "source_sha256": "6ef16f97004f8399d1b60fd9a4570772e60c9007867c39e40a34374e55d70405",
-      "revision": 251
+      "source_sha256": "2797ac9ff7bd5aa66f2f3f5166700f42447ad7e3119659a7538fad74051fa503",
+      "revision": 255
     },
     "14499161-f021": {
       "title": "A knockout travels as signed shares to one fixed point",
@@ -243,14 +243,14 @@
         "decision:9.157": "bd1f57b78838bb9292c1b925b4ae0ab55a815f345fb9c96a0f1debf497dc2686",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/forward_cone_divisor.py": "f0b02f592ce982abb0fbe2668a9836b67814ec4a8977737263c91c9c47ad52cc"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
+      "checked_at_commit": "f79c98c4",
       "figure": "08_propagation",
       "source_sha256": "b78af0d484416e182ace58e5e73dae3b8b19698ce60973ad3f1efd6d351f4653",
-      "revision": 251
+      "revision": 255
     },
     "c642a74c-b09e": {
       "title": "Propagation channels: one lane per cell class",
@@ -273,16 +273,16 @@
         "decision:9.76": "a1283a44c8f472efb472157de77ced366283fcc7882e45721feb7051892fe2c5",
         "item:37b": "52660b0e2ec9b46bce38be00dfdc960862cc8c6f5f578992d6869a0837373e4f",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:experiments/build_cell_class_weights.py": "3b30111a36fbdb6c7ead96aa9601def513670a009d8642cdf1ef8cc92f1b3a69",
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
+      "checked_at_commit": "f79c98c4",
       "partner": "098c9a09-8f0f",
       "figure": "13_propagation_channels_as_built",
       "source_sha256": "ef250cbb6c0f8d29eb7f83f3d34fa641fe41793dda2e851adbe6997f7bf22f4e",
-      "revision": 251
+      "revision": 255
     },
     "098c9a09-8f0f": {
       "title": "Propagation channels, as decided (items 37b, 37f, 37n)",
@@ -319,14 +319,14 @@
         "item:37l": "7e7c1cb324abcdefd7186de2111405bf62a1d781ea9e4b75d758691ca308e973",
         "item:37n": "24d9dc4bb3b1b78fcfd2320fc876a800f06a9e112a6a3763634b48b372904fc6",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:experiments/build_cell_class_weights.py": "3b30111a36fbdb6c7ead96aa9601def513670a009d8642cdf1ef8cc92f1b3a69"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
+      "checked_at_commit": "f79c98c4",
       "figure": "13b_propagation_channels_as_decided",
       "source_sha256": "6032423c7a01fd26723269a7dd399cb15c04a70d56223e5bdb0d45b1cd151c4b",
-      "revision": 251
+      "revision": 255
     },
     "7d950678-d77c": {
       "title": "Membrane potential, as built",
@@ -495,17 +495,17 @@
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af",
         "file:experiments/run_main_model_batch.py": "1fce11b2b862fddf7bcbc4ee06acf873d6fd67b2fe162230023dc15f34d5e703"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
+      "checked_at_commit": "f79c98c4",
       "partner": "a93e9443-3774",
       "figure": "12_parameter_count_as_built",
       "source_sha256": "e7e38f4f161f9849dfe16b73c06728d3f80dfded9951f8deeab58e1a62480408",
-      "revision": 251
+      "revision": 255
     },
     "a93e9443-3774": {
       "title": "Parameters, as decided (9.158; items 37f to 37h)",
@@ -543,17 +543,17 @@
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af",
         "file:experiments/run_main_model_batch.py": "1fce11b2b862fddf7bcbc4ee06acf873d6fd67b2fe162230023dc15f34d5e703"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
+      "checked_at_commit": "f79c98c4",
       "partner": "15448121-6479",
       "figure": "12a_parameter_count_as_decided",
       "source_sha256": "d3e809c379c44219eda5c7a6370a55972a5ef8396a184e2e017b43ef943a93fe",
-      "revision": 251
+      "revision": 255
     },
     "e45d7aa9-175e": {
       "title": "Robustness and exploratory arms",
@@ -731,17 +731,17 @@
         "file:mechanistic_pathway_learning/evidence/assemble_evidence_table.py": "180fb6fe072ab9ed87043910494b7e2f957b974b5135bde308c6af86946282b0",
         "file:mechanistic_pathway_learning/evidence/curated_drug_wiring.py": "b488df1504f14cbde7c43cafb45dfcf000ef5dbfcced77b7d6976adb4be84d2c",
         "file:mechanistic_pathway_learning/evidence/curated_label_events.py": "0b833bb06cb9569408f292a20352cfa98b4be575f40b4f6bb9cc46db2887f4ed",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df",
         "file:experiments/build_neuronal_graph_variant.py": "4470493ca1f6ccec389b197ab5623055d0f3405be452f4f8edd0ad1b14600634"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "ebd7f8a2",
+      "checked_at_commit": "f79c98c4",
       "figure": "01b_pipeline_as_decided",
       "source_sha256": "b321a8a684c6bc3f22cd202bb6e1943b934eed90339774c83688bc713e380494",
-      "revision": 251
+      "revision": 255
     },
     "a2c305c9-428b": {
       "title": "Robustness and exploratory arms, as decided (9.122)",
@@ -814,17 +814,17 @@
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:mechanistic_pathway_learning/models/edge_gates.py": "7a51d15609e849a4f98c000233001500cdc3e088623adf12b849c7c29db3ca40",
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af",
         "file:experiments/run_main_model_batch.py": "1fce11b2b862fddf7bcbc4ee06acf873d6fd67b2fe162230023dc15f34d5e703"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
+      "checked_at_commit": "f79c98c4",
       "figure": "12b_effective_parameters",
       "source_sha256": "ae3ed916ec980d304399e9216cfe8d5cc5333a5d275ddc608f59ddda8795cbc3",
-      "revision": 251
+      "revision": 255
     },
     "28b5ac4a-e053": {
       "title": "How a module grows, as decided (9.158), with the built model in one line",
@@ -1015,11 +1015,11 @@
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b"
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.14955": {
       "title": "nonlinearities after the loop as built, inside it with a root-finder as decided",
@@ -1041,11 +1041,11 @@
         "decision:9.157": "bd1f57b78838bb9292c1b925b4ae0ab55a815f345fb9c96a0f1debf497dc2686",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b"
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.36665": {
       "title": "lockbox touched once",
@@ -1120,12 +1120,12 @@
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.20413": {
       "title": "key and forward_cone exactness",
@@ -1148,12 +1148,12 @@
         "decision:9.81": "2528e4bd6b07205f263069e005433bb4e69727ca13c64962ca9c4dcf419f1b98",
         "decision:9.157": "bd1f57b78838bb9292c1b925b4ae0ab55a815f345fb9c96a0f1debf497dc2686",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/forward_cone_divisor.py": "f0b02f592ce982abb0fbe2668a9836b67814ec4a8977737263c91c9c47ad52cc"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.20783": {
       "title": "bottleneck and pH facts",
@@ -1172,12 +1172,12 @@
       "fingerprints": {
         "decision:9.81": "2528e4bd6b07205f263069e005433bb4e69727ca13c64962ca9c4dcf419f1b98",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
-        "file:mechanistic_pathway_learning/graph/compartment_ph.py": "4cee8e1dcea3d4f8003cca9de54dbdc94d69a2dddc1015a4ddbd814014d2510d"
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
+        "file:mechanistic_pathway_learning/graph/compartment_ph.py": "fe8eee0c8058d30d2f347eac2cde7486e34e63cf96542db8bbe098ad0d18675c"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.37414": {
       "title": "arms cannot change the verdict",
@@ -1223,11 +1223,11 @@
       "fingerprints": {
         "decision:9.81": "2528e4bd6b07205f263069e005433bb4e69727ca13c64962ca9c4dcf419f1b98",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b"
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.31942": {
       "title": "what a module is",
@@ -1280,7 +1280,8 @@
           "9.119",
           "9.81",
           "9.150",
-          "9.158"
+          "9.158",
+          "9.135"
         ],
         "items": [
           "37f",
@@ -1298,16 +1299,17 @@
         "decision:9.81": "2528e4bd6b07205f263069e005433bb4e69727ca13c64962ca9c4dcf419f1b98",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
         "decision:9.158": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
+        "decision:9.135": "cae3d7a8aca9d874db59976473689a7596f563a39a2f25ad319354556309763c",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.21164": {
       "title": "what each quantity means (lead and table .21371)",
@@ -1336,12 +1338,12 @@
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
         "decision:9.158": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.24243": {
       "title": "modules as nosology units",
@@ -1371,7 +1373,8 @@
           "9.81",
           "9.90",
           "9.153",
-          "9.157"
+          "9.157",
+          "9.135"
         ],
         "items": [
           "37f",
@@ -1392,18 +1395,19 @@
         "decision:9.90": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "decision:9.157": "bd1f57b78838bb9292c1b925b4ae0ab55a815f345fb9c96a0f1debf497dc2686",
+        "decision:9.135": "cae3d7a8aca9d874db59976473689a7596f563a39a2f25ad319354556309763c",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/forward_cone_divisor.py": "f0b02f592ce982abb0fbe2668a9836b67814ec4a8977737263c91c9c47ad52cc",
-        "file:mechanistic_pathway_learning/graph/compartment_ph.py": "4cee8e1dcea3d4f8003cca9de54dbdc94d69a2dddc1015a4ddbd814014d2510d",
+        "file:mechanistic_pathway_learning/graph/compartment_ph.py": "fe8eee0c8058d30d2f347eac2cde7486e34e63cf96542db8bbe098ad0d18675c",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:mechanistic_pathway_learning/models/positive_unlabelled_likelihood.py": "ebca2603d042c271fa9f20fdae4bc0430c5916093b8316870582ad7a36be8569",
         "file:mechanistic_pathway_learning/models/minimum_description_length_selection.py": "20eaeb3ca2c3e5a903fcd019917fc0f5aba9d658ec2913ba9c046f41ef990ea5"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.24431": {
       "title": "the word \"time scale\"",
@@ -1421,11 +1425,11 @@
       "fingerprints": {
         "decision:9.81": "2528e4bd6b07205f263069e005433bb4e69727ca13c64962ca9c4dcf419f1b98",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b"
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.36327": {
       "title": "lanes",
@@ -1448,12 +1452,12 @@
         "decision:9.81": "2528e4bd6b07205f263069e005433bb4e69727ca13c64962ca9c4dcf419f1b98",
         "item:37b": "52660b0e2ec9b46bce38be00dfdc960862cc8c6f5f578992d6869a0837373e4f",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:experiments/build_cell_class_weights.py": "3b30111a36fbdb6c7ead96aa9601def513670a009d8642cdf1ef8cc92f1b3a69"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.37074": {
       "title": "membrane potential terms",
@@ -1497,11 +1501,11 @@
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
         "decision:9.81": "2528e4bd6b07205f263069e005433bb4e69727ca13c64962ca9c4dcf419f1b98",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b"
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.3159": {
       "title": "the pH ceiling is inert",
@@ -1519,11 +1523,11 @@
       "fingerprints": {
         "decision:9.81": "2528e4bd6b07205f263069e005433bb4e69727ca13c64962ca9c4dcf419f1b98",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b"
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.11532": {
       "title": "concept 1, the fixed point (heading .11513, formula .11854)",
@@ -1547,11 +1551,11 @@
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b"
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.11974": {
       "title": "concept 2, rates drop out (formula .12205)",
@@ -1565,11 +1569,11 @@
       },
       "fingerprints": {
         "decision:9.81": "2528e4bd6b07205f263069e005433bb4e69727ca13c64962ca9c4dcf419f1b98",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b"
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.13026": {
       "title": "concept 3, where linearity binds (table .13192)",
@@ -1691,13 +1695,13 @@
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.37586": {
       "title": "directions the labels see",
@@ -1721,13 +1725,13 @@
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
         "decision:9.158": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
-        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b",
+        "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4adb9789d09235bc075274fc963abd8f19c17c4ab78f306006d05900ec609fe0",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
-      "revision": 251
+      "checked_at_commit": "f79c98c4",
+      "revision": 255
     },
     "mtp7zsmsxgy.1602": {
       "title": "the registered model (lead and table .1944)",

@@ -54,7 +54,10 @@ defensible simplification is that each reaction's optimum is its own compartment
 compartment sits when nothing is perturbed. The weight is then a function of the deviation from rest alone, the
 resting value cancels out of the form, and no compartment pH constant enters. This is also why the module claims
 nothing about absolute pH: it says that moving a compartment away from its resting proton balance costs throughput,
-and how much is learned.
+and how much is learned. Decision 9.135 ruled on 6 December 2026 that this simplification is a defect to repair (the
+owner: "how can that not be a defect?"), and on 7 December 2026 set what replaces it: a measured optimum per protein,
+else the same protein's in another species, else an optimum and width learned per protein. None of that is built yet,
+so the weight here is still centred on rest.
 
 The constants would be needed for a different question, the ionisation of a drug against a compartment's pH and so
 the trapping of bases in the lysosome, which is not this module.

@@ -674,9 +674,9 @@
    "checked": "2026-12-05"
   },
   "9.135": {
-   "class": "session",
-   "reason": "ruled 6 December 2026 (a defect, repaired); the sourced optima per EC number are owed on Fable before the build",
-   "row_sha256": "f0c846703f23a3dcfd061a1870364b08c1b0dfb0337f8dea13f95a3d52c87e13",
+   "class": "owner",
+   "reason": "ruled 6 and 7 December 2026 (a defect, repaired; the fallback, curation per protein and the starting value); open for the owner: which compartments a protein counts as appearing in, whether the weight is rescaled to 1 at rest, whether the deviation term is made live; the measured optima per protein are owed on Fable before the build",
+   "row_sha256": "cae3d7a8aca9d874db59976473689a7596f563a39a2f25ad319354556309763c",
    "checked": "2026-12-07"
   },
   "9.136": {

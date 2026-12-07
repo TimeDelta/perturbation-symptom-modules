@@ -19,8 +19,10 @@ deviations are in arbitrary units). Each reaction's optimum is taken as its own 
 resting value cancels out of the weight (graph/compartment_ph.py has the reasoning). The values are kept for the uses
 that need an absolute pH: the drug ionisation named above, and per-enzyme pH optima from sourced values, the
 physiological option decision 9.135 (ruling S3b of item 37) chose on 6 December 2026, not built until the optima are
-sourced per EC number: the weight would then compare each enzyme's optimum with the compartment's absolute pH, its
-resting value plus the shift. Centring every curve on its compartment's resting state is what the weight already does,
+curated per protein (ruled 7 December 2026): the weight would then compare each enzyme's optimum with the compartment's
+absolute pH, its resting value plus the shift. Under the same decision, a protein with no measured optimum (human, else
+the same protein in another species) learns its optimum and width, started at the mean of these resting values over the
+compartments it appears in (ruled 7 December 2026; which compartments count is open). Centring every curve on its compartment's resting state is what the weight already does,
 and it needs no value here; until 28 November 2026 this paragraph listed that centring as the unbuilt use. Until 27
 November 2026 it said the weight read the resting value, which it never did.
 
