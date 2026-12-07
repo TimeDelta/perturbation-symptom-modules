@@ -33,6 +33,7 @@ from experiments.build_label_selection import (
     read_statin_trial_negatives,
 )
 from mechanistic_pathway_learning.documentation import provenance_stamp
+from mechanistic_pathway_learning.evaluation.experiment_data import gene_seed_of_perturbation_id
 from mechanistic_pathway_learning.evidence.clinical_trial_adverse_events import (
     NON_SYSTEMATIC_ASSESSMENT,
     SYSTEMATIC_ASSESSMENT,
@@ -70,7 +71,16 @@ def measure_phenopackets(directory: Path, records: pd.DataFrame, kept: set[tuple
     if "positive_report_count" in claims.columns:
         claims = claims[claims.positive_report_count > 0]
     label_positive = set(zip(claims.perturbation_id, claims.symptom))
-    loaded_perturbations = set(claims.perturbation_id)  # the loader's perturbation set under the default label grades
+    with_a_label_grade_positive = set(claims.perturbation_id)  # the loader's perturbation set under the default label grades, before 9.92's negatives
+    in_the_table = set(records.perturbation_id)
+    # Since 7 December 2026 (decision 9.92) a perturbation with no label-grade positive enters with its evidenced negatives
+    # alone (evaluation/experiment_data.py, perturbations_with_evidenced_negatives_alone): seeded from its own rows of any
+    # grade, or, with none, from its gene node when its id is a bare gene or a gain of function. The counts are keyed on
+    # the graph's gene nodes (experiments/build_phenopacket_counts.py --graph-dir), so on that graph every such gene is a
+    # node; only a neomorph with no row stays out. A negative on a symptom that is not a column of the load is not
+    # placed either, which this count, read without a load, does not see.
+    def the_loader_places(perturbation_id: str) -> bool:
+        return perturbation_id in in_the_table or gene_seed_of_perturbation_id(perturbation_id) is not None
     result = {"release": summary["release"], "key": key, "crosswalk": summary["crosswalk"], "phenopackets": summary["phenopackets"],
               "individuals_on_graph_genes": summary["individuals_on_graph_genes"], "left_out_gene_not_in_graph": summary["left_out_gene_not_in_graph"],
               "left_out_structural_variant_without_gene": summary["left_out_structural_variant_without_gene"],
@@ -98,7 +108,8 @@ def measure_phenopackets(directory: Path, records: pd.DataFrame, kept: set[tuple
             "absent_only_contradicting_a_kept_positive": [f"{p} {s}" for p, s in contradicted_kept],
             "evidenced_negatives": len(negatives),
             "evidenced_negatives_with_five_or_more_assessed": int((negatives[INDIVIDUALS_ASSESSED_COLUMN] >= 5).sum()),
-            "evidenced_negatives_the_loader_places": int(negatives.perturbation_id.isin(loaded_perturbations).sum()),
+            "evidenced_negatives_the_loader_places": int(sum(the_loader_places(perturbation_id) for perturbation_id in negatives.perturbation_id)),
+            "evidenced_negatives_on_a_perturbation_with_a_label_grade_positive": int(negatives.perturbation_id.isin(with_a_label_grade_positive).sum()),
             "evidenced_negatives_by_symptom": negatives.groupby("symptom").size().to_dict(),
             "evidenced_negative_pairs": [f"{row.perturbation_id} {row.symptom} (0 of {int(getattr(row, INDIVIDUALS_ASSESSED_COLUMN))})" for row in negatives.itertuples(index=False)],
             "label_positive_pairs_given_k_of_n": len(covered_positives),
@@ -217,13 +228,14 @@ def markdown(result: dict, inputs: list[str]) -> str:
                   "| status | individual-construct statements |", "| --- | --- |"]
         lines += [f"| {status} | {count:,} |" for status, count in phenopackets["statements_by_status"].items()]
         lines += ["", "| exclusion rule | excluded statements counted | assessed pairs | observed and absent | absent only | of them with a carved-out observation | "
-                  "contradicting a positive (any grade) | evidenced negatives | with n of 5 or more | placed by the loader | label positives given k of n |",
-                  "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+                  "contradicting a positive (any grade) | evidenced negatives | with n of 5 or more | placed by the loader | "
+                  "of them on a perturbation with a label-grade positive | label positives given k of n |",
+                  "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for rule, row in phenopackets["rules"].items():
             lines.append(f"| {rule} | {row['excluded_statements_counted']:,} | {row['pairs_with_an_assessed_individual']} | {row['pairs_with_observed_and_absent']} | "
                          f"{row['pairs_with_absent_only']} | {row['absent_only_with_a_carved_out_observation']} | {len(row['absent_only_contradicting_a_positive_of_any_grade'])} | "
                          f"{row['evidenced_negatives']} | {row['evidenced_negatives_with_five_or_more_assessed']} | {row['evidenced_negatives_the_loader_places']} | "
-                         f"{row['label_positive_pairs_given_k_of_n']} |")
+                         f"{row['evidenced_negatives_on_a_perturbation_with_a_label_grade_positive']} | {row['label_positive_pairs_given_k_of_n']} |")
         for rule, row in phenopackets["rules"].items():
             lines += ["", f"Under `{rule}`: evidenced negatives by symptom {json.dumps(row['evidenced_negatives_by_symptom'])}; "
                           f"label positives given k of n by symptom {json.dumps(row['label_positive_pairs_given_k_of_n_by_symptom'])}; "
