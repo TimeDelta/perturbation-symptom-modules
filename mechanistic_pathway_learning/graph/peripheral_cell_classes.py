@@ -127,7 +127,11 @@ def hpa_brain_pseudobulk(cell_class_table: pd.DataFrame, excluded_classes: tuple
     normalisation of the same nuclei. Since decision 9.155 (15) was ruled on 7 December 2026 the atlas-derived classes
     are put on HPA's scale by HPA's own method (siletti_cluster_classes.hpa_method_ncpm) and use this reference only
     under siletti_cluster_classes.SCALING_CLASS_MEAN_TRIMMED_MEAN, the route of before; the peripheral classes of this
-    module are still scaled against it, which 9.155 (15) does not rule on."""
+    module are still scaled against it, which 9.155 (15) does not rule on. purkinje_neuron is one of the brain classes
+    this mean takes, so the scale its atlas half takes under 9.155 (15) moves the peripheral factors as a side effect
+    (the GTEx factor by about 1 per cent, measured 7 December 2026 on the raw inputs, not on a graph, and given in the
+    commit message that added this sentence), and a build without HPA's per-cluster file leaves purkinje_neuron out of
+    the table and so out of this mean."""
     left_out = set(PERIPHERAL_CLASSES) | set(excluded_classes)
     columns = [column for column in cell_class_table.columns
                if column.startswith(CLASS_COLUMN_PREFIX) and column[len(CLASS_COLUMN_PREFIX):] not in left_out]

@@ -165,6 +165,11 @@ fetch "$raw_directory/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.g
 # 4 December 2026 they had none, so this check failed and stopped every stage of scripts/rebuild_data_layer.sh. From 28
 # November to 4 December 2026, under --with-cellxgene, the check also asked for the cluster type
 # experiments/build_dopaminergic_expression.py scaled against; that step is no longer part of the build.
+# Not yet moved: row 9.155's addition of 7 December 2026 rules that the HPA inputs are those of HPA's latest released
+# version, 26.0, whose per-type file is rna_single_nuclei_cell_type.tsv.zip (SHA-256 e3b09b5d...be1c). That pin is not
+# built because hpa_type_reads (graph/siletti_cluster_classes.py) refuses 26.0's "cerebellar purkinje cells" type
+# (ENSG00000153250 at 894.7 nCPM is 0.50 of a 2.3089 step from a whole number of reads; measured 7 December 2026 on
+# e3b09b5d against the per-cluster file 6bf48035), so the per-type pin below stays b24e46d4 until that is settled.
 hpa_region_table_path="$raw_directory/hpa/rna_brain_region_hpa/rna_brain_region_hpa.tsv.zip"
 hpa_cluster_type_table_path="$raw_directory/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip"
 fetch "$hpa_region_table_path" "https://www.proteinatlas.org/download/tsv/rna_brain_region_hpa.tsv.zip" a6cd5e1423085c56f673ee4771f5dbca9a0ef4ecb257d7efa3f06b7887b4340d
