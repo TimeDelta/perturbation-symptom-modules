@@ -796,7 +796,7 @@
   "9.166": {
    "class": "session",
    "reason": "ruled 7 December 2026; built on item37b-ready, on main when that branch lands",
-   "row_sha256": "1a6c4a73c80c9d18209ad1d68cc8c164a543023faa6f18d9ed8e3a231e474d7e",
+   "row_sha256": "628185ec3b05924b56b5d7f27e2fd2efbcec0ac3cab89e7de05e1b40af88ac96",
    "checked": "2026-12-07"
   }
  }
