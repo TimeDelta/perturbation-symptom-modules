@@ -99,10 +99,12 @@ labels drawn as Bernoulli from the planted model of the same arm (and, as a sepa
 the planted probabilities themselves as soft targets, the infinite-data limit). World B plants the curve of every (protein, compartment) at that compartment's
 rest with width 1.5 (a protein in several compartments cannot have one shared centre at each rest, so the null is
 planted per compartment and the shared-centre fit is misspecified for those proteins), and multiplies every stated
-edge by its own factor drawn from U(0.3, 1.0), a derived edge taking its parent's; "B clean" is world B without those
-factors, the drift that label noise and the sharing alone produce. The fit starts every centre at r_p plus or minus
-0.05 (the sign at random, independent of the planted side: a centre started exactly at rest has no gradient under the
-raw form) and every width at 1.5, learns the centres, widths and relation gains (from the planted ones) with Adam on
+edge by its own factor, a derived edge taking its parent's: drawn from U(0.3, 1.0) and divided by the mean of its
+relation's draws, so that the gains differ edge by edge inside a relation while each relation keeps its level (before
+the review of 7 December 2026 the draws were used as drawn, which also lowered every relation's level by a factor of
+about 0.65); "B clean" is world B without those factors, the drift that label noise and the sharing alone produce.
+The fit starts every centre at r_p plus or minus 0.05 (the sign at random, independent of the planted side: a centre
+started exactly at rest has no gradient under the raw form) and every width at 1.5, learns the centres, widths and relation gains (from the planted ones) with Adam on
 the training perturbations' mean binary cross-entropy for a fixed number of full-batch steps, the rate falling along a
 cosine to a hundredth of its start, and keeps the head at its planted values except the per-node gate when that switch
 is on (and the edge gates, when on, start at 0.5, where every share is as ungated, with no prior penalty). The head gate
@@ -639,8 +641,8 @@ def planted_head(world: World, layout: Layout, gain: torch.Tensor, modules: int 
     """The planted head: each module reads `support` proteins, reactions and metabolites with gates in (0.5, 0.95) and
     every other node at sigmoid(-6); its readout is scaled so that readout * pooled field has a standard deviation of 2
     over the world's perturbations on the unweighted field (of the planted world's edge multipliers too, where it has
-    them: world B's shrink the field, and since the review of 7 December 2026 its readout is scaled on its own field, so
-    that its labels are as strongly driven as world A's; only the readout's size depends on it); bias -1; each symptom
+    them: since the review of 7 December 2026 world B's readout is scaled on its own field, so that its labels are as
+    strongly driven as world A's; only the readout's size depends on it); bias -1; each symptom
     linked at 0.85 to two modules and at 0.02 to the rest; leak 0.05."""
     generator = np.random.default_rng(seed + 11)
     gate_logit = np.full((modules, world.num_nodes), -6.0)
@@ -669,11 +671,11 @@ def planted_gain() -> torch.Tensor:
 def live_sensitivity(world: World, layout: Layout, edge_multiplier: torch.Tensor | None = None) -> torch.Tensor:
     """[K] per compartment, the sensitivity that makes the largest |sensitivity * proton deviation| over the world's
     perturbations LARGEST_PROTON_FRACTION on the unweighted field of the planted gains, times edge_multiplier where a
-    planted world has one (0 where nothing reaches the proton node). The same for every arm of a seed. World B's
-    multipliers in U(0.3, 1.0) shrink the proton deviations (the largest fraction fell to 0.08-0.37 on world seeds 0-2
-    with world A's sensitivity, and the perturbations moving some compartment by 0.1 pH or more from 59-93 to 8-26), so
-    since the review of 7 December 2026 each planted world takes the sensitivity of its own field, and its pH changes
-    span what world A's do; before it world B used world A's."""
+    planted world has one (0 where nothing reaches the proton node). The same for every arm of a seed. Since the review
+    of 7 December 2026 each planted world takes the sensitivity of its own field; before it world B used world A's, and
+    its multipliers as then drawn (U(0.3, 1.0) without normalisation) shrank the proton deviations so that the largest
+    fraction fell to 0.08-0.37 on world seeds 0-2 and the perturbations moving some compartment by 0.1 pH or more from
+    59-93 to 8-26."""
     base = settle(world, layout, ARMS[0], {"centre": torch.as_tensor(world.reference_rest, dtype=DTYPE),
                                            "width": torch.full((len(world.enzyme_node),), SEED_WIDTH, dtype=DTYPE), "gain": planted_gain(),
                                            "sensitivity": torch.zeros(len(world.rest), dtype=DTYPE), "edge_multiplier": edge_multiplier},
@@ -1030,7 +1032,15 @@ def planted_world(world: World, layout: Layout, kind: str, seed: int) -> dict:
         return {"centre": torch.as_tensor(centre, dtype=DTYPE), "width": torch.as_tensor(width, dtype=DTYPE), "slot_centre": None, "edge_multiplier": None}
     multiplier = None
     if kind == "B":
-        multiplier = torch.as_tensor(generator.uniform(0.3, 1.0, len(world.stated["source"])), dtype=DTYPE)
+        # edge-by-edge gain differences inside a relation: each draw divided by the mean of its relation's draws, so that
+        # no relation's level changes (the relation gains carry the level). Before the review of 7 December 2026 the draws
+        # were used as drawn, which lowered every relation's level by about 0.65 as well; with the fit handed world B's
+        # own sensitivity and head scale, the fit's unmultiplied start field then reached a proton fraction of 5.5 to 10
+        # and left 29 to 56 of 240 perturbations unsettled within FIT_MAX_ITERATIONS
+        drawn = generator.uniform(0.3, 1.0, len(world.stated["source"]))
+        relation = np.asarray(world.stated["relation"])
+        means = {r: drawn[relation == r].mean() for r in np.unique(relation)}
+        multiplier = torch.as_tensor(drawn / np.array([means[r] for r in relation]), dtype=DTYPE)
     return {"centre": torch.as_tensor(world.reference_rest, dtype=DTYPE), "width": torch.full((num_proteins,), SEED_WIDTH, dtype=DTYPE),
             "slot_centre": layout.slot_rest.clone(), "edge_multiplier": multiplier}
 
