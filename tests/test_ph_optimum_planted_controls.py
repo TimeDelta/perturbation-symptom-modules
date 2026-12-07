@@ -25,6 +25,8 @@ from experiments.ph_optimum_planted_controls import (
     control2_configuration,
     control3_aggregate,
     control3_run,
+    head_output,
+    implicit_output_jacobian,
     layout_of,
     live_sensitivity,
     logit_of_width,
@@ -33,6 +35,7 @@ from experiments.ph_optimum_planted_controls import (
     planted_head,
     planted_world,
     ph_shift,
+    prepare,
     settle,
     slot_weights,
     summarise_control2,
@@ -170,6 +173,29 @@ def test_the_iteration_inside_the_solve_stops_at_a_fixed_point(small):
         assert torch.allclose(settled["field"], once_more, atol=1e-11), name
         inert = settle(world, layout, ARM_BY_NAME[name.replace("live", "inert")], base_params(world, sensitivity, 0.6), rows)["field"]
         assert not torch.allclose(settled["field"], inert, atol=1e-6), "a live deviation changes what propagates"
+
+
+def test_the_implicit_jacobian_is_the_derivative_of_the_fixed_point(small):
+    """implicit_output_jacobian against forward-mode differentiation through enough damped steps to settle."""
+    world, layout, sensitivity = small
+    rows = np.arange(world.num_perturbations)
+    head = untrained_head(world, 4, 3, 0)
+    for name in ("inside/raw/live/edge", "inside/raw/live/node"):
+        arm = ARM_BY_NAME[name]
+        params = base_params(world, sensitivity, 0.6)
+        prepared = prepare(world, layout, params)
+        settled = settle(world, layout, arm, params, rows, tolerance=1e-14, prepared=prepared)
+        implicit_centre, implicit_width = implicit_output_jacobian(world, layout, arm, head, params, prepared, rows, settled["field"])
+        steps = settled["iterations"] + 40
+
+        def probability(centre, width):
+            field = settle(world, layout, arm, {**params, "centre": centre, "width": width}, rows, steps=steps, prepared=prepared)["field"]
+            return head_output(head, field)[0].reshape(-1)
+
+        stepped_centre, stepped_width = torch.func.jacfwd(probability, argnums=(0, 1))(params["centre"], params["width"])
+        scale = max(np.abs(implicit_centre).max(), np.abs(implicit_width).max())
+        assert np.abs(implicit_centre - stepped_centre.numpy()).max() < 1e-8 * scale, name
+        assert np.abs(implicit_width - stepped_width.numpy()).max() < 1e-8 * scale, name
 
 
 @pytest.fixture(scope="module")

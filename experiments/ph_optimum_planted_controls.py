@@ -70,8 +70,9 @@ gated in-degree as in the encoder, on every edge here, metabolic ones included, 
 The head is the noisy-OR pathway module head's form (models/noisy_or_pathway_module_model.py) on one channel: module
 activation sigmoid(readout_k * sum_n gate_kn * field_n + bias_k), symptom probability 1 - (1 - leak_s) * prod_k (1 -
 link_ks * activation_k). The gate is a deterministic value in (0, 1) (sigmoid of a logit) rather than a sampled hard
-concrete gate, so that Jacobians are defined; the untrained head takes every gate at the expected hard concrete gate of
-the package's initial log-alpha of -1, links at logit -3 and leaks at logit -4, the package's defaults.
+concrete gate, so that Jacobians are defined; the untrained head takes each gate at the expected hard concrete gate of
+the package's HardConcreteNodeGate as constructed (initial log-alpha -1 plus its default noise of 0.01), links at
+logit -3 and leaks at logit -4, the package's defaults (see untrained_head for what one channel costs it).
 
 Control 2 (run_control2). The untrained model at a seed: centres at r_p, r_p + 1 or r_p - 1, where r_p is the protein's
 resting pH (the mean of its compartments' values for a protein in several), and widths 1.5. Per protein: the norm of
@@ -82,11 +83,12 @@ RANK_TOLERANCE; the largest output change when c_p is replaced by its mirror abo
 compartments, the smallest of those (a protein whose outputs one mirror leaves unchanged cannot be told from its
 mirror); and how many perturbations move some output by more than MOVED_THRESHOLDS per pH unit of c_p. Reported by
 group (one, two, three or more distinct resting values), by arm and by seed, with the untrained head (the brief's) and
-the planted head of the world (sparse supports, as a trained head would be).
+the planted head of the world (sparse supports). A perturbation that does not settle within CONTROL2_MAX_ITERATIONS at
+the seed is left out of the configuration's readings and counted.
 
 Control 3 (run_control3). World A plants c_p = r_p +/- U(0.5, 1.5) (the side at random) and s_p ~ U(0.8, 2.6), and
-labels drawn as Bernoulli from the planted model of the same arm (or, with --labels expected, the planted probabilities
-themselves, the infinite-data limit). World B plants the curve of every (protein, compartment) at that compartment's
+labels drawn as Bernoulli from the planted model of the same arm (and, as a separate run unless --no-expected-labels,
+the planted probabilities themselves as soft targets, the infinite-data limit). World B plants the curve of every (protein, compartment) at that compartment's
 rest with width 1.5 (a protein in several compartments cannot have one shared centre at each rest, so the null is
 planted per compartment and the shared-centre fit is misspecified for those proteins), and multiplies every stated
 edge by its own factor drawn from U(0.3, 1.0), a derived edge taking its parent's; "B clean" is world B without those
@@ -98,9 +100,9 @@ cosine to a hundredth of its start, and keeps the head at its planted values exc
 is on (and the edge gates, when on, start at 0.5, where every share is as ungated, with no prior penalty). Where the
 solve is iterated, a perturbation whose planted steady state the iteration does not reach (PLANTED_TOLERANCE within
 MAX_ITERATIONS) gets no label and is left out, and one that does not settle within FIT_MAX_ITERATIONS under the
-current fitted parameters is left out of that step's loss; both are counted in the output. Recovery is scored per (protein, compartment): the side
-of rest (sign of c - r_k), the slope 2(c - r_k)/s^2 (the elasticity towards pH at rest) and the static discount
-w_pk(0); and per protein the width. Drift in world B is |c - r_k| per (protein, compartment). After a world A fit, the
+current fitted parameters is left out of that step's loss; both are counted in the output. Recovery is scored per
+(protein, compartment): the side of rest (sign of c - r_k), the slope 2(c - r_k)/s^2 (the elasticity towards pH at
+rest) and the static discount w_pk(0); and per protein the width. Drift in world B is |c - r_k| per (protein, compartment). After a world A fit, the
 inference ablation of the Fable check's item M4 sets every learned centre to r_p in the fitted model and reports the
 change in held-out loss. Wall time is reported for every run.
 
@@ -497,16 +499,8 @@ def settle(world: World, layout: Layout, arm: Arm, params: dict, rows, steps: in
         return {"field": node_factor * field, "settled": field, **report}
     catalysis = values[layout.catalysis_index]
 
-    def messages(state: torch.Tensor, weights: torch.Tensor) -> torch.Tensor:
-        if arm.attach == "edge":  # each catalysis edge's message scaled by its own slot's weight
-            carried = (catalysis[:, None] * weights) * (layout.catalysis_source @ state)
-            return other @ state + layout.catalysis_target @ carried
-        node_factor = 1.0 + layout.reaction_mean @ (weights - 1.0)
-        return node_factor * (adjacency @ state)
-
     def step(state: torch.Tensor, inputs: torch.Tensor) -> torch.Tensor:
-        weights = slot_weights(arm, layout, centre, width, ph_shift(layout, state, params["sensitivity"]), slot_centre)
-        return (1.0 - DAMPING) * state + DAMPING * (messages(state, weights) + inputs)
+        return (1.0 - DAMPING) * state + DAMPING * undamped_map(arm, layout, prepared, params, state, inputs)
 
     resting = slot_weights(arm, layout, centre, width, None, slot_centre)  # [Q, 1], the weights at d = 0
     if arm.attach == "edge":
@@ -537,6 +531,46 @@ def settle(world: World, layout: Layout, arm: Arm, params: dict, rows, steps: in
     converged[active.numpy()] = False
     report.update(iterations=int(column_iterations.max()), converged=converged, column_iterations=column_iterations)
     return {"field": field, "settled": field, **report}
+
+
+def weighted_messages(arm: Arm, layout: Layout, prepared: dict, state: torch.Tensor, weights: torch.Tensor) -> torch.Tensor:
+    """[N, B] the messages of one step inside the solve: the sum over relations of gain * share * source field, with
+    each catalysis message scaled by its slot's weight (edge) or every message into a catalysed reaction by the mean of
+    its catalysts' weights (node). weights is [Q, B] or [Q, 1]."""
+    if arm.attach == "edge":
+        carried = (prepared["values"][layout.catalysis_index][:, None] * weights) * (layout.catalysis_source @ state)
+        return prepared["other"] @ state + layout.catalysis_target @ carried
+    node_factor = 1.0 + layout.reaction_mean @ (weights - 1.0)
+    return node_factor * (prepared["adjacency"] @ state)
+
+
+def undamped_map(arm: Arm, layout: Layout, prepared: dict, params: dict, state: torch.Tensor, inputs: torch.Tensor) -> torch.Tensor:
+    """G(h) = messages(h, w(h)) + u, the map whose fixed point the damped iteration of settle reaches (damping sets the
+    path to it, not where it is)."""
+    weights = slot_weights(arm, layout, params["centre"], params["width"], ph_shift(layout, state, params["sensitivity"]), params.get("slot_centre"))
+    return weighted_messages(arm, layout, prepared, state, weights) + inputs
+
+
+def implicit_output_jacobian(world: World, layout: Layout, arm: Arm, head: dict, params: dict, prepared: dict, rows, field: torch.Tensor
+                             ) -> tuple[np.ndarray, np.ndarray]:
+    """(dP/dc, dP/ds), each [B * S, P], at a settled field of an arm iterated inside the solve, by the implicit function
+    theorem: at h = G(h), dh/dtheta = (I - dG/dh)^-1 dG/dtheta, taken per perturbation (G acts on each perturbation's
+    column alone) and carried through the head by forward-mode differentiation. field must be settled (every column of
+    rows converged); the result is the derivative of the fixed point itself, which differentiating through a fixed
+    number of damped steps approaches as the steps grow (tests/test_ph_optimum_planted_controls.py compares the two)."""
+    rows = np.asarray(rows)
+    inputs = world_input(world)[:, rows]
+    centre, width = params["centre"], params["width"]
+    by_centre, by_width = torch.func.jacfwd(lambda c, s: undamped_map(arm, layout, prepared, {**params, "centre": c, "width": s}, field, inputs),
+                                            argnums=(0, 1))(centre, width)  # [N, B, P] each
+    column = lambda state, column_input: undamped_map(arm, layout, prepared, params, state[:, None], column_input[:, None])[:, 0]  # noqa: E731
+    by_state = torch.func.vmap(torch.func.jacfwd(column, argnums=0), in_dims=(1, 1))(field, inputs)  # [B, N, N]
+    system = torch.eye(layout.num_nodes, dtype=DTYPE)[None] - by_state
+    tangents = torch.linalg.solve(system, torch.cat([by_centre, by_width], dim=2).permute(1, 0, 2))  # [B, N, 2P]
+    probability = lambda state: head_output(head, state)[0].reshape(-1)  # noqa: E731
+    outputs = torch.func.vmap(lambda tangent: torch.func.jvp(probability, (field,), (tangent,))[1])(tangents.permute(2, 1, 0))  # [2P, B * S]
+    num_proteins = centre.shape[0]
+    return outputs[:num_proteins].T.numpy(), outputs[num_proteins:].T.numpy()
 
 
 def head_output(head: dict, field: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
@@ -665,10 +699,11 @@ def gate_columns(head: dict, field: torch.Tensor, probability: torch.Tensor, act
 def control2_configuration(world: World, layout: Layout, arm: Arm, head: dict, seed_offset: float, sensitivity: torch.Tensor) -> dict:
     """Every protein's control 2 readings at one seed, one arm and one head.
 
-    Where the solve is iterated, a perturbation whose iteration does not settle within CONTROL2_MAX_ITERATIONS at the seed is
-    left out of every reading of the configuration (counted in unconverged_perturbations), the Jacobian is taken by
-    forward-mode differentiation through as many fixed steps as the slowest settling perturbation took, and a mirror's
-    output change is read over the perturbations that settle under the mirror too (the rest counted per protein)."""
+    The Jacobian is taken by forward-mode differentiation where the fixed point is an exact solve, and by the implicit
+    function theorem where the solve is iterated (implicit_output_jacobian). There a perturbation whose iteration does
+    not settle within CONTROL2_MAX_ITERATIONS at the seed is left out of every reading of the configuration (counted in
+    unconverged_perturbations), and a mirror's output change is read over the perturbations that settle under the
+    mirror too (the rest counted per protein)."""
     started = time.time()
     num_proteins = len(world.enzyme_node)
     centre0 = torch.as_tensor(world.reference_rest + seed_offset, dtype=DTYPE)
@@ -685,13 +720,16 @@ def control2_configuration(world: World, layout: Layout, arm: Arm, head: dict, s
     with torch.no_grad():
         everything = outputs(centre0, width0, np.arange(world.num_perturbations))[2]
     rows = np.flatnonzero(everything["converged"])
-    steps = int(everything["column_iterations"][rows].max()) if arm.placement == "inside" and arm.deviation == "live" else None
+    iterated = arm.placement == "inside" and arm.deviation == "live"
     with torch.no_grad():
-        probability, activation, settled = outputs(centre0, width0, rows, steps)
-    flat = lambda centre, width: outputs(centre, width, rows, steps)[0].reshape(-1)  # noqa: E731
-    jacobian_centre, jacobian_width = torch.func.jacfwd(flat, argnums=(0, 1))(centre0, width0)  # [B * S, P] each
-    jacobian_centre, jacobian_width = jacobian_centre.numpy(), jacobian_width.numpy()
+        probability, activation, settled = outputs(centre0, width0, rows)
     field = settled["field"]
+    if iterated:
+        jacobian_centre, jacobian_width = implicit_output_jacobian(world, layout, arm, head, {**params, "centre": centre0, "width": width0}, prepared,
+                                                                   rows, field)
+    else:
+        flat = lambda centre, width: outputs(centre, width, rows)[0].reshape(-1)  # noqa: E731
+        jacobian_centre, jacobian_width = (jacobian.numpy() for jacobian in torch.func.jacfwd(flat, argnums=(0, 1))(centre0, width0))  # [B * S, P]
     records = []
     for protein in range(num_proteins):
         nodes = sorted(set(world.slot_reaction[world.slot_protein == protein].tolist()))
@@ -717,7 +755,7 @@ def control2_configuration(world: World, layout: Layout, arm: Arm, head: dict, s
                         "pair_rank_beyond_gates": joint_rank - gate_rank, "mirror_change": min(mirror_changes),
                         "mirror_change_by_compartment": mirror_changes, "mirror_unconverged_perturbations": mirror_unconverged,
                         **{f"perturbations_moved_above_{threshold:g}": int((per_perturbation > threshold).sum()) for threshold in MOVED_THRESHOLDS}})
-    return {"arm": arm.name, "seed_offset": seed_offset, "perturbations_read": int(len(rows)), "iterations": steps or 0,
+    return {"arm": arm.name, "seed_offset": seed_offset, "perturbations_read": int(len(rows)), "iterations": int(everything["column_iterations"][rows].max()),
             "unconverged_perturbations": int(world.num_perturbations - len(rows)), "seconds": round(time.time() - started, 2), "proteins": records}
 
 
@@ -761,16 +799,29 @@ def control2_world_head(task: dict) -> list[dict]:
 
 
 def run_control2(world_seeds, heads=("untrained", "planted"), seed_offsets=(0.0, 1.0, -1.0), arms=ARMS, world_size: dict | None = None,
-                 jobs: int = 1) -> dict:
+                 jobs: int = 1, parts_directory: Path | None = None) -> dict:
     """Control 2 for every world seed, head, arm and seed offset, one process per (world seed, head) when jobs > 1;
-    world_size passes make_world's sizes (tests use a smaller world)."""
+    world_size passes make_world's sizes (tests use a smaller world). With parts_directory each (world seed, head) part
+    is written there as part_<seed>_<head>.json when it finishes, so that a run stopped part-way keeps what it did."""
     tasks = [{"world_seed": seed, "head": head, "arms": [arm.name for arm in arms], "seed_offsets": list(seed_offsets), "world_size": dict(world_size or {})}
              for seed in world_seeds for head in heads]
+    parts = []
+
+    def keep(part: list[dict]) -> None:
+        parts.append(part)
+        if parts_directory is not None and part:
+            parts_directory.mkdir(parents=True, exist_ok=True)
+            (parts_directory / f"part_{part[0]['world_seed']}_{part[0]['head']}.json").write_text(json.dumps(part, default=float) + "\n")
+
     if jobs > 1:
         with multiprocessing.get_context("spawn").Pool(jobs) as pool:
-            parts = pool.map(control2_world_head, tasks)
+            for part in pool.imap_unordered(control2_world_head, tasks):
+                keep(part)
     else:
-        parts = [control2_world_head(task) for task in tasks]
+        for task in tasks:
+            keep(control2_world_head(task))
+    order = {(task["world_seed"], task["head"]): index for index, task in enumerate(tasks)}
+    parts.sort(key=lambda part: order[(part[0]["world_seed"], part[0]["head"])] if part else -1)
     return {"control": 2, "configurations": [configuration for part in parts for configuration in part]}
 
 
@@ -1140,7 +1191,8 @@ def main() -> None:
         result = {**header, **world_summary(make_world(arguments.world_seed))}
     elif arguments.command == "control2":
         result = {**header, "worlds": [world_summary(make_world(seed)) for seed in arguments.world_seeds],
-                  **run_control2(arguments.world_seeds, heads=arguments.heads, arms=[ARM_BY_NAME[name] for name in arguments.arms], jobs=arguments.jobs)}
+                  **run_control2(arguments.world_seeds, heads=arguments.heads, arms=[ARM_BY_NAME[name] for name in arguments.arms], jobs=arguments.jobs,
+                                 parts_directory=None if arguments.output is None else arguments.output.with_suffix(".parts"))}
     else:
         tasks = control3_tasks(arguments.world_seeds, arguments.steps, arguments.learning_rate, arguments.gain_learning_rate, arguments.held_out_share,
                                arms=[ARM_BY_NAME[name] for name in arguments.arms], expected_labels=not arguments.no_expected_labels)
