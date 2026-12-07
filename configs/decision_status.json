@@ -43,12 +43,6 @@
    "row_sha256": "5a6a4872731d809d5a05aca6a26eae59afddd8bd6575b1c89f6cb614c8fa02fc",
    "checked": "2026-12-02"
   },
-  "6.1": {
-   "class": "owner",
-   "reason": "the CTD notice is drafted for you to send (docs/ctd_notice_draft.md)",
-   "row_sha256": "3a48d7ac4ae8bb69d67a9ac5c0a20efcac8f0d9a97b9dadf35508815ef978ba2",
-   "checked": "2026-12-02"
-  },
   "6.2": {
    "class": "external",
    "reason": "the Lombardo permission request is sent and waits on their reply",
@@ -423,9 +417,9 @@
   },
   "9.81": {
    "class": "owner",
-   "reason": "the per-edge normalisation question and the definition of count 3; the four counts are also owed on the rebuild",
-   "row_sha256": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
-   "checked": "2026-12-02"
+   "reason": "the definition of count 3; the four counts and the positive-feedback cycle count are owed on the rebuild (the per-edge normalisation question has no object since 20 November 2026, corrected 7 December)",
+   "row_sha256": "4a27675da31d67cc47aa6c0126575e37869e90f9855e898dd8237b2775281c3e",
+   "checked": "2026-12-07"
   },
   "9.83": {
    "class": "record",
@@ -680,10 +674,10 @@
    "checked": "2026-12-05"
   },
   "9.135": {
-   "class": "owner",
-   "reason": "whether a fixed pH optimum is a defect; the per-enzyme optima are owed before any build",
-   "row_sha256": "9c8ca65e01054ae495f27f29def51e5738c1f68ac0ea85283fc1e5ca55d37489",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "ruled 6 December 2026 (a defect, repaired); the sourced optima per EC number are owed on Fable before the build",
+   "row_sha256": "904b35b2e64e5e6eace989b81112a13fcd9dab2c5599af6bad1c4fdb6a76635a",
+   "checked": "2026-12-07"
   },
   "9.136": {
    "class": "session",
@@ -784,14 +778,20 @@
   "9.162": {
    "class": "session",
    "reason": "test 1 built and run on planted worlds on 5 December 2026; its Fable reading and the Fable passes sourcing tests 2 and 3 come next, and its design choices are the owner's",
-   "row_sha256": "81fd7de9a727067c76a35cfac0f365464b41a392395579cb529bc11af55b58d5",
-   "checked": "2026-12-05"
+   "row_sha256": "28cf3bf6fa66b2f9548321c56eb01fa9bc9127ec93bf374125b0e0d634533daa",
+   "checked": "2026-12-07"
   },
   "9.164": {
    "class": "session",
    "reason": "the per-resource licence check of OmniPath (research, Fable); then, for any restricted resource, a ruling on what the repository publishes",
    "row_sha256": "74e9eb8484394ed77eb3827ed85b311e54117792d4342f93cae7f3ce3c336b61",
    "checked": "2026-12-06"
+  },
+  "9.165": {
+   "class": "owner",
+   "reason": "the cross-validation design, points (1) to (7), including what now triggers the input freezes of 9.111 and 9.151 and the end of 9.130's hold",
+   "row_sha256": "4d97012a22c3bc9997274eb205a137a8b855f0afd83829a4ab41f703341f0d1f",
+   "checked": "2026-12-07"
   }
  }
 }

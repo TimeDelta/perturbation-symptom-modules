@@ -1842,6 +1842,12 @@
       "append_only": true,
       "what": "the 56 pore reactions of the pores_and_clamped_pools build that amendment item 37a asks for, listed at the owner's request of 6 December 2026 (\"for 37a, list the 56 pore reactions\") from a scratch build at commit 4fc91c9c on the Reactome release-98 exports of 4 December 2026 and Human-GEM 2.0.1, with their classes, conductance edges and catalyst genes; checked by an independent recount and against the code of 12 November 2026, which builds the same 56 on the same inputs (260 catalyst genes against 267, from the 37a (iii) and (v) removals); what was found on the way, among it the brain-expression gate applying to Human-GEM reactions only; engineering, nothing interpreted for [P 1]; the CSV tables and scripts beside it"
     },
+    "docs/records/2026-12/held_out_draw_deadlines_2026-12-07.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "which questions of the owner's question sheet of 7 December 2026, and which records, rules, scripts and documents on main at cbdc395a, are timed by the held-out draw that decision 9.165 removes (deadlines, holds, and what is the draw itself), written to answer the owner's \"2 what questions?\" and 9.165's open point (7); a read-only Fable pass with an independent Fable check appended; nothing ruled, no new deadline recommended"
+    },
     "docs/records/2026-12/item37a_pore_reactions_2026-12-06_build.md": {
       "class": "record",
       "recorded": "2026-12-06",

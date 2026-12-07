@@ -149,3 +149,13 @@ with the moved ion's channel term, the catalyst entities) are in `item37a_pore_r
 `reconcile/reaction_comparison.csv`; and the scripts `item37a_pore_reactions_2026-12-06_extract.py` (the listing), `item37a_pore_reactions_2026-12-06_capture.py` (a wrapper that
 recorded the build's own calls without changing its output) and `item37a_pore_reactions_2026-12-06_recount.py`. The built graphs stay in the
 session's scratch directory and are not committed.
+
+## Added 7 December 2026: section 4, point 1 is ruled
+
+The owner ruled that the brain-expression gate reaches a pore from every source ("i don't see why 37a wouldn't
+extend", 6 December 2026; item 37a of `docs/preregistration.md`, amended 7 December 2026). The 52 of section 4,
+point 1 is the count under GTEx alone, and with TRPA1 kept by its own ruling the gate leaves 53 of the 56. Under item
+37b's region rule it removes none of the four, since each has a catalyst at 1 or more in HPA's regional bulk under
+TPM, pTPM and nTPM (the amendment gives the values; recounted on the pinned files on 7 December 2026, not on a built
+graph). Not built: the gate in `mechanistic_pathway_learning/graph/reactome_import.py` still reaches Human-GEM
+reactions alone, on `main` and on the 37b branch.

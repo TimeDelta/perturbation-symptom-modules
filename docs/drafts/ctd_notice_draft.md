@@ -1,5 +1,8 @@
 # Notice of use to CTD: a draft for the owner to send
 
+**Sent (recorded 7 December 2026).** The owner, 6 December 2026: "i already sent the CTD notice. please stop suggesting
+it." The date it was sent was not given; decision 6.1 is closed. What follows is kept as the draft it was.
+
 CTD's data files state: "You must notify CTD, and describe your use of our data" and "For quality control purposes,
 you must provide CTD with periodic access to your publication of our data." Only the repository's owner can send
 that notice. The form is at <http://ctdbase.org/help/contact.go> (the site declines automated readers, so the form's

@@ -2861,7 +2861,18 @@ conductance flagged; `MAR06534` is split into a pore node carrying chloride alon
 1 Cl- : 2 HCO3- stoichiometry, SLC26A8 being kept as a carrier and excluded from the pore test (the owner: "SLC26A8
 accepted."); and TRPA1 stays, on rodent functional evidence from three laboratories and human mRNA only (the owner:
 "keep TRPA1 with the stated rodent-only plus human mRNA note"). TRPV5 and TRPV6 stay out until a pass shows one of
-them on a central cell class, a pore with no such evidence not being added (the owner, 20 November 2026: "Yea").
+them on a central cell class, a pore with no such evidence not being added (the owner, 20 November 2026: "Yea"). **Amended 7 December 2026: part (iii)'s test reaches a pore from every source** (the owner, 6 December 2026: "i don't
+see why 37a wouldn't extend", asked whether the brain-expression gate that `reactome_import.py` applies to Human-GEM
+reactions alone, a catalyst at 1 TPM or more in a GTEx brain tissue, should also apply to the Reactome and curated
+pores; `docs/records/2026-12/item37a_pore_reactions_2026-12-06.md`, section 4, point 1). A pore none of whose catalysts
+passes the test is not added, whatever its source. TRPA1's reaction `RCT_9701055` stays, by the ruling of 16 November
+2026 above. Under the test as it stands before 37b, on the inputs of 6 December 2026, this removes three reactions,
+`RCT_975449` (GABRR1 to GABRR3), `RCT_1299338` (KCNK18) and `RCT_1299359` (KCNK16 and KCNK17), and leaves 53 of the 56.
+Once 37b is built the test is 37b's (any brain region of GTEx or of HPA's regional bulk), and under it the gate removes
+none of the 56: in HPA's regional bulk (the pinned version 26.0 file) a catalyst of each of the three reaches 1 under
+each of TPM, pTPM and nTPM (GABRR2 1.8 TPM in the cerebellum, KCNK18 1.2 in the hypothalamus, KCNK17 1.2 in the
+midbrain; TRPA1 2.2 in the hippocampal formation), a count made on the file on 7 December 2026 and not on a built
+graph, so it is taken again on the first graph built under 37b. Not built.
 (vi) **A pore catalyst is classed by what TCDB's entry text and UniProt say it does, not by its TC class number** (the
 owner: "use functional description"), each disagreement between the two recorded beside its gene; the screen of the
 267 catalyst genes of the 56 pore reactions found one reaction mixing a channel and a carrier, which is the second
