@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from mechanistic_pathway_learning.evaluation.experiment_data import EVIDENCED_NEGATIVE_ARRAYS, load_experiment_data, restrict_to_perturbations
+from mechanistic_pathway_learning.evaluation.experiment_data import EVIDENCED_NEGATIVE_ARRAYS, gene_seed_of_perturbation_id, load_experiment_data, restrict_to_perturbations
 from mechanistic_pathway_learning.evidence.load_monogenic_phenotype_annotations import load_hpo_is_a_parents_from_obo
 from mechanistic_pathway_learning.evidence.phenopacket_store import (
     ABSENT_ANCESTOR_EXCLUSION,
@@ -335,6 +335,86 @@ def test_a_counts_as_negative_row_without_a_source_still_needs_a_positive(tmp_pa
                   "keep": [False], "reason": ["x"], "counts_as_negative": [True]}).to_parquet(selection)
     data = load_experiment_data(graph_directory, evidence_directory, label_selection=selection, symptoms=["anxiety", "depressed_mood"])
     assert not data.evidenced_negative.any() and data.label_selection_summary["selection_rows_not_matching_a_positive"] == 1
+
+
+def test_gene_seed_of_perturbation_id_follows_the_assemblers_alleles():
+    assert gene_seed_of_perturbation_id("LITAF") == ("LITAF", -1.0, "LITAF")
+    assert gene_seed_of_perturbation_id("SETD2|gain_of_function") == ("SETD2", 1.0, "SETD2 (gain of function)")
+    assert gene_seed_of_perturbation_id("HTT|CAG_repeat_expansion") is None  # a neomorph: its curated targets, not its gene
+
+
+def test_a_perturbation_without_a_label_grade_positive_enters_with_its_evidenced_negatives_alone(tmp_path: Path):
+    """Decision 9.92, ruled by the owner on 7 December 2026 ("Yes. It is added with its negatives alone"). Until then
+    the loader placed an evidenced negative only on a perturbation with a positive of a label grade, so every
+    perturbation below but GENEA was left out and its negatives were counted as placed nowhere; this test fails there.
+
+    GENEB has a grade C record only, GENEE a record with no positive report, GENEC no record at all, and the allele
+    GENED|gain_of_function no record while its gene's loss of function has one. GENEZ is not a gene of the graph,
+    HTT|CAG_repeat_expansion a neomorph with no record, and pitavastatin a compound the evidence table does not hold,
+    which the admission rules alone put there: none of the three enters."""
+    graph_directory, evidence_directory = tmp_path / "graph", tmp_path / "evidence"
+    graph_directory.mkdir()
+    evidence_directory.mkdir()
+    genes = ["GENEA", "GENEB", "GENEC", "GENED", "GENEE", "HTT", "HMGCR"]
+    pd.DataFrame({"node_id": [f"GENE:{gene}" for gene in genes] + ["R1"], "node_type": ["gene"] * len(genes) + ["reaction"], "degree": [1] * len(genes) + [3],
+                  "gene_symbol": genes + [None], "in_metabolic_layer": [True, False, True, False, False, False, True, True]}).to_parquet(graph_directory / "nodes.parquet")
+    pd.DataFrame({"source_id": [f"GENE:{gene}" for gene in genes], "target_id": ["R1"] * len(genes), "relation_type": ["catalyzed_by"] * len(genes)}).to_parquet(graph_directory / "edges.parquet")
+    (graph_directory / "relation_types.json").write_text(json.dumps(["catalyzed_by"]))
+
+    def row(perturbation_id, perturbation_type, symptom, grade, cluster, node, positive_reports=1, sign=-1.0):
+        return {"perturbation_id": perturbation_id, "perturbation_type": perturbation_type, "perturbation_label": perturbation_id, "group_id": perturbation_id.split("|")[0],
+                "disease_cluster_id": cluster, "symptom": symptom, "relation": "induces", "grade": grade, "weight": 0.8, "in_metabolic_layer": True,
+                "label_frequency": 0.5, "source": "HPO-OMIM", "positive_report_count": positive_reports, "perturbation_nodes": json.dumps([[node, sign, 1.0]])}
+    pd.DataFrame([
+        row("GENEA", "gene", "anxiety", "A", "cluster:GENEA", "GENE:GENEA"),
+        row("GENEB", "gene", "insomnia", "C", "cluster:GENEA", "GENE:GENEB"),
+        row("GENEE", "gene", "fatigue", "A", "cluster:GENEE", "GENE:GENEE", positive_reports=0),
+        row("GENED", "gene", "anxiety", "A", "cluster:GENED_DISEASE", "GENE:GENED"),
+        row("CID100002250", "drug", "depressed_mood", "B", "CHEMBL1", "GENE:HMGCR"),
+    ]).to_parquet(evidence_directory / "evidence_records.parquet")
+    count_rows = [("GENEB", "GENEB", "depressed_mood", 4), ("GENEC", "GENEC", "anxiety", 3), ("GENED|gain_of_function", "GENED", "insomnia", 2),
+                  ("GENEE", "GENEE", "fatigue", 2), ("GENEZ", "GENEZ", "anxiety", 2), ("HTT|CAG_repeat_expansion", "HTT", "anxiety", 2)]
+    counts = tmp_path / "counts.parquet"
+    pd.DataFrame([{"perturbation_id": p, "gene": g, "symptom": s, INDIVIDUALS_OBSERVED_COLUMN: 0, INDIVIDUALS_ASSESSED_COLUMN: n, "individuals_absent_root_exclusion": n,
+                   "individuals_absent_study_complete": 0, "individuals_absent_ancestor_exclusion": 0, "individuals_narrow_exclusion_not_counted": 0,
+                   "individuals_observed_in_carved_out_descendant": 0, "individuals_exclusion_below_minimum_age": 0, "individuals_exclusion_age_unknown": 0,
+                   "studies": "PMID:1", "exclusion_rule": "root_or_study_complete"} for p, g, s, n in count_rows]).to_parquet(counts)
+    path, _, _ = build(tmp_path, evidence_directory, "negatives", "--mask-grades", "C", "--phenopacket-counts", str(counts), "--phenopacket-exclusions-as-negative",
+                       "--statin-trial-negatives-as-negative", "--statin-trial-negatives", str(statin_table(tmp_path / "statins.csv")), "--admit-class-extrapolation")
+    symptoms = ["anxiety", "depressed_mood", "fatigue", "insomnia"]
+    data = load_experiment_data(graph_directory, evidence_directory, label_selection=path, symptoms=symptoms, group_by="disease_cluster")
+    entered = ["GENEB", "GENEC", "GENED|gain_of_function", "GENEE"]
+    assert sorted(data.perturbation_ids) == sorted(["CID100002250", "GENEA", "GENED", *entered])
+    column = {symptom: index for index, symptom in enumerate(data.symptoms)}
+    for perturbation_id, symptom in (("GENEB", "depressed_mood"), ("GENEC", "anxiety"), ("GENED|gain_of_function", "insomnia"), ("GENEE", "fatigue")):
+        position = data.perturbation_ids.index(perturbation_id)
+        assert not data.outcomes[position].any()  # its evidenced negatives are its only labels
+        assert data.evidenced_negative[position].tolist() == [name == symptom for name in data.symptoms]
+        assert data.evidenced_negative_source[position, column[symptom]] == "Phenopacket-Store" and data.label_mask[position, column[symptom]]
+    geneb = data.perturbation_ids.index("GENEB")  # the grade C pair is masked, as on any perturbation; the rest are unlabelled
+    assert not data.label_mask[geneb, column["insomnia"]] and data.masked_for_soft_evidence[geneb, column["insomnia"]]
+    assert data.label_mask[geneb, column["anxiety"]] and not data.evidenced_negative[geneb, column["anxiety"]]
+    seeded = {perturbation_id: ([data.node_ids[node] for node in data.perturbation_seeds[position]], data.perturbation_signs[position].tolist(), data.group_ids[position],
+                                bool(data.in_metabolic_layer[position]), data.perturbation_labels[position])
+              for position, perturbation_id in enumerate(data.perturbation_ids)}
+    assert seeded["GENEB"][:3] == (["GENE:GENEB"], [-1.0], "cluster:GENEA")  # from its own grade C record, so it joins that record's cluster
+    assert seeded["GENEE"][:3] == (["GENE:GENEE"], [-1.0], "cluster:GENEE")  # from its record with no positive report
+    assert seeded["GENEC"] == (["GENE:GENEC"], [-1.0], "cluster:GENEC", True, "GENEC")  # no record: its gene node, a cluster of its own
+    assert seeded["GENED|gain_of_function"] == (["GENE:GENED"], [1.0], "cluster:GENED_DISEASE", False, "GENED (gain of function)")  # its gene's cluster
+    summary = data.label_selection_summary
+    assert summary["perturbations_entered_with_evidenced_negatives_alone"] == sorted(entered)
+    assert summary["of_them_seeded_from_a_graph_gene_node"] == ["GENEC", "GENED|gain_of_function"]
+    assert summary["perturbations_with_evidenced_negatives_not_entered"] == {
+        "compound_not_in_the_evidence_table": ["CID100132804"], "allele_without_a_record_not_seeded_here": ["HTT|CAG_repeat_expansion"], "gene_not_in_the_graph": ["GENEZ"]}
+    # GENEZ, the neomorph and pitavastatin's two rows (its trials name depressed mood and insomnia) are placed nowhere
+    assert summary["evidenced_negative_rows_whose_pair_is_not_in_the_table"] == 4
+    before = load_experiment_data(graph_directory, evidence_directory, label_selection=path, symptoms=symptoms, group_by="disease_cluster",
+                                  enter_with_evidenced_negatives_alone=False)
+    assert sorted(before.perturbation_ids) == ["CID100002250", "GENEA", "GENED"]
+    assert before.label_selection_summary["evidenced_negative_rows_whose_pair_is_not_in_the_table"] == 8
+    assert "perturbations_entered_with_evidenced_negatives_alone" not in before.label_selection_summary
+    in_the_layer = load_experiment_data(graph_directory, evidence_directory, label_selection=path, symptoms=symptoms, metabolic_layer_only=True)
+    assert "GENEC" in in_the_layer.perturbation_ids and "GENED|gain_of_function" not in in_the_layer.perturbation_ids
 
 
 def test_the_curated_statin_table_and_the_minimum_ages_cover_what_they_must():
