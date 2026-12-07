@@ -277,6 +277,8 @@ def test_the_control2_summary_has_a_row_per_arm_and_group(control2_small, small)
         configurations.append({**configuration, "world_seed": 3, "head": "untrained", "by_group": control2_aggregate(configuration["proteins"])})
     lines = summarise_control2({"configurations": configurations})
     assert sum(line.startswith("| post_loop/raw/inert/own_field |") for line in lines) == 3
+    table = [line for line in lines if line.startswith("|")]
+    assert len({line.count("|") for line in table}) == 1  # every row has the header's columns
 
 
 def test_the_input_is_the_perturbation_sign_at_its_genes(small):
