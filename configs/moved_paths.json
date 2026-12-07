@@ -196,11 +196,11 @@
     {"from": "docs/special_population_carrier_signal.md", "to": "docs/generated/special_population_carrier_signal.md", "date": "2026-11-27", "phase": 2},
     {"from": "docs/steady_state_readout_alternatives.md", "to": "docs/records/2026-10/steady_state_readout_alternatives.md", "date": "2026-11-27", "phase": 2},
     {"from": "docs/tardive_dyskinesia_construct_2026-11-07.md", "to": "docs/records/2026-11/tardive_dyskinesia_construct_2026-11-07.md", "date": "2026-11-27", "phase": 2},
-    {"from": "docs/target_occupancy_measured.md", "to": "docs/generated/target_occupancy_measured.md", "date": "2026-11-27", "phase": 2}
+    {"from": "docs/target_occupancy_measured.md", "to": "docs/generated/target_occupancy_measured.md", "date": "2026-11-27", "phase": 2},
+    {"from": "docs/drafts/ctd_notice_draft.md", "to": "docs/records/2026-10/ctd_notice_draft.md", "date": "2026-12-07", "phase": 2}
   ],
   "planned": [
     {"from": "docs/off_target_scoping.md", "to": "docs/records/2026-10/off_target_scoping.md", "phase": 2},
-    {"from": "docs/drafts/ctd_notice_draft.md", "to": "docs/records/2026-10/ctd_notice_draft.md", "phase": 2},
     {"from": "docs/curated_alternative_members.csv", "to": "configs/curated_alternative_members.csv", "phase": 3},
     {"from": "docs/curated_dead_end_mechanisms.csv", "to": "configs/curated_dead_end_mechanisms.csv", "phase": 3},
     {"from": "docs/curated_edge_species.csv", "to": "configs/curated_edge_species.csv", "phase": 3},
