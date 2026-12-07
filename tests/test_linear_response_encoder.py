@@ -643,14 +643,14 @@ def test_edge_wise_propagation_equals_the_stacked_product_with_gradients():
 
 
 def test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took(monkeypatch):
-    """Amendment item 7 of 12 October 2026: both encoders iterate until the relative change falls below 1e-3, in place
-    of the fixed eight steps (the owner: "8 steps is arbitrary, not physiological"). Since the build of decision 9.157
-    (2 December 2026) the linear-response encoder finds that fixed point by a root-finder from rest whose per-node settle
-    test, |F(h) - h| <= rtol |h| + atol with F the damped round, carries item 7's 1e-3 as rtol (provisional until the
-    owner rules the amendment of item 7). So settled means that one more damped round applied to the settled state moves
-    no node by more than that, and so moves the whole state by less than 1e-3 relative, item 7's measure. A set number
-    of rounds (num_steps) runs from h(0) = u: it is a transient reading, not further rounds of the solve, so it is not
-    what the settled state is checked against."""
+    """Amendment item 7 of 12 October 2026: the encoder iterates to a fixed point in place of the fixed eight steps (the
+    owner: "8 steps is arbitrary, not physiological"). Since the build of decision 9.157 (2 December 2026) the
+    linear-response encoder finds that fixed point by a root-finder from rest whose per-node settle test,
+    |F(h) - h| <= rtol |h| + atol with F the undamped round, uses rtol and atol 1e-12 (the owner's ruling of 7 December
+    2026; message passing keeps item 7's 1e-3, the relative change of the whole state). So settled means that one more
+    round applied to the settled state moves no node by more than its allowance, and here the solver over-converges well
+    below it. A set number of rounds (num_steps) runs from h(0) = u: it is a transient reading, not further rounds of the
+    solve, so it is not what the settled state is checked against."""
     from mechanistic_pathway_learning.models import linear_response_encoder as encoder_module
     from mechanistic_pathway_learning.models.linear_response_encoder import (
         DEFAULT_FIXED_POINT_TOLERANCE,
@@ -695,7 +695,7 @@ def test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took(mo
     # another round changes the state by less than the tolerance, which is what settled means: at every node
     allowance = DEFAULT_FIXED_POINT_TOLERANCE * state.abs() + settling.fixed_point_absolute_tolerance
     assert bool(((one_more - state).abs() <= allowance).all())
-    # and so over the whole state, item 7's measure
+    # the solver over-converges, so the whole-state relative change sits well below the tolerance here too
     change = torch.linalg.vector_norm(one_more - state) / torch.linalg.vector_norm(state)
     assert float(change) < DEFAULT_FIXED_POINT_TOLERANCE
 

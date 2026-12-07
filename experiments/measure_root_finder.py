@@ -42,6 +42,13 @@ propagation channels and no cell-class weights, edge gates, entry nodes or descr
 Usage, from the repository root:
   OMP_NUM_THREADS=1 PYTHONPATH=. python experiments/measure_root_finder.py --threads 1 --repeats 2 --before-commit dbaa408 \
       --gains init --output docs/generated/root_finder_measurement_float64_solve_init_gains_2026-12-02.json
+
+--largest-node reports M instead, the largest absolute node of the settled response at the untrained gains, on a project
+release graph (the per-graph readout the settle-tolerance guarantee of item 7's amendment needs, decision 9.157), with
+the budget check rtol * M + atol <= 1e-11:
+  OMP_NUM_THREADS=1 PYTHONPATH=. python experiments/measure_root_finder.py --threads 1 --batch-size 8 \
+      --largest-node data/releases/v0.4/graph_full \
+      --output docs/generated/root_finder_largest_node_v0.4_2026-12-07.json
 """
 from __future__ import annotations
 
@@ -111,6 +118,77 @@ def perturbation_batch(num_nodes: int, batch_size: int, seed: int) -> tuple[torc
         sign_and_magnitude[row, :count, 0] = torch.as_tensor(generator.choice([-1.0, 1.0], count))
         sign_and_magnitude[row, :count, 1] = 1.0
     return index, sign_and_magnitude
+
+
+def load_release_graph(graph_dir: Path) -> tuple[list[str], torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    """A project release graph read from graph_dir (edges.parquet, nodes.parquet, relation_types.json) as the tuple
+    (relation names, source, target, relation, sign, currency mask, gene mask), node ids mapped to 0..N-1 in the
+    nodes file's order so every node is counted, isolated ones included. Only columns the fixed-point readout needs are
+    read; this is not the trainer's full graph build (no cofactor or depletion edges, which a v0.4 release predates)."""
+    import pandas as pd
+
+    names = json.loads((graph_dir / "relation_types.json").read_text())
+    nodes = pd.read_parquet(graph_dir / "nodes.parquet")
+    edges = pd.read_parquet(graph_dir / "edges.parquet")
+    index_of = {node_id: position for position, node_id in enumerate(nodes["node_id"])}
+    source = torch.as_tensor(edges["source_id"].map(index_of).to_numpy(), dtype=torch.long)
+    target = torch.as_tensor(edges["target_id"].map(index_of).to_numpy(), dtype=torch.long)
+    relation = torch.as_tensor(edges["relation_type"].map({name: position for position, name in enumerate(names)}).to_numpy(), dtype=torch.long)
+    sign = torch.as_tensor(edges["sign"].to_numpy(), dtype=torch.float32)
+    currency = torch.as_tensor(nodes["is_currency"].fillna(False).to_numpy(), dtype=torch.bool)
+    gene = torch.as_tensor((nodes["node_type"] == "gene").to_numpy(), dtype=torch.bool)
+    return names, source, target, relation, sign, currency, gene
+
+
+def largest_node(arguments) -> dict:
+    """M, the largest absolute node of the settled response, on a project release graph at the untrained gains (the
+    per-graph readout for the settle-tolerance guarantee of item 7's amendment, decision 9.157). The fixed point does
+    not depend on the damping or the tolerance, so this reads it under the ruled solver (no damping, rtol and atol
+    1e-12) directly: a batch of single-gene losses, solved in float64, and M = max over the batch, the nodes and the
+    channels of |response|. rtol * M + atol must be at most 1e-11 = 1e-10 * (1 - 0.9) for no node to cross decision
+    9.158 (3)'s 1e-10 reach threshold (the guarantee in the encoder's 'Running to a fixed point')."""
+    torch.set_num_threads(arguments.threads)
+    graph_dir = Path(arguments.largest_node)
+    rtol, atol = 1e-12, 1e-12  # the owner's ruled settle tolerance of 7 December 2026
+    names, source, target, relation, sign, currency, gene = load_release_graph(graph_dir)
+    num_nodes = currency.shape[0]
+    torch.manual_seed(0)  # the untrained gain draw, as 'init' means elsewhere here
+    features = torch.randn(num_nodes, 8, generator=torch.Generator().manual_seed(1))
+    encoder = LinearResponseEncoder(num_nodes, names, source, target, relation, sign, features, 8,
+                                    non_propagating_nodes=currency, propagation_channels=4, normalisation="forward_cone",
+                                    fixed_point_tolerance=rtol, fixed_point_absolute_tolerance=atol,
+                                    max_propagation_steps=60, max_relaxation_steps=300, solve_dtype=torch.float64).to(torch.float64)
+    gene_indices = torch.nonzero(gene, as_tuple=False).flatten()
+    chosen = gene_indices[torch.randperm(gene_indices.numel(), generator=torch.Generator().manual_seed(arguments.seed))[:arguments.batch_size]]
+    index = torch.full((arguments.batch_size, 1), -1, dtype=torch.long)
+    index[:, 0] = chosen
+    sign_and_magnitude = torch.zeros(arguments.batch_size, 1, 2, dtype=torch.float64)
+    sign_and_magnitude[:, 0, 0] = -1.0  # a loss of function
+    sign_and_magnitude[:, 0, 1] = 1.0
+    with torch.no_grad(), warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        response = encoder.response(index, sign_and_magnitude)
+    largest = float(response.abs().max())
+    budget = 1e-11  # 1e-10 * (1 - 0.9)
+    within = rtol * largest + atol <= budget
+    record = {
+        "what": "M, the largest absolute node of the settled response at the untrained gains, for the settle-tolerance "
+                "guarantee of item 7's amendment (decision 9.157); experiments/measure_root_finder.py --largest-node",
+        "date": datetime.date.today().isoformat(),
+        "graph": {"dir": str(graph_dir), "nodes": num_nodes, "edges": int(source.numel()),
+                  "note": "v0.4 (6 October 2026 release), the project graph on this machine; the current graph is the v5 "
+                          "rebuild, not on this machine, so M is re-checked there when it is built (CLAUDE.md, 'A "
+                          "measurement carries the graph it was taken on')"},
+        "encoder": "forward_cone, 4 propagation channels, no damping, no cell classes, gates, entry nodes or descriptors; "
+                   "currency metabolites non-propagating",
+        "batch": {"size": arguments.batch_size, "seeds": "one gene loss each, drawn at --seed", "seed": arguments.seed},
+        "settled": encoder.propagation_settled, "map_evaluations": encoder.propagation_steps_taken,
+        "largest_absolute_node_M": largest,
+        "rtol": rtol, "atol": atol, "rtol_M_plus_atol": rtol * largest + atol,
+        "budget_1e-11": budget, "within_budget": bool(within),
+        "code": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPOSITORY_ROOT, capture_output=True, text=True).stdout.strip(),
+    }
+    return record
 
 
 def encoder_before_the_build(commit: str):
@@ -328,10 +406,20 @@ def main() -> None:
     parser.add_argument("--child", choices=["before", "after"], default=None, help=argparse.SUPPRESS)
     parser.add_argument("--dtype", default="float32", help=argparse.SUPPRESS)
     parser.add_argument("--settings", default="{}", help=argparse.SUPPRESS)
+    parser.add_argument("--largest-node", default=None,
+                        help="a project release graph_full directory: report M, the largest absolute node of the settled "
+                             "response at the untrained gains, and the settle-tolerance budget check, instead of the "
+                             "synthetic-graph comparison")
     parser.add_argument("--output", type=Path, default=None)
     arguments = parser.parse_args()
     if arguments.child is not None:
         run_child(arguments)
+        return
+    if arguments.largest_node is not None:
+        record = largest_node(arguments)
+        print(json.dumps(record, indent=1))
+        if arguments.output is not None:
+            arguments.output.write_text(json.dumps(record, indent=1) + "\n")
         return
     arguments.settings_list = [(f"rtol 1e-3, atol {absolute:g}" + ("" if memory == 5 else f", Anderson memory {memory}"),
                                 dict(fixed_point_tolerance=1e-3, fixed_point_absolute_tolerance=absolute, max_propagation_steps=arguments.cap,

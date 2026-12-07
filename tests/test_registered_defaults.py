@@ -42,7 +42,7 @@ def test_the_registered_choices_of_13_october_are_on_by_default():
     assert linear_response["class_weight_rule"] == "limiting_step"
     assert linear_response["input_weights"] == "positive"
     assert linear_response["descriptor_treatment"] == "seed_masked"
-    assert linear_response["fixed_point_tolerance"] == pytest.approx(1e-3)
+    assert linear_response["fixed_point_tolerance"] == pytest.approx(1e-12)  # the owner's ruling of 7 December 2026 (was 1e-3)
     assert linear_response["extracellular_coupling"] and linear_response["cofactor_relations"]
     message_passing = resolved([*DATA_PATHS, "--encoder", "message_passing"])
     assert message_passing["descriptor_treatment"] == "seed_masked"

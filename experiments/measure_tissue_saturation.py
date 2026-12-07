@@ -17,8 +17,8 @@ has no gene of its own and takes the mean of the shares of the genes in its Huma
 metabolite node takes the mean over the reactions it takes part in. A node that none of these reaches carries no
 weight and does not enter any tissue's mean.
 
-Propagation. The recurrence is the linear-response encoder's, h(t+1) = (1 - damping) h(t) + damping (A h(t) + u)
-with the registered damping of 0.5, but every relation's gain is 1 and the adjacency is the mean over incoming
+Propagation. The recurrence is the linear-response encoder's, h(t+1) = A h(t) + u, undamped since the owner's ruling
+of 7 December 2026 (damping 0.5 before then), but every relation's gain is 1 and the adjacency is the mean over incoming
 edges. This is a structural measurement of where a perturbation goes, not a model: the gains are learned and no
 model has been trained on this table, so reading peak steps off untrained gains would measure the initialisation.
 The script runs past the 8 steps every run before 12 October 2026 ran on purpose, because 13.8 recorded that the
@@ -55,7 +55,7 @@ RULE_TOKEN = re.compile(r"[A-Za-z0-9_.-]+")
 # point by the root-finder of decision 9.157, so the 8-step readings below are a comparison with that earlier window,
 # not with the registered encoder.
 STEPS_BEFORE_FIXED_POINT = 8
-REGISTERED_DAMPING = 0.5
+REGISTERED_DAMPING = 1.0  # no damping, the owner's ruling of 7 December 2026 (0.5 before then); mirrors the registered encoder
 REGISTERED_CONTRACTION = 0.9  # the encoder bounds every relation gain by this, which is what makes the iteration converge
 
 

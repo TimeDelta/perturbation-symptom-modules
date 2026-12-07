@@ -3,8 +3,14 @@
 A draft for the owner. Written on 2 December 2026 by the engineering pass that finished the build of
 decision 9.157's root-finder (branch `worktree-agent-a49c9376b576bfed0`, pushed as `root-finder-9157-wip`); its working log is
 `docs/drafts/root_finder_build.progress.md`. Decision 9.157's status reads "owed with the build: the amendment of item 7
-and the settle tolerance, proposed to the owner"; this is that draft. Nothing in `docs/preregistration.md` or
-`configs/registered_rules.json` is edited by it.
+and the settle tolerance, proposed to the owner"; this is that draft.
+
+**Update, 7 December 2026.** The owner ruled the settle tolerance and the removal of damping: no damping, rtol 1e-12 and
+atol 1e-12 ("i don't want damping any more"; "originally i had the rtol around 1e-12 and 1e-10. what about using
+those?"). Part 1's clauses below are updated to the ruled values and the guarantee, and the amendment is registered as
+**item 42** of `docs/preregistration.md` in the commit that lands the root-finder (9.157 (a)); the earlier claim that
+nothing in `docs/preregistration.md` is edited no longer holds. **Part 2 is kept as history**: its tables are the
+2 December 2026 measurement at the then-provisional rtol 1e-3, read for the owner's ruling, and are not re-measured.
 
 **Which model wrote it, and what that means here.** The pass did not run on Fable. CLAUDE.md ("Models") counts "interpreting
 a measurement for a decision" as research, which is done on Fable. Part 1 (what the build does, in the registration's
@@ -24,30 +30,39 @@ The item's number is taken when it is registered (the fine-symptom-list draft ho
 > differentiates implicitly, with a matrix-free iterative solve"), and built first on the encoder as it stands, before
 > 37f's saturation, floor and headroom (decision 9.157, 30 November 2026).
 >
-> (1) **What is solved.** A fixed point of the encoder's damped round, h = P((1 - d) h + d (sum_r gain_r S_r h + u)),
-> P being the extracellular pool's mean and the presence mask. **In this build only**, the 0.9 gain clamp and the
+> (1) **What is solved.** A fixed point of the encoder's round, h = P(sum_r gain_r S_r h + u), undamped since the
+> owner's ruling of 7 December 2026, P being the extracellular pool's mean and the presence mask. **In this build only**, the 0.9 gain clamp and the
 > `normalisation` divisor stay (9.157 (b)), because a linear map without them can have no stable state. With them the
 > map is a contraction with one fixed point, the one item 7's iteration reached, so the solver can be checked against
 > it. The registered design is otherwise: 37f (5) removes the clamp, and item 40 (5) admits several stable states and
 > reads the branch continued from rest. From the saturation commit on, the solver does not assume uniqueness. The
-> damping d does not move a fixed point.
+> damping d, kept as a parameter for a transient reading, does not move a fixed point.
 >
 > (2) **How.** From rest (the zero state; no state is carried from an earlier call or epoch, 9.157 (e)), by Anderson
-> mixing of the damped round with coefficients per perturbation (per seed column under the registered forward_cone
+> mixing of the undamped round h <- sum_r gain_r (S_r h) + u, then the extracellular pool and the presence mask, with
+> coefficients per perturbation (per seed column under the registered forward_cone
 > normalisation), so that no perturbation's result depends on the batch it shares. The solve runs in float64, forward
 > and backward, whatever the parameters' format, and the response returns in the parameters' format (the owner, 2
 > December 2026: "(b) float64 and keep 1e-10"), so that a node that is exactly zero under the parameters settles below
 > the reach threshold of 9.158 (3). A perturbation Anderson mixing has
-> not settled within its cap is run by the plain relaxation, the damped round repeated, from rest (9.157 (d)). The
+> not settled within its cap is run by the plain undamped iteration from rest (9.157 (d)). Damping is removed (the
+> owner, 7 December 2026: "i don't want damping any more"); it never moved the fixed point. The
 > backward pass differentiates the fixed point implicitly: the adjoint system w = g + J^T w is solved matrix-free by
 > the same mixing, J^T applied by reverse-mode products, so no per-round graph is kept.
 >
-> (3) **The stopping rule.** A perturbation has settled when, at every node and channel, the change between two rounds
-> is at most rtol times the node's value plus atol: |F(h) - h| <= rtol |h| + atol, F the damped round (the owner, 30
-> November 2026: "shouldn't it be max relative change in node activation between rounds?"). rtol is **1e-3**, item 7's
-> number, now read per node in place of the whole batch's Frobenius norm. atol is **[the value the owner rules; part
-> 2]**; it is there because a purely relative test never ends at a node whose settled value is zero, which the negative
-> edges allow (9.157 (a)).
+> (3) **The stopping rule.** A perturbation has settled when, at every node and channel, the residual is at most rtol
+> times the node's value plus atol: |F(h) - h| <= rtol |h| + atol, F the undamped round, so F(h) - h is the
+> steady-state residual (the owner, 30 November 2026: "shouldn't it be max relative change in node activation between
+> rounds?"). rtol is **1e-12** and atol is **1e-12** (the owner, 7 December 2026: "originally i had the rtol around
+> 1e-12 and 1e-10. what about using those?"; 1e-12 keeps the reach-threshold guarantee below and 1e-10 does not),
+> replacing item 7's registered 1e-3, the Frobenius norm of the whole batch, for the linear-response encoder; message
+> passing keeps 1e-3 (clause (5)). The guarantee: while the gain clamp stands one round contracts by at most q = 0.9 in
+> the max norm, so every node settles within (rtol M + atol)/(1 - q) of the fixed point, M the largest node; with
+> rtol M + atol at most 1e-11 = 1e-10 (1 - q) no node crosses 9.158 (3)'s reach threshold of 1e-10. M is measured on
+> `data/releases/v0.4/graph_full` (the graph on this machine, 7 December 2026: M = 0.50 at the untrained gains,
+> `experiments/measure_root_finder.py --largest-node`), so rtol M + atol is 1.5e-12, inside the budget, which holds
+> while M stays below about 10; M is re-checked on the v5 graph when it is built. atol is there because a purely
+> relative test never ends at a node whose settled value is zero, which the negative edges allow (9.157 (a)).
 >
 > (4) **When it does not settle.** A perturbation that has settled neither within Anderson mixing's cap nor within the
 > fallback's is not returned silently: a warning gives the worst node's change against its allowance, the run record

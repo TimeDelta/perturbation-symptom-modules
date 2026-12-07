@@ -26,9 +26,10 @@ many map evaluations as its slowest column needs.
 Anderson mixing (type II, the constrained least-squares form, as anderson_fixed_point in exposure_ramp.py): with the
 residuals r_i = F(x_i) - x_i of the last memory + 1 iterates of a column, the coefficients a minimise |sum_i a_i r_i|^2
 subject to sum_i a_i = 1, and the column's next iterate is sum_i a_i F(x_i). The mixing parameter is 1 because the
-encoder's map is already the damped round, (1 - damping) h + damping (messages + input), which is the prototype's
-relaxation step of 0.5 on the undamped map and has the same fixed point. With memory 0 it is the plain iteration
-x <- F(x), the plain relaxation, and keeps no history. The residuals' inner products are accumulated in float64 (after
+encoder's map is the round itself, h <- messages + input then the extracellular pool and the presence mask, applied once
+with no extra relaxation (the owner removed damping on 7 December 2026; the round is undamped, and damping, kept as a
+settable parameter, never moved the fixed point). With memory 0 it is the plain iteration x <- F(x), the plain
+relaxation, and keeps no history. The residuals' inner products are accumulated in float64 (after
 a sum over the channels in the state's dtype) and the small least-squares system is solved in float64 whatever the
 state's dtype, with a regularization added to the Gram matrix's diagonal, relative to its largest diagonal entry; a
 column whose system cannot be solved takes the plain step. The regularization and the memory set how fast the
@@ -43,9 +44,9 @@ loop (37f (1)), which can make several states.
 
 The settle tests. Forward, settled_by_node: every node and channel of a column of the state it is given within
 |F(h) - h| <= rtol * |h| + atol (the encoder gives it each perturbation's state, the sum of its seed columns under
-forward_cone), the per-node form decision 9.157 (a) proposes for the amendment of item 7, after the owner asked on 30
-November 2026 "shouldn't it be max relative change in node activation between rounds?"; F(h) - h is the change between
-two rounds of the damped iteration. The absolute part is there because a purely relative test never ends at a node
+forward_cone), the per-node form of the amendment of item 7 (decision 9.157 (a)), its tolerance ruled by the owner on 7
+December 2026 after they asked on 30 November 2026 "shouldn't it be max relative change in node activation between
+rounds?"; with the round undamped F(h) - h is the steady-state residual itself. The absolute part is there because a purely relative test never ends at a node
 whose settled value is zero, which the negative edges allow. settle_ratio gives, per column, the largest ratio of a
 node's change to its allowance, which is at most 1 exactly where the column passes; the encoder reports it for a
 perturbation that does not. Backward, settled_by_column_norm: the adjoint's residual, largest absolute entry per
@@ -53,10 +54,11 @@ column, at most a tolerance times the adjoint's own largest entry, since a gradi
 
 Implicit differentiation (attach_implicit_gradient). At a fixed point h* = F(h*, theta) the gradient of a loss L is
 dL/dtheta = (dF/dtheta)^T w with w solving w = g + J^T w, where g = dL/dh and J = dF/dh at h*. This is the derivative
-of the fixed point h*(theta) itself, which does not depend on the damping: in the encoder's round the damped
-combination is followed by the extracellular pool's mean and the presence mask, both linear projections (call their
-product P), and a fixed point lies in P's range, so h* = P ((1 - d) h* + d (messages + input)) reduces to
-h* = P (messages + input) for every damping d in (0, 1]. So neither does the gradient. The settled state is
+of the fixed point h*(theta) itself, which does not depend on the damping: in the encoder's round the combination
+(1 - d) h + d (messages + input) is followed by the extracellular pool's mean and the presence mask, both linear
+projections (call their product P), and a fixed point lies in P's range, so h* = P ((1 - d) h* + d (messages + input))
+reduces to h* = P (messages + input) for every damping d in (0, 1]. So neither does the gradient, which is why removing
+damping (the owner, 7 December 2026, setting d to 1) leaves both the fixed point and its gradient unchanged. The settled state is
 re-attached to the graph
 by one application of the map to h*.detach() with the parameters attached, and a hook on that tensor replaces the
 incoming gradient g by w, so autograd's own pass through the one application gives (dF/dtheta)^T w. J^T is applied

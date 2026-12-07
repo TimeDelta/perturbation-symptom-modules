@@ -496,10 +496,22 @@ def tolerance_or_none(value: str) -> float | None:
     return tolerance
 
 
+# the registered settle tolerance differs by encoder since the owner's ruling of 7 December 2026: the linear-response
+# encoder uses DEFAULT_FIXED_POINT_TOLERANCE (1e-12, the root-finder's per-node rtol) and message passing keeps item 7's
+# registered 1e-3 (the relative change of the whole state). --fixed-point-tolerance defaults to this sentinel, which
+# resolve_registered_defaults fills with the chosen encoder's value; an explicit flag (a number or 'none') wins over it.
+MESSAGE_PASSING_FIXED_POINT_TOLERANCE = 1e-3
+FIXED_POINT_TOLERANCE_UNSET = object()
+
+
 def resolve_registered_defaults(arguments) -> None:
-    """Fill the arguments whose registered value depends on the rest of the run (left at None by the parser). Runs in
-    place and is idempotent, so a caller that builds a model without main() reaches the same model."""
+    """Fill the arguments whose registered value depends on the rest of the run (left at None, or the tolerance
+    sentinel, by the parser). Runs in place and is idempotent, so a caller that builds a model without main() reaches
+    the same model."""
     linear_response = getattr(arguments, "encoder", None) == "linear_response"
+    if getattr(arguments, "fixed_point_tolerance", None) is FIXED_POINT_TOLERANCE_UNSET:
+        # the linear-response encoder's ruled 1e-12, or message passing's registered 1e-3 (the owner, 7 December 2026)
+        arguments.fixed_point_tolerance = DEFAULT_FIXED_POINT_TOLERANCE if linear_response else MESSAGE_PASSING_FIXED_POINT_TOLERANCE
     if getattr(arguments, "descriptor_treatment", None) is None:
         masks = getattr(arguments, "node_descriptors", None) and getattr(arguments, "encoder", None) in ("message_passing", "linear_response")
         arguments.descriptor_treatment = "seed_masked" if masks else "plain"
@@ -1993,15 +2005,16 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--degree-offset", action="store_true",
                         help="give the head the standardised log degree of each perturbation: a degree-dependent leak (noisy-OR) or logit offset (sigmoid), so the field only has to explain what degree does not")
     parser.add_argument("--propagation-steps", type=int, default=8, help="linear-response encoder: steps of the shared transition (the reach in edges); ignored under --fixed-point-tolerance")
-    parser.add_argument("--fixed-point-tolerance", type=tolerance_or_none, default=DEFAULT_FIXED_POINT_TOLERANCE,
-                        help="run the propagation to a fixed point, in place of a fixed number of steps (amendment item 7 of 12 October 2026 "
-                             "registers 1e-3, the default). Linear-response encoder: the relative part of the root-finder's per-node settle "
-                             "test, every node within |change between rounds| <= this * |value| + --fixed-point-absolute-tolerance (decision "
-                             "9.157; provisional until the owner rules the amendment of item 7). Message passing: the relative change of the "
-                             "whole state. 'none' takes --propagation-steps rounds, which reproduces every run before 12 October 2026")
+    parser.add_argument("--fixed-point-tolerance", type=tolerance_or_none, default=FIXED_POINT_TOLERANCE_UNSET,
+                        help="run the propagation to a fixed point, in place of a fixed number of steps (amendment item 7 of 12 October "
+                             "2026). Unset takes the chosen encoder's registered value (the owner, 7 December 2026): the linear-response "
+                             "encoder's 1e-12, or message passing's 1e-3. Linear-response encoder: the relative part of the root-finder's "
+                             "per-node settle test, every node within |change between rounds| <= this * |value| + "
+                             "--fixed-point-absolute-tolerance (decision 9.157). Message passing: the relative change of the whole state "
+                             "(kept at 1e-3). 'none' takes --propagation-steps rounds, which reproduces every run before 12 October 2026")
     parser.add_argument("--fixed-point-absolute-tolerance", type=float, default=DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE,
                         help="linear-response encoder: the absolute part of the root-finder's per-node settle test, so a node whose settled "
-                             "value is zero can finish (decision 9.157 (a); provisional until the owner rules it)")
+                             "value is zero can finish (decision 9.157 (a); 1e-12, the owner's ruling of 7 December 2026)")
     parser.add_argument("--max-propagation-steps", type=int, default=DEFAULT_MAX_PROPAGATION_STEPS,
                         help="the cap under --fixed-point-tolerance, so a graph that does not settle still terminates: the message-passing "
                              "rounds, or the linear-response root-finder's evaluations of Anderson mixing; a run that reaches it has not "
@@ -2055,7 +2068,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--mixture-entmax-anneal-epochs", type=int, default=0,
                         help="linear-response encoder, --mixture-weighting entmax: raise the exponent linearly to 2 (sparsemax) over this many epochs, so statistics keep a gradient "
                              "early and the kept model has sparsemax's exact zeros. Early stopping neither counts nor keeps an epoch before the anneal ends. 0 keeps the exponent fixed")
-    parser.add_argument("--propagation-damping", type=float, default=0.5, help="linear-response encoder: weight of the new state per step (sets the transient, not the fixed point)")
+    parser.add_argument("--propagation-damping", type=float, default=1.0, help="linear-response encoder: weight of the new state per step (sets the transient, not the fixed point); 1.0 is no damping, the owner's ruling of 7 December 2026 (0.5 before then)")
     parser.add_argument("--node-state-dim", type=int, default=32)
     parser.add_argument("--num-layers", type=int, default=3, help="message passing: layers; 3 on a graph that splits genes from proteins (registered)")
     parser.add_argument("--relation-parameterisation", choices=list(RELATION_PARAMETERISATIONS), default="shared_low_rank",

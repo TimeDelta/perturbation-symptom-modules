@@ -11,7 +11,7 @@ stops); and edges only run substrate -> reaction -> product, so a blocked reacti
 This encoder treats the field as the steady-state response of a linear system to a sustained input, the reading that
 metabolic control analysis gives a small enzyme-level change (Kacser and Burns 1973; Heinrich and Rapoport 1974):
 
-    h(t + 1) = (1 - damping) * h(t) + damping * (sum_r gain_r * (S_r h(t)) + u)
+    h(t + 1) = sum_r gain_r * (S_r h(t)) + u
 
 where u carries the perturbation at its nodes at every step, S_r is the signed, normalised adjacency of relation r
 (under total_in_degree, this class's default and amendment item 28 as first registered, entry [destination, source]
@@ -20,8 +20,9 @@ forward_cone, decision 9.16, which counts only the edges the seed can reach; NOR
 learned per-channel gain. The same transition applies at every step, and the field is its fixed point
 h = sum_r gain_r * (S_r h) + u, found from rest by the root-finder of decision 9.157 (Anderson mixing forward, implicit
 differentiation backward; models/root_finder.py and "Running to a fixed point" below), which on 2 December 2026
-replaced repeating the step until the state stopped changing. The damping sets the transient, the step of the
-fallback relaxation and so the size of the change between rounds the settle test reads, but not the fixed point.
+replaced repeating the step until the state stopped changing. The round is undamped (the owner, 7 December 2026: "i
+don't want damping any more"); a damping parameter in (0, 1], h(t + 1) = (1 - damping) h(t) + damping (sum_r gain_r
+(S_r h(t)) + u), is kept for a transient reading and defaults to 1, which is no damping, and never moves the fixed point.
 Gains of relations whose edges carry a biological sign are positive, so the sign comes from the graph; relations without a sign (binds) get a
 gain of either sign. Under total_in_degree each unsigned row of sum_r |S_r| sums to one; under the original
 in_degree normalisation each node averages within each relation feeding it and then across those relations (entry =
@@ -72,7 +73,8 @@ it changes no channel's sign (a gain-versus-loss mirror is not a property the mo
 Cell classes enter as channels (cell_class_weights, [N, K] in [0, 1], from
 mechanistic_pathway_learning/graph/brain_expression_weights.py): with them the response propagates on K groups of
 channels_per_cell_class channels over the same adjacency, and in class k each node's new state, input included, is
-multiplied by its weight w_k at every step, h_k(t + 1) = (1 - damping) * h_k(t) + damping * w_k * (messages + u). A
+multiplied by its weight w_k at every step, h_k(t + 1) = w_k * (messages + u) under the default of no damping (with a
+damping d set, (1 - d) * h_k(t) + d * w_k * (messages + u)). A
 node a class does not express then neither holds nor passes that class's response, and the per-class diagonal scaling
 by weights at most one keeps the contraction. extracellular_pool_nodes makes chosen nodes (extracellular metabolites)
 one pool shared by the classes in shared_pool_classes: after each step their state is the mean over those classes, so
@@ -213,8 +215,8 @@ MIXTURE_EXPONENT_SOFTMAX = 1.0
 MIXTURE_EXPONENT_SPARSEMAX = 2.0
 DEFAULT_MIXTURE_ENTMAX_EXPONENT = 1.5  # the midpoint; the value Peters et al. 2019 report as their main setting
 ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 1e-18, under float64 resolution
-# Running to a fixed point (amendment item 7 of 12 October 2026). The steady state is the fixed point of the damped
-# round, h = (1 - damping) h + damping (messages + u), followed by the extracellular pool and the presence mask
+# Running to a fixed point (amendment item 7 of 12 October 2026). The steady state is the fixed point of the undamped
+# round, h = messages + u (damping removed, the owner, 7 December 2026), followed by the extracellular pool and the presence mask
 # (response, propagation_round), and since 2 December 2026 it is found by the root-finder of decision 9.157
 # (models/root_finder.py, solve_to_the_fixed_point): Anderson mixing from rest (the zero state), with coefficients per
 # perturbation (per seed column under forward_cone) and a settle test per perturbation (under forward_cone on the sum of
@@ -225,30 +227,36 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 # Frobenius norm over the whole batch, fell below fixed_point_tolerance (37f (7): "the damped iteration replaced by a
 # root-finder with implicit differentiation, started from rest"). The map is the same, and it is a contraction (the
 # module docstring), so the two reach the same fixed point; what changes is how far the state is from it when each
-# stops, and that a perturbation's stopping no longer depends on the batch it shares. A set number of damped rounds from
+# stops, and that a perturbation's stopping no longer depends on the batch it shares. A set number of rounds from
 # h(0) = u (num_steps, or fixed_point_tolerance None) is kept as a transient reading at a chosen round; it solves no
 # steady state.
-# The settings below are provisional: the amendment of item 7 and the settle tolerance are owed to the owner with the
-# build (9.157 (a)), drafted in docs/drafts/root_finder_registration_draft.md. The evaluation counts and timings quoted
+# The settle tolerance (rtol, atol) and the removal of damping are the owner's ruling of 7 December 2026 (below); the
+# caps and Anderson's settings are engineering choices registered with the amendment of item 7 (9.157 (a)), drafted in
+# docs/drafts/root_finder_registration_draft.md. The evaluation counts and timings quoted
 # below were measured on 2 December 2026, under forward_cone, with the settle test applied to each seed column on its
 # own; since 3 December 2026 it reads each perturbation's sum of its seed columns, and they have not been measured
 # again.
-#   DEFAULT_FIXED_POINT_TOLERANCE and DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE (rtol, atol). A perturbation has settled
-#     when every node and channel of its state (under forward_cone the sum of its seed columns, which is its response)
-#     has |F(h) - h| <= rtol * |h| + atol, F the damped round, so F(h) - h is the change between two rounds (the owner,
-#     30 November 2026: "shouldn't it be max relative change in node activation between rounds?"). rtol carries item
-#     7's registered 1e-3 over to the per-node form. atol lets a node whose settled value is zero finish, which a purely
-#     relative test never does and the negative edges allow; 1e-12 is the first value measured, below decision 9.158
-#     (3)'s reach threshold of 1e-10 on |h|. Both are provisional, pending the owner's
-#     ruling on the settle tolerance, owed with the amendment of item 7; the numbers measured for it are in the draft's
-#     part 2, for a Fable pass to read. Since F(h) - h = damping * (G(h) - h) for every state the solve visits (G the
-#     undamped round; the pool and the mask are a linear projection), the test holds the steady-state equation's own
-#     residual to (rtol |h| + atol) / damping; and it bounds the change of one round, not the distance to the fixed
-#     point.
+#   DEFAULT_FIXED_POINT_TOLERANCE and DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE (rtol, atol), both 1e-12 (the owner, 7
+#     December 2026). A perturbation has settled when every node and channel of its state (under forward_cone the sum of
+#     its seed columns, which is its response) has |F(h) - h| <= rtol * |h| + atol, F the undamped round, so with no
+#     damping F(h) - h is the steady-state residual itself (the owner, 30 November 2026: "shouldn't it be max relative
+#     change in node activation between rounds?"). atol lets a node whose settled value is zero finish, which a purely
+#     relative test never does and the negative edges allow, and sits below decision 9.158 (3)'s reach threshold of
+#     1e-10 on |h|. rtol replaces item 7's registered 1e-3 for the linear-response encoder (the owner, 7 December 2026:
+#     "originally i had the rtol around 1e-12 and 1e-10. what about using those?"; 1e-12 keeps the guarantee below and
+#     1e-10 does not, since a node of size one accepted at a 1e-10 residual can push a near-zero node downstream past
+#     1e-10); message passing keeps 1e-3 as registered (37f (7), clause (5) of the amendment).
+#     The guarantee: one undamped round contracts by at most q = 0.9 in the max norm while the gain clamp stands, so
+#     every node settles within (rtol * M + atol) / (1 - q) of the fixed point, M the largest node; with rtol * M + atol
+#     at most 1e-11 = 1e-10 * (1 - q) no node crosses the 1e-10 reach threshold. M is measured on the current graph
+#     (data/releases/v0.4/graph_full, the graph on this machine, 7 December 2026: M = 0.50 at the untrained gains,
+#     experiments/measure_root_finder.py --largest-node; re-checked on the v5 graph when built, CLAUDE.md "A measurement
+#     carries the graph it was taken on"), so rtol * M + atol is 1.5e-12, inside the budget, which holds while M stays
+#     below about 10.
 #   DEFAULT_MAX_PROPAGATION_STEPS and DEFAULT_MAX_RELAXATION_STEPS: the caps on Anderson mixing's map evaluations and on
 #     the plain fallback's, after which a perturbation that has not passed is returned at its last iterate, reported by
 #     a RuntimeWarning, propagation_settled False and propagation_unsettled_calls, and differentiated as though it were
-#     the fixed point. Anderson mixing's cap stays at 60, the damped iteration's cap, because the trainer's one flag
+#     the fixed point. Anderson mixing's cap stays at 60, the cap of the iteration it replaced, because the trainer's one flag
 #     --max-propagation-steps sets it and the message-passing encoder's round cap (max_message_passing_rounds) together,
 #     and message passing keeps item 7's rule as registered: raising it would change message passing's runs. Its
 #     headroom is small: on a synthetic graph of the current graph's size (50,000 nodes, 270,000 edges, seed 0; 2
@@ -258,9 +266,8 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     parameters with a float64 solve, 23 and 30. The fallback's cap is 300 (60 in the build's first commits): a column
 #     reaches the fallback only when Anderson mixing has not settled it, and the plain relaxation from rest is the
 #     solver here with a convergence bound. With every row of sum_r |S_r| at most one and the gains under the 0.9 clamp,
-#     a damped round contracts by at most (1 - damping) + 0.9 damping = 0.95 in the max norm, so after k rounds from
-#     rest a column is within 0.95^k of its largest settled value: 0.046 at 60 and 2.1e-7 at 300, below rtol at every
-#     node whose value is at least 2.1e-4 of the largest. The cost falls only on the columns that reach the fallback,
+#     an undamped round contracts by at most q = 0.9 in the max norm, so after k rounds from rest a column is within
+#     0.9^k of its largest settled value: 0.9^k reaches 1e-11 at about 241 rounds, within the cap of 300. The cost falls only on the columns that reach the fallback,
 #     and a column still unsettled after it is reported as before. With anderson_memory 0, Anderson mixing is itself the
 #     plain relaxation from rest, so the fallback continues it rather than repeating it from rest (since 3 December
 #     2026; before, it restarted from rest and repeated the first evaluations). Both caps are provisional with the
@@ -418,9 +425,10 @@ DEFAULT_PH_ACTIVITY_WIDTH = 1.5  # pH units, the seed; see the comment above
 PH_ACTIVITY_WIDTH_BOUNDS = (0.7, 2.8)  # pH units, the tenth and ninetieth percentiles of the sourced widths
 SMALLEST_PROTON_FRACTION = -0.999999
 BOTTLENECK_CHUNK = 32  # columns of the flattened batch-by-class gather taken at once; see class_bottleneck
-# the root-finder's settings, each provisional until the owner rules (9.157 (a)): "Running to a fixed point" above
-DEFAULT_FIXED_POINT_TOLERANCE = 1e-3  # rtol of the per-node settle test, item 7's registered number
-DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE = 1e-12  # atol of the per-node settle test
+# the root-finder's settings: "Running to a fixed point" above. The settle tolerance and no damping are the owner's
+# ruling of 7 December 2026; the caps and Anderson's settings are engineering choices registered with item 7's amendment (9.157 (a)).
+DEFAULT_FIXED_POINT_TOLERANCE = 1e-12  # rtol of the per-node settle test, the owner's ruled value of 7 December 2026 (was item 7's 1e-3)
+DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE = 1e-12  # atol of the per-node settle test, the owner's ruled value of 7 December 2026
 DEFAULT_MAX_PROPAGATION_STEPS = 60  # Anderson mixing's cap on map evaluations
 DEFAULT_MAX_RELAXATION_STEPS = 300  # the plain fallback's cap on map evaluations
 DEFAULT_ANDERSON_MEMORY = 5
@@ -731,7 +739,7 @@ class LinearResponseEncoder(nn.Module):
         max_propagation_steps: int = DEFAULT_MAX_PROPAGATION_STEPS,
         propagation_channels: int = 4,
         response_scale: str = "linear",
-        damping: float = 0.5,
+        damping: float = 1.0,  # no damping, the owner's ruling of 7 December 2026; still settable for a transient reading
         contraction: float = 0.9,
         normalisation: str = "total_in_degree",
         cross_relation_aggregator: str = "mean",
@@ -782,7 +790,7 @@ class LinearResponseEncoder(nn.Module):
         them. solve_dtype is the number format the solve runs in, forward and backward, whatever the parameters' format
         (float64 by default, the owner's ruling of 2 December 2026), the response being cast back to the parameters'
         format; None solves in the parameters' format, and a format coarser than the parameters' is refused
-        (check_solve_dtype). fixed_point_tolerance None runs num_propagation_steps damped rounds from h(0) = u instead,
+        (check_solve_dtype). fixed_point_tolerance None runs num_propagation_steps rounds from h(0) = u instead,
         a transient reading, in the parameters' format."""
         super().__init__()
         self.register_buffer("seed_mask_partner_index", None if seed_mask_partner_index is None else seed_mask_partner_index.long(), persistent=False)
@@ -856,7 +864,7 @@ class LinearResponseEncoder(nn.Module):
         self.adjoint_settings = AdjointSettings(memory=int(anderson_memory), regularization=anderson_regularization,
                                                 tolerance=adjoint_tolerance, iteration_cap=int(adjoint_max_iterations))
         self.solve_dtype = solve_dtype
-        # for the run record: the map evaluations the last call made (damped rounds on a fixed count), and whether it
+        # for the run record: the map evaluations the last call made (rounds on a fixed count), and whether it
         # settled (True or False under the root-finder, None on a fixed count of rounds); the last root-finder call's
         # counts, and the backward solves run since that call began (solve_to_the_fixed_point); and, over every
         # root-finder call since construction, how many there were and how many left a perturbation unsettled, so a
@@ -1637,8 +1645,9 @@ class LinearResponseEncoder(nn.Module):
         """The propagated response h, [B, N, C], before expansion and gating.
 
         One round of the propagation is propagation_round below: the relation messages, the entry edges, the product
-        rule's node weight, the damped combination (1 - damping) * h + damping * (messages + u), the extracellular pool
-        and the presence mask. The response is that round's fixed point, the steady state.
+        rule's node weight, the combination messages + u (undamped by default; (1 - damping) * h + damping *
+        (messages + u) with a damping set), the extracellular pool and the presence mask. The response is that round's
+        fixed point, the steady state.
 
         With fixed_point_tolerance set (amendment item 7 of 12 October 2026; the owner: "Use the convergence instead of
         8 steps. 8 steps is arbitrary, not physiological"), the default, the fixed point is found by the root-finder of
@@ -1655,7 +1664,7 @@ class LinearResponseEncoder(nn.Module):
         The update is a contraction by construction (the gains are bounded and the adjacency is normalised), so it has
         one fixed point and the relaxation settles on it from any start: the bound is what makes the settle test a
         statement about the steady state rather than about the arithmetic running out, and what makes the root-finder's
-        fixed point the one the damped iteration converged to.
+        fixed point the unique one the round settles on, which the damped iteration before 2 December 2026 reached too.
 
         Under a cone normalisation the propagation runs over columns rather than perturbations (cone_columns): one per
         seed for forward_cone, each with its own divisor, summed into its perturbation after the solve and before the
@@ -1697,7 +1706,7 @@ class LinearResponseEncoder(nn.Module):
         row_gain = gain[self.row_relation_index][:, None, :] if self.cross_relation_mixture is None else None  # [K, 1, C]
 
         def propagation_round(state: Tensor) -> Tensor:
-            """One damped round, [N, B, C] -> [N, B, C]: the map whose fixed point is the steady state. The root-finder
+            """One round, [N, B, C] -> [N, B, C]: the map whose fixed point is the steady state (undamped by default). The root-finder
             solves for its fixed point and a fixed count of rounds repeats it, so both read the same map. It reads
             gated_values, the one tensor collect_flip_gradients keeps, so the implicit backward pass reaches the same
             tensor an unrolled one would."""
@@ -1732,7 +1741,7 @@ class LinearResponseEncoder(nn.Module):
                 node_major_input = node_major_input.to(self.solve_dtype)
             state = self.solve_to_the_fixed_point(propagation_round, node_major_input, column_perturbation,
                                                   perturbation_node_index.shape[0])
-        else:  # a transient reading: a set number of damped rounds
+        else:  # a transient reading: a set number of rounds
             state = node_major_input  # h(0) = u, so after k steps the response reaches k edges from the perturbed nodes
             rounds = self.num_propagation_steps if num_steps is None else num_steps
             for _ in range(rounds):
@@ -1778,7 +1787,7 @@ class LinearResponseEncoder(nn.Module):
         perturbation's response because two seeds' contributions cancel settles at the absolute tolerance, as one made
         within a column does; the test of each seed column on its own that every call before 3 December 2026 made left
         such a node at the columns' own error. A perturbation's verdict reads only its own columns, so no result depends
-        on its batch (9.157 (c)). A perturbation that has not passed by then is run by the plain relaxation (the damped
+        on its batch (9.157 (c)). A perturbation that has not passed by then is run by the plain relaxation (the undamped
         round repeated) from rest, for at most max_relaxation_steps more evaluations: 9.157 (d) takes the prototype's
         fallback with it, and the plain relaxation settling is what item 40 (4) means by stable. With anderson_memory 0,
         Anderson mixing is that relaxation from rest already, so the fallback continues it from its next round instead

@@ -747,9 +747,9 @@
   },
   "9.157": {
    "class": "session",
-   "reason": "the root-finder build, with the amendment and settle tolerance proposed to you",
-   "row_sha256": "bd1f57b78838bb9292c1b925b4ae0ab55a815f345fb9c96a0f1debf497dc2686",
-   "checked": "2026-12-05"
+   "reason": "the root-finder landed with the owner's 7 December 2026 ruling on the settle tolerance: no damping, rtol and atol 1e-12, and item 7's amendment registered as item 42; the saturation commit (37f) and the v5 rebuild remain",
+   "row_sha256": "54f21b4bb881640f200912a88523d9b3dc157ef61442dd8e5a700b9abbe72534",
+   "checked": "2026-12-07"
   },
   "9.158": {
    "class": "owner",

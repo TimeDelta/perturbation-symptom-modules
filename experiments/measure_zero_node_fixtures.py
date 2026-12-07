@@ -7,7 +7,9 @@ zero_node_encoder, whose node 3 is zero only for gain_a = gain_b ** 2 exactly (s
 exact_zero_encoder, whose node 3 is zero for whatever gains the parameters hold (two routes multiplying the same gains in
 another order). The chain is the six-node chain of
 tests/test_linear_response_encoder.py::test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took, its
-settled state compared with 2,000 damped rounds in float64.
+settled state compared with 2,000 damped rounds in float64. The settle tolerance and damping here are the provisional
+2 December 2026 values (rtol 1e-3, damping 0.5), pinned so this reproduces part 2's history; the owner ruled rtol and
+atol 1e-12 and no damping for the encoder on 7 December 2026.
 
 Usage, from the repository root:
   PYTHONPATH=. python experiments/measure_zero_node_fixtures.py --output docs/generated/root_finder_zero_node_fixtures_2026-12-02.json
@@ -44,7 +46,7 @@ def fixture_rows(absolute_tolerances: list[float], memories: list[int]) -> list[
         for parameters, solve in FORMATS:
             for absolute in absolute_tolerances:
                 for memory in memories:
-                    encoder = build(parameters, fixed_point_absolute_tolerance=absolute, solve_dtype=solve, anderson_memory=memory)
+                    encoder = build(parameters, fixed_point_tolerance=1e-3, damping=0.5, fixed_point_absolute_tolerance=absolute, solve_dtype=solve, anderson_memory=memory)
                     with warnings.catch_warnings(record=True) as caught, torch.no_grad():
                         warnings.simplefilter("always", RuntimeWarning)
                         settled = encoder.response(torch.tensor([[0]]), torch.tensor([[[1.0, 1.0]]], dtype=parameters))[0]
@@ -65,10 +67,10 @@ def chain(**overrides) -> LinearResponseEncoder:
 def chain_rows() -> list[dict]:
     seed, injection = torch.tensor([[0]]), torch.tensor([[[1.0, 1.0]]])
     with torch.no_grad():
-        converged = chain(fixed_point_tolerance=None).double().response(seed, injection.double(), num_steps=2000)
+        converged = chain(fixed_point_tolerance=None, damping=0.5).double().response(seed, injection.double(), num_steps=2000)
     rows = []
     for solve in (torch.float64, torch.float32):
-        encoder = chain(solve_dtype=solve)
+        encoder = chain(solve_dtype=solve, fixed_point_tolerance=1e-3, damping=0.5)
         with torch.no_grad():
             settled = encoder.response(seed, injection).double()
         distance = (settled - converged).abs()
@@ -88,7 +90,7 @@ def main() -> None:
     record = {"what": "where the root-finder leaves a zero node, and the item-7 chain's distance from its fixed point (experiments/measure_zero_node_fixtures.py)",
               "date": datetime.date.today().isoformat(),
               "code": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPOSITORY_ROOT, capture_output=True, text=True).stdout.strip(),
-              "torch": torch.__version__, "settings": "rtol 1e-3 and caps at their defaults; atol and memory as listed",
+              "torch": torch.__version__, "settings": "rtol 1e-3 and damping 0.5 (the provisional 2 December 2026 values; the owner ruled 1e-12 and no damping on 7 December), caps at their defaults; atol and memory as listed",
               "zero_node_fixtures": fixture_rows(arguments.absolute_tolerances, arguments.anderson_memories),
               "item_7_chain": chain_rows()}
     for row in record["zero_node_fixtures"] + record["item_7_chain"]:

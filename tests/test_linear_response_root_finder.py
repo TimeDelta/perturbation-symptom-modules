@@ -1,8 +1,8 @@
 """The root-finder of decision 9.157 in the linear-response encoder (models/root_finder.py,
 LinearResponseEncoder.solve_to_the_fixed_point): Anderson mixing per column forward, implicit differentiation backward.
 
-It must land on the fixed point the damped iteration converges to, give the gradients autograd gives through the damped
-iteration unrolled to convergence, start from rest, report a solve that does not settle and differentiate its last
+It must land on the fixed point the iteration converges to, give the gradients autograd gives through the iteration
+unrolled to convergence, start from rest, report a solve that does not settle and differentiate its last
 state as though it were the fixed point, handle an empty batch and a zero input, let a node whose settled value is zero
 finish through the absolute tolerance (within a column, and in a perturbation's sum of its seed columns under
 forward_cone), hold every node and channel to its own allowance, give each perturbation the result it has alone,
@@ -31,11 +31,11 @@ ENTRY_NODES = (0, 1, 2)
 # a batch of four perturbations: two seeds each, one padded slot, one zero magnitude, and seeds on the entry nodes
 SEEDS = torch.tensor([[4, 7], [0, 20], [1, -1], [30, 2]])
 INPUTS = torch.tensor([[[1.0, 1.0], [-1.0, 0.5]], [[1.0, 1.0], [1.0, 2.0]], [[-1.0, 1.0], [0.0, 0.0]], [[1.0, 0.3], [1.0, 1.0]]])
-# the damped iteration unrolled to convergence, the oracle every root-finder result is compared with: a set number of
+# the iteration unrolled to convergence, the oracle every root-finder result is compared with: a set number of
 # rounds from h(0) = u, enough that the state no longer moves in float64 (checked against fewer rounds below)
 REFERENCE_ROUNDS = 800
 REFERENCE = dict(fixed_point_tolerance=None, num_propagation_steps=REFERENCE_ROUNDS)
-# the root-finder at tolerances far tighter than its provisional defaults, so the comparison reads the solver
+# the root-finder at a tight absolute tolerance and high caps (atol 1e-15, below the ruled 1e-12), so the comparison reads the solver
 TIGHT_ROOT_FINDER = dict(fixed_point_tolerance=1e-11, fixed_point_absolute_tolerance=1e-15, max_propagation_steps=500,
                          adjoint_tolerance=1e-12, adjoint_max_iterations=1000)
 
@@ -111,8 +111,8 @@ def build(name: str, dtype=torch.float64, **settings) -> LinearResponseEncoder:
 
 
 @pytest.mark.parametrize("name", CONFIGURATIONS)
-def test_the_root_finder_reaches_the_fixed_point_of_the_damped_iteration(name):
-    """The map is the damped round itself, so its fixed point is the state the damped iteration converges to: the two
+def test_the_root_finder_reaches_the_fixed_point_of_the_iteration(name):
+    """The map is the round itself, so its fixed point is the state the iteration converges to: the two
     agree to float64's precision, on every configuration, after everything that reads the settled state."""
     reference, solver = build(name, **REFERENCE), build(name, **TIGHT_ROOT_FINDER)
     with torch.no_grad():
@@ -132,8 +132,8 @@ def test_the_root_finder_reaches_the_fixed_point_of_the_damped_iteration(name):
 
 
 @pytest.mark.parametrize("name", CONFIGURATIONS)
-def test_the_implicit_gradients_match_autograd_through_the_damped_iteration_unrolled_to_convergence(name):
-    """dL/dtheta for every trainable parameter the response reads, against autograd unrolled through the damped
+def test_the_implicit_gradients_match_autograd_through_the_iteration_unrolled_to_convergence(name):
+    """dL/dtheta for every trainable parameter the response reads, against autograd unrolled through the
     iteration run to convergence in float64."""
     reference, solver = build(name, **REFERENCE), build(name, **TIGHT_ROOT_FINDER)
     readout = torch.randn(len(SEEDS), NUM_NODES, reference.propagation_channels, generator=torch.Generator().manual_seed(2), dtype=torch.float64)
@@ -185,7 +185,7 @@ def capture_the_solve(monkeypatch) -> list[tuple]:
 
 @pytest.mark.parametrize("name", ["plain", "forward_cone", "product rule and extracellular pool"])
 def test_the_root_finder_starts_from_rest(name):
-    """37f (7): "started from rest". The first state the map reads is the zero state, not the input the damped
+    """37f (7): "started from rest". The first state the map reads is the zero state, not the input the pre-root-finder
     iteration started from; and with both caps at one evaluation the solve returns rest, so the response is one round
     from rest, damping times the input, and not one round from the input."""
     encoder = build(name)
@@ -252,18 +252,20 @@ def zero_node_encoder(dtype, **settings) -> LinearResponseEncoder:
 
 
 def test_a_node_whose_settled_value_is_zero_finishes_through_the_absolute_tolerance():
-    """A purely relative test never ends at a node whose settled value is zero, since its value sits at the rounding
-    noise and |F(h) - h| <= rtol * |h| asks the noise to fall below a thousandth of itself: with atol 0, neither
-    Anderson mixing nor the plain fallback settles node 3, and the call is reported. With the absolute part it settles,
-    and the zero nodes are read at that tolerance's scale."""
+    """A purely relative test can fail to end at a node whose settled value is zero, since its value sits at the
+    rounding noise and |F(h) - h| <= rtol * |h| asks the noise to fall below rtol of itself. The demonstration pins the
+    pre-ruling damped round (damping 0.5) and a loose rtol (1e-3): the damped round converges slowly enough that node 3
+    is still at its arithmetic noise at the cap, so with atol 0 neither Anderson mixing nor the plain fallback settles
+    it and the call is reported. With the absolute part, at the registered default (undamped, rtol and atol 1e-12), it
+    settles and the zero nodes are read at that tolerance's scale."""
     seed, injection = torch.tensor([[0]]), torch.tensor([[[1.0, 1.0]]], dtype=torch.float64)
-    relative_only = zero_node_encoder(torch.float64, fixed_point_absolute_tolerance=0.0)
+    relative_only = zero_node_encoder(torch.float64, fixed_point_tolerance=1e-3, fixed_point_absolute_tolerance=0.0, damping=0.5)
     with pytest.warns(RuntimeWarning, match="did not reach its fixed point"), torch.no_grad():
         relative_only.response(seed, injection)
     assert relative_only.propagation_solve_record["columns_settled"] == 0
     assert relative_only.propagation_solve_record["largest_change_to_allowance_unsettled"] > 1.0
 
-    with_absolute = zero_node_encoder(torch.float64)  # the provisional defaults
+    with_absolute = zero_node_encoder(torch.float64)  # the registered default settle tolerance (rtol and atol 1e-12)
     with torch.no_grad():
         settled = with_absolute.response(seed, injection)[0]
     assert with_absolute.propagation_settled
@@ -293,7 +295,7 @@ def exact_zero_encoder(dtype, **settings) -> LinearResponseEncoder:
 def test_in_the_default_float64_solve_a_node_that_is_exactly_zero_settles_below_the_reach_threshold():
     """The owner, 2 December 2026: "(b) float64 and keep 1e-10", over raising decision 9.158 (3)'s reach threshold to
     1e-7 for a float32 solve. With the parameters in float32, as the trainer runs them, the default solve runs in
-    float64, and at the provisional atol of 1e-12 the nodes of exact_zero_encoder that are exactly zero under those
+    float64, and at the atol of 1e-12 the nodes of exact_zero_encoder that are exactly zero under those
     parameters settle below the reach threshold of 1e-10 in the response, which returns in float32. (Measured on 2
     December 2026: 0 in the float64 solve after 5 evaluations, against 1.19e-8 in a float32 solve after 110. The float64
     solve removes the rounding of the arithmetic, not that of the parameters: zero_node_encoder's node 3, zero only for
