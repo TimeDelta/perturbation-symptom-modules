@@ -108,7 +108,10 @@ cosine to a hundredth of its start, and keeps the head at its planted values exc
 is on (and the edge gates, when on, start at 0.5, where every share is as ungated, with no prior penalty). The head gate
 free means all modules x nodes gates free with no penalty; on Bernoulli labels that overfits (the training loss falls
 below the planted model's while the held-out loss rises above it), so world A is also fitted with the gate free on the
-planted probabilities, which reads item M1 (can the gates take the static discount) without that overfitting. Where
+planted probabilities, which reads item M1 (can the gates take the static discount) without that overfitting. The edge
+gates, free and unpenalised, fit the labels' noise as well (in world B with them on, the training loss falls below the
+fit's with them off while the held-out loss rises above it), so world B is also fitted, with edge gates off and on, on
+its planted probabilities, and its losses are tabulated beside its drift. Where
 the solve is iterated, a perturbation whose planted steady state the iteration does not reach (PLANTED_TOLERANCE within
 MAX_ITERATIONS) gets no label and is left out; every labelled training perturbation is in every step's loss, one that
 does not settle within FIT_MAX_ITERATIONS at its last iterate (as the package's encoder loop returns its last state), and
@@ -123,8 +126,8 @@ model, the planted model and the ablation are read over the same held-out pertur
 iterate, counted), and over those settled under all three beside them. Wall
 time is reported for every run. A fit that ends with a non-finite centre, width or held-out loss is counted in the
 summary and has no side of rest. (The training set held fixed with rejected steps, the common held-out set, the gate
-free on the planted probabilities, |c - r_p| and world B's own sensitivity and head scale were added in the review of 7
-December 2026; before it an unsettled perturbation was left out of that step's loss, each held-out loss was read over
+free on the planted probabilities, world B on its planted probabilities, |c - r_p| and world B's own sensitivity and
+head scale were added in the review of 7 December 2026; before it an unsettled perturbation was left out of that step's loss, each held-out loss was read over
 its own settled set, and world B took world A's sensitivity and head scale.)
 
 With --output, control 2 writes each (world seed, head) part, and control 3 each fit, to <output>.parts/ as it
@@ -1253,7 +1256,8 @@ def correlation(first, second) -> float | None:
 def control3_tasks(world_seeds, steps: int, learning_rate: float, gain_learning_rate: float, held_out_share: float, arms=ARMS,
                    expected_labels: bool = True, world_size: dict | None = None) -> list[dict]:
     """World A with the head gate fixed and free (and, with expected_labels, fixed and free on the planted
-    probabilities); world B with edge gates off and on; B_clean with edge gates off."""
+    probabilities); world B with edge gates off and on (and, with expected_labels, both on the planted probabilities);
+    B_clean with edge gates off."""
     base = {"steps": steps, "learning_rate": learning_rate, "gain_learning_rate": gain_learning_rate, "held_out_share": held_out_share,
             "world_size": dict(world_size or {})}
     tasks = []
@@ -1270,6 +1274,12 @@ def control3_tasks(world_seeds, steps: int, learning_rate: float, gain_learning_
             tasks.append({**common, "world": "B", "labels": "bernoulli", "head_gate": "fixed", "edge_gates": "off"})
             tasks.append({**common, "world": "B", "labels": "bernoulli", "head_gate": "fixed", "edge_gates": "on"})
             tasks.append({**common, "world": "B_clean", "labels": "bernoulli", "head_gate": "fixed", "edge_gates": "off"})
+            if expected_labels:
+                # the edge gates, free and unpenalised, fit the labels' noise as the head gates do (with them on, the training
+                # loss falls below the fit's with them off and the held-out loss rises above it), so world B's drift is also
+                # read on its planted probabilities, with the gates off and on (review, 7 December 2026)
+                tasks.append({**common, "world": "B", "labels": "expected", "head_gate": "fixed", "edge_gates": "off"})
+                tasks.append({**common, "world": "B", "labels": "expected", "head_gate": "fixed", "edge_gates": "on"})
     return tasks
 
 
@@ -1428,7 +1438,8 @@ def summarise_control3(data: dict) -> list[str]:
     as it now stands, so that a correction to the reading applies to fits already made. Columns added in the review of 7
     December 2026 (training loss at the start, from the first history entry, and at the end; unsettled counts; rejected
     steps; and the per-protein distance from r_p) read "-" for result files written before them. Every held-out loss is
-    over the same held-out perturbations since that review."""
+    over the same held-out perturbations since that review. World B has a drift table for each kind of labels and a
+    table of losses per fit (world_b_drift_table, world_b_loss_table)."""
     lines = []
     runs = [{**run, "by_group": control3_aggregate(run)} for run in data["runs"]]
     seeds = sorted({run["world_seed"] for run in runs})
@@ -1463,30 +1474,72 @@ def summarise_control3(data: dict) -> list[str]:
                              f"| {most('held_out_unconverged_fitted')} / {most('held_out_unconverged_centres_at_rest')} "
                              f"| {most('train_unsettled_at_start')} / {most('train_unsettled_at_end')} | {most('rejected_steps')} "
                              f"| {sum(not finite_fit(run) for run in chosen)} of {len(chosen)} | {runs_mean('seconds', 1)} |")
-    lines += ["", f"Control 3, world B (null): median |fitted centre - compartment rest| over (protein, compartment) slots, and median |fitted c - r_p| "
-              f"over proteins (means over world seeds {seeds}); world A's fitted and planted values (head gate fixed, Bernoulli labels) beside them", "",
-              "| arm | group | B, edge gates off | B, edge gates on | B clean | A fitted | A planted | |c - r_p|: B off / B on / B clean | |c - r_p|: A fitted / A planted "
-              "| B rejected steps (most: off / on / clean) | B non-finite fits (off / on / clean) | B seconds (off / on / clean) |",
-              "|" + "---|" * 12]
+    lines += world_b_drift_table(runs, "bernoulli", seeds) + world_b_drift_table(runs, "expected", seeds) + world_b_loss_table(runs, seeds)
+    return lines
+
+
+def world_b_drift_table(runs: list[dict], labels: str, seeds: list) -> list[str]:
+    """World B's drift for one kind of labels: median |fitted centre - compartment rest| over (protein, compartment) slots
+    and median |fitted c - r_p| over proteins, with edge gates off and on (and, on Bernoulli labels, in B clean), beside
+    world A's fitted and planted values on the same labels with the head gate fixed. Before the review of 7 December 2026
+    world B had Bernoulli labels only, this table did not select by labels, and its header wrote |c - r_p| with the
+    table's own column separators."""
+    variants = [("B", "off"), ("B", "on")] + ([("B_clean", "off")] if labels == "bernoulli" else [])
+    names = {("B", "off"): "B off", ("B", "on"): "B on", ("B_clean", "off"): "B clean"}
+    if not any(run["world"] in ("B", "B_clean") and run["labels"] == labels for run in runs):
+        return []
+    heading = " / ".join(names[variant] for variant in variants)
+    lines = ["", f"Control 3, world B (null), {labels} labels: median |fitted centre - compartment rest| over (protein, compartment) slots, and median "
+             f"|fitted c - r_p| over proteins (means over world seeds {seeds}); world A's fitted and planted values ({labels} labels, head gate fixed) "
+             "beside them", "",
+             f"| arm | group | {' | '.join(names[variant] for variant in variants)} | A fitted | A planted | median abs c - r_p: {heading} "
+             f"| median abs c - r_p: A fitted / A planted | rejected steps (most: {heading}) | non-finite fits ({heading}) | seconds ({heading}) |",
+             "|" + "---|" * (len(variants) + 9)]
     for arm in ARMS:
         for label in ("one", "two", "three_or_more"):
             cells, from_reference, seconds, non_finite, rejected = [], [], [], [], []
-            for world, edge_gates in (("B", "off"), ("B", "on"), ("B_clean", "off")):
-                chosen = [run for run in runs if run["arm"] == arm.name and run["world"] == world and run["edge_gates"] == edge_gates]
+            for world, edge_gates in variants:
+                chosen = [run for run in runs if run["arm"] == arm.name and (run["world"], run["labels"], run["edge_gates"]) == (world, labels, edge_gates)]
                 cells.append(mean_over_seeds([run["by_group"][label]["median_abs_fitted_offset_from_rest"] for run in chosen if label in run["by_group"]]))
                 from_reference.append(mean_over_seeds([run["by_group"][label].get("median_abs_fitted_offset_from_reference") for run in chosen if label in run["by_group"]]))
                 seconds.append(mean_over_seeds([run["seconds"] for run in chosen]))
                 non_finite.append(f"{sum(not finite_fit(run) for run in chosen)} of {len(chosen)}")
                 rejected.append("-" if not chosen or any("rejected_steps" not in run for run in chosen) else str(max(run["rejected_steps"] for run in chosen)))
-            chosen_a = [run for run in runs if run["arm"] == arm.name and (run["world"], run["labels"], run["head_gate"]) == ("A", "bernoulli", "fixed")]
+            chosen_a = [run for run in runs if run["arm"] == arm.name and (run["world"], run["labels"], run["head_gate"]) == ("A", labels, "fixed")]
             a_value = lambda key: mean_over_seeds([run["by_group"][label].get(key) for run in chosen_a if label in run["by_group"]])  # noqa: E731
             if all(cell is None for cell in cells):
                 continue
-            lines.append(f"| {arm.name} | {label} | {number(cells[0])} | {number(cells[1])} | {number(cells[2])} "
+            lines.append(f"| {arm.name} | {label} | {' | '.join(number(cell) for cell in cells)} "
                          f"| {number(a_value('median_abs_fitted_offset_from_rest'))} | {number(a_value('median_abs_planted_offset_from_rest'))} "
                          f"| {' / '.join(number(value) for value in from_reference)} "
                          f"| {number(a_value('median_abs_fitted_offset_from_reference'))} / {number(a_value('median_abs_planted_offset_from_reference'))} "
                          f"| {' / '.join(rejected)} | {' / '.join(non_finite)} | {' / '.join(number(value, 1) for value in seconds)} |")
+    return lines
+
+
+def world_b_loss_table(runs: list[dict], seeds: list) -> list[str]:
+    """World B's losses per arm and fit (added in the review of 7 December 2026): the training loss at the start and the
+    end and the held-out loss of the fitted and the planted model, so that a free switch's fit to the labels' noise
+    (training loss falling while the held-out loss rises) can be read beside the drift."""
+    variants = [("B", "bernoulli", "off"), ("B", "bernoulli", "on"), ("B_clean", "bernoulli", "off"), ("B", "expected", "off"), ("B", "expected", "on")]
+    if not any(run["world"] in ("B", "B_clean") for run in runs):
+        return []
+    lines = ["", f"Control 3, world B: losses per fit (means over world seeds {seeds}; finite fits only)", "",
+             "| arm | world | labels | edge gates | training loss: start / end | held-out loss: fitted | planted | held-out unsettled under the fit (most) "
+             "| training unsettled at the start / at the end (most) |",
+             "|" + "---|" * 9]
+    for arm in ARMS:
+        for world, labels, edge_gates in variants:
+            chosen = [run for run in runs if run["arm"] == arm.name and (run["world"], run["labels"], run["edge_gates"]) == (world, labels, edge_gates)]
+            kept = [run for run in chosen if finite_fit(run)]
+            if not chosen:
+                continue
+            mean = lambda key: number(mean_over_seeds([run.get(key) for run in kept]), 4)  # noqa: E731
+            most = lambda key: "-" if any(key not in run for run in chosen) else str(max(run[key] for run in chosen))  # noqa: E731
+            start = number(mean_over_seeds([run["history"][0]["train_loss"] if run.get("history") else None for run in kept]), 4)
+            lines.append(f"| {arm.name} | {world} | {labels} | {edge_gates} | {start} / {mean('train_loss')} | {mean('held_out_loss')} "
+                         f"| {mean('held_out_loss_planted_model')} | {most('held_out_unconverged_fitted')} "
+                         f"| {most('train_unsettled_at_start')} / {most('train_unsettled_at_end')} |")
     return lines
 
 

@@ -317,6 +317,24 @@ def test_a_short_fit_runs_and_reports_recovery_drift_and_the_ablation(small):
     assert run["held_out_settled_under_all"] <= run["held_out_perturbations"] and null["rejected_steps"] == 0
     assert set(run["held_out_losses_over_settled_under_all"]) == {"fitted", "planted", "centres_at_rest"}
     assert "median_abs_fitted_offset_from_reference" in null["by_group"]["one"]
+    # world B's tables select by labels: a fit on the planted probabilities has its own drift table and does not enter
+    # the Bernoulli rows (before the review of 7 December 2026 the table did not select by labels)
+    expected_null = {**null, "labels": "expected", "slots": [{**slot, "fitted_offset": 9.0} for slot in null["slots"]]}
+    prefix = "| post_loop/raw/inert/own_field | one |"
+    bernoulli_rows = [line for line in summarise_control3({"runs": [run, null]}) if line.startswith(prefix)]
+    both = summarise_control3({"runs": [run, null, expected_null]})
+    rows = [line for line in both if line.startswith(prefix)]
+    assert len(bernoulli_rows) == 1 and len(rows) == 2 and rows[0] == bernoulli_rows[0] and "| 9.000 |" in rows[1]
+    assert sum(line.startswith("| post_loop/raw/inert/own_field | B |") for line in both) == 2  # the loss table, a row per fit kind
+    tables, table = [], []
+    for line in both + [""]:
+        if line.startswith("|"):
+            table.append(line)
+        elif table:
+            tables.append(table)
+            table = []
+    for table in tables:
+        assert len({line.count("|") for line in table}) == 1  # every row has its header's columns
 
 
 def test_a_step_that_makes_the_loss_non_finite_is_rejected_and_the_fit_ends_finite(small):
@@ -326,6 +344,16 @@ def test_a_step_that_makes_the_loss_non_finite_is_rejected_and_the_fit_ends_fini
                         "labels": "bernoulli", "head_gate": "fixed", "edge_gates": "off", "world": "A", "arm": "inside/normalised/live/node"})
     assert run["rejected_steps"] > 0
     assert finite_fit(run) and math.isfinite(run["train_loss"])
+
+
+def test_control3_fits_both_worlds_on_bernoulli_labels_and_on_the_planted_probabilities():
+    """World A with the head gate fixed and free, world B with edge gates off and on, each on both kinds of labels, and
+    B clean on Bernoulli labels (world B on the planted probabilities was added in the review of 7 December 2026)."""
+    tasks = control3_tasks([0], steps=2, learning_rate=0.05, gain_learning_rate=0.02, held_out_share=0.25, arms=[ARMS[0]])
+    kinds = sorted((task["world"], task["labels"], task["head_gate"], task["edge_gates"]) for task in tasks)
+    assert kinds == sorted([("A", labels, gate, "off") for labels in ("bernoulli", "expected") for gate in ("fixed", "free")]
+                           + [("B", labels, "fixed", gates) for labels in ("bernoulli", "expected") for gates in ("off", "on")]
+                           + [("B_clean", "bernoulli", "fixed", "off")])
 
 
 def test_control3_keeps_each_fit_on_disk_and_reads_it_back_instead_of_fitting_again(tmp_path):
