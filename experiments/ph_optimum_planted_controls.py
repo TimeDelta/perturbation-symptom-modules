@@ -81,12 +81,18 @@ differentiation where the fixed point is an exact solve and by the implicit func
 numerical rank of the two columns, and of the two columns beside the head-gate columns of the reaction nodes the
 protein's weight sits on, and beside those and the gate columns of the protein's own node (which span an edge-attached
 static weight's effect, as the reactions' gates span a node-attached one's), after scaling each column to unit norm,
-counting singular values above RANK_TOLERANCE; the largest output change when c_p is replaced by its mirror about the resting value of each of its
-compartments, the smallest of those (a protein whose outputs one mirror leaves unchanged cannot be told from its
-mirror); and how many perturbations move some output by more than MOVED_THRESHOLDS per pH unit of c_p. Reported by
-group (one, two, three or more distinct resting values), by arm and by seed, with the untrained head (the brief's) and
-the planted head of the world (sparse supports). A perturbation that does not settle within CONTROL2_MAX_ITERATIONS at
-the seed is left out of the configuration's readings and counted.
+counting singular values above RANK_TOLERANCE, and the same readings at each of RANK_TOLERANCES, since the answer
+depends on the tolerance; the Cramer-Rao standard error of c_p in pH units for one Bernoulli label per output, with the
+width held, with it free, and with it and those gates free, which needs no tolerance; the largest output change when c_p
+is replaced by its mirror about the resting value of each of its compartments, the smallest of those (a protein whose
+outputs one mirror leaves unchanged cannot be told from its mirror; a centre at a compartment's rest is its own mirror
+there and is not tested); for a protein at two resting values, the largest output change at the other (centre, width)
+with the same static discounts (section 2 of the Fable report), where its width is inside the bounds; and how many
+perturbations move some output by more than MOVED_THRESHOLDS per pH unit of c_p. Reported by group (one, two, three or
+more distinct resting values), by arm and by seed, with the untrained head (the brief's) and the planted head of the
+world (sparse supports). A perturbation that does not settle within CONTROL2_MAX_ITERATIONS at the seed is left out of
+the configuration's readings and counted. (The tolerances, the standard error, the untested mirror and the second
+solution were added in the review of 7 December 2026.)
 
 Control 3 (run_control3). World A plants c_p = r_p +/- U(0.5, 1.5) (the side at random) and s_p ~ U(0.8, 2.6), and
 labels drawn as Bernoulli from the planted model of the same arm (and, as a separate run unless --no-expected-labels,
@@ -99,16 +105,27 @@ factors, the drift that label noise and the sharing alone produce. The fit start
 raw form) and every width at 1.5, learns the centres, widths and relation gains (from the planted ones) with Adam on
 the training perturbations' mean binary cross-entropy for a fixed number of full-batch steps, the rate falling along a
 cosine to a hundredth of its start, and keeps the head at its planted values except the per-node gate when that switch
-is on (and the edge gates, when on, start at 0.5, where every share is as ungated, with no prior penalty). Where the
-solve is iterated, a perturbation whose planted steady state the iteration does not reach (PLANTED_TOLERANCE within
-MAX_ITERATIONS) gets no label and is left out, and one that does not settle within FIT_MAX_ITERATIONS under the
-current fitted parameters is left out of that step's loss; both are counted in the output. Recovery is scored per
+is on (and the edge gates, when on, start at 0.5, where every share is as ungated, with no prior penalty). The head gate
+free means all modules x nodes gates free with no penalty; on Bernoulli labels that overfits (the training loss falls
+below the planted model's while the held-out loss rises above it), so world A is also fitted with the gate free on the
+planted probabilities, which reads item M1 (can the gates take the static discount) without that overfitting. Where
+the solve is iterated, a perturbation whose planted steady state the iteration does not reach (PLANTED_TOLERANCE within
+MAX_ITERATIONS) gets no label and is left out; every labelled training perturbation is in every step's loss, one that
+does not settle within FIT_MAX_ITERATIONS at its last iterate (as the package's encoder loop returns its last state), and
+a step after which the loss is not finite is rejected and undone and retaken at half the rate (the rate doubling back
+after each accepted step); all are counted in the output. Recovery is scored per
 (protein, compartment): the side of rest (sign of c - r_k), the slope 2(c - r_k)/s^2 (the elasticity towards pH at
-rest) and the static discount w_pk(0); and per protein the width. Drift in world B is |c - r_k| per (protein, compartment). After a world A fit, the
-inference ablation of the Fable check's item M4 sets every learned centre to r_p in the fitted model and reports the
-change in held-out loss. Wall time is reported for every run. A fit that ends with a non-finite centre, width or
-held-out loss (the fit has no guard against a step that makes the iteration diverge) is counted in the summary and
-has no side of rest.
+rest) and the static discount w_pk(0); and per protein the width and |c - r_p|. Drift in world B is |c - r_k| per
+(protein, compartment), which for a protein in several compartments cannot reach 0 under one shared centre, and |c -
+r_p| per protein, which can. After a world A fit, the inference ablation of the Fable check's item M4 sets every
+learned centre to r_p in the fitted model and reports the change in held-out loss; the held-out losses of the fitted
+model, the planted model and the ablation are read over the same held-out perturbations (an unsettled one at its last
+iterate, counted), and over those settled under all three beside them. Wall
+time is reported for every run. A fit that ends with a non-finite centre, width or held-out loss is counted in the
+summary and has no side of rest. (The training set held fixed with rejected steps, the common held-out set, the gate
+free on the planted probabilities, |c - r_p| and world B's own sensitivity and head scale were added in the review of 7
+December 2026; before it an unsettled perturbation was left out of that step's loss, each held-out loss was read over
+its own settled set, and world B took world A's sensitivity and head scale.)
 
 With --output, control 2 writes each (world seed, head) part, and control 3 each fit, to <output>.parts/ as it
 finishes; control 3 reads a fit already saved there back instead of fitting it again.
@@ -122,6 +139,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import math
 import multiprocessing
@@ -155,6 +173,11 @@ LARGEST_PROTON_FRACTION = 0.9  # the live arm's sensitivity makes the largest |s
 WIDTH_LOW, WIDTH_HIGH = PH_ACTIVITY_WIDTH_BOUNDS
 SEED_WIDTH = DEFAULT_PH_ACTIVITY_WIDTH
 RANK_TOLERANCE = 1e-7  # singular values of unit-norm columns above this count towards the numerical rank
+# the rank and the gate-span readings are also given at these tolerances, because the answer depends on the tolerance: a
+# pair can be numerically rank two at 1e-7 with sigma2/sigma1 near 1e-4 (centre_standard_errors gives the same question
+# in pH units, with no tolerance)
+RANK_TOLERANCES = (1e-7, 1e-4, 1e-2)
+STANDARD_ERROR_KINDS = ("width_fixed", "width_free", "width_and_gates_free", "width_gates_and_sensitivities_free")
 ZERO_COLUMN = 1e-12  # a Jacobian column with a smaller norm is taken as zero
 MIRROR_BLIND = 1e-12  # a mirror whose largest output change is below this changes no output
 MOVED_THRESHOLDS = (1e-6, 1e-4)  # probability per pH unit of the centre
@@ -559,25 +582,27 @@ def undamped_map(arm: Arm, layout: Layout, prepared: dict, params: dict, state: 
 
 
 def implicit_output_jacobian(world: World, layout: Layout, arm: Arm, head: dict, params: dict, prepared: dict, rows, field: torch.Tensor
-                             ) -> tuple[np.ndarray, np.ndarray]:
-    """(dP/dc, dP/ds), each [B * S, P], at a settled field of an arm iterated inside the solve, by the implicit function
-    theorem: at h = G(h), dh/dtheta = (I - dG/dh)^-1 dG/dtheta, taken per perturbation (G acts on each perturbation's
-    column alone) and carried through the head by forward-mode differentiation. field must be settled (every column of
-    rows converged); the result is the derivative of the fixed point itself, which differentiating through a fixed
-    number of damped steps approaches as the steps grow (tests/test_ph_optimum_planted_controls.py compares the two)."""
+                             ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(dP/dc, dP/ds) each [B * S, P], and dP/dsensitivity [B * S, K], at a settled field of an arm iterated inside the
+    solve, by the implicit function theorem: at h = G(h), dh/dtheta = (I - dG/dh)^-1 dG/dtheta, taken per perturbation
+    (G acts on each perturbation's column alone) and carried through the head by forward-mode differentiation. field
+    must be settled (every column of rows converged); the result is the derivative of the fixed point itself, which
+    differentiating through a fixed number of damped steps approaches as the steps grow
+    (tests/test_ph_optimum_planted_controls.py compares the two)."""
     rows = np.asarray(rows)
     inputs = world_input(world)[:, rows]
-    centre, width = params["centre"], params["width"]
-    by_centre, by_width = torch.func.jacfwd(lambda c, s: undamped_map(arm, layout, prepared, {**params, "centre": c, "width": s}, field, inputs),
-                                            argnums=(0, 1))(centre, width)  # [N, B, P] each
+    centre, width, sensitivity = params["centre"], params["width"], params["sensitivity"]
+    by_centre, by_width, by_sensitivity = torch.func.jacfwd(
+        lambda c, s, k: undamped_map(arm, layout, prepared, {**params, "centre": c, "width": s, "sensitivity": k}, field, inputs),
+        argnums=(0, 1, 2))(centre, width, sensitivity)  # [N, B, P], [N, B, P], [N, B, K]
     column = lambda state, column_input: undamped_map(arm, layout, prepared, params, state[:, None], column_input[:, None])[:, 0]  # noqa: E731
     by_state = torch.func.vmap(torch.func.jacfwd(column, argnums=0), in_dims=(1, 1))(field, inputs)  # [B, N, N]
     system = torch.eye(layout.num_nodes, dtype=DTYPE)[None] - by_state
-    tangents = torch.linalg.solve(system, torch.cat([by_centre, by_width], dim=2).permute(1, 0, 2))  # [B, N, 2P]
+    tangents = torch.linalg.solve(system, torch.cat([by_centre, by_width, by_sensitivity], dim=2).permute(1, 0, 2))  # [B, N, 2P + K]
     probability = lambda state: head_output(head, state)[0].reshape(-1)  # noqa: E731
-    outputs = torch.func.vmap(lambda tangent: torch.func.jvp(probability, (field,), (tangent,))[1])(tangents.permute(2, 1, 0))  # [2P, B * S]
+    outputs = torch.func.vmap(lambda tangent: torch.func.jvp(probability, (field,), (tangent,))[1])(tangents.permute(2, 1, 0))  # [2P + K, B * S]
     num_proteins = centre.shape[0]
-    return outputs[:num_proteins].T.numpy(), outputs[num_proteins:].T.numpy()
+    return outputs[:num_proteins].T.numpy(), outputs[num_proteins:2 * num_proteins].T.numpy(), outputs[2 * num_proteins:].T.numpy()
 
 
 def head_output(head: dict, field: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
@@ -606,11 +631,14 @@ def untrained_head(world: World, modules: int, symptoms: int, seed: int) -> dict
             "leak_logit": torch.full((symptoms,), UNTRAINED_LEAK_LOGIT, dtype=DTYPE)}
 
 
-def planted_head(world: World, layout: Layout, gain: torch.Tensor, modules: int = 6, symptoms: int = 8, support: int = 12, seed: int = 0) -> dict:
+def planted_head(world: World, layout: Layout, gain: torch.Tensor, modules: int = 6, symptoms: int = 8, support: int = 12, seed: int = 0,
+                 edge_multiplier: torch.Tensor | None = None) -> dict:
     """The planted head: each module reads `support` proteins, reactions and metabolites with gates in (0.5, 0.95) and
     every other node at sigmoid(-6); its readout is scaled so that readout * pooled field has a standard deviation of 2
-    over the world's perturbations on the unweighted field; bias -1; each symptom linked at 0.85 to two modules and at
-    0.02 to the rest; leak 0.05."""
+    over the world's perturbations on the unweighted field (of the planted world's edge multipliers too, where it has
+    them: world B's shrink the field, and since the review of 7 December 2026 its readout is scaled on its own field, so
+    that its labels are as strongly driven as world A's; only the readout's size depends on it); bias -1; each symptom
+    linked at 0.85 to two modules and at 0.02 to the rest; leak 0.05."""
     generator = np.random.default_rng(seed + 11)
     gate_logit = np.full((modules, world.num_nodes), -6.0)
     for module in range(modules):
@@ -619,7 +647,8 @@ def planted_head(world: World, layout: Layout, gain: torch.Tensor, modules: int 
     gate = torch.sigmoid(torch.as_tensor(gate_logit, dtype=DTYPE))
     base = settle(world, layout, ARMS[0], {"centre": torch.as_tensor(world.reference_rest, dtype=DTYPE),
                                            "width": torch.full((len(world.enzyme_node),), SEED_WIDTH, dtype=DTYPE), "gain": gain,
-                                           "sensitivity": torch.zeros(len(world.rest), dtype=DTYPE)}, np.arange(world.num_perturbations))["settled"]
+                                           "sensitivity": torch.zeros(len(world.rest), dtype=DTYPE), "edge_multiplier": edge_multiplier},
+                  np.arange(world.num_perturbations))["settled"]
     pooled = gate @ base
     signs = torch.as_tensor(generator.choice([-1.0, 1.0], modules), dtype=DTYPE)
     readout = signs * 2.0 / pooled.std(dim=1).clamp_min(1e-12)
@@ -634,13 +663,18 @@ def planted_gain() -> torch.Tensor:
     return torch.as_tensor([PLANTED_GAIN[name] for name in RELATIONS], dtype=DTYPE)
 
 
-def live_sensitivity(world: World, layout: Layout) -> torch.Tensor:
+def live_sensitivity(world: World, layout: Layout, edge_multiplier: torch.Tensor | None = None) -> torch.Tensor:
     """[K] per compartment, the sensitivity that makes the largest |sensitivity * proton deviation| over the world's
-    perturbations LARGEST_PROTON_FRACTION on the unweighted field of the planted gains (0 where nothing reaches the
-    proton node). The same for every arm and world of a seed: a property of the compartment."""
+    perturbations LARGEST_PROTON_FRACTION on the unweighted field of the planted gains, times edge_multiplier where a
+    planted world has one (0 where nothing reaches the proton node). The same for every arm of a seed. World B's
+    multipliers in U(0.3, 1.0) shrink the proton deviations (the largest fraction fell to 0.08-0.37 on world seeds 0-2
+    with world A's sensitivity, and the perturbations moving some compartment by 0.1 pH or more from 59-93 to 8-26), so
+    since the review of 7 December 2026 each planted world takes the sensitivity of its own field, and its pH changes
+    span what world A's do; before it world B used world A's."""
     base = settle(world, layout, ARMS[0], {"centre": torch.as_tensor(world.reference_rest, dtype=DTYPE),
                                            "width": torch.full((len(world.enzyme_node),), SEED_WIDTH, dtype=DTYPE), "gain": planted_gain(),
-                                           "sensitivity": torch.zeros(len(world.rest), dtype=DTYPE)}, np.arange(world.num_perturbations))["settled"]
+                                           "sensitivity": torch.zeros(len(world.rest), dtype=DTYPE), "edge_multiplier": edge_multiplier},
+                  np.arange(world.num_perturbations))["settled"]
     largest = (layout.proton_select @ base).abs().max(dim=1).values
     return torch.where(largest > 1e-15, LARGEST_PROTON_FRACTION / largest.clamp_min(1e-300), torch.zeros_like(largest))
 
@@ -678,15 +712,92 @@ def world_summary(world: World) -> dict:
 # ---------------------------------------------------------------- control 2
 
 
+def unit_columns(columns: np.ndarray) -> np.ndarray:
+    """The nonzero columns (norm above ZERO_COLUMN) scaled to unit norm."""
+    norms = np.linalg.norm(columns, axis=0)
+    return columns[:, norms > ZERO_COLUMN] / norms[norms > ZERO_COLUMN]
+
+
 def numerical_rank(columns: np.ndarray) -> tuple[int, float]:
     """(rank, smallest over largest singular value) of the nonzero columns scaled to unit norm."""
-    norms = np.linalg.norm(columns, axis=0)
-    kept = columns[:, norms > ZERO_COLUMN] / norms[norms > ZERO_COLUMN]
+    kept = unit_columns(columns)
     if kept.shape[1] == 0:
         return 0, 0.0
     singular = np.linalg.svd(kept, compute_uv=False)
     ratio = float(singular[-1] / singular[0]) if kept.shape[1] == columns.shape[1] else 0.0
     return int((singular > RANK_TOLERANCE).sum()), ratio
+
+
+def pair_singular_values(pair: np.ndarray) -> list[float]:
+    """The two singular values of the pair's columns scaled to unit norm, largest first (a zero column counts as 0), so
+    that the rank can be read at any tolerance (RANK_TOLERANCES), not only at RANK_TOLERANCE."""
+    kept = unit_columns(pair)
+    singular = np.linalg.svd(kept, compute_uv=False) if kept.shape[1] else np.zeros(0)
+    return [float(value) for value in singular] + [0.0] * (pair.shape[1] - len(singular))
+
+
+def residual_singular_values(pair: np.ndarray, span: np.ndarray) -> list[float]:
+    """The singular values of the pair's unit-norm columns after the projection onto the span of span's columns is
+    removed (the span taken to machine precision): each is how far a direction of the pair lies outside the span, so the
+    pair lies inside the span at a tolerance when the largest is below it."""
+    kept = unit_columns(pair)
+    if kept.shape[1] == 0:
+        return [0.0] * pair.shape[1]
+    basis = unit_columns(span)
+    if basis.shape[1]:
+        left, singular, _ = np.linalg.svd(basis, full_matrices=False)
+        left = left[:, singular > singular[0] * max(basis.shape) * np.finfo(float).eps]
+        kept = kept - left @ (left.T @ kept)
+    singular = np.linalg.svd(kept, compute_uv=False)
+    return [float(value) for value in singular] + [0.0] * (pair.shape[1] - len(singular))
+
+
+def centre_standard_errors(pair: np.ndarray, probability: np.ndarray, nuisance: np.ndarray, sensitivity: np.ndarray | None = None) -> dict:
+    """The Cramer-Rao standard error of a protein's centre, in pH units, for one Bernoulli label per output (every read
+    perturbation's every symptom) drawn from the probabilities the model predicts: label-blind, and free of any rank
+    tolerance (Rothenberg 1971: local identifiability is a nonsingular information matrix; for a Bernoulli likelihood it
+    needs predicted probabilities, not labels). With the width held at its value, with the width free, and with the
+    width and the given head-gate columns free (the gates as nuisance parameters, item M1), and with those and the
+    log-sensitivities of the protein's compartments free (item M2: the package learns them; here they are fixed). The information is
+    J^T diag(1 / (P (1 - P))) J; the error with parameters free is one over the norm of the centre column's part that the
+    free parameters' columns cannot reproduce, all columns weighted by 1 / sqrt(P (1 - P)). Infinite where that part is
+    zero."""
+    weight = 1.0 / np.sqrt(np.clip(probability * (1.0 - probability), 1e-12, None))
+    centre = pair[:, 0] * weight
+
+    def error_beyond(columns: np.ndarray) -> float:
+        residual = centre
+        basis = unit_columns(columns * weight[:, None]) if columns.shape[1] else columns
+        if basis.shape[1]:
+            residual = centre - basis @ np.linalg.lstsq(basis, centre, rcond=None)[0]
+        norm = float(np.linalg.norm(residual))
+        return 1.0 / norm if norm > 0.0 else math.inf
+
+    errors = {"width_fixed": error_beyond(pair[:, :0]), "width_free": error_beyond(pair[:, 1:]),
+              "width_and_gates_free": error_beyond(np.concatenate([pair[:, 1:], nuisance], axis=1))}
+    if sensitivity is not None:
+        errors["width_gates_and_sensitivities_free"] = error_beyond(np.concatenate([pair[:, 1:], nuisance, sensitivity], axis=1))
+    return errors
+
+
+def second_solution(rests: tuple[float, float], centre: float, width: float) -> tuple[float, float] | None:
+    """For a protein at two resting values, the other (centre, width) whose static discounts exp(-((r_k - c)/s)^2) equal
+    those of (centre, width) at both (section 2 of the Fable report: two resting values leave two solutions, the centre
+    between the two values or outside them on the side of the smaller discount), or None where there is no other one
+    (equal distances to the two values, or a centre at one of them)."""
+    low, high = sorted(rests)
+    a_low, a_high = abs(low - centre) / width, abs(high - centre) / width
+    if low < centre < high:  # between: the other solution is outside, on the side of the smaller distance
+        if abs(a_low - a_high) < 1e-12:
+            return None
+        other_width = (high - low) / abs(a_low - a_high)
+        other_centre = low - a_low * other_width if a_low < a_high else high + a_high * other_width
+    else:  # outside (or at one value): the other solution is between
+        other_width = (high - low) / (a_low + a_high)
+        other_centre = low + a_low * other_width
+    if abs(other_centre - centre) < 1e-9 and abs(other_width - width) < 1e-9:
+        return None
+    return other_centre, other_width
 
 
 def gate_columns(head: dict, field: torch.Tensor, probability: torch.Tensor, activation: torch.Tensor, nodes) -> np.ndarray:
@@ -710,7 +821,12 @@ def control2_configuration(world: World, layout: Layout, arm: Arm, head: dict, s
     function theorem where the solve is iterated (implicit_output_jacobian). There a perturbation whose iteration does
     not settle within CONTROL2_MAX_ITERATIONS at the seed is left out of every reading of the configuration (counted in
     unconverged_perturbations), and a mirror's output change is read over the perturbations that settle under the
-    mirror too (the rest counted per protein)."""
+    mirror too (the rest counted per protein). Beside the rank at RANK_TOLERANCE each protein carries the pair's two
+    singular values and its part outside the gate span (pair_singular_values, pair_residual_beyond_gates*), so the
+    readings can be taken at any tolerance, and the Cramer-Rao standard error of its centre (centre_standard_errors),
+    which needs no tolerance. A mirror about a compartment whose rest is the centre itself is not tested (None); a
+    protein at two resting values also carries the second solution of section 2 and its largest output change, where its
+    width is inside the bounds (both added in the review of 7 December 2026)."""
     started = time.time()
     num_proteins = len(world.enzyme_node)
     centre0 = torch.as_tensor(world.reference_rest + seed_offset, dtype=DTYPE)
@@ -718,9 +834,10 @@ def control2_configuration(world: World, layout: Layout, arm: Arm, head: dict, s
     params = {"gain": planted_gain(), "sensitivity": sensitivity if arm.deviation == "live" else torch.zeros_like(sensitivity)}
     prepared = prepare(world, layout, params)
 
-    def outputs(centre, width, rows, steps=None):
-        settled = settle(world, layout, arm, {**params, "centre": centre, "width": width}, rows, steps=steps, tolerance=JACOBIAN_TOLERANCE,
-                         max_iterations=CONTROL2_MAX_ITERATIONS, prepared=prepared)
+    def outputs(centre, width, rows, steps=None, sensitivity_value=None):
+        chosen = {**params, "centre": centre, "width": width, **({} if sensitivity_value is None else {"sensitivity": sensitivity_value})}
+        settled = settle(world, layout, arm, chosen, rows, steps=steps, tolerance=JACOBIAN_TOLERANCE, max_iterations=CONTROL2_MAX_ITERATIONS,
+                         prepared=prepared)
         probability, activation = head_output(head, settled["field"])
         return probability, activation, settled
 
@@ -732,11 +849,14 @@ def control2_configuration(world: World, layout: Layout, arm: Arm, head: dict, s
         probability, activation, settled = outputs(centre0, width0, rows)
     field = settled["field"]
     if iterated:
-        jacobian_centre, jacobian_width = implicit_output_jacobian(world, layout, arm, head, {**params, "centre": centre0, "width": width0}, prepared,
-                                                                   rows, field)
+        jacobian_centre, jacobian_width, jacobian_sensitivity = implicit_output_jacobian(
+            world, layout, arm, head, {**params, "centre": centre0, "width": width0}, prepared, rows, field)
     else:
-        flat = lambda centre, width: outputs(centre, width, rows)[0].reshape(-1)  # noqa: E731
-        jacobian_centre, jacobian_width = (jacobian.numpy() for jacobian in torch.func.jacfwd(flat, argnums=(0, 1))(centre0, width0))  # [B * S, P]
+        flat = lambda centre, width, sensitivity_value: outputs(centre, width, rows, sensitivity_value=sensitivity_value)[0].reshape(-1)  # noqa: E731
+        jacobian_centre, jacobian_width, jacobian_sensitivity = (
+            jacobian.numpy() for jacobian in torch.func.jacfwd(flat, argnums=(0, 1, 2))(centre0, width0, params["sensitivity"]))  # [B * S, P], [B * S, K]
+    # in the log-sensitivity the package learns (log_ph_sensitivity), d/d log k = k d/dk: zero where the deviation is inert
+    jacobian_log_sensitivity = jacobian_sensitivity * params["sensitivity"].numpy()[None, :]
     records = []
     for protein in range(num_proteins):
         nodes = sorted(set(world.slot_reaction[world.slot_protein == protein].tolist()))
@@ -752,47 +872,94 @@ def control2_configuration(world: World, layout: Layout, arm: Arm, head: dict, s
         with_protein_rank, _ = numerical_rank(with_protein)
         joint_with_protein_rank, _ = numerical_rank(np.concatenate([pair, with_protein], axis=1))
         mirror_changes, mirror_unconverged = [], 0
+
+        def change_under(centre, width) -> float:
+            nonlocal mirror_unconverged
+            moved_probability, _, moved_settled = outputs(centre, width, rows)
+            kept = torch.as_tensor(moved_settled["converged"])
+            mirror_unconverged = max(mirror_unconverged, int((~kept).sum()))
+            return float((moved_probability[kept] - probability[kept]).abs().max())
+
         with torch.no_grad():
             for k in world.enzyme_compartments[protein]:
+                # a centre at this compartment's rest is its own mirror there: no mirror to test (None), rather than a
+                # change of zero that would read as mirror-blind (before the review of 7 December 2026 it counted as 0)
+                if abs(float(centre0[protein]) - float(world.rest[k])) < 1e-9:
+                    mirror_changes.append(None)
+                    continue
                 mirrored = centre0.clone()
                 mirrored[protein] = 2.0 * world.rest[k] - centre0[protein]
-                mirrored_probability, _, mirrored_settled = outputs(mirrored, width0, rows)
-                kept = torch.as_tensor(mirrored_settled["converged"])
-                mirror_unconverged = max(mirror_unconverged, int((~kept).sum()))
-                mirror_changes.append(float((mirrored_probability[kept] - probability[kept]).abs().max()))
+                mirror_changes.append(change_under(mirrored, width0))
+            # the second solution of section 2 for a protein at two resting values, where its width is inside the bounds
+            other, second_change = None, None
+            if world.group[protein] == 2:
+                other = second_solution(tuple(float(world.rest[k]) for k in world.enzyme_compartments[protein]), float(centre0[protein]), float(width0[protein]))
+                if other is not None and WIDTH_LOW <= other[1] <= WIDTH_HIGH:
+                    moved_centre, moved_width = centre0.clone(), width0.clone()
+                    moved_centre[protein], moved_width[protein] = other
+                    second_change = change_under(moved_centre, moved_width)
+        tested = [change for change in mirror_changes if change is not None]
         per_perturbation = np.abs(jacobian_centre[:, protein]).reshape(len(rows), -1).max(axis=1)
         records.append({"protein": protein, "group": int(world.group[protein]), "role": world.enzyme_role[protein],
                         "compartments": [COMPARTMENTS[k] for k in world.enzyme_compartments[protein]],
                         "norm_centre": float(np.linalg.norm(pair[:, 0])), "norm_width": float(np.linalg.norm(pair[:, 1])),
-                        "pair_rank": pair_rank, "pair_singular_ratio": pair_ratio, "gate_rank": gate_rank,
-                        "pair_rank_beyond_gates": joint_rank - gate_rank,
-                        "pair_rank_beyond_gates_with_protein_node": joint_with_protein_rank - with_protein_rank, "mirror_change": min(mirror_changes),
+                        "pair_rank": pair_rank, "pair_singular_ratio": pair_ratio, "pair_singular_values": pair_singular_values(pair),
+                        "gate_rank": gate_rank, "pair_rank_beyond_gates": joint_rank - gate_rank,
+                        "pair_rank_beyond_gates_with_protein_node": joint_with_protein_rank - with_protein_rank,
+                        "pair_residual_beyond_gates": residual_singular_values(pair, gates),
+                        "pair_residual_beyond_gates_with_protein_node": residual_singular_values(pair, with_protein),
+                        "centre_standard_error": centre_standard_errors(
+                            pair, probability.reshape(-1).numpy(), with_protein,
+                            jacobian_log_sensitivity[:, sorted(set(world.enzyme_compartments[protein]))]),
+                        "mirror_change": min(tested) if tested else None,
                         "mirror_change_by_compartment": mirror_changes, "mirror_unconverged_perturbations": mirror_unconverged,
+                        "second_solution": None if other is None else {"centre": other[0], "width": other[1], "inside_width_bounds": bool(WIDTH_LOW <= other[1] <= WIDTH_HIGH)},
+                        "second_solution_change": second_change,
                         **{f"perturbations_moved_above_{threshold:g}": int((per_perturbation > threshold).sum()) for threshold in MOVED_THRESHOLDS}})
     return {"arm": arm.name, "seed_offset": seed_offset, "perturbations_read": int(len(rows)), "iterations": int(everything["column_iterations"][rows].max()),
             "unconverged_perturbations": int(world.num_perturbations - len(rows)), "seconds": round(time.time() - started, 2), "proteins": records}
 
 
 def control2_aggregate(records: list[dict]) -> dict:
-    """By group: medians and shares of the control 2 readings."""
+    """By group: medians and shares of the control 2 readings. A protein with no mirror at the seed (its centre at the
+    rest of each of its compartments) is not mirror-blind and is counted apart; the rank, the criterion's share and the
+    gate span are also given at each of RANK_TOLERANCES, and the second solution (two resting values) beside the mirror."""
     out = {}
     for group, label in ((1, "one"), (2, "two"), (3, "three_or_more")):
         chosen = [record for record in records if record["group"] == group]
         if not chosen:
             continue
-        pick = lambda key: np.array([record[key] for record in chosen], dtype=float)  # noqa: E731
+        pick = lambda key: np.array([np.nan if record.get(key) is None else record[key] for record in chosen], dtype=float)  # noqa: E731
         rank = pick("pair_rank")
-        mirror_blind = pick("mirror_change") < MIRROR_BLIND
-        out[label] = {"proteins": len(chosen), "median_norm_centre": float(np.median(pick("norm_centre"))),
-                      "median_norm_width": float(np.median(pick("norm_width"))),
-                      "share_pair_rank_0": float(np.mean(rank == 0)), "share_pair_rank_1": float(np.mean(rank == 1)),
-                      "share_pair_rank_2": float(np.mean(rank == 2)), "median_pair_singular_ratio": float(np.median(pick("pair_singular_ratio"))),
-                      "share_mirror_blind": float(np.mean(mirror_blind)), "median_mirror_change": float(np.median(pick("mirror_change"))),
-                      "share_rank_at_most_1_or_mirror_blind": float(np.mean((rank <= 1) | mirror_blind)),
-                      "share_pair_inside_gate_span": float(np.mean(pick("pair_rank_beyond_gates") == 0)),
-                      "share_pair_inside_gate_span_with_protein_node": float(np.mean(pick("pair_rank_beyond_gates_with_protein_node") == 0)),
-                      **{f"median_perturbations_moved_above_{threshold:g}": float(np.median(pick(f"perturbations_moved_above_{threshold:g}")))
-                         for threshold in MOVED_THRESHOLDS}}
+        mirror = pick("mirror_change")
+        mirror_blind = mirror < MIRROR_BLIND  # nan (no mirror at this seed) is not blind
+        second = pick("second_solution_change")
+        second_blind = second < MIRROR_BLIND
+        entry = {"proteins": len(chosen), "median_norm_centre": float(np.median(pick("norm_centre"))),
+                 "median_norm_width": float(np.median(pick("norm_width"))),
+                 "share_pair_rank_0": float(np.mean(rank == 0)), "share_pair_rank_1": float(np.mean(rank == 1)),
+                 "share_pair_rank_2": float(np.mean(rank == 2)), "median_pair_singular_ratio": float(np.median(pick("pair_singular_ratio"))),
+                 "share_mirror_blind": float(np.mean(mirror_blind)),
+                 "median_mirror_change": float(np.nanmedian(mirror)) if np.isfinite(mirror).any() else None,
+                 "proteins_without_a_mirror": int(np.isnan(mirror).sum()),
+                 "share_rank_at_most_1_or_mirror_blind": float(np.mean((rank <= 1) | mirror_blind)),
+                 "share_pair_inside_gate_span": float(np.mean(pick("pair_rank_beyond_gates") == 0)),
+                 "share_pair_inside_gate_span_with_protein_node": float(np.mean(pick("pair_rank_beyond_gates_with_protein_node") == 0)),
+                 "second_solutions_inside_bounds": int(np.isfinite(second).sum()), "second_solutions_output_blind": int(second_blind.sum()),
+                 **{f"median_perturbations_moved_above_{threshold:g}": float(np.median(pick(f"perturbations_moved_above_{threshold:g}")))
+                    for threshold in MOVED_THRESHOLDS}}
+        if all("pair_singular_values" in record for record in chosen):
+            smaller = np.array([record["pair_singular_values"][1] for record in chosen])
+            residual = np.array([max(record["pair_residual_beyond_gates_with_protein_node"]) for record in chosen])
+            for tolerance in RANK_TOLERANCES:
+                at_most_one = smaller <= tolerance
+                entry[f"share_rank_at_most_1_at_{tolerance:g}"] = float(np.mean(at_most_one))
+                entry[f"share_rank_at_most_1_or_mirror_blind_at_{tolerance:g}"] = float(np.mean(at_most_one | mirror_blind))
+                entry[f"share_rank_at_most_1_or_mirror_or_second_solution_blind_at_{tolerance:g}"] = float(np.mean(at_most_one | mirror_blind | second_blind))
+                entry[f"share_pair_inside_gate_span_with_protein_node_at_{tolerance:g}"] = float(np.mean(residual <= tolerance))
+            for kind in STANDARD_ERROR_KINDS:
+                entry[f"median_centre_standard_error_{kind}"] = float(np.median([record["centre_standard_error"][kind] for record in chosen]))
+        out[label] = entry
     return out
 
 
@@ -867,15 +1034,16 @@ def planted_world(world: World, layout: Layout, kind: str, seed: int) -> dict:
 
 def control3_run(task: dict) -> dict:
     """One fit: task holds world_seed, world (A, B or B_clean), arm, labels (bernoulli or expected), head_gate (fixed or
-    free), edge_gates (off or on), steps, learning rates and the held-out share."""
+    free), edge_gates (off or on), steps, learning rates and the held-out share. See the module docstring for the fixed
+    training set with rejected steps and the common held-out set."""
     torch.set_num_threads(1)
     started = time.time()
     arm = ARM_BY_NAME[task["arm"]]
     world = make_world(task["world_seed"], **task.get("world_size", {}))
     layout = layout_of(world)
-    sensitivity = live_sensitivity(world, layout) if arm.deviation == "live" else torch.zeros(len(world.rest), dtype=DTYPE)
-    head = planted_head(world, layout, planted_gain(), seed=task["world_seed"])
     truth = planted_world(world, layout, task["world"], task["world_seed"])
+    head = planted_head(world, layout, planted_gain(), seed=task["world_seed"], edge_multiplier=truth["edge_multiplier"])
+    sensitivity = live_sensitivity(world, layout, truth["edge_multiplier"]) if arm.deviation == "live" else torch.zeros(len(world.rest), dtype=DTYPE)
     truth_params = {"centre": truth["centre"], "width": truth["width"], "gain": planted_gain(), "sensitivity": sensitivity,
                     "slot_centre": truth["slot_centre"], "edge_multiplier": truth["edge_multiplier"]}
     with torch.no_grad():
@@ -917,34 +1085,88 @@ def control3_run(task: dict) -> dict:
         fitted_head = head if gate_logit is None else {**head, "gate": torch.sigmoid(gate_logit)}
         return params, fitted_head
 
-    def loss_on(rows_, centre_value=None):
-        """Mean cross-entropy over the perturbations of rows_ whose iteration settles within FIT_MAX_ITERATIONS under the
-        current parameters; the rest are left out of this evaluation and counted."""
+    def probabilities_on(rows_, centre_value=None):
+        """(symptom probabilities [len(rows_), S], whether each perturbation's iteration settled within
+        FIT_MAX_ITERATIONS) under the current parameters, or with every centre at centre_value."""
         params, fitted_head = current(centre_value)
         settled = settle(world, layout, arm, params, rows_, tolerance=FIT_TOLERANCE, max_iterations=FIT_MAX_ITERATIONS)
-        probability, _ = head_output(fitted_head, settled["field"])
-        kept = torch.as_tensor(settled["converged"])
-        return bernoulli_cross_entropy(probability[kept], targets[torch.as_tensor(rows_)][kept]), settled
+        return head_output(fitted_head, settled["field"])[0], settled
 
-    largest_unconverged, largest_iterations = 0, 0
+    def snapshot():
+        return [tensor.detach().clone() for tensor in trained], copy.deepcopy(optimiser.state_dict())
+
+    def restore(saved):
+        with torch.no_grad():
+            for tensor, value in zip(trained, saved[0]):
+                tensor.copy_(value)
+        optimiser.load_state_dict(saved[1])
+
+    # Every labelled training perturbation is in every step's loss, one that has not settled within FIT_MAX_ITERATIONS
+    # at its last iterate, as the package's encoder loop returns its last state (the unsettled are counted). A step after
+    # which the loss is not finite is rejected: the parameters and the optimiser's state go back to before it and it is
+    # taken again at half the rate, the rate doubling back towards the schedule's after each accepted step
+    # (rejected_steps counts the rejections). Before the review of 7 December 2026 an unsettled perturbation was left out
+    # of that step's loss instead, so the loss was taken over a set the parameters chose, and a fit could end with every
+    # perturbation left out and its parameters non-finite. Where everything settles (every exact solve) the steps are those
+    # of a plain fit, unchanged. (Rejecting steps that left a perturbation unsettled was tried in the review and dropped:
+    # it froze fits on perturbations that settled in just over FIT_MAX_ITERATIONS, an iteration budget and not a failure.)
+    trained = [tensor for group in groups for tensor in group["params"]]
+    train_targets = targets[torch.as_tensor(train_rows)]
+    train_unsettled_at_start, train_unsettled_at_end = None, 0
+    largest_unconverged, largest_iterations, rejected_steps, rate_factor = 0, 0, 0, 1.0
+    accepted = None
     history = []
     for step in range(task["steps"]):
-        loss, settled = loss_on(train_rows)
+        probability, settled = probabilities_on(train_rows)
+        unsettled = int((~settled["converged"]).sum())
+        train_unsettled_at_start = unsettled if train_unsettled_at_start is None else train_unsettled_at_start
+        largest_unconverged = max(largest_unconverged, unsettled)
+        largest_iterations = max(largest_iterations, settled["iterations"])
+        loss = bernoulli_cross_entropy(probability, train_targets)
+        if not bool(torch.isfinite(loss)):
+            if accepted is None:  # nothing to go back to: the start itself fails, and the fit ends there
+                break
+            restore(accepted)
+            rejected_steps += 1
+            rate_factor *= 0.5
+            schedule.step()
+            continue
+        accepted = snapshot()
+        if rejected_steps:  # back towards the scheduled rate after an accepted step, so that a run of rejections does not freeze the fit
+            rate_factor = min(1.0, 2.0 * rate_factor)
         optimiser.zero_grad(set_to_none=True)
         loss.backward()
+        scheduled = [group["lr"] for group in optimiser.param_groups]
+        for group in optimiser.param_groups:
+            group["lr"] = group["lr"] * rate_factor
         optimiser.step()
+        for group, rate in zip(optimiser.param_groups, scheduled):
+            group["lr"] = rate
         schedule.step()
-        largest_unconverged = max(largest_unconverged, int((~settled["converged"]).sum()))
-        largest_iterations = max(largest_iterations, settled["iterations"])
         if step % max(1, task["steps"] // 10) == 0 or step == task["steps"] - 1:
-            history.append({"step": step, "train_loss": float(loss.detach())})
+            history.append({"step": step, "train_loss": float(loss.detach()), "train_unsettled": unsettled})
     with torch.no_grad():
-        train_loss = float(loss_on(train_rows)[0])
-        held_out_loss, held_out_settled = loss_on(held_out_rows)
-        held_out = float(held_out_loss)
-        at_rest_loss, at_rest_settled = loss_on(held_out_rows, torch.as_tensor(world.reference_rest, dtype=DTYPE))
-        held_out_at_rest = float(at_rest_loss)
-        truth_held_out = float(bernoulli_cross_entropy(planted_probability[torch.as_tensor(held_out_rows)], targets[torch.as_tensor(held_out_rows)]))
+        probability, settled = probabilities_on(train_rows)
+        if accepted is not None and not bool(torch.isfinite(bernoulli_cross_entropy(probability, train_targets))):
+            restore(accepted)  # the last step is checked like every other
+            rejected_steps += 1
+            probability, settled = probabilities_on(train_rows)
+        train_loss = float(bernoulli_cross_entropy(probability, train_targets))
+        train_unsettled_at_end = int((~settled["converged"]).sum())
+        # held-out losses of the fitted model, the planted model and the fitted model with every centre at r_p (M4), each
+        # over every held-out perturbation (an unsettled one at its last iterate, counted); before the review of 7
+        # December 2026 the fitted and at-rest losses left out their unsettled perturbations, so the three compared
+        # different sets. The losses over the perturbations settled under all three are kept beside them.
+        fitted_probability, fitted_settled = probabilities_on(held_out_rows)
+        at_rest_probability, at_rest_settled = probabilities_on(held_out_rows, torch.as_tensor(world.reference_rest, dtype=DTYPE))
+        held_out_targets = targets[torch.as_tensor(held_out_rows)]
+        held_out_planted = planted_probability[torch.as_tensor(held_out_rows)]
+        held_out = float(bernoulli_cross_entropy(fitted_probability, held_out_targets))
+        held_out_at_rest = float(bernoulli_cross_entropy(at_rest_probability, held_out_targets))
+        truth_held_out = float(bernoulli_cross_entropy(held_out_planted, held_out_targets))
+        common = torch.as_tensor(fitted_settled["converged"] & at_rest_settled["converged"])
+        settled_losses = {name: float(bernoulli_cross_entropy(values[common], held_out_targets[common])) if bool(common.any()) else math.nan
+                          for name, values in (("fitted", fitted_probability), ("planted", held_out_planted), ("centres_at_rest", at_rest_probability))}
         fitted_centre = centre.detach().numpy()
         fitted_width = width_from_logit(width_logit).detach().numpy()
     slots = recovery_by_slot(world, truth, fitted_centre, fitted_width)
@@ -953,14 +1175,18 @@ def control3_run(task: dict) -> dict:
             "held_out_loss_change_centres_at_rest": held_out_at_rest - held_out, "held_out_loss_planted_model": truth_held_out,
             "planted_unconverged_perturbations": int((~planted["converged"]).sum()), "train_perturbations": int(len(train_rows)),
             "held_out_perturbations": int(len(held_out_rows)),
-            "held_out_unconverged_fitted": int((~held_out_settled["converged"]).sum()),
+            "held_out_unconverged_fitted": int((~fitted_settled["converged"]).sum()),
             "held_out_unconverged_centres_at_rest": int((~at_rest_settled["converged"]).sum()),
+            "held_out_settled_under_all": int(common.sum()), "held_out_losses_over_settled_under_all": settled_losses,
+            "train_unsettled_at_start": train_unsettled_at_start or 0, "train_unsettled_at_end": train_unsettled_at_end, "rejected_steps": rejected_steps,
             "largest_unconverged_perturbations": largest_unconverged, "largest_iterations": largest_iterations, "history": history,
             "proteins": [{"protein": protein, "group": int(world.group[protein]), "role": world.enzyme_role[protein],
                           "reference_rest": float(world.reference_rest[protein]), "planted_centre": float(truth["centre"][protein]),
                           "planted_width": float(truth["width"][protein]), "fitted_centre": float(fitted_centre[protein]),
                           "fitted_width": float(fitted_width[protein])} for protein in range(num_proteins)],
             "slots": slots, "fitted_gain": (CONTRACTION * torch.sigmoid(gain_logit)).detach().numpy().tolist(),
+            "fitted_edge_gate": None if edge_gate_logit is None else torch.sigmoid(edge_gate_logit).detach().numpy().tolist(),
+            "fitted_head_gate_logit": None if gate_logit is None else gate_logit.detach().numpy().tolist(),
             "seconds": round(time.time() - started, 2)}
 
 
@@ -991,9 +1217,16 @@ def control3_aggregate(run: dict) -> dict:
             continue
         planted_offset = np.array([slot["planted_offset"] for slot in slots])
         fitted_offset = np.array([slot["fitted_offset"] for slot in slots])
+        # per protein, |c - r_p|: for a protein in several compartments no shared centre sits at every rest, so the per-slot
+        # offset above has a floor set by the spread of its resting values (an unmoved start reads 0.72 on these worlds);
+        # the distance from r_p, where every fit starts, has none (added in the review of 7 December 2026)
+        fitted_from_reference = np.array([p["fitted_centre"] - p["reference_rest"] for p in proteins])
+        planted_from_reference = np.array([p["planted_centre"] - p["reference_rest"] for p in proteins])
         entry = {"proteins": len(proteins), "slots": len(slots),
                  "median_abs_fitted_offset_from_rest": float(np.median(np.abs(fitted_offset))),
-                 "median_abs_planted_offset_from_rest": float(np.median(np.abs(planted_offset)))}
+                 "median_abs_planted_offset_from_rest": float(np.median(np.abs(planted_offset))),
+                 "median_abs_fitted_offset_from_reference": float(np.median(np.abs(fitted_from_reference))),
+                 "median_abs_planted_offset_from_reference": float(np.median(np.abs(planted_from_reference)))}
         if run["world"] == "A":
             sided = np.abs(planted_offset) > 1e-9
             read = sided & np.isfinite(fitted_offset)  # a fit that ended non-finite has no side (not a wrong one)
@@ -1019,8 +1252,8 @@ def correlation(first, second) -> float | None:
 
 def control3_tasks(world_seeds, steps: int, learning_rate: float, gain_learning_rate: float, held_out_share: float, arms=ARMS,
                    expected_labels: bool = True, world_size: dict | None = None) -> list[dict]:
-    """World A with the head gate fixed and free (and, with expected_labels, fixed on the planted probabilities); world
-    B with edge gates off and on; B_clean with edge gates off."""
+    """World A with the head gate fixed and free (and, with expected_labels, fixed and free on the planted
+    probabilities); world B with edge gates off and on; B_clean with edge gates off."""
     base = {"steps": steps, "learning_rate": learning_rate, "gain_learning_rate": gain_learning_rate, "held_out_share": held_out_share,
             "world_size": dict(world_size or {})}
     tasks = []
@@ -1031,6 +1264,9 @@ def control3_tasks(world_seeds, steps: int, learning_rate: float, gain_learning_
             tasks.append({**common, "world": "A", "labels": "bernoulli", "head_gate": "free", "edge_gates": "off"})
             if expected_labels:
                 tasks.append({**common, "world": "A", "labels": "expected", "head_gate": "fixed", "edge_gates": "off"})
+                # the head gate free on the planted probabilities: item M1 (can the gates take the static discount?) without
+                # the overfitting that the Bernoulli fit with every gate free and no penalty shows (review, 7 December 2026)
+                tasks.append({**common, "world": "A", "labels": "expected", "head_gate": "free", "edge_gates": "off"})
             tasks.append({**common, "world": "B", "labels": "bernoulli", "head_gate": "fixed", "edge_gates": "off"})
             tasks.append({**common, "world": "B", "labels": "bernoulli", "head_gate": "fixed", "edge_gates": "on"})
             tasks.append({**common, "world": "B_clean", "labels": "bernoulli", "head_gate": "fixed", "edge_gates": "off"})
@@ -1112,6 +1348,8 @@ def mean_over_seeds(values):
 def number(value, digits: int = 3) -> str:
     if value is None:
         return "-"
+    if isinstance(value, float) and math.isinf(value):
+        return "inf"
     if value == 0 or 1e-3 <= abs(value) < 1e4:
         return f"{value:.{digits}f}"
     return f"{value:.1e}"
@@ -1142,6 +1380,40 @@ def summarise_control2(data: dict) -> list[str]:
                                  f"/ {number(get('share_pair_inside_gate_span_with_protein_node'), 2)} "
                                  f"| {number(get('median_perturbations_moved_above_1e-06'), 1)} / {number(get('median_perturbations_moved_above_0.0001'), 1)} "
                                  f"| {max(c['unconverged_perturbations'] for c in chosen)} | {number(mean_over_seeds([c['seconds'] for c in chosen]), 1)} |")
+            lines += control2_tolerance_table(configurations, head, offset)
+    return lines
+
+
+def control2_tolerance_table(configurations: list[dict], head: str, offset: float) -> list[str]:
+    """The readings that do not hang on RANK_TOLERANCE (added in the review of 7 December 2026): the rank, the
+    criterion's share and the gate span at each of RANK_TOLERANCES, the centre's Cramer-Rao standard error, the proteins
+    with no mirror at the seed, and the second solution of proteins at two resting values. Empty for result files
+    written before these readings existed."""
+    chosen_all = [c for c in configurations if c["head"] == head and c["seed_offset"] == offset]
+    if not any("share_rank_at_most_1_at_1e-07" in group for c in chosen_all for group in c["by_group"].values()):
+        return []
+    tolerances = " / ".join(f"{tolerance:g}" for tolerance in RANK_TOLERANCES)
+    lines = ["", f"Control 2, {head} head, seed c = r_p {offset:+g}: readings at the tolerances {tolerances}, and the centre's standard error "
+             f"(means over world seeds {sorted({c['world_seed'] for c in chosen_all})})", "",
+             f"| arm | group | rank <= 1 at {tolerances} | rank <= 1 or mirror-blind at {tolerances} "
+             f"| rank <= 1, mirror- or second-solution-blind at {tolerances} | pair inside gate span (reactions and protein) at {tolerances} "
+             "| median standard error of c, pH (width fixed / width free / width and gates free / and the compartments' sensitivities free) "
+             "| proteins with no mirror at this seed "
+             "| second solutions inside the width bounds / of them output-blind |",
+             "|" + "---|" * 9]
+    for arm in ARMS:
+        chosen = [c for c in chosen_all if c["arm"] == arm.name]
+        if not chosen:
+            continue
+        for label in ("one", "two", "three_or_more"):
+            rows = [c["by_group"][label] for c in chosen if label in c["by_group"]]
+            get = lambda key: mean_over_seeds([row.get(key) for row in rows])  # noqa: E731
+            at = lambda key: " / ".join(number(get(f"{key}_at_{tolerance:g}"), 2) for tolerance in RANK_TOLERANCES)  # noqa: E731
+            errors = " / ".join(number(get(f"median_centre_standard_error_{kind}"), 2) for kind in STANDARD_ERROR_KINDS)
+            total = lambda key: sum(row.get(key, 0) for row in rows)  # noqa: E731
+            lines.append(f"| {arm.name} | {label} | {at('share_rank_at_most_1')} | {at('share_rank_at_most_1_or_mirror_blind')} "
+                         f"| {at('share_rank_at_most_1_or_mirror_or_second_solution_blind')} | {at('share_pair_inside_gate_span_with_protein_node')} "
+                         f"| {errors} | {total('proteins_without_a_mirror')} | {total('second_solutions_inside_bounds')} / {total('second_solutions_output_blind')} |")
     return lines
 
 
@@ -1153,20 +1425,23 @@ def finite_fit(run: dict) -> bool:
 
 def summarise_control3(data: dict) -> list[str]:
     """Markdown tables of a control 3 result file. Each run's by-group readings are recomputed with control3_aggregate
-    as it now stands, so that a correction to the reading applies to fits already made."""
+    as it now stands, so that a correction to the reading applies to fits already made. Columns added in the review of 7
+    December 2026 (training loss, unsettled counts, rejected steps, and the per-protein distance from r_p) read "-" for
+    result files written before them. Every held-out loss is over the same held-out perturbations since that review."""
     lines = []
     runs = [{**run, "by_group": control3_aggregate(run)} for run in data["runs"]]
     seeds = sorted({run["world_seed"] for run in runs})
-    world_a = [("A", "bernoulli", "fixed", "off"), ("A", "bernoulli", "free", "off"), ("A", "expected", "fixed", "off")]
+    world_a = [("A", "bernoulli", "fixed", "off"), ("A", "bernoulli", "free", "off"), ("A", "expected", "fixed", "off"), ("A", "expected", "free", "off")]
     for world, labels, head_gate, edge_gates in world_a:
         chosen_all = [run for run in runs if (run["world"], run["labels"], run["head_gate"], run["edge_gates"]) == (world, labels, head_gate, edge_gates)]
         if not chosen_all:
             continue
         lines += ["", f"Control 3, world A, {labels} labels, head gate {head_gate} (means over world seeds {seeds})", "",
-                  "| arm | group | side-of-rest accuracy | median abs offset planted | median abs offset fitted | centre offset correlation "
-                  "| median abs width error | median abs slope error | slope correlation | median abs discount error "
-                  "| held-out loss: fitted | planted | centres set to rest (M4) | largest unconverged | non-finite fits | seconds |",
-                  "|" + "---|" * 16]
+                  "| arm | group | side-of-rest accuracy | median abs offset planted | median abs offset fitted | median abs c - r_p planted / fitted "
+                  "| centre offset correlation | median abs width error | median abs slope error | slope correlation | median abs discount error "
+                  "| training loss | held-out loss: fitted | planted | centres set to rest (M4) | held-out unsettled under the fit / with centres at r_p (most) "
+                  "| training unsettled at the start / at the end (most) | rejected steps (most) | non-finite fits | seconds |",
+                  "|" + "---|" * 20]
         for arm in ARMS:
             chosen = [run for run in chosen_all if run["arm"] == arm.name]
             if not chosen:
@@ -1174,34 +1449,42 @@ def summarise_control3(data: dict) -> list[str]:
             for label in ("one", "two", "three_or_more"):
                 rows = [run["by_group"][label] for run in chosen if label in run["by_group"]]
                 get = lambda key: mean_over_seeds([row.get(key) for row in rows])  # noqa: E731
+                runs_mean = lambda key, digits=4: number(mean_over_seeds([run.get(key) for run in chosen]), digits)  # noqa: E731
+                most = lambda key: "-" if any(key not in run for run in chosen) else str(max(run[key] for run in chosen))  # noqa: E731
                 lines.append(f"| {arm.name} | {label} | {number(get('side_of_rest_accuracy'), 2)} | {number(get('median_abs_planted_offset_from_rest'))} "
-                             f"| {number(get('median_abs_fitted_offset_from_rest'))} | {number(get('centre_offset_correlation'), 2)} "
+                             f"| {number(get('median_abs_fitted_offset_from_rest'))} "
+                             f"| {number(get('median_abs_planted_offset_from_reference'))} / {number(get('median_abs_fitted_offset_from_reference'))} "
+                             f"| {number(get('centre_offset_correlation'), 2)} "
                              f"| {number(get('median_abs_width_error'))} | {number(get('median_abs_slope_error'))} | {number(get('slope_correlation'), 2)} "
-                             f"| {number(get('median_abs_discount_error'))} "
-                             f"| {number(mean_over_seeds([run['held_out_loss'] for run in chosen]), 4)} | {number(mean_over_seeds([run['held_out_loss_planted_model'] for run in chosen]), 4)} "
-                             f"| {number(mean_over_seeds([run['held_out_loss_centres_at_rest'] for run in chosen]), 4)} "
-                             f"| {max(run['largest_unconverged_perturbations'] for run in chosen)} | {sum(not finite_fit(run) for run in chosen)} of {len(chosen)} "
-                             f"| {number(mean_over_seeds([run['seconds'] for run in chosen]), 1)} |")
-    lines += ["", f"Control 3, world B (null): median |fitted centre - compartment rest| over (protein, compartment) slots (means over world seeds {seeds}); "
-              "world A's fitted and planted offsets (head gate fixed, Bernoulli labels) beside them", "",
-              "| arm | group | B, edge gates off | B, edge gates on | B clean | A fitted | A planted | B non-finite fits (off / on / clean) "
-              "| B seconds (off / on / clean) |",
-              "|" + "---|" * 9]
+                             f"| {number(get('median_abs_discount_error'))} | {runs_mean('train_loss')} "
+                             f"| {runs_mean('held_out_loss')} | {runs_mean('held_out_loss_planted_model')} | {runs_mean('held_out_loss_centres_at_rest')} "
+                             f"| {most('held_out_unconverged_fitted')} / {most('held_out_unconverged_centres_at_rest')} "
+                             f"| {most('train_unsettled_at_start')} / {most('train_unsettled_at_end')} | {most('rejected_steps')} "
+                             f"| {sum(not finite_fit(run) for run in chosen)} of {len(chosen)} | {runs_mean('seconds', 1)} |")
+    lines += ["", f"Control 3, world B (null): median |fitted centre - compartment rest| over (protein, compartment) slots, and median |fitted c - r_p| "
+              f"over proteins (means over world seeds {seeds}); world A's fitted and planted values (head gate fixed, Bernoulli labels) beside them", "",
+              "| arm | group | B, edge gates off | B, edge gates on | B clean | A fitted | A planted | |c - r_p|: B off / B on / B clean | |c - r_p|: A fitted / A planted "
+              "| B rejected steps (most: off / on / clean) | B non-finite fits (off / on / clean) | B seconds (off / on / clean) |",
+              "|" + "---|" * 12]
     for arm in ARMS:
         for label in ("one", "two", "three_or_more"):
-            cells, seconds, non_finite = [], [], []
+            cells, from_reference, seconds, non_finite, rejected = [], [], [], [], []
             for world, edge_gates in (("B", "off"), ("B", "on"), ("B_clean", "off")):
                 chosen = [run for run in runs if run["arm"] == arm.name and run["world"] == world and run["edge_gates"] == edge_gates]
                 cells.append(mean_over_seeds([run["by_group"][label]["median_abs_fitted_offset_from_rest"] for run in chosen if label in run["by_group"]]))
+                from_reference.append(mean_over_seeds([run["by_group"][label].get("median_abs_fitted_offset_from_reference") for run in chosen if label in run["by_group"]]))
                 seconds.append(mean_over_seeds([run["seconds"] for run in chosen]))
                 non_finite.append(f"{sum(not finite_fit(run) for run in chosen)} of {len(chosen)}")
+                rejected.append("-" if not chosen or any("rejected_steps" not in run for run in chosen) else str(max(run["rejected_steps"] for run in chosen)))
             chosen_a = [run for run in runs if run["arm"] == arm.name and (run["world"], run["labels"], run["head_gate"]) == ("A", "bernoulli", "fixed")]
-            a_fitted = mean_over_seeds([run["by_group"][label]["median_abs_fitted_offset_from_rest"] for run in chosen_a if label in run["by_group"]])
-            a_planted = mean_over_seeds([run["by_group"][label]["median_abs_planted_offset_from_rest"] for run in chosen_a if label in run["by_group"]])
+            a_value = lambda key: mean_over_seeds([run["by_group"][label].get(key) for run in chosen_a if label in run["by_group"]])  # noqa: E731
             if all(cell is None for cell in cells):
                 continue
-            lines.append(f"| {arm.name} | {label} | {number(cells[0])} | {number(cells[1])} | {number(cells[2])} | {number(a_fitted)} | {number(a_planted)} "
-                         f"| {' / '.join(non_finite)} | {' / '.join(number(value, 1) for value in seconds)} |")
+            lines.append(f"| {arm.name} | {label} | {number(cells[0])} | {number(cells[1])} | {number(cells[2])} "
+                         f"| {number(a_value('median_abs_fitted_offset_from_rest'))} | {number(a_value('median_abs_planted_offset_from_rest'))} "
+                         f"| {' / '.join(number(value) for value in from_reference)} "
+                         f"| {number(a_value('median_abs_fitted_offset_from_reference'))} / {number(a_value('median_abs_planted_offset_from_reference'))} "
+                         f"| {' / '.join(rejected)} | {' / '.join(non_finite)} | {' / '.join(number(value, 1) for value in seconds)} |")
     return lines
 
 

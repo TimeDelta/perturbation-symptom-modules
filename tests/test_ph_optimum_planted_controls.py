@@ -37,6 +37,9 @@ from experiments.ph_optimum_planted_controls import (
     planted_head,
     planted_world,
     ph_shift,
+    centre_standard_errors,
+    residual_singular_values,
+    second_solution,
     prepare,
     run_control3,
     settle,
@@ -188,14 +191,17 @@ def test_the_implicit_jacobian_is_the_derivative_of_the_fixed_point(small):
         params = base_params(world, sensitivity, 0.6)
         prepared = prepare(world, layout, params)
         settled = settle(world, layout, arm, params, rows, tolerance=1e-14, prepared=prepared)
-        implicit_centre, implicit_width = implicit_output_jacobian(world, layout, arm, head, params, prepared, rows, settled["field"])
+        implicit_centre, implicit_width, implicit_sensitivity = implicit_output_jacobian(world, layout, arm, head, params, prepared, rows, settled["field"])
         steps = settled["iterations"] + 40
 
-        def probability(centre, width):
-            field = settle(world, layout, arm, {**params, "centre": centre, "width": width}, rows, steps=steps, prepared=prepared)["field"]
+        def probability(centre, width, sensitivity_value):
+            field = settle(world, layout, arm, {**params, "centre": centre, "width": width, "sensitivity": sensitivity_value}, rows, steps=steps,
+                           prepared=prepared)["field"]
             return head_output(head, field)[0].reshape(-1)
 
-        stepped_centre, stepped_width = torch.func.jacfwd(probability, argnums=(0, 1))(params["centre"], params["width"])
+        stepped_centre, stepped_width, stepped_sensitivity = torch.func.jacfwd(probability, argnums=(0, 1, 2))(params["centre"], params["width"], params["sensitivity"])
+        scale_sensitivity = np.abs(implicit_sensitivity).max()
+        assert scale_sensitivity > 0 and np.abs(implicit_sensitivity - stepped_sensitivity.numpy()).max() < 1e-8 * scale_sensitivity, name
         scale = max(np.abs(implicit_centre).max(), np.abs(implicit_width).max())
         assert np.abs(implicit_centre - stepped_centre.numpy()).max() < 1e-8 * scale, name
         assert np.abs(implicit_width - stepped_width.numpy()).max() < 1e-8 * scale, name
@@ -262,6 +268,24 @@ def test_world_b_plants_every_slot_at_rest_and_multipliers_inside_a_relation(sma
     assert float(world_a["width"].min()) > WIDTH_LOW and float(world_a["width"].max()) < WIDTH_HIGH
 
 
+def test_world_b_takes_the_sensitivity_and_head_scale_of_its_own_field(small):
+    """World B's multipliers shrink the field; its live sensitivity and its head's readout are set on its own field, so
+    its largest proton fraction and its module drive match world A's (the review of 7 December 2026)."""
+    world, layout, _ = small
+    truth = planted_world(world, layout, "B", 3)
+    sensitivity = live_sensitivity(world, layout, truth["edge_multiplier"])
+    params = {**base_params(world, sensitivity), "edge_multiplier": truth["edge_multiplier"]}
+    field = settle(world, layout, ARMS[0], params, np.arange(world.num_perturbations))["settled"]
+    fraction = (sensitivity[:, None] * (layout.proton_select @ field)).abs().max(dim=1).values
+    reached = sensitivity > 0
+    assert torch.allclose(fraction[reached], torch.full_like(fraction[reached], LARGEST_PROTON_FRACTION))
+    head = planted_head(world, layout, planted_gain(), modules=3, symptoms=4, support=5, seed=3, edge_multiplier=truth["edge_multiplier"])
+    plain = planted_head(world, layout, planted_gain(), modules=3, symptoms=4, support=5, seed=3)
+    assert torch.equal(head["gate"], plain["gate"]) and torch.equal(head["link_logit"], plain["link_logit"])
+    drive = (head["readout"][:, None] * (head["gate"] @ field)).std(dim=1)
+    assert torch.allclose(drive, torch.full_like(drive, 2.0))
+
+
 def test_the_planted_head_reads_sparse_supports(small):
     world, layout, _ = small
     head = planted_head(world, layout, planted_gain(), modules=3, symptoms=4, support=5, seed=3)
@@ -289,6 +313,19 @@ def test_a_short_fit_runs_and_reports_recovery_drift_and_the_ablation(small):
     assert not finite_fit(broken) and finite_fit(run)
     row = next(line for line in summarise_control3({"runs": [broken]}) if line.startswith("| inside/raw/live/edge | one |"))
     assert "| 1 of 1 |" in row
+    # the three held-out losses are read over the same perturbations, and an exact solve never rejects a step
+    assert run["held_out_settled_under_all"] <= run["held_out_perturbations"] and null["rejected_steps"] == 0
+    assert set(run["held_out_losses_over_settled_under_all"]) == {"fitted", "planted", "centres_at_rest"}
+    assert "median_abs_fitted_offset_from_reference" in null["by_group"]["one"]
+
+
+def test_a_step_that_makes_the_loss_non_finite_is_rejected_and_the_fit_ends_finite(small):
+    """Every labelled training perturbation stays in the loss (an unsettled one at its last iterate); at a rate large
+    enough to make the iteration inside the solve blow up, steps are rejected and undone, and the fit ends finite."""
+    run = control3_run({"world_seed": 3, "world_size": SMALL, "steps": 12, "learning_rate": 20.0, "gain_learning_rate": 0.02, "held_out_share": 0.25,
+                        "labels": "bernoulli", "head_gate": "fixed", "edge_gates": "off", "world": "A", "arm": "inside/normalised/live/node"})
+    assert run["rejected_steps"] > 0
+    assert finite_fit(run) and math.isfinite(run["train_loss"])
 
 
 def test_control3_keeps_each_fit_on_disk_and_reads_it_back_instead_of_fitting_again(tmp_path):
@@ -307,9 +344,75 @@ def test_the_control2_summary_has_a_row_per_arm_and_group(control2_small, small)
     for name, configuration in control2_small.items():
         configurations.append({**configuration, "world_seed": 3, "head": "untrained", "by_group": control2_aggregate(configuration["proteins"])})
     lines = summarise_control2({"configurations": configurations})
-    assert sum(line.startswith("| post_loop/raw/inert/own_field |") for line in lines) == 3
-    table = [line for line in lines if line.startswith("|")]
-    assert len({line.count("|") for line in table}) == 1  # every row has the header's columns
+    assert sum(line.startswith("| post_loop/raw/inert/own_field |") for line in lines) == 6  # the main table and the tolerance table
+    tables, table = [], []
+    for line in lines + [""]:
+        if line.startswith("|"):
+            table.append(line)
+        elif table:
+            tables.append(table)
+            table = []
+    assert len(tables) == 2
+    for table in tables:
+        assert len({line.count("|") for line in table}) == 1  # every row has its header's columns
+
+
+def test_control2_a_centre_at_its_compartments_rest_has_no_mirror_rather_than_a_blind_one(small):
+    """At c = r_p a one-compartment protein's mirror is its centre: the reading is None (not tested), not a change of 0
+    that the criterion's share would count as mirror-blind (the review of 7 December 2026)."""
+    world, layout, sensitivity = small
+    head = untrained_head(world, 4, 3, 0)
+    configuration = control2_configuration(world, layout, ARM_BY_NAME["post_loop/raw/live/own_field"], head, 0.0, sensitivity)
+    ones = [record for record in configuration["proteins"] if record["group"] == 1]
+    assert ones and all(record["mirror_change"] is None for record in ones)
+    aggregate = control2_aggregate(configuration["proteins"])["one"]
+    assert aggregate["share_mirror_blind"] == 0.0 and aggregate["proteins_without_a_mirror"] == len(ones)
+    assert aggregate["share_rank_at_most_1_or_mirror_blind"] == float(np.mean([record["pair_rank"] <= 1 for record in ones]))
+
+
+def test_the_second_solution_of_two_resting_values_has_the_same_static_discounts():
+    """Section 2 of the Fable report: two resting values leave two (centre, width) pairs with the same discounts."""
+    for rests, centre, width in (((4.7, 8.0), 7.35, 1.5), ((6.4, 4.7), 6.55, 1.5), ((7.2, 8.0), 8.6, 1.5), ((4.7, 7.0), 3.0, 2.0)):
+        other = second_solution(rests, centre, width)
+        assert other is not None
+        discount = lambda c, s: np.exp(-((np.array(rests) - c) / s) ** 2)  # noqa: E731
+        assert np.allclose(discount(centre, width), discount(*other))
+        assert abs(other[0] - centre) > 1e-6
+    assert second_solution((4.7, 8.0), 6.35, 1.5) is None  # equal distances: the other solution is at infinite width
+
+
+def test_control2_a_second_solution_inside_the_bounds_changes_no_output_of_an_inert_arm(control2_small):
+    found = 0
+    for name in ("post_loop/raw/inert/own_field", "inside/raw/inert/edge", "inside/raw/inert/node"):
+        for record in control2_small[name]["proteins"]:
+            if record["second_solution_change"] is not None:
+                found += 1
+                assert record["second_solution"]["inside_width_bounds"] and record["second_solution_change"] < MIRROR_BLIND, (name, record)
+    assert found > 0
+    live = [record for record in control2_small["post_loop/raw/live/own_field"]["proteins"] if record["second_solution_change"] is not None]
+    assert live and all(record["second_solution_change"] > 1e-9 for record in live), "a live deviation tells the two solutions apart"
+
+
+def test_the_readings_at_other_tolerances_and_the_standard_errors():
+    rng = np.random.default_rng(0)
+    first = rng.normal(size=50)
+    nearly = np.stack([first, first + 1e-5 * rng.normal(size=50)], axis=1)  # rank two at 1e-7, one at 1e-4
+    probability = np.full(50, 0.3)
+    errors = centre_standard_errors(nearly, probability, np.zeros((50, 0)))
+    assert math.isfinite(errors["width_fixed"]) and errors["width_free"] > 1e3 * errors["width_fixed"]
+    gates = nearly[:, :1] * 2.0
+    assert centre_standard_errors(nearly, probability, gates)["width_and_gates_free"] == math.inf or \
+        centre_standard_errors(nearly, probability, gates)["width_and_gates_free"] > 1e12
+    assert max(residual_singular_values(nearly, nearly[:, :1])) < 1e-4
+    assert max(residual_singular_values(nearly, rng.normal(size=(50, 1)))) > 0.5
+
+
+def test_control2_the_tolerance_readings_agree_with_the_rank_at_rank_tolerance(control2_small):
+    for configuration in control2_small.values():
+        for record in configuration["proteins"]:
+            assert sum(value > 1e-7 for value in record["pair_singular_values"]) == record["pair_rank"], record
+            if record["pair_rank"] <= 1:
+                assert record["centre_standard_error"]["width_free"] > 1e10 or record["norm_centre"] < 1e-12, record
 
 
 def test_the_input_is_the_perturbation_sign_at_its_genes(small):
