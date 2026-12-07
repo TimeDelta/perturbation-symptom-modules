@@ -10,9 +10,11 @@ the channel of the node's settled sign. Three attempts on 14 October 2026 were r
 if every seed entered the positive-route channel, and so zeroed every node downstream of a knockout in an
 all-activating region; and a third in which a knockout still zeroed. Each has a test here, beside a knockout, a
 sign-flipped path, a path with two negative edges and the unchanged behaviour when every edge is positive."""
+import numpy as np
 import pytest
 import torch
 
+from mechanistic_pathway_learning.models.edge_gates import EdgeGates, HardConcreteEdgeGates
 from mechanistic_pathway_learning.models.linear_response_encoder import BOTTLENECK_ROUTE_SIGNS, LinearResponseEncoder
 
 ACTIVATES, INHIBITS, DRIVES, BINDS, TARGETS = "activates", "inhibits", "drives", "binds", "targets"
@@ -53,9 +55,9 @@ def seeds(*pairs):
     return index, sign_and_magnitude
 
 
-def respond(encoder, perturbation):
+def respond(encoder, perturbation, num_steps=None):
     with torch.no_grad():
-        return encoder.response(*perturbation)[0]  # [N, C]
+        return encoder.response(*perturbation, num_steps=num_steps)[0]  # [N, C]
 
 
 def tables(encoder, perturbation, rounds=None):
@@ -241,8 +243,10 @@ def test_with_every_weight_one_no_sign_bookkeeping_error_can_zero_a_response(con
     """The guard against all three failures at once. Wherever the response is nonzero some route of its sign reached
     the node, since every statistic the encoder combines messages with takes the sign of a message it was given; with
     every class weight 1 that route's bottleneck is 1, so the settled-sign rule must leave the response exactly as the
-    unsigned rule does. A seed put in the wrong channel, an edge sign not swapped, an input weight's or a learned
-    gain's sign left out, or a stale table, each zeroes some node here."""
+    unsigned rule does. A seed put in the wrong channel, an edge sign not swapped, or an input weight's or a learned
+    gain's sign left out, each zeroes some node here. Each encoder here is fresh, so a stale cached table cannot occur;
+    the cache has tests of its own below, and edge gates have test_under_edge_gates_a_slot_of_both_signs_takes_the_sign_
+    of_its_more_open_edge, the same guard on a gated fixture."""
     options = dict(CONFIGURATIONS[configuration])
     classes = 2
     weights = torch.ones(7, classes)
@@ -373,3 +377,142 @@ def test_the_pool_shares_each_channel_of_the_signed_tables_across_the_pooled_cla
     assert positive[2, 1] == 0.0  # the substrate rises only in a class that runs the reaction
     knockout = respond(encoder, seeds((0, -1.0)))
     assert knockout[3, 1] < 0 and knockout[4, 1] < 0 and torch.allclose(knockout[3, 0], knockout[3, 1])
+
+
+# 0 -> 1, then 1 -> 2 twice on one relation with signs +1 and -1 (one adjacency slot holding two graph edges of opposite
+# sign, as regulates_transcription_of does 166 times in data/releases/v0.4/graph_full, an old release), then 2 -> 3
+MIXED_SLOT = [(0, 1, ACTIVATES, 1.0), (1, 2, DRIVES, 1.0), (1, 2, DRIVES, -1.0), (2, 3, ACTIVATES, 1.0)]
+
+
+def mixed_slot_gates(kind, positive_prior=0.9, negative_prior=0.2):
+    """Gates on the two edges of the mixed slot; the other two edges are ungated."""
+    gated = np.array([False, True, True, False])
+    prior = np.array([np.nan, positive_prior, negative_prior, np.nan])
+    count = np.array([0.0, 1.0, 1.0, 0.0])
+    if kind == "soft":
+        return EdgeGates(gated, prior, count)
+    gates = HardConcreteEdgeGates(gated, prior, count)
+    gates.set_phase("binary")
+    return gates
+
+
+@pytest.mark.parametrize("kind", ["soft", "hard"])
+def test_under_edge_gates_a_slot_of_both_signs_takes_the_sign_of_its_more_open_edge(kind):
+    """The every-weight-1 guard on a gated fixture. The propagation reads the gated values, the per-slot sum of sign *
+    weight * gate, so a slot holding a +1 and a -1 edge of equal weight carries the sign of the more open edge, while the
+    ungated adjacency's sign there is 0. Read from the ungated sign, the pass found no route past the slot and zeroed
+    nodes 2 and 3 (review of 7 December 2026)."""
+    signed_encoder = build(MIXED_SLOT, 4, torch.ones(4, 1), edge_gates=mixed_slot_gates(kind)).eval()
+    unsigned_encoder = build(MIXED_SLOT, 4, torch.ones(4, 1), route_sign="unsigned", edge_gates=mixed_slot_gates(kind)).eval()
+    assert signed_encoder.bottleneck_mixed_sign_entries.numel() == 1
+    signed, unsigned = respond(signed_encoder, seeds((0, 1.0))), respond(unsigned_encoder, seeds((0, 1.0)))
+    assert bool((unsigned[2:] != 0).all())
+    assert torch.equal(signed, unsigned)
+
+
+def test_a_soft_gate_that_moves_the_more_open_side_of_a_mixed_slot_empties_the_cache():
+    """Soft gates move every step, so the sign a mixed slot carries can change while the tables are cached; the cache
+    version carries those slots' gated signs."""
+    weights = torch.tensor([[1.0], [0.5], [0.7], [0.4]])
+    encoder = build(MIXED_SLOT, 4, weights, edge_gates=mixed_slot_gates("soft")).eval()
+    reference = build(MIXED_SLOT, 4, torch.ones(4, 1), edge_gates=mixed_slot_gates("soft")).eval()
+    before = respond(encoder, seeds((0, 1.0)))[:, 0]
+    assert before[2] > 0 and before[2] == pytest.approx(float(respond(reference, seeds((0, 1.0)))[2, 0]) * 0.5)
+    with torch.no_grad():
+        for model in (encoder, reference):  # the negative edge is now the more open one
+            model.edge_gates.logit.copy_(torch.logit(torch.tensor([0.2, 0.9])))
+    after = respond(encoder, seeds((0, 1.0)))[:, 0]
+    expected = respond(reference, seeds((0, 1.0)))[:, 0]
+    assert after[2] < 0 and after[3] < 0
+    assert after[2] == pytest.approx(float(expected[2]) * 0.5) and after[3] == pytest.approx(float(expected[3]) * 0.4)
+
+
+# two routes into node 4: 0 -> 1 -> 4, short and thin, and 0 -> 2 -> 3 -> 4, longer and wide
+SHORT_THIN_LONG_WIDE = [(0, 1, ACTIVATES, 1.0), (1, 4, ACTIVATES, 1.0), (0, 2, ACTIVATES, 1.0), (2, 3, ACTIVATES, 1.0), (3, 4, ACTIVATES, 1.0)]
+SHORT_THIN_LONG_WIDE_WEIGHTS = torch.tensor([[1.0], [0.1], [0.9], [0.9], [1.0]])
+
+
+def test_a_transient_reading_takes_the_tables_over_the_rounds_it_ran():
+    """After two rounds node 4 has heard only the short, thin route, so its ceiling is that route's 0.1; the steady
+    tables would credit it the long route's 0.9."""
+    encoder = build(SHORT_THIN_LONG_WIDE, 5, SHORT_THIN_LONG_WIDE_WEIGHTS)
+    unweighted = build(SHORT_THIN_LONG_WIDE, 5, torch.ones(5, 1))
+    for rounds in (2, 3):
+        transient = respond(encoder, seeds((0, 1.0)), num_steps=rounds)
+        state = respond(unweighted, seeds((0, 1.0)), num_steps=rounds)
+        with torch.no_grad():
+            ceiling = encoder.settled_sign_ceiling(state[:, None, :], encoder.signed_route_bottleneck(*seeds((0, 1.0)), rounds=rounds))[:, 0, :]
+        assert torch.allclose(transient, state * ceiling)
+    assert respond(encoder, seeds((0, 1.0)), num_steps=2)[4, 0] == pytest.approx(float(respond(unweighted, seeds((0, 1.0)), num_steps=2)[4, 0]) * 0.1)
+    assert tables(encoder, seeds((0, 1.0)))[0, 4, 0] == pytest.approx(0.9)
+
+
+def test_an_input_weight_that_changes_sign_empties_the_cache_and_the_ceiling_follows_it():
+    """Under input_weights "signed" a channel's input weight is learned and can cross zero; the seeds then enter the
+    other table, so a cache kept across the crossing would leave them in the wrong one."""
+    weights = torch.tensor([[1.0], [0.1], [0.4], [1.0], [0.5]])
+    encoder = build(DIAMOND, 5, weights, input_weights="signed")
+    reference = build(DIAMOND, 5, torch.ones(5, 1), input_weights="signed")
+    with torch.no_grad():
+        for model in (encoder, reference):
+            model.input_weight.fill_(0.6)
+    before = respond(encoder, seeds((0, 1.0)))[:, 0]
+    assert bool((before > 0).all())
+    with torch.no_grad():
+        for model in (encoder, reference):
+            model.input_weight.fill_(-0.6)
+    after = respond(encoder, seeds((0, 1.0)))[:, 0]
+    assert bool((after < 0).all()) and torch.allclose(after, -before)
+    assert torch.allclose(after, respond(reference, seeds((0, 1.0)))[:, 0] * torch.tensor([1.0, 0.1, 0.4, 0.4, 0.4]))
+
+
+def test_a_hard_gate_that_closes_takes_its_routes_out_of_the_tables_and_out_of_the_cache():
+    """Closing the edge 0 -> 2 leaves node 4 only the thin route: the tables, cached or not, read 0 past the closed
+    edge and 0.1 at node 4."""
+    gated = np.array([False, False, True, False, False])
+    gates = HardConcreteEdgeGates(gated, np.array([np.nan, np.nan, 0.9, np.nan, np.nan]), np.array([0.0, 0.0, 1.0, 0.0, 0.0]))
+    gates.set_phase("binary")
+    encoder = build(SHORT_THIN_LONG_WIDE, 5, SHORT_THIN_LONG_WIDE_WEIGHTS, edge_gates=gates).eval()
+    open_tables = encoder.cached_signed_route_bottleneck(*seeds((0, 1.0)))[:, :, 0, 0]
+    assert open_tables[0, 4] == pytest.approx(0.9) and len(encoder.signed_route_bottleneck_cache) == 1
+    with torch.no_grad():
+        gates.log_alpha.fill_(-20.0)
+    closed_cached = encoder.cached_signed_route_bottleneck(*seeds((0, 1.0)))[:, :, 0, 0]
+    closed_fresh = tables(encoder, seeds((0, 1.0)))
+    assert torch.equal(closed_cached, closed_fresh[:, :, 0])
+    assert closed_fresh[0, 2, 0] == 0 and closed_fresh[0, 3, 0] == 0 and closed_fresh[0, 4, 0] == pytest.approx(0.1)
+
+
+def test_an_entry_node_the_perturbation_does_not_seed_carries_no_route_in_the_signed_tables():
+    """A drug node can have incoming edges (sequestration, clearance); when the perturbation does not seed it, it is
+    absent, so no route passes through it, as in the unsigned pass."""
+    edges = [(0, 1, ACTIVATES, 1.0), (1, 2, ACTIVATES, 1.0), (2, 3, TARGETS, 1.0)]
+    weights = torch.tensor([[1.0], [0.6], [1.0], [0.8]])
+    encoder = build(edges, 4, weights, entry_node_mask=torch.tensor([False, False, True, False]), entry_relation_names=(TARGETS,))
+    positive, negative = tables(encoder, seeds((0, 1.0)))
+    assert torch.allclose(positive[:, 0], torch.tensor([1.0, 0.6, 0.0, 0.0])) and torch.count_nonzero(negative) == 0
+    with torch.no_grad():
+        assert torch.equal(encoder.class_bottleneck(torch.tensor([[0]]))[:, 0, :], torch.maximum(positive, negative))
+
+
+def test_a_node_named_in_two_slots_enters_the_table_of_its_net_input_through_the_cache():
+    """(+3, -1) on one node is a net input of +2: the cache key and the seeding take the sign of the sum of sign times
+    magnitude, not of the signs alone, which sum to 0 here."""
+    weights = torch.tensor([[1.0], [0.1], [0.4], [1.0], [0.5]])
+    encoder = build(DIAMOND, 5, weights)
+    twice = respond(encoder, seeds((0, 3.0), (0, -1.0)))[:, 0]
+    assert list(encoder.signed_route_bottleneck_cache) == [((0, 1),)]
+    once = respond(build(DIAMOND, 5, weights), seeds((0, 2.0)))[:, 0]
+    assert bool((twice > 0).all()) and torch.allclose(twice, once)
+
+
+def test_two_equal_and_opposite_edges_on_one_slot_carry_no_route_in_either_table():
+    """They cancel in the adjacency, so the slot sends nothing and has sign 0: no route of either sign passes it, where
+    the unsigned pass, which asks only whether an entry exists, counts one."""
+    edges = [(0, 1, ACTIVATES, 1.0), (0, 1, ACTIVATES, -1.0), (1, 2, ACTIVATES, 1.0)]
+    encoder = build(edges, 3, torch.tensor([[1.0], [0.6], [0.8]]))
+    positive, negative = tables(encoder, seeds((0, 1.0)))
+    assert torch.allclose(positive[:, 0], torch.tensor([1.0, 0.0, 0.0])) and torch.count_nonzero(negative) == 0
+    with torch.no_grad():
+        assert encoder.class_bottleneck(torch.tensor([[0]]))[1, 0, 0] == pytest.approx(0.6)
+    assert torch.count_nonzero(respond(encoder, seeds((0, 1.0)))[1:]) == 0

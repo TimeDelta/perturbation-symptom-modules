@@ -234,7 +234,8 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     perturbation's ceiling depend on the perturbations it happened to share a batch with. Taken over every route, b
 #     depends on nothing but the graph, the class weights and the perturbation's own seeds, so it is computed once per
 #     perturbation and kept (cached_class_bottleneck; under bottleneck_route_sign "settled_sign" the two signed tables
-#     depend on the seeds' signs and the learned gains' signs as well, and are kept by cached_signed_route_bottleneck).
+#     depend as well on the seeds' signs, the signs each channel carries the perturbation with, the learned gains'
+#     signs and, under edge gates, the gated values' signs, and are kept by cached_signed_route_bottleneck).
 #     A run that reads the state at a chosen round (num_steps, or a
 #     fixed step count with no tolerance) takes b over that many rounds, so a transient reading stays coherent.
 #     Two places the recurrence follows the propagation rather than the classes' weights alone. The extracellular pool
@@ -288,9 +289,11 @@ CLASS_WEIGHT_RULES: tuple[str, ...] = ("product", "limiting_step")
 #     single reference sign, and a knockout's routes in an all-activating region are negative routes and set its
 #     ceiling. After the fixed point the ceiling at a node is read from the table of the node's settled sign.
 #   What "settled_sign" keeps of the three properties below, and what it gives up. The tables depend on the graph, the
-#   class weights, the demands, which nodes are seeded and with which sign, and the signs of the learned gains, and not
-#   on the input's size, so zero input still gives zero, the response stays positively homogeneous of degree one and b
-#   stays in [0, 1]; flipping every seed swaps the two tables and the settled sign together, so the response stays odd.
+#   class weights, the demands, which nodes are seeded and with which sign, the signs each channel carries the
+#   perturbation with, the signs of the learned gains and, under edge gates, the gated values' signs on a slot that
+#   holds graph edges of both signs (bottleneck_edge_signs), and not on the input's size, so zero input still gives
+#   zero, the response stays positively homogeneous of degree one and b stays in [0, 1]; flipping every seed swaps the
+#   two tables and the settled sign together, so the response stays odd.
 #   What it gives up is linearity in the seeds' magnitudes for a fixed set of seeds, which the unsigned ceiling, fixed
 #   for that set, keeps: where routes of both signs meet, the ceiling follows whichever seed dominates there, so the
 #   response is linear only piecewise. The loop and its contraction are untouched, the ceiling being applied after it.
@@ -882,7 +885,9 @@ class LinearResponseEncoder(nn.Module):
         # the edge structure the bottleneck pass walks, taken from the same adjacency so the two agree about which
         # edges exist. Weights and the in-degree divisor play no part in a bottleneck. The sign of each entry's value
         # plays none in the registered, unsigned pass (class_bottleneck), which asks only whether a route exists; the
-        # settled-sign pass (signed_route_bottleneck, decision 4.12) reads it from bottleneck_edge_sign
+        # settled-sign pass (signed_route_bottleneck, decision 4.12) reads it through bottleneck_edge_signs, which takes
+        # it from bottleneck_edge_sign, the ungated value's sign, except under edge gates on an entry whose slot holds
+        # graph edges of both signs (bottleneck_mixed_sign_entries, set below)
         self.register_buffer("bottleneck_edge_source", coalesced.indices()[1], persistent=False)
         self.register_buffer("bottleneck_edge_target", coalesced.indices()[0] % num_graph_nodes, persistent=False)
         self.register_buffer("bottleneck_edge_sign", torch.sign(coalesced.values()).to(torch.float32), persistent=False)
@@ -896,6 +901,18 @@ class LinearResponseEncoder(nn.Module):
             if len(gate_keys) and not torch.equal(gate_keys[position], bottleneck_keys):
                 raise ValueError("the bottleneck walks an adjacency entry the gated layout does not hold")
             self.bottleneck_entry_slot = position
+        # Under edge gates the propagation reads gated_slot_values, the sum over each slot's graph edges of sign * weight
+        # * gate, so on a slot that holds graph edges of both signs the sign of what the entry carries follows the gates:
+        # it is the sign of the more open side, not the ungated sum's sign in bottleneck_edge_sign (which is 0 for two
+        # equal and opposite edges). These are the entries whose sign the settled-sign pass reads from the gated values
+        # (bottleneck_edge_signs). A slot of one sign keeps that sign whatever the gates read, a gate being at least 0,
+        # except where every gate on it reads 0, which bottleneck_open_entries handles while the gates are binary.
+        self.register_buffer("bottleneck_mixed_sign_entries", None, persistent=False)
+        if edge_gates is not None:
+            slot_count = self.gate_slot_indices.shape[1]
+            slot_has_positive = torch.zeros(slot_count).index_add(0, self.gate_entry_slot, (self.gate_entry_sign > 0).to(torch.float32)) > 0
+            slot_has_negative = torch.zeros(slot_count).index_add(0, self.gate_entry_slot, (self.gate_entry_sign < 0).to(torch.float32)) > 0
+            self.bottleneck_mixed_sign_entries = torch.nonzero((slot_has_positive & slot_has_negative)[self.bottleneck_entry_slot]).flatten()
         self.register_buffer("bottleneck_edge_relation", torch.div(coalesced.indices()[0], num_graph_nodes, rounding_mode="floor"),
                              persistent=False)  # which relation each entry came from, so a stated coefficient can be found
         # A drug's mechanism edges (the entry relations) left the arrays of the normalised adjacency above and are added on
@@ -1500,8 +1517,9 @@ class LinearResponseEncoder(nn.Module):
 
         A route's sign is its seed's times its edges'. A seed's sign is the sign of the net input at the node
         (sign * magnitude, summed over the slots that name it) times the sign the channel carries a perturbation with;
-        an edge's sign is the sign of its adjacency value (a drug's mechanism edge: of its signed weight) times the sign
-        of its relation's gain in the channel, which is learned for an unsigned relation. A seed or an edge of sign 0
+        an edge's sign is the sign of its adjacency value (a drug's mechanism edge: of its signed weight; under edge gates,
+        on a slot holding graph edges of both signs, of the gated value: bottleneck_edge_signs) times the sign of its
+        relation's gain in the channel, which is learned for an unsigned relation. A seed or an edge of sign 0
         sends nothing in the propagation and so carries no route here; the unsigned pass counts it. As there, an entry
         node the perturbation does not seed is absent, a closed hard gate carries no route, and each table is shared
         across the pooled classes at an extracellular pool node. A widest route of one sign is a simple path of the
@@ -1548,7 +1566,7 @@ class LinearResponseEncoder(nn.Module):
             source, target = self.bottleneck_edge_source, self.bottleneck_edge_target
             # each entry's sign in each unit: its value's sign, times its relation's gain sign for an adjacency entry
             # (a mechanism edge's gain is a sigmoid, so positive, and its sign is its signed weight's)
-            edge_sign = self.bottleneck_edge_sign[:, None].expand(-1, num_units).clone()
+            edge_sign = self.bottleneck_edge_signs()[:, None].expand(-1, num_units).clone()
             adjacency_entries = len(edge_sign) - self.bottleneck_entry_edge_count
             edge_sign[:adjacency_entries] *= gain_sign.index_select(0, self.bottleneck_edge_relation[:adjacency_entries]).index_select(1, representative)
             demand = None if self.bottleneck_edge_demand is None else self.bottleneck_edge_demand[:, None]
@@ -1587,20 +1605,42 @@ class LinearResponseEncoder(nn.Module):
             tables = torch.stack([flat_positive, flat_negative]).reshape(2, self.num_graph_nodes, batch_size, num_units)
             return tables, unit
 
+    def bottleneck_edge_signs(self) -> Tensor:
+        """[bottleneck entries]: the sign of what each entry carries in the propagation, before its relation's gain.
+        bottleneck_edge_sign, the sign of the ungated adjacency value (a drug's mechanism edge: of its signed weight),
+        except under edge gates on an entry whose slot holds graph edges of both signs (bottleneck_mixed_sign_entries),
+        where it is the sign of the gated value the propagation reads now (gated_slot_values): the sign of the more open
+        side, which soft gates can move while a model trains. On a slot of one sign the ungated sign is kept; a gate that
+        reads 0 there is a closed edge, which bottleneck_open_entries removes while hard gates are binary, and a hard
+        gate's stochastic sample of 0 is walked, as the unsigned pass walks it."""
+        mixed = self.bottleneck_mixed_sign_entries
+        if mixed is None or not len(mixed):
+            return self.bottleneck_edge_sign
+        with torch.no_grad():
+            live = torch.sign(self.gated_slot_values()).index_select(0, self.bottleneck_entry_slot.index_select(0, mixed))
+        signs = self.bottleneck_edge_sign.clone()
+        signs[mixed] = live.to(signs.dtype)
+        return signs
+
     def signed_route_cache_version(self) -> tuple:
-        """What the cached tables were taken under besides the seeds: the open edges, and the signs the channels carry a
-        perturbation with and read each relation's gain with, which the learned parameters can change while a model
-        trains (a binding edge's gain crossing zero)."""
+        """What the cached tables were taken under besides the seeds, each of which can change while a model trains: the
+        open edges (hard gates); the signs the channels carry a perturbation with (an input weight crossing zero under
+        input_weights "signed") and read each relation's gain with (a binding edge's gain crossing zero); and, under
+        edge gates, the gated signs of the entries whose slot holds graph edges of both signs (bottleneck_edge_signs),
+        which soft gates move every step."""
         injection_sign, gain_sign = self.signed_route_channel_signs()
+        mixed = self.bottleneck_mixed_sign_entries
+        mixed_signs = () if mixed is None or not len(mixed) else tuple(self.bottleneck_edge_signs()[mixed].tolist())
         return (None if self.edge_gates is None else self.edge_gates.binary_state_version(),
-                tuple(injection_sign.tolist()), tuple(gain_sign.flatten().tolist()))
+                tuple(injection_sign.tolist()), tuple(gain_sign.flatten().tolist()), mixed_signs)
 
     def cached_signed_route_bottleneck(self, perturbation_node_index: Tensor, perturbation_sign_and_magnitude: Tensor) -> Tensor:
         """[2, N, B, C]: signed_route_bottleneck at the steady state, computed once per set of seeds with their signs and
         kept, as cached_class_bottleneck keeps the unsigned bottleneck. The key carries each seed's net sign, so an
         activation and a knockout of one gene are two entries, and the cache is emptied whenever a sign it was taken
         under changes (signed_route_cache_version), as well as when the demands change or the module moves. Memory: one
-        [2, N, U] float tensor per distinct key, twice the unsigned cache's per entry."""
+        [2, N, U] float tensor per distinct key: twice the unsigned cache's per entry when the pass is per class, 2 *
+        channels_per_cell_class times when it is per channel (signed_route_bottleneck_unit)."""
         version = self.signed_route_cache_version()
         if version != getattr(self, "signed_route_bottleneck_cache_version", None):
             self.signed_route_bottleneck_cache.clear()
