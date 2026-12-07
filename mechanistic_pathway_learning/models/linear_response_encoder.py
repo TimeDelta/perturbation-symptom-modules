@@ -20,7 +20,9 @@ forward_cone, decision 9.16, which counts only the edges the seed can reach; NOR
 learned per-channel gain. The same transition applies at every step, so after num_propagation_steps the field
 approaches the fixed point h = sum_r gain_r * (S_r h) + u (damping sets the transient only). Gains of relations whose
 edges carry a biological sign are positive, so the sign comes from the graph; relations without a sign (binds) get a
-gain of either sign. Under total_in_degree each unsigned row of sum_r |S_r| sums to one; under the original
+gain of either sign. Under secondary_coupling_gain "capped_by_primary" (decision 9.80, option (a); off by default) the
+couples_secondary gain is the couples_primary gain times sigmoid(theta), so it is at most the primary gain and below
+the same bound. Under total_in_degree each unsigned row of sum_r |S_r| sums to one; under the original
 in_degree normalisation each node averages within each relation feeding it and then across those relations (entry =
 sign / (in-degree under r * number of relations feeding the node)). Either way every row of sum_r |S_r| sums to at most one;
 gains are bounded by contraction < 1, so the transition is a contraction in the max norm and the iteration converges.
@@ -146,6 +148,22 @@ SIGN_PERMUTATION_SEED = 0
 # adjacency is still normalised per relation under "in_degree", so "shared" removes the learned part of the typing
 # and keeps the structural part; "total_in_degree" with "shared" removes both.
 RELATION_GAINS = ("per_relation", "shared")
+# The receptor-to-G-alpha relations of decision 9.86, named as mechanistic_pathway_learning/graph/build_physiology_graph.py
+# writes them (COUPLES_PRIMARY_RELATION, COUPLES_SECONDARY_RELATION; a test holds the two spellings together).
+COUPLES_PRIMARY_RELATION = "couples_primary"
+COUPLES_SECONDARY_RELATION = "couples_secondary"
+# How the couples_secondary gain relates to the couples_primary gain. "free" learns the two apart, as decision 9.86
+# built them, so a secondary coupling may outweigh a primary one. "capped_by_primary" is option (a) of decision 9.80,
+# ruled by the owner on 7 December 2026: per channel, the secondary gain is the primary gain times sigmoid(theta), so it
+# never exceeds it, and theta is the secondary relation's own gain logit, which adds no parameter. The ruling takes
+# the cap as the physiological version, on GtoPdb's definition of the primary transducer as the principal signalling
+# activity behind the receptor's established physiological function and on the measured datasets agreeing in most
+# pairs (docs/records/2026-12/primary_coupling_definition_2026-12-06.md); its recorded exceptions (the beta2 receptor's
+# Gi arm cancelling its Gs arm in cardiomyocytes, PTGER4's Gi/o measured above its Gs in one dataset) are cases one
+# gain per relation cannot represent under either setting. "free" is the default until the owner's amendment registers
+# the cap for the tested model; under relation_gains "shared" both relations read the one shared gain, so the cap
+# holds as an equality and is not applied, and a graph without either relation has nothing to cap.
+SECONDARY_COUPLING_GAINS = ("free", "capped_by_primary")
 
 # How the messages of the relations feeding a node are combined into one. "mean" is the original
 # behaviour: each relation's normalised message is multiplied by its gain and the results are summed,
@@ -646,6 +664,7 @@ class LinearResponseEncoder(nn.Module):
         node_type_index: Tensor | None = None,
         edge_signs: str = "graph",
         relation_gains: str = "per_relation",
+        secondary_coupling_gain: str = "free",
         cell_class_weights: Tensor | None = None,
         channels_per_cell_class: int = 1,
         extracellular_pool_nodes: Tensor | None = None,
@@ -660,7 +679,12 @@ class LinearResponseEncoder(nn.Module):
         propagate_edge_weight: bool = True,
         edge_gates: GateLayout | None = None,
     ) -> None:
-        """edge_gates (decision 9.57, models/edge_gates.py): a learnable presence gate per graph edge pulled toward its
+        """secondary_coupling_gain (decision 9.80, option (a); SECONDARY_COUPLING_GAINS): "capped_by_primary" makes the
+        couples_secondary gain of each channel the couples_primary gain times sigmoid of the secondary relation's own
+        gain logit, so it never exceeds the primary and the parameter count is unchanged; "free" (the default) learns
+        the two apart. The logits are drawn as before under either setting.
+
+        edge_gates (decision 9.57, models/edge_gates.py): a learnable presence gate per graph edge pulled toward its
         evidence prior; with it the adjacency's values are recomputed each forward from the edges' weights times their
         gates, over the fixed entries laid out once here. Without it (the registered model) nothing below changes.
 
@@ -949,6 +973,15 @@ class LinearResponseEncoder(nn.Module):
             if carrier_relation in relation_names and relation_gains == "per_relation":  # carrier pools are recycled and buffered: coupling through them starts weak (gain about 0.04)
                 initial_gain_logit[relation_names.index(carrier_relation)] += CARRIER_INITIAL_GAIN_LOGIT_OFFSET
         self.gain_logit = nn.Parameter(initial_gain_logit)
+        if secondary_coupling_gain not in SECONDARY_COUPLING_GAINS:
+            raise ValueError(f"secondary_coupling_gain must be one of {SECONDARY_COUPLING_GAINS}, not {secondary_coupling_gain!r}")
+        self.secondary_coupling_gain = secondary_coupling_gain
+        # (primary row, secondary row) of the relation gains when the cap of decision 9.80 (a) applies, else None
+        self.capped_coupling_rows: tuple[int, int] | None = None
+        if secondary_coupling_gain == "capped_by_primary" and relation_gains == "per_relation" and COUPLES_SECONDARY_RELATION in relation_names:
+            if COUPLES_PRIMARY_RELATION not in relation_names:
+                raise ValueError(f"secondary_coupling_gain 'capped_by_primary' needs {COUPLES_PRIMARY_RELATION} beside {COUPLES_SECONDARY_RELATION}")
+            self.capped_coupling_rows = (relation_names.index(COUPLES_PRIMARY_RELATION), relation_names.index(COUPLES_SECONDARY_RELATION))
         if input_weights == "positive":  # one shared starting value, so no class starts out weighing more in the pool
             self.log_input_weight = nn.Parameter(torch.full((propagation_channels,), -0.5 * math.log(propagation_channels)))
         else:
@@ -1134,11 +1167,18 @@ class LinearResponseEncoder(nn.Module):
         return values
 
     def relation_gain(self) -> Tensor:
-        """[R, D] gains: positive for signed relations, either sign for unsigned ones, all below the contraction bound."""
+        """[R, D] gains: positive for signed relations, either sign for unsigned ones, all below the contraction bound.
+        Under secondary_coupling_gain "capped_by_primary" the couples_secondary row is the couples_primary row times
+        sigmoid of its own logit, channel by channel (decision 9.80, option (a))."""
         gain_logit = self.gain_logit.expand(len(self.relation_names), -1)  # a no-op unless relation_gains is "shared"
         positive = torch.sigmoid(gain_logit)
         either_sign = torch.tanh(gain_logit)
-        return self.maximum_gain * torch.where(self.relation_is_unsigned[:, None], either_sign, positive)
+        gain = self.maximum_gain * torch.where(self.relation_is_unsigned[:, None], either_sign, positive)
+        if self.capped_coupling_rows is None:
+            return gain
+        primary, secondary = self.capped_coupling_rows
+        is_secondary = torch.arange(gain.shape[0], device=gain.device) == secondary
+        return torch.where(is_secondary[:, None], gain[primary][None, :] * positive[secondary][None, :], gain)
 
     def sustained_input(self, perturbation_node_index: Tensor, perturbation_sign_and_magnitude: Tensor) -> Tensor:
         """u: [B, N, C], sign * magnitude * the channel's input weight at each perturbed node (index -1 is padding)."""

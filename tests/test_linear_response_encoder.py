@@ -1256,3 +1256,130 @@ def test_the_store_inputs_name_the_release_reactions_of_each_store_pool():
     with pytest.raises(ValueError, match="given together"):
         LinearResponseEncoder(6, ["activates"], torch.tensor([0]), torch.tensor([1]), torch.zeros(1, dtype=torch.long), torch.ones(1), torch.eye(6), 4,
                               store_pool_node_index=torch.tensor([5]))
+
+
+# Decision 9.80, option (a): receptor 0 couples to a Gs alpha (1) as its primary transducer and to a Gi alpha (2) as its
+# secondary one; both G alphas regulate the cyclase 3 (+1 Gs, -1 Gi/o), which activates node 4 (cAMP)
+COUPLING_RELATION_TYPES = ["activates", "couples_primary", "couples_secondary", "g_alpha_regulates_effector"]
+COUPLING_EDGES = [
+    (0, 1, "couples_primary", 1.0),
+    (0, 2, "couples_secondary", 1.0),
+    (1, 3, "g_alpha_regulates_effector", 1.0),
+    (2, 3, "g_alpha_regulates_effector", -1.0),
+    (3, 4, "activates", 1.0),
+]
+COUPLING_NODE_TYPES = [0, 0, 0, 0, 1]
+
+
+def build_coupling_encoder(secondary_coupling_gain=None, relation_gains="per_relation", edges=COUPLING_EDGES,
+                           relation_types=COUPLING_RELATION_TYPES, propagation_channels=4) -> LinearResponseEncoder:
+    torch.manual_seed(0)
+    node_features = torch.nn.functional.one_hot(torch.tensor(COUPLING_NODE_TYPES), num_classes=2).float()
+    keywords = {} if secondary_coupling_gain is None else {"secondary_coupling_gain": secondary_coupling_gain}
+    return LinearResponseEncoder(
+        len(COUPLING_NODE_TYPES), relation_types,
+        edge_source=torch.tensor([edge[0] for edge in edges]), edge_target=torch.tensor([edge[1] for edge in edges]),
+        edge_relation=torch.tensor([relation_types.index(edge[2]) for edge in edges]), edge_sign=torch.tensor([edge[3] for edge in edges]),
+        node_features=node_features, node_state_dim=4, num_propagation_steps=16, propagation_channels=propagation_channels,
+        relation_gains=relation_gains, **keywords)
+
+
+def test_the_coupling_relation_names_are_the_graph_builds():
+    from mechanistic_pathway_learning.graph import build_physiology_graph
+    from mechanistic_pathway_learning.models import linear_response_encoder
+    assert linear_response_encoder.COUPLES_PRIMARY_RELATION == build_physiology_graph.COUPLES_PRIMARY_RELATION
+    assert linear_response_encoder.COUPLES_SECONDARY_RELATION == build_physiology_graph.COUPLES_SECONDARY_RELATION
+
+
+def test_the_capped_secondary_coupling_gain_never_exceeds_the_primary_for_any_theta():
+    encoder = build_coupling_encoder("capped_by_primary", propagation_channels=5)
+    primary, secondary = (encoder.relation_names.index(name) for name in ("couples_primary", "couples_secondary"))
+    assert encoder.capped_coupling_rows == (primary, secondary)
+    logits = torch.tensor([-40.0, -8.0, -1.0, 0.0, 1.0, 8.0, 40.0])
+    for primary_logit in logits:
+        for theta in logits:
+            with torch.no_grad():
+                encoder.gain_logit[primary] = primary_logit + torch.linspace(-0.5, 0.5, 5)  # each channel its own primary gain
+                encoder.gain_logit[secondary] = theta - torch.linspace(-0.5, 0.5, 5)  # and its own theta
+                gain = encoder.relation_gain()
+            assert torch.all(gain[secondary] <= gain[primary]), (float(primary_logit), float(theta))
+            assert torch.all(gain[secondary] >= 0)
+            assert torch.allclose(gain[secondary], gain[primary] * torch.sigmoid(encoder.gain_logit[secondary].detach()))
+    # every other relation keeps the gain it had
+    with torch.no_grad():
+        uncapped = encoder.maximum_gain * torch.sigmoid(encoder.gain_logit)
+    others = [row for row in range(len(encoder.relation_names)) if row != secondary]
+    assert torch.equal(gain[others], uncapped[others])
+
+
+def test_gradients_reach_theta_and_the_primary_gain_in_every_channel():
+    encoder = build_coupling_encoder("capped_by_primary")
+    primary, secondary = encoder.capped_coupling_rows
+    # through the secondary gain alone, theta and the primary logit both receive a gradient
+    encoder.relation_gain()[secondary].sum().backward()
+    assert torch.all(encoder.gain_logit.grad[primary] != 0)
+    assert torch.all(encoder.gain_logit.grad[secondary] != 0)
+    encoder.zero_grad()
+    # and through the field at the cyclase, the node the two arms meet at
+    encoder.response(*perturb(0, 1.0))[0, 3].sum().backward()
+    assert torch.all(encoder.gain_logit.grad[primary] != 0)
+    assert torch.all(encoder.gain_logit.grad[secondary] != 0)
+
+
+def test_the_cap_keeps_the_parameter_count_and_the_parameters():
+    free, capped = build_coupling_encoder("free"), build_coupling_encoder("capped_by_primary")
+    assert sum(parameter.numel() for parameter in capped.parameters()) == sum(parameter.numel() for parameter in free.parameters())
+    assert {name: parameter.shape for name, parameter in capped.named_parameters()} == {name: parameter.shape for name, parameter in free.named_parameters()}
+    for (name, parameter), (_, other) in zip(free.named_parameters(), capped.named_parameters()):
+        assert torch.equal(parameter, other), name  # the same draws under either setting
+    capped.load_state_dict(free.state_dict())  # a checkpoint of one loads into the other
+
+
+def test_the_default_leaves_the_relation_gains_as_they_were_bit_for_bit():
+    default, free, capped = build_coupling_encoder(), build_coupling_encoder("free"), build_coupling_encoder("capped_by_primary")
+    assert default.secondary_coupling_gain == "free" and default.capped_coupling_rows is None
+    with torch.no_grad():
+        # the expression relation_gain evaluated before decision 9.80 (a) was built
+        before = default.maximum_gain * torch.where(default.relation_is_unsigned[:, None], torch.tanh(default.gain_logit), torch.sigmoid(default.gain_logit))
+        assert torch.equal(default.relation_gain(), before)
+        assert torch.equal(free.relation_gain(), before)
+        assert torch.equal(default.response(*perturb(0, 1.0)), free.response(*perturb(0, 1.0)))
+        assert not torch.equal(capped.response(*perturb(0, 1.0)), free.response(*perturb(0, 1.0)))
+
+
+def test_the_cap_is_not_applied_where_there_is_nothing_to_cap():
+    with torch.no_grad():
+        # one gain shared by every relation already gives the two the same gain
+        shared_free, shared_capped = build_coupling_encoder("free", relation_gains="shared"), build_coupling_encoder("capped_by_primary", relation_gains="shared")
+        assert shared_capped.capped_coupling_rows is None
+        assert torch.equal(shared_capped.relation_gain(), shared_free.relation_gain())
+        # a graph without the coupling relations (built before decision 9.86)
+        plain = [(0, 1, "activates", 1.0), (1, 3, "activates", 1.0), (3, 4, "activates", 1.0)]
+        old_free = build_coupling_encoder("free", edges=plain, relation_types=["activates"])
+        old_capped = build_coupling_encoder("capped_by_primary", edges=plain, relation_types=["activates"])
+        assert old_capped.capped_coupling_rows is None
+        assert torch.equal(old_capped.response(*perturb(0, 1.0)), old_free.response(*perturb(0, 1.0)))
+
+
+def test_an_unknown_secondary_coupling_rule_or_a_secondary_without_a_primary_is_refused():
+    with pytest.raises(ValueError, match="secondary_coupling_gain must be one of"):
+        build_coupling_encoder("bounded")
+    without_primary = [(0, 2, "couples_secondary", 1.0), (2, 3, "g_alpha_regulates_effector", -1.0)]
+    with pytest.raises(ValueError, match="needs couples_primary"):
+        build_coupling_encoder("capped_by_primary", edges=without_primary, relation_types=["couples_secondary", "g_alpha_regulates_effector"])
+
+
+def test_the_trainer_flag_is_unset_by_default_and_leaves_the_fingerprint_as_it_was():
+    from argparse import Namespace
+
+    import numpy as np
+
+    from experiments.run_main_model import build_argument_parser, configuration_fingerprint
+    assert build_argument_parser().parse_args(["--graph-dir", "g", "--evidence-dir", "e"]).secondary_coupling_gain is None
+    data = Namespace(outcomes=np.zeros((2, 2)), weights=np.zeros((2, 2)), edge_source=np.array([0]), edge_target=np.array([1]), edge_relation=np.array([0]),
+                     perturbation_seeds=[np.array([0])], perturbation_signs=[np.array([-1.0])], perturbation_magnitudes=[np.array([1.0])])
+    before = configuration_fingerprint(Namespace(relation_gains="per_relation"), data, None)
+    unset = configuration_fingerprint(Namespace(relation_gains="per_relation", secondary_coupling_gain=None), data, None)
+    capped = configuration_fingerprint(Namespace(relation_gains="per_relation", secondary_coupling_gain="capped_by_primary"), data, None)
+    assert unset == before
+    assert capped["argument:secondary_coupling_gain"] == "capped_by_primary"

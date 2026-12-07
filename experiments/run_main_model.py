@@ -165,6 +165,7 @@ from mechanistic_pathway_learning.models.linear_response_encoder import (
     MIXTURE_WEIGHTINGS,
     NORMALISATIONS,
     RELATION_GAINS,
+    SECONDARY_COUPLING_GAINS,
     LinearResponseEncoder,
     entmax_exponent_for_epoch,
 )
@@ -527,7 +528,7 @@ RESUME_CONTROL_ARGUMENTS = {"run_dir", "resume", "refit_on_validation", "max_epo
 ARGUMENTS_RECORDED_ONLY_WHEN_SET = {"start_at_weighted_optimum", "rewire_encodes", "equal_drug_shares", "normalise_drug_input", "drug_entry",
                                     "drug_mechanism_before_first_layer", "sequestration_carries", "permute_drug_targets", "placebo_negative_weight",
                                     "soft_prior_strength", "edge_prior_strength", "soft_prior_calibration_source_deviation_penalty",
-                                    "soft_prior_calibration_exclude_unlabelled_symptoms"}
+                                    "soft_prior_calibration_exclude_unlabelled_symptoms", "secondary_coupling_gain"}
 # the settings of the soft prior mean nothing while its strength is 0, so they enter the fingerprint only when it is on
 SOFT_PRIOR_SETTINGS = {"soft_prior_tiers", "soft_prior_tempering", "soft_prior_count_cap", "soft_prior_record_grades", "soft_prior_reports", "permute_soft_priors",
                        "soft_prior_probability", "soft_prior_calibration_minimum_cases", "soft_prior_calibration_source_deviation_penalty",
@@ -766,6 +767,7 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
                                         mixture_weighting=arguments.mixture_weighting, node_type_index=node_type_index,
                                         mixture_entmax_exponent=arguments.mixture_entmax_exponent,
                                         edge_signs=arguments.edge_signs, relation_gains=arguments.relation_gains,
+                                        secondary_coupling_gain=getattr(arguments, "secondary_coupling_gain", None) or "free",
                                         cell_class_weights=cell_class_weights, channels_per_cell_class=arguments.channels_per_cell_class,
                                         extracellular_pool_nodes=pool_nodes, shared_pool_classes=shared_pool_classes,
                                         **descriptor_treatment_inputs(data, arguments),
@@ -795,7 +797,8 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
                  if arguments.cross_relation_aggregator == "softmax_mixture" and arguments.mixture_weighting == "entmax" else "")
               + f", {len(distinct_node_types)} node types ({', '.join(distinct_node_types)})"
               + {"all_positive": ", every edge sign +1", "permuted": ", edge signs permuted among edges"}.get(arguments.edge_signs, "")
-              + (", one gain shared by every relation" if arguments.relation_gains == "shared" else ""))
+              + (", one gain shared by every relation" if arguments.relation_gains == "shared" else "")
+              + (", the couples_secondary gain capped at the couples_primary gain" if encoder.capped_coupling_rows is not None else ""))
     elif getattr(arguments, "cell_class_weights", None):
         raise ValueError("--cell-class-weights is defined for the linear-response encoder only (other encoders read cell-class expression through --node-descriptors)")
     else:
@@ -2024,6 +2027,11 @@ def build_argument_parser() -> argparse.ArgumentParser:
                              "or the signs shuffled among edges with a fixed seed (the sign permutation)")
     parser.add_argument("--relation-gains", choices=RELATION_GAINS, default="per_relation",
                         help="linear-response encoder: a learned gain per relation, or one gain shared by every relation (the relation-typing ablation)")
+    parser.add_argument("--secondary-coupling-gain", choices=SECONDARY_COUPLING_GAINS, default=None,
+                        help="linear-response encoder: capped_by_primary makes the couples_secondary gain the couples_primary gain times sigmoid(theta) "
+                             "in each channel, so a secondary coupling never outweighs a primary one, with no added parameter (decision 9.80, option (a), "
+                             "ruled 7 December 2026); free learns the two apart. Unset means free, the registered model until an amendment registers the "
+                             "cap, and leaves the run's fingerprint as it was before the flag existed")
     parser.add_argument("--cross-relation-aggregator", choices=CROSS_RELATION_AGGREGATORS, default="mean",
                         help="linear-response encoder: how the per-relation messages into a node combine; mean cancels exactly when a positive and a negative relation carry equal weight, softmax_mixture learns a weighting over order statistics instead")
     parser.add_argument("--mixture-weighting", choices=MIXTURE_WEIGHTINGS, default="sparsemax",
