@@ -233,7 +233,9 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     numerical tolerance and is decided for a whole batch at once, set a physiological ceiling, and would make one
 #     perturbation's ceiling depend on the perturbations it happened to share a batch with. Taken over every route, b
 #     depends on nothing but the graph, the class weights and the perturbation's own seeds, so it is computed once per
-#     perturbation and kept (cached_class_bottleneck). A run that reads the state at a chosen round (num_steps, or a
+#     perturbation and kept (cached_class_bottleneck; under bottleneck_route_sign "settled_sign" the two signed tables
+#     depend on the seeds' signs and the learned gains' signs as well, and are kept by cached_signed_route_bottleneck).
+#     A run that reads the state at a chosen round (num_steps, or a
 #     fixed step count with no tolerance) takes b over that many rounds, so a transient reading stays coherent.
 #     Two places the recurrence follows the propagation rather than the classes' weights alone. The extracellular pool
 #     (--extracellular-coupling) is one compartment shared by the pooled classes, so a metabolite one class releases
@@ -268,9 +270,31 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 # gives exactly zero output, so the unperturbed field stays zero and the difference field is still the field; b does
 # not depend on the input's magnitude, only on the graph, the class weights and which nodes are perturbed, so the
 # response stays positively homogeneous of degree one and the input-size controls still mean what they meant; and b
-# lies in [0, 1], so multiplying by it cannot raise a norm. The fixed point is reached by the propagation before b is
+# lies in [0, 1], so multiplying by it cannot raise a norm. The settled-sign variant keeps all three and gives up
+# linearity in the magnitudes of a fixed set of seeds (BOTTLENECK_ROUTE_SIGNS). The fixed point is reached by the
+# propagation before b is
 # applied, so the contraction the stopping rule rests on is the unweighted one and is untouched.
 CLASS_WEIGHT_RULES: tuple[str, ...] = ("product", "limiting_step")
+# Which routes the limiting-step bottleneck is taken over (decisions 4.12, 4.12b and 8.3; the owner, 13 October 2026, of
+# the unsigned walk: "Whats computed on the unsigned structure? It sounds like it probably shouldn't be", and on 14
+# October 2026, choosing option (a): "Unless it's a large effect, I'd stick with option a.").
+#   "unsigned", the rule amendment item 20 registers and the default until the owner rules the amendment that would
+#     change it: b is taken over every route whatever its sign, so a well-expressed inhibitory route can set the ceiling
+#     of a node whose response travels a thinly expressed activating one.
+#   "settled_sign": b is taken over the routes whose sign is the sign the node's response settles at. Two tables per
+#     class are carried, the bottleneck of the positive routes and of the negative routes, and an edge of sign -1 feeds
+#     each table from the other (signed_route_bottleneck). A route's sign is its seed's times its edges': each seed
+#     enters the table of its own sign, so a perturbation that agonises one target and antagonises another needs no
+#     single reference sign, and a knockout's routes in an all-activating region are negative routes and set its
+#     ceiling. After the fixed point the ceiling at a node is read from the table of the node's settled sign.
+#   What "settled_sign" keeps of the three properties below, and what it gives up. The tables depend on the graph, the
+#   class weights, the demands, which nodes are seeded and with which sign, and the signs of the learned gains, and not
+#   on the input's size, so zero input still gives zero, the response stays positively homogeneous of degree one and b
+#   stays in [0, 1]; flipping every seed swaps the two tables and the settled sign together, so the response stays odd.
+#   What it gives up is linearity in the seeds' magnitudes for a fixed set of seeds, which the unsigned ceiling, fixed
+#   for that set, keeps: where routes of both signs meet, the ceiling follows whichever seed dominates there, so the
+#   response is linear only piecewise. The loop and its contraction are untouched, the ceiling being applied after it.
+BOTTLENECK_ROUTE_SIGNS: tuple[str, ...] = ("unsigned", "settled_sign")
 # How the perturbation is scaled into each channel (the owner, 13 October 2026: "each class should be consistently
 # signed within itself"). "signed", every run before that date: one free weight per channel drawn from a normal
 # distribution, so each channel started with a random sign and size. The readout absorbs a flipped sign everywhere
@@ -659,6 +683,7 @@ class LinearResponseEncoder(nn.Module):
         edge_weight: Tensor | None = None,
         propagate_edge_weight: bool = True,
         edge_gates: GateLayout | None = None,
+        bottleneck_route_sign: str = "unsigned",
     ) -> None:
         """edge_gates (decision 9.57, models/edge_gates.py): a learnable presence gate per graph edge pulled toward its
         evidence prior; with it the adjacency's values are recomputed each forward from the edges' weights times their
@@ -671,7 +696,11 @@ class LinearResponseEncoder(nn.Module):
 
         cache_cone_reach keeps each forward cone a cone normalisation walks, keyed on its seeds and the drug or allele
         nodes its perturbation seeds, as one byte per graph node; the cone depends on the graph alone, so the cache is
-        never stale. False walks every batch's cones afresh."""
+        never stale. False walks every batch's cones afresh.
+
+        bottleneck_route_sign (decisions 4.12, 4.12b and 8.3; BOTTLENECK_ROUTE_SIGNS) chooses the routes the
+        limiting-step bottleneck is taken over: "unsigned", the registered rule and the default, or "settled_sign",
+        the routes of the sign the node's response settles at."""
         super().__init__()
         self.register_buffer("seed_mask_partner_index", None if seed_mask_partner_index is None else seed_mask_partner_index.long(), persistent=False)
         num_graph_edges = len(edge_sign)  # the gates index the graph's edges, before the entry edges leave the arrays below
@@ -727,6 +756,9 @@ class LinearResponseEncoder(nn.Module):
         if class_weight_rule not in CLASS_WEIGHT_RULES:
             raise ValueError(f"class_weight_rule must be one of {CLASS_WEIGHT_RULES}, not {class_weight_rule!r}")
         self.class_weight_rule = class_weight_rule
+        if bottleneck_route_sign not in BOTTLENECK_ROUTE_SIGNS:
+            raise ValueError(f"bottleneck_route_sign must be one of {BOTTLENECK_ROUTE_SIGNS}, not {bottleneck_route_sign!r}")
+        self.bottleneck_route_sign = bottleneck_route_sign
         if input_weights not in INPUT_WEIGHT_FORMS:
             raise ValueError(f"input_weights must be one of {INPUT_WEIGHT_FORMS}, not {input_weights!r}")
         self.input_weights = input_weights
@@ -777,6 +809,8 @@ class LinearResponseEncoder(nn.Module):
             self.store_sensitivity_calibrated = False
             self.calcium_store_sensitivity_report: dict[str, float] | None = None
         self.class_bottleneck_cache: dict[tuple[int, ...], Tensor] = {}  # seeds -> [N, K]; see cached_class_bottleneck
+        # (seed, sign) pairs -> [2, N, U]; see cached_signed_route_bottleneck
+        self.signed_route_bottleneck_cache: dict[tuple[tuple[int, int], ...], Tensor] = {}
         self.damping = damping
         if cross_relation_aggregator not in CROSS_RELATION_AGGREGATORS:
             raise ValueError(f"cross_relation_aggregator must be one of {CROSS_RELATION_AGGREGATORS}, not {cross_relation_aggregator!r}")
@@ -846,10 +880,12 @@ class LinearResponseEncoder(nn.Module):
         self.register_buffer("row_relation_index", torch.div(nonempty_rows, num_graph_nodes, rounding_mode="floor"), persistent=False)
         self.register_buffer("row_target_index", nonempty_rows % num_graph_nodes, persistent=False)
         # the edge structure the bottleneck pass walks, taken from the same adjacency so the two agree about which
-        # edges exist; a bottleneck cares only whether a route exists, so signs, weights and the in-degree divisor
-        # play no part in it
+        # edges exist. Weights and the in-degree divisor play no part in a bottleneck. The sign of each entry's value
+        # plays none in the registered, unsigned pass (class_bottleneck), which asks only whether a route exists; the
+        # settled-sign pass (signed_route_bottleneck, decision 4.12) reads it from bottleneck_edge_sign
         self.register_buffer("bottleneck_edge_source", coalesced.indices()[1], persistent=False)
         self.register_buffer("bottleneck_edge_target", coalesced.indices()[0] % num_graph_nodes, persistent=False)
+        self.register_buffer("bottleneck_edge_sign", torch.sign(coalesced.values()).to(torch.float32), persistent=False)
         # with hard gates (decision 9.62) the bottleneck walks only the open edges, so it needs each of its entries' slot
         # among the gated values; both are the coalesced entries of one stacked adjacency, in its order
         self.register_buffer("bottleneck_entry_slot", None, persistent=False)
@@ -874,6 +910,7 @@ class LinearResponseEncoder(nn.Module):
             self.bottleneck_edge_source = torch.cat([self.bottleneck_edge_source, entry_edges[0].long()])
             self.bottleneck_edge_target = torch.cat([self.bottleneck_edge_target, entry_edges[1].long()])
             self.bottleneck_edge_relation = torch.cat([self.bottleneck_edge_relation, entry_relation_index])
+            self.bottleneck_edge_sign = torch.cat([self.bottleneck_edge_sign, torch.sign(entry_edges[2]).to(torch.float32)])
             self.bottleneck_entry_edge_count = int(len(entry_edges[0]))
         # how many copies of the source a step consumes, which is that participant's stoichiometry. The graph does not
         # carry it on its edges yet, so this stays None and every demand is 1; see class_bottleneck.
@@ -1321,7 +1358,9 @@ class LinearResponseEncoder(nn.Module):
         return torch.exp(self.log_input_weight) if self.input_weights == "positive" else self.input_weight
 
     def class_bottleneck(self, perturbation_node_index: Tensor, rounds: int | None = None, chunk: int = BOTTLENECK_CHUNK) -> Tensor:
-        """[N, B, K]: per cell class, the bottleneck of the least-limited route from the perturbed nodes to each node.
+        """[N, B, K]: per cell class, the bottleneck of the least-limited route from the perturbed nodes to each node,
+        over every route whatever its sign: the registered rule, bottleneck_route_sign "unsigned" (the settled-sign
+        rule's two tables are signed_route_bottleneck's).
 
         The max-min recurrence, run until it stops changing (rounds None, the steady state; see CLASS_WEIGHT_RULES) or
         for a given number of rounds:
@@ -1371,7 +1410,10 @@ class LinearResponseEncoder(nn.Module):
             for _ in range(self.num_graph_nodes if rounds is None else rounds):
                 arriving = torch.zeros_like(flat)
                 for start in range(0, flat_width, chunk):
-                    per_edge = flat[:, start : start + chunk][source]
+                    # index_select rather than flat[...][source]: the same gather, faster on CPU under torch 2.15 (400 edges
+                    # by 32 columns, 7 December 2026: 0.008 against 0.02 ms on one thread, and 0.009 against 41 ms on four
+                    # threads of a 4-core machine at a load average of 24)
+                    per_edge = flat[:, start : start + chunk].index_select(0, source)
                     if demand is not None:
                         per_edge = per_edge / demand
                     arriving[:, start : start + chunk] = arriving[:, start : start + chunk].index_reduce(
@@ -1384,11 +1426,20 @@ class LinearResponseEncoder(nn.Module):
                 flat = updated
             return flat.reshape(self.num_graph_nodes, batch_size, num_classes)
 
-    def share_bottleneck_at_the_pool(self, bottleneck: Tensor) -> Tensor:
+    def share_bottleneck_at_the_pool(self, bottleneck: Tensor, per_channel: bool = False) -> Tensor:
         """[N, B, K] with each extracellular pool node's pooled classes set to their largest value: the pool is one
-        compartment, so a route into it in one class continues out of it in another (see CLASS_WEIGHT_RULES)."""
+        compartment, so a route into it in one class continues out of it in another (see CLASS_WEIGHT_RULES).
+        per_channel takes [N, B, C] instead and shares each channel among the same channel of the pooled classes, as
+        share_extracellular_pool mixes the state (the settled-sign pass runs per channel when a class's channels
+        disagree about a sign; signed_route_bottleneck_unit)."""
         if self.extracellular_pool_nodes is None:
             return bottleneck
+        if per_channel:
+            num_nodes, batch_size, _ = bottleneck.shape
+            by_class = bottleneck.reshape(num_nodes, batch_size, self.num_cell_classes, self.channels_per_cell_class)
+            return self.share_bottleneck_at_the_pool(by_class.permute(0, 1, 3, 2).reshape(num_nodes, batch_size * self.channels_per_cell_class, -1)
+                                                     ).reshape(num_nodes, batch_size, self.channels_per_cell_class, -1).permute(0, 1, 3, 2).reshape(
+                                                         num_nodes, batch_size, -1)
         pooled_largest = bottleneck[:, :, self.shared_pool_classes].amax(dim=2, keepdim=True).expand_as(bottleneck)
         replace = self.extracellular_pool_nodes[:, None, None] & self.shared_pool_classes[None, None, :]
         return torch.where(replace, pooled_largest, bottleneck)
@@ -1417,7 +1468,174 @@ class LinearResponseEncoder(nn.Module):
         return torch.stack([self.class_bottleneck_cache[key] for key in keys], dim=1)
 
     def clear_class_bottleneck_cache(self) -> None:
+        """Empties both bottleneck caches, the unsigned one and the settled-sign one."""
         self.class_bottleneck_cache.clear()
+        self.signed_route_bottleneck_cache.clear()
+
+    def signed_route_channel_signs(self) -> tuple[Tensor, Tensor]:
+        """([C], [R, C]): the sign each channel carries a perturbation with (always +1 under input_weights "positive"),
+        and the sign each relation's gain gives its edges in each channel (+1 for a signed relation, the learned sign for
+        an unsigned one, binds; see UNSIGNED_RELATIONS). Both are read from the parameters as they stand."""
+        with torch.no_grad():
+            return torch.sign(self.injection_weights()), torch.sign(self.relation_gain())
+
+    def signed_route_bottleneck_unit(self) -> str:
+        """"class" when every channel of each class carries the perturbation with one sign and reads every relation's
+        gain with one sign, so one pair of tables serves the class, as the unsigned pass serves it with one bottleneck;
+        "channel" otherwise, when the pass runs per channel. With one channel per class it is always "class"."""
+        injection_sign, gain_sign = self.signed_route_channel_signs()
+        per_class = torch.cat([injection_sign[None, :], gain_sign]).reshape(-1, self.num_cell_classes, self.channels_per_cell_class)
+        return "class" if bool((per_class == per_class[:, :, :1]).all()) else "channel"
+
+    def signed_route_bottleneck(self, perturbation_node_index: Tensor, perturbation_sign_and_magnitude: Tensor, rounds: int | None = None,
+                                chunk: int = BOTTLENECK_CHUNK) -> Tensor:
+        """[2, N, B, C]: per channel, the bottleneck of the least-limited positive route (index 0) and negative route
+        (index 1) from the perturbed nodes to each node; decision 4.12, option (a) of 4.12b (BOTTLENECK_ROUTE_SIGNS).
+
+        The max-min recurrence of class_bottleneck over the graph of (node, sign) pairs:
+
+            P(t) = w(t) at a seed whose sign is +1, N(t) = w(t) at a seed whose sign is -1, both 0 elsewhere
+            P(t) <- max( P(t), min( w(t), max( max over edges s -> t of sign +1 of P(s), of sign -1 of N(s) ) / demand ) )
+            N(t) <- max( N(t), min( w(t), max( max over edges s -> t of sign +1 of N(s), of sign -1 of P(s) ) / demand ) )
+
+        A route's sign is its seed's times its edges'. A seed's sign is the sign of the net input at the node
+        (sign * magnitude, summed over the slots that name it) times the sign the channel carries a perturbation with;
+        an edge's sign is the sign of its adjacency value (a drug's mechanism edge: of its signed weight) times the sign
+        of its relation's gain in the channel, which is learned for an unsigned relation. A seed or an edge of sign 0
+        sends nothing in the propagation and so carries no route here; the unsigned pass counts it. As there, an entry
+        node the perturbation does not seed is absent, a closed hard gate carries no route, and each table is shared
+        across the pooled classes at an extracellular pool node. A widest route of one sign is a simple path of the
+        (node, sign) graph, which can pass a node twice (once in each sign, round a negative cycle), so the steady
+        state is reached within 2 * num_graph_nodes rounds.
+
+        The unsigned bottleneck of class_bottleneck is the larger of the two tables wherever no seed or edge has sign
+        0. The pass runs per class when the class's channels agree about every sign (signed_route_bottleneck_unit) and
+        per channel otherwise; the result is per channel either way. No gradient, as for class_bottleneck."""
+        tables, unit = self.signed_route_tables(perturbation_node_index, perturbation_sign_and_magnitude, rounds, chunk)
+        return self.signed_route_tables_per_channel(tables, unit)
+
+    def signed_route_tables_per_channel(self, tables: Tensor, unit: str) -> Tensor:
+        """[2, N, B, U] tables of signed_route_tables as [2, N, B, C]."""
+        return tables.repeat_interleave(self.channels_per_cell_class, dim=3) if unit == "class" else tables
+
+    def signed_route_tables(self, perturbation_node_index: Tensor, perturbation_sign_and_magnitude: Tensor, rounds: int | None = None,
+                            chunk: int = BOTTLENECK_CHUNK) -> tuple[Tensor, str]:
+        """([2, N, B, U], unit): signed_route_bottleneck before it is put on the channels, U the classes or the channels."""
+        if self.cell_class_node_weight is None:
+            raise ValueError("signed_route_bottleneck needs cell_class_weights")
+        with torch.no_grad():
+            unit = self.signed_route_bottleneck_unit()
+            injection_sign, gain_sign = self.signed_route_channel_signs()
+            if unit == "class":
+                weights = self.cell_class_node_weight  # [N, K]
+                representative = torch.arange(self.num_cell_classes, device=weights.device) * self.channels_per_cell_class
+            else:
+                weights = self.channel_node_weight  # [N, C]
+                representative = torch.arange(self.propagation_channels, device=weights.device)
+            batch_size, num_units = perturbation_node_index.shape[0], weights.shape[1]
+            node_limit = weights[:, None, :].expand(-1, batch_size, -1)  # [N, B, U]
+            presence = self.present_nodes(perturbation_node_index)  # [N, B, 1], or None without entry nodes
+            if presence is not None:
+                node_limit = node_limit * presence
+            valid = perturbation_node_index >= 0
+            signed_magnitude = (perturbation_sign_and_magnitude[:, :, 0] * perturbation_sign_and_magnitude[:, :, 1]).to(weights.dtype) * valid
+            net_input = torch.zeros((batch_size, self.num_graph_nodes + 1), dtype=weights.dtype, device=weights.device).scatter_add(
+                1, torch.where(valid, perturbation_node_index, torch.full_like(perturbation_node_index, self.num_graph_nodes)), signed_magnitude)
+            seed_sign = torch.sign(net_input[:, : self.num_graph_nodes]).permute(1, 0)[:, :, None] * injection_sign[representative][None, None, :]  # [N, B, U]
+            per_channel_pool = unit == "channel"
+            positive = self.share_bottleneck_at_the_pool(torch.where(seed_sign > 0, node_limit, torch.zeros_like(node_limit)), per_channel_pool)
+            negative = self.share_bottleneck_at_the_pool(torch.where(seed_sign < 0, node_limit, torch.zeros_like(node_limit)), per_channel_pool)
+            source, target = self.bottleneck_edge_source, self.bottleneck_edge_target
+            # each entry's sign in each unit: its value's sign, times its relation's gain sign for an adjacency entry
+            # (a mechanism edge's gain is a sigmoid, so positive, and its sign is its signed weight's)
+            edge_sign = self.bottleneck_edge_sign[:, None].expand(-1, num_units).clone()
+            adjacency_entries = len(edge_sign) - self.bottleneck_entry_edge_count
+            edge_sign[:adjacency_entries] *= gain_sign.index_select(0, self.bottleneck_edge_relation[:adjacency_entries]).index_select(1, representative)
+            demand = None if self.bottleneck_edge_demand is None else self.bottleneck_edge_demand[:, None]
+            open_entries = self.bottleneck_open_entries()  # hard gates read out: a closed edge carries no route (decision 9.62)
+            if open_entries is not None:
+                source, target, edge_sign = source[open_entries], target[open_entries], edge_sign[open_entries]
+                demand = None if demand is None else demand[open_entries]
+            flat_width = batch_size * num_units
+            flat_limit = node_limit.reshape(self.num_graph_nodes, flat_width)
+            flat_positive = positive.reshape(self.num_graph_nodes, flat_width)
+            flat_negative = negative.reshape(self.num_graph_nodes, flat_width)
+            column_unit = torch.arange(flat_width, device=weights.device) % num_units  # the flattened columns are batch-major
+            for _ in range(2 * self.num_graph_nodes if rounds is None else rounds):
+                arriving_positive, arriving_negative = torch.zeros_like(flat_positive), torch.zeros_like(flat_negative)
+                for start in range(0, flat_width, chunk):
+                    columns = slice(start, start + chunk)
+                    sign = edge_sign.index_select(1, column_unit[columns])  # [E, chunk]
+                    # index_select for the gather, as in class_bottleneck
+                    from_positive, from_negative = flat_positive[:, columns].index_select(0, source), flat_negative[:, columns].index_select(0, source)
+                    nothing = torch.zeros_like(from_positive)
+                    into_positive = torch.where(sign > 0, from_positive, torch.where(sign < 0, from_negative, nothing))
+                    into_negative = torch.where(sign > 0, from_negative, torch.where(sign < 0, from_positive, nothing))
+                    if demand is not None:
+                        into_positive, into_negative = into_positive / demand, into_negative / demand
+                    arriving_positive[:, columns] = arriving_positive[:, columns].index_reduce(0, target, into_positive, "amax", include_self=True)
+                    arriving_negative[:, columns] = arriving_negative[:, columns].index_reduce(0, target, into_negative, "amax", include_self=True)
+                updated_positive = torch.maximum(flat_positive, torch.minimum(flat_limit, arriving_positive))
+                updated_negative = torch.maximum(flat_negative, torch.minimum(flat_limit, arriving_negative))
+                updated_positive = self.share_bottleneck_at_the_pool(updated_positive.reshape(self.num_graph_nodes, batch_size, num_units),
+                                                                     per_channel_pool).reshape(self.num_graph_nodes, flat_width)
+                updated_negative = self.share_bottleneck_at_the_pool(updated_negative.reshape(self.num_graph_nodes, batch_size, num_units),
+                                                                     per_channel_pool).reshape(self.num_graph_nodes, flat_width)
+                if torch.equal(updated_positive, flat_positive) and torch.equal(updated_negative, flat_negative):
+                    break
+                flat_positive, flat_negative = updated_positive, updated_negative
+            tables = torch.stack([flat_positive, flat_negative]).reshape(2, self.num_graph_nodes, batch_size, num_units)
+            return tables, unit
+
+    def signed_route_cache_version(self) -> tuple:
+        """What the cached tables were taken under besides the seeds: the open edges, and the signs the channels carry a
+        perturbation with and read each relation's gain with, which the learned parameters can change while a model
+        trains (a binding edge's gain crossing zero)."""
+        injection_sign, gain_sign = self.signed_route_channel_signs()
+        return (None if self.edge_gates is None else self.edge_gates.binary_state_version(),
+                tuple(injection_sign.tolist()), tuple(gain_sign.flatten().tolist()))
+
+    def cached_signed_route_bottleneck(self, perturbation_node_index: Tensor, perturbation_sign_and_magnitude: Tensor) -> Tensor:
+        """[2, N, B, C]: signed_route_bottleneck at the steady state, computed once per set of seeds with their signs and
+        kept, as cached_class_bottleneck keeps the unsigned bottleneck. The key carries each seed's net sign, so an
+        activation and a knockout of one gene are two entries, and the cache is emptied whenever a sign it was taken
+        under changes (signed_route_cache_version), as well as when the demands change or the module moves. Memory: one
+        [2, N, U] float tensor per distinct key, twice the unsigned cache's per entry."""
+        version = self.signed_route_cache_version()
+        if version != getattr(self, "signed_route_bottleneck_cache_version", None):
+            self.signed_route_bottleneck_cache.clear()
+            self.signed_route_bottleneck_cache_version = version
+        unit = self.signed_route_bottleneck_unit()
+        if perturbation_node_index.shape[0] == 0:
+            return torch.zeros((2, self.num_graph_nodes, 0, self.propagation_channels), device=self.cell_class_node_weight.device)
+        valid = perturbation_node_index >= 0
+        signed_magnitude = perturbation_sign_and_magnitude[:, :, 0] * perturbation_sign_and_magnitude[:, :, 1] * valid
+        keys = []
+        for nodes, values in zip(perturbation_node_index.tolist(), signed_magnitude.tolist()):
+            net: dict[int, float] = {}
+            for node, value in zip(nodes, values):
+                if node >= 0:
+                    net[node] = net.get(node, 0.0) + value
+            keys.append(tuple(sorted((node, (value > 0) - (value < 0)) for node, value in net.items())))
+        missing = [key for key in dict.fromkeys(keys) if key not in self.signed_route_bottleneck_cache]
+        if missing:
+            widest = max(1, max(len(key) for key in missing))
+            missing_index = torch.full((len(missing), widest), -1, dtype=torch.long, device=perturbation_node_index.device)
+            missing_sign = torch.ones((len(missing), widest, 2), dtype=perturbation_sign_and_magnitude.dtype, device=perturbation_sign_and_magnitude.device)
+            for row, key in enumerate(missing):
+                for slot, (node, sign) in enumerate(key):
+                    missing_index[row, slot] = node
+                    missing_sign[row, slot, 0] = float(sign)  # a net input of 0 seeds the node with sign 0: present, in neither table
+            computed, _ = self.signed_route_tables(missing_index, missing_sign)  # [2, N, M, U]
+            for row, key in enumerate(missing):
+                self.signed_route_bottleneck_cache[key] = computed[:, :, row, :].clone()
+        return self.signed_route_tables_per_channel(torch.stack([self.signed_route_bottleneck_cache[key] for key in keys], dim=2), unit)
+
+    def settled_sign_ceiling(self, state: Tensor, tables: Tensor) -> Tensor:
+        """[N, B, C]: the ceiling each node's settled state takes under bottleneck_route_sign "settled_sign", the
+        positive-route table where the state is positive, the negative-route table where it is negative, and 0 where it
+        is 0 (where the product is 0 whichever table were read)."""
+        return torch.where(state > 0, tables[0], torch.where(state < 0, tables[1], torch.zeros_like(state)))
 
     def set_bottleneck_edge_demand_from_edges(self, edge_source: Tensor, edge_target: Tensor, edge_relation: Tensor,
                                               stoichiometric_coefficient: Tensor) -> dict:
@@ -1567,13 +1785,24 @@ class LinearResponseEncoder(nn.Module):
         if self.class_weight_rule == "limiting_step" and self.cell_class_node_weight is not None:
             # at the steady state the bottleneck over every route, kept per perturbation; a transient reading (a chosen
             # round, or a fixed step count) takes it over the rounds the propagation took. repeat_interleave puts the
-            # per-class value on that class's channels. See CLASS_WEIGHT_RULES.
-            if num_steps is None and self.fixed_point_tolerance is not None:
-                bottleneck = self.cached_class_bottleneck(perturbation_node_index) if self.cache_class_bottlenecks \
-                    else self.class_bottleneck(perturbation_node_index)
+            # per-class value on that class's channels. See CLASS_WEIGHT_RULES. Under bottleneck_route_sign
+            # "settled_sign" the two signed tables are taken the same way and each node reads the table of the sign its
+            # state settled at (BOTTLENECK_ROUTE_SIGNS)
+            steady = num_steps is None and self.fixed_point_tolerance is not None
+            if self.bottleneck_route_sign == "settled_sign":
+                if steady:
+                    tables = self.cached_signed_route_bottleneck(perturbation_node_index, perturbation_sign_and_magnitude) \
+                        if self.cache_class_bottlenecks else self.signed_route_bottleneck(perturbation_node_index, perturbation_sign_and_magnitude)
+                else:
+                    tables = self.signed_route_bottleneck(perturbation_node_index, perturbation_sign_and_magnitude, rounds=steps_taken)
+                state = state * self.settled_sign_ceiling(state, tables)
             else:
-                bottleneck = self.class_bottleneck(perturbation_node_index, rounds=steps_taken)
-            state = state * bottleneck.repeat_interleave(self.channels_per_cell_class, dim=2)
+                if steady:
+                    bottleneck = self.cached_class_bottleneck(perturbation_node_index) if self.cache_class_bottlenecks \
+                        else self.class_bottleneck(perturbation_node_index)
+                else:
+                    bottleneck = self.class_bottleneck(perturbation_node_index, rounds=steps_taken)
+                state = state * bottleneck.repeat_interleave(self.channels_per_cell_class, dim=2)
         settled = state  # both weights read the settled state, so after the loop, after no bottleneck and before each other
         if self.ph_proton_node_index is not None:
             state = state * self.compartment_ph_weight(settled)

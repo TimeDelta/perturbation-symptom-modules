@@ -153,6 +153,7 @@ from mechanistic_pathway_learning.models.edge_gate_passes import (
 from mechanistic_pathway_learning.models.edge_gates import EDGE_GATE_KINDS, HARD_CONCRETE_BETA, EdgeGates, HardConcreteEdgeGates, penalty_denominator
 from mechanistic_pathway_learning.models.laboratory_readout import LaboratoryLabelIndex, LaboratoryReadout, laboratory_sign_loss
 from mechanistic_pathway_learning.models.linear_response_encoder import (
+    BOTTLENECK_ROUTE_SIGNS,
     CLASS_WEIGHT_RULES,
     CONE_NORMALISATIONS,
     CROSS_RELATION_AGGREGATORS,
@@ -759,6 +760,7 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
                                         fixed_point_tolerance=arguments.fixed_point_tolerance,
                                         max_propagation_steps=arguments.max_propagation_steps,
                                 class_weight_rule=arguments.class_weight_rule, input_weights=arguments.input_weights,
+                                        bottleneck_route_sign=arguments.bottleneck_route_sign,
                                         **(compartment_ph_encoder_inputs(data) if arguments.compartment_ph else {}),
                                         **(calcium_store_encoder_inputs(data) if arguments.calcium_stores else {}),
                                         propagation_channels=arguments.propagation_channels, response_scale=arguments.response_scale, damping=arguments.propagation_damping,
@@ -1982,6 +1984,10 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--class-weight-rule", choices=list(CLASS_WEIGHT_RULES), default="limiting_step",
                         help="linear-response encoder with --cell-class-weights: how a class's node weights attenuate the response. limiting_step (the owner, "
                              "13 October 2026), the weakest weight on the widest route; product, the weights multiplied along the path, every run before")
+    parser.add_argument("--bottleneck-route-sign", choices=list(BOTTLENECK_ROUTE_SIGNS), default="unsigned",
+                        help="linear-response encoder under --class-weight-rule limiting_step: the routes the bottleneck is taken over. unsigned, every route "
+                             "whatever its sign (amendment item 20, the registered rule); settled_sign, the routes of the sign the node's response settles at "
+                             "(decisions 4.12, 4.12b and 8.3, option (a); not the registered model until the owner rules its amendment)")
     parser.add_argument("--input-weights", choices=list(INPUT_WEIGHT_FORMS), default="positive",
                         help="linear-response encoder: positive (the owner, 13 October 2026: each class consistently signed), every channel's input weight "
                              "positive and starting equal; signed, one free weight per channel drawn with a random sign, every run before")
