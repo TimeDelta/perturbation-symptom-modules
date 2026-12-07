@@ -143,6 +143,17 @@ def test_the_reaction_end_is_found_by_node_type_whichever_way_the_edge_runs() ->
     assert reverse.set_index("node_id").loc["MAR_TWO_GENES", "brain_median_tpm_max"] == 3.5
 
 
+def test_only_the_reaction_rows_change_so_a_genes_flag_set_by_another_source_stays() -> None:
+    """A gene whose brain_expression_known another source set, without a GTEx value, keeps it: the function writes the
+    flag on reaction rows only, where until 7 December 2026 it recomputed it on every node from the GTEx value."""
+    nodes = catalysis_nodes()
+    nodes.loc[nodes.node_id == "GENE:UNKNOWN", "brain_expression_known"] = True
+    result = propagate_brain_expression_to_reactions(nodes, catalysis_edges(gene_to_reaction=True)).set_index("node_id")
+    assert result.loc["GENE:UNKNOWN", "brain_expression_known"]
+    assert not result.loc["MAR_UNKNOWN_GENE", "brain_expression_known"]  # its one catalyst has no value
+    assert result.brain_expression_known.dtype == bool
+
+
 def test_without_a_cell_class_table_nothing_is_dropped_and_the_flag_follows_the_brain_threshold(tmp_path: Path) -> None:
     gct = tmp_path / "median_tpm.gct"
     write_gct(gct)
