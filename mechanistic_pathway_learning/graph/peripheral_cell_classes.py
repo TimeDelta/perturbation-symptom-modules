@@ -33,8 +33,9 @@ Atlas single-nucleus pseudobulk nCPM, and a gene's weight in a class is its expr
 with a half-saturation at HPA's detection threshold of 1 nCPM (brain_expression_weights.relative_expression_weights), so
 the peripheral columns have to sit on the nCPM scale before the maximum over classes is taken. Each source is placed
 there by the trimmed mean of M values (brain_expression_descriptors.trimmed_mean_scale_factor, the step the
-atlas-derived classes of siletti_cluster_classes use too), with the source's own adult brain samples as the values and the mean over the HPA brain classes as
-the reference: for GTEx the mean of the thirteen brain tissue medians. The factor so found divides the source's
+atlas-derived classes of siletti_cluster_classes also took until decision 9.155 (15) put them on HPA's own
+normalisation on 7 December 2026), with the source's own adult brain samples as the values and the mean over the HPA
+brain classes as the reference: for GTEx the mean of the thirteen brain tissue medians. The factor so found divides the source's
 peripheral columns. The GEO series has no brain sample, so the pineal's factor is estimated from the pineal profile
 itself against the HPA brain-class mean; that rests on most genes not differing between the pineal and the brain
 pseudobulk, which is the assumption the trimmed mean already makes for every bulk tissue here, and the pineal is brain
@@ -123,8 +124,10 @@ def hpa_brain_pseudobulk(cell_class_table: pd.DataFrame, excluded_classes: tuple
     a pseudobulk of nuclei, whatever the name says. The Fable pass of 4 December 2026
     (docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md, sections 6 and 7) measured that it
     sits above a single cluster for most genes, so a profile scaled against it reads 26 to 31 per cent above HPA's own
-    normalisation of the same nuclei; how the atlas-derived classes are put on HPA's scale is open under decision 9.155
-    (15), and this reference is kept for them until then."""
+    normalisation of the same nuclei. Since decision 9.155 (15) was ruled on 7 December 2026 the atlas-derived classes
+    are put on HPA's scale by HPA's own method (siletti_cluster_classes.hpa_method_ncpm) and use this reference only
+    under siletti_cluster_classes.SCALING_CLASS_MEAN_TRIMMED_MEAN, the route of before; the peripheral classes of this
+    module are still scaled against it, which 9.155 (15) does not rule on."""
     left_out = set(PERIPHERAL_CLASSES) | set(excluded_classes)
     columns = [column for column in cell_class_table.columns
                if column.startswith(CLASS_COLUMN_PREFIX) and column[len(CLASS_COLUMN_PREFIX):] not in left_out]

@@ -13,8 +13,9 @@
 # SHORT, a body under SHORTEST_PLAUSIBLE_DOWNLOAD_BYTES whose SHA-256 is not the recorded one (an empty answer or a
 # short error message served with a success code), which is moved aside to DESTINATION.short so that no build reads it
 # and the next run fetches it again; and UNREADABLE, when experiments/check_hpa_downloads.py, which runs the build's own
-# HPA readers, cannot read the two HPA files. A hash pin does not catch the second, since proteinatlas.org serves the
-# current release at an unversioned address.
+# HPA readers, cannot read the HPA files (two until 7 December 2026, three since, with HPA's per-cluster file of decision
+# 9.155 (15)). A hash pin does not catch the second, since proteinatlas.org serves the current release at an
+# unversioned address.
 #
 # Sources with their own script are not fetched here: experiments/fetch_chembl_drug_targets.py,
 # fetch_node_descriptor_sources.py (UniProt proteome, GO, hp-base.owl, ChEBI), fetch_reactome_pathways.py,
@@ -171,6 +172,21 @@ fetch "$hpa_cluster_type_table_path" "https://www.proteinatlas.org/download/tsv/
 if [ -s "$hpa_region_table_path" ] && [ -s "$hpa_cluster_type_table_path" ] \
   && ! PYTHONPATH=. python experiments/check_hpa_downloads.py --region-table "$hpa_region_table_path" --cluster-type-table "$hpa_cluster_type_table_path"; then
   printf '%s\t-\t-\t-\tUNREADABLE\n' "$hpa_cluster_type_table_path" >> "$report_path"
+fi
+# Human Protein Atlas: the single-nucleus brain data per cluster (832 clusters, read counts and nCPM), a build input since
+# decision 9.155 (15) was ruled on 7 December 2026: graph/siletti_cluster_classes.py takes HPA's own normalisation from
+# it (the gene-wise median of the clusters' counts per million and the constant of the factor) to put the atlas-derived
+# classes on HPA's scale. Pinned to HPA version 26.0, the file that version's data page lists under "Cluster data"
+# (href /download/tsv/rna_single_nuclei_brain_cluster.tsv.zip on www.proteinatlas.org/humanproteome/brain/cell+type/data,
+# read 7 December 2026; zip member dated 10 November 2026; 137,418,840 bytes). The site's robots file disallows only
+# staining and intensity images (read 7 December 2026), so the download needs no exception. The reader refuses any other
+# bytes (siletti_cluster_classes.HPA_BRAIN_CLUSTER_SHA256): a later release needs HPA's method reproduced on it first
+# (row 9.155), so a DRIFT here stops the build at the class step, and the check below reports it UNREADABLE at once.
+hpa_brain_cluster_table_path="$raw_directory/hpa/rna_single_nuclei_brain_cluster/rna_single_nuclei_brain_cluster.tsv.zip"
+fetch "$hpa_brain_cluster_table_path" "https://www.proteinatlas.org/download/tsv/rna_single_nuclei_brain_cluster.tsv.zip" 6bf4803512ab8cd39d851b11e938ff2d9bc16ca2f1e9b9934968b6dba4bbc1d6
+if [ -s "$hpa_brain_cluster_table_path" ] \
+  && ! PYTHONPATH=. python experiments/check_hpa_downloads.py --brain-cluster-table "$hpa_brain_cluster_table_path"; then
+  printf '%s\t-\t-\t-\tUNREADABLE\n' "$hpa_brain_cluster_table_path" >> "$report_path"
 fi
 
 # GEO GSE100472, six human pineal glands (RNA-seq; Bozinoski, Klein, Mason and Coon, NICHD): the pineal class of

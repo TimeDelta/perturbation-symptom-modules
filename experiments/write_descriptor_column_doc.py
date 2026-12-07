@@ -88,7 +88,7 @@ def meaning(column: str, component_names: dict | None = None) -> str:
             # decision 9.155 (8) it is HPA's own type and takes the sentence of every HPA class below
             if name == "class_purkinje_neuron":
                 return ("the plain mean of HPA's 11 Purkinje nuclei and the other 31 nuclei of cluster 314 of Siletti et al. 2023 "
-                        "(the second put on the HPA nCPM scale by the route that waits on decision 9.155 (15)), log1p, "
+                        "(the second put on the HPA nCPM scale by HPA's own normalisation, decision 9.155 (15)), log1p, "
                         f"standardised{via_rule}")
             if name.startswith("class_"):
                 # decision 9.155 (13) discloses beside other_inhibitory_neuron that the 31 Purkinje nuclei of cluster 314

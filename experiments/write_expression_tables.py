@@ -28,7 +28,7 @@ from experiments.build_cell_class_weights import assemble_class_expression
 from mechanistic_pathway_learning.graph.brain_expression_descriptors import gtex_brain_and_other_maximum, hpa_region_table, read_zipped_table
 from mechanistic_pathway_learning.graph.brain_expression_weights import ALL_CELLS_CLASS
 from mechanistic_pathway_learning.graph.peripheral_cell_classes import DEFAULT_GEO_PINEAL_DIRECTORY
-from mechanistic_pathway_learning.graph.siletti_cluster_classes import DEFAULT_SILETTI_AGGREGATE_PATH, DEFAULT_SILETTI_SPLATTER_PATH
+from mechanistic_pathway_learning.graph.siletti_cluster_classes import DEFAULT_HPA_BRAIN_CLUSTER_PATH, DEFAULT_SILETTI_AGGREGATE_PATH, DEFAULT_SILETTI_SPLATTER_PATH
 from mechanistic_pathway_learning.graph.rewired_expression_features import rewired_reaction_brain_block, rewired_reaction_cell_class_weights
 
 
@@ -42,6 +42,8 @@ def main() -> None:
     parser.add_argument("--siletti-aggregate", type=Path, default=DEFAULT_SILETTI_AGGREGATE_PATH,
                         help="the atlas aggregate: the atlas half of purkinje_neuron (decision 9.155 (13)) and the serotonergic and medial habenula classes")
     parser.add_argument("--siletti-splatter", type=Path, default=DEFAULT_SILETTI_SPLATTER_PATH, help="the source of item 37b's three cholinergic classes")
+    parser.add_argument("--hpa-brain-cluster", type=Path, default=DEFAULT_HPA_BRAIN_CLUSTER_PATH,
+                        help="HPA's per-cluster file of version 26.0: the scale of every atlas-derived class (decision 9.155 (15))")
     parser.add_argument("--no-peripheral-classes", action="store_true", help="the class table of the brain classes of decision 9.155 alone")
     parser.add_argument("--descriptors", type=Path, default=Path("data/processed/node_descriptors/full_neuronal_descriptors_brain_expression.parquet"))
     parser.add_argument("--cell-class-weights", type=Path, default=Path("data/processed/cell_class_weights/full_neuronal_cell_class_weights.parquet"))
@@ -53,7 +55,8 @@ def main() -> None:
     class_expression, class_sources, _ = assemble_class_expression(
         arguments.hpa_cluster_type,
         None if arguments.no_peripheral_classes else arguments.gtex, None if arguments.no_peripheral_classes else arguments.geo_pineal_dir,
-        arguments.siletti_aggregate, arguments.siletti_splatter, atlas_derived_classes=not arguments.no_peripheral_classes)
+        arguments.siletti_aggregate, arguments.siletti_splatter, atlas_derived_classes=not arguments.no_peripheral_classes,
+        hpa_brain_cluster=arguments.hpa_brain_cluster)
     # the descriptors' class columns are the brain classes alone (experiments/build_brain_expression_descriptors.py)
     cell_class_table = class_expression[class_sources["brain_classes"]["classes"]].add_prefix("class_")
     gene_expression = pd.concat([gtex_brain_and_other_maximum(arguments.gtex), hpa_region_table(read_zipped_table(arguments.hpa_region)), cell_class_table], axis=1)

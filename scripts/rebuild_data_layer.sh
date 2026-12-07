@@ -43,7 +43,8 @@
 # base graph read the release. The brain classes are then 17 (graph/siletti_cluster_classes.brain_cell_class_table),
 # purkinje_neuron among them, which reads the atlas aggregate the raw fetch brings; the descriptors stage no longer
 # builds a dopaminergic class from the atlas (the class is HPA's own type, 9.155 (8)) and its cell-class weights add
-# the classes that stay atlas-derived, whose scale waits on 9.155 (15).
+# the classes that stay atlas-derived, which since 7 December 2026 are put on HPA's scale by HPA's own normalisation
+# from HPA's per-cluster file, a build input the raw fetch brings (9.155 (15)); until then their scale waited on it.
 #
 # Library versions matter for the file hashes: the tables of data/releases/v0.4 were written by pandas 2.3.3 and
 # pyarrow 25.0.1, and with those two the rebuilt tables that have a recorded hash and no fitted column match it

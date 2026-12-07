@@ -9,7 +9,10 @@ the six human pineal glands of GEO GSE100472, each placed on the nCPM scale as t
 stay atlas-derived under 9.155 (15) (graph/siletti_cluster_classes.py: serotonergic and medial habenula, atlas clusters
 397 and 334 of amendment item 37b, from --siletti-aggregate, and item 37b's three cholinergic classes, summed from
 subclusters of cluster 400 in the atlas's Splatter file, --siletti-splatter), and an all_cells class of weight 1. The
-atlas-derived classes are put on HPA's scale as the code did before 9.155, which waits on 9.155 (15).
+atlas-derived classes, and the atlas half of purkinje_neuron, are put on HPA's scale by HPA's own normalisation (9.155
+(15), ruled 7 December 2026), from HPA's per-cluster file of version 26.0 (--hpa-brain-cluster); without that file they
+are left out and the summary says so. From 21 October to 7 December 2026 they were scaled against the mean over the
+HPA brain classes instead.
 --no-peripheral-classes builds the brain classes alone (the atlas-derived classes left out too). A source that is absent
 builds without its classes, and the summary says which were read. Until 4 December 2026 the brain classes were the 10
 classes of HPA's earlier release, the dopaminergic class of experiments/build_dopaminergic_expression.py and the
@@ -38,8 +41,8 @@ from mechanistic_pathway_learning.graph.curated_mechanisms import (
     DEFAULT_ALTERNATIVE_MEMBERS_PATH, alternative_member_groups, read_alternative_members)
 from mechanistic_pathway_learning.graph.peripheral_cell_classes import DEFAULT_GEO_PINEAL_DIRECTORY, DEFAULT_GTEX_PATH, add_peripheral_classes
 from mechanistic_pathway_learning.graph.siletti_cluster_classes import (
-    DEFAULT_SILETTI_AGGREGATE_PATH, DEFAULT_SILETTI_SPLATTER_PATH, PURKINJE_CLASS, add_atlas_cluster_classes, add_atlas_subcluster_classes,
-    brain_cell_class_table)
+    CLUSTER_IDS_OF_CLASS, DEFAULT_HPA_BRAIN_CLUSTER_PATH, DEFAULT_SILETTI_AGGREGATE_PATH, DEFAULT_SILETTI_SPLATTER_PATH, PURKINJE_CLASS,
+    SUBCLUSTER_IDS_OF_CLASS, add_atlas_cluster_classes, add_atlas_subcluster_classes, brain_cell_class_table, read_hpa_normalisation)
 
 ANCHOR_GENES = ["TH", "SLC6A3", "DDC", "GAD1", "SLC17A7", "AQP4", "MBP", "PAH", "OTC", "GCH1", "MAOA", "DRD2",
                 "FOXE1", "CRX", "ALX3", "ALX1", "PHOX2A", "TBX1", "TPO", "AANAT", "INS", "PRL", "DBH", "SLC6A2", "PHOX2B",  # from FOXE1 on: decision 9.76
@@ -48,20 +51,27 @@ ANCHOR_GENES = ["TH", "SLC6A3", "DDC", "GAD1", "SLC17A7", "AQP4", "MBP", "PAH", 
 
 def assemble_class_expression(hpa_cluster_type: Path, gtex: Path | None, geo_pineal_directory: Path | None,
                               siletti_aggregate: Path | None = None, siletti_splatter: Path | None = None,
-                              atlas_derived_classes: bool = True) -> tuple[pd.DataFrame, dict, pd.DataFrame | None]:
+                              atlas_derived_classes: bool = True,
+                              hpa_brain_cluster: Path | None = None) -> tuple[pd.DataFrame, dict, pd.DataFrame | None]:
     """(the Ensembl-indexed class expression table the weights are built from, columns named by class without the class_
     prefix; a summary of every class source; the table stored beside purkinje_neuron, or None).
 
     The order is fixed: the brain classes (purkinje_neuron completed from siletti_aggregate), then the peripheral
-    classes, scaled against the mean over the brain classes, then the classes that stay atlas-derived, scaled against
-    the brain classes without any class that has an atlas part. atlas_derived_classes=False leaves the last out
+    classes, scaled against the mean over the brain classes, then the classes that stay atlas-derived. Every atlas
+    profile is put on HPA's scale by HPA's own method (9.155 (15)) from HPA's per-cluster file at hpa_brain_cluster,
+    read once and only when an atlas source is given. atlas_derived_classes=False leaves the last classes out
     (--no-peripheral-classes); the aggregate is still read for purkinje_neuron, which is a brain class.
     experiments/write_expression_tables.py calls this, so the two assemble the same table."""
-    class_expression, purkinje_stored, brain_summary = brain_cell_class_table(read_zipped_table(hpa_cluster_type), siletti_aggregate)
+    atlas_sources = [path for path in (siletti_aggregate, siletti_splatter if atlas_derived_classes else None)
+                     if path is not None and Path(path).exists()]
+    hpa_normalisation = read_hpa_normalisation(hpa_brain_cluster) if atlas_sources else None
+    class_expression, purkinje_stored, brain_summary = brain_cell_class_table(read_zipped_table(hpa_cluster_type), siletti_aggregate, hpa_normalisation)
     class_expression, summary = add_peripheral_classes(class_expression, gtex, geo_pineal_directory)
     summary = {"brain_classes": brain_summary, "peripheral_classes": summary}
-    class_expression, summary["atlas_cluster_classes"] = add_atlas_cluster_classes(class_expression, siletti_aggregate if atlas_derived_classes else None)
-    class_expression, summary["atlas_subcluster_classes"] = add_atlas_subcluster_classes(class_expression, siletti_splatter if atlas_derived_classes else None)
+    class_expression, summary["atlas_cluster_classes"] = add_atlas_cluster_classes(
+        class_expression, siletti_aggregate if atlas_derived_classes else None, CLUSTER_IDS_OF_CLASS, hpa_normalisation)
+    class_expression, summary["atlas_subcluster_classes"] = add_atlas_subcluster_classes(
+        class_expression, siletti_splatter if atlas_derived_classes else None, SUBCLUSTER_IDS_OF_CLASS, hpa_normalisation)
     class_expression.columns = [column.removeprefix("class_") for column in class_expression.columns]
     return class_expression, summary, purkinje_stored
 
@@ -82,6 +92,9 @@ def main() -> None:
     parser.add_argument("--siletti-splatter", type=Path, default=DEFAULT_SILETTI_SPLATTER_PATH,
                         help="the atlas's CELLxGENE Splatter supercluster file (scripts/fetch_raw_sources.sh --with-cellxgene): item 37b's three "
                              "cholinergic classes from subclusters of cluster 400; an absent path builds without them")
+    parser.add_argument("--hpa-brain-cluster", type=Path, default=DEFAULT_HPA_BRAIN_CLUSTER_PATH,
+                        help="HPA's per-cluster file of version 26.0, pinned by scripts/fetch_raw_sources.sh: HPA's own normalisation, the scale of "
+                             "the atlas-derived classes and of purkinje_neuron's atlas half (decision 9.155 (15)); an absent path builds without them")
     parser.add_argument("--no-peripheral-classes", action="store_true",
                         help="the brain classes of decision 9.155 alone, with neither the peripheral classes of decision 9.76 nor the classes that stay atlas-derived")
     parser.add_argument("--half-saturation", type=float, default=DETECTION_THRESHOLD_NCPM)
@@ -102,7 +115,8 @@ def main() -> None:
     class_expression, class_sources, purkinje_stored = assemble_class_expression(
         arguments.hpa_cluster_type,
         None if arguments.no_peripheral_classes else arguments.gtex, None if arguments.no_peripheral_classes else arguments.geo_pineal_dir,
-        arguments.siletti_aggregate, arguments.siletti_splatter, atlas_derived_classes=not arguments.no_peripheral_classes)
+        arguments.siletti_aggregate, arguments.siletti_splatter, atlas_derived_classes=not arguments.no_peripheral_classes,
+        hpa_brain_cluster=arguments.hpa_brain_cluster)
     member_edges = None if arguments.no_complex_limiting_member else \
         pd.read_parquet(arguments.graph_dir / "edges.parquet", columns=["source_id", "target_id", "relation_type"])
     graph_nodes = set(nodes.node_id)
