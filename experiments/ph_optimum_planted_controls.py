@@ -106,7 +106,12 @@ current fitted parameters is left out of that step's loss; both are counted in t
 (protein, compartment): the side of rest (sign of c - r_k), the slope 2(c - r_k)/s^2 (the elasticity towards pH at
 rest) and the static discount w_pk(0); and per protein the width. Drift in world B is |c - r_k| per (protein, compartment). After a world A fit, the
 inference ablation of the Fable check's item M4 sets every learned centre to r_p in the fitted model and reports the
-change in held-out loss. Wall time is reported for every run.
+change in held-out loss. Wall time is reported for every run. A fit that ends with a non-finite centre, width or
+held-out loss (the fit has no guard against a step that makes the iteration diverge) is counted in the summary and
+has no side of rest.
+
+With --output, control 2 writes each (world seed, head) part, and control 3 each fit, to <output>.parts/ as it
+finishes; control 3 reads a fit already saved there back instead of fitting it again.
 
 Usage:
   PYTHONPATH=. python experiments/ph_optimum_planted_controls.py world --world-seed 0
