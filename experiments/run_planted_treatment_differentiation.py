@@ -51,16 +51,19 @@ symptom set of module k. Four sets of compounds are read (RELIEVER_SETS), one co
     reading of 5 December 2026 measured -9.1 to -1.3 at kappa 1 and -5.35 to +3.19 at kappa 4 over seeds 0 to 9, so
     some control compounds raise a module (docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-05.md,
     section 4, fault 2), and each run records the range it measured (negative_control_planted_drive). The set's name
-    says how it is built, the same construction on every module, not that its drives are equal (until 7 December 2026
-    this docstring said every control compound opposes every module equally). The null is still valid: compound d is
-    built with no reference to class d, so the index that calls it class d's is arbitrary and the eight are
-    exchangeable with respect to it. What exists in the control is no differentiation by class; the compounds do
-    differ from one another.
+    says how it is built, the same construction on every module, not that its drives are equal (until 5 December 2026,
+    commit 632ae087, this docstring said every reliever of the control opposes every module equally; from then until 7
+    December 2026 it said the drive was not equal across modules, and the page still called the control one "in which
+    no differentiation exists"). The null is still valid: compound d is built with no reference to class d, so the
+    index that calls it class d's is arbitrary and the eight are exchangeable with respect to it. What exists in the
+    control is no differentiation by class; the compounds do differ from one another.
   `potency_varied` (potency_varied_relievers; ruled 7 December 2026): each reliever of `one_module_each` at its matched
     dose times a factor drawn log-uniformly from [1 / TreatmentSettings.potency_factor_span,
-    TreatmentSettings.potency_factor_span] = [0.1, 10], one factor per reliever on a stream of its own (POTENCY_STREAM),
-    as the reading's probe drew it. At unequal doses the own reliever is not always the planted truth's first, so
-    beside the own rank the agreement with the planted truth is reported (agreement_with_truth).
+    TreatmentSettings.potency_factor_span] = [0.1, 10], one factor per reliever. The distribution is the one the
+    reading's probe used, but the stream is this script's own (POTENCY_STREAM), not the probe's, so the factors, and
+    the potency-varied numbers, are a new draw and not the figures of section 3.3 of the record. At unequal doses the
+    own reliever is not always the planted truth's first, so beside the own rank the agreement with the planted truth
+    is reported (agreement_with_truth).
   `reversed_sign` (reversed_sign_compounds; ruled 7 December 2026): each reliever's sources with the sign reversed,
     aligned with the members, so that the compound raises its class's module; the planted truth ranks each last for
     its class. The field is linear in the sources and the scaled response is odd, so the drives are exactly minus the
@@ -88,7 +91,8 @@ Arms, each a module set with its drive, its induces links and its leaks:
 Readings of the derivation (READINGS): every pair of derived_relief's construct weighting (`joint`, `mean_link`) and
 opposition (`activation_fall`, `logit`); PRIMARY_READING is the library's default, (`joint`, `activation_fall`).
 
-Two further rows, ruled 7 December 2026 (decision 9.162, "2 yes" and "5.3: yes"):
+Two further rows, ruled 7 December 2026 (decision 9.162): the sign-blind derivation ("2 yes", with the reversed-sign
+compounds) and the module-free reading as a control (the owner: "that's a good control"):
   the sign-blind derivation (SIGN_BLIND, sign_blind_relief), a deliberately broken derivation: derived_relief under
     the primary reading given minus the size of each drive, -|Delta_k(c)|, so that relief comes from how much a
     compound moves the modules that induce the construct and not from the direction. It is read on every arm and
@@ -315,9 +319,10 @@ def calibrated_dose(world: TreatmentWorld, module: int, pattern: np.ndarray, sma
     """The smallest size t at which sources t * pattern give planted module `module` the value -q90 (minus its
     half-way value), found by first_crossing_dose: searching up from the smallest dose for the first crossing, as the
     owner ruled on 7 December 2026 (decision 9.162). The field is linear in t but the planted value is not monotone in
-    it: an opposing pattern lowers the module at small doses, and at large ones the logarithmic scaled response of the
-    members that are not sources can outweigh the sources and raise it (at seed 5, kappa 1, module 0's first pattern
-    falls to about -0.9 near dose 1 and rises to +1.65 at 1e6; docs/records/2026-12/
+    it: an opposing pattern lowers the module at small doses, and at large ones it can rise again (the reading of 5
+    December 2026 infers from the construction, without measuring it, that the logarithmic scaled response of the
+    members that are not sources then outweighs the sources). The rise itself was measured: at seed 5, kappa 1, module
+    0's first pattern falls to about -0.9 near dose 1 and rises to +1.65 at 1e6 (docs/records/2026-12/
     planted_treatment_differentiation_reading_2026-12-05.md, section 4, fault 1). Until 7 December 2026 the dose was
     found by bisection over the whole range on the assumption that the value falls monotonically, and a pattern whose
     value at `largest` was above the target was refused, which stopped the run at seeds 5 (kappa 1) and 8 (kappa 4).
@@ -641,8 +646,9 @@ CHOICES = [
     "that module beta when they act alone, read on the same fitted heads. The modules' sources are added and reach "
     "each other's modules, so a control compound's planted drive differs between modules and some raise a module "
     "(the range is on the page); the null rests on no control compound being built for a class, not on equal drives.",
-    "The potency factor is drawn log-uniformly from [0.1, 10], one per reliever on a stream of its own, as the reading's "
-    "probe drew it (the owner ruled the range, not the distribution).",
+    "The potency factor is drawn log-uniformly from [0.1, 10], the distribution the reading's probe used, one per "
+    "reliever on a stream of this script's own, so the factors, and the potency-varied numbers, are not the probe's "
+    "(section 3.3 of the record); the owner ruled the range, not the distribution.",
     "The sign-blind derivation gives derived_relief minus the size of each drive under the primary reading, as the "
     "reading's probe did; the module-free reading's form is the probe's.",
     "Agreement with the planted truth: the Spearman correlation over the compounds of a class's relief with the "
@@ -667,9 +673,10 @@ RULED_ON_7_DECEMBER = [
     "The dose calibration searches up from dose zero for the first dose that reaches the target, rather than redrawing "
     "a refused pattern (\"1 yes\"); the planted value is not monotone in the dose, and until 7 December 2026 the "
     "calibration refused patterns for which a valid dose exists, which stopped the run at seeds 5 and 8.",
-    "The negative control's description, which said every control reliever opposed every module equally, is corrected "
-    "(\"5.5: yes to both fixes\").",
-    "What test 1 is said to show in the exam (\"5.6 correct\"), stated at the top of the page.",
+    "The negative control's description is corrected (\"5.5: yes to both fixes\"): until 5 December 2026 it said every "
+    "control reliever opposed every module equally, and the page of 5 December still called the control one \"in "
+    "which no differentiation exists\".",
+    "What test 1 is said to show in the exam (\"5.6 correct\"), stated in the section \"What test 1 is said to show\".",
     "Not ruled, and unchanged: the construct weighting (`joint` or `mean_link`) and the opposition unit "
     "(`activation_fall` or `logit`) stay open, and the primary reading stays `joint`/`activation_fall` with the others "
     "reported.",
@@ -844,8 +851,9 @@ def render(runs: list[dict], pooled: dict, arguments: argparse.Namespace, stamp:
              "- The negative control (`every_module_equally`) guards the statistic: its compounds are built with no "
              "reference to a class, so any derivation, right or wrong, should give chance on it; it cannot fail for a "
              "faulty derivation.",
-             "- The module-free reading (`module_free`) is the comparator test 1 lacked: relief from the training "
-             "perturbations whose fields resemble the compound's, with no modules and no head.",
+             "- The module-free reading (`module_free`) is the comparator test 1 lacked: minus the sum of each training "
+             "perturbation's centred label over the construct, weighted by the cosine of its field with the compound's, "
+             "so that a compound relieves what the perturbations it is the opposite of induce; no modules and no head.",
              "- The potency-varied set (`potency_varied`) varies each reliever's dose by a factor of 0.1 to 10; at unequal "
              "doses the own reliever is not always the planted truth's first, so its agreement with the planted truth is "
              "reported beside the own rank.", "",
@@ -855,23 +863,26 @@ def render(runs: list[dict], pooled: dict, arguments: argparse.Namespace, stamp:
              f"{arguments.head_epochs}; {len(runs)} worlds.",
              f"- {settings.num_symptoms} symptoms, {settings.symptoms_per_module} per module; "
              f"{PlantSettings().num_modules} classes and compounds of each set per world; relievers of "
-             f"{settings.reliever_sources} sources at a matched dose (the first dose that reaches it, searching up from "
-             f"zero), the potency-varied set at that dose times a factor in [{1 / settings.potency_factor_span:g}, "
+             f"{settings.reliever_sources} sources at a matched dose (the first dose, searching up from zero, at which "
+             f"the planted value of the module reaches minus its half-way value), the potency-varied set at that dose "
+             f"times a factor in [{1 / settings.potency_factor_span:g}, "
              f"{settings.potency_factor_span:g}]; {settings.pooled_permutations} draws for the pooled null.",
              f"- {seconds:.0f} s with {arguments.workers} workers.",
              f"- Command: `PYTHONPATH=. python experiments/run_planted_treatment_differentiation.py {arguments.command_line}`", "",
              "What the run leaves out, so that no cap is silent:", ""]
     lines += [f"- {item}" for item in LEFT_OUT]
     lines += ["", "## Ruled on 7 December 2026", "",
-              "Decision 9.162 records the owner's rulings of 7 December 2026 on the reading of 5 December 2026; built here:", ""]
+              "Decision 9.162 records the owner's rulings of 7 December 2026 on the reading of 5 December 2026; built "
+              "here, with what stays unruled:", ""]
     lines += [f"- {item}" for item in RULED_ON_7_DECEMBER]
     lines += ["", "## Choices the session made", "", "No ruling fixes these; each is the session's, for the owner to review.", ""]
     lines += [f"- {item}" for item in CHOICES]
     lines += ["", f"## Differentiation, primary reading ({reading_key(PRIMARY_READING)})", "",
-              "For each class, the rank of its own reliever among the 8 by derived relief (1 the highest, ties "
+              "For each class, the rank of its own compound among the 8 by the row's relief (derived relief for the "
+              "arms, the planted truth's and the module-free reading's for those rows; 1 the highest, ties "
               "averaged). Mean own rank: over the classes, then mean (sd) over worlds; chance is 4.5. Ranked first: "
-              "classes whose own reliever has the highest relief, mean over worlds. Normalised score: (8 - pooled mean "
-              "rank) / 7, 1 when every own reliever ranks first and 0.5 at chance. Pooled p: the pooled mean rank "
+              "classes whose own compound has the highest relief, mean over worlds. Normalised score: (8 - pooled mean "
+              "rank) / 7, 1 when every own compound ranks first and 0.5 at chance. Pooled p: the pooled mean rank "
               f"against {settings.pooled_permutations} draws of an independent random assignment of relievers to "
               "classes in each world. Worlds with p <= 0.05: by the exact null of each world (all 8! assignments). "
               f"`{PLANTED_TRUTH}` is the planted truth (the planted noisy-OR's relief of a class's patient), a check of "
@@ -908,9 +919,9 @@ def render(runs: list[dict], pooled: dict, arguments: argparse.Namespace, stamp:
               "(the ceiling the labels allow); and the grown modules: how many, and how many of the 8 planted modules "
               "have a best match of Jaccard at least 0.5.", ""]
     lines += fit_rows(runs)
-    lines += ["", "## Per-class rank of the own reliever, primary reading", "",
-              "One row per world: the rank of each class's own reliever among the 8 (1 the highest), the world's mean "
-              "and its exact p over all 8! assignments.", ""]
+    lines += ["", "## Per-class rank of the own compound, primary reading", "",
+              "One row per world: the rank of each class's own compound among the 8 by the row's relief (1 the "
+              "highest), the world's mean and its exact p over all 8! assignments.", ""]
     for kappa in sorted({run["kappa"] for run in runs}):
         for row in (PLANTED_TRUTH,) + ARMS + (MODULE_FREE,):
             for name in RELIEVER_SETS:
