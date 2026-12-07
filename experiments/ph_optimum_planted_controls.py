@@ -991,8 +991,9 @@ def control3_aggregate(run: dict) -> dict:
                  "median_abs_planted_offset_from_rest": float(np.median(np.abs(planted_offset)))}
         if run["world"] == "A":
             sided = np.abs(planted_offset) > 1e-9
+            read = sided & np.isfinite(fitted_offset)  # a fit that ended non-finite has no side (not a wrong one)
             entry.update({
-                "side_of_rest_accuracy": float(np.mean(np.sign(fitted_offset[sided]) == np.sign(planted_offset[sided]))),
+                "side_of_rest_accuracy": float(np.mean(np.sign(fitted_offset[read]) == np.sign(planted_offset[read]))) if read.any() else None,
                 "median_abs_centre_error": float(np.median([abs(p["fitted_centre"] - p["planted_centre"]) for p in proteins])),
                 "median_abs_width_error": float(np.median([abs(p["fitted_width"] - p["planted_width"]) for p in proteins])),
                 "median_abs_slope_error": float(np.median([abs(slot["fitted_slope"] - slot["planted_slope"]) for slot in slots])),
@@ -1139,9 +1140,17 @@ def summarise_control2(data: dict) -> list[str]:
     return lines
 
 
+def finite_fit(run: dict) -> bool:
+    """Whether a control 3 fit ended with every fitted centre and width and its held-out loss finite."""
+    values = [protein["fitted_centre"] for protein in run["proteins"]] + [protein["fitted_width"] for protein in run["proteins"]] + [run["held_out_loss"]]
+    return bool(np.isfinite(values).all())
+
+
 def summarise_control3(data: dict) -> list[str]:
+    """Markdown tables of a control 3 result file. Each run's by-group readings are recomputed with control3_aggregate
+    as it now stands, so that a correction to the reading applies to fits already made."""
     lines = []
-    runs = data["runs"]
+    runs = [{**run, "by_group": control3_aggregate(run)} for run in data["runs"]]
     seeds = sorted({run["world_seed"] for run in runs})
     world_a = [("A", "bernoulli", "fixed", "off"), ("A", "bernoulli", "free", "off"), ("A", "expected", "fixed", "off")]
     for world, labels, head_gate, edge_gates in world_a:
@@ -1151,8 +1160,8 @@ def summarise_control3(data: dict) -> list[str]:
         lines += ["", f"Control 3, world A, {labels} labels, head gate {head_gate} (means over world seeds {seeds})", "",
                   "| arm | group | side-of-rest accuracy | median abs offset planted | median abs offset fitted | centre offset correlation "
                   "| median abs width error | median abs slope error | slope correlation | median abs discount error "
-                  "| held-out loss: fitted | planted | centres set to rest (M4) | largest unconverged | seconds |",
-                  "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+                  "| held-out loss: fitted | planted | centres set to rest (M4) | largest unconverged | non-finite fits | seconds |",
+                  "|" + "---|" * 16]
         for arm in ARMS:
             chosen = [run for run in chosen_all if run["arm"] == arm.name]
             if not chosen:
@@ -1166,25 +1175,28 @@ def summarise_control3(data: dict) -> list[str]:
                              f"| {number(get('median_abs_discount_error'))} "
                              f"| {number(mean_over_seeds([run['held_out_loss'] for run in chosen]), 4)} | {number(mean_over_seeds([run['held_out_loss_planted_model'] for run in chosen]), 4)} "
                              f"| {number(mean_over_seeds([run['held_out_loss_centres_at_rest'] for run in chosen]), 4)} "
-                             f"| {max(run['largest_unconverged_perturbations'] for run in chosen)} | {number(mean_over_seeds([run['seconds'] for run in chosen]), 1)} |")
+                             f"| {max(run['largest_unconverged_perturbations'] for run in chosen)} | {sum(not finite_fit(run) for run in chosen)} of {len(chosen)} "
+                             f"| {number(mean_over_seeds([run['seconds'] for run in chosen]), 1)} |")
     lines += ["", f"Control 3, world B (null): median |fitted centre - compartment rest| over (protein, compartment) slots (means over world seeds {seeds}); "
               "world A's fitted and planted offsets (head gate fixed, Bernoulli labels) beside them", "",
-              "| arm | group | B, edge gates off | B, edge gates on | B clean | A fitted | A planted | B seconds (off / on / clean) |",
-              "|---|---|---|---|---|---|---|---|"]
+              "| arm | group | B, edge gates off | B, edge gates on | B clean | A fitted | A planted | B non-finite fits (off / on / clean) "
+              "| B seconds (off / on / clean) |",
+              "|" + "---|" * 9]
     for arm in ARMS:
         for label in ("one", "two", "three_or_more"):
-            cells, seconds = [], []
+            cells, seconds, non_finite = [], [], []
             for world, edge_gates in (("B", "off"), ("B", "on"), ("B_clean", "off")):
                 chosen = [run for run in runs if run["arm"] == arm.name and run["world"] == world and run["edge_gates"] == edge_gates]
                 cells.append(mean_over_seeds([run["by_group"][label]["median_abs_fitted_offset_from_rest"] for run in chosen if label in run["by_group"]]))
                 seconds.append(mean_over_seeds([run["seconds"] for run in chosen]))
+                non_finite.append(f"{sum(not finite_fit(run) for run in chosen)} of {len(chosen)}")
             chosen_a = [run for run in runs if run["arm"] == arm.name and (run["world"], run["labels"], run["head_gate"]) == ("A", "bernoulli", "fixed")]
             a_fitted = mean_over_seeds([run["by_group"][label]["median_abs_fitted_offset_from_rest"] for run in chosen_a if label in run["by_group"]])
             a_planted = mean_over_seeds([run["by_group"][label]["median_abs_planted_offset_from_rest"] for run in chosen_a if label in run["by_group"]])
             if all(cell is None for cell in cells):
                 continue
             lines.append(f"| {arm.name} | {label} | {number(cells[0])} | {number(cells[1])} | {number(cells[2])} | {number(a_fitted)} | {number(a_planted)} "
-                         f"| {' / '.join(number(value, 1) for value in seconds)} |")
+                         f"| {' / '.join(non_finite)} | {' / '.join(number(value, 1) for value in seconds)} |")
     return lines
 
 
