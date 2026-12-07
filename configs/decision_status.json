@@ -777,8 +777,8 @@
   },
   "9.162": {
    "class": "session",
-   "reason": "test 1's changes ruled on 7 December 2026 are owed as a build; tests 2 and 3 are being sourced (the treatment-data passes' last check and synthesis wait for Fable, out of quota until 12 December 2026); the construct weighting and the opposition unit are the owner's",
-   "row_sha256": "4ea5756b48f66cf96c1c6143bd089f63d084a28e632c458d8dce7d63fb240753",
+   "reason": "the Fable reading of test 1's build of 7 December 2026 and the records of the treatment-data passes are owed (Fable is out of quota until 12 December 2026); the construct weighting and the opposition unit are the owner's",
+   "row_sha256": "5380a7f41587b062d9cd5a4531baa393b95b8131759c4e546b9fb7447f9a3f12",
    "checked": "2026-12-07"
   },
   "9.164": {
