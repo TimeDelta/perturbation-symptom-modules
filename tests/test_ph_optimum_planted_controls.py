@@ -26,6 +26,7 @@ from experiments.ph_optimum_planted_controls import (
     control3_aggregate,
     control3_run,
     control3_tasks,
+    finite_fit,
     head_output,
     implicit_output_jacobian,
     layout_of,
@@ -281,6 +282,13 @@ def test_a_short_fit_runs_and_reports_recovery_drift_and_the_ablation(small):
     assert "median_abs_fitted_offset_from_rest" in null["by_group"]["one"]
     lines = summarise_control3({"runs": [run, null]})
     assert any(line.startswith("| inside/raw/live/edge | one |") for line in lines)
+    # a fit that ends non-finite has no side of rest and is counted, not read as wrong
+    broken = {**run, "proteins": [{**protein, "fitted_centre": math.nan} for protein in run["proteins"]],
+              "slots": [{**slot, "fitted_offset": math.nan} for slot in run["slots"]]}
+    assert control3_aggregate(broken)["one"]["side_of_rest_accuracy"] is None
+    assert not finite_fit(broken) and finite_fit(run)
+    row = next(line for line in summarise_control3({"runs": [broken]}) if line.startswith("| inside/raw/live/edge | one |"))
+    assert "| 1 of 1 |" in row
 
 
 def test_control3_keeps_each_fit_on_disk_and_reads_it_back_instead_of_fitting_again(tmp_path):
