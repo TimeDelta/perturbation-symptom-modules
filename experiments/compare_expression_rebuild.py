@@ -9,7 +9,11 @@ owner once the rebuild has run". This script takes those counts from the build b
 - **Genes whose flag changes.** `brain_expressed` per gene node, matched by node id, an unknown flag read as not
   expressed, since "Every step that gates on `brain_expressed` reads unknown as not expressed" (the same section):
   how many turn expressed and how many turn not expressed, how many unknowns became known, and the nodes present in
-  one build only, counted apart.
+  one build only, counted apart. A built graph stores the flag as a boolean that is False for a gene in no expression
+  table, and records the unknown in `brain_expression_known` (graph/build_physiology_graph.annotate_brain_expression),
+  so a gene is unknown when that column is False or the flag is missing; a table without the column reads the missing
+  flag alone. Until 7 December 2026 only the missing flag was read, so on a built graph every gene counted as known
+  and no unknown was ever reported as becoming known.
 - **Pores and catalysts.** The pores of each build, a reaction with an edge into VM_c (a conductive pore's
   conductance edge), and the catalysts, the sources of `catalyzed_by` edges, with those added and removed, and the
   catalysts whose gene's flag changes. The edges into VM_c are also counted by their source's node type, because a
@@ -46,13 +50,18 @@ from experiments.measure_target_occupancy import brain_expressed_genes
 MEMBRANE_POTENTIAL_NODE = "VM_c"
 CATALYSIS_RELATION = "catalyzed_by"
 DRUG_ENTRY_FILE = "drug_entry_nodes.parquet"
+EXPRESSION_KNOWN_COLUMN = "brain_expression_known"  # the column annotate_brain_expression separates an unknown gene by
+NODE_COLUMNS = ["node_id", "node_type", "gene_symbol", "brain_expressed"]
 
 
 def flag_changes(before: pd.DataFrame, after: pd.DataFrame) -> dict:
-    """Gene nodes whose brain_expressed flag changes between two nodes tables (module docstring), unknown read as False."""
+    """Gene nodes whose brain_expressed flag changes between two nodes tables (module docstring), unknown read as False:
+    a gene is unknown when its brain_expression_known is False, where the table has that column, or its flag is missing."""
     def flags(nodes: pd.DataFrame) -> pd.DataFrame:
         genes = nodes[nodes.node_type == "gene"].set_index("node_id")
         known = genes.brain_expressed.notna()
+        if EXPRESSION_KNOWN_COLUMN in genes.columns:
+            known &= genes[EXPRESSION_KNOWN_COLUMN].astype("boolean").fillna(False).astype(bool)
         return pd.DataFrame({"expressed": genes.brain_expressed.where(known, False).astype(bool), "known": known})
 
     old, new = flags(before), flags(after)
@@ -106,9 +115,18 @@ def target_site_changes(entries_before: pd.DataFrame, entries_after: pd.DataFram
                        "brain_to_plasma_drugs": len({drug for drug, _, _ in to_plasma})}}
 
 
+def read_nodes(graph_directory: Path) -> pd.DataFrame:
+    """The node columns the counts read, with brain_expression_known when the graph has it (flag_changes)."""
+    import pyarrow.parquet as parquet
+
+    path = graph_directory / "nodes.parquet"
+    present = set(parquet.read_schema(path).names)
+    return pd.read_parquet(path, columns=NODE_COLUMNS + [EXPRESSION_KNOWN_COLUMN] * (EXPRESSION_KNOWN_COLUMN in present))
+
+
 def compare(before: Path, after: Path) -> dict:
-    nodes_before = pd.read_parquet(before / "nodes.parquet", columns=["node_id", "node_type", "gene_symbol", "brain_expressed"])
-    nodes_after = pd.read_parquet(after / "nodes.parquet", columns=["node_id", "node_type", "gene_symbol", "brain_expressed"])
+    nodes_before = read_nodes(before)
+    nodes_after = read_nodes(after)
     edges_before = pd.read_parquet(before / "edges.parquet", columns=["source_id", "target_id", "relation_type"])
     edges_after = pd.read_parquet(after / "edges.parquet", columns=["source_id", "target_id", "relation_type"])
     pores_before, catalysts_before, into_before = pores_and_catalysts(edges_before, nodes_before)
