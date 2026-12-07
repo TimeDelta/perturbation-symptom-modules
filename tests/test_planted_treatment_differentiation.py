@@ -1,11 +1,13 @@
 """Checks of experiments/run_planted_treatment_differentiation.py, the planted check of treatment differentiation by
 relief derived by route (b) of decision 9.131 (test 1 of the plan the owner approved on 5 December 2026).
 
-The check is only evidence about the method if its world, its relievers and its statistic are what the docstring
+The check is only evidence about the method if its world, its compounds and its statistic are what the docstring
 says: World 2's world with its own activation, symptoms in distinct sets, relievers that oppose one module's support
-at a dose that gives the module minus its half-way value, a negative control that opposes every module, a fitted
-head's drive that is the change of its activation logit, and a rank statistic whose null is every assignment of
-relievers to classes. Each is checked here on a small world (120 nodes); a smoke run of the script closes the file.
+at the first dose that gives the module minus its half-way value, a negative control built the same way on every
+module, the potency-varied and reversed-sign sets, the sign-blind derivation and the module-free reading, a fitted
+head's drive that is the change of its activation logit, agreement with the planted truth, and a rank statistic whose
+null is every assignment of relievers to classes. Each is checked here on a small world (120 nodes), the calibration
+also on the full-size worlds where it used to stop (seeds 5 and 8); a smoke run of the script closes the file.
 """
 from __future__ import annotations
 
@@ -21,26 +23,36 @@ from experiments.run_planted_growth_check import SOURCE_STREAM, PlantSettings, f
 from experiments.run_planted_module_readout_test import WorldSettings
 from experiments.run_planted_treatment_differentiation import (
     PRIMARY_READING,
+    RELIEVER_STREAM,
     TreatmentSettings,
+    agreement_with_truth,
     assignment_null,
+    calibrated_dose,
     compound_field,
+    control_drive_range,
     differentiation,
     every_module_relievers,
+    first_crossing_dose,
     head_drive,
     main,
+    module_free_relief,
     noisy_or,
     one_module_relievers,
+    opposing_pattern,
     planted_drive,
     planted_patient_relief,
     planted_value_of,
     pooled_differentiation,
+    potency_varied_relievers,
     rank_matrix,
+    reversed_sign_compounds,
+    sign_blind_relief,
     symptom_placement,
     treatment_world,
     unshared_members,
     world_two_activation,
 )
-from mechanistic_pathway_learning.models.derived_relief import construct_induction_weight, module_opposition
+from mechanistic_pathway_learning.models.derived_relief import construct_induction_weight, derived_relief, module_opposition
 
 SMALL_GRAPH = WorldSettings(num_nodes=120, num_test_perturbations=60)
 NUM_TRAINING = 80
@@ -116,6 +128,56 @@ def test_a_reliever_opposes_one_modules_unshared_members_at_the_dose_of_minus_it
     assert own_drive == pytest.approx(np.full(len(relievers), world.planted_bias), rel=1e-6)
 
 
+# a planted value of the dose that falls to -2 by dose 1e-4, rises to +6 at dose 1, then falls again: it crosses the
+# target -1 first at dose 1e-5 (falling), then at 10 ** -3.5 (rising) and at 10 ** (7 / 3) (falling)
+def non_monotone_value(doses: np.ndarray) -> np.ndarray:
+    u = np.log10(doses)
+    return np.select([u < -6, u < -4, u < 0], [np.zeros_like(u), -(u + 6), -2 + 2 * (u + 4)], 6 - 3 * u)
+
+
+def test_the_calibration_finds_the_first_crossing_of_a_non_monotone_value():
+    dose = first_crossing_dose(non_monotone_value, -1.0)
+    assert dose == pytest.approx(1e-5, rel=1e-9)
+    assert non_monotone_value(np.array([dose]))[0] <= -1.0
+    # the bisection over the whole range that ran until 7 December 2026 converges on the last falling crossing instead
+    low, high = math.log(1e-12), math.log(1e6)
+    for _ in range(80):
+        middle = 0.5 * (low + high)
+        low, high = (middle, high) if non_monotone_value(np.array([math.exp(middle)]))[0] > -1.0 else (low, middle)
+    assert math.exp(high) == pytest.approx(10 ** (7 / 3), rel=1e-6)
+
+
+def test_the_calibration_refuses_a_value_that_never_reaches_the_target_or_starts_there():
+    with pytest.raises(RuntimeError, match="does not reach"):
+        first_crossing_dose(lambda doses: -0.5 * np.ones_like(doses), -1.0)
+    with pytest.raises(RuntimeError, match="already at the target"):
+        first_crossing_dose(lambda doses: -2.0 * np.ones_like(doses), -1.0)
+
+
+def test_a_calibrated_dose_is_the_first_on_the_grid_to_reach_the_target(world):
+    stream = np.random.default_rng([world.seed, RELIEVER_STREAM])
+    members, signs = unshared_members(world)[0]
+    pattern = opposing_pattern(members, signs, 3, stream, SMALL_GRAPH.num_nodes)
+    dose = calibrated_dose(world, 0, pattern)
+    target = -world.planted_half_way[0]
+    below = np.geomspace(1e-12, dose, 200)[:-1]
+    assert planted_value_of(world, 0, dose * pattern[None])[0] == pytest.approx(target, rel=1e-6)
+    assert np.all(planted_value_of(world, 0, below[:, None] * pattern[None]) > target)
+
+
+@pytest.mark.parametrize("seed, kappa, build", [(5, 1.0, one_module_relievers), (8, 4.0, every_module_relievers)])
+def test_the_worlds_where_the_calibration_used_to_stop_now_run(seed, kappa, build):
+    """Until 7 December 2026 calibrated_dose refused a pattern whose planted value at the largest dose was above the
+    target, which stopped one_module_relievers at seed 5, kappa 1, and every_module_relievers at seed 8, kappa 4, on
+    the page's full-size worlds (600 nodes, 1000 training perturbations)."""
+    full = treatment_world(seed, kappa, 1000, WorldSettings(), PlantSettings(), TreatmentSettings())
+    relievers = build(full, TreatmentSettings())
+    assert relievers.shape == (8, WorldSettings().num_nodes) and np.all(np.isfinite(relievers))
+    if build is one_module_relievers:
+        values = [planted_value_of(full, k, relievers[k][None])[0] for k in range(8)]
+        assert values == pytest.approx(list(-full.planted_half_way), rel=1e-6)
+
+
 def test_every_negative_control_reliever_opposes_every_module_with_three_sources(world):
     relievers = every_module_relievers(world, TreatmentSettings())
     assert relievers.shape == (8, SMALL_GRAPH.num_nodes)
@@ -128,13 +190,84 @@ def test_every_negative_control_reliever_opposes_every_module_with_three_sources
 
 
 def test_the_negative_controls_drive_is_not_equal_across_modules(world):
-    """The docstring of every_module_relievers (corrected 5 December 2026): each module's sources are dosed to give that
-    module minus its half-way value alone, but summed with the other modules' sources they spill over, so a control
-    reliever's planted drive differs between modules, unlike a positive reliever's drive on its own module (beta)."""
-    scaled, reached = compound_field(world, every_module_relievers(world, TreatmentSettings()))[1:]
+    """The docstring of every_module_relievers (corrected 5 and 7 December 2026): each module's sources are dosed to give
+    that module minus its half-way value alone, but added to the other modules' sources they reach other modules, so a
+    control compound's planted drive differs between modules, unlike a positive reliever's drive on its own module
+    (beta). On this small world every control compound still lowers every module; on the page's worlds at kappa 4 some
+    raise one (the reading of 5 December 2026, section 4, fault 2)."""
+    control = every_module_relievers(world, TreatmentSettings())
+    scaled, reached = compound_field(world, control)[1:]
     drive_over_beta = planted_drive(world, scaled, reached) / world.planted_bias
-    assert np.all(drive_over_beta > 0), "every control reliever lowers every module"
+    assert np.all(drive_over_beta > 0), "every control compound lowers every module on this world"
     assert drive_over_beta.max() - drive_over_beta.min() > 0.1, "not one drive for every module"
+    measured = control_drive_range(world, control)
+    assert measured["min"] == pytest.approx((drive_over_beta * world.planted_bias).min())
+    assert measured["max"] == pytest.approx((drive_over_beta * world.planted_bias).max())
+    assert measured["each_module_alone"] == world.planted_bias and measured["sd_across_modules_mean"] > 0
+
+
+def test_the_potency_varied_set_is_each_reliever_times_a_factor_from_a_tenth_to_ten(world):
+    relievers = one_module_relievers(world, TreatmentSettings())
+    varied, factors = potency_varied_relievers(world, relievers, TreatmentSettings())
+    assert np.all((factors >= 0.1) & (factors <= 10.0)) and len(set(factors.round(12))) == 8
+    assert np.allclose(varied, factors[:, None] * relievers)
+    again, same = potency_varied_relievers(world, relievers, TreatmentSettings())
+    assert np.array_equal(factors, same) and np.array_equal(varied, again)  # one stream per world
+    wider = potency_varied_relievers(world, relievers, TreatmentSettings(potency_factor_span=100.0))[1]
+    assert np.allclose(np.log10(wider), 2 * np.log10(factors))  # the same uniform draw, scaled to the span
+
+
+def test_the_reversed_sign_compounds_are_the_relievers_negated_and_ranked_last_by_the_truth(world):
+    relievers = one_module_relievers(world, TreatmentSettings())
+    reversed_sign = reversed_sign_compounds(relievers)
+    assert np.array_equal(reversed_sign, -relievers)
+    drive = planted_drive(world, *compound_field(world, relievers)[1:])
+    reversed_drive = planted_drive(world, *compound_field(world, reversed_sign)[1:])
+    assert np.allclose(reversed_drive, -drive)  # the field is linear and the scaled response odd
+    links = 0.9 * world.placement
+    truth = planted_patient_relief(world, reversed_drive, links, 0.05)
+    assert np.all(np.diag(rank_matrix(truth)) == 8.0)
+    relief = derived_relief(drive, links, world.placement, np.full(12, 0.05))
+    assert np.allclose(derived_relief(reversed_drive, links, world.placement, np.full(12, 0.05)), -relief)
+
+
+def test_the_sign_blind_derivation_gives_a_compound_and_its_reversed_twin_the_same_relief():
+    drive = np.array([[-2.0, 0.0], [0.0, 3.0]])
+    links = np.array([[0.9, 0.0], [0.0, 0.9]])
+    constructs = np.array([[True, False], [False, True]])
+    leak = np.array([0.05, 0.05])
+    blind = sign_blind_relief(drive, links, constructs, leak)
+    assert np.allclose(blind, sign_blind_relief(-drive, links, constructs, leak))
+    assert np.allclose(blind, derived_relief(-np.abs(drive), links, constructs, leak))
+    as_built = derived_relief(drive, links, constructs, leak)
+    assert as_built[1, 1] < 0 < blind[1, 1]  # raising a module counts as relief once the sign is ignored
+    assert np.allclose(sign_blind_relief(drive, links, constructs, leak, ("mean_link", "logit")),
+                       derived_relief(-np.abs(drive), links, constructs, leak, "mean_link", "logit"))
+
+
+def test_the_module_free_reading_is_minus_the_cosine_weighted_centred_construct_labels():
+    training = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 2.0]])
+    labels = np.array([[1.0, 1.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, 0.0]])
+    constructs = np.array([[True, True, False], [False, False, True]])
+    compounds = np.array([[-3.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 1.0, 1.0]])
+    relief = module_free_relief(compounds, training, labels, constructs)
+    centred = labels - labels.mean(axis=0)
+    score = np.stack([centred[:, :2].mean(axis=1), centred[:, 2]], axis=1)  # [P, C]
+    cosine = np.array([[-1.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 1 / math.sqrt(2), 1 / math.sqrt(2)]])
+    assert relief == pytest.approx(-(cosine @ score).T)
+    assert relief[0, 0] > 0  # the opposite of the perturbation that induces construct 0 relieves it
+    assert np.all(relief[:, 1] == 0)  # a compound with no field has no relief
+
+
+def test_agreement_with_the_truth_is_the_mean_spearman_and_the_share_of_top_compounds():
+    truth = np.array([[3.0, 2.0, 1.0], [1.0, 2.0, 3.0], [0.0, 0.0, 0.0]])
+    relief = np.array([[3.0, 1.0, 2.0], [3.0, 2.0, 1.0], [1.0, 2.0, 3.0]])
+    record = agreement_with_truth(relief, truth)
+    assert record["classes_compared"] == 2  # the constant truth row is left out of the correlation
+    assert record["spearman"] == pytest.approx(np.mean([0.5, -1.0]))
+    assert record["top_agrees"] == pytest.approx(2 / 3)  # a tie in the truth counts every tied compound as its top
+    assert agreement_with_truth(truth[:2], truth[:2]) == {"spearman": 1.0, "classes_compared": 2, "top_agrees": 1.0}
+    assert agreement_with_truth(np.ones((2, 3)), truth[:2])["spearman"] is None
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -241,14 +374,27 @@ def test_a_tiny_run_writes_the_page_and_the_json(tmp_path):
     page = markdown.read_text()
     assert "do not edit by hand" in page.splitlines()[0]
     assert "Nothing here is measured on v5" in page
-    for heading in ("## The derivation", "What the run leaves out", "## Choices the session made",
-                    "## Differentiation, primary reading (joint/activation_fall)", "## Every reading", "## The induces fit",
-                    "### kappa 2, planted_patient, one_module_each", "### kappa 2, grown, every_module_equally"):
+    for heading in ("## The derivation", "## What test 1 is said to show", "## What the rows establish",
+                    "What the run leaves out", "## Ruled on 7 December 2026", "## Choices the session made",
+                    "## Differentiation, primary reading (joint/activation_fall)",
+                    "## Direction: relievers and reversed-sign compounds", "## Agreement with the planted truth",
+                    "## The negative control's planted drive", "## Every reading", "## The induces fit",
+                    "### kappa 2, planted_patient, one_module_each", "### kappa 2, grown, every_module_equally",
+                    "### kappa 2, module_free, reversed_sign", "### kappa 2, grown, potency_varied"):
         assert heading in page
+    assert "opposes every module equally" not in page
     record = json.loads(json_path.read_text())
     assert record["commit"] in record["stamp"] and record["date"] in record["stamp"]
     (run,) = record["runs"]
     assert [arm["arm"] for arm in run["arms"]] == ["planted", "true_modules", "grown"]
     assert set(run["arms"][0]["readings"]) == {"joint/activation_fall", "joint/logit", "mean_link/activation_fall", "mean_link/logit"}
     assert run["planted_patient"]["one_module_each"]["mean_rank"] == 1.0  # the planted truth holds in the positive world
-    assert len(record["pooled"]) == 2 * (1 + 3 * 4)
+    assert run["planted_patient"]["reversed_sign"]["mean_rank"] == 8.0  # and ranks each reversed-sign compound last
+    assert set(run["planted_patient"]) == set(run["module_free"]) == set(run["arms"][2]["sign_blind"]) == {
+        "one_module_each", "every_module_equally", "potency_varied", "reversed_sign"}
+    assert run["arms"][0]["sign_blind"]["reversed_sign"]["relief"] == run["arms"][0]["sign_blind"]["one_module_each"]["relief"]
+    assert run["planted_patient"]["one_module_each"]["agreement_with_truth"]["spearman"] == pytest.approx(1.0)
+    assert all(0.1 <= factor <= 10 for factor in run["potency_factors"])
+    assert run["negative_control_planted_drive"]["min"] <= run["negative_control_planted_drive"]["max"]
+    # 4 compound sets x (the planted truth, the module-free reading, 3 arms x 4 readings, 3 arms sign-blind)
+    assert len(record["pooled"]) == 4 * (1 + 1 + 3 * 4 + 3)

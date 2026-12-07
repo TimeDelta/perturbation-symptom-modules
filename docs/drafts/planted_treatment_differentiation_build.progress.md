@@ -135,3 +135,73 @@ Appended after each step.
   regenerated status page differs only by its stamp and a "Register defects: unregistered ..." line naming the same
   two pages; regenerated to check, then restored) and `test_the_file_index_is_current`. Left for the session that
   registers the pages and regenerates the index pages. No study-sheet stamp test fails.
+
+## 7 December 2026: the changes ruled on 7 December
+
+Engineering on any model; the numbers are reported, not interpreted. Worktree `.claude/worktrees/test1-1207`, local
+branch `test1-rulings-1207` from `6f9a41db` (where decision 9.162 records the owner's 7 December rulings on test 1:
+the paragraph "Test 1 was read on Fable on 5 December 2026"). Nothing pushed. What is to be built, from 9.162 and
+section 5 of `docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-05.md`: (1) a potency-varied
+reliever set (matched dose times a factor in 0.1 to 10) with agreement with the planted truth beside the own rank;
+(2) the module-free reading as a comparator; (3) reversed-sign compounds; (4) the sign-blind derivation as a
+deliberately broken one; (5) fault 1, `calibrated_dose` searching up from dose zero for the first crossing; (6) fault
+2, the negative control's description; (7) the page saying what its rows establish and what test 1 is said to show.
+Not ruled and not changed: the construct weighting, the opposition unit, the primary reading, the default seeds and
+couplings.
+
+### Step 7.1: read
+
+- Read row 9.162's paragraph of 7 December, sections 1.2 to 1.6, 3.1 to 3.3, 4 and 5 of the reading, and the probes
+  `world_probe.py` and `refused_pattern.py` (the potency draw there: factor 10 ** uniform(-1, 1) per reliever, one
+  stream per world; the module-free reading: minus the sum over training rows of cosine(compound's scaled field, the
+  row's) times the row's centred mean label over the construct; the sign-blind derivation: `derived_relief(-|drive|)`;
+  the reversed-sign compounds: minus the relievers' sources).
+- Next: implement in `experiments/run_planted_treatment_differentiation.py`; `derived_relief.py` needs no new option
+  (the sign-blind derivation passes `-|drive|` to it).
+
+### Step 7.2: the code (uncommitted)
+
+- `experiments/run_planted_treatment_differentiation.py`:
+  - fault 1: new `first_crossing_dose` (a log grid of 10 points per decade over [1e-12, 1e6], evaluated in one
+    call; the first grid step on which the value goes from above the target to at or below it is the bracket; 60
+    bisections on log t inside it); `calibrated_dose` now calls it, its docstring no longer states monotonicity and
+    says what the bisection over the whole range did until 7 December 2026.
+  - new compound sets in `RELIEVER_SETS`, appended after the two of 5 December so that their pooled nulls keep their
+    streams: `potency_varied` (`potency_varied_relievers`: factor 10 ** uniform(-1, 1) per reliever on the new
+    `POTENCY_STREAM` = 46,000; `TreatmentSettings.potency_factor_span` = 10) and `reversed_sign`
+    (`reversed_sign_compounds`).
+  - new rows: `module_free` (`module_free_relief`) and the sign-blind derivation (`sign_blind_relief`, key
+    `SIGN_BLIND`, primary reading, every arm and set); `agreement_with_truth` (mean Spearman over classes; share of
+    classes whose top compound is among the truth's top) on every row and set; `control_drive_range` recorded per
+    world as `negative_control_planted_drive`.
+  - fault 2: the module docstring, `every_module_relievers`' docstring, the CHOICES entry and the page's text on the
+    control rewritten (each module's three sources dosed to give beta alone; added, they reach other modules; the
+    null valid because compound d has no tie to class d); LEFT_OUT updated.
+  - item 7: page sections "What test 1 is said to show" (the 7 December wording of 9.162) and "What the rows
+    establish"; new tables "Direction", "Agreement with the planted truth", "The negative control's planted drive";
+    a "Ruled on 7 December 2026" list (also in the JSON as `ruled_on_7_december_2026`). The module docstring's first
+    paragraph now carries the ruled description of what test 1 shows.
+- Smoke run (seed 0, kappa 2, 120 nodes, 80 training, 5 epochs) writes the page: 11 s.
+- A scratch comparison of the old calibration (bisection over the whole range, copied from 6f9a41db) against the
+  new one on every pattern of seeds 0 to 4, 5 and 8 at both couplings is running.
+- Next: tests, then the comparison's result.
+
+### Step 7.3: does the chosen dose change at seeds 0 to 4? (7 December 2026)
+
+- Scratch script (not kept): for every pattern the run calibrates (8 relievers and 64 control patterns per world),
+  the dose by the old calibration (the bisection over [1e-12, 1e6] of commit 6f9a41db, 80 steps) against the new
+  one, at seeds 0 to 4, 5 and 8, kappa 1 and 4, 1000 training perturbations, 600 nodes. Measured on synthetic worlds
+  only. 16 min.
+- Printed: at every world of seeds 0 to 4 and both couplings, the largest relative difference between the two doses
+  is 0.0 (the same floating-point dose for all 72 patterns of each world), so no reliever's or control pattern's dose
+  changes and no number of the page's cells of 5 December can move through the calibration. The old calibration
+  refuses one pattern at seed 5, kappa 1 (`one_module_each`, module 0) and one at seed 8, kappa 4
+  (`every_module_equally`, compound 5, module 0); the new one calibrates both. Seed 5 kappa 4 and seed 8 kappa 1:
+  no refusal and no difference.
+- Tests: `tests/test_planted_treatment_differentiation.py` extended (first crossing of a non-monotone value against
+  the old bisection, which converges on the last falling crossing; refusals; the calibrated dose is the first on a
+  fine grid below it; seeds 5 and 8 at full size no longer raise; the control's drive range; the potency-varied set;
+  the reversed-sign set; the sign-blind derivation; the module-free reading; agreement with the truth; the tiny run's
+  new sections and JSON keys). 27 passed in 127 s (the two full-size worlds take 18 s and 62 s, while the comparison
+  ran beside them). ruff: all checks passed.
+- Next: `tests/test_derived_relief.py` and `tests/test_documentation_process.py`; commit the code; run the script.
