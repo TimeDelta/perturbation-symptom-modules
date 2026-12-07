@@ -6,7 +6,8 @@ beside it with the coverage of the gene and reaction blocks and the values of a 
 
 The class columns are the brain classes of decision 9.155 (graph/siletti_cluster_classes.brain_cell_class_table): the
 17 classes of HPA's cluster types, purkinje_neuron among them as the class 9.155 (13) rules, which needs the atlas
-aggregate (--siletti-aggregate; without it the Purkinje column is left out and the summary says so). The table stored
+aggregate (--siletti-aggregate) and, for the scale of its atlas half, HPA's per-cluster file (--hpa-brain-cluster;
+9.155 (15)); without either the Purkinje column is left out and the summary says so. The table stored
 beside purkinje_neuron is written beside the output (<output>.purkinje_neuron.parquet) and its summary goes in the JSON.
 The classes taken from the atlas alone (serotonergic, medial habenula, the three cholinergic ones) and the peripheral
 classes are not descriptor columns; they are cell-class weights only (experiments/build_cell_class_weights.py), as the
@@ -29,7 +30,8 @@ import pandas as pd
 from mechanistic_pathway_learning.graph.brain_expression_descriptors import (
     brain_expression_blocks, gene_node_ensembl_ids, gtex_brain_and_other_maximum, hpa_region_table, read_zipped_table,
     unambiguous_symbol_to_ensembl)
-from mechanistic_pathway_learning.graph.siletti_cluster_classes import DEFAULT_SILETTI_AGGREGATE_PATH, PURKINJE_CLASS, brain_cell_class_table
+from mechanistic_pathway_learning.graph.siletti_cluster_classes import (
+    DEFAULT_HPA_BRAIN_CLUSTER_PATH, DEFAULT_SILETTI_AGGREGATE_PATH, PURKINJE_CLASS, brain_cell_class_table, read_hpa_normalisation)
 
 ANCHOR_GENES = ["PAH", "OTC", "CPS1", "GCH1", "TH", "DDC", "DBH", "MAOA", "COMT", "SLC6A3", "SLC18A2", "GAD1", "ALDH5A1",
                 "ATP1A3", "SLC12A5"]
@@ -47,12 +49,17 @@ def main() -> None:
     parser.add_argument("--siletti-aggregate", type=Path, default=DEFAULT_SILETTI_AGGREGATE_PATH,
                         help="the adult human brain atlas's genes x clusters aggregate: the 31 nuclei of cluster 314 that purkinje_neuron "
                              "takes beside HPA's 11 (decision 9.155 (13)); an absent path leaves the Purkinje column out")
+    parser.add_argument("--hpa-brain-cluster", type=Path, default=DEFAULT_HPA_BRAIN_CLUSTER_PATH,
+                        help="HPA's per-cluster file of version 26.0: HPA's own normalisation, which puts purkinje_neuron's atlas half on "
+                             "HPA's scale (decision 9.155 (15)); an absent path leaves the Purkinje column out")
     parser.add_argument("--output", type=Path, default=Path("data/processed/node_descriptors/slice_descriptors_brain_expression.parquet"))
     arguments = parser.parse_args()
 
     nodes = pd.read_parquet(arguments.graph_dir / "nodes.parquet")
     region_table = read_zipped_table(arguments.hpa_region)
-    cell_class_table, purkinje_stored, class_summary = brain_cell_class_table(read_zipped_table(arguments.hpa_cluster_type), arguments.siletti_aggregate)
+    hpa_normalisation = read_hpa_normalisation(arguments.hpa_brain_cluster) if arguments.siletti_aggregate.exists() else None
+    cell_class_table, purkinje_stored, class_summary = brain_cell_class_table(read_zipped_table(arguments.hpa_cluster_type), arguments.siletti_aggregate,
+                                                                              hpa_normalisation)
     gene_expression = pd.concat([
         gtex_brain_and_other_maximum(arguments.gtex),
         hpa_region_table(region_table),

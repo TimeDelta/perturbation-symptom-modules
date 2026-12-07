@@ -6,7 +6,8 @@ with the build's own readers.
 The fetch function is taken from the script itself and run by bash against file:// addresses, so the test exercises
 the code the script runs rather than a copy of it. Since 4 December 2026 the 48 cluster types of the pinned release take
 a class or none (decision 9.155), so the release reads, and the check also names a missing ruled type and a Purkinje type
-whose reads cannot be recovered.
+whose reads cannot be recovered. Since 7 December 2026 it also reads HPA's per-cluster file, a build input under
+decision 9.155 (15), with the class builders' own reader.
 """
 import hashlib
 import re
@@ -18,7 +19,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from experiments.check_hpa_downloads import problems_reading_hpa_downloads
+from experiments.check_hpa_downloads import problems_reading_hpa_brain_clusters, problems_reading_hpa_downloads
 from mechanistic_pathway_learning.graph.brain_expression_descriptors import CELL_CLASS_OF_CLUSTER_TYPE, CLUSTER_TYPES_IN_NO_CLASS
 from mechanistic_pathway_learning.graph.siletti_cluster_classes import PURKINJE_CLUSTER_TYPE
 
@@ -157,3 +158,29 @@ def test_the_script_runs_the_check_with_no_flag():
     assert check_line.rstrip().endswith('--cluster-type-table "$hpa_cluster_type_table_path"; then')
     assert "hpa_check_dopaminergic_reference_flag" not in FETCH_SCRIPT_TEXT
     assert "--with-dopaminergic-reference" not in (REPOSITORY_ROOT / "experiments" / "check_hpa_downloads.py").read_text().split('"""')[2]
+
+
+def test_the_script_fetches_hpas_per_cluster_file_and_checks_it():
+    """9.155 (15): HPA's per-cluster file of version 26.0 is pinned by SHA-256 and read by the class builders' reader
+    right after it is fetched, so a later release is reported UNREADABLE at fetch time."""
+    fetch_line = FETCH_SCRIPT_TEXT.index('fetch "$hpa_brain_cluster_table_path" "https://www.proteinatlas.org/download/tsv/rna_single_nuclei_brain_cluster.tsv.zip" '
+                                         '6bf4803512ab8cd39d851b11e938ff2d9bc16ca2f1e9b9934968b6dba4bbc1d6')
+    check_line = FETCH_SCRIPT_TEXT.index('experiments/check_hpa_downloads.py --brain-cluster-table "$hpa_brain_cluster_table_path"')
+    unreadable_row = FETCH_SCRIPT_TEXT.index("UNREADABLE\\n' \"$hpa_brain_cluster_table_path\"")
+    assert fetch_line < check_line < unreadable_row
+
+
+def test_the_per_cluster_check_names_what_the_reader_refuses(tmp_path):
+    other_release = tmp_path / "rna_single_nuclei_brain_cluster.tsv.zip"
+    with zipfile.ZipFile(other_release, "w") as archive:
+        archive.writestr("rna_single_nuclei_brain_cluster.tsv", "Gene\tGene name\tBrain region\tCluster\tCell type\tRead count\tnCPM\n")
+    problems = problems_reading_hpa_brain_clusters(other_release)
+    assert len(problems) == 1 and "not HPA version 26.0's" in problems[0]
+    assert problems_reading_hpa_brain_clusters(tmp_path / "absent.zip") == [f"{tmp_path / 'absent.zip'}: absent"]
+    environment = {"PYTHONPATH": ".", "PATH": "/usr/bin:/bin:/usr/local/bin"}
+    completed = subprocess.run([sys.executable, "experiments/check_hpa_downloads.py", "--brain-cluster-table", str(other_release)],
+                               cwd=REPOSITORY_ROOT, env=environment, capture_output=True, text=True)
+    assert completed.returncode == 1 and f"UNREADABLE {other_release}: ValueError" in completed.stderr
+    completed = subprocess.run([sys.executable, "experiments/check_hpa_downloads.py", "--region-table", str(other_release)],
+                               cwd=REPOSITORY_ROOT, env=environment, capture_output=True, text=True)
+    assert completed.returncode == 2 and "go together" in completed.stderr
