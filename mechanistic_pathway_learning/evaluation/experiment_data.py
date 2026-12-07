@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from mechanistic_pathway_learning.evidence.allele_mechanisms import GAIN_OF_FUNCTION_SUFFIX, gene_of_perturbation
 from mechanistic_pathway_learning.evidence.combined_perturbations import (
     COMBINATION_PERTURBATION_TYPE,
     PARTS_COLUMN,
@@ -409,6 +410,93 @@ def rows_of_label_grades(table: pd.DataFrame, label_grades: tuple[str, ...] | No
     return table[table.grade.isin(label_grades)]
 
 
+def gene_seed_of_perturbation_id(perturbation_id: str) -> tuple[str, float, str] | None:
+    """(gene, sign, label) of a gene or allele perturbation id as the assembler seeds it (evidence/allele_mechanisms.py,
+    allele_of): a bare gene, a loss of function or an untyped allele, -1 on the gene; "<gene>|gain_of_function", a
+    hypermorph, +1 on the gene. None for any other allele id: a neomorph is seeded on the targets of its curated
+    mechanism edges (configs/neomorphic_alleles.csv), which only the assembler reads."""
+    perturbation_id = str(perturbation_id)
+    if "|" not in perturbation_id:
+        return perturbation_id, -1.0, perturbation_id
+    if perturbation_id.endswith(GAIN_OF_FUNCTION_SUFFIX) and perturbation_id.count("|") == 1:
+        gene = gene_of_perturbation(perturbation_id)
+        return gene, 1.0, f"{gene} (gain of function)"
+    return None
+
+
+NEGATIVES_ONLY_NOT_ENTERED = ("compound_not_in_the_evidence_table", "allele_without_a_record_not_seeded_here", "gene_not_in_the_graph")
+
+
+def perturbations_with_evidenced_negatives_alone(selection: pd.DataFrame, records: pd.DataFrame, in_the_table: set[str], columns: set[str],
+                                                 nodes: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, list[str]]]:
+    """The perturbations that enter the perturbation set with their evidenced negatives alone (decision 9.92; the owner,
+    7 December 2026, asked whether the evidenced negatives of a perturbation with no label-grade positive are used:
+    "D36 option b", "Yes. It is added with its negatives alone").
+
+    A candidate is the perturbation of a counts_as_negative row of selection that names its evidenced_negative_source,
+    whose symptom is one of columns and which is not in_the_table (the perturbations with a positive of a label grade).
+    It is seeded, labelled and grouped as the assembler wrote it:
+
+      - from its own rows of records, the whole evidence table before any relation, grade or report filter, when the
+        table holds any (a grade C record, a record with no positive report, a record of another relation);
+      - otherwise, for a gene or an allele whose gene is a gene node of the graph, as the assembler seeds a monogenic
+        report (gene_seed_of_perturbation_id), its leakage group its gene (decision 9.54) and its disease cluster the one
+        records give the gene's other alleles, else the assembler's "cluster:<gene>" for a gene no report links to a
+        disease.
+
+    Nothing else enters, and each such perturbation is returned by reason (NEGATIVES_ONLY_NOT_ENTERED): a compound with
+    no row of the table, since a compound is in the table only when the admission rules admit it (group N of the ATC code,
+    or registered rule 14, items 14 and 31 of docs/preregistration.md), which this rule does not widen; an allele with no
+    row that is neither a bare gene nor a gain of function (a neomorph); and a gene that is not a gene node of the graph.
+
+    Returns one row per perturbation entered, with the columns the loader reads (perturbation_id, perturbation_type,
+    perturbation_label, group_id, disease_cluster_id, in_metabolic_layer, perturbation_nodes, PARTS_COLUMN and
+    seeded_from: "evidence table" or "graph gene node"), and the perturbations not entered by reason."""
+    not_entered: dict[str, list[str]] = {reason: [] for reason in NEGATIVES_ONLY_NOT_ENTERED}
+    row_columns = ["perturbation_id", "perturbation_type", "perturbation_label", "group_id", "disease_cluster_id", "in_metabolic_layer",
+                   "perturbation_nodes", PARTS_COLUMN, "seeded_from"]
+    if not {"counts_as_negative", "evidenced_negative_source"} <= set(selection.columns):
+        return pd.DataFrame(columns=row_columns), not_entered
+    named = selection[selection.counts_as_negative.fillna(False).astype(bool) & (selection.evidenced_negative_source.fillna("").astype(str) != "")]
+    named = named[named.symptom.isin(columns) & ~named.perturbation_id.isin(in_the_table)]
+    if not len(named):
+        return pd.DataFrame(columns=row_columns), not_entered
+    type_of = dict(zip(named.perturbation_id, named.perturbation_type)) if "perturbation_type" in named.columns else {}
+    genes = nodes[nodes.node_type == "gene"] if "gene_symbol" in nodes.columns else nodes.iloc[0:0]
+    gene_node = {str(symbol): node_id for symbol, node_id in zip(genes.gene_symbol, genes.node_id) if isinstance(symbol, str) and symbol}
+    metabolic_gene_nodes = set(genes.node_id[genes.in_metabolic_layer.astype("boolean").fillna(False).astype(bool)]) if "in_metabolic_layer" in genes.columns else set()
+    gene_rows = records[records.perturbation_type == "gene"] if len(records) else records
+    # a table written before disease clusters existed groups every gene by itself, as the loader reads it (group_id)
+    has_clusters = "disease_cluster_id" in records.columns
+    cluster_of_gene = {} if not has_clusters else {
+        gene_of_perturbation(perturbation_id): cluster for perturbation_id, cluster in zip(gene_rows.perturbation_id, gene_rows.disease_cluster_id) if isinstance(cluster, str) and cluster}
+    rows = []
+    for perturbation_id in sorted(set(named.perturbation_id)):
+        own = records[records.perturbation_id == perturbation_id]
+        if len(own):
+            first = own.iloc[0]
+            rows.append({"perturbation_id": perturbation_id, "perturbation_type": first.perturbation_type, "perturbation_label": first.perturbation_label,
+                         "group_id": first.group_id, "disease_cluster_id": first.get("disease_cluster_id", first.group_id),
+                         "in_metabolic_layer": bool(first.in_metabolic_layer), "perturbation_nodes": first.perturbation_nodes,
+                         PARTS_COLUMN: first[PARTS_COLUMN] if isinstance(first.get(PARTS_COLUMN), str) else "", "seeded_from": "evidence table"})
+            continue
+        if type_of.get(perturbation_id, "gene") != "gene":
+            not_entered["compound_not_in_the_evidence_table"].append(perturbation_id)
+            continue
+        seed = gene_seed_of_perturbation_id(perturbation_id)
+        if seed is None:
+            not_entered["allele_without_a_record_not_seeded_here"].append(perturbation_id)
+            continue
+        gene, sign, label = seed
+        if gene not in gene_node:
+            not_entered["gene_not_in_the_graph"].append(perturbation_id)
+            continue
+        rows.append({"perturbation_id": perturbation_id, "perturbation_type": "gene", "perturbation_label": label, "group_id": gene,
+                     "disease_cluster_id": cluster_of_gene.get(gene, "cluster:" + gene) if has_clusters else gene, "in_metabolic_layer": gene_node[gene] in metabolic_gene_nodes,
+                     "perturbation_nodes": json.dumps([[gene_node[gene], sign, 1.0]]), PARTS_COLUMN: "", "seeded_from": "graph gene node"})
+    return pd.DataFrame(rows, columns=row_columns), not_entered
+
+
 def drop_entry_nodes(nodes: pd.DataFrame, edges: pd.DataFrame, relation_types: list[str]) -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     """The graph without what the drug-entry build added: the source graph the entry nodes were added to.
 
@@ -474,7 +562,8 @@ def evidence_with_combinations(evidence: pd.DataFrame, combined_perturbations: P
 
 
 def load_experiment_data(graph_directory: Path, evidence_directory: Path, relation: str = "induces", symptoms: list[str] | None = None, metabolic_layer_only: bool = False, group_by: str = "gene", label_grades: tuple[str, ...] | None = DEFAULT_LABEL_GRADES,
-                         label_selection: Path | None = None, drug_entry: str = "targets", combined_perturbations: Path | None = None) -> ExperimentData:
+                         label_selection: Path | None = None, drug_entry: str = "targets", combined_perturbations: Path | None = None,
+                         enter_with_evidenced_negatives_alone: bool = True) -> ExperimentData:
     """group_by selects the leakage group for the grouped split: "gene" (the gene itself; drugs by dominant
     target), "disease_cluster" (genes sharing a disease entry in HPO are held out together) or "disease_cluster_and_targets"
     (disease clusters with each drug joined to the genes it targets and to the drugs sharing a target: merge_drugs_with_their_targets). label_grades restricts
@@ -494,7 +583,17 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
     pair (experiments/run_main_model.py --placebo-negative-weight). A counts_as_negative row that names its
     evidenced_negative_source (decision 9.92: Phenopacket Store exclusions, the statin-placebo meta-analysis) may also
     land on an unlabelled pair: the pair stays outcome 0 and labelled and is marked in evidenced_negative and
-    evidenced_negative_source. The selection's per-pair strength columns become the matrices of
+    evidenced_negative_source. Such a row also brings in a perturbation with no positive of a label grade (decision 9.92,
+    ruled by the owner on 7 December 2026: "Yes. It is added with its negatives alone"): the perturbation enters the
+    perturbation set with its evidenced negatives as its only labels, a pair whose only evidence is grade C masked by
+    the selection's masks_a_negative rows as on any perturbation and every other pair of it unlabelled.
+    perturbations_with_evidenced_negatives_alone says from what such a perturbation is seeded and grouped, and what
+    stays out: a compound the evidence table does not hold, since only the admission rules put a compound there. The
+    summary lists the perturbations entered (perturbations_entered_with_evidenced_negatives_alone) and those left out by
+    reason; evidenced_negative_rows_whose_pair_is_not_in_the_table counts the rows placed nowhere, whose perturbation did
+    not enter or whose symptom is not a column. enter_with_evidenced_negatives_alone False is the loader before
+    7 December 2026, which placed such a row only on a perturbation with a positive of a label grade; it is kept for
+    comparisons, and a run takes the default. The selection's per-pair strength columns become the matrices of
     EVIDENCED_NEGATIVE_ARRAYS (NaN where a pair has none). They are exposed and nothing reads them yet: no n becomes
     evidenced_negative_power (None on every load), so the positive-unlabelled likelihood weighs these negatives by the
     placebo weight file or --placebo-negative-weight (decisions 9.90 and 9.92, both open).
@@ -529,8 +628,8 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
     node_ids = list(nodes.node_id)
     node_index = {node_id: index for index, node_id in enumerate(node_ids)}
     relation_index = {name: index for index, name in enumerate(relation_types)}
-    evidence = pd.read_parquet(evidence_directory / "evidence_records.parquet")
-    evidence = evidence[evidence.relation == relation]
+    all_records = pd.read_parquet(evidence_directory / "evidence_records.parquet")  # every row, also those that seed a perturbation entering with its evidenced negatives alone
+    evidence = all_records[all_records.relation == relation]
     if "positive_report_count" in evidence.columns:  # tables written before reports existed have no such column and every row is a positive claim
         evidence = evidence[evidence.positive_report_count > 0]
     if label_grades is not None and set(label_grades) & set(SOFT_PRIOR_ONLY_GRADES):
@@ -548,7 +647,15 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
         symptoms = sorted(evidence.symptom.unique())
     symptom_index = {symptom: index for index, symptom in enumerate(symptoms)}
     evidence = evidence[evidence.symptom.isin(symptom_index)]
-    perturbation_ids = sorted(evidence.perturbation_id.unique())
+    selection = pd.read_parquet(label_selection) if label_selection is not None else None
+    # Decision 9.92, ruled 7 December 2026: a perturbation with no positive of a label grade enters with its evidenced
+    # negatives alone; perturbations_with_evidenced_negatives_alone says from what it is seeded and what stays out.
+    negatives_only, negatives_only_not_entered = None, {}
+    if selection is not None and enter_with_evidenced_negatives_alone:
+        negatives_only, negatives_only_not_entered = perturbations_with_evidenced_negatives_alone(selection, all_records, set(evidence.perturbation_id), set(symptom_index), nodes)
+        if metabolic_layer_only:
+            negatives_only = negatives_only[negatives_only.in_metabolic_layer == True]  # noqa: E712
+    perturbation_ids = sorted(set(evidence.perturbation_id) | (set() if negatives_only is None else set(negatives_only.perturbation_id)))
     perturbation_position = {perturbation_id: index for index, perturbation_id in enumerate(perturbation_ids)}
     outcomes = np.zeros((len(perturbation_ids), len(symptoms)))
     weights = np.zeros_like(outcomes)
@@ -561,20 +668,11 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
     labels, types, groups, seeds, signs, magnitudes, metabolic = {}, {}, {}, {}, {}, {}, {}
     parts = {}  # perturbation id -> its parts (one for a single perturbation; evidence/combined_perturbations.py)
     seed_parts = {}  # perturbation id -> the part index of each of its seeds
-    group_seeds = {}  # the seeds the leakage groups are built from: the evidence's own gene nodes, also on a split graph
+    group_seeds = {}  # the seeds the leakage groups are built from: the evidence's own gene nodes (or, for a perturbation entering with its evidenced negatives alone and no row, its gene node), also on a split graph
     target_seeds = {}  # the seeds without entry nodes; the degrees are read from these under either drug_entry
-    for row in evidence.itertuples(index=False):
-        position = perturbation_position[row.perturbation_id]
-        outcomes[position, symptom_index[row.symptom]] = 1.0
-        weights[position, symptom_index[row.symptom]] = max(weights[position, symptom_index[row.symptom]], float(row.weight))
-        if has_frequency_column and row.label_frequency is not None and not (isinstance(row.label_frequency, float) and np.isnan(row.label_frequency)):
-            frequencies[position, symptom_index[row.symptom]] = np.nanmax([frequencies[position, symptom_index[row.symptom]], float(row.label_frequency)])
-        if has_date_column and isinstance(row.evidence_date, str) and row.evidence_date:
-            ordinal = date.fromisoformat(row.evidence_date).toordinal()
-            current = evidence_dates[position, symptom_index[row.symptom]]
-            evidence_dates[position, symptom_index[row.symptom]] = ordinal if current == 0 else min(current, ordinal)
-            if has_date_source_column and (current == 0 or ordinal <= current):
-                evidence_date_is_publication[position, symptom_index[row.symptom]] = str(row.evidence_date_source) == "publication"
+
+    def register(row) -> None:
+        """A perturbation's label, kind, leakage group and layer from one of its rows, and its seeds from its first."""
         labels[row.perturbation_id] = row.perturbation_label
         types[row.perturbation_id] = row.perturbation_type
         groups[row.perturbation_id] = getattr(row, group_column)
@@ -602,10 +700,24 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
             seeds[row.perturbation_id] = np.array([node_index[node_id] for node_id, _, _ in seed_triples], dtype=int)
             signs[row.perturbation_id] = np.array([sign for _, sign, _ in seed_triples])
             magnitudes[row.perturbation_id] = np.array([magnitude for _, _, magnitude in seed_triples])
+    for row in evidence.itertuples(index=False):
+        position = perturbation_position[row.perturbation_id]
+        outcomes[position, symptom_index[row.symptom]] = 1.0
+        weights[position, symptom_index[row.symptom]] = max(weights[position, symptom_index[row.symptom]], float(row.weight))
+        if has_frequency_column and row.label_frequency is not None and not (isinstance(row.label_frequency, float) and np.isnan(row.label_frequency)):
+            frequencies[position, symptom_index[row.symptom]] = np.nanmax([frequencies[position, symptom_index[row.symptom]], float(row.label_frequency)])
+        if has_date_column and isinstance(row.evidence_date, str) and row.evidence_date:
+            ordinal = date.fromisoformat(row.evidence_date).toordinal()
+            current = evidence_dates[position, symptom_index[row.symptom]]
+            evidence_dates[position, symptom_index[row.symptom]] = ordinal if current == 0 else min(current, ordinal)
+            if has_date_source_column and (current == 0 or ordinal <= current):
+                evidence_date_is_publication[position, symptom_index[row.symptom]] = str(row.evidence_date_source) == "publication"
+        register(row)
+    for row in ([] if negatives_only is None else negatives_only.itertuples(index=False)):  # no positive: every outcome stays 0
+        register(row)
     label_mask, label_selection_summary = None, None
     evidenced_negative_source, strength_matrices = None, {}
-    if label_selection is not None:
-        selection = pd.read_parquet(label_selection)
+    if selection is not None:
         label_mask = np.ones_like(outcomes, dtype=bool)
         masked_for_soft_evidence = np.zeros_like(outcomes, dtype=bool)
         perturbation_row = {perturbation_id: index for index, perturbation_id in enumerate(perturbation_ids)}
@@ -615,8 +727,9 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
         set_aside = selection[~selection.keep.astype(bool) & ~masks_a_negative & ~counts_as_negative]
         masked, not_positive, masked_negatives, relabelled_as_negative = 0, 0, 0, 0
         # A row naming its source (decision 9.92: Phenopacket Store exclusions, the statin-placebo meta-analysis) may also
-        # land on an unlabelled pair, which then stays outcome 0 and labelled and is marked an evidenced negative. A
-        # never-above-placebo row names none and, as before, counts only on a positive.
+        # land on an unlabelled pair, which then stays outcome 0 and labelled and is marked an evidenced negative; every
+        # pair of a perturbation that entered with its evidenced negatives alone is such a pair. A never-above-placebo row
+        # names none and, as before, counts only on a positive.
         named_source = (selection.evidenced_negative_source.fillna("").astype(str) if "evidenced_negative_source" in selection.columns
                         else pd.Series("", index=selection.index))
         evidenced_negative_source = np.full(outcomes.shape, "", dtype=object)
@@ -679,6 +792,10 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
         if named_source.astype(bool).any():  # recorded only for a selection with a decision 9.92 source, so others keep their summary
             label_selection_summary["unlabelled_pairs_made_evidenced_negatives"] = unlabelled_made_negative
             label_selection_summary["evidenced_negative_rows_whose_pair_is_not_in_the_table"] = named_rows_not_placed
+            if negatives_only is not None:  # absent under enter_with_evidenced_negatives_alone False, whose summary is the earlier one
+                label_selection_summary["perturbations_entered_with_evidenced_negatives_alone"] = sorted(negatives_only.perturbation_id)
+                label_selection_summary["of_them_seeded_from_a_graph_gene_node"] = sorted(negatives_only.perturbation_id[negatives_only.seeded_from == "graph gene node"])
+                label_selection_summary["perturbations_with_evidenced_negatives_not_entered"] = {reason: sorted(ids) for reason, ids in negatives_only_not_entered.items() if ids}
             label_selection_summary["evidenced_negatives_by_source"] = {str(source): int(count) for source, count in
                                                                         zip(*np.unique(evidenced_negative_source[evidenced_negative_source != ""].astype(str), return_counts=True))}
         else:
