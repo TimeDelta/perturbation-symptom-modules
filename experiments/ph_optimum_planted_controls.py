@@ -77,9 +77,11 @@ logit -3 and leaks at logit -4, the package's defaults (see untrained_head for w
 Control 2 (run_control2). The untrained model at a seed: centres at r_p, r_p + 1 or r_p - 1, where r_p is the protein's
 resting pH (the mean of its compartments' values for a protein in several), and widths 1.5. Per protein: the norm of
 the outputs' Jacobian (every perturbation's every symptom probability) in c_p and in s_p, by forward-mode
-differentiation; the numerical rank of the two columns, and of the two columns beside the head-gate columns of the
-reaction nodes the protein's weight sits on, after scaling each column to unit norm, counting singular values above
-RANK_TOLERANCE; the largest output change when c_p is replaced by its mirror about the resting value of each of its
+differentiation where the fixed point is an exact solve and by the implicit function theorem where it is iterated; the
+numerical rank of the two columns, and of the two columns beside the head-gate columns of the reaction nodes the
+protein's weight sits on, and beside those and the gate columns of the protein's own node (which span an edge-attached
+static weight's effect, as the reactions' gates span a node-attached one's), after scaling each column to unit norm,
+counting singular values above RANK_TOLERANCE; the largest output change when c_p is replaced by its mirror about the resting value of each of its
 compartments, the smallest of those (a protein whose outputs one mirror leaves unchanged cannot be told from its
 mirror); and how many perturbations move some output by more than MOVED_THRESHOLDS per pH unit of c_p. Reported by
 group (one, two, three or more distinct resting values), by arm and by seed, with the untrained head (the brief's) and
@@ -738,6 +740,12 @@ def control2_configuration(world: World, layout: Layout, arm: Arm, head: dict, s
         pair_rank, pair_ratio = numerical_rank(pair)
         gate_rank, _ = numerical_rank(gates)
         joint_rank, _ = numerical_rank(np.concatenate([pair, gates], axis=1))
+        # the gates of the protein's own node beside those of its reactions: with the deviation inert, a weight on the
+        # catalysis edge changes every field by a fixed vector times the protein's field, which the protein node's gates
+        # span and its reactions' gates need not (the node-attached weight scales the reaction's own field instead)
+        with_protein = np.concatenate([gates, gate_columns(head, field, probability, activation, [int(world.enzyme_node[protein])])], axis=1)
+        with_protein_rank, _ = numerical_rank(with_protein)
+        joint_with_protein_rank, _ = numerical_rank(np.concatenate([pair, with_protein], axis=1))
         mirror_changes, mirror_unconverged = [], 0
         with torch.no_grad():
             for k in world.enzyme_compartments[protein]:
@@ -752,7 +760,8 @@ def control2_configuration(world: World, layout: Layout, arm: Arm, head: dict, s
                         "compartments": [COMPARTMENTS[k] for k in world.enzyme_compartments[protein]],
                         "norm_centre": float(np.linalg.norm(pair[:, 0])), "norm_width": float(np.linalg.norm(pair[:, 1])),
                         "pair_rank": pair_rank, "pair_singular_ratio": pair_ratio, "gate_rank": gate_rank,
-                        "pair_rank_beyond_gates": joint_rank - gate_rank, "mirror_change": min(mirror_changes),
+                        "pair_rank_beyond_gates": joint_rank - gate_rank,
+                        "pair_rank_beyond_gates_with_protein_node": joint_with_protein_rank - with_protein_rank, "mirror_change": min(mirror_changes),
                         "mirror_change_by_compartment": mirror_changes, "mirror_unconverged_perturbations": mirror_unconverged,
                         **{f"perturbations_moved_above_{threshold:g}": int((per_perturbation > threshold).sum()) for threshold in MOVED_THRESHOLDS}})
     return {"arm": arm.name, "seed_offset": seed_offset, "perturbations_read": int(len(rows)), "iterations": int(everything["column_iterations"][rows].max()),
@@ -776,6 +785,7 @@ def control2_aggregate(records: list[dict]) -> dict:
                       "share_mirror_blind": float(np.mean(mirror_blind)), "median_mirror_change": float(np.median(pick("mirror_change"))),
                       "share_rank_at_most_1_or_mirror_blind": float(np.mean((rank <= 1) | mirror_blind)),
                       "share_pair_inside_gate_span": float(np.mean(pick("pair_rank_beyond_gates") == 0)),
+                      "share_pair_inside_gate_span_with_protein_node": float(np.mean(pick("pair_rank_beyond_gates_with_protein_node") == 0)),
                       **{f"median_perturbations_moved_above_{threshold:g}": float(np.median(pick(f"perturbations_moved_above_{threshold:g}")))
                          for threshold in MOVED_THRESHOLDS}}
     return out
@@ -1087,8 +1097,8 @@ def summarise_control2(data: dict) -> list[str]:
             lines += ["", f"Control 2, {head} head, seed c = r_p {offset:+g}, s = 1.5 (means over world seeds "
                       f"{sorted({c['world_seed'] for c in configurations})})", "",
                       "| arm | group | proteins | median norm dP/dc | median norm dP/ds | rank 0 | rank 1 | rank 2 | median sigma2/sigma1 | mirror-blind "
-                      "| median largest mirror change | rank <= 1 or mirror-blind | pair inside gate span | median perturbations moved (> 1e-6 / > 1e-4) "
-                      "| unsettled perturbations left out (largest over seeds) | seconds |",
+                      "| median largest mirror change | rank <= 1 or mirror-blind | pair inside gate span: reactions / reactions and protein "
+                      "| median perturbations moved (> 1e-6 / > 1e-4) | unsettled perturbations left out (largest over seeds) | seconds |",
                       "|" + "---|" * 16]
             for arm in ARMS:
                 chosen = [c for c in configurations if c["head"] == head and c["seed_offset"] == offset and c["arm"] == arm.name]
@@ -1101,6 +1111,7 @@ def summarise_control2(data: dict) -> list[str]:
                                  f"| {number(get('share_pair_rank_0'), 2)} | {number(get('share_pair_rank_1'), 2)} | {number(get('share_pair_rank_2'), 2)} "
                                  f"| {number(get('median_pair_singular_ratio'))} | {number(get('share_mirror_blind'), 2)} | {number(get('median_mirror_change'))} "
                                  f"| {number(get('share_rank_at_most_1_or_mirror_blind'), 2)} | {number(get('share_pair_inside_gate_span'), 2)} "
+                                 f"/ {number(get('share_pair_inside_gate_span_with_protein_node'), 2)} "
                                  f"| {number(get('median_perturbations_moved_above_1e-06'), 1)} / {number(get('median_perturbations_moved_above_0.0001'), 1)} "
                                  f"| {max(c['unconverged_perturbations'] for c in chosen)} | {number(mean_over_seeds([c['seconds'] for c in chosen]), 1)} |")
     return lines
