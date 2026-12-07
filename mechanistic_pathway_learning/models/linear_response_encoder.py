@@ -322,9 +322,10 @@ STORE_SENSITIVITY_TARGET_ARGUMENT = 0.5
 # enzyme more pH-sensitive than the median curve. Still not built (decision 9.135, ruling S3b of item 37): an enzyme
 # with a measured optimum (the human protein's, else the same protein's in another species) taking its own optimum and
 # width, and every other protein an optimum and width learned per protein and shared across the compartments it acts in,
-# the optimum started at the mean resting pH of the compartments it appears in. Ruled on 6 December 2026 (centring every
-# enzyme on its compartment's resting pH is a defect to repair) and 7 December 2026 (the fallback, curation per protein
-# and the starting value); it waits on the optima being curated per protein. The per-compartment width above is what
+# the optimum started at the mean resting pH of the compartments of its sourced localisation (else Human-GEM's placements
+# of its reactions). Ruled on 6 December 2026 (centring every enzyme on its compartment's resting pH is a defect to
+# repair) and 7 December 2026 (the fallback, curation per protein, the optimum's start and its compartments; the
+# learned width's start and bounds wait for the curation pass); it waits on the optima being curated per protein. The per-compartment width above is what
 # the encoder does until then.
 DEFAULT_PH_ACTIVITY_WIDTH = 1.5  # pH units, the seed; see the comment above
 PH_ACTIVITY_WIDTH_BOUNDS = (0.7, 2.8)  # pH units, the tenth and ninetieth percentiles of the sourced widths

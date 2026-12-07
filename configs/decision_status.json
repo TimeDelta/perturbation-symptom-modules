@@ -674,9 +674,9 @@
    "checked": "2026-12-05"
   },
   "9.135": {
-   "class": "owner",
-   "reason": "ruled 6 and 7 December 2026 (a defect, repaired; the fallback, curation per protein and the starting value); open for the owner: which compartments a protein counts as appearing in, whether the weight is rescaled to 1 at rest, whether the deviation term is made live; the measured optima per protein are owed on Fable before the build",
-   "row_sha256": "cae3d7a8aca9d874db59976473689a7596f563a39a2f25ad319354556309763c",
+   "class": "session",
+   "reason": "the curation pass of measured optima, localisations and pH-curve widths per protein is owed on Fable, which is out of quota until 12 December 2026, and controls 2 and 3 are being built; after them the owner rules the learned width's start and bounds, the rescaling at rest and the live deviation term",
+   "row_sha256": "a401c7fb66b64e4441e4c9d1fb2ad6951d372e2adffc36b4d0996358011e4dfb",
    "checked": "2026-12-07"
   },
   "9.136": {
@@ -777,8 +777,8 @@
   },
   "9.162": {
    "class": "session",
-   "reason": "test 1 built and run on planted worlds on 5 December 2026; its Fable reading and the Fable passes sourcing tests 2 and 3 come next, and its design choices are the owner's",
-   "row_sha256": "28cf3bf6fa66b2f9548321c56eb01fa9bc9127ec93bf374125b0e0d634533daa",
+   "reason": "test 1's changes ruled on 7 December 2026 are owed as a build; tests 2 and 3 are being sourced (the treatment-data passes' last check and synthesis wait for Fable, out of quota until 12 December 2026); the construct weighting and the opposition unit are the owner's",
+   "row_sha256": "4ea5756b48f66cf96c1c6143bd089f63d084a28e632c458d8dce7d63fb240753",
    "checked": "2026-12-07"
   },
   "9.164": {

@@ -22,10 +22,10 @@ physiological option decision 9.135 (ruling S3b of item 37) chose on 6 December 
 curated per protein (ruled 7 December 2026): the weight would then compare each enzyme's optimum with the compartment's
 absolute pH, its resting value plus the shift. Under the same decision, a protein with no measured optimum (human, else
 the same protein in another species) learns its optimum and width, the optimum started at the mean of these resting
-values over the compartments it appears in (ruled 7 December 2026; which compartments count, and the width's start, are
-open). Centring every curve on its compartment's resting state is what the weight already does, and it needs no value
-here; until 28 November 2026 this paragraph listed that centring as the unbuilt use. Until 27
-November 2026 it said the weight read the resting value, which it never did.
+values over the compartments of its sourced localisation, else of Human-GEM's placements of its reactions (ruled 7
+December 2026); the width's start and bounds wait for the curation pass. Centring every curve on its compartment's
+resting state is what the weight already does, and it needs no value here; until 28 November 2026 this paragraph listed
+that centring as the unbuilt use. Until 27 November 2026 it said the weight read the resting value, which it never did.
 
 **Provenance, per value, because they are not all of one kind.** The values marked `review` are from a curated
 database entry read on 13 October 2026, whose primary source is the review it names; the ones marked `reasoned` are
