@@ -172,9 +172,11 @@ COUPLES_SECONDARY_RELATION = "couples_secondary"
 # never exceeds it, and theta is the secondary relation's own gain logit, which adds no parameter. The ruling takes
 # the cap as the physiological version, on GtoPdb's definition of the primary transducer as the principal signalling
 # activity behind the receptor's established physiological function and on the measured datasets agreeing in most
-# pairs (docs/records/2026-12/primary_coupling_definition_2026-12-06.md); its recorded exceptions (the beta2 receptor's
-# Gi arm cancelling its Gs arm in cardiomyocytes, PTGER4's Gi/o measured above its Gs in one dataset) are cases one
-# gain per relation cannot represent under either setting. "free" is the default until the owner's amendment registers
+# pairs (docs/records/2026-12/primary_coupling_definition_2026-12-06.md); its recorded exceptions are the beta2
+# receptor's Gi arm cancelling its Gs arm's effect on contraction in cardiomyocytes, and PTGER4's Gi/o measured above
+# its Gs in Inoue's NanoBiT-G dataset. One gain per relation, shared by every receptor, cannot represent either
+# exception for one receptor alone; under "free" a channel could still put the secondary gain above the primary for
+# every receptor of its cell class, and the cap removes that. "free" is the default until the owner's amendment registers
 # the cap for the tested model; under relation_gains "shared" both relations read the one shared gain, so the cap
 # holds as an equality and is not applied, and a graph without either relation has nothing to cap.
 SECONDARY_COUPLING_GAINS = ("free", "capped_by_primary")
