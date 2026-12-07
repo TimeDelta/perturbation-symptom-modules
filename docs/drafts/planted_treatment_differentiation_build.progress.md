@@ -292,3 +292,16 @@ couplings.
 - Next: ruff, the three test files, commit the code and this log, regenerate the page with its own command
   (`PYTHONPATH=. python experiments/run_planted_treatment_differentiation.py --workers 4`), check that only text,
   stamp and run time moved, commit the page.
+
+### Step 7.7: the page regenerated after the review's fixes (7 December 2026)
+
+- Text fixes committed at `6a24f4e4`. ruff: all checks passed. `tests/test_planted_treatment_differentiation.py` and
+  `tests/test_derived_relief.py`: 47 passed in 98 s; `tests/test_documentation_process.py`: 65 passed in 196 s.
+- `PYTHONPATH=. python experiments/run_planted_treatment_differentiation.py --workers 4` (the page's own command):
+  seeds 0 to 4, kappa 1 and 4, 10 worlds, exit 0, 216 s; stamp at commit 6a24f4e4 (clean). Synthetic worlds only;
+  nothing on v5.
+- Against the page at `bd7d9d2b` (JSON compared key by key): 16 differences, all in the stamp, the commit, the run
+  times and the three changed text entries (two of RULED_ON_7_DECEMBER, one of CHOICES); no measured number moved.
+  The Markdown differs in the same text and in the headers and bullets edited in step 7.6.
+- Next: commit the page, its JSON and this log on `test1-rulings-1207`. Not pushed; on landing, the 9.162 status
+  update of step 7.5 is owed.
