@@ -776,3 +776,14 @@ are proposals for the owner; nothing in the table above is changed.
   the owner; and Steiner et al. 2005 (Biochem J 386:341-348, PMC1134799), the one other full text Europe PMC matches
   for "constitutively active" with AC-VIII and G alpha i among records naming Steiner, which is free on PMC but
   answered this reader with a check that the visitor is human and came back empty from the PubMed connector.
+
+## Added 7 December 2026: ten G beta gamma edges, not one
+
+Line 454's "The graph holds exactly one βγ edge into a cyclase" describes the v5 build of 21 October 2026, which is
+not on disk to recount. The OmniPath download of 23 November 2026 and the v0.4 release graph (6 October 2026,
+history) hold ten: GNB2 into ADCY2 as stimulation, and as inhibition GNB1, GNB2, GNB5 and GNGT1 into ADCY1; GNB1,
+GNG2 and GNB5 into ADCY5; GNB1 and GNG2 into ADCY6. They were counted on 4 December 2026 by the build pass of
+decision 9.97 and on 7 December 2026 by a Fable pass and its check
+(`docs/records/2026-12/cyclase_edges_9_97_questions_2026-12-07.md`). The owner's rulings on five of them (GNG2 into
+ADCY5 on 8 November 2026; GNB2 into ADCY2, GNB1 into ADCY5, GNB1 into ADCY6 and GNG2 into ADCY6 on 7 December 2026)
+are in row 9.97, where GNB5 into ADCY5 is recorded as not ruled. Nothing in the tables above is changed.
