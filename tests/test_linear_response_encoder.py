@@ -1369,17 +1369,59 @@ def test_an_unknown_secondary_coupling_rule_or_a_secondary_without_a_primary_is_
         build_coupling_encoder("capped_by_primary", edges=without_primary, relation_types=["couples_secondary", "g_alpha_regulates_effector"])
 
 
-def test_the_trainer_flag_is_unset_by_default_and_leaves_the_fingerprint_as_it_was():
+def test_the_trainer_flag_resolves_to_free_and_leaves_the_fingerprint_as_it_was():
+    """Unset, the flag resolves to "free" (resolve_registered_defaults), so results.json records the setting a run
+    trained under; "free", like an unset flag, is left out of the fingerprint, so a run keeps the one it had before the
+    flag existed."""
     from argparse import Namespace
 
     import numpy as np
 
-    from experiments.run_main_model import build_argument_parser, configuration_fingerprint
-    assert build_argument_parser().parse_args(["--graph-dir", "g", "--evidence-dir", "e"]).secondary_coupling_gain is None
+    from experiments.run_main_model import build_argument_parser, configuration_fingerprint, resolve_registered_defaults
+    parsed = build_argument_parser().parse_args(["--graph-dir", "g", "--evidence-dir", "e"])
+    assert parsed.secondary_coupling_gain is None
+    resolve_registered_defaults(parsed)
+    assert parsed.secondary_coupling_gain == "free"
+    named = build_argument_parser().parse_args(["--graph-dir", "g", "--evidence-dir", "e", "--secondary-coupling-gain", "capped_by_primary"])
+    resolve_registered_defaults(named)
+    assert named.secondary_coupling_gain == "capped_by_primary"
     data = Namespace(outcomes=np.zeros((2, 2)), weights=np.zeros((2, 2)), edge_source=np.array([0]), edge_target=np.array([1]), edge_relation=np.array([0]),
                      perturbation_seeds=[np.array([0])], perturbation_signs=[np.array([-1.0])], perturbation_magnitudes=[np.array([1.0])])
     before = configuration_fingerprint(Namespace(relation_gains="per_relation"), data, None)
     unset = configuration_fingerprint(Namespace(relation_gains="per_relation", secondary_coupling_gain=None), data, None)
+    free = configuration_fingerprint(Namespace(relation_gains="per_relation", secondary_coupling_gain="free"), data, None)
     capped = configuration_fingerprint(Namespace(relation_gains="per_relation", secondary_coupling_gain="capped_by_primary"), data, None)
-    assert unset == before
+    assert unset == before and free == before
     assert capped["argument:secondary_coupling_gain"] == "capped_by_primary"
+
+
+def test_the_trainer_passes_the_flag_to_the_encoder_and_refuses_it_for_other_encoders(tmp_path, monkeypatch):
+    """build_models hands the resolved setting to LinearResponseEncoder: "capped_by_primary" when the flag names it,
+    "free" when it is unset, so a run's recorded setting is the one its encoder trained under. Any other encoder has no
+    relation gains, so a cap asked of it is refused rather than recorded and ignored."""
+    import experiments.run_main_model as training_script
+    from tests.test_comparative_checks import toy_data
+    from tests.test_module_support_reach import trainer_arguments
+
+    received = []
+
+    class RecordingEncoder(LinearResponseEncoder):
+        def __init__(self, *arguments, **keywords):
+            received.append(keywords.get("secondary_coupling_gain"))
+            super().__init__(*arguments, **keywords)
+
+    monkeypatch.setattr(training_script, "LinearResponseEncoder", RecordingEncoder)
+    data = toy_data(tmp_path)
+    capped_arguments = trainer_arguments(tmp_path, "--secondary-coupling-gain", "capped_by_primary")
+    capped_encoder, _ = training_script.build_models(data, capped_arguments, torch.device("cpu"))
+    unset_arguments = trainer_arguments(tmp_path)
+    free_encoder, _ = training_script.build_models(data, unset_arguments, torch.device("cpu"))
+    assert received == ["capped_by_primary", "free"]
+    assert capped_encoder.secondary_coupling_gain == "capped_by_primary" and free_encoder.secondary_coupling_gain == "free"
+    assert unset_arguments.secondary_coupling_gain == "free"  # as results.json will record it
+    for encoder in ("message_passing", "none"):
+        with pytest.raises(ValueError, match="defined for the linear-response encoder only"):
+            training_script.build_models(data, trainer_arguments(tmp_path, "--encoder", encoder, "--secondary-coupling-gain", "capped_by_primary"),
+                                         torch.device("cpu"))
+    # unset, the other encoders build as before
+    training_script.build_models(data, trainer_arguments(tmp_path, "--encoder", "message_passing"), torch.device("cpu"))
