@@ -320,7 +320,8 @@ STORE_SENSITIVITY_TARGET_ARGUMENT = 0.5
 # ruling prefers for its vanishing rather than dead gradients at the bound (18 November 2026). Every compartment of a
 # run before 20 November 2026 was seeded at 1.0, unbounded, which sat near the 24th percentile and made a typical
 # enzyme more pH-sensitive than the median curve. Still not built: an enzyme with a sourced curve taking its own optimum
-# and width, which waits on S3b (enzyme pH optima centred on the compartment's resting pH, a decision of its own).
+# and width, which waits on the optima being sourced per EC number (decision 9.135, ruling S3b of item 37, ruled on
+# 6 December 2026 that centring every enzyme on its compartment's resting pH is a defect to repair).
 DEFAULT_PH_ACTIVITY_WIDTH = 1.5  # pH units, the seed; see the comment above
 PH_ACTIVITY_WIDTH_BOUNDS = (0.7, 2.8)  # pH units, the tenth and ninetieth percentiles of the sourced widths
 SMALLEST_PROTON_FRACTION = -0.999999

@@ -2861,7 +2861,8 @@ conductance flagged; `MAR06534` is split into a pore node carrying chloride alon
 1 Cl- : 2 HCO3- stoichiometry, SLC26A8 being kept as a carrier and excluded from the pore test (the owner: "SLC26A8
 accepted."); and TRPA1 stays, on rodent functional evidence from three laboratories and human mRNA only (the owner:
 "keep TRPA1 with the stated rodent-only plus human mRNA note"). TRPV5 and TRPV6 stay out until a pass shows one of
-them on a central cell class, a pore with no such evidence not being added (the owner, 20 November 2026: "Yea"). **Amended 7 December 2026: part (iii)'s test reaches a pore from every source** (the owner, 6 December 2026: "i don't
+them on a central cell class, a pore with no such evidence not being added (the owner, 20 November 2026: "Yea").
+**Amended 7 December 2026: part (iii)'s test reaches a pore from every source** (the owner, 6 December 2026: "i don't
 see why 37a wouldn't extend", asked whether the brain-expression gate that `reactome_import.py` applies to Human-GEM
 reactions alone, a catalyst at 1 TPM or more in a GTEx brain tissue, should also apply to the Reactome and curated
 pores; `docs/records/2026-12/item37a_pore_reactions_2026-12-06.md`, section 4, point 1). A pore none of whose catalysts

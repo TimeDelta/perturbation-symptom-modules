@@ -1006,7 +1006,7 @@ def test_the_weight_is_centred_on_rest_and_the_resting_ph_docstring_does_not_cal
     """The weight already centres every pH-activity curve on its compartment's resting state (1 at rest, with no resting
     value read), so that centring needs none of the constants. The docstring of 27 November 2026 listed it as an
     unbuilt use of them (corrected 28 November 2026); the unbuilt use that needs them is the sourced per-enzyme optimum
-    decision 9.135 puts to the owner."""
+    that decision 9.135 chose on 6 December 2026."""
     import mechanistic_pathway_learning.graph.compartment_resting_ph as compartment_resting_ph_module
 
     encoder = build_ph_encoder(sensitivity=1.0)
