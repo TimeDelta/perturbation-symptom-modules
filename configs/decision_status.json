@@ -416,10 +416,10 @@
    "checked": "2026-12-02"
   },
   "9.80": {
-   "class": "owner",
-   "reason": "options (a) to (c) for secondary against primary coupling",
-   "row_sha256": "8835b51fa474b4309b76c265755f9b9ea8482474f80078f8fe7e8c7750ca61c2",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "option (a) ruled 7 December 2026 (secondary gain at most the primary, with the recorded exceptions); the constraint is owed to the rebuild",
+   "row_sha256": "378c65d3ed4f05213c71a061c8637e3b8086be2713120e7bd8bc93aa0ff331a1",
+   "checked": "2026-12-07"
   },
   "9.81": {
    "class": "owner",
@@ -740,10 +740,10 @@
    "checked": "2026-12-02"
   },
   "9.155": {
-   "class": "owner",
-   "reason": "open: (15), how atlas-derived classes are put on HPA's scale, and whether HPA's per-cluster file becomes a build input; which per-type file is pinned, the unlisted one fetched on 23 November or the one HPA's version 26.0 page lists; the classes of (6) to (13) built 4 December 2026, the licence and version cells of (4) written 5 December 2026",
-   "row_sha256": "8510a82b0cbe6d941dc7d2166235722bad9725dea42c1c4360ebd27280c161b2",
-   "checked": "2026-12-05"
+   "class": "session",
+   "reason": "ruled 7 December 2026: (15)'s atlas-derived classes scaled by HPA's own method, HPA's per-cluster file a build input, the per-type pin moved to version 26.0's listed file; the scaling change, the pins and the licence row are owed to a build; the five pituitary lineages' HPA table is still unpinned",
+   "row_sha256": "24b7a436dddb77f896c89e7e09511997a35b72f4b63561d2bb2919b4d5348d35",
+   "checked": "2026-12-07"
   },
   "9.156": {
    "class": "owner",

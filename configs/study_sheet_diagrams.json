@@ -309,7 +309,7 @@
         "decision:9.81": "8ce9147227a2733f0065398348198e16e1a3f4578ebc000f490fa49127e751f2",
         "decision:9.136": "b0a817453d8b8b1dde4e663962d2387a84a229cb93bf0451a8208df2584cf6ed",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
-        "decision:9.155": "8510a82b0cbe6d941dc7d2166235722bad9725dea42c1c4360ebd27280c161b2",
+        "decision:9.155": "24b7a436dddb77f896c89e7e09511997a35b72f4b63561d2bb2919b4d5348d35",
         "item:37b": "52660b0e2ec9b46bce38be00dfdc960862cc8c6f5f578992d6869a0837373e4f",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37l": "7e7c1cb324abcdefd7186de2111405bf62a1d781ea9e4b75d758691ca308e973",
@@ -318,11 +318,11 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "17280e6b50f4e397e737422af6e3706e220281a303bfc953dce3bc15c5e476ce",
         "file:experiments/build_cell_class_weights.py": "3b30111a36fbdb6c7ead96aa9601def513670a009d8642cdf1ef8cc92f1b3a69"
       },
-      "checked": "2026-12-05",
-      "checked_at_commit": "a128d665",
+      "checked": "2026-12-07",
+      "checked_at_commit": "94c8f43e",
       "figure": "13b_propagation_channels_as_decided",
       "source_sha256": "6032423c7a01fd26723269a7dd399cb15c04a70d56223e5bdb0d45b1cd151c4b",
-      "revision": 232
+      "revision": 246
     },
     "7d950678-d77c": {
       "title": "Membrane potential, as built",
