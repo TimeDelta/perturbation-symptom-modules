@@ -434,8 +434,10 @@ def perturbations_with_evidenced_negatives_alone(selection: pd.DataFrame, record
     "D36 option b", "Yes. It is added with its negatives alone").
 
     A candidate is the perturbation of a counts_as_negative row of selection that names its evidenced_negative_source,
-    whose symptom is one of columns and which is not in_the_table (the perturbations with a positive of a label grade).
-    It is seeded, labelled and grouped as the assembler wrote it:
+    whose symptom is one of columns and which is not in_the_table (the perturbations with a positive of a label grade,
+    which load_experiment_data passes after its relation, symptom, layer and combination filters: a perturbation whose
+    label-grade positives are all on symptoms outside the columns is a candidate too, and the layer filter is applied to
+    the result). It is seeded, labelled and grouped as the assembler wrote it:
 
       - from its own rows of records, the whole evidence table before any relation, grade or report filter, when the
         table holds any (a grade C record, a record with no positive report, a record of another relation);
@@ -583,10 +585,12 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
     pair (experiments/run_main_model.py --placebo-negative-weight). A counts_as_negative row that names its
     evidenced_negative_source (decision 9.92: Phenopacket Store exclusions, the statin-placebo meta-analysis) may also
     land on an unlabelled pair: the pair stays outcome 0 and labelled and is marked in evidenced_negative and
-    evidenced_negative_source. Such a row also brings in a perturbation with no positive of a label grade (decision 9.92,
-    ruled by the owner on 7 December 2026: "Yes. It is added with its negatives alone"): the perturbation enters the
-    perturbation set with its evidenced negatives as its only labels, a pair whose only evidence is grade C masked by
-    the selection's masks_a_negative rows as on any perturbation and every other pair of it unlabelled.
+    evidenced_negative_source. Such a row also brings in a perturbation with no positive of a label grade among the
+    loaded symptoms (decision 9.92, ruled by the owner on 7 December 2026: "Yes. It is added with its negatives alone";
+    a counts_as_negative row naming no source, or one on a symptom that is not a column, brings nothing in): the
+    perturbation enters the perturbation set with its evidenced negatives as its only labels, a pair whose only
+    evidence is grade C masked by the selection's masks_a_negative rows as on any perturbation and every other pair of
+    it unlabelled.
     perturbations_with_evidenced_negatives_alone says from what such a perturbation is seeded and grouped, and what
     stays out: a compound the evidence table does not hold, since only the admission rules put a compound there. The
     summary lists the perturbations entered (perturbations_entered_with_evidenced_negatives_alone) and those left out by
