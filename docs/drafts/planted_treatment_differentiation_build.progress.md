@@ -205,3 +205,56 @@ couplings.
   new sections and JSON keys). 27 passed in 127 s (the two full-size worlds take 18 s and 62 s, while the comparison
   ran beside them). ruff: all checks passed.
 - Next: `tests/test_derived_relief.py` and `tests/test_documentation_process.py`; commit the code; run the script.
+
+### Step 7.4: the page regenerated (7 December 2026)
+
+- Code committed at `75e9b324` (on `test1-rulings-1207`), then the page's own command,
+  `PYTHONPATH=. python experiments/run_planted_treatment_differentiation.py --workers 4`: seeds 0 to 4, kappa 1 and
+  4, 1000 training and 1000 test perturbations, 600 nodes, 10 worlds; stamp at commit 75e9b324 (clean). 324 s, against
+  57 s on 5 December: the machine was shared (load average 18 on 4 cores from other sessions' jobs); a profile of one
+  world alone (seed 3, kappa 4) took 30 s, of which 17.7 s is the calibration's 4,392 field evaluations. Wrote
+  `docs/generated/planted_treatment_differentiation.md` and `.json`. Synthetic worlds only; nothing on v5.
+- Against the page of 5 December (its JSON kept in scratch before the run): all 260 own-rank lists and relief
+  matrices of the two old compound sets are bit-identical, every exact p is equal, and all 52 old pooled cells have
+  the same mean rank, normalised score and pooled p. Every reliever and control source size is identical. So no
+  number of the old page moved; what changed is the text and the added rows.
+- New rows, primary reading, mean own rank over 5 worlds (kappa 1 / kappa 4), reported, not interpreted:
+  potency-varied set: planted truth 1.12 / 1.02, planted 1.10 / 1.02, true modules 1.10 / 1.05, grown 2.20 / 2.10,
+  module-free 1.73 / 1.68. Reversed-sign set: planted truth 8.00 / 8.00, planted 8.00 / 8.00, true modules
+  8.00 / 7.97, grown 6.95 / 7.03, module-free 7.25 / 7.33. Module-free on the relievers 1.75 / 1.68 (grown 2.05 /
+  1.98), on the control 4.70 / 4.72. Sign-blind derivation on the relievers and on the reversed-sign set alike:
+  planted 1.00 / 1.02, true modules 1.00 / 1.05, grown 1.80 / 1.85; on the control 4.62 to 5.05.
+- Agreement with the planted truth (mean Spearman over classes, then over worlds; kappa 1 / 4): relievers: planted
+  0.88 / 0.91, true modules 0.84 / 0.83, grown 0.53 / 0.66, module-free 0.72 / 0.69; potency-varied: planted
+  0.87 / 0.90, true modules 0.85 / 0.80, grown 0.51 / 0.66, module-free 0.65 / 0.64. Top compound is the truth's
+  (share of classes), potency-varied: planted 0.97 / 1.00, true modules 0.97 / 0.97, grown 0.68 / 0.65, module-free
+  0.55 / 0.62.
+- The negative control's planted drive over the five worlds: -9.1 to -1.3 at kappa 1, -5.35 to +3.19 at kappa 4
+  (each module's sources alone: -2.944); sd across the modules within a compound 0.534 and 0.375.
+- Next: seeds 0 to 9 at both couplings as a check, written to the scratchpad only (running); then the test files
+  and the commit of the page.
+
+### Step 7.5: seeds 0 to 9 at both couplings, a check (7 December 2026; numbers here only, not on the page)
+
+- `PYTHONPATH=. python experiments/run_planted_treatment_differentiation.py --workers 4 --seeds 0 1 2 3 4 5 6 7 8 9`
+  with `--markdown-output` and `--json-output` in the session's scratchpad (not kept), code at 75e9b324 (the stamp
+  reads `-dirty` only because this log was being appended to): all 20 worlds ran, 501 s on the shared machine,
+  exit 0. Seeds 5 (kappa 1) and 8 (kappa 4), where the run stopped before 7 December, now run. Synthetic worlds
+  only; nothing on v5.
+- Seeds 5 to 9, primary reading, mean own rank over 5 worlds (kappa 1 / kappa 4), reported, not interpreted:
+  relievers: planted truth 1.00 / 1.00, planted 1.00 / 1.00, true modules 1.00 / 1.02, grown 1.80 / 1.70,
+  module-free 1.32 / 1.43; every one of the 5 worlds at exact p <= 0.05 for each of these rows at both couplings.
+  Negative control: 4.28 to 4.67 at kappa 1, 4.47 to 5.30 at kappa 4; no world at p <= 0.05 except the module-free
+  reading at kappa 4 (1 of 5). Potency-varied: planted truth 1.02 / 1.18, planted 1.02 / 1.00, true modules
+  1.02 / 1.10, grown 1.93 / 1.73, module-free 1.32 / 1.45. Reversed-sign: planted truth 8.00 / 8.00, planted
+  8.00 / 8.00, true modules 8.00 / 7.97, grown 7.20 / 7.30, module-free 7.67 / 7.58. Sign-blind derivation (relievers
+  and reversed-sign alike): planted 1.00 / 1.00, true modules 1.00 / 1.07, grown 1.38 / 1.48.
+- Seeds 5 to 9, mean Spearman with the planted truth (kappa 1 / 4), relievers: planted 0.92 / 0.93, true modules
+  0.87 / 0.80, grown 0.57 / 0.65, module-free 0.82 / 0.82; potency-varied: planted 0.89 / 0.91, true modules
+  0.88 / 0.81, grown 0.57 / 0.65, module-free 0.77 / 0.76.
+- Seeds 5 to 9, the negative control's planted drive: -4.68 to -1.99 at kappa 1, -4.83 to +1.99 at kappa 4.
+- Pooled over seeds 0 to 9, relievers, primary reading: grown 1.925 / 1.837, module-free 1.538 / 1.550.
+- The three test files after the regeneration: `tests/test_planted_treatment_differentiation.py`,
+  `tests/test_derived_relief.py`, `tests/test_documentation_process.py`: 112 passed in 420 s.
+- Next: commit the page, its JSON and this log on `test1-rulings-1207`. Not pushed; the regenerated pages of the
+  decision log are not this build's.
