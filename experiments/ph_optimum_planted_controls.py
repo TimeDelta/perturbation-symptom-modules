@@ -1426,8 +1426,9 @@ def finite_fit(run: dict) -> bool:
 def summarise_control3(data: dict) -> list[str]:
     """Markdown tables of a control 3 result file. Each run's by-group readings are recomputed with control3_aggregate
     as it now stands, so that a correction to the reading applies to fits already made. Columns added in the review of 7
-    December 2026 (training loss, unsettled counts, rejected steps, and the per-protein distance from r_p) read "-" for
-    result files written before them. Every held-out loss is over the same held-out perturbations since that review."""
+    December 2026 (training loss at the start, from the first history entry, and at the end; unsettled counts; rejected
+    steps; and the per-protein distance from r_p) read "-" for result files written before them. Every held-out loss is
+    over the same held-out perturbations since that review."""
     lines = []
     runs = [{**run, "by_group": control3_aggregate(run)} for run in data["runs"]]
     seeds = sorted({run["world_seed"] for run in runs})
@@ -1439,7 +1440,7 @@ def summarise_control3(data: dict) -> list[str]:
         lines += ["", f"Control 3, world A, {labels} labels, head gate {head_gate} (means over world seeds {seeds})", "",
                   "| arm | group | side-of-rest accuracy | median abs offset planted | median abs offset fitted | median abs c - r_p planted / fitted "
                   "| centre offset correlation | median abs width error | median abs slope error | slope correlation | median abs discount error "
-                  "| training loss | held-out loss: fitted | planted | centres set to rest (M4) | held-out unsettled under the fit / with centres at r_p (most) "
+                  "| training loss: start / end | held-out loss: fitted | planted | centres set to rest (M4) | held-out unsettled under the fit / with centres at r_p (most) "
                   "| training unsettled at the start / at the end (most) | rejected steps (most) | non-finite fits | seconds |",
                   "|" + "---|" * 20]
         for arm in ARMS:
@@ -1456,7 +1457,8 @@ def summarise_control3(data: dict) -> list[str]:
                              f"| {number(get('median_abs_planted_offset_from_reference'))} / {number(get('median_abs_fitted_offset_from_reference'))} "
                              f"| {number(get('centre_offset_correlation'), 2)} "
                              f"| {number(get('median_abs_width_error'))} | {number(get('median_abs_slope_error'))} | {number(get('slope_correlation'), 2)} "
-                             f"| {number(get('median_abs_discount_error'))} | {runs_mean('train_loss')} "
+                             f"| {number(get('median_abs_discount_error'))} "
+                             f"| {number(mean_over_seeds([run['history'][0]['train_loss'] if run.get('history') else None for run in chosen]), 4)} / {runs_mean('train_loss')} "
                              f"| {runs_mean('held_out_loss')} | {runs_mean('held_out_loss_planted_model')} | {runs_mean('held_out_loss_centres_at_rest')} "
                              f"| {most('held_out_unconverged_fitted')} / {most('held_out_unconverged_centres_at_rest')} "
                              f"| {most('train_unsettled_at_start')} / {most('train_unsettled_at_end')} | {most('rejected_steps')} "
