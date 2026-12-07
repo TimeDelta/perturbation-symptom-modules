@@ -1,10 +1,11 @@
-"""Controls 2 and 3 for a learned per-protein pH optimum (decision 9.135), on small planted worlds. SKELETON.
+"""Controls 2 and 3 for a learned per-protein pH optimum (decision 9.135), on small planted worlds.
 
 Why. On 6 December 2026 the owner ruled that centring every enzyme's pH-activity curve on its compartment's resting
 pH is a defect; on 7 December 2026 they set the fallback for an enzyme with no measured human optimum: the same
 protein measured in another species, else an optimum and a width learned per protein and shared across every
 compartment the protein acts in. They doubted that the sharing pins the pair and approved two cheap label-blind
-controls, which this script runs on planted worlds only (no real symptom label is read and no real graph is loaded):
+controls, which this script runs on planted worlds only (no real symptom label is read and no real graph is loaded;
+the only graph on disk, v0.4, predates the gene/protein split the question rests on):
 
 - Control 2, output Jacobian and mirror check (no fit): how much the outputs move when each protein's centre and
   width move, the rank of the output Jacobian in each protein's (centre, width) pair beside the head's per-node gate
@@ -13,19 +14,1144 @@ controls, which this script runs on planted worlds only (no real symptom label i
   the S3a bounds, fits, and scores recovery; world B plants every centre at rest and edge-by-edge gain differences
   inside a relation instead, and measures how far the learned centres drift from rest.
 
-This commit holds the plan and the criteria only; nothing has been run.
-
-Criteria stated before the run (proposed by the session's brief of 7 December 2026, not ruled by the owner):
+Criteria stated before the run (proposed by the session's brief of 7 December 2026, not ruled by the owner; committed
+in this docstring before the first run, commit eb838355):
 - Control 2: if the (centre, width) pair has rank one, or the mirror changes no output, for most proteins of a world, the pair is
   not identifiable there and the centre would be frozen (at rest, or the weight normalised at rest) for those proteins.
 - Control 3: if side-of-rest accuracy in world A is near one half, or the drift of learned centres from rest in world B is as large
   as the recovered offsets in world A, the learned centre is not recovering an optimum.
+
+The planted world (make_world). Five compartments with the resting pH values of graph/compartment_resting_ph.py
+(cytosol 7.2, mitochondrion 8.0, lysosome 4.7, Golgi 6.4, peroxisome 7.0), each with its own proton node. Gene nodes
+and protein nodes are split as in v5: an encodes edge gene -> protein, regulates_transcription_of from a factor's
+protein to a target's gene, activates and inhibits between proteins, catalyzed_by from a protein to each reaction it
+catalyses, substrate_of and product_of between metabolites and reactions, and the derived depletes_substrate (reaction
+-> substrate, sign -1) the encoder adds. Every enzyme protein catalyses one copy of its reaction in each compartment it
+acts in (the same metabolite indices in each, as Human-GEM copies a reaction across compartments); some act in one
+compartment, some in two and some in three or four, and every compartment has a proton pump whose reaction writes to
+its proton node with a weight of 4 (decision 4.11's share). Some reactions are catalysed by an isozyme pair in one
+compartment. Uncatalysed transport reactions join the cytosol to each organelle. Proton nodes are currency nodes: they
+receive and do not send. Perturbations are single-gene losses and gains of every gene and random two-gene
+combinations; most move no compartment's protons by much, as in a real graph, and the pumps' move them most.
+
+The propagation (settle) is a compact float64 copy of the linear-response encoder's (models/linear_response_encoder.py)
+on one channel: total_in_degree normalisation with edge weights as shares, a gain per relation below the contraction
+bound 0.9, damping 0.5, the derived depletion edges, and non-propagating proton nodes. It is written here rather than
+taken from the package because putting the weight inside the steady-state solve would mean copying the encoder's loop;
+tests/test_ph_optimum_planted_controls.py checks that with the weight off it settles where LinearResponseEncoder.response
+does. Where the weight leaves the system linear the fixed point is taken by an exact linear solve; where it does not
+(inside the solve with a live deviation) by damped fixed-point iteration from the solve with every weight at its
+resting value, with a per-perturbation convergence check whose failures are reported.
+
+The per-protein weight. For protein p acting in compartment k with resting pH r_k and a perturbation that shifts the
+compartment's pH by d,
+
+    w_pk(d) = exp(-((r_k + d - c_p) / s_p) ** 2)
+
+with the centre c_p and the width s_p shared across the compartments p acts in, and s_p held in [0.7, 2.8] by the
+bounded transform of ruling S3a (0.7 + 2.1 * sigmoid(logit)). The shift is the encoder's: d = -log10(1 + sensitivity_k *
+proton deviation_k), clamped as the encoder clamps it. A reaction node's weight, where one is needed, is the mean of its
+catalysts' weights.
+
+Arms (ARMS), each reported apart:
+  (a) placement: post_loop, the reaction node's own settled field multiplied after the fixed point (as built), or
+      inside, the weight acting within the steady-state solve (as decided, 9.81), so it changes what propagates;
+  (b) raw w, or w normalised to 1 at rest (w(d) / w(0));
+  (c) deviation inert (d = 0 for every perturbation: the built model's sensitivity is never calibrated, and a code
+      comment gives its deviations as of order 1e-11 with no graph version beside it, so the arm sets d to 0 rather than
+      reproducing that scale) or live (sensitivity fixed per compartment so that the largest proton change any
+      perturbation of the world makes is a fraction of 0.9, a shift of up to one pH unit);
+  (d) inside the solve, where the weight attaches: on each catalysis edge protein -> reaction (edge: each isozyme keeps
+      its own curve) or on the reaction node (node: every message into the reaction scaled by its catalysts' mean).
+Confounds the built model has, as switches: the head's per-module, per-node gate (a learned multiplier at the readout,
+M1 of the Fable check) and 9.57's per-edge gates (a gate in (0, 1) per stated edge, entering as a share of its target's
+gated in-degree as in the encoder, on every edge here, metabolic ones included, which the built layout leaves ungated).
+
+The head is the noisy-OR pathway module head's form (models/noisy_or_pathway_module_model.py) on one channel: module
+activation sigmoid(readout_k * sum_n gate_kn * field_n + bias_k), symptom probability 1 - (1 - leak_s) * prod_k (1 -
+link_ks * activation_k). The gate is a deterministic value in (0, 1) (sigmoid of a logit) rather than a sampled hard
+concrete gate, so that Jacobians are defined; the untrained head takes every gate at the expected hard concrete gate of
+the package's initial log-alpha of -1, links at logit -3 and leaks at logit -4, the package's defaults.
+
+Control 2 (run_control2). The untrained model at a seed: centres at r_p, r_p + 1 or r_p - 1, where r_p is the protein's
+resting pH (the mean of its compartments' values for a protein in several), and widths 1.5. Per protein: the norm of
+the outputs' Jacobian (every perturbation's every symptom probability) in c_p and in s_p, by forward-mode
+differentiation; the numerical rank of the two columns, and of the two columns beside the head-gate columns of the
+reaction nodes the protein's weight sits on, after scaling each column to unit norm, counting singular values above
+RANK_TOLERANCE; the largest output change when c_p is replaced by its mirror about the resting value of each of its
+compartments, the smallest of those (a protein whose outputs one mirror leaves unchanged cannot be told from its
+mirror); and how many perturbations move some output by more than MOVED_THRESHOLDS per pH unit of c_p. Reported by
+group (one, two, three or more distinct resting values), by arm and by seed, with the untrained head (the brief's) and
+the planted head of the world (sparse supports, as a trained head would be).
+
+Control 3 (run_control3). World A plants c_p = r_p +/- U(0.5, 1.5) (the side at random) and s_p ~ U(0.8, 2.6), and
+labels drawn as Bernoulli from the planted model of the same arm (or, with --labels expected, the planted probabilities
+themselves, the infinite-data limit). World B plants the curve of every (protein, compartment) at that compartment's
+rest with width 1.5 (a protein in several compartments cannot have one shared centre at each rest, so the null is
+planted per compartment and the shared-centre fit is misspecified for those proteins), and multiplies every stated
+edge by its own factor drawn from U(0.3, 1.0), a derived edge taking its parent's; "B clean" is world B without those
+factors, the drift that label noise and the sharing alone produce. The fit starts every centre at r_p plus or minus
+0.05 (the sign at random, independent of the planted side: a centre started exactly at rest has no gradient under the
+raw form) and every width at 1.5, learns the centres, widths and relation gains (from the planted ones) with Adam on
+the training perturbations' mean binary cross-entropy for a fixed number of full-batch steps, the rate falling along a
+cosine to a hundredth of its start, and keeps the head at its planted values except the per-node gate when that switch
+is on (and the edge gates, when on, start at 0.5, where every share is as ungated, with no prior penalty). Where the
+solve is iterated, a perturbation whose planted steady state the iteration does not reach (PLANTED_TOLERANCE within
+MAX_ITERATIONS) gets no label and is left out, and one that does not settle within FIT_MAX_ITERATIONS under the
+current fitted parameters is left out of that step's loss; both are counted in the output. Recovery is scored per (protein, compartment): the side
+of rest (sign of c - r_k), the slope 2(c - r_k)/s^2 (the elasticity towards pH at rest) and the static discount
+w_pk(0); and per protein the width. Drift in world B is |c - r_k| per (protein, compartment). After a world A fit, the
+inference ablation of the Fable check's item M4 sets every learned centre to r_p in the fitted model and reports the
+change in held-out loss. Wall time is reported for every run.
+
+Usage:
+  PYTHONPATH=. python experiments/ph_optimum_planted_controls.py world --world-seed 0
+  PYTHONPATH=. python experiments/ph_optimum_planted_controls.py control2 --world-seeds 0 1 2 --output c2.json
+  PYTHONPATH=. python experiments/ph_optimum_planted_controls.py control3 --world-seeds 0 1 2 --jobs 4 --output c3.json
+  PYTHONPATH=. python experiments/ph_optimum_planted_controls.py summarise c2.json c3.json
 """
 from __future__ import annotations
 
+import argparse
+import json
+import math
+import multiprocessing
+import subprocess
+import time
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from mechanistic_pathway_learning.graph.compartment_resting_ph import resting_ph
+from mechanistic_pathway_learning.models.linear_response_encoder import (
+    DEFAULT_PH_ACTIVITY_WIDTH,
+    PH_ACTIVITY_WIDTH_BOUNDS,
+    SMALLEST_PROTON_FRACTION,
+)
+from mechanistic_pathway_learning.models.noisy_or_pathway_module_model import HardConcreteNodeGate
+
+DTYPE = torch.float64
+COMPARTMENTS = ("c", "m", "l", "g", "x")  # cytosol, mitochondrion, lysosome, Golgi, peroxisome
+STATED_RELATIONS = ("encodes", "regulates_transcription_of", "activates", "inhibits", "catalyzed_by", "substrate_of", "product_of")
+DEPLETION_RELATION = "depletes_substrate"
+RELATIONS = STATED_RELATIONS + (DEPLETION_RELATION,)  # the encoder appends the derived relation after the stated ones
+PLANTED_GAIN = {"encodes": 0.85, "regulates_transcription_of": 0.7, "activates": 0.6, "inhibits": 0.6, "catalyzed_by": 0.8,
+                "substrate_of": 0.6, "product_of": 0.8, "depletes_substrate": 0.5}
+CONTRACTION = 0.9  # the encoder's default bound on every gain
+DAMPING = 0.5  # the encoder's default
+PUMP_PROTON_WEIGHT = 4.0  # a pump's product edge to its proton node, as a share weight (decision 4.11)
+LARGEST_PROTON_FRACTION = 0.9  # the live arm's sensitivity makes the largest |sensitivity * deviation| of a world this
+WIDTH_LOW, WIDTH_HIGH = PH_ACTIVITY_WIDTH_BOUNDS
+SEED_WIDTH = DEFAULT_PH_ACTIVITY_WIDTH
+RANK_TOLERANCE = 1e-7  # singular values of unit-norm columns above this count towards the numerical rank
+ZERO_COLUMN = 1e-12  # a Jacobian column with a smaller norm is taken as zero
+MIRROR_BLIND = 1e-12  # a mirror whose largest output change is below this changes no output
+MOVED_THRESHOLDS = (1e-6, 1e-4)  # probability per pH unit of the centre
+# relative change per column at which the iteration of a live deviation inside the solve stops: in a fit, at the planted
+# truth (labels), and in control 2; MAX_ITERATIONS caps the planted truth's iteration, CONTROL2_MAX_ITERATIONS control
+# 2's and FIT_MAX_ITERATIONS a fit's
+FIT_TOLERANCE, PLANTED_TOLERANCE, JACOBIAN_TOLERANCE = 1e-10, 1e-12, 1e-13
+MAX_ITERATIONS, CONTROL2_MAX_ITERATIONS, FIT_MAX_ITERATIONS = 3000, 1000, 400
+UNTRAINED_LOG_ALPHA, UNTRAINED_LINK_LOGIT, UNTRAINED_LEAK_LOGIT = -1.0, -3.0, -4.0  # the noisy-OR head's defaults
+
+
+@dataclass(frozen=True)
+class Arm:
+    placement: str  # "post_loop" (as built) or "inside" (as decided)
+    normalised: bool  # w(d) / w(0) rather than w(d)
+    deviation: str  # "inert" (d = 0) or "live"
+    attach: str  # "own_field" for post_loop; "edge" or "node" inside the solve
+
+    @property
+    def name(self) -> str:
+        return f"{self.placement}/{'normalised' if self.normalised else 'raw'}/{self.deviation}/{self.attach}"
+
+
+ARMS = tuple(Arm("post_loop", normalised, deviation, "own_field") for normalised in (False, True) for deviation in ("inert", "live")) + \
+    tuple(Arm("inside", normalised, deviation, attach) for attach in ("edge", "node") for normalised in (False, True) for deviation in ("inert", "live"))
+ARM_BY_NAME = {arm.name: arm for arm in ARMS}
+
+
+def width_from_logit(logit: torch.Tensor) -> torch.Tensor:
+    """S3a's bounded transform: 0.7 + 2.1 * sigmoid(logit)."""
+    return WIDTH_LOW + (WIDTH_HIGH - WIDTH_LOW) * torch.sigmoid(logit)
+
+
+def logit_of_width(width) -> torch.Tensor:
+    width = torch.as_tensor(width, dtype=DTYPE)
+    return torch.log((width - WIDTH_LOW) / (WIDTH_HIGH - width))
+
+
+@dataclass
+class World:
+    """A planted graph. Node-major throughout: a field is [nodes, perturbations]."""
+    seed: int
+    node_names: list
+    node_kind: np.ndarray  # gene, protein, reaction, metabolite, proton
+    rest: np.ndarray  # [compartments] resting pH
+    stated: dict  # the stated edges before derivation: source, target, relation, sign, weight (numpy)
+    entries: dict  # every propagating entry (torch): source, target, relation, sign, weight, parent (stated edge index)
+    proton_nodes: np.ndarray  # [compartments]
+    enzyme_node: np.ndarray  # [P] protein node of each pH-weighted protein
+    enzyme_gene: np.ndarray  # [P] its gene node
+    enzyme_compartments: list  # [P] tuple of compartment indices
+    enzyme_role: list  # [P] "pump", "enzyme" or "isozyme"
+    group: np.ndarray  # [P] 1, 2 or 3 (three or more distinct resting values)
+    reference_rest: np.ndarray  # [P] r_p: the resting pH, or the mean of the compartments' for a protein in several
+    catalysis_entry: np.ndarray  # [Q] entry index of each catalysis edge, one per (protein, compartment) slot
+    slot_protein: np.ndarray  # [Q]
+    slot_compartment: np.ndarray  # [Q]
+    slot_reaction: np.ndarray  # [Q] the reaction node
+    isozyme_reactions: list  # reaction nodes with two catalysts in one compartment
+    gene_nodes: np.ndarray
+    perturbation_genes: np.ndarray  # [B, 2] gene node per slot, -1 padding
+    perturbation_signs: np.ndarray  # [B, 2]
+    readable_nodes: np.ndarray  # the nodes a planted module may read (not protons, genes)
+    input_matrix: torch.Tensor | None = None  # world_input's cache
+
+    @property
+    def num_nodes(self) -> int:
+        return len(self.node_names)
+
+    @property
+    def num_perturbations(self) -> int:
+        return len(self.perturbation_genes)
+
+
+def make_world(seed: int, one_compartment: int = 16, two_compartments: int = 12, three_or_more: int = 10, isozyme_pairs: int = 4,
+               transcription_factors: int = 6, metabolites_per_compartment: int = 8, signalling_edges: int = 10, combinations: int = 134,
+               proton_reaction_share: float = 0.25) -> World:
+    """The planted graph and perturbations of one seed (see the module docstring). The same seed gives the same world."""
+    generator = np.random.default_rng(seed)
+    num_compartments = len(COMPARTMENTS)
+    rest = np.array([resting_ph(letter) for letter in COMPARTMENTS], dtype=float)
+    names, kinds = [], []
+
+    def node(name: str, kind: str) -> int:
+        names.append(name)
+        kinds.append(kind)
+        return len(names) - 1
+
+    rows: list[tuple[int, int, str, float, float]] = []  # source, target, relation, sign, weight
+
+    def edge(source: int, target: int, relation: str, sign: float = 1.0, weight: float = 1.0) -> None:
+        rows.append((source, target, relation, float(sign), float(weight)))
+
+    protons = np.array([node(f"H+[{letter}]", "proton") for letter in COMPARTMENTS])
+    metabolite = [[node(f"M{index}[{letter}]", "metabolite") for index in range(metabolites_per_compartment)] for letter in COMPARTMENTS]
+    roles, compartments_of = [], []
+    for k in range(num_compartments):
+        roles.append("pump")
+        compartments_of.append((k,))
+    for _ in range(one_compartment):
+        roles.append("enzyme")
+        compartments_of.append((int(generator.integers(num_compartments)),))
+    for _ in range(two_compartments):
+        roles.append("enzyme")
+        compartments_of.append(tuple(sorted(int(k) for k in generator.choice(num_compartments, 2, replace=False))))
+    for _ in range(three_or_more):
+        roles.append("enzyme")
+        compartments_of.append(tuple(sorted(int(k) for k in generator.choice(num_compartments, int(generator.choice([3, 4])), replace=False))))
+    genes, proteins = [], []
+    for index, role in enumerate(roles):
+        genes.append(node(f"GENE:{role}{index}", "gene"))
+        proteins.append(node(f"PROTEIN:{role}{index}", "protein"))
+        edge(genes[-1], proteins[-1], "encodes")
+    reaction_of: dict[tuple[int, int], int] = {}  # (enzyme index, compartment) -> reaction node
+    slots: list[tuple[int, int, int]] = []  # (enzyme index, compartment, reaction node), one per catalysis edge
+    for index, (role, compartments) in enumerate(zip(roles, compartments_of)):
+        substrates = generator.choice(metabolites_per_compartment, int(generator.integers(1, 3)), replace=False)
+        products = generator.choice(np.setdiff1d(np.arange(metabolites_per_compartment), substrates), int(generator.integers(1, 3)), replace=False)
+        proton_role = None if role == "pump" or generator.random() >= proton_reaction_share else ("product" if generator.random() < 0.5 else "substrate")
+        for k in compartments:
+            reaction = node(f"REACTION:{role}{index}[{COMPARTMENTS[k]}]", "reaction")
+            reaction_of[(index, k)] = reaction
+            slots.append((index, k, reaction))
+            edge(proteins[index], reaction, "catalyzed_by")
+            for substrate in substrates:
+                edge(metabolite[k][int(substrate)], reaction, "substrate_of")
+            for product in products:
+                edge(reaction, metabolite[k][int(product)], "product_of")
+            if role == "pump":
+                edge(reaction, int(protons[k]), "product_of", weight=PUMP_PROTON_WEIGHT)
+            elif proton_role == "product":
+                edge(reaction, int(protons[k]), "product_of")
+            elif proton_role == "substrate":
+                edge(int(protons[k]), reaction, "substrate_of")
+    # isozymes: a one-compartment protein of its own whose only reaction is an existing enzyme's copy in that compartment
+    candidates = [(index, k) for (index, k) in reaction_of if roles[index] == "enzyme"]
+    isozyme_reactions = []
+    for pair in range(isozyme_pairs):
+        index, k = candidates[int(generator.integers(len(candidates)))]
+        roles.append("isozyme")
+        compartments_of.append((k,))
+        genes.append(node(f"GENE:isozyme{len(roles) - 1}", "gene"))
+        proteins.append(node(f"PROTEIN:isozyme{len(roles) - 1}", "protein"))
+        edge(genes[-1], proteins[-1], "encodes")
+        reaction = reaction_of[(index, k)]
+        edge(proteins[-1], reaction, "catalyzed_by")
+        slots.append((len(roles) - 1, k, reaction))
+        isozyme_reactions.append(reaction)
+    # transport between the cytosol and each organelle, uncatalysed and so unweighted
+    for k in range(1, num_compartments):
+        for direction in (0, 0, 1):
+            which = int(generator.integers(metabolites_per_compartment))
+            transport = node(f"TRANSPORT:{which}[c<->{COMPARTMENTS[k]}]{direction}", "reaction")
+            source, target = (metabolite[0][which], metabolite[k][which]) if direction == 0 else (metabolite[k][which], metabolite[0][which])
+            edge(source, transport, "substrate_of")
+            edge(transport, target, "product_of")
+    # transcription factors (not enzymes: no pH weight) and signalling between proteins, so that a protein's field moves
+    # under perturbations of genes other than its own
+    enzyme_genes = list(genes)
+    factor_proteins = []
+    for factor in range(transcription_factors):
+        gene = node(f"GENE:factor{factor}", "gene")
+        protein = node(f"PROTEIN:factor{factor}", "protein")
+        edge(gene, protein, "encodes")
+        genes.append(gene)
+        factor_proteins.append(protein)
+        for target in generator.choice(len(enzyme_genes), int(generator.integers(3, 6)), replace=False):
+            edge(protein, enzyme_genes[int(target)], "regulates_transcription_of", sign=1.0 if generator.random() < 0.7 else -1.0)
+    senders = factor_proteins + proteins
+    for _ in range(signalling_edges):
+        source = senders[int(generator.integers(len(senders)))]
+        target = proteins[int(generator.integers(len(proteins)))]
+        if source != target:
+            relation = "activates" if generator.random() < 0.6 else "inhibits"
+            edge(source, target, relation, sign=1.0 if relation == "activates" else -1.0)
+    stated = {"source": np.array([row[0] for row in rows]), "target": np.array([row[1] for row in rows]),
+              "relation": np.array([RELATIONS.index(row[2]) for row in rows]), "sign": np.array([row[3] for row in rows]),
+              "weight": np.array([row[4] for row in rows])}
+    entries = expand_entries(stated, protons)
+    node_kind = np.array(kinds)
+    catalysis = RELATIONS.index("catalyzed_by")
+    catalysis_entry = []  # one catalysis entry per slot, matched by (protein node, reaction node)
+    entry_key = {(int(s), int(t), int(r)): position for position, (s, t, r) in
+                 enumerate(zip(entries["source"].tolist(), entries["target"].tolist(), entries["relation"].tolist()))}
+    for index, _, reaction in slots:
+        catalysis_entry.append(entry_key[(proteins[index], reaction, catalysis)])
+    group = np.array([min(len({rest[k] for k in compartments}), 3) for compartments in compartments_of])
+    reference_rest = np.array([float(np.mean([rest[k] for k in compartments])) for compartments in compartments_of])
+    singles = [(gene, sign) for gene in genes for sign in (-1.0, 1.0)]
+    perturbation_genes = np.full((len(singles) + combinations, 2), -1, dtype=np.int64)
+    perturbation_signs = np.zeros((len(singles) + combinations, 2))
+    for row, (gene, sign) in enumerate(singles):
+        perturbation_genes[row, 0], perturbation_signs[row, 0] = gene, sign
+    for row in range(len(singles), len(singles) + combinations):
+        chosen = generator.choice(len(genes), 2, replace=False)
+        perturbation_genes[row] = [genes[int(chosen[0])], genes[int(chosen[1])]]
+        perturbation_signs[row] = generator.choice([-1.0, 1.0], 2)
+    readable = np.flatnonzero(np.isin(node_kind, ["protein", "reaction", "metabolite"]))
+    return World(seed=seed, node_names=names, node_kind=node_kind, rest=rest, stated=stated, entries=entries, proton_nodes=protons,
+                 enzyme_node=np.array(proteins), enzyme_gene=np.array(genes[:len(proteins)]), enzyme_compartments=compartments_of,
+                 enzyme_role=roles, group=group, reference_rest=reference_rest, catalysis_entry=np.array(catalysis_entry),
+                 slot_protein=np.array([slot[0] for slot in slots]), slot_compartment=np.array([slot[1] for slot in slots]),
+                 slot_reaction=np.array([slot[2] for slot in slots]), isozyme_reactions=isozyme_reactions, gene_nodes=np.array(genes),
+                 perturbation_genes=perturbation_genes, perturbation_signs=perturbation_signs, readable_nodes=readable)
+
+
+def expand_entries(stated: dict, non_propagating: np.ndarray) -> dict:
+    """The encoder's expanded_adjacency_entries for these relations: the stated edges, a depletes_substrate entry
+    (reaction -> substrate, sign -1, the parent's weight) per substrate_of edge, then every entry leaving a
+    non-propagating node dropped."""
+    substrate = stated["relation"] == RELATIONS.index("substrate_of")
+    parent = np.concatenate([np.arange(len(stated["source"])), np.flatnonzero(substrate)])
+    source = np.concatenate([stated["source"], stated["target"][substrate]])
+    target = np.concatenate([stated["target"], stated["source"][substrate]])
+    relation = np.concatenate([stated["relation"], np.full(int(substrate.sum()), RELATIONS.index(DEPLETION_RELATION))])
+    sign = np.concatenate([stated["sign"], -np.ones(int(substrate.sum()))])
+    weight = np.concatenate([stated["weight"], stated["weight"][substrate]])
+    keep = ~np.isin(source, non_propagating)
+    return {name: torch.as_tensor(values[keep]) for name, values in
+            (("source", source), ("target", target), ("relation", relation), ("sign", sign), ("weight", weight), ("parent", parent))}
+
+
+@dataclass
+class Layout:
+    """Dense incidence matrices of one world, so that every operation of the forward pass is a product (which keeps it
+    differentiable in forward mode under vmap)."""
+    num_nodes: int
+    entry_target: torch.Tensor  # [N, E]
+    entry_source: torch.Tensor  # [E, N]
+    catalysis_target: torch.Tensor  # [N, Q]
+    catalysis_source: torch.Tensor  # [Q, N]
+    catalysis_mask: torch.Tensor  # [E] 1 on catalysis entries
+    catalysis_index: torch.Tensor  # [Q] the entry index of each slot's catalysis edge, in slot order
+    reaction_mean: torch.Tensor  # [N, Q] 1 / (catalysts of the reaction) on each slot's reaction row
+    proton_select: torch.Tensor  # [K, N]
+    slot_compartment: torch.Tensor  # [Q, K] one-hot
+    slot_protein: torch.Tensor  # [Q, P] one-hot
+    slot_rest: torch.Tensor  # [Q]
+
+
+def layout_of(world: World) -> Layout:
+    entries = world.entries
+    num_nodes, num_entries = world.num_nodes, len(entries["source"])
+    entry_target = torch.zeros(num_nodes, num_entries, dtype=DTYPE)
+    entry_target[entries["target"], torch.arange(num_entries)] = 1.0
+    entry_source = torch.zeros(num_entries, num_nodes, dtype=DTYPE)
+    entry_source[torch.arange(num_entries), entries["source"]] = 1.0
+    slots = torch.as_tensor(world.catalysis_entry)
+    num_slots = len(slots)
+    catalysis_mask = torch.zeros(num_entries, dtype=DTYPE)
+    catalysis_mask[slots] = 1.0
+    catalysts = np.bincount(world.slot_reaction, minlength=num_nodes)
+    reaction_mean = torch.zeros(num_nodes, num_slots, dtype=DTYPE)
+    reaction_mean[torch.as_tensor(world.slot_reaction), torch.arange(num_slots)] = torch.as_tensor(1.0 / catalysts[world.slot_reaction], dtype=DTYPE)
+    proton_select = torch.zeros(len(world.proton_nodes), num_nodes, dtype=DTYPE)
+    proton_select[torch.arange(len(world.proton_nodes)), torch.as_tensor(world.proton_nodes)] = 1.0
+    slot_compartment = torch.nn.functional.one_hot(torch.as_tensor(world.slot_compartment), len(world.rest)).to(DTYPE)
+    slot_protein = torch.nn.functional.one_hot(torch.as_tensor(world.slot_protein), len(world.enzyme_node)).to(DTYPE)
+    return Layout(num_nodes, entry_target, entry_source, entry_target[:, slots], entry_source[slots], catalysis_mask, slots, reaction_mean,
+                  proton_select, slot_compartment, slot_protein, torch.as_tensor(world.rest[world.slot_compartment], dtype=DTYPE))
+
+
+def world_input(world: World) -> torch.Tensor:
+    """u: [N, every perturbation], the perturbation's sign at each perturbed gene node (magnitude 1), built once."""
+    if world.input_matrix is None:
+        field = torch.zeros(world.num_nodes, world.num_perturbations, dtype=DTYPE)
+        for column, (genes, signs) in enumerate(zip(world.perturbation_genes, world.perturbation_signs)):
+            for gene, sign in zip(genes, signs):
+                if gene >= 0:
+                    field[int(gene), column] += float(sign)
+        world.input_matrix = field
+    return world.input_matrix
+
+
+def entry_values(world: World, layout: Layout, gain: torch.Tensor, edge_multiplier: torch.Tensor | None, edge_gate: torch.Tensor | None) -> torch.Tensor:
+    """[E] each entry's gain * multiplier * sign * share, the share being the entry's (gated) weight over the summed
+    (gated) weight entering its target: the total_in_degree normalisation with decision 4.11's weights and 9.57's gates."""
+    entries = world.entries
+    weight = entries["weight"].to(DTYPE)
+    if edge_gate is not None:
+        weight = weight * edge_gate[entries["parent"]]
+    divisor = layout.entry_target @ weight
+    share = weight / (layout.entry_target.T @ divisor).clamp_min(torch.finfo(DTYPE).tiny)
+    multiplier = 1.0 if edge_multiplier is None else edge_multiplier[entries["parent"]]
+    return gain[entries["relation"]] * multiplier * entries["sign"].to(DTYPE) * share
+
+
+def slot_weights(arm: Arm, layout: Layout, centre: torch.Tensor, width: torch.Tensor, shift: torch.Tensor | None,
+                 slot_centre: torch.Tensor | None = None) -> torch.Tensor:
+    """[Q, B] (or [Q, 1] with no shift) each slot's weight, exp(-((rest + d - c) / s) ** 2), divided by its value at d = 0
+    when the arm normalises. shift is [K, B] in pH units."""
+    c = layout.slot_protein @ centre if slot_centre is None else slot_centre
+    s = layout.slot_protein @ width
+    rest = layout.slot_rest
+    d = torch.zeros(len(rest), 1, dtype=DTYPE) if shift is None else layout.slot_compartment @ shift
+    offset = (rest - c)[:, None]
+    if arm.normalised:  # w(d) / w(0) = exp(-(d^2 + 2 d (rest - c)) / s^2), the form that is 1 at rest
+        return torch.exp(-(d ** 2 + 2.0 * d * offset) / s[:, None] ** 2)
+    return torch.exp(-((offset + d) / s[:, None]) ** 2)
+
+
+def ph_shift(layout: Layout, field: torch.Tensor, sensitivity: torch.Tensor) -> torch.Tensor:
+    """[K, B] the encoder's shift: -log10(clamp(1 + sensitivity * proton deviation))."""
+    fraction = sensitivity[:, None] * (layout.proton_select @ field)
+    return -torch.log10(torch.clamp(1.0 + fraction, min=1.0 + SMALLEST_PROTON_FRACTION))
+
+
+def prepare(world: World, layout: Layout, params: dict) -> dict:
+    """The parts of a forward pass that do not depend on the centres and widths (the entries' values and the
+    adjacency), for callers that hold the gains, multipliers and gates fixed and move only the pH parameters."""
+    values = entry_values(world, layout, params["gain"], params.get("edge_multiplier"), params.get("edge_gate"))
+    adjacency = (layout.entry_target * values[None, :]) @ layout.entry_source  # [N, N]
+    catalysis_values = values * layout.catalysis_mask
+    other = adjacency - (layout.entry_target * catalysis_values[None, :]) @ layout.entry_source
+    return {"values": values, "adjacency": adjacency, "other": other, "post_loop_fields": {}}
+
+
+def settle(world: World, layout: Layout, arm: Arm, params: dict, rows, steps: int | None = None, tolerance: float = FIT_TOLERANCE,
+           max_iterations: int = MAX_ITERATIONS, prepared: dict | None = None) -> dict:
+    """The settled, weighted field [N, B] of the perturbations in rows, with the iteration's convergence.
+
+    params: centre [P], width [P], gain [R], sensitivity [K], and optionally edge_multiplier [stated], edge_gate
+    [stated], slot_centre [Q] (a per-slot centre in place of the shared one; world B's planted null). Where the weight
+    leaves the system linear the fixed point is an exact solve. Otherwise (inside the solve, deviation live) the damped
+    iteration h <- (1 - damping) h + damping (messages(h, w(h)) + u) starts from the exact solve with every weight at
+    d = 0 and either runs a fixed number of steps over every column (for forward-mode differentiation under vmap, which
+    cannot follow a data-dependent stop) or stops each column once its relative change is below tolerance, updating
+    only the columns still moving, to at most max_iterations. Returned with the field: converged [B] and
+    column_iterations [B] (numpy; the step at which each column met the tolerance, max_iterations where it did not), and
+    iterations, the largest of them."""
+    rows = np.asarray(rows)
+    u = world_input(world)[:, rows]
+    prepared = prepare(world, layout, params) if prepared is None else prepared
+    values, adjacency, other = prepared["values"], prepared["adjacency"], prepared["other"]
+    identity = torch.eye(layout.num_nodes, dtype=DTYPE)
+    live = arm.deviation == "live"
+    centre, width, slot_centre = params["centre"], params["width"], params.get("slot_centre")
+    report = {"iterations": 0, "converged": np.ones(len(rows), dtype=bool), "column_iterations": np.zeros(len(rows), dtype=np.int64)}
+    if arm.placement == "post_loop":
+        key = rows.tobytes()
+        field = prepared["post_loop_fields"].get(key)
+        if field is None:
+            field = torch.linalg.solve(identity - adjacency, u)
+            if not torch.is_grad_enabled() or not field.requires_grad:
+                prepared["post_loop_fields"][key] = field
+        shift = ph_shift(layout, field, params["sensitivity"]) if live else None
+        weights = slot_weights(arm, layout, centre, width, shift, slot_centre)
+        node_factor = 1.0 + layout.reaction_mean @ (weights - 1.0)  # [N, B or 1]: the catalysts' mean on catalysed reactions
+        return {"field": node_factor * field, "settled": field, **report}
+    catalysis = values[layout.catalysis_index]
+
+    def messages(state: torch.Tensor, weights: torch.Tensor) -> torch.Tensor:
+        if arm.attach == "edge":  # each catalysis edge's message scaled by its own slot's weight
+            carried = (catalysis[:, None] * weights) * (layout.catalysis_source @ state)
+            return other @ state + layout.catalysis_target @ carried
+        node_factor = 1.0 + layout.reaction_mean @ (weights - 1.0)
+        return node_factor * (adjacency @ state)
+
+    def step(state: torch.Tensor, inputs: torch.Tensor) -> torch.Tensor:
+        weights = slot_weights(arm, layout, centre, width, ph_shift(layout, state, params["sensitivity"]), slot_centre)
+        return (1.0 - DAMPING) * state + DAMPING * (messages(state, weights) + inputs)
+
+    resting = slot_weights(arm, layout, centre, width, None, slot_centre)  # [Q, 1], the weights at d = 0
+    if arm.attach == "edge":
+        resting_matrix = other + (layout.catalysis_target * (catalysis * resting[:, 0])[None, :]) @ layout.catalysis_source
+    else:
+        resting_matrix = (1.0 + layout.reaction_mean @ (resting - 1.0)) * adjacency
+    field = torch.linalg.solve(identity - resting_matrix, u)  # exact where d = 0, the start of the iteration otherwise
+    if not live:
+        return {"field": field, "settled": field, **report}
+    if steps is not None:
+        for _ in range(steps):
+            field = step(field, u)
+        report.update(iterations=steps, column_iterations=np.full(len(rows), steps))
+        return {"field": field, "settled": field, **report}
+    active = torch.arange(len(rows))
+    column_iterations = np.full(len(rows), max_iterations, dtype=np.int64)
+    for iteration in range(1, max_iterations + 1):
+        state = field[:, active]
+        updated = step(state, u[:, active])
+        change = torch.linalg.vector_norm(updated - state, dim=0) / torch.linalg.vector_norm(state, dim=0).clamp_min(1e-300)
+        field = field.index_copy(1, active, updated)
+        settled_now = (change < tolerance).detach().numpy()
+        column_iterations[active.numpy()[settled_now]] = iteration
+        active = active[torch.as_tensor(~settled_now)]
+        if len(active) == 0:
+            break
+    converged = np.ones(len(rows), dtype=bool)
+    converged[active.numpy()] = False
+    report.update(iterations=int(column_iterations.max()), converged=converged, column_iterations=column_iterations)
+    return {"field": field, "settled": field, **report}
+
+
+def head_output(head: dict, field: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """(symptom probability [B, S], module activation [K, B]) of the one-channel noisy-OR head."""
+    pooled = head["gate"] @ field  # [K, B]
+    activation = torch.sigmoid(head["readout"][:, None] * pooled + head["bias"][:, None])
+    link = torch.sigmoid(head["link_logit"])  # [K, S]
+    leak = torch.sigmoid(head["leak_logit"])  # [S]
+    log_none = torch.log1p(-leak)[None, :] + torch.log1p(-(activation.T[:, :, None] * link[None, :, :])).sum(dim=1)
+    return 1.0 - torch.exp(log_none), activation
+
+
+def untrained_head(world: World, modules: int, symptoms: int, seed: int) -> dict:
+    """The head before training: every gate the expected hard concrete gate of the package's HardConcreteNodeGate as
+    constructed (log-alpha -1 plus its default noise of 0.01, drawn under the seed), readouts drawn as the package draws
+    them for one channel, biases 0, links and leaks at the package's initial logits. On one channel the gates are then
+    nearly equal on every node, so the head reads little more than each module's sum of the field over all nodes; the
+    package's head reads several channels through per-module readout weights, which this one-channel head cannot."""
+    with torch.random.fork_rng():
+        torch.manual_seed(seed + 5)
+        gate = HardConcreteNodeGate(modules, world.num_nodes, initial_log_alpha=UNTRAINED_LOG_ALPHA).expected_gate().detach().to(DTYPE)
+    generator = torch.Generator().manual_seed(seed + 7)
+    return {"gate": gate,
+            "readout": torch.randn(modules, generator=generator, dtype=DTYPE), "bias": torch.zeros(modules, dtype=DTYPE),
+            "link_logit": torch.full((modules, symptoms), UNTRAINED_LINK_LOGIT, dtype=DTYPE),
+            "leak_logit": torch.full((symptoms,), UNTRAINED_LEAK_LOGIT, dtype=DTYPE)}
+
+
+def planted_head(world: World, layout: Layout, gain: torch.Tensor, modules: int = 6, symptoms: int = 8, support: int = 12, seed: int = 0) -> dict:
+    """The planted head: each module reads `support` proteins, reactions and metabolites with gates in (0.5, 0.95) and
+    every other node at sigmoid(-6); its readout is scaled so that readout * pooled field has a standard deviation of 2
+    over the world's perturbations on the unweighted field; bias -1; each symptom linked at 0.85 to two modules and at
+    0.02 to the rest; leak 0.05."""
+    generator = np.random.default_rng(seed + 11)
+    gate_logit = np.full((modules, world.num_nodes), -6.0)
+    for module in range(modules):
+        chosen = generator.choice(world.readable_nodes, support, replace=False)
+        gate_logit[module, chosen] = generator.uniform(0.0, 3.0, support)
+    gate = torch.sigmoid(torch.as_tensor(gate_logit, dtype=DTYPE))
+    base = settle(world, layout, ARMS[0], {"centre": torch.as_tensor(world.reference_rest, dtype=DTYPE),
+                                           "width": torch.full((len(world.enzyme_node),), SEED_WIDTH, dtype=DTYPE), "gain": gain,
+                                           "sensitivity": torch.zeros(len(world.rest), dtype=DTYPE)}, np.arange(world.num_perturbations))["settled"]
+    pooled = gate @ base
+    signs = torch.as_tensor(generator.choice([-1.0, 1.0], modules), dtype=DTYPE)
+    readout = signs * 2.0 / pooled.std(dim=1).clamp_min(1e-12)
+    link = np.full((modules, symptoms), 0.02)
+    for symptom in range(symptoms):
+        link[generator.choice(modules, 2, replace=False), symptom] = 0.85
+    return {"gate_logit": torch.as_tensor(gate_logit, dtype=DTYPE), "gate": gate, "readout": readout, "bias": torch.full((modules,), -1.0, dtype=DTYPE),
+            "link_logit": torch.logit(torch.as_tensor(link, dtype=DTYPE)), "leak_logit": torch.logit(torch.full((symptoms,), 0.05, dtype=DTYPE))}
+
+
+def planted_gain() -> torch.Tensor:
+    return torch.as_tensor([PLANTED_GAIN[name] for name in RELATIONS], dtype=DTYPE)
+
+
+def live_sensitivity(world: World, layout: Layout) -> torch.Tensor:
+    """[K] per compartment, the sensitivity that makes the largest |sensitivity * proton deviation| over the world's
+    perturbations LARGEST_PROTON_FRACTION on the unweighted field of the planted gains (0 where nothing reaches the
+    proton node). The same for every arm and world of a seed: a property of the compartment."""
+    base = settle(world, layout, ARMS[0], {"centre": torch.as_tensor(world.reference_rest, dtype=DTYPE),
+                                           "width": torch.full((len(world.enzyme_node),), SEED_WIDTH, dtype=DTYPE), "gain": planted_gain(),
+                                           "sensitivity": torch.zeros(len(world.rest), dtype=DTYPE)}, np.arange(world.num_perturbations))["settled"]
+    largest = (layout.proton_select @ base).abs().max(dim=1).values
+    return torch.where(largest > 1e-15, LARGEST_PROTON_FRACTION / largest.clamp_min(1e-300), torch.zeros_like(largest))
+
+
+def world_summary(world: World) -> dict:
+    """Counts per group, isozymes, perturbations, and how far each compartment's pH moves under the live sensitivity."""
+    layout = layout_of(world)
+    sensitivity = live_sensitivity(world, layout)
+    base = settle(world, layout, ARMS[0], {"centre": torch.as_tensor(world.reference_rest, dtype=DTYPE),
+                                           "width": torch.full((len(world.enzyme_node),), SEED_WIDTH, dtype=DTYPE), "gain": planted_gain(),
+                                           "sensitivity": sensitivity}, np.arange(world.num_perturbations))["settled"]
+    shift = ph_shift(layout, base, sensitivity).numpy()  # [K, B]
+    bins = {"below 1e-9 (numerically none)": lambda x: x < 1e-9, "[1e-9, 0.01)": lambda x: (x >= 1e-9) & (x < 0.01), "[0.01, 0.1)": lambda x: (x >= 0.01) & (x < 0.1),
+            "[0.1, 0.5)": lambda x: (x >= 0.1) & (x < 0.5), ">= 0.5": lambda x: x >= 0.5}
+    by_compartment = {}
+    for k, letter in enumerate(COMPARTMENTS):
+        magnitude = np.abs(shift[k])
+        by_compartment[letter] = {"resting_ph": float(world.rest[k]), "sensitivity": float(sensitivity[k]),
+                                  "perturbations_by_abs_shift_ph": {name: int(rule(magnitude).sum()) for name, rule in bins.items()},
+                                  "largest_acidifying_shift": float(shift[k].min()), "largest_alkalinising_shift": float(shift[k].max())}
+    moving_any = np.abs(shift).max(axis=0)
+    kinds, counts = np.unique(world.node_kind, return_counts=True)
+    return {"world_seed": world.seed, "nodes": {str(kind): int(count) for kind, count in zip(kinds, counts)},
+            "stated_edges": int(len(world.stated["source"])), "propagating_entries": int(len(world.entries["source"])),
+            "proteins_with_a_ph_weight": int(len(world.enzyme_node)),
+            "proteins_by_group": {label: int((world.group == group).sum()) for group, label in ((1, "one"), (2, "two"), (3, "three_or_more"))},
+            "proteins_by_role": {role: int(sum(r == role for r in world.enzyme_role)) for role in ("pump", "enzyme", "isozyme")},
+            "catalysis_slots": int(len(world.catalysis_entry)), "isozyme_reactions": int(len(world.isozyme_reactions)),
+            "perturbations": int(world.num_perturbations), "single_gene": int((world.perturbation_genes[:, 1] < 0).sum()),
+            "two_gene": int((world.perturbation_genes[:, 1] >= 0).sum()),
+            "perturbations_by_largest_abs_shift_ph_over_compartments": {name: int(rule(moving_any).sum()) for name, rule in bins.items()},
+            "compartments": by_compartment}
+
+
+# ---------------------------------------------------------------- control 2
+
+
+def numerical_rank(columns: np.ndarray) -> tuple[int, float]:
+    """(rank, smallest over largest singular value) of the nonzero columns scaled to unit norm."""
+    norms = np.linalg.norm(columns, axis=0)
+    kept = columns[:, norms > ZERO_COLUMN] / norms[norms > ZERO_COLUMN]
+    if kept.shape[1] == 0:
+        return 0, 0.0
+    singular = np.linalg.svd(kept, compute_uv=False)
+    ratio = float(singular[-1] / singular[0]) if kept.shape[1] == columns.shape[1] else 0.0
+    return int((singular > RANK_TOLERANCE).sum()), ratio
+
+
+def gate_columns(head: dict, field: torch.Tensor, probability: torch.Tensor, activation: torch.Tensor, nodes) -> np.ndarray:
+    """[B * S, K * len(nodes)] the outputs' derivatives in the head gates of the given nodes, in closed form:
+    dP_bs / dg_kn = (1 - P_bs) * link_ks / (1 - link_ks a_kb) * a_kb (1 - a_kb) * readout_k * field_nb."""
+    link = torch.sigmoid(head["link_logit"])  # [K, S]
+    a = activation.T  # [B, K]
+    through_module = (1.0 - probability)[:, None, :] * link[None, :, :] / (1.0 - a[:, :, None] * link[None, :, :])  # [B, K, S]
+    slope = a * (1.0 - a) * head["readout"][None, :]  # [B, K]
+    columns = []
+    for node in nodes:
+        per_module = through_module * (slope * field[node][:, None])[:, :, None]  # [B, K, S]
+        columns.append(per_module.permute(1, 0, 2).reshape(per_module.shape[1], -1).T)  # [B * S, K]
+    return torch.cat(columns, dim=1).numpy()
+
+
+def control2_configuration(world: World, layout: Layout, arm: Arm, head: dict, seed_offset: float, sensitivity: torch.Tensor) -> dict:
+    """Every protein's control 2 readings at one seed, one arm and one head.
+
+    Where the solve is iterated, a perturbation whose iteration does not settle within CONTROL2_MAX_ITERATIONS at the seed is
+    left out of every reading of the configuration (counted in unconverged_perturbations), the Jacobian is taken by
+    forward-mode differentiation through as many fixed steps as the slowest settling perturbation took, and a mirror's
+    output change is read over the perturbations that settle under the mirror too (the rest counted per protein)."""
+    started = time.time()
+    num_proteins = len(world.enzyme_node)
+    centre0 = torch.as_tensor(world.reference_rest + seed_offset, dtype=DTYPE)
+    width0 = torch.full((num_proteins,), SEED_WIDTH, dtype=DTYPE)
+    params = {"gain": planted_gain(), "sensitivity": sensitivity if arm.deviation == "live" else torch.zeros_like(sensitivity)}
+    prepared = prepare(world, layout, params)
+
+    def outputs(centre, width, rows, steps=None):
+        settled = settle(world, layout, arm, {**params, "centre": centre, "width": width}, rows, steps=steps, tolerance=JACOBIAN_TOLERANCE,
+                         max_iterations=CONTROL2_MAX_ITERATIONS, prepared=prepared)
+        probability, activation = head_output(head, settled["field"])
+        return probability, activation, settled
+
+    with torch.no_grad():
+        everything = outputs(centre0, width0, np.arange(world.num_perturbations))[2]
+    rows = np.flatnonzero(everything["converged"])
+    steps = int(everything["column_iterations"][rows].max()) if arm.placement == "inside" and arm.deviation == "live" else None
+    with torch.no_grad():
+        probability, activation, settled = outputs(centre0, width0, rows, steps)
+    flat = lambda centre, width: outputs(centre, width, rows, steps)[0].reshape(-1)  # noqa: E731
+    jacobian_centre, jacobian_width = torch.func.jacfwd(flat, argnums=(0, 1))(centre0, width0)  # [B * S, P] each
+    jacobian_centre, jacobian_width = jacobian_centre.numpy(), jacobian_width.numpy()
+    field = settled["field"]
+    records = []
+    for protein in range(num_proteins):
+        nodes = sorted(set(world.slot_reaction[world.slot_protein == protein].tolist()))
+        pair = np.stack([jacobian_centre[:, protein], jacobian_width[:, protein]], axis=1)
+        gates = gate_columns(head, field, probability, activation, nodes)
+        pair_rank, pair_ratio = numerical_rank(pair)
+        gate_rank, _ = numerical_rank(gates)
+        joint_rank, _ = numerical_rank(np.concatenate([pair, gates], axis=1))
+        mirror_changes, mirror_unconverged = [], 0
+        with torch.no_grad():
+            for k in world.enzyme_compartments[protein]:
+                mirrored = centre0.clone()
+                mirrored[protein] = 2.0 * world.rest[k] - centre0[protein]
+                mirrored_probability, _, mirrored_settled = outputs(mirrored, width0, rows)
+                kept = torch.as_tensor(mirrored_settled["converged"])
+                mirror_unconverged = max(mirror_unconverged, int((~kept).sum()))
+                mirror_changes.append(float((mirrored_probability[kept] - probability[kept]).abs().max()))
+        per_perturbation = np.abs(jacobian_centre[:, protein]).reshape(len(rows), -1).max(axis=1)
+        records.append({"protein": protein, "group": int(world.group[protein]), "role": world.enzyme_role[protein],
+                        "compartments": [COMPARTMENTS[k] for k in world.enzyme_compartments[protein]],
+                        "norm_centre": float(np.linalg.norm(pair[:, 0])), "norm_width": float(np.linalg.norm(pair[:, 1])),
+                        "pair_rank": pair_rank, "pair_singular_ratio": pair_ratio, "gate_rank": gate_rank,
+                        "pair_rank_beyond_gates": joint_rank - gate_rank, "mirror_change": min(mirror_changes),
+                        "mirror_change_by_compartment": mirror_changes, "mirror_unconverged_perturbations": mirror_unconverged,
+                        **{f"perturbations_moved_above_{threshold:g}": int((per_perturbation > threshold).sum()) for threshold in MOVED_THRESHOLDS}})
+    return {"arm": arm.name, "seed_offset": seed_offset, "perturbations_read": int(len(rows)), "iterations": steps or 0,
+            "unconverged_perturbations": int(world.num_perturbations - len(rows)), "seconds": round(time.time() - started, 2), "proteins": records}
+
+
+def control2_aggregate(records: list[dict]) -> dict:
+    """By group: medians and shares of the control 2 readings."""
+    out = {}
+    for group, label in ((1, "one"), (2, "two"), (3, "three_or_more")):
+        chosen = [record for record in records if record["group"] == group]
+        if not chosen:
+            continue
+        pick = lambda key: np.array([record[key] for record in chosen], dtype=float)  # noqa: E731
+        rank = pick("pair_rank")
+        mirror_blind = pick("mirror_change") < MIRROR_BLIND
+        out[label] = {"proteins": len(chosen), "median_norm_centre": float(np.median(pick("norm_centre"))),
+                      "median_norm_width": float(np.median(pick("norm_width"))),
+                      "share_pair_rank_0": float(np.mean(rank == 0)), "share_pair_rank_1": float(np.mean(rank == 1)),
+                      "share_pair_rank_2": float(np.mean(rank == 2)), "median_pair_singular_ratio": float(np.median(pick("pair_singular_ratio"))),
+                      "share_mirror_blind": float(np.mean(mirror_blind)), "median_mirror_change": float(np.median(pick("mirror_change"))),
+                      "share_rank_at_most_1_or_mirror_blind": float(np.mean((rank <= 1) | mirror_blind)),
+                      "share_pair_inside_gate_span": float(np.mean(pick("pair_rank_beyond_gates") == 0)),
+                      **{f"median_perturbations_moved_above_{threshold:g}": float(np.median(pick(f"perturbations_moved_above_{threshold:g}")))
+                         for threshold in MOVED_THRESHOLDS}}
+    return out
+
+
+def control2_world_head(task: dict) -> list[dict]:
+    """Control 2 for one world seed and one head over the task's arms and seed offsets (one process's share)."""
+    torch.set_num_threads(task.get("threads", 1))
+    world = make_world(task["world_seed"], **task.get("world_size", {}))
+    layout = layout_of(world)
+    sensitivity = live_sensitivity(world, layout)
+    head = untrained_head(world, 6, 8, task["world_seed"]) if task["head"] == "untrained" else planted_head(world, layout, planted_gain(), seed=task["world_seed"])
+    results = []
+    for name in task["arms"]:
+        for offset in task["seed_offsets"]:
+            configuration = control2_configuration(world, layout, ARM_BY_NAME[name], head, offset, sensitivity)
+            configuration.update({"world_seed": task["world_seed"], "head": task["head"], "by_group": control2_aggregate(configuration["proteins"])})
+            results.append(configuration)
+            print(f"control 2: world {task['world_seed']} head {task['head']} {name} seed {offset:+g}: {configuration['seconds']} s", flush=True)
+    return results
+
+
+def run_control2(world_seeds, heads=("untrained", "planted"), seed_offsets=(0.0, 1.0, -1.0), arms=ARMS, world_size: dict | None = None,
+                 jobs: int = 1) -> dict:
+    """Control 2 for every world seed, head, arm and seed offset, one process per (world seed, head) when jobs > 1;
+    world_size passes make_world's sizes (tests use a smaller world)."""
+    tasks = [{"world_seed": seed, "head": head, "arms": [arm.name for arm in arms], "seed_offsets": list(seed_offsets), "world_size": dict(world_size or {})}
+             for seed in world_seeds for head in heads]
+    if jobs > 1:
+        with multiprocessing.get_context("spawn").Pool(jobs) as pool:
+            parts = pool.map(control2_world_head, tasks)
+    else:
+        parts = [control2_world_head(task) for task in tasks]
+    return {"control": 2, "configurations": [configuration for part in parts for configuration in part]}
+
+
+# ---------------------------------------------------------------- control 3
+
+
+def bernoulli_cross_entropy(probability: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+    probability = probability.clamp(1e-12, 1.0 - 1e-12)
+    return -(target * torch.log(probability) + (1.0 - target) * torch.log1p(-probability)).mean()
+
+
+def planted_world(world: World, layout: Layout, kind: str, seed: int) -> dict:
+    """The planted truth of world A, B or B_clean (see the module docstring): centres, widths, per-slot centres,
+    edge multipliers."""
+    generator = np.random.default_rng(seed + 101)
+    num_proteins = len(world.enzyme_node)
+    if kind == "A":
+        side = generator.choice([-1.0, 1.0], num_proteins)
+        centre = world.reference_rest + side * generator.uniform(0.5, 1.5, num_proteins)
+        width = generator.uniform(0.8, 2.6, num_proteins)
+        return {"centre": torch.as_tensor(centre, dtype=DTYPE), "width": torch.as_tensor(width, dtype=DTYPE), "slot_centre": None, "edge_multiplier": None}
+    multiplier = None
+    if kind == "B":
+        multiplier = torch.as_tensor(generator.uniform(0.3, 1.0, len(world.stated["source"])), dtype=DTYPE)
+    return {"centre": torch.as_tensor(world.reference_rest, dtype=DTYPE), "width": torch.full((num_proteins,), SEED_WIDTH, dtype=DTYPE),
+            "slot_centre": layout.slot_rest.clone(), "edge_multiplier": multiplier}
+
+
+def control3_run(task: dict) -> dict:
+    """One fit: task holds world_seed, world (A, B or B_clean), arm, labels (bernoulli or expected), head_gate (fixed or
+    free), edge_gates (off or on), steps, learning rates and the held-out share."""
+    torch.set_num_threads(1)
+    started = time.time()
+    arm = ARM_BY_NAME[task["arm"]]
+    world = make_world(task["world_seed"], **task.get("world_size", {}))
+    layout = layout_of(world)
+    sensitivity = live_sensitivity(world, layout) if arm.deviation == "live" else torch.zeros(len(world.rest), dtype=DTYPE)
+    head = planted_head(world, layout, planted_gain(), seed=task["world_seed"])
+    truth = planted_world(world, layout, task["world"], task["world_seed"])
+    truth_params = {"centre": truth["centre"], "width": truth["width"], "gain": planted_gain(), "sensitivity": sensitivity,
+                    "slot_centre": truth["slot_centre"], "edge_multiplier": truth["edge_multiplier"]}
+    with torch.no_grad():
+        planted = settle(world, layout, arm, truth_params, np.arange(world.num_perturbations), tolerance=PLANTED_TOLERANCE)
+        planted_probability, _ = head_output(head, planted["field"])  # [B, S]
+    # a perturbation whose planted steady state the iteration does not reach has no label; it is left out and counted
+    rows = np.random.default_rng(task["world_seed"] + 1).permutation(world.num_perturbations)
+    rows = rows[planted["converged"][rows]]
+    held_out_count = int(round(task["held_out_share"] * len(rows)))
+    held_out_rows, train_rows = rows[:held_out_count], rows[held_out_count:]
+    if task["labels"] == "expected":
+        targets = planted_probability.clone()
+    else:
+        targets = torch.bernoulli(planted_probability, generator=torch.Generator().manual_seed(task["world_seed"] + 3))
+    num_proteins = len(world.enzyme_node)
+    start_side = np.random.default_rng(task["world_seed"] + 202).choice([-1.0, 1.0], num_proteins)
+    centre = torch.as_tensor(world.reference_rest + 0.05 * start_side, dtype=DTYPE).requires_grad_(True)
+    width_logit = logit_of_width(torch.full((num_proteins,), SEED_WIDTH, dtype=DTYPE)).clone().requires_grad_(True)
+    gain_logit = torch.logit(planted_gain() / CONTRACTION).clone().requires_grad_(True)
+    groups = [{"params": [centre, width_logit], "lr": task["learning_rate"]}, {"params": [gain_logit], "lr": task["gain_learning_rate"]}]
+    gate_logit = None
+    if task["head_gate"] == "free":
+        gate_logit = head["gate_logit"].clone().requires_grad_(True)
+        groups.append({"params": [gate_logit], "lr": task["learning_rate"]})
+    edge_gate_logit = None
+    if task["edge_gates"] == "on":
+        edge_gate_logit = torch.zeros(len(world.stated["source"]), dtype=DTYPE, requires_grad=True)  # 0.5 everywhere: every share as ungated
+        groups.append({"params": [edge_gate_logit], "lr": task["learning_rate"]})
+    optimiser = torch.optim.Adam(groups)
+    # full-batch Adam at a fixed rate went on oscillating in a trial fit (the training loss rose between steps 300 and
+    # 1000), so the rate falls along a cosine to a hundredth of its start over the fit's steps
+    schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimiser, T_max=max(1, task["steps"]), eta_min=0.01 * task["learning_rate"])
+
+    def current(centre_value=None):
+        params = {"centre": centre if centre_value is None else centre_value, "width": width_from_logit(width_logit),
+                  "gain": CONTRACTION * torch.sigmoid(gain_logit), "sensitivity": sensitivity}
+        if edge_gate_logit is not None:
+            params["edge_gate"] = torch.sigmoid(edge_gate_logit)
+        fitted_head = head if gate_logit is None else {**head, "gate": torch.sigmoid(gate_logit)}
+        return params, fitted_head
+
+    def loss_on(rows_, centre_value=None):
+        """Mean cross-entropy over the perturbations of rows_ whose iteration settles within FIT_MAX_ITERATIONS under the
+        current parameters; the rest are left out of this evaluation and counted."""
+        params, fitted_head = current(centre_value)
+        settled = settle(world, layout, arm, params, rows_, tolerance=FIT_TOLERANCE, max_iterations=FIT_MAX_ITERATIONS)
+        probability, _ = head_output(fitted_head, settled["field"])
+        kept = torch.as_tensor(settled["converged"])
+        return bernoulli_cross_entropy(probability[kept], targets[torch.as_tensor(rows_)][kept]), settled
+
+    largest_unconverged, largest_iterations = 0, 0
+    history = []
+    for step in range(task["steps"]):
+        loss, settled = loss_on(train_rows)
+        optimiser.zero_grad(set_to_none=True)
+        loss.backward()
+        optimiser.step()
+        schedule.step()
+        largest_unconverged = max(largest_unconverged, int((~settled["converged"]).sum()))
+        largest_iterations = max(largest_iterations, settled["iterations"])
+        if step % max(1, task["steps"] // 10) == 0 or step == task["steps"] - 1:
+            history.append({"step": step, "train_loss": float(loss.detach())})
+    with torch.no_grad():
+        train_loss = float(loss_on(train_rows)[0])
+        held_out_loss, held_out_settled = loss_on(held_out_rows)
+        held_out = float(held_out_loss)
+        at_rest_loss, at_rest_settled = loss_on(held_out_rows, torch.as_tensor(world.reference_rest, dtype=DTYPE))
+        held_out_at_rest = float(at_rest_loss)
+        truth_held_out = float(bernoulli_cross_entropy(planted_probability[torch.as_tensor(held_out_rows)], targets[torch.as_tensor(held_out_rows)]))
+        fitted_centre = centre.detach().numpy()
+        fitted_width = width_from_logit(width_logit).detach().numpy()
+    slots = recovery_by_slot(world, truth, fitted_centre, fitted_width)
+    return {**{key: task[key] for key in ("world_seed", "world", "arm", "labels", "head_gate", "edge_gates", "steps")},
+            "train_loss": train_loss, "held_out_loss": held_out, "held_out_loss_centres_at_rest": held_out_at_rest,
+            "held_out_loss_change_centres_at_rest": held_out_at_rest - held_out, "held_out_loss_planted_model": truth_held_out,
+            "planted_unconverged_perturbations": int((~planted["converged"]).sum()), "train_perturbations": int(len(train_rows)),
+            "held_out_perturbations": int(len(held_out_rows)),
+            "held_out_unconverged_fitted": int((~held_out_settled["converged"]).sum()),
+            "held_out_unconverged_centres_at_rest": int((~at_rest_settled["converged"]).sum()),
+            "largest_unconverged_perturbations": largest_unconverged, "largest_iterations": largest_iterations, "history": history,
+            "proteins": [{"protein": protein, "group": int(world.group[protein]), "role": world.enzyme_role[protein],
+                          "reference_rest": float(world.reference_rest[protein]), "planted_centre": float(truth["centre"][protein]),
+                          "planted_width": float(truth["width"][protein]), "fitted_centre": float(fitted_centre[protein]),
+                          "fitted_width": float(fitted_width[protein])} for protein in range(num_proteins)],
+            "slots": slots, "fitted_gain": (CONTRACTION * torch.sigmoid(gain_logit)).detach().numpy().tolist(),
+            "seconds": round(time.time() - started, 2)}
+
+
+def recovery_by_slot(world: World, truth: dict, fitted_centre: np.ndarray, fitted_width: np.ndarray) -> list[dict]:
+    """Per (protein, compartment): planted and fitted offset from that compartment's rest, slope 2(c - r)/s^2 and static
+    discount exp(-((r - c)/s)^2). In world B the planted centre of a slot is its compartment's rest (slot_centre)."""
+    records = []
+    planted_slot_centre = None if truth["slot_centre"] is None else truth["slot_centre"].numpy()
+    for slot, (protein, k) in enumerate(zip(world.slot_protein, world.slot_compartment)):
+        rest = float(world.rest[k])
+        planted_c = float(truth["centre"][protein]) if planted_slot_centre is None else float(planted_slot_centre[slot])
+        planted_s = float(truth["width"][protein])
+        c, s = float(fitted_centre[protein]), float(fitted_width[protein])
+        records.append({"protein": int(protein), "compartment": COMPARTMENTS[k], "group": int(world.group[protein]),
+                        "planted_offset": planted_c - rest, "fitted_offset": c - rest,
+                        "planted_slope": 2.0 * (planted_c - rest) / planted_s ** 2, "fitted_slope": 2.0 * (c - rest) / s ** 2,
+                        "planted_discount": math.exp(-((rest - planted_c) / planted_s) ** 2), "fitted_discount": math.exp(-((rest - c) / s) ** 2)})
+    return records
+
+
+def control3_aggregate(run: dict) -> dict:
+    """By group: side-of-rest accuracy, centre, width, slope and discount errors (world A) or drift (world B)."""
+    out = {}
+    for group, label in ((1, "one"), (2, "two"), (3, "three_or_more")):
+        slots = [slot for slot in run["slots"] if slot["group"] == group]
+        proteins = [protein for protein in run["proteins"] if protein["group"] == group]
+        if not slots:
+            continue
+        planted_offset = np.array([slot["planted_offset"] for slot in slots])
+        fitted_offset = np.array([slot["fitted_offset"] for slot in slots])
+        entry = {"proteins": len(proteins), "slots": len(slots),
+                 "median_abs_fitted_offset_from_rest": float(np.median(np.abs(fitted_offset))),
+                 "median_abs_planted_offset_from_rest": float(np.median(np.abs(planted_offset)))}
+        if run["world"] == "A":
+            sided = np.abs(planted_offset) > 1e-9
+            entry.update({
+                "side_of_rest_accuracy": float(np.mean(np.sign(fitted_offset[sided]) == np.sign(planted_offset[sided]))),
+                "median_abs_centre_error": float(np.median([abs(p["fitted_centre"] - p["planted_centre"]) for p in proteins])),
+                "median_abs_width_error": float(np.median([abs(p["fitted_width"] - p["planted_width"]) for p in proteins])),
+                "median_abs_slope_error": float(np.median([abs(slot["fitted_slope"] - slot["planted_slope"]) for slot in slots])),
+                "slope_correlation": correlation([slot["planted_slope"] for slot in slots], [slot["fitted_slope"] for slot in slots]),
+                "median_abs_discount_error": float(np.median([abs(slot["fitted_discount"] - slot["planted_discount"]) for slot in slots])),
+                "centre_offset_correlation": correlation([p["planted_centre"] - p["reference_rest"] for p in proteins],
+                                                         [p["fitted_centre"] - p["reference_rest"] for p in proteins])})
+        out[label] = entry
+    return out
+
+
+def correlation(first, second) -> float | None:
+    first, second = np.asarray(first, dtype=float), np.asarray(second, dtype=float)
+    if len(first) < 3 or first.std() == 0 or second.std() == 0:
+        return None
+    return float(np.corrcoef(first, second)[0, 1])
+
+
+def control3_tasks(world_seeds, steps: int, learning_rate: float, gain_learning_rate: float, held_out_share: float, arms=ARMS,
+                   expected_labels: bool = True, world_size: dict | None = None) -> list[dict]:
+    """World A with the head gate fixed and free (and, with expected_labels, fixed on the planted probabilities); world
+    B with edge gates off and on; B_clean with edge gates off."""
+    base = {"steps": steps, "learning_rate": learning_rate, "gain_learning_rate": gain_learning_rate, "held_out_share": held_out_share,
+            "world_size": dict(world_size or {})}
+    tasks = []
+    for world_seed in world_seeds:
+        for arm in arms:
+            common = {**base, "world_seed": world_seed, "arm": arm.name}
+            tasks.append({**common, "world": "A", "labels": "bernoulli", "head_gate": "fixed", "edge_gates": "off"})
+            tasks.append({**common, "world": "A", "labels": "bernoulli", "head_gate": "free", "edge_gates": "off"})
+            if expected_labels:
+                tasks.append({**common, "world": "A", "labels": "expected", "head_gate": "fixed", "edge_gates": "off"})
+            tasks.append({**common, "world": "B", "labels": "bernoulli", "head_gate": "fixed", "edge_gates": "off"})
+            tasks.append({**common, "world": "B", "labels": "bernoulli", "head_gate": "fixed", "edge_gates": "on"})
+            tasks.append({**common, "world": "B_clean", "labels": "bernoulli", "head_gate": "fixed", "edge_gates": "off"})
+    return tasks
+
+
+def run_control3(tasks: list[dict], jobs: int = 1) -> dict:
+    results = []
+    if jobs > 1:
+        with multiprocessing.get_context("spawn").Pool(jobs) as pool:
+            for run in pool.imap_unordered(control3_run, tasks):
+                run["by_group"] = control3_aggregate(run)
+                results.append(run)
+                print(f"control 3: world {run['world_seed']} {run['world']} {run['arm']} {run['labels']} head gate {run['head_gate']} "
+                      f"edge gates {run['edge_gates']}: {run['seconds']} s", flush=True)
+    else:
+        for task in tasks:
+            run = control3_run(task)
+            run["by_group"] = control3_aggregate(run)
+            results.append(run)
+            print(f"control 3: world {run['world_seed']} {run['world']} {run['arm']}: {run['seconds']} s", flush=True)
+    order = {(task["world_seed"], task["world"], task["arm"], task["labels"], task["head_gate"], task["edge_gates"]): index for index, task in enumerate(tasks)}
+    results.sort(key=lambda run: order[(run["world_seed"], run["world"], run["arm"], run["labels"], run["head_gate"], run["edge_gates"])])
+    return {"control": 3, "runs": results}
+
+
+# ---------------------------------------------------------------- reporting
+
+
+def code_version() -> str:
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--short=8", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True, check=True).stdout.strip()
+        return commit + ("-dirty" if dirty else "")
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def summarise(paths: list[Path]) -> str:
+    """Markdown tables of a control 2 and a control 3 result file: means over world seeds of the by-group readings."""
+    lines = []
+    for path in paths:
+        data = json.loads(Path(path).read_text())
+        lines.append(f"<!-- {path}: code {data.get('code_version')}, run {data.get('run_date')} -->")
+        if data["control"] == 2:
+            lines += summarise_control2(data)
+        else:
+            lines += summarise_control3(data)
+    return "\n".join(lines)
+
+
+def mean_over_seeds(values):
+    values = [value for value in values if value is not None]
+    return float(np.mean(values)) if values else None
+
+
+def number(value, digits: int = 3) -> str:
+    if value is None:
+        return "-"
+    if value == 0 or 1e-3 <= abs(value) < 1e4:
+        return f"{value:.{digits}f}"
+    return f"{value:.1e}"
+
+
+def summarise_control2(data: dict) -> list[str]:
+    lines = []
+    configurations = data["configurations"]
+    for head in dict.fromkeys(configuration["head"] for configuration in configurations):
+        for offset in dict.fromkeys(configuration["seed_offset"] for configuration in configurations):
+            lines += ["", f"Control 2, {head} head, seed c = r_p {offset:+g}, s = 1.5 (means over world seeds "
+                      f"{sorted({c['world_seed'] for c in configurations})})", "",
+                      "| arm | group | proteins | median norm dP/dc | median norm dP/ds | rank 0 | rank 1 | rank 2 | median sigma2/sigma1 | mirror-blind "
+                      "| rank <= 1 or mirror-blind | pair inside gate span | median perturbations moved (> 1e-6) | seconds |",
+                      "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            for arm in ARMS:
+                chosen = [c for c in configurations if c["head"] == head and c["seed_offset"] == offset and c["arm"] == arm.name]
+                if not chosen:
+                    continue
+                for label in ("one", "two", "three_or_more"):
+                    rows = [c["by_group"][label] for c in chosen if label in c["by_group"]]
+                    get = lambda key: mean_over_seeds([row[key] for row in rows])  # noqa: E731
+                    lines.append(f"| {arm.name} | {label} | {number(get('proteins'), 1)} | {number(get('median_norm_centre'))} | {number(get('median_norm_width'))} "
+                                 f"| {number(get('share_pair_rank_0'), 2)} | {number(get('share_pair_rank_1'), 2)} | {number(get('share_pair_rank_2'), 2)} "
+                                 f"| {number(get('median_pair_singular_ratio'))} | {number(get('share_mirror_blind'), 2)} "
+                                 f"| {number(get('share_rank_at_most_1_or_mirror_blind'), 2)} | {number(get('share_pair_inside_gate_span'), 2)} "
+                                 f"| {number(get('median_perturbations_moved_above_1e-06'), 1)} | {number(mean_over_seeds([c['seconds'] for c in chosen]), 1)} |")
+    return lines
+
+
+def summarise_control3(data: dict) -> list[str]:
+    lines = []
+    runs = data["runs"]
+    seeds = sorted({run["world_seed"] for run in runs})
+    world_a = [("A", "bernoulli", "fixed", "off"), ("A", "bernoulli", "free", "off"), ("A", "expected", "fixed", "off")]
+    for world, labels, head_gate, edge_gates in world_a:
+        chosen_all = [run for run in runs if (run["world"], run["labels"], run["head_gate"], run["edge_gates"]) == (world, labels, head_gate, edge_gates)]
+        if not chosen_all:
+            continue
+        lines += ["", f"Control 3, world A, {labels} labels, head gate {head_gate} (means over world seeds {seeds})", "",
+                  "| arm | group | side-of-rest accuracy | median abs offset planted | median abs offset fitted | centre offset correlation "
+                  "| median abs width error | median abs slope error | slope correlation | median abs discount error "
+                  "| held-out loss: fitted | planted | centres set to rest (M4) | largest unconverged | seconds |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for arm in ARMS:
+            chosen = [run for run in chosen_all if run["arm"] == arm.name]
+            if not chosen:
+                continue
+            for label in ("one", "two", "three_or_more"):
+                rows = [run["by_group"][label] for run in chosen if label in run["by_group"]]
+                get = lambda key: mean_over_seeds([row.get(key) for row in rows])  # noqa: E731
+                lines.append(f"| {arm.name} | {label} | {number(get('side_of_rest_accuracy'), 2)} | {number(get('median_abs_planted_offset_from_rest'))} "
+                             f"| {number(get('median_abs_fitted_offset_from_rest'))} | {number(get('centre_offset_correlation'), 2)} "
+                             f"| {number(get('median_abs_width_error'))} | {number(get('median_abs_slope_error'))} | {number(get('slope_correlation'), 2)} "
+                             f"| {number(get('median_abs_discount_error'))} "
+                             f"| {number(mean_over_seeds([run['held_out_loss'] for run in chosen]), 4)} | {number(mean_over_seeds([run['held_out_loss_planted_model'] for run in chosen]), 4)} "
+                             f"| {number(mean_over_seeds([run['held_out_loss_centres_at_rest'] for run in chosen]), 4)} "
+                             f"| {max(run['largest_unconverged_perturbations'] for run in chosen)} | {number(mean_over_seeds([run['seconds'] for run in chosen]), 1)} |")
+    lines += ["", f"Control 3, world B (null): median |fitted centre - compartment rest| over (protein, compartment) slots (means over world seeds {seeds}); "
+              "world A's fitted and planted offsets (head gate fixed, Bernoulli labels) beside them", "",
+              "| arm | group | B, edge gates off | B, edge gates on | B clean | A fitted | A planted | B seconds (off / on / clean) |",
+              "|---|---|---|---|---|---|---|---|"]
+    for arm in ARMS:
+        for label in ("one", "two", "three_or_more"):
+            cells, seconds = [], []
+            for world, edge_gates in (("B", "off"), ("B", "on"), ("B_clean", "off")):
+                chosen = [run for run in runs if run["arm"] == arm.name and run["world"] == world and run["edge_gates"] == edge_gates]
+                cells.append(mean_over_seeds([run["by_group"][label]["median_abs_fitted_offset_from_rest"] for run in chosen if label in run["by_group"]]))
+                seconds.append(mean_over_seeds([run["seconds"] for run in chosen]))
+            chosen_a = [run for run in runs if run["arm"] == arm.name and (run["world"], run["labels"], run["head_gate"]) == ("A", "bernoulli", "fixed")]
+            a_fitted = mean_over_seeds([run["by_group"][label]["median_abs_fitted_offset_from_rest"] for run in chosen_a if label in run["by_group"]])
+            a_planted = mean_over_seeds([run["by_group"][label]["median_abs_planted_offset_from_rest"] for run in chosen_a if label in run["by_group"]])
+            if all(cell is None for cell in cells):
+                continue
+            lines.append(f"| {arm.name} | {label} | {number(cells[0])} | {number(cells[1])} | {number(cells[2])} | {number(a_fitted)} | {number(a_planted)} "
+                         f"| {' / '.join(number(value, 1) for value in seconds)} |")
+    return lines
+
 
 def main() -> None:
-    raise NotImplementedError("skeleton: the controls are built in the next commit")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    world_parser = commands.add_parser("world", help="describe a planted world")
+    world_parser.add_argument("--world-seed", type=int, default=0)
+    control2_parser = commands.add_parser("control2", help="output Jacobian and mirror check (no fit)")
+    control2_parser.add_argument("--world-seeds", type=int, nargs="+", default=[0])
+    control2_parser.add_argument("--heads", nargs="+", default=["untrained", "planted"], choices=["untrained", "planted"])
+    control2_parser.add_argument("--arms", nargs="+", default=[arm.name for arm in ARMS], choices=[arm.name for arm in ARMS])
+    control2_parser.add_argument("--jobs", type=int, default=1, help="processes, one per (world seed, head)")
+    control2_parser.add_argument("--output", type=Path, default=None)
+    control3_parser = commands.add_parser("control3", help="planted recovery with a null world (fits)")
+    control3_parser.add_argument("--world-seeds", type=int, nargs="+", default=[0, 1, 2])
+    control3_parser.add_argument("--arms", nargs="+", default=[arm.name for arm in ARMS], choices=[arm.name for arm in ARMS])
+    control3_parser.add_argument("--steps", type=int, default=300)
+    control3_parser.add_argument("--learning-rate", type=float, default=0.05)
+    control3_parser.add_argument("--gain-learning-rate", type=float, default=0.02)
+    control3_parser.add_argument("--held-out-share", type=float, default=0.25)
+    control3_parser.add_argument("--no-expected-labels", action="store_true", help="skip world A fitted on the planted probabilities")
+    control3_parser.add_argument("--jobs", type=int, default=1)
+    control3_parser.add_argument("--output", type=Path, default=None)
+    for command_parser in (world_parser, control2_parser, control3_parser):
+        command_parser.add_argument("--threads", type=int, default=1,
+                                    help="torch threads per process (the matrices are small, and on a shared machine more threads ran slower)")
+    summarise_parser = commands.add_parser("summarise", help="markdown tables of result files")
+    summarise_parser.add_argument("paths", type=Path, nargs="+")
+    arguments = parser.parse_args()
+    if getattr(arguments, "threads", None):
+        torch.set_num_threads(arguments.threads)
+    if arguments.command == "summarise":
+        print(summarise(arguments.paths))
+        return
+    started = time.time()
+    header = {"code_version": code_version(), "run_date": time.strftime("%Y-%m-%d %H:%M:%S %Z")}
+    if arguments.command == "world":
+        result = {**header, **world_summary(make_world(arguments.world_seed))}
+    elif arguments.command == "control2":
+        result = {**header, "worlds": [world_summary(make_world(seed)) for seed in arguments.world_seeds],
+                  **run_control2(arguments.world_seeds, heads=arguments.heads, arms=[ARM_BY_NAME[name] for name in arguments.arms], jobs=arguments.jobs)}
+    else:
+        tasks = control3_tasks(arguments.world_seeds, arguments.steps, arguments.learning_rate, arguments.gain_learning_rate, arguments.held_out_share,
+                               arms=[ARM_BY_NAME[name] for name in arguments.arms], expected_labels=not arguments.no_expected_labels)
+        result = {**header, "worlds": [world_summary(make_world(seed)) for seed in arguments.world_seeds], **run_control3(tasks, arguments.jobs)}
+    result["seconds"] = round(time.time() - started, 1)
+    text = json.dumps(result, indent=1, default=float)
+    if getattr(arguments, "output", None) is not None:
+        arguments.output.parent.mkdir(parents=True, exist_ok=True)
+        arguments.output.write_text(text + "\n")
+    else:
+        print(text)
 
 
 if __name__ == "__main__":
