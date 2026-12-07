@@ -1087,8 +1087,9 @@ def summarise_control2(data: dict) -> list[str]:
             lines += ["", f"Control 2, {head} head, seed c = r_p {offset:+g}, s = 1.5 (means over world seeds "
                       f"{sorted({c['world_seed'] for c in configurations})})", "",
                       "| arm | group | proteins | median norm dP/dc | median norm dP/ds | rank 0 | rank 1 | rank 2 | median sigma2/sigma1 | mirror-blind "
-                      "| rank <= 1 or mirror-blind | pair inside gate span | median perturbations moved (> 1e-6) | seconds |",
-                      "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+                      "| median largest mirror change | rank <= 1 or mirror-blind | pair inside gate span | median perturbations moved (> 1e-6 / > 1e-4) "
+                      "| unsettled perturbations left out (largest over seeds) | seconds |",
+                      "|" + "---|" * 16]
             for arm in ARMS:
                 chosen = [c for c in configurations if c["head"] == head and c["seed_offset"] == offset and c["arm"] == arm.name]
                 if not chosen:
@@ -1098,9 +1099,10 @@ def summarise_control2(data: dict) -> list[str]:
                     get = lambda key: mean_over_seeds([row[key] for row in rows])  # noqa: E731
                     lines.append(f"| {arm.name} | {label} | {number(get('proteins'), 1)} | {number(get('median_norm_centre'))} | {number(get('median_norm_width'))} "
                                  f"| {number(get('share_pair_rank_0'), 2)} | {number(get('share_pair_rank_1'), 2)} | {number(get('share_pair_rank_2'), 2)} "
-                                 f"| {number(get('median_pair_singular_ratio'))} | {number(get('share_mirror_blind'), 2)} "
+                                 f"| {number(get('median_pair_singular_ratio'))} | {number(get('share_mirror_blind'), 2)} | {number(get('median_mirror_change'))} "
                                  f"| {number(get('share_rank_at_most_1_or_mirror_blind'), 2)} | {number(get('share_pair_inside_gate_span'), 2)} "
-                                 f"| {number(get('median_perturbations_moved_above_1e-06'), 1)} | {number(mean_over_seeds([c['seconds'] for c in chosen]), 1)} |")
+                                 f"| {number(get('median_perturbations_moved_above_1e-06'), 1)} / {number(get('median_perturbations_moved_above_0.0001'), 1)} "
+                                 f"| {max(c['unconverged_perturbations'] for c in chosen)} | {number(mean_over_seeds([c['seconds'] for c in chosen]), 1)} |")
     return lines
 
 
