@@ -1548,7 +1548,7 @@ because no measured permeability ratio for a mammalian central neuron could be v
 conductances, which substituted into GHK miss its own -72.6 mV by 39 mV. The build registered is
 `computed_beside_the_reactions`: the 405 `changes_membrane_potential` edges are kept, because deleting them was measured
 to lower the field at `VM_c` and not raise it. **This sentence states the superseded rule: the
-build registered since 26 October 2026 is `computed_from_the_pools` and the reaction edges are not made (item 35).** Registered with it, as 23.3 required: the seven reactions `VM_c` gates
+build registered from 26 October 2026 was `computed_from_the_pools` and the reaction edges are not made (item 35); since 7 December 2026 it is `pores_and_clamped_pools` (decisions 9.112 and 9.113, item 37).** Registered with it, as 23.3 required: the seven reactions `VM_c` gates
 all feed charge back into it, an excitable membrane is not contractive, and a model run to a fixed point under the
 contraction bound represents where the membrane settles under a sustained perturbation and not an action potential. It
 must not be read as showing excitability.
@@ -2667,7 +2667,11 @@ The reactions still reach the potential, through the pools whose contents they m
 drawn, so no confirmatory result existed to see. What item 13 registers about the law itself is unchanged, including
 why it is the parallel-conductance equation and not Goldman-Hodgkin-Katz, and so is its registered claim, the
 subthreshold steady state. Still owed, and not settled by this item: the field at `VM_c` measured under item 28 and the
-cone divisor for all three builds, which decision 4.1 and decision 9.87 (b) both owe.
+cone divisor for all three builds, which decision 4.1 and decision 9.87 (b) both owe. **Added 7 December 2026: this
+item's build is superseded. The registered `membrane_potential_build` is `pores_and_clamped_pools` since 7 December
+2026 (decisions 9.112 and 9.113, with the parts of 9.129 that item 37d registers): a conductance edge from each
+conductive pore beside the three cytosolic pools at the pump-clamped weights, the extracellular pools at 0. Item 35's
+build carries the opposite of the electrical sign for nearly every charge-moving reaction (decision 9.112).**
 
 **36. The species-translation disclosure of item 15 is re-justified without the Fagerholm preprint** (the owner, 25
 October 2026: "Exclude the Fagerholm preprint unless you find a peer reviewed version", quoted in a session note, and

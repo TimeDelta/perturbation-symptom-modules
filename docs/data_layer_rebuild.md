@@ -322,7 +322,7 @@ the same load, so the difference from the 33.9 s recorded above is not read as a
 Started at the owner's request ("Yes") on the code and configs of commit `452cadb0`, as job `rebuild_v5_november_12`
 (`runs/rebuild/rebuild_v5_november_12.sh`, whose header carries the same reasoning). It does **not** build amendment
 item 37: both calls to `experiments/build_neuronal_graph_variant.py` keep `--membrane-potential
-computed_from_the_pools`, the registered value.
+computed_from_the_pools`, the value then registered (`pores_and_clamped_pools` since 7 December 2026).
 
 Why it was needed. Every graph directory on the disk was from 4 and 5 November 2026 while the fine-stage configs were
 from 8 and 9 November, and the step rule of `scripts/rebuild_data_layer.sh` skips an output that exists, so the stale

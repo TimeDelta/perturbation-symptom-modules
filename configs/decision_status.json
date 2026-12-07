@@ -567,15 +567,15 @@
   },
   "9.112": {
    "class": "session",
-   "reason": "the Amends: switch of membrane_potential_build, then the rebuild; construction (c), the pores' flux direction, is coded since 6 December 2026 and takes effect with the switch",
-   "row_sha256": "f6d5b7017f31b0f45dedaea2a74c39a9f3665c8b55face58070d255fe1cd604e",
-   "checked": "2026-12-06"
+   "reason": "the rebuild; the registered membrane_potential_build switched to pores_and_clamped_pools on 7 December 2026, construction (c) coded since 6 December 2026 taking effect with it",
+   "row_sha256": "7d5c5a8e30616a96f3cc85d2bfd82574e3b0cfd994c7c180438f0c03d1ac3a34",
+   "checked": "2026-12-07"
   },
   "9.113": {
    "class": "session",
-   "reason": "coded; reaches a graph with 9.112's switch and the batched rebuild",
-   "row_sha256": "1b62e66f0b4de7c5cf978b03c5fece3e6f821998222d237d8d858a12e6bbadc9",
-   "checked": "2026-12-02"
+   "reason": "coded and registered with 9.112's switch of 7 December 2026; reaches a graph with the batched rebuild",
+   "row_sha256": "9098e3eea20dee791a7644a41bd1363b0bc277c07f97f14a7702bc3cf5f07ec2",
+   "checked": "2026-12-07"
   },
   "9.114": {
    "class": "session",
