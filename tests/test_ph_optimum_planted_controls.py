@@ -260,7 +260,13 @@ def test_world_b_plants_every_slot_at_rest_and_multipliers_inside_a_relation(sma
     world, layout, _ = small
     truth = planted_world(world, layout, "B", 3)
     assert torch.allclose(truth["slot_centre"], torch.as_tensor(world.rest[world.slot_compartment], dtype=DTYPE))
-    assert float(truth["edge_multiplier"].min()) >= 0.3 and float(truth["edge_multiplier"].max()) <= 1.0
+    # the gains differ edge by edge inside a relation and each relation keeps its level (mean 1; since the review of 7
+    # December 2026, before which the draws in U(0.3, 1.0) were used as drawn)
+    relation = np.asarray(world.stated["relation"])
+    multiplier = truth["edge_multiplier"].numpy()
+    for r in np.unique(relation):
+        assert abs(multiplier[relation == r].mean() - 1.0) < 1e-12
+    assert multiplier.min() > 0.0 and multiplier.std() > 0.05
     assert planted_world(world, layout, "B_clean", 3)["edge_multiplier"] is None
     world_a = planted_world(world, layout, "A", 3)
     offsets = world_a["centre"].numpy() - world.reference_rest
@@ -269,7 +275,7 @@ def test_world_b_plants_every_slot_at_rest_and_multipliers_inside_a_relation(sma
 
 
 def test_world_b_takes_the_sensitivity_and_head_scale_of_its_own_field(small):
-    """World B's multipliers shrink the field; its live sensitivity and its head's readout are set on its own field, so
+    """World B's multipliers change the field; its live sensitivity and its head's readout are set on its own field, so
     its largest proton fraction and its module drive match world A's (the review of 7 December 2026)."""
     world, layout, _ = small
     truth = planted_world(world, layout, "B", 3)
