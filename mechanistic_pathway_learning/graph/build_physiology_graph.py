@@ -38,7 +38,8 @@ in_metabolic_layer false. Metabolic genes without a symbol keep the Ensembl iden
 
 Brain expression (GTEx median TPM, --brain-expression) annotates gene nodes with brain_median_tpm_max,
 body_median_tpm_max, brain_expression_known and brain_expressed, and gives reactions the largest brain value over
-their genes. Cell-class expression (--cell-class-expression, the Human Protein Atlas single-nucleus cluster types
+the genes that catalyze them, with brain_expression_known but not brain_expressed (propagate_brain_expression_to_reactions).
+Cell-class expression (--cell-class-expression, the Human Protein Atlas single-nucleus cluster types
 pooled into the brain classes of decision 9.155, siletti_cluster_classes.brain_cell_class_table, with the peripheral
 endocrine classes of peripheral_cell_classes and the atlas-derived classes of siletti_cluster_classes joined on)
 annotates gene nodes with cell_class_ncpm_max and cell_class_expression_known.
@@ -555,8 +556,9 @@ def annotate_brain_expression(nodes: pd.DataFrame, expression: pd.DataFrame, min
     brain tissue; it is False when the gene is known and below the threshold and also False when the
     gene is not in GTEx, with brain_expression_known separating the two cases. body_median_tpm_max is the
     largest median over every GTEx tissue, which the transcription gate reads (decision 9.76). Reaction nodes
-    inherit the largest brain value over the genes that catalyze them, so a reaction's brain weight is available
-    to readers.
+    take the largest brain value over the genes that catalyze them, with brain_expression_known, later in the build
+    (propagate_brain_expression_to_reactions), so a reaction's brain weight is available to readers; brain_expressed
+    stays on the gene nodes, and a reaction keeps the False this function gives it.
     """
     nodes = nodes.copy()
     nodes["brain_median_tpm_max"] = gene_node_values(nodes, expression, "brain_median_tpm_max")
@@ -627,13 +629,36 @@ def annotate_cell_class_expression(nodes: pd.DataFrame, expression: pd.DataFrame
 
 
 def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataFrame) -> pd.DataFrame:
-    """Reaction nodes take the largest brain_median_tpm_max over genes linked by catalyzed_by edges."""
+    """Reaction nodes take the largest brain_median_tpm_max over the gene nodes linked to them by catalyzed_by edges,
+    and brain_expression_known with it; a reaction none of whose catalysing genes has a value, or with no catalyst,
+    keeps NaN and brain_expression_known False.
+
+    The two ends of an edge are told apart by node type, the reaction end being the reaction node and the catalyst end
+    the gene node, so the result does not depend on which way the edge runs (every writer stores catalyzed_by as
+    catalyst -> reaction). The build calls this on the merged graph, where the catalysts are gene nodes and carry the
+    value; the Reactome import, whose catalysts may be complexes, and the gene and protein split run later, on the built
+    graph, and the split keeps the expression columns on the gene nodes.
+
+    Reactions take the value and brain_expression_known only. brain_expressed is not set on them: it stays on the gene
+    nodes, as docs/experiment_design.md section 4.1 words it, and a reaction keeps the False that
+    annotate_brain_expression gave it. The flag is a structural feature the encoders read
+    (ExperimentData.structural_node_features), so whether a reaction should take it too is a modelling choice for the
+    owner and is not made here.
+
+    Until 7 December 2026 the function found the gene end by membership of an index of every node, which a reaction
+    passes too, so it read each gene -> reaction edge backwards, took the reactions' own NaN as the value and left
+    every reaction without one: no graph built before then carries a value on a reaction (data/releases/v0.4/graph_full,
+    built 6 October 2026: 0 of 12,877 reactions)."""
     nodes = nodes.copy()
-    catalysis = edges[edges.relation_type == "catalyzed_by"]
-    gene_values = nodes.set_index("node_id")["brain_median_tpm_max"]
-    gene_side = catalysis.target_id.where(catalysis.target_id.isin(gene_values.index), catalysis.source_id)
-    reaction_side = catalysis.source_id.where(catalysis.target_id.isin(gene_values.index), catalysis.target_id)
-    per_reaction = pd.DataFrame({"reaction": reaction_side.values, "value": gene_side.map(gene_values).values}).dropna().groupby("reaction")["value"].max()
+    by_id = nodes.drop_duplicates("node_id").set_index("node_id")
+    node_type, value = by_id["node_type"], by_id["brain_median_tpm_max"]
+    catalysis = edges.loc[edges.relation_type == "catalyzed_by", ["source_id", "target_id"]]
+    source_type, target_type = catalysis.source_id.map(node_type), catalysis.target_id.map(node_type)
+    gene_to_reaction = (source_type == "gene") & (target_type == "reaction")
+    reaction_to_gene = (source_type == "reaction") & (target_type == "gene")
+    reaction_end = pd.concat([catalysis.target_id[gene_to_reaction], catalysis.source_id[reaction_to_gene]])
+    gene_end = pd.concat([catalysis.source_id[gene_to_reaction], catalysis.target_id[reaction_to_gene]])
+    per_reaction = pd.DataFrame({"reaction": reaction_end.values, "value": gene_end.map(value).values}).dropna().groupby("reaction")["value"].max()
     reaction_mask = nodes.node_type == "reaction"
     nodes.loc[reaction_mask, "brain_median_tpm_max"] = nodes.loc[reaction_mask, "node_id"].map(per_reaction).values
     nodes["brain_expression_known"] = nodes["brain_median_tpm_max"].notna()
