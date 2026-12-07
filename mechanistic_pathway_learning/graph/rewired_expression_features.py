@@ -5,8 +5,14 @@ reaction_brain descriptor block (brain_expression_descriptors.brain_expression_b
 weights (brain_expression_weights.node_cell_class_weights). A model trained on a rewired graph that keeps them still
 learns which genes catalyse each reaction through its features, so the real-minus-rewired difference would leave out
 part of what the wiring carries. Here a reaction's rule is rewritten onto its rewired catalysts, and both inputs are
-recomputed from the rewritten rules with the functions that built them, so a reaction's expression is that of the genes
-the rewired graph says catalyse it.
+recomputed from the rewritten rules with the functions that built them, so a reaction's expression in those two inputs is
+that of the genes the rewired graph says catalyse it.
+
+A third input is not recomputed here. Since 7 December 2026 the base build gives each of its reactions the largest GTEx
+brain value over the genes that catalyse it (build_physiology_graph.propagate_brain_expression_to_reactions), which the loader reads
+as a structural node feature (ExperimentData.node_brain_expression). Nothing here touches that column, so a rewired run
+on a graph built since then keeps the real graph's value on each reaction there. No graph built before then carries
+the value on a reaction, so for those the column is 0 on every reaction in both arms.
 
 A protein complex's cell-class gate is recomputed the same way (decision 4.2b, the owner, 13 October 2026:
 "Rewire the complex gates for that control"). Preregistration item 30 gives a complex the cell-class weight of its

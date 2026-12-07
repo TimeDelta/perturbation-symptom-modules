@@ -631,19 +631,24 @@ def annotate_cell_class_expression(nodes: pd.DataFrame, expression: pd.DataFrame
 def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataFrame) -> pd.DataFrame:
     """Reaction nodes take the largest brain_median_tpm_max over the gene nodes linked to them by catalyzed_by edges,
     and brain_expression_known with it; a reaction none of whose catalysing genes has a value, or with no catalyst,
-    keeps NaN and brain_expression_known False.
+    keeps NaN and brain_expression_known False. Only reaction rows change: every other node keeps the
+    brain_expression_known it came with.
 
     The two ends of an edge are told apart by node type, the reaction end being the reaction node and the catalyst end
     the gene node, so the result does not depend on which way the edge runs (every writer stores catalyzed_by as
     catalyst -> reaction). The build calls this on the merged graph, where the catalysts are gene nodes and carry the
     value; the Reactome import, whose catalysts may be complexes, and the gene and protein split run later, on the built
-    graph, and the split keeps the expression columns on the gene nodes.
+    graph, and the split keeps the expression columns on the gene nodes. No later stage calls this again: a reaction a
+    later stage adds (the manganese extension, the neuronal variant) has no value, and a catalysis edge the neuronal
+    variant removes (experiments/build_neuronal_graph_variant.py, HUMAN_GEM_CATALYSIS_REMOVED) still counts in its
+    reaction's value.
 
     Reactions take the value and brain_expression_known only. brain_expressed is not set on them: it stays on the gene
     nodes, as docs/experiment_design.md section 4.1 words it, and a reaction keeps the False that
     annotate_brain_expression gave it. The flag is a structural feature the encoders read
     (ExperimentData.structural_node_features), so whether a reaction should take it too is a modelling choice for the
-    owner and is not made here.
+    owner and is not made here. The value is a structural feature too (ExperimentData.node_brain_expression), and the
+    rewiring control's recompute of reaction expression (graph/rewired_expression_features.py) does not reach it.
 
     Until 7 December 2026 the function found the gene end by membership of an index of every node, which a reaction
     passes too, so it read each gene -> reaction edge backwards, took the reactions' own NaN as the value and left
@@ -661,7 +666,7 @@ def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataF
     per_reaction = pd.DataFrame({"reaction": reaction_end.values, "value": gene_end.map(value).values}).dropna().groupby("reaction")["value"].max()
     reaction_mask = nodes.node_type == "reaction"
     nodes.loc[reaction_mask, "brain_median_tpm_max"] = nodes.loc[reaction_mask, "node_id"].map(per_reaction).values
-    nodes["brain_expression_known"] = nodes["brain_median_tpm_max"].notna()
+    nodes.loc[reaction_mask, "brain_expression_known"] = nodes.loc[reaction_mask, "brain_median_tpm_max"].notna().values
     return nodes
 
 
