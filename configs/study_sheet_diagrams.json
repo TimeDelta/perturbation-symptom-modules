@@ -186,7 +186,8 @@
           "9.81",
           "9.138",
           "9.153",
-          "9.157"
+          "9.157",
+          "9.135"
         ],
         "files": [
           "mechanistic_pathway_learning/models/linear_response_encoder.py"
@@ -203,6 +204,7 @@
         "decision:9.138": "46f8df368e63b35f6d0d00ae85bb5fbf5bc9a3a48b8fe1f6d9271f629fdc4c44",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "decision:9.157": "bd1f57b78838bb9292c1b925b4ae0ab55a815f345fb9c96a0f1debf497dc2686",
+        "decision:9.135": "f0c846703f23a3dcfd061a1870364b08c1b0dfb0337f8dea13f95a3d52c87e13",
         "item:37e": "f25ed8f94f80ab2abd7128e6bff2cba9a265a6c68f1f85f7fa59168ba363f21c",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
@@ -210,9 +212,9 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "b6e45a7d1ceccf384eddae40369ad7fa7b23001ab571629493636451f6c19d0b"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "af21b81a",
+      "checked_at_commit": "1ae27351",
       "figure": "05b_encoder_as_decided",
-      "source_sha256": "fcecbbd88743c542191779a30a9751f1c06d3e607ffde25a4bbf32b270a565db",
+      "source_sha256": "6ef16f97004f8399d1b60fd9a4570772e60c9007867c39e40a34374e55d70405",
       "revision": 251
     },
     "14499161-f021": {
