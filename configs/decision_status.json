@@ -789,8 +789,8 @@
   },
   "9.165": {
    "class": "owner",
-   "reason": "the cross-validation design, points (1) to (7), including what now triggers the input freezes of 9.111 and 9.151 and the end of 9.130's hold",
-   "row_sha256": "a864bcf2b7764a8feb03e777fb6b491944cf3eadfe63cca7cbd70c918eea9741",
+   "reason": "the cross-validation design, points (1) to (5) and (7), including what now triggers the input freezes of 9.111 and 9.151 and the end of 9.130's hold; point (6) closed 7 December 2026: none",
+   "row_sha256": "b9cfdf8b4f952dc29c062dc889a90338bb0e7a2be77e7dbff17bd13c80c82f9c",
    "checked": "2026-12-07"
   }
  }
