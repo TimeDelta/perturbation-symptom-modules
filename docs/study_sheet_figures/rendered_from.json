@@ -115,9 +115,9 @@
   },
   "12a_parameter_count_as_decided": {
     "widget": "a93e9443-3774",
-    "source_sha256": "d3e809c379c44219eda5c7a6370a55972a5ef8396a184e2e017b43ef943a93fe",
-    "png_sha256": "5fec4e394da872fca493d97f6509a72030624c5da5236093511090a3c69440d4",
-    "rendered": "2026-12-03"
+    "source_sha256": "f576020baae617d1abb0bdb8d2d1ad1f4fb1ba003fa5c05c63c7d2dc43f9bb96",
+    "png_sha256": "74801b329ecb22aae5cc593cb106333d9d77153609668526d644a20f2d2a44c6",
+    "rendered": "2026-12-07"
   },
   "12b_effective_parameters": {
     "widget": "682dd4a6-8d52",

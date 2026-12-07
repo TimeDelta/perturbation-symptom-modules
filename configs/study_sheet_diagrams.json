@@ -204,7 +204,7 @@
         "decision:9.138": "46f8df368e63b35f6d0d00ae85bb5fbf5bc9a3a48b8fe1f6d9271f629fdc4c44",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "decision:9.157": "bd1f57b78838bb9292c1b925b4ae0ab55a815f345fb9c96a0f1debf497dc2686",
-        "decision:9.135": "a401c7fb66b64e4441e4c9d1fb2ad6951d372e2adffc36b4d0996358011e4dfb",
+        "decision:9.135": "fe4458b92778bc135d3f9ce45fb8847173b18704d618902aa5f2699399d766a0",
         "item:37e": "f25ed8f94f80ab2abd7128e6bff2cba9a265a6c68f1f85f7fa59168ba363f21c",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
@@ -212,7 +212,7 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4df7dd923b4d14744479c6a1db51fc1b51bf28e3084859377a2930080422843b"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "3d0af15e",
+      "checked_at_commit": "6f9a41db",
       "figure": "05b_encoder_as_decided",
       "source_sha256": "2797ac9ff7bd5aa66f2f3f5166700f42447ad7e3119659a7538fad74051fa503",
       "revision": 257
@@ -517,7 +517,8 @@
           "9.81",
           "9.90",
           "9.150",
-          "9.158"
+          "9.158",
+          "9.135"
         ],
         "files": [
           "mechanistic_pathway_learning/models/linear_response_encoder.py",
@@ -539,6 +540,7 @@
         "decision:9.90": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
         "decision:9.158": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
+        "decision:9.135": "fe4458b92778bc135d3f9ce45fb8847173b18704d618902aa5f2699399d766a0",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
@@ -549,10 +551,10 @@
         "file:experiments/run_main_model_batch.py": "1fce11b2b862fddf7bcbc4ee06acf873d6fd67b2fe162230023dc15f34d5e703"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "3d0af15e",
+      "checked_at_commit": "6f9a41db",
       "partner": "15448121-6479",
       "figure": "12a_parameter_count_as_decided",
-      "source_sha256": "d3e809c379c44219eda5c7a6370a55972a5ef8396a184e2e017b43ef943a93fe",
+      "source_sha256": "f576020baae617d1abb0bdb8d2d1ad1f4fb1ba003fa5c05c63c7d2dc43f9bb96",
       "revision": 257
     },
     "e45d7aa9-175e": {
@@ -1299,7 +1301,7 @@
         "decision:9.81": "2528e4bd6b07205f263069e005433bb4e69727ca13c64962ca9c4dcf419f1b98",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
         "decision:9.158": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
-        "decision:9.135": "a401c7fb66b64e4441e4c9d1fb2ad6951d372e2adffc36b4d0996358011e4dfb",
+        "decision:9.135": "fe4458b92778bc135d3f9ce45fb8847173b18704d618902aa5f2699399d766a0",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
@@ -1308,7 +1310,7 @@
         "file:experiments/run_main_model.py": "73fc5080e51c29032931dbe3d964734bcf020f560de31244de138f58713558af"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "3d0af15e",
+      "checked_at_commit": "6f9a41db",
       "revision": 257
     },
     "mtp7zsmsxgy.21164": {
@@ -1395,7 +1397,7 @@
         "decision:9.90": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "decision:9.157": "bd1f57b78838bb9292c1b925b4ae0ab55a815f345fb9c96a0f1debf497dc2686",
-        "decision:9.135": "a401c7fb66b64e4441e4c9d1fb2ad6951d372e2adffc36b4d0996358011e4dfb",
+        "decision:9.135": "fe4458b92778bc135d3f9ce45fb8847173b18704d618902aa5f2699399d766a0",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:40": "2c9a3565aa9a4b84e9d30a4bdcae67a4fbd3a8520d01d50f9dcf8e101aa25fd9",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "4df7dd923b4d14744479c6a1db51fc1b51bf28e3084859377a2930080422843b",
@@ -1406,7 +1408,7 @@
         "file:mechanistic_pathway_learning/models/minimum_description_length_selection.py": "20eaeb3ca2c3e5a903fcd019917fc0f5aba9d658ec2913ba9c046f41ef990ea5"
       },
       "checked": "2026-12-07",
-      "checked_at_commit": "3d0af15e",
+      "checked_at_commit": "6f9a41db",
       "revision": 257
     },
     "mtp7zsmsxgy.24431": {

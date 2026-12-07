@@ -676,7 +676,7 @@
   "9.135": {
    "class": "session",
    "reason": "the curation pass of measured optima, localisations and pH-curve widths per protein is owed on Fable, which is out of quota until 12 December 2026, and controls 2 and 3 are being built; after them the owner rules the learned width's start and bounds, the rescaling at rest and the live deviation term",
-   "row_sha256": "a401c7fb66b64e4441e4c9d1fb2ad6951d372e2adffc36b4d0996358011e4dfb",
+   "row_sha256": "fe4458b92778bc135d3f9ce45fb8847173b18704d618902aa5f2699399d766a0",
    "checked": "2026-12-07"
   },
   "9.136": {
