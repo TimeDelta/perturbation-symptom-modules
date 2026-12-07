@@ -64,6 +64,32 @@ def test_a_gene_flag_change_is_counted_in_each_direction_with_unknown_read_as_no
     assert result["genes_only_before"] == 1 and result["genes_only_after"] == 1
 
 
+def built_nodes_table(flags: dict[str, tuple[bool, bool]]) -> pd.DataFrame:
+    """Nodes as a built graph stores them (annotate_brain_expression): brain_expressed a boolean, False for a gene in no
+    expression table, and the unknown recorded in brain_expression_known; flags maps a symbol to (known, expressed)."""
+    rows = [(f"GENE:{symbol}", "gene", symbol, expressed, known) for symbol, (known, expressed) in flags.items()]
+    rows.append(("MAR_K", "reaction", None, False, False))
+    return pd.DataFrame(rows, columns=["node_id", "node_type", "gene_symbol", "brain_expressed", "brain_expression_known"])
+
+
+def test_an_unknown_gene_of_a_built_graph_is_read_from_brain_expression_known(tmp_path):
+    """A built graph never leaves brain_expressed missing, so reading the unknown from a missing flag alone (the rule
+    until 7 December 2026) counted every gene as known and reported 0 unknowns becoming known on any pair of builds."""
+    before = built_nodes_table({"A": (True, False), "C": (False, False), "D": (False, False), "E": (True, True)})
+    after = built_nodes_table({"A": (True, True), "C": (True, True), "D": (True, False), "E": (False, False)})
+    result = flag_changes(before, after)
+    assert result["unknown_became_known"] == ["GENE:C", "GENE:D"]
+    assert result["turned_expressed"] == ["GENE:A", "GENE:C"] and result["turned_not_expressed"] == ["GENE:E"]
+    # and compare() reads the column from the graphs' nodes.parquet
+    edges = pd.DataFrame({"source_id": ["MAR_K"], "target_id": ["VM_c"], "relation_type": ["driving_force"]})
+    for name, nodes in (("before", before), ("after", after)):
+        (tmp_path / name).mkdir()
+        nodes.to_parquet(tmp_path / name / "nodes.parquet")
+        edges.to_parquet(tmp_path / name / "edges.parquet")
+    counts = compare(tmp_path / "before", tmp_path / "after")["genes_whose_flag_changes"]["counts"]
+    assert counts == {"turned_expressed": 2, "turned_not_expressed": 1, "unknown_became_known": 2}
+
+
 def test_pores_are_reactions_with_an_edge_into_vm_c_and_catalysts_the_sources_of_catalysis():
     edges, nodes = membrane_graph()
     edges = pd.concat([edges, pd.DataFrame({"source_id": ["PROTEIN:SCN1A"], "target_id": ["MAR_NAV"], "relation_type": ["catalyzed_by"], "weight": [1.0]})])
