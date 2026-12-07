@@ -469,6 +469,8 @@ def test_the_cluster_classes_reference_leaves_out_every_class_with_an_atlas_part
     old_route = siletti_cluster_classes.SCALING_CLASS_MEAN_TRIMMED_MEAN
     _, alone = siletti_cluster_classes.add_atlas_cluster_classes(brain, loom, FIXTURE_CLUSTER_CLASS, scaling=old_route)
     _, after = siletti_cluster_classes.add_atlas_cluster_classes(with_atlas_classes, loom, FIXTURE_CLUSTER_CLASS, scaling=old_route)
+    assert alone["classes"] == ["cluster_398_class"] and alone["scaling_route"] == "class_mean_trimmed_mean", \
+        "the route of before needs no per-cluster file, so the class is joined and the comparison below is not of two empty summaries"
     assert after["factor"] == alone["factor"]
     normalisation = fixture_normalisation(brain.index)
     _, alone = siletti_cluster_classes.add_atlas_cluster_classes(brain, loom, FIXTURE_CLUSTER_CLASS, normalisation)
@@ -714,13 +716,20 @@ def test_the_normalisation_is_the_median_and_the_geometric_mean_and_checks_the_p
 
 
 def test_hpa_method_leaves_a_gene_the_profile_lacks_missing():
-    normalisation = fixture_normalisation(pd.Index([f"ENSG{index:011d}" for index in range(1, 6)]))
-    profile = pd.Series([10.0, 20.0, 30.0, 40.0], index=[f"ENSG{index:011d}" for index in range(1, 5)])
-    scaled, factor = siletti_cluster_classes.hpa_method_ncpm(profile.reindex(list(profile.index) + ["ENSG_NOT_HPA"], fill_value=1e6), normalisation)
-    assert np.isnan(scaled["ENSG00000000005"]) and list(scaled.index) == list(normalisation.median_cpm.index), "over HPA's genes only"
+    """The gene the profile lacks is a middle one and the median profile is not in gene order, so the reference must be
+    aligned to the profile's genes by name: a positional slice of the median profile gives another factor."""
+    genes = pd.Index([f"ENSG{index:011d}" for index in range(1, 11)], name="ensembl_gene_id")
+    median = pd.Series(np.array([7, 1, 9, 3, 10, 2, 8, 4, 6, 5], dtype=float) * 1e5, index=genes)
+    normalisation = siletti_cluster_classes.HpaNormalisation(median_cpm=median, constant=1.05, clusters=3, source="fixture", sha256=None)
+    held = genes.drop("ENSG00000000003")
+    profile = median.reindex(held) * np.array([1, 1.2, 0.9, 1.1, 1, 1, 0.95, 1.05, 1])
+    scaled, factor = siletti_cluster_classes.hpa_method_ncpm(profile.reindex(list(held) + ["ENSG_NOT_HPA"], fill_value=1e6), normalisation)
+    assert np.isnan(scaled["ENSG00000000003"]) and list(scaled.index) == list(genes), "over HPA's genes only"
     cpm = profile / profile.sum() * 1e6
-    assert np.isclose(factor, 1.05 / siletti_cluster_classes.hpa_tmm(cpm.to_numpy(), normalisation.median_cpm.iloc[:4].to_numpy()))
-    assert np.allclose(scaled.iloc[:4], cpm * factor), "a gene outside HPA's genes is not in the counts-per-million total"
+    assert np.isclose(factor, 1.05 / siletti_cluster_classes.hpa_tmm(cpm.to_numpy(), median.reindex(held).to_numpy()))
+    positional = 1.05 / siletti_cluster_classes.hpa_tmm(cpm.to_numpy(), median.to_numpy()[:len(cpm)])
+    assert not np.isclose(factor, positional), "the fixture tells alignment by name from alignment by position"
+    assert np.allclose(scaled.drop("ENSG00000000003"), cpm * factor), "a gene outside HPA's genes is not in the counts-per-million total"
 
 
 def write_hpa_brain_cluster_zip(path: Path, reads: pd.DataFrame, ncpm: pd.DataFrame, duplicate: bool = False) -> Path:
