@@ -1031,23 +1031,45 @@ def control3_tasks(world_seeds, steps: int, learning_rate: float, gain_learning_
     return tasks
 
 
-def run_control3(tasks: list[dict], jobs: int = 1) -> dict:
-    results = []
-    if jobs > 1:
+CONTROL3_KEY = ("world_seed", "world", "arm", "labels", "head_gate", "edge_gates")
+
+
+def control3_part_name(task: dict) -> str:
+    return "run_" + "_".join(str(task[key]).replace("/", "-") for key in CONTROL3_KEY) + ".json"
+
+
+def run_control3(tasks: list[dict], jobs: int = 1, parts_directory: Path | None = None) -> dict:
+    """Every fit of tasks, one process per fit when jobs > 1. With parts_directory each fit is written there when it
+    finishes (with the code version that ran it), and a fit already there is read back instead of being run again, so
+    that a run stopped part-way loses only the fits in progress."""
+    results, pending = [], []
+    for task in tasks:
+        saved = None if parts_directory is None else parts_directory / control3_part_name(task)
+        if saved is not None and saved.exists():
+            results.append(json.loads(saved.read_text()))
+        else:
+            pending.append(task)
+    version = code_version()
+
+    def keep(run: dict) -> None:
+        run["by_group"] = control3_aggregate(run)
+        run["code_version"] = version
+        results.append(run)
+        if parts_directory is not None:
+            parts_directory.mkdir(parents=True, exist_ok=True)
+            (parts_directory / control3_part_name(run)).write_text(json.dumps(run, default=float) + "\n")
+        print(f"control 3: world {run['world_seed']} {run['world']} {run['arm']} {run['labels']} head gate {run['head_gate']} "
+              f"edge gates {run['edge_gates']}: {run['seconds']} s", flush=True)
+
+    if jobs > 1 and pending:
         with multiprocessing.get_context("spawn").Pool(jobs) as pool:
-            for run in pool.imap_unordered(control3_run, tasks):
-                run["by_group"] = control3_aggregate(run)
-                results.append(run)
-                print(f"control 3: world {run['world_seed']} {run['world']} {run['arm']} {run['labels']} head gate {run['head_gate']} "
-                      f"edge gates {run['edge_gates']}: {run['seconds']} s", flush=True)
+            for run in pool.imap_unordered(control3_run, pending):
+                keep(run)
     else:
-        for task in tasks:
-            run = control3_run(task)
-            run["by_group"] = control3_aggregate(run)
-            results.append(run)
-            print(f"control 3: world {run['world_seed']} {run['world']} {run['arm']}: {run['seconds']} s", flush=True)
-    order = {(task["world_seed"], task["world"], task["arm"], task["labels"], task["head_gate"], task["edge_gates"]): index for index, task in enumerate(tasks)}
-    results.sort(key=lambda run: order[(run["world_seed"], run["world"], run["arm"], run["labels"], run["head_gate"], run["edge_gates"])])
+        for task in pending:
+            keep(control3_run(task))
+    order = {tuple(task[key] for key in CONTROL3_KEY): index for index, task in enumerate(tasks)}
+    results.sort(key=lambda run: order[tuple(run[key] for key in CONTROL3_KEY)])
     return {"control": 3, "runs": results}
 
 
@@ -1209,7 +1231,8 @@ def main() -> None:
     else:
         tasks = control3_tasks(arguments.world_seeds, arguments.steps, arguments.learning_rate, arguments.gain_learning_rate, arguments.held_out_share,
                                arms=[ARM_BY_NAME[name] for name in arguments.arms], expected_labels=not arguments.no_expected_labels)
-        result = {**header, "worlds": [world_summary(make_world(seed)) for seed in arguments.world_seeds], **run_control3(tasks, arguments.jobs)}
+        result = {**header, "worlds": [world_summary(make_world(seed)) for seed in arguments.world_seeds],
+                  **run_control3(tasks, arguments.jobs, parts_directory=None if arguments.output is None else arguments.output.with_suffix(".parts"))}
     result["seconds"] = round(time.time() - started, 1)
     text = json.dumps(result, indent=1, default=float)
     if getattr(arguments, "output", None) is not None:

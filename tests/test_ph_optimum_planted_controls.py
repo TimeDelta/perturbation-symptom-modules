@@ -25,6 +25,7 @@ from experiments.ph_optimum_planted_controls import (
     control2_configuration,
     control3_aggregate,
     control3_run,
+    control3_tasks,
     head_output,
     implicit_output_jacobian,
     layout_of,
@@ -36,6 +37,7 @@ from experiments.ph_optimum_planted_controls import (
     planted_world,
     ph_shift,
     prepare,
+    run_control3,
     settle,
     slot_weights,
     summarise_control2,
@@ -279,6 +281,16 @@ def test_a_short_fit_runs_and_reports_recovery_drift_and_the_ablation(small):
     assert "median_abs_fitted_offset_from_rest" in null["by_group"]["one"]
     lines = summarise_control3({"runs": [run, null]})
     assert any(line.startswith("| inside/raw/live/edge | one |") for line in lines)
+
+
+def test_control3_keeps_each_fit_on_disk_and_reads_it_back_instead_of_fitting_again(tmp_path):
+    tasks = control3_tasks([3], steps=2, learning_rate=0.05, gain_learning_rate=0.02, held_out_share=0.25,
+                           arms=[ARM_BY_NAME["post_loop/raw/inert/own_field"]], expected_labels=False, world_size=SMALL)[:2]
+    first = run_control3(tasks, parts_directory=tmp_path)
+    assert len(list(tmp_path.glob("run_*.json"))) == 2 and all("code_version" in run for run in first["runs"])
+    second = run_control3(tasks, parts_directory=tmp_path)
+    assert [run["seconds"] for run in second["runs"]] == [run["seconds"] for run in first["runs"]]  # read back, not fitted again
+    assert [(run["world"], run["head_gate"]) for run in second["runs"]] == [(task["world"], task["head_gate"]) for task in tasks]
 
 
 def test_the_control2_summary_has_a_row_per_arm_and_group(control2_small, small):
