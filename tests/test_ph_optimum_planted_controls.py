@@ -204,7 +204,7 @@ def control2_small(small):
     head = untrained_head(world, 4, 3, 0)
     return {name: control2_configuration(world, layout, ARM_BY_NAME[name], head, 1.0, sensitivity) for name in
             ("post_loop/raw/inert/own_field", "post_loop/normalised/inert/own_field", "inside/raw/inert/edge", "post_loop/raw/live/own_field",
-             "inside/normalised/inert/node")}
+             "inside/normalised/inert/node", "inside/raw/inert/node")}
 
 
 def test_control2_a_one_compartment_protein_with_the_deviation_inert_is_its_own_mirror_and_rank_one(control2_small):
@@ -234,6 +234,17 @@ def test_control2_post_loop_static_discount_lies_in_the_head_gate_span(control2_
     live = control2_small["post_loop/raw/live/own_field"]["proteins"]
     assert any(record["pair_rank_beyond_gates"] > 0 for record in live), "a deviation that varies by perturbation is not a gate"
     assert set(control2_aggregate(records)) == {"one", "two", "three_or_more"}
+
+
+def test_control2_a_static_weight_inside_the_solve_lies_in_the_gates_of_the_field_it_multiplies(control2_small):
+    """With the deviation inert, d field / d theta is a fixed vector times the field the weight multiplies: the
+    reaction's own field for the node-attached weight, the protein's field for the edge-attached one. So the pair lies in
+    the span of the reactions' gates for the node arm, and needs the protein node's gates for the edge arm."""
+    node = control2_small["inside/raw/inert/node"]["proteins"]
+    assert all(record["pair_rank_beyond_gates"] == 0 for record in node)
+    edge = control2_small["inside/raw/inert/edge"]["proteins"]
+    assert all(record["pair_rank_beyond_gates_with_protein_node"] == 0 for record in edge)
+    assert any(record["pair_rank_beyond_gates"] > 0 for record in edge), "the reactions' gates alone do not span the edge arm's pair"
 
 
 def test_world_b_plants_every_slot_at_rest_and_multipliers_inside_a_relation(small):
