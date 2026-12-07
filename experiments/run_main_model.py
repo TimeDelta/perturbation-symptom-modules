@@ -529,6 +529,12 @@ def resolve_registered_defaults(arguments) -> None:
         # the linear-response encoder with the noisy-OR head, at 2; the message-passing encoder walks no such edge list
         # and the sigmoid head has no module supports, so both take 0, which leaves the rule off
         arguments.module_support_minimum_reach = 2 if linear_response and getattr(arguments, "head", None) == "noisy_or" else 0
+    if getattr(arguments, "secondary_coupling_gain", None) is None:
+        # decision 9.80, option (a), built behind this switch on 7 December 2026: "free" is the registered model until the
+        # owner's amendment registers the cap. It is filled here rather than left at None so that a run's results.json
+        # records the setting it trained under, and a later change of this default cannot rebuild such a run under the
+        # other setting (the two settings have the same parameters, so its checkpoint would load without complaint)
+        arguments.secondary_coupling_gain = "free"
     if getattr(arguments, "refit_on_validation", None) is None:
         not_implemented = getattr(arguments, "laboratory_label_weight", 0) > 0 or getattr(arguments, "time_split_cutoff", None) is not None
         arguments.refit_on_validation = not not_implemented
@@ -543,6 +549,9 @@ ARGUMENTS_RECORDED_ONLY_WHEN_SET = {"start_at_weighted_optimum", "rewire_encodes
                                     "drug_mechanism_before_first_layer", "sequestration_carries", "permute_drug_targets", "placebo_negative_weight",
                                     "soft_prior_strength", "edge_prior_strength", "soft_prior_calibration_source_deviation_penalty",
                                     "soft_prior_calibration_exclude_unlabelled_symptoms", "secondary_coupling_gain"}
+# and the value such a flag resolves to by default (resolve_registered_defaults) when that value is not falsy: left out
+# of the fingerprint as well, so a run under the default keeps the fingerprint it had before the flag existed
+RESOLVED_DEFAULTS_RECORDED_ONLY_WHEN_CHANGED = {"secondary_coupling_gain": "free"}
 # the settings of the soft prior mean nothing while its strength is 0, so they enter the fingerprint only when it is on
 SOFT_PRIOR_SETTINGS = {"soft_prior_tiers", "soft_prior_tempering", "soft_prior_count_cap", "soft_prior_record_grades", "soft_prior_reports", "permute_soft_priors",
                        "soft_prior_probability", "soft_prior_calibration_minimum_cases", "soft_prior_calibration_source_deviation_penalty",
@@ -669,6 +678,7 @@ def configuration_fingerprint(arguments, data, label_mask) -> dict:
     negative_evidence_on = edge_priors_on and bool(getattr(arguments, "edge_negative_evidence", None))
     fingerprint = {f"argument:{name}": str(value) for name, value in sorted(vars(arguments).items())
                    if name not in RESUME_CONTROL_ARGUMENTS and not (name in ARGUMENTS_RECORDED_ONLY_WHEN_SET and not value)
+                   and not (name in RESOLVED_DEFAULTS_RECORDED_ONLY_WHEN_CHANGED and value == RESOLVED_DEFAULTS_RECORDED_ONLY_WHEN_CHANGED[name])
                    and not (name in SOFT_PRIOR_SETTINGS and not soft_priors_on) and not (name in EDGE_PRIOR_SETTINGS and not edge_priors_on)
                    and not (name in CALIBRATION_SETTINGS and not (soft_priors_on and getattr(arguments, "soft_prior_probability", "tier") == "calibrated"))
                    and not ((name in LABEL_LIKELIHOOD_SETTINGS or name == "label_likelihood") and not positive_unlabelled)
@@ -746,6 +756,9 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
     resolve_registered_defaults(arguments)
     if getattr(data, "edge_prior_gated", None) is not None and arguments.encoder not in EDGE_GATED_ENCODERS:
         raise ValueError(f"the edge priors gate the edges an encoder propagates along; the {arguments.encoder} encoder reads none (use one of {EDGE_GATED_ENCODERS})")
+    if arguments.encoder != "linear_response" and arguments.secondary_coupling_gain != "free":
+        raise ValueError(f"--secondary-coupling-gain {arguments.secondary_coupling_gain} is defined for the linear-response encoder only "
+                         f"(the {arguments.encoder} encoder has no relation gains to cap)")
     if arguments.encoder == "none":
         encoder = ZeroFieldEncoder(len(data.node_ids), arguments.node_state_dim).to(device)
     elif arguments.encoder == "local_descriptors":
@@ -784,7 +797,7 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
                                         mixture_weighting=arguments.mixture_weighting, node_type_index=node_type_index,
                                         mixture_entmax_exponent=arguments.mixture_entmax_exponent,
                                         edge_signs=arguments.edge_signs, relation_gains=arguments.relation_gains,
-                                        secondary_coupling_gain=getattr(arguments, "secondary_coupling_gain", None) or "free",
+                                        secondary_coupling_gain=arguments.secondary_coupling_gain,
                                         cell_class_weights=cell_class_weights, channels_per_cell_class=arguments.channels_per_cell_class,
                                         extracellular_pool_nodes=pool_nodes, shared_pool_classes=shared_pool_classes,
                                         **descriptor_treatment_inputs(data, arguments),
@@ -2062,9 +2075,10 @@ def build_argument_parser() -> argparse.ArgumentParser:
                         help="linear-response encoder: a learned gain per relation, or one gain shared by every relation (the relation-typing ablation)")
     parser.add_argument("--secondary-coupling-gain", choices=SECONDARY_COUPLING_GAINS, default=None,
                         help="linear-response encoder: capped_by_primary makes the couples_secondary gain the couples_primary gain times sigmoid(theta) "
-                             "in each channel, so a secondary coupling never outweighs a primary one, with no added parameter (decision 9.80, option (a), "
-                             "ruled 7 December 2026); free learns the two apart. Unset means free, the registered model until an amendment registers the "
-                             "cap, and leaves the run's fingerprint as it was before the flag existed")
+                             "in each channel, so the secondary gain never exceeds the primary gain (each edge's in-degree share is unchanged), with no "
+                             "added parameter (decision 9.80, option (a), ruled 7 December 2026); free learns the two apart. Unset resolves to free, the "
+                             "registered model until an amendment registers the cap; free is left out of the run's fingerprint, which stays as it was "
+                             "before the flag existed. Refused with any other encoder, which has no relation gains")
     parser.add_argument("--cross-relation-aggregator", choices=CROSS_RELATION_AGGREGATORS, default="mean",
                         help="linear-response encoder: how the per-relation messages into a node combine; mean cancels exactly when a positive and a negative relation carry equal weight, softmax_mixture learns a weighting over order statistics instead")
     parser.add_argument("--mixture-weighting", choices=MIXTURE_WEIGHTINGS, default="sparsemax",
