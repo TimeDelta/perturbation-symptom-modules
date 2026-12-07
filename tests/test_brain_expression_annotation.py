@@ -64,8 +64,8 @@ def test_annotation_matches_ensembl_then_symbol_and_the_gate_reads_body_and_clas
     assert by_id.expression_below_detection.to_dict() == {"GENE:DPM1": False, "GENE:GCLC": False, "GENE:TFHIGH": False, "GENE:TFLOW": True,
                                                           "GENE:TFNOWHERE": True, "GENE:TFCLASS": True, "GENE:UNKNOWN": False, "MAR00001": False}
     edges = pd.DataFrame([
-        {"source_id": "MAR00001", "target_id": "GENE:GCLC", "relation_type": "catalyzed_by", "sign": 0.0},
-        {"source_id": "MAR00001", "target_id": "GENE:DPM1", "relation_type": "catalyzed_by", "sign": 0.0},
+        {"source_id": "GENE:GCLC", "target_id": "MAR00001", "relation_type": "catalyzed_by", "sign": 1.0},  # gene -> reaction, as the build writes it
+        {"source_id": "GENE:DPM1", "target_id": "MAR00001", "relation_type": "catalyzed_by", "sign": 1.0},
         {"source_id": "GENE:TFHIGH", "target_id": "GENE:DPM1", "relation_type": "regulates_transcription_of", "sign": 1.0},
         {"source_id": "GENE:TFLOW", "target_id": "GENE:DPM1", "relation_type": "regulates_transcription_of", "sign": 1.0},
         {"source_id": "GENE:TFNOWHERE", "target_id": "GENE:DPM1", "relation_type": "regulates_transcription_of", "sign": 1.0},
@@ -89,8 +89,58 @@ def test_annotation_matches_ensembl_then_symbol_and_the_gate_reads_body_and_clas
     assert counts["transcription_edges_factor_below_detection"] == 2 and counts["transcription_factors_below_detection"] == 2  # TFLOW and TFCLASS, kept, lowered prior
     assert counts["transcription_edges_kept_factor_expression_unknown"] == 1 and counts["transcription_factors_expression_unknown"] == 1
     assert len(kept) == 8
-    with_reactions = propagate_brain_expression_to_reactions(annotated, kept)
-    assert with_reactions.set_index("node_id").loc["MAR00001", "brain_median_tpm_max"] == 3.5  # largest over its genes
+    with_reactions = propagate_brain_expression_to_reactions(annotated, kept).set_index("node_id")
+    assert with_reactions.loc["MAR00001", "brain_median_tpm_max"] == 3.5  # largest over its genes
+    assert with_reactions.loc["MAR00001", "brain_expression_known"] and not with_reactions.loc["MAR00001", "brain_expressed"]
+
+
+def catalysis_nodes() -> pd.DataFrame:
+    """Gene and reaction nodes as annotate_brain_expression leaves them (threshold 1 TPM): two genes with a value, one
+    known below the threshold, one unknown to GTEx, and reactions whose values are NaN."""
+    genes = [("GENE:HIGH", 12.0), ("GENE:LOW", 0.4), ("GENE:MID", 3.5), ("GENE:UNKNOWN", None)]
+    reactions = ["MAR_TWO_GENES", "MAR_UNKNOWN_GENE", "MAR_NO_CATALYST", "MAR_ACTIVATED_ONLY"]
+    rows = [{"node_id": node_id, "node_type": "gene", "brain_median_tpm_max": value} for node_id, value in genes]
+    rows += [{"node_id": node_id, "node_type": "reaction", "brain_median_tpm_max": None} for node_id in reactions]
+    rows.append({"node_id": "MAM00001c", "node_type": "metabolite", "brain_median_tpm_max": None})
+    nodes = pd.DataFrame(rows)
+    nodes["brain_median_tpm_max"] = nodes.brain_median_tpm_max.astype(float)
+    nodes["brain_expression_known"] = nodes.brain_median_tpm_max.notna()
+    nodes["brain_expressed"] = nodes.brain_median_tpm_max.fillna(-1.0) >= 1.0
+    return nodes
+
+
+def catalysis_edges(gene_to_reaction: bool) -> pd.DataFrame:
+    """catalyzed_by in the given direction, beside edges of other relations that must not carry a value to a reaction."""
+    catalysis = [("GENE:LOW", "MAR_TWO_GENES"), ("GENE:MID", "MAR_TWO_GENES"), ("GENE:UNKNOWN", "MAR_UNKNOWN_GENE")]
+    rows = [{"source_id": gene if gene_to_reaction else reaction, "target_id": reaction if gene_to_reaction else gene,
+             "relation_type": "catalyzed_by", "sign": 1.0} for gene, reaction in catalysis]
+    rows += [{"source_id": "GENE:HIGH", "target_id": "MAR_ACTIVATED_ONLY", "relation_type": "activates", "sign": 1.0},
+             {"source_id": "MAM00001c", "target_id": "MAR_NO_CATALYST", "relation_type": "substrate_of", "sign": 1.0}]
+    return pd.DataFrame(rows)
+
+
+def test_a_reaction_takes_the_largest_value_over_the_genes_that_catalyze_it_with_the_edge_as_the_build_writes_it() -> None:
+    """Every writer stores catalyzed_by as catalyst -> reaction, and build_metabolic_layer's catalysts are gene nodes.
+    Until 7 December 2026 the function read that direction backwards and no reaction of a built graph took a value;
+    this test fails on that version."""
+    nodes = catalysis_nodes()
+    result = propagate_brain_expression_to_reactions(nodes, catalysis_edges(gene_to_reaction=True)).set_index("node_id")
+    assert result.loc["MAR_TWO_GENES", "brain_median_tpm_max"] == 3.5  # the larger of GENE:LOW (0.4) and GENE:MID (3.5)
+    assert result.loc["MAR_TWO_GENES", "brain_expression_known"]
+    assert not result.loc["MAR_TWO_GENES", "brain_expressed"]  # the flag stays on the genes, whatever the value
+    for reaction in ("MAR_UNKNOWN_GENE", "MAR_NO_CATALYST", "MAR_ACTIVATED_ONLY"):  # no catalysing gene with a value
+        assert pd.isna(result.loc[reaction, "brain_median_tpm_max"]) and not result.loc[reaction, "brain_expression_known"]
+        assert not result.loc[reaction, "brain_expressed"]
+    genes_before = nodes.set_index("node_id").loc[["GENE:HIGH", "GENE:LOW", "GENE:MID", "GENE:UNKNOWN", "MAM00001c"]]
+    pd.testing.assert_frame_equal(result.loc[genes_before.index], genes_before)  # every other node as it was
+
+
+def test_the_reaction_end_is_found_by_node_type_whichever_way_the_edge_runs() -> None:
+    nodes = catalysis_nodes()
+    forward = propagate_brain_expression_to_reactions(nodes, catalysis_edges(gene_to_reaction=True))
+    reverse = propagate_brain_expression_to_reactions(nodes, catalysis_edges(gene_to_reaction=False))
+    pd.testing.assert_frame_equal(forward, reverse)
+    assert reverse.set_index("node_id").loc["MAR_TWO_GENES", "brain_median_tpm_max"] == 3.5
 
 
 def test_without_a_cell_class_table_nothing_is_dropped_and_the_flag_follows_the_brain_threshold(tmp_path: Path) -> None:
