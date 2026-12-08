@@ -3295,26 +3295,24 @@ its build owed. (Ruled 7 December 2026: "the next build" is the v5 rebuild, and 
 its coverage expanded first. Asked whether the v5 graph takes the `clears` edges of 11 October 2026, each from an
 enzyme to a medication it clears with sign -1, which so far only the v4 `_enzymes` graph read by the comparative
 checks has carried (so "never built" above means never built into a graph the registered model reads), the owner
-answered "D22 option a. i) yes. ii) yes": into the registered v5 graph, with CPIC's 56 pairs
-(`docs/label_source_review.md` 15.5 and 16.2) considered with it. Told that item 24 of `docs/exploration_queue.md`
-finds the table "is not a table of which enzyme clears which drug" and finds no UGT and no CYP3A4 row in it, and that
-without decision 9.107 (a) every `clears` edge is silent, they added: "so try to expand coverage once fable is
-available". Read so by the session and confirmed by the owner on 7 December 2026 ("the first interpretation"): before
-the rebuild's fine stage builds `graph_full_neuronal_split_binders_drugs_v5`, a Fable pass under item 24 sources
-which enzymes clear each study medication, two sources per pair where possible, and the v5 graph takes a `clears`
-edge for each pair the pass sources; the rebuild waits for the pass (the owner: "the rebuild waits til then"). CPIC's
-pairs are a source the pass weighs, not edges of their own (the owner: "ok"). The edges of the 23 FDA rows marked
-`gives_an_edge` stay unless a source contradicts one; such a row is put to a Fable pass first and then to the owner,
-and the disagreement is recorded beside it (the owner: "bringing contradiction to me is fine as long as Fable is
-consulted first"). The rows, their sources and their count are added to this item when the pass is done. This item's
-own form, the universal clearance node, stays registered and not built (`[P 15]`); once it is built the `clears`
-edges are removed, as long as they are no longer needed (the owner: "removed as long as they aren't needed anymore").
-The owner's "i) yes" answered whether their answer is also their ruling on decision 9.107 (b); it is not recorded
-here as that ruling, and row 9.107 is unchanged, until the owner has answered the session's point that 9.107 (b) is
-worded to follow 9.107 (a). While decision 9.107 (a) is open the edges are silent in every perturbation of the study,
-none of which moves an enzyme together with a medication. Not a registered-rules change, so no `Amends:` trailer:
-`configs/registered_rules.json` names no clearing table and no graph. Outcome-blind: the held-out set is not drawn
-and no lockbox run has been made.)
+answered "D22 option a. i) yes. ii) yes": into the registered v5 graph; that answer is also their ruling on decision
+9.107 (b); and CPIC's 56 pairs (`docs/label_source_review.md` 15.5 and 16.2) are considered with it. Told that item 24
+of `docs/exploration_queue.md` finds the table "is not a table of which enzyme clears which drug" and finds no UGT and
+no CYP3A4 row in it, and that without decision 9.107 (a) every `clears` edge is silent, they added: "so try to expand
+coverage once fable is available". Read so by the session and confirmed by the owner on 7 December 2026 ("the first
+interpretation"): before the rebuild's fine stage builds `graph_full_neuronal_split_binders_drugs_v5`, a Fable pass
+under item 24 sources which enzymes clear each study medication, two sources per pair where possible, and the v5 graph
+takes a `clears` edge for each pair the pass sources; the rebuild waits for the pass (the owner: "the rebuild waits til
+then"). CPIC's pairs are a source the pass weighs, not edges of their own (the owner: "ok"). The edges of the 23 FDA
+rows marked `gives_an_edge` stay unless a source contradicts one; such a row is put to a Fable pass first and then to
+the owner, and the disagreement is recorded beside it (the owner: "bringing contradiction to me is fine as long as Fable
+is consulted first"). The rows, their sources and their count are added to this item when the pass is done. This item's
+own form, the universal clearance node, stays registered and not built (`[P 15]`); once it is built the `clears` edges
+are removed, as long as they are no longer needed (the owner: "removed as long as they aren't needed anymore"). Until
+the combined perturbation that decision 9.107 (a) admits (ruled 7 December 2026) is built, the edges are silent in every
+perturbation of the study, none of which moves an enzyme together with a medication. Not a registered-rules change, so
+no `Amends:` trailer: `configs/registered_rules.json` names no clearing table and no graph. Outcome-blind: the held-out
+set is not drawn and no lockbox run has been made.)
 
 **37l. The expression scales are reconciled by converting bulk TPM onto the nuclei nCPM scale with a measured
 per-gene term.** The owner, 18 November 2026: "for the TPM confounds, go with option D. record the numerical
