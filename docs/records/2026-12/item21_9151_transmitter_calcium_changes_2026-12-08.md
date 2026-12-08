@@ -793,6 +793,15 @@ Farsi et al. 2016, PMID 26912364, is already there and is not drafted again).
 All are journal articles; none is a preprint. Dode et al. 2005 and Burns et al. 1998 were read as abstracts and
 nothing in this record rests on them, so no entry is drafted for them.
 
+**Added 8 December 2026, on filing.** The drafts are now in `docs/references.bib`. A Fable pass read the PubMed
+record of each of the 29 drafted works on 8 December 2026 and an independent Fable verification checked the result
+(verdict sound): the fourteen drafted from Europe PMC alone are settled against PubMed, and the thirteen confirmed
+above were read again. 27 entries are appended under this record's name. The other two were already there, entered
+from `docs/records/2026-12/golgi_calcium_pair_2026-12-08.md` the same day: `lissandron2010unique` under the same key,
+and `vanbaelen2004ca2` under the key `vanbaelen2004pumps` (same DOI, 10.1016/j.bbamcr.2004.08.018), so this record's
+`vanbaelen2004ca2` is that entry. Each of the two notes there now names this record. The sentence above that none is
+yet in the bibliography describes the state at writing.
+
 ## 11. Requests refused, transient or unanswered (both rounds)
 
 - **Refused by robots (respected, not read through any other copy):**
