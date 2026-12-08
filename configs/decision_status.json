@@ -562,8 +562,8 @@
   "9.112": {
    "class": "session",
    "reason": "the Amends: switch of membrane_potential_build, then the rebuild; construction (c), the pores' flux direction, is coded since 6 December 2026 and takes effect with the switch",
-   "row_sha256": "f6d5b7017f31b0f45dedaea2a74c39a9f3665c8b55face58070d255fe1cd604e",
-   "checked": "2026-12-06"
+   "row_sha256": "6e241504437a9b9dfcffea0d5a22ff899d5e75c70a77203bd03eadf85e3ea476",
+   "checked": "2026-12-08"
   },
   "9.113": {
    "class": "session",
@@ -711,9 +711,9 @@
   },
   "9.151": {
    "class": "owner",
-   "reason": "step (3): chloride ruled 5 December 2026 (option A); methylcobalamin's node and reaction restored, the ceramide rows confirmed and the transmitter and calcium changes read on Fable before the rebuild, which waits for that pass and for the owner's rulings on what it proposes, ruled 7 December 2026; the calcium-store reactions, how removed reactions are counted, the nine proposed rows and the unread GitHub pages wait on the owner",
-   "row_sha256": "91e93cf513804891f9b772a44a18981682295630feabeb399bed67ebc2a55b16",
-   "checked": "2026-12-07"
+   "reason": "step (3): chloride ruled 5 December 2026 (option A); methylcobalamin's node and reaction restored, the ceramide rows confirmed, step (3)'s count taken on the rebuild's graph and the transmitter and calcium changes, MAR11311's sources among them, read on Fable before the rebuild, which waits for that pass and for the owner's rulings on what it proposes, ruled 7 December 2026; the calcium-store reactions, how removed reactions are counted, the nine proposed rows and the unread GitHub pages wait on the owner",
+   "row_sha256": "3ce49abdadce2b427ff8465c8ce245c44971c5836f46bb09336e4f24eef8e4ca",
+   "checked": "2026-12-08"
   },
   "9.152": {
    "class": "session",
