@@ -748,7 +748,7 @@
   "9.157": {
    "class": "session",
    "reason": "the root-finder landed on main with the owner's 7 December 2026 ruling on the settle tolerance: no damping, rtol and atol 1e-12, and item 7's amendment registered as item 42; owed: item 37f's saturation commit and re-measuring M on v5",
-   "row_sha256": "3d0ceb0696983f4f9ff4bdf45b9f3e4cc3079abab98e08f62a7f6e973c0a699d",
+   "row_sha256": "c5f5c3ecb7cb0b86369a951a4e16067910f7a328d2574ac52020a851d1e4b4a4",
    "checked": "2026-12-08"
   },
   "9.158": {
