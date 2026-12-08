@@ -251,6 +251,8 @@ The table of licences is `docs/data_sources.md`. The quotes and where each was r
 - **Commits are not research.** The owner, 27 October 2026: "let's remove the requirement of fable doing the full
   commit. downgrade it to opus or better". A commit of code, data-layer changes, documents or decision entries may be
   made on Opus or better. Research steps behind a commit stay on Fable under the rules here.
+- **Commit messages are not written on Fable** (the owner, 8 December 2026: "don't use fable for commit messages any
+  more"). A pass on Fable returns its findings; the session writes the commit message, `Amends:` trailers included.
 - **A session on another model** hands each research step to a subagent started on Fable (the Agent tool's `model`
   set to `fable`), or leaves that step undone and says so. A research step whose model falls back from Fable is
   stopped and reported, not finished on the fallback model.
