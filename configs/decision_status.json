@@ -537,9 +537,9 @@
   },
   "9.107": {
    "class": "owner",
-   "reason": "(a) onward on clearing-enzyme alleles",
-   "row_sha256": "a2d4ec10442bc6d66c03aba5583b6d4c9fe8d5c549ed1ccbf852e22fe1acfa21",
-   "checked": "2026-12-05"
+   "reason": "(c) metaboliser status, queued for a Fable pass; (a) ruled admitted and on by default (amends item 23) and (b) ruled 7 December 2026",
+   "row_sha256": "1358da8f231feaa42f9325d4f4acb7bf3ac5c135cc14753a35ec15b5b8cca16e",
+   "checked": "2026-12-08"
   },
   "9.108": {
    "class": "owner",
