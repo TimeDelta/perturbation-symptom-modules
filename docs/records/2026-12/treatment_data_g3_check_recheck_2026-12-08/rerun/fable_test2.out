@@ -1,0 +1,70 @@
+rows 73 G 17 P 20 T 35 distinct construct sets 18
+presentation pairs with the same construct set: [('generalised_anxiety', 'ptsd'), ('idiopathic_hypersomnia', 'narcolepsy')]
+bipolar_depression ['anhedonia', 'depressed_mood', 'elevated_mood_or_mania'] | unipolar ['anhedonia', 'depressed_mood'] | mania ['elevated_mood_or_mania']
+V shape (17, 20, 35) dtype float64
+
+ordinal/missing: contrasts 2; kinds {'T': 1, 'I': 1}; conflicting keys 0; informative guidelines 1; pairs 1; graph rank 1; linear rank 1
+   silence-filled cells, all: {0: 2} informative: {0: 1}
+   eff n per_guideline rho 1/.5/.3: [np.float64(1.0), np.float64(1.0), np.float64(1.0)]  per_contrast: [np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+      ('bipolar_depression', 'mania') 1
+     contrast: aasm_hypersomnolence_2021 idiopathic_hypersomnia narcolepsy modafinil pitolisant 1.0 T
+     contrast: nice_cg185 bipolar_depression mania olanzapine quetiapine -1.0 I
+
+ordinal/below_every_listed: contrasts 102; kinds {'T': 1, 'I': 90, 'C': 9, 'A': 2}; conflicting keys 4; informative guidelines 7; pairs 7; graph rank 6; linear rank 27
+   silence-filled cells, all: {0: 2, 1: 30, 2: 56, 3: 14} informative: {0: 1, 1: 26, 2: 49, 3: 14}
+   eff n per_guideline rho 1/.5/.3: [np.float64(4.0), np.float64(6.7), np.float64(9.1)]  per_contrast: [np.float64(2.3), np.float64(4.5), np.float64(7.3)]
+      ('bipolar_depression', 'mania') 57
+      ('daytime_sleepiness_in_parkinsons_disease', 'parkinsons_disease_motor') 7
+      ('daytime_sleepiness_in_parkinsons_disease', 'psychosis_in_parkinsons_disease') 9
+      ('mood_disorder_with_suicide_risk', 'schizophrenia_with_suicide_risk') 1
+      ('parkinsons_disease_motor', 'psychosis_in_parkinsons_disease') 9
+      ('psychotic_depression', 'unipolar_depression') 1
+      ('ptsd', 'ptsd_nightmares') 6
+   conflicting contrasts: 9 all bip/mania: True all involve lithium: True
+        canmat_isbd_2018 cariprazine lithium -1.0
+        canmat_isbd_2018 lithium paliperidone 1.0
+        canmat_isbd_2018 lithium risperidone 1.0
+        canmat_isbd_2018 lithium valproate 1.0
+        nice_cg185 lithium risperidone 1.0
+        nice_cg185 lithium valproate -1.0
+        vadod_bd_2023 cariprazine lithium 1.0
+        vadod_bd_2023 lithium paliperidone -1.0
+        vadod_bd_2023 lithium risperidone -1.0
+   contrasts whose two treatments share a compound: 4 [('nice_cg185', 'olanzapine', 'olanzapine_plus_fluoxetine'), ('nice_ng222', 'antidepressant_plus_antipsychotic', 'ssri'), ('nice_ng97', 'cholinesterase_inhibitor', 'donepezil'), ('nice_ng97', 'cholinesterase_inhibitor', 'rivastigmine')]
+   all-102 cluster sizes [66, 9, 9, 7, 6, 2, 1, 1, 1] Kish 45.2
+   all 102 eff n per_contrast [np.float64(2.3), np.float64(4.4), np.float64(7.2)] per_guideline [np.float64(5.6), np.float64(8.9), np.float64(11.6)]
+   <=1 filled: 32 Counter({'I': 27, 'C': 4, 'T': 1}) Counter({('bipolar_depression', 'mania'): 26, ('psychotic_depression', 'unipolar_depression'): 1})
+
+first_tier/missing: contrasts 2; kinds {'T': 1, 'I': 1}; conflicting keys 0; informative guidelines 1; pairs 1; graph rank 1; linear rank 1
+   silence-filled cells, all: {0: 2} informative: {0: 1}
+   eff n per_guideline rho 1/.5/.3: [np.float64(1.0), np.float64(1.0), np.float64(1.0)]  per_contrast: [np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+      ('bipolar_depression', 'mania') 1
+     contrast: aasm_hypersomnolence_2021 idiopathic_hypersomnia narcolepsy modafinil pitolisant 1.0 T
+     contrast: nice_cg185 bipolar_depression mania olanzapine quetiapine -1.0 I
+
+first_tier/below_every_listed: contrasts 95; kinds {'T': 2, 'I': 82, 'C': 9, 'A': 2}; conflicting keys 4; informative guidelines 7; pairs 7; graph rank 6; linear rank 27
+   silence-filled cells, all: {0: 2, 1: 27, 2: 56, 3: 10} informative: {0: 1, 1: 21, 2: 50, 3: 10}
+   eff n per_guideline rho 1/.5/.3: [np.float64(4.0), np.float64(6.5), np.float64(8.7)]  per_contrast: [np.float64(2.3), np.float64(4.5), np.float64(7.2)]
+      ('bipolar_depression', 'mania') 52
+      ('daytime_sleepiness_in_parkinsons_disease', 'parkinsons_disease_motor') 7
+      ('daytime_sleepiness_in_parkinsons_disease', 'psychosis_in_parkinsons_disease') 7
+      ('mood_disorder_with_suicide_risk', 'schizophrenia_with_suicide_risk') 1
+      ('parkinsons_disease_motor', 'psychosis_in_parkinsons_disease') 7
+      ('psychotic_depression', 'unipolar_depression') 1
+      ('ptsd', 'ptsd_nightmares') 7
+
+for_against/missing: contrasts 0; kinds {}; conflicting keys 0; informative guidelines 0; pairs 0; graph rank 0; linear rank 0
+   silence-filled cells, all: {} informative: {}
+   eff n per_guideline rho 1/.5/.3: None  per_contrast: None
+
+for_against/below_every_listed: contrasts 101; kinds {'T': 2, 'I': 93, 'C': 4, 'A': 2}; conflicting keys 2; informative guidelines 7; pairs 7; graph rank 6; linear rank 27
+   silence-filled cells, all: {1: 41, 2: 46, 3: 14} informative: {1: 36, 2: 43, 3: 14}
+   eff n per_guideline rho 1/.5/.3: [np.float64(4.0), np.float64(6.7), np.float64(9.1)]  per_contrast: [np.float64(2.1), np.float64(4.2), np.float64(6.7)]
+      ('bipolar_depression', 'mania') 62
+      ('daytime_sleepiness_in_parkinsons_disease', 'parkinsons_disease_motor') 7
+      ('daytime_sleepiness_in_parkinsons_disease', 'psychosis_in_parkinsons_disease') 8
+      ('mood_disorder_with_suicide_risk', 'schizophrenia_with_suicide_risk') 1
+      ('parkinsons_disease_motor', 'psychosis_in_parkinsons_disease') 8
+      ('psychotic_depression', 'unipolar_depression') 1
+      ('ptsd', 'ptsd_nightmares') 6
+READINGS (('joint', 'activation_fall'), ('joint', 'logit'), ('mean_link', 'activation_fall'), ('mean_link', 'logit')) UNITS ('interaction', 'within_presentation') CODINGS ('ordinal', 'first_tier', 'for_against') UNLISTED ('missing', 'below_every_listed')

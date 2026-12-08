@@ -1,0 +1,7 @@
+v2.0.1 reactions 12877, v2.1.1 reactions 12748
+removed (in v2.0.1, not in v2.1.1): 155; with a twin by rxnRetired: 102
+added (in v2.1.1 only): 26
+changed (participants, bounds or gene rule), all: 315
+removed, by list: [('Ca2+', 1), ('Cl-', 2), ('K+', 1), ('Na+', 9), ('any list', 18), ('transmitter (any)', 9)]
+changed, by list: [('Ca2+', 2), ('Cl-', 8), ('Cl- (MAM02144)', 5), ('K+', 1), ('Na+', 3), ('any list', 22), ('transmitter (any)', 11)]
+added, by list: [('Ca2+', 5), ('Na+', 2), ('any list', 7)]

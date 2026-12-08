@@ -1,0 +1,8 @@
+id	name	hits	equation_v2.1.1	genes_v2.1.1
+MAR20209	Transport of (S)-2-hydroxyglutarate, sodium symport (NaDC3)	I:Na+	3 Na+[e] + (S)-2-hydroxyglutarate[e] -> 3 Na+[c] + (S)-2-hydroxyglutarate[c]	ENSG00000158296
+MAR20210	Transport of (R)-2-hydroxyglutarate, sodium symport (NaDC3)	I:Na+	3 Na+[e] + (R)-2-hydroxyglutarate[e] -> 3 Na+[c] + (R)-2-hydroxyglutarate[c]	ENSG00000158296
+MAR20212	transport of Ca2+ (cytosol to endoplasmic reticulum), SERCA	I:Ca2+	ATP[c] + 2 Ca2+[c] + H2O[c] -> ADP[c] + 2 Ca2+[r] + H+[c] + Pi[c]	ENSG00000196296 or ENSG00000174437 or ENSG00000074370
+MAR20213	transport of Ca2+ (cytosol to Golgi apparatus), SERCA	I:Ca2+	ATP[c] + 2 Ca2+[c] + H2O[c] -> ADP[c] + 2 Ca2+[g] + H+[c] + Pi[c]	ENSG00000196296 or ENSG00000174437 or ENSG00000074370
+MAR20214	transport of Ca2+ (cytosol to Golgi apparatus), SPCA	I:Ca2+	ATP[c] + Ca2+[c] + H2O[c] -> ADP[c] + Ca2+[g] + H+[c] + Pi[c]	ENSG00000017260 or ENSG00000064270
+MAR20215	transport of Ca2+ (endoplasmic reticulum to cytosol)	I:Ca2+	Ca2+[r] -> Ca2+[c]	ENSG00000150995 or ENSG00000123104 or ENSG00000096433 or ENSG00000196218 or ENSG00000198626 or ENSG00000198838 or ENSG00000143183
+MAR20216	transport of Ca2+ (Golgi apparatus to cytosol)	I:Ca2+	Ca2+[g] -> Ca2+[c]	ENSG00000150995 or ENSG00000123104 or ENSG00000096433 or ENSG00000196218 or ENSG00000198626 or ENSG00000198838

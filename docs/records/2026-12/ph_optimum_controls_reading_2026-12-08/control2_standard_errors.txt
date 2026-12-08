@@ -1,0 +1,97 @@
+head | arms | group | free | proteins x seeds x worlds | smallest | 5th centile | median | below 0.5 pH | below 1 pH | below 5 pH | 1e12 or more, or infinite
+untrained | live arms (6) | one | width_fixed | 1350 | 16.8 | 36.7 | 290 | 0 | 0 | 0 | 0
+untrained | live arms (6) | one | width_free | 1350 | 46.9 | 144 | 4.79e+03 | 0 | 0 | 0 | 1
+untrained | live arms (6) | one | width_and_gates_free | 1350 | 110 | 750 | 3.27e+04 | 0 | 0 | 0 | 139
+untrained | live arms (6) | one | width_gates_and_sensitivities_free | 1350 | 125 | 885 | 3.62e+04 | 0 | 0 | 0 | 139
+untrained | live arms (6) | two | width_fixed | 648 | 12.1 | 27.8 | 382 | 0 | 0 | 0 | 0
+untrained | live arms (6) | two | width_free | 648 | 99.4 | 273 | 1.83e+03 | 0 | 0 | 0 | 0
+untrained | live arms (6) | two | width_and_gates_free | 648 | 225 | 1e+03 | 7.95e+03 | 0 | 0 | 0 | 55
+untrained | live arms (6) | two | width_gates_and_sensitivities_free | 648 | 231 | 1.15e+03 | 8.83e+03 | 0 | 0 | 0 | 55
+untrained | live arms (6) | three or more | width_fixed | 540 | 5.94 | 23 | 149 | 0 | 0 | 0 | 0
+untrained | live arms (6) | three or more | width_free | 540 | 38.4 | 85.9 | 1.11e+03 | 0 | 0 | 0 | 0
+untrained | live arms (6) | three or more | width_and_gates_free | 540 | 99 | 574 | 4.63e+03 | 0 | 0 | 0 | 69
+untrained | live arms (6) | three or more | width_gates_and_sensitivities_free | 540 | 101 | 620 | 5.14e+03 | 0 | 0 | 0 | 69
+untrained | live arms (6) | all | width_fixed | 2538 | 5.94 | 29.5 | 280 | 0 | 0 | 0 | 0
+untrained | live arms (6) | all | width_free | 2538 | 38.4 | 142 | 2.19e+03 | 0 | 0 | 0 | 1
+untrained | live arms (6) | all | width_and_gates_free | 2538 | 99 | 715 | 1.2e+04 | 0 | 0 | 0 | 263
+untrained | live arms (6) | all | width_gates_and_sensitivities_free | 2538 | 101 | 813 | 1.33e+04 | 0 | 0 | 0 | 263
+untrained | raw inert arms (3) | one | width_fixed | 675 | 17.2 | 24.7 | 118 | 0 | 0 | 0 | 225
+untrained | raw inert arms (3) | one | width_free | 675 | 1.56e+16 | 3.99e+16 | 2.21e+17 | 0 | 0 | 0 | 675
+untrained | raw inert arms (3) | one | width_and_gates_free | 675 | 1.93e+15 | 6.39e+15 | 1.05e+17 | 0 | 0 | 0 | 675
+untrained | raw inert arms (3) | one | width_gates_and_sensitivities_free | 675 | 1.93e+15 | 6.39e+15 | 1.05e+17 | 0 | 0 | 0 | 675
+untrained | raw inert arms (3) | two | width_fixed | 324 | 12.1 | 20.7 | 147 | 0 | 0 | 0 | 0
+untrained | raw inert arms (3) | two | width_free | 324 | 95.5 | 309 | 6.04e+03 | 0 | 0 | 0 | 0
+untrained | raw inert arms (3) | two | width_and_gates_free | 324 | 2.1e+15 | 6.65e+15 | 6.79e+16 | 0 | 0 | 0 | 324
+untrained | raw inert arms (3) | two | width_gates_and_sensitivities_free | 324 | 2.1e+15 | 6.65e+15 | 6.79e+16 | 0 | 0 | 0 | 324
+untrained | raw inert arms (3) | three or more | width_fixed | 270 | 6.02 | 19.7 | 85 | 0 | 0 | 0 | 0
+untrained | raw inert arms (3) | three or more | width_free | 270 | 70.9 | 408 | 2.47e+03 | 0 | 0 | 0 | 0
+untrained | raw inert arms (3) | three or more | width_and_gates_free | 270 | 1.05e+15 | 2.49e+15 | 3.63e+16 | 0 | 0 | 0 | 270
+untrained | raw inert arms (3) | three or more | width_gates_and_sensitivities_free | 270 | 1.05e+15 | 2.49e+15 | 3.63e+16 | 0 | 0 | 0 | 270
+untrained | raw inert arms (3) | all | width_fixed | 1269 | 6.02 | 21.3 | 118 | 0 | 0 | 0 | 225
+untrained | raw inert arms (3) | all | width_free | 1269 | 70.9 | 578 | 4.29e+16 | 0 | 0 | 0 | 675
+untrained | raw inert arms (3) | all | width_and_gates_free | 1269 | 1.05e+15 | 5.33e+15 | 6.54e+16 | 0 | 0 | 0 | 1269
+untrained | raw inert arms (3) | all | width_gates_and_sensitivities_free | 1269 | 1.05e+15 | 5.33e+15 | 6.54e+16 | 0 | 0 | 0 | 1269
+untrained | normalised inert arms (3) | one | width_fixed | 675 | inf | inf | inf | 0 | 0 | 0 | 675
+untrained | normalised inert arms (3) | one | width_free | 675 | inf | inf | inf | 0 | 0 | 0 | 675
+untrained | normalised inert arms (3) | one | width_and_gates_free | 675 | inf | inf | inf | 0 | 0 | 0 | 675
+untrained | normalised inert arms (3) | one | width_gates_and_sensitivities_free | 675 | inf | inf | inf | 0 | 0 | 0 | 675
+untrained | normalised inert arms (3) | two | width_fixed | 324 | inf | inf | inf | 0 | 0 | 0 | 324
+untrained | normalised inert arms (3) | two | width_free | 324 | inf | inf | inf | 0 | 0 | 0 | 324
+untrained | normalised inert arms (3) | two | width_and_gates_free | 324 | inf | inf | inf | 0 | 0 | 0 | 324
+untrained | normalised inert arms (3) | two | width_gates_and_sensitivities_free | 324 | inf | inf | inf | 0 | 0 | 0 | 324
+untrained | normalised inert arms (3) | three or more | width_fixed | 270 | inf | inf | inf | 0 | 0 | 0 | 270
+untrained | normalised inert arms (3) | three or more | width_free | 270 | inf | inf | inf | 0 | 0 | 0 | 270
+untrained | normalised inert arms (3) | three or more | width_and_gates_free | 270 | inf | inf | inf | 0 | 0 | 0 | 270
+untrained | normalised inert arms (3) | three or more | width_gates_and_sensitivities_free | 270 | inf | inf | inf | 0 | 0 | 0 | 270
+untrained | normalised inert arms (3) | all | width_fixed | 1269 | inf | inf | inf | 0 | 0 | 0 | 1269
+untrained | normalised inert arms (3) | all | width_free | 1269 | inf | inf | inf | 0 | 0 | 0 | 1269
+untrained | normalised inert arms (3) | all | width_and_gates_free | 1269 | inf | inf | inf | 0 | 0 | 0 | 1269
+untrained | normalised inert arms (3) | all | width_gates_and_sensitivities_free | 1269 | inf | inf | inf | 0 | 0 | 0 | 1269
+planted | live arms (6) | one | width_fixed | 1350 | 0.513 | 1.05 | 80.1 | 0 | 65 | 238 | 0
+planted | live arms (6) | one | width_free | 1350 | 1.8 | 7.49 | 1.1e+03 | 0 | 0 | 36 | 1
+planted | live arms (6) | one | width_and_gates_free | 1350 | 2.41 | 24.5 | 2.34e+03 | 0 | 0 | 10 | 1
+planted | live arms (6) | one | width_gates_and_sensitivities_free | 1350 | 2.43 | 32.4 | 2.47e+03 | 0 | 0 | 6 | 1
+planted | live arms (6) | two | width_fixed | 648 | 0.532 | 0.995 | 26.2 | 0 | 33 | 136 | 0
+planted | live arms (6) | two | width_free | 648 | 2.16 | 6.33 | 130 | 0 | 0 | 18 | 0
+planted | live arms (6) | two | width_and_gates_free | 648 | 8.36 | 59.6 | 732 | 0 | 0 | 0 | 0
+planted | live arms (6) | two | width_gates_and_sensitivities_free | 648 | 8.38 | 60.6 | 734 | 0 | 0 | 0 | 0
+planted | live arms (6) | three or more | width_fixed | 540 | 0.401 | 0.665 | 4.67 | 5 | 85 | 272 | 0
+planted | live arms (6) | three or more | width_free | 540 | 0.642 | 1.43 | 19.1 | 0 | 10 | 130 | 0
+planted | live arms (6) | three or more | width_and_gates_free | 540 | 2 | 15 | 145 | 0 | 0 | 5 | 0
+planted | live arms (6) | three or more | width_gates_and_sensitivities_free | 540 | 4.18 | 17.2 | 149 | 0 | 0 | 3 | 0
+planted | live arms (6) | all | width_fixed | 2538 | 0.401 | 0.838 | 31.4 | 5 | 183 | 646 | 0
+planted | live arms (6) | all | width_free | 2538 | 0.642 | 3.78 | 248 | 0 | 10 | 184 | 1
+planted | live arms (6) | all | width_and_gates_free | 2538 | 2 | 24.5 | 810 | 0 | 0 | 15 | 1
+planted | live arms (6) | all | width_gates_and_sensitivities_free | 2538 | 2.43 | 27.1 | 821 | 0 | 0 | 9 | 1
+planted | raw inert arms (3) | one | width_fixed | 675 | 0.511 | 0.664 | 83.4 | 0 | 62 | 150 | 225
+planted | raw inert arms (3) | one | width_free | 675 | 4.33e+14 | 1.74e+15 | 1.66e+17 | 0 | 0 | 0 | 675
+planted | raw inert arms (3) | one | width_and_gates_free | 675 | 1.12e+14 | 6.7e+14 | 8.16e+16 | 0 | 0 | 0 | 675
+planted | raw inert arms (3) | one | width_gates_and_sensitivities_free | 675 | 1.12e+14 | 6.7e+14 | 8.16e+16 | 0 | 0 | 0 | 675
+planted | raw inert arms (3) | two | width_fixed | 324 | 0.52 | 0.815 | 8.66 | 0 | 31 | 119 | 0
+planted | raw inert arms (3) | two | width_free | 324 | 2.28 | 5.53 | 52.1 | 0 | 0 | 15 | 0
+planted | raw inert arms (3) | two | width_and_gates_free | 324 | 1.69e+14 | 6.9e+14 | 7.68e+15 | 0 | 0 | 0 | 324
+planted | raw inert arms (3) | two | width_gates_and_sensitivities_free | 324 | 1.69e+14 | 6.9e+14 | 7.68e+15 | 0 | 0 | 0 | 324
+planted | raw inert arms (3) | three or more | width_fixed | 270 | 0.404 | 0.572 | 1.34 | 5 | 87 | 220 | 0
+planted | raw inert arms (3) | three or more | width_free | 270 | 0.642 | 1.2 | 7.02 | 0 | 10 | 112 | 0
+planted | raw inert arms (3) | three or more | width_and_gates_free | 270 | 1.97e+14 | 3.7e+14 | 1.43e+15 | 0 | 0 | 0 | 270
+planted | raw inert arms (3) | three or more | width_gates_and_sensitivities_free | 270 | 1.97e+14 | 3.7e+14 | 1.43e+15 | 0 | 0 | 0 | 270
+planted | raw inert arms (3) | all | width_fixed | 1269 | 0.404 | 0.641 | 10.6 | 5 | 180 | 489 | 225
+planted | raw inert arms (3) | all | width_free | 1269 | 0.642 | 2.4 | 1.85e+15 | 0 | 10 | 127 | 675
+planted | raw inert arms (3) | all | width_and_gates_free | 1269 | 1.12e+14 | 5.77e+14 | 1.1e+16 | 0 | 0 | 0 | 1269
+planted | raw inert arms (3) | all | width_gates_and_sensitivities_free | 1269 | 1.12e+14 | 5.77e+14 | 1.1e+16 | 0 | 0 | 0 | 1269
+planted | normalised inert arms (3) | one | width_fixed | 675 | inf | inf | inf | 0 | 0 | 0 | 675
+planted | normalised inert arms (3) | one | width_free | 675 | inf | inf | inf | 0 | 0 | 0 | 675
+planted | normalised inert arms (3) | one | width_and_gates_free | 675 | inf | inf | inf | 0 | 0 | 0 | 675
+planted | normalised inert arms (3) | one | width_gates_and_sensitivities_free | 675 | inf | inf | inf | 0 | 0 | 0 | 675
+planted | normalised inert arms (3) | two | width_fixed | 324 | inf | inf | inf | 0 | 0 | 0 | 324
+planted | normalised inert arms (3) | two | width_free | 324 | inf | inf | inf | 0 | 0 | 0 | 324
+planted | normalised inert arms (3) | two | width_and_gates_free | 324 | inf | inf | inf | 0 | 0 | 0 | 324
+planted | normalised inert arms (3) | two | width_gates_and_sensitivities_free | 324 | inf | inf | inf | 0 | 0 | 0 | 324
+planted | normalised inert arms (3) | three or more | width_fixed | 270 | inf | inf | inf | 0 | 0 | 0 | 270
+planted | normalised inert arms (3) | three or more | width_free | 270 | inf | inf | inf | 0 | 0 | 0 | 270
+planted | normalised inert arms (3) | three or more | width_and_gates_free | 270 | inf | inf | inf | 0 | 0 | 0 | 270
+planted | normalised inert arms (3) | three or more | width_gates_and_sensitivities_free | 270 | inf | inf | inf | 0 | 0 | 0 | 270
+planted | normalised inert arms (3) | all | width_fixed | 1269 | inf | inf | inf | 0 | 0 | 0 | 1269
+planted | normalised inert arms (3) | all | width_free | 1269 | inf | inf | inf | 0 | 0 | 0 | 1269
+planted | normalised inert arms (3) | all | width_and_gates_free | 1269 | inf | inf | inf | 0 | 0 | 0 | 1269
+planted | normalised inert arms (3) | all | width_gates_and_sensitivities_free | 1269 | inf | inf | inf | 0 | 0 | 0 | 1269

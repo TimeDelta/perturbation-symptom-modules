@@ -1,0 +1,27 @@
+## A. The relievers' patterns (8 per world) and the control's (64 per world), seeds 0 to 9
+relievers kappa 1: 80 patterns, all given a dose; the calibration of before 7 December would refuse 1 (seed, module): [(5, 0)]; patterns whose value rises somewhere on the dose grid: 61; with more than one downward crossing of the target: 0; largest relative gap between the script's dose and the first crossing on a grid ten times finer: 0.00e+00; doses 9.63e-05 to 9.04e-03, median 3.75e-03
+relievers kappa 4: 80 patterns, all given a dose; the calibration of before 7 December would refuse 0 (seed, module): []; patterns whose value rises somewhere on the dose grid: 59; with more than one downward crossing of the target: 0; largest relative gap between the script's dose and the first crossing on a grid ten times finer: 0.00e+00; doses 1.48e-06 to 2.36e-03, median 5.21e-04
+control kappa 1: 640 patterns, all given a dose; the calibration of before 7 December would refuse 0 (seed, module): []; patterns whose value rises somewhere on the dose grid: 515; with more than one downward crossing of the target: 0; largest relative gap between the script's dose and the first crossing on a grid ten times finer: 0.00e+00; doses 9.14e-05 to 9.59e-03, median 3.86e-03
+control kappa 4: 640 patterns, all given a dose; the calibration of before 7 December would refuse 1 (seed, module): [(8, 0)]; patterns whose value rises somewhere on the dose grid: 482; with more than one downward crossing of the target: 0; largest relative gap between the script's dose and the first crossing on a grid ten times finer: 0.00e+00; doses 1.37e-06 to 2.65e-03, median 5.67e-04
+
+## B. The planted drive of each reliever on its own module at the matched dose, minus beta
+kappa 1: largest |drive - beta| 5.33e-15 over 80 relievers (beta -2.944)
+kappa 4: largest |drive - beta| 5.33e-15 over 80 relievers (beta -2.944)
+
+## C. The potency-varied set: the planted drive on the own module at the varied dose
+kappa 1: own drive from -19.43 to -0.35 (matched: -2.94); of 32 compounds at a factor above 1, 0 have a WEAKER own drive than at the matched dose; own drive above zero (the compound raises its own module): 0
+   Spearman-type check: correlation of log factor with own drive -0.93
+kappa 4: own drive from -24.37 to -0.34 (matched: -2.94); of 32 compounds at a factor above 1, 0 have a WEAKER own drive than at the matched dose; own drive above zero (the compound raises its own module): 0
+   Spearman-type check: correlation of log factor with own drive -0.91
+
+## D. Seed 8, kappa 4, class 0 of the potency-varied set
+placement (symptoms of each class): [[2, 4, 7], [0, 4, 7], [1, 3, 5], [3, 8, 9], [3, 6, 8], [0, 5, 7], [1, 2, 4], [4, 8, 9]]
+factors: [3.403 8.362 0.567 2.114 0.172 0.17  6.614 2.278]
+planted drive of compound 0 on modules 0..7: [-9.81   8.428 -0.     0.    -0.    -0.001  0.     0.   ]
+planted drive of every compound on module 0: [-9.81  -0.184  0.     0.    -0.     0.     0.     0.   ]
+truth's relief of class 0 by compounds 0..7: [-0.113  0.051  0.    -0.    -0.     0.003  0.015  0.007]
+planted arm, joint/activation_fall, relief of class 0: [ 0.35   0.054  0.    -0.    -0.     0.     0.02   0.001]
+planted arm, joint/logit, relief of class 0: [ 6.926  1.131  0.    -0.    -0.     0.001  0.708  0.014]
+planted arm, mean_link/activation_fall, relief of class 0: [ 0.15   0.341  0.    -0.    -0.     0.038  0.3    0.15 ]
+planted arm, mean_link/logit, relief of class 0: [ 3.773 14.785  0.    -0.    -0.     0.154 10.414  1.999]
+pattern report for module 0's reliever: {'module': 0, 'dose': 0.00019072478286895564, 'fine_grid_dose': 0.00019072478286895564, 'relative_gap': 0.0, 'value_at_largest_minus_target': -16.74787220982879, 'old_calibration_refuses': False, 'downward_crossings_on_grid': 1, 'rising_steps': 1}

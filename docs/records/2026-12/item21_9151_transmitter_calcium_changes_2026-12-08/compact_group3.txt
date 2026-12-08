@@ -1,0 +1,375 @@
+### 31 MAR01338 | PR #1090 | 15-deoxy-delta-12,14-PGD2 hydrolysis | from HMRdatabase | refs  | subsystem Prostaglandin biosynthesis
+  old: 15-deoxy-delta-12,14-PGD2[c] + H2O[c] <=> prostaglandin D2[c] | (none)
+  twin MAR01334: removed-only: -1 15-deoxy-delta-12,14-PGD2[c]; -1 H2O[c]; 1 prostaglandin D2[c] || twin-only: 1 15-deoxy-delta-12,14-PGD2[c]; 1 H2O[c]; -1 prostaglandin D2[c] | BOUNDS differ: removed -1000.0,1000.0 twin 0.0,1000.0 | twin genes (none) | twin in v2.0.1: changed; old genes (none)
+### 32 MAR01784 | PR #1090 | cholesterol 26-hydroxylase | from HMRdatabase | refs PMID:9852097 | subsystem Bile acid biosynthesis
+  old: cholesterol[m] + H+[m] + NADPH[m] + O2[m] -> 26-hydroxycholesterol[m] + H2O[m] + NADP+[m] | CH25H
+  twin MAR01762: SAME participants | twin genes CYP27A1 | twin in v2.0.1: changed; old genes CYP27A1
+### 33 MAR01797 | PR #1090 | cytochrome P450 (26-hydroxycholesterol) | from HMRdatabase | refs PMID:11181760;PMID:11067870;PMID:11454857 | subsystem Bile acid biosynthesis
+  old: 26-hydroxycholesterol[c] + H+[c] + NADPH[c] + O2[c] -> cholest-5-ene-3beta,7alpha,27-triol[c] + H2O[c] + NADP+[c] | CYP2E1 or CYP27A1
+  twin MAR01765: SAME participants | twin genes CYP7B1 | twin in v2.0.1: changed; old genes CYP7B1
+### 34 MAR01802 | PR #1090 | cytochrome P450 (5beta-cholestan-3alpha,7alpha,12alpha-triol) | from HMRdatabase | refs PMID:9660774;PMID:9660774;PMID:9210654 | subsystem Bile acid biosynthesis
+  old: 5beta-cholestan-3alpha,7alpha,12alpha-triol[m] + H+[m] + NADPH[m] + O2[m] <=> 5beta-cholestane-3alpha,7alpha,12alpha,27-tetraol[m] + H2O[m] + NADP+[m] | CYP2E1 or CYP27A1
+  twin MAR01605: removed-only: 1 5beta-cholestane-3alpha,7alpha,12alpha,27-tetraol[m] || twin-only: 1 5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol[m] | BOUNDS differ: removed -1000.0,1000.0 twin 0.0,1000.0 | twin genes CYP27A1 | twin in v2.0.1: unchanged
+### 35 MAR01803 | PR #1090 | cytochrome P450 (3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al) | from HMRdatabase | refs PMID:9660774 | subsystem Bile acid biosynthesis
+  old: 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al[c] + H+[c] + NADH[c] <=> 5beta-cholestane-3alpha,7alpha,12alpha,27-tetraol[c] + NAD+[c] | CYP27A1
+  twin MAR01608: removed-only: -1 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al[c]; 1 5beta-cholestane-3alpha,7alpha,12alpha,27-tetraol[c]; -1 H+[c]; 1 NAD+[c]; -1 NADH[c] || twin-only: 1 (25R)-3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al[c]; -1 5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol[c]; 1 H+[c]; -1 NAD+[c]; 1 NADH[c] | BOUNDS differ: removed -1000.0,1000.0 twin 0.0,1000.0 | twin genes ADH1B | twin in v2.0.1: changed; old genes CYP27A1
+### 36 MAR01806 | PR #1090 | cytochrome P450 (3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-27-al) | from HMRdatabase | refs PMID:9660774 | subsystem Bile acid biosynthesis
+  old: 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-27-al[m] + H+[m] + NADH[m] <=> 5beta-cholestane-3alpha,7alpha,12alpha,27-tetraol[m] + NAD+[m] | CYP27A1
+  NO TWIN
+### 37 MAR03209 | PR #1090 | cytochrome P450 (5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol) | from Recon3D | refs PMID:9660774 | subsystem Bile acid biosynthesis
+  old: 5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol[m] + NAD+[m] <=> 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-27-al[m] + H+[m] + NADH[m] | CYP27A1
+  NO TWIN
+### 38 MAR03420 | PR #1090 | Delta14-Sterol Reductase | from Recon3D | refs PMID:11111101 | subsystem Cholesterol metabolism
+  old: H+[c] + NADPH[c] + 4,4-Dimethylcholesta-8(9),14-Dien-3Beta-Ol[c] <=> 4,4-dimethyl-5alpha-cholesta-8-en-3-beta-ol[c] + NADP+[c] | TM7SF2
+  twin MAR01540: removed-only: -1 4,4-Dimethylcholesta-8(9),14-Dien-3Beta-Ol[c] || twin-only: -1 4,4-dimethyl-5alpha-cholesta-8,14-dien-3beta-ol[c] | BOUNDS differ: removed -1000.0,1000.0 twin 0.0,1000.0 | twin genes LBR or TM7SF2 | twin in v2.0.1: changed; old genes LBR or TM7SF2
+### 39 MAR03766 | PR #1090 | 5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol hydroxylation | from Recon3D | refs PMID:9210654;PMID:9660774 | subsystem Bile acid biosynthesis
+  old: 5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol[c] + H+[c] + NADPH[c] + O2[c] -> 5beta-cholestane-3alpha,7alpha,12alpha,27,27-pentaol[c] + H2O[c] + NADP+[c] | (none)
+  twin MAR01804: SAME participants | twin genes CYP2E1 or CYP27A1 | twin in v2.0.1: changed; old genes CYP2E1 or CYP27A1
+### 40 MAR03768 | PR #1090 | cytochrome P450 (5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol) | from Recon3D | refs PMID:9210654;PMID:9660774 | subsystem Bile acid biosynthesis
+  old: 5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol[m] + H+[m] + NADPH[m] + O2[m] -> 5beta-cholestane-3alpha,7alpha,12alpha,27,27-pentaol[m] + H2O[m] + NADP+[m] | CYP27A1
+  twin MAR01805: SAME participants | twin genes CYP2E1 or CYP27A1 | twin in v2.0.1: changed; old genes CYP2E1 or CYP27A1
+### 41 MAR03815 | PR #1090 | Aldehyde Dehydrogenase (NAD+) | from Recon3D | refs PMID:1591235 | subsystem Bile acid biosynthesis
+  old: 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestanate[c] + 2 H+[c] + NADH[c] <=> 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-27-al[c] + H2O[c] + NAD+[c] | ALDH3A1 or ALDH9A1
+  twin MAR01611: removed-only: 1 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-27-al[c]; -1 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestanate[c]; -2 H+[c]; 1 H2O[c]; 1 NAD+[c]; -1 NADH[c] || twin-only: -1 (25R)-3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al[c]; 1 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestanate[c]; 2 H+[c]; -1 H2O[c]; -1 NAD+[c]; 1 NADH[c] | BOUNDS differ: removed -1000.0,1000.0 twin 0.0,1000.0 | twin genes (none) | twin in v2.0.1: changed; old genes CYP27A1
+### 42 MAR07052 | PR #1090 | cytochrome P450 (7,12-dimethylbenz[a]anthracene) | from HMRdatabase | refs  | subsystem Xenobiotics metabolism
+  old: 7,12-dimethylbenz[a]anthracene[c] + H+[c] + NADPH[c] + O2[c] -> 1a,11b-dihydro-4,9-dimethylbenz[a]anthra[3,4-b]oxirene[c] + H2O[c] + NADP+[c] | CYP1B1
+  twin MAR04039: removed-only: 1 1a,11b-dihydro-4,9-dimethylbenz[a]anthra[3,4-b]oxirene[c] || twin-only: 1 7,12-dimethylbenz[a]anthracene 3,4-oxide[c] | twin genes CYP1B1 | twin in v2.0.1: changed; old genes (none)
+### 43 MAR07055 | PR #1090 | microsomal epoxide hydrolase | from HMRdatabase | refs  | subsystem Xenobiotics metabolism
+  old: 1a,11b-dihydro-4,9-dimethylbenz[a]anthra[3,4-b]oxirene[c] + H2O[c] -> trans-3,4-dihydro-3,4-dihydroxy-7,12-dimethylbenz[a]anthracene[c] | EPHX1
+  twin MAR04043: removed-only: -1 1a,11b-dihydro-4,9-dimethylbenz[a]anthra[3,4-b]oxirene[c] || twin-only: -1 7,12-dimethylbenz[a]anthracene 3,4-oxide[c] | twin genes EPHX1 or EPHX2 | twin in v2.0.1: changed; old genes EPHX2
+### 44 MAR07056 | PR #1090 | cytochrome P450 | from HMRdatabase | refs  | subsystem Xenobiotics metabolism
+  old: H+[c] + NADPH[c] + O2[c] + trans-3,4-dihydro-3,4-dihydroxy-7,12-dimethylbenz[a]anthracene[c] -> (1aalpha,2beta,3alpha,11calpha)-1a,2,3,11c-tetrahydro-6,11-dimethylbenzo[6,7]phenanthro[3,4-b]oxirene-2,3-diol[c] + H2O[c] + NADP+[c] | CYP3A43 or CYP3A5 or CYP2C18 or CYP1B1 or CYP2C9 or CYP2C8 or CYP1A1 or CYP3A4 or CYP3A7 or CYP2C19
+  twin MAR04049: SAME participants | twin genes CYP1B1 or CYP1A1 | twin in v2.0.1: changed; old genes (none)
+### 45 MAR08700 | PR #1090 | cytochrome P450 (retinoate) | from HMRdatabase | refs  | subsystem Retinol metabolism
+  old: H+[c] + NADPH[c] + O2[c] + retinoate[c] -> 4-hydroxyretinoic acid[c] + H2O[c] + NADP+[c] | CYP2J2 or CYP2C9 or CYP2C8
+  twin MAR06700: removed-only: 1 4-hydroxyretinoic acid[c] || twin-only: 1 4-hydroxy-all-trans-retinoate[c] | twin genes CYP26A1 or CYP2C9 or CYP2C8 or CYP26C1 | twin in v2.0.1: changed; old genes CYP26A1
+### 46 MAR09934 | PR #1090 | Formation of 15-Keto-Prostaglandin F2A | from Recon3D | refs PMID:21962087 | subsystem Eicosanoid metabolism
+  old: NAD+[c] + prostaglandin F2alpha[c] <=> 15-Keto-Prostaglandin F2A[c] + H+[c] + NADH[c] | HPGD
+  twin MAR01328: removed-only: 1 15-Keto-Prostaglandin F2A[c]; 1 H+[c]; -1 NAD+[c]; 1 NADH[c]; -1 prostaglandin F2alpha[c] || twin-only: -1 15-keto-prostaglandin F2alpha[c]; -1 H+[c]; 1 NAD+[c]; -1 NADH[c]; 1 prostaglandin F2alpha[c] | twin genes HPGD | twin in v2.0.1: changed; old genes (none)
+### 47 MAR09945 | PR #1090 | sterol esterase (1-Timnodnoyl-Cholesterol) | from Recon3D | refs PMID:377822 | subsystem Cholesterol metabolism
+  old: H2O[l] + 1-Timnodnoyl-Cholesterol, Cholesterol-Ester (20:5, Delta 5,8,11,14,17)[l] -> cholesterol[l] + EPA[l] + H+[l] | LIPA or CEL
+  twin MAR03577: removed-only: -1 1-Timnodnoyl-Cholesterol, Cholesterol-Ester (20:5, Delta 5,8,11,14,17)[l] || twin-only: -1 cholesteryl (5Z,8Z,11Z,14Z,17Z)-eicosapentaenoate[l] | twin genes LIPA or CEL | twin in v2.0.1: changed; old genes LIPA or CEL
+### 48 MAR09948 | PR #1090 | acylcoa hydrolase, cis, cis-11, 14-eicosadienoyl-CoA | from Recon3D | refs  | subsystem Fatty acid oxidation
+  old: (11Z,14Z)-eicosadienoyl-CoA[c] + H2O[c] -> CoA[c] + H+[c] + cis,cis-11,14-eicosadienoic acid[c] | (none)
+  twin MAR00430: removed-only: 1 cis,cis-11,14-eicosadienoic acid[c] || twin-only: 1 (11Z,14Z)-eicosadienoic acid[c] | twin genes ACOT1 or BAAT or ACOT6 | twin in v2.0.1: unchanged
+### 49 MAR10166 | PR #1090 | transport of cis, cis-11, 14-eicosadienoyl-CoA, active transport | from Recon3D | refs PMID:24653705;PMID:9831619;PMID:5555776;PMID:23104810 | subsystem Transport reactions
+  old: ATP[c] + H2O[c] + cis,cis-11,14-eicosadienoic acid[c] -> ADP[c] + H+[c] + Pi[c] + cis,cis-11,14-eicosadienoic acid[e] | (none)
+  twin MAR00431: removed-only: -1 cis,cis-11,14-eicosadienoic acid[c]; 1 cis,cis-11,14-eicosadienoic acid[e] || twin-only: -1 (11Z,14Z)-eicosadienoic acid[c]; 1 (11Z,14Z)-eicosadienoic acid[e] | twin genes ABCA1 | twin in v2.0.1: unchanged
+### 50 MAR10167 | PR #1090 | transport of cis, cis-11, 14-eicosadienoyl-CoA, diffusion | from Recon3D | refs  | subsystem Transport reactions
+  old: cis,cis-11,14-eicosadienoic acid[c] <=> cis,cis-11,14-eicosadienoic acid[e] | (none)
+  twin MAR00428: removed-only: -1 cis,cis-11,14-eicosadienoic acid[c]; 1 cis,cis-11,14-eicosadienoic acid[e] || twin-only: 1 (11Z,14Z)-eicosadienoic acid[c]; -1 (11Z,14Z)-eicosadienoic acid[e] | BOUNDS differ: removed -1000.0,1000.0 twin 0.0,1000.0 | twin genes SLC27A6 or FABP3 or SLC27A1 or CD36 or SLC27A3 or FABP2 or FABP1 or FABP7 or FABP5 or SLC27A4 or FABP6 or FABP4 or FABP12 or FABP9 | twin in v2.0.1: unchanged
+### 51 MAR10455 | PR #1090 | Transport of 26-Hydroxycholesterol, Intracellular | from Recon3D | refs  | subsystem Transport reactions
+  old: 26-hydroxycholesterol[m] <=> 26-hydroxycholesterol[c] | (none)
+  twin MAR01764: removed-only: 1 26-hydroxycholesterol[c]; -1 26-hydroxycholesterol[m] || twin-only: -1 26-hydroxycholesterol[c]; 1 26-hydroxycholesterol[m] | twin genes (none) | twin in v2.0.1: changed; old genes (none)
+### 52 MAR11527 | PR #1090 | Transport of 3-Hydroxy-Isovalerate, Extracellular | from Recon3D | refs PMID:4684367;PMID:7116632 | subsystem Transport reactions
+  old: 3-hydroxyisovaleric acid[c] -> 3-hydroxyisovaleric acid[e] | (none)
+  twin MAR10161: SAME participants | BOUNDS differ: removed 0.0,1000.0 twin -1000.0,1000.0 | twin genes (none) | twin in v2.0.1: changed; old genes (none)
+### 53 MAR11528 | PR #1090 | Exchange of 3-hydroxyisovaleric acid | from Recon3D | refs  | subsystem Exchange/demand reactions
+  old: 3-hydroxyisovaleric acid[e] <=>  | (none)
+  twin MAR10224: SAME participants | twin genes (none) | twin in v2.0.1: changed; old genes (none)
+### 54 MAR13041 | PR #1090 | Exchange of (11Z,14Z)-eicosadienoic acid | from Recon3D | refs  | subsystem Exchange/demand reactions
+  old: (11Z,14Z)-eicosadienoic acid[e] <=>  | (none)
+  twin MAR10228: SAME participants | twin genes (none) | twin in v2.0.1: changed; old genes (none)
+### 55 MAR20024 | PR #1090;#1094 | MAR20024 | from  | refs  | subsystem Fatty acid metabolism
+  old: EPA[i] + O2[i] + FMNH2[i] -> FMN[i] + H2O[i] + 19-hydroxy-(5Z,8Z,11Z,14Z,17Z)-eicosapentaenoate[i] | CYP2E1
+  NO TWIN
+### 56 MAR20028 | PR #1090;#1094 | MAR20028 | from  | refs  | subsystem Fatty acid metabolism
+  old: lauric acid[i] + O2[i] + FMNH2[i] -> FMN[i] + H2O[i] + 11-hydroxydodecanoate[i] | CYP2E1
+  NO TWIN
+### 57 MAR20030 | PR #1090;#1094 | MAR20030 | from  | refs  | subsystem Fatty acid metabolism
+  old: myristic acid[i] + O2[i] + FMNH2[i] -> FMN[i] + H2O[i] + 13-hydroxytetradecanoate[i] | CYP2E1
+  NO TWIN
+### 58 MAR00751 | PR #1090;#1105 | Beta Oxidation of Long Chain Fatty Acid | from Recon3D | refs PMID:9819701 | subsystem Fatty acid oxidation
+  old: CoA[m] + H2O[m] + NAD+[m] + 4,8-dimethylnonanoyl-CoA[m] -> acetyl-CoA[m] + 3 H+[m] + NADH[m] + 2,6-dimethylheptanoyl-CoA[m] | ACADM
+  twin MAR06346: removed-only: 3 H+[m] || twin-only: -1 FAD[m]; 1 FADH2[m]; 1 H+[m] | twin genes ACADM | twin in v2.0.1: changed; old genes (none)
+### 59 MAR01609 | PR #1090;#1106 | cytochrome P450 (5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol) | from HMRdatabase | refs  | subsystem Bile acid biosynthesis
+  old: 5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol[m] + NAD+[m] -> 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al[m] + H+[m] + NADH[m] | CYP27A1
+  twin MAR01610: removed-only: 1 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al[m]; 1 H+[m]; -1 NAD+[m]; 1 NADH[m] || twin-only: 1 (25R)-3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al[m]; -1 H+[m]; 2 H2O[m]; 1 NADP+[m]; -1 NADPH[m]; -1 O2[m] | twin genes CYP27A1 | twin in v2.0.1: changed; old genes CYP27A1
+### 60 MAR01613 | PR #1090;#1106 | cytochrome P450 (3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al) | from HMRdatabase | refs  | subsystem Bile acid biosynthesis
+  old: 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al[m] + NADH[m] + O2[m] -> 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestanate[m] + H2O[m] + NAD+[m] | CYP27A1
+  twin MAR01614: removed-only: -1 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al[m]; 1 NAD+[m]; -1 NADH[m] || twin-only: -1 (25R)-3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al[m]; 1 NADP+[m]; -1 NADPH[m] | twin genes CYP27A1 | twin in v2.0.1: changed; old genes CYP27A1
+### 61 MAR00117 | PR #1106 | C-4 Methyl Sterol Oxidase | from Recon3D | refs  | subsystem Cholesterol metabolism
+  old: 3-keto-4-methylzymosterol[r] + NADP+[r] + O2[r] -> CO2[r] + H+[r] + NADPH[r] + Zymosterol Intermediate 2[r] | NSDHL
+  NO TWIN
+### 62 MAR00118 | PR #1106 | C-4 Methyl Sterol Oxidase | from Recon3D | refs  | subsystem Cholesterol metabolism
+  old: 3-keto-4-methylzymosterol[r] + NAD+[r] + O2[r] -> CO2[r] + H+[r] + NADH[r] + Zymosterol Intermediate 2[r] | MSMO1 or NSDHL
+  NO TWIN
+### 63 MAR01578 | PR #1106 | Cholesterol Monooxygenase | from Recon3D | refs PMID:1525048 | subsystem Cholesterol metabolism
+  old: cholesterol[m] + H+[m] + NADPH[m] + O2[m] <=> 20-hydroxycholesterol[m] + H2O[m] + NADP+[m] | (none)
+  NO TWIN
+### 64 MAR01597 | PR #1106 | Peptide (Lysine) Nuclear Transport via Diffusion | from Recon3D | refs  | subsystem Transport reactions
+  old: [protein]-L-lysine[e] <=> [protein]-L-lysine[n] | (none)
+  NO TWIN
+### 65 MAR01604 | PR #1106 | cytochrome P450 (5beta-cholestan-3alpha,7alpha,12alpha-triol) | from HMRdatabase | refs PMID:1591235;PMID:271969;PMID:4026854;PMID:7077149 | subsystem Bile acid biosynthesis
+  old: 5beta-cholestan-3alpha,7alpha,12alpha-triol[c] + H+[c] + NADPH[c] + O2[c] -> 5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol[c] + H2O[c] + NADP+[c] | CYP27A1
+  twin MAR01605: removed-only: -1 5beta-cholestan-3alpha,7alpha,12alpha-triol[c]; 1 5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol[c]; -1 H+[c]; 1 H2O[c]; 1 NADP+[c]; -1 NADPH[c]; -1 O2[c] || twin-only: -1 5beta-cholestan-3alpha,7alpha,12alpha-triol[m]; 1 5beta-cholestane-3alpha,7alpha,12alpha,26-tetrol[m]; -1 H+[m]; 1 H2O[m]; 1 NADP+[m]; -1 NADPH[m]; -1 O2[m] | twin genes CYP27A1 | twin in v2.0.1: unchanged
+### 66 MAR01781 | PR #1106 | cholesterol 25-hydroxylase (cholesterol) | from HMRdatabase | refs PMID:9852097 | subsystem Bile acid biosynthesis
+  old: cholesterol[r] + H+[r] + NADPH[r] + O2[r] -> 20-hydroxycholesterol[r] + H2O[r] + NADP+[r] | CH25H
+  NO TWIN
+### 67 MAR01783 | PR #1106 | 3beta-hydroxy-Delta(5)-steroid dehydrogenase (20-hydroxycholesterol) | from HMRdatabase | refs PMID:11067870;PMID:11454857;PMID:10599696;PMID:1401999 | subsystem Bile acid biosynthesis
+  old: 20-hydroxycholesterol[r] + NAD+[r] -> 7alpha-hydroxycholest-4-en-3-one[r] + H+[r] + NADH[r] | HSD3B1 or HSD3B2
+  NO TWIN
+### 68 MAR01785 | PR #1106 | cholesterol 26-hydroxylase | from HMRdatabase | refs PMID:9852097 | subsystem Bile acid biosynthesis
+  old: cholesterol[r] + H+[r] + NADPH[r] + O2[r] -> 26-hydroxycholesterol[r] + H2O[r] + NADP+[r] | CH25H
+  NO TWIN
+### 69 MAR01786 | PR #1106 | cholesterol 26-hydroxylase | from HMRdatabase | refs PMID:9852097 | subsystem Bile acid biosynthesis
+  old: cholesterol[c] + H+[c] + NADPH[c] + O2[c] -> 26-hydroxycholesterol[c] + H2O[c] + NADP+[c] | CYP27A1
+  twin MAR01762: removed-only: 1 26-hydroxycholesterol[c]; -1 cholesterol[c]; -1 H+[c]; 1 H2O[c]; 1 NADP+[c]; -1 NADPH[c]; -1 O2[c] || twin-only: 1 26-hydroxycholesterol[m]; -1 cholesterol[m]; -1 H+[m]; 1 H2O[m]; 1 NADP+[m]; -1 NADPH[m]; -1 O2[m] | twin genes CYP27A1 | twin in v2.0.1: changed; old genes CYP27A1
+### 70 MAR01787 | PR #1106 | 26-hydroxycholesterol oxidation | from HMRdatabase | refs  | subsystem Bile acid biosynthesis
+  old: 26-hydroxycholesterol[r] + NAD+[r] -> 7alpha-hydroxycholest-4-en-3-one[r] + H+[r] + NADH[r] | (none)
+  NO TWIN
+### 71 MAR02184 | PR #1106 | Cholest-5-Ene-3Beta, 7Alpha-Diol:NAD+ 3-Oxidoreductase Bile Acid Biosynthesis | from Recon3D | refs PMID:12679481 | subsystem Bile acid biosynthesis
+  old: 25-hydroxycholesterol[r] + NADP+[r] <=> 7alpha-hydroxycholest-4-en-3-one[r] + H+[r] + NADPH[r] | HSD3B7
+  NO TWIN
+### 72 MAR02302 | PR #1106 | Biosynthesis of Steroids Enzyme Catalyzed | from Recon3D | refs PMID:11108725 | subsystem Cholesterol metabolism
+  old: 4alpha-methylzymosterol[r] + 2 H2O[r] -> CO2[r] + 6 H+[r] + zymosterol[r] | (none)
+  NO TWIN
+### 73 MAR02881 | PR #1106 | Steroid Delta-Isomerase | from Recon3D | refs PMID:10599696;PMID:11067870;PMID:11454857;PMID:1401999 | subsystem Bile acid biosynthesis
+  old: 20-hydroxycholesterol[m] + NAD+[m] <=> 7alpha-hydroxycholest-4-en-3-one[m] + H+[m] + NADH[m] | HSD3B1 or HSD3B2
+  NO TWIN
+### 74 MAR02895 | PR #1106 | 3Alpha-Hydroxysteroid 3-Dehydrogenase (Si-Specific) | from Recon3D | refs PMID:11454857 | subsystem Bile acid biosynthesis
+  old: 5beta-cholestane-3alpha,7alpha-diol[m] + 2 NADP+[m] <=> 7alpha-hydroxycholest-4-en-3-one[m] + 2 H+[m] + 2 NADPH[m] | (none)
+  NO TWIN
+### 75 MAR03210 | PR #1106 | 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-27-al oxidation | from Recon3D | refs PMID:9210654;PMID:9660774 | subsystem Bile acid biosynthesis
+  old: 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-27-al[c] + H2O[c] + NADP+[c] <=> 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestanate[c] + 2 H+[c] + NADPH[c] | (none)
+  twin MAR01611: removed-only: -1 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-27-al[c]; -1 NADP+[c]; 1 NADPH[c] || twin-only: -1 (25R)-3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al[c]; -1 NAD+[c]; 1 NADH[c] | BOUNDS differ: removed -1000.0,1000.0 twin 0.0,1000.0 | twin genes (none) | twin in v2.0.1: changed; old genes CYP27A1
+### 76 MAR03214 | PR #1106 | cytochrome P450 (3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-27-al) | from Recon3D | refs PMID:9210654;PMID:9660774 | subsystem Bile acid biosynthesis
+  old: 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-27-al[m] + H2O[m] + NADP+[m] <=> 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestanate[m] + 2 H+[m] + NADPH[m] | CYP27A1
+  twin MAR01614: removed-only: -1 3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-27-al[m]; 2 H+[m]; -1 H2O[m]; -1 NADP+[m]; 1 NADPH[m] || twin-only: -1 (25R)-3alpha,7alpha,12alpha-trihydroxy-5beta-cholestan-26-al[m]; 1 H2O[m]; 1 NADP+[m]; -1 NADPH[m]; -1 O2[m] | BOUNDS differ: removed -1000.0,1000.0 twin 0.0,1000.0 | twin genes CYP27A1 | twin in v2.0.1: changed; old genes CYP27A1
+### 77 MAR03259 | PR #1106 | N-acyl-aliphatic-L-amino acid amidohydrolase (26-hydroxycholesterol) | from Recon3D | refs  | subsystem Bile acid biosynthesis
+  old: 26-hydroxycholesterol[m] + NAD+[m] <=> 7alpha-hydroxycholest-4-en-3-one[m] + H+[m] + NADH[m] | (none)
+  NO TWIN
+### 78 MAR08193 | PR #1106 | transport of N-acetylgalactosamine (cytosol to Golgi apparatus) | from HMRdatabase | refs  | subsystem Transport reactions
+  old: N-acetylgalactosamine[c] <=> N-acetylgalactosamine[g] | (none)
+  NO TWIN
+### 79 MAR08194 | PR #1106 | UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase (globoside) | from HMRdatabase | refs  | subsystem Sphingolipid metabolism
+  old: globoside[g] + N-acetylgalactosamine[g] -> beta-GalNAc-globoside[g] + H2O[g] | B3GNT3
+  NO TWIN
+### 80 MAR08195 | PR #1106 | transport of beta-GalNAc-globoside (cytosol to Golgi apparatus) | from HMRdatabase | refs  | subsystem Transport reactions
+  old: beta-GalNAc-globoside[c] <=> beta-GalNAc-globoside[g] | (none)
+  NO TWIN
+### 81 MAR08196 | PR #1106 | transport of beta-GalNAc-globoside (cytosol to lysosome) | from HMRdatabase | refs  | subsystem Transport reactions
+  old: beta-GalNAc-globoside[c] <=> beta-GalNAc-globoside[l] | (none)
+  NO TWIN
+### 82 MAR08197 | PR #1106 | beta-GalNAc-globoside to globoside conversion | from HMRdatabase | refs  | subsystem Sphingolipid metabolism
+  old: beta-GalNAc-globoside[l] + H+[l] + UDP[l] -> globoside[l] + UDP-N-acetyl-D-galactosamine[l] | (none)
+  NO TWIN
+### 83 MAR08512 | PR #1106 | (R)-Lactate:NAD+ oxidoreductase | from HMRdatabase | refs  | subsystem Pyruvate metabolism
+  old: D-lactate[c] + NAD+[c] <=> H+[c] + NADH[c] + pyruvate[c] | LDHD
+  NO TWIN
+### 84 MAR10395 | PR #1106 | Formation of Prostaglandin I2 | from Recon3D | refs PMID:21962087 | subsystem Transport reactions
+  old: prostaglandin I2[c] <=> 15-Keto-Prostaglandin F2A[c] | (none)
+  NO TWIN
+### 85 MAR20031 | PR #1106 | MAR20031 | from  | refs  | subsystem Fatty acid metabolism
+  old: H+[r] + NADPH[r] + O2[r] + PNP[r] -> 4-nitrocatechol[r] + H2O[r] + NADP+[r] | CYP2E1
+  twin MAR08034: removed-only: 1 4-nitrocatechol[r]; -1 H+[r]; 1 H2O[r]; 1 NADP+[r]; -1 NADPH[r]; -1 O2[r]; -1 PNP[r] || twin-only: 1 4-nitrocatechol[c]; -1 H+[c]; 1 H2O[c]; 1 NADP+[c]; -1 NADPH[c]; -1 O2[c]; -1 PNP[c] | twin genes CYP2E1 or CYP3A4 | twin in v2.0.1: changed; old genes CYP2E1
+### 86 MAR00087 | PR #1105 | B-Alanine Secretion via Secretory Vesicle (ATP Driven) | from Recon3D | refs PMID:12750892;PMID:15383652 | subsystem Transport reactions
+  old: ATP[c] + beta-alanine[c] + H2O[c] -> ADP[c] + beta-alanine[e] + H+[c] + Pi[c] | SLC32A1
+  twin MAR07736: removed-only: -1 beta-alanine[c]; 1 beta-alanine[e] || twin-only: -3 beta-alanine[c]; 3 beta-alanine[e] | twin genes SLC32A1 | twin in v2.0.1: unchanged
+### 87 MAR01518 | PR #1105 | Metanephrine Secretion via Secretory Vesicle (ATP Driven) | from Recon3D | refs  | subsystem Transport reactions
+  old: ATP[c] + H2O[c] + L-metanephrine[c] -> ADP[c] + H+[c] + L-metanephrine[e] + Pi[c] | (none)
+  NO TWIN
+### 88 MAR01857 | PR #1105 | transport of taurocholate (extracellular to peroxisome) | from HMRdatabase | refs PMID:12663868;PMID:14716480;PMID:15209530;PMID:15297262;PMID:1599411;PMID:17416343;PMID:9068608 | subsystem Transport reactions
+  old: 2 ATP[x] + 2 H2O[x] + taurocholate[x] -> 2 ADP[x] + 2 H+[x] + 2 Pi[x] + taurocholate[e] | (none)
+  NO TWIN
+### 89 MAR01861 | PR #1105 | transport of taurochenodeoxycholate (extracellular to peroxisome) | from HMRdatabase | refs PMID:15297262;PMID:17416343 | subsystem Transport reactions
+  old: 2 ATP[x] + 2 H2O[x] + taurochenodeoxycholate[x] -> 2 ADP[x] + 2 H+[x] + 2 Pi[x] + taurochenodeoxycholate[e] | (none)
+  NO TWIN
+### 90 MAR03161 | PR #1105 | Glutathione Transferase | from Recon3D | refs PMID:10783391;PMID:12042665;PMID:12618591;PMID:12720545;PMID:14742434;PMID:1885604;PMID:2034681;PMID:2345169;PMID:7587384;PMID:7789971;PMID:8276420;PMID:8307579;PMID:8473333;PMID:8617495;PMID:8703034;PMID:9278457;PMID:9396740;PMID:9417084;PMID:9480897;PMID:9503014 | subsystem Tyrosine metabolism
+  old: dopaminochrome[x] + GSH[x] <=> 5-S-glutathionyl-aminochrome reduced[x] | GSTK1
+  NO TWIN
+### 91 MAR03928 | PR #1105 | 3-mercaptopyruvate:sulfide sulfurtransferase | from HMRdatabase | refs PMID:1953758;PMID:851908 | subsystem Cysteine and methionine metabolism
+  old: H+[c] + mercaptopyruvate[c] + sulfite[c] -> H2S2O3[c] + pyruvate[c] | MPST or TST
+  twin MAR06515: removed-only: -1 H+[c]; 1 H2S2O3[c] || twin-only: 1 thiosulfate[c] | twin genes MPST or TST | twin in v2.0.1: unchanged
+### 92 MAR04840 | PR #1105 | 3alpha-hydroxysteroid 3-dehydrogenase (Si-specific) (H2S2O3) | from HMRdatabase | refs  | subsystem Sulfur metabolism
+  old: H2O[c] + H2S2O3[c] -> 2 H+[c] + H2S[c] + sulfate[c] | (none)
+  NO TWIN
+### 93 MAR06815 | PR #1105 | glutathione transferase (5-S-glutathionyl-aminochrome reduced) | from HMRdatabase | refs PMID:9503014;PMID:8307579;PMID:9480897;PMID:9480897;PMID:2034681;PMID:2345169;PMID:2345169;PMID:8276420;PMID:8473333;PMID:1885604;PMID:7587384;PMID:8617495;PMID:7789971;PMID:9396740;PMID:9417084;PMID:8703034;PMID:9278457;PMID:10783391;PMID:12618591;PMID:12618591;PMID:12042665;PMID:12720545;PMID:14742434 | subsystem Phenylalanine, tyrosine and tryptophan biosynthesis
+  old: 5-S-glutathionyl-aminochrome reduced[c] <=> dopaminochrome[c] + GSH[c] | MGST1 or GSTO2 or GSTP1 or MGST2 or GSTZ1 or GSTT2B or GSTM1 or GSTM5 or GSTM3 or MGST3 or GSTO1 or HPGDS or GSTM4 or GSTA4 or GSTA3 or GSTA5 or GSTK1 or GSTM2 or GSTA1 or GSTA2
+  twin MAR12023: removed-only: -1 5-S-glutathionyl-aminochrome reduced[c]; 1 dopaminochrome[c]; 1 GSH[c] || twin-only: 1 5-S-glutathionyl-aminochrome reduced[c]; -1 GSH[c]; -1 2,3-Dihydro-1H-Indole-5,6-Dione[c] | twin genes GSTM2 | twin in v2.0.1: changed; old genes GSTM2
+### 94 MAR06817 | PR #1105 | crystallin zeta (dopaminochrome) | from HMRdatabase | refs PMID:9164836 | subsystem Phenylalanine, tyrosine and tryptophan biosynthesis
+  old: dopaminochrome[c] + H+[c] + NADPH[c] <=> leukoaminochrome[c] + NADP+[c] | CRYZ
+  twin MAR12020: removed-only: -1 dopaminochrome[c] || twin-only: -1 2,3-Dihydro-1H-Indole-5,6-Dione[c] | BOUNDS differ: removed -1000.0,1000.0 twin 0.0,1000.0 | twin genes NQO1 | twin in v2.0.1: unchanged
+### 95 MAR08365 | PR #1105 | transport of acetone (cytosol to mitochondria) | from HMRdatabase | refs  | subsystem Transport reactions
+  old: acetone[c] + H+[i] -> acetone[m] + H+[m] | SLC16A1
+  NO TWIN
+### 96 MAR00595 | PR #1107 | Exchange of Leb Glycolipid | from Recon3D | refs  | subsystem Exchange/demand reactions
+  old: Leb Glycolipid[e] <=>  | (none)
+  twin MAR09320: SAME participants | twin genes (none) | twin in v2.0.1: changed; old genes (none)
+### 97 MAR00766 | PR #1107 | beta-galactosidase (galactose) | from HMRdatabase | refs PMID:12133002;PMID:4475632;PMID:5810070 | subsystem Sphingolipid metabolism
+  old: galactose[e] + glucosylceramide pool[e] -> H2O[e] + LacCer pool[e] | LCT or GLB1L or GLB1
+  twin MAR12035: removed-only: -1 galactose[e]; -1 glucosylceramide pool[e]; 1 H2O[e]; 1 LacCer pool[e] || twin-only: 1 galactose[e]; 1 glucosylceramide pool[e]; -1 H2O[e]; -1 LacCer pool[e] | twin genes GLB1 | twin in v2.0.1: changed; old genes GLB1
+### 98 MAR01076 | PR #1107 | Blood Group Intracellular Transport | from Recon3D | refs  | subsystem Transport reactions
+  old: Leb Glycolipid[e] <=> Leb Glycolipid[c] | (none)
+  twin MAR08273: removed-only: 1 Leb Glycolipid[c]; -1 Leb Glycolipid[e] || twin-only: -1 Leb Glycolipid[c]; 1 Leb Glycolipid[e] | twin genes (none) | twin in v2.0.1: changed; old genes (none)
+### 99 MAR01078 | PR #1107 | Blood Group Intracellular Transport | from Recon3D | refs  | subsystem Transport reactions
+  old: Leb Glycolipid[g] <=> Leb Glycolipid[c] | (none)
+  twin MAR08272: removed-only: 1 Leb Glycolipid[c]; -1 Leb Glycolipid[g] || twin-only: -1 Leb Glycolipid[c]; 1 Leb Glycolipid[g] | twin genes (none) | twin in v2.0.1: changed; old genes (none)
+### 100 MAR01118 | PR #1107 | fucosyltransferase 3 (Lewis blood group) (GDP-L-fucose) | from Recon3D | refs PMID:12424536;PMID:12493760;PMID:1977660 | subsystem Blood group biosynthesis
+  old: GDP-L-fucose[g] + type I H glycolipid[g] -> GDP[g] + H+[g] + Leb Glycolipid[g] | FUT3
+  twin MAR08271: SAME participants | twin genes FUT3 or FUT5 | twin in v2.0.1: changed; old genes FUT5 or FUT6 or FUT3
+### 101 MAR01141 | PR #1107 | Alpha- (1, 3)-Fucosyltransferase | from Recon3D | refs PMID:10386598 | subsystem Blood group biosynthesis
+  old: GDP-L-fucose[g] + type II H glycolipid[g] -> GDP[g] + H+[g] + Ley Glycolipid[g] | FUT9
+  twin MAR08287: SAME participants | twin genes FUT9 | twin in v2.0.1: changed; old genes FUT9
+### 102 MAR01348 | PR #1107 | Transport of Galactosyl Glucosyl Ceramide | from Recon3D | refs  | subsystem Transport reactions
+  old: Galactosyl Glucosyl Ceramide[c] <=> Galactosyl Glucosyl Ceramide[g] | (none)
+  twin MAR08145: removed-only: -1 Galactosyl Glucosyl Ceramide[c]; 1 Galactosyl Glucosyl Ceramide[g] || twin-only: -1 LacCer pool[c]; 1 LacCer pool[g] | twin genes (none) | twin in v2.0.1: unchanged
+### 103 MAR01349 | PR #1107 | Transport of Galactosyl Glucosyl Ceramide | from Recon3D | refs  | subsystem Transport reactions
+  old: Galactosyl Glucosyl Ceramide[c] <=> Galactosyl Glucosyl Ceramide[l] | (none)
+  twin MAR08202: removed-only: -1 Galactosyl Glucosyl Ceramide[c]; 1 Galactosyl Glucosyl Ceramide[l] || twin-only: -1 LacCer pool[c]; 1 LacCer pool[l] | twin genes (none) | twin in v2.0.1: unchanged
+### 104 MAR01351 | PR #1107 | Beta-1, 4 N-Acetylgalactosaminyltransferase | from Recon3D | refs PMID:1601877;PMID:8702839 | subsystem Sphingolipid metabolism
+  old: UDP-N-acetyl-D-galactosamine[g] + Galactosyl Glucosyl Ceramide[g] -> GA2[g] + H+[g] + UDP[g] | B4GALNT1
+  twin MAR08165: removed-only: -1 Galactosyl Glucosyl Ceramide[g] || twin-only: -1 LacCer pool[g] | twin genes B4GALNT1 | twin in v2.0.1: unchanged
+### 105 MAR12053 | PR #1107 | Alpha-Galactosidase, Lysosomal | from Recon3D | refs  | subsystem Sphingolipid metabolism
+  old: globotriaosylceramide[l] + H2O[l] -> galactose[l] + Galactosyl Glucosyl Ceramide[l] | GLA and PSAP
+  twin MAR00804: removed-only: 1 Galactosyl Glucosyl Ceramide[l] || twin-only: 1 LacCer pool[l] | twin genes GLA and PSAP | twin in v2.0.1: changed; old genes HEXB or HEXD or HEXA
+### 106 MAR12065 | PR #1107 | Sialidase, Lysosomal (Neu1) | from Recon3D | refs  | subsystem Sphingolipid metabolism
+  old: GM3[l] + H2O[l] -> N-acetylneuraminate[l] + Galactosyl Glucosyl Ceramide[l] | CTSA and GALNS and GLB1 and NEU1
+  twin MAR00826: removed-only: 1 Galactosyl Glucosyl Ceramide[l] || twin-only: 1 LacCer pool[l] | twin genes NEU2 or NEU3 or NEU4 or NEU1 | twin in v2.0.1: unchanged
+### 107 MAR12132 | PR #1107 | Exchange of Galactosyl Glucosyl Ceramide | from Recon3D | refs  | subsystem Exchange/demand reactions
+  old: Galactosyl Glucosyl Ceramide[e] <=>  | (none)
+  twin MAR10027: removed-only: -1 Galactosyl Glucosyl Ceramide[e] || twin-only: -1 LacCer pool[e] | twin genes (none) | twin in v2.0.1: unchanged
+### 108 MAR02283 | PR #1041 | Postulated Transport Reaction | from Recon3D | refs PMID:12543708;PMID:17034878 | subsystem Transport reactions
+  old: 25(R)DHCA-CoA[r] + ATP[r] + H2O[r] -> 25(R)DHCA-CoA[x] + ADP[r] + H+[r] + Pi[r] | (none)
+  twin MAR01702: removed-only: 1 ADP[r]; -1 ATP[r]; 1 H+[r]; -1 H2O[r]; 1 Pi[r] || twin-only: 2 ADP[r]; -2 ATP[r]; 2 H+[r]; -2 H2O[r]; 2 Pi[r] | twin genes (none) | twin in v2.0.1: unchanged
+### 109 MAR02290 | PR #1041 | Vesicular Transport | from Recon3D | refs PMID:12663868;PMID:14716480;PMID:15209530;PMID:15297262;PMID:1599411;PMID:17416343;PMID:9068608 | subsystem Transport reactions
+  old: ATP[x] + H2O[x] + taurocholate[x] -> ADP[x] + H+[x] + Pi[x] + taurocholate[e] | (none)
+  NO TWIN
+### 110 MAR02298 | PR #1041 | Vesicular Transport | from Recon3D | refs PMID:15297262;PMID:17416343 | subsystem Transport reactions
+  old: ATP[x] + H2O[x] + taurochenodeoxycholate[x] -> ADP[x] + H+[x] + Pi[x] + taurochenodeoxycholate[e] | (none)
+  NO TWIN
+### 111 MAR02300 | PR #1041 | Methylsterol Monooxygenase | from Recon3D | refs PMID:14653780;PMID:6299366;PMID:7430141 | subsystem Cholesterol metabolism
+  old: 14-demethyllanosterol[r] + H+[r] + NADPH[r] + 2 O2[r] -> 4alpha-carboxy-4beta-methyl-5alpha-cholesta-8,24-dien-3beta-ol[r] + 2 H2O[r] + NADP+[r] | (none)
+  twin MAR00116: removed-only: -1 H+[r]; 2 H2O[r]; 1 NADP+[r]; -1 NADPH[r]; -2 O2[r] || twin-only: -3 H+[r]; 4 H2O[r]; 3 NADP+[r]; -3 NADPH[r]; -3 O2[r] | twin genes MSMO1 | twin in v2.0.1: unchanged
+### 112 MAR08922 | PR #1041;#1105;#1106 | transport of L-metanephrine (cytosol to extracellular) | from HMRdatabase | refs  | subsystem Transport reactions
+  old: 2 ATP[c] + 2 H2O[c] + 3 L-metanephrine[c] -> 2 ADP[c] + 2 H+[c] + 3 L-metanephrine[e] + 2 Pi[c] | (none)
+  NO TWIN
+### 113 MAR02129 | PR #1121 | cytochrome P450 (calcidiol) | from HMRdatabase | refs PMID:11012668 | subsystem Vitamin D metabolism
+  old: calcidiol[c] + H+[c] + NADPH[c] + O2[c] -> 23s,25-dihydroxyvitamin D3[c] + H2O[c] + NADP+[c] | COQ6 or CYP2E1 or CYP4V2
+  NO TWIN
+### 114 MAR02131 | PR #1121 | cytochrome P450 (23s,25-dihydroxyvitamin D3) | from HMRdatabase | refs PMID:11012668 | subsystem Vitamin D metabolism
+  old: 23s,25-dihydroxyvitamin D3[c] + H+[c] + NADH[c] + O2[c] -> 23S,25,26-trihydroxyvitamin D3[c] + H2O[c] + NAD+[c] | COQ6 or CYP2E1 or CYP4V2
+  NO TWIN
+### 115 MAR02133 | PR #1121 | cytochrome P450 (23S,25,26-trihydroxyvitamin D3) | from HMRdatabase | refs PMID:11012668 | subsystem Vitamin D metabolism
+  old: 23S,25,26-trihydroxyvitamin D3[c] + O2[c] -> 25-hydroxyvitamin D3-26,23-lactol[c] + H2O2[c] | COQ6 or CYP2E1 or CYP4V2
+  NO TWIN
+### 116 MAR02135 | PR #1121 | cytochrome P450 (25-hydroxyvitamin D3-26,23-lactol) | from HMRdatabase | refs PMID:11012668 | subsystem Vitamin D metabolism
+  old: 25-hydroxyvitamin D3-26,23-lactol[c] + O2[c] -> 25-hydroxyvitamin D3-26,23-lactone[c] + H2O2[c] | COQ6 or CYP2E1 or CYP4V2
+  NO TWIN
+### 117 MAR02137 | PR #1121 | cytochrome P450 (calcidiol) | from HMRdatabase | refs PMID:12466393;PMID:12485911 | subsystem Vitamin D metabolism
+  old: calcidiol[c] + H+[c] + NADPH[c] + O2[c] -> (24R)-24,25-dihydroxycalciol[c] + H2O[c] + NADP+[c] | CYP24A1
+  NO TWIN
+### 118 MAR02139 | PR #1121 | cytochrome P450 ((24R)-24,25-dihydroxycalciol) | from HMRdatabase | refs  | subsystem Vitamin D metabolism
+  old: (24R)-24,25-dihydroxycalciol[c] + H+[c] + NADH[c] + O2[c] -> calcitetrol[c] + H2O[c] + NAD+[c] | CYP24A1
+  NO TWIN
+### 119 MAR02142 | PR #1121 | cytochrome P450 (calcitetrol) | from HMRdatabase | refs  | subsystem Vitamin D metabolism
+  old: calcitetrol[c] + H+[c] + NADPH[c] + O2[c] -> 24-oxo-1alpha,25-dihydroxyvitamin D3[c] + 2 H2O[c] + NADP+[c] | COQ6 or CYP2E1 or CYP4V2
+  NO TWIN
+### 120 MAR02144 | PR #1121 | cytochrome P450 (24-oxo-1alpha,25-dihydroxyvitamin D3) | from HMRdatabase | refs PMID:11012668 | subsystem Vitamin D metabolism
+  old: 24-oxo-1alpha,25-dihydroxyvitamin D3[c] + H+[c] + NADPH[c] + O2[c] -> 24-oxo-1alpha,23,25-trihydroxyvitamin D3[c] + H2O[c] + NADP+[c] | COQ6 or CYP2E1 or CYP4V2
+  NO TWIN
+### 121 MAR06426 | PR #1096 | leukotriene-B4 20-monooxygenase (alpha-tocotrienol) | from HMRdatabase | refs PMID:11997390;PMID:10191290;PMID:12368403;PMID:11997390;PMID:10191290;PMID:12368403 | subsystem Vitamin E metabolism
+  old: alpha-tocotrienol[c] + H+[c] + NADPH[c] + O2[c] -> 13-hydroxy-alpha-tocotrienol[c] + H2O[c] + NADP+[c] | CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+  twin MAR06427: removed-only: 1 13-hydroxy-alpha-tocotrienol[c]; -1 alpha-tocotrienol[c]; -1 H+[c]; 1 H2O[c]; 1 NADP+[c]; -1 NADPH[c]; -1 O2[c] || twin-only: 1 13-hydroxy-alpha-tocotrienol[r]; -1 alpha-tocotrienol[r]; -1 H+[r]; 1 H2O[r]; 1 NADP+[r]; -1 NADPH[r]; -1 O2[r] | twin genes CYP4F2 | twin in v2.0.1: changed; old genes CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+### 122 MAR06428 | PR #1096 | leukotriene-B4 20-monooxygenase (13-hydroxy-alpha-tocotrienol) | from HMRdatabase | refs PMID:10191290;PMID:11997390;PMID:12368403;PMID:11997390;PMID:12368403;PMID:10191290 | subsystem Vitamin E metabolism
+  old: 13-hydroxy-alpha-tocotrienol[c] + H+[c] + 2 NADPH[c] + 2 O2[c] -> 13-carboxy-alpha-tocotrienol[c] + 3 H2O[c] + 2 NADP+[c] | CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+  twin MAR06429: removed-only: 1 13-carboxy-alpha-tocotrienol[c]; -1 13-hydroxy-alpha-tocotrienol[c]; -1 H+[c]; 3 H2O[c]; 2 NADP+[c]; -2 NADPH[c]; -2 O2[c] || twin-only: 1 13-carboxy-alpha-tocotrienol[r]; -1 13-hydroxy-alpha-tocotrienol[r]; -1 H+[r]; 3 H2O[r]; 2 NADP+[r]; -2 NADPH[r]; -2 O2[r] | twin genes CYP4F2 | twin in v2.0.1: changed; old genes CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+### 123 MAR06441 | PR #1096 | leukotriene-B4 20-monooxygenase (gamma-tocotrienol) | from HMRdatabase | refs PMID:11997390;PMID:10191290;PMID:12368403;PMID:11997390;PMID:10191290;PMID:12368403 | subsystem Vitamin E metabolism
+  old: gamma-tocotrienol[c] + H+[c] + NADPH[c] + O2[c] -> 13-hydroxy-gamma-tocotrienol[c] + H2O[c] + NADP+[c] | CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+  twin MAR06442: removed-only: 1 13-hydroxy-gamma-tocotrienol[c]; -1 gamma-tocotrienol[c]; -1 H+[c]; 1 H2O[c]; 1 NADP+[c]; -1 NADPH[c]; -1 O2[c] || twin-only: 1 13-hydroxy-gamma-tocotrienol[r]; -1 gamma-tocotrienol[r]; -1 H+[r]; 1 H2O[r]; 1 NADP+[r]; -1 NADPH[r]; -1 O2[r] | twin genes CYP4F2 | twin in v2.0.1: changed; old genes CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+### 124 MAR06443 | PR #1096 | leukotriene-B4 20-monooxygenase (13-hydroxy-gamma-tocotrienol) | from HMRdatabase | refs PMID:11997390;PMID:10191290;PMID:12368403;PMID:11997390;PMID:10191290;PMID:12368403 | subsystem Vitamin E metabolism
+  old: 13-hydroxy-gamma-tocotrienol[c] + H+[c] + 2 NADPH[c] + 2 O2[c] -> 13-carboxy-gamma-tocotrienol[c] + 3 H2O[c] + 2 NADP+[c] | CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+  twin MAR06444: removed-only: 1 13-carboxy-gamma-tocotrienol[c]; -1 13-hydroxy-gamma-tocotrienol[c]; -1 H+[c]; 3 H2O[c]; 2 NADP+[c]; -2 NADPH[c]; -2 O2[c] || twin-only: 1 13-carboxy-gamma-tocotrienol[r]; -1 13-hydroxy-gamma-tocotrienol[r]; -1 H+[r]; 3 H2O[r]; 2 NADP+[r]; -2 NADPH[r]; -2 O2[r] | twin genes CYP4F2 | twin in v2.0.1: changed; old genes CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+### 125 MAR06464 | PR #1096 | leukotriene-B4 20-monooxygenase (gamma-tocopherol) | from HMRdatabase | refs PMID:11997390 | subsystem Vitamin E metabolism
+  old: gamma-tocopherol[c] + H+[c] + NADPH[c] + O2[c] -> 13-hydroxy-gamma-tocopherol[c] + H2O[c] + NADP+[c] | CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+  twin MAR06465: removed-only: 1 13-hydroxy-gamma-tocopherol[c]; -1 gamma-tocopherol[c]; -1 H+[c]; 1 H2O[c]; 1 NADP+[c]; -1 NADPH[c]; -1 O2[c] || twin-only: 1 13-hydroxy-gamma-tocopherol[r]; -1 gamma-tocopherol[r]; -1 H+[r]; 1 H2O[r]; 1 NADP+[r]; -1 NADPH[r]; -1 O2[r] | twin genes CYP4F2 | twin in v2.0.1: changed; old genes CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+### 126 MAR06466 | PR #1096 | leukotriene-B4 20-monooxygenase (13-hydroxy-gamma-tocopherol) | from HMRdatabase | refs PMID:11997390 | subsystem Vitamin E metabolism
+  old: 13-hydroxy-gamma-tocopherol[c] + H+[c] + 2 NADPH[c] + 2 O2[c] -> 13-carboxy-gamma-tocopherol[c] + 3 H2O[c] + 2 NADP+[c] | CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+  twin MAR06467: removed-only: 1 13-carboxy-gamma-tocopherol[c]; -1 13-hydroxy-gamma-tocopherol[c]; -1 H+[c]; 3 H2O[c]; 2 NADP+[c]; -2 NADPH[c]; -2 O2[c] || twin-only: 1 13-carboxy-gamma-tocopherol[r]; -1 13-hydroxy-gamma-tocopherol[r]; -1 H+[r]; 3 H2O[r]; 2 NADP+[r]; -2 NADPH[r]; -2 O2[r] | twin genes CYP4F2 | twin in v2.0.1: changed; old genes CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+### 127 MAR06476 | PR #1096 | leukotriene-B4 20-monooxygenase (alpha-tocopherol) | from HMRdatabase | refs PMID:11997390 | subsystem Vitamin E metabolism
+  old: alpha-tocopherol[c] + H+[c] + NADPH[c] + O2[c] -> 13-hydroxy-alpha-tocopherol[c] + H2O[c] + NADP+[c] | CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+  twin MAR06477: removed-only: 1 13-hydroxy-alpha-tocopherol[c]; -1 alpha-tocopherol[c]; -1 H+[c]; 1 H2O[c]; 1 NADP+[c]; -1 NADPH[c]; -1 O2[c] || twin-only: 1 13-hydroxy-alpha-tocopherol[r]; -1 alpha-tocopherol[r]; -1 H+[r]; 1 H2O[r]; 1 NADP+[r]; -1 NADPH[r]; -1 O2[r] | twin genes CYP4F2 | twin in v2.0.1: changed; old genes CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+### 128 MAR06478 | PR #1096 | leukotriene-B4 20-monooxygenase (13-hydroxy-alpha-tocopherol) | from HMRdatabase | refs PMID:11997390 | subsystem Vitamin E metabolism
+  old: 13-hydroxy-alpha-tocopherol[c] + H+[c] + 2 NADPH[c] + 2 O2[c] -> 13-carboxy-alpha-tocopherol[c] + 3 H2O[c] + 2 NADP+[c] | CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+  twin MAR06479: removed-only: 1 13-carboxy-alpha-tocopherol[c]; -1 13-hydroxy-alpha-tocopherol[c]; -1 H+[c]; 3 H2O[c]; 2 NADP+[c]; -2 NADPH[c]; -2 O2[c] || twin-only: 1 13-carboxy-alpha-tocopherol[r]; -1 13-hydroxy-alpha-tocopherol[r]; -1 H+[r]; 3 H2O[r]; 2 NADP+[r]; -2 NADPH[r]; -2 O2[r] | twin genes CYP4F2 | twin in v2.0.1: changed; old genes CYP4F11 or CYP4F22 or CYP4F2 or CYP4F8 or CYP4F3
+### 129 MAR01340 | PR #1095 | Blood Group Intracellular Transport | from Recon3D | refs  | subsystem Transport reactions
+  old: galfucgalacglcgal14acglcgalgluside heparan sulfate[g] <=> G00083[c] | (none)
+  twin MAR08299: removed-only: 1 G00083[c]; -1 galfucgalacglcgal14acglcgalgluside heparan sulfate[g] || twin-only: -1 G00083[c]; 1 G00083[g] | twin genes (none) | twin in v2.0.1: changed; old genes (none)
+### 130 MAR08279 | PR #1095 | UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase (nLc5Cer) | from HMRdatabase | refs  | subsystem Blood group biosynthesis
+  old: nLc5Cer[g] + UDP-galactose[g] -> H+[g] + nLc6Cer[c] + UDP[g] | B3GNT3
+  twin MAR00081: removed-only: 1 nLc6Cer[c] || twin-only: 1 nLc6Cer[g] | twin genes B4GALT1 or B4GALT2 or B4GALT4 or B4GALT3 | twin in v2.0.1: changed; old genes B3GNT3
+### 131 MAR08300 | PR #1095 | transport of galfucgalacglcgal14acglcgalgluside... (cytosol to extracellular) | from HMRdatabase | refs  | subsystem Transport reactions
+  old: galfucgalacglcgal14acglcgalgluside heparan sulfate[c] <=> galfucgalacglcgal14acglcgalgluside heparan sulfate[e] | (none)
+  twin MAR09646: removed-only: -1 galfucgalacglcgal14acglcgalgluside heparan sulfate[c]; 1 galfucgalacglcgal14acglcgalgluside heparan sulfate[e] || twin-only: -1 G00083[c]; 1 G00083[e] | twin genes (none) | twin in v2.0.1: unchanged
+### 132 MAR09333 | PR #1095 | Exchange of galfucgalacglcgal14acglcgalgluside heparan sulfate | from HMRdatabase | refs  | subsystem Exchange/demand reactions
+  old: galfucgalacglcgal14acglcgalgluside heparan sulfate[e] <=>  | (none)
+  twin MAR09698: removed-only: -1 galfucgalacglcgal14acglcgalgluside heparan sulfate[e] || twin-only: -1 G00083[e] | twin genes (none) | twin in v2.0.1: unchanged
+### 133 MAR10470 | PR #1095 | 3-Hydroxyphenylpropionic Acid Uptake | from Recon3D | refs PMID:12904817;PMID:12663291 | subsystem Transport reactions
+  old: 3-hydroxyphenylpropionic acid (3-hppa)[e] <=> 3-(3-Hydroxy-Phenyl)Propionate[c] | (none)
+  twin MAR10373: removed-only: -1 3-hydroxyphenylpropionic acid (3-hppa)[e] || twin-only: 1 H+[c]; -1 H+[e]; -1 3-(3-Hydroxy-Phenyl)Propionate[e] | twin genes (none) | twin in v2.0.1: unchanged
+### 134 MAR10473 | PR #1095 | Exchange of 3-hydroxyphenylpropionic acid (3-hppa) | from Recon3D | refs  | subsystem Exchange/demand reactions
+  old: 3-hydroxyphenylpropionic acid (3-hppa)[e] <=>  | (none)
+  twin MAR10426: removed-only: -1 3-hydroxyphenylpropionic acid (3-hppa)[e] || twin-only: -1 3-(3-Hydroxy-Phenyl)Propionate[e] | twin genes (none) | twin in v2.0.1: unchanged
+### 135 MAR08317 | PR #1095;#1105 | UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase (G00077) | from HMRdatabase | refs  | subsystem Blood group biosynthesis
+  old: G00077[g] + UDP-galactose[g] -> H+[c] + iso-nLc8Cer[c] + UDP[g] | B3GNT3
+  twin MAR00082: removed-only: 1 H+[c]; 1 iso-nLc8Cer[c] || twin-only: 1 H+[g]; 1 iso-nLc8Cer[g] | twin genes B4GALT1 or B4GALT2 or B4GALT3 or B4GALT4 | twin in v2.0.1: changed; old genes B3GNT3
+### 136 MAR01355 | PR #1040 | arachidonate to 8-peroxy-(5Z,9E,11Z,14Z)-eicosatetraenoate conversion | from HMRdatabase | refs PMID:2123555 | subsystem Prostaglandin biosynthesis
+  old: arachidonate[c] + O2[c] -> 8-peroxy-(5Z,9E,11Z,14Z)-eicosatetraenoate[c] + H+[c] | (none)
+  twin MAR03882: removed-only: 1 8-peroxy-(5Z,9E,11Z,14Z)-eicosatetraenoate[c]; -1 arachidonate[c]; 1 H+[c]; -1 O2[c] || twin-only: 4 8-peroxy-(5Z,9E,11Z,14Z)-eicosatetraenoate[c]; -4 arachidonate[c]; 2 H2O[c]; -5 O2[c] | twin genes (none) | twin in v2.0.1: unchanged
+### 137 MAR01358 | PR #1040 | arachidonate to 9-peroxy-(5Z,7E,11Z,14Z)-eicosatetraenoate conversion | from HMRdatabase | refs PMID:2123555 | subsystem Prostaglandin biosynthesis
+  old: arachidonate[c] + O2-[c] -> 9-peroxy-(5Z,7E,11Z,14Z)-eicosatetraenoate[c] + H+[c] | (none)
+  twin MAR03878: removed-only: 1 9-peroxy-(5Z,7E,11Z,14Z)-eicosatetraenoate[c]; -1 arachidonate[c]; 1 H+[c]; -1 O2-[c] || twin-only: 3 9-peroxy-(5Z,7E,11Z,14Z)-eicosatetraenoate[c]; -3 arachidonate[c]; -5 H+[c]; 4 H2O[c]; -5 O2-[c] | twin genes (none) | twin in v2.0.1: unchanged
+### 138 MAR01361 | PR #1040 | arachidonate to 11-peroxy-(5Z,8Z,12E,14Z)-eicosatetraenoate conversion | from HMRdatabase | refs PMID:2123555 | subsystem Prostaglandin biosynthesis
+  old: arachidonate[c] + O2-[c] -> 11-peroxy-(5Z,8Z,12E,14Z)-eicosatetraenoate[c] + H+[c] | (none)
+  twin MAR03884: removed-only: 1 11-peroxy-(5Z,8Z,12E,14Z)-eicosatetraenoate[c]; -1 arachidonate[c]; 1 H+[c]; -1 O2-[c] || twin-only: 3 11-peroxy-(5Z,8Z,12E,14Z)-eicosatetraenoate[c]; -3 arachidonate[c]; -5 H+[c]; 4 H2O[c]; -5 O2-[c] | twin genes (none) | twin in v2.0.1: unchanged
+### 139 MAR01364 | PR #1040 | arachidonate to 12-peroxy-(5Z,8Z,10E,14Z)-eicosatetraenoate conversion | from HMRdatabase | refs PMID:2123555 | subsystem Prostaglandin biosynthesis
+  old: arachidonate[c] + O2-[c] -> 12-peroxy-(5Z,8Z,10E,14Z)-eicosatetraenoate[c] + H+[c] | (none)
+  twin MAR03880: removed-only: 1 12-peroxy-(5Z,8Z,10E,14Z)-eicosatetraenoate[c]; -1 arachidonate[c]; 1 H+[c]; -1 O2-[c] || twin-only: 3 12-peroxy-(5Z,8Z,10E,14Z)-eicosatetraenoate[c]; -3 arachidonate[c]; -5 H+[c]; 4 H2O[c]; -5 O2-[c] | twin genes (none) | twin in v2.0.1: unchanged
+### 140 MAR01405 | PR #1040 | DHA to 10-peroxy-docosahexaenoate conversion | from HMRdatabase | refs PMID:10694406 | subsystem Isolated
+  old: DHA[c] + O2-[c] -> 10-peroxy-docosahexaenoate[c] + H+[c] | (none)
+  twin MAR03261: removed-only: 1 10-peroxy-docosahexaenoate[c]; -1 DHA[c]; 1 H+[c]; -1 O2-[c] || twin-only: 3 10-peroxy-docosahexaenoate[c]; -3 DHA[c]; -5 H+[c]; 4 H2O[c]; -5 O2-[c] | twin genes (none) | twin in v2.0.1: unchanged
+### 141 MAR00449 | PR #1028 | sn-Glycerol-3-phosphate:(acceptor) 2-oxidoreductase | from HMRdatabase | refs PMID:11955283;PMID:2115809;PMID:2923620;PMID:3338458;PMID:340460;PMID:8401296;PMID:8549872;PMID:8579375;PMID:9171333;PMID:9244403;PMID:9559543;PMID:7821823;PMID:8687421;PMID:8163052 | subsystem Acylglycerides metabolism
+  old: FAD[m] + sn-glycerol-3-phosphate[m] -> DHAP[m] + FADH2[m] | GPD2
+  twin MAR00483: removed-only: 1 DHAP[m]; -1 FAD[m]; 1 FADH2[m]; -1 sn-glycerol-3-phosphate[m] || twin-only: 1 DHAP[c]; -1 sn-glycerol-3-phosphate[c]; 1 ubiquinol[m]; -1 ubiquinone[m] | twin genes GPD2 | twin in v2.0.1: NEW in v2.1.1
+### 142 MAR01169 | PR #1028 | Glycerol-3-Phosphate Dehydrogenase (FAD), Mitochondrial | from Recon3D | refs PMID:11955283;PMID:2115809;PMID:2923620;PMID:3338458;PMID:340460;PMID:8401296;PMID:8549872;PMID:8579375;PMID:9171333;PMID:9244403;PMID:9559543;PMID:11385633 | subsystem Glycolysis / Gluconeogenesis
+  old: FAD[m] + sn-glycerol-3-phosphate[c] -> DHAP[c] + FADH2[m] | GPD2
+  twin MAR00483: removed-only: -1 FAD[m]; 1 FADH2[m] || twin-only: 1 ubiquinol[m]; -1 ubiquinone[m] | twin genes GPD2 | twin in v2.0.1: NEW in v2.1.1
+### 143 MAR08111 | PR #1028 | Transport of Dihydroxyacetone Phosphate into Cytosol | from Recon3D | refs  | subsystem Transport reactions
+  old: DHAP[m] -> DHAP[c] | (none)
+  NO TWIN
+### 144 MAR08611 | PR #1028 | L-proline:(acceptor) oxidoreductase | from HMRdatabase | refs PMID:18506409 | subsystem Arginine and proline metabolism
+  old: FAD[m] + proline[m] -> 1-pyrroline-5-carboxylate[m] + FADH2[m] + H+[m] | PRODH or PRODH2
+  twin MAR03838: removed-only: -1 FAD[m]; 1 FADH2[m] || twin-only: 1 ubiquinol[m]; -1 ubiquinone[m] | twin genes PRODH | twin in v2.0.1: NEW in v2.1.1
+### 145 MAR20022 | PR #1094 | MAR20022 | from  | refs  | subsystem Fatty acid metabolism
+  old: mead acid[i] + O2[i] + FMNH2[i] -> FMN[i] + H2O[i] + 19-hydroxy-(5Z,8Z,11Z)-eicosatrienoate[i] | CYP2E1
+  NO TWIN
+### 146 MAR20026 | PR #1094 | MAR20026 | from  | refs  | subsystem Fatty acid metabolism
+  old: DHA[i] + O2[i] + FMNH2[i] -> FMN[i] + H2O[i] + 21-hydroxy-(4Z,7Z,10Z,13Z,16Z,19Z)-docosahexaenoate[i] | CYP2E1
+  NO TWIN
+### 147 MAR20032 | PR #1094 | MAR20032 | from  | refs  | subsystem Fatty acid metabolism
+  old: H+[i] + NADPH[i] + O2[i] + PNP[i] -> 4-nitrocatechol[i] + H2O[i] + NADP+[i] | CYP2E1
+  NO TWIN
+### 148 MAR09553 | PR #1043 | procollagen-lysine 5-dioxygenase (AKG) | from HMRdatabase | refs  | subsystem Isolated
+  old: AKG[c] + O2[c] + procollagen-L-lysine[c] -> CO2[c] + procollagen-5-hydroxy-L-lysine[c] + succinate[c] | PLOD1 or PLOD3 or PLOD2
+  twin MAR06983: removed-only: -1 procollagen-L-lysine[c] || twin-only: -1 [protein]-L-lysine[c] | twin genes PLOD1 or PLOD3 or PLOD2 | twin in v2.0.1: unchanged
+### 149 MAR08703 | PR #1044 | retinoate to 4-oxo-13-cis-retinoate conversion | from HMRdatabase | refs  | subsystem Retinol metabolism
+  old: O2[c] + 2 retinoate[c] -> 2 4-oxo-13-cis-retinoate[c] | (none)
+  NO TWIN
+### 150 MAR08706 | PR #1044 | 13-cis-retinoate to 13-cis-oxo-retinoate conversion | from HMRdatabase | refs  | subsystem Retinol metabolism
+  old: 2 13-cis-retinoate[c] + O2[c] -> 2 13-cis-oxo-retinoate[c] | (none)
+  NO TWIN
+### 151 MAR08610 | PR #1081 | L-proline:(acceptor) oxidoreductase | from HMRdatabase | refs  | subsystem Arginine and proline metabolism
+  old: FAD[c] + proline[c] -> 1-pyrroline-5-carboxylate[c] + FADH2[c] + H+[c] | PRODH2
+  NO TWIN
+### 152 MAR04132 | PR #1089 | UDP-glucose:alpha-D-galactose-1-phosphate uridylyltransferase | from HMRdatabase | refs PMID:10993714 | subsystem Galactose metabolism
+  old: galactose-1-phosphate[c] + UDP-glucose[c] -> glucose-1-phosphate[c] + UDP-galactose[c] | GALT
+  twin MAR04131: removed-only: -1 galactose-1-phosphate[c]; 1 glucose-1-phosphate[c]; 1 UDP-galactose[c]; -1 UDP-glucose[c] || twin-only: 1 alpha-D-galactose-1-phosphate[c]; -1 glucose-1-phosphate[c]; -1 UDP-galactose[c]; 1 UDP-glucose[c] | BOUNDS differ: removed 0.0,1000.0 twin -1000.0,1000.0 | twin genes GALT | twin in v2.0.1: unchanged
+### 153 MAR04414 | PR #1089 | ATP:alpha-D-galactose 1-phosphotransferase | from HMRdatabase | refs PMID:8908517 | subsystem Galactose metabolism
+  old: ATP[c] + galactose[c] -> ADP[c] + galactose-1-phosphate[c] + H+[c] | GALK1 or GALK2 or FAM227B
+  twin MAR04130: removed-only: 1 galactose-1-phosphate[c] || twin-only: 1 alpha-D-galactose-1-phosphate[c] | twin genes GALK1 or GALK2 | twin in v2.0.1: unchanged
+### 154 MAR08514 | PR #1093 | (S)-Lactate:ferricytochrome-c 2-oxidoreductase | from HMRdatabase | refs  | subsystem Pyruvate metabolism
+  old: 2 ferricytochrome C[m] + L-lactate[c] -> 2 ferrocytochrome C[m] + 2 H+[c] + pyruvate[c] | CYB5D1
+  NO TWIN
+### 155 MAR03138 | PR #1104 | Methionine Synthase | from Recon3D | refs PMID:10377254 | subsystem Vitamin B12 metabolism
+  old: cob(II)alamin[c] + SAM[c] -> SAH[c] + Methylcobalamin[c] | (none)
+  twin MAR09550: removed-only: -1 cob(II)alamin[c]; 1 SAH[c]; -1 SAM[c]; 1 Methylcobalamin[c] || twin-only: -2 [methionine synthase]-cob(II)alamin[c]; 2 [methionine synthase]-methylcob(I)alamin[c]; 1 H+[c]; 1 NADP+[c]; -1 NADPH[c]; 2 SAH[c]; -2 SAM[c] | BOUNDS differ: removed 0.0,1000.0 twin -1000.0,1000.0 | twin genes MTRR | twin in v2.0.1: unchanged

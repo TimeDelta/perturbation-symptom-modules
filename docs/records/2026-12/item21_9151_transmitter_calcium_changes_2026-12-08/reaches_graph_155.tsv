@@ -1,0 +1,258 @@
+id	group	which	release	compartments	genes	neuronal_build_rule_on_main	holds_an_ion_of_the_electrical_layer
+MAR09941	1	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR08796	1	twin of MAR09941	v2.1.1	c	GLYAT	kept (rule does not apply)	no
+MAR12264	1	removed	v2.0.1	c;e	SLC10A1 SLC10A2	kept (rule does not apply)	yes
+MAR10119	1	twin of MAR12264	v2.1.1	c;e	SLC10A1 SLC10A2	kept (rule does not apply)	yes
+MAR01444	1	removed	v2.0.1	c;e	ATP12A ATP4B	kept (rule does not apply)	yes
+MAR08892	1	twin of MAR01444	v2.1.1	c;e	ATP12A ATP4A ATP4B	kept (rule does not apply)	yes
+MAR06989	1	removed	v2.0.1	c;e	SLC5A5	kept (rule does not apply)	yes
+MAR08924	1	twin of MAR06989	v2.1.1	c;e	SLC5A5	kept (rule does not apply)	yes
+MAR00058	1	removed	v2.0.1	c;e	SLC18A3	deleted by the vesicular-shortcut rule	no
+MAR07681	1	twin of MAR00058	v2.1.1	c;e	SLC18A3	deleted by the vesicular-shortcut rule	no
+MAR00065	1	removed	v2.0.1	c;e	SLC18A1 SLC18A2	deleted by the vesicular-shortcut rule	no
+MAR07635	1	twin of MAR00065	v2.1.1	c;e	SLC18A1 SLC18A2	deleted by the vesicular-shortcut rule	no
+MAR00334	1	removed	v2.0.1	c;e	SLC18A1 SLC18A2	deleted by the vesicular-shortcut rule	no
+MAR07636	1	twin of MAR00334	v2.1.1	c;e	SLC18A1 SLC18A2	deleted by the vesicular-shortcut rule	no
+MAR01314	1	removed	v2.0.1	c;e	SLC32A1	deleted by the vesicular-shortcut rule	no
+MAR07738	1	twin of MAR01314	v2.1.1	c;e	SLC32A1	deleted by the vesicular-shortcut rule	no
+MAR01396	1	removed	v2.0.1	c;e	SLC32A1	deleted by the vesicular-shortcut rule	no
+MAR07737	1	twin of MAR01396	v2.1.1	c;e	SLC32A1	deleted by the vesicular-shortcut rule	no
+MAR01442	1	removed	v2.0.1	c;e	SLC18A1 SLC18A2	deleted by the vesicular-shortcut rule	no
+MAR07633	1	twin of MAR01442	v2.1.1	c;e	SLC18A1 SLC18A2	deleted by the vesicular-shortcut rule	no
+MAR01555	1	removed	v2.0.1	c;e	SLC18A1 SLC18A2	deleted by the vesicular-shortcut rule	no
+MAR07637	1	twin of MAR01555	v2.1.1	c;e	SLC18A1 SLC18A2	deleted by the vesicular-shortcut rule	no
+MAR00094	1	removed	v2.0.1	c;e	SLC5A6	kept (rule does not apply)	yes
+MAR09609	1	twin of MAR00094	v2.1.1	c;e	SLC5A6	kept (rule does not apply)	yes
+MAR01636	1	removed	v2.0.1	c;e	SLC5A6	kept (rule does not apply)	yes
+MAR09607	1	twin of MAR01636	v2.1.1	c;e	SLC5A6	kept (rule does not apply)	yes
+MAR07667	1	removed	v2.0.1	c;e	SLC5A6	kept (rule does not apply)	yes
+MAR09609	1	twin of MAR07667	v2.1.1	c;e	SLC5A6	kept (rule does not apply)	yes
+MAR08930	1	removed	v2.0.1	c;e	SLC5A6	kept (rule does not apply)	yes
+MAR09607	1	twin of MAR08930	v2.1.1	c;e	SLC5A6	kept (rule does not apply)	yes
+MAR09603	1	removed	v2.0.1	c;e	SLC6A12	kept (rule does not apply)	yes
+MAR09873	1	twin of MAR09603	v2.1.1	c;e	SLC6A12	kept (rule does not apply)	yes
+MAR09604	1	removed	v2.0.1	c;e	SLC6A12	kept (rule does not apply)	yes
+MAR09886	1	twin of MAR09604	v2.1.1	c;e	SLC6A12	kept (rule does not apply)	yes
+MAR07629	1	removed	v2.0.1	c;e	ATP2A1 ATP2A2 ATP2A3 ATP2B1 ATP2B2 ATP2B3 ATP2B4 ATP2C1 ATP2C2	kept (rule does not apply)	yes
+MAR00119	1	twin of MAR07629	v2.1.1	c;e	ATP2B1 ATP2B2 ATP2B3 ATP2B4	kept (rule does not apply)	yes
+MAR08543	2	removed	v2.0.1	c	TPO	kept (rule does not apply)	no
+MAR06794	2	twin of MAR08543	v2.1.1	c	TPO	kept (rule does not apply)	no
+MAR08544	2	removed	v2.0.1	c	TPO	kept (rule does not apply)	no
+MAR06793	2	twin of MAR08544	v2.1.1	c	TPO	kept (rule does not apply)	no
+MAR10423	2	removed	v2.0.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR08798	2	twin of MAR10423	v2.1.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR10424	2	removed	v2.0.1	e	(no gene)	kept (rule does not apply)	no
+MAR09449	2	twin of MAR10424	v2.1.1	e	(no gene)	kept (rule does not apply)	no
+MAR12221	2	removed	v2.0.1	e	(no gene)	kept (rule does not apply)	no
+MAR10087	2	twin of MAR12221	v2.1.1	e	(no gene)	kept (rule does not apply)	no
+MAR12230	2	removed	v2.0.1	e	(no gene)	kept (rule does not apply)	no
+MAR10083	2	twin of MAR12230	v2.1.1	e	(no gene)	kept (rule does not apply)	no
+MAR12262	2	removed	v2.0.1	c;e	ABCB11 ABCC2 ABCC3	kept (rule does not apply)	no
+MAR10103	2	twin of MAR12262	v2.1.1	c;e	ABCB11 ABCC2 ABCC3	kept (rule does not apply)	no
+MAR12294	2	removed	v2.0.1	c;e	ABCB11 ABCC2 ABCC3	kept (rule does not apply)	no
+MAR10101	2	twin of MAR12294	v2.1.1	c;e	ABCB11 ABCC2 ABCC3	kept (rule does not apply)	no
+MAR04696	2	removed	v2.0.1	c	CHDH	kept (rule does not apply)	no
+MAR04697	2	removed	v2.0.1	c	ALDH7A1	kept (rule does not apply)	no
+MAR04698	2	removed	v2.0.1	c	ALDH7A1	kept (rule does not apply)	no
+MAR00052	2	removed	v2.0.1	c;e	SLC18A1 SLC18A2	deleted by the vesicular-shortcut rule	no
+MAR07634	2	twin of MAR00052	v2.1.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR01338	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR01334	3	twin of MAR01338	v2.1.1	c	(no gene)	kept (rule does not apply)	no
+MAR01784	3	removed	v2.0.1	m	CH25H	kept (rule does not apply)	no
+MAR01762	3	twin of MAR01784	v2.1.1	m	CYP27A1	kept (rule does not apply)	no
+MAR01797	3	removed	v2.0.1	c	CYP27A1 CYP2E1	kept (rule does not apply)	no
+MAR01765	3	twin of MAR01797	v2.1.1	c	CYP7B1	kept (rule does not apply)	no
+MAR01802	3	removed	v2.0.1	m	CYP27A1 CYP2E1	kept (rule does not apply)	no
+MAR01605	3	twin of MAR01802	v2.1.1	m	CYP27A1	kept (rule does not apply)	no
+MAR01803	3	removed	v2.0.1	c	CYP27A1	kept (rule does not apply)	no
+MAR01608	3	twin of MAR01803	v2.1.1	c	ADH1B	kept (rule does not apply)	no
+MAR01806	3	removed	v2.0.1	m	CYP27A1	kept (rule does not apply)	no
+MAR03209	3	removed	v2.0.1	m	CYP27A1	kept (rule does not apply)	no
+MAR03420	3	removed	v2.0.1	c	TM7SF2	kept (rule does not apply)	no
+MAR01540	3	twin of MAR03420	v2.1.1	c	LBR TM7SF2	kept (rule does not apply)	no
+MAR03766	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR01804	3	twin of MAR03766	v2.1.1	c	CYP27A1 CYP2E1	kept (rule does not apply)	no
+MAR03768	3	removed	v2.0.1	m	CYP27A1	kept (rule does not apply)	no
+MAR01805	3	twin of MAR03768	v2.1.1	m	CYP27A1 CYP2E1	kept (rule does not apply)	no
+MAR03815	3	removed	v2.0.1	c	ALDH3A1 ALDH9A1	kept (rule does not apply)	no
+MAR01611	3	twin of MAR03815	v2.1.1	c	(no gene)	kept (rule does not apply)	no
+MAR07052	3	removed	v2.0.1	c	CYP1B1	kept (rule does not apply)	no
+MAR04039	3	twin of MAR07052	v2.1.1	c	CYP1B1	kept (rule does not apply)	no
+MAR07055	3	removed	v2.0.1	c	EPHX1	kept (rule does not apply)	no
+MAR04043	3	twin of MAR07055	v2.1.1	c	EPHX1 EPHX2	kept (rule does not apply)	no
+MAR07056	3	removed	v2.0.1	c	CYP1A1 CYP1B1 CYP2C18 CYP2C19 CYP2C8 CYP2C9 CYP3A4 CYP3A43 CYP3A5 CYP3A7	kept (rule does not apply)	no
+MAR04049	3	twin of MAR07056	v2.1.1	c	CYP1A1 CYP1B1	kept (rule does not apply)	no
+MAR08700	3	removed	v2.0.1	c	CYP2C8 CYP2C9 CYP2J2	kept (rule does not apply)	no
+MAR06700	3	twin of MAR08700	v2.1.1	c	CYP26A1 CYP26C1 CYP2C8 CYP2C9	kept (rule does not apply)	no
+MAR09934	3	removed	v2.0.1	c	HPGD	kept (rule does not apply)	no
+MAR01328	3	twin of MAR09934	v2.1.1	c	HPGD	kept (rule does not apply)	no
+MAR09945	3	removed	v2.0.1	l	CEL LIPA	kept (rule does not apply)	no
+MAR03577	3	twin of MAR09945	v2.1.1	l	CEL LIPA	kept (rule does not apply)	no
+MAR09948	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR00430	3	twin of MAR09948	v2.1.1	c	ACOT1 ACOT6 BAAT	kept (rule does not apply)	no
+MAR10166	3	removed	v2.0.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR00431	3	twin of MAR10166	v2.1.1	c;e	ABCA1	kept (rule does not apply)	no
+MAR10167	3	removed	v2.0.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR00428	3	twin of MAR10167	v2.1.1	c;e	CD36 FABP1 FABP12 FABP2 FABP3 FABP4 FABP5 FABP6 FABP7 FABP9 SLC27A1 SLC27A3 SLC27A4 SLC27A6	kept (rule does not apply)	no
+MAR10455	3	removed	v2.0.1	c;m	(no gene)	kept (rule does not apply)	no
+MAR01764	3	twin of MAR10455	v2.1.1	c;m	(no gene)	kept (rule does not apply)	no
+MAR11527	3	removed	v2.0.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR10161	3	twin of MAR11527	v2.1.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR11528	3	removed	v2.0.1	e	(no gene)	kept (rule does not apply)	no
+MAR10224	3	twin of MAR11528	v2.1.1	e	(no gene)	kept (rule does not apply)	no
+MAR13041	3	removed	v2.0.1	e	(no gene)	kept (rule does not apply)	no
+MAR10228	3	twin of MAR13041	v2.1.1	e	(no gene)	kept (rule does not apply)	no
+MAR20024	3	removed	v2.0.1	i	CYP2E1	kept (rule does not apply)	no
+MAR20028	3	removed	v2.0.1	i	CYP2E1	kept (rule does not apply)	no
+MAR20030	3	removed	v2.0.1	i	CYP2E1	kept (rule does not apply)	no
+MAR00751	3	removed	v2.0.1	m	ACADM	kept (rule does not apply)	no
+MAR06346	3	twin of MAR00751	v2.1.1	m	ACADM	kept (rule does not apply)	no
+MAR01609	3	removed	v2.0.1	m	CYP27A1	kept (rule does not apply)	no
+MAR01610	3	twin of MAR01609	v2.1.1	m	CYP27A1	kept (rule does not apply)	no
+MAR01613	3	removed	v2.0.1	m	CYP27A1	kept (rule does not apply)	no
+MAR01614	3	twin of MAR01613	v2.1.1	m	CYP27A1	kept (rule does not apply)	no
+MAR00117	3	removed	v2.0.1	r	NSDHL	kept (rule does not apply)	no
+MAR00118	3	removed	v2.0.1	r	MSMO1 NSDHL	kept (rule does not apply)	no
+MAR01578	3	removed	v2.0.1	m	(no gene)	kept (rule does not apply)	no
+MAR01597	3	removed	v2.0.1	e;n	(no gene)	kept (rule does not apply)	no
+MAR01604	3	removed	v2.0.1	c	CYP27A1	kept (rule does not apply)	no
+MAR01605	3	twin of MAR01604	v2.1.1	m	CYP27A1	kept (rule does not apply)	no
+MAR01781	3	removed	v2.0.1	r	CH25H	kept (rule does not apply)	no
+MAR01783	3	removed	v2.0.1	r	HSD3B1 HSD3B2	kept (rule does not apply)	no
+MAR01785	3	removed	v2.0.1	r	CH25H	kept (rule does not apply)	no
+MAR01786	3	removed	v2.0.1	c	CYP27A1	kept (rule does not apply)	no
+MAR01762	3	twin of MAR01786	v2.1.1	m	CYP27A1	kept (rule does not apply)	no
+MAR01787	3	removed	v2.0.1	r	(no gene)	kept (rule does not apply)	no
+MAR02184	3	removed	v2.0.1	r	HSD3B7	kept (rule does not apply)	no
+MAR02302	3	removed	v2.0.1	r	(no gene)	kept (rule does not apply)	no
+MAR02881	3	removed	v2.0.1	m	HSD3B1 HSD3B2	kept (rule does not apply)	no
+MAR02895	3	removed	v2.0.1	m	(no gene)	kept (rule does not apply)	no
+MAR03210	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR01611	3	twin of MAR03210	v2.1.1	c	(no gene)	kept (rule does not apply)	no
+MAR03214	3	removed	v2.0.1	m	CYP27A1	kept (rule does not apply)	no
+MAR01614	3	twin of MAR03214	v2.1.1	m	CYP27A1	kept (rule does not apply)	no
+MAR03259	3	removed	v2.0.1	m	(no gene)	kept (rule does not apply)	no
+MAR08193	3	removed	v2.0.1	c;g	(no gene)	kept (rule does not apply)	no
+MAR08194	3	removed	v2.0.1	g	B3GNT3	kept (rule does not apply)	no
+MAR08195	3	removed	v2.0.1	c;g	(no gene)	kept (rule does not apply)	no
+MAR08196	3	removed	v2.0.1	c;l	(no gene)	kept (rule does not apply)	no
+MAR08197	3	removed	v2.0.1	l	(no gene)	kept (rule does not apply)	no
+MAR08512	3	removed	v2.0.1	c	LDHD	kept (rule does not apply)	no
+MAR10395	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR20031	3	removed	v2.0.1	r	CYP2E1	kept (rule does not apply)	no
+MAR08034	3	twin of MAR20031	v2.1.1	c	CYP2E1 CYP3A4	kept (rule does not apply)	no
+MAR00087	3	removed	v2.0.1	c;e	SLC32A1	deleted by the vesicular-shortcut rule	no
+MAR07736	3	twin of MAR00087	v2.1.1	c;e	SLC32A1	deleted by the vesicular-shortcut rule	no
+MAR01518	3	removed	v2.0.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR01857	3	removed	v2.0.1	e;x	(no gene)	kept (rule does not apply)	no
+MAR01861	3	removed	v2.0.1	e;x	(no gene)	kept (rule does not apply)	no
+MAR03161	3	removed	v2.0.1	x	GSTK1	kept (rule does not apply)	no
+MAR03928	3	removed	v2.0.1	c	MPST TST	kept (rule does not apply)	no
+MAR06515	3	twin of MAR03928	v2.1.1	c	MPST TST	kept (rule does not apply)	no
+MAR04840	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR06815	3	removed	v2.0.1	c	GSTA1 GSTA2 GSTA3 GSTA4 GSTA5 GSTK1 GSTM1 GSTM2 GSTM3 GSTM4 GSTM5 GSTO1 GSTO2 GSTP1 GSTT2B GSTZ1 HPGDS MGST1 MGST2 MGST3	kept (rule does not apply)	no
+MAR12023	3	twin of MAR06815	v2.1.1	c	GSTM2	kept (rule does not apply)	no
+MAR06817	3	removed	v2.0.1	c	CRYZ	kept (rule does not apply)	no
+MAR12020	3	twin of MAR06817	v2.1.1	c	NQO1	kept (rule does not apply)	no
+MAR08365	3	removed	v2.0.1	c;i;m	SLC16A1	kept (rule does not apply)	no
+MAR00595	3	removed	v2.0.1	e	(no gene)	kept (rule does not apply)	no
+MAR09320	3	twin of MAR00595	v2.1.1	e	(no gene)	kept (rule does not apply)	no
+MAR00766	3	removed	v2.0.1	e	GLB1 GLB1L LCT	kept (rule does not apply)	no
+MAR12035	3	twin of MAR00766	v2.1.1	e	GLB1	kept (rule does not apply)	no
+MAR01076	3	removed	v2.0.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR08273	3	twin of MAR01076	v2.1.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR01078	3	removed	v2.0.1	c;g	(no gene)	kept (rule does not apply)	no
+MAR08272	3	twin of MAR01078	v2.1.1	c;g	(no gene)	kept (rule does not apply)	no
+MAR01118	3	removed	v2.0.1	g	FUT3	kept (rule does not apply)	no
+MAR08271	3	twin of MAR01118	v2.1.1	g	FUT3 FUT5	kept (rule does not apply)	no
+MAR01141	3	removed	v2.0.1	g	FUT9	kept (rule does not apply)	no
+MAR08287	3	twin of MAR01141	v2.1.1	g	FUT9	kept (rule does not apply)	no
+MAR01348	3	removed	v2.0.1	c;g	(no gene)	kept (rule does not apply)	no
+MAR08145	3	twin of MAR01348	v2.1.1	c;g	(no gene)	kept (rule does not apply)	no
+MAR01349	3	removed	v2.0.1	c;l	(no gene)	kept (rule does not apply)	no
+MAR08202	3	twin of MAR01349	v2.1.1	c;l	(no gene)	kept (rule does not apply)	no
+MAR01351	3	removed	v2.0.1	g	B4GALNT1	kept (rule does not apply)	no
+MAR08165	3	twin of MAR01351	v2.1.1	g	B4GALNT1	kept (rule does not apply)	no
+MAR12053	3	removed	v2.0.1	l	GLA PSAP	kept (rule does not apply)	no
+MAR00804	3	twin of MAR12053	v2.1.1	l	GLA PSAP	kept (rule does not apply)	no
+MAR12065	3	removed	v2.0.1	l	CTSA GALNS GLB1 NEU1	kept (rule does not apply)	no
+MAR00826	3	twin of MAR12065	v2.1.1	l	NEU1 NEU2 NEU3 NEU4	kept (rule does not apply)	no
+MAR12132	3	removed	v2.0.1	e	(no gene)	kept (rule does not apply)	no
+MAR10027	3	twin of MAR12132	v2.1.1	e	(no gene)	kept (rule does not apply)	no
+MAR02283	3	removed	v2.0.1	r;x	(no gene)	kept (rule does not apply)	no
+MAR01702	3	twin of MAR02283	v2.1.1	r;x	(no gene)	kept (rule does not apply)	no
+MAR02290	3	removed	v2.0.1	e;x	(no gene)	kept (rule does not apply)	no
+MAR02298	3	removed	v2.0.1	e;x	(no gene)	kept (rule does not apply)	no
+MAR02300	3	removed	v2.0.1	r	(no gene)	kept (rule does not apply)	no
+MAR00116	3	twin of MAR02300	v2.1.1	r	MSMO1	kept (rule does not apply)	no
+MAR08922	3	removed	v2.0.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR02129	3	removed	v2.0.1	c	COQ6 CYP2E1 CYP4V2	kept (rule does not apply)	no
+MAR02131	3	removed	v2.0.1	c	COQ6 CYP2E1 CYP4V2	kept (rule does not apply)	no
+MAR02133	3	removed	v2.0.1	c	COQ6 CYP2E1 CYP4V2	kept (rule does not apply)	no
+MAR02135	3	removed	v2.0.1	c	COQ6 CYP2E1 CYP4V2	kept (rule does not apply)	no
+MAR02137	3	removed	v2.0.1	c	CYP24A1	kept (rule does not apply)	no
+MAR02139	3	removed	v2.0.1	c	CYP24A1	kept (rule does not apply)	no
+MAR02142	3	removed	v2.0.1	c	COQ6 CYP2E1 CYP4V2	kept (rule does not apply)	no
+MAR02144	3	removed	v2.0.1	c	COQ6 CYP2E1 CYP4V2	kept (rule does not apply)	no
+MAR06426	3	removed	v2.0.1	c	CYP4F11 CYP4F2 CYP4F22 CYP4F3 CYP4F8	kept (rule does not apply)	no
+MAR06427	3	twin of MAR06426	v2.1.1	r	CYP4F2	kept (rule does not apply)	no
+MAR06428	3	removed	v2.0.1	c	CYP4F11 CYP4F2 CYP4F22 CYP4F3 CYP4F8	kept (rule does not apply)	no
+MAR06429	3	twin of MAR06428	v2.1.1	r	CYP4F2	kept (rule does not apply)	no
+MAR06441	3	removed	v2.0.1	c	CYP4F11 CYP4F2 CYP4F22 CYP4F3 CYP4F8	kept (rule does not apply)	no
+MAR06442	3	twin of MAR06441	v2.1.1	r	CYP4F2	kept (rule does not apply)	no
+MAR06443	3	removed	v2.0.1	c	CYP4F11 CYP4F2 CYP4F22 CYP4F3 CYP4F8	kept (rule does not apply)	no
+MAR06444	3	twin of MAR06443	v2.1.1	r	CYP4F2	kept (rule does not apply)	no
+MAR06464	3	removed	v2.0.1	c	CYP4F11 CYP4F2 CYP4F22 CYP4F3 CYP4F8	kept (rule does not apply)	no
+MAR06465	3	twin of MAR06464	v2.1.1	r	CYP4F2	kept (rule does not apply)	no
+MAR06466	3	removed	v2.0.1	c	CYP4F11 CYP4F2 CYP4F22 CYP4F3 CYP4F8	kept (rule does not apply)	no
+MAR06467	3	twin of MAR06466	v2.1.1	r	CYP4F2	kept (rule does not apply)	no
+MAR06476	3	removed	v2.0.1	c	CYP4F11 CYP4F2 CYP4F22 CYP4F3 CYP4F8	kept (rule does not apply)	no
+MAR06477	3	twin of MAR06476	v2.1.1	r	CYP4F2	kept (rule does not apply)	no
+MAR06478	3	removed	v2.0.1	c	CYP4F11 CYP4F2 CYP4F22 CYP4F3 CYP4F8	kept (rule does not apply)	no
+MAR06479	3	twin of MAR06478	v2.1.1	r	CYP4F2	kept (rule does not apply)	no
+MAR01340	3	removed	v2.0.1	c;g	(no gene)	kept (rule does not apply)	no
+MAR08299	3	twin of MAR01340	v2.1.1	c;g	(no gene)	kept (rule does not apply)	no
+MAR08279	3	removed	v2.0.1	c;g	B3GNT3	kept (rule does not apply)	no
+MAR00081	3	twin of MAR08279	v2.1.1	g	B4GALT1 B4GALT2 B4GALT3 B4GALT4	kept (rule does not apply)	no
+MAR08300	3	removed	v2.0.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR09646	3	twin of MAR08300	v2.1.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR09333	3	removed	v2.0.1	e	(no gene)	kept (rule does not apply)	no
+MAR09698	3	twin of MAR09333	v2.1.1	e	(no gene)	kept (rule does not apply)	no
+MAR10470	3	removed	v2.0.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR10373	3	twin of MAR10470	v2.1.1	c;e	(no gene)	kept (rule does not apply)	no
+MAR10473	3	removed	v2.0.1	e	(no gene)	kept (rule does not apply)	no
+MAR10426	3	twin of MAR10473	v2.1.1	e	(no gene)	kept (rule does not apply)	no
+MAR08317	3	removed	v2.0.1	c;g	B3GNT3	kept (rule does not apply)	no
+MAR00082	3	twin of MAR08317	v2.1.1	g	B4GALT1 B4GALT2 B4GALT3 B4GALT4	kept (rule does not apply)	no
+MAR01355	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR03882	3	twin of MAR01355	v2.1.1	c	(no gene)	kept (rule does not apply)	no
+MAR01358	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR03878	3	twin of MAR01358	v2.1.1	c	(no gene)	kept (rule does not apply)	no
+MAR01361	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR03884	3	twin of MAR01361	v2.1.1	c	(no gene)	kept (rule does not apply)	no
+MAR01364	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR03880	3	twin of MAR01364	v2.1.1	c	(no gene)	kept (rule does not apply)	no
+MAR01405	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR03261	3	twin of MAR01405	v2.1.1	c	(no gene)	kept (rule does not apply)	no
+MAR00449	3	removed	v2.0.1	m	GPD2	kept (rule does not apply)	no
+MAR00483	3	twin of MAR00449	v2.1.1	c;m	GPD2	kept (rule does not apply)	no
+MAR01169	3	removed	v2.0.1	c;m	GPD2	kept (rule does not apply)	no
+MAR00483	3	twin of MAR01169	v2.1.1	c;m	GPD2	kept (rule does not apply)	no
+MAR08111	3	removed	v2.0.1	c;m	(no gene)	kept (rule does not apply)	no
+MAR08611	3	removed	v2.0.1	m	PRODH PRODH2	kept (rule does not apply)	no
+MAR03838	3	twin of MAR08611	v2.1.1	m	PRODH	kept (rule does not apply)	no
+MAR20022	3	removed	v2.0.1	i	CYP2E1	kept (rule does not apply)	no
+MAR20026	3	removed	v2.0.1	i	CYP2E1	kept (rule does not apply)	no
+MAR20032	3	removed	v2.0.1	i	CYP2E1	kept (rule does not apply)	no
+MAR09553	3	removed	v2.0.1	c	PLOD1 PLOD2 PLOD3	kept (rule does not apply)	no
+MAR06983	3	twin of MAR09553	v2.1.1	c	PLOD1 PLOD2 PLOD3	kept (rule does not apply)	no
+MAR08703	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR08706	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR08610	3	removed	v2.0.1	c	PRODH2	kept (rule does not apply)	no
+MAR04132	3	removed	v2.0.1	c	GALT	kept (rule does not apply)	no
+MAR04131	3	twin of MAR04132	v2.1.1	c	GALT	kept (rule does not apply)	no
+MAR04414	3	removed	v2.0.1	c	ENSG00000166262 GALK1 GALK2	kept (rule does not apply)	no
+MAR04130	3	twin of MAR04414	v2.1.1	c	GALK1 GALK2	kept (rule does not apply)	no
+MAR08514	3	removed	v2.0.1	c;m	ENSG00000182224	kept (rule does not apply)	no
+MAR03138	3	removed	v2.0.1	c	(no gene)	kept (rule does not apply)	no
+MAR09550	3	twin of MAR03138	v2.1.1	c	MTRR	kept (rule does not apply)	no

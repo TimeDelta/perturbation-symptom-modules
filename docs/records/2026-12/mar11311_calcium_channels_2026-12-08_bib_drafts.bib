@@ -1,0 +1,316 @@
+% Drafts for docs/references.bib from the Fable pass P1 of 8 December 2026 (MAR11311; question 27). Not yet in the
+% bibliography. Fields from each paper's PubMed record (PubMed connector, 8 December 2026), confirmed against Europe PMC
+% (REST search saved as mar11311_calcium_channels_pages/europepmc/c75ece025069f2ee.txt). Convention of commit 8ad304c.
+% Corrected 8 December 2026 after the independent check: licence notes of four entries, the Park 2025 and Kunert-Keil
+% notes, and three entries added (muller2000molecular, confirmed against Europe PMC in
+% mar11311_calcium_channels_pages/europepmc/a23589ccdd202a15.txt; hirnet2003trpv6 and hoenderop2001function, in
+% 98d6813e4da8f22a.txt).
+% Corrected again 8 December 2026 after the second check: five entries added (peng1999molecular, peng2000rat,
+% barley2001epithelial, nijenhuis2003localization, wang2021effect; fields from PubMed, confirmed against Europe PMC in
+% mar11311_calcium_channels_pages/europepmc/f33035b15ff088a4.txt and cafb71129c0f8341.txt), and the notes of
+% hirnet2003trpv6 and hoenderop2001function extended. peng2000rat (PMID 10875938, rat CaT2) is not peng2000human
+% (PMID 11097838, human CaT1).
+
+@article{bordbar2011iabrbc283,
+  author  = {Bordbar, Aarash and Jamshidi, Neema and Palsson, Bernhard O.},
+  title   = {{iAB-RBC-283}: A proteomically derived knowledge-base of erythrocyte metabolism that can be used to simulate its physiological and patho-physiological states},
+  journal = {BMC Systems Biology},
+  year    = {2011},
+  volume  = {5},
+  pages   = {110},
+  doi     = {10.1186/1752-0509-5-110},
+  pmid    = {21749716},
+  note    = {Human-GEM's original reference for MAR11311 (sheet question 12, decision 9.151). Full text PMC3158119, read through the PubMed connector's full-text tool on Fable 8 December 2026: the body text does not contain "calcium", "Ca2" or "Ca^" (searched), so it supports no gene and no direction for the reaction; its supplementary reaction tables were not read. A reconstruction of the mature human erythrocyte. CC BY 2.0 as PubMed Central records it ("Copyright (c)2011 Bordbar et al; licensee BioMed Central Ltd.", creativecommons.org/licenses/by/2.0/). Second source, the article's permissions element in Europe PMC's full-text XML, read 8 December 2026: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited."}
+}
+
+@article{prakriya2006orai1,
+  author  = {Prakriya, Murali and Feske, Stefan and Gwack, Yousang and Srikanth, Sonal and Rao, Anjana and Hogan, Patrick G.},
+  title   = {Orai1 is an essential pore subunit of the {CRAC} channel},
+  journal = {Nature},
+  year    = {2006},
+  volume  = {443},
+  number  = {7108},
+  pages   = {230--233},
+  doi     = {10.1038/nature05122},
+  pmid    = {16921383},
+  note    = {Reference of MAR11311 in Human-GEM v2.1.1 (added by upstream pull request 1105). Abstract only (no PMCID), read on Fable 8 December 2026. "Here we show that Orai1 is a plasma membrane protein, and that CRAC channel function is sensitive to mutation of two conserved acidic residues in the transmembrane segments"; "These changes in ion selectivity provide strong evidence that Orai1 is a pore subunit of the CRAC channel". Immune cells and a human cell line; nothing on central cells}
+}
+
+@article{lis2007cracm,
+  author  = {Lis, Annette and Peinelt, Christine and Beck, Andreas and Parvez, Suhel and Monteilh-Zoller, Mahealani and Fleig, Andrea and Penner, Reinhold},
+  title   = {{CRACM1}, {CRACM2}, and {CRACM3} are store-operated {Ca2+} channels with distinct functional properties},
+  journal = {Current Biology},
+  year    = {2007},
+  volume  = {17},
+  number  = {9},
+  pages   = {794--800},
+  doi     = {10.1016/j.cub.2007.03.065},
+  pmid    = {17442569},
+  note    = {Reference of MAR11311 in Human-GEM v2.1.1. Abstract only, read on Fable 8 December 2026: PMC5663639 exists but "PMC sent no full text" to the PubMed connector, and Europe PMC's fullTextXML timed out that day. HEK293 cells. "A nonconducting mutation of CRACM1 (E106Q) acts as a dominant negative for all three CRACM homologs, suggesting that they can form heteromultimeric channel complexes"; a second source, beside UniProt Q9BRQ5, for ORAI1 to ORAI3 as one co-assembly population (item 37a)}
+}
+
+@article{peng2000human,
+  author  = {Peng, J. B. and Chen, X. Z. and Berger, U. V. and Weremowicz, S. and Morton, C. C. and Vassilev, P. M. and Brown, E. M. and Hediger, M. A.},
+  title   = {Human calcium transport protein {CaT1}},
+  journal = {Biochemical and Biophysical Research Communications},
+  year    = {2000},
+  volume  = {278},
+  number  = {2},
+  pages   = {326--332},
+  doi     = {10.1006/bbrc.2000.3716},
+  pmid    = {11097838},
+  note    = {Reference of MAR11311 in Human-GEM v2.1.1, cited by upstream pull request 1105 for TRPV6 (hCaT1). Abstract only (no PMCID), read on Fable 8 December 2026. "When expressed in Xenopus laevis oocytes, hCaT1 promotes saturable Ca(2+) uptake with a Michaelis constant of 0.25 mM". Its tissue list (gastrointestinal tract, pancreas, placenta, prostate, salivary gland, liver, kidney, testis) does not include brain. Item 37a (v), sheet question 27}
+}
+
+@article{na2009a563t,
+  author  = {Na, Tao and Zhang, Wei and Jiang, Yi and Liang, Youyou and Ma, He-Ping and Warnock, David G. and Peng, Ji-Bin},
+  title   = {The {A563T} variation of the renal epithelial calcium channel {TRPV5} among {African Americans} enhances calcium influx},
+  journal = {American Journal of Physiology. Renal Physiology},
+  year    = {2009},
+  volume  = {296},
+  number  = {5},
+  pages   = {F1042--F1051},
+  doi     = {10.1152/ajprenal.90771.2008},
+  pmid    = {19261737},
+  note    = {Reference of MAR11311 in Human-GEM v2.1.1, cited by upstream pull request 1105 for TRPV5. Abstract only, read on Fable 8 December 2026: PMC2681372 exists but "PMC sent no full text" to the PubMed connector, and Europe PMC's fullTextXML timed out that day. "TRPV5 ... encodes the Ca(2+) channel in the apical membrane of distal convoluted tubule and connecting tubule of the kidney"; Xenopus oocytes. Nothing on central cells}
+}
+
+@article{mcgoldrick2018opening,
+  author  = {McGoldrick, Luke L. and Singh, Appu K. and Saotome, Kei and Yelshanskaya, Maria V. and Twomey, Edward C. and Grassucci, Robert A. and Sobolevsky, Alexander I.},
+  title   = {Opening of the human epithelial calcium channel {TRPV6}},
+  journal = {Nature},
+  year    = {2018},
+  volume  = {553},
+  number  = {7687},
+  pages   = {233--237},
+  doi     = {10.1038/nature25182},
+  pmid    = {29258289},
+  note    = {Reference of MAR11311 in Human-GEM v2.1.1. Full text (author manuscript PMC5854407), read through the PubMed connector's full-text tool on Fable 8 December 2026. Cryo-electron microscopy of human TRPV6. "Calcium-selective transient receptor potential vanilloid subfamily member 6 (TRPV6) channels play a critical role in calcium uptake in epithelial tissues"; "TRPV6 channels are constitutively active". No mention of brain or neurons. Licence not verified (the connector's copyright tool returns none; Europe PMC's full-text XML for PMC5854407 answered HTTP 500 or timed out four times on 8 December 2026, transient, to repeat)}
+}
+
+@article{hallam1984role,
+  author  = {Hallam, T. J. and Thompson, N. T. and Scrutton, M. C. and Rink, T. J.},
+  title   = {The role of cytoplasmic free calcium in the responses of quin2-loaded human platelets to vasopressin},
+  journal = {The Biochemical Journal},
+  year    = {1984},
+  volume  = {221},
+  number  = {3},
+  pages   = {897--901},
+  doi     = {10.1042/bj2210897},
+  pmid    = {6433890},
+  note    = {The one source upstream Human-GEM cites (issue 1173, in develop only) for making MAR11311 one-way. Abstract only, read on Fable 8 December 2026 (PMC1144121 not requested). Human platelets, quin2: "In the presence of 1 mM external Ca2+, vasopressin caused a transient rise in [Ca2+]i from the basal level near 100nM to about 700 nM". Not a central cell; the project's direction reading rests on silver1990intracellular, raimondo2015ion and zheng2015timeresolved, not on this}
+}
+
+@article{catterall2000structure,
+  author  = {Catterall, W. A.},
+  title   = {Structure and regulation of voltage-gated {Ca2+} channels},
+  journal = {Annual Review of Cell and Developmental Biology},
+  year    = {2000},
+  volume  = {16},
+  pages   = {521--555},
+  doi     = {10.1146/annurev.cellbio.16.1.521},
+  pmid    = {11031246},
+  note    = {The source named by upstream issue 1001, which asked for the L-type genes on MAR11311. Abstract only (no PMCID), read on Fable 8 December 2026. Review. "Voltage-gated Ca(2+) channels mediate Ca(2+) entry into cells in response to membrane depolarization"; "Ten alpha1 subunits, four alpha2delta complexes, four beta subunits, and two gamma subunits are known"}
+}
+
+@article{zheng2015timeresolved,
+  author  = {Zheng, Kaiyu and Bard, Lucie and Reynolds, James P. and King, Claire and Jensen, Thomas P. and Gourine, Alexander V. and Rusakov, Dmitri A.},
+  title   = {Time-Resolved Imaging Reveals Heterogeneous Landscapes of Nanomolar {Ca2+} in Neurons and Astroglia},
+  journal = {Neuron},
+  year    = {2015},
+  volume  = {88},
+  number  = {2},
+  pages   = {277--288},
+  doi     = {10.1016/j.neuron.2015.09.043},
+  pmid    = {26494277},
+  note    = {Resting cytosolic calcium in neurons and astroglia, for the direction of calcium movement through plasma-membrane channels (sheet question 12, MAR11311). Full text PMC4622934, read through the PubMed connector's full-text tool on Fable 8 December 2026. Rat, acute hippocampal slices and cortex in vivo, fluorescence-lifetime imaging of OGB-1. "in CA1 pyramidal neurons [Ca2+] dropped to 57 +/- 8 nM almost immediately outside the pipette tip"; "resting [Ca2+] in principal neurons was substantially lower than in neighboring astroglia"; astroglia in two groups, "one centered around 70-75 nM [Ca2+] and the other, broader group centered at 120-130 [Ca2+] nM", with "a similar dichotomy in vivo". Agrees with silver1990intracellular and raimondo2015ion for neurons and adds the astroglial value. CC BY 4.0, read in the article's permissions element in Europe PMC's full-text XML on 8 December 2026: "This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/)." (PubMed's record reads "Copyright (c) 2015 The Authors. Published by Elsevier Inc. All rights reserved."; the article's own paragraph is relied on)}
+}
+
+@article{park2025suppression,
+  author  = {Park, Soojin and Kim, Se Hoon and Kim, Chul Hoon and Jeong, Kyoung Hoon and Kim, Won-Joo},
+  title   = {Suppression of {TRPV5} Regulates Microglia-Mediated Neuroinflammation Following Status Epilepticus},
+  journal = {Glia},
+  year    = {2025},
+  volume  = {73},
+  number  = {11},
+  pages   = {2289--2304},
+  doi     = {10.1002/glia.70068},
+  pmid    = {40708193},
+  note    = {Item 37a (v), sheet question 27, TRPV5 on a central cell class. Full text PMC12436994, read through the PubMed connector's full-text tool on Fable 8 December 2026. Mouse and human, protein only (immunofluorescence and Western blot, antibody Abcam ab137028). "In the hippocampus of sham-manipulated mice, TRPV5 was slightly expressed in the pyramidal neurons of the CA1 and CA3 areas, as well as in dentate granule neurons"; after status epilepticus "a strong colocalization between TRPV5 expression and Iba1-labeled microglia (r = 0.77287 +/- 0.022141)" and none with GFAP; human hippocampus resected at epilepsy surgery (nine patients: five with temporal lobe epilepsy and hippocampal sclerosis, four without sclerosis and with other syndromes): "In histologically normal hippocampi (no HS), Iba1-positive microglia appeared to be in a resting state and did not co-localize with TRPV5 expression". No current and no calcium measurement; the inhibitor econazole is not selective. Same laboratory as jeong2024transient. CC BY 4.0, read in the article's permissions element in Europe PMC's full-text XML on 8 December 2026: "This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited."}
+}
+
+@article{park2020effect,
+  author  = {Park, Seon-Young and Yoo, Yeong-Min and Jung, Eui-Man and Jeung, Eui-Bae},
+  title   = {The effect of steroid hormone on the expression of the calcium-processing proteins in the immature female rat brain},
+  journal = {Journal of Chemical Neuroanatomy},
+  year    = {2020},
+  volume  = {105},
+  pages   = {101767},
+  doi     = {10.1016/j.jchemneu.2020.101767},
+  pmid    = {32061997},
+  note    = {Item 37a (v), sheet question 27, TRPV5 and TRPV6 on a central cell class. Abstract only (no PMCID), read on Fable 8 December 2026. Rat, protein, tissue level: "TRPV5 and TRPV6 proteins were highly expressed in the cerebral cortex (CT), hypothalamus (HY), and brain stem (BS) compared to that in the olfactory bulb (OB) and cerebellum (CB)". The abstract names no cell class and no method; a third laboratory beside Kumar et al. and the Yonsei papers; no current}
+}
+
+@article{jang2012quantitative,
+  author  = {Jang, Yongwoo and Lee, Yunjong and Kim, Sung Min and Yang, Young Duk and Jung, Jooyoung and Oh, Uhtaek},
+  title   = {Quantitative analysis of {TRP} channel genes in mouse organs},
+  journal = {Archives of Pharmacal Research},
+  year    = {2012},
+  volume  = {35},
+  number  = {10},
+  pages   = {1823--1830},
+  doi     = {10.1007/s12272-012-1016-8},
+  pmid    = {23139135},
+  note    = {Item 37a (v), sheet question 27. Abstract only (no PMCID), read on Fable 8 December 2026. Mouse, quantitative PCR of 22 TRP genes across organs: "TRPV3, TRPV5, TRPV6, TRPC7, TRPM1, and TRPM5 elicited very low message profiles throughout the major organs". Partly against TRPV5 and TRPV6 in brain (low, not absent); tissue level}
+}
+
+@article{kunertkeil2006tissue,
+  author  = {Kunert-Keil, Christiane and Bisping, Frederike and Kr{\"u}ger, Jana and Brinkmeier, Heinrich},
+  title   = {Tissue-specific expression of {TRP} channel genes in the mouse and its variation in three different mouse strains},
+  journal = {BMC Genomics},
+  year    = {2006},
+  volume  = {7},
+  pages   = {159},
+  doi     = {10.1186/1471-2164-7-159},
+  pmid    = {16787531},
+  note    = {Item 37a (v), sheet question 27. Full text PMC1557673, read through the PubMed connector's full-text tool on Fable 8 December 2026. Mouse, TaqMan RT-PCR of 22 TRP genes. "In brain TRPM3 and TRPM7 dominated and 19 other isoforms were detected"; "TRPV2 was the dominating isoform in all tested brain areas. Among the TRPVs only TRPV4 reached similar levels"; "strong signals were found for TRPV5 in kidney and TRPV6 in lung". The brain values for TRPV5 and TRPV6 are in a figure and are not stated in the text; 22 isoforms were measured, so 21 were detected in brain and at most one of TRPV5 and TRPV6 was not: weak tissue-level support for at least one of the two, at a low level. CC BY 2.0 as PubMed Central records it ("Copyright (c) 2006 Kunert-Keil et al; licensee BioMed Central Ltd."). Second source, the article's permissions element in Europe PMC's full-text XML, read 8 December 2026: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited."}
+}
+
+@article{kumar2017trpv5,
+  author  = {Kumar, S. and Singh, U. and Goswami, C. and Singru, P. S.},
+  title   = {Transient receptor potential vanilloid 5 ({TRPV5}), a highly {Ca2+}-selective {TRP} channel in the rat brain: relevance to neuroendocrine regulation},
+  journal = {Journal of Neuroendocrinology},
+  year    = {2017},
+  volume  = {29},
+  number  = {4},
+  doi     = {10.1111/jne.12466},
+  pmid    = {28235149},
+  note    = {Item 37a (v), sheet question 27, TRPV5 on a central cell class; row 90 of the 28 November 2026 check. Abstract only (no PMCID), read again on Fable 8 December 2026. Rat. "We detected TRPV5 mRNA expression in the olfactory bulb, cortex, hypothalamus, hippocampus, midbrain, brainstem and cerebellum of the rat. TRPV5-immunoreactive neurones were conspicuously seen in the hypothalamic paraventricular (PVN), supraoptic (SON) ... Glial cells also showed TRPV5-immunoreactivity"; "glial fibrillary acidic protein-labelled astrocytes and the majority of CART neurones in the ARC showed TRPV5-immunoreactivity". No current. PubMed gives no page range (article number e12466 not confirmed)}
+}
+
+@article{kumar2017trpv6,
+  author  = {Kumar, Santosh and Singh, Uday and Singh, Omprakash and Goswami, Chandan and Singru, Praful S.},
+  title   = {Transient receptor potential vanilloid 6 ({TRPV6}) in the mouse brain: Distribution and estrous cycle-related changes in the hypothalamus},
+  journal = {Neuroscience},
+  year    = {2017},
+  volume  = {344},
+  pages   = {204--216},
+  doi     = {10.1016/j.neuroscience.2016.12.025},
+  pmid    = {28039038},
+  note    = {Item 37a (v), sheet question 27, TRPV6 on a central cell class; row 91 of the 28 November 2026 check. Abstract only (no PMCID), read again on Fable 8 December 2026. Mouse. "Western blot analysis using TRPV6 specific antiserum showed a distinct ~95 kDa band"; "TRPV6-immunoreactive cells/fibers were observed in vascular organ of the lamina terminalis, olfactory bulb, amygdala, hippocampus, septohypothalamic, supraoptic, arcuate (ARC), dorsomedial, and subincertal nuclei"; "co-expression of TRPV6 and ER-alpha was observed in several ARC neurons". No current}
+}
+
+@article{kumar2018trpv,
+  author  = {Kumar, Santosh and Singh, Omprakash and Singh, Uday and Goswami, Chandan and Singru, Praful S.},
+  title   = {Transient receptor potential vanilloid 1-6 ({Trpv1-6}) gene expression in the mouse brain during estrous cycle},
+  journal = {Brain Research},
+  year    = {2018},
+  volume  = {1701},
+  pages   = {161--170},
+  doi     = {10.1016/j.brainres.2018.09.005},
+  pmid    = {30194920},
+  note    = {Item 37a (v), sheet question 27; row 92 of the 28 November 2026 check. Abstract only (no PMCID), read again on Fable 8 December 2026. Mouse, mRNA, tissue level: "Using qRT-PCR, Trpv1-6 mRNA expression was observed in the olfactory bulb, cortex, hypothalamus, hippocampus, brainstem, and cerebellum of mouse". Same laboratory as kumar2017trpv5 and kumar2017trpv6; contradicted for Trpv5 in olfactory bulb by dong2012expression}
+}
+
+@article{muller2000molecular,
+  author  = {M{\"u}ller, D. and Hoenderop, J. G. and Meij, I. C. and van den Heuvel, L. P. and Knoers, N. V. and den Hollander, A. I. and Eggert, P. and Garc{\'i}a-Nieto, V. and Claverie-Mart{\'i}n, F. and Bindels, R. J.},
+  title   = {Molecular cloning, tissue distribution, and chromosomal mapping of the human epithelial {Ca2+} channel ({ECAC1})},
+  journal = {Genomics},
+  year    = {2000},
+  volume  = {67},
+  number  = {1},
+  pages   = {48--53},
+  doi     = {10.1006/geno.2000.6203},
+  pmid    = {10945469},
+  note    = {Item 37a (v), sheet question 27, TRPV5 (hECaC, ECAC1) on a central cell class. Abstract only (no PMCID), read on Fable 8 December 2026 in the correction after the independent check of the MAR11311 record. Human, mRNA, tissue level: "hECaC was highly expressed in kidney, small intestine, and pancreas, and less intense expression was detected in testis, prostate, placenta, brain, colon, and rectum". The abstract does not name the method of the tissue survey, a brain region or a cell class; no current. One of the two papers UniProt Q9NQA5 cites for its tissue sentence, which repeats this list, so UniProt is not an independent source for it. Fields from PubMed, confirmed against Europe PMC}
+}
+
+@article{hirnet2003trpv6,
+  author  = {Hirnet, Daniela and Olausson, Jenny and Fecher-Trost, Claudia and B{\"o}dding, Matthias and Nastainczyk, Wolfgang and Wissenbach, Ulrich and Flockerzi, Veit and Freichel, Marc},
+  title   = {The {TRPV6} gene, {cDNA} and protein},
+  journal = {Cell Calcium},
+  year    = {2003},
+  volume  = {33},
+  number  = {5-6},
+  pages   = {509--518},
+  doi     = {10.1016/s0143-4160(03)00066-6},
+  pmid    = {12765696},
+  note    = {Item 37a (v), sheet question 27, TRPV6 on a central cell class. Abstract only (no PMCID), read on Fable 8 December 2026. Mouse, mRNA, tissue level: "TRPV6 is abundantly expressed in mouse pancreas and placenta, and to a much lesser extend in mouse stomach and kidney. No transcript expression was detected in poly(A)+RNA isolated from heart, brain, intestine, esophagus or aortic endothelial cells". Against TRPV6 in mouse brain tissue (tested and negative); the abstract does not name the assay; no current. Disagrees with three other tissue-level reports of TRPV6 message in brain (peng1999molecular, rat; barley2001epithelial, human; nijenhuis2003localization). Fields from PubMed, confirmed against Europe PMC}
+}
+
+@article{hoenderop2001function,
+  author  = {Hoenderop, J. G. and Vennekens, R. and M{\"u}ller, D. and Prenen, J. and Droogmans, G. and Bindels, R. J. and Nilius, B.},
+  title   = {Function and expression of the epithelial {Ca(2+)} channel family: comparison of mammalian {ECaC1} and 2},
+  journal = {The Journal of Physiology},
+  year    = {2001},
+  volume  = {537},
+  number  = {Pt 3},
+  pages   = {747--761},
+  doi     = {10.1111/j.1469-7793.2001.00747.x},
+  pmid    = {11744752},
+  note    = {Item 37a (v), sheet question 27, TRPV5 (ECaC1) and TRPV6 (ECaC2) on a central cell class. Abstract only, read on Fable 8 December 2026: PubMed gives PMC2278984, but the PubMed connector's full-text tool answered "PMC sent no full text", and Europe PMC's record carries no PMCID. "RT-PCR analysis demonstrated that the two channels are co-expressed in calbindin-D-containing epithelia, including small intestine, pancreas and placenta, whereas kidney and brain only express ECaC1 and stomach solely ECaC2". For TRPV5 and against TRPV6 in brain tissue; the abstract does not name the species of the tissue (PubMed's MeSH terms for the record include "Mice" and no other animal, an indexer's term). Same laboratory (Nijmegen) as muller2000molecular, and as nijenhuis2003localization, which two years later reports TRPV6 message in brain, so the laboratory disagrees with itself on TRPV6; peng2000rat reports rat brain negative for TRPV5; the currents it records are in an expression system, not a central cell. Fields from PubMed, confirmed against Europe PMC}
+}
+
+@article{peng1999molecular,
+  author  = {Peng, J. B. and Chen, X. Z. and Berger, U. V. and Vassilev, P. M. and Tsukaguchi, H. and Brown, E. M. and Hediger, M. A.},
+  title   = {Molecular cloning and characterization of a channel-like transporter mediating intestinal calcium absorption},
+  journal = {The Journal of Biological Chemistry},
+  year    = {1999},
+  volume  = {274},
+  number  = {32},
+  pages   = {22739--22746},
+  doi     = {10.1074/jbc.274.32.22739},
+  pmid    = {10428857},
+  note    = {Item 37a (v), sheet question 27, TRPV6 (rat CaT1) on a central cell class. Abstract only (no PMCID in PubMed or Europe PMC), read on Fable 8 December 2026 in the second correction of the MAR11311 record. Rat, mRNA, tissue level: "Based on Northern analysis of rat tissues, a 3-kilobase CaT1 transcript is present in rat duodenum, proximal jejunum, cecum, and colon, and a 6.5-kilobase transcript is present in brain, thymus, and adrenal gland". For TRPV6 message in rat brain tissue, with a caution: the brain transcript is about twice the size of the intestinal one and the abstract does not say what it encodes. Disagrees with hirnet2003trpv6 and hoenderop2001function. The currents it records are in Xenopus oocytes, not a central cell. Affiliation Brigham and Women's Hospital and Harvard Medical School, Boston. Fields from PubMed, confirmed against Europe PMC}
+}
+
+@article{peng2000rat,
+  author  = {Peng, J. B. and Chen, X. Z. and Berger, U. V. and Vassilev, P. M. and Brown, E. M. and Hediger, M. A.},
+  title   = {A rat kidney-specific calcium transporter in the distal nephron},
+  journal = {The Journal of Biological Chemistry},
+  year    = {2000},
+  volume  = {275},
+  number  = {36},
+  pages   = {28186--28194},
+  doi     = {10.1074/jbc.M909686199},
+  pmid    = {10875938},
+  note    = {Item 37a (v), sheet question 27, TRPV5 (rat CaT2) on a central cell class. Not peng2000human (PMID 11097838). Abstract only (no PMCID in PubMed or Europe PMC), read on Fable 8 December 2026 in the second correction of the MAR11311 record. Rat, mRNA, tissue level: "Unlike ECaC, CaT2 is kidney-specific in the rat and was not detected in intestine, brain, adrenal gland, heart, skeletal muscle, liver, lung, spleen, thymus, and testis by Northern analysis or reverse transcription polymerase chain reaction". Against TRPV5 in rat brain tissue (tested and negative by two methods). Disagrees with kumar2017trpv5 (rat) and, unless the difference is one of species, with muller2000molecular and hoenderop2001function. The currents it records are in Xenopus oocytes. Same laboratory as peng1999molecular. Fields from PubMed, confirmed against Europe PMC}
+}
+
+@article{barley2001epithelial,
+  author  = {Barley, N. F. and Howard, A. and O'Callaghan, D. and Legon, S. and Walters, J. R.},
+  title   = {Epithelial calcium transporter expression in human duodenum},
+  journal = {American Journal of Physiology. Gastrointestinal and Liver Physiology},
+  year    = {2001},
+  volume  = {280},
+  number  = {2},
+  pages   = {G285--G290},
+  doi     = {10.1152/ajpgi.2001.280.2.G285},
+  pmid    = {11208552},
+  note    = {Item 37a (v), sheet question 27, TRPV6 (human ECAC2) on a central cell class. Abstract only (no PMCID in PubMed or Europe PMC), read on Fable 8 December 2026 in the second correction of the MAR11311 record. Human, mRNA, tissue level, with a 446-base partial cDNA probe "(ECAC2) having a predicted amino acid similarity of 97% to rat CaT1": "Duodenum, but not ileum, colon, or kidney, expressed a 3-kb transcript. A larger transcript was also found in placenta and pancreas, and a different, faint transcript was found in brain". For TRPV6 message in human brain tissue, faint, as a transcript unlike the duodenal one whose identity the abstract does not give; the abstract does not name the blot, a brain region or a cell class; no current. Affiliation Imperial College School of Medicine, London. Fields from PubMed, confirmed against Europe PMC}
+}
+
+@article{nijenhuis2003localization,
+  author  = {Nijenhuis, Tom and Hoenderop, Joost G. J. and van der Kemp, Annemiete W. C. M. and Bindels, Ren{\'e} J. M.},
+  title   = {Localization and regulation of the epithelial {Ca2+} channel {TRPV6} in the kidney},
+  journal = {Journal of the American Society of Nephrology},
+  year    = {2003},
+  volume  = {14},
+  number  = {11},
+  pages   = {2731--2740},
+  doi     = {10.1097/01.asn.0000094081.78893.e8},
+  pmid    = {14569082},
+  note    = {Item 37a (v), sheet question 27, TRPV6 on a central cell class. Abstract only (no PMCID in PubMed or Europe PMC), read on Fable 8 December 2026 in the second correction of the MAR11311 record. mRNA, tissue level: "TRPV6 mRNA levels were quantified in a large set of tissues, and in the order of decreasing expression level were detected: prostate > stomach, brain > lung > duodenum, kidney, bone, cecum, heart > colon > skeletal muscle > pancreas". The study is in mouse; the abstract does not name the species of the tissue set or the assay. For TRPV6 message in brain tissue. Same laboratory (Nijmegen) as hoenderop2001function, which reported by RT-PCR that brain does not express it, so the laboratory disagrees with itself; disagrees with hirnet2003trpv6. No current in a central cell. Fields from PubMed, confirmed against Europe PMC}
+}
+
+@article{wang2021effect,
+  author  = {Wang, Pengli and Shang, Erxin and Fan, Xinsheng},
+  title   = {Effect of {San'ao} decoction with scorpio and bombyx batryticatus on {CVA} mice model via airway inflammation and regulation of {TRPA1/TRPV1/TRPV5} channels},
+  journal = {Journal of Ethnopharmacology},
+  year    = {2021},
+  volume  = {264},
+  pages   = {113342},
+  doi     = {10.1016/j.jep.2020.113342},
+  pmid    = {32890712},
+  note    = {Item 37a (v), sheet question 27, TRPV5 on a central cell class. Abstract only (no PMCID in PubMed or Europe PMC), read on Fable 8 December 2026 in the second correction of the MAR11311 record. Mouse (BALB/c, an ovalbumin model of cough variant asthma), mRNA and protein, brain tissue: "examining the mRNA and protein expressions of TRPA1, TRPV1 and TRPV5 in both lung and brain tissues"; the herbal treatment was "down regulating the mRNA and protein expressions of TRPA1, TRPV1 and TRPV5 in both lung and brain tissues (P < 0.01)" (the abstract prints a full-width less-than sign). For TRPV5 in mouse brain tissue, weakly: detection is implied by a reported change, and the assay, antibody, brain region and cell class are not named; a disease model; no current. Affiliation Nanjing University of Chinese Medicine. Fields from PubMed, confirmed against Europe PMC}
+}

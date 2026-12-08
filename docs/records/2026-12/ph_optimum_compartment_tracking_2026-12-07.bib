@@ -1,0 +1,421 @@
+% New docs/references.bib entries for docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.md
+% (decision 9.135; built on Fable 5.2 on 7 December 2026). None of these works was in docs/references.bib at
+% f79c98c4 (searched by PMID, DOI and title), so no existing key is reused. 29 are peer-reviewed-journal records
+% held by PubMed; one (gado2025machine) is not in PubMed. Three are of undetermined peer review and are never
+% cited alone: garciamoreno2009adaptations, qiu2026response, rogers1966mevalonate. No preprint is among them.
+% 8 December 2026: the twelve entries this draft shares with the drafts of the two sibling records are to be one
+% entry per key at landing. For ten of them (butor1995colocalization, chan2009evidence, gado2025machine,
+% jenkins2009roles, loell2018marginal, schissel1998secretory, talley2010ph, yoon2021selective, yoon2022cathepsin,
+% zaretckii2024approaching) the entry below is the settled one, identical in every draft that holds the key: fields
+% as PubMed and Europe PMC give them (Crossref and OpenAlex for gado2025machine), re-read 8 December 2026, written in
+% the form of commit 8ad304c (journal names with capitals, sentence-case titles with braces, a full stop after each
+% initial, the PMCID where there is one), the drafts' notes merged. See the corrections section of
+% ph_optimum_isozymes_and_brenda_2026-12-07.md. golyshina2006ph, qiu2026response (shared with the predictors draft)
+% and luzia2022ph (shared with the identifiability draft) differ from their twins in the note only and are unchanged.
+
+@article{talley2010ph,
+  author  = {Talley, Kemper and Alexov, Emil},
+  title   = {On the {pH}-optimum of activity and stability of proteins},
+  journal = {Proteins},
+  year    = {2010},
+  volume  = {78},
+  number  = {12},
+  pages   = {2699--2706},
+  doi     = {10.1002/prot.22786},
+  pmid    = {20589630},
+  pmcid   = {PMC2911520},
+  note    = {FULL TEXT read through the PubMed connector's full-text tool (PMC2911520) on 7 December 2026, by the Fable pass of the compartment-tracking record and its check and by the check of the predictors record; the isozymes record of the same day used the abstract only. Peer-reviewed journal article. Abstract: "the pH-optimum of activity (the pH of maximal activity) is correlated with the pH-optimum of stability (the pH of maximal stability) on a set of 310 proteins"; adaptation to the compartment's pH is asserted as a premise ("they should be adapted to the biophysical characteristics of the corresponding environment, one of them being the characteristic pH"), not tested against activity optima. From the full text, as the drafts of the compartment-tracking and predictors records recorded it (not re-read on 8 December 2026): BRENDA-derived, 380 proteins after manual purging, 310 with both optima. It correlates the pH optimum of activity with the pH optimum of STABILITY (R "about 0.54, indicating some kind of correlation, but a weak one" on interval midpoints, 0.83 with a best-fit treatment of the intervals), NOT with compartment pH: "Our attempts to investigate the distribution of either pH-optima, of activity or stability, with respect to the subcellular localization failed. This is because the vast majority of the proteins in our dataset with available experimental data are extracellular proteins." Its 9.3\% "at cut-off of 1 pH" is of gaps between reported intervals, counted as zero when they overlap. It also reports BRENDA optima that "just reflected at what pH the experiment was done at". Not to be cited for activity optima tracking compartment pH (docs/records/2026-12/ph\_optimum\_compartment\_tracking\_2026-12-07.md, section 2.1). Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda, ph\_optimum\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved c07fb8b0d66e9e61.txt). PubMed prints the pages as 2699-706.}
+}
+
+@article{chan2009evidence,
+  author  = {Chan, Pedro and Warwicker, Jim},
+  title   = {Evidence for the adaptation of protein {pH}-dependence to subcellular {pH}},
+  journal = {BMC Biology},
+  year    = {2009},
+  volume  = {7},
+  pages   = {69},
+  doi     = {10.1186/1741-7007-7-69},
+  pmid    = {19849832},
+  pmcid   = {PMC2770037},
+  note    = {FULL TEXT read through the PubMed connector (PMC2770037) on 7 December 2026 for the compartment-tracking record, and by its check as Europe PMC's full-text XML; the isozymes record and the predictors record of the same day used the abstract only. Peer-reviewed research article. Licence, read on 8 December 2026 in the licence element of the XML that check saved: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited." From the full text, as the compartment-tracking record's draft entry recorded it (not re-read on 8 December 2026): PREDICTED pH of maximal folding stability for 2,021 protein chains, averaged per compartment, against compartment pH: R\textasciicircum 2 = 0.84 over eight compartments; the authors deny it for individual proteins ("it is only the average that gives the correlation, rather than the stability maxima for individual proteins") and excluded 534 chains annotated with more than one location. Abstract: "the predicted pH at which a protein is most stable, averaged over a location, gives a significantly better correlation with subcellular pH than does isoelectric point. This observation relates to the cumulative properties of proteins, since maximal stability for individual proteins follows the bimodal isoelectric point distribution." A compartment average of a PREDICTED STABILITY optimum, not a per-enzyme rule and not a measurement of activity optima. Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda, ph\_optimum\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved 369dfe544dc8a329.txt). PubMed and Europe PMC print the journal as "BMC biology".}
+}
+
+@article{chan2006subcellular,
+  author  = {Chan, Pedro and Lovri{\'c}, Josip and Warwicker, Jim},
+  title   = {Subcellular pH and predicted pH-dependent features of proteins},
+  journal = {Proteomics},
+  year    = {2006},
+  volume  = {6},
+  number  = {12},
+  pages   = {3494--3501},
+  doi     = {10.1002/pmic.200500534},
+  pmid    = {16705750},
+  note    = {ABSTRACT ONLY is held (PubMed; no PMC copy). The earlier, smaller version of chan2009evidence: "The average pH of maximal stability generally follows organelle pH." Predicted stability, not measured activity. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 3494-501.}
+}
+
+@article{persi2018systems,
+  author  = {Persi, Erez and Duran-Frigola, Miquel and Damaghi, Mehdi and Roush, William R and Aloy, Patrick and Cleveland, John L and Gillies, Robert J and Ruppin, Eytan},
+  title   = {Systems analysis of intracellular pH vulnerabilities for cancer therapy},
+  journal = {Nature communications},
+  year    = {2018},
+  volume  = {9},
+  number  = {1},
+  pages   = {2997},
+  doi     = {10.1038/s41467-018-05261-x},
+  pmid    = {30065243},
+  pmcid   = {PMC6068141},
+  note    = {FULL TEXT read through the PubMed connector (PMC6068141) on 7 December 2026; Fig. 1 read as an image from the publisher's figure file by the check the same day; Supplementary Figures 1 to 7 NOT read. Peer-reviewed journal article; CC BY per Europe PMC's licence field (not read as prose). BRENDA pH optima (all taxa, median where several records), gaps filled from homologues and by regression; profiles for 1444 of 1905 Recon1 metabolic genes. Fig. 1b prints predicted against experimental optimal pH: "y = 0.777x + 1.648", "r = 0.759 (P = 1.48e-183)". The text calls the optima "concordant" with compartment pH (Fig. 1c, a box plot per compartment) and gives no coefficient; per-compartment medians read by eye from Fig. 1c are this project's readings, not numbers the paper prints. One pH profile per enzyme; constraints applied to cytosolic enzymes only. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.}
+}
+
+@article{brett2006does,
+  author  = {Brett, Christopher L and Donowitz, Mark and Rao, Rajini},
+  title   = {Does the proteome encode organellar pH?},
+  journal = {FEBS letters},
+  year    = {2006},
+  volume  = {580},
+  number  = {3},
+  pages   = {717--719},
+  doi     = {10.1016/j.febslet.2005.12.103},
+  pmid    = {16413548},
+  note    = {ABSTRACT ONLY is held (PubMed). Yeast, computed isoelectric points: "the distribution of computed isoelectric points in the yeast proteome matches experimentally derived organellar pH estimates across distinct subcellular compartments". About pI, not activity optima. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 717-9.}
+}
+
+@article{loell2018marginal,
+  author  = {Loell, Kaiser and Nanda, Vikas},
+  title   = {Marginal protein stability drives subcellular proteome isoelectric point},
+  journal = {Proceedings of the National Academy of Sciences of the United States of America},
+  year    = {2018},
+  volume  = {115},
+  number  = {46},
+  pages   = {11778--11783},
+  doi     = {10.1073/pnas.1809098115},
+  pmid    = {30385634},
+  pmcid   = {PMC6243250},
+  note    = {ABSTRACT ONLY is held (PubMed). The full text was not obtained: on 8 December 2026 the PubMed connector answered "PMC sent no full text for PMC6243250" and Europe PMC's full-text service answered HTTP 500 or timed out on each of five requests of that day (transient, to be requested again). Peer-reviewed journal article. Abstract: "Proteins in the human lysosome-a highly acidic compartment in the cell-have a median pI of ∼6.5, whereas proteins in the more basic mitochondria have a median pI of ∼8.0."; the relation of proteome pI to compartment pH "can be fully described by a neutral evolution process"; "The pI distributions of subcellular proteomes are likely not a direct result of functional adaptations to pH". About pI; its remark that "enzyme active site general acid/base residue pKs are likely evolved to match environmental pH" is a supposition without data. The paper's table of compartment pH (ER 7.2, Golgi 6.4, lysosome 4.7, mitochondrion 8.0, cytosol 7.2, from an earlier compilation) was read only as a full-text excerpt a Consensus search returned on 7 December 2026 to the check of the isozymes record, which the tool does not save, and is NOT confirmed against the paper. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved b91710c6d2029634.txt).}
+}
+
+@article{garciamoreno2009adaptations,
+  author  = {Garcia-Moreno, Bertrand},
+  title   = {Adaptations of proteins to cellular and subcellular pH},
+  journal = {Journal of biology},
+  year    = {2009},
+  volume  = {8},
+  number  = {11},
+  pages   = {98},
+  doi     = {10.1186/jbiol199},
+  pmid    = {20017887},
+  pmcid   = {PMC2804283},
+  note    = {PEER REVIEW NOT DETERMINED: a commissioned minireview on chan2009evidence; the pages read do not say whether it was refereed (PubMed types it "Journal Article; Review", Europe PMC "review-article"). Kept and NEVER CITED ALONE (CLAUDE.md, the rule of 2 December 2026): a claim citing it also cites a source of known peer review. FULL TEXT read through the PubMed connector (PMC2804283) on 7 December 2026. "in practice the only correlations that have been found with intra-cellular pH are with electrostatic properties calculated with physical models, averaged over many different types of proteins in a given subcellular compartment". Its statement that "the pH optimum of enzymatic reactions is, in general, not correlated with the pH of maximum stability" is contradicted by the measurement of talley2010ph a year later; the disagreement is recorded, not settled. The author is as PubMed and Europe PMC index the name, without an accent. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.}
+}
+
+@article{butor1995colocalization,
+  author  = {Butor, C. and Griffiths, G. and Aronson, N. N. and Varki, A.},
+  title   = {Co-localization of hydrolytic enzymes with widely disparate {pH} optima: implications for the regulation of lysosomal {pH}},
+  journal = {Journal of Cell Science},
+  year    = {1995},
+  volume  = {108},
+  number  = {Pt 6},
+  pages   = {2213--2219},
+  doi     = {10.1242/jcs.108.6.2213},
+  pmid    = {7673341},
+  note    = {ABSTRACT ONLY is held (PubMed record, read 7 December 2026 for three records of that day and again on 8 December 2026). Peer-reviewed journal article. "a sialic acid-specific 9-O-acetyl-esterase and a glycosyl-N-asparaginase, which degrade the outer- and inner-most linkages of N-linked oligosaccharides, respectively, both have pH optima in the neutral to alkaline range. By immunoelectron microscopy, these enzymes co-localize in lysosomes with several conventional acid hydrolases"; "the function of the enzymes with neutral pH optima must depend either upon their minimal residual activity at acidic pH, or upon the possibility that lysosomes are not always strongly acidic". The abstract names no species; PubMed's subject headings include "Animals", "Liver", "Macrophages" and "Rats" and no "Humans", so the record does not show these to be the human enzymes. Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda, ph\_optimum\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved 7c828c41a6a7ba17.txt). PubMed and Europe PMC both print the volume as "108 ( Pt 6)" with no issue, written here as volume 108, number Pt 6; PubMed prints the pages as 2213-9.}
+}
+
+@article{yoon2022cathepsin,
+  author  = {Yoon, Michael C. and Hook, Vivian and O'Donoghue, Anthony J.},
+  title   = {Cathepsin {B} dipeptidyl carboxypeptidase and endopeptidase activities demonstrated across a broad {pH} range},
+  journal = {Biochemistry},
+  year    = {2022},
+  volume  = {61},
+  number  = {17},
+  pages   = {1904--1914},
+  doi     = {10.1021/acs.biochem.2c00358},
+  pmid    = {35981509},
+  pmcid   = {PMC9454093},
+  note    = {FULL TEXT read through the PubMed connector (PMC9454093) on 7 December 2026 for the compartment-tracking record, and by its check also as Europe PMC's full-text XML; the isozymes record of the same day used the abstract only. Peer-reviewed journal article. Licence, read on 8 December 2026 in the licence element of the XML that check saved: "Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/)." Abstract: "cathepsin B is also active under neutral pH conditions of the cytosol, nuclei, and extracellular locations. The dipeptidyl carboxypeptidase (DPCP) activity of cathepsin B, assayed with the Abz-GIVR↓AK(Dnp)-OH substrate, has been reported to display an acidic pH optimum. In contrast, the endopeptidase activity, monitored with Z-RR-↓AMC, has a neutral pH optimum." From the full text, as the compartment-tracking record's draft entry recorded it (not re-read on 8 December 2026): recombinant human cathepsin B, 40 uM substrate, room temperature: the pH optimum is 5.4 with Abz-GIVRAK(Dnp)-OH, 6.2 with Z-RR-AMC and 5.0 with Abz-GIERAK(Dnp)-OH, so one protein's optimum moves by 1.2 units with the substrate. Table 1, one substrate: kcat 4.2, 7.4, 2.3 per s and kcat/Km 280, 150, 15 per s per mM at pH 4.6, 5.5, 7.2. A figure legend gives 6.2 for a substrate the text places at 4.5 to 5.5; the legend value is not used. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved 4946557043ce6048.txt). PubMed and Europe PMC print the title with capitalised words ("Cathepsin B Dipeptidyl Carboxypeptidase and Endopeptidase Activities Demonstrated across a Broad pH Range").}
+}
+
+@article{yoon2021selective,
+  author  = {Yoon, Michael C. and Solania, Angelo and Jiang, Zhenze and Christy, Mitchell P. and Podvin, Sonia and Mosier, Charles and Lietz, Christopher B. and Ito, Gen and Gerwick, William H. and Wolan, Dennis W. and Hook, Gregory and O'Donoghue, Anthony J. and Hook, Vivian},
+  title   = {Selective neutral {pH} inhibitor of cathepsin {B} designed based on cleavage preferences at cytosolic and lysosomal {pH} conditions},
+  journal = {ACS Chemical Biology},
+  year    = {2021},
+  volume  = {16},
+  number  = {9},
+  pages   = {1628--1643},
+  doi     = {10.1021/acschembio.1c00138},
+  pmid    = {34416110},
+  pmcid   = {PMC9104225},
+  note    = {ABSTRACT ONLY is held (PubMed; the PMC copy was not read). Peer-reviewed journal article. "Cathepsin B is active at both the neutral pH 7.2 of the cytosol and the acidic pH 4.6 within lysosomes." Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved cd31dc38011bd412.txt). PubMed and Europe PMC print the title with capitalised words ("Selective Neutral pH Inhibitor of Cathepsin B Designed Based on Cleavage Preferences at Cytosolic and Lysosomal pH Conditions") and the journal as "ACS chemical biology".}
+}
+
+@article{lieberman2009effects,
+  author  = {Lieberman, Raquel L and D'aquino, J Alejandro and Ringe, Dagmar and Petsko, Gregory A},
+  title   = {Effects of pH and iminosugar pharmacological chaperones on lysosomal glycosidase structure and stability},
+  journal = {Biochemistry},
+  year    = {2009},
+  volume  = {48},
+  number  = {22},
+  pages   = {4816--4827},
+  doi     = {10.1021/bi9002265},
+  pmid    = {19374450},
+  pmcid   = {PMC2699628},
+  note    = {ABSTRACT ONLY is held (PubMed; the PMC copy was not read). Human acid-beta-glucosidase and acid-alpha-galactosidase: "Both GCase and alpha-Gal A are more stable at lysosomal pH with and without their respective iminosugars bound". Stability, not activity. The second author's name is as PubMed and Europe PMC print it. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 4816-27.}
+}
+
+@article{bright2016endolysosomes,
+  author  = {Bright, Nicholas A and Davis, Luther J and Luzio, J Paul},
+  title   = {Endolysosomes Are the Principal Intracellular Sites of Acid Hydrolase Activity},
+  journal = {Current biology : CB},
+  year    = {2016},
+  volume  = {26},
+  number  = {17},
+  pages   = {2233--2245},
+  doi     = {10.1016/j.cub.2016.06.046},
+  pmid    = {27498570},
+  pmcid   = {PMC5026700},
+  note    = {ABSTRACT ONLY is held (PubMed; the PMC copy was not read). "the terminal endocytic compartment is composed of acid-hydrolase-active, acidic endolysosomes and acid hydrolase-inactive, non-acidic, terminal storage lysosomes": the lysosomal compartment's pH is not one number. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 2233-45.}
+}
+
+@article{lowe2022human,
+  author  = {Lowe, Troy L and Clarke, Steven G},
+  title   = {Human protein arginine methyltransferases (PRMTs) can be optimally active under nonphysiological conditions},
+  journal = {The Journal of biological chemistry},
+  year    = {2022},
+  volume  = {298},
+  number  = {9},
+  pages   = {102290},
+  doi     = {10.1016/j.jbc.2022.102290},
+  pmid    = {35868559},
+  pmcid   = {PMC9418908},
+  note    = {FULL TEXT read through the PubMed connector (PMC9418908) on 7 December 2026, by the Fable check; the first pass had read the abstract and excerpts as Consensus serves them. Peer-reviewed journal article. Recombinant human enzymes on peptide substrate: "PRMT7 is most active at an alkaline pH of 8.5 but shows little activity at the physiological intracellular pH of about 7.2" (abstract; the text gives the optimum as 8.4); PRMT1 about 7.7; PRMT5 flat from 6.5 to 8.5. The same GST-tagged PRMT7 has its temperature optimum at 15 degrees C and "less than 10\% activity" at intracellular ionic strength, so the profile is evidence that a measured optimum can sit far from 7.2, not that the working enzyme's does. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.}
+}
+
+@article{simcikova2019identification,
+  author  = {{\v{S}}im{\v{c}}{\'i}kov{\'a}, Daniela and Heneberg, Petr},
+  title   = {Identification of alkaline pH optimum of human glucokinase because of ATP-mediated bias correction in outcomes of enzyme assays},
+  journal = {Scientific reports},
+  year    = {2019},
+  volume  = {9},
+  number  = {1},
+  pages   = {11422},
+  doi     = {10.1038/s41598-019-47883-1},
+  pmid    = {31388064},
+  pmcid   = {PMC6684659},
+  note    = {ABSTRACT ONLY is held (PubMed; the PMC copy was not read). "The pH optimum of human glucokinase is at pH 8.5-8.7"; "previously reported optimum of mammalian glucokinase was incorrect, affected by the ATP-induced pH shifts". The abstract does not state the enzyme's compartment. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.}
+}
+
+@article{ross1951alkaline,
+  author  = {Ross, M H and Ely, J O and Archer, J G},
+  title   = {Alkaline phosphatase activity and pH optima},
+  journal = {The Journal of biological chemistry},
+  year    = {1951},
+  volume  = {192},
+  number  = {2},
+  pages   = {561--568},
+  doi     = {10.1016/s0021-9258(19)77778-3},
+  pmid    = {14907648},
+  note    = {NEITHER ABSTRACT NOR FULL TEXT is held from an index: PubMed and Europe PMC hold no abstract. The quotations used rest on the text as Consensus serves it, read 7 December 2026 and not confirmed against the publisher; a number from this paper needs its full text read first. Peer-reviewed journal (typed Journal Article). As served: lowering the substrate concentration moved the pH optima of alkaline phosphatase "nearer neutral pH values". PubMed gives no DOI, only the publisher identifier S0021-9258(19)77778-3; the DOI is as Europe PMC gives it. PubMed prints the authors in capitals and the pages as 561-8. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.}
+}
+
+@article{golyshina2006ph,
+  author  = {Golyshina, Olga V and Golyshin, Peter N and Timmis, Kenneth N and Ferrer, Manuel},
+  title   = {The 'pH optimum anomaly' of intracellular enzymes of Ferroplasma acidiphilum},
+  journal = {Environmental microbiology},
+  year    = {2006},
+  volume  = {8},
+  number  = {3},
+  pages   = {416--425},
+  doi     = {10.1111/j.1462-2920.2005.00907.x},
+  pmid    = {16478448},
+  note    = {ABSTRACT ONLY is held (PubMed). An acidophilic archaeon: "several intracellular or cell-bound enzymes, a carboxylesterase and three alpha-glucosidases" "had pH optima much lower than the mean intracellular pH of 5.6". The authors read this as suggesting "yet-undetected cellular compartmentalization providing cytoplasmic pH patchiness", not as enzymes ignoring their surroundings. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 416-25.}
+}
+
+@article{luzia2022ph,
+  author  = {Luzia, Laura and Lao-Martil, David and Savakis, Philipp and van Heerden, Johan and van Riel, Natal and Teusink, Bas},
+  title   = {pH dependencies of glycolytic enzymes of yeast under in vivo-like assay conditions},
+  journal = {The FEBS journal},
+  year    = {2022},
+  volume  = {289},
+  number  = {19},
+  pages   = {6021--6037},
+  doi     = {10.1111/febs.16459},
+  pmid    = {35429225},
+  pmcid   = {PMC9790636},
+  note    = {ABSTRACT ONLY is held (PubMed; the PMC copy was not read). Yeast: "glycolytic enzymes exhibit differential pH dependencies, and optima, in the pH range observed during carbon source transitions", within one pathway in one compartment. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.}
+}
+
+@article{ishikawa1990substrate,
+  author  = {Ishikawa, K and Matsui, I and Honda, K and Nakatani, H},
+  title   = {Substrate-dependent shift of optimum pH in porcine pancreatic alpha-amylase-catalyzed reactions},
+  journal = {Biochemistry},
+  year    = {1990},
+  volume  = {29},
+  number  = {30},
+  pages   = {7119--7123},
+  doi     = {10.1021/bi00482a025},
+  pmid    = {2223766},
+  note    = {ABSTRACT ONLY is held (PubMed). Porcine pancreatic alpha-amylase: "the optimum pH for the substrates is 6.9. The optimum pH, however, shifted to 5.2 for the hydrolytic reaction of low molecular weight oligosaccharide substrates": a 1.7-unit shift of one enzyme's optimum with the substrate, with artificial small substrates. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 7119-23.}
+}
+
+@article{ishikawa1991ph,
+  author  = {Ishikawa, K and Matsui, I and Honda, K and Kobayashi, S and Nakatani, H},
+  title   = {The pH dependence of the action pattern in porcine pancreatic alpha-amylase-catalyzed reaction for maltooligosaccharide substrates},
+  journal = {Archives of biochemistry and biophysics},
+  year    = {1991},
+  volume  = {289},
+  number  = {1},
+  pages   = {124--129},
+  doi     = {10.1016/0003-9861(91)90451-n},
+  pmid    = {1898059},
+  note    = {ABSTRACT ONLY is held (PubMed). The follow-up to ishikawa1990substrate with linear maltooligosaccharides: optimum 5.2 for maltotriose, 6.9 for maltopentaose and maltohexaose; "These results were independent of either buffer systems or substrate concentration." Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 124-9.}
+}
+
+@article{schissel1998secretory,
+  author  = {Schissel, S. L. and Jiang, X. and Tweedie-Hardman, J. and Jeong, T. and Camejo, E. H. and Najib, J. and Rapp, J. H. and Williams, K. J. and Tabas, I.},
+  title   = {Secretory sphingomyelinase, a product of the acid sphingomyelinase gene, can hydrolyze atherogenic lipoproteins at neutral {pH}. {I}mplications for atherosclerotic lesion development},
+  journal = {The Journal of Biological Chemistry},
+  year    = {1998},
+  volume  = {273},
+  number  = {5},
+  pages   = {2738--2746},
+  doi     = {10.1074/jbc.273.5.2738},
+  pmid    = {9446580},
+  note    = {ABSTRACT ONLY is held (PubMed; no PMC copy). Peer-reviewed journal article. The secreted product of SMPD1 "has a sharp acid pH optimum using a standard in vitro SM-micelle assay"; it "can hydrolyze and aggregate native plasma LDL at pH 5.5 but not at pH 7.4", yet modified LDL "is hydrolyzed readily by S-SMase at pH 7.4", and LDL from human atherosclerotic lesions "is hydrolyzed by S-SMase at pH 7.4 10-fold more than same donor plasma LDL". One body sentence, that only the Km for sphingomyelin in micelles is pH-sensitive while Vmax is not, was read only as Consensus serves it on 7 December 2026 (for the compartment-tracking record) and is not confirmed against the publisher; the same point is stated independently in jenkins2009roles, read in full. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved c4c4a57f333f4b4c.txt). PubMed and Europe PMC print the journal as "The Journal of biological chemistry"; PubMed prints the pages as 2738-46.}
+}
+
+@article{jenkins2009roles,
+  author  = {Jenkins, Russell W. and Canals, Daniel and Hannun, Yusuf A.},
+  title   = {Roles and regulation of secretory and lysosomal acid sphingomyelinase},
+  journal = {Cellular Signalling},
+  year    = {2009},
+  volume  = {21},
+  number  = {6},
+  pages   = {836--846},
+  doi     = {10.1016/j.cellsig.2009.01.026},
+  pmid    = {19385042},
+  pmcid   = {PMC3488588},
+  note    = {FULL TEXT read through the PubMed connector (PMC3488588) on 7 December 2026 by the Fable check of the compartment-tracking record, which saved its copy. The passes of the isozymes record had the abstract and two sentences as a Consensus search returned them (Europe PMC's full-text service failed three times, timeout and HTTP 500); both sentences were found word for word in that saved full text on 8 December 2026. A review in a peer-reviewed journal (PubMed publication type Review); the article's own refereeing was not checked. "the capacity of S-SMase to function outside its pH optimum"; "Callahan et al. first reported that the requirement for acid pH for proper function actually involved mediating substrate binding (K\_m\_), not catalytic velocity (V\_max\_)" (the underscores are the connector's subscript markup; Callahan et al. is its reference 65, not read); "While L-SMase seems well suited to operate at the low pH of the endolysosomal compartment, S-SMase is proposed to participate in SM hydrolysis at the neutral pH of the extracellular milieu". Licence: the PMC copy is an author manuscript and neither PubMed's copyright record nor the PMC page (read 8 December 2026 by the fix step of the compartment-tracking record) states one. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved e7d8aa0a3c0d6cee.txt). PubMed and Europe PMC print the journal as "Cellular signalling"; PubMed prints the pages as 836-46.}
+}
+
+@article{fernley1965kinetic,
+  author  = {Fernley, H N and Walker, P G},
+  title   = {Kinetic behaviour of calf-intestinal alkaline phosphatase with 4-methylumbelliferyl phosphate},
+  journal = {The Biochemical journal},
+  year    = {1965},
+  volume  = {97},
+  number  = {1},
+  pages   = {95--103},
+  doi     = {10.1042/bj0970095},
+  pmid    = {16749130},
+  pmcid   = {PMC1264548},
+  note    = {ABSTRACT ONLY is held (PubMed; the PMC copy was not read). The fitted relation between Km and Vmax "accounts satisfactorily for the well-known effect of varying substrate concentration on optimum pH and velocity". The size of the shift is not in the abstract. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.}
+}
+
+@article{qiu2026response,
+  author  = {Qiu, Sizhe and Yang, Aidong},
+  title   = {Response to "Caution: Fundamental data quality issues underlying intelligent prediction of enzyme optimal pH"},
+  journal = {Briefings in bioinformatics},
+  year    = {2026},
+  volume  = {27},
+  number  = {5},
+  pages   = {bbag537},
+  doi     = {10.1093/bib/bbag537},
+  pmid    = {42806278},
+  pmcid   = {PMC13619335},
+  note    = {PEER REVIEW NOT DETERMINED: a published response to a comment (PubMed types it "Journal Article", Europe PMC "letter"); whether it was refereed is not stated where it was read. Kept and NEVER CITED ALONE (CLAUDE.md, the rule of 2 December 2026). ABSTRACT ONLY is held (PubMed; the PMC copy was not read). The authors traced six questioned optimum-pH entries to the original literature and "confirmed substantial discrepancies for several entries, including incorrect experimental values, misassigned protein identities, and proteins lacking the reported catalytic activity". Published 1 September 2026; PubMed prints no page, Europe PMC gives bbag537. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.}
+}
+
+@article{zaretckii2024approaching,
+  author  = {Zaretckii, Mark and Buslaev, Pavel and Kozlovskii, Igor and Morozov, Alexander and Popov, Petr},
+  title   = {Approaching optimal {pH} enzyme prediction with large language models},
+  journal = {ACS Synthetic Biology},
+  year    = {2024},
+  volume  = {13},
+  number  = {9},
+  pages   = {3013--3021},
+  doi     = {10.1021/acssynbio.4c00465},
+  pmid    = {39197156},
+  pmcid   = {PMC11421216},
+  note    = {OphPred. FULL TEXT read on Fable on 7 December 2026 as Europe PMC's full-text XML of PMC11421216 (experiments/read\_public\_page.py) by the research pass of the predictors record and its check, and through the PubMed connector by the check of the isozymes record; the compartment-tracking record of the same day used the abstract only and rests no claim on it. Peer-reviewed journal article. Licence, read on 8 December 2026 in the licence element of Europe PMC's full-text XML (saved 69699124f63a983f.txt): "Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/)." Found in that XML on 8 December 2026: "the mean absolute error of ∼0.7 for random and homology splits"; "5586 (56\%) out of 10 031 sequences fall into the [6.0,8.0] pH range. As a consequence, a naive model that predicts 7.3 pH (the median value) for any protein sequence demonstrates a mean absolute error of ∼0.9"; BRENDA holds "the protein name, EC number,[30] organism information, and, in rare cases, the UniProt accession identifier" (the "[30]" is the reference marker as the connector's text writes it; the XML carries it as a superscript). As the predictors record's draft entry recorded it (not re-read on 8 December 2026): BRENDA, about 3,000 (November 2021) and about 10,000 (March 2023) proteins; random, homology, PFAM and EC splits; about 0.9 +- 0.4 on held-out PFAM families, 1.1 on hydrolases when trained without them; growth pH and enzyme optimum: Pearson -0.17 over 364 proteins. Code licence PolyForm Noncommercial 1.0.0 (README, github.com/i-Molecule/optimalPh, commit e838ee46). Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda, ph\_optimum\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved 6a6639e98f5ef3b9.txt). PubMed and Europe PMC print the title with capitalised words ("Approaching Optimal pH Enzyme Prediction with Large Language Models") and the journal as "ACS synthetic biology".}
+}
+
+@article{lu2008dual,
+  author  = {Lu, Qian and Minard, Karyl I and McAlister-Henn, Lee},
+  title   = {Dual compartmental localization and function of mammalian NADP+-specific isocitrate dehydrogenase in yeast},
+  journal = {Archives of biochemistry and biophysics},
+  year    = {2008},
+  volume  = {472},
+  number  = {1},
+  pages   = {17--25},
+  doi     = {10.1016/j.abb.2008.01.025},
+  pmid    = {18275837},
+  pmcid   = {PMC2295207},
+  note    = {ABSTRACT ONLY is held (PubMed). The body was read only as Consensus serves it on 7 December 2026 and is not confirmed against the publisher: the connector returned no full text for PMC2295207 and Europe PMC's full-text XML timed out (transient, to be repeated). Peer-reviewed journal article. Abstract: "Analyses of purified IDP isozymes from yeast and from mouse suggest a general correspondence of pH optima for catalysis and pI values with pH values reported for resident cellular compartments. However, mouse IDP2, which partitions between cytosolic and peroxisomal compartments in mammalian cells, exhibits a broad pH optimum and an intermediate pI value." The one measured case found of a protein that sits in two compartments: one broad profile, not two optima. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.}
+}
+
+@article{irie1970distribution,
+  author  = {Irie, M and Yabuta, A and Kimura, K and Shindo, Y and Tomita, K},
+  title   = {Distribution and properties of alkaline pyrophosphatases of rat liver},
+  journal = {Journal of biochemistry},
+  year    = {1970},
+  volume  = {67},
+  number  = {1},
+  pages   = {47--58},
+  doi     = {10.1093/oxfordjournals.jbchem.a129233},
+  pmid    = {5416893},
+  note    = {NEITHER ABSTRACT NOR FULL TEXT is held from an index: PubMed and Europe PMC hold no abstract. A LEAD: the one sentence used, that three partially purified rat-liver pyrophosphatases (one cytosolic, two mitochondrial) "had pH optima at 8", rests on the text as Consensus serves it, read 7 December 2026 and not confirmed against the publisher. Journal article in a refereed journal. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.}
+}
+
+@article{gonzalezvillasenor1986multilocus,
+  author  = {Gonzalez-Villase{\~n}or, L I and Powers, D A},
+  title   = {A multilocus system for studying tissue and subcellular specialization. The pH and temperature dependence of the two major NADP-dependent isocitrate dehydrogenase isozymes of the fish Fundulus heteroclitus},
+  journal = {The Journal of biological chemistry},
+  year    = {1986},
+  volume  = {261},
+  number  = {25},
+  pages   = {11471--11477},
+  doi     = {10.1016/s0021-9258(18)67268-0},
+  pmid    = {3745152},
+  note    = {ABSTRACT ONLY is held (PubMed, read 7 December 2026). Fish cytoplasmic (IDH-B2) and mitochondrial (IDH-C2) isozymes: "Whereas Vfmax and KmISOCm (where ISOC is isocitrate) were pH-independent, the Km for NADP was pH-dependent for both isozymes", the cytoplasmic one having the smaller Km for NADP between pH 7.0 and 8.0; the authors conclude the two isozymes "are adapted to the tissues and cellular compartments in which they are expressed". PubMed gives no DOI, only the publisher identifier S0021-9258(18)67268-0; the DOI is as Europe PMC gives it. The first author's surname is as PubMed prints it, without the accent on the first syllable. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 11471-7.}
+}
+
+@article{rogers1966mevalonate,
+  author  = {Rogers, L J and Shah, S P and Goodwin, T W},
+  title   = {Mevalonate-kinase isoenzymes in plant cells},
+  journal = {The Biochemical journal},
+  year    = {1966},
+  volume  = {100},
+  number  = {2},
+  pages   = {14C--17C},
+  doi     = {10.1042/bj1000014c},
+  pmid    = {5968528},
+  pmcid   = {PMC1265175},
+  note    = {PEER REVIEW NOT DETERMINED: a short communication (pages 14C to 17C) whose review status is not stated where it was read. Kept and NEVER CITED ALONE (CLAUDE.md, the rule of 2 December 2026). NEITHER ABSTRACT NOR FULL TEXT is held from an index: PubMed and Europe PMC hold no abstract, and the PMC copy was not read. A LEAD: the two sentences used ("Commonly, however, pH optima of isoenzymes differ very little", and a 0.5-unit difference of rat-liver beta-glucuronidase between two fractions attributed, after de Duve et al. 1955, to the microsomal enzyme's combination with ribonucleic acids) rest on an excerpt as Consensus serves it, read 7 December 2026, which Consensus files under another paper's title (doi 10.1042/bj1000017c). PubMed and Europe PMC print the pages as "14contd-17c". Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.}
+}
+
+@article{bolivar2019microenvironment,
+  author  = {Bolivar, Juan M and Nidetzky, Bernd},
+  title   = {The Microenvironment in Immobilized Enzymes: Methods of Characterization and Its Role in Determining Enzyme Performance},
+  journal = {Molecules (Basel, Switzerland)},
+  year    = {2019},
+  volume  = {24},
+  number  = {19},
+  pages   = {3460},
+  doi     = {10.3390/molecules24193460},
+  pmid    = {31554193},
+  pmcid   = {PMC6803829},
+  note    = {ABSTRACT ONLY is held (PubMed, read 7 December 2026; the PMC copy was not read). A review in a peer-reviewed journal (typed Review); CC BY per Europe PMC's licence field (not read as prose). "The liquid milieu in which enzymes operate when they are immobilized in solid materials can be quite different from the milieu in bulk solution. Important differences are in the substrate and product concentration but also in pH and ionic strength." About industrial carriers; its bearing on a membrane-bound enzyme in a cell is an analogy. PubMed prints no page; 3460 is the article number, which Europe PMC gives as E3460. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.}
+}
+
+@article{gado2025machine,
+  author  = {Gado, Japheth E. and Knotts, Matthew and Shaw, Ada Y. and Marks, Debora and Gauthier, Nicholas P. and Sander, Chris and Beckham, Gregg T.},
+  title   = {Machine learning prediction of enzyme optimum {pH}},
+  journal = {Nature Machine Intelligence},
+  year    = {2025},
+  volume  = {7},
+  number  = {5},
+  pages   = {716--729},
+  doi     = {10.1038/s42256-025-01026-6},
+  note    = {EpHod. Not in PubMed (DOI search, 7 December 2026) and not in Europe PMC (DOI search, hitCount 0, 7 December 2026); fields from Crossref (type journal-article, published 29 April 2025, relation has-preprint 10.1101/2023.06.22.544776), confirmed against OpenAlex (W4409952824, which prints two authors as "Debora Susan Marks" and "Nicholas Paul Gauthier"), both read 7 December 2026 by each of three records' steps and again on 8 December 2026 when the three drafts of this entry were settled into one (saved c23a0d9c2392f180.txt and 00a94118f2d2f098.txt); neither index carries an abstract. Peer-reviewed journal article. HELD, for the predictors record: the full text as Consensus serves it (70,100 characters), read on Fable on 7 December 2026 by a research pass and again by its check; that text is three layers (a revised author manuscript, a short typeset block of the version of record, and the bioRxiv preprint of 22 June 2023), nearly every quotation used is in the first layer, and it is NOT confirmed that the typeset article words each sentence identically; the publisher's page and the supplementary figures were not read, and the text could not be saved to disk. For the compartment-tracking record and the isozymes record: the abstract and excerpts of the Methods as Consensus searches returned them on 7 December 2026, which the tool does not save and which are not confirmed against the publisher. The isozymes record quotes: "Enzyme optimum pH data were retrieved from BRENDA for 49,227 entries on May 25, 2022. Protein sequences could be downloaded from UniProt for 11,174 of these entries. Multiple pHopt entries for the same sequence were replaced with the average value, if the range was less than 1.0 pH unit, or else the sequence was discarded"; "those entries in the testing set that were annotated as "assay at" in BRENDA were removed to form a smaller "clean" testing set of 993 sequences" (of 1,971). Trained on 9,855 BRENDA enzymes (retrieved 25 May 2022), random 20\% test set of 1,971; headline "a root mean squared error (RMSE) of 1.25 pH units on the held-out test set" (the accepted manuscript's wording; this note read "RMSE of 1.25 pH units" until 8 December 2026) is sample-weighted, plain RMSE on the same set 0.895 as later papers report it. Nothing in what was read relates optima to compartments. Code MIT (LICENSE, github.com/beckham-lab/EpHod, commit e823cd2f); data and weights "Creative Commons Attribution 4.0 International" on both Zenodo versions (10.5281/zenodo.8011249 and v2, 10.5281/zenodo.14252615). Its released code truncates sequences longer than 1,022 residues. The bioRxiv version (posted 22 June 2023; Europe PMC PPR679815; the open copy OpenAlex points to) is superseded by this article and is not cited. Statements carried from the three drafts were not re-read on 8 December 2026. Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda, ph\_optimum\_predictors). ADDED 8 December 2026 (the recheck of the predictors record and the pass that applied it): the authors' peer-reviewed accepted manuscript is now HELD AS A SAVED COPY, served by OSTI, the US Department of Energy's repository (www.osti.gov/servlets/purl/2566783; OSTI ID 2566783, "article\_type":"Accepted Manuscript"; read with experiments/read\_public\_page.py at 07:43 and 08:00 UTC, SHA-256 9abd662474c52cc8ee9b3246f486130b2bc1cbd127d0c59cac2a6b40a6212350, saved in the predictors record's pages folder). Each of its pages says "Pursuant to the DOE Public Access Plan, this document represents the authors' peer-reviewed, accepted manuscript." Eleven of the predictors record's twelve quotations are in it word for word, as are the two quoted above for the isozymes record (the manuscript has a reference number after "2022." and after "entries."); a twelfth, which the predictors record had read in the Consensus text only ("this is largely dominated by the abundant neutral pHopt values in the data"), is NOT in it and is no longer used. The manuscript states no reuse licence (its only licence wording is the US Government's retained licence). The typeset wording is still NOT confirmed (the publisher's page is closed to automated readers by its robots file), and the Consensus text itself is still not saved.}
+}

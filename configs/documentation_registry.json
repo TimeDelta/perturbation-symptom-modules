@@ -1960,6 +1960,930 @@
       "recorded": "2026-12-07",
       "append_only": true,
       "what": "the PubMed abstracts of the references behind the G beta gamma to cyclase rows of the pinned OmniPath download, saved by the Fable pass of docs/records/2026-12/cyclase_edges_9_97_questions_2026-12-07.md"
+    },
+    "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md"
+    },
+    "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md"
+    },
+    "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md after its check"
+    },
+    "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a Fable pass on decision 9.97's cyclase edges: GNB5 into ADCY5, and G beta gamma into ADCY3, ADCY4, ADCY7 and ADCY8"
+    },
+    "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/decision_9166_recount_check_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/decision_9166_recount_check_2026-12-08.md"
+    },
+    "docs/records/2026-12/decision_9166_recount_check_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/decision_9166_recount_check_2026-12-08.md"
+    },
+    "docs/records/2026-12/decision_9166_recount_check_2026-12-08.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/decision_9166_recount_check_2026-12-08.md after its check"
+    },
+    "docs/records/2026-12/decision_9166_recount_check_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the Fable check of decision 9.166's recounted figures (1,283 / 1,051 / 232 / 51) and whether they support the row's sentence on the bias of the two methods"
+    },
+    "docs/records/2026-12/decision_9166_recount_check_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/decision_9166_recount_check_2026-12-08.md"
+    },
+    "docs/records/2026-12/decision_9166_recount_check_2026-12-08.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/decision_9166_recount_check_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/decision_9166_recount_check_2026-12-08.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/decision_9166_recount_check_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/golgi_calcium_pair_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/golgi_calcium_pair_2026-12-08.md"
+    },
+    "docs/records/2026-12/golgi_calcium_pair_2026-12-08.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/golgi_calcium_pair_2026-12-08.md after its check"
+    },
+    "docs/records/2026-12/golgi_calcium_pair_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a Fable pass reading the full texts on the Golgi calcium pair MAR20213 and MAR20216 for neurons (sheet question 29), with options for the owner"
+    },
+    "docs/records/2026-12/golgi_calcium_pair_2026-12-08.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/golgi_calcium_pair_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/golgi_calcium_pair_2026-12-08.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/golgi_calcium_pair_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/table_155.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.md (table_155.md)"
+    },
+    "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.md"
+    },
+    "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.md"
+    },
+    "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a Fable pass on decision 9.151 step (3): the transmitter and ion reactions Human-GEM v2.1.1 changed, the 155 reactions upstream removed, and the three calcium-store steps to be merged, with options for the owner"
+    },
+    "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.md"
+    },
+    "docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.md"
+    },
+    "docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.md after its check"
+    },
+    "docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a Fable pass sourcing, enzyme by enzyme, the glutathione peroxidase rows of sheet question 32 (MAR02559 and MAR02545) under the owner's rule GPX1 or GPX2 or GPX4, with the six proposed correction rows"
+    },
+    "docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/label_view_audit_9165_2026-12-07.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/label_view_audit_9165_2026-12-07.md"
+    },
+    "docs/records/2026-12/label_view_audit_9165_2026-12-07.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/label_view_audit_9165_2026-12-07.md after its check"
+    },
+    "docs/records/2026-12/label_view_audit_9165_2026-12-07.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a Fable pass of 7 December 2026 (record D), filed on 8 December after its check: which recorded choices were made with real symptom labels or their scores in view (decision 9.165, point 6)"
+    },
+    "docs/records/2026-12/label_view_audit_9165_2026-12-07.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/label_view_audit_9165_2026-12-07.md"
+    },
+    "docs/records/2026-12/label_view_audit_9165_2026-12-07.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/label_view_audit_9165_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/label_view_audit_9165_2026-12-07.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/label_view_audit_9165_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/mar11311_calcium_channels_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/mar11311_calcium_channels_2026-12-08.md"
+    },
+    "docs/records/2026-12/mar11311_calcium_channels_2026-12-08.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/mar11311_calcium_channels_2026-12-08.md after its check"
+    },
+    "docs/records/2026-12/mar11311_calcium_channels_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a Fable pass on MAR11311, Human-GEM v2.1.1's plasma-membrane calcium entry reaction (sheet question 12), with TRPV5 and TRPV6 against item 37a (question 27): which merge added which genes, the seven references, direction, and options for the owner"
+    },
+    "docs/records/2026-12/mar11311_calcium_channels_2026-12-08.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/mar11311_calcium_channels_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/mar11311_calcium_channels_2026-12-08.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/mar11311_calcium_channels_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md"
+    },
+    "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md"
+    },
+    "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md after its check"
+    },
+    "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a Fable pass on Nax (SCN7A): its permeability, its gating at resting extracellular sodium, and which conductance its split node takes"
+    },
+    "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.md"
+    },
+    "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.md after its check"
+    },
+    "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a Fable pass of 7 December 2026 (record A), filed on 8 December after its check: do enzyme pH optima track the pH of their compartment (decision 9.135)"
+    },
+    "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.md"
+    },
+    "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08/table_control2_criterion.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md (table_control2_criterion.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08/table_control2_second_solution.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md (table_control2_second_solution.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08/table_control2_standard_errors.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md (table_control2_standard_errors.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08/table_control2_whole_world.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md (table_control2_whole_world.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08/table_control3_drift_bernoulli.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md (table_control3_drift_bernoulli.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08/table_control3_drift_expected.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md (table_control3_drift_expected.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08/table_control3_m4.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md (table_control3_m4.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08/table_control3_side_of_rest.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md (table_control3_side_of_rest.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a Fable reading of decision 9.135's planted pH-optimum controls 2 and 3 against their proposed criteria at three rank tolerances"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md"
+    },
+    "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md"
+    },
+    "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the first return of the Fable curation of decision 9.135: per-protein pH optima, localisations and pH-curve widths (UniProt coverage counts and tranche 1), with the curated rows and questions for the owner"
+    },
+    "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.md"
+    },
+    "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.md"
+    },
+    "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.md after its check"
+    },
+    "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a Fable pass of 7 December 2026 (record E), assembled and filed on 8 December after its check: whether a learned compartment-shared pH optimum is identifiable and which label-blind control would show it (decision 9.135)"
+    },
+    "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.md"
+    },
+    "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.md"
+    },
+    "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.md after its check"
+    },
+    "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a Fable pass of 7 December 2026 (record B), filed on 8 December after its check: whether the EC number or the protein keys a curated pH optimum, isozymes across compartments, BRENDA, orthologues (decision 9.135)"
+    },
+    "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.md"
+    },
+    "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/ph_optimum_predictors_2026-12-07.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/ph_optimum_predictors_2026-12-07.md"
+    },
+    "docs/records/2026-12/ph_optimum_predictors_2026-12-07.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/ph_optimum_predictors_2026-12-07.md after its check"
+    },
+    "docs/records/2026-12/ph_optimum_predictors_2026-12-07.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a Fable pass of 7 December 2026 (record C), filed on 8 December after its check: whether a published predictor of an enzyme's pH optimum can stand in for a missing measurement, and its error (decision 9.135)"
+    },
+    "docs/records/2026-12/ph_optimum_predictors_2026-12-07.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/ph_optimum_predictors_2026-12-07.md"
+    },
+    "docs/records/2026-12/ph_optimum_predictors_2026-12-07.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/ph_optimum_predictors_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/ph_optimum_predictors_2026-12-07.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/ph_optimum_predictors_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08/seeds_10_to_14_page.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md (seeds_10_to_14_page.md)"
+    },
+    "docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08/seeds_5_to_9_page.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md (seeds_5_to_9_page.md)"
+    },
+    "docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md"
+    },
+    "docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md"
+    },
+    "docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md after its check"
+    },
+    "docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a Fable reading of the 7 December 2026 build of test 1 of decision 9.162, with seeds 5 to 14 rerun"
+    },
+    "docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08/pubmed/fulltext_extracts_mccutcheon2023_huhn2019.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.md (pubmed/fulltext_extracts_mccutcheon2023_huhn2019.md)"
+    },
+    "docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.md"
+    },
+    "docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.md"
+    },
+    "docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.md after its check"
+    },
+    "docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the Fable recheck, by pass S4 on 8 December 2026, of the part of the G3 check that ran on Opus 5.5 under the owner's waiver of 7 December"
+    },
+    "docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.md after its corrections"
+    },
+    "docs/records/2026-12/treatment_data_participant_level_access_2026-12-07/check/G2_participant_level_access.verify.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.md (check/G2_participant_level_access.verify.md)"
+    },
+    "docs/records/2026-12/treatment_data_participant_level_access_2026-12-07/pass/G2_participant_level_access.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.md (pass/G2_participant_level_access.md)"
+    },
+    "docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.md after its check"
+    },
+    "docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "pass G2 of 7 December 2026 (Fable, checked on Fable the same day), filed on 8 December: participant-level data for the treatment-differentiation case and what reaching it takes"
+    },
+    "docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.md"
+    },
+    "docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07/check/G1_posted_item_results.verify.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.md (check/G1_posted_item_results.verify.md)"
+    },
+    "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07/pass/G1_posted_item_results.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.md (pass/G1_posted_item_results.md)"
+    },
+    "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.md after its check"
+    },
+    "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "pass G1 of 7 December 2026 (Fable, checked on Fable the same day), filed on 8 December: per-item results posted on ClinicalTrials.gov as a public source for test 3 of decision 9.162"
+    },
+    "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.md"
+    },
+    "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/G3_check_opus_conclusions.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/G3_check_opus_conclusions.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/G3_check_opus_counts.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/G3_check_opus_counts.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/G3_check_opus_critic.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/G3_check_opus_critic.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/G3_check_opus_precedent.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/G3_check_opus_precedent.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/check_conclusions/pubmed_spotcheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/check_conclusions/pubmed_spotcheck.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/opus_G3/consensus/q1_notes.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/opus_G3/consensus/q1_notes.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/opus_G3/consensus/q2_notes.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/opus_G3/consensus/q2_notes.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/opus_G3/consensus/q3_notes.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/opus_G3/consensus/q3_notes.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/opus_G3/pubmed/batch_a_quotes.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/opus_G3/pubmed/batch_a_quotes.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/opus_G3/pubmed/batch_b_quotes.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/opus_G3/pubmed/batch_b_quotes.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/opus_G3/pubmed/batch_c_atypical_quotes.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/opus_G3/pubmed/batch_c_atypical_quotes.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/opus_G3/pubmed/batch_d_datasets_quotes.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/opus_G3/pubmed/batch_d_datasets_quotes.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/opus_G3/pubmed/huhn2019_fulltext_quotes.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/opus_G3/pubmed/huhn2019_fulltext_quotes.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/opus_G3/pubmed/mccutcheon2023_fulltext_quotes.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/opus_G3/pubmed/mccutcheon2023_fulltext_quotes.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/work_G3_check/pubmed_separation.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (opus_check/work_G3_check/pubmed_separation.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/pass/G3_precedent_and_sufficiency.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (pass/G3_precedent_and_sufficiency.md)"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "pass G3 of 7 December 2026 (Fable), filed on 8 December with its check (Fable to step 6, then Opus 5.5 under the owner's waiver) and the Fable recheck: precedent and sufficiency for the treatment-differentiation case of decision 9.162"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent verifications of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the verifications of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md after its corrections"
+    },
+    "docs/records/2026-12/mar11311_calcium_channels_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/mar11311_calcium_channels_2026-12-08.md"
+    },
+    "docs/records/2026-12/mar11311_calcium_channels_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/mar11311_calcium_channels_2026-12-08.md"
+    },
+    "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.md"
+    },
+    "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md"
+    },
+    "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md"
+    },
+    "docs/records/2026-12/golgi_calcium_pair_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/golgi_calcium_pair_2026-12-08.md"
+    },
+    "docs/records/2026-12/golgi_calcium_pair_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/golgi_calcium_pair_2026-12-08.md"
+    },
+    "docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.md"
+    },
+    "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md"
+    },
+    "docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md"
+    },
+    "docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md"
+    },
+    "docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.md"
+    },
+    "docs/records/2026-12/ph_optimum_records_1207_checks_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of pass S5 (Fable, 8 December 2026), which wrote the checks of the four 7 December 2026 records on pH optima and the label view (records A to D) and assembled record E"
     }
   }
 }

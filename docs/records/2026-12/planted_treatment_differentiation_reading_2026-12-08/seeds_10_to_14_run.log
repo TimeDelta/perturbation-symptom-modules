@@ -1,0 +1,14 @@
+{"seed": 11, "kappa": 1.0, "num_training": 1000} 29 s in the job, 34 s elapsed
+{"seed": 10, "kappa": 1.0, "num_training": 1000} 30 s in the job, 35 s elapsed
+{"seed": 13, "kappa": 1.0, "num_training": 1000} 31 s in the job, 36 s elapsed
+{"seed": 12, "kappa": 1.0, "num_training": 1000} 31 s in the job, 36 s elapsed
+{"seed": 14, "kappa": 1.0, "num_training": 1000} 22 s in the job, 57 s elapsed
+{"seed": 10, "kappa": 4.0, "num_training": 1000} 24 s in the job, 59 s elapsed
+{"seed": 12, "kappa": 4.0, "num_training": 1000} 23 s in the job, 59 s elapsed
+{"seed": 11, "kappa": 4.0, "num_training": 1000} 23 s in the job, 59 s elapsed
+{"seed": 13, "kappa": 4.0, "num_training": 1000} 15 s in the job, 71 s elapsed
+{"seed": 14, "kappa": 4.0, "num_training": 1000} 17 s in the job, 75 s elapsed
+
+real	1m20.466s
+user	3m17.102s
+sys	0m2.985s

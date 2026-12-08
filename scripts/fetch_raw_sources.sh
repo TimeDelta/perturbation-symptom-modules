@@ -151,8 +151,10 @@ fetch "$raw_directory/omnipath/small_molecule_protein.tsv" "https://omnipathdb.o
 fetch "$raw_directory/omnipath/omnipath_interactions_evidences.json" "https://omnipathdb.org/interactions?datasets=omnipath,pathwayextra,ligrecextra&genesymbols=1&fields=evidences&organisms=9606&format=json"
 fetch "$raw_directory/omnipath/collectri_interactions_evidences.json" "https://omnipathdb.org/interactions?datasets=collectri&genesymbols=1&fields=evidences&organisms=9606&format=json"
 
-# GTEx v10 median gene TPM (8,846,936 bytes recorded in docs/alternative_sources.md).
-fetch "$raw_directory/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz" "https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz"
+# GTEx v10 median gene TPM (8,846,936 bytes recorded in docs/alternative_sources.md), pinned by its SHA-256 since
+# 8 December 2026: the hash of the copy on disk, file date 23 November 2026, which the Fable check of decision 9.166
+# (docs/records/2026-12/decision_9166_recount_check_2026-12-08.md) read and found unpinned here.
+fetch "$raw_directory/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz" "https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz" b951fd32aae5cad48435026e07225860596a411a75efd0519e00f330b7a98294
 
 # Human Protein Atlas: brain regions and single-nucleus cluster types, pinned since 27 November 2026 to the release
 # fetched on 23 November (zip members dated 10 November and 25 October 2026), which the owner ruled is used

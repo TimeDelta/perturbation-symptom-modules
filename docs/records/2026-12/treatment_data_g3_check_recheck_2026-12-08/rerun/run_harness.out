@@ -1,0 +1,77 @@
+kept 73 rejected 0 synthetic False
+73 17 20 35
+distinct construct sets 18
+
+interaction/ordinal/missing: 2 contrasts; 2 guidelines; 2 pres pairs (2 p1 presentations); same-construct 1; conflicting 0
+   {'aasm_hypersomnolence_2021': 1, 'nice_cg185': 1}
+     ('aasm_hypersomnolence_2021', 'idiopathic_hypersomnia', 'narcolepsy') 1 SAME
+     ('nice_cg185', 'bipolar_depression', 'mania') 1 
+
+interaction/ordinal/below_every_listed: 102 contrasts; 9 guidelines; 9 pres pairs (8 p1 presentations); same-construct 1; conflicting 4
+   {'aasm_hypersomnolence_2021': 1, 'canmat_isbd_2018': 30, 'nice_cg185': 22, 'nice_ng222': 1, 'nice_ng71': 25, 'nice_ng97': 2, 'vadod_bd_2023': 14, 'vadod_ptsd_2023': 6, 'vadod_suicide_2024': 1}
+     ('aasm_hypersomnolence_2021', 'idiopathic_hypersomnia', 'narcolepsy') 1 SAME
+     ('canmat_isbd_2018', 'bipolar_depression', 'mania') 30 
+     ('nice_cg185', 'bipolar_depression', 'mania') 22 
+     ('nice_ng222', 'psychotic_depression', 'unipolar_depression') 1 
+     ('nice_ng71', 'daytime_sleepiness_in_parkinsons_disease', 'parkinsons_disease_motor') 7 
+     ('nice_ng71', 'daytime_sleepiness_in_parkinsons_disease', 'psychosis_in_parkinsons_disease') 9 
+     ('nice_ng71', 'parkinsons_disease_motor', 'psychosis_in_parkinsons_disease') 9 
+     ('nice_ng97', 'alzheimers_cognition', 'lewy_body_dementia_cognition') 2 
+     ('vadod_bd_2023', 'bipolar_depression', 'mania') 14 
+     ('vadod_ptsd_2023', 'ptsd', 'ptsd_nightmares') 6 
+     ('vadod_suicide_2024', 'mood_disorder_with_suicide_risk', 'schizophrenia_with_suicide_risk') 1 
+
+interaction/first_tier/missing: 2 contrasts; 2 guidelines; 2 pres pairs (2 p1 presentations); same-construct 1; conflicting 0
+   {'aasm_hypersomnolence_2021': 1, 'nice_cg185': 1}
+     ('aasm_hypersomnolence_2021', 'idiopathic_hypersomnia', 'narcolepsy') 1 SAME
+     ('nice_cg185', 'bipolar_depression', 'mania') 1 
+
+interaction/first_tier/below_every_listed: 95 contrasts; 9 guidelines; 9 pres pairs (8 p1 presentations); same-construct 2; conflicting 4
+   {'aasm_hypersomnolence_2021': 2, 'canmat_isbd_2018': 36, 'nice_cg185': 19, 'nice_ng222': 1, 'nice_ng71': 21, 'nice_ng97': 2, 'vadod_bd_2023': 6, 'vadod_ptsd_2023': 7, 'vadod_suicide_2024': 1}
+     ('aasm_hypersomnolence_2021', 'idiopathic_hypersomnia', 'narcolepsy') 2 SAME
+     ('canmat_isbd_2018', 'bipolar_depression', 'mania') 36 
+     ('nice_cg185', 'bipolar_depression', 'mania') 19 
+     ('nice_ng222', 'psychotic_depression', 'unipolar_depression') 1 
+     ('nice_ng71', 'daytime_sleepiness_in_parkinsons_disease', 'parkinsons_disease_motor') 7 
+     ('nice_ng71', 'daytime_sleepiness_in_parkinsons_disease', 'psychosis_in_parkinsons_disease') 7 
+     ('nice_ng71', 'parkinsons_disease_motor', 'psychosis_in_parkinsons_disease') 7 
+     ('nice_ng97', 'alzheimers_cognition', 'lewy_body_dementia_cognition') 2 
+     ('vadod_bd_2023', 'bipolar_depression', 'mania') 6 
+     ('vadod_ptsd_2023', 'ptsd', 'ptsd_nightmares') 7 
+     ('vadod_suicide_2024', 'mood_disorder_with_suicide_risk', 'schizophrenia_with_suicide_risk') 1 
+
+interaction/for_against/missing: 0 contrasts; 0 guidelines; 0 pres pairs (0 p1 presentations); same-construct 0; conflicting 0
+   {}
+
+interaction/for_against/below_every_listed: 101 contrasts; 9 guidelines; 9 pres pairs (8 p1 presentations); same-construct 2; conflicting 2
+   {'aasm_hypersomnolence_2021': 2, 'canmat_isbd_2018': 30, 'nice_cg185': 20, 'nice_ng222': 1, 'nice_ng71': 23, 'nice_ng97': 2, 'vadod_bd_2023': 16, 'vadod_ptsd_2023': 6, 'vadod_suicide_2024': 1}
+     ('aasm_hypersomnolence_2021', 'idiopathic_hypersomnia', 'narcolepsy') 2 SAME
+     ('canmat_isbd_2018', 'bipolar_depression', 'mania') 30 
+     ('nice_cg185', 'bipolar_depression', 'mania') 20 
+     ('nice_ng222', 'psychotic_depression', 'unipolar_depression') 1 
+     ('nice_ng71', 'daytime_sleepiness_in_parkinsons_disease', 'parkinsons_disease_motor') 7 
+     ('nice_ng71', 'daytime_sleepiness_in_parkinsons_disease', 'psychosis_in_parkinsons_disease') 8 
+     ('nice_ng71', 'parkinsons_disease_motor', 'psychosis_in_parkinsons_disease') 8 
+     ('nice_ng97', 'alzheimers_cognition', 'lewy_body_dementia_cognition') 2 
+     ('vadod_bd_2023', 'bipolar_depression', 'mania') 16 
+     ('vadod_ptsd_2023', 'ptsd', 'ptsd_nightmares') 6 
+     ('vadod_suicide_2024', 'mood_disorder_with_suicide_risk', 'schizophrenia_with_suicide_risk') 1 
+
+within_presentation/ordinal/missing: 41 contrasts; 11 guidelines; 10 pres pairs (10 p1 presentations); same-construct None; conflicting 2
+   {'aasm_hypersomnolence_2021': 3, 'bap_catatonia_2023': 1, 'canmat_isbd_2018': 4, 'nice_cg113': 2, 'nice_cg178': 1, 'nice_cg185': 13, 'nice_ng222': 1, 'nice_ng71': 3, 'vadod_bd_2023': 9, 'vadod_ptsd_2023': 3, 'vadod_scz_2023': 1}
+
+within_presentation/ordinal/below_every_listed: 176 contrasts; 13 guidelines; 18 pres pairs (18 p1 presentations); same-construct None; conflicting 3
+   {'aasm_hypersomnolence_2021': 5, 'bap_catatonia_2023': 1, 'canmat_isbd_2018': 58, 'nice_cg113': 2, 'nice_cg178': 1, 'nice_cg185': 41, 'nice_ng222': 2, 'nice_ng71': 17, 'nice_ng97': 4, 'vadod_bd_2023': 31, 'vadod_ptsd_2023': 11, 'vadod_scz_2023': 1, 'vadod_suicide_2024': 2}
+
+within_presentation/first_tier/missing: 39 contrasts; 11 guidelines; 10 pres pairs (10 p1 presentations); same-construct None; conflicting 2
+   {'aasm_hypersomnolence_2021': 3, 'bap_catatonia_2023': 1, 'canmat_isbd_2018': 4, 'nice_cg113': 2, 'nice_cg178': 1, 'nice_cg185': 12, 'nice_ng222': 1, 'nice_ng71': 2, 'vadod_bd_2023': 9, 'vadod_ptsd_2023': 3, 'vadod_scz_2023': 1}
+
+within_presentation/first_tier/below_every_listed: 135 contrasts; 13 guidelines; 18 pres pairs (18 p1 presentations); same-construct None; conflicting 2
+   {'aasm_hypersomnolence_2021': 4, 'bap_catatonia_2023': 1, 'canmat_isbd_2018': 52, 'nice_cg113': 2, 'nice_cg178': 1, 'nice_cg185': 28, 'nice_ng222': 2, 'nice_ng71': 12, 'nice_ng97': 4, 'vadod_bd_2023': 16, 'vadod_ptsd_2023': 10, 'vadod_scz_2023': 1, 'vadod_suicide_2024': 2}
+
+within_presentation/for_against/missing: 12 contrasts; 5 guidelines; 5 pres pairs (5 p1 presentations); same-construct None; conflicting 0
+   {'bap_catatonia_2023': 1, 'canmat_isbd_2018': 4, 'nice_cg113': 2, 'nice_ng71': 2, 'vadod_ptsd_2023': 3}
+
+within_presentation/for_against/below_every_listed: 147 contrasts; 11 guidelines; 15 pres pairs (15 p1 presentations); same-construct None; conflicting 1
+   {'aasm_hypersomnolence_2021': 2, 'bap_catatonia_2023': 1, 'canmat_isbd_2018': 58, 'nice_cg113': 2, 'nice_cg185': 28, 'nice_ng222': 1, 'nice_ng71': 16, 'nice_ng97': 4, 'vadod_bd_2023': 22, 'vadod_ptsd_2023': 11, 'vadod_suicide_2024': 2}
+(('joint', 'activation_fall'), ('joint', 'logit'), ('mean_link', 'activation_fall'), ('mean_link', 'logit'))

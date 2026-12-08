@@ -1,0 +1,6 @@
+HPA ids with no GTEx row under the HPA symbol and a GTEx row under the Ensembl id: 113 | of these GTEx brain max >= 1: 59 | >= 10: 33
+HPA ids with a GTEx row under both keys: 19593 | the two rows' brain max differ: 4 | and fall on different sides of 1: 1
+                symbol  hmax    g_sym     g_ens
+Gene                                           
+ENSG00000285053   TBCE   5.8  2.42667  0.827067
+HPA ids with a GTEx row under the symbol and none under the Ensembl id: 11

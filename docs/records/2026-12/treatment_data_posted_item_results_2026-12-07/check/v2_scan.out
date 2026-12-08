@@ -1,0 +1,118 @@
+246 hits; 125 trials; 86 trials not in G1's 41
+A | NCT00488319 | PANSS | 2 | 4 | 0 | 10 | Change From Open-label Baseline to Open-label Endpoint in the Positive and Negative Syndrome Scale for Schizop | paliperidone
+A | NCT01081769 | PANSS | 4 | 4 | 0 | 50 | Change From Baseline in PANSS Marder Factor Scores | paliperidone
+A | NCT01299389 | PANSS | 3 | 4 | 0 | 20 | Change From Baseline in PANSS Marder Subscale Scores at Week 13 or Early Discontinuation | paliperidone
+A | NCT01515423 | PANSS | 6 | 3 | 0 | 20 | Change From Baseline in Marder Factor Subscale Score at Week 48 | paliperidone
+A | NCT01541371 | PANSS | 2 | 4 | 0 | 20 | Change From Baseline in Positive and Negative Syndrome Scale (PANSS) Marder Subscale Scores at Week 12 | paliperidone
+A | NCT04512066 | PANSS | 1 | 4 | 0 | 40 | Change From Baseline in PANSS Factor Scores at Week 4 | risperidone
+B | NCT00397033 | PANSS | -1 | 4 | 0 | 11 | \banxiety; \bdepression; excitement; hostility | paliperidone
+B | NCT00412373 | PANSS | -1 | 4 | 0 | 11 | \banxiety; \bdepression; excitement; hostility | paliperidone
+B | NCT00764478 | PANSS | -1 | 4 | 0 | 9 | \banxiety; \bdepression; excitement; hostility | asenapine
+B | NCT00772005 | PANSS | -1 | 4 | 0 | 81 | \banxiety; \bdepression; excitement; hostility | armodafinil;modafinil
+B | NCT01098110 | PANSS | -1 | 4 | 0 | 10 | \banxiety; \bdepression; excitement; hostility | asenapine
+B | NCT01190254 | PANSS | -1 | 4 | 0 | 12 | \banxiety; \bdepression; excitement; hostility | asenapine
+B | NCT01393613 | PANSS | -1 | 4 | 0 | 10 | \banxiety; \bdepression; excitement; hostility | opc-34712
+B | NCT01396421 | PANSS | -1 | 4 | 0 | 11 | \banxiety; \bdepression; excitement; hostility | brexpiprazole;opc-34712
+B | NCT01397786 | PANSS | -1 | 4 | 0 | 10 | \banxiety; \bdepression; excitement; hostility | opc-34712
+B | NCT01617187 | PANSS | -1 | 4 | 0 | 12 | \banxiety; \bdepression; excitement; hostility | asenapine;olanzapine
+B | NCT01668797 | PANSS | -1 | 4 | 0 | 21 | \banxiety; \bdepression; excitement; hostility | brexpiprazole;opc-34712
+B | NCT01810380 | PANSS | -1 | 4 | 0 | 11 | \banxiety; \bdepression; excitement; hostility | brexpiprazole;quetiapine
+B | NCT02013622 | PANSS | -1 | 4 | 0 | 2 | abstract thinking; emotional withdrawal; social avoidance; social withdrawal | brexpiprazole;opc-34712
+C | NCT00530335 | HAMA | 5 | 0 | 0 | 1 | Change From Endpoint to Baseline in Hamilton Anxiety Rating Scale - 14 Items (HAMA) Total Score | atomoxetine
+C | NCT00619892 | HAMA | 1 | 0 | 0 | 3 | Change in Scores in Measurements of Depressive Symptoms (Hamilton Depression Rating Scale, HAM-D), Generalized | quetiapine
+C | NCT00962104 | HAMA | 9 | 0 | 0 | 1 | Change From Baseline in the Hamilton Anxiety Rating Scale-14 Items (HAMA-14) up to 10 Weeks | atomoxetine
+C | NCT00969618 | HAMA | 4 | 0 | 0 | 1 | Mean Change From Baseline to 48 Weeks Endpoint in Comorbid, Anxiety Symptoms, as Measured by Hamilton Anxiety  | atomoxetine
+C | NCT00043550 | HAMD | 0 | 0 | 0 | 3 | Hamilton Rating Scale for Depression-17 Item | sertraline;venlafaxine
+C | NCT00056472 | HAMD | 0 | 0 | 0 | 1 | Remission of Depression Hamilton Depression Scale (Ham-D) and Psychosis Schedule for Affective Disorders in Sc | olanzapine;sertraline
+C | NCT00135512 | HAMD | 2 | 0 | 0 | 2 | Change From Baseline in the Hamilton Depression Rating Scale (HAM-D; 17 Items) Total Score at Weeks 8 and 52 i | bupropion
+C | NCT00220701 | HAMD | 0 | 0 | 0 | 1 | Hamilton-Depression Rating Scale (HDRS-24 Items) | citalopram;escitalopram
+C | NCT00220701 | HAMD | 3 | 0 | 0 | 1 | Hamilton-Depression Rating Scale (HDRS-24 Items) | citalopram;escitalopram
+C | NCT00225251 | HAMD | 0 | 0 | 0 | 1 | Hamilton Depression Rating Scale, 24 Items (HDRS) | bupropion
+C | NCT00249444 | HAMD | 1 | 0 | 0 | 1 | Depression Score on Hamilton - Depression 25 Item | mirtazapine
+C | NCT00259272 | HAMD | 1 | 0 | 0 | 3 | Mean Change From Baseline to 6 Week and 24 Week Endpoints in the Hamilton 17-Items Depression Scale (HAMD-17)  | olanzapine
+C | NCT00266630 | HAMD | 6 | 0 | 0 | 1 | Number of Participants Who Experienced Switch to Symptomatic Depression as Measured by the Hamilton Depression | carbamazepine;divalproex;lithium;olanzap
+C | NCT00340379 | HAMD | 0 | 0 | 0 | 1 | 21 Item Hamilton Depression Rating Scale | haloperidol;sertraline;ziprasidone
+C | NCT00422162 | HAMD | 1 | 0 | 0 | 6 | Change in 6-Item Hamilton Depression Scale (HAMD-6) Total Scores From Baseline | duloxetine
+C | NCT00422162 | HAMD | 3 | 0 | 0 | 4 | Evaluation of Rescue Options Based on Changes in the Montgomery-Asberg Depression Rating Scale (MADRS) and the | duloxetine
+C | NCT00452543 | HAMD | 0 | 0 | 0 | 1 | Change in Mean Score on the Hamilton Rating Scale for Depression -- 17 Items (HAM-D-17) | citalopram;escitalopram
+C | NCT00519428 | HAMD | 1 | 0 | 0 | 1 | Remission: Persistent Hamilton Rating Scale for Depression, 17 Items (HAM-D 17) <= 7, With no HAM-D 17 >7 Thro | bupropion;citalopram;escitalopram
+C | NCT00530335 | HAMD | 4 | 0 | 0 | 1 | Change From Endpoint to Baseline in Hamilton Depression Rating Scale - 17 Items (HAMD-17) Total Score | atomoxetine
+C | NCT00581009 | HAMD | 0 | 0 | 0 | 3 | Total Score on the Hamilton Rating Score for Depression (HRSD) - 21 Item Version | divalproex;fluoxetine;lithium;paroxetine
+C | NCT00619892 | HAMD | 1 | 0 | 0 | 3 | Change in Scores in Measurements of Depressive Symptoms (Hamilton Depression Rating Scale, HAM-D), Generalized | quetiapine
+C | NCT00636818 | HAMD | 4 | 0 | 0 | 2 | Change From Baseline to 8 Week Endpoint in 17-Item Hamilton Depression Rating Scale (HAMD-17) | atomoxetine
+C | NCT00671853 | HAMD | 0 | 0 | 0 | 1 | Change in the 17 Item Hamilton Rating Scale for Depression (HAM-D-17) Score | quetiapine
+C | NCT00683592 | HAMD | 1 | 0 | 0 | 1 | Change From Baseline to Week 8 in the HAM-D 17 (17-Item Hamilton Rating Scale for Depression) Total Score | vilazodone
+C | NCT00696774 | HAMD | 1 | 0 | 0 | 2 | Percentage of Participants Meeting Criteria for Response on the 17-Item Hamilton Depression Rating Scale (HAMD | duloxetine
+C | NCT00707980 | HAMD | 5 | 0 | 0 | 13 | Change From Baseline in Hamilton Depression Scale-24 Item (HAM-D24) Total Score | lu aa21004;vortioxetine
+C | NCT00810069 | HAMD | 0 | 0 | 0 | 1 | Time to Confirmed Response by ≥ 50% Change From Baseline Reduction in the Hamilton Depression Rating Scale-17  | citalopram;duloxetine;escitalopram
+C | NCT00810069 | HAMD | 9 | 0 | 0 | 1 | Time to Confirmed Remission by a Hamilton Depression Rating Scale-17 Items (HAMD-17) Score of ≤ 7 That is Main | citalopram;duloxetine;escitalopram
+C | NCT00831415 | HAMD | 0 | 0 | 0 | 2 | Change From Baseline in Hamilton Psychiatric Scale for Depression-17 Item (HAM-D17) Score | desvenlafaxine
+C | NCT00866294 | HAMD | 0 | 0 | 0 | 1 | Adjusted Mean Change From Baseline in the Hamilton Depression Rating Scale (HAM-D; 17 Items) Total Score at We | paroxetine
+C | NCT00868374 | HAMD | 0 | 0 | 0 | 1 | Change in 17 Item Hamilton Rating Scale for Depression (HAM-D-17) | quetiapine
+C | NCT00887224 | HAMD | 3 | 0 | 0 | 10 | Change From Baseline in Hamilton Psychiatric Scale for Depression-17 Item (HAM-D17) Score in the Double-blind  | desvenlafaxine
+C | NCT00887224 | HAMD | 4 | 0 | 0 | 10 | Change From Baseline in Hamilton Psychiatric Scale for Depression-6 Item (HAM-D6) Score in the Double-blind Ph | desvenlafaxine
+C | NCT00887224 | HAMD | 5 | 0 | 0 | 1 | Number of Participants With Remission Based on Hamilton Psychiatric Scale for Depression-17 Item (HAM-D17) Sco | desvenlafaxine
+C | NCT00893789 | HAMD | 7 | 0 | 0 | 6 | Change From Baseline in the Total Score From the Self-Reported Hamilton Depression Rating Scale, 6 Item Versio | armodafinil;modafinil
+C | NCT00951483 | HAMD | 1 | 0 | 0 | 1 | Change in Hamilton Rating Scale for Depression With Seven Items (HAM-D-7) | quetiapine
+C | NCT00951483 | HAMD | 2 | 0 | 0 | 1 | Change in Hamilton Rating Scale for Depression With 17 Items (HAM-D-17) | quetiapine
+C | NCT00951483 | HAMD | 3 | 0 | 0 | 1 | Change in Hamilton Rating Scale for Depression With 21 Items (HAMD-21) | quetiapine
+C | NCT00960986 | HAMD | 4 | 0 | 0 | 2 | Mean Change From Baseline to 1-Week and 8-Week Endpoints in 17-Item Hamilton Depression Rating Scale (HAMD-17) | duloxetine
+C | NCT00960986 | HAMD | 5 | 0 | 0 | 2 | Mean Change From Baseline to 1-Week and 8-Week Endpoints in 17-Item Hamilton Depression Rating Scale (HAMD-17) | duloxetine
+C | NCT00960986 | HAMD | 6 | 0 | 0 | 2 | Mean Change From Baseline to 1-Week and 8-Week Endpoints in 17-Item Hamilton Depression Rating Scale (HAMD-17) | duloxetine
+C | NCT00960986 | HAMD | 7 | 0 | 0 | 2 | Mean Change From Baseline to 1-Week and 8-Week Endpoints in 17-Item Hamilton Depression Rating Scale (HAMD-17) | duloxetine
+C | NCT00960986 | HAMD | 8 | 0 | 0 | 2 | Mean Change From Baseline to 1-Week and 8-Week Endpoints in 17-Item Hamilton Depression Rating Scale (HAMD-17) | duloxetine
+C | NCT00960986 | HAMD | 9 | 0 | 0 | 2 | Mean Change From Baseline to 1-Week and 8-Week Endpoints in 17-Item Hamilton Depression Rating Scale (HAMD-17) | duloxetine
+C | NCT00962104 | HAMD | 10 | 0 | 0 | 1 | Change From Baseline in the Hamilton Depression Rating Scale-17 Items (HAMD-17 Total) up to 10 Weeks | atomoxetine
+C | NCT00969618 | HAMD | 7 | 0 | 0 | 1 | Mean Change From Baseline to 48 Weeks Endpoint in Comorbid, Depressive Symptoms, as Measured by Hamilton Depre | atomoxetine
+C | NCT00983437 | HAMD | 14 | 0 | 0 | 8 | Change From Baseline in the Total Score From the Self-Reported Hamilton Depression Rating Scale, 6 Item Versio | armodafinil;modafinil
+C | NCT00986479 | HAMD | 5 | 0 | 0 | 8 | Hamilton Depression Rating Scale-17 Item (HDRS) Total Score | azd6765;lanicemine
+C | NCT01051466 | HAMD | 8 | 0 | 0 | 2 | 17-Item Hamilton Depression Rating Scale (HAMD17) | duloxetine
+C | NCT01051466 | HAMD | 9 | 0 | 0 | 1 | Percentage of Participants With 17-Item Hamilton Depression Rating Scale (HAMD17) Response | duloxetine
+C | NCT01051466 | HAMD | 10 | 0 | 0 | 1 | Percentage of Participants With 17-Item Hamilton Depression Rating Scale (HAMD17) Remission | duloxetine
+C | NCT01153347 | HAMD | 6 | 0 | 0 | 1 | Change in Depressive Symptoms From Randomization (Week 8) to End of Treatment (Week 16) as Measured by Hamilto | tc-5214
+C | NCT01157078 | HAMD | 6 | 0 | 0 | 1 | Change in Depressive Symptoms From Randomization (Week 8) to End of Treatment (Week 16) as Measured by Hamilto | tc-5214
+C | NCT01180400 | HAMD | 6 | 0 | 0 | 1 | Change in Depressive Symptoms From Randomization (Week 8) to End of Treatment (Week 16) as Measured by Hamilto | tc-5214
+C | NCT01197508 | HAMD | 6 | 0 | 0 | 1 | Change in Depressive Symptoms From Randomization (Week 8) to End of Treatment (Week 16) as Measured by Hamilto | tc-5214
+C | NCT01360632 | HAMD | 12 | 0 | 0 | 1 | Mean Change From End of Phase A (Week 8 Visit) to End of Phase B (Week 14 Visit) Hamilton Depression Scale 17  | brexpiprazole;opc-34712
+C | NCT01430455 | HAMD | 0 | 0 | 0 | 2 | 29 Item Hamilton Rating Scale for Depression (HamD29) | tranylcypromine
+C | NCT01545843 | HAMD | 0 | 0 | 0 | 1 | Hamilton Rating Scale for Depression-17 Item Minus Sleep Items | fluoxetine
+C | NCT01582945 | HAMD | 0 | 0 | 0 | 1 | Response to Ketamine as Measured by Hamilton Depression Rating Scale -28 Items (HAMD28) | ketamine
+C | NCT01808612 | HAMD | 0 | 0 | 0 | 1 | Mean Change From Baseline to 6-Week Endpoint on the 21-Item Hamilton Depression Rating Scale (HAMD21) Total Sc | fluoxetine
+C | NCT01808651 | HAMD | 2 | 0 | 0 | 1 | Mean Change From Baseline to Week 52 on the 21-Item Hamilton Depression Rating Scale (HAMD21) Total Score | fluoxetine
+C | NCT01811147 | HAMD | 0 | 0 | 0 | 1 | HAM-D 17 Item: Hamilton Depression Rating Scale | bupropion
+C | NCT01920555 | HAMD | 0 | 0 | 0 | 3 | Hamilton Rating Scale for Depression - 6 Items | ketamine
+C | NCT02757521 | HAMD | 1 | 0 | 0 | 0 | Hamilton Depression Rating Scale-17 Item (Ham-D17) | nitrous
+C | NCT03283670 | HAMD | 0 | 0 | 0 | 2 | Change in Depression Symptoms Measured by the Hamilton Depression Rating Scale- 21 Items | nitrous
+C | NCT03482882 | HAMD | 0 | 0 | 0 | 2 | Change From Baseline to Week 8 in HAMD-17 (Hamilton Depression Scale -17 Items) Total Score | pimavanserin
+C | NCT03692910 | HAMD | 4 | 0 | 0 | 0 | Part B: Change From Baseline in the 17-Item Hamilton Depression Rating Scale (HAM-D) Total Score | sage-217;zuranolone
+C | NCT03692910 | HAMD | 5 | 0 | 0 | 2 | Part A: Change From Baseline in the 17-Item HAM-D Total Score at Day 15 | sage-217;zuranolone
+C | NCT03737474 | HAMD | 4 | 0 | 0 | 1 | Mean Changes From Baseline in Hamiliton Depression Rating Scale(HAM-D) Item Total Scores at Week 52(LOCF) | brexpiprazole
+C | NCT03812588 | HAMD | 0 | 0 | 0 | 1 | Change From Baseline Hamilton Rating Scale for Depression 24-Item Scale to Study Completion (8 Weeks) | citalopram;escitalopram
+C | NCT03968159 | HAMD | 0 | 0 | 0 | 1 | Change From Baseline to Week 5 in Hamilton Depression Scale (17 Items) (HAMD-17) Total Score | pimavanserin
+C | NCT04007367 | HAMD | 2 | 0 | 0 | 0 | Change From Baseline in the 17-Item HAM-D Total Score at the End of Each 14-Day Treatment Period in the DB Pha | sage-217;zuranolone
+C | NCT00422162 | MADRS | 3 | 0 | 0 | 4 | Evaluation of Rescue Options Based on Changes in the Montgomery-Asberg Depression Rating Scale (MADRS) and the | duloxetine
+C | NCT04513912 | MADRS | 5 | 0 | 0 | 1 | Change From Baseline to Week 26 in the MADRS Without Sleep Item (MADRS-WOSI) Total Score | quetiapine;seltorexant
+C | NCT04532749 | MADRS | 1 | 0 | 0 | 1 | Change From Baseline to Day 43 in the MADRS Without Sleep Item (MADRS-WOSI) Total Score | seltorexant
+C | NCT04533529 | MADRS | 16 | 0 | 0 | 1 | DB Treatment Phase: Change From Baseline to Day 43 in the MADRS Without Sleep Item (MADRS-WOSI) Total Score- E | seltorexant
+C | NCT02013622 | PANSS | 1 | 0 | 0 | 1 | Mean Change From Baseline to Week 16 Scores of the Following Negative Scale Items: Active Social Avoidance, Em | brexpiprazole;opc-34712
+C | NCT05662306 | PANSS | 0 | 0 | 0 | 1 | The Percentage of Participants Who Develop Sustained Remission of Symptoms of Schizophrenia as Measured as Hav | aripiprazole
+C | NCT00481195 | QIDS | 20 | 0 | 0 | 1 | Change From Baseline to Endpoint (Week 8 or Last Observation After Baseline) in the Quick Inventory of Depress | armodafinil;modafinil
+C | NCT00481195 | QIDS | 21 | 0 | 0 | 1 | Change From Baseline to Week 1 in the Quick Inventory of Depressive Symptomatology - 16 Items (QIDS-SR16) | armodafinil;modafinil
+C | NCT00481195 | QIDS | 22 | 0 | 0 | 1 | Change From Baseline to Week 2 in the Quick Inventory of Depressive Symptomatology - 16 Items (QIDS-SR16) | armodafinil;modafinil
+C | NCT00481195 | QIDS | 23 | 0 | 0 | 1 | Change From Baseline to Week 3 in the Quick Inventory of Depressive Symptomatology - 16 Items (QIDS-SR16) | armodafinil;modafinil
+C | NCT00481195 | QIDS | 24 | 0 | 0 | 1 | Change From Baseline to Week 4 in the Quick Inventory of Depressive Symptomatology - 16 Items (QIDS-SR16) | armodafinil;modafinil
+C | NCT00481195 | QIDS | 25 | 0 | 0 | 1 | Change From Baseline to Week 6 in the Quick Inventory of Depressive Symptomatology - 16 Items (QIDS-SR16) | armodafinil;modafinil
+C | NCT00481195 | QIDS | 26 | 0 | 0 | 1 | Change From Baseline to Week 8 in the Quick Inventory of Depressive Symptomatology - 16 Items (QIDS-SR16) | armodafinil;modafinil
+C | NCT00705003 | QIDS | 3 | 0 | 0 | 1 | The Change From Baseline in the Quick Inventory of Depressive Symptomatology - 16 Item Self-Report (QIDS-SR16) | buspirone
+C | NCT00735670 | QIDS | 0 | 0 | 0 | 1 | 16-Item Quick Inventory of Depressive Symptomatology - Self Report (QIDS-SR16) | venlafaxine
+C | NCT00795821 | QIDS | 6 | 0 | 0 | 1 | Mean Change From Baseline in the 16-Item Quick Inventory of Depressive Symptomatology-Self Rated (QIDS-SR16) a | ly2216684
+C | NCT00795821 | QIDS | 7 | 0 | 0 | 1 | Mean Change From Baseline (Week 10) in the 16-Item Quick Inventory of Depressive Symptomatology-Self Rated (QI | ly2216684
+C | NCT00810069 | QIDS | 2 | 0 | 0 | 1 | Time to Confirmed Response as Defined by ≥ 50% Reduction From Baseline Reduction in the 16-Item Quick Inventor | citalopram;duloxetine;escitalopram
+C | NCT00810069 | QIDS | 3 | 0 | 0 | 1 | Time to Confirmed Remission as Defined by a 16-Item Quick Inventory of Depressive Symptomatology Self Report ( | citalopram;duloxetine;escitalopram
+C | NCT01072630 | QIDS | 4 | 0 | 0 | 7 | Change From Baseline to Different Treatment Weeks in the Total Score From the 16-Item Quick Inventory of Depre | armodafinil;modafinil
+C | NCT01072929 | QIDS | 4 | 0 | 0 | 7 | Change From Baseline to Different Treatment Weeks in the Total Score From the 16-Item Quick Inventory of Depre | armodafinil;modafinil
+C | NCT01115699 | QIDS | 1 | 0 | 0 | 0 | Change in Quick Inventory of Depressive Symptoms - Clinician Rating 16 Item (QIDS-C16) | citalopram;escitalopram
+C | NCT01121536 | QIDS | 11 | 0 | 0 | 6 | Change From Baseline to Week 1 and Months 1, 2, 4, 6 and Endpoint in the Total Score From the 16-Item Quick In | armodafinil;modafinil
+C | NCT01305408 | QIDS | 4 | 0 | 0 | 7 | Change From Baseline to Different Treatment Weeks in the Total Score From the 16-Item Quick Inventory of Depre | armodafinil;modafinil
+C | NCT02082392 | QIDS | 6 | 0 | 0 | 0 | Quick Inventory of Depressive Symptoms-Self Report (QIDS-SR) 16 Item Scale | citalopram;escitalopram
+G1 trials not re-found: {'NCT00844194', 'NCT01667926'}

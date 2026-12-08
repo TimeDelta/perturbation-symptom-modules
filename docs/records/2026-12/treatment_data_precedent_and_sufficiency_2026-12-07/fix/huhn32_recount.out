@@ -1,0 +1,50 @@
+CONTEXT: 'lts with acute symptoms of schizophrenia or related disorders (such as schizophreniform or schizoaffective disorders). We excluded studies in patients with treatment resistance, first episode, predominant negative or depressive symptoms, concomitant medical illnesses, and relapse-prevention studies.We included all second-generation (atypical) antipsychotics available in Europe or the USA, placebo and a selection of first-generation (typical or conventional) antipsychotics (benperidol, chlorpromazine, clopenthixol [cis-isomer and trans-isomer], flupentixol, fluphenazine, haloperidol, levomepromazine, loxapine, molindone, penfluridol, perazine, perphenazine, pimozide, sulpiride, thioridazine, thiotixene, trifluoperazine, and zuclopenthixol [cis-isomer]) guided by a survey of 50 international schizophrenia experts.9 We excluded intramuscular formulations because they are primarily used for relapse prevention (long-acting) or emergency use (short-acting). We included all flexible-dose studies becaus'
+
+CONTEXT: 'r of trials reporting the outcome (percentage of sample). nT=total number of participants available for the respective outcome (percentage of sample). SMD=standardised mean difference. CrI=credible interval. RR=risk ratio. AMI=amisulpride. ARI=aripiprazole. ASE=asenapine. BRE=brexpiprazole. CAR=cariprazine. CLO=clozapine. CPX=clopenthixol. CPZ=chlorpromazine. FLU=fluphenazine. FPX=flupentixol. HAL=haloperidol. ILO=iloperidone. LEV=levomepromazine. LOX=loxapine. LUR=lurasidone. MOL=molindone. OLA=olanzapine. PAL=paliperidone. PBO=placebo. PEN=penfluridol. PERA=perazine. PERPH=perphenazine. PIM=pimozide. QUE=quetiapine. RIS=risperidone. SER=sertindole. SUL=sulpiride. THIOR=thioridazine. THIOT=thiotixene. TRIFLU=trifluoperazine. ZIP=ziprasidone. ZOT=zotepine. ZUC=zuclopenthixol.Figure 3Change in overall symptoms league tableAntipsychotics are reported in order of surface under the curve cumulative ranking. Results of the network meta-analysis are presented in the left lower half and results from pa'
+
+CONTEXT: 'dard mean differences lower than 0 favour the column-defining treatment and in the upper right half, those lower than 0 favour the row-defining treatment. Cells in bold print indicate significant results. NA=not available. AMI=amisulpride. ARI=aripiprazole. ASE=asenapine. BRE=brexpiprazole. CAR=cariprazine. CLO=clozapine. CPX=clopenthixol. CPZ=chlorpromazine. FLU=fluphenazine. FPX=flupentixol. HAL=haloperidol. ILO=iloperidone. LEV=levomepromazine. LOX=loxapine. LUR=lurasidone. MOL=molindone. OLA=olanzapine. PAL=paliperidone. PBO=placebo. PEN=penfluridol. PERA=perazine. PERPH=perphenazine. PIM=pimozide. QUE=quetiapine. RIS=risperidone. SER=sertindole. SUL=sulpiride. THIOR=thioridazine. THIOT=thiotixene. TRIFLU=trifluoperazine. ZIP=ziprasidone. ZOT=zotepine. ZUC=zuclopenthixol.Secondary efficacy outcomes were reported less frequently especially for older drugs including clozapine (appendix pp 200–21). 117 studies (29%) with 31\u2008179 participants (58%) presented results usable for reduction of positi'
+
+CONTEXT: 'NT=total number of trials reporting the outcome (percentage of sample). nT=total number of participants available for the respective outcome (percentage of sample). MD=Mean difference. CrI=credible interval. RR=risk ratio. AMI=amisulpride. ARI=aripiprazole. ASE=asenapine. BRE=brexpiprazole. CAR=cariprazine. CLO=clozapine. CPX=clopenthixol. CPZ=chlorpromazine. FLU=fluphenazine. FPX=flupentixol. HAL=haloperidol. ILO=iloperidone. LEV=levomepromazine. LOX=loxapine. LUR=lurasidone. MOL=molindone. OLA=olanzapine. PAL=paliperidone. PBO=placebo. PEN=penfluridol. PERA=perazine. PERPH=perphenazine. PIM=pimozide. QUE=quetiapine. RIS=risperidone. SER=sertindole. SUL=sulpiride. THIOR=thioridazine. THIOT=thiotixene. TRIFLU=trifluoperazine. ZIP=ziprasidone. ZOT=zotepine. ZUC=zuclopenthixol. *Results for clozapine and zotepine might be statistical artifacts caused by two small outlier studies.136 studies (34%) with 24\u2008911 (47%) participants reported use of antiparkinson medication. Risk ratios for the 21 (66%) '
+
+32 names; each in the article text: all present
+amisulpride      CID100002159 amisulpride already_admitted=True verdict=target only, no measured Kp,uu,brain
+aripiprazole     CID100060795 aripiprazole already_admitted=True verdict=admitted
+asenapine        CID100156326 asenapine already_admitted=True verdict=target only, no measured Kp,uu,brain
+brexpiprazole    RXCUI:1658314 brexpiprazole already_admitted=True verdict=target only, no measured Kp,uu,brain
+cariprazine      RXCUI:1667655 cariprazine already_admitted=True verdict=target only, no measured Kp,uu,brain
+chlorpromazine   CID100002726 chlorpromazine already_admitted=True verdict=admitted
+clopenthixol     ABSENT
+clozapine        CID100002818 clozapine already_admitted=True verdict=admitted
+flupentixol      ABSENT
+fluphenazine     CID100003372 fluphenazine already_admitted=True verdict=admitted; CID100003388 fluphenazine already_admitted=False verdict=target only, no measured Kp,uu,brain
+haloperidol      CID100003559 haloperidol already_admitted=True verdict=admitted
+iloperidone      CID100071360 iloperidone already_admitted=True verdict=target only, no measured Kp,uu,brain
+levomepromazine  ABSENT
+loxapine         CID100003964 loxapine already_admitted=True verdict=admitted
+lurasidone       CID100213046 lurasidone already_admitted=True verdict=target only, no measured Kp,uu,brain
+molindone        CID100023897 molindone already_admitted=True verdict=target only, no measured Kp,uu,brain
+olanzapine       CID100004585 olanzapine already_admitted=True verdict=admitted
+paliperidone     CID100115237 paliperidone already_admitted=True verdict=admitted
+penfluridol      ABSENT
+perazine         ABSENT
+perphenazine     CID100004748 perphenazine already_admitted=True verdict=admitted
+pimozide         CID100016362 pimozide already_admitted=True verdict=target only, no measured Kp,uu,brain
+quetiapine       CID100005002 quetiapine already_admitted=True verdict=admitted
+risperidone      CID100005073 risperidone already_admitted=True verdict=admitted
+sertindole       ABSENT
+sulpiride        RXCUI:10239 sulpiride already_admitted=True verdict=below the Kp,uu,brain threshold
+thioridazine     CID100005452 thioridazine already_admitted=True verdict=admitted
+thiotixene       CID100005454 thiothixene already_admitted=True verdict=admitted
+trifluoperazine  CID100005566 trifluoperazine already_admitted=True verdict=admitted
+ziprasidone      CID100060853 ziprasidone already_admitted=True verdict=admitted
+zotepine         ABSENT
+zuclopenthixol   ABSENT
+listed under the paper's spelling: 23 | under another spelling: 1 | with a row already_admitted True: 24
+absent: clopenthixol near: ['cyclopentolate']
+absent: flupentixol near: []
+absent: levomepromazine near: []
+absent: penfluridol near: []
+absent: perazine near: ['trifluoperazine', 'prochlorperazine']
+absent: sertindole near: []
+absent: zotepine near: []
+absent: zuclopenthixol near: []

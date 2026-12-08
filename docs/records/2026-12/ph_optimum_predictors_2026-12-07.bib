@@ -1,0 +1,378 @@
+% New docs/references.bib entries for docs/records/2026-12/ph_optimum_predictors_2026-12-07.md
+% (decision 9.135; built on Fable 5.2 on 7 December 2026). None of these 27 works was in docs/references.bib at
+% f79c98c4 (searched by DOI, PMID, title words and first author), so no existing key is reused.
+% SEVEN KEYS ARE ALSO STAGED, for the same works, by ph_optimum_compartment_tracking_2026-12-07.bib of the same day:
+% gado2025machine, zaretckii2024approaching, qiu2026response, talley2010ph, chan2009evidence, butor1995colocalization,
+% golyshina2006ph. The keys are the same on purpose. The landing commit keeps ONE entry per key and merges the two
+% notes, because each note says what its own record held (this record read zaretckii2024approaching and
+% qiu2026response in full; the sibling read chan2009evidence in full).
+% 21 works are held by PubMed (fields from the PubMed record, PubMed connector, confirmed against the Europe PMC core
+% record read with experiments/read_public_page.py, 7 December 2026; saved in records_1207/bib_pages_C/). Four are not
+% in PubMed (fields from Crossref confirmed against OpenAlex). Two are recent preprints, marked for follow-up.
+% Quotations in the notes write the sources' symbols in plain characters, as the record does: "~" for the tilde
+% operator, "+-" for the plus-minus sign, ">=" and "<=" (not spot-checked) for the inequality signs.
+% Of undetermined peer review and never cited alone: zhou2026caution, qiu2026response, zhou2026leveraging,
+% yan2019predicting, song2026asphopt, wang2025deepph.
+% 8 December 2026: for six of the seven shared keys above, and for sinharoy2026predicting (shared with
+% ph_optimum_isozymes_and_brenda_2026-12-07.bib), the entry below is the settled one, identical in every draft that
+% holds the key (butor1995colocalization, chan2009evidence, gado2025machine, sinharoy2026predicting, talley2010ph,
+% zaretckii2024approaching): fields as PubMed and Europe PMC give them (Crossref and OpenAlex for gado2025machine),
+% re-read 8 December 2026, written in the form of commit 8ad304c (journal names with capitals, sentence-case titles
+% with braces, a full stop after each initial, LaTeX accents), the drafts' notes merged; these six notes keep the
+% sources' own symbols where they quote. qiu2026response and golyshina2006ph differ from their twins in the note only
+% and are unchanged. See the corrections section of ph_optimum_isozymes_and_brenda_2026-12-07.md.
+% 8 December 2026, later (the pass that applied the recheck of the predictors record, B3 and its fifth minor point):
+% dated additions to five notes, each marked "ADDED 8 December 2026" inside the note, so that no note states what the
+% record has since corrected: qiu2025seq2topt and zhang2025deep (code licences read, C-2), zhou2026caution (text saved
+% and the inequality signs confirmed, C-3; so "(not spot-checked)" above no longer holds for that letter),
+% sinharoy2026predicting (the licences of its data deposit, C-2) and gado2025machine (the accepted manuscript saved
+% from OSTI; the headline quotation corrected to the manuscript's wording). The last two are shared entries: the same
+% text was written into ph_optimum_isozymes_and_brenda_2026-12-07.bib (both) and
+% ph_optimum_compartment_tracking_2026-12-07.bib (gado2025machine), so each is still identical in every draft that
+% holds it. No field of any entry is changed.
+
+@article{gado2025machine,
+  author  = {Gado, Japheth E. and Knotts, Matthew and Shaw, Ada Y. and Marks, Debora and Gauthier, Nicholas P. and Sander, Chris and Beckham, Gregg T.},
+  title   = {Machine learning prediction of enzyme optimum {pH}},
+  journal = {Nature Machine Intelligence},
+  year    = {2025},
+  volume  = {7},
+  number  = {5},
+  pages   = {716--729},
+  doi     = {10.1038/s42256-025-01026-6},
+  note    = {EpHod. Not in PubMed (DOI search, 7 December 2026) and not in Europe PMC (DOI search, hitCount 0, 7 December 2026); fields from Crossref (type journal-article, published 29 April 2025, relation has-preprint 10.1101/2023.06.22.544776), confirmed against OpenAlex (W4409952824, which prints two authors as "Debora Susan Marks" and "Nicholas Paul Gauthier"), both read 7 December 2026 by each of three records' steps and again on 8 December 2026 when the three drafts of this entry were settled into one (saved c23a0d9c2392f180.txt and 00a94118f2d2f098.txt); neither index carries an abstract. Peer-reviewed journal article. HELD, for the predictors record: the full text as Consensus serves it (70,100 characters), read on Fable on 7 December 2026 by a research pass and again by its check; that text is three layers (a revised author manuscript, a short typeset block of the version of record, and the bioRxiv preprint of 22 June 2023), nearly every quotation used is in the first layer, and it is NOT confirmed that the typeset article words each sentence identically; the publisher's page and the supplementary figures were not read, and the text could not be saved to disk. For the compartment-tracking record and the isozymes record: the abstract and excerpts of the Methods as Consensus searches returned them on 7 December 2026, which the tool does not save and which are not confirmed against the publisher. The isozymes record quotes: "Enzyme optimum pH data were retrieved from BRENDA for 49,227 entries on May 25, 2022. Protein sequences could be downloaded from UniProt for 11,174 of these entries. Multiple pHopt entries for the same sequence were replaced with the average value, if the range was less than 1.0 pH unit, or else the sequence was discarded"; "those entries in the testing set that were annotated as "assay at" in BRENDA were removed to form a smaller "clean" testing set of 993 sequences" (of 1,971). Trained on 9,855 BRENDA enzymes (retrieved 25 May 2022), random 20\% test set of 1,971; headline "a root mean squared error (RMSE) of 1.25 pH units on the held-out test set" (the accepted manuscript's wording; this note read "RMSE of 1.25 pH units" until 8 December 2026) is sample-weighted, plain RMSE on the same set 0.895 as later papers report it. Nothing in what was read relates optima to compartments. Code MIT (LICENSE, github.com/beckham-lab/EpHod, commit e823cd2f); data and weights "Creative Commons Attribution 4.0 International" on both Zenodo versions (10.5281/zenodo.8011249 and v2, 10.5281/zenodo.14252615). Its released code truncates sequences longer than 1,022 residues. The bioRxiv version (posted 22 June 2023; Europe PMC PPR679815; the open copy OpenAlex points to) is superseded by this article and is not cited. Statements carried from the three drafts were not re-read on 8 December 2026. Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda, ph\_optimum\_predictors). ADDED 8 December 2026 (the recheck of the predictors record and the pass that applied it): the authors' peer-reviewed accepted manuscript is now HELD AS A SAVED COPY, served by OSTI, the US Department of Energy's repository (www.osti.gov/servlets/purl/2566783; OSTI ID 2566783, "article\_type":"Accepted Manuscript"; read with experiments/read\_public\_page.py at 07:43 and 08:00 UTC, SHA-256 9abd662474c52cc8ee9b3246f486130b2bc1cbd127d0c59cac2a6b40a6212350, saved in the predictors record's pages folder). Each of its pages says "Pursuant to the DOE Public Access Plan, this document represents the authors' peer-reviewed, accepted manuscript." Eleven of the predictors record's twelve quotations are in it word for word, as are the two quoted above for the isozymes record (the manuscript has a reference number after "2022." and after "entries."); a twelfth, which the predictors record had read in the Consensus text only ("this is largely dominated by the abundant neutral pHopt values in the data"), is NOT in it and is no longer used. The manuscript states no reuse licence (its only licence wording is the US Government's retained licence). The typeset wording is still NOT confirmed (the publisher's page is closed to automated readers by its robots file), and the Consensus text itself is still not saved.}
+}
+
+@article{zaretckii2024approaching,
+  author  = {Zaretckii, Mark and Buslaev, Pavel and Kozlovskii, Igor and Morozov, Alexander and Popov, Petr},
+  title   = {Approaching optimal {pH} enzyme prediction with large language models},
+  journal = {ACS Synthetic Biology},
+  year    = {2024},
+  volume  = {13},
+  number  = {9},
+  pages   = {3013--3021},
+  doi     = {10.1021/acssynbio.4c00465},
+  pmid    = {39197156},
+  pmcid   = {PMC11421216},
+  note    = {OphPred. FULL TEXT read on Fable on 7 December 2026 as Europe PMC's full-text XML of PMC11421216 (experiments/read\_public\_page.py) by the research pass of the predictors record and its check, and through the PubMed connector by the check of the isozymes record; the compartment-tracking record of the same day used the abstract only and rests no claim on it. Peer-reviewed journal article. Licence, read on 8 December 2026 in the licence element of Europe PMC's full-text XML (saved 69699124f63a983f.txt): "Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/)." Found in that XML on 8 December 2026: "the mean absolute error of ∼0.7 for random and homology splits"; "5586 (56\%) out of 10 031 sequences fall into the [6.0,8.0] pH range. As a consequence, a naive model that predicts 7.3 pH (the median value) for any protein sequence demonstrates a mean absolute error of ∼0.9"; BRENDA holds "the protein name, EC number,[30] organism information, and, in rare cases, the UniProt accession identifier" (the "[30]" is the reference marker as the connector's text writes it; the XML carries it as a superscript). As the predictors record's draft entry recorded it (not re-read on 8 December 2026): BRENDA, about 3,000 (November 2021) and about 10,000 (March 2023) proteins; random, homology, PFAM and EC splits; about 0.9 +- 0.4 on held-out PFAM families, 1.1 on hydrolases when trained without them; growth pH and enzyme optimum: Pearson -0.17 over 364 proteins. Code licence PolyForm Noncommercial 1.0.0 (README, github.com/i-Molecule/optimalPh, commit e838ee46). Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda, ph\_optimum\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved 6a6639e98f5ef3b9.txt). PubMed and Europe PMC print the title with capitalised words ("Approaching Optimal pH Enzyme Prediction with Large Language Models") and the journal as "ACS synthetic biology".}
+}
+
+@article{qiu2025seq2topt,
+  author  = {Qiu, Sizhe and Hu, Bozhen and Zhao, Jing and Xu, Weiren and Yang, Aidong},
+  title   = {Seq2Topt: a sequence-based deep learning predictor of enzyme optimal temperature},
+  journal = {Briefings in bioinformatics},
+  year    = {2025},
+  volume  = {26},
+  number  = {2},
+  pages   = {bbaf114},
+  doi     = {10.1093/bib/bbaf114},
+  pmid    = {40079266},
+  pmcid   = {PMC11904407},
+  note    = {Holds Seq2pHopt, the pH-optimum model built on the same architecture. FULL TEXT read on Fable on 7 December 2026 as Europe PMC's full-text XML of PMC11904407, by a research pass and again by its check. Peer-reviewed journal article. Trained and tested on the EpHod splits (7,124/760/1,971): "Seq2pHopt (RMSE = 0.88, MAE = 0.64, and R2 = 0.42)" (a figure caption). Code licence NOT verified (the clone of github.com/SizheQiu/Seq2Topt timed out). [ADDED 8 December 2026, correction C-2 of the predictors record: since verified. The repository was cloned on 8 December 2026 and its LICENSE file at commit 47536787 opens "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007": the code is GPL-3.0. A copy of the file is in the record's pages folder.] PubMed prints no page; Europe PMC gives the article number bbaf114. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{zhang2025deep,
+  author  = {Zhang, Liang and Luo, Kuan and Zhou, Ziyi and Yu, Yuanxi and Jiang, Fan and Wu, Banghao and Li, Mingchen and Hong, Liang},
+  title   = {A Deep Retrieval-Enhanced Meta-Learning Framework for Enzyme Optimum pH Prediction},
+  journal = {Journal of chemical information and modeling},
+  year    = {2025},
+  volume  = {65},
+  number  = {7},
+  pages   = {3761--3770},
+  doi     = {10.1021/acs.jcim.4c02291},
+  pmid    = {40127128},
+  pmcid   = {PMC12005191},
+  note    = {Venus-DREAM. FULL TEXT read on Fable on 7 December 2026 as Europe PMC's full-text XML of PMC12005191, by a research pass and again by its check. Peer-reviewed journal article. On the EpHod test set (its Table 1): Venus-DREAM RMSE 0.809, MAE 0.578, R2 0.509; EpHod 0.895, 0.657, 0.399; a plain five-nearest-neighbour average in embedding space RMSE 0.872, which beats EpHod on this random split. "in highly alkaline conditions (pH > 9) where only 153 training samples are available, EpHod shows slightly better performance (MAE: 1.492 vs 1.601 +- 0.022)". Code licence not read. [ADDED 8 December 2026, correction C-2 of the predictors record: since read. github.com/zhangliang-sys/Venus-DREAM, cloned on 8 December 2026 at commit 6ca05cf3, holds no licence file of its own (the only one among its 42 tracked files is the bundled baseline/EpHod/LICENSE); its README says "This project is licensed under the MIT License - see the LICENSE file for details." So the code is MIT by the README's statement only, which is recorded as such and not as a verified licence. Copies of the README and of the file list are in the record's pages folder.] Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{qiu2025deep,
+  author  = {Qiu, Sizhe and Wang, Nan-Kai and Lu, Yishun and Gong, Jin-Song and Shi, Jin-Song and Yang, Aidong},
+  title   = {Deep Learning-Based Prediction of Enzyme Optimal pH and Design of Point Mutations to Improve Acid Resistance},
+  journal = {ACS synthetic biology},
+  year    = {2025},
+  volume  = {14},
+  number  = {12},
+  pages   = {4897--4906},
+  doi     = {10.1021/acssynbio.5c00679},
+  pmid    = {41269167},
+  pmcid   = {PMC12723737},
+  note    = {CatOpt. FULL TEXT read on Fable on 7 December 2026 as Europe PMC's full-text XML of PMC12723737, by a research pass and again by its check. Peer-reviewed journal article. On the EpHod test set: "EpHod (R2 = 0.399, RMSE = 0.895), Seq2pHopt (R2 = 0.417, RMSE = 0.881), OphPred (R2 = 0.457, RMSE = 0.85), and CatOpt (R2 = 0.479, RMSE = 0.833)" (a figure caption). CAUTION: its two sub-range sentences ("at pHopt < 6, CatOpt had a RMSE of 1.189 ..." and "At pHopt > 8, CatOpt had a RMSE of 1.319 ...") are SWAPPED relative to the per-enzyme prediction files in its own repository (commit b1484efa), where the 1.189 set belongs to a measured optimum above 8 (n = 285) and the 1.32 set to below 6 (n = 218); which of the two is mislabelled is not known (recomputed by the check of 7 December 2026). Its repository (github.com/SizheQiu/CatOpt, GPL-3.0 per LICENSE at commit b1484efa) holds the EpHod test set with organism names and the per-enzyme predictions of four models, the files the record's own measurements were taken on. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{zhang2025advancing,
+  author  = {Zhang, Ziqi and Wei, Zhisheng and Qin, Zhengqiang and Wang, Lei and Gong, Jinsong and Shi, Jinsong and Wu, Jing and Deng, Zhaohong},
+  title   = {Advancing Enzyme Optimal pH Prediction via Retrieved Embedding Data Augmentation},
+  journal = {Journal of chemical information and modeling},
+  year    = {2025},
+  volume  = {65},
+  number  = {11},
+  pages   = {5411--5423},
+  doi     = {10.1021/acs.jcim.5c00526},
+  pmid    = {40418030},
+  note    = {OpHReda. ABSTRACT ONLY is held (PubMed; no PMC copy, Europe PMC isOpenAccess N). Peer-reviewed journal article. The abstract states no RMSE ("a 55\% improvement in F1-score compared to that of state-of-the-art methods"); the RMSE of 0.774 quoted for it in the record is as re-run by the authors of sinharoy2026predicting on their own test set. Code licence not read. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{sinharoy2026predicting,
+  author  = {SinhaRoy, Rajarshi and Clau{\ss}, Christian and Ivanikov, Ivan and K{\"u}nze, Georg},
+  title   = {Predicting enzyme {pH} optima from structure using equivariant graph neural networks},
+  journal = {Journal of Chemical Information and Modeling},
+  year    = {2026},
+  volume  = {66},
+  number  = {16},
+  pages   = {9858--9873},
+  doi     = {10.1021/acs.jcim.6c01482},
+  pmid    = {42670846},
+  pmcid   = {PMC13508779},
+  note    = {pHoptNN. FULL TEXT read on Fable on 7 December 2026 as Europe PMC's full-text XML of PMC13508779, by the research pass of the predictors record and again by its check; the isozymes record of the same day used the abstract only (PubMed). Peer-reviewed journal article, published 24 August 2026; NO INDEPENDENT REPLICATION was found on 7 December 2026. Abstract: "pHoptNN achieved a root-mean-square error (RMSE) of 0.588 pH units, substantially outperforming the sequence-based method EpHod (RMSE = 0.879)". From the full text, as the predictors record's draft entry recorded it (not re-read on 8 December 2026): a structure-based model on EnzyBase12k (BRENDA 2023.1, 9,537, plus UniProt, 3,077; 11,615 enzymes with a PDB, AlphaFold2 or AlphaFold3 structure); random 70/10/20 split: RMSE 0.588; 0.611 at below 20\% identity; 0.594 on held-out EC class 4; EpHod on the same sets 0.879, 0.883 and 0.878 in the abstract and 0.866 in the body. "a median pHopt of 7.50 and a standard deviation of 1.24 pH units". On bias, its own statement: residuals "symmetrically distributed around zero" and "This indicates the absence of systematic over- or underestimation" (pooled residuals, not by pH range). Code MIT (LICENSE, github.com/kuenzelab/pHoptNN, commit 137effbe); the licence of its data deposit (10.5281/zenodo.18405148) was not read. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_predictors, ph\_optimum\_isozymes\_and\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved 50636ee1b27e30c2.txt). PubMed and Europe PMC print the title with capitalised words ("Predicting Enzyme pH Optima from Structure Using Equivariant Graph Neural Networks"), the journal as "Journal of chemical information and modeling" and the names as "Clauß" and "Künze". ADDED 8 December 2026 (correction C-2 of the predictors record, carried into this note by the pass that applied its recheck): "the licence of its data deposit [...] was not read" above is superseded. The deposit's record page (zenodo.org/records/18405148, read 8 December 2026 with experiments/read\_public\_page.py, SHA-256 1cf9aeb231b79ff6505a004a81ee28030373895ca9207aa3a075a387f3c7c290, saved in the predictors record's pages folder) lists under "Rights" three licences, "Creative Commons Attribution 4.0 International", "Apache License 2.0" and "MIT License", and its description says "This dataset integrates data from multiple sources. Please adhere to the respective licenses", naming CC BY 4.0 for UniProt data and AlphaFold2 models, CC0 1.0 Universal for PDB structures and "CC BY-NC-SA 4.0" "(Non-Commercial, ShareAlike)" for AlphaFold3 models; it does not say which of its files each of the three listed licences covers.}
+}
+
+@article{song2024accurately,
+  author  = {Song, Yidong and Yuan, Qianmu and Chen, Sheng and Zeng, Yuansong and Zhao, Huiying and Yang, Yuedong},
+  title   = {Accurately predicting enzyme functions through geometric graph learning on ESMFold-predicted structures},
+  journal = {Nature communications},
+  year    = {2024},
+  volume  = {15},
+  number  = {1},
+  pages   = {8180},
+  doi     = {10.1038/s41467-024-52533-w},
+  pmid    = {39294165},
+  pmcid   = {PMC11411130},
+  note    = {GraphEC, with GraphEC-pH. FULL TEXT read on Fable on 7 December 2026 as Europe PMC's full-text XML of PMC11411130, by a research pass and again by its check. Peer-reviewed journal article. Its pH model is a CLASSIFIER, not a predictor of a pH value: BRENDA January 2023, 4,110 proteins at below 25\% identity, split by deposit time, 813-enzyme test, AUPR 0.917, F1 0.849. Code licence not read. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{qiu2026machine,
+  author  = {Qiu, Sizhe and Saeed, Haris and Leonard, Will and Li, Feiran and Yang, Aidong},
+  title   = {Machine learning for enzyme catalytic activity: current progress and future horizons},
+  journal = {Briefings in bioinformatics},
+  year    = {2026},
+  volume  = {27},
+  number  = {1},
+  pages   = {bbag002},
+  doi     = {10.1093/bib/bbag002},
+  pmid    = {41581118},
+  pmcid   = {PMC12832030},
+  note    = {A review (PubMed types it "Journal Article; Review"). FULL TEXT read on Fable on 7 December 2026 as Europe PMC's full-text XML of PMC12832030, by a research pass and again by its check. NOT AN INDEPENDENT APPRAISAL of the pH-optimum predictors: two of its authors wrote qiu2025seq2topt and qiu2025deep. Quoted: "Some of the earliest ML approaches for pHopt prediction aimed at binary classification of pHopt as alkaline or acidic"; enzyme optimal temperature and pH "can be accurately predicted with average errors close to 10 C and 1, respectively". PubMed prints no page; Europe PMC gives the article number bbag002. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{zhou2026caution,
+  author  = {Zhou, Peng and Fang, Xuzhong},
+  title   = {Caution: fundamental data quality issues underlying intelligent prediction of enzyme optimal pH},
+  journal = {Briefings in bioinformatics},
+  year    = {2026},
+  volume  = {27},
+  number  = {5},
+  pages   = {bbag543},
+  doi     = {10.1093/bib/bbag543},
+  pmid    = {42806276},
+  pmcid   = {PMC13619333},
+  note    = {PEER REVIEW NOT DETERMINED: a letter (it opens "To the Editor,"; Europe PMC types it "letter", PubMed "Journal Article"; no abstract); whether it was refereed is not stated where it was read. Kept and NEVER CITED ALONE (CLAUDE.md, the rule of 2 December 2026); qiu2026response, the reply to it, is of the same status and is not its second source. FULL TEXT read on Fable on 7 December 2026 through the PubMed connector's full-text tool (PMC13619333), by a research pass and again by its check; Europe PMC's full-text XML timed out for the pass (transient) and the text could not be saved to disk. [ADDED 8 December 2026, correction C-3 of the predictors record: the same Europe PMC address answered on 8 December 2026 and the full-text XML is SAVED (SHA-256 bd8cdae697b748b76cdbcd1fde3500b35e2d85a9987c14d0ed5d03e1d14b6aee, in the record's pages folder). Both quotations below are confirmed on it word for word; the text prints the two inequality signs that this note writes ">=" and "<="; its sentence goes on after "experimentally determined results" with "(Table 1), spanning the training, validation and test subsets", and two of the six rows of its Table 1 are marked "Testing".] Quoted: "the 28 entries with extreme pHopt values (>= 11.5 or <= 2.5) from the EpHod pHopt dataset were cross-checked [...] The pHopt annotations of six entries were found notably inconsistent with experimentally determined results"; "the vast majority of entries in the full dataset remain unverified". The count of six in 28 rests on this letter and its reply alone. Its first author also wrote zhou2026leveraging. PubMed prints no page; Europe PMC gives bbag543. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{qiu2026response,
+  author  = {Qiu, Sizhe and Yang, Aidong},
+  title   = {Response to "Caution: Fundamental data quality issues underlying intelligent prediction of enzyme optimal pH"},
+  journal = {Briefings in bioinformatics},
+  year    = {2026},
+  volume  = {27},
+  number  = {5},
+  pages   = {bbag537},
+  doi     = {10.1093/bib/bbag537},
+  pmid    = {42806278},
+  pmcid   = {PMC13619335},
+  note    = {PEER REVIEW NOT DETERMINED: a published reply to a letter (Europe PMC types it "letter", PubMed "Journal Article"); whether it was refereed is not stated where it was read. Kept and NEVER CITED ALONE (CLAUDE.md, the rule of 2 December 2026); zhou2026caution is not its second source. FULL TEXT read on Fable on 7 December 2026 as Europe PMC's full-text XML of PMC13619335, by a research pass and again by its check (the sibling record of the same day held the abstract only). By the authors of two predictors trained on the questioned dataset (qiu2025seq2topt, qiu2025deep): it confirms five of the six questioned entries and concedes "Rather than relying on the straightforward extraction of data from established repositories such as UniProt [11] and BRENDA [12], we advocate for a more deliberate curation process." Received 4 September 2026, accepted 12 September 2026 (the article, as the pass read it). PubMed prints no page; Europe PMC gives bbag537. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{talley2010ph,
+  author  = {Talley, Kemper and Alexov, Emil},
+  title   = {On the {pH}-optimum of activity and stability of proteins},
+  journal = {Proteins},
+  year    = {2010},
+  volume  = {78},
+  number  = {12},
+  pages   = {2699--2706},
+  doi     = {10.1002/prot.22786},
+  pmid    = {20589630},
+  pmcid   = {PMC2911520},
+  note    = {FULL TEXT read through the PubMed connector's full-text tool (PMC2911520) on 7 December 2026, by the Fable pass of the compartment-tracking record and its check and by the check of the predictors record; the isozymes record of the same day used the abstract only. Peer-reviewed journal article. Abstract: "the pH-optimum of activity (the pH of maximal activity) is correlated with the pH-optimum of stability (the pH of maximal stability) on a set of 310 proteins"; adaptation to the compartment's pH is asserted as a premise ("they should be adapted to the biophysical characteristics of the corresponding environment, one of them being the characteristic pH"), not tested against activity optima. From the full text, as the drafts of the compartment-tracking and predictors records recorded it (not re-read on 8 December 2026): BRENDA-derived, 380 proteins after manual purging, 310 with both optima. It correlates the pH optimum of activity with the pH optimum of STABILITY (R "about 0.54, indicating some kind of correlation, but a weak one" on interval midpoints, 0.83 with a best-fit treatment of the intervals), NOT with compartment pH: "Our attempts to investigate the distribution of either pH-optima, of activity or stability, with respect to the subcellular localization failed. This is because the vast majority of the proteins in our dataset with available experimental data are extracellular proteins." Its 9.3\% "at cut-off of 1 pH" is of gaps between reported intervals, counted as zero when they overlap. It also reports BRENDA optima that "just reflected at what pH the experiment was done at". Not to be cited for activity optima tracking compartment pH (docs/records/2026-12/ph\_optimum\_compartment\_tracking\_2026-12-07.md, section 2.1). Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda, ph\_optimum\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved c07fb8b0d66e9e61.txt). PubMed prints the pages as 2699-706.}
+}
+
+@article{chan2009evidence,
+  author  = {Chan, Pedro and Warwicker, Jim},
+  title   = {Evidence for the adaptation of protein {pH}-dependence to subcellular {pH}},
+  journal = {BMC Biology},
+  year    = {2009},
+  volume  = {7},
+  pages   = {69},
+  doi     = {10.1186/1741-7007-7-69},
+  pmid    = {19849832},
+  pmcid   = {PMC2770037},
+  note    = {FULL TEXT read through the PubMed connector (PMC2770037) on 7 December 2026 for the compartment-tracking record, and by its check as Europe PMC's full-text XML; the isozymes record and the predictors record of the same day used the abstract only. Peer-reviewed research article. Licence, read on 8 December 2026 in the licence element of the XML that check saved: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited." From the full text, as the compartment-tracking record's draft entry recorded it (not re-read on 8 December 2026): PREDICTED pH of maximal folding stability for 2,021 protein chains, averaged per compartment, against compartment pH: R\textasciicircum 2 = 0.84 over eight compartments; the authors deny it for individual proteins ("it is only the average that gives the correlation, rather than the stability maxima for individual proteins") and excluded 534 chains annotated with more than one location. Abstract: "the predicted pH at which a protein is most stable, averaged over a location, gives a significantly better correlation with subcellular pH than does isoelectric point. This observation relates to the cumulative properties of proteins, since maximal stability for individual proteins follows the bimodal isoelectric point distribution." A compartment average of a PREDICTED STABILITY optimum, not a per-enzyme rule and not a measurement of activity optima. Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda, ph\_optimum\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved 369dfe544dc8a329.txt). PubMed and Europe PMC print the journal as "BMC biology".}
+}
+
+@article{butor1995colocalization,
+  author  = {Butor, C. and Griffiths, G. and Aronson, N. N. and Varki, A.},
+  title   = {Co-localization of hydrolytic enzymes with widely disparate {pH} optima: implications for the regulation of lysosomal {pH}},
+  journal = {Journal of Cell Science},
+  year    = {1995},
+  volume  = {108},
+  number  = {Pt 6},
+  pages   = {2213--2219},
+  doi     = {10.1242/jcs.108.6.2213},
+  pmid    = {7673341},
+  note    = {ABSTRACT ONLY is held (PubMed record, read 7 December 2026 for three records of that day and again on 8 December 2026). Peer-reviewed journal article. "a sialic acid-specific 9-O-acetyl-esterase and a glycosyl-N-asparaginase, which degrade the outer- and inner-most linkages of N-linked oligosaccharides, respectively, both have pH optima in the neutral to alkaline range. By immunoelectron microscopy, these enzymes co-localize in lysosomes with several conventional acid hydrolases"; "the function of the enzymes with neutral pH optima must depend either upon their minimal residual activity at acidic pH, or upon the possibility that lysosomes are not always strongly acidic". The abstract names no species; PubMed's subject headings include "Animals", "Liver", "Macrophages" and "Rats" and no "Humans", so the record does not show these to be the human enzymes. Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\_optimum\_compartment\_tracking, ph\_optimum\_isozymes\_and\_brenda, ph\_optimum\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved 7c828c41a6a7ba17.txt). PubMed and Europe PMC both print the volume as "108 ( Pt 6)" with no issue, written here as volume 108, number Pt 6; PubMed prints the pages as 2213-9.}
+}
+
+@article{golyshina2006ph,
+  author  = {Golyshina, Olga V and Golyshin, Peter N and Timmis, Kenneth N and Ferrer, Manuel},
+  title   = {The 'pH optimum anomaly' of intracellular enzymes of Ferroplasma acidiphilum},
+  journal = {Environmental microbiology},
+  year    = {2006},
+  volume  = {8},
+  number  = {3},
+  pages   = {416--425},
+  doi     = {10.1111/j.1462-2920.2005.00907.x},
+  pmid    = {16478448},
+  note    = {ABSTRACT ONLY is held (PubMed). Peer-reviewed journal article. An acidophilic archaeon: a carboxylesterase and three alpha-glucosidases, intracellular or cell-bound, "had pH optima much lower than the mean intracellular pH of 5.6". One organism and four enzymes: a counter-example to "optimum = compartment pH", not a rate. The authors read it as suggesting "yet-undetected cellular compartmentalization providing cytoplasmic pH patchiness". Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026; PubMed prints the pages as 416-25.}
+}
+
+@article{zhou2026leveraging,
+  author  = {Zhou, Peng and Zhang, Zu-Xin and Pan, Xiaoyong and Dai, Xinfeng and Chen, Qiaoli},
+  title   = {Leveraging AI-driven predictors of enzyme pH optima to unravel microbial adaptation to environmental pH},
+  journal = {Frontiers in microbiology},
+  year    = {2026},
+  volume  = {17},
+  pages   = {1788098},
+  doi     = {10.3389/fmicb.2026.1788098},
+  pmid    = {42131207},
+  pmcid   = {PMC13160805},
+  note    = {PEER REVIEW NOT DETERMINED: an opinion-style piece (Europe PMC types it "discussion", PubMed "Journal Article"; no abstract); whether it was refereed is not stated where it was read. Kept and NEVER CITED ALONE (CLAUDE.md, the rule of 2 December 2026); nothing rests on it. FULL TEXT read on Fable on 7 December 2026 through the PubMed connector's full-text tool (PMC13160805) by the check of the predictors pass; not saved to disk. It presents three enzymes "whose pH\_opt values were accurately predicted by EpHod" (optima 2, about 3.0 and 11.5), chosen successes drawn from EpHod's own dataset and so not a test, and says "experimental validation remains indispensable". Its first author also wrote zhou2026caution. Published online 28 April 2026. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{zhang2026model,
+  author  = {Zhang, Jun and Ruan, Huiqiong and Zhang, Jinming and Li, Yuxiang and Li, Yi and Luo, Guilan},
+  title   = {Model-Derived Mechanistic Insights into Structural, Surface, and Physicochemical Determinants Underlying Enzyme pH Adaptation},
+  journal = {Biochemical and biophysical research communications},
+  year    = {2026},
+  volume  = {829},
+  pages   = {154159},
+  doi     = {10.1016/j.bbrc.2026.154159},
+  pmid    = {42314541},
+  note    = {EnzMSA-KAN. ABSTRACT ONLY is held (PubMed; no PMC copy). Peer-reviewed journal article. "Experiments on a benchmark dataset of 1554 enzyme sequences demonstrate that the model achieves a test set MAE of 0.57, RMSE of 0.81", with R2 0.52; the benchmark and its split were not read. Named in the record as one more predictor in the same error band; no claim rests on it. Published online 16 June 2026, in print 3 September 2026. Consensus prints the first author as "J K Zhang"; PubMed and Europe PMC as Zhang, Jun. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{cai2026joint,
+  author  = {Cai, Yueyi and Yang, Feng and Liu, Juan},
+  title   = {Joint enzyme-reaction retrieval and catalytic optima prediction via multimodal fusion},
+  journal = {Bioinformatics (Oxford, England)},
+  year    = {2026},
+  volume  = {42},
+  number  = {10},
+  pages   = {btag764},
+  doi     = {10.1093/bioinformatics/btag764},
+  pmid    = {42865019},
+  pmcid   = {PMC13716482},
+  note    = {GERO. ABSTRACT ONLY is held (PubMed; the PMC copy was not read). Peer-reviewed journal article. A joint enzyme-reaction retrieval and catalytic-optima (pH and temperature) model; the abstract gives no pH error. Named in the record as one more predictor; no claim rests on it. PubMed prints no page; Europe PMC gives the article number btag764. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{tao2026structure,
+  author  = {Tao, Lianci and Zhang, Jilong and Xiang, Chenxiao and Yang, Jun and Wei, Li and Kang, Shuai},
+  title   = {Structure-Guided Hybrid GCN-Transformer Framework for Enzyme Optimal pH Prediction},
+  journal = {ACS synthetic biology},
+  year    = {2026},
+  volume  = {15},
+  number  = {10},
+  pages   = {4240--4251},
+  doi     = {10.1021/acssynbio.6c00421},
+  pmid    = {42916601},
+  note    = {trPHopt. ABSTRACT ONLY is held (PubMed; no PMC copy). Peer-reviewed journal article. "On the independent test set, trPHopt consistently outperforms classical machine learning models and state-of-the-art methods, achieving an RMSE of 0.794 and an R2 of 0.527"; the abstract itself names "the bias toward neutral predictions caused by label distribution imbalance". Which test set is not stated in the abstract. Named in the record as one more predictor in the same error band; no claim rests on it. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{wan2024discovery,
+  author  = {Wan, Xing and Shahrear, Sazzad and Chew, Shea Wen and Vilaplana, Francisco and Mäkelä, Miia R},
+  title   = {Discovery of alkaline laccases from basidiomycete fungi through machine learning-based approach},
+  journal = {Biotechnology for biofuels and bioproducts},
+  year    = {2024},
+  volume  = {17},
+  number  = {1},
+  pages   = {120},
+  doi     = {10.1186/s13068-024-02566-6},
+  pmid    = {39261970},
+  pmcid   = {PMC11391777},
+  note    = {ABSTRACT ONLY is held (PubMed; the PMC copy was not read). Peer-reviewed journal article. A family-specific model of the pH optimum of basidiomycete laccases, with a laboratory test: "The pH profiling of the two ML-predicted alkaline laccase candidates from the basidiomycete fungus Lepista nuda further validated our computational approach". The only prospective laboratory check found on 7 December 2026, and of a FAMILY model, not of the general predictors. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{li2020sequence,
+  author  = {Li, Xiangjun and Dou, Zhixin and Sun, Yuqing and Wang, Lushan and Gong, Bin and Wan, Lin},
+  title   = {A sequence embedding method for enzyme optimal condition analysis},
+  journal = {BMC bioinformatics},
+  year    = {2020},
+  volume  = {21},
+  number  = {1},
+  pages   = {512},
+  doi     = {10.1186/s12859-020-03851-5},
+  pmid    = {33167861},
+  pmcid   = {PMC7653822},
+  note    = {ABSTRACT ONLY is held (PubMed, read 7 December 2026 while the record was written; the pass and its check had it by title only; the PMC copy was not read). Peer-reviewed journal article. NOT a general predictor of a pH value: one family, glycoside hydrolase GH11, "125 amino acid sequences with optimal pH condition", and a score "to determine which one has a better optimal condition for two given amino acid sequences" with "accuracy 80\%". Named in the record among the older, family-specific methods; no claim rests on it. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@article{wang2026learning,
+  author  = {Wang, Wei and Liang, Po-Yu and Bai, Jun},
+  title   = {Learning Enzyme Optimal pH Ranges from Multimodal Molecular Representations},
+  journal = {IEEE journal of biomedical and health informatics},
+  year    = {2026},
+  volume  = {PP},
+  doi     = {10.1109/JBHI.2026.3729250},
+  pmid    = {42672019},
+  note    = {ABSTRACT ONLY is held (PubMed; no PMC copy). Journal article, published ahead of print on 31 August 2026: PubMed and Europe PMC give the volume as "PP" and no issue or pages, to be completed when the article is paginated. Its model is named DeepPH, the same name as the conference paper wang2025deepph by the same three authors; it predicts an optimal pH RANGE ("models enzyme optimal pH as an interval regression problem"), not a single optimum, and the abstract gives no error figure. Named in the record; no claim rests on it. Fields read from the PubMed record (connector) and confirmed against Europe PMC on 7 December 2026.}
+}
+
+@inproceedings{wang2025deepph,
+  author    = {Wang, Wei and Liang, Po-Yu and Bai, Jun},
+  title     = {DeepPH : A Multimodal Deep Learning Model for Predicting Enzyme Optimal pH Range},
+  booktitle = {Proceedings of the 16th ACM International Conference on Bioinformatics, Computational Biology, and Health Informatics},
+  year      = {2025},
+  pages     = {1--10},
+  publisher = {ACM},
+  doi       = {10.1145/3765612.3767252},
+  note      = {NAMED ONLY: neither the abstract nor the text was read by the pass, its check or this step beyond the title in a Consensus result list. A conference paper (BCB '25, Philadelphia; Crossref type proceedings-article). PEER REVIEW NOT DETERMINED HERE: whether the conference's papers had programme-committee review was not read, so it is never cited alone; nothing rests on it. Not in PubMed and not in Europe PMC (DOI searches, 7 December 2026); fields from Crossref (published 12 October 2025, online 10 December 2025), confirmed against OpenAlex (W7113897324, type conference-paper), both read 7 December 2026. The space before the colon in the title is as Crossref and OpenAlex print it. Its journal successor is wang2026learning.}
+}
+
+@article{song2026asphopt,
+  author  = {Song, Wenxiang and Li, Xinmin and Yu, Hongbo and Xiong, Le and Liu, Guixia and Li, Weihua and Tang, Yun},
+  title   = {AS-pHopt: An Optimal pH Prediction Model Enhanced by Active Site of Enzymes},
+  journal = {Advanced Intelligent Discovery},
+  year    = {2026},
+  pages   = {e202600002},
+  doi     = {10.1002/aidi.202600002},
+  note    = {NAMED ONLY: neither the abstract nor the text was read beyond the title in a Consensus result list. PEER REVIEW NOT DETERMINED HERE: a journal article (Crossref type journal-article, Wiley, ISSN 2943-9981; received 7 January 2026, accepted 27 February 2026, published online 13 March 2026), but the journal's review process was not read, so it is never cited alone; nothing rests on it. Not in PubMed and not in Europe PMC (DOI searches, 7 December 2026); fields from Crossref, confirmed against OpenAlex (W7135369209), both read 7 December 2026. The two indexes DISAGREE on two authors' names: Crossref "Hongbo Yu" and "Yun Tang", OpenAlex "Hui Yu" and "Y. S. Tang"; Crossref's are used. No volume or issue is registered; e202600002 is the article number. Crossref registers a CC BY 4.0 licence URL (not read as prose). The title's hyphen is a non-breaking hyphen in both indexes.}
+}
+
+@article{yan2019predicting,
+  author  = {Yan, Shaomin and Wu, Guang},
+  title   = {Predicting pH Optimum for Activity of Beta-Glucosidases},
+  journal = {Journal of Biomedical Science and Engineering},
+  year    = {2019},
+  volume  = {12},
+  number  = {07},
+  pages   = {354--367},
+  doi     = {10.4236/jbise.2019.127027},
+  note    = {NAMED ONLY: neither the abstract nor the text was read beyond the title in a Consensus result list. PEER REVIEW NOT DETERMINED: published by Scientific Research Publishing; the journal's review process was not read, so it is never cited alone; nothing rests on it. A model for one enzyme family (beta-glucosidases), named in the record among the older, family-specific methods. Not in PubMed and not in Europe PMC (DOI searches, 7 December 2026); fields from Crossref, confirmed against OpenAlex (W2963758703), both read 7 December 2026. Crossref registers a CC BY 4.0 licence URL (not read as prose).}
+}
+
+@misc{gao2026enzoracle,
+  author = {Gao, Qi and Fang, Zhongcheng and Yuan, Yajing and Jin, Mengyuan and Sun, Heqi and Peng, Zhennan and Yang, Lan and Li, Jiayi and Wei, Dong-Qing},
+  title = {EnzOracle: Mechanism-aware prediction of enzyme environmental adaptation via a classification-guided mixture-of-experts framework},
+  year = {2026},
+  howpublished = {bioRxiv preprint, version 1, posted 6 June 2026, \url{https://www.biorxiv.org/content/10.64898/2026.06.02.729708v1}},
+  doi = {10.64898/2026.06.02.729708},
+  note = {NOT PEER REVIEWED, marked for follow-up under decision 9.101: a bioRxiv preprint posted 6 June 2026, within the owner's 18 months, so it may be cited only with this flag beside it. **Recheck by 6 December 2027**, when it is excluded unless a peer-reviewed version has appeared; the check to repeat is the bioRxiv record's published DOI ("NA" on 7 December 2026), then Crossref, Europe PMC and PubMed by title. ABSTRACT ONLY is held (bioRxiv connector, 7 December 2026): a sequence model reporting "RMSE of 5.245{degrees}C for Tm, 11.458{degrees}C for Topt, and 0.781 for pHopt", on benchmarks the abstract does not name. Named in docs/records/2026-12/ph\_optimum\_predictors\_2026-12-07.md; nothing rests on it. Fields from the bioRxiv record (connector) and Europe PMC (PPR1247268), read 7 December 2026. The two DISAGREE on the author order: Europe PMC (and Consensus) list Gao first and Wei last, as here; the bioRxiv connector lists the corresponding author, Wei, first. Licence per the bioRxiv record: cc\_by\_nc\_nd.}
+}
+
+@misc{hu2026acenet,
+  author = {Hu, Shantong and Pan, Tong and Wang, Jiayu and Koh, Huan Yee and Wang, Zhikang and Zhang, Yumeng and Zhu, Lingxuan and Li, Zhuoqian and Webb, Geoffrey and Song, Jiangning and Zhang, Guimin},
+  title = {ACENet: a graph neural network for predicting enzyme pHmin using structure and sequence insights},
+  year = {2026},
+  howpublished = {bioRxiv preprint, version 1, posted 14 March 2026, \url{https://www.biorxiv.org/content/10.64898/2026.03.11.711222v1}},
+  doi = {10.64898/2026.03.11.711222},
+  note = {NOT PEER REVIEWED, marked for follow-up under decision 9.101: a bioRxiv preprint posted 14 March 2026, within the owner's 18 months, so it may be cited only with this flag beside it. **Recheck by 14 September 2027**, when it is excluded unless a peer-reviewed version has appeared; the check to repeat is the bioRxiv record's published DOI ("NA" on 7 December 2026), then Crossref, Europe PMC and PubMed by title. ABSTRACT ONLY is held (bioRxiv connector, 7 December 2026). It predicts the MINIMUM pH at which an enzyme remains active (pHmin), not the optimum: Pearson 0.85 on its test set; "Even on a subset of the dataset with less than 20\% homology, the PCC remains above 0.5, with an RMSE (Root mean square error) less than 1.4". Named in docs/records/2026-12/ph\_optimum\_predictors\_2026-12-07.md; nothing rests on it. Fields from the bioRxiv record (connector) and Europe PMC (PPR1219906), read 7 December 2026. The two DISAGREE on the authors: the order here is Europe PMC's (Consensus agrees on the first two); the bioRxiv connector gives another order, prints two names with given and family names exchanged ("Shantong, H.", "Yee Koh, H."), and has "Menghan, J." where Europe PMC has Li, Zhuoqian. Licence per the bioRxiv record: cc\_by.}
+}

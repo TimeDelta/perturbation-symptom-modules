@@ -1,0 +1,11 @@
+('aasm_hypersomnolence_2021', 'idiopathic_hypersomnia', 'narcolepsy') {0: 1}
+('canmat_isbd_2018', 'bipolar_depression', 'mania') {1: 16, 2: 14}
+('nice_cg185', 'bipolar_depression', 'mania') {0: 1, 1: 7, 2: 14}
+('nice_ng222', 'psychotic_depression', 'unipolar_depression') {1: 1}
+('nice_ng71', 'daytime_sleepiness_in_parkinsons_disease', 'parkinsons_disease_motor') {2: 1, 3: 6}
+('nice_ng71', 'daytime_sleepiness_in_parkinsons_disease', 'psychosis_in_parkinsons_disease') {2: 5, 3: 4}
+('nice_ng71', 'parkinsons_disease_motor', 'psychosis_in_parkinsons_disease') {2: 5, 3: 4}
+('nice_ng97', 'alzheimers_cognition', 'lewy_body_dementia_cognition') {2: 2}
+('vadod_bd_2023', 'bipolar_depression', 'mania') {1: 6, 2: 8}
+('vadod_ptsd_2023', 'ptsd', 'ptsd_nightmares') {2: 6}
+('vadod_suicide_2024', 'mood_disorder_with_suicide_risk', 'schizophrenia_with_suicide_risk') {2: 1}

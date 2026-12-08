@@ -393,3 +393,10 @@ needs the rebuild.
 - The upstream clone at /home/user/sysbiochalmers/human-gem was deepened by two bounded fetches (main at depth 1000,
   develop at depth 300); its checkout and tags are as they were. The project repository's working tree is clean.
 - No licence question arose: nothing new is proposed for ingestion. Human-GEM's own licence was not re-read.
+
+## Correction, 8 December 2026
+
+Section 5 says "#1033 put 15 voltage-gated and store-operated channel genes on MAR11311". Pull request #1033 put 13
+genes on MAR11311 (CACNA1A to CACNA1I, CACNA1S, ORAI1, ORAI2 and ORAI3); pull request #1105 added TRPV5 and TRPV6, which
+make the 15. Read in Human-GEM's git history on Fable, `docs/records/2026-12/mar11311_calcium_channels_2026-12-08.md`
+(section 0, item 1, and section 2). The text above is kept as written.

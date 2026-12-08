@@ -1,0 +1,100 @@
+# the page, seeds 0 to 4
+
+## 1. Regret: the planted truth's best relief of a class minus its relief by the row's top compound, mean over classes and worlds
+   (0 = the row's first choice is as good as the truth's; the truth's best is about 0.41 at the matched dose)
+kappa | row | set | joint/activation_fall | joint/logit | mean_link/activation_fall | mean_link/logit | sign_blind
+1 | planted | one_module_each | 0.000 | 0.000 | 0.000 | 0.000 | 0.000
+1 | true_modules | one_module_each | 0.000 | 0.000 | 0.026 | 0.043 | 0.000
+1 | grown | one_module_each | 0.101 | 0.110 | 0.187 | 0.187 | 0.121
+1 | module_free | one_module_each | 0.124    (truth's best relief, mean 0.352)
+1 | planted | potency_varied | 0.000 | 0.006 | 0.032 | 0.112 | 0.009
+1 | true_modules | potency_varied | 0.000 | 0.011 | 0.023 | 0.127 | 0.009
+1 | grown | potency_varied | 0.050 | 0.101 | 0.138 | 0.159 | 0.098
+1 | module_free | potency_varied | 0.089    (truth's best relief, mean 0.253)
+4 | planted | one_module_each | 0.000 | 0.000 | 0.000 | 0.000 | 0.020
+4 | true_modules | one_module_each | 0.009 | 0.009 | 0.094 | 0.119 | 0.028
+4 | grown | one_module_each | 0.097 | 0.097 | 0.187 | 0.203 | 0.127
+4 | module_free | one_module_each | 0.127    (truth's best relief, mean 0.353)
+4 | planted | potency_varied | 0.000 | 0.009 | 0.023 | 0.105 | 0.023
+4 | true_modules | potency_varied | 0.010 | 0.022 | 0.116 | 0.158 | 0.032
+4 | grown | potency_varied | 0.067 | 0.067 | 0.140 | 0.166 | 0.102
+4 | module_free | potency_varied | 0.085    (truth's best relief, mean 0.245)
+
+## 2. Paired over worlds, matched dose, primary reading: mean own rank
+  kappa 1: grown minus module_free: mean +0.30, sample sd 0.60, n 5; >0 in 2, =0 in 2, <0 in 1; paired t p 0.324, Wilcoxon p 0.500
+  kappa 1: module_free minus true_modules: mean +0.75, sample sd 0.66, n 5; >0 in 5, =0 in 0, <0 in 0; paired t p 0.063, Wilcoxon p 0.062
+  kappa 1: grown as built minus grown sign-blind: mean +0.25, sample sd 0.47, n 5; >0 in 2, =0 in 2, <0 in 1; paired t p 0.298, Wilcoxon p 0.500
+  kappa 1: classes ranked first of 40: grown 27, module_free 25, true_modules 40; ranked 5th or worse: grown 5, module_free 2; ranked last (8): grown 3, module_free 0
+  kappa 4: grown minus module_free: mean +0.30, sample sd 0.71, n 5; >0 in 2, =0 in 1, <0 in 2; paired t p 0.398, Wilcoxon p 0.625
+  kappa 4: module_free minus true_modules: mean +0.65, sample sd 0.45, n 5; >0 in 5, =0 in 0, <0 in 0; paired t p 0.031, Wilcoxon p 0.062
+  kappa 4: grown as built minus grown sign-blind: mean +0.12, sample sd 0.32, n 5; >0 in 2, =0 in 1, <0 in 2; paired t p 0.430, Wilcoxon p 0.625
+  kappa 4: classes ranked first of 40: grown 28, module_free 25, true_modules 39; ranked 5th or worse: grown 5, module_free 1; ranked last (8): grown 2, module_free 0
+
+## 3. The reversed-sign set: exact p of the UPPER tail (share of assignments with a mean own rank at least the observed), primary reading
+  kappa 1 planted: worlds at upper-tail p <= 0.05: 5 of 5; largest 0.0000
+  kappa 1 true_modules: worlds at upper-tail p <= 0.05: 5 of 5; largest 0.0000
+  kappa 1 grown: worlds at upper-tail p <= 0.05: 5 of 5; largest 0.0111
+  kappa 1 module_free: worlds at upper-tail p <= 0.05: 5 of 5; largest 0.0001
+  kappa 4 planted: worlds at upper-tail p <= 0.05: 5 of 5; largest 0.0000
+  kappa 4 true_modules: worlds at upper-tail p <= 0.05: 5 of 5; largest 0.0000
+  kappa 4 grown: worlds at upper-tail p <= 0.05: 5 of 5; largest 0.0021
+  kappa 4 module_free: worlds at upper-tail p <= 0.05: 5 of 5; largest 0.0004
+
+## 4. Sign-blind against as built, by arm: Spearman with the truth and top agreement (matched dose)
+  kappa 1 planted: as built 0.88, sign-blind 0.56; as built higher in 5 of 5 worlds
+  kappa 1 true_modules: as built 0.84, sign-blind 0.58; as built higher in 5 of 5 worlds
+  kappa 1 grown: as built 0.53, sign-blind 0.49; as built higher in 3 of 5 worlds
+  kappa 4 planted: as built 0.91, sign-blind 0.67; as built higher in 5 of 5 worlds
+  kappa 4 true_modules: as built 0.83, sign-blind 0.64; as built higher in 5 of 5 worlds
+  kappa 4 grown: as built 0.66, sign-blind 0.57; as built higher in 3 of 5 worlds
+
+# seeds 0 to 9 (page + this pass's run)
+
+## 1. Regret: the planted truth's best relief of a class minus its relief by the row's top compound, mean over classes and worlds
+   (0 = the row's first choice is as good as the truth's; the truth's best is about 0.41 at the matched dose)
+kappa | row | set | joint/activation_fall | joint/logit | mean_link/activation_fall | mean_link/logit | sign_blind
+1 | planted | one_module_each | 0.000 | 0.000 | 0.000 | 0.000 | 0.000
+1 | true_modules | one_module_each | 0.000 | 0.000 | 0.020 | 0.039 | 0.000
+1 | grown | one_module_each | 0.087 | 0.087 | 0.156 | 0.156 | 0.080
+1 | module_free | one_module_each | 0.096    (truth's best relief, mean 0.354)
+1 | planted | potency_varied | 0.000 | 0.006 | 0.028 | 0.107 | 0.014
+1 | true_modules | potency_varied | 0.000 | 0.008 | 0.024 | 0.121 | 0.014
+1 | grown | potency_varied | 0.053 | 0.074 | 0.127 | 0.144 | 0.089
+1 | module_free | potency_varied | 0.063    (truth's best relief, mean 0.267)
+4 | planted | one_module_each | 0.000 | 0.000 | 0.002 | 0.002 | 0.010
+4 | true_modules | one_module_each | 0.009 | 0.009 | 0.100 | 0.112 | 0.027
+4 | grown | one_module_each | 0.089 | 0.094 | 0.177 | 0.194 | 0.120
+4 | module_free | one_module_each | 0.108    (truth's best relief, mean 0.352)
+4 | planted | potency_varied | 0.002 | 0.012 | 0.026 | 0.113 | 0.031
+4 | true_modules | potency_varied | 0.009 | 0.020 | 0.106 | 0.144 | 0.028
+4 | grown | potency_varied | 0.072 | 0.067 | 0.133 | 0.165 | 0.106
+4 | module_free | potency_varied | 0.076    (truth's best relief, mean 0.254)
+
+## 2. Paired over worlds, matched dose, primary reading: mean own rank
+  kappa 1: grown minus module_free: mean +0.39, sample sd 0.58, n 10; >0 in 5, =0 in 2, <0 in 3; paired t p 0.064, Wilcoxon p 0.102
+  kappa 1: module_free minus true_modules: mean +0.54, sample sd 0.52, n 10; >0 in 9, =0 in 1, <0 in 0; paired t p 0.009, Wilcoxon p 0.004
+  kappa 1: grown as built minus grown sign-blind: mean +0.34, sample sd 0.43, n 10; >0 in 6, =0 in 3, <0 in 1; paired t p 0.035, Wilcoxon p 0.062
+  kappa 1: classes ranked first of 80: grown 58, module_free 57, true_modules 80; ranked 5th or worse: grown 9, module_free 2; ranked last (8): grown 5, module_free 0
+  kappa 4: grown minus module_free: mean +0.29, sample sd 0.52, n 10; >0 in 6, =0 in 1, <0 in 3; paired t p 0.113, Wilcoxon p 0.070
+  kappa 4: module_free minus true_modules: mean +0.53, sample sd 0.40, n 10; >0 in 9, =0 in 0, <0 in 1; paired t p 0.003, Wilcoxon p 0.004
+  kappa 4: grown as built minus grown sign-blind: mean +0.17, sample sd 0.33, n 10; >0 in 5, =0 in 2, <0 in 3; paired t p 0.132, Wilcoxon p 0.141
+  kappa 4: classes ranked first of 80: grown 60, module_free 54, true_modules 78; ranked 5th or worse: grown 9, module_free 1; ranked last (8): grown 4, module_free 0
+
+## 3. The reversed-sign set: exact p of the UPPER tail (share of assignments with a mean own rank at least the observed), primary reading
+  kappa 1 planted: worlds at upper-tail p <= 0.05: 10 of 10; largest 0.0000
+  kappa 1 true_modules: worlds at upper-tail p <= 0.05: 10 of 10; largest 0.0000
+  kappa 1 grown: worlds at upper-tail p <= 0.05: 10 of 10; largest 0.0111
+  kappa 1 module_free: worlds at upper-tail p <= 0.05: 10 of 10; largest 0.0003
+  kappa 4 planted: worlds at upper-tail p <= 0.05: 10 of 10; largest 0.0000
+  kappa 4 true_modules: worlds at upper-tail p <= 0.05: 10 of 10; largest 0.0000
+  kappa 4 grown: worlds at upper-tail p <= 0.05: 10 of 10; largest 0.0021
+  kappa 4 module_free: worlds at upper-tail p <= 0.05: 10 of 10; largest 0.0004
+
+## 4. Sign-blind against as built, by arm: Spearman with the truth and top agreement (matched dose)
+  kappa 1 planted: as built 0.90, sign-blind 0.58; as built higher in 10 of 10 worlds
+  kappa 1 true_modules: as built 0.85, sign-blind 0.58; as built higher in 10 of 10 worlds
+  kappa 1 grown: as built 0.55, sign-blind 0.51; as built higher in 7 of 10 worlds
+  kappa 4 planted: as built 0.92, sign-blind 0.65; as built higher in 10 of 10 worlds
+  kappa 4 true_modules: as built 0.82, sign-blind 0.60; as built higher in 10 of 10 worlds
+  kappa 4 grown: as built 0.65, sign-blind 0.53; as built higher in 6 of 10 worlds
+

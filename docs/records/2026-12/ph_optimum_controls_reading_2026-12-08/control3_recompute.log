@@ -1,0 +1,254 @@
+control3.json: 324 fits; code versions ['185088ff', '4b3b3806']; run 2026-12-07 22:12:28 UTC
+fits with a non-finite centre or width: 0; rejected steps in all: 0
+
+== World A: side-of-rest accuracy per slot (mean of three world shares; pooled hits/slots), per-protein side of r_p (pooled hits/proteins, 95% Wilson interval), and what a centre left at r_p scores per slot ==
+
+-- labels bernoulli, head gate fixed
+post_loop/raw/inert/own_field          | one: slot 0.56 (42/75; at r_p 0/75) protein 42/75=0.56 [0.45,0.67] | two: slot 0.68 (49/72; at r_p 51/72) protein 19/36=0.53 [0.37,0.68] | three: slot 0.79 (83/105; at r_p 77/105) protein 22/30=0.73 [0.56,0.86]
+post_loop/raw/live/own_field           | one: slot 0.49 (37/75; at r_p 0/75) protein 37/75=0.49 [0.38,0.60] | two: slot 0.72 (52/72; at r_p 51/72) protein 22/36=0.61 [0.45,0.75] | three: slot 0.77 (81/105; at r_p 77/105) protein 21/30=0.70 [0.52,0.83]
+post_loop/normalised/inert/own_field   | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.71 (51/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.76 (80/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+post_loop/normalised/live/own_field    | one: slot 0.55 (41/75; at r_p 3/75) protein 41/75=0.55 [0.43,0.65] | two: slot 0.53 (38/72; at r_p 51/72) protein 20/36=0.56 [0.40,0.70] | three: slot 0.52 (54/105; at r_p 77/105) protein 14/30=0.47 [0.30,0.64]
+inside/raw/inert/edge                  | one: slot 0.49 (37/75; at r_p 0/75) protein 37/75=0.49 [0.38,0.60] | two: slot 0.64 (46/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.72 (76/105; at r_p 77/105) protein 18/30=0.60 [0.42,0.75]
+inside/raw/live/edge                   | one: slot 0.47 (35/75; at r_p 0/75) protein 35/75=0.47 [0.36,0.58] | two: slot 0.74 (53/72; at r_p 51/72) protein 25/36=0.69 [0.53,0.82] | three: slot 0.74 (78/105; at r_p 77/105) protein 18/30=0.60 [0.42,0.75]
+inside/normalised/inert/edge           | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.71 (51/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.76 (80/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+inside/normalised/live/edge            | one: slot 0.51 (38/75; at r_p 4/75) protein 38/75=0.51 [0.40,0.62] | two: slot 0.51 (37/72; at r_p 51/72) protein 16/36=0.44 [0.30,0.60] | three: slot 0.64 (67/105; at r_p 77/105) protein 18/30=0.60 [0.42,0.75]
+inside/raw/inert/node                  | one: slot 0.52 (39/75; at r_p 0/75) protein 39/75=0.52 [0.41,0.63] | two: slot 0.65 (47/72; at r_p 51/72) protein 23/36=0.64 [0.48,0.78] | three: slot 0.72 (76/105; at r_p 77/105) protein 18/30=0.60 [0.42,0.75]
+inside/raw/live/node                   | one: slot 0.44 (33/75; at r_p 0/75) protein 33/75=0.44 [0.33,0.55] | two: slot 0.76 (55/72; at r_p 51/72) protein 24/36=0.67 [0.50,0.80] | three: slot 0.75 (79/105; at r_p 77/105) protein 18/30=0.60 [0.42,0.75]
+inside/normalised/inert/node           | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.71 (51/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.76 (80/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+inside/normalised/live/node            | one: slot 0.44 (33/75; at r_p 0/75) protein 33/75=0.44 [0.33,0.55] | two: slot 0.69 (50/72; at r_p 51/72) protein 18/36=0.50 [0.34,0.66] | three: slot 0.72 (75/105; at r_p 77/105) protein 17/30=0.57 [0.39,0.73]
+
+-- labels bernoulli, head gate free
+post_loop/raw/inert/own_field          | one: slot 0.57 (43/75; at r_p 0/75) protein 43/75=0.57 [0.46,0.68] | two: slot 0.62 (45/72; at r_p 51/72) protein 16/36=0.44 [0.30,0.60] | three: slot 0.79 (83/105; at r_p 77/105) protein 19/30=0.63 [0.46,0.78]
+post_loop/raw/live/own_field           | one: slot 0.52 (39/75; at r_p 0/75) protein 39/75=0.52 [0.41,0.63] | two: slot 0.65 (47/72; at r_p 51/72) protein 23/36=0.64 [0.48,0.78] | three: slot 0.79 (83/105; at r_p 77/105) protein 21/30=0.70 [0.52,0.83]
+post_loop/normalised/inert/own_field   | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.71 (51/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.76 (80/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+post_loop/normalised/live/own_field    | one: slot 0.55 (41/75; at r_p 1/75) protein 41/75=0.55 [0.43,0.65] | two: slot 0.50 (36/72; at r_p 51/72) protein 16/36=0.44 [0.30,0.60] | three: slot 0.53 (56/105; at r_p 77/105) protein 13/30=0.43 [0.27,0.61]
+inside/raw/inert/edge                  | one: slot 0.51 (38/75; at r_p 0/75) protein 38/75=0.51 [0.40,0.62] | two: slot 0.62 (45/72; at r_p 51/72) protein 19/36=0.53 [0.37,0.68] | three: slot 0.74 (78/105; at r_p 77/105) protein 18/30=0.60 [0.42,0.75]
+inside/raw/live/edge                   | one: slot 0.43 (32/75; at r_p 0/75) protein 32/75=0.43 [0.32,0.54] | two: slot 0.64 (46/72; at r_p 51/72) protein 20/36=0.56 [0.40,0.70] | three: slot 0.72 (75/105; at r_p 77/105) protein 18/30=0.60 [0.42,0.75]
+inside/normalised/inert/edge           | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.71 (51/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.76 (80/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+inside/normalised/live/edge            | one: slot 0.48 (36/75; at r_p 3/75) protein 36/75=0.48 [0.37,0.59] | two: slot 0.53 (38/72; at r_p 51/72) protein 15/36=0.42 [0.27,0.58] | three: slot 0.61 (64/105; at r_p 77/105) protein 17/30=0.57 [0.39,0.73]
+inside/raw/inert/node                  | one: slot 0.53 (40/75; at r_p 0/75) protein 40/75=0.53 [0.42,0.64] | two: slot 0.68 (49/72; at r_p 51/72) protein 16/36=0.44 [0.30,0.60] | three: slot 0.75 (79/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+inside/raw/live/node                   | one: slot 0.41 (31/75; at r_p 0/75) protein 31/75=0.41 [0.31,0.53] | two: slot 0.68 (49/72; at r_p 51/72) protein 18/36=0.50 [0.34,0.66] | three: slot 0.73 (77/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+inside/normalised/inert/node           | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.71 (51/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.76 (80/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+inside/normalised/live/node            | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.68 (49/72; at r_p 51/72) protein 17/36=0.47 [0.32,0.63] | three: slot 0.77 (81/105; at r_p 77/105) protein 17/30=0.57 [0.39,0.73]
+
+-- labels expected, head gate fixed
+post_loop/raw/inert/own_field          | one: slot 0.49 (37/75; at r_p 0/75) protein 37/75=0.49 [0.38,0.60] | two: slot 0.72 (52/72; at r_p 51/72) protein 24/36=0.67 [0.50,0.80] | three: slot 0.86 (90/105; at r_p 77/105) protein 26/30=0.87 [0.70,0.95]
+post_loop/raw/live/own_field           | one: slot 0.53 (40/75; at r_p 0/75) protein 40/75=0.53 [0.42,0.64] | two: slot 0.79 (57/72; at r_p 51/72) protein 26/36=0.72 [0.56,0.84] | three: slot 0.88 (92/105; at r_p 77/105) protein 25/30=0.83 [0.66,0.93]
+post_loop/normalised/inert/own_field   | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.71 (51/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.76 (80/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+post_loop/normalised/live/own_field    | one: slot 0.75 (56/75; at r_p 0/75) protein 56/75=0.75 [0.64,0.83] | two: slot 0.88 (63/72; at r_p 51/72) protein 25/36=0.69 [0.53,0.82] | three: slot 0.91 (96/105; at r_p 77/105) protein 26/30=0.87 [0.70,0.95]
+inside/raw/inert/edge                  | one: slot 0.47 (35/75; at r_p 0/75) protein 35/75=0.47 [0.36,0.58] | two: slot 0.82 (59/72; at r_p 51/72) protein 31/36=0.86 [0.71,0.94] | three: slot 0.91 (95/105; at r_p 77/105) protein 28/30=0.93 [0.79,0.98]
+inside/raw/live/edge                   | one: slot 0.57 (43/75; at r_p 0/75) protein 43/75=0.57 [0.46,0.68] | two: slot 0.81 (58/72; at r_p 51/72) protein 29/36=0.81 [0.65,0.90] | three: slot 0.91 (96/105; at r_p 77/105) protein 28/30=0.93 [0.79,0.98]
+inside/normalised/inert/edge           | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.71 (51/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.76 (80/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+inside/normalised/live/edge            | one: slot 0.81 (61/75; at r_p 0/75) protein 61/75=0.81 [0.71,0.89] | two: slot 0.88 (63/72; at r_p 51/72) protein 28/36=0.78 [0.62,0.88] | three: slot 0.88 (92/105; at r_p 77/105) protein 25/30=0.83 [0.66,0.93]
+inside/raw/inert/node                  | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.79 (57/72; at r_p 51/72) protein 31/36=0.86 [0.71,0.94] | three: slot 0.91 (96/105; at r_p 77/105) protein 28/30=0.93 [0.79,0.98]
+inside/raw/live/node                   | one: slot 0.55 (41/75; at r_p 0/75) protein 41/75=0.55 [0.43,0.65] | two: slot 0.79 (57/72; at r_p 51/72) protein 30/36=0.83 [0.68,0.92] | three: slot 0.91 (96/105; at r_p 77/105) protein 28/30=0.93 [0.79,0.98]
+inside/normalised/inert/node           | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.71 (51/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.76 (80/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+inside/normalised/live/node            | one: slot 0.75 (56/75; at r_p 0/75) protein 56/75=0.75 [0.64,0.83] | two: slot 0.85 (61/72; at r_p 51/72) protein 29/36=0.81 [0.65,0.90] | three: slot 0.91 (96/105; at r_p 77/105) protein 28/30=0.93 [0.79,0.98]
+
+-- labels expected, head gate free
+post_loop/raw/inert/own_field          | one: slot 0.48 (36/75; at r_p 0/75) protein 36/75=0.48 [0.37,0.59] | two: slot 0.65 (47/72; at r_p 51/72) protein 20/36=0.56 [0.40,0.70] | three: slot 0.88 (92/105; at r_p 77/105) protein 24/30=0.80 [0.63,0.90]
+post_loop/raw/live/own_field           | one: slot 0.53 (40/75; at r_p 0/75) protein 40/75=0.53 [0.42,0.64] | two: slot 0.72 (52/72; at r_p 51/72) protein 22/36=0.61 [0.45,0.75] | three: slot 0.91 (95/105; at r_p 77/105) protein 27/30=0.90 [0.74,0.97]
+post_loop/normalised/inert/own_field   | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.71 (51/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.76 (80/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+post_loop/normalised/live/own_field    | one: slot 0.68 (51/75; at r_p 0/75) protein 51/75=0.68 [0.57,0.77] | two: slot 0.89 (64/72; at r_p 51/72) protein 28/36=0.78 [0.62,0.88] | three: slot 0.92 (97/105; at r_p 77/105) protein 25/30=0.83 [0.66,0.93]
+inside/raw/inert/edge                  | one: slot 0.48 (36/75; at r_p 0/75) protein 36/75=0.48 [0.37,0.59] | two: slot 0.72 (52/72; at r_p 51/72) protein 32/36=0.89 [0.75,0.96] | three: slot 0.91 (95/105; at r_p 77/105) protein 27/30=0.90 [0.74,0.97]
+inside/raw/live/edge                   | one: slot 0.55 (41/75; at r_p 0/75) protein 41/75=0.55 [0.43,0.65] | two: slot 0.72 (52/72; at r_p 51/72) protein 31/36=0.86 [0.71,0.94] | three: slot 0.92 (96/105; at r_p 77/105) protein 29/30=0.97 [0.83,0.99]
+inside/normalised/inert/edge           | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.71 (51/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.76 (80/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+inside/normalised/live/edge            | one: slot 0.84 (63/75; at r_p 0/75) protein 63/75=0.84 [0.74,0.91] | two: slot 0.96 (69/72; at r_p 51/72) protein 32/36=0.89 [0.75,0.96] | three: slot 0.89 (94/105; at r_p 77/105) protein 26/30=0.87 [0.70,0.95]
+inside/raw/inert/node                  | one: slot 0.41 (31/75; at r_p 0/75) protein 31/75=0.41 [0.31,0.53] | two: slot 0.69 (50/72; at r_p 51/72) protein 25/36=0.69 [0.53,0.82] | three: slot 0.91 (95/105; at r_p 77/105) protein 28/30=0.93 [0.79,0.98]
+inside/raw/live/node                   | one: slot 0.60 (45/75; at r_p 0/75) protein 45/75=0.60 [0.49,0.70] | two: slot 0.72 (52/72; at r_p 51/72) protein 26/36=0.72 [0.56,0.84] | three: slot 0.92 (96/105; at r_p 77/105) protein 29/30=0.97 [0.83,0.99]
+inside/normalised/inert/node           | one: slot 0.45 (34/75; at r_p 0/75) protein 34/75=0.45 [0.35,0.57] | two: slot 0.71 (51/72; at r_p 51/72) protein 21/36=0.58 [0.42,0.73] | three: slot 0.76 (80/105; at r_p 77/105) protein 20/30=0.67 [0.49,0.81]
+inside/normalised/live/node            | one: slot 0.79 (59/75; at r_p 0/75) protein 59/75=0.79 [0.68,0.86] | two: slot 0.88 (63/72; at r_p 51/72) protein 31/36=0.86 [0.71,0.94] | three: slot 0.91 (96/105; at r_p 77/105) protein 27/30=0.90 [0.74,0.97]
+
+per-fit group accuracies differing from the JSON's by_group: 0
+page side-of-rest cells checked: 144; differing: 0
+
+== World A, pooled over the nine arms whose centres can move (normalised inert arms left out) ==
+bernoulli gate fixed one            slot 335/675=0.496 (centre at r_p would score 7/675=0.010) protein side of r_p 335/675=0.496 [0.459,0.534]
+bernoulli gate fixed two            slot 427/648=0.659 (centre at r_p would score 459/648=0.708) protein side of r_p 188/324=0.580 [0.526,0.633]
+bernoulli gate fixed three_or_more  slot 669/945=0.708 (centre at r_p would score 693/945=0.733) protein side of r_p 164/270=0.607 [0.548,0.664]
+bernoulli gate free  one            slot 334/675=0.495 (centre at r_p would score 4/675=0.006) protein side of r_p 334/675=0.495 [0.457,0.532]
+bernoulli gate free  two            slot 404/648=0.623 (centre at r_p would score 459/648=0.708) protein side of r_p 160/324=0.494 [0.440,0.548]
+bernoulli gate free  three_or_more  slot 676/945=0.715 (centre at r_p would score 693/945=0.733) protein side of r_p 163/270=0.604 [0.544,0.660]
+expected  gate fixed one            slot 403/675=0.597 (centre at r_p would score 0/675=0.000) protein side of r_p 403/675=0.597 [0.560,0.633]
+expected  gate fixed two            slot 527/648=0.813 (centre at r_p would score 459/648=0.708) protein side of r_p 253/324=0.781 [0.733,0.822]
+expected  gate fixed three_or_more  slot 849/945=0.898 (centre at r_p would score 693/945=0.733) protein side of r_p 242/270=0.896 [0.854,0.927]
+expected  gate free  one            slot 402/675=0.596 (centre at r_p would score 0/675=0.000) protein side of r_p 402/675=0.596 [0.558,0.632]
+expected  gate free  two            slot 501/648=0.773 (centre at r_p would score 459/648=0.708) protein side of r_p 247/324=0.762 [0.713,0.805]
+expected  gate free  three_or_more  slot 856/945=0.906 (centre at r_p would score 693/945=0.733) protein side of r_p 242/270=0.896 [0.854,0.927]
+
+== Unmoved start (normalised inert arms, world A, Bernoulli, head gate fixed): slot accuracy and per-protein side of r_p ==
+post_loop/normalised/inert/own_field   one            slot 0.45  protein side of r_p 34/75  largest | |c - r_p| - 0.05 | 7.1e-16
+post_loop/normalised/inert/own_field   two            slot 0.71  protein side of r_p 21/36  largest | |c - r_p| - 0.05 | 7.1e-16
+post_loop/normalised/inert/own_field   three_or_more  slot 0.76  protein side of r_p 20/30  largest | |c - r_p| - 0.05 | 7.1e-16
+inside/normalised/inert/edge           one            slot 0.45  protein side of r_p 34/75  largest | |c - r_p| - 0.05 | 7.1e-16
+inside/normalised/inert/edge           two            slot 0.71  protein side of r_p 21/36  largest | |c - r_p| - 0.05 | 7.1e-16
+inside/normalised/inert/edge           three_or_more  slot 0.76  protein side of r_p 20/30  largest | |c - r_p| - 0.05 | 7.1e-16
+inside/normalised/inert/node           one            slot 0.45  protein side of r_p 34/75  largest | |c - r_p| - 0.05 | 7.1e-16
+inside/normalised/inert/node           two            slot 0.71  protein side of r_p 21/36  largest | |c - r_p| - 0.05 | 7.1e-16
+inside/normalised/inert/node           three_or_more  slot 0.76  protein side of r_p 20/30  largest | |c - r_p| - 0.05 | 7.1e-16
+
+== Median |fitted c - r_p| per protein (mean of three world medians): B off / B on / B clean / A fitted / A planted; and B off over A fitted, B off over A planted ==
+
+-- labels bernoulli
+post_loop/raw/inert/own_field          one            0.732 / 1.349 / 0.979 / 1.010 / 0.865   ratio 0.72, 0.85; on 1.34, 1.56
+post_loop/raw/inert/own_field          two            0.881 / 0.688 / 0.689 / 1.122 / 1.072   ratio 0.78, 0.82; on 0.61, 0.64
+post_loop/raw/inert/own_field          three_or_more  0.811 / 0.607 / 0.785 / 0.923 / 0.870   ratio 0.88, 0.93; on 0.66, 0.70
+post_loop/raw/live/own_field           one            0.946 / 1.180 / 0.933 / 1.116 / 0.865   ratio 0.85, 1.09; on 1.06, 1.37
+post_loop/raw/live/own_field           two            0.740 / 0.888 / 0.740 / 0.805 / 1.072   ratio 0.92, 0.69; on 1.10, 0.83
+post_loop/raw/live/own_field           three_or_more  0.772 / 0.755 / 0.752 / 0.961 / 0.870   ratio 0.80, 0.89; on 0.79, 0.87
+post_loop/normalised/inert/own_field   one            0.050 / 0.050 / 0.050 / 0.050 / 0.865   ratio 1.00, 0.06; on 1.00, 0.06
+post_loop/normalised/inert/own_field   two            0.050 / 0.050 / 0.050 / 0.050 / 1.072   ratio 1.00, 0.05; on 1.00, 0.05
+post_loop/normalised/inert/own_field   three_or_more  0.050 / 0.050 / 0.050 / 0.050 / 0.870   ratio 1.00, 0.06; on 1.00, 0.06
+post_loop/normalised/live/own_field    one            3.634 / 2.833 / 2.723 / 2.671 / 0.865   ratio 1.36, 4.20; on 1.06, 3.28
+post_loop/normalised/live/own_field    two            4.113 / 3.186 / 3.703 / 3.728 / 1.072   ratio 1.10, 3.84; on 0.85, 2.97
+post_loop/normalised/live/own_field    three_or_more  2.859 / 2.187 / 2.509 / 2.451 / 0.870   ratio 1.17, 3.29; on 0.89, 2.51
+inside/raw/inert/edge                  one            0.147 / 0.000 / 0.390 / 0.730 / 0.865   ratio 0.20, 0.17; on 0.00, 0.00
+inside/raw/inert/edge                  two            0.938 / 0.509 / 0.623 / 0.720 / 1.072   ratio 1.30, 0.87; on 0.71, 0.47
+inside/raw/inert/edge                  three_or_more  1.017 / 0.489 / 0.949 / 0.758 / 0.870   ratio 1.34, 1.17; on 0.65, 0.56
+inside/raw/live/edge                   one            0.702 / 0.359 / 0.571 / 0.699 / 0.865   ratio 1.00, 0.81; on 0.51, 0.42
+inside/raw/live/edge                   two            0.736 / 0.628 / 0.652 / 0.710 / 1.072   ratio 1.04, 0.69; on 0.88, 0.59
+inside/raw/live/edge                   three_or_more  0.851 / 0.322 / 0.885 / 0.842 / 0.870   ratio 1.01, 0.98; on 0.38, 0.37
+inside/normalised/inert/edge           one            0.050 / 0.050 / 0.050 / 0.050 / 0.865   ratio 1.00, 0.06; on 1.00, 0.06
+inside/normalised/inert/edge           two            0.050 / 0.050 / 0.050 / 0.050 / 1.072   ratio 1.00, 0.05; on 1.00, 0.05
+inside/normalised/inert/edge           three_or_more  0.050 / 0.050 / 0.050 / 0.050 / 0.870   ratio 1.00, 0.06; on 1.00, 0.06
+inside/normalised/live/edge            one            1.746 / 1.323 / 2.137 / 1.888 / 0.865   ratio 0.92, 2.02; on 0.70, 1.53
+inside/normalised/live/edge            two            3.360 / 2.788 / 3.989 / 2.862 / 1.072   ratio 1.17, 3.13; on 0.97, 2.60
+inside/normalised/live/edge            three_or_more  1.262 / 1.799 / 2.688 / 2.686 / 0.870   ratio 0.47, 1.45; on 0.67, 2.07
+inside/raw/inert/node                  one            0.814 / 0.000 / 0.798 / 0.997 / 0.865   ratio 0.82, 0.94; on 0.00, 0.00
+inside/raw/inert/node                  two            0.861 / 0.460 / 0.651 / 0.696 / 1.072   ratio 1.24, 0.80; on 0.66, 0.43
+inside/raw/inert/node                  three_or_more  0.931 / 0.482 / 0.929 / 0.910 / 0.870   ratio 1.02, 1.07; on 0.53, 0.55
+inside/raw/live/node                   one            0.799 / 0.423 / 0.791 / 0.850 / 0.865   ratio 0.94, 0.92; on 0.50, 0.49
+inside/raw/live/node                   two            0.749 / 0.704 / 0.636 / 0.732 / 1.072   ratio 1.02, 0.70; on 0.96, 0.66
+inside/raw/live/node                   three_or_more  0.861 / 0.588 / 0.931 / 0.934 / 0.870   ratio 0.92, 0.99; on 0.63, 0.68
+inside/normalised/inert/node           one            0.050 / 0.050 / 0.050 / 0.050 / 0.865   ratio 1.00, 0.06; on 1.00, 0.06
+inside/normalised/inert/node           two            0.050 / 0.050 / 0.050 / 0.050 / 1.072   ratio 1.00, 0.05; on 1.00, 0.05
+inside/normalised/inert/node           three_or_more  0.050 / 0.050 / 0.050 / 0.050 / 0.870   ratio 1.00, 0.06; on 1.00, 0.06
+inside/normalised/live/node            one            0.306 / 0.368 / 0.838 / 1.038 / 0.865   ratio 0.29, 0.35; on 0.35, 0.43
+inside/normalised/live/node            two            0.210 / 0.275 / 1.071 / 0.966 / 1.072   ratio 0.22, 0.20; on 0.28, 0.26
+inside/normalised/live/node            three_or_more  0.288 / 0.301 / 0.863 / 0.759 / 0.870   ratio 0.38, 0.33; on 0.40, 0.35
+
+-- labels expected
+post_loop/raw/inert/own_field          one            0.388 / 0.305 / nan / 0.536 / 0.865   ratio 0.72, 0.45; on 0.57, 0.35
+post_loop/raw/inert/own_field          two            0.501 / 0.695 / nan / 0.536 / 1.072   ratio 0.93, 0.47; on 1.30, 0.65
+post_loop/raw/inert/own_field          three_or_more  0.744 / 0.454 / nan / 0.791 / 0.870   ratio 0.94, 0.85; on 0.57, 0.52
+post_loop/raw/live/own_field           one            0.561 / 0.382 / nan / 0.649 / 0.865   ratio 0.87, 0.65; on 0.59, 0.44
+post_loop/raw/live/own_field           two            0.484 / 0.682 / nan / 0.585 / 1.072   ratio 0.83, 0.45; on 1.17, 0.64
+post_loop/raw/live/own_field           three_or_more  0.844 / 0.522 / nan / 0.776 / 0.870   ratio 1.09, 0.97; on 0.67, 0.60
+post_loop/normalised/inert/own_field   one            0.050 / 0.050 / nan / 0.050 / 0.865   ratio 1.00, 0.06; on 1.00, 0.06
+post_loop/normalised/inert/own_field   two            0.050 / 0.050 / nan / 0.050 / 1.072   ratio 1.00, 0.05; on 1.00, 0.05
+post_loop/normalised/inert/own_field   three_or_more  0.050 / 0.050 / nan / 0.050 / 0.870   ratio 1.00, 0.06; on 1.00, 0.06
+post_loop/normalised/live/own_field    one            2.316 / 0.969 / nan / 0.442 / 0.865   ratio 5.24, 2.68; on 2.19, 1.12
+post_loop/normalised/live/own_field    two            2.374 / 1.463 / nan / 0.678 / 1.072   ratio 3.50, 2.21; on 2.16, 1.36
+post_loop/normalised/live/own_field    three_or_more  2.191 / 1.312 / nan / 0.990 / 0.870   ratio 2.21, 2.52; on 1.33, 1.51
+inside/raw/inert/edge                  one            0.641 / 0.269 / nan / 0.646 / 0.865   ratio 0.99, 0.74; on 0.42, 0.31
+inside/raw/inert/edge                  two            0.605 / 0.366 / nan / 0.671 / 1.072   ratio 0.90, 0.56; on 0.55, 0.34
+inside/raw/inert/edge                  three_or_more  0.808 / 0.421 / nan / 0.853 / 0.870   ratio 0.95, 0.93; on 0.49, 0.48
+inside/raw/live/edge                   one            0.433 / 0.337 / nan / 0.620 / 0.865   ratio 0.70, 0.50; on 0.54, 0.39
+inside/raw/live/edge                   two            0.501 / 0.370 / nan / 0.730 / 1.072   ratio 0.69, 0.47; on 0.51, 0.34
+inside/raw/live/edge                   three_or_more  0.834 / 0.487 / nan / 0.819 / 0.870   ratio 1.02, 0.96; on 0.59, 0.56
+inside/normalised/inert/edge           one            0.050 / 0.050 / nan / 0.050 / 0.865   ratio 1.00, 0.06; on 1.00, 0.06
+inside/normalised/inert/edge           two            0.050 / 0.050 / nan / 0.050 / 1.072   ratio 1.00, 0.05; on 1.00, 0.05
+inside/normalised/inert/edge           three_or_more  0.050 / 0.050 / nan / 0.050 / 0.870   ratio 1.00, 0.06; on 1.00, 0.06
+inside/normalised/live/edge            one            1.404 / 1.407 / nan / 0.658 / 0.865   ratio 2.13, 1.62; on 2.14, 1.63
+inside/normalised/live/edge            two            2.409 / 2.419 / nan / 0.978 / 1.072   ratio 2.46, 2.25; on 2.47, 2.26
+inside/normalised/live/edge            three_or_more  1.875 / 1.404 / nan / 0.619 / 0.870   ratio 3.03, 2.15; on 2.27, 1.61
+inside/raw/inert/node                  one            0.674 / 0.125 / nan / 0.659 / 0.865   ratio 1.02, 0.78; on 0.19, 0.14
+inside/raw/inert/node                  two            0.510 / 0.349 / nan / 0.656 / 1.072   ratio 0.78, 0.48; on 0.53, 0.33
+inside/raw/inert/node                  three_or_more  0.675 / 0.367 / nan / 0.809 / 0.870   ratio 0.83, 0.78; on 0.45, 0.42
+inside/raw/live/node                   one            0.549 / 0.387 / nan / 0.578 / 0.865   ratio 0.95, 0.64; on 0.67, 0.45
+inside/raw/live/node                   two            0.547 / 0.553 / nan / 0.686 / 1.072   ratio 0.80, 0.51; on 0.81, 0.52
+inside/raw/live/node                   three_or_more  0.718 / 0.497 / nan / 0.789 / 0.870   ratio 0.91, 0.82; on 0.63, 0.57
+inside/normalised/inert/node           one            0.050 / 0.050 / nan / 0.050 / 0.865   ratio 1.00, 0.06; on 1.00, 0.06
+inside/normalised/inert/node           two            0.050 / 0.050 / nan / 0.050 / 1.072   ratio 1.00, 0.05; on 1.00, 0.05
+inside/normalised/inert/node           three_or_more  0.050 / 0.050 / nan / 0.050 / 0.870   ratio 1.00, 0.06; on 1.00, 0.06
+inside/normalised/live/node            one            0.510 / 0.271 / nan / 0.616 / 0.865   ratio 0.83, 0.59; on 0.44, 0.31
+inside/normalised/live/node            two            0.609 / 0.306 / nan / 0.773 / 1.072   ratio 0.79, 0.57; on 0.40, 0.29
+inside/normalised/live/node            three_or_more  0.650 / 0.273 / nan / 0.870 / 0.870   ratio 0.75, 0.75; on 0.31, 0.31
+
+counts over the 27 (arm, group) cells whose centres can move:
+   ('bernoulli', 'cells') 27
+   ('bernoulli', 'B off >= A planted') 9
+   ('bernoulli', 'B off >= half A planted') 23
+   ('bernoulli', 'B off >= A fitted') 12
+   ('bernoulli', 'B off >= half A fitted') 22
+   ('bernoulli', 'B on >= A planted') 8
+   ('bernoulli', 'B on >= half A planted') 17
+   ('bernoulli', 'B on >= A fitted') 4
+   ('bernoulli', 'B on >= half A fitted') 20
+   ('bernoulli', 'B clean >= A planted') 12
+   ('bernoulli', 'B clean >= half A planted') 26
+   ('bernoulli', 'B clean >= A fitted') 10
+   ('expected', 'cells') 27
+   ('expected', 'B off >= A planted') 6
+   ('expected', 'B off >= half A planted') 22
+   ('expected', 'B off >= A fitted') 9
+   ('expected', 'B off >= half A fitted') 27
+   ('expected', 'B on >= A planted') 6
+   ('expected', 'B on >= half A planted') 13
+   ('expected', 'B on >= A fitted') 8
+   ('expected', 'B on >= half A fitted') 20
+
+== World A: is the fitted offset the planted one? median |fitted c - planted c| per protein, and correlation of offsets from r_p, pooled over the nine moving arms ==
+bernoulli gate fixed: median |error| 1.169 pH over 1269; pooled correlation +0.024
+bernoulli gate free : median |error| 1.211 pH over 1269; pooled correlation +0.016
+expected  gate fixed: median |error| 0.485 pH over 1269; pooled correlation +0.418
+expected  gate free : median |error| 0.679 pH over 1269; pooled correlation +0.455
+
+== M4: held-out loss with centres at r_p minus fitted (mean [smallest, largest] over world seeds) and how many of the three are positive ==
+post_loop/raw/inert/own_field          | -0.0012 [-0.0051,+0.0023] 1/3 | -0.0040 [-0.0055,-0.0010] 0/3 | +0.0016 [+0.0013,+0.0021] 3/3 | +0.0007 [+0.0005,+0.0010] 3/3
+post_loop/raw/live/own_field           | +0.0009 [-0.0010,+0.0026] 2/3 | +0.0082 [-0.0002,+0.0156] 2/3 | +0.0018 [+0.0013,+0.0021] 3/3 | +0.0010 [+0.0007,+0.0012] 3/3
+post_loop/normalised/inert/own_field   | +0.0000 [+0.0000,+0.0000] 0/3 | +0.0000 [+0.0000,+0.0000] 0/3 | +0.0000 [+0.0000,+0.0000] 0/3 | +0.0000 [+0.0000,+0.0000] 0/3
+post_loop/normalised/live/own_field    | -0.0188 [-0.0375,+0.0079] 1/3 | -0.0335 [-0.0565,-0.0097] 0/3 | +0.0002 [+0.0001,+0.0003] 3/3 | +0.0002 [+0.0001,+0.0003] 3/3
+inside/raw/inert/edge                  | +0.0014 [-0.0015,+0.0033] 2/3 | +0.0101 [+0.0039,+0.0185] 3/3 | +0.0019 [+0.0016,+0.0022] 3/3 | +0.0008 [+0.0005,+0.0011] 3/3
+inside/raw/live/edge                   | -0.0004 [-0.0029,+0.0031] 1/3 | +0.0169 [+0.0071,+0.0271] 3/3 | +0.0020 [+0.0017,+0.0022] 3/3 | +0.0008 [+0.0006,+0.0010] 3/3
+inside/normalised/inert/edge           | +0.0000 [+0.0000,+0.0000] 0/3 | +0.0000 [+0.0000,+0.0000] 0/3 | +0.0000 [+0.0000,+0.0000] 0/3 | +0.0000 [+0.0000,+0.0000] 0/3
+inside/normalised/live/edge            | -0.0318 [-0.0409,-0.0243] 0/3 | -0.0175 [-0.0347,-0.0050] 0/3 | +0.0002 [+0.0001,+0.0004] 3/3 | +0.0002 [+0.0000,+0.0004] 3/3
+inside/raw/inert/node                  | +0.0006 [-0.0015,+0.0017] 2/3 | -0.0001 [-0.0012,+0.0012] 1/3 | +0.0019 [+0.0017,+0.0022] 3/3 | +0.0008 [+0.0005,+0.0011] 3/3
+inside/raw/live/node                   | -0.0008 [-0.0026,+0.0001] 1/3 | +0.0023 [-0.0016,+0.0060] 2/3 | +0.0019 [+0.0018,+0.0021] 3/3 | +0.0008 [+0.0006,+0.0011] 3/3
+inside/normalised/inert/node           | +0.0000 [+0.0000,+0.0000] 0/3 | +0.0000 [+0.0000,+0.0000] 0/3 | +0.0000 [+0.0000,+0.0000] 0/3 | +0.0000 [+0.0000,+0.0000] 0/3
+inside/normalised/live/node            | -0.0003 [-0.0019,+0.0016] 1/3 | -0.0023 [-0.0098,+0.0015] 2/3 | +0.0001 [+0.0001,+0.0002] 3/3 | +0.0002 [+0.0000,+0.0006] 3/3
+bernoulli gate fixed: M4 change positive in 11 of 27 fits (nine moving arms); median -0.00091; fitted held-out loss above the planted model's in 22 of 36
+bernoulli gate free : M4 change positive in 13 of 27 fits (nine moving arms); median -0.00020; fitted held-out loss above the planted model's in 36 of 36
+expected  gate fixed: M4 change positive in 27 of 27 fits (nine moving arms); median +0.00168; fitted held-out loss above the planted model's in 27 of 36
+expected  gate free : M4 change positive in 27 of 27 fits (nine moving arms); median +0.00060; fitted held-out loss above the planted model's in 36 of 36
+
+== Head gate free against fixed, world A, per-arm means over world seeds: training end, held-out fitted, held-out planted ==
+bernoulli gate fixed: training end 0.607-0.638; held-out fitted 0.617-0.649; planted 0.617-0.632
+bernoulli gate free : training end 0.520-0.586; held-out fitted 0.701-0.764; planted 0.617-0.632
+expected  gate fixed: training end 0.619-0.633; held-out fitted 0.622-0.633; planted 0.622-0.633
+expected  gate free : training end 0.619-0.633; held-out fitted 0.622-0.633; planted 0.622-0.633
+
+fits whose training loss ends above its first step's by more than 1e-6: 20 of 324
+   ('inside/normalised/live/edge', 'A', 'bernoulli', 'fixed', 'off') 3
+   ('inside/normalised/live/edge', 'B', 'bernoulli', 'fixed', 'off') 3
+   ('inside/normalised/live/edge', 'B', 'bernoulli', 'fixed', 'on') 3
+   ('inside/normalised/live/edge', 'B', 'expected', 'fixed', 'off') 1
+   ('inside/normalised/live/edge', 'B', 'expected', 'fixed', 'on') 2
+   ('inside/normalised/live/edge', 'B_clean', 'bernoulli', 'fixed', 'off') 3
+   ('inside/normalised/live/node', 'A', 'bernoulli', 'fixed', 'off') 1
+   ('inside/normalised/live/node', 'B', 'bernoulli', 'fixed', 'off') 1
+   ('inside/normalised/live/node', 'B', 'bernoulli', 'fixed', 'on') 1
+   ('inside/normalised/live/node', 'B', 'expected', 'fixed', 'on') 1
+   ('inside/normalised/live/node', 'B_clean', 'bernoulli', 'fixed', 'off') 1
+   largest rise 0.0537: B_clean seed 2 inside/normalised/live/edge (0.6185 to 0.6722)
+
+unsettled perturbations, most in one fit, by world (training at start / at end / at some step; held-out under the fit):
+   A: 3 / 11 / 16 (logged steps only) ; 3; arms with any: ['inside/normalised/live/edge', 'inside/normalised/live/node', 'inside/raw/live/edge', 'inside/raw/live/node']
+   B: 10 / 17 / 21 (logged steps only) ; 7; arms with any: ['inside/normalised/live/edge', 'inside/normalised/live/node', 'inside/raw/live/edge', 'inside/raw/live/node']
+   B_clean: 4 / 15 / 15 (logged steps only) ; 4; arms with any: ['inside/normalised/live/edge', 'inside/normalised/live/node', 'inside/raw/live/edge', 'inside/raw/live/node']
+
+== World A, head gate fixed, the nine moving arms: median |fitted - planted centre|, median |planted centre - r_p| (the error of a centre left at r_p), and the share of proteins whose fitted centre is the nearer of the two ==
+bernoulli all nine         group all            1.169 / 0.970 / 498/1269=0.392
+bernoulli all nine         group one            1.305 / 0.962 / 233/675=0.345
+bernoulli all nine         group two            1.175 / 1.083 / 137/324=0.423
+bernoulli all nine         group three_or_more  0.966 / 0.856 / 128/270=0.474
+bernoulli raw inert        group all            1.013 / 0.970 / 193/423=0.456
+bernoulli raw live         group all            1.031 / 0.970 / 184/423=0.435
+bernoulli normalised live  group all            1.928 / 0.970 / 121/423=0.286
+expected  all nine         group all            0.485 / 0.970 / 887/1269=0.699
+expected  all nine         group one            0.704 / 0.962 / 395/675=0.585
+expected  all nine         group two            0.449 / 1.083 / 251/324=0.775
+expected  all nine         group three_or_more  0.226 / 0.856 / 241/270=0.893
+expected  raw inert        group all            0.575 / 0.970 / 273/423=0.645
+expected  raw live         group all            0.456 / 0.970 / 290/423=0.686
+expected  normalised live  group all            0.475 / 0.970 / 324/423=0.766

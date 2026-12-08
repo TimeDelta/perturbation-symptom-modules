@@ -1,0 +1,49 @@
+aasm_hypersomnolence_2021 idiopathic_hypersomnia narcolepsy modafinil pitolisant 1  silent cells: 0
+nice_cg185 bipolar_depression mania olanzapine olanzapine_plus_fluoxetine -1 OVERLAP silent cells: 1
+nice_ng222 psychotic_depression unipolar_depression antidepressant_plus_antipsychotic ssri 1 OVERLAP silent cells: 1
+nice_ng97 alzheimers_cognition lewy_body_dementia_cognition cholinesterase_inhibitor donepezil 1 OVERLAP silent cells: 2
+nice_ng97 alzheimers_cognition lewy_body_dementia_cognition cholinesterase_inhibitor rivastigmine 1 OVERLAP silent cells: 2
+vadod_ptsd_2023 ptsd ptsd_nightmares benzodiazepine paroxetine -1  silent cells: 2
+vadod_ptsd_2023 ptsd ptsd_nightmares benzodiazepine sertraline -1  silent cells: 2
+vadod_ptsd_2023 ptsd ptsd_nightmares benzodiazepine venlafaxine -1  silent cells: 2
+vadod_ptsd_2023 ptsd ptsd_nightmares paroxetine prazosin 1  silent cells: 2
+vadod_ptsd_2023 ptsd ptsd_nightmares prazosin sertraline -1  silent cells: 2
+vadod_ptsd_2023 ptsd ptsd_nightmares prazosin venlafaxine -1  silent cells: 2
+vadod_suicide_2024 mood_disorder_with_suicide_risk schizophrenia_with_suicide_risk clozapine lithium -1  silent cells: 2
+contrasts whose two treatments share a compound: 4 of 102
+silent (filled) cells per contrast: {0: 2, 2: 56, 1: 30, 3: 14}
+antidepressant_plus_antipsychotic ['CID100002771', 'CID100003386', 'CID100004585', 'CID100004691', 'CID100005002', 'CID100005203']
+aripiprazole ['CID100060795']
+asenapine ['CID100156326']
+benzodiazepine ['CID100002802', 'CID100003958']
+bupropion ['CID100000444']
+cariprazine ['RXCUI:1667655']
+cholinesterase_inhibitor ['CID100003152', 'CID100003449', 'CID100005077']
+clozapine ['CID100002818']
+donepezil ['CID100003152']
+haloperidol ['CID100003559']
+haloperidol_plus_promethazine ['CID100003559', 'CID100004927']
+lamotrigine ['CID100003878']
+levodopa ['RXCUI:6375']
+lisdexamfetamine ['CID111597697']
+lithium ['CID100011125']
+lorazepam ['CID100003958']
+lurasidone ['CID100213046']
+methylphenidate ['CID100004158']
+mirtazapine ['CID100004205']
+modafinil ['CID100004236']
+non_clozapine_antipsychotic ['CID100003559', 'CID100004585', 'CID100005002', 'CID100005073', 'CID100060795', 'CID100115237']
+olanzapine ['CID100004585']
+olanzapine_plus_fluoxetine ['CID100003386', 'CID100004585']
+paliperidone ['CID100115237']
+paroxetine ['CID100004691']
+pitolisant ['RXCUI:2197878']
+prazosin ['CID100004893']
+quetiapine ['CID100005002']
+risperidone ['CID100005073']
+rivastigmine ['CID100005077']
+sertraline ['CID100005203']
+snri ['CID100005656', 'CID100060834']
+ssri ['CID100002771', 'CID100003386', 'CID100004691', 'CID100005203']
+valproate ['CID100003121']
+venlafaxine ['CID100005656']

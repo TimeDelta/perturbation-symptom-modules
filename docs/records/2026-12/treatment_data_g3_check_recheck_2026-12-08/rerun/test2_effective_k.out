@@ -1,0 +1,139 @@
+construct sets of the presentations in the informative pairs:
+   bipolar_depression ['anhedonia', 'depressed_mood', 'elevated_mood_or_mania']
+   mania ['elevated_mood_or_mania']
+   unipolar_depression ['anhedonia', 'depressed_mood']
+   psychotic_depression ['anhedonia', 'depressed_mood', 'psychosis']
+   ptsd ['anxiety']
+   ptsd_nightmares ['abnormal_dreams']
+   parkinsons_disease_motor ['parkinsonism']
+   psychosis_in_parkinsons_disease ['parkinsonism', 'psychosis']
+   daytime_sleepiness_in_parkinsons_disease ['parkinsonism', 'somnolence_or_hypersomnia']
+   mood_disorder_with_suicide_risk ['depressed_mood', 'suicidality']
+   schizophrenia_with_suicide_risk ['psychosis', 'suicidality']
+   narcolepsy ['somnolence_or_hypersomnia']
+   idiopathic_hypersomnia ['somnolence_or_hypersomnia']
+   alzheimers_cognition ['cognitive_impairment']
+   lewy_body_dementia_cognition ['cognitive_impairment', 'parkinsonism', 'psychosis']
+
+== ordinal/missing: 2 contrasts; flagged T 1, C 0, A 0; informative 1
+   informative by guideline: {'nice_cg185': 1}
+   informative by presentation pair: {'bipolar_depression|mania': 1}
+   presentation pairs (clusters) 1; independent presentation differences (graph rank) 1; guidelines 1
+   effective n, per_guideline: rho 1.0: 1.0, rho 0.5: 1.0, rho 0.3: 1.0, rho 0.0: 1.0
+   effective n, per_contrast: rho 1.0: 1.0, rho 0.5: 1.0, rho 0.3: 1.0, rho 0.0: 1.0
+   G3's equal-cluster formula on these: rho 1.0: 1.0, rho 0.5: 1.0, rho 0.3: 1.0
+
+== ordinal/below_every_listed, only contrasts with at most 0 silence-filled cells: 2 contrasts; flagged T 1, C 0, A 0; informative 1
+   informative by guideline: {'nice_cg185': 1}
+   informative by presentation pair: {'bipolar_depression|mania': 1}
+   presentation pairs (clusters) 1; independent presentation differences (graph rank) 1; guidelines 1
+   effective n, per_guideline: rho 1.0: 1.0, rho 0.5: 1.0, rho 0.3: 1.0, rho 0.0: 1.0
+   effective n, per_contrast: rho 1.0: 1.0, rho 0.5: 1.0, rho 0.3: 1.0, rho 0.0: 1.0
+   G3's equal-cluster formula on these: rho 1.0: 1.0, rho 0.5: 1.0, rho 0.3: 1.0
+
+== ordinal/below_every_listed, only contrasts with at most 1 silence-filled cells: 32 contrasts; flagged T 1, C 4, A 0; informative 27
+   informative by guideline: {'canmat_isbd_2018': 12, 'nice_cg185': 8, 'nice_ng222': 1, 'vadod_bd_2023': 6}
+   informative by presentation pair: {'bipolar_depression|mania': 26, 'psychotic_depression|unipolar_depression': 1}
+   conflicting: [('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'paliperidone'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'risperidone'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'valproate')]
+   presentation pairs (clusters) 2; independent presentation differences (graph rank) 2; guidelines 4
+   effective n, per_guideline: rho 1.0: 1.6, rho 0.5: 2.8, rho 0.3: 4.0, rho 0.0: 11.6
+   effective n, per_contrast: rho 1.0: 1.1, rho 0.5: 2.1, rho 0.3: 3.3, rho 0.0: 27.0
+   G3's equal-cluster formula on these: rho 1.0: 2.0, rho 0.5: 3.7, rho 0.3: 5.7
+
+== ordinal/below_every_listed, only contrasts with at most 2 silence-filled cells: 88 contrasts; flagged T 1, C 9, A 2; informative 76
+   informative by guideline: {'canmat_isbd_2018': 26, 'nice_cg185': 20, 'nice_ng222': 1, 'nice_ng71': 11, 'vadod_bd_2023': 11, 'vadod_ptsd_2023': 6, 'vadod_suicide_2024': 1}
+   informative by presentation pair: {'bipolar_depression|mania': 57, 'psychotic_depression|unipolar_depression': 1, 'parkinsons_disease_motor|psychosis_in_parkinsons_disease': 5, 'daytime_sleepiness_in_parkinsons_disease|psychosis_in_parkinsons_disease': 5, 'daytime_sleepiness_in_parkinsons_disease|parkinsons_disease_motor': 1, 'ptsd|ptsd_nightmares': 6, 'mood_disorder_with_suicide_risk|schizophrenia_with_suicide_risk': 1}
+   conflicting: [('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'paliperidone'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'risperidone'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'valproate'), ('nice_cg185', ('bipolar_depression', 'mania'), 'lithium', 'risperidone'), ('nice_cg185', ('bipolar_depression', 'mania'), 'lithium', 'valproate'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'lithium', 'paliperidone'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'lithium', 'risperidone')]
+   presentation pairs (clusters) 7; independent presentation differences (graph rank) 6; guidelines 7
+   effective n, per_guideline: rho 1.0: 3.9, rho 0.5: 6.6, rho 0.3: 9.0, rho 0.0: 20.1
+   effective n, per_contrast: rho 1.0: 1.7, rho 0.5: 3.4, rho 0.3: 5.5, rho 0.0: 76.0
+   G3's equal-cluster formula on these: rho 1.0: 7.0, rho 0.5: 12.8, rho 0.3: 19.2
+
+== ordinal/below_every_listed: 102 contrasts; flagged T 1, C 9, A 2; informative 90
+   informative by guideline: {'canmat_isbd_2018': 26, 'nice_cg185': 20, 'nice_ng222': 1, 'nice_ng71': 25, 'vadod_bd_2023': 11, 'vadod_ptsd_2023': 6, 'vadod_suicide_2024': 1}
+   informative by presentation pair: {'bipolar_depression|mania': 57, 'psychotic_depression|unipolar_depression': 1, 'daytime_sleepiness_in_parkinsons_disease|parkinsons_disease_motor': 7, 'daytime_sleepiness_in_parkinsons_disease|psychosis_in_parkinsons_disease': 9, 'parkinsons_disease_motor|psychosis_in_parkinsons_disease': 9, 'ptsd|ptsd_nightmares': 6, 'mood_disorder_with_suicide_risk|schizophrenia_with_suicide_risk': 1}
+   conflicting: [('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'paliperidone'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'risperidone'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'valproate'), ('nice_cg185', ('bipolar_depression', 'mania'), 'lithium', 'risperidone'), ('nice_cg185', ('bipolar_depression', 'mania'), 'lithium', 'valproate'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'lithium', 'paliperidone'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'lithium', 'risperidone')]
+   presentation pairs (clusters) 7; independent presentation differences (graph rank) 6; guidelines 7
+   effective n, per_guideline: rho 1.0: 4.0, rho 0.5: 6.7, rho 0.3: 9.1, rho 0.0: 20.5
+   effective n, per_contrast: rho 1.0: 2.3, rho 0.5: 4.5, rho 0.3: 7.3, rho 0.0: 90.0
+   G3's equal-cluster formula on these: rho 1.0: 7.0, rho 0.5: 13.0, rho 0.3: 19.7
+
+== first_tier/missing: 2 contrasts; flagged T 1, C 0, A 0; informative 1
+   informative by guideline: {'nice_cg185': 1}
+   informative by presentation pair: {'bipolar_depression|mania': 1}
+   presentation pairs (clusters) 1; independent presentation differences (graph rank) 1; guidelines 1
+   effective n, per_guideline: rho 1.0: 1.0, rho 0.5: 1.0, rho 0.3: 1.0, rho 0.0: 1.0
+   effective n, per_contrast: rho 1.0: 1.0, rho 0.5: 1.0, rho 0.3: 1.0, rho 0.0: 1.0
+   G3's equal-cluster formula on these: rho 1.0: 1.0, rho 0.5: 1.0, rho 0.3: 1.0
+
+== first_tier/below_every_listed, only contrasts with at most 0 silence-filled cells: 2 contrasts; flagged T 1, C 0, A 0; informative 1
+   informative by guideline: {'nice_cg185': 1}
+   informative by presentation pair: {'bipolar_depression|mania': 1}
+   presentation pairs (clusters) 1; independent presentation differences (graph rank) 1; guidelines 1
+   effective n, per_guideline: rho 1.0: 1.0, rho 0.5: 1.0, rho 0.3: 1.0, rho 0.0: 1.0
+   effective n, per_contrast: rho 1.0: 1.0, rho 0.5: 1.0, rho 0.3: 1.0, rho 0.0: 1.0
+   G3's equal-cluster formula on these: rho 1.0: 1.0, rho 0.5: 1.0, rho 0.3: 1.0
+
+== first_tier/below_every_listed, only contrasts with at most 1 silence-filled cells: 29 contrasts; flagged T 2, C 5, A 0; informative 22
+   informative by guideline: {'canmat_isbd_2018': 13, 'nice_cg185': 7, 'nice_ng222': 1, 'vadod_bd_2023': 1}
+   informative by presentation pair: {'bipolar_depression|mania': 21, 'psychotic_depression|unipolar_depression': 1}
+   conflicting: [('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'paliperidone'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'risperidone'), ('nice_cg185', ('bipolar_depression', 'mania'), 'lithium', 'olanzapine'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'lithium', 'olanzapine')]
+   presentation pairs (clusters) 2; independent presentation differences (graph rank) 2; guidelines 4
+   effective n, per_guideline: rho 1.0: 1.6, rho 0.5: 2.6, rho 0.3: 3.5, rho 0.0: 7.2
+   effective n, per_contrast: rho 1.0: 1.1, rho 0.5: 2.1, rho 0.3: 3.3, rho 0.0: 22.0
+   G3's equal-cluster formula on these: rho 1.0: 2.0, rho 0.5: 3.7, rho 0.3: 5.5
+
+== first_tier/below_every_listed, only contrasts with at most 2 silence-filled cells: 85 contrasts; flagged T 2, C 9, A 2; informative 72
+   informative by guideline: {'canmat_isbd_2018': 33, 'nice_cg185': 17, 'nice_ng222': 1, 'nice_ng71': 11, 'vadod_bd_2023': 2, 'vadod_ptsd_2023': 7, 'vadod_suicide_2024': 1}
+   informative by presentation pair: {'bipolar_depression|mania': 52, 'psychotic_depression|unipolar_depression': 1, 'parkinsons_disease_motor|psychosis_in_parkinsons_disease': 5, 'daytime_sleepiness_in_parkinsons_disease|psychosis_in_parkinsons_disease': 5, 'daytime_sleepiness_in_parkinsons_disease|parkinsons_disease_motor': 1, 'ptsd|ptsd_nightmares': 7, 'mood_disorder_with_suicide_risk|schizophrenia_with_suicide_risk': 1}
+   conflicting: [('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'paliperidone'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'risperidone'), ('nice_cg185', ('bipolar_depression', 'mania'), 'lithium', 'olanzapine'), ('nice_cg185', ('bipolar_depression', 'mania'), 'lithium', 'risperidone'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'lithium', 'olanzapine'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'lithium', 'paliperidone'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'lithium', 'risperidone')]
+   presentation pairs (clusters) 7; independent presentation differences (graph rank) 6; guidelines 7
+   effective n, per_guideline: rho 1.0: 3.9, rho 0.5: 6.4, rho 0.3: 8.6, rho 0.0: 17.4
+   effective n, per_contrast: rho 1.0: 1.8, rho 0.5: 3.6, rho 0.3: 5.8, rho 0.0: 72.0
+   G3's equal-cluster formula on these: rho 1.0: 7.0, rho 0.5: 12.8, rho 0.3: 19.0
+
+== first_tier/below_every_listed: 95 contrasts; flagged T 2, C 9, A 2; informative 82
+   informative by guideline: {'canmat_isbd_2018': 33, 'nice_cg185': 17, 'nice_ng222': 1, 'nice_ng71': 21, 'vadod_bd_2023': 2, 'vadod_ptsd_2023': 7, 'vadod_suicide_2024': 1}
+   informative by presentation pair: {'bipolar_depression|mania': 52, 'psychotic_depression|unipolar_depression': 1, 'daytime_sleepiness_in_parkinsons_disease|parkinsons_disease_motor': 7, 'parkinsons_disease_motor|psychosis_in_parkinsons_disease': 7, 'daytime_sleepiness_in_parkinsons_disease|psychosis_in_parkinsons_disease': 7, 'ptsd|ptsd_nightmares': 7, 'mood_disorder_with_suicide_risk|schizophrenia_with_suicide_risk': 1}
+   conflicting: [('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'paliperidone'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'lithium', 'risperidone'), ('nice_cg185', ('bipolar_depression', 'mania'), 'lithium', 'olanzapine'), ('nice_cg185', ('bipolar_depression', 'mania'), 'lithium', 'risperidone'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'lithium', 'olanzapine'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'lithium', 'paliperidone'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'lithium', 'risperidone')]
+   presentation pairs (clusters) 7; independent presentation differences (graph rank) 6; guidelines 7
+   effective n, per_guideline: rho 1.0: 4.0, rho 0.5: 6.5, rho 0.3: 8.7, rho 0.0: 17.6
+   effective n, per_contrast: rho 1.0: 2.3, rho 0.5: 4.5, rho 0.3: 7.2, rho 0.0: 82.0
+   G3's equal-cluster formula on these: rho 1.0: 7.0, rho 0.5: 12.9, rho 0.3: 19.5
+
+== for_against/missing: 0 contrasts
+
+== for_against/below_every_listed, only contrasts with at most 0 silence-filled cells: 0 contrasts; flagged T 0, C 0, A 0; informative 0
+   no informative contrast
+
+== for_against/below_every_listed, only contrasts with at most 1 silence-filled cells: 41 contrasts; flagged T 2, C 3, A 0; informative 36
+   informative by guideline: {'canmat_isbd_2018': 14, 'nice_cg185': 12, 'nice_ng222': 1, 'vadod_bd_2023': 9}
+   informative by presentation pair: {'bipolar_depression|mania': 35, 'psychotic_depression|unipolar_depression': 1}
+   conflicting: [('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'cariprazine', 'quetiapine'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'cariprazine', 'quetiapine')]
+   presentation pairs (clusters) 2; independent presentation differences (graph rank) 2; guidelines 4
+   effective n, per_guideline: rho 1.0: 1.6, rho 0.5: 2.8, rho 0.3: 4.1, rho 0.0: 12.6
+   effective n, per_contrast: rho 1.0: 1.1, rho 0.5: 2.1, rho 0.3: 3.3, rho 0.0: 36.0
+   G3's equal-cluster formula on these: rho 1.0: 2.0, rho 0.5: 3.8, rho 0.3: 5.9
+
+== for_against/below_every_listed, only contrasts with at most 2 silence-filled cells: 87 contrasts; flagged T 2, C 4, A 2; informative 79
+   informative by guideline: {'canmat_isbd_2018': 28, 'nice_cg185': 20, 'nice_ng222': 1, 'nice_ng71': 9, 'vadod_bd_2023': 14, 'vadod_ptsd_2023': 6, 'vadod_suicide_2024': 1}
+   informative by presentation pair: {'bipolar_depression|mania': 62, 'psychotic_depression|unipolar_depression': 1, 'parkinsons_disease_motor|psychosis_in_parkinsons_disease': 4, 'daytime_sleepiness_in_parkinsons_disease|psychosis_in_parkinsons_disease': 4, 'daytime_sleepiness_in_parkinsons_disease|parkinsons_disease_motor': 1, 'ptsd|ptsd_nightmares': 6, 'mood_disorder_with_suicide_risk|schizophrenia_with_suicide_risk': 1}
+   conflicting: [('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'cariprazine', 'quetiapine'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'cariprazine', 'quetiapine')]
+   presentation pairs (clusters) 7; independent presentation differences (graph rank) 6; guidelines 7
+   effective n, per_guideline: rho 1.0: 3.9, rho 0.5: 6.6, rho 0.3: 9.0, rho 0.0: 20.1
+   effective n, per_contrast: rho 1.0: 1.6, rho 0.5: 3.1, rho 0.3: 5.1, rho 0.0: 79.0
+   G3's equal-cluster formula on these: rho 1.0: 7.0, rho 0.5: 12.9, rho 0.3: 19.3
+
+== for_against/below_every_listed: 101 contrasts; flagged T 2, C 4, A 2; informative 93
+   informative by guideline: {'canmat_isbd_2018': 28, 'nice_cg185': 20, 'nice_ng222': 1, 'nice_ng71': 23, 'vadod_bd_2023': 14, 'vadod_ptsd_2023': 6, 'vadod_suicide_2024': 1}
+   informative by presentation pair: {'bipolar_depression|mania': 62, 'psychotic_depression|unipolar_depression': 1, 'daytime_sleepiness_in_parkinsons_disease|parkinsons_disease_motor': 7, 'daytime_sleepiness_in_parkinsons_disease|psychosis_in_parkinsons_disease': 8, 'parkinsons_disease_motor|psychosis_in_parkinsons_disease': 8, 'ptsd|ptsd_nightmares': 6, 'mood_disorder_with_suicide_risk|schizophrenia_with_suicide_risk': 1}
+   conflicting: [('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('canmat_isbd_2018', ('bipolar_depression', 'mania'), 'cariprazine', 'quetiapine'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'cariprazine', 'lithium'), ('vadod_bd_2023', ('bipolar_depression', 'mania'), 'cariprazine', 'quetiapine')]
+   presentation pairs (clusters) 7; independent presentation differences (graph rank) 6; guidelines 7
+   effective n, per_guideline: rho 1.0: 4.0, rho 0.5: 6.7, rho 0.3: 9.1, rho 0.0: 20.7
+   effective n, per_contrast: rho 1.0: 2.1, rho 0.5: 4.2, rho 0.3: 6.7, rho 0.0: 93.0
+   G3's equal-cluster formula on these: rho 1.0: 7.0, rho 0.5: 13.0, rho 0.3: 19.8
+
+All 102 (no flags removed): cluster sizes [66, 9, 9, 7, 6, 2, 1, 1, 1] ; Kish mean size sum m^2/N = 45.2
+   per_contrast effective n: rho 1.0: 2.3, rho 0.5: 4.4, rho 0.3: 7.2
+   per_guideline effective n: rho 1.0: 5.6, rho 0.5: 8.9, rho 0.3: 11.6
+   G3's figures 9 / 17 / 25 from 102/(1+(11.33-1)rho): [9.0, 16.5, 24.9]

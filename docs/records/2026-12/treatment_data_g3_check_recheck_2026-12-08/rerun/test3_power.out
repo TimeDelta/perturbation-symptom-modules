@@ -1,0 +1,28 @@
+Part 1: G3 section 3.3 table, re-derived
+k | needed | p | power at q=0.3, 0.5, 0.7 (Binomial(k,q) >= needed)
+3 not attainable; smallest p 0.167
+4 3 0.0417 [0.08, 0.31, 0.65]
+5 4 0.0083 [0.03, 0.19, 0.53]
+6 4 0.0222 [0.07, 0.34, 0.74]
+7 4 0.0183 [0.13, 0.5, 0.87]
+8 4 0.0191 [0.19, 0.64, 0.94]
+9 4 0.019 [0.27, 0.75, 0.97]
+10 4 0.019 [0.35, 0.83, 0.99]
+11 4 0.019 [0.43, 0.89, 1.0]
+13 4 0.019 [0.58, 0.95, 1.0]
+20 4 0.019 [0.89, 1.0, 1.0]
+25 4 0.019 [0.97, 1.0, 1.0]
+simulated P(>=4 fixed points), k=7: 0.0181 (formula 0.0183)
+simulated P(>=4 fixed points), k=13: 0.0189 (formula 0.0190)
+
+Part 2: the harness's statistic on synthetic profiles
+n_items 9 (HAM-D constructs). Rows: s (between-compound similarity), r (trial reliability), f (model fidelity)
+s, r, f | power at k = [4, 5, 6, 8, 11, 13, 20]
+0.2 0.9 1.0 | [np.float64(0.99), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+0.2 0.9 0.5 | [np.float64(0.72), np.float64(0.94), np.float64(0.99), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+0.2 0.35 1.0 | [np.float64(0.61), np.float64(0.83), np.float64(0.94), np.float64(0.97), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+0.2 0.35 0.5 | [np.float64(0.34), np.float64(0.55), np.float64(0.62), np.float64(0.73), np.float64(0.89), np.float64(0.94), np.float64(0.98)]
+0.2 0.35 0.25 | [np.float64(0.16), np.float64(0.31), np.float64(0.44), np.float64(0.49), np.float64(0.62), np.float64(0.65), np.float64(0.85)]
+0.5 0.35 0.5 | [np.float64(0.17), np.float64(0.29), np.float64(0.39), np.float64(0.53), np.float64(0.67), np.float64(0.67), np.float64(0.84)]
+0.9 0.9 1.0 | [np.float64(0.52), np.float64(0.82), np.float64(0.93), np.float64(0.98), np.float64(0.99), np.float64(1.0), np.float64(1.0)]
+0.9 0.35 0.5 | [np.float64(0.04), np.float64(0.09), np.float64(0.08), np.float64(0.09), np.float64(0.12), np.float64(0.14), np.float64(0.16)]

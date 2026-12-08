@@ -1,0 +1,74 @@
+# A. First-choice statistics, grown against module-free (primary reading)
+  seeds 0 to 4 (page) | one_module_each | kappa 1: grown: first 27 of 40, top 0.675, regret 0.1014, mean own rank 2.050; module_free: first 25 of 40, top 0.625, regret 0.1236, mean own rank 1.750
+      first: grown minus module-free mean +0.400; grown higher in 2, equal in 2, lower in 1 of 5; paired t p 0.477, Wilcoxon (zeros dropped) p 0.750
+      top: grown minus module-free mean +0.050; grown higher in 2, equal in 2, lower in 1 of 5; paired t p 0.477, Wilcoxon (zeros dropped) p 0.750
+      regret: grown minus module-free mean -0.022; grown higher in 2, equal in 0, lower in 3 of 5; paired t p 0.467, Wilcoxon (zeros dropped) p 0.625
+  seeds 0 to 4 (page) | one_module_each | kappa 4: grown: first 28 of 40, top 0.700, regret 0.0973, mean own rank 1.975; module_free: first 25 of 40, top 0.625, regret 0.1274, mean own rank 1.675
+      first: grown minus module-free mean +0.600; grown higher in 3, equal in 1, lower in 1 of 5; paired t p 0.305, Wilcoxon (zeros dropped) p 0.500
+      top: grown minus module-free mean +0.075; grown higher in 3, equal in 1, lower in 1 of 5; paired t p 0.305, Wilcoxon (zeros dropped) p 0.500
+      regret: grown minus module-free mean -0.030; grown higher in 1, equal in 0, lower in 4 of 5; paired t p 0.261, Wilcoxon (zeros dropped) p 0.188
+  seeds 0 to 4 (page) | potency_varied | kappa 1: grown: first 24 of 40, top 0.675, regret 0.0504, mean own rank 2.200; module_free: first 25 of 40, top 0.550, regret 0.0887, mean own rank 1.725
+      first: grown minus module-free mean -0.200; grown higher in 2, equal in 1, lower in 2 of 5; paired t p 0.749, Wilcoxon (zeros dropped) p 1.000
+      top: grown minus module-free mean +0.125; grown higher in 3, equal in 2, lower in 0 of 5; paired t p 0.142, Wilcoxon (zeros dropped) p 0.250
+      regret: grown minus module-free mean -0.038; grown higher in 0, equal in 0, lower in 5 of 5; paired t p 0.041, Wilcoxon (zeros dropped) p 0.062
+  seeds 0 to 4 (page) | potency_varied | kappa 4: grown: first 25 of 40, top 0.650, regret 0.0668, mean own rank 2.100; module_free: first 25 of 40, top 0.625, regret 0.0852, mean own rank 1.675
+      first: grown minus module-free mean +0.000; grown higher in 2, equal in 0, lower in 3 of 5; paired t p 1.000, Wilcoxon (zeros dropped) p 1.000
+      top: grown minus module-free mean +0.025; grown higher in 2, equal in 0, lower in 3 of 5; paired t p 0.799, Wilcoxon (zeros dropped) p 0.625
+      regret: grown minus module-free mean -0.018; grown higher in 3, equal in 0, lower in 2 of 5; paired t p 0.555, Wilcoxon (zeros dropped) p 0.812
+  seeds 0 to 9 | one_module_each | kappa 1: grown: first 58 of 80, top 0.725, regret 0.0872, mean own rank 1.925; module_free: first 57 of 80, top 0.713, regret 0.0958, mean own rank 1.538
+      first: grown minus module-free mean +0.100; grown higher in 4, equal in 2, lower in 4 of 10; paired t p 0.823, Wilcoxon (zeros dropped) p 0.883
+      top: grown minus module-free mean +0.013; grown higher in 4, equal in 2, lower in 4 of 10; paired t p 0.823, Wilcoxon (zeros dropped) p 0.883
+      regret: grown minus module-free mean -0.009; grown higher in 5, equal in 0, lower in 5 of 10; paired t p 0.687, Wilcoxon (zeros dropped) p 0.846
+  seeds 0 to 9 | one_module_each | kappa 4: grown: first 60 of 80, top 0.750, regret 0.0893, mean own rank 1.837; module_free: first 54 of 80, top 0.675, regret 0.1085, mean own rank 1.550
+      first: grown minus module-free mean +0.600; grown higher in 6, equal in 2, lower in 2 of 10; paired t p 0.193, Wilcoxon (zeros dropped) p 0.273
+      top: grown minus module-free mean +0.075; grown higher in 6, equal in 2, lower in 2 of 10; paired t p 0.193, Wilcoxon (zeros dropped) p 0.273
+      regret: grown minus module-free mean -0.019; grown higher in 3, equal in 1, lower in 6 of 10; paired t p 0.312, Wilcoxon (zeros dropped) p 0.359
+  seeds 0 to 9 | potency_varied | kappa 1: grown: first 52 of 80, top 0.700, regret 0.0528, mean own rank 2.062; module_free: first 57 of 80, top 0.662, regret 0.0629, mean own rank 1.525
+      first: grown minus module-free mean -0.500; grown higher in 2, equal in 3, lower in 5 of 10; paired t p 0.177, Wilcoxon (zeros dropped) p 0.250
+      top: grown minus module-free mean +0.037; grown higher in 3, equal in 5, lower in 2 of 10; paired t p 0.434, Wilcoxon (zeros dropped) p 0.750
+      regret: grown minus module-free mean -0.010; grown higher in 4, equal in 0, lower in 6 of 10; paired t p 0.469, Wilcoxon (zeros dropped) p 0.492
+  seeds 0 to 9 | potency_varied | kappa 4: grown: first 55 of 80, top 0.688, regret 0.0721, mean own rank 1.913; module_free: first 54 of 80, top 0.675, regret 0.0760, mean own rank 1.562
+      first: grown minus module-free mean +0.100; grown higher in 4, equal in 1, lower in 5 of 10; paired t p 0.811, Wilcoxon (zeros dropped) p 0.699
+      top: grown minus module-free mean +0.013; grown higher in 4, equal in 1, lower in 5 of 10; paired t p 0.811, Wilcoxon (zeros dropped) p 0.699
+      regret: grown minus module-free mean -0.004; grown higher in 7, equal in 0, lower in 3 of 10; paired t p 0.818, Wilcoxon (zeros dropped) p 0.846
+  seeds 10 to 14 | one_module_each | kappa 1: grown: first 28 of 40, top 0.700, regret 0.1002, mean own rank 2.150; module_free: first 28 of 40, top 0.700, regret 0.1015, mean own rank 1.550
+      first: grown minus module-free mean +0.000; grown higher in 3, equal in 0, lower in 2 of 5; paired t p 1.000, Wilcoxon (zeros dropped) p 1.000
+      top: grown minus module-free mean +0.000; grown higher in 3, equal in 0, lower in 2 of 5; paired t p 1.000, Wilcoxon (zeros dropped) p 1.000
+      regret: grown minus module-free mean -0.001; grown higher in 2, equal in 0, lower in 3 of 5; paired t p 0.967, Wilcoxon (zeros dropped) p 0.812
+  seeds 10 to 14 | one_module_each | kappa 4: grown: first 33 of 40, top 0.825, regret 0.0500, mean own rank 1.425; module_free: first 30 of 40, top 0.750, regret 0.0757, mean own rank 1.400
+      first: grown minus module-free mean +0.600; grown higher in 2, equal in 2, lower in 1 of 5; paired t p 0.374, Wilcoxon (zeros dropped) p 0.500
+      top: grown minus module-free mean +0.075; grown higher in 2, equal in 2, lower in 1 of 5; paired t p 0.374, Wilcoxon (zeros dropped) p 0.500
+      regret: grown minus module-free mean -0.026; grown higher in 3, equal in 0, lower in 2 of 5; paired t p 0.371, Wilcoxon (zeros dropped) p 0.812
+  seeds 10 to 14 | potency_varied | kappa 1: grown: first 26 of 40, top 0.675, regret 0.0815, mean own rank 2.175; module_free: first 26 of 40, top 0.650, regret 0.1009, mean own rank 1.625
+      first: grown minus module-free mean +0.000; grown higher in 1, equal in 2, lower in 2 of 5; paired t p 1.000, Wilcoxon (zeros dropped) p 1.000
+      top: grown minus module-free mean +0.025; grown higher in 1, equal in 2, lower in 2 of 5; paired t p 0.854, Wilcoxon (zeros dropped) p 1.000
+      regret: grown minus module-free mean -0.019; grown higher in 2, equal in 0, lower in 3 of 5; paired t p 0.632, Wilcoxon (zeros dropped) p 0.625
+  seeds 10 to 14 | potency_varied | kappa 4: grown: first 27 of 40, top 0.700, regret 0.0535, mean own rank 1.625; module_free: first 30 of 40, top 0.775, regret 0.0487, mean own rank 1.400
+      first: grown minus module-free mean -0.600; grown higher in 0, equal in 2, lower in 3 of 5; paired t p 0.070, Wilcoxon (zeros dropped) p 0.250
+      top: grown minus module-free mean -0.075; grown higher in 0, equal in 2, lower in 3 of 5; paired t p 0.070, Wilcoxon (zeros dropped) p 0.250
+      regret: grown minus module-free mean +0.005; grown higher in 4, equal in 0, lower in 1 of 5; paired t p 0.802, Wilcoxon (zeros dropped) p 0.625
+  seeds 0 to 14 | one_module_each | kappa 1: grown: first 86 of 120, top 0.717, regret 0.0915, mean own rank 2.000; module_free: first 85 of 120, top 0.708, regret 0.0977, mean own rank 1.542
+      first: grown minus module-free mean +0.067; grown higher in 7, equal in 2, lower in 6 of 15; paired t p 0.849, Wilcoxon (zeros dropped) p 0.965
+      top: grown minus module-free mean +0.008; grown higher in 7, equal in 2, lower in 6 of 15; paired t p 0.849, Wilcoxon (zeros dropped) p 0.965
+      regret: grown minus module-free mean -0.006; grown higher in 7, equal in 0, lower in 8 of 15; paired t p 0.708, Wilcoxon (zeros dropped) p 0.847
+  seeds 0 to 14 | one_module_each | kappa 4: grown: first 93 of 120, top 0.775, regret 0.0762, mean own rank 1.700; module_free: first 84 of 120, top 0.700, regret 0.0975, mean own rank 1.500
+      first: grown minus module-free mean +0.600; grown higher in 8, equal in 4, lower in 3 of 15; paired t p 0.095, Wilcoxon (zeros dropped) p 0.124
+      top: grown minus module-free mean +0.075; grown higher in 8, equal in 4, lower in 3 of 15; paired t p 0.095, Wilcoxon (zeros dropped) p 0.124
+      regret: grown minus module-free mean -0.021; grown higher in 6, equal in 1, lower in 8 of 15; paired t p 0.153, Wilcoxon (zeros dropped) p 0.241
+  seeds 0 to 14 | potency_varied | kappa 1: grown: first 78 of 120, top 0.692, regret 0.0624, mean own rank 2.100; module_free: first 83 of 120, top 0.658, regret 0.0756, mean own rank 1.558
+      first: grown minus module-free mean -0.333; grown higher in 3, equal in 5, lower in 7 of 15; paired t p 0.353, Wilcoxon (zeros dropped) p 0.289
+      top: grown minus module-free mean +0.033; grown higher in 4, equal in 7, lower in 4 of 15; paired t p 0.512, Wilcoxon (zeros dropped) p 0.727
+      regret: grown minus module-free mean -0.013; grown higher in 6, equal in 0, lower in 9 of 15; paired t p 0.380, Wilcoxon (zeros dropped) p 0.421
+  seeds 0 to 14 | potency_varied | kappa 4: grown: first 82 of 120, top 0.692, regret 0.0659, mean own rank 1.817; module_free: first 84 of 120, top 0.708, regret 0.0669, mean own rank 1.508
+      first: grown minus module-free mean -0.133; grown higher in 4, equal in 3, lower in 8 of 15; paired t p 0.653, Wilcoxon (zeros dropped) p 0.818
+      top: grown minus module-free mean -0.017; grown higher in 4, equal in 3, lower in 8 of 15; paired t p 0.653, Wilcoxon (zeros dropped) p 0.818
+      regret: grown minus module-free mean -0.001; grown higher in 11, equal in 0, lower in 4 of 15; paired t p 0.934, Wilcoxon (zeros dropped) p 0.639
+
+# B. Grown arm, matched dose, seeds 0 to 9: the misses by rank as built, under the sign-blind derivation
+  ranks 2 to 4: 24 classes; sign-blind first in 3, better (not first) in 0, unchanged in 20, worse in 1; net gain in rank units +3.0
+  fifth or worse: 18 classes; sign-blind first in 2, better (not first) in 11, unchanged in 2, worse in 3; net gain in rank units +45.0
+  first as built: 118 classes; sign-blind first in 111, better (not first) in 0, unchanged in 111, worse in 7; net gain in rank units -7.0
+
+# C. Share of the grown arm's shortfall against true modules closed by the sign-blind derivation, seeds 0 to 9
+  kappa 1: built 1.9250, sign-blind 1.5875, true modules 1.0000, module-free 1.5375; closes 0.3375 of 0.9250 (36.5%); of 0.3875 to module-free
+  kappa 4: built 1.8375, sign-blind 1.6625, true modules 1.0250, module-free 1.5500; closes 0.1750 of 0.8125 (21.5%); of 0.2875 to module-free
