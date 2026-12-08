@@ -1650,8 +1650,9 @@ no data for many drugs and the outcome-imputation risk — piece b is not carrie
 **A first step that costs little**, if piece a is taken up: over the admitted drugs, plot the measured Kp,uu,brain
 distribution against the 0.1 threshold to see how many drugs sit near the cut and would move under a graded form, and
 how many are admitted on a value far above it; this reads `configs/centrally_acting_drugs.csv` and needs no rebuild.
-The Fable follow-ups the check left open (licence sentences for the rat regional papers, the Svane 2024 full text,
-and second-source confirmation of two abstract-only hits) are owed only if piece b is ever revisited.
+The follow-ups the check left open (licence sentences for the rat regional papers, on Opus since 8 December 2026;
+and on Fable the Svane 2024 full text and second-source confirmation of two abstract-only hits) are owed only if
+piece b is ever revisited.
 
 
 ## 29. A measured Kp,uu,brain for the drugs that have none, and the statin search

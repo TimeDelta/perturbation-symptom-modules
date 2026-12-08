@@ -239,8 +239,8 @@ against them before it is acted on.
 - **Papers are added to `docs/references.bib`, not to Zotero** (the owner, 27 October 2026: "just add papers to the
   repository's references.bib file instead of zotero from now on"). An entry follows the convention of commit
   `8ad304c`: every field read from the paper's PubMed record and confirmed against Europe PMC, with a `note` that says
-  what is held (the abstract only, or the full text and where it was read). Building an entry is research and is
-  done on Fable ("Models").
+  what is held (the abstract only, or the full text and where it was read). Building an entry runs on Opus
+  ("Models"; it was done on Fable until 8 December 2026).
   **A work PubMed does not hold** (a classic statistics paper, a proceedings chapter, a journal outside MEDLINE) takes
   its fields from Crossref, confirmed against OpenAlex, and its `note` names those two indexes (the owner, 24 November
   2026, "Item 15: yes to all", on that proposal from the Fable verification of item 15's literature pass).
@@ -268,11 +268,28 @@ The table of licences is `docs/data_sources.md`. The quotes and where each was r
 - **Research is done on Fable.** The handoff of 24 October 2026 carried the rule "Fable only. If the session is on
   any other model, or falls back to one, stop and take no action."; the owner narrowed it on 25 October 2026: "That
   fable only rule is supposed to be for research", and asked for it here ("Sure. Put it in the Claude md").
-- **What counts as research.** Finding and reading sources, verifying a licence, appraising literature, and turning
-  what a source says into a claim, a decision entry or a curated edge. Engineering may run on any model: environment
-  setup, builds, tests, pins, graph and data-layer code, and running a measurement script. Interpreting a measurement
-  for a decision is research. (This line was proposed by the session of 25 October 2026 with the question "Tell me if
-  the line belongs elsewhere"; the owner's reply was the request above.)
+- **What counts as research.** Finding and reading sources, appraising literature, and turning what a source says
+  into a claim, a decision entry or a curated edge (verifying a licence was on this list until 8 December 2026).
+  Engineering may run on any model: environment setup, builds, tests, pins, graph and data-layer code, and running a
+  measurement script. Interpreting a measurement for a decision is research. (This line was proposed by the session
+  of 25 October 2026 with the question "Tell me if the line belongs elsewhere"; the owner's reply was the request
+  above.)
+- **Verifying a licence runs on Opus** (the owner, 8 December 2026: "change license verification in general to
+  opus", for the reason "i want to reduce my unnecessary fable usage"). Reading a provider's licence page or terms,
+  a Crossref licence entry or a PubMed Central licence statement, quoting it, and writing the licence cell, row or
+  note is done by the session or a pass on Opus, not sent to Fable; "A licence is verified" says how. A Fable pass
+  that meets a licence while reading a source for its content may record what it reads. Licences verified on Fable
+  before this keep their records as written.
+- **Four mechanical steps run on Opus, not on Fable** (the owner, 8 December 2026: "1-4 non-fable-work suggestions
+  accepted", on the session's list of steps that may not need Fable, given after "i want to reduce my unnecessary
+  fable usage"): (1) building a `docs/references.bib` entry, its fields copied from the record "Papers are added to
+  `docs/references.bib`" names and confirmed against the second index it names, by a script that compares them
+  where one can, while the note's account of what was read comes from the pass that read the work; (2) checking that
+  a quotation is word for word in the saved source it is cited from, while whether it supports what it is cited for
+  stays on Fable; (3) the mechanical part of a check or recheck round after a Fable pass (that each cited work
+  exists, each quotation is in its source and each line, section or page reference points where it says), while the
+  critique of substance stays on Fable; (4) compiling a question sheet for the owner from the records the passes
+  filed.
 - **Commits are not research.** The owner, 27 October 2026: "let's remove the requirement of fable doing the full
   commit. downgrade it to opus or better". A commit of code, data-layer changes, documents or decision entries may be
   made on Opus or better. Research steps behind a commit stay on Fable under the rules here.

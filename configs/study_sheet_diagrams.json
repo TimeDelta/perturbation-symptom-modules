@@ -339,7 +339,7 @@
         "decision:9.81": "fcb1c50668fa2cabaa813713d86f1202addad7d83dccabd955036a477864c0cb",
         "decision:9.136": "b0a817453d8b8b1dde4e663962d2387a84a229cb93bf0451a8208df2584cf6ed",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
-        "decision:9.155": "3e1c9d5d66c5e0c2514596daf8abd5773ce461db75d604c97fd61bd439998870",
+        "decision:9.155": "a546443b5020b9d81748c3c419a1cf3dee7ddf999e6af118230a12fc96e93362",
         "item:37b": "8dba23f47e06b0580ed1c5786b8c6165810e16ae328bd861ff4364469420ccd6",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37l": "7e7c1cb324abcdefd7186de2111405bf62a1d781ea9e4b75d758691ca308e973",
@@ -349,7 +349,7 @@
         "file:experiments/build_cell_class_weights.py": "3b30111a36fbdb6c7ead96aa9601def513670a009d8642cdf1ef8cc92f1b3a69"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "5d28d135",
+      "checked_at_commit": "b2e857f7",
       "figure": "13b_propagation_channels_as_decided",
       "source_sha256": "19e504c8a582be3e88dfa2e0f67eccacf87530cd3d1cb54ac5b5c2e7649d64cf",
       "revision": 271
@@ -1646,7 +1646,7 @@
       },
       "fingerprints": {
         "decision:9.81": "fcb1c50668fa2cabaa813713d86f1202addad7d83dccabd955036a477864c0cb",
-        "decision:9.97": "3a467340768e29d621532eef79c43771b355914a39717f0577caf404227300d3",
+        "decision:9.97": "d6fbfc3a2410704c4927c4afe90922159c8f4ed9c9cac2aa85dcc96cc713976c",
         "decision:9.110": "d05df7239d09a25c131a673d25e34da3e940acc4846c85be8a710a6e991766a0",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
@@ -1654,7 +1654,7 @@
         "file:docs/nonlinearity_inventory.md": "dbc87f6e4f34e5220f53a4025cff49358c1c12b35ffe7e9bdff50d5ccc809d1c"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "1c2a6aee",
+      "checked_at_commit": "b2e857f7",
       "revision": 271
     },
     "mtp7zsmsxgy.13809": {
