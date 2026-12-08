@@ -298,7 +298,8 @@ def test_the_repository_table_parses():
     v2.0.1 that day were adjudicated on 5 December 2026 (decision 9.151 (3)): MAM03787c's ChEBI row is dropped, MAM20076l
     copies MAM20076c and MAR20096 moves it, and the gene rules of MAR20096 and MAR20097 are written against v2.1.1's
     four-gene rule (their corrected value unchanged; decision 9.151 lists these two rows among the step (3) items the
-    owner has not ruled)."""
+    owner has not ruled). MAR11311's gene rule is emptied, as v2.0.1 had it: its 13 CaV and ORAI genes are on the four
+    pores of item 37a and TRPV5 and TRPV6 stay out (decision 9.151, MAR11311's Q-A, option (i), ruled 8 December 2026)."""
     corrections = read_human_gem_corrections(DEFAULT_CORRECTIONS_PATH)
     assert corrections.species_ids == {} and corrections.species_names == {}
     chebi = {row_id: corrected for row_id, column, _, corrected in corrections.values if column == "metChEBIID"}
@@ -329,12 +330,17 @@ def test_the_repository_table_parses():
                                "ENSG00000198704", "ENSG00000211445", "ENSG00000224586", "ENSG00000233276"])
     naaa, asah1, acer2, asah2 = "ENSG00000138744", "ENSG00000104763", "ENSG00000177076", "ENSG00000188611"
     pinned_ceramidases = f"{asah1} or {naaa} or {acer2} or {asah2}"  # v2.1.1's rule of MAR20096 and MAR20097, as its yml writes it
+    # v2.1.1's rule of MAR11311: ten CaV alpha-1 genes, ORAI1 to ORAI3, TRPV5 and TRPV6 (upstream pull requests 1033 and 1105)
+    mar11311_pinned = " or ".join(["ENSG00000006283", "ENSG00000081248", "ENSG00000100346", "ENSG00000102001", "ENSG00000127412",
+                                   "ENSG00000141837", "ENSG00000148408", "ENSG00000151067", "ENSG00000157388", "ENSG00000160991",
+                                   "ENSG00000165125", "ENSG00000175938", "ENSG00000196557", "ENSG00000198216", "ENSG00000276045"])
     mar05339_rest = ["ENSG00000068903", "ENSG00000077463", "ENSG00000096717", "ENSG00000124523", "ENSG00000124596", "ENSG00000132744",
                      "ENSG00000133315", "ENSG00000142082", "ENSG00000157045", "ENSG00000172264", "ENSG00000187531"]
     assert corrections.reaction_gene_rules == {"MAR02560": ("", peroxidases), "MAR02571": ("", peroxidases),
                                                "MAR20096": (pinned_ceramidases, f"{asah1} or {naaa}"),
                                                "MAR20097": (pinned_ceramidases, f"{asah1} or {naaa}"),
-                                               "MAR05339": (" or ".join(sorted(mar05339_rest + [naaa])), " or ".join(mar05339_rest))}
+                                               "MAR05339": (" or ".join(sorted(mar05339_rest + [naaa])), " or ".join(mar05339_rest)),
+                                               "MAR11311": (mar11311_pinned, "")}
     # the palmitoylethanolamide transport, the one added reaction
     assert corrections.reactions_added == {"MAR90001": {"equation": "MAM03885c <=> MAM03885l", "name": "transport of palmitoylethanolamide (cytosol to lysosome)",
                                                         "subsystem": "Transport reactions"}}

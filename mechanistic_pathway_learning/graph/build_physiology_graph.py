@@ -6,8 +6,10 @@ Layers and sources:
                  20 November 2026 MAR20093 runs in the lysosome on the added species MAM03885l and MAM01797l, ruling
                  Q5d, MAR02560 and MAR02571 are one-way glutathione-dependent reductions with the glutathione
                  peroxidases, NAAA's other reactions MAR20094 to MAR20097 run in the lysosome too, MAR20096 and
-                 MAR20097 take ASAH1 or NAAA and NAAA leaves MAR05339, and the added reaction MAR90001 transports
-                 palmitoylethanolamide between cytosol and lysosome. The pin is Human-GEM v2.1.1 since 4 December
+                 MAR20097 take ASAH1 or NAAA and NAAA leaves MAR05339, the added reaction MAR90001 transports
+                 palmitoylethanolamide between cytosol and lysosome, and since 8 December 2026 MAR11311 takes no
+                 gene, as on v2.0.1, its channel genes being on the pores of item 37a (decision 9.151, MAR11311's
+                 Q-A option (i)). The pin is Human-GEM v2.1.1 since 4 December
                  2026, which itself holds the renames the table made on v2.0.1, MAM03652c to MAM03885c and MAM20077m
                  to MAM20089m (rulings Q5a and Q5b). The rows moving MAR20096 and setting the rules of MAR20096 and
                  MAR20097 were re-anchored to v2.1.1 on 5 December 2026 (decision 9.151 (3)), so every row applies to

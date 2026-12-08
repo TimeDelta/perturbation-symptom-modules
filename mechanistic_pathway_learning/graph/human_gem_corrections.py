@@ -74,7 +74,10 @@ The repairs in the table, by kind (as of 5 December 2026, on v2.1.1):
   NAAA's other reactions: the ceramide hydrolyses MAR20096 and MAR20097 take ASAH1 (ENSG00000104763) or NAAA, which
   on v2.1.1 removes ASAH2 and ACER2 from upstream's four-gene rule (on v2.0.1 it added ASAH1 to NAAA alone), and
   NAAA leaves MAR05339 (an N-acetyl-cysteine-S-conjugate hydrolysis, EC 3.5.1.-), whose
-  other eleven genes stay.
+  other eleven genes stay. MAR11311 (calcium entry through ion channels, extracellular to cytosol) takes no gene, as
+  on v2.0.1: v2.1.1's fifteen (ten CaV alpha-1 genes, ORAI1 to ORAI3, TRPV5 and TRPV6) are removed, the CaV and ORAI
+  genes being on the four calcium pores of item 37a and TRPV5 and TRPV6 kept out under 37a (v) (decision 9.151,
+  MAR11311's Q-A option (i), ruled 8 December 2026).
 - A reaction the pinned model lacks (the palmitoylethanolamide transport): MAR90001, MAM03885c <=> MAM03885l,
   "transport of palmitoylethanolamide (cytosol to lysosome)", written as the pinned model writes its gene-free lipid
   transports across this membrane (MAR00798, sphingosine): reversible, bounds -1000 and 1000, no gene rule, subsystem
