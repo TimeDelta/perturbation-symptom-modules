@@ -155,3 +155,30 @@ Against 37a as registered (the registration governs over the inventory):
   Human-GEM population (set on `MAR05433_KIR6_1` by the test alone, no Human-GEM row setting it): the node loses its
   `driving_force` edge into `VM_c` and nothing else, its `changes_ion_pool` edges kept. The registry's description of
   this log no longer says that no weight waiting on `[P 1]` changed without naming step 6. Nothing built changes.
+- 2026-12-08, step 8. The owner reversed step 6 later the same day ("that's insane. can't have a sodium channel with no
+  membrane potential conductance"; and, to No. 69 put again, "Option (b) now"), registered on `main` as the paragraph
+  "Amended 8 December 2026, later: Nax takes the sodium-only conductance unit (option (b))" of item 37a. Built here:
+  `MAR_NAX_SODIUM`'s row states no class, so the build's rule gives the node the conductance edge of a pore permeable
+  to Na+ alone, `conductance_edge_for_a_pore("Na+", None)`: sign +1, weight 24.560 mV, one counted Na+ unit under 37a
+  (vii). That is the convention by which the build's other gated pores closed at rest (the Nav, NMDA and nicotinic
+  classes) carry edges (the record's section 7.3: "Nax would be a sodium pore gated by extracellular sodium (and, in
+  the Noda laboratory's line, by endothelin-3), carrying the sodium-only unit"). SCN7A matches no pattern of
+  `voltage_gating_sign`, so the node takes no `voltage_gates` edge. The edge's evidence and the summary
+  (`population_nodes_with_a_flagged_conductance`) carry the row's flag (`NAX_CONDUCTANCE_FLAG`, by the new field
+  `PopulationNode.conductance_flag`): the wild-type potassium permeability unsourced, the weight the counted unit of
+  37a (vii) waiting on `[P 1]`, and no edge gating the node, its gate (extracellular sodium; endothelin-3 in one
+  laboratory's line) not being in the graph. The option (c) mechanism of step 6 is removed, no population using it
+  after the reversal: `PopulationNode.no_conductance_edge`, its checks, its summary key and the key
+  `experiments/report_build_exclusions.py` read (that file is again as it was at step 5), and the tests that existed
+  only for it, step 7's Human-GEM test among them, which a test of the flag on a Human-GEM population replaces. The
+  comments step 6 wrote and step 7 corrected are rewritten, with what steps 6 and 7 built kept as dated history. The
+  weight count changes at `VM_c` under `pores_and_clamped_pools` are now: `MAR05433`'s one potassium unit becomes two,
+  `MAR06534`'s one chloride unit moves to its pore node and the carrier node takes none, and Nax adds one Na+ unit
+  beside `MAR_SODIUM_LEAK`'s one NALCN-class unit. Measured on scratch neuronal builds made on 8 December 2026 from the
+  scratch base graph of 6 December 2026 (commit `4fc91c9c`, Reactome release 98 exports of 4 December 2026), one per
+  code version: the units at `VM_c` number 58 (NALCN 3, Na+ 3) under `b78a239d`, 57 (NALCN 2, Na+ 3) under
+  `4c764622`, 58 (NALCN 2, Na+ 4) under this step, and 56 (NALCN 2, Na+ 3) with no split. Against `b78a239d` every node
+  is equal and every edge has the same ends and relation; the values change only on Nax's `driving_force` edge (sign +1
+  both, weight 19.194 to 24.560 mV, evidence) and on the evidence of Nax's substrate, product and catalysis edges,
+  which carry the row's why. The display name is unchanged (No. 176 unanswered). Engineering only, no source
+  interpreted.
