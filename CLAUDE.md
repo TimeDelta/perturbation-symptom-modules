@@ -339,6 +339,13 @@ a session starts works this way, and its brief says so:
   overlapping, an arrow through a name) is fixed and published when it is found, and the reply says what was fixed.
   A line break that keeps every word is layout; rewording a label to make it fit is not. A change to what a diagram,
   passage or page says still goes in as a suggestion or waits for the owner.
+- **A text a landing makes untrue is corrected in the commit that lands it** (the owner, 7–8 December 2026). A
+  study-sheet diagram is always redrawn and re-stamped to the built or ruled fact — never flagged for the owner, never
+  left failing ("You always redraw and restamp"). A passage in a living document or a registration note is likewise
+  corrected directly to the built or ruled fact, with the reply naming what changed; it is shown to the owner before
+  the push **only when the correction is not clear-cut** ("only if it's unclear"). The correction states only the built
+  or registered fact. Any other change to what a diagram, passage or page *says* still goes in as a suggestion or waits
+  for the owner, as the layout bullet above says.
 - **A study-sheet line that lists something waiting on the owner is corrected in the turn that records the ruling
   closing it** (the owner, 6 December 2026, to "May a session correct those lines, and in future correct a checklist
   line in the turn that records the ruling closing it?": "yes, as long as that clearly follows from my intention,
