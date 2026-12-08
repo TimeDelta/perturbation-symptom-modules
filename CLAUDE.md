@@ -438,11 +438,14 @@ a session starts works this way, and its brief says so:
   after a `git pull --rebase`. When another session has pushed the same id first, the session pushing second
   renumbers its own, as the rule for branches merging second says.
 - **The old remote branches are left alone** (the owner, 25 October 2026: "just leave the branches alone. Just put a
-  note to ignore them in the future"). Every remote branch other than `main` predates direct pushing; on 25 October
+  note to ignore them in the future"). Every remote branch other than `main` on 25 October 2026 predated direct
+  pushing; on 25 October
   2026 all but `entmax-mixture-weighting` were checked to change nothing on `main` if merged, and that one held an
   entmax weighting of the cross-relation mixture that was not merged until its two commits were replayed onto `main`
   on 27 October 2026 (the branch itself is left as it is). Do not read them for current state, merge
-  them, rebase onto them or delete them; `main` is the state of the project.
+  them, rebase onto them or delete them; `main` is the state of the project. The `backup/2026-12-08/` branches are
+  copies of a session's local branches, pushed at the owner's request on 8 December 2026 so that work held for the
+  owner's answers is not lost with the container; they are not current state either.
 - **Parallel work** (an agent, a second session) is done in its own worktree on a local branch and lands by rebasing
   onto `origin/main` and pushing to `main`, under the same rules; it does not open a pull request.
 
