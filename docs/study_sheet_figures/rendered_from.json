@@ -7,8 +7,8 @@
   },
   "01b_pipeline_as_decided": {
     "widget": "64d7b2e6-81e2",
-    "source_sha256": "efa297da925de2fbf3ea1840567d89e236ad737638050a3c0e35604c29780eb2",
-    "png_sha256": "e89fd704125255fcdb8cf8273e4814245ed8c9ba22b32e9670e9dc3197601305",
+    "source_sha256": "961bb1365a825c213bcdb519bd6c95f37b18e9121993db09f27de82a7d7a5df1",
+    "png_sha256": "c9f05d1f516a8a5c53e711a55a238714f21168dc98d4af6a55ad653d81f764c9",
     "rendered": "2026-12-08"
   },
   "02_fit_and_test": {
@@ -25,8 +25,8 @@
   },
   "04_graph_as_decided": {
     "widget": "236f9823-56fb",
-    "source_sha256": "a293d17df280ab268d5e06d1f49cbb27b2613f3bf16a443991d83bf24a31fe37",
-    "png_sha256": "edff301eca42a1cc5147500347a768a70fcdd11be170cb20d8f6346b63960681",
+    "source_sha256": "9fddde894d4d72178a49258284786203c5c949f444df2378d4525454c0d632ac",
+    "png_sha256": "7b3aac1f056a170ea675e2e477ceca44abf2ab48408b999ed685467446e9edbe",
     "rendered": "2026-12-08"
   },
   "04b_drug_exposure_as_decided": {

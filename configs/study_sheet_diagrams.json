@@ -121,7 +121,8 @@
           "configs/neomorphic_alleles.csv",
           "mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py",
           "mechanistic_pathway_learning/graph/membrane_potential.py",
-          "experiments/build_neuronal_graph_variant.py"
+          "experiments/build_neuronal_graph_variant.py",
+          "configs/drug_clearing_enzymes.csv"
         ],
         "items": [
           "37i",
@@ -144,13 +145,14 @@
         "file:configs/neomorphic_alleles.csv": "dfa3bf20dbae061d4a788364ddf199f10c83820022f3af062c4ce63718e4effb",
         "file:mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py": "0409c5bc91200e8333c2086978510bb030a8c82bc9e82aa193f02138a2b40695",
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "090275419ea184bcedd830a18bb1d29155bc96730608d1f9446d3c28e8bacadb",
-        "file:experiments/build_neuronal_graph_variant.py": "4470493ca1f6ccec389b197ab5623055d0f3405be452f4f8edd0ad1b14600634"
+        "file:experiments/build_neuronal_graph_variant.py": "4470493ca1f6ccec389b197ab5623055d0f3405be452f4f8edd0ad1b14600634",
+        "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "5d28d135",
+      "checked_at_commit": "0a97ae69",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
-      "source_sha256": "a293d17df280ab268d5e06d1f49cbb27b2613f3bf16a443991d83bf24a31fe37",
+      "source_sha256": "9fddde894d4d72178a49258284786203c5c949f444df2378d4525454c0d632ac",
       "revision": 271
     },
     "081c3c6e-6907": {
@@ -373,7 +375,7 @@
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "e3bd942f0b9bd18ae999df18abd1519390e3bc55e14e96be59c305f77615ff26"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "a38b3ab8",
+      "checked_at_commit": "26e4976f",
       "figure": "14_membrane_potential_as_built",
       "source_sha256": "f7a7da32638c6c611c972030099285994270219e2cb7ec100d27b0d506ef20ad",
       "revision": 270
@@ -415,7 +417,7 @@
         "file:docs/item37_rulings_draft_2026-11-13.md": "44827674af09a55df667d0f1420cff1bde971693696465ce93dca20cae901fa2"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "a38b3ab8",
+      "checked_at_commit": "26e4976f",
       "figure": "15_membrane_potential_as_decided",
       "source_sha256": "4c5e67c3a81e08e8bdaa22d06e15f18b3e47cfc2e33f887e916f19460742366e",
       "revision": 270
@@ -723,7 +725,8 @@
           "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
           "experiments/score_confirmatory.py",
           "configs/registered_rules.json",
-          "experiments/build_neuronal_graph_variant.py"
+          "experiments/build_neuronal_graph_variant.py",
+          "configs/drug_clearing_enzymes.csv"
         ],
         "items": [
           "37e",
@@ -771,12 +774,13 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
         "file:configs/registered_rules.json": "de67e4e7e587fb490f192648be808911b431a3682fd2607c6178aa07c1ca39df",
-        "file:experiments/build_neuronal_graph_variant.py": "4470493ca1f6ccec389b197ab5623055d0f3405be452f4f8edd0ad1b14600634"
+        "file:experiments/build_neuronal_graph_variant.py": "4470493ca1f6ccec389b197ab5623055d0f3405be452f4f8edd0ad1b14600634",
+        "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "5d28d135",
+      "checked_at_commit": "0a97ae69",
       "figure": "01b_pipeline_as_decided",
-      "source_sha256": "efa297da925de2fbf3ea1840567d89e236ad737638050a3c0e35604c29780eb2",
+      "source_sha256": "961bb1365a825c213bcdb519bd6c95f37b18e9121993db09f27de82a7d7a5df1",
       "revision": 271
     },
     "a2c305c9-428b": {
@@ -940,7 +944,9 @@
           "mechanistic_pathway_learning/evaluation/experiment_data.py",
           "mechanistic_pathway_learning/evidence/curated_drug_wiring.py",
           "mechanistic_pathway_learning/graph/drug_entry_nodes.py",
-          "mechanistic_pathway_learning/perturbation/occupancy_calibration.py"
+          "mechanistic_pathway_learning/perturbation/occupancy_calibration.py",
+          "configs/drug_clearing_enzymes.csv",
+          "scripts/rebuild_data_layer.sh"
         ],
         "items": [
           "37h",
@@ -963,10 +969,12 @@
         "file:mechanistic_pathway_learning/evaluation/experiment_data.py": "2579cce40046e37a0e49272e617c82c9caa28c326984622671ba3c9e5db867c6",
         "file:mechanistic_pathway_learning/evidence/curated_drug_wiring.py": "b488df1504f14cbde7c43cafb45dfcf000ef5dbfcced77b7d6976adb4be84d2c",
         "file:mechanistic_pathway_learning/graph/drug_entry_nodes.py": "c0b9a130c76c017b5e42ee67afeac3b5e1437b7461e17ccae2d4e0bf9badba96",
-        "file:mechanistic_pathway_learning/perturbation/occupancy_calibration.py": "319d78ac1d114b28017c837b572c21dc66051e09133cd221df67663733c1c56c"
+        "file:mechanistic_pathway_learning/perturbation/occupancy_calibration.py": "319d78ac1d114b28017c837b572c21dc66051e09133cd221df67663733c1c56c",
+        "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09",
+        "file:scripts/rebuild_data_layer.sh": "0ad868e16e8634ea0c25ce33f5629312dfdbd853d71d546241922b9f38d65c91"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "5d28d135",
+      "checked_at_commit": "0a97ae69",
       "figure": "04b_drug_exposure_as_decided",
       "source_sha256": "bbe87e23ed8fa29eb943fc9f2d2aec0fcc4f0610abb42cacaa85a44234c987fb",
       "revision": 271
@@ -1384,7 +1392,7 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "a38b3ab8",
+      "checked_at_commit": "26e4976f",
       "revision": 270
     },
     "mtp7zsmsxgy.24243": {
@@ -1524,7 +1532,7 @@
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "090275419ea184bcedd830a18bb1d29155bc96730608d1f9446d3c28e8bacadb"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "a38b3ab8",
+      "checked_at_commit": "26e4976f",
       "revision": 270
     },
     "mtp7zsmsxgy.2802": {
