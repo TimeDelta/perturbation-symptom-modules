@@ -1790,6 +1790,16 @@ registration without a test failing, and `VALUES_BEFORE_THE_V4_DEFAULTS` gives e
 before this date, so a finished run is rebuilt as the model it was trained as and not as the current default. Each
 choice can still be turned off by name. No data path is a default: the graph, evidence, label selection, descriptors,
 cell-class weights and combined perturbations are named per run and belong to the rebuild.
+**Amended 7 December 2026: the combined perturbations become a default once built** (decision 9.107 (a), ruled 7
+December 2026). The combined perturbation type (`mechanistic_pathway_learning/evidence/combined_perturbations.py`),
+which carries an enzyme allele and a medication in one labelled example, is a perturbation of the study and enters the
+confirmatory loss by default rather than per run: the combined perturbations move from a per-run data path to a
+default of `experiments/run_main_model.py`. When it is built the three item-23 safeguards are wired as for the other
+v4/v5 defaults: `experiments/run_main_model_batch.py` states it as an explicit flag, `tests/test_registered_defaults.py`
+holds the trainer default equal to that flag, and `VALUES_BEFORE_THE_V4_DEFAULTS` keeps `combined_perturbations` None
+so a finished earlier run rebuilds as it was trained; the default needs the v5 rebuild to produce the
+combined-perturbation file it points at (`experiments/build_combined_perturbations.py`). Not built:
+`--combined-perturbations` still defaults to None.
 
 **24. What the decisions of 13 October leave open, registered as open so it is not settled by default later.**
 - **23a. The channel axis becomes HPA's cluster types, which is the region-by-class cross already in the source**
@@ -2942,9 +2952,8 @@ under pTPM (0.6 TPM) and stay out. These are counts on the files, made on 7 Dece
 brain-expression filter still removes it, which is the ground of ruling B ("record only that the brain-expression
 filter removes it"; the owner, 13 November 2026: "B. sure"; `docs/item37_rulings_draft_2026-11-13.md` section 3). The
 ground given for TPM is the session's; asked on 7 December 2026 whether this amendment records it, and that CHRNA9
-stays out so that ruling B stands, the owner answered "yes". Not built on `main`; on `item37b-ready` the build
-already reads TPM (`HPA_BRAIN_REGION_THRESHOLD_COLUMN`), there as the default of a question then open, and its
-comments are corrected when it lands.
+stays out so that ruling B stands, the owner answered "yes". Not yet built on `main`; the prepared 37b build reads TPM
+by default, and its comments are corrected when it lands.
 
 **37c. A non-selective pore's calcium share is its own fractional calcium current, derived where none is measured by
 the raw constant-field solution with no calibration factor.** The owner, on the four-part reading of their "use
@@ -3312,10 +3321,11 @@ the owner, and the disagreement is recorded beside it (the owner: "bringing cont
 is consulted first"). The rows, their sources and their count are added to this item when the pass is done. This item's
 own form, the universal clearance node, stays registered and not built (`[P 15]`); once it is built the `clears` edges
 are removed, as long as they are no longer needed (the owner: "removed as long as they aren't needed anymore"). Until
-the combined perturbation that decision 9.107 (a) admits (ruled 7 December 2026) is built, the edges are silent in every
-perturbation of the study, none of which moves an enzyme together with a medication. Not a registered-rules change, so
-no `Amends:` trailer: `configs/registered_rules.json` names no clearing table and no graph. Outcome-blind: the held-out
-set is not drawn and no lockbox run has been made.)
+the combined perturbations enter the confirmatory loss by default, as decision 9.107 (a) rules (7 December 2026; not
+yet built: `experiments/run_main_model.py` reads them only under `--combined-perturbations`, whose default is None),
+the edges are silent in every perturbation of the study, none of which moves an enzyme together with a medication. Not a
+registered-rules change, so no `Amends:` trailer: `configs/registered_rules.json` names no clearing table and no graph.
+Outcome-blind: the held-out set is not drawn and no lockbox run has been made.)
 
 **37l. The expression scales are reconciled by converting bulk TPM onto the nuclei nCPM scale with a measured
 per-gene term.** The owner, 18 November 2026: "for the TPM confounds, go with option D. record the numerical
@@ -4036,8 +4046,8 @@ the linear encoder). Item 7 registered that "both encoders iterate until the rel
 linear-response encoder the iteration is replaced, as 37f (7) rules ("the damped iteration replaced by a root-finder
 with implicit differentiation, started from rest") and item 40 (4) specifies ("accelerated by Anderson mixing. The
 backward pass differentiates implicitly, with a matrix-free iterative solve"), and built first on the encoder as it
-stands, before 37f's saturation, floor and headroom (decision 9.157, 30 November 2026). (This amendment takes item 42
-and item 41, above, is decision 9.92's; the fine-symptom-list amendment,
+stands, before 37f's saturation, floor and headroom (decision 9.157, 30 November 2026). (This amendment takes item 42;
+item 41, above, is decision 9.92's; the fine-symptom-list amendment,
 `docs/drafts/amendment_fine_symptom_list_draft.md`, which held 41 provisionally, takes the next free number when it is
 registered.)
 
