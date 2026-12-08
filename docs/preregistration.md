@@ -2863,7 +2863,10 @@ for c. confirm c split."), with TRPC1/4 and TRPC1/5 two populations rather than 
 and TRPC4AP, a scaffold rather than a pore subunit, removed; the six Kir2, Kir4 and Kir5 genes that Reactome's GIRK
 complex holds and that neither UniProt nor the Concise Guide supports leave that entity; K_ATP's three reactions are
 two populations, Kir6.1 (KCNJ8) and Kir6.2 (KCNJ11), Kir6.1 kept as its own population weighted by class expression
-with its reason corrected to mostly non-neuronal; `RCT_2684901` keeps ANO1, ANO2 and ANO6 as three populations and
+with its reason corrected to mostly non-neuronal (added 7 December 2026: the two K_ATP populations stand; the ruling's
+condition was "unless sources show the two co-assemble in neurons", and no source read shows co-assembly in a neuron or
+any central cell, `docs/records/2026-11/item37a_pass_check_2026-11-28.md` row 78; the owner confirmed: "a. 2
+populations"); `RCT_2684901` keeps ANO1, ANO2 and ANO6 as three populations and
 loses ANO3, ANO4, ANO5, ANO7, ANO8, ANO9 and ANO10, those genes staying in the graph (the owner: "use corrected
 8b"); SCN7A (Nax) is split out of `MAR_SODIUM_LEAK` as its own population, a different pore from NALCN, with its
 conductance flagged; `MAR06534` is split into a pore node carrying chloride alone and a carrier node carrying the
