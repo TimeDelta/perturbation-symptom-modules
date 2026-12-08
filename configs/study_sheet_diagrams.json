@@ -409,18 +409,18 @@
         "decision:9.129": "4eef0bc91f4c6b84914a899576f6076e3b93e289d9dab6ae993d8fce9941b47d",
         "decision:9.132": "b27142456e288051fb672e6286aad1db896fa0cca21fc5621b6b7fb5d22db1a8",
         "decision:9.118": "5842a97273cfac3059a9dcbd157626b2b7013ca4f194405572a6b87497397d2b",
-        "item:37a": "c8f429c89a77cd0cf99810de5e2592785a334ee31a2209b01879a8b75e0cce7c",
+        "item:37a": "94e04aa56d533e72cb9a0d9a7f88b42c69f3911265b8efc6dea4f432bb99cd6f",
         "item:37c": "d8409edfc71cfc7a98245aa72a68ef0376770f4aa0065ca5727ad1b18afdd7a2",
         "item:37d": "ef00c0995ebbc303748270b74513ed254d9a3bfff9237392c0c22a5d113c1206",
-        "file:mechanistic_pathway_learning/graph/membrane_potential.py": "090275419ea184bcedd830a18bb1d29155bc96730608d1f9446d3c28e8bacadb",
+        "file:mechanistic_pathway_learning/graph/membrane_potential.py": "550df555900d5cf949fe67e8f6fc0c0b5920f6c195dbfe52b2512c0a4ab7bd8b",
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "e3bd942f0b9bd18ae999df18abd1519390e3bc55e14e96be59c305f77615ff26",
         "file:docs/item37_rulings_draft_2026-11-13.md": "44827674af09a55df667d0f1420cff1bde971693696465ce93dca20cae901fa2"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "26e4976f",
+      "checked_at_commit": "07100428",
       "figure": "15_membrane_potential_as_decided",
-      "source_sha256": "4c5e67c3a81e08e8bdaa22d06e15f18b3e47cfc2e33f887e916f19460742366e",
-      "revision": 270
+      "source_sha256": "176f2dbd01958552bfcb0d6495c9a34c7429ec2a6229bd9ff4e8bd281ccf17e2",
+      "revision": 271
     },
     "15dbd45a-f218": {
       "title": "The head reads the field through sparse modules",
