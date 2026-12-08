@@ -224,7 +224,7 @@
         "decision:9.138": "46f8df368e63b35f6d0d00ae85bb5fbf5bc9a3a48b8fe1f6d9271f629fdc4c44",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "decision:9.157": "c5f5c3ecb7cb0b86369a951a4e16067910f7a328d2574ac52020a851d1e4b4a4",
-        "decision:9.135": "fe4458b92778bc135d3f9ce45fb8847173b18704d618902aa5f2699399d766a0",
+        "decision:9.135": "f5adbd23734f72750d9b027926949e40d2578b3b7b73ee41ca2166ab53147675",
         "item:37e": "f25ed8f94f80ab2abd7128e6bff2cba9a265a6c68f1f85f7fa59168ba363f21c",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
@@ -234,7 +234,7 @@
         "file:mechanistic_pathway_learning/models/root_finder.py": "3ebedb8771b4eb081fff04a601acb98d2970f23153e3f4d45c8751e757bbd5ef"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "5d28d135",
+      "checked_at_commit": "df43906c",
       "figure": "05b_encoder_as_decided",
       "source_sha256": "5cce38df6b1ad093c6ab2bb1d11cfde129155c6cdb99e85d3013c2f66ab54c22",
       "revision": 271
@@ -572,7 +572,7 @@
         "decision:9.90": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
         "decision:9.158": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
-        "decision:9.135": "fe4458b92778bc135d3f9ce45fb8847173b18704d618902aa5f2699399d766a0",
+        "decision:9.135": "f5adbd23734f72750d9b027926949e40d2578b3b7b73ee41ca2166ab53147675",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
@@ -583,11 +583,11 @@
         "file:experiments/run_main_model_batch.py": "8af2feecb919103d42716d2e65afd2e6473c0c9e8de65cc60859d0b59377373a"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "dc4c1947",
+      "checked_at_commit": "df43906c",
       "partner": "15448121-6479",
       "figure": "12a_parameter_count_as_decided",
       "source_sha256": "f576020baae617d1abb0bdb8d2d1ad1f4fb1ba003fa5c05c63c7d2dc43f9bb96",
-      "revision": 269
+      "revision": 271
     },
     "e45d7aa9-175e": {
       "title": "Robustness and exploratory arms",
@@ -1349,7 +1349,7 @@
         "decision:9.81": "fcb1c50668fa2cabaa813713d86f1202addad7d83dccabd955036a477864c0cb",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
         "decision:9.158": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
-        "decision:9.135": "fe4458b92778bc135d3f9ce45fb8847173b18704d618902aa5f2699399d766a0",
+        "decision:9.135": "f5adbd23734f72750d9b027926949e40d2578b3b7b73ee41ca2166ab53147675",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37g": "bce6ab8e87bd30f6c85a7c16edaacd827c0c6b3efd9fc7e4ea5929d307e56f87",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
@@ -1358,8 +1358,8 @@
         "file:experiments/run_main_model.py": "574517136f3aa3d95e2af3042894624f9c5abb69ca6e39ad36b01c0c41361b6c"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "dc4c1947",
-      "revision": 269
+      "checked_at_commit": "df43906c",
+      "revision": 271
     },
     "mtp7zsmsxgy.21164": {
       "title": "what each quantity means (lead and table .21371)",
@@ -1446,7 +1446,7 @@
         "decision:9.90": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "decision:9.157": "c5f5c3ecb7cb0b86369a951a4e16067910f7a328d2574ac52020a851d1e4b4a4",
-        "decision:9.135": "fe4458b92778bc135d3f9ce45fb8847173b18704d618902aa5f2699399d766a0",
+        "decision:9.135": "f5adbd23734f72750d9b027926949e40d2578b3b7b73ee41ca2166ab53147675",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:40": "75cafd31d2be46360b9071560430276105af4c32ae11dae09c81f804f9a97ecd",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "9c2c1b6bc187df0d8d2e951dd1b2c4ee9a13c774c79946e3598d6ba242826eea",
@@ -1458,8 +1458,8 @@
         "file:mechanistic_pathway_learning/models/minimum_description_length_selection.py": "20eaeb3ca2c3e5a903fcd019917fc0f5aba9d658ec2913ba9c046f41ef990ea5"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "d42bb55e",
-      "revision": 269
+      "checked_at_commit": "df43906c",
+      "revision": 271
     },
     "mtp7zsmsxgy.24431": {
       "title": "the word \"time scale\"",
@@ -1646,7 +1646,7 @@
       },
       "fingerprints": {
         "decision:9.81": "fcb1c50668fa2cabaa813713d86f1202addad7d83dccabd955036a477864c0cb",
-        "decision:9.97": "3290fed9d02e30a3d1702f17bc59d6ab0b25d4d42817f997ff2e5f6e1b5f7142",
+        "decision:9.97": "867d8920b3dd400892c44fe7d674bdcda621df2064d99d63eab9459013426bf0",
         "decision:9.110": "d05df7239d09a25c131a673d25e34da3e940acc4846c85be8a710a6e991766a0",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
@@ -1654,7 +1654,7 @@
         "file:docs/nonlinearity_inventory.md": "dbc87f6e4f34e5220f53a4025cff49358c1c12b35ffe7e9bdff50d5ccc809d1c"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "5d28d135",
+      "checked_at_commit": "df43906c",
       "revision": 271
     },
     "mtp7zsmsxgy.13809": {

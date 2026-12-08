@@ -489,8 +489,8 @@
   },
   "9.97": {
    "class": "session",
-   "reason": "ruled 8 November and 7 December 2026; owed: the branch's landing with three more G beta gamma edges re-signed; the batched rebuild, then the sign sweep of 9.86 (whether it is still rerun, 9.80 having been ruled, is open); two Fable passes (GNB5 into ADCY5; edges into ADCY3, ADCY4, ADCY7 and ADCY8 only where sourced, transfected cells alone not counting); bibliography entries for Federman et al. 1992 and Bayewitch et al. 1998, which the 7 December rulings cite (Fable); open for the owner: B13 and the record's other questions; Option A is counted under 9.81",
-   "row_sha256": "3290fed9d02e30a3d1702f17bc59d6ab0b25d4d42817f997ff2e5f6e1b5f7142",
+   "reason": "ruled 8 November and 7 December 2026; the two Fable passes (GNB5 into ADCY5; edges into ADCY3, ADCY4, ADCY7 and ADCY8) and the bibliography entries for Federman et al. 1992 and Bayewitch et al. 1998 were filed on 8 December 2026 (docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md, which rules nothing); owed: the branch's landing with three more G beta gamma edges re-signed; the batched rebuild, then the sign sweep of 9.86 (whether it is still rerun, 9.80 having been ruled, is open); a Fable pass answers the cyclase record's questions, whether the v5 rebuild waits for them among them, its answers coming back to the owner (8 December 2026); open for the owner: B13, the 7 December record's other questions, and those answers; Option A is counted under 9.81",
+   "row_sha256": "867d8920b3dd400892c44fe7d674bdcda621df2064d99d63eab9459013426bf0",
    "checked": "2026-12-08"
   },
   "9.98": {
@@ -658,8 +658,8 @@
   "9.131": {
    "class": "owner",
    "reason": "STAR*D and CATIE access through a faculty lead; the separate experiment comes later",
-   "row_sha256": "753e2661bf8b03e2f7e0a9377bc63a204ed834417c65ce01e9c53450459daf56",
-   "checked": "2026-12-05"
+   "row_sha256": "e59f45e37fc6cd2380e0ca649ae5eb9e19e8b92e66ba6ef224b88b327e58f7ed",
+   "checked": "2026-12-08"
   },
   "9.132": {
    "class": "session",
@@ -675,8 +675,8 @@
   },
   "9.135": {
    "class": "session",
-   "reason": "the curation pass of measured optima, localisations and pH-curve widths per protein is owed on Fable, and controls 2 and 3 are being built; after them the owner rules the learned width's start and bounds, the rescaling at rest and the live deviation term",
-   "row_sha256": "fe4458b92778bc135d3f9ce45fb8847173b18704d618902aa5f2699399d766a0",
+   "reason": "the curation pass on Fable filed its first return on 8 December 2026 (coverage and a first tranche of 29 proteins, from which the build cannot start yet; docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md), and the rest of the pass is owed before the build, how far it goes being among its questions for the owner; controls 2 and 3 were run on 7 December 2026 (the branch ph-controls-1207, not on main, backed up as backup/2026-12-08/ph-controls-1207) and read on Fable (docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md, filed 8 December 2026), whose questions are the owner's, the row's two open questions (the rescaling at rest and the live deviation term) among them (its Q7); the learned width's start and bounds wait for the curation pass",
+   "row_sha256": "f5adbd23734f72750d9b027926949e40d2578b3b7b73ee41ca2166ab53147675",
    "checked": "2026-12-08"
   },
   "9.136": {
@@ -711,8 +711,8 @@
   },
   "9.151": {
    "class": "owner",
-   "reason": "step (3): chloride ruled 5 December 2026 (option A); methylcobalamin's node and reaction restored, the ceramide rows confirmed, step (3)'s count taken on the rebuild's graph and the transmitter and calcium changes, MAR11311's sources among them, read on Fable before the rebuild, which waits for that pass and for the owner's rulings on what it proposes, ruled 7 December 2026; the calcium-store reactions, how removed reactions are counted, the nine proposed rows and the unread GitHub pages wait on the owner",
-   "row_sha256": "3ce49abdadce2b427ff8465c8ce245c44971c5836f46bb09336e4f24eef8e4ca",
+   "reason": "step (3): chloride ruled 5 December 2026 (option A); methylcobalamin's node and reaction restored, the ceramide rows confirmed and step (3)'s count taken on the rebuild's graph, ruled 7 December 2026; ruled 8 December 2026: MAR11311 takes no genes and, of the removed reactions, the rebuild waits on group 1 only; a Fable pass answers the two records' other questions (sheet Nos. 5 to 36), then the owner rules on them; the calcium-store reactions, how removed reactions are counted, the nine proposed rows and the unread GitHub pages wait on the owner",
+   "row_sha256": "49e1e657ad8f0e06700eaf92412bc31a1d5f28e29cf5d60ef133456a956f1c33",
    "checked": "2026-12-08"
   },
   "9.152": {
@@ -776,9 +776,9 @@
    "checked": "2026-12-05"
   },
   "9.162": {
-   "class": "session",
-   "reason": "the Fable reading of test 1's build of 7 December 2026 and the records of the treatment-data passes are owed; the construct weighting and the opposition unit are the owner's",
-   "row_sha256": "5380a7f41587b062d9cd5a4531baa393b95b8131759c4e546b9fb7447f9a3f12",
+   "class": "owner",
+   "reason": "test 1's build of 7 December 2026 read on Fable (docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md) and the records of the treatment-data passes G1 to G3 filed on 8 December 2026 (their questions gathered in section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md), none of them ruling anything; the owner's: the construct weighting and the opposition unit, with the reading's four other questions, the treatment-data records' questions, and NICE's terms, on which test 2's guideline record (commit 0d9e8533, not on main) is held",
+   "row_sha256": "a1efb056adc1beb6820a56e4926e58815d96398be9746016a7bcfba5e91edec0",
    "checked": "2026-12-08"
   },
   "9.164": {
@@ -795,8 +795,8 @@
   },
   "9.166": {
    "class": "session",
-   "reason": "ruled 7 December 2026; built on item37b-ready, on main when that branch lands; the justification's counts reworded on 8 December 2026 (recounted on Opus) are owed a Fable check before they are relied on",
-   "row_sha256": "f048948b2f667c8cbd25573bc2d68c80517b3122274bc66f87f288e02ead121a",
+   "reason": "ruled 7 December 2026; built on item37b-ready, on main when that branch lands; the justification's counts reworded on 8 December 2026 (recounted on Opus) checked on Fable on 8 December 2026 (docs/records/2026-12/decision_9166_recount_check_2026-12-08.md: every figure reproduced, two points found inexact); open for the owner: which wording goes into the row, and gene nodes that GTEx holds under an older symbol (the record's questions 1 and 2)",
+   "row_sha256": "a2273dd283759de77b777c9a062fdab9571b13b65c231dd0dbb129638beefae6",
    "checked": "2026-12-08"
   }
  }

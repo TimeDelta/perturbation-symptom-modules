@@ -2884,6 +2884,12 @@
       "recorded": "2026-12-08",
       "append_only": true,
       "what": "the working log of pass S5 (Fable, 8 December 2026), which wrote the checks of the four 7 December 2026 records on pH optima and the label view (records A to D) and assembled record E"
+    },
+    "docs/records/2026-12/owner_question_sheet_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the 210 questions the 19 Fable records of 7 and 8 December 2026 put to the owner, numbered as the owner answered them, with the owner's answers to Nos. 1 to 36 in a dated section"
     }
   }
 }
