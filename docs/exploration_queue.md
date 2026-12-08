@@ -1,9 +1,10 @@
 # Exploration queue
 
 Ideas parked for later so they stop taking up working memory. Nothing here is registered or required for the
-confirmatory analysis. When this page was written on 26 October 2026 nothing on it was started; passes have run on
-several items since, each recorded under its item with its date. An item names what it would change, what it would
-cost and the limits that must not be overstated when it is written up.
+confirmatory analysis, with one exception since 7 December 2026: item 24's sourcing pass runs before the v5 rebuild,
+by the dated note of amendment item 37k. When this page was written on 26 October 2026 nothing on it was started;
+passes have run on several items since, each recorded under its item with its date. An item names what it would
+change, what it would cost and the limits that must not be overstated when it is written up.
 
 This document moved into the repository on 26 October 2026 from the Project note `claude/exploration_queue.md`
 (**that note was deleted on 27 October 2026**, when the owner ruled the repository the single source of truth: "Everything should rely on the repo moving forward"; it is named here as the provenance of this page and not as a document to read),
@@ -72,7 +73,8 @@ ordering. you can just overwrite existing order").
     by occupancy (R3); what remains is to be re-read against that ruling.
 14. **Item 24, the clearing-enzyme table** (new, 21 November 2026, at the owner's request): placed here by the
     session because it is sourcing, not design, and because the drug-interaction framing the project is for
-    rests on it; it has no dependency on the rebuild.
+    rests on it; it has no dependency on the rebuild, and since 7 December 2026 the v5 rebuild waits for its sourcing
+    pass (amendment item 37k).
 15. **Item 25, competition for a shared clearing enzyme** (new, 21 November 2026, at the owner's request):
     straight after item 24, which it depends on, and ahead of the rest because it is the drug-interaction
     mechanism the project is for; its design half needs no sourcing to begin.
@@ -1447,6 +1449,24 @@ interaction representable, rather than per-drug saturation, which reaches one dr
 framing of decision 9.133 and its one universal clearance node, registered on 23 November 2026 as amendment
 item 37k (the placeholder this sentence carried until then, written while that decision had no id yet, was
 filled the same day).
+
+**Wanted before the v5 rebuild (7 December 2026).** Asked whether the v5 graph takes the `clears` edges from this
+table, the owner answered "D22 option a. i) yes. ii) yes", and, told what this item finds, added "so try to expand
+coverage once fable is available". Read so by the session and confirmed by the owner the same day (amendment item
+37k, its dated note of 7 December 2026): the sourcing above runs on Fable before the v5 rebuild builds the medication
+graph, the rebuild waiting for it, and that graph takes a `clears` edge for each enzyme-medication pair the pass
+sources, beside the edges of the 23 FDA rows marked `gives_an_edge`; an FDA row a source contradicts is put to a
+Fable pass first and then to the owner. The pass records the fractional contribution where a source states it; how
+one enzyme's capacity is shared among its substrates (this item's second step and item 25) is not part of the pass.
+CPIC's 56 pairs, over 45 of the 222 study medications of the table of 12 October 2026 (`docs/label_source_review.md`
+15.5 and 16.2), are a source the pass weighs, not edges of their own, the owner having answered "yes" to considering
+them. They were counted for CYP2D6, CYP2C19, CYP2C9 and NAT2 alone, so they widen what those four enzymes reach and
+add no UGT and no CYP3A4; 15.5 gives no count for other clearing enzymes. Their CC0 licence is verified; the further
+data-usage policy CPIC binds its database to (`www.clinpgx.org/page/dataUsagePolicy`) declines automated readers and
+is "Unread and the owner's to open" (`docs/data_sources.md`); it is read before a CPIC row enters a build. The pass
+covers the study medications of the v5 table, which the build of 12 November 2026 counted at 260
+(`docs/data_layer_rebuild.md`; a count on an earlier build) against the 222 of the table of 12 October 2026 (15.5),
+so the FDA rows, read against the v4 table, cannot reach every medication.
 
 **Not started.** The sourcing is research and runs on Fable.
 

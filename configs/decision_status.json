@@ -405,9 +405,9 @@
   },
   "9.76": {
    "class": "owner",
-   "reason": "the peptide-hormone pool and the thyroid hormone receptor edges",
-   "row_sha256": "a1283a44c8f472efb472157de77ced366283fcc7882e45721feb7051892fe2c5",
-   "checked": "2026-12-02"
+   "reason": "the peptide-hormone pool and the thyroid hormone receptor edges; whether a factor brain-expressed on HPA's regional bulk alone, whose regulon the gate keeps, keeps the lowered prior",
+   "row_sha256": "bbd3053a8dfeb2890664ae242aed7b135557856d986cc14ed96f51096f4b8186",
+   "checked": "2026-12-07"
   },
   "9.80": {
    "class": "session",
@@ -465,9 +465,9 @@
   },
   "9.92": {
    "class": "owner",
-   "reason": "whether an extrapolated statin row may relabel the drug's own label positive, and how a perturbation without a label-grade positive enters (both put to the owner 4 December 2026); (a) to (d) are ruled and not built: since 6 December 2026 the rebuild runs the Phenopacket counts step and passes the flags of (a), (b) and (c), and pitavastatin's wiring is not built; (e)'s Fable search parked by the owner; the trial fetchers' queries of /api/ allowed by the owner on 6 December 2026",
-   "row_sha256": "08d08132d28f06404307ffaa335866f7ecce9a2f0caddbc5587b1d33960cbd29",
-   "checked": "2026-12-06"
+   "reason": "whether an extrapolated statin row may relabel that statin's own label positive (put to the owner 4 December 2026), and whether pitavastatin enters at all, and on what ground (put to the owner 7 December 2026); (a) to (d) are ruled and not built: since 6 December 2026 the rebuild runs the Phenopacket counts step and passes the flags of (a), (b) and (c), and pitavastatin's wiring is not built; the entry of a perturbation without a label-grade positive with its evidenced negatives alone ruled 7 December 2026 and registered as amendment item 41, not built; (e)'s Fable search parked by the owner; the trial fetchers' queries of /api/ allowed by the owner on 6 December 2026",
+   "row_sha256": "946c40a452a8c59a5b163a91d19b8acda5e5280b7d3f674fad7d3221381d28d2",
+   "checked": "2026-12-07"
   },
   "9.93": {
    "class": "owner",
@@ -489,9 +489,9 @@
   },
   "9.97": {
    "class": "session",
-   "reason": "ruled 8 Nov; the edge changes wait for the batched rebuild, then the sign sweep; Option A is counted under 9.81",
-   "row_sha256": "7a14a2f6a27e98537e976dd88d241cc02aea1cd0f784bd11705db0752f1a22e9",
-   "checked": "2026-12-02"
+   "reason": "ruled 8 November and 7 December 2026; owed: the branch's landing with three more G beta gamma edges re-signed; the batched rebuild, then the sign sweep of 9.86 (whether it is still rerun, 9.80 having been ruled, is open); two Fable passes (GNB5 into ADCY5; edges into ADCY3, ADCY4, ADCY7 and ADCY8 only where sourced, transfected cells alone not counting); open for the owner: B13 and the record's other questions; Option A is counted under 9.81",
+   "row_sha256": "a9ae3c5ebf2d618cba02942a5bfb9f89f75deaeb7ee15416ad1e659175ace261",
+   "checked": "2026-12-07"
   },
   "9.98": {
    "class": "owner",
@@ -711,9 +711,9 @@
   },
   "9.151": {
    "class": "owner",
-   "reason": "step (3): chloride ruled 5 December 2026 (option A); the calcium-store reactions, methylcobalamin's label, corrections lines 74 and 79 and the unread GitHub pages wait on the owner",
-   "row_sha256": "9a3325418a8d3ed7ea14404831efc3d5f46a69adfd32a4e867938f6aca4c8e33",
-   "checked": "2026-12-05"
+   "reason": "step (3): chloride ruled 5 December 2026 (option A); methylcobalamin's node and reaction restored, the ceramide rows confirmed and the transmitter and calcium changes read on Fable before the rebuild, which waits for that pass and for the owner's rulings on what it proposes, ruled 7 December 2026; the calcium-store reactions, how removed reactions are counted, the nine proposed rows and the unread GitHub pages wait on the owner",
+   "row_sha256": "91e93cf513804891f9b772a44a18981682295630feabeb399bed67ebc2a55b16",
+   "checked": "2026-12-07"
   },
   "9.152": {
    "class": "session",
@@ -736,7 +736,7 @@
   "9.155": {
    "class": "session",
    "reason": "ruled 7 December 2026: (15)'s atlas-derived classes scaled by HPA's own method, HPA's per-cluster file a build input, the per-type pin moved to version 26.0's listed file; the scaling change, the pins and the licence row are owed to a build; the five pituitary lineages' HPA table is still unpinned",
-   "row_sha256": "24b7a436dddb77f896c89e7e09511997a35b72f4b63561d2bb2919b4d5348d35",
+   "row_sha256": "3e1c9d5d66c5e0c2514596daf8abd5773ce461db75d604c97fd61bd439998870",
    "checked": "2026-12-07"
   },
   "9.156": {
@@ -791,6 +791,12 @@
    "class": "owner",
    "reason": "the cross-validation design, points (1) to (5) and (7), including what now triggers the input freezes of 9.111 and 9.151 and the end of 9.130's hold; point (6) closed 7 December 2026: none",
    "row_sha256": "b9cfdf8b4f952dc29c062dc889a90338bb0e7a2be77e7dbff17bd13c80c82f9c",
+   "checked": "2026-12-07"
+  },
+  "9.166": {
+   "class": "session",
+   "reason": "ruled 7 December 2026; built on item37b-ready, on main when that branch lands",
+   "row_sha256": "1a6c4a73c80c9d18209ad1d68cc8c164a543023faa6f18d9ed8e3a231e474d7e",
    "checked": "2026-12-07"
   }
  }

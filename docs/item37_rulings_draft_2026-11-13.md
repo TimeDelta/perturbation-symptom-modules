@@ -51,6 +51,10 @@ The Fable-drafted addition to 9.129 that records this, as the owner last saw it,
 Proposal: record only that the brain-expression filter removes it (brain maximum 0.07 TPM), which agrees with the
 source the 13 November pass read. The owner: "B. sure".
 
+(Added 7 December 2026.) Under item 37b's region rule, read on HPA's TPM column (item 37b, amended 7 December 2026),
+CHRNA9's largest regional value is 0.8 TPM (medulla oblongata), under 1, so the filter still removes it and this
+ruling's ground holds.
+
 ## 4. The divalent-permeability question, a decision of its own
 
 The owner: "use option 3 with the individual potency factors, right? though i would like it if the Ca2+ ion pool
