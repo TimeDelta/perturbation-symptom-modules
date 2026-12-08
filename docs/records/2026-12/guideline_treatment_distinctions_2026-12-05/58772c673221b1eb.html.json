@@ -1,0 +1,10 @@
+{
+ "address": "https://www.healthquality.va.gov/guidelines/MH/srb/",
+ "read": true,
+ "requested_at": "2026-12-05T15:16:53Z",
+ "status_code": 200,
+ "content_type": "text/html",
+ "bytes": 77718,
+ "sha256": "58772c673221b1eb80b7082955eb0eb7ab9fef2abfcffdbf3e8532385ade1f11",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/58772c673221b1eb.html"
+}

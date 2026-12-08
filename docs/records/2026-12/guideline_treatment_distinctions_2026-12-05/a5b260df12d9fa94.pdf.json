@@ -1,0 +1,10 @@
+{
+ "address": "https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/MH/bd/VA-DOD-CPG-BD-Full-CPGFinal508.pdf",
+ "read": true,
+ "requested_at": "2026-12-05T15:17:56Z",
+ "status_code": 200,
+ "content_type": "application/pdf",
+ "bytes": 3699240,
+ "sha256": "a5b260df12d9fa94bd3ee2f20ecfa3d490c0aad9293ac6c5005223865cf83dc3",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/a5b260df12d9fa94.pdf"
+}

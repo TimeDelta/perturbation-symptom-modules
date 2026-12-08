@@ -1,0 +1,10 @@
+{
+ "address": "https://www.healthquality.va.gov/guidelines/MH/ptsd/",
+ "read": true,
+ "requested_at": "2026-12-05T15:17:29Z",
+ "status_code": 200,
+ "content_type": "text/html",
+ "bytes": 76176,
+ "sha256": "43a7ab7ed3899267a67e8d197ca708c51d7adf7bac17a7e0d463a9b528db2086",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/43a7ab7ed3899267.html"
+}

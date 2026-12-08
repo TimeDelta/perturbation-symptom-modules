@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11351064/fullTextXML",
+ "read": true,
+ "requested_at": "2026-12-05T15:13:34Z",
+ "status_code": 200,
+ "content_type": "application/xml",
+ "bytes": 444085,
+ "sha256": "afa6c2b46f459c0ffdd3ef2b427074d5e51d442f6af1b1a325b0f2616a245299",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/afa6c2b46f459c0f.txt"
+}

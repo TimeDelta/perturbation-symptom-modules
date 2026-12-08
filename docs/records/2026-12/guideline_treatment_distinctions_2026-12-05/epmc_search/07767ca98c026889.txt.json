@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=6&resultType=lite&query=TITLE%3A%22catatonia%22%20AND%20TITLE%3A%22British%20Association%20for%20Psychopharmacology%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:12:01Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 1460,
+ "sha256": "07767ca98c026889bfe4c811e14f71af9edb920486f31462a2b84736d5c2a930",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/07767ca98c026889.txt"
+}

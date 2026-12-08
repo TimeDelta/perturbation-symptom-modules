@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=2&resultType=core&query=TITLE%3A%22Joint%20BAP%20NAPICU%20evidence-based%20consensus%20guidelines%20for%20the%20clinical%20management%20of%20acute%20disturbance%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:22:54Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 11728,
+ "sha256": "00ee4686440aab678eae3d95a56ff8ff54f8ac2b5ec06673b7927aa387f030ea",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/00ee4686440aab67.txt"
+}

@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=6&resultType=lite&query=TITLE%3A%22nightmare%20disorder%22%20AND%20TITLE%3A%22position%20paper%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:12:41Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 2035,
+ "sha256": "2bd4cd49c969358668153809b8727f876663c38ff76746e2a91ccff747f0b8eb",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/2bd4cd49c9693586.txt"
+}

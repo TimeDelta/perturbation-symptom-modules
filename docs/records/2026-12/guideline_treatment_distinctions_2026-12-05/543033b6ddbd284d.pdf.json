@@ -1,0 +1,10 @@
+{
+ "address": "https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/MH/mdd/VADODMDDCPGFinal508.pdf",
+ "read": true,
+ "requested_at": "2026-12-05T15:17:51Z",
+ "status_code": 200,
+ "content_type": "application/pdf",
+ "bytes": 3444450,
+ "sha256": "543033b6ddbd284d9d6c7695757e754207906b6bf6b3fe8a7de73ecb0270679d",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/543033b6ddbd284d.pdf"
+}

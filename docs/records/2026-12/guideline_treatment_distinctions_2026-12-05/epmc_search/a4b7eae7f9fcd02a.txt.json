@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=6&resultType=lite&query=TITLE%3A%22American%20Psychiatric%20Association%20Practice%20Guideline%20for%20the%20Treatment%20of%20Patients%20With%20Schizophrenia%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:12:19Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 2093,
+ "sha256": "a4b7eae7f9fcd02a6c3d5f4d214a9cb7b2d1697aceb2f49494ce684ccc5720e0",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/a4b7eae7f9fcd02a.txt"
+}

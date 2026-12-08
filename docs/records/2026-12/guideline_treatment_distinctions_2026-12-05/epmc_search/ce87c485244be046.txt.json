@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=6&resultType=lite&query=TITLE%3A%22CANMAT%22%20AND%20TITLE%3A%222018%20guidelines%22%20AND%20TITLE%3A%22bipolar%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:11:40Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 5728,
+ "sha256": "ce87c485244be046abd221e7e5378d93e0a4c176c769acb30a06fe8e6a6044d5",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/ce87c485244be046.txt"
+}

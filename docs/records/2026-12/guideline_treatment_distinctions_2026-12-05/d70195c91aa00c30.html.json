@@ -1,0 +1,10 @@
+{
+ "address": "https://www.healthquality.va.gov/guidelines/MH/mdd/",
+ "read": true,
+ "requested_at": "2026-12-05T15:17:08Z",
+ "status_code": 200,
+ "content_type": "text/html",
+ "bytes": 75944,
+ "sha256": "d70195c91aa00c305b26d6355155a4952f1d084e88ff8e588a3a3e3cb631fda9",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/d70195c91aa00c30.html"
+}

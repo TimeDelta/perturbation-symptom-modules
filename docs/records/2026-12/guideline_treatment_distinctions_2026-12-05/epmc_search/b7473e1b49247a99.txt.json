@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=2&resultType=core&query=TITLE%3A%22WFSBP%22%20AND%20TITLE%3A%22anxiety%22%20AND%20TITLE%3A%22obsessive%22%20AND%20PUB_YEAR%3A%5B2022%20TO%202023%5D",
+ "read": true,
+ "requested_at": "2026-12-05T15:23:02Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 35229,
+ "sha256": "b7473e1b49247a993254979099920492d85f84e8aa90d04c83d3625cb7d379a2",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/b7473e1b49247a99.txt"
+}

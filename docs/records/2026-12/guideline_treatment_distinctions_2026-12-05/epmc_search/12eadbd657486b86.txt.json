@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=2&resultType=core&query=TITLE%3A%22Clinical%20practice%20with%20anti-dementia%20drugs%22%20AND%20TITLE%3A%22British%20Association%20for%20Psychopharmacology%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:22:49Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 19035,
+ "sha256": "12eadbd657486b86dad13458c32ed6f9c4e0e7ec85e55bc66dd341ffb818b5c6",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/12eadbd657486b86.txt"
+}

@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=2&resultType=core&query=TITLE%3A%22Clinical%20Practice%20Guideline%20for%20the%20Diagnosis%2C%20Evaluation%2C%20and%20Treatment%20of%20Attention-Deficit/Hyperactivity%20Disorder%20in%20Children%20and%20Adolescents%22%20AND%20PUB_YEAR%3A2019",
+ "read": true,
+ "requested_at": "2026-12-05T15:22:45Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 11735,
+ "sha256": "62e9b1ff1ac42135b57a55fb0f47496e362a92146f6b1853e1ddc3670fee7440",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/62e9b1ff1ac42135.txt"
+}

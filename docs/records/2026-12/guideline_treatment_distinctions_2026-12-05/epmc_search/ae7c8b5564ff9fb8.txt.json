@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=2&resultType=core&query=TITLE%3A%22Update%20on%20treatments%20for%20nonmotor%20symptoms%20of%20Parkinson%22%20AND%20TITLE%3A%22evidence-based%20medicine%20review%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:22:33Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 272,
+ "sha256": "ae7c8b5564ff9fb831bc672291bc511a255be02e67f6013585438e8e1ff41d55",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/ae7c8b5564ff9fb8.txt"
+}

@@ -1,0 +1,10 @@
+{
+ "address": "https://www.healthquality.va.gov/guidelines/CD/insomnia/",
+ "read": true,
+ "requested_at": "2026-12-05T15:17:24Z",
+ "status_code": 200,
+ "content_type": "text/html",
+ "bytes": 77187,
+ "sha256": "c8738f7d74af41f3e0aa58b6db874a861d9b956d66bd782907e6992ca623d205",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/c8738f7d74af41f3.html"
+}

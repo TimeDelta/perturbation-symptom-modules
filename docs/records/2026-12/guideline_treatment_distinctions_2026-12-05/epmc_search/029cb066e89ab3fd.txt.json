@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=6&resultType=lite&query=TITLE%3A%22chronic%20insomnia%22%20AND%20TITLE%3A%22clinical%20practice%20guideline%22%20AND%20TITLE%3A%22pharmacologic%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:12:49Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 2060,
+ "sha256": "029cb066e89ab3fd2b3a901cddcf392b823a08524c071962a6222dfee0b21ed5",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/029cb066e89ab3fd.txt"
+}

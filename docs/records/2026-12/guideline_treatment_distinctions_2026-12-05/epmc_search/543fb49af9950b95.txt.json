@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=6&resultType=lite&query=TITLE%3A%22bipolar%20disorder%22%20AND%20TITLE%3A%22British%20Association%20for%20Psychopharmacology%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:12:05Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 5143,
+ "sha256": "543fb49af9950b952802f40cae4735137fa50d6d6a3c32af931877b4c1ea25db",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/543fb49af9950b95.txt"
+}

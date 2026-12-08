@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=6&resultType=lite&query=TITLE%3A%22insomnia%22%20AND%20TITLE%3A%22British%20Association%20for%20Psychopharmacology%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:13:13Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 2772,
+ "sha256": "7ba3f6d8e84850e9795d2034644272c95b0cdbc7f15d49dab0c81af0befbfceb",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/7ba3f6d8e84850e9.txt"
+}

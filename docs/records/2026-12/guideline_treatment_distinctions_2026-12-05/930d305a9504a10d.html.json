@@ -1,0 +1,10 @@
+{
+ "address": "https://www.healthquality.va.gov/guidelines/MH/bd/",
+ "read": true,
+ "requested_at": "2026-12-05T15:17:13Z",
+ "status_code": 200,
+ "content_type": "text/html",
+ "bytes": 76265,
+ "sha256": "930d305a9504a10db5f6f8e29efa2712d77166cf9a58f66ffc9a64fe16e203de",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/930d305a9504a10d.html"
+}

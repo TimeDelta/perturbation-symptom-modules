@@ -1,0 +1,10 @@
+{
+ "address": "https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/MH/scz/VA-DOD-CPG-Schizophrenia-CPG_Finalv231924.pdf",
+ "read": true,
+ "requested_at": "2026-12-05T15:18:01Z",
+ "status_code": 200,
+ "content_type": "application/pdf",
+ "bytes": 2894048,
+ "sha256": "82d376ed17bdf6f7d9b59ff160e7ee976a05a43a2e2eb5b263aacaf79561dcc4",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/82d376ed17bdf6f7.pdf"
+}

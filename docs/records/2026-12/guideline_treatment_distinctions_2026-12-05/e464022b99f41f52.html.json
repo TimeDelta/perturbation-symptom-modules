@@ -1,0 +1,10 @@
+{
+ "address": "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations",
+ "read": true,
+ "requested_at": "2026-12-05T15:22:45Z",
+ "status_code": 200,
+ "content_type": "text/html; charset=utf-8",
+ "bytes": 55425,
+ "sha256": "e464022b99f41f52ec4c0f502abd82ffa563d9dc83733ff166d2b3f8781c4956",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/e464022b99f41f52.html"
+}

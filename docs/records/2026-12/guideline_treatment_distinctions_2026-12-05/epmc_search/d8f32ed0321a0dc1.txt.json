@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=6&resultType=lite&query=TITLE%3A%22schizophrenia%22%20AND%20TITLE%3A%22British%20Association%20for%20Psychopharmacology%22%20AND%20TITLE%3A%22evidence-based%20guidelines%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:12:15Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 2085,
+ "sha256": "d8f32ed0321a0dc18986069445d8a19bc929ff312ce70ffe95a54c77e3692d23",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/d8f32ed0321a0dc1.txt"
+}

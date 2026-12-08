@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=6&resultType=lite&query=TITLE%3A%22CANMAT%22%20AND%20TITLE%3A%222023%20Update%22%20AND%20TITLE%3A%22Major%20Depressive%20Disorder%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:11:23Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 2864,
+ "sha256": "b1f1a943511fd79e9f359ad5568dd8288bd254c058d24aa69b27d0f33a8c96f5",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/b1f1a943511fd79e.txt"
+}

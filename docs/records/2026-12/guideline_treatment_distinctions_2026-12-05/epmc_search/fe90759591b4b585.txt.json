@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=2&resultType=core&query=TITLE%3A%22Management%20of%20Chronic%20Insomnia%20Disorder%20in%20Adults%3A%20A%20Clinical%20Practice%20Guideline%20From%20the%20American%20College%20of%20Physicians%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:23:07Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 7843,
+ "sha256": "fe90759591b4b585603bd5199ea90db920c6216d4e88fdbbe9e3d4e158cf3c80",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/fe90759591b4b585.txt"
+}

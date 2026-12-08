@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=2&resultType=core&query=TITLE%3A%22clinical%20practice%20guideline%20for%20the%20management%20of%20deliberate%20self-harm%22%20AND%20TITLE%3A%22Royal%20Australian%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:22:58Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 12974,
+ "sha256": "7237e64fac145ccf63fbbba2e0d3bf3315aac161e3a14c47334ab2ad84873532",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/7237e64fac145ccf.txt"
+}

@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=2&resultType=core&query=TITLE%3A%22Dopaminergic%20Therapy%20for%20Motor%20Symptoms%20in%20Early%20Parkinson%20Disease%20Practice%20Guideline%20Summary%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:22:29Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 68789,
+ "sha256": "d7e22d74c9ed32b8d07528fce7470c15af1415cd26a4ff5976827458d5e061ff",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/d7e22d74c9ed32b8.txt"
+}

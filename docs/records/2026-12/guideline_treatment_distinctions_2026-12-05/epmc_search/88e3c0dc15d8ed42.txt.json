@@ -1,0 +1,10 @@
+{
+ "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=6&resultType=lite&query=TITLE%3A%22central%20disorders%20of%20hypersomnolence%22%20AND%20TITLE%3A%22clinical%20practice%20guideline%22",
+ "read": true,
+ "requested_at": "2026-12-05T15:12:34Z",
+ "status_code": 200,
+ "content_type": "application/json;charset=UTF-8",
+ "bytes": 1259,
+ "sha256": "88e3c0dc15d8ed427cac3e350e6ac528f3ef73aff2e58a3a35293f4bac11a4e5",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/epmc_search/88e3c0dc15d8ed42.txt"
+}

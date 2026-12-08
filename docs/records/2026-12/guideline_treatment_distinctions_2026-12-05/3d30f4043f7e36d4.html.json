@@ -1,0 +1,10 @@
+{
+ "address": "https://www.healthquality.va.gov/guidelines/MH/scz/",
+ "read": true,
+ "requested_at": "2026-12-05T15:17:19Z",
+ "status_code": 200,
+ "content_type": "text/html",
+ "bytes": 76331,
+ "sha256": "3d30f4043f7e36d4af0f9949c10c4c4a41c056d01a7267744d950356f33bc2aa",
+ "saved_as": "docs/records/2026-12/guideline_treatment_distinctions_2026-12-05/3d30f4043f7e36d4.html"
+}
