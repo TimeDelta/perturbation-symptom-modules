@@ -144,12 +144,12 @@
         "file:mechanistic_pathway_learning/graph/drug_entry_nodes.py": "c0b9a130c76c017b5e42ee67afeac3b5e1437b7461e17ccae2d4e0bf9badba96",
         "file:configs/neomorphic_alleles.csv": "dfa3bf20dbae061d4a788364ddf199f10c83820022f3af062c4ce63718e4effb",
         "file:mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py": "0409c5bc91200e8333c2086978510bb030a8c82bc9e82aa193f02138a2b40695",
-        "file:mechanistic_pathway_learning/graph/membrane_potential.py": "090275419ea184bcedd830a18bb1d29155bc96730608d1f9446d3c28e8bacadb",
+        "file:mechanistic_pathway_learning/graph/membrane_potential.py": "550df555900d5cf949fe67e8f6fc0c0b5920f6c195dbfe52b2512c0a4ab7bd8b",
         "file:experiments/build_neuronal_graph_variant.py": "4470493ca1f6ccec389b197ab5623055d0f3405be452f4f8edd0ad1b14600634",
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "0a97ae69",
+      "checked_at_commit": "a317d31f",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
       "source_sha256": "9fddde894d4d72178a49258284786203c5c949f444df2378d4525454c0d632ac",
@@ -371,14 +371,14 @@
       "fingerprints": {
         "decision:9.87": "2f673c985cb0f855e65257c81fcf9011c75aed4632eca129550cd58b3408f4fb",
         "decision:9.112": "6e241504437a9b9dfcffea0d5a22ff899d5e75c70a77203bd03eadf85e3ea476",
-        "file:mechanistic_pathway_learning/graph/membrane_potential.py": "090275419ea184bcedd830a18bb1d29155bc96730608d1f9446d3c28e8bacadb",
+        "file:mechanistic_pathway_learning/graph/membrane_potential.py": "550df555900d5cf949fe67e8f6fc0c0b5920f6c195dbfe52b2512c0a4ab7bd8b",
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "e3bd942f0b9bd18ae999df18abd1519390e3bc55e14e96be59c305f77615ff26"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "26e4976f",
+      "checked_at_commit": "a317d31f",
       "figure": "14_membrane_potential_as_built",
       "source_sha256": "f7a7da32638c6c611c972030099285994270219e2cb7ec100d27b0d506ef20ad",
-      "revision": 270
+      "revision": 271
     },
     "88631e83-33d4": {
       "title": "Membrane potential, as decided (9.112, 9.113)",
@@ -1529,11 +1529,11 @@
         "decision:9.112": "6e241504437a9b9dfcffea0d5a22ff899d5e75c70a77203bd03eadf85e3ea476",
         "decision:9.129": "4eef0bc91f4c6b84914a899576f6076e3b93e289d9dab6ae993d8fce9941b47d",
         "item:37d": "ef00c0995ebbc303748270b74513ed254d9a3bfff9237392c0c22a5d113c1206",
-        "file:mechanistic_pathway_learning/graph/membrane_potential.py": "090275419ea184bcedd830a18bb1d29155bc96730608d1f9446d3c28e8bacadb"
+        "file:mechanistic_pathway_learning/graph/membrane_potential.py": "550df555900d5cf949fe67e8f6fc0c0b5920f6c195dbfe52b2512c0a4ab7bd8b"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "26e4976f",
-      "revision": 270
+      "checked_at_commit": "a317d31f",
+      "revision": 271
     },
     "mtp7zsmsxgy.2802": {
       "title": "why the linear encoder",

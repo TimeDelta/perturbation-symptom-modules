@@ -3697,3 +3697,9 @@ read it".
 
 Recorded in `docs/open_decisions.md`: Nos. 1, 3 and 4 and the rebuild's wait in row 9.151; the delegation of the cyclase
 questions (No. 2 and Nos. 58 to 65) in row 9.97. Nos. 37 to 210 are not answered yet, except as section 5 states.
+
+## Added 8 December 2026, later: the owner's answer to No. 69
+
+No. 69 (the Nax record, section 7.3): "69 accepted suggestion of option c". Option (c): `MAR_NAX_SODIUM` takes no
+conductance edge. Recorded in item 37a of `docs/preregistration.md` ("Amended 8 December 2026: Nax takes no
+conductance edge").

@@ -446,10 +446,13 @@ def mixed_pore_weight_millivolts(permeability: dict[str, float]) -> float:
 # wanted; GRID2 catalyses no reaction in v5 and GRID1 is not a node, so nothing built turns on it.
 #
 # Also recorded by that pass and deliberately not guarded, being a stated choice rather than an accident: SCN7A (Nax)
-# takes the NALCN class through the curated reaction MAR_SODIUM_LEAK it shares with NALCN, which is consistent with
-# Noland et al. 2022 (PMC8931054) finding the Nax construct "non-selective among monovalent cations". Since 23 November
+# takes the NALCN class through the curated reaction MAR_SODIUM_LEAK it shares with NALCN. Until 8 December 2026 this
+# comment gave Noland et al. 2022 (PMC8931054), "non-selective among monovalent cations", as consistent with that; the
+# words are said of an engineered mutant, NaX-QTT, and the paper reports no current attributable to the wild-type
+# channel (docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, sections 1.1 and 1.2). Since 23 November
 # 2026 that choice is no longer the registered one: amendment item 37a (v) splits SCN7A out of MAR_SODIUM_LEAK as its
-# own population, a different pore from NALCN, with its conductance flagged. That split is not built, so on the current
+# own population, a different pore from NALCN, with its conductance flagged, and the amendment of 8 December 2026
+# (sheet No. 69, option (c)) gives that population no conductance edge. That split is not built, so on the current
 # build SCN7A still takes the NALCN class as described here.
 NOT_MIXED_PORE_GENES: frozenset[str] = frozenset({"GRINA"})
 

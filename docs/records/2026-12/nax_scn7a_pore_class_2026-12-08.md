@@ -766,3 +766,11 @@ Two saved pages were added to the pages folder by this fix: `c5a8fe3673543275.tx
 2026-12-08T03:27:53Z) and `39b67b94f3a47097.txt` (Europe PMC core record for PMID 11992118, read at
 2026-12-08T06:45:25Z). No permission request went unanswered in the fix pass (the fetch tool was not used), and no
 text addressed to an AI assistant was met beyond the PubMed connector's standing notice named in section 12.
+
+## Added 8 December 2026: the recheck's points and the owner's answer to section 7.3
+
+The recheck (`nax_scn7a_pore_class_2026-12-08.recheck.md`) raised points 3.1 to 3.8 after the corrections above. They
+are not applied to the text above; where the recheck corrects it, the recheck's reading holds. The owner answered
+section 7.3 on 8 December 2026 (sheet No. 69 of `owner_question_sheet_2026-12-08.md`: "69 accepted suggestion of
+option c"), so section 10's offered wording is not used: item 37a of `docs/preregistration.md` records what the two
+sources show and the owner's answer ("Amended 8 December 2026: Nax takes no conductance edge").

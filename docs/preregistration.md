@@ -2907,6 +2907,57 @@ or its having no conductance edge, follows from what they show, is recorded here
 directly, without coming back to the owner first (the owner, 7 December 2026, asked whether the class the pass
 supports is built directly or brought back to them: "built"). NALCN's class kept for continuity, "so that its weight
 stays as it was" (the reason a held build gave on 4 December 2026), is not used. Not built.
+**Amended 8 December 2026: Nax takes no conductance edge** (the owner, 8 December 2026: "69 accepted suggestion of
+option c", answering No. 69 of `docs/records/2026-12/owner_question_sheet_2026-12-08.md`, which asked whether the node
+of Nax takes no conductance edge, option (c), or is treated as the build treats its other gated pores, option (b)). The
+pass the amendment above names is filed, with its check and recheck
+(`docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md`; where the recheck corrects the record this text follows the
+recheck, and the wording the record's section 10 offers is not used). The two sources, each read in full text
+(supplementary files not read), are Noland et al. 2022 (PMC8931054; the human channel in HEK293T cells, oocytes and
+Neuro-2a cells) and Matsumoto et al. 2015 (PMC4427406; the mouse channel in Neuro-2a and C6 cells, another laboratory).
+On permeability, neither gives a permeability ratio for the wild-type channel. Noland et al.'s "non-selective among
+monovalent cations" is said of an engineered triple mutant, NaX-QTT, made so that the pore conducts at all (its ratios
+are drawn in their Fig. 3f and are not held), and of the wild type they write that "future studies are required to
+define the biophysical properties of wild-type channels". Matsumoto et al. give the sequence "Na+ ≈ Li+ > Rb+ > Cs+" by
+current size, with potassium not tested and no ratios ("we could not measure precise reversal potentials because the
+currents were very small"). On conduction at resting extracellular sodium, neither measures it. Noland et al. "failed to
+reconstitute Na+-activated currents in cells expressing human NaX", and in their structure the gate residues form a
+barrier "defining a nonconductive state". Matsumoto et al. measure a current at 160 and 190 mM that is half-maximal near
+160 mM, see none on a step down ("No inward currents were observed when [Na+]o was lowered from the control amount of
+140 mM to 130 mM") and restate, citing their laboratory's first report (Hiyama et al. 2002, PMID 11992118, not read), "a
+threshold of ~150 mM". Both papers also restate, from that laboratory's Hiyama et al. 2013 (PMID 23541371, held as an
+abstract only), that endothelin signalling brings the opening into the physiological range (Matsumoto et al.: "A certain
+level of endothelins (ETs) has been shown to activate Nax under physiological [Na+]o conditions"); neither measures it.
+That is no measured current at rest and not a measurement that the channel is closed at rest: Noland et al.'s wild-type
+channel gave no current attributable to it under any condition tried (sodium stepped from 140 to 190 mM), and they
+"speculate that the described Na+-sensing mechanism must be contributed by an exogenous factor or pathway"; Matsumoto et
+al. do not isolate a standing current at their 140 mM baseline. A third source stands beside the two: Salgado-Mozo et
+al. 2023 (PMID 37783507; rat supraoptic neurons, a third laboratory), whose abstract reports "a cell-autonomous increase
+in Na+ conductance" on added sodium and that the evoked current was "significantly reduced by shRNA-mediated knockdown
+of Scn7A expression"; the abstract speaks only of the response to added sodium. The article itself was read only as
+posted on its corresponding author's site, after the journal and two other hosts refused, its licence not verified on a
+licence sentence; whether that copy may be read is put to the owner (No. 70 of the question sheet named below), and
+nothing in this text rests on it. A fourth line, held as abstracts only and contested (Grob et al. 2004, PMID 15102913;
+Tremblay et al. 2011, PMID 21084682; rat median preoptic neurons), is the only one that reports a standing sodium leak.
+Its abstracts tie the leak to Nax by expression and labelling and mention no knockdown, and Matsumoto et al. write that
+they "did not detect any Nax signals in the MnPO in the rat or mouse brain" (the legend of their S4 Fig is worded the
+other way; the record's section 2 and the recheck's 3.2 hold how it reads), so nothing is asserted from it. What the
+record states for the build, under the test the session's brief set for the pass (no conductance edge where the sources
+show Nax does not carry a standing conductance at resting sodium, or are too weak to support any conductance): the node
+of Nax keeps its own population and takes no conductance edge and no weight, flagged as sourced with no current at
+resting sodium shown in any source read (option (c) of No. 69 of
+`docs/records/2026-12/owner_question_sheet_2026-12-08.md`). That reading rests on the threshold Matsumoto et al.
+restate, on their half-maximal values near 160 mM and on the brief's rule for weak sources, not on a measurement of a
+closed channel. NALCN's class is not used, since its one support was the sentence about the mutant. If an edge is ever
+built for Nax, what the wild-type measurements give for its form is Matsumoto et al.'s sequence, in which rubidium and
+caesium also pass ("Nax passed certain amounts of Rb+ and Cs+") and potassium was not tested, and the rat abstract's
+"Na+ conductance"; against a sodium-only reading stands the mutant's non-selectivity (Noland et al.: "This finding
+challenges prior suggestions that NaX is Na+-selective"). No source read gives the potassium permeability of a wild-type
+channel. The owner chose option (c) over option (b), under which Nax would have been treated as item 37's build as coded
+(`pores_and_clamped_pools`, which no graph carries yet) treats its other gated pores closed at rest (the Nav, NMDA and
+nicotinic classes) and would have carried the sodium-only unit. So the population of Nax has neither the weight of part
+(iv) nor the counted unit of part (vii), which the amendment above foresaw ("or its having no conductance edge"), and it
+is built directly, the owner having answered "built" on 7 December 2026. Not built.
 (vi) **A pore catalyst is classed by what TCDB's entry text and UniProt say it does, not by its TC class number** (the
 owner: "use functional description"), each disagreement between the two recorded beside its gene; the screen of the
 267 catalyst genes of the 56 pore reactions found one reaction mixing a channel and a carrier, which is the second
