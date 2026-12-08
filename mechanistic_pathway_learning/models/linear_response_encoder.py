@@ -270,8 +270,8 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     0.9^k of its largest settled value: 0.9^k reaches 1e-11 at about 241 rounds, within the cap of 300. The cost falls only on the columns that reach the fallback,
 #     and a column still unsettled after it is reported as before. With anderson_memory 0, Anderson mixing is itself the
 #     plain relaxation from rest, so the fallback continues it rather than repeating it from rest (since 3 December
-#     2026; before, it restarted from rest and repeated the first evaluations). Both caps are provisional with the
-#     tolerances.
+#     2026; before, it restarted from rest and repeated the first evaluations). Both caps are provisional; the
+#     tolerances above are the owner's ruling of 7 December 2026.
 #   DEFAULT_ANDERSON_MEMORY and DEFAULT_ANDERSON_REGULARIZATION: Anderson mixing combines the last memory + 1 rounds of
 #     a column; the regularization is relative to the largest diagonal entry of the residuals' Gram matrix. They set how
 #     fast a solve settles and not where, since a column is accepted only by its settle test. Memory 5 and 1e-8 were the
@@ -281,7 +281,7 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     and no setting beat the plain relaxation by much. On the 50,000-node synthetic graph in the default float64 solve
 #     (atol 1e-12) memory 5 took 23 and 30 evaluations at the untrained gains and at every gain 0.85, against the plain
 #     relaxation's 45 and 55, and 27.7 and 33.1 seconds forward against 37.0 and 42.0. The Gram matrix and the mixing
-#     coefficients are computed in float64 whatever the state's format. Engineering choices, provisional like the rest.
+#     coefficients are computed in float64 whatever the state's format. Engineering choices, provisional like the caps.
 #   DEFAULT_SOLVE_DTYPE (float64): the solve runs in float64 whatever format the parameters are in, forward (the state
 #     the map reads and writes, Anderson mixing's history, the settle test) and backward (the adjoint and its transposed
 #     products). The owner, 2 December 2026, chose "(b) float64 and keep 1e-10" over raising decision 9.158 (3)'s reach
@@ -303,8 +303,10 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     set number of rounds (the transient reading) runs in the parameters' format, so it stays bit for bit what it was.
 #   DEFAULT_ADJOINT_TOLERANCE and DEFAULT_ADJOINT_MAX_ITERATIONS: the backward pass's adjoint solve stops when its
 #     residual is at most the tolerance times the adjoint's own size, per column in the largest absolute entry; 1e-5
-#     sits above the rounding of the adjoint in a float32 solve (solve_dtype float32) and below the forward's rtol. A
-#     solve that does not settle within the cap raises, as the exposure-ramp prototype does.
+#     sits above the rounding of the adjoint in a float32 solve (solve_dtype float32). It was set on 2 December 2026
+#     below the forward's rtol, then item 7's 1e-3; since the owner's ruling of 7 December 2026 the forward's rtol is
+#     1e-12, so 1e-5 is above it. Engineering choices, provisional like the caps. A solve that does not settle within
+#     the cap raises, as the exposure-ramp prototype does.
 # How a cell class's node weights attenuate a response along a path (the owner, 13 October 2026: "min along the path
 # makes WAY more sense to me. do that so it aligns with the physiology").
 #   "product", what every run before 13 October 2026 did: the weight multiplies the messages arriving at a node on
@@ -786,12 +788,13 @@ class LinearResponseEncoder(nn.Module):
         solve_to_the_fixed_point): fixed_point_tolerance and fixed_point_absolute_tolerance are the per-node settle
         test's relative and absolute parts, max_propagation_steps and max_relaxation_steps the caps on Anderson mixing's
         and the plain fallback's map evaluations, anderson_memory and anderson_regularization Anderson mixing's, and
-        adjoint_tolerance and adjoint_max_iterations the implicit backward pass's; all provisional until the owner rules
-        them. solve_dtype is the number format the solve runs in, forward and backward, whatever the parameters' format
-        (float64 by default, the owner's ruling of 2 December 2026), the response being cast back to the parameters'
-        format; None solves in the parameters' format, and a format coarser than the parameters' is refused
-        (check_solve_dtype). fixed_point_tolerance None runs num_propagation_steps rounds from h(0) = u instead,
-        a transient reading, in the parameters' format."""
+        adjoint_tolerance and adjoint_max_iterations the implicit backward pass's. The two settle-test tolerances are
+        the owner's ruling of 7 December 2026 (both 1e-12); the caps, Anderson mixing's settings and the adjoint's are
+        engineering choices, provisional. solve_dtype is the number format the solve runs in, forward and backward,
+        whatever the parameters' format (float64 by default, the owner's ruling of 2 December 2026), the response being
+        cast back to the parameters' format; None solves in the parameters' format, and a format coarser than the
+        parameters' is refused (check_solve_dtype). fixed_point_tolerance None runs num_propagation_steps rounds from
+        h(0) = u instead, a transient reading, in the parameters' format."""
         super().__init__()
         self.register_buffer("seed_mask_partner_index", None if seed_mask_partner_index is None else seed_mask_partner_index.long(), persistent=False)
         num_graph_edges = len(edge_sign)  # the gates index the graph's edges, before the entry edges leave the arrays below
