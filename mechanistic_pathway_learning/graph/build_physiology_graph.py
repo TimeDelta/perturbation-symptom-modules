@@ -38,7 +38,8 @@ in_metabolic_layer false. Metabolic genes without a symbol keep the Ensembl iden
 
 Brain expression (GTEx median TPM, --brain-expression) annotates gene nodes with brain_median_tpm_max,
 body_median_tpm_max, brain_expression_known and brain_expressed, and gives reactions the largest brain value over
-the genes that catalyze them, with brain_expression_known but not brain_expressed (propagate_brain_expression_to_reactions).
+the genes that catalyze them, with brain_expression_known, and brain_expressed when any of those genes carries it
+(propagate_brain_expression_to_reactions).
 Cell-class expression (--cell-class-expression, the Human Protein Atlas single-nucleus cluster types
 pooled into the brain classes of decision 9.155, siletti_cluster_classes.brain_cell_class_table, with the peripheral
 endocrine classes of peripheral_cell_classes and the atlas-derived classes of siletti_cluster_classes joined on)
@@ -556,9 +557,9 @@ def annotate_brain_expression(nodes: pd.DataFrame, expression: pd.DataFrame, min
     brain tissue; it is False when the gene is known and below the threshold and also False when the
     gene is not in GTEx, with brain_expression_known separating the two cases. body_median_tpm_max is the
     largest median over every GTEx tissue, which the transcription gate reads (decision 9.76). Reaction nodes
-    take the largest brain value over the genes that catalyze them, with brain_expression_known, later in the build
-    (propagate_brain_expression_to_reactions), so a reaction's brain weight is available to readers; brain_expressed
-    stays on the gene nodes, and a reaction keeps the False this function gives it.
+    take the largest brain value over the genes that catalyze them, with brain_expression_known, and brain_expressed
+    when any of those genes carries it, later in the build (propagate_brain_expression_to_reactions), so a reaction's
+    brain weight is available to readers; the False this function gives a reaction is replaced there.
     """
     nodes = nodes.copy()
     nodes["brain_median_tpm_max"] = gene_node_values(nodes, expression, "brain_median_tpm_max")
@@ -617,46 +618,74 @@ def annotate_cell_class_expression(nodes: pd.DataFrame, expression: pd.DataFrame
     channels read show no class, brain or peripheral, where it is detected. A transcription edge whose factor carries
     the flag keeps its place in the graph and takes the lowered prior of configs/edge_prior_tiers.csv
     (graph/edge_evidence.py), so the data estimates its reliability rather than the build deciding it. The flag needs
-    the brain expression columns, so annotate_brain_expression runs first."""
+    the brain expression columns, so annotate_brain_expression runs first. Every row takes the flag from its own
+    columns (expression_below_detection_flags), and a reaction row takes it False whatever the stage order."""
     nodes = nodes.copy()
     nodes["cell_class_ncpm_max"] = gene_node_values(nodes, expression, "cell_class_ncpm_max")
     nodes["cell_class_expression_known"] = nodes["cell_class_ncpm_max"].notna()
-    brain_known = nodes["brain_expression_known"] if "brain_expression_known" in nodes.columns else pd.Series(False, index=nodes.index)
-    brain_expressed = nodes["brain_expressed"] if "brain_expressed" in nodes.columns else pd.Series(False, index=nodes.index)
-    below_detection_in_every_class = ~nodes["cell_class_expression_known"] | (nodes["cell_class_ncpm_max"].fillna(0.0) < detection_threshold_ncpm)
-    nodes["expression_below_detection"] = brain_known.astype(bool) & ~brain_expressed.astype(bool) & below_detection_in_every_class
+    nodes["expression_below_detection"] = expression_below_detection_flags(nodes, detection_threshold_ncpm)
     return nodes
 
 
-def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataFrame) -> pd.DataFrame:
+def expression_below_detection_flags(nodes: pd.DataFrame, detection_threshold_ncpm: float = DETECTION_THRESHOLD_NCPM) -> pd.Series:
+    """expression_below_detection per row, indexed like nodes (annotate_cell_class_expression): brain_expression_known,
+    not brain_expressed, and a largest cell-class value under detection_threshold_ncpm or none. A column the nodes lack,
+    or a missing value in one, reads as False, so a row without brain expression columns is never flagged.
+
+    A reaction row is never flagged. The flag is a gene's: it lowers the prior of a transcription edge whose factor
+    carries it (decision 9.76, edge_evidence.factor_below_detection_flags), and a reaction carries no cell-class value
+    of its own, so the gene rule read on a reaction would call it below detection in every class even where a gene
+    that catalyses it is detected in one."""
+    def flag(column: str) -> pd.Series:
+        return nodes[column].eq(True) if column in nodes.columns else pd.Series(False, index=nodes.index)
+
+    class_value = pd.to_numeric(nodes["cell_class_ncpm_max"], errors="coerce") if "cell_class_ncpm_max" in nodes.columns else pd.Series(float("nan"), index=nodes.index)
+    below_detection_in_every_class = ~flag("cell_class_expression_known") | (class_value.fillna(0.0) < detection_threshold_ncpm)
+    is_reaction = nodes["node_type"].eq("reaction") if "node_type" in nodes.columns else pd.Series(False, index=nodes.index)
+    return flag("brain_expression_known") & ~flag("brain_expressed") & below_detection_in_every_class & ~is_reaction
+
+
+def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataFrame,
+                                            detection_threshold_ncpm: float = DETECTION_THRESHOLD_NCPM) -> pd.DataFrame:
     """Reaction nodes take the largest brain_median_tpm_max over the gene nodes linked to them by catalyzed_by edges,
-    and brain_expression_known with it; a reaction none of whose catalysing genes has a value, or with no catalyst,
-    keeps NaN and brain_expression_known False. Only reaction rows change: every other node keeps the
-    brain_expression_known it came with.
+    and brain_expression_known with it, and brain_expressed when any of those genes carries it; a reaction none of
+    whose catalysing genes has a value, or with no catalyst, keeps NaN and brain_expression_known False, and a reaction
+    none of whose catalysing genes is flagged, or with no catalyst, takes brain_expressed False. Only reaction rows
+    change: every other node keeps the brain_expression_known and brain_expressed it came with.
 
     The two ends of an edge are told apart by node type, the reaction end being the reaction node and the catalyst end
     the gene node, so the result does not depend on which way the edge runs (every writer stores catalyzed_by as
     catalyst -> reaction). The build calls this on the merged graph, where the catalysts are gene nodes and carry the
-    value; the Reactome import, whose catalysts may be complexes, and the gene and protein split run later, on the built
-    graph, and the split keeps the expression columns on the gene nodes. No later stage calls this again: a reaction a
-    later stage adds (the manganese extension, the neuronal variant) has no value, and a catalysis edge the neuronal
-    variant removes (experiments/build_neuronal_graph_variant.py, HUMAN_GEM_CATALYSIS_REMOVED) still counts in its
-    reaction's value.
+    value and the flag; the Reactome import, whose catalysts may be complexes, and the gene and protein split run later,
+    on the built graph, and the split keeps the expression columns where they are (gene and reaction nodes; a protein
+    node takes the flags as False). No later stage calls this again: a reaction a later stage adds (the manganese
+    extension, the neuronal variant) has no value and no flag, which the loader reads as not expressed, and a catalysis
+    edge the neuronal variant removes (experiments/build_neuronal_graph_variant.py, HUMAN_GEM_CATALYSIS_REMOVED) still
+    counts in its reaction's value and flag.
 
-    Reactions take the value and brain_expression_known only. brain_expressed is not set on them: it stays on the gene
-    nodes, as docs/experiment_design.md section 4.1 words it, and a reaction keeps the False that
-    annotate_brain_expression gave it. The flag is a structural feature the encoders read
-    (ExperimentData.structural_node_features), so whether a reaction should take it too is a modelling choice for the
-    owner and is not made here. The value is a structural feature too (ExperimentData.node_brain_expression), and the
-    rewiring control's recompute of reaction expression (graph/rewired_expression_features.py) does not reach it.
+    brain_expressed on a reaction is the owner's ruling of 8 December 2026 on question 14: a reaction takes the flag when
+    any of its catalysing genes is flagged, a gene with unknown expression read as not flagged. The rule reads the genes'
+    flags, not a threshold on the reaction's value. Where the gene flag is the GTEx threshold alone the two agree (a
+    reaction is flagged exactly when its largest catalyst value reaches the threshold); where the gene flag also reads
+    another source (amendment item 37b's HPA brain region), only the rule on the genes' flags stays equal to the genes.
+    The flag and the value are structural features the encoders read (ExperimentData.structural_node_features, through
+    node_brain_expressed and node_brain_expression), and the rewiring control's recompute of reaction expression
+    (graph/rewired_expression_features.py) reaches neither.
+
+    When the nodes carry expression_below_detection (annotate_cell_class_expression), it is computed again on the
+    reaction rows (expression_below_detection_flags, with detection_threshold_ncpm), which keeps it False there, so a
+    reaction's flag is the same whether the cell-class annotation ran before this function or after it. The flag is a
+    gene's, read on the gene node of a transcription factor (edge_evidence.factor_below_detection_flags).
 
     Until 7 December 2026 the function found the gene end by membership of an index of every node, which a reaction
     passes too, so it read each gene -> reaction edge backwards, took the reactions' own NaN as the value and left
     every reaction without one: no graph built before then carries a value on a reaction (data/releases/v0.4/graph_full,
-    built 6 October 2026: 0 of 12,877 reactions)."""
+    built 6 October 2026: 0 of 12,877 reactions). No graph built before 8 December 2026 carries brain_expressed True on a
+    reaction."""
     nodes = nodes.copy()
     by_id = nodes.drop_duplicates("node_id").set_index("node_id")
     node_type, value = by_id["node_type"], by_id["brain_median_tpm_max"]
+    expressed = by_id["brain_expressed"].eq(True)  # unknown reads as not expressed
     catalysis = edges.loc[edges.relation_type == "catalyzed_by", ["source_id", "target_id"]]
     source_type, target_type = catalysis.source_id.map(node_type), catalysis.target_id.map(node_type)
     gene_to_reaction = (source_type == "gene") & (target_type == "reaction")
@@ -664,9 +693,14 @@ def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataF
     reaction_end = pd.concat([catalysis.target_id[gene_to_reaction], catalysis.source_id[reaction_to_gene]])
     gene_end = pd.concat([catalysis.source_id[gene_to_reaction], catalysis.target_id[reaction_to_gene]])
     per_reaction = pd.DataFrame({"reaction": reaction_end.values, "value": gene_end.map(value).values}).dropna().groupby("reaction")["value"].max()
+    flagged_reactions = set(reaction_end.to_numpy()[gene_end.map(expressed).to_numpy(dtype=bool)])
     reaction_mask = nodes.node_type == "reaction"
-    nodes.loc[reaction_mask, "brain_median_tpm_max"] = nodes.loc[reaction_mask, "node_id"].map(per_reaction).values
+    reaction_ids = nodes.loc[reaction_mask, "node_id"]
+    nodes.loc[reaction_mask, "brain_median_tpm_max"] = reaction_ids.map(per_reaction).values
     nodes.loc[reaction_mask, "brain_expression_known"] = nodes.loc[reaction_mask, "brain_median_tpm_max"].notna().values
+    nodes.loc[reaction_mask, "brain_expressed"] = reaction_ids.isin(flagged_reactions).values
+    if "expression_below_detection" in nodes.columns:
+        nodes.loc[reaction_mask, "expression_below_detection"] = expression_below_detection_flags(nodes.loc[reaction_mask], detection_threshold_ncpm).values
     return nodes
 
 
@@ -857,7 +891,7 @@ def build_physiology_graph(
             nodes = annotate_cell_class_expression(nodes, pd.DataFrame(columns=["ensembl_gene_id", "gene_symbol", "cell_class_ncpm_max"]),
                                                    brain_expression_minimum_tpm, detection_threshold_ncpm)
         edges, brain_expression_counts = restrict_transcription_edges_to_expressed_factors(nodes, edges, brain_expression_minimum_tpm)
-        nodes = propagate_brain_expression_to_reactions(nodes, edges)
+        nodes = propagate_brain_expression_to_reactions(nodes, edges, detection_threshold_ncpm)
         genes = nodes[nodes.node_type == "gene"]
         brain_expression_counts.update({
             "brain_expression_minimum_tpm": brain_expression_minimum_tpm,

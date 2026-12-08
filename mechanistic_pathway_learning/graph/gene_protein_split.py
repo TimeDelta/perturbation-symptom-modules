@@ -29,9 +29,10 @@ encodes edge (gene -> protein):
   the merged graph.
 
 Degree is recomputed on the split graph (the user: "the registered degree strata SHOULD change to the new split"). The
-per-node expression columns of nodes.parquet and the gene brain expression descriptor block stay on the gene nodes; the
-protein descriptor block sits on the protein nodes, one row per entry (place_descriptors_on_split). Cell-class weights:
-cell_class_weights_for_split.
+per-node expression columns of nodes.parquet and the gene brain expression descriptor block stay on the gene nodes, and
+the brain value and flags the build gave each reaction from its catalysing genes stay on the reaction; a protein node
+takes none of the values and the flags as False. The protein descriptor block sits on the protein nodes, one row per
+entry (place_descriptors_on_split). Cell-class weights: cell_class_weights_for_split.
 """
 from __future__ import annotations
 
@@ -45,7 +46,7 @@ PROTEIN_NODE_PREFIX = "PROTEIN:"
 ENCODES_RELATION = "encodes"
 GENE_TARGET_RELATIONS = frozenset({"regulates_transcription_of"})  # the target end of these relations stays at the gene
 EXPRESSION_NODE_COLUMNS = ("brain_median_tpm_max", "body_median_tpm_max", "brain_expression_known", "brain_expressed",
-                           "cell_class_ncpm_max", "cell_class_expression_known", "expression_below_detection")  # stay on the gene nodes
+                           "cell_class_ncpm_max", "cell_class_expression_known", "expression_below_detection")  # not copied to the protein nodes
 PROTEIN_DESCRIPTOR_PREFIX = "protein_"
 PROTEIN_DESCRIPTOR_FLAG = "protein_has_protein_descriptors"
 UNIPROT_ENTRY_COLUMN = "Entry"
@@ -228,7 +229,7 @@ def split_graph(nodes: pd.DataFrame, edges: pd.DataFrame, relation_types: list[s
         if "in_metabolic_layer" in members.columns:
             row["in_metabolic_layer"] = bool((members.in_metabolic_layer == True).any())  # noqa: E712 - NaN counts as False
         for flag in ("brain_expression_known", "brain_expressed", "cell_class_expression_known", "expression_below_detection"):
-            if flag in nodes.columns:
+            if flag in nodes.columns:  # the new protein row only: gene and reaction rows keep the flags the build gave them
                 row[flag] = False
         protein_rows.append(row)
     split_nodes = pd.concat([nodes.copy(), pd.DataFrame(protein_rows)], ignore_index=True)

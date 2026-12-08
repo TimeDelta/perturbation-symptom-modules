@@ -8,12 +8,6 @@ part of what the wiring carries. Here a reaction's rule is rewritten onto its re
 recomputed from the rewritten rules with the functions that built them, so a reaction's expression in those two inputs is
 that of the genes the rewired graph says catalyse it.
 
-A third input is not recomputed here. Since 7 December 2026 the base build gives each of its reactions the largest GTEx
-brain value over the genes that catalyse it (build_physiology_graph.propagate_brain_expression_to_reactions), which the loader reads
-as a structural node feature (ExperimentData.node_brain_expression). Nothing here touches that column, so a rewired run
-on a graph built since then keeps the real graph's value on each reaction there. No graph built before then carries
-the value on a reaction, so for those the column is 0 on every reaction in both arms.
-
 A protein complex's cell-class gate is recomputed the same way (decision 4.2b, the owner, 13 October 2026:
 "Rewire the complex gates for that control"). Preregistration item 30 gives a complex the cell-class weight of its
 limiting member, taken over its member_of edges, so that weight is a third input carrying expression through the
@@ -23,6 +17,15 @@ its rewired arm was not fully rewired. Here the gate is recomputed from the rewi
 limiting member of whichever genes the rewired graph says belong to it. Nothing else about a complex changes, and a
 complex whose rewired members carry no expression falls back to weight 1, as item 30 already leaves the 158 complexes
 whose real members carry none.
+
+Two inputs that carry expression onto reactions are not recomputed here. Since 7 December 2026 the base build gives
+each of its reactions the largest GTEx brain value over the genes that catalyse it, and since 8 December 2026 the
+brain_expressed flag when any of those genes carries it (build_physiology_graph.propagate_brain_expression_to_reactions),
+and the loader reads both as structural node features (ExperimentData.node_brain_expression and node_brain_expressed).
+Nothing here touches either column, so a rewired run on a graph built since then keeps the real graph's value and flag
+on each reaction, both following the real catalysts rather than the rewired ones. No graph built before 7 December
+2026 carries the value on a reaction, and none built before 8 December 2026 the flag, so for those the value is 0 and
+the flag False on every reaction in both arms.
 
 Rewriting. A degree-preserving rewiring of catalyzed_by (gene or protein entity -> reaction) keeps every reaction's
 number of catalysts. Per reaction the catalysts it keeps map to themselves and the others are paired in node order,
