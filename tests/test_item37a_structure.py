@@ -4,8 +4,12 @@ reactome_import.py, graph/membrane_potential.py and the tables of experiments/bu
 sorted order; (ii) and (v) a reaction split into one node per population, each taking the catalysts that assemble it;
 (v) the anoctamins RCT_2684901 loses; (vi) the carriers taken out of the pore test. All of it is read by the
 pores_and_clamped_pools build alone. The population weights wait on [P 1], so no test here pins a weight that the
-same-pore table would change, only the per-node weight each node takes now."""
+same-pore table would change, only the per-node weight each node takes now. Since 8 December 2026 Nax's population
+node takes no conductance edge, no weight and no unit (amendment item 37a, "Amended 8 December 2026: Nax takes no
+conductance edge"; PopulationNode.no_conductance_edge), and the tests below hold that it is the only one."""
 from __future__ import annotations
+
+import dataclasses
 
 import pandas as pd
 import pytest
@@ -13,15 +17,17 @@ import pytest
 from experiments.build_neuronal_graph_variant import (
     ANOCTAMINS_THAT_ARE_NOT_THIS_PORE,
     CURATED_REACTIONS,
+    NAX_TAKES_NO_CONDUCTANCE_EDGE,
     PORE_TEST_CARRIERS,
     POPULATION_SPLITS,
     REACTOME_ENTITY_MEMBERS_REMOVED,
     REACTOME_REACTION_CATALYSTS_REMOVED,
 )
 from mechanistic_pathway_learning.graph.membrane_potential import (
-    MIXED_PORE_PERMEABILITIES, mixed_pore_classes_assembled, mixed_pore_weight_millivolts)
+    MIXED_PORE_PERMEABILITIES, conductance_edge_for_a_pore, mixed_pore_classes_assembled, mixed_pore_weight_millivolts)
 from mechanistic_pathway_learning.graph.reactome_import import (
-    PopulationNode, ReactionSplit, neuronal_pool_id, read_human_gem_participants, restrict_gene_rule, validate_reaction_splits)
+    MEMBRANE_POTENTIAL_NODE, PopulationNode, ReactionSplit, neuronal_pool_id, read_human_gem_participants, restrict_gene_rule,
+    validate_reaction_splits)
 from tests.test_reactome_import import (
     CHLORIDE, EDGE_COLUMNS, HUMAN_GEM_SBML, ION_BASES, NODE_COLUMNS, POTASSIUM, SODIUM, base_graph,
     nicotinic_sbml_with_entity, run_import)
@@ -109,16 +115,83 @@ def test_nax_is_its_own_node_catalysed_by_scn7a_alone():
     assert summary["population_splits"] == {"MAR_SODIUM_LEAK": ["MAR_SODIUM_LEAK", "MAR_NAX_SODIUM"]}
 
 
-def test_nax_keeps_the_nalcn_weight_it_carried_flagged_and_waiting_on_p1():
-    """SCN7A matches no class, so without the row's stated class it would take the single-ion sodium weight. The row
-    keeps the NALCN class it had inside MAR_SODIUM_LEAK, and the edge says the class is stated and the weight waits."""
-    _, edges, _, summary = sodium_leak_import()
+def nax_row(**changes) -> PopulationNode:
+    """The build script's MAR_NAX_SODIUM row, with the given fields replaced."""
+    row = next(population for split in POPULATION_SPLITS for population in split.populations if population.node_id == "MAR_NAX_SODIUM")
+    return dataclasses.replace(row, **changes)
+
+
+def sodium_leak_splits_with(nax: PopulationNode) -> tuple[ReactionSplit, ...]:
+    """POPULATION_SPLITS with MAR_SODIUM_LEAK's Nax population replaced by the given row."""
+    return tuple(dataclasses.replace(split, populations=tuple(nax if population.node_id == "MAR_NAX_SODIUM" else population
+                                                              for population in split.populations))
+                 for split in POPULATION_SPLITS)
+
+
+# What this branch built from 4 to 8 December 2026, as history: Nax's row stated the NALCN class it carried inside
+# MAR_SODIUM_LEAK. And sheet option (b), which the owner did not choose: no class and no ruling, so the build's rule
+# gives SCN7A, which passes the ion-matched test in this fixture, the sodium-only unit.
+NAX_ROW_OF_4_DECEMBER = nax_row(no_conductance_edge=None, pore_class="NALCN")
+NAX_ROW_OF_OPTION_B = nax_row(no_conductance_edge=None)
+
+
+def test_the_nax_row_rules_no_conductance_edge_with_its_reason_and_source():
+    """Amendment item 37a, "Amended 8 December 2026: Nax takes no conductance edge" (sheet No. 69, option (c)): the node
+    keeps its own population and takes no conductance edge and no weight, flagged as sourced, with no current at
+    resting sodium shown in any source read. The display name is left as it was (sheet No. 176 is not answered)."""
+    row = nax_row()
+    assert row.pore_class is None, "the NALCN class is not used"
+    assert row.no_conductance_edge == NAX_TAKES_NO_CONDUCTANCE_EDGE
+    for words in ("sourced, with no current at resting sodium shown in any source read",
+                  "Amended 8 December 2026: Nax takes no conductance edge",
+                  "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md", "No. 69"):
+        assert words in NAX_TAKES_NO_CONDUCTANCE_EDGE
+    assert row.display_name == "sodium leak into the cytosol through Nax (SCN7A)"
+
+
+def test_nax_takes_no_conductance_edge_no_weight_and_no_unit():
+    """MAR_NAX_SODIUM stays its own node with SCN7A's catalysis and its sodium chemistry, but no edge of any relation
+    reaches VM_c from it, so it carries no weight (37a (iv)) and no counted unit (37a (vii)); the summary lists it with
+    its row's reason. NALCN keeps the leak reaction, its NALCN-class unit and its unflagged evidence."""
+    nodes, edges, _, summary = sodium_leak_import()
+    assert "MAR_NAX_SODIUM" in set(nodes.node_id)
+    assert not ((edges.source_id == "MAR_NAX_SODIUM") & (edges.target_id == MEMBRANE_POTENTIAL_NODE)).any()
     pores_ = conductance_edges(edges)
-    assert pores_.loc["MAR_NAX_SODIUM", "weight"] == pytest.approx(NALCN_WEIGHT)
+    assert "MAR_NAX_SODIUM" not in pores_.index
     assert pores_.loc["MAR_SODIUM_LEAK", "weight"] == pytest.approx(NALCN_WEIGHT)
-    assert "[P 1]" in pores_.loc["MAR_NAX_SODIUM", "evidence_source"]
     assert "[P 1]" not in pores_.loc["MAR_SODIUM_LEAK", "evidence_source"]
-    assert summary["conductance_edges"]["NALCN"] == 2  # beside the fixture's own Nav reaction
+    assert summary["conductance_edges"]["NALCN"] == 1, "MAR_SODIUM_LEAK's unit alone"
+    assert summary["population_nodes_without_a_conductance_edge"] == [
+        f"MAR_NAX_SODIUM (sodium leak into the cytosol through Nax (SCN7A)): {NAX_TAKES_NO_CONDUCTANCE_EDGE}"]
+    assert summary["pores_without_a_conductance_edge"] == [] and summary["excluded_by_the_ion_matched_test"] == []
+
+
+@pytest.mark.parametrize("former,its_edge_weight", [
+    (NAX_ROW_OF_4_DECEMBER, NALCN_WEIGHT),
+    (NAX_ROW_OF_OPTION_B, conductance_edge_for_a_pore("Na+", None)[1]),
+], ids=["the NALCN class of 4 December 2026", "option (b), no class and no ruling"])
+def test_the_ruling_changes_the_graph_by_exactly_nax_conductance_edge(former, its_edge_weight):
+    """Against the row it replaces, and against the row with its class dropped and no ruling (which would build option
+    (b), not (c)), the ruled row removes one edge, MAR_NAX_SODIUM's driving_force edge into VM_c, and one counted unit,
+    and leaves every node and every other edge as it was."""
+    nodes, edges, _, summary = sodium_leak_import()
+    former_nodes, former_edges, _, former_summary = sodium_leak_import(splits=sodium_leak_splits_with(former))
+    key = ["source_id", "target_id", "relation_type"]
+    only_former = former_edges.merge(edges[key], on=key, how="left", indicator=True).query("_merge == 'left_only'")
+    assert list(zip(only_former.source_id, only_former.target_id, only_former.relation_type)) == [
+        ("MAR_NAX_SODIUM", MEMBRANE_POTENTIAL_NODE, "driving_force")]
+    assert only_former.weight.iloc[0] == pytest.approx(its_edge_weight)
+    assert len(former_edges) == len(edges) + 1
+    kept = former_edges.drop(only_former.index)
+
+    def sort(table):
+        return table.sort_values(key).reset_index(drop=True)
+
+    pd.testing.assert_frame_equal(sort(kept), sort(edges))
+    pd.testing.assert_frame_equal(former_nodes.drop(columns="degree").reset_index(drop=True),
+                                  nodes.drop(columns="degree").reset_index(drop=True))
+    assert sum(former_summary["conductance_edges"].values()) == sum(summary["conductance_edges"].values()) + 1
+    assert former_summary["population_nodes_without_a_conductance_edge"] == []
 
 
 def test_the_other_builds_keep_the_sodium_leak_whole():
@@ -127,6 +200,7 @@ def test_the_other_builds_keep_the_sodium_leak_whole():
     catalysis = edges[(edges.relation_type == "catalyzed_by") & (edges.target_id == "MAR_SODIUM_LEAK")]
     assert set(catalysis.source_id) == {"GENE:NALCN", "GENE:SCN7A"}
     assert summary["population_splits"] == {}
+    assert summary["population_nodes_without_a_conductance_edge"] == []
 
 
 # 37a (ii), (v) and (vi): Human-GEM reactions split into their populations (MAR06534 and MAR05433)
@@ -234,6 +308,7 @@ def test_mar05433_is_replaced_by_its_two_k_atp_populations():
     assert pores_.loc["MAR05433_KIR6_1", "weight"] == pytest.approx(pores_.loc["MAR05433_KIR6_2", "weight"])
     assert pores_.loc["MAR05433_KIR6_1", "sign"] == -1.0
     assert summary["conductance_edges"] == {"Cl-": 1, "K+": 2}
+    assert summary["population_nodes_without_a_conductance_edge"] == [], "no Human-GEM population is ruled out of the edge"
     assert summary["population_splits"]["MAR05433"] == ["MAR05433_KIR6_1", "MAR05433_KIR6_2"]
     for population in ("MAR05433_KIR6_1", "MAR05433_KIR6_2"):
         assert ((edges.source_id == f"{POTASSIUM}c") & (edges.target_id == population) & (edges.relation_type == "substrate_of")).any()
@@ -279,6 +354,9 @@ def test_a_split_of_a_reaction_the_graph_does_not_hold_is_refused():
     ((PopulationNode("A", (), "x"), PopulationNode("B", ("Y",), "y")), "names no catalyst"),
     ((PopulationNode("A", ("X",), "x", pore_class="Kir6"), PopulationNode("B", ("Y",), "y")), "not a mixed-cation class"),
     ((PopulationNode("A", ("X",), "x", ions_kept=()), PopulationNode("B", ("Y",), "y")), "ions_kept is empty"),
+    ((PopulationNode("A", ("X",), "x", no_conductance_edge=" "), PopulationNode("B", ("Y",), "y")), "no_conductance_edge is empty"),
+    ((PopulationNode("A", ("X",), "x", pore_class="NALCN", no_conductance_edge="ruled"), PopulationNode("B", ("Y",), "y")),
+     "takes no conductance edge has no class to state"),
 ])
 def test_a_malformed_split_row_is_refused(populations, message):
     with pytest.raises(ValueError, match=message):
@@ -355,6 +433,11 @@ def test_the_carriers_and_splits_are_the_ruled_rows():
         "MAR06534": {"SLC26A2", "SLC26A8"}, "MAR06534_CHLORIDE_PORE": {"SLC26A7", "SLC26A9"},
         "MAR05433_KIR6_1": {"KCNJ8", "ABCC8", "ABCC9"}, "MAR05433_KIR6_2": {"KCNJ11", "ABCC8", "ABCC9"}}
     assert all("37a (v)" in split.why for split in POPULATION_SPLITS)
+    populations = [population for split in POPULATION_SPLITS for population in split.populations]
+    assert [population.node_id for population in populations if population.no_conductance_edge is not None] == ["MAR_NAX_SODIUM"], \
+        "Nax is the one population ruled out of the conductance edge"
+    assert [population.node_id for population in populations if population.pore_class is not None] == [], \
+        "no row states a class since 8 December 2026"
     leak = next(curated for curated in CURATED_REACTIONS if curated.reaction_id == "MAR_SODIUM_LEAK")
     assert set(leak.catalysts) == {"NALCN", "SCN7A"}, "the curated row the split reads is unchanged for the other builds"
 

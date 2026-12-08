@@ -190,23 +190,46 @@ PORE_TEST_CARRIERS = {
 # 37a (ii) and (v): the reactions split into one node per population, each node taking the catalysts that assemble
 # it. Only reactions their genes catalyse directly are split (graph/reactome_import.ReactionSplit says why the
 # Reactome ones are not); the importer stops the build when a row's catalysts are not exactly the reaction's.
-# WEIGHTS WAIT ON [P 1]. Each population node takes one unit of its class or ion, the per-node rule of the build, so
-# these splits add a unit at VM_c for Nax (MAR_SODIUM_LEAK's one becomes two) and for K_ATP (MAR05433's one becomes
-# two) and none for MAR06534 (its carrier node takes none). 37a (iv) and (vii) give one weight per population over
-# the reactions that are the same pore, by the curated same-pore table, which is [P 1] and not filled: the K_ATP
-# populations on Reactome's two K_ATP reactions and NALCN on Reactome's RCT_2730664 are not merged with these nodes.
+# WEIGHTS WAIT ON [P 1]. Each population node takes one unit of its class or ion, the per-node rule of the build,
+# except a node whose row rules that it takes no conductance edge (PopulationNode.no_conductance_edge: Nax, below).
+# So these splits add a unit at VM_c for K_ATP (MAR05433's one becomes two), none for Nax (MAR_SODIUM_LEAK keeps its
+# one NALCN-class unit and MAR_NAX_SODIUM takes none) and none for MAR06534 (its carrier node takes none). What this
+# branch built from 4 to 8 December 2026, as history: Nax took the NALCN class by its row and added a NALCN-class unit,
+# MAR_SODIUM_LEAK's one becoming two. 37a (iv) and (vii) give one weight per population over the reactions that are the
+# same pore, by the curated same-pore table, which is [P 1] and not filled: the K_ATP populations on Reactome's two
+# K_ATP reactions and NALCN on Reactome's RCT_2730664 are not merged with these nodes.
+#
+# Nax takes no conductance edge: amendment item 37a of docs/preregistration.md, "Amended 8 December 2026: Nax takes no
+# conductance edge" (the owner, 8 December 2026: "69 accepted suggestion of option c", answering No. 69 of
+# docs/records/2026-12/owner_question_sheet_2026-12-08.md), on the record
+# docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, section 7.2. Neither source read in full (Noland et al.
+# 2022, PMC8931054; Matsumoto et al. 2015, PMC4427406) measures a Nax current at resting extracellular sodium, and the
+# "non-selective among monovalent cations" that was the NALCN class's one support is said of an engineered mutant,
+# Nax-QTT, so the NALCN class is not used. The amendment notes that this is no measured current at rest and not a
+# measurement that the channel is closed at rest; the flag below says no more than that. If an edge is ever built for
+# Nax, the record gives the sodium-only pore as the form the wild-type measurements support, not the NALCN class.
+# The node's display name below is unchanged: whether it is reworded (it says "leak", which the sources read do not
+# show for Nax at rest) is No. 176 of the same question sheet, which the owner has not answered.
+NAX_TAKES_NO_CONDUCTANCE_EDGE = (
+    "sourced, with no current at resting sodium shown in any source read: no conductance edge into VM_c, so neither the "
+    "weight of 37a (iv) nor the counted unit of 37a (vii) (amendment item 37a, \"Amended 8 December 2026: Nax takes no "
+    "conductance edge\", option (c) of No. 69 of docs/records/2026-12/owner_question_sheet_2026-12-08.md; "
+    "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, section 7.2)")
 POPULATION_SPLITS = (
     ReactionSplit(
         "MAR_SODIUM_LEAK",
         (PopulationNode("MAR_SODIUM_LEAK", ("NALCN",), "NALCN keeps the leak reaction"),
          PopulationNode("MAR_NAX_SODIUM", ("SCN7A",),
-                        "Nax, its own population and a different pore from NALCN, with its conductance flagged; no class of its own is "
-                        "sourced, so it keeps the NALCN class it carried inside MAR_SODIUM_LEAK and its weight is unchanged, flagged, "
-                        "and waiting on [P 1]",
-                        display_name="sodium leak into the cytosol through Nax (SCN7A)", pore_class="NALCN")),
+                        "Nax, its own population and a different pore from NALCN; it takes no conductance edge, flagged as "
+                        "sourced, with no current at resting sodium shown in any source read (amendment item 37a, \"Amended 8 "
+                        "December 2026: Nax takes no conductance edge\")",
+                        display_name="sodium leak into the cytosol through Nax (SCN7A)",
+                        no_conductance_edge=NAX_TAKES_NO_CONDUCTANCE_EDGE)),
         "SCN7A (Nax) is split out of MAR_SODIUM_LEAK as its own population, a different pore from NALCN, with its conductance flagged "
-        "(amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 11, item 3); one source for Nax's subunit "
-        "composition (docs/records/2026-11/item37a_pass_check_2026-11-28.md, table of second sources)"),
+        "(amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 11, item 3), and takes no conductance edge "
+        "(amendment item 37a, \"Amended 8 December 2026: Nax takes no conductance edge\"); one source for Nax's subunit "
+        "composition (docs/records/2026-11/item37a_pass_check_2026-11-28.md, table of second sources), with Noland et al. 2022 "
+        "a second since 8 December 2026 (docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, section 8)"),
     ReactionSplit(
         "MAR06534",
         (PopulationNode("MAR06534", ("SLC26A2", "SLC26A8"),
@@ -319,7 +342,10 @@ CURATED_REACTIONS = [
     # channels carry the sodium current that generates the action potential (Catterall et al. 2020, PMID 33199904) and
     # open on depolarisation; the HCN channels carry I_h, open on hyperpolarisation and set the resting potential and
     # rhythmic firing (Biel et al. 2009, PMID 19584315), so their entry of sodium is depolarising while their gating is
-    # not; NALCN and the atypical SCN7A are a leak; the ENaC subunits are epithelial and not voltage-gated. HCN conducts
+    # not; NALCN is a leak, and the atypical SCN7A (Nax) was filed with it as one; the ENaC subunits are epithelial and not
+    # voltage-gated. The sources read on 8 December 2026 show no Nax current at resting extracellular sodium, so Nax is
+    # not shown to be a leak open at rest: under pores_and_clamped_pools its population takes no conductance edge
+    # (NAX_TAKES_NO_CONDUCTANCE_EDGE), and MAR_SODIUM_LEAK's row is left as it is for the other builds. HCN conducts
     # potassium as well as sodium, which this reaction leaves out. TPCN1 and TPCN2 are lysosomal and keep Reactome's
     # lysosomal calcium reaction instead of a plasma-membrane sodium one
     # Products are the neuronal pool nodes, so these currents reach the pools as Reactome's ion species do.
@@ -365,7 +391,8 @@ CURATED_REACTIONS = [
                     ("NEURON_MAM02519c", "NEURON_MAM02200e"), ("HCN1", "HCN2", "HCN3", "HCN4"),
                     "hyperpolarisation-activated cation channel, I_h (PMID 19584315)", membrane_potential_sign=1.0),
     # Under --membrane-potential pores_and_clamped_pools this reaction is split by POPULATION_SPLITS (amendment item
-    # 37a (v)): NALCN keeps it and SCN7A (Nax) catalyses MAR_NAX_SODIUM; the other builds keep it whole.
+    # 37a (v)): NALCN keeps it and SCN7A (Nax) catalyses MAR_NAX_SODIUM, which takes no conductance edge (amendment item
+    # 37a, "Amended 8 December 2026: Nax takes no conductance edge"); the other builds keep it whole.
     CuratedReaction("MAR_SODIUM_LEAK", "sodium leak into the cytosol", ("MAM02519e",), ("NEURON_MAM02519c",), ("NALCN", "SCN7A"),
                     "sodium leak channel, not voltage-gated (PMID 33199904)"),
     CuratedReaction("MAR_ENAC_SODIUM", "sodium entry through epithelial sodium channels", ("MAM02519e",), ("NEURON_MAM02519c",),

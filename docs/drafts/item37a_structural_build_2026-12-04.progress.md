@@ -127,3 +127,23 @@ Against 37a as registered (the registration governs over the inventory):
   7d950678-d77c, 88631e83-33d4, 236f9823-56fb and a7538790-dcbd, and of passage mtp7zsmsxgy.37074, which
   `graph/membrane_potential.py` and `graph/reactome_import.py` changed. They are left to the session that started
   this build. Nothing is pushed.
+- 2026-12-08, step 6. Built option (c) of No. 69 of the owner's question sheet of 8 December 2026, which the owner
+  chose that day ("69 accepted suggestion of option c"), registered on `main` as the paragraph "Amended 8 December 2026:
+  Nax takes no conductance edge" of item 37a, on the record `docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md`
+  (both on `main` and not on this branch, which predates them). `MAR_NAX_SODIUM` keeps its own population and takes no
+  conductance edge, so neither a weight nor a counted unit, flagged as sourced, with no current at resting sodium
+  shown in any source read. The mechanism is `PopulationNode.no_conductance_edge` in
+  `mechanistic_pathway_learning/graph/reactome_import.py`: a row that sets it, with its reason and source, takes no
+  `driving_force` edge into `VM_c` and is listed under `population_nodes_without_a_conductance_edge` in the summary,
+  which `experiments/report_build_exclusions.py` reads; dropping the class alone would have built option (b), the
+  sodium-only unit wherever SCN7A passes the ion-matched test. The Nax row (`NAX_TAKES_NO_CONDUCTANCE_EDGE`) is the one row
+  that sets it. So the CHOICE of step 3 (Nax given the NALCN class by its row so that its weight stays as it was) and
+  step 4's "Nax adds one NALCN-class unit" stand above as what was built from 4 to 8 December 2026; the weight count
+  changes at `VM_c` under `pores_and_clamped_pools` are now: `MAR05433`'s one potassium unit becomes two,
+  `MAR06534`'s one chloride unit moves to its pore node and the carrier node takes none, and Nax adds none
+  (`MAR_SODIUM_LEAK` keeps its one NALCN-class unit). The node keeps its reaction's sodium chemistry (its substrate and
+  product edges to the sodium pools). Its display name is unchanged, No. 176 of the same sheet being unanswered.
+  Comments corrected under section 9 of the record: the split's row and the comments above it, the MAR01527 family
+  comment, the `MAR_SODIUM_LEAK` comment, the Nax comment of `graph/membrane_potential.py` and the Nax paragraph of
+  `docs/membrane_potential_constants.md`. The test that asserted the NALCN class is replaced
+  (`tests/test_item37a_structure.py`).

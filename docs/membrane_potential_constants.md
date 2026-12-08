@@ -600,11 +600,16 @@ the `pores_and_clamped_pools` build reads these ratios, through `conductance_edg
 `computed_from_the_pools` build does not change and no committed graph carries the new values. The NALCN class also
 reaches `MAR_SODIUM_LEAK`, which SCN7A shared with NALCN on every build before 4 December 2026. Since then 37a's split
 of SCN7A out of it is built under `pores_and_clamped_pools` (`POPULATION_SPLITS` in
-`experiments/build_neuronal_graph_variant.py`): SCN7A catalyses its own node, `MAR_NAX_SODIUM`, which the split's
-row gives the NALCN class, so that node too takes these values, flagged as not sourced for Nax and waiting on
-`[P 1]`. The values 18.83 and 19.09 mV for these two pores, in the reconciliation table above and in the rulings of 7
-November 2026 below, are kept as the history of the code before this date; `tests/test_mixed_pore_weights.py` holds
-the new values and the old ones.
+`experiments/build_neuronal_graph_variant.py`): SCN7A catalyses its own node, `MAR_NAX_SODIUM`, which takes **none**
+of these values. By amendment item 37a of `docs/preregistration.md`, "Amended 8 December 2026: Nax takes no
+conductance edge", the node keeps its own population and takes no conductance edge, so neither a weight nor a counted
+unit, flagged as sourced, with no current at resting sodium shown in any source read (the split's row,
+`PopulationNode.no_conductance_edge` in `mechanistic_pathway_learning/graph/reactome_import.py`). From 4 to 8 December
+2026, as history, the held branch that built the split gave that node the NALCN class by its row, so that it took
+these values, flagged as not sourced for Nax and waiting on `[P 1]`; the amendment records that the NALCN class's one
+support for Nax was a sentence said of an engineered mutant. The values 18.83 and 19.09 mV for these two pores, in
+the reconciliation table above and in the rulings of 7 November 2026 below, are kept as the history of the code before
+this date; `tests/test_mixed_pore_weights.py` holds the new values and the old ones.
 
 ## Extracellular pools: the ruling of 7 November 2026
 
