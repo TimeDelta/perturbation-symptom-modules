@@ -675,9 +675,9 @@
   },
   "9.135": {
    "class": "session",
-   "reason": "the curation pass of measured optima, localisations and pH-curve widths per protein is owed on Fable, which is out of quota until 12 December 2026, and controls 2 and 3 are being built; after them the owner rules the learned width's start and bounds, the rescaling at rest and the live deviation term",
+   "reason": "the curation pass of measured optima, localisations and pH-curve widths per protein is owed on Fable, and controls 2 and 3 are being built; after them the owner rules the learned width's start and bounds, the rescaling at rest and the live deviation term",
    "row_sha256": "fe4458b92778bc135d3f9ce45fb8847173b18704d618902aa5f2699399d766a0",
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "9.136": {
    "class": "session",
@@ -777,9 +777,9 @@
   },
   "9.162": {
    "class": "session",
-   "reason": "the Fable reading of test 1's build of 7 December 2026 and the records of the treatment-data passes are owed (Fable is out of quota until 12 December 2026); the construct weighting and the opposition unit are the owner's",
+   "reason": "the Fable reading of test 1's build of 7 December 2026 and the records of the treatment-data passes are owed; the construct weighting and the opposition unit are the owner's",
    "row_sha256": "5380a7f41587b062d9cd5a4531baa393b95b8131759c4e546b9fb7447f9a3f12",
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "9.164": {
    "class": "session",
@@ -795,8 +795,8 @@
   },
   "9.166": {
    "class": "session",
-   "reason": "ruled 7 December 2026; built on item37b-ready, on main when that branch lands",
-   "row_sha256": "db1bf506dd56e400209f3bf8f1886624477219ca7d121c0e896f392780581c1a",
+   "reason": "ruled 7 December 2026; built on item37b-ready, on main when that branch lands; the justification's counts reworded on 8 December 2026 (recounted on Opus) are owed a Fable check before they are relied on",
+   "row_sha256": "f048948b2f667c8cbd25573bc2d68c80517b3122274bc66f87f288e02ead121a",
    "checked": "2026-12-08"
   }
  }
