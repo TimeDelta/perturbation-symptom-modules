@@ -65,6 +65,9 @@ def node_section(nodes: pd.DataFrame, edges: pd.DataFrame) -> list[str]:
                           ("in_metabolic_layer", "nodes of the metabolic layer")):
         if column == "is_currency" and column in nodes.columns:  # metabolites only, as the loader reads it (the fourth currency defect)
             flags.append(f"{count(int(currency_flags(nodes).sum()))} {label}")
+        elif column == "brain_expressed" and column in nodes.columns:  # genes and proteins only, as the label says: a reaction
+            # takes the flag of its catalysing genes (build_physiology_graph.propagate_brain_expression_to_reactions)
+            flags.append(f"{count(int((nodes[column][nodes.node_type.isin(['gene', 'protein'])] == True).sum()))} {label}")  # noqa: E712
         elif column in nodes.columns:
             flags.append(f"{count((nodes[column] == True).sum())} {label}")  # noqa: E712 - the columns hold NaN
     lines += ["", "Of these: " + "; ".join(flags) + "."]

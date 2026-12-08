@@ -8,9 +8,10 @@ type representation?"
 What a saturation reading needs is a map from every node to the tissues it belongs to, so that "how much of tissue T
 has moved" is a quantity. The graph carries nothing of the kind today: one scalar per gene, brain_median_tpm_max, the
 maximum median expression over GTEx's brain tissues, and a boolean derived from it. (The build means reactions to take
-the scalar from the genes that catalyze them, without the boolean; until 7 December 2026
-build_physiology_graph.propagate_brain_expression_to_reactions read the catalysis edges backwards, so no graph built
-before then carries it on a reaction.) This script measures the options
+the scalar from the genes that catalyze them, and since 8 December 2026 the boolean when any of those genes carries it;
+until 7 December 2026 build_physiology_graph.propagate_brain_expression_to_reactions read the catalysis edges
+backwards, so no graph built before then carries the scalar on a reaction, and none built before 8 December 2026 the
+boolean.) This script measures the options
 that the data already on disk would support, and the one number that decides whether any of them answers the
 question: how many tissues a gene is expressed in. A gene expressed everywhere cannot tell one tissue from another,
 so if the median gene is expressed in most tissues then a tissue partition of the nodes does not exist and only a
