@@ -3737,3 +3737,21 @@ Crossref's licence field alone verifies a licence is not ruled, and no line for 
 the rule on analogy is in CLAUDE.md yet. The other questions the answers raise and do not answer are listed at the end
 of each row's addition and in its status. Nos. 37 to 57 and 66 to 210 are not answered yet, except Nos. 69 and 78 and
 as section 5 states; the answers to Nos. 58 to 65 say that none of Nos. 178 to 180 would change an answer here.
+
+## Added 8 December 2026, at the end of the day, later: Crossref's licence field (No. 65)
+
+Asked whether Crossref's licence field alone verifies a licence, the question the answer to No. 65 left open under
+the licence reading of option (b), the owner answered: "Crossref field alone is enough"; asked whether for that route
+only or for any source: "any source". Asked then "what is the full consequence of the license thing?", the owner
+was told that a work's Crossref record can hold several licence entries (for the version of record, for the accepted
+manuscript or for text and data mining alone, some in force only from a later date), that "alone" would exempt a
+licence from the rule that a value curated by hand is checked against a second source, and that the session's account
+of Crossref's licence entries was from memory and not checked against Crossref's documentation. The session proposed
+that the entry for the version of record, once in force, verify a licence alone, and that a second source already at
+hand be recorded beside it with any disagreement. The owner: "accept your suggestion". Recorded in row 9.97 and in
+CLAUDE.md, "Reading sources", in the rule "A licence is verified", to which the line on the Consensus connector's
+full-text tool refers.
+
+Shown the wording, which counted only the version-of-record entry and left out one whose version is unspecified,
+the owner answered: "Crossref wording ok, include unspecified too". So an entry of unspecified version verifies a
+licence as the version-of-record entry does, and only an entry for text and data mining does not.

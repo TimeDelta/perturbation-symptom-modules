@@ -53,6 +53,14 @@ against them before it is acted on.
   because this project IS the qualifying exam. i just need to make sure it doesn't go too far for me to be able to
   understand the project"). So work is not deferred until after the exam; the limit is that it does not go further
   than the owner can understand.
+- **No gene is chosen by analogy** (the owner, 8 December 2026: "no choosing genes by analogy", given for sheet No. 61,
+  and, asked whether it holds beyond No. 61, "general"; the reason: "the gene network is too chaotic to use that
+  poorly vetted of an analogy"). A gene is put on an edge or a reaction only where a source names it for that step; a
+  sibling isoform, a paralogue or another family member is not put in its place because a source names that one.
+  Where no source names a gene, the step takes no gene, or no edge, and says so: ADCY4 takes no G beta gamma edge
+  until a source names a dimer for AC4 (decision 9.97). The rows curated before the rule are swept for genes chosen
+  this way by a Fable pass, which does not hold the v5 rebuild (the owner: "yes, eventually but don't let this block
+  v5 rebuild").
 
 ## Code (21 October 2026)
 
@@ -93,8 +101,17 @@ against them before it is acted on.
 - **A licence is verified.** "No. You have to verify the license." When the provider's licence page cannot be
   read, read the terms where the provider also states them: the header of the data file, the provider's source
   repository, the data availability statement of the provider's paper. Quote the sentence and say where it was
-  read. When every such route is closed, name the licence as unverified, list the routes tried and give the address
-  for the owner to open.
+  read. For a published work, the licence entry Crossref's record holds for the version of record, or one whose
+  version is unspecified, once its start date has passed, verifies the work's licence alone, whatever licence it
+  names; the entry's licence address and start date and the Crossref record's address stand in place of the quoted
+  sentence (the owner, 8 December 2026: "Crossref field alone is enough"; asked whether for the Consensus route only
+  or for any source, "any source"; on the proposal that only the version-of-record entry counts and that a second
+  source already at hand is still recorded, "accept your suggestion"; and, shown the wording, "include unspecified
+  too"). An entry for text and data mining does not verify it, and a work whose record holds neither kind of entry
+  is verified by the routes above. A second source already at hand (the publisher's page, a PubMed Central licence
+  statement, the article's PDF) is recorded beside the entry, and a disagreement between them is recorded, not
+  settled silently. When every such route is closed, name the licence as unverified, list the routes tried and give
+  the address for the owner to open.
 - **Manual curation takes more than one source where possible** (the owner, 8 November 2026: "Can you please make
   sure to get multiple sources for the manual curation where possible?"). A value curated by hand (a label row, a drug
   target, an ATC code, a mechanism, an identifier) is checked against a second independent source even when the first
@@ -234,6 +251,14 @@ against them before it is acted on.
   2026, "Item 15: yes to all", answering whether it counts as one after NCBI's E-utilities refused
   `experiments/read_public_page.py` by its robots file). The reader's other limits hold, and what is read is saved
   and cited as any full text is.
+- **The Consensus connector's full-text tool is a permitted route to a paper whose publisher's site refused the reader
+  only where the article's own licence is an open one that lets any host serve it** (the owner, 8 December 2026:
+  "accept all recommendations except 61", on Fable's answer to sheet No. 65, option (b); asked whether option (b) is
+  read by the copy's origin or by the article's licence: "licence"; decision 9.97). The licence is verified as "A
+  licence is verified" asks, not taken on the tool's word. A quotation taken from a Consensus text says so and is
+  checked against a second rendering where one exists (the abstract, a PubMed Central copy, the owner's PDF), since
+  the tool's texts are not the version of record. The reader's other limits hold, and what is read is saved and cited
+  as any full text is.
 
 The table of licences is `docs/data_sources.md`. The quotes and where each was read are in
 `docs/label_source_review.md`, section 11.
