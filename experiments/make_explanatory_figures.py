@@ -51,10 +51,13 @@ from matplotlib.path import Path as MatplotlibPath  # noqa: E402
 
 from mechanistic_pathway_learning.graph.tag_currency_metabolites import currency_flags  # noqa: E402
 from mechanistic_pathway_learning.models.linear_response_encoder import (  # noqa: E402
+    DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE,
     DEFAULT_FIXED_POINT_TOLERANCE,
     DEFAULT_MAX_PROPAGATION_STEPS,
+    DEFAULT_MAX_RELAXATION_STEPS,
     LinearResponseEncoder,
 )
+from experiments.run_main_model import MESSAGE_PASSING_FIXED_POINT_TOLERANCE  # noqa: E402
 
 OUTPUT_DIRECTORY = Path("docs/figures")
 FULL_GRAPH_DIRECTORY = Path("data/processed/graph_full_neuronal")
@@ -219,8 +222,13 @@ def registered_model_facts(rules_path: Path = REGISTERED_RULES) -> dict:
         "message_passing_role": role("message_passing"),
         "head": " and ".join(heads),
         "label_likelihood": rules["label_likelihood"]["value"],
+        # the settle tolerance differs by encoder since the owner's ruling of 7 December 2026: message passing keeps
+        # item 7's relative change of 1e-3, and the linear-response root-finder settles each node at rtol and atol 1e-12
+        "message_passing_tolerance": MESSAGE_PASSING_FIXED_POINT_TOLERANCE,
         "tolerance": DEFAULT_FIXED_POINT_TOLERANCE,
+        "absolute_tolerance": DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE,
         "maximum_rounds": DEFAULT_MAX_PROPAGATION_STEPS,
+        "fallback_rounds": DEFAULT_MAX_RELAXATION_STEPS,
     }
 
 
@@ -267,9 +275,11 @@ def figure_model_pipeline() -> None:
                      BOX_COLOURS["graph"]),
         measured_box(figure, axis, f"3. Encoders (linear response: {registered['linear_response_role']};\nmessage passing: {registered['message_passing_role']})",
                      "message passing: typed messages through one\nrepeated layer, relations shared through a rank-2\n"
-                     f"factorisation, run to a fixed point (tolerance\n{registered['tolerance']:g}); edge signs from the graph; node\nstates from structural features and descriptors\n\n"
-                     f"linear response, to a fixed point (tolerance\n{registered['tolerance']:g}, at most {registered['maximum_rounds']} rounds):\n"
-                     "h(t+1) = (1 - d) h(t) + d (sum_r g_r S_r h(t) + u)\n"
+                     f"factorisation, run to a fixed point (tolerance\n{registered['message_passing_tolerance']:g}); edge signs from the graph; node\nstates from structural features and descriptors\n\n"
+                     "linear response, solved to a fixed point by a\nroot-finder with no damping (Anderson mixing,\n"
+                     f"at most {registered['maximum_rounds']} rounds, then the plain iteration,\nat most {registered['fallback_rounds']}), "
+                     f"until every node has |F(h) - h|\n<= {registered['tolerance']:g} |h| + {registered['absolute_tolerance']:g}:\n"
+                     "h = sum_r g_r S_r h + u\n"
                      f"S_r: signed adjacency of relation r, normalised\nby {registered['normalisation']}; g_r: learned gain per relation\n"
                      "with gates, both encoders read a closed gate as a\ndeleted edge (figure 14)\n"
                      "positive input weights, cofactor relations,\nreversible reactions, compartment pH\n"
@@ -340,7 +350,9 @@ def figure_model_pipeline() -> None:
 
 def toy_chain_encoder(cell_class_weights: torch.Tensor, extracellular_pool: torch.Tensor | None, class_weight_rule: str) -> LinearResponseEncoder:
     """The six-node chain of tests/test_linear_response_encoder.py with every gain and input weight equal, so the
-    channels differ only by their cell-class weights. Run to the registered fixed point (tolerance 0.001)."""
+    channels differ only by their cell-class weights. Run to the registered fixed point (DEFAULT_FIXED_POINT_TOLERANCE: the
+    root-finder's per-node settle test at 1e-12 since the owner's ruling of 7 December 2026; tolerance 0.001 when the
+    committed figures were drawn)."""
     relation_types = ["substrate_of", "product_of", "catalyzed_by"]
     edges = [(0, 1, "catalyzed_by", 1.0), (2, 1, "substrate_of", 1.0), (1, 3, "product_of", 1.0), (3, 4, "substrate_of", 1.0), (4, 5, "product_of", 1.0)]
     node_types = torch.tensor([0, 1, 2, 2, 1, 2])

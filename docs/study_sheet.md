@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 265, 7 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 266, 8 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Oct 25, 2026 · @Bryan Nova
 
@@ -65,13 +65,13 @@ As decided, a drug's seed lands on its targets in proportion to their occupancy 
 
 As built, the model is four learned transforms around one linear loop: input weights and relation gains feed the fixed point, a gated expansion reads it out and a noisy-OR head turns it into symptom probabilities. Everything that is not linear acts after the loop or in the head. As decided (decision 9.81 and amendment items 37e, 37f and 37g, registered 23 November 2026, not built): soft saturation, a floor at −1, a headroom per node, the bottleneck and the pH ceiling move inside the loop; the 0.9 gain clamp goes. Item 40 (registered 24 November 2026, not built) solves it at rising exposure levels from rest and reads each symptom at its highest logit over the levels, in place of a noisy-OR over every stable steady state; the search for other steady states, decision 9.138, is deferred.
 
-![encoder, as built · linear_response_encoder.py and forward_cone_divisor.py on main at e6ea5f5; before decision 9.81 and amendment item 37f](study_sheet_figures/05_encoder_as_built.png)
+![encoder, as built · linear_response_encoder.py, root_finder.py and forward_cone_divisor.py on main with decision 9.157; before decision 9.81 and amendment item 37f](study_sheet_figures/05_encoder_as_built.png)
 
-*encoder, as built · linear_response_encoder.py and forward_cone_divisor.py on main at e6ea5f5; before decision 9.81 and amendment item 37f*
+*encoder, as built · linear_response_encoder.py, root_finder.py and forward_cone_divisor.py on main with decision 9.157; before decision 9.81 and amendment item 37f*
 
-![encoder, as decided · decision 9.81 and amendment items 37e, 37f, 37g and 40, registered 23 and 24 Nov 2026, not built; the search for other steady states is decision 9.138, deferred](study_sheet_figures/05b_encoder_as_decided.png)
+![encoder, as decided · decision 9.81 and amendment items 37e, 37f, 37g and 40, registered 23 and 24 Nov 2026, not built except the root-finder (decision 9.157, item 42); the search for other steady states is decision 9.138, deferred](study_sheet_figures/05b_encoder_as_decided.png)
 
-*encoder, as decided · decision 9.81 and amendment items 37e, 37f, 37g and 40, registered 23 and 24 Nov 2026, not built; the search for other steady states is decision 9.138, deferred*
+*encoder, as decided · decision 9.81 and amendment items 37e, 37f, 37g and 40, registered 23 and 24 Nov 2026, not built except the root-finder (decision 9.157, item 42); the search for other steady states is decision 9.138, deferred*
 
 Key: B perturbations, P seeds per perturbation, N nodes, R relations, Q cell classes, C propagation channels (Q × channels per class), D state channels, F node feature columns, M pathway modules, S symptoms. Under `forward_cone` each seed is propagated as its own column with its own divisor; that is exact only because everything inside the loop is linear in the input. That holds as built. Under item 37f (not built) saturation sits inside the loop, and the forward\_cone rule is withdrawn in the commit that puts saturation inside the loop (decision 9.157).
 
@@ -97,9 +97,9 @@ Neither arm can change the confirmatory verdict: the message-passing reading is 
 
 The block diagram above names the transforms; this one shows what they do to a signal. A knockout enters at one node, and every edge passes a signed share of its source to its target, over and over, until the whole field stops moving. This is the built encoder; what decision 9.81 and item 37f change is at the foot of the diagram.
 
-![linear_response_encoder.py and forward_cone_divisor.py on main; the toy graph and the convergence curve are illustrative, not measured](study_sheet_figures/08_propagation.png)
+![linear_response_encoder.py, root_finder.py and forward_cone_divisor.py on main; the toy graph and the convergence curve are illustrative, not measured](study_sheet_figures/08_propagation.png)
 
-*linear_response_encoder.py and forward_cone_divisor.py on main; the toy graph and the convergence curve are illustrative, not measured*
+*linear_response_encoder.py, root_finder.py and forward_cone_divisor.py on main; the toy graph and the convergence curve are illustrative, not measured*
 
 The resting input is the part worth dwelling on. Under the old `total_in_degree` divisor it still took its share, so an input that never moves diluted the one that did. `forward_cone` counts only the edges the seed can reach, which is decision 9.16 and what PR #8 landed on 22 October.
 

@@ -673,7 +673,7 @@ def test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took(mo
     assert fixed.propagation_steps_taken == 8  # a fixed count when the tolerance is turned off explicitly
     assert encoder_with().fixed_point_tolerance == DEFAULT_FIXED_POINT_TOLERANCE  # the fixed point is the default
 
-    # the root-finder hands its settled state and the damped round to attach_implicit_gradient; record both
+    # the root-finder hands its settled state and the round (undamped by default) to attach_implicit_gradient; record both
     solved = {}
     attach = encoder_module.attach_implicit_gradient
 

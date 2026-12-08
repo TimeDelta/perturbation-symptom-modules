@@ -628,9 +628,9 @@ def fixed_rounds_as_built_before_the_root_finder(encoder, perturbation_node_inde
 
 @pytest.mark.parametrize("name", CONFIGURATIONS)
 def test_a_set_number_of_rounds_is_unchanged_bit_for_bit(name):
-    """A set number of rounds (num_steps, or fixed_point_tolerance None) is still the plain damped iteration from
-    h(0) = u, computed by the same operations in the same order as before the build, in the number format every run
-    uses, with the same gradients; and it reports no settling, since it runs no test."""
+    """A set number of rounds (num_steps, or fixed_point_tolerance None) is still the plain iteration from h(0) = u
+    (damped only when a damping below 1 is set), computed by the same operations in the same order as before the build,
+    in the number format every run uses, with the same gradients; and it reports no settling, since it runs no test."""
     for keywords, num_steps in ((dict(), 5), (dict(fixed_point_tolerance=None, num_propagation_steps=6), None)):
         encoder = build(name, dtype=torch.float32, **keywords)
         expected, expected_rounds = fixed_rounds_as_built_before_the_root_finder(encoder, SEEDS, INPUTS, num_steps)

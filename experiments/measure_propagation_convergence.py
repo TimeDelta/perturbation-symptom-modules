@@ -34,6 +34,8 @@ import pandas as pd
 from scipy import sparse
 
 STEPS_BEFORE_FIXED_POINT = 8  # what every run before 12 October 2026 did; see the history note in the docstring
+# the encoder's default when this was written (12 October 2026); the encoder has had no damping since the owner's ruling
+# of 7 December 2026, and this measurement keeps the damping it was taken with
 REGISTERED_DAMPING = 0.5
 REGISTERED_CONTRACTION = 0.9
 GAINS = (0.9, 0.7, 0.5, 0.3)

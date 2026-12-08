@@ -39,6 +39,8 @@ import pandas as pd
 from scipy import sparse
 
 REGISTERED_CONTRACTION = 0.9
+# the encoder's default when this was written (12 October 2026); the encoder has had no damping since the owner's ruling
+# of 7 December 2026, and this measurement keeps the damping it was taken with
 REGISTERED_DAMPING = 0.5
 SETTLE_STEPS = 60  # past the 45 at which the relative change falls below 1e-4 at the contraction bound
 PAIRS_PER_PARAMETER = (5, 10, 20)

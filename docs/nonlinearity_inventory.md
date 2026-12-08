@@ -37,8 +37,13 @@ coming back is partly the same analysis being made again, which is why this docu
 
 ## 2. The linear encoder's nonlinearities, and where they sit
 
-Fixed-point update: `state = (1 - damping) * state + damping * (relation_messages + node_major_input)`, damping 0.5,
-the input added again every round, tolerance 1e-3, at most 60 rounds. Contraction: `|gain_r| <= 0.9` per relation and
+Fixed-point update: `state = relation_messages + node_major_input`, with no damping (the owner, 7 December 2026; a
+damping parameter is kept for a transient reading and defaults to 1), the input added again every round. The fixed point
+is found by the root-finder of decision 9.157 (`mechanistic_pathway_learning/models/root_finder.py`: Anderson mixing
+from rest, at most 60 map evaluations, then the plain iteration from rest, at most 300, and implicit differentiation
+backward), and a perturbation has settled when every node and channel has `|F(h) - h| <= 1e-12 * |h| + 1e-12`
+(amendment item 42). Until that landing of 7 December 2026 the update was damped at 0.5 and iterated to a relative
+change of 1e-3, at most 60 rounds. Contraction: `|gain_r| <= 0.9` per relation and
 channel, and every row of `sum_r |S_r|` sums to at most 1 over the edges that carry (the registered normalisation is
 `forward_cone`, decision 9.16: the `total_in_degree` divisor read per seed over the edges whose source that seed can
 reach; `experiments/run_main_model.py --normalisation`).
