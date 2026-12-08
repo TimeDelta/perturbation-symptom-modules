@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 270, 8 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 271, 8 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Oct 25, 2026 · @Bryan Nova
 
@@ -55,9 +55,9 @@ The lockbox is touched once, after every seed and control has run; until the own
 
 A gene perturbation seeds its gene node (−1 for a loss or untyped allele, +1 for a hypermorph); a drug seeds its own node at +1 and reaches its targets through signed `targets` edges, which skip the divisor. That is as built. As decided in item 37 (not built), a drug's seed is split across its targets by occupancy (37h), and a drug the body makes seeds on the compound it already is (37m).
 
-![drug exposure, occupancy and clearance · items 37h to 37m and 40 (1), as decided, not built; values illustrative](study_sheet_figures/04b_drug_exposure_as_decided.png)
+![drug exposure, occupancy and clearance · items 37h to 37m, 40 (1) and 9.107, as decided, not built; values illustrative](study_sheet_figures/04b_drug_exposure_as_decided.png)
 
-*drug exposure, occupancy and clearance · items 37h to 37m and 40 (1), as decided, not built; values illustrative*
+*drug exposure, occupancy and clearance · items 37h to 37m, 40 (1) and 9.107, as decided, not built; values illustrative*
 
 As decided, a drug's seed lands on its targets in proportion to their occupancy at the drug's concentration, plasma carriers sequester part of it, and every clearing enzyme feeds one clearance node through an edge per substrate. None of this is built: today a drug enters at +1 on its own node.
 
