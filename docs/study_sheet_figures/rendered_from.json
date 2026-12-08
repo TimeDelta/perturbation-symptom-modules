@@ -7,9 +7,9 @@
   },
   "01b_pipeline_as_decided": {
     "widget": "64d7b2e6-81e2",
-    "source_sha256": "b321a8a684c6bc3f22cd202bb6e1943b934eed90339774c83688bc713e380494",
-    "png_sha256": "e4fe39e8e78cfef8e36b2d8afae4baa45f81ef9837b81fe39675354ea195d575",
-    "rendered": "2026-12-06"
+    "source_sha256": "701e1a041dd760f9d6c1aa6ef977150952d1237601b111025df54bbb4e0da979",
+    "png_sha256": "a395637cda9da6e55017b2eee53db51d29abf12055ab0613de1cb66575d27a80",
+    "rendered": "2026-12-08"
   },
   "02_fit_and_test": {
     "widget": "2d0e94ac-2bbc",
@@ -25,15 +25,15 @@
   },
   "04_graph_as_decided": {
     "widget": "236f9823-56fb",
-    "source_sha256": "5992c24fde9dbafe7411524932ee2a0769b28cdda71abffe363e44073a60dc14",
-    "png_sha256": "a39b39a5fd62543cd30efb23c088523fa86c99a9c8f8a8b0cb4d2d1aebbb72e1",
-    "rendered": "2026-12-06"
+    "source_sha256": "6ae285823068ea4f1522964b66b41659458be0dc9a2b99cfbc0f020b35a01f88",
+    "png_sha256": "848bbee6dc003c127311ee0112124a48598a2c1d997e482fbc67d2b7cf1aed99",
+    "rendered": "2026-12-08"
   },
   "04b_drug_exposure_as_decided": {
     "widget": "a644aab5-1739",
-    "source_sha256": "4151926b21b6abd232abd973f3d15ca8b964ddb4f436e47a42bdd3669e7c732b",
-    "png_sha256": "779a8719d8a259062689cacd36da6fa797a86fcc188ee5164379ecec0e456a65",
-    "rendered": "2026-12-03"
+    "source_sha256": "60904b4341b6f2f761f2c957369b1863a23479729bc4b4acb98588a2692a6705",
+    "png_sha256": "1a17b6173d49124c3682388ac07ff2936e364434775128ad71a32afd2fa05496",
+    "rendered": "2026-12-08"
   },
   "05_encoder_as_built": {
     "widget": "081c3c6e-6907",
@@ -133,9 +133,9 @@
   },
   "13b_propagation_channels_as_decided": {
     "widget": "098c9a09-8f0f",
-    "source_sha256": "6032423c7a01fd26723269a7dd399cb15c04a70d56223e5bdb0d45b1cd151c4b",
-    "png_sha256": "00c468d74cf7bda8810fb97accdae4ac8fdae80314bb9df9e1945d47817e6530",
-    "rendered": "2026-12-04"
+    "source_sha256": "0517ea44fbfa54e5614f23826df5007366d4d5e6d0d777155ccb14f115efc6a9",
+    "png_sha256": "7715269175cd2a3ee1ccd16373bb88aed85ba6650705c9ca87c01eb338a3f758",
+    "rendered": "2026-12-08"
   },
   "14_membrane_potential_as_built": {
     "widget": "7d950678-d77c",
