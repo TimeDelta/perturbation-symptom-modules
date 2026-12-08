@@ -234,7 +234,6 @@ def registered_model_facts(rules_path: Path = REGISTERED_RULES) -> dict:
 
 def figure_model_pipeline() -> None:
     counts = graph_layer_counts(CONFIRMATORY_GRAPH_DIRECTORY)
-    binder_summary = json.loads(BINDER_SUMMARY.read_text())
     entry_summary = json.loads((CONFIRMATORY_GRAPH_DIRECTORY / "drug_entry_summary.json").read_text())
     label_summary = json.loads(LABEL_SELECTION_SUMMARY.read_text())
     gate_counts = edge_prior_counts(CONFIRMATORY_GRAPH_DIRECTORY)
@@ -1429,8 +1428,8 @@ def figure_gate_simulation_conditions() -> None:
 
 
 FIGURES = {
-    "model_pipeline": (figure_model_pipeline, [CONFIRMATORY_GRAPH_DIRECTORY / "edges.parquet", BINDER_SUMMARY,
-                                               LABEL_SELECTION_SUMMARY, CELL_CLASS_WEIGHTS]),
+    "model_pipeline": (figure_model_pipeline, [CONFIRMATORY_GRAPH_DIRECTORY / "edges.parquet", LABEL_SELECTION_SUMMARY,
+                                               CELL_CLASS_WEIGHTS]),
     "cell_class_channels": (figure_cell_class_channels, []),
     "label_selection": (figure_label_selection, [LABEL_SELECTION_SUMMARY]),
     "dopaminergic_class": (figure_dopaminergic_class, [DOPAMINERGIC_SUMMARY]),
