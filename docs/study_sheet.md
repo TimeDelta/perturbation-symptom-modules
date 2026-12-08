@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 266, 8 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 268, 8 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Oct 25, 2026 · @Bryan Nova
 
@@ -25,9 +25,9 @@ The cheapest experiment nobody has run is **R0**, the rate-invariance check: min
 
 A perturbation enters as a signed seed, settles, as built, through one linear operator (as decided in amendment items 37f and 40, registered 23 and 24 November 2026 and not built, through the steady states of a saturating update solved from rest as the exposure rises, each symptom read at its highest logit) and is read out per symptom; only stage 4 holds learned propagation, and the labels meet the predictions only at scoring.
 
-![registered pipeline, as built · 7 stages · from registered_rules.json and the rebuild chain; v5 graph of 5 Nov 2026, before decisions 9.112 and 9.117](study_sheet_figures/01_pipeline.png)
+![registered pipeline, as built · 7 stages · from registered_rules.json and the rebuild chain; v5 graph of 12 Nov 2026, with decisions 9.117 and 9.121, before 9.112](study_sheet_figures/01_pipeline.png)
 
-*registered pipeline, as built · 7 stages · from registered_rules.json and the rebuild chain; v5 graph of 5 Nov 2026, before decisions 9.112 and 9.117*
+*registered pipeline, as built · 7 stages · from registered_rules.json and the rebuild chain; v5 graph of 12 Nov 2026, with decisions 9.117 and 9.121, before 9.112*
 
 ![registered pipeline, as decided · decisions 9.117 and 9.121 ruled 8 Nov 2026 (targets curated from DrugCentral, GtoPdb, labels and reviews where ChEMBL has none) and the encoder of decision 9.81 and amendment items 37e, 37f and 37g, registered 23 Nov 2026; none of it built](study_sheet_figures/01b_pipeline_as_decided.png)
 
@@ -272,7 +272,7 @@ One model is tested: the noisy-OR linear-response encoder, at one-sided 0.05, wi
 | `minimum_positives_to_score` | 5 positives and 1 negative | — | — |
 | `validation_fold_rule` | `seed % 7` | "fold 0" | 15 Oct |
 
-The registered reason for keeping the linear encoder is that it alone has a closed-form steady state, so the sensitivity of a label to a sign-disputed edge can be read without a training run. Item 37f's root-finder (registered 23 November 2026, not built) gives up that closed form; decision 9.81 records that changing the tested model goes through an amendment. Your words of 22 October: "Defer it to robustness. I don't want it constraining things because this is more about mechanistically identifiably predictive nosology".
+The registered reason for keeping the linear encoder is that it alone has a closed-form steady state, so the sensitivity of a label to a sign-disputed edge can be read without a training run. Item 37f's root-finder (registered 23 November 2026; the root-finder is built, decision 9.157, the saturation is not) gives up that closed form; decision 9.81 records that changing the tested model goes through an amendment. Your words of 22 October: "Defer it to robustness. I don't want it constraining things because this is more about mechanistically identifiably predictive nosology".
 
 One registered piece does not act: the pH ceiling is inert because no trainer calls `calibrate_ph_sensitivity`, so the settled field there is of order 1e-11. Separately, decision 9.90's row described the weighted loss as the default until a dated correction on 25 October (`24438249`).
 
