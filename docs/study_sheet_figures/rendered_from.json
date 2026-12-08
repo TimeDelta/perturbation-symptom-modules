@@ -145,8 +145,8 @@
   },
   "15_membrane_potential_as_decided": {
     "widget": "88631e83-33d4",
-    "source_sha256": "176f2dbd01958552bfcb0d6495c9a34c7429ec2a6229bd9ff4e8bd281ccf17e2",
-    "png_sha256": "2b1e0a133bea445a121566f095606e39303fe04b10930e5afd675ecb5e170818",
+    "source_sha256": "a59befae964c00f8c5719a3e8cfd52fe5047f7b9c43c244c938d65e7e769995a",
+    "png_sha256": "c9ca025ac1d700a6792836dddc72f05c9f81c92f8c0156238979d9c2dfaf628b",
     "rendered": "2026-12-08"
   },
   "16_timeline": {

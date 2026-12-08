@@ -3703,3 +3703,12 @@ questions (No. 2 and Nos. 58 to 65) in row 9.97. Nos. 37 to 210 are not answered
 No. 69 (the Nax record, section 7.3): "69 accepted suggestion of option c". Option (c): `MAR_NAX_SODIUM` takes no
 conductance edge. Recorded in item 37a of `docs/preregistration.md` ("Amended 8 December 2026: Nax takes no
 conductance edge").
+
+## Added 8 December 2026, later still: the owner reverses the answer to No. 69
+
+Told that option (c) leaves `MAR_NAX_SODIUM` with no conductance edge into `VM_c`, the owner reversed the answer above
+the same day: "that's insane. can't have a sodium channel with no membrane potential conductance"; asked which form the
+edge takes, they chose "Option (b) now", and asked how the reversal is recorded, "Dated reversal". Option (b): the node
+of Nax is treated as the build treats its other gated pores closed at rest, carrying the sodium-only unit. Recorded in
+item 37a of `docs/preregistration.md` ("Amended 8 December 2026, later: Nax takes the sodium-only conductance unit,
+option (b), reversing the amendment above").

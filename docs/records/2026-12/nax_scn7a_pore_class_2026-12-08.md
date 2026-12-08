@@ -774,3 +774,12 @@ are not applied to the text above; where the recheck corrects it, the recheck's 
 section 7.3 on 8 December 2026 (sheet No. 69 of `owner_question_sheet_2026-12-08.md`: "69 accepted suggestion of
 option c"), so section 10's offered wording is not used: item 37a of `docs/preregistration.md` records what the two
 sources show and the owner's answer ("Amended 8 December 2026: Nax takes no conductance edge").
+
+## Added 8 December 2026, later: the owner reverses the answer to section 7.3
+
+The owner reversed the answer recorded in the addition above the same day ("that's insane. can't have a sodium channel
+with no membrane potential conductance") and chose option (b) of section 7.3: the node of Nax is treated as the build
+treats its other gated pores closed at rest, carrying the sodium-only unit. Item 37a of `docs/preregistration.md`
+records it ("Amended 8 December 2026, later: Nax takes the sodium-only conductance unit, option (b), reversing the
+amendment above"), with the flags that rest on this record. Section 7.2's option (c), which the record states under the
+brief's test, is not what is built.

@@ -451,9 +451,11 @@ def mixed_pore_weight_millivolts(permeability: dict[str, float]) -> float:
 # words are said of an engineered mutant, NaX-QTT, and the paper reports no current attributable to the wild-type
 # channel (docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, sections 1.1 and 1.2). Since 23 November
 # 2026 that choice is no longer the registered one: amendment item 37a (v) splits SCN7A out of MAR_SODIUM_LEAK as its
-# own population, a different pore from NALCN, with its conductance flagged, and the amendment of 8 December 2026
-# (sheet No. 69, option (c)) gives that population no conductance edge. That split is not built, so on the current
-# build SCN7A still takes the NALCN class as described here.
+# own population, a different pore from NALCN, with its conductance flagged. The amendment of 8 December 2026 gave
+# that population no conductance edge (sheet No. 69, option (c)); the owner reversed it the same day, and its
+# population takes the sodium-only conductance unit of a pore permeable to Na+ alone, with no pore class (option
+# (b): amendment item 37a, "Amended 8 December 2026, later"). That split is not built, so on the current build
+# SCN7A still takes the NALCN class as described here.
 NOT_MIXED_PORE_GENES: frozenset[str] = frozenset({"GRINA"})
 
 MIXED_PORE_GENE_PREFIXES: tuple[tuple[str, str], ...] = (

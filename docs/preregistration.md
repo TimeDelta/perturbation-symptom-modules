@@ -2958,6 +2958,24 @@ channel. The owner chose option (c) over option (b), under which Nax would have 
 nicotinic classes) and would have carried the sodium-only unit. So the population of Nax has neither the weight of part
 (iv) nor the counted unit of part (vii), which the amendment above foresaw ("or its having no conductance edge"), and it
 is built directly, the owner having answered "built" on 7 December 2026. Not built.
+**Amended 8 December 2026, later: Nax takes the sodium-only conductance unit, option (b), reversing the amendment
+above** (the owner, 8 December 2026, told that option (c) leaves the node of Nax with no conductance edge into `VM_c`:
+"that's insane. can't have a sodium channel with no membrane potential conductance"; then, asked which form the edge
+takes, choosing "Option (b) now", and, asked how the reversal is recorded, "Dated reversal"). The amendment above
+stands as history: option (c) was ruled on 8 December 2026, built that day on the held branch of this item and not
+landed, and is withdrawn the same day. The node of Nax is treated as item 37's build as coded treats its other gated
+pores closed at rest, which carry conductance edges although those pores are closed at rest (the Nav, NMDA and
+nicotinic classes; section 7.3 of `docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md`): a pore permeable to Na+
+alone, with the leak conductance every single-ion pore takes whatever gates it
+(`single_ion_pore_conductance_microsiemens_per_square_centimetre` in
+`mechanistic_pathway_learning/graph/membrane_potential.py`) and the counted unit of part (vii), and with no pore class.
+Three flags go on its edge, each resting on the amendment above: the sodium-only form is a choice and not a
+measurement, since no source read gives the potassium permeability of a wild-type channel and the mutant's
+non-selectivity stands against a sodium-only reading; the weight is the counted unit of part (vii), waiting on `[P 1]`;
+and nothing in the graph gates the edge, its gate (extracellular sodium, and endothelin-3 in one laboratory's line)
+taking no gating edge to the node. NALCN's class is not used, as above. A Fable reading of which form of the edge is
+closest to physiology was running when the owner ruled; the owner chose to build option (b) now, and what that reading
+finds goes to the owner. Not built.
 (vi) **A pore catalyst is classed by what TCDB's entry text and UniProt say it does, not by its TC class number** (the
 owner: "use functional description"), each disagreement between the two recorded beside its gene; the screen of the
 267 catalyst genes of the 56 pore reactions found one reaction mixing a channel and a carrier, which is the second
