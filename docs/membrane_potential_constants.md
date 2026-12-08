@@ -601,15 +601,17 @@ the `pores_and_clamped_pools` build reads these ratios, through `conductance_edg
 reaches `MAR_SODIUM_LEAK`, which SCN7A shared with NALCN on every build before 4 December 2026. Since then 37a's split
 of SCN7A out of it is built under `pores_and_clamped_pools` (`POPULATION_SPLITS` in
 `experiments/build_neuronal_graph_variant.py`): SCN7A catalyses its own node, `MAR_NAX_SODIUM`, which takes **none**
-of these values. By amendment item 37a of `docs/preregistration.md`, "Amended 8 December 2026, later: Nax takes the
-sodium-only conductance unit (option (b))", the node keeps its own population and, with no class stated, takes the
-sodium-only unit of a pore permeable to Na+ alone (`conductance_edge_for_a_pore("Na+", None)`: sign +1, weight 24.56
-mV at the registered constants, computed with the module's own functions on 8 December 2026 and not measured on a
-graph), as the build treats its other gated pores closed at rest (the Nav, NMDA and nicotinic classes). Its edge is
-flagged by the split's row (`PopulationNode.conductance_flag` in `mechanistic_pathway_learning/graph/reactome_import.py`):
-the potassium permeability of a wild-type channel is unsourced, the weight is the counted unit of 37a (vii) and waits
-on `[P 1]`, and no edge gates the node, its gate (extracellular sodium; endothelin-3 in one laboratory's line) not
-being in the graph. What the held branch that built the split did before, as history: from 4 to 8 December 2026 its
+of these values. By amendment item 37a of `docs/preregistration.md`, "Amended 8 December 2026, later" (option (b)),
+the node keeps its own population and, with no class stated, takes the sodium-only unit of a pore permeable to Na+
+alone (`conductance_edge_for_a_pore("Na+", None)`: sign +1, weight 24.56 mV at the registered constants, computed with
+the module's own functions on 8 December 2026 and not measured on a graph), by the convention under which the build's
+other gated pores closed at rest (the Nav, NMDA and nicotinic classes) carry conductance edges. Its edge is flagged by
+the split's row (`PopulationNode.conductance_flag` in `mechanistic_pathway_learning/graph/reactome_import.py`), in the
+amendment's words: "the sodium-only form is a choice and not a measurement, since no source read gives the potassium
+permeability of a wild-type channel and the mutant's non-selectivity stands against a sodium-only reading"; the
+weight is the counted unit of 37a (vii), waiting on `[P 1]`; and nothing in the graph gates the edge, its gate
+(extracellular sodium, and endothelin-3 in one laboratory's line) taking no gating edge to the node. A build in which
+the node takes no conductance edge stops rather than returns. What the held branch that built the split did before, as history: from 4 to 8 December 2026 its
 row gave that node the NALCN class, so that it took these values, flagged as not sourced for Nax and waiting on
 `[P 1]`, a class the amendment "Amended 8 December 2026: Nax takes no conductance edge" records had as its one support
 a sentence said of an engineered mutant; and from 8 December 2026 until the reversal the same day, under that

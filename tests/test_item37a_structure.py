@@ -5,9 +5,9 @@ sorted order; (ii) and (v) a reaction split into one node per population, each t
 (v) the anoctamins RCT_2684901 loses; (vi) the carriers taken out of the pore test. All of it is read by the
 pores_and_clamped_pools build alone. The population weights wait on [P 1], so no test here pins a weight that the
 same-pore table would change, only the per-node weight each node takes now. Since 8 December 2026 Nax's population
-node takes the sodium-only unit with its edge flagged (amendment item 37a, "Amended 8 December 2026, later: Nax takes
-the sodium-only conductance unit (option (b))"; PopulationNode.conductance_flag), and the tests below hold that its
-row is the only one that flags a conductance."""
+node takes the sodium-only unit with its edge flagged (amendment item 37a, "Amended 8 December 2026, later", option
+(b); PopulationNode.conductance_flag), the tests below hold that its row is the only one that flags a conductance, and
+a build in which a flagged node takes no conductance edge stops."""
 from __future__ import annotations
 
 import dataclasses
@@ -97,12 +97,15 @@ def test_one_class_beside_pore_catalysts_of_no_class_keeps_that_class_and_is_lis
 # 37a (ii) and (v): a curated reaction split into its populations (SCN7A out of MAR_SODIUM_LEAK)
 
 
-def sodium_leak_import(build: str = "pores_and_clamped_pools", splits=POPULATION_SPLITS):
-    """The build script's own MAR_SODIUM_LEAK and split row through the importer, NALCN and SCN7A both channels."""
+def sodium_leak_import(build: str = "pores_and_clamped_pools", splits=POPULATION_SPLITS,
+                       pore_genes=frozenset({"NALCN", "SCN7A", "SCN1A"}), sodium_channel_genes=frozenset({"NALCN", "SCN7A", "SCN1A"})):
+    """The build script's own MAR_SODIUM_LEAK and split row through the importer, NALCN and SCN7A both channels unless
+    the GO sets given say otherwise (pore_genes, the GO:0005216 set; sodium_channel_genes, the Na+ set of
+    pore_genes_by_ion)."""
     leak = next(curated for curated in CURATED_REACTIONS if curated.reaction_id == "MAR_SODIUM_LEAK")
     leak_splits = tuple(split for split in splits if split.reaction_id == "MAR_SODIUM_LEAK")
-    return run_import(curated_reactions=[leak], membrane_potential_build=build, pore_genes={"NALCN", "SCN7A", "SCN1A"},
-                      pore_genes_by_ion={**NO_ION_CHANNEL_GENES, "Na+": {"NALCN", "SCN7A", "SCN1A"}}, reaction_splits=leak_splits)
+    return run_import(curated_reactions=[leak], membrane_potential_build=build, pore_genes=set(pore_genes),
+                      pore_genes_by_ion={**NO_ION_CHANNEL_GENES, "Na+": set(sodium_channel_genes)}, reaction_splits=leak_splits)
 
 
 def test_nax_is_its_own_node_catalysed_by_scn7a_alone():
@@ -144,24 +147,34 @@ NAX_ROW_OF_4_DECEMBER = nax_row(
 
 
 def test_the_nax_row_flags_the_sodium_only_unit_with_its_source():
-    """Amendment item 37a, "Amended 8 December 2026, later: Nax takes the sodium-only conductance unit (option (b))"
-    (sheet No. 69, option (b)): the row states no class, so the build's rule gives the node the sodium-only unit, and
-    the row flags the edge: the wild-type potassium permeability unsourced, the weight the counted unit of 37a (vii)
-    waiting on [P 1], and no edge gating it. The display name is left as it was (sheet No. 176 is not answered)."""
+    """Amendment item 37a, "Amended 8 December 2026, later" (sheet No. 69, option (b)): the row states no class, so
+    the build's rule gives the node the sodium-only unit, and the row flags the edge with the amendment's three flags:
+    the sodium-only form a choice and not a measurement, no source read giving the potassium permeability of a
+    wild-type channel; the weight the counted unit of 37a (vii) waiting on [P 1]; and nothing in the graph gating the
+    edge, its gate taking no gating edge to the node. Extracellular sodium is in the graph (Nax's own substrate), so
+    the flag does not say the gate is absent from it. The display name is left as it was (sheet No. 176 is not
+    answered)."""
     row = nax_row()
     assert row.pore_class is None, "the NALCN class is not used"
     assert row.conductance_flag == NAX_CONDUCTANCE_FLAG
-    for words in ("the sodium-only unit", "the Nav, NMDA and nicotinic classes", "wild-type potassium permeability unsourced",
-                  "the counted unit of 37a (vii)", "[P 1]", "no edge gates it", "extracellular sodium", "endothelin-3",
-                  "Amended 8 December 2026, later: Nax takes the sodium-only conductance unit (option (b))",
-                  "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, section 7.3", "No. 69"):
+    for words in ("a pore permeable to Na+ alone with the sodium-only unit",
+                  "by the convention under which the build's other gated pores closed at rest (the Nav, NMDA and "
+                  "nicotinic classes) carry conductance edges",
+                  "the sodium-only form is a choice and not a measurement, since no source read gives the potassium "
+                  "permeability of a wild-type channel and the mutant's non-selectivity stands against a sodium-only reading",
+                  "the counted unit of 37a (vii)", "[P 1]", "nothing in the graph gates the edge",
+                  "its gate (extracellular sodium, and endothelin-3 in one laboratory's line) taking no gating edge to the node",
+                  "Amended 8 December 2026, later", "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, section 7.3",
+                  "No. 69"):
         assert words in NAX_CONDUCTANCE_FLAG
+    assert "not being in the graph" not in NAX_CONDUCTANCE_FLAG, "extracellular sodium is a node of the graph"
     assert row.display_name == NAX_DISPLAY_NAME
 
 
 def test_scn7a_matches_no_voltage_gating_pattern():
     """SCN7A is not among the Nav genes of the depolarisation-activated pattern (SCN1-5A and SCN8-11A) nor an HCN gene,
-    so a reaction it alone catalyses takes no voltage_gates edge; its gate is not in the graph, as its flag says."""
+    so a reaction it alone catalyses takes no voltage_gates edge; its gate takes no gating edge to the node, as its
+    flag says."""
     assert voltage_gating_sign({"SCN7A"}) == 0.0
     assert voltage_gating_sign({"SCN1A"}) == 1.0, "the pattern itself still reads the Nav genes"
 
@@ -178,6 +191,9 @@ def test_nax_takes_the_sodium_only_unit_flagged():
     edge = into_the_potential.iloc[0]
     assert edge.sign == SODIUM_ONLY_SIGN == 1.0, "a sodium conductance depolarises"
     assert edge.weight == pytest.approx(SODIUM_ONLY_WEIGHT)
+    # SODIUM_ONLY_WEIGHT comes from the function the importer calls, so the line above cannot see that function's value
+    # change; this pins it to the weight docs/membrane_potential_constants.md states for Nax's edge (24.56 mV).
+    assert SODIUM_ONLY_WEIGHT == pytest.approx(24.56, abs=0.005)
     assert edge.evidence_source == f"{SODIUM_ONLY_EVIDENCE}; flagged by the population's split row: {NAX_CONDUCTANCE_FLAG} (curated)"
     assert "mixed-cation" not in edge.evidence_source and "class stated" not in edge.evidence_source, "no pore class"
     assert not ((edges.relation_type == "voltage_gates") & (edges.target_id == "MAR_NAX_SODIUM")).any()
@@ -194,6 +210,36 @@ def test_nax_takes_the_sodium_only_unit_flagged():
     assert summary["conductance_edges"]["NALCN"] == 1, "MAR_SODIUM_LEAK's unit"
     assert summary["population_nodes_with_a_flagged_conductance"] == [f"MAR_NAX_SODIUM ({NAX_DISPLAY_NAME}): {NAX_CONDUCTANCE_FLAG}"]
     assert summary["pores_without_a_conductance_edge"] == [] and summary["excluded_by_the_ion_matched_test"] == []
+
+
+@pytest.mark.parametrize("pore_genes, sodium_channel_genes, where_it_went", [
+    ({"NALCN", "SCN7A", "SCN1A"}, {"NALCN", "SCN1A"}, "turned away by the ion-matched test"),
+    ({"NALCN", "SCN1A"}, {"NALCN", "SCN7A", "SCN1A"}, "listed nowhere"),
+])
+def test_a_build_that_would_leave_nax_without_its_conductance_edge_stops(pore_genes, sodium_channel_genes, where_it_went):
+    """The edge depends on GO: SCN7A must be in the pore set and in the Na+ set. Were SCN7A to leave either, the node
+    would take no conductance edge, the outcome the reversal of 8 December 2026 withdrew, and without the refusal the
+    build would complete with Nax either turned away by the ion-matched test or listed nowhere (the review of 8
+    December 2026). Since the row flags the node's conductance, the build stops instead and names the node."""
+    with pytest.raises(ValueError, match=r"took no conductance edge into VM_c: MAR_NAX_SODIUM \(sodium leak into the cytosol "
+                                         r"through Nax \(SCN7A\)\), catalysed by SCN7A, flagged: "):
+        sodium_leak_import(pore_genes=pore_genes, sodium_channel_genes=sodium_channel_genes)
+
+    # The refusal belongs to the flag: the same inputs with the row unflagged complete, Nax as the review found it.
+    _, edges, _, summary = sodium_leak_import(splits=sodium_leak_splits_with(nax_row(conductance_flag=None)),
+                                              pore_genes=pore_genes, sodium_channel_genes=sodium_channel_genes)
+    assert not ((edges.source_id == "MAR_NAX_SODIUM") & (edges.target_id == MEMBRANE_POTENTIAL_NODE)).any()
+    turned_away = [line for line in summary["excluded_by_the_ion_matched_test"] if line.startswith("MAR_NAX_SODIUM ")]
+    assert bool(turned_away) == (where_it_went == "turned away by the ion-matched test")
+    assert summary["population_nodes_with_a_flagged_conductance"] == []
+
+
+def test_the_other_builds_do_not_refuse_the_unsplit_sodium_leak():
+    """Under the other three builds no split is read, so no node is flagged and nothing is refused, whatever GO says."""
+    nodes, _, _, summary = sodium_leak_import(build="computed_from_the_pools", pore_genes={"NALCN", "SCN1A"},
+                                              sodium_channel_genes={"NALCN", "SCN1A"})
+    assert "MAR_NAX_SODIUM" not in set(nodes.node_id)
+    assert summary["population_nodes_with_a_flagged_conductance"] == []
 
 
 def test_the_split_adds_one_sodium_unit_against_the_unsplit_build():

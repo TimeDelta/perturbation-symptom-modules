@@ -452,13 +452,16 @@ def mixed_pore_weight_millivolts(permeability: dict[str, float]) -> float:
 # that reads a pore class (POPULATION_SPLITS in experiments/build_neuronal_graph_variant.py): SCN7A catalyses its own
 # node, MAR_NAX_SODIUM, which matches no prefix below and whose row states no class, so it takes the sodium-only unit
 # of a pore permeable to Na+ alone (conductance_edge_for_a_pore("Na+", None), from
-# single_ion_pore_conductance_microsiemens_per_square_centimetre), as the build treats its other gated pores closed at
-# rest, the Nav, NMDA and nicotinic classes (amendment item 37a, "Amended 8 December 2026, later: Nax takes the
-# sodium-only conductance unit (option (b))"; the record's section 7.3: "Nax would be a sodium pore gated by
+# single_ion_pore_conductance_microsiemens_per_square_centimetre), by the convention under which the build's other
+# gated pores closed at rest, the Nav, NMDA and nicotinic classes, carry conductance edges (amendment item 37a,
+# "Amended 8 December 2026, later", option (b); the record's section 7.3: "Nax would be a sodium pore gated by
 # extracellular sodium (and, in the Noda laboratory's line, by endothelin-3), carrying the sodium-only unit"). The
-# row flags the edge (reactome_import.PopulationNode.conductance_flag): the wild-type potassium permeability is
-# unsourced, the weight is the counted unit of 37a (vii) and waits on [P 1], and no edge gates it, its gate not being in
-# the graph. What the branch built before, as history: from 4 to 8 December 2026 the row GAVE the node the NALCN class,
+# row flags the edge (reactome_import.PopulationNode.conductance_flag), in the amendment's words: "the sodium-only form
+# is a choice and not a measurement, since no source read gives the potassium permeability of a wild-type channel and
+# the mutant's non-selectivity stands against a sodium-only reading"; the weight is the counted unit of 37a (vii),
+# waiting on [P 1]; and nothing in the graph gates the edge, its gate (extracellular sodium, and endothelin-3 in one
+# laboratory's line) taking no gating edge to the node. A build in which the node takes no conductance edge stops
+# (reactome_import.import_reactome_layer). What the branch built before, as history: from 4 to 8 December 2026 the row GAVE the node the NALCN class,
 # the weight it carried inside MAR_SODIUM_LEAK, flagged and waiting on [P 1]; from 8 December 2026 until the reversal
 # the same day the row ruled that the node took no conductance edge (option (c)), so it carried no weight and no unit.
 # Under the other three builds MAR_SODIUM_LEAK is not split and no pore class is read.

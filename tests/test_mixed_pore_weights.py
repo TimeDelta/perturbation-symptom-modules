@@ -12,7 +12,7 @@ import pytest
 
 from mechanistic_pathway_learning.graph.membrane_potential import (
     LEAK_CONDUCTANCE_MICROSIEMENS_PER_SQUARE_CENTIMETRE, MIXED_PORE_PERMEABILITIES,
-    chord_conductance_per_unit_permeability, mixed_pore_conductance_microsiemens_per_square_centimetre,
+    chord_conductance_per_unit_permeability, conductance_edge_for_a_pore, mixed_pore_conductance_microsiemens_per_square_centimetre,
     mixed_pore_reversal_potential_millivolts, mixed_pore_weight_millivolts, pore_conductance_weight_millivolts)
 
 # (pore, recorded reversal potential in mV, recorded weight in mV), from the reconciliation table of 6 November 2026,
@@ -92,6 +92,17 @@ def test_a_single_ion_pore_is_the_rules_endpoint_and_returns_that_ions_leak_cond
     assert mixed_pore_conductance_microsiemens_per_square_centimetre({ion: 1.0}) == pytest.approx(
         LEAK_CONDUCTANCE_MICROSIEMENS_PER_SQUARE_CENTIMETRE[ion])
     assert mixed_pore_weight_millivolts({ion: 1.0}) == pytest.approx(
+        pore_conductance_weight_millivolts(ion, LEAK_CONDUCTANCE_MICROSIEMENS_PER_SQUARE_CENTIMETRE[ion]))
+
+
+@pytest.mark.parametrize("ion", ["Na+", "K+", "Cl-"])
+def test_the_edge_of_a_single_ion_pore_weighs_that_ions_leak_conductance(ion):
+    """What the build gives a pore permeable to one ion alone (conductance_edge_for_a_pore with no class, through
+    single_ion_pore_conductance_microsiemens_per_square_centimetre) is the weight of that ion's leak conductance, the
+    ruled single-ion term the test below pins. The test below reaches the term without that function, so a change to
+    the function alone, which every single-ion pore's edge takes (Nax's population node among them since 8 December
+    2026), would otherwise pass unseen (the review of 8 December 2026)."""
+    assert conductance_edge_for_a_pore(ion, None)[1] == pytest.approx(
         pore_conductance_weight_millivolts(ion, LEAK_CONDUCTANCE_MICROSIEMENS_PER_SQUARE_CENTIMETRE[ion]))
 
 
