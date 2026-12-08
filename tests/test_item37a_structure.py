@@ -314,6 +314,41 @@ def test_mar05433_is_replaced_by_its_two_k_atp_populations():
         assert ((edges.source_id == f"{POTASSIUM}c") & (edges.target_id == population) & (edges.relation_type == "substrate_of")).any()
 
 
+def test_a_human_gem_population_ruled_out_of_the_edge_loses_that_edge_alone():
+    """PopulationNode.no_conductance_edge is collected for Human-GEM splits as for curated ones. No Human-GEM row sets
+    it (Nax, the one row that does, is curated), so this test sets it on MAR05433_KIR6_1's row. Against the unruled
+    import the node loses its driving_force edge into VM_c and nothing else: a Human-GEM reaction's ions are currency
+    nodes and it reaches the neuronal pools through changes_ion_pool edges, which are its chemistry and are kept, where
+    a curated reaction such as Nax's reaches them through its own substrate and product edges. The node is listed with
+    its row's reason, and potassium counts one unit, Kir6.2's."""
+    reason = "a ruling set by this test alone"
+    splits = tuple(split for split in POPULATION_SPLITS if split.reaction_id in ("MAR06534", "MAR05433"))
+    ruled = tuple(dataclasses.replace(split, populations=tuple(
+        dataclasses.replace(population, no_conductance_edge=reason) if population.node_id == "MAR05433_KIR6_1" else population
+        for population in split.populations)) for split in splits)
+    kir6_1 = next(population for split in ruled for population in split.populations if population.node_id == "MAR05433_KIR6_1")
+    nodes, edges, _, summary = human_gem_split_import(reaction_splits=splits)
+    ruled_nodes, ruled_edges, _, ruled_summary = human_gem_split_import(reaction_splits=ruled)
+    key = ["source_id", "target_id", "relation_type"]
+    only_unruled = edges.merge(ruled_edges[key], on=key, how="left", indicator=True).query("_merge == 'left_only'")
+    assert list(zip(only_unruled.source_id, only_unruled.target_id, only_unruled.relation_type)) == [
+        ("MAR05433_KIR6_1", MEMBRANE_POTENTIAL_NODE, "driving_force")]
+    assert len(edges) == len(ruled_edges) + 1
+
+    def sort(table):
+        return table.sort_values(key).reset_index(drop=True)
+
+    pd.testing.assert_frame_equal(sort(edges.drop(only_unruled.index)), sort(ruled_edges))
+    pd.testing.assert_frame_equal(nodes.drop(columns="degree").reset_index(drop=True),
+                                  ruled_nodes.drop(columns="degree").reset_index(drop=True))
+    pool_edges = ruled_edges[(ruled_edges.source_id == "MAR05433_KIR6_1") & (ruled_edges.relation_type == "changes_ion_pool")]
+    assert set(pool_edges.target_id) == {neuronal_pool_id(POTASSIUM, "c"), neuronal_pool_id(POTASSIUM, "e")}
+    assert ruled_summary["population_nodes_without_a_conductance_edge"] == [
+        f"MAR05433_KIR6_1 ({kir6_1.display_name}): {reason}"]
+    assert summary["conductance_edges"]["K+"] == 2 and ruled_summary["conductance_edges"]["K+"] == 1
+    assert ruled_summary["conductance_edges"]["Cl-"] == 1, "the chloride pore of MAR06534 is not touched"
+
+
 def test_the_other_builds_keep_the_human_gem_reactions_whole():
     _, without, _, _ = human_gem_split_import(build="computed_from_the_pools", reaction_splits=(), pore_test_carriers={})
     _, with_tables, _, summary = human_gem_split_import(build="computed_from_the_pools")

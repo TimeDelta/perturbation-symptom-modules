@@ -147,3 +147,11 @@ Against 37a as registered (the registration governs over the inventory):
   comment, the `MAR_SODIUM_LEAK` comment, the Nax comment of `graph/membrane_potential.py` and the Nax paragraph of
   `docs/membrane_potential_constants.md`. The test that asserted the NALCN class is replaced
   (`tests/test_item37a_structure.py`).
+- 2026-12-08, step 7. A review of step 6 (commit `7a6ea038`) found nothing blocking and four minor points, applied
+  here. The comment above `NAX_TAKES_NO_CONDUCTANCE_EDGE` gave the sodium-only pore of the record's section 7.2 as the
+  form the wild-type measurements support if an edge is ever built for Nax; the amendment follows the record's recheck
+  instead (Matsumoto et al.'s sequence, in which rubidium and caesium also pass and potassium was not tested, with the
+  mutant's non-selectivity standing against a sodium-only reading), and the comment now says that. A test now covers the ruling on a
+  Human-GEM population (set on `MAR05433_KIR6_1` by the test alone, no Human-GEM row setting it): the node loses its
+  `driving_force` edge into `VM_c` and nothing else, its `changes_ion_pool` edges kept. The registry's description of
+  this log no longer says that no weight waiting on `[P 1]` changed without naming step 6. Nothing built changes.

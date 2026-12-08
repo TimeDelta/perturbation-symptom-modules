@@ -207,8 +207,11 @@ PORE_TEST_CARRIERS = {
 # "non-selective among monovalent cations" that was the NALCN class's one support is said of an engineered mutant,
 # Nax-QTT, so the NALCN class is not used. The amendment notes that this is no measured current at rest and not a
 # measurement that the channel is closed at rest; the flag below says no more than that. If an edge is ever built for
-# Nax, the record gives the sodium-only pore as the form the wild-type measurements support, not the NALCN class.
-# The node's display name below is unchanged: whether it is reworded (it says "leak", which the sources read do not
+# Nax, what the amendment gives for its form (following the record's recheck, not the sodium-only pore of its section
+# 7.2) is Matsumoto et al.'s sequence Na+ ≈ Li+ > Rb+ > Cs+ by current size, with potassium not tested, and the "Na+
+# conductance" of a rat abstract (Salgado-Mozo et al. 2023, PMID 37783507); against a sodium-only reading stands the
+# mutant's non-selectivity, and no source read gives the potassium permeability of a wild-type channel. The NALCN
+# class is not used. The node's display name below is unchanged: whether it is reworded (it says "leak", which the sources read do not
 # show for Nax at rest) is No. 176 of the same question sheet, which the owner has not answered.
 NAX_TAKES_NO_CONDUCTANCE_EDGE = (
     "sourced, with no current at resting sodium shown in any source read: no conductance edge into VM_c, so neither the "
