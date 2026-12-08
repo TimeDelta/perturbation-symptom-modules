@@ -1428,7 +1428,9 @@ def figure_gate_simulation_conditions() -> None:
 
 
 FIGURES = {
-    "model_pipeline": (figure_model_pipeline, [CONFIRMATORY_GRAPH_DIRECTORY / "edges.parquet", LABEL_SELECTION_SUMMARY,
+    "model_pipeline": (figure_model_pipeline, [CONFIRMATORY_GRAPH_DIRECTORY / "nodes.parquet", CONFIRMATORY_GRAPH_DIRECTORY / "edges.parquet",
+                                               CONFIRMATORY_GRAPH_DIRECTORY / "edge_evidence.parquet",
+                                               CONFIRMATORY_GRAPH_DIRECTORY / "drug_entry_summary.json", LABEL_SELECTION_SUMMARY,
                                                CELL_CLASS_WEIGHTS]),
     "cell_class_channels": (figure_cell_class_channels, []),
     "label_selection": (figure_label_selection, [LABEL_SELECTION_SUMMARY]),
