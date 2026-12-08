@@ -281,15 +281,16 @@ The table of licences is `docs/data_sources.md`. The quotes and where each was r
   that meets a licence while reading a source for its content may record what it reads. Licences verified on Fable
   before this keep their records as written.
 - **Four mechanical steps run on Opus, not on Fable** (the owner, 8 December 2026: "1-4 non-fable-work suggestions
-  accepted", on the session's list of steps that may not need Fable, given after "i want to reduce my unnecessary
-  fable usage"): (1) building a `docs/references.bib` entry, its fields copied from the record "Papers are added to
-  `docs/references.bib`" names and confirmed against the second index it names, by a script that compares them
-  where one can, while the note's account of what was read comes from the pass that read the work; (2) checking that
-  a quotation is word for word in the saved source it is cited from, while whether it supports what it is cited for
-  stays on Fable; (3) the mechanical part of a check or recheck round after a Fable pass (that each cited work
-  exists, each quotation is in its source and each line, section or page reference points where it says), while the
-  critique of substance stays on Fable; (4) compiling a question sheet for the owner from the records the passes
-  filed.
+  accepted", on the session's list of steps that may not need Fable, given after "i want to reduce my unnecessary fable
+  usage"): (1) building a `docs/references.bib` entry, its fields copied from the record "Papers are added to
+  `docs/references.bib`" names and confirmed against the second index it names, by a script that compares them where one
+  can, while the note's account of what was read comes from the pass that read the work; (2) checking that a quotation
+  is word for word in the saved source it is cited from, or in a second rendering of that source as the Consensus line
+  asks (asked whether checking a Consensus quotation against a second rendering moves too: "1 yes"), while whether it
+  supports what it is cited for stays on Fable; (3) the mechanical part of a check or recheck round after a Fable pass
+  (that each cited work exists, each quotation is in its source and each line, section or page reference points where it
+  says), while the critique of substance stays on Fable; (4) compiling a question sheet for the owner from the records
+  the passes filed.
 - **Commits are not research.** The owner, 27 October 2026: "let's remove the requirement of fable doing the full
   commit. downgrade it to opus or better". A commit of code, data-layer changes, documents or decision entries may be
   made on Opus or better. Research steps behind a commit stay on Fable under the rules here.
