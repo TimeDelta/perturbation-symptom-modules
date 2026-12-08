@@ -28,7 +28,13 @@ gain of either sign. Under total_in_degree each unsigned row of sum_r |S_r| sums
 in_degree normalisation each node averages within each relation feeding it and then across those relations (entry =
 sign / (in-degree under r * number of relations feeding the node)). Either way every row of sum_r |S_r| sums to at most one;
 gains are bounded by contraction < 1, so the transition is a contraction in the max norm, the fixed point is unique and
-the iteration converges to it from any start.
+the iteration converges to it from any start. That holds on a graph without entry nodes, or whose entry nodes receive no
+edge. An entry edge (below) is added outside the normalisation, with a gain in (0, 1) that the clamp does not bound, so a
+row that holds one can sum to more than the clamp; where an entry node also receives an edge (`sequesters` from a carrier,
+or the `clears` edges the v5 graph is to carry), a loop from the entry node through its targets back into it can carry
+more gain than the clamp allows, and the contraction no longer follows from these bounds (found 8 December 2026; not
+measured on a built graph). A column is still accepted only by its settle test, so a state that does not settle is
+reported, not returned as settled.
 (Bounding gains by contraction / R instead shrank the signal by about 0.2 per step, so changes six edges away were
 of order 1e-9.)
 
@@ -226,7 +232,8 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 # December 2026, which repeated the round from h(0) = u until the relative change of the state between rounds, in the
 # Frobenius norm over the whole batch, fell below fixed_point_tolerance (37f (7): "the damped iteration replaced by a
 # root-finder with implicit differentiation, started from rest"). The map is the same, and it is a contraction (the
-# module docstring), so the two reach the same fixed point; what changes is how far the state is from it when each
+# module docstring, which names the graphs where that does not follow), so the two reach the same fixed point; what
+# changes is how far the state is from it when each
 # stops, and that a perturbation's stopping no longer depends on the batch it shares. A set number of rounds from
 # h(0) = u (num_steps, or fixed_point_tolerance None) is kept as a transient reading at a chosen round; it solves no
 # steady state.
@@ -246,7 +253,8 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     "originally i had the rtol around 1e-12 and 1e-10. what about using those?"; 1e-12 keeps the guarantee below and
 #     1e-10 does not, since a node of size one accepted at a 1e-10 residual can push a near-zero node downstream past
 #     1e-10); message passing keeps 1e-3 as registered (37f (7), clause (5) of the amendment).
-#     The guarantee: one undamped round contracts by at most q = 0.9 in the max norm while the gain clamp stands, so
+#     The guarantee: one undamped round contracts by at most q = 0.9 in the max norm while the gain clamp stands (on a
+#     graph whose entry nodes receive no edge: the module docstring), so
 #     every node settles within (rtol * M + atol) / (1 - q) of the fixed point, M the largest node; with rtol * M + atol
 #     at most 1e-11 = 1e-10 * (1 - q) no node crosses the 1e-10 reach threshold. M is measured on the current graph
 #     (data/releases/v0.4/graph_full, the graph on this machine, 7 December 2026: M = 0.50 at the untrained gains,
@@ -265,8 +273,9 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     every gain 0.85 with the whole encoder in float32, and 23 and 30 with it in float64; in the default, float32
 #     parameters with a float64 solve, 23 and 30. The fallback's cap is 300 (60 in the build's first commits): a column
 #     reaches the fallback only when Anderson mixing has not settled it, and the plain relaxation from rest is the
-#     solver here with a convergence bound. With every row of sum_r |S_r| at most one and the gains under the 0.9 clamp,
-#     an undamped round contracts by at most q = 0.9 in the max norm, so after k rounds from rest a column is within
+#     solver here with a convergence bound. With every row of sum_r |S_r| at most one and the gains under the 0.9 clamp
+#     (and no entry node that receives an edge: the module docstring), an undamped round contracts by at most q = 0.9 in
+#     the max norm, so after k rounds from rest a column is within
 #     0.9^k of its largest settled value: 0.9^k reaches 1e-11 at about 241 rounds, within the cap of 300. The cost falls only on the columns that reach the fallback,
 #     and a column still unsettled after it is reported as before. With anderson_memory 0, Anderson mixing is itself the
 #     plain relaxation from rest, so the fallback continues it rather than repeating it from rest (since 3 December
@@ -1664,8 +1673,9 @@ class LinearResponseEncoder(nn.Module):
         overrides both with that many rounds, for the measurements that read the state at a chosen round; these are
         transient readings, not steady states, and propagation_settled is then None.
 
-        The update is a contraction by construction (the gains are bounded and the adjacency is normalised), so it has
-        one fixed point and the relaxation settles on it from any start: the bound is what makes the settle test a
+        The update is a contraction by construction (the gains are bounded and the adjacency is normalised; on a graph
+        whose entry nodes receive edges that does not follow, as the module docstring says), so it has one fixed point
+        and the relaxation settles on it from any start: the bound is what makes the settle test a
         statement about the steady state rather than about the arithmetic running out, and what makes the root-finder's
         fixed point the unique one the round settles on, which the damped iteration before 2 December 2026 reached too.
 
@@ -1792,7 +1802,10 @@ class LinearResponseEncoder(nn.Module):
         such a node at the columns' own error. A perturbation's verdict reads only its own columns, so no result depends
         on its batch (9.157 (c)). A perturbation that has not passed by then is run by the plain relaxation (the undamped
         round repeated) from rest, for at most max_relaxation_steps more evaluations: 9.157 (d) takes the prototype's
-        fallback with it, and the plain relaxation settling is what item 40 (4) means by stable. With anderson_memory 0,
+        fallback with it. Item 40 (4) first read stable as the plain relaxation settling; since 7 December 2026 it reads,
+        once its test is built, the continuous-time condition (every eigenvalue of the round's Jacobian with real part
+        below one), which a state the plain relaxation does not settle on can meet (a strong negative feedback loop).
+        With anderson_memory 0,
         Anderson mixing is that relaxation from rest already, so the fallback continues it from its next round instead
         of repeating it from rest. propagation_steps_taken is the number of map evaluations made, propagation_settled
         whether every perturbation passed, and propagation_solve_record the counts, of columns.

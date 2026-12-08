@@ -35,11 +35,15 @@ state's dtype, with a regularization added to the Gram matrix's diagonal, relati
 column whose system cannot be solved takes the plain step. The regularization and the memory set how fast the
 iteration settles, not where: a column is accepted only by its settle test, which reads the map itself.
 
-Stability. Item 40 (4) reads only stable states ("Stable means the relaxation settles on the state"), and the
+Stability. Item 40 (4) reads only stable states ("Stable means the relaxation settles on the state"; since 7 December
+2026 its test, once built, reads the continuous-time condition, every eigenvalue's real part below one), and the
 prototype keeps an Anderson state only where the linearized relaxation contracts at it (relaxation_growth_rate). Nothing
 here checks it, because on the encoder this is built for the map is a contraction (the gains are bounded by the 0.9
 clamp and every row of the normalised absolute adjacency sums to at most one, both kept in this build by 9.157 (b)), so
-its fixed point is unique and the relaxation settles on it from anywhere. The check belongs with saturation inside the
+its fixed point is unique and the relaxation settles on it from anywhere. That holds on a graph whose entry nodes
+receive no edge: an entry edge is added outside the normalisation with a gain the clamp does not bound, so a loop
+through one can break the contraction (linear_response_encoder.py's module docstring; found 8 December 2026, not
+measured on a built graph). A column is still accepted only by its settle test. The check belongs with saturation inside the
 loop (37f (1)), which can make several states.
 
 The settle tests. Forward, settled_by_node: every node and channel of a column of the state it is given within
