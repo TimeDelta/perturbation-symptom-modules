@@ -27,9 +27,12 @@ the owner would need to confirm, in the section "The readings" after the item.
 **Item number.** 41, provisionally: decision 9.154 (recorded 27 November 2026) may also become an amendment item, and
 the number goes to whichever is registered first. `docs/preregistration.md` holds no item 41. Its last item is 40, registered in commit `d2e746d`.
 No commit on any local or remote-tracking ref names an item 41.
-**Added 7 December 2026:** item 41 is registered on `main` (decision 9.92's
+**Added 7 December 2026, corrected 8 December 2026:** item 41 is registered on `main` (decision 9.92's
 evidenced-negatives ruling) and item 42 by the landing of decision 9.157's root-finder, so this draft takes the next
 free number when it is registered.
+**Added 8 December 2026:** item 41 is registered on `main` as decision 9.92's amendment of 7 December 2026, so this
+draft takes the next free number when it is registered; the title and the paragraph that says `docs/preregistration.md`
+holds no item 41 describe 27 November 2026.
 
 ---
 
