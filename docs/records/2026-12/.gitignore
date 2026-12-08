@@ -14,3 +14,10 @@
 /treatment_data_participant_level_access_2026-12-07_pages/
 /treatment_data_posted_item_results_2026-12-07_pages/
 /treatment_data_precedent_and_sufficiency_2026-12-07_pages/
+# Saved-page folders of the Fable answers of 8 December 2026 to sheet Nos. 2, 5 to 36 and 58 to 65: kept on disk, not
+# in git, each pinned by the SHA-256 manifest beside its answers (<folder>_manifest.tsv), with a copy at
+# data/raw/public_pages/fable_queue_2026-12-08/.
+/answers_cyclase_sheet_2_58_to_65_2026-12-08_pages/
+/answers_item21_sheet_10_to_23_2026-12-08_pages/
+/answers_item21_sheet_24_to_36_2026-12-08_pages/
+/answers_mar11311_sheet_5_to_9_2026-12-08_pages/

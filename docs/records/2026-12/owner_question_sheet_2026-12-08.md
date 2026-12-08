@@ -3712,3 +3712,28 @@ edge takes, they chose "Option (b) now", and asked how the reversal is recorded,
 of Nax is treated as the build treats its other gated pores closed at rest, carrying the sodium-only unit. Recorded in
 item 37a of `docs/preregistration.md` ("Amended 8 December 2026, later: Nax takes the sodium-only conductance unit,
 option (b), reversing the amendment above").
+
+## Added 8 December 2026, at the end of the day: the owner's answers to No. 2, Nos. 5 to 36, Nos. 58 to 65 and No. 78
+
+Fable's answers to No. 2, Nos. 5 to 36 and Nos. 58 to 65 came back to the owner as a list of 41 checked answers, one
+recommendation per number. The owner, on that list: "accept all recommendations except 61. no choosing genes by
+analogy. use option (a) instead". So each of the 41 is ruled as its answer recommends it, with the answer's
+conditions, except No. 61, which is ruled option (a), no edge into ADCY4 until a source names a dimer for AC4, not the
+recommended option (c). The answers are filed beside this sheet, each with its check reports and logs:
+`answers_mar11311_sheet_5_to_9_2026-12-08.md` (Nos. 5 to 9), `answers_item21_sheet_10_to_23_2026-12-08.md`
+(Nos. 10 to 23), `answers_item21_sheet_24_to_36_2026-12-08.md` (Nos. 24 to 36) and
+`answers_cyclase_sheet_2_58_to_65_2026-12-08.md` (No. 2 and Nos. 58 to 65).
+
+Recorded in `docs/open_decisions.md` ("Added 8 December 2026, later"): Nos. 5 to 36 in row 9.151, No. 2 and Nos. 58
+to 65 in row 9.97.
+
+The owner then answered the session's questions on this recording (8 December 2026): the reading put at No. 78, "one
+merged reaction node per shared step", on which Nos. 24 to 27 rest, is confirmed ("B1 yes"); MAR08441 and MAR06793,
+which the answer to No. 10 leaves needing the owner's "adopt", are adopted as v2.1.1 gives them ("B2 both"); "no
+choosing genes by analogy" holds generally, not for No. 61 alone ("B3 general"); option (b) of No. 65 is read by the
+article's licence ("B4 licence"); and two paragraphs of row 9.97 move to a record for length ("B5 ok"). Two conditions
+still point at numbers of this sheet that are not answered: No. 25 follows No. 72; No. 30 is read with No. 71. Whether
+Crossref's licence field alone verifies a licence is not ruled, and no line for the Consensus connector's tool or for
+the rule on analogy is in CLAUDE.md yet. The other questions the answers raise and do not answer are listed at the end
+of each row's addition and in its status. Nos. 37 to 57 and 66 to 210 are not answered yet, except Nos. 69 and 78 and
+as section 5 states; the answers to Nos. 58 to 65 say that none of Nos. 178 to 180 would change an answer here.

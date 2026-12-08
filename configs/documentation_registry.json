@@ -2889,7 +2889,217 @@
       "class": "record",
       "recorded": "2026-12-08",
       "append_only": true,
-      "what": "the 210 questions the 19 Fable records of 7 and 8 December 2026 put to the owner, numbered as the owner answered them, with the owner's answers to Nos. 1 to 36 in a dated section"
+      "what": "the 210 questions the 19 Fable records of 7 and 8 December 2026 put to the owner, numbered as the owner answered them, with the owner's answers to Nos. 1 to 36, 58 to 65, 69 and 78 in dated sections"
+    },
+    "docs/records/2026-12/decision_9_97_text_moved_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "two dated paragraphs of row 9.97 of docs/open_decisions.md, moved verbatim for length on 8 December 2026: the reading of Taussig et al. 1994 (26 October 2026) and the reading of Dessauer et al. 2017 (2 November 2026)"
+    },
+    "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "Fable's answers to sheet Nos. 5 to 9 of docs/records/2026-12/owner_question_sheet_2026-12-08.md (the MAR11311 record, docs/records/2026-12/mar11311_calcium_channels_2026-12-08.md): recommendations for the owner, written by pass A on Fable on 8 December 2026 and checked on Fable in three rounds"
+    },
+    "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.check_round1.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent Fable check, round 1, of docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.check_round1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent Fable check, round 1, of docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.check_round2.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent Fable check, round 2, of docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.check_round2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent Fable check, round 2, of docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.check_round3.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent Fable check, round 3, of docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.check_round3.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent Fable check, round 3, of docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.fix_round1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of correction round 1 of docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.md, made after check round 1"
+    },
+    "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.fix_round2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of correction round 2 of docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.md, made after check round 2"
+    },
+    "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "Fable's answers to sheet Nos. 10 to 23 of docs/records/2026-12/owner_question_sheet_2026-12-08.md (the item 21 record: L1, U1, the group 1 removals and MAR00052): recommendations for the owner, written by pass B on Fable on 8 December 2026 and checked on Fable in three rounds"
+    },
+    "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.check_round1.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent Fable check, round 1, of docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.check_round1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent Fable check, round 1, of docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.check_round2.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent Fable check, round 2, of docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.check_round2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent Fable check, round 2, of docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.check_round3.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent Fable check, round 3, of docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.check_round3.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent Fable check, round 3, of docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.fix_round1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of correction round 1 of docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.md, made after check round 1"
+    },
+    "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.fix_round2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of correction round 2 of docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.md, made after check round 2"
+    },
+    "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "Fable's answers to sheet Nos. 24 to 36 of docs/records/2026-12/owner_question_sheet_2026-12-08.md (the item 21 record: the merged calcium-store steps M1 to M4 and the changed reactions C1 to C14): recommendations for the owner, written by pass C on Fable on 8 December 2026 and checked on Fable in two rounds"
+    },
+    "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.check_round1.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent Fable check, round 1, of docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.check_round1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent Fable check, round 1, of docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.check_round2.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent Fable check, round 2, of docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.check_round2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent Fable check, round 2, of docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.fix_round1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of correction round 1 of docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.md, made after check round 1"
+    },
+    "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "Fable's answers to sheet Nos. 2 and 58 to 65 of docs/records/2026-12/owner_question_sheet_2026-12-08.md (the cyclase record of decision 9.97): recommendations for the owner, written by pass D on Fable on 8 December 2026 and checked on Fable in two rounds"
+    },
+    "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.check_round1.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent Fable check, round 1, of docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.check_round1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent Fable check, round 1, of docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.check_round2.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent Fable check, round 2, of docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.check_round2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent Fable check, round 2, of docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md"
+    },
+    "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.fix_round1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of correction round 1 of docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md, made after check round 1"
     }
   }
 }

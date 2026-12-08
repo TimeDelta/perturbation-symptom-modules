@@ -489,8 +489,8 @@
   },
   "9.97": {
    "class": "session",
-   "reason": "ruled 8 November and 7 December 2026; the two Fable passes (GNB5 into ADCY5; edges into ADCY3, ADCY4, ADCY7 and ADCY8) and the bibliography entries for Federman et al. 1992 and Bayewitch et al. 1998 were filed on 8 December 2026 (docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md, which rules nothing); owed: the branch's landing with three more G beta gamma edges re-signed; the batched rebuild, then the sign sweep of 9.86 (whether it is still rerun, 9.80 having been ruled, is open); a Fable pass answers the cyclase record's questions, whether the v5 rebuild waits for them among them, its answers coming back to the owner (8 December 2026); open for the owner: B13, the 7 December record's other questions, and those answers; Option A is counted under 9.81",
-   "row_sha256": "867d8920b3dd400892c44fe7d674bdcda621df2064d99d63eab9459013426bf0",
+   "reason": "ruled 8 November and 7 December 2026; ruled 8 December 2026 on Fable's answers to the cyclase record's questions (sheet No. 2 and Nos. 58 to 65; docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md): the v5 rebuild does not wait for them, no edge into ADCY4 (no choosing genes by analogy, a rule the owner made general) or ADCY7, the ADCY3 rows held, the Consensus tool by option (b) read by the article's licence; owed by a session: the branch's landing with three more G beta gamma edges re-signed and, where it takes them without new code, the changes of sheet Nos. 58, 60 and 64 (else the next build); the batched rebuild, then the sign sweep of 9.86 (whether it is still rerun, 9.80 having been ruled, is open); owed on Fable: the search for a later description of the 1991 test of type III, Europe PMC asked again for Jiang et al. 2013, the quotations taken from Consensus texts marked and checked and those articles' licences verified; from the owner: the copies of Sunahara et al. 1996, Tang and Gilman 1991 and Jiang et al. 2013, whether Crossref's licence field verifies a licence, the two CLAUDE.md lines drafted (the Consensus tool, choosing genes by analogy), B13 and the 7 December record's other questions; Option A is counted under 9.81",
+   "row_sha256": "e2c26d97d98f279ad8c2fe30623d9af5fce5c2eb63d2c8fa94d5866714a697ef",
    "checked": "2026-12-08"
   },
   "9.98": {
@@ -711,8 +711,8 @@
   },
   "9.151": {
    "class": "owner",
-   "reason": "step (3): chloride ruled 5 December 2026 (option A); methylcobalamin's node and reaction restored, the ceramide rows confirmed and step (3)'s count taken on the rebuild's graph, ruled 7 December 2026; ruled 8 December 2026: MAR11311 takes no genes and, of the removed reactions, the rebuild waits on group 1 only; a Fable pass answers the two records' other questions (sheet Nos. 5 to 36), then the owner rules on them; the calcium-store reactions, how removed reactions are counted, the nine proposed rows and the unread GitHub pages wait on the owner",
-   "row_sha256": "49e1e657ad8f0e06700eaf92412bc31a1d5f28e29cf5d60ef133456a956f1c33",
+   "reason": "step (3): chloride ruled 5 December 2026 (option A); methylcobalamin's node and reaction restored, the ceramide rows confirmed and step (3)'s count taken on the rebuild's graph, ruled 7 December 2026; ruled 8 December 2026: MAR11311 takes no genes, of the removed reactions the rebuild waits on group 1 only, Fable's recommendations on sheet Nos. 5 to 36 accepted, MAR08441 and MAR06793 adopted and the reading at sheet No. 78 confirmed, so the builds and checks they call for are owed by a session before the rebuild; waiting on the owner, not holding the rebuild: the Golgi pair (Nos. 72 to 77), the group 2 and 3 removals (Nos. 37 to 57), how removed reactions are counted, the nine proposed rows and the unread GitHub pages",
+   "row_sha256": "8bdaa111da62cbe26199b395550c4333ac842df55a8078c57f0bcf5736a7a845",
    "checked": "2026-12-08"
   },
   "9.152": {

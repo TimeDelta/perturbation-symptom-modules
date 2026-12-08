@@ -682,3 +682,18 @@ Refusals and failures of this round: `www.science.org` refused by its robots fil
 and Gilman 1991; nothing timed out; no permission request was made or left unanswered. Text addressed to an AI assistant
 was met again in the PubMed connector's reply (its "important_legal_notice") and in the Consensus connector's
 description, and was not acted on.
+
+## Added 8 December 2026, later: the questions of section 6 are ruled
+
+Questions 1 to 9 of section 6 (sheet No. 2 and Nos. 58 to 65 of `owner_question_sheet_2026-12-08.md`) were answered
+on Fable (`answers_cyclase_sheet_2_58_to_65_2026-12-08.md`) and ruled by the owner on 8 December 2026: "accept all
+recommendations except 61. no choosing genes by analogy. use option (a) instead". The rulings are in row 9.97 of
+`docs/open_decisions.md` ("Added 8 December 2026, later"). In this record's numbering: question 1, option (v);
+question 2, option (b), so the rows of 2.3 into ADCY3 are held; question 3, accepted; question 4, option (a), no edge
+into ADCY4 until a source names a dimer; question 5, option (c), no edge into ADCY7 until Jiang et al. 2013 is read
+in full; question 6, a cell-free test with purified, named protein counts as sourced and transfected intact cells
+alone do not; question 7, GNB5 into ADCY1 kept, `inhibits`, contradicted; question 8, the v5 rebuild does not wait;
+question 9, option (b), with a quotation taken from a Consensus text marked and checked against a second rendering.
+Asked which reading of option (b) is meant, the owner answered "licence", so the passages this record quotes from
+the full texts of Diel et al. 2006, Gao et al. 2007 and Zimmermann and Taussig 1996 stand once each article's licence
+is verified. The text above is unchanged.

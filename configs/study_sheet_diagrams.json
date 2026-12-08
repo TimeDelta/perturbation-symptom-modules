@@ -1646,7 +1646,7 @@
       },
       "fingerprints": {
         "decision:9.81": "fcb1c50668fa2cabaa813713d86f1202addad7d83dccabd955036a477864c0cb",
-        "decision:9.97": "867d8920b3dd400892c44fe7d674bdcda621df2064d99d63eab9459013426bf0",
+        "decision:9.97": "e2c26d97d98f279ad8c2fe30623d9af5fce5c2eb63d2c8fa94d5866714a697ef",
         "decision:9.110": "d05df7239d09a25c131a673d25e34da3e940acc4846c85be8a710a6e991766a0",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
@@ -1654,7 +1654,7 @@
         "file:docs/nonlinearity_inventory.md": "dbc87f6e4f34e5220f53a4025cff49358c1c12b35ffe7e9bdff50d5ccc809d1c"
       },
       "checked": "2026-12-08",
-      "checked_at_commit": "df43906c",
+      "checked_at_commit": "46523520",
       "revision": 271
     },
     "mtp7zsmsxgy.13809": {
