@@ -2077,9 +2077,11 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--secondary-coupling-gain", choices=SECONDARY_COUPLING_GAINS, default=None,
                         help="linear-response encoder: capped_by_primary makes the couples_secondary gain the couples_primary gain times sigmoid(theta) "
                              "in each channel, so the secondary gain never exceeds the primary gain (each edge's in-degree share is unchanged), with no "
-                             "added parameter (decision 9.80, option (a), ruled 7 December 2026); free learns the two apart. Unset resolves to free, the "
+                             "added parameter (decision 9.80, option (a), ruled 7 December 2026); under --relation-gains shared, which gives the two one "
+                             "gain, or on a graph without couples_secondary, it changes nothing. free learns the two apart. Unset resolves to free, the "
                              "model before decision 9.80 (a), so a run that does not name the flag is unchanged; free is left out of the run's "
-                             "fingerprint, which stays as it was before the flag existed. Refused with any other encoder, which has no relation gains")
+                             "fingerprint, which stays as it was before the flag existed. capped_by_primary is refused with any other encoder, which has "
+                             "no relation gains to cap")
     parser.add_argument("--cross-relation-aggregator", choices=CROSS_RELATION_AGGREGATORS, default="mean",
                         help="linear-response encoder: how the per-relation messages into a node combine; mean cancels exactly when a positive and a negative relation carry equal weight, softmax_mixture learns a weighting over order statistics instead")
     parser.add_argument("--mixture-weighting", choices=MIXTURE_WEIGHTINGS, default="sparsemax",

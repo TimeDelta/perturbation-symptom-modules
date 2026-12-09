@@ -24,9 +24,9 @@ replaced repeating the step until the state stopped changing. The round is undam
 don't want damping any more"); a damping parameter in (0, 1], h(t + 1) = (1 - damping) h(t) + damping (sum_r gain_r
 (S_r h(t)) + u), is kept for a transient reading and defaults to 1, which is no damping, and never moves the fixed point.
 Gains of relations whose edges carry a biological sign are positive, so the sign comes from the graph; relations without a sign (binds) get a
-gain of either sign. Under secondary_coupling_gain "capped_by_primary" (decision 9.80, option (a); off by default) the
-couples_secondary gain is the couples_primary gain times sigmoid(theta), so it is at most the primary gain and below
-the same bound. Under total_in_degree each unsigned row of sum_r |S_r| sums to one; under the original
+gain of either sign. Under secondary_coupling_gain "capped_by_primary" (decision 9.80, option (a); off by default;
+where it applies: SECONDARY_COUPLING_GAINS) the couples_secondary gain is the couples_primary gain times
+sigmoid(theta), so it is at most the primary gain and below the same bound. Under total_in_degree each unsigned row of sum_r |S_r| sums to one; under the original
 in_degree normalisation each node averages within each relation feeding it and then across those relations (entry =
 sign / (in-degree under r * number of relations feeding the node)). Either way every row of sum_r |S_r| sums to at most one;
 gains are bounded by contraction < 1, so the transition is a contraction in the max norm, the fixed point is unique and
@@ -1337,8 +1337,9 @@ class LinearResponseEncoder(nn.Module):
 
     def relation_gain(self) -> Tensor:
         """[R, D] gains: positive for signed relations, either sign for unsigned ones, all below the contraction bound.
-        Under secondary_coupling_gain "capped_by_primary" the couples_secondary row is the couples_primary row times
-        sigmoid of its own logit, channel by channel (decision 9.80, option (a))."""
+        Under secondary_coupling_gain "capped_by_primary" (where it applies: SECONDARY_COUPLING_GAINS) the
+        couples_secondary row is the couples_primary row times sigmoid of its own logit, channel by channel (decision
+        9.80, option (a))."""
         gain_logit = self.gain_logit.expand(len(self.relation_names), -1)  # a no-op unless relation_gains is "shared"
         positive = torch.sigmoid(gain_logit)
         either_sign = torch.tanh(gain_logit)
