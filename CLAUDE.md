@@ -61,6 +61,11 @@ against them before it is acted on.
   until a source names a dimer for AC4 (decision 9.97). The rows curated before the rule are swept for genes chosen
   this way by a Fable pass, which does not hold the v5 rebuild (the owner: "yes, eventually but don't let this block
   v5 rebuild").
+- **The owner's suggestions are read as specifying, not learning** (the owner, 9 December 2026: "for the future, i'm not
+  going to be suggesting learning that many extra things in an already data-sparse setting", after a session read their
+  proposal to specify aggregation operators by type as one to learn them). Where a suggestion can be read either way,
+  the session takes the reading that adds no learned parameter: the quantity is set by type or rule, or sourced. A
+  design of the session's own that adds learned parameters says so and states why.
 
 ## Code (21 October 2026)
 
