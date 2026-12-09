@@ -46,8 +46,10 @@ and with it the argument for entry nodes that receive no edge, no longer follows
 2026; not measured on a built graph). The contraction and the argument for entry nodes that receive no edge are for the
 transition written above, that of the mean aggregator (cross_relation_aggregator "mean", the default and the only one
 the cone normalisations accept); under "softmax_mixture" the round is another map, and neither follows from these bounds
-(CrossRelationAggregator). A column is still accepted only by its settle test, so a state that does not settle is
-reported, not returned as settled.
+(CrossRelationAggregator). A column is still accepted only by its settle test, which reads the residual and not
+stability: a state that fails it is reported, not returned as settled, but where these bounds do not hold the solve can
+settle on a fixed point the relaxation does not settle on and return it as settled (found 9 December 2026;
+root_finder.py's Stability).
 (Bounding gains by contraction / R instead shrank the signal by about 0.2 per step, so changes six edges away were
 of order 1e-9.)
 
@@ -267,11 +269,13 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 # (the default), under every normalisation but spectral and where no entry node receives an edge, it has one fixed
 # point, which the relaxation settles on from any start (the module docstring: a contraction on a graph without entry
 # nodes; on one whose entry nodes receive no edge, a contraction of the other nodes once the first round has set the
-# entry nodes; it names the graphs where neither follows, and under the softmax_mixture aggregator neither follows from
-# these bounds: CrossRelationAggregator, nor under spectral: response()), so the two reach the same fixed point; what
-# changes is how far the state is from it when each stops, and that a perturbation's stopping no longer depends on the
-# batch it shares. A set number of rounds from h(0) = u (num_steps, or fixed_point_tolerance None) is kept as a
-# transient reading at a chosen round; it solves no steady state.
+# entry nodes; under a cone normalisation either contraction holds on the states the solve visits, which are zero
+# outside the column's cone, not on every state: response(); it names the graphs where neither follows, and under the
+# softmax_mixture aggregator neither follows from these bounds: CrossRelationAggregator, nor under spectral:
+# response()), so the two reach the same fixed point; what changes is how far the state is from it when each stops, and
+# that a perturbation's stopping no longer depends on the batch it shares. A set number of rounds from h(0) = u
+# (num_steps, or fixed_point_tolerance None) is kept as a transient reading at a chosen round; it solves no steady
+# state.
 # The settle tolerance (rtol, atol) and the removal of damping are the owner's ruling of 7 December 2026 (below); the
 # caps and Anderson's settings are engineering choices registered with the amendment of item 7 (9.157 (a)), drafted in
 # docs/drafts/root_finder_registration_draft.md. The evaluation counts and timings quoted
