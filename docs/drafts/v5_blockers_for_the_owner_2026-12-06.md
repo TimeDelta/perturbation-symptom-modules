@@ -27,6 +27,7 @@ by where they are written and not repeated in full.
    fetchers go past the two robots rules (CLAUDE.md, "Reading sources"; decisions 9.92 and 9.111). The job is
    registered and started once the held branches of item 2 have landed. Asked separately for item 37a, the owner
    answered "list the 56 pore reactions", so the release-98 exports are used for that list.
+   **Confirmed again 6 December 2026: "1.1 yes".**
 2. **The held branches** wait on the questions already put: the 9.112 switch with 37k's clearance edge
    (worktree-agent-a2e095203a58a21f3), 9.97's cyclase edges, 37a's pore splits, 37b (`item37b-ready`: the HPA
    column, the lanes diagrams, rule 14 (b)), Human-GEM v2.1.1 (`humangem-v211-ready`: 9.151 step (3)), 9.155's
@@ -47,8 +48,19 @@ by where they are written and not repeated in full.
    37b lands, which isolates 37b but takes hours? What does "the measured sensitivity rank" measure (the predictions'
    sensitivity to the parameters, or exploration item 1's label sensitivity to the 3,795 sign-disputed edges), and at
    what tolerance? Does the dry run wait for the other sub-items of 37?
+   **Answered 6 December 2026: "isolate 37b. dry run waits for rest of item 37. "measured sensitivity rank" was
+   referring to item 1's label sensitivity but both would be nice".** So the "before" of [P 2] is a build of `main`
+   from just before 37b lands, which a session may start and register as a job; the item-37 dry run is rebuilt once
+   the rest of item 37 is built; and the rank owed is exploration item 1's, the rank of the predictions'
+   sensitivities to the parameters being wanted as well and not owed. The tolerance was not answered. The owner
+   confirmed these readings on 9 December 2026 ("readings confirmed"). Recorded in decision 9.132, item 37 of
+   `docs/preregistration.md` and exploration item 1.
 5. **BRENDA.** Is the BRENDA table regenerated only on the v2.1.1 graph, or also on the v2.0.1 graph `main` builds
    today? (The job regenerates it on whatever `main` builds.)
+   **Answered 6 December 2026: "only on 2.1.1".** Read as Human-GEM v2.1.1, the reading the owner confirmed on
+   9 December 2026 ("readings confirmed"): the table committed on 4 November 2026, regenerated on the v2.0.1 graph,
+   stays until the pin's move lands (decisions 9.88 and 9.151). The job is started once the held branches of item 2
+   have landed, `humangem-v211-ready` among them, so it regenerates the table on v2.1.1.
 
 ## 2. From the work of 6 December, for your information or choice
 

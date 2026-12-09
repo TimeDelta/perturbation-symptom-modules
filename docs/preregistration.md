@@ -3006,7 +3006,12 @@ GTEx file by symbol, while every step that gates on `brain_expressed` reads unkn
 attached after the last stage that adds gene nodes, built together with the region rule in one rebuild, with a test
 that fails while a gene node whose symbol is in the expression table carries no value. The before-and-after counts
 come only from that build and the code is committable before them (the owner, 20 November 2026: "oh. then i don't
-need the counts before it's committed for 8c"); they are `[P 2]`. **Amended 7 December 2026: the HPA side of the
+need the counts before it's committed for 8c"); they are `[P 2]`. (Added 9 December 2026: the "before" is a build of `main` from just before 37b lands, so that the counts isolate 37b's change, and not the graph of 12 November 2026; the owner, 6 December 2026: "isolate 37b".)
+(Added 9 December 2026: the "before" of these counts, a build of `main` from just before 37b lands, runs the graphs and
+fine stages of `scripts/rebuild_data_layer.sh`, and the "after" is the v5 job's stage-1 graphs, counted before the job's
+stage 3 deletes them, because the job builds its final graphs on the regenerated BRENDA table and comparing with those
+would mix that change with 37b's; taking the counts there needs a small edit to `scripts/rebuild_v5_job.sh` before it is
+registered. The owner ruled this on 7 December 2026: "option a".) **Amended 7 December 2026: the HPA side of the
 threshold is the regional file's TPM column** (the owner, 7 December 2026, asked which of the file's TPM, pTPM and
 nTPM columns is compared with 1: "D17 suggestion?", and on the session's suggestion of TPM: "17 option a accepted").
 TPM is the value in GTEx's own unit, before HPA's rescaling (pTPM) and normalisation (nTPM), so the one threshold
@@ -3567,7 +3572,7 @@ sensitivity rank, which the owner put after this registration ("should happen af
 records decision 9.129 and the draft's own list leave owed, among them the reading rules of 17 to 20 November 2026 as
 rows of their own and lines in `CLAUDE.md`, the three committed Kp,uu values of decision 9.123, the GENCODE licence
 row and GTEx recorded as unverified in `docs/data_sources.md`, and that document's single-cell-type row; and the
-drug-target screen's identifier-cache repair. Decision 9.132 holds that list in one place.
+drug-target screen's identifier-cache repair. Decision 9.132 holds that list in one place. (Added 9 December 2026: the dry run is rebuilt once the rest of item 37 is built, the owner, 6 December 2026: "dry run waits for rest of item 37"; and the measured sensitivity rank is exploration item 1's, the rank of the labelled outcomes' sensitivities to the sign-disputed edges, the owner, of that phrase: "was referring to item 1's label sensitivity but both would be nice", the other, the rank of the predictions' sensitivities to the parameters, being wanted and not owed.)
 
 Amendment, 23 November 2026 (second), written before any lockbox run and before the held-out set has been drawn
 (decision 1.1 is open).

@@ -779,7 +779,10 @@ Köhler et al. 1993), waits on a Fable reading of Köhler et al. 1993, which the
   confounding.
 
 - **The v5 rebuild of the dry run and the measured sensitivity rank come after item 37 is pushed.** The owner, 18
-  November 2026: "should happen after item 37 is pushed remote".
+  November 2026: "should happen after item 37 is pushed remote". (Added 9 December 2026: the owner, 6 December
+  2026: the dry run waits for the rest of item 37, "dry run waits for rest of item 37", and the rank is
+  exploration item 1's, of "measured sensitivity rank": "was referring to item 1's label sensitivity but both
+  would be nice"; 9.132 records both.)
 
 - **A pore is added when it sits on any central cell class.** The owner, 18 November 2026, correcting section 1's part
   (iii), which admitted only pores on a central neuron: "yes, that's the correct way: cell central class is the rule".

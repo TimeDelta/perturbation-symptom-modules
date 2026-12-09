@@ -113,6 +113,10 @@ catalysis.target_id.where(source_is_gene, catalysis.source_id). Turn the test fi
 reaction. This changes nodes.parquet (reaction brain_median_tpm_max and brain_expression_known), so it is left for the
 owner.
 
+**Added 9 December 2026:** the owner ruled this finding on 7 and 8 December 2026 (decision 9.169: fixed on `main`
+before 37b's "before" build, and a reaction takes `brain_expressed` when any gene that catalyses it is flagged). The
+fix is built on the branch `d5-brain-flag-1208`, not yet on `main`.
+
 ## 4. High: experiments/score_confirmatory.py:467 (wave 6, the confirmatory scorer and baselines, F1-seeds-not-resampled)
 
 **What is wrong.** The bootstrap that decides H1 resamples only rows. In every resample it averages all five seeds, so

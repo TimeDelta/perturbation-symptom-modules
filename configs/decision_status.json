@@ -405,9 +405,9 @@
   },
   "9.76": {
    "class": "owner",
-   "reason": "the peptide-hormone pool and the thyroid hormone receptor edges; whether a factor brain-expressed on HPA's regional bulk alone, whose regulon the gate keeps, keeps the lowered prior",
-   "row_sha256": "bbd3053a8dfeb2890664ae242aed7b135557856d986cc14ed96f51096f4b8186",
-   "checked": "2026-12-07"
+   "reason": "the peptide-hormone pool and the thyroid hormone receptor edges; deferred 8 December 2026 until the first build with item 37b has counted the factors and a Fable pass has read them: whether a factor brain-expressed on HPA's regional bulk alone, whose regulon the gate keeps, keeps the lowered prior",
+   "row_sha256": "e317fe68d992a4014f90f92e0a499f39c2fbabc24a232843610c27e7200c5fc8",
+   "checked": "2026-12-09"
   },
   "9.80": {
    "class": "session",
@@ -418,8 +418,8 @@
   "9.81": {
    "class": "owner",
    "reason": "the definition of count 3; the four counts and the positive-feedback cycle count are owed on the rebuild (the per-edge normalisation question has no object since 20 November 2026, corrected 7 December)",
-   "row_sha256": "fcb1c50668fa2cabaa813713d86f1202addad7d83dccabd955036a477864c0cb",
-   "checked": "2026-12-08"
+   "row_sha256": "074dd42c44482a39eb9000362b71cc383249b119a1c447e4058e2f89fec21cab",
+   "checked": "2026-12-09"
   },
   "9.83": {
    "class": "record",
@@ -447,9 +447,9 @@
   },
   "9.88": {
    "class": "owner",
-   "reason": "the four BRENDA absences beside an edge, and the sign-off on eight activator rows; (c) is also owed by a session",
-   "row_sha256": "07e40c1d8a44c5693ffbc83d76c1629e8652198d39bf4d3c3d27509d92778fba",
-   "checked": "2026-12-05"
+   "reason": "the four BRENDA absences beside an edge, and the sign-off on eight activator rows; (c) is also owed by a session; the table is regenerated next on the Human-GEM v2.1.1 graph alone, once the pin's move lands (answered 6 December 2026), the four absences counted again then",
+   "row_sha256": "12f8f42c921b4479267a787fe215b6a1cfe6ccf3968b2a155550604e5bfff32c",
+   "checked": "2026-12-09"
   },
   "9.90": {
    "class": "owner",
@@ -465,9 +465,9 @@
   },
   "9.92": {
    "class": "owner",
-   "reason": "whether an extrapolated statin row may relabel that statin's own label positive (put to the owner 4 December 2026), and whether pitavastatin enters at all, and on what ground (put to the owner 7 December 2026); (a) to (d) are ruled and not built: since 6 December 2026 the rebuild runs the Phenopacket counts step and passes the flags of (a), (b) and (c), and pitavastatin's wiring is not built; the entry of a perturbation without a label-grade positive with its evidenced negatives alone ruled 7 December 2026 and registered as amendment item 41, not built; (e)'s Fable search parked by the owner; the trial fetchers' queries of /api/ allowed by the owner on 6 December 2026",
-   "row_sha256": "946c40a452a8c59a5b163a91d19b8acda5e5280b7d3f674fad7d3221381d28d2",
-   "checked": "2026-12-07"
+   "reason": "whether an extrapolated statin row may relabel that statin's own label positive (put to the owner 4 December 2026), and whether pitavastatin enters at all, and on what ground (put to the owner 7 December 2026; left on 8 December 2026 to a Fable pass on the blood-brain-barrier evidence, whose finding the owner rules on); (a) to (d) are ruled and not built: since 6 December 2026 the rebuild runs the Phenopacket counts step and passes the flags of (a), (b) and (c), and pitavastatin's wiring is not built; the entry of a perturbation without a label-grade positive with its evidenced negatives alone ruled 7 December 2026 and registered as amendment item 41, not built; (e)'s Fable search parked by the owner; the trial fetchers' queries of /api/ allowed by the owner on 6 December 2026",
+   "row_sha256": "615da2d814f7c25773cf3d3b7ddf9fd13f9bcbf2b7b2ca617118eb86c9751562",
+   "checked": "2026-12-09"
   },
   "9.93": {
    "class": "owner",
@@ -489,9 +489,9 @@
   },
   "9.97": {
    "class": "session",
-   "reason": "ruled 8 November and 7 December 2026; ruled 8 December 2026 on Fable's answers to the cyclase record's questions (sheet No. 2 and Nos. 58 to 65; docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md): the v5 rebuild does not wait for them, no edge into ADCY4 (no choosing genes by analogy, a general rule in CLAUDE.md) or ADCY7, the ADCY3 rows held, the Consensus tool by option (b) read by the article's licence, which Crossref's entry for the version of record or of unspecified version, once in force, verifies alone (CLAUDE.md, \"A licence is verified\"); owed by a session: the branch's landing with three more G beta gamma edges re-signed and, where it takes them without new code, the changes of sheet Nos. 58, 60 and 64 (else the next build); the batched rebuild, then the sign sweep of 9.86 (whether it is still rerun, 9.80 having been ruled, is open); owed on Fable: the search for a later description of the 1991 test of type III, Europe PMC asked again for Jiang et al. 2013, and the sweep of rows curated before the analogy rule, which does not hold the v5 rebuild; owed on Opus (CLAUDE.md, \"Models\"): the quotations taken from Consensus texts marked and checked against a second rendering, and those articles' licences verified; from the owner: the copies of Sunahara et al. 1996, Tang and Gilman 1991 and Jiang et al. 2013, B13 and the 7 December record's other questions; Option A is counted under 9.81",
-   "row_sha256": "3beffabc217179bb5b9e7fea2eb22a6fb5297b686aec8da1fc43297c4511bedc",
-   "checked": "2026-12-08"
+   "reason": "ruled 8 November and 7 December 2026; ruled 8 December 2026 on Fable's answers to the cyclase record's questions (sheet No. 2 and Nos. 58 to 65; docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md): the v5 rebuild does not wait for them, no edge into ADCY4 (no choosing genes by analogy, a general rule in CLAUDE.md) or ADCY7, the ADCY3 rows held, the Consensus tool by option (b) read by the article's licence, which Crossref's entry for the version of record or of unspecified version, once in force, verifies alone (CLAUDE.md, \"A licence is verified\"); owed by a session: the branch's landing with three more G beta gamma edges re-signed and, where it takes them without new code, the changes of sheet Nos. 58, 60 and 64 (else the next build); the batched rebuild, then the sign sweep of 9.86 (whether it is still rerun, 9.80 having been ruled, is open); owed on Fable: the search for a later description of the 1991 test of type III, Europe PMC asked again for Jiang et al. 2013, and the sweep of rows curated before the analogy rule, which does not hold the v5 rebuild; owed on Opus (CLAUDE.md, \"Models\"): the quotations taken from Consensus texts marked and checked against a second rendering, and those articles' licences verified; from the owner: the copies of Sunahara et al. 1996, Tang and Gilman 1991 and Jiang et al. 2013, the 7 December record's other questions (B13 ruled 8 December 2026: a description only, nothing built); Option A is counted under 9.81",
+   "row_sha256": "e1c1a5c3edb636f758efe6d30ca6d1a4cf5cedfb7a03e97889206eefa9a7a43d",
+   "checked": "2026-12-09"
   },
   "9.98": {
    "class": "owner",
@@ -663,9 +663,9 @@
   },
   "9.132": {
    "class": "session",
-   "reason": "the nineteen [P n] values, the records the row lists and the rebuild, which a session owes; item 37's [R n] rules are all settled ([R 2], [R 3], [R 4] and [R 6] ruled 3 December 2026, [R 8] ruled 6 December 2026); the ChEMBL identifier-cache repair the row listed as owed was built 20 November 2026 (corrected 5 December 2026)",
-   "row_sha256": "b27142456e288051fb672e6286aad1db896fa0cca21fc5621b6b7fb5d22db1a8",
-   "checked": "2026-12-06"
+   "reason": "the nineteen [P n] values, the records the row lists and the rebuild, which a session owes (the dry run once the rest of item 37 is built, answered 6 December 2026); item 37's [R n] rules are all settled ([R 2], [R 3], [R 4] and [R 6] ruled 3 December 2026, [R 8] ruled 6 December 2026); the ChEMBL identifier-cache repair the row listed as owed was built 20 November 2026 (corrected 5 December 2026); not answered: the tolerance of the label-sensitivity rank, asked 6 December 2026",
+   "row_sha256": "fcd35814a64feff6b8f829f2786ff1acff06f60bda36b77ce75a71bb22d98c74",
+   "checked": "2026-12-09"
   },
   "9.134": {
    "class": "session",
@@ -711,9 +711,9 @@
   },
   "9.151": {
    "class": "owner",
-   "reason": "step (3): chloride ruled 5 December 2026 (option A); methylcobalamin's node and reaction restored, the ceramide rows confirmed and step (3)'s count taken on the rebuild's graph, ruled 7 December 2026; ruled 8 December 2026: MAR11311 takes no genes, of the removed reactions the rebuild waits on group 1 only, Fable's recommendations on sheet Nos. 5 to 36 accepted, MAR08441 and MAR06793 adopted and the reading at sheet No. 78 confirmed, so the builds and checks they call for are owed by a session before the rebuild; waiting on the owner, not holding the rebuild: the Golgi pair (Nos. 72 to 77), the group 2 and 3 removals (Nos. 37 to 57), how removed reactions are counted, the nine proposed rows and the unread GitHub pages",
-   "row_sha256": "8bdaa111da62cbe26199b395550c4333ac842df55a8078c57f0bcf5736a7a845",
-   "checked": "2026-12-08"
+   "reason": "step (3): chloride ruled 5 December 2026 (option A); methylcobalamin's node and reaction restored, the ceramide rows confirmed and step (3)'s count taken on the rebuild's graph, ruled 7 December 2026; ruled 8 December 2026: MAR11311 takes no genes, of the removed reactions the rebuild waits on group 1 only, Fable's recommendations on sheet Nos. 5 to 36 accepted, MAR08441 and MAR06793 adopted and the reading at sheet No. 78 confirmed, so the builds and checks they call for are owed by a session before the rebuild; also ruled 8 December 2026: the nine proposed rows (GPX1, GPX2 or GPX4; MAR01389 held out; the other six curated on Fable), and each removed reaction counted only once adjudicated; waiting on the owner, not holding the rebuild: the Golgi pair (Nos. 72 to 77), the group 2 and 3 removals (Nos. 37 to 57), the GPX record's questions (Nos. 80 to 82 and 177) and the unread GitHub pages",
+   "row_sha256": "62d62ec400caa93ca219157d35eba8318892796fa05ea69f59346fd31de70d8a",
+   "checked": "2026-12-09"
   },
   "9.152": {
    "class": "session",
@@ -798,6 +798,24 @@
    "reason": "ruled 7 December 2026; built on item37b-ready, on main when that branch lands; the justification's counts reworded on 8 December 2026 (recounted on Opus) checked on Fable on 8 December 2026 (docs/records/2026-12/decision_9166_recount_check_2026-12-08.md: every figure reproduced, two points found inexact); open for the owner: which wording goes into the row, and gene nodes that GTEx holds under an older symbol (the record's questions 1 and 2)",
    "row_sha256": "a2273dd283759de77b777c9a062fdab9571b13b65c231dd0dbb129638beefae6",
    "checked": "2026-12-08"
+  },
+  "9.167": {
+   "class": "owner",
+   "reason": "ruled 9 December 2026, not built; the owner's: BRENDA's release 2026.1 for the Km extraction (the owner's copy, or the owner accepting BRENDA's licence again, 9.88), what a node's headroom does and so whether 37f (4) stays, the class for a median Km, whether an edge with no sourced S0 takes a group value or stays linear, which nodes (2)'s integrator nodes are and whether the acceptance covers the loop gain reaching one, and whether the plan and (2) need an amendment of 37f; owed by a session: the Km extraction once the release is here, its mapping to edges, resting concentrations per node, and whether a class median predicts Km and which edges are single binding steps (Fable passes)",
+   "row_sha256": "21f094a266cf092147510a42b0780e0cea8344431cb58fbc2c4f3bc096fbf2ee",
+   "checked": "2026-12-09"
+  },
+  "9.168": {
+   "class": "owner",
+   "reason": "raised by the owner 9 December 2026, not ruled; the owner's: whether 37f (1) and item 42 (1) are amended, the grouping and the smallest group, whether \"no learned per edge\" reaches the values ruled before, whether a bound from a value's definition counts under 37g, and the rule for a level with no steady state; then a Fable pass row by row, each row of the operator table decided after its question",
+   "row_sha256": "0e0e7c33edc28e7677810c21618b1ef07bd5abbb57354b2be452ec87a92a30f9",
+   "checked": "2026-12-09"
+  },
+  "9.169": {
+   "class": "owner",
+   "reason": "ruled 7 and 8 December 2026 and built on a branch not yet on main; the owner's: whether its landing goes ahead, and whether the rewiring control recomputes a reaction's brain-expression value and flag",
+   "row_sha256": "ab524888148573f382c1399d799df8c8ab0c8d2d15a9e136714e9f64accdb704",
+   "checked": "2026-12-09"
   }
  }
 }

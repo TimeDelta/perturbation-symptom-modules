@@ -104,6 +104,12 @@ Item 13 (co-prescription in FAERS) stays parked by the owner's ruling and is not
 
 Tagged 2026-10-22.
 
+*Added 9 December 2026*: this rank is the "measured sensitivity rank" that amendment item 37 of
+`docs/preregistration.md` owes after its dry run (decision 9.132); the owner, 6 December 2026, of that phrase: "was
+referring to item 1's label sensitivity but both would be nice", the other being the rank of the predictions'
+sensitivities to the parameters, wanted and not owed. The 3,795 below is decision 9.72's count of 17 October 2026, so
+the rank is taken with the count of sign-disputed edges on the graph it is measured on (CLAUDE.md, Modelling).
+
 **The idea.** Build the matrix of first-order sensitivities of each labeled outcome node to each of the 3,795
 sign-disputed edges (the count of decision 9.72, measured 17 October 2026), one adjoint solve per labeled outcome
 against a cached factorization of (I - A). Its numerical rank, with tolerance set by label noise, upper-bounds how
