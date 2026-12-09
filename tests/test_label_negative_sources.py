@@ -344,10 +344,10 @@ def test_gene_seed_of_perturbation_id_follows_the_assemblers_alleles():
 
 
 def test_a_perturbation_without_a_label_grade_positive_enters_with_its_evidenced_negatives_alone(tmp_path: Path):
-    """Decision 9.92, ruled by the owner on 7 December 2026 ("Yes. It is added with its negatives alone"), built
-    on 9 December 2026. Until then the loader placed an evidenced negative only on a perturbation with a positive of a
-    label grade, so every perturbation below but GENEA was left out and its negatives were counted as placed nowhere;
-    this test fails there.
+    """Decision 9.92, ruled by the owner on 7 December 2026 (option (b), "Yes. It is added with its negatives alone":
+    "D36 option b"), built on 9 December 2026. Until then the loader placed an evidenced negative only on a perturbation
+    with a positive of a label grade, so every perturbation named below was left out and its negatives were counted as
+    placed nowhere; this test fails there.
 
     GENEB has a grade C record only, GENEE a record with no positive report, GENEC no record at all, and the allele
     GENED|gain_of_function no record while its gene's loss of function has one. GENEZ is not a gene of the graph,
@@ -407,7 +407,8 @@ def test_a_perturbation_without_a_label_grade_positive_enters_with_its_evidenced
     assert summary["of_them_seeded_from_a_graph_gene_node"] == ["GENEC", "GENED|gain_of_function"]
     assert summary["perturbations_with_evidenced_negatives_not_entered"] == {
         "compound_not_in_the_evidence_table": ["CID100132804"], "allele_without_a_record_not_seeded_here": ["HTT|CAG_repeat_expansion"], "gene_not_in_the_graph": ["GENEZ"]}
-    # GENEZ, the neomorph and pitavastatin's two rows (its trials name depressed mood and insomnia) are placed nowhere
+    # GENEZ, the neomorph and pitavastatin's two rows (the statin table's rows for it, depressed mood and insomnia, entered by class
+    # extrapolation) are placed nowhere
     assert summary["evidenced_negative_rows_whose_pair_is_not_in_the_table"] == 4
     before = load_experiment_data(graph_directory, evidence_directory, label_selection=path, symptoms=symptoms, group_by="disease_cluster",
                                   enter_with_evidenced_negatives_alone=False)
