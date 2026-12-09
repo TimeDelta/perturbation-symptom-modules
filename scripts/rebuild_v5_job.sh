@@ -3,9 +3,6 @@
 #
 #   1. graphs        bash scripts/rebuild_data_layer.sh graphs: the shared steps, the base graph through the split
 #                    graph on the committed BRENDA table, the v3 and v4 tables and drug graphs
-#   then             bash scripts/take_item37b_counts.sh: item 37b's before-and-after counts on the graphs stage 1
-#                    built, before stage 3 deletes them (added 9 December 2026; below). It is a step, not a numbered
-#                    stage, and it gates nothing: a skip or a failure is logged and the job goes on to stage 2
 #   2. brenda        bash scripts/rebuild_data_layer.sh brenda: regenerates configs/brenda_metabolite_enzyme_regulation.csv
 #                    from the split graph stage 1 built (decision 9.88)
 #   3. delete        deletes the graphs built on the old table, the per-node tables of those graphs and the two
@@ -13,6 +10,9 @@
 #   4. graphs again  the graphs stage on the regenerated table
 #   5. descriptors   bash scripts/rebuild_data_layer.sh descriptors: node descriptors and cell-class weights
 #   6. fine          bash scripts/rebuild_data_layer.sh fine: the v5 tables on the fine constructs, once
+#   then             bash scripts/take_item37b_counts.sh: item 37b's counts on the seven graphs the job built, each
+#                    counted alone (added 9 December 2026; below). It is a step, not a numbered stage, and it gates
+#                    nothing: a failure is logged and the job writes its done marker all the same
 #
 # Why stage 3 deletes unconditionally. The brenda stage prints what to delete only when the table's content changed, but
 # experiments/map_brenda_regulation_to_graph.py writes the table on every run, so its modification time is always newer
@@ -35,53 +35,42 @@
 # marker, and a person decides. Stage 3 has its own marker, written once the deletion is done, so a relaunch never
 # deletes again once stage 4 has started.
 #
-# The counts of item 37b, between stage 1 and stage 3 (the owner, 7 December 2026, choosing "option a" for which graphs
-# item 37b's "before" build is compared with). Item 37b's before-and-after counts (`[P 2]` of docs/preregistration.md:
-# the gene nodes whose brain_expressed flag changes, the pores and catalysts, and the mechanism targets moving from a
-# plasma to a brain site, as experiments/compare_expression_rebuild.py takes them) compare a build of the code before
-# 37b with one after it. This job's final graphs would mix 37b with the BRENDA regeneration, because stage 3 deletes
-# the graphs stage 1 built on the committed table and stage 4 builds them again on the regenerated one; its stage-1
-# graphs, like the before build's, are built on the committed table. So right after stage 1, whether stage 1 ran or was
-# skipped, the job runs scripts/take_item37b_counts.sh on the six graphs stage 1 builds, with the before build as its
-# before and data/processed as its after. It writes runs/rebuild/v5/counts_37b/ (a record per graph and summary.tsv),
-# logs to runs/rebuild/v5/1b_counts_37b.log, and writes the marker runs/rebuild/v5/1b_counts_37b.done once every
-# graph is compared. It does not run once that marker exists, nor once stage 3's marker exists, the graphs it compares
-# being gone then; delete its marker to take the counts again before stage 3.
+# The counts of item 37b, after the last stage. Item 37b's counts (`[P 2]` of docs/preregistration.md) are taken on the
+# graphs this job built, with no "before" build: once stage 6 has ended, whether it ran or was skipped, the job runs
+# scripts/take_item37b_counts.sh on data/processed, which counts each of the seven graphs of graphs_on_the_old_table
+# below alone, with experiments/compare_expression_rebuild.py --graph: the six that stage 4 builds on the regenerated
+# BRENDA table and the v5 compound graph, graph_full_neuronal_split_binders_drugs_v5, which stage 6 builds. Each count
+# gives the gene nodes by their brain_expressed value (expressed, not expressed, unknown), the pores and the catalysts
+# the graph holds, and each drug's mechanism targets at a brain site against a plasma site, the last on the four
+# compound graphs, which hold drug entry nodes. The counts do not isolate 37b's change: they count what the final graphs
+# hold. The step writes runs/rebuild/v5/counts_37b/ (a record per graph and summary.tsv), logs to
+# runs/rebuild/v5/counts_37b.log, and writes the marker runs/rebuild/v5/counts_37b.done once every graph is counted.
+# It does not run once that marker exists; delete the marker to take the counts again. The step was written on
+# 7 December 2026 to compare a build of main from before 37b with this job's stage-1 graphs, right after stage 1 and
+# before stage 3 deleted them (the owner, 7 December 2026: "option a"), and was reworked on 9 December 2026, before it
+# reached main, to count the final graphs alone, and the job has taken no argument since.
 #
-# The before build is the job's first argument, else the environment variable BEFORE_37B_BUILD_DIR: a directory laid
-# out as data/processed is, holding the graphs of a build of the code before 37b (by the option chosen, the graphs and
-# fine stages of scripts/rebuild_data_layer.sh, run where they write a data/processed other than this one). Register
-# the job with the argument: the harness relaunches a job from its command line alone (scripts/resume_jobs.sh), so a
-# variable set in the session that registered it is gone at the first relaunch. With neither, with a path that is not a
-# directory, or with this job's own data/processed, the step logs that it skipped and the job goes on; the counts can
-# then not be taken from this job's stage-1 graphs, since stage 3 deletes them.
-#
-# Why a skip or a failure does not stop the job. The counts disclose what 37b changed, for the owner to read; nothing
+# Why a failure does not stop the job. The counts disclose what the final graphs hold, for the owner to read; nothing
 # waits on them (item 37b: "the code is committable before them"), and no registered rule makes them a gate of the
-# rebuild. So a failed count is logged, on the job's output and in the step's log, and the job goes on to stage 2; a
-# relaunch before stage 3 tries again.
-#
-# What the step cannot count. The question put to the owner said the third count, the mechanism targets moving from a
-# plasma to a brain site, reads the v5 compound graph, graph_full_neuronal_split_binders_drugs_v5. The fine stage builds
-# that graph, and this job runs the fine stage as stage 6, after stage 3, so among the job's stage-1 graphs it does not
-# exist: the third count on the v5 compound graph cannot be taken on stage-1 outputs, which the option chosen assumed it
-# could. The step gives the third count on the three compound graphs stage 1 does build (on the v3 table, the v4 table,
-# and the v4 table with clearance edges), each record named by its graph, and summary.tsv carries a not_taken row for
-# the v5 graph. How the v5 count is taken is left to the owner; the stage order of this job is unchanged.
+# rebuild. So a failed count is logged, on the job's output and in the step's log, and the job writes its done marker
+# all the same. The harness does not relaunch a done job, so the counts are taken again by running the job again, which
+# skips every stage by its marker and runs the step, whose marker is missing.
 #
 # Markers. Each stage writes runs/rebuild/v5/<n>_<stage>.done when it ends with status 0 and logs to
 # runs/rebuild/v5/<n>_<stage>.log; a stage whose marker exists is skipped, so a relaunch continues where the job stopped
 # (each stage of scripts/rebuild_data_layer.sh also skips a step whose output exists). The job writes
-# runs/jobs/rebuild_v5.done when every stage is done, and runs/jobs/rebuild_v5.failed, naming the stage and its exit
-# status, when one fails; the harness never relaunches a failed job. Both are removed when the job starts, so that a
-# marker an earlier run left never stands for this one: docs/job_harness.md counts a registered job as active only while
-# it is running or unfinished with neither marker. runs/ is not in git. The count step between stages 1 and 2 has its
-# own marker, runs/rebuild/v5/1b_counts_37b.done, written only when it took every count; a skip or a failure writes none
-# and stops nothing, so the job's markers do not depend on it.
+# runs/jobs/rebuild_v5.done when every stage is done and the count step has ended, and runs/jobs/rebuild_v5.failed,
+# naming the stage and its exit status, when one fails; the harness never relaunches a failed job. Both are removed
+# when the job starts, so that a marker an earlier run left never stands for this one: docs/job_harness.md counts a
+# registered job as active only while it is running or unfinished with neither marker. runs/ is not in git. The count
+# step after stage 6 has its own marker, runs/rebuild/v5/counts_37b.done, written only when it counted every graph; a
+# failure writes none and stops nothing, and the job writes runs/jobs/rebuild_v5.done after the step whatever its
+# result, so the job's markers do not depend on it. A stage that fails ends the job before the step, which then takes no
+# count.
 #
-# DRY_RUN=1 bash scripts/rebuild_v5_job.sh [BEFORE_BUILD_DIR] prints the stages in order, each with its command, its
-# marker and whether it would run or be skipped, and the count step after stage 1 with the before build it would read
-# or the reason it would skip, and runs nothing, creates nothing and deletes nothing.
+# DRY_RUN=1 bash scripts/rebuild_v5_job.sh prints the stages in order, each with its command, its marker and whether it
+# would run or be skipped, then the count step with its command, its marker and whether it would run, and runs nothing,
+# creates nothing and deletes nothing.
 #
 # What the stages query, for the owner to read before the go-ahead. First, the fetches every stage shares. Each stage
 # of scripts/rebuild_data_layer.sh begins with scripts/fetch_raw_sources.sh, which downloads the pinned files of
@@ -98,7 +87,7 @@
 # mechanistic_pathway_learning.evidence.gene_identifier_map (HGNC). The graphs stage (stage 1; stage 4 finds its
 # marker) and the fine stage (stage 6) each run experiments/fetch_icite_species.py (NIH iCite) once, and the
 # descriptors stage (stage 5) runs scripts/fetch_raw_sources.sh --with-cellxgene, which adds the CELLxGENE brain atlas
-# files (9.63 GB). The count step after stage 1 queries nothing: it reads the two builds' files on the disk.
+# files (9.63 GB). The count step after stage 6 queries nothing: it reads the graphs on the disk.
 #
 # Then the queries this wiring bears on. ClinicalTrials.gov's /api/v2/studies, which the site's robots file disallows
 # for every reader; the owner allowed the trial fetchers' queries of /api/ on 6 December 2026, with the go-ahead to
@@ -139,26 +128,16 @@
 # scripts/resume_jobs.sh and start it once the held branches of docs/drafts/v5_blockers_for_the_owner_2026-12-06.md
 # (section 1, item 2) have landed; the harness's own check-ins still wait for the owner before a next stage ("starting
 # no next stage without the owner's go-ahead in their own message", docs/job_harness.md). The registration is one
-# simple command, as the harness requires, with the before build of item 37b's counts as its argument (an absolute path
-# with no space or quote in it, so that the command stays one simple command):
-#   bash scripts/resume_jobs.sh --register rebuild_v5 "bash scripts/rebuild_v5_job.sh BEFORE_BUILD_DIR" \
+# simple command, as the harness requires, with no argument:
+#   bash scripts/resume_jobs.sh --register rebuild_v5 "bash scripts/rebuild_v5_job.sh" \
 #     runs/jobs/rebuild_v5.done runs/jobs/rebuild_v5.failed \
-#     "v5 rebuild: graphs, item 37b counts, brenda, delete, graphs, descriptors, fine"
-# Registered without the argument, the job runs every stage and the count step skips. The session that registers it
-# enables the check-in routines bound to itself (docs/job_harness.md). Commit the code it runs before starting it, and
-# never edit this script, scripts/take_item37b_counts.sh or scripts/rebuild_data_layer.sh while it runs (CLAUDE.md,
-# Jobs).
+#     "v5 rebuild: graphs, brenda, delete, graphs, descriptors, fine, item 37b counts"
+# The job refuses an argument and writes its failed marker saying so, so that a registration with an argument (such as
+# the before build the count step read before 9 December 2026) stops at once and is not relaunched at every check-in.
+# The session that registers it enables the check-in routines bound to itself (docs/job_harness.md). Commit the code it
+# runs before starting it, and never edit this script, scripts/take_item37b_counts.sh or scripts/rebuild_data_layer.sh
+# while it runs (CLAUDE.md, Jobs).
 set -uo pipefail
-# The before build of item 37b's counts (header, "The before build"): the first argument, else BEFORE_37B_BUILD_DIR,
-# made absolute before the script moves to the repository root, so that a relative path is read where it was given
-before_37b_build_dir="${1:-${BEFORE_37B_BUILD_DIR:-}}"
-if [ -n "$before_37b_build_dir" ]; then
-  if [ -d "$before_37b_build_dir" ]; then
-    before_37b_build_dir="$(cd "$before_37b_build_dir" && pwd -P)"
-  else
-    case "$before_37b_build_dir" in /*) ;; *) before_37b_build_dir="$PWD/$before_37b_build_dir" ;; esac
-  fi
-fi
 repository_root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$repository_root"
 
@@ -168,8 +147,21 @@ done_marker="runs/jobs/rebuild_v5.done"
 failed_marker="runs/jobs/rebuild_v5.failed"
 processed="data/processed"
 
+# The job takes no argument (header, "The counts of item 37b" and the registration): one is refused, and outside a dry
+# run the failed marker says why, so that the harness does not relaunch the job at every check-in
+if [ "$#" -gt 0 ]; then
+  echo "FAILED   scripts/rebuild_v5_job.sh takes no argument (given: $*); register it as \"bash scripts/rebuild_v5_job.sh\"" >&2
+  if [ "$dry_run" != "1" ]; then
+    mkdir -p runs/jobs
+    printf 'refused at %s: the job takes no argument (given: %s); nothing was run\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" > "$failed_marker"
+  fi
+  exit 64
+fi
+
 # The graphs the brenda stage lists for deletion when its table changes; delete_the_graphs_on_the_old_table also
-# deletes the per-node tables and the two expression tables the list names (expression_tables_on_the_old_table)
+# deletes the per-node tables and the two expression tables the list names (expression_tables_on_the_old_table). Stages 4
+# and 6 build the seven graphs again, and the count step after stage 6 counts them (the default list of
+# scripts/take_item37b_counts.sh, held to this one by tests/test_rebuild_v5_job_item37b_counts.py)
 graphs_on_the_old_table=(
   "$processed/graph_full_neuronal"
   "$processed/graph_full_neuronal_split"
@@ -201,60 +193,29 @@ stages=(
   "fine|bash scripts/rebuild_data_layer.sh fine"
 )
 
-# Item 37b's counts, the step after stage 1 (header, "The counts of item 37b"): its output, log and marker, and the
-# marker of the delete stage (stage 3), after which the graphs it compares are gone
+# Item 37b's counts, the step after stage 6 (header, "The counts of item 37b"): its output, log and marker
 counts_37b_directory="$stage_directory/counts_37b"
-counts_37b_log="$stage_directory/1b_counts_37b.log"
-counts_37b_marker="$stage_directory/1b_counts_37b.done"
-delete_marker=""
-number=0
-for entry in "${stages[@]}"; do
-  number=$((number + 1))
-  if [ "${entry%%|*}" = "delete" ]; then delete_marker="$stage_directory/${number}_delete.done"; fi
-done
+counts_37b_log="$stage_directory/counts_37b.log"
+counts_37b_marker="$stage_directory/counts_37b.done"
+counts_37b_command="bash scripts/take_item37b_counts.sh $processed $counts_37b_directory"
 
-# Why the count step would not run now, printed; nothing when it would run
-reason_the_37b_counts_are_skipped() {
-  if [ -e "$counts_37b_marker" ]; then
-    echo "$counts_37b_marker exists"
-  elif [ -e "$delete_marker" ]; then
-    echo "stage 3 has deleted the graphs it compares ($delete_marker exists)"
-  elif [ -z "$before_37b_build_dir" ]; then
-    echo "no before build was given, neither as the job's first argument nor as BEFORE_37B_BUILD_DIR"
-  elif [ ! -d "$before_37b_build_dir" ]; then
-    echo "the before build $before_37b_build_dir is not a directory"
-  elif [ -d "$processed" ] && [ "$before_37b_build_dir" = "$(cd "$processed" && pwd -P)" ]; then
-    echo "the before build $before_37b_build_dir is this job's own $processed"
-  fi
-}
-
-# The count step. It never stops the job: the counts disclose 37b's effect and gate nothing (header, "Why a skip or a
-# failure does not stop the job"), so a skip or a failure is logged and the function returns 0 either way
+# The count step. It never stops the job: the counts gate nothing (header, "Why a failure does not stop the job"), so a
+# failure is logged and the function returns 0 either way
 take_the_item37b_counts() {
-  local reason status
-  reason="$(reason_the_37b_counts_are_skipped)"
-  if [ -n "$reason" ]; then
-    echo "skipped  item 37b counts: $reason"
-    if [ ! -e "$counts_37b_marker" ] && [ ! -e "$delete_marker" ]; then
-      echo "skipped at $(date -u +%Y-%m-%dT%H:%M:%SZ): $reason" >> "$counts_37b_log"
-    fi
+  local status
+  if [ -e "$counts_37b_marker" ]; then
+    echo "skipped  item 37b counts: $counts_37b_marker exists"
     return 0
   fi
-  echo "running  item 37b counts: bash scripts/take_item37b_counts.sh $before_37b_build_dir $processed $counts_37b_directory; log $counts_37b_log"
-  bash scripts/take_item37b_counts.sh "$before_37b_build_dir" "$processed" "$counts_37b_directory" > "$counts_37b_log" 2>&1
+  echo "running  item 37b counts: $counts_37b_command; log $counts_37b_log"
+  bash scripts/take_item37b_counts.sh "$processed" "$counts_37b_directory" > "$counts_37b_log" 2>&1
   status=$?
-  case "$status" in
-    0)
-      date -u +%Y-%m-%dT%H:%M:%SZ > "$counts_37b_marker"
-      echo "done     item 37b counts: $counts_37b_directory/summary.tsv"
-      ;;
-    2)
-      echo "skipped  item 37b counts: $(tail -n 1 "$counts_37b_log")"
-      ;;
-    *)
-      echo "FAILED   item 37b counts, exit $status; the job goes on, since the counts gate nothing; see $counts_37b_log" >&2
-      ;;
-  esac
+  if [ "$status" -eq 0 ]; then
+    date -u +%Y-%m-%dT%H:%M:%SZ > "$counts_37b_marker"
+    echo "done     item 37b counts: $counts_37b_directory/summary.tsv"
+  else
+    echo "FAILED   item 37b counts, exit $status; the job still writes its done marker, since the counts gate nothing; see $counts_37b_log" >&2
+  fi
   return 0
 }
 
@@ -274,14 +235,12 @@ if [ "$dry_run" = "1" ]; then
       echo "                $processed/node_descriptors/full_neuronal_* $processed/cell_class_weights/full_neuronal_*"
       echo "                ${expression_tables_on_the_old_table[*]}"
     fi
-    if [ "$name" = "graphs" ]; then
-      reason="$(reason_the_37b_counts_are_skipped)"
-      if [ -n "$reason" ]; then state="would be SKIPPED ($reason)"; else state="would run, before build $before_37b_build_dir"; fi
-      echo "  then item 37b counts: bash scripts/take_item37b_counts.sh BEFORE_BUILD_DIR $processed $counts_37b_directory"
-      echo "       marker $counts_37b_marker, log $counts_37b_log: $state; a skip or a failure stops nothing"
-    fi
   done
-  echo "  then: $done_marker when every stage is done, or $failed_marker naming the stage that failed"
+  if [ -e "$counts_37b_marker" ]; then state="would be SKIPPED (marker exists)"; else state="would run"; fi
+  echo "  then item 37b counts: $counts_37b_command"
+  echo "       marker $counts_37b_marker, log $counts_37b_log: $state; a failure stops nothing"
+  echo "       counts: ${graphs_on_the_old_table[*]}"
+  echo "  then: $done_marker once every stage is done and the count step has ended, or $failed_marker naming the stage that failed"
   exit 0
 fi
 
@@ -308,8 +267,8 @@ for entry in "${stages[@]}"; do
     fi
     date -u +%Y-%m-%dT%H:%M:%SZ > "$marker"
   fi
-  # item 37b's counts, on the graphs stage 1 built (or found built), before stage 3 deletes them
-  if [ "$name" = "graphs" ]; then take_the_item37b_counts; fi
 done
+# item 37b's counts, on the graphs the stages built (or found built); the done marker does not wait on their result
+take_the_item37b_counts
 date -u +%Y-%m-%dT%H:%M:%SZ > "$done_marker"
 echo "done: every stage of the v5 rebuild"
