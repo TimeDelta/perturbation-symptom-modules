@@ -430,8 +430,8 @@ NEGATIVES_ONLY_NOT_ENTERED = ("compound_not_in_the_evidence_table", "allele_with
 def perturbations_with_evidenced_negatives_alone(selection: pd.DataFrame, records: pd.DataFrame, in_the_table: set[str], columns: set[str],
                                                  nodes: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, list[str]]]:
     """The perturbations that enter the perturbation set with their evidenced negatives alone (decision 9.92; the owner,
-    7 December 2026, asked whether the evidenced negatives of a perturbation with no label-grade positive are used:
-    "D36 option b", "Yes. It is added with its negatives alone").
+    7 December 2026, asked whether the evidenced negatives of a perturbation with no label-grade positive are used,
+    with option (b) "Yes. It is added with its negatives alone": "D36 option b").
 
     A candidate is the perturbation of a counts_as_negative row of selection that names its evidenced_negative_source,
     whose symptom is one of columns and which is not in_the_table (the perturbations with a positive of a label grade,
@@ -586,11 +586,11 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
     evidenced_negative_source (decision 9.92: Phenopacket Store exclusions, the statin-placebo meta-analysis) may also
     land on an unlabelled pair: the pair stays outcome 0 and labelled and is marked in evidenced_negative and
     evidenced_negative_source. Such a row also brings in a perturbation with no positive of a label grade among the
-    loaded symptoms (decision 9.92, ruled by the owner on 7 December 2026: "Yes. It is added with its negatives alone";
-    a counts_as_negative row naming no source, or one on a symptom that is not a column, brings nothing in): the
-    perturbation enters the perturbation set with its evidenced negatives as its only labels, a pair whose only
-    evidence is grade C masked by the selection's masks_a_negative rows as on any perturbation and every other pair of
-    it unlabelled.
+    loaded symptoms (decision 9.92, ruled by the owner on 7 December 2026, choosing option (b), "Yes. It is added with
+    its negatives alone": "D36 option b"; a counts_as_negative row naming no source, or one on a symptom that is not a
+    column, brings nothing in): the perturbation enters the perturbation set with its evidenced negatives as its only
+    labels, a pair whose only evidence is grade C masked by the selection's masks_a_negative rows as on any perturbation
+    and every other pair of it unlabelled.
     perturbations_with_evidenced_negatives_alone says from what such a perturbation is seeded and grouped, and what
     stays out: a compound the evidence table does not hold, since only the admission rules put a compound there. The
     summary lists the perturbations entered (perturbations_entered_with_evidenced_negatives_alone) and those left out by
