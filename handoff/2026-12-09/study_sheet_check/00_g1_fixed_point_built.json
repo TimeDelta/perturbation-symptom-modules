@@ -1,0 +1,127 @@
+{
+ "group": "g1_fixed_point_built",
+ "doc_revision_read": 271,
+ "entries": [
+  {
+   "id": "d282955a-f81a",
+   "verdict": "holds",
+   "what_changed": "Row 9.81 gained \"(of (a), item 37f's root-finder is built, decision 9.157, on main since 8 December 2026)\" and a 9 December pointer to 9.167. linear_response_encoder.py and root_finder.py changed in comments only (the contraction is now scoped to graphs without entry nodes, the mean aggregator and every normalisation but spectral, and to the states the solve visits under a cone normalisation), plus the 9.80 (a) switch secondary_coupling_gain, whose default \"free\" changes no run.",
+   "reason": "Stage 4 says \"Undamped update to a fixed point by a root-finder, forward-cone divisor\" and \"After the loop: limiting-step bottleneck, pH weight\". The code at HEAD matches: damping defaults to 1.0, the registered normalisation is forward_cone, the root-finder is built, and no nonlinearity is inside the loop. The stage claims no contraction or uniqueness, so the corrected comments do not touch it. 9.167 (saturation on the edge) is ruled but not built. This diagram is the built one, and its decided partner 64d7b2e6-81e2 carries the design.",
+   "edits": []
+  },
+  {
+   "id": "081c3c6e-6907",
+   "verdict": "holds",
+   "what_changed": "The same file changes as above (comments, and the 9.80 (a) switch defaulting to \"free\"). Row 9.81 also changed as above. Row 9.76 now records that the regional-bulk factor question was deferred on 8 December 2026 and that the first 37b build runs without the factor.",
+   "reason": "The loop box still matches the code at HEAD. Its settle line \"|F(h) \u2212 h| \u2264 1e-12\u00b7|h| + 1e-12, F one round\" is the residual test, which is what the corrected comments say the test reads. Anderson mixing has a cap of 60 (DEFAULT_MAX_PROPAGATION_STEPS) and the fallback a cap of 300 (DEFAULT_MAX_RELAXATION_STEPS); the solve runs in float64 and has no damping. The entry-edge line (sign \u00d7 weight \u00d7 sigmoid(entry gain) \u00d7 h, no divisor) matches the module docstring. The relation-gain box (0.9\u00b7sigmoid if signed, 0.9\u00b7tanh for binds) still describes the default, because the 9.80 (a) cap applies only under \"capped_by_primary\". The diagram makes no uniqueness or contraction claim. Nothing it draws depends on the 9.76 deferral.",
+   "edits": [],
+   "registry_add": {
+    "decisions": [
+     "9.80",
+     "9.170"
+    ]
+   },
+   "note_for_owner": "The registry gains 9.80 because the relation-gain box draws the coupling gains that 9.80 (a) can cap behind a switch. It gains 9.170 because the diagram draws which parameters are learned (\"learns: logits [R, C]\", W, G, g, s, width). 9.170 rules that the base physiology graph holds no logits, so this built diagram will change when 9.170 is built."
+  },
+  {
+   "id": "14499161-f021",
+   "verdict": "edit",
+   "what_changed": "The same file comment changes and the same row 9.81 change. The corrected comments stress that the settle test reads the one-round residual, not the distance to the fixed point and not stability. The distance bound is (rtol\u00b7M + atol)/(1 \u2212 0.9).",
+   "reason": "Lines l3 and l4 read \"Gains are capped at 0.9 and each row of shares sums to at most 1, so the map / contracts to one fixed point; a root-finder finds it from rest, every node within 1e-12\u00b7|h| + 1e-12.\" The contraction claim is true for this toy. A knockout uses no entry edge, because unseeded entry nodes are held at zero, and the toy's shares sum to at most 1 (under forward_cone, on the states the solve visits). \"every node within 1e-12\u00b7|h| + 1e-12\" reads as each node's distance from the fixed point, which is false. The built test (item 42 (3)) bounds |F(h) \u2212 h| at each node by that amount, and the distance bound is (1e-12\u00b7M + 1e-12)/(1 \u2212 0.9). The edit states the test as built and moves \"contracts to one fixed point;\" up to l3 so that both lines fit. Estimated widths at 12.5 px in Inter are an end x of about 655 for l3 and 635 for l4 against the 736 edge (DejaVu: 700 and 684). The chart starts lower, at y 766. The decided block is unchanged: it contradicts no ruled decision, 9.167 included.",
+   "edits": [
+    {
+     "old": "sums to at most 1, so the map</text>",
+     "new": "sums to at most 1, so the map contracts to one fixed point;</text>",
+     "why": "Moves the end of the clause up a line so the corrected settle wording fits on l4 without running past the frame."
+    },
+    {
+     "old": "fill={quiet}>contracts to one fixed point; a root-finder finds it from rest, every node within 1e-12\u00b7|h| + 1e-12.</text>",
+     "new": "fill={quiet}>a root-finder finds it from rest, stopping when one round moves no node by more than 1e-12\u00b7|h| + 1e-12.</text>",
+     "why": "The settle test bounds the one-round residual |F(h) \u2212 h| \u2264 1e-12\u00b7|h| + 1e-12 at every node (item 42 (3); the corrected comments: the test \"reads the residual and not stability\"). It does not bound each node's distance from the fixed point, which is up to ten times larger."
+    }
+   ]
+  },
+  {
+   "id": "mtp7zsmsxgy.14749",
+   "verdict": "holds",
+   "what_changed": "Row 9.81 (the root-finder built under (a); a pointer to 9.167), and comments in linear_response_encoder.py.",
+   "reason": "\"settles, as built, through one linear operator\" makes no claim of uniqueness or contraction. The decided clause (\"the steady states of a saturating update solved from rest as the exposure rises, each symptom read at its highest logit\") still agrees with 37f and item 40 and does not conflict with 9.167, which places saturation on the edge. \"only stage 4 holds learned propagation\" stays true under 9.80 (a) and 9.170.",
+   "edits": []
+  },
+  {
+   "id": "mtp7zsmsxgy.20142",
+   "verdict": "holds",
+   "what_changed": "Row 9.81 (the root-finder built; a pointer to 9.167), and comments in linear_response_encoder.py, including the softmax_mixture note that its bound limits the output's size but does not make the round a contraction.",
+   "reason": "\"one linear loop\" and \"Everything that is not linear acts after the loop or in the head\" describe the default build (mean aggregator; softmax_mixture is an option the registered forward_cone refuses). The passage makes no uniqueness claim. The decided sentence (soft saturation, floor, headroom per node, bottleneck and pH ceiling inside the loop; clamp removed; item 40's readout) contradicts no ruled decision. 9.167 places saturation on the edge without withdrawing 37f's registered headroom, and leaves what a node's headroom does to the owner.",
+   "edits": [],
+   "registry_add": {
+    "decisions": [
+     "9.167",
+     "9.170"
+    ]
+   },
+   "note_for_owner": "The passage draws where saturation sits (\"move inside the loop\"), which 9.167 now places on the edge. It also draws which parameters are learned (\"four learned transforms ... input weights and relation gains\"), which 9.170 rules on for the physiology graph. Saying \"on the edge\" here would be new content, so it is not proposed as an edit."
+  },
+  {
+   "id": "mtp7zsmsxgy.31403",
+   "verdict": "holds",
+   "what_changed": "Row 9.81 and comments in linear_response_encoder.py.",
+   "reason": "\"every edge passes a signed share of its source to its target, over and over, until the whole field stops moving\" describes a knockout. A knockout uses no entry edge, so the contraction holds for it under the default build. \"until the whole field stops moving\" matches the residual settle test. The passage makes no uniqueness claim beyond the diagram, and it says the changes of 9.81 and 37f are at the diagram's foot.",
+   "edits": []
+  },
+  {
+   "id": "mtp7zsmsxgy.11532",
+   "verdict": "edit",
+   "what_changed": "The encoder module docstring, the \"Running to a fixed point\" comment and root_finder.py's Stability paragraph now scope the contraction. It holds by 0.9 in the max norm on a graph without entry nodes. Entry edges sit outside the normalisation, with a gain in (0, 1) the clamp does not bound. Where entry nodes receive no edge, the other nodes contract once the first round sets the entry nodes. Where an entry node receives an edge (sequesters from a carrier), it no longer follows. Under a cone normalisation it holds only on the states the solve visits. The settle test reads the residual, not stability. Row 9.81 also changed (the root-finder built).",
+   "reason": "\"Every relation gain satisfies |gain_r| \u2264 0.9 and every row of the summed absolute adjacency sums to at most 1, so the map is a contraction and the fixed point is unique\" is the unscoped claim this landing corrects in the code. The built encoder adds each entry edge outside S_r, with an unclamped gain, and graph/drug_entry_nodes.py builds a sequesters edge from a known carrier into the entry node. For that case the corrected comments say the contraction \"no longer follows from these bounds\", and that the solve \"can settle on a fixed point the relaxation does not settle on and return it as settled\". The correction is clear-cut: it states the built fact as the comments now state it and adds nothing else. Spectral and softmax_mixture are not named, because the passage's own premise (rows sum to at most 1) and its formula (the mean aggregator) already exclude them.",
+   "edits": [
+    {
+     "old": "so the map is a contraction and the fixed point is unique.",
+     "new": "so on a graph without entry nodes the map is a contraction (under forward_cone, on the states the solve visits) and the fixed point is unique. A medication's mechanism edges, from its entry node, are added outside that normalisation with a gain the clamp does not bound: where the entry node receives no edge, the first round sets it and the other nodes contract from there, so the fixed point is still unique; where it receives one (sequesters from a carrier), neither the contraction nor uniqueness follows from these bounds, and since the settle test reads the residual, not stability, the root-finder can then return as settled a fixed point the plain iteration does not settle on.",
+     "why": "States the built scope of the contraction and of uniqueness as linear_response_encoder.py's module docstring and root_finder.py's Stability paragraph now give it (landing commits 58b4a4a7, 2fbdb654, 3e5ab141, d80f94ba, ef008433, 2d4efaa2)."
+    }
+   ],
+   "registry_add": {
+    "decisions": [
+     "9.167"
+    ],
+    "items": [
+     "42"
+    ],
+    "files": [
+     "mechanistic_pathway_learning/models/root_finder.py",
+     "mechanistic_pathway_learning/graph/drug_entry_nodes.py"
+    ]
+   },
+   "note_for_owner": "The corrected passage cites the settle test (item 42 (3)) and root_finder.py's Stability paragraph, and it names the sequesters edges built by graph/drug_entry_nodes.py, so those are added to the registry. 9.167 is added because the decided clause places saturation (\"inside the loop\"). The case of an entry node that receives an edge was found on 8 December 2026 and has not been measured on a built graph. The edit says only that the bounds no longer guarantee uniqueness, not that uniqueness fails."
+  },
+  {
+   "id": "mtp7zsmsxgy.11974",
+   "verdict": "holds",
+   "what_changed": "Row 9.81 and comments in linear_response_encoder.py, including item 40 (4)'s stability being read since 7 December 2026 as every eigenvalue's real part below one, once its test is built.",
+   "reason": "Concept 2 (D cancels at steady state; h* = (I \u2212 G)\u207b\u00b9\u0169; a steady-state gain is an elasticity times a flux share) makes no claim of contraction, uniqueness or settling. It is consistent with the continuous-time reading the corrected comment gives item 40 (4). 9.168 cites this passage's elasticity phrase but is not ruled, so it is not drawn.",
+   "edits": []
+  },
+  {
+   "id": "mtp7zsmsxgy.20413",
+   "verdict": "holds",
+   "what_changed": "Row 9.81 and comments in both files. They now add that for a perturbation with several seed columns under forward_cone, the test reads the columns' sum, so the distance bound does not follow from the test alone.",
+   "reason": "\"each seed is propagated as its own column with its own divisor; that is exact only because everything inside the loop is linear in the input. That holds as built\" is about the per-seed decomposition being exact, which linearity still gives. Entry edges and the 9.80 (a) cap keep the loop linear in the input, and softmax_mixture is refused under the cone. The passage says nothing about how close the solver gets, so the new note on several seed columns does not contradict it. The withdrawal of forward_cone in the saturation commit (9.157) still stands in row 9.81.",
+   "edits": [],
+   "registry_add": {
+    "decisions": [
+     "9.167"
+    ]
+   },
+   "note_for_owner": "9.167 is added because the passage places saturation (\"saturation sits inside the loop\"), which 9.167 places on the edge."
+  },
+  {
+   "id": "mtp7zsmsxgy.13809",
+   "verdict": "holds",
+   "what_changed": "root_finder.py's Stability paragraph (comments only). Under a cone normalisation the contraction now holds on the states the solve visits, not on every state.",
+   "reason": "The passage describes the per-seed in-degree divisor and its withdrawal with 37f's saturation (9.157), and says softmax_mixture and edge gates are refused. The code agrees: the cone normalisations accept only the mean aggregator, and run_main_model.py refuses edge gates under forward_cone. The passage makes no contraction claim, so the change in scope does not touch it.",
+   "edits": []
+  }
+ ],
+ "extra": "Two more blocks repeat the unscoped claim. Neither is in this group, so another group should check them if they are registered: table mtp7zsmsxgy.28782, row .28978 (\\\"Contraction bound | |g_r| \u2264 0.9, and each row of \u03a3_r |S_r| \u2264 1 | what guarantees one fixed point, as built\\\"), and table mtp7zsmsxgy.13192, cell .13745 (\\\"excluded by the contraction bound as built\\\"). Under the corrected comments both hold only on a graph without entry nodes that receive an edge. A related point: the module docstring of mechanistic_pathway_learning/models/forward_cone_divisor.py (\\\"The contraction is not at risk ... a cone divisor leaves the row sums at most one\\\") was not touched by the landing. It is not false about the divisor itself, but it does not carry the entry-node or visited-states scope the other comments now state. Notes and progress log: /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/branches_1209/sheet_check/g1_fixed_point_built.progress.md. The encoder diff is in /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/branches_1209/sheet_check/g1_encoder.diff, and the row texts are in /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/branches_1209/sheet_check/row981_HEAD.txt and row976_HEAD.txt."
+}

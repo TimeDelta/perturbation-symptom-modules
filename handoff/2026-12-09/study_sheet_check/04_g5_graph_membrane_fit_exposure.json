@@ -1,0 +1,58 @@
+{
+ "group": "g5_graph_membrane_fit_exposure",
+ "doc_revision_read": 271,
+ "entries": [
+  {
+   "id": "236f9823-56fb",
+   "verdict": "holds",
+   "what_changed": "Item 37o, 256831da to HEAD: the only change is a dated addition (9 December 2026) to the item's closing paragraph on what the amendment owes. It says the dry run is rebuilt once the rest of item 37 is built, and that the measured sensitivity rank is exploration item 1's label-sensitivity rank. No graph content changed. The depicted files are unchanged since the stamp; the one membrane_potential.py comment change, 3735c701 on Nax, lands before a6720a51 and is not drawn here.",
+   "reason": "The diagram draws 37o only as 'the duplicate H+ merged into one node per compartment (item 37o, coded)'. That is still true: the merge is coded on main (REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM in experiments/build_neuronal_graph_variant.py) and is not in the 12 Nov v5 graph the solid part shows. None of the landing's rulings changes a node type, edge type or count drawn here. 9.167 puts saturation on edges, 9.170 says the physiology graph holds no logits, and the gates are not part of it; none of these is drawn. 9.169 (the brain-expression value and flag on reaction nodes) is a node feature, not drawn, and not on main. 9.168 is not ruled. 'Item 24's sourcing' refers to item 24 of docs/exploration_queue.md (37k's text), not an amendment item, so it needs no registry entry. The render shows no overflow or overlap.",
+   "edits": [],
+   "registry_add": {
+    "decisions": [
+     "9.133"
+    ]
+   },
+   "note_for_owner": "Registry addition only: the d37-a line draws 'one universal clearance node with dose entering by concentration (item 37k)'. Item 37 names 9.133 as 'the clearance ruling of 37k'. a644aab5-1739 already lists it, and this entry does not."
+  },
+  {
+   "id": "88631e83-33d4",
+   "verdict": "holds",
+   "what_changed": "Row 9.132, a6720a51 to HEAD: it records the 6 December answers, confirmed 9 December: the '[P 2] before' is a build of main from just before 37b lands; the dry run waits for the rest of item 37; the owed rank is exploration item 1's label-sensitivity rank; the rank's tolerance is unanswered. The open cell adds the same two points. docs/item37_rulings_draft_2026-11-13.md gains one dated addition (9 December 2026) with the same content on the dry-run bullet. membrane_potential.py, reactome_import.py and items 37a, 37c and 37d are unchanged since a6720a51.",
+   "reason": "Nothing that changed touches the membrane potential. The diagram's 'what is owed is 9.132' is still accurate, and the pore, pool, conductance-edge, Nax and Ca2+/NMDA lines are unchanged. Of the landing's rulings, 9.167 places saturation on edges and is not drawn here. 9.170's first case is the per-pore conductance of 9.168's parallel-conductance law at VM_c, and 9.168 is not ruled, so the conductance edge drawn under 9.112 still stands as decided. The render shows no overflow or overlap.",
+   "edits": []
+  },
+  {
+   "id": "2d0e94ac-2bbc",
+   "verdict": "edit",
+   "what_changed": "The stale element is experiments/run_main_model.py, 4ea1f3ed to HEAD (commits 6dc6f71c, 13813f7c, d3724838, ef008433). It adds the --secondary-coupling-gain switch of 9.80 (a): free by default, capped_by_primary turns the cap on, free is kept out of the run fingerprint, and the switch is refused with other encoders. Nothing the diagram draws changes. Separately, and not from this landing: decision 9.165 (ruled 6 December 2026, already on main at 4ea1f3ed, missing from this entry's registry) removes the single held-out draw in favour of cross-validation: 'So no lockbox is drawn'. Its design points (1) to (5) and (7) are open; (6) is closed.",
+   "reason": "The entry's state is built_and_decided, so it must be true of both. As built it holds: draw_lockbox.py and score_confirmatory.py are on main, and the switch draws nothing here. As decided it does not hold. The title's 'tested once on held-out groups', step 1's lockbox and step 4's 'Score the lockbox once' describe the single draw that 9.165 removed. A decided version cannot be drawn yet because the cross-validation design is open. The smallest correction to the ruled fact is two lines stating the ruling and that its design is open, leaving the built drawing as it is. The title was left alone: an 'As built:' prefix was tried and dropped because it is not certain that every item-38 descriptive reading in the footer is built. The proposed source was rendered (g5_render/2d0e94ac-2bbc.edit.png): the new lines end at x 667 of 736, with no overflow or overlap.",
+   "edits": [
+    {
+     "old": "viewBox='0 0 760 776'",
+     "new": "viewBox='0 0 760 816'",
+     "why": "Makes room below the descriptive footer for the two lines that state ruling 9.165."
+    },
+    {
+     "old": "by the research available on a pair</text></g></svg>",
+     "new": "by the research available on a pair</text></g><g data-claude-anchor='ruled-9165' fontSize='11.5' fill={accent}><text data-claude-text-id='ruled-9165-a' x='24' y='784'>Ruled 6 Dec (9.165): the single held-out draw is removed in favour of cross-validation, so no lockbox is drawn;</text><text data-claude-text-id='ruled-9165-b' x='24' y='800'>the folds, where early stopping sits, and how H1, H2 and P1 are scored across them are open (9.165 (1) to (5)); not built.</text></g></svg>",
+     "why": "Corrects the diagram to the ruled fact. 9.165 ruled the single draw removed, and the lockbox steps drawn above are true only as built. The two lines state the ruling and that its design ((1) folds, (3) early stopping, (4) scoring across folds, (5) whether the reading is confirmatory) is open and not built. The accent colour for a ruled-not-built line follows a644aab5-1739's 'Ruled 7 Dec (9.107)' lines."
+    }
+   ],
+   "registry_add": {
+    "decisions": [
+     "9.165"
+    ]
+   },
+   "note_for_owner": "This fault is not from this landing: it has been on main since 9.165 was ruled on 6 December, and the 7 December stamp did not catch it because 9.165 was not in this entry's registry. Row 9.165 itself says each text naming the draw 'is corrected in the commit that registers the design', and it names the pipeline diagrams' stage 7. That is the session's recording, not an owner quote. CLAUDE.md's rule of 7 to 8 December says a diagram is always corrected to the built or ruled fact, so the edit is proposed now. Once applied, the registry state should become 'built', with no decided partner until 9.165's design is ruled. A redraw of steps 1 and 4 then follows."
+  },
+  {
+   "id": "a644aab5-1739",
+   "verdict": "holds",
+   "what_changed": "mechanistic_pathway_learning/evaluation/experiment_data.py, 0a97ae69 to HEAD (commits 56f9a078, 2b14d861, b5487d81, e858e4e1, 525e0573) builds item 41 (9.92 option (b)). A perturbation with no label-grade positive enters the perturbation set with its evidenced negatives alone, by default; enter_with_evidenced_negatives_alone=False is kept for comparisons. A compound enters only with a row in the evidence table and is seeded as the assembler wrote it. A compound with no row is left out. A gene with no row is seeded -1 (or +1 for a gain of function) on its gene node.",
+   "reason": "The diagram draws exposure, occupancy, sequestration, clearance and the exposure ramp as decided, plus one built line: 'a drug seeds its own node at +1 and reaches its targets through signed targets edges; the registered graph holds no clears, drug-to-enzyme or drug-to-metabolite edge (9.133)'. Item 41 changes which perturbations enter, not how a compound seeds, so the built line still holds. The drug_entry modes and the default 'nodes' on a graph with entry nodes are unchanged. Of the landing's rulings, 9.170 leaves open whether 37g's ranges, 37h's per-pair offset and 37j's offset are tested under its criterion, and the diagram says nothing on whether they are learned. 9.170's 'no logits in the base physiology graph' agrees with the ramp's 'highest logit', which is the readout head's. 9.167 and 9.168 are not drawn. The render shows no overflow or overlap.",
+   "edits": []
+  }
+ ],
+ "extra": "Doc revision read: 271 for the prose; widget publications 236f9823-56fb pub 18, 88631e83-33d4 pub 19, 2d0e94ac-2bbc pub 2, a644aab5-1739 pub 4. The repo copies in docs/study_sheet_figures/sources match the doc on the lines spot-checked.\n\nTwo things beyond the four entries:\n\n(1) The brief calls 9.169 a learnable-parameter row. At the worktree HEAD, 9.169 is the reaction-node brain-expression defect: ruled 7 and 8 December, built on branch d5-brain-flag-1208, not on main. 9.170 alone is the learnable-parameter criterion.\n\n(2) The 9.165 gap is not confined to 2d0e94ac. Several prose blocks still describe a single lockbox draw: mtp7zsmsxgy.36665 ('The lockbox is touched once...'), mtp7zsmsxgy.510, mtp7zsmsxgy.16461 and table mtp7zsmsxgy.3669, row .4901 ('Lockbox go-ahead'). These are pre-existing, outside this group, and row 9.165 defers their correction to the commit that registers the cross-validation design. Row 1.1 also still states the draw as owed.\n\nNotes and renders: /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/branches_1209/sheet_check/g5_graph_membrane_fit_exposure.progress.md, g5_render/ (PNG of each widget and of the proposed 2d0e94ac edit), g5_2d0e94ac-2bbc.proposed.jsx, g5_run_main_model.diff, g5_experiment_data.diff, item37o_*.md, row9132_*.txt."
+}

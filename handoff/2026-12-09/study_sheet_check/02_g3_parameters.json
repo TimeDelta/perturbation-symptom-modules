@@ -1,0 +1,119 @@
+{
+ "group": "g3_parameters",
+ "doc_revision_read": 271,
+ "entries": [
+  {
+   "id": "15448121-6479",
+   "verdict": "edit",
+   "what_changed": "Row 9.81 (stamp 5d28d135 to HEAD) gained two things: '(of (a), item 37f's root-finder is built, decision 9.157, on main since 8 December 2026)' and a dated addition of 9 December 2026 pointing to 9.167. In linear_response_encoder.py and run_main_model.py, decision 9.80 (a) was built behind --secondary-coupling-gain. Its default is 'free'. 'capped_by_primary' makes the secondary gain primary x sigmoid(theta), which adds no parameter. The contraction comments were narrowed: the 0.9 max-norm contraction is stated for graphs without entry nodes, under the mean aggregator, and for every normalisation except spectral. Entry nodes that receive no edge are now covered, and under a cone normalisation the bound is stated on the states the solve visits only. The settle test reads the residual, not stability. In root_finder.py, the Stability paragraph was narrowed the same way.",
+   "reason": "The as-built part still holds. All counts are unchanged: there are 476 relation gains, 9.80 (a) adds no parameter, and its default 'free' leaves every run as it was. 'No damping, gain cap 0.9' is still built (9.157 (b)). The line 'a root-finder settles every node within 1e-12\u00b7|h| + 1e-12 (9.157)' gives the settle test's residual tolerance, and that test is now built. The chart claims no contraction, uniqueness or distance to the fixed point, so the corrected comments correct nothing it says. The decided notes are now incomplete. They give 37f (4)'s learned headroom per relation type and 37g's learned affinities as decided, but since 9 December two things are open. 9.167 leaves open 'what a node's headroom does, and so whether 37f (4) stays'. 9.170 leaves open 'whether the values learned per edge or per pair before 9 December (37g's affinities inside their ranges, 37h's per-pair offset, ...) are tested under it'. One accent line under the decided notes states both, worded as the rows word them. Layout: the new line measures about 637 px in DejaVu at 12 px from x = 24, inside the 712 px frame. It sits at y = 788, 20 below the last note, and the viewBox grows to 806.",
+   "edits": [
+    {
+     "old": "viewBox='0 0 760 786'",
+     "new": "viewBox='0 0 760 806'",
+     "why": "Room for the added line at y = 788."
+    },
+    {
+     "old": "where unsourced, and affinities are learned inside clamps</text></svg>",
+     "new": "where unsourced, and affinities are learned inside clamps</text><text data-claude-text-id='decided-note-9167' x='24' y='788' fontSize='12' fill={accent}>Since 9 Dec: whether the headroom fallback stays (9.167) and whether 9.170 tests the affinities are open</text></svg>",
+     "why": "The decided note above gives the headroom fallback (37f (4)) and the learned affinities (37g) as settled. 9.167 leaves open whether 37f (4) stays, and 9.170 leaves open whether the affinities are tested under its criterion. The added line repeats only those two open points."
+    }
+   ],
+   "registry_add": {
+    "decisions": [
+     "9.167",
+     "9.170"
+    ]
+   }
+  },
+  {
+   "id": "a93e9443-3774",
+   "verdict": "edit",
+   "what_changed": "Row 9.81 (stamp df43906c to HEAD) changed as above: root-finder built (9.157), plus a pointer to 9.167. The encoder and run_main_model.py gained the 9.80 (a) switch (default free, no added parameter) and the narrowed contraction comments. New ruled rows bear on the chart. 9.167 (9 Dec): saturation acts on the edge, there is none at integrator nodes, and each edge's K and S0 are sourced, not learned; an edge whose S0 is not sourced stays linear. Open under 9.167: whether 37f (4)'s headroom fallback stays, and whether 9.170 admits learning K or S0. 9.170 (9 Dec): when an edge parameter may be learned. It needs sourced bounds and scaled support of at least X from the training perturbations, with the other members' and the gates' changes projected out. The gates are not part of the physiology graph, the readout head is outside the criterion, and the base physiology graph holds no logits. X is open, and so is whether 37g's and 37h's learned affinities are tested under it.",
+   "reason": "The counts still hold. 9.80 (a) caps the secondary coupling gain at the primary with no added parameter, so R x C = 476 stands. 9.167's constants are sourced, so they add no learned parameter. 'at most 22 + 45' stays a valid upper bound, now that both terms are open. But the chart is meant to show the design once every ruled decision is built, and it shows neither 9.167 nor 9.170. Without them it reads as if the headroom fallbacks and the affinities were settled. The edits add the two rulings in the rows' own terms, with what each leaves open, and add both to the rulings line. 9.170's scope is worded as its title words it ('When an edge parameter may be learned'). That wording keeps the drawn learned gains from contradicting it while the row leaves that open (see the note). Layout: the five added lines measure at most 663 px in DejaVu at 12 px from x = 24, inside the 712 px frame. The rulings line measures 635 px. The lines sit at y = 666, 684, 708, 726 and 744 below n2 (y = 640), and the viewBox grows from 660 to 764.",
+   "edits": [
+    {
+     "old": "viewBox='0 0 760 660'",
+     "new": "viewBox='0 0 760 764'",
+     "why": "Room for the five added lines below n2."
+    },
+    {
+     "old": "items 37f to 37h, 23 Nov. Not built.</text>",
+     "new": "items 37f to 37h, 23 Nov; 9.167 and 9.170, 9 Dec. Not built.</text>",
+     "why": "The chart now draws these two rulings of 9 December, both ruled and not built, so the rulings line lists them."
+    },
+    {
+     "old": "The as-built recount waits on a v5 rebuild.</text></svg>",
+     "new": "The as-built recount waits on a v5 rebuild.</text><text data-claude-text-id='sat-9167' x='24' y='666' fontSize='12' fill={quiet}>9.167 (9 Dec): saturation acts on the edge; its constants K and S0 are sourced, not learned, and an edge</text><text data-claude-text-id='sat-9167-b' x='24' y='684' fontSize='12' fill={quiet}>with no sourced S0 stays linear. Open: whether the headroom fallbacks stay, and whether 9.170 admits K, S0.</text><text data-claude-text-id='learn-9170' x='24' y='708' fontSize='12' fill={quiet}>9.170 (9 Dec): an edge parameter of the physiology graph is learned only within sourced bounds and with</text><text data-claude-text-id='learn-9170-b' x='24' y='726' fontSize='12' fill={quiet}>enough support from the training perturbations (X open); whether it tests the learned affinities is open.</text><text data-claude-text-id='learn-9170-c' x='24' y='744' fontSize='12' fill={quiet}>The readout head is outside it, the edge gates are not part of the graph, and the graph holds no logits.</text></svg>",
+     "why": "Draws 9.167's plan: constants sourced, not learned, and an edge with no sourced S0 stays linear. Gives its two open points, that the headroom fallback may go and that 9.170 may admit the constants. Draws 9.170's criterion and its rulings that the readout head is outside it, that the edge gates are not part of the physiology graph, and that the graph holds no logits. Gives its open points: X, and whether 37g's and 37h's affinities are tested under it."
+    }
+   ],
+   "registry_add": {
+    "decisions": [
+     "9.167",
+     "9.170",
+     "9.80"
+    ]
+   },
+   "note_for_owner": "The row leaves the reach of 9.170 unclear, and the chart rests on it. Its title is 'When an edge parameter may be learned', but its criterion (1) reads 'A parameter of the physiology graph is a candidate only when a source bounds it'. The chart still counts as learned four groups that have no sourced bound: the gains per relation and channel (476), the entry gains (17), the input weights (17), and 9.135's pH optimum and width for a protein with no measured optimum. 9.170's coordinates paragraph names a pH as a candidate quantity. Its open list names only the values learned per edge or per pair (37g, 37h, 37j). A second unclear point is the node gate (5,216) and the channel expansion (544). As built they act on the settled state before the head reads it (forward: (response @ channel_expansion) * sigmoid(output_gate(features))). The node gate is a logit. The row does not say whether these count as the readout head, which 'no logits in the base physiology graph' would need. The proposed lines state only what is ruled and keep these groups as drawn. Registry: 9.80 is added because the relation-gain count as decided rests on its ruled option (a), which adds no parameter. Options (b) and (c) would add 257 or 668."
+  },
+  {
+   "id": "682dd4a6-8d52",
+   "verdict": "edit",
+   "what_changed": "Row 9.81 (stamp dc4c1947 to HEAD): root-finder built (9.157), plus a pointer to 9.167. Encoder and run_main_model.py: the 9.80 (a) switch (default free, no added parameter) and the narrowed contraction comments. edge_gates.py is not changed. New rows 9.167 and 9.170, ruled 9 Dec, bear on the decided lines, which name 37f, 37g and 37h.",
+   "reason": "Every count holds for both states. No parameter was added, and the bounds, the reduction list and the empty fit slots read no comment that changed. The decided lines say 'registered 23 Nov as items 37f, 37g and 37h: learned affinities (45, or 2\u20133 per family, open), a fallback of \u2264 22, no gain cap'. That is still the registered record, but the entry must hold for the decided state, and since 9 December two points are open. 9.167 leaves open whether 37f (4)'s fallback stays, and 9.170 leaves open whether 37g's and 37h's learned affinities are tested under it. One added line says so in the rows' terms. Layout: the line measures about 636 px in DejaVu at 12 px from x = 24. It sits at y = 870 inside the group translated by 18, so at 888 overall, 24 below decided4-b. The viewBox grows from 886 to 910.",
+   "edits": [
+    {
+     "old": "viewBox='0 0 760 886'",
+     "new": "viewBox='0 0 760 910'",
+     "why": "Room for the added line at 888 overall."
+    },
+    {
+     "old": "v5 rebuild of 12 Nov, fold 0, 22 Nov</text></g></svg>",
+     "new": "v5 rebuild of 12 Nov, fold 0, 22 Nov</text><text data-claude-text-id='decided5' x='24' y='870' fontSize='12' fill={accent}>Since 9 Dec: whether the fallback stays (9.167) and whether 9.170 tests the affinities are open</text></g></svg>",
+     "why": "The decided lines give the fallback of \u2264 22 (37f (4)) and the learned affinities (37g, 37h) as settled. 9.167 leaves the first open, and 9.170 leaves open whether the second is tested under its criterion."
+    }
+   ],
+   "registry_add": {
+    "decisions": [
+     "9.167",
+     "9.170"
+    ]
+   }
+  },
+  {
+   "id": "mtp7zsmsxgy.32942",
+   "verdict": "holds",
+   "what_changed": "Row 9.81 (stamp df43906c to HEAD): root-finder built (9.157), plus a pointer to 9.167. Encoder and run_main_model.py: the 9.80 (a) switch, default free, with no added parameter, and the narrowed contraction comments. New ruled rows 9.167 (edge saturation, constants sourced, not learned) and 9.170 (when an edge parameter may be learned; the gates are not part of the physiology graph; no logits in the base physiology graph; the readout head is outside the criterion).",
+   "reason": "No sentence is made untrue. '476 gains (28 relations \u00d7 17 channels) ... each shared by every edge of their relation' is still built: 9.80 (a) adds no parameter and is off by default. The passage says nothing about contraction, the root-finder or saturation. Its classification still holds: module supports and pH optima per node, edge gates of 9.57 per edge. 9.170's ruling that the gates are not part of the physiology graph does not contradict 'the edge gates of 9.57 are per-edge ones'. The decided sentence, 'Under 9.158 ... the supports go; 9.135's learned pH optima and widths, once built, are per-node parameters', still states ruled facts. Whether 9.170 reaches the pH optima is not ruled (see the note on a93e9443-3774). So no correction is proposed. Registry: the passage names 9.57 ('the edge gates of 9.57'), which its record does not list. 9.170 rules which per-edge parameters of the physiology graph are learned, including the gates' place, so a change there could make this passage's classification untrue.",
+   "edits": [],
+   "registry_add": {
+    "decisions": [
+     "9.57",
+     "9.170"
+    ]
+   }
+  },
+  {
+   "id": "mtp7zsmsxgy.47359",
+   "verdict": "holds",
+   "what_changed": "Encoder and run_main_model.py (stamp dc4c1947 to HEAD): the 9.80 (a) switch (default free; 'capped_by_primary' adds no parameter) and the narrowed contraction comments. New ruled rows 9.167 and 9.170 bear on the decided counts this passage totals.",
+   "reason": "Every number still matches the decided chart. Attention 544 + links 351 = 895, and each further module adds 43. The node gate is 5,216. The total is 5,216 + 544 + 544 + 476 + 351 + 67 + 17 + 17 = 7,232, against 405,908 as built. 9.80 (a) adds no parameter, and 9.167's sourced constants add none. The total includes the \u2264 67 headroom and affinity fallbacks, which 9.167 and 9.170 now leave open, but 'about 7,232' remains an upper-end figure the chart's 'at most' supports. The passage stays true, so it is not changed. Registry: 9.167 and 9.170 are added because the total includes the fallbacks whose fate they leave open.",
+   "edits": [],
+   "registry_add": {
+    "decisions": [
+     "9.167",
+     "9.170"
+    ]
+   }
+  },
+  {
+   "id": "mtp7zsmsxgy.37586",
+   "verdict": "holds",
+   "what_changed": "Encoder and run_main_model.py (stamp dc4c1947 to HEAD): the 9.80 (a) switch, default free, with no added parameter, and the narrowed contraction comments.",
+   "reason": "The passage's counts are unchanged: the 19,927 bound (8 x 2,447 + 351), the 405,908 nominal parameters, the 8 x 8,791 of 9.150, and 9.158's removal of the supports and the relieves half. None depends on the comments that changed. It makes no claim about contraction, saturation or which graph parameters are learned, so 9.167 and 9.170 do not reach it.",
+   "edits": []
+  }
+ ],
+ "extra": "Doc revision read: 271 (all three widgets and the prose node d9e8351f-e3f9). Edit anchors were checked as occurring exactly once in the committed sources docs/study_sheet_figures/sources/{15448121-6479,a93e9443-3774,682dd4a6-8d52}.jsx at HEAD (2d4efaa2). They are the same text as the doc's widget code at pub 9, 2 and 10. Line widths were measured with /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/branches_1209/sheet_check/tools/tw.py. Every added line fits the 712 px frame in DejaVu, the widest font tried. No layout defect was found in these three charts: the widest existing line, the built chart's n1 at 12.5 px, measures 676 px.\n\nWhere 9.170 is drawn: the as-decided parameter chart a93e9443-3774 can carry it, and the proposed lines 'learn-9170', 'learn-9170-b' and 'learn-9170-c' are the exact addition. They state the criterion with 9.170's title scope ('an edge parameter of the physiology graph'), X open, and whether 37g's and 37h's learned affinities are tested open. They also state that the readout head is outside it, that the edge gates are not part of the physiology graph, and that the graph holds no logits. Its registry record gains 9.170, together with 9.167 and 9.80.\n\nIf the orchestrator would rather keep that chart to counts, the passage mtp7zsmsxgy.32942 ('where the parameters are') is the other home. Adding it there changes what the passage says, so it needs the owner. The sentence to add after '...are per-node parameters.' (text run .46397) would be: ' Under 9.170 (ruled 9 December 2026, not built) an edge parameter of the physiology graph is learned only within sourced bounds and with enough support from the training perturbations; the edge gates are not part of that graph, and the readout head is outside the rule.'\n\nFor the owner (also in a93e9443-3774's note): 9.170's title ('an edge parameter') and its criterion (1) ('A parameter of the physiology graph') differ in reach. The decided chart still counts as learned four groups that have no sourced bound: the 476 gains per relation and channel, the 17 entry gains, the 17 input weights, and 9.135's pH optima. The row does not say whether 9.170 reaches them, nor whether the node gate (a sigmoid of a logit, applied to the settled state) counts as the readout head.\n\nThe progress log is /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/branches_1209/sheet_check/g3_parameters.progress.md and the drafts are /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/branches_1209/sheet_check/g3_parameters.drafts.md."
+}

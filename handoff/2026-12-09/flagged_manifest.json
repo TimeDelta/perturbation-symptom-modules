@@ -1,0 +1,1050 @@
+{
+ "d282955a-f81a": {
+  "section": "diagrams",
+  "title": "From perturbation to symptom score in seven stages",
+  "state": "built",
+  "partner": "64d7b2e6-81e2",
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:mechanistic_pathway_learning/models/root_finder.py"
+  ],
+  "checked_at_commit": "5d28d135",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "1.1",
+    "9.106",
+    "9.117",
+    "9.121",
+    "9.16",
+    "9.78",
+    "9.81",
+    "9.90",
+    "9.165",
+    "9.157"
+   ],
+   "files": [
+    "experiments/run_main_model_batch.py",
+    "scripts/rebuild_data_layer.sh",
+    "mechanistic_pathway_learning/evidence/assemble_evidence_table.py",
+    "mechanistic_pathway_learning/evidence/curated_drug_wiring.py",
+    "mechanistic_pathway_learning/evidence/curated_label_events.py",
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+    "experiments/score_confirmatory.py",
+    "configs/registered_rules.json",
+    "mechanistic_pathway_learning/models/root_finder.py"
+   ],
+   "items": [
+    "42"
+   ]
+  }
+ },
+ "2d0e94ac-2bbc": {
+  "section": "diagrams",
+  "title": "How the model is fit and tested",
+  "state": "built_and_decided",
+  "partner": null,
+  "stale": [
+   "file:experiments/run_main_model.py"
+  ],
+  "checked_at_commit": "4ea1f3ed",
+  "revision": 265,
+  "depicts": {
+   "decisions": [
+    "1.1",
+    "1.2",
+    "9.77",
+    "9.78"
+   ],
+   "files": [
+    "experiments/score_confirmatory.py",
+    "experiments/run_main_model.py",
+    "experiments/run_baselines.py",
+    "configs/registered_rules.json"
+   ],
+   "items": [
+    "18",
+    "25",
+    "26",
+    "38"
+   ]
+  }
+ },
+ "236f9823-56fb": {
+  "section": "diagrams",
+  "title": "What the graph holds, as decided (v5 and 9.112 additions dashed)",
+  "state": "decided",
+  "partner": "a7538790-dcbd",
+  "stale": [
+   "item:37o"
+  ],
+  "checked_at_commit": "256831da",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.106",
+    "9.112",
+    "9.107"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/graph/drug_entry_nodes.py",
+    "configs/neomorphic_alleles.csv",
+    "mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py",
+    "mechanistic_pathway_learning/graph/membrane_potential.py",
+    "experiments/build_neuronal_graph_variant.py",
+    "configs/drug_clearing_enzymes.csv"
+   ],
+   "items": [
+    "37i",
+    "37j",
+    "37k",
+    "37m",
+    "37o"
+   ]
+  }
+ },
+ "081c3c6e-6907": {
+  "section": "diagrams",
+  "title": "The encoder settles one linear field, then scales it",
+  "state": "built",
+  "partner": "20cf5467-e80b",
+  "stale": [
+   "decision:9.81",
+   "decision:9.76",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:mechanistic_pathway_learning/models/root_finder.py"
+  ],
+  "checked_at_commit": "5d28d135",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.16",
+    "9.81",
+    "9.76",
+    "9.157"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/forward_cone_divisor.py",
+    "mechanistic_pathway_learning/graph/compartment_ph.py",
+    "mechanistic_pathway_learning/models/root_finder.py"
+   ],
+   "items": [
+    "37f",
+    "42"
+   ]
+  }
+ },
+ "20cf5467-e80b": {
+  "section": "diagrams",
+  "title": "The encoder, as decided (9.81, item 37f)",
+  "state": "decided",
+  "partner": "081c3c6e-6907",
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:mechanistic_pathway_learning/models/root_finder.py"
+  ],
+  "checked_at_commit": "df43906c",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.81",
+    "9.138",
+    "9.153",
+    "9.157",
+    "9.135"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/root_finder.py"
+   ],
+   "items": [
+    "37e",
+    "37f",
+    "37g",
+    "40",
+    "42"
+   ]
+  }
+ },
+ "14499161-f021": {
+  "section": "diagrams",
+  "title": "A knockout travels as signed shares to one fixed point",
+  "state": "built_and_decided",
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:mechanistic_pathway_learning/models/root_finder.py"
+  ],
+  "checked_at_commit": "5d28d135",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.16",
+    "9.81",
+    "9.153",
+    "9.157"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/root_finder.py",
+    "mechanistic_pathway_learning/models/forward_cone_divisor.py"
+   ],
+   "items": [
+    "37f",
+    "40",
+    "42"
+   ]
+  }
+ },
+ "c642a74c-b09e": {
+  "section": "diagrams",
+  "title": "Propagation channels: one lane per cell class",
+  "state": "built",
+  "partner": "098c9a09-8f0f",
+  "stale": [
+   "decision:9.76",
+   "item:37b",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:experiments/run_main_model.py"
+  ],
+  "checked_at_commit": "5d28d135",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.76"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "experiments/build_cell_class_weights.py",
+    "experiments/run_main_model.py"
+   ],
+   "items": [
+    "37b",
+    "37f"
+   ]
+  }
+ },
+ "098c9a09-8f0f": {
+  "section": "diagrams",
+  "title": "Propagation channels, as decided (items 37b, 37f, 37n)",
+  "state": "decided",
+  "partner": "c642a74c-b09e",
+  "stale": [
+   "decision:9.76",
+   "decision:9.81",
+   "item:37b",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py"
+  ],
+  "checked_at_commit": "b2e857f7",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.76",
+    "9.81",
+    "9.136",
+    "9.153",
+    "9.155"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "experiments/build_cell_class_weights.py"
+   ],
+   "items": [
+    "37b",
+    "37f",
+    "37l",
+    "37n",
+    "40"
+   ]
+  }
+ },
+ "88631e83-33d4": {
+  "section": "diagrams",
+  "title": "Membrane potential, as decided (9.112, 9.113)",
+  "state": "decided",
+  "partner": "7d950678-d77c",
+  "stale": [
+   "decision:9.132",
+   "file:docs/item37_rulings_draft_2026-11-13.md"
+  ],
+  "checked_at_commit": "a6720a51",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.112",
+    "9.113",
+    "9.129",
+    "9.132",
+    "9.118"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/graph/membrane_potential.py",
+    "mechanistic_pathway_learning/graph/reactome_import.py",
+    "docs/item37_rulings_draft_2026-11-13.md"
+   ],
+   "items": [
+    "37a",
+    "37c",
+    "37d"
+   ]
+  }
+ },
+ "15dbd45a-f218": {
+  "section": "diagrams",
+  "title": "The head reads the field through sparse modules",
+  "state": "built_and_decided",
+  "partner": null,
+  "stale": [
+   "decision:9.81"
+  ],
+  "checked_at_commit": "5cfaf419",
+  "revision": 268,
+  "depicts": {
+   "decisions": [
+    "9.119",
+    "9.90",
+    "9.81",
+    "9.153",
+    "9.158"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+    "mechanistic_pathway_learning/models/positive_unlabelled_likelihood.py",
+    "mechanistic_pathway_learning/models/minimum_description_length_selection.py"
+   ],
+   "items": [
+    "37f",
+    "40"
+   ]
+  }
+ },
+ "15448121-6479": {
+  "section": "diagrams",
+  "title": "Almost every parameter is module membership",
+  "state": "built",
+  "partner": "a93e9443-3774",
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:experiments/run_main_model.py",
+   "file:mechanistic_pathway_learning/models/root_finder.py"
+  ],
+  "checked_at_commit": "5d28d135",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.119",
+    "9.16",
+    "9.81",
+    "9.90",
+    "9.150",
+    "9.158",
+    "9.157"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+    "experiments/run_main_model.py",
+    "experiments/run_main_model_batch.py",
+    "mechanistic_pathway_learning/models/root_finder.py"
+   ],
+   "items": [
+    "37f",
+    "37g",
+    "37h",
+    "39",
+    "42"
+   ]
+  }
+ },
+ "a93e9443-3774": {
+  "section": "diagrams",
+  "title": "Parameters, as decided (9.158; items 37f to 37h)",
+  "state": "decided",
+  "partner": "15448121-6479",
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:experiments/run_main_model.py"
+  ],
+  "checked_at_commit": "df43906c",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.119",
+    "9.16",
+    "9.81",
+    "9.90",
+    "9.150",
+    "9.158",
+    "9.135"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+    "experiments/run_main_model.py",
+    "experiments/run_main_model_batch.py"
+   ],
+   "items": [
+    "37f",
+    "37g",
+    "37h",
+    "39"
+   ]
+  }
+ },
+ "64d7b2e6-81e2": {
+  "section": "diagrams",
+  "title": "Seven stages, as decided (9.117, 9.121)",
+  "state": "decided",
+  "partner": "d282955a-f81a",
+  "stale": [
+   "decision:9.81",
+   "item:37o",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:mechanistic_pathway_learning/models/root_finder.py"
+  ],
+  "checked_at_commit": "0a97ae69",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "1.1",
+    "9.78",
+    "9.81",
+    "9.90",
+    "9.106",
+    "9.107",
+    "9.117",
+    "9.121",
+    "9.138",
+    "9.153",
+    "9.157",
+    "9.165"
+   ],
+   "files": [
+    "experiments/run_main_model_batch.py",
+    "scripts/rebuild_data_layer.sh",
+    "mechanistic_pathway_learning/evidence/assemble_evidence_table.py",
+    "mechanistic_pathway_learning/evidence/curated_drug_wiring.py",
+    "mechanistic_pathway_learning/evidence/curated_label_events.py",
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/root_finder.py",
+    "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+    "experiments/score_confirmatory.py",
+    "configs/registered_rules.json",
+    "experiments/build_neuronal_graph_variant.py",
+    "configs/drug_clearing_enzymes.csv"
+   ],
+   "items": [
+    "37e",
+    "37f",
+    "37g",
+    "37h",
+    "37i",
+    "37j",
+    "37k",
+    "37m",
+    "37o",
+    "40"
+   ]
+  }
+ },
+ "682dd4a6-8d52": {
+  "section": "diagrams",
+  "title": "The labels see far fewer directions than there are parameters",
+  "state": "built_and_decided",
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:experiments/run_main_model.py"
+  ],
+  "checked_at_commit": "dc4c1947",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.119",
+    "9.150",
+    "9.81",
+    "9.158"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+    "mechanistic_pathway_learning/models/edge_gates.py",
+    "experiments/run_main_model.py",
+    "experiments/run_main_model_batch.py"
+   ],
+   "items": [
+    "37f",
+    "37g",
+    "37h",
+    "39"
+   ]
+  }
+ },
+ "a644aab5-1739": {
+  "section": "diagrams",
+  "title": "Drug exposure, occupancy and clearance as decided (items 37h, 37i, 37j, 37k, 37m and 40 (1); decisions 9.107 and 9.133), with the built drug seeding in one line",
+  "state": "built_and_decided",
+  "partner": null,
+  "stale": [
+   "file:mechanistic_pathway_learning/evaluation/experiment_data.py"
+  ],
+  "checked_at_commit": "0a97ae69",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.133",
+    "9.107"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/evaluation/experiment_data.py",
+    "mechanistic_pathway_learning/evidence/curated_drug_wiring.py",
+    "mechanistic_pathway_learning/graph/drug_entry_nodes.py",
+    "mechanistic_pathway_learning/perturbation/occupancy_calibration.py",
+    "configs/drug_clearing_enzymes.csv",
+    "scripts/rebuild_data_layer.sh"
+   ],
+   "items": [
+    "37h",
+    "37i",
+    "37j",
+    "37k",
+    "37m",
+    "40"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.70": {
+  "section": "passages",
+  "title": "opening paragraph",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81"
+  ],
+  "checked_at_commit": "5cfaf419",
+  "revision": 268,
+  "depicts": {
+   "decisions": [
+    "9.81",
+    "9.153"
+   ],
+   "items": [
+    "37f",
+    "40"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.14749": {
+  "section": "passages",
+  "title": "pipeline lead",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py"
+  ],
+  "checked_at_commit": "dc4c1947",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.81",
+    "9.153"
+   ],
+   "items": [
+    "37f",
+    "40"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.14955": {
+  "section": "passages",
+  "title": "nonlinearities after the loop as built, inside it with a root-finder as decided",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:mechanistic_pathway_learning/models/root_finder.py"
+  ],
+  "checked_at_commit": "d42bb55e",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.81",
+    "9.157"
+   ],
+   "items": [
+    "37f",
+    "40"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/root_finder.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.20142": {
+  "section": "passages",
+  "title": "architecture lead",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py"
+  ],
+  "checked_at_commit": "dc4c1947",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.81",
+    "9.138",
+    "9.153"
+   ],
+   "items": [
+    "37e",
+    "37f",
+    "37g",
+    "40"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.20413": {
+  "section": "passages",
+  "title": "key and forward_cone exactness",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:mechanistic_pathway_learning/models/root_finder.py"
+  ],
+  "checked_at_commit": "d42bb55e",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.16",
+    "9.81",
+    "9.157"
+   ],
+   "items": [
+    "37f"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/root_finder.py",
+    "mechanistic_pathway_learning/models/forward_cone_divisor.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.20783": {
+  "section": "passages",
+  "title": "bottleneck and pH facts",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py"
+  ],
+  "checked_at_commit": "dc4c1947",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.81"
+   ],
+   "items": [
+    "37f"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/graph/compartment_ph.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.31403": {
+  "section": "passages",
+  "title": "how the propagation works",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py"
+  ],
+  "checked_at_commit": "dc4c1947",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.81"
+   ],
+   "items": [
+    "37f"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.32942": {
+  "section": "passages",
+  "title": "where the parameters are",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:experiments/run_main_model.py"
+  ],
+  "checked_at_commit": "df43906c",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.119",
+    "9.81",
+    "9.150",
+    "9.158",
+    "9.135"
+   ],
+   "items": [
+    "37f",
+    "37g",
+    "39"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+    "experiments/run_main_model.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.21164": {
+  "section": "passages",
+  "title": "what each quantity means (lead and table .21371)",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.76",
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py"
+  ],
+  "checked_at_commit": "26e4976f",
+  "revision": 270,
+  "depicts": {
+   "decisions": [
+    "9.16",
+    "9.76",
+    "9.81",
+    "9.90",
+    "9.119",
+    "9.158"
+   ],
+   "items": [
+    "37f"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.28782": {
+  "section": "passages",
+  "title": "equations table",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:mechanistic_pathway_learning/models/root_finder.py"
+  ],
+  "checked_at_commit": "df43906c",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.16",
+    "9.81",
+    "9.90",
+    "9.153",
+    "9.157",
+    "9.135"
+   ],
+   "items": [
+    "37f",
+    "40"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/root_finder.py",
+    "mechanistic_pathway_learning/models/forward_cone_divisor.py",
+    "mechanistic_pathway_learning/graph/compartment_ph.py",
+    "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+    "mechanistic_pathway_learning/models/positive_unlabelled_likelihood.py",
+    "mechanistic_pathway_learning/models/minimum_description_length_selection.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.24431": {
+  "section": "passages",
+  "title": "the word \"time scale\"",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py"
+  ],
+  "checked_at_commit": "dc4c1947",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.81"
+   ],
+   "items": [
+    "37f"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.36327": {
+  "section": "passages",
+  "title": "lanes",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.76",
+   "decision:9.81",
+   "item:37b",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py"
+  ],
+  "checked_at_commit": "5d28d135",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.76",
+    "9.81"
+   ],
+   "items": [
+    "37b",
+    "37f"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "experiments/build_cell_class_weights.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.2802": {
+  "section": "passages",
+  "title": "why the linear encoder",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py"
+  ],
+  "checked_at_commit": "dc4c1947",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.77",
+    "9.81"
+   ],
+   "items": [
+    "37f"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.3159": {
+  "section": "passages",
+  "title": "the pH ceiling is inert",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py"
+  ],
+  "checked_at_commit": "dc4c1947",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.81"
+   ],
+   "items": [
+    "37f"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.11532": {
+  "section": "passages",
+  "title": "concept 1, the fixed point (heading .11513, formula .11854)",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py"
+  ],
+  "checked_at_commit": "dc4c1947",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.81",
+    "9.138",
+    "9.153"
+   ],
+   "items": [
+    "37f",
+    "40"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.11974": {
+  "section": "passages",
+  "title": "concept 2, rates drop out (formula .12205)",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py"
+  ],
+  "checked_at_commit": "dc4c1947",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.81"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.13026": {
+  "section": "passages",
+  "title": "concept 3, where linearity binds (table .13192)",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "decision:9.81",
+   "decision:9.97"
+  ],
+  "checked_at_commit": "a40bc539",
+  "revision": 271,
+  "depicts": {
+   "decisions": [
+    "9.81",
+    "9.97",
+    "9.110",
+    "9.153"
+   ],
+   "items": [
+    "37f",
+    "40"
+   ],
+   "files": [
+    "docs/nonlinearity_inventory.md"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.13809": {
+  "section": "passages",
+  "title": "concept 4, forward-cone normalisation",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "file:mechanistic_pathway_learning/models/root_finder.py"
+  ],
+  "checked_at_commit": "d42bb55e",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.16",
+    "9.157"
+   ],
+   "items": [
+    "37f"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/forward_cone_divisor.py",
+    "mechanistic_pathway_learning/models/root_finder.py"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.47359": {
+  "section": "passages",
+  "title": "the parameter count as decided",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:experiments/run_main_model.py"
+  ],
+  "checked_at_commit": "dc4c1947",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.119",
+    "9.150",
+    "9.158"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+    "experiments/run_main_model.py"
+   ],
+   "items": [
+    "37f",
+    "37g",
+    "37h"
+   ]
+  }
+ },
+ "mtp7zsmsxgy.37586": {
+  "section": "passages",
+  "title": "directions the labels see",
+  "state": null,
+  "partner": null,
+  "stale": [
+   "file:mechanistic_pathway_learning/models/linear_response_encoder.py",
+   "file:experiments/run_main_model.py"
+  ],
+  "checked_at_commit": "dc4c1947",
+  "revision": 269,
+  "depicts": {
+   "decisions": [
+    "9.119",
+    "9.150",
+    "9.158"
+   ],
+   "files": [
+    "mechanistic_pathway_learning/models/linear_response_encoder.py",
+    "mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py",
+    "experiments/run_main_model.py"
+   ],
+   "items": [
+    "39"
+   ]
+  }
+ }
+}

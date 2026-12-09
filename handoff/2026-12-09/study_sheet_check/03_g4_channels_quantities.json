@@ -1,0 +1,115 @@
+{
+ "group": "g4_channels_quantities",
+ "doc_revision_read": 271,
+ "entries": [
+  {
+   "id": "c642a74c-b09e",
+   "verdict": "holds",
+   "what_changed": "The depicted files are the same at 5d28d135 as at the other checked commits. From 5d28d135 to HEAD: (1) linear_response_encoder.py has comment-only changes that scope the 0.9 max-norm contraction (mean aggregator, every normalisation but spectral, and only where no entry node receives an edge; under a cone, on the states the solve visits; the settle test reads the residual). (2) The 9.80 (a) switch secondary_coupling_gain was added, default \"free\"; run_main_model.py adds --secondary-coupling-gain, which resolves to free. (3) Row 9.76 changed only in its 7 Dec addition: whether a factor called expressed only by HPA's regional bulk keeps the lowered prior is now deferred (8 Dec). (4) Item 37b gained two 9 Dec additions on what the [P 2] counts' \"before\" build is. build_cell_class_weights.py is unchanged.",
+   "reason": "The widget is unchanged (pub 6) and was rendered with no overflow. The landing changes nothing it draws: 27 lanes, each with its own relation gains (true under the default \"free\"), the shared pool, b applied after the loop (class_weight_rule defaults to limiting_step), input weights a_c = exp(free parameter), and the expansion W. It makes no uniqueness or contraction claim. The 9.76 deferral and the 37b count additions are not drawn.",
+   "edits": [],
+   "registry_add": {
+    "decisions": [
+     "9.80",
+     "9.155"
+    ]
+   },
+   "note_for_owner": "Add 9.80 because each lane's relation gains are drawn, and under the switch 9.80 (a) caps the couples_secondary gain at couples_primary channel by channel. Add 9.155 because the 27 lanes (15 more HPA classes, 5 atlas-derived) are the classes 9.155 built on 4 December. Seen while checking, not caused by this landing: the encoder's module docstring paragraph on cell classes still describes the product rule (\"multiplied by its weight w_k at every step ... keeps the contraction\"), although class_weight_rule defaults to limiting_step."
+  },
+  {
+   "id": "098c9a09-8f0f",
+   "verdict": "edit",
+   "what_changed": "Row 9.81 now records \"of (a), item 37f's root-finder is built, decision 9.157, on main since 8 December 2026\" and adds a 9 Dec pointer to 9.167 (saturation on the edge, none at integrator nodes). Row 9.76: the regional-bulk lowered-prior question is deferred. Item 37b: two 9 Dec additions on the [P 2] counts. Encoder: contraction comments scoped, and the 9.80 (a) switch added (default free).",
+   "reason": "subtitle-b says \"of these only 9.155's lanes are built\" about items 37b, 37f, 37l, 37n and 9.155. Row 9.81 now records that 37f's root-finder is built (decision 9.157; root_finder.py is on main and already existed at b2e857f7), so the subtitle is untrue and is corrected to the built fact. 37b is still not built on main (its text: \"Not yet built on main\"). The rest holds. The bottleneck and pH ceiling inside the loop are 37f (6), not built. 9.167 rules on saturation, which this diagram does not draw. The 9.80 cap and 9.170's learned-parameter criterion are not drawn either; 9.168 is not ruled and is not drawn. The edited widget was rendered: the new subtitle line is about 411 px at x=24 in a 760 frame, with no overflow.",
+   "edits": [
+    {
+     "old": "of these only 9.155's lanes are built",
+     "new": "of these only 9.155's lanes and 37f's root-finder (decision 9.157) are built",
+     "why": "Row 9.81 (status) now records 37f's root-finder as built (decision 9.157, on main since 8 December 2026). A diagram is corrected to the built fact."
+    }
+   ],
+   "registry_add": {
+    "decisions": [
+     "9.157"
+    ]
+   }
+  },
+  {
+   "id": "mtp7zsmsxgy.36327",
+   "verdict": "holds",
+   "what_changed": "The same changes as above: the 9.81 status records 37f's root-finder built, with a pointer to 9.167. 9.76's regional-bulk prior is deferred. 37b gained count additions. The encoder's comments on the contraction were scoped and the 9.80 (a) switch added, default free.",
+   "reason": "Built: under the limiting-step rule expression leaves the loop and the 27 lanes differ only in learned gains. That stays true under either secondary_coupling_gain setting, since the cap is still a gain. \"As decided and not built: item 37f moves the bottleneck inside the loop\" names 37f (6), which is still not built; the passage makes no claim that 37f as a whole is unbuilt. The five pituitary lineages are still unbuilt (row on item 37: 37b's cell classes built \"the pituitary lineages apart, on 4 December 2026 under 9.155\").",
+   "edits": [],
+   "registry_add": {
+    "decisions": [
+     "9.155"
+    ]
+   },
+   "note_for_owner": "Add 9.155: the passage states the lane counts (27 built, 32 decided, five pituitary lineages unbuilt), which 9.155's row records."
+  },
+  {
+   "id": "mtp7zsmsxgy.21164",
+   "verdict": "edit",
+   "what_changed": "The 9.81 status now records 37f's root-finder as built (decision 9.157). 9.76's lowered-prior question is deferred. Encoder: contraction comments scoped (mean aggregator; every normalisation but spectral, under which a row can sum to more than one; no entry node receiving an edge), and the 9.80 (a) switch added, default free. noisy_or_pathway_module_model.py is unchanged.",
+   "reason": "The lead's \"Under item 37f (not built)\" is no longer true of the item: its root-finder is built. The clauses it governs (gains lose the 0.9 cap; b and the pH weight inside the loop) are the unbuilt parts, so the parenthetical is corrected to the built fact, in the same wording used for the other 37f passages in this landing. Table .21371 holds as a description of the built encoder. S, \"signed share ... each row's absolute values sum to <= 1\", is the in-degree shares; spectral, whose rows can exceed one, is an ablation and its entries are not shares. gain_r \"(0, 0.9); binds (-0.9, 0.9)\" holds under both 9.80 (a) settings, since the capped gain is the primary times a sigmoid. \"Every edge of one type shares it\" is true as built; 9.167's per-edge constants are not built. The w_pH, b, entry-gain and h rows are unaffected.",
+   "edits": [
+    {
+     "old": "Under item 37f (not built) the gains",
+     "new": "Under item 37f (of it only the root-finder is built, decision 9.157) the gains",
+     "why": "Row 9.81 now records 37f's root-finder as built (9.157). The gain-cap removal and the move of b and the pH weight into the loop remain unbuilt. The correction is clear-cut."
+    }
+   ],
+   "registry_add": {
+    "decisions": [
+     "9.157",
+     "9.80"
+    ]
+   },
+   "note_for_owner": "Add 9.80 because the gain_r row gives the relation gains' range, which 9.80 (a) constrains for couples_secondary when the switch is on. Add 9.157 because the corrected lead names it."
+  },
+  {
+   "id": "mtp7zsmsxgy.24431",
+   "verdict": "holds",
+   "what_changed": "The 9.81 status now records 37f's root-finder as built, with a pointer to 9.167. The encoder's contraction comments were scoped and the 9.80 (a) switch added; the docstring and initialization lines on time scale are untouched.",
+   "reason": "Both quotations are still verbatim in linear_response_encoder.py at HEAD: \"each with its own per-relation gains, so the channels settle at different time scales\" at lines 81-82, and \"so channels start at different time scales\" at line 1186. --channels-per-cell-class exists in run_main_model.py. Nothing in the landing bears on the reading of \"time scale\".",
+   "edits": []
+  },
+  {
+   "id": "mtp7zsmsxgy.2802",
+   "verdict": "owner",
+   "what_changed": "The 9.81 status now records \"of (a), item 37f's root-finder is built, decision 9.157\", with a pointer to 9.167. Encoder comments only, plus the 9.80 (a) switch.",
+   "reason": "The passage already says the root-finder is built and the saturation is not, so the landing changes nothing it states. But read as a statement about the built state, \"Item 37f's root-finder (...) gives up that closed form\" is untrue. The built root-finder solves the linear map, whose steady state keeps its closed form; 9.81 (iv) says the closed form is used in practice as encoder.response() at fixed gains. 9.81 says it is the saturating model that \"replaces the registered reason for the linear-response encoder, the closed form\". The wording was accepted at rev 267 and the sentence can also be read as about 37f's design, so the re-attribution is not clear-cut and is left to the owner.",
+   "edits": [
+    {
+     "old": "Item 37f's root-finder (registered 23 November 2026; the root-finder is built, decision 9.157, the saturation is not) gives up that closed form;",
+     "new": "Item 37f's saturation inside the loop (registered 23 November 2026, not built) gives up that closed form; its root-finder is built (decision 9.157) and solves the linear map, whose steady state keeps it;",
+     "why": "This puts the loss of the closed form on the unbuilt saturation, as row 9.81 does, rather than on the built root-finder, which leaves the linear steady state intact."
+    }
+   ],
+   "registry_add": {
+    "decisions": [
+     "9.157"
+    ],
+    "files": [
+     "mechanistic_pathway_learning/models/root_finder.py"
+    ]
+   },
+   "note_for_owner": "Proposed for the owner's reading because the change predates this landing: the passage was accepted at rev 267. Add 9.157 and root_finder.py, since the passage names the built root-finder."
+  },
+  {
+   "id": "mtp7zsmsxgy.3159",
+   "verdict": "holds",
+   "what_changed": "The 9.81 status records the root-finder as built. Encoder: contraction comments and the 9.80 (a) switch; the pH code is untouched.",
+   "reason": "calibrate_ph_sensitivity is still called by nothing outside tests; it is only defined, at encoder line 1530. The planted pH-optimum controls of 9.135 that arrive in this landing do not call it. The pH ceiling is still inert in the trainer.",
+   "edits": []
+  },
+  {
+   "id": "mtp7zsmsxgy.20783",
+   "verdict": "holds",
+   "what_changed": "The 9.81 status records the root-finder as built. Encoder: contraction comments and the 9.80 (a) switch. compartment_ph.py is unchanged.",
+   "reason": "The class bottleneck pass still runs under torch.no_grad with no parameter (encoder lines 1611-1616). log_ph_sensitivity is still initialised to zeros, so the sensitivity starts at 1 (line 989). calibrate_ph_sensitivity is never called. Both facts hold as built.",
+   "edits": []
+  }
+ ],
+ "extra": "Notes for this group are under /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/branches_1209/sheet_check/: the progress log g4_channels_quantities.progress.md, item37b_*.md, row980/9167/9170_HEAD.txt, row981/976_{b2e857f7,26e4976f}.txt, and the renders in g4_render/ (originals plus 098c9a09-8f0f_new.png). Every widget was read at pub 6 and every passage at doc rev 271. Pre-existing and outside this landing: the cell-class paragraph of the encoder's module docstring still describes the per-step product rule, although class_weight_rule defaults to limiting_step."
+}

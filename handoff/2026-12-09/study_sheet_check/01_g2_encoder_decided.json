@@ -1,0 +1,191 @@
+{
+ "group": "g2_encoder_decided",
+ "doc_revision_read": 271,
+ "entries": [
+  {
+   "id": "20cf5467-e80b",
+   "verdict": "edit",
+   "what_changed": "Row 9.81 (the same text at df43906c as at every other stamp in this group): its status now reads 'ruled and registered, not built (of (a), item 37f's root-finder is built, decision 9.157, on main since 8 December 2026)', and it gains a dated addition of 9 December pointing to 9.167. Row 9.167 is ruled, not built: (1) saturation acts on the edge, so 9.81 (a)'s 'at the nodes whose mechanism saturates' reads 'on the edges whose binding step saturates'; (2) no saturation at integrator nodes; the accepted plan sources each edge's K and S0 and learns neither, and an edge with no sourced S0 stays linear. In linear_response_encoder.py the contraction comments are now scoped (mean aggregator, every normalisation but spectral, entry nodes) and 9.80 (a) is built behind secondary_coupling_gain, default 'free'. In root_finder.py only the Stability paragraph changed (scope; item 40 (4)'s continuous-time reading since 7 December). Row 9.80 was ruled 7 December: option (a), the secondary coupling gain capped at the primary.",
+   "reason": "State 'decided'. The root-finder box drew 'Inside: soft saturation (Michaelis-Menten or Hill), floor at \u22121 for every node' without saying where saturation acts. The task requires this diagram to show 9.167 (1) and (2) when it shows where saturation acts, and it does. The edit splits that line into three: saturation on the edges whose binding step saturates, with K and S0 sourced and not learned and the edge linear without a sourced S0 (9.167 (1) and its accepted plan); no saturation at integrator nodes (9.167 (2)); and the floor at \u22121 for every node, which 37f (2) still registers (9.167 records the session's reading that the floor is not a saturation). The 'Relation gains, unclamped' box gains 'Secondary coupling \u2264 primary (9.80)'. 9.80 (a) is ruled and changes the gains as decided, and no registered diagram depicts 9.80 yet. The rest is layout to fit the three new lines: the two upper boxes go from 134 to 156, the root box from 266 to 310, b3/b4/b5/b6 shift by 22 and then 66, the learned container grows by 66 and so does the viewBox. Each old string occurs exactly once, and the edits do not depend on their order. I applied them to a byte-exact copy of the source (it matches docs/study_sheet_figures/sources/20cf5467-e80b.jsx) and rendered it with the repository's harness: no text over a border or the frame, and the widest new line is 596 px in Inter against 664 px available. The edited source and PNG are in the scratch folder g2_render. Everything else still holds. Root-e/g/h already match the built root-finder and item 40 (4)'s eigenvalue reading. The subtitle 'only the root-finder is built' matches 9.81's new status. The decided diagram makes no contraction claim, so the corrected comments do not bear on it.",
+   "edits": [
+    {
+     "old": "b1 = 428, b3 = 594, b4 = 892, b5 = 1036, b6 = 1158",
+     "new": "b1 = 428, b3 = 616, b4 = 958, b5 = 1102, b6 = 1224",
+     "why": "layout: room for one more line in the gains box and two more in the root box"
+    },
+    {
+     "old": "viewBox='0 0 760 1288'",
+     "new": "viewBox='0 0 760 1354'",
+     "why": "layout: frame grows by 66"
+    },
+    {
+     "old": "<rect x='24' y='386' width='712' height='878'",
+     "new": "<rect x='24' y='386' width='712' height='944'",
+     "why": "layout: learned container grows by 66"
+    },
+    {
+     "old": "`M206 ${b1 + 134}V${b3}`",
+     "new": "`M206 ${b1 + 156}V${b3}`",
+     "why": "layout: connector leaves the taller input box"
+    },
+    {
+     "old": "`M554 ${b1 + 134}V${b3}`",
+     "new": "`M554 ${b1 + 156}V${b3}`",
+     "why": "layout: connector leaves the taller gains box"
+    },
+    {
+     "old": "`M206 ${b3 + 266}V${b4}`",
+     "new": "`M206 ${b3 + 310}V${b4}`",
+     "why": "layout: connector leaves the taller root box"
+    },
+    {
+     "old": "{box(L, b1, HW, 134, false)}",
+     "new": "{box(L, b1, HW, 156, false)}",
+     "why": "layout: the input box matches the gains box"
+    },
+    {
+     "old": "{box(R2, b1, HW, 134, false)}",
+     "new": "{box(R2, b1, HW, 156, false)}",
+     "why": "layout: the gains box takes one more line"
+    },
+    {
+     "old": "or stays fixed if it has none</text></g>",
+     "new": "or stays fixed if it has none</text><text data-claude-text-id='gain-e' x={R2 + 16} y={b1 + 140} fill={ink}>Secondary coupling \u2264 primary (9.80)</text></g>",
+     "why": "9.80 (a), ruled 7 December 2026: the secondary coupling gain is capped at the primary"
+    },
+    {
+     "old": "{box(L, b3, FW, 266, true)}",
+     "new": "{box(L, b3, FW, 310, true)}",
+     "why": "layout: the root box takes two more lines"
+    },
+    {
+     "old": "<text data-claude-text-id='root-b' x={L + 16} y={b3 + 74} fill={ink}>Inside: soft saturation (Michaelis-Menten or Hill), floor at \u22121 for every node</text>",
+     "new": "<text data-claude-text-id='root-b' x={L + 16} y={b3 + 74} fill={ink}>Inside: soft saturation (Michaelis-Menten or Hill) on the edges whose binding</text><text data-claude-text-id='root-b2' x={L + 16} y={b3 + 96} fill={ink}>step saturates (9.167 (1)); K and S0 sourced, not learned; no sourced S0: linear</text><text data-claude-text-id='root-b3' x={L + 16} y={b3 + 118} fill={ink}>No saturation at integrator nodes (9.167 (2)); floor at \u22121 for every node</text>",
+     "why": "9.167 (1) with its accepted plan for the constants, and 9.167 (2); the floor stays as 37f (2) registers it"
+    },
+    {
+     "old": "data-claude-text-id='root-c' x={L + 16} y={b3 + 96}",
+     "new": "data-claude-text-id='root-c' x={L + 16} y={b3 + 140}",
+     "why": "layout: shift down two lines"
+    },
+    {
+     "old": "data-claude-text-id='root-d' x={L + 16} y={b3 + 118}",
+     "new": "data-claude-text-id='root-d' x={L + 16} y={b3 + 162}",
+     "why": "layout: shift down two lines"
+    },
+    {
+     "old": "data-claude-text-id='root-ph' x={L + 16} y={b3 + 140}",
+     "new": "data-claude-text-id='root-ph' x={L + 16} y={b3 + 184}",
+     "why": "layout: shift down two lines"
+    },
+    {
+     "old": "data-claude-text-id='root-ph2' x={L + 16} y={b3 + 162}",
+     "new": "data-claude-text-id='root-ph2' x={L + 16} y={b3 + 206}",
+     "why": "layout: shift down two lines"
+    },
+    {
+     "old": "data-claude-text-id='root-e' x={L + 16} y={b3 + 184}",
+     "new": "data-claude-text-id='root-e' x={L + 16} y={b3 + 228}",
+     "why": "layout: shift down two lines"
+    },
+    {
+     "old": "data-claude-text-id='root-g' x={L + 16} y={b3 + 206}",
+     "new": "data-claude-text-id='root-g' x={L + 16} y={b3 + 250}",
+     "why": "layout: shift down two lines"
+    },
+    {
+     "old": "data-claude-text-id='root-h' x={L + 16} y={b3 + 228}",
+     "new": "data-claude-text-id='root-h' x={L + 16} y={b3 + 272}",
+     "why": "layout: shift down two lines"
+    },
+    {
+     "old": "data-claude-text-id='root-f' x={L + 16} y={b3 + 250}",
+     "new": "data-claude-text-id='root-f' x={L + 16} y={b3 + 294}",
+     "why": "layout: shift down two lines"
+    }
+   ],
+   "registry_add": {
+    "decisions": [
+     "9.167",
+     "9.80",
+     "9.170"
+    ]
+   },
+   "note_for_owner": "No edit is proposed for these, since none is ruled. (a) The line 'Inside: headroom, sourced per node, learned per relation type where unsourced' is 37f (3) and (4) as registered. 9.167 leaves open what a node's headroom does and so whether 37f (4)'s learned fallback stays; if it stays, the session reads (2) as narrowing it at integrator nodes. (b) 9.170 governs which physiology-graph parameters may be learned. Its row does not say whether its criterion reaches the relation gains, the per-relation-type headroom fallback or the per-protein pH centre of 9.135. 9.170 is added to the registry here because the 'learned' and 'fixed' containers draw which parameters are learned. (c) 9.80 (a) is built as the primary gain times sigmoid(theta), theta a gain logit. 9.170 records the owner's 'there shouldn't be any logits in the base physiology graph. only in the readout head', and neither row says whether the relation gains belong to the physiology graph. The new line says only 'Secondary coupling \u2264 primary (9.80)', so it takes no side. 9.80 (a) is built behind a switch, off by default; the decided diagram shows it on, as the ruling intends for the rebuild."
+  },
+  {
+   "id": "64d7b2e6-81e2",
+   "verdict": "holds",
+   "what_changed": "Row 9.81: its status now records that 37f's root-finder is built (9.157), plus the dated addition pointing to 9.167. Item 37o: a dated addition of 9 December about the dry run and the sensitivity rank; nothing changed about the proton merge. Encoder and root_finder.py: comment-only scoping of the contraction, and the 9.80 (a) switch.",
+   "reason": "State 'decided'. Stage 4 says 'Steady states along an exposure ramp; no 0.9 gain clamp' and 'Inside it: saturation, headroom, bottleneck, pH ceiling'. That agrees with 9.167: the edge maps sit inside the encoder's loop, and (2) only removes saturation at integrator nodes. The diagram makes no contraction claim. It does not draw the root-finder as unbuilt. The subtitle 'Ruled 8 Nov to 7 Dec, not built' is true of the content drawn (the ramp, saturation, headroom, bottleneck and pH ceiling inside the loop, and the item-37 data steps). 'H+ merged per compartment (item 37o, coded)' is untouched by 37o's change. The coupling gains and learned parameters are not drawn, so 9.80 and 9.170 do not apply. 9.167 is added to the registry because the diagram says where saturation sits.",
+   "edits": [],
+   "registry_add": {
+    "decisions": [
+     "9.167"
+    ]
+   }
+  },
+  {
+   "id": "mtp7zsmsxgy.14955",
+   "verdict": "holds",
+   "what_changed": "Row 9.81's status now records 37f's root-finder as built (9.157), plus the dated addition pointing to 9.167. linear_response_encoder.py and root_finder.py changed only in comments (contraction scope, the 9.80 (a) switch docs, and item 40 (4)'s stability reading).",
+   "reason": "The passage reads: 'As built, the nonlinearities switched on by default (bottleneck, pH weight) sit after the loop; the in-loop aggregators and edge gates are off ... As decided (item 37f, not built), saturation, the bottleneck and the pH ceiling sit inside the loop, where a root-finder solves for the fixed point with them in it.' The as-built half is unchanged: the bottleneck and pH weight are still after the loop, and the mixture aggregator and edge gates are still off by default. 'Not built' is said of the arrangement the sentence names, the three nonlinearities inside the loop with the root-finder solving with them in it, and that is still unbuilt. The root-finder itself was built on 8 December, before this passage's stamp at d42bb55e, and this landing only records that in 9.81, so no landing made the sentence untrue. 'Inside the loop' agrees with 9.167, which places the maps on the edges inside the loop. The passage repeats no contraction claim. 9.167 is added to the registry because the passage says where saturation sits.",
+   "edits": [],
+   "registry_add": {
+    "decisions": [
+     "9.167"
+    ]
+   }
+  },
+  {
+   "id": "mtp7zsmsxgy.13026",
+   "verdict": "holds",
+   "what_changed": "Row 9.81: the status note on 37f's root-finder (9.157) and the dated addition pointing to 9.167. Row 9.97 between a40bc539 and HEAD: B13 ruled 8 December ('driven by Gi/o-derived G beta gamma' is a description only, nothing built, the owner: 'Option a'); the Q1/Q2 paragraph moved verbatim to docs/records/2026-12/decision_9_97_text_moved_2026-12-08.md for length; checking a Consensus quotation is now listed under Opus.",
+   "reason": "The sentence 'Eight cases need a nonlinearity; the in-loop aggregators stay safe only because each statistic is odd and positively homogeneous, and saturation breaks exactly that' holds. 'Safe' is about the sign bias of the mixture statistics (docs/nonlinearity_inventory.md section 3), not about contraction. The corrected CrossRelationAggregator docstring still keeps zero output for zero input and positive homogeneity. A Michaelis-Menten edge map under 9.167 is neither odd nor homogeneous, so 'saturation breaks exactly that' still holds. The sentence 'Item 37f (registered 23 November 2026, not built) puts soft saturation inside the loop all the same, with a floor at \u22121 for every node' holds as well. The saturation and the floor it names are not built. 'Inside the loop' agrees with 9.167 (1). The floor at \u22121 for every node is still 37f (2), which 9.167 leaves in place, on the session's reading that a floor is not a saturation. The root-finder was built before the stamp at a40bc539, and this landing only records it in 9.81. Table .13192 also holds. Its eight cases say nothing about B13 or 9.97's conjunction question. Rows 6 and 7 tag only unbuilt parts of 37f with '(not built)'. Row 8's 'excluded by the contraction bound as built' is true of the default build on the current graph: forward_cone with the mean aggregator, under which the corrected comments keep the contraction on the states the solve visits, and v0.4 has no entry nodes. Row 8's decided text (two steady states, branch from rest, fold jump) is unchanged by 9.167. 9.167 is added to the registry because the passage and row 7 say where saturation and the floor act.",
+   "edits": [],
+   "registry_add": {
+    "decisions": [
+     "9.167"
+    ]
+   }
+  },
+  {
+   "id": "mtp7zsmsxgy.28782",
+   "verdict": "edit",
+   "what_changed": "linear_response_encoder.py and root_finder.py (comments): the 0.9 max-norm contraction, and with it the unique fixed point, is now stated only under the mean aggregator (the default, and the only one the cone normalisations accept) and every normalisation but spectral. It holds on a graph without entry nodes. Where entry nodes receive no edge, the first round sets them and the other nodes contract by 0.9 from there. Where an entry node receives an edge ('sequesters' from a carrier, or the 'clears' edges the v5 graph is to carry), or under softmax_mixture or spectral, it does not follow from these bounds (found 8 and 9 December 2026). An entry edge is added outside the normalisation with a gain the clamp does not bound. Row 9.81: the root-finder status note and the 9.167 addition.",
+   "reason": "The 'Contraction bound' row has the formula '|g_r| \u2264 0.9, and each row of \u03a3_r |S_r| \u2264 1' and says 'what guarantees one fixed point, as built.' That is the unscoped claim the comments now correct. The built code takes entry nodes, whose edges sit outside the normalisation and the clamp, and the comments name spectral and softmax_mixture as configurations where the bound does not follow. The correction only states the scope the built code records, so it is clear-cut. It also says that the current release (v0.4, which has no entry nodes, per the encoder's comment) is covered, so the default build's claim stands. The other rows hold. The Fixed point row already says the root-finder is built (9.157), and its 'Item 37f (not built) puts saturation inside the update' is true of the saturation it names. The bottleneck, pH and clamp rows tag only unbuilt parts of 37f. The forward-cone row is unchanged. The head rows (module activation, noisy-OR, propensity, PU likelihood, description length, occupancy) are untouched by this landing. 9.167 is added to the registry because the Fixed point row says where saturation sits ('inside the update').",
+   "edits": [
+    {
+     "old": "what guarantees one fixed point, as built.",
+     "new": "what guarantees one fixed point, as built, under the mean aggregator (the default) and every normalisation but spectral, on a graph without entry nodes (v0.4 has none); where entry nodes receive no edge one fixed point still follows, and where one receives an edge, as the clears edges the v5 graph is to carry would, it does not follow from these bounds.",
+     "why": "The 9 December comments in linear_response_encoder.py and root_finder.py scope the contraction and the unique fixed point to these conditions. The row repeated the unscoped claim. The old string spans text runs .29044 and .40065 of cell .29042 and occurs once in the doc."
+    }
+   ],
+   "registry_add": {
+    "decisions": [
+     "9.167"
+    ]
+   }
+  },
+  {
+   "id": "mtp7zsmsxgy.70",
+   "verdict": "holds",
+   "what_changed": "Row 9.81's status now records 37f's root-finder as built (9.157), plus the dated addition pointing to 9.167.",
+   "reason": "'to a steady state (as built, the fixed point of a linear operator; as decided in amendment items 37f and 40, the steady states of a saturating update solved from rest as the exposure rises)' is still true. The built root-finder solves the linear operator's fixed point. Under 9.167 the decided update still saturates, now on its edges, and is still solved from rest along the exposure ramp. The paragraph does not say where saturation acts, makes no contraction claim and does not draw learned parameters, so nothing needs adding to its registry.",
+   "edits": []
+  },
+  {
+   "id": "15dbd45a-f218",
+   "verdict": "holds",
+   "what_changed": "Row 9.81: the root-finder status note and the 9.167 addition.",
+   "reason": "State 'built_and_decided'. 'Decided (items 37f and 40, not built): the head reads each level of a rising exposure; a symptom takes its highest logit' is true: the ramp reading is not built, and the root-finder is not named. 'Encoder field: the settled, gated response at every node' is unchanged. The head's learned parameters (log \u03b1, r, c, links, leaks) stay learned under 9.170, which puts the readout head outside its criterion ('learned as before') and places logits in the readout head only. So the diagram is true of both states, and 9.170 is added to the registry because the diagram draws which head parameters are learned. The 9.158 key lines are unchanged by this landing.",
+   "edits": [],
+   "registry_add": {
+    "decisions": [
+     "9.170"
+    ]
+   }
+  }
+ ],
+ "extra": "Doc revision read: 271 (prose node d9e8351f-e3f9); widget versions read: 20cf5467-e80b pub 23, 64d7b2e6-81e2 pub 19, 15dbd45a-f218 pub 8. The progress log is /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/branches_1209/sheet_check/g2_encoder_decided.progress.md. The edited source and its render are /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/branches_1209/sheet_check/g2_render/new_20cf5467-e80b.jsx and /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/branches_1209/sheet_check/g2_render/new_20cf5467-e80b.png. The edits as JSON are /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/branches_1209/sheet_check/g2_render/edits_20cf5467.json, and the renderer (which writes to scratch only) is render.mjs in the same folder. Two points for the other groups. (1) Passage mtp7zsmsxgy.11532 (concept 1, not in this group) states 'Every relation gain satisfies |gain_r| \u2264 0.9 and every row of the summed absolute adjacency sums to at most 1, so the map is a contraction and the fixed point is unique.' That is the same unscoped claim the 9 December comments correct (mean aggregator, every normalisation but spectral, entry nodes), and it needs the scope this group proposes for the equations table's Contraction bound row. (2) 'registered 23 November 2026, not built' also appears in mtp7zsmsxgy.20142 and .11532. This group held its own instances (14955, 13026, the equations Fixed point row) on the reading that 'not built' is said of the unbuilt content each sentence names, since the root-finder was built on 8 December, before those stamps; other groups may want to read their instances the same way. 9.80 is not listed by any registry entry before this proposal, so adding it to 20cf5467-e80b covers the rule that a ruled architectural decision is depicted somewhere. If another group draws the coupling gains, both can carry it."
+}
