@@ -47,8 +47,8 @@ it covers. With --phenopacket-exclusions-as-negative, a pair with assessed indiv
 a carved-out descendant of the construct, and no positive record of any grade in the evidence table gets a row with
 counts_as_negative True and evidenced_negative_source "Phenopacket-Store", which the loader reads as an evidenced
 negative on an otherwise unlabelled pair (mechanistic_pathway_learning/evidence/phenopacket_store.py states when an
-exclusion counts). Since 7 December 2026 (decision 9.92) a perturbation with no positive of a label grade enters the
-loader's perturbation set with its evidenced negatives alone (evaluation/experiment_data.py,
+exclusion counts). Since 9 December 2026 (decision 9.92, ruled 7 December 2026) a perturbation with no positive of a
+label grade enters the loader's perturbation set with its evidenced negatives alone (evaluation/experiment_data.py,
 perturbations_with_evidenced_negatives_alone), so such a row is placed on a gene without a label positive too; a
 neomorph with no row of the evidence table, and a gene the graph does not hold, are still left out. With
 --phenopacket-frequency, a gene pair HPO gives no frequency takes k/n as its frequency and goes through the 0.30 rule,

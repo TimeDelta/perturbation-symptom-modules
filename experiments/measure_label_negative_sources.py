@@ -73,12 +73,12 @@ def measure_phenopackets(directory: Path, records: pd.DataFrame, kept: set[tuple
     label_positive = set(zip(claims.perturbation_id, claims.symptom))
     with_a_label_grade_positive = set(claims.perturbation_id)  # the loader's perturbation set under the default label grades, before 9.92's negatives
     in_the_table = set(records.perturbation_id)
-    # Since 7 December 2026 (decision 9.92) a perturbation with no label-grade positive enters with its evidenced negatives
-    # alone (evaluation/experiment_data.py, perturbations_with_evidenced_negatives_alone): seeded from its own rows of any
-    # grade, or, with none, from its gene node when its id is a bare gene or a gain of function. The counts are keyed on
-    # the graph's gene nodes (experiments/build_phenopacket_counts.py --graph-dir), so on that graph every such gene is a
-    # node; only a neomorph with no row stays out. A negative on a symptom that is not a column of the load is not
-    # placed either, which this count, read without a load, does not see.
+    # Since 9 December 2026 (decision 9.92, ruled 7 December 2026) a perturbation with no label-grade positive enters
+    # with its evidenced negatives alone (evaluation/experiment_data.py, perturbations_with_evidenced_negatives_alone):
+    # seeded from its own rows of any grade, or, with none, from its gene node when its id is a bare gene or a gain of
+    # function. The counts are keyed on the graph's gene nodes (experiments/build_phenopacket_counts.py --graph-dir), so
+    # on that graph every such gene is a node; only a neomorph with no row stays out. A negative on a symptom that is
+    # not a column of the load is not placed either, which this count, read without a load, does not see.
     def the_loader_places(perturbation_id: str) -> bool:
         return perturbation_id in in_the_table or gene_seed_of_perturbation_id(perturbation_id) is not None
     result = {"release": summary["release"], "key": key, "crosswalk": summary["crosswalk"], "phenopackets": summary["phenopackets"],
