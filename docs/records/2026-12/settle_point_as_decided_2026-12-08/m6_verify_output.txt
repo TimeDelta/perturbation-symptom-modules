@@ -1,0 +1,9 @@
+rest at u=0: J_Phi eigenvalues [-0.7459+0.j      0.3729+4.0175j  0.3729-4.0175j] max Re 0.3729 max |eig| 4.0347
+flow from rest (equal rates): state [-0.99502 -0.03089  0.23481], residual 8.3e-17, J_Phi eig [-0.0037+0.j      0.0019+4.5612j  0.0019-4.5612j], max Re 0.0019 (registered test: stable if < 1), max |eig| 4.5612 (undamped round settles if < 1)
+undamped round / ramp: state [10.       8.55558 -1.     ], residual 0.0e+00, J_Phi eig [-0.0005+0.j  0.0005+0.j  0.    +0.j], max Re 0.0005 (registered test: stable if < 1), max |eig| 0.0005 (undamped round settles if < 1)
+flow continued from the low state (+1e-6) for t = 2000 ends at [-0.99502 -0.03089  0.23481]
+stepped relaxation, step 1.0, from the low state: ends at [10.      8.5556 -1.    ]
+stepped relaxation, step 0.5, from the low state: ends at [10.      8.5556 -1.    ]
+stepped relaxation, step 0.2, from the low state: ends at [10.      8.5556 -1.    ]
+stepped relaxation, step 0.05, from the low state: ends at [-0.995  -0.0309  0.2348]
+C8 toggle, undamped round, two consecutive iterates: [0.9856 0.9856] [-0.9856 -0.9856]

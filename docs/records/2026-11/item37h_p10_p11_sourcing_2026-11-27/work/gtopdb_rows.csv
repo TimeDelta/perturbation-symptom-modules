@@ -1,0 +1,370 @@
+drug_chembl_id,drug,gene,gtopdb_ligand_id,ligand_match,gtopdb_target,gtopdb_target_id,target_genes,species,type,action,units,high,median,low,orig_units,orig_median_nm,relation,assay,pmid
+CHEMBL1027,tiagabine,SLC6A1,4818,ChEMBL id,GAT1,929,SLC6A1,Human,Inhibitor,Inhibition,pIC50,,7.199999809265137,,IC50,70.0,=,,7851497
+CHEMBL1065,methysergide,HTR2B,134,ChEMBL id,5-HT<sub>2B</sub> receptor,7,HTR2B,Human,Agonist,Partial agonist,pKi,9.399999618530273,,8.0,-,,=,,15322733|11104741|9459568
+CHEMBL1065,methysergide,HTR2B,134,ChEMBL id,5-HT<sub>2B</sub> receptor,7,Htr2b,Rat,Agonist,Partial agonist,pKi,,8.2,,,,,,8450835
+CHEMBL1065,methysergide,HTR2C,134,ChEMBL id,5-HT<sub>2C</sub> receptor,8,Htr2c,Rat,Agonist,Partial agonist,pKi,,8.7,,,,,,11104741
+CHEMBL1065,methysergide,HTR2C,134,ChEMBL id,5-HT<sub>2C</sub> receptor,8,Htr2c,Rat,Antagonist,Antagonist,pKi,,9.3,,,,,,9282936
+CHEMBL1065,methysergide,HTR2C,134,ChEMBL id,5-HT<sub>2C</sub> receptor,8,HTR2C,Human,Antagonist,Antagonist,pKi,9.100000381469727,,8.600000381469727,-,,=,,15322733|10611640
+CHEMBL1076903,varenicline,CHRNA4,5459,INN/name,nicotinic acetylcholine receptor &alpha;4 subunit,465,CHRNA4,Human,Agonist,Agonist,pKi,,9.960000038146973,,Ki,0.10999999940395355,=,Binding affinity to human nicotinic acetylcholine receptor &alpha;4&beta;2 expressed in IMR32 cells using [<sup>3</sup>H]epibatidine radioligand.,16171993
+CHEMBL1076903,varenicline,CHRNA4,5459,INN/name,nicotinic acetylcholine receptor &alpha;4 subunit,465,CHRNA4,Human,Agonist,Agonist,pKi,,10.399999618530273,,Ki,0.03999999910593033,=,"<i>In vitro</i> affinity for recombinant human &alpha;4&beta;2 receptors in membranes from transfected CHO-K1 cells, determined by displacement of [<sup>3</sup>H]-(−)-cytisine.",32026697
+CHEMBL1077896,ropivacaine,SCN5A,7602,ChEMBL id,Na<sub>v</sub>1.5,582,SCN5A,Human,Channel blocker,Pore blocker,pIC50,,4.559999942779541,,IC50,27300.0,=,,25692452
+CHEMBL1077896,ropivacaine,SCN5A,7602,ChEMBL id,Na<sub>v</sub>1.5,582,SCN5A,Human,Channel blocker,Pore blocker,pIC50,,3.490000009536743,,IC50,322200.0,=,,25692452
+CHEMBL1083659,suvorexant,HCRTR2,2890,ChEMBL id,OX<sub>2</sub> receptor,322,HCRTR2,Human,Antagonist,Antagonist,pKi,,9.399999618530273,,-,,=,,28663311
+CHEMBL1083659,suvorexant,HCRTR2,2890,ChEMBL id,OX<sub>2</sub> receptor,322,Hcrtr2,Rat,Antagonist,Antagonist,pKi,,9.0,,-,,=,,28663311
+CHEMBL1083659,suvorexant,HCRTR2,2890,ChEMBL id,OX<sub>2</sub> receptor,322,HCRTR2,Human,Antagonist,Antagonist,pKi,9.5,,8.899999618530273,Ki,,=,,20565075|24376396|23692283|31860301
+CHEMBL1083659,suvorexant,HCRTR1,2890,ChEMBL id,OX<sub>1</sub> receptor,321,HCRTR1,Human,Antagonist,Antagonist,pKi,9.300000190734863,,8.699999809265137,Ki,0.5009999871253967,=,,20565075|24376396|23692283|31860301
+CHEMBL1083659,suvorexant,HCRTR1,2890,ChEMBL id,OX<sub>1</sub> receptor,321,HCRTR1,Human,Antagonist,Antagonist,pKi,,9.199999809265137,,-,,=,,28663311
+CHEMBL10878,agomelatine,MTNR1A,198,ChEMBL id,MT<sub>1</sub> receptor,287,MTNR1A,Human,Agonist,Full agonist,pKi,10.399999618530273,,10.0,-,,=,,12764576|9618428
+CHEMBL10878,agomelatine,MTNR1B,198,ChEMBL id,MT<sub>2</sub> receptor,288,MTNR1B,Human,Agonist,Full agonist,pKi,10.5,,9.899999618530273,-,,=,,12764576|9618428
+CHEMBL10878,agomelatine,HTR2C,198,ChEMBL id,5-HT<sub>2C</sub> receptor,8,HTR2C,Human,Antagonist,Antagonist,pKi,,6.199999809265137,,-,,=,,12750432
+CHEMBL1089,phenelzine,MAOA,7266,ChEMBL id,Monoamine oxidase A,2489,MAOA,Human,Inhibitor,Irreversible inhibition,pKi,,7.329999923706055,,Ki,47.0,=,,18426226
+CHEMBL1089,phenelzine,MAOB,7266,ChEMBL id,Monoamine oxidase B,2490,MAOB,Human,Inhibitor,Irreversible inhibition,pKi,,7.820000171661377,,Ki,15.0,=,,18426226
+CHEMBL1089318,opicapone,COMT,8988,INN/name,Catechol-O-methyltransferase,2472,Comt,Rat,Inhibitor,Inhibition,pKi,,8.819999694824219,,Ki,1.5,=,,24847974
+CHEMBL1089318,opicapone,COMT,8988,INN/name,Catechol-O-methyltransferase,2472,Comt,Mouse,Inhibitor,Inhibition,pKi,,8.819999694824219,,Ki,1.5,=,,24847974
+CHEMBL1089318,opicapone,COMT,8988,INN/name,Catechol-O-methyltransferase,2472,COMT,Human,Inhibitor,Inhibition,pKi,,9.0,,Ki,1.0,=,,24847974
+CHEMBL11,imipramine,SLC6A4,357,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKi,,7.690000057220459,,Ki,20.299999237060547,=,Displacement of [<sup>3</sup>H]citalopram from hSERT.,8496700
+CHEMBL11,imipramine,SLC6A2,357,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,7.800000190734863,,Ki,16.0,=,,
+CHEMBL1112,aripiprazole,DRD2,34,ChEMBL id,D<sub>2</sub> receptor,215,Drd2,Rat,Agonist,Partial agonist,pKi,,9.7,,,,,,10617689
+CHEMBL1112,aripiprazole,DRD2,34,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Agonist,Partial agonist,pEC50,,7.420000076293945,,EC50,38.0,=,Measuring cAMP production via the Gi-coupled signaling pathway,22025698
+CHEMBL1112,aripiprazole,DRD2,34,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Agonist,Partial agonist,pKi,,9.100000381469727,,Ki,0.800000011920929,=,,23279866
+CHEMBL1112,aripiprazole,HTR1A,34,ChEMBL id,5-HT<sub>1A</sub> receptor,1,HTR1A,Human,Agonist,Partial agonist,pKi,,8.199999809265137,,-,,=,,12784105
+CHEMBL1112,aripiprazole,HTR2A,34,ChEMBL id,5-HT<sub>2A</sub> receptor,6,Htr2a,Rat,Agonist,Partial agonist,pKi,,7.699999809265137,,-,,=,,12784105
+CHEMBL1112,aripiprazole,HTR2A,34,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Agonist,Partial agonist,pKi,8.100000381469727,,7.5,-,,=,,12784105|12629531
+CHEMBL1113,amoxapine,SLC6A4,201,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKi,,7.739999771118164,,Ki,18.0,=,,
+CHEMBL1113,amoxapine,SLC6A2,201,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,7.889999866485596,,Ki,13.0,=,,
+CHEMBL1115,pyridostigmine,ACHE,8994,ChEMBL id,acetylcholinesterase (Yt blood group),2465,ACHE,Human,Inhibitor,Inhibition,pIC50,,6.440000057220459,,IC50,360.0,=,Inhibition of human erythrocyte ACHE activity by a modified Ellman assay.,20627738
+CHEMBL1118,desvenlafaxine,SLC6A4,7158,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKi,,7.820000171661377,,Ki,15.0,=,,24900709
+CHEMBL1118,desvenlafaxine,SLC6A2,7158,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,6.190000057220459,,Ki,650.0,>,,24900709
+CHEMBL112,acetaminophen,PTGS2,5239,ChEMBL id,COX-2 ,1376,PTGS2,Human,Inhibitor,Inhibition,pKi,,4.590000152587891,,Ki,25800.0,=,,17884974
+CHEMBL112,acetaminophen,PTGS1,5239,ChEMBL id,COX-1 ,1375,PTGS1,Human,Inhibitor,Inhibition,pKi,,3.940000057220459,,Ki,113600.0,=,,17884974
+CHEMBL113,caffeine,ADORA1,407,ChEMBL id,A<sub>1</sub> receptor,18,ADORA1,Human,Antagonist,Antagonist,pKi,4.96999979019165,,4.349999904632568,Ki,,=,,8469419|14563788
+CHEMBL113,caffeine,ADORA1,407,ChEMBL id,A<sub>1</sub> receptor,18,Adora1,Rat,Antagonist,Antagonist,pKi,4.39,,4.36,Ki,,=,,8182711|1658821
+CHEMBL113,caffeine,ADORA2B,407,ChEMBL id,A<sub>2B</sub> receptor,20,Adora2b,Rat,Antagonist,Antagonist,pKi,,4.52,,Ki,30000.0,=,,8135856
+CHEMBL113,caffeine,ADORA2B,407,ChEMBL id,A<sub>2B</sub> receptor,20,Adora2b,Mouse,Antagonist,Antagonist,pKi,,4.89,,Ki,13000.0,=,,8135856
+CHEMBL113,caffeine,ADORA2B,407,ChEMBL id,A<sub>2B</sub> receptor,20,ADORA2B,Human,Antagonist,Antagonist,pKi,4.980000019073486,,4.46999979019165,Ki,,=,,19569717|12014951|18404493
+CHEMBL113,caffeine,ADORA3,407,ChEMBL id,A<sub>3</sub> receptor,21,ADORA3,Human,Antagonist,Antagonist,pKi,,4.880000114440918,,Ki,13300.0,=,,
+CHEMBL113,caffeine,ADORA3,407,ChEMBL id,A<sub>3</sub> receptor,21,Adora3,Rat,Antagonist,Antagonist,pKi,,4.0,,Ki,100000.0,>,,19569717
+CHEMBL113,caffeine,ADORA2A,407,ChEMBL id,A<sub>2A</sub> receptor,19,Adora2a,Rat,Antagonist,Antagonist,pKi,4.49,,4.32,Ki,,=,,1658821|10838015
+CHEMBL113,caffeine,ADORA2A,407,ChEMBL id,A<sub>2A</sub> receptor,19,ADORA2A,Human,Antagonist,Antagonist,pKi,5.599999904632568,,4.599999904632568,-,,=,,9920286|14563788
+CHEMBL1175,duloxetine,SLC6A4,202,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKi,,8.300000190734863,,Ki,5.0,=,,18387300
+CHEMBL1175,duloxetine,SLC6A2,202,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,8.220000267028809,,Ki,5.96999979019165,=,,23084899
+CHEMBL117785,deutetrabenazine,SLC18A2,4834,ChEMBL id,Vesicular monoamine transporter 2,1012,SLC18A2,Human,Inhibitor,Inhibition,pKi,,7.0,,Ki,97.0,=,,8643547
+CHEMBL1185,zolmitriptan,HTR1B,60,ChEMBL id,5-HT<sub>1B</sub> receptor,2,HTR1B,Human,Agonist,Partial agonist,pKi,,7.699999809265137,,-,,=,,10193663
+CHEMBL1185,zolmitriptan,HTR1D,60,ChEMBL id,5-HT<sub>1D</sub> receptor,3,HTR1D,Human,Agonist,Full agonist,pKi,,8.899999618530273,,-,,=,,10193663
+CHEMBL12,diazepam,GABRA1,3364,ChEMBL id,GABA<sub>A</sub> receptor &alpha;1 subunit,404,GABRA1,Human,Allosteric modulator,Positive,pKi,,7.789999961853027,,Ki,16.299999237060547,=,Assay using recombinant GABA<sub>A</sub> channels with subunit composition; &alpha;1&beta;1&gamma;2.,2551039
+CHEMBL12,diazepam,GABRA3,3364,ChEMBL id,GABA<sub>A</sub> receptor &alpha;3 subunit,406,GABRA3,Human,Allosteric modulator,Positive,pKi,,7.769999980926514,,Ki,17.0,=,Assay using recombinant GABA<sub>A</sub> channels with subunit composition; &alpha;3&beta;1&gamma;2.,2551039
+CHEMBL12,diazepam,GABRA2,3364,ChEMBL id,GABA<sub>A</sub> receptor &alpha;2 subunit,405,GABRA2,Human,Allosteric modulator,Positive,pKi,,7.769999980926514,,Ki,16.899999618530273,=,Assay using recombinant GABA<sub>A</sub> channels with subunit composition; &alpha;2&beta;1&gamma;2.,2551039
+CHEMBL1201,thiothixene,HTR2A,212,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,,7.300000190734863,,-,,=,,12629531
+CHEMBL1201087,cabergoline,DRD2,37,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Agonist,Partial agonist,pKi,9.199999809265137,,9.0,-,,=,,12388666
+CHEMBL1201203,benztropine,CHRM1,7601,ChEMBL id,M<sub>1</sub> receptor,13,Chrm1,Rat,Antagonist,Antagonist,pKi,,9.020000457763672,,Ki,0.949999988079071,=,Displacement binding experiment using homogenised rat caudate putamen.,7562926
+CHEMBL1201776,tapentadol,OPRM1,7477,ChEMBL id,&mu; receptor,319,OPRM1,Human,Agonist,Agonist,pKi,,6.800000190734863,,Ki,160.0,=,,17656655
+CHEMBL1201776,tapentadol,SLC6A2,7477,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,5.059999942779541,,Ki,8800.0,=,,17656655
+CHEMBL1218,ramelteon,MTNR1A,1356,ChEMBL id,MT<sub>1</sub> receptor,287,MTNR1A,Human,Agonist,Full agonist,pKi,,10.899999618530273,,-,,=,,15695169
+CHEMBL1218,ramelteon,MTNR1B,1356,ChEMBL id,MT<sub>2</sub> receptor,288,MTNR1B,Human,Agonist,Full agonist,pKi,,10.0,,-,,=,,15695169|21182402
+CHEMBL1237021,lurasidone,HTR2A,7461,ChEMBL id,5-HT<sub>2A</sub> receptor,6,Htr2a,Rat,Antagonist,Antagonist,pKi,,8.6899995803833,,Ki,2.0299999713897705,=,,20404009
+CHEMBL1237021,lurasidone,DRD2,7461,ChEMBL id,D<sub>2</sub> receptor,215,Drd2,Rat,Antagonist,Antagonist,pKi,,8.770000457763672,,Ki,1.6799999475479126,=,,20404009
+CHEMBL1256,isoflurane,KCNK3,2505,ChEMBL id,K<sub>2P</sub>3.1,515,Kcnk3,Rat,Activator,Positive,pEC50,,2.7,,,,,,11850453
+CHEMBL1278,naratriptan,HTR1B,45,ChEMBL id,5-HT<sub>1B</sub> receptor,2,HTR1B,Human,Agonist,Partial agonist,pKi,,8.100000381469727,,-,,=,,10193663
+CHEMBL1278,naratriptan,HTR1D,45,ChEMBL id,5-HT<sub>1D</sub> receptor,3,HTR1D,Human,Agonist,Full agonist,pKi,9.0,,8.399999618530273,-,,=,,10193663|9303569|7780656
+CHEMBL1279,frovatriptan,HTR1B,7191,ChEMBL id,5-HT<sub>1B</sub> receptor,2,HTR1B,Human,Agonist,Agonist,pKi,,7.989999771118164,,Ki,10.300000190734863,=,,9986723
+CHEMBL1279,frovatriptan,HTR1D,7191,ChEMBL id,5-HT<sub>1D</sub> receptor,3,HTR1D,Human,Agonist,Agonist,pKi,,8.359999656677246,,Ki,4.400000095367432,=,,9986723
+CHEMBL128,sumatriptan,HTR1B,54,ChEMBL id,5-HT<sub>1B</sub> receptor,2,HTR1B,Human,Agonist,Partial agonist,pKi,8.100000381469727,,6.5,Ki,,=,,10611634|10193663|1565658|8863519|10513577|11040052|8967979
+CHEMBL128,sumatriptan,HTR1D,54,ChEMBL id,5-HT<sub>1D</sub> receptor,3,HTR1D,Human,Agonist,Full agonist,pKi,8.699999809265137,,8.0,Ki,,=,,10611634|10193663|1565658|8967979|1652050
+CHEMBL1286,levetiracetam,SV2A,6826,ChEMBL id,synaptic vesicle glycoprotein 2A,2634,Sv2a,Rat,Inhibitor,Inhibition,pIC50,,6.099999904632568,,IC50,794.0,=,"<i>In vitro</i> inhibitory activity against [<sup>3</sup>H](2S)-2-[4-(3-azidophenyl)-2-oxopyrrolidin-1-yl]butanamide binding to levetiracetam binding site, in rat brain homogenate",14736235
+CHEMBL1286,levetiracetam,SV2A,6826,ChEMBL id,synaptic vesicle glycoprotein 2A,2634,Sv2a,Rat,Inhibitor,Inhibition,pKi,,5.800000190734863,,Ki,1580.0,=,,8605950
+CHEMBL1303,rotigotine,DRD2,941,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Agonist,Agonist,pKi,,10.220000267028809,,Ki,0.05999999865889549,=,,12086487
+CHEMBL1303,rotigotine,DRD3,941,ChEMBL id,D<sub>3</sub> receptor,216,DRD3,Human,Agonist,Agonist,pKi,,8.399999618530273,,Ki,4.0,=,,12086487
+CHEMBL1303,rotigotine,DRD4,941,ChEMBL id,D<sub>4</sub> receptor,217,DRD4,Human,Agonist,Agonist,pKi,,7.260000228881836,,Ki,55.0,=,,8863800
+CHEMBL1324,tolcapone,COMT,6646,ChEMBL id,Catechol-O-methyltransferase,2472,COMT,Human,Inhibitor,Inhibition,pKi,,9.569999694824219,,Ki,0.27000001072883606,=,soluble enzyme,7703232
+CHEMBL1324,tolcapone,COMT,6646,ChEMBL id,Catechol-O-methyltransferase,2472,COMT,Human,Inhibitor,Inhibition,pKi,,9.539999961853027,,Ki,0.28999999165534973,=,membrane-bound enzyme,7703232
+CHEMBL134,clonidine,ADRA2A,13162,ChEMBL id,&alpha;<sub>2A</sub>-adrenoceptor,25,ADRA2A,Human,Agonist,Partial agonist,pKd,,7.599999904632568,,-,,=,,6259509
+CHEMBL134,clonidine,ADRA2A,13162,ChEMBL id,&alpha;<sub>2A</sub>-adrenoceptor,25,Adra2a,Rat,Agonist,Partial agonist,pKd,,8.800000190734863,,-,,=,,6254785
+CHEMBL1373,modafinil,SLC6A3,7555,ChEMBL id,DAT,927,Slc6a3,Rat,Inhibitor,Inhibition,pKi,,5.420000076293945,,Ki,3800.0,=,Inhibition of high affinity uptake by the dopamine transporter from rat synaptosomal nerve endings using [<sup>3</sup>H]dopamine as radioligand,15537337
+CHEMBL1423,pimozide,HTR2A,90,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,7.699999809265137,,7.099999904632568,-,,=,,12629531|12176106
+CHEMBL1423,pimozide,DRD2,90,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,8.800000190734863,,7.0,-,,=,,8301582|1354163
+CHEMBL1423,pimozide,DRD2,90,ChEMBL id,D<sub>2</sub> receptor,215,Drd2,Rat,Antagonist,Antagonist,pKi,,7.6,,,,,,1975644
+CHEMBL1423,pimozide,DRD3,90,ChEMBL id,D<sub>3</sub> receptor,216,Drd3,Rat,Antagonist,Antagonist,pKi,,7.4,,,,,,1975644
+CHEMBL1423,pimozide,DRD3,90,ChEMBL id,D<sub>3</sub> receptor,216,DRD3,Human,Antagonist,Antagonist,pKi,8.6,,7.0,,,,,8301582|1354163
+CHEMBL14370,reboxetine,SLC6A2,4808,INN/name,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,8.0,,Ki,10.0,=,,10812041
+CHEMBL14376,iloperidone,DRD2,87,ChEMBL id,D<sub>2</sub> receptor,215,Drd2,Rat,Antagonist,Antagonist,pIC50,,6.960000038146973,,IC50,110.0,=,Measuring displacement of [<sup>3</sup>H]spiperone from rat striatum.,7707315
+CHEMBL1482,bethanechol,CHRM3,297,ChEMBL id,M<sub>3</sub> receptor,15,CHRM3,Human,Agonist,Full agonist,pKi,,4.199999809265137,,-,,=,,7620715|9224827
+CHEMBL1482,bethanechol,CHRM2,297,ChEMBL id,M<sub>2</sub> receptor,14,CHRM2,Human,Agonist,Full agonist,pKi,,4.0,,-,,=,,7620715|9224827
+CHEMBL1490,trihexyphenidyl,CHRM1,7315,ChEMBL id,M<sub>1</sub> receptor,13,CHRM1,Human,Antagonist,Antagonist,pKi,,8.869999885559082,,Ki,1.350000023841858,=,,
+CHEMBL1505,almotriptan,HTR1B,7110,ChEMBL id,5-HT<sub>1B</sub> receptor,2,HTR1B,Human,Agonist,Agonist,pIC50,,7.920000076293945,,IC50,12.0,=,"Affinity of almotriptan at recombinant h5-HT<sub>1B</sub> receptors expressed in HeLa cells, determined in a radioligand displacement assay using [<sup>125</sup>I]GTI as tracer.",11134654
+CHEMBL1505,almotriptan,HTR1D,7110,ChEMBL id,5-HT<sub>1D</sub> receptor,3,HTR1D,Human,Agonist,Agonist,pIC50,,7.889999866485596,,IC50,13.0,=,"Affinity of almotriptan at recombinant h5-HT<sub>1D</sub> receptors expressed in HeLa cells, determined in a radioligand displacement assay using [<sup>125</sup>I]GTI as tracer.",11134654
+CHEMBL1508,escitalopram,SLC6A4,7177,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKd,,8.680000305175781,,Kd,2.0999999046325684,=,,27049939
+CHEMBL1508,escitalopram,SLC6A4,7177,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pIC50,,9.0,,IC50,1.0,=,,19720528
+CHEMBL1510,eletriptan,HTR1F,40,ChEMBL id,5-HT<sub>1F</sub> receptor,5,HTR1F,Human,Agonist,Full agonist,pKi,,8.0,,Ki,10.0,=,,10193663
+CHEMBL1510,eletriptan,HTR1B,40,ChEMBL id,5-HT<sub>1B</sub> receptor,2,HTR1B,Human,Agonist,Full agonist,pKi,,8.0,,Ki,10.0,=,,10193663
+CHEMBL1510,eletriptan,HTR1D,40,ChEMBL id,5-HT<sub>1D</sub> receptor,3,HTR1D,Human,Agonist,Full agonist,pKi,,8.899999618530273,,Ki,1.2599999904632568,=,,10193663
+CHEMBL1568698,ganaxolone,GABRA1,11942,ChEMBL id,GABA<sub>A</sub> receptor &alpha;1 subunit,404,GABRA1,Human,Allosteric modulator,Potentiation,pEC50,,6.590000152587891,,EC50,260.0,=,Potentiation of GABA-activated currents in Xenopus oocytes expressing cloned human &alpha;1/&beta;2/&gamma;2L subunits of GABA<sub>A</sub> receptor,9016329
+CHEMBL16,phenytoin,SCN2A,2624,ChEMBL id,Na<sub>v</sub>1.2,579,Scn2a,Rat,Channel blocker,Pore blocker,pIC50,,4.699999809265137,,-,,=,,8799190
+CHEMBL16,phenytoin,SCN2A,2624,ChEMBL id,Na<sub>v</sub>1.2,579,SCN2A,Human,Channel blocker,Pore blocker,pIC50,,4.900000095367432,,-,,=,,1658608
+CHEMBL1628227,doxepin,SLC6A2,1225,INN/name,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,7.539999961853027,,Ki,29.0,=,,
+CHEMBL1628227,doxepin,HRH1,1225,INN/name,H<sub>1</sub> receptor,262,HRH1,Human,Antagonist,Antagonist,pKi,10.0,,9.5,,,,,12065734
+CHEMBL168815,cevimeline,CHRM3,9658,ChEMBL id,M<sub>3</sub> receptor,15,CHRM3,Human,Agonist,Agonist,pKi,,5.590000152587891,,Ki,2575.0,=,Displacement of [<sup>3</sup>H]QNB from cloned receptor.,9399977
+CHEMBL168815,cevimeline,CHRM1,9658,ChEMBL id,M<sub>1</sub> receptor,13,CHRM1,Human,Agonist,Agonist,pKi,,5.309999942779541,,Ki,4850.0,=,Displacement of [<sup>3</sup>H]QNB from cloned receptor.,9399977
+CHEMBL1732,dihydroergotamine,HTR1D,121,ChEMBL id,5-HT<sub>1D</sub> receptor,3,HTR1D,Human,Agonist,Full agonist,pKi,9.899999618530273,,9.199999809265137,-,,=,,9605573|8967979|1652050
+CHEMBL17860,lofexidine,ADRA2A,9868,ChEMBL id,&alpha;<sub>2A</sub>-adrenoceptor,25,ADRA2A,Human,Agonist,Agonist,pKi,,8.359999656677246,,Ki,4.360000133514404,=,Calculated from [<sup>3</sup>H]RS-79948-197 radioligand competition binding to membrane preparations from CHO cells expressing human &alpha;<sub>2A</sub>-AR.,22341244
+CHEMBL17860,lofexidine,ADRA2C,9868,ChEMBL id,&alpha;<sub>2C</sub>-adrenoceptor,27,ADRA2C,Human,Agonist,Agonist,pKi,,7.159999847412109,,Ki,69.19999694824219,=,Calculated from [<sup>3</sup>H]RS-79948-197 radioligand competition binding to membrane preparations from CHO cells expressing human &alpha;<sub>2C</sub>-AR.,22341244
+CHEMBL17860,lofexidine,ADRA2B,9868,ChEMBL id,&alpha;<sub>2B</sub>-adrenoceptor,26,ADRA2B,Human,Agonist,Agonist,pKi,,7.170000076293945,,Ki,67.69999694824219,=,Calculated from [<sup>3</sup>H]RS-79948-197 radioligand competition binding to membrane preparations from CHO cells expressing human &alpha;<sub>2B</sub>-AR.,22341244
+CHEMBL19019,naltrexone,OPRK1,1639,ChEMBL id,&kappa; receptor,318,OPRK1,Human,Antagonist,Antagonist,pKi,9.399999618530273,,8.399999618530273,-,,=,,9686407|7624359
+CHEMBL19019,naltrexone,OPRK1,1639,ChEMBL id,&kappa; receptor,318,Oprk1,Mouse,Antagonist,Antagonist,pIC50,,9.2,,,,,,8393575
+CHEMBL19019,naltrexone,OPRD1,1639,ChEMBL id,&delta; receptor,317,OPRD1,Human,Antagonist,Antagonist,pKi,,8.0,,-,,=,,9686407
+CHEMBL19019,naltrexone,OPRD1,1639,ChEMBL id,&delta; receptor,317,Oprd1,Mouse,Antagonist,Antagonist,pKi,,6.8,,,,,,8114680
+CHEMBL19019,naltrexone,OPRM1,1639,ChEMBL id,&mu; receptor,319,OPRM1,Human,Antagonist,Antagonist,pKi,9.699999809265137,,9.149999618530273,Ki,,=,,9686407|24973897
+CHEMBL2028019,cariprazine,DRD3,7671,ChEMBL id,D<sub>3</sub> receptor,216,DRD3,Human,Agonist,Partial agonist,pKi,,10.050000190734863,,Ki,0.09000000357627869,=,Binding affinity to human dopamine D3 receptor,20093397
+CHEMBL2028019,cariprazine,DRD2,7671,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Agonist,Partial agonist,pKi,,8.239999771118164,,Ki,5.699999809265137,=,Binding affinity to human dopamine D2L receptor,22537450
+CHEMBL2103822,tasimelteon,MTNR1A,7393,ChEMBL id,MT<sub>1</sub> receptor,287,MTNR1A,Human,Agonist,Full agonist,pKi,,9.5,,Ki,0.30399999022483826,=,,19054552
+CHEMBL2103822,tasimelteon,MTNR1B,7393,ChEMBL id,MT<sub>2</sub> receptor,288,MTNR1B,Human,Agonist,Full agonist,pKi,,10.199999809265137,,Ki,0.06920000165700912,=,,19054552
+CHEMBL2103837,tafamidis,TTR,8378,ChEMBL id,transthyretin,2851,TTR,Human,,Binding,pKd,,8.699999809265137,,Kd,2.0,=,,22645360
+CHEMBL2104993,vortioxetine,HTR1A,7351,ChEMBL id,5-HT<sub>1A</sub> receptor,1,HTR1A,Human,Agonist,Partial agonist,pKi,,7.820000171661377,,Ki,15.0,=,,21486038
+CHEMBL2104993,vortioxetine,SLC6A4,7351,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKi,,8.800000190734863,,Ki,1.600000023841858,=,,21486038
+CHEMBL2104993,vortioxetine,HTR3A,7351,ChEMBL id,5-HT<sub>3</sub>AB,378,HTR3A|HTR3B,Human,Agonist,Partial agonist,pKi,,8.430000305175781,,Ki,3.700000047683716,=,,21486038|30257860
+CHEMBL2105760,brexpiprazole,DRD2,7672,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Agonist,Partial agonist,pKi,,9.520000457763672,,Ki,0.30000001192092896,=,,24947465
+CHEMBL2111101,pimavanserin,HTR2A,8423,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Inverse agonist,pKi,,9.300000190734863,,-,,=,Ki determined in membrane radioligand binding assay.,15102927|17519387
+CHEMBL21731,maprotiline,SLC6A2,2402,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,7.920000076293945,,Ki,12.0,=,,19836247
+CHEMBL220492,topiramate,CA4,6849,ChEMBL id,carbonic anhydrase 4,2599,CA4,Human,Inhibitor,Inhibition,pKi,,7.369999885559082,,Ki,43.0,=,,16039848
+CHEMBL243712,amisulpride,DRD2,963,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,8.0,,7.900000095367432,-,,=,,1354163|8099194
+CHEMBL243712,amisulpride,DRD2,963,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,,7.800000190734863,,-,,=,,1975644
+CHEMBL243712,amisulpride,DRD3,963,ChEMBL id,D<sub>3</sub> receptor,216,Drd3,Rat,Antagonist,Antagonist,pKi,,7.4,,,,,,1975644
+CHEMBL25,aspirin,PTGS2,4139,ChEMBL id,COX-2 ,1376,PTGS2,Human,Inhibitor,Inhibition,pIC50,,5.619999885559082,,IC50,2400.0,=,,22386242
+CHEMBL25,aspirin,PTGS1,4139,ChEMBL id,COX-1 ,1375,PTGS1,Human,Inhibitor,Inhibition,pIC50,,3.25,,IC50,560100.0,=,,19884005
+CHEMBL26,sulpiride,DRD2,5501,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,7.920000076293945,,7.21999979019165,Ki,,=,,7576010
+CHEMBL278020,neostigmine,ACHE,8993,ChEMBL id,acetylcholinesterase (Yt blood group),2465,ACHE,Human,Inhibitor,Inhibition,pIC50,,7.349999904632568,,IC50,45.0,=,Inhibition of ACHE activity in human serum.,17888667
+CHEMBL284348,dalfampridine,KCND3,2416,ChEMBL id,K<SUB>v</SUB>4.3,554,Kcnd3,Mouse,Channel blocker,,pIC50,,2.4,,,,,,17016508
+CHEMBL284348,dalfampridine,KCNA2,2416,ChEMBL id,K<SUB>v</SUB>1.2,539,Kcna2,Rat,Channel blocker,Pore blocker,pKd,,3.200000047683716,,Kd,590000.0,=,,7517498
+CHEMBL284348,dalfampridine,KCNA7,2416,ChEMBL id,K<SUB>v</SUB>1.7,544,Kcna7,Mouse,Channel blocker,,pIC50,,3.5999999046325684,,IC50,245000.0,=,,9488722
+CHEMBL284348,dalfampridine,KCNA7,2416,ChEMBL id,K<SUB>v</SUB>1.7,544,Kcna7,Mouse,Channel blocker,Pore blocker,pKd,,3.799999952316284,,-,,=,,16801386
+CHEMBL284348,dalfampridine,KCNA4,2416,ChEMBL id,K<SUB>v</SUB>1.4,541,Kcna4,Rat,Channel blocker,,pIC50,,1.899999976158142,,IC50,1.25E7,=,,2555158
+CHEMBL284348,dalfampridine,KCNA5,2416,ChEMBL id,K<SUB>v</SUB>1.5,542,KCNA5,Human,Channel blocker,Pore blocker,pKd,,3.5999999046325684,,Kd,270000.0,=,,7517498
+CHEMBL284348,dalfampridine,KCNC1,2416,ChEMBL id,K<SUB>v</SUB>3.1,548,Kcnc1,Mouse,Channel blocker,,pIC50,,4.5,,IC50,29000.0,=,,7517498
+CHEMBL284348,dalfampridine,KCND2,2416,ChEMBL id,K<SUB>v</SUB>4.2,553,Kcnd2,Mouse,Channel blocker,,pIC50,,2.299999952316284,,-,,=,,16317109
+CHEMBL284348,dalfampridine,KCNB2,2416,ChEMBL id,K<SUB>v</SUB>2.2,547,KCNB2,Human,Channel blocker,,pIC50,,2.799999952316284,,IC50,1500000.0,=,,9612272
+CHEMBL284348,dalfampridine,KCNC3,2416,ChEMBL id,K<SUB>v</SUB>3.3,550,Kcnc3,Rat,Channel blocker,,pIC50,,2.9,,,,,,1381835
+CHEMBL284348,dalfampridine,KCNB1,2416,ChEMBL id,K<SUB>v</SUB>2.1,546,Kcnb1,Rat,Channel blocker,Pore blocker,pIC50,,3.299999952316284,,IC50,500000.0,=,,8301258
+CHEMBL284348,dalfampridine,KCNA10,2416,ChEMBL id,K<SUB>v</SUB>1.8,545,KCNA10,Human,Channel blocker,,pIC50,,2.799999952316284,,IC50,1580000.0,=,,10836990
+CHEMBL284348,dalfampridine,KCNC2,2416,ChEMBL id,K<SUB>v</SUB>3.2,549,Kcnc2,Rat,Channel blocker,,pIC50,,4.599999904632568,,IC50,24000.0,=,,11790809
+CHEMBL284348,dalfampridine,KCND1,2416,ChEMBL id,K<SUB>v</SUB>4.1,552,KCND1,Human,Channel blocker,,pIC50,,2.0,,-,,=,,10729221
+CHEMBL284348,dalfampridine,KCND1,2416,ChEMBL id,K<SUB>v</SUB>4.1,552,Kcnd1,Mouse,Channel blocker,,pIC50,,2.0,,,,,,11805342
+CHEMBL294199,capsaicin,TRPV1,2486,ChEMBL id,TRPV1,507,TRPV1,Human,Activator,Agonist,pEC50,,7.5,,EC50,31.600000381469727,=,,15306801
+CHEMBL294199,capsaicin,TRPV1,2486,ChEMBL id,TRPV1,507,Trpv1,Mouse,Activator,Agonist,pEC50,,8.0,,,,,,15489017
+CHEMBL294199,capsaicin,TRPV1,2486,ChEMBL id,TRPV1,507,Trpv1,Rat,Activator,Agonist,pEC50,,6.1,,,,,,9349813
+CHEMBL297302,benperidol,DRD2,9215,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,,10.569999694824219,,Ki,0.027000000700354576,=,,9577836
+CHEMBL3,nicotine,CHRNA4,2585,ChEMBL id,nicotinic acetylcholine receptor &alpha;4 subunit,465,CHRNA4,Human,Agonist,Agonist,pKi,,8.65999984741211,,Ki,2.200000047683716,=,"<i>In vitro</i> affinity for recombinant human &alpha;4&beta;2 receptors in membranes from transfected CHO-K1 cells, determined by displacement of [<sup>3</sup>H]-(−)-cytisine.",32026697
+CHEMBL301265,pramipexole,DRD2,953,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Agonist,Full agonist,pKi,7.400000095367432,,5.099999904632568,-,,=,,7756621|7664822
+CHEMBL301265,pramipexole,DRD3,953,ChEMBL id,D<sub>3</sub> receptor,216,DRD3,Human,Agonist,Full agonist,pKi,8.699999809265137,,8.399999618530273,-,,=,,7756621|7664822
+CHEMBL3039520,lasmiditan,HTR1F,3928,ChEMBL id,5-HT<sub>1F</sub> receptor,5,HTR1F,Human,Agonist,Full agonist,pKi,,8.7,,-,,=,,20855361
+CHEMBL3187365,asenapine,DRD2,22,INN/name,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,,8.920000076293945,,Ki,1.2000000476837158,=,,18308814
+CHEMBL3187365,asenapine,HTR2A,22,INN/name,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,,10.220000267028809,,Ki,0.05999999865889549,=,,18308814
+CHEMBL3306803,Lumateperone,HTR2A,9099,INN/name,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,,9.300000190734863,,Ki,0.5,=,,25120104|24559051
+CHEMBL3306803,Lumateperone,DRD2,9099,INN/name,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,,7.489999771118164,,Ki,32.0,=,,25120104|24559051
+CHEMBL3306803,Lumateperone,SLC6A4,9099,INN/name,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKi,,7.210000038146973,,Ki,62.0,=,,25120104|24559051
+CHEMBL33986,butorphanol,OPRM1,7591,ChEMBL id,&mu; receptor,319,OPRM1,Human,Agonist,Partial agonist,pKi,,9.920000076293945,,Ki,0.11999999731779099,=,Displacement of [<sup>3H</sup>]DAMGO from human &mu; opioid receptor expressed in CHO cells.,18674902
+CHEMBL33986,butorphanol,OPRK1,7591,ChEMBL id,&kappa; receptor,318,OPRK1,Human,Agonist,Partial agonist,pKi,,9.920000076293945,,Ki,0.11999999731779099,=,Displacement of [<sup>3</sup>H]U69593 from human &kappa; opioid receptor expressed in CHO cells.,18674902
+CHEMBL3545367,lemborexant,HCRTR1,9302,ChEMBL id,OX<sub>1</sub> receptor,321,HCRTR1,Human,Antagonist,Antagonist,pKi,,8.600000381469727,,-,,=,,31860301
+CHEMBL3545367,lemborexant,HCRTR1,9302,ChEMBL id,OX<sub>1</sub> receptor,321,HCRTR1,Human,Antagonist,Antagonist,pKi,,8.220000267028809,,Ki,6.0,=,In a radioligand binding assay,25953512
+CHEMBL3545367,lemborexant,HCRTR2,9302,ChEMBL id,OX<sub>2</sub> receptor,322,HCRTR2,Human,Antagonist,Antagonist,pKi,,9.300000190734863,,-,,=,,31860301
+CHEMBL3545367,lemborexant,HCRTR2,9302,ChEMBL id,OX<sub>2</sub> receptor,322,HCRTR2,Human,Antagonist,Antagonist,pKi,,8.520000457763672,,Ki,3.0,=,<i>In vitro</i> radioligand binding assay,25953512
+CHEMBL3833329,erenumab,CALCRL,9250,INN/name,CGRP receptor,48,CALCRL|RAMP1,Human,Antibody,Antagonist,pKi,,10.699999809265137,,Ki,0.019999999552965164,=,Displacement binding of  [(125)I]-CGRP at the human CGRP receptor,26559125
+CHEMBL398707,hydromorphone,OPRM1,7082,ChEMBL id,&mu; receptor,319,OPRM1,Human,Agonist,Agonist,pKi,,9.550000190734863,,Ki,0.2800000011920929,=,,19282177
+CHEMBL3989949,cenobamate,GABRA4,10773,ChEMBL id,GABA<sub>A</sub> receptor &alpha;4 subunit,407,GABRA4,Human,Allosteric modulator,Positive,pEC50,,4.380000114440918,,EC50,42000.0,=,Allosteric modulation of GABA-activated human &alpha;4&beta;3&gamma;2 GABA<sub>A</sub> channels expressed in HEK cells.,32325146
+CHEMBL3989949,cenobamate,GABRA6,10773,ChEMBL id,GABA<sub>A</sub> receptor &alpha;6 subunit,409,GABRA6,Human,Allosteric modulator,Positive,pEC50,,4.239999771118164,,EC50,58000.0,=,Allosteric modulation of GABA-activated human &alpha;6&beta;3&gamma;2 GABA<sub>A</sub> channels expressed in HEK cells.,32325146
+CHEMBL3991065,atogepant,CALCRL,9730,INN/name,CGRP receptor,48,CALCRL|RAMP1,Human,Antagonist,Antagonist,pKi,,10.819999694824219,,Ki,0.014999999664723873,=,"In a recombinant receptor binding assay, antagonising <sup>125</sup>I-CGRP binding.",
+CHEMBL41,fluoxetine,SLC6A4,203,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKi,,8.5,,Ki,3.0,=,,9537821
+CHEMBL41355,ezogabine,KCNQ2,2601,ChEMBL id,K<SUB>v</SUB>7.2,561,KCNQ2,Human,Allosteric modulator,Activation,pEC50,,5.599999904632568,,EC50,2500.0,=,,11466425|32884139
+CHEMBL41355,ezogabine,KCNQ3,2601,ChEMBL id,K<SUB>v</SUB>7.3,562,KCNQ3,Human,Activator,,pEC50,,6.199999809265137,,EC50,631.0,=,,11466425
+CHEMBL41355,ezogabine,KCNQ5,2601,ChEMBL id,K<SUB>v</SUB>7.5,564,KCNQ5,Human,Activator,,pEC50,,5.0,,EC50,10000.0,=,,11890900
+CHEMBL41355,ezogabine,KCNQ4,2601,ChEMBL id,K<SUB>v</SUB>7.4,563,KCNQ4,Human,Activator,,pEC50,,5.199999809265137,,EC50,6310.0,=,,11466425
+CHEMBL415,clomipramine,SLC6A4,2398,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKd,,9.550000190734863,,Kd,0.2800000011920929,=,,9537821
+CHEMBL415,clomipramine,SLC6A4,2398,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKi,,9.680000305175781,,Ki,0.20999999344348907,=,,9537821
+CHEMBL42,clozapine,HTR2A,38,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Inverse agonist,pKi,9.0,,7.599999904632568,-,,=,,8935801|9732398|15322733|12629531|15102927
+CHEMBL42,clozapine,HTR2A,38,ChEMBL id,5-HT<sub>2A</sub> receptor,6,Htr2a,Rat,Antagonist,Inverse agonist,pKi,,8.9,,,,,,9655845
+CHEMBL42,clozapine,DRD2,38,ChEMBL id,D<sub>2</sub> receptor,215,Drd2,Rat,Antagonist,Antagonist,pKi,,6.2,,,,,,1975644
+CHEMBL42,clozapine,DRD2,38,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,6.900000095367432,,5.800000190734863,-,,=,,8301582|7907989|1354163|8301592|18308814
+CHEMBL422,trifluoperazine,HTR2A,214,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,,7.900000095367432,,-,,=,,12629531
+CHEMBL422,trifluoperazine,HTR2C,214,ChEMBL id,5-HT<sub>2C</sub> receptor,8,HTR2C,Human,Antagonist,Antagonist,pKi,,6.400000095367432,,-,,=,,12629531
+CHEMBL422,trifluoperazine,DRD2,214,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,9.020000457763672,,8.890000343322754,Ki,,=,,12629531|9015795
+CHEMBL422,trifluoperazine,DRD4,214,ChEMBL id,D<sub>4</sub> receptor,217,DRD4,Human,Antagonist,Antagonist,pKi,,7.360000133514404,,Ki,44.0,=,,9015795
+CHEMBL4297590,daridorexant,HCRTR1,11648,ChEMBL id,OX<sub>1</sub> receptor,321,HCRTR1,Human,Antagonist,Antagonist,pKi,,8.800000190734863,,Ki,1.5800000429153442,=,,31860301
+CHEMBL431770,istradefylline,ADORA2A,5608,ChEMBL id,A<sub>2A</sub> receptor,19,ADORA2A,Human,Antagonist,Antagonist,pKi,7.92,,7.04,Ki,,=,,17300165|21303899
+CHEMBL431770,istradefylline,ADORA2A,5608,ChEMBL id,A<sub>2A</sub> receptor,19,Adora2a,Rat,Antagonist,Antagonist,pKi,8.66,,8.35,Ki,,=,,18723354
+CHEMBL439849,vilazodone,SLC6A4,7427,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pIC50,9.300000190734863,,8.800000190734863,IC50,,=,,19499624|15341484
+CHEMBL439849,vilazodone,HTR1A,7427,ChEMBL id,5-HT<sub>1A</sub> receptor,1,HTR1A,Human,Agonist,Partial agonist,pIC50,,9.520000457763672,,IC50,0.30000001192092896,=,,15341484
+CHEMBL439849,vilazodone,HTR1A,7427,ChEMBL id,5-HT<sub>1A</sub> receptor,1,HTR1A,Human,Agonist,Partial agonist,pKi,,9.699999809265137,,Ki,0.20000000298023224,=,Binding of vilazodone to human 5-HT<sub>1A</sub> receptors against [<sup></sup>3H]8-OH-DPAT (DPAT),19499624
+CHEMBL442,ergotamine,HTR1D,149,ChEMBL id,5-HT<sub>1D</sub> receptor,3,HTR1D,Human,Agonist,Agonist,pKi,,9.100000381469727,,Ki,0.800000011920929,=,,10715164
+CHEMBL445,nortriptyline,SLC6A4,2404,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKi,,8.15999984741211,,Ki,6.980000019073486,=,,
+CHEMBL445,nortriptyline,SLC6A2,2404,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,8.199999809265137,,Ki,6.300000190734863,=,,10715164
+CHEMBL45,melatonin,MTNR1A,1357,ChEMBL id,MT<sub>1</sub> receptor,287,MTNR1A,Human,Agonist,Full agonist,pKd,9.9,,9.4,Kd,,=,,10696085
+CHEMBL45,melatonin,MTNR1B,1357,ChEMBL id,MT<sub>2</sub> receptor,288,MTNR1B,Human,Agonist,Full agonist,pKd,9.6,,9.0,Kd,,=,,10696085
+CHEMBL452,clonazepam,GABRA1,6963,ChEMBL id,GABA<sub>A</sub> receptor &alpha;1 subunit,404,GABRA1,Human,Allosteric modulator,Positive,pKi,,8.899999618530273,,Ki,1.2699999809265137,=,Assay using recombinant GABA<sub>A</sub> channels with subunit composition; &alpha;1&beta;1&gamma;2.,2551039
+CHEMBL452,clonazepam,GABRA3,6963,ChEMBL id,GABA<sub>A</sub> receptor &alpha;3 subunit,406,GABRA3,Human,Allosteric modulator,Positive,pKi,,8.699999809265137,,Ki,2.0,=,Assay using recombinant GABA<sub>A</sub> channels with subunit composition; &alpha;3&beta;1&gamma;2.,2551039
+CHEMBL452,clonazepam,GABRA2,6963,ChEMBL id,GABA<sub>A</sub> receptor &alpha;2 subunit,405,GABRA2,Human,Allosteric modulator,Positive,pKi,,8.770000457763672,,Ki,1.7000000476837158,=,Assay using recombinant GABA<sub>A</sub> channels with subunit composition; &alpha;2&beta;1&gamma;2.,2551039
+CHEMBL4594214,ziconotide,CACNA1B,2536,ChEMBL id,Ca<sub>v</sub>2.2,533,CACNA1B,Human,Channel blocker,Antagonist,pIC50,,1.0,,,,,,11756491
+CHEMBL4594214,ziconotide,CACNA1B,2536,ChEMBL id,Ca<sub>v</sub>2.2,533,Cacna1b,Rat,Channel blocker,Antagonist,pIC50,10.300000190734863,,7.699999809265137,-,,=,,10938268|16844100
+CHEMBL460,molindone,HTR2A,207,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,,6.5,,-,,=,,12629531
+CHEMBL462605,pitolisant,HRH3,8924,ChEMBL id,H<sub>3</sub> receptor,264,HRH3,Human,Antagonist,Antagonist,pKi,8.569999694824219,,8.0600004196167,Ki,2.700000047683716,=,Measured in a [<sup>125</sup>I]iodoproxyfan binding assay in cells exogenously expressing the human H<sub>3</sub> receptor.,26084539|19329325
+CHEMBL479,thioridazine,HTR2A,100,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,8.0,,7.400000095367432,-,,=,,12629531|12176106
+CHEMBL479,thioridazine,HTR2C,100,ChEMBL id,5-HT<sub>2C</sub> receptor,8,HTR2C,Human,Antagonist,Antagonist,pKi,7.300000190734863,,7.199999809265137,-,,=,,12629531|10991983
+CHEMBL49,buspirone,HTR1A,36,ChEMBL id,5-HT<sub>1A</sub> receptor,1,HTR1A,Human,Agonist,Partial agonist,pKi,8.0,,7.699999809265137,-,,=,,1386736|9760039|9550290
+CHEMBL490,paroxetine,SLC6A4,4790,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKd,,10.100000381469727,,Kd,0.07999999821186066,=,,27049939
+CHEMBL490,paroxetine,SLC6A4,4790,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKi,,9.600000381469727,,Ki,0.25,=,,9537821
+CHEMBL493,bromocriptine,DRD2,35,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Agonist,Full agonist,pKi,8.300000190734863,,7.300000190734863,-,,=,,12388666|8301582|7756621
+CHEMBL493,bromocriptine,DRD2,35,ChEMBL id,D<sub>2</sub> receptor,215,Drd2,Rat,Agonist,Partial agonist,pKi,,7.3,,,,,,1975644
+CHEMBL493,bromocriptine,DRD3,35,ChEMBL id,D<sub>3</sub> receptor,216,Drd3,Rat,Agonist,Full agonist,pKi,,7.1,,,,,,1975644
+CHEMBL493,bromocriptine,DRD3,35,ChEMBL id,D<sub>3</sub> receptor,216,DRD3,Human,Agonist,Partial agonist,pKi,8.199999809265137,,7.099999904632568,-,,=,,12388666|8301582|7756621
+CHEMBL493,bromocriptine,DRD4,35,ChEMBL id,D<sub>4</sub> receptor,217,DRD4,Human,Antagonist,Antagonist,pKi,,6.400000095367432,,-,,=,,12388666
+CHEMBL502,donepezil,ACHE,6599,ChEMBL id,acetylcholinesterase (Yt blood group),2465,ACHE,Human,Inhibitor,Inhibition,pIC50,8.300000190734863,,7.699999809265137,-,,=,,16570913|8039548|1738151
+CHEMBL511142,buprenorphine,OPRM1,1670,INN/name,&mu; receptor,319,OPRM1,Human,Agonist,Partial agonist,pKi,,8.800000190734863,,-,,=,,9686407
+CHEMBL511142,buprenorphine,OPRK1,1670,INN/name,&kappa; receptor,318,OPRK1,Human,Antagonist,Antagonist,pKi,10.199999809265137,,9.100000381469727,-,,=,,9686407|9262330
+CHEMBL53,apomorphine,DRD2,33,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Agonist,Partial agonist,pKi,7.5,,5.699999809265137,-,,=,,12388666|8301582|7756621|7576010|1354163
+CHEMBL53,apomorphine,DRD2,33,ChEMBL id,D<sub>2</sub> receptor,215,Drd2,Rat,Agonist,Partial agonist,pKi,,7.6,,,,,,1975644
+CHEMBL53,apomorphine,DRD3,33,ChEMBL id,D<sub>3</sub> receptor,216,DRD3,Human,Agonist,Partial agonist,pKi,7.599999904632568,,6.099999904632568,-,,=,,12388666|8301582|7756621|7576010|1354163
+CHEMBL53,apomorphine,DRD3,33,ChEMBL id,D<sub>3</sub> receptor,216,Drd3,Rat,Agonist,Partial agonist,pKi,,7.7,,,,,,1975644
+CHEMBL53,apomorphine,DRD4,33,ChEMBL id,D<sub>4</sub> receptor,217,DRD4,Human,Agonist,Partial agonist,pKi,,8.399999618530273,,-,,=,,12388666
+CHEMBL531,pergolide,DRD2,48,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Agonist,Full agonist,pKi,7.6,,7.5,,,,,12388666
+CHEMBL531,pergolide,DRD3,48,ChEMBL id,D<sub>3</sub> receptor,216,DRD3,Human,Agonist,Partial agonist,pKi,,8.300000190734863,,Ki,5.010000228881836,=,,12388666|1354163
+CHEMBL531,pergolide,DRD5,48,ChEMBL id,D<sub>5</sub> receptor,218,DRD5,Human,Agonist,Full agonist,pKi,7.5,,6.0,,,,,12388666|1826762
+CHEMBL531,pergolide,DRD4,48,ChEMBL id,D<sub>4</sub> receptor,217,DRD4,Human,Agonist,Partial agonist,pKi,,7.2,,,,,,12388666
+CHEMBL531,pergolide,DRD1,48,ChEMBL id,D<sub>1</sub> receptor,214,DRD1,Human,Agonist,Full agonist,pKi,6.5,,5.9,,,,,12388666|1826762
+CHEMBL54,haloperidol,HTR2A,86,ChEMBL id,5-HT<sub>2A</sub> receptor,6,Htr2a,Rat,Antagonist,Antagonist,pKi,,7.4,,,,,,9655845
+CHEMBL54,haloperidol,HTR2A,86,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,7.300000190734863,,6.699999809265137,-,,=,,8935801|9732398|12629531|15102927|18308814
+CHEMBL54,haloperidol,DRD2,86,ChEMBL id,D<sub>2</sub> receptor,215,Drd2,Rat,Antagonist,Antagonist,pKi,,8.300000190734863,,-,,=,,1975644
+CHEMBL54,haloperidol,DRD2,86,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,8.800000190734863,,7.400000095367432,-,,=,,8301582|7907989|1354163|7664822|7862709
+CHEMBL54,haloperidol,DRD3,86,ChEMBL id,D<sub>3</sub> receptor,216,DRD3,Human,Antagonist,Antagonist,pKi,8.600000381469727,,7.5,-,,=,,8301582|1354163|7862709|18308814
+CHEMBL54,haloperidol,DRD3,86,ChEMBL id,D<sub>3</sub> receptor,216,Drd3,Rat,Antagonist,Antagonist,pKi,,7.0,,,,,,1975644
+CHEMBL54,haloperidol,DRD4,86,ChEMBL id,D<sub>4</sub> receptor,217,DRD4,Human,Antagonist,Antagonist,pKi,8.800000190734863,,8.699999809265137,-,,=,,8102973|7862709|18308814
+CHEMBL549,citalopram,SLC6A4,4621,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKd,,8.300000190734863,,Kd,5.0,=,,
+CHEMBL550,pilocarpine,CHRM3,305,ChEMBL id,M<sub>3</sub> receptor,15,CHRM3,Human,Agonist,Partial agonist,pKi,,5.099999904632568,,-,,=,,7620715|9224827
+CHEMBL550,pilocarpine,CHRM1,305,ChEMBL id,M<sub>1</sub> receptor,13,CHRM1,Human,Agonist,Partial agonist,pKi,,5.099999904632568,,-,,=,,7620715|9224827
+CHEMBL550,pilocarpine,CHRM1,305,ChEMBL id,M<sub>1</sub> receptor,13,Chrm1,Rat,Agonist,Partial agonist,pKi,,4.9,,,,,,2537406
+CHEMBL564,promazine,DRD2,7281,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,,6.519999980926514,,Ki,300.0,=,,16135699
+CHEMBL564,promazine,DRD3,7281,ChEMBL id,D<sub>3</sub> receptor,216,DRD3,Human,Antagonist,Antagonist,pKi,,6.800000190734863,,Ki,159.0,=,,16135699
+CHEMBL567,perphenazine,DRD2,209,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,9.59000015258789,,8.850000381469727,Ki,,=,,12629531
+CHEMBL569713,scopolamine,CHRM1,330,ChEMBL id,M<sub>1</sub> receptor,13,CHRM1,Human,Antagonist,Antagonist,pKi,,9.0,,-,,=,,12049493|27085897
+CHEMBL58323,lacosamide,SCN2A,7472,ChEMBL id,Na<sub>v</sub>1.2,579,Scn2a,Rat,Channel blocker,Antagonist,pIC50,,4.519999980926514,,IC50,30000.0,=,,24065921
+CHEMBL58323,lacosamide,SCN9A,7472,ChEMBL id,Na<sub>v</sub>1.7,584,SCN9A,Human,Channel blocker,Antagonist,pIC50,,3.700000047683716,,IC50,182000.0,=,,18378801
+CHEMBL58323,lacosamide,SCN3A,7472,ChEMBL id,Na<sub>v</sub>1.3,580,Scn3a,Rat,Channel blocker,Antagonist,pIC50,,3.4000000953674316,,IC50,415000.0,=,,18378801
+CHEMBL58323,lacosamide,SCN10A,7472,ChEMBL id,Na<sub>v</sub>1.8,585,Scn10a,Rat,Channel blocker,Antagonist,pIC50,,4.800000190734863,,IC50,16000.0,=,,18378801
+CHEMBL589,ropinirole,DRD2,7295,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Agonist,Agonist,pKi,,8.140000343322754,,Ki,7.199999809265137,=,,9057850
+CHEMBL589,ropinirole,DRD3,7295,ChEMBL id,D<sub>3</sub> receptor,216,DRD3,Human,Agonist,Agonist,pKi,,7.71999979019165,,Ki,19.0,=,,9057850
+CHEMBL596,fentanyl,OPRM1,1626,ChEMBL id,&mu; receptor,319,Oprm1,Rat,Agonist,Full agonist,pKi,,9.4,,,,,,8114680
+CHEMBL596,fentanyl,OPRM1,1626,ChEMBL id,&mu; receptor,319,OPRM1,Human,Agonist,Full agonist,pKi,,9.199999809265137,,-,,=,,9686407
+CHEMBL607,meperidine,OPRM1,7221,ChEMBL id,&mu; receptor,319,OPRM1,Human,Agonist,Agonist,pIC50,,6.5,,IC50,315.0,=,,11585443
+CHEMBL607400,brivaracetam,SV2A,9041,ChEMBL id,synaptic vesicle glycoprotein 2A,2634,Sv2a,Rat,Inhibitor,Inhibition,pIC50,,7.0,,IC50,100.0,=,"<i>In vitro</i> inhibitory activity against [<sup>3</sup>H](2S)-2-[4-(3-azidophenyl)-2-oxopyrrolidin-1-yl]butanamide binding to levetiracetam binding site, in rat brain homogenate.",14736235
+CHEMBL612,dextroamphetamine,SLC6A3,2147,ChEMBL id,DAT,927,SLC6A3,Human,Inhibitor,Inhibition,pKi,,6.960000038146973,,Ki,109.0,=,,23602445
+CHEMBL612,dextroamphetamine,SLC6A2,2147,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,7.0,,Ki,101.0,=,,23602445
+CHEMBL621,trazodone,HTR2A,213,ChEMBL id,5-HT<sub>2A</sub> receptor,6,Htr2a,Rat,Antagonist,Antagonist,pKi,8.2,,7.7,,,,,11104741|8876023
+CHEMBL621,trazodone,HTR2A,213,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,,7.400000095367432,,-,,=,,15322733
+CHEMBL621,trazodone,HTR2C,213,ChEMBL id,5-HT<sub>2C</sub> receptor,8,Htr2c,Rat,Antagonist,Antagonist,pKi,6.7,,6.4,,,,,11104741|8876023
+CHEMBL621,trazodone,HTR2C,213,ChEMBL id,5-HT<sub>2C</sub> receptor,8,HTR2C,Human,Antagonist,Antagonist,pKi,,6.599999904632568,,-,,=,,15322733
+CHEMBL623,nefazodone,SLC6A4,7247,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKd,,6.699999809265137,,Kd,200.0,=,,9871604
+CHEMBL623,nefazodone,HTR2A,7247,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,,8.239999771118164,,Ki,5.800000190734863,=,,21823597
+CHEMBL623,nefazodone,SLC6A2,7247,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKd,,6.440000057220459,,Kd,360.0,=,Dissociation constant of [3H]- nisoxatine <i>vs</i>. nefazodone.,9871604
+CHEMBL629,amitriptyline,SLC6A4,200,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKi,,6.849999904632568,,Ki,141.0,=,,23602445
+CHEMBL629,amitriptyline,SLC6A2,200,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,6.480000019073486,,Ki,333.0,=,,23602445
+CHEMBL636,rivastigmine,BCHE,6602,ChEMBL id,butyrylcholinesterase,2471,BCHE,Human,Inhibitor,Inhibition,pIC50,,7.400000095367432,,IC50,37.0,=,,16570913
+CHEMBL636,rivastigmine,ACHE,6602,ChEMBL id,acetylcholinesterase (Yt blood group),2465,ACHE,Human,Inhibitor,Inhibition,pIC50,,5.400000095367432,,IC50,4150.0,=,,16570913
+CHEMBL637,venlafaxine,SLC6A4,7321,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pIC50,,7.570000171661377,,IC50,27.0,=,,20378347
+CHEMBL637,venlafaxine,SLC6A2,7321,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pIC50,,6.269999980926514,,IC50,535.0,=,,20378347
+CHEMBL641,atomoxetine,SLC6A2,7118,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKd,,8.6899995803833,,Kd,2.0299999713897705,=,,9871604
+CHEMBL644,trimipramine,SLC6A2,7317,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,5.610000133514404,,Ki,2450.0,=,,9537821
+CHEMBL646,triazolam,GABRA1,7313,ChEMBL id,GABA<sub>A</sub> receptor &alpha;1 subunit,404,GABRA1,Human,Allosteric modulator,Positive,pKi,,9.100000381469727,,Ki,0.800000011920929,=,"Binding affinity for human recombinant GABA<sub>A</sub> receptor &alpha;1&beta;3&gamma,2.",10633039
+CHEMBL646,triazolam,GABRA1,7313,ChEMBL id,GABA<sub>A</sub> receptor &alpha;1 subunit,404,GABRA1,Human,Allosteric modulator,Positive,pKd,,9.0,,Kd,1.0,=,Binding affinity to GABA<sub>A</sub> &alpha;1&beta;2&gamma;2 receptor.,18537233
+CHEMBL646,triazolam,GABRA3,7313,ChEMBL id,GABA<sub>A</sub> receptor &alpha;3 subunit,406,GABRA3,Human,Allosteric modulator,Positive,pKi,,8.84000015258789,,Ki,1.4299999475479126,=,Binding affinity to human recombinant GABA<sub>A</sub> receptor &alpha;3&beta;3&gamma;2.,10633039
+CHEMBL646,triazolam,GABRA2,7313,ChEMBL id,GABA<sub>A</sub> receptor &alpha;2 subunit,405,GABRA2,Human,Allosteric modulator,Positive,pKi,,9.229999542236328,,Ki,0.5899999737739563,=,Binding affinity to human recombinant GABA<sub>A</sub> receptor &alpha;2&beta;3&gamma;2.,10633039
+CHEMBL646,triazolam,GABRA5,7313,ChEMBL id,GABA<sub>A</sub> receptor &alpha;5 subunit,408,GABRA5,Human,Allosteric modulator,Positive,pKi,,8.8100004196167,,Ki,1.5399999618530273,=,Binding affinity for human recombinant GABA<sub>A</sub> receptor &alpha;5&beta;3&gamma;2.,10633039
+CHEMBL646,triazolam,GABRA5,7313,ChEMBL id,GABA<sub>A</sub> receptor &alpha;5 subunit,408,GABRA5,Human,Allosteric modulator,Positive,pKd,,8.399999618530273,,Kd,4.0,=,Binding affinity to GABA<sub>A</sub> receptor &alpha;5&beta;2&gamma;2.,18537233
+CHEMBL651,methadone,OPRM1,5458,ChEMBL id,&mu; receptor,319,OPRM1,Human,Agonist,Agonist,pIC50,,8.390000343322754,,IC50,4.099999904632568,=,Binding affinity against &mu;-opioid receptor (human) using [<sup>3</sup>H]DAMGO radioligand.,11585443
+CHEMBL654,mirtazapine,HTR2A,7241,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,,7.159999847412109,,Ki,69.0,=,,15771415
+CHEMBL654,mirtazapine,HTR2C,7241,ChEMBL id,5-HT<sub>2C</sub> receptor,8,HTR2C,Human,Antagonist,Antagonist,pKi,,7.409999847412109,,Ki,39.0,=,,15771415
+CHEMBL654,mirtazapine,ADRA2A,7241,ChEMBL id,&alpha;<sub>2A</sub>-adrenoceptor,25,ADRA2A,Human,Antagonist,Antagonist,pKi,7.099999904632568,,6.800000190734863,-,,=,Inhibition of [<sup>3</sup>H]rauwolscine binding.,15771415|35224877
+CHEMBL654,mirtazapine,ADRA2A,7241,ChEMBL id,&alpha;<sub>2A</sub>-adrenoceptor,25,ADRA2A,Human,Antagonist,Antagonist,pIC50,,7.099999904632568,,IC50,85.11000061035156,=,,10636247
+CHEMBL654,mirtazapine,ADRA2C,7241,ChEMBL id,&alpha;<sub>2C</sub>-adrenoceptor,27,ADRA2C,Human,Antagonist,Antagonist,pIC50,,6.699999809265137,,IC50,199.52999877929688,=,,10636247
+CHEMBL654,mirtazapine,ADRA2C,7241,ChEMBL id,&alpha;<sub>2C</sub>-adrenoceptor,27,ADRA2C,Human,Antagonist,Antagonist,pKi,7.699999809265137,,7.0,-,,=,Inhibition of [<sup>3</sup>H]rauwolscine binding.,15771415|35224877
+CHEMBL654,mirtazapine,ADRA2B,7241,ChEMBL id,&alpha;<sub>2B</sub>-adrenoceptor,26,ADRA2B,Human,Antagonist,Antagonist,pKi,6.699999809265137,,6.099999904632568,-,,=,,10636247|35224877
+CHEMBL657,diphenhydramine,HRH1,1224,ChEMBL id,H<sub>1</sub> receptor,262,HRH1,Human,Antagonist,Antagonist,pKi,,7.900000095367432,,-,,=,,12065734
+CHEMBL658,sufentanil,OPRM1,3534,ChEMBL id,&mu; receptor,319,Oprm1,Rat,Agonist,Full agonist,pKi,,9.1,,Ki,0.77,=,,2843777
+CHEMBL658,sufentanil,OPRM1,3534,ChEMBL id,&mu; receptor,319,OPRM1,Human,Agonist,Full agonist,pKi,,9.899999618530273,,Ki,0.1379999965429306,=,,21215785
+CHEMBL659,galantamine,ACHE,6693,ChEMBL id,acetylcholinesterase (Yt blood group),2465,ACHE,Human,Inhibitor,Inhibition,pIC50,,6.300000190734863,,IC50,500.0,=,,12182861
+CHEMBL660,amantadine,GRIN2C,4128,ChEMBL id,GluN2C,458,GRIN2C,Human,Channel blocker,,pIC50,,4.650000095367432,,IC50,22500.0,=,"Measured <i>vs.</i> exogenously expressed zeta1/epsilon3 (<i>GRIN1/GRIN2C</i>) subunits, at pH 6.9",17303642
+CHEMBL661,alprazolam,GABRA1,7111,ChEMBL id,GABA<sub>A</sub> receptor &alpha;1 subunit,404,GABRA1,Human,Allosteric modulator,Positive,pEC50,,7.429999828338623,,EC50,37.0,=,,12408715
+CHEMBL661,alprazolam,GABRA3,7111,ChEMBL id,GABA<sub>A</sub> receptor &alpha;3 subunit,406,GABRA3,Human,Allosteric modulator,Positive,pEC50,,7.159999847412109,,EC50,69.0,=,,12408715
+CHEMBL661,alprazolam,GABRA2,7111,ChEMBL id,GABA<sub>A</sub> receptor &alpha;2 subunit,405,GABRA2,Human,Allosteric modulator,Positive,pEC50,,7.920000076293945,,EC50,12.0,=,,12408715
+CHEMBL661,alprazolam,GABRA5,7111,ChEMBL id,GABA<sub>A</sub> receptor &alpha;5 subunit,408,GABRA5,Human,Allosteric modulator,Positive,pEC50,,8.0,,EC50,10.0,=,,12408715
+CHEMBL668,protriptyline,SLC6A4,7285,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKd,,7.710000038146973,,Kd,19.600000381469727,=,,9537821
+CHEMBL668,protriptyline,SLC6A2,7285,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,8.170000076293945,,Ki,6.800000190734863,=,,18983139
+CHEMBL668,protriptyline,SLC6A2,7285,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pIC50,,8.770000457763672,,IC50,1.7000000476837158,=,Inhibition of [<sup>3</sup>H]nisoxetine binding to CHO cells expressing hNET.,22420844
+CHEMBL668,protriptyline,SLC6A2,7285,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKd,,8.850000381469727,,Kd,1.409999966621399,=,,9537821
+CHEMBL70,morphine,OPRM1,1627,ChEMBL id,&mu; receptor,319,OPRM1,Human,Agonist,Full agonist,pKi,,9.0,,-,,=,,9686407|2549383
+CHEMBL70,morphine,OPRM1,1627,ChEMBL id,&mu; receptor,319,Oprm1,Rat,Agonist,Partial agonist,pKi,,7.9,,,,,,8114680
+CHEMBL708,ziprasidone,HTR2A,59,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,9.510000228881836,,8.800000190734863,-,,=,,8935801|12629531|12176106|18308814
+CHEMBL708,ziprasidone,HTR2C,59,ChEMBL id,5-HT<sub>2C</sub> receptor,8,HTR2C,Human,Antagonist,Inverse agonist,pKi,9.010000228881836,,7.900000095367432,-,,=,,12629531|10991983|18308814
+CHEMBL708,ziprasidone,DRD2,59,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,,8.550000190734863,,Ki,2.799999952316284,=,,9430133
+CHEMBL71,chlorpromazine,HTR2A,83,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Inverse agonist,pKi,,8.100000381469727,,-,,=,,12629531
+CHEMBL71,chlorpromazine,HTR2A,83,ChEMBL id,5-HT<sub>2A</sub> receptor,6,Htr2a,Rat,Antagonist,Inverse agonist,pKi,,8.7,,,,,,9655845
+CHEMBL71,chlorpromazine,DRD2,83,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,7.6,,7.0,,,,,8301582|1354163
+CHEMBL71,chlorpromazine,DRD2,83,ChEMBL id,D<sub>2</sub> receptor,215,Drd2,Rat,Antagonist,Antagonist,pKi,,7.5,,,,,,1975644
+CHEMBL71,chlorpromazine,DRD3,83,ChEMBL id,D<sub>3</sub> receptor,216,Drd3,Rat,Antagonist,Antagonist,pKi,,7.2,,,,,,1975644
+CHEMBL71,chlorpromazine,DRD3,83,ChEMBL id,D<sub>3</sub> receptor,216,DRD3,Human,Antagonist,Antagonist,pKi,7.5,,7.2,,,,,8301582|1354163
+CHEMBL71,chlorpromazine,DRD4,83,ChEMBL id,D<sub>4</sub> receptor,217,DRD4,Human,Antagonist,Antagonist,pKi,,7.8,,,,,,8102973
+CHEMBL715,olanzapine,HTR2A,47,INN/name,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,8.899999618530273,,8.600000381469727,-,,=,,8935801|12629531|12176106|18308814
+CHEMBL715,olanzapine,HTR2C,47,INN/name,5-HT<sub>2C</sub> receptor,8,HTR2C,Human,Antagonist,Inverse agonist,pKi,8.399999618530273,,8.100000381469727,-,,=,,12629531|10991983|18308814
+CHEMBL715,olanzapine,DRD2,47,INN/name,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,,8.680000305175781,,Ki,2.0999999046325684,=,,9430133
+CHEMBL716,quetiapine,HTR2A,50,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Agonist,Full agonist,pKi,,7.0,,,,,,8935801
+CHEMBL716,quetiapine,HTR2A,50,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Antagonist,pKi,7.0,,6.400000095367432,-,,=,,12629531|12176106
+CHEMBL716,quetiapine,DRD2,50,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,,7.199999809265137,,Ki,69.0,=,,9430133
+CHEMBL72,desipramine,SLC6A2,2399,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,8.680000305175781,,Ki,2.0999999046325684,=,,20462211
+CHEMBL726,fluphenazine,DRD2,204,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,,8.84000015258789,,Ki,1.440000057220459,=,,17826096
+CHEMBL728,prochlorperazine,DRD2,7279,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,,8.4399995803833,,Ki,3.609999895095825,=,,
+CHEMBL741,lamotrigine,SCN2A,2622,ChEMBL id,Na<sub>v</sub>1.2,579,Scn2a,Rat,Channel blocker,Pore blocker,pIC50,,4.5,,-,,=,,12604088|7491269
+CHEMBL742,ketamine,GRIN2C,4233,ChEMBL id,GluN2C,458,GRIN2C,Human,Channel blocker,,pIC50,,6.179999828338623,,IC50,660.0,=,"Measured <i>vs.</i> exogenously expressed zeta1/epsilon3 (<i>GRIN1/GRIN2C</i>) subunits, at pH 6.9",17303642
+CHEMBL778,dexmedetomidine,ADRA2A,521,ChEMBL id,&alpha;<sub>2A</sub>-adrenoceptor,25,ADRA2A,Human,Agonist,Agonist,pIC50,,9.300000190734863,,-,,=,inhibition of forskolin stimulated cAMP generation,36101495
+CHEMBL778,dexmedetomidine,ADRA2A,521,ChEMBL id,&alpha;<sub>2A</sub>-adrenoceptor,25,ADRA2A,Human,Agonist,Partial agonist,pKi,9.600000381469727,,7.599999904632568,-,,=,,9824686|9605427|9760042|9227000|36101495
+CHEMBL778,dexmedetomidine,ADRA2C,521,ChEMBL id,&alpha;<sub>2C</sub>-adrenoceptor,27,ADRA2C,Human,Agonist,Agonist,pIC50,,9.199999809265137,,-,,=,inhibition of cAMP production,36101495
+CHEMBL778,dexmedetomidine,ADRA2C,521,ChEMBL id,&alpha;<sub>2C</sub>-adrenoceptor,27,ADRA2C,Human,Agonist,Agonist,pKi,9.300000190734863,,7.0,-,,=,,9824686|9605427|9760042|36101495
+CHEMBL778,dexmedetomidine,ADRA2B,521,ChEMBL id,&alpha;<sub>2B</sub>-adrenoceptor,26,ADRA2B,Human,Agonist,Full agonist,pKi,9.699999809265137,,7.5,-,,=,,9824686|9605427|9760042|9227000|36101495
+CHEMBL778,dexmedetomidine,ADRA2B,521,ChEMBL id,&alpha;<sub>2B</sub>-adrenoceptor,26,ADRA2B,Human,Agonist,Full agonist,pIC50,,10.899999618530273,,-,,=,inhibition of forskolin stimulated cAMP generation,36101495
+CHEMBL79,lidocaine,SCN5A,2623,ChEMBL id,Na<sub>v</sub>1.5,582,SCN5A,Human,Channel blocker,Pore blocker,pKd,,4.800000190734863,,-,,=,,8786356
+CHEMBL79,lidocaine,SCN5A,2623,ChEMBL id,Na<sub>v</sub>1.5,582,Scn5a,Rat,Channel blocker,Pore blocker,pIC50,,4.199999809265137,,-,,=,,2546048
+CHEMBL79,lidocaine,SCN4A,2623,ChEMBL id,Na<sub>v</sub>1.4,581,Scn4a,Rat,Channel blocker,Pore blocker,pIC50,,2.700000047683716,,-,,=,,10533585
+CHEMBL79,lidocaine,SCN2A,2623,ChEMBL id,Na<sub>v</sub>1.2,579,Scn2a,Rat,Channel blocker,Pore blocker,pIC50,,5.0,,-,,=,,8799190
+CHEMBL79,lidocaine,SCN9A,2623,ChEMBL id,Na<sub>v</sub>1.7,584,Scn9a,Rat,Channel blocker,Pore blocker,pIC50,,3.299999952316284,,-,,=,,15148257
+CHEMBL79,lidocaine,SCN10A,2623,ChEMBL id,Na<sub>v</sub>1.8,585,Scn10a,Rat,Channel blocker,Pore blocker,pIC50,,4.0,,-,,=,,1514825
+CHEMBL807,memantine,GRIN2C,4253,ChEMBL id,GluN2C,458,Grin2c,Rat,Antagonist,Antagonist,pKi,,6.150000095367432,,Ki,700.0,=,,10229619
+CHEMBL809,sertraline,SLC6A4,4798,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKi,,9.100000381469727,,Ki,0.7900000214576721,=,,
+CHEMBL814,fluvoxamine,SLC6A4,7189,ChEMBL id,SERT,928,SLC6A4,Human,Inhibitor,Inhibition,pKd,,8.65999984741211,,Kd,2.200000047683716,=,,9537821
+CHEMBL814,fluvoxamine,SLC6A4,7189,ChEMBL id,SERT,928,Slc6a4,Rat,Inhibitor,Inhibition,pKi,,8.1899995803833,,Ki,6.5,=,Inhibition of [<sup>3</sup>]5-HT uptake into rat astrocyte cultures.,11311448
+CHEMBL827,dexmethylphenidate,SLC6A3,7554,ChEMBL id,DAT,927,SLC6A3,Human,Inhibitor,Inhibition,pKi,,7.599999904632568,,Ki,25.0,=,Displacement of [<sup>3</sup>H]WIN-35428 from human DAT stably expressed in mouse N2A cells,21129986
+CHEMBL827,dexmethylphenidate,SLC6A2,7554,ChEMBL id,NET,926,Slc6a2,Rat,Inhibitor,Inhibition,pKi,,6.570000171661377,,Ki,270.0,=,Displacement of [<sup>3</sup>H]nisoxetine from NET in Sprague-Dawley rat cortical tissue.,17489581
+CHEMBL831,loxapine,HTR2A,205,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Inverse agonist,pKi,,8.100000381469727,,-,,=,,12629531
+CHEMBL831,loxapine,HTR2C,205,ChEMBL id,5-HT<sub>2C</sub> receptor,8,HTR2C,Human,Antagonist,Inverse agonist,pKi,8.0,,7.800000190734863,-,,=,,12629531|10991983
+CHEMBL831,loxapine,DRD2,205,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,8.300000190734863,,7.920000076293945,Ki,,=,,12629531|9015795
+CHEMBL831,loxapine,DRD3,205,ChEMBL id,D<sub>3</sub> receptor,216,DRD3,Human,Antagonist,Antagonist,pKi,,7.679999828338623,,Ki,21.0,=,,
+CHEMBL831,loxapine,DRD4,205,ChEMBL id,D<sub>4</sub> receptor,217,DRD4,Human,Antagonist,Antagonist,pKi,,8.109999656677246,,Ki,7.800000190734863,=,,9015795
+CHEMBL85,risperidone,HTR2A,96,ChEMBL id,5-HT<sub>2A</sub> receptor,6,Htr2a,Rat,Antagonist,Antagonist,pKi,,8.5,,,,,,9655845
+CHEMBL85,risperidone,HTR2A,96,ChEMBL id,5-HT<sub>2A</sub> receptor,6,HTR2A,Human,Antagonist,Inverse agonist,pKi,10.0,,9.300000190734863,-,,=,,8935801|12629531|12176106
+CHEMBL85,risperidone,HTR2C,96,ChEMBL id,5-HT<sub>2C</sub> receptor,8,HTR2C,Human,Antagonist,Inverse agonist,pKi,7.6,,7.5,,,,,12629531|10991983
+CHEMBL85,risperidone,DRD2,96,ChEMBL id,D<sub>2</sub> receptor,215,DRD2,Human,Antagonist,Antagonist,pKi,,9.359999656677246,,Ki,0.4399999976158142,=,,9430133
+CHEMBL86304,moclobemide,MAOA,7428,ChEMBL id,Monoamine oxidase A,2489,MAOA,Human,Inhibitor,Inhibition,pKi,,8.300000190734863,,Ki,5.0,=,,21680183
+CHEMBL887,rasagiline,MAOB,6641,ChEMBL id,Monoamine oxidase B,2490,MAOB,Human,Inhibitor,Inhibition,pIC50,,7.849999904632568,,IC50,14.0,=,,11159700
+CHEMBL894,bupropion,SLC6A3,7135,ChEMBL id,DAT,927,SLC6A3,Human,Inhibitor,Inhibition,pIC50,,6.349999904632568,,IC50,443.0,=,,19821577
+CHEMBL894,bupropion,SLC6A2,7135,ChEMBL id,NET,926,SLC6A2,Human,Inhibitor,Inhibition,pKi,,6.360000133514404,,Ki,441.0,=,,19442525
+CHEMBL895,nalbuphine,OPRK1,1663,ChEMBL id,&kappa; receptor,318,Oprk1,Mouse,Agonist,Full agonist,pIC50,,7.4,,,,,,8393575
+CHEMBL895,nalbuphine,OPRK1,1663,ChEMBL id,&kappa; receptor,318,OPRK1,Human,Agonist,Full agonist,pKi,7.5,,7.400000095367432,-,,=,,9262330
+CHEMBL895,nalbuphine,OPRD1,1663,ChEMBL id,&delta; receptor,317,OPRD1,Human,Agonist,Partial agonist,pKi,,6.239999771118164,,Ki,580.0,=,,19282177
+CHEMBL895,nalbuphine,OPRM1,1663,ChEMBL id,&mu; receptor,319,OPRM1,Human,Agonist,Partial agonist,pKi,,8.800000190734863,,Ki,1.600000023841858,=,,19282177
+CHEMBL89598,vigabatrin,ABAT,4821,ChEMBL id,4-aminobutyrate aminotransferase,2464,ABAT,Human,Inhibitor,Irreversible inhibition,pKi,,3.069999933242798,,Ki,850000.0,=,,856582|22168767
+CHEMBL896,hydroxyzine,HRH1,7199,ChEMBL id,H<sub>1</sub> receptor,262,HRH1,Human,Antagonist,Antagonist,pKi,,8.699999809265137,,Ki,1.9900000095367432,=,,11809864
+CHEMBL905,rizatriptan,HTR1B,51,ChEMBL id,5-HT<sub>1B</sub> receptor,2,HTR1B,Human,Agonist,Partial agonist,pKi,,6.900000095367432,,-,,=,,10193663
+CHEMBL905,rizatriptan,HTR1D,51,ChEMBL id,5-HT<sub>1D</sub> receptor,3,HTR1D,Human,Agonist,Full agonist,pKi,,7.900000095367432,,-,,=,,10193663
+CHEMBL911,zolpidem,GABRA1,4348,ChEMBL id,GABA<sub>A</sub> receptor &alpha;1 subunit,404,GABRA1,Human,Allosteric modulator,Positive,pKi,7.679999828338623,,7.389999866485596,Ki,,=,Assay using recombinant GABA<sub>A</sub> channels with subunit composition; &alpha;1&beta;3&gamma;2.,8719414|8813598|30275042
+CHEMBL953,entacapone,COMT,6647,ChEMBL id,Catechol-O-methyltransferase,2472,COMT,Human,Inhibitor,Inhibition,pKi,,8.699999809265137,,Ki,2.0,=,membrane-bound enzyme,7703232
+CHEMBL953,entacapone,COMT,6647,ChEMBL id,Catechol-O-methyltransferase,2472,COMT,Human,Inhibitor,Inhibition,pKi,,9.520000457763672,,Ki,0.30000001192092896,=,soluble enzyme,7703232
+CHEMBL964,disulfiram,ALDH2,7168,ChEMBL id,aldehyde dehydrogenase 2 family member,2595,Aldh2,Rat,Inhibitor,Inhibition,pIC50,,4.440000057220459,,IC50,36400.0,=,,10974203
+CHEMBL965,carbachol,CHRM3,298,ChEMBL id,M<sub>3</sub> receptor,15,CHRM3,Human,Agonist,Full agonist,pKi,4.400000095367432,,4.0,-,,=,,12235229|9224827|10323594
+CHEMBL965,carbachol,CHRM3,298,ChEMBL id,M<sub>3</sub> receptor,15,Chrm3,Rat,Agonist,Full agonist,pKi,,4.2,,,,,,12235229
+CHEMBL972,selegiline,MAOB,6639,ChEMBL id,Monoamine oxidase B,2490,MAOB,Human,Inhibitor,Inhibition,pKi,6.0,,5.699999809265137,Ki,,=,,15974574|21377879
+CHEMBL982,nalmefene,OPRM1,1628,ChEMBL id,&mu; receptor,319,OPRM1,Human,Antagonist,Antagonist,pKi,,9.5,,-,,=,,9686407
+CHEMBL982,nalmefene,OPRD1,1628,ChEMBL id,&delta; receptor,317,OPRD1,Human,Agonist,Partial agonist,pKi,,8.1,,,,,,9686407
+CHEMBL982,nalmefene,OPRK1,1628,ChEMBL id,&kappa; receptor,318,OPRK1,Human,Antagonist,Antagonist,pKi,,9.5,,-,,=,,9686407

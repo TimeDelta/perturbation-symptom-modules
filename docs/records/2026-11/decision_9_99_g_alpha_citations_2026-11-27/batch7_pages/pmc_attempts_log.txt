@@ -1,0 +1,34 @@
+== PMC2119771 pmc
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2119771/", "read": true, "requested_at": "2026-11-27T07:18:30Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 125932, "sha256": "f96aac1d05486cbc31414f551b2feb2b42feee51ff4ef48d6dcc838b731bccf8", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch7_pages/f96aac1d05486cbc.html"} 
+== PMC288395 pmc
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC288395/", "read": true, "requested_at": "2026-11-27T07:18:34Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 137572, "sha256": "32cc55f247458abeec8bd725c5ac2e881cce16ae9570e1eeb16b76ed158a657f", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch7_pages/32cc55f247458abe.html"} 
+== PMC1140585 pmc
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1140585/", "read": false, "requested_at": "2026-11-27T07:18:39Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21403, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"} 
+== PMC323671 pmc
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC323671/", "read": true, "requested_at": "2026-11-27T07:18:43Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 114303, "sha256": "a2e7434dccff9c290cd7af17846a8cf9a78857dee355fff7f27eaa03c7433d4b", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch7_pages/a2e7434dccff9c29.html"} 
+== PMC1565485 pmc
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1565485/", "read": false, "requested_at": "2026-11-27T07:18:47Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21404, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"} 
+== PMC1572546 pmc
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1572546/", "read": false, "requested_at": "2026-11-27T07:18:51Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21404, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"} 
+== PMC3298864 pmc
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3298864/", "read": true, "requested_at": "2026-11-27T07:18:56Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 168229, "sha256": "d9e0be5e4610f8523a3f9ee58e5cef1ce4d0bee1f00ef0bbbe66e390ebea11c6", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch7_pages/d9e0be5e4610f852.html"} 
+== PMC1567926 pmc
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1567926/", "read": false, "requested_at": "2026-11-27T07:19:00Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21404, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"} 
+== PMC47996 pmc
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC47996/", "read": false, "requested_at": "2026-11-27T07:19:04Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21397, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"} 
+== PMC6577010 pmc
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6577010/", "read": false, "requested_at": "2026-11-27T07:19:08Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21404, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"} 
+== PMC55357 pmc
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC55357/", "read": true, "requested_at": "2026-11-27T07:19:13Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 191646, "sha256": "8e9162b91f69e7f6c88bb0847c62d67d0a6cb93b973569f1d95b15eb5059593e", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch7_pages/8e9162b91f69e7f6.html"} 
+== PMC1140585 epmc
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1140585/fullTextXML", "read": false, "requested_at": "2026-11-27T07:19:23Z", "reason": "the request timed out, which is not a refusal (The read operation timed out); wait and request this same address on this same host again, rather than a cache, a mirror or another host", "transient": true} 
+== PMC1565485 epmc
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1565485/fullTextXML", "read": false, "requested_at": "2026-11-27T07:20:27Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host", "transient": true} 
+== PMC1572546 epmc
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1572546/fullTextXML", "read": false, "requested_at": "2026-11-27T07:21:12Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host", "transient": true} 
+== PMC1567926 epmc
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1567926/fullTextXML", "read": false, "requested_at": "2026-11-27T07:21:40Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host", "transient": true} 
+== PMC47996 epmc
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC47996/fullTextXML", "read": false, "requested_at": "2026-11-27T07:21:53Z", "reason": "the request timed out, which is not a refusal (The read operation timed out); wait and request this same address on this same host again, rather than a cache, a mirror or another host", "transient": true} 
+== PMC6577010 epmc
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6577010/fullTextXML", "read": false, "requested_at": "2026-11-27T07:22:57Z", "reason": "the request timed out, which is not a refusal (The read operation timed out); wait and request this same address on this same host again, rather than a cache, a mirror or another host", "transient": true} 

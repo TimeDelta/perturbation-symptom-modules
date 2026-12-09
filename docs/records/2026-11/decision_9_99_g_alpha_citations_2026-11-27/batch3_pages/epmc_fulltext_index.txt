@@ -1,0 +1,8 @@
+== PMC3952798
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3952798/fullTextXML", "read": false, "requested_at": "2026-11-27T06:49:33Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same a
+== PMC1615858
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1615858/fullTextXML", "read": false, "requested_at": "2026-11-27T06:50:08Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same a
+== PMC1751412
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1751412/fullTextXML", "read": false, "requested_at": "2026-11-27T06:50:39Z", "reason": "the request timed out, which is not a refusal (The read operation timed out); wait and request this same address on this same host again, rather than a cache, a mirror or anothe
+== PMC2799245
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2799245/fullTextXML", "read": false, "requested_at": "2026-11-27T06:51:44Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same a

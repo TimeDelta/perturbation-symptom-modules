@@ -1,0 +1,24 @@
+Excerpts and abstracts that the Consensus search tool returned inline (not saved as a file by the tool) on 6 December 2026, copied here verbatim so that quotes in the report can be checked. They are excerpts, not whole articles.
+
+== Bekker and Davis 2020, Machine Learning, "Learning from positive and unlabeled data: a survey", doi 10.1007/s10994-020-05877-5, section 3.1.1 and 3.1.2 excerpts
+"Given the label frequency (or class prior), a probabilistic non-traditional classifier can be converted to a traditional classifier, by dividing the outputs by the label frequency Pr( y = 1 | x ) = Pr( s = 1 | x ) /c [25]."
+"The Selected At Random (SAR) assumption, is the most general assumption about the labeling mechanism: the probability for selecting positive examples to be labeled depends on its attribute values [4]."
+"When the labeling mechanism is understood, incorporating it during the learning phase enables learning an unbiased classifier from SAR PU data. However, when it is not known, additional assumptions are needed to enable learning [4]."
+
+== Bekker, Robberechts, Davis 2019/2020, ECML PKDD (Lecture Notes in Computer Science), "Beyond the Selected Completely at Random Assumption for Learning from Positive and Unlabeled Data", doi 10.1007/978-3-030-46147-8_5, introduction excerpt
+"The problem of biases in the observed labels has been recognized in the recommender systems and retrieval literature [33, 26, 20]. However, these works differ from PU learning in that the labels for some examples from each 'class' are observed. Still, within the context of PU learning, there has been little (or no) work that focuses on coping with biases in the observed positive labels."
+
+== Verreet, De Raedt, Bekker 2023, Machine Learning, "Modeling PU learning using probabilistic logic programming", doi 10.1007/s10994-023-06461-3, abstract
+"Incorrectly assuming an unbiased labeling mechanism leads to learning a biased classifier. Yet, this is what most existing methods do. A handful of methods makes more realistic assumptions, but they are either so general that it is impossible to distinguish between the effects of the true classification and of the labeling mechanism, or too restrictive to correctly model the real situation, or require knowledge that is typically unavailable."
+
+== Gerych, Hartvigsen and others 2022, AAAI, "Recovering the Propensity Score from Biased Positive Unlabeled Data", doi 10.1609/aaai.v36i6.20624, abstract
+"Unfortunately, no prior work has been proposed an inference strategy for which the propensity score is identifiable."
+
+== Teisseyre, Furmanczyk, Mielniczuk 2024, Frontiers in Artificial Intelligence and Applications (ECAI 2024), "Verifying the Selected Completely at Random Assumption in Positive-Unlabeled Learning", doi 10.3233/faia240675, abstract
+"In this work, we propose a relatively simple and computationally fast test that can be used to determine whether the observed data meet the SCAR assumption."
+
+== Wang, Wei, Wu and others 2026, ICLR, "Accessible, Realistic, and Fair Evaluation of Positive-Unlabeled Learning Algorithms", arXiv 2509.24228, abstract
+"In this paper, we propose the first PU learning benchmark to systematically compare PU learning algorithms." "On the one hand, many PU learning algorithms rely on a validation set that includes negative data for model selection. This is unrealistic in traditional PU learning settings, where no negative data are available."
+
+== Liu, Huang, Mamitsuka, Zhu 2020, Bioinformatics, HPOLabeler, PMID 32379868, abstract
+"no methods have outperformed a simple Naive approach in the second Critical Assessment of Functional Annotation, 2013-2014 (CAFA2)." "low prediction performance of temporal validation might be caused by incomplete annotation of new proteins."

@@ -1,0 +1,20 @@
+# P5 curation, batch 5: rows from the second label request (label_retry_extract.jsonl). Same format; the regex is searched in the retry extract too.
+deprenyl | CYP2B6 | main | in vitro, to R(-)-methamphetamine; label of the transdermal product (set b891bd9f-fdb8-4862-89c5-ecdd700398a3) | CYP2B6, CYP2C9, CYP3A4 and CYP3A5 appeared to be the major contributing enzymes |
+deprenyl | CYP2C9 | main | same sentence | CYP2B6, CYP2C9, CYP3A4 and CYP3A5 appeared to be the major contributing enzymes |
+deprenyl | CYP3A4 | main | same sentence; ketoconazole "did not affect the steady-state pharmacokinetics of selegiline" (transdermal) | CYP2B6, CYP2C9, CYP3A4 and CYP3A5 appeared to be the major contributing enzymes |
+deprenyl | CYP3A5 | main | same sentence | CYP2B6, CYP2C9, CYP3A4 and CYP3A5 appeared to be the major contributing enzymes |
+deprenyl | CYP2A6 | minor | same sentence | CYP2B6, CYP2C9, CYP3A4 and CYP3A5 appeared to be the major contributing enzymes |
+acetaminophen | CYP2E1 | contributing | the main enzyme of the oxidative pathway; single-ingredient label (set 0f67c1bd-915b-4681-88dd-22f5154a80b3) | cytochrome P450 enzyme pathway, primarily CYP2E1 | ChEMBL (PMID 23462933)
+caffeine | CYP1A2 | main | single-ingredient label (caffeine citrate, set 21489401-f2a7-47d3-897a-4b7efa04dd7a) | CYP1A2\) is known to be the major enzyme involved in the metabolism of caffeine | FDA examples table: 1A2 sensitive substrate; FDA index substrate
+loxapine | CYP1A2 | contributing | to 8-OH-loxapine; label of the inhaled product (set 50e11732-7387-452d-b3e6-db3a431d5c4a) | 8-OH-loxapine by CYP1A2 and 7-OH-loxapine by CYP3A4 and CYP2D6 |
+loxapine | CYP3A4 | contributing | to 7-OH-loxapine | 8-OH-loxapine by CYP1A2 and 7-OH-loxapine by CYP3A4 and CYP2D6 |
+loxapine | CYP2D6 | contributing | to 7-OH-loxapine | 8-OH-loxapine by CYP1A2 and 7-OH-loxapine by CYP3A4 and CYP2D6 |
+methylphenidate | CES1 | main | label: "the carboxylesterase CES1A1" (set 1f8983ce-71b8-4c62-830d-e4692ddededa) | by the carboxylesterase CES1A1 |
+haloperidol | CYP3A4 | contributing | label of the decanoate (set 14f40303-9604-4a30-8e86-8abaeb177ce1) | haloperidol is a CYP3A4 and CYP2D6 substrate | ChEMBL (PMID 22028316)
+haloperidol | CYP2D6 | contributing | same sentence | haloperidol is a CYP3A4 and CYP2D6 substrate | ChEMBL (PMID 22028316); CPIC level B/C
+dihydroergotamine | CYP3A4 | contributing | itraconazole raised AUC 19% (nasal product, set 0982a44a-dc0c-75c0-e063-6394a90a6d6c) | administration of ATZUMI with itraconazole |
+lorazepam | UGT2B15 | main | in vitro: "UGT2B15 is likely to play an important role"; UGT2B4 and UGT2B7 also glucuronidate both enantiomers | - | Uchaipichat et al. 2013 (PMID 23554428) only; the label names only "UGT" (valproate and probenecid as UGT inhibitors reduce lorazepam clearance); one source
+lorazepam | UGT2B7 | contributing | in vitro | - | Uchaipichat et al. 2013 (PMID 23554428) only; one source
+lorazepam | UGT2B4 | contributing | in vitro | - | Uchaipichat et al. 2013 (PMID 23554428) only; one source
+morphine | UGT2B7 | main | recombinant enzyme: "likely that UGT2B7 is a major isoform" | - | Coffman et al. 1997 (PMID 9010622) only; the label names no isoform; one source
+alfentanil | CYP3A4 | main |  | - | no openFDA label found; FDA examples table: 3A sensitive substrate; one source

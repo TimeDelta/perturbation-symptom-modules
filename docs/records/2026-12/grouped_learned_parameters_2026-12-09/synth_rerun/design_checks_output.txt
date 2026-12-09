@@ -1,0 +1,155 @@
+
+====================================================================================================
+G1 FACTOR edge: where a group's gain sits, and whether it is the group's e
+====================================================================================================
+g=1.00 e=0.50: slope at rest 0.500000 (g e = 0.500000); log-curvature -0.75000 (-g e (2 - e) = -0.75000); ceiling 2.00000 ((1-e)^-g = 2.00000); F(-1) = 0
+g=1.50 e=0.50: slope at rest 0.750000 (g e = 0.750000); log-curvature -1.12500 (-g e (2 - e) = -1.12500); ceiling 2.82843 ((1-e)^-g = 2.82843); F(-1) = 0
+g=0.70 e=0.30: slope at rest 0.210000 (g e = 0.210000); log-curvature -0.35700 (-g e (2 - e) = -0.35700); ceiling 1.28360 ((1-e)^-g = 1.28360); F(-1) = 1.1e-11
+g=2.00 e=0.25: slope at rest 0.500000 (g e = 0.500000); log-curvature -0.87500 (-g e (2 - e) = -0.87500); ceiling 1.77778 ((1-e)^-g = 1.77778); F(-1) = 0
+
+placements at g = 1.5, e = 0.5, x = -1 (factor value; 0 keeps the floor):
+  multiplier    1 + g f_e(x)     = -0.5000
+  inside map    1 + f_e(g x)     = -2.0000
+  exponent      (1 + f_e(x))^g   = +0.0000
+  as e (g'=0.6) 1 + f_g'(x)      = +0.0000   (f_e(-1) = -1 for every e > 0)
+  as e with e = 1.5 (not admissible): f at x = [1.   1.9  1.99 2.01 3.  ] -> [   3.   57.  597. -603.   -9.]  (pole at x = 1/(e-1) = 2.00)
+
+same slope at rest (g e = 0.5), responses 1 + y at several x:
+  g=1.000 e=0.50: [0.18182 0.66667 1.00498 1.2     1.33333 1.6    ]
+  g=0.625 e=0.80: [0.26845 0.69256 1.00498 1.21391 1.37612 1.77302]
+  g=0.500 e=1.00: [0.31623 0.70711 1.00499 1.22474 1.41421 2.     ]
+  g=2.000 e=0.25: [0.09467 0.64    1.00497 1.19008 1.30612 1.51479]
+single-substrate law theta 0.5 against g=1.000, e=0.500 (g e = 0.500): max error over [-1, 3] 2.220e-16
+single-substrate law theta 0.5 against g=2.000, e=0.250 (g e = 0.500): max error over [-1, 3] 9.017e-02
+single-substrate law theta 0.5 against g=0.625, e=0.800 (g e = 0.500): max error over [-1, 3] 1.730e-01
+
+Fisher information of (g, e), 500 perturbations, noise 0.05, planted g = 1, e = 0.5:
+  small U(-0.1,0.1)     : cond  1.656e+04; SE(g) 3.9548, SE(e) 1.9808, corr(g,e) -0.99981; SE(W = g e) 0.03856
+  moderate U(-0.5,0.5)  : cond  5.203e+02; SE(g) 0.1445, SE(e) 0.0746, corr(g,e) -0.99422; SE(W = g e) 0.00824
+  large U(-1,2)         : cond  2.235e+02; SE(g) 0.0363, SE(e) 0.0162, corr(g,e) -0.98382; SE(W = g e) 0.00366
+
+====================================================================================================
+G2 SUM edge: message g w f_e(x); g and w enter only as their product, at every x
+====================================================================================================
+singular values of d(message)/d(g, w, e) over 500 large perturbations: [11.660029  3.562355  0.      ]  (ratio smallest/largest 1.05e-11)
+so (g, w) is unidentified at every perturbation size: a learned group gain and a learned or sourced w are one parameter
+
+====================================================================================================
+G3 SITE: one site, an agonist A and a competitor j; shares, a gain, and a parameterisation per group
+====================================================================================================
+theta_A 0.4545, theta_j 0.2424; max |exact - site form| 6.66e-16
+slopes at rest W_A = 1 - theta_A = 0.5455, W_j = -theta_j = -0.2424; s_A = 1 - W_A = 0.4545, s_j = -W_j = 0.2424
+rank of d(W_A, W_j)/d(g, theta_A, theta_j) at rest: 2 of 3; null direction [-0.858665 -0.468363  0.208161]
+direct per-group theta t = 0.4 with k = 3 members at one site: free share 1 - k t = -0.20; denominator with every member at -1: -0.20 (pole crossed)
+normalised per-group log-affinities, 20,000 random sites of 1 to 10 members in 4 groups: smallest free share 1.509e-06 (> 0 always)
+site with members of groups [0 0 1]: theta [0.331857 0.331857 0.090441] (same-group members equal)
+d theta / d l_0 = [ 0.111599  0.111599 -0.060027]
+G3b gains as site shares, agonist gain 0.6, 1 competitor(s) of gain 0.25: free share +0.35
+G3b gains as site shares, agonist gain 0.6, 2 competitor(s) of gain 0.25: free share +0.10
+G3b gains as site shares, agonist gain 0.6, 3 competitor(s) of gain 0.25: free share -0.15  (pole crossed when all fall to -1)
+G3b one-member site against a factor with e = 1 - theta_A: max diff 2.57e-16
+
+====================================================================================================
+G4 ROUTES (isozymes, parallel routes): shares that sum to 1 at each node from per-group logits
+====================================================================================================
+groups [0 0 0]: shares [0.3333 0.3333 0.3333] (sum 1.000000000000); d shares/d logit_0 [0. 0. 0.]
+groups [0 1 1]: shares [0.6003 0.1998 0.1998] (sum 1.000000000000); d shares/d logit_0 [ 0.2399 -0.12   -0.12  ]
+groups [0 1 2]: shares [0.3354 0.1116 0.553 ] (sum 1.000000000000); d shares/d logit_0 [ 0.2229 -0.0374 -0.1855]
+all routes in one group: equal shares 1/k and zero gradient (the logit is unidentified)
+loss of route A: -0.600 at shares (0.6, 0.3, 0.1) against -0.333 at the equal shares one group gives
+isozymes A, B at 40 and 5 nCPM in class k (each gene's top class): shares from the as-built relative weights [0.539 0.461], from nCPM within the class [0.889 0.111]
+
+====================================================================================================
+G5 pools: lambda, and the two relation gains it ties
+====================================================================================================
+lambda 0.05: product_of weight  20.0000, depletion weight  19.0000, difference 1.000000000000
+lambda 0.30: product_of weight   3.3333, depletion weight   2.3333, difference 1.000000000000
+lambda 0.80: product_of weight   1.2500, depletion weight   0.2500, difference 1.000000000000
+y_p 0.4, y_c -0.2, lambda 0.3: balance 1.8000; untied gains (gp + 0.5) give 2.0000
+exact balance residual with tied weights: 0.00e+00
+lambda = sigmoid(-5.0) = 6.693e-03: product_of weight 1/lambda = 1.494e+02
+lambda = sigmoid(-15.0) = 3.059e-07: product_of weight 1/lambda = 3.269e+06
+lambda = sigmoid(-30.0) = 9.358e-14: product_of weight 1/lambda = 1.069e+13
+
+====================================================================================================
+G6 VM_c: per-pore conductance shares that sum to the ion's conductance
+====================================================================================================
+s_K implied by Z2c's -0.273: 0.6365
+as built (each of n K+ pores carries the whole K+ conductance), two blocked: denominator 1 - 2 s_K = -0.2730
+  n = 2 pores, shares from one group logit (equal): two blocked: 1 - s_K (pi1 + pi2) = +0.3635; all blocked: +0.3635
+  n = 3 pores, shares from one group logit (equal): two blocked: 1 - s_K (pi1 + pi2) = +0.5757; all blocked: +0.3635
+  n = 5 pores, shares from one group logit (equal): two blocked: 1 - s_K (pi1 + pi2) = +0.7454; all blocked: +0.3635
+  gain 0.8 on every pore's conductance, every pore blocked, pores hold all the resting conductance: denominator 1 - g = +0.20
+  gain 1.0 on every pore's conductance, every pore blocked, pores hold all the resting conductance: denominator 1 - g = +0.00
+  gain 1.2 on every pore's conductance, every pore blocked, pores hold all the resting conductance: denominator 1 - g = -0.20
+G6b V0 -78.6000 mV; W [-9.84  6.93 -0.81  3.72]; s = W/(E - V0) [0.6  0.05 0.15 0.2 ] = g/g_tot [0.6  0.05 0.15 0.2 ]
+G6b law against the exact mean, 2,000 random pore changes: max |diff| 3.46e-14 mV
+G6b gain 0.8 on the pores' conductances, pore 0 blocked: +15.1385 mV against +24.6000 (gain 1); slope at rest g W_0 = -7.8720
+G6b gain 1.2 on the pores' conductances, pore 0 blocked: +42.1714 mV against +24.6000 (gain 1); slope at rest g W_0 = -11.8080
+
+====================================================================================================
+G7 reversible reaction, one-site law: (rho, theta_S, theta_P) against the two slopes the relation gains set
+====================================================================================================
+rho 0.4, theta_S 0.2, theta_P 0.1: W_S 1.466667 (numeric 1.466667), W_P -0.766667 (numeric -0.766667); W_S + W_P = 0.700000 = 1 - theta_S - theta_P
+rank of d(W_S, W_P)/d(rho, theta_S, theta_P): 2 of 3; null direction [-0.2467 -0.6853  0.6853]
+second set with the same slopes: rho 0.35, theta_S 0.0718, theta_P 0.2282 (admissible: True)
+  xS -0.5 xP +0.0: set 1 -0.81481, set 2 -0.76064
+  xS +0.0 xP +1.0: set 1 -0.69697, set 2 -0.62422
+  xS +1.0 xP +1.0: set 1 +0.53846, set 2 +0.53846
+  xS -0.9 xP +0.5: set 1 -1.95785, set 2 -1.62301
+
+====================================================================================================
+G8 cyclase ROUTES: pi_s is the slope of both stimulating edges at rest
+====================================================================================================
+pi_s 0.3: d/dm_Gs 0.300000, d/dm_bg 0.300000, cross term at (0.5, 0.5) 0.075000 (pi_s m m = 0.075000)
+pi_s 0.7: d/dm_Gs 0.700000, d/dm_bg 0.700000, cross term at (0.5, 0.5) 0.175000 (pi_s m m = 0.175000)
+so one learned pi_s ties the two relations' slopes: two free per-relation gains on those edges are one too many
+
+====================================================================================================
+G9 Hill coefficient against a gain as an exponent
+====================================================================================================
+g 2.0, n 1.0, theta0 0.5: slope at rest 1.000000 (g n (1 - theta0) = 1.000000); values at x = -0.5, 1, 3: [0.44444 1.77778 2.56   ]
+g 1.0, n 2.0, theta0 0.5: slope at rest 1.000000 (g n (1 - theta0) = 1.000000); values at x = -0.5, 1, 3: [0.4     1.6     1.88235]
+
+====================================================================================================
+G10 the seed's entry gain
+====================================================================================================
+occupancy 0.9, entry gain 1.3: multiplier 1 - g u = -0.1700; exponent (1 - u)^g = +0.0501; as sourced (g = 1) +0.1000
+slope at rest of (1 + u)^g: 1.300000 (= g); so g and a common scale on the occupancies are one parameter at rest
+
+====================================================================================================
+G11 operator categories: which perturbations tell them apart
+====================================================================================================
+members [-1.0, 0, 0]: min -1.0000, product -1.0000, OR (equal routes) -0.3333, sum -1.0000
+members [-0.4, 0, 0]: min -0.4000, product -0.4000, OR (equal routes) -0.1333, sum -0.4000
+members [0.5, 0, 0]: min +0.0000, product +0.5000, OR (equal routes) +0.1667, sum +0.5000
+members [-0.4, -0.4, 0]: min -0.4000, product -0.6400, OR (equal routes) -0.2667, sum -0.8000
+members [-0.5, 0.5, 0]: min -0.5000, product -0.2500, OR (equal routes) +0.0000, sum +0.0000
+members [-1.0, 0.8, 0]: min -1.0000, product -1.0000, OR (equal routes) -0.0667, sum -0.2000
+one moving member: min = product = sum (all equal the member's change); OR differs (1/k of it).
+min and product differ only when two or more members move; AND and OR differ at one member.
+two ligands at occupancies 0.9, 0.8 alone: independent sites 0.9800, one site 0.9286; one ligand alone: both 0.9000
+
+====================================================================================================
+G12 group sizes on a scratch build (illustration only; not the v5 graph and not the as-decided graph)
+====================================================================================================
+graph directory /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/grouped_params_1209/../agent_ad1bb_graph_full_2026-12-04: 33971 nodes, 245229 edges; node types ['gene', 'metabolite', 'reaction']
+groups by relation: 11; by (relation, target kind): 11; by (source kind, relation, target kind): 13
+src_kind    relation_type                                   tgt_kind  
+gene        activates                                       gene          68543
+            regulates_transcription_of                      gene          47806
+            binds                                           gene          30682
+reaction    product_of                                      metabolite    27514
+metabolite  substrate_of                                    reaction      27479
+gene        catalyzed_by                                    reaction      23963
+            inhibits                                        gene          18071
+            couples_primary                                 gene            580
+metabolite  binds                                           gene            436
+gene        couples_secondary                               gene             86
+            g_alpha_regulates_effector                      gene             63
+metabolite  inhibits                                        gene              4
+gene        g_beta_gamma_conditionally_stimulates_effector  gene              2
+catalyzed_by in-degree per target: share with 2 or more 0.567; max 175
+edges with a stoichiometric coefficient: 78956; share not 1: 0.085
+
+all checks ran

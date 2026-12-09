@@ -1,0 +1,76 @@
+**The rule (section 1).** Every node takes 1 + y = (1 + u) x prod_g A_g over groups of its in-edges. Each group is a
+SUM, a FACTOR, ROUTES, a SITE or ALL-OF, and two node laws stand beside them: R2 at `VM_c` and a balance at pools
+with no sink outside the graph. The form is chosen from a fixed table by node kind and in-edge relation type (and
+stored sign), rows 1 to 15 of 1.2. Nothing is fitted and nothing is set edge by edge, so every row meets reading (i).
+A node the table does not name keeps the decided sum. Every form has the decided sum's slope at rest (M3), so nothing
+changes to first order.
+
+- **Where the repository fixes the operator**: reactions by mass action and the gene rule ("substrate_of
+  (metabolite -> reaction, +1, mass action)", LRE:54; BPG:14-15; M2, M4, Z8); case 9's cyclase ("requires
+  costimulation by alpha s-GTP", OD:217; Z5); `sequesters`, whose registered weight is exactly a site share
+  (PR:3300-3301; Z1, 1.4e-14); `VM_c` by its own law (MP:12; M6, Z2); `RCPT_` nodes as expression x occupancy
+  (NTR:9-10; Z6); pools as signed flux balances (Z4).
+- **Where physiology must decide (needs a Fable pass)**: min or product for 'and' rules and complexes (rows 1, 7;
+  Z7); the substrate exponent (row 2); a protein's amount x activity split (row 5); shared sites (rows 8, 14); which
+  pools have a sink outside the graph (row 10); a cyclase's basal share (row 6); total-held or dosing for a medication
+  node (row 12). Section 6 lists 13 questions.
+- **Where the typed structure cannot decide** (1.3 (a) to (i)): the fallback is the decided sum, or non-competitive
+  factors for sites. The justification the modelling rule asks for: the graph does not record the operator, and the
+  fallback is exact to first order (M3). It is still to be recorded row by row.
+
+**Is an annotation a per-edge parameter? (1.3.)** One set per node kind or relation type is not, under either
+reading. One category per node is not either. A partition of a node's in-edges, or a per-pair site category, is
+per-edge structure: it meets (i) if sourced and fixed, and fails (ii) unless it is already held. The gene rule is held
+(BPG:14-15). The action type is held upstream (MDT:99, 108-135) but not on the edge (DEN:94). Under (ii) taken
+strictly, a sourced K and S0 per edge (9.81 note (3), OD:201) is itself a new per-edge quantity. A node's headroom
+moved onto its one saturable edge, e = H/(1 + H), plus 37f (4)'s per-relation-type fallback avoids it (1.4; Z10).
+Row 11 fails as built: each single-ion pore carries its ion's whole conductance (MP:494-496), so R2's denominator
+reaches -0.273 with two K+ pores blocked (Z2c). It needs a conductance split per pore (1.3 (h)).
+
+**What it leaves (section 2).** It closes these:
+
+- of A1: S1 (M4), S2 at the reaction (Z8, -1 against -0.5916), S18 and N5 where sites are annotated (M7; Z6), and S3
+  in form only (Z2c);
+- B1, by the per-edge acceptance;
+- B3 at typed integrator pools, short of O3;
+- B4's pH part (row 15);
+- inventory cases 2, 3 and 9, case 7 along factor chains, and case 10 at the target;
+- the shunt (OD:232);
+- A7's binding part, if the [compound] node becomes a state.
+
+It leaves A2, A4 to A6, A8's remainder, A9 to A13 and C1 to C7. A3 becomes representable (Z3) but the floor still
+forbids it. It makes three things new or more urgent:
+
+- S2's loss becomes a pool with no steady state at lambda = 0 (M9), and item 40 (4) has no reading rule for it (4.1);
+- B5: 37k's renormalised share gives a complete loss at any occupancy (Z9);
+- B6: physiological weights become a prerequisite.
+
+**Registration (section 3).** 37f (1) (PR:3132-3133) and item 42 (1) (PR:4123-4124) are amended by the operators,
+which neither names. 37f (2) to (4) and (6), item 42 (3) and (4), and item 40 (4) stand. The loss of uniqueness was
+already given up (PR:4129-4130), and `forward_cone` already leaves at the saturation commit (PR:3160-3162). The rule
+is a frame plus 12 separate decisions, each decided one by one (3.6). Section 1.5 corrects seven statements of the two
+inputs (C1 to C7). Among them: the stoichiometric coefficient is on the edge (BPG:227), the noisy-OR was replaced
+by the branch from rest (PR:4045-4046), and case 9 is NI:31.
+
+**Numerics (section 4).**
+
+- The round needs a per-entry message path in place of `index_add` (LRE:1722).
+- Products are formed in float64, never as exp(sum log) (M12).
+- Balance nodes are updated in log coordinates. The sum form's loop slope of -29.97 sends a damped iteration to
+  -12.11, outside the domain, while the log update reaches -0.887514 (Z4).
+- Collapse states appear (M10).
+- A minimum passes a gradient to one member only (Z12).
+
+**The draft record (section 5; not applied).** Both acceptances fall within 37f's text, as open choices ruled. So the
+record needs no amendment item, and no `Amends:` trailer, since RR has no key for 37f. It becomes an amendment only if
+an edge's constant is sourced per edge.
+
+- 37f (3)'s headroom per node becomes a constraint on the node's saturable in-edges. The split among several such
+  edges is open (Z10).
+- 37f (4)'s fallback attaches to edges.
+- "Integrator node" is read as a metabolite-kind pool whose every sink is in the graph. It is identified by node kind,
+  in-edge relation types and stored signs, with no saturating map on its flux edges (Z4: +0.2308 against +0.6). This
+  is the session's reading, for the owner to confirm.
+- O3 is noted and not read in.
+- Row 9.81 is 18,650 characters against a ceiling of 19,000. So the record is a new row, 9.167 (3,443 characters,
+  `draft_row_9_167.txt`), plus a 119-character pointer in 9.81. It is shown to the owner before any commit.

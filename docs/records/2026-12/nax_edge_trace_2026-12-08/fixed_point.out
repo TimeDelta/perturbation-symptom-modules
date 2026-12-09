@@ -1,0 +1,18 @@
+head 4c764622, option (c)        total_in_degree  g=0.1: h(VM_c)=-0.000007  h(Na+ c pool)=+0.000997  h(Na+ e pool)=-0.000997
+head 4c764622, option (c)        total_in_degree  g=0.5: h(VM_c)=-0.002734  h(Na+ c pool)=+0.023395  h(Na+ e pool)=-0.023395
+head 4c764622, option (c)        total_in_degree  g=0.9: h(VM_c)=-0.025930  h(Na+ c pool)=+0.065460  h(Na+ e pool)=-0.065460
+head 4c764622, option (c)        forward cone     g=0.1: h(VM_c)=-0.000017  h(Na+ c pool)=+0.001656  h(Na+ e pool)=-0.001656
+head 4c764622, option (c)        forward cone     g=0.5: h(VM_c)=-0.007278  h(Na+ c pool)=+0.035454  h(Na+ e pool)=-0.035454
+head 4c764622, option (c)        forward cone     g=0.9: h(VM_c)=-0.062616  h(Na+ c pool)=+0.082173  h(Na+ e pool)=-0.082173
+b78a239d row, NALCN class        total_in_degree  g=0.1: h(VM_c)=+0.001508  h(Na+ c pool)=+0.000998  h(Na+ e pool)=-0.000998
+b78a239d row, NALCN class        total_in_degree  g=0.5: h(VM_c)=+0.036112  h(Na+ c pool)=+0.024002  h(Na+ e pool)=-0.024002
+b78a239d row, NALCN class        total_in_degree  g=0.9: h(VM_c)=+0.107171  h(Na+ c pool)=+0.071371  h(Na+ e pool)=-0.071371
+b78a239d row, NALCN class        forward cone     g=0.1: h(VM_c)=+0.001525  h(Na+ c pool)=+0.001658  h(Na+ e pool)=-0.001658
+b78a239d row, NALCN class        forward cone     g=0.5: h(VM_c)=+0.033622  h(Na+ c pool)=+0.036915  h(Na+ e pool)=-0.036915
+b78a239d row, NALCN class        forward cone     g=0.9: h(VM_c)=+0.085732  h(Na+ c pool)=+0.095178  h(Na+ e pool)=-0.095178
+option (b), sodium-only unit     total_in_degree  g=0.1: h(VM_c)=+0.001780  h(Na+ c pool)=+0.000999  h(Na+ e pool)=-0.000999
+option (b), sodium-only unit     total_in_degree  g=0.5: h(VM_c)=+0.042987  h(Na+ c pool)=+0.024109  h(Na+ e pool)=-0.024109
+option (b), sodium-only unit     total_in_degree  g=0.9: h(VM_c)=+0.129796  h(Na+ c pool)=+0.072376  h(Na+ e pool)=-0.072376
+option (b), sodium-only unit     forward cone     g=0.1: h(VM_c)=+0.001800  h(Na+ c pool)=+0.001659  h(Na+ e pool)=-0.001659
+option (b), sodium-only unit     forward cone     g=0.5: h(VM_c)=+0.040742  h(Na+ c pool)=+0.037169  h(Na+ e pool)=-0.037169
+option (b), sodium-only unit     forward cone     g=0.9: h(VM_c)=+0.110126  h(Na+ c pool)=+0.097316  h(Na+ e pool)=-0.097316

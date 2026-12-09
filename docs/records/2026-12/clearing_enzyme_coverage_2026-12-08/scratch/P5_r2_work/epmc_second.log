@@ -1,0 +1,50 @@
+### agomelatine | query: TITLE:"agomelatine" AND (ABSTRACT:"CYP1A2") AND SRC:MED | read True status 200 reason None | saved b1501a9671a78daa.txt
+### alfentanil | query: TITLE:"alfentanil" AND (ABSTRACT:"CYP3A4" OR ABSTRACT:"P450 3A4") AND SRC:MED | read True status 200 reason None | saved 3cfc1f89eb7cf2bf.txt
+### almotriptan | query: TITLE:"almotriptan" AND (ABSTRACT:"monoamine oxidase" OR ABSTRACT:"MAO-A") AND SRC:MED | read True status 200 reason None | saved f9835d42105c15d3.txt
+### bromocriptine | query: TITLE:"bromocriptine" AND (ABSTRACT:"CYP3A4" OR ABSTRACT:"CYP3A") AND SRC:MED | read True status 200 reason None | saved a7392aa5d6c9863a.txt
+### carbamazepine | query: TITLE:"carbamazepine" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved 5a077188c112c085.txt
+### cenobamate | query: TITLE:"cenobamate" AND (ABSTRACT:"UGT2B7") AND SRC:MED | read True status 200 reason None | saved f86d66d69ae11a72.txt
+### cevimeline | query: TITLE:"cevimeline" AND (ABSTRACT:"CYP3A4" OR ABSTRACT:"CYP2D6") AND SRC:MED | read True status 200 reason None | saved e93f5f0781249e23.txt
+### chloroprocaine | query: TITLE:"chloroprocaine" AND (ABSTRACT:"cholinesterase") AND SRC:MED | read True status 200 reason None | saved 0c6d08c132c32362.txt
+### citalopram | query: TITLE:"citalopram" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved 5d344596e15d25a9.txt
+### clobazam | query: TITLE:"clobazam" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved 9e760984b2d5d8eb.txt
+### cocaine | query: TITLE:"cocaine" AND (ABSTRACT:"butyrylcholinesterase" OR ABSTRACT:"carboxylesterase") AND SRC:MED | read True status 200 reason None | saved 600c9a6e41dbe567.txt
+### deprenyl | query: TITLE:"selegiline" AND (ABSTRACT:"CYP2B6") AND SRC:MED | read True status 200 reason None | saved 4f10ad73935c3c51.txt
+### diazepam | query: TITLE:"diazepam" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved 1a9d1c46053f6ddc.txt
+### donepezil | query: TITLE:"donepezil" AND (ABSTRACT:"CYP2D6" OR ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved 301a3ddf4d0e44ee.txt
+### estazolam | query: TITLE:"estazolam" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved 631ec59ddd8076f2.txt
+### fluoxetine | query: TITLE:"fluoxetine" AND (ABSTRACT:"CYP2D6") AND SRC:MED | read True status 200 reason None | saved 36fbae135a95a161.txt
+### frovatriptan | query: TITLE:"frovatriptan" AND (ABSTRACT:"CYP1A2") AND SRC:MED | read True status 200 reason None | saved 9b510da12c559ee6.txt
+### galantamine | query: TITLE:"galantamine" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved c0aa9f405ec15799.txt
+### iloperidone | query: TITLE:"iloperidone" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved 59892018f587c4bd.txt
+### istradefylline | query: TITLE:"istradefylline" AND (ABSTRACT:"CYP1A1" OR ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved 4ba342c6f104c3c8.txt
+### ketamine | query: TITLE:"ketamine" AND (ABSTRACT:"CYP2B6") AND SRC:MED | read True status 200 reason None | saved e863fbd15297753d.txt
+### lorazepam | query: TITLE:"lorazepam" AND (ABSTRACT:"UGT2B15") AND SRC:MED | read True status 200 reason None | saved 7711479469b39f2c.txt
+### meperidine | query: TITLE:"meperidine" AND (ABSTRACT:"CYP2B6") AND SRC:MED | read True status 200 reason None | saved 01e4d287c4626ed3.txt
+### mephenytoin | query: TITLE:"mephenytoin" AND (ABSTRACT:"CYP2C19") AND SRC:MED | read True status 200 reason None | saved ca1f03700a210990.txt
+### methadone | query: TITLE:"methadone" AND (ABSTRACT:"CYP2B6") AND SRC:MED | read True status 200 reason None | saved bd3539283466b865.txt
+### methylphenidate | query: TITLE:"methylphenidate" AND (ABSTRACT:"CES1" OR ABSTRACT:"carboxylesterase") AND SRC:MED | read True status 200 reason None | saved 4953a2d211bd51e8.txt
+### morphine | query: TITLE:"morphine" AND (ABSTRACT:"UGT2B7") AND SRC:MED | read True status 200 reason None | saved 21cdb45ceaf19502.txt
+### nalmefene | query: TITLE:"nalmefene" AND (ABSTRACT:"UGT2B7" OR ABSTRACT:"glucuronosyltransferase") AND SRC:MED | read True status 200 reason None | saved 928b3240f79b8719.txt
+### oxycodone | query: TITLE:"oxycodone" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved ba963da81b0b6cf5.txt
+### pimavanserin | query: TITLE:"pimavanserin" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved 5b0bc882436e23f9.txt
+### riluzole | query: TITLE:"riluzole" AND (ABSTRACT:"CYP1A2") AND SRC:MED | read True status 200 reason None | saved 4ac1ae44567e9f45.txt
+### rizatriptan | query: TITLE:"rizatriptan" AND (ABSTRACT:"monoamine oxidase") AND SRC:MED | read True status 200 reason None | saved 9e183e02877f9090.txt
+### ropinirole | query: TITLE:"ropinirole" AND (ABSTRACT:"CYP1A2") AND SRC:MED | read True status 200 reason None | saved 47e7c12312c84928.txt
+### ropivacaine | query: TITLE:"ropivacaine" AND (ABSTRACT:"CYP1A2" OR ABSTRACT:"P450 1A2" OR ABSTRACT:"P4501A2") AND SRC:MED | read True status 200 reason None | saved b72794b9ec700559.txt
+### sumatriptan | query: TITLE:"sumatriptan" AND (ABSTRACT:"monoamine oxidase") AND SRC:MED | read True status 200 reason None | saved d661133ba1372e6a.txt
+### suvorexant | query: TITLE:"suvorexant" AND (ABSTRACT:"CYP3A") AND SRC:MED | read True status 200 reason None | saved f9cca45834db4d75.txt
+### tetrabenazine | query: TITLE:"tetrabenazine" AND (ABSTRACT:"carbonyl reductase") AND SRC:MED | read True status 200 reason None | saved 77d2c5df3e23d637.txt
+### tetracaine | query: TITLE:"tetracaine" AND (ABSTRACT:"cholinesterase") AND SRC:MED | read True status 200 reason None | saved 3365d562aa3d71ff.txt
+### tiagabine | query: TITLE:"tiagabine" AND (ABSTRACT:"CYP3A") AND SRC:MED | read True status 200 reason None | saved 55d882e4e9ee877a.txt
+### trazodone | query: TITLE:"trazodone" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved f61cd2e275f49cff.txt
+### ubrogepant | query: TITLE:"ubrogepant" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved a3e449e6bcfd36bf.txt
+### venlafaxine | query: TITLE:"venlafaxine" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved ffd5053ef6442273.txt
+### vilazodone | query: TITLE:"vilazodone" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved bb569e8463e91ffe.txt
+### ziprasidone | query: TITLE:"ziprasidone" AND (ABSTRACT:"aldehyde oxidase") AND SRC:MED | read True status 200 reason None | saved b0496130e3ba50ba.txt
+### zonisamide | query: TITLE:"zonisamide" AND (ABSTRACT:"CYP3A") AND SRC:MED | read True status 200 reason None | saved 8280901a453f2b11.txt
+### levodopa | query: TITLE:"levodopa" AND (ABSTRACT:"aromatic L-amino acid decarboxylase") AND SRC:MED | read True status 200 reason None | saved 5d6741d8fd40b476.txt
+### lamotrigine | query: TITLE:"lamotrigine" AND (ABSTRACT:"UGT1A4") AND SRC:MED | read True status 200 reason None | saved 6a42f4cecdfec7b0.txt
+### valproate | query: TITLE:"valproic acid" AND (ABSTRACT:"UGT1A6") AND SRC:MED | read True status 200 reason None | saved 86bc9f57556f92e8.txt
+### pimozide | query: TITLE:"pimozide" AND (ABSTRACT:"CYP3A") AND SRC:MED | read True status 200 reason None | saved e36256583bf0cfaf.txt
+### quetiapine | query: TITLE:"quetiapine" AND (ABSTRACT:"CYP3A4") AND SRC:MED | read True status 200 reason None | saved 8b36445126e78af9.txt

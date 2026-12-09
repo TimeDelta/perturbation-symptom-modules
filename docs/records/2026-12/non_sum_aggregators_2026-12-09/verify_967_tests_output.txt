@@ -1,0 +1,87 @@
+== 1. The test's three checks
+9.167 v3: row-regex id=9.167; length=6079 (ceiling 19000: ok); markers=18 (paired); cells=3 (ok)
+9.168: row-regex id=9.168; length=4084 (ceiling 19000: ok); markers=12 (paired); cells=3 (ok)
+9.81 anchor occurrences in docs/open_decisions.md: 1; in row 9.81: 1; row 9.81 ends with it: True
+9.81 now: row-regex id=9.81; length=18650 (ceiling 19000: ok); markers=66 (paired); cells=3 (ok)
+9.81 with pointer: row-regex id=9.81; length=18769 (ceiling 19000: ok); markers=68 (paired); cells=3 (ok)
+  headroom under the ceiling after the pointer: 231
+  pointer tail markers=2
+highest decision id on this checkout: 9.166
+
+== 2. The word the owner asked not to be used (case-insensitive, whole word or prefix)
+9.167 v3: absent
+9.168: absent
+9.81 pointer: absent
+
+== 3. The owner's quotations against their messages of 9 December 2026
+-- 9.167 v3
+  "Per edge saturation and no saturation at integrator nodes makes sense. Those are accepted." -> owner message(s) [1]
+  "saturation inside the fixed-point loop, soft (Michaelis-Menten or Hill)" -> repository: ['docs/preregistration.md']
+  "Saturation belongs to the edge, not the node" -> repository: ['docs/open_decisions.md']
+  "at the nodes whose mechanism saturates" -> repository: ['docs/open_decisions.md']
+  "on the edges whose binding step saturates" -> repository: ['docs/open_decisions.md']
+  "It can't be a separate param per edge though obviously" -> owner message(s) [2]
+  "I meant no learned per edge" -> owner message(s) [3]
+  "The edges could be grouped or something with learned params" -> owner message(s) [4]
+  "i'm worried though about the extra params needed to learn per-edge saturation" -> owner message(s) [8]
+  "but i mean the exact constants in the saturation function would be different per edge, phy..." -> owner message(s) [9]
+  "yes please" -> owner message(s) [7, 10]; repository: ['docs/open_decisions.md', 'CLAUDE.md']
+  "one extraction away" -> repository: ['docs/open_decisions.md']
+  "S0 for brain tissue is not held" -> repository: ['docs/open_decisions.md']
+  "a steady-state gain is an elasticity times a flux share" -> repository: ['docs/study_sheet.md']
+  "slow adaptive state per receptor node driven by its integrated occupancy" -> repository: ['docs/open_decisions.md']
+  "none where no ceiling exists" -> repository: ['docs/preregistration.md']
+  "So what about letting those errant aggregators be non-sum-based (multiply, divide, etc)?" -> owner message(s) [1]
+-- 9.168
+  "So what about letting those errant aggregators be non-sum-based (multiply, divide, etc)?" -> owner message(s) [1]
+  "It can't be a separate param per edge though obviously" -> owner message(s) [2]
+  "I meant no learned per edge" -> owner message(s) [3]
+  "The edges could be grouped or something with learned params" -> owner message(s) [4]
+  "I wasn't suggesting to LEARN the aggregation operator. Just specifying it by type" -> owner message(s) [5]
+  "must be odd" -> repository: ['docs/open_decisions.md']
+  "no learned per edge" -> owner message(s) [3]
+  "no learned per edge" -> owner message(s) [3]
+-- 9.81 pointer
+
+== 4. Owner messages of 9 December quoted or not, per row
+message 1 in 9.167: 3/3 sentence(s)
+message 1 in 9.168: 1/3 sentence(s)
+message 2 in 9.167: 1/1 sentence(s)
+message 2 in 9.168: 1/1 sentence(s)
+message 3 in 9.167: 1/1 sentence(s)
+message 3 in 9.168: 1/1 sentence(s)
+message 4 in 9.167: 1/1 sentence(s)
+message 4 in 9.168: 1/1 sentence(s)
+message 5 in 9.168: 2/3 sentence(s)
+message 7 in 9.167: 1/1 sentence(s)
+message 8 in 9.167: 1/1 sentence(s)
+message 9 in 9.167: 1/1 sentence(s)
+message 10 in 9.167: 1/1 sentence(s)
+
+== 5. Code spans and named files/symbols: does each exist?
+  9.167 v3: `binds` -> registered_rules.json: False; package code: True
+  9.167 v3: `docs/study_sheet.md` -> exists
+  9.167 v3: `driving_force` -> registered_rules.json: False; package code: True
+  9.167 v3: `encodes` -> registered_rules.json: False; package code: True
+  9.167 v3: `experiments/measure_saturation_counts.py` -> exists
+  9.167 v3: `member_of` -> registered_rules.json: False; package code: True
+  9.167 v3: `product_of` -> registered_rules.json: False; package code: True
+  9.167 v3: `regulates_transcription_of` -> registered_rules.json: False; package code: True
+  9.167 v3: `targets` -> registered_rules.json: True; package code: True
+  9.167 v3: `tests/test_decision_log_integrity.py` -> exists
+  9.168: `VM_c` -> registered_rules.json: True; package code: True
+  9.168: `gain_r` -> registered_rules.json: False; package code: True
+  9.168: `membrane_potential_build` -> registered_rules.json: True; package code: True
+
+== 6. Terms a reader of 9.167 meets: where each is defined
+  'factor edge': 9.167 x2, 9.168 x1, log x1
+  'sum edge': 9.167 x0, 9.168 x0, log x0
+  'integrator': 9.167 x6, 9.168 x0, log x0
+  'settle-point': 9.167 x1, 9.168 x1, log x0
+  'two-node device': 9.167 x1, 9.168 x0, log x0
+  'gain range': 9.167 x2, 9.168 x0, log x0
+  'bends': 9.167 x1, 9.168 x1, log x0
+  'consumption in-edge': 9.167 x1, 9.168 x0, log x0
+  'currency nodes': 9.167 x1, 9.168 x0, log x3
+  'class median': 9.167 x2, 9.168 x0, log x0
+  'group value': 9.167 x1, 9.168 x0, log x0

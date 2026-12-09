@@ -1,0 +1,1966 @@
+[
+ {
+  "receptor": "ADRA1A",
+  "pmid": "14609720",
+  "family": "G12/13",
+  "verdict": "unread (review; the abstract names G(q/11) only and says of other pathways 'yet to be clearly elucidated'; full text not open: Elsevier, Consensus blocked, no PMC copy)",
+  "quotation": "Although all three subtypes activate the same G(q/11) signaling pathway, they also appear to interact with different protein binding partners.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "GtoPdb (27 Nov 2026) cites this review and 14761886, 11337028, 14736339 for its secondary G12/G13 mechanism; 14761886 (Kawanabe 2004, CHO stably expressing alpha1A, dominant negative G13 but not G12) is the primary paper and is not in the table.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   6
+  ],
+  "genes": [
+   "GNA13"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "ADRA1A",
+  "pmid": "11337028",
+  "family": "Gq/11",
+  "verdict": "unread (review; the abstract names no G-protein family; full text not open: Elsevier, Consensus blocked, no PMC copy)",
+  "quotation": "Significant advances have also been made in the elucidation of signaling pathway components, resulting in the identification of novel pathways that can lead to pathologic conditions.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Michelotti et al. 2000, review.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   11
+  ],
+  "genes": [
+   "GNA15"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "AGTR1",
+  "pmid": "10977869",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "AT(1) receptors are predominantly coupled to G(q/11), and signal through phospholipases A, C, D, inositol phosphates, calcium channels, and a variety of serine/threonine and tyrosine kinases.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Gq and G11 named; G14 and G15 not. de Gasparo et al. 2000, IUPHAR review XXIII; secondhand.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   16
+  ],
+  "genes": [
+   "GNA15"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "AGTR1",
+  "pmid": "10977869",
+  "family": "Gq/11",
+  "verdict": "supports",
+  "quotation": "AT(1) receptors are predominantly coupled to G(q/11), and signal through phospholipases A, C, D, inositol phosphates, calcium channels, and a variety of serine/threonine and tyrosine kinases.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "de Gasparo et al. 2000, IUPHAR review XXIII; secondhand.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   21
+  ],
+  "genes": [
+   "GNAQ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "EDNRB",
+  "pmid": "9226297",
+  "family": "Gq/11",
+  "verdict": "unread (review; the abstract names phospholipase C but no Gq/11; full text not open (Karger; no PMC copy))",
+  "quotation": "These actions, mediated via an interaction with two major subtypes of cell surface seven-transmembrane receptors (ET(A) and ET(B)), are coupled to their effector systems by several distinct types of guanine nucleotide regulatory proteins (both inhibitory and stimulatory G proteins).",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Douglas & Ohlstein 1997.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   26
+  ],
+  "genes": [
+   "GNA11"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "EDNRB",
+  "pmid": "Endothelin receptors and signalling mechanisms.",
+  "family": "Gq/11",
+  "verdict": "unread (list item is a title, not a PMID; a book: Pollock DM, Highsmith RF (1998), Springer, Berlin, ISBN 3540559701, pp 1-224 (as GtoPdb gives it); no PubMed record (title search: 0 hits); not obtained)",
+  "quotation": "",
+  "where": "not read",
+  "held": "not held",
+  "note": "",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   31
+  ],
+  "genes": [
+   "GNA14"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "EDNRB",
+  "pmid": "Cell signalling by endothelin peptides.",
+  "family": "Gq/11",
+  "verdict": "unread (list item is a title, not a PMID; Simonson MS (2001), Handb Exp Pharmacol 152:115-140 (as GtoPdb gives it); no PubMed record (title search: 0 hits); not obtained)",
+  "quotation": "",
+  "where": "not read",
+  "held": "not held",
+  "note": "",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   36
+  ],
+  "genes": [
+   "GNA15"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "EDNRB",
+  "pmid": "7882989",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "These observations indicate that both ET(A) and ETB receptors are able to couple to Gq, G11, Gs and Gi2, and suggest that endothelin receptors stimulate multiple effectors via several types of G protein simultaneously.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Takigawa et al. 1995: COS-7, receptor cDNA 'transfected alone or together with four different G protein alpha subunit cDNAs', so each named coupling was seen with the transducer supplied by co-transfection (the qualification 9.99 records for HRH2's GNA14 and GNA15). Gi2 only, and only 'when G alpha i2 was co-transfected'; pertussis toxin abolished it.",
+  "system": "heterologous",
+  "species": "not stated in abstract (MeSH: Rats)",
+  "density": "not stated",
+  "lines": [
+   41,
+   81
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAZ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "EDNRB",
+  "pmid": "9226297",
+  "family": "Gi/o",
+  "verdict": "unread (review; the abstract's one G-protein sentence bundles ET(A) and ET(B) and apportions nothing between them; full text not open (Karger; no PMC copy))",
+  "quotation": "These actions, mediated via an interaction with two major subtypes of cell surface seven-transmembrane receptors (ET(A) and ET(B)), are coupled to their effector systems by several distinct types of guanine nucleotide regulatory proteins (both inhibitory and stimulatory G proteins).",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Douglas & Ohlstein 1997. 'Inhibitory G proteins' is named, for the two receptors together.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   46,
+   66
+  ],
+  "genes": [
+   "GNAI3",
+   "GNAT1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "EDNRB",
+  "pmid": "Endothelin receptors and signalling mechanisms.",
+  "family": "Gs",
+  "verdict": "unread (list item is a title, not a PMID; a book: Pollock DM, Highsmith RF (1998), Springer, Berlin, ISBN 3540559701, pp 1-224 (as GtoPdb gives it); no PubMed record (title search: 0 hits); not obtained)",
+  "quotation": "",
+  "where": "not read",
+  "held": "not held",
+  "note": "",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   51
+  ],
+  "genes": [
+   "GNAL"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "EDNRB",
+  "pmid": "Cell signalling by endothelin peptides.",
+  "family": "Gi/o",
+  "verdict": "unread (list item is a title, not a PMID; Simonson MS (2001), Handb Exp Pharmacol 152:115-140 (as GtoPdb gives it); no PubMed record (title search: 0 hits); not obtained)",
+  "quotation": "",
+  "where": "not read",
+  "held": "not held",
+  "note": "",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   56,
+   76
+  ],
+  "genes": [
+   "GNAO1",
+   "GNAT3"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "EDNRB",
+  "pmid": "7882989",
+  "family": "Gq/11",
+  "verdict": "supports",
+  "quotation": "These observations indicate that both ET(A) and ETB receptors are able to couple to Gq, G11, Gs and Gi2, and suggest that endothelin receptors stimulate multiple effectors via several types of G protein simultaneously.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Takigawa et al. 1995: COS-7, receptor cDNA 'transfected alone or together with four different G protein alpha subunit cDNAs', so each named coupling was seen with the transducer supplied by co-transfection (the qualification 9.99 records for HRH2's GNA14 and GNA15). Without G alpha, 'ETB-receptor-transfected cells also produced Ins(1,4,5)P3'.",
+  "system": "heterologous",
+  "species": "not stated in abstract (MeSH: Rats)",
+  "density": "not stated",
+  "lines": [
+   61
+  ],
+  "genes": [
+   "GNAQ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "EDNRB",
+  "pmid": "Endothelin receptors and signalling mechanisms.",
+  "family": "Gi/o",
+  "verdict": "unread (list item is a title, not a PMID; a book: Pollock DM, Highsmith RF (1998), Springer, Berlin, ISBN 3540559701, pp 1-224 (as GtoPdb gives it); no PubMed record (title search: 0 hits); not obtained)",
+  "quotation": "",
+  "where": "not read",
+  "held": "not held",
+  "note": "",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   71
+  ],
+  "genes": [
+   "GNAT2"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "FPR2",
+  "pmid": "8006586",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Selective inhibition of LXA4-induced release of 3H-arachidonate from pINF114 transfected CHO cells was observed when labeled cells were exposed to PT (4-6 h, 37 C) before agonist addition (Table 2).",
+  "where": "PMC2191537, full text through the PubMed connector full-text tool, 27 Nov 2026 (inline, not on disk; the text is OCR of a scanned article, and its hyphenation and character errors are normalized in the quotation); Summary, Results, Table 2",
+  "held": "full text",
+  "note": "Read in full: the response measured was abolished by pertussis toxin (Table 2, 100% at 100 ng/ml), no toxin-insensitive component is reported and Gq does not occur in the paper.",
+  "system": "heterologous",
+  "species": "human",
+  "density": "~2,000 LXA4 receptors per cell on intact transfected CHO cells",
+  "lines": [
+   82,
+   88,
+   94,
+   124
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "FPR2",
+  "pmid": "8389617",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "LXA4-induced phospholipase D (PLD) activation gave a biphasic concentration-dependent response comprised of at least two components: one phase being islet-activating protein (IAP)-sensitive (LXA4 10(-9) mol/L peak activity) and the other was staurosporine-sensitive (LXA4 10(-7) mol/L peak activity).",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. The second phase is defined by staurosporine sensitivity, a kinase inhibitor, not by a G protein.",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   83,
+   89,
+   95,
+   125
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "FPR2",
+  "pmid": "8662841",
+  "family": "Gq/11",
+  "verdict": "not about this receptor",
+  "quotation": "COS-7 cells transfected with the cDNA encoding the C5a receptor or fMLP receptor alone showed no ligand-dependent accumulation of IPs (Fig. 1), confirming the report that the C5a and fMLP receptors do not couple to Gαq/11 (27) (COS-7 cells contain endogenous Gαq/11 but not Gα16 (26)).",
+  "where": "full text through the Consensus connector full-text tool (doi 10.1074/jbc.271.23.13430), 27 Nov 2026, inline, not on disk (Greek letters restored from the substitute glyphs of the returned text); Results and Introduction",
+  "held": "full text",
+  "note": "Jiang et al. 1996 study 'the cDNA encoding the C5a receptor or fMLP receptor' in COS-7; the strings FPRL1, FPR2 and lipoxin do not occur in the paper. That 'the fMLP receptor' cDNA of 1996 is FPR (today FPR1) is this pass's reading and has no quotation behind it. System, species and density columns describe that other receptor (density is given for the C5a receptor only: '300-375 fmol per 1 x 10^5 cells'). What the paper says of that receptor is a NEGATIVE for Gq/11; it reports coupling to G alpha 16 from earlier work ('have previously been shown to couple selectively to PTx-insensitive Gα subunit, Gα16').",
+  "system": "heterologous",
+  "species": "not stated",
+  "density": "not stated for the fMLP receptor",
+  "lines": [
+   84,
+   90,
+   96,
+   126
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "FPR2",
+  "pmid": "2983319",
+  "family": "Gq/11",
+  "verdict": "not about this receptor",
+  "quotation": "Our results suggest that (i) the fMet-Leu-Phe receptor is associated with a Ni GTP regulatory protein, and (ii) a fMet-Leu-Phe-Ni complex is important in the control of several neutrophil functions, probably involving multiple transduction systems, including adenylate cyclase.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Lad et al. 1985: 'the fMet-Leu-Phe receptor' of human neutrophil plasma membranes, published before either formyl peptide receptor was cloned; the abstract does not and could not say which. Attributing it to the high-affinity fMLP receptor (FPR1) is this pass's reading, with no quotation behind it. The PMC copy (PMC397148, saved 842628f57f63c26d.html) is a scan with the abstract as its only text. System and species describe that receptor. Nothing in the abstract concerns a toxin-insensitive G protein.",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   85,
+   91,
+   97,
+   127
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "FPR2",
+  "pmid": "11689885",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Furthermore, we show that cyclic ADP-ribose can directly induce intracellular Ca++ release in neutrophils and is required for sustained extracellular Ca++ influx in neutrophils that have been stimulated by the bacterial chemoattractant, formyl-methionyl-leucyl-phenylalanine (fMLP).",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Partida-Sanchez et al. 2001: CD38-deficient mouse neutrophils and fMLP; the abstract names no G protein and no formyl peptide receptor subtype. Full text: Consensus blocked, no PMC copy. This and 17191385 are GtoPdb's only two references for its secondary Gq/G11 mechanism, whose comment reads 'Many of these receptors also couple to Gq in addition to Gi proteins' - a sentence about a group of receptors, not a measurement on FPR2/ALX.",
+  "system": "native",
+  "species": "mouse",
+  "density": "not stated",
+  "lines": [
+   86,
+   92,
+   98,
+   128
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "FPR2",
+  "pmid": "8389617",
+  "family": "Gi/o",
+  "verdict": "supports",
+  "quotation": "LXA4-induced phospholipase D (PLD) activation gave a biphasic concentration-dependent response comprised of at least two components: one phase being islet-activating protein (IAP)-sensitive (LXA4 10(-9) mol/L peak activity) and the other was staurosporine-sensitive (LXA4 10(-7) mol/L peak activity).",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Fiore et al. 1993: differentiated HL-60 cells and human neutrophils, before the receptor was cloned, so the receptor is identified by its ligand (specific [3H]LXA4 binding). Islet-activating protein is pertussis toxin. No G alpha identified.",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   101
+  ],
+  "genes": [
+   "GNAI1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "FPR2",
+  "pmid": "8662841",
+  "family": "Gi/o",
+  "verdict": "not about this receptor",
+  "quotation": "we interpret this result to conclude that the receptors for C5a and fMLP may interact with endogenous PTx-sensitive G proteins, presumably Gi2 proteins, and cause release of the βγ subunits, which activate the recombinant PLC β2.",
+  "where": "full text through the Consensus connector full-text tool (doi 10.1074/jbc.271.23.13430), 27 Nov 2026, inline, not on disk (Greek letters restored from the substitute glyphs of the returned text); Results and Introduction",
+  "held": "full text",
+  "note": "Jiang et al. 1996 study 'the cDNA encoding the C5a receptor or fMLP receptor' in COS-7; the strings FPRL1, FPR2 and lipoxin do not occur in the paper. That 'the fMLP receptor' cDNA of 1996 is FPR (today FPR1) is this pass's reading and has no quotation behind it. System, species and density columns describe that other receptor (density is given for the C5a receptor only: '300-375 fmol per 1 x 10^5 cells').",
+  "system": "heterologous",
+  "species": "not stated",
+  "density": "not stated for the fMLP receptor",
+  "lines": [
+   102,
+   108,
+   114,
+   120,
+   132,
+   138,
+   144,
+   150
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "FPR2",
+  "pmid": "2983319",
+  "family": "Gi/o",
+  "verdict": "not about this receptor",
+  "quotation": "Our results suggest that (i) the fMet-Leu-Phe receptor is associated with a Ni GTP regulatory protein, and (ii) a fMet-Leu-Phe-Ni complex is important in the control of several neutrophil functions, probably involving multiple transduction systems, including adenylate cyclase.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Lad et al. 1985: 'the fMet-Leu-Phe receptor' of human neutrophil plasma membranes, published before either formyl peptide receptor was cloned; the abstract does not and could not say which. Attributing it to the high-affinity fMLP receptor (FPR1) is this pass's reading, with no quotation behind it. The PMC copy (PMC397148, saved 842628f57f63c26d.html) is a scan with the abstract as its only text. System and species describe that receptor.",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   103,
+   109,
+   115,
+   121,
+   133,
+   139,
+   145,
+   151
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "FPR2",
+  "pmid": "11689885",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Furthermore, we show that cyclic ADP-ribose can directly induce intracellular Ca++ release in neutrophils and is required for sustained extracellular Ca++ influx in neutrophils that have been stimulated by the bacterial chemoattractant, formyl-methionyl-leucyl-phenylalanine (fMLP).",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Partida-Sanchez et al. 2001: CD38-deficient mouse neutrophils and fMLP; the abstract names no G protein and no formyl peptide receptor subtype. Full text: Consensus blocked, no PMC copy.",
+  "system": "native",
+  "species": "mouse",
+  "density": "not stated",
+  "lines": [
+   104,
+   110,
+   116,
+   122,
+   134,
+   140,
+   146,
+   152
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "FPR2",
+  "pmid": "8006586",
+  "family": "Gi/o",
+  "verdict": "supports",
+  "quotation": "Selective inhibition of LXA4-induced release of 3H-arachidonate from pINF114 transfected CHO cells was observed when labeled cells were exposed to PT (4-6 h, 37 C) before agonist addition (Table 2).",
+  "where": "PMC2191537, full text through the PubMed connector full-text tool, 27 Nov 2026 (inline, not on disk; the text is OCR of a scanned article, and its hyphenation and character errors are normalized in the quotation); Summary, Results, Table 2",
+  "held": "full text",
+  "note": "Fiore et al. 1994. The G-protein test is in transfected CHO (Table 2: 89.9% inhibition at 10 ng/ml toxin, 100% at 100 ng/ml; LXA4 also stimulated GTPase); the native statement is the Summary's 'Lipoxin A4 (LXA4) triggers selective responses with human neutrophils that are pertussis toxin sensitive'. No G alpha identified.",
+  "system": "both",
+  "species": "human",
+  "density": "~2,000 LXA4 receptors per cell on intact transfected CHO cells (transient, DEAE-dextran, 20-30% of cells transfected); ~1,800/cell on the neutrophil surface (the paper's reference 4)",
+  "lines": [
+   112,
+   136
+  ],
+  "genes": [
+   "GNAI3",
+   "GNAT2"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "FPR2",
+  "pmid": "17191385",
+  "family": "Gi/o",
+  "verdict": "unread (PubMed holds no abstract; a review chapter, Adv Exp Med Biol 590:171-83, on CD38 by its title; full text not open)",
+  "quotation": "",
+  "where": "PubMed record (title only; no abstract)",
+  "held": "not held",
+  "note": "Partida-Sanchez et al. 2007, 'CD38: an ecto-enzyme at the crossroads of innate and adaptive immune responses'.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   123,
+   147
+  ],
+  "genes": [
+   "GNAO1",
+   "GNAT3"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "FZD7",
+  "pmid": "24032637",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "In E. coli experiments, WNT-5A induced FZD7-dependent Gαo activation, whereas WNT-3A and WNT-7A were less effective (Katanaev and Buestorf, 2009).",
+  "where": "full text through the Consensus connector full-text tool (doi 10.1111/bph.12364), 27 Nov 2026 (first part saved consensus_fulltext_1.txt; second part inline, quoted in the progress log); sections 'FZD7' and 'Evidence for the physiological relevance of FZD-G protein signalling'; reference list A-V not returned",
+  "held": "full text",
+  "note": "Dijksterhuis, Petersen & Schulte 2014, IUPHAR Review 3; secondhand for every statement. Three statements: G alpha o activation in an E. coli reconstitution (heterologous); 'possibly Gαo' by co-immunoprecipitation; and 'In X. laevis embryo experiments, tissue separation was restored by co-expression of PKCα after blocking G protein-mediated signalling with the inhibitor PTX (Winklbauer et al., 2001)' (native, amphibian). The E. coli source is without peer review: Crossref holds Katanaev & Buestorf 2009 as a Nature Precedings preprint (doi 10.1038/npre.2009.2765.1, 9 Jan 2009) and a meeting abstract; which the review cites was not read. TRAP: the review's sentence naming Gαo, Gαi1 and Gαi2 and the negatives for Gαz, Gαs, Gαq, Gα12 is about FZD1 ('In a study with FZD1-expressing L-cells ...'), not FZD7.",
+  "system": "both",
+  "species": "not stated for the E. coli experiment; Xenopus laevis for the toxin experiment; mouse for the co-immunoprecipitation",
+  "density": "not stated",
+  "lines": [
+   155,
+   160
+  ],
+  "genes": [
+   "GNAI2",
+   "GNAT1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "GHSR",
+  "pmid": "20556829",
+  "family": "Gq/11",
+  "verdict": "not about this receptor",
+  "quotation": "Endoscopic ultrasound (EUS) has become a well accepted test for the diagnosis of chronic pancreatitis.",
+  "where": "PMC article page PMC2887579, read with read_public_page.py 27 Nov 2026 (saved 2279a244408f75c9.html); whole text searched",
+  "held": "full text",
+  "note": "Stevens & Parsi 2010, a review of endoscopic ultrasound in chronic pancreatitis; 'ghrelin', 'GHS' and 'G protein' do not occur in it. A wrong PMID, and GtoPdb's own (its primary-mechanism reference list for target 246 carries it, read 27 Nov 2026).",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   165,
+   171,
+   173,
+   183
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GHSR",
+  "pmid": "22117076",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "All these data establish that the monomeric GHS-R1a reconstituted in lipid discs is functional toward its two main partners, Gαq and arrestin.",
+  "where": "PMC article page PMC3281683, read with read_public_page.py 27 Nov 2026 (saved fc10a20484b4bb4e.html); Experimental Procedures and Results",
+  "held": "full text",
+  "note": "Damian et al. 2012: human GHS-R1a purified and reconstituted as a monomer in lipid discs with purified G proteins ('Cephalopod Gαq was purified from dark-adapted retinas of Sepia officinalis'; 'Gαi2 and Gβ1γ2 were produced ...'), plus HEK293T transfection for inositol phosphates. G12, G13 and Rho do not occur in the text; only G alpha q, G alpha i2 and G alpha s were tested. GtoPdb's G12/13 evidence is 21402696 (Sivertsen 2011: serum response element, 'conceivably the Gα(12/13) pathway', COS/HEK cells), which the table does not carry.",
+  "system": "heterologous",
+  "species": "human receptor",
+  "density": "not stated (purified receptor in lipid discs)",
+  "lines": [
+   166,
+   168
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GHSR",
+  "pmid": "20556829",
+  "family": "G12/13",
+  "verdict": "not about this receptor",
+  "quotation": "Endoscopic ultrasound (EUS) has become a well accepted test for the diagnosis of chronic pancreatitis.",
+  "where": "PMC article page PMC2887579, read with read_public_page.py 27 Nov 2026 (saved 2279a244408f75c9.html); whole text searched",
+  "held": "full text",
+  "note": "Stevens & Parsi 2010, a review of endoscopic ultrasound in chronic pancreatitis; 'ghrelin', 'GHS' and 'G protein' do not occur in it. A wrong PMID, and GtoPdb's own (its primary-mechanism reference list for target 246 carries it, read 27 Nov 2026).",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   167,
+   169
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GHSR",
+  "pmid": "22117076",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "As shown in Fig. 3B, a significant increase in GTPγS binding to Gαq was observed in the presence of the purified ligand-free GHS-R1a receptor, as compared with the binding measured in the absence of the receptor.",
+  "where": "PMC article page PMC3281683, read with read_public_page.py 27 Nov 2026 (saved fc10a20484b4bb4e.html); Experimental Procedures and Results",
+  "held": "full text",
+  "note": "Damian et al. 2012: human GHS-R1a purified and reconstituted as a monomer in lipid discs with purified G proteins ('Cephalopod Gαq was purified from dark-adapted retinas of Sepia officinalis'; 'Gαi2 and Gβ1γ2 were produced ...'), plus HEK293T transfection for inositol phosphates. Reconstituted and transfected only, which the owner's ruling of 2 November 2026 holds too weak to stand alone.",
+  "system": "heterologous",
+  "species": "human receptor; squid (Sepia officinalis) G alpha q",
+  "density": "not stated (purified receptor in lipid discs; transfected HEK293T)",
+  "lines": [
+   170
+  ],
+  "genes": [
+   "GNA14"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "GHSR",
+  "pmid": "22117076",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Such an increase was specific of Gαq, because no significant change in GTPγS was observed with the two other Gα subtypes, i.e. Gαi and Gαs (supplemental Data S3).",
+  "where": "PMC article page PMC3281683, read with read_public_page.py 27 Nov 2026 (saved fc10a20484b4bb4e.html); Experimental Procedures and Results",
+  "held": "full text",
+  "note": "Damian et al. 2012: human GHS-R1a purified and reconstituted as a monomer in lipid discs with purified G proteins ('Cephalopod Gαq was purified from dark-adapted retinas of Sepia officinalis'; 'Gαi2 and Gβ1γ2 were produced ...'), plus HEK293T transfection for inositol phosphates. A stated NEGATIVE for G alpha i (G alpha i2) in the reconstituted system; the paper reports no Gi/o coupling. GtoPdb cites this paper, 15905359 and 21402696 for a secondary 'Gi/Go family, G12/G13 family, G protein independent mechanism'; neither of the other two abstracts names Gi/o.",
+  "system": "heterologous",
+  "species": "human receptor",
+  "density": "not stated (purified receptor in lipid discs)",
+  "lines": [
+   174,
+   176,
+   178,
+   180,
+   184,
+   186,
+   188,
+   190
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GHSR",
+  "pmid": "20556829",
+  "family": "Gi/o",
+  "verdict": "not about this receptor",
+  "quotation": "Endoscopic ultrasound (EUS) has become a well accepted test for the diagnosis of chronic pancreatitis.",
+  "where": "PMC article page PMC2887579, read with read_public_page.py 27 Nov 2026 (saved 2279a244408f75c9.html); whole text searched",
+  "held": "full text",
+  "note": "Stevens & Parsi 2010, a review of endoscopic ultrasound in chronic pancreatitis; 'ghrelin', 'GHS' and 'G protein' do not occur in it. A wrong PMID, and GtoPdb's own (its primary-mechanism reference list for target 246 carries it, read 27 Nov 2026).",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   175,
+   177,
+   179,
+   181,
+   185,
+   187,
+   189,
+   191
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GPER1",
+  "pmid": "15705806",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Activating GPR30 by estrogen resulted in intracellular calcium mobilization and synthesis of phosphatidylinositol 3,4,5-trisphosphate in the nucleus.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "EFFECTOR-ONLY: an effector response is shown, the transducer is not tested (9.79's reading: shows the arm, not which G protein carries it). Revankar et al. 2005; the abstract names no G protein and no toxin. Full text (Science) not open.",
+  "system": "not stated",
+  "species": "not stated in abstract (MeSH: Humans, Transfection)",
+  "density": "not stated",
+  "lines": [
+   192,
+   195,
+   198,
+   204,
+   210,
+   213,
+   216,
+   219
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GPER1",
+  "pmid": "11043579",
+  "family": "Gi/o",
+  "verdict": "supports",
+  "quotation": "Consistent with acting through a G protein-coupled receptor, estradiol signaling to Erk-1/-2 occurred via a Gbetagamma-dependent, pertussis toxin-sensitive pathway that required Src-related tyrosine kinase activity and tyrosine phosphorylation of tyrosine 317 of the Shc adapter protein.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Filardo et al. 2000: SKBR3 breast cancer cells with endogenous GPR30 and MDA-MB-231 cells transfected with GPR30; the abstract does not say in which the toxin was used. No G alpha identified.",
+  "system": "both",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   196,
+   217
+  ],
+  "genes": [
+   "GNAI2",
+   "GNAT3"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "GPER1",
+  "pmid": "15705806",
+  "family": "Gs",
+  "verdict": "does not support",
+  "quotation": "Activating GPR30 by estrogen resulted in intracellular calcium mobilization and synthesis of phosphatidylinositol 3,4,5-trisphosphate in the nucleus.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Revankar et al. 2005. GtoPdb's references for its secondary Gs mechanism are 15539556 and 11773440, neither in the table; this is one of its three Gi/Go references.",
+  "system": "not stated",
+  "species": "not stated in abstract (MeSH: Humans, Transfection)",
+  "density": "not stated",
+  "lines": [
+   201,
+   207
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GPER1",
+  "pmid": "11043579",
+  "family": "Gs",
+  "verdict": "does not support",
+  "quotation": "Consistent with acting through a G protein-coupled receptor, estradiol signaling to Erk-1/-2 occurred via a Gbetagamma-dependent, pertussis toxin-sensitive pathway that required Src-related tyrosine kinase activity and tyrosine phosphorylation of tyrosine 317 of the Shc adapter protein.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. GtoPdb's references for its secondary Gs mechanism are 15539556 (Thomas 2005) and 11773440 (Filardo 2002), neither in the table; this is one of its three Gi/Go references.",
+  "system": "both",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   202,
+   208
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GPER1",
+  "pmid": "15090535",
+  "family": "Gs",
+  "verdict": "does not support",
+  "quotation": "GPR30-dependent activation of ERK1/2 by E2 and phytoestrogens occurs via a Gbetagamma-associated pertussis toxin-sensitive pathway that requires both Src-related and EGF receptor tyrosine kinase activities.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. GtoPdb's references for its secondary Gs mechanism are 15539556 (Thomas 2005) and 11773440 (Filardo 2002), neither in the table; this is one of its three Gi/Go references.",
+  "system": "both",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   203,
+   209
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GPER1",
+  "pmid": "15090535",
+  "family": "Gi/o",
+  "verdict": "supports",
+  "quotation": "GPR30-dependent activation of ERK1/2 by E2 and phytoestrogens occurs via a Gbetagamma-associated pertussis toxin-sensitive pathway that requires both Src-related and EGF receptor tyrosine kinase activities.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Maggiolini et al. 2004: SKBR3 cells (endogenous GPR30, antisense control) and GPR30-transfected MDA-MB 231 and BT-20 cells; the abstract does not say in which the toxin was used. No G alpha identified.",
+  "system": "both",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   206
+  ],
+  "genes": [
+   "GNAO1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "LPAR1",
+  "pmid": "9600933",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Although we could not demonstrate direct coupling of VZG-1 to other G proteins, Western blot analysis of the cell lines showed that G proteins thought to be involved in LPA signaling were expressed in control B103 and RH7777 cell lines, although the latter did not express Go (Fig. 2F).",
+  "where": "PMC article page PMC27607, read with read_public_page.py 27 Nov 2026 (saved 78588d1518798374.html); Results and Discussion",
+  "held": "full text",
+  "note": "Fukushima et al. 1998: vzg-1 expressed in RH7777 hepatoma (transient) and B103 neuroblastoma (stable), with TSM, 'a neuroblast cell line endogenously expressing vzg-1'. Read in full: no phospholipase C, inositol phosphate or calcium measurement in the paper; the anti-Gαq/11 antibody was not 'useful for immunoprecipitation'.",
+  "system": "heterologous",
+  "species": "mouse gene (vzg-1; species not stated in the sentences read) in rat cell lines; TSM is a mouse line",
+  "density": "no Bmax or sites/cell; 'Specific binding in pflag/vzg-1-transfected cells was 6.4 ± 0.9 cpm/μg protein, 60% of total binding'",
+  "lines": [
+   222,
+   228,
+   230,
+   240
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "LPAR1",
+  "pmid": "11040035",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Each of the receptors could couple to multiple G-proteins and induced LPA-dependent inositol phosphate production, mitogen-activated protein kinase activation, and arachidonic acid release while inhibiting forskolin-induced cAMP accumulation, although the efficacy and potency of LPA varied from receptor to receptor.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "EFFECTOR-ONLY: an effector response is shown, the transducer is not tested (9.79's reading: shows the arm, not which G protein carries it). Inositol phosphate production; 'could couple to multiple G-proteins' names none. Ishii et al. 2000: mouse LP(A1), LP(A2), LP(A3) 'heterologously expressed in B103 rat neuroblastoma cells' by retrovirus. Abstract only (Consensus blocked; ASPET).",
+  "system": "heterologous",
+  "species": "mouse receptor in rat cells",
+  "density": "not stated",
+  "lines": [
+   223,
+   229,
+   231,
+   241
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "LPAR1",
+  "pmid": "9600933",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "It signals through at least two distinct pathways—a Gi/Go pathway and a PTX-insensitive pathway that involves Rho activation—in vzg-1 null cell lines from both a neuronal and nonneuronal lineage (Fig. 6).",
+  "where": "PMC article page PMC27607, read with read_public_page.py 27 Nov 2026 (saved 78588d1518798374.html); Results and Discussion",
+  "held": "full text",
+  "note": "EFFECTOR-ONLY: an effector response is shown, the transducer is not tested (9.79's reading: shows the arm, not which G protein carries it). Fukushima et al. 1998: vzg-1 expressed in RH7777 hepatoma (transient) and B103 neuroblastoma (stable), with TSM, 'a neuroblast cell line endogenously expressing vzg-1'. The arm is Rho (C3 exoenzyme-sensitive stress fibres and neurite retraction); G12/13 was not tested: 'Although we could not demonstrate direct coupling of VZG-1 to other G proteins', the anti-Gα13 antibody not being useful.",
+  "system": "heterologous",
+  "species": "mouse gene (vzg-1; species not stated in the sentences read) in rat cell lines; TSM is a mouse line",
+  "density": "no Bmax or sites/cell; 'Specific binding in pflag/vzg-1-transfected cells was 6.4 ± 0.9 cpm/μg protein, 60% of total binding'",
+  "lines": [
+   224,
+   226
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "LPAR1",
+  "pmid": "11040035",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "Each of the receptors could couple to multiple G-proteins and induced LPA-dependent inositol phosphate production, mitogen-activated protein kinase activation, and arachidonic acid release while inhibiting forskolin-induced cAMP accumulation, although the efficacy and potency of LPA varied from receptor to receptor.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "EFFECTOR-ONLY: an effector response is shown, the transducer is not tested (9.79's reading: shows the arm, not which G protein carries it). 'LPA induced cell rounding in LP(A1)- and LP(A2)-expressing cells'; no G12/13 or Rho test in the abstract. Ishii et al. 2000: mouse LP(A1), LP(A2), LP(A3) 'heterologously expressed in B103 rat neuroblastoma cells' by retrovirus. Abstract only (Consensus blocked; ASPET).",
+  "system": "heterologous",
+  "species": "mouse receptor in rat cells",
+  "density": "not stated",
+  "lines": [
+   225,
+   227
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "LPAR1",
+  "pmid": "11040035",
+  "family": "Gi/o",
+  "verdict": "supports",
+  "quotation": "Each of the receptors could couple to multiple G-proteins and induced LPA-dependent inositol phosphate production, mitogen-activated protein kinase activation, and arachidonic acid release while inhibiting forskolin-induced cAMP accumulation, although the efficacy and potency of LPA varied from receptor to receptor.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Effector level (inhibition of forskolin-induced cAMP); no toxin test in the abstract. Ishii et al. 2000: mouse LP(A1), LP(A2), LP(A3) 'heterologously expressed in B103 rat neuroblastoma cells' by retrovirus. Abstract only (Consensus blocked; ASPET).",
+  "system": "heterologous",
+  "species": "mouse receptor in rat cells",
+  "density": "not stated",
+  "lines": [
+   233,
+   245
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAT2"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "LPAR1",
+  "pmid": "9600933",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "LPA increased [35S]-GTPγS binding in the immunoprecipitates with anti-Gαi3 antibody from S-3, over A-5 (Fig. 2E), confirmed by Western blot of the labeled protein (data not shown), indicating that VZG-1 directly coupled to Gi.",
+  "where": "PMC article page PMC27607, read with read_public_page.py 27 Nov 2026 (saved 78588d1518798374.html); Results and Discussion",
+  "held": "full text",
+  "note": "Fukushima et al. 1998: vzg-1 expressed in RH7777 hepatoma (transient) and B103 neuroblastoma (stable), with TSM, 'a neuroblast cell line endogenously expressing vzg-1'. Also '[35S]-GTPγS binding increased in response to 1 nM–1 μM LPA and was blocked by pretreatment of cells with functional PTX (Fig. 2C)' in S-3, S-7 and the endogenous TSM line. The antibody 'recogniz[es] Gαi1 and Gαi2 less than Gαi3'.",
+  "system": "both",
+  "species": "mouse gene (vzg-1; species not stated in the sentences read) in rat cell lines; TSM is a mouse line",
+  "density": "no Bmax or sites/cell; 'Specific binding in pflag/vzg-1-transfected cells was 6.4 ± 0.9 cpm/μg protein, 60% of total binding'",
+  "lines": [
+   238
+  ],
+  "genes": [
+   "GNAO1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "LPAR5",
+  "pmid": "16774927",
+  "family": "Gq/11",
+  "verdict": "supports",
+  "quotation": "However, PTX had no effect on calcium levels (Fig. 5D). These results indicate that GPR92 couples to Gq.",
+  "where": "full text through the Consensus connector full-text tool (doi 10.1074/jbc.M603670200), 27 Nov 2026 (saved consensus_fulltext_1.txt and lee2006_from_consensus.txt; chars 0-39,861 of 41,549); Experimental Procedures, Results, Discussion",
+  "held": "full text",
+  "note": "Lee et al. 2006: human GPR92, HA-tagged, retrovirally expressed in rat B103 neuroblastoma ('B103 cells do not express endogenous GPR92 mRNA'). No native-cell experiment. By minigene: calcium 'increase was significantly blocked by expression of a Gq minigene (18 of 27 cells were completely blocked, Fig. 5C)'; the minigene is 'Gq/11 (MGLQLNLKEYNLV)'.",
+  "system": "heterologous",
+  "species": "human receptor in rat cells",
+  "density": "'transduction of single-copy GPR92 expression'; binding as dpm only (specific 341 ± 23 dpm per 30 μg membrane against 87 ± 37 in controls); no Bmax or sites/cell",
+  "lines": [
+   250,
+   255
+  ],
+  "genes": [
+   "GNA11",
+   "GNAQ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "PROKR1",
+  "pmid": "12427552",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "In functional assays, mammalian cells expressing PK-Rs responded to prokineticins in a concentration-dependent manner.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Soga et al. 2002: the abstract names no G protein, effector or toxin (MeSH: Luciferases; Genes, Reporter). Consensus blocked; Elsevier.",
+  "system": "heterologous",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   256,
+   259,
+   262,
+   268
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PROKR1",
+  "pmid": "11886876",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "PK1- and PK2-induced calcium mobilization was not affected by pertussis toxin treatment in transiently transfected CHO cells (data not shown), suggesting that GPR73a and GPR73b couple exclusively to Gq rather than to Gi/o.",
+  "where": "full text through the Consensus connector full-text tool (doi 10.1074/jbc.M202139200), 27 Nov 2026, inline, not on disk (quotes in the progress log; symbols restored from the substitute glyphs of the returned text); Results",
+  "held": "full text",
+  "note": "Lin et al. 2002: human PKR1 (GPR73a), transient in CHO (calcium) and COS-7 (inositol phosphates, binding). By inference: toxin-insensitive calcium and inositol phosphate production; no direct G-protein test, and the toxin result is 'data not shown'.",
+  "system": "heterologous",
+  "species": "human",
+  "density": "Bmax = 11.2 ± 2.27 fmol/10^5 cells (COS-7, transient; about 67,000 sites per cell averaged over all cells, this pass's arithmetic)",
+  "lines": [
+   263
+  ],
+  "genes": [
+   "GNA15"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "PROKR1",
+  "pmid": "12427552",
+  "family": "Gs",
+  "verdict": "does not support",
+  "quotation": "In functional assays, mammalian cells expressing PK-Rs responded to prokineticins in a concentration-dependent manner.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Soga et al. 2002: the abstract names no G protein, effector or toxin (MeSH: Luciferases; Genes, Reporter). Consensus blocked; Elsevier.",
+  "system": "heterologous",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   265,
+   271
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PROKR1",
+  "pmid": "11886876",
+  "family": "Gs",
+  "verdict": "does not support",
+  "quotation": "Finally neither GPR73a nor GPR73b had an effect on stimulation or inhibition of adenylate cyclase (data not shown).",
+  "where": "full text through the Consensus connector full-text tool (doi 10.1074/jbc.M202139200), 27 Nov 2026, inline, not on disk (quotes in the progress log; symbols restored from the substitute glyphs of the returned text); Results",
+  "held": "full text",
+  "note": "Lin et al. 2002: human PKR1 (GPR73a), transient in CHO (calcium) and COS-7 (inositol phosphates, binding). A stated NEGATIVE for an adenylate cyclase response. GtoPdb's reference for its secondary Gs mechanism is 15772293 (Chen 2005: 'induce cAMP accumulation in PKR-expressing cells', COS cells), not in the table.",
+  "system": "heterologous",
+  "species": "human",
+  "density": "Bmax = 11.2 ± 2.27 fmol/10^5 cells (COS-7, transient; about 67,000 sites per cell averaged over all cells, this pass's arithmetic)",
+  "lines": [
+   266,
+   272
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PROKR1",
+  "pmid": "16299550",
+  "family": "Gs",
+  "verdict": "does not support",
+  "quotation": "Effects on chemotaxis and cytokine are not pertussis-toxin sensitive, but are completely prevented by addition of the phospholipase inhibitor U73122, suggesting a G(q) protein is involved in the Bv8-induced effects.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Martucci et al. 2006: mouse macrophages, endogenous receptors; 'Studies in PKR-1 knockout mice indicate that all the activities exerted by Bv8 on macrophages are mediated by the PKR-1 receptor'. Abstract only (PMC page: human check; connector and Consensus hold no text; Wiley 403).",
+  "system": "native",
+  "species": "mouse",
+  "density": "not stated",
+  "lines": [
+   267,
+   273
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PTGIR",
+  "pmid": "7511597",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Iloprost in a concentration-dependent fashion increased cAMP level and generated inositol phosphates in these cells, indicating that the receptor couples to multiple signal transduction pathways.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "EFFECTOR-ONLY: an effector response is shown, the transducer is not tested (9.79's reading: shows the arm, not which G protein carries it). Namba et al. 1994: mouse prostacyclin receptor cDNA 'permanently expressing' in Chinese hamster ovary cells. Abstract only (J Biol Chem; jbc.org robots file disallows). GtoPdb's references for its secondary 'Gi/Go family, Gq/G11 family' mechanism are 12016224 (Miggin & Kinsella 2002, RETRACTED per GtoPdb and PubMed) and 7532011; this paper is not among them. GtoPdb's comment: 'Gq signalling has been reported in heterologous expression systems but it is unclear whether this coupling occurs widely in native cells or tissues'.",
+  "system": "heterologous",
+  "species": "mouse",
+  "density": "not stated in abstract (binding Kd 4.6 nM given, no Bmax)",
+  "lines": [
+   274,
+   276,
+   278,
+   290
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PTGIR",
+  "pmid": "7532011",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "We suggest that in HEL cells (1) EP1 and EP3 receptor subtypes activate G1 proteins, that (2) the EP2 receptor subtype activates Gs proteins and that (3) the IP receptor activates both Gi and Gs proteins.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. The study examined Gs and Gi-type proteins only. Schwaner et al. 1995, HEL membranes. This is one of GtoPdb's two references for the secondary 'Gi/Go family, Gq/G11 family' mechanism; it bears on the Gi half only.",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   275,
+   277,
+   279,
+   291
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PTGIR",
+  "pmid": "7511597",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Iloprost in a concentration-dependent fashion increased cAMP level and generated inositol phosphates in these cells, indicating that the receptor couples to multiple signal transduction pathways.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Namba et al. 1994: mouse prostacyclin receptor cDNA 'permanently expressing' in Chinese hamster ovary cells. Abstract only (J Biol Chem; jbc.org robots file disallows).",
+  "system": "heterologous",
+  "species": "mouse",
+  "density": "not stated in abstract (binding Kd 4.6 nM given, no Bmax)",
+  "lines": [
+   280,
+   282,
+   284,
+   288,
+   294,
+   296,
+   298,
+   300
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PTGIR",
+  "pmid": "7532011",
+  "family": "Gi/o",
+  "verdict": "supports",
+  "quotation": "We suggest that in HEL cells (1) EP1 and EP3 receptor subtypes activate G1 proteins, that (2) the EP2 receptor subtype activates Gs proteins and that (3) the IP receptor activates both Gi and Gs proteins.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Schwaner et al. 1995: membranes of the human erythroleukaemia line HEL, endogenous receptors, assigned by agonist selectivity (iloprost, which 'additionally, bind[s] to the EP1 subtype', and cicaprost). 'PGE2, sulprostone, iloprost and cicaprost stimulated cholera toxin-catalysed ADP-ribosylation as well as labelling with GTP azidoanilide of membrane proteins comigrating with immunologically identified Gi protein alpha subunits. Furthermore, PGE2, iloprost and cicaprost enhanced GTP azidoanilide-labelling of Gs protein alpha subunits'. ('G1' in the quotation is the record's rendering of Gi.) Abstract only. Membrane preparation: Hermans 2003's caution quoted in 9.79 applies ('disruption of the cellular organisation may favour the promiscuous coupling').",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   283
+  ],
+  "genes": [
+   "GNAI2"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "PTGIR",
+  "pmid": "7511597",
+  "family": "Gs",
+  "verdict": "supports",
+  "quotation": "Iloprost in a concentration-dependent fashion increased cAMP level and generated inositol phosphates in these cells, indicating that the receptor couples to multiple signal transduction pathways.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Effector level (cAMP); no G protein identified. Namba et al. 1994: mouse prostacyclin receptor cDNA 'permanently expressing' in Chinese hamster ovary cells. Abstract only (J Biol Chem; jbc.org robots file disallows).",
+  "system": "heterologous",
+  "species": "mouse",
+  "density": "not stated in abstract (binding Kd 4.6 nM given, no Bmax)",
+  "lines": [
+   292
+  ],
+  "genes": [
+   "GNAS"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "PTGIR",
+  "pmid": "7532011",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "We suggest that in HEL cells (1) EP1 and EP3 receptor subtypes activate G1 proteins, that (2) the EP2 receptor subtype activates Gs proteins and that (3) the IP receptor activates both Gi and Gs proteins.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "'Gi' named without subtype; Go, Gz and the transducins are not named. Schwaner et al. 1995: membranes of the human erythroleukaemia line HEL, endogenous receptors, assigned by agonist selectivity (iloprost, which 'additionally, bind[s] to the EP1 subtype', and cicaprost). 'PGE2, sulprostone, iloprost and cicaprost stimulated cholera toxin-catalysed ADP-ribosylation as well as labelling with GTP azidoanilide of membrane proteins comigrating with immunologically identified Gi protein alpha subunits. Furthermore, PGE2, iloprost and cicaprost enhanced GTP azidoanilide-labelling of Gs protein alpha subunits'. ('G1' in the quotation is the record's rendering of Gi.) Abstract only. Membrane preparation: Hermans 2003's caution quoted in 9.79 applies ('disruption of the cellular organisation may favour the promiscuous coupling').",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   301
+  ],
+  "genes": [
+   "GNAZ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "PTH1R",
+  "pmid": "8082781",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "In stably transfected 293 cells, however, the full-length receptor as well as the majority of truncated constructs stimulated AC exclusively but failed to activate PI-PLC.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "EFFECTOR-ONLY: an effector response is shown, the transducer is not tested (9.79's reading: shows the arm, not which G protein carries it). Schneider et al. 1994: human PTH receptor, transient in COS-1 and stable in 293 cells. Abstract only. PI-PLC coupling 'was observed with the full-length receptor' in transient COS-1 expression and not in stable 293 cells; the G protein shown by toxin is Gi, for the truncated R483 only ('functional coupling of R483 to Gi proteins').",
+  "system": "heterologous",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   303,
+   307,
+   311,
+   319
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PTH1R",
+  "pmid": "17040990",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Employing a combination of NMR methods and computer-based structural refinement, structural features involved in the activation of Galpha(s) by the PTH receptor (PTH1R) have been determined.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Plati et al. 2007: NMR of a receptor peptide, PTH1R(402-408) of the third intracellular loop, bound to G alpha s, with molecular dynamics; not a cell system. Abstract only (PMC page: human check; connector: no text). The paper's subject is G alpha s.",
+  "system": "not stated",
+  "species": "not stated in abstract",
+  "density": "not applicable (peptide in vitro)",
+  "lines": [
+   305,
+   309,
+   313,
+   321
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PTH1R",
+  "pmid": "8732687",
+  "family": "Gq/11",
+  "verdict": "supports",
+  "quotation": "When cells were cotransfected with the cDNAs of receptor and different alpha-subunits of the Gq family (G alpha q, G alpha 11, G alpha 14, G alpha 15, and G alpha 16, a severalfold increase in the ligand-dependent inositol phosphate production could be observed, indicating that the receptors functionally interacted with all alpha-subunits of the G alpha q family.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Offermanns et al. 1996: PTH/PTHrP receptor in COS-7 and HEK293. Abstract only. All four genes are named, each under co-transfection of the G alpha subunit (the qualification 9.99 records for HRH2's GNA14 and GNA15). And: 'whereas PTH treatment of HEK293 cells coexpressing both the PTH/PTHrP receptor and G alpha q increased both second messengers, the same treatment in cells expressing the PTH/PTHrP receptor alone increased only cAMP'; 'activation of phospholipase C ... required higher ligand concentrations'.",
+  "system": "heterologous",
+  "species": "not stated in abstract (MeSH: Humans, Rats)",
+  "density": "not stated",
+  "lines": [
+   310
+  ],
+  "genes": [
+   "GNA15"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "PTH1R",
+  "pmid": "17040990",
+  "family": "Gs",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Employing a combination of NMR methods and computer-based structural refinement, structural features involved in the activation of Galpha(s) by the PTH receptor (PTH1R) have been determined.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "G alpha s named; G alpha olf not. Plati et al. 2007: NMR of a receptor peptide, PTH1R(402-408) of the third intracellular loop, bound to G alpha s, with molecular dynamics; not a cell system. Abstract only (PMC page: human check; connector: no text). Structural, on a coupling 'previously shown'; reconstituted in vitro.",
+  "system": "not stated",
+  "species": "not stated in abstract",
+  "density": "not applicable (peptide in vitro)",
+  "lines": [
+   317
+  ],
+  "genes": [
+   "GNAL"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "PTH1R",
+  "pmid": "9704578",
+  "family": "Gs",
+  "verdict": "supports",
+  "quotation": "Incubation of C21 membranes (but not C20 membranes) with [Nle8,18, Tyr34]-bovine PTH(1-34) amide (bPTH[1-34]) led to concentration-dependent incorporation of GTP-AA into the two isoforms of G alpha s, into G alpha q/11, and to a much lesser extent into G alpha i(1).",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Schwindinger et al. 1998: photoaffinity labelling with peptide antisera, in 'rat osteoblast-like cells (ROS 17/2.8), and in human embryonal kidney cells expressing the cloned human PTH/parathyroid hormone-related peptide (PTHrP) receptor at 40,000 receptors/cell (C20) or 400,000 receptors/cell (C21)'. 'In ROS 17/2.8 cells, bPTH(1-34) increased the incorporation of GTP-AA into G alpha s, but not into G alpha q/11 or G alpha i.' Abstract only. G alpha s labelled in the native rat cells as well.",
+  "system": "both",
+  "species": "human receptor (HEK); rat (ROS 17/2.8, endogenous)",
+  "density": "400,000 receptors/cell (labelled); 40,000 receptors/cell (C20: no labelling reported, 'but not C20 membranes')",
+  "lines": [
+   324
+  ],
+  "genes": [
+   "GNAS"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "17509748",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "The heterodimeric peptide hormone relaxin acts through the novel G-protein coupled receptor LGR7 to elicit the production of cAMP in the human monocyte cell line THP-1.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Effector level (cAMP). Anand-Ivell et al. 2007: THP-1 (endogenous) and LGR7-transfected HEK293T; 'The very small number of receptors on the cell surface, and the lack of response in cell membranes imply the involvement of a cytoplasmic signal amplification process'. No G protein identified.",
+  "system": "both",
+  "species": "human",
+  "density": "'very small number of receptors on the cell surface' (THP-1; no figure in abstract)",
+  "lines": [
+   326,
+   339,
+   352,
+   378,
+   404,
+   417,
+   430,
+   443
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "11517286",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Upon RLX stimulation, both cell types showed a rapid increase in cAMP accumulation, which could be inhibited by an inhibitor of G-protein activation, GDP-beta-S.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Effector level (cAMP), with G-protein involvement by GDP-beta-S. Bartsch et al. 2001: primary human endometrial stromal cells and THP-1, before the receptor was cloned ('The relaxin receptor has so far avoided molecular cloning'), so the receptor is identified by its ligand. Gs not named.",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   327,
+   340,
+   353,
+   379,
+   405,
+   418,
+   431,
+   444
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "19029286",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Relaxin activation of RXFP1 initially results in accumulation of cAMP via G(alpha)(s), but this is modulated by inhibition of cAMP through G(alpha)(oB). Over time, RXFP1 recruits coupling to G(alpha)(i3), causing additional cAMP accumulation via a G(alpha)(i3)-Gbetagamma-phosphoinositide 3-kinase (PI3K)-protein kinase C (PKC)zeta pathway.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "G alpha i3 and G alpha oB named; this gene not. Halls et al. 2009: chimeric, truncated and point-mutant receptors (so expressed receptors; the abstract does not name the cell); 'RXFP1 coupled to G(alpha)(i3) after only 3 min of receptor stimulation'. Abstract only.",
+  "system": "heterologous",
+  "species": "not stated in abstract (MeSH: Humans)",
+  "density": "not stated",
+  "lines": [
+   331,
+   409
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAT1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "18805799",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "We investigated whether relaxin can activate adenylate cyclase in primary human myometrial cells from non-pregnant tissue, and we show that relaxin is able to stimulate the generation of cAMP in a manner, which is dependent upon a tyrosine phosphorylation activity, as in the endometrium.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Effector level (cAMP). Heng et al. 2008: primary human myometrial cells with RXFP1 transcripts. No G protein identified. Abstract only (OUP PDF: 403).",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   332,
+   345,
+   358,
+   384,
+   410,
+   423,
+   436,
+   449
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "10935549",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Although the putative ligands for LGR6 and LGR7 are unknown, studies on single amino acid mutants of LGR7, with a design based on known LH and TSH receptor gain-of-function mutations, indicated that the action of LGR7 is likely mediated by the protein kinase A but not the phospholipase C pathway.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Effector level (protein kinase A pathway of constitutively active mutants; the ligand was unknown). Hsu et al. 2000. No G protein identified.",
+  "system": "heterologous",
+  "species": "not stated in abstract (MeSH: Humans)",
+  "density": "not stated",
+  "lines": [
+   333,
+   346,
+   359,
+   385,
+   411,
+   424,
+   437,
+   450
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "11809971",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Here, we demonstrate that two orphan heterotrimeric guanine nucleotide binding protein (G protein)-coupled receptors, LGR7 and LGR8, are capable of mediating the action of relaxin through an adenosine 3',5'-monophosphate (cAMP)-dependent pathway distinct from that of the structurally related insulin and insulin-like growth factor family ligand.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Effector level (cAMP). Hsu et al. 2002. No G protein identified.",
+  "system": "heterologous",
+  "species": "not stated in abstract (MeSH: Humans, Transfection)",
+  "density": "not stated",
+  "lines": [
+   334,
+   347,
+   360,
+   386,
+   412,
+   425,
+   438,
+   451
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "10235632",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "The relaxin AC activating effect was inhibited with a selective tyrosine kinase blocker tyrphostin 47 and potentiated with Gpp[NH]p providing evidence for the participation of the receptor-tyrosine kinase and G-protein of the stimulatory type (Gs) in the regulatory action of relaxin.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Kuznetsova et al. 1999, before the receptor was cloned: the receptor is identified by its ligand, and the authors' chain is 'receptor tyrosine kinase ==> Gs protein ==> AC', not a G protein-coupled relaxin receptor. Gs by potentiation with Gpp[NH]p.",
+  "system": "native",
+  "species": "human (myometrium); rat (skeletal muscle); mollusc",
+  "density": "not stated",
+  "lines": [
+   335,
+   348,
+   361,
+   387,
+   413,
+   426,
+   439,
+   452
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "15956721",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "However, relaxin did not increase cAMP production in MCF-7 cells.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Nguyen & Dessauer 2005 (Ann N Y Acad Sci): endogenous relaxin receptors in MCF-7 gave no cAMP rise unless type V adenylyl cyclase, 'which is activated by PKCζ', was overexpressed; no G protein named. PMC page: human check; connector and Europe PMC: no text.",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   336,
+   349,
+   362,
+   388,
+   414,
+   427,
+   440,
+   453
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "15604116",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "PKCzeta-ODNs abolish relaxin-mediated PKCzeta translocation and inhibit relaxin stimulation of cAMP by 40%, as compared with mock and random ODN controls.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Effector level (cAMP), and the paper's subject is the part of it that runs through PI3K and PKC zeta. Nguyen & Dessauer 2005. No G protein identified.",
+  "system": "native",
+  "species": "human (THP-1, MCF-7, myometrial 1-31); mouse (mesangial)",
+  "density": "not stated",
+  "lines": [
+   337,
+   350,
+   363,
+   389,
+   415,
+   428,
+   441,
+   454
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "12595573",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Adenylyl cyclase activation by relaxin in purified plasma membranes from THP-1 cells was not inhibited by LY294002, consistent with a mechanism involving direct stimulation by a Galphas-coupled relaxin receptor.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Nguyen et al. 2003: THP-1 cells, endogenous receptors ('RT-PCR confirmed the existence of mRNA for both LGR7 and LRG8 in THP-1 cells', so the response is not attributed to LGR7 alone). G alpha s by the authors' 'consistent with'. Abstract only (OUP PDF: 403).",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   338,
+   351,
+   364,
+   390,
+   416,
+   429,
+   442,
+   455
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "15956719",
+  "family": "Gi/o",
+  "verdict": "supports",
+  "quotation": "This study supports a time-dependent biphasic cAMP response: an initial short Gs-adenylate cyclase-mediated cAMP response is followed by receptor signal switching to a Gi-PI3-kinase-mediated response.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Halls et al. 2005 (Ann N Y Acad Sci; a short conference paper): LGR7 and human gene 2 relaxin; the abstract does not name the cell system (MeSH: Cell Line, Humans). 'The current study identifies the upstream involvement of Gi in the PI3-kinase-mediated response'.",
+  "system": "not stated",
+  "species": "not stated in abstract (MeSH: Humans)",
+  "density": "not stated",
+  "lines": [
+   354
+  ],
+  "genes": [
+   "GNAI3"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "11517286",
+  "family": "Gs",
+  "verdict": "supports",
+  "quotation": "Upon RLX stimulation, both cell types showed a rapid increase in cAMP accumulation, which could be inhibited by an inhibitor of G-protein activation, GDP-beta-S.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Effector level (cAMP), with G-protein involvement by GDP-beta-S. Bartsch et al. 2001: primary human endometrial stromal cells and THP-1, before the receptor was cloned ('The relaxin receptor has so far avoided molecular cloning'), so the receptor is identified by its ligand. Gs not named.",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   366
+  ],
+  "genes": [
+   "GNAL"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "18805799",
+  "family": "Gs",
+  "verdict": "supports",
+  "quotation": "We investigated whether relaxin can activate adenylate cyclase in primary human myometrial cells from non-pregnant tissue, and we show that relaxin is able to stimulate the generation of cAMP in a manner, which is dependent upon a tyrosine phosphorylation activity, as in the endometrium.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Effector level (cAMP). Heng et al. 2008: primary human myometrial cells with RXFP1 transcripts. No G protein identified. Abstract only (OUP PDF: 403).",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   371
+  ],
+  "genes": [
+   "GNAL"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "15956721",
+  "family": "Gs",
+  "verdict": "does not support",
+  "quotation": "However, relaxin did not increase cAMP production in MCF-7 cells.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "ABSTRACT-ONLY: the abstract reports the paper's findings and none concerns this family; full text not open and not read. Nguyen & Dessauer 2005 (Ann N Y Acad Sci): endogenous relaxin receptors in MCF-7 gave no cAMP rise unless type V adenylyl cyclase, 'which is activated by PKCζ', was overexpressed; no G protein named. PMC page: human check; connector and Europe PMC: no text.",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   375,
+   401
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "12595573",
+  "family": "Gs",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Adenylyl cyclase activation by relaxin in purified plasma membranes from THP-1 cells was not inhibited by LY294002, consistent with a mechanism involving direct stimulation by a Galphas-coupled relaxin receptor.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "G alpha s named; G alpha olf not. Nguyen et al. 2003: THP-1 cells, endogenous receptors ('RT-PCR confirmed the existence of mRNA for both LGR7 and LRG8 in THP-1 cells', so the response is not attributed to LGR7 alone). G alpha s by the authors' 'consistent with'. Abstract only (OUP PDF: 403).",
+  "system": "native",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   377
+  ],
+  "genes": [
+   "GNAL"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "17509748",
+  "family": "Gs",
+  "verdict": "supports",
+  "quotation": "The heterodimeric peptide hormone relaxin acts through the novel G-protein coupled receptor LGR7 to elicit the production of cAMP in the human monocyte cell line THP-1.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Effector level (cAMP). Anand-Ivell et al. 2007: THP-1 (endogenous) and LGR7-transfected HEK293T; 'The very small number of receptors on the cell surface, and the lack of response in cell membranes imply the involvement of a cytoplasmic signal amplification process'. No G protein identified.",
+  "system": "both",
+  "species": "human",
+  "density": "'very small number of receptors on the cell surface' (THP-1; no figure in abstract)",
+  "lines": [
+   391
+  ],
+  "genes": [
+   "GNAS"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "19029286",
+  "family": "Gs",
+  "verdict": "supports",
+  "quotation": "Relaxin activation of RXFP1 initially results in accumulation of cAMP via G(alpha)(s), but this is modulated by inhibition of cAMP through G(alpha)(oB). Over time, RXFP1 recruits coupling to G(alpha)(i3), causing additional cAMP accumulation via a G(alpha)(i3)-Gbetagamma-phosphoinositide 3-kinase (PI3K)-protein kinase C (PKC)zeta pathway.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Halls et al. 2009: chimeric, truncated and point-mutant receptors (so expressed receptors; the abstract does not name the cell); 'RXFP1 coupled to G(alpha)(i3) after only 3 min of receptor stimulation'. Abstract only.",
+  "system": "heterologous",
+  "species": "not stated in abstract (MeSH: Humans)",
+  "density": "not stated",
+  "lines": [
+   396
+  ],
+  "genes": [
+   "GNAS"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "15604116",
+  "family": "Gs",
+  "verdict": "supports",
+  "quotation": "PKCzeta-ODNs abolish relaxin-mediated PKCzeta translocation and inhibit relaxin stimulation of cAMP by 40%, as compared with mock and random ODN controls.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Effector level (cAMP), and the paper's subject is the part of it that runs through PI3K and PKC zeta. Nguyen & Dessauer 2005. No G protein identified.",
+  "system": "native",
+  "species": "human (THP-1, MCF-7, myometrial 1-31); mouse (mesangial)",
+  "density": "not stated",
+  "lines": [
+   402
+  ],
+  "genes": [
+   "GNAS"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "15956719",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "This study supports a time-dependent biphasic cAMP response: an initial short Gs-adenylate cyclase-mediated cAMP response is followed by receptor signal switching to a Gi-PI3-kinase-mediated response.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "'Gi' named without subtype; Go, Gz and the transducins are not named. Halls et al. 2005 (Ann N Y Acad Sci; a short conference paper): LGR7 and human gene 2 relaxin; the abstract does not name the cell system (MeSH: Cell Line, Humans). 'The current study identifies the upstream involvement of Gi in the PI3-kinase-mediated response'.",
+  "system": "not stated",
+  "species": "not stated in abstract (MeSH: Humans)",
+  "density": "not stated",
+  "lines": [
+   432
+  ],
+  "genes": [
+   "GNAT3"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "RXFP1",
+  "pmid": "16569707",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Thus, initially both RXFP1 and RXFP2 couple to Galphas and an inhibitory GalphaoB pathway. Differences in cAMP accumulation stem from the ability of RXFP1 to recruit coupling to Galphai3, release G-betagamma subunits and thus activate a delayed PI3K-PKCzeta pathway to further increase cAMP accumulation.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "G alpha i3 and G alpha oB named; this gene not. Halls et al. 2006: 'In HEK293T cells stably transfected with RXFP1'. Heterologous only; no receptor density in the abstract. Abstract only (Consensus blocked; ASPET).",
+  "system": "heterologous",
+  "species": "not stated in abstract (MeSH: Humans)",
+  "density": "not stated",
+  "lines": [
+   446
+  ],
+  "genes": [
+   "GNAZ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "TSHR",
+  "pmid": "8188646",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "TSH concentration dependently led to the activation of two forms of Gs (Gs short and Gs long) as well as of Gq and G11, demonstrating that signaling pathways induced by TSH already bifurcate in the course of the receptor-G-protein interaction.",
+  "where": "PubMed record, abstract (PubMed connector, 27 Nov 2026)",
+  "held": "abstract",
+  "note": "Gq and G11 named; G14 and G15 not. Allgeier et al. 1994: 'we studied the coupling of the TSH receptor to Gs and Gq/11 in human thyroid membranes' - native human tissue, a membrane preparation (MeSH: Precipitin Tests). Abstract only (J Biol Chem; no DOI; jbc.org robots file disallows). Hermans 2003's caution quoted in 9.79 applies to membrane preparations.",
+  "system": "native",
+  "species": "human",
+  "density": "not stated in abstract",
+  "lines": [
+   458
+  ],
+  "genes": [
+   "GNA15"
+  ],
+  "fifth": true
+ }
+]

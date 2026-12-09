@@ -1,0 +1,50 @@
+[
+ {
+  "path": "docs/records/2026-10/allele_perturbations.md",
+  "line": 132,
+  "work": "Gene2Phenotype dataset",
+  "doi": "",
+  "pmid": "",
+  "kind": "dataset_or_database",
+  "current_state": "'Decision 9.54's text of 16 October said G2P's licence was \"not yet verified\". It had been verified on 11 October'",
+  "state_class": "verified_already",
+  "second_source_recorded": "docs/label_source_review.md sections 11.2 and 32; docs/data_sources.md line 41",
+  "kind_of_file": "dated_record"
+ },
+ {
+  "path": "docs/records/2026-10/pathway_test_options.md",
+  "line": 155,
+  "work": "Pan-UKB",
+  "doi": "",
+  "pmid": "",
+  "kind": "dataset_or_database",
+  "current_state": "'Pan-UKB: reachable; ... licence page renders by script, not verified'",
+  "state_class": "unverified",
+  "second_source_recorded": "",
+  "kind_of_file": "dated_record"
+ },
+ {
+  "path": "docs/records/2026-10/pathway_test_options.md",
+  "line": 158,
+  "work": "gnomAD constraint, Genebass, nSIDES",
+  "doi": "",
+  "pmid": "",
+  "kind": "dataset_or_database",
+  "current_state": "'gnomAD constraint, Genebass, nSIDES: licence not verified'",
+  "state_class": "unverified",
+  "second_source_recorded": "Genebass verified later: docs/label_source_review.md section 33.3 (CC BY 4.0, 17 October 2026); nSIDES: section 11.2 'none stated for the data'",
+  "kind_of_file": "dated_record"
+ },
+ {
+  "path": "docs/records/2026-10/steady_state_readout_alternatives.md",
+  "line": 175,
+  "work": "DrugBank half-life field",
+  "doi": "",
+  "pmid": "",
+  "kind": "dataset_or_database",
+  "current_state": "'DrugBank's half-life field is an alternative source under its licence; the repository rule is to verify licence first'",
+  "state_class": "pending_or_owed",
+  "second_source_recorded": "docs/label_source_review.md line 882: DrugBank 'unverified: DrugBank's terms page answered HTTP 403'",
+  "kind_of_file": "dated_record"
+ }
+]

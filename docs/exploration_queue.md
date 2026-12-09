@@ -1640,7 +1640,8 @@ of item 5 already uses Kp,uu,brain as a multiplier, so the weight form has a pre
 **Piece b, dropped.** A region-resolved exposure (a Kp,uu,bbb per target region in place of one whole-brain scalar)
 was considered and dropped on a Fable check of 3 December 2026 (the pass started on Fable 5.2 and stopped on a
 fallback to Opus; what follows was gathered and quote-verified on Fable before the stop; its progress log and saved
-full texts are under `data/raw/public_pages/fable_2026-12-03/kp_uu_regional/`, which git does not track). The check's
+full texts are filed with `docs/records/2026-12/kp_uu_regional_coverage_2026-12-03.md` (the log as its `.progress.md`;
+the texts are listed, not committed, in its `_pages_manifest.tsv`). The check's
 reading: a region-resolved unbound brain-to-plasma ratio is rare, almost entirely preclinical (rat), and produced at
 scale by essentially one group (Uppsala, by the Combinatory Mapping Approach for Regions of Interest and later
 mass-spectrometry imaging); the pass found no human region-resolved value for any drug, and about fourteen CNS drugs

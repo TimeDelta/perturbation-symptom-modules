@@ -1,0 +1,662 @@
+% Proposed entries for docs/references.bib from the research gaps pass, lens "evaluation" (Fable, 6 December 2026).
+% Scratch file; nothing in the repository was edited. Convention of commit 8ad304c: fields read from the PubMed record
+% (PubMed connector, get_article_metadata; saved as pages_evaluation/pubmed_meta_batch*.json) and confirmed against Europe PMC's
+% REST service (one saved answer per PMID under pages_evaluation/epmc/, log in epmc/log.txt; the service answered HTTP 503 for
+% some requests on 6 December 2026, each repeated until read). All 45 records agree on title, year, volume and DOI. Works
+% PubMed does not hold take fields from Crossref compared with OpenAlex
+% (pages_evaluation/xref/). Author lists longer than ten are shortened to the first author and "others". Entries whose PMID
+% is already in docs/references.bib are commented out. No preprint is included. The journal field is PubMed's ISO
+% abbreviation.
+
+@article{kernfeld2025comparison,
+  author  = {Kernfeld, Eric and Yang, Yunxiao and Weinstock, Joshua S and Battle, Alexis and Cahan, Patrick},
+  title   = {A comparison of computational methods for expression forecasting},
+  journal = {Genome Biol},
+  year    = {2025},
+  volume  = {26},
+  number  = {1},
+  pages   = {388},
+  doi     = {10.1186/s13059-025-03840-y},
+  pmid    = {41250104},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E1, E7, E9. "it is uncommon for expression forecasting methods to outperform simple baselines"; evaluation "has enough degrees of freedom to show many methods as the best performer". Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC12621394.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/d7bfd29c0e12393c.txt)}
+}
+
+@article{vinastorne2026systema,
+  author  = {Viñas Torné, Ramon and Wiatrak, Maciej and Piran, Zoe and Fan, Shuyang and Jiang, Liangze and Teichmann, Sarah A and Nitzan, Mor and Brbić, Maria},
+  title   = {Systema: a framework for evaluating genetic perturbation response prediction beyond systematic variation},
+  journal = {Nat Biotechnol},
+  year    = {2026},
+  volume  = {44},
+  number  = {6},
+  pages   = {1050--1059},
+  doi     = {10.1038/s41587-025-02777-8},
+  pmid    = {40854979},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E1. Systema: "generalizing to unseen perturbations remains a substantial challenge"; common metrics lead "to overestimated performance". Held: the full text, read by sentence search (passages quoted, not every page) through the Europe PMC REST full-text service (experiments/read_public_page.py) on 6 December 2026, saved as pages_evaluation/PMC13271886.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/2ed38958bc2b6f3b.txt)}
+}
+
+@article{wong2025simple,
+  author  = {Wong, Daniel R and Hill, Abby S and Moccia, Rob},
+  title   = {Simple controls exceed best deep learning algorithms and reveal foundation model effectiveness for predicting genetic perturbations},
+  journal = {Bioinformatics},
+  year    = {2025},
+  volume  = {41},
+  number  = {6},
+  pages   = {btaf317},
+  doi     = {10.1093/bioinformatics/btaf317},
+  pmid    = {40407144},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E1. "simple but appropriate benchmarks to compare predictive methods" are lacking; a CRISPR-informed mean beats deep models. Held: the full text, read by sentence search (passages quoted, not every page) through the Europe PMC REST full-text service (experiments/read_public_page.py) on 6 December 2026, saved as pages_evaluation/PMC12202205.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/70c7a36128686150.txt)}
+}
+
+@article{cattaneo2025role,
+  author  = {Cattaneo, Alberto and Bonner, Stephen and Martynec, Thomas and Morrissey, Edward and Luschi, Carlo and Barrett, Ian P and Justus, Daniel},
+  title   = {The role of graph topology in the performance of biomedical Knowledge Graph Completion models},
+  journal = {Bioinformatics},
+  year    = {2025},
+  volume  = {41},
+  number  = {10},
+  pages   = {btaf547},
+  doi     = {10.1093/bioinformatics/btaf547},
+  pmid    = {41056421},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E2. impact of topological patterns on knowledge-graph completion in biomedical graphs "remains an open question". Held: the full text, read by sentence search (passages quoted, not every page) through the Europe PMC REST full-text service (experiments/read_public_page.py) on 6 December 2026, saved as pages_evaluation/PMC12560816.txt (introduction read). Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/86e2ca6900e5e8df.txt)}
+}
+
+@article{li2022positive,
+  author  = {Li, Fuyi and others},
+  title   = {Positive-unlabeled learning in bioinformatics and computational biology: a brief review},
+  journal = {Brief Bioinform},
+  year    = {2022},
+  volume  = {23},
+  number  = {1},
+  pages   = {bbab461},
+  doi     = {10.1093/bib/bbab461},
+  pmid    = {34729589},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E3. Review of 29 positive-unlabelled applications in bioinformatics; "existing issues of PU learning". Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/f941d1a2e33e8e15.txt)}
+}
+
+@article{stolfi2023niapu,
+  author  = {Stolfi, Paola and Mastropietro, Andrea and Pasculli, Giuseppe and Tieri, Paolo and Vergni, Davide},
+  title   = {NIAPU: network-informed adaptive positive-unlabeled learning for disease gene identification},
+  journal = {Bioinformatics},
+  year    = {2023},
+  volume  = {39},
+  number  = {2},
+  pages   = {btac848},
+  doi     = {10.1093/bioinformatics/btac848},
+  pmid    = {36727493},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E3. NIAPU; fill check: abstract names no labelling propensity. Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/aa51936506cb0e72.txt)}
+}
+
+@article{kim2024ponyta,
+  author  = {Kim, Jun Hyeong and Koo, Bonil and Kim, Sun},
+  title   = {PONYTA: prioritization of phenotype-related genes from mouse KO events using PU learning on a biological network},
+  journal = {Bioinformatics},
+  year    = {2024},
+  volume  = {40},
+  number  = {11},
+  pages   = {btae634},
+  doi     = {10.1093/bioinformatics/btae634},
+  pmid    = {39432684},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E3. PONYTA; fill check: abstract names no labelling propensity. Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/0c7bbc3c2a3e1179.txt)}
+}
+
+@article{ratajczak2023speos,
+  author  = {Ratajczak, Florin and Joblin, Mitchell and Hildebrandt, Marcel and Ringsquandl, Martin and Falter-Braun, Pascal and Heinig, Matthias},
+  title   = {Speos: an ensemble graph representation learning framework to predict core gene candidates for complex diseases},
+  journal = {Nat Commun},
+  year    = {2023},
+  volume  = {14},
+  number  = {1},
+  pages   = {7206},
+  doi     = {10.1038/s41467-023-42975-z},
+  pmid    = {37938585},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E3. Speos; fill check: abstract names no labelling propensity. Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/c845c5c140e66351.txt)}
+}
+
+@article{ramola2019estimating,
+  author  = {Ramola, Rashika and Jain, Shantanu and Radivojac, Predrag},
+  title   = {Estimating classification accuracy in positive-unlabeled learning: characterization and correction strategies},
+  journal = {Pac Symp Biocomput},
+  year    = {2019},
+  volume  = {24},
+  pages   = {124--135},
+  pmid    = {30864316},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E4. Performance estimates under positive-unlabelled labels "can be wildly inaccurate"; recommends reporting corrected estimates. PubMed gives no DOI; Crossref holds 10.1142/9789813279827_0012 (pages_evaluation/xref). Held: the full text, read in full as the PubMed connector full-text tool returned it inline on 6 December 2026; quoted passages kept in pages_evaluation/inline_fulltext_quotes.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/8083d6213f7dc9b0.txt)}
+}
+
+@article{jimenez2026robust,
+  author  = {Jimenez, Ruben and Paccanaro, Alberto},
+  title   = {Robust prediction of drug combination side effects in realistic settings},
+  journal = {PLoS Comput Biol},
+  year    = {2026},
+  volume  = {22},
+  number  = {10},
+  pages   = {e1013619},
+  doi     = {10.1371/journal.pcbi.1013619},
+  pmid    = {42832592},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E4, E5. "Standard benchmarks commonly rely on randomized splits and artificially balanced test sets"; prospective evaluation. Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC13657403.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/1fe145ffc438667d.txt)}
+}
+
+@article{jiang2014impact,
+  author  = {Jiang, Yuxiang and Clark, Wyatt T and Friedberg, Iddo and Radivojac, Predrag},
+  title   = {The impact of incomplete knowledge on the evaluation of protein function prediction: a structured-output learning perspective},
+  journal = {Bioinformatics},
+  year    = {2014},
+  volume  = {30},
+  number  = {17},
+  pages   = {i609--16},
+  doi     = {10.1093/bioinformatics/btu472},
+  pmid    = {25161254},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E4. Counterweight: impact of missing annotations on evaluation "is surprisingly small" under realistic assumptions. Held: the full text, read by sentence search (passages quoted, not every page) through the Europe PMC REST full-text service (experiments/read_public_page.py) on 6 December 2026, saved as pages_evaluation/PMC4147924.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/285a8cd6b5e3f302.txt)}
+}
+
+@article{buchka2021optimistic,
+  author  = {Buchka, Stefan and Hapfelmeier, Alexander and Gardner, Paul P and Wilson, Rory and Boulesteix, Anne-Laure},
+  title   = {On the optimistic performance evaluation of newly introduced bioinformatic methods},
+  journal = {Genome Biol},
+  year    = {2021},
+  volume  = {22},
+  number  = {1},
+  pages   = {152},
+  doi     = {10.1186/s13059-021-02365-4},
+  pmid    = {33975646},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E7. New methods ranked better in 94.7% of comparisons in their own papers against 64.3% in neutral ones. Held: the full text, read in full as the PubMed connector full-text tool returned it inline on 6 December 2026; quoted passages kept in pages_evaluation/inline_fulltext_quotes.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/5df5ac40b830d04d.txt)}
+}
+
+@article{pawel2024pitfalls,
+  author  = {Pawel, Samuel and Kook, Lucas and Reeve, Kelly},
+  title   = {Pitfalls and potentials in simulation studies: Questionable research practices in comparative simulation studies allow for spurious claims of superiority of any method},
+  journal = {Biom J},
+  year    = {2024},
+  volume  = {66},
+  number  = {1},
+  pages   = {e2200091},
+  doi     = {10.1002/bimj.202200091},
+  pmid    = {36890629},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E7, E9. Questionable practices in comparative simulation studies; suggests "preregistering simulation protocols". Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/8badff29fafdb265.txt)}
+}
+
+@article{gallitto2025external,
+  author  = {Gallitto, Giuseppe and Englert, Robert and Kincses, Balint and Kotikalapudi, Raviteja and Li, Jialin and Hoffschlag, Kevin and Bingel, Ulrike and Spisak, Tamas},
+  title   = {External validation of machine learning models-registered models and adaptive sample splitting},
+  journal = {Gigascience},
+  year    = {2025},
+  volume  = {14},
+  pages   = {giaf036},
+  doi     = {10.1093/gigascience/giaf036},
+  pmid    = {40366867},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E7. Registered models: discovery and validation "separated by the public disclosure (e.g., preregistration)"; "external validation is often neglected in practice". Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC12077397.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/8826e24b8377a014.txt)}
+}
+
+@article{poldrack2020establishment,
+  author  = {Poldrack, Russell A and Huckins, Grace and Varoquaux, Gael},
+  title   = {Establishment of Best Practices for Evidence for Prediction: A Review},
+  journal = {JAMA Psychiatry},
+  year    = {2020},
+  volume  = {77},
+  number  = {5},
+  pages   = {534--540},
+  doi     = {10.1001/jamapsychiatry.2019.3671},
+  pmid    = {31774490},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E7. "Of the 100 studies assessed, 45 reported an in-sample statistical association as the sole support for the claims of prediction". Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC7250718.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/e4ddca04560373e5.txt)}
+}
+
+@article{brachersmith2021machine,
+  author  = {Bracher-Smith, Matthew and Crawford, Karen and Escott-Price, Valentina},
+  title   = {Machine learning for genetic prediction of psychiatric disorders: a systematic review},
+  journal = {Mol Psychiatry},
+  year    = {2021},
+  volume  = {26},
+  number  = {1},
+  pages   = {70--79},
+  doi     = {10.1038/s41380-020-0825-2},
+  pmid    = {32591634},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E7. Systematic review of ML genetic prediction of psychiatric disorders: "viewing of the test set during training" a common cause of high risk of bias. Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/9d7611d33d39467c.txt)}
+}
+
+@article{kapoor2024reforms,
+  author  = {Kapoor, Sayash and others},
+  title   = {REFORMS: Consensus-based Recommendations for Machine-learning-based Science},
+  journal = {Sci Adv},
+  year    = {2024},
+  volume  = {10},
+  number  = {18},
+  pages   = {eadk3452},
+  doi     = {10.1126/sciadv.adk3452},
+  pmid    = {38691601},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E7. REFORMS checklist; "no widely applicable best practices"; "not a replacement for existing requirements within fields, such as preregistration". Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC11092361.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/0df59a18a5ceb087.txt)}
+}
+
+@article{siepe2024simulation,
+  author  = {Siepe, Björn S and Bartoš, František and Morris, Tim P and Boulesteix, Anne-Laure and Heck, Daniel W and Pawel, Samuel},
+  title   = {Simulation studies for methodological research in psychology: A standardized template for planning, preregistration, and reporting},
+  journal = {Psychol Methods},
+  year    = {2024},
+  doi     = {10.1037/met0000695},
+  pmid    = {39541533},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E7, E9. ADEMP-PreReg template for simulation studies; 100 of 321 articles report a simulation study. Held: the full text, read by sentence search (passages quoted, not every page) through the Europe PMC REST full-text service (experiments/read_public_page.py) on 6 December 2026, saved as pages_evaluation/PMC7616844.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/6009cba2def4cbc5.txt)}
+}
+
+@article{jankowsky2024predicting,
+  author  = {Jankowsky, Kristin and Krakau, Lina and Schroeders, Ulrich and Zwerenz, Rüdiger and Beutel, Manfred E},
+  title   = {Predicting treatment response using machine learning: A registered report},
+  journal = {Br J Clin Psychol},
+  year    = {2024},
+  volume  = {63},
+  number  = {2},
+  pages   = {137--155},
+  doi     = {10.1111/bjc.12452},
+  pmid    = {38111213},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E7. Fill check: a registered report on machine-learning prediction of treatment response (patient level). Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/3573ce3f468297ce.txt)}
+}
+
+@article{jardas2026leveraging,
+  author  = {Jardas, E J and Howard, Jacqueline and Lorenzo-Luaces, Lorenzo},
+  title   = {Leveraging machine learning to personalize depression treatment: A pre-registered study of 828 adults randomized to a digital single-session intervention or waitlist},
+  journal = {Clin Psychol Sci},
+  year    = {2026},
+  doi     = {10.1177/21677026261473154},
+  pmid    = {42775236},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E7. Fill check: pre-registered treatment matching; held-out test null. Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/40ce8ba0b048abae.txt)}
+}
+
+@article{vancalster2019calibration,
+  author  = {Van Calster, Ben and McLernon, David J and van Smeden, Maarten and Wynants, Laure and Steyerberg, Ewout W},
+  title   = {Calibration: the Achilles heel of predictive analytics},
+  journal = {BMC Med},
+  year    = {2019},
+  volume  = {17},
+  number  = {1},
+  pages   = {230},
+  doi     = {10.1186/s12916-019-1466-7},
+  pmid    = {31842878},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E8. "calibration is assessed far less often than discrimination". Held: the full text, read by sentence search (passages quoted, not every page) through the Europe PMC REST full-text service (experiments/read_public_page.py) on 6 December 2026, saved as pages_evaluation/PMC6912996.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/aa49c4b8e16acb89.txt)}
+}
+
+@article{zhao2025evidential,
+  author  = {Zhao, Yanpeng and others},
+  title   = {Evidential deep learning-based drug-target interaction prediction},
+  journal = {Nat Commun},
+  year    = {2025},
+  volume  = {16},
+  number  = {1},
+  pages   = {6915},
+  doi     = {10.1038/s41467-025-62235-6},
+  pmid    = {40715097},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E8. Evidential deep learning for medication to target prediction; "overconfident and incorrect predictions" named as a challenge. Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/614bb81aa8b3bf54.txt)}
+}
+
+@article{kumar2024positive,
+  author  = {Kumar, Praveen and Lambert, Christophe G},
+  title   = {Positive Unlabeled Learning Selected Not At Random (PULSNAR): class proportion estimation without the selected completely at random assumption},
+  journal = {PeerJ Comput Sci},
+  year    = {2024},
+  volume  = {10},
+  pages   = {e2451},
+  doi     = {10.7717/peerj-cs.2451},
+  pmid    = {39650456},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E3, E8. PULSNAR: class proportion without the random-labelling assumption; violation gives "poor model calibration". Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/53909ff43b2ab4fd.txt)}
+}
+
+@article{ru2026beyond,
+  author  = {Ru, Xiaoqing and Wang, Yansu and Zou, Quan and Niu, Mengting},
+  title   = {Beyond unseen entities: Auditable cold-start evaluation for drug interaction prediction},
+  journal = {PLoS Comput Biol},
+  year    = {2026},
+  volume  = {22},
+  number  = {11},
+  pages   = {e1014927},
+  doi     = {10.1371/journal.pcbi.1014927},
+  pmid    = {43008011},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E5. "The term cold start is used inconsistently across DDI and DTI studies"; overlap can "make interpolation appear to be extrapolation". Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC13750547.txt. A Perspective article; peer review as the journal applies it to Perspectives, not stated on the page read. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/d41451284fc278f2.txt)}
+}
+
+@article{bernett2024guiding,
+  author  = {Bernett, Judith and Blumenthal, David B and Grimm, Dominik G and Haselbeck, Florian and Joeres, Roman and Kalinina, Olga V and List, Markus},
+  title   = {Guiding questions to avoid data leakage in biological machine learning applications},
+  journal = {Nat Methods},
+  year    = {2024},
+  volume  = {21},
+  number  = {8},
+  pages   = {1444--1453},
+  doi     = {10.1038/s41592-024-02362-y},
+  pmid    = {39122953},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E5. Seven guiding questions; "Data leakage can be difficult to detect in biological datasets due to their complex dependencies". Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/3c1dd4d9482d322e.txt)}
+}
+
+@article{chalabianloo2026machine,
+  author  = {Chalabianloo, Niaz and Ahmadi, Fatemeh and Omrani, Mohammad Ali and Abdullah, Sheikh S and Rostamzadeh, Neda and Jafari, Atefeh and Izzedin, Lujain and Sedig, Kamran and Muanda, Flory T},
+  title   = {Machine learning methods for predicting adverse drug events: A systematic review},
+  journal = {Br J Clin Pharmacol},
+  year    = {2026},
+  volume  = {92},
+  number  = {2},
+  pages   = {422--444},
+  doi     = {10.1002/bcp.70377},
+  pmid    = {41346001},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E5. Systematic review of 59 studies: "merely 18.6% conducted external validation". Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC12850620.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/fa165e423e33fd76.txt)}
+}
+
+@article{wei2026kg,
+  author  = {Wei, Siqi and Sasi, Christo and Piepenbrock, Jelle and Huynen, Martijn A and 't Hoen, Peter A C},
+  title   = {KG-bench: benchmarking graph neural network algorithms for drug repurposing},
+  journal = {Bioinformatics},
+  year    = {2026},
+  volume  = {42},
+  number  = {5},
+  pages   = {btag159},
+  doi     = {10.1093/bioinformatics/btag159},
+  pmid    = {42103971},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E5. KG-bench: "standardized benchmarks for deep learning evaluation are lacking". Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/3574ff1ccc096b26.txt)}
+}
+
+@article{kuhn2016sider,
+  author  = {Kuhn, Michael and Letunic, Ivica and Jensen, Lars Juhl and Bork, Peer},
+  title   = {The SIDER database of drugs and side effects},
+  journal = {Nucleic Acids Res},
+  year    = {2016},
+  volume  = {44},
+  number  = {D1},
+  pages   = {D1075--9},
+  doi     = {10.1093/nar/gkv1075},
+  pmid    = {26481350},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E6. SIDER 4: frequency "available for 39% of drug-ADR pairs, 19% of which can be compared to the frequency under placebo treatment". Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC4702794.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/2337b7a3ef6e6065.txt)}
+}
+
+@article{tanaka2025onsides,
+  author  = {Tanaka, Yutaro and others},
+  title   = {OnSIDES database: Extracting adverse drug events from drug labels using natural language processing models},
+  journal = {Med},
+  year    = {2025},
+  volume  = {6},
+  number  = {7},
+  pages   = {100642},
+  doi     = {10.1016/j.medj.2025.100642},
+  pmid    = {40179876},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E6. OnSIDES: "computational extraction methods are prone to errors"; "there may be known ADEs that are not yet reflected on drug labels". Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC12256195.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/ae3642bf7faabb89.txt)}
+}
+
+@article{liu2021computational,
+  author  = {Liu, Lizhi and Zhu, Shanfeng},
+  title   = {Computational Methods for Prediction of Human Protein-Phenotype Associations: A Review},
+  journal = {Phenomics},
+  year    = {2021},
+  volume  = {1},
+  number  = {4},
+  pages   = {171--185},
+  doi     = {10.1007/s43657-021-00019-w},
+  pmid    = {36939789},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E6. Open topics: "the selection of negative HPO annotations and detecting HPO misannotations". Held: the abstract only, read in the PubMed record on 6 December 2026; a copy of the full text is in pages_genetic/PMC9590544.txt, not read in this lens. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/aedae78f0d95c972.txt)}
+}
+
+@article{miller2026simulation,
+  author  = {Miller, Gwen A and Roman, Ahmed and Glettig, Marc and Elmarakeby, Haitham A and AlDubayan, Saud H and Park, Jihye and Collins, Ryan L and Van Allen, Eliezer M},
+  title   = {Simulation and empirical evaluation of biologically-informed neural network performance},
+  journal = {Mach Learn Appl},
+  year    = {2026},
+  volume  = {24},
+  pages   = {100876},
+  doi     = {10.1016/j.mlwa.2026.100876},
+  pmid    = {42368786},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E9. "we currently lack a principled approach to assess whether BiNNs will successfully detect this signal"; simulation frameworks. Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC13308562.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/b9caade6d2526a2d.txt)}
+}
+
+@article{cappello2026machine,
+  author  = {Cappello, Giorgio and others},
+  title   = {Machine learning models for adverse drug reaction prediction. A systematic review and three-level multilevel meta-analysis},
+  journal = {Front Pharmacol},
+  year    = {2026},
+  volume  = {17},
+  pages   = {1906920},
+  doi     = {10.3389/fphar.2026.1906920},
+  pmid    = {42807426},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E8. Meta-analysis of adverse reaction prediction: "insufficient calibration assessment" in six of eleven studies; "mandatory external validation" called for. Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC13617071.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/29d1c5040237c131.txt)}
+}
+
+@article{ylmaz2025bias,
+  author  = {Yılmaz, Serhan and Yorgancioglu, Kaan and Koyutürk, Mehmet},
+  title   = {Bias-aware training and evaluation of link prediction algorithms in network biology},
+  journal = {Proc Natl Acad Sci U S A},
+  year    = {2025},
+  volume  = {122},
+  number  = {24},
+  pages   = {e2416646122},
+  doi     = {10.1073/pnas.2416646122},
+  pmid    = {40493194},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E2. "the impact of degree distribution is largely ignored while evaluating new link prediction algorithms". Also proposed by the genetic lens (gaps/lens_genetic.bib); add once. Held: the full text, saved by the genetic lens as pages_genetic/PMC12184500.txt and read by sentence search on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/9a93cc783ff8682f.txt)}
+}
+
+% already in docs/references.bib (same PMID); not proposed again, shown for the record
+% @article{bonner2022implications,
+%   author  = {Bonner, Stephen and Kirik, Ufuk and Engkvist, Ola and Tang, Jian and Barrett, Ian P},
+%   title   = {Implications of topological imbalance for representation learning on biomedical knowledge graphs},
+%   journal = {Brief Bioinform},
+%   year    = {2022},
+%   volume  = {23},
+%   number  = {5},
+%   pages   = {bbac279},
+%   doi     = {10.1093/bib/bbac279},
+%   pmid    = {35880623},
+%   note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E2. Entity frequency drives knowledge-graph embedding rankings. Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/261b6a5cf90243ac.txt)}
+% }
+
+% already in docs/references.bib (same PMID); not proposed again, shown for the record
+% @article{chatterjee2023improving,
+%   author  = {Chatterjee, Ayan and Walters, Robin and Shafi, Zohair and Ahmed, Omair Shafi and Sebek, Michael and Gysi, Deisy and Yu, Rose and Eliassi-Rad, Tina and Barabási, Albert-László and Menichetti, Giulia},
+%   title   = {Improving the generalizability of protein-ligand binding predictions with AI-Bind},
+%   journal = {Nat Commun},
+%   year    = {2023},
+%   volume  = {14},
+%   number  = {1},
+%   pages   = {1989},
+%   doi     = {10.1038/s41467-023-37572-z},
+%   pmid    = {37031187},
+%   note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E5. Models "learn the binding patterns from the degree of the nodes". Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC10082765.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/0783e33d9e909d86.txt)}
+% }
+
+% already in docs/references.bib (same PMID); not proposed again, shown for the record
+% @article{joeres2025data,
+%   author  = {Joeres, Roman and Blumenthal, David B and Kalinina, Olga V},
+%   title   = {Data splitting to avoid information leakage with DataSAIL},
+%   journal = {Nat Commun},
+%   year    = {2025},
+%   volume  = {16},
+%   number  = {1},
+%   pages   = {3337},
+%   doi     = {10.1038/s41467-025-58606-8},
+%   pmid    = {40199913},
+%   note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E5. DataSAIL similarity-based splits. Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC11978981.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/6d5700652bf23fe1.txt)}
+% }
+
+% already in docs/references.bib (same PMID); not proposed again, shown for the record
+% @article{galeano2020predicting,
+%   author  = {Galeano, Diego and Li, Shantao and Gerstein, Mark and Paccanaro, Alberto},
+%   title   = {Predicting the frequencies of drug side effects},
+%   journal = {Nat Commun},
+%   year    = {2020},
+%   volume  = {11},
+%   number  = {1},
+%   pages   = {4575},
+%   doi     = {10.1038/s41467-020-18305-y},
+%   pmid    = {32917868},
+%   note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E6. "a zero entry indicates that a specific side effect was not detected"; about 95% of associations unobserved. Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC7486409.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/d6e324c86ea83755.txt)}
+% }
+
+% already in docs/references.bib (same PMID); not proposed again, shown for the record
+% @article{lazareva2021limits,
+%   author  = {Lazareva, Olga and Baumbach, Jan and List, Markus and Blumenthal, David B},
+%   title   = {On the limits of active module identification},
+%   journal = {Brief Bioinform},
+%   year    = {2021},
+%   volume  = {22},
+%   number  = {5},
+%   pages   = {bbab066},
+%   doi     = {10.1093/bib/bbab066},
+%   pmid    = {33782690},
+%   note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E9. Active-module methods "mainly learn from the node degrees". Held: the abstract only, read in the PubMed record on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/7708e0ca4bf7d4c6.txt)}
+% }
+
+% already in docs/references.bib (same PMID); not proposed again, shown for the record
+% @article{ahlmanneltze2025deep,
+%   author  = {Ahlmann-Eltze, Constantin and Huber, Wolfgang and Anders, Simon},
+%   title   = {Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines},
+%   journal = {Nat Methods},
+%   year    = {2025},
+%   volume  = {22},
+%   number  = {8},
+%   pages   = {1657--1661},
+%   doi     = {10.1038/s41592-025-02772-6},
+%   pmid    = {40759747},
+%   note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E1. "None of the deep learning models was able to consistently outperform the mean prediction or the linear model". Held: the full text, read in full as the PubMed connector full-text tool returned it inline on 6 December 2026; quoted passages kept in pages_evaluation/inline_fulltext_quotes.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/b501823b97636836.txt)}
+% }
+
+% already in docs/references.bib (same PMID); not proposed again, shown for the record
+% @article{kulmanov2020deeppheno,
+%   author  = {Kulmanov, Maxat and Hoehndorf, Robert},
+%   title   = {DeepPheno: Predicting single gene loss-of-function phenotypes using an ontology-aware hierarchical classifier},
+%   journal = {PLoS Comput Biol},
+%   year    = {2020},
+%   volume  = {16},
+%   number  = {11},
+%   pages   = {e1008453},
+%   doi     = {10.1371/journal.pcbi.1008453},
+%   pmid    = {33206638},
+%   note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E1, E4. Naive frequency baseline Fmax 0.358 against 0.398; absence of knowledge treated as negative. Held: the full text, saved by the genetic lens as pages_genetic/PMC7710064.txt and read by sentence search on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/14ad98154b52365d.txt)}
+% }
+
+% already in docs/references.bib (same PMID); not proposed again, shown for the record
+% @article{zietz2024probability,
+%   author  = {Zietz, Michael and Himmelstein, Daniel S and Kloster, Kyle and Williams, Christopher and Nagle, Michael W and Greene, Casey S},
+%   title   = {The probability of edge existence due to node degree: a baseline for network-based predictions},
+%   journal = {Gigascience},
+%   year    = {2024},
+%   volume  = {13},
+%   pages   = {giae001},
+%   doi     = {10.1093/gigascience/giae001},
+%   pmid    = {38323677},
+%   note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E2. "performance attributable to factors other than degree is often only a small portion of overall performance". Held: the full text, saved by the genetic lens as pages_genetic/PMC10848215.txt and read by sentence search on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/41a9a836d46a9261.txt)}
+% }
+
+% already in docs/references.bib (same PMID); not proposed again, shown for the record
+% @article{gillis2012guilt,
+%   author  = {Gillis, Jesse and Pavlidis, Paul},
+%   title   = {"Guilt by association" is the exception rather than the rule in gene networks},
+%   journal = {PLoS Comput Biol},
+%   year    = {2012},
+%   volume  = {8},
+%   number  = {3},
+%   pages   = {e1002444},
+%   doi     = {10.1371/journal.pcbi.1002444},
+%   pmid    = {22479173},
+%   note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E2, E9. "functional information within gene networks is typically concentrated in only a very few interactions". Held: the full text, read by sentence search (passages quoted, not every page) through the PubMed connector full-text tool on 6 December 2026, saved as pages_evaluation/PMC3315453.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/8873d61906344396.txt)}
+% }
+
+% already in docs/references.bib (same PMID); not proposed again, shown for the record
+% @article{stoeger2018large,
+%   author  = {Stoeger, Thomas and Gerlach, Martin and Morimoto, Richard I and Nunes Amaral, Luís A},
+%   title   = {Large-scale investigation of the reasons why potentially important genes are ignored},
+%   journal = {PLoS Biol},
+%   year    = {2018},
+%   volume  = {16},
+%   number  = {9},
+%   pages   = {e2006643},
+%   doi     = {10.1371/journal.pbio.2006643},
+%   pmid    = {30226837},
+%   note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E2. Publications per gene predictable from intrinsic features; inequality constant since 2000. Held: the full text, read by sentence search (passages quoted, not every page) through the Europe PMC REST full-text service (experiments/read_public_page.py) on 6 December 2026, saved as pages_evaluation/PMC6143198.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/85176c3390607569.txt)}
+% }
+
+% already in docs/references.bib (same PMID); not proposed again, shown for the record
+% @article{kapoor2023leakage,
+%   author  = {Kapoor, Sayash and Narayanan, Arvind},
+%   title   = {Leakage and the reproducibility crisis in machine-learning-based science},
+%   journal = {Patterns (N Y)},
+%   year    = {2023},
+%   volume  = {4},
+%   number  = {9},
+%   pages   = {100804},
+%   doi     = {10.1016/j.patter.2023.100804},
+%   pmid    = {37720327},
+%   note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E5, E7. Leakage in 294 papers across 17 fields; mitigations "remain understudied". Held: the full text, read in full as the PubMed connector full-text tool returned it inline on 6 December 2026; quoted passages kept in pages_evaluation/inline_fulltext_quotes.txt. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/b70248e56fd1bbe4.txt)}
+% }
+
+% already in docs/references.bib (same PMID); not proposed again, shown for the record
+% @article{gargano2024human,
+%   author  = {Gargano, Michael A and others},
+%   title   = {The Human Phenotype Ontology in 2024: phenotypes around the world},
+%   journal = {Nucleic Acids Res},
+%   year    = {2024},
+%   volume  = {52},
+%   number  = {D1},
+%   pages   = {D1333--D1346},
+%   doi     = {10.1093/nar/gkad1005},
+%   pmid    = {37953324},
+%   note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E6. "the subjective and contextual nature of behavioral abnormalities creates challenges for representation as ontology terms". Held: the full text, saved by the genetic lens as pages_genetic/PMC10767975.txt and read by sentence search on 6 December 2026. Bibliographic fields from the PubMed record, confirmed against Europe PMC (epmc/466ea2646e114422.txt)}
+% }
+% ---- Works PubMed does not hold: fields from Crossref, compared with OpenAlex (both saved under pages_evaluation/xref/; they agree
+% on title, authors, year, volume, issue and pages for each entry below).
+
+@article{verreet2023modeling,
+  author  = {Verreet, Victor and De Raedt, Luc and Bekker, Jessa},
+  title   = {Modeling PU learning using probabilistic logic programming},
+  journal = {Machine Learning},
+  year    = {2023},
+  volume  = {113},
+  number  = {3},
+  pages   = {1351--1372},
+  doi     = {10.1007/s10994-023-06461-3},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E3. "Incorrectly assuming an unbiased labeling mechanism leads to learning a biased classifier. Yet, this is what most existing methods do." Held: the abstract only, as the Consensus search tool returned it on 6 December 2026 (pages_evaluation/consensus_inline_excerpts.txt). Published online 27 November 2023; the issue is volume 113 of 2024 by its numbering, and Crossref and OpenAlex both give 2023 as the publication date. Fields from Crossref (xref/3e33e9f03c98a112.txt), confirmed against OpenAlex (xref/12514dfd7e9f1393.txt)}
+}
+
+@article{bekker2020learning,
+  author  = {Bekker, Jessa and Davis, Jesse},
+  title   = {Learning from positive and unlabeled data: a survey},
+  journal = {Machine Learning},
+  year    = {2020},
+  volume  = {109},
+  number  = {4},
+  pages   = {719--760},
+  doi     = {10.1007/s10994-020-05877-5},
+  note    = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E3, E8. Survey; when the labelling mechanism "is not known, additional assumptions are needed to enable learning". Held: excerpts of sections 3.1.1 and 3.1.2 only, as the Consensus search tool returned them on 6 December 2026 (pages_evaluation/consensus_inline_excerpts.txt); the whole article was not read. Fields from Crossref (xref/f59da0ce25c849ff.txt), confirmed against OpenAlex (xref/e68af5b58e7e528d.txt)}
+}
+
+@inproceedings{gerych2022recovering,
+  author    = {Gerych, Walter and Hartvigsen, Thomas and Buquicchio, Luke and Agu, Emmanuel and Rundensteiner, Elke Angelika},
+  title     = {Recovering the Propensity Score from Biased Positive Unlabeled Data},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2022},
+  volume    = {36},
+  number    = {6},
+  pages     = {6694--6702},
+  doi       = {10.1609/aaai.v36i6.20624},
+  note      = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E3. "no prior work has been proposed an inference strategy for which the propensity score is identifiable." Conference paper with programme-committee review. Held: the abstract only, as the Consensus search tool returned it (pages_evaluation/consensus_inline_excerpts.txt). Fields from Crossref (xref/2567f721f92640e3.txt), confirmed against OpenAlex (xref/f011b44015297861.txt); first names from OpenAlex}
+}
+
+@inproceedings{bekker2020beyond,
+  author    = {Bekker, Jessa and Robberechts, Pieter and Davis, Jesse},
+  title     = {Beyond the Selected Completely at Random Assumption for Learning from Positive and Unlabeled Data},
+  booktitle = {Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2019)},
+  series    = {Lecture Notes in Computer Science},
+  year      = {2020},
+  pages     = {71--85},
+  publisher = {Springer International Publishing},
+  doi       = {10.1007/978-3-030-46147-8_5},
+  note      = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E3, closest prior work. "within the context of PU learning, there has been little (or no) work that focuses on coping with biases in the observed positive labels." Conference paper with programme-committee review; the conference year (2019) is from the report's reading of the series, the volume was published in 2020 by Crossref and OpenAlex, and neither index gives a volume number. Held: the abstract and an excerpt of the introduction, as the Consensus search tool returned them (pages_evaluation/consensus_inline_excerpts.txt). Fields from Crossref (xref/93870ff2005da900.txt), confirmed against OpenAlex (xref/e3cbf94e11403920.txt)}
+}
+
+@inproceedings{teisseyre2024verifying,
+  author    = {Teisseyre, Paweł and Furmańczyk, Konrad and Mielniczuk, Jan},
+  title     = {Verifying the Selected Completely at Random Assumption in Positive-Unlabeled Learning},
+  booktitle = {ECAI 2024},
+  series    = {Frontiers in Artificial Intelligence and Applications},
+  year      = {2024},
+  publisher = {IOS Press},
+  doi       = {10.3233/faia240675},
+  note      = {Research gaps pass, lens evaluation, Fable, 6 December 2026. E3, fill check. A test of the random-labelling assumption. Conference paper with programme-committee review. Held: the abstract only, as the Consensus search tool returned it (pages_evaluation/consensus_inline_excerpts.txt). Neither Crossref (xref/18af7e0c3f1c3866.txt) nor OpenAlex (xref/53b07571ca64e2e0.txt) gives pages or a volume number; the two agree on title, authors and date (16 October 2024)}
+}
+
+% Named in the report and not proposed here, because its fields are not confirmed by the project's convention:
+%   Wang, Wei and others, "Accessible, Realistic, and Fair Evaluation of Positive-Unlabeled Learning Algorithms", ICLR 2026
+%   (arXiv 2509.24228). Crossref was not queried for it and the proceedings' own page was not read; a conference paper Crossref
+%   does not hold takes its fields from the proceedings' page confirmed against OpenAlex. Abstract only, from Consensus.
+% Excluded (preprints older than 18 months, no peer-reviewed version found in this pass; nothing asserted from them):
+%   Hofman and others, "Pre-registration for Predictive Modeling", arXiv 2311.18807, posted 30 November 2023.
+%   Garcia-Ortegon and others, bioRxiv 10.1101/2024.06.07.598036, posted June 2024.

@@ -1,0 +1,670 @@
+=== docs/README.md (1)
+434D: [] e protocol's, the owner's or an engineering choice; GtoPdb's download page answering without a login, the routes to its licence, and its announced end of keyless /DATA/ downloads; four questions for the owner; read on Fable, q
+=== docs/alternative_sources.md (8)
+7D: [] | data/raw/efo/efo.obo | EFO v3.94.0 (data-version header: http://www.ebi.ac.uk/efo/releases/v3 | 94294 | 88303602 | No LICENSE file is bundled with the OBO and the repository's LICENSE/README on raw.githubusercontent.com returned 404, so the license could  | 
+8D: [] gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz | GTEx Analysis V10 (RNASeQC v2.4.2) | 59033 | 8846936 | No LICENSE object in the bucket; bucket description.tsv states only: 'Median gene-level TPM by tissue. Median expression was calculated from | 
+17D: [] al_transcriptutorial.tsv | transcriptutorial master (OmniPath export used in the 2020 CARNIVAL tu | 19807 | 323736 | No LICENSE file in the repository (raw LICENSE returned 404); license unstated. | superseded by the direct OmniPath download |
+42D: [] 0.0/interaction_input.csv | cellphonedb-data v5.0.0 (tags present: v2.0.0, v3.0.0, v4.0.0, v4.1.0, | 2911 | 505620 | No LICENSE file anywhere in the cellphonedb-data repository (git ls-files has none); README states only that it 'is a **manually curated** r | 
+43D: [] | cellphonedb | data/raw/cellphonedb/v5.0.0/complex_input.csv | v5.0.0 | 362 | 56886 | unstated (no LICENSE file in repo) | superseded by OmniPath ligrecextra; license unstated in the repository |
+49D: [] linksdb/metalinksdb.db | MetalinksDB v0.4.5 (liana-py CHANGELOG 1.3.0: 'Updated MetalinksDB to  | 41894 | 13910016 | No license statement for the database itself in liana-py or in the biocypher/metalinks repository; the metalinks repo LICENSE (fetched to me | 
+75D: [] - DrugBank-derived tables are not excluded on license grounds: the project accepts non-commercial terms (see below). They stay unused in version 1 because ChEMBL_37 is current and the copy is a 2016 parse of unstated version; they are a candidate secondary sou
+81D: [] ather than from the substitutes: SIDER 4.1 is released under CC BY-NC-SA ("SIDER 4 data is released under a CC-BY-NC-SA license. Therefore, all redistributed and derived content from SIDER 4 is CC-BY-NC-SA", LICENSE.md of dhimmel/SIDER4, which mirrors the sour
+=== docs/drafts/living_document_reviews_owner_drafts_2026-11-27.md (4)
+119: [] f items 36 to 40 were not checked (Kazmi, Langthaler, Sato, the Europe PMC staff post, NLM coverage and others), and no licence was verified.
+161: [] Nothing new arose from this check. As the reviewer reported, neither review re-read the quotations, licence statements and source claims in docs/membrane_potential_constants.md. That is research and out of scope. Also not checked: the RCT reaction ids of 6 Nov
+263D: [10.1016/j.cell.2021.04.021*] - Item 7's two licence pages, the `yao2021taxonomy` entry, HPA's licence statement for the release of 9.155 (4) and the
+306: [] - The Radboud Repository's PDF of Fenckova et al. 2019 answers 403, so its page-294 licence sentence was not read
+=== docs/drafts/owed_rechecks_for_the_owner_2026-11-28.md (4)
+390: [] across three files, where the brief counted three products, and nine of them carry no date, though the licence asks
+824c: [10.1093/bioinformatics/btm170 10.64898/2026.04.29.721775v1.full] carrying a text-and-data-mining reservation marker.
+851: [] - The linkinghub.elsevier.com redirect stub carries machine-directed metadata ('tdm-reservation' = 1 with a tdm-policy
+930: [] - Consensus get_full_text: Steiner 2006 and Steiner 2005 (J Mol Neurosci) "blocked: not open access"; Steiner 2005
+=== docs/drafts/robots_protocol_questions_2026-11-28.md (3)
+117D: [] November: the licence is now in the page's own Overview and not only in a login page's footer.
+129: [] **Alternative routes to the licence, none needing the login or the key:**
+144Dc: [10.1093/nar/gkaf1067] `"# GtoPdb Version: 2026.3.1 - published: 2026-10-12"` and carries no licence line.
+=== docs/drafts/v5_small_items_2026-12-05.progress.md (1)
+53: [] `experiments/extract_study_sheet_reads.py`: byte-identical to the stamped sources. Neither depicts the licence
+=== docs/experiment_design.md (1)
+160D: [] Licensing posture (3 October 2026). The project excludes commercial use of its derived data. SIDER 4.1 is released under CC BY-NC-SA, so every evidence table, mechanism card and weight file derived from its label events carries non-commercial and share-alike c
+=== docs/generated/drug_exposure_table.md (2)
+73: [10.1124/dmd.118.082966*] mbardo et al. 2018, [doi:10.1124/dmd.118.082966](https://doi.org/10.1124/dmd.118.082966) | **permission required.** The copyright holder is the journal's society; the article is free to read under no licence; the only licence its Crossref record carries is for
+74: [10.1208/s12248-011-9290-9* 10.1208/s12248-015-9845-2*] 208/s12248-011-9290-9); Hosey et al. 2016, [doi:10.1208/s12248-015-9845-2](https://doi.org/10.1208/s12248-015-9845-2) | not open access; copyright of the journal's society. Read from the free copies in PubMed Central | `docs/exposure_sources/benet2011_bddcs.md
+=== docs/records/2026-10/brain_exposure_data_feasibility.md (4)
+6: [] section and none was routed around, and no licence is named that was not read as a sentence.
+8: [10.1101/2022.11.14.516429*] **Added 26 October 2026.** The Fagerholm 2022 preprint (doi 10.1101/2022.11.14.516429), which this pass cites in four places as the only direct rat-to-human Kp,uu,brain comparison, is **excluded because it is not peer reviewed and carries a potential conflict 
+59: [10.1016/j.dmpk.2025.101507*] human measurement), with the caveats of postmortem redistribution and no steady state | **unverified** — the article is not open access and not in PubMed Central (Europe PMC `isOpenAccess: N`, `inPMC: N`) | the owner
+350: [] (`isOpenAccess: N`, `inPMC: N`, so no full text). The publisher is Elsevier, whose host refused the shell in this
+=== docs/records/2026-10/exposure_sources/benet2011_bddcs.md (6)
+27: [10.1208/s12248-011-9290-9*] ebservices/rest/search?query=DOI:"10.1208/s12248-011-9290-9"&resultType=core&format=json` | curl | record: PMC3231854, `isOpenAccess` N, no licence field, `hasSuppl` Y (`raw/metadata/epmc_10.1208_s12248-011-9290-9.json`) |
+29c: [10.1208/s12248-011-9290-9*] ebservices/rest/PMC3231854/supplementaryFiles` | curl | HTTP 200 with an error document: "Article with id PMC3231854 is not open access one" |
+57: [] **No open licence. The article is free to read in PubMed Central under ordinary copyright.**
+61: [] - Europe PMC record: `isOpenAccess` "N", no licence. The NCBI record: "The publisher of this article does not allow
+69: [] - Crossref licence field: `http://www.springer.com/tdm` (the publisher's text-and-data-mining terms; that page was
+163: [] PMC3231854 is not open access one". None of these was worked around. Addresses for the owner to open:
+=== docs/records/2026-10/exposure_sources/hosey2016_bddcs.md (5)
+24: [10.1208/s12248-015-9845-2*] ebservices/rest/search?query=DOI:"10.1208/s12248-015-9845-2"&resultType=core&format=json` | curl | record: PMC4706282, `isOpenAccess` N, no licence field, `hasSuppl` N (`raw/metadata/epmc_10.1208_s12248-015-9845-2.json`) |
+26c: [10.1208/s12248-015-9845-2*] ebservices/rest/PMC4706282/supplementaryFiles` | curl | HTTP 200 with an error document: "Article with id PMC4706282 is not open access one" |
+54: [] **No open licence was verified. The article is free to read in PubMed Central under ordinary copyright.**
+58: [] - Europe PMC record: `isOpenAccess` "N", no licence; it names an open-access copy at
+64: [] - Crossref licence field: `http://www.springer.com/tdm` (not read).
+=== docs/records/2026-10/exposure_sources/lombardo2018.md (18)
+38c: [10.1124/dmd.118.082966*] | `https://www.elsevier.com/tdm/userlicense/1.0/` | `experiments/read_public_page.py` | read (`raw/metadata/98d7bac9e7114f07.html`) |
+70: [] | `raw/metadata/98d7bac9e7114f07.html` (Elsevier text and data mining licence page) | 209290 | `98d7bac9e7114f07140c4942e0089a8c83b97d4d1c3bd93868d1528863e1481c` |
+71: [] | `raw/metadata/4b1de4fc446a4a68.html` (Elsevier TDM reservation page) | 198744 | `4b1de4fc446a4a689d71fcdd57bfdda19f5f6a986a25abe0412035f1335e9153` |
+84: [] `"content-version": "tdm"`, and no article user licence. From the first: "The TDM click-through agreement does not
+87: [] (`https://www.elsevier.com/tdm/userlicense/1.0/`, read with `experiments/read_public_page.py`, 12 October 2026).
+93: [] note below that records Europe PMC's `isOpenAccess: N` should be read with this beside it: the full text is free to
+95: [] - **No post-embargo licence will attach.** The journal is not among the titles in the publisher's open-archive
+115: [] not, and the package's own `LICENSE` names a package author as copyright holder, which speaks to the package.
+145: [] **The article and its supplement carry no open licence that could be verified. The copy used comes from a repository
+146: [] whose stated licence is MIT; whether that licence can cover a publisher's supplementary file is not established.**
+154c: [10.1124/dmd.118.082966*] `isOpenAccess` "N", no licence field.
+155c: [10.1124/dmd.118.082966*] - Licence addresses in the Crossref record: `https://www.elsevier.com/tdm/userlicense/1.0/` and
+157c: [10.1124/dmd.118.082966*] "For all other content, TDM rights are reserved and consent for TDM needs to be requested via the email contact".
+159c: [10.1124/dmd.118.082966*] research purposes." The doi.org redirect page carries `<meta name="tdm-reservation" content="1" />`.
+160c: [10.1124/dmd.118.082966*] - The workbook itself: no licence or terms statement (only the text box quoted above).
+166: [] the act of distribution constitute any such warranty." The repository says nothing specific about the licence of
+170: [] - Cross-check copy `bartongroup/DDUpred`: no licence file or statement found.
+275: [] - The publisher marks the article with a text-and-data-mining reservation (see "Licence").
+=== docs/records/2026-10/exposure_sources/schulz2020.md (1)
+64: [] `license: cc by` and `isOpenAccess: Y`. The PDF itself carries no licence line; every page carries this note:
+=== docs/records/2026-10/four_held_drugs_search.md (1)
+86: [] substance **OXPRENOLOL HYDROCHLORIDE**, tablets, licence **PA0028/003/004**, holder **Ciba Geigy Plc**, licence
+=== docs/records/2026-10/knowledge_graph_practices_review.md (1)
+192D: [] mmons Attribution 4.0 International" on its record page (read with the script). The pertpy and scPerturb pages state no licence, and the original deposit was not read. Zenodo's API was refused by its robots file and was left unread.
+=== docs/records/2026-10/pet_occupancy_feasibility.md (5)
+76: [10.1016/j.pharmthera.2009.03.002*] orters, and ligand-gated ion channels." Whether the paper has per-drug tables is unknown to this pass | **unverified**; not open access, no PMC record | abstrac
+77: [10.1208/s12248-010-9247-4*] | de Greef et al. 2011, *AAPS J* 13(1):121-130 (PMID 21184291, doi 10.1208/s12248-010-9247-4). Table II, "Overview of the PET Data Sources Used in the Development of the D2 Occupancy-Pharmacokinetic Model" | **asenapine** (plus haloperidol, olanzapine, risperi
+79: [10.1177/02698811261470450*] | Aboukaoud, Hoch & Amiaz 2026, *J Psychopharmacol* (PMID 42549822, doi 10.1177/02698811261470450). A pharmacometric NET-occupancy framework for 26 psychotropics | **desipramine, milnacipran, reboxetine** named in the abstract | **No PET value.** It is the sam
+83c: [10.1002/cpt.2548 10.1002/cpt.70453 10.1007/s00259-016-3476-4 10.1016/j.pharmthera.2009.03.002* 10.1177/02698811261470450* 10.1208/s12248-010-9247-4*] | Primary single-drug studies | 18 drugs with a number (section 5) | Yes, one drug per paper | mostly not open access; three verified (sections 4-5) | per row in section 5 | 12-13 Oct 2026 |
+336c: [10.1016/j.pharmthera.2009.03.002* 10.1208/s12248-010-9247-4*] page states only "© American Association of Pharmaceutical Scientists 2010"; no licence sentence was found on it,
+=== docs/records/2026-10/psychiatric_drug_additions.md (1)
+207D: [] **One amendment worth making, which is a pin and not a licence.** The ChEMBL-web-service row names
+=== docs/records/2026-11/anion_permeability_pdfs_2026-11-07.md (15)
+37: [] **Licences (step 5): quotation only for both, as expected**, each verified by two independent routes.
+249: [] **No open licence is stated anywhere in the document. Quotation only.** PubMed's copyright record still to
+457: [] **The scan carries no licence statement and no copyright line at all** (J Physiol of that era printed
+458: [] none on the article page). So the licence must be read from PubMed's copyright record and from PMC
+710: [] **Expected answer confirmed for both: quotation only. Neither is open access.** Two independent sources
+715: [] 1. **PubMed's copyright record**, read through the PubMed programmatic service on 7 November 2026 (PMID
+718: [] So PubMed holds no licence statement, and records it as not open access.
+724: [] 2067b15e7747ed64...). It carries a generic "PMC Copyright notice" link and **no licence statement**, and
+726: [] Physiological Society**". That is a deposit-by-courtesy statement, not a reuse licence.
+728: [] text-figures / Printed in Great Britain". **No copyright line and no licence anywhere in the 44 pages.**
+730: [] **Verdict: all rights reserved to The Physiological Society; no reuse licence verified by any route.
+731: [] Quotation only.** The full text is held in `data/raw/supplied_papers/` (gitignored, so not redistributed).
+735: [10.1098/rspb.1993.0083*] 1. **PubMed's copyright record** (PMID 7690484), same call, 7 November 2026: copyright statement, holder
+748: [] licence. Quotation only.** (The pin file already records the JSTOR provenance; note that the previous
+769: [10.1038/nrn3819] the 0.2-0.4 range from kaila2014cation. Not open access", **which is now stale** and is the text to
+=== docs/records/2026-11/decision_9_28_epar_reading_2026-11-28.md (3)
+412: [] pass did not open", "the papers are not open access and their abstracts do not carry the occupancy figure",
+422c: [10.1007/s00213-016-4382-y*] on the proposal that the record's "not open access" is wrong (corrected on commit, M8).
+591c: [10.1007/s00213-016-4382-y* 10.1016/j.neuropharm.2018.09.036] access, CC BY, but the licence sentence was not found in the saved XML, and the saved XML's only `<permissions>`
+=== docs/records/2026-11/deflation_multistart_2026-11-24.md (1)
+341: [] (a transient error, not a refusal, and the record is not open access there); the PubMed connector returned no full
+=== docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md (5)
+25: [] - [x] Licence verified three ways: quotation only.
+535: [] **Verified, restrictive, quotation only.** Three routes agree.
+540: [10.1124/pr.116.013078*] 2. **PubMed's copyright record** for PMID 28255005, read 8 November 2026: statement "Copyright © 2017 by The
+543c: [10.1124/pr.116.013078*] 3. **Europe PMC**, read 2 November 2026 (section 43): `isOpenAccess` N, licence none. PMC5394921 exists but the
+544c: [10.1124/pr.116.013078*] record carries no reuse licence.
+=== docs/records/2026-11/exploration_item6_design_2026-11-20.md (1)
+111D: [] tion step in the data layer | atom mappings for Human-GEM reactions, which the graph does not hold and whose source and licence this pass did not look for | large; the most principled, and the one that would also supply the conserved-moiety constraint of secti
+=== docs/records/2026-11/extracellular_pool_sensitivities_2026-11-07.md (1)
+134c: [10.1152/jn.2000.84.1.495*] isOpenAccess N, inPMC N, the only "Free" link an abstract page and the DOI "Subscription required"; no PMC version.
+=== docs/records/2026-11/item21_human_gem_sweep_2026-11-24.md (1)
+395D: [] - No licence question arose: nothing new is proposed for ingestion. Human-GEM's own licence was not re-read.
+=== docs/records/2026-11/item37a_pass_check_2026-11-28.md (1)
+403: [] `supplementaryFiles` endpoint says "Article with id PMC5047208 is not open access one"), `europepmc.org`'s render
+=== docs/records/2026-11/item37d_pass_check_2026-11-28.md (1)
+384: [] **3. Routes, refusals and failures.** Plutino 2019 full text: Consensus full-text tool ("blocked: not open access,
+=== docs/records/2026-11/item37g_pass_check_2026-11-28.md (1)
+46D: []  ranges, 182 agonist pKi/pKd ranges on 104 human targets | **holds** for 316 rows; **corrected** for 48 rows (42 on the quotation only, next line; 6 on the ChEMBL comparison, the line after) | Re-derived independently from `data/raw/gtopdb_2026/interactions.cs
+=== docs/records/2026-11/nalcn_extracellular_calcium_2026-11-07.md (1)
+46: []  typical for [Ca(2+)]<sub>o</sub> receptors)." | Europe PMC core record for EXT_ID:14741105 AND SRC:MED, abstract only (not open access, not in 
+=== docs/records/2026-11/per_class_chloride_2026-11-07.md (2)
+119: [10.1523/jneurosci.23-23-08237.2003*] Second source tried: Europe PMC - record present (PMID 12967985) but `isOpenAccess: N`, no free body text.
+197: [] (J Neurosci 2003 is a page scan in PMC), and Europe PMC reports `isOpenAccess: N`. So the dopaminergic row
+=== docs/records/2026-11/tardive_dyskinesia_construct_2026-11-07.md (1)
+706: [] permission request was raised or withdrawn. No licence question arose, because no new data source was added — every
+=== docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.check_round2.progress.md (3)
+5: [10.1006/abio.1995.9965* 10.1006/bbrc.1995.2033] nts found by hand in the row, in context. D_fix1_pages checked: Posner Crossref CC BY vor 2020-10-03 OK; Tang&Gilman no licence OK; Steiner tdm only OK; OpenAlex 5 as stated. FOUND: 18da0ffba3e3248a.txt is api.crossref.org/works/10.1006/bbrc.1995.2033 = 'Molec
+7c: [10.1006/abio.1995.9965* 10.1006/bbrc.1995.2033] f 9030567, 9687584, 9751186, 8416978, 10521509, 15925485, 1962211 re-read: every quoted sentence present word for word. Copyright tool: no statement for 9030567, 9687584, 9751186, 8600828, 15925485, 10521509, 1962211 (as answers say). Diel excerpt file re-read
+8c: [10.1006/abio.1995.9965* 10.1006/bbrc.1995.2033] - 18:18:34 PubMed: 24421401, 22456324, 9603229 abstracts re-read (quotes present); copyright tool for 9555042, 11691864, 28687610, 24421401, 10407040, 22456324, 23229509 as the answers give them. Next: blockquotes vs sheet; sheet 186; branch facts; before/afte
+=== docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.progress.md (1)
+30: [10.1159/000335208*] - 17:08 UTC: Crossref 10.1159/000335208 read (saved 9e86b66187335096.txt): licence field CC BY-NC 3.0 "vor" for Olianas 2013; PubMed's tool says Karger copyright, not open; Europe PMC isOpenAccess N. Disagreement recorded in the answer and the bib note.
+=== docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.check_round2.progress.md (1)
+10: [10.1016/s0361-9230(99 10.1016/s0361-9230(99)00276-2* 10.1158/0008-5472.can-08-0095*] - Step 8: PubMed connector get_article_metadata PMID 18757434 (Neels et al. 2008, Cancer Res 68(17):7183-90, doi 10.1158/0008-5472.CAN-08-0095; human neuroendocrine tumour cell line BON): "Cellular transport of both tracers was inhibited by amino-2-norbornanec
+=== docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.check_round3.md (4)
+40: [] names): Europe PMC `isOpenAccess` "N" for all three and no licence field; Neels's publisher copy "Free after 12
+41: [] months"; Crossref: no licence field (Neels, Simmons-Willis) and the text-mining licence only, content version
+42: [] "tdm" (Yamamoto). The connector's copyright record, read again here, holds nothing for any of the three. "No open
+78c: [10.1113/jphysiol.2001.013147 PMID:11850512] the answer's "by the same test that put taurine there". Rat, abstract only read here; licence not checked.
+=== docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.check_round3.progress.md (1)
+4D: [] ines for all fourteen question quotations match; B_fix2_pages six files sha256 prefixes match names, Europe PMC fields (isOpenAccess N for all three; Neels availability 'Free after 12 months'; Simmons-Willis inPMC Y), Crossref licence fields (no
+=== docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.fix_round1.progress.md (3)
+16D: [10.1016/s0006-8993(99)01387-6* 10.1042/bj20020841* 10.1093/emboj/21.4.580* PMID:24988527] obligatory amino acid exchange with 1:1 stoichiometry." Europe PMC core record saved B_fix1_pages/3aeb7839e68341e7.txt. Copyright (PubMed connector): "Copyright (c) 2002 European Molecular Biology Organization", no open licence. PMID 10350540 (Gomes 1999) re-r
+17: [10.1074/jbc.272.43.27230* 10.1074/jbc.273.43.27772* 10.1074/jbc.274.24.16709*] - Step 12 (minor 18 licence): Crossref via read_public_page.py: 10.1074/jbc.272.43.27230 (Eskandari 1997) saved B_fix1_pages/a983c6da195c6747.txt, licence vor http://creativecommons.org/licenses/by/4.0/ from 2020-10-14; 10.1074/jbc.273.43.27772 (Grishin 1998) 
+20c: [10.1016/0014-5793(95)01052-g* 10.1016/j.neuint.2010.06.001* 10.1016/s0006-8993(99)01387-6* 10.1021/bi010191y* 10.1042/bj20020841* 10.1074/jbc.272.43.27230* 10.1074/jbc.273.43.27772* 10.1074/jbc.274.24.16709* 10.1093/emboj/21.4.580* PMID:24988527] item21_L_U_R.md with B_fix1_edit.py (each anchor asserted to occur once): title; header (U1 pointer, correction notice, licence rows); No. 10 (choline bullet, NEVER_CURRENCY_NAMES wording, confidence); No. 11 section 4; No. 12 sections 3, 4, 6; No. 14 sections
+=== docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.fix_round2.progress.md (5)
+4: [10.1158/0008-5472.can-08-0095*] - Step 1. Read verify_round2 report and No. 12, No. 14 of the answers. Read through PubMed connector (abstracts): PMID 18757434 (Neels 2008), 10779700 (Yamamoto and Newsholme 2000), 10350540 (Gomes 1999), 11847106 (Meier 2002). Showed: Neels: human BON cells, 
+6: [10.1016/s0361-9230(99 10.1016/s0361-9230(99)00276-2* 10.1158/0008-5472.can-08-0095* 10.1158/0008-5472.can-08-0095:] w.ebi.ac.uk, robots allowed), saved B_fix2_pages/06e90d7bd5baed1f.txt (PMID 18757434: Cancer research 68(17):7183-7190, isOpenAccess N, licence field none, not in PMC; publisher link listed "Free after 12 months") and B_fix2_pages/e9e1cd7af29081a9.txt (PMID 10
+10D: [10.1042/bj20020841*] - Step 5. Minor 1 follow-up: PMID 12117417 (Simmons-Willis, Koh, Clarkson, Ballatori 2002, Biochem J 367(Pt 1):239-246, doi 10.1042/BJ20020841, PMC1222880) re-read through the PubMed connector (abstract): human LAT1-4F2hc and LAT2-4F2hc in oocytes; "Uptake and
+12: [10.1042/bj20020841*] ep 6. Crossref 10.1042/BJ20020841 read at 18:12:50Z on the second request (saved B_fix2_pages/95a24ec86d361023.txt): no licence field; pages 239-246, volume 367.
+13Dc: [10.1016/s0361-9230(99 10.1016/s0361-9230(99)00276-2* 10.1042/bj20020841* 10.1158/0008-5472.can-08-0095* 10.1158/0008-5472.can-08-0095: PMID:31776959] acements applied to B_item21_L_U_R.md with B_fix2_edit.py (each anchor asserted to occur once): header (round 2 notice, licence row for Neels, Yamamoto, Simmons-Willis, reading note); No. 12 section 3 ("Among the owner's words ..."); No. 14 section 2 (three ab
+=== docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.progress.md (1)
+23Dc: [10.1007/bf01872000* 10.1016/j.eplepsyres.2011.02.014* 10.1016/j.neuint.2010.06.001* 10.1016/s0006-8993(99)01387-6* 10.1038/s41467-018-06075-7* 10.1152/ajprenal.00464.2011* 10.3389/fphys.2014.00159* PMID:11241581 PMID:24988527 PMID:6117607] - DONE 8 December 2026. Owed / for the owner: Reactome licence page (https://reactome.org/license) still unread by any route; Rasola 1995 full text unread (no PMC copy); second source for 5-HTP through system L not found; GAT1-3 double statement (Reactome vs M
+=== docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.check_round1.progress.md (2)
+6Dc: [10.1523/jneurosci.2014-09.2009* PMID:10644529]  24-36: every form the answers state holds. UniProt Q8WWT9 lists glutarate with 3 Na+ and no 2-hydroxyglutarate. PubMed copyright tool answered at once for 20 of 23 PMIDs asked (the answer said the rest 'were not asked again'): 13 not_available; rights lines f
+7D: [10.1038/254109a0*] ify_round1.md: verdict fix; blocking B1 (No. 27: Bong's sentence truncated, McGilvray's next sentence left out) and B2 (licence paragraph: copyright tool not asked for most abstract-only sources; 
+=== docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.check_round2.progress.md (1)
+4D: [] okka, Kikuchi, Timney, Brauburger, Singh, Charton, Chen 2023): all present. Next: PubMed abstracts of changed passages, copyright tool
+=== docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.fix_round1.progress.md (7)
+8: [] - Step 3: origin/main has moved since the verification: now cb96c447; commit e3eec057 (8 Dec 2026 17:16 UTC) recorded the owner's answers to Nos. 1 to 4 in row 9.151, which now also says the rebuild "still waits for the rulings on the label question, beta-alan
+9: [] - Step 4: PubMed connector copyright tool, two calls, 25 PMIDs, all answered (extract saved C_fix1_pages/pubmed_copyright_tool_fix1_extract.txt). Agrees with the verifier's table; adds: 10794676, 5461272, 1117994 not_available; 8392539 "© 1993 by Society for N
+14c: [10.1007/bf02815182* 10.1038/254109a0* 10.1111/febs.15123* 10.1111/jipb.12790* 10.1523/jneurosci.2014-09.2009* PMID:8883949] - Step 9: copyright tool for 31692262 ("© 2019 The Authors. The FEBS Journal published by John Wiley & Sons Ltd on behalf of Federation of European Biochemical Societies.", no licence type), 30761734 ("© 2019 The Authors Journal of Integrative Plant Biology pu
+18c: [10.1007/bf02815182* 10.1038/254109a0* 10.1111/febs.15123* 10.1111/jipb.12790* 10.1523/jneurosci.2014-09.2009* PMID:8883949] - Step 13: Timney 2016 licence sentence read in the article's own <permissions> (Europe PMC fullTextXML, PMC5057280, saved C_fix1_pages/29c1ee6e20613fc8.txt): "This article is distributed under the terms of an Attribution–Noncommercial–Share Alike–No Mirror Si
+19c: [10.1007/bf02815182* 10.1038/254109a0* 10.1111/febs.15123* 10.1111/jipb.12790* 10.1523/jneurosci.2014-09.2009* PMID:8883949] s 1117994, 9642673, 31692262, 30761734 (saved C_fix1_pages/9196801c58266b11.txt): fields agree with the PubMed records; licence field "cc by" for Singh 2020 (PMC7318627) and Charton 2019 (PMC6767901); none, isOpenAccess N, for Paine 1975 and Baba-Aissa 1998.
+20c: [10.1007/bf02815182* 10.1038/254109a0* 10.1111/febs.15123* 10.1111/jipb.12790* 10.1523/jneurosci.2014-09.2009* PMID:8883949] - Step 15: publishers' pages by DOI through read_public_page.py for the eleven sources still without a licence statement (log C_fix1_pages/publisher_tries.txt): REFUSED by robots file, respected: journals.physiology.org (Abdul-Ghani 1996, Wang 2000), www.scien
+22c: [10.1007/bf02815182* 10.1038/254109a0* 10.1111/febs.15123* 10.1111/jipb.12790* 10.1523/jneurosci.2014-09.2009* PMID:8883949] he 24 PMIDs of the first version, repeated after its first HTTP 503 and read (saved C_fix1_pages/7af1fb3a406f07d9.txt): licence field "cc by-nc-nd" (31944156), "cc by-nc-sa" (27697925, 19793975, 8392539), "cc by-nc" (21264516), "cc by" (16192278, 2174042), non
+=== docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.progress.md (5)
+8c: [10.1016/s0006-3495(93)81489-9* PMID:24194475] - 2026-12-08T16:47:13Z Full texts through the PubMed connector: Rokka 2009 PMC2662417 (saved pmc_fulltext_PMC2662417_rokka2009.json, sha256 7ac2c996...; keyword read): 'at least two types of channels in mammalian peroxisomes', free diffusion up to 200-300 Da, 
+9c: [10.1016/s0006-3495(93)81489-9* PMID:24194475] 19 comment. Bears on M3 (option A) and raises a point about the single 9.75 store pool, to be flagged and not proposed. Copyright tool rate-limited a second time; to repeat after a wait. Next: write M1-M4 into the answers file.
+10Dc: [10.1016/s0006-3495(93)81489-9* PMID:24194475] 1947, PMC6642203, PMC3666648, saved in C_item21_M_C_pages/public/ (ef36d44b..., efee0173..., a7cda277..., d4fa643f...): licence sentences read in each <permissions> element (Rokka CC BY; Cooper 2022 CC BY; Chen-Engerer CC BY 4.0; Kikuchi CC BY). Chen-Engerer d
+13c: [10.1016/s0006-3495(93)81489-9* PMID:24194475] ext: self-check of the file (quotations against saved copies, the forbidden word, line references), one more try of the copyright tool.
+15c: [10.1016/s0006-3495(93)81489-9* PMID:24194475] - 2026-12-08T16:56:18Z Copyright tool answered on the fourth try for 4 PMIDs (extract saved pubmed_copyright_tool_extract.txt): no licence held for Yu 1993, Wang 2000, Cohen and Collins 1970; Sharp 1993 '© 1993 by Society for Neuroscience'. Licence paragraph o
+=== docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.check_round1.md (5)
+55: [] as Elsevier BV and gives one licence entry for each, `content-version: tdm`,
+56: [] `https://www.elsevier.com/tdm/userlicense/1.0/` (the 1977 paper also `https://www.elsevier.com/legal/tdmrep-license`).
+57: [] That is Elsevier's text-mining licence, not an open one. The publisher's page was tried by neither pass. The
+96c: [10.1006/exer.1996.0186* 10.1016/0005-2736(77 10.1101/cshperspect.a003947*] through the PubMed connector. Its copyright tool gives "not_available" for the first two and "Copyright © 2011
+97c: [10.1006/exer.1996.0186* 10.1016/0005-2736(77 10.1101/cshperspect.a003947*] Cold Spring Harbor Laboratory Press; all rights reserved" for Catterall. The two bibliography drafts match PubMed
+=== docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.check_round1.progress.md (2)
+5D: [10.1006/exer.1996.0186*] (issue 1001): quotes present. Catterall abstract quote present in saved pubmed md and re-read through PubMed connector; copyright tool: 'Copyright © 2011 Cold Spring Harbor Laboratory Press; all rights reserved' (source pmc). PMID 9093027 and 139922 re-read th
+6c: [10.1006/exer.1996.0186*] 5e829.txt; the first landed in the worktree's ignored data/raw/public_pages and was moved here): publisher Elsevier BV, licence entries tdm userlicense 1.0 only. origin/main df43906c: 0 hits for the store-step words and for 'Yes, option (i)'. Registered normal
+=== docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.check_round2.progress.md (2)
+9: [] - Step 6: fix-round pages: two linkinghub redirect pages with tdm-reservation 1, saved with json. No saved record of the ScienceDirect 403 (log line only). Crossref pages: Elsevier BV, licence arrays present. Avoided word: 0 hits in answers, bib, logs. Scratch
+11: [] t ATPase ... by several orders of magnitude." present, no coefficient; Catterall three subfamily sentences present. get_copyright_status: not_available, not_available, "Copy
+=== docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.check_round3.progress.md (1)
+5D: [10.1006/exer.1996.0186*] wered): PMID 9093027, 139922, 21746798 abstracts hold every quoted sentence; bibliographic fields of both drafts match; copyright tool: not_available, not_available, "Copyright © 2011 Cold Spring Harbor Laboratory Press; all rights reserved". Saved pages re-op
+=== docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.progress.md (2)
+16: [10.1006/exer.1996.0186*] ) cm s-1 at 37 degrees C. This value was about 4 fold higher than that for LUVs prepared from egg phosphatidylcholine". Licence: connector copyright tool "not_available"; Europe PMC isOpenAccess N, license None. Unverified; short quo
+17: [10.1016/0005-2736(77 10.1016/0005-2736(77)90208-5*] f widely different fatty acid composition increases their passive permeability to Ca2+ by several orders of magnitude." Licence: "not_available"; Europe PMC isOpenAccess N, license None. Unverified. Fields confirmed against Europe PMC (saved A_mar11311_pages/f
+=== docs/records/2026-12/cyclase_edges_9_97_questions_2026-12-07.progress.md (1)
+10: [10.1016/j.cellsig.2005.03.014* 10.1124/jpet.104.065748 10.1124/mol.118.114595*] in: baldwin2019insights (line 17007; full text read on Fable 28 Nov; Gαi2 and Gαz not tested; contrary cumbay2004novel; quotation only) and steiner2006adenylyl (line 17078; abstract only; full text not open by any route). Next: grep main for owner answers sinc
+=== docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.check.progress.md (3)
+77: [10.1124/pr.110.002642*] Beaulieu 2011 (10.1124/pr.110.002642) "blocked: not open access ..." (agrees with the record).
+86Dc: [10.1124/mol.112.082446* 10.1124/pr.110.002642* 10.4049/jimmunol.0903474*] Next: saved Crossref / Europe PMC / OpenAlex pages, SIGNOR licence page, Dessauer reference list, OmniPath counts.
+89Dc: [10.1124/pr.110.002642*] Bayewitch = Wiley terms; Xie = no licence field; Yen = Springer TDM. SIGNOR licence sentence found on the saved
+=== docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.recheck.progress.md (5)
+7: [10.1074/jbc.m803281200*] - Step 3. Saved pages. 6532cea1a4790dff.txt (Crossref, Jiang 2007): licence field holds CC BY 4.0, content-version "vor", start 2020-10-02, plus an Elsevier tdm licence from 2007-04-01; volume 282, issue 14, pages 10576-10584. eac74808b0fe3d76.txt (Crossref, G
+18c: [10.1016/s0031-6865(99 10.1073/pnas.88.22.10178* 10.1074/jbc.m609695200* 10.1074/jbc.m803281200*] Next: Yen 2024 through the PubMed connector (the negative claim "Gβ5 appears nowhere in its text", the licence line), then the bib diff, then the owner's quotes on origin/main.
+19c: [10.1016/s0031-6865(99 10.1073/pnas.88.22.10178* 10.1074/jbc.m609695200* 10.1074/jbc.m803281200*] - Step 8. Yen et al. 2024: PubMed connector get_full_text_article PMC11329361 (53,522 characters; the reply was saved by the harness outside the repository, not in pages/). Found: "Human Gβ1γ2 could also enhance AC5 activity after incubation with Gαs·GTPγS, as
+25: [10.1126/science.1962211:] Tang and Gilman 1991 full text: Consensus by DOI 10.1126/science.1962211: "blocked: not open access, retracted, or no open-access copy held". So the conditions under which type III was "not affected" are not read.
+36: [] - R2 step 2. Read the round-1 report, the fix log (fix.progress.md), the full diff of record, bib drafts and pages against fable_queue_1208/P4_round2_prefix/ (record: 17 hunks; bib: 4 notes + header comment, no field; pages: 3 new files), and pages/fix_round2_
+=== docs/records/2026-12/decision_9166_recount_check_2026-12-08.check.progress.md (1)
+11D: [] - Step 5. Quotations: every quoted phrase of row 9.166 in the record ("20 option a"; "record a with the infeasibility justification"; "reworded on 8 December 2026 (recounted on Opus) are owed a Fable check before they are relied on"; "one gene matching differe
+=== docs/records/2026-12/decision_9166_recount_check_2026-12-08.md (1)
+51: [] brain tissues", and 11 regions on the release pinned since 27 November 2026. No licence is newly relied on and no new
+=== docs/records/2026-12/decision_9166_recount_check_2026-12-08.progress.md (1)
+19D: [] eck_2026-12-08/ (recount.py, recount_supplement.py, recount_renamed.py and their three outputs). No new source read, no licence newly relied on, no fetch made, no permission request made. Nothing committed; no config, code, decision row or sheet touched. PASS 
+=== docs/records/2026-12/decision_9166_recount_check_2026-12-08.recheck.md (2)
+45: [] - Licences, second sources, peer review: the new text reads no new source, relies on no licence newly, curates no
+76: [] No page was fetched, no permission request was made (none unanswered), no licence is newly relied on, and no text
+=== docs/records/2026-12/decision_9_97_text_moved_2026-12-08.md (1)
+25: [10.1016/s0021-9258(18)31381-4 10.1124/pr.116.013078*] > **Added 2 November 2026, from the Fable reading of the owner's supplied PDF of Dessauer et al. 2017** (PMID 28255005, verified against PubMed and Europe PMC; `docs/label_source_review.md` section 43), the IUPHAR review 9.97 named as unreadable. **It is a str
+=== docs/records/2026-12/golgi_calcium_pair_2026-12-08.fix.progress.md (1)
+25c: [10.1016/j.ceca.2006.03.002* PMID:19288187] Medicine/Blackwell Publishing Ltd", no licence element. m3 and m5 hold.
+=== docs/records/2026-12/golgi_calcium_pair_2026-12-08.recheck.progress.md (5)
+8: [] 4516491); abstract quotations of 4.8 present; MeSH for Zatti: Neurons, Golgi Apparatus, Hela Cells, Rats, Mice present; licence null and isOpenAccess N (Zatti), licence null and isOpenAccess Y (Brunello). OpenAlex record `2dfab9c0b7c703aa.txt`: oa_status close
+9: [] - Next: PubMed connector for the abstracts the fix added (Leuven four, Lin 1999, Surroca 2000, Zatti, Brunello) and the copyright tool; Consensus full text for Brunello 2009, Wong 2013, Li 2013 quotations added by the fix; diff against the pre-fix copy; owner 
+12c: [10.1007/s002320010008 10.1016/j.ceca.2003.08.003 10.1016/j.ceca.2004.04.007 10.1016/j.ceca.2005.07.003 10.1016/s0006-291x(03 10.1073/pnas.1316539111 10.1083/jcb.145.2.279] - Step 6: PubMed copyright tool for 16620965 and 19382908: "not_available" for Zatti; for Brunello source "pmc", statement "(c) 2009 The Authors Journal compilation (c) 2009 Foundation for Cellular and Molecular Medicine/Blackwell Publishing Ltd", licence type
+21: [10.1016/j.ceca.2006.03.002*] - Step 12: Consensus full-text tool on doi 10.1016/j.ceca.2006.03.002 (Zatti 2006): "blocked: not open access, retracted, or no open-access copy held", the words section 2 quotes.
+24: [10.1016/j.ceca.2006.03.002*] (PMID 16620965); "Golgi" occurs twice only (the quoted sentence and reference 18's title); <permissions> holds only the copyright statement the record quotes, no licence element. So Brunello 2009 need not rest on a Consensus rendering.
+=== docs/records/2026-12/hpa_per_cluster_file_licence_2026-12-04.md (10)
+20: [] own; the zip holds no licence text. (Section 1.)
+70D: [] The download page states no licence and no term for any single file.
+82D: [] The entry states no licence and no condition. The only licence text on the page is the footer link "LICENCE &
+95D: [] The file holds no licence text, readme or comment line.
+142: [] None of the three pages states a licence for the Siletti data.
+166D: [] the browsers above." The README names no licence for the data.
+173c: [10.1126/science.add7046*] The file has no licence field.
+228c: [10.1101/2022.10.12.511898v1.full 10.1126/science.add7046*] (`get_copyright_status`: no PMC id, no licence metadata; `get_article_metadata`: abstract only); Europe PMC's REST
+233Dc: [10.1101/2022.10.12.511898v1.full 10.1126/science.add7046*] CELLxGENE, NeMO and the Dropbox and Google Cloud files without a licence. For the owner to open: the Science
+256D: [] | Human Protein Atlas, brain single-nucleus clusters (proteinatlas.org/download/tsv/rna_single_nuclei_brain_cluster.tsv.zip) | read count and nCPM per gene in each of the 832 clusters behind HPA's 48 single-nucleus cluster types (the row above). Read on 3 and 
+=== docs/records/2026-12/hpa_per_cluster_file_licence_2026-12-04.progress.md (11)
+14D: [] CC BY-NC 4.0 for its own copy (verified), and no licence stated on the authors' aggregate. These are to be checked
+47: [] to `#cluster_data`. The page states no licence and no file-specific term.
+62: [] (`href="/download/tsv/rna_single_nuclei_brain_cluster.tsv.zip"`). **The entry states no licence and no term of its
+83: [] - The page states no licence for the Siletti data.
+89: [] types". Same collection link. No licence statement.
+106D: [] second a data row. **The file holds no licence text, no readme and no comment lines.**
+124: [] service state no data licence; what bears on use: "You further agree not to attempt to re-identify any individual
+146: [10.1126/science.add7046*] - PubMed connector, `get_copyright_status` for PMID 37824663: no PMC id, no licence metadata ("source":
+156c: [10.1126/science.add7046*] "N", `inEPMC` "N", licence none, full text "Subscription required" at the DOI. And
+185Dc: [10.1126/science.add7046*] - The README names no licence for the data, as the atlas row records.
+194c: [10.1126/science.add7046*] `schema_version`, `title`; none is a licence field.
+=== docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md (1)
+478: [] `fable_2026-12-04/hpa_per_cluster_file_licence/`, was not read by this pass), and code that names the release and
+=== docs/records/2026-12/hpa_siletti_monotone_2026-12-04.progress.md (1)
+172: [] (`fable_2026-12-03/noradrenergic_medullary_check/licence/7d4ce882abeaa0eb.html`) was looked at, not re-verified.
+=== docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md (1)
+275c: [10.5281/zenodo.4099692] no licence. Proposal for row 8 of `docs/data_sources.md`, whose licence cell reads "open": "**CC BY 4.0, verified**:
+=== docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.progress.md (2)
+105D: [] `pyproject.toml` at the tag state no licence of their own (grep "licen": only a Gurobi line in the README).
+106: [] `docs/data_sources.md` row 8 on `main` has the licence column "open", not a named licence.
+=== docs/records/2026-12/ion_currency_constants_buffering_2026-12-05.progress.md (2)
+68c: [PMID:10636900 PMID:34872928 PMID:8866855 PMID:9130155] PMC8805620 answers 500 (not open access through Europe PMC). Eitelmann et al. 2025 Bio Protoc (PMC11825299) read,
+103c: [10.3389/fncel.2018.00007* 10.7554/elife.39575] `fullTextXML` 500 for both (not open access there); abstracts hold no numbers.
+=== docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.check.progress.md (2)
+15D: [] - FINDING D (blocking, fixable): UniProt's and Reactome's licences are relied on with no sentence quoted (record section 1 says "not re-read", "owed"); docs/data_sources.md rows 59-62 and 69 hold the licence name only. My one request to https://rest.uniprot.or
+16D: [10.1016/0014-5793(95 10.1016/j.cell.2016.04.051* 10.1038/s41420-024-02183-0* 10.1074/jbc.274.24.16709* 10.1074/jbc.m109.062414* 10.1126/sciadv.add9742*] - Step 9. UniProt licence: https://rest.uniprot.org/help/license answered HTTP 500 three times (03:50, 03:52, 03:52 UTC; transient, not a refusal, still outstanding); https://www.uniprot.org/help/license read (saved P2_check_work/pages/47530c4ca2230b56.html) i
+=== docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.recheck.progress.md (2)
+11D: [PMID:33237286 PMID:39552041] 908, "UniProt: the universal protein knowledgebase in 2021") holds "UniProt resources are available under a CC-BY (4.0) license via the web at https://www.uniprot.org/." verbatim. 2025 paper (218edb..., PMID 39552041) has no data-licence sentence: confirmed. R
+18D: [10.1093/nar/gkaa1100* 10.1093/nar/gkad1025 PMID:33237286 PMID:39552041] 026): Nucleic Acids Res 49(D1):D480-D489, doi 10.1093/nar/gkaa1100, PMC7778908, journal article; abstract ends with the licence sentence as quoted. The connector's result carries a notice to the assistant aski
+=== docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.check.md (1)
+67D: [] 4. **No licence is quoted for HGNC REST or Ensembl REST.** They are used only to confirm three identifiers. HGNC is
+=== docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.check.progress.md (2)
+7: [PMID:30118527] - step 4. Archambault 2018 saved XML (PMC6097673, PMID 30118527): CC BY 4.0 licence element confirmed; quotation present EXCEPT the source prints "dihomo-γ-linolenic acid" and the record's quotation writes "dihomo-gamma-linolenic acid" while calling it verbati
+16Dc: [PMID:30118527 PMID:36608588] k letter, but the record calls the quotation verbatim. HGNC is CC0 in docs/data_sources.md row 76; the record quotes no licence for HGNC REST or Ensembl REST. No bib entry exists for any of the five papers. Writing the report.
+=== docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.md (4)
+61c: [10.1016/j.redox.2022.102593 PMID:36608588] (`pages/2da747c53cdd8ffc.txt`). The PubMed connector's copyright record reads "All rights reserved" for this
+96Dc: [10.1093/nar/gkaf1239 PMID:41296548] "EMBL-EBI expects attribution". No Creative Commons licence is named for Ensembl's data in what was read.
+254c: [10.1042/bj3530091] then timed out, both transient and retried once; Europe PMC lists the article as not open access; the two addresses
+268D: [PMID:41296548] 8428933), nor the Ensembl paper cited for the licence (PMID 41296548), has an entry in `docs/references.bib` on
+=== docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.progress.md (3)
+18: [PMID:11115402 PMID:30118527 PMID:36608588] - step 3. PubMed connector copyright record for PMID 36608588: "Copyright (c) 2023 The Authors. Published by Elsevier B.V. All rights reserved." licence type "All rights reserved", source pubmed only. NOT accepted as the licence (the Fenckova case, CLAUDE.md "
+20: [10.1016/j.redox.2022.102593] - step 4. Licence of Schwarz 2023 verified: Europe PMC full-text XML (https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9827380/fullTextXML, saved docs/records/2026-12/item21_gpx_rows_question32_2026-12-08_pages/8d56eecd738eac04.txt): "<copyright-statement>(
+50: [10.1042/bj3530091] - step 19. Sutherland 2001 full text, further routes: Europe PMC core record (isOpenAccess N); europepmc.org/articles/PMC1221546?pdf=render REFUSED by robots; doi.org/10.1042/bj3530091 -> portlandpress.com HTTP 403. Abstract only stands; recorded in the record
+=== docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.recheck.progress.md (1)
+6D: [10.1093/nar/gkaf1239 PMID:41296548] - Step 3: new quotations checked on saved pages. HGNC licence sentence verbatim in pages/cb361a81a09f2f5b.html. Yates 2026 (pages/e52be4507c29388b.txt, PMC12807669, PMID 41296548, doi 10.1093/nar/gkaf1239, vol 54 issue D1 pp D1053-D1060, CC BY 4.0 licence elem
+=== docs/records/2026-12/item37o_vesicle_lumen_ph_2026-12-06.progress.md (3)
+188: [10.1038/nrm2820* 10.1152/physiol.00005.2004*] 61; Paroutis 2004 is PMID 15304635, Physiology (Bethesda) 19:207-215, doi 10.1152/physiol.00005.2004. Both: pmcid None, isOpenAccess N, inEPMC N. So no author manuscript on Europe PMC and nothing for the PubMed full-text tool to return.
+219c: [10.1186/s13578-026-01641-9* 10.1523/jneurosci.4210-09.2009* 10.1523/jneurosci.4210-09.2009: 10.3389/fncel.2025.1625868 PMID:22768925] ent no full text". Europe PMC fullTextXML for PMC2796554: timeout, then 500 (19:37-19:38Z). Both J Neurosci records are isOpenAccess N in Europe PMC; www.jneurosci.org refused the earlier pass (403), not re-requested. So Colgan 2009 and Tabares 2007 full texts
+248: [] ges_gaps/bib_epmc_confirm.json) parsed: fields agree with PubMed and both bib files. Wilkins 1981: Europe PMC inEPMC Y, isOpenAccess N; gaps never tried fullTextXML for PMC1163217 (not in index.tsv).
+=== docs/records/2026-12/item_level_trial_effects_2026-12-05.md (1)
+54: [10.1016/s2215-0366(19 PMID:31303567] 2 | depressed mood, HDRS-6, the other 11 items as a block, by baseline severity | effect sizes | A | subscription | all rights reserved (PubMed record) | The 28-trial extension of the Hieronymus 2016 data; not per item beyond depressed mood, as far as the abst
+=== docs/records/2026-12/label_view_audit_9165_2026-12-07.fix.progress.md (1)
+88: [] noted. The `.bib` draft is unchanged (no outside source read; no entry). No page was fetched, no licence relied
+=== docs/records/2026-12/label_view_audit_9165_2026-12-07.recheck.md (1)
+67: [] - **Identifiers, licences, peer review.** The new text adds no PMID, DOI, licence sentence or citation of its own;
+=== docs/records/2026-12/link_price_2026-12-02.progress.md (1)
+15D: [10.1016/j.jspi.2012.08.015 10.1093/biomet/asn034] ext: PubMed connector returned empty full text; Europe PMC fullTextXML answered HTTP 500 twice (transient, not refusal; isOpenAccess N). Consensus: blocked. Chen & Chen 2008 (10.1093/biomet/asn034, Crossref confirmed): Consensus blocked, no open copy found -> 
+=== docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.check.progress.md (1)
+8D: [] - Step 4: PubMed connector re-reads (8 Dec 2026). Metadata for PMIDs 35301303, 25961826, 37783507, 38479999, 21084682, 15102913, 23541371, 11241741, 26042603, 11992118: every identifier, title, author list, volume/issue/pages in the record and bib block confir
+=== docs/records/2026-12/owner_upload_paper_2026-12-04.md (2)
+188c: [PMID:8384945] the paper does. Both type it Review, Journal Article. Europe PMC: not open access, not in Europe PMC, no PDF. The
+189c: [PMID:8384945] page prints "© Adis International Limited. All rights reserved."
+=== docs/records/2026-12/owner_upload_paper_2026-12-04.progress.md (1)
+40c: [10.2165/00003088-199324030-00003 PMID:8384945] `data/raw/public_pages/81ba84c95fa84f38.txt`, SHA-256 81ba84c9...0ee; pages 203-220, not open access, not in
+=== docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.progress.md (1)
+87c: [10.1016/s0021-9258(18 10.1016/s0021-9258(18)67268-0 10.1016/s0021-9258(19 10.1038/s42256-025-01026-6* 10.1042/bj1000014c* 10.1093/bib/bbag537* 10.1093/oxfordjournals.jbchem.a129233 10.1186/jbiol199* 10.3390/molecules24193460*] ested again; the PMC copies of eleven abstract-only works were not read; Persi's Fig. 1c was not read a second time; no licence was verified; the saved pages are still in scratch.
+=== docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.recheck.progress.md (3)
+8: [10.1002/prot.22786*] every quotation in the added lines. All row 9.135 fragments and owner quotations are in the row word for word. The four licence sentences are in the saved Europe PMC XML named (PMC2770037, PMC6068141, PMC9454093, PMC9418908; addresses confirmed in each `.json`
+12: [10.1016/s0021-9258(19)77778-3] horic Monoester Hydrolases" only (one keyword, "PHOSPHATASES"), no species term, no DOI in the record; F3 holds. PubMed copyright tool: 20589630 "Copyright 2010 Wiley-Liss, Inc." no licence; 20017887 "Copyright ©2009 BioMed Central Ltd" (source PMC) no licence
+25: [] - 08:27 UTC. Licence fields: `ph_optimum_1207/pages_record_A/7b4504d8643377db.txt` parsed, 29 results, 15 no licence, 11 "cc by", 2 "cc by-nc-nd", 1 "cc by-nc" (R3 holds). R2 files present as the record says. Word-level diff of record vs `fix2/` copy: no word 
+=== docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.check.md (1)
+24: [] | Sources, licences, curated values | read the record and the pass's log | no source was fetched, no licence is relied on, no value is curated by hand, no preprint is cited. Rothenberg 1971 is cited through report E; its entry with the DOI is in `ph_optimum_id
+=== docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.recheck.md (1)
+53: [] Sources, licences, identifiers, peer review: the fix fetched no page, relies on no licence, adds no identifier
+=== docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md (3)
+469D: [] proteins are distributed by the GOA project at EBI; I did not find a separate licence statement for QuickGO's
+481: [] 2018 and Simcikova 2019, and is empty for the others; I did not verify any article's licence at its publisher,
+701: [] Also corrected, not in the check: the CSV's licence column pointed to "record section 8" for the licences, which are
+=== docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_rows.csv (43)
+2D: [10.1016/j.ygeno.2003.08.019 PMID:15213228 PMID:15847605 PMID:19797320 PMID:21521691 PMID:24744226] Q8WWR8,NEU4,2.0.1;2.1.1,3.2.1.18,3.2,3.2,,not given,4-methylumbelliferyl-N-acetylneuraminate (4MU-NeuAc),hydrolysis,"human, recombinant in COS7 cells",measured optimum,[Isoform 1] Cell membrane; [Isoform 1] Endoplasmic reticulum membrane; [Isoform 1] Microsome
+3D: [10.1006/bbrc.1999.1802 PMID:16600643 PMID:17170110] Q12794,HYAL1,2.0.1;2.1.1,3.2.1.35,3.5,4.0,,not given,hyaluronan,hydrolysis,"human, recombinant (insect cells)",measured optimum,Secreted; Lysosome,,no subcellular data,"HPA has no data. GOA and abstracts. Secreted: three papers per GOA (PMID 17170110, 21695196
+4D: [PMID:16600643 PMID:17170110] Q12794,HYAL1,2.0.1;2.1.1,3.2.1.35,4.5,4.5,,not given,hyaluronan,hydrolysis,"human, recombinant wild type",measured optimum,Secreted; Lysosome,,no subcellular data,"HPA has no data. GOA and abstracts. Secreted: three papers per GOA (PMID 17170110, 21695196, 922
+5D: [10.1002/pro.235 10.1074/jbc.m508930200] Q9Y2E5,MAN2B2,2.0.1;2.1.1,3.2.1.24,4.0,4.0,,not given,not stated in the comment,hydrolysis,"human, recombinant",measured optimum,Secreted,,no subcellular data,"HPA has no data. SINGLE-SOURCE: one primary paper (Park 2005, PMID 16115860), read two ways in GOA: 
+6D: [10.1074/jbc.m102818200] Q9NUN7,ACER3,2.0.1;2.1.1,3.5.1.-; 3.5.1.23,9.5,9.5,,not given,phytoceramide,hydrolysis,"human, recombinant",measured optimum,Endoplasmic reticulum membrane; Golgi apparatus membrane,,no subcellular data,"HPA has no data. SINGLE-SOURCE: one primary paper (Mao 2
+7D: [10.1007/pl00007827 10.1074/jbc.271.45.28348 10.2741/4478] O00754,MAN2B1,2.0.1;2.1.1,3.2.1.24,4.5,4.5,,"range 4.3-6 given without percentages (BRENDA pH Range, literature 135964)",not stated,hydrolysis,"human, recombinant (Pichia)",measured optimum,Lysosome lumen; Secreted,,"main: Nucleoplasm, Vesicles (reliability Ap
+8D: [10.1194/jlr.m084012 PMID:14973367 PMID:30830753] Q8NCC3,PLA2G15,2.0.1;2.1.1,2.3.1.-; 3.1.1.32; 3.1.1.4; 3.1.1.5,4.0,4.5,,"not given as a fraction (the pH profile is the paper's Fig. 3, not digitised). What the text says near pH 7.4, form by form (corrected after the check of 8 Dec 2026): wild type on dioleoy
+9D: [10.1074/jbc.m011084200] Q9BY32,ITPA,2.0.1;2.1.1,3.6.1.66,10.0,10.0,,not given,"ITP, dITP, XTP",hydrolysis,"human, recombinant",measured optimum,Cytoplasm,,"main: Nucleoplasm, Cytosol (reliability Supported)",HPA (the column to the left),cx3;ex1,cx3;ex1,"Lin et al. 2001, J Biol Chem, 
+10D: [10.1074/jbc.m809457200] P15289,ARSA,2.0.1;2.1.1,3.1.6.8,4.3,4.3,0.6,"half-maximal range 3.75-4.75 (BRENDA pH Range comment: ""less than half-maximum at pH values below pH 3.75 and above pH 4.75""); w = (1.0/2)/0.8326",cerebroside sulfate (sulfatide) with saposin B,hydrolysis,"human, 
+11Dc: [10.1002/pro.235 10.1006/bbrc.1999.1802 10.1007/pl00007827 10.1016/j.ygeno.2003.08.019 10.1074/jbc.271.45.28348 10.1074/jbc.m011084200 10.1074/jbc.m102818200 10.1074/jbc.m508930200 10.1074/jbc.m809457200 10.1194/jlr.m084012 10.2741/4478 PMID:14973367 PMID:15213228 PMID:15847605 PMID:16600643 PMID:17170110 PMID:19797320 PMID:21521691 PMID:24744226 PMID:30830753] P15289,ARSA,2.0.1;2.1.1,3.1.6.8,4.5,4.5,0.39,"BRENDA pH Range comment ""pH 4, pH 5: circa 20% of activity maximum""; w = 0.5/sqrt(ln 5)",cerebroside sulfate,hydrolysis,"human, cultured fibroblasts",measured optimum,Endoplasmic reticulum,Lysosome {305},"main: G
+12Dc: [10.1002/pro.235 10.1006/bbrc.1999.1802 10.1007/pl00007827 10.1016/j.ygeno.2003.08.019 10.1074/jbc.271.45.28348 10.1074/jbc.m011084200 10.1074/jbc.m102818200 10.1074/jbc.m508930200 10.1074/jbc.m809457200 10.1194/jlr.m084012 10.2741/4478 PMID:14973367 PMID:15213228 PMID:15847605 PMID:16600643 PMID:17170110 PMID:19797320 PMID:21521691 PMID:24744226 PMID:30830753] 72,rows above,3,"UniProtKB CC BY 4.0 (flat-file footer); BRENDA CC BY 4.0 (page footer, release 2026.1); HPA CC BY 4.0 (licence page); Euro
+13Dc: [10.1002/pro.235 10.1006/bbrc.1999.1802 10.1007/pl00007827 10.1016/j.ygeno.2003.08.019 10.1074/jbc.271.45.28348 10.1074/jbc.m011084200 10.1074/jbc.m102818200 10.1074/jbc.m508930200 10.1074/jbc.m809457200 10.1194/jlr.m084012 10.2741/4478 PMID:14973367 PMID:15213228 PMID:15847605 PMID:16600643 PMID:17170110 PMID:19797320 PMID:21521691 PMID:24744226 PMID:30830753] P15289,ARSA,2.0.1;2.1.1,3.1.6.8,5.2,5.3,,not given,4-nitrocatechol sulfate (5.3); 4-methylumbelliferyl sulfate (5.2),hydrolysis,"human, urine enzyme",measured optimum,Endoplasmic reticulum,Lysosome {305},"main: Golgi apparatus; additional: Cytosol, Mid piece (
+14D: [10.1002/(sici)1097-4547(20000101)59:1<32::aid-jnr5>3.0.co;2-a] P50897,PPT1,2.0.1;2.1.1,3.1.2.2; 3.1.2.22,4.0,4.0,,not given,palmitoylated P0 tetrapeptide RY(palmitoyl)CW,hydrolysis (depalmitoylation),human,measured optimum,Lysosome; Secreted; Golgi apparatus; Endoplasmic reticulum,,"main: Golgi apparatus, Vesicles (reliab
+15D: [10.1002/(sici)1097-4547(20000101)59:1<32::aid-jnr5>3.0.co;2-a] P50897,PPT1,2.0.1;2.1.1,3.1.2.2; 3.1.2.22,6.5,7.4,,not given,"palmitoyl-H-Ras (7); GAP-43, rhodopsin and G-alpha peptides (more efficient at 7.4 than at 4.0)",hydrolysis (depalmitoylation),as BRENDA files it under Homo sapiens (Verkruyse); human (Cho),measured
+16D: [10.1016/s0304-4165(96)00126-2 10.1080/14756360701425360] P51648,ALDH3A2,2.0.1;2.1.1,1.2.1.3; 1.2.1.94,9.8,9.8,,not given,aldehyde with NAD+ (substrate not named in the abstract),oxidation of the aldehyde,"human, liver microsomal enzyme",measured optimum,Microsome membrane,Endoplasmic reticulum membrane {305},"main: 
+17D: [10.3389/fmolb.2017.00088 PMID:17684499] P14920,DAO,2.0.1;2.1.1,1.4.3.3,9.5,10.0,,"not given as a fraction of maximal activity, but the legend of Figure 1 gives the FITTED CURVE'S DISSOCIATION CONSTANTS (added after the check of 8 Dec 2026): ""the value at pH 8.0 was reported as 100%. Data points wer
+18D: [10.1016/j.ijbiomac.2019.07.138 10.1111/j.1742-4658.2011.08368.x] Q8NFF5,FLAD1,2.0.1;2.1.1,2.7.7.2; 3.6.1.18; 3.6.1.22,6.5,7.5,,not given,FMN + ATP,FAD synthesis (forward),"human, recombinant isoform 2",measured optimum,"Nucleus; [Isoform 1] Mitochondrion matrix; [Isoform 2] Cytoplasm, cytosol",,"main: Plasma membrane, Cytos
+19D: [10.1074/jbc.270.19.11098 10.1074/jbc.m301936200 PMID:11451951 PMID:12764132] Q13510,ASAH1,2.0.1;2.1.1,3.5.1.-; 3.5.1.109; 3.5.1.23,3.8,4.3,,"range 3.5-4.6 given without percentages (BRENDA pH Range, literature 171992)",N-lauroylsphingosine,hydrolysis,"human, enzyme purified from urine",measured optimum,Lysosome; Secreted,[Isoform 2] Nu
+20D: [10.1074/jbc.m301936200 PMID:11451951 PMID:12764132] Q13510,ASAH1,2.0.1;2.1.1,3.5.1.-; 3.5.1.109; 3.5.1.23,5.5,6.0,,not given,sphingosine + lauric acid,ceramide synthesis (reverse),"human, recombinant",measured optimum,Lysosome; Secreted,[Isoform 2] Nucleus {305}; [Isoform 2] Cytoplasm {305},no subcellular data,
+21D: [10.1074/jbc.271.22.13077 10.1158/0008-5472.can-07-0156 PMID:16169100 PMID:8408020] Q05932,FPGS,2.0.1;2.1.1,6.3.2.17,9.4,9.6,,not given,folate + glutamate + ATP,ligation,"human, cytosolic isoform (isoform 2), recombinant",measured optimum,[Isoform 1] Mitochondrion inner membrane; [Isoform 1] Mitochondrion matrix; [Isoform 2] Cytoplasm,,no sub
+22D: [10.1074/jbc.271.22.13077 PMID:16169100 PMID:8408020] Q05932,FPGS,2.0.1;2.1.1,6.3.2.17,8.2,8.4,0.9,"BRENDA pH Range comment ""about 50% of maximal activity at pH 7.5 and 9""; w = (1.5/2)/0.8326",folate + glutamate + ATP,ligation,"human, liver enzyme",measured optimum,[Isoform 1] Mitochondrion inner membrane; [Iso
+23D: [10.1053/j.gastro.2007.06.005] Q9ULC5,ACSL5,2.0.1;2.1.1,6.2.1.15; 6.2.1.3,9.5,9.5,,not given,palmitic acid,ligation (acyl-CoA synthesis),"human, recombinant full-length (isoform 1)",measured optimum,Mitochondrion; Endoplasmic reticulum; Cell membrane,Mitochondrion outer membrane {250}; Endo
+24D: [10.1053/j.gastro.2007.06.005] Q9ULC5,ACSL5,2.0.1;2.1.1,6.2.1.15; 6.2.1.3,7.5,8.5,,not given,palmitic acid,ligation (acyl-CoA synthesis),"human, recombinant isoform 3",measured optimum,Mitochondrion; Endoplasmic reticulum; Cell membrane,Mitochondrion outer membrane {250}; Endoplasmic reticu
+25D: [10.1074/jbc.272.43.27456 PMID:10051407 PMID:12855696] Q9UMR5,PPT2,2.0.1;2.1.1,3.1.2.2,7.0,7.0,,not given,palmitoyl-CoA,hydrolysis,"human, recombinant",measured optimum,Lysosome,,"main: Golgi apparatus, Vesicles (reliability Approved)",HPA (the column to the left),xx2,xx2,"Soyombo and Hofmann 1997, J Biol Chem, PM
+26D: [10.1042/bj3130057] P09172,DBH,2.0.1;2.1.1,1.14.17.1,5.2,5.2,,not given,tyramine or dopamine with ascorbate (not named in the comment),hydroxylation,"human, recombinant",measured optimum,"[Soluble dopamine beta-hydroxylase] Cytoplasmic vesicle, secretory vesicle lumen; [Soluble d
+27D: [10.1111/j.0022-202x.2005.23761.x PMID:26741492 PMID:34800366] P41247,PNPLA4,2.0.1;2.1.1,3.1.1.3; 3.1.1.4,7.4,7.4,,not given,all-trans-retinyl hexadecanoate,hydrolysis,"human, recombinant",measured optimum,Mitochondrion,,no subcellular data,"HPA has no data. GOA: mitochondrion from Kohda 2016 (PMID 26741492, IDA; the abst
+28D: [10.1111/j.0022-202x.2005.23761.x PMID:26741492 PMID:34800366] P41247,PNPLA4,2.0.1;2.1.1,3.1.1.3; 3.1.1.4,5.8,5.8,,not given,retinol + hexadecanoyl-CoA,esterification,"human, recombinant",measured optimum,Mitochondrion,,no subcellular data,"HPA has no data. GOA: mitochondrion from Kohda 2016 (PMID 26741492, IDA; the abstr
+29D: [10.1042/bsr20190558*] P49189,ALDH9A1,2.0.1;2.1.1,1.2.1.19; 1.2.1.3; 1.2.1.46; 1.2.1.47,7.4,7.5,,not given,4-aminobutanal (gamma-aminobutyraldehyde),oxidation of the aldehyde,"human, liver isozyme E3 (Kurys); recombinant (Koncitikova)",measured optimum,Cytoplasm,"Cytoplasm, cytosol 
+30Dc: [10.1016/j.ijbiomac.2019.07.138 10.1042/bj3130057 10.1042/bsr20190558* 10.1053/j.gastro.2007.06.005 10.1074/jbc.270.19.11098 10.1074/jbc.271.22.13077 10.1074/jbc.272.43.27456 10.1074/jbc.m301936200 10.1111/j.0022-202x.2005.23761.x 10.1111/j.1742-4658.2011.08368.x 10.1158/0008-5472.can-07-0156 PMID:10051407 PMID:11451951 PMID:12764132 PMID:12855696 PMID:16169100 PMID:26741492 PMID:34800366 PMID:8408020] P49189,ALDH9A1,2.0.1;2.1.1,1.2.1.19; 1.2.1.3; 1.2.1.46; 1.2.1.47,9.4,9.5,,not given,propanal,oxidation of the aldehyde,"human, liver isozyme E3",measured optimum,Cytoplasm,"Cytoplasm, cytosol {250}",main: Cytosol (reliability Approved),HPA (the column to the l
+31D: [10.1074/jbc.273.48.32332 10.1074/jbc.m606646200 PMID:9822713] O00519,FAAH,2.0.1;2.1.1,3.1.1.-; 3.5.1.99,9.0,9.0,,not given,anandamide,hydrolysis,"human, brain enzyme (Maccarrone); recombinant (Wei)",measured optimum,"Endomembrane system; Cytoplasm, cytoskeleton",,main: Cytosol (reliability Approved),HPA (the column to th
+32D: [10.1021/bi00018a011 10.1038/s41598-019-47883-1*] P35557,GCK,2.0.1;2.1.1,2.7.1.1,6.0,8.0,,not given,glucose,phosphorylation,"human, recombinant",measured optimum (a plateau),Cytoplasm; Nucleus,Mitochondrion {250},main: Cytosol (reliability Supported),HPA (the column to the left),cx2,cx2,"Xu et al. 1995, Bioch
+33D: [10.1038/s41598-019-47883-1*] P35557,GCK,2.0.1;2.1.1,2.7.1.1,8.5,8.7,,not given,glucose,phosphorylation,"human, recombinant",measured optimum,Cytoplasm; Nucleus,Mitochondrion {250},main: Cytosol (reliability Supported),HPA (the column to the left),cx2,cx2,"Simcikova and Heneberg 2019, Sci 
+34D: [10.1016/s0021-9258(18)31480-7] P37059,HSD17B2,2.0.1;2.1.1,1.1.1.239; 1.1.1.62,9.0,9.0,,not given,"testosterone, estradiol",oxidation (NAD+),"human, recombinant",measured optimum,Endoplasmic reticulum membrane,,main: Endoplasmic reticulum (reliability Approved),HPA (the column to the left),c
+35D: [10.1016/s0021-9258(18)31480-7] the row above,1,"UniProtKB CC BY 4.0 (flat-file footer); BRENDA CC BY 4.0 (page footer, release 2026.1); HPA CC BY 4.0 (licence page); Europe PMC and PubMed abstracts quoted in short extracts, each article under its own terms (record secti
+36D: [10.1016/j.bbalip.2009.07.001] P53816,PLAAT3,2.0.1;2.1.1,2.3.1.-; 3.1.1.32; 3.1.1.4,9.0,9.0,,not given,phosphatidylcholine,hydrolysis (phospholipase A1/A2),"human, recombinant",measured optimum,Cytoplasm,"Cell membrane {250}; Cytoplasm, cytosol {250}; Cytoplasm, perinuclear region {250}; Pe
+37D: [10.1111/febs.13499] P07711,CTSL,2.0.1;2.1.1,3.4.22.15,5.5,6.0,,"range 4-7 given without percentages (BRENDA pH Range, literature 682723 and 647938)",benzyloxycarbonyl-Phe-Arg-4-methylcoumarin 7-amide,hydrolysis (peptide),"human, recombinant",measured optimum,[Isoform 2] Nucleus,"
+38Dc: [10.1016/j.bbalip.2009.07.001 10.1016/s0021-9258(18)31480-7 10.1021/bi00018a011 10.1038/s41598-019-47883-1* 10.1042/bj3130057 10.1042/bsr20190558* 10.1074/jbc.273.48.32332 10.1074/jbc.m606646200 10.1111/febs.13499 10.1111/j.0022-202x.2005.23761.x PMID:26741492 PMID:34800366 PMID:9822713] P07711,CTSL,2.0.1;2.1.1,3.4.22.15,4.5,5.5,0.96,"BRENDA pH Range comment ""pH 4.0: about 50% of maximal activity, pH 6.0: about 15% of maximal activity"", read around the middle of the optimum, 5.0: w = 1.20 on the acid side and 0.73 on the alkaline side; 0.96 
+39D: [10.1042/bj2520301] P07711,CTSL,2.0.1;2.1.1,3.4.22.15,3.5,3.5,,not given,glomerular basement membrane,hydrolysis (protein),"human, kidney enzyme",measured optimum,[Isoform 2] Nucleus,"Lysosome {250}; Apical cell membrane {250}; Cytoplasmic vesicle, secretory vesicle, chromaffin g
+40D: [10.1042/bj2610601] P13686,ACP5,2.0.1;2.1.1,3.1.3.2,5.5,5.7,,not given,"several (""for all substrates"", BRENDA comment)",hydrolysis,"human, osteoclastoma enzyme",measured optimum,Secreted,Lysosome {250},main: Cytosol (reliability Uncertain),HPA (the column to the left),cx1;ex1;l
+41D: [10.1042/bj1210299 10.1042/bj2850827 PMID:1497620 PMID:5117032 PMID:6791575 PMID:7998946] P16278,GLB1,2.0.1;2.1.1,3.2.1.23,4.2,4.2,,not given,4-methylumbelliferyl beta-galactoside (as usual for this assay; not stated on the row),hydrolysis,"human, leukocytes and fibroblasts",measured optimum,"[Isoform 1] Lysosome; [Isoform 2] Cytoplasm, perinuclear
+42D: [10.1016/s0021-9258(17)43635-0 10.1042/bj2010489 PMID:10679095] Q9UL01,DSE,2.0.1;2.1.1,5.1.3.19,5.6,5.6,,not given,5-3H-labelled chondroitin (release of the C-5 hydrogen),epimerisation,"SPECIES NOT CONFIRMED: ""Microsomes from cultured fibroblasts"" (abstract); BRENDA files the row under Homo sapiens, but PubMed indexes th
+43D: [10.1074/jbc.m604317200] rries Q7Z5Q5),1,"UniProtKB CC BY 4.0 (flat-file footer); BRENDA CC BY 4.0 (page footer, release 2026.1); HPA CC BY 4.0 (licence page); Europe PMC and PubMed abstracts quoted in short extracts, each article under its own terms (record sect
+44D: [10.1074/jbc.m308381200 PMID:10561456 PMID:26193330] Q9Y3R4,NEU2,2.0.1;2.1.1,3.2.1.18,5.6,5.6,0.78 to 2.10,two-point: the abstract gives activity at pH 7.0 as 4% (ganglioside GD1a) to 64% (alpha1-acid glycoprotein) of that at 5.6; w = 1.4/sqrt(ln(1/f)),"gangliosides, glycoproteins, 4MU-NeuAc",hydrolysis,"human, 
+=== docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.recheck.md (6)
+36D: [] 3b7296.html` (`arxiv.org/abs/2409.09951`) shows "Submitted on 16 Sep 2024", version 1 only, and links `http://arxiv.org/licenses/nonexclusive-distrib/1.0/` under the title "Rights to this article"; `fix_step/1991765e20793707.html` holds "I grant arXiv.org a pe
+79: [] **R1. The `_pages` folder also holds abstracts of works that are not open access, and the record's question to the
+82: [] and `record_check/a53513693b3b7296.html` carries Li and Janson's abstract, under the same non-exclusive licence for
+83: [] which the PDF was left out. Section 9 says "The works held as abstracts were not checked" for licence. Proposed
+85: [] that carry abstracts of works Europe PMC marks as not open access (`writing_step/pages_epmc/`, `assembling_step/`)
+86D: [] and the arXiv abstract page of Li and Janson, whose licences were not read; whether those are committed is for the
+=== docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.recheck.progress.md (2)
+8D: [] - Step 3 (E2/E8, Li and Janson): abs page a5351369 (arxiv.org/abs/2409.09951): "Submitted on 16 Sep 2024", [v1] only, licence link http://arxiv.org/licenses/nonexclusive-distrib/1.0/ under the title "Rights to this article". Licence page 1991765e in `fix_step/
+13c: [10.1042/bj1550061*]  records in `writing_step/pages_epmc/` and nine entries of `assembling_step/` carry abstracts of works Europe PMC marks not open access, and `record_check/a53513693b3b7296.ht
+=== docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.fix.progress.md (1)
+215: [] Butor, Loell, Talley, Jenkins. A field is not a licence sentence read as prose, so the recheck's statement
+=== docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.recheck.progress.md (3)
+15: [10.1016/j.jbior.2016.10.002* 10.1515/hsz-2015-0109*] 07:54:48 UTC: www.degruyter.com -> www.degruyterbrill.com, HTTP 202, 2,019 bytes, not read (as the record says). PubMed copyright record (connector): PMID 27771292 "Copyright © 2016 Elsevier Ltd. All rights reserved."; PMIDs 19385042
+24: [10.1016/0020-711x(70)90080-7*] fix_step/`: 33 files, byte-identical to the copy taken before round 2; ten Europe PMC core records with `abstractText`, licence field "cc by" x5 (Chan, Yoon 2022, SinhaRoy, Zaretckii, Schissel), "cc by-nc-nd" (Yoon 2021), none x4 (Butor, Loell, Talley, Je
+25c: [10.1016/0020-711x(70)90080-7*]  (saved copies only); nothing addressed to an AI assistant in the saved copies (the linkinghub redirect page carries a "tdm-reservation" meta tag, reported in the section).
+=== docs/records/2026-12/ph_optimum_predictors_2026-12-07.fix.progress.md (5)
+36D: [] details."; no LICENSE file at the top level; the only licence file in the tree is `baseline/EpHod/LICENSE`, the
+103D: [] December 2026)": the C-2 clause disputed in part (the Zenodo description's "Licensing" passage, with CC BY-NC-SA 4.0
+113D: [] whether a README statement without a licence file counts as a verified licence (Venus-DREAM), OpHReda's licence,
+139c: [10.1038/s42256-025-01026-6*] The only licence wording is the US Government's retained licence; no reuse licence. The headline is "a root mean
+197c: [10.1093/bib/bbag537* 10.1111/j.1462-2920.2005.00907.x] when marked); whether the OSTI manuscript text, which states no reuse licence, is committed with the pages folder;
+=== docs/records/2026-12/ph_optimum_records_1207_checks_2026-12-08.progress.md (8)
+41c: [10.1111/febs.16459*] (XML 4f70..), Lowe CC BY-NC-ND (S5_work/pages_A/485c0d3b0a68f936.txt; PubMed says All rights reserved), Talley
+42c: [10.1111/febs.16459*] "Copyright 2010 Wiley-Liss, Inc." no licence, Garcia-Moreno "Copyright ©2009 BioMed Central Ltd", Jenkins and Lu
+43c: [10.1111/febs.16459*] none given (PubMed copyright tool).
+47c: [10.1111/febs.16459*] - Next: record B (80 kB): read whole, its verify, run qsearch + bibcheck, licences, the listed unconfirmed items.
+66c: [10.1016/0020-711x(70 10.1101/2023.12.27.573457 PMID:20089856 PMID:8552676] (PMC via connector); Escoffier OUP, EPMC cc by; Coant "Copyright © 2016 Elsevier Ltd. All rights reserved.".
+81Dc: [10.1093/bib/bbag543*] README says MIT, no LICENSE file. zenodo.org/records/18405148 (S5_work/pages_C): CC BY 4.0 International.
+86Dc: [10.1093/bib/bbag543* 10.64898/2026.03.11.711222* 10.64898/2026.06.02.729708*] - Correction to step 4: Zenodo 18405148 lists three licences under Rights (CC BY 4.0 International, Apache 2.0, MIT); check file C-2 and C-8 wording fixed.
+114: [] the connector's copyright tool only (unverified as prose); Wieland unverified.
+=== docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.check.md (1)
+36: [] | Sources, licences, peer review | Read the record for any | It cites no paper, page or dataset and relies on no licence; nothing hand-curated. Nothing to verify. No permission request was made by the pass or by this check; no page addressed text to an assista
+=== docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.check.progress.md (1)
+6: [] - Read the record in full (sections 0-9, 52 kB). It cites no paper, web page or licence; its sources are the
+=== docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md (1)
+38: [] `fix_probe.json`), and the fix pass's `fix_check.py` (`fix_check.txt`). No paper or web page was read; no licence is
+=== docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.progress.md (2)
+112: [] - No web page or paper was read by this pass; no licence is relied on; no permission request was made.
+186: [] output). No web page, paper, licence or permission request was involved. Still on Fable (claude-fable-5-2).
+=== docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.recheck.md (2)
+110: [] - **Sources.** The record cites no paper, page, identifier or licence, and nothing hand-curated; there was nothing of
+188: [] - **Sources.** The record cites no paper, page, identifier or licence and nothing hand-curated; there was nothing of
+=== docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.recheck.progress.md (1)
+28: [] or go the other way in every set of seeds" (1.3, does-not-license 1) is false on fix_check.txt's own lines; section
+=== docs/records/2026-12/receptor_plasticity_design_2026-12-05.progress.md (1)
+195: [] reader's classing; Europe PMC lists the article as not open access, so its XML service may simply not serve it).
+=== docs/records/2026-12/schwarz_grunwald_2026-12-02.md (3)
+48: [] Licence: not established. Crossref's record carries no licence field and OpenAlex gives `license: null` with
+49: [] `oa_status: bronze` (free to read at the publisher, no stated licence). The file was not copied anywhere; quotations
+145: [] | Section 6: Schwarz 1978 "listed as open access" | OpenAlex: `oa_status: bronze`, `license: null` | Right as far as it goes; no licence is stated |
+=== docs/records/2026-12/ternary_labels_design_2026-12-04.md (1)
+399: [] access: no licence to redistribute text; a curated row would hold their numbers with a short quotation.
+=== docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.fix.progress.md (3)
+9c: [10.1016/s0140-6736(19] - Step 4 (B1). Supplement `mmc1.pdf` unpacked from the archive (146,385 bytes, 3 pages, SHA-256 b1ec196659f9da56..., MD5 eba2c25cf464f9fb3ecda76ff2a7ce86; the article XML's path for it carries `eba2c25cf464`; same SHA-256 as the check's copy). Copy placed at `
+11: [10.1001/archpsyc.1990.01810220051006 10.1176/ajp.145.3.306 10.1186/s40345-014-0014-9] - Step 6 (B2, minor 5, minor 4). According to PubMed (the connector, fetched now): Bourin et al. 2014 (PMID 25505693, doi 10.1186/s40345-014-0014-9, Int J Bipolar Disord 2:14): "randomized to add-on lithium (n = 173) or placebo (n = 183)", "a statistically sig
+16: [10.1016/j.biopsych.2023.04.004:] Crossref licence field for 10.1016/j.biopsych.2023.04.004: content-version "vor", URL "http://creativecommons.org/licenses/by/4.0/", start 2023-04-12; two Elsevier "tdm" entries beside it; assertion "© 2023 Society of Biological Psychiatry.". So McCutcheon 202
+=== docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.recheck.md (2)
+11: [] According to PubMed (the connector, 8 December 2026): ten records and one copyright record were fetched again for this
+23: [10.1016/j.biopsych.2023.04.004*] -6 | the article XML's permissions; `_pages/06157c6cd163a6ee.txt` (Crossref, re-hashed, `06157c6c...`); the connector's copyright record for PMID 37061079 ([10.1016/j.biopsych.2023.04.004](https://doi.org/10.1016/j.biopsych.2023.04.004)) | resolved: "© 2023 So
+=== docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.recheck.progress.md (4)
+8: [] - Step 4: `_pages/06157c6cd163a6ee.txt` (Crossref) re-hashed, matches. Licence array: two "tdm" entries (start 2023-10-01) and one "vor", URL http://creativecommons.org/licenses/by/4.0/, start 2023-04-12; assertion copyright "© 2023 Society of Biological Psych
+9: [] erences 12 = Huhn 2019, 13 = Zhu 2021 (prolactin); seven others from guidelines; no statement of an efficacy source; no licence statement. As R-1 says.
+12: [] - Step 8: G3 record (`treatment_data_precedent_and_sufficiency_2026-12-07.md`) read at sections 7.5, 10 and 11: Bourin 2014 "no second report", the registry's posted results "wait on question 5"; section 10's journal table and "kept and not cited alone"; quest
+13: [10.1001/archpsyc.1990.01810220051006 10.1002/wps.20977 10.1016/j.biopsych.2023.04.004* 10.1016/j.eclinm.2019.04.007 10.1016/s0140-6736(03 10.1016/s2215-0366(19 10.1038/nm0217-264d 10.1176/ajp.145.3.306 10.1186/s40345-014-0014-9 10.2147/ndt.s38390* 10.2147/ndt.s594893* PMID:35524614] - Step 9: According to PubMed (the connector, 8 December 2026, metadata tool, 10 records; copyright tool, 1 record). Bourin et al. 2014 (PMID 25505693, https://doi.org/10.1186/s40345-014-0014-9, Int J Bipolar Disord 2:14): "add-on lithium (n = 173) or placebo 
+=== docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.md (1)
+664: [] supporting statement); none carries an open licence that was read, and the Federal Register notice and the archive's
+=== docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.recheck.md (1)
+206: [] - **Licences and peer review.** The fix adds no dataset, no licence claim and no paper. The four new pages are U.S.
+=== docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.recheck.md (1)
+173c: [10.1186/s40345-014-0014-9] | Minor 6 / R-7, two more licence routes | yes, 9.3 | `_pages/f1fb494447a54d21.html` (hash matches its record): both quoted sentences are on the page, which is about FTP downloads and does not name posted results; the classic terms page requested through the s
+=== docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.check.md (3)
+20: [] | The licence relied on (Huhn et al. 2019) | saved Europe PMC XML and Crossref pages opened; PubMed copyright record re-read; the appendix PDF opened | the three sentences are on their pages; CC BY 4.0 holds for the article; the appendix states no terms (findi
+127: [] an Open Access article under the CC BY 4.0 license. Published by Elsevier Ltd.. All rights reserved.", and the same
+128: [] record's licence field reads "All rights reserved" with open access false. The recheck record says so; this record
+=== docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.check.progress.md (1)
+12: [] - Step 6. Licence of Huhn et al. 2019 (the one licence the record relies on). (a) Europe PMC article XML, saved by the recheck at docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08_pages/46c2b11f4913be5d.txt: "<license-p>This is an open access art
+=== docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.recheck.md (1)
+33: [10.1016/s0140-6736(19)31135-3*] | 9: the PubMed licence field | yes (C-9) | the connector's copyright tool for PMID 31303314, re-read: statement and licence field exactly as section 10 now quotes them ("All rights reserved", open access false); Crossref's saved record has `http://creativecom
+=== docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.recheck.progress.md (3)
+13c: [10.1016/j.biopsych.2023.04.004* 10.1016/j.jad.2009.12.028 10.1111/j.1399-5618.2009.00748.x 10.4088/jcp.25m15848] xt: PubMed connector for the two added works, McIntyre 2010, Pillinger 2019, Leucht 2003, the MEDLINE count, and Huhn's copyright record.
+15: [10.1016/s0140-6736(19)31135-3*] - Step 10 (PubMed copyright tool, PMID 31303314): statement "Copyright © 2019 The Author(s). Published by Elsevier Ltd. This is an Open Access article under the CC BY 4.0 license. Published by Elsevier Ltd.. All rights reserved."; license type "All rights rese
+20c: [10.1016/j.biopsych.2023.04.004* 10.1016/j.jad.2009.12.028 10.1016/s0140-6736(03 10.1016/s0140-6736(19)31135-3* 10.1016/s2215-0366(19 10.1111/j.1399-5618.2009.00748.x 10.4088/jcp.25m15848 PMID:12747876 PMID:20096936 PMID:31860457] dditions of edits_recheck*.py are in place, old text kept before each mark; its section 7 table carries the PubMed "All rights reserved" field. Bib drafts: 64 entries, 64 distinct PMIDs; the two added entries agree with PubMed and with the saved Europe PMC rec
+=== docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/opus_G3/pubmed/mccutcheon2023_fulltext_quotes.md (1)
+5c: [10.1016/j.biopsych.2023.04.004*] copyright record: "Copyright © 2023 Society of Biological Psychiatry. Published by Elsevier Inc. All rights reserved."
+=== docs/records/2026-12/two_point_bound_2026-12-02.md (4)
+419: [] - Licences were not established for any of the three files (Crossref gives none for Le Cam and Yu and a text-mining
+421: [] reads "All rights reserved". None is to be kept in the repository.
+430: [] - The three PDFs are not in the repository, their licences not being established (Tsybakov's copyright page reads
+431: [] "All rights reserved"); the SHA-256 of each is in the table of section 1 above and in its `docs/references.bib` note.
+=== docs/records/2026-12/v5_rebuild_research_2026-12-04.md (11)
+25D: [] - **Both files are HPA version 26.0, released 11 November 2026, and HPA's licence for that version is CC BY 4.0.
+27D: [] data page, which names the version and states no other term, with the zip holding no licence text).
+38: [] and I did not find it ruled in row 9.155. It does not change the licence; it does change what "the release" of the
+87: [] - The release notes state no change of licence or terms.
+98D: [] no licence for any file; its only licence text is the footer link "LICENCE & CITATION" to the page of 1.1.
+110D: [] The entry states no licence and no condition. The data are HPA's own sequencing of tissue-bank samples, not a
+125: [] followed by the link `rna_single_nuclei_cell_type.tsv.zip`. The entry states no licence and no condition, and, unlike
+136D: [] Neither file holds a licence text, a readme, a version string or a comment line. `www.proteinatlas.org/robots.txt`
+177D: [] > holds no licence text. The data are HPA's own ("samples from the Human Brain Tissue Bank (HBTB; Semmelweis
+203D: [] > (proteinatlas.org/humanproteome/brain/cell+type/data; sha256 first 16 4f57189d9c798f56) and the zip holds no licence
+219: [] The "Use" cell of row 25 says the release "cannot be read yet"; that is about the build and not about the licence, and
+=== docs/records/2026-12/v5_rebuild_research_2026-12-04.progress.md (4)
+20D: [] available in the Human Protein Atlas version 26.0." States no licence of its own (footer link only). Brain: "RNA gene expression
+28D: [] platform. ... The data is based on The Human Protein Atlas version 26.0 and Ensembl version 109." No licence term in the entry.
+41: [] dated 2026-10-25 16:19:44), first line a header, no licence text.
+49D: [] - `www.proteinatlas.org/humanproteome/brain/method`: sha256 4c1259d9...57e4. Names the Human Brain Tissue Bank; no licence term.
+=== docs/study_sheet.md (2)
+324: [10.1208/s12248-025-01035-8* 10.1208/s12248-026-01256-5*] | Open Zou et al. 2025, AAPS J, and its 2026 correction | not open access | the only paper covering this project's drug classes for Kp,uu,brain | [doi](https://doi.org/10.1208/s12248-025-01035-8), [correction](https://doi.org/10.1208/s12248-026-01256-5) |
+404: [] | Fenckova et al. 2019 "all rights reserved" | CC BY-NC-ND 4.0, read on the version of record | commit `77b87fa` |
+=== docs/data_sources.md [COVERED FILE] (3)
+10D: [] ce) and genes_to_disease.txt (disease clusters), which the evidence assembler reads when present | public | **HPO's own licence (not a Creative Commons licence), verified** 24 November 2026: "anyone can download the HPO and use the ontologies or other HPO file
+30D: [] | Human Protein Atlas, brain single-nucleus cluster types (proteinatlas.org/download/tsv/rna_single_nuclei_cluster_type.tsv.zip) | the brain cell classes of the cell-class weights and descriptors; since decision 9.76 also read by the base graph build (`--cell-
+31D: [] | Human Protein Atlas, brain single-nucleus clusters (proteinatlas.org/download/tsv/rna_single_nuclei_brain_cluster.tsv.zip) | read count and nCPM per gene in each of the 832 clusters behind HPA's 48 single-nucleus cluster types (the row above). Read on 3 and 
+=== docs/label_source_review.md [COVERED FILE] (32)
+554: [] ruling of 11 October: that is not an acceptable reason to leave a page unread, and a licence has to be verified. All
+555: [] twelve were requested again that morning, and each licence that had been left unverified was then read from the
+568D: [] | MGI copyright notice | read | licence verified (11.2) |
+569D: [] | `nsides.io` | read | the out-of-date statement is now quoted in section 3; no licence terms on the site (11.2) |
+1064: [] "no licence found" to "the stated terms require permission".**
+1074: [] - The journal is not in the publisher's open-archive programme, so **no post-embargo licence will attach** to a 2018
+1094: [] needs permission rather than that a licence was not found, and they carry the sentence that says so.
+2755Dc: [10.6084/m9.figshare.14847093.v1 10.6084/m9.figshare.14847099.v1] | `gene2phenotype_licence/ResponsibleHandoverView_commit_30dae72.vue` | https://github.com/EBI-G2P/gene2phenotype_web, `src/views/ResponsibleHandoverView.vue` at commit 30dae72; the script file the live site served (`index-DQD2xSP4.js`, SHA-256 beginning `f86c
+3360: [] 25 October 2026 through the PubMed service (metadata, copyright record and PubMed Central full text); no Kp,uu value
+3498D: [] - The record of decision 9.54 of 16 October said G2P's licence was "not yet verified". It had been verified on 11
+3515D: [] ns.md` (8 October) proposed Genebass for test 7, a module-level test, with "coverage of the items not verified" and its licence "not verified" | new as a label source; licence, items and agreement with the labels in 33.3 |
+3517D: [] ER read in section 11 (bulk data under a data access agreement; the downloads page refused); Gene2Phenotype in use, its licence verified in section 32, so the report's "The licence of the DD panel could not be verified" is behind this review | covered |
+3518D: [] | 5. MGI behavioural phenotypes | MGI's licence verified in section 11 ("MGI data and annotations are licensed under a Creative Commons Attribution 4.0 International License"); IMPC in use; MGI's literature-curated annotations not used | not weighed here |
+3519: [] | OFFSIDES and TWOSIDES, "Do not add them" | left out in sections 3, 6 and 11 (out of date; no licence stated for the data) | agrees |
+3663D: [] | MGI copyright and licensing | "MGI data and annotations are licensed under a Creative Commons Attribution 4.0 International License (CC-BY)." and "The Mammalian Phenotype (MP) Ontology, the Mouse Developmental Anatomy (EMAPA) Ontology, and the Mouse Adult An
+3683D: [] | ZFIN | "ZFIN data and data annotations are licensed under a Creative Commons Attribution 4.0 International License" | zfin.org/warranty.html |
+3698: [] al. 1997 has no abstract in the PubMed record, is `inEPMC: N` and `isOpenAccess: N` in Europe PMC, and
+3746c: [10.1146/annurev.pa.36.040196.002333*] rights reserved" read on p. 461, and the finding that bears on 9.97 is that the review covers seven of the graph's
+3763: [] **No text on any of the nine files was addressed to an AI assistant**, and no file carried a text-and-data-mining
+4032: [] is no PMC identifier and Europe PMC has the record as `inEPMC: N`, `isOpenAccess: N`, `hasPDF: N`. CONICET Digital,
+4227: [] the table cell is within it. **PubMed's own copyright record is wrong here** and was not used: it returns
+4322c: [PMID:34529832] 18347570, 17279063, 16550176, 15793590, 15082510), all `inEPMC: Y` but `isOpenAccess: N`. Three routes tried for
+4612D: [10.1146/annurev.pa.36.040196.002333*] > **Added 1 November 2026, from the Fable reading of the owner's supplied PDF of Sunahara, Dessauer and Gilman 1996** (PMID 8725398, doi:10.1146/annurev.pa.36.040196.002333, verified against PubMed and Crossref; `docs/label_source_review.md` section 40). **The
+4620: [10.1124/dmd.106.012294* PMID:15502009 PMID:15502010] **Added 8 November 2026, later: the files the owner supplied, read on Fable** (pinned with their digests in `data/raw/supplied_papers/`: Kern et al. 2026, Sato et al. 2021 supplementary table S2, Sóskuti et al. 2024 supplement, Kalvass et al. 2007, Doran et al
+4736D: [] Site." The authors' README (github.com/linnarsson-lab/adult-human-brain) names no data licence. The fetched files
+4798: [] to license". The product monographs are the sponsors' texts: FETZIMA's ends "(c) 2023 AbbVie. All Rights Reserved."
+4812: [] monographs. By the fetch tool's account the terms page does not itself mention the Open Government Licence. A
+4816D: [] **48.3 HPRA, MHRA, TGA.** None offers an open licence. HPRA: "You agree not to reproduce, duplicate, copy,
+4883D: [] The release notes state no change of licence or terms. `https://www.proteinatlas.org/about/download` (sha256
+4885D: [] available in the Human Protein Atlas version 26.0."; it states no licence for any file.
+4891D: [] The data is based on The Human Protein Atlas version 26.0 and Ensembl version 109." The entry states no licence and no
+4909D: [] member, with no archive or member comment, and neither file holds a licence text, a readme or a version string.
+=== docs/membrane_potential_constants.md [COVERED FILE] (3)
+239: [] service on 12 October 2026, not from a licence landing page.
+256: [] Attribution–Noncommercial–Share Alike–No Mirror Sites license for the first six months after the publication date
+567: [10.1016/j.cell.2007.02.041*] page. Europe PMC's core record for PMID 17448995 gives isOpenAccess N, inPMC N, "Subscription required".
+=== docs/records/2026-10/exposure_sources/hiemke2018_agnp.md [COVERED FILE] (6)
+20: [] open access, which means free to read at the publisher without an open licence), but the site's robots file turns
+27: [10.1055/s-0043-116492*] services/rest/search?query=DOI:"10.1055/s-0043-116492"&resultType=core&format=json` | curl (Europe PMC service) | 200. `isOpenAccess: N`, `inEPMC: N`, `inPMC: N`, `hasPDF: N`, `license: null`, no `pmcid`; the only full-text link is the DOI, "Subscription requi
+28: [10.1055/s-0043-116492*] earch result) | WebFetch | Read before the robots file had been looked at. It returned no article text, no links and no licence, only "© Georg Thieme Verlag KG Stuttgart · New York". Nothing from it was used. |
+38c: [10.1055/s-0043-116492* 10.1055/s-0043-116492&format=json 10.1055/s-0043-116492.pdf] nil.ch/notice/serval:BIB_4965E3E471A7` (search results) | WebFetch | Records only ("Open Access: Oui/Yes"), no file, no licence. |
+43c: [10.1055/s-0043-116492* 10.1055/s-0043-116492&format=json]  `https://freidok.uni-freiburg.de/data/175646` | shell script | 200, a record page built by script; no file link and no licence in the page source. Saved in `raw/other_repositories/`. |
+66: [] The article itself could not be opened, so whatever licence line it prints was not read.
+=== docs/records/2026-10/relation_timescale_ordering_2026-10-26.md [COVERED FILE] (5)
+267: [] with no open licence, the licence is the publisher's copyright and the quotation is a short citation of an abstract;
+298c: [10.1111/j.1471-4159.1990.tb08830.x* 10.3390/molecules28031267 PMID:2355214 PMID:36770933] according to previous studies." Licence: **CC BY 4.0, verified**: PMC record via the PubMed server's copyright tool,
+331c: [10.1038/s41467-018-03106-1 10.1073/pnas.83.13.4789* PMID:29449567 PMID:3014510] Licence: **CC BY 4.0, verified**: PMC record via the copyright tool, "license": "CC BY 4.0", statement "© The
+377c: [10.1002/jps.23235* 10.1371/journal.pcbi.1004137 PMID:22767378 PMID:25826753] verified**: PMC record via the copyright tool, "license": "CC BY 4.0", statement "© 2015 Sibille et al"; Europe PMC
+398c: [10.1007/bf02815097* 10.1371/journal.pcbi.1005847 PMID:29112954] 4.0, verified**: PMC record via the copyright tool, "license": "CC BY 4.0", statement "© 2017 Hatakeyama, Furusawa";
+=== docs/records/2026-11/endosomal_nhe_literature_2026-11-07.md [COVERED FILE] (1)
+297c: [10.3389/fncel.2014.00172] rights reserved or no licence metadata: Ouyang 2013 (Elsevier), Lee 2022 (OUP), Ilie 2019 (Elsevier),
+=== docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.check_round1.md [COVERED FILE] (1)
+186: [] - Transient: PubMed's copyright tool answered "Rate limit exceeded" three times and answered on the fourth; Europe
+=== docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.check_round1.progress.md [COVERED FILE] (2)
+6D: [10.1124/pr.110.002642*] R-264998 (GNB5>ADCY5) and SIGNOR-264996 (GNB5>ADCY1) carry the same sentence, PMID 21303898: as the answers say. SIGNOR licence sentence in c36883dd9ee6f933.html: present. Khanppnavar saved XML bca6bbbe0179503e.txt: "AC8 was inhibited by Gβ1γ2 subunits, consis
+14c: [10.1124/pr.110.002642*] - PubMed copyright tool: RATE_LIMIT_EXCEEDED three times so far; retry later.
+=== docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.check_round2.md [COVERED FILE] (3)
+90c: [10.1006/abio.1995.9965* 10.1006/bbrc.1995.2033] licence entries, both Elsevier text-mining licences ("tdm", from 1 November 1995), no open licence. PubMed's
+91: [10.1006/abio.1995.9965*] copyright tool has no statement for PMID 8600828. So the statement in the answer is true and only its pointer is
+158: [] - Sources read in this round and where: PubMed (connector) for the ten abstracts and fourteen copyright records
+=== docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md [COVERED FILE] (4)
+463c: [10.1016/s0021-9258(18 PMID:8416978] PubMed's copyright tool has no statement). The AC8 result
+894: [] text-mining licence dated at publication. A second index, read in the fix round: OpenAlex gives each of the four as
+898: [] records flag all four "isOpenAccess: N" and PubMed's copyright tool returns for Jiang et al. 2008 "Copyright © 2008,
+904: [] **What the tool says of its copies** (as the record quotes its description): "A paper that is not open access, is
+=== docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.check_round1.md [COVERED FILE] (2)
+118: [] of each source quoted, and CLAUDE.md ("A licence is verified") allows "unverified" only with the routes tried listed.
+136: [] second route not yet tried. The per-answer "licence not verified" tags and the `.bib` notes change with it.
+=== docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.md [COVERED FILE] (4)
+87: [] from (a) to (d). A "tdm" entry in Crossref is a text-mining licence and says nothing on reuse, so it is
+909: [] Sepulveda 2009 whole through the Consensus full-text tool; the copyright tool for 28 PMIDs; Crossref's records of 28
+931: [] deposited licence address where only those exist, and for eleven sources still unverified the routes tried and
+938: [] resolver served a page with no article. The per-answer tags now read "licence: head table", and the `.bib` notes
+=== docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md [COVERED FILE] (1)
+526: [] copies: "A paper that is not open access, is retracted, or whose copy in Consensus is not its open-access copy comes
+=== docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.progress.md [COVERED FILE] (2)
+91c: [10.1038/s41594-024-01263-0* 10.1073/pnas.0631825100* 10.1074/jbc.271.43.27161* 10.1074/jbc.m001535200*] (rebuild question), section 4 (licences), section 5 (refusals, AI-addressed text, not verified), bib drafts file.
+122c: [10.1046/j.1471-4159.1998.71041525.x*] licences, refusals/failures/AI-addressed text/not verified, eight questions for the owner). Remaining: a final check
+=== docs/records/2026-12/golgi_calcium_pair_2026-12-08.check.md [COVERED FILE] (1)
+86c: [10.1007/s002320010008 10.1083/jcb.145.2.279 PMID:10209024 PMID:11014862] anything entering the repository (short quotations only), so this is a matter of form.
+=== docs/records/2026-12/golgi_calcium_pair_2026-12-08.progress.md [COVERED FILE] (2)
+151c: [10.1007/s002320010008: 10.1016/j.ceca.2003.08.003: 10.1083/jcb.145.2.279:] - Zatti 2006 full text: Consensus get_full_text by DOI = "blocked: not open access, retracted, or no open-access
+166c: [10.1016/j.ceca.2004.04.007 10.1016/j.ceca.2005.07.003 10.1016/j.ceca.2006.03.002* PMID:14706285 PMID:15488597 PMID:16122795] - Consensus full text: blocked (not open access). No PMC id, so the PubMed full-text tool has nothing to ask for.
+=== docs/records/2026-12/hpa_cluster_type_classes_2026-12-03.md [COVERED FILE] (1)
+565D: [] **The licence of the per-cluster file**, which section 9 left unverified: HPA's licence page, read on 3 December 2026
+=== docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.md [COVERED FILE] (1)
+1118c: [10.1126/sciadv.add9742*] article: "distributed under the terms of the Creative Commons Attribution-NonCommercial license"): "Unlike SERCA,
+=== docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.progress.md [COVERED FILE] (1)
+89: [10.1126/sciadv.add9742*]  Adv (PMC9984183, full text via Europe PMC REST, saved pages/europepmc_fulltext/000f5017176423f4.txt after one timeout; licence sentence in article: "Creative Commons Attribution-NonCommercial license"): "Unlike SERCA, SPCA1 lacks another metal-binding pocket 
+=== docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.recheck.md [COVERED FILE] (1)
+44: [PMID:39552041] (`218edb5235bda38f.txt`, PMID 39552041, PMC11701636) has no sentence on the data's licence, as the record says.
+=== docs/records/2026-12/item37o_vesicle_lumen_ph_2026-12-06.md [COVERED FILE] (1)
+114: [] review Casey, Grinstein and Orlowski 2010; its docstring says the review was "Not open access; the values were read from
+=== docs/records/2026-12/mar11311_calcium_channels_2026-12-08.check.md [COVERED FILE] (1)
+89: [] 4. **Two licences the record leaves unverified can now be verified, and two can take their sentence.** Europe PMC's
+=== docs/records/2026-12/mar11311_calcium_channels_2026-12-08.check.progress.md [COVERED FILE] (1)
+14c: [10.1085/jgp.95.5.837* 10.3389/fncel.2015.00419] - PMC4622934 (Zheng 2015) 200, sha 1d6413a3...: "This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/)." So the record's "Licence unverified" for Zheng 2015 can now be verified: CC BY 4.0.
+=== docs/records/2026-12/mar11311_calcium_channels_2026-12-08.md [COVERED FILE] (2)
+84: [] ctor full-text tool; saved `pages/pubmed/fulltext_five_2026-12-08.json` | **CC BY 2.0**, as PubMed Central records it: "Copyright ©2011 Bordbar et al; licensee BioMed Central Ltd.", licence URL `https://creativecommons.org/licenses/by/2.0/` (connector copyrigh
+580c: [10.1038/nature25182*] is not a licence sentence. Park et al. 2025 and Zheng et al. 2015, unverified in the first version, are verified
+=== docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.check.md [COVERED FILE] (2)
+123c: [10.1523/jneurosci.1203-23.2023*] by-nc-sa" and dates it (six months after publication). It is still metadata and not a licence sentence on the article,
+124c: [10.1523/jneurosci.1203-23.2023*] so "not verified on a licence sentence" stays; the record can add the route and what it showed.
+=== docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.fix.progress.md [COVERED FILE] (3)
+50: [] of the same journal; core record gives isOpenAccess N). Full text stays unread; a later retry is open.
+55c: [10.1038/nn0602-856 PMID:11992118] inPMC N, isOpenAccess N, the one full-text link "Subscription required" at the DOI. So no open full text exists by
+61c: [10.1038/nn0602-856 PMID:11992118] Tremblay 2011 and Gautron 2001 each give pmcid none, isOpenAccess N, inEPMC N; the abstract of Salgado-Mozo 2023 in
+=== docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md [COVERED FILE] (4)
+33: [] PubMed connector's copyright tool returned no licence for this PMID, so the article's own statement is the
+128: [] `https://creativecommons.org/licenses/by/4.0/`. The PubMed connector's copyright tool also reports CC BY 4.0.
+257c: [10.1523/jneurosci.1203-23.2023*] agrees with Europe PMC's "cc by-nc-sa" and dates it. It is still metadata and not a licence sentence on the article,
+258c: [10.1523/jneurosci.1203-23.2023*] so "not verified on a licence sentence" stays. Quotation only; the PDF is saved as provenance and is not for redistribution. The address for the
+=== docs/records/2026-12/owner_question_sheet_2026-12-08.md [COVERED FILE] (10)
+1108: [] page was asked for ... this record lists no request for the other four pages"; the tool's description: "A paper that is not open access, is retracted, or whose copy in Consensus is not its open-access copy comes back blocked" (section 5, lines 518-528).
+1519D: [] read ...), a new derived table, and an addition to the row saying so. That is an engineering and record step, not a new licence question." Section 2.2 (lines 232-235): the width bounds come from "71 BRENDA rows over 25 EC numbers", and the draft line "does not
+1754: [] - OphPred (non-commercial licence, PolyForm Noncommercial 1.0.0)
+2531: [] > Whether figures under no-derivatives licences may be digitised. *Unchanged; already with the owner.*
+2798: [] nd bears on it: of 30 corrections the Opus check made, 14 held, 15 held with a change and 1 did not hold as worded; one licence it called unverified was verified, and one line it offered the owner did not hold.
+2896: [] - **What waits on it:** none stated; "No licence here is relied on for anything entering the repository" (l.497-498) (The v5 rebuild, as collected: not stated.)
+3053: [] - **Context:** "Thomas and Hoffman 1996, full text: not open by the routes tried on 8 December 2026" (Europe PMC not open access; Consensus blocked; ScienceDirect not asked again); "the subunits it used are known only as far as the abstract goes, which names n
+3747: [] manuscript or for text and data mining alone, some in force only from a later date), that "alone" would exempt a
+3749: [] of Crossref's licence entries was from memory and not checked against Crossref's documentation. The session proposed
+3757: [] licence as the version-of-record entry does, and only an entry for text and data mining does not.
+=== docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.md [COVERED FILE] (1)
+937c: [10.1016/j.jbc.2022.102290 10.1021/acs.biochem.2c00358* 10.1038/s41467-018-05261-x*] `S5_work/pages_A/485c0d3b0a68f936.txt`). PubMed's copyright record reads "Copyright © 2022 The Authors.
+=== docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.recheck.md [COVERED FILE] (2)
+256: [] - Identifiers, licences and peer review: the second fix added no PMID, DOI, PMC id, licence sentence or new source.
+309: [] quotation of an article, no licence sentence and no sentence of the owner's was added.
+=== docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.check.md [COVERED FILE] (1)
+106: [] **E1. Section 9, "Licences": the four works named unverified are now read as sentences.** Read today with
+=== docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.fix.progress.md [COVERED FILE] (1)
+65D: [] version is left in scratch because arXiv's non-exclusive licence grants no redistribution; the sidecar with its
+=== docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.md [COVERED FILE] (5)
+701Dc: [10.1016/j.coisb.2021.03.005* 10.1155/2008/597913* 10.52202/079017-3468* 10.7554/elife.49547*] check of this record). That licence's page reads "I grant arXiv.org a perpetual, non-exclusive license to distribute
+737: [] non-exclusive licence, and the two passages of Brocklehurst and Dixon as Consensus returned them). The section's
+741D: [] (`0ee61fb02369dc97.pdf`, 4,177,310 bytes), because arXiv's non-exclusive licence grants a right to distribute it to
+765D: [] | E1 | Four works named "unverified" in section 9's licences now have their licence read | Europe PMC's `fullTextXML` of PMC2000971, PMC2447884 and PMC6879303 and `arxiv.org/abs/2102.05100v2`, each fetched again with `experiments/read_public_page.py` (one tran
+772Dc: [10.1042/bj1550061* 10.52202/079017-3468*] en scratch folders, file by file as copied; the arXiv abstract page of 2409.09951 and arXiv's page of its non-exclusive licence, for the one PDF left out | The pages are copied beside the record, into `ph_optimum_identifiability_controls_2026-12-07_pages/`; se
+=== docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.check.md [COVERED FILE] (1)
+221: [] - **B8.** Two licences the report leaves unread as prose were read by the step on 8 December 2026 in Europe PMC's
+=== docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.md [COVERED FILE] (3)
+251: [] addition to the row saying so. That is an engineering and record step, not a new licence question.
+983: [10.1186/1741-7007-7-69*]  added. Note merged: the full text was read for the compartment-tracking record and the abstract for the other two; the licence sentence (CC BY 2.0), read on 8 December 2026 in the saved XML, replaces "CC BY per Europe PMC's licence field (not read as prose)" 
+991: [10.1021/acs.biochem.2c00358*] H}". In this draft: `pmcid` PMC9454093 added. Note merged: full text for the sibling record, abstract for this one; the licence sentence (CC BY 4.0), read on 8 December 2026 in the saved XML, replaces "CC BY per Europe PMC's licence field (not read as prose)" 
+=== docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.recheck.md [COVERED FILE] (2)
+187: [] two journals' review policy undetermined); licences are quoted or named unverified with routes; the excluded
+252c: [10.1016/0020-711x(70)90080-7*] records or, where none is saved, with the logs (S1). No quotation of a source was added in round 2. No licence
+=== docs/records/2026-12/ph_optimum_predictors_2026-12-07.check.md [COVERED FILE] (4)
+16: [] follow; C-2 (two licences that were unverified are now read), C-3 (a text the record says could not be saved is now
+53D: [] `optimalPh/README.md` "This project is available under the PolyForm Noncommercial license." (`e838ee4`).
+80: [] **C-2. Two code licences the record calls unverified were read on 8 December 2026.**
+92: [] repository holds no licence file; OpHReda's is **unverified**"), section 6 point 2 ("data licence not read" for
+=== docs/records/2026-12/ph_optimum_predictors_2026-12-07.md [COVERED FILE] (1)
+824D: [] | C-2 | Two code licences called unverified have been read; pHoptNN's data deposit lists three licences | The check's clones: `Seq2Topt` at `47536787` (LICENSE: "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007") and `Venus-DREAM` at `6ca05cf3` (README: "Thi
+=== docs/records/2026-12/ph_optimum_predictors_2026-12-07.recheck.md [COVERED FILE] (2)
+162: [] Status paragraph and sections 1.1, 7, 8 and 9 say the manuscript is saved, states no reuse licence, and leaves the
+175Dc: [10.1038/s42256-025-01026-6*] file list with one licence file; the Zenodo page's three licences under Rights and its "Licensing" passage; the
+=== docs/records/2026-12/ph_optimum_predictors_2026-12-07.recheck.progress.md [COVERED FILE] (2)
+20Dc: [10.1021/acs.jcim.6c01482*] "Testing" (A0A2Z5VGN0, Q97VS7), CC BY sentence: all present. Zenodo page: "Licensing" passage word for word as the
+121Dc: [10.1021/acs.jcim.4c02291* 10.1021/acs.jcim.6c01482* 10.1038/s42256-025-01026-6* 10.1093/bib/bbaf114* 10.1093/bib/bbag543*] comment; no field changed. Each addition tested on the saved files: Zenodo page (Rights: the three licences; the
+=== docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.check.md [COVERED FILE] (3)
+25c: [10.1001/archpsyc.1990.01810220051006 10.1002/brb3.2222* 10.1016/j.biopsych.2023.04.004* 10.1016/j.euroneuro.2025.07.011 10.1016/j.jad.2011.02.014 10.1016/j.psychres.2005.07.012 10.1016/s0140-6736(19 10.1038/nm.4246 10.1038/s41587-019-0397-3 10.1186/s40345-014-0014-9 10.1192/bjp.bp.108.057554 10.2147/ndt.s38390* 10.4088/jcp.14m09320 10.4088/jcp.v69n0812 PMID:8120152] | The licence (section 7) | the three saved pages re-hashed and read; the connector's copyright tool called again | hashes match the `.json` records; the licence sentence, the copyright statement, Crossref's `vor` entry (by/4.0, 2019-08-19) and the PubMed stat
+85c: [10.1016/j.bionps.2024.100117] PMC); the PubMed copyright record's field reads "All rights reserved". Nothing depends on it; the record can state
+92c: [10.1176/ajp.145.3.306] 6. **Section 5, last line**: "licence unverified" is in the critic's sections 2.1 and 5, not in the option D line of
+=== docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.md [COVERED FILE] (15)
+33: [] (the count of rows the readout can certainly score) and one does not hold (the licence) (section 5).
+51: [] the third, the PubMed statement, sits beside a licence field that reads "All rights reserved" (section 7). The critic's "licence unverified" does not hold.
+218: [] lues per compound cannot form test 3 rows (smallest one-sided p 1/6)"; domain rankings mostly re-rank overall efficacy; licence unverified; 23 of 32 listed, "all `already_admitted` True" | **holds with a change** | Critical values hold (0.366, 0.316). The 1/6 
+274: [] | K7 | Huhn: 21, 21, 28; critical value about 0.37 at 21; licence unverified | **holds with a change** | Counts and critical value hold. **The licence is verified** (section 7) |
+312: [] | "Huhn 2019 [...] licence is unverified" (its sections 2.1 and 5) | **does not hold**: verified on Fable on 4 December 2026 (`docs/records/2026-12/ternary_labels_design_2026-12-04.md`) and again here by two further routes (section 7) |
+319: [] weaker than G3 gave it") **holds**. What is struck is "licence unverified" where the critic has it, in its sections
+320: [] 2.1 and 5. **[corrected after the check of this record, R-8]** This had 'with "licence unverified" struck from its option D line'; the option D line of
+364c: [10.1016/s0140-6736(19] | PubMed copyright record (connector) | 8 December 2026 | statement: "Copyright © 2019 The Author(s). Published by Elsevier Ltd. This is an Open Access article under the CC BY 4.0 license. Published by Elsevier Ltd.. All rights reserved."; the tool's own `lice
+457: [] rights reserved", as section 7 says, and is not counted. McCutcheon 2023: the PubMed copyright record
+458: [] reads "Copyright © 2023 Society of Biological Psychiatry. Published by Elsevier Inc. All rights reserved."; it is
+459: [] quoted here in short extracts only and no data are taken from it; its licence in PMC was not verified by a second
+535: [] 8 December 2026) for the three abstracts and the copyright record named below.
+543c: [10.1016/j.bionps.2024.100117 10.1186/s40345-014-0014-9 PMID:35524614] | R-5 | minor 3 | the `<license>` tag without its `xmlns:xlink` attribute | the tag as it stands in the saved XML | `46c2b11f4913be5d.txt` | 7, first route |
+544: [10.1016/j.biopsych.2023.04.004*] | R-6 | minor 4 | McCutcheon 2023's licence "not verified by a second route" | CC BY 4.0 by two routes (the article XML's permissions; Crossref's version-of-record entry), against the PubMed field "All rights reserved"; nothing depends on it. The check's aside
+546c: [10.1001/archpsyc.1990.01810220051006 10.1016/j.bionps.2024.100117 10.1016/j.biopsych.2023.04.004* 10.1176/ajp.145.3.306 10.1186/s40345-014-0014-9 PMID:35524614] | R-8 | minor 6 | "licence unverified" struck from the critic's option D line | struck where the critic has it, its sections 2.1 and 5; the option D line of its combined verdict does not carry the phrase | `G3_check_opus_critic.md` in the G3 record's `opus_che
+=== docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.progress.md [COVERED FILE] (6)
+121: [] - PubMed copyright tool (connector): statement "Copyright © 2019 The Author(s). Published by Elsevier Ltd. This is an Open
+122: [] Access article under the CC BY 4.0 license. Published by Elsevier Ltd.. All rights reserved."; the tool's own
+123: [] `license.type` field says "All rights reserved" - that field is what the Opus critic read as a contradiction.
+132c: [10.1016/s0140-6736(19] "tdm" entries). SECOND ROUTE AGREES.
+157: [] study has made"; the critic's and precedent check's "Huhn licence unverified" (verified CC BY 4.0, three routes).
+332: [] All rights reserved."; license.type "All rights reserved", url null, is_open_access false. REAL.
+=== docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md [COVERED FILE] (3)
+148: [] | C-9 | The PubMed copyright statement given as a third route for the licence, without the same record's contrary field | stated: the record's licence field reads "All rights reserved"; the verification rests on the article XML and Crossref | 9 | the connector
+1001: [] license. Published by Elsevier Ltd.. All rights reserved.", and the same record's licence field reads "All rights
+1002: [] reserved", with open access false (the connector's copyright tool, re-read 8 December 2026). It is the publisher's
+=== docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.progress.md [COVERED FILE] (1)
+477: [] All rights reserved."; license.type "All rights reserved", url null, is_open_access false. REAL.
+=== docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/G3_check_opus_critic.md [COVERED FILE] (1)
+162: [] groupings judged mostly on side effects. It is **not shown** to license an efficacy claim about compounds from the
+=== docs/research_summary.md [COVERED FILE] (1)
+367D: [] | 2026-10-11 | An unanswered permission request is not a reason to leave a page unread, and a licence has to be verified (the user: "Unacceptable to withdraw due to lack of answered permission request. Please adjust the review"; then, on Gene2Phenotype, "No. Y

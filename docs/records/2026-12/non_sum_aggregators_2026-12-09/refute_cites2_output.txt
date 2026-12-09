@@ -1,0 +1,138 @@
+ok    row 7 SS:369
+ok    3.2 NI:25
+ok    1.2 row 7 NI:25
+MISS  3.1 heading PR:3153-3155: 'What this leaves owed' -> found starting near [3147, 3148, 3149]
+ok    3.1 PR:3153-3155
+ok    3.5 LRE:30-31
+ok    3.5 LRE:583-590 a
+ok    3.5 LRE:583-590 b
+ok    3.5 LRE:1667-1668
+ok    3.5 LRE:1754
+ok    3.5 RF:13
+ok    3.5 RF:20
+ok    4.3 RF:20
+ok    3.5 RF:42-43
+ok    4.4 RF:38-43
+ok    3.5 NTR:9-10
+ok    3.5 MP:14-15
+MISS  row 1 MCS:9: 'For an obligate complex it understates the loss' -> found starting near [6, 7, 8]
+MISS  row 5 MCS:17-19: "redundancy and not a conjunction, so the split's additive reading is r" -> found starting near [18, 19]
+ok    row 7b MCS:7
+MISS  C1 PR:2234-2235: 'The graph build writes `stoichiometric_coefficient` on its reaction ed' -> found starting near [2234, 2235]
+MISS  C2 PR:3144: 'Only stable roots enter a prediction, and several stable states combin' -> found starting near [3143, 3144]
+ok    C2 PR:4045-4046
+ok    C2 PR:4045
+ok    C2 PR:4129
+ok    C2 PR:4008-4009
+ok    2.1 SS:56
+ok    1.2 row 13 SS:56
+ok    2.1 PR:3308 (uncited in design)
+ok    2.2 SS:345
+ok    2.3 SS:368
+ok    3.2 OD:201 opt a
+ok    3.2 OD:201 reading
+ok    3.2 OD:201 review ii
+ok    3.2 OD:201 two-pass
+ok    3.2 OD:201 note 2
+ok    3.2 OD:201 note 3
+ok    3.2 OD:201 odd
+ok    3.2 OD:201 note3 list
+ok    3.2 OD:201 note3 per edge
+MISS  5.1 OD:201 replacement: "option (a)'s 'at the nodes whose mechanism saturates' would read 'on t" -> NOT IN FILE
+ok    5.1 OD:201 note 2 quote
+ok    3.2 OD:201 count
+MISS  3.2 OD:201 signed AND: "is 'better handled by a different control'" -> NOT IN FILE
+ok    3.2 OD:201 nonneg
+ok    3.2 LRE:180
+ok    3.2 OD:217 Q2
+ok    3.2 OD:217 C
+ok    3.2 OD:217 A
+ok    row 6 OD:217 costim
+ok    row 6 OD:217 four
+ok    C3 OD:217 option c
+ok    row 6 NI:31
+ok    C6 NI:31 is case 9
+ok    3.2 OD:232 g
+ok    3.2 OD:232 shunt
+ok    3.2 EQ:735-736
+ok    3.2 RR:81
+ok    3.2 OD:230
+ok    5.3 steady_state 45
+ok    5.3 CED:251
+ok    5.3 BPG:437-438 self-loops
+ok    5.3 LRE:1305-1307 sigmoid
+ok    5.3 LRE:1305-1307 max
+ok    5.4 test :28
+ok    5.4 test :25-27
+ok    5.1 PR:3121
+ok    5.1 PR:3159-3160
+ok    5.1 gen_amend:1
+ok    5.2 PR:3102
+ok    5.2 PR:3154-3155
+ok    5.6 SS:66
+ok    5.6 msc:20-25
+ok    2.2 LRE:127-128
+ok    2.2 PR:1341-1343
+ok    2.2 PR:3133-3134
+ok    1.2 row 10 LRE:1190
+ok    1.2 row 11 MP:232-233
+ok    C5 MP:494-495
+ok    row 12 LRE:102-103
+ok    row 15 LRE:1769
+ok    row 14 BCP:99-100
+ok    row 1 bed:194
+ok    row 1 BPG:209
+ok    row 1 BPG:14-15
+ok    row 1 LRE:56
+ok    row 2 BPG:227
+ok    row 2 LRE:54
+ok    row 2 LRE:128-129
+ok    row 3 BPG:208 reversible
+ok    row 3 LRE:132-134
+ok    row 3 LRE:129
+ok    row 6 BPG:311-312
+ok    row 11 MP:12
+ok    row 11 MP:14-15
+ok    row 12 PR:3300-3301
+ok    row - LRE:40
+MISS  row - LRE:34-35: 'receive the response but do not pass it on' -> found starting near [34, 35]
+ok    3.3 PR:2546
+ok    3.3 PR:2488
+ok    3.3 PR:3367
+ok    3.3 PR:3278
+ok    3.3 PR:3391
+ok    3.4 RR:28
+ok    3.4 RR:26
+ok    3.4 OD:201 tested
+ok    3.1 PR:4123-4124
+ok    3.1 PR:4129-4130
+ok    4.2 PR:4130
+ok    3.1 PR:4134-4135
+ok    3.1 PR:3160-3162
+ok    3.1 PR:4147-4148
+ok    3.1 PR:4159-4160
+ok    3.1 PR:4028-4030
+ok    3.1 PR:4042-4044
+ok    3.1 PR:4033-4034
+ok    3.1 PR:3132-3133
+ok    3.1 PR:3133-3134
+ok    3.1 PR:3134-3135
+ok    3.1 PR:3135-3136
+ok    3.1 PR:3139-3140
+ok    4.3 PR:4135
+ok    4.5 PR:4140
+ok    4.3 LRE:1722
+ok    4.3 LRE:1890
+ok    row 5 DEN:94
+ok    row 8 MDT:99
+ok    CED abbreviation
+ok    prior B3
+ok    prior O1
+ok    prior O3
+ok    prior section 0
+ok    CLAUDE.md pushing
+ok    CLAUDE.md pushing 2
+ok    CLAUDE.md long row
+ok    CLAUDE.md code
+
+136 checked, 8 not at the cited lines

@@ -1,0 +1,194 @@
+CHEMBL2093872 GABA-A receptor; anion channel | targets queried 10 + 34 | targets with data in a group 20 | drugs queried 62 | records 173 usable 169 dropped {'no nM value': 2, 'data_validity_comment': 2}
+   ALL    n=11 drugs, 41 groups; 0.62 (0.33-2.00); range 0.10-2.48 | lower-bound groups 6 | multi-assay-member groups 0 | radioligand-differs 3 | all-potential-duplicate 5
+   STRICT n=10 drugs, 35 groups; 0.42 (0.27-0.61); range 0.10-2.39
+   STRICT Ki/B n=6 drugs, 24 groups; 0.47 (0.30-1.34); range 0.22-2.39
+   STRICT project n=7 drugs, 29 groups; 0.33 (0.28-0.61); range 0.22-2.39
+       Ki B n=6 drugs, 24 groups; 0.47 (0.30-1.34); range 0.22-2.39
+       EC50 B n=5 drugs, 7 groups; 0.50 (0.30-0.57); range 0.10-0.84
+       Kd B n=4 drugs, 4 groups; 0.40 (0.19-0.60); range 0.18-0.60
+CHEMBL2331043 Sodium channel alpha subunit | targets queried 10 + 0 | targets with data in a group 9 | drugs queried 52 | records 79 usable 71 dropped {'data_validity_comment': 6, 'no nM value': 2}
+   ALL    n=6 drugs, 12 groups; 0.54 (0.32-0.80); range 0.07-0.87 | lower-bound groups 1 | multi-assay-member groups 3 | radioligand-differs 0 | all-potential-duplicate 0
+   STRICT n=4 drugs, 8 groups; 0.85 (0.70-0.92); range 0.31-1.06
+   STRICT Ki/B n=0
+   STRICT project n=2 drugs, 4 groups; 0.85 (0.84-0.86); range 0.82-0.87
+       IC50 B n=4 drugs, 8 groups; 0.85 (0.70-0.92); range 0.31-1.06
+CHEMBL2331075 D2-like dopamine receptor | targets queried 3 + 0 | targets with data in a group 3 | drugs queried 15 | records 535 usable 509 dropped {'no nM value': 24, 'mutant/chimera': 2}
+   ALL    n=13 drugs, 117 groups; 0.68 (0.47-1.28); range 0.07-2.18 | lower-bound groups 0 | multi-assay-member groups 17 | radioligand-differs 17 | all-potential-duplicate 16
+   STRICT n=12 drugs, 100 groups; 0.66 (0.46-1.13); range 0.07-2.18
+   STRICT Ki/B n=12 drugs, 75 groups; 0.60 (0.42-0.95); range 0.07-2.19
+   STRICT project n=12 drugs, 100 groups; 0.66 (0.46-1.13); range 0.07-2.18
+       Ki B n=12 drugs, 75 groups; 0.60 (0.42-0.95); range 0.07-2.19
+       Ki F n=1 drugs, 1 groups; 0.54 (0.54-0.54); range 0.54-0.54
+       IC50 B n=8 drugs, 12 groups; 0.42 (0.34-0.96); range 0.06-2.17
+       EC50 B n=2 drugs, 3 groups; 0.76 (0.45-1.08); range 0.13-1.40
+       EC50 F n=3 drugs, 8 groups; 1.00 (0.73-1.20); range 0.46-1.40
+CHEMBL2094253 Cyclooxygenase | targets queried 2 + 0 | targets with data in a group 2 | drugs queried 47 | records 526 usable 424 dropped {'data_validity_comment': 25, 'no nM value': 77}
+   ALL    n=19 drugs, 110 groups; 0.69 (0.34-0.93); range 0.00-1.43 | lower-bound groups 1 | multi-assay-member groups 13 | radioligand-differs 0 | all-potential-duplicate 22
+   STRICT n=18 drugs, 96 groups; 0.76 (0.28-0.97); range 0.00-1.43
+   STRICT Ki/B n=1 drugs, 1 groups; 0.08 (0.08-0.08); range 0.08-0.08
+   STRICT project n=7 drugs, 80 groups; 0.56 (0.34-0.97); range 0.00-1.11
+       Ki B n=1 drugs, 1 groups; 0.08 (0.08-0.08); range 0.08-0.08
+       IC50 B n=18 drugs, 92 groups; 0.76 (0.39-0.97); range 0.00-1.43
+       IC50 F n=2 drugs, 2 groups; 0.99 (0.92-1.05); range 0.86-1.11
+       Kd B n=1 drugs, 1 groups; 0.44 (0.44-0.44); range 0.44-0.44
+CHEMBL2095181 Opioid receptors; mu/kappa/delta | targets queried 3 + 0 | targets with data in a group 3 | drugs queried 10 | records 350 usable 329 dropped {'no nM value': 17, 'mutant/chimera': 1, 'data_validity_comment': 3}
+   ALL    n=7 drugs, 76 groups; 1.73 (1.52-1.89); range 1.20-2.00 | lower-bound groups 0 | multi-assay-member groups 2 | radioligand-differs 40 | all-potential-duplicate 19
+   STRICT n=6 drugs, 74 groups; 1.66 (1.48-1.81); range 1.20-2.00
+   STRICT Ki/B n=6 drugs, 53 groups; 1.66 (1.48-1.81); range 1.20-1.86
+   STRICT project n=5 drugs, 49 groups; 1.73 (1.59-1.83); range 1.44-2.00
+       Ki B n=6 drugs, 53 groups; 1.66 (1.48-1.81); range 1.20-1.86
+       Ki F n=1 drugs, 3 groups; 1.27 (1.27-1.27); range 1.27-1.27
+       IC50 B n=4 drugs, 6 groups; 2.04 (1.90-2.17); range 1.79-2.22
+       IC50 F n=2 drugs, 6 groups; 1.02 (1.02-1.02); range 1.02-1.02
+       EC50 F n=2 drugs, 5 groups; 0.49 (0.34-0.65); range 0.19-0.80
+       Kd F n=1 drugs, 1 groups; 1.50 (1.50-1.50); range 1.50-1.50
+CHEMBL2095229 Voltage-gated L-type calcium channel | targets queried 3 + 0 | targets with data in a group 0 | drugs queried 24 | records 30 usable 30 dropped {}
+   ALL    n=0 | lower-bound groups 0 | multi-assay-member groups 0 | radioligand-differs 0 | all-potential-duplicate 0
+   STRICT n=0
+   STRICT Ki/B n=0
+   STRICT project n=0
+CHEMBL2094124 Glutamate [NMDA] receptor | targets queried 6 + 6 | targets with data in a group 4 | drugs queried 20 | records 36 usable 36 dropped {}
+   ALL    n=2 drugs, 9 groups; 0.24 (0.15-0.34); range 0.05-0.44 | lower-bound groups 0 | multi-assay-member groups 2 | radioligand-differs 0 | all-potential-duplicate 0
+   STRICT n=2 drugs, 7 groups; 0.33 (0.20-0.46); range 0.06-0.60
+   STRICT Ki/B n=0
+   STRICT project n=2 drugs, 7 groups; 0.33 (0.20-0.46); range 0.06-0.60
+       IC50 B n=2 drugs, 6 groups; 0.33 (0.20-0.47); range 0.07-0.60
+       IC50 F n=1 drugs, 1 groups; 0.05 (0.05-0.05); range 0.05-0.05
+CHEMBL2095158 Adrenergic receptor alpha-2 | targets queried 3 + 0 | targets with data in a group 3 | drugs queried 17 | records 132 usable 121 dropped {'no nM value': 11}
+   ALL    n=11 drugs, 39 groups; 0.97 (0.64-1.19); range 0.23-1.58 | lower-bound groups 0 | multi-assay-member groups 1 | radioligand-differs 1 | all-potential-duplicate 2
+   STRICT n=11 drugs, 38 groups; 0.97 (0.54-1.19); range 0.23-1.58
+   STRICT Ki/B n=10 drugs, 21 groups; 0.85 (0.54-1.08); range 0.05-1.27
+   STRICT project n=4 drugs, 19 groups; 0.58 (0.37-0.96); range 0.23-1.58
+       Ki B n=10 drugs, 21 groups; 0.85 (0.54-1.08); range 0.05-1.27
+       IC50 B n=6 drugs, 6 groups; 0.68 (0.54-1.27); range 0.42-1.68
+       EC50 F n=6 drugs, 11 groups; 1.11 (0.99-1.35); range 0.22-1.96
+CHEMBL2111329 Adenosine receptor | targets queried 4 + 0 | targets with data in a group 4 | drugs queried 4 | records 217 usable 197 dropped {'no nM value': 17, 'mutant/chimera': 3}
+   ALL    n=3 drugs, 45 groups; 1.12 (0.81-1.45); range 0.50-1.77 | lower-bound groups 3 | multi-assay-member groups 5 | radioligand-differs 23 | all-potential-duplicate 23
+   STRICT n=3 drugs, 37 groups; 1.12 (0.78-1.45); range 0.43-1.77
+   STRICT Ki/B n=3 drugs, 25 groups; 0.46 (0.38-0.79); range 0.29-1.12
+   STRICT project n=2 drugs, 29 groups; 0.78 (0.60-0.95); range 0.43-1.12
+       Ki B n=3 drugs, 25 groups; 0.46 (0.38-0.79); range 0.29-1.12
+       Ki F n=2 drugs, 3 groups; 0.75 (0.57-0.94); range 0.39-1.12
+       IC50 B n=2 drugs, 2 groups; 0.15 (0.14-0.15); range 0.14-0.15
+       IC50 F n=1 drugs, 1 groups; 0.31 (0.31-0.31); range 0.31-0.31
+       EC50 F n=1 drugs, 5 groups; 1.92 (1.92-1.92); range 1.92-1.92
+       Kd B n=1 drugs, 1 groups; 1.63 (1.63-1.63); range 1.63-1.63
+CHEMBL2094268 Melatonin receptor | targets queried 2 + 0 | targets with data in a group 2 | drugs queried 5 | records 213 usable 209 dropped {'data_validity_comment': 2, 'mutant/chimera': 2}
+   ALL    n=3 drugs, 91 groups; 0.53 (0.38-0.62); range 0.23-0.71 | lower-bound groups 0 | multi-assay-member groups 2 | radioligand-differs 1 | all-potential-duplicate 35
+   STRICT n=3 drugs, 89 groups; 0.53 (0.38-0.62); range 0.23-0.71
+   STRICT Ki/B n=3 drugs, 66 groups; 0.30 (0.25-0.50); range 0.20-0.71
+   STRICT project n=3 drugs, 89 groups; 0.53 (0.38-0.62); range 0.23-0.71
+       Ki B n=3 drugs, 66 groups; 0.30 (0.25-0.50); range 0.20-0.71
+       IC50 B n=1 drugs, 3 groups; 0.42 (0.42-0.42); range 0.42-0.42
+       EC50 F n=2 drugs, 19 groups; 0.77 (0.71-0.83); range 0.65-0.89
+       Kd B n=1 drugs, 1 groups; 0.00 (0.00-0.00); range 0.00-0.00
+CHEMBL2093863 Phosphodiesterase 4 | targets queried 4 + 0 | targets with data in a group 4 | drugs queried 24 | records 320 usable 315 dropped {'data_validity_comment': 2, 'no nM value': 2, 'mutant/chimera': 1}
+   ALL    n=8 drugs, 52 groups; 0.27 (0.07-0.71); range 0.00-1.07 | lower-bound groups 1 | multi-assay-member groups 10 | radioligand-differs 0 | all-potential-duplicate 11
+   STRICT n=6 drugs, 41 groups; 0.43 (0.12-0.65); range 0.00-1.03
+   STRICT Ki/B n=0
+   STRICT project n=0
+       IC50 B n=6 drugs, 39 groups; 0.36 (0.12-0.62); range 0.00-1.03
+       IC50 F n=1 drugs, 1 groups; 0.65 (0.65-0.65); range 0.65-0.65
+       EC50 B n=1 drugs, 1 groups; 1.21 (1.21-1.21); range 1.21-1.21
+CHEMBL2094125 Phosphodiesterase 3 | targets queried 2 + 0 | targets with data in a group 0 | drugs queried 7 | records 0 usable 0 dropped {}
+   ALL    n=0 | lower-bound groups 0 | multi-assay-member groups 0 | radioligand-differs 0 | all-potential-duplicate 0
+   STRICT n=0
+   STRICT Ki/B n=0
+   STRICT project n=0
+CHEMBL2095205 Monoamine oxidase | targets queried 2 + 0 | targets with data in a group 2 | drugs queried 8 | records 303 usable 283 dropped {'data_validity_comment': 4, 'no nM value': 16}
+   ALL    n=4 drugs, 113 groups; 0.19 (0.14-0.48); range 0.06-1.29 | lower-bound groups 3 | multi-assay-member groups 2 | radioligand-differs 0 | all-potential-duplicate 67
+   STRICT n=4 drugs, 108 groups; 0.17 (0.14-0.46); range 0.06-1.28
+   STRICT Ki/B n=2 drugs, 2 groups; 0.76 (0.44-1.09); range 0.12-1.41
+   STRICT project n=2 drugs, 19 groups; 0.17 (0.17-0.18); range 0.17-0.18
+       Ki B n=2 drugs, 2 groups; 0.76 (0.44-1.09); range 0.12-1.41
+       IC50 B n=4 drugs, 105 groups; 0.19 (0.14-0.48); range 0.06-1.25
+CHEMBL2096905 Dopamine receptor | targets queried 5 + 0 | targets with data in a group 4 | drugs queried 4 | records 36 usable 32 dropped {'no nM value': 4}
+   ALL    n=3 drugs, 8 groups; 2.10 (1.33-2.36); range 0.55-2.62 | lower-bound groups 0 | multi-assay-member groups 0 | radioligand-differs 5 | all-potential-duplicate 0
+   STRICT n=3 drugs, 8 groups; 2.10 (1.33-2.36); range 0.55-2.62
+   STRICT Ki/B n=3 drugs, 6 groups; 1.94 (1.28-2.28); range 0.63-2.62
+   STRICT project n=3 drugs, 8 groups; 2.10 (1.33-2.36); range 0.55-2.62
+       Ki B n=3 drugs, 6 groups; 1.94 (1.28-2.28); range 0.63-2.62
+       IC50 B n=2 drugs, 2 groups; 1.29 (0.88-1.69); range 0.47-2.10
+CHEMBL2362995 Voltage-gated T-type calcium channel | targets queried 3 + 0 | targets with data in a group 3 | drugs queried 8 | records 51 usable 48 dropped {'data_validity_comment': 1, 'no nM value': 2}
+   ALL    n=3 drugs, 6 groups; 0.45 (0.32-0.64); range 0.18-0.83 | lower-bound groups 0 | multi-assay-member groups 2 | radioligand-differs 0 | all-potential-duplicate 1
+   STRICT n=3 drugs, 4 groups; 0.45 (0.38-0.64); range 0.31-0.83
+   STRICT Ki/B n=0
+   STRICT project n=0
+       IC50 B n=3 drugs, 4 groups; 0.45 (0.38-0.64); range 0.31-0.83
+CHEMBL2095233 Cholinesterases; ACHE & BCHE | targets queried 2 + 0 | targets with data in a group 2 | drugs queried 2 | records 486 usable 472 dropped {'no nM value': 13, 'data_validity_comment': 1}
+   ALL    n=2 drugs, 156 groups; 0.73 (0.72-0.75); range 0.71-0.76 | lower-bound groups 1 | multi-assay-member groups 3 | radioligand-differs 0 | all-potential-duplicate 85
+   STRICT n=2 drugs, 152 groups; 0.74 (0.72-0.75); range 0.71-0.77
+   STRICT Ki/B n=1 drugs, 6 groups; 0.71 (0.71-0.71); range 0.71-0.71
+   STRICT project n=1 drugs, 42 groups; 0.71 (0.71-0.71); range 0.71-0.71
+       Ki B n=1 drugs, 6 groups; 0.71 (0.71-0.71); range 0.71-0.71
+       IC50 B n=2 drugs, 146 groups; 0.75 (0.73-0.77); range 0.71-0.79
+CHEMBL2362996 Voltage-gated potassium channel | targets queried 23 + 4 | targets with data in a group 0 | drugs queried 5 | records 5 usable 2 dropped {'data_validity_comment': 3}
+   ALL    n=0 | lower-bound groups 0 | multi-assay-member groups 0 | radioligand-differs 0 | all-potential-duplicate 0
+   STRICT n=0
+   STRICT Ki/B n=0
+   STRICT project n=0
+CHEMBL2363032 Voltage-gated calcium channel | targets queried 13 + 6 | targets with data in a group 2 | drugs queried 9 | records 5 usable 5 dropped {}
+   ALL    n=1 drugs, 1 groups; 0.72 (0.72-0.72); range 0.72-0.72 | lower-bound groups 0 | multi-assay-member groups 0 | radioligand-differs 0 | all-potential-duplicate 0
+   STRICT n=1 drugs, 1 groups; 0.72 (0.72-0.72); range 0.72-0.72
+   STRICT Ki/B n=1 drugs, 1 groups; 0.72 (0.72-0.72); range 0.72-0.72
+   STRICT project n=1 drugs, 1 groups; 0.72 (0.72-0.72); range 0.72-0.72
+       Ki B n=1 drugs, 1 groups; 0.72 (0.72-0.72); range 0.72-0.72
+CHEMBL3307226 Orexin receptor | targets queried 2 + 0 | targets with data in a group 2 | drugs queried 5 | records 64 usable 64 dropped {}
+   ALL    n=4 drugs, 29 groups; 0.20 (0.18-0.38); range 0.17-0.90 | lower-bound groups 0 | multi-assay-member groups 1 | radioligand-differs 2 | all-potential-duplicate 9
+   STRICT n=4 drugs, 28 groups; 0.20 (0.18-0.38); range 0.16-0.90
+   STRICT Ki/B n=4 drugs, 12 groups; 0.15 (0.12-0.36); range 0.10-0.92
+   STRICT project n=2 drugs, 14 groups; 0.17 (0.16-0.18); range 0.16-0.18
+       Ki B n=4 drugs, 12 groups; 0.15 (0.12-0.36); range 0.10-0.92
+       IC50 B n=4 drugs, 11 groups; 0.14 (0.09-0.39); range 0.03-1.02
+       IC50 F n=3 drugs, 5 groups; 0.11 (0.05-0.16); range 0.00-0.21
+CHEMBL2094251 Adrenergic receptor alpha-1 | targets queried 3 + 0 | targets with data in a group 3 | drugs queried 15 | records 180 usable 178 dropped {'no nM value': 2}
+   ALL    n=6 drugs, 44 groups; 0.47 (0.39-0.86); range 0.32-1.02 | lower-bound groups 0 | multi-assay-member groups 5 | radioligand-differs 1 | all-potential-duplicate 10
+   STRICT n=6 drugs, 39 groups; 0.53 (0.41-0.86); range 0.33-1.02
+   STRICT Ki/B n=5 drugs, 34 groups; 0.50 (0.38-0.55); range 0.32-1.02
+   STRICT project n=1 drugs, 16 groups; 0.33 (0.33-0.33); range 0.33-0.33
+       Ki B n=5 drugs, 34 groups; 0.50 (0.38-0.55); range 0.32-1.02
+       IC50 F n=2 drugs, 3 groups; 0.58 (0.46-0.70); range 0.34-0.82
+       EC50 B n=2 drugs, 2 groups; 1.49 (1.23-1.75); range 0.97-2.01
+CHEMBL2094255 DNA topoisomerase II | targets queried 2 + 0 | targets with data in a group 2 | drugs queried 9 | records 33 usable 29 dropped {'data_validity_comment': 3, 'no nM value': 1}
+   ALL    n=2 drugs, 2 groups; 0.50 (0.30-0.70); range 0.10-0.90 | lower-bound groups 0 | multi-assay-member groups 0 | radioligand-differs 0 | all-potential-duplicate 0
+   STRICT n=2 drugs, 2 groups; 0.50 (0.30-0.70); range 0.10-0.90
+   STRICT Ki/B n=0
+   STRICT project n=1 drugs, 1 groups; 0.90 (0.90-0.90); range 0.90-0.90
+       IC50 B n=2 drugs, 2 groups; 0.50 (0.30-0.70); range 0.10-0.90
+CHEMBL2095169 Dopamine receptors; D2 & D3 | targets queried 2 + 0 | targets with data in a group 2 | drugs queried 2 | records 10 usable 10 dropped {}
+   ALL    n=1 drugs, 2 groups; 0.29 (0.29-0.29); range 0.29-0.29 | lower-bound groups 0 | multi-assay-member groups 0 | radioligand-differs 0 | all-potential-duplicate 0
+   STRICT n=1 drugs, 2 groups; 0.29 (0.29-0.29); range 0.29-0.29
+   STRICT Ki/B n=1 drugs, 2 groups; 0.29 (0.29-0.29); range 0.29-0.29
+   STRICT project n=1 drugs, 2 groups; 0.29 (0.29-0.29); range 0.29-0.29
+       Ki B n=1 drugs, 2 groups; 0.29 (0.29-0.29); range 0.29-0.29
+CHEMBL2095203 Adrenergic receptor alpha | targets queried 6 + 0 | targets with data in a group 6 | drugs queried 13 | records 76 usable 76 dropped {}
+   ALL    n=4 drugs, 14 groups; 1.25 (0.93-1.59); range 0.46-2.09 | lower-bound groups 0 | multi-assay-member groups 0 | radioligand-differs 0 | all-potential-duplicate 0
+   STRICT n=4 drugs, 14 groups; 1.25 (0.93-1.59); range 0.46-2.09
+   STRICT Ki/B n=4 drugs, 9 groups; 1.23 (0.85-1.66); range 0.46-2.21
+   STRICT project n=1 drugs, 2 groups; 1.42 (1.42-1.42); range 1.42-1.42
+       Ki B n=4 drugs, 9 groups; 1.23 (0.85-1.66); range 0.46-2.21
+       IC50 B n=3 drugs, 4 groups; 1.36 (1.26-1.73); range 1.16-2.09
+       EC50 F n=1 drugs, 1 groups; 0.79 (0.79-0.79); range 0.79-0.79
+CHEMBL2096670 Glutamate receptor ionotropic AMPA | targets queried 4 + 3 | targets with data in a group 4 | drugs queried 14 | records 18 usable 18 dropped {}
+   ALL    n=1 drugs, 2 groups; 1.19 (1.19-1.19); range 1.19-1.19 | lower-bound groups 0 | multi-assay-member groups 0 | radioligand-differs 0 | all-potential-duplicate 1
+   STRICT n=1 drugs, 2 groups; 1.19 (1.19-1.19); range 1.19-1.19
+   STRICT Ki/B n=1 drugs, 2 groups; 1.19 (1.19-1.19); range 1.19-1.19
+   STRICT project n=0
+       Ki B n=1 drugs, 2 groups; 1.19 (1.19-1.19); range 1.19-1.19
+CHEMBL2096904 Serotonin (5-HT) receptor | targets queried 14 + 3 | targets with data in a group 3 | drugs queried 3 | records 13 usable 5 dropped {'no nM value': 8}
+   ALL    n=1 drugs, 1 groups; 1.40 (1.40-1.40); range 1.40-1.40 | lower-bound groups 0 | multi-assay-member groups 0 | radioligand-differs 1 | all-potential-duplicate 0
+   STRICT n=1 drugs, 1 groups; 1.40 (1.40-1.40); range 1.40-1.40
+   STRICT Ki/B n=1 drugs, 1 groups; 1.40 (1.40-1.40); range 1.40-1.40
+   STRICT project n=1 drugs, 1 groups; 1.40 (1.40-1.40); range 1.40-1.40
+       Ki B n=1 drugs, 1 groups; 1.40 (1.40-1.40); range 1.40-1.40
+CHEMBL2109244 GABA-A receptor; agonist GABA site | targets queried 9 + 11 | targets with data in a group 0 | drugs queried 1 | records 0 usable 0 dropped {}
+   ALL    n=0 | lower-bound groups 0 | multi-assay-member groups 0 | radioligand-differs 0 | all-potential-duplicate 0
+   STRICT n=0
+   STRICT Ki/B n=0
+   STRICT project n=0
+CHEMBL2363063 KCNQ (Kv7) potassium channel | targets queried 5 + 4 | targets with data in a group 5 | drugs queried 1 | records 17 usable 17 dropped {}
+   ALL    n=1 drugs, 4 groups; 0.31 (0.31-0.31); range 0.31-0.31 | lower-bound groups 0 | multi-assay-member groups 0 | radioligand-differs 0 | all-potential-duplicate 0
+   STRICT n=1 drugs, 4 groups; 0.31 (0.31-0.31); range 0.31-0.31
+   STRICT Ki/B n=0
+   STRICT project n=1 drugs, 4 groups; 0.31 (0.31-0.31); range 0.31-0.31
+       EC50 B n=1 drugs, 3 groups; 0.23 (0.23-0.23); range 0.23-0.23

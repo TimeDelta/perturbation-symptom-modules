@@ -1,0 +1,14 @@
+== D1 positive two-edge loop, MM edges (concave on x>-1) with edge gain a: h = a*mm(a*mm(h))
+a=0.9: loop slope at rest 0.456; roots in (-1, 50): [0.0]
+a=1.2: loop slope at rest 0.810; roots in (-1, 50): [-0.4, 0.0]
+a=1.5: loop slope at rest 1.266; roots in (-1, 50): [0.0, 0.5]
+   at the floor: mm(-1)=-1 for any e, so with a=1 the floor h=-1 is itself a steady state of the loop: -1.0
+== D2 the stand-in's steepest slope lies above rest when H>1: x* = ln(H)/n, slope there n(1+H)/4
+H=0.5, n=1.0: argmax slope -0.6932 (ln H / n = -0.6931), max slope 0.3750, slope at rest 0.3333
+H=1.0, n=1.0: argmax slope +0.0000 (ln H / n = +0.0000), max slope 0.5000, slope at rest 0.5000
+H=3.0, n=1.0: argmax slope +1.0986 (ln H / n = +1.0986), max slope 1.0000, slope at rest 0.7500
+== D3 MM slope is largest at the floor: f'(x)=e/(1+(1-e)x)^2, f'(-1)=1/e
+e=0.75: f'(0)=0.75, f'(-1)=1.333, ratio 1.8
+e=0.067: f'(0)=0.067, f'(-1)=14.925, ratio 222.8
+== D4 node-level map with 1 input vs edge-level, sequence of complete losses along a chain of 3 single-input nodes
+after 3 steps from -1: node-level stand-in -0.2464; MM edges -1.0000

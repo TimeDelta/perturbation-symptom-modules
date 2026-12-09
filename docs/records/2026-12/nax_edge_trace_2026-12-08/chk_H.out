@@ -1,0 +1,61 @@
+carriers applied: False | entries 282199
+VM_c entering entries: 60 relations {'driving_force': 60} sum w 701.9798
+extracellular pools among VM_c sources: []
+Na c -> VM_c: -1.0 1.3062 normalised -0.001861
+Na c in-entries: 369 {'changes_ion_pool': 338, 'product_of': 28, 'depletes_substrate': 3}
+Nax -> Na c entry: [['product_of', 1.0, 1.0, 0.002710027154535055]]
+Na c out-entries: [('VM_c', 'driving_force', -1.0), ('RCT_432162', 'activates', 1.0), ('RCT_8949703', 'substrate_of', 1.0), ('RCT_2872498', 'substrate_of', 1.0), ('RCT_936897', 'substrate_of', 1.0)]
+Nax in: [('NEURON_MAM02519e', 'substrate_of'), ('GENE:SCN7A', 'catalyzed_by')] Nax out: [('NEURON_MAM02519c', 'product_of', 1.0), ('NEURON_MAM02519e', 'depletes_substrate', -1.0)]
+SCN7A out: [('MAR_NAX_SODIUM', 'catalyzed_by')]
+Na e -> VM_c? False | Na e out-entries {'substrate_of': 28} in 367
+paths of 3 edges: 1, positive 0, negative 1, sum normalised -2.521e-06, sum positive +0.000e+00
+   raw -1.3062 norm -2.521e-06 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -product_of-> > NEURON_MAM02519c -driving_force->
+paths of 4 edges: 16, positive 0, negative 16, sum normalised -2.079e-04, sum positive +0.000e+00
+   raw -19.1936 norm -1.863e-05 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > MAR_SODIUM_LEAK -driving_force->
+   raw -19.0854 norm -1.852e-05 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_3295580 -driving_force->
+   raw -18.9090 norm -1.835e-05 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_399711 -driving_force->
+   raw -18.9090 norm -1.835e-05 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_420980 -driving_force->
+   raw -18.9090 norm -1.835e-05 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_451310 -driving_force->
+   raw -18.7961 norm -1.824e-05 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_622325 -driving_force->
+   raw -24.5597 norm -1.589e-05 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_2672334 -driving_force->
+   raw -19.1936 norm -1.242e-05 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_2730664 -driving_force->
+   raw -18.9544 norm -1.226e-05 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -driving_force->
+   raw -18.9544 norm -1.226e-05 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_9648983 -driving_force->
+   raw -18.9090 norm -1.223e-05 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_438037 -driving_force->
+   raw -24.5597 norm -9.533e-06 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_2671885 -driving_force->
+   raw -24.5597 norm -9.533e-06 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > MAR_ENAC_SODIUM -driving_force->
+   raw -17.0561 norm -4.729e-06 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > MAR_HCN_CURRENT -driving_force->
+   raw -19.0854 norm -4.630e-06 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > MAR_P2X_CATION_ENTRY -driving_force->
+   raw -22.7667 norm -4.017e-06 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > MAR_NAV_SODIUM -driving_force->
+paths of 5 edges: 40, positive 30, negative 10, sum normalised -2.023e-08, sum positive +6.922e-08
+paths of 6 edges: 191, positive 126, negative 65, sum normalised +2.771e-06, sum positive +6.645e-06
+   raw +19.0854 norm +2.154e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -product_of-> > NEURON_MAM02519c -activates-> > RCT_432162 -product_of-> > RCTE_9614253 -catalyzed_by-> > RCT_432164 -driving_force->
+   raw -14.3243 norm -1.324e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -depletes_substrate-> > NEURON_MAM02200e -substrate_of-> > RCT_1296046 -driving_force->
+   raw -14.3243 norm -1.324e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_9648983 -depletes_substrate-> > NEURON_MAM02200e -substrate_of-> > RCT_1296046 -driving_force->
+   raw -14.3243 norm -1.324e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_426086 -depletes_substrate-> > NEURON_MAM02200e -substrate_of-> > RCT_1296046 -driving_force->
+   raw +18.9544 norm +1.168e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -depletes_substrate-> > NEURON_MAM02200e -substrate_of-> > RCT_9648983 -driving_force->
+   raw +18.9544 norm +1.168e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_9648983 -depletes_substrate-> > NEURON_MAM02200e -substrate_of-> > RCT_975311 -driving_force->
+   raw +18.9544 norm +1.168e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_426086 -depletes_substrate-> > NEURON_MAM02200e -substrate_of-> > RCT_975311 -driving_force->
+   raw +18.9544 norm +1.168e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_426086 -depletes_substrate-> > NEURON_MAM02200e -substrate_of-> > RCT_9648983 -driving_force->
+   raw +19.1936 norm +1.119e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -product_of-> > NEURON_MAM01413c -inhibits-> > RCT_2730664 -driving_force->
+   raw +19.1936 norm +1.119e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_9648983 -product_of-> > NEURON_MAM01413c -inhibits-> > RCT_2730664 -driving_force->
+   raw -19.1936 norm -1.113e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -product_of-> > NEURON_MAM02519c -substrate_of-> > RCT_8949703 -product_of-> > NEURON_MAM01413c -inhibits-> > RCT_2730664 -driving_force->
+   raw +14.3243 norm +1.078e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -product_of-> > NEURON_MAM02200c -substrate_of-> > RCT_1299338 -driving_force->
+   raw +14.3243 norm +1.078e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -product_of-> > NEURON_MAM02200c -substrate_of-> > RCT_1296039 -driving_force->
+   raw +14.3243 norm +1.078e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -product_of-> > NEURON_MAM02200c -substrate_of-> > RCT_1296348 -driving_force->
+   raw +14.3243 norm +1.078e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -product_of-> > NEURON_MAM02200c -substrate_of-> > RCT_1299318 -driving_force->
+   raw +14.3243 norm +1.078e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -product_of-> > NEURON_MAM02200c -substrate_of-> > RCT_1299304 -driving_force->
+   raw +14.3243 norm +1.078e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -product_of-> > NEURON_MAM02200c -substrate_of-> > RCT_1296024 -driving_force->
+   raw +14.3243 norm +1.078e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -product_of-> > NEURON_MAM02200c -substrate_of-> > RCT_1299297 -driving_force->
+   raw +14.3243 norm +1.078e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -product_of-> > NEURON_MAM02200c -substrate_of-> > RCT_1296045 -driving_force->
+   raw +14.3243 norm +1.078e-07 :: GENE:SCN7A -catalyzed_by-> > MAR_NAX_SODIUM -depletes_substrate-> > NEURON_MAM02519e -substrate_of-> > RCT_975311 -product_of-> > NEURON_MAM02200c -substrate_of-> > RCT_1369017 -driving_force->
+lactate nodes on any path of <= 6 edges: []
+as built (c) g=0.1: h(VM_c) -2.330e-08 cone -2.824e-08 h(Na c) +1.3546e-05 h(Na e) -1.3620e-05
+as built (c) g=0.5: h(VM_c) -1.314e-05 cone -1.619e-05 h(Na c) +3.3624e-04 h(Na e) -3.3826e-04
+as built (c) g=0.9: h(VM_c) -1.326e-04 cone -1.639e-04 h(Na c) +1.0719e-03 h(Na e) -1.0797e-03
++NALCN g=0.1: h(VM_c) +1.330e-04 cone +1.330e-04 h(Na c) +1.3546e-05 h(Na e) -1.3620e-05
++NALCN g=0.5: h(VM_c) +3.302e-03 cone +3.303e-03 h(Na c) +3.3612e-04 h(Na e) -3.3814e-04
++NALCN g=0.9: h(VM_c) +1.053e-02 cone +1.053e-02 h(Na c) +1.0706e-03 h(Na e) -1.0784e-03
++Na-only g=0.1: h(VM_c) +1.690e-04 cone +1.690e-04 h(Na c) +1.3546e-05 h(Na e) -1.3620e-05
++Na-only g=0.5: h(VM_c) +4.198e-03 cone +4.199e-03 h(Na c) +3.3609e-04 h(Na e) -3.3811e-04
++Na-only g=0.9: h(VM_c) +1.341e-02 cone +1.342e-02 h(Na c) +1.0703e-03 h(Na e) -1.0780e-03

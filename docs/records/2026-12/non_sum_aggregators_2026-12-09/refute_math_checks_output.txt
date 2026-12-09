@@ -1,0 +1,239 @@
+
+== Q1 (M1) log-slope of a Michaelis-Menten factor; linear-coordinate slope at complete loss
+max |finite difference - e/(1+(1-e)x)| = 1.7e-10; slope range on grid [0.00040, 1.000000]; largest second difference of phi 3.6e-15 (<= 0: concave)
+phi(z) - z at z = -8, e = 0.1: 2.2996; -log e = 2.3026
+linear-coordinate slope at x = -1: 1/e = 14.925 at e = 0.067, 2.000 at e = 0.5; ratio to the slope at rest 1/e^2 = 222.8 at e = 0.067 (9.81 note (2) says 'about 225')
+
+== Q2 (M2) P1 against the normalised independent-binding rate law v = k E prod S_i/(K_i + S_i)
+largest relative error over 3000 cases: 3.6e-15
+
+== Q3 (M3) first-order agreement at rest, and where it fails
+P1 vs sum of the same maps (w = 1): Jacobian diff 5.7e-13; Hessian diff off-diagonal [0.4  0.24 0.15] (e_i e_j = [0.4  0.24 0.15]); diagonal diff 1.8e-09
+R1 vs sum of its edge maps: Jacobian diff 0.0e+00; Hessian diff - predicted -(W_i s_j + W_j s_i) off-diagonal: 2.5e-10
+ALL-OF minimum, one-sided directional derivatives at rest: (1,0): +0.000, (0,1): +0.000, (1,1): +1.000, (-1,0): -1.000, (1,-1): -1.000; additivity fails: D(1,0) + D(0,1) = +0.000 vs D(1,1) = +1.000
+R3 (lambda 0, one consumer e 0.5) at y_p = 0.002: exact 0.004008, linearised 0.004000; decided pool a = d = 1, 10, 100: 0.001333, 0.003333, 0.003922; ratio decided(a=d=1)/exact 0.3327
+R3 (lambda 0, one consumer e 0.5) at y_p = 0.2: exact 0.500000, linearised 0.400000; decided pool a = d = 1, 10, 100: 0.133333, 0.333333, 0.392157; ratio decided(a=d=1)/exact 0.2667
+  agonist resting occupancy 0.2, blocker occupancy 0.001: SITE -0.000800; decided input -0.001000; ratio 0.8002 (1 - theta0 = 0.80)
+  agonist resting occupancy 0.2, blocker occupancy 0.01: SITE -0.008016; decided input -0.010000; ratio 0.8016 (1 - theta0 = 0.80)
+  agonist resting occupancy 0.5, blocker occupancy 0.001: SITE -0.000500; decided input -0.001000; ratio 0.5003 (1 - theta0 = 0.50)
+  agonist resting occupancy 0.5, blocker occupancy 0.01: SITE -0.005025; decided input -0.010000; ratio 0.5025 (1 - theta0 = 0.50)
+  agonist resting occupancy 0.8, blocker occupancy 0.001: SITE -0.000200; decided input -0.001000; ratio 0.2002 (1 - theta0 = 0.20)
+  agonist resting occupancy 0.8, blocker occupancy 0.01: SITE -0.002016; decided input -0.010000; ratio 0.2016 (1 - theta0 = 0.20)
+
+== Q4 (M4) S1: enzyme +/-50% with substrate -/+50%
+e_S 1.0, enzyme +0.5, substrate -0.5: P1 -0.2500; sum of edge maps +0.0000; shared denominator +0.0000
+e_S 1.0, enzyme -0.5, substrate +0.5: P1 -0.2500; sum of edge maps +0.0000; shared denominator +0.0000
+e_S 0.5, enzyme +0.5, substrate -0.5: P1 +0.0000; sum of edge maps +0.1667; shared denominator +0.3333
+e_S 0.5, enzyme -0.5, substrate +0.5: P1 -0.4000; sum of edge maps -0.3000; shared denominator -0.2000
+
+== Q5 (M5) S2: complete loss of the enzyme inside its reaction-substrate loop
+(e, d) = (0.9, 0.9): decided linear sum -0.5525; sum with MM substrate edge -0.5647; product -1.0000
+(e, d) = (0.3, 0.3): decided linear sum -0.9174; sum with MM substrate edge -0.9300; product -1.0000
+(e, d) = (0.9, 0.3): decided linear sum -0.7874; sum with MM substrate edge -0.7913; product -1.0000
+seed with regulators +0.3: additive -0.70; factor -1.00
+
+== Q6 (M6) S3 / R2 parallel-conductance potential
+V0 -58.571 mV; W [-22.449  23.265  -0.816]; e = 1 - s [0.2857 0.7857 0.9286]
+channel 0 blocked, channel 1 half: exact 60.57; R2 60.57; sum of exact edge maps 65.54; linearised 10.82 mV
+20000 random cases: max |exact - R2| 1.8e-13 mV; max |exact - sum of edge maps| 55.38 mV
+channels 0, 1 as edges only (channel 2 outside the graph), change (-0.7, +1.5): exact 61.6149; R2 61.6149; sum of s over the two edges 0.929
+with a constant current outside the graph (V0 -72.86 mV, not the passive -58.57): max |exact - R2 with W = s (E - V0)| 2.8e-13 mV
+
+== Q7 (M7) R1: competition at one site, competitive inhibition, S18
+one-site competition, 3000 cases: max |exact - R1| 1.8e-15
+competitive inhibition, 3000 cases: max error 3.6e-15; joint slope at S0 = K, I0 = 2 Ki: 0.75; slope alone 0.50
+S18: joint occupancy 0.9286; independent sites 0.98; summed 1.70
+endogenous agonist at resting occupancy 0.5: exact change -0.8667; R1 form -0.8667
+endogenous agonist at resting occupancy 0.2: exact change -0.9123; R1 form -0.9123
+three edges with fallback e = 0.5 at one site: sum s = 1.5; two at -1: denominator 0.0
+R1 with an e = 1 enzyme edge (s = 0) and e = 1 substrate: S1 gives 0.0 and 0.0
+
+== Q8 (M8) P2: routes
+one factor per route equals the share-weighted sum: max diff 4.4e-16
+isoforms sharing e_S = 0.6: -0.5091
+isoform-specific e (0.6, 0.2): -0.6049; one share-weighted e 0.48: -0.5424
+
+== Q9 (M9) R3: balance, decided pool, log-integrator, capacity
+y_p 0.2, y_E 0.0, e 0.5: exact 0.5000 (closed form 0.5000); linearised 0.4000; decided a = d = 1, 10, 100: 0.1333, 0.3333, 0.3922
+y_p 0.0, y_E -0.3, e 0.5: exact 1.5000 (closed form 1.5000); linearised 0.6000; decided a = d = 1, 10, 100: 0.2000, 0.5000, 0.5882
+two consumers, e = (0.5, 0.8), y_p 0.1: root 1.118174; log update rounds 37; additive: converged in 86
+two consumers, e = (0.1, 0.8), y_p 0.1: root 1.560234; log update rounds 49; additive: converged in 131
+two consumers, e = (0.05, 0.8), y_p -0.95: root -0.991124; log update rounds 14; additive: left the domain at round 2
+at y = -0.99, e = (0.05, 0.8): additive slope 1 - C' = -3.734; log slope 1 - eps_bar = 0.146
+at y = -0.99, e = (0.5, 0.8): additive slope 1 - C' = -0.086; log slope 1 - eps_bar = 0.007
+  one consumer e 0.5 at y = 1: log-update slope 1 - eps = 0.6667
+  one consumer e 0.5 at y = 10: log-update slope 1 - eps = 0.9167
+  one consumer e 0.5 at y = 100: log-update slope 1 - eps = 0.9902
+  one consumer e 0.5 at y = 1000: log-update slope 1 - eps = 0.9990
+  production 0.5 against capacity 1.0 (e 0.5): root 2.0; log-update rounds to 1e-8 rel: 65
+  production 0.9 against capacity 1.0 (e 0.5): root 18.0; log-update rounds to 1e-8 rel: 360
+  production 0.99 against capacity 1.0 (e 0.5): root 198.0; log-update rounds to 1e-8 rel: 3675
+  production 0.999 against capacity 1.0 (e 0.5): root 1998.0; log-update rounds to 1e-8 rel: 36833
+capacity cases: sole consumer lost -> None; lost consumer of share 0.8, other e 0.5 -> None, other e 0.9 -> 8.0000
+at capacity: (y_E -0.5, e 0.5, y_p 0) -> None; (y_E -0.3, e 0.3, y_p 0.2) -> None; decided pool there: 0.3333, 0.3846
+
+== Q10 (M10) two stable states with products; the like-for-like sum
+product: rest-Jacobian eigenvalues [-0.7071  0.      0.7071]; collapse is a fixed point: True; flow ends from -0.5/-0.7/-0.95: [-0. -0. -0.], [-0. -0. -0.], [-1. -1. -1.]; after the ramp down and back: [-1. -1. -1.]
+sum w=1, clip floor: rest-Jacobian eigenvalues [-0.7071  0.      0.7071]; collapse is a fixed point: True; flow ends from -0.5/-0.7/-0.95: [-0. -0. -0.], [-1. -1. -1.], [-1. -1. -1.]; after the ramp down and back: [-1. -1. -1.]
+sum w=1, soft floor: rest-Jacobian eigenvalues [-0.7071  0.      0.7071]; collapse is a fixed point: False; flow ends from -0.5/-0.7/-0.95: [-0. -0. -0.], [-0. -0. -0.], [-0. -0. -0.]; after the ramp down and back: [-0. -0. -0.]
+sum shares 0.5 (math.md's): rest-Jacobian eigenvalues [-0.5  0.   0.5]; collapse is a fixed point: True; flow ends from -0.5/-0.7/-0.95: [-0. -0. -0.], [-0. -0. -0.], [-0. -0. -0.]; after the ramp down and back: [-0. -0. -0.]
+product network: interior non-rest root y1 = -0.8889; collapse Jacobian (one-sided, inside the domain) eigenvalues [0.+0.j 0.+0.j 0.+0.j]
+
+== Q11 (math 3.3) single cycles of factors: interior root iff prod(1+u)/prod e > 1; collapse stable iff not
+400 random cycles (L 2..4): cases contradicting 'one interior root iff G > 1, never two': 0
+
+== Q12 (M11) negative loop through a product node
+e 0.5, d 1.0, y_E 0.0: root y_S 0.2064; product loop gain -0.411; undamped rounds 59; J - I eigenvalues [-1.+0.641j -1.-0.641j]; sum-of-maps loop gain -0.411
+e 0.9, d 1.6, y_E 0.0: root y_S 0.1238; product loop gain -1.405; undamped rounds None; J - I eigenvalues [-1.+1.185j -1.-1.185j]; sum-of-maps loop gain -1.405
+e 0.9, d 1.6, y_E -0.5: root y_S 0.6565; product loop gain -0.634; undamped rounds 119; J - I eigenvalues [-1.+0.796j -1.-0.796j]; sum-of-maps loop gain -1.315
+e 0.9, d 1.6, y_E -0.9: root y_S 1.5471; product loop gain -0.108; undamped rounds 26; J - I eigenvalues [-1.+0.329j -1.-0.329j]; sum-of-maps loop gain -1.248
+
+== Q13 (new) existence lost by gain modulation: a positive loop that is sub-unit at rest, through an e = 1 factor
+activator u_A 0.0: f(u_A) 0.000; decided sum settles at v = 0.0000; product loop gain g (1 + f) = 0.800: settles at v = 0.0000 (closed form F/(1 - g(1+F)) = 0.0000)
+activator u_A 0.2: f(u_A) 0.091; decided sum settles at v = 0.4545; product loop gain g (1 + f) = 0.873: settles at v = 0.7143 (closed form F/(1 - g(1+F)) = 0.7143)
+activator u_A 0.5: f(u_A) 0.200; decided sum settles at v = 1.0000; product loop gain g (1 + f) = 0.960: settles at v = 5.0000 (closed form F/(1 - g(1+F)) = 5.0000)
+activator u_A 1.0: f(u_A) 0.333; decided sum settles at v = 1.6667; product loop gain g (1 + f) = 1.067: no fixed point in [-1, inf), the round passes 1e8 at round 261
+activator u_A 3.0: f(u_A) 0.600; decided sum settles at v = 3.0000; product loop gain g (1 + f) = 1.280: no fixed point in [-1, inf), the round passes 1e8 at round 72
+
+== Q14 (M12) gradients at a factor of zero (torch)
+torch 2.15.0+cu132: prod grad at (0, 1.3, 0.4) [0.52 0.   0.  ]; at (0, 0, 0.4) [0. 0. 0.]; exp(sum log) grad [nan  0.  0.]
+P1 node, enzyme lost, substrate +0.5 (e 0.5): y -1.0000; dy/dx_E 1.2000, dy/dx_S 0.0000
+
+== Q15 (M13) the floor
+P1, 100000 random states: min y -1.0000
+R1 with occupancy-consistent (W, s), 100000 states: min y -1.0000
+factor with w > 1: (1 + 1.5 f(-1)) = -0.50; two such factors at -1: product -0.750 (one alone at -1 with the other at rest: -1.500)
+inhibitor w f_e with w = -theta/(1-theta), e = 1 - theta, theta 0.5, x = 50: 1 + w f = 0.0385; 1/(1 + theta x) = 0.0385
+reversible net flux, forward 2, reverse 1, substrate -50%, product +100% (mass action): -2.00
+
+== Q16 (M14, Z10) ceilings and headroom
+H 0.5: e 0.3333; ceiling e/(1-e) 0.5000
+H 2.0: e 0.6667; ceiling e/(1-e) 2.0000
+H 9.0: e 0.9000; ceiling e/(1-e) 9.0000
+P1 ceiling e = (0.5, 0.75): 7.00; sum of maps 4.00; R1 agonist ceiling at theta 0.2: 4.00
+same node ceiling with admissible e: (0.6, 0.6875) -> 7.00; Z10's (0.875, 0.0) uses e = 0, whose map f_0(x) = 0.0 for every x (a dead edge), outside 9.81's e in (0, 1]
+
+== Q17 (M15) integrators: S15 and where saturation sits
+additive S15, gain 1.0: x at u = 0.3, -0.5: [ 0. -0.]; closed form (1-g)u/(2-g): [ 0. -0.]
+additive S15, gain 0.98: x at u = 0.3, -0.5: [ 0.00588 -0.0098 ]; closed form (1-g)u/(2-g): [ 0.00588 -0.0098 ]
+MM on node z's whole sum and on w (math.md's M15), u = 0.3: x = 0.06231
+MM on the path edges w->z and z->w only, u = 0.3: x = 0.05530
+MM on the sensor edge x->z only, u = 0.3: x = 0.00000
+multiplicative integrator u = -0.5: y_x = 0.0e+00, y_z = -0.5000
+multiplicative integrator u = 0.3: y_x = 0.0e+00, y_z = 0.3000
+multiplicative integrator u = 2.0: y_x = 0.0e+00, y_z = 2.0000
+multiplicative integrator u = -0.99: y_x = 0.0e+00, y_z = -0.9900
+
+== Q18 (M16) identification of the blend lambda; sensitivity to the head
+small: N 500, median over 50 draws: continuous 0.668; binary head known (b1 3) 10.1; learned 10.2; head known b1 1: 30.1; b1 10: 3.24
+moderate: N 500, median over 50 draws: continuous 0.0268; binary head known (b1 3) 0.506; learned 0.563; head known b1 1: 1.24; b1 10: 0.253
+large: N 500, median over 50 draws: continuous 0.00222; binary head known (b1 3) 0.105; learned 0.138; head known b1 1: 0.19; b1 10: 0.0521
+one input moving: continuous SE inf
+moderate: share of pairs reordered between lambda 0 and 1: median 0.0340
+small: share of pairs reordered between lambda 0 and 1: median 0.0065
+
+== Q19 (M17) exponents and where a shared gain sits
+(1 + x)^2 at x = 2: 8.0; slope at rest 2
+gain 1.5: exponent form at complete loss -1.00; multiplier form 1 + g f(-1) - 1 = -1.50
+gain 0.5: exponent form at complete loss -1.00; multiplier form 1 + g f(-1) - 1 = -0.50
+
+== Q20 (M18) generalised mean; conserved pair
+  p 0.5, t 0.1: (M_p - M_1)/var -0.2490 (target (p-1)/2 = -0.25); remainder ratio to t = 0.1: 1.0000 (t^3 scaling gives 1.0000)
+  p 0.5, t 0.05: (M_p - M_1)/var -0.2495 (target (p-1)/2 = -0.25); remainder ratio to t = 0.1: 0.1299 (t^3 scaling gives 0.1250)
+  p 0.5, t 0.025: (M_p - M_1)/var -0.2497 (target (p-1)/2 = -0.25); remainder ratio to t = 0.1: 0.0166 (t^3 scaling gives 0.0156)
+  p 2.0, t 0.1: (M_p - M_1)/var 0.4925 (target (p-1)/2 = 0.5); remainder ratio to t = 0.1: 1.0000 (t^3 scaling gives 1.0000)
+  p 2.0, t 0.05: (M_p - M_1)/var 0.4962 (target (p-1)/2 = 0.5); remainder ratio to t = 0.1: 0.1250 (t^3 scaling gives 0.1250)
+  p 2.0, t 0.025: (M_p - M_1)/var 0.4981 (target (p-1)/2 = 0.5); remainder ratio to t = 0.1: 0.0156 (t^3 scaling gives 0.0156)
+  p 3.0, t 0.1: (M_p - M_1)/var 0.9775 (target (p-1)/2 = 1.0); remainder ratio to t = 0.1: 1.0000 (t^3 scaling gives 1.0000)
+  p 3.0, t 0.05: (M_p - M_1)/var 0.9889 (target (p-1)/2 = 1.0); remainder ratio to t = 0.1: 0.1238 (t^3 scaling gives 0.1250)
+  p 3.0, t 0.025: (M_p - M_1)/var 0.9945 (target (p-1)/2 = 1.0); remainder ratio to t = 0.1: 0.0154 (t^3 scaling gives 0.0156)
+geometric mean, shares (0.5, 0.3, 0.2): 0.1026; product 0.1760; equal shares 0.0555
+conserved pair: max error of 1 + y_A = (1+y_r)/(1 + a y_r + b y_f), a = A0/T: 3.6e-15; a 0.2, forward lost: 4.0000
+
+== Q21 (M19) inhibitory factor log-slope, and the contraction certificate
+theta 0.5: |log-slope| theta(1+x)/(1+theta x) at x = -1, 0, 1, 10, 200: [0.0, 0.5, 0.6667, 0.9167, 0.995]
+theta 0.9: |log-slope| theta(1+x)/(1+theta x) at x = -1, 0, 1, 10, 200: [0.0, 0.9, 0.9474, 0.99, 0.9994]
+so '|psi'| <= 0.5 everywhere' (the bound math_checks.py M19 uses for theta 0.5) is false; the global bound is 1
+global bounds (1, 1, 1): rho(B) = 1.0000 (no certificate)
+invariant box after 1 round from [-1, inf): lo [-0.202   0.3255  0.1124], hi [-0.202   0.3255  0.1124] (box shrinks to the point)
+box after one round from the whole domain: lo [-1. -1. -1.], hi [0.4 1.8 1. ]
+box after two rounds: lo [-1.    -0.067 -0.167], hi [0.032 1.8   1.   ]; bounds on it (0.517, 0.667, 0.508); rho(B) = 0.5594
+30 starts in z in [-10, 5]^3: spread 0.0e+00; fixed point [-0.202   0.3255  0.1124]
+product of two MM factors (e 0.1) at x = (-0.999, -0.999): log-row sum 1.9822
+shares summing to 1, no input: largest log-row sum over 20000 states 0.9996
+with an additive input u = -0.6 and one edge (e 0.5) at x = -0.5: log-row sum 6.667
+
+== Q22 (Z2) R2 with pool routes: exact only with the exact Nernst change as the pool message
+ion-0 inside -0.1, channel 0 half blocked: exact +19.023 mV; R2 + cross term with the exact Nernst message +19.023; with the linearised message +18.944; with an MM message (e 0.5) +18.241
+ion-0 inside -0.5, channel 0 half blocked: exact +27.742 mV; R2 + cross term with the exact Nernst message +27.742; with the linearised message +24.877; with an MM message (e 0.5) +22.405
+ion-0 inside +0.5, channel 0 half blocked: exact +11.446 mV; R2 + cross term with the exact Nernst message +11.446; with the linearised message +10.044; with an MM message (e 0.5) +14.494
+ion-0 inside +1.0, channel 0 half blocked: exact +7.179 mV; R2 + cross term with the exact Nernst message +7.179; with the linearised message +2.627; with an MM message (e 0.5) +12.516
+
+== Q23 (Z1) sequesters as a SITE: free fraction under carrier changes, total held
+max error 7.1e-15; fu 0.1, carrier halved: exact +0.8182; linear edge +0.4500
+
+== Q24 (Z3) reversible reaction: signed routes against the one-site reversible law (shared denominator)
+routes, independent saturation, rho 0.5, S -50%, P +100%: -1.0000
+one-site reversible law = SITE form with W = (1/(1-rho) - thS, -rho/(1-rho) - thP), s = (thS, thP): max error 5.3e-15; e_P that signed ROUTES would need to match its product slope: min 1.003 (> 1 in every case: no admissible Michaelis-Menten edge)
+example sigma = pi = 1, rho 0.5, S -50%, P +100%: one-site law -1.8571
+
+== Q25 (Z4) pool with a first-order sink: the decided sum is exact; lambda = 0 joint round
+lambda 0.3, e 0.5, y_p 0.2, y_E 0.0: root 0.333333; sum-form residual 1.7e-16; loop slope -0.86; sum-form roots below -1: [-4.] (pole of f at -2.00)
+lambda 0.1, e 0.2, y_p -0.5, y_E 0.4: root -0.887514; sum-form residual 3.2e-15; loop slope -29.97; sum-form roots below -1: [-12.112] (pole of f at -1.25)
+lambda 0, e 0.5, y_p 0.2: round eigenvalue moduli [0.6325 0.6325]; sqrt(eps) 0.6325
+lambda 0, e 0.3, y_p -0.5: round eigenvalue moduli [0.8062 0.8062]; sqrt(eps) 0.8062
+
+== Q26 (new) the log form of a pool changes the registered continuous-time stability test (row scaling)
+row of J - I (d/dy_M, d/dy_v, d/dy_p): sum form [-1.      -2.33333  3.33333]; log form [-0.33333 -0.77778  1.11111]; ratio [0.33333 0.33333 0.33333]; predicted delta 0.33333
+found after 65 draws: J - I (sum form) max Re eig -0.478 (stable); node 0's row scaled by delta 0.1 (log form) max Re eig +0.069 (unstable)
+J - I =
+[[-1.     1.414  0.     0.   ]
+ [-0.977 -1.    -0.    -0.876]
+ [ 0.448 -2.152 -1.     0.   ]
+ [ 0.129  0.553  1.397 -1.   ]]
+
+== Q27 (Z7, Z12) ALL-OF: minimum and product; soft minimum
+members (-0.5, -0.5): min -0.500; product -0.750; equal-share sum -0.500; unit-weight sum -1.000
+members (-1.0, 0.0): min -1.000; product -1.000; equal-share sum -0.500; unit-weight sum -1.000
+members (0.5, -0.2): min -0.200; product +0.200; equal-share sum +0.150; unit-weight sum +0.300
+soft minimum tau 0.05: gradient [0.45 0.55 0.  ]; largest shortfall below the minimum tau log 3 = 0.0549
+
+== Q28 (Z2c) the build's per-pore shares and Millman's passive potential (read from membrane_potential.py)
+g_total 110.0; per-pore s: Na+ 0.182, K+ 0.636, Cl- 0.182; two K+ pores blocked: denominator -0.273; passive Millman potential of the three leaks -64.38 mV against V_rest -72.6 mV
+
+== Q29 (Z5, Z6, Z9, Z11) small rows
+case 9, Gs -1 with beta gamma +0.8: product -1.000; sum -0.200
+blocker occupancy 0.9 vs agonist at 0.5: SITE -0.818; factor -0.900
+expression -0.5, ligand -1 (e 0.5): product -1.000; sum -1.500
+seed -0.5 with transcription +0.3: factor -0.350; additive -0.200
+
+== Q30 (Z8) typed toy, gene knocked out: rule against the decided sum (design_checks.py's stated toy, re-coded)
+rule (G, P, R, S, Q) [-1.     -1.     -1.      2.3333 -1.    ]; decided sum [-1.     -1.     -0.5916  1.3805 -0.5916]
+
+all checks ran
+
+== Q31 (new) at FACTOR, SITE and R2 edges the saturation constant is a function of the edge's weight W
+FACTOR with e := W: max error against the single-substrate law 1.3e-15
+SITE with s recovered from W: max error 1.8e-15
+R2 with s = W/(E - V0): 60.57 mV (exact 60.57)
+
+== Q32 (new) uniform damping leaves the verdict unchanged; a per-node rate does not
+uniform damping d 1.0: max Re eig of d (J - I) -0.0317
+uniform damping d 0.5: max Re eig of d (J - I) -0.0158
+uniform damping d 0.1: max Re eig of d (J - I) -0.0032
+node 0's rate 1.0: max Re eig -0.0317
+node 0's rate 0.5: max Re eig +0.0431
+node 0's rate 0.2: max Re eig +0.0969
+
+Q31-Q32 ran
+
+== Q33 (Z4, design 4.4 and 5.3) balance node: continuous-time eigenvalues; a map on the production edge alone
+e 0.5, y_p 0.2, y_E 0.0: root 0.5000; eps 0.4000; eigenvalues [-0.5+0.387j -0.5-0.387j]
+e 0.3, y_p -0.5, y_E 0.0: root -0.7692; eps 0.6500; eigenvalues [-0.5+0.632j -0.5-0.632j]
+e 0.8, y_p 0.0, y_E -0.5: root 1.6667; eps 0.6000; eigenvalues [-0.5+0.592j -0.5-0.592j]
+map (e 0.5) on the production edge alone: consumer flux settles at f(0.6) = 0.2308 against +0.6
+
+== Q34 (M9 remainder) log-update rates at the root and the start at -0.9
+e = (0.5, 0.8), start 0.0: rounds 37; rate at the root 1 - eps_bar = 0.4696
+e = (0.1, 0.8), start 0.0: rounds 49; rate at the root 1 - eps_bar = 0.5553
+e = (0.1, 0.8), start -0.9: rounds 50; rate at the root 1 - eps_bar = 0.5553

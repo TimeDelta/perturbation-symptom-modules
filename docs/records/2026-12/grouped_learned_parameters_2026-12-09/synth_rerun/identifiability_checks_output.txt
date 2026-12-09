@@ -1,0 +1,265 @@
+identifiability_checks.py, 9 December 2026; numpy 2.5.3 ; test values only, not physiology
+
+======================================================================================================================
+I1 the per-edge map: what a perturbation of size x can say about e (derived here, checked here)
+======================================================================================================================
+f(-1, e) for e = [0.1 0.3 0.5 0.8 1. ] -> [-1. -1. -1. -1. -1.]  (a complete loss passes every edge map as -1, whatever e: OD:201)
+df/de at e 0.5, finite difference: [-0.297521 -0.444444 -0.099723  0.099773  0.48      1.5     ]
+df/de closed form x(1+x)/(1+(1-e)x)^2: [-0.297521 -0.444444 -0.099723  0.099773  0.48      1.5     ]  max |diff| 4.01e-11
+df/de - f/e (the part a free scale cannot absorb): [1.338843 0.222222 0.00554  0.004535 0.08     0.5     ] ; closed form e x^2/(1+(1-e)x)^2: [1.338843 0.222222 0.00554  0.004535 0.08     0.5     ]  max |diff| 4.16e-17
+so with the scale known the information on e grows like x^2 near rest (df/de ~ x), with a free scale like x^4
+  x = +-0.2: SE(e) scale known 3.572 (x * SE = 0.7145); scale free 35.18 (x^2 * SE = 1.407)
+  x = +-0.1: SE(e) scale known 7.089 (x * SE = 0.7089); scale free 141.2 (x^2 * SE = 1.412)
+  x = +-0.05: SE(e) scale known 14.15 (x * SE = 0.7075); scale free 565.5 (x^2 * SE = 1.414)
+  x = +-0.025: SE(e) scale known 28.29 (x * SE = 0.7072); scale free 2263 (x^2 * SE = 1.414)
+  one complete loss plus +-0.1, scale free: SE(e) 7.107 (against 141.2 without the loss): the loss pins the scale, the small perturbations then read e
+
+======================================================================================================================
+I2 (a) per-edge learned e (the reference the owner excluded): SE of one edge's e, depth-1 design, 100 edges, noisy-OR head (c 5), planted e 0.5, g 0.5; median over 10 draws
+======================================================================================================================
+nuisance settings: N0 head and gain known; N1 head learned, gain known; N2 head and gain learned
+n  2 perturbations on the edge,        small: SE(e_edge) N0 10.1, N1 10.5, N2 10.5
+n  2 perturbations on the edge,     moderate: SE(e_edge) N0 2.9, N1 2.98, N2 2.98
+n  2 perturbations on the edge,        large: SE(e_edge) N0 0.617, N1 0.629, N2 0.629
+n  2 perturbations on the edge,       losses: SE(e_edge) N0 inf, N1 inf, N2 inf
+n  2 perturbations on the edge, losses+small: SE(e_edge) N0 28.6, N1 28.9, N2 28.9
+n  2 perturbations on the edge, losses+large: SE(e_edge) N0 2.74, N1 2.84, N2 2.84
+n 10 perturbations on the edge,        small: SE(e_edge) N0 5.27, N1 5.32, N2 5.32; all 100 edges per-edge learned with the head (N1): median SE inf
+n 10 perturbations on the edge,     moderate: SE(e_edge) N0 1.12, N1 1.14, N2 1.14; all 100 edges per-edge learned with the head (N1): median SE 115
+n 10 perturbations on the edge,        large: SE(e_edge) N0 0.25, N1 0.252, N2 0.252; all 100 edges per-edge learned with the head (N1): median SE 2.76
+n 10 perturbations on the edge,       losses: SE(e_edge) N0 inf, N1 inf, N2 inf; all 100 edges per-edge learned with the head (N1): median SE inf
+n 10 perturbations on the edge, losses+small: SE(e_edge) N0 7.03, N1 7.16, N2 7.16; all 100 edges per-edge learned with the head (N1): median SE inf
+n 10 perturbations on the edge, losses+large: SE(e_edge) N0 0.309, N1 0.314, N2 0.314; all 100 edges per-edge learned with the head (N1): median SE 2.64
+n 50 perturbations on the edge,        small: SE(e_edge) N0 2.43, N1 2.45, N2 2.45
+n 50 perturbations on the edge,     moderate: SE(e_edge) N0 0.496, N1 0.501, N2 0.501
+n 50 perturbations on the edge,        large: SE(e_edge) N0 0.112, N1 0.113, N2 0.113
+n 50 perturbations on the edge,       losses: SE(e_edge) N0 inf, N1 inf, N2 inf
+n 50 perturbations on the edge, losses+small: SE(e_edge) N0 3.25, N1 3.29, N2 3.29
+n 50 perturbations on the edge, losses+large: SE(e_edge) N0 0.163, N1 0.164, N2 0.164
+an edge that no training perturbation moves (its movers all held out whole) has no information: SE inf, and its per-edge value stays where it was initialised
+
+======================================================================================================================
+I3 (b) a group-learned e shared by k edges: SE(e_group) against k and n, depth-1 design (100 edges, the other edges' e known), noisy-OR head; median over 10 draws
+======================================================================================================================
+-- head readout slope c = 5.0
+       small (n 10 per edge) | k   1: N0 4.99 N1 5.06 N2 5.06 | k   5: N0 2.29 N1 2.36 N2 2.36 | k  20: N0 1.15 N1 1.29 N2 1.29 | k 100: N0 0.521 N1 inf N2 inf
+    moderate (n 10 per edge) | k   1: N0 1.16 N1 1.18 N2 1.18 | k   5: N0 0.516 N1 0.531 N2 0.531 | k  20: N0 0.25 N1 0.281 N2 0.281 | k 100: N0 0.11 N1 75.6 N2 75.6
+       large (n 10 per edge) | k   1: N0 0.242 N1 0.245 N2 0.245 | k   5: N0 0.134 N1 0.138 N2 0.138 | k  20: N0 0.0717 N1 0.0796 N2 0.0796 | k 100: N0 0.0311 N1 1.81 N2 1.81
+      losses (n 10 per edge) | k   1: N0 inf N1 inf N2 inf | k   5: N0 inf N1 inf N2 inf | k  20: N0 inf N1 inf N2 inf | k 100: N0 inf N1 inf N2 inf
+losses+small (n 10 per edge) | k   1: N0 7.28 N1 7.37 N2 7.37 | k   5: N0 3.44 N1 3.54 N2 3.54 | k  20: N0 1.65 N1 1.87 N2 1.87 | k 100: N0 0.742 N1 inf N2 inf
+losses+large (n 10 per edge) | k   1: N0 0.347 N1 0.351 N2 0.351 | k   5: N0 0.183 N1 0.189 N2 0.189 | k  20: N0 0.0996 N1 0.11 N2 0.11 | k 100: N0 0.0449 N1 1.57 N2 1.57
+-- head readout slope c = 15.0
+       small (n 10 per edge) | k   1: N0 1.76 N1 1.78 N2 1.78 | k   5: N0 0.812 N1 0.835 N2 0.835 | k  20: N0 0.39 N1 0.435 N2 0.435 | k 100: N0 0.174 N1 inf N2 inf
+    moderate (n 10 per edge) | k   1: N0 0.498 N1 0.502 N2 0.502 | k   5: N0 0.184 N1 0.191 N2 0.191 | k  20: N0 0.0995 N1 0.111 N2 0.111 | k 100: N0 0.0436 N1 4.03 N2 4.03
+       large (n 10 per edge) | k   1: N0 0.258 N1 0.262 N2 0.262 | k   5: N0 0.134 N1 0.139 N2 0.139 | k  20: N0 0.0736 N1 0.0823 N2 0.0823 | k 100: N0 0.0327 N1 0.472 N2 0.472
+      losses (n 10 per edge) | k   1: N0 inf N1 inf N2 inf | k   5: N0 inf N1 inf N2 inf | k  20: N0 inf N1 inf N2 inf | k 100: N0 inf N1 inf N2 inf
+losses+small (n 10 per edge) | k   1: N0 2.28 N1 2.32 N2 2.32 | k   5: N0 1.05 N1 1.09 N2 1.09 | k  20: N0 0.547 N1 0.62 N2 0.62 | k 100: N0 0.246 N1 157 N2 157
+losses+large (n 10 per edge) | k   1: N0 0.434 N1 0.438 N2 0.438 | k   5: N0 0.193 N1 0.2 N2 0.2 | k  20: N0 0.102 N1 0.114 N2 0.114 | k 100: N0 0.047 N1 0.519 N2 0.519
+-- scaling check: SE x sqrt(k n) should be constant if information adds over edges and perturbations (N1, c 5)
+    moderate: SE * sqrt(k n): (k 1, n 10) 3.86; (k 5, n 10) 3.65; (k 20, n 10) 3.93; (k 100, n 10) 2.38e+03; (k 20, n 2) 3.95; (k 20, n 50) 3.93
+losses+large: SE * sqrt(k n): (k 1, n 10) 1.47; (k 5, n 10) 1.4; (k 20, n 10) 1.54; (k 100, n 10) 49; (k 20, n 2) 1.67; (k 20, n 50) 1.54
+       small: SE * sqrt(k n): (k 1, n 10) 15.6; (k 5, n 10) 16.8; (k 20, n 10) 18.5; (k 100, n 10) inf; (k 20, n 2) 18.5; (k 20, n 50) 18.5
+-- every edge in a group (100 edges in 100/k groups of k, all learned), head learned, gain known (N1), c 5: SE of one group's e, and SE of the log-ratio log e_G1 - log e_G2 of two groups (median over 10 draws; with k = 1 the two edges are read by the same module)
+       small | k   1: SE(e_G) inf, SE(log ratio) 15.8 | k   5: SE(e_G) inf, SE(log ratio) 6.98 | k  20: SE(e_G) inf, SE(log ratio) 3.36 | k  50: SE(e_G) inf, SE(log ratio) 2.1 | k 100: SE(e_G) inf, SE(log ratio) -
+    moderate | k   1: SE(e_G) 117, SE(log ratio) 3.28 | k   5: SE(e_G) 76.3, SE(log ratio) 1.47 | k  20: SE(e_G) 76.7, SE(log ratio) 0.711 | k  50: SE(e_G) 75, SE(log ratio) 0.441 | k 100: SE(e_G) 75.5, SE(log ratio) -
+       large | k   1: SE(e_G) 2.74, SE(log ratio) 0.732 | k   5: SE(e_G) 1.8, SE(log ratio) 0.397 | k  20: SE(e_G) 1.75, SE(log ratio) 0.198 | k  50: SE(e_G) 1.82, SE(log ratio) 0.124 | k 100: SE(e_G) 1.76, SE(log ratio) -
+      losses | k   1: SE(e_G) inf, SE(log ratio) inf | k   5: SE(e_G) inf, SE(log ratio) inf | k  20: SE(e_G) inf, SE(log ratio) inf | k  50: SE(e_G) inf, SE(log ratio) inf | k 100: SE(e_G) inf, SE(log ratio) -
+losses+small | k   1: SE(e_G) inf, SE(log ratio) 18.1 | k   5: SE(e_G) inf, SE(log ratio) 9.4 | k  20: SE(e_G) inf, SE(log ratio) 4.72 | k  50: SE(e_G) inf, SE(log ratio) 2.98 | k 100: SE(e_G) inf, SE(log ratio) -
+losses+large | k   1: SE(e_G) 2.51, SE(log ratio) 1.09 | k   5: SE(e_G) 1.6, SE(log ratio) 0.572 | k  20: SE(e_G) 1.66, SE(log ratio) 0.272 | k  50: SE(e_G) 1.6, SE(log ratio) 0.176 | k 100: SE(e_G) 1.56, SE(log ratio) -
+[elapsed 96 s]
+
+======================================================================================================================
+I4 profile likelihood and replicate fits for a group e (depth-1, 100 edges, n 10 per edge, head learned, gain known; labels simulated from the planted model; 95% profile interval where 2 * drop in log-likelihood <= 3.84, searched on e in [0.01, 1])
+======================================================================================================================
+k  20,        small: e_hat 0.455 (planted 0.5); Fisher SE 1.29 (Wald 95% width 5.04); profile 95% interval on the grid [0.01, 1.00] = the whole searched range; 2 * drop at the grid ends 2.41 (e 0.01), 1.80 (e 1.0)
+k  20,     moderate: e_hat 0.284 (planted 0.5); Fisher SE 0.291 (Wald 95% width 1.14); profile 95% interval on the grid [0.01, 0.70]; 2 * drop at the grid ends 2.48 (e 0.01), 7.37 (e 1.0)
+k  20, losses+large: e_hat 0.436 (planted 0.5); Fisher SE 0.116 (Wald 95% width 0.454); profile 95% interval on the grid [0.20, 0.75]; 2 * drop at the grid ends 9.66 (e 0.01), 9.80 (e 1.0)
+k 100, losses+large: e_hat 0.452 (planted 0.5); Fisher SE 1.59 (Wald 95% width 6.22); profile 95% interval on the grid [0.20, 0.70]; 2 * drop at the grid ends 16.40 (e 0.01), 7.08 (e 1.0)
+k 100,        large: e_hat 0.212 (planted 0.5); Fisher SE 1.96 (Wald 95% width 7.68); profile 95% interval on the grid [0.10, 1.00]; 2 * drop at the grid ends 80.04 (e 0.01), 1.35 (e 1.0)
+-- replicate fits: 30 label draws on one design, k 20, losses+large; spread of e_hat against Fisher SE
+   e_hat quantiles (5, 25, 50, 75, 95%): [0.341 0.456 0.521 0.592 0.991] ; share at the bound 1.0: 0.07; share at the bound 0.01: 0.00
+   mean e_hat 0.559, SD 0.187, IQR/1.349 0.101, Fisher SE 0.111; share within planted +- 1.96 SE 0.87
+-- replicate fits: 30 label draws on one design, k 100, losses+large; spread of e_hat against Fisher SE
+   e_hat quantiles (5, 25, 50, 75, 95%): [0.167 0.483 0.589 0.768 1.   ] ; share at the bound 1.0: 0.10; share at the bound 0.01: 0.00
+   mean e_hat 0.619, SD 0.260, IQR/1.349 0.211, Fisher SE 1.62; share within planted +- 1.96 SE 1.00
+-- replicate fits: 30 label draws on one design, k 100, large; spread of e_hat against Fisher SE
+   e_hat quantiles (5, 25, 50, 75, 95%): [0.29  0.409 0.491 0.659 0.968] ; share at the bound 1.0: 0.03; share at the bound 0.01: 0.00
+   mean e_hat 0.534, SD 0.224, IQR/1.349 0.186, Fisher SE 1.71; share within planted +- 1.96 SE 1.00
+[elapsed 260 s]
+
+======================================================================================================================
+I5 (c) a group-learned operator blend shared by k nodes
+======================================================================================================================
+-- reproduce refute_math Q18 (math M16): one node, m1, m2 ~ U(-0.5, 0.5) moved together, N 500, planted lambda 1, logistic head b0 -1, median over 50 draws
+   head slope b1  1.0: SE(lambda) head known 1.229, head learned 1.302
+   head slope b1  3.0: SE(lambda) head known 0.504, head learned 0.561
+   head slope b1 10.0: SE(lambda) head known 0.252, head learned 0.339
+   (refute_math Q18: 0.506 (b1 3, known), 0.563 (b1 3, learned), 0.253 (b1 10), 1.24 (b1 1))
+-- k nodes share lambda; each node gets n perturbations that move both its inputs (combined perturbations), m ~ U(-0.5, 0.5); logistic head per node (b1 3, b0 -1), head learned (one head shared); median over 20 draws
+   n 10 per node: k 1: 5.14 (x sqrt(k n) 16.2); k 5: 1.74 (x sqrt(k n) 12.3); k 20: 0.875 (x sqrt(k n) 12.4); k 100: 0.398 (x sqrt(k n) 12.6)
+   n 50 per node: k 1: 1.78 (x sqrt(k n) 12.6); k 5: 0.784 (x sqrt(k n) 12.4); k 20: 0.395 (x sqrt(k n) 12.5); k 100: 0.178 (x sqrt(k n) 12.6)
+-- only one input of each node moves (every single-target perturbation whose seed reaches one input): the Fisher information on lambda is exactly 0
+   max |d y / d lambda| over 500 draws with m2 = 0: 0.0e+00
+-- convergent paths: one seed s moves both inputs of node j through s -> a -> j and s -> b -> j (edge maps e 0.5, gain 0.5), so m_a = m_b = 0.5 f(x, 0.5); n perturbations per node, head b1 3 learned; median over 20 draws
+          small, n 10 per node: k 1: 1.56e+03; k 5: 566; k 20: 287; k 100: 128
+       moderate, n 10 per node: k 1: 67.6; k 5: 22.2; k 20: 11; k 100: 4.79
+          large, n 10 per node: k 1: 10.7; k 5: 3.86; k 20: 2.01; k 100: 0.896
+   losses+large, n 10 per node: k 1: 5.67; k 5: 2.31; k 20: 1.14; k 100: 0.514
+-- the same with the noisy-OR head on module values (k blended nodes split over the two modules; c 5; head learned), convergent paths, n 10 per node, median over 10 draws
+       moderate: k 2: 1.24e+03; k 20: 237; k 100: 106
+          large: k 2: 65.9; k 20: 12.9; k 100: 5.66
+   losses+large: k 2: 56.5; k 20: 13.8; k 100: 5.79
+-- a generalised mean of the factors, 1 + y = (sum_i pi_i (1 + m_i)^p)^(1/p), shares (0.5, 0.5), planted p 1 (and 0), shared by k nodes; logistic head b1 3 learned, n 10 per node; median over 20 draws
+   planted p 1.0,   one input moves, moderate: k 1: 28.9; k 20: 5.68; k 100: 2.5
+   planted p 1.0,   one input moves,    large: k 1: 5.84; k 20: 0.975; k 100: 0.42
+   planted p 1.0, both inputs moves, moderate: k 1: 10.8; k 20: 2.21; k 100: 0.949
+   planted p 1.0, both inputs moves,    large: k 1: 1.41; k 20: 0.287; k 100: 0.13
+   planted p 0.0,   one input moves, moderate: k 1: 29.6; k 20: 5.79; k 100: 2.55
+   planted p 0.0,   one input moves,    large: k 1: 3.43; k 20: 0.728; k 100: 0.323
+   planted p 0.0, both inputs moves, moderate: k 1: 13.5; k 20: 2.31; k 100: 1.03
+   planted p 0.0, both inputs moves,    large: k 1: 1.59; k 20: 0.309; k 100: 0.132
+-- the encoder's existing power_mean (LRE:700-704), a learned exponent per node type: sum_r m_r |m_r|^(p-1) / sum_r |m_r|^(p-1) with |m| clamped at 1e-30; one relation's message moves, the other two are 0
+   p 1.0: value 0.123333
+   p 1.01: value 0.183861
+   p 1.02: value 0.244633
+   p 1.05: value 0.346939
+   p 1.1: value 0.369184
+   p 1.5: value 0.370000
+   p 3.0: value 0.370000
+   (the mean 0.37/3 at p 1; the moving message itself, 0.37, from about p 1.1 on: the value depends on p only through the 1e-30 clamp, within about 0.1 of p = 1)
+[elapsed 261 s]
+
+======================================================================================================================
+I6 (d) a group-learned e with the existing gain per relation (and channel): confounded at rest, separated how?
+======================================================================================================================
+-- A. at rest the response depends on (g, e) only through each edge's slope W = g_r w e_G (f'(0) = e, OD:201). Invisible directions at rest = (R + G) - rank of the log-incidence = connected components of the relation-group graph (derived here). Rank check, and the Fisher at x = +-0.003 (head and modules known) for eigenvalues below 1e-3 of the largest
+   groups = relation types (3 relations): R 3, G 3; rank deficiency 3; components 3; Fisher eigenvalues < 1e-3 of the largest: 3
+   two groups inside each of 3 relations: R 3, G 6; rank deficiency 3; components 3; Fisher eigenvalues < 1e-3 of the largest: 3
+   3 groups crossing 3 relations (each group in two relations): R 3, G 3; rank deficiency 1; components 1; Fisher eigenvalues < 1e-3 of the largest: 1
+   3 groups crossing 3 relations (every pair present): R 3, G 3; rank deficiency 1; components 1; Fisher eigenvalues < 1e-3 of the largest: 1
+-- B. depth-1, one relation and one group of 100 edges (n 10 each), head KNOWN (isolates g against e): SE(e) with g known, SE(e) and SE(g) with g learned, and corr(g_hat, e_hat); three placements of the gain; median over 10 draws
+     mult,        small: SE(e) g known 0.525; g learned: SE(e) 13.7, SE(g) 13.6, corr -0.999
+     mult,     moderate: SE(e) g known 0.111; g learned: SE(e) 0.523, SE(g) 0.471, corr -0.977
+     mult,        large: SE(e) g known 0.0313; g learned: SE(e) 0.091, SE(g) 0.12, corr -0.937
+     mult,       losses: SE(e) g known inf; g learned: SE(e) inf, SE(g) 0.0293, corr +nan
+     mult, losses+small: SE(e) g known 0.746; g learned: SE(e) 0.747, SE(g) 0.0412, corr -0.056
+     mult, losses+large: SE(e) g known 0.044; g learned: SE(e) 0.0525, SE(g) 0.0405, corr -0.547
+      exp,        small: SE(e) g known 0.519; g learned: SE(e) 26.6, SE(g) 26.6, corr -1.000
+      exp,     moderate: SE(e) g known 0.108; g learned: SE(e) 1.02, SE(g) 0.972, corr -0.994
+      exp,        large: SE(e) g known 0.0363; g learned: SE(e) 0.215, SE(g) 0.25, corr -0.986
+      exp,       losses: SE(e) g known inf; g learned: SE(e) inf, SE(g) inf, corr +nan
+      exp, losses+small: SE(e) g known 0.733; g learned: SE(e) 37.6, SE(g) 37.4, corr -1.000
+      exp, losses+large: SE(e) g known 0.0518; g learned: SE(e) 0.311, SE(g) 0.36, corr -0.985
+   inside,        small: SE(e) g known 0.524; g learned: SE(e) 13.6, SE(g) 13.6, corr -0.999
+   inside,     moderate: SE(e) g known 0.108; g learned: SE(e) 0.563, SE(g) 0.538, corr -0.982
+   inside,        large: SE(e) g known 0.0295; g learned: SE(e) 0.0729, SE(g) 0.119, corr -0.914
+   inside,       losses: SE(e) g known 0.044; g learned: SE(e) inf, SE(g) inf, corr +nan
+   inside, losses+small: SE(e) g known 0.0623; g learned: SE(e) 1.46, SE(g) 0.733, corr -0.999
+   inside, losses+large: SE(e) g known 0.0351; g learned: SE(e) 0.0621, SE(g) 0.0499, corr -0.825
+-- C. depth-2 chains s -> a -> b, both edges of one relation and one group; module 0 reads b, module 1 reads a; half the perturbations seed s, half seed a (so seeds enter at two depths and the head's slopes cannot absorb W); 100 chains, n 10 per chain, head LEARNED, multiplier form: SE(e) with g known and with g learned, corr(g_hat, e_hat); median over 10 draws
+          small: SE(e) g known 0.843; g learned 23.4, corr -0.999
+       moderate: SE(e) g known 0.191; g learned 0.906, corr -0.978
+          large: SE(e) g known 0.12; g learned 0.172, corr -0.731
+         losses: SE(e) g known inf; g learned inf, corr +nan
+   losses+small: SE(e) g known 1.08; g learned inf, corr +nan
+   losses+large: SE(e) g known 0.14; g learned 0.142, corr -0.159
+[elapsed 263 s]
+
+======================================================================================================================
+I7 (e) per-node shares from group logits, normalised at each node: pi_i = omega_i exp(theta_G(i)) / sum over the node's in-routes; ROUTES node 1 + y = sum_i pi_i (1 + m_i); held per-edge weights omega = 1
+======================================================================================================================
+-- a node whose in-routes all share one group: d pi / d theta = 0 exactly (shares 1/n whatever theta)
+   max |dP/dtheta| over the labels: 5.6e-11
+-- all group logits shifted together: invisible (softmax invariance), so one group is the reference
+   |dP/dtheta_A + dP/dtheta_B| max 0.0e+00
+-- the contrast Delta = theta_B - theta_A (planted 0.5, i.e. a B route carries e^0.5 = 1.65 times an A route) from k mixed nodes (two A and two B routes each), n 5 perturbations per route, head learned; median over 10 draws; inf = the Fisher information is singular to machine precision in a direction that is mostly the head's parameters with a small loading on Delta)
+          small: k 1: inf (head known 15.4); k 5: inf (head known 6.92); k 20: inf (head known 3.56); k 100: inf (head known 1.57)
+       moderate: k 1: 3.52 (head known 3.17); k 5: 1.65 (head known 1.46); k 20: 0.858 (head known 0.718); k 100: 0.399 (head known 0.322)
+         losses: k 1: inf (head known 1.63); k 5: inf (head known 0.497); k 20: inf (head known 0.234); k 100: inf (head known 0.104)
+   losses+small: k 1: 4.96 (head known 2.33); k 5: 1.75 (head known 0.723); k 20: 0.981 (head known 0.33); k 100: 0.654 (head known 0.148)
+   losses+large: k 1: 1.15 (head known 1.14); k 5: 0.521 (head known 0.481); k 20: 0.283 (head known 0.24); k 100: 0.135 (head known 0.107)
+-- which contrasts are identified: groups are joined when they meet at one node; a group that never shares a node with the reference has no identified contrast (groups A, B meet; C only with itself; D meets C)
+   SE(theta_B - theta_A) 0.381; SE(theta_C - theta_A) inf; SE(theta_D - theta_A) inf; SE(theta_D - theta_C) 0.364
+[elapsed 265 s]
+
+======================================================================================================================
+I8 (f) one group value standing in for heterogeneous true per-edge values: the error it leaves for a held-out perturbation, against a sourced per-edge value, per-edge learning (excluded) and shrinkage toward the group
+======================================================================================================================
+-- spread of the true values within the group: logit e ~ N(0, 0.5^2), so the headroom e/(1 - e) = K/S0 (OD:201) varies by a factor exp(0.5) per SD; drawn e: median 0.492, 10-90% [0.338, 0.680]
+   trained on        small (n 10 per edge): group value e* 0.498; per-edge SE median 5.5
+      held-out x -1.0: RMS target value 0.5000; RMS error group 0.0000, sourced tau 0.35 0.0000, sourced tau 0.7 0.0000, per-edge learned 0.0000, shrunk toward group 0.0000
+      held-out x -0.9: RMS target value 0.4051; RMS error group 0.0222, sourced tau 0.35 0.0179, sourced tau 0.7 0.0326, per-edge learned 0.2443, shrunk toward group 0.0222
+      held-out x -0.5: RMS target value 0.1665; RMS error group 0.0289, sourced tau 0.35 0.0179, sourced tau 0.7 0.0352, per-edge learned 0.1371, shrunk toward group 0.0289
+      held-out x -0.1: RMS target value 0.0269; RMS error group 0.0064, sourced tau 0.35 0.0041, sourced tau 0.7 0.0078, per-edge learned 0.0257, shrunk toward group 0.0063
+      held-out x +0.1: RMS target value 0.0247; RMS error group 0.0064, sourced tau 0.35 0.0037, sourced tau 0.7 0.0083, per-edge learned 0.0250, shrunk toward group 0.0064
+      held-out x +0.5: RMS target value 0.1059; RMS error group 0.0310, sourced tau 0.35 0.0207, sourced tau 0.7 0.0330, per-edge learned 0.1272, shrunk toward group 0.0310
+      held-out x +2.0: RMS target value 0.2809; RMS error group 0.1023, sourced tau 0.35 0.0631, sourced tau 0.7 0.1466, per-edge learned 0.5476, shrunk toward group 0.1023
+   trained on     moderate (n 10 per edge): group value e* 0.502; per-edge SE median 1.11
+      held-out x -1.0: RMS target value 0.5000; RMS error group 0.0000, sourced tau 0.35 0.0000, sourced tau 0.7 0.0000, per-edge learned 0.0000, shrunk toward group 0.0000
+      held-out x -0.9: RMS target value 0.4051; RMS error group 0.0224, sourced tau 0.35 0.0184, sourced tau 0.7 0.0333, per-edge learned 0.2251, shrunk toward group 0.0224
+      held-out x -0.5: RMS target value 0.1665; RMS error group 0.0290, sourced tau 0.35 0.0182, sourced tau 0.7 0.0343, per-edge learned 0.1120, shrunk toward group 0.0294
+      held-out x -0.1: RMS target value 0.0269; RMS error group 0.0064, sourced tau 0.35 0.0040, sourced tau 0.7 0.0072, per-edge learned 0.0218, shrunk toward group 0.0064
+      held-out x +0.1: RMS target value 0.0247; RMS error group 0.0064, sourced tau 0.35 0.0037, sourced tau 0.7 0.0079, per-edge learned 0.0217, shrunk toward group 0.0065
+      held-out x +0.5: RMS target value 0.1059; RMS error group 0.0309, sourced tau 0.35 0.0197, sourced tau 0.7 0.0366, per-edge learned 0.1049, shrunk toward group 0.0306
+      held-out x +2.0: RMS target value 0.2809; RMS error group 0.1020, sourced tau 0.35 0.0659, sourced tau 0.7 0.1455, per-edge learned 0.4931, shrunk toward group 0.1015
+   trained on losses+large (n 10 per edge): group value e* 0.500; per-edge SE median 0.549
+      held-out x -1.0: RMS target value 0.5000; RMS error group 0.0000, sourced tau 0.35 0.0000, sourced tau 0.7 0.0000, per-edge learned 0.0000, shrunk toward group 0.0000
+      held-out x -0.9: RMS target value 0.4051; RMS error group 0.0223, sourced tau 0.35 0.0196, sourced tau 0.7 0.0294, per-edge learned 0.1739, shrunk toward group 0.0215
+      held-out x -0.5: RMS target value 0.1665; RMS error group 0.0290, sourced tau 0.35 0.0181, sourced tau 0.7 0.0338, per-edge learned 0.0937, shrunk toward group 0.0292
+      held-out x -0.1: RMS target value 0.0269; RMS error group 0.0064, sourced tau 0.35 0.0039, sourced tau 0.7 0.0082, per-edge learned 0.0174, shrunk toward group 0.0066
+      held-out x +0.1: RMS target value 0.0247; RMS error group 0.0064, sourced tau 0.35 0.0040, sourced tau 0.7 0.0079, per-edge learned 0.0187, shrunk toward group 0.0064
+      held-out x +0.5: RMS target value 0.1059; RMS error group 0.0309, sourced tau 0.35 0.0206, sourced tau 0.7 0.0394, per-edge learned 0.0913, shrunk toward group 0.0297
+      held-out x +2.0: RMS target value 0.2809; RMS error group 0.1021, sourced tau 0.35 0.0703, sourced tau 0.7 0.1272, per-edge learned 0.3694, shrunk toward group 0.0989
+-- spread of the true values within the group: logit e ~ N(0, 1.0^2), so the headroom e/(1 - e) = K/S0 (OD:201) varies by a factor exp(1.0) per SD; drawn e: median 0.569, 10-90% [0.305, 0.787]
+   trained on        small (n 10 per edge): group value e* 0.558; per-edge SE median 5.29
+      held-out x -1.0: RMS target value 0.5000; RMS error group 0.0000, sourced tau 0.35 0.0000, sourced tau 0.7 0.0000, per-edge learned 0.0000, shrunk toward group 0.0000
+      held-out x -0.9: RMS target value 0.4106; RMS error group 0.0302, sourced tau 0.35 0.0199, sourced tau 0.7 0.0333, per-edge learned 0.2637, shrunk toward group 0.0303
+      held-out x -0.5: RMS target value 0.1793; RMS error group 0.0399, sourced tau 0.35 0.0151, sourced tau 0.7 0.0293, per-edge learned 0.1302, shrunk toward group 0.0402
+      held-out x -0.1: RMS target value 0.0305; RMS error group 0.0090, sourced tau 0.35 0.0039, sourced tau 0.7 0.0066, per-edge learned 0.0249, shrunk toward group 0.0091
+      held-out x +0.1: RMS target value 0.0285; RMS error group 0.0092, sourced tau 0.35 0.0037, sourced tau 0.7 0.0075, per-edge learned 0.0262, shrunk toward group 0.0092
+      held-out x +0.5: RMS target value 0.1269; RMS error group 0.0463, sourced tau 0.35 0.0172, sourced tau 0.7 0.0294, per-edge learned 0.1216, shrunk toward group 0.0464
+      held-out x +2.0: RMS target value 0.3684; RMS error group 0.1685, sourced tau 0.35 0.0728, sourced tau 0.7 0.1259, per-edge learned 0.5446, shrunk toward group 0.1684
+   trained on     moderate (n 10 per edge): group value e* 0.560; per-edge SE median 1.14
+      held-out x -1.0: RMS target value 0.5000; RMS error group 0.0000, sourced tau 0.35 0.0000, sourced tau 0.7 0.0000, per-edge learned 0.0000, shrunk toward group 0.0000
+      held-out x -0.9: RMS target value 0.4106; RMS error group 0.0303, sourced tau 0.35 0.0120, sourced tau 0.7 0.0365, per-edge learned 0.1787, shrunk toward group 0.0297
+      held-out x -0.5: RMS target value 0.1793; RMS error group 0.0399, sourced tau 0.35 0.0152, sourced tau 0.7 0.0326, per-edge learned 0.1118, shrunk toward group 0.0410
+      held-out x -0.1: RMS target value 0.0305; RMS error group 0.0090, sourced tau 0.35 0.0037, sourced tau 0.7 0.0063, per-edge learned 0.0217, shrunk toward group 0.0086
+      held-out x +0.1: RMS target value 0.0285; RMS error group 0.0092, sourced tau 0.35 0.0036, sourced tau 0.7 0.0072, per-edge learned 0.0222, shrunk toward group 0.0092
+      held-out x +0.5: RMS target value 0.1269; RMS error group 0.0463, sourced tau 0.35 0.0207, sourced tau 0.7 0.0342, per-edge learned 0.1024, shrunk toward group 0.0463
+      held-out x +2.0: RMS target value 0.3684; RMS error group 0.1682, sourced tau 0.35 0.0653, sourced tau 0.7 0.1278, per-edge learned 0.4497, shrunk toward group 0.1727
+   trained on losses+large (n 10 per edge): group value e* 0.564; per-edge SE median 0.581
+      held-out x -1.0: RMS target value 0.5000; RMS error group 0.0000, sourced tau 0.35 0.0000, sourced tau 0.7 0.0000, per-edge learned 0.0000, shrunk toward group 0.0000
+      held-out x -0.9: RMS target value 0.4106; RMS error group 0.0304, sourced tau 0.35 0.0133, sourced tau 0.7 0.0337, per-edge learned 0.1594, shrunk toward group 0.0306
+      held-out x -0.5: RMS target value 0.1793; RMS error group 0.0400, sourced tau 0.35 0.0166, sourced tau 0.7 0.0294, per-edge learned 0.0867, shrunk toward group 0.0403
+      held-out x -0.1: RMS target value 0.0305; RMS error group 0.0091, sourced tau 0.35 0.0038, sourced tau 0.7 0.0080, per-edge learned 0.0178, shrunk toward group 0.0089
+      held-out x +0.1: RMS target value 0.0285; RMS error group 0.0092, sourced tau 0.35 0.0040, sourced tau 0.7 0.0064, per-edge learned 0.0197, shrunk toward group 0.0089
+      held-out x +0.5: RMS target value 0.1269; RMS error group 0.0462, sourced tau 0.35 0.0167, sourced tau 0.7 0.0314, per-edge learned 0.0797, shrunk toward group 0.0458
+      held-out x +2.0: RMS target value 0.3684; RMS error group 0.1676, sourced tau 0.35 0.0635, sourced tau 0.7 0.1567, per-edge learned 0.3708, shrunk toward group 0.1711
+   (an edge whose movers are all held out has no training information: under per-edge learning it keeps its initial value, here 0.5, and under a group it takes the group value)
+[elapsed 266 s]
+
+======================================================================================================================
+I9 a random graph with loops, settled to its fixed point: per-edge e against e grouped by relation type or by a crossing grouping, whole perturbations held out by seed node (PR:1875's rule in miniature)
+======================================================================================================================
+   80 nodes, 197 edges, 4 relation types, 70% positive signs; 400 single-seed perturbations, 329 training, 71 held out whole (seeds in a held-out set of 12 nodes)
+-- regime moderate: settled in 27 iterations (-1 = not converged); share of node values at the floor 0.0000
+   training perturbations that move an edge's source by more than 0.02: median 12, edges with none: 13 of 197
+   Jacobian (1316, 217) in 14 s
+   edges with exactly zero information: 23 of 197; of these, target reaches no module node: 12; source never moved by a training perturbation: 11
+   (a) per-edge e, all 197 learned with the head (gains known): SE median inf; share > 0.5: 1.00; share inf: 0.97
+       one edge learned alone (the others known): SE median 17, 10% 1.9; share > 0.5: 1.00; share inf: 0.12
+   (b) e grouped by relation type (4 groups), sizes [49, 51, 53, 44]: SE gains known 0.449, 0.49, 0.776, 0.722; gains learned 2.2, 2.17, 3.81, 3.49
+   (b) e grouped by target kind, crossing relations (3 groups), sizes [70, 64, 63]: SE gains known 0.476, 0.355, 0.472; gains learned 1.37, 1.26, 1.31
+   held-out check: edges moved (> 0.02) by held-out perturbations but by no training perturbation: 10
+-- regime losses+large: settled in 34 iterations (-1 = not converged); share of node values at the floor 0.0063
+   training perturbations that move an edge's source by more than 0.02: median 32, edges with none: 11 of 197
+   Jacobian (1316, 217) in 17 s
+   edges with exactly zero information: 23 of 197; of these, target reaches no module node: 12; source never moved by a training perturbation: 11
+   (a) per-edge e, all 197 learned with the head (gains known): SE median inf; share > 0.5: 1.00; share inf: 0.92
+       one edge learned alone (the others known): SE median 5.91, 10% 0.636; share > 0.5: 0.96; share inf: 0.12
+   (b) e grouped by relation type (4 groups), sizes [49, 51, 53, 44]: SE gains known 0.187, 0.228, 0.224, 0.224; gains learned 0.23, 0.258, 0.293, 0.271
+   (b) e grouped by target kind, crossing relations (3 groups), sizes [70, 64, 63]: SE gains known 0.191, 0.15, 0.161; gains learned 0.212, 0.167, 0.186
+   held-out check: edges moved (> 0.02) by held-out perturbations but by no training perturbation: 8
+[elapsed 298 s]
+
+all done in 298 s

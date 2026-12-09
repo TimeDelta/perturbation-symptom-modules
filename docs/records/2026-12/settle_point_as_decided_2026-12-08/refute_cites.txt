@@ -1,0 +1,160 @@
+D1|PR|3132|3136|saturation inside the fixed-point loop, soft
+D1|OD|201|201|a product of two states has no 1-Lipschitz bound
+D1|OD|201|201|the shape of cases 2 (modulators), 4, 6, 9 and 10
+D1|OD|217|217|plain positive edges weighted by resting Gs activity, the linearisation of the conjunction at rest
+D1|SS|367|368|a product, not a sum
+D1|SS|367|367|a ratio
+D1|PR|3102|3102|Headroom stays one value per node
+D2|EQ|1221|1221|complete knockout at magnitude 1
+D2|LRE|51|55|catalyzed_by
+D2|LRE|51|55|substrate_of
+D2|LRE|51|55|mass action
+D2|LRE|51|55|depletes_substrate
+D2|SS|56|56|−1 for a loss
+D3|OD|232|232|no edge into a scalar `VM_c` represents it, under any option below
+D3|OD|232|232|g_i |E_i - V_rest| / g_total
+D3|OD|232|232|the pump-clamped pool sensitivities
+D3|MP|10|16|in its linearised form, which is exact to first order around the resting state
+D3|PR|3150|3152|is computed from the built edges once item 37 is built
+D4|OD|201|201|Saturation belongs to the edge, not the node
+D4|OD|201|201|Nothing here is ruled
+D5|PR|4040|4044|real part is below one
+D5|EQ|453|456|reduced coordinates
+D6|BPG|437|438|if source == target
+D6|SS|370|370|integral
+D7|LRE|1264|1264|the learned gain carries the sign
+D8|PR|3133|3134|activity not being able to fall below zero
+D8|LRE|127|139|product_opposes
+D8|SS|256|256|carried in millivolts
+D9|LRE|1766|1766|bottleneck
+D9|LRE|1769|1769|compartment_ph_weight
+D9|SS|196|196|Fraction of activity a node keeps given the pH shift in its compartment
+D9|SS|220|220|max over routes of min over nodes
+D9|PR|3139|3139|the bottleneck and the pH ceiling inside the loop
+D9|LRE|358|361|overstates
+D9|LRE|364|366|which nodes are perturbed
+D10|LRE|1881|1887|mean over those classes
+D10|LRE|1881|1887|.mean(dim=2
+D10|SS|244|244|One lane's response reaches another only through the shared extracellular pool
+D11|PR|1749|1749|a currency node's outgoing edges are dropped
+D11|LRE|35|37|receive the response but do not pass it on
+D11|OD|232|232|the pools kept as inputs
+D12|PR|4029|4030|stability under equal response rates, which is the criterion registered
+D12|OD|263|263|stable means the relaxation settles under equal response rates
+D12|SS|345|345|D cancels at steady state
+D13|PR|4030|4032|the next level's relaxation lands on another stable state
+D13|ER|45|50|without the flag
+D14|PR|4032|4034|halfway between the highest and the lowest value
+D14|PILOT|146|147|0.876, 0.475, 0.194 and 0.097
+D14|ER|432|435|contract
+D15|PR|4045|4045|the branch from rest is read
+D15|PR|4050|4052|Left out is a state only another history reaches
+D15|OD|259|259|deferred
+D16|PR|4007|4008|read at its full level alone, the steady state of 37f reached from rest
+D17|PR|4004|4004|raised from 0 to its full exposure
+D17|PR|4009|4012|Rest is not one of the levels read
+D18|PR|4006|4007|previous level's steady state
+D19|PR|3090|3092|read at one resting potential
+D19|PR|3592|3592|an adverse event on a drug's label
+D20|PR|4132|4132|the zero state
+D20|SS|374|374|circadian clock
+D21|SS|356|356|full fixed point of the mean dose
+D21|PR|4005|4005|therapeutic input
+D21|PR|4014|4016|highest logit over the levels
+D22|PR|3092|3092|-72.6 mV
+D23|LRE|1727|1727|no in-degree divisor
+D23|LRE|1708|1708|entry_gain_logit
+D23|SS|56|56|skip the divisor
+D23|SS|371|371|a per-drug input weight computed before the loop
+D23|PR|3376|3377|from an enzyme to a medication it clears with sign -1
+D24|PR|3368|3369|a concentration sweep gives the multiple readouts
+D24|PR|2546|2546|occupancy is the magnitude
+D24|PR|3367|3367|renormalised to 1 per drug
+D24|PR|3203|3204|receptor reserve would break
+D25|PR|4147|4149|while the gain clamp stands one round contracts by at most q = 0.9
+D25|PR|4160|4160|holds until the saturation commit
+D25|ER|38|39|can converge on a fixed point the relaxation itself moves away from
+D26|PR|4019|4023|Chronic adaptation
+D26|OD|238|238|the design is open
+C1|PILOT|45|47|test values, not sourced, registered or physiological
+C1|OD|201|201|f(x) = e x / (1 + (1 - e) x)
+C2|OD|201|201|A saturation constant belongs to one ligand acting on one protein
+C2|OD|201|201|the source-side shape the registered `forward_cone` normalisation refuses
+C2|SS|369|369|542 conjunctions, 238 disjunctions, not told apart
+C2|LRE|54|54|mass action
+C2|SS|369|369|a weighted sum is neither
+C3|OD|201|201|only e relative to the node's other inputs would survive, not its absolute size
+C3|SS|345|345|a steady-state gain is an elasticity times a flux share
+C4|PR|3175|3176|projection gives dead ones
+C5|PR|3134|3138|so the nine populations sourced as unbounded get no ceiling
+C5|PR|3154|3154|which node kinds can take a sourced headroom
+C5|PR|3167|3168|stays fixed
+C5|OD|267|267|can have no stable state
+C6|PR|3143|3144|it will still allow unclamped gains
+C6|LRE|1302|1307|maximum_gain
+C6|PR|3168|3169|it should probably apply to other param types too
+C7|PR|3155|3156|R7 I'm just saying it's no longer needed so unregister it
+C7|PR|3160|3162|since a linear map without the divisor can have no stable state
+C7|OD|201|201|has had no object since the owner withdrew the registered
+C7|LRE|441|441|so the iteration contracts
+C7|LRE|473|473|NORMALISATIONS
+C7|RMM|2046|2046|forward_cone
+C7|LRE|55|56|losing one of k catalysts removes 1/k of the input
+C8|LRE|1499|1499|b only grows and is bounded by 1
+C8|LRE|1509|1510|so it carries no gradient
+C8|LRE|365|365|only on the graph, the class weights and which nodes are perturbed
+C8|OD|201|201|conjunction belongs on a non-negative availability quantity
+C9|SS|221|221|at each protein's optimum under 9.135
+C9|SS|372|372|the case may be moot
+C9|OD|256|256|is a defect to repair
+C9|OD|201|201|a gate on throughput, as the review asked of the pH
+C10|PR|2488|2488|C / (C + Kd)
+C10|PR|3366|3367|The seed split is the occupancy split of 37h
+C10|SS|62|62|in proportion to their occupancy
+C10|OD|230|230|with the input weight fixed at 1 and the seed given as a fraction of activity
+C10|LRE|1486|1487|log_input_weight
+C10|LRE|97|97|gain_entry
+C10|SS|371|371|154 of 222
+C11|PR|4061|4061|measured time
+C11|ER|49|50|is crossed, and the jump kept, without the flag
+C12|PR|4138|4139|is run by the plain undamped iteration from rest
+C12|PILOT|86|86|Anderson mixing did not make the jump
+C13|RT|24|25|the partition is a function of the observation time rather than a list
+C13|FP|15|15|not evidence
+C14|OD|268|268|needs an absolute part well below the threshold
+C15|PR|4129|4130|does not assume uniqueness
+C15|OD|201|201|or as a gate reading a quantity constant within a perturbation
+C16|OD|238|238|a slow adaptive state per receptor node driven by its integrated occupancy
+C16|FP|203|203|the full fixed point is the end of the slow layer
+C18|PR|4123|4124|P being the extracellular pool's mean and the presence mask
+C18|PR|168|169|one pool shared by the classes other than all cells
+C19|LRE|102|103|An entry node with no incoming edge holds its own input at every step
+C19|PR|3300|3301|with fu an attribute of the drug node
+C19|PR|3395|3395|are silent in every perturbation of the study
+H|PR|3587|3591|For perturbations held out of training whole
+H|PR|3591|3591|The claim is about labels
+H|PR|3609|3609|It does not cover the graph
+H|PR|1874|1878|is held out whole when any of its targets is in it
+H|PR|1915|1918|61.2 percent of its mechanisms are new on average
+H|PR|1978|1980|21.2 percent of the held-out side
+H|PR|2665|2666|labelled share on the fit rows
+H|PR|3187|3188|learned from the first build, inside their clamps
+H|PR|3218|3219|with a per-pair offset shrunk toward the class value
+H|PR|3916|3916|is never module support
+H|PR|3942|3945|validation or test fold
+H|OD|268|268|one set of weights per node type and no bias
+H|OD|268|268|formed over the training rows
+H|THS|22|26|stays in training unless the gene side's own rule happens to draw it
+H|THS|32|35|none is ruled
+H|RMM|1970|1971|laboratory
+H|RMM|2523|2524|not implemented with
+H|PR|1888|1889|this is what puts a mechanism the model never trained on into every held-out drug
+H|PR|3578|3578|wording accepted
+H|RR|28|28|closed-form steady state
+H|PR|2644|2644|mechanistically identifiably predictive nosology
+H|PR|3893|3894|fewer than two
+H|OD|230|230|the owner's
+H|LRE|1106|1107|log_input_weight
+H|PUL|9|12|the probability that the link is real
+H|PR|3369|3369|labels not being dose-resolved
+H|SS|204|204|present or absent

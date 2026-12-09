@@ -1,0 +1,18 @@
+carriers: False | relations 23
+max row sum of |S|: 1.0000000591389835
+iteration check uniform g=0.5: h(VM_c) -1.3137e-05
+iteration check uniform g=0.9: h(VM_c) -1.3262e-04
+(c) as built: 200 draws: positive 0, negative 200; min -9.663e-05 max -7.182e-11 | with random node weights in [0,1] on genes, reactions and entities: positive 0, negative 200, min -2.074e-05 max -1.422e-13 (103 s)
+   gains at the max: {'activates': 0.353, 'binds': 0.888, 'catalyzed_by': 0.093, 'catalyzes_reverse_transport': 0.571, 'changes_ion_pool': 0.056, 'changes_redox_pool': 0.061, 'cofactor_of': 0.188, 'couples_primary': 0.146, 'couples_secondary': 0.306, 'depletes_substrate': 0.047, 'driving_force': 0.0, 'g_alpha_regulates_effector': 0.136, 'inhibits': 0.091, 'member_of': 0.327, 'oxidatively_modifies': 0.023, 'produces_oxidant': 0.787, 'product_of': 0.553, 'product_opposes': 0.134, 'redox_capacity': 0.227, 'regulates_release': 0.313, 'regulates_transcription_of': 0.328, 'substrate_of': 0.111, 'voltage_gates': 0.764}
+(b) +Na-only edge: 200 draws: positive 200, negative 0; min +1.962e-06 max +1.203e-02 | with random node weights in [0,1] on genes, reactions and entities: positive 200, negative 0, min +4.678e-09 max +8.375e-03 (105 s)
+   gains at the max: {'activates': 0.894, 'binds': 0.193, 'catalyzed_by': 0.862, 'catalyzes_reverse_transport': 0.86, 'changes_ion_pool': 0.474, 'changes_redox_pool': 0.507, 'cofactor_of': 0.178, 'couples_primary': 0.71, 'couples_secondary': 0.437, 'depletes_substrate': 0.686, 'driving_force': 0.83, 'g_alpha_regulates_effector': 0.561, 'inhibits': 0.626, 'member_of': 0.494, 'oxidatively_modifies': 0.118, 'produces_oxidant': 0.413, 'product_of': 0.056, 'product_opposes': 0.163, 'redox_capacity': 0.883, 'regulates_release': 0.342, 'regulates_transcription_of': 0.122, 'substrate_of': 0.392, 'voltage_gates': 0.054}
++NALCN-class edge: 200 draws: positive 200, negative 0; min +5.704e-07 max +9.844e-03 | with random node weights in [0,1] on genes, reactions and entities: positive 200, negative 0, min +4.076e-09 max +7.496e-03 (143 s)
+   gains at the max: {'activates': 0.861, 'binds': 0.729, 'catalyzed_by': 0.872, 'catalyzes_reverse_transport': 0.315, 'changes_ion_pool': 0.268, 'changes_redox_pool': 0.795, 'cofactor_of': 0.751, 'couples_primary': 0.8, 'couples_secondary': 0.392, 'depletes_substrate': 0.372, 'driving_force': 0.853, 'g_alpha_regulates_effector': 0.182, 'inhibits': 0.15, 'member_of': 0.155, 'oxidatively_modifies': 0.272, 'produces_oxidant': 0.376, 'product_of': 0.345, 'product_opposes': 0.414, 'redox_capacity': 0.032, 'regulates_release': 0.308, 'regulates_transcription_of': 0.457, 'substrate_of': 0.049, 'voltage_gates': 0.433}
+(c) corner all 0.9: h(VM_c) -1.326e-04
+(c) corner dep~0: h(VM_c) -2.262e-06
+(c) corner dep~0, sub~0: h(VM_c) -1.706e-06
+(c) corner prod~0: h(VM_c) -1.327e-04
+(c) corner dep~0, df only Na-pool kept: h(VM_c) -2.262e-06
+(c) corner dep~0, binds -0.9: h(VM_c) -2.262e-06
+(c) corner dep~0, activates 0.9, others 0.05: h(VM_c) -1.726e-06
+exit 0

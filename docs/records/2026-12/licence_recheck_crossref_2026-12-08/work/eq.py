@@ -1,0 +1,15 @@
+import json
+P="docs/exploration_queue.md"
+L=[]
+def a(line, work, doi, kind, cur, cls, second="", pmid="", kf="living_document"):
+    L.append(dict(path=P,line=line,work=work,doi=doi.lower(),pmid=pmid,kind=kind,current_state=cur,state_class=cls,second_source_recorded=second,kind_of_file=kf))
+a(244,"iPTMnet","", "dataset_or_database","'its licence pages contradict each other (CC BY-NC-SA 4.0 on the site, CC BY 4.0 at the foot of the README)'","unverified")
+a(273,"Goldbeter and Koshland 1981, PNAS 78:6840-6844 (goldbeter1981amplified)","10.1073/pnas.78.11.6840","published_work","'PNAS 1981, licence unverified on PubMed, PMC, Crossref and OpenAlex' (quotation only)","no_crossref_licence_recorded",second="docs/references.bib goldbeter1981amplified note: 'Licence unverified: no statement on the pages, PMC and Crossref carry none, OpenAlex oa_status green via PMC' (not in label_source_review.md or data_sources.md)",pmid="6947258")
+for w,d,pm in [("Kapur et al. 2000, Am J Psychiatry (kapur2000relationship)","10.1176/appi.ajp.157.4.514",""),("Meyer et al. 2004, Am J Psychiatry (meyer2004serotonin)","10.1176/appi.ajp.161.5.826","15121647"),("Ludden 1991, Clin Pharmacokinet (ludden1991nonlinear)","10.2165/00003088-199120060-00001","2044328"),("Ghabrial et al. 1994, J Pharm Sci (ghabrial1994product)","10.1002/jps.2600830704","7965671")]:
+    a(327,w+" - item 5 occupancy literature",d,"published_work","'None of the four is open access, so only the abstracts are held' (no licence statement read)","unverified",pmid=pm)
+a(506,"Gilfillan et al. 2008, Am J Hum Genet (gilfillan2008slc9a6)","10.1016/j.ajhg.2008.01.013","published_work","'Gilfillan 2008's licence is still read from PMC's copyright record only'","unverified",second="docs/references.bib gilfillan2008slc9a6 note: 'Not open: \"All right reserved\" by PMC's copyright record' (not in label_source_review.md or data_sources.md)",pmid="18342287")
+a(581,"Casey, Grinstein and Orlowski 2010, Nat Rev Mol Cell Biol (endosomal pH via BioNumbers BNID 115761)","10.1038/nrm2820","published_work","'Resting endosomal pH: 6.3 early, 6.5 recycling, 5.5 late (Casey et al. 2010 via BioNumbers 115761, licence unverified)'","unverified",second="docs/data_sources.md line 101: 'unverified. Read at bionumbers ... which states no licence ... the primary review is behind a publisher paywall'")
+a(1465,"CPIC data-usage policy (www.clinpgx.org/page/dataUsagePolicy)","", "dataset_or_database","'Their CC0 licence is verified; the further data-usage policy ... declines automated readers and is \"Unread and the owner's to open\" ... it is read before a CPIC row enters a build'","pending_or_owed",second="docs/data_sources.md line 94; docs/label_source_review.md section 15.5")
+a(1653,"Rat region-resolved Kp,uu papers found by the Fable check of 3 December 2026 (item 28 piece b; e.g. Luptakova et al. 2021)","", "published_work","'The Fable follow-ups the check left open (licence sentences for the rat regional papers, the Svane 2024 full text, ...) are owed only if piece b is ever revisited'","pending_or_owed")
+json.dump(L,open("eq.json","w"),indent=1)
+print(len(L))

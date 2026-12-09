@@ -1,0 +1,209 @@
+answers_item 60 chenengerer2019two :: Licence sentence in the article: "This article is licensed under a Creative Commons Attribution 4.0 International License".
+answers_item 151 kikuchi2008glycine :: Abstract read (PubMed record); the full text XML is held (Europe PMC REST, saved d4fa643feb4eb5fd.txt) and was read only for its licence sentence: "This is an open access article distributed under the terms of the Creative Commons Attribution License".
+answers_item 202 cooper2022ketoglutaramate :: Licence sentence in the article: "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY)".
+golgi_calciu 25 lissandron2010unique :: Licence line on the page: "Freely available online through the {PNAS} open access option." Fields from the {PubMed} record, confirmed against Europe {PMC}'s record (author list, journal, year, volume, issue, pages agree).
+golgi_calciu 52 vanbaelen2004pumps :: No cell type and no neuron in its {MeSH} terms.
+golgi_calciu 66 sepulveda2009silencing :: Rights line in the article: "Copyright (c) 2009 Society for Neuroscience"; | Europe {PMC}'s record gives the licence field "cc by-nc-sa".
+golgi_calciu 104 greotti2019familial :: Europe {PMC}'s record gives the licence field "cc by-nc-nd".
+golgi_calciu 117 aulestia2015differential :: ABSTRACT ONLY, read on Fable on 8 December 2026. {HeLa} cells (by the {MeSH} terms), aequorin probes: the cis-{Golgi} "accumulates {Ca2+} ... through the ... {SERCA}"; the trans-{Golgi} has an {SPCA}-1 part that inositol trisphosphate does not mobilise and a {SERCA} part that it does;
+golgi_calciu 130 li2013golgi :: Europe {PMC}'s record gives the licence field "cc by-nc".
+mar11311_cal 23 bordbar2011iabrbc283 :: CC BY 2.0 as PubMed Central records it ("Copyright (c)2011 Bordbar et al; licensee BioMed Central Ltd.", creativecommons.org/licenses/by/2.0/). | Second source, the article's permissions element in Europe PMC's full-text XML, read 8 December 2026: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestri
+mar11311_cal 139 park2025suppression :: CC BY 4.0, read in the article's permissions element in Europe PMC's full-text XML on 8 December 2026: "This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited."
+mar11311_cal 176 kunertkeil2006tissue :: CC BY 2.0 as PubMed Central records it ("Copyright (c) 2006 Kunert-Keil et al; licensee BioMed Central Ltd."). | Second source, the article's permissions element in Europe PMC's full-text XML, read 8 December 2026: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and repro
+mar11311_cal 251 hoenderop2001function :: For TRPV5 and against TRPV6 in brain tissue; the abstract does not name the species of the tissue (PubMed's MeSH terms for the record include "Mice" and no other animal, an indexer's term).
+ph_optimum_i 52 morenosanchez2008metabolic :: Quoted in docs/records/2026-12/ph\_optimum\_identifiability\_controls\_2026-12-07.md: "overexpression of only one 'limiting' step leads to a flux control redistribution, a condition at which other steps now become rate limiting";
+ph_optimum_p 57 zaretckii2024approaching :: Licence, read on 8 December 2026 in the licence element of Europe PMC's full-text XML (saved 69699124f63a983f.txt): "Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/)." Found in that XML on 8 December 2026: "the mean absolute error of ∼0.7 for random and homology splits"; | Code licence Po
+ph_optimum_p 99 qiu2025deep :: Its repository (github.com/SizheQiu/CatOpt, GPL-3.0 per LICENSE at commit b1484efa) holds the EpHod test set with organism names and the per-enzyme predictions of four models, the files the record's own measurements were taken on.
+ph_optimum_p 209 chan2009evidence :: Licence, read on 8 December 2026 in the licence element of the XML that check saved: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited." From the full text, as the compartment-tracking record's dra
+ph_optimum_p 368 gao2026enzoracle :: Licence per the bioRxiv record: cc\_by\_nc\_nd.
+ph_optimum_p 377 hu2026acenet :: Licence per the bioRxiv record: cc\_by.
+references.b 396 davis2025ctd :: "All aspects of CTD are freely available to non-commercial users; commercial users are asked to purchase a license in order to download CTD data files to their systems" (data availability). | The data file's terms ask for this citation, links to CTD and a notice of use (data/releases/v0.4/literature/CTD_TERMS.md).
+references.b 416 ref31_orphadata2026product6 :: Release 2026-06-23, CC BY 4.0.
+references.b 732 pan2024csgdn :: PubMed dates the issue 22 November 2024; the article carries a 2025 copyright
+references.b 1263 levi2021domino :: "We observed that GO terms enriched in modules detected on the real data were often also enriched on modules found on randomly permuted data." (abstract).
+references.b 1316 haynes2018gene :: Open access, CC BY (Europe PMC isOpenAccess Y, license cc by).
+references.b 1329 stoeger2018large :: Open access, CC BY (Europe PMC isOpenAccess Y, license cc by).
+references.b 1392 karczewski2022genebass :: Decision 9.73 and docs/label_source_review.md section 33.3: licence read 17 October 2026 in the terms text of the Genebass site's script, "The association results data produced by genebass are available under the Creative Commons Attribution 4.0 International (CC BY 4.0) license"; the browser's phenotype list holds the online mental health questionnaire's recent-symptom items and the unusual experiences, and not the 
+references.b 1771 harding2024iuphar :: "an open-access, expert-curated, online database that provides succinct overviews and key references for pharmacological targets and their recommended experimental ligands.
+references.b 2400 alqassabi2024database :: CC BY 4.0.
+references.b 2838 zou2025kpuu :: The Author(s), under exclusive licence to American Association of Pharmaceutical Scientists." (PubMed copyright record); no PubMed Central record.
+references.b 2864 wanat2023chromatographic :: CC BY 4.0 ("© 2023 by the authors.", PubMed Central record).
+references.b 2926 morales2024unbound :: A compilation of Kp,uu,brain for 157 compounds with the method, species and reference of each (supplementary data sheet 2, CC BY 4.0); counted in docs/generated/effect_site_data_coverage.md.
+references.b 2939 sato2021translational :: Licence CC BY 4.0, read in the article's permissions block: "Open Access This article is licensed under a Creative Commons Attribution 4.0 International License"
+references.b 2965 yates2024g2p :: The data licence, CC BY 4.0, was read on the resource's own page on 11 October 2026 (section 11.2 of that document)
+references.b 3004 foreman2022decipher :: Terms of DECIPHER's bulk data: "The openly consented patient data is available for bulk download for research purposes, subject to a data access agreement" (docs/label_source_review.md, section 11.2)
+references.b 3017 wilson2026impc :: Licence read on the portal on 11 October 2026: "The IMPC makes this dataset publicly available under the Creative Commons Attribution 4.0 International license"
+references.b 3040 rehm2015clingen :: ClinGen's terms (page dated January 26, 2018, read by the repository owner on 11 October 2026): "All curated content published by ClinGen is available free of restriction under the CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
+references.b 4868 turei2026omnipath :: Quoted: "Causality of interactions is represented by three columns (is_directed, is_stimulation, is_inhibition); in addition, "consensus" alternatives of these columns provide a majority vote across all resources." Licence: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License".
+references.b 6538 taussig1994bidirectional :: Licence {CC} {BY}, read on the foot of p. 6093 of the publisher's own page, "This is an Open Access article under the {CC} {BY} license"; no version number is stated there
+references.b 6633 schoneberg2021gpcrmutations :: Read in full from the owner's supplied {PDF}, 26 October 2026; the earlier pass had only the abstract, the article having no {PMC} identifier despite its open licence. | Licence {CC} {BY-NC} 4.0, read on p. 89 of the publisher's own page: "This is an open access article distributed under the {CC} {BY-NC} Attribution 4.0 International license", with copyright held by the authors
+references.b 6733 langthaler2023minipig :: CC BY-NC-ND 4.0, read on its own first page.
+references.b 6758 gustafsson2019regional :: Open access (Scientific Reports); | Europe PMC isOpenAccess Y
+references.b 6797 mateus2014cellbased :: Europe PMC isOpenAccess Y (PMC3985417)
+references.b 6927 hammarlundudenaes2008rateextent :: Open access (Europe PMC isOpenAccess Y, PMC2469271)
+references.b 6953 storelli2021ref :: Open access (Europe PMC isOpenAccess Y, PMC8360000)
+references.b 7031 zhang2023abctransporters :: Open access (Europe PMC isOpenAccess Y, PMC10221359)
+references.b 7044 verscheijden2021pgpactivity :: Open access (Europe PMC isOpenAccess Y, PMC8380243)
+references.b 7057 shannon2013microdialysis :: Open access (Europe PMC isOpenAccess Y, PMC3663257)
+references.b 7070 granerud2025microdialysis :: Open access (Europe PMC isOpenAccess Y, PMC11889025)
+references.b 7096 kondapalli2014endosomalnhe :: Two isoforms, NHE6 and NHE9 are highly expressed in brain, including hippocampus and cortex." Licence CC BY, read on the publisher's page on Fable on 28 November 2026: "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). | The use, distribution or reproduction in other forums is permitted, provided the original author(s) or licensor are credited and that the
+references.b 7502 antonopoulos2026zeroshot :: Licence {CC} {BY} 4.0, read on p. 1 ("distributed under the terms of the Creative Commons Attribution License"), the version from the Europe {PMC} {XML} license\_ref.
+references.b 7568 hubel2014dynamics :: FULL TEXT read on Fable in PubMed Central on 4 November 2026; open access (Europe {PMC} isOpenAccess Y); every field read from the PubMed record and confirmed against Europe {PMC}.
+references.b 7605 haghighi2000molecular :: Europe PMC inPMC Y, licence cc by-nc-sa
+references.b 7618 yang1990ion :: Europe PMC isOpenAccess Y, licence cc by-nc-sa (PMC2229030); the full-text XML service returned the front matter only
+references.b 7683 egan2004contribution :: Europe PMC inPMC Y, licence cc by-nc-sa
+references.b 7708 wollmuth1992ionic :: Europe PMC isOpenAccess Y, licence cc by-nc-sa (PMC2229118); the full-text XML service returned the front matter only
+references.b 7850 hille1972permeability :: Europe PMC isOpenAccess Y, licence cc by-nc-sa
+references.b 7876 jahr1990voltage :: Europe PMC inPMC Y, licence cc by-nc-sa
+references.b 7914 adams1980permeability :: Europe PMC isOpenAccess Y, licence cc by-nc-sa
+references.b 8005 nutter1995monovalent :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by-nc-sa
+references.b 8018 sacchi2011changes :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by
+references.b 8031 chua2020nalcn :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by-nc
+references.b 8065 darrigo2024tauramd :: Open access: Europe PMC license field "cc by", isOpenAccess Y; | PubMed copyright statement "© 2024.
+references.b 8156 wu2018celltype :: FULL TEXT read on Fable on 6 November 2026 (PubMed Central PMC6199353, and the Europe PMC fullTextXML of the same record for the licence). | CC BY 4.0, read in the article's own permissions block: "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY)".
+references.b 8170 hay2011models :: CC BY, read in the article's own permissions block: "This is an open-access article distributed under the terms of the Creative Commons Attribution License".
+references.b 8184 almog2009characterization :: Open access, PLoS ONE.
+references.b 8266 lynagh2020asicselectivity :: Open access, Europe PMC isOpenAccess Y, licence CC BY-NC-SA
+references.b 8339 vallee2021enacdegselectivity :: Open access, Europe PMC isOpenAccess Y, licence CC BY
+references.b 8361 alexander2023conciseguideionchannels :: Open access, Europe PMC isOpenAccess Y, licence CC BY.
+references.b 8565 robb2018retcomplexi :: Europe PMC isOpenAccess Y
+references.b 8578 chouchani2014succinateret :: Europe PMC isOpenAccess Y
+references.b 8669 horvath2022kgdhcsubunitret :: Open access; | Europe PMC isOpenAccess Y
+references.b 8682 chalifoux2023pdhkgdhperoxide :: Open access; | Europe PMC isOpenAccess Y
+references.b 8981 losurdo2026signor :: Open access; | Europe PMC isOpenAccess Y
+references.b 9160 martiszus2021enhanced :: Europe PMC isOpenAccess Y, inPMC Y, licence cc0
+references.b 9174 forsberg2025evaluation :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by-nc
+references.b 9188 lee2019methylation :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by
+references.b 9202 chen2010presynaptic :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by
+references.b 9229 kang2022structure :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by
+references.b 9243 zhou2022architecture :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by
+references.b 9282 wang2019deep :: Europe PMC isOpenAccess Y, licence CC BY, PMC6379049)
+references.b 9295 samaras2020proteomicsdb :: Europe PMC isOpenAccess Y, licence CC BY-NC)
+references.b 9350 slee2013requirement :: CC BY-NC-ND per the Europe PMC licence field.
+references.b 9471 chen2023pin1 :: CC BY per the Europe PMC licence field.
+references.b 9525 yu2011chk2 :: CC BY-NC per the Europe PMC licence field.
+references.b 9820 zhong2012mcl1 :: Open access (Europe PMC isOpenAccess Y, PMC3256233)
+references.b 9924 zhong2011gata6 :: Open access (Europe PMC isOpenAccess Y, PMC3139620)
+references.b 10193 yang20224sc202 :: Open access (Europe PMC isOpenAccess Y, PMC10184781)
+references.b 10206 farkas2013wild :: Open access (Europe PMC isOpenAccess Y, PMC3765348)
+references.b 10452 ye2021lncrna :: Open access (Europe PMC isOpenAccess Y).
+references.b 10556 zhao2012nfkb1 :: Open access (Europe PMC isOpenAccess Y)
+references.b 10634 haussler2021vitamin :: Open access (Europe PMC isOpenAccess Y, PMC7839824)
+references.b 10738 bae2013mutant :: Open access (Europe PMC isOpenAccess Y, PMC3741485)
+references.b 10855 harris2008interferon :: Open access (Europe PMC isOpenAccess Y, PMC2586094)
+references.b 10880 kuang2019snp :: Open access (Europe PMC isOpenAccess Y, PMC6590578)
+references.b 10971 amente2011myc :: The one id the 2023 release cites for MYC-FOXO3, behind its default activation; the paper concerns Myc antagonising FOXO3a at FOXO3a's own target genes, not FOXO3 transcription, so it is classed indirect: "We observed that following activation, Myc is rapidly recruited to PUMA and GADD45a chromatin, with a concomitant switch in promoter occupancy from FOXO3a to Myc." Open access (Europe PMC isOpenAccess Y, PMC3239183
+references.b 11435 fusaroli2026pitfalls :: Open access (Europe PMC isOpenAccess Y, PMC12860863).
+references.b 11448 leiserson2015pancancer :: "The insulated heat model can also described in terms of a random walk with restart"; undirected diffusion gives "'hot' stars determined by a single high-scoring node and the immediate neighbors of this node" and "HotNet2 returns >80% fewer hot stars/spiders than HotNet".
+references.b 11917 selfe2024alloptical :: FULL TEXT HELD AND READ on Fable on 7 November 2026, in Europe {PMC}'s {fullTextXML} of {PMC11484818} (read with experiments/read\_public\_page.py, {SHA-256} 3e03a9334d51d475...); isOpenAccess Y. **This is dusterwald2018chloride, the project's own registered constants source, extended to bicarbonate and {pH}**: "For details of the simulation equations for ionic flux and volume change, see {D{\"u}sterwald} et al. 32. 
+references.b 11959 lombardi2019interactions :: FULL TEXT HELD AND READ on Fable on 7 November 2026, in Europe {PMC}'s {fullTextXML} of {PMC6471822} (experiments/read\_public\_page.py, {SHA-256} 3ca39791e89975d5...); isOpenAccess Y, {MDPI} {CC BY}.
+references.b 11989 boffi2018kcc2 :: FULL TEXT HELD AND READ on Fable on 7 November 2026, in Europe {PMC}'s {fullTextXML} of {PMC5788967} (experiments/read\_public\_page.py, {SHA-256} e93171eb325214c1...); isOpenAccess Y, Frontiers {CC BY}. **The best-matched {pH\_i} source for decision 9.112's bicarbonate question: a mature mammalian central neuron, in vivo.** Preparation: adult mouse, layer 2/3 pyramidal cells of motor cortex ({M1}), through a cranial
+references.b 12124 langer2022cerebrospinal :: Europe {PMC} records isOpenAccess Y, {PMC9283163}, so the full text is available if the owner wants it.
+references.b 12561 tsuboi2005naaa :: Licence read on the PDF, p. 11082: "This is an Open Access article under the CC BY license." Full text supplied by the owner, read 20 November 2026 (PDF, 11 pages, sha256 762af18df5326426c5204d9da224da39b4573ce37642dab2b45fe25f8018ea24).
+references.b 12574 ueda2001acidamidase :: Licence read on the PDF, p. 35552: "This is an Open Access article under the CC BY license." Full text supplied by the owner, read 20 November 2026 (PDF, 6 pages, sha256 8298ae1f717e1154d62030a6867b5c39bca67a3d00fe702e6680e2f95ccf082d).
+references.b 12700 schaefer2015correcting :: Open access, CC BY (Europe PMC isOpenAccess Y, license cc by).
+references.b 12765 isigkeit2022consensus :: Open access, CC BY (Europe PMC isOpenAccess Y, license cc by).
+references.b 12778 an2025inertdb :: Open access, CC BY (Europe PMC isOpenAccess Y, license cc by).
+references.b 12817 schiebroek2026balancing :: Open access, CC BY (Europe PMC isOpenAccess Y, license cc by).
+references.b 13051 kang2023islet :: FULL TEXT HELD: read on Fable on 28 November 2026 as Europe PMC's full-text XML of PMC10150516 (www.ebi.ac.uk/europepmc/webservices/rest/PMC10150516/fullTextXML; saved copy data/raw/public\_pages/fable\_2026-11-28/licences\_b/pages/PMC10150516\_europepmc\_fulltext.xml, sha256 7a582bafba1058203e56fa12ae78b332a26d3ecb04ef984cbcac4e0ebb356c18). | Read for its licence and data availability statements only, not for its fi
+references.b 13103 pahikkala2015realistic :: FULL TEXT HELD: Europe PMC fullTextXML of PMC4364066 (CC BY), read in full on Fable on 28 November 2026 (saved under data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_a/pages, 1da72bd71eeabbbb).
+references.b 13175 nguyen2019phenotypes :: FULL TEXT HELD: Europe PMC fullTextXML of PMC6450952 (CC BY), read on Fable on 28 November 2026 (pages/4d635b090d60dd51).
+references.b 13203 minikel2025sideeffects :: FULL TEXT HELD: Europe PMC fullTextXML of PMC11977994 (CC BY), read on Fable on 28 November 2026 (pages/f324c75e2e606d22).
+references.b 13227 duffy2020tissue :: FULL TEXT HELD: Europe PMC fullTextXML of PMC11206454 (CC BY-NC), saved 28 November 2026 (pages/18948341d27f015e); only the abstract and the passages on the headline result were read, on Fable.
+references.b 13252 minikel2020lof :: FULL TEXT HELD: Europe PMC fullTextXML of PMC7272226 (CC BY), read on Fable on 28 November 2026 (pages/0140d1aca6f47e16; the Discussion read in full, the rest searched).
+references.b 13339 kapoor2023leakage :: FULL TEXT HELD: read in full on Fable on 28 November 2026 by the PubMed connector's full-text tool (PMC10499856, CC BY), and saved from Europe PMC's fullTextXML (pages/aab2d4bcc58efe6f). | Open access, CC BY per Europe PMC's licence field.
+references.b 13374 joeres2025datasail :: FULL TEXT HELD: read on Fable on 28 November 2026 by the PubMed connector's full-text tool (PMC11978981, CC BY; pages/PMC11978981\_joeres2025\_datasail.txt); the main text read, the NP-hardness proof and Methods not. | Open access, CC BY per Europe PMC's licence field.
+references.b 13412 saeb2017usecase :: FULL TEXT HELD: Europe PMC fullTextXML of PMC5441397 (CC BY), saved 28 November 2026 (pages/0aa8040872f142e4); the abstract and the Introduction (which the pass called Background) read on Fable, the rest searched.
+references.b 13647 varma2006biascv :: Open access, CC BY per Europe PMC's licence field.
+references.b 13773 ivers2012allocation :: Open access, CC BY per Europe PMC's licence field.
+references.b 13814 bernett2024cracking :: Open access, CC BY per Europe PMC's licence field.
+references.b 14015 burke2015subgroup :: Open access, CC BY-NC per Europe PMC's licence field.
+references.b 14248 hutcheson2011serotonin :: Held: the abstract only (in PubMed Central as PMC3179857 but outside the open-access subset;
+references.b 14518 orphadata2025productdescription :: Section IV: "The Orphanet inventory of rare diseases is annotated with Human Phenotype Ontology (HPO) terms".
+references.b 15043 kuner1996multiple :: Europe PMC inPMC Y, licence cc by-nc-sa
+references.b 15068 chiu2022synaptic :: Europe PMC inPMC Y, open access, licence cc by
+references.b 15081 huang2014mg :: Europe PMC inPMC Y, open access, licence cc by
+references.b 15146 lyckenvik2025ion :: Europe PMC inPMC Y, open access, licence cc by
+references.b 15159 hansen2021structure :: Europe PMC inPMC Y, open access
+references.b 15185 weaver2025dynamic :: Europe PMC inPMC Y, open access, licence cc by-nc-nd
+references.b 15877 banis2017binding :: FULL TEXT READ (Europe PMC, open access, CC BY, 28 November 2026).
+references.b 15933 calvier2017allometric :: Full text read, Europe PMC fullTextXML PMC5315734, 28 November 2026 (CC BY-NC 4.0).
+references.b 15946 kim2022time :: Full text read, Europe PMC fullTextXML PMC9780873, 27 November 2026 (CC BY 4.0).
+references.b 15959 roberts2010structure :: Full text read, Europe PMC fullTextXML PMC3005109, 27 November 2026 (CC BY-NC).
+references.b 15984 wang2025rketamine :: Full text read, Europe PMC fullTextXML PMC12678371, 27 November 2026 (CC BY).
+references.b 15997 choi2019interpretation :: Full text read, Europe PMC fullTextXML PMC6523982, 27 November 2026 (CC BY 4.0).
+references.b 16010 gaohua2023interplay :: Full text read, Europe PMC fullTextXML PMC10671645, 27 November 2026 (CC BY 4.0).
+references.b 16400 lin2023wholebrain :: Full text read (Europe PMC fullTextXML of PMC10083611, 27 November 2026; open access).
+references.b 16452 girgis2016cariprazine :: Europe PMC marks it open access, licence "cc by"; the licence sentence was not located in the saved XML. | The XML's only <permissions> element reads "© Springer-Verlag Berlin Heidelberg 2016": the CC BY reading rests only on Europe PMC's license field, and the saved copy of the article states a publisher's copyright (added on commit, 28 November 2026, from the independent quote check)
+references.b 16783 dandrea2024selective :: Europe PMC inPMC Y, open access; the article's licence statement: "licensed under a Creative Commons Attribution 4.0 International License"
+references.b 16795 dandrea2025reduction :: Europe PMC inPMC Y, open access
+references.b 16808 yoshida2022prediction :: Full text read, Europe PMC fullTextXML PMC8742647, 28 November 2026 (CC BY-NC-ND by the Europe PMC record).
+references.b 16821 calvier2019scaling :: Full text read, Europe PMC fullTextXML PMC6505506, 28 November 2026 (CC BY 4.0, read in the XML).
+references.b 16834 vanrongen2025changes :: Full text read, Europe PMC fullTextXML PMC12592267, 28 November 2026 (CC BY by the Europe PMC record).
+references.b 16852 ancuceanu2025insilico :: Open access, CC BY 4.0, read in the article's own permissions block: "Licensee MDPI, Basel, Switzerland. | This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/)".
+references.b 16866 rosonovski2024europepmc :: Open access, CC BY 4.0, read in the article's own permissions block: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (https://creativecommons.org/licenses/by/4.0/), which permits unrestricted reuse, distribution, and reproduction in any medium, provided the original work is properly cited".
+references.b 16885 yu2016pdod :: Licence, read in the article's XML: "Open Access This article is distributed under the terms of the Creative Commons Attribution 4.0 International License"; | Europe PMC licence field "cc by"
+references.b 16972 schleifer2012pyrazole :: Licence as printed in the article: "Re-use of this article is permitted in accordance with the Creative Commons Deed, Attribution 2.5, which does not permit commercial exploitation" (Europe {PMC}'s record field says "cc by")
+references.b 16995 sadana2009physiological :: Copyright S. | Karger {AG} 2009; quotation only
+references.b 17018 baldwin2019insights :: Copyright {ASPET} 2019; quotation only
+references.b 17199 hu2026enhancing :: CC BY.
+references.b 17241 hu2025heterogeneous :: CC BY.
+references.b 17257 bang2023biomedical :: CC BY.
+references.b 17312 lebars2023predicting :: CC BY.
+references.b 17336 khanppnavar2024regulatory :: Licence read in the article: "licensed under a Creative Commons Attribution 4.0 International License".
+references.b 17376 krishnan2026network :: Licence on the paper: "distributed under the terms of the Creative Commons Attribution Non-Commercial ({CC} {BY}-{NC}) 4.0 License". | Crossref (issued December 2025), OpenAlex (1 December 2025) and the {PDF}'s copyright line give 2025.
+references.b 17507 reyna2018hierarchical :: FULL TEXT HELD (Europe PMC fullTextXML of PMC6129270, SHA-256 eb44f6aa..., open access).
+references.b 17521 zheng2021hidef :: Open access (PMC7789082)
+references.b 17847 stephens2017false :: Licence CC BY 4.0, from the article: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/4.0/), which permits unrestricted reuse, distribution, and reproduction in any medium, provided the original work is properly cited." An empirical Bayes prior on effects that is "unimodal, with a mode at 0", fitted across all tests.
+references.b 17863 galeano2020predicting :: Licence CC BY 4.0, from the article: "This article is licensed under a Creative Commons Attribution 4.0 International License"; | PubMed's copyright record agrees.
+references.b 17880 polyanskiy2024information :: Not for redistribution, resale or use in derivative works" and "while this version has matching equation numbers, theorems etc, the printed version will have many typos corrected".
+references.b 18405 landrum2024combining :: ABSTRACT ONLY was read (open access; full text not fetched).
+references.b 18419 kramer2020crosssite :: ABSTRACT ONLY was read (open access; full text not fetched). 12 drugs, 4 currents, 5 platforms, 17 sites; within-platform variance predominated for 4 of 12 hERG and 4 of 6 hNav1.5 drugs.
+references.b 18488 gregoire2026protein :: ABSTRACT ONLY was read (open access; full text not fetched).
+references.b 18543 turner2009bias :: ABSTRACT ONLY was read (open access).
+references.b 18714 yu2015wakefulness :: Europe PMC isOpenAccess Y
+references.b 18952 hu2024ion :: Held: the full text, read 6 December 2026 as XML from Europe PMC's REST service (PMC11381013; data/raw/public\_pages/fable\_2026-12-06/item37o\_vesicle\_ph/pages\_gaps/PMC11381013.xml); licence read in the XML: "Creative Commons Attribution CC-BY 4.0".
+references.b 18972 zhao2019phluorin :: Held: the full text, read 6 December 2026 as XML from Europe PMC's REST service (PMC6562731; saved data/raw/public\_pages/fable\_2026-12-06/item37o\_vesicle\_ph/pages\_gaps/PMC6562731.xml); licence read in the XML: "an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license" (4.0).
+references.b 19000 toledo2023condensation :: Held: the full text, read 6 December 2026 as XML from Europe PMC's REST service (PMC10201709; data/raw/public\_pages/fable\_2026-12-06/item37o\_vesicle\_ph/pages\_gaps/PMC10201709.xml); licence read in the XML: CC BY-NC-ND 4.0.
+references.b 19023 linders2022fluorescence :: Licence as the XML states it: non-commercial, no adaptations; short quotations only.
+references.b 19215 pizzi2025robust :: Licence read in the XML: "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY)." Peer-reviewed journal article (PubMed type "Journal Article"), published 15 October 2025.
+references.b 20548 bordbar2011iabrbc283 :: CC BY 2.0 as PubMed Central records it ("Copyright (c)2011 Bordbar et al; licensee BioMed Central Ltd.", creativecommons.org/licenses/by/2.0/). | Second source, the article's permissions element in Europe PMC's full-text XML, read 8 December 2026: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestri
+references.b 20664 park2025suppression :: CC BY 4.0, read in the article's permissions element in Europe PMC's full-text XML on 8 December 2026: "This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited."
+references.b 20701 kunertkeil2006tissue :: CC BY 2.0 as PubMed Central records it ("Copyright (c) 2006 Kunert-Keil et al; licensee BioMed Central Ltd."). | Second source, the article's permissions element in Europe PMC's full-text XML, read 8 December 2026: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and repro
+references.b 20776 hoenderop2001function :: For TRPV5 and against TRPV6 in brain tissue; the abstract does not name the species of the tissue (PubMed's MeSH terms for the record include "Mice" and no other animal, an indexer's term).
+references.b 20924 diel2006gbetagamma :: Licence: Crossref's record gives creativecommons.org/licenses/by/4.0/ for the version of record from 2 October 2020; the journal's page is closed to the reader by its robots file.
+references.b 20937 gao2007conditional :: Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 21 September 2020.
+references.b 21015 zimmermann1996protein :: Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 5 November 2020.
+references.b 21080 jiang2008regulation :: Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 2 October 2020.
+references.b 21106 yen2024structure :: Copyright per {PubMed}: "The Author(s), under exclusive licence to Springer Nature America, Inc.".
+references.b 21119 jiang2007use :: Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 2 October 2020.
+references.b 21178 lissandron2010unique :: Licence line on the page: "Freely available online through the {PNAS} open access option." Fields from the {PubMed} record, confirmed against Europe {PMC}'s record (author list, journal, year, volume, issue, pages agree).
+references.b 21205 vanbaelen2004pumps :: No cell type and no neuron in its {MeSH} terms.
+references.b 21219 sepulveda2009silencing :: Rights line in the article: "Copyright (c) 2009 Society for Neuroscience"; | Europe {PMC}'s record gives the licence field "cc by-nc-sa".
+references.b 21257 greotti2019familial :: Europe {PMC}'s record gives the licence field "cc by-nc-nd".
+references.b 21270 aulestia2015differential :: ABSTRACT ONLY, read on Fable on 8 December 2026. {HeLa} cells (by the {MeSH} terms), aequorin probes: the cis-{Golgi} "accumulates {Ca2+} ... through the ... {SERCA}"; the trans-{Golgi} has an {SPCA}-1 part that inositol trisphosphate does not mobilise and a {SERCA} part that it does;
+references.b 21283 li2013golgi :: Europe {PMC}'s record gives the licence field "cc by-nc".
+references.b 21557 simcikova2019identification :: "previously reported optimum of mammalian glucokinase was incorrect, affected by the ATP-induced pH shifts"; the abstract does not state the enzyme's compartment. docs/records/2026-12/ph\_optimum\_curation\_9135\_2026-12-08.md held the abstract only in its first round (found by a Europe PMC search; the article is open access, CC BY per Europe PMC) and in its second round the FULL TEXT, read through the PubMed connect
+references.b 22135 chan2009evidence :: Licence, read on 8 December 2026 in the licence element of the XML that check saved: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited." From the full text, as the compartment-tracking record's dra
+references.b 22230 yoon2022cathepsin :: Licence, read on 8 December 2026 in the licence element of the XML that check saved: "Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/)." Abstract: "cathepsin B is also active under neutral pH conditions of the cytosol, nuclei, and extracellular locations.
+references.b 22379 jenkins2009roles :: Licence: the PMC copy is an author manuscript and neither PubMed's copyright record nor the PMC page (read 8 December 2026 by the fix step of the compartment-tracking record) states one.
+references.b 22421 zaretckii2024approaching :: Licence, read on 8 December 2026 in the licence element of Europe PMC's full-text XML (saved 69699124f63a983f.txt): "Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/)." Found in that XML on 8 December 2026: "the mean absolute error of ∼0.7 for random and homology splits"; | Code licence Po
+references.b 22923 qiu2025deep :: Its repository (github.com/SizheQiu/CatOpt, GPL-3.0 per LICENSE at commit b1484efa) holds the EpHod test set with organism names and the per-enzyme predictions of four models, the files the record's own measurements were taken on.
+references.b 23111 gao2026enzoracle :: Licence per the bioRxiv record: cc\_by\_nc\_nd.
+references.b 23120 hu2026acenet :: Licence per the bioRxiv record: cc\_by.
+references.b 23169 morenosanchez2008metabolic :: Quoted in docs/records/2026-12/ph\_optimum\_identifiability\_controls\_2026-12-07.md: "overexpression of only one 'limiting' step leads to a flux control redistribution, a condition at which other steps now become rate limiting";
+references.b 24489 bong2024tmco1 :: FULL TEXT read through Europe PMC's REST service (PMC11445413, fullTextXML, saved as pages/europepmc_fulltext/cb7376a6b3ed00e1.txt); licence sentence in the article: 'This article is licensed under a Creative Commons Attribution 4.0 International License'. | Europe PMC licence field: cc by; isOpenAccess Y
+references.b 24502 mcgilvray2020er :: Europe PMC licence field: cc by; isOpenAccess Y
+references.b 24516 yang2022ca2 :: Europe PMC licence field: cc by; isOpenAccess Y
+references.b 24556 rokka2009pxmp2 :: Europe PMC licence field: cc by; isOpenAccess Y
+references.b 24610 brauburger2011sodium :: Europe PMC licence field: cc by-nc; isOpenAccess Y PubMed prints the pages as 477-82; the full range is Europe PMC's.
+references.b 24665 timney2016simple :: Europe PMC licence field: cc by-nc-sa; isOpenAccess Y
+references.b 24706 chen2023cryo :: Full text read through Europe PMC's REST service (PMC9984183, saved pages/europepmc_fulltext/000f5017176423f4.txt); licence sentence in the article: Creative Commons Attribution-NonCommercial. | Europe PMC licence field: cc by-nc; isOpenAccess Y
+references.b 24753 noland2022structure :: Licence, on the article: "This article is licensed under a Creative Commons Attribution 4.0 International License".
+references.b 24767 matsumoto2015channel :: Licence, on the article: "This is an open-access article distributed under the terms of the Creative Commons Attribution License" (CC BY 4.0)
+references.b 24795 hiyama2024brain :: Licence, on the article: "This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License"
+references.b 24904 kempson2014betaine :: Licence, read in the full text: 'This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY).' (CC BY 3.0 by its link); | Europe PMC licence field: cc by
+references.b 25010 gong2018structure :: Licence, read in the full text: 'This article is licensed under a Creative Commons Attribution 4.0 International License'; | Europe PMC licence field: cc by
+references.b 25138 chenengerer2019two :: Licence sentence in the article: "This article is licensed under a Creative Commons Attribution 4.0 International License".
+references.b 25229 kikuchi2008glycine :: Abstract read (PubMed record); the full text XML is held (Europe PMC REST, saved d4fa643feb4eb5fd.txt) and was read only for its licence sentence: "This is an open access article distributed under the terms of the Creative Commons Attribution License".
+references.b 25280 cooper2022ketoglutaramate :: Licence sentence in the article: "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY)".

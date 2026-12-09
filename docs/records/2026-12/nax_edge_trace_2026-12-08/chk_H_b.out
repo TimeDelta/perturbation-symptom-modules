@@ -1,0 +1,17 @@
+Nax edges at 03cc9190:
+       source_id        target_id relation_type  sign    weight
+NEURON_MAM02519e   MAR_NAX_SODIUM  substrate_of   1.0  1.000000
+  MAR_NAX_SODIUM NEURON_MAM02519c    product_of   1.0  1.000000
+      GENE:SCN7A   MAR_NAX_SODIUM  catalyzed_by   1.0  1.000000
+  MAR_NAX_SODIUM             VM_c driving_force   1.0 24.559684
+evidence of the driving_force edge: ['conductance of a pore permeable to Na+ alone, g |E - V_rest| / g_total (E +62.5 mV; docs/membrane_potential_constants.md); flagged by the population\'s split row: the sodium-only unit, as the build treats its other gated pores closed at rest (the Nav, NMDA and nicotinic classes), with the wild-type potassium permeability unsourced; the weight is the counted unit of 37a (vii), unsourced and waiting on [P 1]; and no edge gates it, its gate (extracellular sodium; endothelin-3 in one laboratory\'s line) not being in the graph (amendment item 37a, "Amended 8 December 2026, later: Nax takes the sodium-only conductance unit (option (b))", option (b) of No. 69 of docs/records/2026-12/owner_question_sheet_2026-12-08.md; docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, section 7.3) (curated)']
+edges only at 03cc9190: [['MAR_NAX_SODIUM', 'VM_c', 'driving_force']]
+edges only at 4c764622: []
+same ends, different sign or weight: 0
+summary conductance_edges: {'5-HT3': 2, 'AMPA': 4, 'Ca2+': 7, 'Cl-': 11, 'HCN': 2, 'K+': 17, 'NALCN': 2, 'NMDA': 1, 'Na+': 4, 'Nav': 1, 'P2X': 1, 'TRPM4/5': 1, 'kainate': 2, 'nicotinic, neuronal': 3} total 58
+summary flagged: ['MAR_NAX_SODIUM (sodium leak into the cytosol through Nax (SCN7A)): the sodium-only unit, as the build treats its other gated pores closed at rest (the Nav, NMDA and nicotinic classes), with the wild-type potassium permeability unsourced; the weight is the counted unit of 37a (vii), unsourced and waiting on [P 1]; and no edge gates it, its gate (extracellular sodium; endothelin-3 in one laboratory\'s line) not being in the graph (amendment item 37a, "Amended 8 December 2026, later: Nax takes the sodium-only conductance unit (option (b))", option (b) of No. 69 of docs/records/2026-12/owner_question_sheet_2026-12-08.md; docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, section 7.3)']
+summary population_nodes_without_a_conductance_edge: key absent
+VM_c entering: 61 sum w 726.5395
+uniform g=0.1: h(VM_c) +1.690e-04
+uniform g=0.5: h(VM_c) +4.198e-03
+uniform g=0.9: h(VM_c) +1.341e-02

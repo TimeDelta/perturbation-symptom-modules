@@ -1,0 +1,92 @@
+PR:4004-4005 is raised from 0 to its full exposure in levels evenly spaced in the input's own units
+PR:4008-4009 is read at its full level alone, the steady state of 37f reached from rest
+PR:4029-4030 that is stability under equal response rates, which is the criterion registered
+PR:4042-4044 reads the continuous-time condition
+PR:4033-4034 is read at the centre of the oscillation
+PR:4050-4052 Left out is a state only another history reaches, such as an earlier dose or a stressor
+PR:4019-4020 The network is taken to settle quickly compared with how fast a
+PR:4022-4023 Chronic adaptation (receptor up- or down-regulation over weeks) is represented only where the graph holds its
+PR:4138-4139 is run by the plain undamped iteration from rest
+PR:4139-4139 Damping is removed
+PR:4130-4130 the solver does not assume uniqueness
+PR:4123-4124 h = P(sum_r gain_r S_r h + u), P being the extracellular
+PR:4030-4031 lands on another stable state
+PR:4168-4168 the subthreshold steady state, stands
+PR:3132-3133 saturation inside the fixed-point loop, soft (Michaelis-Menten or Hill)
+PR:3133-3134 a floor at -1 for every node
+PR:3139-3140 the bottleneck and the pH ceiling inside the loop
+PR:3139-3139 the 0.9 gain clamp removed
+PR:3167-3168 no bound of any kind stays fixed
+PR:3150-3152 the generic floor at -1 lying below E_K
+PR:2143-2144 A perturbation can drive a reversible reaction backwards
+PR:2546-2546 occupancy is the magnitude
+PR:3367-3367 renormalised to 1 per
+PR:3368-3369 a concentration sweep gives the multiple readouts
+PR:3368-3368 Dose enters through concentration
+PR:3298-3301 with fu an attribute of the
+PR:3355-3358 a separate edge from clearing enzyme to the clearance node for each
+PR:3390-3392 the `clears` edges are removed
+PR:3393-3395 9.107 (a)
+PR:3278-3278 state dependence of the binding is a stated limit
+PR:3308-3308 ion state is taken at the compartment's sourced in vivo pH
+PR:3092-3092 -72.6 mV
+PR:3096-3096 the share of the population that can open without first hyperpolarising
+PR:3102-3102 Headroom stays one value per node
+PR:1341-1343 a fixed-point model cannot represent excitability
+PR:1553-1556 It must not be read as showing excitability
+PR:1749-1749 a currency node's outgoing edges are dropped
+PR:3587-3591 The claim is about labels
+PR:3609-3609 It does not cover the graph
+PR:1888-1889 this is what puts a mechanism the model never trained on into every held-out
+PR:1915-1918 61.2
+PR:2665-2666 one popularity slope
+PR:3578-3578 accepted
+PR:3218-3219 a per-pair offset shrunk toward the class value
+PR:3916-3916 is never module support
+PR:4040-4044 the continuous-time system the encoder stands for calls a state stable where every eigenvalue's real part is below one
+PR:3090-3091 (maximum - rest)/rest
+PR:3156-3156 R7 I'm just saying it's no longer needed so unregister it
+PR:3160-3162 a linear map without the divisor can have no stable state
+LRE:349-353 no longer conditions the route
+LRE:340-342 no per-node scalar can hold a different minimum for each
+LRE:1881-1887 .mean(dim=2
+LRE:1262-1264 the learned gain carries the sign
+LRE:731-731 limiting_step
+LRE:1769-1769 compartment_ph_weight
+LRE:1113-1117 output_gate
+LRE:51-55 substrate_of
+SS:244-244 differ only in their learned gains
+SS:220-220 item 37f (not built) moves it inside the loop
+SS:221-221 inside it under item 37f (not built)
+SS:367-367 bites mainly against endogenous ligands
+SS:368-368 A pure PAM does nothing without its orthosteric ligand: a product, not a sum
+SS:371-371 computed before the loop
+SS:355-355 developmental residue
+SS:345-345 a steady-state gain is an elasticity times a flux share
+SS:56-56 -1 for a loss
+SS:256-256 millivolts
+OD:227-227 it enters the confirmatory loss by default
+OD:232-232 no edge into a scalar `VM_c` represents it
+OD:232-232 turning a wrong sign into an absent one
+OD:232-232 the cross-ion chloride shift
+OD:233-233 3.3 mV
+OD:257-257 the connectivity between regions
+OD:201-201 a product of two states has no 1-Lipschitz bound
+OD:201-201 at the nodes whose mechanism saturates
+OD:201-201 Saturation belongs to the edge, not the node
+OD:217-217 the linearisation of the conjunction at rest
+OD:230-230 the input weight fixed at 1
+OD:238-238 the design is open
+OD:259-259 deferred
+OD:263-263 equal
+OD:268-268 to agree in sign with the module's centroid
+DEN:84-87 silent in a perturbation that leaves the carrier or the enzyme at rest
+CP:3-5 two drugs given together
+CP:38-38 LOWERED_GENE_SIGN = -1.0
+BCP:99-100 the node then carries the sum of their signed
+EQ:1490-1492 adding a second substrate changes nothing
+NI:23-23 competition is saturable
+MP:10-16 linear
+TS:20-35 none is ruled
+RMM:1970-1971 laboratory-label-weight
+BPG:437-438 self

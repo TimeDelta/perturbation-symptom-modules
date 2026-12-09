@@ -1,0 +1,4 @@
+citations parsed: 385; with a quotation right before them: 229
+fragments checked: 258; at the cited lines: 257; elsewhere or missing: 1
+MISS BPG:79-91: 'RELATION_TYPES: list[str] = [ "substrate_of", "product_of", "catalyzed_by", "binds", "acti' -> found at [78, 79]
+unresolved names: []

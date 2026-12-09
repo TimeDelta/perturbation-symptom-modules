@@ -1,0 +1,36 @@
+docs/open_decisions.md|201|201|Saturation belongs to the edge, not the node
+docs/open_decisions.md|201|201|A saturation constant belongs to one ligand acting on one protein
+docs/open_decisions.md|201|201|Nothing here is ruled
+docs/open_decisions.md|201|201|a product of two states has no 1-Lipschitz bound
+docs/open_decisions.md|201|201|Compiling the list is research and goes to a Fable pass
+docs/open_decisions.md|201|201|Multistability (case 8) is excluded by the contraction, by design
+docs/open_decisions.md|201|201|no model path computes an occupancy, feeds it to an encoder or reads has_measured_occupancy
+docs/open_decisions.md|201|201|ruled and registered, not built
+docs/open_decisions.md|201|201|Level 1
+docs/open_decisions.md|201|201|Count 3
+docs/open_decisions.md|230|230|with the input weight fixed at 1 and the seed given as a fraction of activity (a knockout is -1), the field is a fractional deviation
+docs/open_decisions.md|230|230|Under the max-norm bound the largest |h| sits at a seed
+docs/open_decisions.md|267|267|a linear map without the divisor, or without the 0.9 gain clamp
+docs/open_decisions.md|267|267|can have no stable state
+docs/open_decisions.md|267|267|Still owed: item 37f's saturation commit (which withdraws the normalisation rule and the 0.9 clamp) and re-measuring M on v5
+docs/open_decisions.md|263|263|not built: it is built with 37f's encoder
+docs/open_decisions.md|263|263|with six results not as item 40 writes them
+docs/open_decisions.md|259|259|No method makes the search complete
+docs/open_decisions.md|217|217|plain positive edges weighted by resting Gs activity, the linearisation of the conjunction at rest, the weight to be sourced
+docs/open_decisions.md|228|228|The limiting-step bottleneck is a product rule inside the propagation
+docs/open_decisions.md|228|228|Neither is representable today
+docs/open_decisions.md|227|227|test nothing trained
+docs/open_decisions.md|227|227|Q4 source the symptoms
+docs/open_decisions.md|243|243|are not brain-to-plasma ratios
+docs/open_decisions.md|196|196|four peripheral endocrine classes
+docs/open_decisions.md|232|232|no edge into a scalar `VM_c` represents it
+docs/open_decisions.md|232|232|the shunt
+docs/open_decisions.md|232|232|calcium
+docs/open_decisions.md|232|232|does not preserve the physiological ratio between the two routes
+docs/open_decisions.md|232|232|near-zero effect
+docs/open_decisions.md|232|232|stated as a limit
+docs/open_decisions.md|234|234|which sends nothing
+docs/open_decisions.md|238|238|adaptation
+docs/open_decisions.md|271|271|one gain per edge
+docs/open_decisions.md|132|132|v4
+docs/open_decisions.md|257|257|regional

@@ -1,0 +1,211 @@
+210
+1 2 2.1 41 Item 21 transmitter and calcium record: unlabelled
+2 2 2.1 58 Cyclase record: question 8
+3 2 2.2 78 MAR11311 record: Q-A (sheet question 12)
+4 2 2.2 97 MAR11311 record: unlabelled (Q-A option (i), reading to confirm)
+5 2 2.2 111 MAR11311 record: unlabelled (section 4, which representation is closer
+6 2 2.2 128 MAR11311 record: unlabelled (open under Q-A option (i))
+7 2 2.2 144 MAR11311 record: unlabelled (Q-A option (iii), engineering to be put t
+8 2 2.2 160 MAR11311 record: unlabelled (relation to question 29)
+9 2 2.2 177 MAR11311 record: Q-B
+10 2 2.3 199 Item 21 transmitter and calcium record: L1
+11 2 2.3 217 Item 21 transmitter and calcium record: unlabelled
+12 2 2.3 231 Item 21 transmitter and calcium record: U1
+13 2 2.3 247 Item 21 transmitter and calcium record: R1-R7
+14 2 2.3 263 Item 21 transmitter and calcium record: R8
+15 2 2.3 281 Item 21 transmitter and calcium record: R9
+16 2 2.3 300 Item 21 transmitter and calcium record: R10
+17 2 2.3 318 Item 21 transmitter and calcium record: R9, R10 (addition)
+18 2 2.3 334 Item 21 transmitter and calcium record: R11-R14
+19 2 2.3 349 Item 21 transmitter and calcium record: R15
+20 2 2.3 364 Item 21 transmitter and calcium record: R16
+21 2 2.3 382 Item 21 transmitter and calcium record: R17
+22 2 2.3 397 Item 21 transmitter and calcium record: R18
+23 2 2.3 412 Item 21 transmitter and calcium record: R19
+24 2 2.3 427 Item 21 transmitter and calcium record: M1
+25 2 2.3 443 Item 21 transmitter and calcium record: M2
+26 2 2.3 460 Item 21 transmitter and calcium record: M3
+27 2 2.3 476 Item 21 transmitter and calcium record: M4
+28 2 2.3 493 Item 21 transmitter and calcium record: C1
+29 2 2.3 509 Item 21 transmitter and calcium record: C2-C5
+30 2 2.3 526 Item 21 transmitter and calcium record: C6
+31 2 2.3 543 Item 21 transmitter and calcium record: C7
+32 2 2.3 558 Item 21 transmitter and calcium record: C8
+33 2 2.3 574 Item 21 transmitter and calcium record: C9, C10
+34 2 2.3 590 Item 21 transmitter and calcium record: C11
+35 2 2.3 605 Item 21 transmitter and calcium record: C12
+36 2 2.3 620 Item 21 transmitter and calcium record: C13, C14
+37 2 2.4 642 Item 21 transmitter and calcium record: R20-R22
+38 2 2.4 658 Item 21 transmitter and calcium record: R23-R28
+39 2 2.4 673 Item 21 transmitter and calcium record: R29, R30
+40 2 2.4 690 Item 21 transmitter and calcium record: R31-R38
+41 2 2.4 705 Item 21 transmitter and calcium record: R39-R44
+42 2 2.4 720 Item 21 transmitter and calcium record: R45-R56
+43 2 2.4 737 Item 21 transmitter and calcium record: R57, R58
+44 2 2.4 753 Item 21 transmitter and calcium record: R59-R63
+45 2 2.4 768 Item 21 transmitter and calcium record: R64-R69
+46 2 2.4 787 Item 21 transmitter and calcium record: R70-R77
+47 2 2.4 802 Item 21 transmitter and calcium record: R78-R80
+48 2 2.4 817 Item 21 transmitter and calcium record: R81-R95
+49 2 2.4 834 Item 21 transmitter and calcium record: R96-R109
+50 2 2.4 849 Item 21 transmitter and calcium record: R110-R113
+51 2 2.4 866 Item 21 transmitter and calcium record: R114-R125
+52 2 2.4 884 Item 21 transmitter and calcium record: R126, R127
+53 2 2.4 899 Item 21 transmitter and calcium record: R128-R135
+54 2 2.4 914 Item 21 transmitter and calcium record: R136-R142
+55 2 2.4 929 Item 21 transmitter and calcium record: R143-R147
+56 2 2.4 944 Item 21 transmitter and calcium record: R148-R150
+57 2 2.4 959 Item 21 transmitter and calcium record: R151-R154
+58 2 2.5 978 Cyclase record: question 1
+59 2 2.5 996 Cyclase record: question 2
+60 2 2.5 1014 Cyclase record: question 3
+61 2 2.5 1029 Cyclase record: question 4
+62 2 2.5 1047 Cyclase record: question 5
+63 2 2.5 1064 Cyclase record: question 6
+64 2 2.5 1082 Cyclase record: question 7
+65 2 2.5 1095 Cyclase record: question 9
+66 3 3.1 1121 MAR11311 record: Q-C (sheet question 27)
+67 3 3.1 1138 MAR11311 record: unlabelled (activated glial state, under Q-C)
+68 3 3.1 1154 MAR11311 record: unlabelled (reading of the owner's D27 answer)
+69 3 3.1 1169 Nax record: unlabelled
+70 3 3.1 1186 Nax record: unlabelled
+71 3 3.1 1202 Item 21 transmitter and calcium record: C6b
+72 3 3.2 1220 Golgi pair record: question 29 (Golgi pair), options (i)-(iii)
+73 3 3.2 1237 Golgi pair record: Q1
+74 3 3.2 1252 Golgi pair record: Q2
+75 3 3.2 1269 Golgi pair record: Q3
+76 3 3.2 1284 Golgi pair record: unlabelled (section 7, single pool)
+77 3 3.2 1299 Golgi pair record: Q4
+78 3 3.2 1318 Golgi pair record: unlabelled (session's reading of the owner's 8 Dece
+79 3 3.2 1333 GPX rows record: unlabelled
+80 3 3.2 1350 GPX rows record: question 1 (section 8)
+81 3 3.2 1367 GPX rows record: question 2 (section 8)
+82 3 3.2 1384 GPX rows record: question 4 (section 8)
+83 3 3.2 1400 Item 21 transmitter and calcium record: unlabelled
+84 3 3.3 1418 9.166 recount record: question 1 (section 7)
+85 3 3.3 1435 9.166 recount record: unlabelled
+86 3 3.3 1451 9.166 recount record: question 2 (section 7)
+87 3 3.4 1472 pH curation record: question 1
+88 3 3.4 1491 pH curation record: question 2
+89 3 3.4 1506 pH isozymes record: question 5 (section 4.5)
+90 3 3.4 1522 pH curation record: question 3
+91 3 3.4 1538 pH isozymes record: question 1 (section 7.4; the check's question 1)
+92 3 3.4 1554 pH curation record: question 4
+93 3 3.4 1572 pH curation record: question 6
+94 3 3.4 1591 pH curation record: question 7
+95 3 3.4 1605 pH curation record: question 8
+96 3 3.4 1620 pH curation record: question 9
+97 3 3.4 1635 pH isozymes record: question 4 (section 4.5)
+98 3 3.4 1651 pH isozymes record: question 2 (section 7.4; the check's question 2)
+99 3 3.4 1665 pH compartment record: question 2
+100 3 3.4 1683 pH compartment record: question 7
+201 3 3.4 1697 pH compartment record: question 3
+101 3 3.4 1718 pH predictors record: question 1 (section 6)
+102 3 3.4 1735 pH predictors record: question 2 (section 6)
+103 3 3.4 1755 pH predictors record: question 3 (section 6)
+104 3 3.4 1771 pH predictors record: question 4 (section 6)
+105 3 3.4 1787 pH predictors record: question 5 (section 6)
+106 3 3.4 1804 pH compartment record: question 4
+107 3 3.4 1821 pH identifiability record: question 4 (section 7)
+108 3 3.4 1837 pH curation record: question 5
+109 3 3.4 1855 pH curation record: question 5, its last sentence ("Also for the owner
+110 3 3.4 1868 pH identifiability record: question 1 (section 7)
+111 3 3.4 1885 pH identifiability record: question 2 (section 7)
+112 3 3.4 1903 pH controls reading: Q7
+113 3 3.4 1921 pH controls reading: Q8
+114 3 3.4 1938 pH controls reading: Q10
+115 3 3.4 1952 pH controls reading: Q1
+116 3 3.4 1971 pH controls reading: Q2
+117 3 3.4 1990 pH controls reading: Q3
+118 3 3.4 2009 pH controls reading: Q4
+119 3 3.4 2026 pH controls reading: Q5
+120 3 3.4 2045 pH controls reading: Q6
+121 3 3.4 2065 pH controls reading: Q9
+122 3 3.4 2084 pH identifiability record: question 3 (section 7)
+123 3 3.4 2100 pH compartment record: question 6
+124 3 3.4 2116 pH predictors record: question 6 (section 6)
+125 3 3.4 2132 pH identifiability record: unlabelled (section 9 'Peer review'; from t
+126 3 3.5 2152 Planted treatment reading: question 1
+127 3 3.5 2168 Planted treatment reading: question 2
+128 3 3.5 2184 G3 record: unlabelled
+129 3 3.5 2198 Planted treatment reading: question 5
+130 3 3.5 2214 Planted treatment reading: question 6
+131 3 3.5 2230 Planted treatment reading: question 4
+132 3 3.5 2248 Planted treatment reading: question 3
+133 3 3.5 2264 G3 record: question 9 (section 11)
+134 3 3.5 2279 G3 check-recheck record: unlabelled
+135 3 3.5 2294 G3 record: unlabelled
+136 3 3.5 2310 G3 check-recheck record: unlabelled
+137 3 3.5 2325 G3 record: question 3 (section 11)
+138 3 3.5 2341 G3 record: unlabelled
+139 3 3.5 2359 G3 record: question 4 (section 11)
+140 3 3.5 2378 G3 record: question 5 (section 11)
+141 3 3.5 2392 G1 record: question 2 (section 11, "Peer review"); first put as sectio
+142 3 3.5 2407 G3 check-recheck record: question 5 of the G3 record (cited as "its qu
+143 3 3.5 2422 G3 record: question 13 (section 11)
+144 3 3.5 2439 G1 record: question 5 (section 11); the record says it is question 13 
+145 3 3.5 2457 G3 check-recheck record: question 13 of the G3 record (cited as "its q
+146 3 3.5 2472 G1 record: question 4 (section 11)
+147 3 3.5 2487 G3 record: question 12 (section 11)
+148 3 3.5 2503 G3 record: unlabelled
+149 3 3.5 2518 G3 record: question 6 (section 11)
+150 3 3.5 2532 G3 record: question 7 (section 11)
+151 3 3.5 2549 G3 check-recheck record: unlabelled
+152 3 3.5 2564 G3 check-recheck record: unlabelled
+153 3 3.5 2579 G1 record: question 1 (section 11, "The route")
+154 3 3.5 2595 G3 record: question 10 (section 11)
+155 3 3.6 2614 G2 record: question 1 (section 14)
+156 3 3.6 2627 G3 record: question 8 (section 11)
+157 3 3.6 2642 G2 record: question 2 (section 14)
+158 3 3.6 2655 G2 record: question 4 (section 14)
+159 3 3.6 2668 G2 record: question 3 (section 14)
+160 3 3.6 2682 G3 record: question 11 (section 11)
+161 3 3.6 2697 G3 check-recheck record: unlabelled
+162 3 3.7 2716 Label-view audit: question 1
+163 3 3.7 2733 Label-view audit: question 2
+164 3 3.7 2749 Label-view audit: question 3
+165 3 3.7 2765 Label-view audit: question 4
+166 3 3.8 2785 G3 record: question 1 (section 11)
+167 3 3.8 2801 G3 record: question 2 (section 11)
+168 3 3.8 2816 G3 check-recheck record: unlabelled
+169 4 4.1 2837 MAR11311 record: unlabelled (9.151 step (2) reading)
+170 4 4.1 2850 MAR11311 record: unlabelled (added by recheck round 2, minor 3)
+171 4 4.1 2864 MAR11311 record: unlabelled (licence address for the owner)
+172 4 4.1 2878 Golgi pair record: unlabelled (licence addresses for the owner)
+173 4 4.1 2892 Item 21 transmitter and calcium record: unlabelled
+174 4 4.1 2906 Item 21 transmitter and calcium record: unlabelled
+175 4 4.1 2919 Nax record: unlabelled
+176 4 4.1 2934 Nax record: unlabelled
+177 4 4.1 2949 GPX rows record: question 3 (section 8)
+204 4 4.1 2965 Nax record: unlabelled (licence address for the owner)
+205 4 4.1 2980 Nax record: unlabelled (address for the owner)
+206 4 4.1 2994 Nax record: unlabelled (address for the owner)
+207 4 4.1 3008 Nax record: unlabelled (address for the owner, from the recheck)
+178 4 4.2 3025 Cyclase record: unlabelled
+179 4 4.2 3038 Cyclase record: unlabelled
+180 4 4.2 3051 Cyclase record: unlabelled
+181 4 4.3 3066 pH curation record: question 10
+182 4 4.3 3082 pH compartment record: question 5
+183 4 4.3 3098 pH compartment record: question 8
+184 4 4.3 3114 pH isozymes record: question 2 (section 4.5)
+185 4 4.3 3134 pH predictors record: section 9 'Still open after these corrections', 
+186 4 4.3 3150 pH predictors record: section 9 'Still open after the recheck's correc
+187 4 4.3 3166 pH identifiability record: unlabelled (paragraph of 8 December 2026 un
+188 4 4.3 3181 pH compartment record: unlabelled
+189 4 4.3 3198 pH predictors record: section 9 'Still open after the recheck's correc
+190 4 4.3 3215 pH identifiability record: unlabelled (section 9 'Saved pages'; addres
+208 4 4.3 3233 pH compartment record: unlabelled (licence addresses for the owner)
+209 4 4.3 3247 pH isozymes record: unlabelled (licence address for the owner)
+210 4 4.3 3261 pH predictors record: unlabelled (typeset wording, address for the own
+191 4 4.4 3278 Planted treatment reading: unlabelled
+192 4 4.4 3292 Planted treatment reading: unlabelled
+193 4 4.4 3306 Label-view audit: question 5
+194 4 4.4 3322 G1 record: question 3 (section 11, "Licence")
+195 4 4.4 3335 G2 record: question 5 (section 14)
+196 4 4.4 3349 G3 check-recheck record: unlabelled
+197 4 4.4 3364 G3 check-recheck record: unlabelled
+198 4 4.4 3378 G3 record: unlabelled
+199 5 None 3403 Item 21 transmitter and calcium record: (none)
+200 5 None 3418 pH compartment record: question 1
+202 5 None 3437 pH isozymes record: question 1 (section 4.5)
+203 5 None 3455 pH isozymes record: question 3 (section 4.5)

@@ -1,0 +1,39 @@
+N26 sheet (0, 0, 0) record (2, 0, 0)
+   SHEET : Question M3 for the owner.
+   RECORD: **Question M3 for the owner.**
+N27 sheet (0, 0, 0) record (2, 0, 0)
+   SHEET : Question M4 for the owner (options, not chosen).
+   RECORD: **Question M4 for the owner (options, not chosen).**
+N35 sheet (0, 0, 0) record (0, 1, 0)
+   SHEET : Options (C12, one answer for the five unless the owner splits them)
+   RECORD: *Options (C12, one answer for the five unless the owner splits them)
+N70 sheet (1, 0, 0) record (0, 0, 0)
+   SHEET :  "**For the session to judge
+   RECORD:  "For the session to judge
+N73 sheet (0, 0, 0) record (2, 0, 0)
+   SHEET : Q1. Does an undifferentiated human neuroblastoma line (SH-SY5Y) count as the "neuronal source" of option (iii)?
+   RECORD: **Q1. Does an undifferentiated human neuroblastoma line (SH-SY5Y) count as the "neuronal source" of option (iii)?**
+N74 sheet (0, 0, 0) record (2, 0, 0)
+   SHEET : Q2. If the pair is kept in any form, are its gene lists to be narrowed to what a source supports?
+   RECORD: **Q2. If the pair is kept in any form, are its gene lists to be narrowed to what a source supports?**
+N75 sheet (0, 0, 0) record (2, 0, 0)
+   SHEET : Q3. If a Golgi pool is chosen (option i), which sub-compartment does the one node stand for?
+   RECORD: **Q3. If a Golgi pool is chosen (option i), which sub-compartment does the one node stand for?**
+N78 sheet (0, 0, 0) record (2, 0, 0)
+   SHEET : Still open after both fixes:
+   RECORD: **Still open after both fixes:**
+N201 sheet (2, 0, 0) record (2, 1, 0)
+   SHEET : **Whether the near-neutral compartments keep separate centres.** On the one figure found they do not separate, and the mitochondrial median lies below the matrix pH. Keeping separate centres and pooling them are both ope
+   RECORD: **Whether the near-neutral compartments keep separate centres.** On the one figure found they do not separate, and the mitochondrial median lies below the matrix pH. Keeping separate centres and pooling them are both ope
+N101 sheet (0, 0, 0) record (2, 0, 0)
+   SHEET : Whether a predictor has any role for an enzyme with no measured optimum.
+   RECORD: **Whether a predictor has any role for an enzyme with no measured optimum.**
+N102 sheet (0, 0, 0) record (2, 0, 0)
+   SHEET : If one is used, which.
+   RECORD: **If one is used, which.**
+N104 sheet (0, 0, 0) record (2, 0, 0)
+   SHEET : Whether a neutral prediction is to be trusted less than an acidic one for proteins annotated to an acidic compartment.
+   RECORD: **Whether a neutral prediction is to be trusted less than an acidic one for proteins annotated to an acidic compartment.**
+N105 sheet (0, 0, 0) record (2, 0, 0)
+   SHEET : Whether the thin human evidence is enough, or a check is wanted first.
+   RECORD: **Whether the thin human evidence is enough, or a check is wanted first.**

@@ -1,0 +1,65 @@
+U	docs/records/2026-10/exposure_sources/lombardo2018.md	38,70-71,84-95,145-146,154-160,166,170,275	Lombardo et al. 2018	10.1124/dmd.118.082966
+U	docs/records/2026-10/exposure_sources/benet2011_bddcs.md	27,29,57,61,69,163	Benet et al. 2011	10.1208/s12248-011-9290-9
+U	docs/records/2026-10/exposure_sources/hosey2016_bddcs.md	24,26,54,58,64	Hosey et al. 2016	10.1208/s12248-015-9845-2
+U	docs/records/2026-10/exposure_sources/schulz2020.md	64	Schulz et al. 2020	(the file's work)
+U	docs/generated/drug_exposure_table.md	73-74,83	Lombardo 2018, Benet 2011, Hosey 2016, Hiemke 2018	10.1124/dmd.118.082966; 10.1208/s12248-011-9290-9; 10.1208/s12248-015-9845-2; 10.1055/s-0043-116492
+U	docs/records/2026-10/pet_occupancy_feasibility.md	76	(review)	10.1016/j.pharmthera.2009.03.002
+U	docs/records/2026-10/pet_occupancy_feasibility.md	77,336	de Greef et al.	10.1208/s12248-010-9247-4
+U	docs/records/2026-10/pet_occupancy_feasibility.md	79	(J Psychopharmacol)	10.1177/02698811261470450
+U	docs/records/2026-10/pet_occupancy_feasibility.md	83	collective statement on the sources above	-
+U	docs/records/2026-10/brain_exposure_data_feasibility.md	59,350	(Drug Metab Pharmacokinet 2025)	10.1016/j.dmpk.2025.101507
+U	docs/records/2026-11/anion_permeability_pdfs_2026-11-07.md	37,249,457-458,710-731,735-748,769	Fatima-Shad and Barry 1993; Bormann et al. 1987; Kaila et al. 2014	10.1098/rspb.1993.0083; 10.1113/jphysiol.1987.sp016493; 10.1038/nrn3819
+U	docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md	25,535,540-544,603,728-732	Dessauer et al. 2017	10.1124/pr.116.013078
+U	docs/records/2026-12/decision_9_97_text_moved_2026-12-08.md	25	Dessauer et al. 2017	10.1124/pr.116.013078
+U	docs/records/2026-12/two_point_bound_2026-12-02.md	419-421,430-431	Le Cam 1973; Yu 1997; Tsybakov 2009	10.1214/aos/1193342380; 10.1007/978-1-4612-1880-7_29; 10.1007/b13794
+U	docs/records/2026-12/schwarz_grunwald_2026-12-02.md	48-49,145	Schwarz 1978	10.1214/aos/1176344136
+U	docs/records/2026-11/decision_9_28_epar_reading_2026-11-28.md	412,422,591	Girgis et al. 2016	10.1007/s00213-016-4382-y
+U	docs/records/2026-11/per_class_chloride_2026-11-07.md	119,197	(J Neurosci 2003)	10.1523/jneurosci.23-23-08237.2003
+U	docs/records/2026-11/nalcn_extracellular_calcium_2026-11-07.md	46	Smith et al. 2004	10.1016/s0896-6273(03)00837-7
+U	docs/records/2026-11/extracellular_pool_sensitivities_2026-11-07.md	134	(J Neurophysiol 2000)	10.1152/jn.2000.84.1.495
+U	docs/study_sheet.md	324	Zou et al. 2025 and its correction	10.1208/s12248-025-01035-8; 10.1208/s12248-026-01256-5
+U	docs/drafts/living_document_reviews_owner_drafts_2026-11-27.md	119	sources of preregistration items 36-40 (Kazmi, Langthaler, Sato and others)	(several, all in the draft)
+U	docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.progress.md	16-17	two works	10.1006/exer.1996.0186; 10.1016/0005-2736(77)90208-5
+U	docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.check_round1.md	55-57,96-97	as the progress log	10.1006/exer.1996.0186; 10.1016/0005-2736(77)90208-5
+U	docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.check_round3.md	40-42	Neels, Yamamoto, Simmons-Willis, Meier	(in the draft)
+U	docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.fix_round2.progress.md	4-13	as above	(in the draft)
+U	docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.fix_round1.progress.md	16-20	as above	(in the draft)
+U	docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.fix_round1.progress.md	8-22	the answers' works	(in the draft)
+U	docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.progress.md	8-15	the answers' works	(in the draft)
+U	docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.check.progress.md	77,89	the record's works	(in the draft)
+U	docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.recheck.progress.md	7,18-19,25	the record's works	(in the draft)
+U	docs/records/2026-12/golgi_calcium_pair_2026-12-08.recheck.progress.md	8,12,21,24	the record's works	(in the draft)
+U	docs/records/2026-12/golgi_calcium_pair_2026-12-08.fix.progress.md	25	the record's works	(in the draft)
+U	docs/records/2026-12/item37o_vesicle_lumen_ph_2026-12-06.progress.md	188,219,248	the record's works	(in the draft)
+U	docs/records/2026-12/ph_optimum_records_1207_checks_2026-12-08.progress.md	41-43,66,114	the checked records' works	(in the draft)
+U	docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.recheck.md	79-86	the record's works	(in the draft)
+U	docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.recheck.progress.md	15,24	the record's works	(in the draft)
+U	docs/records/2026-12/ph_optimum_predictors_2026-12-07.fix.progress.md	139,197	the record's works	(in the draft)
+U	docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.recheck.progress.md	12	the record's works	(in the draft)
+U	docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.progress.md	87	the record's works	(in the draft)
+U	docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.fix.progress.md	9-16	McCutcheon et al. 2023 and others	(in the draft)
+U	docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.recheck.progress.md	8-13	as above	(in the draft)
+U	docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.check.md	20,127-128	the record's works	(in the draft)
+U	docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.recheck.progress.md	13-20	the record's works	(in the draft)
+U	docs/records/2026-12/ion_currency_constants_buffering_2026-12-05.progress.md	68,103	the record's works	(in the draft)
+U	docs/drafts/owed_rechecks_for_the_owner_2026-11-28.md	824-851,930	the owed licence rechecks listed there	(in the draft)
+U	docs/records/2026-12/ternary_labels_design_2026-12-04.md	399	the record's works	(in the draft)
+U	docs/records/2026-12/item_level_trial_effects_2026-12-05.md	54	Hieronymus et al. 2019 (row 54)	10.1016/s2215-0366(19)30216-0
+C	docs/label_source_review.md	1064-1094	Lombardo et al. 2018 ("needs permission")	10.1124/dmd.118.082966
+C	docs/label_source_review.md	3698	Hill 1997	10.1016/s0031-6997(24)01328-0
+C	docs/label_source_review.md	3746,4612	Sunahara et al. 1996	10.1146/annurev.pa.36.040196.002333
+C	docs/label_source_review.md	4032	Mondillo et al. 2005	10.1095/biolreprod.105.041285
+C	docs/references.bib	7153	alexander2013 (PubMed record "wrong")	10.1111/bph.12445
+C	docs/references.bib	7192	alexander2025 (PubMed record "wrong")	10.1111/bph.70230
+C	docs/references.bib	12505	dessauer2017	10.1124/pr.116.013078
+C	docs/references.bib	13486	li2016constrained ("Not open access")	10.1002/sim.6813
+C	docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md	33,257-258	Salgado-Mozo ("not verified on a licence sentence")	(in the draft)
+C	docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md	637	tremblay2011	10.1152/jn.00417.2010
+C	docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md	664	hiyama2013	10.1016/j.cmet.2013.02.018
+C	docs/records/2026-10/exposure_sources/hiemke2018_agnp.md	20,27-28,38,43,66	Hiemke et al. 2018	10.1055/s-0043-116492
+C	docs/membrane_potential_constants.md	567	(Cell 2007)	10.1016/j.cell.2007.02.041
+C	docs/records/2026-10/relation_timescale_ordering_2026-10-26.md	267	collective statement	-
+C	docs/records/2026-11/endosomal_nhe_literature_2026-11-07.md	297	Ouyang 2013, Lee 2022, Ilie 2019, Morrow 2008, Markunas 2010, Lasky-Su 2008, Garbern 2010, Lizarraga 2021, Zhang-James 2019	(all in the draft)
+C	docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md	463,894-904	the answers' works	(in the draft)
+C	docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.md	87,931	the answers' works	(in the draft)
+C	docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08.md	457-459	McCutcheon et al. 2023 ("not verified by a second route")	(in the draft)

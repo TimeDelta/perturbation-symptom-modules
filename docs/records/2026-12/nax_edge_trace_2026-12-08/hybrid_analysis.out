@@ -1,0 +1,63 @@
+graph: /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/nax_edge_challenge_1208/hybrid_build/graph_full_neuronal_pores_head nodes 36896 edges 261059
+
+GENE:SCN7A: out-edges 1 by relation {'catalyzed_by': 1}; in-edges 0 (sum of weights 0.0000) by relation {}
+
+MAR_NAX_SODIUM: out-edges 2 by relation {'product_of': 1, 'depletes_substrate': 1}; in-edges 2 (sum of weights 2.0000) by relation {'substrate_of': 1, 'catalyzed_by': 1}
+
+NEURON_MAM02519c: out-edges 5 by relation {'substrate_of': 3, 'driving_force': 1, 'activates': 1}; in-edges 369 (sum of weights 369.0000) by relation {'changes_ion_pool': 338, 'product_of': 28, 'depletes_substrate': 3}
+
+NEURON_MAM02519e: out-edges 28 by relation {'substrate_of': 28}; in-edges 367 (sum of weights 367.0000) by relation {'changes_ion_pool': 338, 'depletes_substrate': 28, 'product_of': 1}
+
+Edges out of MAR_NAX_SODIUM and GENE:SCN7A (graph + derived):
+     source_id        target_id      relation_type  sign  weight  normalised
+MAR_NAX_SODIUM NEURON_MAM02519c         product_of   1.0     1.0    0.002710
+    GENE:SCN7A   MAR_NAX_SODIUM       catalyzed_by   1.0     1.0    0.500000
+MAR_NAX_SODIUM NEURON_MAM02519e depletes_substrate  -1.0     1.0   -0.002725
+
+VM_c: 60 entering edges, relations {'driving_force': 60}, sum of weights 701.9798
+       source_id  sign   weight  normalised
+NEURON_MAM02519c  -1.0 1.306232   -0.001861
+NEURON_MAM02200c  -1.0 0.093796   -0.000134
+NEURON_MAM01442c   1.0 0.895943    0.001276
+
+sign of the cytosolic sodium pool's edge into VM_c: [{'sign': -1.0, 'weight': 1.3062322416778553, 'normalised': -0.0018607832591775015}]
+extracellular sodium pool's edge into VM_c: []
+
+Reactions taking NEURON_MAM02519c as a substrate (3):
+  RCT_8949703 (SLC8A3 (NCX3) exchanges sodium (cytosol) for calcium (mitochondrial intermembrane space)); own edge into VM_c: []; products: ['MAM02519i', 'NEURON_MAM01413c']
+  RCT_2872498 (SLC17A3-1 cotransports extracellular Na+ and Pi to cytosol); own edge into VM_c: []; products: ['MAM02751r', 'MAM02519r']
+  RCT_936897 (ATP1A:ATP1B:FXYD exchanges 3Na+ for 2K+); own edge into VM_c: []; products: ['MAM02751c', 'NEURON_MAM02200c', 'NEURON_MAM02519e', 'MAM01285c']
+
+paths of 3 edges GENE:SCN7A -> VM_c: 1; sum of normalised products -2.521e-06; positive 0, negative 1
+   raw   -1.3062  norm -2.521e-06  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[product_of +1 w1.000]-> NEURON_MAM02519c | NEURON_MAM02519c -[driving_force -1 w1.306]-> VM_c
+
+paths of 4 edges GENE:SCN7A -> VM_c: 16; sum of normalised products -2.079e-04; positive 0, negative 16
+   raw  -19.1936  norm -1.863e-05  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> MAR_SODIUM_LEAK | MAR_SODIUM_LEAK -[driving_force +1 w19.194]-> VM_c
+   raw  -19.0854  norm -1.852e-05  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> RCT_3295580 | RCT_3295580 -[driving_force +1 w19.085]-> VM_c
+   raw  -18.9090  norm -1.835e-05  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> RCT_399711 | RCT_399711 -[driving_force +1 w18.909]-> VM_c
+   raw  -18.9090  norm -1.835e-05  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> RCT_420980 | RCT_420980 -[driving_force +1 w18.909]-> VM_c
+   raw  -18.9090  norm -1.835e-05  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> RCT_451310 | RCT_451310 -[driving_force +1 w18.909]-> VM_c
+   raw  -18.7961  norm -1.824e-05  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> RCT_622325 | RCT_622325 -[driving_force +1 w18.796]-> VM_c
+   raw  -24.5597  norm -1.589e-05  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> RCT_2672334 | RCT_2672334 -[driving_force +1 w24.560]-> VM_c
+   raw  -19.1936  norm -1.242e-05  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> RCT_2730664 | RCT_2730664 -[driving_force +1 w19.194]-> VM_c
+   raw  -18.9544  norm -1.226e-05  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> RCT_975311 | RCT_975311 -[driving_force +1 w18.954]-> VM_c
+   raw  -18.9544  norm -1.226e-05  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> RCT_9648983 | RCT_9648983 -[driving_force +1 w18.954]-> VM_c
+   raw  -18.9090  norm -1.223e-05  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> RCT_438037 | RCT_438037 -[driving_force +1 w18.909]-> VM_c
+   raw  -24.5597  norm -9.533e-06  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> RCT_2671885 | RCT_2671885 -[driving_force +1 w24.560]-> VM_c
+   raw  -24.5597  norm -9.533e-06  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> MAR_ENAC_SODIUM | MAR_ENAC_SODIUM -[driving_force +1 w24.560]-> VM_c
+   raw  -17.0561  norm -4.729e-06  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> MAR_HCN_CURRENT | MAR_HCN_CURRENT -[driving_force +1 w17.056]-> VM_c
+   raw  -19.0854  norm -4.630e-06  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> MAR_P2X_CATION_ENTRY | MAR_P2X_CATION_ENTRY -[driving_force +1 w19.085]-> VM_c
+   raw  -22.7667  norm -4.017e-06  GENE:SCN7A -[catalyzed_by +1 w1.000]-> MAR_NAX_SODIUM | MAR_NAX_SODIUM -[depletes_substrate -1 w1.000]-> NEURON_MAM02519e | NEURON_MAM02519e -[substrate_of +1 w1.000]-> MAR_NAV_SODIUM | MAR_NAV_SODIUM -[driving_force +1 w22.767]-> VM_c
+
+paths of 5 edges GENE:SCN7A -> VM_c: 40; sum of normalised products -2.023e-08; positive 30, negative 10
+
+Uniform-gain fixed point h = g S h + u, total_in_degree, +1 at GENE:SCN7A:
+  as built (option (c), no edge)                          g=0.1: h(VM_c)=-2.330e-08  h(Na+ c)=+1.355e-05  h(Na+ e)=-1.362e-05
+  as built (option (c), no edge)                          g=0.5: h(VM_c)=-1.314e-05  h(Na+ c)=+3.362e-04  h(Na+ e)=-3.383e-04
+  as built (option (c), no edge)                          g=0.9: h(VM_c)=-1.326e-04  h(Na+ c)=+1.072e-03  h(Na+ e)=-1.080e-03
+  plus a NALCN-class edge (+19.1936 mV, the 4 Dec row)    g=0.1: h(VM_c)=+1.330e-04  h(Na+ c)=+1.355e-05  h(Na+ e)=-1.362e-05
+  plus a NALCN-class edge (+19.1936 mV, the 4 Dec row)    g=0.5: h(VM_c)=+3.302e-03  h(Na+ c)=+3.361e-04  h(Na+ e)=-3.381e-04
+  plus a NALCN-class edge (+19.1936 mV, the 4 Dec row)    g=0.9: h(VM_c)=+1.053e-02  h(Na+ c)=+1.071e-03  h(Na+ e)=-1.078e-03
+  plus a sodium-only edge (+24.5597 mV, option (b))       g=0.1: h(VM_c)=+1.690e-04  h(Na+ c)=+1.355e-05  h(Na+ e)=-1.362e-05
+  plus a sodium-only edge (+24.5597 mV, option (b))       g=0.5: h(VM_c)=+4.198e-03  h(Na+ c)=+3.361e-04  h(Na+ e)=-3.381e-04
+  plus a sodium-only edge (+24.5597 mV, option (b))       g=0.9: h(VM_c)=+1.341e-02  h(Na+ c)=+1.070e-03  h(Na+ e)=-1.078e-03

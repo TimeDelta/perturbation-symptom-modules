@@ -1,0 +1,18 @@
+import json
+L=[]
+def a(P,line, work, doi, kind, cur, cls, second="", pmid="", kf="dated_record"):
+    L.append(dict(path=P,line=line,work=work,doi=doi.lower(),pmid=pmid,kind=kind,current_state=cur,state_class=cls,second_source_recorded=second,kind_of_file=kf))
+B="docs/records/2026-10/exposure_sources/blood_to_plasma.md"
+a(B,9,"Uchimura et al. 2010, Biopharm Drug Dispos 31:286-297","10.1002/bdd.711","published_work","'They were not compared with the articles, which are behind subscriptions'","unverified",second="docs/data_sources.md line 98: 'the two typed tables were not checked against their articles, which are not open access'",pmid="20549836")
+a(B,9,"Paixao et al. 2012, Int J Pharm 429:84-98","10.1016/j.ijpharm.2012.03.019","published_work","'They were not compared with the articles, which are behind subscriptions'","unverified",second="docs/data_sources.md line 98",pmid="22449410")
+a(B,74,"Uchimura et al. 2010, Biopharm Drug Dispos 31:286-297","10.1002/bdd.711","published_work","'the licences of the articles themselves were not verified (not looked up in this short pass). Addresses for the owner: https://doi.org/10.1002/bdd.711 ...'","unverified",second="docs/data_sources.md line 98",pmid="20549836")
+a(B,74,"Paixao et al. 2012, Int J Pharm 429:84-98","10.1016/j.ijpharm.2012.03.019","published_work","'the licences of the articles themselves were not verified ... https://doi.org/10.1016/j.ijpharm.2012.03.019'","unverified",second="docs/data_sources.md line 98",pmid="22449410")
+a(B,74,"Paixao et al. 2009, Eur J Pharm Sci 36:544-554 (the source the Paixao workbook names for its Rb values)","10.1016/j.ejps.2008.12.011","published_work","workbook 'References' sheet: 'Rb values are from Paixao et al. (2009)'; the licence section says the articles' licences were not verified (2009 paper not named there)","unverified")
+H="docs/records/2026-10/exposure_sources/hiemke2018_agnp.md"
+a(H,7,"Hiemke et al. 2018, Pharmacopsychiatry 51:9-62 (AGNP consensus guidelines, update 2017)","10.1055/s-0043-116492","published_work","'Licence: not verified (no open licence was found on any route that could be read)'","unverified",second="docs/label_source_review.md line 957-958 says only that the guideline 'could not be read'; no licence recorded",pmid="28910830")
+a(H,34,"Hiemke et al. 2018 (Crossref route)","10.1055/s-0043-116492","published_work","route 8, api.crossref.org/works/10.1055/s-0043-116492: '200. No license field. One link, to the Thieme PDF, \"intended-application: similarity-checking\"'","no_crossref_licence_recorded",pmid="28910830")
+a(H,35,"Hiemke et al. 2018 (OpenAlex; Gottingen submittedVersion)","10.1055/s-0043-116492","published_work","route 9: OpenAlex labels the Gottingen repository copy 'license: cc-by, version: submittedVersion'. 'That label was not verified (route 10)'","unverified",pmid="28910830")
+a(H,48,"Consensus Guidelines for TDM in Neuropsychopharmacology: Update 2026, Pharmacopsychiatry","10.1055/a-2860-7861","published_work","route 22: 'None of the AGNP guideline papers ... is open access or in PMC' ... 'Update 2026 ... isOpenAccess: N' (no licence read)","unverified",pmid="42392224")
+a(H,61,"Hiemke et al. 2018 (section 'Licence: not verified')","10.1055/s-0043-116492","published_work","'Licence: not verified. Routes tried ...: the Europe PMC record (none), the PubMed record (copyright line only ...), the PubMed connector (none), Crossref (none), OpenAlex (none for the publisher's copy ...)' ; addresses for the owner to open","no_crossref_licence_recorded",pmid="28910830")
+json.dump(L,open("rec2.json","w"),indent=1)
+print(len(L))

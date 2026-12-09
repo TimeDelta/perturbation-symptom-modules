@@ -1,0 +1,187 @@
+configurations 216 code 185088ff run 2026-12-07 20:02:49 UTC seconds 7896.4
+
+== proteins with no mirror, second solutions inside bounds / output-blind (sum over world seeds), by head, offset and arm
+untrained +0 post_loop/raw/inert/own_field {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+untrained +0 post_loop/raw/live/own_field {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+untrained +0 post_loop/normalised/inert/own_field {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+untrained +0 post_loop/normalised/live/own_field {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+untrained +0 inside/raw/inert/edge {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+untrained +0 inside/raw/live/edge {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+untrained +0 inside/normalised/inert/edge {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+untrained +0 inside/normalised/live/edge {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+untrained +0 inside/raw/inert/node {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+untrained +0 inside/raw/live/node {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+untrained +0 inside/normalised/inert/node {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+untrained +0 inside/normalised/live/node {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+untrained +1 post_loop/raw/inert/own_field {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+untrained +1 post_loop/raw/live/own_field {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+untrained +1 post_loop/normalised/inert/own_field {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+untrained +1 post_loop/normalised/live/own_field {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+untrained +1 inside/raw/inert/edge {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+untrained +1 inside/raw/live/edge {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+untrained +1 inside/normalised/inert/edge {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+untrained +1 inside/normalised/live/edge {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+untrained +1 inside/raw/inert/node {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+untrained +1 inside/raw/live/node {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+untrained +1 inside/normalised/inert/node {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+untrained +1 inside/normalised/live/node {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+untrained -1 post_loop/raw/inert/own_field {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+untrained -1 post_loop/raw/live/own_field {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+untrained -1 post_loop/normalised/inert/own_field {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+untrained -1 post_loop/normalised/live/own_field {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+untrained -1 inside/raw/inert/edge {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+untrained -1 inside/raw/live/edge {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+untrained -1 inside/normalised/inert/edge {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+untrained -1 inside/normalised/live/edge {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+untrained -1 inside/raw/inert/node {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+untrained -1 inside/raw/live/node {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+untrained -1 inside/normalised/inert/node {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+untrained -1 inside/normalised/live/node {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+planted +0 post_loop/raw/inert/own_field {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+planted +0 post_loop/raw/live/own_field {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+planted +0 post_loop/normalised/inert/own_field {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+planted +0 post_loop/normalised/live/own_field {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+planted +0 inside/raw/inert/edge {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+planted +0 inside/raw/live/edge {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+planted +0 inside/normalised/inert/edge {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+planted +0 inside/normalised/live/edge {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+planted +0 inside/raw/inert/node {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+planted +0 inside/raw/live/node {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+planted +0 inside/normalised/inert/node {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+planted +0 inside/normalised/live/node {'one': (75, 0, 0), 'two': (0, 0, 0), 'three_or_more': (0, 0, 0)}
+planted +1 post_loop/raw/inert/own_field {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+planted +1 post_loop/raw/live/own_field {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+planted +1 post_loop/normalised/inert/own_field {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+planted +1 post_loop/normalised/live/own_field {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+planted +1 inside/raw/inert/edge {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+planted +1 inside/raw/live/edge {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+planted +1 inside/normalised/inert/edge {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+planted +1 inside/normalised/live/edge {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+planted +1 inside/raw/inert/node {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+planted +1 inside/raw/live/node {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+planted +1 inside/normalised/inert/node {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+planted +1 inside/normalised/live/node {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+planted -1 post_loop/raw/inert/own_field {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+planted -1 post_loop/raw/live/own_field {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+planted -1 post_loop/normalised/inert/own_field {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+planted -1 post_loop/normalised/live/own_field {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+planted -1 inside/raw/inert/edge {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+planted -1 inside/raw/live/edge {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+planted -1 inside/normalised/inert/edge {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+planted -1 inside/normalised/live/edge {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+planted -1 inside/raw/inert/node {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+planted -1 inside/raw/live/node {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+planted -1 inside/normalised/inert/node {'one': (0, 0, 0), 'two': (0, 23, 23), 'three_or_more': (0, 0, 0)}
+planted -1 inside/normalised/live/node {'one': (0, 0, 0), 'two': (0, 23, 0), 'three_or_more': (0, 0, 0)}
+
+== unsettled perturbations left out (by head, offset, arm: per world seed)
+untrained +1 inside/normalised/live/edge world 0 16
+untrained +1 inside/normalised/live/node world 0 16
+planted +1 inside/normalised/live/edge world 0 16
+planted +1 inside/normalised/live/node world 0 16
+untrained +0 inside/normalised/live/edge world 1 5
+untrained +1 inside/normalised/live/edge world 1 19
+untrained -1 inside/normalised/live/edge world 1 1
+untrained +0 inside/normalised/live/node world 1 5
+untrained +1 inside/normalised/live/node world 1 18
+untrained -1 inside/normalised/live/node world 1 1
+planted +0 inside/normalised/live/edge world 1 5
+planted +1 inside/normalised/live/edge world 1 19
+planted -1 inside/normalised/live/edge world 1 1
+planted +0 inside/normalised/live/node world 1 5
+planted +1 inside/normalised/live/node world 1 18
+planted -1 inside/normalised/live/node world 1 1
+untrained +1 inside/normalised/live/edge world 2 18
+untrained +1 inside/normalised/live/node world 2 20
+planted +1 inside/normalised/live/edge world 2 18
+planted +1 inside/normalised/live/node world 2 20
+
+== share of pairs with 1e-7 < sigma2 <= 1e-2 (near rank one), by head and arm, pooled over seeds and offsets +-1
+untrained post_loop/raw/inert/own_field two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.31
+untrained post_loop/raw/inert/own_field three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.30
+untrained post_loop/raw/live/own_field one rank two at 1e-7: 150 of 150; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.31
+untrained post_loop/raw/live/own_field two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.01
+untrained post_loop/raw/live/own_field three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.07
+untrained post_loop/normalised/live/own_field one rank two at 1e-7: 150 of 150; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.03
+untrained post_loop/normalised/live/own_field two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.00
+untrained post_loop/normalised/live/own_field three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.00
+untrained inside/raw/inert/edge two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.88, <= 1e-2: 0.94
+untrained inside/raw/inert/edge three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.70, <= 1e-2: 1.00
+untrained inside/raw/live/edge one rank two at 1e-7: 150 of 150; of those, sigma2 <= 1e-3: 0.11, <= 1e-2: 0.41
+untrained inside/raw/live/edge two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.04, <= 1e-2: 0.36
+untrained inside/raw/live/edge three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.05, <= 1e-2: 0.32
+untrained inside/normalised/live/edge one rank two at 1e-7: 149 of 150; of those, sigma2 <= 1e-3: 0.17, <= 1e-2: 0.53
+untrained inside/normalised/live/edge two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.04, <= 1e-2: 0.04
+untrained inside/normalised/live/edge three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.03
+untrained inside/raw/inert/node two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.01, <= 1e-2: 0.47
+untrained inside/raw/inert/node three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.32
+untrained inside/raw/live/node one rank two at 1e-7: 150 of 150; of those, sigma2 <= 1e-3: 0.03, <= 1e-2: 0.39
+untrained inside/raw/live/node two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.18
+untrained inside/raw/live/node three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.13
+untrained inside/normalised/live/node one rank two at 1e-7: 150 of 150; of those, sigma2 <= 1e-3: 0.01, <= 1e-2: 0.15
+untrained inside/normalised/live/node two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.00
+untrained inside/normalised/live/node three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.02
+planted post_loop/raw/inert/own_field two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.06, <= 1e-2: 0.36
+planted post_loop/raw/inert/own_field three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.02, <= 1e-2: 0.22
+planted post_loop/raw/live/own_field one rank two at 1e-7: 150 of 150; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.32
+planted post_loop/raw/live/own_field two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.11
+planted post_loop/raw/live/own_field three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.05
+planted post_loop/normalised/live/own_field one rank two at 1e-7: 150 of 150; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.01
+planted post_loop/normalised/live/own_field two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.00
+planted post_loop/normalised/live/own_field three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.00
+planted inside/raw/inert/edge two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.07
+planted inside/raw/inert/edge three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.03
+planted inside/raw/live/edge one rank two at 1e-7: 150 of 150; of those, sigma2 <= 1e-3: 0.09, <= 1e-2: 0.41
+planted inside/raw/live/edge two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.03
+planted inside/raw/live/edge three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.00
+planted inside/normalised/live/edge one rank two at 1e-7: 149 of 150; of those, sigma2 <= 1e-3: 0.15, <= 1e-2: 0.56
+planted inside/normalised/live/edge two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.04
+planted inside/normalised/live/edge three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.02
+planted inside/raw/inert/node two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.07
+planted inside/raw/inert/node three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.03
+planted inside/raw/live/node one rank two at 1e-7: 150 of 150; of those, sigma2 <= 1e-3: 0.03, <= 1e-2: 0.39
+planted inside/raw/live/node two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.03
+planted inside/raw/live/node three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.00
+planted inside/normalised/live/node one rank two at 1e-7: 150 of 150; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.13
+planted inside/normalised/live/node two rank two at 1e-7: 72 of 72; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.01
+planted inside/normalised/live/node three_or_more rank two at 1e-7: 60 of 60; of those, sigma2 <= 1e-3: 0.00, <= 1e-2: 0.02
+
+== infinite centre standard errors (count of proteins), by head, arm and kind, pooled
+untrained post_loop/raw/inert/own_field of 423 {'width_fixed': 75, 'width_free': 75, 'width_and_gates_free': 75, 'width_gates_and_sensitivities_free': 75}
+untrained post_loop/raw/live/own_field of 423 {'width_fixed': 0, 'width_free': 0, 'width_and_gates_free': 0, 'width_gates_and_sensitivities_free': 0}
+untrained post_loop/normalised/inert/own_field of 423 {'width_fixed': 423, 'width_free': 423, 'width_and_gates_free': 423, 'width_gates_and_sensitivities_free': 423}
+untrained post_loop/normalised/live/own_field of 423 {'width_fixed': 0, 'width_free': 0, 'width_and_gates_free': 0, 'width_gates_and_sensitivities_free': 0}
+untrained inside/raw/inert/edge of 423 {'width_fixed': 75, 'width_free': 75, 'width_and_gates_free': 75, 'width_gates_and_sensitivities_free': 75}
+untrained inside/raw/live/edge of 423 {'width_fixed': 0, 'width_free': 0, 'width_and_gates_free': 0, 'width_gates_and_sensitivities_free': 0}
+untrained inside/normalised/inert/edge of 423 {'width_fixed': 423, 'width_free': 423, 'width_and_gates_free': 423, 'width_gates_and_sensitivities_free': 423}
+untrained inside/normalised/live/edge of 423 {'width_fixed': 0, 'width_free': 0, 'width_and_gates_free': 0, 'width_gates_and_sensitivities_free': 0}
+untrained inside/raw/inert/node of 423 {'width_fixed': 75, 'width_free': 75, 'width_and_gates_free': 75, 'width_gates_and_sensitivities_free': 75}
+untrained inside/raw/live/node of 423 {'width_fixed': 0, 'width_free': 0, 'width_and_gates_free': 0, 'width_gates_and_sensitivities_free': 0}
+untrained inside/normalised/inert/node of 423 {'width_fixed': 423, 'width_free': 423, 'width_and_gates_free': 423, 'width_gates_and_sensitivities_free': 423}
+untrained inside/normalised/live/node of 423 {'width_fixed': 0, 'width_free': 0, 'width_and_gates_free': 0, 'width_gates_and_sensitivities_free': 0}
+planted post_loop/raw/inert/own_field of 423 {'width_fixed': 75, 'width_free': 75, 'width_and_gates_free': 75, 'width_gates_and_sensitivities_free': 75}
+planted post_loop/raw/live/own_field of 423 {'width_fixed': 0, 'width_free': 0, 'width_and_gates_free': 0, 'width_gates_and_sensitivities_free': 0}
+planted post_loop/normalised/inert/own_field of 423 {'width_fixed': 423, 'width_free': 423, 'width_and_gates_free': 423, 'width_gates_and_sensitivities_free': 423}
+planted post_loop/normalised/live/own_field of 423 {'width_fixed': 0, 'width_free': 0, 'width_and_gates_free': 0, 'width_gates_and_sensitivities_free': 0}
+planted inside/raw/inert/edge of 423 {'width_fixed': 75, 'width_free': 75, 'width_and_gates_free': 75, 'width_gates_and_sensitivities_free': 75}
+planted inside/raw/live/edge of 423 {'width_fixed': 0, 'width_free': 0, 'width_and_gates_free': 0, 'width_gates_and_sensitivities_free': 0}
+planted inside/normalised/inert/edge of 423 {'width_fixed': 423, 'width_free': 423, 'width_and_gates_free': 423, 'width_gates_and_sensitivities_free': 423}
+planted inside/normalised/live/edge of 423 {'width_fixed': 0, 'width_free': 0, 'width_and_gates_free': 0, 'width_gates_and_sensitivities_free': 0}
+planted inside/raw/inert/node of 423 {'width_fixed': 75, 'width_free': 75, 'width_and_gates_free': 75, 'width_gates_and_sensitivities_free': 75}
+planted inside/raw/live/node of 423 {'width_fixed': 0, 'width_free': 0, 'width_and_gates_free': 0, 'width_gates_and_sensitivities_free': 0}
+planted inside/normalised/inert/node of 423 {'width_fixed': 423, 'width_free': 423, 'width_and_gates_free': 423, 'width_gates_and_sensitivities_free': 423}
+planted inside/normalised/live/node of 423 {'width_fixed': 0, 'width_free': 0, 'width_and_gates_free': 0, 'width_gates_and_sensitivities_free': 0}
+
+== wall time per arm (configurations, minutes in all, mean seconds)
+post_loop/raw/inert/own_field: 18, 26.2 min, 87.2 s mean, 105 s longest
+post_loop/raw/live/own_field: 18, 29.3 min, 97.7 s mean, 113 s longest
+post_loop/normalised/inert/own_field: 18, 22.3 min, 74.4 s mean, 136 s longest
+post_loop/normalised/live/own_field: 18, 37.0 min, 123.4 s mean, 173 s longest
+inside/raw/inert/edge: 18, 26.9 min, 89.5 s mean, 134 s longest
+inside/raw/live/edge: 18, 57.8 min, 192.8 s mean, 307 s longest
+inside/normalised/inert/edge: 18, 33.4 min, 111.4 s mean, 147 s longest
+inside/normalised/live/edge: 18, 57.3 min, 190.9 s mean, 315 s longest
+inside/raw/inert/node: 18, 32.5 min, 108.5 s mean, 159 s longest
+inside/raw/live/node: 18, 29.9 min, 99.6 s mean, 217 s longest
+inside/normalised/inert/node: 18, 11.1 min, 37.0 s mean, 71 s longest
+inside/normalised/live/node: 18, 30.4 min, 101.5 s mean, 180 s longest

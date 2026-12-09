@@ -1,0 +1,22 @@
+== https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3952798/fullTextXML
+{'read': False, 'status_code': 500, 'bytes': 287, 'reason': 'the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host', 'saved_as': None, 'content_type': 'text/html;charset=UTF-8', 'final_address': None}
+== https://doi.org/10.1111/bph.12364
+{'read': False, 'status_code': 403, 'bytes': 5729, 'reason': 'the site answered with a refusal or a check that the visitor is human (HTTP 403)', 'saved_as': None, 'content_type': 'text/html; charset=UTF-8', 'final_address': None}
+== https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1615858/fullTextXML
+{'read': False, 'status_code': 500, 'bytes': 287, 'reason': 'the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host', 'saved_as': None, 'content_type': 'text/html;charset=UTF-8', 'final_address': None}
+== https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1751412/fullTextXML
+{'read': False, 'status_code': 500, 'bytes': 287, 'reason': 'the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host', 'saved_as': None, 'content_type': 'text/html;charset=UTF-8', 'final_address': None}
+== https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2799245/fullTextXML
+{'read': False, 'status_code': 500, 'bytes': 287, 'reason': 'the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host', 'saved_as': None, 'content_type': 'text/html;charset=UTF-8', 'final_address': None}
+== https://academic.oup.com/molehr/article-pdf/14/10/603/3934956/gan051.pdf
+{'read': False, 'status_code': 403, 'bytes': 5750, 'reason': 'the site answered with a refusal or a check that the visitor is human (HTTP 403)', 'saved_as': None, 'content_type': 'text/html; charset=UTF-8', 'final_address': None}
+== https://academic.oup.com/mend/article-pdf/17/6/1075/8964624/mend1075.pdf
+{'read': False, 'status_code': 403, 'bytes': 5750, 'reason': 'the site answered with a refusal or a check that the visitor is human (HTTP 403)', 'saved_as': None, 'content_type': 'text/html; charset=UTF-8', 'final_address': None}
+== https://doi.org/10.1016/s0031-6997(24)01458-3
+{'read': True, 'status_code': 200, 'bytes': 2648, 'reason': None, 'saved_as': '/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch3_pages/70474f71f4e78487.html', 'content_type': 'text/html;charset=UTF-8', 'final_address': None}
+== https://www.jbc.org/content/281/33/23589.full.pdf
+{'read': False, 'status_code': None, 'bytes': None, 'reason': "the site's robots file disallows this address for automated readers", 'saved_as': None, 'content_type': None, 'final_address': None}
+== https://doi.org/10.1074/jbc.271.23.13430
+{'read': True, 'status_code': 200, 'bytes': 2635, 'reason': None, 'saved_as': '/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch3_pages/5249b1bfd6b2ff06.html', 'content_type': 'text/html;charset=UTF-8', 'final_address': None}
+== https://doi.org/10.1182/blood.v81.12.3395.3395
+{'read': False, 'status_code': 403, 'bytes': 5892, 'reason': 'the site answered with a refusal or a check that the visitor is human (HTTP 403)', 'saved_as': None, 'content_type': 'text/html; charset=UTF-8', 'final_address': None}

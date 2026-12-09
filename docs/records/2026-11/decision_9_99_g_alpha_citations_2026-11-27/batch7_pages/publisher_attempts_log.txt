@@ -1,0 +1,14 @@
+== https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1567926/fullTextXML
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1567926/fullTextXML", "read": false, "requested_at": "2026-11-27T07:26:59Z", "reason": "the request timed out, which is not a refusal (The read operation timed out); wait and request this same address on this same host again, rather than a cache, a mirror or another host", "transient": true} 
+== https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1572546/fullTextXML
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1572546/fullTextXML", "read": false, "requested_at": "2026-11-27T07:28:03Z", "reason": "the request timed out, which is not a refusal (The read operation timed out); wait and request this same address on this same host again, rather than a cache, a mirror or another host", "transient": true} 
+== https://www.ebi.ac.uk/europepmc/webservices/rest/PMC47996/fullTextXML
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC47996/fullTextXML", "read": false, "requested_at": "2026-11-27T07:29:07Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host", "transient": true} 
+== https://www.pnas.org/doi/10.1073/pnas.0600880103
+{"address": "https://www.pnas.org/doi/10.1073/pnas.0600880103", "read": false, "requested_at": "2026-11-27T07:29:32Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5686, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"} 
+== https://bpspubs.onlinelibrary.wiley.com/doi/10.1038/sj.bjp.0703788
+{"address": "https://bpspubs.onlinelibrary.wiley.com/doi/10.1038/sj.bjp.0703788", "read": false, "requested_at": "2026-11-27T07:29:37Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5744, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"} 
+== https://molpharm.aspetjournals.org/content/67/6/2070
+{"address": "https://molpharm.aspetjournals.org/content/67/6/2070", "read": false, "requested_at": "2026-11-27T07:29:41Z", "reason": "the site's robots file disallows this address for automated readers"} 
+== https://onlinelibrary.wiley.com/doi/10.1111/j.1356-9597.2004.00701.x
+{"address": "https://onlinelibrary.wiley.com/doi/10.1111/j.1356-9597.2004.00701.x", "read": false, "requested_at": "2026-11-27T07:29:43Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5766, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"} 
