@@ -308,8 +308,8 @@ ADENYLYL_CYCLASE_SYMBOLS = frozenset(f"ADCY{number}" for number in range(1, 10))
 #   couples_primary / couples_secondary: an annotated receptor's admitted, positively signed edge into a G alpha of a
 #     family GtoPdb lists as its primary or its secondary transducer. The two gains are learned apart, so the model
 #     can learn how much a secondary coupling counts against a primary one without a fixed weight (9.20); the
-#     encoder's secondary_coupling_gain "capped_by_primary" (decision 9.80, option (a), ruled 7 December 2026 and off
-#     by default until registered) keeps the secondary gain at most the primary one in every channel;
+#     encoder's secondary_coupling_gain "capped_by_primary" (decision 9.80, option (a), ruled 7 December 2026; off by
+#     default) keeps the secondary gain at most the primary one in every channel;
 #   g_alpha_regulates_effector: a signed edge from any G alpha into a transmembrane adenylyl cyclase, with its sign
 #     (+1 Gs, -1 Gi/o). One relation and one positive gain for both directions, so the balance at the cyclase comes
 #     from the signs and is no longer the ratio of the activates and inhibits gains, which training sets from the
