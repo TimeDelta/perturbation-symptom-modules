@@ -90,3 +90,20 @@ The owner: "just push them without my check". Record them without showing them f
 - 9.170's open items: X, whether 9.167's constants are candidates, and whether 37g, 37h and 37j are tested under it.
 - 37b lands without the six pituitary lineage classes (`check.md` A9). The owner's "land them" covers that.
 - HPA scaling's 26.0 per-type pin (`check.md` A11/B6) is a method choice of the owner's.
+
+## Update, 9 December 2026, 20:55 UTC
+
+`land-1209` is on `main` at `01aebfa6`, with the full suite passing (3497 passed, 52 skipped). Before the push it was
+rebuilt from the filing commit to escape one character in a filed record (`[Ca(2+)]\(i)` in the 9.99 batch 5
+progress log, which the relative-link check read as a link). So its hashes differ from
+`backup/2026-12-09/land-1209`; `backup/2026-12-09/land-1209-rebuilt` matches `main`. Done since this handoff was
+written:
+
+- Row 9.171 is recorded, with its pointers in 9.157, 9.80 and item 37b, class "session".
+- The study-sheet pass is done: 35 entries checked and stamped at doc revision 276, five diagrams corrected and four
+  passages corrected. One passage, `.2802`, is left for the owner.
+- The pages are regenerated.
+
+What remains is the landing of the four held branches. Cherry-pick `6bb1523c` from `int-1209` onto `main`; do not
+rebase `int-1209`, which sits on the old hashes. Then section 8 of the queue doc. The scheduled task
+`trig_01Vyconw9woiGhEunAWs7Va8` (12 Dec 15:10 UTC) carries these steps.
