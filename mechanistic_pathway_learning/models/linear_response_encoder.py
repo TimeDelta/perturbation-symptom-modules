@@ -43,8 +43,11 @@ converges to it from any start (found 9 December 2026 on a three-node example, w
 entry node also receives an edge (`sequesters` from a carrier, or the `clears` edges the v5 graph is to carry), a loop
 from the entry node through its targets back into it can carry more gain than the clamp allows, and the contraction,
 and with it the argument for entry nodes that receive no edge, no longer follows from these bounds (found 8 December
-2026; not measured on a built graph). A column is still accepted only by its settle test, so a state that does not
-settle is reported, not returned as settled.
+2026; not measured on a built graph). The contraction and the argument for entry nodes that receive no edge are for the
+transition written above, that of the mean aggregator (cross_relation_aggregator "mean", the default and the only one
+the cone normalisations accept); under "softmax_mixture" the round is another map, and neither follows from these bounds
+(CrossRelationAggregator). A column is still accepted only by its settle test, so a state that does not settle is
+reported, not returned as settled.
 (Bounding gains by contraction / R instead shrank the signal by about 0.2 per step, so changes six edges away were
 of order 1e-9.)
 
@@ -243,8 +246,8 @@ MIXTURE_STATISTICS = ("mean", "signed_maximum_magnitude", "median", "signed_stan
 # them the weights are still sparse but the support is wider, so fewer statistics lose their gradient. Annealing
 # alpha up to 2 during training (--mixture-entmax-anneal-epochs) keeps the statistics trainable early and ends at
 # sparsemax, so the model that is kept has sparsemax's exact zeros and its weights read the same way.
-# Every weighting is non-negative and sums to one, so the convex-combination bound that keeps the iteration
-# contracting holds for all three and for every alpha.
+# Every weighting is non-negative and sums to one, so the convex-combination bound on the size of the mixture's output
+# holds for all three and for every alpha; that bound does not make the iteration contract (CrossRelationAggregator).
 MIXTURE_WEIGHTINGS = ("softmax", "sparsemax", "entmax")
 MIXTURE_EXPONENT_SOFTMAX = 1.0
 MIXTURE_EXPONENT_SPARSEMAX = 2.0
@@ -260,12 +263,13 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 # backward, so the backward pass keeps no per-round graph. It replaces the damped iteration of every run before 2
 # December 2026, which repeated the round from h(0) = u until the relative change of the state between rounds, in the
 # Frobenius norm over the whole batch, fell below fixed_point_tolerance (37f (7): "the damped iteration replaced by a
-# root-finder with implicit differentiation, started from rest"). The map is the same, and, where no entry node
-# receives an edge, it has one fixed point, which the relaxation settles on from any start (the module docstring: a
-# contraction on a graph without entry nodes; on one whose entry nodes receive no edge, a contraction of the other
-# nodes once the first round has set the entry nodes; it names the graphs where neither follows), so the two reach
-# the same fixed point; what changes is how far the state is from it when each stops, and that a perturbation's
-# stopping no longer depends on the batch it shares. A set number of rounds from h(0) = u (num_steps, or
+# root-finder with implicit differentiation, started from rest"). The map is the same, and, under the mean aggregator
+# (the default) and where no entry node receives an edge, it has one fixed point, which the relaxation settles on from
+# any start (the module docstring: a contraction on a graph without entry nodes; on one whose entry nodes receive no
+# edge, a contraction of the other nodes once the first round has set the entry nodes; it names the graphs where neither
+# follows, and under the softmax_mixture aggregator neither follows from these bounds: CrossRelationAggregator), so the
+# two reach the same fixed point; what changes is how far the state is from it when each stops, and that a
+# perturbation's stopping no longer depends on the batch it shares. A set number of rounds from h(0) = u (num_steps, or
 # fixed_point_tolerance None) is kept as a transient reading at a chosen round; it solves no steady state.
 # The settle tolerance (rtol, atol) and the removal of damping are the owner's ruling of 7 December 2026 (below); the
 # caps and Anderson's settings are engineering choices registered with the amendment of item 7 (9.157 (a)), drafted in
@@ -284,9 +288,11 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     1e-10 does not, since a node of size one accepted at a 1e-10 residual can push a near-zero node downstream past
 #     1e-10); message passing keeps 1e-3 as registered (37f (7), clause (5) of the amendment).
 #     The guarantee, for a perturbation solved as one column (every perturbation outside forward_cone, and one with a
-#     single seed under it): on a graph without entry nodes one undamped round contracts by at most q = 0.9 in the max
-#     norm while the gain clamp stands and every row of sum_r |S_r| sums to at most one (under every normalisation but
-#     spectral, whose rows can sum to more), so every node settles within (rtol * M + atol) / (1 - q) of the fixed
+#     single seed under it) under the mean aggregator (the default, and the only one the cone normalisations accept;
+#     under softmax_mixture no max-norm contraction follows, and the guarantee does not either:
+#     CrossRelationAggregator): on a graph without entry nodes one undamped round contracts by at most q = 0.9 in the
+#     max norm while the gain clamp stands and every row of sum_r |S_r| sums to at most one (under every normalisation
+#     but spectral, whose rows can sum to more), so every node settles within (rtol * M + atol) / (1 - q) of the fixed
 #     point, M the largest node: with eps = rtol * M + atol the test's largest allowance,
 #     h - h* = (h - F(h)) + (F(h) - F(h*)) gives |h - h*| <= eps + q |h - h*| in the max norm. With rtol * M + atol at
 #     most 1e-11 = 1e-10 * (1 - q) no node crosses the 1e-10 reach threshold. On a graph whose entry nodes receive no
@@ -300,12 +306,12 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     the current graph (data/releases/v0.4/graph_full, the graph on this machine, which has no entry nodes, 7 December
 #     2026: M = 0.50 at the untrained gains, experiments/measure_root_finder.py --largest-node; re-checked on the v5
 #     graph when built, CLAUDE.md "A measurement carries the graph it was taken on"), so rtol * M + atol is 1.5e-12,
-#     inside the budget, which holds while M is at most 9 without entry nodes; with them, at that M, while G stays
-#     below about 5.6. G is not measured on a built graph. Under forward_cone a perturbation with several seed columns
-#     is tested on their sum, whose columns have different maps (cone_row_ratio), and the bound does not follow from
-#     the test alone: errors in two columns whose residuals cancel in the sum pass it (found 9 December 2026 on a
-#     five-node example without entry nodes, where two seed columns pass the test at rtol = atol = 1e-12 with the
-#     response 1.4e-3 from the fixed point).
+#     inside the budget, which holds while M is at most 9 without entry nodes; with them, at that M, while G stays below
+#     about 5.6. G is not measured on a built graph. Under forward_cone a perturbation with several seed columns is
+#     tested on their sum, whose columns have different maps (cone_row_ratio), and the bound does not follow from the
+#     test alone: errors in two columns whose residuals cancel in the sum pass it (found 9 December 2026 on a five-node
+#     example without entry nodes, where two seed columns pass the test at rtol = atol = 1e-12 with the response 1.4e-3
+#     from the fixed point).
 #   DEFAULT_MAX_PROPAGATION_STEPS and DEFAULT_MAX_RELAXATION_STEPS: the caps on Anderson mixing's map evaluations and on
 #     the plain fallback's, after which a perturbation that has not passed is returned at its last iterate, reported by
 #     a RuntimeWarning, propagation_settled False and propagation_unsettled_calls, and differentiated as though it were
@@ -318,16 +324,17 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     every gain 0.85 with the whole encoder in float32, and 23 and 30 with it in float64; in the default, float32
 #     parameters with a float64 solve, 23 and 30. The fallback's cap is 300 (60 in the build's first commits): a column
 #     reaches the fallback only when Anderson mixing has not settled it, and the plain relaxation from rest is the
-#     solver here with a convergence bound. With every row of sum_r |S_r| at most one and the gains under the 0.9 clamp,
-#     on a graph without entry nodes an undamped round contracts by at most q = 0.9 in the max norm, so after k rounds
-#     from rest a column is within 0.9^k of its largest settled value: 0.9^k reaches 1e-11 at about 241 rounds, within
-#     the cap of 300. On a graph whose entry nodes receive no edge (the module docstring) the first round from rest sets
-#     the entry nodes to their settled values and leaves the other nodes within (0.9 + G) of the largest settled value
-#     (G as above), and they contract by 0.9 a round from there, so after k rounds a column is within
-#     0.9^(k - 1) * (0.9 + G) of it: at G = 1 that reaches 1e-11 at about 248 rounds, still within the cap. The cost
-#     falls only on the columns that reach the fallback, and a column still unsettled after it is reported as before.
-#     With anderson_memory 0, Anderson mixing is itself the plain relaxation from rest, so the fallback continues it
-#     rather than repeating it from rest (since 3 December 2026; before, it restarted from rest and repeated the first
+#     solver here with a convergence bound. Under the mean aggregator, with every row of sum_r |S_r| at most one and the
+#     gains under the 0.9 clamp, on a graph without entry nodes an undamped round contracts by at most q = 0.9 in the
+#     max norm, so after k rounds from rest a column is within 0.9^k of its largest settled value: 0.9^k reaches 1e-11
+#     at about 241 rounds, within the cap of 300. On a graph whose entry nodes receive no edge (the module docstring)
+#     the first round from rest sets the entry nodes to their settled values and leaves the other nodes within (0.9 + G)
+#     of the largest settled value (G as above), and they contract by 0.9 a round from there, so after k rounds a column
+#     is within 0.9^(k - 1) * (0.9 + G) of it: at G = 1 that reaches 1e-11 at about 248 rounds, still within the cap.
+#     Under the softmax_mixture aggregator neither bound follows (CrossRelationAggregator). The cost falls only on the
+#     columns that reach the fallback, and a column still unsettled after it is reported as before. With
+#     anderson_memory 0, Anderson mixing is itself the plain relaxation from rest, so the fallback continues it rather
+#     than repeating it from rest (since 3 December 2026; before, it restarted from rest and repeated the first
 #     evaluations). Both caps are provisional; the tolerances above are the owner's ruling of 7 December 2026.
 #   DEFAULT_ANDERSON_MEMORY and DEFAULT_ANDERSON_REGULARIZATION: Anderson mixing combines the last memory + 1 rounds of
 #     a column; the regularization is relative to the largest diagonal entry of the residuals' Gram matrix. They set how
@@ -637,12 +644,22 @@ class CrossRelationAggregator(nn.Module):
     branch), so the combination is odd too. That is a property of this aggregation, not a claim that the whole
     response mirrors: the mirror property was withdrawn on 13 October 2026.
 
-    The contraction survives. With the per-node divisor dropped, each relation's rows sum to at most one
-    in absolute value, so every per-relation message is bounded by maximum_gain * max |h|. The maximum,
-    the minimum and the mean over a set of such values are bounded by the same quantity, and so is the
-    population standard deviation, since the dispersion of values inside an interval cannot exceed its
-    half-width times two. Every weighting (softmax, sparsemax, entmax at any exponent) is non-negative and
-    sums to one, so the combination is convex and keeps the bound.
+    The bound on the output's size survives; the contraction does not. Under in_degree, whose divisor by the number of
+    relations feeding a node is dropped here, and under total_in_degree, each relation's rows sum to at most one in
+    absolute value, so every per-relation message is bounded by maximum_gain * max |h|. The maximum, the minimum and the
+    mean over a set of such values are bounded by the same quantity, and so is the population standard deviation, since
+    the dispersion of values inside an interval cannot exceed half the interval's width. Every weighting (softmax,
+    sparsemax, entmax at any exponent) is non-negative and sums to one, so the combination is convex and keeps the
+    bound. Under spectral a relation's row can sum to more than one (its entries share one global divisor of at least
+    one, so two edges of weight one of one relation into a node of a graph without cycles sum to two), and the bound
+    does not follow. The bound is on the size of the output, not on how the output changes with h, so it does not make
+    the round a contraction in the max norm: signed_maximum_magnitude jumps where two messages of opposite sign trade
+    the larger magnitude, and signed_standard_deviation where the mean of the messages changes sign, so where either
+    carries weight the round can jump, under every normalisation, and neither a unique fixed point nor the relaxation's
+    convergence follows from these bounds (found 9 December 2026: on three nodes with activates 0 -> 2 and inhibits
+    1 -> 2, every gain logit 10 and the initial mixture weights, which put 0.025 on each of the two, the states
+    (1, 1 + d, 0) and (1 + d, 1, 0) with d = 1e-6 map to states 0.09 apart under in_degree and 0.045 apart under
+    total_in_degree). A column is still accepted only by its settle test.
     Zero input still gives exactly zero output, so the unperturbed field stays zero and the response
     stays positively homogeneous of degree one; it loses additivity, which linearity had supplied.
     """
@@ -1743,14 +1760,16 @@ class LinearResponseEncoder(nn.Module):
         overrides both with that many rounds, for the measurements that read the state at a chosen round; these are
         transient readings, not steady states, and propagation_settled is then None.
 
-        Where no entry node receives an edge, the bounded gains and the normalised adjacency give the update one fixed
-        point, which the relaxation settles on from any start: on a graph without entry nodes the update is a
-        contraction by 0.9 in the max norm (under every normalisation but spectral, whose rows can sum to more than
-        one), and on one whose entry nodes receive no edge the first round sets the entry nodes to their inputs and the
-        other nodes contract by 0.9 from there. On a graph whose entry nodes receive edges neither follows, as the module
-        docstring says. The bound is what makes the settle test a statement about the steady state rather than about the
-        arithmetic running out, and what makes the root-finder's fixed point the unique one the round settles on, which
-        the damped iteration before 2 December 2026 reached too.
+        Under the mean aggregator (cross_relation_aggregator "mean", the default and the only one the cone
+        normalisations accept) and where no entry node receives an edge, the bounded gains and the normalised adjacency
+        give the update one fixed point, which the relaxation settles on from any start: on a graph without entry nodes
+        the update is a contraction by 0.9 in the max norm (under every normalisation but spectral, whose rows can sum
+        to more than one), and on one whose entry nodes receive no edge the first round sets the entry nodes to their
+        inputs and the other nodes contract by 0.9 from there. On a graph whose entry nodes receive edges neither
+        follows, as the module docstring says, and under the softmax_mixture aggregator neither follows from these
+        bounds (CrossRelationAggregator). The bound is what makes the settle test a statement about the steady state
+        rather than about the arithmetic running out, and what makes the root-finder's fixed point the unique one the
+        round settles on, which the damped iteration before 2 December 2026 reached too.
 
         Under a cone normalisation the propagation runs over columns rather than perturbations (cone_columns): one per
         seed for forward_cone, each with its own divisor, summed into its perturbation after the solve and before the
