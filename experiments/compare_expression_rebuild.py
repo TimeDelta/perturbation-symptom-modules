@@ -12,7 +12,7 @@ owner once the rebuild has run". This script takes those counts from the build b
   one build only, counted apart. A built graph stores the flag as a boolean that is False for a gene in no expression
   table, and records the unknown in `brain_expression_known` (graph/build_physiology_graph.annotate_brain_expression),
   so a gene is unknown when that column is False or the flag is missing; a table without the column reads the missing
-  flag alone. Until 7 December 2026 only the missing flag was read, so on a built graph every gene counted as known
+  flag alone. Before 9 December 2026 only the missing flag was read, so on a built graph every gene counted as known
   and no unknown was ever reported as becoming known.
 - **Pores and catalysts.** The pores of each build, a reaction with an edge into VM_c (a conductive pore's
   conductance edge), and the catalysts, the sources of `catalyzed_by` edges, with those added and removed, and the

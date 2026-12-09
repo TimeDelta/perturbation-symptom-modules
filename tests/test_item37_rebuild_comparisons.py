@@ -74,7 +74,7 @@ def built_nodes_table(flags: dict[str, tuple[bool, bool]]) -> pd.DataFrame:
 
 def test_an_unknown_gene_of_a_built_graph_is_read_from_brain_expression_known(tmp_path):
     """A built graph never leaves brain_expressed missing, so reading the unknown from a missing flag alone (the rule
-    until 7 December 2026) counted every gene as known and reported 0 unknowns becoming known on any pair of builds."""
+    before 9 December 2026) counted every gene as known and reported 0 unknowns becoming known on any pair of builds."""
     before = built_nodes_table({"A": (True, False), "C": (False, False), "D": (False, False), "E": (True, True)})
     after = built_nodes_table({"A": (True, True), "C": (True, True), "D": (True, False), "E": (False, False)})
     result = flag_changes(before, after)

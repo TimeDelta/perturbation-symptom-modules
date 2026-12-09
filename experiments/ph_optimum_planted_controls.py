@@ -5,7 +5,7 @@ pH is a defect; on 7 December 2026 they set the fallback for an enzyme with no m
 protein measured in another species, else an optimum and a width learned per protein and shared across every
 compartment the protein acts in. They doubted that the sharing pins the pair and approved two cheap label-blind
 controls, which this script runs on planted worlds only (no real symptom label is read and no real graph is loaded;
-the only graph on disk, v0.4, predates the gene/protein split the question rests on):
+the only graph on disk when this was written on 7 December 2026, v0.4, predates the gene/protein split the question rests on):
 
 - Control 2, output Jacobian and mirror check (no fit): how much the outputs move when each protein's centre and
   width move, the rank of the output Jacobian in each protein's (centre, width) pair beside the head's per-node gate

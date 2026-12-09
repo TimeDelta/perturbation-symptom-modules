@@ -4,7 +4,7 @@
 #   1. graphs        bash scripts/rebuild_data_layer.sh graphs: the shared steps, the base graph through the split
 #                    graph on the committed BRENDA table, the v3 and v4 tables and drug graphs
 #   then             bash scripts/take_item37b_counts.sh: item 37b's before-and-after counts on the graphs stage 1
-#                    built, before stage 3 deletes them (added 7 December 2026; below). It is a step, not a numbered
+#                    built, before stage 3 deletes them (added 9 December 2026; below). It is a step, not a numbered
 #                    stage, and it gates nothing: a skip or a failure is logged and the job goes on to stage 2
 #   2. brenda        bash scripts/rebuild_data_layer.sh brenda: regenerates configs/brenda_metabolite_enzyme_regulation.csv
 #                    from the split graph stage 1 built (decision 9.88)
