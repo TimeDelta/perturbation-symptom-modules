@@ -411,8 +411,8 @@
   },
   "9.80": {
    "class": "session",
-   "reason": "option (a) ruled 7 December 2026 (secondary gain at most the primary, with the recorded exceptions); built 9 December 2026 behind --secondary-coupling-gain with the default free; registering the cap and making it the default are owed to the owner's amendment, and the constraint to the rebuild",
-   "row_sha256": "cad76ac5d647b2926a364523fda0d7061cfc5abf2e27431b0590dbafcc06d480",
+   "reason": "option (a) ruled 7 December 2026 (secondary gain at most the primary, with the recorded exceptions); built 7 December 2026, on main since 9 December 2026, behind --secondary-coupling-gain, whose default free is the model before (a) and whose capped_by_primary turns the cap on; the constraint is owed to the rebuild",
+   "row_sha256": "62f74b3103af55aa4b073aa975653b36cbaaae97a1b01b95111f5cbdf0474425",
    "checked": "2026-12-09"
   },
   "9.81": {

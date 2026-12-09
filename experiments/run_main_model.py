@@ -530,10 +530,11 @@ def resolve_registered_defaults(arguments) -> None:
         # and the sigmoid head has no module supports, so both take 0, which leaves the rule off
         arguments.module_support_minimum_reach = 2 if linear_response and getattr(arguments, "head", None) == "noisy_or" else 0
     if getattr(arguments, "secondary_coupling_gain", None) is None:
-        # decision 9.80, option (a), built behind this switch on 7 December 2026: "free" is the registered model until the
-        # owner's amendment registers the cap. It is filled here rather than left at None so that a run's results.json
-        # records the setting it trained under, and a later change of this default cannot rebuild such a run under the
-        # other setting (the two settings have the same parameters, so its checkpoint would load without complaint)
+        # decision 9.80, option (a), built behind this switch on 7 December 2026: unset resolves to "free", the model
+        # before (a), and "capped_by_primary" turns the cap on. It is filled here rather than left at None so that a
+        # run's results.json records the setting it trained under, and a later change of this default cannot rebuild
+        # such a run under the other setting (the two settings have the same parameters, so its checkpoint would load
+        # without complaint)
         arguments.secondary_coupling_gain = "free"
     if getattr(arguments, "refit_on_validation", None) is None:
         not_implemented = getattr(arguments, "laboratory_label_weight", 0) > 0 or getattr(arguments, "time_split_cutoff", None) is not None
@@ -2077,8 +2078,8 @@ def build_argument_parser() -> argparse.ArgumentParser:
                         help="linear-response encoder: capped_by_primary makes the couples_secondary gain the couples_primary gain times sigmoid(theta) "
                              "in each channel, so the secondary gain never exceeds the primary gain (each edge's in-degree share is unchanged), with no "
                              "added parameter (decision 9.80, option (a), ruled 7 December 2026); free learns the two apart. Unset resolves to free, the "
-                             "registered model until an amendment registers the cap; free is left out of the run's fingerprint, which stays as it was "
-                             "before the flag existed. Refused with any other encoder, which has no relation gains")
+                             "model before decision 9.80 (a), so a run that does not name the flag is unchanged; free is left out of the run's "
+                             "fingerprint, which stays as it was before the flag existed. Refused with any other encoder, which has no relation gains")
     parser.add_argument("--cross-relation-aggregator", choices=CROSS_RELATION_AGGREGATORS, default="mean",
                         help="linear-response encoder: how the per-relation messages into a node combine; mean cancels exactly when a positive and a negative relation carry equal weight, softmax_mixture learns a weighting over order statistics instead")
     parser.add_argument("--mixture-weighting", choices=MIXTURE_WEIGHTINGS, default="sparsemax",
