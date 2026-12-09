@@ -146,7 +146,8 @@ def largest_node(arguments) -> dict:
     not depend on the damping or the tolerance, so this reads it under the ruled solver (no damping, rtol and atol
     1e-12) directly: a batch of single-gene losses, solved in float64, and M = max over the batch, the nodes and the
     channels of |response|. rtol * M + atol must be at most 1e-11 = 1e-10 * (1 - 0.9) for no node to cross decision
-    9.158 (3)'s 1e-10 reach threshold (the guarantee in the encoder's 'Running to a fixed point')."""
+    9.158 (3)'s 1e-10 reach threshold (the guarantee in the encoder's 'Running to a fixed point', which covers a
+    perturbation solved as one column, as each single-gene loss here is)."""
     torch.set_num_threads(arguments.threads)
     graph_dir = Path(arguments.largest_node)
     rtol, atol = 1e-12, 1e-12  # the owner's ruled settle tolerance of 7 December 2026

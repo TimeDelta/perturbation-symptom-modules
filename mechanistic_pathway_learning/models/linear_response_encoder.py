@@ -36,15 +36,15 @@ more than the clamp (up to 0.9 plus gain_entry * |sign * weight| for each entry 
 weight 1), and on a graph with entry nodes these bounds no longer make the round a contraction by 0.9 in the max norm.
 Where the entry nodes receive no edge, their rows are empty, so in the undamped round an entry node's state is its own
 input from the first round on, whatever the start (with a damping d set it approaches its input by a factor 1 - d a
-round instead, with the same fixed point and the same convergence); once the entry states are set, the entry edges add
-a constant to their targets' messages and the rest of the round is bounded as on a graph without entry nodes, so the
-other nodes contract by at most 0.9 a round, and the fixed point is again unique and the iteration converges to it
-from any start (found 9 December 2026 on a three-node example, where one row sums to 1.90). Where an entry node also
-receives an edge (`sequesters` from a carrier, or the `clears` edges the v5 graph is to carry), a loop from the entry
-node through its targets back into it can carry more gain than the clamp allows, and the contraction, and with it the
-argument for entry nodes that receive no edge, no longer follows from these bounds (found 8 December 2026; not
-measured on a built graph). A column is still accepted only by its settle test, so a state that does not settle is
-reported, not returned as settled.
+round instead, with the same fixed point, to which the iteration still converges); once the entry states are set, the
+entry edges add a constant to their targets' messages and the rest of the round is bounded as on a graph without entry
+nodes, so the other nodes contract by at most 0.9 a round, and the fixed point is again unique and the iteration
+converges to it from any start (found 9 December 2026 on a three-node example, where one row sums to 1.90). Where an
+entry node also receives an edge (`sequesters` from a carrier, or the `clears` edges the v5 graph is to carry), a loop
+from the entry node through its targets back into it can carry more gain than the clamp allows, and the contraction,
+and with it the argument for entry nodes that receive no edge, no longer follows from these bounds (found 8 December
+2026; not measured on a built graph). A column is still accepted only by its settle test, so a state that does not
+settle is reported, not returned as settled.
 (Bounding gains by contraction / R instead shrank the signal by about 0.2 per step, so changes six edges away were
 of order 1e-9.)
 
@@ -260,13 +260,13 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 # backward, so the backward pass keeps no per-round graph. It replaces the damped iteration of every run before 2
 # December 2026, which repeated the round from h(0) = u until the relative change of the state between rounds, in the
 # Frobenius norm over the whole batch, fell below fixed_point_tolerance (37f (7): "the damped iteration replaced by a
-# root-finder with implicit differentiation, started from rest"). The map is the same, and it has one fixed point,
-# which the relaxation settles on from any start (the module docstring: a contraction on a graph without entry nodes;
-# on one whose entry nodes receive no edge, a contraction of the other nodes once the first round has set the entry
-# nodes; it names the graphs where neither follows), so the two reach the same fixed point; what changes is how far
-# the state is from it when each stops, and that a perturbation's stopping no longer depends on the batch it shares. A
-# set number of rounds from h(0) = u (num_steps, or fixed_point_tolerance None) is kept as a transient reading at a
-# chosen round; it solves no steady state.
+# root-finder with implicit differentiation, started from rest"). The map is the same, and, where no entry node
+# receives an edge, it has one fixed point, which the relaxation settles on from any start (the module docstring: a
+# contraction on a graph without entry nodes; on one whose entry nodes receive no edge, a contraction of the other
+# nodes once the first round has set the entry nodes; it names the graphs where neither follows), so the two reach
+# the same fixed point; what changes is how far the state is from it when each stops, and that a perturbation's
+# stopping no longer depends on the batch it shares. A set number of rounds from h(0) = u (num_steps, or
+# fixed_point_tolerance None) is kept as a transient reading at a chosen round; it solves no steady state.
 # The settle tolerance (rtol, atol) and the removal of damping are the owner's ruling of 7 December 2026 (below); the
 # caps and Anderson's settings are engineering choices registered with the amendment of item 7 (9.157 (a)), drafted in
 # docs/drafts/root_finder_registration_draft.md. The evaluation counts and timings quoted
@@ -283,23 +283,29 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 #     "originally i had the rtol around 1e-12 and 1e-10. what about using those?"; 1e-12 keeps the guarantee below and
 #     1e-10 does not, since a node of size one accepted at a 1e-10 residual can push a near-zero node downstream past
 #     1e-10); message passing keeps 1e-3 as registered (37f (7), clause (5) of the amendment).
-#     The guarantee: on a graph without entry nodes one undamped round contracts by at most q = 0.9 in the max norm
-#     while the gain clamp stands, so every node settles within (rtol * M + atol) / (1 - q) of the fixed point, M the
-#     largest node: with eps = rtol * M + atol the test's largest allowance, h - h* = (h - F(h)) + (F(h) - F(h*)) gives
-#     |h - h*| <= eps + q |h - h*| in the max norm. With rtol * M + atol at most 1e-11 = 1e-10 * (1 - q) no node
-#     crosses the 1e-10 reach threshold. On a graph whose entry nodes receive no edge (the module docstring) the round
-#     is not bounded as a contraction by q and the test guarantees less. F sets an entry node to its fixed value
-#     whatever h, so the test holds an entry node within eps of it, and the entry edges carry that error to their
-#     targets: |F(h) - F(h*)| <= q |h - h*| + G eps, so |h - h*| <= eps + q |h - h*| + G eps and every node settles
-#     within (rtol * M + atol) * (1 + G) / (1 - q), G the largest sum, over one node and channel, of
-#     gain_entry * |sign * weight| over the entry edges into it from the perturbation's seeded entry nodes (every other
-#     entry node is exactly zero in every state the solve visits, each being rest or a combination of map values, which
-#     the presence mask zeroes there). The budget there is (rtol * M + atol) * (1 + G) <= 1e-11. M is measured on
+#     The guarantee, for a perturbation solved as one column (every perturbation outside forward_cone, and one with a
+#     single seed under it): on a graph without entry nodes one undamped round contracts by at most q = 0.9 in the max
+#     norm while the gain clamp stands and every row of sum_r |S_r| sums to at most one (under every normalisation but
+#     spectral, whose rows can sum to more), so every node settles within (rtol * M + atol) / (1 - q) of the fixed
+#     point, M the largest node: with eps = rtol * M + atol the test's largest allowance,
+#     h - h* = (h - F(h)) + (F(h) - F(h*)) gives |h - h*| <= eps + q |h - h*| in the max norm. With rtol * M + atol at
+#     most 1e-11 = 1e-10 * (1 - q) no node crosses the 1e-10 reach threshold. On a graph whose entry nodes receive no
+#     edge (the module docstring) the round is not bounded as a contraction by q and the test guarantees less. F sets an
+#     entry node to its fixed value whatever h, so the test holds an entry node within eps of it, and the entry edges
+#     carry that error to their targets: |F(h) - F(h*)| <= q |h - h*| + G eps, so |h - h*| <= eps + q |h - h*| + G eps
+#     and every node settles within (rtol * M + atol) * (1 + G) / (1 - q), G the largest sum, over one node and channel,
+#     of gain_entry * |sign * weight| over the entry edges into it from the perturbation's seeded entry nodes (every
+#     other entry node is exactly zero in every state the solve visits, each being rest or a combination of map values,
+#     which the presence mask zeroes there). The budget there is (rtol * M + atol) * (1 + G) <= 1e-11. M is measured on
 #     the current graph (data/releases/v0.4/graph_full, the graph on this machine, which has no entry nodes, 7 December
 #     2026: M = 0.50 at the untrained gains, experiments/measure_root_finder.py --largest-node; re-checked on the v5
 #     graph when built, CLAUDE.md "A measurement carries the graph it was taken on"), so rtol * M + atol is 1.5e-12,
-#     inside the budget, which holds while M stays below about 10 without entry nodes; with them, at that M, while G
-#     stays below about 5.6. G is not measured on a built graph.
+#     inside the budget, which holds while M is at most 9 without entry nodes; with them, at that M, while G stays
+#     below about 5.6. G is not measured on a built graph. Under forward_cone a perturbation with several seed columns
+#     is tested on their sum, whose columns have different maps (cone_row_ratio), and the bound does not follow from
+#     the test alone: errors in two columns whose residuals cancel in the sum pass it (found 9 December 2026 on a
+#     five-node example without entry nodes, where two seed columns pass the test at rtol = atol = 1e-12 with the
+#     response 1.4e-3 from the fixed point).
 #   DEFAULT_MAX_PROPAGATION_STEPS and DEFAULT_MAX_RELAXATION_STEPS: the caps on Anderson mixing's map evaluations and on
 #     the plain fallback's, after which a perturbation that has not passed is returned at its last iterate, reported by
 #     a RuntimeWarning, propagation_settled False and propagation_unsettled_calls, and differentiated as though it were
@@ -1739,11 +1745,12 @@ class LinearResponseEncoder(nn.Module):
 
         Where no entry node receives an edge, the bounded gains and the normalised adjacency give the update one fixed
         point, which the relaxation settles on from any start: on a graph without entry nodes the update is a
-        contraction by 0.9 in the max norm, and on one whose entry nodes receive no edge the first round sets the entry
-        nodes to their inputs and the other nodes contract by 0.9 from there. On a graph whose entry nodes receive edges
-        neither follows, as the module docstring says. The bound is what makes the settle test a statement about the
-        steady state rather than about the arithmetic running out, and what makes the root-finder's fixed point the
-        unique one the round settles on, which the damped iteration before 2 December 2026 reached too.
+        contraction by 0.9 in the max norm (under every normalisation but spectral, whose rows can sum to more than
+        one), and on one whose entry nodes receive no edge the first round sets the entry nodes to their inputs and the
+        other nodes contract by 0.9 from there. On a graph whose entry nodes receive edges neither follows, as the module
+        docstring says. The bound is what makes the settle test a statement about the steady state rather than about the
+        arithmetic running out, and what makes the root-finder's fixed point the unique one the round settles on, which
+        the damped iteration before 2 December 2026 reached too.
 
         Under a cone normalisation the propagation runs over columns rather than perturbations (cone_columns): one per
         seed for forward_cone, each with its own divisor, summed into its perturbation after the solve and before the
@@ -1752,7 +1759,9 @@ class LinearResponseEncoder(nn.Module):
         columns settle together (solve_to_the_fixed_point). A column's state is zero outside its cone at rest and at
         every round, since an edge from inside the cone ends inside it. A row's entries from outside the cone, which its
         rescaled divisor no longer counts, therefore multiply only zeros, and the entries that do carry sum to at most
-        one per row, so the bound above holds on every state the solve visits."""
+        one per row, so the bound above holds on every state the solve visits. For a perturbation with several seed
+        columns the test reads their sum, and the columns have different maps (cone_row_ratio), so the distance bound
+        of "Running to a fixed point" does not follow from the test alone."""
         cone_row_ratio = None
         if self.normalisation in CONE_NORMALISATIONS:
             sustained, column_perturbation, reached = self.cone_columns(perturbation_node_index, perturbation_sign_and_magnitude)

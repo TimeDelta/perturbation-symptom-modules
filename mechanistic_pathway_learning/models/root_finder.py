@@ -43,9 +43,10 @@ from anywhere (the gains are bounded by the 0.9 clamp and every row of the norma
 one, both kept in this build by 9.157 (b)): on a graph without entry nodes the map is a contraction by 0.9 in the max
 norm, and on one whose entry nodes receive no edge these bounds do not make it one, an entry edge being added outside
 the normalisation with a gain the clamp does not bound, but the first round sets the entry nodes to their inputs and
-the other nodes contract by 0.9 from there (linear_response_encoder.py's module docstring). Where an entry node receives an edge, a loop through it
-can break this (found 8 December 2026, not measured on a built graph). A column is still accepted only by its settle
-test. The check belongs with saturation inside the loop (37f (1)), which can make several states.
+the other nodes contract by 0.9 from there (linear_response_encoder.py's module docstring). Where an entry node
+receives an edge, a loop through it can break this (found 8 December 2026, not measured on a built graph). A column
+is still accepted only by its settle test. The check belongs with saturation inside the loop (37f (1)), which can
+make several states.
 
 The settle tests. Forward, settled_by_node: every node and channel of a column of the state it is given within
 |F(h) - h| <= rtol * |h| + atol (the encoder gives it each perturbation's state, the sum of its seed columns under
