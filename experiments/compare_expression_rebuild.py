@@ -1,5 +1,5 @@
 """The before-and-after counts of the expression rebuild, from two graph directories (an engineering comparison,
-read-only on both).
+read-only on both), and, with --graph, the same quantities counted on one graph directory alone.
 
 Why. The item 37 rulings draft, section 8 (c), ruled on 16 November 2026: expression values are attached after the
 last build stage that adds gene nodes, built in one rebuild with section 7's region rule, and "the before-and-after
@@ -30,9 +30,18 @@ owner once the rebuild has run". This script takes those counts from the build b
 The lists are given in full beside the counts, sorted, so the owner can read which genes, pores, catalysts and drugs
 moved.
 
+**One build alone (--graph, added 9 December 2026 for scripts/take_item37b_counts.sh).** The same quantities read on one
+graph directory, with no build to compare it with (single_build_counts): the gene nodes by their brain_expressed value
+(expressed, not expressed, unknown, by the rule above), with the unknown ones listed; the pores and the catalysts the
+graph holds, with the edges into VM_c by source type, the catalysts by node type and by their gene's value, read through
+their own gene_symbol as above; and each drug's mechanism targets at a brain site against a plasma site, by the same site
+rule, each target with its gene's value, so that a plasma site held by a gene whose expression is unknown is told from
+one held by a gene that is not expressed. Both sites' (drug, target) pairs are listed in full.
+
 Usage:
   PYTHONPATH=. python experiments/compare_expression_rebuild.py --before <graph directory> --after <graph directory> \\
       --output <path outside data/>
+  PYTHONPATH=. python experiments/compare_expression_rebuild.py --graph <graph directory> --output <path outside data/>
 """
 from __future__ import annotations
 
@@ -54,17 +63,21 @@ EXPRESSION_KNOWN_COLUMN = "brain_expression_known"  # the column annotate_brain_
 NODE_COLUMNS = ["node_id", "node_type", "gene_symbol", "brain_expressed"]
 
 
-def flag_changes(before: pd.DataFrame, after: pd.DataFrame) -> dict:
-    """Gene nodes whose brain_expressed flag changes between two nodes tables (module docstring), unknown read as False:
-    a gene is unknown when its brain_expression_known is False, where the table has that column, or its flag is missing."""
-    def flags(nodes: pd.DataFrame) -> pd.DataFrame:
-        genes = nodes[nodes.node_type == "gene"].set_index("node_id")
-        known = genes.brain_expressed.notna()
-        if EXPRESSION_KNOWN_COLUMN in genes.columns:
-            known &= genes[EXPRESSION_KNOWN_COLUMN].astype("boolean").fillna(False).astype(bool)
-        return pd.DataFrame({"expressed": genes.brain_expressed.where(known, False).astype(bool), "known": known})
+def gene_flags(nodes: pd.DataFrame) -> pd.DataFrame:
+    """Per gene node (indexed by node_id): expressed, the brain_expressed flag with unknown read as False, and known (module
+    docstring): a gene is unknown when its brain_expression_known is False, where the table has that column, or its flag
+    is missing."""
+    genes = nodes[nodes.node_type == "gene"].set_index("node_id")
+    known = genes.brain_expressed.notna()
+    if EXPRESSION_KNOWN_COLUMN in genes.columns:
+        known &= genes[EXPRESSION_KNOWN_COLUMN].astype("boolean").fillna(False).astype(bool)
+    return pd.DataFrame({"expressed": genes.brain_expressed.where(known, False).astype(bool), "known": known})
 
-    old, new = flags(before), flags(after)
+
+def flag_changes(before: pd.DataFrame, after: pd.DataFrame) -> dict:
+    """Gene nodes whose brain_expressed flag changes between two nodes tables (module docstring), unknown read as False
+    (gene_flags)."""
+    old, new = gene_flags(before), gene_flags(after)
     common = old.index.intersection(new.index)
     turned_on = sorted(common[(~old.expressed[common]) & new.expressed[common]])
     turned_off = sorted(common[old.expressed[common] & (~new.expressed[common])])
@@ -115,8 +128,38 @@ def target_site_changes(entries_before: pd.DataFrame, entries_after: pd.DataFram
                        "brain_to_plasma_drugs": len({drug for drug, _, _ in to_plasma})}}
 
 
+def gene_value_by_symbol(nodes: pd.DataFrame) -> dict[str, str]:
+    """gene symbol -> "expressed", "not_expressed" or "unknown", from the gene nodes that carry the symbol (gene_flags):
+    expressed when one of them is, unknown when none of them is known."""
+    # gene_flags keeps the gene nodes' rows in their order, so the symbols are joined by position
+    flags = gene_flags(nodes).assign(gene_symbol=nodes.gene_symbol[nodes.node_type == "gene"].to_numpy())
+    flags = flags[flags.gene_symbol.map(lambda symbol: isinstance(symbol, str) and bool(symbol))]
+    by_symbol = flags.groupby("gene_symbol").agg(expressed=("expressed", "any"), known=("known", "any"))
+    return {symbol: "expressed" if expressed else "not_expressed" if known else "unknown"
+            for symbol, expressed, known in zip(by_symbol.index, by_symbol.expressed, by_symbol.known)}
+
+
+def target_sites(entries: pd.DataFrame, symbol_of: dict, brain_genes: set[str], value_of_symbol: dict[str, str]) -> dict:
+    """The (drug, target) pairs of one build at a brain site and at a plasma site, by the site rule (module docstring),
+    each as [drug, target, gene symbol, the gene's value]: "expressed", "not_expressed" or "unknown" (gene_value_by_symbol),
+    "no_gene_symbol" for a target without a symbol, "no_gene_node" for a symbol that no gene node carries."""
+    sites: dict[str, list] = {"brain": [], "plasma": []}
+    for drug, target in sorted(set(zip(entries.perturbation_id, entries.target_node_id))):
+        symbol = symbol_of.get(target)
+        symbol = symbol if isinstance(symbol, str) else ""
+        value = value_of_symbol.get(symbol, "no_gene_node") if symbol else "no_gene_symbol"
+        sites["brain" if symbol in brain_genes else "plasma"].append([drug, target, symbol, value])
+    counts = {}
+    for site, rows in sites.items():
+        counts.update({f"{site}_site_pairs": len(rows), f"{site}_site_targets": len({row[1] for row in rows}),
+                       f"{site}_site_drugs": len({row[0] for row in rows})})
+    return {"pairs": sum(len(rows) for rows in sites.values()), "counts": counts,
+            "pairs_by_gene_value": {site: dict(sorted(collections.Counter(row[3] for row in rows).items())) for site, rows in sites.items()},
+            "brain_site": sites["brain"], "plasma_site": sites["plasma"]}
+
+
 def read_nodes(graph_directory: Path) -> pd.DataFrame:
-    """The node columns the counts read, with brain_expression_known when the graph has it (flag_changes)."""
+    """The node columns the counts read, with brain_expression_known when the graph has it (gene_flags)."""
     import pyarrow.parquet as parquet
 
     path = graph_directory / "nodes.parquet"
@@ -155,17 +198,64 @@ def compare(before: Path, after: Path) -> dict:
     return record
 
 
+def single_build_counts(graph: Path) -> dict:
+    """The counts of one graph directory alone (module docstring, "One build alone")."""
+    nodes = read_nodes(graph)
+    edges = pd.read_parquet(graph / "edges.parquet", columns=["source_id", "target_id", "relation_type"])
+    flags = gene_flags(nodes)
+    value_of_symbol = gene_value_by_symbol(nodes)
+    pores, catalysts, into = pores_and_catalysts(edges, nodes)
+    symbol_of = dict(zip(nodes.node_id, nodes.gene_symbol))
+    type_of = dict(zip(nodes.node_id, nodes.node_type))
+
+    def gene_value(node: str) -> str:
+        symbol = symbol_of.get(node)
+        return value_of_symbol.get(symbol, "no_gene_node") if isinstance(symbol, str) and symbol else "no_gene_symbol"
+
+    record = {"gene_nodes_by_brain_expressed": {"gene_nodes": int(len(flags)),
+                                                "counts": {"expressed": int(flags.expressed.sum()), "not_expressed": int((flags.known & ~flags.expressed).sum()),
+                                                           "unknown": int((~flags.known).sum())},
+                                                "unknown": sorted(flags.index[~flags.known])},
+              "pores": {"count": len(pores), "pores": sorted(pores)},
+              "edges_into_membrane_potential": into,
+              "catalysts": {"count": len(catalysts),
+                            "by_node_type": dict(sorted(collections.Counter(str(type_of.get(catalyst)) for catalyst in catalysts).items())),
+                            "by_gene_value": dict(sorted(collections.Counter(gene_value(catalyst) for catalyst in catalysts).items()))}}
+    if (graph / DRUG_ENTRY_FILE).exists():
+        record["drug_target_sites"] = target_sites(pd.read_parquet(graph / DRUG_ENTRY_FILE), symbol_of, brain_expressed_genes(graph), value_of_symbol)
+    else:
+        record["drug_target_sites"] = f"not counted: the graph has no {DRUG_ENTRY_FILE}"
+    return record
+
+
+def input_hashes(*directories: Path) -> dict[str, str]:
+    """The SHA-256 of every table the counts read in the given graph directories."""
+    return {str(path): sha256_of(path) for directory in directories
+            for path in sorted(directory.glob("*.parquet")) if path.name in ("nodes.parquet", "edges.parquet", DRUG_ENTRY_FILE)}
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--before", type=Path, required=True, help="the graph directory built before the expression rebuild")
-    parser.add_argument("--after", type=Path, required=True, help="the graph directory the expression rebuild wrote")
+    parser.add_argument("--graph", type=Path, help="one graph directory, counted alone (module docstring, \"One build alone\")")
+    parser.add_argument("--before", type=Path, help="the graph directory built before the expression rebuild")
+    parser.add_argument("--after", type=Path, help="the graph directory the expression rebuild wrote")
     parser.add_argument("--output", type=Path, required=True)
     arguments = parser.parse_args(argv)
+    if arguments.graph is not None and (arguments.before is not None or arguments.after is not None):
+        parser.error("--graph counts one build alone; give it without --before and --after")
+    if arguments.graph is None and (arguments.before is None or arguments.after is None):
+        parser.error("give --graph, or both --before and --after")
     refuse_output_under_data(arguments.output)
+    if arguments.graph is not None:
+        record = {"what": "the counts of one build (experiments/compare_expression_rebuild.py --graph)", "date": time.strftime("%Y-%m-%d"),
+                  "graph": str(arguments.graph), "inputs_sha256": input_hashes(arguments.graph), **single_build_counts(arguments.graph)}
+        arguments.output.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
+        sites = record["drug_target_sites"]
+        print(json.dumps({"genes": record["gene_nodes_by_brain_expressed"]["counts"], "pores": record["pores"]["count"],
+                          "catalysts": record["catalysts"]["count"], "drug_target_sites": sites["counts"] if isinstance(sites, dict) else sites}, indent=1))
+        return
     record = {"what": "the before-and-after counts of the expression rebuild (experiments/compare_expression_rebuild.py)", "date": time.strftime("%Y-%m-%d"),
-              "before": str(arguments.before), "after": str(arguments.after),
-              "inputs_sha256": {str(path): sha256_of(path) for directory in (arguments.before, arguments.after)
-                                for path in sorted(directory.glob("*.parquet")) if path.name in ("nodes.parquet", "edges.parquet", DRUG_ENTRY_FILE)},
+              "before": str(arguments.before), "after": str(arguments.after), "inputs_sha256": input_hashes(arguments.before, arguments.after),
               **compare(arguments.before, arguments.after)}
     arguments.output.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
     sites = record["drug_target_sites"]

@@ -1,7 +1,7 @@
 """Two read-only measurements owed by amendment item 37 once its builds run, on small synthetic graphs: what enters
 VM_c by route (experiments/measure_pool_route_share.py, decision 9.129's figure of 12 November 2026) and the
 before-and-after counts of the expression rebuild (experiments/compare_expression_rebuild.py, item 37 rulings draft,
-section 8 (c))."""
+section 8 (c)), with the same script's counts of one build alone (--graph), which scripts/take_item37b_counts.sh takes."""
 from __future__ import annotations
 
 import json
@@ -9,7 +9,8 @@ import json
 import pandas as pd
 import pytest
 
-from experiments.compare_expression_rebuild import compare, flag_changes, pores_and_catalysts, target_site_changes
+from experiments.compare_expression_rebuild import (compare, flag_changes, gene_value_by_symbol, main as compare_main, pores_and_catalysts,
+                                                    single_build_counts, target_site_changes, target_sites)
 from experiments.measure_pool_route_share import inputs_of_membrane_potential, main as pool_route_main
 
 
@@ -151,3 +152,69 @@ def test_a_catalyst_with_no_gene_symbol_is_counted_apart_from_the_flag_changes_i
     assert result["catalysts_whose_gene_flag_changes"] == ["PROTEIN:KCNK1"]
     assert result["catalysts_a_flag_change_cannot_reach"] == {"count": 1, "by_node_type": {"protein_entity": 1}, "catalysts": ["COMPLEX:1"]}
     assert result["drug_target_sites"].startswith("not compared")
+
+
+def test_a_gene_symbol_takes_expressed_when_one_of_its_gene_nodes_is_and_unknown_when_none_is_known():
+    nodes = pd.concat([built_nodes_table({"A": (True, True), "B": (True, False), "C": (False, False)}),
+                       pd.DataFrame([("GENE:A2", "gene", "A", False, False), ("GENE:C2", "gene", "C", False, False),
+                                     ("GENE:NONE", "gene", None, True, True)],
+                                    columns=["node_id", "node_type", "gene_symbol", "brain_expressed", "brain_expression_known"])])
+    assert gene_value_by_symbol(nodes) == {"A": "expressed", "B": "not_expressed", "C": "unknown"}
+
+
+def test_a_target_at_a_plasma_site_carries_why_its_gene_is_not_read_as_brain_expressed():
+    entries = pd.DataFrame({"perturbation_id": ["D1", "D1", "D2", "D2", "D3", "D3"],
+                            "target_node_id": ["PROTEIN:SLC6A4", "PROTEIN:HTR2A", "PROTEIN:KCNK1", "PROTEIN:SLC6A4", "COMPLEX:1", "PROTEIN:ORPHAN"]})
+    symbols = {"PROTEIN:SLC6A4": "SLC6A4", "PROTEIN:HTR2A": "HTR2A", "PROTEIN:KCNK1": "KCNK1", "COMPLEX:1": None, "PROTEIN:ORPHAN": "ORPHAN"}
+    values = {"SLC6A4": "expressed", "HTR2A": "not_expressed", "KCNK1": "unknown"}
+    result = target_sites(entries, symbols, brain_genes={"SLC6A4"}, value_of_symbol=values)
+    assert result["brain_site"] == [["D1", "PROTEIN:SLC6A4", "SLC6A4", "expressed"], ["D2", "PROTEIN:SLC6A4", "SLC6A4", "expressed"]]
+    assert result["plasma_site"] == [["D1", "PROTEIN:HTR2A", "HTR2A", "not_expressed"], ["D2", "PROTEIN:KCNK1", "KCNK1", "unknown"],
+                                     ["D3", "COMPLEX:1", "", "no_gene_symbol"], ["D3", "PROTEIN:ORPHAN", "ORPHAN", "no_gene_node"]]
+    assert result["counts"] == {"brain_site_pairs": 2, "brain_site_targets": 1, "brain_site_drugs": 2,
+                                "plasma_site_pairs": 4, "plasma_site_targets": 4, "plasma_site_drugs": 3}
+    assert result["pairs"] == 6 and result["pairs_by_gene_value"]["plasma"] == {"no_gene_node": 1, "no_gene_symbol": 1, "not_expressed": 1, "unknown": 1}
+
+
+def one_build(directory, with_entries: bool = True):
+    directory.mkdir(parents=True)
+    nodes = pd.concat([built_nodes_table({"SLC6A4": (True, True), "KCNK1": (False, False), "HTR2A": (True, False)}),
+                       pd.DataFrame([("PROTEIN:SLC6A4", "protein", "SLC6A4", False, False), ("PROTEIN:HTR2A", "protein", "HTR2A", False, False),
+                                     ("COMPLEX:1", "protein_entity", None, False, False), ("VM_c", "membrane_potential", None, False, False)],
+                                    columns=["node_id", "node_type", "gene_symbol", "brain_expressed", "brain_expression_known"])])
+    nodes.to_parquet(directory / "nodes.parquet")
+    pd.DataFrame({"source_id": ["GENE:KCNK1", "COMPLEX:1", "MAR_K"], "target_id": ["MAR_K", "MAR_K", "VM_c"],
+                  "relation_type": ["catalyzed_by", "catalyzed_by", "driving_force"]}).to_parquet(directory / "edges.parquet")
+    if with_entries:
+        pd.DataFrame({"perturbation_id": ["CID1", "CID1"], "drug_node_id": ["DRUG:CID1", "DRUG:CID1"], "target_node_id": ["PROTEIN:SLC6A4", "PROTEIN:HTR2A"],
+                      "sign": [-1.0, 1.0], "magnitude": [1.0, 1.0]}).to_parquet(directory / "drug_entry_nodes.parquet")
+    return directory
+
+
+def test_one_build_is_counted_alone(tmp_path):
+    """The single-build counts (module docstring, "One build alone"): genes by value, the pores and catalysts the graph
+    holds, and the mechanism targets by site, read from the graph's tables."""
+    result = single_build_counts(one_build(tmp_path / "graph"))
+    genes = result["gene_nodes_by_brain_expressed"]
+    assert genes["gene_nodes"] == 3 and genes["counts"] == {"expressed": 1, "not_expressed": 1, "unknown": 1} and genes["unknown"] == ["GENE:KCNK1"]
+    assert result["pores"] == {"count": 1, "pores": ["MAR_K"]} and result["edges_into_membrane_potential"] == {"driving_force from reaction": 1}
+    assert result["catalysts"] == {"count": 2, "by_node_type": {"gene": 1, "protein_entity": 1}, "by_gene_value": {"no_gene_symbol": 1, "unknown": 1}}
+    sites = result["drug_target_sites"]
+    assert sites["brain_site"] == [["CID1", "PROTEIN:SLC6A4", "SLC6A4", "expressed"]]
+    assert sites["plasma_site"] == [["CID1", "PROTEIN:HTR2A", "HTR2A", "not_expressed"]]
+    assert single_build_counts(one_build(tmp_path / "no_entries", with_entries=False))["drug_target_sites"].startswith("not counted")
+
+
+def test_the_script_counts_one_build_with_graph_and_refuses_a_mixed_or_half_command(tmp_path, capsys):
+    graph = one_build(tmp_path / "graph")
+    output = tmp_path / "counts.json"
+    compare_main(["--graph", str(graph), "--output", str(output)])
+    record = json.loads(output.read_text())
+    assert record["graph"] == str(graph) and sorted(record["inputs_sha256"]) == sorted(str(graph / name) for name in
+                                                                                         ("drug_entry_nodes.parquet", "edges.parquet", "nodes.parquet"))
+    assert record["drug_target_sites"]["counts"]["brain_site_pairs"] == 1
+    for arguments in (["--graph", str(graph), "--before", str(graph)], ["--before", str(graph)], []):
+        with pytest.raises(SystemExit) as refused:
+            compare_main(arguments + ["--output", str(tmp_path / "refused.json")])
+        assert refused.value.code == 2
+    assert not (tmp_path / "refused.json").exists()
