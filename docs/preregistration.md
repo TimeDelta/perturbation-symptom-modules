@@ -3011,7 +3011,7 @@ need the counts before it's committed for 8c"); they are `[P 2]`. (Added 9 Decem
 fine stages of `scripts/rebuild_data_layer.sh`, and the "after" is the v5 job's stage-1 graphs, counted before the job's
 stage 3 deletes them, because the job builds its final graphs on the regenerated BRENDA table and comparing with those
 would mix that change with 37b's; taking the counts there needs a small edit to `scripts/rebuild_v5_job.sh` before it is
-registered. The owner ruled this on 7 December 2026: "option a".) **Amended 7 December 2026: the HPA side of the
+registered. The owner ruled this on 7 December 2026: "option a".) (Added 9 December 2026: the two additions above are superseded. The counts are taken on the v5 job's final graphs alone, with no "before" build, so they do not isolate 37b's change; the owner, 9 December 2026: "Count on v5 only", after "v5 rebuild doesn't have to isolate the effects of item 37 any more"; decision 9.171 (3).) **Amended 7 December 2026: the HPA side of the
 threshold is the regional file's TPM column** (the owner, 7 December 2026, asked which of the file's TPM, pTPM and
 nTPM columns is compared with 1: "D17 suggestion?", and on the session's suggestion of TPM: "17 option a accepted").
 TPM is the value in GTEx's own unit, before HPA's rescaling (pTPM) and normalisation (nTPM), so the one threshold
