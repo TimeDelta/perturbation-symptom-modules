@@ -38,16 +38,19 @@ iteration settles, not where: a column is accepted only by its settle test, whic
 Stability. Item 40 (4) reads only stable states ("Stable means the relaxation settles on the state"; since 7 December
 2026 its test, once built, reads the continuous-time condition, every eigenvalue's real part below one), and the
 prototype keeps an Anderson state only where the linearized relaxation contracts at it (relaxation_growth_rate). Nothing
-here checks it, because on the encoder this is built for, under its mean aggregator (the default), the fixed point is
-unique and the relaxation settles on it from anywhere (the gains are bounded by the 0.9 clamp and every row of the
-normalised absolute adjacency sums to at most one, both kept in this build by 9.157 (b)): on a graph without entry nodes
-the map is a contraction by 0.9 in the max norm, and on one whose entry nodes receive no edge these bounds do not make
-it one, an entry edge being added outside the normalisation with a gain the clamp does not bound, but the first round
-sets the entry nodes to their inputs and the other nodes contract by 0.9 from there (linear_response_encoder.py's module
-docstring). Where an entry node receives an edge, a loop through it can break this (found 8 December 2026, not measured
-on a built graph). Under the encoder's softmax_mixture aggregator none of this follows (linear_response_encoder.py's
-CrossRelationAggregator). A column is still accepted only by its settle test. The check belongs with saturation inside
-the loop (37f (1)), which can make several states.
+here checks it, because on the encoder this is built for, under its mean aggregator (the default) and every
+normalisation but spectral, the fixed point is unique and the relaxation settles on it from anywhere (the gains are
+bounded by the 0.9 clamp and every row of the normalised absolute adjacency sums to at most one, both kept in this build
+by 9.157 (b)): on a graph without entry nodes the map is a contraction by 0.9 in the max norm, and on one whose entry
+nodes receive no edge these bounds do not make it one, an entry edge being added outside the normalisation with a gain
+the clamp does not bound, but the first round sets the entry nodes to their inputs and the other nodes contract by 0.9
+from there (linear_response_encoder.py's module docstring; under a cone normalisation either contraction holds on the
+states the solve visits, which are zero outside the column's cone, not on every state: LinearResponseEncoder.response).
+Where an entry node receives an edge, a loop through it can break this (found 8 December 2026, not measured on a built
+graph). Under the spectral normalisation, whose rows can sum to more than one, none of this follows from these bounds
+(LinearResponseEncoder.response, which gives two examples), nor under the encoder's softmax_mixture aggregator
+(linear_response_encoder.py's CrossRelationAggregator). A column is still accepted only by its settle test. The check
+belongs with saturation inside the loop (37f (1)), which can make several states.
 
 The settle tests. Forward, settled_by_node: every node and channel of a column of the state it is given within
 |F(h) - h| <= rtol * |h| + atol (the encoder gives it each perturbation's state, the sum of its seed columns under

@@ -264,13 +264,14 @@ ENTMAX_BISECTION_ITERATIONS = 60  # halves an interval no wider than 1 to below 
 # December 2026, which repeated the round from h(0) = u until the relative change of the state between rounds, in the
 # Frobenius norm over the whole batch, fell below fixed_point_tolerance (37f (7): "the damped iteration replaced by a
 # root-finder with implicit differentiation, started from rest"). The map is the same, and, under the mean aggregator
-# (the default) and where no entry node receives an edge, it has one fixed point, which the relaxation settles on from
-# any start (the module docstring: a contraction on a graph without entry nodes; on one whose entry nodes receive no
-# edge, a contraction of the other nodes once the first round has set the entry nodes; it names the graphs where neither
-# follows, and under the softmax_mixture aggregator neither follows from these bounds: CrossRelationAggregator), so the
-# two reach the same fixed point; what changes is how far the state is from it when each stops, and that a
-# perturbation's stopping no longer depends on the batch it shares. A set number of rounds from h(0) = u (num_steps, or
-# fixed_point_tolerance None) is kept as a transient reading at a chosen round; it solves no steady state.
+# (the default), under every normalisation but spectral and where no entry node receives an edge, it has one fixed
+# point, which the relaxation settles on from any start (the module docstring: a contraction on a graph without entry
+# nodes; on one whose entry nodes receive no edge, a contraction of the other nodes once the first round has set the
+# entry nodes; it names the graphs where neither follows, and under the softmax_mixture aggregator neither follows from
+# these bounds: CrossRelationAggregator, nor under spectral: response()), so the two reach the same fixed point; what
+# changes is how far the state is from it when each stops, and that a perturbation's stopping no longer depends on the
+# batch it shares. A set number of rounds from h(0) = u (num_steps, or fixed_point_tolerance None) is kept as a
+# transient reading at a chosen round; it solves no steady state.
 # The settle tolerance (rtol, atol) and the removal of damping are the owner's ruling of 7 December 2026 (below); the
 # caps and Anderson's settings are engineering choices registered with the amendment of item 7 (9.157 (a)), drafted in
 # docs/drafts/root_finder_registration_draft.md. The evaluation counts and timings quoted
@@ -1761,15 +1762,20 @@ class LinearResponseEncoder(nn.Module):
         transient readings, not steady states, and propagation_settled is then None.
 
         Under the mean aggregator (cross_relation_aggregator "mean", the default and the only one the cone
-        normalisations accept) and where no entry node receives an edge, the bounded gains and the normalised adjacency
-        give the update one fixed point, which the relaxation settles on from any start: on a graph without entry nodes
-        the update is a contraction by 0.9 in the max norm (under every normalisation but spectral, whose rows can sum
-        to more than one), and on one whose entry nodes receive no edge the first round sets the entry nodes to their
-        inputs and the other nodes contract by 0.9 from there. On a graph whose entry nodes receive edges neither
-        follows, as the module docstring says, and under the softmax_mixture aggregator neither follows from these
-        bounds (CrossRelationAggregator). The bound is what makes the settle test a statement about the steady state
-        rather than about the arithmetic running out, and what makes the root-finder's fixed point the unique one the
-        round settles on, which the damped iteration before 2 December 2026 reached too.
+        normalisations accept), under every normalisation but spectral, and where no entry node receives an edge, the
+        bounded gains and the normalised adjacency give the update one fixed point, which the relaxation settles on from
+        any start: on a graph without entry nodes the update is a contraction by 0.9 in the max norm, and on one whose
+        entry nodes receive no edge the first round sets the entry nodes to their inputs and the other nodes contract by
+        0.9 from there. On a graph whose entry nodes receive edges neither follows, as the module docstring says, and
+        under the softmax_mixture aggregator neither follows from these bounds (CrossRelationAggregator). Under spectral
+        neither follows from these bounds either, since a row can sum to more than one: every entry is divided by one
+        global constant (the spectral radius of the edge-count aggregate, or one if that is smaller) and carries its
+        edge's weight (found 9 December 2026: three edges of weight one into a node of a graph without cycles make a row
+        that sums to three, and a round maps two states 1 apart to states 2.7 apart; two nodes activating each other
+        with edge weights 2 make a round of spectral radius about 1.8, from which the relaxation from rest diverges).
+        The bound is what makes the settle test a statement about the steady state rather than about the arithmetic
+        running out, and what makes the root-finder's fixed point the unique one the round settles on, which the damped
+        iteration before 2 December 2026 reached too.
 
         Under a cone normalisation the propagation runs over columns rather than perturbations (cone_columns): one per
         seed for forward_cone, each with its own divisor, summed into its perturbation after the solve and before the
