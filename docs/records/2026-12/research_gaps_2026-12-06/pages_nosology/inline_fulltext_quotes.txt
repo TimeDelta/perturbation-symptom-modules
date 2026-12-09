@@ -1,0 +1,41 @@
+Full texts returned inline by the PubMed connector full-text tool on 6 December 2026 (not persisted by the harness).
+Quotes copied from the returned text. Each was read in full.
+
+== PMC7617853 | PMID 39709070 | DOI 10.1016/j.biopsych.2024.12.004
+McCutcheon RA, Cowen PJ, et al. Psychotropic Taxonomies: Constructing a Therapeutic Framework for Psychiatry. Biol Psychiatry 2025 (author manuscript in PMC).
+[A Taxonomy for the 21st Century] "We propose that to enable a fundamental advance in psychotropic classification it is necessary to evaluate both molecular effects of psychotropics and clinical effects in patients in the same “representational space”."
+[same] "Initial work here has remained connected to existing diagnostic categories,(67,68) although there is recognition that a more transdiagnostic approach may have significant benefits.(69,70)"
+[A History] "Integrating these two approaches remains a challenge, in part owing to the multiple molecular effects of a single drug, and the complex relationship between receptor occupancy and downstream effects on cellular signalling, neural circuits, and behaviour.(6)"
+[Multi-Level Mechanisms] "The classification schemes discussed above mostly focus on the poles of this multilevel approach, namely molecular level targets at one end and clinical disorders at the other."
+[same] "In between these two extremes, however, are mediating levels of neuronal circuits, cognitive/behavioural processes, and symptom level phenomena. Characterising the impact of compounds at these levels has the potential to generate schemes that more meaningfully capture the spectrum of a drug’s effects and inform the situation in which it might be most effective."
+[Recent Approaches, on clustering antipsychotics by 42 receptor affinities] "Limitations of this method include the fact that the unbiased approach means equal weighting is given to all aspects of the receptor profile. As a result, in cases where an individual receptor has a disproportionate impact on a compound’s clinical effect, the importance of that receptor may be lost in the analysis."
+[Drug Development] "Target identification rests on deep understanding of the molecular machinery of disease, often aided by valid preclinical models. This pre-requisite is not yet met for any common psychiatric disorder."
+[Dimensions and Data] "Recent analyses are consistent with this view, where considering compounds in light of their impact on symptom groups may characterise their effects more accurately than a diagnosis-based interpretation.(42)"
+[Conclusion] "Psychotropic classification has remained relatively unchanged over the past 70 years. ... It also, however, reflects the lack of progress in developing a pathophysiologically-informed psychiatric diagnostic system"
+
+== PMC12240818 | PMID 40533548 | DOI 10.1038/s41380-025-03070-5
+Kas MJ, Penninx BWJH, et al. Precision psychiatry roadmap: towards a biology-informed framework for mental disorders. Mol Psychiatry 2025.
+[Dysfunction across systems and circuits] "An important component of the development of a biology-informed framework may require a ‘bottom-up’ rebuilding of syndromes and symptoms, starting from biological processes and behavioral functions."
+[Building biology-driven hypotheses] "In psychiatry, syndromes with known causative biology represent only a small fraction of mental disorders, e.g., NMDA receptor autoantibodies in specific psychosis syndromes [36] or syndromes with known genetic etiology, such as autism spectrum symptoms in Fragile X syndrome [37]. Even in these rare cases, the biological processes that link the genetic etiology to the clinical manifestations are still unclear."
+[Introduction] "The roadblock for developing more effective treatments can, in part, be attributed to the disconnect between symptoms (e.g., feeling sad) and quantitative measures from biology (e.g. reduced content of catecholamines in the synaptic cleft), behavior, and digital data."
+[Incorporation of biological information] "A procedure for incorporating novel science on a continuous basis into an adaptive diagnostic framework has yet to be established as part of the PPR. This step will have to overcome the complexity that symptoms at the level of diagnostic classes often do not relate convincingly to neural systems or functional performance."
+[Obtaining regulatory approval] "The implementation of emerging biological and behavioral findings into a continuously evolving diagnostic framework will need to be based on consensus about the predictive validity of these biological data. A mechanism by which this consensus will be reached has yet to be developed and implemented."
+[Mechanism-based treatments] "While much progress has been made, most of these agents are used very broadly in psychiatry."
+
+== PMC9867733 | PMID 36681669 | DOI 10.1038/s41398-022-02285-2
+Boschloo L, Hieronymus F, et al. The complex clinical response to selective serotonin reuptake inhibitors in depression: a network perspective. Transl Psychiatry 2023.
+[Abstract] "SSRIs had quick and strong direct effects on the two affective symptoms, i.e., depressed mood and psychic anxiety; direct effects on other symptoms were weak or absent."
+[Discussion] "The presented networks also support the notion that the HDRS captures common side effects of SSRIs"
+[Discussion] "more research is needed on the reliability and validity of assessing individual symptoms with separate items of existing depression scales."
+[Discussion] "It is therefore unlikely that this clinical response is a consequence of a single mechanism; instead, many mechanisms are probably involved, which may also differ across individual patients."
+Data: 28 industry trials, 8262 patients, 17 HDRS items, citalopram, paroxetine, sertraline, fluoxetine pooled as one class.
+
+== PMC11825625 | PMID 39230588 | DOI 10.1007/s00210-024-03413-z
+Seifert R, Schirmer B, Seifert J. How pharmacology can aid in the diagnosis of mental disorders. Naunyn-Schmiedeberg's Arch Pharmacol 2025.
+[So far, the literature ...] "Evidently, retrospective analysis of the scientific literature to match a given symptom with a drug is not trivial because traditionally, research papers and clinical papers alike were written based on diagnoses according to ICD or DSM, which could have caused a bias."
+[Fig. 3 caption] "In the next step, the efficacy of various drugs on a given symptom is assessed. It is very likely that such studies, which have rarely performed so far, will yield a completely different drug efficacy result than the traditional clinical study scheme"
+[A new design] "if we identify highly effective drugs, this will tell us that a specific symptom is mediated by a specific neuronal signaling pathway modulated by a given drug. And if know the mechanism of this drug, we can learn much about the pathophysiology of a given symptom."
+[Fig. 4 caption] "Most of the literature has been assembled according to traditional pharmacology. Thus, it will be very difficult to use previous literature to develop the concept of reverse pharmacology"
+[To solve this ...] "Despite very intense efforts, however, no valid and clinically useful diagnostic system for mental disorders, apart from dementia, has emerged thus far."
+
+== addition, Kas et al. 2025 [Introduction] "We are now learning that, in many cases, symptoms may be driven by different and even opposing biological processes [5, 7]."

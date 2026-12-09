@@ -1,0 +1,13 @@
+{"file": "data/raw/siletti_cellxgene/dissection_sn_rn.h5ad", "nuclei": 581, "umis": 20016914.0, "nuclei_by_donor": {"H19.30.001": 326, "H18.30.002": 255}, "is_primary_data": {"True": 581}}
+{"file": "data/raw/siletti_cellxgene/dissection_sn.h5ad", "nuclei": 192, "umis": 7190674.0, "nuclei_by_donor": {"H19.30.002": 181, "H18.30.002": 7, "H19.30.001": 4}, "is_primary_data": {"True": 192}}
+{"file": "data/raw/siletti_cellxgene/dissection_pag_dr.h5ad", "nuclei": 62, "umis": 779699.0, "nuclei_by_donor": {"H19.30.002": 58, "H18.30.002": 4}, "is_primary_data": {"True": 62}}
+{"file": "data/raw/siletti_cellxgene/dissection_pag.h5ad", "nuclei": 37, "umis": 921194.0, "nuclei_by_donor": {"H19.30.001": 30, "H18.30.002": 7}, "is_primary_data": {"True": 37}}
+Traceback (most recent call last):
+  File "/home/user/perturbation-symptom-modules/experiments/build_dopaminergic_expression.py", line 135, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/perturbation-symptom-modules/experiments/build_dopaminergic_expression.py", line 101, in main
+    scale_factor = trimmed_mean_scale_factor(cpm, reference)
+  File "/home/user/perturbation-symptom-modules/mechanistic_pathway_learning/graph/brain_expression_descriptors.py", line 138, in trimmed_mean_scale_factor
+    raise ValueError("no gene reaches minimum_value in both profiles")
+ValueError: no gene reaches minimum_value in both profiles

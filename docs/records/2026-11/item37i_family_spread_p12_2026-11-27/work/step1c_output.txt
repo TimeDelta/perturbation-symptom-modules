@@ -1,0 +1,37 @@
+proxy drugs 262
+mapped 253 unmapped 9 ['deprenyl', 'atogepant', 'bromazepam', 'eptinezumab', 'methamphetamine', 'opicapone', 'pentazocine', 'remimazolam', 'tetracaine']
+no mechanism row 3 ['doxepin', 'granisetron', 'Lumateperone']
+drugs with any multi-member row 128 all rows multi-member 108
+CHEMBL2093872 PROTEIN COMPLEX GROUP | GABA-A receptor; anion channel | members 16 | drugs 26 | acamprosate, alprazolam, cenobamate, chlordiazepoxide, clobazam, clonazepam, diazepam, estazolam, etomidate, flumazenil, flunitrazepam, flurazepam, ga
+CHEMBL2331043 PROTEIN FAMILY | Sodium channel alpha subunit | members 10 | drugs 23 | articaine, carbamazepine, cenobamate, chloroprocaine, cocaine, dyclonine, eslicarbazepine, ethotoin, fosphenytoin, lacosamide, lamotrigine, lidocaine,
+CHEMBL2331075 PROTEIN FAMILY | D2-like dopamine receptor | members 3 | drugs 13 | apomorphine, bromocriptine, chlorpromazine, droperidol, haloperidol, loxapine, olanzapine, pramipexole, promazine, ropinirole, rotigotine, thioridazin
+CHEMBL2094253 PROTEIN FAMILY | Cyclooxygenase | members 2 | drugs 10 | acetaminophen, aspirin, diclofenac, diflunisal, flurbiprofen, ibuprofen, indomethacin, ketoprofen, naproxen, sulfasalazine
+CHEMBL2095229 PROTEIN FAMILY | Voltage-gated L-type calcium channel | members 4 | drugs 8 | diltiazem, felodipine, isradipine, nicardipine, nifedipine, nimodipine, nisoldipine, verapamil
+CHEMBL2094124 PROTEIN COMPLEX GROUP | Glutamate [NMDA] receptor | members 7 | drugs 6 | acamprosate, amantadine, esketamine, felbamate, ketamine, memantine
+CHEMBL2095181 PROTEIN FAMILY | Opioid receptors; mu/kappa/delta | members 3 | drugs 5 | codeine, hydrocodone, nalbuphine, naltrexone, oxymorphone
+CHEMBL2095158 PROTEIN FAMILY | Adrenergic receptor alpha-2 | members 3 | drugs 4 | clonidine, dexmedetomidine, lofexidine, mirtazapine
+CHEMBL2094268 PROTEIN FAMILY | Melatonin receptor | members 2 | drugs 4 | agomelatine, melatonin, ramelteon, tasimelteon
+CHEMBL2096905 PROTEIN FAMILY | Dopamine receptor | members 5 | drugs 3 | amoxapine, pergolide, pimozide
+CHEMBL2362995 PROTEIN FAMILY | Voltage-gated T-type calcium channel | members 3 | drugs 3 | ethosuximide, methsuximide, trimethadione
+CHEMBL2095205 PROTEIN FAMILY | Monoamine oxidase | members 2 | drugs 3 | isocarboxazid, phenelzine, tranylcypromine
+CHEMBL1907589 PROTEIN COMPLEX | Neuronal acetylcholine receptor; alpha4/beta2 | members 2 | drugs 3 | mecamylamine, nicotine, varenicline
+CHEMBL2111329 PROTEIN FAMILY | Adenosine receptor | members 4 | drugs 2 | caffeine, theophylline
+CHEMBL2363032 PROTEIN COMPLEX GROUP | Voltage-gated calcium channel | members 26 | drugs 2 | gabapentin, pregabalin
+CHEMBL2111392 PROTEIN COMPLEX | GABA A receptor alpha-1/beta-1/gamma-2 | members 3 | drugs 2 | zaleplon, zolpidem
+CHEMBL3307226 PROTEIN FAMILY | Orexin receptor | members 2 | drugs 2 | daridorexant, suvorexant
+CHEMBL2094255 PROTEIN FAMILY | DNA topoisomerase II | members 2 | drugs 1 | etoposide
+CHEMBL1907594 PROTEIN COMPLEX | Neuronal acetylcholine receptor; alpha3/beta4 | members 2 | drugs 1 | mecamylamine
+CHEMBL2363065 PROTEIN COMPLEX | Mitochondrial complex I (NADH dehydrogenase) | members 50 | drugs 1 | metformin
+CHEMBL2095173 PROTEIN COMPLEX | Potassium-transporting ATPase | members 2 | drugs 1 | omeprazole
+CHEMBL2094251 PROTEIN FAMILY | Adrenergic receptor alpha-1 | members 3 | drugs 1 | prazosin
+CHEMBL2093863 PROTEIN FAMILY | Phosphodiesterase 4 | members 4 | drugs 1 | theophylline
+CHEMBL2094125 PROTEIN FAMILY | Phosphodiesterase 3 | members 2 | drugs 1 | theophylline
+CHEMBL2095203 PROTEIN FAMILY | Adrenergic receptor alpha | members 6 | drugs 1 | ergotamine
+CHEMBL2362996 PROTEIN FAMILY | Voltage-gated potassium channel | members 40 | drugs 1 | amifampridine
+CHEMBL2096904 PROTEIN FAMILY | Serotonin (5-HT) receptor | members 17 | drugs 1 | amisulpride
+CHEMBL2095169 SELECTIVITY GROUP | Dopamine receptors; D2 & D3 | members 2 | drugs 1 | amisulpride
+CHEMBL2111463 PROTEIN COMPLEX | GABA-B receptor | members 2 | drugs 1 | hydroxybutyrate
+CHEMBL2096670 PROTEIN COMPLEX GROUP | Glutamate receptor ionotropic AMPA | members 4 | drugs 1 | perampanel
+CHEMBL2363063 PROTEIN FAMILY | KCNQ (Kv7) potassium channel | members 5 | drugs 1 | retigabine
+CHEMBL2095233 SELECTIVITY GROUP | Cholinesterases; ACHE & BCHE | members 2 | drugs 1 | rivastigmine
+CHEMBL2109244 PROTEIN COMPLEX GROUP | GABA-A receptor; agonist GABA site | members 9 | drugs 1 | zopiclone

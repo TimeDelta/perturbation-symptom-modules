@@ -1,0 +1,2 @@
+is a hard problem, because we might not know the underlying dependency structure of the task in many cases
+there are no systemic solutions that have been deployed for these failures

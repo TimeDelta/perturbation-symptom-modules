@@ -1,0 +1,16 @@
+== https://www.jneurosci.org/content/23/3/907
+{"address": "https://www.jneurosci.org/content/23/3/907", "read": false, "requested_at": "2026-11-27T07:21:18Z", "robots_file": "none served, which the protocol treats as no restriction", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5615, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== https://doi.org/10.1074/jbc.M003490200
+{"address": "https://doi.org/10.1074/jbc.M003490200", "read": true, "requested_at": "2026-11-27T07:21:22Z", "status_code": 200, "content_type": "text/html;charset=UTF-8", "bytes": 2603, "sha256": "eb5f2feb2d037b370adc94cacf25ab94582a8cafa10bf0e224dfa9b64b8421df", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batc
+== https://doi.org/10.1124/mol.58.5.895
+{"address": "https://doi.org/10.1124/mol.58.5.895", "read": false, "requested_at": "2026-11-27T07:21:25Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5754, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== https://doi.org/10.1124/pr.54.2.161
+{"address": "https://doi.org/10.1124/pr.54.2.161", "read": true, "requested_at": "2026-11-27T07:21:29Z", "status_code": 200, "content_type": "text/html;charset=UTF-8", "bytes": 2659, "sha256": "fbd3554ef9987fe3809d314c2d87eb79a806dc8fc5b387a982c12d920ddc7214", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch8_
+== https://doi.org/10.1016/S0022-2275(20)32199-4
+{"address": "https://doi.org/10.1016/S0022-2275(20)32199-4", "read": true, "requested_at": "2026-11-27T07:21:32Z", "status_code": 200, "content_type": "text/html;charset=UTF-8", "bytes": 2634, "sha256": "1f3d6a6e0eb43873ca150af9fc8102968c5857de527f962d24e03e2ae4e62c32", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_
+== https://doi.org/10.1042/bj3350015
+{"address": "https://doi.org/10.1042/bj3350015", "read": false, "requested_at": "2026-11-27T07:21:35Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5887, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== https://doi.org/10.1152/ajpgi.00191.2009
+{"address": "https://doi.org/10.1152/ajpgi.00191.2009", "read": false, "requested_at": "2026-11-27T07:21:39Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5742, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== https://doi.org/10.1016/s0092-8674(00)80949-6
+{"address": "https://doi.org/10.1016/s0092-8674(00)80949-6", "read": true, "requested_at": "2026-11-27T07:21:42Z", "status_code": 200, "content_type": "text/html;charset=UTF-8", "bytes": 3019, "sha256": "f943ee0d6bbe82f781fe566ec4173c0eb06e90d8390e130d2ddf388984af9081", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_

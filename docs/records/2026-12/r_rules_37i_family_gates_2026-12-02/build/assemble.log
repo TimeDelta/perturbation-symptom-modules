@@ -1,0 +1,3214 @@
+/home/user/perturbation-symptom-modules/mechanistic_pathway_learning/evidence/assemble_evidence_table.py:461: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  return pd.concat([reports, external], ignore_index=True, sort=False)
+{
+ "observations": 9822,
+ "unmapped": 0,
+ "by_class_and_relation": {
+  "monogenic|induces": 6472,
+  "pharmacological|induces": 3194,
+  "pharmacological|relieves": 156
+ },
+ "distinct_perturbations": 2799,
+ "distinct_groups": 2580,
+ "distinct_disease_clusters": 1715,
+ "largest_disease_cluster_genes": 394,
+ "by_symptom": {
+  "abnormal_dreams": 128,
+  "abulia": 8,
+  "aggressive_behavior": 404,
+  "agitation": 287,
+  "akathisia": 68,
+  "anhedonia": 1,
+  "anxiety": 685,
+  "apathy": 155,
+  "bradykinesia": 200,
+  "bulimia": 14,
+  "catatonia": 15,
+  "cognitive_impairment": 890,
+  "cogwheel_rigidity": 50,
+  "compulsive_behavior": 160,
+  "decreased_libido": 100,
+  "delusion": 104,
+  "depressed_mood": 587,
+  "disinhibition_or_impulsivity": 219,
+  "elevated_mood_or_mania": 155,
+  "emotional_lability": 227,
+  "extrapyramidal_dyskinesia": 7,
+  "extrapyramidal_muscular_rigidity": 12,
+  "fatigue": 691,
+  "hallucinations": 305,
+  "hyperactivity": 212,
+  "insomnia": 268,
+  "intellectual_disability": 1813,
+  "irritability": 374,
+  "orofacial_dyskinesia": 26,
+  "paranoia": 81,
+  "parkinsonism": 242,
+  "pill_rolling_tremor": 8,
+  "polyphagia": 157,
+  "psychomotor_retardation": 26,
+  "psychosis": 246,
+  "resting_tremor": 61,
+  "restlessness": 79,
+  "self_injury": 199,
+  "somnolence_or_hypersomnia": 319,
+  "suicidal_ideation": 97,
+  "suicide_behaviors": 91,
+  "tardive_dyskinesia": 51
+ },
+ "by_grade": {
+  "A": 5493,
+  "B": 3350,
+  "C": 979
+ },
+ "weight_quantiles": {
+  "0.1": 0.15,
+  "0.25": 0.6,
+  "0.5": 0.68,
+  "0.75": 1.0,
+  "0.9": 1.0
+ },
+ "monogenic_rows_with_frequency": 5871,
+ "monogenic_rows_with_date": 3338,
+ "monogenic_rows_with_zero_pubmed_references": 4126,
+ "monogenic_rows_with_two_or_more_pubmed_references": 339,
+ "monogenic_rows_dated_after_2015": 1652,
+ "disease_cluster_concentration_by_symptom": {
+  "abulia": {
+   "positive_genes": 8,
+   "clusters": 3,
+   "largest_cluster_share": 0.75,
+   "top_3_share": 1.0,
+   "top_clusters": {
+    "cluster:ADH1C": 6,
+    "cluster:HTRA1": 1,
+    "cluster:NOTCH3": 1
+   }
+  },
+  "aggressive_behavior": {
+   "positive_genes": 289,
+   "clusters": 213,
+   "largest_cluster_share": 0.1903114186851211,
+   "top_3_share": 0.23875432525951557,
+   "top_clusters": {
+    "cluster:ABCA3": 55,
+    "cluster:ADH1C": 11,
+    "cluster:ARVCF": 3
+   }
+  },
+  "agitation": {
+   "positive_genes": 83,
+   "clusters": 47,
+   "largest_cluster_share": 0.2891566265060241,
+   "top_3_share": 0.4578313253012048,
+   "top_clusters": {
+    "cluster:ADH1C": 24,
+    "cluster:ABCA3": 11,
+    "cluster:HTT": 3
+   }
+  },
+  "akathisia": {
+   "positive_genes": 1,
+   "clusters": 1,
+   "largest_cluster_share": 1.0,
+   "top_3_share": 1.0,
+   "top_clusters": {
+    "cluster:PI4K2A": 1
+   }
+  },
+  "anxiety": {
+   "positive_genes": 461,
+   "clusters": 202,
+   "largest_cluster_share": 0.34490238611713664,
+   "top_3_share": 0.4685466377440347,
+   "top_clusters": {
+    "cluster:ABCA3": 159,
+    "cluster:BAZ1B": 32,
+    "cluster:ADH1C": 25
+   }
+  },
+  "apathy": {
+   "positive_genes": 89,
+   "clusters": 30,
+   "largest_cluster_share": 0.3258426966292135,
+   "top_3_share": 0.6741573033707865,
+   "top_clusters": {
+    "cluster:ABCA3": 29,
+    "cluster:ADH1C": 29,
+    "cluster:BCL2": 2
+   }
+  },
+  "bradykinesia": {
+   "positive_genes": 118,
+   "clusters": 54,
+   "largest_cluster_share": 0.23728813559322035,
+   "top_3_share": 0.5084745762711864,
+   "top_clusters": {
+    "cluster:ADH1C": 28,
+    "cluster:ABCA3": 24,
+    "cluster:LIG3": 8
+   }
+  },
+  "bulimia": {
+   "positive_genes": 5,
+   "clusters": 2,
+   "largest_cluster_share": 0.8,
+   "top_3_share": 1.0,
+   "top_clusters": {
+    "cluster:ATP10A": 4,
+    "cluster:PDSS1": 1
+   }
+  },
+  "cognitive_impairment": {
+   "positive_genes": 692,
+   "clusters": 349,
+   "largest_cluster_share": 0.2153179190751445,
+   "top_3_share": 0.33959537572254334,
+   "top_clusters": {
+    "cluster:ABCA3": 149,
+    "cluster:ADH1C": 59,
+    "cluster:BCL2": 27
+   }
+  },
+  "cogwheel_rigidity": {
+   "positive_genes": 32,
+   "clusters": 15,
+   "largest_cluster_share": 0.25,
+   "top_3_share": 0.59375,
+   "top_clusters": {
+    "cluster:LIG3": 8,
+    "cluster:ABCA3": 7,
+    "cluster:ADAR": 4
+   }
+  },
+  "compulsive_behavior": {
+   "positive_genes": 134,
+   "clusters": 73,
+   "largest_cluster_share": 0.21641791044776118,
+   "top_3_share": 0.39552238805970147,
+   "top_clusters": {
+    "cluster:ABCA3": 29,
+    "cluster:BAZ1B": 15,
+    "cluster:ADH1C": 9
+   }
+  },
+  "decreased_libido": {
+   "positive_genes": 9,
+   "clusters": 4,
+   "largest_cluster_share": 0.5555555555555556,
+   "top_3_share": 0.8888888888888888,
+   "top_clusters": {
+    "cluster:ABCA3": 5,
+    "cluster:BAZ1B": 2,
+    "cluster:FSHB": 1
+   }
+  },
+  "delusion": {
+   "positive_genes": 26,
+   "clusters": 15,
+   "largest_cluster_share": 0.2692307692307692,
+   "top_3_share": 0.46153846153846156,
+   "top_clusters": {
+    "cluster:CHI3L1": 7,
+    "cluster:ADH1C": 3,
+    "cluster:ARSA": 2
+   }
+  },
+  "depressed_mood": {
+   "positive_genes": 411,
+   "clusters": 159,
+   "largest_cluster_share": 0.2798053527980535,
+   "top_3_share": 0.44768856447688565,
+   "top_clusters": {
+    "cluster:ABCA3": 115,
+    "cluster:ADH1C": 38,
+    "cluster:BAZ1B": 31
+   }
+  },
+  "disinhibition_or_impulsivity": {
+   "positive_genes": 190,
+   "clusters": 103,
+   "largest_cluster_share": 0.21052631578947367,
+   "top_3_share": 0.4473684210526316,
+   "top_clusters": {
+    "cluster:ABCA3": 40,
+    "cluster:ADH1C": 31,
+    "cluster:BAZ1B": 14
+   }
+  },
+  "elevated_mood_or_mania": {
+   "positive_genes": 5,
+   "clusters": 4,
+   "largest_cluster_share": 0.4,
+   "top_3_share": 0.8,
+   "top_clusters": {
+    "cluster:GNAS": 2,
+    "cluster:ARHGEF15": 1,
+    "cluster:BCL2": 1
+   }
+  },
+  "emotional_lability": {
+   "positive_genes": 143,
+   "clusters": 71,
+   "largest_cluster_share": 0.34965034965034963,
+   "top_3_share": 0.4405594405594406,
+   "top_clusters": {
+    "cluster:ABCA3": 50,
+    "cluster:ADH1C": 10,
+    "cluster:ARVCF": 3
+   }
+  },
+  "extrapyramidal_dyskinesia": {
+   "positive_genes": 7,
+   "clusters": 7,
+   "largest_cluster_share": 0.14285714285714285,
+   "top_3_share": 0.42857142857142855,
+   "top_clusters": {
+    "cluster:ABCA3": 1,
+    "cluster:ACAT1": 1,
+    "cluster:C9orf72": 1
+   }
+  },
+  "extrapyramidal_muscular_rigidity": {
+   "positive_genes": 12,
+   "clusters": 6,
+   "largest_cluster_share": 0.5,
+   "top_3_share": 0.75,
+   "top_clusters": {
+    "cluster:ADAR": 6,
+    "cluster:BCL2": 2,
+    "cluster:ADH1C": 1
+   }
+  },
+  "fatigue": {
+   "positive_genes": 484,
+   "clusters": 228,
+   "largest_cluster_share": 0.25206611570247933,
+   "top_3_share": 0.38016528925619836,
+   "top_clusters": {
+    "cluster:ABCA3": 122,
+    "cluster:BCL2": 39,
+    "cluster:ADH1C": 23
+   }
+  },
+  "hallucinations": {
+   "positive_genes": 141,
+   "clusters": 50,
+   "largest_cluster_share": 0.2765957446808511,
+   "top_3_share": 0.5177304964539007,
+   "top_clusters": {
+    "cluster:ADH1C": 39,
+    "cluster:ABCA3": 22,
+    "cluster:BCL2": 12
+   }
+  },
+  "hyperactivity": {
+   "positive_genes": 212,
+   "clusters": 158,
+   "largest_cluster_share": 0.2169811320754717,
+   "top_3_share": 0.25471698113207547,
+   "top_clusters": {
+    "cluster:ABCA3": 46,
+    "cluster:ATP10A": 5,
+    "cluster:ACTC1": 3
+   }
+  },
+  "insomnia": {
+   "positive_genes": 74,
+   "clusters": 37,
+   "largest_cluster_share": 0.1891891891891892,
+   "top_3_share": 0.43243243243243246,
+   "top_clusters": {
+    "cluster:BAZ1B": 14,
+    "cluster:ADH1C": 10,
+    "cluster:ABCA3": 8
+   }
+  },
+  "intellectual_disability": {
+   "positive_genes": 1799,
+   "clusters": 1210,
+   "largest_cluster_share": 0.1539744302390217,
+   "top_3_share": 0.17954419121734297,
+   "top_clusters": {
+    "cluster:ABCA3": 277,
+    "cluster:ADH1C": 30,
+    "cluster:ATP10A": 16
+   }
+  },
+  "irritability": {
+   "positive_genes": 265,
+   "clusters": 154,
+   "largest_cluster_share": 0.27169811320754716,
+   "top_3_share": 0.3660377358490566,
+   "top_clusters": {
+    "cluster:ABCA3": 72,
+    "cluster:BCL2": 16,
+    "cluster:ADH1C": 9
+   }
+  },
+  "orofacial_dyskinesia": {
+   "positive_genes": 26,
+   "clusters": 25,
+   "largest_cluster_share": 0.07692307692307693,
+   "top_3_share": 0.15384615384615385,
+   "top_clusters": {
+    "cluster:SLC6A3": 2,
+    "cluster:ABCA3": 1,
+    "cluster:ADCY5": 1
+   }
+  },
+  "paranoia": {
+   "positive_genes": 20,
+   "clusters": 11,
+   "largest_cluster_share": 0.35,
+   "top_3_share": 0.6,
+   "top_clusters": {
+    "cluster:ABCA3": 7,
+    "cluster:ARVCF": 3,
+    "cluster:ADH1C": 2
+   }
+  },
+  "parkinsonism": {
+   "positive_genes": 139,
+   "clusters": 57,
+   "largest_cluster_share": 0.38848920863309355,
+   "top_3_share": 0.5683453237410072,
+   "top_clusters": {
+    "cluster:ADH1C": 54,
+    "cluster:ABCA3": 16,
+    "cluster:ARVCF": 9
+   }
+  },
+  "pill_rolling_tremor": {
+   "positive_genes": 8,
+   "clusters": 3,
+   "largest_cluster_share": 0.625,
+   "top_3_share": 1.0,
+   "top_clusters": {
+    "cluster:ABCA3": 5,
+    "cluster:ADH1C": 2,
+    "cluster:PLA2G6": 1
+   }
+  },
+  "polyphagia": {
+   "positive_genes": 69,
+   "clusters": 36,
+   "largest_cluster_share": 0.3188405797101449,
+   "top_3_share": 0.4782608695652174,
+   "top_clusters": {
+    "cluster:ABCA3": 22,
+    "cluster:ATP10A": 8,
+    "cluster:ADH1C": 3
+   }
+  },
+  "psychomotor_retardation": {
+   "positive_genes": 6,
+   "clusters": 5,
+   "largest_cluster_share": 0.3333333333333333,
+   "top_3_share": 0.6666666666666666,
+   "top_clusters": {
+    "cluster:HTT": 2,
+    "cluster:BCL2": 1,
+    "cluster:CLTC": 1
+   }
+  },
+  "psychosis": {
+   "positive_genes": 124,
+   "clusters": 61,
+   "largest_cluster_share": 0.23387096774193547,
+   "top_3_share": 0.3951612903225806,
+   "top_clusters": {
+    "cluster:ABCA3": 29,
+    "cluster:BCL2": 13,
+    "cluster:ADH1C": 7
+   }
+  },
+  "resting_tremor": {
+   "positive_genes": 55,
+   "clusters": 26,
+   "largest_cluster_share": 0.45454545454545453,
+   "top_3_share": 0.5818181818181818,
+   "top_clusters": {
+    "cluster:ADH1C": 25,
+    "cluster:LIG3": 5,
+    "cluster:ABCA3": 2
+   }
+  },
+  "restlessness": {
+   "positive_genes": 43,
+   "clusters": 29,
+   "largest_cluster_share": 0.20930232558139536,
+   "top_3_share": 0.3953488372093023,
+   "top_clusters": {
+    "cluster:BCL2": 9,
+    "cluster:ADH1C": 6,
+    "cluster:ABCA3": 2
+   }
+  },
+  "self_injury": {
+   "positive_genes": 187,
+   "clusters": 142,
+   "largest_cluster_share": 0.18716577540106952,
+   "top_3_share": 0.22994652406417113,
+   "top_clusters": {
+    "cluster:ABCA3": 35,
+    "cluster:ATP10A": 6,
+    "cluster:CHI3L1": 2
+   }
+  },
+  "somnolence_or_hypersomnia": {
+   "positive_genes": 82,
+   "clusters": 29,
+   "largest_cluster_share": 0.1951219512195122,
+   "top_3_share": 0.5365853658536586,
+   "top_clusters": {
+    "cluster:ABCA3": 16,
+    "cluster:BCL2": 16,
+    "cluster:ATP10A": 12
+   }
+  },
+  "suicidal_ideation": {
+   "positive_genes": 21,
+   "clusters": 8,
+   "largest_cluster_share": 0.42857142857142855,
+   "top_3_share": 0.7619047619047619,
+   "top_clusters": {
+    "cluster:ABCA3": 9,
+    "cluster:CHRNA2": 5,
+    "cluster:HTT": 2
+   }
+  },
+  "suicide_behaviors": {
+   "positive_genes": 2,
+   "clusters": 2,
+   "largest_cluster_share": 0.5,
+   "top_3_share": 1.0,
+   "top_clusters": {
+    "cluster:ADA2": 1,
+    "cluster:RAB32": 1
+   }
+  }
+ },
+ "disease_entries_not_linking_clusters": {
+  "ORPHA:442835": 49,
+  "ORPHA:154": 45,
+  "ORPHA:536": 30,
+  "ORPHA:803": 29,
+  "ORPHA:656": 26,
+  "ORPHA:2512": 25,
+  "ORPHA:84": 23,
+  "ORPHA:334": 23,
+  "ORPHA:1934": 21,
+  "ORPHA:65": 20
+ },
+ "pairs_all_negative": 88,
+ "pairs_conflicting": 88,
+ "grade_a_policy": "curated_synopsis_provenance",
+ "weighting": "grade",
+ "reliability_global_scale": 1.0,
+ "alleles": {
+  "alleles_by_class": {
+   "hypermorph": 114,
+   "loss_of_function": 847,
+   "neomorph": 1,
+   "untyped": 1580
+  },
+  "genes": 2478,
+  "genes_with_several_alleles": 64,
+  "genes_with_several_alleles_list": [
+   "ABCC9",
+   "ACTB",
+   "AKT1",
+   "ATP1A3",
+   "AVPR2",
+   "BRAF",
+   "CACNA1A",
+   "CACNA1G",
+   "CBL",
+   "CHRNA4",
+   "CTNNB1",
+   "DNM1L",
+   "DNMT3A",
+   "EEF1A2",
+   "FGFR1",
+   "FGFR2",
+   "FGFR3",
+   "FLNA",
+   "FMR1",
+   "GNA11",
+   "GNAQ",
+   "GNB1",
+   "HCN1",
+   "HRAS",
+   "HTT",
+   "IFIH1",
+   "KCNA2",
+   "KCNH1",
+   "KCNJ2",
+   "KCNQ2",
+   "KIT",
+   "KRAS",
+   "LRRK2",
+   "MAP2K1",
+   "MAPK1",
+   "MTOR",
+   "MYCN",
+   "NLRP3",
+   "NOTCH3",
+   "NRAS",
+   "PDE4D",
+   "PDGFRB",
+   "PIEZO2",
+   "PRKAR1A",
+   "PRPS1",
+   "RAF1",
+   "RIT1",
+   "SCN2A",
+   "SCN5A",
+   "SCN8A",
+   "SETBP1",
+   "SETD2",
+   "SHOC2",
+   "SMAD4",
+   "SMO",
+   "SNCA",
+   "SOS1",
+   "SPOP",
+   "STAT3",
+   "TBL1XR1",
+   "TRPV4",
+   "TSHR",
+   "TUBB4A",
+   "ZIC1"
+  ],
+  "reports_by_mechanism_basis": {
+   "adjudicated": 6,
+   "conflict": 3,
+   "gene2phenotype": 2161,
+   "narrower": 37,
+   "orphanet": 991,
+   "same": 412,
+   "untyped": 6517
+  },
+  "conflicting_pairs": [
+   "KCNA2 OMIM:616366",
+   "MAB21L2 OMIM:615877",
+   "RARB OMIM:615524"
+  ],
+  "pairs_typed_by_the_second_source_only": 1090,
+  "pairs_disputed_by_the_second_source": [],
+  "pairs_adjudicated": [
+   "ARHGAP31 OMIM:100300: hypermorph, adjudicated from PMID 21565291 (the sources: same disease as ORPHA:974; disputed by gene2phenotype G2P00313 (loss of function, strong))",
+   "ARHGAP31 ORPHA:974: hypermorph, adjudicated from PMID 21565291 (the sources: orphanet typed; disputed by gene2phenotype G2P00313 (loss of function, strong), for OMIM:100300, the same disease)",
+   "CDC73 ORPHA:99880: loss_of_function, adjudicated from PMID 12434154 (the sources: orphanet typed; disputed by gene2phenotype G2P01833 (loss of function, definitive), for OMIM:145001, of which ORPHA:99880 is a narrower form)",
+   "KCNC1 OMIM:616187: loss_of_function, adjudicated from PMID 25401298 (the sources: same disease as ORPHA:435438; disputed by gene2phenotype G2P00467 (gain of function, definitive))",
+   "PRPS1 ORPHA:411536: hypermorph, adjudicated from PMID 8702702 (the sources: orphanet typed; disputed by gene2phenotype G2P01318 (gain of function, definitive), for OMIM:300661, of which ORPHA:411536 is a narrower form)",
+   "SLC40A1 OMIM:606069: hypermorph, adjudicated from PMID 32258529 (the sources: same disease as ORPHA:647834; disputed by gene2phenotype G2P02499 (loss of function, definitive))"
+  ],
+  "gene2phenotype": "data/raw/gene2phenotype/G2P_all_panels.csv",
+  "gene2phenotype_sha256": "46de5a15073379b422fc813b3ec395fef725315ac6e5ba8d4c9dd5240498cca2",
+  "records_with_an_omim_disease": 3040,
+  "records_without_an_omim_disease": 820,
+  "mechanism_adjudications": "configs/allele_mechanism_adjudications.csv",
+  "mechanism_adjudications_sha256": "0f37e9d44d74b9a100ca9e2f6bcac3ba706dd5263d93de9479f04bfe329c82fc",
+  "adjudications_without_a_report": [],
+  "orphadata_product1": "data/raw/orphadata/en_product1.xml",
+  "neomorphic_alleles": "configs/neomorphic_alleles.csv"
+ },
+ "complex_target_narrowing": {
+  "gtopdb_directory": "data/raw/gtopdb_2026",
+  "interactions.csv_sha256": "cdbd18c66cf99d1adba9a60c807e256204221ff74756b70344822fd6642b244b",
+  "ligand_id_mapping.csv_sha256": "f3c4f271d05e8778401c2a48d9bafa01229d9fad148593e6d934100d582817ce",
+  "binding_sites": "configs/binding_sites.csv",
+  "subunits_gtopdb_must_name": 2,
+  "gtopdb_additions": "not added",
+  "species": [
+   "Human"
+  ],
+  "narrow_by_site_structure": true,
+  "drugs_narrowed": 43,
+  "by_drug": {
+   "CID100000942": {
+    "drug": "nicotine",
+    "ligand": 3978,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL1907589": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100001206": {
+    "drug": "methamphetamine",
+    "ligand": 4803,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2363064": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100001727": {
+    "drug": "4-AP",
+    "ligand": 2416,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2362996": "chembl complex, gtopdb names only 1 of its subunits"
+    }
+   },
+   "CID100001775": {
+    "drug": "phenytoin",
+    "ligand": 2624,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "chembl complex, gtopdb names only 1 of its subunits"
+    }
+   },
+   "CID100001983": {
+    "drug": "acetaminophen",
+    "ligand": 5239,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2094253": {
+      "before": [
+       "PTGS1",
+       "PTGS2"
+      ],
+      "after": [
+       "PTGS1",
+       "PTGS2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "PTGS1": -1.0,
+       "PTGS2": -1.0
+      },
+      "species": {
+       "PTGS1": "Human",
+       "PTGS2": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100002118": {
+    "drug": "alprazolam",
+    "ligand": 7111,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [
+       "GABRG2"
+      ],
+      "site_subunits_restored": [],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {
+       "GABRA1": "Human",
+       "GABRA2": "Human",
+       "GABRA3": "Human",
+       "GABRA5": "Human",
+       "GABRG2": ""
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100002130": {
+    "drug": "amantadine",
+    "ligand": 4128,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2094124": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100002159": {
+    "drug": "amisulpride",
+    "ligand": 963,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2096904": "chembl complex, no gtopdb row names a subunit of it",
+     "CHEMBL2095169": "chembl complex, gtopdb names only 1 of its subunits"
+    }
+   },
+   "CID100002163": {
+    "drug": "amobarbital",
+    "ligand": null,
+    "matched_by": "",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "no GtoPdb ligand"
+    }
+   },
+   "CID100002170": {
+    "drug": "amoxapine",
+    "ligand": 201,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2096905": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100002215": {
+    "drug": "apomorphine",
+    "ligand": 33,
+    "matched_by": "name",
+    "narrowed": {
+     "CHEMBL2331075": {
+      "before": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "after": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "DRD2": 0.5,
+       "DRD3": 0.5,
+       "DRD4": 0.5
+      },
+      "species": {
+       "DRD2": "Human",
+       "DRD3": "Human",
+       "DRD4": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100002244": {
+    "drug": "aspirin",
+    "ligand": 4139,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2094253": {
+      "before": [
+       "PTGS1",
+       "PTGS2"
+      ],
+      "after": [
+       "PTGS1",
+       "PTGS2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "PTGS1": -1.0,
+       "PTGS2": -1.0
+      },
+      "species": {
+       "PTGS1": "Human",
+       "PTGS2": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100002443": {
+    "drug": "bromocriptine",
+    "ligand": 35,
+    "matched_by": "name",
+    "narrowed": {
+     "CHEMBL2331075": {
+      "before": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "after": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "DRD2": 1.0,
+       "DRD3": 0.5,
+       "DRD4": -1.0
+      },
+      "species": {
+       "DRD2": "Human",
+       "DRD3": "Human",
+       "DRD4": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100002519": {
+    "drug": "caffeine",
+    "ligand": 407,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2111329": {
+      "before": [
+       "ADORA1",
+       "ADORA2A",
+       "ADORA2B",
+       "ADORA3"
+      ],
+      "after": [
+       "ADORA1",
+       "ADORA2A",
+       "ADORA2B",
+       "ADORA3"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "ADORA1": -1.0,
+       "ADORA2A": -1.0,
+       "ADORA2B": -1.0,
+       "ADORA3": -1.0
+      },
+      "species": {
+       "ADORA1": "Human",
+       "ADORA2A": "Human",
+       "ADORA2B": "Human",
+       "ADORA3": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100002554": {
+    "drug": "carbamazepine",
+    "ligand": 5339,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100002712": {
+    "drug": "chlordiazepoxide",
+    "ligand": 3370,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100002726": {
+    "drug": "chlorpromazine",
+    "ligand": 83,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2331075": {
+      "before": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "after": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "DRD2": -1.0,
+       "DRD3": -1.0,
+       "DRD4": -1.0
+      },
+      "species": {
+       "DRD2": "Human",
+       "DRD3": "Human",
+       "DRD4": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100002789": {
+    "drug": "clobazam",
+    "ligand": 7149,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "by_site_structure": [
+       "benzodiazepine site"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {}
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100002802": {
+    "drug": "clonazepam",
+    "ligand": 6963,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [
+       "GABRG2"
+      ],
+      "site_subunits_restored": [
+       "GABRA5"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {
+       "GABRA1": "Human",
+       "GABRA2": "Human",
+       "GABRA3": "Human",
+       "GABRA5": "",
+       "GABRG2": ""
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100002803": {
+    "drug": "clonidine",
+    "ligand": 516,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2095158": {
+      "before": [
+       "ADRA2A",
+       "ADRA2B",
+       "ADRA2C"
+      ],
+      "after": [
+       "ADRA2A",
+       "ADRA2B",
+       "ADRA2C"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "ADRA2A": 1.0,
+       "ADRA2B": 1.0,
+       "ADRA2C": 1.0
+      },
+      "species": {
+       "ADRA2A": "Human",
+       "ADRA2B": "Human",
+       "ADRA2C": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100002809": {
+    "drug": "clorazepate",
+    "ligand": 7548,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100002826": {
+    "drug": "cocaine",
+    "ligand": 2286,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100002828": {
+    "drug": "codeine",
+    "ligand": 1673,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2095181": "chembl complex, gtopdb names only 1 of its subunits"
+    }
+   },
+   "CID100003016": {
+    "drug": "diazepam",
+    "ligand": 3364,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [
+       "GABRG2"
+      ],
+      "site_subunits_restored": [
+       "GABRA5"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {
+       "GABRA1": "Human",
+       "GABRA2": "Human",
+       "GABRA3": "Human",
+       "GABRA5": "",
+       "GABRG2": ""
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100003059": {
+    "drug": "diflunisal",
+    "ligand": 7162,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2094253": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100003168": {
+    "drug": "droperidol",
+    "ligand": 7172,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331075": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100003251": {
+    "drug": "ergotamine",
+    "ligand": 149,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2095203": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100003261": {
+    "drug": "estazolam",
+    "ligand": 7550,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "by_site_structure": [
+       "benzodiazepine site"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {}
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100003291": {
+    "drug": "ethosuximide",
+    "ligand": 7182,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2362995": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100003292": {
+    "drug": "ethotoin",
+    "ligand": 7183,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100003331": {
+    "drug": "felbamate",
+    "ligand": 5473,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2094124": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100003380": {
+    "drug": "flunitrazepam",
+    "ligand": 4193,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [
+       "GABRG2"
+      ],
+      "site_subunits_restored": [],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {
+       "GABRA1": "Human",
+       "GABRA2": "Human",
+       "GABRA3": "Human",
+       "GABRA5": "Human",
+       "GABRG2": ""
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100003393": {
+    "drug": "flurazepam",
+    "ligand": 7188,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "by_site_structure": [
+       "benzodiazepine site"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {}
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100003446": {
+    "drug": "gabapentin",
+    "ligand": 5483,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2363032": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100003559": {
+    "drug": "haloperidol",
+    "ligand": 86,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2331075": {
+      "before": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "after": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "DRD2": -1.0,
+       "DRD3": -1.0,
+       "DRD4": -1.0
+      },
+      "species": {
+       "DRD2": "Human",
+       "DRD3": "Human",
+       "DRD4": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100003675": {
+    "drug": "phenelzine",
+    "ligand": 7266,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2095205": {
+      "before": [
+       "MAOA",
+       "MAOB"
+      ],
+      "after": [
+       "MAOA",
+       "MAOB"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "MAOA": -1.0,
+       "MAOB": -1.0
+      },
+      "species": {
+       "MAOA": "Human",
+       "MAOB": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100003676": {
+    "drug": "lidocaine",
+    "ligand": 2623,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "chembl complex, gtopdb names only 1 of its subunits"
+    }
+   },
+   "CID100003759": {
+    "drug": "isocarboxazid",
+    "ligand": 7204,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2095205": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100003763": {
+    "drug": "isoflurane",
+    "ligand": 2505,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2363052": "no GtoPdb row names one gene with a sign",
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100003878": {
+    "drug": "lamotrigine",
+    "ligand": 2622,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100003916": {
+    "drug": "levomepromazine",
+    "ligand": 7603,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331075": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100003958": {
+    "drug": "lorazepam",
+    "ligand": 5884,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "by_site_structure": [
+       "benzodiazepine site"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {}
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100003964": {
+    "drug": "loxapine",
+    "ligand": 205,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2331075": {
+      "before": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "after": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "DRD2": -1.0,
+       "DRD3": -1.0,
+       "DRD4": -1.0
+      },
+      "species": {
+       "DRD2": "Human",
+       "DRD3": "Human",
+       "DRD4": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100004054": {
+    "drug": "memantine",
+    "ligand": 4253,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2094124": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100004060": {
+    "drug": "mephenytoin",
+    "ligand": 7223,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100004062": {
+    "drug": "mepivacaine",
+    "ligand": 7224,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100004064": {
+    "drug": "meprobamate",
+    "ligand": 7225,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100004192": {
+    "drug": "midazolam",
+    "ligand": 3342,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "by_site_structure": [
+       "benzodiazepine site"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {}
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100004205": {
+    "drug": "mirtazapine",
+    "ligand": 7241,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2095158": {
+      "before": [
+       "ADRA2A",
+       "ADRA2B",
+       "ADRA2C"
+      ],
+      "after": [
+       "ADRA2A",
+       "ADRA2B",
+       "ADRA2C"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "ADRA2A": -1.0,
+       "ADRA2B": -1.0,
+       "ADRA2C": -1.0
+      },
+      "species": {
+       "ADRA2A": "Human",
+       "ADRA2B": "Human",
+       "ADRA2C": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100004419": {
+    "drug": "nalbuphine",
+    "ligand": 1663,
+    "matched_by": "name",
+    "narrowed": {
+     "CHEMBL2095181": {
+      "before": [
+       "OPRD1",
+       "OPRK1",
+       "OPRM1"
+      ],
+      "after": [
+       "OPRD1",
+       "OPRK1",
+       "OPRM1"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "OPRD1": 0.5,
+       "OPRK1": 1.0,
+       "OPRM1": 0.5
+      },
+      "species": {
+       "OPRD1": "Human",
+       "OPRK1": "Human",
+       "OPRM1": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100004428": {
+    "drug": "naltrexone",
+    "ligand": 1639,
+    "matched_by": "name",
+    "narrowed": {
+     "CHEMBL2095181": {
+      "before": [
+       "OPRD1",
+       "OPRK1",
+       "OPRM1"
+      ],
+      "after": [
+       "OPRD1",
+       "OPRK1",
+       "OPRM1"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "OPRD1": -1.0,
+       "OPRK1": -1.0,
+       "OPRM1": -1.0
+      },
+      "species": {
+       "OPRD1": "Human",
+       "OPRK1": "Human",
+       "OPRM1": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100004506": {
+    "drug": "nitrazepam",
+    "ligand": null,
+    "matched_by": "",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "no GtoPdb ligand"
+    }
+   },
+   "CID100004585": {
+    "drug": "olanzapine",
+    "ligand": 47,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331075": "chembl complex, gtopdb names only 1 of its subunits"
+    }
+   },
+   "CID100004601": {
+    "drug": "orphenadrine",
+    "ligand": 7251,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2094124": "no GtoPdb row names one gene with a sign",
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100004616": {
+    "drug": "oxazepam",
+    "ligand": 7253,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "by_site_structure": [
+       "benzodiazepine site"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {}
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100004639": {
+    "drug": "oxymorphone",
+    "ligand": 7094,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2095181": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100004737": {
+    "drug": "pentobarbital",
+    "ligand": 5480,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100004745": {
+    "drug": "pergolide",
+    "ligand": 48,
+    "matched_by": "name",
+    "narrowed": {
+     "CHEMBL2096905": {
+      "before": [
+       "DRD1",
+       "DRD2",
+       "DRD3",
+       "DRD4",
+       "DRD5"
+      ],
+      "after": [
+       "DRD1",
+       "DRD2",
+       "DRD3",
+       "DRD4",
+       "DRD5"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "DRD1": 1.0,
+       "DRD2": 1.0,
+       "DRD3": 0.5,
+       "DRD4": 0.5,
+       "DRD5": 1.0
+      },
+      "species": {
+       "DRD1": "Human",
+       "DRD2": "Human",
+       "DRD3": "Human",
+       "DRD4": "Human",
+       "DRD5": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100004763": {
+    "drug": "phenobarbital",
+    "ligand": 2804,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100004885": {
+    "drug": "pramipexole",
+    "ligand": 953,
+    "matched_by": "name",
+    "narrowed": {
+     "CHEMBL2331075": {
+      "before": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "after": [
+       "DRD2",
+       "DRD3"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "DRD2": 1.0,
+       "DRD3": 1.0
+      },
+      "species": {
+       "DRD2": "Human",
+       "DRD3": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100004893": {
+    "drug": "prazosin",
+    "ligand": 503,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2094251": {
+      "before": [
+       "ADRA1A",
+       "ADRA1B",
+       "ADRA1D"
+      ],
+      "after": [
+       "ADRA1A",
+       "ADRA1B",
+       "ADRA1D"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "ADRA1A": -1.0,
+       "ADRA1B": -1.0,
+       "ADRA1D": -1.0
+      },
+      "species": {
+       "ADRA1A": "Human",
+       "ADRA1B": "Human",
+       "ADRA1D": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100004906": {
+    "drug": "prilocaine",
+    "ligand": 7276,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100004909": {
+    "drug": "primidone",
+    "ligand": 5338,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign",
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100004914": {
+    "drug": "procaine",
+    "ligand": 4291,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100004943": {
+    "drug": "propofol",
+    "ligand": 5464,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100004999": {
+    "drug": "quazepam",
+    "ligand": 7288,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "by_site_structure": [
+       "benzodiazepine site"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {}
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100005070": {
+    "drug": "riluzole",
+    "ligand": 2326,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100005077": {
+    "drug": "rivastigmine",
+    "ligand": 6602,
+    "matched_by": "name",
+    "narrowed": {
+     "CHEMBL2095233": {
+      "before": [
+       "ACHE",
+       "BCHE"
+      ],
+      "after": [
+       "ACHE",
+       "BCHE"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "ACHE": -1.0,
+       "BCHE": -1.0
+      },
+      "species": {
+       "ACHE": "Human",
+       "BCHE": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100005095": {
+    "drug": "ropinirole",
+    "ligand": 7295,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2331075": {
+      "before": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "after": [
+       "DRD2",
+       "DRD3"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "DRD2": 1.0,
+       "DRD3": 1.0
+      },
+      "species": {
+       "DRD2": "Human",
+       "DRD3": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100005193": {
+    "drug": "secobarbital",
+    "ligand": 7615,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100005206": {
+    "drug": "sevoflurane",
+    "ligand": 7296,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2363052": "no GtoPdb row names one gene with a sign",
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100005391": {
+    "drug": "temazepam",
+    "ligand": 7300,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "by_site_structure": [
+       "benzodiazepine site"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {}
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100005411": {
+    "drug": "tetracaine",
+    "ligand": null,
+    "matched_by": "",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb ligand"
+    }
+   },
+   "CID100005452": {
+    "drug": "thioridazine",
+    "ligand": 100,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331075": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100005514": {
+    "drug": "topiramate",
+    "ligand": 6849,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2096670": "chembl complex, no gtopdb row names a subunit of it",
+     "CHEMBL2109241": "chembl complex, no gtopdb row names a subunit of it",
+     "CHEMBL2093872": "chembl complex, no gtopdb row names a subunit of it",
+     "CHEMBL2331043": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100005530": {
+    "drug": "tranylcypromine",
+    "ligand": 5281,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2095205": {
+      "before": [
+       "MAOA",
+       "MAOB"
+      ],
+      "after": [
+       "MAOA",
+       "MAOB"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "MAOA": -1.0,
+       "MAOB": -1.0
+      },
+      "species": {
+       "MAOA": "Human",
+       "MAOB": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100005556": {
+    "drug": "triazolam",
+    "ligand": 7313,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [
+       "GABRG2"
+      ],
+      "site_subunits_restored": [],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {
+       "GABRA1": "Human",
+       "GABRA2": "Human",
+       "GABRA3": "Human",
+       "GABRA5": "Human",
+       "GABRG2": ""
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100005566": {
+    "drug": "trifluoperazine",
+    "ligand": 214,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2331075": {
+      "before": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "after": [
+       "DRD2",
+       "DRD4"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "DRD2": -1.0,
+       "DRD4": -1.0
+      },
+      "species": {
+       "DRD2": "Human",
+       "DRD4": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100005576": {
+    "drug": "trimethadione",
+    "ligand": 7316,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2362995": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100005584": {
+    "drug": "trimipramine",
+    "ligand": 7317,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2094251": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100005719": {
+    "drug": "zaleplon",
+    "ligand": 4345,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2111392": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100005732": {
+    "drug": "zolpidem",
+    "ligand": 4348,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2111392": {
+      "before": [
+       "GABRA1",
+       "GABRB1",
+       "GABRG2"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRG2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "by_site_structure": [
+       "benzodiazepine site"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {}
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100005734": {
+    "drug": "zonisamide",
+    "ligand": 7047,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100005735": {
+    "drug": "zopiclone",
+    "ligand": 7430,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2109244": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "by_site_structure": [
+       "benzodiazepine site"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5
+      },
+      "species": {}
+     },
+     "CHEMBL2093872": {
+      "before": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA4",
+       "GABRA5",
+       "GABRA6",
+       "GABRB1",
+       "GABRB2",
+       "GABRB3",
+       "GABRD",
+       "GABRE",
+       "GABRG1",
+       "GABRG2",
+       "GABRG3",
+       "GABRP",
+       "GABRQ"
+      ],
+      "after": [
+       "GABRA1",
+       "GABRA2",
+       "GABRA3",
+       "GABRA5",
+       "GABRG2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "by_site_structure": [
+       "benzodiazepine site"
+      ],
+      "signs": {
+       "GABRA1": 0.5,
+       "GABRA2": 0.5,
+       "GABRA3": 0.5,
+       "GABRA5": 0.5,
+       "GABRG2": 0.5
+      },
+      "species": {}
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100006476": {
+    "drug": "methsuximide",
+    "ligand": 7228,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2362995": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100008612": {
+    "drug": "chloroprocaine",
+    "ligand": 7145,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100009034": {
+    "drug": "methohexital",
+    "ligand": 7233,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100010413": {
+    "drug": "hydroxybutyrate",
+    "ligand": 4711,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2111463": "chembl complex, no gtopdb row names a subunit of it"
+    }
+   },
+   "CID100011125": {
+    "drug": "lithium",
+    "ligand": null,
+    "matched_by": "",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2095188": "no GtoPdb ligand"
+    }
+   },
+   "CID100013314": {
+    "drug": "lormetazepam",
+    "ligand": 7553,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100016362": {
+    "drug": "pimozide",
+    "ligand": 90,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2096905": {
+      "before": [
+       "DRD1",
+       "DRD2",
+       "DRD3",
+       "DRD4",
+       "DRD5"
+      ],
+      "after": [
+       "DRD2",
+       "DRD3"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "DRD2": -1.0,
+       "DRD3": -1.0
+      },
+      "species": {
+       "DRD2": "Human",
+       "DRD3": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100022258": {
+    "drug": "hydrocodone",
+    "ligand": 7081,
+    "matched_by": "name",
+    "narrowed": {
+     "CHEMBL2095181": {
+      "before": [
+       "OPRD1",
+       "OPRK1",
+       "OPRM1"
+      ],
+      "after": [
+       "OPRK1",
+       "OPRM1"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "OPRK1": 1.0,
+       "OPRM1": 1.0
+      },
+      "species": {
+       "OPRK1": "Human",
+       "OPRM1": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100032169": {
+    "drug": "articaine",
+    "ligand": null,
+    "matched_by": "",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb ligand"
+    }
+   },
+   "CID100034312": {
+    "drug": "oxcarbazepine",
+    "ligand": 7254,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100036339": {
+    "drug": "etomidate",
+    "ligand": 5463,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100039524": {
+    "drug": "stiripentol",
+    "ligand": 5469,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100042113": {
+    "drug": "desflurane",
+    "ligand": 7156,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2363052": "no GtoPdb row names one gene with a sign",
+     "CHEMBL2093872": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100056338": {
+    "drug": "fosphenytoin",
+    "ligand": 7190,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100057537": {
+    "drug": "rotigotine",
+    "ligand": 941,
+    "matched_by": "name",
+    "narrowed": {
+     "CHEMBL2331075": {
+      "before": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "after": [
+       "DRD2",
+       "DRD3",
+       "DRD4"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "DRD2": 1.0,
+       "DRD3": 1.0,
+       "DRD4": 1.0
+      },
+      "species": {
+       "DRD2": "Human",
+       "DRD3": "Human",
+       "DRD4": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100060612": {
+    "drug": "dexmedetomidine",
+    "ligand": 521,
+    "matched_by": "name",
+    "narrowed": {
+     "CHEMBL2095158": {
+      "before": [
+       "ADRA2A",
+       "ADRA2B",
+       "ADRA2C"
+      ],
+      "after": [
+       "ADRA2A",
+       "ADRA2B",
+       "ADRA2C"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "ADRA2A": 1.0,
+       "ADRA2B": 1.0,
+       "ADRA2C": 1.0
+      },
+      "species": {
+       "ADRA2A": "Human",
+       "ADRA2B": "Human",
+       "ADRA2C": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100071158": {
+    "drug": "acamprosate",
+    "ligand": 7106,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2094124": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100071273": {
+    "drug": "ropivacaine",
+    "ligand": 7602,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "chembl complex, gtopdb names only 1 of its subunits"
+    }
+   },
+   "CID100082148": {
+    "drug": "agomelatine",
+    "ligand": 198,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2094268": {
+      "before": [
+       "MTNR1A",
+       "MTNR1B"
+      ],
+      "after": [
+       "MTNR1A",
+       "MTNR1B"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "MTNR1A": 1.0,
+       "MTNR1B": 1.0
+      },
+      "species": {
+       "MTNR1A": "Human",
+       "MTNR1B": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100114709": {
+    "drug": "eslicarbazepine",
+    "ligand": 7350,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100121892": {
+    "drug": "retigabine",
+    "ligand": 2601,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2363063": "chembl complex, gtopdb names only 1 of its subunits"
+    }
+   },
+   "CID100125889": {
+    "drug": "pregabalin",
+    "ligand": 5484,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2363032": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100129228": {
+    "drug": "rufinamide",
+    "ligand": 7470,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID100170361": {
+    "drug": "varenicline",
+    "ligand": 5459,
+    "matched_by": "name",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL1907589": "chembl complex, gtopdb names only 1 of its subunits"
+    }
+   },
+   "CID100208902": {
+    "drug": "ramelteon",
+    "ligand": 1356,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL2094268": {
+      "before": [
+       "MTNR1A",
+       "MTNR1B"
+      ],
+      "after": [
+       "MTNR1A",
+       "MTNR1B"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "MTNR1A": 1.0,
+       "MTNR1B": 1.0
+      },
+      "species": {
+       "MTNR1A": "Human",
+       "MTNR1B": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID100219078": {
+    "drug": "lacosamide",
+    "ligand": 7472,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2331043": "chembl complex, gtopdb names only 1 of its subunits"
+    }
+   },
+   "CID109794842": {
+    "drug": "tasimelteon",
+    "ligand": 7393,
+    "matched_by": "name",
+    "narrowed": {
+     "CHEMBL2094268": {
+      "before": [
+       "MTNR1A",
+       "MTNR1B"
+      ],
+      "after": [
+       "MTNR1A",
+       "MTNR1B"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "MTNR1A": 1.0,
+       "MTNR1B": 1.0
+      },
+      "species": {
+       "MTNR1A": "Human",
+       "MTNR1B": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   },
+   "CID109924495": {
+    "drug": "perampanel",
+    "ligand": 7050,
+    "matched_by": "pubchem_cid",
+    "narrowed": {},
+    "kept_whole": {
+     "CHEMBL2096670": "no GtoPdb row names one gene with a sign"
+    }
+   },
+   "CID124965990": {
+    "drug": "suvorexant",
+    "ligand": 2890,
+    "matched_by": "pubchem_cid",
+    "narrowed": {
+     "CHEMBL3307226": {
+      "before": [
+       "HCRTR1",
+       "HCRTR2"
+      ],
+      "after": [
+       "HCRTR1",
+       "HCRTR2"
+      ],
+      "obligate_partners": [],
+      "site_subunits_restored": [],
+      "signs": {
+       "HCRTR1": -1.0,
+       "HCRTR2": -1.0
+      },
+      "species": {
+       "HCRTR1": "Human",
+       "HCRTR2": "Human"
+      }
+     }
+    },
+    "kept_whole": {}
+   }
+  }
+ },
+ "chembl_action_conflicts": {
+  "resolutions": "/home/user/perturbation-symptom-modules/configs/chembl_action_conflict_resolutions.csv",
+  "report": "chembl_action_conflicts.csv",
+  "drug_target_pairs_withheld": 5,
+  "drug_target_pairs_resolved": 1
+ },
+ "admitted_atc_prefixes": {
+  "file": "configs/admitted_atc_prefixes.csv",
+  "prefixes": [
+   "N",
+   "A03FA01",
+   "R05DA04",
+   "R05DA03",
+   "M03BX08",
+   "R05DA09",
+   "C02CA01"
+  ]
+ },
+ "atc_code_supplements": {
+  "file": "configs/atc_code_supplements.csv",
+  "codes": {
+   "CID100011125": [
+    "N05AN01"
+   ],
+   "CID100213046": [
+    "N05AE05"
+   ],
+   "CID100071360": [
+    "N05AX14"
+   ],
+   "CID111597697": [
+    "N06BA12"
+   ],
+   "CID106918313": [
+    "N06AX24"
+   ],
+   "CID100004639": [
+    "N02AA11"
+   ],
+   "CID100004422": [
+    "N07BB05"
+   ],
+   "CID100121892": [
+    "N03AX21"
+   ],
+   "CID109924495": [
+    "N03AX22"
+   ],
+   "CID109966051": [
+    "N06AX26"
+   ],
+   "CID124965990": [
+    "N05CJ01"
+   ],
+   "CID100001727": [
+    "N07XX07"
+   ],
+   "CID109794842": [
+    "N05CH03"
+   ],
+   "CID100002809": [
+    "N05BA05"
+   ],
+   "OMOP:2721429": [
+    "N04BD03"
+   ]
+  }
+ },
+ "curated_drug_targets": {
+  "files": [
+   "configs/psychiatric_drug_additions_v4_draft.csv",
+   "configs/curated_drug_targets.csv"
+  ],
+  "perturbations": [
+   "CID100002163",
+   "CID100002771",
+   "CID100003008",
+   "CID100003519",
+   "CID100004184",
+   "CID100004450",
+   "CID100004506",
+   "CID100004747",
+   "CID100004763",
+   "CID100005514",
+   "CID100005584",
+   "CID100005666",
+   "CID100010413",
+   "CID100011125",
+   "CID100012453",
+   "CID100013314",
+   "CID100027400",
+   "CID100039524",
+   "CID100060149",
+   "CID100092786",
+   "CID106917779",
+   "CID109966051",
+   "CID124795069",
+   "CID186294073",
+   "RXCUI:19832",
+   "RXCUI:2121751",
+   "RXCUI:4495"
+  ]
+ },
+ "excluded_drug_perturbations": {
+  "file": "configs/excluded_drug_perturbations.csv",
+  "perturbations": {
+   "CID100004456": "a quaternary ammonium that acts outside the brain, and nothing outside the brain is modelled (decision 9.121 C4, the owner, 8 November 2026); the repository's Kp,uu,brain of 3.07 for it is an extraction error (decision 9.123)",
+   "CID100004991": "a quaternary ammonium that acts outside the brain, and nothing outside the brain is modelled (decision 9.121 C4, the owner, 8 November 2026)"
+  }
+ },
+ "curated_label_events": {
+  "file": "configs/curated_label_events.csv",
+  "rows": 105,
+  "drugs": [
+   "brexanolone",
+   "levomilnacipran",
+   "sertindole",
+   "tianeptine",
+   "valbenazine",
+   "viloxazine",
+   "zuranolone"
+  ]
+ },
+ "reports": {
+  "rows": 21534,
+  "by_source_and_value": {
+   "HPO-OMIM|0": 153,
+   "HPO-OMIM|1": 3968,
+   "HPO-Orphanet|0": 38,
+   "HPO-Orphanet|1": 5968,
+   "OnSIDES-label|1": 2910,
+   "SIDER-indication|1": 203,
+   "SIDER-label|1": 8200,
+   "curated-label|1": 92,
+   "curated-label-indication|1": 2
+  },
+  "by_evidence_code": {
+   "IEA": 810,
+   "PCS": 2805,
+   "TAS": 6512,
+   "adverse_reactions_section": 1048,
+   "boxed_warning_section": 27,
+   "frequency": 1954,
+   "label_text": 2152,
+   "non_us_label_section": 1616,
+   "placebo_controlled_frequency": 4391,
+   "warnings_precautions_section": 219
+  },
+  "reports_without_hpoa_row": 0,
+  "reports_dropped_unknown_provenance": 0,
+  "pairs_all_negative": 88,
+  "pairs_conflicting": 88,
+  "rubric_weight_quantiles": {
+   "0.1": 0.7,
+   "0.25": 0.8,
+   "0.5": 0.8,
+   "0.75": 0.9,
+   "0.9": 1.0
+  }
+ },
+ "reliability": {
+  "source_names": [
+   "HPO-OMIM",
+   "HPO-Orphanet",
+   "SIDER-label",
+   "SIDER-indication",
+   "OnSIDES-label",
+   "curated-label",
+   "curated-label-indication"
+  ],
+  "prevalence": 0.9995642282840843,
+  "prevalence_by_evidence_class": {
+   "monogenic": 0.9995925045799016,
+   "pharmacological": 0.9992115465430095
+  },
+  "num_iterations": 32,
+  "converged": true,
+  "weakly_identified": true,
+  "degenerate_sources": [],
+  "rubric_weight_defaults": {
+   "evidence_code_factors": {
+    "PCS": 1.0,
+    "TAS": 0.8,
+    "IEA": 0.6,
+    "other": 0.7,
+    "placebo_controlled_frequency": 1.0,
+    "frequency": 0.9,
+    "label_text": 0.8
+   },
+   "sample_size_reference": 20,
+   "sample_size_unknown_factor": 1.0,
+   "minimum_rubric_weight": 0.1,
+   "implicit_negative_weight": 1.0
+  },
+  "posterior_quantiles": {
+   "covered_by_two_positive_in_both": {
+    "pairs": 2347,
+    "mean": 0.9999254948252607,
+    "0.1": 0.999871856631839,
+    "0.25": 0.9998900822664479,
+    "0.5": 0.999921411132306,
+    "0.75": 0.9999523689238011,
+    "0.9": 0.9999832422164818
+   },
+   "positive_in_one_silent_in_other": {
+    "pairs": 3533,
+    "mean": 0.9993453489903464,
+    "0.1": 0.998786724057841,
+    "0.25": 0.9996545842840359,
+    "0.5": 0.9997037030738204,
+    "0.75": 0.9997236727898035,
+    "0.9": 0.9997236727898035
+   },
+   "covered_by_one_source_positive": {
+    "pairs": 3766,
+    "mean": 0.9998367452826488,
+    "0.1": 0.9997688318908413,
+    "0.25": 0.999801707670304,
+    "0.5": 0.9998692288898703,
+    "0.75": 0.9998740271525538,
+    "0.9": 0.9998740271525538
+   },
+   "conflicting": {
+    "pairs": 88,
+    "mean": 0.9997421281180966,
+    "0.1": 0.9994679437385107,
+    "0.25": 0.9997123751799241,
+    "0.5": 0.9997768871493965,
+    "0.75": 0.9999316502178908,
+    "0.9": 0.9999881152474899
+   },
+   "all_negative": {
+    "pairs": 88,
+    "mean": 0.9982355058969697,
+    "0.1": 0.9956447282215379,
+    "0.25": 0.9969014955931156,
+    "0.5": 0.9991643240052197,
+    "0.75": 0.9992573721388798,
+    "0.9": 0.9993047089190116
+   }
+  },
+  "per_source": {
+   "HPO-OMIM": {
+    "items_covered": 4792,
+    "items_with_explicit_reports": 3338,
+    "explicit_positive_weight": 2732.018281914555,
+    "explicit_negative_weight": 117.12233184450231,
+    "implicit_negative_cells": 1454,
+    "sensitivity": 0.6353485292943802,
+    "specificity": 0.8,
+    "specificity_held_at_prior": "degenerate_when_estimated",
+    "degenerate": false
+   },
+   "HPO-Orphanet": {
+    "items_covered": 4985,
+    "items_with_explicit_reports": 4362,
+    "explicit_positive_weight": 4289.599999999999,
+    "explicit_negative_weight": 30.400000000000016,
+    "implicit_negative_cells": 623,
+    "sensitivity": 0.8679407887109715,
+    "specificity": 0.8,
+    "specificity_held_at_prior": "degenerate_when_estimated",
+    "degenerate": false
+   },
+   "SIDER-label": {
+    "items_covered": 2965,
+    "items_with_explicit_reports": 2774,
+    "explicit_positive_weight": 2444.2000000000003,
+    "explicit_negative_weight": 0.0,
+    "implicit_negative_cells": 191,
+    "sensitivity": 0.9276686041373593,
+    "specificity": 0.8,
+    "specificity_held_at_prior": "no_explicit_negatives",
+    "degenerate": false
+   },
+   "SIDER-indication": {
+    "items_covered": 154,
+    "items_with_explicit_reports": 154,
+    "explicit_positive_weight": 123.19999999999999,
+    "explicit_negative_weight": 0.0,
+    "implicit_negative_cells": 0,
+    "sensitivity": 0.9923764805736847,
+    "specificity": 0.8,
+    "specificity_held_at_prior": "no_explicit_negatives",
+    "degenerate": false
+   },
+   "OnSIDES-label": {
+    "items_covered": 2850,
+    "items_with_explicit_reports": 1566,
+    "explicit_positive_weight": 1108.8000000000002,
+    "explicit_negative_weight": 0.0,
+    "implicit_negative_cells": 1284,
+    "sensitivity": 0.4646643288854792,
+    "specificity": 0.8,
+    "specificity_held_at_prior": "no_explicit_negatives",
+    "degenerate": false
+   },
+   "curated-label": {
+    "items_covered": 42,
+    "items_with_explicit_reports": 42,
+    "explicit_positive_weight": 38.2,
+    "explicit_negative_weight": 0.0,
+    "implicit_negative_cells": 0,
+    "sensitivity": 0.978351669269754,
+    "specificity": 0.8,
+    "specificity_held_at_prior": "no_explicit_negatives",
+    "degenerate": false
+   },
+   "curated-label-indication": {
+    "items_covered": 2,
+    "items_with_explicit_reports": 2,
+    "explicit_positive_weight": 1.6,
+    "explicit_negative_weight": 0.0,
+    "implicit_negative_cells": 0,
+    "sensitivity": 0.8958292055342101,
+    "specificity": 0.8,
+    "specificity_held_at_prior": "no_explicit_negatives",
+    "degenerate": false
+   }
+  }
+ }
+}
+exit 0

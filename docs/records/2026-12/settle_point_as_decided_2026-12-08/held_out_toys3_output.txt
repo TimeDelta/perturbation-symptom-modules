@@ -1,0 +1,9 @@
+G' reporting path; settle point x* + 0.0 rho (pattern on read nodes)   AUPRC oracle 0.4452 model 0.4452 diff +0.0000 (sd over worlds 0.0000) | spearman oracle 0.410 model 0.410 | state_err 0.000
+G' reporting path; settle point x* + 0.05 rho (pattern on read nodes)  AUPRC oracle 0.4452 model 0.4894 diff +0.0442 (sd over worlds 0.0382) | spearman oracle 0.410 model 0.822 | state_err 0.280
+G' reporting path; settle point x* + 0.1 rho (pattern on read nodes)   AUPRC oracle 0.4452 model 0.4773 diff +0.0321 (sd over worlds 0.0211) | spearman oracle 0.410 model 0.866 | state_err 0.560
+G' reporting path; settle point x* + 0.2 rho (pattern on read nodes)   AUPRC oracle 0.4452 model 0.4627 diff +0.0175 (sd over worlds 0.0168) | spearman oracle 0.410 model 0.862 | state_err 1.120
+G' reporting path; settle point x* + 0.4 rho (pattern on read nodes)   AUPRC oracle 0.4452 model 0.4544 diff +0.0092 (sd over worlds 0.0166) | spearman oracle 0.410 model 0.857 | state_err 2.240
+
+real	0m36.274s
+user	2m17.592s
+sys	0m0.231s

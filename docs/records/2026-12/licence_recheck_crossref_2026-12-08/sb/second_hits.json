@@ -1,0 +1,548 @@
+{
+"siletti2023transcriptomic": [
+[
+"docs/label_source_review.md",
+4737,
+"doi",
+"name their distributor in `uns` `citation`: \"Publication: https://doi.org/10.1126/science.add7046 Dataset Version:"
+],
+[
+"docs/data_sources.md",
+37,
+"doi",
+"| Adult human brain atlas, genes x clusters aggregate (adult_human_20221007_Pool_Clean.agg.loom, the authors' Dropbox link from the README of github.com/linnarsson-lab/adult-human-brain; Siletti et al. 2023, *Science* 382:eadd7046, PMID 37824663, doi:10.1126/science.add7046: \"Our analysis identified"
+]
+],
+"alqassabi2024database": [
+[
+"docs/data_sources.md",
+63,
+"doi",
+"| Database of fraction unbound in plasma (figshare 25243138, doi 10.48420/25243138.v1; the supplementary data of Al-Qassabi et al., J Pharm Sci 2024) | stage 2 of docs/records/2026-10/plasma_protein_binding.md: the fraction unbound per drug in a reference and in a special population (hepatic or rena"
+]
+],
+"zou2025kpuu": [
+[
+"docs/label_source_review.md",
+3365,
+"doi",
+"| Zou et al. 2025, *AAPS J* 27(2):52, doi 10.1208/s12248-025-01035-8, PMID 40021548 (`zou2025kpuu`; not the Zou et al. 2025 of *J Chem Inf Model*, PMID 40340403, already in `docs/brain_exposure_data_feasibility.md`) | the abstract: the study analyses \"reported Kp,uu,brain, unbound drug concentration"
+]
+],
+"zou2026correction": [
+[
+"docs/label_source_review.md",
+3365,
+"doi",
+"| Zou et al. 2025, *AAPS J* 27(2):52, doi 10.1208/s12248-025-01035-8, PMID 40021548 (`zou2025kpuu`; not the Zou et al. 2025 of *J Chem Inf Model*, PMID 40340403, already in `docs/brain_exposure_data_feasibility.md`) | the abstract: the study analyses \"reported Kp,uu,brain, unbound drug concentration"
+]
+],
+"wanat2023chromatographic": [
+[
+"docs/label_source_review.md",
+3366,
+"doi",
+"| Wanat and Brzezi\u0144ska 2023, *Membranes* 13(7):623, doi 10.3390/membranes13070623, PMID 37504989, PMC10384010 (`wanat2023chromatographic`) | a chromatographic BBB-permeability modelling paper over 181 active pharmaceutical ingredients \"isolated from the pharmaceutical preparations\"; its Kp,uu,brain "
+]
+],
+"hodgkin1949sodium": [
+[
+"docs/data_sources.md",
+107,
+"doi",
+"| Hodgkin & Katz 1949, *J. Physiol.* 108(1):37-77 (doi 10.1113/jphysiol.1949.sp004310; PMID 18128147) | the primary source of the squid resting permeability ratio. **Read in the original on 13 October 2026**, from a PDF the owner supplied, and two ratios are now taken from it directly: the refractor"
+]
+],
+"kalvass2007unbound": [
+[
+"docs/label_source_review.md",
+4620,
+"pmid",
+"**Added 8 November 2026, later: the files the owner supplied, read on Fable** (pinned with their digests in `data/raw/supplied_papers/`: Kern et al. 2026, Sato et al. 2021 supplementary table S2, S\u00f3skuti et al. 2024 supplement, Kalvass et al. 2007, Doran et al. 2005, and Morales et al. 2024's datase"
+]
+],
+"fagerholm2022human": [
+[
+"docs/data_sources.md",
+112,
+"doi",
+"| Fagerholm 2022, bioRxiv preprint (doi 10.1101/2022.11.14.516429) | the only direct rat-to-human Kp,uu,brain comparison found, cited in docs/records/2026-10/brain_exposure_data_feasibility.md (route 3, qualification 2) for the finding that rat and human values do not correlate (R\u00b2 = 0.01, n = 13). "
+]
+],
+"zou2025formula": [
+[
+"docs/label_source_review.md",
+3365,
+"pmid",
+"| Zou et al. 2025, *AAPS J* 27(2):52, doi 10.1208/s12248-025-01035-8, PMID 40021548 (`zou2025kpuu`; not the Zou et al. 2025 of *J Chem Inf Model*, PMID 40340403, already in `docs/brain_exposure_data_feasibility.md`) | the abstract: the study analyses \"reported Kp,uu,brain, unbound drug concentration"
+]
+],
+"grimwood2009targetsite": [
+[
+"docs/data_sources.md",
+126,
+"doi",
+"| Grimwood & Hartig 2009, *Pharmacol. Ther.* 122(3):281-301 (doi 10.1016/j.pharmthera.2009.03.002; PMID 19306894) | the only paper found whose purpose is to generalize required target occupancy across target classes; quoted for the antagonist 60-90% rule and the agonist exception. **Abstract only; n"
+]
+],
+"degreef2011d2biomarker": [
+[
+"docs/data_sources.md",
+119,
+"doi",
+"| de Greef et al. 2011, *AAPS J.* 13(1):121-130, Table II (doi 10.1208/s12248-010-9247-4; PMID 21184291) | the only multi-drug table of human dose-and-occupancy rows read in this repository: 15 rows of drug, dose, population, number of PET observations and D2 occupancy range. Supplies the asenapine "
+]
+],
+"kuehn1996hrh2gq": [
+[
+"docs/label_source_review.md",
+3722,
+"pmid",
+"| K\u00fchn et al. 1996, Mol Endocrinol 10:1697\u20131707 (PMID 8961278) | \"Copyright \u00a9 1996 by The Endocrine Society\" \u2014 a copyright line only; the file carries no licence or reuse statement. **Licence unverified.** Quoted for the receptor densities: \"a K<sub>d</sub> of 1.99 \u00b1 0.25 nM and a binding capacity ("
+],
+[
+"docs/label_source_review.md",
+4370,
+"pmid",
+" \"comments\": \"\", \"secondaryMechanism\": false, \"refs\": [pmid 8961278 (K\u00fchn et al. 1996), pmid 2553705 (Mitsuhashi et al. 1989)]}"
+],
+[
+"docs/label_source_review.md",
+4372,
+"pmid",
+" \"comments\": \"\", \"secondaryMechanism\": true, \"refs\": [pmid 8961278 (K\u00fchn et al. 1996), pmid 2553705 (Mitsuhashi et al. 1989)]}"
+],
+[
+"docs/label_source_review.md",
+4389,
+"pmid",
+"References: PMIDs 8961278 and 2553705 on each half, nothing else. (6) Species and comment: `comments` is empty on both;"
+],
+[
+"docs/label_source_review.md",
+4401,
+"pmid",
+"SecondaryEffectors `Adenylate cyclase stimulation`, primary_PMID `8961278|2553705`, secondary_PMID"
+],
+[
+"docs/label_source_review.md",
+4402,
+"pmid",
+"`8961278|2553705`. Every field matches the API record above (the one difference is \"Adenylate\" for \"Adenylyl\")."
+],
+[
+"docs/label_source_review.md",
+4407,
+"pmid",
+"copying**: the sheet's `primary_PMID` and `secondary_PMID` both read `8961278|2553705` because the curators attach the"
+]
+],
+"leopoldt1997sf9gproteins": [
+[
+"docs/label_source_review.md",
+3723,
+"pmid",
+"| Leopoldt et al. 1997, Naunyn-Schmiedeberg's Arch Pharmacol 356:216\u2013224 (PMID 9272728) | \"\u00a9 Springer-Verlag 1997\" \u2014 a copyright line only. **Licence unverified.** Quoted for the densities and for the authors' own characterisation of them: \"a K<sub>d</sub> value of 18.6 nM and a B<sub>max</sub> of 2"
+]
+],
+"hill1997iupharhistamine": [
+[
+"docs/label_source_review.md",
+3724,
+"pmid",
+"| Hill et al. 1997, Pharmacol Rev 49:253\u2013278 (PMID 9311023) | \"Copyright \u00a9 1997 by The American Society for Pharmacology and Experimental Therapeutics\" / \"Printed in U.S.A.\" \u2014 a copyright line only. **Licence unverified.** Read to settle whether it supports the Gq/11 annotation of HRH2 that decision"
+],
+[
+"docs/label_source_review.md",
+4214,
+"pmid",
+"list to \"1125. Hill SJ et al. (1997) [ 9311023 ]\" and \"2168. Panula P et al. (2015) [ 26084539 ]\". The 2019/20"
+],
+[
+"docs/label_source_review.md",
+4216,
+"key",
+"`hill1997iupharhistamine` and `panula2015iupharhistamine`. There is no third IUPHAR/BPS histamine review to find,"
+]
+],
+"sunahara1996complexity": [
+[
+"docs/label_source_review.md",
+3741,
+"pmid",
+"**One source awaited, not failed.** Sunahara, Dessauer and Gilman 1996 (PMID 8725398), named in decision 9.97, is on"
+],
+[
+"docs/label_source_review.md",
+3744,
+"pmid",
+"PDF on 1 November 2026, pinned at `data/raw/supplied_papers/pmid8725398_sunahara1996.pdf`, and it was read in full on"
+],
+[
+"docs/label_source_review.md",
+4100,
+"pmid",
+"above recorded as awaited rather than failed. Pinned at `data/raw/supplied_papers/pmid8725398_sunahara1996.pdf`,"
+],
+[
+"docs/label_source_review.md",
+4110,
+"doi",
+"**Identity verified.** The pin file's DOI, 10.1146/annurev.pa.36.040196.002333, was not read from the file and was"
+],
+[
+"docs/label_source_review.md",
+4111,
+"pmid",
+"checked against two sources: PubMed carries it in the identifiers for PMID 8725398, and Crossref returns for it the"
+],
+[
+"docs/label_source_review.md",
+4612,
+"doi",
+"> **Added 1 November 2026, from the Fable reading of the owner's supplied PDF of Sunahara, Dessauer and Gilman 1996** (PMID 8725398, doi:10.1146/annurev.pa.36.040196.002333, verified against PubMed and Crossref; `docs/label_source_review.md` section 40). **The source is read, and it does not cover e"
+]
+],
+"hermans2003multiplicity": [
+[
+"docs/label_source_review.md",
+3726,
+"pmid",
+"| Hermans 2003, Pharmacol Ther 99:25\u201344 (PMID 12804697) | \"\u00a9 2003 Elsevier Science Inc. **All rights reserved.**\" \u2014 stated explicitly; not an open licence. **Licence read, and it is all rights reserved.** Quoted on whether multiple coupling is an abundance artefact: \"emergence of a dual signalling w"
+]
+],
+"kenakin1997stoichiometry": [
+[
+"docs/label_source_review.md",
+3727,
+"pmid",
+"| Kenakin 1997, Trends Pharmacol Sci 18:456\u2013464 (PMID 9458693) | \"Copyright \u00a9 1997, Elsevier Science Ltd. **All rights reserved.**\" \u2014 stated explicitly. **Licence read, and it is all rights reserved.** Quoted on receptor-to-G-protein stoichiometry: \"the receptor expression level can dictate which do"
+]
+],
+"fukami2018gpcrgof": [
+[
+"docs/label_source_review.md",
+3729,
+"pmid",
+"| Fukami et al. 2018, Clin Endocrinol 88:351\u2013359 (PMID 29029377) | \"\u00a9 2017 John Wiley & Sons Ltd\" \u2014 a copyright line only; **no open-access or Creative Commons statement for this article. Licence unverified.** Every page carries Wiley's generic download stamp ending \"OA articles are governed by the "
+]
+],
+"parma1995tshrsomatic": [
+[
+"docs/label_source_review.md",
+3730,
+"pmid",
+"| Parma et al. 1995, Mol Endocrinol 9:725\u2013733 (PMID 8592518) | \"Copyright \u00a9 1995 by The Endocrine Society\" \u2014 a copyright line only. **Licence unverified.** Read to settle whether the mutants that additionally activate the inositol phosphate cascade were expressed at matched receptor levels. They wer"
+]
+],
+"fagerholm2021labvariability": [
+[
+"docs/label_source_review.md",
+3830,
+"key",
+"Everything above concerns the 2022 **preprint**. `fagerholm2021labvariability` - Fagerholm U, Spjuth O, Hellberg S,"
+],
+[
+"docs/label_source_review.md",
+3832,
+"doi",
+"plasma\", *Xenobiotica* 2021;51(10):1095-1100, PMID 34346291, doi 10.1080/00498254.2021.1964044 - is a peer-reviewed"
+],
+[
+"docs/label_source_review.md",
+3886,
+"doi",
+"`www.tandfonline.com/doi/abs/10.1080/00498254.2021.1964044` and the Informa Healthcare mirror answered HTTP 403;"
+]
+],
+"kazmi2026iqconsortium": [
+[
+"docs/label_source_review.md",
+4003,
+"key",
+"  `kazmi2026iqconsortium` on whether low fu means noisy fu (\"binding measurements for highly bound compounds do not"
+],
+[
+"docs/data_sources.md",
+114,
+"doi",
+"| Kazmi et al. 2026, *Drug Metab. Dispos.* 54(9):100358 (doi 10.1016/j.dmd.2026.100358; PMID 42612543) | **the interlaboratory noise floor for the plasma free fraction** registered in amendment item 36 (decision 9.102): intracompany precision CV under 30 percent against an average cross-company CV o"
+]
+],
+"wang2014ppbvariability": [
+[
+"docs/label_source_review.md",
+3926,
+"key",
+"- **`wang2014ppbvariability`** - Wang H, Zrada M, Anderson K, Katwaru R, Harradine P, Choi B, Tong V, Pajkovic N,"
+],
+[
+"docs/label_source_review.md",
+3927,
+"doi",
+"  Mazenko R, Cox K, Cohen LH. 2014, *J Pharm Sci* 103(10):3302-3309, PMID 25116691, doi 10.1002/jps.24119. Merck"
+],
+[
+"docs/label_source_review.md",
+3929,
+"doi",
+"  Wiley Scholar Gateway full-text service**, the publisher's own page `onlinelibrary.wiley.com/doi/10.1002/jps.24119`"
+],
+[
+"docs/data_sources.md",
+115,
+"doi",
+"| Wang et al. 2014, *J. Pharm. Sci.* 103(10):3302-3309 (doi 10.1002/jps.24119; PMID 25116691) | the standardised within-company between-site case for the plasma free fraction, the lower rung of the ladder in amendment item 36 (decision 9.102), and the mechanistic account of where the spread comes fr"
+]
+],
+"ryu2019orthogonalppb": [
+[
+"docs/label_source_review.md",
+3963,
+"key",
+"- **`ryu2019orthogonalppb`** - Ryu S, Riccardi K, Patel R, Zueva L, Burchett W, Di L. 2019, *J Pharm Sci*"
+],
+[
+"docs/label_source_review.md",
+3964,
+"doi",
+"  108(11):3745-3749, PMID 31419399, doi 10.1016/j.xphs.2019.08.004. Pfizer Worldwide Research and Development,"
+],
+[
+"docs/data_sources.md",
+116,
+"doi",
+"| Ryu et al. 2019, *J. Pharm. Sci.* 108(11):3745-3749 (doi 10.1016/j.xphs.2019.08.004; PMID 31419399) | the method-against-method agreement inside one laboratory, cited in amendment item 36 (decision 9.102) as the demonstration that an independent \"within 2-fold\" is **not** the same quantity as Fage"
+]
+],
+"lynn2025crossspeciesplasma": [
+[
+"docs/label_source_review.md",
+3974,
+"key",
+"- **`lynn2025crossspeciesplasma`** - Lynn SG, Schultz IR, Matten SR, Patel PR, Watson SL, Yueh YL, Black SR,"
+],
+[
+"docs/label_source_review.md",
+3975,
+"doi",
+"  Wetmore BA. 2025, *Toxicol In Vitro* 106:106036, PMID 40023338, PMC12933518, doi 10.1016/j.tiv.2025.106036. US"
+],
+[
+"docs/data_sources.md",
+117,
+"doi",
+"| Lynn et al. 2025, *Toxicol. In Vitro* 106:106036 (doi 10.1016/j.tiv.2025.106036; PMID 40023338, PMC12933518) | the government-authored cross-species plasma-binding source of amendment item 36 (decision 9.102), bearing on **both** of that item's error terms: the first directional rat-against-human "
+]
+],
+"riccardi2015challenging": [
+[
+"docs/label_source_review.md",
+3965,
+"key",
+"  Groton; independent of Prosilico, but **not independent of `riccardi2015challenging`**, which shares Riccardi and"
+],
+[
+"docs/data_sources.md",
+116,
+"key",
+"| Ryu et al. 2019, *J. Pharm. Sci.* 108(11):3745-3749 (doi 10.1016/j.xphs.2019.08.004; PMID 31419399) | the method-against-method agreement inside one laboratory, cited in amendment item 36 (decision 9.102) as the demonstration that an independent \"within 2-fold\" is **not** the same quantity as Fage"
+]
+],
+"summerfield2008prediction": [
+[
+"docs/label_source_review.md",
+4678,
+"doi",
+"(doi:10.1124/jpet.114.214536) and Summerfield et al. 2008 (doi:10.1080/00498250802499459), both paywalled, to settle"
+]
+],
+"alexander2013conciseguidegpcr": [
+[
+"docs/label_source_review.md",
+4167,
+"pmid",
+"| 2013/14 | 24517644 | PMC3892287 | `138897c491fd90e9f381826c9e92020c0da7ca40431c4450f4e9ae14cf037237` | **yes** |"
+],
+[
+"docs/label_source_review.md",
+4231,
+"key",
+"Two entries for `docs/references.bib`, `alexander2013conciseguidegpcr` and `alexander2025conciseguidegpcr`, were"
+]
+],
+"alexander2025conciseguidegpcr": [
+[
+"docs/label_source_review.md",
+4173,
+"pmid",
+"| 2025/26 | 41461581 | PMC13242166 | `aee34e1c4494b9e676cde095f33523c64e4600e806ecf01b92ce2b3550b2289d` | no |"
+],
+[
+"docs/label_source_review.md",
+4231,
+"key",
+"Two entries for `docs/references.bib`, `alexander2013conciseguidegpcr` and `alexander2025conciseguidegpcr`, were"
+]
+],
+"panula2015iupharhistamine": [
+[
+"docs/label_source_review.md",
+4214,
+"pmid",
+"list to \"1125. Hill SJ et al. (1997) [ 9311023 ]\" and \"2168. Panula P et al. (2015) [ 26084539 ]\". The 2019/20"
+],
+[
+"docs/label_source_review.md",
+4216,
+"key",
+"`hill1997iupharhistamine` and `panula2015iupharhistamine`. There is no third IUPHAR/BPS histamine review to find,"
+],
+[
+"docs/label_source_review.md",
+4236,
+"doi",
+"PMID 26084539, doi 10.1124/pr.114.010249, already held as `panula2015iupharhistamine`. The pass of 27 October 2026"
+],
+[
+"docs/label_source_review.md",
+4284,
+"key",
+"One sentence of the `panula2015iupharhistamine` note is narrower than the source and a uniquely-anchored"
+]
+],
+"mondillo2005leydig": [
+[
+"docs/label_source_review.md",
+4052,
+"pmid",
+"| Mondillo et al. 2005, Biol Reprod 73:899-907 (PMID 15917347), the published article | \"\u00a9 2005 by the Society for the Study of Reproduction, Inc.\" with \"ISSN: 0006-3363. http://www.biolreprod.org\" - a copyright line only, and a search of the whole text for \"creative\", \"CC BY\", \"open access\" and \"re"
+],
+[
+"docs/label_source_review.md",
+4090,
+"key",
+"page numbers of every quotation taken from it in decision 9.79 and in the `mondillo2005leydig` note stand as written."
+],
+[
+"docs/label_source_review.md",
+4091,
+"pmid",
+"The publisher's file is pinned beside the other at `data/raw/supplied_papers/pmid15917347_mondillo2005_publisher.pdf`"
+]
+],
+"mitsuhashi1989hl60h2": [
+[
+"docs/label_source_review.md",
+4370,
+"pmid",
+" \"comments\": \"\", \"secondaryMechanism\": false, \"refs\": [pmid 8961278 (K\u00fchn et al. 1996), pmid 2553705 (Mitsuhashi et al. 1989)]}"
+],
+[
+"docs/label_source_review.md",
+4372,
+"pmid",
+" \"comments\": \"\", \"secondaryMechanism\": true, \"refs\": [pmid 8961278 (K\u00fchn et al. 1996), pmid 2553705 (Mitsuhashi et al. 1989)]}"
+],
+[
+"docs/label_source_review.md",
+4389,
+"pmid",
+"References: PMIDs 8961278 and 2553705 on each half, nothing else. (6) Species and comment: `comments` is empty on both;"
+],
+[
+"docs/label_source_review.md",
+4401,
+"pmid",
+"SecondaryEffectors `Adenylate cyclase stimulation`, primary_PMID `8961278|2553705`, secondary_PMID"
+],
+[
+"docs/label_source_review.md",
+4402,
+"pmid",
+"`8961278|2553705`. Every field matches the API record above (the one difference is \"Adenylate\" for \"Adenylyl\")."
+],
+[
+"docs/label_source_review.md",
+4407,
+"pmid",
+"copying**: the sheet's `primary_PMID` and `secondary_PMID` both read `8961278|2553705` because the curators attach the"
+]
+],
+"zhu1994dualsignaling": [
+[
+"docs/label_source_review.md",
+3750,
+"pmid",
+"1994 (PMID 7935326) is the project's source for the 100,000 to 300,000 sites per cell at which a Gs-coupled"
+],
+[
+"docs/label_source_review.md",
+4054,
+"pmid",
+"| Zhu et al. 1994, Mol Pharmacol 46:460-469 (PMID 7935326) | No licence statement could be read: both publisher routes refused, Europe PMC's `license` field is `null` beside `isOpenAccess: N`, PubMed's copyright record holds none, and OpenAlex records every location with `license: null`. **Licence u"
+],
+[
+"docs/label_source_review.md",
+4059,
+"pmid",
+"file is the publisher's PDF, pinned at `data/raw/supplied_papers/pmid7935326_zhu1994.pdf` (SHA-256"
+],
+[
+"docs/label_source_review.md",
+4067,
+"key",
+"What it holds, for decisions 9.79 and 9.20 (the quotations are in those rows and in the `zhu1994dualsignaling`"
+]
+],
+"dessauer2017iuphar": [
+[
+"docs/label_source_review.md",
+4472,
+"pmid",
+"`data/raw/supplied_papers/pmid28255005_dessauer2017.pdf`, SHA-256"
+],
+[
+"docs/label_source_review.md",
+4483,
+"pmid",
+"**Identity verified.** PubMed 28255005 and Europe PMC (both read 2 November 2026): Pharmacol Rev 69(2):93-139, April"
+],
+[
+"docs/label_source_review.md",
+4484,
+"doi",
+"2017, doi 10.1124/pr.116.013078, six authors Dessauer, Watts, Ostrom, Conti, Dove, Seifert, PMC5394921. Every field"
+]
+],
+"luck2020reference": [
+[
+"docs/data_sources.md",
+130,
+"doi",
+"| HuRI and Lit-BM (interactome-atlas.org/download; Luck et al. 2020, *Nature* 580:402-408, doi 10.1038/s41586-020-2188-x; HuRI 52,569 pairs, Lit-BM 13,441) | HuRI's tested space as negative and positive observations on binds edges, and the precision of each OmniPath binds resource against it (decisi"
+]
+],
+"yao2021taxonomy": [
+[
+"docs/label_source_review.md",
+4763,
+"key",
+"`yao2021taxonomy` is Yao Z, van Velthoven CTJ, Nguyen TN, et al., \"A taxonomy of transcriptomic cell types across"
+],
+[
+"docs/label_source_review.md",
+4764,
+"pmid",
+"the isocortex and hippocampal formation\", *Cell* 184(12):3222-3241.e26 (2021), PMID 34004146, PMC8195859, fields"
+]
+],
+"casey2010sensors": [
+[
+"docs/data_sources.md",
+101,
+"doi",
+"| Resting pH per compartment (Casey, Grinstein and Orlowski, Nat Rev Mol Cell Biol 11(1):50-61, 2010, doi:10.1038/nrm2820; also cited by the entry: Theillet et al., Chem Rev 114(13):6661-714, 2014, doi:10.1021/cr400695p, figure 2B) | the resting pH of ten compartments (`RESTING_PH_BY_COMPARTMENT` in"
+]
+]
+}

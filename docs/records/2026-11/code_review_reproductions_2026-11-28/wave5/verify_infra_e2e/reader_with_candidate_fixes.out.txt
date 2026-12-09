@@ -1,0 +1,36 @@
+reader under test: read_public_page.py
+--- F1 robots file redirects https -> http, whose copy closes the site
+  address: https://old.example.org/closed/page.html
+  requests received: ['https://old.example.org/robots.txt']
+  record: {"read": false, "reason": "the robots file could not be requested (it redirected to http://old.example.org/robots.txt, and only https addresses are read)"}
+  saved: []
+--- F2 robots file redirects into a requested-block host's API path
+  address: https://mirror.example.org/page.html
+  requests received: ['https://mirror.example.org/robots.txt']
+  record: {"read": false, "reason": "the robots file could not be requested (it redirected to https://api.cellxgene.cziscience.com/curation/v1/collections, and the host is treated as a requested block (the owner, 16 November 2026, on the line \"Disallow: https://api.cellxgene.cziscience.com/*\" in cellxgene.cziscience.com's robots file: \"yes it should be treated as a requested block\"))"}
+  saved: []
+--- F2 robots file redirects to a PubChem address outside the pKa scope
+  address: https://fine.example.org/page.html
+  requests received: ['https://fine.example.org/robots.txt']
+  record: {"read": false, "reason": "the robots file could not be requested (it redirected to https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/aspirin/JSON, and PubChem is read for its measured pKa records only, the \"Dissociation Constants\" heading of /rest/pug_view (the owner, 19 November 2026, extending the exception to PubChem's measured pKa records (\"yes\"), scoped on 20 November 2026 to the \"Dissociation Constants\" heading of /rest/pug_view))"}
+  saved: []
+--- F3 page redirects to a Location with a raw space
+  address: https://spaces.example.org/start
+  requests received: ['https://spaces.example.org/robots.txt', 'https://spaces.example.org/start', 'https://spaces.example.org/the%20article.html']
+  record: {"read": true, "final_address": "https://spaces.example.org/the%20article.html", "status_code": 200, "redirects": [{"from": "https://spaces.example.org/start", "status_code": 302, "to": "https://spaces.example.org/the%20article.html"}]}
+  saved: ['59a7e3474c583f9f.html', '59a7e3474c583f9f.html.json']
+--- F3 page redirects to a Location with raw UTF-8 bytes
+  address: https://spaces.example.org/start-utf8
+  requests received: ['https://spaces.example.org/robots.txt', 'https://spaces.example.org/start-utf8', 'https://spaces.example.org/caf%C3%A9.html']
+  record: {"read": true, "final_address": "https://spaces.example.org/caf%C3%A9.html", "status_code": 200, "redirects": [{"from": "https://spaces.example.org/start-utf8", "status_code": 302, "to": "https://spaces.example.org/caf%C3%A9.html"}]}
+  saved: ['59a7e3474c583f9f.html', '59a7e3474c583f9f.html.json']
+--- F4 robots file answers 503
+  address: https://busy.example.org/page.html
+  requests received: ['https://busy.example.org/robots.txt']
+  record: {"read": false, "reason": "the robots file answered HTTP 503, so its rules are not known and the page is not read now; this is not a refusal: wait and request this same address again"}
+  saved: []
+--- F5 page redirects to a login form
+  address: https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=1
+  requests received: ['https://www.guidetopharmacology.org/robots.txt', 'https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=1']
+  record: {"read": false, "reason": "the address redirected to a login form (https://www.guidetopharmacology.org/login.jsp), and a login is a refusal", "redirects": [{"from": "https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=1", "status_code": 302, "to": "https://www.guidetopharmacology.org/login.jsp"}]}
+  saved: []

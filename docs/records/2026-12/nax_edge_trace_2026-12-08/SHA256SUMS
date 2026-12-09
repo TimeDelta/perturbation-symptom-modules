@@ -1,0 +1,8 @@
+# SHA-256 and size of the graph files (*.parquet) of the scratch builds named by the trace and its check, which are not
+# filed: the repository's .gitignore keeps built graphs out except versioned releases. A rebuild can be compared with these.
+0f868e3cc0be95122e8498caeb84edc5ce41a4728a44625bd0e3889c30a424af  hybrid_build/graph_full_neuronal_pores_head/edges.parquet  (1338280 bytes)
+a9984840958da41534ceefb1b248f5d5a65362fd359a2a0176630e69a707695d  hybrid_build/graph_full_neuronal_pores_head/nodes.parquet  (1201795 bytes)
+0f868e3cc0be95122e8498caeb84edc5ce41a4728a44625bd0e3889c30a424af  chk_H/edges.parquet  (1338280 bytes)
+a9984840958da41534ceefb1b248f5d5a65362fd359a2a0176630e69a707695d  chk_H/nodes.parquet  (1201795 bytes)
+40df75817b9bc26c19bbf2b6217d7e708154d3dcf4e54dc18bb5a7a406729efa  chk_H_b/edges.parquet  (1338415 bytes)
+c12f5522417f09e2c74f307dd10a1dd9e427b2ad580d5f53c0540c4c4f90b67d  chk_H_b/nodes.parquet  (1201795 bytes)

@@ -1,0 +1,18 @@
+== PMC1589991
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1589991/fullTextXML", "read": false, "requested_at": "2026-11-27T06:49:10Z", "status_code": 503, "content_type": "text/html", "bytes": 190, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 503); wait and req
+== PMC6672314
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6672314/fullTextXML", "read": false, "requested_at": "2026-11-27T06:49:13Z", "status_code": 503, "content_type": "text/html", "bytes": 190, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 503); wait and req
+== PMC3224640
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3224640/fullTextXML", "read": false, "requested_at": "2026-11-27T06:49:15Z", "status_code": 503, "content_type": "text/html", "bytes": 190, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 503); wait and req
+== PMC525583
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC525583/fullTextXML", "read": false, "requested_at": "2026-11-27T06:49:18Z", "status_code": 503, "content_type": "text/html", "bytes": 190, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 503); wait and requ
+== PMC6578016
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6578016/fullTextXML", "read": false, "requested_at": "2026-11-27T06:49:21Z", "status_code": 503, "content_type": "text/html", "bytes": 190, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 503); wait and req
+== PMC1917575
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1917575/fullTextXML", "read": false, "requested_at": "2026-11-27T06:49:23Z", "status_code": 503, "content_type": "text/html", "bytes": 190, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 503); wait and req
+== PMC392646
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC392646/fullTextXML", "read": false, "requested_at": "2026-11-27T06:49:26Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500);
+== PMC6793808
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6793808/fullTextXML", "read": false, "requested_at": "2026-11-27T06:49:42Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500)
+== PMC9471048
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9471048/fullTextXML", "read": true, "requested_at": "2026-11-27T06:50:03Z", "status_code": 200, "content_type": "application/xml", "bytes": 346267, "sha256": "28b174511a0829be4ff1b964ea2608301ebf912cc82e267ccd24d482f836904f", "saved_as

@@ -1,0 +1,9 @@
+/usr/local/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+post_loop/raw/inert/own_field 3.81 s; iterations 0 unconverged 0 {'one': (0.0, 1.0, 1.0), 'two': (1.0, 0.0, 1.0), 'three_or_more': (1.0, 0.0, 1.0)}
+post_loop/raw/live/own_field 4.14 s; iterations 0 unconverged 0 {'one': (1.0, 0.0, 0.0), 'two': (1.0, 0.0, 0.0), 'three_or_more': (1.0, 0.0, 0.0)}
+post_loop/normalised/inert/own_field 5.21 s; iterations 0 unconverged 0 {'one': (0.0, 1.0, 1.0), 'two': (0.0, 1.0, 1.0), 'three_or_more': (0.0, 1.0, 1.0)}
+post_loop/normalised/live/own_field 2.74 s; iterations 0 unconverged 0 {'one': (1.0, 0.0, 0.0), 'two': (1.0, 0.0, 0.0), 'three_or_more': (1.0, 0.0, 0.0)}
+inside/raw/inert/edge 3.11 s; iterations 0 unconverged 0 {'one': (0.0, 1.0, 0.0), 'two': (1.0, 0.0, 0.0), 'three_or_more': (1.0, 0.0, 0.0)}
+inside/raw/live/edge 46.85 s; iterations 80 unconverged 0 {'one': (1.0, 0.0, 0.0), 'two': (1.0, 0.0, 0.0), 'three_or_more': (1.0, 0.0, 0.0)}
+inside/normalised/inert/edge 3.76 s; iterations 0 unconverged 0 {'one': (0.0, 1.0, 1.0), 'two': (0.0, 1.0, 1.0), 'three_or_more': (0.0, 1.0, 1.0)}

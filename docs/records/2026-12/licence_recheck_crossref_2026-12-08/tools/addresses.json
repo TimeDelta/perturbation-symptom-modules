@@ -1,0 +1,2506 @@
+[
+ {
+  "doi": "10.1002/1098-1136(200103)33:3<230::aid-glia1022>3.0.co;2-8",
+  "address": "https://api.crossref.org/works/10.1002/1098-1136%28200103%2933%3A3%3C230%3A%3Aaid-glia1022%3E3.0.co%3B2-8"
+ },
+ {
+  "doi": "10.1002/1098-2396(20001215)38:4<460::aid-syn11>3.0.co;2-d",
+  "address": "https://api.crossref.org/works/10.1002/1098-2396%2820001215%2938%3A4%3C460%3A%3Aaid-syn11%3E3.0.co%3B2-d"
+ },
+ {
+  "doi": "10.1002/14651858.cd000204.pub2",
+  "address": "https://api.crossref.org/works/10.1002/14651858.cd000204.pub2"
+ },
+ {
+  "doi": "10.1002/1520-6017(200105)90:5<580::aid-jps1014>3.0.co;2-4",
+  "address": "https://api.crossref.org/works/10.1002/1520-6017%28200105%2990%3A5%3C580%3A%3Aaid-jps1014%3E3.0.co%3B2-4"
+ },
+ {
+  "doi": "10.1002/aidi.202600002",
+  "address": "https://api.crossref.org/works/10.1002/aidi.202600002"
+ },
+ {
+  "doi": "10.1002/ajmg.a.36248",
+  "address": "https://api.crossref.org/works/10.1002/ajmg.a.36248"
+ },
+ {
+  "doi": "10.1002/ajmg.a.61168",
+  "address": "https://api.crossref.org/works/10.1002/ajmg.a.61168"
+ },
+ {
+  "doi": "10.1002/ajmg.b.30867",
+  "address": "https://api.crossref.org/works/10.1002/ajmg.b.30867"
+ },
+ {
+  "doi": "10.1002/bdd.2160",
+  "address": "https://api.crossref.org/works/10.1002/bdd.2160"
+ },
+ {
+  "doi": "10.1002/bdd.2510100107",
+  "address": "https://api.crossref.org/works/10.1002/bdd.2510100107"
+ },
+ {
+  "doi": "10.1002/bdd.711",
+  "address": "https://api.crossref.org/works/10.1002/bdd.711"
+ },
+ {
+  "doi": "10.1002/brb3.2222",
+  "address": "https://api.crossref.org/works/10.1002/brb3.2222"
+ },
+ {
+  "doi": "10.1002/cbin.11792",
+  "address": "https://api.crossref.org/works/10.1002/cbin.11792"
+ },
+ {
+  "doi": "10.1002/cpt.1710",
+  "address": "https://api.crossref.org/works/10.1002/cpt.1710"
+ },
+ {
+  "doi": "10.1002/cpt.2227",
+  "address": "https://api.crossref.org/works/10.1002/cpt.2227"
+ },
+ {
+  "doi": "10.1002/cpt1979251103",
+  "address": "https://api.crossref.org/works/10.1002/cpt1979251103"
+ },
+ {
+  "doi": "10.1002/cpt1979262247",
+  "address": "https://api.crossref.org/works/10.1002/cpt1979262247"
+ },
+ {
+  "doi": "10.1002/eji.200324772",
+  "address": "https://api.crossref.org/works/10.1002/eji.200324772"
+ },
+ {
+  "doi": "10.1002/glia.22629",
+  "address": "https://api.crossref.org/works/10.1002/glia.22629"
+ },
+ {
+  "doi": "10.1002/glia.70068",
+  "address": "https://api.crossref.org/works/10.1002/glia.70068"
+ },
+ {
+  "doi": "10.1002/ibd.21419",
+  "address": "https://api.crossref.org/works/10.1002/ibd.21419"
+ },
+ {
+  "doi": "10.1002/jbm4.10432",
+  "address": "https://api.crossref.org/works/10.1002/jbm4.10432"
+ },
+ {
+  "doi": "10.1002/jcb.10299",
+  "address": "https://api.crossref.org/works/10.1002/jcb.10299"
+ },
+ {
+  "doi": "10.1002/jps.23235",
+  "address": "https://api.crossref.org/works/10.1002/jps.23235"
+ },
+ {
+  "doi": "10.1002/jps.24506",
+  "address": "https://api.crossref.org/works/10.1002/jps.24506"
+ },
+ {
+  "doi": "10.1002/jps.2600701004",
+  "address": "https://api.crossref.org/works/10.1002/jps.2600701004"
+ },
+ {
+  "doi": "10.1002/jps.2600830704",
+  "address": "https://api.crossref.org/works/10.1002/jps.2600830704"
+ },
+ {
+  "doi": "10.1002/jps.2600831213",
+  "address": "https://api.crossref.org/works/10.1002/jps.2600831213"
+ },
+ {
+  "doi": "10.1002/mrm.28255",
+  "address": "https://api.crossref.org/works/10.1002/mrm.28255"
+ },
+ {
+  "doi": "10.1002/pds.3454",
+  "address": "https://api.crossref.org/works/10.1002/pds.3454"
+ },
+ {
+  "doi": "10.1002/prot.22786",
+  "address": "https://api.crossref.org/works/10.1002/prot.22786"
+ },
+ {
+  "doi": "10.1002/psp4.12250",
+  "address": "https://api.crossref.org/works/10.1002/psp4.12250"
+ },
+ {
+  "doi": "10.1002/pst.331",
+  "address": "https://api.crossref.org/works/10.1002/pst.331"
+ },
+ {
+  "doi": "10.1002/sim.6813",
+  "address": "https://api.crossref.org/works/10.1002/sim.6813"
+ },
+ {
+  "doi": "10.1002/sim.8504",
+  "address": "https://api.crossref.org/works/10.1002/sim.8504"
+ },
+ {
+  "doi": "10.1002/sim.8569",
+  "address": "https://api.crossref.org/works/10.1002/sim.8569"
+ },
+ {
+  "doi": "10.1002/syn.890180203",
+  "address": "https://api.crossref.org/works/10.1002/syn.890180203"
+ },
+ {
+  "doi": "10.1002/wps.21029",
+  "address": "https://api.crossref.org/works/10.1002/wps.21029"
+ },
+ {
+  "doi": "10.1006/abbi.1994.1013",
+  "address": "https://api.crossref.org/works/10.1006/abbi.1994.1013"
+ },
+ {
+  "doi": "10.1006/abbi.1996.0178",
+  "address": "https://api.crossref.org/works/10.1006/abbi.1996.0178"
+ },
+ {
+  "doi": "10.1006/abio.1995.9965",
+  "address": "https://api.crossref.org/works/10.1006/abio.1995.9965"
+ },
+ {
+  "doi": "10.1006/bbrc.2000.3716",
+  "address": "https://api.crossref.org/works/10.1006/bbrc.2000.3716"
+ },
+ {
+  "doi": "10.1006/exer.1996.0186",
+  "address": "https://api.crossref.org/works/10.1006/exer.1996.0186"
+ },
+ {
+  "doi": "10.1006/jmbi.2000.4158",
+  "address": "https://api.crossref.org/works/10.1006/jmbi.2000.4158"
+ },
+ {
+  "doi": "10.1007/978-1-0716-3830-9_10",
+  "address": "https://api.crossref.org/works/10.1007/978-1-0716-3830-9_10"
+ },
+ {
+  "doi": "10.1007/978-1-4612-1880-7_29",
+  "address": "https://api.crossref.org/works/10.1007/978-1-4612-1880-7_29"
+ },
+ {
+  "doi": "10.1007/bf00508655",
+  "address": "https://api.crossref.org/works/10.1007/bf00508655"
+ },
+ {
+  "doi": "10.1007/bf01872000",
+  "address": "https://api.crossref.org/works/10.1007/bf01872000"
+ },
+ {
+  "doi": "10.1007/bf02815097",
+  "address": "https://api.crossref.org/works/10.1007/bf02815097"
+ },
+ {
+  "doi": "10.1007/bf02815182",
+  "address": "https://api.crossref.org/works/10.1007/bf02815182"
+ },
+ {
+  "doi": "10.1007/pl00005044",
+  "address": "https://api.crossref.org/works/10.1007/pl00005044"
+ },
+ {
+  "doi": "10.1007/s00204-021-03115-y",
+  "address": "https://api.crossref.org/works/10.1007/s00204-021-03115-y"
+ },
+ {
+  "doi": "10.1007/s00213-016-4382-y",
+  "address": "https://api.crossref.org/works/10.1007/s00213-016-4382-y"
+ },
+ {
+  "doi": "10.1007/s00228-025-03918-3",
+  "address": "https://api.crossref.org/works/10.1007/s00228-025-03918-3"
+ },
+ {
+  "doi": "10.1007/s00424-008-0489-2",
+  "address": "https://api.crossref.org/works/10.1007/s00424-008-0489-2"
+ },
+ {
+  "doi": "10.1007/s00432-002-0374-x",
+  "address": "https://api.crossref.org/works/10.1007/s00432-002-0374-x"
+ },
+ {
+  "doi": "10.1007/s00701-025-06424-8",
+  "address": "https://api.crossref.org/works/10.1007/s00701-025-06424-8"
+ },
+ {
+  "doi": "10.1007/s10059-011-0177-5",
+  "address": "https://api.crossref.org/works/10.1007/s10059-011-0177-5"
+ },
+ {
+  "doi": "10.1007/s10545-010-9268-2",
+  "address": "https://api.crossref.org/works/10.1007/s10545-010-9268-2"
+ },
+ {
+  "doi": "10.1007/s10827-008-0130-6",
+  "address": "https://api.crossref.org/works/10.1007/s10827-008-0130-6"
+ },
+ {
+  "doi": "10.1007/s10827-008-0132-4",
+  "address": "https://api.crossref.org/works/10.1007/s10827-008-0132-4"
+ },
+ {
+  "doi": "10.1007/s10928-010-9174-0",
+  "address": "https://api.crossref.org/works/10.1007/s10928-010-9174-0"
+ },
+ {
+  "doi": "10.1007/s10928-013-9306-4",
+  "address": "https://api.crossref.org/works/10.1007/s10928-013-9306-4"
+ },
+ {
+  "doi": "10.1007/s11095-007-9502-2",
+  "address": "https://api.crossref.org/works/10.1007/s11095-007-9502-2"
+ },
+ {
+  "doi": "10.1007/s11095-020-02867-z",
+  "address": "https://api.crossref.org/works/10.1007/s11095-020-02867-z"
+ },
+ {
+  "doi": "10.1007/s11095-025-03828-0",
+  "address": "https://api.crossref.org/works/10.1007/s11095-025-03828-0"
+ },
+ {
+  "doi": "10.1007/s11095-025-03948-7",
+  "address": "https://api.crossref.org/works/10.1007/s11095-025-03948-7"
+ },
+ {
+  "doi": "10.1007/s12028-022-01450-1",
+  "address": "https://api.crossref.org/works/10.1007/s12028-022-01450-1"
+ },
+ {
+  "doi": "10.1007/s12272-012-1016-8",
+  "address": "https://api.crossref.org/works/10.1007/s12272-012-1016-8"
+ },
+ {
+  "doi": "10.1007/s12402-018-0281-x",
+  "address": "https://api.crossref.org/works/10.1007/s12402-018-0281-x"
+ },
+ {
+  "doi": "10.1007/s40120-018-0105-0",
+  "address": "https://api.crossref.org/works/10.1007/s40120-018-0105-0"
+ },
+ {
+  "doi": "10.1007/s40262-016-0436-x",
+  "address": "https://api.crossref.org/works/10.1007/s40262-016-0436-x"
+ },
+ {
+  "doi": "10.1007/s40262-026-01659-9",
+  "address": "https://api.crossref.org/works/10.1007/s40262-026-01659-9"
+ },
+ {
+  "doi": "10.1007/s40264-025-01604-y",
+  "address": "https://api.crossref.org/works/10.1007/s40264-025-01604-y"
+ },
+ {
+  "doi": "10.1016/0005-2736(77)90208-5",
+  "address": "https://api.crossref.org/works/10.1016/0005-2736%2877%2990208-5"
+ },
+ {
+  "doi": "10.1016/0006-8993(77)90903-9",
+  "address": "https://api.crossref.org/works/10.1016/0006-8993%2877%2990903-9"
+ },
+ {
+  "doi": "10.1016/0014-5793(88)80775-0",
+  "address": "https://api.crossref.org/works/10.1016/0014-5793%2888%2980775-0"
+ },
+ {
+  "doi": "10.1016/0014-5793(95)01052-g",
+  "address": "https://api.crossref.org/works/10.1016/0014-5793%2895%2901052-g"
+ },
+ {
+  "doi": "10.1016/0014-5793(96)00330-4",
+  "address": "https://api.crossref.org/works/10.1016/0014-5793%2896%2900330-4"
+ },
+ {
+  "doi": "10.1016/0024-3205(80)90017-x",
+  "address": "https://api.crossref.org/works/10.1016/0024-3205%2880%2990017-x"
+ },
+ {
+  "doi": "10.1016/0024-3205(81)90335-0",
+  "address": "https://api.crossref.org/works/10.1016/0024-3205%2881%2990335-0"
+ },
+ {
+  "doi": "10.1016/0028-3908(93)90080-m",
+  "address": "https://api.crossref.org/works/10.1016/0028-3908%2893%2990080-m"
+ },
+ {
+  "doi": "10.1016/0165-0270(94)90169-4",
+  "address": "https://api.crossref.org/works/10.1016/0165-0270%2894%2990169-4"
+ },
+ {
+  "doi": "10.1016/0303-2647(75)90041-6",
+  "address": "https://api.crossref.org/works/10.1016/0303-2647%2875%2990041-6"
+ },
+ {
+  "doi": "10.1016/0378-4347(96)00106-5",
+  "address": "https://api.crossref.org/works/10.1016/0378-4347%2896%2900106-5"
+ },
+ {
+  "doi": "10.1016/0896-6273(92)90114-s",
+  "address": "https://api.crossref.org/works/10.1016/0896-6273%2892%2990114-s"
+ },
+ {
+  "doi": "10.1016/0896-6273(94)90210-0",
+  "address": "https://api.crossref.org/works/10.1016/0896-6273%2894%2990210-0"
+ },
+ {
+  "doi": "10.1016/j.abb.2008.01.025",
+  "address": "https://api.crossref.org/works/10.1016/j.abb.2008.01.025"
+ },
+ {
+  "doi": "10.1016/j.abb.2009.06.009",
+  "address": "https://api.crossref.org/works/10.1016/j.abb.2009.06.009"
+ },
+ {
+  "doi": "10.1016/j.ailsci.2025.100128",
+  "address": "https://api.crossref.org/works/10.1016/j.ailsci.2025.100128"
+ },
+ {
+  "doi": "10.1016/j.ajhg.2008.01.013",
+  "address": "https://api.crossref.org/works/10.1016/j.ajhg.2008.01.013"
+ },
+ {
+  "doi": "10.1016/j.artmed.2025.103177",
+  "address": "https://api.crossref.org/works/10.1016/j.artmed.2025.103177"
+ },
+ {
+  "doi": "10.1016/j.bbabio.2013.08.007",
+  "address": "https://api.crossref.org/works/10.1016/j.bbabio.2013.08.007"
+ },
+ {
+  "doi": "10.1016/j.bbadis.2012.01.012",
+  "address": "https://api.crossref.org/works/10.1016/j.bbadis.2012.01.012"
+ },
+ {
+  "doi": "10.1016/j.bbadis.2024.167529",
+  "address": "https://api.crossref.org/works/10.1016/j.bbadis.2024.167529"
+ },
+ {
+  "doi": "10.1016/j.bbamcr.2004.08.018",
+  "address": "https://api.crossref.org/works/10.1016/j.bbamcr.2004.08.018"
+ },
+ {
+  "doi": "10.1016/j.bbamcr.2006.08.044",
+  "address": "https://api.crossref.org/works/10.1016/j.bbamcr.2006.08.044"
+ },
+ {
+  "doi": "10.1016/j.bbamem.2010.12.024",
+  "address": "https://api.crossref.org/works/10.1016/j.bbamem.2010.12.024"
+ },
+ {
+  "doi": "10.1016/j.biopsych.2023.04.004",
+  "address": "https://api.crossref.org/works/10.1016/j.biopsych.2023.04.004"
+ },
+ {
+  "doi": "10.1016/j.cardiores.2007.02.033",
+  "address": "https://api.crossref.org/works/10.1016/j.cardiores.2007.02.033"
+ },
+ {
+  "doi": "10.1016/j.ceca.2006.03.002",
+  "address": "https://api.crossref.org/works/10.1016/j.ceca.2006.03.002"
+ },
+ {
+  "doi": "10.1016/j.ceca.2014.12.008",
+  "address": "https://api.crossref.org/works/10.1016/j.ceca.2014.12.008"
+ },
+ {
+  "doi": "10.1016/j.ceca.2019.02.005",
+  "address": "https://api.crossref.org/works/10.1016/j.ceca.2019.02.005"
+ },
+ {
+  "doi": "10.1016/j.ceca.2019.04.001",
+  "address": "https://api.crossref.org/works/10.1016/j.ceca.2019.04.001"
+ },
+ {
+  "doi": "10.1016/j.cell.2013.07.037",
+  "address": "https://api.crossref.org/works/10.1016/j.cell.2013.07.037"
+ },
+ {
+  "doi": "10.1016/j.cell.2016.04.051",
+  "address": "https://api.crossref.org/works/10.1016/j.cell.2016.04.051"
+ },
+ {
+  "doi": "10.1016/j.cell.2021.04.021",
+  "address": "https://api.crossref.org/works/10.1016/j.cell.2021.04.021"
+ },
+ {
+  "doi": "10.1016/j.cellsig.2005.03.014",
+  "address": "https://api.crossref.org/works/10.1016/j.cellsig.2005.03.014"
+ },
+ {
+  "doi": "10.1016/j.cellsig.2008.08.016",
+  "address": "https://api.crossref.org/works/10.1016/j.cellsig.2008.08.016"
+ },
+ {
+  "doi": "10.1016/j.cellsig.2009.01.026",
+  "address": "https://api.crossref.org/works/10.1016/j.cellsig.2009.01.026"
+ },
+ {
+  "doi": "10.1016/j.cellsig.2011.05.002",
+  "address": "https://api.crossref.org/works/10.1016/j.cellsig.2011.05.002"
+ },
+ {
+  "doi": "10.1016/j.chroma.2010.10.070",
+  "address": "https://api.crossref.org/works/10.1016/j.chroma.2010.10.070"
+ },
+ {
+  "doi": "10.1016/j.cmet.2013.02.018",
+  "address": "https://api.crossref.org/works/10.1016/j.cmet.2013.02.018"
+ },
+ {
+  "doi": "10.1016/j.coisb.2021.03.005",
+  "address": "https://api.crossref.org/works/10.1016/j.coisb.2021.03.005"
+ },
+ {
+  "doi": "10.1016/j.cub.2007.03.065",
+  "address": "https://api.crossref.org/works/10.1016/j.cub.2007.03.065"
+ },
+ {
+  "doi": "10.1016/j.dmpk.2025.101507",
+  "address": "https://api.crossref.org/works/10.1016/j.dmpk.2025.101507"
+ },
+ {
+  "doi": "10.1016/j.drudis.2013.02.010",
+  "address": "https://api.crossref.org/works/10.1016/j.drudis.2013.02.010"
+ },
+ {
+  "doi": "10.1016/j.eclinm.2024.102904",
+  "address": "https://api.crossref.org/works/10.1016/j.eclinm.2024.102904"
+ },
+ {
+  "doi": "10.1016/j.ejmech.2019.111813",
+  "address": "https://api.crossref.org/works/10.1016/j.ejmech.2019.111813"
+ },
+ {
+  "doi": "10.1016/j.ejps.2008.12.011",
+  "address": "https://api.crossref.org/works/10.1016/j.ejps.2008.12.011"
+ },
+ {
+  "doi": "10.1016/j.eplepsyres.2011.02.014",
+  "address": "https://api.crossref.org/works/10.1016/j.eplepsyres.2011.02.014"
+ },
+ {
+  "doi": "10.1016/j.freeradbiomed.2006.04.028",
+  "address": "https://api.crossref.org/works/10.1016/j.freeradbiomed.2006.04.028"
+ },
+ {
+  "doi": "10.1016/j.heliyon.2024.e24304",
+  "address": "https://api.crossref.org/works/10.1016/j.heliyon.2024.e24304"
+ },
+ {
+  "doi": "10.1016/j.ijpharm.2012.03.019",
+  "address": "https://api.crossref.org/works/10.1016/j.ijpharm.2012.03.019"
+ },
+ {
+  "doi": "10.1016/j.immuni.2008.08.016",
+  "address": "https://api.crossref.org/works/10.1016/j.immuni.2008.08.016"
+ },
+ {
+  "doi": "10.1016/j.jbc.2023.105399",
+  "address": "https://api.crossref.org/works/10.1016/j.jbc.2023.105399"
+ },
+ {
+  "doi": "10.1016/j.jbior.2016.10.002",
+  "address": "https://api.crossref.org/works/10.1016/j.jbior.2016.10.002"
+ },
+ {
+  "doi": "10.1016/j.jchemneu.2020.101767",
+  "address": "https://api.crossref.org/works/10.1016/j.jchemneu.2020.101767"
+ },
+ {
+  "doi": "10.1016/j.jtherbio.2019.05.017",
+  "address": "https://api.crossref.org/works/10.1016/j.jtherbio.2019.05.017"
+ },
+ {
+  "doi": "10.1016/j.nbd.2018.10.002",
+  "address": "https://api.crossref.org/works/10.1016/j.nbd.2018.10.002"
+ },
+ {
+  "doi": "10.1016/j.nbd.2024.106403",
+  "address": "https://api.crossref.org/works/10.1016/j.nbd.2024.106403"
+ },
+ {
+  "doi": "10.1016/j.neubiorev.2013.04.011",
+  "address": "https://api.crossref.org/works/10.1016/j.neubiorev.2013.04.011"
+ },
+ {
+  "doi": "10.1016/j.neuint.2003.12.002",
+  "address": "https://api.crossref.org/works/10.1016/j.neuint.2003.12.002"
+ },
+ {
+  "doi": "10.1016/j.neuint.2010.06.001",
+  "address": "https://api.crossref.org/works/10.1016/j.neuint.2010.06.001"
+ },
+ {
+  "doi": "10.1016/j.neuron.2010.09.014",
+  "address": "https://api.crossref.org/works/10.1016/j.neuron.2010.09.014"
+ },
+ {
+  "doi": "10.1016/j.neuron.2013.07.043",
+  "address": "https://api.crossref.org/works/10.1016/j.neuron.2013.07.043"
+ },
+ {
+  "doi": "10.1016/j.neuron.2015.06.003",
+  "address": "https://api.crossref.org/works/10.1016/j.neuron.2015.06.003"
+ },
+ {
+  "doi": "10.1016/j.neuron.2015.09.043",
+  "address": "https://api.crossref.org/works/10.1016/j.neuron.2015.09.043"
+ },
+ {
+  "doi": "10.1016/j.neuron.2015.11.025",
+  "address": "https://api.crossref.org/works/10.1016/j.neuron.2015.11.025"
+ },
+ {
+  "doi": "10.1016/j.neuropharm.2019.03.034",
+  "address": "https://api.crossref.org/works/10.1016/j.neuropharm.2019.03.034"
+ },
+ {
+  "doi": "10.1016/j.patter.2023.100804",
+  "address": "https://api.crossref.org/works/10.1016/j.patter.2023.100804"
+ },
+ {
+  "doi": "10.1016/j.pharmthera.2009.03.002",
+  "address": "https://api.crossref.org/works/10.1016/j.pharmthera.2009.03.002"
+ },
+ {
+  "doi": "10.1016/j.pharmthera.2011.03.008",
+  "address": "https://api.crossref.org/works/10.1016/j.pharmthera.2011.03.008"
+ },
+ {
+  "doi": "10.1016/j.tins.2019.09.003",
+  "address": "https://api.crossref.org/works/10.1016/j.tins.2019.09.003"
+ },
+ {
+  "doi": "10.1016/j.tiv.2025.106036",
+  "address": "https://api.crossref.org/works/10.1016/j.tiv.2025.106036"
+ },
+ {
+  "doi": "10.1016/j.xphs.2017.09.005",
+  "address": "https://api.crossref.org/works/10.1016/j.xphs.2017.09.005"
+ },
+ {
+  "doi": "10.1016/j.xphs.2019.08.004",
+  "address": "https://api.crossref.org/works/10.1016/j.xphs.2019.08.004"
+ },
+ {
+  "doi": "10.1016/j.ymben.2008.07.004",
+  "address": "https://api.crossref.org/works/10.1016/j.ymben.2008.07.004"
+ },
+ {
+  "doi": "10.1016/j.ymben.2025.12.003",
+  "address": "https://api.crossref.org/works/10.1016/j.ymben.2025.12.003"
+ },
+ {
+  "doi": "10.1016/s0006-3495(93)81489-9",
+  "address": "https://api.crossref.org/works/10.1016/s0006-3495%2893%2981489-9"
+ },
+ {
+  "doi": "10.1016/s0006-8993(98)00005-5",
+  "address": "https://api.crossref.org/works/10.1016/s0006-8993%2898%2900005-5"
+ },
+ {
+  "doi": "10.1016/s0006-8993(99)01387-6",
+  "address": "https://api.crossref.org/works/10.1016/s0006-8993%2899%2901387-6"
+ },
+ {
+  "doi": "10.1016/s0014-5793(97)01159-9",
+  "address": "https://api.crossref.org/works/10.1016/s0014-5793%2897%2901159-9"
+ },
+ {
+  "doi": "10.1016/s0021-9258(17)38029-8",
+  "address": "https://api.crossref.org/works/10.1016/s0021-9258%2817%2938029-8"
+ },
+ {
+  "doi": "10.1016/s0021-9258(17)39047-6",
+  "address": "https://api.crossref.org/works/10.1016/s0021-9258%2817%2939047-6"
+ },
+ {
+  "doi": "10.1016/s0021-9258(17)41792-3",
+  "address": "https://api.crossref.org/works/10.1016/s0021-9258%2817%2941792-3"
+ },
+ {
+  "doi": "10.1016/s0021-9258(17)45404-4",
+  "address": "https://api.crossref.org/works/10.1016/s0021-9258%2817%2945404-4"
+ },
+ {
+  "doi": "10.1016/s0021-9258(17)46227-2",
+  "address": "https://api.crossref.org/works/10.1016/s0021-9258%2817%2946227-2"
+ },
+ {
+  "doi": "10.1016/s0021-9258(18)50106-x",
+  "address": "https://api.crossref.org/works/10.1016/s0021-9258%2818%2950106-x"
+ },
+ {
+  "doi": "10.1016/s0021-9258(18)51471-x",
+  "address": "https://api.crossref.org/works/10.1016/s0021-9258%2818%2951471-x"
+ },
+ {
+  "doi": "10.1016/s0021-9258(18)54106-5",
+  "address": "https://api.crossref.org/works/10.1016/s0021-9258%2818%2954106-5"
+ },
+ {
+  "doi": "10.1016/s0021-9258(19)49496-9",
+  "address": "https://api.crossref.org/works/10.1016/s0021-9258%2819%2949496-9"
+ },
+ {
+  "doi": "10.1016/s0021-9258(19)68584-4",
+  "address": "https://api.crossref.org/works/10.1016/s0021-9258%2819%2968584-4"
+ },
+ {
+  "doi": "10.1016/s0022-2275(20)32504-9",
+  "address": "https://api.crossref.org/works/10.1016/s0022-2275%2820%2932504-9"
+ },
+ {
+  "doi": "10.1016/s0022-2836(02)01281-0",
+  "address": "https://api.crossref.org/works/10.1016/s0022-2836%2802%2901281-0"
+ },
+ {
+  "doi": "10.1016/s0022-3565(24)38914-1",
+  "address": "https://api.crossref.org/works/10.1016/s0022-3565%2824%2938914-1"
+ },
+ {
+  "doi": "10.1016/s0026-895x(25)09084-4",
+  "address": "https://api.crossref.org/works/10.1016/s0026-895x%2825%2909084-4"
+ },
+ {
+  "doi": "10.1016/s0026-895x(25)09152-7",
+  "address": "https://api.crossref.org/works/10.1016/s0026-895x%2825%2909152-7"
+ },
+ {
+  "doi": "10.1016/s0026-895x(25)09722-6",
+  "address": "https://api.crossref.org/works/10.1016/s0026-895x%2825%2909722-6"
+ },
+ {
+  "doi": "10.1016/s0031-6865(99)00043-6",
+  "address": "https://api.crossref.org/works/10.1016/s0031-6865%2899%2900043-6"
+ },
+ {
+  "doi": "10.1016/s0031-6997(24)01328-0",
+  "address": "https://api.crossref.org/works/10.1016/s0031-6997%2824%2901328-0"
+ },
+ {
+  "doi": "10.1016/s0092-8674(02)00719-5",
+  "address": "https://api.crossref.org/works/10.1016/s0092-8674%2802%2900719-5"
+ },
+ {
+  "doi": "10.1016/s0140-6736(19)31135-3",
+  "address": "https://api.crossref.org/works/10.1016/s0140-6736%2819%2931135-3"
+ },
+ {
+  "doi": "10.1016/s0140-6736(25)01578-8",
+  "address": "https://api.crossref.org/works/10.1016/s0140-6736%2825%2901578-8"
+ },
+ {
+  "doi": "10.1016/s0166-2236(98)01261-2",
+  "address": "https://api.crossref.org/works/10.1016/s0166-2236%2898%2901261-2"
+ },
+ {
+  "doi": "10.1016/s0167-4889(03)00101-0",
+  "address": "https://api.crossref.org/works/10.1016/s0167-4889%2803%2900101-0"
+ },
+ {
+  "doi": "10.1016/s0169-328x(03)00090-1",
+  "address": "https://api.crossref.org/works/10.1016/s0169-328x%2803%2900090-1"
+ },
+ {
+  "doi": "10.1016/s0197-0186(00)00121-2",
+  "address": "https://api.crossref.org/works/10.1016/s0197-0186%2800%2900121-2"
+ },
+ {
+  "doi": "10.1016/s0361-9230(99)00276-2",
+  "address": "https://api.crossref.org/works/10.1016/s0361-9230%2899%2900276-2"
+ },
+ {
+  "doi": "10.1016/s0896-6273(03)00200-9",
+  "address": "https://api.crossref.org/works/10.1016/s0896-6273%2803%2900200-9"
+ },
+ {
+  "doi": "10.1016/s0896-6273(03)00837-7",
+  "address": "https://api.crossref.org/works/10.1016/s0896-6273%2803%2900837-7"
+ },
+ {
+  "doi": "10.1016/s0898-6568(01)00132-2",
+  "address": "https://api.crossref.org/works/10.1016/s0898-6568%2801%2900132-2"
+ },
+ {
+  "doi": "10.1016/s0939-6411(99)00008-9",
+  "address": "https://api.crossref.org/works/10.1016/s0939-6411%2899%2900008-9"
+ },
+ {
+  "doi": "10.1016/s0960-9822(03)00431-7",
+  "address": "https://api.crossref.org/works/10.1016/s0960-9822%2803%2900431-7"
+ },
+ {
+  "doi": "10.1016/s2215-0366(19)30216-0",
+  "address": "https://api.crossref.org/works/10.1016/s2215-0366%2819%2930216-0"
+ },
+ {
+  "doi": "10.1017/9781108966351",
+  "address": "https://api.crossref.org/works/10.1017/9781108966351"
+ },
+ {
+  "doi": "10.1021/acs.biochem.2c00358",
+  "address": "https://api.crossref.org/works/10.1021/acs.biochem.2c00358"
+ },
+ {
+  "doi": "10.1021/acs.chemrestox.4c00347",
+  "address": "https://api.crossref.org/works/10.1021/acs.chemrestox.4c00347"
+ },
+ {
+  "doi": "10.1021/acs.jcim.2c00852",
+  "address": "https://api.crossref.org/works/10.1021/acs.jcim.2c00852"
+ },
+ {
+  "doi": "10.1021/acs.jcim.4c00049",
+  "address": "https://api.crossref.org/works/10.1021/acs.jcim.4c00049"
+ },
+ {
+  "doi": "10.1021/acs.jcim.4c02291",
+  "address": "https://api.crossref.org/works/10.1021/acs.jcim.4c02291"
+ },
+ {
+  "doi": "10.1021/acs.jcim.5c00526",
+  "address": "https://api.crossref.org/works/10.1021/acs.jcim.5c00526"
+ },
+ {
+  "doi": "10.1021/acs.jcim.5c00590",
+  "address": "https://api.crossref.org/works/10.1021/acs.jcim.5c00590"
+ },
+ {
+  "doi": "10.1021/acs.jcim.6b00229",
+  "address": "https://api.crossref.org/works/10.1021/acs.jcim.6b00229"
+ },
+ {
+  "doi": "10.1021/acs.jcim.6b00291",
+  "address": "https://api.crossref.org/works/10.1021/acs.jcim.6b00291"
+ },
+ {
+  "doi": "10.1021/acs.jcim.6c01018",
+  "address": "https://api.crossref.org/works/10.1021/acs.jcim.6c01018"
+ },
+ {
+  "doi": "10.1021/acs.jcim.6c01482",
+  "address": "https://api.crossref.org/works/10.1021/acs.jcim.6c01482"
+ },
+ {
+  "doi": "10.1021/acs.jcim.7b00403",
+  "address": "https://api.crossref.org/works/10.1021/acs.jcim.7b00403"
+ },
+ {
+  "doi": "10.1021/acs.jcim.9b00415",
+  "address": "https://api.crossref.org/works/10.1021/acs.jcim.9b00415"
+ },
+ {
+  "doi": "10.1021/acs.molpharmaceut.0c00178",
+  "address": "https://api.crossref.org/works/10.1021/acs.molpharmaceut.0c00178"
+ },
+ {
+  "doi": "10.1021/acs.molpharmaceut.3c00812",
+  "address": "https://api.crossref.org/works/10.1021/acs.molpharmaceut.3c00812"
+ },
+ {
+  "doi": "10.1021/acs.molpharmaceut.8b00785",
+  "address": "https://api.crossref.org/works/10.1021/acs.molpharmaceut.8b00785"
+ },
+ {
+  "doi": "10.1021/acschembio.1c00138",
+  "address": "https://api.crossref.org/works/10.1021/acschembio.1c00138"
+ },
+ {
+  "doi": "10.1021/acssynbio.4c00465",
+  "address": "https://api.crossref.org/works/10.1021/acssynbio.4c00465"
+ },
+ {
+  "doi": "10.1021/acssynbio.5c00679",
+  "address": "https://api.crossref.org/works/10.1021/acssynbio.5c00679"
+ },
+ {
+  "doi": "10.1021/bi010191y",
+  "address": "https://api.crossref.org/works/10.1021/bi010191y"
+ },
+ {
+  "doi": "10.1021/bi2002289",
+  "address": "https://api.crossref.org/works/10.1021/bi2002289"
+ },
+ {
+  "doi": "10.1021/bi7017464",
+  "address": "https://api.crossref.org/works/10.1021/bi7017464"
+ },
+ {
+  "doi": "10.1021/bi981512h",
+  "address": "https://api.crossref.org/works/10.1021/bi981512h"
+ },
+ {
+  "doi": "10.1021/ci049782w",
+  "address": "https://api.crossref.org/works/10.1021/ci049782w"
+ },
+ {
+  "doi": "10.1021/ci300004n",
+  "address": "https://api.crossref.org/works/10.1021/ci300004n"
+ },
+ {
+  "doi": "10.1021/ci300338w",
+  "address": "https://api.crossref.org/works/10.1021/ci300338w"
+ },
+ {
+  "doi": "10.1021/ci400084k",
+  "address": "https://api.crossref.org/works/10.1021/ci400084k"
+ },
+ {
+  "doi": "10.1021/cr400695p",
+  "address": "https://api.crossref.org/works/10.1021/cr400695p"
+ },
+ {
+  "doi": "10.1021/jm070375w",
+  "address": "https://api.crossref.org/works/10.1021/jm070375w"
+ },
+ {
+  "doi": "10.1021/jm300131x",
+  "address": "https://api.crossref.org/works/10.1021/jm300131x"
+ },
+ {
+  "doi": "10.1021/jm401963n",
+  "address": "https://api.crossref.org/works/10.1021/jm401963n"
+ },
+ {
+  "doi": "10.1021/jm901036q",
+  "address": "https://api.crossref.org/works/10.1021/jm901036q"
+ },
+ {
+  "doi": "10.1038/16697",
+  "address": "https://api.crossref.org/works/10.1038/16697"
+ },
+ {
+  "doi": "10.1038/16941",
+  "address": "https://api.crossref.org/works/10.1038/16941"
+ },
+ {
+  "doi": "10.1038/254109a0",
+  "address": "https://api.crossref.org/works/10.1038/254109a0"
+ },
+ {
+  "doi": "10.1038/31255",
+  "address": "https://api.crossref.org/works/10.1038/31255"
+ },
+ {
+  "doi": "10.1038/356159a0",
+  "address": "https://api.crossref.org/works/10.1038/356159a0"
+ },
+ {
+  "doi": "10.1038/386173a0",
+  "address": "https://api.crossref.org/works/10.1038/386173a0"
+ },
+ {
+  "doi": "10.1038/clpt.1980.179",
+  "address": "https://api.crossref.org/works/10.1038/clpt.1980.179"
+ },
+ {
+  "doi": "10.1038/clpt.1980.201",
+  "address": "https://api.crossref.org/works/10.1038/clpt.1980.201"
+ },
+ {
+  "doi": "10.1038/clpt.1981.215",
+  "address": "https://api.crossref.org/works/10.1038/clpt.1981.215"
+ },
+ {
+  "doi": "10.1038/clpt.1982.105",
+  "address": "https://api.crossref.org/works/10.1038/clpt.1982.105"
+ },
+ {
+  "doi": "10.1038/jcbfm.1986.76",
+  "address": "https://api.crossref.org/works/10.1038/jcbfm.1986.76"
+ },
+ {
+  "doi": "10.1038/jcbfm.2009.200",
+  "address": "https://api.crossref.org/works/10.1038/jcbfm.2009.200"
+ },
+ {
+  "doi": "10.1038/mp.2015.53",
+  "address": "https://api.crossref.org/works/10.1038/mp.2015.53"
+ },
+ {
+  "doi": "10.1038/nature05122",
+  "address": "https://api.crossref.org/works/10.1038/nature05122"
+ },
+ {
+  "doi": "10.1038/nature13302",
+  "address": "https://api.crossref.org/works/10.1038/nature13302"
+ },
+ {
+  "doi": "10.1038/nature13909",
+  "address": "https://api.crossref.org/works/10.1038/nature13909"
+ },
+ {
+  "doi": "10.1038/nature25182",
+  "address": "https://api.crossref.org/works/10.1038/nature25182"
+ },
+ {
+  "doi": "10.1038/nchembio1207-739",
+  "address": "https://api.crossref.org/works/10.1038/nchembio1207-739"
+ },
+ {
+  "doi": "10.1038/ncomms3510",
+  "address": "https://api.crossref.org/works/10.1038/ncomms3510"
+ },
+ {
+  "doi": "10.1038/nmeth.3885",
+  "address": "https://api.crossref.org/works/10.1038/nmeth.3885"
+ },
+ {
+  "doi": "10.1038/npp.2013.326",
+  "address": "https://api.crossref.org/works/10.1038/npp.2013.326"
+ },
+ {
+  "doi": "10.1038/nrd.2016.230",
+  "address": "https://api.crossref.org/works/10.1038/nrd.2016.230"
+ },
+ {
+  "doi": "10.1038/nrd.2018.14",
+  "address": "https://api.crossref.org/works/10.1038/nrd.2018.14"
+ },
+ {
+  "doi": "10.1038/nrm2820",
+  "address": "https://api.crossref.org/works/10.1038/nrm2820"
+ },
+ {
+  "doi": "10.1038/nrn1625",
+  "address": "https://api.crossref.org/works/10.1038/nrn1625"
+ },
+ {
+  "doi": "10.1038/nrn920",
+  "address": "https://api.crossref.org/works/10.1038/nrn920"
+ },
+ {
+  "doi": "10.1038/s12276-019-0325-0",
+  "address": "https://api.crossref.org/works/10.1038/s12276-019-0325-0"
+ },
+ {
+  "doi": "10.1038/s41386-019-0523-4",
+  "address": "https://api.crossref.org/works/10.1038/s41386-019-0523-4"
+ },
+ {
+  "doi": "10.1038/s41398-022-02285-2",
+  "address": "https://api.crossref.org/works/10.1038/s41398-022-02285-2"
+ },
+ {
+  "doi": "10.1038/s41418-023-01128-x",
+  "address": "https://api.crossref.org/works/10.1038/s41418-023-01128-x"
+ },
+ {
+  "doi": "10.1038/s41419-022-05131-x",
+  "address": "https://api.crossref.org/works/10.1038/s41419-022-05131-x"
+ },
+ {
+  "doi": "10.1038/s41420-024-02183-0",
+  "address": "https://api.crossref.org/works/10.1038/s41420-024-02183-0"
+ },
+ {
+  "doi": "10.1038/s41421-022-00392-4",
+  "address": "https://api.crossref.org/works/10.1038/s41421-022-00392-4"
+ },
+ {
+  "doi": "10.1038/s41467-018-05261-x",
+  "address": "https://api.crossref.org/works/10.1038/s41467-018-05261-x"
+ },
+ {
+  "doi": "10.1038/s41467-019-09407-3",
+  "address": "https://api.crossref.org/works/10.1038/s41467-019-09407-3"
+ },
+ {
+  "doi": "10.1038/s41467-022-28984-4",
+  "address": "https://api.crossref.org/works/10.1038/s41467-022-28984-4"
+ },
+ {
+  "doi": "10.1038/s41467-022-30403-7",
+  "address": "https://api.crossref.org/works/10.1038/s41467-022-30403-7"
+ },
+ {
+  "doi": "10.1038/s41467-023-39301-y",
+  "address": "https://api.crossref.org/works/10.1038/s41467-023-39301-y"
+ },
+ {
+  "doi": "10.1038/s41467-024-52533-w",
+  "address": "https://api.crossref.org/works/10.1038/s41467-024-52533-w"
+ },
+ {
+  "doi": "10.1038/s41467-024-53074-y",
+  "address": "https://api.crossref.org/works/10.1038/s41467-024-53074-y"
+ },
+ {
+  "doi": "10.1038/s41467-025-58606-8",
+  "address": "https://api.crossref.org/works/10.1038/s41467-025-58606-8"
+ },
+ {
+  "doi": "10.1038/s41537-021-00168-x",
+  "address": "https://api.crossref.org/works/10.1038/s41537-021-00168-x"
+ },
+ {
+  "doi": "10.1038/s41551-025-01598-z",
+  "address": "https://api.crossref.org/works/10.1038/s41551-025-01598-z"
+ },
+ {
+  "doi": "10.1038/s41586-020-2188-x",
+  "address": "https://api.crossref.org/works/10.1038/s41586-020-2188-x"
+ },
+ {
+  "doi": "10.1038/s41586-020-2267-z",
+  "address": "https://api.crossref.org/works/10.1038/s41586-020-2267-z"
+ },
+ {
+  "doi": "10.1038/s41588-018-0268-8",
+  "address": "https://api.crossref.org/works/10.1038/s41588-018-0268-8"
+ },
+ {
+  "doi": "10.1038/s41589-019-0449-5",
+  "address": "https://api.crossref.org/works/10.1038/s41589-019-0449-5"
+ },
+ {
+  "doi": "10.1038/s41593-017-0011-2",
+  "address": "https://api.crossref.org/works/10.1038/s41593-017-0011-2"
+ },
+ {
+  "doi": "10.1038/s41594-024-01263-0",
+  "address": "https://api.crossref.org/works/10.1038/s41594-024-01263-0"
+ },
+ {
+  "doi": "10.1038/s41598-018-19333-x",
+  "address": "https://api.crossref.org/works/10.1038/s41598-018-19333-x"
+ },
+ {
+  "doi": "10.1038/s41598-019-41828-4",
+  "address": "https://api.crossref.org/works/10.1038/s41598-019-41828-4"
+ },
+ {
+  "doi": "10.1038/s41598-019-47883-1",
+  "address": "https://api.crossref.org/works/10.1038/s41598-019-47883-1"
+ },
+ {
+  "doi": "10.1038/s41598-020-60262-5",
+  "address": "https://api.crossref.org/works/10.1038/s41598-020-60262-5"
+ },
+ {
+  "doi": "10.1038/s41598-020-62344-w",
+  "address": "https://api.crossref.org/works/10.1038/s41598-020-62344-w"
+ },
+ {
+  "doi": "10.1038/s41598-026-62819-2",
+  "address": "https://api.crossref.org/works/10.1038/s41598-026-62819-2"
+ },
+ {
+  "doi": "10.1038/s42003-024-06880-5",
+  "address": "https://api.crossref.org/works/10.1038/s42003-024-06880-5"
+ },
+ {
+  "doi": "10.1038/s42256-025-01026-6",
+  "address": "https://api.crossref.org/works/10.1038/s42256-025-01026-6"
+ },
+ {
+  "doi": "10.1038/sj.bjp.0706283",
+  "address": "https://api.crossref.org/works/10.1038/sj.bjp.0706283"
+ },
+ {
+  "doi": "10.1038/sj.npp.1300386",
+  "address": "https://api.crossref.org/works/10.1038/sj.npp.1300386"
+ },
+ {
+  "doi": "10.1038/srep00894",
+  "address": "https://api.crossref.org/works/10.1038/srep00894"
+ },
+ {
+  "doi": "10.1038/srep03105",
+  "address": "https://api.crossref.org/works/10.1038/srep03105"
+ },
+ {
+  "doi": "10.1042/bj1510677",
+  "address": "https://api.crossref.org/works/10.1042/bj1510677"
+ },
+ {
+  "doi": "10.1042/bj1550061",
+  "address": "https://api.crossref.org/works/10.1042/bj1550061"
+ },
+ {
+  "doi": "10.1042/bj1980113",
+  "address": "https://api.crossref.org/works/10.1042/bj1980113"
+ },
+ {
+  "doi": "10.1042/bj20020841",
+  "address": "https://api.crossref.org/works/10.1042/bj20020841"
+ },
+ {
+  "doi": "10.1042/bj20051391",
+  "address": "https://api.crossref.org/works/10.1042/bj20051391"
+ },
+ {
+  "doi": "10.1042/bj20141358",
+  "address": "https://api.crossref.org/works/10.1042/bj20141358"
+ },
+ {
+  "doi": "10.1042/bj2210897",
+  "address": "https://api.crossref.org/works/10.1042/bj2210897"
+ },
+ {
+  "doi": "10.1042/bj2690697",
+  "address": "https://api.crossref.org/works/10.1042/bj2690697"
+ },
+ {
+  "doi": "10.1042/bj2860313",
+  "address": "https://api.crossref.org/works/10.1042/bj2860313"
+ },
+ {
+  "doi": "10.1042/bsr20190558",
+  "address": "https://api.crossref.org/works/10.1042/bsr20190558"
+ },
+ {
+  "doi": "10.1046/j.1460-9568.2003.02942.x",
+  "address": "https://api.crossref.org/works/10.1046/j.1460-9568.2003.02942.x"
+ },
+ {
+  "doi": "10.1046/j.1471-4159.1998.70062620.x",
+  "address": "https://api.crossref.org/works/10.1046/j.1471-4159.1998.70062620.x"
+ },
+ {
+  "doi": "10.1046/j.1471-4159.1998.71041525.x",
+  "address": "https://api.crossref.org/works/10.1046/j.1471-4159.1998.71041525.x"
+ },
+ {
+  "doi": "10.1046/j.1471-4159.1999.0720405.x",
+  "address": "https://api.crossref.org/works/10.1046/j.1471-4159.1999.0720405.x"
+ },
+ {
+  "doi": "10.1055/a-2860-7861",
+  "address": "https://api.crossref.org/works/10.1055/a-2860-7861"
+ },
+ {
+  "doi": "10.1055/s-0043-116492",
+  "address": "https://api.crossref.org/works/10.1055/s-0043-116492"
+ },
+ {
+  "doi": "10.1073/pnas.0631825100",
+  "address": "https://api.crossref.org/works/10.1073/pnas.0631825100"
+ },
+ {
+  "doi": "10.1073/pnas.1004702107",
+  "address": "https://api.crossref.org/works/10.1073/pnas.1004702107"
+ },
+ {
+  "doi": "10.1073/pnas.1419699112",
+  "address": "https://api.crossref.org/works/10.1073/pnas.1419699112"
+ },
+ {
+  "doi": "10.1073/pnas.1808191115",
+  "address": "https://api.crossref.org/works/10.1073/pnas.1808191115"
+ },
+ {
+  "doi": "10.1073/pnas.1809098115",
+  "address": "https://api.crossref.org/works/10.1073/pnas.1809098115"
+ },
+ {
+  "doi": "10.1073/pnas.2216231120",
+  "address": "https://api.crossref.org/works/10.1073/pnas.2216231120"
+ },
+ {
+  "doi": "10.1073/pnas.2435457100",
+  "address": "https://api.crossref.org/works/10.1073/pnas.2435457100"
+ },
+ {
+  "doi": "10.1073/pnas.2511783122",
+  "address": "https://api.crossref.org/works/10.1073/pnas.2511783122"
+ },
+ {
+  "doi": "10.1073/pnas.78.11.6840",
+  "address": "https://api.crossref.org/works/10.1073/pnas.78.11.6840"
+ },
+ {
+  "doi": "10.1073/pnas.83.13.4789",
+  "address": "https://api.crossref.org/works/10.1073/pnas.83.13.4789"
+ },
+ {
+  "doi": "10.1073/pnas.88.22.10178",
+  "address": "https://api.crossref.org/works/10.1073/pnas.88.22.10178"
+ },
+ {
+  "doi": "10.1073/pnas.88.5.1913",
+  "address": "https://api.crossref.org/works/10.1073/pnas.88.5.1913"
+ },
+ {
+  "doi": "10.1074/jbc.270.9.4361",
+  "address": "https://api.crossref.org/works/10.1074/jbc.270.9.4361"
+ },
+ {
+  "doi": "10.1074/jbc.271.43.27161",
+  "address": "https://api.crossref.org/works/10.1074/jbc.271.43.27161"
+ },
+ {
+  "doi": "10.1074/jbc.272.35.22259",
+  "address": "https://api.crossref.org/works/10.1074/jbc.272.35.22259"
+ },
+ {
+  "doi": "10.1074/jbc.272.43.27230",
+  "address": "https://api.crossref.org/works/10.1074/jbc.272.43.27230"
+ },
+ {
+  "doi": "10.1074/jbc.272.8.5040",
+  "address": "https://api.crossref.org/works/10.1074/jbc.272.8.5040"
+ },
+ {
+  "doi": "10.1074/jbc.273.4.2273",
+  "address": "https://api.crossref.org/works/10.1074/jbc.273.4.2273"
+ },
+ {
+  "doi": "10.1074/jbc.273.43.27772",
+  "address": "https://api.crossref.org/works/10.1074/jbc.273.43.27772"
+ },
+ {
+  "doi": "10.1074/jbc.273.5.2738",
+  "address": "https://api.crossref.org/works/10.1074/jbc.273.5.2738"
+ },
+ {
+  "doi": "10.1074/jbc.274.21.14875",
+  "address": "https://api.crossref.org/works/10.1074/jbc.274.21.14875"
+ },
+ {
+  "doi": "10.1074/jbc.274.24.16709",
+  "address": "https://api.crossref.org/works/10.1074/jbc.274.24.16709"
+ },
+ {
+  "doi": "10.1074/jbc.274.43.31087",
+  "address": "https://api.crossref.org/works/10.1074/jbc.274.43.31087"
+ },
+ {
+  "doi": "10.1074/jbc.275.12.8959",
+  "address": "https://api.crossref.org/works/10.1074/jbc.275.12.8959"
+ },
+ {
+  "doi": "10.1074/jbc.m001535200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m001535200"
+ },
+ {
+  "doi": "10.1074/jbc.m100320200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m100320200"
+ },
+ {
+  "doi": "10.1074/jbc.m104231200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m104231200"
+ },
+ {
+  "doi": "10.1074/jbc.m106774200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m106774200"
+ },
+ {
+  "doi": "10.1074/jbc.m109.062414",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m109.062414"
+ },
+ {
+  "doi": "10.1074/jbc.m109.077925",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m109.077925"
+ },
+ {
+  "doi": "10.1074/jbc.m111.252502",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m111.252502"
+ },
+ {
+  "doi": "10.1074/jbc.m112.354522",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m112.354522"
+ },
+ {
+  "doi": "10.1074/jbc.m112.374629",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m112.374629"
+ },
+ {
+  "doi": "10.1074/jbc.m112.397828",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m112.397828"
+ },
+ {
+  "doi": "10.1074/jbc.m112.410357",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m112.410357"
+ },
+ {
+  "doi": "10.1074/jbc.m113.545301",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m113.545301"
+ },
+ {
+  "doi": "10.1074/jbc.m114.619072",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m114.619072"
+ },
+ {
+  "doi": "10.1074/jbc.m209473200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m209473200"
+ },
+ {
+  "doi": "10.1074/jbc.m211051200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m211051200"
+ },
+ {
+  "doi": "10.1074/jbc.m404278200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m404278200"
+ },
+ {
+  "doi": "10.1074/jbc.m410041200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m410041200"
+ },
+ {
+  "doi": "10.1074/jbc.m501026200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m501026200"
+ },
+ {
+  "doi": "10.1074/jbc.m506181200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m506181200"
+ },
+ {
+  "doi": "10.1074/jbc.m511045200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m511045200"
+ },
+ {
+  "doi": "10.1074/jbc.m607522200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m607522200"
+ },
+ {
+  "doi": "10.1074/jbc.m609695200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m609695200"
+ },
+ {
+  "doi": "10.1074/jbc.m705146200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m705146200"
+ },
+ {
+  "doi": "10.1074/jbc.m803281200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m803281200"
+ },
+ {
+  "doi": "10.1074/jbc.m803531200",
+  "address": "https://api.crossref.org/works/10.1074/jbc.m803531200"
+ },
+ {
+  "doi": "10.1074/jbc.ra118.003647",
+  "address": "https://api.crossref.org/works/10.1074/jbc.ra118.003647"
+ },
+ {
+  "doi": "10.1080/00498250802499459",
+  "address": "https://api.crossref.org/works/10.1080/00498250802499459"
+ },
+ {
+  "doi": "10.1080/00498254.2021.1964044",
+  "address": "https://api.crossref.org/works/10.1080/00498254.2021.1964044"
+ },
+ {
+  "doi": "10.1080/09286586.2021.1921226",
+  "address": "https://api.crossref.org/works/10.1080/09286586.2021.1921226"
+ },
+ {
+  "doi": "10.1080/10408444.2019.1692191",
+  "address": "https://api.crossref.org/works/10.1080/10408444.2019.1692191"
+ },
+ {
+  "doi": "10.1080/1062936x.2019.1665580",
+  "address": "https://api.crossref.org/works/10.1080/1062936x.2019.1665580"
+ },
+ {
+  "doi": "10.1080/1062936x.2022.2149619",
+  "address": "https://api.crossref.org/works/10.1080/1062936x.2022.2149619"
+ },
+ {
+  "doi": "10.1080/10717544.2025.2585612",
+  "address": "https://api.crossref.org/works/10.1080/10717544.2025.2585612"
+ },
+ {
+  "doi": "10.1083/jcb.201601004",
+  "address": "https://api.crossref.org/works/10.1083/jcb.201601004"
+ },
+ {
+  "doi": "10.1085/jgp.100.5.749",
+  "address": "https://api.crossref.org/works/10.1085/jgp.100.5.749"
+ },
+ {
+  "doi": "10.1085/jgp.105.6.701",
+  "address": "https://api.crossref.org/works/10.1085/jgp.105.6.701"
+ },
+ {
+  "doi": "10.1085/jgp.201812297",
+  "address": "https://api.crossref.org/works/10.1085/jgp.201812297"
+ },
+ {
+  "doi": "10.1085/jgp.59.6.637",
+  "address": "https://api.crossref.org/works/10.1085/jgp.59.6.637"
+ },
+ {
+  "doi": "10.1085/jgp.75.5.493",
+  "address": "https://api.crossref.org/works/10.1085/jgp.75.5.493"
+ },
+ {
+  "doi": "10.1085/jgp.96.6.1177",
+  "address": "https://api.crossref.org/works/10.1085/jgp.96.6.1177"
+ },
+ {
+  "doi": "10.1093/aje/kww107",
+  "address": "https://api.crossref.org/works/10.1093/aje/kww107"
+ },
+ {
+  "doi": "10.1093/bib/bbab066",
+  "address": "https://api.crossref.org/works/10.1093/bib/bbab066"
+ },
+ {
+  "doi": "10.1093/bib/bbae076",
+  "address": "https://api.crossref.org/works/10.1093/bib/bbae076"
+ },
+ {
+  "doi": "10.1093/bib/bbaf114",
+  "address": "https://api.crossref.org/works/10.1093/bib/bbaf114"
+ },
+ {
+  "doi": "10.1093/bib/bbag537",
+  "address": "https://api.crossref.org/works/10.1093/bib/bbag537"
+ },
+ {
+  "doi": "10.1093/bib/bbag543",
+  "address": "https://api.crossref.org/works/10.1093/bib/bbag543"
+ },
+ {
+  "doi": "10.1093/bib/bbu010",
+  "address": "https://api.crossref.org/works/10.1093/bib/bbu010"
+ },
+ {
+  "doi": "10.1093/bioadv/vbaf187",
+  "address": "https://api.crossref.org/works/10.1093/bioadv/vbaf187"
+ },
+ {
+  "doi": "10.1093/bioinformatics/btad345",
+  "address": "https://api.crossref.org/works/10.1093/bioinformatics/btad345"
+ },
+ {
+  "doi": "10.1093/bioinformatics/btag510",
+  "address": "https://api.crossref.org/works/10.1093/bioinformatics/btag510"
+ },
+ {
+  "doi": "10.1093/bioinformatics/btp358",
+  "address": "https://api.crossref.org/works/10.1093/bioinformatics/btp358"
+ },
+ {
+  "doi": "10.1093/bioinformatics/btq037",
+  "address": "https://api.crossref.org/works/10.1093/bioinformatics/btq037"
+ },
+ {
+  "doi": "10.1093/bioinformatics/btt471",
+  "address": "https://api.crossref.org/works/10.1093/bioinformatics/btt471"
+ },
+ {
+  "doi": "10.1093/bioinformatics/bty035",
+  "address": "https://api.crossref.org/works/10.1093/bioinformatics/bty035"
+ },
+ {
+  "doi": "10.1093/bioinformatics/bty613",
+  "address": "https://api.crossref.org/works/10.1093/bioinformatics/bty613"
+ },
+ {
+  "doi": "10.1093/biostatistics/1.3.247",
+  "address": "https://api.crossref.org/works/10.1093/biostatistics/1.3.247"
+ },
+ {
+  "doi": "10.1093/brain/awab467",
+  "address": "https://api.crossref.org/works/10.1093/brain/awab467"
+ },
+ {
+  "doi": "10.1093/brain/awq071",
+  "address": "https://api.crossref.org/works/10.1093/brain/awq071"
+ },
+ {
+  "doi": "10.1093/braincomms/fcaf201",
+  "address": "https://api.crossref.org/works/10.1093/braincomms/fcaf201"
+ },
+ {
+  "doi": "10.1093/emboj/17.18.5298",
+  "address": "https://api.crossref.org/works/10.1093/emboj/17.18.5298"
+ },
+ {
+  "doi": "10.1093/emboj/21.4.580",
+  "address": "https://api.crossref.org/works/10.1093/emboj/21.4.580"
+ },
+ {
+  "doi": "10.1093/gigascience/gix019",
+  "address": "https://api.crossref.org/works/10.1093/gigascience/gix019"
+ },
+ {
+  "doi": "10.1093/jmcb/mjt024",
+  "address": "https://api.crossref.org/works/10.1093/jmcb/mjt024"
+ },
+ {
+  "doi": "10.1093/nar/gkaa1100",
+  "address": "https://api.crossref.org/works/10.1093/nar/gkaa1100"
+ },
+ {
+  "doi": "10.1093/nar/gkaf1237",
+  "address": "https://api.crossref.org/works/10.1093/nar/gkaf1237"
+ },
+ {
+  "doi": "10.1093/nar/gkr567",
+  "address": "https://api.crossref.org/works/10.1093/nar/gkr567"
+ },
+ {
+  "doi": "10.1093/nar/gkr638",
+  "address": "https://api.crossref.org/works/10.1093/nar/gkr638"
+ },
+ {
+  "doi": "10.1093/nar/gkt1079",
+  "address": "https://api.crossref.org/works/10.1093/nar/gkt1079"
+ },
+ {
+  "doi": "10.1093/nar/gku1267",
+  "address": "https://api.crossref.org/works/10.1093/nar/gku1267"
+ },
+ {
+  "doi": "10.1093/nar/gkz974",
+  "address": "https://api.crossref.org/works/10.1093/nar/gkz974"
+ },
+ {
+  "doi": "10.1095/biolreprod.105.041285",
+  "address": "https://api.crossref.org/works/10.1095/biolreprod.105.041285"
+ },
+ {
+  "doi": "10.1096/fasebj.12.11.1019",
+  "address": "https://api.crossref.org/works/10.1096/fasebj.12.11.1019"
+ },
+ {
+  "doi": "10.1096/fj.13-235648",
+  "address": "https://api.crossref.org/works/10.1096/fj.13-235648"
+ },
+ {
+  "doi": "10.1096/fj.201700197rr",
+  "address": "https://api.crossref.org/works/10.1096/fj.201700197rr"
+ },
+ {
+  "doi": "10.1097/ypg.0b013e3283351209",
+  "address": "https://api.crossref.org/works/10.1097/ypg.0b013e3283351209"
+ },
+ {
+  "doi": "10.1101/2022.11.14.516429",
+  "address": "https://api.crossref.org/works/10.1101/2022.11.14.516429"
+ },
+ {
+  "doi": "10.1101/cshperspect.a003947",
+  "address": "https://api.crossref.org/works/10.1101/cshperspect.a003947"
+ },
+ {
+  "doi": "10.1111/bph.15538",
+  "address": "https://api.crossref.org/works/10.1111/bph.15538"
+ },
+ {
+  "doi": "10.1111/bph.16178",
+  "address": "https://api.crossref.org/works/10.1111/bph.16178"
+ },
+ {
+  "doi": "10.1111/cen.13496",
+  "address": "https://api.crossref.org/works/10.1111/cen.13496"
+ },
+ {
+  "doi": "10.1111/cts.13070",
+  "address": "https://api.crossref.org/works/10.1111/cts.13070"
+ },
+ {
+  "doi": "10.1111/febs.16164",
+  "address": "https://api.crossref.org/works/10.1111/febs.16164"
+ },
+ {
+  "doi": "10.1111/febs.16459",
+  "address": "https://api.crossref.org/works/10.1111/febs.16459"
+ },
+ {
+  "doi": "10.1111/j.1432-1033.1993.tb17802.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1432-1033.1993.tb17802.x"
+ },
+ {
+  "doi": "10.1111/j.1467-985x.2008.00547.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1467-985x.2008.00547.x"
+ },
+ {
+  "doi": "10.1111/j.1469-7793.1998.027bz.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1469-7793.1998.027bz.x"
+ },
+ {
+  "doi": "10.1111/j.1469-7793.1998.653bs.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1469-7793.1998.653bs.x"
+ },
+ {
+  "doi": "10.1111/j.1469-7793.1999.0805s.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1469-7793.1999.0805s.x"
+ },
+ {
+  "doi": "10.1111/j.1469-7793.2000.00427.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1469-7793.2000.00427.x"
+ },
+ {
+  "doi": "10.1111/j.1469-7793.2001.00677.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1469-7793.2001.00677.x"
+ },
+ {
+  "doi": "10.1111/j.1471-4159.1983.tb00866.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1471-4159.1983.tb00866.x"
+ },
+ {
+  "doi": "10.1111/j.1471-4159.1990.tb08830.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1471-4159.1990.tb08830.x"
+ },
+ {
+  "doi": "10.1111/j.1471-4159.2004.02716.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1471-4159.2004.02716.x"
+ },
+ {
+  "doi": "10.1111/j.1476-5381.1982.tb09342.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1476-5381.1982.tb09342.x"
+ },
+ {
+  "doi": "10.1111/j.1528-1157.1982.tb06193.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1528-1157.1982.tb06193.x"
+ },
+ {
+  "doi": "10.1111/j.1528-1157.1983.tb04867.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1528-1157.1983.tb04867.x"
+ },
+ {
+  "doi": "10.1111/j.1582-4934.2009.00755.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1582-4934.2009.00755.x"
+ },
+ {
+  "doi": "10.1111/j.1600-0447.1989.tb07176.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1600-0447.1989.tb07176.x"
+ },
+ {
+  "doi": "10.1111/j.1748-1716.1969.tb04495.x",
+  "address": "https://api.crossref.org/works/10.1111/j.1748-1716.1969.tb04495.x"
+ },
+ {
+  "doi": "10.1111/jnc.13092",
+  "address": "https://api.crossref.org/works/10.1111/jnc.13092"
+ },
+ {
+  "doi": "10.1111/jnc.16209",
+  "address": "https://api.crossref.org/works/10.1111/jnc.16209"
+ },
+ {
+  "doi": "10.1111/odi.13860",
+  "address": "https://api.crossref.org/works/10.1111/odi.13860"
+ },
+ {
+  "doi": "10.1113/expphysiol.1996.sp003963",
+  "address": "https://api.crossref.org/works/10.1113/expphysiol.1996.sp003963"
+ },
+ {
+  "doi": "10.1113/jp271311",
+  "address": "https://api.crossref.org/works/10.1113/jp271311"
+ },
+ {
+  "doi": "10.1113/jphysiol.1949.sp004310",
+  "address": "https://api.crossref.org/works/10.1113/jphysiol.1949.sp004310"
+ },
+ {
+  "doi": "10.1113/jphysiol.1987.sp016419",
+  "address": "https://api.crossref.org/works/10.1113/jphysiol.1987.sp016419"
+ },
+ {
+  "doi": "10.1113/jphysiol.1987.sp016883",
+  "address": "https://api.crossref.org/works/10.1113/jphysiol.1987.sp016883"
+ },
+ {
+  "doi": "10.1113/jphysiol.1988.sp017078",
+  "address": "https://api.crossref.org/works/10.1113/jphysiol.1988.sp017078"
+ },
+ {
+  "doi": "10.1113/jphysiol.1989.sp017755",
+  "address": "https://api.crossref.org/works/10.1113/jphysiol.1989.sp017755"
+ },
+ {
+  "doi": "10.1113/jphysiol.1992.sp019294",
+  "address": "https://api.crossref.org/works/10.1113/jphysiol.1992.sp019294"
+ },
+ {
+  "doi": "10.1113/jphysiol.1993.sp019634",
+  "address": "https://api.crossref.org/works/10.1113/jphysiol.1993.sp019634"
+ },
+ {
+  "doi": "10.1113/jphysiol.1996.sp021777",
+  "address": "https://api.crossref.org/works/10.1113/jphysiol.1996.sp021777"
+ },
+ {
+  "doi": "10.1113/jphysiol.2004.074211",
+  "address": "https://api.crossref.org/works/10.1113/jphysiol.2004.074211"
+ },
+ {
+  "doi": "10.1113/jphysiol.2004.076273",
+  "address": "https://api.crossref.org/works/10.1113/jphysiol.2004.076273"
+ },
+ {
+  "doi": "10.1113/jphysiol.2008.154468",
+  "address": "https://api.crossref.org/works/10.1113/jphysiol.2008.154468"
+ },
+ {
+  "doi": "10.1113/jphysiol.2013.267864",
+  "address": "https://api.crossref.org/works/10.1113/jphysiol.2013.267864"
+ },
+ {
+  "doi": "10.1124/dmd.106.012294",
+  "address": "https://api.crossref.org/works/10.1124/dmd.106.012294"
+ },
+ {
+  "doi": "10.1124/dmd.108.024745",
+  "address": "https://api.crossref.org/works/10.1124/dmd.108.024745"
+ },
+ {
+  "doi": "10.1124/dmd.110.035998",
+  "address": "https://api.crossref.org/works/10.1124/dmd.110.035998"
+ },
+ {
+  "doi": "10.1124/dmd.110.036095",
+  "address": "https://api.crossref.org/works/10.1124/dmd.110.036095"
+ },
+ {
+  "doi": "10.1124/dmd.110.036434",
+  "address": "https://api.crossref.org/works/10.1124/dmd.110.036434"
+ },
+ {
+  "doi": "10.1124/dmd.111.043083",
+  "address": "https://api.crossref.org/works/10.1124/dmd.111.043083"
+ },
+ {
+  "doi": "10.1124/dmd.118.082966",
+  "address": "https://api.crossref.org/works/10.1124/dmd.118.082966"
+ },
+ {
+  "doi": "10.1124/jpet.113.206458",
+  "address": "https://api.crossref.org/works/10.1124/jpet.113.206458"
+ },
+ {
+  "doi": "10.1124/jpet.116.232447",
+  "address": "https://api.crossref.org/works/10.1124/jpet.116.232447"
+ },
+ {
+  "doi": "10.1124/mol.112.082446",
+  "address": "https://api.crossref.org/works/10.1124/mol.112.082446"
+ },
+ {
+  "doi": "10.1124/mol.113.087288",
+  "address": "https://api.crossref.org/works/10.1124/mol.113.087288"
+ },
+ {
+  "doi": "10.1124/mol.118.114595",
+  "address": "https://api.crossref.org/works/10.1124/mol.118.114595"
+ },
+ {
+  "doi": "10.1124/mol.54.2.419",
+  "address": "https://api.crossref.org/works/10.1124/mol.54.2.419"
+ },
+ {
+  "doi": "10.1124/mol.64.2.249",
+  "address": "https://api.crossref.org/works/10.1124/mol.64.2.249"
+ },
+ {
+  "doi": "10.1124/pharmrev.120.000131",
+  "address": "https://api.crossref.org/works/10.1124/pharmrev.120.000131"
+ },
+ {
+  "doi": "10.1124/pr.110.002642",
+  "address": "https://api.crossref.org/works/10.1124/pr.110.002642"
+ },
+ {
+  "doi": "10.1124/pr.114.010249",
+  "address": "https://api.crossref.org/works/10.1124/pr.114.010249"
+ },
+ {
+  "doi": "10.1126/sciadv.aaz3154",
+  "address": "https://api.crossref.org/works/10.1126/sciadv.aaz3154"
+ },
+ {
+  "doi": "10.1126/sciadv.abb6242",
+  "address": "https://api.crossref.org/works/10.1126/sciadv.abb6242"
+ },
+ {
+  "doi": "10.1126/science.1157657",
+  "address": "https://api.crossref.org/works/10.1126/science.1157657"
+ },
+ {
+  "doi": "10.1126/science.167.3926.1749",
+  "address": "https://api.crossref.org/works/10.1126/science.167.3926.1749"
+ },
+ {
+  "doi": "10.1126/science.175.4027.1269",
+  "address": "https://api.crossref.org/works/10.1126/science.175.4027.1269"
+ },
+ {
+  "doi": "10.1126/science.1962211",
+  "address": "https://api.crossref.org/works/10.1126/science.1962211"
+ },
+ {
+  "doi": "10.1126/science.256.5060.1217",
+  "address": "https://api.crossref.org/works/10.1126/science.256.5060.1217"
+ },
+ {
+  "doi": "10.1126/science.aaz2924",
+  "address": "https://api.crossref.org/works/10.1126/science.aaz2924"
+ },
+ {
+  "doi": "10.1126/science.add7046",
+  "address": "https://api.crossref.org/works/10.1126/science.add7046"
+ },
+ {
+  "doi": "10.1126/scisignal.2001726",
+  "address": "https://api.crossref.org/works/10.1126/scisignal.2001726"
+ },
+ {
+  "doi": "10.1126/scisignal.2002922",
+  "address": "https://api.crossref.org/works/10.1126/scisignal.2002922"
+ },
+ {
+  "doi": "10.1126/scitranslmed.aaw0682",
+  "address": "https://api.crossref.org/works/10.1126/scitranslmed.aaw0682"
+ },
+ {
+  "doi": "10.1128/aac.01243-06",
+  "address": "https://api.crossref.org/works/10.1128/aac.01243-06"
+ },
+ {
+  "doi": "10.1128/mcb.00665-06",
+  "address": "https://api.crossref.org/works/10.1128/mcb.00665-06"
+ },
+ {
+  "doi": "10.1128/mcb.01442-09",
+  "address": "https://api.crossref.org/works/10.1128/mcb.01442-09"
+ },
+ {
+  "doi": "10.1128/mcb.02119-06",
+  "address": "https://api.crossref.org/works/10.1128/mcb.02119-06"
+ },
+ {
+  "doi": "10.1136/bmj.h5651",
+  "address": "https://api.crossref.org/works/10.1136/bmj.h5651"
+ },
+ {
+  "doi": "10.1136/bmjopen-2025-100282",
+  "address": "https://api.crossref.org/works/10.1136/bmjopen-2025-100282"
+ },
+ {
+  "doi": "10.1145/2382936.2382979",
+  "address": "https://api.crossref.org/works/10.1145/2382936.2382979"
+ },
+ {
+  "doi": "10.1145/3721146.3721957",
+  "address": "https://api.crossref.org/works/10.1145/3721146.3721957"
+ },
+ {
+  "doi": "10.1146/annurev.biochem.73.011303.073700",
+  "address": "https://api.crossref.org/works/10.1146/annurev.biochem.73.011303.073700"
+ },
+ {
+  "doi": "10.1152/ajpcell.00630.2005",
+  "address": "https://api.crossref.org/works/10.1152/ajpcell.00630.2005"
+ },
+ {
+  "doi": "10.1152/ajpcell.2000.278.5.c1019",
+  "address": "https://api.crossref.org/works/10.1152/ajpcell.2000.278.5.c1019"
+ },
+ {
+  "doi": "10.1152/ajpgi.1996.271.4.g613",
+  "address": "https://api.crossref.org/works/10.1152/ajpgi.1996.271.4.g613"
+ },
+ {
+  "doi": "10.1152/ajplung.00253.2002",
+  "address": "https://api.crossref.org/works/10.1152/ajplung.00253.2002"
+ },
+ {
+  "doi": "10.1152/ajprenal.00464.2011",
+  "address": "https://api.crossref.org/works/10.1152/ajprenal.00464.2011"
+ },
+ {
+  "doi": "10.1152/ajprenal.90771.2008",
+  "address": "https://api.crossref.org/works/10.1152/ajprenal.90771.2008"
+ },
+ {
+  "doi": "10.1152/jappl.1965.20.1.27",
+  "address": "https://api.crossref.org/works/10.1152/jappl.1965.20.1.27"
+ },
+ {
+  "doi": "10.1152/jn.00223.2004",
+  "address": "https://api.crossref.org/works/10.1152/jn.00223.2004"
+ },
+ {
+  "doi": "10.1152/jn.00417.2010",
+  "address": "https://api.crossref.org/works/10.1152/jn.00417.2010"
+ },
+ {
+  "doi": "10.1152/jn.1992.68.1.197",
+  "address": "https://api.crossref.org/works/10.1152/jn.1992.68.1.197"
+ },
+ {
+  "doi": "10.1152/jn.1996.76.4.2691",
+  "address": "https://api.crossref.org/works/10.1152/jn.1996.76.4.2691"
+ },
+ {
+  "doi": "10.1152/jn.1996.76.5.3460",
+  "address": "https://api.crossref.org/works/10.1152/jn.1996.76.5.3460"
+ },
+ {
+  "doi": "10.1152/jn.2000.84.1.495",
+  "address": "https://api.crossref.org/works/10.1152/jn.2000.84.1.495"
+ },
+ {
+  "doi": "10.1152/jn.2002.87.5.2624",
+  "address": "https://api.crossref.org/works/10.1152/jn.2002.87.5.2624"
+ },
+ {
+  "doi": "10.1152/physiol.00005.2004",
+  "address": "https://api.crossref.org/works/10.1152/physiol.00005.2004"
+ },
+ {
+  "doi": "10.1152/physrev.00009.2022",
+  "address": "https://api.crossref.org/works/10.1152/physrev.00009.2022"
+ },
+ {
+  "doi": "10.1152/physrev.00013.2021",
+  "address": "https://api.crossref.org/works/10.1152/physrev.00013.2021"
+ },
+ {
+  "doi": "10.1155/2008/597913",
+  "address": "https://api.crossref.org/works/10.1155/2008/597913"
+ },
+ {
+  "doi": "10.1155/2019/2197837",
+  "address": "https://api.crossref.org/works/10.1155/2019/2197837"
+ },
+ {
+  "doi": "10.1158/0008-5472.can-08-0095",
+  "address": "https://api.crossref.org/works/10.1158/0008-5472.can-08-0095"
+ },
+ {
+  "doi": "10.1158/0008-5472.can-09-4063",
+  "address": "https://api.crossref.org/works/10.1158/0008-5472.can-09-4063"
+ },
+ {
+  "doi": "10.1159/000136744",
+  "address": "https://api.crossref.org/works/10.1159/000136744"
+ },
+ {
+  "doi": "10.1159/000166277",
+  "address": "https://api.crossref.org/works/10.1159/000166277"
+ },
+ {
+  "doi": "10.1159/000335208",
+  "address": "https://api.crossref.org/works/10.1159/000335208"
+ },
+ {
+  "doi": "10.1159/000350471",
+  "address": "https://api.crossref.org/works/10.1159/000350471"
+ },
+ {
+  "doi": "10.1165/rcmb.2016-0028oc",
+  "address": "https://api.crossref.org/works/10.1165/rcmb.2016-0028oc"
+ },
+ {
+  "doi": "10.1172/jci70982",
+  "address": "https://api.crossref.org/works/10.1172/jci70982"
+ },
+ {
+  "doi": "10.1176/appi.ajp.157.4.514",
+  "address": "https://api.crossref.org/works/10.1176/appi.ajp.157.4.514"
+ },
+ {
+  "doi": "10.1176/appi.ajp.161.5.826",
+  "address": "https://api.crossref.org/works/10.1176/appi.ajp.161.5.826"
+ },
+ {
+  "doi": "10.1177/02698811261470450",
+  "address": "https://api.crossref.org/works/10.1177/02698811261470450"
+ },
+ {
+  "doi": "10.1177/0271678x251353140",
+  "address": "https://api.crossref.org/works/10.1177/0271678x251353140"
+ },
+ {
+  "doi": "10.1177/0333102413476372",
+  "address": "https://api.crossref.org/works/10.1177/0333102413476372"
+ },
+ {
+  "doi": "10.1177/0962280210395740",
+  "address": "https://api.crossref.org/works/10.1177/0962280210395740"
+ },
+ {
+  "doi": "10.1177/1745691614551642",
+  "address": "https://api.crossref.org/works/10.1177/1745691614551642"
+ },
+ {
+  "doi": "10.1177/20451253221117313",
+  "address": "https://api.crossref.org/works/10.1177/20451253221117313"
+ },
+ {
+  "doi": "10.1182/blood.v97.11.3596",
+  "address": "https://api.crossref.org/works/10.1182/blood.v97.11.3596"
+ },
+ {
+  "doi": "10.1186/1471-2105-7-91",
+  "address": "https://api.crossref.org/works/10.1186/1471-2105-7-91"
+ },
+ {
+  "doi": "10.1186/1471-2164-7-159",
+  "address": "https://api.crossref.org/works/10.1186/1471-2164-7-159"
+ },
+ {
+  "doi": "10.1186/1741-7007-7-69",
+  "address": "https://api.crossref.org/works/10.1186/1741-7007-7-69"
+ },
+ {
+  "doi": "10.1186/1745-6215-13-120",
+  "address": "https://api.crossref.org/works/10.1186/1745-6215-13-120"
+ },
+ {
+  "doi": "10.1186/1752-0509-2-44",
+  "address": "https://api.crossref.org/works/10.1186/1752-0509-2-44"
+ },
+ {
+  "doi": "10.1186/1752-0509-5-110",
+  "address": "https://api.crossref.org/works/10.1186/1752-0509-5-110"
+ },
+ {
+  "doi": "10.1186/jbiol199",
+  "address": "https://api.crossref.org/works/10.1186/jbiol199"
+ },
+ {
+  "doi": "10.1186/s12859-023-05429-3",
+  "address": "https://api.crossref.org/works/10.1186/s12859-023-05429-3"
+ },
+ {
+  "doi": "10.1186/s12874-019-0840-7",
+  "address": "https://api.crossref.org/works/10.1186/s12874-019-0840-7"
+ },
+ {
+  "doi": "10.1186/s12987-023-00495-4",
+  "address": "https://api.crossref.org/works/10.1186/s12987-023-00495-4"
+ },
+ {
+  "doi": "10.1186/s13059-020-02228-4",
+  "address": "https://api.crossref.org/works/10.1186/s13059-020-02228-4"
+ },
+ {
+  "doi": "10.1186/s13321-025-00999-1",
+  "address": "https://api.crossref.org/works/10.1186/s13321-025-00999-1"
+ },
+ {
+  "doi": "10.1186/s40360-025-00872-9",
+  "address": "https://api.crossref.org/works/10.1186/s40360-025-00872-9"
+ },
+ {
+  "doi": "10.1191/1740774504cn024oa",
+  "address": "https://api.crossref.org/works/10.1191/1740774504cn024oa"
+ },
+ {
+  "doi": "10.1208/s12248-010-9247-4",
+  "address": "https://api.crossref.org/works/10.1208/s12248-010-9247-4"
+ },
+ {
+  "doi": "10.1208/s12248-011-9290-9",
+  "address": "https://api.crossref.org/works/10.1208/s12248-011-9290-9"
+ },
+ {
+  "doi": "10.1208/s12248-015-9845-2",
+  "address": "https://api.crossref.org/works/10.1208/s12248-015-9845-2"
+ },
+ {
+  "doi": "10.1208/s12248-021-00604-x",
+  "address": "https://api.crossref.org/works/10.1208/s12248-021-00604-x"
+ },
+ {
+  "doi": "10.1208/s12248-021-00609-6",
+  "address": "https://api.crossref.org/works/10.1208/s12248-021-00609-6"
+ },
+ {
+  "doi": "10.1208/s12248-025-01035-8",
+  "address": "https://api.crossref.org/works/10.1208/s12248-025-01035-8"
+ },
+ {
+  "doi": "10.1208/s12248-026-01256-5",
+  "address": "https://api.crossref.org/works/10.1208/s12248-026-01256-5"
+ },
+ {
+  "doi": "10.1210/edrv-10-3-232",
+  "address": "https://api.crossref.org/works/10.1210/edrv-10-3-232"
+ },
+ {
+  "doi": "10.1210/en.2003-0402",
+  "address": "https://api.crossref.org/works/10.1210/en.2003-0402"
+ },
+ {
+  "doi": "10.1210/en.2004-0048",
+  "address": "https://api.crossref.org/works/10.1210/en.2004-0048"
+ },
+ {
+  "doi": "10.1210/jcem.86.8.7724",
+  "address": "https://api.crossref.org/works/10.1210/jcem.86.8.7724"
+ },
+ {
+  "doi": "10.1210/mend.10.12.8961278",
+  "address": "https://api.crossref.org/works/10.1210/mend.10.12.8961278"
+ },
+ {
+  "doi": "10.1210/mend.13.2.0240",
+  "address": "https://api.crossref.org/works/10.1210/mend.13.2.0240"
+ },
+ {
+  "doi": "10.1210/mend.8.5.8058069",
+  "address": "https://api.crossref.org/works/10.1210/mend.8.5.8058069"
+ },
+ {
+  "doi": "10.1210/mend.9.6.8592518",
+  "address": "https://api.crossref.org/works/10.1210/mend.9.6.8592518"
+ },
+ {
+  "doi": "10.1213/01.ane.0000135409.81842.31",
+  "address": "https://api.crossref.org/works/10.1213/01.ane.0000135409.81842.31"
+ },
+ {
+  "doi": "10.1214/aos/1176344136",
+  "address": "https://api.crossref.org/works/10.1214/aos/1176344136"
+ },
+ {
+  "doi": "10.1214/aos/1193342380",
+  "address": "https://api.crossref.org/works/10.1214/aos/1193342380"
+ },
+ {
+  "doi": "10.1242/jcs.108.6.2213",
+  "address": "https://api.crossref.org/works/10.1242/jcs.108.6.2213"
+ },
+ {
+  "doi": "10.1331/1544345042467191",
+  "address": "https://api.crossref.org/works/10.1331/1544345042467191"
+ },
+ {
+  "doi": "10.1371/journal.pbio.2006643",
+  "address": "https://api.crossref.org/works/10.1371/journal.pbio.2006643"
+ },
+ {
+  "doi": "10.1371/journal.pcbi.0030189",
+  "address": "https://api.crossref.org/works/10.1371/journal.pcbi.0030189"
+ },
+ {
+  "doi": "10.1371/journal.pcbi.1003386",
+  "address": "https://api.crossref.org/works/10.1371/journal.pcbi.1003386"
+ },
+ {
+  "doi": "10.1371/journal.pcbi.1003941",
+  "address": "https://api.crossref.org/works/10.1371/journal.pcbi.1003941"
+ },
+ {
+  "doi": "10.1371/journal.pgen.1011638",
+  "address": "https://api.crossref.org/works/10.1371/journal.pgen.1011638"
+ },
+ {
+  "doi": "10.1371/journal.pone.0004841",
+  "address": "https://api.crossref.org/works/10.1371/journal.pone.0004841"
+ },
+ {
+  "doi": "10.1371/journal.pone.0005090",
+  "address": "https://api.crossref.org/works/10.1371/journal.pone.0005090"
+ },
+ {
+  "doi": "10.1371/journal.pone.0008563",
+  "address": "https://api.crossref.org/works/10.1371/journal.pone.0008563"
+ },
+ {
+  "doi": "10.1371/journal.pone.0017318",
+  "address": "https://api.crossref.org/works/10.1371/journal.pone.0017318"
+ },
+ {
+  "doi": "10.1371/journal.pone.0022129",
+  "address": "https://api.crossref.org/works/10.1371/journal.pone.0022129"
+ },
+ {
+  "doi": "10.1371/journal.pone.0030191",
+  "address": "https://api.crossref.org/works/10.1371/journal.pone.0030191"
+ },
+ {
+  "doi": "10.1371/journal.pone.0032811",
+  "address": "https://api.crossref.org/works/10.1371/journal.pone.0032811"
+ },
+ {
+  "doi": "10.1371/journal.pone.0073817",
+  "address": "https://api.crossref.org/works/10.1371/journal.pone.0073817"
+ },
+ {
+  "doi": "10.1371/journal.pone.0080634",
+  "address": "https://api.crossref.org/works/10.1371/journal.pone.0080634"
+ },
+ {
+  "doi": "10.1371/journal.pone.0126109",
+  "address": "https://api.crossref.org/works/10.1371/journal.pone.0126109"
+ },
+ {
+  "doi": "10.14301/llcs.v9i3.503",
+  "address": "https://api.crossref.org/works/10.14301/llcs.v9i3.503"
+ },
+ {
+  "doi": "10.1515/hsz-2015-0109",
+  "address": "https://api.crossref.org/works/10.1515/hsz-2015-0109"
+ },
+ {
+  "doi": "10.1523/jneurosci.10-09-03178.1990",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.10-09-03178.1990"
+ },
+ {
+  "doi": "10.1523/jneurosci.11-08-02321.1991",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.11-08-02321.1991"
+ },
+ {
+  "doi": "10.1523/jneurosci.1203-23.2023",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.1203-23.2023"
+ },
+ {
+  "doi": "10.1523/jneurosci.1244-20.2021",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.1244-20.2021"
+ },
+ {
+  "doi": "10.1523/jneurosci.13-07-03051.1993",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.13-07-03051.1993"
+ },
+ {
+  "doi": "10.1523/jneurosci.16-11-03549.1996",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.16-11-03549.1996"
+ },
+ {
+  "doi": "10.1523/jneurosci.16-18-05567.1996",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.16-18-05567.1996"
+ },
+ {
+  "doi": "10.1523/jneurosci.1842-04.2004",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.1842-04.2004"
+ },
+ {
+  "doi": "10.1523/jneurosci.1899-04.2004",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.1899-04.2004"
+ },
+ {
+  "doi": "10.1523/jneurosci.19-01-00180.1999",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.19-01-00180.1999"
+ },
+ {
+  "doi": "10.1523/jneurosci.20-02-00529.2000",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.20-02-00529.2000"
+ },
+ {
+  "doi": "10.1523/jneurosci.20-24-08972.2000",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.20-24-08972.2000"
+ },
+ {
+  "doi": "10.1523/jneurosci.2014-09.2009",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.2014-09.2009"
+ },
+ {
+  "doi": "10.1523/jneurosci.2063-04.2004",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.2063-04.2004"
+ },
+ {
+  "doi": "10.1523/jneurosci.23-23-08237.2003",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.23-23-08237.2003"
+ },
+ {
+  "doi": "10.1523/jneurosci.2583-12.2013",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.2583-12.2013"
+ },
+ {
+  "doi": "10.1523/jneurosci.2747-09.2009",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.2747-09.2009"
+ },
+ {
+  "doi": "10.1523/jneurosci.3355-10.2010",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.3355-10.2010"
+ },
+ {
+  "doi": "10.1523/jneurosci.3720-03.2004",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.3720-03.2004"
+ },
+ {
+  "doi": "10.1523/jneurosci.4305-09.2010",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.4305-09.2010"
+ },
+ {
+  "doi": "10.1523/jneurosci.4341-06.2007",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.4341-06.2007"
+ },
+ {
+  "doi": "10.1523/jneurosci.5024-05.2006",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.5024-05.2006"
+ },
+ {
+  "doi": "10.1523/jneurosci.5429-03.2004",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.5429-03.2004"
+ },
+ {
+  "doi": "10.1523/jneurosci.5563-12.2013",
+  "address": "https://api.crossref.org/works/10.1523/jneurosci.5563-12.2013"
+ },
+ {
+  "doi": "10.15252/msb.20188503",
+  "address": "https://api.crossref.org/works/10.15252/msb.20188503"
+ },
+ {
+  "doi": "10.1529/biophysj.105.073296",
+  "address": "https://api.crossref.org/works/10.1529/biophysj.105.073296"
+ },
+ {
+  "doi": "10.1677/erc-08-0311",
+  "address": "https://api.crossref.org/works/10.1677/erc-08-0311"
+ },
+ {
+  "doi": "10.2147/ndt.s38390",
+  "address": "https://api.crossref.org/works/10.2147/ndt.s38390"
+ },
+ {
+  "doi": "10.2147/ndt.s594893",
+  "address": "https://api.crossref.org/works/10.2147/ndt.s594893"
+ },
+ {
+  "doi": "10.2165/00003088-199120060-00001",
+  "address": "https://api.crossref.org/works/10.2165/00003088-199120060-00001"
+ },
+ {
+  "doi": "10.2174/138945005774574498",
+  "address": "https://api.crossref.org/works/10.2174/138945005774574498"
+ },
+ {
+  "doi": "10.2307/1913267",
+  "address": "https://api.crossref.org/works/10.2307/1913267"
+ },
+ {
+  "doi": "10.3109/08860229909094162",
+  "address": "https://api.crossref.org/works/10.3109/08860229909094162"
+ },
+ {
+  "doi": "10.3109/10715762.2012.752078",
+  "address": "https://api.crossref.org/works/10.3109/10715762.2012.752078"
+ },
+ {
+  "doi": "10.3233/jad-151160",
+  "address": "https://api.crossref.org/works/10.3233/jad-151160"
+ },
+ {
+  "doi": "10.33549/physiolres.932178",
+  "address": "https://api.crossref.org/works/10.33549/physiolres.932178"
+ },
+ {
+  "doi": "10.3389/fddsv.2024.1360732",
+  "address": "https://api.crossref.org/works/10.3389/fddsv.2024.1360732"
+ },
+ {
+  "doi": "10.3389/fgene.2015.00260",
+  "address": "https://api.crossref.org/works/10.3389/fgene.2015.00260"
+ },
+ {
+  "doi": "10.3389/fmolb.2021.649976",
+  "address": "https://api.crossref.org/works/10.3389/fmolb.2021.649976"
+ },
+ {
+  "doi": "10.3389/fncel.2018.00007",
+  "address": "https://api.crossref.org/works/10.3389/fncel.2018.00007"
+ },
+ {
+  "doi": "10.3389/fncel.2022.916626",
+  "address": "https://api.crossref.org/works/10.3389/fncel.2022.916626"
+ },
+ {
+  "doi": "10.3389/fncel.2025.1617006",
+  "address": "https://api.crossref.org/works/10.3389/fncel.2025.1617006"
+ },
+ {
+  "doi": "10.3389/fphar.2025.1699304",
+  "address": "https://api.crossref.org/works/10.3389/fphar.2025.1699304"
+ },
+ {
+  "doi": "10.3390/antiox11081487",
+  "address": "https://api.crossref.org/works/10.3390/antiox11081487"
+ },
+ {
+  "doi": "10.3390/econometrics10010010",
+  "address": "https://api.crossref.org/works/10.3390/econometrics10010010"
+ },
+ {
+  "doi": "10.3390/ijms20061416",
+  "address": "https://api.crossref.org/works/10.3390/ijms20061416"
+ },
+ {
+  "doi": "10.3390/ijms222010998",
+  "address": "https://api.crossref.org/works/10.3390/ijms222010998"
+ },
+ {
+  "doi": "10.3390/ijms242216224",
+  "address": "https://api.crossref.org/works/10.3390/ijms242216224"
+ },
+ {
+  "doi": "10.3390/molecules24193460",
+  "address": "https://api.crossref.org/works/10.3390/molecules24193460"
+ },
+ {
+  "doi": "10.3390/molecules27082513",
+  "address": "https://api.crossref.org/works/10.3390/molecules27082513"
+ },
+ {
+  "doi": "10.3390/molecules27123668",
+  "address": "https://api.crossref.org/works/10.3390/molecules27123668"
+ },
+ {
+  "doi": "10.3390/ph10030069",
+  "address": "https://api.crossref.org/works/10.3390/ph10030069"
+ },
+ {
+  "doi": "10.3390/pharmaceutics11040168",
+  "address": "https://api.crossref.org/works/10.3390/pharmaceutics11040168"
+ },
+ {
+  "doi": "10.3390/pharmaceutics14122562",
+  "address": "https://api.crossref.org/works/10.3390/pharmaceutics14122562"
+ },
+ {
+  "doi": "10.3390/pharmaceutics15051563",
+  "address": "https://api.crossref.org/works/10.3390/pharmaceutics15051563"
+ },
+ {
+  "doi": "10.4049/jimmunol.0903474",
+  "address": "https://api.crossref.org/works/10.4049/jimmunol.0903474"
+ },
+ {
+  "doi": "10.4049/jimmunol.173.4.2552",
+  "address": "https://api.crossref.org/works/10.4049/jimmunol.173.4.2552"
+ },
+ {
+  "doi": "10.4161/cc.24309",
+  "address": "https://api.crossref.org/works/10.4161/cc.24309"
+ },
+ {
+  "doi": "10.4196/kjpp.2013.17.4.291",
+  "address": "https://api.crossref.org/works/10.4196/kjpp.2013.17.4.291"
+ },
+ {
+  "doi": "10.4236/jbise.2019.127027",
+  "address": "https://api.crossref.org/works/10.4236/jbise.2019.127027"
+ },
+ {
+  "doi": "10.52202/079017-3468",
+  "address": "https://api.crossref.org/works/10.52202/079017-3468"
+ },
+ {
+  "doi": "10.64898/2026.03.11.711222",
+  "address": "https://api.crossref.org/works/10.64898/2026.03.11.711222"
+ },
+ {
+  "doi": "10.64898/2026.06.02.729708",
+  "address": "https://api.crossref.org/works/10.64898/2026.06.02.729708"
+ },
+ {
+  "doi": "10.7554/elife.49547",
+  "address": "https://api.crossref.org/works/10.7554/elife.49547"
+ },
+ {
+  "doi": "10.7554/elife.56889",
+  "address": "https://api.crossref.org/works/10.7554/elife.56889"
+ },
+ {
+  "doi": "10.7554/elife.67914",
+  "address": "https://api.crossref.org/works/10.7554/elife.67914"
+ }
+]

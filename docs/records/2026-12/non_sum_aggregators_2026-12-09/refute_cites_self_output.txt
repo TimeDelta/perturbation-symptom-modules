@@ -1,0 +1,116 @@
+quotations paired with a following citation: 76; fragments: 78; at the exact lines: 50; only within +-2: 0; elsewhere or missing: 28
+MISS  PR:3149: "option (a)'s 'at the nodes whose mechanism saturates' would read 'on the edges w" -> NOT IN FILE
+MISS  PR:3149: "is 'better handled by a different control'" -> NOT IN FILE
+MISS  DEN:6-7: 'N5/S19 where annotated (Z6: -0.818 against -0.900)' -> NOT IN FILE
+MISS  DEN:6-7: '**Closed at `RCPT_` nodes where the site is annotated**' -> NOT IN FILE
+MISS  CM:122-123: 'One categorical per node' -> NOT IN FILE
+MISS  LRE:1226-1236: 'A complex is a `protein_entity` node that its members reach by `member_of` and t' -> NOT IN FILE
+MISS  RI:502-503: 'add_edge(source, target, relation, sign, evidence, weight=1.0, carried=None)' -> NOT IN FILE
+MISS  RI:22: '(ii) yes; the exponent too' -> NOT IN FILE
+MISS  RI:506-507: 'from the weights' -> NOT IN FILE
+MISS  RI:506-507: 'weights pi/lambda' -> NOT IN FILE
+MISS  PR:3134: '37f (2) to (4) stand as written' -> NOT IN FILE
+MISS  PR:3134: 'now constrains the constants of its saturable in-edges' -> NOT IN FILE
+MISS  OD:201: 'An edge with no binding step stays linear (e = 1), as note (3) lists for `encode' -> NOT IN FILE
+MISS  NI:31: 'moves the withdrawal to the commit that puts saturation inside the loop. |' -> NOT IN FILE
+MISS  PR:4045-4046: "grep -n '^| [0-9]* |'" -> NOT IN FILE
+MISS  OD:201: 'Per edge saturation and no saturation at integrator nodes makes sense. Those are' -> NOT IN FILE
+MISS  OD:201: "It can't be a separate param per edge though obviously" -> NOT IN FILE
+MISS  PR:3132-3133: 'A saturable edge carries the map of 9.81 note (2), f(x) = e x / (1 + (1 - e) x).' -> NOT IN FILE
+MISS  PR:3094-3095: "Michaelis-Menten; Hill; the pilot's stand-in" -> NOT IN FILE
+MISS  OD:201: 'the floor at -1 for every node' -> NOT IN FILE
+MISS  OD:201: "two of 9.81's choices" -> NOT IN FILE
+MISS  LRE:1226-1236: '**needs a Fable pass**' -> NOT IN FILE
+MISS  OD:267-276: 'typed candidates are metabolite-kind nodes with a consumption in-edge (currency ' -> NOT IN FILE
+MISS  mechanistic_pathway_learning/documentation.py:440-448: 'ruled 7 December 2026;' -> NOT IN FILE
+MISS  mechanistic_pathway_learning/documentation.py:440-448: 'ruled 6 December 2026:' -> NOT IN FILE
+MISS  OD:188: 'closed at `RCPT_` nodes where the site is annotated' -> NOT IN FILE
+MISS  MCS:8: '**Added 9 December 2026:**' -> NOT IN FILE
+MISS  MCS:8: '(the owner, 9 December 2026)' -> NOT IN FILE
+
+quotations with no citation within 260 characters after them: 85
+  NOCITE 'derived here'
+  NOCITE '[compound]'
+  NOCITE 'at `RCPT_` nodes where the site is annotated'
+  NOCITE 'from the weights'
+  NOCITE 'a node with one such edge gives it e = H/(1 + H)'
+  NOCITE 'within the registered text'
+  NOCITE '37f (2) to (4) stand as written'
+  NOCITE 'Passages: 13 of them'
+  NOCITE 'noted and not read in'
+  NOCITE 'did not accept'
+  NOCITE "two of 9.81's choices"
+  NOCITE '113 fragments checked, all 113 at the cited lines'
+  NOCITE 'refute_cites.py design.md'
+  NOCITE 'LRE:30-31: '
+  NOCITE "A competitor at the ligand's site ... in a SITE group with the ligand"
+  NOCITE 'Which node a receptor-targeting [compound] is seeded on was not traced'
+  NOCITE 'does nothing without its orthosteric ligand'
+  NOCITE 'ALL-OF over member availabilities'
+  NOCITE "to 4.2 and to 9.81's signed-AND ruling"
+  NOCITE '`metabolite`-kind'
+  NOCITE 'Each in-edge belongs to exactly one group g of its target'
+  NOCITE "It can't be a separate param per edge though obviously"
+  NOCITE 'from the weights'
+  NOCITE 'shares from the weights'
+  NOCITE 'yes with equal shares; physiological shares are per-edge values (O4)'
+  NOCITE 'a node with one such edge gives it e = H / (1 + H)'
+  NOCITE '(0.875, 0.0)'
+  NOCITE 'the ceiling goes to the edge of the binding step, the others stay linear'
+  NOCITE 'none where no ceiling exists'
+  NOCITE '(4) already gives none '
+  NOCITE '**needs a Fable pass**'
+  NOCITE 'no saturation at integrator nodes'
+  NOCITE 'stand as written'
+  NOCITE 'Upward headroom per node (37e)'
+  NOCITE '**Amended** twice over'
+  NOCITE "the sourced upward headroom per node, firing where the state is above the node's headroom"
+  NOCITE "unannotated edges keep the relation's shared linear gain"
+  NOCITE 'Inside: soft saturation (Michaelis-Menten or Hill), floor at -1 for every node'
+  NOCITE 'Inside: headroom, sourced per node, learned per relation type where unsourced'
+  NOCITE 'Upward headroom per node (37e)'
+  NOCITE 'The rule id must appear in configs/registered_rules.json'
+  NOCITE 'git log -1 --format=%b'
+  NOCITE '(a node with one such edge gives it e = H / (1 + H))'
+  NOCITE 'A saturable edge carries a soft map, Michaelis-Menten or Hill as 37f (1) registers; its form (open c'
+  NOCITE 'The owner did not accept that'
+  NOCITE "**Not ruled with it**: exact adaptation also needs the loop's gains to reach one (open choice O3 ..."
+  NOCITE 'did not accept'
+  NOCITE 'The owner did not accept that, and it stays open'
+  NOCITE 'no saturation at integrator nodes with gains allowed to reach one, which gives exact adaptation'
+  NOCITE "The owner's words name the integrator half and not the gain range that the analysis's summary joined"
+  NOCITE 'Whether an integrator must cross the floor at -1 needs a Fable pass'
+  NOCITE 'Choices O2 and O3'
+  NOCITE "two choices left open by 37f's saturation"
+  NOCITE "a node's sourced headroom, which now constrains the constants of its saturable in-edges"
+  NOCITE '37f (2) to (4) stand as written'
+  NOCITE 'An edge with no binding step stays linear (e = 1), as note (3) lists ...'
+  NOCITE "the session's reasoning on Opus ... not research"
+  NOCITE '**needs a Fable pass**'
+  NOCITE "The owner's "
+  NOCITE ' bears on this'
+  NOCITE 'the session reads it as bearing on this; the owner said it of the non-sum aggregators'
+  NOCITE "the owner's question in the same message"
+  NOCITE 'Then asked: ... and, at once: ...'
+  NOCITE 'in the same exchange'
+  NOCITE 'whether the nodes that sum where physiology multiplies or divides may take non-sum operators'
+  NOCITE 'So what about letting those errant aggregators be non-sum-based (multiply, divide, etc)?'
+  NOCITE 'The owner, reconsidering the trained task: '
+  NOCITE 'The owner, on the open choices of the settle-point analysis of 8 December 2026'
+  NOCITE 'open choice O3 of the 8 December analysis'
+  NOCITE 'settle point analysis'
+  NOCITE 'open choice O'
+  NOCITE 'an integrator node is a pool whose every sink is in the graph, typed as a metabolite-kind node with '
+  NOCITE '**Added <date>:**'
+  NOCITE '**Added <date>**:'
+  NOCITE '**Added 8 December 2026:**'
+  NOCITE 'This row continues 9.158, whose row is at the line-length ceiling of `tests/test_decision_log_integr'
+  NOCITE '(the owner, <date>).'
+  NOCITE 'yes with equal shares'
+  NOCITE '(0.875, 0.0)'
+  NOCITE 'others stay linear'
+  NOCITE 'stand as written'
+  NOCITE "The owner's words do not name the gain range (O3) ...; asked"
+  NOCITE "two of 9.81's choices"
+  NOCITE 'refute_cites.py design.md'
+  NOCITE 'no saturation at integrator nodes'

@@ -783,3 +783,8 @@ Wieland et al.'s two sentences and of the proceedings text for Li and Janson's t
 through the pooling path; the full-text excerpts of Kholodenko 1988 and Luzia et al. 2022 read through Consensus, of
 which this record quotes only what the abstracts hold; and whether the criteria of `eb838355` preceded the first run,
 which rests on the commit's time against the earliest run log in scratch.
+
+**Added 9 December 2026: the code is on `main`.** `experiments/ph_optimum_planted_controls.py` and
+`tests/test_ph_optimum_planted_controls.py` landed on `main` on 9 December 2026 as rebased copies of branch
+`ph-controls-1207`'s commits, so their hashes there differ from the ones this record names. The commits named here,
+`eb838355` to `4b3b3806`, which the run used, stay on `origin/backup/2026-12-08/ph-controls-1207`.

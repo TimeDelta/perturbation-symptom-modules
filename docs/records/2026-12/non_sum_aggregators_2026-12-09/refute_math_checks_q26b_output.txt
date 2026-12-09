@@ -1,0 +1,11 @@
+draws: 16
+sum stable, log unstable: lambda 0.5; max Re eig of J - I: sum form -0.032, log form +0.043
+[[-1.    -1.     2.     0.   ]
+ [ 0.398 -1.     0.     0.881]
+ [ 0.     0.016 -1.    -1.556]
+ [ 1.823 -0.857 -1.615 -1.   ]]
+sum unstable, log stable: lambda 0.1; max Re eig of J - I: sum form +0.033, log form -0.062
+[[-1.    -9.    10.     0.   ]
+ [ 0.488 -1.     0.    -1.09 ]
+ [-0.387  0.    -1.     0.658]
+ [-1.58  -0.    -0.    -1.   ]]

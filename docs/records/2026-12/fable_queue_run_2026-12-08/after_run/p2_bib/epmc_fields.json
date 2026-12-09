@@ -1,0 +1,1963 @@
+{
+ "27212239": {
+  "file": "98daad2f00ac7143.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:27212239%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "TMCO1 Is an ER Ca(2+) Load-Activated Ca(2+) Channel.",
+  "authors": [
+   [
+    "Wang",
+    "Qiao-Chu",
+    "QC",
+    null
+   ],
+   [
+    "Zheng",
+    "Qiaoxia",
+    "Q",
+    null
+   ],
+   [
+    "Tan",
+    "Haiyan",
+    "H",
+    null
+   ],
+   [
+    "Zhang",
+    "Bing",
+    "B",
+    null
+   ],
+   [
+    "Li",
+    "Xiaoling",
+    "X",
+    null
+   ],
+   [
+    "Yang",
+    "Yuxiu",
+    "Y",
+    null
+   ],
+   [
+    "Yu",
+    "Jie",
+    "J",
+    null
+   ],
+   [
+    "Liu",
+    "Yang",
+    "Y",
+    null
+   ],
+   [
+    "Chai",
+    "Hao",
+    "H",
+    null
+   ],
+   [
+    "Wang",
+    "Xi",
+    "X",
+    null
+   ],
+   [
+    "Sun",
+    "Zhongshuai",
+    "Z",
+    null
+   ],
+   [
+    "Wang",
+    "Jiu-Qiang",
+    "JQ",
+    null
+   ],
+   [
+    "Zhu",
+    "Shu",
+    "S",
+    null
+   ],
+   [
+    "Wang",
+    "Fengli",
+    "F",
+    null
+   ],
+   [
+    "Yang",
+    "Maojun",
+    "M",
+    null
+   ],
+   [
+    "Guo",
+    "Caixia",
+    "C",
+    null
+   ],
+   [
+    "Wang",
+    "Heng",
+    "H",
+    null
+   ],
+   [
+    "Zheng",
+    "Qingyin",
+    "Q",
+    null
+   ],
+   [
+    "Li",
+    "Yang",
+    "Y",
+    null
+   ],
+   [
+    "Chen",
+    "Quan",
+    "Q",
+    null
+   ],
+   [
+    "Zhou",
+    "Aimin",
+    "A",
+    null
+   ],
+   [
+    "Tang",
+    "Tie-Shan",
+    "TS",
+    null
+   ]
+  ],
+  "journal": "Cell",
+  "iso": "Cell",
+  "year": 2016,
+  "pubdate": "2016-06-01",
+  "epub": "2016-05-19",
+  "first": "2016-05-19",
+  "volume": "165",
+  "issue": "6",
+  "pages": "1454-1466",
+  "doi": "10.1016/j.cell.2016.04.051",
+  "pmcid": null,
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "32165585": {
+  "file": "23e37bb69e73f8cb.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:32165585%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Structure of V-ATPase from the mammalian brain.",
+  "authors": [
+   [
+    "Abbas",
+    "Yazan M",
+    "YM",
+    null
+   ],
+   [
+    "Wu",
+    "Di",
+    "D",
+    null
+   ],
+   [
+    "Bueler",
+    "Stephanie A",
+    "SA",
+    null
+   ],
+   [
+    "Robinson",
+    "Carol V",
+    "CV",
+    null
+   ],
+   [
+    "Rubinstein",
+    "John L",
+    "JL",
+    null
+   ]
+  ],
+  "journal": "Science (New York, N.Y.)",
+  "iso": "Science",
+  "year": 2020,
+  "pubdate": "2020-03-01",
+  "epub": null,
+  "first": "2020-03-01",
+  "volume": "367",
+  "issue": "6483",
+  "pages": "1240-1246",
+  "doi": "10.1126/science.aaz2924",
+  "pmcid": "PMC7324285",
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "7589472": {
+  "file": "f1b9bd2ca738a1cf.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:7589472%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Molecular cloning and functional characterization of a GABA/betaine transporter from human kidney.",
+  "authors": [
+   [
+    "Rasola",
+    "A",
+    "A",
+    null
+   ],
+   [
+    "Galietta",
+    "L J",
+    "LJ",
+    null
+   ],
+   [
+    "Barone",
+    "V",
+    "V",
+    null
+   ],
+   [
+    "Romeo",
+    "G",
+    "G",
+    null
+   ],
+   [
+    "Bagnasco",
+    "S",
+    "S",
+    null
+   ]
+  ],
+  "journal": "FEBS letters",
+  "iso": "FEBS Lett",
+  "year": 1995,
+  "pubdate": "1995-10-01",
+  "epub": null,
+  "first": "1995-10-01",
+  "volume": "373",
+  "issue": "3",
+  "pages": "229-233",
+  "doi": "10.1016/0014-5793(95)01052-g",
+  "pmcid": null,
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "25809983": {
+  "file": "aebeb64a2b6fa7de.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:25809983%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Major involvement of Na(+) -dependent multivitamin transporter (SLC5A6/SMVT) in uptake of biotin and pantothenic acid by human brain capillary endothelial cells.",
+  "authors": [
+   [
+    "Uchida",
+    "Yasuo",
+    "Y",
+    null
+   ],
+   [
+    "Ito",
+    "Katsuaki",
+    "K",
+    null
+   ],
+   [
+    "Ohtsuki",
+    "Sumio",
+    "S",
+    null
+   ],
+   [
+    "Kubo",
+    "Yoshiyuki",
+    "Y",
+    null
+   ],
+   [
+    "Suzuki",
+    "Takashi",
+    "T",
+    null
+   ],
+   [
+    "Terasaki",
+    "Tetsuya",
+    "T",
+    null
+   ]
+  ],
+  "journal": "Journal of neurochemistry",
+  "iso": "J Neurochem",
+  "year": 2015,
+  "pubdate": "2015-07-01",
+  "epub": "2015-04-08",
+  "first": "2015-04-08",
+  "volume": "134",
+  "issue": "1",
+  "pages": "97-112",
+  "doi": "10.1111/jnc.13092",
+  "pmcid": null,
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "7876199": {
+  "file": "4c2b616bde36a464.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:7876199%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Variable stoichiometric efficiency of Ca2+ and Sr2+ transport by the sarcoplasmic reticulum ATPase.",
+  "authors": [
+   [
+    "Yu",
+    "X",
+    "X",
+    null
+   ],
+   [
+    "Inesi",
+    "G",
+    "G",
+    null
+   ]
+  ],
+  "journal": "The Journal of biological chemistry",
+  "iso": "J Biol Chem",
+  "year": 1995,
+  "pubdate": "1995-03-01",
+  "epub": null,
+  "first": "1995-03-01",
+  "volume": "270",
+  "issue": "9",
+  "pages": "4361-4367",
+  "doi": "10.1074/jbc.270.9.4361",
+  "pmcid": null,
+  "lic": "cc by",
+  "oa": "N",
+  "pubtype": [
+   "Research Support, U.S. Gov't, P.H.S.",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "15189143": {
+  "file": "9a38d2e1388590fc.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:15189143%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Structural basis of ion pumping by Ca2+-ATPase of the sarcoplasmic reticulum.",
+  "authors": [
+   [
+    "Toyoshima",
+    "Chikashi",
+    "C",
+    null
+   ],
+   [
+    "Inesi",
+    "Giuseppe",
+    "G",
+    null
+   ]
+  ],
+  "journal": "Annual review of biochemistry",
+  "iso": "Annu Rev Biochem",
+  "year": 2004,
+  "pubdate": "2004-01-01",
+  "epub": null,
+  "first": "2004-01-01",
+  "volume": "73",
+  "issue": null,
+  "pages": "269-292",
+  "doi": "10.1146/annurev.biochem.73.011303.073700",
+  "pmcid": null,
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Research Support, U.S. Gov't, P.H.S.",
+   "Research Support, Non-U.S. Gov't",
+   "Review",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "15590060": {
+  "file": "03a17231cdad7db4.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:15590060%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "The Ca2+/Mn2+ pumps in the Golgi apparatus.",
+  "authors": [
+   [
+    "Van Baelen",
+    "Kurt",
+    "K",
+    null
+   ],
+   [
+    "Dode",
+    "Leonard",
+    "L",
+    null
+   ],
+   [
+    "Vanoevelen",
+    "Jo",
+    "J",
+    null
+   ],
+   [
+    "Callewaert",
+    "Geert",
+    "G",
+    null
+   ],
+   [
+    "De Smedt",
+    "Humbert",
+    "H",
+    null
+   ],
+   [
+    "Missiaen",
+    "Ludwig",
+    "L",
+    null
+   ],
+   [
+    "Parys",
+    "Jan B",
+    "JB",
+    null
+   ],
+   [
+    "Raeymaekers",
+    "Luc",
+    "L",
+    null
+   ],
+   [
+    "Wuytack",
+    "Frank",
+    "F",
+    null
+   ]
+  ],
+  "journal": "Biochimica et biophysica acta",
+  "iso": "Biochim Biophys Acta",
+  "year": 2004,
+  "pubdate": "2004-12-01",
+  "epub": null,
+  "first": "2004-12-01",
+  "volume": "1742",
+  "issue": "1-3",
+  "pages": "103-112",
+  "doi": "10.1016/j.bbamcr.2004.08.018",
+  "pmcid": null,
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Review",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "15831496": {
+  "file": "c5876bb6cc9d4873.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:15831496%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "The secretory pathway Ca2+/Mn2+-ATPase 2 is a Golgi-localized pump with high affinity for Ca2+ ions.",
+  "authors": [
+   [
+    "Vanoevelen",
+    "Jo",
+    "J",
+    null
+   ],
+   [
+    "Dode",
+    "Leonard",
+    "L",
+    null
+   ],
+   [
+    "Van Baelen",
+    "Kurt",
+    "K",
+    null
+   ],
+   [
+    "Fairclough",
+    "Rebecca J",
+    "RJ",
+    null
+   ],
+   [
+    "Missiaen",
+    "Ludwig",
+    "L",
+    null
+   ],
+   [
+    "Raeymaekers",
+    "Luc",
+    "L",
+    null
+   ],
+   [
+    "Wuytack",
+    "Frank",
+    "F",
+    null
+   ]
+  ],
+  "journal": "The Journal of biological chemistry",
+  "iso": "J Biol Chem",
+  "year": 2005,
+  "pubdate": "2005-06-01",
+  "epub": "2005-04-14",
+  "first": "2005-04-14",
+  "volume": "280",
+  "issue": "24",
+  "pages": "22800-22808",
+  "doi": "10.1074/jbc.m501026200",
+  "pmcid": null,
+  "lic": "cc by",
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "20439740": {
+  "file": "f0e5e809dd5a4ca7.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:20439740%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Unique characteristics of Ca2+ homeostasis of the trans-Golgi compartment.",
+  "authors": [
+   [
+    "Lissandron",
+    "Valentina",
+    "V",
+    null
+   ],
+   [
+    "Podini",
+    "Paola",
+    "P",
+    null
+   ],
+   [
+    "Pizzo",
+    "Paola",
+    "P",
+    null
+   ],
+   [
+    "Pozzan",
+    "Tullio",
+    "T",
+    null
+   ]
+  ],
+  "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+  "iso": "Proc Natl Acad Sci U S A",
+  "year": 2010,
+  "pubdate": "2010-05-01",
+  "epub": "2010-05-03",
+  "first": "2010-05-03",
+  "volume": "107",
+  "issue": "20",
+  "pages": "9198-9203",
+  "doi": "10.1073/pnas.1004702107",
+  "pmcid": "PMC2889052",
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article"
+  ],
+  "comments": [
+   [
+    "Erratum in",
+    "Proc Natl Acad Sci U S A. 2011 Mar 15;108(11):4512"
+   ]
+  ]
+ },
+ "25555684": {
+  "file": "6daf33dfe559e81f.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:25555684%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Inositol 1,4,5-trisphosphate receptors in the endoplasmic reticulum: A single-channel point of view.",
+  "authors": [
+   [
+    "Mak",
+    "Don-On Daniel",
+    "DO",
+    null
+   ],
+   [
+    "Foskett",
+    "J Kevin",
+    "JK",
+    null
+   ]
+  ],
+  "journal": "Cell calcium",
+  "iso": "Cell Calcium",
+  "year": 2015,
+  "pubdate": "2015-07-01",
+  "epub": "2014-12-18",
+  "first": "2014-12-18",
+  "volume": "58",
+  "issue": "1",
+  "pages": "67-78",
+  "doi": "10.1016/j.ceca.2014.12.008",
+  "pmcid": "PMC4458407",
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "research-article",
+   "Review",
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "comments": []
+ },
+ "39353922": {
+  "file": "ec92fdf05697ae60.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:39353922%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "TMCO1 is upregulated in breast cancer and regulates the response to pro-apoptotic agents in breast cancer cells.",
+  "authors": [
+   [
+    "Bong",
+    "Alice H L",
+    "AHL",
+    null
+   ],
+   [
+    "Robitaille",
+    "Mélanie",
+    "M",
+    null
+   ],
+   [
+    "Lin",
+    "Sichun",
+    "S",
+    null
+   ],
+   [
+    "McCart-Reed",
+    "Amy",
+    "A",
+    null
+   ],
+   [
+    "Milevskiy",
+    "Michael",
+    "M",
+    null
+   ],
+   [
+    "Angers",
+    "Stéphane",
+    "S",
+    null
+   ],
+   [
+    "Roberts-Thomson",
+    "Sarah J",
+    "SJ",
+    null
+   ],
+   [
+    "Monteith",
+    "Gregory R",
+    "GR",
+    null
+   ]
+  ],
+  "journal": "Cell death discovery",
+  "iso": "Cell Death Discov",
+  "year": 2024,
+  "pubdate": "2024-10-01",
+  "epub": "2024-10-01",
+  "first": "2024-10-01",
+  "volume": "10",
+  "issue": "1",
+  "pages": "421",
+  "doi": "10.1038/s41420-024-02183-0",
+  "pmcid": "PMC11445413",
+  "lic": "cc by",
+  "oa": "Y",
+  "pubtype": [
+   "research-article",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "32820719": {
+  "file": "f85a79578288f764.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:32820719%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "An ER translocon for multi-pass membrane protein biogenesis.",
+  "authors": [
+   [
+    "McGilvray",
+    "Philip T",
+    "PT",
+    null
+   ],
+   [
+    "Anghel",
+    "S Andrei",
+    "SA",
+    null
+   ],
+   [
+    "Sundaram",
+    "Arunkumar",
+    "A",
+    null
+   ],
+   [
+    "Zhong",
+    "Frank",
+    "F",
+    null
+   ],
+   [
+    "Trnka",
+    "Michael J",
+    "MJ",
+    null
+   ],
+   [
+    "Fuller",
+    "James R",
+    "JR",
+    null
+   ],
+   [
+    "Hu",
+    "Hong",
+    "H",
+    null
+   ],
+   [
+    "Burlingame",
+    "Alma L",
+    "AL",
+    null
+   ],
+   [
+    "Keenan",
+    "Robert J",
+    "RJ",
+    null
+   ]
+  ],
+  "journal": "eLife",
+  "iso": "Elife",
+  "year": 2020,
+  "pubdate": "2020-08-01",
+  "epub": "2020-08-21",
+  "first": "2020-08-21",
+  "volume": "9",
+  "issue": null,
+  "pages": "e56889",
+  "doi": "10.7554/elife.56889",
+  "pmcid": "PMC7505659",
+  "lic": "cc by",
+  "oa": "Y",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "comments": []
+ },
+ "35927240": {
+  "file": "b91a3cd332157a69.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:35927240%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Ca&lt;sup&gt;2+&lt;/sup&gt; homeostasis maintained by TMCO1 underlies corpus callosum development via ERK signaling.",
+  "authors": [
+   [
+    "Yang",
+    "Ke-Yan",
+    "KY",
+    null
+   ],
+   [
+    "Zhao",
+    "Song",
+    "S",
+    null
+   ],
+   [
+    "Feng",
+    "Haiping",
+    "H",
+    null
+   ],
+   [
+    "Shen",
+    "Jiaqi",
+    "J",
+    null
+   ],
+   [
+    "Chen",
+    "Yuwei",
+    "Y",
+    null
+   ],
+   [
+    "Wang",
+    "Si-Tong",
+    "ST",
+    null
+   ],
+   [
+    "Wang",
+    "Si-Jia",
+    "SJ",
+    null
+   ],
+   [
+    "Zhang",
+    "Yu-Xin",
+    "YX",
+    null
+   ],
+   [
+    "Wang",
+    "Yun",
+    "Y",
+    null
+   ],
+   [
+    "Guo",
+    "Caixia",
+    "C",
+    null
+   ],
+   [
+    "Liu",
+    "Hongmei",
+    "H",
+    null
+   ],
+   [
+    "Tang",
+    "Tie-Shan",
+    "TS",
+    null
+   ],
+   [
+    "Tang",
+    "Tie-Shan",
+    "TS",
+    null
+   ]
+  ],
+  "journal": "Cell death & disease",
+  "iso": "Cell Death Dis",
+  "year": 2022,
+  "pubdate": "2022-08-01",
+  "epub": "2022-08-04",
+  "first": "2022-08-04",
+  "volume": "13",
+  "issue": "8",
+  "pages": "674",
+  "doi": "10.1038/s41419-022-05131-x",
+  "pmcid": "PMC9352667",
+  "lic": "cc by",
+  "oa": "Y",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "23639769": {
+  "file": "c5b2c302719ac95d.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:23639769%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "The role of intracellular calcium stores in synaptic plasticity and memory consolidation.",
+  "authors": [
+   [
+    "Baker",
+    "Kathryn D",
+    "KD",
+    null
+   ],
+   [
+    "Edwards",
+    "Thomas M",
+    "TM",
+    null
+   ],
+   [
+    "Rickard",
+    "Nikki S",
+    "NS",
+    null
+   ]
+  ],
+  "journal": "Neuroscience and biobehavioral reviews",
+  "iso": "Neurosci Biobehav Rev",
+  "year": 2013,
+  "pubdate": "2013-08-01",
+  "epub": "2013-04-29",
+  "first": "2013-04-29",
+  "volume": "37",
+  "issue": "7",
+  "pages": "1211-1239",
+  "doi": "10.1016/j.neubiorev.2013.04.011",
+  "pmcid": null,
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "Review",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "8891913": {
+  "file": "0e916a77f4653eed.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:8891913%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Formaldehyde-derived tetrahydroisoquinolines and tetrahydro-beta-carbolines in human urine.",
+  "authors": [
+   [
+    "Musshoff",
+    "F",
+    "F",
+    null
+   ],
+   [
+    "Daldrup",
+    "T",
+    "T",
+    null
+   ],
+   [
+    "Bonte",
+    "W",
+    "W",
+    null
+   ],
+   [
+    "Leitner",
+    "A",
+    "A",
+    null
+   ],
+   [
+    "Lesch",
+    "O M",
+    "OM",
+    null
+   ]
+  ],
+  "journal": "Journal of chromatography. B, Biomedical applications",
+  "iso": "J Chromatogr B Biomed Appl",
+  "year": 1996,
+  "pubdate": "1996-08-01",
+  "epub": null,
+  "first": "1996-08-01",
+  "volume": "683",
+  "issue": "2",
+  "pages": "163-176",
+  "doi": "10.1016/0378-4347(96)00106-5",
+  "pmcid": null,
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "19352492": {
+  "file": "9c6911c961b94b01.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:19352492%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Pxmp2 is a channel-forming protein in Mammalian peroxisomal membrane.",
+  "authors": [
+   [
+    "Rokka",
+    "Aare",
+    "A",
+    null
+   ],
+   [
+    "Antonenkov",
+    "Vasily D",
+    "VD",
+    null
+   ],
+   [
+    "Soininen",
+    "Raija",
+    "R",
+    null
+   ],
+   [
+    "Immonen",
+    "Hanna L",
+    "HL",
+    null
+   ],
+   [
+    "Pirilä",
+    "Päivi L",
+    "PL",
+    null
+   ],
+   [
+    "Bergmann",
+    "Ulrich",
+    "U",
+    null
+   ],
+   [
+    "Sormunen",
+    "Raija T",
+    "RT",
+    null
+   ],
+   [
+    "Weckström",
+    "Matti",
+    "M",
+    null
+   ],
+   [
+    "Benz",
+    "Roland",
+    "R",
+    null
+   ],
+   [
+    "Hiltunen",
+    "J Kalervo",
+    "JK",
+    null
+   ]
+  ],
+  "journal": "PloS one",
+  "iso": "PLoS One",
+  "year": 2009,
+  "pubdate": "2009-01-01",
+  "epub": "2009-04-07",
+  "first": "2009-04-07",
+  "volume": "4",
+  "issue": "4",
+  "pages": "e5090",
+  "doi": "10.1371/journal.pone.0005090",
+  "pmcid": "PMC2662417",
+  "lic": "cc by",
+  "oa": "Y",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "18565999": {
+  "file": "d9f2506cfbb80888.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:18565999%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "The Slc26a4 transporter functions as an electroneutral Cl-/I-/HCO3- exchanger: role of Slc26a4 and Slc26a6 in I- and HCO3- secretion and in regulation of CFTR in the parotid duct.",
+  "authors": [
+   [
+    "Shcheynikov",
+    "Nikolay",
+    "N",
+    null
+   ],
+   [
+    "Yang",
+    "Dongki",
+    "D",
+    null
+   ],
+   [
+    "Wang",
+    "Youxue",
+    "Y",
+    null
+   ],
+   [
+    "Zeng",
+    "Weizong",
+    "W",
+    null
+   ],
+   [
+    "Karniski",
+    "Lawrence P",
+    "LP",
+    null
+   ],
+   [
+    "So",
+    "Insuk",
+    "I",
+    null
+   ],
+   [
+    "Wall",
+    "Susan M",
+    "SM",
+    null
+   ],
+   [
+    "Muallem",
+    "Shmuel",
+    "S",
+    null
+   ]
+  ],
+  "journal": "The Journal of physiology",
+  "iso": "J Physiol",
+  "year": 2008,
+  "pubdate": "2008-08-01",
+  "epub": "2008-06-19",
+  "first": "2008-06-19",
+  "volume": "586",
+  "issue": "16",
+  "pages": "3813-3824",
+  "doi": "10.1113/jphysiol.2008.154468",
+  "pmcid": null,
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "comments": []
+ },
+ "15155570": {
+  "file": "f0fe1e0ac3b66241.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:15155570%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Mechanism of iodide/chloride exchange by pendrin.",
+  "authors": [
+   [
+    "Yoshida",
+    "Akio",
+    "A",
+    null
+   ],
+   [
+    "Hisatome",
+    "Ichiro",
+    "I",
+    null
+   ],
+   [
+    "Taniguchi",
+    "Shinichi",
+    "S",
+    null
+   ],
+   [
+    "Sasaki",
+    "Norihiro",
+    "N",
+    null
+   ],
+   [
+    "Yamamoto",
+    "Yasutaka",
+    "Y",
+    null
+   ],
+   [
+    "Miake",
+    "Junichiro",
+    "J",
+    null
+   ],
+   [
+    "Fukui",
+    "Hiroko",
+    "H",
+    null
+   ],
+   [
+    "Shimizu",
+    "Hideki",
+    "H",
+    null
+   ],
+   [
+    "Okamura",
+    "Tomohisa",
+    "T",
+    null
+   ],
+   [
+    "Okura",
+    "Tsuyoshi",
+    "T",
+    null
+   ],
+   [
+    "Igawa",
+    "Osamu",
+    "O",
+    null
+   ],
+   [
+    "Shigemasa",
+    "Chiaki",
+    "C",
+    null
+   ],
+   [
+    "Green",
+    "Eric D",
+    "ED",
+    null
+   ],
+   [
+    "Kohn",
+    "Leonard D",
+    "LD",
+    null
+   ],
+   [
+    "Suzuki",
+    "Koichi",
+    "K",
+    null
+   ]
+  ],
+  "journal": "Endocrinology",
+  "iso": "Endocrinology",
+  "year": 2004,
+  "pubdate": "2004-09-01",
+  "epub": "2004-05-20",
+  "first": "2004-05-20",
+  "volume": "145",
+  "issue": "9",
+  "pages": "4301-4308",
+  "doi": "10.1210/en.2004-0048",
+  "pmcid": null,
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "18365245": {
+  "file": "8e4a16a3424133b3.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:18365245%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Organic anion transporters OAT1 and OAT4 mediate the high affinity transport of glutarate derivatives accumulating in patients with glutaric acidurias.",
+  "authors": [
+   [
+    "Hagos",
+    "Yohannes",
+    "Y",
+    null
+   ],
+   [
+    "Krick",
+    "Wolfgang",
+    "W",
+    null
+   ],
+   [
+    "Braulke",
+    "Thomas",
+    "T",
+    null
+   ],
+   [
+    "Mühlhausen",
+    "Chris",
+    "C",
+    null
+   ],
+   [
+    "Burckhardt",
+    "Gerhard",
+    "G",
+    null
+   ],
+   [
+    "Burckhardt",
+    "Birgitta C",
+    "BC",
+    null
+   ]
+  ],
+  "journal": "Pflugers Archiv : European journal of physiology",
+  "iso": "Pflugers Arch",
+  "year": 2008,
+  "pubdate": "2008-10-01",
+  "epub": "2008-03-26",
+  "first": "2008-03-26",
+  "volume": "457",
+  "issue": "1",
+  "pages": "223-231",
+  "doi": "10.1007/s00424-008-0489-2",
+  "pmcid": null,
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "21264516": {
+  "file": "18749befc418bdc0.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:21264516%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "The sodium-dependent di- and tricarboxylate transporter, NaCT, is not responsible for the uptake of D-, L-2-hydroxyglutarate and 3-hydroxyglutarate into neurons.",
+  "authors": [
+   [
+    "Brauburger",
+    "Katja",
+    "K",
+    null
+   ],
+   [
+    "Burckhardt",
+    "Gerhard",
+    "G",
+    null
+   ],
+   [
+    "Burckhardt",
+    "Birgitta C",
+    "BC",
+    null
+   ]
+  ],
+  "journal": "Journal of inherited metabolic disease",
+  "iso": "J Inherit Metab Dis",
+  "year": 2011,
+  "pubdate": "2011-04-01",
+  "epub": "2011-01-25",
+  "first": "2011-01-25",
+  "volume": "34",
+  "issue": "2",
+  "pages": "477-482",
+  "doi": "10.1007/s10545-010-9268-2",
+  "pmcid": "PMC3063566",
+  "lic": "cc by-nc",
+  "oa": "Y",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "1218095": {
+  "file": "5e9513a9c55c6d9f.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:1218095%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "The reaction of choline dehydrogenase with some electron acceptors.",
+  "authors": [
+   [
+    "Barrett",
+    "M C",
+    "MC",
+    null
+   ],
+   [
+    "Dawson",
+    "A P",
+    "AP",
+    null
+   ]
+  ],
+  "journal": "The Biochemical journal",
+  "iso": "Biochem J",
+  "year": 1975,
+  "pubdate": "1975-12-01",
+  "epub": null,
+  "first": "1975-12-01",
+  "volume": "151",
+  "issue": "3",
+  "pages": "677-683",
+  "doi": "10.1042/bj1510677",
+  "pmcid": "PMC1172417",
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "research-article",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "34428349": {
+  "file": "25504f4fdca8cfa6.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:34428349%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "The mitochondrial coenzyme Q junction and complex III: biochemistry and pathophysiology.",
+  "authors": [
+   [
+    "Banerjee",
+    "Rishi",
+    "R",
+    null
+   ],
+   [
+    "Purhonen",
+    "Janne",
+    "J",
+    null
+   ],
+   [
+    "Kallijärvi",
+    "Jukka",
+    "J",
+    null
+   ]
+  ],
+  "journal": "The FEBS journal",
+  "iso": "FEBS J",
+  "year": 2022,
+  "pubdate": "2022-11-01",
+  "epub": "2021-08-30",
+  "first": "2021-08-30",
+  "volume": "289",
+  "issue": "22",
+  "pages": "6936-6958",
+  "doi": "10.1111/febs.16164",
+  "pmcid": null,
+  "lic": "cc by-nc",
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "Review",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "20207735": {
+  "file": "7d5ed17b9c073ed9.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:20207735%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Aldehyde dehydrogenase 7A1 (ALDH7A1) is a novel enzyme involved in cellular defense against hyperosmotic stress.",
+  "authors": [
+   [
+    "Brocker",
+    "Chad",
+    "C",
+    null
+   ],
+   [
+    "Lassen",
+    "Natalie",
+    "N",
+    null
+   ],
+   [
+    "Estey",
+    "Tia",
+    "T",
+    null
+   ],
+   [
+    "Pappa",
+    "Aglaia",
+    "A",
+    null
+   ],
+   [
+    "Cantore",
+    "Miriam",
+    "M",
+    null
+   ],
+   [
+    "Orlova",
+    "Valeria V",
+    "VV",
+    null
+   ],
+   [
+    "Chavakis",
+    "Triantafyllos",
+    "T",
+    null
+   ],
+   [
+    "Kavanagh",
+    "Kathryn L",
+    "KL",
+    null
+   ],
+   [
+    "Oppermann",
+    "Udo",
+    "U",
+    null
+   ],
+   [
+    "Vasiliou",
+    "Vasilis",
+    "V",
+    null
+   ]
+  ],
+  "journal": "The Journal of biological chemistry",
+  "iso": "J Biol Chem",
+  "year": 2010,
+  "pubdate": "2010-06-01",
+  "epub": "2010-03-05",
+  "first": "2010-03-05",
+  "volume": "285",
+  "issue": "24",
+  "pages": "18452-18463",
+  "doi": "10.1074/jbc.m109.077925",
+  "pmcid": "PMC2881771",
+  "lic": "cc by",
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "comments": []
+ },
+ "27697925": {
+  "file": "17672155ca8f5286.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:27697925%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Simple rules for passive diffusion through the nuclear pore complex.",
+  "authors": [
+   [
+    "Timney",
+    "Benjamin L",
+    "BL",
+    null
+   ],
+   [
+    "Raveh",
+    "Barak",
+    "B",
+    null
+   ],
+   [
+    "Mironska",
+    "Roxana",
+    "R",
+    null
+   ],
+   [
+    "Trivedi",
+    "Jill M",
+    "JM",
+    null
+   ],
+   [
+    "Kim",
+    "Seung Joong",
+    "SJ",
+    null
+   ],
+   [
+    "Russel",
+    "Daniel",
+    "D",
+    null
+   ],
+   [
+    "Wente",
+    "Susan R",
+    "SR",
+    null
+   ],
+   [
+    "Sali",
+    "Andrej",
+    "A",
+    null
+   ],
+   [
+    "Rout",
+    "Michael P",
+    "MP",
+    null
+   ]
+  ],
+  "journal": "The Journal of cell biology",
+  "iso": "J Cell Biol",
+  "year": 2016,
+  "pubdate": "2016-10-01",
+  "epub": "2016-10-03",
+  "first": "2016-10-03",
+  "volume": "215",
+  "issue": "1",
+  "pages": "57-76",
+  "doi": "10.1083/jcb.201601004",
+  "pmcid": "PMC5057280",
+  "lic": "cc by-nc-sa",
+  "oa": "Y",
+  "pubtype": [
+   "research-article",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "10358010": {
+  "file": "d0ea5ed70ec6d735.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:10358010%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Functional characterization of the Betaine/gamma-aminobutyric acid transporter BGT-1 expressed in Xenopus oocytes.",
+  "authors": [
+   [
+    "Matskevitch",
+    "I",
+    "I",
+    null
+   ],
+   [
+    "Wagner",
+    "C A",
+    "CA",
+    null
+   ],
+   [
+    "Stegen",
+    "C",
+    "C",
+    null
+   ],
+   [
+    "Bröer",
+    "S",
+    "S",
+    null
+   ],
+   [
+    "Noll",
+    "B",
+    "B",
+    null
+   ],
+   [
+    "Risler",
+    "T",
+    "T",
+    null
+   ],
+   [
+    "Kwon",
+    "H M",
+    "HM",
+    null
+   ],
+   [
+    "Handler",
+    "J S",
+    "JS",
+    null
+   ],
+   [
+    "Waldegger",
+    "S",
+    "S",
+    null
+   ],
+   [
+    "Busch",
+    "A E",
+    "AE",
+    null
+   ],
+   [
+    "Lang",
+    "F",
+    "F",
+    null
+   ]
+  ],
+  "journal": "The Journal of biological chemistry",
+  "iso": "J Biol Chem",
+  "year": 1999,
+  "pubdate": "1999-06-01",
+  "epub": null,
+  "first": "1999-06-01",
+  "volume": "274",
+  "issue": "24",
+  "pages": "16709-16716",
+  "doi": "10.1074/jbc.274.24.16709",
+  "pmcid": null,
+  "lic": "cc by",
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "19843525": {
+  "file": "356e7b6bd3687bbe.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:19843525%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Vesicular inhibitory amino acid transporter is a Cl-/gamma-aminobutyrate Co-transporter.",
+  "authors": [
+   [
+    "Juge",
+    "Narinobu",
+    "N",
+    null
+   ],
+   [
+    "Muroyama",
+    "Akiko",
+    "A",
+    null
+   ],
+   [
+    "Hiasa",
+    "Miki",
+    "M",
+    null
+   ],
+   [
+    "Omote",
+    "Hiroshi",
+    "H",
+    null
+   ],
+   [
+    "Moriyama",
+    "Yoshinori",
+    "Y",
+    null
+   ]
+  ],
+  "journal": "The Journal of biological chemistry",
+  "iso": "J Biol Chem",
+  "year": 2009,
+  "pubdate": "2009-12-01",
+  "epub": "2009-10-20",
+  "first": "2009-10-20",
+  "volume": "284",
+  "issue": "50",
+  "pages": "35073-35078",
+  "doi": "10.1074/jbc.m109.062414",
+  "pmcid": "PMC2787368",
+  "lic": "cc by",
+  "oa": "N",
+  "pubtype": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "36867705": {
+  "file": "97d69d805aacc019.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SPCA1%20structure%20Ca2%2B/Mn2%2B%20ATPase%20cryo-EM%20AND%20src%3Amed&resultType=core&format=json&pageSize=8",
+  "hits": 9,
+  "title": "Cryo-EM structures of human SPCA1a reveal the mechanism of Ca<sup>2+</sup>/Mn<sup>2+</sup> transport into the Golgi apparatus.",
+  "authors": [
+   [
+    "Chen",
+    "Zhenghao",
+    "Z",
+    null
+   ],
+   [
+    "Watanabe",
+    "Satoshi",
+    "S",
+    null
+   ],
+   [
+    "Hashida",
+    "Hironori",
+    "H",
+    null
+   ],
+   [
+    "Inoue",
+    "Michio",
+    "M",
+    null
+   ],
+   [
+    "Daigaku",
+    "Yasukazu",
+    "Y",
+    null
+   ],
+   [
+    "Kikkawa",
+    "Masahide",
+    "M",
+    null
+   ],
+   [
+    "Inaba",
+    "Kenji",
+    "K",
+    null
+   ]
+  ],
+  "journal": "Science advances",
+  "iso": "Sci Adv",
+  "year": 2023,
+  "pubdate": "2023-03-01",
+  "epub": "2023-03-03",
+  "first": "2023-03-03",
+  "volume": "9",
+  "issue": "9",
+  "pages": "eadd9742",
+  "doi": "10.1126/sciadv.add9742",
+  "pmcid": "PMC9984183",
+  "lic": "cc by-nc",
+  "oa": "Y",
+  "pubtype": [
+   "research-article",
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "11290381": {
+  "file": "1b9d17ab87233a3b.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:11290381%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "Inhibitory effects of endogenous dopaminergic neurotoxin, norsalsolinol on dopamine secretion in PC12 rat pheochromocytoma cells.",
+  "authors": [
+   [
+    "Maruyama",
+    "Y",
+    "Y",
+    null
+   ],
+   [
+    "Teraoka",
+    "H",
+    "H",
+    null
+   ],
+   [
+    "Iwata",
+    "H",
+    "H",
+    null
+   ],
+   [
+    "Kazusaka",
+    "A",
+    "A",
+    null
+   ],
+   [
+    "Fujita",
+    "S",
+    "S",
+    null
+   ]
+  ],
+  "journal": "Neurochemistry international",
+  "iso": "Neurochem Int",
+  "year": 2001,
+  "pubdate": "2001-06-01",
+  "epub": null,
+  "first": "2001-06-01",
+  "volume": "38",
+  "issue": "7",
+  "pages": "567-572",
+  "doi": "10.1016/s0197-0186(00)00121-2",
+  "pmcid": null,
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Journal Article"
+  ],
+  "comments": []
+ },
+ "15016471": {
+  "file": "b99344cacf4fdfd3.txt",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:15016471%20AND%20src:med&resultType=core&format=json",
+  "hits": 1,
+  "title": "The role of glutamine transaminase K (GTK) in sulfur and alpha-keto acid metabolism in the brain, and in the possible bioactivation of neurotoxicants.",
+  "authors": [
+   [
+    "Cooper",
+    "Arthur J L",
+    "AJ",
+    null
+   ]
+  ],
+  "journal": "Neurochemistry international",
+  "iso": "Neurochem Int",
+  "year": 2004,
+  "pubdate": "2004-06-01",
+  "epub": null,
+  "first": "2004-06-01",
+  "volume": "44",
+  "issue": "8",
+  "pages": "557-577",
+  "doi": "10.1016/j.neuint.2003.12.002",
+  "pmcid": null,
+  "lic": null,
+  "oa": "N",
+  "pubtype": [
+   "Research Support, U.S. Gov't, P.H.S.",
+   "Review",
+   "Journal Article"
+  ],
+  "comments": [
+   [
+    "Erratum in",
+    "Neurochem Int. 2004 Oct;45(5):783"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+docs/study_sheet.md|3|3|271
+docs/study_sheet.md|9|9|about 50,000 nodes and 270,000 edges
+docs/study_sheet.md|22|22|R0
+docs/study_sheet.md|56|56|decided in item 37 (not built)
+docs/study_sheet.md|62|62|None of this is built: today a drug enters at +1 on its own node
+docs/study_sheet.md|76|76|exact only because everything inside the loop is linear
+docs/study_sheet.md|160|160|cannot raise one metabolite and lower another through the same relation pair
+docs/study_sheet.md|160|160|The operator's 476 gains (28 relations x 17 channels) are each shared by every edge of their relation
+docs/study_sheet.md|176|176|only sign and ratios carry meaning
+docs/study_sheet.md|182|182|sign
+docs/study_sheet.md|187|187|Signed share of a target's total incoming weight
+docs/study_sheet.md|188|188|Whether resting inputs should dilute it is the 9.16 modelling choice, not an established fact
+docs/study_sheet.md|191|191|steady drug occupancy at a maintenance dose
+docs/study_sheet.md|192|192|real sensitivities differ edge by edge
+docs/study_sheet.md|193|193|Shared across drugs
+docs/study_sheet.md|194|194|no receptor adaptation
+docs/study_sheet.md|194|194|its size is not calibrated to any measured concentration
+docs/study_sheet.md|198|198|what the head reads, not a physiological quantity
+docs/study_sheet.md|201|201|cancel
+docs/study_sheet.md|204|204|is not an incidence rate
+docs/study_sheet.md|218|218|Contraction bound
+docs/study_sheet.md|218|218|Item 37f (not built) removes the 0.9 clamp, so several steady states are possible; item 40 reads the one reached from rest as the exposure rises
+docs/study_sheet.md|228|228|Occupancy (not a model input)
+docs/study_sheet.md|244|244|One lane's response reaches another only through the shared extracellular pool and the expansion W
+docs/study_sheet.md|256|256|The pool shares in the decided version are the pump-clamped pool sensitivities
+docs/study_sheet.md|337|337|Uniqueness is then no longer guaranteed
+docs/study_sheet.md|345|345|D cancels at steady state
+docs/study_sheet.md|345|345|Metabolic control analysis says this is the physical reading: a steady-state gain is an elasticity times a flux share
+docs/study_sheet.md|348|348|(I - G)^{-1}\tilde u
+docs/study_sheet.md|351|351|harmonic
+docs/study_sheet.md|353|357|developmental residue, episodic decompensation
+docs/study_sheet.md|353|357|receptor adaptation loops
+docs/study_sheet.md|353|357|nodes whose relaxation time is near the observation time
+docs/study_sheet.md|356|356|full fixed point of the mean dose
+docs/study_sheet.md|367|367|bites mainly against endogenous ligands
+docs/study_sheet.md|368|368|A pure PAM does nothing without its orthosteric ligand
+docs/study_sheet.md|369|369|not told apart
+docs/study_sheet.md|370|370|integral control in some form is necessary for a robust implementation of perfect adaptation
+docs/study_sheet.md|370|370|Partly
+docs/study_sheet.md|371|371|154 of 222 drugs enter at 1, the size of a complete knockout or full activation, whatever their dose
+docs/study_sheet.md|372|372|1e-11
+docs/study_sheet.md|374|374|excluded by the contraction bound as built
+docs/study_sheet.md|374|374|Whether any label depends on these dynamics is unmeasured
+docs/study_sheet.md|374|374|Needed if the labels depend on it
+docs/study_sheet.md|426|426|rank
+docs/study_sheet.md|430|430|decided in outline

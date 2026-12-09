@@ -1,0 +1,7 @@
+# SHA-256 of the uncompressed files filed here as <name>.json.gz (gzip -9 -n; gunzip -k restores these bytes).
+79fecbabad571d8b82e6c982277362ee5063b7d95b7e6e5e907c031e15a02c55  control2.json
+06a3800d1dfe10aa620b0b49351c11b84d0d37c741affa5d77a8bdf565c162a7  control2_d54b86c6.json
+839119313ea2e496c033cd36ea7e6a013918e5d8da3d1d817bc5554b42e5ae01  control3.json
+baea91388ebb6698128db74cf29c8ce5cd9ef1bcfe5f021d9c1790180edf5b0e  control3_81543e45.json
+f9143e4ba6f24e746bc719eb62e1abc166cccd5797f5c61b45c92dd20e4aa057  control3_b_expected.json
+83c55d5c8fa4643653e898ba1cdb0084a373153b990c5923a5d00a5526a39e2e  review_checks/partial2.json

@@ -1,0 +1,5 @@
+PIL:45-47 test values, not sourced, registered or physiological
+PR:3172-3172 vanishing better than dead gradients
+PR:4026-4026 accelerated by Anderson mixing
+SS:356-356 full fixed point of the mean dose
+PR:4005-4005 therapeutic input

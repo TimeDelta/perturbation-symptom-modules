@@ -1,0 +1,4 @@
+head 4b3b3806
+A post_loop/raw/inert/own_field bernoulli fixed largest centre difference 0.0 width 0.0 train 0.6269807528798246 0.6269807528798246 held-out 0.627899966305807 0.627899966305807 gains 0.0
+A inside/raw/inert/node expected free largest centre difference 0.0 width 0.0 train 0.6310394611257962 0.6310394611257962 held-out 0.6305559316510901 0.6305559316510901 gains 0.0
+B_clean post_loop/normalised/live/own_field bernoulli fixed largest centre difference 0.0 width 0.0 train 0.6116913433964964 0.6116913433964964 held-out 0.6119881173102976 0.6119881173102976 gains 0.0

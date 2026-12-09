@@ -1,0 +1,71 @@
+=== K1 lanes: shared adjacency, expression as a positive per-node factor
+class A: product-rule T = +0.60; shared S (wX=1.0, wY=1.0) times b=0.80: T = +0.00
+class A: product-rule T = +0.60; shared S (wX=0.8, wY=0.2) times b=0.80: T = +0.48
+class A: product-rule T = +0.60; shared S (wX=0.2, wY=0.8) times b=0.80: T = -0.48
+class A: product-rule T = +0.60; shared S (wX=0.5, wY=0.5) times b=0.80: T = +0.00
+class B: product-rule T = -0.60; shared S (wX=1.0, wY=1.0) times b=0.80: T = +0.00
+class B: product-rule T = -0.60; shared S (wX=0.8, wY=0.2) times b=0.80: T = +0.48
+class B: product-rule T = -0.60; shared S (wX=0.2, wY=0.8) times b=0.80: T = -0.48
+class B: product-rule T = -0.60; shared S (wX=0.5, wY=0.5) times b=0.80: T = +0.00
+any shared (wX, wY) and any b > 0 give T the same sign in A and B; the product rule gives +0.60 and -0.60
+
+=== K2 binding at steady state (single carrier, single site, test fu = 0.1 at rest, share 1)
+carrier change -0.5: decided edge +0.450; total held fixed +0.818; constant dosing, free-form elimination 0.000
+carrier change +0.5: decided edge -0.450; total held fixed -0.310; constant dosing, free-form elimination 0.000
+ODE, carrier x1.0: steady free 0.5000, total 5.0000
+ODE, carrier x0.5: steady free 0.5000, total 2.7500
+ODE, carrier x1.5: steady free 0.5000, total 7.2500
+elimination of the total, carrier x1.0: free 0.0500 (change +0.000)
+elimination of the total, carrier x0.5: free 0.0909 (change +0.818)
+
+=== K3 one universal clearance node: per-substrate edges collapse into one state
+CL node change (sum over substrate edges) = -1.10; it is the same number for A, B and X
+compound A: exact steady-state level change at constant dosing +4.000
+compound B: exact steady-state level change at constant dosing +0.000
+compound X: exact steady-state level change at constant dosing +0.429
+second substrate at b = 2.0: A's clearance x0.533, A's level +0.875; registered form: 0 (EQ:1490-1491)
+
+=== K4 two compounds at one site: occupancies computed alone and summed, against competition
+a=9.0, b=4.0: summed alone 1.700; joint occupancy 0.929
+a=1.0, b=1.0: summed alone 1.000; joint occupancy 0.667
+a=0.25, b=0.25: summed alone 0.400; joint occupancy 0.333
+agonist a=4 alone activates 0.800; with antagonist b=4 0.444; additive inputs give +0.000 (activation change, rest 0)
+
+=== K5 combination history: allele held at full level, then compound ramped, against both ramped together
+allele held, compound ramped: final [ 1.     -0.9997]
+both ramped together:          final [-0.9999  1.    ]
+
+=== K6 quantities fixed at rest that the settled state moves (single-site competitive model, test values)
+antagonist: input -theta = -0.900; exact with endogenous agonist -0.818
+  endogenous agonist change +0.0: exact -0.818; additive -0.900
+  endogenous agonist change +1.0: exact -0.667; additive -0.400
+  endogenous agonist change -0.5: exact -0.905; additive -1.150
+  effect of doubling the agonist under the block: exact +0.152, additive +0.500
+  modulator k=2 at agonist tone 0.0: activation 0.000 -> 0.000; additive input the same at every tone
+  modulator k=2 at agonist tone 0.25: activation 0.200 -> 0.333; additive input the same at every tone
+  modulator k=2 at agonist tone 1.0: activation 0.500 -> 0.667; additive input the same at every tone
+  inactivated share 0.1: occupancy 0.246
+  inactivated share 0.2: occupancy 0.384
+  inactivated share 0.3: occupancy 0.479
+  pH 7.4: neutral fraction of a pKa-9.5 base 0.00788
+  pH 7.2: neutral fraction of a pKa-9.5 base 0.00499
+  pH 7.0: neutral fraction of a pKa-9.5 base 0.00315
+  inside pH 4.8, outside 7.2: trapped ratio (neutral form alone permeant) 249.9
+  inside pH 5.3, outside 7.2: trapped ratio (neutral form alone permeant) 79.0
+  inside pH 5.8, outside 7.2: trapped ratio (neutral form alone permeant) 25.0
+  V -72.6: available share 0.891
+  V -68.0: available share 0.791
+  V -65.0: available share 0.697
+
+=== K7 threshold output read from a settled potential (test values: threshold 10 mV above rest)
+settled change 5.0 mV: rate at the settled value 0.000; mean rate with 5 mV spread 0.417; a linear edge passes 5.0 x its slope at rest
+settled change 8.0 mV: rate at the settled value 0.000; mean rate with 5 mV spread 1.156; a linear edge passes 8.0 x its slope at rest
+settled change 12.0 mV: rate at the settled value 2.000; mean rate with 5 mV spread 3.165; a linear edge passes 12.0 x its slope at rest
+
+=== K8 space: one well-mixed node against a release site and a distant receptor (test values)
+release x1.0: receptor at the site 0.667, at 3 lambda 0.091, mean concentration 0.1000, receptor at the mean 0.167
+release x2.0: receptor at the site 0.800, at 3 lambda 0.166, mean concentration 0.2000, receptor at the mean 0.286
+
+=== K9 a change of structure is an input at every node whose edges changed, not at the seed
+steady state on the fixed graph [1.  0.6 0.3] ; on the changed graph [1.   0.6  0.06]
+input the fixed graph would need to reach it [ 1.    0.   -0.24] (nonzero at node 2, which the seed does not touch)

@@ -1011,3 +1011,16 @@ beyond the check, was corrected in place. No number measured on the worlds chang
 
 The working files of this correction (the record before it, the replacement script and the recounts) are in the
 session's scratch folder, `fable_queue_1208/S2_fix_work/`.
+
+**Added 9 December 2026: the controls' results page and raw outputs that section 9 reads in the scratch folder are
+filed.** `ph_controls_1207/results.md` and `review.progress.md` are
+`docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md` and its `.review.progress.md`; `control2.json` and
+`control3.json` are `control2.json.gz` and `control3.json.gz` in its folder (`gunzip -k` restores the exact bytes, whose
+SHA-256 its `SHA256SUMS` lists), so this record's scripts can be run again: on 9 December 2026 `recompute_control2.py` and
+`recompute_control3.py`, run on the filed copies, wrote logs identical to `control2_recompute.log` and
+`control3_recompute.log` beside this record, and CSV files equal to these row for row.
+
+**Added 9 December 2026: the code is on `main`.** `experiments/ph_optimum_planted_controls.py` and
+`tests/test_ph_optimum_planted_controls.py` landed on `main` on 9 December 2026 as rebased copies of branch
+`ph-controls-1207`'s commits, so their hashes there differ from the ones this record names. The commits named here,
+`eb838355` to `4b3b3806`, which the run used, stay on `origin/backup/2026-12-08/ph-controls-1207`.

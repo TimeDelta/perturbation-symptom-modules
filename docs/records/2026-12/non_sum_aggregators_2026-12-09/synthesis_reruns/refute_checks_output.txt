@@ -1,0 +1,58 @@
+
+== R1 one saturable edge with e = H/(1+H), plus one linear (e = 1) in-edge
+H 1.0, saturable input -> infinity, linear input +0.0: SUM node 1.0000, product node 1.0000 (H = 1.0)
+H 1.0, saturable input -> infinity, linear input +0.5: SUM node 1.5000, product node 2.0000 (H = 1.0)
+H 1.0, saturable input -> infinity, linear input +2.0: SUM node 3.0000, product node 5.0000 (H = 1.0)
+
+== R2 the ceiling of w g f(x) against f(g x) with e = H/(1+H)
+gain 1.0, weight 1.0: gain and weight outside the map, ceiling 1.0000; inside, ceiling 1.0000 (H = 1.0)
+gain 0.5, weight 1.0: gain and weight outside the map, ceiling 0.5000; inside, ceiling 1.0000 (H = 1.0)
+gain 2.0, weight 0.4: gain and weight outside the map, ceiling 0.8000; inside, ceiling 1.0000 (H = 1.0)
+
+== R3 two factors: e = (0.875, 0.0) against (0.875, 1.0)
+e2 = 0.0: both inputs at 0: node 0.0000; second factor's slope at rest 0.0
+e2 = 0.0: both inputs at 1: node 0.7778; second factor's slope at rest 0.0
+e2 = 0.0: both inputs at 10: node 3.8889; second factor's slope at rest 0.0
+e2 = 0.0: both inputs at 1e+06: node 6.9999; second factor's slope at rest 0.0
+e2 = 1.0: both inputs at 0: node 0.0000; second factor's slope at rest 1.0
+e2 = 1.0: both inputs at 1: node 2.5556; second factor's slope at rest 1.0
+e2 = 1.0: both inputs at 10: node 52.7778; second factor's slope at rest 1.0
+e2 = 1.0: both inputs at 1e+06: node 7999951.0004; second factor's slope at rest 1.0
+ceiling of (0.875, 0.0): 1/(0.125 * 1) - 1 = 7.0, the second edge silent at every input; of (0.875, 1.0): unbounded
+
+== R4 Hill edge with ceiling H: f(-1), slope at rest, and e = H/(1+H)
+n 1.0: f(-1) = -1.0000, ceiling 1.0000, slope at rest 0.5000, n H/(1+H) = 0.5000, H/(1+H) = 0.5000
+n 2.0: f(-1) = -1.0000, ceiling 1.0000, slope at rest 1.0000, n H/(1+H) = 1.0000, H/(1+H) = 0.5000
+n 3.0: f(-1) = -1.0000, ceiling 1.0000, slope at rest 1.5000, n H/(1+H) = 1.5000, H/(1+H) = 0.5000
+
+== R5 a Complex entity with members A, B (primary VAMP2-like) and B' (curated alternative of B, share s = 0.2)
+alternative lost: ALL-OF min -1.000, ALL-OF product -1.000, pair grouped as one member -0.200, decided share sum -0.100
+primary lost: ALL-OF min -1.000, ALL-OF product -1.000, pair grouped as one member -0.800, decided share sum -0.400
+both lost: ALL-OF min -1.000, ALL-OF product -1.000, pair grouped as one member -1.000, decided share sum -0.500
+
+== R6 receptor activation node RCPT_ = expression x occupancy; blocker occupancy 0.9, agonist resting occupancy 0.5
+compound on the receptor protein (as built): protein -0.900, RCPT_ -0.900; compound at the ligand's site on RCPT_ (Z6): -0.818
+
+== R7 row 1, rule 'A or B or C': ROUTES with shares pi_r, one route per gene
+routes ['A', 'B', 'C'], shares [0.6, 0.3, 0.1]: one share per catalyzed_by edge (3 edges, 3 shares); losing A gives -0.60, against equal shares -0.333
+
+== R8 a Reactome Complex entity with two members and a producing reaction (product_of) and a consumer (depletes)
+members (-0.5, 0.0), production +0.4, consumption +0.2: ALL-OF x SUM(flux) -0.450; ALL-OF ignoring the flux edges -0.500; decided share sum -0.075
+
+== R9 draft row 9.167 and the 9.81 pointer
+length 3443 (ceiling 19000); emphasis markers 14 (paired: True); cells 3; row id parsed 9.167
+owner's acceptance quoted exactly: True; constraint quoted exactly: True; the question itself quoted: False
+  quote 'saturation inside the fixed-point loop, soft (Michaelis-Menten or Hill': PR
+  quote 'Saturation belongs to the edge, not the node': OD:201
+  quote 'at the nodes whose mechanism saturates': OD:201
+  quote 'on the edges whose binding step saturates': OD:201
+  quote 'where no ceiling exists': PR
+  note (3)'s linear list holds `encodes`: True
+  note (3)'s linear list holds `regulates_transcription_of`: True
+  note (3)'s linear list holds `member_of`: True
+  note (3)'s linear list holds `product_of`: True
+  note (3)'s linear list holds `driving_force`: True
+  OD:201 writes the map as in the row: True
+  OD:201 also names Hill: False; PR 37e sources Hill coefficients: True
+  9.81 now 18650; pointer adds 119; after 18769
+  dated-addition forms in OD: '**Added <date>:**' 10, '**Added <date>**:' 4

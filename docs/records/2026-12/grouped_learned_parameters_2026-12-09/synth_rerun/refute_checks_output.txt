@@ -1,0 +1,184 @@
+refute_checks.py, 9 December 2026; numpy 2.5.3 ; test values only, not physiology
+
+==============================================================================================================
+R1 the per-edge map (identifiability facts 1 to 3, I1): closed forms and the +-x SE identities
+==============================================================================================================
+f(-1, e) = [-1. -1. -1. -1. -1.]
+df/de complex-step vs x(1+x)/(1+(1-e)x)^2: max diff 1.67e-16
+df/de - f/e vs e x^2/(1+(1-e)x)^2: max diff 4.16e-17
+x = +-0.2: SE(e) scale known 3.572 (x SE 0.7145); scale free 35.18 (x^2 SE 1.4071)
+x = +-0.1: SE(e) scale known 7.089 (x SE 0.7089); scale free 141.2 (x^2 SE 1.4124)
+x = +-0.05: SE(e) scale known 14.15 (x SE 0.7075); scale free 565.5 (x^2 SE 1.4138)
+one loss plus +-0.1, scale free: SE(e) 7.107
+[elapsed 0 s]
+
+==============================================================================================================
+R2 design G1: placements, the single-substrate law, and (g, e) with a continuous readout
+==============================================================================================================
+multiplier 1 + g f = -0.5000; inside 1 + f(g x) = -2.0000; exponent (1 + f)^g = +0.0000; as e (0.6): 1 + f_0.6(-1) = +0.0000
+e = 1.5: denominator 1 + (1 - e) x is zero at x = 2.0
+  g 1.0, e 0.5 (g e 0.5): max |law - (1 + f)^g| over [-1, 3] = 2.220e-16
+  g 2.0, e 0.25 (g e 0.5): max |law - (1 + f)^g| over [-1, 3] = 9.017e-02
+  g 0.625, e 0.8 (g e 0.5): max |law - (1 + f)^g| over [-1, 3] = 1.730e-01
+negative-sign FACTOR 1 - f_e(x) (not checked by design.md):
+  e 0.3: at x = 1, 3, 10, 1e6: +0.8235, +0.7097, +0.6250, +0.5714; zero at x = inf
+  e 0.5: at x = 1, 3, 10, 1e6: +0.6667, +0.4000, +0.1667, +0.0000; zero at x = inf
+  e 0.8: at x = 1, 3, 10, 1e6: +0.3333, -0.5000, -1.6667, -3.0000; zero at x = 1.667
+  e 0.95: at x = 1, 3, 10, 1e6: +0.0952, -1.4783, -5.3333, -17.9996; zero at x = 1.111
+  non-competitive inhibitor (I0/Ki 1, slope -0.5): factor at x 1.0: 0.6667; 1 - f_0.5(x): 0.6667; 1 - f_0.8: 0.3333
+  non-competitive inhibitor (I0/Ki 1, slope -0.5): factor at x 3.0: 0.4000; 1 - f_0.5(x): 0.4000; 1 - f_0.8: -0.5000
+  small     U(-0.1,0.1): median over 20 draws corr(g, e) -0.99981; SE(g) 3.965; SE(e) 1.982
+  moderate  U(-0.5,0.5): median over 20 draws corr(g, e) -0.99433; SE(g) 0.1461; SE(e) 0.07568
+  large     U(-1.0,2.0): median over 20 draws corr(g, e) -0.98516; SE(g) 0.03669; SE(e) 0.01635
+[elapsed 0 s]
+
+==============================================================================================================
+R3 design G3/G3b (SITE), G4 (ROUTES), G5 (pool), G6/G6b (VM_c), G7 (reversible), G8-G11
+==============================================================================================================
+site: theta [0.4 0.2]; max |exact - (1 + x_A)/(1 + sum theta x)| 4.44e-16
+direct per-group theta 0.4 at k = 3: free share -0.20
+agonist gain 0.6 read as theta_A = 0.4, 1 competitor(s) of gain 0.25: free share +0.35
+agonist gain 0.6 read as theta_A = 0.4, 2 competitor(s) of gain 0.25: free share +0.10
+agonist gain 0.6 read as theta_A = 0.4, 3 competitor(s) of gain 0.25: free share -0.15
+site, gain 0.8 as a multiplier on the deviation, agonist lost (y = -1): 1 + g y = +0.20
+site, gain 1.2 as a multiplier on the deviation, agonist lost (y = -1): 1 + g y = -0.20
+normalised per-group log-affinities: smallest free share over 20,000 sites 6.760e-07 (> 0)
+site with a gain: rank of d(slopes)/d(g, theta_A, theta_j) = 2 of 3
+routes groups [0, 0, 0]: shares [0.3333 0.3333 0.3333] sum 1.000000000000
+routes groups [0, 1, 1]: shares [0.6003 0.1998 0.1998] sum 1.000000000000
+one group: d shares / d logit = [0. 0. 0.]
+loss of route A at shares (0.6, 0.3, 0.1): -0.600; at equal shares -0.333
+BEW as-built weights normalised: 0.539/0.461; nCPM within the class: 0.889/0.111
+lambda 0.05: 1/lambda - (1 - lambda)/lambda = 1.000000000000
+lambda 0.3: 1/lambda - (1 - lambda)/lambda = 1.000000000000
+lambda 0.8: 1/lambda - (1 - lambda)/lambda = 1.000000000000
+balance (y_p - (1 - lam) y_c)/lam = 1.8000; production gain + 0.5: 2.0000
+sigmoid(-30) = 9.3576e-14, 1/lambda = 1.0686e+13
+s_K from 1 - 2 s_K = -0.273: 0.6365; equal split, any K+ pores blocked: >= 1 - s_K = 0.3635
+VM_c (own test conductances, V0 -78.60 mV): law vs exact mean, 2,000 random changes, max |diff| 3.91e-14 mV
+  design's values, gain 0.8 inside numerator and denominator, pore 0 blocked: +15.1385 mV; as a plain multiplier on the message: +19.6800 mV
+  design's values, gain 1.0 inside numerator and denominator, pore 0 blocked: +24.6000 mV; as a plain multiplier on the message: +24.6000 mV
+  design's values, gain 1.2 inside numerator and denominator, pore 0 blocked: +42.1714 mV; as a plain multiplier on the message: +29.5200 mV
+reversible: W_S 1.466667, W_P -0.766667; second set rho 0.35 theta_S 0.0718 theta_P 0.2282
+  xS -0.5 xP 0.0: set 1 -0.81481, set 2 -0.76064
+  xS 0.0 xP 1.0: set 1 -0.69697, set 2 -0.62422
+  xS -0.9 xP 0.5: set 1 -1.95785, set 2 -1.62301
+Hill n 2 theta0 0.5 at x -0.5: 0.4000; gain exponent 2 on n 1: 0.4444
+entry gain 1.3, occupancy 0.9: multiplier -0.1700; exponent 0.0501
+two ligands, occupancies 0.9, 0.8: one site 0.9286; independent 0.9800
+cyclase ROUTES, slopes (pi_s e_Gs, pi_s e_bg) against (pi_s, e_Gs, e_bg): rank 2 of 3
+[elapsed 0 s]
+
+==============================================================================================================
+R9 identifiability fact 4 / I6 A: rank deficiency of the at-rest log layout log g_r + log e_G against the number of connected components of the relation-group graph, 200 random layouts
+==============================================================================================================
+  deficiency == components in 200 of 200 layouts
+[elapsed 0 s]
+
+==============================================================================================================
+R12 identifiability I5 / refute_math Q18: one node, m1, m2 ~ U(-0.5, 0.5) moved together, N 500, lambda 1, logistic head b0 -1; median over 50 draws (own draws)
+==============================================================================================================
+  b1  1.0: SE(lambda) head known 1.223, head learned 1.317
+  b1  3.0: SE(lambda) head known 0.502, head learned 0.562
+  b1 10.0: SE(lambda) head known 0.251, head learned 0.338
+  one moving input (m2 = 0): max |d y / d lambda| = 1.8e-16
+[elapsed 0 s]
+
+==============================================================================================================
+R21 identifiability I5's reading of LRE:700-704 power_mean: one message 0.37, two zero messages clamped at 1e-30
+==============================================================================================================
+  p 1.0: 0.123333
+  p 1.01: 0.183861
+  p 1.02: 0.244633
+  p 1.05: 0.346939
+  p 1.1: 0.369184
+  p 1.5: 0.370000
+[elapsed 0 s]
+
+==============================================================================================================
+R13 ROUTES: per-group share logits (identifiability I7, design 1.3/T6) when each route's edge also carries a learned e grouped with its share group; slopes at rest pi_i e_i
+==============================================================================================================
+  mixed nodes only (2A+2B)                        : rank of d(slopes)/d(Delta, e_A, e_B) at rest = 2 of 3
+  mixed (2A+2B) and (1A+3B)                       : rank of d(slopes)/d(Delta, e_A, e_B) at rest = 3 of 3
+  mixed (2A+2B) plus single-group nodes (4A), (4B): rank of d(slopes)/d(Delta, e_A, e_B) at rest = 3 of 3
+  small    SE(Delta), head known, 100 mixed nodes: e known, 0 single-group nodes: 3.149; e known, 20 single-group nodes: 3.149; e learned, 0 single-group nodes: 81.78; e learned, 20 single-group nodes: 7.149
+  moderate SE(Delta), head known, 100 mixed nodes: e known, 0 single-group nodes: 0.5971; e known, 20 single-group nodes: 0.5971; e learned, 0 single-group nodes: 2.822; e learned, 20 single-group nodes: 1.251
+  large    SE(Delta), head known, 100 mixed nodes: e known, 0 single-group nodes: 0.2233; e known, 20 single-group nodes: 0.2233; e learned, 0 single-group nodes: 0.602; e learned, 20 single-group nodes: 0.4038
+[elapsed 1 s]
+
+==============================================================================================================
+R22 identifiability I6 B re-derived: depth 1, one relation, one group of 100 edges, n 10 each, head KNOWN; SE(e) with g known and learned, corr; median over 10 draws
+==============================================================================================================
+  mult moderate    : SE(e) g known 0.1116; g learned 0.5262; corr -0.977
+  mult losses+small: SE(e) g known 0.7395; g learned 0.7406; corr -0.056
+  mult losses+large: SE(e) g known 0.04432; g learned 0.05246; corr -0.539
+  exp  moderate    : SE(e) g known 0.1073; g learned 1.031; corr -0.994
+  exp  losses+small: SE(e) g known 0.7382; g learned 37.96; corr -1.000
+  exp  losses+large: SE(e) g known 0.05163; g learned 0.3037; corr -0.985
+[elapsed 1 s]
+
+==============================================================================================================
+R11 depth matters: every edge in ONE group, head learned, no edge sourced; chains s -> a -> b, the modules read b nodes only (no module reads a seeded node); seeds half at s, half at a (two depths) or all at a (depth 1)
+==============================================================================================================
+  small    : SE(e) two depths 3.466; depth 1 only 5.075e+04
+  moderate : SE(e) two depths 0.6908; depth 1 only 75.32
+  large    : SE(e) two depths 0.2284; depth 1 only 1.804
+[elapsed 1 s]
+
+==============================================================================================================
+R15 the as-built head has one learnable [0, 1] gate per (module, node) (NOH HardConcreteNodeGate); depth-1 group e with the other edges' e known, gates planted at 0.5 (interior), fixed or learned; median over 5 draws
+==============================================================================================================
+  moderate     k 20: SE(e_G) gates fixed 0.5597; gates learned per node 2.927
+  large        k 20: SE(e_G) gates fixed 0.142; gates learned per node 0.4352
+  losses+large k 20: SE(e_G) gates fixed 0.1921; gates learned per node 0.2374
+[elapsed 7 s]
+
+==============================================================================================================
+R14 identifiability I8: a group value against a sourced per-edge value and per-edge learning, as the spread sigma, the sourced error tau and the perturbations per edge n vary (depth 1, head known, gain 0.5; own code)
+==============================================================================================================
+  sigma 0.25: group e* 0.493; x 0.5: RMS target 0.0997, group 0.0145, sourced tau 0.35 0.0203, tau 0.7 0.0383; x 2.0: RMS target 0.2515, group 0.0450, sourced tau 0.35 0.0656, tau 0.7 0.1302
+  sigma 0.5: group e* 0.488; x 0.5: RMS target 0.1020, group 0.0274, sourced tau 0.35 0.0197, tau 0.7 0.0374; x 2.0: RMS target 0.2648, group 0.0869, sourced tau 0.35 0.0650, tau 0.7 0.1287
+  sigma 1.0: group e* 0.479; x 0.5: RMS target 0.1100, group 0.0477, sourced tau 0.35 0.0182, tau 0.7 0.0349; x 2.0: RMS target 0.3104, group 0.1628, sourced tau 0.35 0.0634, tau 0.7 0.1247
+  moderate sigma 0.5 (the group's error at x 0.5 is in the line above): n 10: per-edge SE 1.15, RMS error at x 0.5 0.1133; n 100: per-edge SE 0.357, RMS error at x 0.5 0.0752; n 1000: per-edge SE 0.111, RMS error at x 0.5 0.0267; n 3000: per-edge SE 0.0653, RMS error at x 0.5 0.0156
+  large    sigma 0.5 (the group's error at x 0.5 is in the line above): n 10: per-edge SE 0.27, RMS error at x 0.5 0.0618; n 100: per-edge SE 0.0857, RMS error at x 0.5 0.0205; n 1000: per-edge SE 0.0273, RMS error at x 0.5 0.0065; n 3000: per-edge SE 0.0158, RMS error at x 0.5 0.0038
+[elapsed 18 s]
+
+==============================================================================================================
+R20 what 'inf' means in identifiability.md: the same depth-1 Fisher with complex-step derivatives and no threshold
+==============================================================================================================
+  k 100 (every edge, one group), head learned, small   : SE(e_G) 5.13e+04; eigenvalue ratio 3.29e-15
+  k 100 (every edge, one group), head learned, moderate: SE(e_G) 75.06; eigenvalue ratio 1.71e-09
+  every edge's e learned with the head, small   : eigenvalues below 1e-10 of the largest: 4; smallest ratio 2.02e-15; median per-edge SE without a threshold 8.128e+04
+  every edge's e learned with the head, moderate: eigenvalues below 1e-10 of the largest: 0; smallest ratio 1.01e-09; median per-edge SE without a threshold 118.9
+[elapsed 18 s]
+
+==============================================================================================================
+R10 identifiability I3 re-derived (own code, complex-step, no eigenvalue threshold); median over 10 draws
+==============================================================================================================
+  head slope  5.0, small   , k  20, head learned, gain known: SE(e_G) median 1.315 (min eigenvalue / max 9.95e-12)
+  head slope  5.0, small   , k 100, head learned, gain known: SE(e_G) median 5.183e+04 (min eigenvalue / max 3.25e-15)
+  head slope  5.0, moderate, k  20, head learned, gain known: SE(e_G) median 0.2805 (min eigenvalue / max 1.85e-07)
+  head slope  5.0, moderate, k 100, head learned, gain known: SE(e_G) median 75.83 (min eigenvalue / max 1.67e-09)
+  head slope  5.0, large   , k  20, head learned, gain known: SE(e_G) median 0.07669 (min eigenvalue / max 3.99e-05)
+  head slope  5.0, large   , k 100, head learned, gain known: SE(e_G) median 1.812 (min eigenvalue / max 7.92e-07)
+  head slope 15.0, small   , k  20, head learned, gain known: SE(e_G) median 0.4409 (min eigenvalue / max 2.26e-09)
+  head slope 15.0, small   , k 100, head learned, gain known: SE(e_G) median 1951 (min eigenvalue / max 6.48e-13)
+  head slope 15.0, moderate, k  20, head learned, gain known: SE(e_G) median 0.1098 (min eigenvalue / max 1.79e-05)
+  head slope 15.0, moderate, k 100, head learned, gain known: SE(e_G) median 4.083 (min eigenvalue / max 7.34e-08)
+  head slope 15.0, large   , k  20, head learned, gain known: SE(e_G) median 0.08074 (min eigenvalue / max 3.31e-04)
+  head slope 15.0, large   , k 100, head learned, gain known: SE(e_G) median 0.4738 (min eigenvalue / max 2.25e-06)
+  moderate, slope 5: SE x sqrt(k n): (k 5, n 10) 3.742; (k 20, n 10) 3.969; (k 20, n 50) 3.973
+[elapsed 20 s]
+
+==============================================================================================================
+R16 design G12 recount on the scratch build (illustration only), and the smallest groups under each key
+==============================================================================================================
+  33971 nodes, 245229 edges, node types ['gene', 'metabolite', 'reaction']
+  key ['relation_type']: 11 groups; smallest sizes [2, 63, 86, 580]
+  key ['relation_type', 'tk']: 11 groups; smallest sizes [2, 63, 86, 580]
+  key ['sk', 'relation_type', 'tk']: 13 groups; smallest sizes [2, 4, 63, 86]
+  catalyzed_by in-degree: share >= 2 0.567, max 175
+  stoichiometric coefficients held: 78956; share not 1: 0.085
+  reaction nodes: 12878; reversible True: 5713; distinct subsystems 146
+
+all checks ran

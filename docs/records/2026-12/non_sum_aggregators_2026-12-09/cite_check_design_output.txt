@@ -1,0 +1,3 @@
+citations parsed: 190; with a quotation right before them: 111
+fragments checked: 113; at the cited lines: 113; elsewhere or missing: 0
+unresolved names: []

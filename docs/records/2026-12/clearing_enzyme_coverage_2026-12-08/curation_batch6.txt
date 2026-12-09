@@ -1,0 +1,11 @@
+# P5 curation, batch 6: rows whose first source is EMA's product information (no FDA label, or the FDA label names no member). Same format; quotes are attached from ema_extract.jsonl by the build.
+agomelatine | CYP1A2 | main | 90% (SmPC: "metabolised mainly by cytochrome P450 1A2 (CYP1A2) (90%) and by CYP2C9/19 (10%)"); fluvoxamine raises exposure 60-fold | - | EMA Valdoxan product information; no FDA label (not approved in the US); one source
+agomelatine | CYP2C9 | minor | 10% (2C9 and 2C19 together) | - | EMA Valdoxan product information; one source
+agomelatine | CYP2C19 | minor | 10% (2C9 and 2C19 together) | - | EMA Valdoxan product information; one source
+melatonin | CYP2C19 | contributing | SmPC: fluvoxamine raises melatonin AUC 17-fold "by inhibiting its metabolism by ... CYP1A2 and CYP2C19" | - | EMA Circadin product information only; one source
+nalmefene | UGT2B7 | main | SmPC: "the UGT2B7 enzyme being primarily responsible" | - | EMA Selincro product information; the FDA label says only "glucuronide conjugation"
+nalmefene | UGT1A3 | minor |  | - | EMA Selincro product information only
+nalmefene | UGT1A8 | minor |  | - | EMA Selincro product information only
+buprenorphine | UGT1A1 | contributing | SmPC: "also metabolised to buprenorphine-3-beta-glucuronide by UGT1A1" | - | EMA Buvidal product information only for the isoform
+tolcapone | COMT | contributing | SmPC: "methylated by COMT to 3-O-methyl-tolcapone" | - | EMA Tasmar product information; glucuronidation is the main route
+melatonin | CYP1A1 | contributing | SmPC: "isoenzymes CYP1A1, CYP1A2 and possibly CYP2C19 ... are involved in melatonin metabolism" | - | EMA Circadin product information only; one source

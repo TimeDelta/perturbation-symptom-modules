@@ -1,0 +1,36 @@
+reader under test: reader_at_c24727c.py
+--- F1 robots file redirects https -> http, whose copy closes the site
+  address: https://old.example.org/closed/page.html
+  requests received: ['https://old.example.org/robots.txt', 'https://old.example.org/closed/page.html']
+  record: {"read": true, "robots_file": "none served, which the protocol treats as no restriction", "status_code": 200}
+  saved: ['59a7e3474c583f9f.html', '59a7e3474c583f9f.html.json']
+--- F2 robots file redirects into a requested-block host's API path
+  address: https://mirror.example.org/page.html
+  requests received: ['https://mirror.example.org/robots.txt', 'https://api.cellxgene.cziscience.com/curation/v1/collections', 'https://mirror.example.org/page.html']
+  record: {"read": true, "status_code": 200}
+  saved: ['59a7e3474c583f9f.html', '59a7e3474c583f9f.html.json']
+--- F2 robots file redirects to a PubChem address outside the pKa scope
+  address: https://fine.example.org/page.html
+  requests received: ['https://fine.example.org/robots.txt', 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/aspirin/JSON', 'https://fine.example.org/page.html']
+  record: {"read": true, "status_code": 200}
+  saved: ['59a7e3474c583f9f.html', '59a7e3474c583f9f.html.json']
+--- F3 page redirects to a Location with a raw space
+  address: https://spaces.example.org/start
+  requests received: ['https://spaces.example.org/robots.txt', 'https://spaces.example.org/start']
+  record: {"read": false, "reason": "the request failed (URL can't contain control characters. '/the article.html' (found at least ' '))", "redirects": [{"from": "https://spaces.example.org/start", "status_code": 302, "to": "https://spaces.example.org/the article.html"}]}
+  saved: []
+--- F3 page redirects to a Location with raw UTF-8 bytes
+  address: https://spaces.example.org/start-utf8
+  requests received: ['https://spaces.example.org/robots.txt', 'https://spaces.example.org/start-utf8']
+  record: {"read": false, "reason": "the request failed ('ascii' codec can't encode characters in position 8-9: ordinal not in range(128))", "redirects": [{"from": "https://spaces.example.org/start-utf8", "status_code": 302, "to": "https://spaces.example.org/caf\u00c3\u00a9.html"}]}
+  saved: []
+--- F4 robots file answers 503
+  address: https://busy.example.org/page.html
+  requests received: ['https://busy.example.org/robots.txt', 'https://busy.example.org/page.html']
+  record: {"read": true, "robots_file": "none served, which the protocol treats as no restriction", "status_code": 200}
+  saved: ['59a7e3474c583f9f.html', '59a7e3474c583f9f.html.json']
+--- F5 page redirects to a login form
+  address: https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=1
+  requests received: ['https://www.guidetopharmacology.org/robots.txt', 'https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=1', 'https://www.guidetopharmacology.org/login.jsp']
+  record: {"read": true, "final_address": "https://www.guidetopharmacology.org/login.jsp", "status_code": 200, "redirects": [{"from": "https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=1", "status_code": 302, "to": "https://www.guidetopharmacology.org/login.jsp"}]}
+  saved: ['2a47cee4b6becab5.html', '2a47cee4b6becab5.html.json']

@@ -1,0 +1,15 @@
+== https://www.ebi.ac.uk/europepmc/webservices/rest/PMC525583/fullTextXML
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC525583/fullTextXML", "read": false, "requested_at": "2026-11-27T06:53:46Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache
+== https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1917575/fullTextXML
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1917575/fullTextXML", "read": false, "requested_at": "2026-11-27T06:54:44Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cach
+== https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6793808/fullTextXML
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6793808/fullTextXML", "read": false, "requested_at": "2026-11-27T06:55:16Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cach
+== https://journals.physiology.org/doi/full/10.1152/ajpcell.00658.2008
+{"address": "https://journals.physiology.org/doi/full/10.1152/ajpcell.00658.2008", "read": false, "requested_at": "2026-11-27T06:55:48Z", "reason": "the site's robots file disallows this address for automated readers"}
+== https://journals.physiology.org/doi/full/10.1152/ajpheart.00723.2011
+{"address": "https://journals.physiology.org/doi/full/10.1152/ajpheart.00723.2011", "read": false, "requested_at": "2026-11-27T06:55:50Z", "reason": "the site's robots file disallows this address for automated readers"}
+== https://www.jbc.org/article/S0021-9258(18)40655-2/fulltext
+{"address": "https://www.jbc.org/article/S0021-9258(18)40655-2/fulltext", "read": false, "requested_at": "2026-11-27T06:55:52Z", "reason": "the site's robots file disallows this address for automated readers"}
+== https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3259865/fullTextXML
+{"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3259865/fullTextXML", "read": false, "requested_at": "2026-11-27T06:55:55Z", "status_code": 500, "content_type": "text/html;charset=UTF-8", "bytes": 287, "reason": "the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cach
+{"address": "https://www.nature.com/articles/nature02488", "read": false, "requested_at": "2026-11-27T06:57:19Z", "reason": "the site's robots file disallows this address for automated readers"}

@@ -1,0 +1,4 @@
+# Progress log: corrections after the recheck (Nax record), 8 December 2026
+- Step 0: model is Fable 5.2 (claude-fable-5-2). Output dir created. Next: read the record, recheck, final.md, verify files.
+- Step 1: read the record (769 lines, whole), its 'Corrections after the check' section (form: preamble + 3-col table), and the recheck (points 3.1-3.8). Next: read final.md, verify_sources.md, verify_registration.md.
+- Step 2: read final.md (sec 5 lists corrections owed: recheck 3.1-3.8 + threshold cited to ref 12; 7.1(i) 'at any sodium concentration'; 7.1 item 2 + short answers 1,4 Rb/Cs & 3.2 caveat; markup note; endothelin sentence refs 18 and 40 (Unezaki 2014 PMID 24730033 not read); bib note of matsumoto2015channel) and verify_sources.md (findings 1-11, sec 4). Next: verify_registration.md, then check each against saved pages.

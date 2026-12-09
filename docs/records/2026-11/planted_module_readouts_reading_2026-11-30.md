@@ -480,3 +480,6 @@ is the ordinary benefit of noise as a regulariser, seen once.
     differ between epochs and restarts, and what share of a module's members can change before its value, read on
     real perturbations, stops agreeing with itself. 3.2 gives the figure for the planted world (20% changed, about
     0.72 to 0.80); nothing here says what it is on v5.
+
+**Added 9 December 2026:** the set-readout report this record cites, which line 7 says is not in the repository, is
+filed as `docs/records/2026-11/set_and_graph_readouts_literature_2026-11-30.md`.

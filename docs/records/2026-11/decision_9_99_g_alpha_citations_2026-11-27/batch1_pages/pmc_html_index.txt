@@ -1,0 +1,9 @@
+PMC2526465 36a163eb74321657.html
+PMC6721843 bdde50bb7b367dc9.html 200 190261 
+PMC1219937 NOTREAD 200 21401 the site answered with a refusal or a check that the visitor is human (HTTP 200)
+PMC11131856 NOTREAD 200 21408 the site answered with a refusal or a check that the visitor is human (HTTP 200)
+PMC1574197 74a4ef0c2c72a526.html 200 151705 
+PMC1134986 NOTREAD 200 21405 the site answered with a refusal or a check that the visitor is human (HTTP 200)
+PMC6674737 4a4115851be1e8f7.html 200 223718 
+PMC1571615 a41288d1a07e948d.html 200 126366 
+PMC2823366 f9696181e143b559.html 200 191126 

@@ -295,3 +295,13 @@ T-type, NMDA and alpha-2-delta drugs leave the set and the sodium family stays.
 Owed to a Fable pass, since this record is incomplete: the exact count under this reading on the v5 build (the list
 above is of a 257-drug scratch build), the Europe PMC confirmation of the second-source drafts above, and the glycine
 and D2-like literature, which the passes did not read.
+
+**Added 9 December 2026:** the data files named above are filed in `docs/records/2026-12/r_rules_37i_family_gates_2026-12-02/`,
+whose `filing_note.md` says which model wrote each, read from the session's transcripts. Two of them were not
+gathered on Fable, against this record's opening ("Everything in sections 1-5 was gathered on Fable before the
+fallback"): `classification_130.csv` and `classification_130_by_drug.csv` were written on Opus 4.8 at 20:57 UTC, after
+the fallback, by a script that applies criteria (a) and (b) to the Fable-gathered `family_rows_raw.csv` and
+`family_brain_expression_gtex.csv`, and `family_tabulation.txt` on Opus 4.8 at 21:17 UTC. Section 3's counts (141 rows,
+129 compounds; 75, 74 and 71 under the criteria) come from those files, so they are flagged under CLAUDE.md "Models"
+and are rechecked on Fable before they are relied on. The scratch evidence build is not filed (its OnSIDES rows carry
+MedDRA identifiers); it is rebuildable at `0d032be` with the flags named above.

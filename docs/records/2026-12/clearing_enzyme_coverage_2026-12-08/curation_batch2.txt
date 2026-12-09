@@ -1,0 +1,77 @@
+# P5 curation, batch 2 (medications 98-150). Same format as curation_batch1.txt.
+istradefylline | CYP1A1 | main |  | primarily metabolized via CYP1A1 and CYP3A4 |
+istradefylline | CYP3A4 | main |  | primarily metabolized via CYP1A1 and CYP3A4 |
+istradefylline | CYP1A2 | minor |  | primarily metabolized via CYP1A1 and CYP3A4 |
+istradefylline | CYP2B6 | minor |  | primarily metabolized via CYP1A1 and CYP3A4 |
+istradefylline | CYP2C8 | minor |  | primarily metabolized via CYP1A1 and CYP3A4 |
+istradefylline | CYP2C9 | minor |  | primarily metabolized via CYP1A1 and CYP3A4 |
+istradefylline | CYP2C18 | minor |  | primarily metabolized via CYP1A1 and CYP3A4 |
+istradefylline | CYP2D6 | minor |  | primarily metabolized via CYP1A1 and CYP3A4 |
+ketamine | CYP2B6 | main | N-dealkylation to norketamine | primarily by CYP2B6 and CYP3A4 |
+ketamine | CYP3A4 | main | N-dealkylation to norketamine | primarily by CYP2B6 and CYP3A4 |
+lacosamide | CYP3A4 | contributing | forms the major (O-desmethyl) metabolite; CYP2C19 poor metabolisers had similar plasma concentrations | Lacosamide is a substrate of CYP3A4, CYP2C9, and CYP2C19 |
+lacosamide | CYP2C9 | contributing |  | Lacosamide is a substrate of CYP3A4, CYP2C9, and CYP2C19 |
+lacosamide | CYP2C19 | contributing |  | Lacosamide is a substrate of CYP3A4, CYP2C9, and CYP2C19 |
+lamotrigine | (UGT, isoform not named in the label) | main | "metabolized predominantly by glucuronic acid conjugation" | Uridine 5.-diphospho-glucuronyl transferases \(UGT\) have been identified | ChEMBL "UGT" (PMID 23371966)
+lamotrigine | UGT1A4 | main | Michaelis-Menten component of microsomal N2-glucuronidation (in vitro) | - | Rowland et al. 2006 (PMID 16565174); Edavana et al. 2013 (PMID 23371966: "a diagnostic substrate for UGT1A4"); CPIC level D (UGT1A4); label names only the family
+lamotrigine | UGT2B7 | contributing | Hill component of microsomal N2-glucuronidation; the valproate interaction runs through it (in vitro) | - | Rowland et al. 2006 (PMID 16565174) only; one source
+lasmiditan | (none named) | unknown | label lists enzymes NOT involved (MAO-A, MAO-B, FMO3, ...); non-CYP ketone reduction | following enzymes are not involved in metabolism of lasmiditan |
+lemborexant | CYP3A4 | main |  | primarily metabolized by CYP3A4, and to a lesser extent by CYP3A5 | FDA examples table: 3A sensitive substrate
+lemborexant | CYP3A5 | minor |  | primarily metabolized by CYP3A4, and to a lesser extent by CYP3A5 |
+levetiracetam | (none) | none | primarily renally excreted; enzymatic hydrolysis (24% of dose) "not dependent on any liver cytochrome P450" | not dependent on any liver cytochrome P450 |
+levodopa | COMT | main | "the major metabolizing enzyme for levodopa" when decarboxylation is blocked | - | stated in two other labels: entacapone (set 1fab63f2-9257-6998-5658-7e98db51b184) and opicapone (set a511a531-112e-43f8-a43f-5334b0efe979); the levodopa label read names no enzyme
+levodopa | DDC | main | decarboxylation (the route carbidopa blocks); gene is the pass's reading of "decarboxylase" | - | same two labels
+lidocaine | (label silent) | unknown |  | - |
+lisdexamfetamine | (none) | none | not metabolised by CYPs (a prodrug hydrolysed to dexamfetamine; enzyme not named) | not metabolized by cytochrome P450 enzymes |
+lofexidine | CYP2D6 | main | in vitro, human liver microsomes | major contributor to the hepatic metabolism of lofexidine is CYP2D6 | FDA PGx row (kept); CPIC level B/C
+lofexidine | CYP1A2 | minor |  | major contributor to the hepatic metabolism of lofexidine is CYP2D6 |
+lofexidine | CYP2C19 | minor |  | major contributor to the hepatic metabolism of lofexidine is CYP2D6 |
+lorazepam | (UGT, isoform not named in the label) | main | glucuronidation | lorazepam glucuronide | isoform literature owed
+loxapine | (label silent) | unknown |  | - |
+lurasidone | CYP3A4 | main |  | metabolized mainly via CYP3A4 | FDA examples table: 3A sensitive substrate
+melatonin | CYP1A2 | main |  | - | no FDA label (not an approved product in the US); FDA examples table: 1A2 sensitive substrate; EMA (Circadin) to be read
+mephenytoin | CYP2C19 | main | S-mephenytoin 4'-hydroxylation | - | no FDA label found; FDA examples table: S-mephenytoin 2C19 sensitive substrate; FDA in-vitro marker reaction
+memantine | (none) | none | excreted predominantly unchanged; CYP system no significant role | does not play a significant role in the metabolism of memantine |
+meperidine | CYP3A4 | main | to normeperidine (in vitro) | mainly by CYP3A4 and CYP2B6 |
+meperidine | CYP2B6 | main | to normeperidine (in vitro) | mainly by CYP3A4 and CYP2B6 |
+mepivacaine | (label silent) | unknown | not hydrolysed by plasma esterases | - |
+meprobamate | (label silent) | unknown |  | - |
+methadone | CYP3A4 | main |  | primarily CYP3A4, CYP2B6, CYP2C19, CYP2C9 and CYP2D6 | ChEMBL "Cytochrome P450s" (PMID 22685215)
+methadone | CYP2B6 | main |  | primarily CYP3A4, CYP2B6, CYP2C19, CYP2C9 and CYP2D6 | CPIC level C (CYP2B6 and methadone guideline, PMID 38863207; no recommendation)
+methadone | CYP2C19 | main |  | primarily CYP3A4, CYP2B6, CYP2C19, CYP2C9 and CYP2D6 |
+methadone | CYP2C9 | main |  | primarily CYP3A4, CYP2B6, CYP2C19, CYP2C9 and CYP2D6 |
+methadone | CYP2D6 | main |  | primarily CYP3A4, CYP2B6, CYP2C19, CYP2C9 and CYP2D6 | CPIC level C
+methamphetamine | (label silent) | unknown |  | - |
+methohexital | (label silent) | unknown |  | - |
+methsuximide | (label silent) | unknown |  | - |
+methylphenidate | (esterases, gene not named in this label) | main | "nonmicrosomal hydrolytic esterases"; not metabolised by CYPs | nonmicrosomal hydrolytic esterases | CES1 is named in other labels of this medication; to check. CPIC CYP2D6 level C conflicts with "not metabolized by cytochrome P450"
+midazolam | CYP3A4 | main |  | cytochrome P450 IIIA4 \(CYP3A4\) | FDA examples table: 3A sensitive substrate; FDA index substrate; CPIC CYP3A5 level C/D
+milnacipran | (none) | none | 55% excreted unchanged; "minimal CYP450 related metabolism" | undergoes minimal CYP450 related metabolism |
+mirtazapine | CYP2D6 | contributing | 8-hydroxylation (in vitro) | CYP2D6 and CYP1A2 are involved in the formation | CPIC level B/C
+mirtazapine | CYP1A2 | contributing | 8-hydroxylation (in vitro) | CYP2D6 and CYP1A2 are involved in the formation |
+mirtazapine | CYP3A4 | contributing | N-demethylation and N-oxidation; label "CYP3A" | CYP2D6 and CYP1A2 are involved in the formation |
+modafinil | CYP3A4 | contributing |  | - | ChEMBL (an FDA label of 2010 and a textbook, so not independent of the label); the label sentence is to be located; CPIC CYP2D6 level C
+molindone | (label silent) | unknown |  | - |
+morphine | (UGT, isoform not named in the label) | main | conjugation with glucuronic acid | major pathway of morphine sulfate detoxification is conjugation | isoform literature owed
+nalbuphine | (label silent) | unknown |  | - |
+nalmefene | (UGT, isoform not named in the label) | main | glucuronide conjugation | primarily by glucuronide conjugation | EMA (Selincro) to be read
+naltrexone | (label silent) | unknown |  | - |
+naratriptan | (CYPs, isoforms not named) | unknown | "a wide range of cytochrome P450 isoenzymes" | metabolized by a wide range of cytochrome P450 isoenzymes |
+neostigmine | (label silent) | unknown |  | - |
+nicotine | (label silent) | unknown |  | - | ChEMBL names FMO3, aldehyde oxidase and "Cytochrome P450s" (PMID 15734728); CYP2A6 to be sourced
+nortriptyline | CYP2D6 | contributing | class paragraph in the label | Depending on the fraction of drug metabolized by P450 2D6 | FDA examples table: 2D6 moderate sensitive substrate; CPIC level A; FDA PGx row marked False
+olanzapine | CYP2D6 | minor | "a minor metabolic pathway in vivo" | CYP2D6 mediated oxidation appears to be a minor metabolic pathway | ChEMBL (PMIDs 20540690, 9010634)
+olanzapine | UGT1A4 | main | direct glucuronidation is a primary pathway; isoform from ChEMBL | Direct glucuronidation and cytochrome P450 \(CYP\) mediated oxidation | ChEMBL (label of 2013 and literature)
+olanzapine | CYP1A2 | main |  | - | ChEMBL; the label sentence naming CYP1A2 is to be located; EMA (Zyprexa) to be read
+opicapone | (sulfation, isoform not named) | unknown | other pathways: glucuronidation, methylation by COMT | methylation \(by COMT\) |
+opicapone | COMT | minor | "other metabolic pathways" | methylation \(by COMT\) |
+oxazepam | (UGT, isoform not named in the label) | main | a single major glucuronide | a glucuronide excreted in the urine | CPIC UGT2B15 level C/D; isoform literature owed
+oxcarbazepine | (cytosolic reductases and UGT, not named) | unknown |  | - |
+oxycodone | CYP3A4 | main | N-dealkylation to noroxycodone, "a high portion" | catalyzed by CYP3A4 |
+oxycodone | CYP2D6 | contributing | to oxymorphone | catalyzed by CYP2D6 | CPIC level C
+oxymorphone | (UGT, isoform not named) | main | glucuronidation; little to no CYP biotransformation | little to no biotransformation of oxymorphone |
+paliperidone | (none in vivo) | none | CYP2D6 and CYP3A4 in vitro only; "no evidence in vivo that these isozymes play a significant role" | no evidence in vivo that these isozymes play a significant role |
+paroxetine | CYP2D6 | contributing | "in part" | accomplished in part by CYP2D6 | CPIC level A; FDA PGx row marked False; ChEMBL names COMT for a later step (PMID 23303441)
+pentazocine | (label silent) | unknown |  | - | label read is a combination product's
+pentobarbital | (label silent) | unknown |  | - |
+# Owed in batch 2: maprotiline, methysergide, moclobemide (no FDA label found); isoforms for lorazepam, morphine, oxazepam, oxymorphone, hydromorphone; sentences for modafinil, olanzapine CYP1A2, methylphenidate CES1, nicotine CYP2A6

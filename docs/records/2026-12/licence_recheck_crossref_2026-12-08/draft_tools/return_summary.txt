@@ -1,0 +1,66 @@
+## 1. Summary
+
+**Places.** 1525 places: 1343 about published works,
+169 about datasets or databases and
+13 about web pages or other sources (these two kinds are
+outside this route and unchanged). By what each says now: unverified 1187,
+pending or owed 89, text-and-data-mining entry only
+60, no Crossref licence
+50, already verified
+117 and not about a work's licence
+22 (the last two kept so that no later pass
+re-reads them). By kind of file: dated records 860,
+bibliography notes 569, living documents
+53, decision rows
+38, other 5.
+
+**Crossref's records, by DOI (626).** Verified by Crossref 360 (336 on a
+"vor" entry, 24 on an "unspecified" entry); text-and-data-mining entries only
+131; no licence entry 128; other kinds only 7 (six ACS
+records holding only "stm-asf" entries, and one Elsevier record holding "stm-asf" and "tdm" entries); entry not yet in
+force 0; "am" only 0 (three eLife records hold "vor", "am" and "tdm" together, and their "vor" entry was used); no
+record 0; refused 0. Of the 360 verifying entries, 242 name a Creative Commons licence or
+CC0 and 118 name a publisher's page: Wiley's terms and conditions
+62, Elsevier's open-archive user licence 22,
+a Springer or Springer Nature text-and-data-mining page 18,
+Oxford University Press pages 7,
+ACS AuthorChoice terms 3, PNAS's licences page 2, and one
+each for Cambridge Core, ACM, Karger and the Company of Biologists. Under the rule as written each of these verifies the
+work's licence as the page it names; it does not make the work openly licensed.
+
+**Places with a DOI (1121).** Crossref verifies the licence at 640 of them; the
+text-and-data-mining entry stands alone at 255; there is no licence entry at 213;
+only "stm-asf" entries at 13. Those 481
+stay as they are and are left to the other routes (the provider's licence page, the PDF, PubMed Central's licence
+statement).
+
+**Places whose state changes (628).** 620 places now
+verified, and 8 collective passages in which some works are
+now verified (37 of the 118 works they name with a DOI; the rest stay as they are or
+were not read). By kind of file: dated records 314, bibliography notes 292
+(`docs/references.bib` 272, `.bib` drafts beside records
+20), decision rows
+14, living documents 8; 71 files in all. A further
+20 places carry a DOI whose licence Crossref verifies but are about something its entry does not
+reach, and are unchanged: a supplement or appendix 9, an accepted manuscript 10, and
+one decision row whose paper is itself in question 1. Section 5 gives the text proposed for every
+changed place.
+
+**No DOI.** 117 places name a published work with no DOI
+found, and 17 more works are named without a DOI inside the collective passages; the brief's 125 counts the 117
+and the 8 collective rows. They are listed in section 4 and left to the other routes.
+
+**Disagreements (section 3).** Nine works where Crossref's entry and a licence already recorded in the repository name
+different licences, or where Crossref's record holds two verifying entries that differ (3.1), and six further kinds of
+difference reported without being counted as licence disagreements (3.2): a publisher's or society's copyright line
+beside an open licence, "All rights reserved" beside Elsevier's open-archive user licence, and earlier Crossref readings
+that today's record no longer matches. Access flags ("isOpenAccess N", "not open access") beside an open licence are
+listed in 3.3 and not counted as disagreements: they describe where a copy is held, not the licence. None is settled
+here.
+
+**Not settled (section 6).** 58 DOIs named only inside two collective passages were not read; 18
+verifying entries name a text-and-data-mining page as the licence; Crossref's start dates that fall years after
+publication (JBC, J Neurosci, Wiley back files) are reported as Crossref holds them; the 125 works without a DOI and
+the 481 places Crossref cannot verify are left to the
+other routes.
+

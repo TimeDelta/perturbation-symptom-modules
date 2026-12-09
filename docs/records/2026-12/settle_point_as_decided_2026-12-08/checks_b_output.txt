@@ -1,0 +1,112 @@
+
+====================================================================================================
+C8. Where a jump lands depends on the response rates: a mutual-inhibition pair, same start, different rates
+====================================================================================================
+start (0.3, 0.27): rates (1, 1): lands at (+0.986, -0.986); rates (1, 10): lands at (+0.986, -0.986); rates (10, 1): lands at (-0.986, +0.986)
+start (0.3, 0.24): rates (1, 1): lands at (+0.986, -0.986); rates (1, 10): lands at (+0.986, -0.986); rates (10, 1): lands at (-0.986, +0.986)
+start (0.3, 0.2): rates (1, 1): lands at (+0.986, -0.986); rates (1, 10): lands at (+0.986, -0.986); rates (10, 1): lands at (-0.986, +0.986)
+undamped round from (0.3, 0.27): ends at [0.9856 0.9856] (a map's own attractor, not the flow's)
+undamped round from (0.3, 0.24): ends at [0.9856 0.9856] (a map's own attractor, not the flow's)
+
+====================================================================================================
+C9. M6: a gene's full input from rest in a bistable region: relaxation, flow, ramp and Anderson mixing
+====================================================================================================
+saturation S with H=20.0, n=0.5: slope at rest 0.4762, steepest slope 2.6250
+rest loop gain 0.5805 (< 1, rest stable)
+bistable input range on a grid: 0.00 to 0.15
+u=0.08: x at the steady states [ 0.1097  0.617  20.    ]
+  undamped round from rest: x=0.1097
+  flow from rest with a step input, rates (1, 1): x=0.1097
+  flow from rest with a step input, rates (1, 10): x=0.1097
+  flow from rest with a step input, rates (10, 1): x=0.1097
+  ramp of 20 levels from rest: x=0.1097
+  prototype Anderson mixing from rest, memory 5: converged=True, x=0.1097
+  prototype Anderson mixing from rest, memory 2: converged=True, x=0.1097
+u=0.15: x at the steady states [ 0.3338  0.3835 20.    ]
+  undamped round from rest: x=0.3338
+  flow from rest with a step input, rates (1, 1): x=0.3338
+  flow from rest with a step input, rates (1, 10): x=0.3338
+  flow from rest with a step input, rates (10, 1): x=0.3338
+  ramp of 20 levels from rest: x=0.3338
+  prototype Anderson mixing from rest, memory 5: converged=True, x=0.3338
+  prototype Anderson mixing from rest, memory 2: converged=True, x=0.3338
+
+====================================================================================================
+C10. M3: rest that cycles. x' = -k(t) x + u with k = 1 + 0.8 sin(w t)
+====================================================================================================
+w=0.01: time-mean of x = 1.6656; steady state of the mean rate u/<k> = 1.0000; quasi-static u<1/k> = 1.6667
+w=1.0: time-mean of x = 1.1757; steady state of the mean rate u/<k> = 1.0000; quasi-static u<1/k> = 1.6667
+w=100.0: time-mean of x = 0.9993; steady state of the mean rate u/<k> = 1.0000; quasi-static u<1/k> = 1.6667
+
+====================================================================================================
+C11. Mean-dose reading under saturation: occupancy theta = c/(c+K) with a swinging concentration
+====================================================================================================
+K/C_mean=1.0, swing +-0.8: mean occupancy 0.4545; occupancy at the mean 0.5000; at the peak 0.6429; at the trough 0.1667
+K/C_mean=0.2, swing +-0.8: mean occupancy 0.7764; occupancy at the mean 0.8333; at the peak 0.9000; at the trough 0.5000
+K/C_mean=5.0, swing +-0.8: mean occupancy 0.1592; occupancy at the mean 0.1667; at the peak 0.2647; at the trough 0.0385
+then S(2 theta): time-mean 0.6830, S at the mean occupancy 0.7616, maximum 0.8580
+
+====================================================================================================
+C12a. Heterogeneous cells in a network: the mean response operator needs edges off the graph
+====================================================================================================
+G_eff = I - (mean of (I - G_c)^-1)^-1 =
+[[ 0.0298 -0.0744 -0.4688]
+ [ 0.6901  0.0248  0.0496]
+ [-0.0496  0.574  -0.0521]]
+entries off the graph's support: [-0.0744  0.0496 -0.0496]
+
+====================================================================================================
+C12b. Heterogeneous cells under saturation: a mean of two Hill curves is not a Hill curve
+====================================================================================================
+best single Hill (Vmax, K, n) = [1.0229 1.0117 1.038 ]; largest absolute error 0.0492 on a curve of range 0.9990
+
+====================================================================================================
+C12c. Labels pooled over people: a tail probability can reverse the order of the typical response
+====================================================================================================
+perturbation A: typical response 1.0, spread across people 0.1: share above 1.2 = 0.0228
+perturbation B: typical response 0.8, spread across people 0.5: share above 1.2 = 0.2119
+
+====================================================================================================
+C13. Occupancy split fixed before the loop: a change of the compound's level, and the ramp's direction
+====================================================================================================
+theta [0.8  0.33 0.05]; K/C [ 0.25  2.03 19.  ]; renormalised seed shares [0.678 0.28  0.042] (figure: 0.68, 0.28, 0.04)
+free level down 10%: exact change of occupancy [-0.0174 -0.0229 -0.0048] (relative [0.386 0.508 0.106]); decided change prop. to the fixed shares [-0.0678 -0.028  -0.0042] (relative [0.678 0.28  0.042]); first order theta(1-theta) [0.16   0.2211 0.0475]
+ramp level 0.5: occupancy at that concentration [0.6667 0.1976 0.0256] (direction [0.749 0.222 0.029]); level in the input's units [0.4   0.165 0.025] (direction [0.678 0.28  0.042])
+ramp level 0.1: occupancy at that concentration [0.2857 0.0469 0.0052] (direction [0.846 0.139 0.015]); level in the input's units [0.08  0.033 0.005] (direction [0.678 0.28  0.042])
+renormalised to 1 per compound: a compound at theta [0.8  0.33 0.05] and one at [0.08  0.033 0.005] both enter with shares [0.678 0.28  0.042] and total 1
+
+====================================================================================================
+C14. A floor at -1 on a reversible reaction's net flux
+====================================================================================================
+forward 2.0, reverse 1.0 -> 1.5: net flux 1.0 -> 0.5, fractional change -0.50
+forward 2.0, reverse 1.0 -> 2.0: net flux 1.0 -> 0.0, fractional change -1.00
+forward 2.0, reverse 1.0 -> 3.0: net flux 1.0 -> -1.0, fractional change -2.00
+
+====================================================================================================
+C15. A ceiling that multiplies the deviation against one that multiplies the activity
+====================================================================================================
+deviation +0.0, activity kept 0.5: activity reading (1+h)w-1 = -0.50; deviation reading h*w = +0.00
+deviation +0.4, activity kept 0.5: activity reading (1+h)w-1 = -0.30; deviation reading h*w = +0.20
+deviation -0.4, activity kept 0.5: activity reading (1+h)w-1 = -0.70; deviation reading h*w = -0.20
+
+====================================================================================================
+C16. Max-min throughput against series and parallel composition (condition: each step's gain scales with its expression)
+====================================================================================================
+series steps at expression 0.5 and 0.5: product 0.25; min 0.50
+two parallel routes each at 0.4 into one target: sum 0.80; max 0.40
+
+====================================================================================================
+C17. The per-node residual test near a fold: distance to the steady state per unit residual
+====================================================================================================
+fold at u*=0.157111, x*=-0.310708
+u* - u = 1e-02: slope of the round 0.906221; distance per unit residual 1/(1-J) = 10.7; a residual of 2e-12 allows a distance of 2.13e-11 (reach threshold 1e-10)
+u* - u = 1e-04: slope of the round 0.990363; distance per unit residual 1/(1-J) = 103.8; a residual of 2e-12 allows a distance of 2.08e-10 (reach threshold 1e-10)
+u* - u = 1e-06: slope of the round 0.999034; distance per unit residual 1/(1-J) = 1034.8; a residual of 2e-12 allows a distance of 2.07e-09 (reach threshold 1e-10)
+
+====================================================================================================
+M2. The same push from rest and from a shifted baseline, under the stand-in saturation
+====================================================================================================
+baseline -0.5 (input sum -0.5493), push -0.5: change from rest -0.4621; change from the baseline -0.2815
+baseline -0.5 (input sum -0.5493), push +0.5: change from rest +0.4621; change from the baseline +0.4507
+baseline +0.5 (input sum +0.5493), push -0.5: change from rest -0.4621; change from the baseline -0.4507
+baseline +0.5 (input sum +0.5493), push +0.5: change from rest +0.4621; change from the baseline +0.2815

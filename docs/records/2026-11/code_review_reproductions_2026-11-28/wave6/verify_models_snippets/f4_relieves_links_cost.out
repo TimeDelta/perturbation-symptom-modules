@@ -1,0 +1,6 @@
+K  8 steps   100: relieves links in the model cost   4.483 nats (mean logit  -4.23); induces links  17.317; prediction change when relieves logits move by 5: 0.0e+00
+K  8 steps   500: relieves links in the model cost   0.821 nats (mean logit  -5.94); induces links  21.833; prediction change when relieves logits move by 5: 0.0e+00
+K  8 steps  2000: relieves links in the model cost   0.141 nats (mean logit  -7.70); induces links  34.647; prediction change when relieves logits move by 5: 0.0e+00
+K 16 steps   100: relieves links in the model cost   8.965 nats (mean logit  -4.23); induces links  17.650; prediction change when relieves logits move by 5: 0.0e+00
+K 16 steps   500: relieves links in the model cost   1.642 nats (mean logit  -5.94); induces links  20.244; prediction change when relieves logits move by 5: 0.0e+00
+K 16 steps  2000: relieves links in the model cost   0.282 nats (mean logit  -7.70); induces links  31.172; prediction change when relieves logits move by 5: 0.0e+00

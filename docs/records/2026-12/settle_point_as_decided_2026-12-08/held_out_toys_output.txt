@@ -1,0 +1,29 @@
+== Toy A: shared errors (one map for every perturbation), head refitted on training rows ==
+A1 global scale h = 0.3 x*                                             AUPRC oracle 0.4312 model 0.4312 diff +0.0000 (sd over worlds 0.0000) | spearman oracle 1.000 model 1.000 | state_err 0.700
+A4 one scale per module, c_m ~ lognormal(0, 1), same for all perturbations AUPRC oracle 0.4312 model 0.3879 diff -0.0432 (sd over worlds 0.0166) | spearman oracle 1.000 model 0.906 | state_err 0.454
+A5 every member of every second module with the wrong sign             AUPRC oracle 0.4312 model 0.4312 diff +0.0000 (sd over worlds 0.0000) | spearman oracle 1.000 model 1.000 | state_err 0.804
+A2 per-node scale c_i ~ lognormal(0, 0.7), mean reduce                 AUPRC oracle 0.4312 model 0.3851 diff -0.0461 (sd over worlds 0.0154) | spearman oracle 1.000 model 0.913 | state_err 0.688
+A2b per-node scale, |v|-keyed attention reduce (q = 2)                 AUPRC oracle 0.4236 model 0.3749 diff -0.0487 (sd over worlds 0.0158) | spearman oracle 0.996 model 0.902 | state_err 0.688
+A3 per-node monotone transform h = sign(x)|x|^0.5                      AUPRC oracle 0.4312 model 0.3088 diff -0.1223 (sd over worlds 0.0290) | spearman oracle 1.000 model 0.656 | state_err 1.267
+
+== Toy B: perturbation-specific errors (each perturbation's input off by its own factor) ==
+B  input factor a_p ~ lognormal(0, 0.25)                               AUPRC oracle 0.4312 model 0.3896 diff -0.0416 (sd over worlds 0.0203) | spearman oracle 1.000 model 0.885 | state_err 0.209
+B  input factor a_p ~ lognormal(0, 0.5)                                AUPRC oracle 0.4312 model 0.3434 diff -0.0878 (sd over worlds 0.0310) | spearman oracle 1.000 model 0.780 | state_err 0.429
+B  input factor a_p ~ lognormal(0, 1.0)                                AUPRC oracle 0.4312 model 0.2662 diff -0.1649 (sd over worlds 0.0440) | spearman oracle 1.000 model 0.605 | state_err 0.936
+B2 as B (sd 0.5) but training inputs corrected by fitted offsets       AUPRC oracle 0.4312 model 0.3901 diff -0.0410 (sd over worlds 0.0141) | spearman oracle 1.000 model 0.980 | state_err 0.429
+
+== Toy C: a learned headroom that only held-out perturbations exercise ==
+C  target split (only held-out rows seed the targets): training NLL(H_init=3.0) - NLL(H_true=0.3) = mean 0.00 nats (min -0.00, max 0.00); grid minimiser of training NLL per world: [inf, 0.1, 0.1, 0.1, inf, 0.1, inf, inf, inf, 0.1, inf, inf, inf, inf, inf, inf, 0.1, 0.1, inf, inf]
+C  model left at H_init = 3.0, target split                            AUPRC oracle 0.4068 model 0.3971 diff -0.0097 (sd over worlds 0.0067) | spearman oracle 1.000 model 0.959 | state_err 0.499
+C  random split (training also seeds the targets): training NLL(H_init=3.0) - NLL(H_true=0.3) = mean 77.16 nats (min 6.91, max 206.02); grid minimiser of training NLL per world: [0.2, 0.3, 0.2, 0.3, 0.3, 0.5, 0.3, 0.3, 0.3, 0.2, 0.3, 0.2, 0.3, 0.3, 0.2, 0.3, 0.2, 0.3, 0.3, 0.3]
+C  model left at H_init = 3.0, random split                            AUPRC oracle 0.4745 model 0.4467 diff -0.0278 (sd over worlds 0.0232) | spearman oracle 1.000 model 0.922 | state_err 0.225
+
+== Toy F: which errors move the |cos| similarity that module growth reads ==
+F  A1 global scale                            max |delta |cos|| over node pairs 2.35e-15; Spearman of |cos| entries 1.0000
+F  A2 per-node scale                          max |delta |cos|| over node pairs 1.38e-15; Spearman of |cos| entries 1.0000
+F  A3 per-node sqrt                           max |delta |cos|| over node pairs 4.03e-01; Spearman of |cos| entries 0.8198
+F  B per-perturbation input factor sd 0.5     max |delta |cos|| over node pairs 1.29e-01; Spearman of |cos| entries 0.9306
+
+real	3m22.671s
+user	13m7.439s
+sys	0m0.906s

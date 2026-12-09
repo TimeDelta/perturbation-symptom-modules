@@ -1,0 +1,210 @@
+{
+ "39935824": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC11810702.txt",
+  "G1. Review: \"the precise mechanisms by which specific metabolic deficits contribute to distinct psychiatric phenotypes remain largely unknown\"; \"424 IEMs were associated with psychiatric deficits, representing 26.2% of all conditions surveyed\""
+ ],
+ "32122747": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC11752161.txt",
+  "G1. Review: \"Neuropsychiatric symptoms can be seen at presentation of almost all IEMs that affect the central nervous system (CNS)\""
+ ],
+ "36436739": [
+  "the abstract only (PubMed record)",
+  "G1. Systematic review of 88 studies: adolescent and adult onset forms \"may be accompanied by less somatic and more psychiatric manifestations, which often hampers recognition by psychiatrists\""
+ ],
+ "36880400": [
+  "the abstract only (PubMed record)",
+  "G1, closest prior work. Three-compartment flux model of phenylketonuria that \"included dopamine and serotonin synthesis\" and explains that \"the disease is brain specific\""
+ ],
+ "37981189": [
+  "the abstract only (PubMed record)",
+  "G1. Review of constraint-based models of inborn errors, \"for the prediction of biomarkers and tailored therapeutic or dietary interventions\""
+ ],
+ "32463598": [
+  "the abstract only (PubMed record)",
+  "G1. Whole-body metabolic models that \"can predict known biomarkers of inherited metabolic diseases\"; biomarkers, not symptoms"
+ ],
+ "40275179": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC12023381.txt",
+  "G2. \"the relevance of a rare genetic diagnosis, and/or the molecular pathway affected by a rare variant, with respect to psychotropic medication management for most children with NDDs is unknown\". Cohort of 331 children, nine with epigenetic or chromatin variants"
+ ],
+ "41087560": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC12700805.txt",
+  "G2. \"so far, no precision treatments for mental disorders have been described\"; four individuals with GRIN2A null variants \"treated open label\" with L-serine, all improved; retrospective"
+ ],
+ "35037686": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC9897196.txt",
+  "G2 and G3. Systematic review of sodium channel variants: epilepsies \"caused by GoF variants, tend to respond to sodium channel blockers (SCBs), whereas those with LoF variants do not\""
+ ],
+ "31548702": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC8656349.txt",
+  "G2 and G5. Consensus framework: \"This reporting bias, which is likely to be present for most RGDs, complicates comparisons across neuropsychiatric domains and between RGDs\"; \"Gene dosage is important in many such disorders\""
+ ],
+ "40998763": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC12462468.txt",
+  "G3. \"predicting molecular disease mechanisms remains difficult\"; \"43% of dominant and 49% of mixed-inheritance genes harbouring both loss-of-function and non-loss-of-function mechanisms\""
+ ],
+ "35794153": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC9259657.txt",
+  "G3. \"nearly all the VEPs we tested perform worse on DN and GOF mutations\""
+ ],
+ "38037155": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC10688473.txt",
+  "G3. LoGoFunc: \"To date, effective, practical methods for distinguishing GOF and LOF variants are lacking\""
+ ],
+ "40764308": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC12325985.txt",
+  "G3. PreMode, mode of action per missense variant; data limit: \"only a few of the genes having more than 15 GoF and 12 LoF variants\""
+ ],
+ "35917817": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC9742861.txt",
+  "G3. \"it remains mostly unknown whether the deletion- and duplication-associated phenotypes for reciprocal GDs are driven by the same bidirectionally dosage sensitive gene or by two (or more) independent haploinsufficient and triplosensitive genes\""
+ ],
+ "39332410": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC11568765.txt",
+  "G3. Review of 16p11.2: mirror, U-shaped, deletion-only and duplication-only dosage patterns; \"22% of the associations exhibited a mirror effect\""
+ ],
+ "42102804": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC13347943.txt",
+  "G3. \"average LoF and duplication effects are in the same direction, as we observe for many traits\""
+ ],
+ "40163513": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC11977994.txt",
+  "G3. SIDER adverse effects against genetic evidence: \"our analysis does not account for direction of effect, either of the drug (agonist vs. antagonist) or of the genetic association. This is primarily due to a lack of annotations in the source databases we used\""
+ ],
+ "41050905": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC12488494.txt",
+  "G3. \"efforts to predict gene-disease-specific DOE also remain limited\"; own model AUROC 0.59 for 47,822 gene and disease pairs"
+ ],
+ "41027901": [
+  "the abstract only (PubMed record)",
+  "G3. Side effect genetic priority score with \"the direction of genetic effect\" added, tested on OnSIDES"
+ ],
+ "41429577": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC12781092.txt",
+  "G3. \"One crucial limit to the predictive power of these networks is the lack of information on the logic of the interactions, namely the direction of signal flow and its activation/repression effect (sign)\""
+ ],
+ "42032432": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC13156037.txt",
+  "G4. \"It remains unclear how disrupting NDD genes with distinct functions yields similar outcomes\"; \"convergent networks did not predict behavioral stratification of zebrafish mutants\". Knockouts in four human cell types"
+ ],
+ "36864136": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC7615290.txt",
+  "G4. \"it remains unexplained why many different CNVs escalate vulnerability for the same developmental and psychiatric disorders\""
+ ],
+ "36192458": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC9812786.txt",
+  "G4. Review: \"Understanding where and how convergence arises between genetic variation and neurodevelopmental processes, and how this relates to the distinct psychiatric manifestations associated with certain pathogenic risk variants, remains a challenge for the field\""
+ ],
+ "40634707": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC12283356.txt",
+  "G4. \"we lack a coherent mapping of genetic variation to phenotypes\"; four autism classes from patient-level data"
+ ],
+ "39891993": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC11835590.txt",
+  "G4 and G7. Thirty genotypes: \"genotype explained limited variation in these scores ... indicating more convergence than divergence in autism phenotype across rare variant genotypes\" (eta-squared 11.8 to 21.4 percent)"
+ ],
+ "33384013": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC8022239.txt",
+  "G4. \"variability between groups was low (1% to 21% depending on trait)\"; within-group 74% to 97%"
+ ],
+ "32507511": [
+  "the abstract only (PubMed record)",
+  "G4. Review: proteins \"appear to converge on common pathways, such as synaptic plasticity/function, chromatin remodelers and the mammalian target of rapamycin (mTOR) pathway\""
+ ],
+ "41715205": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC13020049.txt",
+  "G4 and G6. Network propagation for ciliopathies: \"It remains unclear to what extent this phenotypic diversity can be attributed to the disease-causing genes\""
+ ],
+ "38582909": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC10998895.txt",
+  "G5. Of 200 reports of new genetic conditions, \"less than 10% of publications provided details regarding neuropsychiatric diagnoses\""
+ ],
+ "37953324": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC10767975.txt",
+  "G5. \"the subjective and contextual nature of behavioral abnormalities creates challenges for representation as ontology terms\"; two workshops in 2023 added behavioural terms"
+ ],
+ "40414449": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC12820783.txt",
+  "G5. Review: \"ontologies remain largely absent in mental health research and clinical care\""
+ ],
+ "38001363": [
+  "the abstract only (PubMed record)",
+  "G5. Review: genetic brain disorders \"for which in-depth, cross-spectrum clinical phenotyping is rarely undertaken\""
+ ],
+ "38622540": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC11017562.txt",
+  "G5 and G7. \"We currently know little about the psychiatric phenotypes of rare genetic variants associated with ASD\""
+ ],
+ "33772393": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC8019420.txt",
+  "G5. EDITORIAL, peer review not determined: never cited alone (CLAUDE.md, source whose peer review cannot be determined). \"the majority of published case reports/series pertaining to specific genetic diagnoses do not include detailed information on the patients' mental status and history\""
+ ],
+ "33206638": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC7710064.txt",
+  "G5 and G6. DeepPheno: \"we consider the absence of knowledge about an association as a negative association\"; a baseline reached 0.98 AUROC because diseases and genes \"share almost same phenotype annotations\""
+ ],
+ "36939789": [
+  "the abstract only (PubMed record); PubMed Central returned no full text for PMC9590544",
+  "G5. Review of HPO prediction methods: open topics \"including the selection of negative HPO annotations and detecting HPO misannotations\""
+ ],
+ "40446589": [
+  "the abstract only (PubMed record)",
+  "G5. PhenoLinker, heterogeneous graph network for phenotype and gene links, \"retrospective and temporal validation\""
+ ],
+ "42166723": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC13242216.txt",
+  "G5 and G6. INDIGENA: a supervised signal \"may introduce bias as the model can memorize known associations ... or predict entirely based on the number of times a certain disease or gene was seen during training\" (quotation marks inside the original removed)"
+ ],
+ "40493194": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC12184500.txt",
+  "G6. \"a simple predictive model that uses bias as the only feature outperforms sophisticated models\"; bias \"persists even when different network snapshots are used for evaluation\""
+ ],
+ "38323677": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC10848215.txt",
+  "G6. \"performance attributable to factors other than degree is often only a small portion of overall performance\""
+ ],
+ "35236119": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC9345000.txt",
+  "G7. Position paper: \"the effects of variants on multiple phenotypes and dimensional traits has not been investigated on a large scale\"; \"very little is known about the mechanisms by which genomic variants increase risk for NPDs\""
+ ],
+ "36737482": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC10213133.txt",
+  "G7. Review: \"the dimensions that contribute to this risk remain unclear\""
+ ],
+ "42062284": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC13338134.txt",
+  "L1. \"the biological mechanisms underlying this variability remain poorly understood\""
+ ],
+ "41986224": [
+  "the abstract only (PubMed record)",
+  "L1. Review: heterogeneity from variant features, modifiers, early environment \"and developmental noise\""
+ ],
+ "35983412": [
+  "the full text, read by sentence search through the PubMed connector full-text tool, saved as pages_genetic/PMC9380816.txt",
+  "L2. Review: penetrance and expressivity are \"sensitive to ascertainment context\""
+ ],
+ "39911831": [
+  "the abstract only (PubMed record)",
+  "Not relied on; noted for the medication lens. Tripartite network of compounds, targets and HPO terms; overlap with SIDER \"up to 10 times higher than random\""
+ ],
+ "30952858": [
+  "the abstract only (PubMed record)",
+  "Not relied on; noted as prior work. Side effects more likely in organ systems with genetic evidence for the target (30.0 vs 19.2%; OR = 1.80)"
+ ],
+ "38453051": [
+  "the abstract only (PubMed record)",
+  "L1. \"Molecular mechanisms underlying this incomplete penetrance still need to be identified\"; 12 families"
+ ],
+ "31945412": [
+  "the abstract only (PubMed record)",
+  "G7, prior work. Meta-analysis of psychiatric symptoms in ten neurogenetic syndromes: \"Differential vulnerability for psychiatric phenotype expression across the disorders was observed\""
+ ],
+ "31056457": [
+  "the abstract only (PubMed record)",
+  "G7, prior work. IMAGINE-ID case-control study of children with copy number variants; abstract seen in the search result only, no quotation taken"
+ ],
+ "30556376": [
+  "the abstract only (PubMed record)",
+  "G1, prior work. 2,046 psychiatric patients screened for four inborn errors: \"pathogenic variants in genes associated with IEMs are enriched in psychiatric populations\""
+ ]
+}

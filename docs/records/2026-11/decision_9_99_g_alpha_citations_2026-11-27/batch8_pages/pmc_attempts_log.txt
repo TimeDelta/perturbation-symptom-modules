@@ -1,0 +1,12 @@
+== PMC6741930
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6741930/", "read": false, "requested_at": "2026-11-27T07:20:00Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21404, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"}
+== PMC3089514
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3089514/", "read": true, "requested_at": "2026-11-27T07:20:04Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 213196, "sha256": "119e141d7b83e2e1f228d05f2930ebd2f2b31a47f456e7e0e9e9f82788b448b3", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch8_pages/119e141d7b83e2e1.html"}
+== PMC2763810
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2763810/", "read": false, "requested_at": "2026-11-27T07:20:09Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21402, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"}
+== PMC2719412
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2719412/", "read": true, "requested_at": "2026-11-27T07:20:13Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 223543, "sha256": "51c91ff08d29af59c9346febc8a323512232a112f1259ea079e4217673c8f510", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch8_pages/51c91ff08d29af59.html"}
+== PMC1565194
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1565194/", "read": false, "requested_at": "2026-11-27T07:20:17Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21404, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"}
+== PMC1219746
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1219746/", "read": false, "requested_at": "2026-11-27T07:20:21Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21404, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"}

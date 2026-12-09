@@ -1,0 +1,1 @@
+moves the withdrawal to the commit that puts saturation inside the loop. **Added 9 December 2026:** saturation on the edge and none at integrator nodes, ruled by the owner, with a plan for each edge's constant (sourced, not learned) that takes up note (3)'s per-edge list; recorded as 9.167. |

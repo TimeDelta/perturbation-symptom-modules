@@ -1,0 +1,2 @@
+{'api.crossref.org': 5, 'www.ebi.ac.uk': 107, 'www.ema.europa.eu': 26}
+138 addresses; 0 redirected at the first hop; 0 the fixed reader would not read; 0 still without a settled answer

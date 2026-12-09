@@ -3100,6 +3100,1836 @@
       "recorded": "2026-12-08",
       "append_only": true,
       "what": "the working log of correction round 1 of docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md, made after check round 1"
+    },
+    "docs/records/2026-12/settle_point_as_built_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): the inventory of why the settle point as built and as decided is not the physiological steady state even with a perfect graph and perfect parameters, answering the owner's worry of 8 December 2026; filed 9 December 2026 from the session's scratch directory with the two readings before it and two adversarial checks"
+    },
+    "docs/records/2026-12/settle_point_as_built_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/settle_point_as_built_2026-12-08.md"
+    },
+    "docs/records/2026-12/settle_point_as_built_2026-12-08_definition.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): what the model's settle point is, as built and as decided, and when it could equal the physiological one; the first reading behind docs/records/2026-12/settle_point_as_built_2026-12-08.md"
+    },
+    "docs/records/2026-12/settle_point_as_built_2026-12-08_definition.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/settle_point_as_built_2026-12-08_definition.md"
+    },
+    "docs/records/2026-12/settle_point_as_built_2026-12-08_history.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): every earlier instance of the owner's settle-point worry (10 October to 7 December 2026) and what each one settled; the second reading behind docs/records/2026-12/settle_point_as_built_2026-12-08.md"
+    },
+    "docs/records/2026-12/settle_point_as_built_2026-12-08_history.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/settle_point_as_built_2026-12-08_history.md"
+    },
+    "docs/records/2026-12/settle_point_as_built_2026-12-08.check_evidence.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the adversarial check (Opus 5.5) of docs/records/2026-12/settle_point_as_built_2026-12-08.md and docs/records/2026-12/settle_point_as_built_2026-12-08_definition.md: citations, verdicts on each claim, and the entry-edge exception to the max-norm contraction"
+    },
+    "docs/records/2026-12/settle_point_as_built_2026-12-08.check_evidence.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/settle_point_as_built_2026-12-08.check_evidence.md"
+    },
+    "docs/records/2026-12/settle_point_as_built_2026-12-08.check_counter.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the second adversarial check (Opus 5.5) of docs/records/2026-12/settle_point_as_built_2026-12-08.md, against the owner's settle-point worry and against the inventory where it overstates"
+    },
+    "docs/records/2026-12/settle_point_as_built_2026-12-08.check_counter.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/settle_point_as_built_2026-12-08.check_counter.md"
+    },
+    "docs/records/2026-12/settle_point_as_decided_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): the synthesis of whether the as-decided settle point would be the physiological one, after the owner's reply of 8 December 2026 that the as-built analysis criticised the wrong version; filed 9 December 2026 from the session's scratch directory with its three analyses and two checks"
+    },
+    "docs/records/2026-12/settle_point_as_decided_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/settle_point_as_decided_2026-12-08.md"
+    },
+    "docs/records/2026-12/settle_point_as_decided_2026-12-08_departures.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): the departures of the as-decided settle point from the physiological steady state that survive a perfect graph and perfect parameters (D1 to D26), one of the analyses behind docs/records/2026-12/settle_point_as_decided_2026-12-08.md"
+    },
+    "docs/records/2026-12/settle_point_as_decided_2026-12-08_departures.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/settle_point_as_decided_2026-12-08_departures.md"
+    },
+    "docs/records/2026-12/settle_point_as_decided_2026-12-08_open_choices.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): the design choices the as-decided registration leaves open (C1 to C19) and what each option can represent, one of the analyses behind docs/records/2026-12/settle_point_as_decided_2026-12-08.md"
+    },
+    "docs/records/2026-12/settle_point_as_decided_2026-12-08_open_choices.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/settle_point_as_decided_2026-12-08_open_choices.md"
+    },
+    "docs/records/2026-12/settle_point_as_decided_2026-12-08_held_out.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): what a fit on held-out perturbations can and cannot absorb in the as-decided settle point, one of the analyses behind docs/records/2026-12/settle_point_as_decided_2026-12-08.md"
+    },
+    "docs/records/2026-12/settle_point_as_decided_2026-12-08_held_out.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/settle_point_as_decided_2026-12-08_held_out.md"
+    },
+    "docs/records/2026-12/settle_point_as_decided_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the adversarial check (Opus 5.5) of the three analyses behind docs/records/2026-12/settle_point_as_decided_2026-12-08.md: quotations, recomputed numbers and a verdict on each departure, open choice and held-out item"
+    },
+    "docs/records/2026-12/settle_point_as_decided_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/settle_point_as_decided_2026-12-08.check.md"
+    },
+    "docs/records/2026-12/settle_point_as_decided_2026-12-08.check_completeness.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the completeness check (Opus 5.5) of the three analyses behind docs/records/2026-12/settle_point_as_decided_2026-12-08.md: nine departures missing from the derived list (N1 to N9) and the duplicates in it"
+    },
+    "docs/records/2026-12/settle_point_as_decided_2026-12-08.check_completeness.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/settle_point_as_decided_2026-12-08.check_completeness.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): the synthesis of whether non-sum aggregators (products, sites, minima) can be specified by the graph's types with no learned parameter per edge, with the numerics, the registration they touch and the questions for the owner; filed 9 December 2026 from the session's scratch directory with its passes, checks and the draft rows"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/non_sum_aggregators_2026-12-09.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09_repo_map.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): a map of what a rule-chosen non-sum operator would rest on in the repository, one of the passes behind docs/records/2026-12/non_sum_aggregators_2026-12-09.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09_repo_map.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/non_sum_aggregators_2026-12-09_repo_map.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09_math.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): the mathematics of non-sum aggregators with per-edge saturation, one of the passes behind docs/records/2026-12/non_sum_aggregators_2026-12-09.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09_math.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/non_sum_aggregators_2026-12-09_math.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09_design.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): a design of non-sum operators chosen by the graph's types, with the first draft of the record of the owner's two acceptances, one of the passes behind docs/records/2026-12/non_sum_aggregators_2026-12-09.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09_design.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/non_sum_aggregators_2026-12-09_design.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09.check_design.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the refutation (Opus 5.5) of docs/records/2026-12/non_sum_aggregators_2026-12-09_design.md and of its first draft decision row"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09.check_design.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/non_sum_aggregators_2026-12-09.check_design.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09.check_math.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the refutation (Opus 5.5) of the mathematics of docs/records/2026-12/non_sum_aggregators_2026-12-09_math.md and docs/records/2026-12/non_sum_aggregators_2026-12-09_design.md, with scripts written fresh"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09.check_math.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/non_sum_aggregators_2026-12-09.check_math.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09.check_completeness.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the completeness check (Opus 5.5) of the passes behind docs/records/2026-12/non_sum_aggregators_2026-12-09.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09.check_completeness.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/non_sum_aggregators_2026-12-09.check_completeness.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09.check_draft_row_quotes.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "a check (Opus 5.5) of the quotations, repository claims and accepted plan of the third draft of the decision row written from docs/records/2026-12/non_sum_aggregators_2026-12-09.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09.check_draft_row_quotes.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/non_sum_aggregators_2026-12-09.check_draft_row_quotes.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09.check_draft_row_reading.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "a check (Opus 5.5) of the reading-in, consistency, conventions and clarity of the draft decision rows written from docs/records/2026-12/non_sum_aggregators_2026-12-09.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09.check_draft_row_reading.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/non_sum_aggregators_2026-12-09.check_draft_row_reading.md"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09/verify_967_report_edits.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/non_sum_aggregators_2026-12-09.md (verify_967_report_edits.md)"
+    },
+    "docs/records/2026-12/non_sum_aggregators_2026-12-09/verify_967_report_head.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/non_sum_aggregators_2026-12-09.md (verify_967_report_head.md)"
+    },
+    "docs/records/2026-12/grouped_learned_parameters_2026-12-09.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): the synthesis of grouped learned parameters for the operator table of non-sum aggregators, on the owner's message of 9 December 2026 that the edges could be grouped with learned parameters: what each quantity can be, what binary labels identify, and what the refutation removed; filed 9 December 2026 from the session's scratch directory with its passes and check"
+    },
+    "docs/records/2026-12/grouped_learned_parameters_2026-12-09.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/grouped_learned_parameters_2026-12-09.md"
+    },
+    "docs/records/2026-12/grouped_learned_parameters_2026-12-09_design.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): a design of grouped learned parameters for the operator table, one of the passes behind docs/records/2026-12/grouped_learned_parameters_2026-12-09.md"
+    },
+    "docs/records/2026-12/grouped_learned_parameters_2026-12-09_design.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/grouped_learned_parameters_2026-12-09_design.md"
+    },
+    "docs/records/2026-12/grouped_learned_parameters_2026-12-09_identifiability.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "an Opus 5.5 reading of the repository with derived mathematics (not research, flagged under CLAUDE.md \"Models\"): what binary labels can identify of grouped learned parameters, on synthetic graphs, one of the passes behind docs/records/2026-12/grouped_learned_parameters_2026-12-09.md"
+    },
+    "docs/records/2026-12/grouped_learned_parameters_2026-12-09_identifiability.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/grouped_learned_parameters_2026-12-09_identifiability.md"
+    },
+    "docs/records/2026-12/grouped_learned_parameters_2026-12-09.check.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the refutation (Opus 5.5) of docs/records/2026-12/grouped_learned_parameters_2026-12-09_design.md and docs/records/2026-12/grouped_learned_parameters_2026-12-09_identifiability.md"
+    },
+    "docs/records/2026-12/grouped_learned_parameters_2026-12-09.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of the Opus pass that wrote docs/records/2026-12/grouped_learned_parameters_2026-12-09.check.md"
+    },
+    "docs/records/2026-12/grouped_learned_parameters_2026-12-09/_section0.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/grouped_learned_parameters_2026-12-09.md (_section0.md)"
+    },
+    "docs/records/2026-12/grouped_learned_parameters_2026-12-09/_synth_section0.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/grouped_learned_parameters_2026-12-09.md (_synth_section0.md)"
+    },
+    "docs/records/2026-12/item37a_gate_recount_2026-12-07.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "an engineering recount on Opus 5.5 of item 37a's brain-expression gate for the four Reactome pore reactions with no catalyst at 1 TPM in a GTEx brain tissue, read from the pinned HPA regional, GTEx v10, Reactome v98 and HGNC files and run through item37b-ready's own brain_expressed_symbols under TPM, pTPM and nTPM; filed from the session's scratch directory on 9 December 2026"
+    },
+    "docs/records/2026-12/item37a_gate_recount_2026-12-07.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the recount docs/records/2026-12/item37a_gate_recount_2026-12-07.md"
+    },
+    "docs/records/2026-12/nax_edge_sources_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of a Fable pass on the sources for the form of Nax's edge into VM_c (cell class, Shimizu et al. 2007, native-cell currents), stopped after its logged step 9 on 8 December 2026 before its report was written, and unchecked; filed from the session's scratch directory on 9 December 2026"
+    },
+    "docs/records/2026-12/nax_edge_trace_2026-12-08.check.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent engineering check of docs/records/2026-12/nax_edge_trace_2026-12-08.md, recomputing every number and sign on its own export and rebuild, with the branch rebuilt at option (b)"
+    },
+    "docs/records/2026-12/nax_edge_trace_2026-12-08.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/nax_edge_trace_2026-12-08.md"
+    },
+    "docs/records/2026-12/nax_edge_trace_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "an engineering trace on Opus 5.5 of every route from SCN7A (Nax) to VM_c in the held item 37a build at 4c764622 (option (c) of sheet No. 69), with signs, weights and fixed points on a test fixture and a scratch hybrid graph, written after the owner's question of 8 December 2026; option (c) was reversed to option (b) the same day; filed from the session's scratch directory on 9 December 2026"
+    },
+    "docs/records/2026-12/nax_edge_trace_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the engineering trace docs/records/2026-12/nax_edge_trace_2026-12-08.md"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the results page of decision 9.135's planted pH-optimum controls 2 and 3 (output Jacobian and mirror check; planted recovery with a null world and the M4 ablation), an engineering build on Opus 5.5 on 7 December 2026 with an adversarial code review whose fixes were run again, on three planted worlds, with its raw outputs beside it; read by docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md; filed from the session's scratch directory on 9 December 2026"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the build of decision 9.135's planted controls 2 and 3 behind docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07.review.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the adversarial code review of the planted controls 2 and 3 in docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/control2_summary.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (control2_summary.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/control3_m4.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (control3_m4.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/control3_summary.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (control3_summary.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_before_review_5adfec55.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_before_review_5adfec55.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_new_parts/c3_facts.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_new_parts/c3_facts.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_new_parts/code.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_new_parts/code.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_new_parts/control2_head.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_new_parts/control2_head.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_new_parts/control3_head.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_new_parts/control3_head.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_new_parts/deviations.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_new_parts/deviations.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_new_parts/deviations_old.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_new_parts/deviations_old.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_new_parts/m4.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_new_parts/m4.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_new_parts/m4_raw.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_new_parts/m4_raw.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_new_parts/review.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_new_parts/review.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_new_parts/tables2.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_new_parts/tables2.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_new_parts/tables3.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_new_parts/tables3.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/results_new_parts/worlds.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (results_new_parts/worlds.md)"
+    },
+    "docs/records/2026-12/ph_optimum_controls_results_2026-12-07/review_section_draft.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/ph_optimum_controls_results_2026-12-07.md (review_section_draft.md)"
+    },
+    "docs/records/2026-12/session_only_inventory_2026-12-09.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the inventory of 9 December 2026, on Opus 5.5, of what then existed only in the session (rulings recorded only in drafts, unpushed branches, scratch analyses and passes, the scheduled task's inputs, supplied files and saved pages), with what was safe to lose and the options for each item; filed from the session's scratch directory the same day"
+    },
+    "docs/records/2026-12/session_only_inventory_2026-12-09.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-09",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/session_only_inventory_2026-12-09.md"
+    },
+    "docs/records/2026-12/v5_rebuild_blockers_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the session's check and merge, on Opus 5.5 on 8 December 2026, of three read-only sweeps of what must happen before scripts/rebuild_v5_job.sh starts (main's documents, the scratch question sheets and answers, the held branches): items dropped or corrected, contradictions, the confirmed blockers grouped (the owner, engineering, Fable, landings, starting the job) and what it could not settle; filed from the session's scratch directory on 9 December 2026"
+    },
+    "docs/records/2026-12/v5_rebuild_blockers_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the check that wrote docs/records/2026-12/v5_rebuild_blockers_2026-12-08.md"
+    },
+    "docs/records/2026-12/v5_rebuild_blockers_2026-12-08.sweep_branches.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the sweep of the held branches behind docs/records/2026-12/v5_rebuild_blockers_2026-12-08.md"
+    },
+    "docs/records/2026-12/v5_rebuild_blockers_2026-12-08.sweep_main.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the sweep of main's documents behind docs/records/2026-12/v5_rebuild_blockers_2026-12-08.md"
+    },
+    "docs/records/2026-12/v5_rebuild_blockers_2026-12-08.sweep_scratch.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the sweep of the session's scratch question sheets and answers behind docs/records/2026-12/v5_rebuild_blockers_2026-12-08.md"
+    },
+    "docs/records/2026-12/v5_rebuild_blockers_2026-12-08/check_returned_summary.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/v5_rebuild_blockers_2026-12-08.md (check_returned_summary.md)"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the Fable queue's pass P5 (exploration item 24, amendment item 37k): the clearing enzymes of the 222 study medications beyond the FDA pharmacogenetic table, with the poor-metaboliser subgroup symptoms and questions for the owner; rounds 1 to 7 on Fable, 8 to 13 on Opus 5.5 under the owner's waiver; stopped in round 13, sections 0, 11 and 12 unwritten and section 9 cut off; no check"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md, rounds 1 to 13 (it stopped in round 13)"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08/scratch/P5_r2_work/sec6.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "pass P5's draft of section 6 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md (round 5, Fable), before it was placed in the record"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08/scratch/P5_r2_work/sec7_table.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "pass P5's draft table for section 7 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md (round 5, Fable)"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08/scratch/P5_r2_work/summary_table.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "pass P5's reader's table of its proposed rows as round 1 left it, kept by round 2 before it regenerated docs/records/2026-12/clearing_enzyme_coverage_2026-12-08/summary_table.md"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08/summary_table.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "pass P5's reader's table of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08/proposed_clears_rows.csv, as of round 2 (it does not carry batch 10)"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "how the Fable queue of 7 and 8 December 2026 ran: an index, written at filing on 9 December 2026, of its coordinating logs, the round-1 outcome of each of its fifteen passes and the follow-up work kept with them (bibliography settling, the owner question sheet's collation and checks, the untrue-text sweep, Fable's answers to sheet Nos. 2, 5 to 36 and 58 to 65, the item 37a Nax recording)"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/P10_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass P10 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/P1_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass P1 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/P2_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass P2 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/P3_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass P3 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/P4_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass P4 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/P5_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass P5 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/P6_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass P6 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/P7_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass P7 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/P9_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass P9 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/S1_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass S1 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/S2_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass S2 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/S3_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass S3 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/S4_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass S4 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/S5_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass S5 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/S6_round1_outcome.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "what workflow wvob1d9vk returned for pass S6 of the Fable queue after round 1 (8 December 2026): model, completeness, summary"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/bib_settled_nine.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a Fable pass settling the nine bibliography keys the queue's records drafted twice with different text (8 December 2026)"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/bib_settled_nine.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Fable pass settling the nine bibliography keys drafted twice"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/fable_answers_1208/A_mar11311.before_fix_round1.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group A of Fable's answers of 8 December 2026 as it stood before fix round 1; the corrected answers are on main as docs/records/2026-12/answers_*_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/fable_answers_1208/A_mar11311.before_fix_round2.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group A of Fable's answers of 8 December 2026 as it stood before fix round 2; the corrected answers are on main as docs/records/2026-12/answers_*_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/fable_answers_1208/B_item21_L_U_R.before_fix_round1.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group B of Fable's answers of 8 December 2026 as it stood before fix round 1; the corrected answers are on main as docs/records/2026-12/answers_*_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/fable_answers_1208/B_item21_L_U_R.before_fix_round2.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group B of Fable's answers of 8 December 2026 as it stood before fix round 2; the corrected answers are on main as docs/records/2026-12/answers_*_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/fable_answers_1208/C_item21_M_C.before_fix_round1.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group C of Fable's answers of 8 December 2026 as it stood before fix round 1; the corrected answers are on main as docs/records/2026-12/answers_*_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/fable_answers_1208/D_cyclase.before_fix_round1.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group D of Fable's answers of 8 December 2026 as it stood before fix round 1; the corrected answers are on main as docs/records/2026-12/answers_*_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/fable_answers_1208/answers_for_the_owner_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "Fable's answers to sheet Nos. 2, 5 to 36 and 58 to 65, compiled for the owner on 8 December 2026 before the owner ruled on them"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/item37a_nax_amendment/draft.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the Fable draft of the recording owed to amendment item 37a on Nax (8 December 2026)"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/item37a_nax_amendment/draft.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the item 37a Nax recording's 'draft' step (Fable, 8 December 2026)"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/item37a_nax_amendment/final.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the settled text of the item 37a Nax recording (Fable, 8 December 2026); the recording is in docs/preregistration.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/item37a_nax_amendment/final.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the item 37a Nax recording's 'final' step (Fable, 8 December 2026)"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/item37a_nax_amendment/verify_registration.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the check of the registration side of the item 37a Nax draft (Fable)"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/item37a_nax_amendment/verify_registration.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the item 37a Nax recording's 'verify_registration' step (Fable, 8 December 2026)"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/item37a_nax_amendment/verify_sources.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of the item 37a Nax draft against its sources (Fable)"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/item37a_nax_amendment/verify_sources.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the item 37a Nax recording's 'verify_sources' step (Fable, 8 December 2026)"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/item37a_nax_amendment/work/amendment_wrapped.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a working copy of the item 37a Nax amendment text before it was settled"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/nax_corrections_and_bib/bib.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the bibliography entries drafted for the Nax record docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md (Fable)"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/nax_corrections_and_bib/corrections.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md after its recheck (Fable)"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/compile.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the compilation of the owner question sheet of 8 December 2026 from groups g1 to g9"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/critic.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the completeness check of the compiled owner question sheet of 8 December 2026 against the nineteen records"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/critic.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the completeness check of the owner question sheet of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/fix_round1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of fix round 1 of the owner question sheet of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/fix_round2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of fix round 2 of the owner question sheet of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/fix_round3.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of fix round 3 of the owner question sheet of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/fix_verify_round1.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the check of fix round 1 of the owner question sheet of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/fix_verify_round1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the check of fix round 1 of the owner question sheet of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/fix_verify_round2.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the check of fix round 2 of the owner question sheet of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/fix_verify_round2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the check of fix round 2 of the owner question sheet of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/fix_verify_round3.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the check of fix round 3 of the owner question sheet of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/fix_verify_round3.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the check of fix round 3 of the owner question sheet of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g1.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group g1 of the collation of the owner questions in the Fable queue's records (8 December 2026), compiled into docs/records/2026-12/owner_question_sheet_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of group g1 of the owner-question collation of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g2.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group g2 of the collation of the owner questions in the Fable queue's records (8 December 2026), compiled into docs/records/2026-12/owner_question_sheet_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of group g2 of the owner-question collation of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g3.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group g3 of the collation of the owner questions in the Fable queue's records (8 December 2026), compiled into docs/records/2026-12/owner_question_sheet_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g3.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of group g3 of the owner-question collation of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g4.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group g4 of the collation of the owner questions in the Fable queue's records (8 December 2026), compiled into docs/records/2026-12/owner_question_sheet_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g4.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of group g4 of the owner-question collation of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g5.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group g5 of the collation of the owner questions in the Fable queue's records (8 December 2026), compiled into docs/records/2026-12/owner_question_sheet_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g5.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of group g5 of the owner-question collation of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g6.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group g6 of the collation of the owner questions in the Fable queue's records (8 December 2026), compiled into docs/records/2026-12/owner_question_sheet_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g6.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of group g6 of the owner-question collation of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g7.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group g7 of the collation of the owner questions in the Fable queue's records (8 December 2026), compiled into docs/records/2026-12/owner_question_sheet_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g7.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of group g7 of the owner-question collation of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g8.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group g8 of the collation of the owner questions in the Fable queue's records (8 December 2026), compiled into docs/records/2026-12/owner_question_sheet_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g8.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of group g8 of the owner-question collation of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g9.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "group g9 of the collation of the owner questions in the Fable queue's records (8 December 2026), compiled into docs/records/2026-12/owner_question_sheet_2026-12-08.md"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/owner_questions/g9.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of group g9 of the owner-question collation of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/p2_bib/p2_bib_settled.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "a Fable pass settling the bibliography drafts of pass P2 (item 21, decision 9.151) against PubMed and Europe PMC"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/p2_bib/p2_bib_settled.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Fable pass settling pass P2's bibliography drafts"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/p2_bib/p2_bib_verify_round1.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check (round 1, Fable) of the settled bibliography entries of pass P2"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/p2_bib/p2_bib_verify_round1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the check of pass P2's settled bibliography entries"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/queue_result_overview.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the round-1 outcomes of all fifteen passes of the Fable queue of 8 December 2026 in one file, as workflow wvob1d9vk returned them"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/untrue_sweep/docs.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the sweep of the living documents for texts the filing of 8 December 2026 made untrue, with proposed replacements"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/untrue_sweep/docs.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the untrue-text sweep part 'docs' of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/untrue_sweep/rows_a.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the sweep of decision rows 9.97, 9.112, 9.131, 9.135 and 9.151 for texts the filing of 8 December 2026 made untrue"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/untrue_sweep/rows_a.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the untrue-text sweep part 'rows_a' of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/untrue_sweep/rows_b.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the sweep of the other decision rows for texts the filing of 8 December 2026 made untrue"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/untrue_sweep/rows_b.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the untrue-text sweep part 'rows_b' of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/untrue_sweep/verify.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the independent check of the corrections proposed by the untrue-text sweeps of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/after_run/untrue_sweep/verify.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the untrue-text sweep part 'verify' of 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/logs/S_triage.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the triage of the further Fable work queued as S1 to S6 (Fable 5.2), for the Fable queue of 7 and 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/logs/_checker_P1-P3.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the checker of the briefs for passes P1 to P3, which found them unwritten and wrote them (Opus 5.5; briefs, not research), for the Fable queue of 7 and 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/logs/_reconcile_9107.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the reconciliation of the briefs of passes P5 and P7 to the owner's ruling on decision 9.107 of 7 December 2026 (Opus 4.8; briefs, not research), for the Fable queue of 7 and 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/logs/_writer_1207_late.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the brief writer for passes P1 to P6 and the queue's README, late on 7 December 2026 (Opus 5.5; briefs, not research), for the Fable queue of 7 and 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/logs/_writer_P1-P3.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the brief writer for passes P1 to P3 (Opus 5.5; briefs, not research), stopped by a safety classifier before it wrote them, for the Fable queue of 7 and 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/logs/_writer_P4-P6.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the brief writer for passes P4 to P6 (Opus; briefs, not research), for the Fable queue of 7 and 8 December 2026"
+    },
+    "docs/records/2026-12/fable_queue_run_2026-12-08/logs/briefs_update_1208.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the update of the briefs P2, P6, P8 and P9 and the queue's README to the owner's answers of 8 December 2026 (Opus; briefs, not research), for the Fable queue of 7 and 8 December 2026"
+    },
+    "docs/records/2026-12/metaboliser_status_9107c_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Fable queue's pass P7 on decision 9.107 (c) (whether a metaboliser status stands for a genotype) and the poor-metaboliser subgroup symptoms: ten agents, on Fable and on Opus 5.5 under the owner's waiver, each stopped in its opening reads by a switch to Opus 4.8; no source read and no record written"
+    },
+    "docs/records/2026-12/pitavastatin_bbb_evidence_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Fable queue's pass P9 on the blood-brain-barrier evidence for pitavastatin (sheet question 34, not ruled): steps 1 and 2a done on Fable, then stopped eleven times by a switch to Opus 4.8; no record written"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08.check_complete.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the Opus completeness check of docs/records/2026-12/licence_recheck_crossref_2026-12-08.md: the draft is not complete, and the works and places its sort passes never reached"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08.check_complete.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the completeness check of docs/records/2026-12/licence_recheck_crossref_2026-12-08.md"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08.check_verdicts.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the adversarial Opus check of the Crossref verdicts of docs/records/2026-12/licence_recheck_crossref_2026-12-08.md: no mismatch in 626 records, six points of handling"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08.check_verdicts.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the adversarial verdict check of docs/records/2026-12/licence_recheck_crossref_2026-12-08.md"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the Opus re-check of 8 December 2026, at the owner's word, of every unverified licence of a published work in the repository against Crossref's licence entries under the rule of 8 December 2026: 1525 places, 626 DOIs read, 360 verified by Crossref; a draft whose proposed text is not applied and whose questions to the owner are unanswered; filed 9 December 2026 from the session's scratch directory"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the drafting of docs/records/2026-12/licence_recheck_crossref_2026-12-08.md"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08/check_tools/check_complete_full_tables.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the full tables behind docs/records/2026-12/licence_recheck_crossref_2026-12-08.check_complete.md"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08_fetch.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the Crossref fetch stage of docs/records/2026-12/licence_recheck_crossref_2026-12-08.md"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08_sort_batch1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of sort pass 1 (of five) of docs/records/2026-12/licence_recheck_crossref_2026-12-08.md"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08_sort_batch2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of sort pass 2 (of five) of docs/records/2026-12/licence_recheck_crossref_2026-12-08.md"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08_sort_batch3.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of sort pass 3 (of five) of docs/records/2026-12/licence_recheck_crossref_2026-12-08.md"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08_sort_batch4.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of sort pass 4 (of five) of docs/records/2026-12/licence_recheck_crossref_2026-12-08.md"
+    },
+    "docs/records/2026-12/licence_recheck_crossref_2026-12-08_sort_bib.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-08",
+      "append_only": true,
+      "what": "the working log of the bibliography sort pass (of five) of docs/records/2026-12/licence_recheck_crossref_2026-12-08.md"
+    },
+    "docs/records/2026-12/p14_carrier_check_v5_2026-12-07.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "a Fable check of 7 December 2026, under [P 14] of amendment item 37j, of the seven carrier rows a scratch build of the v5 plasma-carrier table adds: six confirmed by a second source, brexanolone single-source, no carrier to change; no independent check; filed 9 December 2026 from the session's scratch directory"
+    },
+    "docs/records/2026-12/p14_carrier_check_v5_2026-12-07.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-07",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/p14_carrier_check_v5_2026-12-07.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "a Fable research pass of 6 December 2026, asked for by the owner, on the clinical and technical research gaps the project could target (second version, the critic's corrections applied): targets T1, C1 and C2 from four verified lenses; the medication lens stopped twice on a fallback to Opus 4.8 and is still owed; filed 9 December 2026 from the session's scratch directory"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/research_gaps_2026-12-06.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_evaluation.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the independent Fable verification of docs/records/2026-12/research_gaps_2026-12-06_lens_evaluation.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_evaluation.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the evaluation lens of docs/records/2026-12/research_gaps_2026-12-06.md: 9 research gaps with their sources, 8 upheld by its verification (Fable, 6 December 2026)"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_evaluation.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/research_gaps_2026-12-06_lens_evaluation.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_genetic.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the independent Fable verification of docs/records/2026-12/research_gaps_2026-12-06_lens_genetic.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_genetic.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the genetic lens of docs/records/2026-12/research_gaps_2026-12-06.md: 7 research gaps with their sources, 6 upheld by its verification (Fable, 6 December 2026)"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_genetic.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/research_gaps_2026-12-06_lens_genetic.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_mechanistic.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the independent Fable verification of docs/records/2026-12/research_gaps_2026-12-06_lens_mechanistic.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_mechanistic.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the mechanistic lens of docs/records/2026-12/research_gaps_2026-12-06.md: 9 research gaps with their sources, 7 upheld by its verification (Fable, 6 December 2026)"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_mechanistic.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/research_gaps_2026-12-06_lens_mechanistic.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_medication.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the first verification of docs/records/2026-12/research_gaps_2026-12-06_lens_medication.md, which stopped on a fallback to Opus 4.8"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_medication.check2.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the second verification of docs/records/2026-12/research_gaps_2026-12-06_lens_medication.md after its restart: no gap to verify"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_medication.check2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the second verification of docs/records/2026-12/research_gaps_2026-12-06_lens_medication.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_medication.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the medication lens of docs/records/2026-12/research_gaps_2026-12-06.md: a stub with no gap, the pass having stopped twice on a fallback from Fable to Opus 4.8"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_medication.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the medication lens of docs/records/2026-12/research_gaps_2026-12-06.md and of its restart, both stopped on a fallback to Opus 4.8"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_nosology.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the independent Fable verification of docs/records/2026-12/research_gaps_2026-12-06_lens_nosology.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_nosology.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the nosology lens of docs/records/2026-12/research_gaps_2026-12-06.md: 9 research gaps with their sources, 8 upheld by its verification (Fable, 6 December 2026)"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_lens_nosology.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/research_gaps_2026-12-06_lens_nosology.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_profile.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the project profile the lenses of docs/records/2026-12/research_gaps_2026-12-06.md worked from (Fable, 6 December 2026)"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_profile.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/research_gaps_2026-12-06_profile.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_v1.critic.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the completeness critic whose report is section 9 of docs/records/2026-12/research_gaps_2026-12-06_v1.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_v1.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the first version of the research-gaps synthesis of 6 December 2026, with the completeness critic's report as section 9, kept unchanged; superseded by docs/records/2026-12/research_gaps_2026-12-06.md"
+    },
+    "docs/records/2026-12/research_gaps_2026-12-06_v1.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/research_gaps_2026-12-06_v1.md"
+    },
+    "docs/records/2026-12/seqout_gse100472_2026-12-06.check.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the independent Fable verification of docs/records/2026-12/seqout_gse100472_2026-12-06_provenance.md and docs/records/2026-12/seqout_gse100472_2026-12-06_code.md: the package builds no NCBI address; three errors in the two reports and one disagreement between them"
+    },
+    "docs/records/2026-12/seqout_gse100472_2026-12-06.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/seqout_gse100472_2026-12-06.check.md"
+    },
+    "docs/records/2026-12/seqout_gse100472_2026-12-06.critic.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the Fable completeness critique of the seqout evaluation of 6 December 2026: seqout has no route to the two NCBI-generated files the pineal class reads, and what the owner is left to decide"
+    },
+    "docs/records/2026-12/seqout_gse100472_2026-12-06.critic.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/seqout_gse100472_2026-12-06.critic.md"
+    },
+    "docs/records/2026-12/seqout_gse100472_2026-12-06_code.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "a Fable pass of 6 December 2026 reading the seqout 0.3.0 package without installing it: it builds no NCBI address, downloads whatever seqout.org's /api/ lists, checks size only and by default fetches and runs an aria2c binary; filed 9 December 2026 from the session's scratch directory"
+    },
+    "docs/records/2026-12/seqout_gse100472_2026-12-06_code.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/seqout_gse100472_2026-12-06_code.md"
+    },
+    "docs/records/2026-12/seqout_gse100472_2026-12-06_provenance.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "a Fable pass of 6 December 2026 on the seqout client as a route to GSE100472's files for the pineal class (decision 9.76): provenance, the client's licence (BSD-3-Clause), the seqout.org service whose robots file disallows /api/, and where its counts come from; filed 9 December 2026 from the session's scratch directory, nothing ruled"
+    },
+    "docs/records/2026-12/seqout_gse100472_2026-12-06_provenance.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-06",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/seqout_gse100472_2026-12-06_provenance.md"
+    },
+    "docs/records/2026-11/c9_reference_entries_2026-11-27.check.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the independent Fable check of docs/records/2026-11/c9_reference_entries_2026-11-27.md and its proposed entries: 54 claims, 51 confirmed, 2 corrected, 1 not found"
+    },
+    "docs/records/2026-11/c9_reference_entries_2026-11-27.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-11/c9_reference_entries_2026-11-27.md"
+    },
+    "docs/records/2026-11/c9_reference_entries_2026-11-27.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the Fable bibliography pass of 27 November 2026 for the two papers ruling C9 of item 37 cites (van der Lee 2007, Kariv 2001): PubMed against Europe PMC; the entries themselves are on main (7d3819aa)"
+    },
+    "docs/records/2026-11/c9_reference_entries_2026-11-27.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-11/c9_reference_entries_2026-11-27.md"
+    },
+    "docs/records/2026-11/code_review_reproductions_2026-11-28.md": {
+      "class": "record",
+      "recorded": "2026-11-28",
+      "append_only": true,
+      "what": "the record of filing the reproduction scripts of the 27 code-review findings of 28 November 2026 that wait on the owner (docs/drafts/code_review_findings_for_the_owner_2026-11-28.md): the scripts of waves 5 and 6 in the folder of the same name, and which finding names which script"
+    },
+    "docs/records/2026-11/decision_9_102_kpuu_interspecies_2026-11-27.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the check of docs/records/2026-11/decision_9_102_kpuu_interspecies_2026-11-27.md that fell back to Opus 4.8 at its last step"
+    },
+    "docs/records/2026-11/decision_9_102_kpuu_interspecies_2026-11-27.check.written_after_fallback_to_opus48.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "a check of docs/records/2026-11/decision_9_102_kpuu_interspecies_2026-11-27.md written after a fallback from Fable to Opus 4.8 (sources read on Fable, text written on Opus); not relied on"
+    },
+    "docs/records/2026-11/decision_9_102_kpuu_interspecies_2026-11-27.check2.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of a second check of docs/records/2026-11/decision_9_102_kpuu_interspecies_2026-11-27.md, stopped at its first step"
+    },
+    "docs/records/2026-11/decision_9_102_kpuu_interspecies_2026-11-27.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the Fable interspecies pass of 27 November 2026 owed by decision 9.102 (0): human Kp,uu,brain with a human-measured fu,brain, rodent or primate against human comparisons, and a between-laboratory figure for fu,brain; restarted on Fable after a stop, finished; no Fable check yet; filed 9 December 2026 from the scratch directory"
+    },
+    "docs/records/2026-11/decision_9_102_kpuu_interspecies_2026-11-27.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the stopped first pass and the finished Fable restart that wrote docs/records/2026-11/decision_9_102_kpuu_interspecies_2026-11-27.md"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the record of filing the Fable citation pass of 27 November 2026 for decision 9.99 (eight batches of receptors, each with an independent check, in the folder of the same name): what is where, the check tallies, and the inputs of the stopped follow-up on the rows where every citation fails"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch1_check.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the independent Fable check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch1_report.md: by line, confirmed 312, corrected 36, not found 0"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch1_check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch1_report.md"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch1_check_work/table.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "a work file of the check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch1_report.md (table.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch1_report.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "batch 1 of the Fable citation pass of 27 November 2026 for decision 9.99: for each admitted G-alpha coupling row of ADCYAP1R1, ADRA2C, CALCR, FSHR, GPR18, GPR68, HCRTR1, LPAR3, LTB4R2, MTNR1A, NPY2R, PTGER1, S1PR2, whether each cited paper supports the row; with batch1.csv"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch1_report.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of batch 1 of the decision 9.99 citation pass (docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch1_report.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch2_check.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the independent Fable check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch2_report.md: by line, confirmed 271, corrected 32, not found 0"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch2_check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch2_report.md"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch2_check_work/table.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "a work file of the check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch2_report.md (table.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch2_report.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "batch 2 of the Fable citation pass of 27 November 2026 for decision 9.99: for each admitted G-alpha coupling row of ADGRG1, ADRB1, CXCR1, FZD6, GPR6, GRM1, LPAR4, MRGPRX2, OPRM1, OXTR, PTAFR, PTGER4, S1PR3, whether each cited paper supports the row; with batch2.csv"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch2_report.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of batch 2 of the decision 9.99 citation pass (docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch2_report.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch3_check.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the independent Fable check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch3_report.md: by line, confirmed 253, corrected 0, not found 0"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch3_check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch3_report.md"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch3_check_work/table.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "a work file of the check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch3_report.md (table.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch3_report.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "batch 3 of the Fable citation pass of 27 November 2026 for decision 9.99: for each admitted G-alpha coupling row of ADRA1A, AGTR1, EDNRB, FPR2, FZD7, GHSR, GPER1, LPAR1, LPAR5, PROKR1, PTGIR, PTH1R, RXFP1, TSHR, whether each cited paper supports the row; with batch3.csv"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch3_report.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of batch 3 of the decision 9.99 citation pass (docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch3_report.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch4_check.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the independent Fable check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch4_report.md: by line, confirmed 223, corrected 0, not found 0"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch4_check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch4_report.md"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch4_check_work/table.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "a work file of the check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch4_report.md (table.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch4_report.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "batch 4 of the Fable citation pass of 27 November 2026 for decision 9.99: for each admitted G-alpha coupling row of ADRA2B, BDKRB1, CNR1, GNRHR, GPR17, GPR39, HTR4, MAS1, MRGPRD, QRFPR, SUCNR1, TACR1, VIPR1, whether each cited paper supports the row; with batch4.csv"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch4_report.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of batch 4 of the decision 9.99 citation pass (docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch4_report.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch5_check.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the independent Fable check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch5_report.md: by line, confirmed 214, corrected 0, not found 0"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch5_check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch5_report.md"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch5_check_work/table.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "a work file of the check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch5_report.md (table.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch5_report.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "batch 5 of the Fable citation pass of 27 November 2026 for decision 9.99: for each admitted G-alpha coupling row of ADORA1, ADRB2, CCKAR, CRHR1, FFAR1, GPR4, GRM5, MCHR1, MLNR, NPSR1, NTSR1, P2RY1, S1PR4, whether each cited paper supports the row; with batch5.csv"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch5_report.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of batch 5 of the decision 9.99 citation pass (docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch5_report.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch6_check.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the independent Fable check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch6_report.md: by line, confirmed 249, corrected 10, not found 0"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch6_check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch6_report.md"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch6_check_work/table.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "a work file of the check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch6_report.md (table.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch6_report.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "batch 6 of the Fable citation pass of 27 November 2026 for decision 9.99: for each admitted G-alpha coupling row of ADORA2B, CHRM2, CRHR2, FFAR2, GALR2, GPR55, HTR2A, NPY4R, OPN4, P2RY2, PTGER3, RXFP2, S1PR5, whether each cited paper supports the row; with batch6.csv"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch6_report.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of batch 6 of the decision 9.99 citation pass (docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch6_report.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch7_check.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the independent Fable check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch7_report.md: by line, confirmed 283, corrected 5, not found 0"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch7_check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch7_report.md"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch7_check_work/table.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "a work file of the check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch7_report.md (table.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch7_report.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "batch 7 of the Fable citation pass of 27 November 2026 for decision 9.99: for each admitted G-alpha coupling row of ADRA2A, BDKRB2, CASR, CYSLTR1, FZD1, HTR2C, HTR5A, HTR6, OPRK1, P2RY11, PROKR2, SMO, TAAR1, whether each cited paper supports the row; with batch7.csv"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch7_report.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of batch 7 of the decision 9.99 citation pass (docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch7_report.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch8_check.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the independent Fable check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch8_report.md: by line, confirmed 222, corrected 14, not found 0"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch8_check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch8_report.md"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch8_check_work/table.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "a work file of the check of docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch8_report.md (table.md)"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch8_report.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "batch 8 of the Fable citation pass of 27 November 2026 for decision 9.99: for each admitted G-alpha coupling row of ADORA2A, ADRB3, C5AR1, CNR2, CYSLTR2, GPR12, HCRTR2, LHCGR, LPAR2, LPAR6, LTB4R, P2RY6, PTGFR, TACR2, whether each cited paper supports the row; with batch8.csv"
+    },
+    "docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch8_report.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of batch 8 of the decision 9.99 citation pass (docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27/batch8_report.md)"
+    },
+    "docs/records/2026-11/hypothesis_mining_amendment_2026-11-23.md": {
+      "class": "record",
+      "recorded": "2026-11-23",
+      "append_only": true,
+      "what": "the Fable pass of 23 November 2026 that drafted amendment item 38 and the additions to decision 9.131 (registered by ccb90e27), with its drafting history: the time-split discrepancies, the options for the establishment date and the per-pair research stratum; filed 9 December 2026 from the scratch directory as history"
+    },
+    "docs/records/2026-11/hypothesis_mining_amendment_2026-11-23.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-23",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-11/hypothesis_mining_amendment_2026-11-23.md"
+    },
+    "docs/records/2026-11/item37h_p10_p11_sourcing_2026-11-27.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the stopped Fable pass for item 37h ([P 10], [P 11]) filed as docs/records/2026-11/item37h_p10_p11_sourcing_2026-11-27.written_after_fallback_to_opus48.md"
+    },
+    "docs/records/2026-11/item37h_p10_p11_sourcing_2026-11-27.written_after_fallback_to_opus48.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the stopped Fable sourcing pass of 27 November 2026 for [P 10] and [P 11] of amendment item 37h (compound-target affinities and class statistics): what was gathered on Fable before a fallback, in a text written on Opus 4.8; not relied on; its data are in the folder of the same name"
+    },
+    "docs/records/2026-11/item37i_family_spread_p12_2026-11-27.check.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the independent Fable check of the stopped pass docs/records/2026-11/item37i_family_spread_p12_2026-11-27.md: quotations and counts confirmed, 3 corrections, 5 qualifications"
+    },
+    "docs/records/2026-11/item37i_family_spread_p12_2026-11-27.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-11/item37i_family_spread_p12_2026-11-27.md"
+    },
+    "docs/records/2026-11/item37i_family_spread_p12_2026-11-27.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the stopped Fable sourcing pass of 27 November 2026 for [P 12] of amendment item 37i (within-family affinity spread): GtoPdb spreads per family and compound on a proxy compound list, sections 3 and 4 never written; filed 9 December 2026 from the scratch directory; not relied on"
+    },
+    "docs/records/2026-11/item37i_family_spread_p12_2026-11-27.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the stopped Fable pass docs/records/2026-11/item37i_family_spread_p12_2026-11-27.md and of its stopped restart (S1 to S6)"
+    },
+    "docs/records/2026-11/item37i_family_spread_p12_2026-11-27/work/s/table_drug.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "a table written by the stopped restart of docs/records/2026-11/item37i_family_spread_p12_2026-11-27.md (work/s/table_drug.md); not relied on"
+    },
+    "docs/records/2026-11/item37i_family_spread_p12_2026-11-27/work/s/table_family.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "a table written by the stopped restart of docs/records/2026-11/item37i_family_spread_p12_2026-11-27.md (work/s/table_family.md); not relied on"
+    },
+    "docs/records/2026-11/item37m_p17_sourcing_2026-11-27.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the progress log of the stopped Fable sourcing pass of 27 November 2026 for [P 17] of amendment item 37m (graph-compound set, metabolite exposures): sources for melatonin, sodium oxybate and brexanolone fetched on Fable, its Steps 2 and 3 written on Opus 4.8 after a classifier stop and so pointers only; no report"
+    },
+    "docs/records/2026-11/measurement_error_method_comparison_2026-11-27.check.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the independent Fable check of docs/records/2026-11/measurement_error_method_comparison_2026-11-27.md: 268 claims, 258 confirmed, 8 corrected, 2 not found"
+    },
+    "docs/records/2026-11/measurement_error_method_comparison_2026-11-27.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-11/measurement_error_method_comparison_2026-11-27.md"
+    },
+    "docs/records/2026-11/measurement_error_method_comparison_2026-11-27.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the method-comparison pass owed by decision 9.154 (Fable pass of 27 November 2026): studies measuring the plasma unbound fraction of the same compounds by two or more methods, their reproducibility and systematic effects, and what each could supply as a half-width; filed 9 December 2026 from the scratch directory; nothing ruled; its scripts are in the folder of the same name"
+    },
+    "docs/records/2026-11/measurement_error_method_comparison_2026-11-27.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-11/measurement_error_method_comparison_2026-11-27.md"
+    },
+    "docs/records/2026-11/measurement_error_stated_spread_inventory_2026-11-27.check.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the independent Fable check of docs/records/2026-11/measurement_error_stated_spread_inventory_2026-11-27.md: every class (a) and (b) row confirmed, one missed configs file (three cocaine rows) and seven statements corrected"
+    },
+    "docs/records/2026-11/measurement_error_stated_spread_inventory_2026-11-27.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-11/measurement_error_stated_spread_inventory_2026-11-27.md"
+    },
+    "docs/records/2026-11/measurement_error_stated_spread_inventory_2026-11-27.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the stated-spread inventory owed by decision 9.154 (Fable pass of 27 November 2026, repository only at bb76d50): which measured values the graph uses have a source that states a spread, classed (a) measurement spread, (b) a range of another kind, (c) a single value, (d) no source text held; filed 9 December 2026 from the scratch directory; nothing ruled"
+    },
+    "docs/records/2026-11/measurement_error_stated_spread_inventory_2026-11-27.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-11/measurement_error_stated_spread_inventory_2026-11-27.md"
+    },
+    "docs/records/2026-11/reader_redirect_audit_2026-11-27.md": {
+      "class": "record",
+      "recorded": "2026-11-27",
+      "append_only": true,
+      "what": "the engineering audit of 27 November 2026 of the pages experiments/read_public_page.py saved before commit cdd1a49: 1,692 addresses, 33 redirected at the first hop, 4 the fixed reader would refuse (their bodies already deleted); its scripts and results are in the folder of the same name"
+    },
+    "docs/records/2026-11/set_and_graph_readouts_literature_2026-11-30.md": {
+      "class": "record",
+      "recorded": "2026-11-30",
+      "append_only": true,
+      "what": "a Fable literature pass of 30 November 2026 for decision 9.158 on set and graph readouts (PNA, GIN, Deep Sets, Wagstaff, LAF, Set Transformer, GGNN, adaptive readouts, SortPooling, DeeperGCN, fixed against learned readouts on small data), cited by planted_module_readouts_reading_2026-11-30.md; filed 9 December 2026 from the scratch directory"
+    },
+    "docs/records/2026-11/set_and_graph_readouts_literature_2026-11-30.progress.md": {
+      "class": "record",
+      "recorded": "2026-11-30",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-11/set_and_graph_readouts_literature_2026-11-30.md"
+    },
+    "docs/records/2026-12/kp_uu_regional_coverage_2026-12-03.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "the stopped Fable pass of 3 December 2026 on whether Kp,uu,brain is reported by brain region (the report holds its title only; its progress log holds the findings), filed in substance in docs/exploration_queue.md (piece b, dropped); filed 9 December 2026 from the scratch directory"
+    },
+    "docs/records/2026-12/kp_uu_regional_coverage_2026-12-03.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-03",
+      "append_only": true,
+      "what": "the working log of the stopped Fable pass docs/records/2026-12/kp_uu_regional_coverage_2026-12-03.md, which holds its findings"
+    },
+    "docs/records/2026-12/r_rules_37i_family_gates_2026-12-02/build/onsides_v5.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "a file of the folder beside docs/records/2026-12/r_rules_37i_family_gates_2026-12-02.md (build/onsides_v5.md, the OnSIDES page its scratch build wrote)"
+    },
+    "docs/records/2026-12/r_rules_37i_family_gates_2026-12-02/filing_note.md": {
+      "class": "record",
+      "recorded": "2026-12-02",
+      "append_only": true,
+      "what": "the filing note of the folder beside docs/records/2026-12/r_rules_37i_family_gates_2026-12-02.md: which files of the [R 6] family-gates pass were written on Fable and which on Opus 4.8 after its fallbacks (classification_130.csv, classification_130_by_drug.csv, family_tabulation.txt)"
     }
   }
 }

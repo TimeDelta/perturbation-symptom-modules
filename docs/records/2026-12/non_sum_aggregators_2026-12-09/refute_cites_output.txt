@@ -1,0 +1,81 @@
+quotations paired with a following citation: 152; fragments: 155; at the exact lines: 122; only within +-2: 4; elsewhere or missing: 29
+LOOSE MCS:9: 'For an obligate complex it understates the loss' -> lines holding its start [6, 7, 8]
+LOOSE MCS:17-19: "redundancy and not a conjunction, so the split's additive reading is right there" -> lines holding its start [17, 18, 19]
+MISS  NI:25: 'An all-members complex is a minimum and an any-member one a maximum; a weighted ' -> NOT IN FILE
+MISS  BPG:227, 231, 234-235: 'No graph edge attribute carrying it was found' -> NOT IN FILE
+LOOSE PR:2234-2235: 'The graph build writes `stoichiometric_coefficient` on its reaction edges' -> lines holding its start [2233, 2234, 2235]
+LOOSE PR:3144: 'Only stable roots enter a prediction, and several stable states combine by noisy' -> lines holding its start [3142, 3143, 3144]
+MISS  MP:494-495: "Nothing beyond each edge's (W, e)" -> NOT IN FILE
+MISS  PR:3153-3155: 'What this leaves owed' -> start at [3147, 3148, 3149]
+MISS  OD:230: 'Amends: membrane_potential_build' -> NOT IN FILE
+MISS  PR:2546: 'nothing in the graph tells them apart' -> NOT IN FILE
+MISS  RR:62-63: 'Amends: tested_models' -> NOT IN FILE
+MISS  LRE:30-31: 'Amends: normalisation' -> NOT IN FILE
+MISS  LRE:583-590: 'the transition is a contraction in the max norm, the fixed point is unique' -> start at [28, 29, 30]
+MISS  LRE:1667-1668: 'The contraction survives' -> start at [581, 582, 583]
+MISS  LRE:1667-1668: 'it loses additivity, which linearity had supplied' -> start at [588, 589, 590]
+MISS  LRE:1754: 'The update is a contraction by construction' -> start at [1665, 1666, 1667]
+MISS  RF:13: "a perturbation's response is the sum of its seeds' columns" -> NOT IN FILE
+MISS  RF:42-43: 'nothing in it couples two columns' -> start at [11, 12, 13]
+MISS  RF:42-43: 'its response is their sum' -> start at [18, 19, 20]
+MISS  NTR:9-10: 'The check belongs with saturation inside the loop' -> NOT IN FILE
+MISS  MP:14-15: 'the linearisation of occupancy x expression around baseline is the sum of the tw' -> NOT IN FILE
+MISS  RF:13: 'takes the round as a map' -> NOT IN FILE
+MISS  PR:3132-3136: 'A commit that records or acts on what the session understood the owner to say' -> NOT IN FILE
+MISS  PR:3132-3136: 'is written locally and shown to the owner first' -> NOT IN FILE
+MISS  OD:201: 'Where the bend acts' -> NOT IN FILE
+MISS  OD:201: "edge saturation is 9.81's unruled reasoning (OD:201)" -> NOT IN FILE
+MISS  experiments/generate_amendment_history.py:1: 'at the nodes whose mechanism saturates' -> NOT IN FILE
+MISS  experiments/generate_amendment_history.py:1: 'Closed by no saturation at integrator nodes, which 37f allows' -> NOT IN FILE
+MISS  PR:3102: 'a sourced upward headroom per node' -> start at [3132, 3133, 3134]
+MISS  PR:3154-3155: "which type's fallback" -> NOT IN FILE
+MISS  PR:3154-3155: 'none where no ceiling exists' -> start at [3134, 3135, 3136]
+MISS  LRE:1305-1307: 'a gain range that includes one' -> NOT IN FILE
+MISS  experiments/measure_saturation_counts.py:20-25: 'search the code for the old version in the same turn' -> NOT IN FILE
+
+quotations with no citation within 260 characters after them: 45
+  NOCITE 'derived here'
+  NOCITE 'git grep "Per edge saturation"'
+  NOCITE '[compound]'
+  NOCITE "It can't be a separate param per edge though obviously"
+  NOCITE 'Integrator node'
+  NOCITE 'no finite depletion weight'
+  NOCITE '−1 for a loss'
+  NOCITE 'allowed only with a stated justification'
+  NOCITE 'the weight to be sourced'
+  NOCITE 'No finite depletion weight gives it'
+  NOCITE "at the compartment's sourced in vivo pH"
+  NOCITE 'gain range that includes one'
+  NOCITE 'a steady-state gain is an elasticity times a flux share'
+  NOCITE 'does nothing without its orthosteric ligand'
+  NOCITE 'chosen by mechanism annotation rather than learned'
+  NOCITE 'the law is used in its linearised form'
+  NOCITE 'the law is used in its linearised form'
+  NOCITE 'each be evaluated on an individual basis'
+  NOCITE 'is not precedent for the other'
+  NOCITE 'the relation is recorded so the two can be read together'
+  NOCITE 'flagged, and read at the level where the growth first exceeds a stated bound'
+  NOCITE 'a stated justification of why the physiological version is not used'
+  NOCITE 'Per edge saturation and no saturation at integrator nodes makes sense. Those are accepted.'
+  NOCITE '(1) saturation inside the fixed-point loop, soft (Michaelis-Menten or Hill), so that a chain of satu'
+  NOCITE "It can't be a separate param per edge though obviously"
+  NOCITE 'none where no ceiling exists'
+  NOCITE 'Amends: normalisation'
+  NOCITE 'Amends: membrane_potential_build'
+  NOCITE 'the ceiling goes to the edge of the binding step, the others stay linear'
+  NOCITE 'a learned headroom per relation type as the fallback'
+  NOCITE 'no saturation'
+  NOCITE 'no saturation'
+  NOCITE 'a ratchet and not a target'
+  NOCITE 'A long row is edited by uniquely-anchored replacement'
+  NOCITE 'moves the withdrawal to the commit that puts saturation inside the loop. |'
+  NOCITE 'The encoder, as decided (9.81, item 37f)'
+  NOCITE 'nonlinearities after the loop as built, inside it with a root-finder as decided'
+  NOCITE "the sourced upward headroom per node, firing where the state is above the node's headroom"
+  NOCITE 'set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider'
+  NOCITE 'integrator node'
+  NOCITE "It can't be a separate param per edge"
+  NOCITE 'must be odd'
+  NOCITE 'potentially non-architectural options'
+  NOCITE 'integrator nodes'
+  NOCITE 'cite_check_design.py design.md'

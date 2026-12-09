@@ -1,0 +1,319 @@
+@@ENTRY
+id: cur.q1
+record: ph_optimum_curation_9135_2026-12-08
+label: question 1
+location: docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md, section 10 "Questions for the owner", lines 406-411
+question_verbatim: **The order and the stopping point of stage 2.** After this tranche, 120 proteins of tranche (i) remain, then 12 of (ii) and 91 of (iii): 223 proteins with a UniProt optimum, at roughly the effort of this round per 30.
+context: Section 1 (l.86-90) gives the tranche sizes: (i) optimum 0.5 or more from a compartment's resting pH, 149 by either placement; (ii) acid-compartment proteins not in (i), 12; (iii) the rest with a parsed optimum, 91; "The 2,605 proteins with no UniProt pH comment are outside all three and can only be reached through BRENDA or the literature." Section 12 (l.626-628): "Stage 2 covers 29 of 262 proteins ... the curation itself is about one ninth done, and what comes next is the owner's choice under question 1."
+record_recommendation:
+options:
+- (a) finish all of tranche (i) (149 proteins) and stop there, since (iii) by definition lies within 0.5 of rest and changes the model least
+- (b) curate all 262
+- (c) stop at tranche 1 plus its 12 open second sources, and build the repair on the learned fallback for everything else
+- (d) go beyond UniProt's 262 through BRENDA, which needs the release (question 2)
+- [record, l.411] The 2,605 proteins with no pH comment stay on the fallback under (a) to (c).
+blocks: Continuing stage 2 (the next tranche, beginning with ENPP2) and stage 4: "It curated no new protein: continuing stage 2 waits on the owner's answers to questions 1 to 4" (l.510-511); "the next tranche waits on question 1" (l.651-652); pass log step 25: "Stage 2 beyond tranche 1 and stage 4 wait on the owner's answers to record questions 1-4". The record also says the build of 9.135's repair cannot start from the table yet (l.16-17).
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered or withdrawn. The recheck (minor point 5, recheck l.81-82; recheck log step 13) says option (c) "still reads 'its 12 open second sources'; it is 13 since GLB1 moved"; the record's l.409 still reads 12.
+@@ENTRY
+id: cur.q2
+record: ph_optimum_curation_9135_2026-12-08
+label: question 2
+location: docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md, section 10, lines 412-413; also asked in section 8, line 361
+question_verbatim: **Is the full BRENDA release 2026.1 supplied again?** Without it, BRENDA is read page by page (about 390 more pages for the 193 remaining EC numbers of the 262 proteins, at 2 seconds a page), and stage 4 has no systematic route.
+context: "The full BRENDA release 2026.1 the owner downloaded on 14 October 2026 is not on this machine, and the subset on disk holds no `ph_optimum` or `ph_range`. I did not download it." (l.358-359). The full release "would not remove the hand work (assigning accession-less rows, dropping assay rows), but it would replace some 390 page requests ..., give the other-organism rows stage 4 needs, and let the assay-row share be measured over all of BRENDA" (l.373-376).
+record_recommendation: "**The owner is asked to supply the archive again** (question 2)." (l.361)
+options:
+- supplied again
+- not supplied: "BRENDA is read page by page ... and stage 4 has no systematic route" (the question is put as yes or no)
+blocks: Stage 4 ("the practical route to it is BRENDA's rows for other organisms under the same EC number, which need the full release", l.279-280) and question 1's option (d) (l.410-411); continuing stage 2 waits on questions 1 to 4 (l.510-511).
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: cur.q3
+record: ph_optimum_curation_9135_2026-12-08
+label: question 3
+location: docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md, section 10, lines 414-420
+question_verbatim: **What a protein with substrate-, direction- or isoform-dependent optima takes.** Options the rows support: (a) the value on the physiological substrate and in the direction of the Human-GEM reaction, one row per reaction where they differ (the closest to physiology; needs a per-reaction key, not a per-protein one, for ASAH1, HSD17B2, PNPLA4, ALDH9A1); (b) one optimum per protein, chosen by a stated rule (natural substrate first); (c) such proteins go to the learned fallback, started from their measured range. (b) and (c) are numerical shortcuts over (a) and would need the justification the modelling rule asks for. The owner's ruling was "curate per protein"; a per-reaction value for these is a change to that and is theirs to make.
+context: "Of the 29 proteins, 13 (11 if DAO's half unit between two substrates and FPGS's difference between two preparations are set aside) have an optimum that depends on something a single "protein, optimum" row cannot hold: the substrate ..., the direction of the reaction ..., the isoform or processed form" (l.156-160). Section 9 item 1 (l.380-382): "A reversible Human-GEM node with a direction-dependent enzyme (ASAH1, HSD17B2, PNPLA4) would need the optimum of the direction the flux runs in."
+record_recommendation: No explicit recommendation; the record calls (a) "the closest to physiology" and says "(b) and (c) are numerical shortcuts over (a) and would need the justification the modelling rule asks for" (l.416-419).
+options:
+- (a) the value on the physiological substrate and in the direction of the Human-GEM reaction, one row per reaction where they differ (the closest to physiology; needs a per-reaction key, not a per-protein one, for ASAH1, HSD17B2, PNPLA4, ALDH9A1)
+- (b) one optimum per protein, chosen by a stated rule (natural substrate first)
+- (c) such proteins go to the learned fallback, started from their measured range
+blocks: Continuing stage 2 waits on questions 1 to 4 (l.510-511); section 9 item 1 lists "A rule for a protein with several optima" among what "a build would need that this table does not give" (l.378-380).
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: cur.q4
+record: ph_optimum_curation_9135_2026-12-08
+label: question 4
+location: docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md, section 10, lines 421-428; pointers l.291-293, l.389-390, l.609-613
+question_verbatim: **How a width is read from a source that gives only an optimum, or a range with no fraction.**
+context: Section 7 (l.284-304) separates four ways a source gives a width: (a) a stated fraction at a stated pH, "the only reading used"; (b) an active range with no fraction, which "becomes a width only by assuming what fraction the ends stand for; I did not assume one (question 4)"; (c) digitised from a figure, none digitised; (d) the fitted parameters of the pH curve, one source (DAO). "Reading (a) gave 9 width values for 4 of the 29 proteins" (l.306). Section 9 item 6 (l.389-390): "Every other curated protein has an optimum with no measured width, so "takes its own optimum and width" cannot be met for them without a rule (question 4)." For PLA2G15 and GCK "option (c), digitising, is the only way those two get a measured width" (l.610-611).
+record_recommendation:
+options:
+- (a) only readings with a stated fraction count as measured widths, and every other curated protein keeps its measured optimum but learns its width (a mixed row the ruling does not yet describe)
+- (b) the ends of an "active range" are taken as a fixed fraction, which is an assumption to be stated and which the asymmetric curves here contradict
+- (c) widths are digitised from the papers' figures, as a recorded method, which needs the full texts and much more time
+- (d) where a paper reports the fitted constants of its pH curve, as Murtas et al. 2017 does for DAO (section 7), the curve is taken from them, which raises whether such a protein keeps its measured, non-Gaussian shape or is reduced to one `w` (option added after the check)
+blocks: Continuing stage 2 waits on questions 1 to 4 (l.510-511); the rule that a curated protein "takes its own optimum and width" cannot be met without it for proteins with no measured width (section 9 item 6, l.389-390).
+blocks_v5_rebuild: not stated
+superseded_or_answered: Option (d) was added after the check's blocking finding B5 (record l.426-428; section 13 l.663-666; check l.84-91); the recheck confirms it (recheck l.24). The section 12 paragraph on widths was corrected after the check to take DAO out of "digitising is the only way" (l.611-613). Not answered.
+@@ENTRY
+id: cur.q5
+record: ph_optimum_curation_9135_2026-12-08
+label: question 5
+location: docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md, section 10, lines 429-433
+question_verbatim: **The learned width's start and bounds.** What was found: 9 measured values from 4 proteins, median 0.78, tenth to ninetieth percentile 0.39 to 1.38; 21 values including unassigned isozymes, median 0.98, 0.60 to 2.24; against S3a's 1.5 and 0.7 to 2.8, whose 71 rows I could not trace.
+context: Section 7 (l.337-342): "Set beside S3a (seed 1.5, bounds 0.7 to 2.8, ...): the widths read here are narrower (median about 0.8 to 1.0 against 1.47), and the lysosomal ones narrower still, with a tenth percentile of 0.39 that lies below S3a's lower bound of 0.7. But n is 9 from 4 proteins (21 with unassigned isozymes), the sides of one curve are counted as separate values". How S3a's 71 rows became a `w` is "Not traceable from what is in the repository" (l.346-354).
+record_recommendation: "(a) wait for more widths before ruling (my suggestion: the sample is too small)" (l.431-432); and l.342-344: "I do not think this is enough to move the bounds; it is enough to say that a lower bound of 0.7 would exclude curves that were measured (ARSA's, on its natural substrate, from two papers), and that the question is live."
+options:
+- (a) wait for more widths before ruling (my suggestion: the sample is too small)
+- (b) keep S3a's start and widen only the lower bound, since measured curves lie below 0.7
+- (c) rule now on the 21
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered. The check reproduced all nine `w` values and the distribution table (check l.35-36).
+@@ENTRY
+id: cur.q5b
+record: ph_optimum_curation_9135_2026-12-08
+label: question 5, its last sentence ("Also for the owner")
+location: docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md, section 10, lines 433-434
+question_verbatim: Also for the owner: whether one symmetric width is acceptable where the measured curve is asymmetric (ARSA, CTSL).
+context: "two of the curves (ARSA in 10 mM formate, CTSL on elastin) are asymmetric by a factor of 2.6 and 1.6, which a single symmetric `w` cannot hold" (l.340-342). Width table: ARSA, Stinshoff 1975, "1.02 acid side, 0.39 alkaline side"; CTSL, Mason 1986, "1.20 acid side, 0.73 alkaline side" (l.312-313). DAO's curve "is not the Gaussian the model's `w` assumes" (l.302-304).
+record_recommendation:
+options:
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: cur.q6
+record: ph_optimum_curation_9135_2026-12-08
+label: question 6
+location: docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md, section 10, lines 435-440; pointer l.264-266
+question_verbatim: **Which evidence counts as "sourced localization".** UniProt's experimental code alone leaves ARSA and CTSL without a lysosome. Options: (a) experimental only; (b) experimental, curator inference and by-similarity to a mammalian orthologue, each recorded with its code; (c) (b) plus HPA where its reliability is Approved or better. And whether HPA's "Vesicles" may stand for the lysosome. Since the check there is a further case: whether a curator's statement in Reactome, with no experiment behind it in the annotation, counts as a source (it is the only support for PNPLA4's cytosol, and it sides with Human-GEM on MAN2B2's lysosome).
+context: "ARSA's lysosome carries a curator-inference code and CTSL's lysosome a by-similarity code, so neither counts as experimentally lysosomal above" (l.82-84). "HPA's class "Vesicles" covers lysosomes, endosomes and other vesicles, so it does not by itself confirm a lysosome" (l.207). Row 9.135's rule: a protein's compartments are its sourced localisation ("sourced localization is fine", the owner, 7 December 2026), with "Human-GEM's placements of its reactions only where no source localises it" (the row's words, l.258-261). PNPLA4: "whether "a source" gives the cytosol depends on question 6" (l.264-266).
+record_recommendation:
+options:
+- (a) experimental only
+- (b) experimental, curator inference and by-similarity to a mammalian orthologue, each recorded with its code
+- (c) (b) plus HPA where its reliability is Approved or better
+- [sub-question] whether HPA's "Vesicles" may stand for the lysosome
+- [sub-question, added after the check] whether a curator's statement in Reactome, with no experiment behind it in the annotation, counts as a source
+blocks: Whether row 9.135's rule moves PNPLA4 out of Human-GEM's cytosolic placement (l.264-266); no other block stated.
+blocks_v5_rebuild: not stated
+superseded_or_answered: The Reactome clause ("Since the check there is a further case ...") was added after the check, from finding B4 (record section 13, l.656-662; pass log step F10); the recheck lists "question 6 on Reactome" among the choices brought as questions (recheck l.60-61). Not answered.
+@@ENTRY
+id: cur.q7
+record: ph_optimum_curation_9135_2026-12-08
+label: question 7
+location: docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md, section 10, lines 441-444; pointer section 2, lines 102-104
+question_verbatim: **Do transporters belong in this table?** 46 of the 262 pH comments are on proteins with no EC number, mostly carriers whose "optimum" is the extracellular or luminal pH of best transport (SLC29A3 5.5, SLC5A7 9.5). Two of them fall in tranche 1's range and were set aside, SLC29A3 and SLC7A5 (section 2). Their reactions span two compartments, where `compartment_ph.py` has no single compartment to read.
+context: Section 2 (l.102-104): "Transporters set aside: in this range there are two, not six as this section said before the check, SLC29A3 (distance 3.5) and SLC7A5 (nominal 1.6); SLC11A2 (1.5), SLC22A4 (1.0), SLC15A3 (0.8) and SLC44A1 (0.5) lie below it. Whether transporters belong in the table is a question for the owner (section 10, question 7)." Stage 1 table: 46 pH comments on proteins "with no EC number (mostly transporters)" (l.47).
+record_recommendation:
+options:
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Reworded after the check (blocking finding B2, check l.60-68: "Question 7 inherits the six-transporter list"): it now names two transporters (record l.441-443; section 13 l.648-652); the recheck confirms (recheck l.21). Not answered.
+@@ENTRY
+id: cur.q8
+record: ph_optimum_curation_9135_2026-12-08
+label: question 8
+location: docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md, section 10, lines 445-446
+question_verbatim: **The alkaline in-vitro optima** (section 9, item 7): taken as measured, or flagged where the measurement is of the non-physiological direction or an artificial substrate (ALDH9A1's 9.5 against 7.5 is the clear case)?
+context: Section 9 item 7 (l.391-397): "Nine of the 29 have an optimum of 9 or above while their compartments rest at 7.0 to 7.4, with three exceptions ... With such an optimum and a narrow width the node is nearly off at rest: at a distance of 2.8 units, `w` = 0.7 gives a weight of 1e-7 and `w` = 1.5 gives 0.03. Whether the weight is rescaled to 1 at rest is one of the two questions the row leaves open and is not this pass's to settle; these rows are the cases it decides." ALDH9A1: 7.4-7.5 on 4-aminobutanal, 9.4-9.5 on propanal (l.138).
+record_recommendation:
+options:
+- taken as measured
+- flagged where the measurement is of the non-physiological direction or an artificial substrate
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: cur.q9
+record: ph_optimum_curation_9135_2026-12-08
+label: question 9
+location: docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md, section 10, lines 447-448
+question_verbatim: **The compartments Human-GEM lacks** (secretory vesicle lumen, endosome): is a protein sourced only there (DBH) given the vesicle lumen's pH of item 37o, or left on Human-GEM's cytosolic placement?
+context: "DBH's compartment, the secretory vesicle lumen (its optimum of 5.0 to 5.2 fits it), is not a Human-GEM compartment; a vesicle lumen reaches the graph only through the Reactome import (`compartment_ph.py`)" (l.269-270). Section 9 item 4 (l.386-387): "A compartment for the secretory vesicle lumen and the endosome in the Human-GEM part of the graph (DBH; 147 proteins have an experimental vesicular or endosomal term)."
+record_recommendation:
+options:
+- given the vesicle lumen's pH of item 37o
+- left on Human-GEM's cytosolic placement
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: cur.q10
+record: ph_optimum_curation_9135_2026-12-08
+label: question 10
+location: docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md, section 10, lines 449-453
+question_verbatim: **The UniProt release to pin.** The values were read from the live service on 8 December 2026 (entry versions of 4 November 2026 in the two saved flat files; the service's response headers named release 2026_04 when I saw them in the second round, but they were not saved, so the release number rests on my reading and not on a file: section 12). Should the next round read a pinned release file instead, as the proteome row of `docs/data_sources.md` does (release 2026_03)?
+context: Section 12 (l.567-571): "The licence answer's headers read `x-uniprot-release: 2026_04` and `x-uniprot-release-date: 04-November-2026`. **Those headers were not saved** (noted after the check): nothing on disk holds them, and the only saved evidence is the entry-version date 04-NOV-2026 in the two flat files". Stage 1 read `rest.uniprot.org/uniprotkb/accessions` on 8 December 2026 (l.34-37).
+record_recommendation:
+options:
+- read a pinned release file instead, as the proteome row of docs/data_sources.md does (release 2026_03)
+- keep reading the live service as this round did (the question is put as yes or no)
+blocks: not stated (the question concerns "the next round")
+blocks_v5_rebuild: not stated
+superseded_or_answered: Reworded after the check (finding M2, check l.100-102): it now says the release number rests on the pass's reading of unsaved headers (record l.449-453; section 13 l.675-678); recheck l.26 confirms. The check (l.180) and the recheck (l.90) say M1 and M2 are "for the session to tell the owner". Not answered.
+@@ENTRY
+id: ctl.Q1
+record: ph_optimum_controls_reading_2026-12-08
+label: Q1
+location: docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md, section 8 "Questions for the owner", lines 852-863; pointer short answer 2, lines 62-63
+question_verbatim: **Q1. Are the two criteria adopted as written?** They were proposed by the session's brief and committed before the run; the owner has not ruled them.
+context: The criteria "were **proposed by the session's brief of 7 December 2026 and are not ruled by the owner**; they were committed in `eb838355` (15:25 UTC) before anything ran" (l.32-33). Control 2: "... the pair is not identifiable there and the centre would be frozen (at rest, or the weight normalised at rest) for those proteins." Control 3: "... the learned centre is not recovering an optimum." (l.35-39). Faults 1 and 3 (l.803-815): the per-slot accuracy has no stated chance level; control 2's criterion has no gate clause. Section 8 opens: "None is recommended." (l.850).
+record_recommendation:
+options:
+- (a) As written, with the numbers of Q2 to Q5 supplied.
+- (b) Control 2's replaced or supplemented by a reading that includes the head's gates (fault 3) and has no tolerance: the standard error of the centre in pH units, with a stated set of free parameters and a stated threshold (Q3).
+- (c) Control 3's first clause restated per protein about r_p and against the unmoved start, with "is the fitted centre nearer the planted one than r_p" beside it (fault 1).
+- [what follows, l.860-863] Under (a) at 1e-7 the live arms pass control 2, as do the two larger groups of the raw inert arms when it is read by group (Q2), and control 3 on Bernoulli labels reads as section 3.6 gives it, which turns on Q4 and Q5. Under (b), at 1 pH with the gates free, no arm passes control 2. Under (c) control 3 reads as under (a), with the two larger groups' 0.66 and 0.71 no longer mistakable for recovery.
+blocks: Whether controls 2 and 3 come out against the learned pair: "Whether the two criteria come out against the learned pair depends on readings the owner has not chosen, and none is chosen here." (short answer 5, l.83-84). The criteria's stated consequences are that the centre "would be frozen" (control 2) or "is not recovering an optimum" (control 3) (l.35-39).
+blocks_v5_rebuild: no
+superseded_or_answered: Reworded after the check: correction 1 of section 10 (l.983-990) made "the matching lines of Q1 and Q7" conditional on their readings (check finding 1, check l.32-49; pass log step F2); recheck l.18: "Q1 and Q7 follow". Not answered. blocks_v5_rebuild "no" rests on the record's l.7-8: "it does not gate the v5 rebuild".
+@@ENTRY
+id: ctl.Q2
+record: ph_optimum_controls_reading_2026-12-08
+label: Q2
+location: docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md, section 8, lines 865-874; pointers section 2.1 lines 139-143, short answer 6 lines 106-108
+question_verbatim: **Q2. What does "most proteins of a world" mean?**
+context: Section 2.1: control 2's sentence "has four words whose meaning decides the answer, none of them ruled: **"most"** (a majority, or something stronger); **"of a world"** (of all 47 weighted proteins, or of each group); ..." (l.139-141). Section 2.3 (l.235-239): the raw inert arms read exactly 25 of 47 = 0.532 at 1e-7; "A bare majority is therefore met there at every tolerance, and it is met **because the build drew 25 one-value proteins of 47** (the brief named no sizes). With 23 it would not be." Short answer 6 (l.106-108): "Which reading of "most", "near one half" and "as large as" the criteria take: those are the owner's (section 8)."
+record_recommendation:
+options:
+- (a) A majority of all weighted proteins of a world: met in the raw inert arms (0.53, the group mix) and the normalised inert arms (1.00); not in the live arms at 1e-7 or 1e-4.
+- (b) A stated larger share (two thirds, three quarters): met in the normalised inert arms at every tolerance, and in the raw inert arms only at the looser tolerances and in some configurations (section 2.7).
+- (c) Judged per group, since the criterion's consequence is "for those proteins": one-value proteins fail whenever the deviation is inert; the other groups do not fail at 1e-7 under the raw form.
+- (d) Judged per protein (each protein frozen or learned by its own reading): possible from `control2.json`, and on a real graph only once the fallback set exists.
+- [l.874] A number for "most" matters only under (a) and (b); under (c) the shares are 0.00 or 1.00 at 1e-7.
+blocks: The reading of control 2 against its criterion (short answers 5 and 6, l.83-84, l.106-108); Q1's option (a) needs "the numbers of Q2 to Q5 supplied" (l.854).
+blocks_v5_rebuild: no
+superseded_or_answered: Not answered. blocks_v5_rebuild "no" rests on the record's l.7-8: "it does not gate the v5 rebuild".
+@@ENTRY
+id: ctl.Q3
+record: ph_optimum_controls_reading_2026-12-08
+label: Q3
+location: docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md, section 8, lines 876-887; pointer short answer 2, lines 59-63
+question_verbatim: **Q3. Which tolerance, or the standard error, is the reading the criterion takes?**
+context: Section 2.6 (l.362-373): the singular values are of unit-length columns, so the smaller "is a function of the angle between the centre's and the width's effect alone"; "**1e-7 is a test for exact collinearity.**"; "**No tolerance sees size.**" Short answer 2 (l.60-63): "The build also printed a reading that has no tolerance, the standard error of the centre. It is not the criterion's column, and whether it is read in the criterion's place, beside it or not at all is the owner's choice (section 8, Q1 and Q3)." "In 36 of the 216 cells the criterion's share at 1e-2 exceeds that at 1e-7 by 0.25 or more" (l.355-356).
+record_recommendation:
+options:
+- (a) 1e-7, as the column was defined: a test of exact collinearity (section 2.6).
+- (b) 1e-4: as (a) but for three cells of one arm under the untrained head.
+- (c) 1e-2 (directions within about 0.8 of a degree): 36 cells move by 0.25 or more; the raw inert arms' larger groups fail under the untrained head and mostly pass under the planted head.
+- (d) The standard error, which needs three further choices: which parameters are free (width; width and gates; width, gates and sensitivities), which head (the planted one is the only one resembling a trained head), and the threshold in pH units. Planted offsets are 0.5 to 1.5. At 1 pH with the gates free no protein passes in any arm; at 1 pH with only the width free, 10 of 2,538 live-arm readings pass, all at three or more resting values; with everything held, 183 of 2,538.
+- [further choice under (d), l.886-887] whether the error is read for the worlds' 1,920 labels or scaled to the real label count, which this record does not have for the fallback set.
+blocks: The reading of control 2 (short answer 2, l.62-63); Q1's option (b) names "a stated threshold (Q3)" (l.857).
+blocks_v5_rebuild: no
+superseded_or_answered: Q3 itself unchanged and not answered. The check's finding 1 (check l.40-43) found that short answer 2's heading "the tolerance is the wrong instrument" picked the standard error over the tolerances and that "the verdict on it is the owner's"; correction 1 (l.983-990) removed it, and short answer 2 now leaves the choice to the owner (recheck l.18). blocks_v5_rebuild "no" rests on the record's l.7-8.
+@@ENTRY
+id: ctl.Q4
+record: ph_optimum_controls_reading_2026-12-08
+label: Q4
+location: docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md, section 8, lines 889-896; pointers section 3.1 lines 406-413, section 3.6 line 670
+question_verbatim: **Q4. What does "near one half" mean, and on which accuracy and labels?**
+context: Section 3.1 (l.408-410): "**"Side-of-rest accuracy"**: the page's column is per (protein, compartment) slot, about each compartment's own rest; a per-protein reading about r_p is the other candidate, and they differ (section 3.2). **"Near one half"**: no number." Section 3.2 (l.435): "**The level that means "no information" is not one half in the per-slot column.**" A centre left at r_p scores 0.71 and 0.73 per slot in the two larger groups (l.438-439). Section 3.6 (l.670): "Which reading applies is the owner's (Q4 and Q5)."
+record_recommendation:
+options:
+- Per slot (the page's column) or per protein about r_p; against one half, or against the unmoved start (0.45 / 0.58 / 0.67 per protein; 0.71 and 0.73 per slot for a centre at r_p).
+- A number: with 36 or 30 proteins per group and arm a 95% interval is about +/- 0.16, so a threshold tighter than that cannot be read from three worlds.
+- Bernoulli labels (the brief's; every group at baseline) or expected labels (0.60 / 0.78 / 0.90). Taking expected labels as the test asks whether the form could ever recover the side; taking Bernoulli labels asks whether it does at this amount of data.
+blocks: The reading of control 3's first clause and so whether the criterion's conclusion follows (section 3.6, l.660-672); under Q1's option (a), control 3 "reads as section 3.6 gives it, which turns on Q4 and Q5" (l.860-861).
+blocks_v5_rebuild: no
+superseded_or_answered: Not answered. Section 3.6 "Together", which this question governs, was made conditional on its readings after the check (correction 1, l.983-990). blocks_v5_rebuild "no" rests on the record's l.7-8.
+@@ENTRY
+id: ctl.Q5
+record: ph_optimum_controls_reading_2026-12-08
+label: Q5
+location: docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md, section 8, lines 898-901; pointers section 3.1 lines 410-411, section 3.6 line 670
+question_verbatim: **Q5. What does "as large as" mean in the second clause?**
+context: Section 3.1 (l.410-411): "**"As large as"**: no number, and "the recovered offsets in world A" can mean the fitted offsets (what was recovered) or the planted ones (what there was to recover); the tables carry both." The item adds (l.900-901): "The counts for each are in section 3.3. The clause is met at one half under every combination in at least 13 of 27 cells, and at full size in 4 to 12." Section 3.6 (l.670): "Which reading applies is the owner's (Q4 and Q5)."
+record_recommendation:
+options:
+- The ratio (equal, or one half)
+- against world A's fitted offsets or its planted ones
+- world B or B clean
+- edge gates off or on
+- Bernoulli or expected labels
+blocks: The reading of control 3's second clause (section 3.6, l.656-672); under Q1's option (a), control 3 "turns on Q4 and Q5" (l.860-861).
+blocks_v5_rebuild: no
+superseded_or_answered: Not answered. blocks_v5_rebuild "no" rests on the record's l.7-8.
+@@ENTRY
+id: ctl.Q6
+record: ph_optimum_controls_reading_2026-12-08
+label: Q6
+location: docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md, section 8, lines 903-928
+question_verbatim: **Q6. What follows for a protein, or a group, that fails?** The criterion's own consequence is that "the centre would be frozen (at rest, or the weight normalised at rest)". The owner has objected to the first: "i don't like the idea of using the resting pH of the compartment as the optimum. that implies multiple optimal pH if the enzyme is in multiple compartments".
+context: The item ends (l.926-928): "Under the project's rule that the version closest to physiology is used, the question (a) to (e) put is which of these is closest to physiology for a protein whose optimum nobody has measured; the controls say which of them the labels can support, not which is true." Row 9.135 records that the learned optimum "starts at the mean resting pH of the compartments the protein appears in" (the owner's words, 7 December 2026: "starting value: mean pH across compartments in which it appears") (l.688-690).
+record_recommendation:
+options:
+- (a) Freeze the centre at r_p, the mean resting pH across the protein's compartments (the ruled starting value). One optimum per protein, so the objection's "multiple optimal pH" does not arise; but for a one-value protein r_p is its compartment's resting pH, and for the others it is a number no measurement supports. The width would still be free or fixed (not ruled). Under the raw form this asserts a discount in every compartment but one.
+- (b) Normalise the weight to 1 at rest for those proteins. With the deviation inert the centre then does nothing and asserts nothing; with it live the centre acts only through a slope.
+- (c) Keep the learned pair only for proteins at two, or three or more, resting values a stated distance apart (report E's question 7.3), the rest handled by (a) or (b).
+- (d) Keep the learned pair for every such protein and do not read it as an optimum (a nuisance parameter).
+- (e) Give such a protein no pH weight at all until an optimum is sourced. While the deviation is inert this is the same model as (b).
+- [l.924-925] Not tested by these controls, so not offered on their evidence: a centre drawn towards a predicted optimum (the design pass on predictors), and the other-species fallback.
+blocks: not stated
+blocks_v5_rebuild: no
+superseded_or_answered: Not answered. blocks_v5_rebuild "no" rests on the record's l.7-8: "it does not gate the v5 rebuild".
+@@ENTRY
+id: ctl.Q7
+record: ph_optimum_controls_reading_2026-12-08
+label: Q7
+location: docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md, section 8, lines 930-939; section 7, lines 832-846
+question_verbatim: **Q7. The two open questions of the row.** Section 7's table is what the arms show.
+context: Section 7 (l.834-835): "Row 9.135 leaves open "whether the weight is rescaled to 1 at rest, whether the deviation term is made live". The arms' raw/normalised and inert/live switches are those two questions." Two things the table does not settle (l.842-846): report E's expectation that normalising "removes the gain leak" holds with the deviation inert but not live; and "whether a live deviation of the size the worlds use exists in the real model is not known". (The curation record ph_optimum_curation_9135_2026-12-08.md, l.396-397, names the rescaling question as one "the row leaves open" and says its alkaline-optimum rows "are the cases it decides".)
+record_recommendation:
+options:
+- Rescaled to 1 at rest: yes (the centre says nothing until the deviation is live, and then acts as a slope; the registered "(0, 1]" property and form change, as report E's question 7.1 notes) or no (the centre acts as a static per-compartment discount, which the gates reproduce).
+- Deviation made live: yes (it needs a calibrated sensitivity the build does not have; inside the solve it brought unsettled perturbations in these worlds; only with it can a normalised weight carry anything) or no (then under the normalised form nothing about pH is learned, and under the raw form what is learned is a gain).
+- [l.937-939] The two are not independent: of the four combinations, normalised with an inert deviation learns nothing by construction, and the other three each met control 3's criterion on Bernoulli labels for the one-value group on either reading of its first clause, and for the larger groups on the readings section 3.6 names.
+blocks: Q10: "Whether a start off r_p is part of the ruling matters only if the raw inert form is kept and the centre is learned" (l.956). These are row 9.135's own open questions; the record states no further block.
+blocks_v5_rebuild: no
+superseded_or_answered: Reworded after the check: correction 1 of section 10 (l.983-990) made "the matching lines of Q1 and Q7" conditional on their readings; recheck l.18: "Q1 and Q7 follow". Not answered. blocks_v5_rebuild "no" rests on the record's l.7-8.
+@@ENTRY
+id: ctl.Q8
+record: ph_optimum_controls_reading_2026-12-08
+label: Q8
+location: docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md, section 8, lines 941-943; pointer fault 4, lines 816-817
+question_verbatim: **Q8. Is the learned centre bounded?** The width is (0.7 to 2.8); the centre is not, and fits reached 11.6 pH units from r_p. Options: no bound; a bound in pH units about r_p; a bound to the physiological range of the protein's compartments. The planted offsets were at most 1.5.
+context: Fault 4 (l.816-817): "**The fitted centre is unbounded.** Fits reach 11.6 pH units from r_p. Whether the registered form bounds the centre is not stated in row 9.135." Section 3.5 (l.645-646): "In world A on Bernoulli labels the largest |fitted centre - r_p| is 11.6 pH units and a tenth exceed 3.1; the width is bounded (0.7 to 2.8) and the centre is not."
+record_recommendation:
+options:
+- no bound
+- a bound in pH units about r_p
+- a bound to the physiological range of the protein's compartments
+blocks: not stated
+blocks_v5_rebuild: no
+superseded_or_answered: Not answered. blocks_v5_rebuild "no" rests on the record's l.7-8.
+@@ENTRY
+id: ctl.Q9
+record: ph_optimum_controls_reading_2026-12-08
+label: Q9
+location: docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md, section 8, lines 945-952
+question_verbatim: **Q9. Is more wanted before ruling?** Each is engineering to run and a reading to make; none was done here.
+context: Sections 5.2 and 5.3 (l.756-783) list what leans against identifiability in the worlds (few labels; the gates in their most absorbing version; short, unpolished fits) and what was not tested (the other-species fallback; the gain-only twin; the real graph; spread: "Three worlds, one label draw and one start each"). Fault 2 (l.807-810): "No B clean fit on expected labels."
+record_recommendation:
+options:
+- The same controls at the real group mix (about 74 / 20 / 7) and with more perturbations and symptoms, to see where recovery on Bernoulli labels begins, if it does.
+- Several label draws and starts per world, and the best step reported, so that a spread exists.
+- B clean on expected labels (fault 2).
+- The gain-only twin (report E's C3).
+- Control 2 on the v5 graph's fallback set once the curation has named it: it is label-blind, costs no fit, and is the only one of these that would be a measurement on the current graph.
+blocks: The ruling on the controls ("before ruling"); not otherwise stated.
+blocks_v5_rebuild: no
+superseded_or_answered: Not answered. blocks_v5_rebuild "no" rests on the record's l.7-8; the last option runs the other way, waiting on the v5 graph and on the curation naming the fallback set.
+@@ENTRY
+id: ctl.Q10
+record: ph_optimum_controls_reading_2026-12-08
+label: Q10
+location: docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md, section 8, lines 954-956; pointer section 4 point 3, lines 686-692
+question_verbatim: **Q10. The starting point.** The ruled start, r_p, is a point of zero gradient for a one-value protein under the raw inert form (section 4, point 3); the build's fits start at r_p +/- 0.05 with a random sign. Whether a start off r_p is part of the ruling matters only if the raw inert form is kept and the centre is learned.
+context: Section 4 point 3 (l.686-692): "The static discount exp(-((r - c)/s)^2) is flat at its peak, so at c = r_p a one-value protein's pair has no first-order effect. ... row 9.135 records that the learned optimum "starts at the mean resting pH of the compartments the protein appears in" (the row's sentence; the owner's words, 7 December 2026: "starting value: mean pH across compartments in which it appears"), which for a one-value protein is this point, where the raw inert form gives no gradient. The build starts its fits at r_p +/- 0.05 for that reason."
+record_recommendation:
+options:
+blocks: not stated; the record says the question "matters only if the raw inert form is kept and the centre is learned" (l.956), so it depends on Q7 and Q6
+blocks_v5_rebuild: no
+superseded_or_answered: Not answered. Section 4's quotation of the row was corrected after the check (correction 8, l.1004-1005) to give the row's sentence with the owner's words beside it; the question is unchanged. blocks_v5_rebuild "no" rests on the record's l.7-8.

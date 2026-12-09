@@ -1,0 +1,1646 @@
+{
+ "CHEMBL26": {
+  "pid": "RXCUI:10239",
+  "name": "sulpiride",
+  "atc": "N05AL",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL967": {
+  "pid": "CID100005391",
+  "name": "temazepam",
+  "atc": "N05CD;N05CD07",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL117785": {
+  "pid": "CID100006018",
+  "name": "deutetrabenazine",
+  "atc": "N07XX;N07XX06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL698": {
+  "pid": "CID100005411",
+  "name": "tetracaine",
+  "atc": "C05AD;C05AD02;D04AB;D04AB06;N01BA;N01BA03;S01HA;S01HA03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1237021": {
+  "pid": "CID100213046",
+  "name": "lurasidone",
+  "atc": "N05AE",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL441": {
+  "pid": "RXCUI:10493",
+  "name": "thiopental",
+  "atc": "N01AF;N05CA",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL479": {
+  "pid": "CID100005452",
+  "name": "thioridazine",
+  "atc": "N05AC;N05AC02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1201": {
+  "pid": "CID100005454",
+  "name": "thiothixene",
+  "atc": "N05AF;N05AF04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1066": {
+  "pid": "CID100005523",
+  "name": "tramadol",
+  "atc": "N02AX;N02AX02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1179": {
+  "pid": "CID100005530",
+  "name": "tranylcypromine",
+  "atc": "N06AF;N06AF04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL621": {
+  "pid": "CID100005533",
+  "name": "trazodone",
+  "atc": "A06AC07;N06AX;N06AX05",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL646": {
+  "pid": "CID100005556",
+  "name": "triazolam",
+  "atc": "N05CD;N05CD05",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL422": {
+  "pid": "CID100005566",
+  "name": "trifluoperazine",
+  "atc": "N05AB;N05AB06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1490": {
+  "pid": "CID100005572",
+  "name": "trihexyphenidyl",
+  "atc": "N04AA;N04AA01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL644": {
+  "pid": "CID100005584",
+  "name": "trimipramine",
+  "atc": "N06AA;N06AA06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL439849": {
+  "pid": "CID106918313",
+  "name": "vilazodone",
+  "atc": "N06AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL54976": {
+  "pid": "RXCUI:10898",
+  "name": "tryptophan",
+  "atc": "N06AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL41355": {
+  "pid": "CID100121892",
+  "name": "ezogabine",
+  "atc": "N03AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL53904": {
+  "pid": "CID100012453",
+  "name": "zuclopenthixol",
+  "atc": "N05AF;N05AF02;N05AF05",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1286": {
+  "pid": "CID100059708",
+  "name": "levetiracetam",
+  "atc": "N03AX;N03AX14",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL708": {
+  "pid": "CID100060853",
+  "name": "ziprasidone",
+  "atc": "N05AE;N05AE04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL25": {
+  "pid": "CID100002244",
+  "name": "aspirin",
+  "atc": "A01AD;A01AD05;B01AC;B01AC06;N02BA;N02BA01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL887": {
+  "pid": "CID100122316",
+  "name": "rasagiline",
+  "atc": "N04BD;N04BD02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL502": {
+  "pid": "CID100003152",
+  "name": "donepezil",
+  "atc": "N06DA;N06DA02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1214124": {
+  "pid": "CID109924495",
+  "name": "perampanel",
+  "atc": "N03AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1185": {
+  "pid": "CID100005731",
+  "name": "zolmitriptan",
+  "atc": "N02CC;N02CC03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL297302": {
+  "pid": "RXCUI:1373",
+  "name": "benperidol",
+  "atc": "N05AD",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL278172": {
+  "pid": "CID100002337",
+  "name": "benzocaine",
+  "atc": "C05AD;C05AD03;D04AB;D04AB04;N01BA;N01BA05;R02AD;R02AD01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1278": {
+  "pid": "CID100004440",
+  "name": "naratriptan",
+  "atc": "N02CC;N02CC02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1201203": {
+  "pid": "CID100002344",
+  "name": "benztropine",
+  "atc": "N04AC;N04AC01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL2104993": {
+  "pid": "CID109966051",
+  "name": "vortioxetine",
+  "atc": "N06AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL315985": {
+  "pid": "CID100114709",
+  "name": "eslicarbazepine",
+  "atc": "N03AF;N03AF04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL89598": {
+  "pid": "CID100005665",
+  "name": "vigabatrin",
+  "atc": "N03AG;N03AG04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL2103822": {
+  "pid": "CID109794842",
+  "name": "tasimelteon",
+  "atc": "N05CH",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL24441": {
+  "pid": "CID100002366",
+  "name": "betahistine",
+  "atc": "N07CA;N07CA01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL2103837": {
+  "pid": "CID111001318",
+  "name": "tafamidis",
+  "atc": "N07XX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1083659": {
+  "pid": "CID124965990",
+  "name": "suvorexant",
+  "atc": "N05CJ",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL654": {
+  "pid": "CID100004205",
+  "name": "mirtazapine",
+  "atc": "N06AX;N06AX11",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL112": {
+  "pid": "CID100001983",
+  "name": "acetaminophen",
+  "atc": "N02BE;N02BE01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL2105760": {
+  "pid": "RXCUI:1658314",
+  "name": "brexpiprazole",
+  "atc": "N05AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL2028019": {
+  "pid": "RXCUI:1667655",
+  "name": "cariprazine",
+  "atc": "N05AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL607400": {
+  "pid": "RXCUI:1739745",
+  "name": "brivaracetam",
+  "atc": "N03AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL493": {
+  "pid": "CID100002443",
+  "name": "bromocriptine",
+  "atc": "G02CB;G02CB01;N04BC;N04BC01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL2111101": {
+  "pid": "RXCUI:1791685",
+  "name": "pimavanserin",
+  "atc": "N05AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1098": {
+  "pid": "CID100002474",
+  "name": "bupivacaine",
+  "atc": "N01BB;N01BB01;N01BB10",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL511142": {
+  "pid": "CID100002476",
+  "name": "buprenorphine",
+  "atc": "N02AE;N02AE01;N07BC;N07BC01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL49": {
+  "pid": "CID100002477",
+  "name": "buspirone",
+  "atc": "N05BE;N05BE01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL636": {
+  "pid": "CID100005077",
+  "name": "rivastigmine",
+  "atc": "N06DA;N06DA03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL33986": {
+  "pid": "CID100002487",
+  "name": "butorphanol",
+  "atc": "N02AF;N02AF01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1059": {
+  "pid": "CID100125889",
+  "name": "pregabalin",
+  "atc": "N02BF;N03AX16",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL113": {
+  "pid": "CID100002519",
+  "name": "caffeine",
+  "atc": "D11AX;N06BC;N06BC01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL290916": {
+  "pid": "RXCUI:1921877",
+  "name": "edaravone",
+  "atc": "N07XX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1482": {
+  "pid": "CID100002370",
+  "name": "bethanechol",
+  "atc": "N07AB;N07AB02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL334491": {
+  "pid": "RXCUI:19832",
+  "name": "budipine",
+  "atc": "N04BX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL294199": {
+  "pid": "CID100002548",
+  "name": "capsaicin",
+  "atc": "M02AB;M02AB01;M02AB02;N01BX;N01BX04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL108": {
+  "pid": "CID100002554",
+  "name": "carbamazepine",
+  "atc": "N03AF;N03AF01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL190461": {
+  "pid": "RXCUI:2045371",
+  "name": "cannabidiol",
+  "atc": "N03AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL3833329": {
+  "pid": "RXCUI:2045613",
+  "name": "erenumab",
+  "atc": "N02CD",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL3989987": {
+  "pid": "RXCUI:2053490",
+  "name": "patisiran",
+  "atc": "N07XX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1983350": {
+  "pid": "CID100039524",
+  "name": "Stiripentol",
+  "atc": "N03AX17",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL4297756": {
+  "pid": "RXCUI:2056691",
+  "name": "fremanezumab",
+  "atc": "N02CD",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL3707328": {
+  "pid": "RXCUI:2058846",
+  "name": "galcanezumab",
+  "atc": "N02CD",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1179047": {
+  "pid": "CID100008612",
+  "name": "chloroprocaine",
+  "atc": "N01BA;N01BA04;S01HA",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL4297770": {
+  "pid": "RXCUI:2099289",
+  "name": "inotersen",
+  "atc": "N07XX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL354077": {
+  "pid": "RXCUI:2106338",
+  "name": "amifampridine",
+  "atc": "N07XX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL395091": {
+  "pid": "RXCUI:2119365",
+  "name": "esketamine",
+  "atc": "N01AX;N06AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL4297620": {
+  "pid": "RXCUI:2121751",
+  "name": "solriamfetol",
+  "atc": "N06BA",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL70418": {
+  "pid": "CID100002789",
+  "name": "clobazam",
+  "atc": "N05BA;N05BA09",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL462605": {
+  "pid": "RXCUI:2197878",
+  "name": "pitolisant",
+  "atc": "N07XX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL431770": {
+  "pid": "RXCUI:2199015",
+  "name": "istradefylline",
+  "atc": "N04CX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL3039520": {
+  "pid": "RXCUI:2256930",
+  "name": "lasmiditan",
+  "atc": "N02CC",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL3989949": {
+  "pid": "RXCUI:2265690",
+  "name": "cenobamate",
+  "atc": "N03AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL2364638": {
+  "pid": "RXCUI:2268216",
+  "name": "ubrogepant",
+  "atc": "N02CD",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL3545367": {
+  "pid": "RXCUI:2272403",
+  "name": "lemborexant",
+  "atc": "N05CJ",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL3306803": {
+  "pid": "RXCUI:2275602",
+  "name": "Lumateperone",
+  "atc": "N05AD",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL2178422": {
+  "pid": "RXCUI:2282307",
+  "name": "Rimegepant",
+  "atc": "N02CD",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL3833320": {
+  "pid": "RXCUI:2282660",
+  "name": "eptinezumab",
+  "atc": "N02CD",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1279": {
+  "pid": "CID100077992",
+  "name": "frovatriptan",
+  "atc": "N02CC;N02CC07",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1697834": {
+  "pid": "RXCUI:22892",
+  "name": "dichloralphenazone",
+  "atc": "N05CC",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1595": {
+  "pid": "CID100003063",
+  "name": "dihydrocodeine",
+  "atc": "N02AA;N02AA08",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1510": {
+  "pid": "CID100077993",
+  "name": "eletriptan",
+  "atc": "N02CC;N02CC06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL451": {
+  "pid": "CID100002712",
+  "name": "chlordiazepoxide",
+  "atc": "N05BA;N05BA02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1089318": {
+  "pid": "RXCUI:2362167",
+  "name": "opicapone",
+  "atc": "N04BX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1201217": {
+  "pid": "RXCUI:23744",
+  "name": "dyclonine",
+  "atc": "N01BX;R02AD",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL4297526": {
+  "pid": "RXCUI:2383941",
+  "name": "remimazolam",
+  "atc": "N05CD",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1342": {
+  "pid": "CID100010413",
+  "name": "oxybate",
+  "atc": "N01AX;N01AX11;N07XX;N07XX04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL76": {
+  "pid": "CID100002719",
+  "name": "chloroquine",
+  "atc": "N06DX02;P01BA;P01BA01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL71": {
+  "pid": "CID100002726",
+  "name": "chlorpromazine",
+  "atc": "N05AA;N05AA01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL920": {
+  "pid": "CID100000305",
+  "name": "choline",
+  "atc": "N02BA;N07AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1094": {
+  "pid": "CID100003331",
+  "name": "felbamate",
+  "atc": "N03AX;N03AX10",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL940": {
+  "pid": "CID100003446",
+  "name": "gabapentin",
+  "atc": "N02BF;N03AX12",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL43064": {
+  "pid": "RXCUI:2549",
+  "name": "cinnarizine",
+  "atc": "N07CA",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL549": {
+  "pid": "CID100002771",
+  "name": "citalopram",
+  "atc": "N06AB;N06AB04;N06AB10",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL3991065": {
+  "pid": "RXCUI:2571813",
+  "name": "atogepant",
+  "atc": "N02CD",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL4297590": {
+  "pid": "RXCUI:2591497",
+  "name": "daridorexant",
+  "atc": "N05CJ",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1201193": {
+  "pid": "CID100002474",
+  "name": "levobupivacaine",
+  "atc": "N01BB;N01BB01;N01BB10",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL415": {
+  "pid": "CID100002801",
+  "name": "clomipramine",
+  "atc": "N06AA;N06AA04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL452": {
+  "pid": "CID100002802",
+  "name": "clonazepam",
+  "atc": "N03AE;N03AE01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL134": {
+  "pid": "CID100002803",
+  "name": "clonidine",
+  "atc": "C02AC;C02AC01;N02CX;N02CX02;S01EA;S01EA04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL4594511": {
+  "pid": "RXCUI:2604578",
+  "name": "vutrisiran",
+  "atc": "N07XX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1568698": {
+  "pid": "RXCUI:2604689",
+  "name": "ganaxolone",
+  "atc": "N03AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL42": {
+  "pid": "CID100002818",
+  "name": "clozapine",
+  "atc": "N05AH;N05AH02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL370805": {
+  "pid": "CID100002826",
+  "name": "cocaine",
+  "atc": "N01BC;N01BC01;R02AD;R02AD03;S01HA;S01HA01;S02DA;S02DA02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1200733": {
+  "pid": "CID100042113",
+  "name": "desflurane",
+  "atc": "N01AB;N01AB07",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1505": {
+  "pid": "CID100123606",
+  "name": "almotriptan",
+  "atc": "N02CC;N02CC05",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL741": {
+  "pid": "CID100003878",
+  "name": "lamotrigine",
+  "atc": "N03AX;N03AX09",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL17860": {
+  "pid": "RXCUI:28863",
+  "name": "lofexidine",
+  "atc": "N07BC",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL22097": {
+  "pid": "CID100013314",
+  "name": "lormetazepam",
+  "atc": "N05CD;N05CD06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1373": {
+  "pid": "CID100004236",
+  "name": "modafinil",
+  "atc": "N06BA;N06BA07",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL982": {
+  "pid": "CID100004422",
+  "name": "nalmefene",
+  "atc": "N07BB",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL623": {
+  "pid": "CID100004449",
+  "name": "nefazodone",
+  "atc": "N06AX;N06AX06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1027": {
+  "pid": "CID100005466",
+  "name": "tiagabine",
+  "atc": "N03AG;N03AG06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1508": {
+  "pid": "CID100002771",
+  "name": "escitalopram",
+  "atc": "N06AB;N06AB04;N06AB10",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL72": {
+  "pid": "CID100002995",
+  "name": "desipramine",
+  "atc": "N06AA;N06AA01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1068": {
+  "pid": "CID100034312",
+  "name": "oxcarbazepine",
+  "atc": "N03AF;N03AF02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL612": {
+  "pid": "CID100003007",
+  "name": "dextroamphetamine",
+  "atc": "N06BA;N06BA01;N06BA02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL490": {
+  "pid": "CID100004691",
+  "name": "paroxetine",
+  "atc": "N06AB;N06AB05",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL12": {
+  "pid": "CID100003016",
+  "name": "diazepam",
+  "atc": "N05BA;N05BA01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL898": {
+  "pid": "CID100003059",
+  "name": "diflunisal",
+  "atc": "N02BA;N02BA11",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1732": {
+  "pid": "CID100003066",
+  "name": "dihydroergotamine",
+  "atc": "N02CA;N02CA01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL398707": {
+  "pid": "CID100003648",
+  "name": "hydromorphone",
+  "atc": "N02AA;N02AA03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL657": {
+  "pid": "CID100003100",
+  "name": "diphenhydramine",
+  "atc": "D04AA;D04AA32;N04AB01;R06AA;R06AA02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL827": {
+  "pid": "CID100004158",
+  "name": "dexmethylphenidate",
+  "atc": "N06BA;N06BA04;N06BA11",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL964": {
+  "pid": "CID100003117",
+  "name": "disulfiram",
+  "atc": "N07BB;N07BB01;P03AA;P03AA04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL744": {
+  "pid": "CID100005070",
+  "name": "riluzole",
+  "atc": "N07XX;N07XX02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL85": {
+  "pid": "CID100005073",
+  "name": "risperidone",
+  "atc": "N05AX;N05AX08",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1077896": {
+  "pid": "CID100071273",
+  "name": "ropivacaine",
+  "atc": "N01BB;N01BB09",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL154111": {
+  "pid": "CID100005161",
+  "name": "salsalate",
+  "atc": "N02BA;N02BA06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1492500": {
+  "pid": "CID100003155",
+  "name": "dothiepin",
+  "atc": "N06AA;N06AA16",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1628227": {
+  "pid": "CID100003158",
+  "name": "doxepin",
+  "atc": "D04AX;N06AA;N06AA12",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL809": {
+  "pid": "CID100005203",
+  "name": "sertraline",
+  "atc": "N06AB;N06AB06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1200694": {
+  "pid": "CID100005206",
+  "name": "sevoflurane",
+  "atc": "N01AB;N01AB08",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL128": {
+  "pid": "CID100005358",
+  "name": "sumatriptan",
+  "atc": "N02CC;N02CC01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL641": {
+  "pid": "CID100054840",
+  "name": "atomoxetine",
+  "atc": "N06BA;N06BA09",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL220492": {
+  "pid": "CID100005514",
+  "name": "topiramate",
+  "atc": "N03AX;N03AX11",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL27551": {
+  "pid": "RXCUI:38574",
+  "name": "trichloroacetaldehyde",
+  "atc": "N05CC",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1257": {
+  "pid": "CID100003226",
+  "name": "enflurane",
+  "atc": "N01AB;N01AB04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL637": {
+  "pid": "CID100005656",
+  "name": "venlafaxine",
+  "atc": "N06AX;N06AX16",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL911": {
+  "pid": "CID100005732",
+  "name": "zolpidem",
+  "atc": "N05CF;N05CF02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL750": {
+  "pid": "CID100005734",
+  "name": "zonisamide",
+  "atc": "N03AX;N03AX15",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL135400": {
+  "pid": "CID100005735",
+  "name": "zopiclone",
+  "atc": "N05CF;N05CF01;N05CF04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL442": {
+  "pid": "CID100003251",
+  "name": "ergotamine",
+  "atc": "N02CA;N02CA02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL285674": {
+  "pid": "CID100003261",
+  "name": "estazolam",
+  "atc": "N05CD;N05CD04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL696": {
+  "pid": "CID100003291",
+  "name": "ethosuximide",
+  "atc": "N03AD;N03AD01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL681": {
+  "pid": "CID100036339",
+  "name": "etomidate",
+  "atc": "N01AX;N01AX07",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL894": {
+  "pid": "CID100000444",
+  "name": "bupropion",
+  "atc": "N06AX;N06AX12",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL814": {
+  "pid": "CID100003404",
+  "name": "fluvoxamine",
+  "atc": "N06AB;N06AB08",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL87493": {
+  "pid": "RXCUI:4328",
+  "name": "fenfluramine",
+  "atc": "A08AA;N03AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL596": {
+  "pid": "CID100003345",
+  "name": "fentanyl",
+  "atc": "N01AH;N01AH01;N02AB;N02AB03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL168815": {
+  "pid": "CID100002684",
+  "name": "cevimeline",
+  "atc": "N07AX;N07AX03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL41": {
+  "pid": "CID100003386",
+  "name": "fluoxetine",
+  "atc": "N06AB;N06AB03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL726": {
+  "pid": "CID100003372",
+  "name": "fluphenazine",
+  "atc": "N05AB;N05AB02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL968": {
+  "pid": "CID100003393",
+  "name": "flurazepam",
+  "atc": "N05CD;N05CD01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1522": {
+  "pid": "CID100005735",
+  "name": "eszopiclone",
+  "atc": "N05CF;N05CF01;N05CF04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL243712": {
+  "pid": "CID100002159",
+  "name": "amisulpride",
+  "atc": "N05AL;N05AL05",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL659": {
+  "pid": "CID100003449",
+  "name": "galantamine",
+  "atc": "N06DA;N06DA04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1201087": {
+  "pid": "CID100002512",
+  "name": "cabergoline",
+  "atc": "G02CB;G02CB03;N04BC;N04BC06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL697": {
+  "pid": "CID100006476",
+  "name": "methsuximide",
+  "atc": "N03AD;N03AD03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL634": {
+  "pid": "CID100051263",
+  "name": "alfentanil",
+  "atc": "N01AH;N01AH02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL778": {
+  "pid": "CID100060612",
+  "name": "dexmedetomidine",
+  "atc": "N05CM;N05CM18",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL54": {
+  "pid": "CID100003559",
+  "name": "haloperidol",
+  "atc": "N05AD;N05AD01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL716": {
+  "pid": "CID100005002",
+  "name": "quetiapine",
+  "atc": "N05AH;N05AH04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL896": {
+  "pid": "CID100003658",
+  "name": "hydroxyzine",
+  "atc": "N05BB;N05BB01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL658": {
+  "pid": "CID100041693",
+  "name": "sufentanil",
+  "atc": "N01AH;N01AH03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL11": {
+  "pid": "CID100003696",
+  "name": "imipramine",
+  "atc": "N06AA;N06AA02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL252923": {
+  "pid": "CID100055480",
+  "name": "milnacipran",
+  "atc": "N06AX;N06AX17",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1076903": {
+  "pid": "CID100170361",
+  "name": "varenicline",
+  "atc": "N07BA;N07BA03;S01XA",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL661": {
+  "pid": "CID100002118",
+  "name": "alprazolam",
+  "atc": "N05BA;N05BA12",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1218": {
+  "pid": "CID100208902",
+  "name": "ramelteon",
+  "atc": "N05CH;N05CH02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1201168": {
+  "pid": "CID100003759",
+  "name": "isocarboxazid",
+  "atc": "N06AF;N06AF01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1256": {
+  "pid": "CID100003763",
+  "name": "isoflurane",
+  "atc": "N01AB;N01AB06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL953": {
+  "pid": "CID104659568",
+  "name": "entacapone",
+  "atc": "N04BX;N04BX02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL742": {
+  "pid": "CID100003821",
+  "name": "ketamine",
+  "atc": "N01AX;N01AX03;N01AX14",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL715": {
+  "pid": "CID100004585",
+  "name": "olanzapine",
+  "atc": "N05AH;N05AH03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1303": {
+  "pid": "CID100057537",
+  "name": "rotigotine",
+  "atc": "N04BC;N04BC09",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL660": {
+  "pid": "CID100002130",
+  "name": "amantadine",
+  "atc": "N04BB;N04BB01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL58323": {
+  "pid": "CID100219078",
+  "name": "lacosamide",
+  "atc": "N03AX;N03AX18",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1009": {
+  "pid": "RXCUI:6375",
+  "name": "levodopa",
+  "atc": "N04BA",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL79": {
+  "pid": "CID100003676",
+  "name": "lidocaine",
+  "atc": "C01BB;C01BB01;C05AD;C05AD01;D04AB;D04AB01;N01BB;N01BB02;R02AD;R02AD02;S01HA;S01HA07;S02DA;S02DA01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1201192": {
+  "pid": "CID100004236",
+  "name": "armodafinil",
+  "atc": "N06BA;N06BA07",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL580": {
+  "pid": "CID100003958",
+  "name": "lorazepam",
+  "atc": "N05BA;N05BA06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL831": {
+  "pid": "CID100003964",
+  "name": "loxapine",
+  "atc": "N05AH;N05AH01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL45": {
+  "pid": "CID100000896",
+  "name": "melatonin",
+  "atc": "N05CH;N05CH01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL807": {
+  "pid": "CID100004054",
+  "name": "memantine",
+  "atc": "N06DX;N06DX01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL607": {
+  "pid": "CID100004058",
+  "name": "meperidine",
+  "atc": "N02AB;N02AB02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1087": {
+  "pid": "CID100004062",
+  "name": "mepivacaine",
+  "atc": "N01BB;N01BB03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL979": {
+  "pid": "CID100004064",
+  "name": "meprobamate",
+  "atc": "N05BC;N05BC01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1621": {
+  "pid": "CID100115237",
+  "name": "paliperidone",
+  "atc": "N05AX;N05AX13",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL651": {
+  "pid": "CID100004095",
+  "name": "methadone",
+  "atc": "N07BC;N07BC02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1201201": {
+  "pid": "CID100001206",
+  "name": "methamphetamine",
+  "atc": "N06BA;N06BA03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL7413": {
+  "pid": "CID100009034",
+  "name": "methohexital",
+  "atc": "N01AF;N01AF01;N05CA;N05CA15",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL4594214": {
+  "pid": "CID116129690",
+  "name": "ziconotide",
+  "atc": "N02BG;N02BG08",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL290634": {
+  "pid": "CID100004158",
+  "name": "methylphenidate",
+  "atc": "N06BA;N06BA04;N06BA11",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1201754": {
+  "pid": "CID100129228",
+  "name": "rufinamide",
+  "atc": "N03AF;N03AF03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL6437": {
+  "pid": "CID100004184",
+  "name": "mianserin",
+  "atc": "N06AX;N06AX03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL655": {
+  "pid": "CID100004192",
+  "name": "midazolam",
+  "atc": "N05CD;N05CD08",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1201222": {
+  "pid": "CID111597697",
+  "name": "lisdexamfetamine",
+  "atc": "N06BA",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL460": {
+  "pid": "CID100023897",
+  "name": "molindone",
+  "atc": "N05AE;N05AE02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL629": {
+  "pid": "CID100002160",
+  "name": "amitriptyline",
+  "atc": "N06AA;N06AA09",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL70": {
+  "pid": "CID100004253",
+  "name": "morphine",
+  "atc": "N02AA;N02AA01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1113": {
+  "pid": "CID100002170",
+  "name": "amoxapine",
+  "atc": "N06AA;N06AA17",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL589": {
+  "pid": "CID100005095",
+  "name": "ropinirole",
+  "atc": "N04BC;N04BC04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL895": {
+  "pid": "CID100004419",
+  "name": "nalbuphine",
+  "atc": "N02AF;N02AF02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL19019": {
+  "pid": "CID100004428",
+  "name": "naltrexone",
+  "atc": "N07BB;N07BB04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL405": {
+  "pid": "CID100003007",
+  "name": "amphetamine",
+  "atc": "N06BA;N06BA01;N06BA02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1175": {
+  "pid": "CID100060834",
+  "name": "duloxetine",
+  "atc": "N06AX;N06AX21",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1324": {
+  "pid": "CID104659569",
+  "name": "tolcapone",
+  "atc": "N04BX;N04BX01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1005": {
+  "pid": "CID100060814",
+  "name": "remifentanil",
+  "atc": "N01AH;N01AH06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL278020": {
+  "pid": "CID100004456",
+  "name": "neostigmine",
+  "atc": "N07AA;N07AA01;S01EB;S01EB06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL14376": {
+  "pid": "CID100071360",
+  "name": "iloperidone",
+  "atc": "N05AX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL3": {
+  "pid": "CID100000942",
+  "name": "nicotine",
+  "atc": "N07BA;N07BA01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1521": {
+  "pid": "CID100005719",
+  "name": "zaleplon",
+  "atc": "N05CF;N05CF03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL301265": {
+  "pid": "CID100004885",
+  "name": "pramipexole",
+  "atc": "N04BC;N04BC05",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL445": {
+  "pid": "CID100004543",
+  "name": "nortriptyline",
+  "atc": "N06AA;N06AA10",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL2107914": {
+  "pid": "RXCUI:7676",
+  "name": "opium",
+  "atc": "A07DA;N02AA",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL900": {
+  "pid": "CID100004601",
+  "name": "orphenadrine",
+  "atc": "M03BC;M03BC01;N04AB;N04AB02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL568": {
+  "pid": "CID100004616",
+  "name": "oxazepam",
+  "atc": "N05BA;N05BA04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL656": {
+  "pid": "CID100004635",
+  "name": "oxycodone",
+  "atc": "N02AA;N02AA05",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL963": {
+  "pid": "CID100004639",
+  "name": "oxymorphone",
+  "atc": "N02AA",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL3187365": {
+  "pid": "CID100156326",
+  "name": "asenapine",
+  "atc": "N05AH;N05AH05",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1201776": {
+  "pid": "CID106433091",
+  "name": "tapentadol",
+  "atc": "N02AX;N02AX06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL560": {
+  "pid": "CID100004736",
+  "name": "pentazocine",
+  "atc": "N02AD;N02AD01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL448": {
+  "pid": "CID100004737",
+  "name": "pentobarbital",
+  "atc": "N05CA;N05CA01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL567": {
+  "pid": "CID100004748",
+  "name": "perphenazine",
+  "atc": "N05AB;N05AB03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1089": {
+  "pid": "CID100003675",
+  "name": "phenelzine",
+  "atc": "N06AF;N06AF03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL40": {
+  "pid": "CID100004763",
+  "name": "phenobarbital",
+  "atc": "N03AA;N03AA02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL16": {
+  "pid": "CID100001775",
+  "name": "phenytoin",
+  "atc": "N03AB;N03AB02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1201293": {
+  "pid": "CID100071158",
+  "name": "acamprosate",
+  "atc": "N07BB;N07BB03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL550": {
+  "pid": "CID100004819",
+  "name": "pilocarpine",
+  "atc": "N07AX;N07AX01;S01EB;S01EB01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1423": {
+  "pid": "CID100016362",
+  "name": "pimozide",
+  "atc": "N05AG;N05AG02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1194": {
+  "pid": "CID100004906",
+  "name": "prilocaine",
+  "atc": "N01BB;N01BB04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL856": {
+  "pid": "CID100004909",
+  "name": "primidone",
+  "atc": "N03AA;N03AA03",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL728": {
+  "pid": "CID100004917",
+  "name": "prochlorperazine",
+  "atc": "N05AB;N05AB04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL86715": {
+  "pid": "RXCUI:8718",
+  "name": "procyclidine",
+  "atc": "N04AA",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL564": {
+  "pid": "RXCUI:8742",
+  "name": "promazine",
+  "atc": "N05AA",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1213351": {
+  "pid": "CID100010100",
+  "name": "propoxyphene",
+  "atc": "N02AC;N02AC04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL905": {
+  "pid": "CID100005078",
+  "name": "rizatriptan",
+  "atc": "N02CC;N02CC04",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL668": {
+  "pid": "CID100004976",
+  "name": "protriptyline",
+  "atc": "N06AA;N06AA11",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1112": {
+  "pid": "CID100060795",
+  "name": "aripiprazole",
+  "atc": "N05AX;N05AX12",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL284348": {
+  "pid": "CID100001727",
+  "name": "dalfampridine",
+  "atc": "N07XX",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL1115": {
+  "pid": "CID100004991",
+  "name": "pyridostigmine",
+  "atc": "N07AA;N07AA02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL424": {
+  "pid": "CID100000338",
+  "name": "salicylic acid",
+  "atc": "D01AE;D01AE12;N02BA;N02BA04;N02BA12;S01BC;S01BC08",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL569713": {
+  "pid": "CID100005184",
+  "name": "scopolamine",
+  "atc": "A04AD;A04AD01;N05CM;N05CM05;S01FA;S01FA02",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL447": {
+  "pid": "CID100005193",
+  "name": "secobarbital",
+  "atc": "N05CA;N05CA06",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL972": {
+  "pid": "CID100005195",
+  "name": "selegiline",
+  "atc": "N04BD;N04BD01",
+  "via": "OnSIDES bridge"
+ },
+ "CHEMBL96": {
+  "pid": "CID100000119",
+  "name": "gamma-aminobutyric",
+  "atc": "L03AA03;N03AG03",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL1234579": {
+  "pid": "CID100000948",
+  "name": "nitrous",
+  "atc": "N01AX13",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL267894": {
+  "pid": "CID100002163",
+  "name": "amobarbital",
+  "atc": "N05CA02",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL53": {
+  "pid": "CID100002215",
+  "name": "apomorphine",
+  "atc": "G04BE07;N04BC07",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL277062": {
+  "pid": "CID100002441",
+  "name": "bromazepam",
+  "atc": "N05BA08",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL965": {
+  "pid": "CID100002551",
+  "name": "carbachol",
+  "atc": "N07AB01;S01EB02",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL1108": {
+  "pid": "CID100003168",
+  "name": "droperidol",
+  "atc": "N01AX01;N05AD08",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL1095": {
+  "pid": "CID100003292",
+  "name": "ethotoin",
+  "atc": "N03AB01",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL13280": {
+  "pid": "CID100003380",
+  "name": "flunitrazepam",
+  "atc": "N05CD03",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL1764": {
+  "pid": "CID100003916",
+  "name": "levomepromazine",
+  "atc": "N05AA02",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL157138": {
+  "pid": "CID100003938",
+  "name": "lisuride",
+  "atc": "G02CB02;N02CA07",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL21731": {
+  "pid": "CID100004011",
+  "name": "maprotiline",
+  "atc": "N06AA21",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL861": {
+  "pid": "CID100004060",
+  "name": "mephenytoin",
+  "atc": "N03AB04",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL1065": {
+  "pid": "CID100004163",
+  "name": "methysergide",
+  "atc": "N02CA04",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL86304": {
+  "pid": "CID100004235",
+  "name": "moclobemide",
+  "atc": "N06AG02",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL465026": {
+  "pid": "CID100004450",
+  "name": "nefopam",
+  "atc": "N02BG06",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL13209": {
+  "pid": "CID100004506",
+  "name": "nitrazepam",
+  "atc": "N05CD02",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL531": {
+  "pid": "CID100004745",
+  "name": "pergolide",
+  "atc": "N04BC02",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL569": {
+  "pid": "CID100004914",
+  "name": "procaine",
+  "atc": "C05AD05;N01BA02;S01HA05",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL526": {
+  "pid": "CID100004943",
+  "name": "propofol",
+  "atc": "N01AX10",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL1200472": {
+  "pid": "CID100004999",
+  "name": "quazepam",
+  "atc": "N05CD10",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL695": {
+  "pid": "CID100005576",
+  "name": "trimethadione",
+  "atc": "N03AC02",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL1201333": {
+  "pid": "CID100028486",
+  "name": "lithium",
+  "atc": "N05AN01",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL1410743": {
+  "pid": "CID100031264",
+  "name": "paraldehyde",
+  "atc": "N05CC05",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL1093": {
+  "pid": "CID100032169",
+  "name": "articaine",
+  "atc": "N01BB08",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL1201336": {
+  "pid": "CID100056338",
+  "name": "fosphenytoin",
+  "atc": "N03AB05",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL14370": {
+  "pid": "CID100065856",
+  "name": "reboxetine",
+  "atc": "N06AX18",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL10878": {
+  "pid": "CID100082148",
+  "name": "agomelatine",
+  "atc": "N06AX22",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ },
+ "CHEMBL1118": {
+  "pid": "CID100125017",
+  "name": "desvenlafaxine",
+  "atc": "N06AX23",
+  "via": "SIDER 4.1 name -> ChEMBL pref_name"
+ }
+}

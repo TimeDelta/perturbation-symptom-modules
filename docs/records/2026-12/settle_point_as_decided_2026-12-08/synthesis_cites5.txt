@@ -1,0 +1,6 @@
+PS:25-25 not a neural one
+PR:3153-3155 Decision 9.81's four counts
+RP:759-772 none needing a label
+PR:3587-3588 held out of training whole
+OD:256-256 a defect to repair
+PR:2220-2223 sign
