@@ -414,7 +414,7 @@ def gene_seed_of_perturbation_id(perturbation_id: str) -> tuple[str, float, str]
     """(gene, sign, label) of a gene or allele perturbation id as the assembler seeds it (evidence/allele_mechanisms.py,
     allele_of): a bare gene, a loss of function or an untyped allele, -1 on the gene; "<gene>|gain_of_function", a
     hypermorph, +1 on the gene. None for any other allele id: a neomorph is seeded on the targets of its curated
-    mechanism edges (configs/neomorphic_alleles.csv), which only the assembler reads."""
+    mechanism edges (configs/neomorphic_alleles.csv), which the loader does not read."""
     perturbation_id = str(perturbation_id)
     if "|" not in perturbation_id:
         return perturbation_id, -1.0, perturbation_id

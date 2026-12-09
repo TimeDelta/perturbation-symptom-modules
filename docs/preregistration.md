@@ -4140,10 +4140,10 @@ is stated when it is built"), follows the evidence assembler's own rules
   Its layer is its gene node's, so `metabolic_layer_only` leaves it out when that node is outside the metabolic layer.
   The Phenopacket Store diseases of its individuals are not read and join it to no cluster;
 - left out, each listed by reason in the loader's summary (`perturbations_with_evidenced_negatives_not_entered`): a
-  compound with no row of the evidence table, since only the admission rules of items 14 and 31 put a compound there;
-  an allele with no row that is neither a bare gene nor a gain of function (a neomorph, seeded on the targets of its
-  curated mechanism edges in `configs/neomorphic_alleles.csv`, which only the assembler reads); and a gene that is not
-  a gene node of the graph.
+  compound with no row of the evidence table, since only the admission rules (group N of the ATC code, or item 14 with
+  item 31) put a compound there; an allele with no row that is neither a bare gene nor a gain of function (a neomorph,
+  seeded on the targets of its curated mechanism edges in `configs/neomorphic_alleles.csv`, which the loader does not
+  read); and a gene that is not a gene node of the graph.
 
 The summary lists the perturbations entered (`perturbations_entered_with_evidenced_negatives_alone`) and those seeded
 from a gene node (`of_them_seeded_from_a_graph_gene_node`). Tests: `tests/test_label_negative_sources.py`,
