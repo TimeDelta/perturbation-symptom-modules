@@ -596,7 +596,7 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
     summary lists the perturbations entered (perturbations_entered_with_evidenced_negatives_alone) and those left out by
     reason; evidenced_negative_rows_whose_pair_is_not_in_the_table counts the rows placed nowhere, whose perturbation did
     not enter or whose symptom is not a column. enter_with_evidenced_negatives_alone False is the loader before
-    7 December 2026, which placed such a row only on a perturbation with a positive of a label grade; it is kept for
+    9 December 2026, which placed such a row only on a perturbation with a positive of a label grade; it is kept for
     comparisons, and a run takes the default. The selection's per-pair strength columns become the matrices of
     EVIDENCED_NEGATIVE_ARRAYS (NaN where a pair has none). They are exposed and nothing reads them yet: no n becomes
     evidenced_negative_power (None on every load), so the positive-unlabelled likelihood weighs these negatives by the
