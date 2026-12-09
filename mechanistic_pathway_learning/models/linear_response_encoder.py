@@ -170,9 +170,10 @@ COUPLES_SECONDARY_RELATION = "couples_secondary"
 # receptor's Gi arm cancelling its Gs arm's effect on contraction in cardiomyocytes, and PTGER4's Gi/o measured above
 # its Gs in Inoue's NanoBiT-G dataset. One gain per relation, shared by every receptor, cannot represent either
 # exception for one receptor alone; under "free" a channel could still put the secondary gain above the primary for
-# every receptor of its cell class, and the cap removes that. "free" is the default until the owner's amendment registers
-# the cap for the tested model; under relation_gains "shared" both relations read the one shared gain, so the cap
-# holds as an equality and is not applied, and a graph without either relation has nothing to cap.
+# every receptor of its cell class, and the cap removes that. "free" is the default, the model before 9.80 (a), so a run
+# that does not name the setting is unchanged, and "capped_by_primary" turns the cap on; under relation_gains "shared"
+# both relations read the one shared gain, so the cap holds as an equality and is not applied, and a graph without
+# either relation has nothing to cap.
 SECONDARY_COUPLING_GAINS = ("free", "capped_by_primary")
 
 # How the messages of the relations feeding a node are combined into one. "mean" is the original
