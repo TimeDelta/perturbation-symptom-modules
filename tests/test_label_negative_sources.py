@@ -344,9 +344,10 @@ def test_gene_seed_of_perturbation_id_follows_the_assemblers_alleles():
 
 
 def test_a_perturbation_without_a_label_grade_positive_enters_with_its_evidenced_negatives_alone(tmp_path: Path):
-    """Decision 9.92, ruled by the owner on 7 December 2026 ("Yes. It is added with its negatives alone"). Until then
-    the loader placed an evidenced negative only on a perturbation with a positive of a label grade, so every
-    perturbation below but GENEA was left out and its negatives were counted as placed nowhere; this test fails there.
+    """Decision 9.92, ruled by the owner on 7 December 2026 ("Yes. It is added with its negatives alone"), built
+    on 9 December 2026. Until then the loader placed an evidenced negative only on a perturbation with a positive of a
+    label grade, so every perturbation below but GENEA was left out and its negatives were counted as placed nowhere;
+    this test fails there.
 
     GENEB has a grade C record only, GENEE a record with no positive report, GENEC no record at all, and the allele
     GENED|gain_of_function no record while its gene's loss of function has one. GENEZ is not a gene of the graph,

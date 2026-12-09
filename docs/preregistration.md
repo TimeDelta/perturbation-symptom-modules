@@ -4109,6 +4109,43 @@ Not a registered-rules change, so no `Amends:` trailer: `configs/registered_rule
 perturbation set or the label grades. It is outcome-blind: no held-out set has been drawn and no confirmatory result
 exists.
 
+**Added 9 December 2026 (built):** the item is built on `main` as of 9 December 2026, so (4)'s "Not built" no longer
+holds. `load_experiment_data` and `perturbations_with_evidenced_negatives_alone`
+(`mechanistic_pathway_learning/evaluation/experiment_data.py`) build it; the loader (1) describes as built is the one
+before 9 December 2026, kept as `enter_with_evidenced_negatives_alone=False` for comparisons, and no run passes it. A
+perturbation is brought in by a row of the label selection with `counts_as_negative` that names its
+`evidenced_negative_source`, on a symptom that is a column of the load, when the loader, after its relation, symptom,
+layer and combination filters, holds no positive of a label grade for it; a row that names no source, or one on a
+symptom that is not a column, brings nothing in. Its outcomes stay 0 and its evidenced negatives are its only labels.
+How it is seeded and grouped, which (3) left to the build ("How a gene with no HPO disease entry is seeded and grouped
+is stated when it is built"), follows the evidence assembler's own rules
+(`mechanistic_pathway_learning/evidence/assemble_evidence_table.py`, and `allele_of` in
+`mechanistic_pathway_learning/evidence/allele_mechanisms.py`), so it adds no new way of seeding:
+
+- when the evidence table holds any row of it, of any grade, relation or report count (a grade C record, a record with
+  no positive report), its seeds, label, leakage group, disease cluster and layer are read from its first row, as the
+  assembler wrote them;
+- when the table holds no row of it, a bare gene id (the assembler's id for a loss of function or an untyped allele)
+  is seeded -1, and a gain of function (`<gene>|gain_of_function`, a hypermorph) +1, on the graph's gene node of that
+  symbol, as the assembler seeds a monogenic report (decision 9.54). Its leakage group is its gene. Its disease cluster
+  is the one the evidence table gives the gene's other alleles (the assembler gives every allele of a gene one
+  cluster), and otherwise `cluster:<gene>`, the assembler's cluster for a gene no monogenic report links to a disease,
+  which holds the gene alone; on a table written before disease clusters existed it is the gene. Under
+  `disease_cluster_and_targets` it is joined, as any gene perturbation is, to a compound that targets its gene node.
+  Its layer is its gene node's, so `metabolic_layer_only` leaves it out when that node is outside the metabolic layer.
+  The Phenopacket Store diseases of its individuals are not read and join it to no cluster;
+- left out, each listed by reason in the loader's summary (`perturbations_with_evidenced_negatives_not_entered`): a
+  compound with no row of the evidence table, since only the admission rules of items 14 and 31 put a compound there;
+  an allele with no row that is neither a bare gene nor a gain of function (a neomorph, seeded on the targets of its
+  curated mechanism edges in `configs/neomorphic_alleles.csv`, which only the assembler reads); and a gene that is not
+  a gene node of the graph.
+
+The summary lists the perturbations entered (`perturbations_entered_with_evidenced_negatives_alone`) and those seeded
+from a gene node (`of_them_seeded_from_a_graph_gene_node`). Tests: `tests/test_label_negative_sources.py`,
+`test_a_perturbation_without_a_label_grade_positive_enters_with_its_evidenced_negatives_alone` and
+`test_what_brings_a_perturbation_in_with_its_evidenced_negatives_alone_and_how_it_is_grouped`. The counts (4) asks for
+on the rebuilt v5 tables are not yet taken; they are owed once those tables are built.
+
 **42. The linear-response encoder's steady state is solved by a root-finder, and a perturbation has settled when every
 node is within a per-node tolerance** (amends item 7; decision 9.157; builds the solver of 37f (7) and item 40 (4) on
 the linear encoder). Item 7 registered that "both encoders iterate until the relative change falls below 1e-3". For the
