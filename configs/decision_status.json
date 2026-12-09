@@ -802,19 +802,25 @@
   "9.167": {
    "class": "owner",
    "reason": "ruled 9 December 2026, not built; the owner's: BRENDA's release 2026.1 for the Km extraction (the owner's copy, or the owner accepting BRENDA's licence again, 9.88), what a node's headroom does and so whether 37f (4) stays, the class for a median Km, whether an edge with no sourced S0 takes a group value or stays linear, which nodes (2)'s integrator nodes are and whether the acceptance covers the loop gain reaching one, and whether the plan and (2) need an amendment of 37f; owed by a session: the Km extraction once the release is here, its mapping to edges, resting concentrations per node, and whether a class median predicts Km and which edges are single binding steps (Fable passes)",
-   "row_sha256": "b715b82295314e8a168201e01180f3daa98ade52b11f58574142e18b3be14b31",
+   "row_sha256": "e45a1fb3399b57b59f907bb35dd8245fd2a76ae42d635465983ce40f2a52c9d0",
    "checked": "2026-12-09"
   },
   "9.168": {
    "class": "owner",
    "reason": "raised by the owner 9 December 2026, not ruled; the owner's: whether 37f (1) and item 42 (1) are amended, the grouping and the smallest group, whether \"no learned per edge\" reaches the values ruled before, whether a bound from a value's definition counts under 37g, and the rule for a level with no steady state; then a Fable pass row by row, each row of the operator table decided after its question",
-   "row_sha256": "fc0a8a6068c192a9f18c5d33bf82f88aee0e5258e01bead93e3889ad5b1db0eb",
+   "row_sha256": "b9e7a8da3fa47ebe26936f7c9827f7719f49176199a8b5bc2519926946c0d886",
    "checked": "2026-12-09"
   },
   "9.169": {
    "class": "owner",
    "reason": "ruled 7 and 8 December 2026 and built on a branch not yet on main; the owner's: whether its landing goes ahead, and whether the rewiring control recomputes a reaction's brain-expression value and flag",
    "row_sha256": "ab524888148573f382c1399d799df8c8ab0c8d2d15a9e136714e9f64accdb704",
+   "checked": "2026-12-09"
+  },
+  "9.170": {
+   "class": "owner",
+   "reason": "ruled 9 December 2026, not built, not registered; the owner's: whether the criterion also admits 9.167's sourced saturation constants on the edges that pass it, and whether the values learned per edge or per pair before 9 December (37g, 37h, 37j) are tested under it; the threshold X is set once the scaled supports are measured on the v5 graph; per fold deferred by the owner until the Fable queue settles the treatment-differentiation test",
+   "row_sha256": "65981229f30f5b567ebed6f1c73016b9e8bd97ca60812cea2938a78505214db2",
    "checked": "2026-12-09"
   }
  }
