@@ -530,12 +530,13 @@ def resolve_registered_defaults(arguments) -> None:
         # and the sigmoid head has no module supports, so both take 0, which leaves the rule off
         arguments.module_support_minimum_reach = 2 if linear_response and getattr(arguments, "head", None) == "noisy_or" else 0
     if getattr(arguments, "secondary_coupling_gain", None) is None:
-        # decision 9.80, option (a), built behind this switch on 7 December 2026: unset resolves to "free", the model
-        # before (a), and "capped_by_primary" turns the cap on. It is filled here rather than left at None so that a
-        # run's results.json records the setting it trained under, and a later change of this default cannot rebuild
-        # such a run under the other setting (the two settings have the same parameters, so its checkpoint would load
-        # without complaint)
-        arguments.secondary_coupling_gain = "free"
+        # decision 9.80, option (a), built on 7 December 2026 and on by default since 11 December 2026 (decision
+        # 9.172): unset resolves to "capped_by_primary" for the linear-response encoder and to "free" for any other
+        # encoder, which has no relation gains to cap; "free" turns the cap off. It is filled here rather than left at
+        # None so that a run's results.json records the setting it trained under, and a later change of this default
+        # cannot rebuild such a run under the other setting (the two settings have the same parameters, so its
+        # checkpoint would load without complaint)
+        arguments.secondary_coupling_gain = "capped_by_primary" if linear_response else "free"
     if getattr(arguments, "refit_on_validation", None) is None:
         not_implemented = getattr(arguments, "laboratory_label_weight", 0) > 0 or getattr(arguments, "time_split_cutoff", None) is not None
         arguments.refit_on_validation = not not_implemented
@@ -550,8 +551,10 @@ ARGUMENTS_RECORDED_ONLY_WHEN_SET = {"start_at_weighted_optimum", "rewire_encodes
                                     "drug_mechanism_before_first_layer", "sequestration_carries", "permute_drug_targets", "placebo_negative_weight",
                                     "soft_prior_strength", "edge_prior_strength", "soft_prior_calibration_source_deviation_penalty",
                                     "soft_prior_calibration_exclude_unlabelled_symptoms", "secondary_coupling_gain"}
-# and the value such a flag resolves to by default (resolve_registered_defaults) when that value is not falsy: left out
-# of the fingerprint as well, so a run under the default keeps the fingerprint it had before the flag existed
+# and the value such a flag takes for the model before the flag existed, when that value is not falsy: left out of the
+# fingerprint as well, so a run under it keeps the fingerprint it had before the flag existed. For
+# secondary_coupling_gain that is "free", the default until 11 December 2026 (decision 9.172), when the default became
+# "capped_by_primary" for the linear-response encoder; a run under the new default is fingerprinted as changed
 RESOLVED_DEFAULTS_RECORDED_ONLY_WHEN_CHANGED = {"secondary_coupling_gain": "free"}
 # the settings of the soft prior mean nothing while its strength is 0, so they enter the fingerprint only when it is on
 SOFT_PRIOR_SETTINGS = {"soft_prior_tiers", "soft_prior_tempering", "soft_prior_count_cap", "soft_prior_record_grades", "soft_prior_reports", "permute_soft_priors",
@@ -2078,10 +2081,10 @@ def build_argument_parser() -> argparse.ArgumentParser:
                         help="linear-response encoder: capped_by_primary makes the couples_secondary gain the couples_primary gain times sigmoid(theta) "
                              "in each channel, so the secondary gain never exceeds the primary gain (each edge's in-degree share is unchanged), with no "
                              "added parameter (decision 9.80, option (a), ruled 7 December 2026); under --relation-gains shared, which gives the two one "
-                             "gain, or on a graph without couples_secondary, it changes nothing. free learns the two apart. Unset resolves to free, the "
-                             "model before decision 9.80 (a), so a run that does not name the flag is unchanged; free is left out of the run's "
-                             "fingerprint, which stays as it was before the flag existed. capped_by_primary is refused with any other encoder, which has "
-                             "no relation gains to cap")
+                             "gain, or on a graph without couples_secondary, it changes nothing. free learns the two apart, the model before decision "
+                             "9.80 (a). Unset resolves to capped_by_primary with the linear-response encoder (on by default since 11 December 2026, "
+                             "decision 9.172) and to free with any other encoder; free is left out of the run's fingerprint, which stays as it was "
+                             "before the flag existed. capped_by_primary is refused with any other encoder, which has no relation gains to cap")
     parser.add_argument("--cross-relation-aggregator", choices=CROSS_RELATION_AGGREGATORS, default="mean",
                         help="linear-response encoder: how the per-relation messages into a node combine; mean cancels exactly when a positive and a negative relation carry equal weight, softmax_mixture learns a weighting over order statistics instead")
     parser.add_argument("--mixture-weighting", choices=MIXTURE_WEIGHTINGS, default="sparsemax",

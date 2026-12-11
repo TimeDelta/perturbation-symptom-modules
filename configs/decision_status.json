@@ -411,9 +411,9 @@
   },
   "9.80": {
    "class": "session",
-   "reason": "option (a) ruled 7 December 2026 (secondary gain at most the primary, with the recorded exceptions); built 7 December 2026, on main since 9 December 2026, behind --secondary-coupling-gain, whose default free is the model before (a) and whose capped_by_primary turns the cap on; the constraint is owed to the rebuild",
-   "row_sha256": "8ca1b1b23e2589df1429943bbff653e9b504f38f94c7cf8994b93ebfb6a70592",
-   "checked": "2026-12-09"
+   "reason": "option (a) ruled 7 December 2026 (secondary gain at most the primary, with the recorded exceptions); built 7 December 2026, on by default since 11 December 2026 (9.172): --secondary-coupling-gain resolves to capped_by_primary with the linear-response encoder, and free turns the cap off; the constraint is owed to the rebuild",
+   "row_sha256": "8a7d688995ab01f482272995db3c3c424196efef84ece55185c332daa2b65b14",
+   "checked": "2026-12-11"
   },
   "9.81": {
    "class": "owner",
@@ -825,9 +825,15 @@
   },
   "9.171": {
    "class": "session",
-   "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, off by default); owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation, (3) the 37b count step reworked to count the v5 graphs alone, (4) the four held branches landed; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
-   "row_sha256": "0ea5ade59eead139f2ebbb8a7d01d2840f9796cd8e2bb57100c23ed654d347f0",
-   "checked": "2026-12-09"
+   "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, on by default since 11 December 2026, 9.172); owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation, (3) the 37b count step reworked to count the v5 graphs alone, (4) the four held branches landed; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
+   "row_sha256": "010cd880d730dcf6e0e683cb602e772081724cdac85b489a79c3e5e5d18ea088",
+   "checked": "2026-12-11"
+  },
+  "9.172": {
+   "class": "record",
+   "reason": "ruled and built 11 December 2026: 9.80 (a) on by default; nothing owed",
+   "row_sha256": "6d3aac57e1d2fe00cbc6d2d49dcdf3cffe0e65fe61c181f02f26e10de59fe739",
+   "checked": "2026-12-11"
   }
  }
 }

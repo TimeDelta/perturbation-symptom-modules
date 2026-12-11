@@ -1359,15 +1359,17 @@ def test_the_cap_keeps_the_parameter_count_and_the_parameters():
     capped.load_state_dict(free.state_dict())  # a checkpoint of one loads into the other
 
 
-def test_the_default_leaves_the_relation_gains_as_they_were_bit_for_bit():
+def test_the_cap_is_the_default_and_free_leaves_the_relation_gains_as_they_were_bit_for_bit():
+    """Decision 9.172 (11 December 2026): the cap of 9.80 (a) is on by default; "free" is the model before it."""
     default, free, capped = build_coupling_encoder(), build_coupling_encoder("free"), build_coupling_encoder("capped_by_primary")
-    assert default.secondary_coupling_gain == "free" and default.capped_coupling_rows is None
+    assert default.secondary_coupling_gain == "capped_by_primary" and default.capped_coupling_rows == capped.capped_coupling_rows is not None
+    assert free.capped_coupling_rows is None
     with torch.no_grad():
         # the expression relation_gain evaluated before decision 9.80 (a) was built
-        before = default.maximum_gain * torch.where(default.relation_is_unsigned[:, None], torch.tanh(default.gain_logit), torch.sigmoid(default.gain_logit))
-        assert torch.equal(default.relation_gain(), before)
+        before = free.maximum_gain * torch.where(free.relation_is_unsigned[:, None], torch.tanh(free.gain_logit), torch.sigmoid(free.gain_logit))
         assert torch.equal(free.relation_gain(), before)
-        assert torch.equal(default.response(*perturb(0, 1.0)), free.response(*perturb(0, 1.0)))
+        assert torch.equal(default.relation_gain(), capped.relation_gain())
+        assert torch.equal(default.response(*perturb(0, 1.0)), capped.response(*perturb(0, 1.0)))
         assert not torch.equal(capped.response(*perturb(0, 1.0)), free.response(*perturb(0, 1.0)))
 
 
@@ -1393,10 +1395,11 @@ def test_an_unknown_secondary_coupling_rule_or_a_secondary_without_a_primary_is_
         build_coupling_encoder("capped_by_primary", edges=without_primary, relation_types=["couples_secondary", "g_alpha_regulates_effector"])
 
 
-def test_the_trainer_flag_resolves_to_free_and_leaves_the_fingerprint_as_it_was():
-    """Unset, the flag resolves to "free" (resolve_registered_defaults), so results.json records the setting a run
-    trained under; "free", like an unset flag, is left out of the fingerprint, so a run keeps the one it had before the
-    flag existed."""
+def test_the_trainer_flag_resolves_by_encoder_and_free_leaves_the_fingerprint_as_it_was():
+    """Unset, the flag resolves (resolve_registered_defaults) to "capped_by_primary" with the linear-response encoder,
+    on by default since decision 9.172, and to "free" with any other, so results.json records the setting a run
+    trained under; "free", like an unset flag, is left out of the fingerprint, so a run under the model before the
+    flag existed keeps the fingerprint it had."""
     from argparse import Namespace
 
     import numpy as np
@@ -1405,7 +1408,10 @@ def test_the_trainer_flag_resolves_to_free_and_leaves_the_fingerprint_as_it_was(
     parsed = build_argument_parser().parse_args(["--graph-dir", "g", "--evidence-dir", "e"])
     assert parsed.secondary_coupling_gain is None
     resolve_registered_defaults(parsed)
-    assert parsed.secondary_coupling_gain == "free"
+    assert parsed.secondary_coupling_gain == "free"  # the parser's default encoder is message passing
+    linear = build_argument_parser().parse_args(["--graph-dir", "g", "--evidence-dir", "e", "--encoder", "linear_response"])
+    resolve_registered_defaults(linear)
+    assert linear.secondary_coupling_gain == "capped_by_primary"
     named = build_argument_parser().parse_args(["--graph-dir", "g", "--evidence-dir", "e", "--secondary-coupling-gain", "capped_by_primary"])
     resolve_registered_defaults(named)
     assert named.secondary_coupling_gain == "capped_by_primary"
@@ -1420,8 +1426,8 @@ def test_the_trainer_flag_resolves_to_free_and_leaves_the_fingerprint_as_it_was(
 
 
 def test_the_trainer_passes_the_flag_to_the_encoder_and_refuses_it_for_other_encoders(tmp_path, monkeypatch):
-    """build_models hands the resolved setting to LinearResponseEncoder: "capped_by_primary" when the flag names it,
-    "free" when it is unset, so a run's recorded setting is the one its encoder trained under. Any other encoder has no
+    """build_models hands the resolved setting to LinearResponseEncoder: "free" when the flag names it,
+    "capped_by_primary" when it is unset (decision 9.172), so a run's recorded setting is the one its encoder trained under. Any other encoder has no
     relation gains, so a cap asked of it is refused rather than recorded and ignored."""
     import experiments.run_main_model as training_script
     from tests.test_comparative_checks import toy_data
@@ -1436,13 +1442,13 @@ def test_the_trainer_passes_the_flag_to_the_encoder_and_refuses_it_for_other_enc
 
     monkeypatch.setattr(training_script, "LinearResponseEncoder", RecordingEncoder)
     data = toy_data(tmp_path)
-    capped_arguments = trainer_arguments(tmp_path, "--secondary-coupling-gain", "capped_by_primary")
-    capped_encoder, _ = training_script.build_models(data, capped_arguments, torch.device("cpu"))
+    free_arguments = trainer_arguments(tmp_path, "--secondary-coupling-gain", "free")
+    free_encoder, _ = training_script.build_models(data, free_arguments, torch.device("cpu"))
     unset_arguments = trainer_arguments(tmp_path)
-    free_encoder, _ = training_script.build_models(data, unset_arguments, torch.device("cpu"))
-    assert received == ["capped_by_primary", "free"]
+    capped_encoder, _ = training_script.build_models(data, unset_arguments, torch.device("cpu"))
+    assert received == ["free", "capped_by_primary"]
     assert capped_encoder.secondary_coupling_gain == "capped_by_primary" and free_encoder.secondary_coupling_gain == "free"
-    assert unset_arguments.secondary_coupling_gain == "free"  # as results.json will record it
+    assert unset_arguments.secondary_coupling_gain == "capped_by_primary"  # as results.json will record it
     for encoder in ("message_passing", "none"):
         with pytest.raises(ValueError, match="defined for the linear-response encoder only"):
             training_script.build_models(data, trainer_arguments(tmp_path, "--encoder", encoder, "--secondary-coupling-gain", "capped_by_primary"),

@@ -24,7 +24,8 @@ replaced repeating the step until the state stopped changing. The round is undam
 don't want damping any more"); a damping parameter in (0, 1], h(t + 1) = (1 - damping) h(t) + damping (sum_r gain_r
 (S_r h(t)) + u), is kept for a transient reading and defaults to 1, which is no damping, and never moves the fixed point.
 Gains of relations whose edges carry a biological sign are positive, so the sign comes from the graph; relations without a sign (binds) get a
-gain of either sign. Under secondary_coupling_gain "capped_by_primary" (decision 9.80, option (a); off by default;
+gain of either sign. Under secondary_coupling_gain "capped_by_primary" (decision 9.80, option (a); on by default since 11 December 2026,
+decision 9.172;
 where it applies: SECONDARY_COUPLING_GAINS) the couples_secondary gain is the couples_primary gain times
 sigmoid(theta), so it is at most the primary gain and below the same bound. Under total_in_degree each unsigned row of sum_r |S_r| sums to one; under the original
 in_degree normalisation each node averages within each relation feeding it and then across those relations (entry =
@@ -170,8 +171,9 @@ COUPLES_SECONDARY_RELATION = "couples_secondary"
 # receptor's Gi arm cancelling its Gs arm's effect on contraction in cardiomyocytes, and PTGER4's Gi/o measured above
 # its Gs in Inoue's NanoBiT-G dataset. One gain per relation, shared by every receptor, cannot represent either
 # exception for one receptor alone; under "free" a channel could still put the secondary gain above the primary for
-# every receptor of its cell class, and the cap removes that. "free" is the default, the model before 9.80 (a), so a run
-# that does not name the setting is unchanged, and "capped_by_primary" turns the cap on; under relation_gains "shared"
+# every receptor of its cell class, and the cap removes that. "capped_by_primary" is the default since 11 December 2026
+# (decision 9.172, on the owner's rule that new behaviour is on by default); "free", the model before 9.80 (a) and the
+# default until then, turns the cap off; under relation_gains "shared"
 # both relations read the one shared gain, so the cap holds as an equality and is not applied, and a graph without
 # either relation has nothing to cap.
 SECONDARY_COUPLING_GAINS = ("free", "capped_by_primary")
@@ -771,7 +773,7 @@ class LinearResponseEncoder(nn.Module):
         node_type_index: Tensor | None = None,
         edge_signs: str = "graph",
         relation_gains: str = "per_relation",
-        secondary_coupling_gain: str = "free",
+        secondary_coupling_gain: str = "capped_by_primary",
         cell_class_weights: Tensor | None = None,
         channels_per_cell_class: int = 1,
         extracellular_pool_nodes: Tensor | None = None,
@@ -795,8 +797,8 @@ class LinearResponseEncoder(nn.Module):
     ) -> None:
         """secondary_coupling_gain (decision 9.80, option (a); SECONDARY_COUPLING_GAINS): "capped_by_primary" makes the
         couples_secondary gain of each channel the couples_primary gain times sigmoid of the secondary relation's own
-        gain logit, so it never exceeds the primary and the parameter count is unchanged; "free" (the default) learns
-        the two apart. The logits are drawn as before under either setting.
+        gain logit, so it never exceeds the primary and the parameter count is unchanged (the default since 11 December
+        2026, decision 9.172); "free" learns the two apart. The logits are drawn as before under either setting.
 
         edge_gates (decision 9.57, models/edge_gates.py): a learnable presence gate per graph edge pulled toward its
         evidence prior; with it the adjacency's values are recomputed each forward from the edges' weights times their
