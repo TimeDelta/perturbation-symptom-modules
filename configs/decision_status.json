@@ -406,8 +406,8 @@
   "9.76": {
    "class": "owner",
    "reason": "the peptide-hormone pool and the thyroid hormone receptor edges; deferred 8 December 2026 until the first build with item 37b has counted the factors and a Fable pass has read them: whether a factor brain-expressed on HPA's regional bulk alone, whose regulon the gate keeps, keeps the lowered prior",
-   "row_sha256": "e317fe68d992a4014f90f92e0a499f39c2fbabc24a232843610c27e7200c5fc8",
-   "checked": "2026-12-09"
+   "row_sha256": "05e8776b98cf46c3a3934ffd48fe6847965a00c31f672160ca90580adc9db5ae",
+   "checked": "2026-12-12"
   },
   "9.80": {
    "class": "session",
@@ -795,9 +795,9 @@
   },
   "9.166": {
    "class": "session",
-   "reason": "ruled 7 December 2026; built on item37b-ready, on main when that branch lands; the justification's counts reworded on 8 December 2026 (recounted on Opus) checked on Fable on 8 December 2026 (docs/records/2026-12/decision_9166_recount_check_2026-12-08.md: every figure reproduced, two points found inexact); open for the owner: which wording goes into the row, and gene nodes that GTEx holds under an older symbol (the record's questions 1 and 2)",
-   "row_sha256": "a2273dd283759de77b777c9a062fdab9571b13b65c231dd0dbb129638beefae6",
-   "checked": "2026-12-08"
+   "reason": "ruled 7 December 2026; built on main since 12 December 2026 (item 37b's landing); the justification's counts reworded on 8 December 2026 (recounted on Opus) checked on Fable on 8 December 2026 (docs/records/2026-12/decision_9166_recount_check_2026-12-08.md: every figure reproduced, two points found inexact); open for the owner: which wording goes into the row, and gene nodes that GTEx holds under an older symbol (the record's questions 1 and 2)",
+   "row_sha256": "4fad5ee06d23cc9f4eed13ed2ad22e320be19f339a22c6273206f36e0c237b54",
+   "checked": "2026-12-12"
   },
   "9.167": {
    "class": "owner",
