@@ -813,8 +813,8 @@
   },
   "9.169": {
    "class": "owner",
-   "reason": "ruled 7 and 8 December 2026 and built on a branch not yet on main, whose landing 9.171 (4) rules; the owner's: whether the rewiring control recomputes a reaction's brain-expression value and flag",
-   "row_sha256": "7d723fcc0f9b734111cf16dff11caf779c3e190980a0dd2ab1fe3e5cd74ca421",
+   "reason": "ruled 7 and 8 December 2026 and built on main 12 December 2026; the owner's: whether the rewiring control recomputes a reaction's brain-expression value and flag",
+   "row_sha256": "7dfff3192a09521ea8bb917c2fccfcaa58fad0c955e47429ab1560c7b7946374",
    "checked": "2026-12-12"
   },
   "9.170": {
@@ -825,8 +825,8 @@
   },
   "9.171": {
    "class": "session",
-   "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, on by default since 11 December 2026, 9.172); (3) built 12 December 2026 (the 37b count step counts the v5 graphs alone); (4) in part: the 37a and HPA-scaling branches on main since 12 December 2026; owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation, (4) the 37b and brain-flag branches landed; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
-   "row_sha256": "66666addde7a64dc61c26ecd6ca47f147fd9db84a8844d08aa80d22a074c4147",
+   "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, on by default since 11 December 2026, 9.172); (3) built 12 December 2026 (the 37b count step counts the v5 graphs alone); (4) in part: the 37a, HPA-scaling and brain-flag branches on main since 12 December 2026; owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation, (4) the 37b branch landed; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
+   "row_sha256": "76bc307a2e9ca2b70bc6b3a1094c47fc49b16347d8f2ba3268849a4e0da487f3",
    "checked": "2026-12-12"
   },
   "9.172": {
