@@ -5536,6 +5536,168 @@
       "recorded": "2026-12-12",
       "append_only": false,
       "what": "the working log of the verification of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.check.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.check.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.fix.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech2.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech2.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.recheck.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.recheck.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.check.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.check.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.fix.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.mech.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.mech2.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.mech2.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.recheck.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.recheck.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.check.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.check.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.fix.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.mech.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.mech.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.mech2.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.mech2.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.recheck.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.recheck.progress.md": {
+      "class": "living",
+      "reviewed": "",
+      "as_of_commit": "",
+      "confirmed": false
     }
   }
 }
