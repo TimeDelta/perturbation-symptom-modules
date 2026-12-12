@@ -160,7 +160,10 @@ NEURONAL_POOL_DRIVING_FORCE = {("Na+", "c"): -1.0, ("K+", "c"): -1.0, ("K+", "e"
 #     charge-moving reactions (9.112). Since 4 December 2026 it alone also carries the structural parts of amendment
 #     item 37a that are built: a pore's class from what its catalysts assemble, the population splits of curated and
 #     Human-GEM reactions, the carriers out of the pore test and the anoctamins RCT_2684901 loses
-#     (import_reactome_layer's reaction_splits, pore_test_carriers and reaction_catalysts_removed).
+#     (import_reactome_layer's reaction_splits, pore_test_carriers and reaction_catalysts_removed). Since 8 December
+#     2026 a split row can flag the conductance edge its population node takes, the flag carried in the edge's evidence
+#     and listed in the summary (PopulationNode.conductance_flag; Nax alone), and a flagged node the build leaves
+#     without that edge stops the build.
 #     **The divisor at VM_c does NOT stay 1 under this build, and an earlier version of this comment said it did.**
 #     No changes_membrane_potential edge is made, which is what kept the divisor at 1 under computed_from_the_pools,
 #     but the conductance edges enter under driving_force and so enter the divisor: amendment item 28's
@@ -264,16 +267,30 @@ class PopulationNode:
     the rulings name. node_id is the node's id; the population whose node_id is the reaction's own keeps that node,
     and when none does the reaction is replaced by its populations. catalysts are the gene symbols that assemble this
     population. pore_class names a mixed-cation class of graph/membrane_potential.MIXED_PORE_PERMEABILITIES stated for
-    the node rather than assembled from its catalysts (used where a population's own class is not sourced and it keeps
-    the class it carried before the split). ions_kept names the ions (by ion_bases name) whose participants the node
-    keeps, for a pore node that carries one ion of a reaction that moves several species (37a (v)'s chloride pore of
-    MAR06534); None keeps every participant. why says where the population is registered and what it rests on."""
+    the node rather than assembled from its catalysts, for a population whose own class is not sourced and that keeps
+    the class it carried before the split; no row of experiments/build_neuronal_graph_variant.POPULATION_SPLITS uses it
+    since 8 December 2026 (Nax, its one user from 4 to 8 December 2026, takes the sodium-only unit instead, with no
+    class stated). ions_kept names the ions (by ion_bases name) whose participants the node keeps, for a pore node that
+    carries one ion of a reaction that moves several species (37a (v)'s chloride pore of MAR06534); None keeps every
+    participant. why says where the population is registered and what it rests on.
+
+    conductance_flag, when set, is the flag the node's conductance edge carries, for a population whose conductance is
+    the build's rule and not a value sourced for it (37a (v): "with its conductance flagged"): it is added to the
+    evidence of the node's driving_force edge into VM_c, and the summary lists the node with it under
+    population_nodes_with_a_flagged_conductance. It changes no sign, weight or unit. A flagged node that is among the
+    build's reactions and takes no conductance edge (its catalysts out of pore_genes, or a single-ion pore turned away
+    by the ion-matched test) stops the build: the flag says the population has a conductance, so a build that drops
+    the edge is refused rather than returned. None, the default, adds nothing. Built on 8 December 2026 for Nax
+    (amendment item 37a, "Amended 8 December 2026, later", option (b)). What the branch built from 8 December 2026 until
+    the reversal the same day, as history: a field of this class by which Nax's row ruled that its node took no
+    conductance edge (option (c)), removed with the reversal."""
     node_id: str
     catalysts: tuple[str, ...]
     why: str
     display_name: str | None = None
     pore_class: str | None = None
     ions_kept: tuple[str, ...] | None = None
+    conductance_flag: str | None = None
 
 
 @dataclass(frozen=True)
@@ -520,7 +537,8 @@ def resolve_reaction_catalysts_removed(reaction_catalysts_removed: dict[tuple[st
 def validate_reaction_splits(reaction_splits) -> dict[str, ReactionSplit]:
     """{reaction id: its split}, after the checks a split table can fail before any graph is read: one row per
     reaction, every population with catalysts, no node id used twice, a stated class that the permeability table
-    holds, an ion list that is not empty, and no Reactome reaction (ReactionSplit says why that split is not built)."""
+    holds, an ion list that is not empty, a conductance flag that is not empty, and no Reactome reaction (ReactionSplit
+    says why that split is not built)."""
     split_of_reaction: dict[str, ReactionSplit] = {}
     node_ids: set[str] = set()
     for split in reaction_splits:
@@ -543,6 +561,8 @@ def validate_reaction_splits(reaction_splits) -> dict[str, ReactionSplit]:
                 raise ValueError(f"{population.node_id}: {population.pore_class!r} is not a mixed-cation class")
             if population.ions_kept is not None and not population.ions_kept:
                 raise ValueError(f"{population.node_id}: ions_kept is empty; use None to keep every participant")
+            if population.conductance_flag is not None and not population.conductance_flag.strip():
+                raise ValueError(f"{population.node_id}: conductance_flag is empty; use None for no flag")
             node_ids.add(population.node_id)
         split_of_reaction[split.reaction_id] = split
     return split_of_reaction
@@ -601,9 +621,12 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     alone and ignored by the other three, so that a graph those builds made before is made again unchanged.
     reaction_splits: the ReactionSplit rows, each reaction split into one node per population (37a (ii) and (v)),
     each node taking the catalysts that assemble it; a curated or Human-GEM reaction only, a Reactome reaction being
-    refused (ReactionSplit says why). pore_test_carriers: {gene: why}, catalysts classed as carriers by their
-    functional description (37a (vi)), taken out of pore_genes and every set of pore_genes_by_ion so that no reaction
-    is a pore through them. reaction_catalysts_removed: {(gene, Reactome reaction node id): why}, a catalyst a
+    refused (ReactionSplit says why). A population node whose row sets PopulationNode.conductance_flag (since 8
+    December 2026, Nax) carries the flag in its conductance edge's evidence and is listed in the summary with it;
+    when such a node is among the build's reactions and takes no conductance edge, the build stops with a ValueError.
+    pore_test_carriers: {gene: why}, catalysts classed as carriers by their functional description (37a (vi)), taken
+    out of pore_genes and every set of pore_genes_by_ion so that no reaction is a pore through them.
+    reaction_catalysts_removed: {(gene, Reactome reaction node id): why}, a catalyst a
     reaction loses under 37a (v) where the repository names the reaction and not its catalyst entity; each row is
     resolved at import to the reaction's catalyst entity that holds the gene and applied as an entity_members_removed
     row, and refused when that entity takes part in any other reaction, because removing the member there would reach
@@ -835,6 +858,7 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     # empty under the other builds).
     population_splits: dict[str, list[str]] = {}
     stated_pore_class: dict[str, str] = {}
+    conductance_flag_of_node: dict[str, str] = {}  # PopulationNode.conductance_flag, by node
     curated_ids = {curated.reaction_id for curated in curated_reactions}
     split_curated: list[CuratedReaction] = []
     for curated in curated_reactions:
@@ -859,6 +883,8 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                 evidence=f"{curated.evidence}; population of {curated.reaction_id} (amendment item 37a): {population.why}"))
             if population.pore_class is not None:
                 stated_pore_class[population.node_id] = population.pore_class
+            if population.conductance_flag is not None:
+                conductance_flag_of_node[population.node_id] = population.conductance_flag
         population_splits[curated.reaction_id] = [population.node_id for population in split.populations]
     curated_reactions = split_curated
     curated_membrane_signs: dict[str, float] = {}
@@ -990,6 +1016,8 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                 human_gem_participants.pop(population.node_id, None)
             if population.pore_class is not None:
                 stated_pore_class[population.node_id] = population.pore_class
+            if population.conductance_flag is not None:
+                conductance_flag_of_node[population.node_id] = population.conductance_flag
         if not kept_by_a_population:
             deleted_nodes.add(reaction_id)
             human_gem_participants.pop(reaction_id, None)
@@ -1005,6 +1033,7 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     membrane_edges, pool_edges, gating_edges = defaultdict(int), 0, defaultdict(int)
     conductance_edges, pores_unclassified, carriers_excluded = defaultdict(int), [], []
     pores_assembling_several_classes, classes_beside_unclassed_pore_catalysts = [], []
+    population_nodes_with_a_flagged_conductance, flagged_nodes_with_an_edge = [], set()
     pores_reoriented, pores_unsettled = [], []
     human_gem_edges_turned: list[tuple[str, str, str]] = []  # input-table rows removed as written and added back turned
     # Construction (c) of decision 9.112, as corrected by decision 9.129 (iii), under pores_and_clamped_pools alone: a
@@ -1152,6 +1181,12 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
         # population over the reactions that are the same pore, by a curated same-pore table that is [P 1] and not
         # filled, so the units of one population on several reactions are not merged, and the shared unit of the
         # three nicotinic reactions with its calcium share (37a (iv)) is not built.
+        # **A population node whose split row flags its conductance** (PopulationNode.conductance_flag; since 8 December
+        # 2026 Nax's MAR_NAX_SODIUM alone, amendment item 37a, "Amended 8 December 2026, later", option (b)) takes the
+        # edge the rule below gives it, its sign, weight and unit unchanged, and the flag is added to the edge's
+        # evidence and listed in the summary; if the rule gives it no edge, the build stops after this loop. What the
+        # branch built from 8 December 2026 until the reversal the same day, as history: Nax's node was passed over here
+        # and took no driving_force edge (option (c)).
         if pores_tell_the_potential and moved and (catalyst_genes & pore_genes):
             assembled = {} if reaction_node in stated_pore_class else mixed_pore_classes_assembled(catalyst_genes)
             several_classes = len(assembled) > 1
@@ -1187,9 +1222,15 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                 if reaction_node in stated_pore_class:  # the flag 37a (v) asks for where a population's conductance is not its own
                     pore_evidence += ("; class stated by the population's split row, not assembled from its catalysts: its own "
                                       "conductance is not sourced and is flagged (amendment item 37a), and its weight waits on [P 1]")
+                if reaction_node in conductance_flag_of_node:  # the flag a split row states for its population's edge
+                    pore_evidence += f"; flagged by the population's split row: {conductance_flag_of_node[reaction_node]}"
                 if add_edge(reaction_node, MEMBRANE_POTENTIAL_NODE, "driving_force", pore_sign,
                             f"{pore_evidence} ({source})", pore_weight):
                     conductance_edges[pore_class or single_ion] += 1
+                    if reaction_node in conductance_flag_of_node:
+                        flagged_nodes_with_an_edge.add(reaction_node)
+                        population_nodes_with_a_flagged_conductance.append(
+                            f"{reaction_node} ({name_of_node.get(reaction_node)}): {conductance_flag_of_node[reaction_node]}")
                     # Construction (c) of decision 9.112 (see above the loop): ion by ion, so a mixed-cation pore
                     # turns round only the ions written against their flux. A pore the rule does not settle is
                     # recorded, left as written for now, and refused after the loop.
@@ -1234,6 +1275,23 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
         raise ValueError("pores_and_clamped_pools orients a pore's ions by sign(z_i (V_rest - E_i)) (decision 9.112 (c), "
                          "corrected by 9.129 (iii)), and the ruled text does not say how to orient these, so the build "
                          f"refuses rather than choosing a direction: {'; '.join(sorted(pores_unsettled))}")
+    # A population whose split row flags its conductance has a conductance by that row, so a build in which its node
+    # takes no driving_force edge into VM_c is refused rather than returned, as the checks at the top of this function
+    # refuse a build that would make no conductance edge without a word. Without this refusal Nax's node, which takes
+    # the sodium-only unit since the owner's reversal of 8 December 2026 (amendment item 37a, "Amended 8 December
+    # 2026, later"), would lose its edge silently if SCN7A left GO's pore set (the node is then listed nowhere in the
+    # summary) or its sodium set (listed only as turned away by the ion-matched test): the outcome the reversal
+    # withdrew. A flagged node that is not a reaction of this build (a Human-GEM population none of whose catalysts is
+    # brain-expressed, or a deleted node) takes no edge of any kind and is not refused.
+    flagged_without_an_edge = sorted(node for node in conductance_flag_of_node if node in reaction_records
+                                     and node not in deleted_nodes and node not in flagged_nodes_with_an_edge)
+    if flagged_without_an_edge:
+        raise ValueError(
+            "a population node whose split row flags its conductance took no conductance edge into VM_c: "
+            + "; ".join(f"{node} ({name_of_node.get(node)}), catalysed by {', '.join(sorted(reaction_records[node][1]))}, "
+                        f"flagged: {conductance_flag_of_node[node]}" for node in flagged_without_an_edge)
+            + ". Its catalysts must be in pore_genes and, for a pore of one ion, in that ion's set of pore_genes_by_ion "
+              "(decision 9.129 (2)); a flagged conductance is not dropped by the build")
 
     calcium_pool = neuronal_pool_id(ion_bases["Ca2+"], "c") if "Ca2+" in ion_bases else None
     release_reactions = {}
@@ -1296,6 +1354,8 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                # amendment item 37a's structure, built 4 December 2026 for pores_and_clamped_pools (empty otherwise)
                "pores_assembling_several_classes": sorted(pores_assembling_several_classes),
                "classes_assembled_beside_unclassed_pore_catalysts": sorted(classes_beside_unclassed_pore_catalysts),
+               # PopulationNode.conductance_flag, built 8 December 2026 (empty under the other builds)
+               "population_nodes_with_a_flagged_conductance": sorted(population_nodes_with_a_flagged_conductance),
                "population_splits": dict(sorted(population_splits.items())),
                "pore_test_carriers": carriers_named,
                "reaction_catalysts_removed": [f"{gene} -> {entity}: {why}" for (gene, entity), why in sorted(catalysts_removed_from_reactions.items())],

@@ -127,3 +127,86 @@ Against 37a as registered (the registration governs over the inventory):
   7d950678-d77c, 88631e83-33d4, 236f9823-56fb and a7538790-dcbd, and of passage mtp7zsmsxgy.37074, which
   `graph/membrane_potential.py` and `graph/reactome_import.py` changed. They are left to the session that started
   this build. Nothing is pushed.
+- 2026-12-08, step 6. Built option (c) of No. 69 of the owner's question sheet of 8 December 2026, which the owner
+  chose that day ("69 accepted suggestion of option c"), registered on `main` as the paragraph "Amended 8 December 2026:
+  Nax takes no conductance edge" of item 37a, on the record `docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md`
+  (both on `main` and not on this branch, which predates them). `MAR_NAX_SODIUM` keeps its own population and takes no
+  conductance edge, so neither a weight nor a counted unit, flagged as sourced, with no current at resting sodium
+  shown in any source read. The mechanism is `PopulationNode.no_conductance_edge` in
+  `mechanistic_pathway_learning/graph/reactome_import.py`: a row that sets it, with its reason and source, takes no
+  `driving_force` edge into `VM_c` and is listed under `population_nodes_without_a_conductance_edge` in the summary,
+  which `experiments/report_build_exclusions.py` reads; dropping the class alone would have built option (b), the
+  sodium-only unit wherever SCN7A passes the ion-matched test. The Nax row (`NAX_TAKES_NO_CONDUCTANCE_EDGE`) is the one row
+  that sets it. So the CHOICE of step 3 (Nax given the NALCN class by its row so that its weight stays as it was) and
+  step 4's "Nax adds one NALCN-class unit" stand above as what was built from 4 to 8 December 2026; the weight count
+  changes at `VM_c` under `pores_and_clamped_pools` are now: `MAR05433`'s one potassium unit becomes two,
+  `MAR06534`'s one chloride unit moves to its pore node and the carrier node takes none, and Nax adds none
+  (`MAR_SODIUM_LEAK` keeps its one NALCN-class unit). The node keeps its reaction's sodium chemistry (its substrate and
+  product edges to the sodium pools). Its display name is unchanged, No. 176 of the same sheet being unanswered.
+  Comments corrected under section 9 of the record: the split's row and the comments above it, the MAR01527 family
+  comment, the `MAR_SODIUM_LEAK` comment, the Nax comment of `graph/membrane_potential.py` and the Nax paragraph of
+  `docs/membrane_potential_constants.md`. The test that asserted the NALCN class is replaced
+  (`tests/test_item37a_structure.py`).
+- 2026-12-08, step 7. A review of step 6 (commit `7a6ea038`) found nothing blocking and four minor points, applied
+  here. The comment above `NAX_TAKES_NO_CONDUCTANCE_EDGE` gave the sodium-only pore of the record's section 7.2 as the
+  form the wild-type measurements support if an edge is ever built for Nax; the amendment follows the record's recheck
+  instead (Matsumoto et al.'s sequence, in which rubidium and caesium also pass and potassium was not tested, with the
+  mutant's non-selectivity standing against a sodium-only reading), and the comment now says that. A test now covers the ruling on a
+  Human-GEM population (set on `MAR05433_KIR6_1` by the test alone, no Human-GEM row setting it): the node loses its
+  `driving_force` edge into `VM_c` and nothing else, its `changes_ion_pool` edges kept. The registry's description of
+  this log no longer says that no weight waiting on `[P 1]` changed without naming step 6. Nothing built changes.
+- 2026-12-08, step 8. The owner reversed step 6 later the same day ("that's insane. can't have a sodium channel with no
+  membrane potential conductance"; and, to No. 69 put again, "Option (b) now"), registered on `main` as the paragraph
+  "Amended 8 December 2026, later: Nax takes the sodium-only conductance unit (option (b))" of item 37a. Built here:
+  `MAR_NAX_SODIUM`'s row states no class, so the build's rule gives the node the conductance edge of a pore permeable
+  to Na+ alone, `conductance_edge_for_a_pore("Na+", None)`: sign +1, weight 24.560 mV, one counted Na+ unit under 37a
+  (vii). That is the convention by which the build's other gated pores closed at rest (the Nav, NMDA and nicotinic
+  classes) carry edges (the record's section 7.3: "Nax would be a sodium pore gated by extracellular sodium (and, in
+  the Noda laboratory's line, by endothelin-3), carrying the sodium-only unit"). SCN7A matches no pattern of
+  `voltage_gating_sign`, so the node takes no `voltage_gates` edge. The edge's evidence and the summary
+  (`population_nodes_with_a_flagged_conductance`) carry the row's flag (`NAX_CONDUCTANCE_FLAG`, by the new field
+  `PopulationNode.conductance_flag`): the wild-type potassium permeability unsourced, the weight the counted unit of
+  37a (vii) waiting on `[P 1]`, and no edge gating the node, its gate (extracellular sodium; endothelin-3 in one
+  laboratory's line) not being in the graph. The option (c) mechanism of step 6 is removed, no population using it
+  after the reversal: `PopulationNode.no_conductance_edge`, its checks, its summary key and the key
+  `experiments/report_build_exclusions.py` read (that file is again as it was at step 5), and the tests that existed
+  only for it, step 7's Human-GEM test among them, which a test of the flag on a Human-GEM population replaces. The
+  comments step 6 wrote and step 7 corrected are rewritten, with what steps 6 and 7 built kept as dated history. The
+  weight count changes at `VM_c` under `pores_and_clamped_pools` are now: `MAR05433`'s one potassium unit becomes two,
+  `MAR06534`'s one chloride unit moves to its pore node and the carrier node takes none, and Nax adds one Na+ unit
+  beside `MAR_SODIUM_LEAK`'s one NALCN-class unit. Measured on scratch neuronal builds made on 8 December 2026 from the
+  scratch base graph of 6 December 2026 (commit `4fc91c9c`, Reactome release 98 exports of 4 December 2026), one per
+  code version: the units at `VM_c` number 58 (NALCN 3, Na+ 3) under `b78a239d`, 57 (NALCN 2, Na+ 3) under
+  `4c764622`, 58 (NALCN 2, Na+ 4) under this step, and 56 (NALCN 2, Na+ 3) with no split. Against `b78a239d` every node
+  is equal and every edge has the same ends and relation; the values change only on Nax's `driving_force` edge (sign +1
+  both, weight 19.194 to 24.560 mV, evidence) and on the evidence of Nax's substrate, product and catalysis edges,
+  which carry the row's why. The display name is unchanged (No. 176 unanswered). Engineering only, no source
+  interpreted.
+- 2026-12-08, step 9. A review of step 8 (commits `e2c66679` and `03cc9190`) found seven points, applied here; nothing
+  built changes but the evidence text of Nax's edges. Two corrections to step 8, which stands above as written: its
+  "its gate (extracellular sodium; endothelin-3 in one laboratory's line) not being in the graph" was wrong, since
+  extracellular sodium is a node of the graph, Nax's own substrate (`NEURON_MAM02519e`); what holds, in the amendment's
+  words, is that "nothing in the graph gates the edge, its gate (extracellular sodium, and endothelin-3 in one
+  laboratory's line) taking no gating edge to the node". And the heading step 8 quotes is the form this branch was
+  given; the paragraph as written (branch `nax-reversal-1208`, commit `3735c701`, read on 8 December 2026 and not yet
+  on `main`) is headed "Amended 8 December 2026, later: Nax takes the sodium-only conductance unit, option (b),
+  reversing the amendment above", so the code, the tests, the constants page and this log's registry description cite
+  it by its first words, "Amended 8 December 2026, later", as the comment of `graph/membrane_potential.py` on that
+  branch does. The flag (`NAX_CONDUCTANCE_FLAG`) now gives the amendment's three flags in its words where it has them:
+  "the sodium-only form is a choice and not a measurement, since no source read gives the potassium permeability of a
+  wild-type channel and the mutant's non-selectivity stands against a sodium-only reading"; the weight the counted
+  unit of 37a (vii), waiting on `[P 1]`; and the gate as above. Its opening says the unit is given "by the convention
+  under which the build's other gated pores closed at rest (the Nav, NMDA and nicotinic classes) carry conductance
+  edges", since "as the build treats its other gated pores closed at rest" could be read as those classes taking the
+  sodium-only unit, which they do not (Nav is a mixed class). The importer now stops a build in which a population
+  node whose row flags its conductance is among the build's reactions and takes no conductance edge: the review found
+  that with SCN7A out of GO's sodium set the build completed with Nax listed only as turned away by the ion-matched
+  test, and with SCN7A out of the pore set with Nax listed nowhere, option (c)'s outcome either way. Tests: both cases
+  stop the build, the same inputs with the row unflagged complete, the other builds refuse nothing; Nax's weight is
+  pinned to the constants page's 24.56 mV; and the edge of a pore of one ion is held to that ion's leak-conductance
+  term for Na+, K+ and Cl- (the review's mutation scaling `single_ion_pore_conductance_microsiemens_per_square_centimetre`'s
+  Na+ value by 1.1 had passed every test; it now fails two). A scratch build of this step on the inputs of step 8
+  completes: against step 8's build the nodes are equal, the 261,060 edges have the same ends, relations, signs and
+  weights, and only the evidence of Nax's four edges changes; the units at `VM_c` stay 58 (NALCN 2, Na+ 4). Not a
+  release graph. The comments that carried the old wording are corrected in the same commit. Engineering only, no
+  source interpreted.

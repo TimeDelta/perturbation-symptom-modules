@@ -448,20 +448,33 @@ def mixed_pore_weight_millivolts(permeability: dict[str, float]) -> float:
 # monovalent permeability ratio was read for wild-type GluD, so no class could carry a sourced value even if one were
 # wanted; GRID2 catalyses no reaction in v5 and GRID1 is not a node, so nothing built turns on it.
 #
-# Also recorded by that pass and deliberately not guarded, being a stated choice rather than an accident: SCN7A (Nax)
-# takes the NALCN class through the curated reaction MAR_SODIUM_LEAK it shares with NALCN. Until 8 December 2026 this
-# comment gave Noland et al. 2022 (PMC8931054), "non-selective among monovalent cations", as consistent with that; the
-# words are said of an engineered mutant, NaX-QTT, and the paper reports no current attributable to the wild-type
-# channel (docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, sections 1.1 and 1.2). Since 23 November
-# 2026 that choice is no longer the registered one: amendment item 37a (v) splits SCN7A out of MAR_SODIUM_LEAK as its
-# own population, a different pore from NALCN, with its conductance flagged. The amendment of 8 December 2026 gave
-# that population no conductance edge (sheet No. 69, option (c)); the owner reversed it the same day, and its
-# population takes the sodium-only conductance unit of a pore permeable to Na+ alone, with no pore class (option
-# (b): amendment item 37a, "Amended 8 December 2026, later"). The split is built under pores_and_clamped_pools alone
-# (POPULATION_SPLITS in experiments/build_neuronal_graph_variant.py): SCN7A catalyses its own node, MAR_NAX_SODIUM,
-# which matches no prefix below and so is GIVEN the NALCN class by the split's row, the weight it carried inside
-# MAR_SODIUM_LEAK, flagged in the edge's evidence and waiting on [P 1]; that row does not build option (b). Under the
-# other three builds MAR_SODIUM_LEAK is not split, and SCN7A takes the NALCN class as described here.
+# Also recorded by that pass, and not guarded then, being a stated choice rather than an accident: SCN7A (Nax) took the
+# NALCN class through the curated reaction MAR_SODIUM_LEAK it shares with NALCN, which the pass read as consistent with
+# Noland et al. 2022 (PMC8931054) finding the Nax construct "non-selective among monovalent cations". A Fable pass of
+# 8 December 2026 (docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, sections 1.1, 1.2 and 7.1) found that
+# sentence to be said of an engineered triple mutant, Nax-QTT, and the paper to report no current from the wild-type
+# channel, so it does not support the NALCN class for Nax. The choice stopped being the registered one on 23 November
+# 2026: amendment item 37a (v) splits SCN7A out of MAR_SODIUM_LEAK as its own population, a different pore from NALCN,
+# with its conductance flagged. The amendment of 8 December 2026 gave that population no conductance edge (sheet
+# No. 69, option (c)); the owner reversed it the same day (option (b): amendment item 37a, "Amended 8 December 2026,
+# later"). The split is built since 12 December 2026, under pores_and_clamped_pools alone, the one build that reads a
+# pore class (POPULATION_SPLITS in experiments/build_neuronal_graph_variant.py): SCN7A catalyses its own node,
+# MAR_NAX_SODIUM, which matches no prefix below and whose row states no class, so it takes the sodium-only unit of a
+# pore permeable to Na+ alone (conductance_edge_for_a_pore("Na+", None), from
+# single_ion_pore_conductance_microsiemens_per_square_centimetre), by the convention under which the build's other
+# gated pores closed at rest, the Nav, NMDA and nicotinic classes, carry conductance edges (the record's section 7.3:
+# "Nax would be a sodium pore gated by extracellular sodium (and, in the Noda laboratory's line, by endothelin-3),
+# carrying the sodium-only unit"). The row flags the edge (reactome_import.PopulationNode.conductance_flag), in the
+# amendment's words: "the sodium-only form is a choice and not a measurement, since no source read gives the potassium
+# permeability of a wild-type channel and the mutant's non-selectivity stands against a sodium-only reading"; the
+# weight is the counted unit of 37a (vii), waiting on [P 1]; and nothing in the graph gates the edge, its gate
+# (extracellular sodium, and endothelin-3 in one laboratory's line) taking no gating edge to the node. A build in which
+# the node takes no conductance edge stops (reactome_import.import_reactome_layer). What came before, as history: every
+# build before 12 December 2026 left MAR_SODIUM_LEAK whole, so SCN7A took the NALCN class through it; on the branch
+# that built the split, before it landed on main on 12 December 2026, the row GAVE the node the NALCN class from 4 to
+# 8 December 2026, the weight it carried inside MAR_SODIUM_LEAK, flagged and waiting on [P 1], and from 8 December 2026
+# until the reversal the same day ruled that the node took no conductance edge (option (c)), so it carried no weight
+# and no unit. Under the other three builds MAR_SODIUM_LEAK is not split and no pore class is read.
 NOT_MIXED_PORE_GENES: frozenset[str] = frozenset({"GRINA"})
 
 MIXED_PORE_GENE_PREFIXES: tuple[tuple[str, str], ...] = (
