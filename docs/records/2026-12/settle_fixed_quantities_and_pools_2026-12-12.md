@@ -35,7 +35,32 @@ file or identifier carries the other word it is named as it is.
 
 ## 0. The answers in brief
 
-(Written last; see the end of each section until this is filled.)
+(Written last, by the continuation of 12 December 2026. Each answer is a summary of its section and adds nothing to
+it; the options are in each section's last subsection, and nothing here is a ruling.)
+
+| Question | What physiology says, in one line | The departure it cites | Section |
+| --- | --- | --- | --- |
+| Q3, quantities fixed before the loop | Each of the four fixed quantities depends on a state the loop moves, by measured amounts: resting tone holds 9% to 19% of striatal D2 receptors and perturbations move tone by factors of up to 3.5; a state-dependent binder's occupancy about doubles per 5 mV; openable shares move 1.5% to 11% per mV; two groups of the study's compounds move a compartment's pH by about 0.2 | A1 (N5): narrowed for occupancy (close to exact where the occupancy is measured in vivo and the agonist does not move), confirmed and sized for the other three | 1 |
+| Q11, the membrane potential | A carrier's stoichiometric current is worth tenths of a millivolt on the one bound available; the uncoupled conductance of some carriers is the part that is not small; cross-ion terms are about a tenth of a pore's response; classes span at least -61 to -94 mV at rest; binding is single-site at pore blockers and not at ligand-gated channels, voltage gates or receptors with reserve | A8: sized and narrowed. B1: exact at `VM_c`; the single-site premise fails for three edge classes | 2 |
+| Q9, held nodes | The cell's energy, oxygen and redox sensors read currency pools through regulator edges that the graph holds and the rule cuts (585 on scratch graph H); the degree rule also holds three non-cofactors on H, tryptophan among them; the outside pools' steady-state sensitivity is zero for K+ by measurement, for Na+ by argument and unsourced for Cl- | A6: confirmed, split in three (substrate edges; regulator edges; nodes that are not cofactors) | 3 |
+| Q8, shared pools | A pool has a release share and a clearance share per class, held by different classes, and neither is near equal: astrocytes carry 0.8 to 0.9 of forebrain glutamate uptake and one neuron class all of a monoamine's release, against 1/19 each in the model; the shares differ by region | A5: confirmed and sized larger than the analysis's example (a carrier halved at a 0.9 share: +82% exact, +2.6% by the equal mean) | 4 |
+| Q7, class routing and the bottleneck | Opposite responses to one transmitter in two populations are measured (striatum, cortex), but both pairs sit inside one model class; a step's expression is neither a multiplier on the response nor one thing: a conjunction is a minimum, a chain enzyme a capacity with excess (hyperbolic), a receptor's number scales the slope and keeps the ceiling, a channel's or carrier's number is a share at its target. Series steps do not multiply | A4: confirmed for the mechanism, re-sized (the sign part falls to A12 on the present classes; the size part is live). O5: N(b x), not b N(x) | 5 |
+| Q20, slopes | There is no single range: single-site steps lie in (0, 1], cooperative ones reach their Hill coefficient (sourced to 3.4), cascades 4 to 5, an endocrine feedback edge 4 to 7, a pool against a saturable drain has no upper limit; system slopes run from 0 to above 1 and do not bound the edges | O3: a bound below one is confirmed not to be the physiology; where 9.167 sources an edge's constant the slope is already supplied and the gain can stay fixed at 1 | 6 |
+
+**Three findings that cut across the questions.**
+
+1. *Expression, shares and pools are one matter.* Sections 2, 4 and 5 arrive at the same form from three sides: a
+   class's expression belongs on the share an edge carries at its target in that class (a conductance share at
+   `VM_c`, a turnover share at a pool, a route's share at a convergence node), computed from expression and class
+   abundance, with no learned parameter. One positive number per node and class, and an equal mean over 19 copies,
+   are both stand-ins for it.
+2. *Most remedies read a state the loop already holds and add no parameter*: occupancy from the settled agonist,
+   openable share and state-dependent occupancy from the settled `VM_c`, ion state from the settled proton node,
+   regulator edges out of currency pools, the cross-ion matrix, sourced slopes with gains at 1. Each is an amendment
+   of a registered form, and several are among 9.168's typed operators.
+3. *What nothing read here supplies*, and a further pass would have to source: per-class abundance or membrane area;
+   per-class resting constants; current densities of the carriers; control coefficients of the graph's reactions; a
+   typical slope for regulatory edges in neurons; the settled rise of an agonist under its own antagonist in people.
 
 ## 1. Q3. Quantities fixed before the loop (departure A1, instance N5)
 
@@ -699,8 +724,8 @@ mean, and they have different remedies:
    on which of the pool's edges the change arrived through. The form that carries this is the one C18 names: the
    mean taken over fluxes (each class's `product_of` and `substrate_of` messages into the pool, each weighted by
    that class's share of that reaction's flux) and not over the classes' settled copies.
-3. **The share is already half-present in the graph.** A reaction's class weight says which classes run it (EAAT2's
-   reaction carries a high weight in `astrocyte`). What the weight lacks is the class's size: relative expression
+3. **The share is already half-present in the graph.** A reaction's class weight says which classes run it (a reaction
+   whose gene rule is `SLC1A2` takes its weight from that gene's class expression; the value was not read here). What the weight lacks is the class's size: relative expression
    times the class's abundance, or membrane area, in the tissue. That product is a computed quantity (expression
    from the atlas already used, abundance from a cell census), not a learned one.
 
@@ -724,3 +749,383 @@ mean, and they have different remedies:
   with edges from one class only would say how many pools the question even concerns.
 - **O-8d. Regions.** Leave to 9.136; record there that the pool shares are one of the quantities a regional pool
   would carry (dopamine in striatum against frontal cortex is the sourced case).
+
+## 5. Q7. Class routing and the bottleneck (departure A4, choice O5)
+
+**The question.** "Whether cell classes differ in the relative expression of opposing inputs enough to reverse a net
+response; whether an expression-limited step is a requirement (a minimum) or a capacity (a ceiling); whether each
+step's throughput scales with its expression."
+
+**What is decided, read from the code and the registration.** One adjacency serves every class; a class's weights
+enter as b(t) = "max over routes to t of min over nodes n on the route of w(n)", one positive number per node and
+class, which multiplies the settled state (as built) or sits "inside the loop" at a place not stated (37f (6)). The
+rule is the owner's of 13 October 2026 ("min along the path makes WAY more sense to me. do that so it aligns with the
+physiology"), chosen against a product along the path. A class weight is a gene's RNA expression in the class
+relative to the gene's top class; a reaction takes its gene rule's value (minimum over "and", maximum over "or"), a
+complex its limiting member (decision 4.2).
+
+### 5.1 Whether classes differ in opposing inputs enough to reverse a net response
+
+**Measured.**
+
+- *Striatum, one transmitter, two receptors, two cell populations, opposite responses.* "the differential effects
+  of dopamine on striatonigral and striatopallidal neurons are mediated by their specific expression of D1 and D2
+  dopamine receptor subtypes, respectively" (Gerfen et al. 1990, abstract); "dopamine D1 receptor signaling enhances
+  dendritic excitability and glutamatergic signaling in striatonigral MSNs, whereas D2 receptor signaling exerts the
+  opposite effect in striatopallidal MSNs" (Surmeier et al. 2007, review, abstract); and, by a third method,
+  translating-ribosome profiling, "two morphologically indistinguishable, intermixed subclasses of medium spiny
+  neurons display vastly different translational profiles" (Heiman et al. 2008, abstract).
+- *Cortex, one transmitter, two receptors, two projection classes.* Serotonin inhibited 84% of layer 5 pyramidal
+  neurons of mouse medial prefrontal cortex through the 5-HT1A receptor and excited 9% through the 5-HT2A receptor;
+  callosal neurons were excited or biphasic, and corticopontine neurons "were universally inhibited" (Avesar and
+  Gulledge 2012, abstract). One source; no second was read.
+- *A carrier's expression can set the sign with no opposing receptor at all.* The change of GABA-A responses "from
+  depolarizing to hyperpolarizing is coupled to a developmental induction of the expression of the neuronal
+  (Cl-)-extruding K+/Cl- co-transporter, KCC2", and cutting its expression "produces a marked positive shift in the
+  reversal potential of GABAA responses in functionally mature hippocampal pyramidal neurons" (Rivera et al. 1999,
+  abstract). This is between maturity states, not between adult classes; whether adult classes differ enough in
+  chloride carriers to reverse the response was not read.
+- *One gene's loss, different sizes in different classes, through parallel isoforms.* With one or no copy of the
+  gene for Nav1.1, "The sodium current density was, however, substantially reduced in inhibitory interneurons ...
+  but not in their excitatory pyramidal neurons" (Yu et al. 2006, abstract): the same seed runs through a route that
+  is the main one in one class and a minor one in another.
+
+**On graph H** (scratch build of 8 December 2026; not v5; read 12 December 2026) the striatal case is present as
+routes: dopamine `MAM01736e` `binds` `GENE:DRD1` and `GENE:DRD2`; `GENE:DRD1` `couples_primary` to `GENE:GNAS` and
+`GENE:GNAL`, `GENE:DRD2` to `GENE:GNAI3`, `GENE:GNAO1` and `GENE:GNAZ`; and `GENE:ADCY5` receives 7
+`g_alpha_regulates_effector` edges. The serotonin case likewise (`GENE:HTR1A` to the Gi and Go alpha subunits,
+`GENE:HTR2A` to `GENE:GNAQ` and `GENE:GNA14`). 4,619 of H's 36,896 nodes have in-edges of both signs, which bounds
+where a reversal could occur at all.
+
+**Inferred.**
+
+1. *Yes for the mechanism: the analysis's example S23 is the striatal case.* T is the cyclase (or cyclic AMP), X the
+   route through the D1 receptor and the stimulatory G protein, Y the route through the D2 receptor and the
+   inhibitory one. The decided form gives b (w_X - w_Y) with b positive and the w shared, so one sign for every class.
+2. *But both sourced reversals lie inside one of the model's classes.* The two kinds of medium spiny neuron are one
+   class, `medium_spiny_neuron` (HPA's "medium spiny neurons (msn)" and "msn-like neurons"), and the two layer 5
+   projection classes are both in `excitatory_neuron`. So for these two cases the departure is A12's (heterogeneity
+   inside a class) before it is A4's: a class-conditioned route could not separate populations the classes pool.
+3. *Between the model's 19 classes no reversal was read.* It is not excluded: it needs, for a node with in-edges of
+   both signs, the class weights of the opposing routes to cross between two classes. That is a count on the built
+   graph and its class weights, not a literature question, and it could not be taken here (no v5 graph; H carries no
+   per-class weights).
+
+### 5.2 Requirement or capacity, and whether throughput scales with expression
+
+The sources give a different answer for each kind of step, and none of them is a multiplier on the node's
+deviation.
+
+**Measured.**
+
+| Kind of step (graph form) | What the amount of protein does | Source and copy read |
+| --- | --- | --- |
+| Enzyme in a metabolic chain (`catalyzed_by`; a reaction's gene rule) | Flux responds to one enzyme by a sensitivity coefficient, and "the sum of all such coefficients equals unity", which "results in the individual coefficients being small"; "A reduction to 50% activity in the heterozygote ... is therefore not expected to be detectable in the phenotype". The assumption that one key enzyme controls a pathway's flux "is flawed". With one copy of the gene for tryptophan hydroxylase 2, brain serotonin "was reduced to a much lesser extent and the only brain region for which the difference reached significance was the RR with a 21.8% reduction" | Kacser and Burns 1981 (abstract); Fell and Thomas 1995 (abstract); Gutknecht et al. 2012 (full text, PubMed connector) |
+| Receptor (`binds` onto a receptor gene, then its coupling edges) | Number sets sensitivity before it sets the maximum. After irreversible loss of receptors to 0.37, 0.17 and 0.058 of the pool, the agonist's half-maximal dose moved 2.8, 4.8 and 11.3 fold while the maximal response was 100, 77 and 58%; "maximal and half-maximal responses were calculated to require occupancy of 30 and 3.8% of the total receptor pool". The operational model makes the efficacy term "the 'transducer ratio', tau", equal to "[R0]/KE", proportional to receptor number | Meller et al. 1987 (abstract; striatal dopamine autoreceptors, rat); Black and Leff 1983 (abstract) |
+| Channel (a pore reaction's conductance edge into `VM_c`) | Current density follows channel number where that isoform carries the current (interneurons, above) and does not where a parallel isoform carries it (pyramidal neurons) | Yu et al. 2006 (abstract) |
+| Carrier clearing a pool (`substrate_of` from an extracellular pool) | The capacity is far from used: at ambient glutamate "<0.1% of the glutamate transporter molecules are expected to be actively transporting", and mice with "a 59% decrease in EAAT2 protein" show no apparent abnormality while its complete loss gives "lethal spontaneous seizures". Yet the level it clears follows its amount: extracellular serotonin rose 3.4 and 2.5 fold (striatum, frontal cortex) with one copy of the serotonin carrier's gene | Zhou and Danbolt 2013 (full text); Tanaka et al. 1997 (abstract); Mathews et al. 2004 (abstract) |
+| RNA to protein to function (what a class weight is measured in) | "the cellular abundance of proteins is predominantly controlled at the level of translation" (cultured mammalian cells); and protein share is not functional share either: neuronal EAAT2 is about 10% of the protein and its deletion cut synaptosomal uptake capacity 40%, "greater than expected based on their relative protein expression" | Schwanhäusser et al. 2011 (abstract); Petr et al. 2015 (abstract) |
+
+**Inferred (block F7).**
+
+1. *Chain enzymes: a capacity with excess, hyperbolic, not proportional.* For a linear chain at steady state,
+   cutting one step to a fraction f of its activity leaves J'/J = 1 / (1 + C (1/f - 1)), C being that step's control
+   coefficient (derived here from flux = driving force over the sum of the steps' resistances; the coefficients sum
+   to one, as Kacser and Burns state). At f = 0.5 this is 0.91 for C = 0.1 and 0.99 for C = 0.01; the tryptophan
+   hydroxylase result (0.78 or more kept at f = 0.5) puts that step's C at 0.28 or less, taking the level as a proxy
+   for the flux. Throughput becomes proportional to expression only when f is well below C.
+2. *What the limiting-step rule gets right.* Against the product it replaced, it is exact where every step of a
+   chain is cut by the same fraction: all resistances rise together, and the flux falls by that fraction once, not
+   once per step (0.5 for two steps at 0.5, where a product gives 0.25; the owner's "five reactions each at 2 percent
+   of capacity pass about 2 percent of the flux" is this case). So the analysis's series example, which set 0.25 as
+   the physiological value "under a premise that needs a Fable pass", has the premise fail: series steps do not
+   multiply.
+3. *What it gets wrong, with sizes.* (a) A single low step is charged in full, as if its control coefficient were
+   one: at f = 0.02 the rule gives 0.02, the chain gives 0.17 at C = 0.1 and 0.67 at C = 0.01. Class weights of a
+   few per cent are common (a gene at a fiftieth of its top class), so this is the usual case and not the edge. (b)
+   Parallel routes add by their resting flux shares, sum of s f, where the rule takes the largest f: equal shares at
+   0.4 each give 0.4 by either (the analysis's 0.8 against 0.4 counted absolute capacities, not fractions of rest),
+   but a route holding 0.9 of the flux cut to 0.02 beside a 0.1 route left whole gives 0.12, where the rule gives 1.
+   (c) It cannot change a sign (5.1).
+4. *Receptors: number scales the slope and keeps the ceiling.* A hyperbolic transducer fitted to one of Meller's
+   numbers (half-maximal response at 3.8% occupancy, so tau = 24.3) predicts their other six: shifts of 2.5, 4.9 and
+   10.5 fold (measured 2.8, 4.8, 11.3) and maxima of 94, 84 and 61% (measured 100, 77, 58). The initial slope is
+   proportional to receptor number; the maximum barely moves until most receptors are gone. In the terms of choice
+   O5 that is N(b x), the multiplier before the bend, and not b N(x), which would cut the ceiling in proportion and,
+   as the analysis found, also moves the floor to -b.
+5. *The state is a fractional change from the class's own rest, and expression is not a multiplier on that.* A class
+   with a tenth of a receptor or an enzyme has a rest that already reflects it; its fractional response to a given
+   fractional input is not ten times smaller (for a saturable step it is, if anything, larger, being less
+   saturated). What is ten times smaller is that route's weight among the inputs of whatever it feeds: its share at
+   a convergence node (5.1), at `VM_c` (a conductance share) or at a shared pool (section 4). The two readings agree
+   at the ends, a weight of 0 (the route is absent in that class) and of 1, and differ between them. So the
+   physiological place of a class's expression is the share an edge carries at its target in that class, which is
+   also what lets a net sign differ between classes; S23's route-weighted answer, +0.60 and -0.60, is exactly the
+   share-normalised one.
+6. *A requirement exists too, and the code already has it where it belongs.* An obligate subunit or an "and" in a
+   gene rule is a conjunction, a minimum over members, taken on the raw expression before the relative weight
+   (decision 4.2; `evaluate_gene_rule`). No source was read here for it; it is the stoichiometry of a complex.
+
+**Not settled by anything read here.** Control coefficients for the graph's own reactions (none is sourced, so
+formula 1 cannot be built as it stands); whether adult neuron classes differ in chloride carriers enough to flip the
+GABA-A edge; how far a class's RNA share tracks its functional share for the study's targets (one counter-example
+read, Petr et al.); Fell 1992 and Heinrich and Rapoport 1974, the two standard accounts of control analysis beside
+Kacser and Burns, which have no abstract in either index and were not read.
+
+### 5.3 What it implies for A4 and O5
+
+*A4 is confirmed for the mechanism and re-sized.* Expression as one positive number per node cannot give the
+striatal or the cortical reversal; but those two sit inside single model classes, so on the present class list the
+live part of A4 is the size error (items 3 and 5 above), and the sign part waits on a count on v5 or on a finer class
+list. *The premise the analysis flagged is answered:* throughput does not scale with expression step by step along a
+series chain (the product was rightly dropped); it does scale for a receptor's sensitivity, a channel's conductance
+and a carrier's rate constant, each of which acts as a share at its target. *For O5:* of the two placements of a
+multiplier, N(b x) matches the receptor measurement and keeps the floor; b N(x) matches none of the step kinds read.
+
+### 5.4 Options for the owner (Q7)
+
+- **O-7a. Where a class's expression enters.** (i) Keep one multiplier per node and class and state the limit. (ii)
+  Enter it as a per-class share on each edge: an in-edge's weight in class k is the shared weight times the source's
+  class weight, normalised over the target's in-edges of that relation in that class. This is computed from the
+  expression table already used and adds no learned parameter; it gives S23's signs and the conductance and pool
+  shares of sections 2 and 4 in one rule; it is an amendment of the class-weight rule, and under 9.168 it is the
+  place a typed operator would read expression. (iii) As (ii) only at nodes with in-edges of both signs (4,619 on
+  H), where a sign can turn.
+- **O-7b. The minimum.** Keep the minimum where the physiology is a conjunction ("and" rules, complexes: as ruled
+  in decision 4.2), and keep it along a series chain in preference to a product (ruled 13 October 2026; the sources
+  read here agree with that choice). State as a limit that it charges a single low step in full; the correction
+  needs control coefficients nobody has sourced, so no build is proposed for it.
+- **O-7c. Parallel routes.** (i) Keep the maximum over routes. (ii) Where routes are parallel reactions with gene
+  rules joined by "or", or parallel pores into `VM_c`, use the share-weighted sum that O-7a (ii) already gives. The
+  size of the difference is item 3 (b).
+- **O-7d. The place of the multiplier, if one stays (O5).** N(b x), before the bend: keeps the floor at -1 and the
+  sourced ceiling, and is what receptor number does. Not b N(x).
+- **O-7e. Sub-populations inside a class.** The two sourced reversals need `medium_spiny_neuron` split by pathway
+  and `excitatory_neuron` split by projection to be representable. Either record them under A12 as a stated limit,
+  or ask whether the atlas's clusters separate the two kinds of medium spiny neuron (a question for the class list
+  of item 37b and decision 9.155, not ruled here).
+- **O-7f. A count on v5.** For every node with in-edges of both signs, the number of class pairs between which the
+  expression-weighted balance of its positive and negative in-routes changes sign. Engineering once v5 and its class
+  weights exist; it says how much of A4's sign part is live on the present classes.
+
+## 6. Q20. Slopes (choice O3)
+
+**The question.** "The physiological range of steady-state slopes, to supply 37g's bound."
+
+**What the bound is for, read from the registration.** 37f (5) removes the 0.9 clamp on the relation gains; 37g says
+"A learned parameter is clamped to whatever bound its own evidence supplies, and one with no bound of any kind stays
+fixed", the clamp "enforced by a bounded transform". As built a gain is a maximum times tanh or sigmoid, so below one
+in magnitude if only the 0.9 goes; the analysis's O3 asks what range physiology supports. Since then 9.167 has ruled
+saturation onto the edge with its constant sourced (K and S0), and 9.170 has ruled when an edge parameter may be
+learned (a sourced bound is its first condition).
+
+**What a slope is here.** The encoder's state is a fractional change from rest, so an edge's slope at rest is the
+log-log slope of its target on its source with the target's other inputs held: an elasticity. A system's slope
+(what a whole loop does to a perturbation) is a different quantity, made by the loop from the edges' slopes. A
+relation gain multiplies edges, so the range it needs is the first kind; the second is reported to show what the
+loop must be able to produce. Block F8 holds the arithmetic.
+
+### 6.1 Edge slopes, by mechanism
+
+| Mechanism (relation types it appears as) | Slope at rest | Basis and copy read |
+| --- | --- | --- |
+| One binding step: a substrate at an enzyme or a carrier, a ligand at a single-site receptor (`substrate_of`, `binds`) | 1 / (1 + S/K): between 0 and 1, never above. 0.99 at S/K = 0.01, 0.5 at 1, 0.09 at 10 | Derived (9.167's e). Sourced operating points: ambient glutamate at "0.1-0.2% of the reported K_m values" (slope 0.998; Zhou and Danbolt 2013, full text); oxygen at the prolyl hydroxylases, Km "slightly above its atmospheric concentration" (slope near 1; Hirsilä et al. 2003, abstract); tryptophan at its hydroxylase, where serotonin follows physiological changes of tryptophan (slope well above 0; Fernstrom and Wurtman 1971, abstract) |
+| Cooperative binding: agonist at a ligand-gated channel (`binds`, then the pore) | n / (1 + (S/K)^n): up to the Hill coefficient n at low occupancy, n/2 at half. Sourced n from 0.5 to 3.4, so slopes up to 3.4 | The repository's checked rows (`docs/records/2026-11/item37e_pass_check_2026-11-28.md`, rows 1 to 8, 37, 38: GABA-A 0.5 to 1.5, nicotinic α4β2 1.2, glycine 1.7 and 3.4, 5-HT3A 3.0), with the preparations and the disagreements recorded there |
+| Covalent-modification cascades (`activates`, `inhibits` between signalling proteins) | Up to 4 to 5 measured in one system; no upper limit in theory near saturation | "as steep as that of a cooperative enzyme with a Hill coefficient of 4-5" (Huang and Ferrell 1996, abstract; oocyte extracts); modifying enzymes outside first-order kinetics give "much larger percentage changes ... equivalent to that of allosteric proteins with high Hill coefficients" (Goldbeter and Koshland 1981, abstract; theory); such responses "are commonplace in cell signaling" (Ferrell and Ha 2014, review, abstract) |
+| Enzyme or channel amount onto its own rate (`catalyzed_by`; a pore's conductance) | Exactly 1 for the step alone | Rate proportional to catalyst at fixed substrate (definition); current density follows channel number (Yu et al. 2006, abstract) |
+| A pool set against a saturable consumer (`product_of` into a pool that a near-saturated step drains) | 1 / (1 - ρ), ρ the consumer's saturation: 1.25, 2, 10 at 0.2, 0.5, 0.9; no upper limit | Derived (the analysis's open-choices check). A measured instance above one in size: extracellular serotonin against the amount of its carrier, -1.3 (frontal cortex) and -1.75 (striatum) at one gene copy (Mathews et al. 2004, abstract; adaptation included) |
+| Voltage onto a gated population (`voltage_gates` from `VM_c`) | Availability of Nav1.6 at rest: -3.3% per mV. Activation: +17% per mV at a 6 mV slope factor; +45% per mV at the limiting slope of 12 charges | Midpoint and slope from the repository's checked rows (section 1.3); "a minimum of 12 charges must function in the activation gating" (Hirschberg et al. 1995, abstract; skeletal muscle channel in oocytes, so recorded as an oocyte value under the uniform-method rule) |
+| A hormone onto the release of its trophic hormone (a negative regulatory edge of an endocrine axis) | -4.4 to -6.8 across the normal range | "log TSH = 2.56 - 0.022 FT4I" at steady state, normal TSH 0.39 to 4.6 mU/L (Spencer et al. 1990, abstract; the logarithm taken as base 10, an assumption); a later analysis of 3,223 and 6,605 patients finds "the correlation's gradient varies with thyroid function" (Hoermann et al. 2010, abstract), so the slope is not one number |
+| Ion pools and pores onto `VM_c` | Below 1 by construction: conductance shares that sum to one | 9.112's row; section 2 |
+
+**In state units the voltage rows are owed.** 37f leaves "the two-sided bound on `VM_c` in state units" to be computed
+"once item 37 is built". If the unit were the fractional change of a 72.6 mV rest, the three voltage slopes would be
+about 2.4, 12 and 33 in size (block F8, marked conditional); they are given per mV until the unit exists.
+
+### 6.2 System slopes: what loops do to the edge slopes
+
+**Measured.**
+
+- *Far below one, by distributed control.* A flux's sensitivity to one enzyme is small because the coefficients sum
+  to one (Kacser and Burns 1981); tryptophan hydroxylase 2 at half leaves the level at 0.78 or more (Gutknecht et
+  al. 2012): a system slope of 0.28 or less on an edge whose own slope is 1.
+- *Far below one, by feedback.* Without the dopamine carrier the lifetime of extracellular dopamine is 300 times
+  longer and the level 5 times higher (Jones et al. 1998): a log-log slope of 0.28, where an open pool would give 1.
+- *Zero.* Perfect adaptation, where it holds, is a system slope of exactly zero; which nodes have it is Q18's and
+  the integrator passes' matter and is not repeated here.
+- *Above one.* The endocrine edge above (4 to 7) sits inside a negative loop and is the loop's forward gain, not its
+  closed-loop slope; the serotonin level's slope on its carrier (1.3 to 1.75) is a closed-loop value above one.
+
+**Inferred.** A negative loop of gain L divides an edge's slope by 1 + L; a positive loop of gain L below one
+multiplies it by 1 / (1 - L), which has no upper limit as L nears one, and at L of one or more the loop has no steady
+state without a ceiling (B7). So the system slopes physiology shows, from 0 through about 0.3 to above 1, do not
+bound the edge slopes; and edge slopes of 3 to 7 are physiological on edges that sit inside negative loops.
+
+### 6.3 What it implies for O3 and 37g
+
+1. *A bound below one is not the physiology.* Sourced edge slopes above one in size: 3.0 and 3.4 at ligand-gated
+   channels, 4 to 5 through a kinase cascade, 4.4 to 6.8 on an endocrine feedback edge. So the transform as built
+   (tanh or sigmoid with no factor) excludes measured values as well as the exact one B3 needs. *O3's finding is
+   confirmed.*
+2. *There is no one physiological range of slopes to hand to 37g.* The range is set by the mechanism, and inside
+   a mechanism by the operating point (S/K). Single-site steps are in (0, 1]; cooperative ones in (0, n] with n
+   sourced per receptor; catalyst onto rate is 1; a pool against a saturable consumer has no upper limit.
+3. *Where 9.167's plan sources the edge's constant, the slope is already supplied, and the gain has nothing left to
+   stand for.* The slope at rest of a Michaelis-Menten edge is its e, fixed by K and S0; of a Hill edge, by n, K and
+   S0 (37e's rows); of a `voltage_gates` edge, by the sourced Boltzmann curve. On those edges a relation gain other
+   than 1 would rescale a sourced slope, so 37g's "stays fixed", read with the gain at 1, is also the closest to
+   physiology there.
+4. *Slopes above one at pools come from the balance, not from a gain.* 1 / (1 - ρ) is what a pool does when its
+   drain saturates; with the drain's saturation on its own `substrate_of` edge (9.167) and a balance at the pool
+   (one of 9.168's typed operators) it arises in the loop. A gain bound has no need to reach it.
+5. *What is left for a bound is the relation types with no sourced edge map*: the regulatory edges (`activates`,
+   `inhibits`, `regulates_transcription_of`, the coupling relations). For these the sources read give an upper
+   figure of about 5 from one experimental system, and nothing for a typical value.
+6. *A bound on gains is not what keeps loops stable.* Negative-loop forward slopes of 4 to 7 are physiological, so
+   a range chosen to make the round a contraction would exclude them; that is the reason 9.157 builds a root-finder.
+   Positive loops are held by ceilings and by 37f's "Only stable roots enter a prediction", not by the gain range.
+
+**Not settled by anything read here.** A typical (not maximal) slope for regulatory edges in neurons; any slope
+for `regulates_transcription_of`; whether the cascade steepness measured in oocyte extracts holds in neurons (one
+system read; a second source in a neuronal preparation is owed); the unit of `VM_c`.
+
+### 6.4 Options for the owner (Q20)
+
+- **O-20a. Gains on edges whose map is sourced** (9.167's plan; 37e's Hill and Boltzmann rows). (i) Fixed at 1, the
+  slope being the sourced one. (ii) Learned inside the spread of the edge's own sources (two sourced K values give a
+  bound), and only where 9.170's criterion admits the edge. (i) is 37g read literally and adds nothing learned.
+- **O-20b. Gains of relation types with no sourced map.** (i) Fixed at their starting value (37g: no bound, so
+  fixed). (ii) A bounded transform on (0, m) with m per mechanism: 1 for single-site binding, the largest sourced
+  Hill coefficient for ligand-gated channels (3.4), 5 for regulatory edges through cascades, the last a soft bound
+  in 37g's sense since it comes from one non-neuronal system. (iii) One range (0, 5) for every such type. Whichever
+  is taken, the range has to include 1 (B3) and the sign stays the relation's.
+- **O-20c. Record what the bound is not for.** Stability of positive loops rests on ceilings and the stable-root
+  rule; the gain range is set by evidence about slopes alone.
+- **O-20d. Voltage.** Hold the `voltage_gates` slopes as the sourced curves per population (no gain), and convert
+  the per-mV figures of 6.1 when `VM_c`'s unit is built.
+- **O-20e. Second sources owed** before any of the figures above 1 is registered as a bound: the cascade steepness
+  in a neuronal preparation; the endocrine slope from a second cohort (Hoermann et al. already say it varies with
+  state).
+
+## 7. Limits of this record
+
+- **Two passes.** Sections 1 to 3 are the first pass's; a reply of its was stopped by a safety classifier and it
+  returned at once, as its brief required. Sections 4 to 8 and section 0 are the continuation's. Nothing of the
+  first pass was lost: its log, record, script and pages were on disk.
+- **Abstracts.** Every source is an abstract unless the works table says full text. Three full texts were read:
+  Gutknecht et al. 2012 and Zhou and Danbolt 2013 (PubMed connector) and Herculano-Houzel 2009 (Europe PMC XML).
+  Sentences that came inline through the connector and are not saved pages are in
+  `SETTLE-FIXED_pages/pubmed_connector_inline_quotes.txt`, to be re-read against the sources by the check.
+- **Not read, with the routes tried.** Fell 1992 (no abstract in PubMed or Europe PMC; PMC sent no full text);
+  Heinrich and Rapoport 1974 (no abstract in Europe PMC); the full text of Jones et al. 1998 (Europe PMC 500 on
+  seven requests at 19:52 to 19:57 UTC, which is a busy service and not a refusal; then the PubMed connector, which
+  had no full text); the full text of Dreyfus et al. 2010 (first pass).
+- **Single-source figures.** The 4 to 5 cascade steepness (one system, oocyte extracts); the endocrine slope (one
+  cohort, and a second source says the gradient varies); the serotonin reversal across layer 5 projection classes;
+  the receptor-reserve numbers (one tissue and receptor); each class share in section 4 that rests on one row.
+- **Method flags under the uniform-method rule.** Microdialysis values are compared only within one transmitter
+  (before against after, or genotype against genotype), never across transmitters. Hirschberg et al. 1995 is an
+  oocyte value. Most measurements are in rat or mouse; the human ones are Abi-Dargham et al. 2000, Nishizawa et al.
+  1997, Spencer et al. 1990, Hoermann et al. 2010 and the cell counts.
+- **The graph.** No v5 graph exists. Counts are from scratch graph H (8 December 2026 build, counted 12 December
+  2026) and are history for any later graph; H carries no per-class weights, so nothing about a class's weight at a
+  given node was measured. The class list (19 pooled classes) is read from the code of this worktree.
+- **Arithmetic.** Blocks F1 to F5 (`..._checks.py`) and F6 to F8 (`..._checks_rest.py`); every input is marked
+  SOURCED, TEST, ASSUMPTION or CONDITIONAL in the scripts. The formula J'/J = 1 / (1 + C (1/f - 1)) is derived here
+  for a linear chain and is not quoted from a source.
+- **Two figures of the analysis are corrected by section 5.2, as a finding and not an edit of that record**: its
+  series example (0.25 as the physiological value for two steps at 0.5, stated there under a premise marked for this
+  pass) and its parallel example (0.8 for two routes at 0.4, which counts absolute capacities).
+- **Not done here, by the Models rule.** Licence verification and `docs/references.bib` entries (Opus); the works
+  table below is for them.
+
+## 8. Works relied on
+
+A is the first pass's folder `<scratchpad>/fable_queue_1212/SETTLE-FIXED_pages/`, B the continuation's
+`<scratchpad>/fable_queue_1212/SETTLE-FIXED-REST_pages/`; a 16-character name is the start of the saved page's
+SHA-256 and of its file name (each has a `.json` beside it with address, time and full SHA-256; the first pass's
+index is `SETTLE-FIXED_tools/epmc_manifest.tsv`). The last column is a mechanical index (surname followed by the
+year), so a work cited without its year in a sentence can be missed. Works marked "not cited in the text" were read
+and are not relied on.
+
+| Work | Journal | PMID | PMCID | DOI | Copy read (A = `SETTLE-FIXED_pages/`, B = `SETTLE-FIXED-REST_pages/`) | Sections |
+| --- | --- | --- | --- | --- | --- | --- |
+| Abi-Dargham 2000 | Proc Natl Acad Sci U S A | 10884434 | PMC16677 | 10.1073/pnas.97.14.8104 | abstract; Europe PMC record, A:bcdc500e1b21efff | 1 |
+| Attwell 2001 | J Cereb Blood Flow Metab | 11598490 |  | 10.1097/00004647-200110000-00001 | abstract; PubMed connector, inline, not saved (first pass, step 15) | 2 |
+| Avesar 2012 | Front Neural Circuits | 22454619 | PMC3308333 | 10.3389/fncir.2012.00012 | abstract; Europe PMC record, A:6648e95f0510a168 | 5 |
+| Baganz 2008 | Proc Natl Acad Sci U S A | 19033200 | PMC2596260 | 10.1073/pnas.0800466105 | abstract; Europe PMC record, B:56bd70994e75536b | 4 |
+| Black 1983 | Proc R Soc Lond B Biol Sci | 6141562 |  | 10.1098/rspb.1983.0093 | abstract; Europe PMC record, B:56beb26363f2a5cc | 5 |
+| Cantó 2015 | Cell Metab | 26118927 | PMC4487780 | 10.1016/j.cmet.2015.05.023 | abstract; Europe PMC record, A:c115553015b40ac4 | 3 |
+| Chen 2000 | Science | 10915626 |  | 10.1126/science.289.5479.625 | abstract; Europe PMC record, A:50ed00de71610bb2; PubMed connector, A:batch1 | 3 |
+| Chesler 2003 | Physiol Rev | 14506304 |  | 10.1152/physrev.00010.2003 | abstract; PubMed connector, A:batch2 | 1 |
+| Colquhoun 1998 | Br J Pharmacol | 9846630 | PMC1565672 | 10.1038/sj.bjp.0702164 | abstract; PubMed connector, A:batch2 | not cited in the text |
+| Danbolt 2001 | Prog Neurobiol | 11369436 |  | 10.1016/s0301-0082(00)00067-8 | abstract; PubMed connector, A:batch2 | not cited in the text |
+| Daws 2009 | Pharmacol Ther | 19022290 | PMC2739988 | 10.1016/j.pharmthera.2008.10.004 | abstract; Europe PMC record, A:03d098ef11f075a5; PubMed connector, A:batch2 | 4 |
+| Dreyfus 2010 | J Neurosci | 20053892 | PMC2880440 | 10.1523/jneurosci.4305-09.2010 | abstract; Europe PMC record, A:3c2bea93fdadee0a; PubMed connector, A:batch1 | 1, 2 |
+| Du 2008 | Proc Natl Acad Sci U S A | 18443293 | PMC2359810 | 10.1073/pnas.0710766105 | abstract; Europe PMC record, A:6d4913cdd3d5447e; PubMed connector, A:batch2 | not cited in the text |
+| Fell 1992 | Biochem J | 1530563 | PMC1132899 | 10.1042/bj2860313 | NOT READ: no abstract in either index, PMC sent no full text; Europe PMC record, A:3f05837bc92465b5; PubMed connector, A:batch2 | 5 |
+| Fell 1995 | Biochem J | 7575476 | PMC1136115 | 10.1042/bj3110035 | abstract; Europe PMC record, B:42e8c3ba1def9965 | 5 |
+| Fernstrom 1971 | Science | 5581909 |  | 10.1126/science.173.3992.149 | abstract; Europe PMC record, A:a65d453de09d3d0d; PubMed connector, A:batch1 | 3, 6 |
+| Ferrell 2014 | Trends Biochem Sci | 25240485 | PMC4214216 | 10.1016/j.tibs.2014.08.003 | abstract; Europe PMC record, B:d4daa6456ebdc345 | 6 |
+| Fritze 2017 | J Neurochem | 28653748 |  | 10.1111/jnc.14114 | abstract; Europe PMC record, A:9de74fb6c12a379b; PubMed connector, A:batch1 | 1 |
+| Gerfen 1990 | Science | 2147780 |  | 10.1126/science.2147780 | abstract; Europe PMC record, A:dfeb1ab9c9b6009e; PubMed connector, A:batch2 | 5 |
+| Goldbeter 1981 | Proc Natl Acad Sci U S A | 6947258 | PMC349147 | 10.1073/pnas.78.11.6840 | abstract; Europe PMC record, A:2c46241de0ba0caf; PubMed connector, A:batch2 | 6 |
+| Gowans 2013 | Cell Metab | 24093679 | PMC3791399 | 10.1016/j.cmet.2013.08.019 | abstract; Europe PMC record, A:0b91c839695ba391; PubMed connector, A:batch1 | 3 |
+| Gu 2017 | Science | 29123071 | PMC5747364 | 10.1126/science.aao3265 | abstract; Europe PMC record, A:136748272e0fae52; PubMed connector, A:batch1 | 3 |
+| Gutknecht 2012 | PLoS One | 22912815 | PMC3422228 | 10.1371/journal.pone.0043157 | full text, PubMed connector (A:pubmed_connector_fulltext_PMC3422228.json); Europe PMC record, A:b4ad55e6db0f5403; PubMed connector, A:batch2 | 5, 6 |
+| Hardie 2012 | Nat Rev Mol Cell Biol | 22436748 | PMC5726489 | 10.1038/nrm3311 | abstract; Europe PMC record, A:c72ba1e2c295f030; PubMed connector, A:batch1 | 3 |
+| Harris 2012 | Neuron | 22958818 |  | 10.1016/j.neuron.2012.08.019 | abstract; PubMed connector, inline, not saved (first pass, step 15) | not cited in the text |
+| Heiman 2008 | Cell | 19013281 | PMC2696821 | 10.1016/j.cell.2008.10.028 | abstract; Europe PMC record, B:122284e5340fb41b | 5 |
+| Heinrich 1974 | Eur J Biochem | 4830198 |  | 10.1111/j.1432-1033.1974.tb03318.x | NOT READ: no abstract in Europe PMC; Europe PMC record, B:c73ba4ee0a46118e | 5 |
+| Herculano-Houzel 2009 | Front Hum Neurosci | 19915731 | PMC2776484 | 10.3389/neuro.09.031.2009 | full text XML, Europe PMC (B:979b66a4c1177578); Europe PMC record, B:c7ab50639473cf8b | 4 |
+| Hirschberg 1995 | J Gen Physiol | 8786350 | PMC2229305 | 10.1085/jgp.106.6.1053 | abstract; Europe PMC record, A:8a305c30444eaebe; PubMed connector, A:batch2 | 2, 6 |
+| Hirsilä 2003 | J Biol Chem | 12788921 |  | 10.1074/jbc.m304982200 | abstract; Europe PMC record, A:654a7d46d681e149; PubMed connector, A:batch1 | 3, 6 |
+| Hoermann 2010 | Eur J Endocrinol | 20299491 |  | 10.1530/eje-10-0106 | abstract; Europe PMC record, A:1724daa6b2a96c79 | 6 |
+| Huang 1996 | Proc Natl Acad Sci U S A | 8816754 | PMC38339 | 10.1073/pnas.93.19.10078 | abstract; Europe PMC record, A:2a066b2cda4dab5c; PubMed connector, A:batch2 | 6 |
+| Ingram 2002 | Nat Neurosci | 12352983 |  | 10.1038/nn920 | abstract; PubMed connector, A:batch1 | 2 |
+| Jones 1998 | Proc Natl Acad Sci U S A | 9520487 | PMC19957 | 10.1073/pnas.95.7.4029 | abstract; Europe PMC record, A:e9fe788839ac4669; PubMed connector, A:batch2 | 1, 4, 6 |
+| Kacser 1981 | Genetics | 7297851 | PMC1214416 | 10.1093/genetics/97.3-4.639 | abstract; Europe PMC record, A:393acae6914f8d59; PubMed connector, A:batch2 | 5, 6 |
+| Kay 2017 | Front Cell Dev Biol | 28534026 | PMC5420573 | 10.3389/fcell.2017.00041 | abstract; PubMed connector, A:batch2 | 2 |
+| Kazmi 2013 | Drug Metab Dispos | 23378628 | PMC3608459 | 10.1124/dmd.112.050054 | abstract; Europe PMC record, A:6878c3d4e261a33e | 1 |
+| Kersanté 2013 | J Physiol | 23381899 | PMC3678035 | 10.1113/jphysiol.2012.246298 | abstract; Europe PMC record, B:a12e19b257fc4b6d | 4 |
+| Kuo 1994 | Mol Pharmacol | 7969051 |  | 10.1016/s0026-895x(25)09804-9 | abstract; Europe PMC record, A:718ef5da3ef3ebeb | 1 |
+| Kuo 1997 | Mol Pharmacol | 9187275 |  | 10.1124/mol.51.6.1077 | abstract; Europe PMC record, A:1f9683dd410d804e | 1, 2 |
+| Kuo 1997 | Br J Pharmacol | 9249262 | PMC1564785 | 10.1038/sj.bjp.0701221 | abstract; Europe PMC record, A:bbc072821bf8c84a | 1, 2 |
+| Larsen 2014 | Glia | 24482245 | PMC4302754 | 10.1002/glia.22629 | abstract; Europe PMC record, A:0bd81ddc61ffe3b7 | 3, 4 |
+| Laruelle 2000 | J Cereb Blood Flow Metab | 10724107 |  | 10.1097/00004647-200003000-00001 | abstract; Europe PMC record, A:74b9ba3e3da82119 | 1 |
+| Leniger 2002 | Epilepsia | 12027906 |  | 10.1046/j.1528-1157.2002.32601.x | abstract; Europe PMC record, A:0791c0b4faf6702d | 1 |
+| Leniger 2004 | Br J Pharmacol | 15197104 | PMC1575064 | 10.1038/sj.bjp.0705850 | abstract; Europe PMC record, A:6c49d396fed31f4f | 1 |
+| Mathews 2004 | J Neurosci Methods | 15589347 |  | 10.1016/j.jneumeth.2004.05.017 | abstract; Europe PMC record, B:5d2260c656a954ce | 4, 5, 6 |
+| McKinney 2005 | J Neurochem | 15663479 |  | 10.1111/j.1471-4159.2004.02850.x | abstract; Europe PMC record, A:69576ed1e3cb711f; PubMed connector, A:batch1 | not cited in the text |
+| Meller 1987 | Mol Pharmacol | 2885734 |  | 10.1016/s0026-895x(25)10474-4 | abstract; Europe PMC record, A:fc880f1c983dbf17 | 2, 5 |
+| Mirza 2009 | Br J Clin Pharmacol | 19916989 | PMC2791971 | 10.1111/j.1365-2125.2009.03521.x | abstract; Europe PMC record, A:88cd05e4eceb62e5; PubMed connector, A:batch1 | 1 |
+| Moghaddam 1990 | J Neurochem | 1969939 |  | 10.1111/j.1471-4159.1990.tb01230.x | abstract; Europe PMC record, A:80081a75328677f7; PubMed connector, A:batch1 | 1 |
+| Morón 2002 | J Neurosci | 11784783 | PMC6758674 | 10.1523/jneurosci.22-02-00389.2002 | abstract; Europe PMC record, A:0a86cac96bedf619; PubMed connector, A:batch1 | 4 |
+| Nichols 2006 | Nature | 16554807 |  | 10.1038/nature04711 | abstract; Europe PMC record, A:d65eacde330df361; PubMed connector, A:batch1 | 3 |
+| Nishizawa 1997 | Proc Natl Acad Sci U S A | 9144233 | PMC24674 | 10.1073/pnas.94.10.5308 | abstract; Europe PMC record, A:65fd4bc2e489e6c5 | 3 |
+| Ohkuma 1978 | Proc Natl Acad Sci U S A | 28524 | PMC392768 | 10.1073/pnas.75.7.3327 | abstract; Europe PMC record, A:34b637a17f50c414; PubMed connector, A:batch2 | 1 |
+| Perez-Reyes 2003 | Physiol Rev | 12506128 |  | 10.1152/physrev.00018.2002 | abstract holds no number; not relied on; Europe PMC record, A:9ee6777eba2cd9d2 | not cited in the text |
+| Petr 2015 | J Neurosci | 25834045 | PMC4380995 | 10.1523/jneurosci.4255-14.2015 | abstract; Europe PMC record, A:da059a3e109725d6; PubMed connector, A:batch1 | 4, 5 |
+| Pissadaki 2013 | Front Comput Neurosci | 23515615 | PMC3600574 | 10.3389/fncom.2013.00013 | returned by a query of the first pass; not used; Europe PMC record, A:10cd5f76c893ee17 | not cited in the text |
+| Rivera 1999 | Nature | 9930699 |  | 10.1038/16697 | abstract; Europe PMC record, A:fa03c1f5d17bc428; PubMed connector, A:batch2 | 2, 5 |
+| Schwanhäusser 2011 | Nature | 21593866 |  | 10.1038/nature10098 | abstract; Europe PMC record, B:4f533cb2c937a98c | 5 |
+| Schwanhäusser 2013 | Nature | 23407496 |  | 10.1038/nature11848 | corrigendum returned by the first title query; not used; Europe PMC record, B:c4243366256b060d | not cited in the text |
+| Sibson 1998 | Proc Natl Acad Sci U S A | 9419373 | PMC18211 | 10.1073/pnas.95.1.316 | abstract; Europe PMC record, B:d9b0ab456bb421fe | 4 |
+| Spencer 1990 | J Clin Endocrinol Metab | 2105333 |  | 10.1210/jcem-70-2-453 | abstract; Europe PMC record, B:ce03997563dcb8dc | 6 |
+| Surmeier 2007 | Trends Neurosci | 17408758 |  | 10.1016/j.tins.2007.03.008 | abstract; Europe PMC record, A:e32b48004b96d58e; PubMed connector, A:batch2 | 5 |
+| Tanaka 1997 | Science | 9180080 |  | 10.1126/science.276.5319.1699 | abstract; Europe PMC record, A:ddf33cf9df207808; PubMed connector, A:batch1 | 5 |
+| Tripathy 2015 | J Neurophysiol | 25810482 | PMC4455486 | 10.1152/jn.00237.2015 | abstract; PubMed connector, A:batch1 | 2 |
+| Wilson 1996 | J Neurosci | 8601819 | PMC6578540 | 10.1523/JNEUROSCI.16-07-02397.1996 | abstract; PubMed connector, A:batch1 | 1, 2 |
+| Xia 1998 | Nature | 9774106 |  | 10.1038/26758 | abstract; Europe PMC record, A:30c22ef6db79bfcc; PubMed connector, A:batch2 | not cited in the text |
+| Yavich 2007 | J Neurosci | 17881525 | PMC6672678 | 10.1523/jneurosci.0665-07.2007 | abstract; Europe PMC record, A:e59ff2e4ecbaf4f5; PubMed connector, A:batch1 | 4 |
+| Yu 2006 | Nat Neurosci | 16921370 |  | 10.1038/nn1754 | abstract; Europe PMC record, A:ac3ee8cfea715618; PubMed connector, A:batch2 | 5, 6 |
+| Zerangue 1996 | Nature | 8857541 |  | 10.1038/383634a0 | abstract; PubMed connector, A:batch1 | 2 |
+| Zhou 2013 | Front Endocrinol (Lausanne) | 24273530 | PMC3822327 | 10.3389/fendo.2013.00165 | full text, PubMed connector, inline; sentences in A:pubmed_connector_inline_quotes.txt; Europe PMC record, A:adc11d80b3d640a4; PubMed connector, A:batch2 | 2, 4, 5, 6 |
+
+**Cited through the repository's own records, not read in either pass.** Düsterwald et al. 2018 (the constants of
+`membrane_potential.py`; decision 9.112); Qiao et al. 2014 and Chemin et al. 2002 (rows of
+`docs/records/2026-11/item37e_pass_check_2026-11-28.md`); Jones and Keep 1987 and Ransom et al. 2000
+(`docs/records/2026-11/extracellular_pool_sensitivities_2026-11-07.md`); the Hill-coefficient sources of the 37e
+check's rows 1 to 8, 37 and 38. **Cited through a source read.** Azevedo et al. 2009, through Herculano-Houzel 2009.
+**PubMed attribution.** Records and full texts marked "PubMed connector" were retrieved from PubMed and PubMed
+Central; the DOI of each is in the table (https://doi.org/ followed by the DOI).

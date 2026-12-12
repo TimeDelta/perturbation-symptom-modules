@@ -5728,6 +5728,30 @@
       "recorded": "2026-12-12",
       "append_only": false,
       "what": "the working log of the verification of the second correction to docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech3.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the third mechanical check, on Opus, after the second correction, of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech3.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the third mechanical check of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.recheck2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the verification of the second correction to docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.recheck2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the verification of the second correction to docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
     }
   }
 }

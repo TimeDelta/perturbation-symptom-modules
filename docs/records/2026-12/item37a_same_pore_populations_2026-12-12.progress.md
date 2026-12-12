@@ -147,3 +147,34 @@ Model: claude-fable-5-2 (checked in the system prompt at the start). Pass folder
   "Calcium-independent, swelling-dependent volume-regulated anion channel (VRAC-swell)". DISAGREEMENT between the two
   sources 37a (vi) names, bearing on RCT_2744242 and RCT_2744349. New in this pass.
 - Next: check the Guide for the remaining families, the Nax record of 8 December, then write the CSV and the record.
+
+## Step 8 (the table)
+- Wrote item37a_same_pore_populations_2026-12-12.csv with item37a_same_pore_populations_2026-12-12_build_table.py
+  (copy beside the record; working copy in the pass folder, work/build_table.py). The script refuses to write unless
+  every quotation is a substring of its saved source (UniProt fields after removing evidence tags and PubMed brackets;
+  the Guide's text; the TCDB pages; the PMC full texts; for rows carried from 27/28 November, the quotation cells of
+  check_2026-11-28/values.checked.csv, which that check verified against the saved copies). It ran clean.
+- Output: 118 rows (reaction x population) over the 56 reactions; 197 of the 260 catalyst genes are pore-forming
+  subunits placed in a population; the other 63 are auxiliary subunits or not channel subunits and are named per
+  reaction. Counts: 56 populations at the reaction grain with the ruled splits (13 on more than one reaction; 74 pore
+  nodes); 98 at the strict grain, where a subunit joins a population only if a source read names the co-assembly
+  (14 on more than one reaction; 117 nodes). CHRNA9 is listed and counted in neither.
+- MEASUREMENT for the brain-expression column: GTEx v10 gene median TPM, maximum over the 13 brain tissues, read from
+  the pinned data/raw/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz (sha256 b951fd32..., 12 Dec 2026;
+  not a graph). It agrees with every non-empty value of the 6 December catalyst table. FOUND: 53 catalyst genes have an
+  empty brain_median_tpm_max in that table although GTEx holds a value (KCNK1 145.9, KCNH3 118.5, KCNJ6 8.5, ANO6 5.4,
+  TRPV2 7.4 ...): the gene node carried no value on the 6 December scratch build. Engineering to look at; not touched.
+  18 strict populations have no pore gene at 1 TPM in any GTEx brain tissue (list in the record).
+- Kainate mapping read off the 6 December CSV: RCT_451311 "Activation of Ca-permeable Kainate receptors" moves Ca2+
+  (GRIK1-5 and scaffolds); RCT_451310 "Activation of Edited Kainate receptors" moves Na+ (GRIK1, GRIK2).
+- ENaC is written twice with the same four catalysts and the same ion: RCT_2672334 and MAR_ENAC_SODIUM.
+- Europe PMC fullTextXML for PMC6634592 (Parsons 2010): second try 20:02 UTC answered HTTP 500 (transient).
+- Next: write the record; retry Parsons once more at the end.
+
+## Step 9 (record written)
+- Record written section by section: item37a_same_pore_populations_2026-12-12.md (sections 1-12), with the
+  per-reaction table generated from the CSV (work/table.md in the pass folder).
+- Corrections made while checking the record against the table: the subfamily-grain count is 92 (Kv 13 to 8, Kir2 2 to
+  1), not 91; undoing the anoctamin and K_ATP splits gives 53, not 52; UniProt coverage is 117 + 143.
+- Europe PMC fullTextXML for PMC6634592: third try 20:05 UTC, HTTP 500 again (transient). Owed another request later.
+- Pass complete as far as it goes. Owed: record section 12.
