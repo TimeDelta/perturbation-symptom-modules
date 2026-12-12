@@ -1,5 +1,6 @@
 """The step of scripts/rebuild_v5_job.sh that takes item 37b's counts (scripts/take_item37b_counts.sh) once its last
-stage has ended, on the graphs the job built, each counted alone with no "before" build (reworked on 9 December 2026).
+stage has ended, on the graphs the job built, each counted alone with no "before" build (reworked after the owner's
+ruling of 9 December 2026, "Count on v5 only"; on main since 12 December 2026).
 
 The job is run in a sandbox: a temporary directory laid out as the repository, holding copies of the two scripts, a
 stub scripts/rebuild_data_layer.sh that writes empty graph directories (the graphs stage the six graphs it builds, the

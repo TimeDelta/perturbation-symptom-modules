@@ -30,7 +30,7 @@ owner once the rebuild has run". This script takes those counts from the build b
 The lists are given in full beside the counts, sorted, so the owner can read which genes, pores, catalysts and drugs
 moved.
 
-**One build alone (--graph, added 9 December 2026 for scripts/take_item37b_counts.sh, which takes item 37b's `[P 2]`
+**One build alone (--graph, added 12 December 2026 for scripts/take_item37b_counts.sh, which takes item 37b's `[P 2]`
 counts this way, as the owner ruled on 9 December 2026: "Count on v5 only" (decision 9.171 (3)); the two-build
 comparison above is kept, and only its tests call it).** The same quantities read on one graph directory, with no build
 to compare it with (single_build_counts): the gene nodes by their brain_expressed value (expressed, not expressed,

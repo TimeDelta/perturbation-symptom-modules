@@ -11,7 +11,7 @@
 #   5. descriptors   bash scripts/rebuild_data_layer.sh descriptors: node descriptors and cell-class weights
 #   6. fine          bash scripts/rebuild_data_layer.sh fine: the v5 tables on the fine constructs, once
 #   then             bash scripts/take_item37b_counts.sh: item 37b's counts on the seven graphs the job built, each
-#                    counted alone (added 9 December 2026; below). It is a step, not a numbered stage, and it gates
+#                    counted alone (added 12 December 2026; below). It is a step, not a numbered stage, and it gates
 #                    nothing: a failure is logged and the job writes its done marker all the same
 #
 # Why stage 3 deletes unconditionally. The brenda stage prints what to delete only when the table's content changed, but
@@ -150,8 +150,9 @@ failed_marker="runs/jobs/rebuild_v5.failed"
 processed="data/processed"
 
 # The job takes no argument (header, "The counts of item 37b" and the registration): one is refused, and outside a dry
-# run a done marker an earlier run left is removed and the failed marker says why, so that the harness does not
-# relaunch the job at every check-in
+# run a done marker an earlier run left is removed, since scripts/resume_jobs.sh reads the done marker first and would
+# report the refused run as done, and the failed marker says why, so that the harness does not relaunch the job at
+# every check-in
 if [ "$#" -gt 0 ]; then
   echo "FAILED   scripts/rebuild_v5_job.sh takes no argument (given: $*); register it as \"bash scripts/rebuild_v5_job.sh\"" >&2
   if [ "$dry_run" != "1" ]; then
