@@ -813,8 +813,8 @@
   },
   "9.169": {
    "class": "owner",
-   "reason": "ruled 7 and 8 December 2026 and built on a branch not yet on main; the owner's: whether its landing goes ahead, and whether the rewiring control recomputes a reaction's brain-expression value and flag",
-   "row_sha256": "1035ce9a86f4d22699d32d80f2eeb96ffe91a776bc2168a660049a5045b3f854",
+   "reason": "ruled 7 and 8 December 2026 and built on a branch not yet on main, whose landing 9.171 (4) rules; the owner's: whether the rewiring control recomputes a reaction's brain-expression value and flag",
+   "row_sha256": "7d723fcc0f9b734111cf16dff11caf779c3e190980a0dd2ab1fe3e5cd74ca421",
    "checked": "2026-12-12"
   },
   "9.170": {
