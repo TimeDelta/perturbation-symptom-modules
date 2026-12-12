@@ -720,10 +720,11 @@ pilots of the first family stay as they are and are reported as checks that each
   not nodes. They still carry some of the wiring (a protein's embedding predicts some of its partners), which can only
   make the rewired model better and the rewiring difference smaller, so it can cost H2 power but not confirm it
   wrongly. The scorer refuses a rewired run without either flag. runs/full/confirmatory_lockbox.sh passes both.
-  (Added 12 December 2026: a reaction's brain value and brain_expressed flag, which the base build gives it from the
-  genes that catalyse it since 12 December 2026 (decision 9.169) and the loader reads as structural node features, are
-  not recomputed by --recompute-reaction-expression-on-rewired-graph, so a rewired run keeps the real catalysts' value
-  and flag on each reaction; whether the control recomputes them is open under decision 9.169.)
+  (Added 12 December 2026: a reaction's brain value and brain_expressed flag, which the base build and the manganese and
+  neuronal variants give it from the genes that catalyse it in their finished tables since 12 December 2026 (decision
+  9.169) and the loader reads as structural node features, are not recomputed by
+  --recompute-reaction-expression-on-rewired-graph, so a rewired run keeps the real catalysts' value and flag on each
+  reaction; whether the control recomputes them is open under decision 9.169.)
 -  Two tested models instead of four (one from 22 October 2026, item 34b): one head per encoder, chosen on the
   development set before any lockbox run by experiments/choose_heads.py, written before any run it reads existed. For
   each encoder, the noisy-OR and the sigmoid configuration run on the five grouped development folds with seed 0, and so
@@ -3025,7 +3026,7 @@ cholinergic class becomes three, striatal, NGFR-negative basal forebrain and NGF
 owner: "accepted"); and the pituitary becomes six classes, one per HPA lineage (the owner, 19 November 2026: "use HPA
 directly", and, asked whether each lineage is a class, "separate classes"). The orexin neurons are not a class at
 cluster resolution, being about 9 per cent of one cluster, and the drugs that look like theirs act at HCRTR1 and
-HCRTR2 on the neurons orexin projects to. (Ruled 3 and 4 December 2026, under decision 9.155 on the release of HPA pinned since 27 November 2026, whose 48 single-nucleus cluster types each take a class; the amendment is the owner's: "2 yes". Histaminergic is HPA's own type, with cluster 432 recorded beside it. Purkinje is the plain mean of HPA's 11 Purkinje nuclei and the other 31 nuclei of cluster 314, each put through HPA's own normalisation (option E; the owner: "option E. uniform method matters less with such a highly contaminated source like option H and I just think option E is nicer to reason about than option B."). Serotonergic (397), medial habenula (334) and the three forebrain cholinergic classes stay atlas-derived (the owner: "yes on those classes staying atlas-derived"), and how such a class is put on HPA's scale is open under 9.155. Three classes are added: orexinergic, which reverses the sentence above, since HPA's release holds the orexin neurons as a type of their own (the owner: "37b.1 add"); a cholinergic class from HPA's pooled type, whose medullary motor group has no other class (the owner: "confirmed"); and neurosecretory (the owner: "neurosecretory confirmed"). The other types' classes are listed in 9.155.) **The annotation order is a code defect, and its repair is not a change of
+HCRTR2 on the neurons orexin projects to. (Ruled 3 and 4 December 2026, under decision 9.155 on the release of HPA pinned since 27 November 2026, whose 48 single-nucleus cluster types each take a class; the amendment is the owner's: "2 yes". Histaminergic is HPA's own type, with cluster 432 recorded beside it. Purkinje is the plain mean of HPA's 11 Purkinje nuclei and the other 31 nuclei of cluster 314, each put through HPA's own normalisation (option E; the owner: "option E. uniform method matters less with such a highly contaminated source like option H and I just think option E is nicer to reason about than option B."). Serotonergic (397), medial habenula (334) and the three forebrain cholinergic classes stay atlas-derived (the owner: "yes on those classes staying atlas-derived"), and such a class is put on HPA's scale by HPA's own method (decision 9.155, ruled 7 December 2026; built on `main` since 12 December 2026). Three classes are added: orexinergic, which reverses the sentence above, since HPA's release holds the orexin neurons as a type of their own (the owner: "37b.1 add"); a cholinergic class from HPA's pooled type, whose medullary motor group has no other class (the owner: "confirmed"); and neurosecretory (the owner: "neurosecretory confirmed"). The other types' classes are listed in 9.155.) **The annotation order is a code defect, and its repair is not a change of
 what brain-expressed means** (the owner: "yes"): of 357 gene nodes whose brain expression is unknown on the
 12 November build, 182 are nodes a later build stage adds after `annotate_brain_expression` has run and are in the
 GTEx file by symbol, while every step that gates on `brain_expressed` reads unknown as not expressed. The values are
@@ -3052,8 +3053,9 @@ under pTPM (0.6 TPM) and stay out. These are counts on the files, made on 7 Dece
 brain-expression filter still removes it, which is the ground of ruling B ("record only that the brain-expression
 filter removes it"; the owner, 13 November 2026: "B. sure"; `docs/item37_rulings_draft_2026-11-13.md` section 3). The
 ground given for TPM is the session's; asked on 7 December 2026 whether this amendment records it, and that CHRNA9
-stays out so that ruling B stands, the owner answered "yes". Not yet built on `main`; the prepared 37b build reads TPM
-by default, and its comments are corrected when it lands.
+stays out so that ruling B stands, the owner answered "yes". The region rule and the attachment order are built on
+`main` since 12 December 2026, the build reading the TPM column (`HPA_BRAIN_REGION_THRESHOLD_COLUMN`,
+`graph/build_physiology_graph.py`); the six pituitary lineage classes of this item are not built.
 
 **37c. A non-selective pore's calcium share is its own fractional calcium current, derived where none is measured by
 the raw constant-field solution with no calibration factor.** The owner, on the four-part reading of their "use

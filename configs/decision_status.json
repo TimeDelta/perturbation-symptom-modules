@@ -814,7 +814,7 @@
   "9.169": {
    "class": "owner",
    "reason": "ruled 7 and 8 December 2026 and built on main 12 December 2026; the owner's: whether the rewiring control recomputes a reaction's brain-expression value and flag",
-   "row_sha256": "4cb1caa03849970724b90e13225ba8c620c645c48f81f591204e39acb9aa131d",
+   "row_sha256": "50fab30c6dad7d0c607038eeb55b66afdd1c529f9a7d0e4191926764d88022b7",
    "checked": "2026-12-12"
   },
   "9.170": {
@@ -825,8 +825,8 @@
   },
   "9.171": {
    "class": "session",
-   "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, on by default since 11 December 2026, 9.172); (3) built 12 December 2026 (the 37b count step counts the v5 graphs alone); (4) in part: the 37a, HPA-scaling and brain-flag branches on main since 12 December 2026; owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation, (4) the 37b branch landed; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
-   "row_sha256": "76bc307a2e9ca2b70bc6b3a1094c47fc49b16347d8f2ba3268849a4e0da487f3",
+   "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, on by default since 11 December 2026, 9.172); (3) built 12 December 2026 (the 37b count step counts the v5 graphs alone); (4) built: the 37a, HPA-scaling, brain-flag and 37b branches on main since 12 December 2026; owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
+   "row_sha256": "22f2cd607ff1727ad42851911d3d2172bfb28d5447e5d8aa85527a49b1bc5854",
    "checked": "2026-12-12"
   },
   "9.172": {

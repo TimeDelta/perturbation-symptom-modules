@@ -262,3 +262,10 @@ Against 37a as registered (the registration governs over the inventory):
   comment above the Human-GEM split in `mechanistic_pathway_learning/graph/reactome_import.py` now says so, and that
   only on a base graph built before 12 December 2026 are the population nodes the only reaction nodes with a value or
   the flag True. Engineering only, no source interpreted.
+- 2026-12-12, step 15. Item 37b reached `main` the same day (`9cf0bce2`), and with it the neuronal variant attaches the
+  expression values again to its finished table when its base graph carries them, ending in
+  `propagate_brain_expression_to_reactions`, which then writes every reaction's value and flag, a population node's
+  included, from the catalysis edges of that table (`a90e5bd0` for the manganese variant's own table). So step 14's
+  "only on a base graph built before 12 December 2026 are the population nodes the only reaction nodes with a value or
+  the flag True" holds of graphs this import wrote before then and not of a neuronal variant built since, and the
+  comment above the Human-GEM split now says so. Engineering only, no source interpreted.

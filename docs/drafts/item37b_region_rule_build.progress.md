@@ -86,3 +86,16 @@ GTEx-or-HPA region rule, and the annotation order defect with its test). No rebu
   on the local branch `item37b-region-rule-build` (not pushed), this log with it, unregistered as the brief asks. Open for
   the owner: the HPA column (TPM, pTPM or nTPM); whether 9.76's gate should keep a factor brain-expressed on HPA alone
   (the build now counts such edges); the reaction propagation defect; the two document passages above; the diagram stamp.
+- 2026-12-12, step 9. Landed on `main` on 12 December 2026, by cherry-pick onto the landing branch `land-1212` (the
+  owner's "Yes, land them" of 9 December 2026, decision 9.171 (4)), from the branch `item37b-ready` at `9aa2b720`:
+  `01a4a9c8` as `9cf0bce2`, `90eb6f77` as `429a7846`, and the three log commits `605e4c3b`, `d0f99434` and `9aa2b720` as
+  `261476c0`, `af9a0557` and `99780427`; the two merges of `main` into the branch and the two commits that only
+  regenerated pages are not ported. The hashes in the steps above are the branch's. Where the branch met `main`: decision
+  9.169's reaction rule (ends found by node type, the flag, `expression_below_detection` kept False on reactions) is
+  kept and the HPA column is added to it; decision 9.155 (15)'s per-cluster file is threaded through
+  `load_expression_tables` and the neuronal builder's `--hpa-brain-cluster`. The texts are dated by the landing and the
+  HPA column is stated as the owner's ruling of 7 December 2026 (TPM) in `c3252bee`. The same day, `a90e5bd0` gives
+  every reaction of the manganese variant's finished table its catalysts' brain value and flag, as the neuronal
+  variant's attachment does for its own, and counts `catalyzes_reverse_transport` as catalysis (decision 9.169). The six
+  pituitary lineage classes of item 37b are not built. No graph was built for the landing. Engineering only, no source
+  interpreted.
