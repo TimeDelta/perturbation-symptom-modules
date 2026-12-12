@@ -1,0 +1,45 @@
+currency metabolites 257 of 8374
+substrate/product edges 54325 carrier edges 1781
+reactions 12748 reversible 5668 transport 4646 reversible transport 2694 with a gene rule 7746 reversible with a gene rule 2327
+gene-rule kinds Counter({'isozymes(or)': 3673, 'single gene': 3360, 'complex(and)': 584, 'mixed': 129})
+gene-ruled reactions with >=1 main (non-currency, non-carrier) substrate, i.e. in >=1 reaction-substrate loop: 7395
+  of them single gene or complex only (a loss of one gene removes the reaction): 3774
+gene-ruled reactions with no main substrate: 351
+reaction-substrate loops (pairs) on gene-ruled reactions: 9092
+reaction-substrate loops on all reactions: 15592
+reaction-product loops (reversible reactions, main products): 4961 on 3746 reversible reactions
+consumers of S per gene-ruled loop: quantiles 0,10,25,50,75,90,99,100: [1.0, 1.0, 2.0, 3.0, 13.0, 41.0, 69.0, 79.0]
+  loops where R is the only main consumer of S: 2246 ; 2 consumers: 1811 ; 3-5: 1746 ; 6-20: 1358 ; >20: 1931
+  loops whose S has no main producer in Human-GEM (fed only by exchange/boundary or nothing): 1293
+loops with sole consumer AND reaction lost with one gene: 1276
+PAH
+  MAR08539 | single gene (ENSG00000171759) | 1 O2[c] + 1 phenylalanine[c] + 1 tetrahydrobiopterin[c] => 1 4alpha-hydroxytetrahydrobiopterin[c] + 1 tyrosine[c] | main substrates (name, consumers, producers): [('phenylalanine', 36, 98)]
+TH
+  MAR06728 | single gene (ENSG00000180176) | 1 O2[c] + 1 tetrahydrobiopterin[c] + 1 tyrosine[c] => 1 dihydrobiopterin[c] + 1 H2O[c] + 1 L-dopa[c] | main substrates (name, consumers, producers): [('tyrosine', 36, 97)]
+  MAR08537 | single gene (ENSG00000180176) | 1 O2[c] + 1 tetrahydrobiopterin[c] + 1 tyrosine[c] => 1 4alpha-hydroxytetrahydrobiopterin[c] + 1 L-dopa[c] | main substrates (name, consumers, producers): [('tyrosine', 36, 97)]
+TPH2
+  MAR02119 | isozymes(or) (ENSG00000129167 or ENSG00000139287) | 1 O2[c] + 1 tetrahydrobiopterin[c] + 1 tryptophan[c] => 1 5-hydroxy-L-tryptophan[c] + 1 dihydrobiopterin[c] + 1 H2O[c] | main substrates (name, consumers, producers): []
+  MAR04537 | isozymes(or) (ENSG00000129167 or ENSG00000139287) | 1 O2[c] + 1 tetrahydrobiopterin[c] + 1 tryptophan[c] => 1 4alpha-hydroxytetrahydrobiopterin[c] + 1 5-hydroxy-L-tryptophan[c] | main substrates (name, consumers, producers): []
+DDC
+  MAR04545 | single gene (ENSG00000132437) | 1 5-hydroxy-L-tryptophan[c] + 1 H+[c] => 1 CO2[c] + 1 serotonin[c] | main substrates (name, consumers, producers): [('5-hydroxy-L-tryptophan', 3, 2)]
+  MAR04681 | single gene (ENSG00000132437) | 1 H+[c] + 1 phenylalanine[c] => 1 CO2[c] + 1 phenethylamine[c] | main substrates (name, consumers, producers): [('phenylalanine', 36, 98)]
+  MAR06707 | single gene (ENSG00000132437) | 1 H+[c] + 1 tryptophan[c] => 1 CO2[c] + 1 tryptamine[c] | main substrates (name, consumers, producers): []
+  MAR06718 | single gene (ENSG00000132437) | 1 5-hydroxykynurenine[c] + 1 H+[c] => 1 5-hydroxykynurenamine[c] + 1 CO2[c] | main substrates (name, consumers, producers): [('5-hydroxykynurenine', 1, 1)]
+  MAR06731 | single gene (ENSG00000132437) | 1 H+[c] + 1 L-dopa[c] => 1 CO2[c] + 1 dopamine[c] | main substrates (name, consumers, producers): [('L-dopa', 5, 6)]
+  MAR06740 | single gene (ENSG00000132437) | 1 salsolinol-1-carboxylate[c] => 1 1,2-dehydrosalsolinol[c] + 1 CO2[c] + 2 H+[c] | main substrates (name, consumers, producers): [('salsolinol-1-carboxylate', 3, 0)]
+  MAR06787 | single gene (ENSG00000132437) | 1 H+[c] + 1 tyrosine[c] => 1 CO2[c] + 1 tyramine[c] | main substrates (name, consumers, producers): [('tyrosine', 36, 97)]
+  MAR08091 | single gene (ENSG00000132437) | 1 3-hydroxy-L-kynurenine[c] + 1 H+[c] => 1 3-hydroxykynurenamine[c] + 1 CO2[c] | main substrates (name, consumers, producers): [('3-hydroxy-L-kynurenine', 5, 1)]
+DBH
+  MAR06741 | single gene (ENSG00000123454) | 1 ascorbate[c] + 1 dopamine[c] + 1 O2[c] => 1 dehydroascorbic acid[c] + 1 H2O[c] + 1 noradrenaline[c] | main substrates (name, consumers, producers): [('dopamine', 15, 11)]
+GAD1
+  MAR03910 | isozymes(or) (ENSG00000128683 or ENSG00000139631) | 1 3-sulfinoalanine[c] + 2 H+[c] => 1 CO2[c] + 1 hypotaurine[c] | main substrates (name, consumers, producers): [('3-sulfinoalanine', 4, 2)]
+  MAR04690 | isozymes(or) (ENSG00000128683 or ENSG00000136750) | 1 glutamate[c] + 1 H+[c] => 1 4-aminobutyrate[c] + 1 CO2[c] | main substrates (name, consumers, producers): [('glutamate', 33, 67)]
+ABAT
+  MAR03792 | isozymes(or) (ENSG00000113492 or ENSG00000183044) | 1 2-methyl-3-oxopropanoate[m] + 1 glutamate[m] <=> 1 AKG[m] + 1 D-3-amino-isobutanoate[m] | main substrates (name, consumers, producers): [('2-methyl-3-oxopropanoate', 6, 2), ('glutamate', 19, 7)]
+  MAR04330 | single gene (ENSG00000183044) | 1 3-oxopropanoate[m] + 1 glutamate[m] <=> 1 AKG[m] + 1 beta-alanine[m] | main substrates (name, consumers, producers): [('3-oxopropanoate', 2, 1), ('glutamate', 19, 7)]
+  MAR04693 | single gene (ENSG00000183044) | 1 4-aminobutyrate[m] + 1 AKG[m] <=> 1 glutamate[m] + 1 succinate semialdehyde[m] | main substrates (name, consumers, producers): [('4-aminobutyrate', 1, 3)]
+  MAR08088 | single gene (ENSG00000183044) | 1 2-methyl-3-oxopropanoate[m] + 1 glutamate[m] <=> 1 AKG[m] + 1 L-3-amino-isobutanoate[m] | main substrates (name, consumers, producers): [('2-methyl-3-oxopropanoate', 6, 2), ('glutamate', 19, 7)]
+  MAR08089 | single gene (ENSG00000183044) | 1 L-3-amino-isobutanoate[m] => 1 L-3-amino-isobutanoate[c] | main substrates (name, consumers, producers): [('L-3-amino-isobutanoate', 1, 1)]
+ALDH5A1
+  MAR01474 | isozymes(or) (ENSG00000059573 or ENSG00000111275 or ENSG00000112294 or ENS) | 1 D-lactaldehyde[m] + 1 H2O[m] + 1 NAD+[m] => 1 D-lactate[m] + 2 H+[m] + 1 NADH[m] | main substrates (name, consumers, producers): [('D-lactaldehyde', 1, 0)]
+  MAR04285 | single gene (ENSG00000112294) | 1 H2O[m] + 1 NAD+[m] + 1 succinate semialdehyde[m] => 2 H+[m] + 1 NADH[m] + 1 succinate[m] | main substrates (name, consumers, producers): [('succinate semialdehyde', 4, 1)]

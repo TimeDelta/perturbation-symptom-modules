@@ -146,7 +146,9 @@ TOPICS = (
                               "docs/item37o_vesicle_lumen_ph_*.md", "docs/primary_coupling_definition_*.md",
                               "docs/linear_response_sign_check.md", "docs/tissue_saturation.md", "docs/data_sources.md", "docs/alternative_sources.md",
                               "docs/curation_candidates_*.md", "docs/krebs_oxidant_*.md", "docs/endosomal_nhe_*.md", "docs/exploration_item*_design_*.md", "docs/phosphosite_*.md", "docs/shunting_inhibition_*.md", "docs/nalcn_extracellular_calcium_*.md", "docs/signor_disputed_signs_*.md", "docs/collectri_sign_recuration_*.md",
-                              "docs/zero_coupling_receptors_*.md", "docs/nax_edge_*.md", "docs/decision_9_99_g_alpha_citations_*.md")),
+                              "docs/zero_coupling_receptors_*.md", "docs/nax_edge_*.md", "docs/decision_9_99_g_alpha_citations_*.md",
+                              "docs/adcy3_type_iii_gbg_*.md", "docs/adcy7_jiang2013_*.md", "docs/depletes_substrate_*.md", "docs/saturation_km_class_*.md",
+                              "docs/saturation_resting_*.md")),
     ("Drugs: targets, exposure and entry", ("docs/drug_*.md", "docs/central_action_rule.md", "docs/statin_kpuu_search_*.md", "docs/item931_second_agency_*.md", "docs/decision_9_28_epar_reading_*.md", "docs/prazosin_atc_*.md", "docs/ot_fine_construct_map_*.md", "docs/label_central_action*.md", "docs/effect_site_data_coverage.md",
                                             "docs/fraction_unbound_coverage.md", "docs/occupancy_*.md", "docs/target_occupancy_measured.md", "docs/off_target*.md",
                                             "docs/pet_occupancy_feasibility.md", "docs/pk_coverage_check_*.md", "docs/placeholder_concentration_calibration.md", "docs/orosomucoid_label_stake.md",
@@ -172,7 +174,7 @@ TOPICS = (
                                     "docs/steady_state_readout_alternatives.md", "docs/relation_timescale_ordering_*.md",
                                     "docs/fixed_point_against_pharmacological_steady_state.md", "docs/deflation_multistart_*.md",
                                     "docs/exposure_ramp_pilot_*.md", "docs/root_finder_*.md",
-                                    "docs/settle_point_as_*.md", "docs/non_sum_aggregators_*.md", "docs/grouped_learned_parameters_*.md", "docs/set_and_graph_readouts_literature_*.md",
+                                    "docs/settle_point_as_*.md", "docs/settle_integrators_*.md", "docs/settle_loops_*.md", "docs/settle_products_*.md", "docs/non_sum_aggregators_*.md", "docs/grouped_learned_parameters_*.md", "docs/set_and_graph_readouts_literature_*.md",
                                     "docs/measurement_error_*.md", "docs/seqout_gse100472_*.md")),
 )
 OTHER_TOPIC = "Other documents"

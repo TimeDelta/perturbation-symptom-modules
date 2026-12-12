@@ -1,0 +1,6 @@
+label genes (v0.4, history): 1513 ; with a Human-GEM v2.1.1 reaction: 459
+  genes with >=1 reaction lost outright with the gene (single gene or complex only): 229 ; reactions: 879
+  genes whose every reaction has an isozyme alternative: 230
+  of the reactions lost outright, in >=1 reaction-substrate loop: 836 of 879
+  consumers of the substrate over those loops: n loops 1066 quantiles 10,25,50,75,90: [1.0, 1.0, 3.0, 23.0, 43.0] ; sole consumer: 277
+  reactions lost outright that are flagged reversible: 227

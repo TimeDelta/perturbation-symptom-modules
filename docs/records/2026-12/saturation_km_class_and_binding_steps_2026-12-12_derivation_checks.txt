@@ -1,0 +1,7 @@
+D1 largest relative difference over 10,000 draws: 5.57e-16
+D2 largest of |rho - (1 - e)| and |slope e - 1| (e > 0.01): 9.87e-07
+D3 largest difference (elasticity, relative where above 0.001; map, absolute): 2.60e-06
+   n = 1: e_n at S0/K = 0.1, 0.5, 1, 2, 10: 0.909, 0.667, 0.500, 0.333, 0.091
+   n = 2: e_n at S0/K = 0.1, 0.5, 1, 2, 10: 1.980, 1.600, 1.000, 0.400, 0.020
+   n = 3: e_n at S0/K = 0.1, 0.5, 1, 2, 10: 2.997, 2.667, 1.500, 0.333, 0.003
+   n = 4: e_n at S0/K = 0.1, 0.5, 1, 2, 10: 4.000, 3.765, 2.000, 0.235, 0.000

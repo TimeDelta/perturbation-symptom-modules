@@ -1,0 +1,35 @@
+SLC6A1: 2 reactions, 0 flagged reversible
+  MAR04691 rev=False [0,1000] genes=4 | 1 4-aminobutyrate[e] + 2 Na+[e] => 1 4-aminobutyrate[c] + 2 Na+[c]
+  MAR09613 rev=False [0,1000] genes=3 | 1 4-aminobutyrate[e] + 1 chloride[e] + 2 Na+[e] => 1 4-aminobutyrate[c] + 1 chloride[c] + 2 Na+[c]
+SLC6A11: 2 reactions, 0 flagged reversible
+  MAR04691 rev=False [0,1000] genes=4 | 1 4-aminobutyrate[e] + 2 Na+[e] => 1 4-aminobutyrate[c] + 2 Na+[c]
+  MAR09613 rev=False [0,1000] genes=3 | 1 4-aminobutyrate[e] + 1 chloride[e] + 2 Na+[e] => 1 4-aminobutyrate[c] + 1 chloride[c] + 2 Na+[c]
+SLC6A3: 4 reactions, 0 flagged reversible
+  MAR06242 rev=False [0,1000] genes=2 | 2 Na+[e] + 1 noradrenaline[e] => 2 Na+[c] + 1 noradrenaline[c]
+  MAR06733 rev=False [0,1000] genes=2 | 1 dopamine[e] + 2 Na+[e] => 1 dopamine[c] + 2 Na+[c]
+  MAR09614 rev=False [0,1000] genes=1 | 1 dopamine[e] + 1 Na+[e] => 1 dopamine[c] + 1 Na+[c]
+  MAR09615 rev=False [0,1000] genes=2 | 1 Na+[e] + 1 noradrenaline[e] => 1 Na+[c] + 1 noradrenaline[c]
+SLC6A2: 3 reactions, 0 flagged reversible
+  MAR06242 rev=False [0,1000] genes=2 | 2 Na+[e] + 1 noradrenaline[e] => 2 Na+[c] + 1 noradrenaline[c]
+  MAR06733 rev=False [0,1000] genes=2 | 1 dopamine[e] + 2 Na+[e] => 1 dopamine[c] + 2 Na+[c]
+  MAR09615 rev=False [0,1000] genes=2 | 1 Na+[e] + 1 noradrenaline[e] => 1 Na+[c] + 1 noradrenaline[c]
+SLC6A4: 1 reactions, 0 flagged reversible
+  MAR06244 rev=False [0,1000] genes=1 | 2 K+[c] + 2 Na+[e] + 1 serotonin[e] => 2 K+[e] + 2 Na+[c] + 1 serotonin[c]
+SLC8A1: 1 reactions, 0 flagged reversible
+  MAR07630 rev=False [0,1000] genes=3 | 1 Ca2+[c] + 3 Na+[e] => 1 Ca2+[e] + 3 Na+[c]
+SLC1A2: 5 reactions, 0 flagged reversible
+  MAR04932 rev=False [0,1000] genes=5 | 1 glutamate[e] + 1 H+[e] + 1 K+[c] + 3 Na+[e] => 1 glutamate[c] + 1 H+[c] + 1 K+[e] + 3 Na+[c]
+  MAR05328 rev=False [0,1000] genes=4 | 1 aspartate[e] + 1 Na+[e] => 1 aspartate[c] + 1 Na+[c]
+  MAR05330 rev=False [0,1000] genes=5 | 1 glutamate[e] + 1 Na+[e] => 1 glutamate[c] + 1 Na+[c]
+  MAR05447 rev=False [0,1000] genes=5 | 1 aspartate[e] + 1 H+[e] + 1 K+[c] + 3 Na+[e] => 1 aspartate[c] + 1 H+[c] + 1 K+[e] + 3 Na+[c]
+  MAR07639 rev=False [0,1000] genes=5 | 1 D-aspartate[e] + 1 H+[e] + 1 K+[c] + 3 Na+[e] => 1 D-aspartate[c] + 1 H+[c] + 1 K+[e] + 3 Na+[c]
+SLC18A2: 4 reactions, 0 flagged reversible
+  MAR07633 rev=False [0,1000] genes=2 | 2 ATP[c] + 2 H2O[c] + 3 histamine[c] => 2 ADP[c] + 2 H+[c] + 3 histamine[e] + 2 Pi[c]
+  MAR07635 rev=False [0,1000] genes=2 | 3 adrenaline[c] + 2 ATP[c] + 2 H2O[c] => 2 ADP[c] + 3 adrenaline[e] + 2 H+[c] + 2 Pi[c]
+  MAR07636 rev=False [0,1000] genes=2 | 2 ATP[c] + 3 dopamine[c] + 2 H2O[c] => 2 ADP[c] + 3 dopamine[e] + 2 H+[c] + 2 Pi[c]
+  MAR07637 rev=False [0,1000] genes=2 | 2 ATP[c] + 2 H2O[c] + 3 noradrenaline[c] => 2 ADP[c] + 2 H+[c] + 3 noradrenaline[e] + 2 Pi[c]
+SLC12A5: 1 reactions, 0 flagged reversible
+  MAR05990 rev=False [0,1000] genes=4 | 1 chloride[c] + 1 K+[c] => 1 chloride[e] + 1 K+[e]
+SLC12A2: 2 reactions, 0 flagged reversible
+  MAR04956 rev=False [0,1000] genes=2 | 2 chloride[e] + 1 K+[e] + 1 Na+[e] => 2 chloride[c] + 1 K+[c] + 1 Na+[c]
+  MAR06526 rev=False [0,1000] genes=2 | 2 chloride[e] + 1 Na+[e] + 1 NH4+[e] => 2 chloride[c] + 1 Na+[c] + 1 NH4+[c]

@@ -5356,6 +5356,60 @@
       "recorded": "2026-12-12",
       "append_only": true,
       "what": "the trace of each claim of docs/records/2026-12/nax_edge_physiology_2026-12-12.md to the source it rests on"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass saturation_km_class_and_binding_steps_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the Fable queue's pass SAT-C (amendment item 37, saturation): the resting concentrations of the metabolites the saturating edges read, with the table in the .tsv of the same name; in progress on 12 December 2026, not yet checked; append_only is set when it is filed, since the pass may still revise it"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass saturation_resting_concentrations_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass settle_integrators_and_conserved_moieties_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass settle_loops_reversal_and_sign_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass settle_products_and_ratios_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the report of the Fable queue's pass SAT-B, in progress on 12 December 2026 and not yet checked; append_only is set when it is filed, since the pass may still revise it"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the report of the Fable queue's pass SETTLE-INTEGRATORS, in progress on 12 December 2026 and not yet checked; append_only is set when it is filed, since the pass may still revise it"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the report of the Fable queue's pass SETTLE-LOOPS, in progress on 12 December 2026 and not yet checked; append_only is set when it is filed, since the pass may still revise it"
     }
   }
 }
