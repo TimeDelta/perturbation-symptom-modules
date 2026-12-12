@@ -950,9 +950,15 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     # that keeps some ions only, the participants it does not carry. A population whose node_id is the reaction's own
     # keeps the reaction and loses those edges; when none does, the reaction is deleted with its edges.
     # A population node's gene rule and brain expression are its own catalysts', not the reaction's: the rule is what
-    # the reaction's descriptors and cell-class weights are evaluated from (restrict_gene_rule), and the expression is
-    # the largest over its catalysts, as graph/build_physiology_graph.propagate_brain_expression_to_reactions gives a
-    # reaction. Written over the node table at the end, for a population that keeps the reaction as for a new node.
+    # the reaction's descriptors and cell-class weights are evaluated from (restrict_gene_rule), and the expression
+    # (brain_median_tpm_max, brain_expression_known) is the largest over its catalysts, the rule that
+    # graph/build_physiology_graph.propagate_brain_expression_to_reactions states for a reaction. That function reads
+    # each catalyzed_by edge the wrong way round and gives no reaction a value (decision 9.169; the fix is on the branch
+    # d5-brain-flag-1208, whose landing 9.171 (4) rules), so in a graph build_physiology_graph builds, until the fix
+    # lands, the population nodes of a split Human-GEM reaction are the only reaction nodes that carry one. The node's
+    # other columns, brain_expressed among them, are the reaction's (a new node copies them, its display_name aside),
+    # and build_physiology_graph sets that flag True on no reaction until 9.169's flag is built. The rule and the
+    # expression are written over the node table at the end, for a population that keeps the reaction as for a new node.
     human_gem_participants = dict(human_gem_participants)
     base_nodes = nodes.set_index("node_id", drop=False)
     split_node_values: dict[str, dict] = {}

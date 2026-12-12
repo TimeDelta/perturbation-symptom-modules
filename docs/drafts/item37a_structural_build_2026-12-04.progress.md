@@ -81,7 +81,8 @@ Against 37a as registered (the registration governs over the inventory):
     participants it does not carry; its gene rule is restricted to the alternatives its catalysts carry out
     (`restrict_gene_rule`), because the cell-class weights and brain descriptors of a reaction are evaluated from
     that rule (`graph/brain_expression_weights.node_cell_class_weights`), and its brain expression is the largest
-    over its catalysts, as `propagate_brain_expression_to_reactions` gives a reaction. CHOICE: a population with no
+    over its catalysts, the rule `propagate_brain_expression_to_reactions` states for a reaction (that function
+    gives no reaction a value, decision 9.169; see step 11). CHOICE: a population with no
     class of its own (Nax) is given a class by its row (`pore_class`) so that its weight stays as it was.
   - `pore_test_carriers` (37a (vi)) and `reaction_catalysts_removed` (37a (v), resolved to the catalyst entity at
     import, refused when the entity takes part in another reaction).
@@ -225,3 +226,12 @@ Against 37a as registered (the registration governs over the inventory):
   `tests/test_reactome_import.py`). The comments are dated by the landing, the branch's earlier states kept as
   history, and `docs/preregistration.md` item 37a gains a dated note of what of it is built. No graph was built for
   the landing. Engineering only, no source interpreted.
+- 2026-12-12, step 11. A review of the landing found that step 3 and the comment above the Human-GEM split in
+  `mechanistic_pathway_learning/graph/reactome_import.py` said a population node's brain expression is the largest
+  over its catalysts "as `propagate_brain_expression_to_reactions` gives a reaction". That function reads each
+  `catalyzed_by` edge the wrong way round and gives no reaction a value (decision 9.169), so in a graph
+  `build_physiology_graph` builds, until 9.169's fix lands (the branch `d5-brain-flag-1208`, whose landing 9.171 (4)
+  rules), the population nodes of a split Human-GEM reaction are the only reaction nodes that carry one. Step 3 and the
+  comment now say so, and the comment also says that a population node's other columns, `brain_expressed` among them,
+  are the reaction's: only `gene_reaction_rule`, `brain_median_tpm_max` and `brain_expression_known` are its own.
+  No code changed. Engineering only, no source interpreted.
