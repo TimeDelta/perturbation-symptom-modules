@@ -240,7 +240,14 @@ Against 37a as registered (the registration governs over the inventory):
 - 2026-12-12, step 12. A second review found that step 11 and the comment placed the population nodes in a graph
   `build_physiology_graph` builds. They are added by `import_reactome_layer`, which
   `experiments/build_neuronal_graph_variant.py` runs on the manganese variant of that graph
-  (`scripts/rebuild_data_layer.sh`, "graphs"). Step 11 and the comment now name the graph `import_reactome_layer`
+  (the chain of `scripts/rebuild_data_layer.sh`, "graphs"), and only under `--membrane-potential
+  pores_and_clamped_pools`: that stage passes `computed_from_the_pools`, under which the split table is not read and
+  no population node is added. Step 11 and the comment now name the graph `import_reactome_layer`
   writes, and both now say that a node under a new id has its own `node_id` beside its `display_name`, that every
   node's `degree` is counted again at the end and that the gene rule is written only where the reaction has one. No
   code changed. Engineering only, no source interpreted.
+- 2026-12-12, step 13. A third review found that step 12 cited the "graphs" stage of `scripts/rebuild_data_layer.sh` as
+  the place population nodes are added. That stage runs `experiments/build_neuronal_graph_variant.py` with
+  `--membrane-potential computed_from_the_pools` (lines 121-123 and 254), under which the split table is not read; no
+  script passes `pores_and_clamped_pools`. Step 12 now says the nodes are added only under
+  `--membrane-potential pores_and_clamped_pools`. No code changed. Engineering only, no source interpreted.
