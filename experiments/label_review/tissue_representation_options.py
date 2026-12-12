@@ -7,7 +7,7 @@ type representation?"
 
 What a saturation reading needs is a map from every node to the tissues it belongs to, so that "how much of tissue T
 has moved" is a quantity. The graph carries nothing of the kind today: one scalar per gene, brain_median_tpm_max, the
-maximum median expression over GTEx's brain tissues, and a boolean derived from it (on a graph built since 4 December
+maximum median expression over GTEx's brain tissues, and a boolean derived from it (on a graph built since 12 December
 2026, from it or from hpa_brain_region_max, the maximum over HPA's brain regions: amendment item 37b's region rule).
 (Since 12 December 2026 the build gives reactions the scalar from the genes that catalyze them and the boolean when
 any of those genes carries it, decision 9.169; until then build_physiology_graph.propagate_brain_expression_to_reactions

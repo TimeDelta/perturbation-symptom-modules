@@ -2,7 +2,7 @@
 again rather than keep it. Called by step() in scripts/rebuild_data_layer.sh for every step whose output exists.
 
 Why. scripts/rebuild_data_layer.sh skips a step whose output exists, which is what makes a rebuild resumable. A graph
-built before item 37b (4 December 2026) has no hpa_brain_region_max column and was built under the rule before it
+built before item 37b's region rule (on main since 12 December 2026) has no hpa_brain_region_max column and was built under the rule before it
 (brain_expressed from GTEx alone, and expression values attached before the last stage that adds gene nodes), so the
 skip rule would keep it and tests/test_expression_after_the_last_gene_stage.py would fail on it. Two rules decide what
 is stale; anything else is left as it is:
@@ -17,9 +17,10 @@ is stale; anything else is left as it is:
    which Human-GEM reactions join the electrical layer), and a graph variant built from a stale graph is stale with
    it. An output built after the moment, by this run or a later one, is kept.
 
-Set aside, not deleted. The graph built before item 37b is the "before" side of the owner's before-and-after counts
-(experiments/compare_expression_rebuild.py --before), and the brenda stage's precedent is that the rebuild deletes
-nothing itself. A graph directory moves to data/processed/predates_region_rule/<name>, with a marker
+Set aside, not deleted. The brenda stage's precedent is that the rebuild deletes nothing itself, and a set-aside graph
+can still be compared with its rebuild (experiments/compare_expression_rebuild.py --before). Until 9 December 2026 it
+was to be the "before" side of item 37b's before-and-after counts; since then those counts are taken on the v5 job's
+final graphs alone (decision 9.171 (3); scripts/take_item37b_counts.sh). A graph directory moves to data/processed/predates_region_rule/<name>, with a marker
 <name>.set_aside beside it whose modification time is the moment rule 2 compares against and whose text says why; any
 other output moves to data/processed/predates_region_rule/<its path under data/processed>. Nothing named graph* is left
 at the top of data/processed, so neither the data test's glob (graph*/nodes.parquet) nor a reader of

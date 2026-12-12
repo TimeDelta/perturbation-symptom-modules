@@ -71,7 +71,7 @@ class ExperimentData:
     # log1p of the largest GTEx brain median TPM per node (genes, and reactions through their genes); 0 when unknown
     node_brain_expression: np.ndarray | None = None
     # amendment item 37b's region rule: at least the build threshold in one GTEx brain tissue or one brain region of HPA's
-    # regional bulk (GTEx alone on a graph built before 4 December 2026); False when unknown; a reaction's is True when
+    # regional bulk (GTEx alone on a graph built before 12 December 2026); False when unknown; a reaction's is True when
     # any gene that catalyses it is flagged (build_physiology_graph.propagate_brain_expression_to_reactions), on a graph
     # built since 12 December 2026 (decision 9.169); on one built before, False on every reaction
     node_brain_expressed: np.ndarray | None = None

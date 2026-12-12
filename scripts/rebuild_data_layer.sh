@@ -4,7 +4,7 @@
 # data/raw, data/processed and runs/ are not in git, so a new container starts with none of them. This is the chain
 # that was run on 10 October 2026 to get the confirmatory inputs back, with the commands the documents left out
 # (docs/data_layer_rebuild.md gives what each step reproduced and what it did not). Every step is skipped when its
-# output exists, so the script can be rerun after a stop. The one exception, since 5 December 2026, is an output
+# output exists, so the script can be rerun after a stop. The one exception, since 12 December 2026, is an output
 # that predates amendment item 37b's region rule, which step() below sets aside and builds again. Run it from the
 # repository root:
 #
@@ -79,11 +79,11 @@ step() {
   # step OUTPUT_PATH DESCRIPTION COMMAND...   runs the command unless OUTPUT_PATH exists
   local output_path="$1" description="$2"
   shift 2
-  # Since 5 December 2026 an existing output under data/processed is first checked for amendment item 37b's region
+  # Since 12 December 2026 an existing output under data/processed is first checked for amendment item 37b's region
   # rule: a graph whose nodes carry brain_expression_known but not hpa_brain_region_max was built before it, and an
   # output built from a graph set aside for that reason is stale with it. Such an output is moved to
-  # $processed/predates_region_rule (kept, not deleted: it is the "before" of experiments/compare_expression_rebuild.py)
-  # and the step builds it again; anything else is kept as before. experiments/set_aside_predating_graphs.py has the rules.
+  # $processed/predates_region_rule (kept, not deleted, as the rebuild deletes nothing itself) and the step builds it
+  # again; anything else is kept as before. experiments/set_aside_predating_graphs.py has the rules.
   if [ -e "$output_path" ] && [ "${output_path#"$processed"/}" != "$output_path" ]; then
     python experiments/set_aside_predating_graphs.py --processed-dir "$processed" "$output_path" -- "$@" \
       || { echo "FAILED   the region-rule check of $description ($output_path); see above" >&2; exit 1; }

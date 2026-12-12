@@ -83,7 +83,7 @@ def tables(tmp_path: Path) -> ExpressionTables:
 
 def test_a_gene_is_brain_expressed_when_it_reaches_the_threshold_in_a_brain_region_of_gtex_or_of_hpa(tmp_path: Path, tables: ExpressionTables) -> None:
     hpa = tables.hpa_brain_region
-    assert HPA_BRAIN_REGION_THRESHOLD_COLUMN == "TPM", "the open question of 9.155 (3) is answered by the owner, not by a default changed here"
+    assert HPA_BRAIN_REGION_THRESHOLD_COLUMN == "TPM", "the owner ruled the TPM column on 7 December 2026 (item 37b; decision 9.155 (3))"
     assert set(hpa.hpa_brain_region_count) == {2} and hpa.set_index("gene_symbol").loc["TPH2", HPA_BRAIN_REGION_NODE_COLUMN] == 12.0
     nodes = pd.DataFrame([gene("DPM1", "ENSG00000000419"), gene("GCLC"), gene("TPH2"), gene("SLC6A4"), gene("HPAONLY"), gene("NOWHERE"),
                           {"node_id": "MAR00001", "node_type": "reaction"}])
@@ -95,7 +95,7 @@ def test_a_gene_is_brain_expressed_when_it_reaches_the_threshold_in_a_brain_regi
     assert not by_id.loc["GENE:SLC6A4", "brain_expressed"]                                # 0.5 TPM in its best region
     assert not by_id.loc["GENE:NOWHERE", "brain_expression_known"] and not by_id.loc["GENE:NOWHERE", "brain_expressed"]
     assert not by_id.loc["MAR00001", "brain_expression_known"] and not by_id.loc["MAR00001", "brain_expressed"]
-    # the column is the open question: by nTPM SLC6A4 reaches the threshold in the pons
+    # the column is the ruled one, TPM: by nTPM SLC6A4 would reach the threshold in the pons
     by_ntpm = load_hpa_brain_region_expression(tmp_path / "rna_brain_region_hpa.tsv.zip", "nTPM")
     assert annotate_brain_expression(nodes, tables.gtex, 1.0, by_ntpm).set_index("node_id").loc["GENE:SLC6A4", "brain_expressed"]
     with pytest.raises(ValueError, match="must be one of"):

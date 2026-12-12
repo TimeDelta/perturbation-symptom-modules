@@ -8,7 +8,7 @@ data/raw/reactome/current (the latest release until the lockbox is drawn, decisi
 accession -> gene symbol, ChEBI for the ChEBI -> Human-GEM bridge of the laboratory labels (after the merges of
 REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM, amendment item 37o, ruling Q4), Human-GEM's SBML for ion charges and transport
 stoichiometry, GTEx median TPM and the Human Protein Atlas regional bulk for the brain-expressed catalysts (amendment
-item 37b's region rule, build_physiology_graph.brain_expressed_symbols; GTEx alone until 4 December 2026), and the
+item 37b's region rule, build_physiology_graph.brain_expressed_symbols; GTEx alone until 12 December 2026), and the
 curated tables docs/curated_presynaptic_receptors.csv, docs/curated_oxidant_targets.csv and
 docs/curated_oxidant_sources.csv. The organelle channel reactions of decision 9.75 rest on UniProt's catalytic
 activities, pinned by experiments/fetch_organelle_channel_annotations.py and checked by
@@ -19,7 +19,7 @@ entry variant drug and allele nodes), so once every layer is added it attaches t
 finished table (build_physiology_graph.attach_expression_values, from the same inputs and with the same defaults as
 the base build, the cell-class inputs included), and refuses to write a table on which a gene node whose symbol is in
 an expression table carries no value (build_physiology_graph.gene_nodes_missing_expression). Amendment item 37b: until
-4 December 2026 the values were attached by the base build only, so the gene nodes the manganese variant and this stage
+12 December 2026 the values were attached by the base build only, so the gene nodes the manganese variant and this stage
 added carried none. A base graph that carries no expression columns (the slice lineage, copied from data/releases/v0.4)
 is written without them, as before.
 
@@ -625,8 +625,8 @@ def main() -> None:
                         help="the Human Protein Atlas regional bulk, the second table of amendment item 37b's region rule, read for the "
                              "brain-expressed catalysts and for the expression values attached at the end; refused when absent")
     parser.add_argument("--hpa-brain-region-column", choices=HPA_BRAIN_REGION_VALUE_COLUMNS, default=HPA_BRAIN_REGION_THRESHOLD_COLUMN,
-                        help="which of the regional file's columns meets the threshold, open in item 37b (decision 9.155 (3)); "
-                             "build_physiology_graph.HPA_BRAIN_REGION_THRESHOLD_COLUMN is the default, as in the base build")
+                        help="which of the regional file's columns meets the threshold: TPM by the owner's ruling of 7 December 2026 (item 37b), "
+                             "build_physiology_graph.HPA_BRAIN_REGION_THRESHOLD_COLUMN, the default, as in the base build")
     parser.add_argument("--minimum-brain-tpm", type=float, default=BRAIN_EXPRESSION_MINIMUM_TPM,
                         help="the brain expression threshold of the region rule, the base build's --brain-expression-minimum-tpm")
     parser.add_argument("--cell-class-expression", type=Path, default=DEFAULT_CELL_CLASS_EXPRESSION_PATH,

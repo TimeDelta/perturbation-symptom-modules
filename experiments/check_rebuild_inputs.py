@@ -36,7 +36,7 @@ Commits, not modification times, because on a fresh clone every tracked file car
 modification-time comparison between two tracked files says nothing. In a shallow clone the table's last commit may lie
 beyond the clone's boundary, so the comparison is not made there and the script says so.
 
-**A graph built before amendment item 37b's region rule is not skipped.** Since 5 December 2026 step() in the rebuild
+**A graph built before amendment item 37b's region rule is not skipped.** Since 12 December 2026 step() in the rebuild
 script sets aside a graph whose nodes carry brain_expression_known but not hpa_brain_region_max, and every output built
 from it, and builds them again (experiments/set_aside_predating_graphs.py). This script lists those graphs apart from the
 outputs that will be skipped, so its count of what is kept stays true; which other outputs follow them is decided as the

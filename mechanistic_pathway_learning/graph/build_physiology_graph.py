@@ -40,9 +40,10 @@ in_metabolic_layer false. Metabolic genes without a symbol keep the Ensembl iden
 Brain expression (GTEx median TPM, --brain-expression, and the Human Protein Atlas regional bulk, --hpa-brain-region)
 annotates gene nodes with brain_median_tpm_max and body_median_tpm_max (GTEx), hpa_brain_region_max (HPA),
 brain_expression_known (the gene is in either table) and brain_expressed: the threshold reached in any brain tissue of
-GTEx or in any brain region of HPA's regional bulk (amendment item 37b, registered 23 November 2026 and built here on
-4 December 2026; until then GTEx alone). Which of the HPA file's TPM, pTPM and nTPM columns meets the threshold is open (37b; decision 9.155 (3)), so
-the column is HPA_BRAIN_REGION_THRESHOLD_COLUMN and --hpa-brain-region-column. Reactions take the largest brain value
+GTEx or in any brain region of HPA's regional bulk (amendment item 37b, registered 23 November 2026 and built on main
+since 12 December 2026; until then GTEx alone). The HPA side reads the file's TPM column, GTEx's own unit
+(HPA_BRAIN_REGION_THRESHOLD_COLUMN; item 37b, amended 7 December 2026), and --hpa-brain-region-column reads another
+column instead. Reactions take the largest brain value
 over the genes that catalyze them, with brain_expression_known, and brain_expressed when any of those genes carries it
 (propagate_brain_expression_to_reactions).
 Cell-class expression (--cell-class-expression, the Human Protein Atlas single-nucleus cluster types
@@ -50,7 +51,7 @@ pooled into the brain classes of decision 9.155, siletti_cluster_classes.brain_c
 endocrine classes of peripheral_cell_classes and the atlas-derived classes of siletti_cluster_classes joined on)
 annotates gene nodes with cell_class_ncpm_max and cell_class_expression_known.
 The values are attached by attach_expression_values, here and again by experiments/build_neuronal_graph_variant.py
-once it has added its gene nodes, since that is the last build stage that adds any (37b: until 4 December 2026 they
+once it has added its gene nodes, since that is the last build stage that adds any (37b: until 12 December 2026 they
 were attached here only, so every gene node a later stage added carried none, 182 of them on the build of
 12 November 2026 being in the GTEx file by symbol). gene_nodes_missing_expression is the check that none is left
 without.
@@ -536,11 +537,11 @@ DEFAULT_SILETTI_AGGREGATE_PATH = Path("data/raw/siletti_cluster_aggregate/adult_
 DEFAULT_SILETTI_SPLATTER_PATH = Path("data/raw/siletti_cellxgene/supercluster_splatter.h5ad")
 # HPA's regional bulk (rna_brain_region_hpa) gives each gene and region three values: "transcripts per million
 # ("TPM"), protein-transcripts per million ("pTPM") and normalized expression ("nTPM")" (HPA's data page, read on
-# 4 December 2026, docs/records/2026-12/v5_rebuild_research_2026-12-04.md section 1.2). Which of them meets the
-# threshold under item 37b is open: decision 9.155 (3), "Which of the file's TPM, pTPM and nTPM columns meets the
-# threshold is still open in 37b and is not settled by this row". Until the owner rules it the build reads TPM, the
-# column in GTEx's own unit, so the one threshold is compared with one kind of value on both sides; this is the
-# default of a question still open, not a ruling, and --hpa-brain-region-column changes it.
+# 4 December 2026, docs/records/2026-12/v5_rebuild_research_2026-12-04.md section 1.2). Item 37b, amended 7 December
+# 2026: the HPA side of the threshold is the TPM column (the owner: "17 option a accepted"; decision 9.155 (3)), the
+# column in GTEx's own unit, so the one threshold is compared with one kind of value on both sides.
+# --hpa-brain-region-column reads another column instead. Until 7 December 2026 the column was an open question, and
+# the branch that built the rule read TPM as its default.
 HPA_BRAIN_REGION_VALUE_COLUMNS = ("TPM", "pTPM", "nTPM")
 HPA_BRAIN_REGION_THRESHOLD_COLUMN = "TPM"
 HPA_BRAIN_REGION_NODE_COLUMN = "hpa_brain_region_max"
@@ -913,7 +914,7 @@ def restrict_transcription_edges_to_expressed_factors(nodes: pd.DataFrame, edges
     CRX (pineal) and TBX1, which bulk GTEx cannot see, and FOXE1, whose thyroid hormone reaches the brain; the counts
     of that rule are returned beside the new ones so a build summary records both. They read GTEx's
     brain_median_tpm_max and not brain_expressed, so that amendment item 37b's region rule, which brain_expressed
-    follows since 4 December 2026, does not change what they count.
+    follows since 12 December 2026, does not change what they count.
 
     The gate itself reads neither brain_expressed nor HPA's regional bulk, as decision 9.76 words it, so a factor that
     the region rule calls brain-expressed on HPA's value alone is still dropped when it is at 0 in every class and below
@@ -1157,8 +1158,8 @@ def main() -> None:
                         help="the Human Protein Atlas regional bulk (rna_brain_region_hpa), the second table of amendment item 37b's region rule: a gene is "
                              "brain-expressed when it reaches the threshold in any brain tissue of GTEx or any brain region of this file. Refused when absent")
     parser.add_argument("--hpa-brain-region-column", choices=HPA_BRAIN_REGION_VALUE_COLUMNS, default=HPA_BRAIN_REGION_THRESHOLD_COLUMN,
-                        help="which of the regional file's columns meets the threshold, open in item 37b (decision 9.155 (3)); the default is "
-                             "HPA_BRAIN_REGION_THRESHOLD_COLUMN, whose comment says why it stands until the owner rules")
+                        help="which of the regional file's columns meets the threshold: TPM by the owner's ruling of 7 December 2026 (item 37b), "
+                             "HPA_BRAIN_REGION_THRESHOLD_COLUMN, the default; another column is read only when this names it")
     parser.add_argument("--brain-expression-minimum-tpm", type=float, default=BRAIN_EXPRESSION_MINIMUM_TPM,
                         help="the brain expression threshold: a GTEx median TPM in at least one brain tissue, or the same value of --hpa-brain-region-column in "
                              "at least one HPA brain region (item 37b); the same threshold over every GTEx tissue of the body in the transcription gate")
