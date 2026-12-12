@@ -3,6 +3,9 @@
 Pass SAT-C, 12 December 2026. Queue item 8; part (c) of the plan in decision 9.167; settle-point question 17
 (`docs/records/2026-12/settle_point_as_decided_2026-12-08.md`, lines 741-743). Research, done on Fable 5.2.
 It proposes options and rules nothing. Progress log: `saturation_km_class_and_binding_steps_2026-12-12.progress.md`.
+Corrected on 12 December 2026, on Fable 5.2, for the blocking findings of its two checks (`...check.md`, B1 to B4;
+`...mech.md`, B1 and B2): the measurement floor, the substrate stand-in's residual, the form of the map per relation,
+short answer 4, and the `cosubstrate_of` and currency rows. Log of the corrections: `...fix.progress.md`.
 
 ## 1. What this rests on
 
@@ -21,26 +24,40 @@ It proposes options and rules nothing. Progress log: `saturation_km_class_and_bi
 ## 2. Short answers
 
 1. **(c1) A class median is a weak stand-in for Km.** Across enzyme-substrate pairs log10 Km has a standard deviation
-   of about 1.2 (15-fold). The best single class is the **substrate**: knowing only the substrate leaves about 0.9
-   (8-fold). Enzyme information alone leaves about 1.0, substrate and enzyme together about 0.8 (6-fold), and two
-   measurements of the same pair differ by about 0.5 (3.4-fold). EC class, pathway position and resting concentration
-   are weaker or unquantified in what was read (section 3).
-2. **What that does to e.** The error in logit(e) is the error in ln K, whatever e is. With a substrate-class median
-   a true e of 0.5 is estimated anywhere from 0.11 to 0.89 (one standard deviation). The stand-in is informative
-   only where S0 is far from the class median, more than about tenfold, so that e is near 0 or near 1 either way
-   (section 3.3).
-3. **An alternative the same literature supports (inferred, an option): a class value of the ratio S0/K.** e needs only
-   the ratio. The sources measure that ratio directly: concentration exceeds Km at about two-thirds of sites in a
-   mammalian line, 83% in E. coli; cofactors (ATP, NAD+) saturate; degradative enzymes sit below Km; central carbon
-   sits near Km (section 3.4).
-4. **(c2) Few relation types are one binding step.** One step, so that a Michaelis-Menten or Hill map is the
-   physiology: `substrate_of`, `cosubstrate_of`, `cofactor_of`, metabolite `activates` and `inhibits`, the ligand
-   edge into a receptor activation node, `binds` and `targets` at the input, `sequesters`, `clears`. Several steps in
-   series: `couples_primary`, `couples_secondary`, `g_alpha_regulates_effector`, `regulates_release`,
-   `regulates_transcription_of`, protein-protein `activates` and `inhibits`, `encodes`. No binding at all:
-   `product_of`, `coproduct_of`, `product_opposes`, `depletes_substrate`, `member_of`, `catalyzed_by`,
-   `changes_ion_pool`, `changes_membrane_potential`, `driving_force`, `voltage_gates`, the redox pool relations
-   (section 4).
+   of about 1.2 (15-fold). The best single class is the **substrate**: a model of the substrate's structure alone
+   leaves about 0.9 (8-fold), and a per-substrate model on that substrate's other Km values left about 1.0 (10-fold,
+   one source). The residual of a plain per-substrate median is measured by no source read. Enzyme information alone
+   leaves about 1.0; substrate and enzyme together about 0.8 (6-fold) as a root of squared error, which is 4.1-fold
+   as a mean fold deviation. On that second metric one measurement of a pair deviates from the mean of the others by
+   3.4-fold, about 0.7 (5-fold) on the first scale (inferred). So the best published predictor is close to the
+   measurement floor, and a single sourced value is only about 1.3 to 1.4 times tighter than a per-substrate
+   stand-in. EC class, pathway position and resting concentration are weaker or unquantified in what was read
+   (section 3).
+2. **What that does to e.** The error in logit(e) is the error in ln K, whatever e is. With a per-substrate stand-in
+   (8 to 10-fold) a true e of 0.5 is estimated anywhere from about 0.1 to 0.9 (one standard deviation). The stand-in
+   is informative only where S0 is far from the class median, more than about tenfold, so that e is near 0 or near 1
+   either way (section 3.3).
+3. **An alternative the same literature supports (inferred, an option): a class value of the ratio S0/K.** e needs
+   only the ratio. The sources measure that ratio directly: concentration exceeds Km at about two-thirds of sites in a
+   mammalian line, 83% in E. coli; ATP and NAD+ saturate (the build tags these as currency metabolites, which pass no
+   response on, so that class has no edge to land on); degradative enzymes sit below Km; central carbon sits near Km
+   (section 3.4).
+4. **(c2) Few relation types are one binding step, and one step does not by itself give 9.81 note (2)'s map.** The
+   groups below are those of the table in section 4.2.
+   - *One step, rate rising with the ligand, so note (2)'s map (or a Hill map) is the physiology*: `substrate_of`,
+     `cosubstrate_of`, `cofactor_of`, metabolite `activates`, `redox_capacity`, the ligand edge into the activation
+     node of a G-protein-coupled receptor, and in principle `g_alpha_regulates_effector` (no constant read).
+   - *One step, rate falling with the ligand, so the map is another form with gain -(1 - e)*: metabolite `inhibits`,
+     `sequesters`.
+   - *One step, but no one-sided edge map*: `clears` (the constant belongs to the edge's target, a consumer);
+     `product_opposes` (a binding term beside a thermodynamic term that governs near equilibrium); protein-protein
+     `binds` (two-sided); compound `binds` and `targets` (already saturated as occupancy at the input).
+   - *Several steps in series*: `couples_primary`, `couples_secondary`, `regulates_release`,
+     `regulates_transcription_of`, protein-protein `activates` and `inhibits`, `encodes`, and the ligand edge into a
+     ligand-gated channel.
+   - *No binding step*: `product_of`, `coproduct_of`, `depletes_substrate`, `member_of`, `catalyzed_by`,
+     `oxidatively_modifies`, `changes_ion_pool`, `changes_membrane_potential`, `driving_force`, `voltage_gates`,
+     `changes_redox_pool`, `produces_oxidant` (section 4).
 5. **Series of steps.** Hyperbolic steps in series give one hyperbola with a lower midpoint, so the shape survives but
    the constant is not the binding constant (receptor reserve). Steps with saturated converting enzymes or several
    sites give Hill coefficients above one (4 to 5 measured for the MAPK cascade). So a multi-step edge can take a
@@ -72,18 +89,21 @@ It proposes options and rules nothing. Progress log: `saturation_km_class_and_bi
 ### 3.2 The candidate classes, with the error each leaves
 
 Error is the standard deviation of log10 Km that remains once the class is known (the square root of the squared
-errors above). A fold value is 10 to that power.
+errors above). A fold value is 10 to that power. Kroll reports a second metric as well, the mean fold deviation
+between prediction and measurement; it is smaller than the fold value of the root of squared error for the same
+model (4.1 against 6.4), so the two are not compared with each other below.
 
 | Class | Residual sd of log10 Km | Fold | Basis | Kind |
 |---|---|---|---|---|
 | None: one median for all pairs (about 100 µM) | 1.17 (1.16 in Borger) | 15 | Kroll's naive mean; Borger | measured |
 | Enzyme only (sequence features) | 1.00 | 10 | Kroll | measured |
 | EC number alone | not reported by any source read | | ENKIE nests the EC-reaction pair below the substrate; its own share is in the unread Table S1 | not settled |
-| **Substrate** (structure of the substrate, enzyme unknown) | 0.89 to 0.91 | 8 | Kroll, substrate-only models | measured |
-| Substrate, with other enzymes' and organisms' Km for it (linear) | 1.01 | 10 | Borger, 8 metabolites | measured |
-| Substrate and enzyme (sequence, structure) | 0.81; 0.89 for an unseen substrate-EC combination | 6 to 8 | Kroll | measured |
+| **Substrate** (a model of the substrate's structure, enzyme unknown) | 0.89 to 0.91 | 8 | Kroll: gradient boosting on a fingerprint of the substrate's structure. It borrows across substrates of similar structure; it is not a median over the substrate's own Km values | measured for that model; a proxy for a per-substrate median |
+| Substrate, with other enzymes' and organisms' Km for it (a linear model per substrate) | 1.01 | 10 | Borger, 8 metabolites (abstract only; review status not determined). Kroll reports the figure as "substrate-specific statistical models" with "an overall MSE = 1.02", which repeats Borger and is not a second measurement | measured, one source |
+| A plain median of the substrate's Km at other enzymes (option A of 3.5) | not measured by any source read; 0.89 to 1.01 if the two rows above bracket it | 8 to 10 | the two rows above | not settled; the range is inferred |
+| Substrate and enzyme (sequence, structure) | 0.81; 0.89 for an unseen substrate-EC combination. As a mean fold deviation: 4.1 | 6 to 8 | Kroll | measured |
 | Substrate, EC-reaction, protein family as categories | R² 0.46 against Kroll's 0.53 on the same test set, so about 0.86 | 7 | ENKIE; the 0.86 is my arithmetic, sqrt(1.38 x (1 - 0.46)) | measured R², inferred sd |
-| The same pair measured again | 0.53 | 3.4 | Kroll: one measurement against the mean of the others | measured |
+| The same pair measured again | not reported as a standard deviation. As a mean fold deviation: 3.4, against 4.1 for the full model on the same metric. Carried to the root-squared scale by the full model's own ratio, 0.81 x log10 3.4 / log10 4.1: about 0.70, which assumes the two error distributions have one shape | 3.4 as a mean deviation; about 5 as a root of squared error | Kroll: one measurement against the geometric mean of the others | measured as a mean deviation; inferred as a standard deviation |
 | Substrate class by chemistry (phosphorylated, CoA-linked, small, hydrophobic) | direction only | | Bar-Even abstract | measured direction, no error read |
 | Pathway position (central, degradative, cofactor) | no error for Km; it predicts the **ratio** S0/Km (section 3.4) | | Bennett, Park | measured for the ratio |
 | The substrate's resting concentration | Km tracks it within about tenfold for most pairs, from the ratio's spread | | Bennett, Park, Dourado | inferred |
@@ -92,14 +112,20 @@ Readings:
 
 - **The substrate is the class the literature supports** (measured, two independent analyses: Kroll's feature
   comparison and ENKIE's variance components). It removes about two-fifths of the variance (R² 0.40 to 0.42).
-- **No class comes close to the measurement floor.** The floor is itself 3.4-fold, and the best published predictor
-  sits at 6-fold. A substrate median sits at 8-fold.
-- **The floor matters for sourced values too** (inferred). A single BRENDA Km for a pair carries the 3.4-fold scatter
-  between measurements, plus the roughly 10% of entries that do not match their papers. So a sourced K is not exact
-  either; it is about 1.7 times tighter than a substrate median on the log scale (0.53 against 0.89).
-- **Organism.** The sources are dominated by bacteria. Kroll's squared error on eukaryotes alone (0.64) matches the whole
-  set's (0.65), and ENKIE finds the protein-level (organism-specific) share small. No source read tests human enzymes
-  apart, or brain isoforms.
+- **The best published predictor is close to the measurement floor; a substrate-only stand-in is further from it.**
+  On the one metric Kroll reports for both (measured), the full model deviates by 4.1-fold and a repeat measurement
+  by 3.4-fold. On the root-squared scale the full model is at 0.81 (6.4-fold), the substrate-only structure model
+  at 0.89 to 0.91 (8-fold), Borger's per-substrate model at 1.01 (10-fold), and the floor at about 0.70 (5-fold,
+  inferred as the table says). The direct figure for the floor, the residual standard deviation of ENKIE's model,
+  is in its Supplementary Table S1, **not read**.
+- **The floor matters for sourced values too** (inferred). A single BRENDA Km for a pair carries that scatter between
+  measurements (3.4-fold as a mean deviation, about 5-fold as a standard deviation), plus the roughly 10% of entries
+  that do not match their papers. So a sourced K is not exact either; on the log scale it is about 1.3 to 1.4 times
+  tighter than a per-substrate stand-in (0.70 against 0.89 to 1.01). A single sourced value is thus only modestly
+  better than a stand-in, which bears on the weight of option (D) against (A) and (B) in 3.5.
+- **Organism.** The sources are dominated by bacteria. Kroll's squared error on eukaryotes alone (0.64) matches the
+  whole set's (0.65), and ENKIE finds the protein-level (organism-specific) share small. No source read tests human
+  enzymes apart, or brain isoforms.
 - **In vitro against in vivo** (not settled). Every Km above is an in vitro constant. In the cell a competitive
   inhibitor raises the half-maximal concentration to Km(1 + [I]/Ki) (Bennett), and Park finds inhibitors near their Ki.
   So the effective K of an edge in vivo is at or above the tabulated Km, by a factor no source read quantifies
@@ -113,24 +139,28 @@ the same at every e. In e itself:
 
 | sd of log10 K | Stand-in | True e 0.05 | True e 0.2 | True e 0.5 | True e 0.8 | True e 0.95 |
 |---|---|---|---|---|---|---|
-| 0.53 | the pair, measured once | 0.015 to 0.15 | 0.07 to 0.46 | 0.23 to 0.77 | 0.54 to 0.93 | 0.85 to 0.985 |
+| 0.70 | the pair, measured once (sigma inferred, 3.2) | 0.010 to 0.21 | 0.05 to 0.56 | 0.17 to 0.83 | 0.44 to 0.95 | 0.79 to 0.99 |
 | 0.81 | best published predictor | 0.008 to 0.25 | 0.04 to 0.62 | 0.13 to 0.87 | 0.38 to 0.96 | 0.75 to 0.99 |
-| 0.89 | substrate median | 0.007 to 0.29 | 0.03 to 0.66 | 0.11 to 0.89 | 0.34 to 0.97 | 0.71 to 0.99 |
+| 0.89 | substrate-only structure model (the lower end for a per-substrate stand-in) | 0.007 to 0.29 | 0.03 to 0.66 | 0.11 to 0.89 | 0.34 to 0.97 | 0.71 to 0.99 |
+| 1.01 | per-substrate linear model, Borger (the upper end) | 0.005 to 0.35 | 0.02 to 0.72 | 0.09 to 0.91 | 0.28 to 0.98 | 0.65 to 0.995 |
 | 1.17 | one global median | 0.004 to 0.44 | 0.02 to 0.79 | 0.06 to 0.94 | 0.21 to 0.98 | 0.56 to 0.996 |
 
-(Each cell is the estimate at one standard deviation below and above; all inferred arithmetic on measured sigmas.)
+(Each cell is the estimate at one standard deviation below and above; inferred arithmetic on the sigmas of 3.2, of
+which 0.70 is itself inferred. The rows at 0.70 and 1.01 were computed by the same formula when the record was
+corrected on 12 December 2026 and are in the correction's log; the saved `.txt` holds 0.53, 0.81, 0.89 and 1.17.)
 
 What follows from it (inferred):
 
 1. **Near e = 0.5 a class median says almost nothing.** The one-sd range covers most of (0, 1).
-2. **Far from 0.5 it says which regime the edge is in.** With the substrate median, a true e of 0.05 or 0.95 is put on
-   the wrong side of 0.5 in about 7% of cases, a true 0.2 or 0.8 in about 25%.
+2. **Far from 0.5 it says which regime the edge is in.** With a per-substrate stand-in (0.89 to 1.01), a true e of
+   0.05 or 0.95 is put on the wrong side of 0.5 in about 7 to 10% of cases, a true 0.2 or 0.8 in about 25 to 28%.
 3. **The two ends differ in what is lost.** For an unsaturated edge (e near 1) the first-order gain is nearly right
-   and what is uncertain is the ceiling K/S0, by the full fold error (8-fold for a substrate median). For a saturated
-   edge (e near 0) the gain itself, about K/S0, carries the full fold error.
+   and what is uncertain is the ceiling K/S0, by the full fold error (8 to 10-fold for a per-substrate stand-in). For
+   a saturated edge (e near 0) the gain itself, about K/S0, carries the full fold error.
 4. **The falling branch amplifies it.** 9.81 note (2) gives the largest slope as 1/e² times the slope at rest: 400 at
-   e 0.05, 25 at 0.2, 4 at 0.5. An 8-fold error in a small e is a 64-fold error in that ratio. So the contraction
-   bound of note (2) would be set by the stand-in's error, not by physiology, on exactly the saturated edges.
+   e 0.05, 25 at 0.2, 4 at 0.5. An 8-fold error in a small e is a 64-fold error in that ratio, a 10-fold error a
+   100-fold one. So the contraction bound of note (2) would be set by the stand-in's error, not by physiology, on
+   exactly the saturated edges.
 5. **S0 adds its own error**, which this pass did not measure (the resting-concentration pass owes it). The two add in
    quadrature on the logit scale.
 
@@ -146,7 +176,11 @@ organised by exactly the classes 9.167 asks about:
 | All sites measured, taken together | above 1 at two-thirds (mammalian line, yeast, E. coli, Park) to 83% (E. coli, Bennett) of sites; "typically 2 times" (Dourado) | about 0.33 at 2 | Park; Bennett; Dourado |
 | Central carbon (glycolysis, TCA cycle, pentose phosphate) | within tenfold of 1 | about 0.1 to 0.9, centred near 0.5 | Bennett; Park |
 | Degradative (nucleotide, nucleoside, amino acid catabolism) | below 1 at 19 of 26; below 0.1 at 14 of 26 | above 0.5; above 0.9 for half | Bennett |
-| Inhibitor sites (Ki) | "near or below K_i" | about 0.5 or above | Park |
+| Inhibitor sites (Ki) | "near or below K_i" | e = Ki / (Ki + I0) about 0.5 or above. The edge's gain is -(1 - e), not -e (the falling form, 4.1 D4): magnitude about 0.5 or below, near zero for an inhibitor well under its Ki | Park |
+
+The first row has no edge in the graph to land on. ATP, NAD+ and NADPH are currency metabolites
+(`tag_currency_metabolites.py`), which receive the response and do not pass it on. The `cosubstrate_of` relation
+carries other metabolites, the carriers of `cofactor_edges.py` (4.2), and no source read measures S0/K for those.
 
 Against a median of K this has three properties. It needs no S0 for the edge, so it also answers 9.167's open point
 about an edge with no sourced S0. It is a class by pathway role, which the Human-GEM subsystem field can supply for
@@ -160,7 +194,10 @@ Bennett's 59% above tenfold, which counts the cofactor sites). **No source read 
 ### 3.5 Options for the owner on the class (nothing is ruled here)
 
 - **(A) Substrate median.** Where a pair has no Km, take the median Km of the same substrate at other enzymes, human
-  first. Residual 8-fold. One method across edges, in line with the uniform-method rule. Where the substrate has no
+  first. Residual 8 to 10-fold by two proxies (a structure model and a per-substrate linear model, 3.2); the median's
+  own residual is measured by no source read. It can be measured from Kroll's public tables (engineering; the
+  repository was closed to this machine on 12 December 2026) or read from ENKIE's Table S1. One method across edges,
+  in line with the uniform-method rule. Where the substrate has no
   Km at all, the edge has no K.
 - **(B) ENKIE's hierarchy as the stand-in**: a published multilevel estimate from substrate, EC-reaction and protein
   family, with a predicted uncertainty per value. Residual about 7-fold and known per edge. It is a fitted model of
@@ -182,8 +219,22 @@ residual error of the option chosen.
 
 Checks: `saturation_km_class_and_binding_steps_2026-12-12_derivation_checks.py`, output in the `.txt` beside it.
 
-- **One site, one step.** A rate or an occupancy proportional to S / (K + S) gives 9.81 note (2)'s map exactly, with
-  e = K / (K + S0). This covers a Michaelis-Menten enzyme at fixed co-substrates and a ligand at one site.
+- **One site, one step, rate rising with the ligand.** A rate or an occupancy proportional to S / (K + S) gives 9.81
+  note (2)'s map exactly, with e = K / (K + S0). This covers a Michaelis-Menten enzyme at fixed co-substrates and a
+  ligand at one site.
+- **D4. One site, one step, rate falling with the ligand (derived when the record was corrected, 12 December 2026;
+  checked numerically, log of the corrections, step 5).** A rate proportional to the unoccupied fraction K / (K + I),
+  with I = I0 (1 + x) and e = K / (K + I0), gives v / v0 = 1 / (1 + (1 - e) x), so the fractional change is
+  g(x) = -(1 - e) x / (1 + (1 - e) x). Its gain at rest is -(1 - e), its floor is -1 as the ligand rises, and its
+  ceiling I0 / K is reached as the ligand falls to zero. This is not note (2)'s map with the sign turned, whose gain
+  would be -e: the two agree only at e = 0.5. A ligand well under its K (e near 1) barely moves the rate; one well
+  above it (e near 0) has gain near -1. With a substrate competing at the same site, v = V S / (Km (1 + I / Ki) + S),
+  the gain is -(I0 / Ki) / (1 + I0 / Ki + S0 / Km), smaller again.
+- **D5. A reversible step's response to its product (derived from the reversible Michaelis-Menten rate law; no
+  source was read for it).** For v = (Vf S / Ks - Vr P / Kp) / (1 + S / Ks + P / Kp), the elasticity to the product
+  is -r / (1 - r) - (P / Kp) / (1 + S / Ks + P / Kp), where r = (Vr P / Kp) / (Vf S / Ks) is the mass-action ratio over
+  the equilibrium constant. The first term is thermodynamic, holds no binding constant and grows without bound as
+  the step nears equilibrium (r near 1); the second is the binding term, at most 1 in size.
 - **D1. Hyperbolic steps in series stay hyperbolic, with another constant.** If y = x / (x + K1) and
   z = y / (y + K2), then z = zmax x / (x + K) with zmax = 1 / (1 + K2) and K = K1 K2 / (1 + K2), which is below K1
   (checked to 6e-16). So a chain of saturable steps can be one Michaelis-Menten edge, but its K is a property of the
@@ -206,42 +257,54 @@ Checks: `saturation_km_class_and_binding_steps_2026-12-12_derivation_checks.py`,
 
 Read from the code on 12 December 2026; no v5 graph was available to count edges. "MM" is the map of 9.81 note (2).
 The class column answers the question asked: **one** binding step, **series** of steps, or **none** (a count, a
-composition or a physical law with no binding).
+composition or a physical law with no binding). The form column, added when the record was corrected on 12 December
+2026, says which map the physiology gives, since one step does not settle it: **rising** is note (2)'s map, gain e;
+**falling** is D4 of 4.1, gain -(1 - e); the other entries say why neither applies. The form column is derived or
+inferred throughout; no source read gives a map per relation.
 
-| Relation (where defined) | What the edge is | Class | What a saturating map would need |
-|---|---|---|---|
-| `substrate_of` metabolite -> reaction | a substrate binding its enzyme or carrier | **one** | Km of the pair; MM, or Hill where the enzyme is cooperative. For a transport reaction the Km is the carrier's for that solute at fixed co-ions (4.3) |
-| `cosubstrate_of` carrier metabolite -> reaction (`cofactor_edges.py`) | a currency pair member (ATP, NAD+) supplying a reaction | **one** | Km for the carrier; the sources find these sites saturated (3.4), so e is small |
-| `cofactor_of` metabolite -> gene (BRENDA, manganese) | a cofactor binding its enzyme | **one** | Km or Ka of the pair |
-| `activates`, `inhibits` metabolite -> gene (BRENDA) | an effector at an enzyme's regulatory or active site | **one** | Ka or Ki; Park finds these sites near or below Ki at rest, so e is near 0.5 or above |
-| `activates` ligand -> receptor activation node RCPT_ (`neurotransmission_regulation.py`) | transmitter occupying its receptor | **one** for a G-protein-coupled receptor's binding; **series** for a ligand-gated channel's opening (two binding steps then gating, 4.3) | Kd, or the EC50 and Hill coefficient of the channel |
-| `binds`, `targets` compound -> protein | a compound at its target | **one**, and already saturated as occupancy at the input (amendment item 29) | nothing further at the edge |
-| `sequesters` carrier -> compound | plasma protein binding a compound | **one** (per site) | the binding constant and the carrier's concentration; saturable only where the compound approaches the carrier's concentration |
-| `clears` enzyme -> compound | a clearing enzyme acting on a compound | **one**, as a consumer (section 5.1) | the enzyme's Km for the compound against its unbound concentration |
-| `oxidatively_modifies` oxidant -> gene | an oxidant reacting with a protein thiol or metal centre | **none**: a bimolecular reaction, first order in the oxidant, with no binding equilibrium | no Km; it saturates only when the target is fully modified, which is the floor or the ceiling of the target |
-| `binds` protein - protein (OmniPath, undirected) | complex formation | **one** step, but two-sided: either partner can be limiting | Kd and both concentrations; not the one-sided MM map |
-| `activates`, `inhibits` gene -> gene (OmniPath, curated) | signalling between proteins: phosphorylation, proteolysis, scaffolding | **series** in general (enzyme on protein substrate, often in cycles) | a concentration-response of the pair, not a binding constant; may be steeper than n = 1 (4.1) |
-| `couples_primary`, `couples_secondary` receptor -> G alpha | activated receptor catalysing nucleotide exchange | **series** (catalytic, one receptor turns over many G proteins) | a concentration-response; reserve lowers the midpoint (D1) |
-| `g_alpha_regulates_effector` G alpha -> effector | GTP-bound alpha subunit binding its effector | **one** binding step in principle | a Kd for the pair; none was read in this pass |
-| `regulates_release` RCPT_ node -> release reaction | receptor to G protein to channel or release machinery | **series** | a concentration-response of release against agonist |
-| `regulates_transcription_of` gene -> gene (CollecTRI) | factor binding, co-factor recruitment, initiation, and then the target's mRNA and protein | **series** | a dosage-response of the target; n sites allow a Hill coefficient up to n at equilibrium (4.1) |
-| `encodes` gene -> protein | transcription, translation, degradation | **series**, with no binding constant | none; linear in 9.81 note (3) |
-| `catalyzed_by` gene -> reaction (and `catalyzes_reverse_transport`, a relation name `reactome_import.py` takes as a parameter; seen in `tests/test_reactome_import.py`) | enzyme amount setting Vmax | **none** (rate is proportional to enzyme at fixed substrate) | none; linear is the physiology while the substrate is not depleted |
-| `member_of` gene -> complex or activation node | composition | **none** (a count; the limiting-member question is 9.168's) | none |
-| `product_of`, `coproduct_of` reaction -> metabolite | flux into a pool | **none** (stoichiometry) | none |
-| `depletes_substrate` reaction -> substrate (derived, -1) | flux out of a pool | **none** on the edge; with `substrate_of` it forms the consumer loop of section 5.1 | none on this edge |
-| `product_opposes` product -> reversible reaction (derived, -1) | mass action backwards | **one**, where the enzyme binds its product: the reverse Km | the product's Km in the reverse direction; otherwise linear near equilibrium |
-| `changes_ion_pool`, `changes_membrane_potential` reaction -> pool or potential | charge and ion bookkeeping | **none** | none |
-| `driving_force` pool or potential -> pore reaction | electrodiffusion (Nernst, Goldman-Hodgkin-Katz) | **none**; nonlinear, but not a saturation | none of this form |
-| `voltage_gates` potential -> pore reaction | a voltage sensor's Boltzmann distribution | **none** (no ligand); sigmoid in voltage | a half-activation voltage and slope, not K and S0 |
-| `changes_redox_pool`, `produces_oxidant` reaction or gene -> pool or oxidant | flux into or out of a pool | **none** | none |
-| `redox_capacity` pool -> reaction | glutathione or NADPH as a reaction's substrate | **one** | Km of the reaction for glutathione or NADPH |
+| Relation (where defined) | What the edge is | Class | Form of the map | What a saturating map would need |
+|---|---|---|---|---|
+| `substrate_of` metabolite -> reaction | a substrate binding its enzyme or carrier | **one** | rising | Km of the pair; MM, or Hill where the enzyme is cooperative. For a transport reaction the Km is the carrier's for that solute at fixed co-ions (4.3) |
+| `cosubstrate_of` carrier metabolite -> reaction (`cofactor_edges.py`) | a carrier supplying a reaction. By name: the biopterins, quinones, cytochromes, thioredoxins, ferredoxins, ascorbate, lipoamide, the acyl carrier protein, B6 and the folates. By the recurring-pair clause: PAPS, 2-oxoglutarate or glutamate in a transamination, aminoacyl-tRNA. Not ATP or NAD+: those are currency metabolites (`tag_currency_metabolites.py`), which the pair clause skips and which pass no response on | **one** | rising | Km for the carrier. No source read measures S0/K for these carriers. The saturation the sources report (3.4) is for ATP, NAD+ and NADPH and does not transfer to them, so e here is **not settled** |
+| `cofactor_of` metabolite -> gene (BRENDA, manganese) | a cofactor binding its enzyme | **one** | rising | Km or Ka of the pair |
+| `activates`, `inhibits` metabolite -> gene (BRENDA) | an effector at an enzyme's regulatory or active site | **one** | `activates`: rising, with e = Ka / (Ka + A0). `inhibits`: **falling**, with e = Ki / (Ki + I0); smaller again where a substrate competes (D4) | Ka or Ki. Park finds inhibitor sites near or below Ki at rest, so e is near 0.5 or above and the `inhibits` gain, -(1 - e), is of magnitude 0.5 or below |
+| `activates` ligand -> receptor activation node RCPT_ (`neurotransmission_regulation.py`) | transmitter occupying its receptor | **one** for a G-protein-coupled receptor's binding; **series** for a ligand-gated channel's opening (two binding steps then gating, 4.3) | rising with Kd for the receptor's binding; a Hill map (D3) for the channel | Kd, or the EC50 and Hill coefficient of the channel |
+| `binds`, `targets` compound -> protein | a compound at its target | **one**, and already saturated as occupancy at the input (amendment item 29) | none at the edge; occupancy is the input | nothing further at the edge |
+| `sequesters` carrier -> compound | plasma protein binding a compound | **one** (per site) | **falling** in the carrier: free fraction Kd / (Kd + C), so gain -(1 - e) with e = Kd / (Kd + C0), C0 the carrier's free sites. A tightly bound compound (C0 far above Kd) has gain near -1 | the binding constant and the carrier's concentration; saturable only where the compound approaches the carrier's concentration |
+| `clears` enzyme -> compound | a clearing enzyme acting on a compound | **one**, but the step's constant sits on the edge's target, which the enzyme consumes (section 5.1) | no map on this edge: rate is proportional to enzyme amount, so the source has no binding constant. The Km is the target's and enters as the consumer law of 5.1. While clearance is first order the compound's level goes as 1 / (1 + x) in the enzyme (inferred: level = input / (k E)) | the enzyme's Km for the compound against its unbound concentration |
+| `oxidatively_modifies` oxidant -> gene | an oxidant reacting with a protein thiol or metal centre | **none**: a bimolecular reaction, first order in the oxidant, with no binding equilibrium | linear (first order) | no Km; it saturates only when the target is fully modified, which is the floor or the ceiling of the target |
+| `binds` protein - protein (OmniPath, undirected) | complex formation | **one** step, but two-sided: either partner can be limiting | neither one-sided form | Kd and both concentrations; not the one-sided MM map |
+| `activates`, `inhibits` gene -> gene (OmniPath, curated) | signalling between proteins: phosphorylation, proteolysis, scaffolding | **series** in general (enzyme on protein substrate, often in cycles) | none sourced; a Hill map only from a concentration-response of the pair | a concentration-response of the pair, not a binding constant; may be steeper than n = 1 (4.1) |
+| `couples_primary`, `couples_secondary` receptor -> G alpha | activated receptor catalysing nucleotide exchange | **series** (catalytic, one receptor turns over many G proteins) | none sourced; hyperbolic with the cascade's own constant (D1) | a concentration-response; reserve lowers the midpoint (D1) |
+| `g_alpha_regulates_effector` G alpha -> effector | GTP-bound alpha subunit binding its effector | **one** binding step in principle | rising in the effector's occupancy by the subunit. The edge is signed (+1 Gs, -1 Gi/o in `build_physiology_graph.py`); at -1 the falling form would apply if occupancy inhibits fully, which was neither read nor derived for the cyclase | a Kd for the pair; none was read in this pass |
+| `regulates_release` RCPT_ node -> release reaction | receptor to G protein to channel or release machinery | **series** | none sourced | a concentration-response of release against agonist |
+| `regulates_transcription_of` gene -> gene (CollecTRI) | factor binding, co-factor recruitment, initiation, and then the target's mRNA and protein | **series** | none sourced; a repressing edge would follow a falling form, not note (2)'s map with the sign turned (inferred from D4) | a dosage-response of the target; n sites allow a Hill coefficient up to n at equilibrium (4.1) |
+| `encodes` gene -> protein | transcription, translation, degradation | **series**, with no binding constant | linear | none; linear in 9.81 note (3) |
+| `catalyzed_by` gene -> reaction (and `catalyzes_reverse_transport`, a relation name `reactome_import.py` takes as a parameter; seen in `tests/test_reactome_import.py`) | enzyme amount setting Vmax | **none** (rate is proportional to enzyme at fixed substrate) | linear | none; linear is the physiology while the substrate is not depleted |
+| `member_of` gene -> complex or activation node | composition | **none** (a count; the limiting-member question is 9.168's) | none | none |
+| `product_of`, `coproduct_of` reaction -> metabolite | flux into a pool | **none** (stoichiometry) | linear | none |
+| `depletes_substrate` reaction -> substrate (derived, -1) | flux out of a pool | **none** on the edge; with `substrate_of` it forms the consumer loop of section 5.1 | linear on the edge | none on this edge |
+| `product_opposes` product -> reversible reaction (derived, -1) | mass action backwards | **one** for the binding term only, where the enzyme binds its product; the thermodynamic term has no binding step | neither: elasticity -r / (1 - r) - (P / Kp) / (1 + S / Ks + P / Kp) (D5). Near equilibrium the thermodynamic term governs and is unbounded. Built as linearised mass action (`build_physiology_graph.py`) | the product's Kp, the substrate's Ks and the mass-action ratio r; no source was read for this row |
+| `changes_ion_pool`, `changes_membrane_potential` reaction -> pool or potential | charge and ion bookkeeping | **none** | linear | none |
+| `driving_force` pool or potential -> pore reaction | electrodiffusion (Nernst, Goldman-Hodgkin-Katz) | **none**; nonlinear, but not a saturation | the electrodiffusion law itself | none of this form |
+| `voltage_gates` potential -> pore reaction | a voltage sensor's Boltzmann distribution | **none** (no ligand); sigmoid in voltage | a Boltzmann function of voltage | a half-activation voltage and slope, not K and S0 |
+| `changes_redox_pool`, `produces_oxidant` reaction or gene -> pool or oxidant | flux into or out of a pool | **none** | linear | none |
+| `redox_capacity` pool -> reaction | glutathione or NADPH as a reaction's substrate | **one** | rising | Km of the reaction for glutathione or NADPH |
 
 Readings (inferred from the table):
 
-- **Note (3) of 9.81 holds, with five additions.** Its list (`substrate_of`, `cofactor_of`, metabolite `activates`
-  and `inhibits`, transport reactions) is right. The code has since gained `cosubstrate_of`, `redox_capacity`, the
-  ligand edge into RCPT_ nodes, `clears` and `product_opposes`, each of which is a binding step.
+- **Note (3) of 9.81 holds as a list of binding steps, with seven additions.** Its list (`substrate_of`,
+  `cofactor_of`, metabolite `activates` and `inhibits`, transport reactions) is right. The table classes as one step
+  seven relations or edges that note (3) does not name: `cosubstrate_of`, `redox_capacity`, the ligand edge into the
+  RCPT_ node of a G-protein-coupled receptor, `g_alpha_regulates_effector` (in principle; no constant was read),
+  `sequesters`, `clears` and `product_opposes`. Protein-protein `binds` is one step as well, but two-sided.
+- **One step does not settle the map (derived, D4 and D5 of 4.1).** Note (2)'s map is for a rate that rises with its
+  ligand. Among the one-step relations it applies as written to `substrate_of`, `cosubstrate_of`, `cofactor_of`,
+  metabolite `activates`, `redox_capacity` and the ligand edge of a G-protein-coupled receptor. Metabolite `inhibits`
+  and `sequesters` take the falling form, whose gain is -(1 - e). Note (2)'s map with the sign turned would give an
+  inhibitor well under its Ki a gain near one where the physiology gives near zero, and a tightly bound compound a
+  gain near zero where the physiology gives near one. `clears` holds its constant on the target, as a consumer.
+  `product_opposes` is governed near equilibrium by a thermodynamic term, and no source was read for it.
 - **`regulates_transcription_of` is not without a binding constant; it is several steps.** Note (3) lists it as
   linear for having none. The factor does bind DNA, but the edge runs to the target gene's product through
   recruitment, initiation and turnover, so no single K describes it. Measured dosage responses are often nonlinear:
@@ -297,10 +360,10 @@ Readings:
 
 ### 5.1 Which nodes are set against a saturable consumer
 
-**The criterion (D2, derived and checked).** A pool S produced at rate v and consumed by a Michaelis-Menten step
-V S / (K + S) rests at load rho = v0 / V = S0 / (K + S0) = 1 - e, where e is the elasticity of the consuming edge.
-Its response to production has slope 1 / (1 - rho) = 1 / e at rest, and no steady state exists once production
-exceeds V. So the settle-point record's node whose level is set against a saturable consumer is the same fact as a node whose
+**The criterion (D2, derived and checked).** A pool S produced at rate v and consumed by a Michaelis-Menten step V S /
+(K + S) rests at load rho = v0 / V = S0 / (K + S0) = 1 - e, where e is the elasticity of the consuming edge. Its
+response to production has slope 1 / (1 - rho) = 1 / e at rest, and no steady state exists once production exceeds V.
+So the settle-point record's node whose level is set against a saturable consumer is the same fact as a node whose
 dominant consuming edge has a small e, read from the pool's side. Three conditions make a node one of these:
 
 1. one consumer (or a few with similar Km) carries most of the pool's removal;
@@ -319,7 +382,7 @@ settle-point analysis and is **not answered here**.
 | Extracellular glutamate | EAAT2 and the other EAATs | "near 25 nM" in slice (Herman and Jahr 2007; reported values "range up to 4 microM") against Km 10 to 97 µM | below 0.003 at 25 nM; 0.04 to 0.3 at 4 µM | **No** at rest | measured values, inferred rho |
 | Extracellular GABA against its receptors (not a consumer; for scale) | | 20 to 500 nM against EC50 0.17 to 13 µM (Mortensen 2012) | | the high-affinity extrasynaptic isoforms sit near their EC50, the synaptic ones far below | measured |
 | Brain glucose | hexokinase 1 | Km 0.067 mM (Kapoor 1989); "unlike hexokinase 1, HK2 is not saturated at euglycemia" (Blazey 2025, a simulation in a human PET study) | high | **Yes by condition 2**, with a qualification: inhibited by glucose-6-phosphate and nucleotides to "3 to 5% of the uninhibited rate", the enzyme "responds to changes in glucose concentration" (Purich and Fromm 1971). Brain glucose concentration itself was **not read** in a source | measured Km, inferred load |
-| ATP, NAD+ | their many consumers | typically above 10 Km (Bennett; Park) | above 0.9 at each site | Condition 2 holds at nearly every consuming site, condition 3 does not: demand, not supply, sets their turnover, and the build treats them as currency pairs with no depletion edge (`cofactor_edges.py`) | measured ratio, inferred reading |
+| ATP, NAD+ | their many consumers | typically above 10 Km (Bennett; Park) | above 0.9 at each site | Condition 2 holds at nearly every consuming site, condition 3 does not: demand, not supply, sets their turnover, and the build tags them as currency metabolites, which receive the response and do not pass it on (`tag_currency_metabolites.py`; the module docstring of `linear_response_encoder.py`) | measured ratio, inferred reading |
 | Metabolites of biosynthetic pathways in general | their dominant enzyme | S0 above Km at two-thirds of sites; about 2 Km typical (Park; Dourado) | about 0.67 | **Often**: a slope of 1/e near 3 at the typical ratio, if condition 1 holds. Bennett says as much: insensitivity of flux to substrate "could potentially lead to large swings in metabolite concentrations" | measured ratio, inferred slope |
 | Substrates of degradative enzymes | the degrading enzyme | below Km at 19 of 26 (Bennett) | below 0.5 | **No** | measured |
 | A compound against its clearing enzyme (`clears`) | the clearing enzyme | not read in this pass | | Not settled here; it is the clearing-enzyme pass's question (`clearing_enzyme_coverage_2026-12-08.md`) | not settled |
@@ -369,7 +432,9 @@ pair are expressed in a class or one is near zero, as engineering on pinned file
 
 1. The standard deviation of Km within each level of a nested classification (substrate, EC-reaction, protein
    family, protein). ENKIE's Supplementary Table S1 holds it. Europe PMC's supplementary archive for PMC11588206
-   carries only a figure and a LaTeX auxiliary file; the publisher's supplement address was not tried.
+   carries only a figure and a LaTeX auxiliary file. The publisher's article page refused the reader on 12 December
+   2026 (HTTP 403), when the record was corrected. The same table holds the residual standard deviation, which is
+   the direct measurement of the floor that 3.2 infers as about 0.70.
 2. Bar-Even et al. 2011's own Km distributions by class (full text not open; the ACS page was not requested). The
    route is the owner's PDF or a library copy.
 3. Whether Km's predictability differs for human enzymes or brain isoforms.
@@ -381,6 +446,11 @@ pair are expressed in a class or one is near zero, as engineering on pinned file
 8. Where the 65 mutually negative pairs rest in brain cell classes, and whether the glucocorticoid receptor pairs are
    repression of each other's gene at all.
 9. Which pools have one dominant consumer in the v5 graph (no graph to read).
+10. The residual of a plain per-substrate median of Km (option A). The two figures given for it are proxies (3.2).
+    Kroll's public tables would give it by a leave-one-out median; their repository was closed to this machine on
+    12 December 2026 (HTTP 403 from two addresses on github.com, read as the proxy's answer).
+11. S0/K for the carriers that `cosubstrate_of` holds (biopterins, quinones, B6, folates and the rest).
+12. A sourced treatment of a reversible step's response to its product (`product_opposes`); D5 is derived, not read.
 
 Fetch outcomes are in the progress log. Europe PMC's full-text service did not serve 12 of the 18 articles requested
 (HTTP 500, 502 or 503, or a timeout): ten of them on two or more tries, two on a single try. By the standing rule
@@ -392,23 +462,32 @@ read beyond two abstracts; nothing here relies on any of the four.
 
 ## 7. Questions for the owner
 
-1. **The class for a missing Km** (9.167 leaves it open). Options A to D of section 3.5: (A) the substrate's median
-   Km across other enzymes, residual about 8-fold; (B) ENKIE's published multilevel estimate, about 7-fold with an
-   uncertainty per edge; (C) a class value of the ratio S0/K by pathway role, which sets e without K or S0; (D) no
-   stand-in, the edge stays linear. Which, or which combination?
+1. **The class for a missing Km** (9.167 leaves it open). Options A to D of section 3.5: (A) the substrate's median Km
+   across other enzymes, residual about 8 to 10-fold by two proxies, the median's own residual not yet measured; (B)
+   ENKIE's published multilevel estimate, about 7-fold with an uncertainty per edge; (C) a class value of the ratio
+   S0/K by pathway role, which sets e without K or S0; (D) no stand-in, the edge stays linear. Which, or which
+   combination?
 2. **A screen on the stand-in.** Should a stand-in K be used only where it settles the regime (for example S0 more
    than tenfold from it), and the edge left linear otherwise? Near e = 0.5 a class median carries almost no
    information (section 3.3).
 3. **Edges with no sourced S0.** Option (C) would give such edges an e by rule from their pathway role. Does that
    count as "a value for a group" in 9.167's sense, to be stated with the spread, or should those edges stay linear?
-4. **Sourced K values carry about 3.4-fold scatter** between measurements of the same pair. Where BRENDA holds
-   several values for a pair, is the rule the geometric mean of human values (the uniform choice), with the range
-   recorded beside it?
-5. **Which relations take an edge map.** Section 4.2 sorts them. Proposed for ruling, each on its own: (i) the
-   one-step relations of 9.81 note (3) plus `cosubstrate_of`, `redox_capacity`, the ligand edge into receptor
-   activation nodes, `clears` and `product_opposes`; (ii) ligand-gated channel activation as a Hill edge with a
-   per-isoform EC50 and coefficient from HEK cells; (iii) the multi-step signalling and transcription relations left
-   linear unless a concentration-response is sourced for the pair. Accept, change, or decide relation by relation?
+4. **Sourced K values carry scatter of their own** between measurements of the same pair: 3.4-fold as a mean
+   deviation (measured), about 5-fold as a standard deviation (inferred), against 8 to 10-fold for a per-substrate
+   stand-in. So a single sourced value is only modestly tighter than a stand-in. Where BRENDA holds several values
+   for a pair, is the rule the geometric mean of human values (the uniform choice), with the range recorded beside
+   it? And should the direct figure (ENKIE's Table S1) be read before a number for the floor is relied on?
+5. **Which relations take an edge map, and of which form.** Section 4.2 sorts them. Proposed for ruling, each on its
+   own: (i) note (2)'s map for the one-step relations whose rate rises with the ligand: `substrate_of`,
+   `cofactor_of`, metabolite `activates`, `cosubstrate_of`, `redox_capacity` and the ligand edge into the activation
+   node of a G-protein-coupled receptor; (ii) the falling form of D4, g(x) = -(1 - e) x / (1 + (1 - e) x), for
+   metabolite `inhibits` and `sequesters`, in place of note (2)'s map with the sign turned; (iii) no edge map for
+   `clears` (its constant enters on the compound node as a consumer, question 7) or for `product_opposes` (left as
+   linearised mass action until a source is read for the reversible step); (iv) `g_alpha_regulates_effector` left
+   linear until a constant is sourced for the subunit at its effector; (v) ligand-gated channel activation as a Hill
+   edge with a per-isoform EC50 and coefficient from HEK cells; (vi) the multi-step signalling and transcription
+   relations left linear unless a concentration-response is sourced for the pair. Accept, change, or decide relation
+   by relation?
 6. **`regulates_transcription_of`.** Note (3) of 9.81 calls it linear for having no binding constant. This pass
    reads it as several steps in series whose measured dosage responses are often nonlinear, with no constant per
    pair to source. Keep it linear and disclose, or queue a pass on the dosage-response data that exist (for example
@@ -419,8 +498,9 @@ read beyond two abstracts; nothing here relies on any of the four.
    at the fixed point) one for the settle-point analysis to answer first?
 8. **Mutually repressing pairs.** Would the owner like the expression of the 65 CollecTRI pairs tabulated per cell
    class from the pinned HPA and Siletti files (engineering), so that "near the floor" can be read per pair?
-9. **Three full texts to supply or approve a route for**: Bar-Even et al. 2011 (ACS, not open), ENKIE's supplement
-   (the publisher's site), and Schneider et al. 2013 and Lagrange et al. 2018 if Europe PMC keeps failing (PubMed
+9. **Full texts and data to supply or approve a route for**: Bar-Even et al. 2011 (ACS, not open), ENKIE's supplement
+   (the publisher's site, which refused the reader on 12 December 2026), Kroll's data repository on github.com
+   (closed to this machine), and Schneider et al. 2013 and Lagrange et al. 2018 if Europe PMC keeps failing (PubMed
    Central holds both).
 
 ## 8. Works relied on, with the copy read
@@ -478,6 +558,8 @@ volume and page fields marked "from memory".
 Beside this record, in `docs/records/2026-12/`:
 
 - `saturation_km_class_and_binding_steps_2026-12-12.progress.md`: the progress log, step by step.
+- `...check.md` and `...mech.md` (with their progress logs): the check of substance and the mechanical check.
+- `...fix.progress.md`: the log of the corrections of 12 December 2026, with their arithmetic and the routes tried.
 - `..._e_error.py`, `..._e_error.txt`: what an error in log10 K does to e (section 3.3).
 - `..._derivation_checks.py`, `..._derivation_checks.txt`: numerical checks of D1, D2, D3.
 - `..._collectri_mutual_repression.py`, `..._collectri_mutual_repression.txt`: the count and list of the 65 pairs.
