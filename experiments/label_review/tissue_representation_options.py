@@ -10,7 +10,8 @@ has moved" is a quantity. The graph carries nothing of the kind today: one scala
 maximum median expression over GTEx's brain tissues, and a boolean derived from it. (Since 12 December 2026 the build
 gives reactions the scalar from the genes that catalyze them and the boolean when any of those genes carries it,
 decision 9.169; until then build_physiology_graph.propagate_brain_expression_to_reactions read the catalysis edges
-backwards, so no graph built before then carries either on a reaction.) This script measures the options
+backwards and set no boolean on a reaction, so no graph built before then carries the scalar on a reaction or the
+boolean True on one.) This script measures the options
 that the data already on disk would support, and the one number that decides whether any of them answers the
 question: how many tissues a gene is expressed in. A gene expressed everywhere cannot tell one tissue from another,
 so if the median gene is expressed in most tissues then a tissue partition of the nodes does not exist and only a

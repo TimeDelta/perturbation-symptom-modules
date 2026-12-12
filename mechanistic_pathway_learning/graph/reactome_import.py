@@ -952,17 +952,15 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     # A population node's gene rule and brain expression are its own catalysts', not the reaction's: the rule is what
     # the reaction's descriptors and cell-class weights are evaluated from (restrict_gene_rule), and the expression
     # (brain_median_tpm_max, brain_expression_known) is the largest over its catalysts, the rule that
-    # graph/build_physiology_graph.propagate_brain_expression_to_reactions applies to a reaction. Until 12 December 2026
-    # that function read each catalyzed_by edge the wrong way round and gave no reaction a value (decision 9.169), so in
-    # the graph this import writes (experiments/build_neuronal_graph_variant.py) over a base graph of
-    # build_physiology_graph built before then, the population nodes of a split Human-GEM reaction are the only
-    # reaction nodes that carry one. The node's other columns, brain_expressed among them, are the reaction's (a new
-    # node copies them, its node_id and display_name aside, and the degree of every node is counted again at the end).
-    # Since 12 December 2026 build_physiology_graph sets that flag on a reaction when any gene that catalyses it carries
-    # it (decision 9.169), so a population node takes the flag of the whole reaction's catalysts while its value is its
-    # own catalysts'; on a base graph built before then the flag is False on every reaction. The rule (where the
-    # reaction has one) and the expression are written over the node table at the end, for a population that keeps the
-    # reaction as for a new node.
+    # graph/build_physiology_graph.propagate_brain_expression_to_reactions applies to a reaction; its brain_expressed is
+    # True when any of its own catalysts carries it, the rule that function applies to a reaction since 12 December
+    # 2026 (decision 9.169). Until 12 December 2026 that function read each catalyzed_by edge the wrong way round and
+    # gave no reaction a value or the flag (decision 9.169), so in the graph this import writes
+    # (experiments/build_neuronal_graph_variant.py) over a base graph of build_physiology_graph built before then, the
+    # population nodes of a split Human-GEM reaction are the only reaction nodes that carry a value or the flag True.
+    # The node's other columns are the reaction's (a new node copies them, its node_id and display_name aside, and the
+    # degree of every node is counted again at the end). The rule (where the reaction has one) and the expression are
+    # written over the node table at the end, for a population that keeps the reaction as for a new node.
     human_gem_participants = dict(human_gem_participants)
     base_nodes = nodes.set_index("node_id", drop=False)
     split_node_values: dict[str, dict] = {}
@@ -1019,6 +1017,9 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                 values_of_node["brain_median_tpm_max"] = expression.max() if expression.notna().any() else float("nan")
                 if "brain_expression_known" in nodes.columns:
                     values_of_node["brain_expression_known"] = bool(expression.notna().any())
+            if "brain_expressed" in nodes.columns:  # decision 9.169's rule, on the population's own catalysts
+                flags = base_nodes.reindex([f"GENE:{gene}" for gene in genes]).brain_expressed
+                values_of_node["brain_expressed"] = bool(flags.eq(True).any())  # unknown reads as not expressed
             split_node_values[population.node_id] = values_of_node
             catalysts_of[population.node_id] = genes
             if participants:

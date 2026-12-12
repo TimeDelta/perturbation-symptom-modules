@@ -670,8 +670,8 @@ def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataF
     node takes the flags as False). No later stage calls this again: a reaction a later stage adds (the manganese
     extension, the neuronal variant) has no value and no flag, which the loader reads as not expressed, except a
     population node of amendment item 37a's split of a Human-GEM reaction (graph/reactome_import.py, only under
-    --membrane-potential pores_and_clamped_pools), which takes the largest value over its own catalysts and copies the
-    flag of the reaction it splits; and a catalysis edge the neuronal variant removes
+    --membrane-potential pores_and_clamped_pools), which takes the largest value over its own catalysts and
+    brain_expressed when any of them carries it; and a catalysis edge the neuronal variant removes
     (experiments/build_neuronal_graph_variant.py, HUMAN_GEM_CATALYSIS_REMOVED) still counts in its reaction's value and
     flag.
 

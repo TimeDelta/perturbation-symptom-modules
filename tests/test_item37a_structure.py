@@ -24,6 +24,7 @@ from experiments.build_neuronal_graph_variant import (
     REACTOME_ENTITY_MEMBERS_REMOVED,
     REACTOME_REACTION_CATALYSTS_REMOVED,
 )
+from mechanistic_pathway_learning.graph.build_physiology_graph import propagate_brain_expression_to_reactions
 from mechanistic_pathway_learning.graph.membrane_potential import (
     MIXED_PORE_PERMEABILITIES, conductance_edge_for_a_pore, mixed_pore_classes_assembled, mixed_pore_weight_millivolts)
 from mechanistic_pathway_learning.graph.reactome_import import (
@@ -633,3 +634,26 @@ def test_each_population_takes_its_own_gene_rule_and_expression():
     assert rows.loc["MAR06534_CHLORIDE_PORE", "gene_reaction_rule"] == "ENSG00000147606 or ENSG00000174502"
     assert rows.loc["MAR06534_CHLORIDE_PORE", "brain_median_tpm_max"] == 1.0
     assert rows.loc["MAR06534_CHLORIDE_PORE", "subsystem"] == "Transport reactions", "the rest of the row is the reaction's"
+
+
+def test_each_population_takes_brain_expressed_from_its_own_catalysts():
+    """Decision 9.169's rule (a reaction is flagged when any gene that catalyses it is flagged) reaches a population
+    node through its own catalysts, as its value does: after propagate_brain_expression_to_reactions flags MAR06534 on
+    SLC26A8, the chloride pore, whose catalysts SLC26A7 and SLC26A9 are both under the threshold, is not flagged. The
+    threshold is the build's default --brain-expression-minimum-tpm, 1 TPM."""
+    nodes, edges = graph_with_the_split_reactions()
+    nodes = nodes.assign(brain_median_tpm_max=float("nan"), brain_expression_known=False, brain_expressed=False)
+    expression = {"KCNJ8": 0.4, "KCNJ11": 40.0, "ABCC8": 0.3, "ABCC9": 0.2, "SLC26A2": 0.2, "SLC26A7": 0.9, "SLC26A8": 5.0, "SLC26A9": 0.5}
+    for gene, value in expression.items():
+        nodes.loc[nodes.node_id == f"GENE:{gene}", ["brain_median_tpm_max", "brain_expression_known", "brain_expressed"]] = [
+            value, True, value >= 1.0]
+    nodes = propagate_brain_expression_to_reactions(nodes, edges)
+    assert nodes.set_index("node_id").brain_expressed[["MAR06534", "MAR05433"]].tolist() == [True, True], (
+        "the whole reactions are flagged, on SLC26A8 and on KCNJ11")
+    table, _, _, _ = human_gem_split_import(nodes=nodes, edges=edges)
+    rows = table.set_index("node_id")
+    assert rows.loc["MAR06534_CHLORIDE_PORE", "brain_median_tpm_max"] == 0.9
+    populations = ["MAR06534_CHLORIDE_PORE", "MAR06534", "MAR05433_KIR6_1", "MAR05433_KIR6_2"]
+    assert rows.loc[populations, "brain_expressed"].tolist() == [False, True, False, True], (
+        "the pore's SLC26A7 and SLC26A9, and Kir6.1's KCNJ8, ABCC8 and ABCC9, are under the threshold; the carrier "
+        "keeps SLC26A8 and Kir6.2 KCNJ11")
