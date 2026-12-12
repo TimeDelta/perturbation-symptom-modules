@@ -1,7 +1,9 @@
 """Amendment item 37b's two code parts: the region rule (a gene is brain-expressed when it reaches the threshold in any
 brain region of GTEx or of HPA's regional bulk) and the annotation order (the expression values are attached after the
 last build stage that adds gene nodes, with a test that fails while a gene node whose symbol is in the expression table
-carries no value). graph/build_physiology_graph.py and experiments/build_neuronal_graph_variant.py hold the code."""
+carries no value). graph/build_physiology_graph.py and experiments/build_neuronal_graph_variant.py hold the code. Also
+decision 9.169's reaction value and flag on the finished tables of the two variant stages, which
+experiments/build_manganese_graph_variant.py and the neuronal builder's attachment give every reaction."""
 from __future__ import annotations
 
 import ast
@@ -11,7 +13,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from experiments.build_neuronal_graph_variant import attach_expression_after_the_last_gene_node
+from experiments.build_neuronal_graph_variant import CURATED_REACTIONS, HUMAN_GEM_CATALYSIS_REMOVED, attach_expression_after_the_last_gene_node
 from experiments.set_aside_predating_graphs import EXPRESSION_COLUMN, graph_predates_region_rule, node_columns
 from mechanistic_pathway_learning.graph.build_physiology_graph import (
     DEFAULT_GTEX_MEDIAN_TPM_PATH,
@@ -27,6 +29,7 @@ from mechanistic_pathway_learning.graph.build_physiology_graph import (
     load_expression_tables,
     load_hpa_brain_region_expression,
 )
+from mechanistic_pathway_learning.graph.curated_mechanisms import DEFAULT_CURATED_MECHANISMS_PATH, add_curated_mechanisms, read_curated_mechanisms
 from mechanistic_pathway_learning.graph.manganese_extension import add_manganese
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -218,6 +221,114 @@ def test_no_stage_adds_a_node_after_the_values_are_attached() -> None:
     attachment = [line for line, called in assigned.items() if called == "attach_expression_values"]
     layers = [line for line, called in assigned.items() if called.startswith("build_")]
     assert len(attachment) == 1 and layers and max(layers) < attachment[0], assigned
+
+
+def test_no_catalysis_edge_changes_after_the_reactions_take_their_values() -> None:
+    """Decision 9.169's rule on the finished tables, in the two variant builders' code: in the neuronal builder no
+    assignment of the edge table follows the attachment (which ends by giving every reaction its value and flag), and the
+    manganese builder gives its reactions theirs after it adds its edges and before it writes the table."""
+    neuronal = function_named(REPOSITORY_ROOT / "experiments" / "build_neuronal_graph_variant.py", "main")
+    attachment = [line for line, called in assignment_lines(neuronal, "new_nodes").items() if called == "attach_expression_after_the_last_gene_node"]
+    edges_assigned = assignment_lines(neuronal, "new_edges")
+    assert len(attachment) == 1 and edges_assigned and max(edges_assigned) < attachment[0], edges_assigned
+
+    manganese = function_named(REPOSITORY_ROOT / "experiments" / "build_manganese_graph_variant.py", "main")
+    assigned = assignment_lines(manganese, "new_nodes")
+    propagation = [line for line, called in assigned.items() if called == "propagate_brain_expression_to_reactions"]
+    extension = [line for line, called in assigned.items() if called == "add_manganese"]
+    assert len(propagation) == 1 and len(extension) == 1 and extension[0] < propagation[0], assigned
+    assert max(assignment_lines(manganese, "new_edges")) < propagation[0]
+    writes = [node.lineno for node in ast.walk(manganese) if isinstance(node, ast.Call) and ast.unparse(node.func) == "new_nodes.to_parquet"]
+    assert writes and min(writes) > propagation[0]
+
+
+def write_catalyst_gct(path: Path) -> None:
+    """GTEx medians for the catalysts of the reactions the variant stages add or rewire."""
+    header = ["Name", "Description", "Liver", "Brain_Cortex", "Brain_Hypothalamus"]
+    rows = [
+        ["ENSG00000132763.15", "MMACHC", "6", "3.9", "2.0"],      # MAR08613's one catalyst, from the curated table
+        ["ENSG00000144285.15", "SCN1A", "0.1", "12", "9"],        # catalysts of the curated MAR_NAV_SODIUM
+        ["ENSG00000136531.16", "SCN2A", "0.1", "20", "11"],
+        ["ENSG00000007314.12", "SCN4A", "1", "0.2", "0.1"],       # below the threshold in every brain tissue
+        ["ENSG00000089060.12", "SLC8B1", "9", "11.97", "8"],      # MAR09580's one catalyst in Human-GEM, which the neuronal stage removes
+        ["ENSG00000104635.14", "SLC39A14", "40", "5", "3"],       # catalysts of the manganese uptake
+        ["ENSG00000138821.13", "SLC39A8", "10", "0.5", "0.4"],
+        ["ENSG00000196660.10", "SLC30A10", "30", "4", "6"],       # the manganese exporter, added by the manganese variant
+        ["ENSG00000142319.18", "SLC6A3", "0.1", "0.3", "2.5"],    # the transporter of the curated MAR_DOPAMINE_EFFLUX
+    ]
+    path.write_text(f"#1.2\n{len(rows)}\t3\n" + "\n".join("\t".join(row) for row in [header, *rows]) + "\n")
+
+
+def test_every_reaction_of_the_variants_finished_tables_takes_its_catalysts_value_and_flag(tmp_path: Path, monkeypatch) -> None:
+    """Decision 9.169's rule on the tables the variant stages write: the manganese builder's finished table gives its
+    transport reactions their transporters' value and flag; in the neuronal stage's finished table MAR08613 takes
+    MMACHC's through the curated edge (docs/curated_dead_end_mechanisms.csv), a curated reaction (MAR_NAV_SODIUM) and a
+    curated reverse-transport reaction (MAR_DOPAMINE_EFFLUX, catalyzes_reverse_transport) take their catalysts', and
+    MAR09580, whose one catalysis edge HUMAN_GEM_CATALYSIS_REMOVED removes, takes none."""
+    from experiments import build_manganese_graph_variant
+
+    write_catalyst_gct(tmp_path / "median_tpm.gct")
+    tables = ExpressionTables(load_brain_expression(tmp_path / "median_tpm.gct"), None, pd.DataFrame(columns=["ensembl_gene_id", "gene_symbol", "cell_class_ncpm_max"]),
+                              {"hpa_brain_region": "not read", "cell_class_expression": None})
+    symbols = ("MMACHC", "SCN1A", "SCN2A", "SCN4A", "SLC8B1", "SLC39A14", "SLC39A8", "SLC6A3")
+    reaction = {"node_type": "reaction", "display_name": "r", "degree": 1}
+    nodes = pd.DataFrame([gene(symbol) for symbol in symbols] + [{**reaction, "node_id": "MAR08613"}, {**reaction, "node_id": "MAR09580"}])
+    edge = {"relation_type": "catalyzed_by", "sign": 1.0, "evidence_source": "Human-GEM GPR"}
+    edges = pd.DataFrame([{**edge, "source_id": "GENE:SLC8B1", "target_id": "MAR09580"}])
+    base = attach_expression_values(nodes, edges, tables, 1.0).set_index("node_id")
+    assert base.loc["MAR09580", "brain_median_tpm_max"] == 11.97 and base.loc["MAR09580", "brain_expressed"]
+    assert pd.isna(base.loc["MAR08613", "brain_median_tpm_max"]) and not base.loc["MAR08613", "brain_expressed"], "no catalyst in the base graph"
+
+    # the manganese builder, run on the base graph as scripts/rebuild_data_layer.sh runs it
+    graph = tmp_path / "graph_full"
+    graph.mkdir()
+    base.reset_index().to_parquet(graph / "nodes.parquet")
+    edges.to_parquet(graph / "edges.parquet")
+    (graph / "relation_types.json").write_text('["catalyzed_by"]')
+    (tmp_path / "cofactors.tsv").write_text("Gene Names (primary)\tCofactor\tSubcellular location [CC]\n")
+    monkeypatch.setattr("sys.argv", ["build_manganese_graph_variant.py", "--graph-dirs", str(graph), "--cofactor-table", str(tmp_path / "cofactors.tsv")])
+    build_manganese_graph_variant.main()
+    manganese_nodes = pd.read_parquet(tmp_path / "graph_full_manganese" / "nodes.parquet")
+    manganese_edges = pd.read_parquet(tmp_path / "graph_full_manganese" / "edges.parquet")
+    by_id = manganese_nodes.set_index("node_id")
+    assert by_id.loc["MAR_MN2_UPTAKE", "brain_median_tpm_max"] == 5.0 and by_id.loc["MAR_MN2_UPTAKE", "brain_expressed"]  # SLC39A14's, the larger
+    assert by_id.loc["MAR_MN2_UPTAKE", "brain_expression_known"] and not by_id.loc["MAR_MN2_UPTAKE", "expression_below_detection"]
+    # SLC30A10 is added here from a blank row and carries no value until the neuronal stage attaches the values
+    assert pd.isna(by_id.loc["MAR_MN2_EXPORT", "brain_median_tpm_max"]) and not by_id.loc["MAR_MN2_EXPORT", "brain_expressed"]
+    assert by_id.loc["MAR09580", "brain_median_tpm_max"] == 11.97, "the manganese variant keeps the base graph's catalysis"
+
+    # the neuronal stage: a curated reaction from a blank row with its catalysts' edges (reactome_import), the curated
+    # MMACHC edge, and the removal of the misplaced Human-GEM catalysis
+    blank = {column: None for column in manganese_nodes.columns}
+    curated = {curated.reaction_id: curated for curated in CURATED_REACTIONS}
+    gene_ids = set(manganese_nodes.loc[manganese_nodes.node_type == "gene", "node_id"])
+    added_nodes, added_edges = [], []
+    for reaction_id in ("MAR_NAV_SODIUM", "MAR_DOPAMINE_EFFLUX"):
+        added_nodes.append({**blank, "node_id": reaction_id, "node_type": "reaction", "display_name": curated[reaction_id].display_name, "degree": 0})
+        added_edges += [{**edge, "source_id": f"GENE:{catalyst}", "target_id": reaction_id, "relation_type": curated[reaction_id].catalysis_relation}
+                        for catalyst in curated[reaction_id].catalysts if f"GENE:{catalyst}" in gene_ids]
+    assert {row["relation_type"] for row in added_edges if row["target_id"] == "MAR_DOPAMINE_EFFLUX"} == {"catalyzes_reverse_transport"}
+    finished_nodes = pd.concat([manganese_nodes, pd.DataFrame(added_nodes)], ignore_index=True)
+    finished_edges = pd.concat([manganese_edges, pd.DataFrame(added_edges)], ignore_index=True)
+    removed = {(f"GENE:{gene_symbol}", reaction_id) for gene_symbol, reaction_id in HUMAN_GEM_CATALYSIS_REMOVED}
+    assert ("GENE:SLC8B1", "MAR09580") in removed
+    finished_edges = finished_edges[~pd.Series(list(zip(finished_edges.source_id, finished_edges.target_id))).isin(removed).to_numpy()]
+    curated_rows = read_curated_mechanisms(REPOSITORY_ROOT / DEFAULT_CURATED_MECHANISMS_PATH)
+    curated_rows = curated_rows[curated_rows.target_id == "MAR08613"].reset_index(drop=True)
+    assert list(zip(curated_rows.source_id, curated_rows.relation_type)) == [("GENE:MMACHC", "catalyzed_by")]
+    finished_nodes, finished_edges, _, _ = add_curated_mechanisms(finished_nodes, finished_edges, ["catalyzed_by", "catalyzes_reverse_transport"], curated_rows)
+
+    attached, _ = attach_expression_after_the_last_gene_node(finished_nodes, finished_edges, tables, True, 1.0, 1.0)
+    by_id = attached.set_index("node_id")
+    assert by_id.loc["MAR08613", "brain_median_tpm_max"] == by_id.loc["GENE:MMACHC", "brain_median_tpm_max"] == 3.9
+    assert by_id.loc["MAR08613", "brain_expressed"] and by_id.loc["MAR08613", "brain_expression_known"]
+    assert by_id.loc["MAR_NAV_SODIUM", "brain_median_tpm_max"] == 20.0 and by_id.loc["MAR_NAV_SODIUM", "brain_expressed"]  # SCN2A's, the largest
+    assert by_id.loc["MAR_DOPAMINE_EFFLUX", "brain_median_tpm_max"] == 2.5 and by_id.loc["MAR_DOPAMINE_EFFLUX", "brain_expressed"]
+    assert by_id.loc["MAR_MN2_EXPORT", "brain_median_tpm_max"] == 6.0 and by_id.loc["MAR_MN2_EXPORT", "brain_expressed"], "SLC30A10's, attached here"
+    assert pd.isna(by_id.loc["MAR09580", "brain_median_tpm_max"]) and not by_id.loc["MAR09580", "brain_expressed"]
+    assert not by_id.loc["MAR09580", "brain_expression_known"], "the removed edge no longer counts"
+    reactions = attached[attached.node_type == "reaction"]
+    assert not reactions.expression_below_detection.astype(bool).any()
 
 
 PROCESSED = REPOSITORY_ROOT / "data" / "processed"

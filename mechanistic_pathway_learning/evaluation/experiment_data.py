@@ -72,8 +72,9 @@ class ExperimentData:
     node_brain_expression: np.ndarray | None = None
     # amendment item 37b's region rule: at least the build threshold in one GTEx brain tissue or one brain region of HPA's
     # regional bulk (GTEx alone on a graph built before 12 December 2026); False when unknown; a reaction's is True when
-    # any gene that catalyses it is flagged (build_physiology_graph.propagate_brain_expression_to_reactions), on a graph
-    # built since 12 December 2026 (decision 9.169); on one built before, False on every reaction
+    # any gene that catalyses it is flagged, on a graph built since 12 December 2026 (decision 9.169), whose base build
+    # and manganese and neuronal variants each apply that rule to every reaction of their finished tables
+    # (build_physiology_graph.propagate_brain_expression_to_reactions); on one built before, False on every reaction
     node_brain_expressed: np.ndarray | None = None
     edge_sign: np.ndarray | None = None  # +1 activating, -1 inhibiting or repressing, 0 unsigned (binds); +1 where the graph has no sign column
     edge_stoichiometric_coefficient: np.ndarray | None = None  # item 20: copies of the source one turnover uses;

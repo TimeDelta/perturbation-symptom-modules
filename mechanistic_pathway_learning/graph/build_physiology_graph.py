@@ -732,31 +732,41 @@ def expression_below_detection_flags(nodes: pd.DataFrame, detection_threshold_nc
     return flag("brain_expression_known") & ~flag("brain_expressed") & below_detection_in_every_class & ~is_reaction
 
 
+# The relations of a gene-to-reaction catalysis edge: catalyzed_by, and catalyzes_reverse_transport, which the curated
+# reverse-transport reactions of experiments/build_neuronal_graph_variant.py (MAR_DOPAMINE_EFFLUX,
+# MAR_NORADRENALINE_EFFLUX, MAR_SEROTONIN_EFFLUX) give their transporter so that the model can weigh efflux apart from
+# uptake (reactome_import.CuratedReaction.catalysis_relation); the gene is the reaction's catalyst either way.
+REACTION_CATALYSIS_RELATIONS = ("catalyzed_by", "catalyzes_reverse_transport")
+
+
 def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataFrame,
                                             detection_threshold_ncpm: float = DETECTION_THRESHOLD_NCPM) -> pd.DataFrame:
     """Reaction nodes take the largest brain_median_tpm_max, and the largest hpa_brain_region_max where the nodes carry
-    it, over the gene nodes linked to them by catalyzed_by edges, brain_expression_known when either is known, and
-    brain_expressed when any of those genes carries it; a reaction none of whose catalysing genes has a value, or with no
-    catalyst, keeps NaN and brain_expression_known False, and a reaction none of whose catalysing genes is flagged, or
-    with no catalyst, takes brain_expressed False. Only reaction rows change: every other node keeps the
-    brain_expression_known and brain_expressed it came with (until 12 December 2026 this function recomputed
-    brain_expression_known for every node from brain_median_tpm_max, which under item 37b's region rule would have unset
-    it on a gene known to HPA alone).
+    it, over the gene nodes linked to them by catalysis edges (REACTION_CATALYSIS_RELATIONS: catalyzed_by, and
+    catalyzes_reverse_transport, the relation of the curated reverse-transport reactions, which until 12 December 2026
+    did not count), brain_expression_known when either is known, and brain_expressed when any of those genes carries it;
+    a reaction none of whose catalysing genes has a value, or with no catalyst, keeps NaN and brain_expression_known
+    False, and a reaction none of whose catalysing genes is flagged, or with no catalyst, takes brain_expressed False.
+    Only reaction rows change: every other node keeps the brain_expression_known and brain_expressed it came with (until
+    12 December 2026 this function recomputed brain_expression_known for every node from brain_median_tpm_max, which
+    under item 37b's region rule would have unset it on a gene known to HPA alone).
 
     The two ends of an edge are told apart by node type, the reaction end being the reaction node and the catalyst end
-    the gene node, so the result does not depend on which way the edge runs (every writer stores catalyzed_by as
+    the gene node, so the result does not depend on which way the edge runs (every writer stores a catalysis edge as
     catalyst -> reaction); a catalyst that is not a gene node (a complex of the Reactome import, a protein_entity node)
-    does not count. The base build calls this on the merged graph, through attach_expression_values, and
-    experiments/build_neuronal_graph_variant.py calls it again on its finished table in the same way (amendment item
-    37b), so every reaction of that table takes its value and flag from the catalysis edges that table holds: a reaction
-    the manganese extension or the neuronal variant adds, a catalysis edge the neuronal variant adds (GENE:MMACHC ->
-    MAR08613, docs/curated_dead_end_mechanisms.csv), and a population node of amendment item 37a's split of a Human-GEM
-    reaction (graph/reactome_import.py, only under --membrane-potential pores_and_clamped_pools), whose catalysis edges
-    are those of its own catalysts; a catalysis edge the neuronal variant removes (HUMAN_GEM_CATALYSIS_REMOVED) no longer
-    counts. The gene and protein split runs later and keeps the expression columns where they are (gene and reaction
-    nodes; a protein node takes the flags as False). The manganese variant's own table
-    (experiments/build_manganese_graph_variant.py) is not passed through this function, so a reaction it adds has no
-    value and no flag there, which the loader reads as not expressed.
+    does not count. The base build calls this on the merged graph, through attach_expression_values, and both variant
+    builders call it again on their finished tables: experiments/build_manganese_graph_variant.py directly, and
+    experiments/build_neuronal_graph_variant.py through attach_expression_values (amendment item 37b). So every reaction
+    of those tables takes its value and flag from the catalysis edges the table holds, read as the finished graph holds
+    them: a reaction the manganese extension or the neuronal variant adds, a catalysis edge the neuronal variant adds
+    (GENE:MMACHC -> MAR08613, docs/curated_dead_end_mechanisms.csv), and a population node of amendment item 37a's split
+    of a Human-GEM reaction (graph/reactome_import.py, only under --membrane-potential pores_and_clamped_pools), whose
+    catalysis edges are those of its own catalysts. A catalysis edge the neuronal variant removes
+    (HUMAN_GEM_CATALYSIS_REMOVED) no longer counts: MAR09580, whose one catalyst in Human-GEM is SLC8B1, which that
+    table removes, takes no value and the flag False in the neuronal variant, where the base graph gives it SLC8B1's.
+    The gene and protein split runs later and keeps the expression columns where they are (gene and reaction nodes; a
+    protein node takes the flags as False). A table whose nodes carry no expression columns (the slice lineage, copied
+    from data/releases/v0.4) is not passed through this function by either variant.
 
     brain_expressed on a reaction is the owner's ruling of 8 December 2026 on question 14 (decision 9.169): a reaction
     takes the flag when any of its catalysing genes is flagged, a gene with unknown expression read as not flagged. The
@@ -774,14 +784,14 @@ def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataF
 
     Until 12 December 2026, when this function's fix and the flag reached main (decision 9.169), the function found the
     gene end by membership of an index of every node, which a reaction passes too, so it read each gene -> reaction edge
-    backwards, took the reactions' own NaN as the value and left every reaction without one: no graph built before then
-    carries a value on a reaction (data/releases/v0.4/graph_full, built 6 October 2026: 0 of 12,877 reactions), and none
-    carries brain_expressed True on a reaction."""
+    backwards, took the reactions' own NaN as the value and left every reaction without one: no reaction this function
+    wrote before then carries a value (data/releases/v0.4/graph_full, built 6 October 2026: 0 of 12,877 reactions), and
+    none carries brain_expressed True."""
     nodes = nodes.copy()
     by_id = nodes.drop_duplicates("node_id").set_index("node_id")
     node_type = by_id["node_type"]
     expressed = by_id["brain_expressed"].eq(True)  # unknown reads as not expressed
-    catalysis = edges.loc[edges.relation_type == "catalyzed_by", ["source_id", "target_id"]]
+    catalysis = edges.loc[edges.relation_type.isin(REACTION_CATALYSIS_RELATIONS), ["source_id", "target_id"]]
     source_type, target_type = catalysis.source_id.map(node_type), catalysis.target_id.map(node_type)
     gene_to_reaction = (source_type == "gene") & (target_type == "reaction")
     reaction_to_gene = (source_type == "reaction") & (target_type == "gene")

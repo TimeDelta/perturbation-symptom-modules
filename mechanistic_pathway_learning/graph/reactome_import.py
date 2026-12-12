@@ -953,11 +953,15 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     # the reaction's descriptors and cell-class weights are evaluated from (restrict_gene_rule), and the expression
     # (brain_median_tpm_max, brain_expression_known) is the largest over its catalysts, the rule that
     # graph/build_physiology_graph.propagate_brain_expression_to_reactions applies to a reaction; its brain_expressed is
-    # True when any of its own catalysts carries it, the rule that function applies to a reaction since 12 December
-    # 2026 (decision 9.169). Until 12 December 2026 that function read each catalyzed_by edge the wrong way round and
-    # gave no reaction a value or the flag (decision 9.169), so in the graph this import writes
-    # (experiments/build_neuronal_graph_variant.py) over a base graph of build_physiology_graph built before then, the
-    # population nodes of a split Human-GEM reaction are the only reaction nodes that carry a value or the flag True.
+    # True when any of its own catalysts carries it, the rule that function applies to a reaction since 12 December 2026
+    # (decision 9.169). On a base graph that carries the expression columns, experiments/build_neuronal_graph_variant.py
+    # attaches them again to its finished table (amendment item 37b, build_physiology_graph.attach_expression_values),
+    # which writes every reaction's value and flag, a population node's included, from the catalysis edges that table
+    # holds, a population node's being those of its own catalysts, and adds hpa_brain_region_max. Until 12 December 2026
+    # that function read each catalyzed_by edge the wrong way round and gave no reaction a value or the flag (decision
+    # 9.169), and the variant did not call it, so in a graph this import wrote before then over a base graph of
+    # build_physiology_graph, the population nodes of a split Human-GEM reaction were the only reaction nodes that
+    # carried a value.
     # The node's other columns are the reaction's (a new node copies them, its node_id and display_name aside, and the
     # degree of every node is counted again at the end). The rule (where the reaction has one) and the expression are
     # written over the node table at the end, for a population that keeps the reaction as for a new node.

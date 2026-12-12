@@ -19,13 +19,15 @@ complex whose rewired members carry no expression falls back to weight 1, as ite
 whose real members carry none.
 
 Two inputs that carry expression onto reactions are not recomputed here. Since 12 December 2026 (decision 9.169) the
-base build gives each of its reactions the largest GTEx brain value over the genes that catalyse it and the
-brain_expressed flag when any of those genes carries it (build_physiology_graph.propagate_brain_expression_to_reactions),
-and the loader reads both as structural node features (ExperimentData.node_brain_expression and node_brain_expressed).
-Nothing here touches either column, so a rewired run on a graph built since then keeps the real graph's value and flag
-on each reaction, both following the real catalysts rather than the rewired ones; whether this control recomputes them
-is open (decision 9.169). No graph built before 12 December 2026 carries the value or the flag on a reaction, so for
-those the value is 0 and the flag False on every reaction in both arms.
+base build and the manganese and neuronal variants give each reaction of their finished tables the largest GTEx brain
+value over the genes that catalyse it and the brain_expressed flag when any of those genes carries it
+(build_physiology_graph.propagate_brain_expression_to_reactions), and the loader reads both as structural node features
+(ExperimentData.node_brain_expression and node_brain_expressed). Nothing here touches either column, so a rewired run on
+a graph built since then keeps the real graph's value and flag on each reaction, both following the real catalysts
+rather than the rewired ones; whether this control recomputes them is open (decision 9.169). On a graph built before 12
+December 2026 no reaction carries the flag, and none carries the value except the reactions of item 37a's split, which
+only the 37a branch's scratch builds held before then; for those graphs the flag is False on every reaction in both arms
+and the value 0 on every other reaction.
 
 Rewriting. A degree-preserving rewiring of catalyzed_by (gene or protein entity -> reaction) keeps every reaction's
 number of catalysts. Per reaction the catalysts it keeps map to themselves and the others are paired in node order,

@@ -16,12 +16,15 @@ tests/test_organelle_channel_annotations.py.
 
 This is the last build stage that adds gene nodes (the gene and protein split after it adds protein nodes, the drug
 entry variant drug and allele nodes), so once every layer is added it attaches the expression values again to the
-finished table (build_physiology_graph.attach_expression_values, from the same inputs and with the same defaults as
-the base build, the cell-class inputs included), and refuses to write a table on which a gene node whose symbol is in
-an expression table carries no value (build_physiology_graph.gene_nodes_missing_expression). Amendment item 37b: until
-12 December 2026 the values were attached by the base build only, so the gene nodes the manganese variant and this stage
-added carried none. A base graph that carries no expression columns (the slice lineage, copied from data/releases/v0.4)
-is written without them, as before.
+finished table (build_physiology_graph.attach_expression_values, from the same inputs and with the same defaults as the
+base build, the cell-class inputs included). Every reaction of that table then takes its brain expression value and flag
+from the catalysis edges the table holds (decision 9.169), a reaction this stage adds among them and MAR08613, whose one
+catalyst is the curated GENE:MMACHC edge, while an edge HUMAN_GEM_CATALYSIS_REMOVED removes no longer counts. It refuses
+to write a table on which a gene node whose symbol is in an expression table carries no value
+(build_physiology_graph.gene_nodes_missing_expression). Amendment item 37b: until 12 December 2026 the values were
+attached by the base build only, so the gene nodes the manganese variant and this stage added carried none. A base graph
+that carries no expression columns (the slice lineage, copied from data/releases/v0.4) is written without them, as
+before.
 
 Usage:
   python experiments/build_neuronal_graph_variant.py --base-graph-dir data/processed/graph_manganese --output-dir data/processed/graph_neuronal
