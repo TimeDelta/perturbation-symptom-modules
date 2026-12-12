@@ -9,6 +9,15 @@ registered document.** It answers two of the questions that section 4 ("Needs a 
 where it bears) and Q16 (conserved pools; departure A13). Its progress log is
 `settle_integrators_and_conserved_moieties_2026-12-12.progress.md` beside it.
 
+**Corrected on 12 December 2026 by a fix pass on Fable (`claude-fable-5-2`)** for the one blocking finding of the
+mechanical check (`settle_integrators_and_conserved_moieties_2026-12-12.mech.md`, B1) and the four of the substance
+check (`settle_integrators_and_conserved_moieties_2026-12-12.check.md`, B1 to B4): the stress-axis row (what adapts is
+CRH and ACTH, not cortisol), the raphe row (what is measured is a reduced response with binding unchanged; the site is
+disputed between two sources), the mechanism of the GABA plateau (none named in the human sources; rat abstracts name
+the amount of GAD67 protein) and the pool as integrator (under three conditions, not by type). The places corrected
+are sections 0 (items 3, 4 and 6), 1.1, 2.2 to 2.7, 4, 5 and 7, and each carries the date. The checks' non-blocking
+findings are not applied here. The log is `settle_integrators_and_conserved_moieties_2026-12-12.fix.progress.md`.
+
 **What was read.** The analysis's sections 0, 1 (A13, B3, B7, C5), 2, 4 and 5, with D5, D6 and D26 of its departures
 report and C5, C6 and C16 of its open-choices report; rows 9.81, 9.118, 9.157, 9.167, 9.168 and 9.170 of
 `docs/open_decisions.md`; amendment item 37f; items 6, 11 and 12 of `docs/exploration_queue.md`; and four earlier
@@ -53,19 +62,28 @@ that word is kept only inside quotations of the repository, file names and ident
    rate of visual-cortex neurons under sustained deprivation (suppressed for 2 days, back at baseline over the next
    2 to 3) and of cultured hippocampal populations under sustained added inhibition;
    the firing of dorsal raphe serotonin neurons under sustained reuptake inhibition (back to baseline in 14 to 21
-   days, through autoreceptor desensitisation without a change in receptor number); adenylate cyclase activity
-   under sustained opioid agonism; and, as a model fitted to clinical data, cortisol under sustained drive of the
-   stress axis (gland mass as the integrator, weeks). **Where it is measured not to hold**: locus coeruleus firing
+   days, with a reduced response of the autoreceptor to its agonist and radioligand binding unchanged); adenylate
+   cyclase activity under sustained opioid agonism; and, as a model fitted to clinical data, CRH and ACTH under
+   sustained drive of the stress axis (gland mass as the integrator, weeks). In that model cortisol does **not**
+   adapt: it stays raised for as long as the drive is held (corrected 12 December 2026; this item first named
+   cortisol as the adapting quantity, which misread Karin et al. 2020). **Where it is measured not to hold**: locus
+   coeruleus firing
    under sustained noradrenaline reuptake inhibition (down 66 per cent at 7 days and 80 per cent at 21); receptor
    number at D2 (the 5 December record: number restores 5 to 10 per cent of an 80 per cent blockade); brain GABA
    under GABA-transaminase inhibition (it rises two- to threefold and then stops rising with dose).
 4. **So no node kind is an integrator by kind.** Two receptors of one family (the 5-HT1A and the alpha-2
    autoreceptor) differ; adaptation is a property of a sourced loop, not of "receptor", "pool" or "transcript".
    Under the rule that no gene is chosen by analogy, an integrator would be a curated row with its own source, as
-   the 5 December record already proposes for adaptive edges. Of 9.167 (2)'s three readings, the one that holds *by
-   type* is the second, and in a different sense: **every pool is the integrator of its own flux balance**, which
-   makes the *flux* through it adapt exactly while the *level* moves by the inverse of its consumer's law (section
-   2.3). That needs no new node kind; it needs the pool to carry no ceiling of its own.
+   the 5 December record already proposes for adaptive edges. Of 9.167 (2)'s three readings, the second comes
+   nearest to a typed statement, in a different sense and **under three conditions** (corrected 12 December 2026;
+   this item first said it holds by type for every pool): **a pool whose supply does not depend on its own level,
+   that has a single consumer, and whose every sink is in the graph is the integrator of its own flux balance**,
+   which makes the *flux* through it adapt exactly while the *level* moves by the inverse of its consumer's law
+   (section 2.3). Where the conditions hold, that needs no new node kind; it needs the pool to carry no ceiling of
+   its own. Where supply does see the level (a reversible or product-sensitive step, transport toward an
+   equilibrium, or a synthesising enzyme whose amount falls as the pool rises, as measured for GABA in the rat),
+   the pool has a restoring force of its own and is not an integrator. Which pools of the graph meet the conditions
+   is **not settled**: the evidence is one derivation (K2) and one fibroblast abstract against one counter-case.
 5. **The loop gain.** A gain of exactly one on the memory loop is the idealisation; the sources say real
    integrators leak, with a residual error set by leak over integration rate. No source read here reports a
    residual with an interval, so *exact* against *near-perfect* is **not settled** by measurement. For the
@@ -76,7 +94,9 @@ that word is kept only inside quotations of the repository, file names and ident
 6. **Slow against the exposure's rise** (section 2.5): the exposure itself rises over about one day to ten weeks
    (three to five half-lives, for half-lives of 7 h to 15 d). Fast against that: ion pools, metabolite pools, the cofactor totals
    read (hours), the cyclase compensation (hours), population firing homeostasis (days). Comparable or slower:
-   autoreceptor desensitisation (3 to 21 days), receptor number (half-life 5.6 to 5.9 days at D2), protein abundance
+   autoreceptor desensitisation (3 to 21 days), the amount of GAD67 protein under raised GABA (a new steady state
+   after two to four daily injections in the rat; abstracts only; added 12 December 2026), receptor number
+   (half-life 5.6 to 5.9 days at D2), protein abundance
    (mean lifetime 9 days, long tail), gland mass (weeks), covalently inhibited enzyme (40 days for MAO-B), structural
    lipid pools, and storage that never settles. So item 40 (3)'s assumption fails for the adaptive and
    protein-abundance nodes, as it already says it may, and C5 is **confirmed with a measured case of each sign**:
@@ -114,12 +134,13 @@ Row 9.167 (2) lists three kinds of node the repository's words fit. The sources 
 | reading in 9.167 (2) | what it is in the sources | adapts what | by type or by curated row |
 | --- | --- | --- | --- |
 | (i) a node on a loop whose gain is exactly one | the memory element of an integral controller: "a 'memory' element that stores the accumulation (integral) of the error between the output and its desired set-point" (Qian and Del Vecchio 2018) | the regulated quantity returns to its set point | a curated row per sourced loop (section 2.2); not a node kind |
-| (ii) a pool whose every sink is in the graph | a mass balance: the pool's level is the time integral of inflow minus outflow | the **flux** through the pool returns to the inflow; the **level** does not return, it moves to wherever the balance needs | by type: every non-held pool with a consumer in the graph (section 2.3) |
+| (ii) a pool whose every sink is in the graph | a mass balance: the pool's level is the time integral of inflow minus outflow | the **flux** through the pool returns to the inflow; the **level** does not return, it moves to wherever the balance needs | not by type (corrected 12 December 2026): a non-held pool whose supply does not depend on its level, with a single consumer and every sink in the graph (section 2.3); to be shown per pool or per class of supply |
 | (iii) 9.118's slow adaptive state per receptor | a slow proportional feedback (the moderator model of the 5 December record), not an integral one, at the receptors where number was measured | partial adaptation only: x/(1 + kappa) | curated; already designed in the 5 December records |
 
 Inferred: readings (i) and (ii) are the same mathematics (a state with no restoring force of its own) at different
 places. In (i) the integrator sits in a feedback path and the thing that adapts is its input. In (ii) the integrator
-is the pool itself and the thing that adapts is the consumer's flux. Reading (iii), as designed on 5 December, is
+is the pool itself and the thing that adapts is the consumer's flux, under the conditions of section 2.3 (added
+12 December 2026). Reading (iii), as designed on 5 December, is
 not an integrator in this sense, and the measurements say it should not be made one for receptor number
 (section 2.2, row D2).
 
@@ -201,12 +222,12 @@ human in vivo.
 | --- | --- | --- | --- | --- | --- |
 | Visual cortex, firing rate | monocular deprivation, days (rat, freely behaving, chronic multielectrode recording) | "Firing rates in V1 were suppressed over the first 2 day of MD but then rebounded to baseline over the next 2-3 days despite continued MD" (Hengen et al. 2013) | "bidirectional changes in mEPSC amplitude measured ex vivo"; the rebound was "cell type specific" | no node today: the graph claims the subthreshold steady state only (departure A9). Nearest nodes: `VM_c` and the conductance edges into it (`changes_membrane_potential`), AMPA receptor proteins, `regulates_transcription_of` and `encodes` for the slow arm | two measured sources (this and the next); the integrator's identity is a model (O'Leary et al. 2014) |
 | Hippocampal networks, population firing | added synaptic inhibition, days (mouse cultures) | "distributions of spontaneous population firing rates and synchrony are subject to accurate homeostatic control", "without achieving local homeostasis at the single-neuron level" (Slomowitz et al. 2015) | "synaptic and intrinsic adaptive responses"; short-term facilitation was reduced | as above; and note the adapted quantity is a **population** rate, which no node of one lane's cell class stands for (departure A12) | measured; culture |
-| Dorsal raphe serotonin neurons, firing | serotonin reuptake inhibition for 21 days (rat, anaesthetised, single units) | "the activity of serotonergic neurons gradually recovered to baseline levels over the course of 14-21 days"; dose (5, 10 or 20 mg/kg per day) "did not make a significant difference in the time course" (Czachura and Rasmussen 2000) | "a desensitization of the 5-HT1A receptor"; desensitisation detectable "as early as after a 3-day treatment", in 40 per cent of neurons at day 3 and 60 to 80 per cent at day 21, with agonist and antagonist binding unchanged "at no time" (Le Poul et al. 1995, slices) | `PROTEIN:HTR1A` on serotonin neurons, its coupling edges (`couples_primary`), `regulates_release`, the SERT entry (`PROTEIN:SLC6A4`). The moved quantity is receptor **coupling**, not number and not occupancy, so neither an amount node nor an `encodes` edge carries it | two measured sources from two laboratories; rodent; the firing is of identified neurons, which the graph does not hold as a node |
+| Dorsal raphe serotonin neurons, firing | serotonin reuptake inhibition for 21 days (rat, anaesthetised, single units) | "the activity of serotonergic neurons gradually recovered to baseline levels over the course of 14-21 days"; dose (5, 10 or 20 mg/kg per day) "did not make a significant difference in the time course" (Czachura and Rasmussen 2000) | "a desensitization of the 5-HT1A receptor" (Czachura and Rasmussen 2000, read from a shifted dose-response to the agonist; no site named); in slices the agonist's potency to depress firing was reduced "as early as after a 3-day treatment", in approximately 40 per cent of recorded neurons at day 3 and 60 to 80 per cent at day 21, and "At no time" during the treatment was agonist or antagonist radioligand binding modified (Le Poul et al. 1995, slices and autoradiography). **Measured: a reduced functional response of the neuron to the agonist, with binding unchanged. Where the change sits is disputed between two sources** (corrected 12 December 2026; this row first gave it as coupling): Le Poul et al. read their unchanged binding as "suggesting that neither the density nor the coupling of these receptors to G-proteins were probably altered"; Castro et al. 2003 (rat; abstract only, full text owed) report density unchanged and agonist-stimulated GTP-gamma-S binding in the dorsal raphe attenuated, "+3.7 vs. +31.2% in vehicle", and conclude that "fluoxetine-induced desensitization of 5-HT(1A) autoreceptors occurs at G protein level". The disagreement is recorded, not settled | `PROTEIN:HTR1A` on serotonin neurons, `regulates_release`, the SERT entry (`PROTEIN:SLC6A4`). The moved quantity is the neuron's response to the agonist with binding unchanged, so neither an amount node nor an `encodes` edge carries it. A mapping to the receptor's coupling edges (`couples_primary`) **rests on Castro et al. 2003, which this pass did not read in full, against Le Poul et al.'s contrary inference**; it is not proposed until both are read in full | firing and response: two measured sources from two laboratories; site of the change: two sources that disagree, one an abstract only; rodent; the firing is of identified neurons, which the graph does not hold as a node |
 | Opioid receptor to adenylate cyclase | sustained morphine (neuroblastoma x glioma hybrid cells) | "a compensatory increase in enzyme activity which is delayed in onset and relatively stable"; it "counteracts the inhibitory influence of morphine" (Sharma, Klee and Nirenberg 1975) | the cyclase's activity; "activating and deactivating neural circuits hours after the initial event" | an opioid receptor node (the abstract does not say which receptor type the cells carry, so no gene is named from it), G alpha i, `g_alpha_regulates_effector` into the cyclase nodes, the cAMP pool | one measured source read (abstract); whether cAMP returns exactly to control is not in the abstract: **not settled**; a cell line |
-| Stress axis, cortisol | prolonged activation, weeks (clinical series, read through a model) | "Exact adaptation is a robust feature of this circuit due to ... integral feedback"; cortisol "returns to baseline levels but ACTH remains blunted" 2 to 6 weeks after (Karin et al. 2020, full text) | "the total functional mass of the HPA hormone-secreting glands"; "The changes in functional mass take weeks, due to the slow turnover time of cell mass" | no node: cell number is not a quantity of the graph ("one structure serves every perturbation", departure A11). The hormone and receptor genes are ordinary nodes where the build holds them (for example the glucocorticoid receptor; presence not checked, no graph being built) | a model fitted to published clinical findings, in a peer-reviewed journal; one source |
+| Stress axis, CRH and ACTH; **cortisol does not adapt** (row corrected 12 December 2026; it first named cortisol as what returned) | prolonged activation, weeks (clinical series, read through a model) | CRH and ACTH: "The mass growth causes a return to baseline of hypothalamic CRH and ACTH, due to negative feedback by cortisol"; "Exact adaptation is a robust feature of this circuit due to ... integral feedback" (Karin et al. 2020, full text; its equations (6) to (10) pin CRH and ACTH, not cortisol) | the gland masses and cortisol: "the total functional mass of the HPA hormone-secreting glands"; "The changes in functional mass take weeks, due to the slow turnover time of cell mass"; "The enlarged functional masses result in elevated cortisol levels during the stress period, but in adapted (that is, baseline) levels of CRH, ACTH". The sentence this row first quoted, cortisol "returns to baseline levels but ACTH remains blunted", describes the second stage 2 to 6 weeks after the over-activation has stopped: a recovery once the input is removed, which note 6 below says is not adaptation | no node: cell number is not a quantity of the graph ("one structure serves every perturbation", departure A11). The hormone and receptor genes are ordinary nodes where the build holds them (for example the glucocorticoid receptor; presence not checked, no graph being built) | a model fitted to published clinical findings, in a peer-reviewed journal; one source |
 | **Not adapting:** locus coeruleus noradrenaline neurons, firing | noradrenaline reuptake inhibition, 2 to 21 days (rat, anaesthetised) | nothing: "a 66% decrease in NA firing activity was observed which further decreased to 80% after 21 days of treatment" (Szabo and Blier 2001) | the alpha-2 autoreceptor's response to clonidine "was unchanged" | `PROTEIN:ADRA2A`, the NET entry (`PROTEIN:SLC6A2`): the same node kinds and relations as the raphe row, and the opposite behaviour | one measured source (abstract) |
 | **Not adapting:** D2 receptor number against blockade | sustained antagonism (the 5 December record, section 2.1) | signalling does not return: "more receptors that are nearly all blocked restore 9 per cent of the blockade" (that record, 0.4) | number, by 20 to 40 per cent | `PROTEIN:DRD2`; that record's amount node | that record's sources; not re-read here |
-| **Capped:** brain GABA against transaminase inhibition | vigabatrin, weeks to years (patients, occipital 1H spectroscopy) | the pool rises and stops: "elevated twofold" at 3 to 4 g/day; "Doubling the dose from 3 to 6 g/d failed to increase brain GABA further" (Petroff et al. 1996); "2-3 times control values at daily dosage of 3 g" (Mattson et al. 1994) | "Increased GABA concentrations appear to reduce GABA synthesis in humans as it does in animals" (Petroff and Rothman 1998) | the GABA pool (metabolite), ABAT (`catalyzed_by`), the decarboxylase's product-inhibition edge (metabolite `inhibits`): the cap is an **edge** the graph can hold, not a ceiling on the pool | measured in humans, one laboratory, three reports |
+| **Capped:** brain GABA against transaminase inhibition | vigabatrin, weeks to years (patients, occipital 1H spectroscopy) | the pool rises and stops: "elevated twofold" at 3 to 4 g/day; "Doubling the dose from 3 to 6 g/d failed to increase brain GABA further" (Petroff et al. 1996); "2-3 times control values at daily dosage of 3 g" (Mattson et al. 1994) | synthesis, as the authors' hedged inference and not a measurement: "These observations suggest that GABA synthesis may decrease at high GABA levels" (Petroff et al. 1996); "Increased GABA concentrations appear to reduce GABA synthesis in humans as it does in animals" (Petroff and Rothman 1998). The level is not settled in every patient: "a gradual decrease in brain GABA in two patients over 1 to 2 years of treatment" at 6 g/day (Petroff et al. 1996). **Mechanism: not named in the human sources read** (corrected 12 December 2026). Rat sources, abstracts only, name the amount of GAD67 protein: after 7 days of the transaminase inhibitor cortical GABA was up 2.3-fold with "a 75-80% decrease in GAD67 levels", GAD65 unchanged, the change "not associated with a change in GAD67 mRNA levels", and total decarboxylase activity down 30 per cent; "This effect may be mediated by a decreased translation of the GAD67 mRNA and/or a change in the stability of the GAD67 protein" (Rimvall, Sheikh and Martin 1993); "both GABA and GAD67 protein levels reached new steady-state levels after two to four daily injections" (Rimvall and Martin 1994); regional differences (Sheikh and Martin 1998) | the GABA pool (metabolite), ABAT (`catalyzed_by`). **No edge is named for the cap** (corrected 12 December 2026; this row first gave it as the decarboxylase's product-inhibition edge, metabolite `inhibits`, which no source read names). What the rat abstracts name is a slow change in an enzyme's **amount**, set by the pool's level with the transcript unchanged: neither a metabolite `inhibits` edge nor `regulates_transcription_of`, and no relation of the present list holds it. The abstracts do not show that the fall in GAD67 by itself accounts for the plateau (total activity fell by 30 per cent) | the plateau: measured in humans, one laboratory, three reports; the mechanism: rat, one laboratory, three abstracts, none read in full |
 
 What the table shows, in order of how far the evidence goes:
 
@@ -214,7 +235,8 @@ What the table shows, in order of how far the evidence goes:
    preparations for cortical or hippocampal populations and in one system (raphe) under the very class of
    perturbation the study's medications apply.
 2. **Measured:** the absence of adaptation in a system of the same node kinds (locus coeruleus), and partial or
-   capped adaptation in two more (D2 number, GABA).
+   capped adaptation in two more (D2 number, GABA; for GABA the plateau is measured and its mechanism is not named
+   in the human sources, as the row says; added 12 December 2026).
 3. **Inferred:** so membership of the integrator set cannot be read off a node kind or a relation type. It is
    a property of a loop, and it is sourced loop by loop. Putting an integrator on the alpha-2 autoreceptor because
    the 5-HT1A autoreceptor has one would be choosing by analogy, and here the analogy is measured to fail.
@@ -232,11 +254,29 @@ What the table shows, in order of how far the evidence goes:
    controller of the level.
 6. **A distinction that matters for reading sources:** returning to baseline after a *pulse* (an acid load, a
    potassium transient) is what any stable system does and is not adaptation. Adaptation is a return while the
-   perturbation is *held*. Every row above is of the second kind.
+   perturbation is *held*. Every row above is of the second kind. (The stress-axis row was not, as first written:
+   it quoted cortisol's return after the over-activation had stopped. Corrected 12 December 2026 to what the model
+   holds while the input is held.)
+7. **Inferred** (added 12 December 2026, from the corrected stress-axis row): within one loop a quantity can adapt
+   while the one downstream of it stays moved. In Karin et al.'s model the gland masses integrate, CRH and ACTH
+   return, and cortisol stays raised with the input. That is a third pattern beside the raphe (the regulated firing
+   returns) and the locus coeruleus (nothing returns), and it bears the same way on item 3: adaptation belongs to a
+   named quantity in a sourced loop.
 
-### 2.3 The one integrator that holds by type: a pool and its flux
+### 2.3 A pool and its flux: an integrator under three conditions
 
-Derived here (K2), then tied to two measured cases. Take a pool fed at a fixed rate and drained by one saturable
+*Corrected 12 December 2026.* This section was first headed "The one integrator that holds by type" and said that
+the typed candidates of 9.167 (2) are integrators "all of them, by mass balance". That generalised K2's special
+case. Mass balance gives only that total outflow equals total inflow at a settled state. The rest of what follows
+holds under three conditions, which K2 assumes: **(1) supply that does not depend on the pool's own level**, since a
+pool made by a reversible step, by a product-sensitive enzyme, by an enzyme whose amount falls as the pool rises or
+by transport toward an equilibrium has a restoring force of its own, so its flux does not adapt exactly and its
+level has a ceiling set by the supply side; **(2) a single consumer**, since with a second sink the flux through the
+perturbed consumer is rerouted and not restored, and what adapts is the sum; **(3) every sink in the graph**, which
+row 9.167 (2) already asks. Nothing read says how many brain pools meet (1), and the one counter-case read (GABA)
+fails it.
+
+Derived here (K2), then tied to two cases, one measured and one part measured. Take a pool fed at a fixed rate and drained by one saturable
 consumer. At the settled state the consumer's flux equals the inflow whatever happens to the consumer: the flux
 adapts exactly to a partial loss of the consumer, and the pool is the integrator. The pool's settled level is the
 inverse of the consumer's rate law. In fractional units, with the consumer's elasticity at rest e = K/(K + S0)
@@ -255,20 +295,37 @@ sulfatide): "degradation increased steeply with residual activity, to reach the 
 of approximately 10-15% of normal. All cells with an activity above this critical threshold had a normal turnover."
 That is the derivation's shape: exact adaptation of flux above a threshold, and below it accumulation without a
 settled state. (Conzelmann and Sandhoff 1983 is the kinetic model; its abstract says only that it is "based on the
-kinetic analysis of a simple model", so the formula is not quoted from it.)
+kinetic analysis of a simple model", so the formula is not quoted from it.) What the abstract measures is the
+turnover of fed substrate against residual activity; accumulation without a settled state below the threshold is the
+model's (the abstract speaks of "substrate accumulation rates"), a sound inference and not a measurement (marked 12
+December 2026). The case is also the best one for condition (1): a labelled lipid fed to fibroblasts, whose only
+fate is an irreversible lysosomal step.
 
-Measured, the counter-case (the GABA row above): a pool whose synthesis its own level inhibits does reach a settled
-state under loss of its consumer, at two to three times rest in the human occipital cortex.
+The counter-case (the GABA row above; corrected 12 December 2026, where this paragraph first read "Measured ... a
+pool whose synthesis its own level inhibits"). Measured in humans: under loss of its consumer the pool stops rising
+with dose at two to three times rest in the occipital cortex. That its synthesis falls is the authors' hedged
+inference, and no human source read names how. Measured in the rat (abstracts only): GABA and the amount of GAD67
+protein reach new steady states together within two to four daily injections, the protein lowered with its
+transcript unchanged. So a pool whose supply sees its level does reach a settled state under loss of its consumer,
+and the form the supply's dependence takes there is a slow change in an enzyme's amount, not an inhibition of the
+enzyme by its product.
 
 Inferred, for the graph: the candidates named in 9.167 (2) ("metabolite-kind nodes with an in-edge that consumes
-them, such as `depletes_substrate`, currency nodes excluded") are integrators in this sense, all of them, by mass
-balance. What physiology asks of such a node is (a) no ceiling of its own and no bend on the flux edges into it,
+them, such as `depletes_substrate`, currency nodes excluded") are integrators in this sense where the three
+conditions above hold, and not otherwise; that is a property to be shown per pool or per class of supply, not a node
+kind (corrected 12 December 2026). What physiology asks of a node that meets them is (a) no ceiling of its own and
+no bend on the flux edges into it,
 which is the session's reading in 9.167 (2); (b) its consumers' edges keeping their maps, also that reading; and (c)
 two things the row does not yet say: the pool's settled level is the **inverse** of the consumer's map (the
 "consumer law's inverse" that the analysis lists among additions needing an amendment), and where a complete or
 near-complete loss leaves no settled state, that absence is the physiology and not a solver failure. Where a pool
-does have a cap, as GABA does, the cap is a product-inhibition edge to be curated from a source naming it, not a
-headroom on the node.
+does have a cap, as GABA does, the cap is whatever a source names for it, under the rule that a step takes only
+what a source names, and not a headroom put on the node (corrected 12 December 2026; this sentence first said "a
+product-inhibition edge to be curated"). GABA is the example of a cap that is not an edge the present relation list
+holds: an enzyme's amount set by the pool's level, with a clock of days (section 2.5). Applying "no ceiling and no
+bend on the in-flux edges" by type to pools whose supply does see their level would be the less physiological
+version unless those supply-side dependencies are edges the graph holds, which this pass did not establish; under
+the modelling rule it would need a recorded justification.
 
 ### 2.4 Does the integrator need a node with no ceiling? Does it need to cross the floor?
 
@@ -276,7 +333,7 @@ headroom on the node.
   one from the first step above rest, so it leaves a residual at every input (the analysis's S15: 0.062 at an input
   of 0.3 with e = 0.9).
 - **No end of range: no.** Every integrator read has one: a fraction of a conserved total (Ma et al.), a receptor's
-  coupling that cannot fall below none, a gland's mass, a channel complement ("in some cases, loss of specific ion
+  response that cannot fall below none, a gland's mass, a channel complement ("in some cases, loss of specific ion
   channels can be compensated; in others, the homeostatic mechanism itself causes pathological loss of function",
   O'Leary et al. 2014, a model). Inferred: the physiological shape is the identity up to a bound, not a soft bend.
   The decided design already has the two pieces: 37f (2)'s floor at -1, which the session reads as not a saturation,
@@ -285,14 +342,15 @@ headroom on the node.
   map from rest does not.
 - **The floor at -1: an integrator can need to go below it only if it is signed.** The analysis left this for a
   Fable pass ("Whether an integrator must cross the floor at -1"). Inferred from the cases read: none of the
-  physiological integrators is a signed quantity. Receptor coupling, gland mass, a methylated or phosphorylated
+  physiological integrators is a signed quantity. A receptor's response, gland mass, a methylated or phosphorylated
   fraction and a pool are all non-negative, so in fractional units each lives in [-1, its ceiling] and the floor is
   the physiology. What can be asked of an integrator is more than it has: cancelling an 80 per cent blockade by
   receptor number alone needs five times the receptors (K3; 1/(1 - f)), against the 20 to 40 per cent measured. When
   the demand exceeds the range, adaptation is partial, and that is what is measured at D2. The one signed node in
   the graph is `VM_c`, which no source read here makes an integrator.
-- **For pools (2.3): no ceiling at all, and sometimes no settled state.** This is the one place where "no ceiling"
-  is literally the physiology, and it is the pool, not a controller.
+- **For pools that meet 2.3's three conditions: no ceiling at all, and sometimes no settled state.** This is the
+  one place where "no ceiling" is literally the physiology, and it is the pool, not a controller. A pool whose
+  supply sees its level has a ceiling set by the supply side (GABA; corrected 12 December 2026).
 
 ### 2.5 Which nodes are slow against the exposure's rise
 
@@ -308,7 +366,8 @@ rise spans about one day to about ten weeks across the study's medications. Agai
 | cyclase compensation under an opioid agonist | "hours after the initial event" | Sharma, Klee and Nirenberg 1975 | fast |
 | immediate-early transcription (`regulates_transcription_of`) | minutes to hours | timescale record [N10] | fast |
 | cortical firing-rate homeostasis | 2 days down, 2 to 3 days back | Hengen et al. 2013 | fast for long half-lives, **comparable** for short ones |
-| autoreceptor coupling (5-HT1A) | detectable at day 3; firing back at 14 to 21 days, with a time course that did not depend on dose and "did not correlate with either plasma or cerebrospinal fluid levels" | Le Poul et al. 1995; Czachura and Rasmussen 2000 | **comparable or slow** |
+| autoreceptor response (5-HT1A; the site of the change is disputed, section 2.2) | detectable at day 3; firing back at 14 to 21 days, with a time course that did not depend on dose and "did not correlate with either plasma or cerebrospinal fluid levels" | Le Poul et al. 1995; Czachura and Rasmussen 2000 | **comparable or slow** |
+| amount of a synthesising enzyme set by its product pool (GAD67 protein under raised GABA; no relation of the present list; row added 12 December 2026) | a new steady state of GABA and of GAD67 protein "after two to four daily injections" (rat; abstract only) | Rimvall and Martin 1994 | fast for long half-lives, **comparable** for short ones |
 | receptor number (`encodes` into receptor proteins) | D2 half-life 5.6 to 5.9 days; changes within days to two weeks | the 5 December record, section 0 | **comparable or slow** |
 | protein abundance in general (`encodes`) | mean lifetime 9.0 days, "turnover spanning four orders of magnitude" | timescale record [12 of 1.2] | **straddles** |
 | gland mass (no node) | weeks | Karin et al. 2020 | **slow** |
@@ -318,7 +377,7 @@ rise spans about one day to about ten weeks across the study's medications. Agai
 
 Inferred: for a medication the slow set is the adaptive states and protein abundance, as item 40 (3) already names
 ("transcriptional and adaptive ones"), with one correction from the timescale record that this pass re-reads and
-keeps: transcription is fast against the rise, and it is `encodes` and the coupling and number of receptors that
+keeps: transcription is fast against the rise, and it is `encodes` and the response and number of receptors that
 are slow. For a gene or allele, read "lifelong" at its full level, everything above has settled except the last
 row, where nothing settles, and except what development changed (departure A11, not this pass's question).
 
@@ -327,15 +386,18 @@ row, where nothing settles, and except what development changed (departure A11, 
 - **B3 (exact adaptation needs no saturation on the integrator and a gain that can equal one): confirmed as
   physiology, and narrowed in three ways.** (1) The integrator has an end of range, so the physiological statement
   is "no bend inside the range", with the floor and a sourced ceiling kept as hard ends. (2) Integrators are not a
-  node kind; they are sourced loops, plus every pool in the flux sense of 2.3. (3) The gain of one is a structural
+  node kind; they are sourced loops, plus the pools that meet 2.3's three conditions (corrected 12 December 2026;
+  first "every pool"). (3) The gain of one is a structural
   fact about a curated loop, so it is specified and not learned; a learned gain "allowed to reach one" is not what
   the sources describe. B3's open remainder, whether an integrator must cross the floor, is answered **no** on the
   cases read (inferred, 2.4).
 - **B7 (a positive loop through nodes with no ceiling has no steady state when its slope exceeds one): one part
   sized.** B7's remedy is "a ceiling on some node of every such loop, or gains held below one there". Section 2.3
-  shows a second, non-loop way to have no steady state, a pool past its consumer's capacity, and shows that there
-  the absence is measured physiology (storage below a 10 to 15 per cent residual activity). So a rule that forces a
-  ceiling wherever a level would otherwise run away would remove a true behaviour in that case. Whether the nine
+  shows a second, non-loop way to have no steady state, a pool past its consumer's capacity. There the absence is
+  **inferred** from a measured threshold (corrected 12 December 2026; first "measured physiology"): measured is the
+  turnover of fed substrate against residual activity, normal above 10 to 15 per cent; accumulation without a
+  settled state below it is the model's, and K2's. So a rule that forces a ceiling wherever a level would otherwise
+  run away would remove what is, on that inference, a true behaviour in that case. Whether the nine
   populations sourced as unbounded stay so is Q19 and is not addressed here.
 - **C5 (each level is a fully settled state; acute and partly adapted states are not read): confirmed, with a
   measured case in each direction.** Raphe: acute suppression, settled baseline, so the registered reading reports
@@ -343,9 +405,13 @@ row, where nothing settles, and except what development changed (departure A11, 
   acute suppression, settled suppression, so the registered reading is right. The two differ by a curated fact
   (which autoreceptor desensitises), not by anything a shared gain can learn, and a held-out compound's cone carries
   its own. The 5 December record's recommendation (plateau readings: acute, adapted, lowered) is the design that
-  reads all three; this pass adds two things to it: the raphe's adapting quantity is receptor **coupling** with
-  number unchanged (so that record's amount node does not carry it), and the adapted plateau at such a loop is not
-  x/(1 + kappa) with a modest kappa but, within measurement, zero.
+  reads all three; this pass adds two things to it (both corrected 12 December 2026). First, the raphe's adapting
+  quantity is the autoreceptor's functional response with binding unchanged, so that record's amount node does not
+  carry it; whether the change is in the receptor's coupling is disputed between Le Poul et al. 1995 and Castro et
+  al. 2003 (section 2.2). Second, the firing is reported back at baseline, which x/(1 + kappa) with a modest kappa
+  would not give; but no source read gives the adapted level with an interval (2.2, note 4), and the desensitisation
+  was seen in only 60 to 80 per cent of recorded neurons at day 21, so whether the residual is zero is **not
+  settled**. (This sentence first read "within measurement, zero", which no measurement read supports.)
 
 ### 2.7 Options for the owner (Q18)
 
@@ -354,26 +420,38 @@ suggestion specifies and does not add them.
 
 **A. Which nodes 9.167 (2)'s "integrator nodes" are.**
 
-- (A1) *Pools, by type.* Every non-currency metabolite or ion pool with a consumer in the graph takes no ceiling
-  and no bend on its in-flux edges; its consumers' edges keep their maps. No learned parameter. This is reading
-  (ii) and it is the only one the sources support for a whole node kind. It leaves controllers out.
+- (A1) *Pools that meet three conditions* (corrected 12 December 2026; first "Pools, by type"). A non-currency
+  metabolite or ion pool takes no ceiling and no bend on its in-flux edges, with its consumers' edges keeping their
+  maps, where (1) its supply does not depend on its own level, (2) it has a single consumer and (3) every sink is in
+  the graph. No learned parameter. This is reading (ii). What the sources support is K2's case and Leinekugel et
+  al.'s, not a whole node kind: one derivation and one fibroblast abstract, against one counter-case (GABA). It
+  leaves controllers out. Applied **by type**, to every pool with a consumer, it would be the less physiological
+  version wherever supply sees the level, unless those supply-side dependencies are edges the graph holds (not
+  established here); under the modelling rule that needs a justification recorded with the decision. Which pools
+  meet the conditions is a census owed on the v5 graph, with a source per class of supply.
 - (A2) *(A1) plus curated adapting loops, each a row with its own source.* First candidate with two sources: the
-  5-HT1A autoreceptor's coupling on raphe neurons. Explicitly not candidates on what was read: the alpha-2
-  autoreceptor (measured not to adapt), receptor number at D2 (measured partial). No learned parameter if the gain
-  is set by type (B below). It cannot attach until the graph holds the adapting quantity: a coupling state per
-  receptor and cell class, which is 9.118's design and the 5 December records' open question (vi).
+  5-HT1A autoreceptor's functional response on raphe neurons, the site of the change disputed between two sources
+  (section 2.2; corrected 12 December 2026, first "coupling"). The stress axis, if offered at all, is a loop in
+  which CRH and ACTH adapt and cortisol does not, and it has no node. Explicitly not candidates on what was read:
+  the alpha-2 autoreceptor (measured not to adapt), receptor number at D2 (measured partial). No learned parameter
+  if the gain is set by type (B below). It cannot attach until the graph holds the adapting quantity: a response
+  state per receptor and cell class (whether that is a coupling state waits on the full texts of Le Poul et al. and
+  Castro et al.), which is 9.118's design and the 5 December records' open question (vi).
 - (A3) *A node on any loop whose fitted gain comes out at one.* Reading (i) taken literally. It makes membership
   depend on fitted values, and the sources give no physiological meaning to it.
 - (A4) *None yet*: leave (2) as a principle until 9.118 is ruled.
 
-  The sources favour (A1) now and (A2) when 9.118's adaptive state exists. Under the physiology-first rule (A3) has
-  no support.
+  The sources favour (A1) with its conditions, for the pools shown to meet them, and (A2) when 9.118's adaptive
+  state exists (corrected 12 December 2026; first "favour (A1) now", without the conditions). Under the
+  physiology-first rule (A3) has no support.
 
 **B. Whether the acceptance covers a loop gain reaching one.**
 
 - (B1) *One, by type, on a curated integrator's memory loop; nothing learned.* Closest to the sources' idealised
   integrator. Costs: the round has an eigenvalue structure the analysis checked passes the test (its S15); exact
-  adaptation is asserted where the measurement says "baseline" without an interval.
+  adaptation is asserted where the measurement says "baseline" without an interval, and, for the raphe, where the
+  desensitisation was seen in 60 to 80 per cent of recorded neurons at day 21 and not in all (added 12 December
+  2026).
 - (B2) *A sourced residual where one is measured, one otherwise.* Closest to physiology once the full texts are
   read (2.2, item 4). No learned parameter.
 - (B3) *A learned gain whose range includes one* (open choice O3's "unbounded or evidence-bounded transform").
@@ -562,8 +640,17 @@ not alternatives if 9.118 adds an acute plateau.
    here.
 7. Whether synthesis of any carrier total is regulated by one of its own forms. If it is, that form is pinned at
    the settled state by a second mechanism. Not read.
-8. Which pools in the graph have a product-inhibition edge like GABA's (a cap by an edge), and which have none (no
-   settled state past capacity). A curation question, row by row.
+8. Which pools in the graph have a supply that sees their own level, as GABA's does (a cap from the supply side,
+   by whatever mechanism a source names), and which have none (no settled state past capacity). A curation
+   question, row by row. (Corrected 12 December 2026; first "a product-inhibition edge like GABA's".)
+9. Where the raphe autoreceptor's desensitisation sits (added 12 December 2026). Le Poul et al. 1995 infer no change
+   in density or coupling from unchanged binding; Castro et al. 2003 measure attenuated agonist-stimulated
+   GTP-gamma-S binding with density unchanged. Both were read as abstracts; both full texts are owed (Castro et al.
+   is not in Europe PMC: the publisher's page through the reader, or the owner's copy).
+10. How the GABA plateau in humans comes about (added 12 December 2026). The rat abstracts name the amount of GAD67
+    protein; Rimvall, Sheikh and Martin 1993 and Rimvall and Martin 1994 are owed in full, and no human source for
+    the mechanism was found.
+11. Which pools of the graph meet section 2.3's three conditions (added 12 December 2026).
 
 **Failures of a source, with the second source tried** (none is a refusal by a site, and no permission request was
 made or withdrawn):
@@ -594,16 +681,24 @@ AI assistant.
 
 Each can be answered by its letter; section 2.7 and 3.5 give the options in full.
 
-1. **Which nodes are 9.167 (2)'s integrator nodes?** (A1) pools by type; (A2) pools by type plus curated adapting
+1. **Which nodes are 9.167 (2)'s integrator nodes?** (A1) pools that meet three conditions: supply that does not
+   depend on the pool's level, a single consumer, every sink in the graph; (A2) those pools plus curated adapting
    loops, each from its own source, attached once 9.118's adaptive state exists; (A3) any node on a loop whose
-   fitted gain is one; (A4) none until 9.118 is ruled. The sources support (A1) as a kind and (A2) row by row, and
-   show a same-kind counter-case (the alpha-2 autoreceptor) against deciding by kind.
+   fitted gain is one; (A4) none until 9.118 is ruled. The sources support (A1) only under its conditions (one
+   derivation and one fibroblast abstract, against the GABA counter-case, where supply sees the level) and (A2) row
+   by row, and show a same-kind counter-case (the alpha-2 autoreceptor) against deciding by kind. Taking (A1) **by
+   type**, for every pool with a consumer, would be the less physiological version where supply sees the level and
+   would need a recorded justification. (A2)'s first candidate is the 5-HT1A autoreceptor's functional response on
+   raphe neurons, with the site of the change disputed between two sources; the stress axis is a loop in which CRH
+   and ACTH adapt and cortisol does not. (Corrected 12 December 2026; this question first offered (A1) as "pools by
+   type" and said the sources support it "as a kind".)
 2. **Does your acceptance of 9.167 (2) cover the loop gain reaching one?** (B1) yes, as a unit gain set by type on
    a curated integrator, nothing learned; (B2) a sourced residual where one is measured, one otherwise; (B3) a
    learned gain whose range includes one; (B4) no, gains stay below one and adaptation is partial.
 3. **What bounds an integrator node?** (C1) the floor at -1 and a hard end of range where sourced, with no bend
    between; (C2) nothing; (C3) 37f's soft map. This is 9.167's open "what a node's headroom does" at these nodes.
-4. **A pool past its consumers' capacity has no settled state, and for storage that is the measured physiology.**
+4. **A pool past its consumers' capacity has no settled state; for storage that is inferred from a measured
+   turnover threshold** (corrected 12 December 2026; first "the measured physiology").
    (D1) flag it and read no state; (D2) cap the pool at a sourced maximum; (D3) hold gains so that it cannot occur.
    (D2) and (D3) are numerical choices and would need a recorded justification.
 5. **Conserved pools.** (M1) under the settled reading, add no moiety constraint and instead check that every
@@ -625,7 +720,7 @@ Each can be answered by its letter; section 2.7 and 3.5 give the options in full
 
 | brief | section |
 | --- | --- |
-| Q18: where perfect or near-perfect adaptation holds | 2.2 (table and its six notes), 2.3 |
+| Q18: where perfect or near-perfect adaptation holds | 2.2 (table and its seven notes), 2.3 |
 | Q18: whether its integrator needs a node with no ceiling | 1.2, 2.1, 2.4 |
 | Q18: which nodes are slow against the exposure's rise | 2.5 |
 | 9.167 (2): candidates by node kind and example, with sources | 1.1, 2.2, 2.3, 2.7 A |
@@ -677,6 +772,18 @@ All are journal articles in peer-reviewed journals; none is a preprint.
 | Dominiak et al. 2022, Int J Mol Sci 23:896 | PMID 35055078; PMC8778810; doi 10.3390/ijms23020896 | full text, connector, returned inline; sentences copied by hand (Europe PMC marks it open access) | `pubmed_connector_fulltext_PMC8778810_extract.md`; abstract in `d641858c05ebbf85.txt` |
 | Vitvitsky et al. 2024, J Biol Chem 300:107301 | PMID 38641068; PMC11109469; doi 10.1016/j.jbc.2024.107301 | EPMC abstract (open access) | `d641858c05ebbf85.txt` |
 | Crabtree, Smith, Lam, Goligorsky, Gross 2008, Am J Physiol Heart Circ Physiol 294:H1530 | PMID 18192221; PMC2722919; doi 10.1152/ajpheart.00823.2007 | EPMC abstract (illustration only; endothelial cells) | `96831789c232eb68.txt` |
+
+**Added by the fix pass of 12 December 2026** (found by the substance check, re-read by the fix pass; Europe PMC
+abstracts only, saved with address, time and SHA-256 in
+`.../scratchpad/fable_queue_1212/CHECK-SETTLE-INTEGRATORS/pages/`; journal articles; none read in full, none with a
+`docs/references.bib` entry, and nothing is to rest on one of them until it is read in full):
+
+| work | identifiers | copy read | saved as |
+| --- | --- | --- | --- |
+| Castro, Diaz, del Olmo, Pazos 2003, Neuropharmacology 44:93 | PMID 12559126; doi 10.1016/s0028-3908(02)00340-4 | EPMC abstract | `44ca50cfa6da384e.txt` |
+| Rimvall, Sheikh, Martin 1993, J Neurochem 60:714 | PMID 8419546; doi 10.1111/j.1471-4159.1993.tb03206.x | EPMC abstract | `652060b3f5ca7fab.txt` |
+| Rimvall, Martin 1994, J Neurochem 62:1375 | PMID 8133268; doi 10.1046/j.1471-4159.1994.62041375.x | EPMC abstract | same file |
+| Sheikh, Martin 1998, J Neurosci Res 52:736 | PMID 9669322; doi 10.1002/(sici)1097-4547(19980615)52:6<736::aid-jnr12>3.0.co;2-x | EPMC abstract (named for the regional finding only) | same file |
 
 **Read and not used for any claim** (abstract without the needed content, or no abstract): Rice 2000 (PMID 10782126),
 Dringen 2000 (PMID 10880854), Go and Jones 2008 (PMID 18267127), Hyland et al. 1993 (PMID 7689195), Fukushima and

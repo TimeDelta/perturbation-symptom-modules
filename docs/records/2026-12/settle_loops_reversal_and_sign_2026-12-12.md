@@ -5,6 +5,15 @@
 **Pass SETTLE-LOOPS (queue item 11), 12 December 2026.** Research, run on Fable 5.2 (`claude-fable-5-2`), as
 `CLAUDE.md` ("Models") asks. Nothing here is ruled, registered or built; it proposes options for the owner.
 
+**Additions of 12 December 2026, after the checks.** A mechanical check (Opus;
+`settle_loops_reversal_and_sign_2026-12-12.mech.md`) and a substance check (Fable;
+`settle_loops_reversal_and_sign_2026-12-12.check.md`) found five blocking faults in this record. They are corrected by
+the paragraphs headed "Addition, 12 December 2026", each placed beside the text it corrects, written by a third pass on
+Fable 5.2 (`claude-fable-5-2`) whose log is `settle_loops_reversal_and_sign_2026-12-12.fix.progress.md`. The original
+text is kept as it was written; **where an addition and the original disagree, the addition holds**. Sections with
+an addition: 0, 3.1, 3.2, 3.5, 4.2, 4.3 (c) and (e), 4.4, 5.4, 5.6, 6.2, 6.3, 6.4, 6.5, 7, 8 and 9. The checks'
+non-blocking findings (ten each) are not applied here.
+
 **What it answers.** Questions 2, 21, 6 and 5 of section 4 ("Needs a Fable pass") of
 `docs/records/2026-12/settle_point_as_decided_2026-12-08.md`, in that order:
 
@@ -61,6 +70,28 @@ entries and licences), which this pass does not do.
 | Q21, rates | Rates in one loop differ by two to four orders of magnitude (mRNA hours, brain proteins days, signalling seconds to minutes). The body's known oscillators in the graph's scope are the circadian clock and the pituitary-adrenal loop, with stimulus-driven ones (NF-kB, p53, calcium). No source read shows a biochemical switch thrown by a study medication at therapeutic exposure. | **C1 is narrowed.** Rates can change a verdict only through an oscillatory instability, which needs a negative loop of three or more nodes with a loop gain above sec(pi/n)^n; folds, the middle state of a switch and every two-node loop are judged the same at any rates. Equal rates are the most oscillation-prone assignment for a ring. **C2 stands** (which state a jump lands in). **C3 is re-aimed**: for clock-gene labels the physiology is a change of period or phase, which neither a settle point nor a midrange holds. | measure the at-risk loops on v5 first; rates by relation type in the stability test only; or keep equal rates with the narrowed disclosure |
 | Q6, reversal | A net flux changes sign only in near-equilibrium steps and carriers. The cases that bear on the labels are transporters (the monoamine carriers, already built as separate efflux reactions under 9.127; the GABA transporter, which 9.127 does not cover and Human-GEM flags irreversible) and near-equilibrium enzymes whose resting direction differs between cell classes or compartments (lactate dehydrogenase, creatine kinase). Far-from-equilibrium steps do not reverse at any exposure. | **A3 is confirmed as physiology and narrowed** to those classes. Where a reversal is built as a second one-way reaction the floor costs nothing; the binding limits are Human-GEM's irreversibility flags and its one nominal direction per reaction, not the floor. | paired one-way reactions for named cases; correct the GABA transporter's flag; exempt reversible reaction nodes from the floor; resting directions from a flux source (4.10's open item) |
 | Q5, sign changes with state | Yes, in at least four places the graph holds: a partial agonist against endogenous tone; a conductance's pull on the membrane potential (chloride sits 11.3 mV from rest on the registered constants); a near-equilibrium transporter's net direction; substrate inhibition (tyrosine at tyrosine hydroxylase). | **A2 is confirmed and narrowed.** One edge cannot change sign, but two opposing saturating edges between the same nodes can give a net dependence that does (derived, K7), so substrate inhibition is representable once the inhibiting edge and its constant are in the graph. The other three are signs set by a state on a single edge and need an operator specified by type. | shared-site operator at receptors; the conductance law at `VM_c` (9.168, 9.170); an inhibiting edge where a source names it; or disclose |
+
+**Addition, 12 December 2026: four cells of the table above are corrected.** The reasons are in the additions to
+sections 3.1, 3.2, 4.2, 4.3 (c) and 5.4.
+
+- **Q21, "The departure it cites".** Read instead: **C1 is narrowed less than first written.** What holds on any
+  graph: rates cannot move a fold, the middle state of a switch, or the parity of the number of unstable directions.
+  What holds only for a loop that shares no node with another loop: a two-node negative loop is stable at any gain
+  and rates, a positive ring is unstable exactly above gain 1, and a negative ring of n nodes loses stability above
+  sec(pi/n)^n, with equal rates its most oscillation-prone assignment. The graph's loops share nodes, so the last
+  three do not carry to it, and in generic three-node test systems an equal-rate test more often misses an
+  instability than over-calls one. C2 and C3 as written.
+- **Q21, "Options".** Read "measure the spectrum on v5's strongly connected components first", not a measurement
+  loop by loop.
+- **Q6, "What physiology says".** The last sentence ("Far-from-equilibrium steps do not reverse at any exposure") is
+  withdrawn as worded. Read instead: under medications at therapeutic exposure, no pool change sourced here reverses
+  a step more than a few kJ/mol from equilibrium; under complete gene losses the size of the pool changes was not
+  sourced, so it is not settled; and the free energies come from three cultured cell systems, none of them brain.
+  For the GABA transporter, the carriers the sources name are in the addition to 4.3 (c): they are not GAT-1 alone.
+- **Q5, "The departure it cites".** "once the inhibiting edge and its constant are in the graph": the inhibiting
+  edge for tyrosine at tyrosine hydroxylase is already in the repository's BRENDA table, onto the enzyme's protein
+  node. What is missing is its constant, and a ruling on how an edge onto the enzyme combines with the
+  `substrate_of` edge onto the reaction (5.4, addition).
 
 Two findings on the way that are not answers to the four questions are in section 7 (cytosolic tryptophan at the
 currency rule's cutoff; a fixed sign of +0.5 for partial agonists).
@@ -286,6 +317,48 @@ two-node loop is therefore always the iteration's own, never an oscillation of t
 a physiological reading. The registered text already says the stability test "reads the continuous-time condition";
 this adds which loops the difference will be met on.
 
+**Addition, 12 December 2026 (substance check, B2): the three results are for a loop or a ring taken alone, and do
+not carry to the graph as the text above uses them.** The derivations themselves stand; the check recomputed them.
+What does not follow:
+
+1. **The counts 15,592 and 4,961 are not counts of loops exempt from C1.** Each is a two-node loop when taken
+   alone, but they share nodes (2.1: a pool has a median of 3 consumers and up to 79, and a reaction can have
+   several substrates), and loops that share nodes form longer cycles. Two pools that are both substrates of two
+   reactions give pool A to reaction 1 (+), reaction 1 to pool B (-), pool B to reaction 2 (+), reaction 2 to pool A
+   (-): a positive four-node cycle made of reaction-substrate loops alone. In the check's test T2 that wiring has a
+   real unstable mode once its edge weights pass about 2 (at a largest weight of 2.4 the largest eigenvalue of W - I
+   is +0.2). In its test T4, three reactions each sharing a substrate with the next, with no edge other than the
+   two-node loops and weights uniform on [0, 3], were unstable at equal rates in 189 of 20,000 draws, all of them
+   oscillatory, and random rates changed the verdict in 177. These are test values, not physiology, and they do not
+   say that the v5 graph has such weights; that is for the measurement of 6.2.
+2. **Result 1's sourced sentence and the solver remark are for an isolated pair.** "Always the iteration's own,
+   never an oscillation of the system" holds for a two-node loop that shares no node with another loop. The counts
+   of 2.1 do not say how many such loops there are (a pool with one consumer does not make the loop isolated: the
+   reaction can have other substrates and products). Where nodes are shared, only the continuous-time test on the
+   whole strongly connected component says whether a cycle of the plain iteration is the iteration's or the
+   system's.
+3. **Result 3's bound is for one ring, and "below the bound" is not "stable" where rings share nodes.** Test T3:
+   two three-node negative rings through shared nodes are unstable at equal rates with a loop gain of 5 each, four
+   with 3 each, ten with 1 each, every ring below 8.
+4. **The direction of the error.** Result 2 reports 701 changed verdicts in 20,000 random three-node systems and
+   not their direction. The check's test T1, with the same settings, splits them: **527 were stable at equal rates
+   and unstable at random rates, 166 the reverse.** So "the registered test errs towards calling an oscillation that
+   the body's unequal rates would damp" is true of a single ring only. In generic three-node systems the commoner
+   error of an equal-rate test, by about three to one in this test, is to miss an instability that unequal rates
+   produce. Structures that are not a single ring are most of the cases where rates mattered in this record's own
+   test, so the analysis's "misclassifies in both directions" stands for the graph without the qualification this
+   record put on it.
+
+**What survives, for any graph:** result 2's first two sentences (a fold, the middle state of a switch and the
+parity of the number of unstable directions do not depend on the rates). **What survives for an isolated loop
+only:** a two-node negative loop cannot oscillate; a positive ring's threshold is 1 at any rates; a negative ring's
+is sec(pi/n)^n at equal rates and higher at unequal ones. The paragraph "So C1 applies to one class of object
+only" is therefore read as: C1 applies to any steady state whose loss of stability is through a complex pair, and
+this record establishes no shortcut from cycle lengths or per-cycle gains to which steady states those are. The
+check's script and output are
+`/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/CHECK-SETTLE-LOOPS/scope_checks.py`
+and `scope_checks_output.txt` beside it; the fix pass ran the script again and its output was identical.
+
 ### 3.2 The rates themselves (measured)
 
 | Process | Value | Where measured | Source (copy read) |
@@ -307,6 +380,30 @@ against 7.1 h) and by about 10,000 between the slowest and the fastest. At such 
 threshold is in the thousands (result 3), against 8 at equal rates. And because an mRNA's and its protein's
 half-lives are uncorrelated (Schwanhausser), the rate of a node cannot be read off its gene: a rate by node needs
 both measured.
+
+**Addition, 12 December 2026 (substance check, B3): "in the thousands" is withdrawn for the loops C1 concerns.**
+The paragraph above gives a transcriptional loop the median half-life of the brain proteome (8.12 days, which
+Fornasiero et al. give for "the proteome"). The proteins that sit in oscillating feedback loops are not described
+by that median, and a source the pass read in full says so. Novak and Tyson 2008 (full text; the pass logged the
+passage at step 14 of its progress log and did not use it), for a delayed transcriptional negative feedback loop:
+"Estimating the time delay for transcription and translation to be about 20 min, we predict that, in order for the
+negative feedback loop to oscillate, the time scale for protein degradation must be < 10 min and the time scale for
+protein synthesis must be even shorter"; and, of their four-component version, the turnover rates of mRNA and
+protein "must be properly balanced". The first sentence is a prediction of their model at what they call modest
+nonlinearity (p = 2, Kd/Km = 10), not a measured half-life. So:
+
+- **No half-life was sourced here for any protein of the oscillators 3.3 lists** (the clock's PER and CRY, IkB,
+  Mdm2). The rates inside those loops are **not settled** by this record. Applying the proteome median to them
+  assumes the damping it then reports.
+- "A factor of about 27", "about 10,000" and "in the thousands" describe a node with a typical brain protein's
+  turnover. They are not statements about loops that oscillate in the body, which are the loops C1 is about.
+- **The ratio 27 mixes two systems**: a protein half-life from mouse brain in vivo over an mRNA half-life from
+  dividing mouse embryonic stem cells. Under the uniform-method rule it is an order of magnitude at most and the
+  difference between the two is method-dependent. Schwanhausser et al. 2011 measured both half-lives in one cell
+  system; only its abstract was read, and its full text is the source to try for a ratio.
+
+What stands in 3.2: the table of measured rates, as orders of magnitude for typical nodes, and the last sentence
+(a node's rate cannot be read off its gene).
 
 ### 3.3 Which systems oscillate, in the body, within the graph's scope
 
@@ -377,6 +474,14 @@ cycles on v5 is the list of candidates.
   model's error is to call an oscillation the body's rates would damp; with the rate ratios of 3.2 the body's
   threshold for a three-node transcriptional ring is in the thousands. How many such loops a v5 graph has at its
   sourced or initial gains is a count nobody has taken (section 6, option R1).
+  **Addition, 12 December 2026 (substance check, B2 and B3).** This bullet is corrected in three places.
+  "Its usual direction given" is withdrawn: the direction given is a single ring's, and in this record's own
+  random three-node test the changed verdicts ran three to one the other way (527 against 166; 3.1, addition).
+  "Unaffected by rates: every two-node loop, ..., every positive ring" holds for loops that share no node; on the
+  graph only the folds and the middle state of a switch are unaffected for certain. "The body's threshold for a
+  three-node transcriptional ring is in the thousands" is withdrawn (3.2, addition): no half-life was sourced for a
+  loop protein. And the count owed is not a count of cycles against their bounds but the spectrum on each strongly
+  connected component (6.2, addition).
 - **C2 (where a jump lands): stands.** The location of a fold is rate-free; the basin a jump enters is not. It
   bites only where a fold lies inside the exposures read, for which no sourced case was found (3.4).
 - **C3 (an oscillating level read at its midrange): re-aimed.** On what was read the rule will seldom fire for a
@@ -431,6 +536,59 @@ Three things follow (inferred):
 - A step with no net flux at rest (a buffer, an exchange in balance) has no fractional deviation at all: the unit
   divides by zero. The floor at -1 has no meaning there, in either direction.
 
+**Addition, 12 December 2026 (substance check, B4): four corrections to this section.**
+
+1. **The near-equilibrium row is not a measurement.** In Park et al. the drop of 0.3 kJ/mol and the ratio "roughly
+   10 to 9" are what "a standard textbook" value would imply if spread over six reactions, and the paper gives them
+   in order to argue against them: "Indeed, the actual situation in cells is different from the current textbook
+   description. The free energy drop over this six reaction sequence is not 1.7 kJ/mol but instead at least 6-fold
+   higher (11.4 – 24.2 kJ/mol) (Fig. 4b), with only the triose phosphate isomerase step having a drop less than 2
+   kJ/mol in all organisms." So the first row of the table above, the slopes "9 and -8" built on it, and section
+   2.2's "9.1 at the 'roughly 10 to 9' ratio Park et al. quote" are worked examples of the formula at a textbook
+   value, not measured values of any step. What the paper measured supports two things: near-equilibrium steps
+   exist and flip (the gluconeogenesis sentence; malate dehydrogenase in yeast), and **fewer steps are that close
+   than the textbook account says**; several reversible glycolytic steps are, in its words, "sufficiently forward
+   driven, in at least some organisms, for these enzymes to exert physiologically significant flux control".
+2. **The bound in the first bullet above is a bound for medications.** It is the largest pool change this record
+   sourced under a medication (twofold, brain GABA on vigabatrin). The study's perturbations also include complete
+   gene losses (PAH, ABAT and ALDH5A1 are label genes of release v0.4, history), and no source was read for the
+   size of pool changes under a gene loss; the Fernstrom and Fernstrom abstract speaks of "high concentrations of
+   Phe" in phenylketonuria and gives no number. For gene losses the question is **not settled**; it is not answered
+   in the negative.
+3. **"Substrate held" is an assumption, and the sounder argument is about size.** A net flux also reverses when
+   its substrate falls. Derived here for a mass-action step, with s and p the substrate's and the product's fold
+   changes and rho the resting ratio of backward to forward flux: the net flux's fractional deviation is
+
+       y = (s - rho p) / (1 - rho) - 1
+
+   which is lowest when the substrate is gone (s = 0): y = -1 - rho p / (1 - rho). So the reverse flux is at most
+   rho times the product's fold change, in units of the resting forward flux, and **the depth below the floor is at
+   most rho p / (1 - rho)**:
+
+   | Free energy at rest | rho | y, substrate gone, product twofold | y, substrate gone, product 20-fold |
+   | --- | --- | --- | --- |
+   | -4 kJ/mol | 0.212 | -1.54 | -6.4 |
+   | -10 kJ/mol | 0.0206 | -1.04 | -1.42 |
+   | -13 kJ/mol | 0.0064 | -1.01 | -1.13 |
+   | -25 kJ/mol | 0.00006 (the table above writes 0.0001) | -1.000 | -1.001 |
+
+   The first two rows are the ends of the band Park et al. measured for pyruvate kinase ("2% to 20%
+   backward-to-forward flux"). On this argument the floor costs little for a step further than about 13 kJ/mol from
+   equilibrium (at most 0.13 below it at a 20-fold rise of the product with the substrate gone), and it costs
+   something real in the pyruvate kinase band. One limit, also derived: for a saturable step whose substrate and product
+   compete for one site, removing the substrate frees the site, and the reverse flux is rho p times
+   (1 + a + b) / (1 + p b), with a and b the resting substrate and product concentrations over their constants; the
+   bound is weaker by up to 1 + a + b for a step saturated with its substrate at rest. Both forms were checked
+   numerically (2,000 random cases each, largest difference 5e-11) by a script that is not one of K1 to K8:
+   `/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/FIX-SETTLE-LOOPS/back_flux_bound.py`,
+   output beside it. Its numbers are test values, not physiology.
+4. **Where the free energies were measured.** E. coli, yeast and a mouse kidney cell line in culture; none is
+   brain, and no free energy was read for any reaction of a neuron or an astrocyte.
+
+**The statement this section supports, restated.** Under medications at therapeutic exposure, no pool change
+sourced here reverses a step more than a few kJ/mol from equilibrium. Under complete gene losses it is not
+sourced. How many of the graph's steps are within a few kJ/mol of equilibrium in brain is not sourced either.
+
 ### 4.3 Which reactions, under the study's perturbations
 
 **(a) The monoamine transporters, under amphetamine-class releasers. Already recorded and built; not repeated.**
@@ -476,6 +634,50 @@ in the graph a rise of cytosolic GABA cannot even slow uptake.
   transporter moves.
 - Gene naming, under the no-analogy rule: the sources read name GAT-1 (SLC6A1) for the reversal. None read names
   GAT-3 (SLC6A11) for it, although the Human-GEM gene rules of both reactions hold both genes.
+- **Addition, 12 December 2026 (substance check, B1): the gene statement above is wrong, and the account of the
+  vigabatrin source was incomplete.** "None read names GAT-3 (SLC6A11) for it" is contradicted by a source this
+  pass read in full. Savtchenko et al. 2015: "astroglial release of GABA through GAT-3 has been suggested" (its
+  references 18 to 20), and "GABA transporters in neurons and astrocytes operate close to their equilibrium
+  potential and therefore can reverse with depolarization". Three of the works behind those sentences were read
+  for this addition, as abstracts, through the PubMed connector (according to PubMed):
+  - Heja et al. 2009 ([10.1371/journal.pone.0007153](https://doi.org/10.1371/journal.pone.0007153)): "activation
+    of Glu transporters results in GABA release through reversal of glial GABA transporters". The abstract names no
+    subtype.
+  - Heja et al. 2012 ([10.1186/1741-7007-10-26](https://doi.org/10.1186/1741-7007-10-26); rat hippocampus; the
+    same laboratory): GABA "is released from astrocytes by the reverse action of glial GABA transporter (GAT)
+    subtypes GAT-2 or GAT-3", and "it is the glutamate transporter activity that triggers the reversal of GABA
+    transporters, conceivably by elevating the intracellular Na+ concentration in astrocytes".
+  - Kersante et al. 2013 ([10.1113/jphysiol.2012.246298](https://doi.org/10.1113/jphysiol.2012.246298);
+    microdialysis in freely moving rats), which sits against release during evoked activity: the rise of
+    extracellular GABA under "K(+)-induced depolarization" was "significantly potentiated by sole blockade of
+    GAT-3", that is, GAT-3 was taking GABA up in that condition. Savtchenko et al. likewise report "GAT-3-mediated
+    GABA uptake" in slices "in the absence of GAT-1 activity".
+
+  **What each source names, for which step** (this replaces the bullet above):
+
+  | Step | Carrier named | By | Standing |
+  | --- | --- | --- | --- |
+  | sits near its reversal potential at rest | GAT-1 | Wu et al. 2007 (heterologous cells) | one laboratory |
+  | sits near equilibrium at rest | "transporters"; "GABA transporters in neurons and astrocytes" | Savtchenko et al. 2015 | a second laboratory, stating it in its introduction and discussion with the first laboratory's review (Richerson and Wu) as a reference, so not fully independent |
+  | reverses under a transaminase inhibitor (vigabatrin) | "the GABA transporter", no subtype; blocked by SKF-89976a | Wu, Wang and Richerson 2001 (abstract) | one laboratory, cultured neurons |
+  | reverses in astrocytes when glutamate uptake raises their sodium | "GAT-2 or GAT-3", not which | Heja et al. 2012; "glial GABA transporters" in Heja et al. 2009 | one laboratory, abstracts only |
+  | takes GABA up, where release was looked for | GAT-3 | Kersante et al. 2013 (during evoked activity, in vivo); Savtchenko et al. 2015 (in slices, with GAT-1 blocked) | two laboratories, two conditions |
+  | does not reverse during epileptiform activity | GAT-1 | Savtchenko et al. 2015 | one laboratory, with a model |
+
+  - **GAT-1 in the vigabatrin experiment is an identification by the antagonist, not a naming.** "GAT-1" does not
+    occur in the Wu 2001 abstract. Savtchenko et al. call SKF89976A "the GAT-1 inhibitor"; Wu et al. 2007 name
+    GAT-1 for the nonvesicular release they study. That the 2001 carrier is GAT-1 therefore rests on two sources
+    put together, and the 2001 full text was not read (PubMed Central sends none).
+  - **Conditions of the vigabatrin finding that the bullets above left out** (Wu 2001, abstract): "The leak current
+    increased slowly over 4 d of treatment with 100 microm vigabatrin", the top of the range tested; "In untreated
+    cells, carrier-mediated GABA efflux did not occur spontaneously but was induced by an increase in [K(+)](o)
+    from 3 to as little as 6 mm"; and blocking glutamic acid decarboxylase "decreased the leak current that was
+    induced by vigabatrin by 47%". So the reversal was seen after days at a high concentration in culture, and not
+    at rest without the compound.
+  - **No source read names GAT-3, or any subtype, for reversal under vigabatrin.**
+  - **The gene rules, read on the pinned v2.1.1 file for this addition:** `MAR04691` is SLC6A13 or SLC6A12 or
+    SLC6A11 or SLC6A1; `MAR09613` is SLC6A13 or SLC6A11 or SLC6A1 (SLC6A13 is the gene of GAT-2, SLC6A12 of the
+    betaine and GABA carrier). No source read here names SLC6A12 for any of the steps.
 
 **(d) Near-equilibrium enzymes and carriers whose resting direction is not one direction.** Measured here on
 v2.1.1: 5,668 reactions are flagged reversible (item 27 gives 5,713, which is the 2.0.1 count), 2,694 of them
@@ -514,6 +716,11 @@ v0.4's label set, 227 are flagged reversible.
 **(e) Not found.** No source read shows a far-from-equilibrium reaction reversing under a study perturbation, and
 4.2 says why none should.
 
+**Addition, 12 December 2026 (substance check, B4).** "4.2 says why none should" is narrowed by the addition to
+4.2: the argument covers medications at therapeutic exposure, and steps further than about 13 kJ/mol from
+equilibrium under larger changes; it does not cover gene losses at steps a few kJ/mol from equilibrium, for which
+nothing was sourced. "No source read shows" stands as a report of what was read.
+
 ### 4.4 What it implies for A3
 
 - **Confirmed as physiology.** Net fluxes do change sign in the body, and the owner's sentence of 13 October 2026
@@ -529,6 +736,19 @@ v0.4's label set, 227 are flagged reversible.
   flux): physiology has both meanings. A negative deviation is what happens at most reversible steps; a sign change
   is what happens at near-equilibrium ones. Which the registration means is still the owner's reading to give; the
   options in section 6 are written so that either reading has a way to be built.
+
+**Addition, 12 December 2026 (substance check, B4 and B1).** Three points above are corrected.
+
+- "Narrowed. To near-equilibrium steps and carriers. For the far-from-equilibrium majority the floor forbids
+  nothing." **"Majority" has no source**: Park et al. give no fraction of reactions near or far from equilibrium,
+  and in Human-GEM v2.1.1 5,668 of 12,748 reactions carry the reversible flag, which is a flag and not a free
+  energy. Read instead: the sourced sign changes are at near-equilibrium steps and carriers; for a step far from
+  equilibrium the floor costs little (4.2, addition, item 3); how the graph's reactions divide between the two is
+  not sourced, and under gene losses the narrowing is not established.
+- "For the owner's item 5 ... a sign change is what happens at near-equilibrium ones": read "is sourced at" for
+  "is what happens at", with the same limits.
+- In "Re-located", "The GABA transporter cannot respond" is about the two reactions `MAR04691` and `MAR09613`,
+  whose rules hold three and four carrier genes (4.3 (c), addition).
 
 ## 5. Q5. Sign changes with state (departure A2)
 
@@ -614,6 +834,33 @@ dopamine, adrenaline, dihydrobiopterin and others, and none for tyrosine, so the
 Perturbations of the study's kind that move brain tyrosine: PAH (`MAR08539`) is a label gene of release v0.4
 (history).
 
+**Addition, 12 December 2026 (mechanical check, B1): the table does hold a tyrosine row; "the inhibiting half is
+absent" is wrong.** Line 3972 of `configs/brenda_metabolite_enzyme_regulation.csv` is
+`MAM03101,P07101,inhibits,-1.0,3,1.14.16.2,3,...,L-tyrosine` (three BRENDA records, three references). It is there
+at `551e61aa`, the commit this record read, and at `origin/main` (`7b93828f`), and was added in `39af2986` on 14
+October 2026. The table has 15 rows on P07101, 11 of them `inhibits`; one is L-phenylalanine (line 3754). What the
+row gives and what is still missing, read in `mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py`:
+
+- **Where the edge lands.** The module turns each row into one metabolite-to-enzyme edge, from the metabolite's
+  cytosolic copy to the enzyme's protein node. So the inhibiting half is tyrosine `inhibits` the tyrosine
+  hydroxylase protein, which reaches `MAR06728` and `MAR08537` through the enzyme's own edge to its reactions. It
+  is a second path between the same pool and the same reactions, not a second edge between the same two nodes.
+  K7's result is about two edges into one reaction node; whether the path through the protein node gives the same
+  net dependence depends on how the reaction node combines its catalyst with its substrates (9.168's first row is
+  the product that would), which is not built.
+- **The constant is missing.** The table's columns hold a sign and counts of records, and the module enters every
+  pair "at sign alone". Decision 9.167 names the constant K "(Km, Ka or Ki)" as BRENDA's, by an extraction that is
+  written and waits on the owner's copy of the release. Whether that release holds a Ki of tyrosine for the human
+  enzyme was not read.
+- **A disagreement between sources, recorded and not settled.** The table's row for L-phenylalanine `inhibits`
+  P07101 (one BRENDA record) sits against Fernstrom and Fernstrom 2007 (abstract): "Unlike Tyr, Phe does not
+  demonstrate substrate inhibition. Hence, high concentrations of Phe do not inhibit catecholamine synthesis". The
+  BRENDA record behind the row was not read, so whether it reports competition between two substrates or something
+  else is not known here. It bears on PAH, whose loss raises phenylalanine.
+
+No v5 graph exists on this machine, so whether the edge is in a built graph was not read; the statement is about
+the table and the code.
+
 **Derived here (K7): A2 does not forbid this one.** Two edges from the same metabolite to the same reaction, one
 activating with constant K and one inhibiting with constant Ki, each with its own Michaelis-Menten map as 9.167
 places them, give a net dependence whose slope changes sign: the product of the two edge maps is the
@@ -650,6 +897,10 @@ different affinity. The pH gate is the registered exception the analysis already
   sourced ones (5.1 to 5.3) sit on single edges whose sign the build fixes at rest.
 - **Narrowed**: where the sign turns because two mechanisms oppose (5.4, and 5.5's first), the departure is a
   missing edge and a missing constant, not the form.
+  **Addition, 12 December 2026 (mechanical check, B1).** For tyrosine at tyrosine hydroxylase the edge is not
+  missing: it is in the BRENDA table, onto the enzyme's protein node (5.4, addition). The departure there is a
+  missing constant and an unbuilt rule for combining the path through the enzyme with the `substrate_of` edge. For
+  5.5's first case nothing was read in the table.
 - **Sized, as far as the sources go**: 5.1 turns at a tone equal to the compound's efficacy (0.25 to 0.9 for one
   compound, by receptor reserve); 5.2 turns 11.3 mV from rest for chloride; 5.3 turns at a carrier that two
   laboratories put near equilibrium at rest; 5.4 sits near its turning point by design, if Reed et al.'s account is
@@ -709,6 +960,36 @@ Closest to physiology on what was read: L3 with L4. The smallest change that mak
 Order suggested by cost and by what is known: R1 first; R2 and R6 are wording and engineering; R3 or R4 only if R1
 finds loops near their bounds.
 
+**Addition, 12 December 2026 (substance check, B2 and B3): R1, R2, R3 and R6 are restated.** As first worded R1
+would report "no cycle passes its bound" for systems that are unstable (3.1, addition, item 3), and a list of every
+cycle cannot be computed on a graph of this size, the number of simple cycles growing combinatorially with it.
+
+- **R1, restated. Measure the spectrum, not the cycles** (engineering, on the v5 graph when it exists): on each
+  strongly connected component, the eigenvalues of D (J - I) at rest, which is the quantity item 40 (4) names, at
+  equal rates and at rate sets drawn from sourced ranges; report the components whose verdict differs between rate
+  sets, and in which direction. For protein nodes the range has to be wide, since no half-life was sourced for the
+  proteins of feedback loops (3.2, addition). A count of positive cycles (owed under 9.81) lists candidates for a
+  switch; a positive cycle's gain against 1 is likewise a single-ring bound and not a test where cycles share
+  nodes.
+- **R2, restated. Keep equal rates and disclose what is established:** rates cannot move a fold, the middle state
+  of a switch or the parity of the number of unstable directions; they can change any verdict that turns on a
+  complex pair; and in generic test systems an equal-rate test more often misses such an instability than
+  over-calls one. "For a ring, equal rates over-call oscillation" is true of a ring alone and is not a disclosure
+  about the graph.
+- **R3, restated.** Setting protein-abundance nodes to "days" by relation type would be **the less physiological
+  choice for the loops C1 is about**: Novak and Tyson's condition for a transcriptional loop to oscillate is
+  protein degradation in minutes, and the days are a proteome median. Under the modelling rule a choice by type
+  would need its justification stated and recorded with the decision. The weakness R3 states for metabolites holds
+  for proteins too: a protein is not one rate class.
+- **R4** stays the option closest to physiology. Its gap is larger than first written: whether the datasets of
+  3.2 hold the proteins of feedback loops was not read, and the mRNA and protein sets come from different systems.
+- **R6, restated.** Say that an oscillation is flagged only where the continuous-time test on the component
+  fails. "A cycle of the plain iteration on a two-node loop is never the system's" holds only for a two-node loop
+  that shares no node.
+
+The suggested order stands with R1 as restated: measure first; R3 or R4 only if the measurement finds components
+whose verdict depends on the rates.
+
 ### 6.3 Reversal (Q6, A3)
 
 - **V1. Keep the floor at every node, read "backwards" as a negative deviation, and build each true sign change
@@ -734,6 +1015,21 @@ finds loops near their bounds.
 Closest to physiology on what was read: V5, then V4 for the near-equilibrium steps it finds. Cheapest that covers
 the labelled case found here: V2, with V1 if the owner wants the sign change itself.
 
+**Addition, 12 December 2026 (substance check, B1 and B4).**
+
+- **V1.** "The new sourced case is GABA efflux through GAT-1" is corrected by the table in the addition to 4.3
+  (c). There are two sourced conditions and they name different carriers: under a transaminase inhibitor, an
+  unnamed carrier blocked by a GAT-1 antagonist (one laboratory, cultures, after days at 100 micromolar); in
+  astrocytes under glutamate uptake, "GAT-2 or GAT-3" (one laboratory, abstracts). An efflux reaction's condition
+  and its gene differ between the two.
+- **V2.** "The sources name GAT-1; the gene rules also hold SLC6A11, which no source read names for reversal" is
+  withdrawn. The flag is a property of the two reactions, so correcting it acts on every gene in their rules
+  (SLC6A13, SLC6A11 and SLC6A1, and SLC6A12 on `MAR04691`); it is not a choice of gene. The sources support
+  near-equilibrium operation for "GABA transporters in neurons and astrocytes" (Savtchenko et al.) and for GAT-1 by
+  name; none read names SLC6A12.
+- **V3 and V4.** The slopes "far above 1 at near-equilibrium steps" rest on the textbook row of 4.2 and are worked
+  examples (4.2, addition, item 1). How many steps are that close in brain is not sourced.
+
 ### 6.4 Sign changes with state (Q5, A2)
 
 - **S1. Disclose A2 with the instances of section 5.**
@@ -749,6 +1045,11 @@ the labelled case found here: V2, with V1 if the owner wants the sign change its
   enzyme** (tyrosine at tyrosine hydroxylase has three sources here), with a sourced Ki, combined with the
   `substrate_of` edge as a product (exact) or a sum (approximate). Owed first: whether a Ki for the human enzyme
   is sourced.
+  **Addition, 12 December 2026 (mechanical check, B1).** The edge S4 proposes to curate for tyrosine at tyrosine
+  hydroxylase exists in the repository's BRENDA table, as tyrosine `inhibits` the enzyme's protein node (5.4,
+  addition). S4 for that case becomes: source the Ki; and settle how the path through the enzyme's node combines
+  with the `substrate_of` edge at the reaction (a product at the reaction node, 9.168's first row, or an edge
+  curated straight onto the reaction). For other enzymes, read the table before proposing an edge.
 - **S5. Nothing for the IP3 receptor and the prefrontal inverted-U** until each has a second source and, for the
   second, a mechanism.
 
@@ -773,6 +1074,31 @@ the labelled case found here: V2, with V1 if the owner wants the sign change its
    a source names the enzyme?
 10. **Tryptophan and the currency rule** (section 7.1): should tryptophan, and other transmitter precursors, be
     protected from the degree rule as the transmitters are?
+
+**Addition, 12 December 2026 (after the checks): questions 2, 3, 5 and 9 are restated; the others stand.**
+
+- **2, restated. "Backwards".** Does item 27 mean a negative deviation (then the floor of 37f (2) stands and V1
+  builds sign changes case by case), or a sign change of the net flux at the node (then V3 or V4)? Physiology has
+  both. What is sourced: sign changes at near-equilibrium steps and carriers; under medications at therapeutic
+  exposure, no sourced pool change reverses a step more than a few kJ/mol from equilibrium. What is not sourced:
+  pool changes under complete gene losses, and free energies in brain (the three systems measured are cultured
+  cells). So "the sign change is confined to near-equilibrium steps" is not established for gene losses.
+- **3, restated. The GABA transporter.** (a) Correct the irreversibility flag of `MAR04691` and `MAR09613` (V2)?
+  It acts on every gene in the two rules. (b) Build an efflux as a second reaction (V1)? If so, for which
+  condition and on which gene, given what each source names (table in the addition to 4.3 (c)): reversal under a
+  transaminase inhibitor is shown for a carrier the abstract does not name, identified as GAT-1 (SLC6A1) only by
+  its antagonist; reversal in astrocytes under glutamate uptake is named for "GAT-2 or GAT-3" (SLC6A13 or SLC6A11,
+  the source not saying which) by one laboratory; GAT-3 is shown taking GABA up during evoked activity by two.
+  "On SLC6A1 alone, as the sources name?" is withdrawn as a description of the sources. Under "No gene is chosen
+  by analogy", whether an identification by antagonist counts as a source naming the gene, and whether "GAT-2 or
+  GAT-3" names either, are the owner's to rule.
+- **5, restated. Rates.** Is R1 as restated (the spectrum on v5's strongly connected components, at equal rates
+  and at sourced rate ranges) the next step, with equal rates kept until it reports? If rates are to enter, by node
+  (R4) or by type (R3), the latter being the less physiological choice for feedback-loop proteins and needing its
+  justification?
+- **9, restated. Substrate inhibition.** The inhibiting edge at tyrosine hydroxylase is already in the BRENDA
+  table, onto the enzyme. Should its Ki be sourced and its combination with the `substrate_of` edge be decided
+  (S4, addition)? And should the same be done where a source names another enzyme?
 
 ## 7. Found on the way (recorded, not fixed; this pass edits nothing but its own files)
 
@@ -799,6 +1125,9 @@ the labelled case found here: V2, with V1 if the owner wants the sign change its
 7. **Two statements of the analysis this pass would word differently.** A2's "cannot be represented" holds for
    one edge, not for two opposing edges between the same nodes (5.4). C1's "misclassifies in both directions"
    holds, but for a ring only one direction is possible (3.1).
+   **Addition, 12 December 2026 (substance check, B2).** The second sentence is withdrawn as a correction of the
+   analysis: on a graph whose loops share nodes both directions occur, and the analysis's wording needs no change
+   (3.1, addition, item 4).
 
 ## 8. Works relied on (for the Opus steps: `docs/references.bib` entries and licences)
 
@@ -840,6 +1169,9 @@ quoted elsewhere. All are journal articles; reviews are marked.
 | 28 | Quinsey, Luong and Dickson 1998, J Neurochem 71:2132-2138 | 9798939; none; 10.1046/j.1471-4159.1998.71052132.x | abstract, same file | 5.4 |
 | 29 | Bezprozvanny, Watras and Ehrlich 1991, Nature 351:751-754 | 1648178; none; 10.1038/351751a0 | abstract, `2051d0578ceac509.txt` | 5.5 (not relied on for a conclusion) |
 | 30 | Vijayraghavan et al. 2007, Nat Neurosci 10:376-384 | 17277774; none; 10.1038/nn1846 | abstract, `57a1c275da189666.txt` | 5.5 (not relied on for a conclusion) |
+| 31 | Heja et al. 2009, PLoS One 4:e7153 | 19777062; PMC2744931; 10.1371/journal.pone.0007153 | abstract, PubMed connector, read 12 December 2026 by the substance check and by the fix pass (quotations saved in the scratchpad, `FIX-SETTLE-LOOPS/pubmed_abstracts_fix_pass.md`); added 12 December 2026 | 4.3 (c), addition |
+| 32 | Heja et al. 2012, BMC Biol 10:26 | 22420899; PMC3342137; 10.1186/1741-7007-10-26 | abstract, PubMed connector, read 12 December 2026 by the substance check and by the fix pass (quotations saved in the scratchpad, `FIX-SETTLE-LOOPS/pubmed_abstracts_fix_pass.md`); added 12 December 2026 | 4.3 (c), addition |
+| 33 | Kersante et al. 2013, J Physiol 591:2429-2441 | 23381899; PMC3678035; 10.1113/jphysiol.2012.246298 | abstract, PubMed connector, read 12 December 2026 by the substance check and by the fix pass (quotations saved in the scratchpad, `FIX-SETTLE-LOOPS/pubmed_abstracts_fix_pass.md`); added 12 December 2026 | 4.3 (c), addition |
 
 **Notes on standing.**
 
@@ -869,6 +1201,21 @@ therapeutic exposure (3.4); where brain tyrosine sits relative to the peak of ty
 human enzyme's Ki (5.4); a second source for the IP3 receptor's and the prefrontal cases (5.5); and, since no v5
 graph exists, every count this record would have liked to take on it (the at-risk negative cycles of R1 first).
 
+**Addition, 12 December 2026 (after the checks).**
+
+- **Three works added to the table above** (31 to 33), read as abstracts through the PubMed connector by the
+  substance check and again by the fix pass; the count in section 1 becomes 33 works, 27 from abstracts. Heja et
+  al. 2009 and 2012 are one laboratory; Kersante et al. 2013 is independent of it and of works 15 to 18.
+- **Work 6**, Novak and Tyson 2008, is now also relied on in 3.2 (addition) for its sentence on protein
+  degradation; work 5's abstract in 5.4 (addition) for phenylalanine; work 18's full text in 4.3 (c) (addition).
+- **No quotation or citation of the original text was changed.** The quotations the additions introduce are from
+  works 4, 5, 6, 15 and 18 in the saved copies named in the table, and from works 31 to 33.
+- **What no source read settles, added to the list above:** the half-lives of the proteins in the body's feedback
+  loops (3.2); the size of pool changes under complete gene losses, and free energies of reactions in brain (4.2);
+  which carrier reverses under vigabatrin, by name (4.3 (c)); the Ki of tyrosine at human tyrosine hydroxylase and
+  what BRENDA's phenylalanine record reports (5.4). "The at-risk negative cycles of R1" reads "the spectrum on the
+  strongly connected components (R1, restated)".
+
 ## 9. Status
 
 Finished on 12 December 2026 (progress log, last step). Not checked by a second pass. Owed to Opus: the
@@ -876,3 +1223,10 @@ Finished on 12 December 2026 (progress log, last step). Not checked by a second 
 quotations (this pass's own check, `check_quotations.py`, found every quotation of 20 characters or more in a saved
 copy or a repository file, except the one sentence quoted from this pass's brief). Owed before the record is
 committed: its registration in `configs/documentation_registry.json`, which this pass does not edit.
+
+**Addition, 12 December 2026.** Checked since by two passes: mechanical
+(`settle_loops_reversal_and_sign_2026-12-12.mech.md`, Opus, one blocking finding) and substance
+(`settle_loops_reversal_and_sign_2026-12-12.check.md`, Fable, four). The five blocking findings are applied above as
+dated additions by a pass on Fable 5.2; each is logged in `settle_loops_reversal_and_sign_2026-12-12.fix.progress.md`.
+The twenty non-blocking findings are not applied. The additions have not themselves been checked by a second pass.
+Still owed to Opus as before, now also for works 31 to 33 and for the quotations the additions introduce.

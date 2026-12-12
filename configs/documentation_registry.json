@@ -5422,6 +5422,120 @@
       "recorded": "2026-12-12",
       "append_only": false,
       "what": "the working log of the Fable pass settle_fixed_quantities_and_pools_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the report of the Fable queue's pass SETTLE-FIXED, 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the independent check of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the independent check of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the corrections made after the checks to docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the mechanical check of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the second mechanical check, after its corrections, of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the verification after its corrections of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the verification of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the independent check of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the independent check of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the corrections made after the checks to docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the mechanical check of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the second mechanical check, after its corrections, of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the verification after its corrections of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the verification of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
     }
   }
 }
