@@ -5360,20 +5360,20 @@
     "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.progress.md": {
       "class": "record",
       "recorded": "2026-12-12",
-      "append_only": true,
-      "what": "the working log of the Fable pass saturation_km_class_and_binding_steps_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress"
+      "append_only": false,
+      "what": "the working log of the Fable pass SAT-C, 12 December 2026; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md": {
       "class": "record",
       "recorded": "2026-12-12",
       "append_only": false,
-      "what": "the Fable queue's pass SAT-C (amendment item 37, saturation): the resting concentrations of the metabolites the saturating edges read, with the table in the .tsv of the same name; in progress on 12 December 2026, not yet checked; append_only is set when it is filed, since the pass may still revise it"
+      "what": "the Fable queue's pass SAT-B (decision 9.167's part (b)): brain resting concentrations S0 of the metabolite nodes a saturating edge reads, by compartment, with the table in the .tsv of the same name; tier 1 in part, 12 December 2026; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.progress.md": {
       "class": "record",
       "recorded": "2026-12-12",
-      "append_only": true,
-      "what": "the working log of the Fable pass saturation_resting_concentrations_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress"
+      "append_only": false,
+      "what": "the working log of the Fable pass SAT-B, 12 December 2026; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.progress.md": {
       "class": "record",
@@ -5390,14 +5390,14 @@
     "docs/records/2026-12/settle_products_and_ratios_2026-12-12.progress.md": {
       "class": "record",
       "recorded": "2026-12-12",
-      "append_only": true,
-      "what": "the working log of the Fable pass settle_products_and_ratios_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress"
+      "append_only": false,
+      "what": "the working log of the Fable pass SETTLE-PRODUCTS, 12 December 2026; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md": {
       "class": "record",
       "recorded": "2026-12-12",
       "append_only": false,
-      "what": "the report of the Fable queue's pass SAT-B, in progress on 12 December 2026 and not yet checked; append_only is set when it is filed, since the pass may still revise it"
+      "what": "the Fable queue's pass SAT-C (decision 9.167's part (c) and settle-point question Q17): whether a class median of Km can stand in for a missing pair, and which edges are single binding steps, 12 December 2026; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md": {
       "class": "record",
@@ -5415,7 +5415,7 @@
       "class": "record",
       "recorded": "2026-12-12",
       "append_only": false,
-      "what": "the working log of the mechanical check of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md, on Opus, in progress on 12 December 2026; append_only is set when it is filed"
+      "what": "the working log of the mechanical check of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.progress.md": {
       "class": "record",
@@ -5538,166 +5538,166 @@
       "what": "the working log of the verification of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.check.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the independent check of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.check.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the independent check of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.fix.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the corrections made after the checks to docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the mechanical check of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech2.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the second mechanical check, after its corrections, of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech2.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.recheck.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the verification after its corrections of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.recheck.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the verification of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.check.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the independent check of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.check.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the independent check of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.fix.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the corrections made after the checks to docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.mech.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.mech2.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the second mechanical check, after its corrections, of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.mech2.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.recheck.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the verification after its corrections of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.recheck.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the verification of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_products_and_ratios_2026-12-12.check.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the independent check of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_products_and_ratios_2026-12-12.check.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the independent check of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_products_and_ratios_2026-12-12.fix.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the corrections made after the checks to docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_products_and_ratios_2026-12-12.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the Fable queue's pass SETTLE-PRODUCTS (settle-point question Q1): which steady-state relations are products or ratios, the evidence for draft decision 9.168's operator table, 12 December 2026; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_products_and_ratios_2026-12-12.mech.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_products_and_ratios_2026-12-12.mech.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the mechanical check of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_products_and_ratios_2026-12-12.mech2.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the second mechanical check, after its corrections, of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_products_and_ratios_2026-12-12.mech2.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_products_and_ratios_2026-12-12.recheck.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the verification after its corrections of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
     },
     "docs/records/2026-12/settle_products_and_ratios_2026-12-12.recheck.progress.md": {
-      "class": "living",
-      "reviewed": "",
-      "as_of_commit": "",
-      "confirmed": false
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the verification of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
     }
   }
 }

@@ -568,3 +568,98 @@ In the pass folder (scratch, outside the repository): the saved pages and tool o
 renderings in `SAT-C_text/`; helper scripts in `SAT-C_scripts/`.
 
 Nothing else was edited: no decision row, registration, config, code or study-sheet change, and no commit.
+
+## 10. Addition of 12 December 2026: where Borger et al. 2006 stands (second correction)
+
+Added on 12 December 2026, on Fable 5.2, for finding B1 of the second mechanical check (`...mech2.md`). The lines
+above are left as they were; where this section differs from them, this section is the record. Log:
+`saturation_km_class_and_binding_steps_2026-12-12.fix2.progress.md`. Pages saved by this correction are in
+`.../scratchpad/fable_queue_1212/SAT-C_fix2_pages/`, each with address, time and SHA-256.
+
+**10.1 The sentence in section 8 is withdrawn.** Borger's row there says "each claim cited to it here is also
+carried by Kroll et al. 2021". That is wrong for the figure that matters. Re-read on the saved copies:
+
+- Borger's abstract (excerpts file; matched word for word on Europe PMC's record, `d6e8e946...txt`, and on J-STAGE's
+  article page, `648ffaea...html`): "For a set of 8 metabolites we obtain a standard prediction error of 1.01 for the
+  deviation of the predicted values from the true values, while the standard deviation of the experimental values
+  is 1.16."
+- Kroll (plain rendering, line 78): their model "compares favorably to that of the substrate-specific statistical
+  models of Borger and colleagues [6], which resulted in an overall MSE = 1.02". Reference 6 of Kroll is Borger et
+  al. 2006. So Kroll reports Borger's result (1.01 squared is 1.02) and measures nothing of its own for a
+  per-substrate model. Kroll is a work citing Borger and is not a second source for it, as the row in 3.2 already
+  says.
+
+Claim by claim, what is cited to Borger in this record stands thus:
+
+| Claim | Where | Second source |
+|---|---|---|
+| The sd of log10 Km across pairs, 1.16 | 3.1; the "None" row of 3.2 | Independent: Kroll's own naive-mean squared error of 1.38 on their test set, a root of 1.17 (measured on other data, peer reviewed). Nothing rests on Borger here |
+| A per-substrate linear model leaves 1.01 (10-fold) | short answer 1 (line 28); 3.1; 3.2 (lines 102-103, 118, 124); the 1.01 row of 3.3 (line 145) and reading 2 below it (line 155); option (A) (line 197); owner questions 1 and 4 (lines 466, 476) | **None.** It rests on Borger alone, read in abstract only |
+| The description of Borger's model (linear effects, 8 metabolites, leave-one-out) | 3.1 | None needed; it describes the work itself |
+
+**10.2 Borger's review status, checked.** The two earlier lines disagree (3.2: "review status not determined";
+section 8: "was not checked"). Checked on 12 December 2026:
+
+- *The publisher's description.* Genome Informatics (print ISSN 0919-9454) is published by the Japanese Society for
+  Bioinformatics on J-STAGE. Its journal home page and its "About the journal" page there both carry the label
+  "PEER REVIEWED" beside the title (`74636f6d...html`, `9234e6df...html`). The label is on the journal, not on
+  each article.
+- *What the series publishes.* The preface to volume 25 (2011), as J-STAGE shows its abstract (`aad2fab1...html`):
+  "Genome Informatics Journal has been publishing the accepted papers on International Conference on Genome
+  Informatics (GIW) and International Workshop on Bioinformatics and Systems Biology (IBSB), and it is an official
+  publication of the Japanese Society for Bioinformatics (JSBi)."
+- *The issue's front matter.* Volume 17, issue 1 lists 24 items; Borger et al. is at pages 80-87
+  (doi 10.11234/gi1990.17.80) and the last item is a Preface, page v (doi 10.11234/gi1990.17.v), by De Lisi,
+  Kanehisa and Heinrich, each listed with the affiliation "Program Committee" (`52bded21...html`,
+  `57353d83...html`). One abstract in the issue points to a page named for IBSB 2006, so the issue is read as that
+  workshop's (inferred; no page read says so in words). **The text of the Preface was not read**: J-STAGE's robots
+  file disallows its PDF addresses for automated readers, and that refusal is respected. The article pages give no
+  received or accepted dates ("Received: -", "Accepted: -").
+- *Other routes tried.* The society's own site (`www.jsbi.org`): its home and publications pages say nothing on
+  the series' refereeing, and three guessed addresses for the 2006 workshop answered 404. Crossref's bibliographic
+  search did not return the paper among its first three results. A web search found no page describing the issue's
+  review procedure. Europe PMC's record gives the publication types "Comparative Study", "Validation Study" and
+  "Journal Article", which say nothing about review.
+
+Reading (mine): the publisher describes the series as peer reviewed, the series publishes "accepted papers" of the
+workshop, and the issue was put out by a programme committee. Under the standing rule a conference paper with
+programme-committee review is peer reviewed, so **Borger et al. 2006 is read as peer reviewed at the level of the
+series, by the publisher's description**, and is not treated as a work of undetermined review. What is not known
+is the procedure for this issue in its own words; that is in the Preface, which the owner can open at
+https://doi.org/10.11234/gi1990.17.v if a statement for the issue itself is wanted. Both earlier phrases
+("not determined", "was not checked") are replaced by this paragraph.
+
+**10.3 How the 1.01 is to be read.** Its review status aside, the figure has three limits that the lines above do
+not all state, and it is **not one end of a measured range**:
+
+- It is one source, read in abstract only (the full text is free on J-STAGE but its PDF address is closed to the
+  reader by the robots file; not read).
+- It is from 8 metabolites, chosen by the authors, and from a linear model with enzyme and organism effects, which
+  is not a plain median. Like Kroll's structure model it is a proxy for option (A), not a measurement of it.
+- No second source of any kind measures a per-substrate model's residual; Kroll's 1.02 is the same number.
+
+So wherever the lines above say "8 to 10-fold" or "0.89 to 1.01" for a per-substrate stand-in (short answers 1 and
+2, 3.2, 3.3, option (A), owner questions 1 and 4), read: **about 8-fold by one proxy with a second source behind
+its class (Kroll's substrate-only structure model, 0.89 to 0.91; ENKIE independently finds the substrate the
+strongest level), and 10-fold by a second proxy that rests on a single 2006 paper of 8 metabolites, read in
+abstract only.** The two are two proxies, not the ends of a measured interval, and the true residual of a plain
+median could lie outside them. No number in the record changes. The readings that used the range hold at either
+figure: near e = 0.5 the stand-in says almost nothing at 0.89 as at 1.01 (table 3.3), and a single sourced value is
+1.3 times tighter than the stand-in at 0.89 and 1.4 times at 1.01. Nothing in sections 4 or 5 uses the figure.
+
+If the owner does not take the publisher's label as settling Borger's review, then by the rule for a work of
+undetermined review the 1.01 may not be cited alone: the per-substrate stand-in is then stated as about 8-fold on
+Kroll alone, and Borger's figure stays in the record as a note that no claim rests on. Item 10 of section 6 is
+unchanged: the residual of a plain per-substrate median is still measured by no source read.
+
+**10.4 Corrected row for section 8** (it replaces Borger's row there; the row above is kept as history):
+
+| Work | Identifiers | Copy read |
+|---|---|---|
+| Borger S, Liebermeister W, Klipp E. Prediction of enzyme kinetic parameters based on statistical learning. Genome Inform 2006;17(1):80-7 | PMID 17503358; doi 10.11234/gi1990.17.80 (as J-STAGE gives it) | PubMed abstract, matched on Europe PMC's record and J-STAGE's article page; full text not read. The series is labelled peer reviewed by its publisher on J-STAGE (10.2); the issue's Preface was not read. The 1.01 rests on this work alone; Kroll et al. 2021 cite it and repeat the figure as "MSE = 1.02", which is not a second measurement. The 1.16 is independently matched by Kroll's 1.17 |
+
+Owed to an Opus pass, added to the list at the end of section 8: the bibliography entry for Borger takes its doi
+from J-STAGE or Crossref, since this pass read it on J-STAGE's page only.
+
+Files: `...fix2.progress.md` (the log of this correction) and `...mech2.md` (the second mechanical check) are beside
+this record and were not listed in section 9. Nothing else was edited, and nothing was committed.
