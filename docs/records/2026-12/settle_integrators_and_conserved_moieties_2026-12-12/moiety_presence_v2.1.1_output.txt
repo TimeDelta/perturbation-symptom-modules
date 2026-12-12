@@ -1,0 +1,118 @@
+metabolites 8374 reactions 12748
+
+[biopterin]
+  'tetrahydrobiopterin': MAM02978c(14), MAM02978e(2), MAM02978n(2)
+  'dihydrobiopterin': MAM01698c(7), MAM01698e(2)
+  'quinonoid dihydrobiopterin': MAM02823c(3), MAM02823e(2), MAM02823n(2)
+  '4alpha-hydroxytetrahydrobiopterin': MAM00965c(7), MAM00965n(3)
+  'O2-4a-cyclic-tetrahydrobiopterin': MAM02632c(2), MAM02632n(2)
+  'biopterin': ABSENT under this name
+
+[ubiquinone]
+  'ubiquinone': MAM03103c(4), MAM03103e(2), MAM03103m(14)
+  'ubiquinol': MAM03102c(4), MAM03102e(2), MAM03102m(16)
+
+[cytochrome c]
+  'ferricytochrome C': MAM01824c(3), MAM01824m(6)
+  'ferrocytochrome C': MAM01826c(3), MAM01826m(6)
+
+[cytochrome b5]
+  'ferricytochrome B5': MAM01823c(3)
+  'ferrocytochrome B5': MAM01825c(3)
+
+[thioredoxin]
+  'thioredoxin': MAM02990c(16), MAM02990m(6), MAM02990n(2)
+  'oxidized thioredoxin': MAM02666c(13), MAM02666m(5), MAM02666n(2)
+  'mitothioredoxin': MAM02487c(3), MAM02487m(4)
+  'mitooxidized thioredoxin': MAM02486m(3)
+
+[ferredoxin]
+  'oxidized ferredoxin': MAM02665c(2), MAM02665m(1)
+  'reduced ferredoxin': MAM02828c(2), MAM02828m(1)
+  'oxidized adrenal ferredoxin': MAM02663c(3)
+  'reduced adrenal ferredoxin': MAM02827c(3)
+
+[ascorbate]
+  'ascorbate': MAM01368c(31), MAM01368e(6)
+  'monodehydroascorbate': MAM02489c(10)
+  'dehydroascorbic acid': MAM01655c(23), MAM01655e(3)
+
+[lipoamide]
+  'lipoamide': MAM02393c(2), MAM02393e(2), MAM02393m(10)
+  'dihydrolipoamide': MAM01701m(8)
+
+[B6]
+  'pyridoxal-phosphate': MAM02814c(8), MAM02814e(2), MAM02814m(1)
+  'pyridoxamine-phosphate': MAM02816c(4), MAM02816m(1)
+  'pyridoxal': MAM02813c(6), MAM02813e(2)
+  'pyridoxine': MAM02817c(4), MAM02817e(2)
+  'pyridoxamine': MAM02815c(4), MAM02815e(2)
+  'pyridoxine-phosphate': MAM02818c(4)
+
+[folate]
+  'THF': MAM02980c(22), MAM02980e(4), MAM02980l(2), MAM02980m(7), MAM02980n(1), MAM02980r(1)
+  '5,10-methylene-THF': MAM01045c(13), MAM01045e(5), MAM01045m(6)
+  '5-methyl-THF': MAM01115c(8), MAM01115e(4), MAM01115n(1), MAM01115r(1)
+  '10-formyl-THF': MAM00266c(9), MAM00266e(2), MAM00266l(2), MAM00266m(4)
+  '5,10-methenyl-THF': MAM01044c(5), MAM01044m(5)
+  '5-formyl-THF': MAM01100c(4), MAM01100e(3), MAM01100m(2)
+  '5-formiminotetrahydrofolate': MAM01099c(2)
+  'dihydrofolate': MAM01700c(8), MAM01700e(2), MAM01700l(2), MAM01700m(4)
+  'folate': MAM01830c(11), MAM01830e(9), MAM01830m(2)
+
+[adenylate (currency)]
+  'ATP': MAM01371c(857), MAM01371e(4), MAM01371g(8), MAM01371l(19), MAM01371m(101), MAM01371n(38), MAM01371r(94), MAM01371x(22)
+  'ADP': MAM01285c(688), MAM01285e(4), MAM01285g(7), MAM01285l(20), MAM01285m(63), MAM01285n(33), MAM01285r(22), MAM01285x(10)
+  'AMP': MAM01334c(201), MAM01334e(7), MAM01334g(2), MAM01334l(2), MAM01334m(41), MAM01334n(2), MAM01334r(73), MAM01334x(25)
+
+[NAD (currency)]
+  'NAD+': MAM02552c(231), MAM02552e(4), MAM02552m(212), MAM02552n(9), MAM02552r(39), MAM02552x(124)
+  'NADH': MAM02553c(214), MAM02553e(2), MAM02553m(209), MAM02553n(6), MAM02553r(39), MAM02553x(119)
+
+[NADP (currency)]
+  'NADP+': MAM02554c(526), MAM02554e(2), MAM02554g(1), MAM02554l(2), MAM02554m(126), MAM02554n(9), MAM02554r(233), MAM02554x(33)
+  'NADPH': MAM02555c(526), MAM02555g(1), MAM02555l(3), MAM02555m(125), MAM02555n(10), MAM02555r(233), MAM02555x(33)
+
+[glutathione (currency)]
+  'GSH': MAM02026c(120), MAM02026e(55), MAM02026m(23), MAM02026r(16), MAM02026x(14)
+  'GSSG': MAM02027c(14), MAM02027e(3), MAM02027m(4), MAM02027r(2)
+
+[CoA (currency: CoA, acetyl-CoA)]
+  'CoA': MAM01597c(514), MAM01597e(3), MAM01597g(4), MAM01597l(2), MAM01597m(313), MAM01597n(4), MAM01597r(211), MAM01597x(186)
+  'acetyl-CoA': MAM01261c(48), MAM01261g(3), MAM01261m(164), MAM01261n(3), MAM01261r(2), MAM01261x(107)
+  'succinyl-CoA': MAM02944c(3), MAM02944m(8), MAM02944x(3)
+  'malonyl-CoA': MAM02444c(47), MAM02444e(2), MAM02444m(5), MAM02444n(1), MAM02444r(17), MAM02444x(2)
+
+[FAD (currency)]
+  'FAD': MAM01802c(20), MAM01802e(3), MAM01802m(149), MAM01802r(6), MAM01802x(130)
+  'FADH2': MAM01803c(13), MAM01803m(148), MAM01803r(6), MAM01803x(124)
+
+[creatine]
+  'creatine': MAM01619c(5), MAM01619e(3), MAM01619m(2)
+  'creatine-phosphate': MAM01620c(4), MAM01620e(2), MAM01620m(2)
+  'phosphocreatine': ABSENT under this name
+  'creatinine': MAM01621c(3), MAM01621e(3)
+
+[carnitine]
+  'L-carnitine': MAM02348c(249), MAM02348e(6), MAM02348m(128), MAM02348r(132), MAM02348x(23)
+  'O-acetylcarnitine': MAM02634c(8), MAM02634e(3), MAM02634m(3), MAM02634r(2), MAM02634x(3)
+  'L-palmitoylcarnitine': MAM02411c(7), MAM02411e(3), MAM02411m(3), MAM02411r(2), MAM02411x(2)
+
+[SAM cycle (currency: SAM, SAH)]
+  'SAM': MAM02877c(73), MAM02877e(3), MAM02877m(11), MAM02877n(6), MAM02877r(22)
+  'SAH': MAM02871c(72), MAM02871e(3), MAM02871m(10), MAM02871n(6), MAM02871r(22)
+  'homocysteine': MAM02133c(7), MAM02133e(2)
+  'methionine': MAM02471c(115), MAM02471e(55), MAM02471l(17), MAM02471m(4)
+
+[cobalamin]
+  'cobamide-coenzyme': MAM01600c(2), MAM01600e(3), MAM01600m(3)
+  'methylcobalamin': ABSENT under this name
+  'cob(I)alamin': MAM01598m(2)
+  'aquacob(III)alamin': MAM01361c(2), MAM01361e(2)
+  'cob(II)alamin': MAM01599c(2), MAM01599m(2)
+  'adenosylcobalamin': ABSENT under this name
+
+[glutamate-glutamine-GABA]
+  'glutamate': MAM01974c(125), MAM01974e(21), MAM01974l(26), MAM01974m(43), MAM01974r(3)
+  'glutamine': MAM01975c(125), MAM01975e(61), MAM01975l(17), MAM01975m(7)
+  'GABA': ABSENT under this name

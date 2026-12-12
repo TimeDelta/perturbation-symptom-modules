@@ -189,8 +189,8 @@ for C). Three consequences:
 **What sets e (the first half of the gain).**
 
 - For an irreversible Michaelis-Menten step, e = K / (K + S0) (decision 9.81, note (2)). Measured, in three cultured
-  systems none of which is brain: "metabolite concentration exceeding K_m for roughly two-thirds of sites in each
-  case" (Park et al. 2016, full text; E. coli, yeast and the mouse kidney line iBMK). So e is below 0.5 at about two
+  systems none of which is brain: "metabolite concentration exceeding K_m_ for roughly two-thirds of sites in each
+  case" (the underscores are the saved text's subscript marks) (Park et al. 2016, full text; E. coli, yeast and the mouse kidney line iBMK). So e is below 0.5 at about two
   thirds of substrate sites there.
 - Brain exceptions that matter to the labels, measured: "the rates of synthesis of serotonin and catecholamines in
   the brain are sensitive to local substrate concentrations, particularly in the ranges normally found in vivo", and
@@ -294,7 +294,7 @@ this adds which loops the difference will be met on.
 | brain protein turnover | "a median lifetime of 8.12 days and an average of 10.7 days"; cortex lifetimes "from ~1 day to several hundred days, albeit most were between 3 and 13 days", about 3,500 proteins | mouse brain in vivo | Fornasiero et al. 2018 (full text) |
 | mRNA against protein | half-lives measured for more than 5,000 genes; "corresponding half-lives showed no correlation" | mouse fibroblasts | Schwanhausser et al. 2011 (abstract; no numbers quoted from it) |
 | pituitary-adrenal loop | interpulse interval "between 47.2 and 54.6 min"; model delays of 9.4 to 15 min | rat, with a model | Walker, Terry and Lightman 2010 (full text) |
-| known oscillators' periods | glycolysis 2 min; Ca2+ and IP3 "> 1 s"; NF-kB "about 2 h"; p53 and Mdm2 5 h | various cells | Novak and Tyson 2008, Table 1 (full text) |
+| known oscillators' periods | glycolysis 2 min; Ca2+ and IP3 above 1 s; NF-kB about 2 h; p53 and Mdm2 5 h | various cells | Novak and Tyson 2008, Table 1 (full text) |
 
 Two species and three cell systems stand behind the first three rows, so they are orders of magnitude for the
 graph's relations, not values for a human neuron. They agree with the bins of the repository's own
@@ -320,7 +320,7 @@ both measured.
   and oscillation amplitude" (Li et al. 2012, abstract; mouse; the abstract gives no concentration, so whether
   this is at a therapeutic exposure is not settled by it).
 - **The pituitary-adrenal loop.** Ultradian glucocorticoid pulses "are an intrinsic property of the
-  pituitary-adrenal system, since they occur in response to a constant level of CRH drive": "the combination of
+  pituitary–adrenal system, since they occur in response to a constant level of CRH drive": "the combination of
   delay with feed-forward and feedback loops in the pituitary-adrenal system is sufficient" (Walker et al. 2010,
   full text and abstract; a model with rat data).
 - **Stimulus-driven oscillators**: NF-kB with IkB after tumour necrosis factor, p53 with Mdm2 after ionising
@@ -384,4 +384,273 @@ cycles on v5 is the list of candidates.
   physiological departure is the reverse one: systems that oscillate in the body (clock, pituitary-adrenal loop)
   are read as steady, and for labels that reflect period, phase or pulsatility the steady reading has no such
   quantity.
+
+## 4. Q6. Reversal (departure A3)
+
+### 4.1 Two meanings, and which one the floor touches
+
+Item 27's own text describes reversal as a negative deviation: a perturbation that accumulates the product "makes
+the rate deviation negative and the reaction runs backwards against its baseline". A net flux that slows is a
+negative deviation above -1 and the floor does not touch it. A3 is about the other meaning: the net flux changes
+sign, v = v_f - v_r passing through zero, which in fractional units is a deviation below -1. This section is about
+when physiology does that.
+
+### 4.2 What decides whether a net flux can change sign (measured thermodynamics; the thresholds derived here, K5)
+
+Measured: a reaction's free energy fixes the ratio of its backward to its forward flux (their equation 2, ΔG = -RT ln (J+ / J-)), and
+the ratio differs by orders of magnitude between steps (Park et al. 2016, full text; E. coli, yeast and the mouse
+kidney line iBMK): phosphofructokinase "ranges from −13 to −25 kJ/mol, which results in minimal back flux (< 0.7% of forward
+flux)"; pyruvate kinase "ranges from approximately −4 to −10 kJ/mol, which results in 2% to 20%
+backward-to-forward flux";
+and a drop of 0.3 kJ/mol as "a forward-to-backward flux ratio of roughly 10 to 9". The same paper states the
+textbook case of reversal: glycolysis has "three strongly thermodynamically forward-driven reactions, which cannot
+reverse flux direction during gluconeogenesis and thus must be bypassed, linked by near equilibrium ones that,
+during gluconeogenesis, flip their direction of net flux", and it found yeast's "malate dehydrogenase operating net
+in reverse". So net reversal is real, and it belongs to near-equilibrium steps.
+
+Derived here for a mass-action step with rho = v_r / v_f at rest (RT = 2.577 kJ/mol at 310 K):
+
+| Free energy at rest | rho | Slope of the net flux to its substrate, 1 / (1 - rho) | to its product, -rho / (1 - rho) | Rise of the product that reverses the net flux, substrate held |
+| --- | --- | --- | --- | --- |
+| -0.3 kJ/mol | 0.890 | 9.1 | -8.1 | 1.1-fold |
+| -1 kJ/mol (test value) | 0.678 | 3.1 | -2.1 | 1.5-fold |
+| -3.8 kJ/mol (pyruvate kinase in iBMK) | 0.229 | 1.3 | -0.30 | 4.4-fold |
+| -5 kJ/mol (the paper's line for "substantially forward driven") | 0.144 | 1.2 | -0.17 | 7-fold |
+| -13 kJ/mol | 0.0064 | 1.01 | -0.006 | 155-fold |
+| -25 kJ/mol | 0.0001 | 1.00 | -0.0001 | 16,000-fold |
+
+Three things follow (inferred):
+
+- A step further than about 5 kJ/mol from equilibrium needs its product to rise many-fold with its substrate held
+  before its net flux reverses. No therapeutic exposure read here does that to a metabolite pool (the largest
+  sourced rise in this record is twofold, brain GABA on vigabatrin, 4.3). For such steps the floor forbids nothing
+  that happens.
+- A near-equilibrium step reverses on a rise of tens of per cent, and its fractional slopes are large (9 and -8 at
+  10 to 9), well above the slope of 1 that 9.81 discusses as a bound. Its net flux is set by the rest of the
+  network; the step itself only holds its substrate-to-product ratio near the equilibrium constant.
+- A step with no net flux at rest (a buffer, an exchange in balance) has no fractional deviation at all: the unit
+  divides by zero. The floor at -1 has no meaning there, in either direction.
+
+### 4.3 Which reactions, under the study's perturbations
+
+**(a) The monoamine transporters, under amphetamine-class releasers. Already recorded and built; not repeated.**
+Decision 9.127 (Fable, 8 and 9 November 2026): Human-GEM writes them as uptake only, and three curated reactions
+(`MAR_DOPAMINE_EFFLUX`, `MAR_NORADRENALINE_EFFLUX`, `MAR_SEROTONIN_EFFLUX`, under `catalyzes_reverse_transport`)
+carry the reverse direction. Measured here on v2.1.1: the uptake reactions are `MAR06733` and `MAR09614` (dopamine),
+`MAR06242` and `MAR09615` (noradrenaline) and `MAR06244` (serotonin), all with bounds [0, 1000]. Because the
+reversal is a second reaction node, neither node needs to go below -1.
+
+**(b) The sodium-calcium exchanger `MAR07630`**: 9.127 found it within a few millivolts of its reversal potential
+at the registered rest. Flagged irreversible in v2.1.1 (measured here). Not repeated.
+
+**(c) The GABA transporter, which 9.127 does not cover.** In Human-GEM v2.1.1 the GABA uptake reactions are
+`MAR04691` (4-aminobutyrate[e] + 2 Na+[e] to cytosol; gene rule of four genes including SLC6A1 and SLC6A11) and
+`MAR09613` (with chloride; three genes), both with bounds [0, 1000], so neither gets a `product_opposes` edge:
+in the graph a rise of cytosolic GABA cannot even slow uptake.
+
+- Measured, one laboratory: "Inhibition of GABA transaminase with the anticonvulsant γ-vinyl GABA (vigabatrin;
+  0.05–100 μm) resulted in a large leak current that was blocked by bicuculline", which "occurred in the absence of
+  extracellular calcium and was blocked by the GABA transporter antagonist SKF-89976a"; "the GABA transporter
+  normally operates near its equilibrium and can be easily induced to reverse by an increase in cytosolic [GABA] or
+  mild depolarization" (Wu, Wang and Richerson 2001, abstract; cultured rat hippocampal neurons). The same
+  laboratory, in a heterologous system: "the reversal potential of GAT-1 under physiologically relevant conditions
+  is near the normal resting potential of neurons" (Wu et al. 2007, abstract), and in review, "the reversal
+  potentials of GABA and glycine transporters are close to the resting potential of neurons under normal
+  conditions" (Richerson and Wu 2003, abstract).
+- Measured, a second laboratory, agreeing on rest and disagreeing on activity: "indirect experimental evidence and
+  theoretical estimations suggest that under baseline conditions transporters are near equilibrium", but "sustained
+  efflux of GABA through GAT-1 is unlikely to occur during physiological or pathological network activity", because
+  synaptic release raises extracellular GABA first (Savtchenko et al. 2015, full text and abstract; rat hippocampal
+  slices with a kinetic model). They did not test a transaminase inhibitor; their reference list cites the
+  vigabatrin finding by its title.
+- Measured, in people: "Brain GABA levels were elevated twofold in patients taking vigabatrin (3 to 4 g/d)", and
+  "Doubling the dose from 3 to 6 g/d failed to increase brain GABA further" (Petroff et al. 1996, abstract; 18
+  patients, occipital lobe, proton spectroscopy; total tissue GABA, not the cytosolic pool the transporter sees).
+- **Reading.** Two laboratories agree that GAT-1 sits near equilibrium at rest, so this is a near-equilibrium
+  carrier in the sense of 4.2. That vigabatrin reverses it rests on one laboratory's cultures; that the rise in
+  people is of the size that would do it (twofold, against a transporter near equilibrium) is an inference from two
+  sources, not a measurement of reversal in people. **Not settled**: reversal in vivo at therapeutic exposure.
+- The study's perturbations on this route (release v0.4's label set, history): vigabatrin and tiagabine among the
+  medications; ABAT (`MAR04693`) and ALDH5A1 (`MAR04285`) among the genes. All four raise or act on the GABA this
+  transporter moves.
+- Gene naming, under the no-analogy rule: the sources read name GAT-1 (SLC6A1) for the reversal. None read names
+  GAT-3 (SLC6A11) for it, although the Human-GEM gene rules of both reactions hold both genes.
+
+**(d) Near-equilibrium enzymes and carriers whose resting direction is not one direction.** Measured here on
+v2.1.1: 5,668 reactions are flagged reversible (item 27 gives 5,713, which is the 2.0.1 count), 2,694 of them
+transport reactions; 3,746 have at least one main product and so carry `product_opposes` edges (4,961 loops). Each
+has one nominal direction, Human-GEM's, for every cell class. Two sourced cases where the body does not have one
+direction:
+
+- **Lactate.** `MAR04388` (pyruvate + NADH to L-lactate + NAD+, cytosol; lactate dehydrogenase, five genes) and
+  `MAR05998` (L-lactate with H+ between the extracellular space and the cytosol; six genes, the monocarboxylate
+  carriers). Measured in mouse cortex in vivo: "higher basal lactate levels" in astrocytes than in neurons, "a
+  lactate gradient from astrocytes to neurons", which "is a prerequisite for a carrier-mediated lactate flux from
+  astrocytes to neurons" (Machler et al. 2016, abstract). If the flux follows the gradient, the carrier's net
+  direction is outward in astrocytes and inward in neurons, and the dehydrogenase's is towards lactate in one and
+  away from it in the other: opposite signs of the same reaction in two cell classes. One source read; the shuttle
+  it supports is debated in the field and no opposing source was read, so the direction per class is **not
+  settled** here, only shown to be a live question.
+- **Creatine kinase.** `MAR04584` (ATP + creatine to ADP + phosphocreatine, cytosol) and `MAR08427`
+  (phosphocreatine + ADP to ATP + creatine, mitochondrion). Measured, in review: "At these subcellular sites, CK
+  reactions may run in different (forward or backward) directions, but on the global cellular or organ level the CK
+  system appears to be as if in equilibrium", and mitochondrial creatine kinase is "tightly coupled to ATP export
+  ... releasing PCr into the cytosol" (Wallimann et al. 2011, full text and abstract). So the mitochondrial
+  reaction's nominal direction in v2.1.1 (towards ATP) is the reverse of the direction the review gives it (towards
+  phosphocreatine). One source; a review by the laboratory that proposed the shuttle.
+
+Why a wrong resting direction matters more than the floor (inferred): the encoder reads "substrate" and "product"
+from the nominal direction. Where the resting net flux runs against it, a loss of the enzyme lowers the conversion
+of the nominal products back to the nominal substrates, so the nominal products rise and the nominal substrates
+fall, the opposite of what the edges say, at every metabolite the reaction touches. Decision 4.10 left exactly this
+open when it closed ("the resting direction from a thermodynamic or flux source rather than Human-GEM's nominal
+one"). For a step truly at equilibrium the enzyme has almost no control (section 2.2), so the size of the error
+depends on a gain the graph does not hold.
+
+History, a label set against v2.1.1 (`label_genes.py`): of the 879 reactions lost outright by a gene of release
+v0.4's label set, 227 are flagged reversible.
+
+**(e) Not found.** No source read shows a far-from-equilibrium reaction reversing under a study perturbation, and
+4.2 says why none should.
+
+### 4.4 What it implies for A3
+
+- **Confirmed as physiology.** Net fluxes do change sign in the body, and the owner's sentence of 13 October 2026
+  ("The reaction should only be able to follow the reversal path under certain conditions") describes the measured
+  cases: a near-equilibrium carrier or enzyme whose driving force a perturbation or a cell class inverts.
+- **Narrowed.** To near-equilibrium steps and carriers. For the far-from-equilibrium majority the floor forbids
+  nothing.
+- **Re-located.** In the labelled cases the floor is not what binds. The monoamine reversals are built as second
+  reactions, where no node passes -1. The GABA transporter cannot respond to its product at all because of an
+  irreversibility flag. The lactate and creatine kinase cases are wrong, if they are wrong, at rest: by the
+  direction the graph assumes, before any perturbation.
+- **For the owner's item 5** (whether "drive a reversible reaction backwards" means a sign change of the net
+  flux): physiology has both meanings. A negative deviation is what happens at most reversible steps; a sign change
+  is what happens at near-equilibrium ones. Which the registration means is still the owner's reading to give; the
+  options in section 6 are written so that either reading has a way to be built.
+
+## 5. Q5. Sign changes with state (departure A2)
+
+A2 says that with an increasing map and a fixed sign on each edge, the effect of one node on another along an edge
+keeps its sign at every state. The question is whether physiology has dependences in the graph's scope that do
+not. It has; four are sourced below, two more have one source each, and one of the four turns out to be
+representable.
+
+### 5.1 A partial agonist against endogenous tone (`targets` entry edges)
+
+**Measured.** "Aripiprazole displays properties of an agonist and antagonist in animal models of dopaminergic
+hypoactivity and hyperactivity, respectively"; "increasing concentrations of aripiprazole blocked the action of
+dopamine with maximal blockade equal to the agonist effect of aripiprazole alone"; "The efficacy of aripiprazole
+relative to that of dopamine varied from 25% in cells that lacked spare receptors for dopamine to 90% in cells with
+receptor reserve" (Burris et al. 2002, abstract; cloned human D2L receptors). Independently of that assay, in
+rodents: the same compound is "a DA autoreceptor agonist that has a stronger postsynaptic D2 receptor antagonistic
+activity" (Kikuchi et al. 1995, abstract; same company). A second compound and laboratory: varenicline is "a
+partial agonist with 45% of nicotine's maximal efficacy at alpha4beta2 nAChRs", and "when combined with nicotine,
+varenicline effectively attenuates the nicotine-induced dopamine release to the level of the effect of varenicline
+alone" (Rollema et al. 2007, abstract).
+
+**Derived here (K6).** With an endogenous agonist at reduced concentration a and a partial agonist of relative
+efficacy eps at reduced concentration d competing for one site, activation is (a + eps d) / (1 + a + d). Its change
+from the level without the compound, E0 = a / (1 + a), has the sign of (eps - E0): the compound pulls activation
+towards eps from either side. At eps = 0.25 and high occupancy the change is +0.22 at a tone of 0.2 and -0.32 at a
+tone of 0.4.
+
+**In the graph.** `ACTION_TYPE_SIGN` gives "PARTIAL AGONIST" a fixed +0.5 (`map_drug_targets_to_graph_nodes.py`),
+so the input is an increase whatever the tone; `docs/nonlinearity_inventory.md` case 2 already lists partial
+agonism as a product the linear encoder lacks, with 357 entry rows at +0.5 on a v4 build (history). The sign
+depends on a state of the loop (the endogenous transmitter's level at that receptor) and on the receptor reserve of
+the cell class (Burris: 25 to 90 per cent), so it can differ between regions for one compound. Release v0.4's label
+set (history) holds buspirone and varenicline; a v5 set that holds aripiprazole-class compounds holds the sharpest
+case.
+
+**Verdict.** A sign set by a state on a single entry edge. Not representable by a fixed-sign edge under any map.
+
+### 5.2 A conductance's pull on the membrane potential (`driving_force` edges into `VM_c`)
+
+**Measured, as the repository registers it.** The current through a conductance is "I=g(Vm-E)" (the constants
+source quoted in `membrane_potential.py`); the registered rest is V_m -72.6 mV with E_Cl -83.8 mV and E_K -95.1 mV
+(the same module, from Düsterwald et al. 2018; read there, not re-read here). Decision 9.112's ruled construction
+gives each conductance edge the sign of (E_i - V_rest) and the weight g_i |E_i - V_rest| / g_total, and notes the
+GABA_A term's driving force as 11.3 mV against 22.5 for potassium and 135.1 for sodium. Kaila et al. 2014
+(abstract) is the second source that the chloride gradient, set by the cation-chloride cotransporters "and in
+particular K(+)-Cl(-) cotransporter 2 (KCC2)", shapes "GABAergic signalling"; its abstract has no numbers.
+
+**Inferred.** Opening a chloride conductance pulls V_m towards E_Cl, so its effect on V_m has the sign of
+(E_Cl - V_m), and the registered margin is 11.3 mV. It changes sign if V_m falls below E_Cl (a potassium
+conductance pulling towards -95.1 mV can do that) or if E_Cl rises above V_m (a loss of chloride extrusion). Both
+are perturbations of the study's kind: SLC12A5, the gene of KCC2, is a gene perturbation in release v0.4's label
+set (history). For sodium and potassium the margins are too large to cross in a subthreshold state.
+
+**Verdict.** A sign set by two states of the loop (V_m and the chloride pools) on a single edge, fixed at rest by
+construction. The parallel-conductance law itself, V_m as a conductance-weighted mean, has no fixed sign per
+conductance and would carry it; it is 9.168's row for `VM_c` and 9.170's first case.
+
+### 5.3 A near-equilibrium transporter's net direction
+
+Section 4.3 (c): at the GABA transporter the effect of a blocker on extracellular GABA depends on which way the
+carrier is running. Measured, in the reversed state, the transporter antagonist SKF-89976a removed the
+GABA-mediated current (Wu et al. 2001); inferred from that, it lowered extracellular GABA where it ordinarily
+raises it. The
+anticonvulsant tiagabine is a GAT-1 inhibitor, and Savtchenko et al. 2015 state the consequence as the reason the
+question matters: if transporters reversed, tiagabine "could have a paradoxical pro-epileptic effect by decreasing
+seizure-related rises in GABA". A sign set by the state on a single edge; the same case as Q6 seen from the
+blocker's side.
+
+### 5.4 Substrate inhibition (`substrate_of` edges): sourced, and representable
+
+**Measured.** "Many enzymes are inhibited by their own substrates, leading to velocity curves that rise to a
+maximum and then descend as the substrate concentration increases"; "Substrate inhibition of tyrosine hydroxylase
+results in a steady synthesis of dopamine despite large fluctuations in tyrosine due to meals"; also
+acetylcholinesterase and phosphofructokinase (Reed, Lieb and Nijhout 2010, abstract). Independently, in rat brain
+in vivo: "Rat brain catecholamine synthesis is enhanced by small doses of tyrosine, but not by doses of 50mg/kg
+body wt. and above" (Badawy and Williams 1982, abstract), and in review, "Unlike Tyr, Phe does not demonstrate
+substrate inhibition" (Fernstrom and Fernstrom 2007, abstract). Its mechanism is a second site: "consistent with a
+model in which substrate inhibition acts through an allosteric mechanism" (Quinsey et al. 1998, abstract).
+
+**In the graph.** The edge is tyrosine `MAM03101c` to `MAR06728` and `MAR08537`. The repository's BRENDA table
+(`configs/brenda_metabolite_enzyme_regulation.csv`) holds `inhibits` rows on tyrosine hydroxylase (P07101) for
+dopamine, adrenaline, dihydrobiopterin and others, and none for tyrosine, so the inhibiting half is absent.
+Perturbations of the study's kind that move brain tyrosine: PAH (`MAR08539`) is a label gene of release v0.4
+(history).
+
+**Derived here (K7): A2 does not forbid this one.** Two edges from the same metabolite to the same reaction, one
+activating with constant K and one inhibiting with constant Ki, each with its own Michaelis-Menten map as 9.167
+places them, give a net dependence whose slope changes sign: the product of the two edge maps is the
+substrate-inhibition law exactly (to 1e-15), peaking at sqrt(K Ki); their sum is also non-monotone but peaks
+elsewhere (at 171 against 141 in a test case with K = 50, Ki = 400 and rest at 100). A2's proof is about one edge.
+So the analysis's statement is right for a single edge and too strong for a pair of nodes: **a dependence that
+changes sign because two mechanisms oppose each other is representable when both mechanisms are edges with their
+own constants**, exactly under 9.168's product, approximately under a sum.
+
+**Not settled.** Where brain tyrosine sits at rest relative to the peak (Reed et al. say the synthesis is "steady",
+which puts rest near the flat top, where the slope is near zero and its sign is fragile), and Ki for the human
+enzyme, which 9.167's extraction from BRENDA may or may not hold.
+
+### 5.5 Two with one source each (not relied on)
+
+- **The IP3 receptor's dependence on calcium**: "The open probability of both channel types displayed a
+  bell-shaped curve for dependence on calcium. For the InsP3-gated channel, the maximum probability of opening
+  occurred at 0.2 microM free calcium", so "within the physiological range of cytoplasmic calcium, the InsP3-gated
+  channel itself allows positive feedback and then negative feedback" (Bezprozvanny, Watras and Ehrlich 1991,
+  abstract; canine cerebellar vesicles in bilayers). The registered resting calcium is 70 nM (9.113), below the
+  peak, so the sign would turn on a rise of about threefold. Two sites again, so 5.4's remark applies. No second
+  source was read.
+- **Prefrontal D1 stimulation and working memory**: "an 'inverted-U' dose-response, whereby either too little or
+  too much D1R stimulation impairs spatial working memory", "mediated in monkeys and rats by cyclic AMP
+  intracellular signaling" (Vijayraghavan et al. 2007, abstract). A property of a circuit's function, not of one
+  edge; which edges produce it was not read.
+
+Not examined: the voltage dependence of NMDA receptor block, and hormone systems with two receptor types of
+different affinity. The pH gate is the registered exception the analysis already lists.
+
+### 5.6 What it implies for A2
+
+- **Confirmed**: physiology in the graph's scope has dependences whose sign turns with the state, and three of the
+  sourced ones (5.1 to 5.3) sit on single edges whose sign the build fixes at rest.
+- **Narrowed**: where the sign turns because two mechanisms oppose (5.4, and 5.5's first), the departure is a
+  missing edge and a missing constant, not the form.
+- **Sized, as far as the sources go**: 5.1 turns at a tone equal to the compound's efficacy (0.25 to 0.9 for one
+  compound, by receptor reserve); 5.2 turns 11.3 mV from rest for chloride; 5.3 turns at a carrier that two
+  laboratories put near equilibrium at rest; 5.4 sits near its turning point by design, if Reed et al.'s account is
+  right.
 

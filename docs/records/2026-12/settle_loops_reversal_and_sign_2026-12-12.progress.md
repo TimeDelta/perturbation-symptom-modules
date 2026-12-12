@@ -189,3 +189,7 @@ state, A2) of section 4 of `settle_point_as_decided_2026-12-08.md`.
    section.
 21. Record written through section 2 (header, section 0 brief, section 1 what was read, section 2 Q2). Next:
    section 3 (Q21), 4 (Q6), 5 (Q5), 6 (options and owner questions), 7 (found on the way), 8 (works relied on).
+22. Record written through section 5 (Q21 in section 3, Q6 in section 4, Q5 in section 5). Re-read every quotation
+   against the saved copy as it was written and corrected seven (dash and minus characters, a formula set out of
+   quotation marks, a table cell paraphrased rather than quoted, one inference marked as one). Next: section 6
+   (options and owner questions), 7 (found on the way), 8 (works relied on), then a mechanical quotation check.

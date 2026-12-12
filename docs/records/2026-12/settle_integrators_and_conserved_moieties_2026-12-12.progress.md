@@ -136,3 +136,13 @@ Model check: the system prompt names Fable 5.2 (claude-fable-5-2). Research may 
 - Step 14. Record: sections 2.6, 2.7 written; two unsourced asides corrected in 2.2 (opioid receptor type in the 1975 cells; HPA node names), since neither was in a source read.
 - Step 15. Record: section 3 (3.1-3.5) written.
 - Step 16. Record: sections 4-8 written (not settled, failures, owner questions, map of the brief, works, files). Record complete; a read-through for errors follows.
+- Step 17. Mechanical check of the record's quotations against the saved pages and the repository files they cite (a script run in the session, not kept):
+  89 quoted fragments, 76 found word for word; the 13 not found are the record's own phrases in quotation marks or pairing artefacts of the script, none a
+  source quotation. The check does not test whether a quotation supports its use. Copied `derivation_checks.py`, `moiety_presence.py` and their outputs into
+  `docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12/` so they outlive the scratch space. Word check: the avoided word does not occur in the record.
+- **Finished, 12 December 2026.** Status: partial. Q18 is answered as far as abstracts and five full texts go. Q16's first half (which moieties, which timescale,
+  what it does to A13) is answered; its second half (resting shares) is mostly NOT settled.
+  Owed next, in order: (1) retry Europe PMC `fullTextXML` for PMC3816084, PMC4311497, PMC6564602, PMC4109293, PMC5832733 (adaptation precision; the 1983 raphe study);
+  (2) the share sources of record section 3.3 (Fukushima & Nixon 1980; Aberg 1992; Zhu 2015; Go & Jones 2008; Dringen 2000; Rice 2000), by retry or from the owner;
+  (3) Bradbury & Kleeman 1967 and Hansen 1985 for ion homeostasis; (4) the loss route of each carrier total; (5) Opus: licences and bib entries for the works of section 7;
+  (6) a check pass on this record (none was run). Nothing was committed; no decision row, registered text, config, code or study-sheet file was touched.

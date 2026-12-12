@@ -15,7 +15,7 @@ report and C5, C6 and C16 of its open-choices report; rows 9.81, 9.118, 9.157, 9
 records this pass builds on and does not repeat: `chronic_exposure_design_2026-12-05.md` and
 `receptor_plasticity_design_2026-12-05.md` (Fable, 5 December 2026: these are 9.118's two passes, which are done, so
 Q18's words "9.118's queued passes" describe the state before 5 December), `relation_timescale_ordering_2026-10-26.md`
-(Fable 5.1) and `exploration_item6_design_2026-11-20.md` (Opus, unconfirmed). Thirty-odd third-party works, listed in
+(Fable 5.1) and `exploration_item6_design_2026-11-20.md` (Opus, unconfirmed). About forty third-party works, listed in
 section 7 with how each was read.
 
 **What was and was not measured.** No v5 graph exists (`data/processed` is empty on this machine), so **nothing here
