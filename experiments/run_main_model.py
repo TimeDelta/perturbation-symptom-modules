@@ -418,9 +418,13 @@ def recompute_reaction_expression(data, edges_before: np.ndarray, edges_after: n
     """--recompute-reaction-expression-on-rewired-graph: rewrite each reaction's gene rule onto its rewired catalysts,
     recompute the reaction_brain descriptor block and the reactions' cell-class weights from the rewritten rules, and
     recompute each protein complex's cell-class gate from its rewired members (graph/rewired_expression_features.py),
-    so a rewired run's node inputs follow its wiring (the user's decision of 8 October 2026, extended to the complex
+    so those inputs of a rewired run follow its wiring (the user's decision of 8 October 2026, extended to the complex
     gates by decision 4.2b on 13 October: "Rewire the complex gates for that control"). Gene and metabolite rows and
-    the intrinsic blocks stay as they are.
+    the intrinsic blocks stay as they are, and so do the reactions' structural brain-expression features
+    (ExperimentData.node_brain_expression and node_brain_expressed): since 12 December 2026 the base build gives each
+    reaction the largest GTEx brain value over the genes that catalyse it and brain_expressed when any of them carries
+    it (decision 9.169), and a rewired run keeps the real catalysts' value and flag. Whether this control recomputes
+    them is open (decision 9.169).
 
     The flag keeps its name although it now reaches the complexes too, because experiments/
     evaluate_on_rewired_graph.py rebuilds a finished run from its recorded arguments and a rename would break that.

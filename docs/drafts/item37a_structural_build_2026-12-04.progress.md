@@ -251,3 +251,11 @@ Against 37a as registered (the registration governs over the inventory):
   `--membrane-potential computed_from_the_pools` (lines 121-123 and 254), under which the split table is not read; no
   script passes `pores_and_clamped_pools`. Step 12 now says the nodes are added only under
   `--membrane-potential pores_and_clamped_pools`. No code changed. Engineering only, no source interpreted.
+- 2026-12-12, step 14. Decision 9.169's fix and flag reached `main` the same day (the branch `d5-brain-flag-1208`,
+  landed under 9.171 (4)): `propagate_brain_expression_to_reactions` now gives each reaction of the base graph the
+  largest brain value over the genes that catalyse it, and `brain_expressed` when any of them carries it. Steps 3 and
+  11 describe that function as it was before then. The comment above the Human-GEM split in
+  `mechanistic_pathway_learning/graph/reactome_import.py` now says that only on a base graph built before 12 December
+  2026 are the population nodes the only reaction nodes with a value, and that a population node takes the flag of the
+  whole reaction's catalysts while its value is its own catalysts'. No code changed in `reactome_import.py`.
+  Engineering only, no source interpreted.

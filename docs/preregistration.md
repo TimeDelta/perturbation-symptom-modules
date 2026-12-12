@@ -720,6 +720,10 @@ pilots of the first family stay as they are and are reported as checks that each
   not nodes. They still carry some of the wiring (a protein's embedding predicts some of its partners), which can only
   make the rewired model better and the rewiring difference smaller, so it can cost H2 power but not confirm it
   wrongly. The scorer refuses a rewired run without either flag. runs/full/confirmatory_lockbox.sh passes both.
+  (Added 12 December 2026: a reaction's brain value and brain_expressed flag, which the base build gives it from the
+  genes that catalyse it since 12 December 2026 (decision 9.169) and the loader reads as structural node features, are
+  not recomputed by --recompute-reaction-expression-on-rewired-graph, so a rewired run keeps the real catalysts' value
+  and flag on each reaction; whether the control recomputes them is open under decision 9.169.)
 -  Two tested models instead of four (one from 22 October 2026, item 34b): one head per encoder, chosen on the
   development set before any lockbox run by experiments/choose_heads.py, written before any run it reads existed. For
   each encoder, the noisy-OR and the sigmoid configuration run on the five grouped development folds with seed 0, and so

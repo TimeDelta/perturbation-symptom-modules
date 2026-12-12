@@ -668,29 +668,32 @@ def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataF
     value and the flag; the Reactome import, whose catalysts may be complexes, and the gene and protein split run later,
     on the built graph, and the split keeps the expression columns where they are (gene and reaction nodes; a protein
     node takes the flags as False). No later stage calls this again: a reaction a later stage adds (the manganese
-    extension, the neuronal variant) has no value and no flag, which the loader reads as not expressed, and a catalysis
-    edge the neuronal variant removes (experiments/build_neuronal_graph_variant.py, HUMAN_GEM_CATALYSIS_REMOVED) still
-    counts in its reaction's value and flag.
+    extension, the neuronal variant) has no value and no flag, which the loader reads as not expressed, except a
+    population node of amendment item 37a's split of a Human-GEM reaction (graph/reactome_import.py, only under
+    --membrane-potential pores_and_clamped_pools), which takes the largest value over its own catalysts and copies the
+    flag of the reaction it splits; and a catalysis edge the neuronal variant removes
+    (experiments/build_neuronal_graph_variant.py, HUMAN_GEM_CATALYSIS_REMOVED) still counts in its reaction's value and
+    flag.
 
-    brain_expressed on a reaction is the owner's ruling of 8 December 2026 on question 14: a reaction takes the flag when
-    any of its catalysing genes is flagged, a gene with unknown expression read as not flagged. The rule reads the genes'
-    flags, not a threshold on the reaction's value. Where the gene flag is the GTEx threshold alone the two agree (a
-    reaction is flagged exactly when its largest catalyst value reaches the threshold); where the gene flag also reads
-    another source (amendment item 37b's HPA brain region), only the rule on the genes' flags stays equal to the genes.
-    The flag and the value are structural features the encoders read (ExperimentData.structural_node_features, through
-    node_brain_expressed and node_brain_expression), and the rewiring control's recompute of reaction expression
-    (graph/rewired_expression_features.py) reaches neither.
+    brain_expressed on a reaction is the owner's ruling of 8 December 2026 on question 14 (decision 9.169): a reaction
+    takes the flag when any of its catalysing genes is flagged, a gene with unknown expression read as not flagged. The
+    rule reads the genes' flags, not a threshold on the reaction's value. Where the gene flag is the GTEx threshold
+    alone the two agree (a reaction is flagged exactly when its largest catalyst value reaches the threshold); where the
+    gene flag also reads another source (amendment item 37b's HPA brain region), only the rule on the genes' flags stays
+    equal to the genes. The flag and the value are structural features the encoders read
+    (ExperimentData.structural_node_features, through node_brain_expressed and node_brain_expression), and the rewiring
+    control's recompute of reaction expression (graph/rewired_expression_features.py) reaches neither.
 
     When the nodes carry expression_below_detection (annotate_cell_class_expression), it is computed again on the
     reaction rows (expression_below_detection_flags, with detection_threshold_ncpm), which keeps it False there, so a
     reaction's flag is the same whether the cell-class annotation ran before this function or after it. The flag is a
     gene's, read on the gene node of a transcription factor (edge_evidence.factor_below_detection_flags).
 
-    Until 7 December 2026 the function found the gene end by membership of an index of every node, which a reaction
-    passes too, so it read each gene -> reaction edge backwards, took the reactions' own NaN as the value and left
-    every reaction without one: no graph built before then carries a value on a reaction (data/releases/v0.4/graph_full,
-    built 6 October 2026: 0 of 12,877 reactions). No graph built before 8 December 2026 carries brain_expressed True on a
-    reaction."""
+    Until 12 December 2026, when this function's fix and the flag reached main (decision 9.169), the function found the
+    gene end by membership of an index of every node, which a reaction passes too, so it read each gene -> reaction edge
+    backwards, took the reactions' own NaN as the value and left every reaction without one: no graph built before then
+    carries a value on a reaction (data/releases/v0.4/graph_full, built 6 October 2026: 0 of 12,877 reactions), and none
+    carries brain_expressed True on a reaction."""
     nodes = nodes.copy()
     by_id = nodes.drop_duplicates("node_id").set_index("node_id")
     node_type, value = by_id["node_type"], by_id["brain_median_tpm_max"]

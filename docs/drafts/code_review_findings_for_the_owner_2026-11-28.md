@@ -118,6 +118,8 @@ owner.
 before 37b's "before" build, and a reaction takes `brain_expressed` when any gene that catalyses it is flagged). The
 fix is built on the branch `d5-brain-flag-1208`, not yet on `main`.
 
+**Added 12 December 2026:** the fix and the flag are on `main` since 12 December 2026, landed under decision 9.171 (4).
+
 ## 4. High: experiments/score_confirmatory.py:467 (wave 6, the confirmatory scorer and baselines, F1-seeds-not-resampled)
 
 **What is wrong.** The bootstrap that decides H1 resamples only rows. In every resample it averages all five seeds, so
