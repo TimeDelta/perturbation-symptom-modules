@@ -595,31 +595,32 @@ rather than a review's rounded 1.0 ("yes to 0.92"). `MIXED_PORE_PERMEABILITIES` 
 | nicotinic, neuronal | `{"Na+": 1.0, "K+": 1.2}`, Haghighi and Cooper 2000 (oocytes, "our unpublished observations"): E_rev -2.1 mV, weight 18.83 mV | `{"Na+": 1.0, "K+": 1.23}`, Nutter and Adams 1995, Table I (native neurons; the second source in the reconciliation table above): E_rev -2.7 mV, weight 18.80 mV (-0.19 per cent) |
 | NALCN | `{"Na+": 1.0, "K+": 1.0}`, Ren 2011, "equally permeable": E_rev +2.2 mV, weight 19.09 mV | `{"Na+": 1.3, "K+": 1.2}`, Lu et al. 2007, p. 374, the paper's two ratios to caesium entered as it gives them, so P_K/P_Na = 1.2/1.3 = 0.923, which the ruling states as 0.92: E_rev +4.0 mV, weight 19.19 mV (+0.57 per cent), as the addition "Lu et al. 2007 read in full" above computed |
 
-These are computations at the registered constants with the module's own functions, made on 27 November 2026, and
-not measurements on a graph. Entering the rounded 0.92 instead of the paper's two ratios would give +4.1 mV and
-19.20 mV, 0.08 mV and 0.005 mV higher. No sign changes, and both weights stay between the ruled Na+ and K+ terms. Only
-the `pores_and_clamped_pools` build reads these ratios, through `conductance_edge_for_a_pore`, so the registered
+These are computations at the registered constants with the module's own functions, made on 27 November 2026, and not
+measurements on a graph. Entering the rounded 0.92 instead of the paper's two ratios would give +4.1 mV and 19.20 mV,
+0.08 mV and 0.005 mV higher. No sign changes, and both weights stay between the ruled Na+ and K+ terms. Only the
+`pores_and_clamped_pools` build reads these ratios, through `conductance_edge_for_a_pore`, so the registered
 `computed_from_the_pools` build does not change and no committed graph carries the new values. The NALCN class also
-reaches `MAR_SODIUM_LEAK`, which SCN7A shared with NALCN on every build before 4 December 2026. Since then 37a's split
+reaches `MAR_SODIUM_LEAK`, which SCN7A shared with NALCN on every build before 12 December 2026. Since then 37a's split
 of SCN7A out of it is built under `pores_and_clamped_pools` (`POPULATION_SPLITS` in
-`experiments/build_neuronal_graph_variant.py`): SCN7A catalyses its own node, `MAR_NAX_SODIUM`, which takes **none**
-of these values. By amendment item 37a of `docs/preregistration.md`, "Amended 8 December 2026, later" (option (b)),
-the node keeps its own population and, with no class stated, takes the sodium-only unit of a pore permeable to Na+
-alone (`conductance_edge_for_a_pore("Na+", None)`: sign +1, weight 24.56 mV at the registered constants, computed with
-the module's own functions on 8 December 2026 and not measured on a graph), by the convention under which the build's
-other gated pores closed at rest (the Nav, NMDA and nicotinic classes) carry conductance edges. Its edge is flagged by
-the split's row (`PopulationNode.conductance_flag` in `mechanistic_pathway_learning/graph/reactome_import.py`), in the
+`experiments/build_neuronal_graph_variant.py`): SCN7A catalyses its own node, `MAR_NAX_SODIUM`, which takes **none** of
+these values. By amendment item 37a of `docs/preregistration.md`, "Amended 8 December 2026, later" (option (b)), the
+node keeps its own population and, with no class stated, takes the sodium-only unit of a pore permeable to Na+ alone
+(`conductance_edge_for_a_pore("Na+", None)`: sign +1, weight 24.56 mV at the registered constants, computed with the
+module's own functions on 8 December 2026 and not measured on a graph), by the convention under which the build's other
+gated pores closed at rest (the Nav, NMDA and nicotinic classes) carry conductance edges. Its edge is flagged by the
+split's row (`PopulationNode.conductance_flag` in `mechanistic_pathway_learning/graph/reactome_import.py`), in the
 amendment's words: "the sodium-only form is a choice and not a measurement, since no source read gives the potassium
-permeability of a wild-type channel and the mutant's non-selectivity stands against a sodium-only reading"; the
-weight is the counted unit of 37a (vii), waiting on `[P 1]`; and nothing in the graph gates the edge, its gate
-(extracellular sodium, and endothelin-3 in one laboratory's line) taking no gating edge to the node. A build in which
-the node takes no conductance edge stops rather than returns. What the held branch that built the split did before, as history: from 4 to 8 December 2026 its
-row gave that node the NALCN class, so that it took these values, flagged as not sourced for Nax and waiting on
-`[P 1]`, a class the amendment "Amended 8 December 2026: Nax takes no conductance edge" records had as its one support
-a sentence said of an engineered mutant; and from 8 December 2026 until the reversal the same day, under that
-amendment (option (c)), the node took no conductance edge, so neither a weight nor a counted unit. The values 18.83 and
-19.09 mV for these two pores, in the reconciliation table above and in the rulings of 7 November 2026 below, are kept
-as the history of the code before this date; `tests/test_mixed_pore_weights.py` holds the new values and the old ones.
+permeability of a wild-type channel and the mutant's non-selectivity stands against a sodium-only reading"; the weight
+is the counted unit of 37a (vii), waiting on `[P 1]`; and nothing in the graph gates the edge, its gate (extracellular
+sodium, and endothelin-3 in one laboratory's line) taking no gating edge to the node. A build in which the node takes no
+conductance edge stops rather than returns. What the branch that built the split did before it landed on `main` on 12
+December 2026, as history: from 4 to 8 December 2026 its row gave that node the NALCN class, so that it took these
+values, flagged as not sourced for Nax and waiting on `[P 1]`, a class the amendment "Amended 8 December 2026: Nax takes
+no conductance edge" records had as its one support a sentence said of an engineered mutant; and from 8 December 2026
+until the reversal the same day, under that amendment (option (c)), the node took no conductance edge, so neither a
+weight nor a counted unit. The values 18.83 and 19.09 mV for these two pores, in the reconciliation table above and in
+the rulings of 7 November 2026 below, are kept as the history of the code before this date;
+`tests/test_mixed_pore_weights.py` holds the new values and the old ones.
 
 ## Extracellular pools: the ruling of 7 November 2026
 

@@ -418,7 +418,7 @@ def mixed_pore_weight_millivolts(permeability: dict[str, float]) -> float:
 # applies the owner's ruling the filing decides no weight.** The alpha1 and beta1 subunits assemble the MUSCLE
 # receptor (UniProt P02708 and P11230, "Pentamer of two alpha chains, and one each of the beta, delta, and gamma (in
 # immature muscle) or epsilon (in mature muscle) chains"; the Concise Guide's junctional stoichiometry
-# "(alpha1)2beta1deltaepsilon"). What every build before 4 December 2026 did, as history: graph/reactome_import.py
+# "(alpha1)2beta1deltaepsilon"). What every build before 12 December 2026 did, as history: graph/reactome_import.py
 # gave a reaction the class of its first catalyst gene in sorted order, and Reactome's nicotinic entities mix muscle
 # and neuronal subunits. Measured on the v5 graph, 9 November 2026: RCT_622326 and RCT_629595 were each decided by
 # CHRNA1 while every other member of each is neuronal, so moving CHRNA1 then would have flipped two overwhelmingly
@@ -433,7 +433,7 @@ def mixed_pore_weight_millivolts(permeability: dict[str, float]) -> float:
 # RCTE_629581 and CHRND, CHRNE and CHRNG out of RCTE_629590 and RCTE_629576, the six entities a Fable pass of
 # 13 November 2026 found them in (docs/item37_rulings_draft_2026-11-13.md, appendix); CHRNB1 is a member of none. So
 # on a build that applies the removals CHRNA1 decides neither RCT_622326 nor RCT_629595, and no reaction of those
-# entities takes its class from a muscle subunit. Since 4 December 2026 the first-catalyst choice is replaced by 37a
+# entities takes its class from a muscle subunit. Since 12 December 2026 the first-catalyst choice is replaced by 37a
 # (i)'s classes by assembly (mixed_pore_classes_assembled below), under which a reaction holding CHRNA1 beside a
 # muscle subunit assembles two classes and takes no class by order. The filing above is left as it was: moving
 # CHRNA1 and CHRNB1 to "nicotinic, muscle" would change no reaction of a build that applies the removals, and the
@@ -507,7 +507,7 @@ def mixed_pore_class_of_gene(gene_symbol: str) -> str | None:
 def mixed_pore_classes_assembled(catalyst_genes) -> dict[str, frozenset[str]]:
     """The mixed-cation pore classes a reaction's catalysts assemble, each with the catalysts that assemble it:
     amendment item 37a (i), "The classes a reaction can contain are those whose defining subunits can assemble from
-    its catalysts", built on 4 December 2026.
+    its catalysts", on main since 12 December 2026.
 
     It replaces the choice graph/reactome_import.py made until then, the class of the first catalyst gene in sorted
     order, which gave a reaction whose catalysts span two classes whichever class sorted first. The caller now sees

@@ -1,13 +1,13 @@
-"""The structural parts of amendment item 37a built on 4 December 2026 (mechanistic_pathway_learning/graph/
-reactome_import.py, graph/membrane_potential.py and the tables of experiments/build_neuronal_graph_variant.py):
-(i) a reaction's classes are what its catalysts assemble, which replaces the class of the first catalyst gene in
-sorted order; (ii) and (v) a reaction split into one node per population, each taking the catalysts that assemble it;
-(v) the anoctamins RCT_2684901 loses; (vi) the carriers taken out of the pore test. All of it is read by the
+"""The structural parts of amendment item 37a, on main since 12 December 2026 (mechanistic_pathway_learning/graph/
+reactome_import.py, graph/membrane_potential.py and the tables of experiments/build_neuronal_graph_variant.py): (i) a
+reaction's classes are what its catalysts assemble, which replaces the class of the first catalyst gene in sorted order;
+(ii) and (v) a reaction split into one node per population, each taking the catalysts that assemble it; (v) the
+anoctamins RCT_2684901 loses; (vi) the carriers taken out of the pore test. All of it is read by the
 pores_and_clamped_pools build alone. The population weights wait on [P 1], so no test here pins a weight that the
-same-pore table would change, only the per-node weight each node takes now. Since 8 December 2026 Nax's population
-node takes the sodium-only unit with its edge flagged (amendment item 37a, "Amended 8 December 2026, later", option
-(b); PopulationNode.conductance_flag), the tests below hold that its row is the only one that flags a conductance, and
-a build in which a flagged node takes no conductance edge stops."""
+same-pore table would change, only the per-node weight each node takes now. Nax's population node takes the sodium-only
+unit with its edge flagged (amendment item 37a, "Amended 8 December 2026, later", option (b);
+PopulationNode.conductance_flag), the tests below hold that its row is the only one that flags a conductance, and a
+build in which a flagged node takes no conductance edge stops."""
 from __future__ import annotations
 
 import dataclasses
@@ -57,7 +57,7 @@ def test_every_class_present_is_returned_with_the_catalysts_that_assemble_it():
 
 
 def test_a_reaction_whose_catalysts_assemble_two_classes_takes_no_class_by_order():
-    """CHRNA3 sorts before CHRND, so until 4 December 2026 this reaction took the neuronal class by the alphabet. Under
+    """CHRNA3 sorts before CHRND, so until 12 December 2026 this reaction took the neuronal class by the alphabet. Under
     37a (i) it assembles two classes; with no split row it takes no conductance edge and is listed. On a build that
     applies 37a (iii)'s removals the muscle subunits leave the neuronal entities, so RCT_622325, the one v5 reaction
     known to span both (9 November 2026), assembles one class again."""
@@ -135,8 +135,10 @@ def sodium_leak_splits_with(nax: PopulationNode) -> tuple[ReactionSplit, ...]:
 SODIUM_ONLY_SIGN, SODIUM_ONLY_WEIGHT, SODIUM_ONLY_EVIDENCE = conductance_edge_for_a_pore("Na+", None)
 NAX_DISPLAY_NAME = "sodium leak into the cytosol through Nax (SCN7A)"
 
-# What this branch built from 4 to 8 December 2026, as history: Nax's row as commit b78a239d holds it, stating the
-# NALCN class it carried inside MAR_SODIUM_LEAK, its why copied verbatim. (From 8 December 2026 until the reversal the
+# What the branch that built the splits had from 4 to 8 December 2026, before it landed on main on 12 December 2026,
+# as history: Nax's row as the branch's commit b78a239d holds it (kept on origin under
+# backup/2026-12-09/worktree-agent-abd4b2171043eaba3), stating the NALCN class it carried inside MAR_SODIUM_LEAK, its
+# why copied verbatim. (From 8 December 2026 until the reversal the
 # same day the row ruled that the node took no conductance edge, option (c); the field it did that by is removed, so
 # that row cannot be rebuilt here.)
 NAX_ROW_OF_4_DECEMBER = nax_row(
@@ -257,11 +259,11 @@ def test_the_split_adds_one_sodium_unit_against_the_unsplit_build():
 
 
 def test_against_the_row_of_4_december_only_nax_edge_and_its_rows_evidence_change():
-    """Against Nax's row as commit b78a239d built it (the NALCN class), every node is the same and every edge has the
-    same ends and relation. MAR_NAX_SODIUM's driving_force edge into VM_c keeps its sign (+1 both ways) and changes its
-    weight, from the NALCN class's to the sodium-only unit, and its evidence; and the three edges that carry the row's
-    why in their evidence (Nax's substrate, product and catalysis edges) change that evidence alone, the why no longer
-    saying that the node keeps the NALCN class. One NALCN-class unit becomes one Na+ unit."""
+    """Against Nax's row as the branch's commit b78a239d built it (the NALCN class), every node is the same and every
+    edge has the same ends and relation. MAR_NAX_SODIUM's driving_force edge into VM_c keeps its sign (+1 both ways) and
+    changes its weight, from the NALCN class's to the sodium-only unit, and its evidence; and the three edges that carry
+    the row's why in their evidence (Nax's substrate, product and catalysis edges) change that evidence alone, the why
+    no longer saying that the node keeps the NALCN class. One NALCN-class unit becomes one Na+ unit."""
     nodes, edges, _, summary = sodium_leak_import()
     former_nodes, former_edges, _, former_summary = sodium_leak_import(splits=sodium_leak_splits_with(NAX_ROW_OF_4_DECEMBER))
     pd.testing.assert_frame_equal(former_nodes.reset_index(drop=True), nodes.reset_index(drop=True))
@@ -556,7 +558,7 @@ def test_the_carriers_and_splits_are_the_ruled_rows():
     assert [population.node_id for population in populations if population.conductance_flag is not None] == ["MAR_NAX_SODIUM"], \
         "Nax is the one population whose conductance is flagged"
     assert [population.node_id for population in populations if population.pore_class is not None] == [], \
-        "no row states a class since 8 December 2026"
+        "no row states a class"
     leak = next(curated for curated in CURATED_REACTIONS if curated.reaction_id == "MAR_SODIUM_LEAK")
     assert set(leak.catalysts) == {"NALCN", "SCN7A"}, "the curated row the split reads is unchanged for the other builds"
 

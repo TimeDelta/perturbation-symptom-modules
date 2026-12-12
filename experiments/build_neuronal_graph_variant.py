@@ -137,7 +137,7 @@ HUMAN_GEM_CATALYSIS_REMOVED = {
 # renumbers or regroups these entities stops the build instead of leaving a subunit in place, and every gene keeps
 # its gene node and its other edges. The table is applied under every --membrane-potential build, so these removals
 # change the member_of edges of the computed_from_the_pools build as well as of pores_and_clamped_pools.
-# The seven anoctamins RCT_2684901 loses under 37a (v) are not here: since 4 December 2026 they are
+# The seven anoctamins RCT_2684901 loses under 37a (v) are not here: since 12 December 2026 they are
 # REACTOME_REACTION_CATALYSTS_REMOVED below, keyed by the reaction because the repository records no id for its
 # catalyst entity, and applied under pores_and_clamped_pools alone. Owed and not anywhere: the six Kir2, Kir4 and Kir5
 # genes that leave Reactome's GIRK entity, which the repository names neither by gene nor by entity or reaction id,
@@ -173,7 +173,8 @@ REACTOME_ENTITY_MEMBERS_REMOVED = {
 }
 
 # The structural parts of amendment item 37a that the repository records enough to build, coded on 4 December 2026
-# and read by mechanistic_pathway_learning/graph/reactome_import.py under --membrane-potential pores_and_clamped_pools
+# on a branch and on main since 12 December 2026, and read by mechanistic_pathway_learning/graph/reactome_import.py
+# under --membrane-potential pores_and_clamped_pools
 # alone (the other three builds ignore them, so their graphs are reproduced unchanged). Engineering only: each row
 # carries the ruling and the record it rests on, and no source was read for it.
 #
@@ -210,17 +211,18 @@ PORE_TEST_CARRIERS = {
     "SLC26A2": "a carrier, an anion exchanger by UniProt P50443 and TCDB 2.A.53.2.1 (amendment item 37a (vi); "
                "docs/item37_rulings_draft_2026-11-13.md, section 8; docs/records/2026-11/item37a_pass_check_2026-11-28.md, rows 99 and new13)",
 }
-# 37a (ii) and (v): the reactions split into one node per population, each node taking the catalysts that assemble
-# it. Only reactions their genes catalyse directly are split (graph/reactome_import.ReactionSplit says why the
-# Reactome ones are not); the importer stops the build when a row's catalysts are not exactly the reaction's.
-# WEIGHTS WAIT ON [P 1]. Each population node takes one unit of its class or ion, the per-node rule of the build, so
-# these splits add a unit at VM_c for Nax (MAR_NAX_SODIUM takes the sodium-only unit beside MAR_SODIUM_LEAK's one
-# NALCN-class unit) and for K_ATP (MAR05433's one becomes two), and none for MAR06534 (its carrier node takes none).
-# What this branch built before, as history: from 4 to 8 December 2026 Nax took the NALCN class by its row, its unit a
-# second NALCN-class unit beside MAR_SODIUM_LEAK's; from 8 December 2026 until the reversal the same day Nax took no
-# conductance edge and added no unit (option (c)). 37a (iv) and (vii) give one weight per population over the reactions
-# that are the same pore, by the curated same-pore table, which is [P 1] and not filled: the K_ATP populations on
-# Reactome's two K_ATP reactions and NALCN on Reactome's RCT_2730664 are not merged with these nodes.
+# 37a (ii) and (v): the reactions split into one node per population, each node taking the catalysts that assemble it.
+# Only reactions their genes catalyse directly are split (graph/reactome_import.ReactionSplit says why the Reactome ones
+# are not); the importer stops the build when a row's catalysts are not exactly the reaction's. WEIGHTS WAIT ON [P 1].
+# Each population node takes one unit of its class or ion, the per-node rule of the build, so these splits add a unit at
+# VM_c for Nax (MAR_NAX_SODIUM takes the sodium-only unit beside MAR_SODIUM_LEAK's one NALCN-class unit) and for K_ATP
+# (MAR05433's one becomes two), and none for MAR06534 (its carrier node takes none). What the branch that built these
+# splits had before it landed on main on 12 December 2026, as history: from 4 to 8 December 2026 Nax took the NALCN
+# class by its row, its unit a second NALCN-class unit beside MAR_SODIUM_LEAK's; from 8 December 2026 until the reversal
+# the same day Nax took no conductance edge and added no unit (option (c)). 37a (iv) and (vii) give one weight per
+# population over the reactions that are the same pore, by the curated same-pore table, which is [P 1] and not filled:
+# the K_ATP populations on Reactome's two K_ATP reactions and NALCN on Reactome's RCT_2730664 are not merged with these
+# nodes.
 #
 # Nax takes the sodium-only unit: amendment item 37a of docs/preregistration.md, "Amended 8 December 2026, later" (Nax
 # takes the sodium-only conductance unit, option (b); the owner, 8 December 2026, reversing the answer of the same day:
@@ -242,8 +244,9 @@ PORE_TEST_CARRIERS = {
 # the weight is the counted unit of 37a (vii), waiting on [P 1]; and nothing in the graph gates the edge, its gate
 # taking no gating edge to the node: SCN7A matches no pattern of graph/reactome_import.voltage_gating_sign, no gating
 # edge carries extracellular sodium or endothelin-3 to it, and the extracellular pools take weight 0 at VM_c
-# (graph/membrane_potential.clamped_pool_edge_weights). What this branch built from 8 December 2026 until the reversal
-# the same day, as history: option (c), the owner's first answer to No. 69 ("69 accepted suggestion of option c";
+# (graph/membrane_potential.clamped_pool_edge_weights). What that branch built from 8 December 2026 until the reversal
+# the same day, as history, never on main: option (c), the owner's first answer to No. 69 ("69 accepted suggestion of
+# option c";
 # amendment item 37a, "Amended 8 December 2026: Nax takes no conductance edge"), under which the node took no
 # conductance edge. The node's display name below is unchanged: whether it is reworded (it says "leak") is No. 176 of
 # the same question sheet, which the owner has not answered.

@@ -786,7 +786,7 @@ def test_the_member_removals_of_amendment_37a_are_the_ruled_rows_and_no_others()
     has no row. (v): TRPC4AP, TRPV5 and TRPV6 leave the plasma-membrane TRP set beside the mucolipins of decision 9.75,
     each reason naming the Fable pass of 27 November 2026 that read their sources and its independent Fable check of
     28 November 2026, as the check's record names them (docs/records/2026-11/item37a_pass_check_2026-11-28.md). The
-    seven anoctamins of (v) are not rows of this table: since 4 December 2026 they are
+    seven anoctamins of (v) are not rows of this table: since 12 December 2026 they are
     REACTOME_REACTION_CATALYSTS_REMOVED, keyed by RCT_2684901 because the repository records no id for its catalyst
     entity (tests/test_item37a_structure.py). The six Kir genes of (v) are owed and not here, so this test changes when
     they are added."""
