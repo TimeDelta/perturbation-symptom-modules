@@ -49,7 +49,9 @@ the electrical layer:
     count: an ion consumed outside and produced in the cytosol (or the reverse), with the reaction's stoichiometry
     (Reactome's, and Human-GEM's from its SBML, so the Na+/K+-ATPase moves 3 Na+ out and 2 K+ in). Receptor binding,
     exocytosis and chemistry on one side of the membrane move no charge across it. A Human-GEM reaction counts only when
-    a catalysing gene is expressed in brain (GTEx), so kidney and gut transporters do not drive the neuron.
+    a catalysing gene is brain-expressed (GTEx, and in a build since 12 December 2026 also a brain region of HPA's
+    regional bulk: amendment item 37b's region rule, build_physiology_graph.brain_expressed_symbols), so kidney and gut
+    transporters do not drive the neuron.
   - Driving force. Each pool feeds VM_c with the sign of its effect on the ion's Nernst potential: more cytosolic Na+
     or K+ lowers E_Na or E_K (-1), more extracellular K+ raises E_K (+1, hyperkalaemic depolarisation), more cytosolic
     chloride raises E_Cl (+1, the depolarising GABA-A response when NKCC1 dominates KCC2).

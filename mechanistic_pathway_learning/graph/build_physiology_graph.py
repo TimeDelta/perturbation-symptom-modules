@@ -928,8 +928,8 @@ def restrict_transcription_edges_to_expressed_factors(nodes: pd.DataFrame, edges
 
     The gate itself reads neither brain_expressed nor HPA's regional bulk, as decision 9.76 words it, so a factor that
     the region rule calls brain-expressed on HPA's value alone is still dropped when it is at 0 in every class and below
-    minimum_tpm in every GTEx tissue. Whether item 37b reaches the gate is not ruled; the edges and factors so dropped
-    are counted, so the build shows whether the question arises.
+    minimum_tpm in every GTEx tissue. That the gate does not read item 37b's region rule is ruled (decision 9.76, 7
+    December 2026); the edges and factors so dropped are counted, so the build shows how many it drops.
 
     Returned counts: the edges before; the edges and factors the gate drops, and those of them whose factor is
     brain-expressed on HPA's regional bulk alone; the edges and factors the brain-TPM gate would have dropped, split
