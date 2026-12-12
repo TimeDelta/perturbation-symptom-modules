@@ -664,8 +664,8 @@
   "9.132": {
    "class": "session",
    "reason": "the nineteen [P n] values, the records the row lists and the rebuild, which a session owes (the dry run once the rest of item 37 is built, answered 6 December 2026); item 37's [R n] rules are all settled ([R 2], [R 3], [R 4] and [R 6] ruled 3 December 2026, [R 8] ruled 6 December 2026); the ChEMBL identifier-cache repair the row listed as owed was built 20 November 2026 (corrected 5 December 2026); not answered: the tolerance of the label-sensitivity rank, asked 6 December 2026",
-   "row_sha256": "fcd35814a64feff6b8f829f2786ff1acff06f60bda36b77ce75a71bb22d98c74",
-   "checked": "2026-12-09"
+   "row_sha256": "8e87bf4fe3fe650eedea2eac32e93a11f53a1b70f213198c9235ec3ae44d6234",
+   "checked": "2026-12-12"
   },
   "9.134": {
    "class": "session",
@@ -814,8 +814,8 @@
   "9.169": {
    "class": "owner",
    "reason": "ruled 7 and 8 December 2026 and built on a branch not yet on main; the owner's: whether its landing goes ahead, and whether the rewiring control recomputes a reaction's brain-expression value and flag",
-   "row_sha256": "ab524888148573f382c1399d799df8c8ab0c8d2d15a9e136714e9f64accdb704",
-   "checked": "2026-12-09"
+   "row_sha256": "1035ce9a86f4d22699d32d80f2eeb96ffe91a776bc2168a660049a5045b3f854",
+   "checked": "2026-12-12"
   },
   "9.170": {
    "class": "owner",
@@ -825,9 +825,9 @@
   },
   "9.171": {
    "class": "session",
-   "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, on by default since 11 December 2026, 9.172); owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation, (3) the 37b count step reworked to count the v5 graphs alone, (4) the four held branches landed; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
-   "row_sha256": "010cd880d730dcf6e0e683cb602e772081724cdac85b489a79c3e5e5d18ea088",
-   "checked": "2026-12-11"
+   "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, on by default since 11 December 2026, 9.172); (3) built 12 December 2026 (the 37b count step counts the v5 graphs alone); owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation, (4) the four held branches landed; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
+   "row_sha256": "5234c0283bb2edf32b2a53e3bda9dad301a5b22333df944df9e61969dc56e2ab",
+   "checked": "2026-12-12"
   },
   "9.172": {
    "class": "record",
