@@ -188,8 +188,8 @@ Against 37a as registered (the registration governs over the inventory):
   extracellular sodium is a node of the graph, Nax's own substrate (`NEURON_MAM02519e`); what holds, in the amendment's
   words, is that "nothing in the graph gates the edge, its gate (extracellular sodium, and endothelin-3 in one
   laboratory's line) taking no gating edge to the node". And the heading step 8 quotes is the form this branch was
-  given; the paragraph as written (branch `nax-reversal-1208`, commit `3735c701`, read on 8 December 2026 and not yet
-  on `main`) is headed "Amended 8 December 2026, later: Nax takes the sodium-only conductance unit, option (b),
+  given; the paragraph as written (branch `nax-reversal-1208`, commit `3735c701`, read on 8 December 2026; on
+  `main`, committed that day) is headed "Amended 8 December 2026, later: Nax takes the sodium-only conductance unit, option (b),
   reversing the amendment above", so the code, the tests, the constants page and this log's registry description cite
   it by its first words, "Amended 8 December 2026, later", as the comment of `graph/membrane_potential.py` on that
   branch does. The flag (`NAX_CONDUCTANCE_FLAG`) now gives the amendment's three flags in its words where it has them:
@@ -210,3 +210,18 @@ Against 37a as registered (the registration governs over the inventory):
   weights, and only the evidence of Nax's four edges changes; the units at `VM_c` stay 58 (NALCN 2, Na+ 4). Not a
   release graph. The comments that carried the old wording are corrected in the same commit. Engineering only, no
   source interpreted.
+- 2026-12-12, step 10. Landed on `main` on 12 December 2026, by cherry-pick onto the landing branch `land-1212` (the
+  owner's "Yes, land them" of 9 December 2026, decision 9.171 (4)): `e1399dd6`, `8a4d2fc8`, `f7c79bad`, `3085ac47` and
+  `b78a239d` one by one, and the four Nax commits `7a6ea038`, `bcaed594`, `e2c66679` and `b6c235c8` as one, since
+  `main` already records the owner's reversal of option (c) (`3735c701`); the four commits that only regenerated pages
+  (`e789337`, `4c764622`, `03cc9190`, `2605bdda`) are not ported. The hashes in the steps above are the branch's, kept
+  on origin under `backup/2026-12-09/worktree-agent-abd4b2171043eaba3`. Step 9 said `3735c701` was "not yet on
+  `main`"; it is on `main`, committed 8 December 2026, and step 9 now says so. `main` had meanwhile coded construction
+  (c) of decision 9.112 in `mechanistic_pathway_learning/graph/reactome_import.py` (under `pores_and_clamped_pools`
+  each pore's ions are turned to the direction they flow at rest); the port keeps both. Where they meet: a population
+  node of a split Human-GEM reaction that is reversible is refused as its reaction is (no ruled split is of a
+  reversible reaction), and the copies of the reaction's edges a population node takes under a new id are turned in
+  place, keeping their stoichiometric coefficient, and not counted as turned input rows (tests in
+  `tests/test_reactome_import.py`). The comments are dated by the landing, the branch's earlier states kept as
+  history, and `docs/preregistration.md` item 37a gains a dated note of what of it is built. No graph was built for
+  the landing. Engineering only, no source interpreted.

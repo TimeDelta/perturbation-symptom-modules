@@ -825,8 +825,8 @@
   },
   "9.171": {
    "class": "session",
-   "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, on by default since 11 December 2026, 9.172); (3) built 12 December 2026 (the 37b count step counts the v5 graphs alone); owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation, (4) the four held branches landed; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
-   "row_sha256": "5234c0283bb2edf32b2a53e3bda9dad301a5b22333df944df9e61969dc56e2ab",
+   "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, on by default since 11 December 2026, 9.172); (3) built 12 December 2026 (the 37b count step counts the v5 graphs alone); (4) in part: the 37a branch on main since 12 December 2026; owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation, (4) the 37b, HPA-scaling and brain-flag branches landed; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
+   "row_sha256": "6cdb7493f349b501f61a3d8df67f4b1193153a87c1168d75dce46b47acc76877",
    "checked": "2026-12-12"
   },
   "9.172": {

@@ -2984,6 +2984,28 @@ coverage, not preference**: a resting conductance in central neurons is well sou
 thin for 14 and absent for 29, and no conductance exists for either TRPC1 heteromer, so a scheme mixing sized and
 counted populations is not coherent at `VM_c` (the owner: "keep 1/4 and 1/5 as nodes since the proportions for
 splitting can't be sourced"). The same-pore table and the population list are `[P 1]`.
+**Added 12 December 2026 (built in part):** parts of this item are built on `main` as of 12 December 2026, read by the
+`pores_and_clamped_pools` build alone and ignored by the other three. (i): a reaction's classes are the ones its
+catalysts assemble (`mixed_pore_classes_assembled` in `mechanistic_pathway_learning/graph/membrane_potential.py`), so
+`reactome_import.py` no longer makes the choice by the first catalyst gene in sorted order that (i) says it still makes;
+a reaction assembling two or more classes with no split takes no conductance edge and is listed, and one class beside
+pore catalysts of no class is kept and listed. (ii) and (v): the splits of curated and Human-GEM reactions
+(`POPULATION_SPLITS` in `experiments/build_neuronal_graph_variant.py`), SCN7A out of `MAR_SODIUM_LEAK` as its own node
+`MAR_NAX_SODIUM`, `MAR06534` into its chloride pore node and its carrier node, and `MAR05433` into its Kir6.1 and Kir6.2
+populations; `MAR_NAX_SODIUM` takes the sodium-only unit with its edge flagged as the amendment "Amended 8 December
+2026, later" says, so that amendment's "Not built" no longer holds. (v): ANO3, ANO4, ANO5, ANO7, ANO8, ANO9 and ANO10
+leave the catalyst of `RCT_2684901`. (vi): SLC26A8 and SLC26A2 are out of the pore test as carriers. (The muscle-type
+subunits of (iii), and TRPC4AP, TRPV5 and TRPV6 of (v), left their entities on 27 November 2026, as decision 9.132
+records.) Not built: the splits of Reactome reactions (the alpha-7 split of `RCT_629595`, the TRP split of
+`RCT_3295579`, ANO1, ANO2 and ANO6 as three populations, and Reactome's two K_ATP reactions), which the build refuses,
+recording that this item does not say how a population node of a reaction catalysed through an entity takes its
+catalysts (`ReactionSplit` in `mechanistic_pathway_learning/graph/reactome_import.py`); the six Kir2, Kir4 and Kir5
+genes out of Reactome's GIRK entity; CHRNA7's curated override; a test that a class's obligate partners are present, a
+class counting as assembled when one of its subunits is a catalyst; one weight per population over the same-pore
+reactions and the shared unit of the three nicotinic reactions, (iv) and (vii), which wait on `[P 1]` and `[P 3]`, so
+that each pore node, a population node included, takes one unit of its class or ion; and the test of (iii) for a pore
+from every source, amended 7 December 2026. The build log is
+`docs/drafts/item37a_structural_build_2026-12-04.progress.md`.
 
 **37b. A gene is brain-expressed when it reaches the threshold in any brain region, the classes that rule needs are
 added, and the expression values are attached after the last stage that adds gene nodes.** The owner, on genes whose
