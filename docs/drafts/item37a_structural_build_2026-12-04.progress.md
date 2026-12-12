@@ -229,9 +229,18 @@ Against 37a as registered (the registration governs over the inventory):
 - 2026-12-12, step 11. A review of the landing found that step 3 and the comment above the Human-GEM split in
   `mechanistic_pathway_learning/graph/reactome_import.py` said a population node's brain expression is the largest
   over its catalysts "as `propagate_brain_expression_to_reactions` gives a reaction". That function reads each
-  `catalyzed_by` edge the wrong way round and gives no reaction a value (decision 9.169), so in a graph
-  `build_physiology_graph` builds, until 9.169's fix lands (the branch `d5-brain-flag-1208`, whose landing 9.171 (4)
-  rules), the population nodes of a split Human-GEM reaction are the only reaction nodes that carry one. Step 3 and the
-  comment now say so, and the comment also says that a population node's other columns, `brain_expressed` among them,
-  are the reaction's: only `gene_reaction_rule`, `brain_median_tpm_max` and `brain_expression_known` are its own.
-  No code changed. Engineering only, no source interpreted.
+  `catalyzed_by` edge the wrong way round and gives no reaction a value (decision 9.169), so in the graph
+  `import_reactome_layer` writes over a base graph of `build_physiology_graph`, until 9.169's fix lands (the branch
+  `d5-brain-flag-1208`, whose landing 9.171 (4) rules), the population nodes of a split Human-GEM reaction are the
+  only reaction nodes that carry one. Step 3 and the comment now say so, and the comment also says that a population
+  node's other columns, `brain_expressed` among them, are the reaction's: besides the `node_id` and `display_name` of
+  a node under a new id and the `degree` every node is given again at the end, only `gene_reaction_rule` (where the
+  reaction has one), `brain_median_tpm_max` and `brain_expression_known` are its own. No code changed. Engineering
+  only, no source interpreted.
+- 2026-12-12, step 12. A second review found that step 11 and the comment placed the population nodes in a graph
+  `build_physiology_graph` builds. They are added by `import_reactome_layer`, which
+  `experiments/build_neuronal_graph_variant.py` runs on the manganese variant of that graph
+  (`scripts/rebuild_data_layer.sh`, "graphs"). Step 11 and the comment now name the graph `import_reactome_layer`
+  writes, and both now say that a node under a new id has its own `node_id` beside its `display_name`, that every
+  node's `degree` is counted again at the end and that the gene rule is written only where the reaction has one. No
+  code changed. Engineering only, no source interpreted.
