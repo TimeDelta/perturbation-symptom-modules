@@ -545,7 +545,7 @@ def purkinje_class(cluster_table: pd.DataFrame, mean_umi: pd.DataFrame, nuclei: 
     """(the purkinje_neuron class of 9.155 (13), Ensembl-indexed nCPM over HPA's genes; the table stored beside it; a
     summary) from HPA's cluster-type table and the atlas aggregate (read_cluster_aggregate). R is put through HPA's own
     normalisation by default (9.155 (13) and (15), hpa_normalisation from read_hpa_normalisation); under
-    scaling=SCALING_CLASS_MEAN_TRIMMED_MEAN it is scaled against reference (atlas_scale_reference) as before 7 December
+    scaling=SCALING_CLASS_MEAN_TRIMMED_MEAN it is scaled against reference (atlas_scale_reference) as before 12 December
     2026.
 
     The class is (H + R) / 2: H is HPA's published "cerebellar purkinje cells" profile, R the reads of atlas cluster 314

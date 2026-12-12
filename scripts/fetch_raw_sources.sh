@@ -189,7 +189,8 @@ fi
 # 137,418,840 bytes). The site's robots file disallows only staining and intensity images (read 7 December 2026), so
 # the download needs no exception. The reader refuses any other bytes
 # (siletti_cluster_classes.HPA_BRAIN_CLUSTER_SHA256): a later release needs HPA's method reproduced on it first (row
-# 9.155), so a DRIFT here stops the build at the class step, and the check below reports it UNREADABLE at once.
+# 9.155), so the class step would refuse a DRIFT here; the check below reports it UNREADABLE at once, so this script
+# exits 1 at its end and scripts/rebuild_data_layer.sh stops at the raw fetch, before the class step.
 hpa_brain_cluster_table_path="$raw_directory/hpa/rna_single_nuclei_brain_cluster/rna_single_nuclei_brain_cluster.tsv.zip"
 fetch "$hpa_brain_cluster_table_path" "https://www.proteinatlas.org/download/tsv/rna_single_nuclei_brain_cluster.tsv.zip" 6bf4803512ab8cd39d851b11e938ff2d9bc16ca2f1e9b9934968b6dba4bbc1d6
 if [ -s "$hpa_brain_cluster_table_path" ] \
