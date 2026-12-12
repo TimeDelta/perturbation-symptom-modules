@@ -86,3 +86,65 @@ experiments, and the 2019-2022 exchange.
 Next: full texts where open (PMC7042717, PMC7289046); the other side (Pang et al. 2019; Rowland, Roberts and Pang
 2022; Jusko and Li); Pang and Rowland 1977; Diaz-Garcia 1992 (D_N from binding perturbation); human evidence on oral
 unbound AUC against binding.
+
+## Step 4 (more sources; all saved in DISP_pages with address, time, SHA-256)
+
+- Berezhkovskiy 2010, PMID 19827100, doi:10.1002/jps.21958 (9cdee12db3863221.txt, abstract only; found by PubMed
+  search): THE STATED SOURCE for the changed row. "Based on the application of the parallel tube or dispersion models
+  it is shown that for the most common case of orally administered drugs eliminated mainly by hepatic metabolism the
+  increase of protein binding may be beneficial for drug action. In contrary, consideration of this case using the
+  well-stirred model suggests that changes in protein binding do not influence drug efficiency." And for nonhepatic
+  elimination after oral dosing and for parenteral dosing, "the decrease in protein binding would lead to the increase
+  of unbound drug exposure". "supported by experimental data" - which data is in the full text, not read (Wiley,
+  closed; not in PMC).
+- Measured D_N by perturbing binding, single-pass isolated perfused rat liver:
+  - Diaz-Garcia, Evans and Rowland 1992, PMID 1629795, doi:10.1007/BF01071000 (179fd7e8e9dbee7b.txt): a
+    benzodiazepine; D_N 0.337 +/- 0.197 from f_u against F; 0.393 +/- 0.128 from flow; 0.251 +/- 0.093 from a bolus.
+  - Hussein, Evans and Rowland 1993, PMID 8229684, doi:10.1002/jps.2600820904 (53406fe0fd4ae424.txt): an arylacetic
+    acid; dispersion "significantly better" than both others; D_N mean 3.03, range 0.89-7.56, "significantly greater
+    than that predicted from considerations of the transverse heterogeneity of blood flow".
+  - Chou and Rowland 1997, PMID 9383746 (cc1717c696468b40.txt): D_N 0.35 constant, a barbiturate; Chou et al. 1993,
+    PMID 7902258 (7d0e97e2ccb7287e.txt): 0.28-0.39 across a homologous series; Evans et al. 1991, PMID 1682446
+    (80b47c37fe102f3b.txt): 0.354 +/- 0.076 and 0.456 +/- 0.078 for albumin.
+- Pang and Rowland 1977 part I, PMID 599411, doi:10.1007/BF01059688 (57eeb36c99508f93.txt): no abstract in PubMed;
+  title only. Not read. Parts II and III (PMIDs 599412, 599413): no abstracts; titles say the evidence favoured the
+  well-stirred model for an amide local anaesthetic in perfused rat liver.
+- Pang et al. 2019, PMID 31398312 (0ddc3f7e150a2d66.txt, abstract); Pang, Lu and Mulder 2024, PMID 39013583
+  (27b6c1d5322a8b83.txt, abstract): "liver blood flow is dispersive and closer to the DM in nature"; Li and Jusko
+  2022, PMID 36195337 (8aeb9da65a6a1dea.txt, abstract): "Drugs with low ER showed no differences as expected"; Li and
+  Jusko 2023, PMID 36732075 (5b4f8cbaa02e49a5.txt, abstract): "the dispersion model (DM) is the most physiologically
+  sound".
+- Benet and Sodhi 2024, PMID 39564109, PMC11574206, doi:10.3389/fphar.2024.1456677: FULL TEXT read (PubMed connector;
+  saved from Europe PMC as 715912df0dbaa1de.txt, CC BY 4.0 in its XML): Eq. 6 (the well-stirred form) claimed
+  model-independent; "There are no valid experimental studies that unambiguously demonstrate that IPRL data are better
+  fit by the parallel tube model (PTM) or dispersion models"; Fig. 1 re-plot of the 1986 correlation after correcting
+  IVIVE underprediction.
+- Full texts tried and not served: PMC7042717 (Europe PMC fullTextXML HTTP 500 at 20:16 and again at 20:17 UTC after a
+  wait, as on 28 November; PubMed connector "PMC sent no full text"); PMC7289046 and PMC12164722 (PubMed connector, the
+  same message). Mehvar 2018, PMID 30041730, doi:10.18433/jpps29896 (record 7e9685877f6f9750.txt): the publisher's
+  page is disallowed by its robots file (journals.library.ualberta.ca); Consensus marks a full text as available, not
+  used, the licence not being verified (Opus work). Hochman 2015 Table 2 (in the repository's record) not re-read.
+- Consensus search saved as consensus_search_1_2026-12-12.txt (20 results; used to find Berezhkovskiy 2010, Mehvar
+  2018, Dong and Park 2018, Nagar 2024).
+- Computation: D_N 3.03 added to the script; limit check at R = 3 (D_N 1e6 gives 0.25 = well-stirred; D_N 1e-4 gives
+  0.0498 = parallel-tube). Jones 1984's "100-fold" pins R = 1.1 at f_u 0.1 under the parallel-tube model (my
+  inference); with that R the same experiment would show a fall of 7.4-fold at D_N 0.17, 4.0 at 0.35, 1.3 at 3.03 and
+  none in the well-stirred model. The experiment observed none.
+
+Next: write the record.
+
+## Step 5 (record written; checks) - pass finished, 12 December 2026
+
+- Record written in nine sections: `clearance_narrowing_dispersion_2026-12-12.md`.
+- Mechanical check: 32 quoted fragments of the record compared with the saved pages after stripping markup and
+  punctuation; all 32 found. Numbers in the record re-read against `elasticities_output.txt`.
+- Verdict: row "IV; low ER: No" holds; row "IV; high ER: Yes" holds with a graded, slightly higher boundary; row
+  "Oral; hepatic: No" fails as written at intermediate and high E under the dispersion form (opposite sign), stated
+  by PMID 19827100 and derived here; the measured record is split (PMID 6716274 against PMIDs 6491897, 1629795,
+  8229684); no `clears` edge of P5 changes sign or existence.
+- Owed (not done here): licence checks and `docs/references.bib` entries (Opus; list in record section 8);
+  registration of the record in `configs/documentation_registry.json` (the session's); retry of the full texts of
+  PMC7042717, PMC7289046, PMC12164722; library copies named in question 6; Mehvar 2018 once its licence is verified;
+  Hochman 2015 Table 2 re-read for the model it assumes.
+- The brief's reference to a section of the P5 record on the narrowing matches nothing in this worktree (record
+  section 1, question 5).

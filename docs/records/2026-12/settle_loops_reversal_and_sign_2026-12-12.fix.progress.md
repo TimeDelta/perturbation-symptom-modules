@@ -33,7 +33,7 @@ Pass folder `.../scratchpad/fable_queue_1212/SETTLE-LOOPS_pages/`.
   depolarization").
 - Wu, Wang and Richerson 2001, abstract `5cd5fff40c285407.txt`: "GAT-1" does not occur (0 matches). Present: "The leak
   current increased slowly over 4 d of treatment with 100 microm vigabatrin", "In untreated cells, carrier-mediated
-  GABA efflux did not occur spontaneously but was induced by an increase in [K(+)](o) from 3 to as little as 6 mm",
+  GABA efflux did not occur spontaneously but was induced by an increase in [K(+)]\(o) from 3 to as little as 6 mm",
   and that blocking glutamic acid decarboxylase "decreased the leak current that was induced by vigabatrin by 47%".
 - Novak and Tyson 2008, full text `pubmed_fulltext_PMC2796343_novak_tyson_2008.json.txt`: "Estimating the time delay
   for transcription and translation to be about 20 min, we predict that, in order for the negative feedback loop to

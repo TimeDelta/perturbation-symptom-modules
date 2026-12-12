@@ -10,6 +10,14 @@ SHA-256, in the pass folder
 (text extracted from them under its `work/`). According to PubMed, the records, PMCIDs and DOIs of the papers are as
 cited here.
 
+**Corrected on 12 December 2026 after its two checks** (`item37a_same_pore_populations_2026-12-12.check.md`, B1 and
+B2, and `.mech.md`, findings 1 to 4), by a fix pass on claude-fable-5-2 whose log is
+`item37a_same_pore_populations_2026-12-12.fix.progress.md`. The table (CSV) and its script were not changed. What
+changed: the strict grain's tie-breaks are written out and its count is given as a range (sections 2 and 3); the
+named pores that cross the table's populations are listed (section 4); option A says which part of each option is the
+physiological one (section 9); and four small corrections (Cui 2001's DOI, a quotation of 37a (v), the "Homotetramer"
+sentence, the G protein gene count).
+
 **What the list was measured on.** No v5 graph exists (`data/processed` is empty on this machine). The 56 pore
 reactions and their 260 catalyst genes are those of `item37a_pore_reactions_2026-12-06.md`: a scratch build of 6
 December 2026 from commit `4fc91c9c`, Human-GEM 2.0.1 and the Reactome release-98 exports of 4 December 2026, not a
@@ -25,11 +33,15 @@ that build. The v0.4 release was not read.
    removal is already ruled.
 2. **Neither 47 nor 52 is the count, and the count depends on one choice no ruling has made.** Counting one
    population per reaction family and applying only the splits already ruled (37a (v) and the rulings of 17 November)
-   gives **56 populations** (13 of them on more than one reaction; 74 pore nodes). Applying to every reaction the rule
-   that ruling 2 of 17 November applied to the anoctamins and ruling 1 to K_ATP (subunits that no source shows in one
-   pore are separate populations) gives **98** on the sources read (14 on more than one reaction; 117 pore nodes), because the nine Nav
-   alpha subunits, the ten Cav alpha-1 subunits, the Kv subfamilies, the four bestrophins, the four ClC channels and
-   others do not co-assemble. Section 3 explains the two grains and where 47 and 52 may have come from.
+   gives **56 populations** (13 of them on more than one reaction; 74 pore nodes). Splitting every reaction in the
+   direction rulings 1 and 2 of 17 November split K_ATP and the anoctamins (subunits not named in one pore are
+   separate populations) gives **98** as the table is built (14 on more than one reaction; 117 pore nodes), because
+   the nine Nav alpha subunits, the ten Cav alpha-1 subunits, the Kv subfamilies, the four bestrophins, the four ClC
+   channels and others do not co-assemble. **98 is not a count by one rule.** It rests on tie-breaks of the pass's
+   own (section 2), and on the same sources the finer grain runs from 85 or 89 (every channel-forming statement read
+   joins, with or without the ruled splits) through 98 to more than 98 (ruling 1's standard, co-assembly shown in
+   neurons, asked of every family). Section 3 gives each number with its rule, and where 47 and 52 may have come
+   from.
 3. **Five things found on the way bear on rulings** (section 5): TCDB's entry text says the Tweety proteins may not be
    pores at all, against UniProt; TCDB's entry for ANO6 does not support a chloride-selective pore; ENaC is written
    twice (`RCT_2672334` and `MAR_ENAC_SODIUM`); several K2P pores that sources name span two reactions (TWIK1 with
@@ -44,10 +56,10 @@ that build. The v0.4 release was not read.
 
 37a's own words: "The classes a reaction can contain are those whose defining subunits can assemble from its
 catalysts"; "One weight per pore population, with a curated, sourced table of which reactions are the same pore,
-reaching the single-ion pores too, since overlapping catalysts are not proof of one pore"; "one node per co-assembled
-population of the TRP reaction". The rule against analogy (CLAUDE.md, 8 December 2026) is applied to membership: a
-subunit is put in a population only where a source read names it in that pore with another member, or as that pore on
-its own.
+reaching the single-ion pores too, since overlapping catalysts are not proof of one pore"; and, in its part (v), "the
+non-selective TRP reaction `RCT_3295579` is split into one node per co-assembled population". The rule against
+analogy (CLAUDE.md, 8 December 2026) is applied to membership: a subunit is put in a population only where a source
+read names it in that pore with another member, or as that pore on its own.
 
 The table therefore carries two population columns, because the rulings so far use two grains:
 
@@ -55,9 +67,11 @@ The table therefore carries two population columns, because the rulings so far u
   (alpha-7; TRPC1/4 and TRPC1/5 and the other TRP populations; Kir6.1 and Kir6.2; ANO1, ANO2, ANO6; Nax). This is the
   grain at which the rulings draft speaks of "Nav, Cav1, Cav2, Cav3, BK, SK, anoctamin, ASIC, AMPA" (section 12 of
   `docs/item37_rulings_draft_2026-11-13.md`).
-- **`population_id`** (the strict grain): subunits are joined only where a source read names the co-assembly. This is
-  the rule by which ruling 2 of 17 November made ANO1, ANO2 and ANO6 "three populations by the same rule" and ruling
-  1 made K_ATP two. Applied to every reaction it separates subunits that never share a pore.
+- **`population_id`** (the strict grain): subunits are joined where a source read names them in one channel. It goes
+  in the direction of ruling 2 of 17 November (ANO1, ANO2 and ANO6 "three populations by the same rule") and of
+  ruling 1 (K_ATP two), and it separates subunits that never share a pore. It is not those rulings' standard applied
+  to every reaction, and it is not one rule: the column as built rests on the five tie-breaks listed at the end of
+  this section.
 
 Sources, in the order 37a (vi) and the curation rule ask: UniProtKB reviewed human entries (subunit and function
 comments; 117 of the catalysts from the 27 November copy and 143 read on 12 December 2026, with KCNJ14 read again, so
@@ -69,21 +83,76 @@ quotation in the CSV was checked by the build script to be a substring of its sa
 from the passes of 27 and 28 November the check is against the quotation cells of that check's
 `values.checked.csv`, which it had verified against the saved copies.
 
-The strict grain has a stated limit: it is only as fine as the sources read. Where UniProt says "Homotetramer" and
-names no partner (KCNA3, KCNA10, KCNC4, KCNH3, KCNH4, KCNH8, KCNJ14) the gene stands alone in the table; a primary
-paper not read may join it to its subfamily. The Guide's sentence for Kv ("Heteromeric channels can only be formed
-within subfamilies (e.g. Kv1.1 with Kv1.2; Kv7.2 with Kv7.3)") permits heteromers within a subfamily and does not
-name each. So 98 is an upper count for the sources read, and a subfamily grain for those seven genes (Kv1, Kv2, Kv3, Kv4, Kv7,
-Kv10, Kv11, Kv12 as eight populations and Kir2 as one) would give 92.
+The strict grain has a stated limit: it is only as fine as the sources read. Seven genes stand alone in the table
+because UniProt names no partner for them: KCNA3 and KCNA10 ("Homotetramer"); KCNC4 ("Homotetramer (Probable).
+Heterotetramer of potassium channel proteins (By similarity)", which names none); KCNH3, KCNH4 and KCNH8 ("homo- or
+heterotetrameric complex of pore-forming alpha subunits", which names none); and KCNJ14, whose subunit field is empty
+in both saved copies. A primary paper not read may join any of them to its subfamily. The Guide's sentence for Kv
+("Heteromeric channels can only be formed within subfamilies (e.g. Kv1.1 with Kv1.2; Kv7.2 with Kv7.3)") permits
+heteromers within a subfamily and does not name each. A subfamily grain for those seven genes (Kv1, Kv2, Kv3, Kv4,
+Kv7, Kv10, Kv11, Kv12 as eight populations and Kir2 as one) would give 92; it joins genes that no source read names
+with a partner, so it is membership by family resemblance and not a sourced count (the check's point 2.4).
 
-## 3. The count: 56 or 98, against 47 and 52
+**The tie-breaks inside the strict column** (written out on 12 December 2026 after check B1; each is the pass's own
+choice unless a ruling is named, and none is stated by a source):
 
-**Measured** (counted by the build script from the table):
+1. **What evidence joins.** Inside a family, any statement of a shared channel joins, whatever its preparation or
+   evidence level: recombinant, "By similarity", "May" and "Probable" included. So KCNQ4 is in Kv7 on "May form a
+   functional heteromultimeric channel with KCNQ3", KCNH6 and KCNH7 are with KCNH2 on "Heteromultimer with KCNH6/ERG2
+   and KCNH7/ERG3 (By similarity)", KCNK9 is with KCNK3 on "Heterodimer with KCNK3 (By similarity)", and HCN3 is in
+   HCN on "Interacts with HCN1 (By similarity)" beside its entry's general "homo- or heterotetrameric complex of
+   pore-forming subunits". No native evidence is asked.
+2. **The ruled splits are held to a stricter standard than tie-break 1.** Ruling 1 splits K_ATP "unless sources show
+   the two co-assemble in neurons". Cui et al. 2001 (HEK293) names the co-assembly: "Kir 6.1 and Kir 6.2 readily
+   coassemble to produce functional channels"; Tien et al. 2013 (recombinant): "TMEM16A coimmunoprecipitated with the
+   more closely related homolog, TMEM16B". Under tie-break 1 both pairs would be joined. They are apart in the column
+   because the rulings stand, so K_ATP and ANO1/ANO2 are counted by a stricter rule than every other family. Two more
+   ruled splits are apart by ruling and not for want of a source: alpha-7 (UniProt, CHRNA7: "Can also form
+   heteropentamers with CHRNB2, mainly found in basal forebrain cholinergic neurons") and TRPC1/4 against TRPC1/5
+   (UniProt, TRPC4: "Heterotetramer with TRPC1 and/or TRPC5"; Bröker-Lai et al. 2017, section 6).
+3. **A named co-assembly that crosses the column's families does not join; the CSV records it as a partner or note.**
+   The boundary is the family the pass kept (Reactome's reaction for the K2P channels; the Guide's subfamily for Kv;
+   the single subunit for TRPV1 and TRPV3), not a reaction as such: three of the unruled crossings lie inside one
+   reaction. Section 4 lists them all. This is where the column is finer than a pore that sources name.
+4. **A bare "Interacts with" across families does not join** (KCNV1 "Interacts with KCNC4 and KCND1"; P2RX4
+   "Interacts with P2RX7 (via C-terminus)"), although inside a family it was taken with the entry's other sentences
+   (HCN3, tie-break 1).
+5. **A chain is one population.** A strict unit is a connected set of subunits, not one pore. Kv7 holds KCNQ1 only
+   through KCNQ5 ("Heterotetramer with KCNQ1"); the glycine receptor joins its three alpha subunits only through GLRB;
+   P2X1-6 is a chain; in ENaC "the delta (SCNN1D) subunit replaces the alpha (SCNN1A) subunit", so that statement
+   makes the two alternatives and not partners; Kv2 is a star on KCNB1. In these rows the unit is coarser than a
+   pore.
+
+## 3. The count: 56 at the reaction grain, 85 to 98 and above at the finer one, against 47 and 52
+
+**Counted by the build script from the table as built:**
 
 | Grain | Populations | On more than one reaction | Pore nodes (reaction by population) |
 |---|---|---|---|
 | Reaction grain with the ruled splits | 56 | 13 | 74 |
-| Strict grain (named co-assembly only) | 98 | 14 | 117 |
+| Strict column as built (tie-breaks 1 to 5 of section 2) | 98 | 14 | 117 |
+
+**The range, each number with its rule** (added 12 December 2026 after check B1; arithmetic on the table, with the
+crossings of section 4; the node figures were not recounted for the rows that are not in the table):
+
+| Rule, applied to every family | Populations | What it takes |
+|---|---|---|
+| Reaction grain, the anoctamin and K_ATP splits undone | 53 | rulings 1 and 2 reopened (option A (c)) |
+| Reaction grain with the ruled splits | 56 | nothing; a mixed method (below) |
+| Every channel-forming statement read joins, across families and reactions, the ruled splits too; a chain is one population | 85 | rulings 1 and 2, the alpha-7 split and the TRPC1/4, TRPC1/5 split reopened |
+| The same, the ruled splits kept | 89 | nothing reopened; the ruled families then stand on a stricter standard than the rest |
+| Strict column as built, with the seven partnerless Kv and Kir2 genes put in their subfamilies | 92 | membership by resemblance (section 2); not a sourced count |
+| Strict column as built | 98 | tie-breaks 1 to 5 |
+| Ruling 1's standard everywhere: joined only where a source read shows the co-assembly in native tissue | more than 98; not counted | the preparation behind each UniProt statement, which the subunit comments mostly do not give; "By similarity" and "May" statements would not join |
+
+From 98: the four crossing K2P families as one (95); TRPV1 with TRPV3 (94); Kv2, Kv3, Kv10 and Kv11 as one (91);
+Kir4.1/5.1 with Kir2 (90); GABA_A-rho with GABA_A (89); then the ruled pairs, K_ATP (88), ANO1 with ANO2 (87), alpha-7
+with the heteromeric nicotinic set (86), TRPC1/4 with TRPC1/5 (85). Counting bare "Interacts with" statements too
+would take Kv3.4 and Kv4 into the Kv set and P2X7 into P2X (82). The joined sets are connected sets, larger than any
+pore a source names (the Kv set would hold 20 genes, against the Guide's "can only be formed within subfamilies"). The
+crossings come from a search of the saved UniProt subunit comments of all 197 pore genes for the symbol of a gene in
+another population, and from Cui 2001 and Tien 2013; a crossing stated only under an alias, or only in a paper not
+read, is not in it.
 
 CHRNA9 (with CHRNA10 in hair cells; excluded as not brain-expressed) is still a catalyst of `RCT_629595` on the 6
 December build and is counted in neither. The carrier node of `MAR06534` (SLC26A2, SLC26A8) is not a pore population.
@@ -106,15 +175,21 @@ check both say so). Two observations, offered as such:
   reached, and no arrangement of this record's populations was found that gives 47 without choices of its own.
 
 **What follows for No. 48 of the 7 December sheet.** Option (a) there ("`[P 1]` gives the count, and 37a (vii) gets a
-dated note") is what the evidence supports: 47 and 52 are both history, and the count is 56 or 98 (or 92) according
-to the grain. Which grain is a decision this record cannot take, because it changes relative weights at `VM_c`: with
-one counted unit per population, the Kv reaction carries one unit at the reaction grain and thirteen at the strict
-grain, the Nav reaction one or nine. The options are in section 9.
+dated note") is what the evidence supports: 47 and 52 are both history, and the count is 56 at the reaction grain
+and between 85 and 98, or above, at the finer one, according to the rule (the table above). Which grain and which
+rule is a decision this record cannot take, because it changes relative weights at `VM_c`: with one counted unit per
+population, the Kv reaction carries one unit at the reaction grain and thirteen in the strict column, the Nav
+reaction one or nine. The options are in section 9.
 
-One point for that decision, from the uniform-method rule (CLAUDE.md): the anoctamins and K_ATP are at present
-counted at the strict grain and every other family at the reaction grain. A count that mixes the two puts three
-units on the anoctamin reaction for subunits that do not co-assemble and one unit on the Nav reaction for nine that
-do not either.
+One point for that decision, on this pass's reading of the uniform-method rule (CLAUDE.md states the rule for a
+quantity measured across populations; applying it to the grain at which populations are defined is the pass's
+reading, not the rule's words). The anoctamins and K_ATP are at present split by ruling 1's standard, which asks for
+co-assembly shown in neurons, and every other family is counted at the reaction grain. A count that mixes the two
+puts three units on the anoctamin reaction for subunits that do not co-assemble and one unit on the Nav reaction for
+nine that do not either. The strict column as built does not remove the mix: it joins every other family on
+recombinant and "By similarity" statements and keeps those two apart on the rulings' stricter standard (tie-break 2).
+One method across families is reached only by choosing one row of the range table and applying it to the ruled
+families as well.
 
 ## 4. The table, reaction by reaction
 
@@ -198,9 +273,39 @@ sources, the second source, the brain-expression column and the notes. Bold name
 | ANO1 | `RCT_2684901`, `RCT_9659568` | homodimer (UniProt; Sheridan 2011) |
 | ENaC | `RCT_2672334`, `MAR_ENAC_SODIUM` | the same four genes and the same ion: one pore written twice (section 5, item 3) |
 
-No source read supports any other pair of reactions as one pore. Overlapping catalysts that are **not** one pore:
-KCNJ10 and KCNJ16 on `RCT_1013020` (GIRK entity; removal ruled) and `RCT_1296045`; KCNJ2, KCNJ4, KCNJ12 on
-`RCT_1013020` and `RCT_1296046`; ABCC8 and ABCC9 across the K_ATP reactions (regulatory, shared by both pores).
+Those rows are complete for the populations of the strict column as built, and only for them. **Pores that a source
+names across two of the column's populations, and that the table does not join** (tie-breaks 2 and 3 of section 2;
+the first five cross two reactions, so by 37a (iv) each is a candidate same-pore row):
+
+| Pair | Reactions | Statement | State |
+|---|---|---|---|
+| TWIK1 with TREK (KCNK1 with KCNK2) | `RCT_1299304`, `RCT_1296348` | UniProt, KCNK1: "In astrocytes, forms mostly heterodimeric potassium channels with KCNK2, with only a minor proportion of functional channels containing homodimeric KCNK1 (By similarity)" | crossing, not joined |
+| TWIK1 with TASK (KCNK1 with KCNK3, KCNK9) | `RCT_1299304`, `RCT_1299318` | UniProt, KCNK1: "Interacts with KCNK3 and KCNK9, forming functional heterodimeric channels" | crossing, not joined |
+| TRESK with TREK (KCNK18 with KCNK2, KCNK10) | `RCT_1299338`, `RCT_1296348` | UniProt, KCNK18: "Heterodimer with KCNK2. Heterodimer with KCNK10" | crossing, not joined |
+| Kir4.1/5.1 with Kir2 (KCNJ16 with KCNJ2) | `RCT_1296045`, `RCT_1296046` | UniProt, KCNJ16: "May form heteromers with Kir2.1/KCNJ2 (Probable)" | crossing, not joined |
+| GABA_A-rho with GABA_A (GABRR1 with GABRA1) | `RCT_975449`, `RCT_975340` | UniProt, GABRR1: "Rho-1/GBRR1 subunits can also associate with alpha-1/GBRA1 subunits to form a functional GABAAR (By similarity)" | crossing, not joined |
+| TRPV1 with TRPV3 | inside `RCT_3295579` (TRPV1 also on `RCT_9701141`) | UniProt, TRPV1: "Interacts with TRPV3 and may also form a heteromeric channel with TRPV3" | crossing, not joined |
+| Kv2 with Kv10 and Kv11 (KCNB1 with KCNH1, KCNH2) | inside `RCT_1296127` | UniProt, KCNB1: "Heterotetramer with non-conducting channel-forming alpha subunits such as KCNF1, KCNG1, KCNG3, KCNG4, KCNH1, KCNH2, KCNS1, KCNS2, KCNS3 and KCNV1" | crossing, not joined; against the Guide (section 5, item 6) |
+| Kv2 with Kv3 (KCNV2, KCNG3, KCNG4 with KCNC1) | inside `RCT_1296127` | UniProt, KCNC1: "Heteromultimer with KCNG3, KCNG4 and KCNV2 (By similarity)"; KCNV2: "Heteromultimer with KCNB1, KCNC1 and KCNF1" | crossing, not joined; against the Guide |
+| K_ATP Kir6.1 with Kir6.2 | the three K_ATP reactions | Cui et al. 2001: "Kir 6.1 and Kir 6.2 readily coassemble to produce functional channels" (HEK293; section 6) | apart by ruling 1 |
+| ANO1 with ANO2 | `RCT_2684901` | Tien et al. 2013: "TMEM16A coimmunoprecipitated with the more closely related homolog, TMEM16B" (recombinant) | apart by ruling 2 |
+| alpha-7 with the heteromeric set (CHRNA7 with CHRNB2) | `RCT_629595` | UniProt, CHRNA7: "Can also form heteropentamers with CHRNB2, mainly found in basal forebrain cholinergic neurons" | apart by ruling (37a (v)) |
+| TRPC1/4 with TRPC1/5 (TRPC4 with TRPC5) | `RCT_3295579` | UniProt, TRPC4: "Heterotetramer with TRPC1 and/or TRPC5"; Bröker-Lai et al. 2017 (section 6) | apart by ruling (37a (v)) |
+
+**The exception this makes, and its reason.** 37a (iv)'s table is a table of which reactions are the same pore, and
+by the record's own sources the astrocytic TWIK1/TREK1 pore sits on `RCT_1299304` and `RCT_1296348`. The table
+nonetheless keeps Reactome's K2P families, and the other unruled crossings, as separate populations. The reason is
+the pass's and no source's: joining by co-assembly makes TWIK1, TREK, TASK and TRESK one connected set of seven genes
+(KCNK1, KCNK2, KCNK3, KCNK4, KCNK9, KCNK10, KCNK18) in which no source read names most pairs in one pore (none names
+TASK with TREK or with TRESK), and the alternative that would follow the sources exactly, one population per named
+pore with a subunit shared between them, is the form the rulings chose once, for TRPC1, and have not chosen for any
+other family. So the five crossing rows are left as crossings for the owner (section 9, A and G), and the count
+carries them as the difference between 98 and 89.
+
+No source read supports any pair of reactions as one pore beyond the same-pore rows and these crossings. Overlapping
+catalysts that are **not** one pore: KCNJ10 and KCNJ16 on `RCT_1013020` (GIRK entity; removal ruled) and
+`RCT_1296045`; KCNJ2, KCNJ4, KCNJ12 on `RCT_1013020` and `RCT_1296046`; ABCC8 and ABCC9 across the K_ATP reactions
+(regulatory, shared by both pores).
 
 ## 5. Found on the way, bearing on rulings (nothing here is ruled or changed)
 
@@ -246,8 +351,9 @@ KCNJ10 and KCNJ16 on `RCT_1013020` (GIRK entity; removal ruled) and `RCT_1296045
    only be formed within subfamilies". Recorded beside Kv2; not settled.
 7. **Catalysts that are not channel subunits.** `RCT_432164` (NMDA): ACTN2, CAMK2A, CAMK2B, CAMK2D, CAMK2G, DLG1,
    DLG2, DLG3, DLG4, LRRC7, NEFL. `RCT_451311` (kainate): CALM1, DLG1, DLG3, DLG4, NCALD. `RCT_975340`: ARHGEF9.
-   `RCT_1013020` (GIRK): GABBR1, GABBR2 and 19 G beta and gamma genes, the gating partners and not the pore. They
-   take no part in a population; whether they stay catalysts of a pore node is No. 51 of the 7 December sheet.
+   `RCT_1013020` (GIRK): GABBR1, GABBR2 and 17 G beta and gamma genes (GNB1-5, ten GNG genes and GNGT1-2), the
+   gating partners and not the pore. They take no part in a population; whether they stay catalysts of a pore node
+   is No. 51 of the 7 December sheet.
 8. **ASIC5** (`RCT_2671885`) is by UniProt a bile acid-gated sodium channel of bile-duct epithelium that "Forms
    homotrimeric channels", with no heterotrimer with ASIC1-3 named, and 0.02 TPM in brain. ASIC4 is not a catalyst.
 9. **Brain expression at the strict grain** (a measurement on the pinned GTEx v10 median table, maximum over its 13
@@ -262,10 +368,14 @@ KCNJ10 and KCNJ16 on `RCT_1013020` (GIRK entity; removal ruled) and `RCT_1296045
     `item37a_pore_reactions_2026-12-06_catalyst_genes.csv` although the pinned GTEx file holds a value for each (KCNK1
     145.9, KCNH3 118.5, KCNJ6 8.5, TRPV2 7.4, ANO6 5.4). Every non-empty value in that table agrees with the file.
     Why the gene nodes carried no value on that scratch build was not looked into.
-11. **A wrong identifier in the 27 November report**: it gives PMC5599801 for Bröker-Lai et al. 2017; that is another
-    paper (Katsyuba and Auwerx, EMBO J 2017). The paper is PMC5599800 (PubMed's converter for PMID 28790178). And Cui
-    et al. 2001's DOI is 10.1073/pnas.011370498 by PubMed's record, where the 27 November table has
-    10.1073/pnas.98.2.729.
+11. **A wrong PMCID in the 27 November report**: it gives PMC5599801 for Bröker-Lai et al. 2017; that is another
+    paper (Katsyuba and Auwerx, EMBO J 2017). The paper is PMC5599800 (PubMed's converter for PMID 28790178). Cui et
+    al. 2001's DOI in the 27 November table, 10.1073/pnas.98.2.729, is not wrong. Three renderings: PubMed's record
+    for PMID 11136227 gives doi 10.1073/pnas.98.2.729, with 011370498 as the publisher's item identifier; NCBI's PMC
+    ID converter and the PMC article page give 10.1073/pnas.011370498; and Crossref answers the second with a
+    redirect to the first, whose record is this paper (the mechanical check's saved page). Both reach the paper, and
+    the canonical DOI is 10.1073/pnas.98.2.729. Until the mechanical check of 12 December 2026 this item called the
+    27 November DOI a wrong identifier; that was this pass's error. The CSV's labels for Cui carry the second form.
 
 ## 6. The residue, item by item
 
@@ -317,12 +427,14 @@ laboratory. Options for the wording are in section 9.
 
 ## 8. Measured, inferred, not settled
 
-- **Measured in this pass:** the two counts and the node and same-pore figures (from the table); the GTEx brain
-  maxima for the 197 pore genes; the HPA single-nucleus values for the four K_ATP genes.
+- **Measured in this pass:** the GTEx brain maxima for the 197 pore genes; the HPA single-nucleus values for the four
+  K_ATP genes.
+- **Counted from the table, and dependent on its choices:** 56 and 98 with their node and same-pore figures. 98 holds
+  only under the tie-breaks of section 2; 53, 85, 89 and 92 are the same arithmetic under the other rules of section
+  3. None of these is a measurement of anything outside the table.
 - **Read and quoted:** every co-assembly statement in the CSV; the methods of the four full texts; TCDB's three
   family pages.
-- **Inferred:** that the 17 November table was at the reaction grain (52 + 4 = 56). Derived from the table: that a
-  subfamily grain for Kv and Kir2 would give 92.
+- **Inferred:** that the 17 November table was at the reaction grain (52 + 4 = 56).
 - **Not settled by any source read:** whether Kir6.1 and Kir6.2 share a pore in any central cell; whether ANO1 and
   ANO2 co-assemble in native tissue (one recombinant source); whether the Tweety proteins conduct; ANO6's ion; whether
   KCNA3, KCNA10, KCNC4, KCNH3, KCNH4, KCNH8 and KCNJ14 co-assemble within their subfamilies (the sources read name no
@@ -332,17 +444,38 @@ laboratory. Options for the wording are in section 9.
 
 ## 9. Options for the owner (nothing is ruled here)
 
-**A. The grain of a population (decides No. 48's number).**
-- (a) Reaction grain with the ruled splits: 56. Keeps the anoctamins and K_ATP as the only families split by
-  non-co-assembly, which is a mixed method across families.
-- (b) Strict grain everywhere: 98 on the sources read (92 with Kv and Kir2 at the subfamily grain). One method across families,
-  and the closest to physiology in that every unit is one pore that sources name; it multiplies the weight of the
-  reactions with many non-assembling members (Kv thirteen units, Nav nine, the TRP reaction twelve as now), so the
-  one-unit interim of 37a (vii) would bear more on `VM_c` than it does now, and populations with no central
-  expression become separately visible and excludable under 37a (iii).
+**A. The grain of a population (decides No. 48's number).** A grain settles two things, and an option can be the
+more physiological on one and not on the other: **what a node is** (which subunits it holds), and **what the node
+weighs** at `VM_c` while 37a (vii)'s interim gives each population one counted unit. No option below is the closest
+to physiology on both, so none carries that label outright; each says which part is the physiological one.
+- (a) Reaction grain with the ruled splits: 56. *What a node is:* Reactome's family, a database convention; most
+  nodes hold subunits that never share a pore (nine Nav alpha subunits in one). *What it weighs:* one unit per
+  family whatever its number of paralogues, except in the families the rulings split. A mixed method across
+  families.
+- (b) The finer grain everywhere: 98 as the table is built; 89 or 85 if the named crossings join; more than 98 on
+  ruling 1's standard (section 3). It is one method only once one of those rules is chosen and applied to the ruled
+  families too. *What a node is:* closer to physiology than (a) or (c), since a node holds only subunits that a
+  source names together; with the limits that a unit is a connected set and not always one pore (coarser in the
+  chains, tie-break 5; finer where a named crossing is not joined, tie-break 3). *What it weighs:* not shown to be
+  closer, and on what was read further from it. Under the counted unit a family's weight at `VM_c` becomes
+  proportional to its number of non-assembling paralogues (Kv thirteen units, Nav nine, Cav1 four, the TRP reaction
+  twelve as now), and no source read says a membrane's conductance scales with the number of paralogues. Units
+  would fall on pores with no central evidence: four of the nine Nav units are below 1 TPM in every GTEx brain
+  tissue (SCN4A 0.27, SCN5A 0.80, SCN10A 0.01, SCN11A 0.41), as are Cav1.1 (0.50) and Kv1.8 (KCNA10 0.00); and
+  `RCT_1299304` would carry three units, one for KCNK6, whose currents UniProt places "at the membranes of the
+  endolysosomal system", and one for KCNK7, "No channel activity observed in vitro as protein remains in the
+  endoplasmic reticulum". So (b) is the physiological option for what a node is, and only together with G: 37a
+  (iii) applied at the same grain. Taken without G it puts weight on pores with no central evidence, which (a) and
+  (c) do not add.
 - (c) Reaction grain everywhere, undoing the anoctamin and K_ATP splits: 53 (Nax, alpha-7 and the TRP populations
-  still apart), one method, the least
-  physiological of the three since it gives one unit to subunit sets that never share a pore.
+  still apart). One method. *What a node is:* the least physiological of the three, one node for subunit sets that
+  never share a pore. *What it weighs:* one unit per family with no multiplication by paralogue count; that is not
+  sourced as proportional to conductance either, being the interim whose stated reason is coverage, but it adds no
+  weight for a muscle or epithelial paralogue.
+- A physiological weight at any grain needs sized conductances, which 37a (vii) records as well sourced for "2 to 4
+  of 47 populations". Until then the choice is between a node that is not a pore, (a) and (c), and a weight
+  multiplied by paralogue count, (b), which G limits to the paralogues with central evidence. Which error is the
+  smaller at `VM_c` was not measured: no v5 graph exists to measure it on.
 - Under any of them 37a (vii) needs a dated note replacing "47", and the rulings draft's "52" is history.
 
 **B. The Tweety reactions** (`RCT_2744242`, `RCT_2744349`): (a) keep as chloride pores on UniProt, flagged with
@@ -365,7 +498,9 @@ sources that agree (option (a) there) needs nothing more, and option (b) needs t
 
 **G. The K2P crossings and the members with no plasma-membrane or no brain evidence** (KCNK6, KCNK7, ASIC5, Kv1.8,
 ClC-1, Nav1.4, Cav1.1 and the others of section 5, item 9): whether 37a (iii) is applied at the strict grain, which
-is what would take a muscle or epithelial pore out of a neuronal reaction's count.
+is what would take a muscle or epithelial pore out of a neuronal reaction's count, and without which option A (b)
+weighs such pores (A above); and whether the crossing pores of section 4 (the astrocytic TWIK1/TREK1 pore first) are
+joined, kept as crossings, or made populations of their own as TRPC1/4 and TRPC1/5 were.
 
 ## 10. Works relied on (for the Opus steps: licence checks and `docs/references.bib` entries)
 
@@ -373,7 +508,7 @@ Read or re-read in this pass:
 
 | Work | Identifier | Copy read |
 |---|---|---|
-| Cui Y, Giblin JP, Clapp LH, Tinker A. PNAS 2001;98:729-734 | PMID 11136227; PMC14656; doi 10.1073/pnas.011370498 | full text, PMC article page, saved `22781e01...` |
+| Cui Y, Giblin JP, Clapp LH, Tinker A. PNAS 2001;98:729-734 | PMID 11136227; PMC14656; doi 10.1073/pnas.98.2.729 (canonical, PubMed's record; PMC prints 10.1073/pnas.011370498, which redirects to it: section 5, item 11) | full text, PMC article page, saved `22781e01...` |
 | Hofmann T, Schaefer M, Schultz G, Gudermann T. PNAS 2002;99:7461-7466 | PMID 12032305; PMC124253; doi 10.1073/pnas.102596199 | full text, PMC page, saved `fcaad730...` |
 | Storch U et al. J Biol Chem 2012;287:3530-3540 | PMID 22157757; PMC3271006; doi 10.1074/jbc.M111.283218 | full text, PMC page, saved `1f215989...` |
 | Bröker-Lai J et al. EMBO J 2017;36:2770-2789 | PMID 28790178; PMC5599800; doi 10.15252/embj.201696369 | full text, PMC page, saved `54b807a0...` |
@@ -420,7 +555,7 @@ citing sources is this pass's task. No saved web page carried text addressed to 
 
 ## 12. Owed
 
-1. The owner's choice of grain (section 9, A); then a dated note on 37a (vii) and the weights of `[P 1]`, which
+1. The owner's choice of grain and of the rule inside it (section 9, A, with G); then a dated note on 37a (vii) and the weights of `[P 1]`, which
    includes the Nax edge's counted unit.
 2. Primary sources for the strict-grain rows that rest on UniProt alone or on a database's citation: Bharill et al.
    2014 (bestrophins), the Tweety papers, ANO1 with ANO2 in native tissue, the Kv members with no named partner, a
@@ -430,5 +565,5 @@ citing sources is this pass's task. No saved web page carried text addressed to 
 4. Central cell class for the populations of section 5, item 9, and for ENaC, under 37b's any-region rule (this pass
    read GTEx alone).
 5. Opus: `docs/references.bib` entries and licence rows for the works of section 10.
-6. Engineering: the 53 empty `brain_median_tpm_max` values; the ENaC duplicate; the PMCID and DOI corrections of
-   section 5, item 11 wherever the 27 November values are filed.
+6. Engineering: the 53 empty `brain_median_tpm_max` values; the ENaC duplicate; the PMCID correction of section 5,
+   item 11 wherever the 27 November value is filed (the DOI filed there needs no correction).

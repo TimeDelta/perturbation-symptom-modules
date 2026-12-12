@@ -670,7 +670,7 @@ in the graph a rise of cytosolic GABA cannot even slow uptake.
     put together, and the 2001 full text was not read (PubMed Central sends none).
   - **Conditions of the vigabatrin finding that the bullets above left out** (Wu 2001, abstract): "The leak current
     increased slowly over 4 d of treatment with 100 microm vigabatrin", the top of the range tested; "In untreated
-    cells, carrier-mediated GABA efflux did not occur spontaneously but was induced by an increase in [K(+)](o)
+    cells, carrier-mediated GABA efflux did not occur spontaneously but was induced by an increase in [K(+)]\(o)
     from 3 to as little as 6 mm"; and blocking glutamic acid decarboxylase "decreased the leak current that was
     induced by vigabatrin by 47%". So the reversal was seen after days at a high concentration in culture, and not
     at rest without the compound.
@@ -678,6 +678,16 @@ in the graph a rise of cytosolic GABA cannot even slow uptake.
   - **The gene rules, read on the pinned v2.1.1 file for this addition:** `MAR04691` is SLC6A13 or SLC6A12 or
     SLC6A11 or SLC6A1; `MAR09613` is SLC6A13 or SLC6A11 or SLC6A1 (SLC6A13 is the gene of GAT-2, SLC6A12 of the
     betaine and GABA carrier). No source read here names SLC6A12 for any of the steps.
+  - **Addition, 12 December 2026 (verification of the fix): the standing of the table's GAT-3 uptake row is
+    wrong.** "two laboratories, two conditions" reads: two papers that share two authors, two conditions. According
+    to PubMed, the authors of Kersante et al. 2013
+    ([10.1113/jphysiol.2012.246298](https://doi.org/10.1113/jphysiol.2012.246298)) are Kersante, Rowley, Pavlov,
+    Gutierrez-Mecinas, Semyanov, Reul, Walker and Linthorst, and those of Savtchenko et al. 2015
+    ([10.1038/ncomms7597](https://doi.org/10.1038/ncomms7597); the saved XML `1f8c1b8867f70933.txt` lists the same
+    five) are Savtchenko, Megalogeni, Rusakov, Walker and Pavlov. Pavlov and Walker are on both, so the two are not
+    independent laboratories. The row's two conditions stand as written: during evoked activity in vivo (Kersante et
+    al.), and in slices with GAT-1 blocked (Savtchenko et al.). The other rows are not affected: Savtchenko et al.
+    remain a second laboratory with respect to works 15 to 17.
 
 **(d) Near-equilibrium enzymes and carriers whose resting direction is not one direction.** Measured here on
 v2.1.1: 5,668 reactions are flagged reversible (item 27 gives 5,713, which is the 2.0.1 count), 2,694 of them
@@ -1092,6 +1102,12 @@ the labelled case found here: V2, with V1 if the owner wants the sign change its
   "On SLC6A1 alone, as the sources name?" is withdrawn as a description of the sources. Under "No gene is chosen
   by analogy", whether an identification by antagonist counts as a source naming the gene, and whether "GAT-2 or
   GAT-3" names either, are the owner's to rule.
+  - **Addition, 12 December 2026 (verification of the fix): the last clause of the evidence in question 3 is
+    wrong on the count and on the condition.** "GAT-3 is shown taking GABA up during evoked activity by two" reads:
+    GAT-3 is shown taking GABA up by two papers that share two authors (Pavlov, Walker): during evoked activity in
+    vivo (Kersante et al. 2013) and in slices with GAT-1 blocked (Savtchenko et al. 2015). So the uptake during
+    evoked activity rests on one paper, read as an abstract, and the two papers are not two independent
+    laboratories (addition to the table in 4.3 (c)). The rest of the question stands.
 - **5, restated. Rates.** Is R1 as restated (the spectrum on v5's strongly connected components, at equal rates
   and at sourced rate ranges) the next step, with equal rates kept until it reports? If rates are to enter, by node
   (R4) or by type (R3), the latter being the less physiological choice for feedback-loop proteins and needing its
@@ -1215,6 +1231,11 @@ graph exists, every count this record would have liked to take on it (the at-ris
   which carrier reverses under vigabatrin, by name (4.3 (c)); the Ki of tyrosine at human tyrosine hydroxylase and
   what BRENDA's phenylalanine record reports (5.4). "The at-risk negative cycles of R1" reads "the spectrum on the
   strongly connected components (R1, restated)".
+- **Addition, 12 December 2026 (verification of the fix): work 33 is not independent of work 18.** "Kersante et
+  al. 2013 is independent of it and of works 15 to 18" reads: Kersante et al. 2013 (work 33) is independent of
+  Heja's laboratory (works 31 and 32) and of works 15 to 17; it shares two authors, Pavlov and Walker, with work 18
+  (Savtchenko et al. 2015), and is not independent of it. The author lists are in the addition to the table in
+  4.3 (c). The table row of work 33 and the count of works are not changed.
 
 ## 9. Status
 
@@ -1230,3 +1251,11 @@ committed: its registration in `configs/documentation_registry.json`, which this
 dated additions by a pass on Fable 5.2; each is logged in `settle_loops_reversal_and_sign_2026-12-12.fix.progress.md`.
 The twenty non-blocking findings are not applied. The additions have not themselves been checked by a second pass.
 Still owed to Opus as before, now also for works 31 to 33 and for the quotations the additions introduce.
+
+**Addition, 12 December 2026 (verification of the fix).** The verification of the additions
+(`settle_loops_reversal_and_sign_2026-12-12.recheck.md`, Fable) found the five findings met and one fault the fix
+introduced: Kersante et al. 2013 and Savtchenko et al. 2015 were counted as two independent laboratories, and they
+share two authors. It is corrected by the three paragraphs headed "Addition, 12 December 2026 (verification of the
+fix)", in 4.3 (c), question 3 of 6.5 and section 8, by a pass on Fable 5.2 (`claude-fable-5-2`) whose log is
+`settle_loops_reversal_and_sign_2026-12-12.fix2.progress.md`. No line was edited or removed, and no quotation was
+added or changed.

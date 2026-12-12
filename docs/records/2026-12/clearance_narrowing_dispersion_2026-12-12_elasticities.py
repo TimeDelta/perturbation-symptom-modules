@@ -49,7 +49,7 @@ def elasticities(R, D_N, h=1e-5):
     return {"fu_iv": 1 - dlnE, "fu_oral": 1 + dlnF - dlnE, "clint_iv": -dlnE, "clint_oral": dlnF - dlnE}
 
 
-MODELS = (("well-stirred", None), ("dispersion D_N 0.35", 0.35), ("dispersion D_N 0.17", 0.17), ("dispersion D_N 0.12", 0.12), ("parallel-tube", 0))
+MODELS = (("well-stirred", None), ("dispersion D_N 3.03", 3.03), ("dispersion D_N 0.35", 0.35), ("dispersion D_N 0.17", 0.17), ("dispersion D_N 0.12", 0.12), ("parallel-tube", 0))
 EXTRACTIONS = (0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 0.99)
 
 if __name__ == "__main__":
@@ -80,6 +80,9 @@ if __name__ == "__main__":
                     high = mid
             cells.append(f"{(low + high) / 2:.2f}")
         print(f"| {threshold} | " + " | ".join(cells) + " |")
+    # limit check: a very large D_N reproduces the well-stirred availability, a very small one the parallel-tube
+    print("\nLimit check at R = 3: well-stirred", round(availability(3, None), 5), "D_N 1e6", round(availability(3, 1e6), 5),
+          "| parallel-tube", round(availability(3, 0), 5), "D_N 1e-4", round(availability(3, 1e-4), 5))
     # finite change: f_u doubled, oral, unbound AUC ratio, at a starting E
     print("\nUnbound oral AUC after f_u doubles, as a ratio to before\n| starting E | " + " | ".join(name for name, _ in MODELS) + " |\n|---|" + "---|" * len(MODELS))
     for E in (0.3, 0.5, 0.7, 0.9, 0.95):
