@@ -18,6 +18,13 @@ named pores that cross the table's populations are listed (section 4); option A 
 physiological one (section 9); and four small corrections (Cui 2001's DOI, a quotation of 37a (v), the "Homotetramer"
 sentence, the G protein gene count).
 
+**Corrected again on 12 December 2026 after its second checks** (`.recheck.md` and `.mech2.md`), by a second fix pass on
+claude-fable-5-2 whose log is `item37a_same_pore_populations_2026-12-12.fix2.progress.md`. The table (CSV) and its
+script were not changed. What changed: Storch et al. 2012's statement that TRPC1 forms channels with TRPC3, -6 and -7
+is added to the crossings of section 4 and to the range, whose lower end moves from 85 to 84 (sections 1, 3, 8 and
+9); the sentence of section 4 on what the count carries now says eight unruled rows; and section 11 gives Seharaseyon
+et al. 2000's own address at jbc.org.
+
 **What the list was measured on.** No v5 graph exists (`data/processed` is empty on this machine). The 56 pore
 reactions and their 260 catalyst genes are those of `item37a_pore_reactions_2026-12-06.md`: a scratch build of 6
 December 2026 from commit `4fc91c9c`, Human-GEM 2.0.1 and the Reactome release-98 exports of 4 December 2026, not a
@@ -38,7 +45,7 @@ that build. The v0.4 release was not read.
    separate populations) gives **98** as the table is built (14 on more than one reaction; 117 pore nodes), because
    the nine Nav alpha subunits, the ten Cav alpha-1 subunits, the Kv subfamilies, the four bestrophins, the four ClC
    channels and others do not co-assemble. **98 is not a count by one rule.** It rests on tie-breaks of the pass's
-   own (section 2), and on the same sources the finer grain runs from 85 or 89 (every channel-forming statement read
+   own (section 2), and on the same sources the finer grain runs from 84 or 89 (every channel-forming statement read
    joins, with or without the ruled splits) through 98 to more than 98 (ruling 1's standard, co-assembly shown in
    neurons, asked of every family). Section 3 gives each number with its rule, and where 47 and 52 may have come
    from.
@@ -109,7 +116,10 @@ choice unless a ruling is named, and none is stated by a source):
    because the rulings stand, so K_ATP and ANO1/ANO2 are counted by a stricter rule than every other family. Two more
    ruled splits are apart by ruling and not for want of a source: alpha-7 (UniProt, CHRNA7: "Can also form
    heteropentamers with CHRNB2, mainly found in basal forebrain cholinergic neurons") and TRPC1/4 against TRPC1/5
-   (UniProt, TRPC4: "Heterotetramer with TRPC1 and/or TRPC5"; Bröker-Lai et al. 2017, section 6).
+   (UniProt, TRPC4: "Heterotetramer with TRPC1 and/or TRPC5"; Bröker-Lai et al. 2017, section 6). A third is apart by
+   37a (v) against one source read: TRPC1/4 and TRPC1/5 against TRPC3/6/7 (Storch et al. 2012, recombinant: "TRPC1
+   was shown to form functional heteromeric, receptor-operated channel complexes with TRPC3, -4, -5, -6, and -7";
+   Hofmann et al. 2002 and Bröker-Lai et al. 2017 do not have it, section 6).
 3. **A named co-assembly that crosses the column's families does not join; the CSV records it as a partner or note.**
    The boundary is the family the pass kept (Reactome's reaction for the K2P channels; the Guide's subfamily for Kv;
    the single subunit for TRPV1 and TRPV3), not a reaction as such: three of the unruled crossings lie inside one
@@ -123,7 +133,7 @@ choice unless a ruling is named, and none is stated by a source):
    makes the two alternatives and not partners; Kv2 is a star on KCNB1. In these rows the unit is coarser than a
    pore.
 
-## 3. The count: 56 at the reaction grain, 85 to 98 and above at the finer one, against 47 and 52
+## 3. The count: 56 at the reaction grain, 84 to 98 and above at the finer one, against 47 and 52
 
 **Counted by the build script from the table as built:**
 
@@ -139,7 +149,7 @@ crossings of section 4; the node figures were not recounted for the rows that ar
 |---|---|---|
 | Reaction grain, the anoctamin and K_ATP splits undone | 53 | rulings 1 and 2 reopened (option A (c)) |
 | Reaction grain with the ruled splits | 56 | nothing; a mixed method (below) |
-| Every channel-forming statement read joins, across families and reactions, the ruled splits too; a chain is one population | 85 | rulings 1 and 2, the alpha-7 split and the TRPC1/4, TRPC1/5 split reopened |
+| Every channel-forming statement read joins, across families and reactions, the ruled splits too; a chain is one population | 84 | rulings 1 and 2, the alpha-7 split, the TRPC1/4, TRPC1/5 split and the split of both from TRPC3/6/7 reopened |
 | The same, the ruled splits kept | 89 | nothing reopened; the ruled families then stand on a stricter standard than the rest |
 | Strict column as built, with the seven partnerless Kv and Kir2 genes put in their subfamilies | 92 | membership by resemblance (section 2); not a sourced count |
 | Strict column as built | 98 | tie-breaks 1 to 5 |
@@ -147,12 +157,13 @@ crossings of section 4; the node figures were not recounted for the rows that ar
 
 From 98: the four crossing K2P families as one (95); TRPV1 with TRPV3 (94); Kv2, Kv3, Kv10 and Kv11 as one (91);
 Kir4.1/5.1 with Kir2 (90); GABA_A-rho with GABA_A (89); then the ruled pairs, K_ATP (88), ANO1 with ANO2 (87), alpha-7
-with the heteromeric nicotinic set (86), TRPC1/4 with TRPC1/5 (85). Counting bare "Interacts with" statements too
-would take Kv3.4 and Kv4 into the Kv set and P2X7 into P2X (82). The joined sets are connected sets, larger than any
+with the heteromeric nicotinic set (86), TRPC1/4 with TRPC1/5 (85), TRPC3/6/7 with them through TRPC1 (84; Storch et
+al. 2012, the one source read that has it). Counting bare "Interacts with" statements too would take Kv3.4 and Kv4
+into the Kv set and P2X7 into P2X (81). The joined sets are connected sets, larger than any
 pore a source names (the Kv set would hold 20 genes, against the Guide's "can only be formed within subfamilies"). The
 crossings come from a search of the saved UniProt subunit comments of all 197 pore genes for the symbol of a gene in
-another population, and from Cui 2001 and Tien 2013; a crossing stated only under an alias, or only in a paper not
-read, is not in it.
+another population, and from Cui 2001, Tien 2013 and Storch 2012; a crossing stated only under an alias, or only in
+a paper not read, is not in it.
 
 CHRNA9 (with CHRNA10 in hair cells; excluded as not brain-expressed) is still a catalyst of `RCT_629595` on the 6
 December build and is counted in neither. The carrier node of `MAR06534` (SLC26A2, SLC26A8) is not a pore population.
@@ -176,7 +187,7 @@ check both say so). Two observations, offered as such:
 
 **What follows for No. 48 of the 7 December sheet.** Option (a) there ("`[P 1]` gives the count, and 37a (vii) gets a
 dated note") is what the evidence supports: 47 and 52 are both history, and the count is 56 at the reaction grain
-and between 85 and 98, or above, at the finer one, according to the rule (the table above). Which grain and which
+and between 84 and 98, or above, at the finer one, according to the rule (the table above). Which grain and which
 rule is a decision this record cannot take, because it changes relative weights at `VM_c`: with one counted unit per
 population, the Kv reaction carries one unit at the reaction grain and thirteen in the strict column, the Nav
 reaction one or nine. The options are in section 9.
@@ -291,6 +302,7 @@ the first five cross two reactions, so by 37a (iv) each is a candidate same-pore
 | ANO1 with ANO2 | `RCT_2684901` | Tien et al. 2013: "TMEM16A coimmunoprecipitated with the more closely related homolog, TMEM16B" (recombinant) | apart by ruling 2 |
 | alpha-7 with the heteromeric set (CHRNA7 with CHRNB2) | `RCT_629595` | UniProt, CHRNA7: "Can also form heteropentamers with CHRNB2, mainly found in basal forebrain cholinergic neurons" | apart by ruling (37a (v)) |
 | TRPC1/4 with TRPC1/5 (TRPC4 with TRPC5) | `RCT_3295579` | UniProt, TRPC4: "Heterotetramer with TRPC1 and/or TRPC5"; Bröker-Lai et al. 2017 (section 6) | apart by ruling (37a (v)) |
+| TRPC1/4 and TRPC1/5 with TRPC3/6/7 (TRPC1 with TRPC3, TRPC6, TRPC7) | `RCT_3295579` | Storch et al. 2012: "TRPC1 was shown to form functional heteromeric, receptor-operated channel complexes with TRPC3, -4, -5, -6, and -7" (HEK293, electrophysiology; section 6) | apart by ruling (37a (v)); against Hofmann 2002 and Bröker-Lai 2017 (section 6) |
 
 **The exception this makes, and its reason.** 37a (iv)'s table is a table of which reactions are the same pore, and
 by the record's own sources the astrocytic TWIK1/TREK1 pore sits on `RCT_1299304` and `RCT_1296348`. The table
@@ -299,8 +311,9 @@ the pass's and no source's: joining by co-assembly makes TWIK1, TREK, TASK and T
 (KCNK1, KCNK2, KCNK3, KCNK4, KCNK9, KCNK10, KCNK18) in which no source read names most pairs in one pore (none names
 TASK with TREK or with TRESK), and the alternative that would follow the sources exactly, one population per named
 pore with a subunit shared between them, is the form the rulings chose once, for TRPC1, and have not chosen for any
-other family. So the five crossing rows are left as crossings for the owner (section 9, A and G), and the count
-carries them as the difference between 98 and 89.
+other family. So the eight unruled crossing rows are left as crossings for the owner (section 9, A and G), and the
+count carries them as the difference between 98 and 89 (the five that cross two reactions take 98 to 93; TRPV1 with
+TRPV3 and the two Kv rows take 93 to 89, section 3).
 
 No source read supports any pair of reactions as one pore beyond the same-pore rows and these crossings. Overlapping
 catalysts that are **not** one pore: KCNJ10 and KCNJ16 on `RCT_1013020` (GIRK entity; removal ruled) and
@@ -382,7 +395,7 @@ catalysts that are **not** one pore: KCNJ10 and KCNJ16 on `RCT_1013020` (GIRK en
 | Item | State after this pass |
 |---|---|
 | Full text, Cui et al. 2001 (K_ATP) | **Read** (PMC14656). HEK293 stable lines; co-immunoprecipitation in both directions with isoform-specific antisera; dominant negatives at 1:1 give "a potent suppression of current" and do not touch Kir2.1; single channels show "five distinct populations"; a dimeric Kir6.1-Kir6.2 construct with SUR2B has an intermediate conductance. Its only statement about brain is an inference in the discussion: "in brain and, in particular, smooth muscle, there seems to be significant heterogeneity in the measured single-channel conductance". Recording temperature not stated in the text read. Recombinant; human-cell line; no neuron. |
-| Full text, Seharaseyon et al. 2000 (K_ATP) | **Not read.** No PMCID. `www.jbc.org` refused the reader by its robots file (12 December 2026, 19:50 UTC); respected. A Consensus full-text read would be permitted only once an Opus check finds an open licence entry in Crossref for 10.1074/jbc.275.23.17561; not done here. Held as abstract. |
+| Full text, Seharaseyon et al. 2000 (K_ATP) | **Not read.** No PMCID. `www.jbc.org` refused the reader by its robots file (12 December 2026, 19:50 UTC; the request went to another article's address, and the paper's own is disallowed as well, section 11); respected. A Consensus full-text read would be permitted only once an Opus check finds an open licence entry in Crossref for 10.1074/jbc.275.23.17561; not done here. Held as abstract. |
 | Full text, Pountney et al. 2001 (K_ATP) | **Not read.** No PMCID; the journal is on the publisher platform that refused the two requests above, so it was not requested. Held as abstract. |
 | Full text, Bröker-Lai et al. 2017 | **Read** (PMC5599800). Knockout-controlled affinity purification with quantitative mass spectrometry on membrane fractions of mouse whole brain and hippocampus. "Thus, TRPC1/4/5 channels may form ternary assemblies (TRPC1‐C4‐C5), as well as heteromers from two distinct subunits (TRPC1‐TRPC4, TRPC1‐TRPC5, TRPC4‐TRPC5). The formation of TRPC homomeric channels cannot be excluded by the results of the MS analysis either." Native, mouse. |
 | Full text, Hofmann et al. 2002 | **Read** (PMC124253). HEK293; four approaches (cotrafficking, dominant negatives, FRET, co-immunoprecipitation). "TRPC1 has the ability to form channel complexes together with TRPC4 and TRPC5" and "All other TRPCs exclusively assemble into homo- or heterotetramers within the confines of TRPC subfamilies". Recombinant. |
@@ -430,7 +443,7 @@ laboratory. Options for the wording are in section 9.
 - **Measured in this pass:** the GTEx brain maxima for the 197 pore genes; the HPA single-nucleus values for the four
   K_ATP genes.
 - **Counted from the table, and dependent on its choices:** 56 and 98 with their node and same-pore figures. 98 holds
-  only under the tie-breaks of section 2; 53, 85, 89 and 92 are the same arithmetic under the other rules of section
+  only under the tie-breaks of section 2; 53, 84, 89 and 92 are the same arithmetic under the other rules of section
   3. None of these is a measurement of anything outside the table.
 - **Read and quoted:** every co-assembly statement in the CSV; the methods of the four full texts; TCDB's three
   family pages.
@@ -452,7 +465,7 @@ to physiology on both, so none carries that label outright; each says which part
   nodes hold subunits that never share a pore (nine Nav alpha subunits in one). *What it weighs:* one unit per
   family whatever its number of paralogues, except in the families the rulings split. A mixed method across
   families.
-- (b) The finer grain everywhere: 98 as the table is built; 89 or 85 if the named crossings join; more than 98 on
+- (b) The finer grain everywhere: 98 as the table is built; 89 or 84 if the named crossings join; more than 98 on
   ruling 1's standard (section 3). It is one method only once one of those rules is chosen and applied to the ruled
   families too. *What a node is:* closer to physiology than (a) or (c), since a node holds only subunits that a
   source names together; with the limits that a unit is a connected set and not always one pore (coarser in the
@@ -537,7 +550,13 @@ single-nucleus cluster types (SHA-256 `b24e46d4...`). No licence was verified in
 
 - `www.jbc.org/article/S0021-9258(19)83275-0/fulltext` and `www.cell.com/neuron/fulltext/0896-6273(93)90336-P`:
   refused by each site's robots file, 19:50. Respected; second routes tried: PubMed's id converter (no PMCID for
-  either) and Europe PMC (abstract only).
+  either) and Europe PMC (abstract only). **The jbc.org request went to the wrong identifier** (corrected 12 December
+  2026 after `.mech2.md`, finding 1): ...83275-0 is another article's. Seharaseyon et al. 2000's own address is
+  `www.jbc.org/article/S0021-9258(19)83278-7/fulltext`: the saved Europe PMC record for PMID 10837494 (`5f25b06a...`)
+  links `www.jbc.org/article/S0021925819832787/pdf`, and the check reports the same identifier from PubMed's record.
+  The paper's own address was not requested and is disallowed as well: jbc.org's robots file (read 21:29 UTC, saved
+  `MECH2-SAMEPORE_pages/1efefe44...`) has "User-agent: anthropic-ai" and "User-agent: ClaudeBot" each with
+  "Disallow: /", two of the agents the reader checks. So "Not read" in section 6 stands.
 - `pmc.ncbi.nlm.nih.gov/articles/PMC6634592/` (19:49) and `.../PMC6775590/` (19:51): a check that the visitor is
   human. Respected. Second routes: for PMC6775590, Europe PMC's `fullTextXML`, read; for PMC6634592, the PubMed
   connector's full-text tool ("PMC sent no full text") and Europe PMC's `fullTextXML`, which timed out at 19:53 and

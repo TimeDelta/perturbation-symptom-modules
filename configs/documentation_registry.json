@@ -6034,6 +6034,42 @@
       "recorded": "2026-12-12",
       "append_only": false,
       "what": "the working log of the second verification after its corrections of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.fix2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the second round of corrections made after the checks to docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.mech3.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the third mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.mech3.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the third mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.recheck2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the second verification after its corrections of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.recheck2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the second verification after its corrections of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/metaboliser_status_9107c_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the Fable pass P7 (decision 9.107 (c)), stopped on a fall back off Fable before any research, 12 December 2026; append_only is set when it is filed"
     }
   }
 }

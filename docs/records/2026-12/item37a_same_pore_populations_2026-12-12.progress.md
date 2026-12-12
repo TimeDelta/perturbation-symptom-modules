@@ -178,3 +178,11 @@ Model: claude-fable-5-2 (checked in the system prompt at the start). Pass folder
   1), not 91; undoing the anoctamin and K_ATP splits gives 53, not 52; UniProt coverage is 117 + 143.
 - Europe PMC fullTextXML for PMC6634592: third try 20:05 UTC, HTTP 500 again (transient). Owed another request later.
 - Pass complete as far as it goes. Owed: record section 12.
+
+## Correction, 12 December 2026 (session, Opus)
+The step 6 line above gives www.jbc.org/article/S0021-9258(19)83275-0/fulltext as the Seharaseyon 2000 (PMID
+10837494) address. That identifier is another article's; the paper's own is S0021-9258(19)83278-7, per PubMed and
+the saved Europe PMC record 5f25b06a... (which links www.jbc.org/article/S0021925819832787/pdf). The outcome is
+unchanged: jbc.org's robots file disallows the paper's own address for this reader too, so it stays "Not read".
+The record's section 11 carries the corrected address; this note closes the stale line here (verification round 2,
+non-blocking).
