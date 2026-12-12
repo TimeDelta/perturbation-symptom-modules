@@ -611,18 +611,20 @@ section 8: "was not checked"). Checked on 12 December 2026:
 - *The issue's front matter.* Volume 17, issue 1 lists 24 items; Borger et al. is at pages 80-87
   (doi 10.11234/gi1990.17.80) and the last item is a Preface, page v (doi 10.11234/gi1990.17.v), by De Lisi,
   Kanehisa and Heinrich, each listed with the affiliation "Program Committee" (`52bded21...html`,
-  `57353d83...html`). One abstract in the issue points to a page named for IBSB 2006, so the issue is read as that
-  workshop's (inferred; no page read says so in words). **The text of the Preface was not read**: J-STAGE's robots
+  `57353d83...html`). Which meeting the issue belongs to is not stated on the pages read: one abstract in it points
+  to a page named for IBSB 2006, while the society's page on GIW lists "vol.17-01 / -02" under GIW 2006
+  (`fdc497b3...html`). Both meetings are named in the volume 25 preface as sources of the series' accepted papers,
+  so the reading below does not turn on which. **The text of the Preface was not read**: J-STAGE's robots
   file disallows its PDF addresses for automated readers, and that refusal is respected. The article pages give no
   received or accepted dates ("Received: -", "Accepted: -").
-- *Other routes tried.* The society's own site (`www.jsbi.org`): its home and publications pages say nothing on
-  the series' refereeing, and three guessed addresses for the 2006 workshop answered 404. Crossref's bibliographic
+- *Other routes tried.* The society's own site (`www.jsbi.org`): its home, publications and GIW pages say nothing
+  on the series' refereeing, and three guessed addresses there answered 404. Crossref's bibliographic
   search did not return the paper among its first three results. A web search found no page describing the issue's
   review procedure. Europe PMC's record gives the publication types "Comparative Study", "Validation Study" and
   "Journal Article", which say nothing about review.
 
 Reading (mine): the publisher describes the series as peer reviewed, the series publishes "accepted papers" of the
-workshop, and the issue was put out by a programme committee. Under the standing rule a conference paper with
+two meetings, and the issue was put out by a programme committee. Under the standing rule a conference paper with
 programme-committee review is peer reviewed, so **Borger et al. 2006 is read as peer reviewed at the level of the
 series, by the publisher's description**, and is not treated as a work of undetermined review. What is not known
 is the procedure for this issue in its own words; that is in the Preface, which the owner can open at

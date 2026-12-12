@@ -603,3 +603,124 @@ state, by mass balance and the reservoir) but that the pools are inputs nothing 
 - **O-9e. The outside pools.** Keep weight 0 (ruled); record that Cl- rests on argument alone; decide with DEPL's
   questions whether the pools get a body-side input.
 
+
+---
+
+**Continuation, 12 December 2026 (pass SETTLE-FIXED-REST).** The first pass was stopped after section 3. Sections 4 to
+8 and section 0 below were written by a second pass on the same day, on Fable 5.2 (`claude-fable-5-2`, checked at its
+first step), from the first pass's log, record and saved pages. Sections 1 to 3 are as the first pass wrote them. New
+pages are in `<scratchpad>/fable_queue_1212/SETTLE-FIXED-REST_pages/`; the arithmetic of sections 4 to 6 is
+`settle_fixed_quantities_and_pools_2026-12-12_checks_rest.py` (output beside it, blocks F6 to F8). Mechanisms are
+named by target, receptor, carrier, enzyme or class; where a source names a treatment it is cited by PMID.
+
+## 4. Q8. Shared pools (departure A5)
+
+**The question.** "Each class's share of each shared pool's turnover."
+
+**What is pooled, read from the code.** With cell-class weights and the linear-response encoder, every node of type
+metabolite in Human-GEM compartment "e" is a pool node (`experiments/run_main_model.py:412`), shared by every class
+but `all_cells`; at each round the pooled classes' copies are replaced "by their mean over those classes"
+(`share_extracellular_pool`, `.mean(dim=2)`). The classes are 19: the 17 of
+`brain_expression_descriptors.CELL_CLASS_OF_CLUSTER_TYPE` plus `serotonergic_neuron` and `medial_habenula_neuron`
+(`siletti_cluster_classes.CLUSTER_IDS_OF_CLASS`). So each class's copy carries 1/19 = 5.3% of the pool, for every
+pool. On graph H (the scratch hybrid build of 8 December 2026; not a release, not v5; counted 12 December 2026) 1,686
+of 8,590 metabolite nodes are pool nodes, among them glutamate `MAM01974e`, dopamine `MAM01736e`, serotonin
+`MAM02897e`, noradrenaline `MAM02617e`, histamine `MAM02124e`, acetylcholine `MAM01260e`, adenosine `MAM01280e`,
+glutamine `MAM01975e`, lactate `MAM02403e`, glucose `MAM01965e` and K+ `MAM02200e`. A class's expression does not
+enter the mean: a class weight is a gene's expression relative to that gene's top class
+(`brain_expression_weights.py`), a measure of specificity that carries neither how many cells the class has nor how
+much membrane they put in contact with the pool.
+
+**What a share is.** A pool's settled level balances what the classes release into it against what they remove, so a
+class has two shares, one of the release and one of the clearance, and they are usually held by different classes.
+To first order the pool's fractional change is the sum over classes of each class's fractional change in release
+times its release share, minus the same for clearance (derived in the analysis's C18; restated in block F6).
+
+### 4.1 What the sources give, pool by pool
+
+**Measured.**
+
+| Pool | Release side | Clearance side | Source and copy read |
+| --- | --- | --- | --- |
+| Glutamate, forebrain | Neurons: the glutamate and glutamine cycle between neurons and astrocytes runs "close to 1:1" with oxidative glucose metabolism in rat cortex in vivo, so the pool's turnover is neuronal release returned through astrocytes | EAAT2 carries "about 95% of the total glutamate uptake activity in young adult forebrain tissue"; it is "predominantly expressed in astrocytes", with "about 10%" in hippocampal nerve terminals; EAAT1 is "selective for astrocytes"; EAAT3 is about 100 times scarcer than EAAT2. Deleting EAAT2 from astrocytes removed "∼80%" of the protein and of reconstituted uptake; deleting it from neurons left both "virtually unaffected" | Sibson et al. 1998 (abstract); Zhou and Danbolt 2013 (full text, PubMed connector); Petr et al. 2015 (abstract) |
+| Glutamate, cerebellum | not read | EAAT2 is "six times less abundant than EAAT1 in the cerebellum": the carrier changes, the class (astrocytes, with Bergmann glia in the model's `astrocyte` class) does not | Zhou and Danbolt 2013 (full text) |
+| GABA, hippocampus and cortex | not read (GABAergic neurons, by the transmitter's definition) | GAT1 is "mostly neuronal", GAT3 "selective for astrocytes"; in vivo GAT1 "is the major GABA transporter under baseline, quiescent conditions", and GAT3's part shows when GAT1 is blocked or under sustained depolarisation | Zhou and Danbolt 2013 (full text); Kersanté et al. 2013 (abstract; microdialysis within one transmitter) |
+| GABA, thalamus | not read | "GAT1 was not found in terminals. All the immunolabeling was in astrocytes together with GAT3": the neuronal share is near zero | Zhou and Danbolt 2013 (full text) |
+| Dopamine, dorsal striatum and accumbens | Dopaminergic terminals | The dopamine carrier: uptake "depends primarily on the DAT"; without it the lifetime of extracellular dopamine is 300 times longer; COMT's absence "did not influence dopamine overflow/decline in the dorsal striatum" | Morón et al. 2002; Jones et al. 1998; Yavich et al. 2007 (abstracts) |
+| Dopamine, frontal cortex | Dopaminergic terminals | The noradrenaline carrier, on another class's terminals: uptake "depends primarily on the NET"; and "half of the dopamine decline in this brain region results from COMT-mediated enzymatic degradation" | Morón et al. 2002; Yavich et al. 2007 (abstracts) |
+| Serotonin | Serotonergic terminals | The serotonin carrier for most of it: extracellular serotonin by zero net flux was 2.8, 9.4 and 18 nM in striatum and 1.4, 3.5 and 14 nM in frontal cortex with two, one and no copies of its gene. The rest is through organic cation carriers (OCT3, PMAT), which are "capable of clearing biogenic amines from extracellular fluid" and whose part grows when the serotonin carrier is reduced (OCT3 "is upregulated") | Mathews et al. 2004; Daws 2009; Baganz et al. 2008 (abstracts) |
+| K+ | every active neuron | Na+/K+-ATPase isoforms, the astrocytic α2β2 "specifically geared for controlling [K(+)]o during neuronal activity"; Kir4.1 "only during a local [K(+)]o increase"; NKCC1 none | Larsen et al. 2014 (abstract); section 3.2 for the steady state |
+
+**Class abundance.** The human brain holds about 86 billion neurons and 85 billion non-neuronal cells; in cortical
+grey matter glia outnumber neurons "by a factor of <2", in the cerebellum neurons outnumber glia "by at least 25:1",
+and the cerebellum holds 69 billion of the neurons against the cortex's 16 billion (Herculano-Houzel 2009, full text,
+citing Azevedo et al. 2009, which was not read). No source read here gives the number of cells, or the membrane
+area, of each of the model's 19 classes.
+
+**Inferred (block F6).**
+
+1. *The shares are nowhere near equal, and the dominant class differs between the two sides of one pool.* For
+   forebrain glutamate the astrocytic share of uptake is 0.81 to 0.905 (0.95 of uptake through EAAT2, of which 0.80
+   to 0.90 is astrocytic, plus the 0.05 that is not EAAT2, taken as astrocytic EAAT1: an assumption), 15 to 17 times
+   the 1/19 the mean gives it, while the release share of astrocytes is small and that of excitatory neurons near
+   one. For dopamine, serotonin, noradrenaline and histamine one class releases all of it (a share of 1 against
+   1/19), and the same class's terminals clear most of it in some regions and not in others.
+2. *The size of the error.* If the astrocytic carrier's activity halves and the astrocytic share of clearance is
+   0.9, the pool rises by 82% (exact, first-order clearance) or 45% (linearised, share-weighted); a mean over 19
+   copies, one of which moved, gives 2.6%. The analysis's test case (0.9 against 0.5, two classes) understated the
+   gap, because the model has 19 classes and not two.
+3. *The serotonin carrier's share from the gene-dose series.* If release were unchanged and clearance first order,
+   the level without the carrier (6.4 and 10 times the wild type) puts its share of clearance at 0.84 in striatum and
+   0.90 in frontal cortex. That reading is not safe: the same share predicts a rise of 1.7 to 1.8 times with one copy,
+   and 3.4 and 2.5 times were measured (errors of the wild-type values are large: 2.8 +/- 1 nM), and the dopamine
+   carrier's absence is known to change release and content as well (release down 75%, content down 95%). So the
+   0.84 to 0.90 is a lower-confidence figure, and the adaptation is A1's and C5's matter.
+4. *The shares depend on the region.* Dopamine's clearance is the dopaminergic class's own carrier in striatum and
+   the noradrenergic class's carrier plus an enzyme in frontal cortex; GABA's neuronal share is most of it in
+   hippocampus and near zero in thalamus; glutamate's carrier changes between forebrain and cerebellum. One pool node
+   per metabolite cannot hold both sets of shares, which is choice O14 (regions, decision 9.136) and not a property
+   of the weights.
+
+**Not settled by anything read here.** The cell that holds COMT in frontal cortex; the class shares for noradrenaline,
+histamine, acetylcholine, adenosine, glycine, lactate, glucose and glutamine (glutamine's direction is the reverse of
+glutamate's, astrocytes releasing and neurons taking up, by the cycle Sibson et al. measure, but no share was read);
+cell number or membrane area per model class; the dopamine carrier's heterozygote values (Jones et al. 1998 full
+text: Europe PMC answered 500 on seven tries and the PubMed connector had no full text).
+
+### 4.2 What it implies for A5
+
+*Confirmed, and sized larger than the analysis's example.* Three separate things are wrong with the equal-weight
+mean, and they have different remedies:
+
+1. **The weights.** A class's weight in a pool should be its share of the pool's turnover, which the sources put at
+   0.8 to 1 for one class and near 0 for most of the other 18. The equal mean dilutes the dominant class's change
+   about 15 to 19 times and credits a class that neither releases nor clears the metabolite with 1/19 of the pool.
+2. **One weight per class is not enough.** Release and clearance have different shares, so a class's weight depends
+   on which of the pool's edges the change arrived through. The form that carries this is the one C18 names: the
+   mean taken over fluxes (each class's `product_of` and `substrate_of` messages into the pool, each weighted by
+   that class's share of that reaction's flux) and not over the classes' settled copies.
+3. **The share is already half-present in the graph.** A reaction's class weight says which classes run it (EAAT2's
+   reaction carries a high weight in `astrocyte`). What the weight lacks is the class's size: relative expression
+   times the class's abundance, or membrane area, in the tissue. That product is a computed quantity (expression
+   from the atlas already used, abundance from a cell census), not a learned one.
+
+### 4.3 Options for the owner (Q8)
+
+- **O-8a. The weights.** (i) Keep the equal mean and state the limit. (ii) Weight each class's flux into a pool by
+  the class's share of that reaction, computed as class expression of the reaction's gene rule times class
+  abundance, normalised over the pooled classes; no learned parameter. (iii) As (ii) with sourced shares overriding
+  the computed ones where a source measures them (the rows of the table above), both recorded, in the way the
+  uniform-method rule asks where a better-sourced value exists for only a few populations: the computed share is the
+  uniform one, the sourced one sits beside it. (ii) is the closest that is uniform across pools; it needs a
+  per-class abundance, which nothing read here supplies and a further pass would have to source (the atlas's own
+  cell counts per cluster are one candidate and are sampling counts, not tissue abundances; say so if used).
+- **O-8b. Where the mean sits (O13).** On the fluxes before the bend, as C18 derives, which is also what lets
+  release and clearance carry different shares. This is an amendment: the registration says "P being the
+  extracellular pool's mean" and the analysis lists turnover weights among the additions.
+- **O-8c. Which nodes are pools.** Today every extracellular metabolite is pooled across all 19 classes (1,686
+  nodes on H). The physiology read here supports pooling for transmitters, K+ and the cycle's glutamine. Whether a
+  metabolite that only one class touches gains anything from the pool, and whether `vascular` and
+  `ependymal_choroid` share the neuropil's interstitial pool at all, were not examined; a count on v5 of pool nodes
+  with edges from one class only would say how many pools the question even concerns.
+- **O-8d. Regions.** Leave to 9.136; record there that the pool shares are one of the quantities a regional pool
+  would carry (dopamine in striatum against frontal cortex is the sourced case).
