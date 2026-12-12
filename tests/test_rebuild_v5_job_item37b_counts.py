@@ -197,12 +197,16 @@ def test_a_failed_stage_ends_the_job_before_the_counts(sandbox):
 
 
 def test_the_job_refuses_an_argument_and_says_so_in_its_failed_marker(sandbox, tmp_path):
-    """The step read a before build from the job's first argument until 9 December 2026; a registration that still
-    gives one stops at once, with the failed marker the harness never relaunches."""
+    """The step read a before build from the job's first argument until 12 December 2026; a registration that still
+    gives one stops at once, with the failed marker the harness never relaunches, and a done marker an earlier run left
+    is removed, since scripts/resume_jobs.sh reads the done marker first and would report the refused run as done."""
     (tmp_path / "before_build").mkdir()
+    (sandbox / "runs/jobs").mkdir(parents=True)
+    (sandbox / "runs/jobs/rebuild_v5.done").write_text("an earlier run\n")
     result = run_job(sandbox, str(tmp_path / "before_build"))
     assert result.returncode == 64 and "takes no argument" in result.stderr
     assert "the job takes no argument" in (sandbox / "runs/jobs/rebuild_v5.failed").read_text()
+    assert not (sandbox / "runs/jobs/rebuild_v5.done").exists(), "a refused run leaves no done marker of an earlier run"
     assert not (sandbox / "calls.log").exists() and not (sandbox / "runs/rebuild").exists()
     shutil.rmtree(sandbox / "runs")
     dry = run_job(sandbox, str(tmp_path / "before_build"), dry_run=True)

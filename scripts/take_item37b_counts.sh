@@ -2,8 +2,9 @@
 # The counts of amendment item 37b (`[P 2]` of docs/preregistration.md), taken on one build alone: for each graph
 # directory of the build, experiments/compare_expression_rebuild.py --graph, read-only on the build, with no "before"
 # build to compare it with. scripts/rebuild_v5_job.sh calls it once its last stage has ended, on the graphs the job
-# built. Written 7 December 2026 to compare a build of main from before 37b with the job's stage-1 graphs, it was
-# reworked on 9 December 2026, before it reached main, to count one build.
+# built. Written 7 December 2026 to compare a build of main from before 37b with the job's stage-1 graphs, and on main
+# in that form from 9 to 12 December 2026, it was reworked to count one build after the owner's ruling of
+# 9 December 2026 ("Count on v5 only"; decision 9.171 (3)); the rework landed on 12 December 2026.
 #
 # Usage, from any directory (the paths are resolved before the script moves to the repository root):
 #   bash scripts/take_item37b_counts.sh BUILD_DIR OUTPUT_DIRECTORY [GRAPH...]

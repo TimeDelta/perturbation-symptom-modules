@@ -47,8 +47,10 @@
 # runs/rebuild/v5/counts_37b.log, and writes the marker runs/rebuild/v5/counts_37b.done once every graph is counted.
 # It does not run once that marker exists; delete the marker to take the counts again. The step was written on
 # 7 December 2026 to compare a build of main from before 37b with this job's stage-1 graphs, right after stage 1 and
-# before stage 3 deleted them (the owner, 7 December 2026: "option a"), and was reworked on 9 December 2026, before it
-# reached main, to count the final graphs alone, and the job has taken no argument since.
+# before stage 3 deleted them (the owner, 7 December 2026: "option a"), and was on main in that form, reading the before
+# build from the job's first argument, from 9 to 12 December 2026. It was reworked to count the final graphs alone after
+# the owner's ruling of 9 December 2026 ("Count on v5 only"; decision 9.171 (3)); the rework landed on 12 December 2026,
+# and the job has taken no argument since.
 #
 # Why a failure does not stop the job. The counts disclose what the final graphs hold, for the owner to read; nothing
 # waits on them (item 37b: "the code is committable before them"), and no registered rule makes them a gate of the
@@ -133,7 +135,7 @@
 #     runs/jobs/rebuild_v5.done runs/jobs/rebuild_v5.failed \
 #     "v5 rebuild: graphs, brenda, delete, graphs, descriptors, fine, item 37b counts"
 # The job refuses an argument and writes its failed marker saying so, so that a registration with an argument (such as
-# the before build the count step read before 9 December 2026) stops at once and is not relaunched at every check-in.
+# the before build the count step read until 12 December 2026) stops at once and is not relaunched at every check-in.
 # The session that registers it enables the check-in routines bound to itself (docs/job_harness.md). Commit the code it
 # runs before starting it, and never edit this script, scripts/take_item37b_counts.sh or scripts/rebuild_data_layer.sh
 # while it runs (CLAUDE.md, Jobs).
@@ -148,11 +150,13 @@ failed_marker="runs/jobs/rebuild_v5.failed"
 processed="data/processed"
 
 # The job takes no argument (header, "The counts of item 37b" and the registration): one is refused, and outside a dry
-# run the failed marker says why, so that the harness does not relaunch the job at every check-in
+# run a done marker an earlier run left is removed and the failed marker says why, so that the harness does not
+# relaunch the job at every check-in
 if [ "$#" -gt 0 ]; then
   echo "FAILED   scripts/rebuild_v5_job.sh takes no argument (given: $*); register it as \"bash scripts/rebuild_v5_job.sh\"" >&2
   if [ "$dry_run" != "1" ]; then
     mkdir -p runs/jobs
+    rm -f "$done_marker"
     printf 'refused at %s: the job takes no argument (given: %s); nothing was run\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" > "$failed_marker"
   fi
   exit 64

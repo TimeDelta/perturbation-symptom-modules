@@ -30,13 +30,15 @@ owner once the rebuild has run". This script takes those counts from the build b
 The lists are given in full beside the counts, sorted, so the owner can read which genes, pores, catalysts and drugs
 moved.
 
-**One build alone (--graph, added 9 December 2026 for scripts/take_item37b_counts.sh).** The same quantities read on one
-graph directory, with no build to compare it with (single_build_counts): the gene nodes by their brain_expressed value
-(expressed, not expressed, unknown, by the rule above), with the unknown ones listed; the pores and the catalysts the
-graph holds, with the edges into VM_c by source type, the catalysts by node type and by their gene's value, read through
-their own gene_symbol as above; and each drug's mechanism targets at a brain site against a plasma site, by the same site
-rule, each target with its gene's value, so that a plasma site held by a gene whose expression is unknown is told from
-one held by a gene that is not expressed. Both sites' (drug, target) pairs are listed in full.
+**One build alone (--graph, added 9 December 2026 for scripts/take_item37b_counts.sh, which takes item 37b's `[P 2]`
+counts this way, as the owner ruled on 9 December 2026: "Count on v5 only" (decision 9.171 (3)); the two-build
+comparison above is kept, and only its tests call it).** The same quantities read on one graph directory, with no build
+to compare it with (single_build_counts): the gene nodes by their brain_expressed value (expressed, not expressed,
+unknown, by the rule above), with the unknown ones listed; the pores and the catalysts the graph holds, with the edges
+into VM_c by source type, the catalysts by node type and by their gene's value, read through their own gene_symbol as
+above; and each drug's mechanism targets at a brain site against a plasma site, by the same site rule, each target with
+its gene's value, so that a plasma site held by a gene whose expression is unknown is told from one held by a gene that
+is not expressed. Both sites' (drug, target) pairs are listed in full.
 
 Usage:
   PYTHONPATH=. python experiments/compare_expression_rebuild.py --before <graph directory> --after <graph directory> \\
