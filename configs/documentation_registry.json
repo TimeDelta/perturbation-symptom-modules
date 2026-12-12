@@ -5752,6 +5752,24 @@
       "recorded": "2026-12-12",
       "append_only": false,
       "what": "the working log of the verification of the second correction to docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the Fable pass DISP, 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the report of the Fable queue's pass P1-SAMEPORE, 12 December 2026, in progress; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12_inventory.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the inventory behind docs/records/2026-12/method_comparison_half_widths_2026-12-12.md; append_only is set when it is filed"
     }
   }
 }
