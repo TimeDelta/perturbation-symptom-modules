@@ -3627,7 +3627,7 @@
       "class": "record",
       "recorded": "2026-12-08",
       "append_only": true,
-      "what": "the Fable queue's pass P5 (exploration item 24, amendment item 37k): the clearing enzymes of the 222 study medications beyond the FDA pharmacogenetic table, with the poor-metaboliser subgroup symptoms and questions for the owner; rounds 1 to 7 on Fable, 8 to 13 on Opus 5.5 under the owner's waiver; stopped in round 13, sections 0, 11 and 12 unwritten and section 9 cut off; no check"
+      "what": "the Fable queue's pass P5 (exploration item 24, amendment item 37k): the clearing enzymes of the 222 study medications beyond the FDA pharmacogenetic table, with the poor-metaboliser subgroup symptoms and questions for the owner; rounds 1 to 7 on Fable, 8 to 13 on Opus 5.5 under the owner's waiver; stopped in round 13, sections 0, 11 and 12 unwritten and section 9 cut off; continued in rounds 14 and 15 on Fable 5.2 on 12 December 2026, which wrote sections 0, 9, 11 and 12 in a dated addition, checked"
     },
     "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.progress.md": {
       "class": "record",
@@ -4930,6 +4930,432 @@
       "recorded": "2026-12-02",
       "append_only": true,
       "what": "the filing note of the folder beside docs/records/2026-12/r_rules_37i_family_gates_2026-12-02.md: which files of the [R 6] family-gates pass were written on Fable and which on Opus 4.8 after its fallbacks (classification_130.csv, classification_130_by_drug.csv, family_tabulation.txt)"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md after its check"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass N59 (sheet No. 59, decision 9.97): whether a source names a G beta gamma dimer acting on adenylyl cyclase 3, from the 1991 type III test and the reviews that cite it, with options for the ADCY3 rows and questions for the owner; checked"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references) of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md, on Opus"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md, after its corrections, on Opus"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent verification of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md after its check"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass N62 (sheet No. 62, decision 9.97): what Jiang et al. 2013 show about G beta gamma and adenylyl cyclase 7, proposing no edge, with questions for the owner; checked"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references) of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md, on Opus"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md, after its corrections, on Opus"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent verification of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.check1212.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of rounds 14 and 15 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md, 12 December 2026"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.check1212.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the check of rounds 14 and 15 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.fix1212.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made to rounds 14 and 15 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md after its check"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references) of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md, on Opus"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.recheck1212.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification of rounds 14 and 15 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md after their corrections"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.recheck1212.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of rounds 14 and 15 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.restructure.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the step that kept the committed text of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md as written and moved rounds 14 and 15 into a dated addition"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md after its check"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.fix2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second round of corrections made to docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass DEPL (amendment item 37a): whether a substrate-depleting edge on extracellular sodium is physiological, proposing that NEURON_MAM02519e is held fixed, with its reach and limits and questions for the owner; checked"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references) of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md, on Opus"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md, after its corrections, on Opus"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent verification of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.recheck2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second verification of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md after its further corrections"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.recheck2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second verification of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md after its check"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass R9151-ROWS (exploration item 21, decision 9.151): the corrections rows for Human-GEM reactions MAR07634, MAR09886 and MAR09873, with their sources and questions for the owner; checked"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references) of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md, on Opus"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md, after its corrections, on Opus"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent verification of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/nax_edge_physiology_2026-12-12.md after its check"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.fix2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second round of corrections made to docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass NAX (amendment item 37a (v)): the physiology of the Nax channel's edges, which cells carry it, what gates it and how glia pass its signal on, with questions for the owner; checked"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references) of docs/records/2026-12/nax_edge_physiology_2026-12-12.md, on Opus"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check of docs/records/2026-12/nax_edge_physiology_2026-12-12.md, after its corrections, on Opus"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent verification of docs/records/2026-12/nax_edge_physiology_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/nax_edge_physiology_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.recheck2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second verification of docs/records/2026-12/nax_edge_physiology_2026-12-12.md after its further corrections"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.recheck2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second verification of docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.trace.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the check of the trace of docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.trace.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the trace of each claim of docs/records/2026-12/nax_edge_physiology_2026-12-12.md to the source it rests on"
     }
   }
 }
