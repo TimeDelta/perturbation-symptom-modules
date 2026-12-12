@@ -735,9 +735,9 @@
   },
   "9.155": {
    "class": "session",
-   "reason": "ruled 7 December 2026: (15)'s atlas-derived classes scaled by HPA's own method, HPA's per-cluster file a build input, the per-type pin moved to version 26.0's listed file; the scaling change, the pins and the licence row are owed to a build; the five pituitary lineages' HPA table is still unpinned",
-   "row_sha256": "a546443b5020b9d81748c3c419a1cf3dee7ddf999e6af118230a12fc96e93362",
-   "checked": "2026-12-08"
+   "reason": "ruled 7 December 2026: (15)'s atlas-derived classes scaled by HPA's own method, HPA's per-cluster file a build input, the per-type pin moved to version 26.0's listed file; the scaling and the per-cluster pin built on main since 12 December 2026; the per-type pin's move not built, hpa_type_reads refusing 26.0's Purkinje type; the five pituitary lineages' HPA table is still unpinned",
+   "row_sha256": "cb3c85cddb398e2181f67fc944106914c151ad8822b337ebd71cd44efd1475b2",
+   "checked": "2026-12-12"
   },
   "9.156": {
    "class": "owner",
@@ -825,8 +825,8 @@
   },
   "9.171": {
    "class": "session",
-   "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, on by default since 11 December 2026, 9.172); (3) built 12 December 2026 (the 37b count step counts the v5 graphs alone); (4) in part: the 37a branch on main since 12 December 2026; owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation, (4) the 37b, HPA-scaling and brain-flag branches landed; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
-   "row_sha256": "6cdb7493f349b501f61a3d8df67f4b1193153a87c1168d75dce46b47acc76877",
+   "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, on by default since 11 December 2026, 9.172); (3) built 12 December 2026 (the 37b count step counts the v5 graphs alone); (4) in part: the 37a and HPA-scaling branches on main since 12 December 2026; owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation, (4) the 37b and brain-flag branches landed; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
+   "row_sha256": "66666addde7a64dc61c26ecd6ca47f147fd9db84a8844d08aa80d22a074c4147",
    "checked": "2026-12-12"
   },
   "9.172": {
