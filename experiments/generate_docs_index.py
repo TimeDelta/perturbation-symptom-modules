@@ -174,7 +174,7 @@ TOPICS = (
                                     "docs/steady_state_readout_alternatives.md", "docs/relation_timescale_ordering_*.md",
                                     "docs/fixed_point_against_pharmacological_steady_state.md", "docs/deflation_multistart_*.md",
                                     "docs/exposure_ramp_pilot_*.md", "docs/root_finder_*.md",
-                                    "docs/settle_point_as_*.md", "docs/settle_integrators_*.md", "docs/settle_loops_*.md", "docs/settle_products_*.md", "docs/non_sum_aggregators_*.md", "docs/grouped_learned_parameters_*.md", "docs/set_and_graph_readouts_literature_*.md",
+                                    "docs/settle_point_as_*.md", "docs/settle_integrators_*.md", "docs/settle_loops_*.md", "docs/settle_products_*.md", "docs/settle_fixed_*.md", "docs/non_sum_aggregators_*.md", "docs/grouped_learned_parameters_*.md", "docs/set_and_graph_readouts_literature_*.md",
                                     "docs/measurement_error_*.md", "docs/seqout_gse100472_*.md")),
 )
 OTHER_TOPIC = "Other documents"

@@ -193,3 +193,16 @@ state, A2) of section 4 of `settle_point_as_decided_2026-12-08.md`.
    against the saved copy as it was written and corrected seven (dash and minus characters, a formula set out of
    quotation marks, a table cell paraphrased rather than quoted, one inference marked as one). Next: section 6
    (options and owner questions), 7 (found on the way), 8 (works relied on), then a mechanical quotation check.
+23. Record finished: sections 6 (options L1 to L4, R1 to R6, V1 to V5, S1 to S5; ten owner questions), 7 (seven
+   things found on the way), 8 (30 works relied on, with identifiers and the copy read), 9 (status).
+   `check_quotations.py` (beside the record) found every quotation of 20 characters or more in a saved page or a
+   repository file except the sentence quoted from this pass's own brief; on the way it caught the Wu 2001
+   quotation carrying the PubMed connector's symbols, which was changed to Europe PMC's rendering, the copy saved.
+   The avoided word occurs only inside two file names. The pass folder holds 44 saved pages, each with a `.json`
+   of address, time and SHA-256. Edited nothing outside the record, this log, the folder beside them and the pass
+   folder; no commit.
+   **Finished, 12 December 2026.** Owed next (not this pass): Opus bib entries and licences for section 8;
+   registration of the record in `configs/documentation_registry.json` before any commit; a check pass.
+24. Correction to step 23: the pass folder holds 42 saved pages (84 files with their `.json`), not 44. Noted also:
+   the session's snapshot commits (`436cf068`, `3139d1aa`) carried this record's files while the pass ran; the
+   pass itself made no commit, and the code and decisions it read were at `551e61aa`, as the record's header says.

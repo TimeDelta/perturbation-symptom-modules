@@ -97,7 +97,7 @@ are that seven sources were read through Consensus only and its relation counts 
 27 October 2026 that the record is "not evidence", so nothing here rests on it and the rates quoted in section 3 were
 read again from their sources.
 
-**Literature.** 34 Europe PMC records and 7 full texts, listed in section 8. Routes: Europe PMC's REST service
+**Literature.** 30 works are relied on, 24 from their abstracts and 6 from their full texts, listed in section 8. Routes: Europe PMC's REST service
 through `experiments/read_public_page.py` at one request a second; where its full-text service answered 500 twice
 (PMC2796343, PMC4912430, PMC6762542) and 502 (PMC1214416), the PubMed connector's full-text tool, a permitted route
 (`CLAUDE.md`), was the second source tried, and it returned the first two; for PMC6762542 PubMed Central sends no
@@ -364,8 +364,8 @@ The membrane itself is the third: the repository's `membrane_potential.py` state
 
 **Not settled.** No source read shows a bistable biochemical switch in human brain being thrown, or held, by a
 study medication at a therapeutic exposure. The two measured switches are an oocyte's and a reconstituted enzyme's.
-So "which systems are bistable at the labels' exposures" has no sourced member beyond the membrane, which the claim
-excludes. What can be said without a source is structural (result 2): a switch needs a positive loop with gain
+So the question of which systems are bistable at the labels' exposures has no sourced member beyond the membrane,
+which the claim excludes. What can be said without a source is structural (result 2): a switch needs a positive loop with gain
 above 1 at some state, its folds do not move with the rates, and decision 9.81's owed count of positive-feedback
 cycles on v5 is the list of candidates.
 
@@ -448,8 +448,9 @@ at the registered rest. Flagged irreversible in v2.1.1 (measured here). Not repe
 `MAR09613` (with chloride; three genes), both with bounds [0, 1000], so neither gets a `product_opposes` edge:
 in the graph a rise of cytosolic GABA cannot even slow uptake.
 
-- Measured, one laboratory: "Inhibition of GABA transaminase with the anticonvulsant γ-vinyl GABA (vigabatrin;
-  0.05–100 μm) resulted in a large leak current that was blocked by bicuculline", which "occurred in the absence of
+- Measured, one laboratory: "Inhibition of GABA transaminase with the anticonvulsant gamma-vinyl GABA (vigabatrin;
+  0.05-100 microm) resulted in a large leak current that was blocked by bicuculline" (Europe PMC's rendering of
+  the symbols; the concentrations are micromolar), which "occurred in the absence of
   extracellular calcium and was blocked by the GABA transporter antagonist SKF-89976a"; "the GABA transporter
   normally operates near its equilibrium and can be easily induced to reverse by an increase in cytosolic [GABA] or
   mild depolarization" (Wu, Wang and Richerson 2001, abstract; cultured rat hippocampal neurons). The same
@@ -654,3 +655,224 @@ different affinity. The pH gate is the registered exception the analysis already
   laboratories put near equilibrium at rest; 5.4 sits near its turning point by design, if Reed et al.'s account is
   right.
 
+## 6. Options for the owner
+
+Nothing here is ruled. Each option says what it would need and what it would leave. Where an option is called
+closest to physiology, that is this pass's reading of the sources of sections 2 to 5, offered under the modelling rule that the closest version is
+used unless a justification is stated; none of the options adds a learned parameter, and where an option needs a
+constant it is a sourced one, as the owner's rulings of 9 December 2026 ask (9.167, 9.168, 9.170).
+
+### 6.1 Complete losses (Q2, A1)
+
+- **L1. Keep the additive input and disclose.** A complete loss then reads as -C, each reaction's own control
+  coefficient, between about 0 and 1. It reorders knockouts, most for sole consumers and near-equilibrium steps.
+- **L2. A clamp for a complete loss.** A reaction whose gene rule leaves it no catalyst (one gene, or a complex
+  with a member lost) is held at -1 instead of being pushed by -1; an isozyme rule stays a partial loss. The rule
+  is read from the gene rule, so nothing is learned. It makes the lost reaction exact and leaves the curvature of
+  partial losses. It changes item 42 (1)'s additive input, so it is an amendment (the analysis lists it among the
+  additions that are "not open").
+- **L3. The product law at reaction nodes** (9.168's first row: rate = catalyst factor times substrate factors).
+  Exact at a complete loss and right in curvature for a partial one. It needs each `substrate_of` edge's slope,
+  which 9.167's plan sources from K and S0; where S0 is not sourced the factor can stay linear and the complete
+  loss is still exact. An amendment of 37f (1) and item 42 (1).
+- **L4, with either L2 or L3: decide the pools.** A pool whose only consumer is lost has no steady state unless a
+  sink outside the graph exists (ABAT's mitochondrial GABA is a labelled case). This is 9.167 (2)'s owed question
+  of which pools have every sink in the graph.
+
+Closest to physiology on what was read: L3 with L4. The smallest change that makes a complete loss exact: L2.
+
+### 6.2 Rates (Q21, C1 to C3)
+
+- **R1. Measure before choosing** (engineering, on the v5 graph when it exists): list every negative cycle of
+  three or more nodes with its loop-gain product at the sourced or initial gains, against sec(pi/n)^n; and take
+  9.81's owed count of positive cycles with their gains against 1. If no cycle passes its bound, C1 is empty at the
+  start of training and the remaining risk is fitted gains crossing a bound, which a report at training time can
+  watch.
+- **R2. Keep equal rates and narrow the disclosure**: rates can change only an oscillatory verdict, on negative
+  loops of three or more nodes; folds and switches are judged the same at any rates; for a ring, equal rates
+  over-call oscillation.
+- **R3. Rates by relation type, in the stability test only.** Orders of magnitude from the sources of 3.2 and the
+  repository's timescale record (transcript nodes hours, protein abundance days, binding and most metabolic steps
+  seconds to minutes). Specified by type, nothing learned, and no steady state moves. It would amend item 40 (4)'s
+  criterion, which the owner confirmed at equal rates (9.153). Its weakness is stated in the repository already:
+  a metabolite is not one rate class.
+- **R4. Rates by node from measured half-lives** (the mRNA and protein datasets of 3.2 are genome-scale). Closest
+  to physiology; a data-layer addition with licences to verify, a species and cell-type gap (mouse stem cells,
+  fibroblasts, mouse brain), and the uniform-method rule to respect (one dataset per quantity across the nodes
+  compared).
+- **R5. Labels whose physiology is an oscillation's property** (clock genes; pulsatile glucocorticoid states):
+  disclose them as outside the steady-state claim, or mark them in the label table so a reading of the results can
+  set them apart.
+- **R6. The solver's reading (O9)**: say that an oscillation is flagged only where the continuous-time test
+  fails, so that a cycle of the plain iteration on a two-node loop is never read as the system's.
+
+Order suggested by cost and by what is known: R1 first; R2 and R6 are wording and engineering; R3 or R4 only if R1
+finds loops near their bounds.
+
+### 6.3 Reversal (Q6, A3)
+
+- **V1. Keep the floor at every node, read "backwards" as a negative deviation, and build each true sign change
+  as a second one-way reaction** (9.127's pattern), case by sourced case. The new sourced case is GABA efflux
+  through GAT-1. Costs 9.127 already names: a reverse reaction that is always available makes a conditional state
+  permanent, so it needs its condition (here, cytosolic GABA as its substrate); and a reaction whose resting flux
+  is near zero has no fractional unit (4.2).
+- **V2. Correct the GABA uptake reactions' flag** (`MAR04691`, `MAR09613`) through
+  `configs/human_gem_corrections.csv`, on the sources of 4.3 (c), so that `product_opposes` lets cytosolic GABA
+  slow uptake. This gives the negative-deviation half and not the sign change. The sources name GAT-1; the gene
+  rules also hold SLC6A11, which no source read names for reversal.
+- **V3. Take the floor off reaction nodes flagged reversible** (keep it on pools, activities and one-way fluxes,
+  the quantities "activity not being able to fall below zero" describes). An amendment of 37f (2)'s "for every
+  node". It needs the resting direction (V5) and a unit for steps with little net flux at rest, and it meets
+  slopes far above 1 at near-equilibrium steps (4.2), which bears on open choice O3.
+- **V4. Treat a near-equilibrium step as an equilibrium** (its substrate-to-product ratio held) instead of a flux
+  node: the "reversible law" 9.168 lists among its Fable questions. It needs a free energy or an equilibrium
+  constant with resting concentrations per reaction; none is in the repository. The largest change.
+- **V5. Resting directions from a flux or thermodynamic source**, per cell class where they differ (decision
+  4.10's open item). Independent of the floor, a precondition of V3 and V4, and research: which reversible
+  reactions on routes to labelled nodes run against Human-GEM's nominal direction.
+
+Closest to physiology on what was read: V5, then V4 for the near-equilibrium steps it finds. Cheapest that covers
+the labelled case found here: V2, with V1 if the owner wants the sign change itself.
+
+### 6.4 Sign changes with state (Q5, A2)
+
+- **S1. Disclose A2 with the instances of section 5.**
+- **S2. Partial agonists: compute receptor activation inside the loop** from the endogenous ligand's state and
+  the compound's occupancy competing at one site, with the compound's efficacy sourced (9.168's shared-denominator
+  row; it also answers the analysis's N5, occupancy fixed before the loop). Efficacy depends on the assay's
+  receptor reserve (25 to 90 per cent for one compound), so the uniform-method rule applies: one assay system
+  across the compounds compared, or the difference recorded as method-dependent.
+- **S3. `VM_c`: the conductance law as the node's operator** (9.168's row, 9.170's first case), under which a
+  conductance's sign follows the state; or keep 9.112's fixed-sign edges and disclose the chloride margin (11.3 mV
+  on the registered constants) with SLC12A5 as the labelled case it bears on.
+- **S4. Substrate inhibition: an `inhibits` edge from a substrate to its own reaction, where a source names that
+  enzyme** (tyrosine at tyrosine hydroxylase has three sources here), with a sourced Ki, combined with the
+  `substrate_of` edge as a product (exact) or a sum (approximate). Owed first: whether a Ki for the human enzyme
+  is sourced.
+- **S5. Nothing for the IP3 receptor and the prefrontal inverted-U** until each has a second source and, for the
+  second, a mechanism.
+
+### 6.5 Questions for the owner
+
+1. **Complete losses.** L1, L2 or L3? And is the pool question (L4) to be settled with it or apart?
+2. **"Backwards".** Does item 27 mean a negative deviation (then the floor of 37f (2) stands and V1 builds sign
+   changes case by case), or a sign change of the net flux at the node (then V3 or V4)? Physiology has both; the
+   sign change is confined to near-equilibrium steps.
+3. **The GABA transporter.** Correct the irreversibility flag (V2)? Build the efflux as a second reaction (V1), on
+   one laboratory's cultures plus a second laboratory's agreement that the carrier is near equilibrium at rest? On
+   SLC6A1 alone, as the sources name?
+4. **Resting directions.** Should a Fable pass be queued for V5 (which reversible reactions on routes to labelled
+   nodes run against the nominal direction, and where cell classes differ)?
+5. **Rates.** Is R1 (measure the at-risk loops on v5) the next step, with equal rates kept until it reports? If
+   rates are to enter, by relation type (R3) or by node (R4)?
+6. **Oscillation labels.** Should labels whose physiology is a period, a phase or pulsatility be disclosed as
+   outside the claim, or marked (R5)?
+7. **Partial agonists.** Is S2 wanted, and if so which efficacy assay is the uniform one?
+8. **Chloride.** S3's operator, or the fixed sign with the margin disclosed?
+9. **Substrate inhibition.** Should the inhibiting edge at tyrosine hydroxylase be curated (S4), and others where
+   a source names the enzyme?
+10. **Tryptophan and the currency rule** (section 7.1): should tryptophan, and other transmitter precursors, be
+    protected from the degree rule as the transmitters are?
+
+## 7. Found on the way (recorded, not fixed; this pass edits nothing but its own files)
+
+1. **Cytosolic tryptophan sits exactly on the currency rule's degree cutoff in Human-GEM v2.1.1.** Reproducing
+   `tag_currency_metabolites` on Human-GEM alone, the 0.995 quantile of the number of reactions per metabolite is
+   143, and `MAM03089c` (tryptophan, cytosol) takes part in exactly 143, so the degree rule tags it; arginine and
+   L-carnitine are tagged the same way. A currency node sends nothing, so the tryptophan hydroxylase reactions
+   `MAR02119` and `MAR04537` would then have no substrate that reaches them, and serotonin synthesis would not see
+   tryptophan. Tryptophan is not in `NEVER_CURRENCY_NAMES`. This is not a statement about v5: the real build takes
+   the degree on the joined graph, and in release v0.4's `graph_full` (history; Human-GEM 2.0.1 with other layers)
+   `MAM03089c` had degree 162 and was not tagged. It has to be read on the v5 build's `is_currency` column. Tyrosine
+   (133) and phenylalanine (134) are below the cutoff here.
+2. **A partial agonist enters at a fixed +0.5** (`ACTION_TYPE_SIGN`); section 5.1 gives the sourced cases where
+   its net effect on receptor activation is negative.
+3. **The mitochondrial creatine kinase reaction `MAR08427`** has its nominal direction towards ATP, the reverse of
+   the direction Wallimann et al. 2011 give that isoform (4.3 (d)).
+4. **Counts that differ between places in the repository** for the mirror pairs of item 27: "15,851 such pairs" in
+   `docs/preregistration.md` item 27, "15,867 such pairs" in the comments of `linear_response_encoder.py` and
+   `build_physiology_graph.py`, and 15,853 mirror edges in decision 9.53. They may count different builds; no
+   place says which.
+5. **Item 27's "5,713 reversible Human-GEM reactions"** is the 2.0.1 count; the pinned v2.1.1 file has 5,668.
+6. **The Human-GEM pin.** The brief for this pass speaks of "the pinned v2.1.1 files the code names"; on `main`
+   and on this worktree the code still names v2.0.1, and v2.1.1 is pinned on the held branch `humangem-v211-ready`.
+7. **Two statements of the analysis this pass would word differently.** A2's "cannot be represented" holds for
+   one edge, not for two opposing edges between the same nodes (5.4). C1's "misclassifies in both directions"
+   holds, but for a ring only one direction is possible (3.1).
+
+## 8. Works relied on (for the Opus steps: `docs/references.bib` entries and licences)
+
+No licence was verified and no bib entry was built in this pass. "EPMC record" is the Europe PMC REST search
+record holding the abstract, saved in the pass folder under the file name given; "EPMC XML" is Europe PMC's
+full-text XML; "PubMed connector" is the connector's full-text tool, whose copies are PubMed Central author
+manuscripts where marked, so a quotation from them is to be checked against the version of record before it is
+quoted elsewhere. All are journal articles; reviews are marked.
+
+| # | Work | PMID; PMCID; DOI | Copy read (file in the pass folder) | Used in |
+| --- | --- | --- | --- | --- |
+| 1 | Kacser and Burns 1981, Genetics 97:639-666 | 7297851; PMC1214416; 10.1093/genetics/97.3-4.639 | abstract, EPMC record `ef7188ee4c8e2ca5.txt` (full text: EPMC answered 502) | 2.2, 2.3 |
+| 2 | Small and Kacser 1993, Eur J Biochem 213:613-624 | 8477732; none; 10.1111/j.1432-1033.1993.tb17801.x | abstract, `00bbd3af4ec55512.txt` | 2.2 |
+| 3 | Small and Kacser 1993, Eur J Biochem 213:625-640 | 8477733; none; 10.1111/j.1432-1033.1993.tb17802.x | abstract, same file | 2.2 |
+| 4 | Park et al. 2016, Nat Chem Biol 12:482-489 | 27159581; PMC4912430; 10.1038/nchembio.2077 | full text, PubMed connector (author manuscript), `pubmed_fulltext_PMC4912430_park_2016.json.txt`; abstract `833c59634d531b48.txt` | 2.2, 4.2 |
+| 5 | Fernstrom and Fernstrom 2007, J Nutr 137:1539S-1547S (review, in a supplement) | 17513421; none; 10.1093/jn/137.6.1539s | abstract, `585b728aa2c68b4a.txt` | 2.2, 5.4 |
+| 6 | Novak and Tyson 2008, Nat Rev Mol Cell Biol 9:981-991 (review) | 18971947; PMC2796343; 10.1038/nrm2530 | full text, PubMed connector (author manuscript), `pubmed_fulltext_PMC2796343_novak_tyson_2008.json.txt`; abstract `f4f15279c832f0e2.txt` | 3.1, 3.2, 3.3 |
+| 7 | Sharova et al. 2009, DNA Res 16:45-58 | 19001483; PMC2644350; 10.1093/dnares/dsn030 | abstract, `3e3d3c35b6ff6ced.txt` (EPMC XML saved as `3a64cb1cea1bd71c.txt`, not mined) | 3.2 |
+| 8 | Fornasiero et al. 2018, Nat Commun 9:4230 | 30315172; PMC6185916; 10.1038/s41467-018-06519-0 | full text, EPMC XML `9706a1ae55a0e3c1.txt` | 3.2 |
+| 9 | Schwanhausser et al. 2011, Nature 473:337-342 (a corrigendum exists, PMID 23407496, not read) | 21593866; none; 10.1038/nature10098 | abstract, `4a1372a314e7efd5.txt` | 3.2 |
+| 10 | Walker, Terry and Lightman 2010, Proc Biol Sci 277:1627-1633 | 20129987; PMC2871854; 10.1098/rspb.2009.2148 | full text, EPMC XML `ae32b4ca08627b2d.txt` | 3.2, 3.3 |
+| 11 | Takahashi 2017, Nat Rev Genet 18:164-179 (review) | 27990019; PMC5501165; 10.1038/nrg.2016.150 | abstract, `2e4d9ebc17d381bb.txt` | 3.3 |
+| 12 | Li et al. 2012, PLoS One 7:e33292 | 22428012; PMC3299767; 10.1371/journal.pone.0033292 | abstract, `af14746086b3382e.txt` | 3.3 |
+| 13 | Ferrell 2002, Curr Opin Cell Biol 14:140-148 (review) | 11891111; none; 10.1016/s0955-0674(02)00314-9 | abstract, `c93a8f7d5432f2be.txt` | 3.4 |
+| 14 | Urakubo et al. 2014, Biophys J 106:1414-1420 | 24655517; PMC3985500; 10.1016/j.bpj.2014.01.026 | abstract, `96e577a5a9103039.txt` | 3.4 |
+| 15 | Wu, Wang and Richerson 2001, J Neurosci 21:2630-2639 | 11306616; PMC6762542; 10.1523/jneurosci.21-08-02630.2001 | abstract, `5cd5fff40c285407.txt` (PubMed Central sends no full text) | 4.3, 5.3 |
+| 16 | Wu et al. 2007, Neuron 56:851-865 | 18054861; PMC2156040; 10.1016/j.neuron.2007.10.021 | abstract, `7f34ba9b6bf52472.txt` | 4.3 |
+| 17 | Richerson and Wu 2003, J Neurophysiol 90:1363-1374 (review) | 12966170; none; 10.1152/jn.00317.2003 | abstract, `1a8d4f106f6de613.txt` | 4.3 |
+| 18 | Savtchenko et al. 2015, Nat Commun 6:6597 | 25798861; PMC4374149; 10.1038/ncomms7597 | full text, EPMC XML `1f8c1b8867f70933.txt`; abstract `5223d79c53d9e328.txt` | 4.3, 5.3 |
+| 19 | Petroff et al. 1996, Neurology 46:1459-1463 | 8628502; none; 10.1212/wnl.46.5.1459 | abstract, `d48e9802d3808165.txt` | 4.3 |
+| 20 | Machler et al. 2016, Cell Metab 23:94-102 | 26698914; none; 10.1016/j.cmet.2015.10.010 | abstract, `493b6d9b148f468c.txt` | 4.3 |
+| 21 | Wallimann, Tokarska-Schlattner and Schlattner 2011, Amino Acids 40:1271-1296 (review) | 21448658; PMC3080659; 10.1007/s00726-011-0877-3 | full text, EPMC XML `d28f4702ba6e4e4b.txt`; abstract `483cfb14b4a5165a.txt` | 4.3 |
+| 22 | Burris et al. 2002, J Pharmacol Exp Ther 302:381-389 | 12065741; none; 10.1124/jpet.102.033175 | abstract, `d439ef054a6f6385.txt` | 5.1 |
+| 23 | Kikuchi et al. 1995, J Pharmacol Exp Ther 274:329-336 | 7616416; none; 10.1016/s0022-3565(25)10600-9 | abstract, `d27d19ccee31e786.txt` | 5.1 |
+| 24 | Rollema et al. 2007, Neuropharmacology 52:985-994 | 17157884; none; 10.1016/j.neuropharm.2006.10.016 | abstract, `25f9e3e75c82e6aa.txt` | 5.1 |
+| 25 | Kaila et al. 2014, Nat Rev Neurosci 15:637-654 (review) | 25234263; PMC4294553; 10.1038/nrn3819 | abstract, `4dc6608966bd30c5.txt` | 5.2 |
+| 26 | Reed, Lieb and Nijhout 2010, Bioessays 32:422-429 (review) | 20414900; none; 10.1002/bies.200900167 | abstract, `3bb4011ee1cadec0.txt` | 5.4 |
+| 27 | Badawy and Williams 1982, Biochem J 206:165-168 | 6127072; PMC1158564; 10.1042/bj2060165 | abstract, `937b7fd2cebf6b3b.txt` | 5.4 |
+| 28 | Quinsey, Luong and Dickson 1998, J Neurochem 71:2132-2138 | 9798939; none; 10.1046/j.1471-4159.1998.71052132.x | abstract, same file | 5.4 |
+| 29 | Bezprozvanny, Watras and Ehrlich 1991, Nature 351:751-754 | 1648178; none; 10.1038/351751a0 | abstract, `2051d0578ceac509.txt` | 5.5 (not relied on for a conclusion) |
+| 30 | Vijayraghavan et al. 2007, Nat Neurosci 10:376-384 | 17277774; none; 10.1038/nn1846 | abstract, `57a1c275da189666.txt` | 5.5 (not relied on for a conclusion) |
+
+**Notes on standing.**
+
+- Works 1 to 3 share an author, so for Q2 the independent second source is work 4 (near-equilibrium steps and
+  substrate saturation) with work 5 for the brain's precursor-sensitive steps.
+- Work 5 is a review printed in a journal supplement; whether that supplement was refereed was not checked. Its two
+  uses are each paired with an independent source: sensitivity of catecholamine synthesis to tyrosine with work 27,
+  substrate inhibition by tyrosine with works 26 and 27.
+- Works 15 to 17 are one laboratory; work 18 is the independent one, agreeing on the resting equilibrium and
+  disagreeing on reversal during network activity. That disagreement is recorded in 4.3 (c), not settled.
+- Works 20 and 21 each stand alone for their case (lactate, creatine kinase); both cases are marked as one-source
+  in 4.3 (d).
+- Work 22 and work 23 come from the same company; work 24 is the independent second source for the partial-agonist
+  behaviour, on another compound and receptor.
+
+**Read and not relied on**: Fernstrom 2013 (PMID 22677921, abstract, `738031800893afcc.txt`); Lovatt et al. 2012
+(PMID 22421436, abstract, `20f4a51b8becc5f9.txt`). **Found without an abstract, so not read**: Griffith 1968 (PMID
+5727239); Wallimann et al. 1992 (PMID 1731757). **Searched and not found in Europe PMC**: Thron 1991 on the secant
+condition; the condition is derived and checked in this record instead (K4, K8). **Cited through the repository
+and not re-read here**: Düsterwald et al. 2018 (PMID 30260315), the constants source of `membrane_potential.py`; the
+sources of decision 9.127.
+
+**What no source read settles**, gathered: the flux shares of each pool's consumers (2.2); reversal of the GABA
+transporter in people at therapeutic exposure (4.3 (c)); the resting direction of lactate dehydrogenase and the
+monocarboxylate carrier per cell class (4.3 (d)); whether any study medication throws a biochemical switch at a
+therapeutic exposure (3.4); where brain tyrosine sits relative to the peak of tyrosine hydroxylase's curve, and the
+human enzyme's Ki (5.4); a second source for the IP3 receptor's and the prefrontal cases (5.5); and, since no v5
+graph exists, every count this record would have liked to take on it (the at-risk negative cycles of R1 first).
+
+## 9. Status
+
+Finished on 12 December 2026 (progress log, last step). Not checked by a second pass. Owed to Opus: the
+`docs/references.bib` entries and licence verification for the works of section 8, and the mechanical recheck of
+quotations (this pass's own check, `check_quotations.py`, found every quotation of 20 characters or more in a saved
+copy or a repository file, except the one sentence quoted from this pass's brief). Owed before the record is
+committed: its registration in `configs/documentation_registry.json`, which this pass does not edit.

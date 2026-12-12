@@ -5410,6 +5410,18 @@
       "recorded": "2026-12-12",
       "append_only": false,
       "what": "the report of the Fable queue's pass SETTLE-LOOPS, in progress on 12 December 2026 and not yet checked; append_only is set when it is filed, since the pass may still revise it"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the mechanical check of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md, on Opus, in progress on 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": false,
+      "what": "the working log of the Fable pass settle_fixed_quantities_and_pools_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress; append_only is set when it is filed"
     }
   }
 }
