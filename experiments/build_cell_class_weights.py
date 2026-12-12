@@ -11,7 +11,7 @@ stay atlas-derived under 9.155 (15) (graph/siletti_cluster_classes.py: serotoner
 subclusters of cluster 400 in the atlas's Splatter file, --siletti-splatter), and an all_cells class of weight 1. The
 atlas-derived classes, and the atlas half of purkinje_neuron, are put on HPA's scale by HPA's own normalisation (9.155
 (15), ruled 7 December 2026), from HPA's per-cluster file of version 26.0 (--hpa-brain-cluster); without that file they
-are left out and the summary says so. From 21 October to 7 December 2026 they were scaled against the mean over the
+are left out and the summary says so. From 21 October to 12 December 2026 they were scaled against the mean over the
 HPA brain classes instead.
 --no-peripheral-classes builds the brain classes alone (the atlas-derived classes left out too). A source that is absent
 builds without its classes, and the summary says which were read. Until 4 December 2026 the brain classes were the 10

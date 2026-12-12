@@ -1,5 +1,5 @@
 """Check that the Human Protein Atlas downloads can be read the way the graph build reads them, right after
-scripts/fetch_raw_sources.sh fetches them (27 November 2026; the third, the per-cluster file, since 7 December 2026).
+scripts/fetch_raw_sources.sh fetches them (27 November 2026; the third, the per-cluster file, since 12 December 2026).
 
 Written after the raw fetch of 23 November 2026 brought a new HPA release whose single-nucleus file names 48 cluster
 types, none of them a key of CELL_CLASS_OF_CLUSTER_TYPE as it then stood, so hpa_cell_class_table raised and the rebuild

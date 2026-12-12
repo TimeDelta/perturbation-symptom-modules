@@ -516,7 +516,7 @@ def test_hpa_type_reads_recovers_one_clusters_reads_from_rounded_values():
 def test_purkinje_neuron_is_the_plain_mean_of_hpas_nuclei_and_the_clusters_other_nuclei(tmp_path: Path):
     """(H + R) / 2: H as HPA published it, R the cluster's reads less H's, as counts per million over HPA's genes put
     through HPA's own normalisation (9.155 (13) and (15)); the per-gene reads of both, HPA's profile and the factors are
-    stored. The route of before 7 December 2026 stays reachable behind the scaling switch."""
+    stored. The route of before 12 December 2026 stays reachable behind the scaling switch."""
     cluster_table = purkinje_cluster_table()
     loom = tmp_path / "agg.loom"
     write_purkinje_aggregate(loom, [3.0, 4.0, 3.0, 9.0, 1.0])  # R = 2, 4, 0, 4, 0

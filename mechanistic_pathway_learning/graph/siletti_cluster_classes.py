@@ -28,7 +28,7 @@ SHA-256 (read_hpa_normalisation, which refuses other bytes and checks, as it rea
 factor is the constant over its TMM). The Fable passes of 4 December 2026
 (docs/records/2026-12/hpa_siletti_monotone_2026-12-04.md, section 3, and
 hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md, sections 7 and 8) reproduced HPA's factor this way for all
-832 clusters, and measured that the route the code took from 21 October to 7 December 2026 (counts per million over
+832 clusters, and measured that the route the code took from 21 October to 12 December 2026 (counts per million over
 every gene of the source, divided by a trimmed mean against the mean over the HPA brain classes,
 peripheral_cell_classes.scaled_to_ncpm and hpa_brain_pseudobulk) put an atlas cluster 26 to 31 per cent above what
 HPA's own normalisation gives the same nuclei, and moved when the class mapping changed. That route is kept behind
@@ -123,7 +123,7 @@ HPA_METHOD_TOLERANCE = 1e-3
 # How an atlas-derived profile is put on HPA's nCPM scale (9.155 (15)). "hpa_method" is the ruling of 7 December 2026:
 # counts per million over HPA's genes times HPA's factor, the constant over the TMM against the gene-wise median of
 # HPA's clusters' counts per million (hpa_method_ncpm). "class_mean_trimmed_mean" is what the code did from 21 October
-# to 7 December 2026: counts per million over every gene of the source, divided by
+# to 12 December 2026: counts per million over every gene of the source, divided by
 # peripheral_cell_classes.scaled_to_ncpm's trimmed mean against the mean over the HPA brain classes
 # (atlas_scale_reference); it is kept for comparison and is no longer the default.
 SCALING_HPA_METHOD = "hpa_method"
@@ -149,7 +149,7 @@ ATLAS_SCALED_CLASSES = ATLAS_CLASSES + (PURKINJE_CLASS,)
 SCALING_STATUS = {
     SCALING_HPA_METHOD: ("decision 9.155 (15), ruled 7 December 2026: HPA's own method, counts per million over HPA's genes "
                          f"times {HPA_TMM_CONSTANT} over the TMM against the gene-wise median of HPA's clusters (version {HPA_RELEASE})"),
-    SCALING_CLASS_MEAN_TRIMMED_MEAN: ("the route of 21 October to 7 December 2026, not the one decision 9.155 (15) rules: a trimmed "
+    SCALING_CLASS_MEAN_TRIMMED_MEAN: ("the route of 21 October to 12 December 2026, not the one decision 9.155 (15) rules: a trimmed "
                                       "mean of M values against the mean over the HPA brain classes"),
 }
 NO_HPA_NORMALISATION = ("left out: HPA's per-cluster file, which decision 9.155 (15) scales the atlas-derived classes by, "
@@ -334,7 +334,7 @@ def read_cluster_aggregate(loom_path: Path) -> tuple[pd.DataFrame, pd.Series]:
 
 def atlas_scale_reference(cell_class_table: pd.DataFrame) -> pd.Series:
     """The reference of the class-mean route (SCALING_CLASS_MEAN_TRIMMED_MEAN), every atlas-derived profile's from 21
-    October to 7 December 2026: the mean over the brain classes of the table with the peripheral classes and every class
+    October to 12 December 2026: the mean over the brain classes of the table with the peripheral classes and every class
     with an atlas part left out (ATLAS_SCALED_CLASSES). HPA's own method (9.155 (15)) does not use it."""
     return hpa_brain_pseudobulk(cell_class_table, excluded_classes=ATLAS_SCALED_CLASSES)
 

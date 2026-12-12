@@ -6,7 +6,7 @@ with the build's own readers.
 The fetch function is taken from the script itself and run by bash against file:// addresses, so the test exercises
 the code the script runs rather than a copy of it. Since 4 December 2026 the 48 cluster types of the pinned release take
 a class or none (decision 9.155), so the release reads, and the check also names a missing ruled type and a Purkinje type
-whose reads cannot be recovered. Since 7 December 2026 it also reads HPA's per-cluster file, a build input under
+whose reads cannot be recovered. Since 12 December 2026 it also reads HPA's per-cluster file, a build input under
 decision 9.155 (15), with the class builders' own reader.
 """
 import hashlib
