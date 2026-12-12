@@ -133,9 +133,9 @@
   },
   "13b_propagation_channels_as_decided": {
     "widget": "098c9a09-8f0f",
-    "source_sha256": "071dfd294c4cc231c9326d762571ee93b3aac07fef5570ecd341710044677ebf",
-    "png_sha256": "f4015eef65e96843fc4e3490f6fe6c8b4744e870f00461539aa23b4b5d228c18",
-    "rendered": "2026-12-09"
+    "source_sha256": "55ff4e5571360aed7614c4be01b5f7dd8936c4d65cbfd7e5e765baa5e5eadab3",
+    "png_sha256": "9475cc69e7c16fe586498da5561d0cddc6e23c591131fdbf1efdf6bc2706dac6",
+    "rendered": "2026-12-12"
   },
   "14_membrane_potential_as_built": {
     "widget": "7d950678-d77c",
