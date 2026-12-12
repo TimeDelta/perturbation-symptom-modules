@@ -567,3 +567,629 @@ clears it. Question O10.
 ## 12. Status: what is done, what is owed, and which model did what
 
 *(section 12 being written in round 2)*
+
+## Added 12 December 2026 (rounds 14 and 15, on Fable 5.2)
+
+The parts below were written on 12 December 2026, in rounds 14 and 15 of this pass, on Fable 5.2. A filed record
+is corrected by addition and is not edited, so they are added here, and they stand in place of the placeholders
+and notes the record above carries for them: sections 0, 9, 11 and 12, and the head's waiver bullet (the second of
+its two bullets). The same rounds also changed two passages that held no placeholder, the head's opening
+paragraph and the last row of the table of sources in section 3, and these stand in place of the wording above as
+well. Each part is copied word for word from the copy of the record those rounds edited, in the record's order:
+the head's opening paragraph; the waiver bullet as corrected, with the dated note under it; then sections 0, 3, 9,
+11 and 12, each whole under its own heading, section 12 ending with the list of works (12.4).
+
+*Corrected on Fable 5.2 on 12 December 2026 by a fix pass after the checks of this block (its log is
+`clearing_enzyme_coverage_2026-12-08.fix1212.progress.md`, beside this record). Four things were corrected in the
+text below, each marked where it stands: hydroxybutyrate's label does name enzymes (9.2, O11, 12.2 items 6 and 12);
+apomorphine has no EMA document, its request having failed (9.3, O12, 12.2 item 5); the committed table already
+excludes tramadol for its own reason (O10); and round 7's reading of batch F is unverified (9.1, 12.2 item 1, 12.3).
+In those passages the text below no longer matches, word for word, the copy rounds 14 and 15 edited. The fix pass
+changed no row, script or file other than this block; it read no batch-F abstract and ran no search.*
+
+**Class: record. Written 8 December 2026 by a research pass on Fable (model stated by the system prompt: Fable 5.2,
+`claude-fable-5-2`). The pass proposes; it rules nothing.** Written section by section as the pass ran; its progress log
+is `P5_clearing_enzyme_coverage.progress.md` in the session's scratchpad (`fable_queue_1208/`), continued from 12
+December 2026 in the copy beside this record, `clearing_enzyme_coverage_2026-12-08.progress.md`. Nothing outside this
+record, its folder `clearing_enzyme_coverage_2026-12-08/` and that log was written: no config, code, decision row,
+preregistration text or study-sheet content was touched.
+
+- **Made on Opus 5.5 under the waiver (rounds 8 to 13):** the two fixes to `build_rows.py` (its glob and its
+  author pattern, each commented in the file) and the fold-in of the 48 batch-10 rows into `proposed_clears_rows.csv`
+  (420 rows, 336 candidate edges; round 8, re-verified in round 9 by rerunning `add_rows_round6.py`, which refuses a
+  quotation not literally in its saved abstract); this paragraph; and, in round 13, the updated counts of section 6
+  (marked there). Each passage written under the waiver says so where it stands. *(Corrected on Fable, 12 December
+  2026: as round 13 wrote it, this item also listed section 0, sections 9, 11 and 12 and entries of
+  `references_draft.bib` as made in round 13 under the waiver. Round 13 stopped before writing any of them, by its
+  own stop note in the progress log, so they are struck from this item; nothing made under the waiver has been moved
+  out of it.)*
+- **Made on Fable 5.2 on 12 December 2026 (rounds 14 and 15, after the Fable limit reset; not under the waiver):**
+  in round 14, sections 9 and 11 and the correction above; in round 15, section 0 and section 12 with its list of
+  the works of rounds 4 and 6 (12.4). Section 9 replaced an unfinished draft that stood under a waiver marker and
+  that no round's log records writing (section 9's own note). Neither round rechecked the parts made under the
+  waiver: whether they are rechecked is the owner's open question (sheet Nos. 166 and 167). Neither wrote the rows
+  of batch F, which are left for the owner (section 12.2).
+
+## 0. Status of this record (read first)
+
+*Written on Fable 5.2 on 12 December 2026 (round 15), from this record's own sections and a recount of
+`proposed_clears_rows.csv` (MD5 `43716bfcacdccc8b2856ab41d8619230`). Section 12 has the detail and is the last word
+where the two differ.*
+
+**The record is finished except for what section 12.2 lists as owed; nothing in it is ruled, built or committed to a
+config.** It proposes rows for `configs/drug_clearing_enzymes.csv` and puts twelve questions to the owner.
+
+- **What the counts are counts of.** Proposed rows over the 222 medications of
+  `configs/drug_administration_routes_v4.csv` (the medication set of 12 October 2026; section 2). **No graph was built
+  or measured**, and the 38 medications the v5 table adds are not covered.
+- **The coverage result (section 6).** 420 rows; **336 candidate `clears` edges over 150 of the 222 medications and 38
+  enzymes**, against the committed table's 44 rows, 23 edges, 22 medications and 4 enzymes. By role: main 141,
+  contributing 126, minor 69. 188 of the 336 edges rest on one kind of source, 114 on two, 34 on three or more.
+- **The 72 medications with no candidate edge (sections 6 and 9).** 17 have the role `none` (a label says no enzyme
+  clears them to an appreciable extent; each rests on the FDA label alone). 55 have no member enzyme in the rows: for
+  47 no source tried names one (section 9.2 lists the sources tried and the routes not yet taken, so the gap is not an
+  absence), and for 8 the rows were determined in round 7 and are **not written** (batch F, section 9.1).
+- **The committed table (sections 4 and 10).** All 44 committed rows are on FDA's page as read on 8 December 2026.
+  One row on the page is missing from the table: vortioxetine with CYP2D6, a 24th edge by the table's own rule (O1).
+  **No committed FDA row is contradicted by a source read.** Six agree on the enzyme and differ in framing (O9), and
+  for thirteen committed rows marked `gives_an_edge` False the label says the enzyme does clear the medication (O10).
+- **The subgroup symptoms (section 8).** `subgroup_symptoms_q4.csv` holds 23 rows for the pairs with an FDA
+  pharmacogenetic edge; what they leave open is O7 and O8. Pass P7 has no record to reconcile them with yet.
+- **Waiting on the owner.** Questions O1 to O12 of section 11, none ruled; O3 (single-source edges), O2 (the five
+  edges on CPIC alone) and O10 decide what a rebuild takes. Batch F is left for the owner (section 12.2, item 1).
+  Whether the parts made under the waiver are rechecked on Fable is with the owner as sheet Nos. 166 and 167.
+- **What not to rely on as it stands.** The parts made on Opus 5.5 under the waiver are flagged where they stand
+  (the head of this record; section 12.3) and have not been rechecked on Fable. Every paper was read as its abstract
+  only, and no paper's licence is verified (sections 7 and 12.4). CPIC's statements rest on a data-usage policy the
+  pass did not open (section 3).
+- **Which model made which part.** Rounds 1 to 7 on Fable 5.2; rounds 8 to 13 on Opus 5.5 under the owner's waiver of
+  8 December 2026; rounds 14 and 15 on Fable 5.2 on 12 December 2026 (section 12.3).
+
+## 3. Sources, their licences, and where each was read
+
+All pages were read on 8 December 2026 with `experiments/read_public_page.py` (robots file read first; no refusal
+was met on any host below). Small pages are saved in `clearing_enzyme_coverage_2026-12-08/pages/` under the first
+16 hex characters of their SHA-256; the 222 label responses and the ChEMBL responses are large and refetchable, so
+they are saved outside the repository in `/home/user/perturbation-symptom-modules/data/raw/public_pages/fable_2026-12-08_p5/`
+and indexed, address by address with time, status and SHA-256, in `clearing_enzyme_coverage_2026-12-08/pages_index.tsv`.
+
+| Source | What it gives this pass | Licence sentence, and where it was read |
+|---|---|---|
+| **The medication's FDA label** through openFDA (`api.fda.gov/drug/label.json`; one SPL, so DailyMed's rendering of the same set id is the same source) | the label's own statement of the metabolising enzymes (clinical pharmacology, pharmacokinetics, pharmacogenomics, interactions), with set id and effective time per row | "Unless otherwise noted, the content, data, documentation, code, and related materials on openFDA is public domain and made available with a Creative Commons CC0 1.0 Universal dedication." (`https://open.fda.gov/terms/`, section "Data Rights and Usage", saved `5ceb7c418afde982.html`; the same sentence on `https://open.fda.gov/license/`, saved `c55d7c77694ba4c4.html`). The label text itself is the sponsor's, served by FDA; `docs/data_sources.md` rows "openFDA drug labels" and "DailyMed" already hold that distinction. This pass takes facts (which enzyme) and short quotations. |
+| **ChEMBL's metabolism table** (`www.ebi.ac.uk/chembl/api/data/metabolism.json`) | curated substrate-enzyme-metabolite rows, each with its references (a PubMed id, a label, or a book); a row whose reference is a paper is independent of the label, a row whose reference is the label (`DAILYMED`, `FDA`) is not | "The ChEMBL data is made available on a Creative Commons Attribution-Share Alike 3.0 Unported License." (`https://chembl.gitbook.io/chembl-interface-documentation/about`, section "Data Licensing", saved `5b953e93e8c6a9ea.html`) |
+| **FDA, "For Healthcare Professionals: FDA's Examples of Drugs that Interact with CYP Enzymes and Transporter Systems"** ("Content current as of: 05/29/2026") | FDA's own classification of clinical sensitive and moderate sensitive substrates per CYP, from clinical interaction studies; 33 rows name a study medication as a substrate | "Unless otherwise noted, the contents of the FDA website (www.fda.gov) — both text and graphics — are not copyrighted. They are in the public domain and may be republished, reprinted and otherwise used freely by anyone without the need to obtain permission from FDA." (`https://www.fda.gov/about-fda/about-website/website-policies`, saved `91a149da0752765f.html`). Page saved `6cf01058160ead26.html`. |
+| **FDA, "Drug Development and Drug Interactions: Table of Substrates, Inhibitors and Inducers"** ("Content current as of: 06/05/2023") | index substrates and in-vitro marker reactions (caffeine for CYP1A2, desipramine for CYP2D6, midazolam and triazolam for CYP3A, bupropion hydroxylation for CYP2B6, S-mephenytoin 4'-hydroxylation for CYP2C19) | the same FDA website policy. Page saved `332dac108442484d.html`. |
+| **FDA Table of Pharmacogenetic Associations**, read afresh ("Content current as of: 09/10/2026") | the source of the 44 committed rows; the subgroup and description columns (section 8) | the same FDA website policy. Page saved `195c0b260ba0c07f.html` (the page of 10 October 2026 that `experiments/build_drug_clearing_enzymes.py` read is not on this container; see section 4). |
+| **CPIC** gene-medication pairs (`api.cpicpgx.org/v1/pair_view`) | pairs with a CPIC level, a ClinPGx level and PubMed ids; weighed as one source for CYP2D6, CYP2C19, CYP2C9 and NAT2 (the owner, "16 ok") | "All curated content published by CPIC is available free of restriction under the [CC0 1.0 Universal (CC0 1.0) Public Domain Dedication]" (`LICENSE.md` of `github.com/cpicpgx/cpic-data`, branch `main`, read at `raw.githubusercontent.com`, saved `7d578cb313faefac.txt`). **Flag: the same file, item 6, binds the database and API to a further policy at `www.clinpgx.org/page/dataUsagePolicy`, which this pass did not open (it is the owner's to open). Every CPIC-derived statement below rests on that unopened policy.** Pairs saved `91d430837db351bc.txt`. |
+| Primary literature | section 7 | not verified for any paper: Europe PMC's licence field is in `literature_read.tsv` for the 68 works of section 7, and the licence checks are owed (sections 7 and 12.4). *(Pointer corrected on Fable, 12 December 2026, round 15: this cell read "each paper's licence is on its row in section 10", and section 10 holds no licences.)* |
+
+## 9. The medications with no sourced clearing enzyme, and the sources tried
+
+*Written on Fable 5.2 on 12 December 2026 (round 14), from the CSV, the saved sweep responses and the progress log's
+records of the Fable readings of rounds 1, 6 and 7. It replaces whole an unfinished draft of this section that stood
+here under the marker "Written on Opus 5.5 under the waiver (round 13)", cut off in mid-sentence, which no round's log
+records writing; that draft's groupings were derived again from the data before anything was kept, and one of its
+statements (that none of these medications has an EMA document) was wrong and is corrected in 9.2.* By CLAUDE.md's
+rule that a failed source is not a finished search, nothing below is reported as a finding that a medication has no
+clearing enzyme: a medication here is **not yet sourced**, and the sources tried and the routes still open are named.
+
+**The count** (as of 12 December 2026, before the batch-F rows of 9.1; section 12 gives the count after them). Of the
+222 medications, 150 have a candidate edge, 17 have the role `none` (9.3) and **55 have neither**. The 55 have rows
+with role `unknown`, or with a role but an enzyme family and no member gene (an edge needs a gene). Their `sources`
+cell reads "none read" where no source names an enzyme, including where a label was read and is silent; it does not
+mean that nothing was read.
+
+### 9.1 Eight medications whose rows were determined in round 7 (batch F)
+
+In round 7, on Fable, the pass read the literature sweep's saved abstracts for these eight and determined their rows
+(progress log, R7 step 3). The rows were not written before that round stopped, and the attempts of rounds 8 and 13
+to read the sentences again were each stopped by a safety classifier. What round 7 determined, by gene, role and
+PubMed id, with no quotation. *(Corrected 12 December 2026, fix pass on Fable 5.2: **this reading is unverified and,
+by the pass's own
+convention, model-uncertain.** R7 step 3 was logged in the minutes before round 7's switch to Opus 4.8 and restated in
+a stop note written after it; rounds 2, 4, 5 and 6 treated work logged that way as model-uncertain and re-verified it,
+and round 8's log says each batch-F row is to be "re-verified against its saved abstract before it is built on" and
+ends "not written, not re-verified". No round has re-verified them, and neither the check of 12 December nor this
+fix pass read the batch-F abstracts: the check confirmed only that the thirteen PubMed ids are in the saved sweep
+responses, so the gene and role cells below are unchecked.)*
+
+| Medication | Rows determined in round 7 | PubMed ids |
+|---|---|---|
+| pilocarpine | PON1 main; CYP2A6 contributing | 21521796; 17178767, 18698229 |
+| prilocaine | CES1 and CES2 main; CYP3A4 and CYP2E1 contributing | 23530020 |
+| propoxyphene | CYP3A4 main | 15764408 |
+| quazepam | CYP3A4 main; CYP2C9 and CYP2C19 minor | 15801544 |
+| retigabine | UGT1A4 main; UGT1A1, UGT1A3 and UGT1A9 contributing | 10220490, 16713428 |
+| rufinamide | CES1 main | 22022867 |
+| trimethadione | CYP2E1 main; CYP2C9 and CYP3A4 contributing | 14651673, 9879636 |
+| trifluoperazine | UGT1A4 main | 16381668, 24370939 |
+
+Each would rest on one kind of source (the primary literature, abstracts only); prilocaine, propoxyphene, quazepam and
+rufinamide on one paper. Rufinamide's US label and retigabine's EMA product information name a family without a
+member (carboxylesterases; N-glucuronidation and N-acetylation), so for them the paper names the member the label
+leaves open. **Whether these rows are now written is stated in section 12**, which is the last word on them.
+
+### 9.2 Forty-seven medications with no member enzyme in any source tried
+
+**Sources tried for every one of the 55 (round 1, on Fable):** the FDA label through openFDA; ChEMBL's metabolism
+table; FDA's table of substrates and FDA's Table of Pharmacogenetic Associations; CPIC's pairs; and the EMA product
+information where a centrally authorised brand was found. Five of the 55 have an EMA document in `ema_extract.jsonl`,
+each read: hydroxybutyrate (Xyrem), lasmiditan (Rayvow), retigabine (Trobalt), rivastigmine (Exelon) and rufinamide
+(Inovelon). None names a member gene as clearing the medication: retigabine's row takes its family from Trobalt, and
+Rayvow's text, like the US label, lists enzymes that are *not* involved. **Then (rounds 2 to 7, on Fable)** one
+Europe PMC search for each, restricted to titles naming the medication and abstracts naming an enzyme and an
+experimental system (`epmc_unsourced_sweep.py`; responses saved under `pages/`; digest
+`unsourced_sweep_digest.txt`). The sweep covered 53 of the 55; hydroxybutyrate and rivastigmine were not in its
+list, their labels and EMA documents having been read. *(Corrected 12 December 2026, fix pass on Fable 5.2: for
+hydroxybutyrate that
+reading missed the label's enzyme sentence, as the correction under the label list below says, so no literature
+search for its gene has been made by any round.)*
+
+**What the label route gave** (the CSV's `enzyme_as_named`), for the 47:
+
+- *A source names a family or a mechanism, not a member gene* (no edge), ten: articaine
+  (plasma carboxyesterase; main), etomidate (ester hydrolysis), hydroxybutyrate ("GHB dehydrogenase", cytosolic and
+  NADP-linked, in the label's "primary pathway", and a mitochondrial "transhydrogenase"; enzymes named by activity,
+  no gene; its CSV row does not yet say so, see the correction below), naratriptan (cytochrome P450 isoforms, not named),
+  oxcarbazepine (cytosolic reductases and UGT), oxymorphone (UGT; main), phenelzine (monoamine oxidase; main, and also
+  its target), pyridostigmine (cholinesterases; contributing), remifentanil (nonspecific esterases; main) and
+  rivastigmine (cholinesterases, its own target; main). For the other nine the row keeps the family.
+- *The label sentences read name no enzyme*, two: lasmiditan and scopolamine.
+- *A US label was read and is silent on the enzyme*, twenty-three: benztropine, butorphanol, chlordiazepoxide,
+  disulfiram, droperidol, dyclonine, fluphenazine, flurazepam, hydroxyzine, isocarboxazid, mepivacaine, meprobamate,
+  methohexital, methsuximide, molindone, neostigmine, pentazocine, primidone, procaine, prochlorperazine,
+  thiothixene, tranylcypromine and trihexyphenidyl.
+- *No US label with a clinical-pharmacology section answered* (openFDA's 404 under the generic name in round 1, and
+  the retry without the field filter), twelve: benperidol, betahistine, bromazepam, dothiepin, ethotoin, methysergide,
+  moclobemide, pergolide, procyclidine, secobarbital, sulpiride and thiopental.
+
+*(Corrected 12 December 2026, fix pass on Fable 5.2: hydroxybutyrate.)* As rounds 14 and 15 wrote this list,
+hydroxybutyrate stood
+with lasmiditan and scopolamine under "the label sentences read name no enzyme", the family group counted nine and
+that group three. That was wrong. The US label, as openFDA served it under the generic name "sodium oxybate"
+(requested 8 December 2026; saved `data/raw/public_pages/fable_2026-12-08_p5/f882392ec581fbf9.txt`, SHA-256
+beginning `f882392ec581fbf9`; `pages_index.tsv` line 277), reads: "The primary pathway involves a cytosolic NADP +
+-linked enzyme, GHB dehydrogenase, which catalyzes the conversion of GHB to succinic semialdehyde, which is then
+biotransformed to succinic acid by the enzyme succinic semialdehyde dehydrogenase." and "A second mitochondrial
+oxidoreductase enzyme, a transhydrogenase, also catalyzes the conversion to succinic semialdehyde in the presence of
+α-ketoglutarate." The sentence never reached curation because the extract's enzyme pattern (`ENZ` in
+`fetch_sources.py`) has no word for a dehydrogenase; the pattern of `fetch_ema.py` has none either, so Xyrem's EMA
+text was not searched for such a sentence, and the two sentences kept from it name no clearing enzyme. What follows:
+
+- The label names the enzymes by their activity and names no gene, so this is the family-or-mechanism case and takes
+  no edge, by CLAUDE.md's rule against choosing a gene by analogy. Succinic semialdehyde dehydrogenase acts on the
+  metabolite and not on the medication.
+- **The CSV row is wrong and is not corrected here** (`proposed_clears_rows.csv`, line 186: `none named`, role
+  `unknown`, sources "none read"). The fix pass edits this block only; correcting the row to the label's wording
+  with the label as its source is owed (section 12.2, item 12). No count of section 12 changes: the medication has
+  no edge either way.
+- **No literature search for the gene has been made**, the medication having been left out of the sweep. It is
+  owed (routes below).
+- Whether the same gap in the pattern hid a sentence in another medication's label was not checked.
+
+**What the literature sweep gave**, for the 45 of the 47 it covered:
+
+- *No abstract met the search* (hit count 0 in the saved response), thirty: articaine, benperidol, benztropine,
+  betahistine, bromazepam, butorphanol, chlordiazepoxide, dothiepin, dyclonine, ethotoin, flurazepam, hydroxyzine,
+  isocarboxazid, lasmiditan, mepivacaine, meprobamate, methohexital, methsuximide, methysergide, molindone,
+  naratriptan, neostigmine, pentazocine, pergolide, primidone, procaine, procyclidine, remifentanil, secobarbital and
+  trihexyphenidyl.
+- *Abstracts were returned and none attributes the medication's clearance to a member gene*, fifteen. As rounds 6 and
+  7 read them (progress log, R6 steps 3 to 7 and R7 step 3): moclobemide (PMID 8880082 finds CYP2D6 "does not play a
+  major role"; PMID 11531003 gives N-oxidation by flavin-containing monooxygenase with no member named); disulfiram
+  (the papers concern its metabolite and its inhibition of CYP2E1); oxcarbazepine (its inhibition of CYP2C19, and the
+  metabolite's kinetics); fluphenazine (a paper on hydrolysis of its ester form); prochlorperazine (PMID 28853295
+  genotypes CYP2C19, CYP2D6 and CYP3A5 without its abstract attributing clearance to one); oxymorphone and etomidate
+  (no reaction-phenotyping paper); sulpiride (no metabolism paper); droperidol (a case report); phenelzine (no
+  clearing-enzyme paper); scopolamine (a plant paper); thiopental (rat enzymes only, PMID 42855170); thiothixene
+  (PMID 9447478: CYP2D6 "not responsible for a high proportion"); tranylcypromine (studies of it as an inhibitor);
+  and pyridostigmine, whose one hit (PMID 8209384) round 14 judged from its title and enzyme words alone, a toxicity
+  study that names no clearing enzyme.
+
+**Routes not yet taken for the 47**, so that the gap is not read as an absence:
+
+- A second agency. The twelve with no US label answering are mostly not marketed in the United States; the Health
+  Canada monographs of decision 9.34 and national product information were not read for them. The UK eMC is not a
+  route for populating rows: its terms (`www.medicines.org.uk/emc/privacy-notice-and-legal`, read 8 December 2026,
+  saved `pages/a466b32d730ab876.html`) read "You agree not to use the Website: ... to create or populate a database
+  or knowledge bank (electronic or otherwise) that includes material downloaded or otherwise obtained from the
+  Website". Nothing in this record rests on the two eMC pages round 1 read. Question O4.
+- The AGNP consensus guideline (section 7; behind a robots refusal at its publisher), which tabulates enzymes for most
+  psychotropic medications. Question O4.
+- A wider literature search. The sweep was one query each, on the title and on abstracts that name an experimental
+  system, five results kept. A medication cleared by a route described in older or differently worded papers is
+  missed by it. Full texts were not read.
+- *(Corrected 12 December 2026, fix pass on Fable 5.2.)* For hydroxybutyrate, the literature search the sweep never
+  ran, for the gene
+  of the dehydrogenase its label names. For every label and EMA text, a rerun of the extraction with a pattern that
+  also catches dehydrogenases and other enzyme words the present one lacks.
+
+**Family-level attributions.** For the ten medications where a source names a family, the physiological fact (the
+medication is cleared by an esterase, a UGT, a reductase, a dehydrogenase) is sourced and only the gene is not. CLAUDE.md's rule
+against choosing a gene by analogy bars putting a family member on the edge because it is the usual one, so these
+take no edge until a source names the member. Whether that is how the owner wants them to stand is question O11.
+
+### 9.3 Seventeen medications whose label says no enzyme clears them to an appreciable extent
+
+These carry the role `none` and no edge: acamprosate, amantadine, amisulpride, apomorphine, cabergoline, eptinezumab,
+gabapentin, levetiracetam, lisdexamfetamine, memantine, milnacipran, paliperidone, pramipexole, pregabalin,
+varenicline, vigabatrin and ziconotide. For most the label says the medication is excreted unchanged or is a peptide
+or antibody. This is a finding and not a gap, with three limits:
+
+- **Each rests on the FDA label alone.** Nine of the seventeen have an EMA document in `ema_extract.jsonl`
+  (eptinezumab, levetiracetam, memantine, paliperidone, pramipexole, pregabalin, varenicline, vigabatrin
+  and ziconotide), and the rows do not yet record whether it agrees. That comparison is owed (section 12).
+  Ziconotide's document (Prialt) was read and the extract kept no sentence from it. *(Corrected 12 December 2026, fix
+  pass on Fable 5.2:
+  rounds 14 and 15 wrote ten and counted apomorphine. Apomorphine has no EMA document: its entry in
+  `ema_extract.jsonl` is a request under a guessed brand name ("kynmobi", 8 December 2026) that answered HTTP 404 and
+  read nothing. That is a failed route and not a document left unread, and by CLAUDE.md's rule that a failed source
+  is not a finished search a second source for apomorphine is still owed: the EMA under another name if one is
+  centrally authorised, or another agency's product information. None has been tried.)*
+- **Four are not a plain "none"**, and the owner may want to see them (question O12):
+  - lisdexamfetamine: a prodrug, hydrolysed to dexamfetamine by an enzyme the label does not name; the active
+    species is then cleared as amphetamine is, and amphetamine's rows carry enzymes.
+  - paliperidone: the label names CYP2D6 and CYP3A4 in vitro and says there is no evidence in vivo that they play a
+    significant part. The row follows the in-vivo statement.
+  - apomorphine and cabergoline: the label names routes (sulfation and glucuronidation for apomorphine; hydrolysis
+    for cabergoline) without a member, and says cytochrome P450 has a small part. These are closer to the
+    family-level rows of 9.2 than to an unmetabolised medication. The sweep's one hit for apomorphine (PMID 11021358)
+    studies rat enzymes only, by its abstract's own species words, and its one hit for cabergoline (PMID 31183987) is
+    a review of a clinical use; neither gives a row (both judged in round 14).
+- No literature search was run for the other fifteen, since their labels answer.
+
+## 11. Questions for the owner
+
+*Written on Fable 5.2 on 12 December 2026 (round 14). The questions were gathered across the rounds (progress log,
+round-5 stop note; O11 and O12 from section 9). Each gives options and where the pass leans; the pass rules none of
+them. Counts are those of the CSV as section 12 states it. Whether the parts of this record made under the waiver
+are rechecked on Fable is not asked here: it is already with the owner as sheet Nos. 166 and 167.*
+
+**The three that decide what the rebuild takes** are O3, O2 and O10; the rest can be answered after a build without
+changing which medications have an edge, except O1 (one edge) and O12 (lisdexamfetamine).
+
+**O1. Vortioxetine: a 24th FDA edge the committed table misses** (section 4). FDA's page holds a CYP2D6 row for
+vortioxetine with the same wording the committed table's rule turns into an edge; the study table names the
+medication "Lu", so the match by name missed it. The label, ChEMBL and CPIC (level A) agree.
+- (a) Add the edge to `configs/drug_clearing_enzymes.csv` when the table is next generated, with a name alias. *The
+  pass leans here: it is the committed table's own rule applied to a row it should have matched.*
+- (b) Leave the committed table as it is and let the edge enter only through the expanded rows, where it already is
+  (`main`, three kinds of source).
+
+**O2. Edges that rest on CPIC alone** (section 6). Five edges have no source but a CPIC pair: amitriptyline,
+clomipramine and imipramine with CYP2C19 (levels A, B, B) and sertraline with CYP2C19 and CYP2B6 (levels A, B). CPIC's
+licence file binds its database to a further data-usage policy at `www.clinpgx.org/page/dataUsagePolicy`, which is
+the owner's to open and is unopened. A CPIC pair says a genotype changes exposure or response; it does not say how
+large the enzyme's share is.
+- (a) The five wait until the owner has opened the policy, and enter as `contributing` if it allows the use.
+- (b) The five wait for a second source that names the enzyme for the medication (no literature search was run for
+  them; the searches of rounds 2 and 4 covered single-source `main` rows only). *The pass leans here: it removes the
+  dependence on the unopened policy and gives the rows a source that speaks of clearance.*
+- (c) The five enter now, flagged.
+- Beside these: ten CPIC pairs at level C have no row because no other source gives the enzyme a part (listed in
+  section 6). The pass proposes they stay without a row; say if any should be looked at.
+
+**O3. Edges on one kind of source: enter or wait?** (section 6). CLAUDE.md asks for a second source "where
+possible". Of the candidate edges, more than half rest on one kind of source, and they are of three sorts that the
+owner may want to treat differently:
+- *The FDA label alone* (103 edges). The label is the pass's uniform method (section 5), so these are the rows as
+  the method defines them; what is missing is a confirmation, not the measurement.
+- *The primary literature alone, abstracts only* (58 edges before batch F: batch 10's 47 and 11 earlier ones; plus
+  batch F's, section 12). These are the medications whose label is silent, so the role comes from an abstract and
+  not from a label. By the uniform-method rule that is a difference of method between these medications and the
+  rest, and the record marks it; several rest on one paper.
+- *Another single source* (ChEMBL with a literature reference 14, EMA product information 7, CPIC 5 as in O2, and
+  one on an earlier FDA label known only through ChEMBL's citation of it).
+Options:
+- (a) Every candidate edge enters, with `n_sources` and the kinds of source kept on the row, and the single-source
+  ones listed as owed a second source. *The pass leans here for the label-alone edges: holding them back would remove
+  edges unevenly, by how much has been written about a medication, not by its physiology.*
+- (b) Only edges on two or more kinds of source enter now; the rest wait for a second-source pass.
+- (c) Label-alone edges enter; edges resting on abstracts alone wait until the full text is read (a Fable pass; the
+  full texts of 12 of the 68 papers of section 7 are in PMC, and the batch-10 and batch-F papers were not checked
+  for a PMC copy). *The pass leans here for the abstract-only edges, since an abstract's one sentence is a thin basis
+  for a `main` role.*
+
+**O4. Two sources the pass could not use.**
+- The AGNP consensus guideline, 2026 update (PMID 42392224): a second source for most of the list, behind a robots
+  refusal at its publisher, no PMC copy. (a) The owner opens `https://doi.org/10.1055/a-2860-7861` and supplies the
+  file, and a Fable pass reads its enzyme table against the rows. (b) It stays unread. *The pass leans to (a): it is
+  the one document that would give most single-source rows their second source at once.*
+- The UK eMC: its terms forbid using the site "to create or populate a database or knowledge bank" (section 9.2), so
+  the pass did not use it, though CLAUDE.md names it as a second-agency source. (a) It stays unused for populating
+  rows (the pass's reading of the terms). (b) The owner asks its publisher for permission. This bears on any other
+  pass that would take values from the eMC, and the session may want it recorded with the source rules.
+
+**O5. Where the literature ranks the enzymes differently from the label** (section 6; none is an FDA
+pharmacogenetic row contradicted). Citalopram, venlafaxine, deprenyl and ketamine each have a label that names two
+or more enzymes together and in-vitro papers that rank them, for ketamine two papers against each other.
+- (a) The label's rank stands on the row and the papers stay recorded beside it (the state of the rows now). *The
+  pass leans here: it is the uniform method, and in-vitro rank and label rank are different measurements.*
+- (b) The literature's rank replaces the label's where a paper gives one. This mixes methods across medications.
+- Two membership points go with it, each on its own case. Deprenyl with CYP2C19: one in-vitro paper names it and the
+  label read does not; the row is in the CSV as `contributing` on that paper alone (keep, or hold under O3). And
+  agomelatine with CYP2C19: EMA's document names "CYP2C9/19" for a tenth of metabolism, and one genotype study found
+  an association for CYP2C9 and none for CYP2C19; the row is `minor` with the disagreement beside it (keep, or drop
+  the CYP2C19 half).
+
+**O6. Fractions** (section 5). 137 edges carry a figure in the source's own terms, of three kinds that are not
+comparable (a share of dose from mass balance, a share of metabolism in vitro, a fold change of exposure by genotype
+or inhibitor); 199 carry none. The `clears` edge as built today has a sign and no share
+(`mechanistic_pathway_learning/graph/drug_entry_nodes.py`).
+- (a) The edges carry no share; the role and the stated figure stay in the table as a record. This is the less
+  physiological choice, and its justification under CLAUDE.md's modelling rule would be the uniform-method rule:
+  figures of three kinds on a third of the edges would put differences between medications that are differences of
+  method.
+- (b) The role sets an ordinal weight by rule (`main` above `contributing` above `minor`), specified and not
+  learned. The roles come from the label's wording for most rows, so the method is nearly uniform.
+- (c) Stated shares are used where they exist. Only the mass-balance and in-vitro figures are shares; a fold change
+  is not one.
+- The pass does not lean between (a) and (b): it is a modelling choice outside what the sources settle. It leans
+  against (c).
+
+**O7. What the combined perturbation carries when no subgroup symptom is sourced** (section 8). Of the 24 pairs with
+an FDA pharmacogenetic edge, one (atomoxetine with CYP2D6) has subgroup symptoms that the crosswalk holds:
+`insomnia`, `depressed_mood` and `somnolence_or_hypersomnia`, each from the label's tables alone. Five pairs name a
+reaction the crosswalk does not hold (QT prolongation three times; orthostatic hypotension and bradycardia; an
+unitemised central-nervous-system toxicity). Eighteen name none. And the expanded table adds some three hundred
+pairs for which no subgroup source was sought at all.
+- (a) A pair with no sourced subgroup symptom carries the medication's own positives and nothing more.
+- (b) A pair with no sourced subgroup symptom is not labelled, and stays out of the loss, until one is sourced.
+- (c) As (a) or (b), and the three atomoxetine labels wait for a second independent source, since Michelson et al.
+  2007 shares its trials with the label (section 8).
+- The pass does not lean: this is the owner's reading of their own "Q4 source the symptoms", and it is shared with
+  pass P7 (decision 9.107 (c)), whose record did not exist when this was written. The two are to be reconciled.
+
+**O8. Three readings of label terms against the crosswalk** (section 8), each on its own:
+- "Sleep disorder" and "Feeling jittery" (adult table): (a) unmapped, as now; (b) the owner names a crosswalk term.
+  *The pass leans to (a): neither is literally a term the crosswalk holds.*
+- "central nervous system toxicity" for phenytoin and fosphenytoin with CYP2C9: (a) unmapped, as now; (b) a later
+  pass sources the itemised reactions from the literature on CYP2C9 poor metabolisers.
+- `depressed_mood` and `somnolence_or_hypersomnia` are in the pediatric table only: (a) the combined perturbation
+  carries them regardless of age, as now; (b) they are recorded as pediatric and held out. The pass does not lean.
+
+**O9. Six FDA edges that the sources frame differently** (section 10; no contradiction). For clobazam with CYP2C19
+and tetrabenazine with CYP2D6 the enzyme clears the active metabolite, not the parent; pimozide's label ranks CYP2D6
+below CYP3A4; protriptyline's rests on a class statement; doxepin's label defers to the literature; brivaracetam's
+CYP2C19 route is the secondary one.
+- (a) All six stay as edges on the medication, with the role and note the rows now carry, and the parent's own main
+  enzyme added as a row (clobazam with CYP3A4). *The pass leans here; it is what answer 14 says of FDA rows no source
+  contradicts.*
+- (b) For clobazam and tetrabenazine the edge is drawn so that it says "active metabolite", if the graph can hold
+  that; whether it can is the session's to report.
+
+**O10. Thirteen committed rows marked False whose label says the enzyme metabolises the medication** (section 10).
+CYP2D6 with amitriptyline, amoxapine, amphetamine, clomipramine, desipramine, donepezil, imipramine, nortriptyline,
+paroxetine, risperidone, tramadol and venlafaxine, and CYP2C19 with diazepam. The committed table marks them False
+by its own rules; the coverage rows propose an edge on the label's statement. *(Corrected 12 December 2026, fix pass
+on Fable 5.2: rounds
+14 and 15 wrote that all thirteen are False because FDA's description states no direction. That holds for twelve,
+whose rows in `configs/drug_clearing_enzymes.csv` carry the reason "no direction stated". Tramadol's two rows
+(ultrarapid and poor metabolisers, so the thirteen pairs are fourteen rows) carry another reason, set in
+`experiments/build_drug_clearing_enzymes.py`: "the enzyme forms the active compound, or the row is about more
+enzyme: the sign of a clearance edge would be wrong".)*
+- (a) The expanded table holds an edge for each; the committed column keeps its meaning. *The pass leans here for
+  twelve of them: "which enzyme clears it" is the question the graph asks.*
+- (b) No edge where the committed row says False.
+- Tramadol is its own case: CYP2D6 forms its active metabolite, so a poor metaboliser has more of the parent and
+  less of the active species. An edge that only says "clears the parent" is true and would point the opioid effect
+  the wrong way. (a) Edge as for the others; (b) no edge until the graph can hold the metabolite; (c) the owner
+  rules it separately. The pass leans to (c). *(Corrected 12 December 2026, fix pass on Fable 5.2: this is not new to
+  the committed
+  table. Its builder already excludes tramadol for this very reason, quoted above, so (a) for tramadol would
+  reverse a committed exclusion and the reason recorded for it, and (b) keeps it. The lean to (c) stands.)*
+
+**O11. Ten medications whose source names an enzyme family and no member** (section 9.2): articaine, etomidate,
+hydroxybutyrate, naratriptan, oxcarbazepine, oxymorphone, phenelzine, pyridostigmine, remifentanil and rivastigmine.
+- (a) No edge until a source names the member (the state of the rows; CLAUDE.md's rule against a gene by analogy).
+  *The pass leans here.*
+- (b) As (a), and a targeted Fable pass reads full texts for the ten.
+- *(Corrected 12 December 2026, fix pass on Fable 5.2: rounds 14 and 15 listed nine, without hydroxybutyrate; section
+  9.2 says why it
+  belongs here.)* Hydroxybutyrate differs from the other nine in two ways: its CSV row does not yet carry the label's
+  wording, and no literature search for the gene has been run for it, so under either option that search is owed
+  first (section 12.2, items 6 and 12).
+- For phenelzine and rivastigmine the family named is also the medication's own target (monoamine oxidase;
+  cholinesterases). Should a member be sourced, the edge would join an enzyme the medication already acts on; the
+  pass flags it and proposes nothing.
+
+**O12. Four of the seventeen `none` rows** (section 9.3), each on its own:
+- lisdexamfetamine, a prodrug of dexamfetamine: (a) `none`, as the label says of the prodrug; (b) it is entered as
+  the active species is, with amphetamine's enzymes, in the way decision 9.117 enters deutetrabenazine as
+  tetrabenazine. The pass leans to (b) on physiology and notes that it is a ruling about how a medication is
+  entered, which is not this pass's.
+- paliperidone: (a) `none`, following the label's in-vivo statement, as now; (b) `minor` rows for CYP2D6 and CYP3A4
+  on the in-vitro statement. The pass leans to (a).
+- apomorphine and cabergoline: (a) `none`, as now; (b) `unknown` with the route named, like the rows of O11, so that
+  they read as not yet sourced. *The pass leans to (b): neither gives an edge, and (b) is the more accurate record.*
+  *(Corrected 12 December 2026, fix pass on Fable 5.2.)* For apomorphine the US label is the only source read: the EMA
+  request failed
+  and no second source has been tried (section 9.3).
+
+## 12. Status: what is done, what is owed, and which model did what
+
+*Written on Fable 5.2 on 12 December 2026 (round 15), in final form; it replaces the provisional note round 14 left
+here before its batch-F step. Counts were retaken from `proposed_clears_rows.csv` in round 15 (MD5
+`43716bfcacdccc8b2856ab41d8619230`, unchanged since round 8) and agree with section 6's round-13 column.*
+
+### 12.1 What is done
+
+- Sections 0 to 12 of this record are written. The pass proposes; it rules nothing, and no config, code, decision row,
+  preregistration text or study-sheet content was touched.
+- `proposed_clears_rows.csv`: 420 rows over the 222 medications of section 2; 336 candidate edges over 150
+  medications and 38 enzymes (main 141, contributing 126, minor 69); 17 medications with the role `none`; 55 with
+  neither. It holds curation batches 1 to 10 and the second sources of rounds 2 and 4. `build_rows.py` needs no rerun
+  until a further batch is written.
+- `subgroup_symptoms_q4.csv`: 23 rows (section 8).
+- The twelve questions for the owner, each with options and the pass's lean (section 11).
+- No graph was built or measured for this record; every count is a count of proposed rows.
+
+### 12.2 What is owed
+
+1. **Batch F: the eight medications of section 9.1, left for the owner.** Round 7 (Fable 5.2) determined their rows
+   from the saved abstracts and stopped before writing them. Each later attempt to write them had to read the
+   sentences again, because `add_rows_round6.py` takes the quotation in its spec line and refuses one that is not
+   literally in the saved abstract, and each was stopped by a safety classifier: on Opus 5.5 in rounds 8 and 13 and on
+   Fable 5.2 in round 14 (a reply of round 7 itself was stopped the same way). So the classifier has stopped this step on every model that tried it, and no route that
+   avoids re-reading the sentences was found. **No batch-F row is in `curation_batch10_spec.txt` or in the CSV.** Round
+   15 did not read the batch-F papers or their abstracts. What stands is section 9.1's table (gene, role and PubMed
+   id, no quotation), which is the Fable reading of round 7 as the progress log holds it. *(Corrected 12 December
+   2026, fix pass on Fable 5.2:
+   that reading is unverified and model-uncertain by the pass's own convention, having been logged just before round
+   7's switch to Opus 4.8 and restated in a stop note written after it; round 8's log ends "not written, not
+   re-verified" and no round has re-verified it since, so the table's gene and role cells are unchecked and are not
+   to be built on until each is checked against its saved abstract.)* Written as section 9.1 gives
+   them, the eight would move the medications with an edge from 150 to 158 and those with neither an edge nor `none`
+   from 55 to 47; each row would rest on abstracts alone, four of the eight medications on one paper. Their thirteen
+   papers are not in section 12.4's list and have no bibliography entry or licence check.
+2. **The 38 medications only the v5 table can answer** (section 2). The pass worked through the 222 medications of
+   `configs/drug_administration_routes_v4.csv`; the v5 table of 12 November 2026 counted 260 and is not on this
+   container. `fetch_sources.py` reruns on any list once the fine stage of `scripts/rebuild_v5_job.sh` has written the
+   table. Until then nothing in this record is evidence about those 38, in either direction.
+3. **Second sources** (the manual-curation rule). 188 of the 336 edges rest on one kind of source (103 the label, 58
+   the primary literature, 14 ChEMBL, 7 EMA, 5 CPIC, 1 an earlier label through ChEMBL); 35 of them are main edges,
+   18 of those with no paper, and eight of batch 10's main edges rest on one paper (section 6). The literature
+   searches of rounds 2 and 4 covered single-source main rows only. Whether a single-source edge enters a build is
+   O3; the search for the rest is owed whichever way O3 is answered.
+4. **CPIC's data-usage policy** at `www.clinpgx.org/page/dataUsagePolicy` was not opened (section 3). The five edges
+   that rest on CPIC alone, and every CPIC level on a row, wait on it (O2). Reading it is a licence verification and
+   so Opus work.
+5. **The seventeen `none` rows** rest on the FDA label alone; nine have an EMA document that was not read against the
+   label's sentence (section 9.3). Four are flagged for the owner (O12). *(Corrected 12 December 2026, fix pass on
+   Fable 5.2: nine, not
+   the ten first written. Apomorphine's EMA request failed with HTTP 404 under a guessed brand name, so for it a
+   second source is owed and has not been tried; apomorphine is one of O12's four.)*
+6. **The routes not yet taken for the 47** (section 9.2): a second agency's product information for the twelve with
+   no US label answering (the Health Canada monographs of decision 9.34 were not read; the UK eMC is closed by its
+   terms); the AGNP 2026 consensus guideline, which the publisher's robots file closed to the reader and which the
+   owner can open at `https://doi.org/10.1055/a-2860-7861` (O4); and a wider literature search than one query a
+   medication with five results kept. Zanger and Schwab 2013 (PMID 23333322) was found and not read (section 7).
+   *(Corrected 12 December 2026, fix pass on Fable 5.2.)* Also owed: the literature search for hydroxybutyrate, which
+   the sweep left
+   out, and a rerun of the label and EMA extraction with an enzyme pattern that catches dehydrogenases (section 9.2).
+7. **Full texts.** Every paper was read as its abstract only, including where a PubMed Central copy exists. A
+   fraction or a rank taken from an abstract has not been checked against the paper's tables (O6).
+8. **Reconciliation with pass P7** (decision 9.107 (c)), which shares section 8's sourcing and has no record yet.
+9. **The recheck of the waived parts.** Rounds 14 and 15 did not recheck what rounds 8 to 13 made on Opus 5.5.
+   Whether a recheck on Fable is owed is the owner's open question (sheet Nos. 166 and 167); until it is answered the
+   waived parts stay flagged where they stand and are named in 12.3.
+10. **Opus work for the session, not for a Fable pass** (CLAUDE.md, "Models"): the `docs/references.bib` entries and
+    the licence checks for the works of section 12.4 and the other papers of section 7; and the fields of
+    `literature_read.tsv` for round 6's 27 works, which that file does not hold (it was last written before batch
+    10, with 68 works). `references_draft.bib` holds seven entries, all from round 1 and, by section 7, each confirmed
+    against PubMed through the connector in round 2 (PMIDs 16565174, 12732356, 18838507, 22838952, 23554428, 9010622
+    and 17242628; the last is cited in section 8 and is not in `literature_read.tsv`). No other work has a draft
+    entry, and none of the 54 works of 12.4 is among the seven.
+11. **Small corrections not made**, none changing a count: `summary_table.md` is as of round 2 and carries nothing
+    written after it, batch 10 included; "Lumateperone" is capitalised in the CSV's medication column where
+    every other name is lower case; a script counting non-empty cells of `fraction_or_size` counts 185 of the 336
+    edges where 137 carry a figure or size statement (section 6). Section 3's table pointed to section 10 for the papers'
+    licences; round 15 corrected the pointer to section 7 and `literature_read.tsv`.
+12. *(Corrected 12 December 2026, fix pass on Fable 5.2.)* **Hydroxybutyrate's row in `proposed_clears_rows.csv` is
+    wrong** (line 186:
+    `none named`, `unknown`, "none read"). Its US label names a "GHB dehydrogenase" and a transhydrogenase, with no
+    gene (section 9.2). The row is to be corrected to the label's wording with the label as its source, through
+    `curation_batch1.txt` and a rerun of `build_rows.py`; it stays without an edge, so no count changes, but the
+    CSV's MD5 quoted in sections 0 and 12 will.
+
+### 12.3 Which model made which part
+
+The model is the one each round's system prompt stated; the progress log records it at the start of every round.
+
+| Rounds | Model | What it made |
+|---|---|---|
+| 1 to 7 (8 December 2026) | Fable 5.2 (`claude-fable-5-2`) | Sections 1 to 5, 7, 8 and 10, and section 6 as round 5 wrote it for the 390-row CSV. Every data product in the folder except those named in the next row: the saved pages and extracts, `curation_batch1.txt` to `curation_batch9.txt`, `second_sources_round2.txt` (rounds 2 and 4), `subgroup_symptoms_q4.csv`, `summary_table.md`, `literature_read.tsv`, `unsourced_sweep_digest.txt`, the seven entries of `references_draft.bib`, and the 48 rows of `curation_batch10_spec.txt` (round 6). The reading that determined batch F's rows (round 7), which no round has written. *(Corrected 12 December 2026, fix pass on Fable 5.2: that reading is unverified and model-uncertain by the pass's own convention, logged just before round 7's switch to Opus 4.8 and re-verified by no round; sections 9.1 and 12.2 item 1.)* |
+| 8 to 13 (8 December 2026) | Opus 5.5 (`claude-opus-5-5`), **under the owner's waiver of 8 December 2026** (the head of this record quotes it) | The two fixes to `build_rows.py` (its glob and its author pattern); the fold-in of the 48 batch-10 rows into `proposed_clears_rows.csv`, giving 420 rows and 336 edges (round 8, re-verified in round 9 by rerunning `add_rows_round6.py`); the "Waived pass" paragraph at the head; and the round-13 counts of section 6, marked there "(round 13, waiver)". Rounds 8 to 12 each stopped when a system notice switched the model to Opus 4.8; nothing was finished on that model. |
+| 14 (12 December 2026) | Fable 5.2, not under the waiver | Sections 9 and 11 whole (section 9 replacing an unlogged draft that stood under a waiver marker); the correction of the head's waiver item; a provisional section 12. Stopped by a safety classifier at batch F. |
+| 15 (12 December 2026) | Fable 5.2, not under the waiver | Section 0; this section in final form, with the list of 12.4; the head's round-14 item corrected to say which round wrote sections 0 and 12; the pointer in section 3's last table row. No source was read and no row changed. |
+
+So the rows of the CSV were all read on Fable (batches 1 to 9 written on Fable; batch 10 read and specified on Fable
+in round 6 and folded in on Opus 5.5, by a script that refuses a quotation not literally in its saved abstract). What
+exists only as waived work is the two script fixes, the fold-in step and the round-13 counts; round 15's recount of
+the CSV agrees with those counts (420 rows, 336 edges, 150 medications, 38 enzymes, the role split and the split by
+kinds of source), which is a check of arithmetic and not the Fable recheck of sheet Nos. 166 and 167.
+
+### 12.4 The works relied on in rounds 4 and 6, for the session's bibliography entries and licence checks
+
+*Made by script in round 15 (scratch `p5r15/works.py`), printing identifiers only: the PubMed ids are those of the
+specification tuples of `add_second_sources_round4.py` (round 4) and of `curation_batch10_spec.txt` (round 6); author,
+year, journal, DOI and PMCID are the fields of the saved Europe PMC record, and the copy read is the saved response
+that holds it. No abstract was read again to make it. The bibliography entries and the licence checks are the
+session's, on Opus.*
+
+**54 works: 27 in round 4, 27 in round 6, none in both.** Every one is cited by PubMed id in
+`proposed_clears_rows.csv`, and every saved page named is in `clearing_enzyme_coverage_2026-12-08/pages/`. For all 54
+the copy read is **the abstract in Europe PMC's core record**; no full text was read, including for the nine that
+have a PMCID. Round 4's 27 are also in `literature_read.tsv`, with the same DOIs and with Europe PMC's licence field;
+round 6's 27 are not in that file. None of the 54 is in `references_draft.bib`, and no licence is verified for any.
+
+What the session will need beyond the table:
+
+- **No DOI in the Europe PMC record for five** (PMIDs 9224778, 11602525 and 9616194 of round 4; 11159802 and 11259331
+  of round 6). All five are in *Drug Metabolism and Disposition*; the DOI is to be taken from PubMed or Crossref, not
+  assumed absent.
+- **Nine have a PMCID**, where a PubMed Central licence statement may be read: round 4's 41562504, 16390352, 10417495
+  and 15752377; round 6's 20570945, 40925219, 9431830, 36200172 and 12721102.
+- **Three are reviews** by Europe PMC's publication type (PMIDs 12826984, 22014129 and 9825084, all round 4); a review
+  is a secondary source on its row (section 7).
+- All 54 are journal articles in MEDLINE (the searches were limited to `SRC:MED`); none is a preprint record. Three
+  are from 2025 or 2026 (PMIDs 40543327, 40925219 and 41562504).
+- The 41 other works of `literature_read.tsv` and the thirteen batch-F papers of section 9.1 are outside this
+  list; the first are in that file with their identifiers, the second wait on item 1 of 12.2.
+
+| Round | Work | PMID | DOI | PMCID | Copy read (abstract in the saved Europe PMC response, `pages/`) | Rows it is used on |
+|---|---|---|---|---|---|---|
+| 4 | Arlander et al. 1998, Clin Pharmacol Ther | 9834040 | 10.1016/s0009-9236(98)90131-x | none | `b72794b9ec700559.txt` | ropivacaine / CYP1A2 |
+| 4 | Beedham et al. 2003, J Clin Psychopharmacol | 12826984 | 10.1097/01.jcp.0000084028.22282.f2 | none | `b0496130e3ba50ba.txt` | ziprasidone / AOX1 |
+| 4 | Bloomer et al. 1997, Drug Metab Dispos | 9224778 | none in the record | none | `47e7c12312c84928.txt` | ropinirole / CYP1A2 |
+| 4 | Boinpally et al. 2014, Clin Ther | 25236915 | 10.1016/j.clinthera.2014.08.003 | none | `bb569e8463e91ffe.txt` | vilazodone / CYP3A4 |
+| 4 | Boinpally et al. 2026, Clin Pharmacol Drug Dev | 41562504 | 10.1002/cpdd.70010 | PMC12821552 | `a3e449e6bcfd36bf.txt` | ubrogepant / CYP3A4 |
+| 4 | Cui et al. 2016, Xenobiotica | 26864332 | 10.3109/00498254.2015.1129565 | none | `f9cca45834db4d75.txt` | suvorexant / CYP3A4 |
+| 4 | Desta et al. 1998, J Pharmacol Exp Ther | 9580580 | 10.1016/s0022-3565(24)37449-x | none | `e36256583bf0cfaf.txt` | pimozide / CYP3A4 |
+| 4 | Dixon et al. 1994, Biochem Pharmacol | 8161354 | 10.1016/0006-2952(94)90397-2 | none | `d661133ba1372e6a.txt` | sumatriptan / MAOA |
+| 4 | Fogelman et al. 1999, Neuropsychopharmacology | 10192828 | 10.1016/s0893-133x(98)00113-4 | none | `ffd5053ef6442273.txt` | venlafaxine / CYP3A4 |
+| 4 | Giraud et al. 2004, Drug Metab Dispos | 15483195 | 10.1124/dmd.32.11.1279 | none | `9e760984b2d5d8eb.txt` | clobazam / CYP3A4 |
+| 4 | Grimm et al. 2006, Br J Clin Pharmacol | 16390352 | 10.1111/j.1365-2125.2005.02507.x | PMC1884989 | `8b36445126e78af9.txt` | quetiapine / CYP3A4 |
+| 4 | Hamelin et al. 1996, Clin Pharmacol Ther | 8941024 | 10.1016/s0009-9236(96)90147-2 | none | `36fbae135a95a161.txt` | fluoxetine / CYP2D6 |
+| 4 | Hidestrand et al. 2001, Drug Metab Dispos | 11602525 | none in the record | none | `4f10ad73935c3c51.txt` | deprenyl / CYP3A4 |
+| 4 | Jankovic and Clarence-Smith 2011, Expert Rev Neurother | 22014129 | 10.1586/ern.11.149 | none | `77d2c5df3e23d637.txt` | tetrabenazine / CBR1 |
+| 4 | Kobayashi et al. 1997, J Pharmacol Exp Ther | 9023308 | 10.1016/s0022-3565(24)36462-6 | none | `5d344596e15d25a9.txt` | citalopram / CYP3A4 |
+| 4 | Kummer et al. 2011, Eur J Clin Pharmacol | 20857093 | 10.1007/s00228-010-0893-3 | none | `ba963da81b0b6cf5.txt` | oxycodone / CYP3A4 |
+| 4 | Lalovic et al. 2004, Drug Metab Dispos | 15039299 | 10.1124/dmd.32.4.447 | none | `ba963da81b0b6cf5.txt` | oxycodone / CYP3A4 |
+| 4 | Luer and Rhoney 1998, Ann Pharmacother | 9825084 | 10.1345/aph.18053 | none | `55d882e4e9ee877a.txt` | tiagabine / CYP3A4 |
+| 4 | Margolis et al. 2000, Drug Metab Dispos | 10997938 | 10.1016/s0026-895x(24)12048-2 | none | `36fbae135a95a161.txt` | fluoxetine / CYP2D6 |
+| 4 | Noetzli et al. 2013, Ther Drug Monit | 23503455 | 10.1097/ftd.0b013e318282ff02 | none | `c0aa9f405ec15799.txt` | galantamine / CYP3A4 |
+| 4 | Obach et al. 2012, Xenobiotica | 22559212 | 10.3109/00498254.2012.683203 | none | `b0496130e3ba50ba.txt` | ziprasidone / AOX1 |
+| 4 | Ono et al. 1996, Xenobiotica | 8948091 | 10.3109/00498259609050260 | none | `1a9d1c46053f6ddc.txt` | diazepam / CYP3A4 |
+| 4 | Ramírez et al. 2004, Drug Metab Dispos | 15319333 | 10.1016/s0090-9556(24)02975-1 | none | `01e4d287c4626ed3.txt` | meperidine / CYP3A4 |
+| 4 | Rotzinger et al. 1998, Drug Metab Dispos | 9616194 | none in the record | none | `f61cd2e275f49cff.txt` | trazodone / CYP3A4 |
+| 4 | Sanderink et al. 1997, J Pharmacol Exp Ther | 9316860 | 10.1016/s0022-3565(24)36944-7 | none | `4ac1ae44567e9f45.txt` | riluzole / CYP1A2 |
+| 4 | Van Haarst et al. 1999, Br J Clin Pharmacol | 10417495 | 10.1046/j.1365-2125.1999.00011.x | PMC2014288 | `9e183e02877f9090.txt` | rizatriptan / MAOA |
+| 4 | van Kan et al. 2005, Br J Clin Pharmacol | 15752377 | 10.1111/j.1365-2125.2004.02233.x | PMC1884790 | `4ac1ae44567e9f45.txt` | riluzole / CYP1A2 |
+| 6 | Akutsu et al. 2007, Drug Metab Dispos | 17020955 | 10.1124/dmd.106.012088 | none | `8a673b51d91b431e.txt` | diphenhydramine / CYP2D6; diphenhydramine / CYP1A2; diphenhydramine / CYP2C9; diphenhydramine / CYP2C19 |
+| 6 | Bardhi et al. 2025, Drug Metab Dispos | 40543327 | 10.1016/j.dmd.2025.100104 | none | `a52b7853719d1167.txt` | temazepam / UGT2B7; temazepam / UGT1A9; temazepam / UGT2B15; temazepam / UGT1A6 |
+| 6 | Bargetzi et al. 1989, Clin Pharmacol Ther | 2582709 | 10.1038/clpt.1989.180 | none | `8ea89e9524bc1be1.txt` | lidocaine / CYP3A4 |
+| 6 | Becquemont et al. 1999, Drug Metab Dispos | 10460808 | 10.1016/s0090-9556(24)15027-1 | none | `cd0cb6359e9705a5.txt` | zopiclone / CYP3A4; zopiclone / CYP2C8 |
+| 6 | Benetton et al. 2004, Xenobiotica | 15268978 | 10.1080/00498250310001657559 | none | `6ba96ca0ae133015.txt` | hydromorphone / CYP3A4; hydromorphone / CYP2C9 |
+| 6 | Brachtendorf et al. 2002, Pharmacol Toxicol | 12071336 | 10.1034/j.1600-0773.2002.900306.x | none | `878f32857c4878d5.txt` | maprotiline / CYP2D6; maprotiline / CYP1A2 |
+| 6 | Claessens et al. 2010, Drug Metab Dispos | 20570945 | 10.1124/dmd.110.033878 | PMC2939473 | `436b6d7561f4da09.txt` | clonidine / CYP2D6 |
+| 6 | Coates et al. 2025, Drug Metab Dispos | 40925219 | 10.1016/j.dmd.2025.100135 | PMC12597549 | `6ba96ca0ae133015.txt` | hydromorphone / UGT2B7 |
+| 6 | Coller et al. 1999, Xenobiotica | 10574680 | 10.1080/004982599238056 | none | `d635261dc5941f1f.txt` | flunitrazepam / CYP2C19 |
+| 6 | Gantenbein et al. 2000, Drug Metab Dispos | 10725304 | 10.1016/s0090-9556(24)15053-2 | none | `c81858b07065c50b.txt` | bupivacaine / CYP3A4 |
+| 6 | Hesse et al. 2001, Drug Metab Dispos | 11159802 | none in the record | none | `d635261dc5941f1f.txt` | flunitrazepam / CYP3A4 |
+| 6 | Kilicarslan et al. 2001, Drug Metab Dispos | 11259331 | none in the record | none | `d635261dc5941f1f.txt` | flunitrazepam / CYP3A4; flunitrazepam / CYP2C19 |
+| 6 | Kirkwood et al. 1997, Br J Clin Pharmacol | 9431830 | 10.1046/j.1365-2125.1997.t01-1-00626.x | PMC2042888 | `42299017ae22d807.txt` | dihydrocodeine / CYP2D6; dihydrocodeine / CYP3A4 |
+| 6 | Kirkwood et al. 1998, Clin Exp Pharmacol Physiol | 9590580 | 10.1111/j.1440-1681.1998.t01-19-.x | none | `42299017ae22d807.txt` | dihydrocodeine / UGT2B7 |
+| 6 | Lautala et al. 2000, Drug Metab Dispos | 11038168 | 10.1016/s0090-9556(24)15088-x | none | `7c597978147594f2.txt` | entacapone / UGT1A9; entacapone / UGT2B7; entacapone / UGT2B15 |
+| 6 | Liang et al. 2020, Eur J Pharm Sci | 31648049 | 10.1016/j.ejps.2019.105093 | none | `adeaabb559d4f168.txt` | nalbuphine / UGT2B7; nalbuphine / UGT1A3; nalbuphine / UGT1A9 |
+| 6 | Loureiro et al. 2011, Drug Metab Dispos | 21673130 | 10.1124/dmd.111.038620 | none | `0ca698e89ab9b772.txt` | eslicarbazepine / UGT2B4; eslicarbazepine / UGT1A4; eslicarbazepine / UGT1A9; eslicarbazepine / UGT2B7; eslicarbazepine / UGT2B17 |
+| 6 | Messina et al. 1997, J Pharmacol Exp Ther | 9316878 | 10.1016/s0022-3565(24)36947-2 | none | `dcc00857fae46996.txt` | nicotine / CYP2A6 |
+| 6 | Nakajima et al. 1996, Drug Metab Dispos | 8937855 | 10.1016/s0090-9556(25)08453-3 | none | `dcc00857fae46996.txt` | nicotine / CYP2A6 |
+| 6 | Orlando et al. 2004, Clin Pharmacol Ther | 14749694 | 10.1016/j.clpt.2003.09.007 | none | `8ea89e9524bc1be1.txt` | lidocaine / CYP1A2 |
+| 6 | Ota et al. 2019, Biopharm Drug Dispos | 31691978 | 10.1002/bdd.2209 | none | `42299017ae22d807.txt` | dihydrocodeine / CYP2D6; dihydrocodeine / CYP3A4; dihydrocodeine / UGT2B7; dihydrocodeine / UGT2B4 |
+| 6 | Sato et al. 2022, J Toxicol Sci | 35786679 | 10.2131/jts.47.277 | none | `cdba15ce1f806401.txt` | felbamate / CYP2E1; felbamate / CYP2C8; felbamate / CYP2C9; felbamate / CES1 |
+| 6 | Stancil et al. 2022, Clin Transl Sci | 36200172 | 10.1111/cts.13399 | PMC9652442 | `367b37ea6b067190.txt` | naltrexone / AKR1C4 |
+| 6 | Tsuji et al. 1996, Environ Toxicol Pharmacol | 21781739 | 10.1016/s1382-6689(96)00066-x | none | `f929116d6b2dbc48.txt` | pentobarbital / CYP2B6; pentobarbital / CYP2D6 |
+| 6 | Wang et al. 2000, Drug Metab Dispos | 10901707 | 10.1016/s0090-9556(24)15170-7 | none | `8ea89e9524bc1be1.txt` | lidocaine / CYP1A2; lidocaine / CYP3A4 |
+| 6 | Wienkers et al. 1999, Drug Metab Dispos | 10534319 | 10.1016/s0090-9556(24)14936-7 | none | `15ad8eab19b75f39.txt` | reboxetine / CYP3A4 |
+| 6 | Wójcikowski et al. 2003, Br J Pharmacol | 12721102 | 10.1038/sj.bjp.0705195 | PMC1573803 | `aef6fe5f121a3474.txt` | promazine / CYP1A2; promazine / CYP3A4; promazine / CYP2C19 |
