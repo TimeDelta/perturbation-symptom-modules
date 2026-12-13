@@ -1,0 +1,78 @@
+== F1. A competitive antagonist against its endogenous agonist (Q3 a) ==
+  baseline agonist occupancy 0.09 (controls, Abi-Dargham 2000 (SOURCED 9%)); in vivo antagonist occupancy 0.65: l=0.099 b=2.041; C/(C+Kd) without tone 0.671; exact change of agonist occupancy -0.650
+      tone +50%: exact -0.483; additive node -0.195; with a Michaelis-Menten edge map -0.215; product (1-occ)(1+f)-1 with f the edge map -0.498
+      tone +100%: exact -0.321; additive node +0.260; with a Michaelis-Menten edge map +0.185; product (1-occ)(1+f)-1 with f the edge map -0.358
+      tone +250%: exact +0.136; additive node +1.625; with a Michaelis-Menten edge map +1.207; product (1-occ)(1+f)-1 with f the edge map +0.000
+  baseline agonist occupancy 0.09 (controls, Abi-Dargham 2000 (SOURCED 9%)); in vivo antagonist occupancy 0.70: l=0.099 b=2.564; C/(C+Kd) without tone 0.719; exact change of agonist occupancy -0.700
+      tone +50%: exact -0.556; additive node -0.245; with a Michaelis-Menten edge map -0.265; product (1-occ)(1+f)-1 with f the edge map -0.569
+      tone +100%: exact -0.416; additive node +0.210; with a Michaelis-Menten edge map +0.135; product (1-occ)(1+f)-1 with f the edge map -0.450
+      tone +250%: exact -0.016; additive node +1.575; with a Michaelis-Menten edge map +1.157; product (1-occ)(1+f)-1 with f the edge map -0.143
+  baseline agonist occupancy 0.09 (controls, Abi-Dargham 2000 (SOURCED 9%)); in vivo antagonist occupancy 0.80: l=0.099 b=4.396; C/(C+Kd) without tone 0.815; exact change of agonist occupancy -0.800
+      tone +50%: exact -0.703; additive node -0.345; with a Michaelis-Menten edge map -0.365; product (1-occ)(1+f)-1 with f the edge map -0.713
+      tone +100%: exact -0.607; additive node +0.110; with a Michaelis-Menten edge map +0.035; product (1-occ)(1+f)-1 with f the edge map -0.633
+      tone +250%: exact -0.330; additive node +1.475; with a Michaelis-Menten edge map +1.057; product (1-occ)(1+f)-1 with f the edge map -0.429
+  baseline agonist occupancy 0.19 (untreated schizophrenia (SOURCED 19%)); in vivo antagonist occupancy 0.65: l=0.235 b=2.293; C/(C+Kd) without tone 0.696; exact change of agonist occupancy -0.650
+      tone +50%: exact -0.492; additive node -0.245; with a Michaelis-Menten edge map -0.280; product (1-occ)(1+f)-1 with f the edge map -0.521
+      tone +100%: exact -0.344; additive node +0.160; with a Michaelis-Menten edge map +0.031; product (1-occ)(1+f)-1 with f the edge map -0.412
+      tone +250%: exact +0.050; additive node +1.375; with a Michaelis-Menten edge map +0.723; product (1-occ)(1+f)-1 with f the edge map -0.169
+  baseline agonist occupancy 0.19 (untreated schizophrenia (SOURCED 19%)); in vivo antagonist occupancy 0.70: l=0.235 b=2.881; C/(C+Kd) without tone 0.742; exact change of agonist occupancy -0.700
+      tone +50%: exact -0.562; additive node -0.295; with a Michaelis-Menten edge map -0.330; product (1-occ)(1+f)-1 with f the edge map -0.589
+      tone +100%: exact -0.432; additive node +0.110; with a Michaelis-Menten edge map -0.019; product (1-occ)(1+f)-1 with f the edge map -0.496
+      tone +250%: exact -0.081; additive node +1.325; with a Michaelis-Menten edge map +0.673; product (1-occ)(1+f)-1 with f the edge map -0.288
+  baseline agonist occupancy 0.19 (untreated schizophrenia (SOURCED 19%)); in vivo antagonist occupancy 0.80: l=0.235 b=4.938; C/(C+Kd) without tone 0.832; exact change of agonist occupancy -0.800
+      tone +50%: exact -0.706; additive node -0.395; with a Michaelis-Menten edge map -0.430; product (1-occ)(1+f)-1 with f the edge map -0.726
+      tone +100%: exact -0.615; additive node +0.010; with a Michaelis-Menten edge map -0.119; product (1-occ)(1+f)-1 with f the edge map -0.664
+      tone +250%: exact -0.361; additive node +1.225; with a Michaelis-Menten edge map +0.573; product (1-occ)(1+f)-1 with f the edge map -0.525
+
+== F2. State-dependent block: occupancy against the inactivated share (Q3 b) ==
+  lamotrigine (SOURCED K_I 7 uM, K_R > 200 x K_I: 1400 uM used as the lower bound), C=4 uM -> occupancy  h=0.08: 0.046; h=0.19: 0.100; h=0.36: 0.172; h=0.57: 0.246
+  lamotrigine (SOURCED K_I 7 uM, K_R > 200 x K_I: 1400 uM used as the lower bound), C=8 uM -> occupancy  h=0.08: 0.088; h=0.19: 0.182; h=0.36: 0.293; h=0.57: 0.395
+  lamotrigine (SOURCED K_I 7 uM, K_R > 200 x K_I: 1400 uM used as the lower bound), C=30 uM -> occupancy  h=0.08: 0.266; h=0.19: 0.454; h=0.36: 0.609; h=0.57: 0.710
+  phenytoin (SOURCED K_I 7 uM; K_R not in the abstract: 1400 uM TEST), C=4 uM -> occupancy  h=0.08: 0.046; h=0.19: 0.100; h=0.36: 0.172; h=0.57: 0.246
+  phenytoin (SOURCED K_I 7 uM; K_R not in the abstract: 1400 uM TEST), C=8 uM -> occupancy  h=0.08: 0.088; h=0.19: 0.182; h=0.36: 0.293; h=0.57: 0.395
+  phenytoin (SOURCED K_I 7 uM; K_R not in the abstract: 1400 uM TEST), C=30 uM -> occupancy  h=0.08: 0.266; h=0.19: 0.454; h=0.36: 0.609; h=0.57: 0.710
+  carbamazepine (SOURCED K_I 25 uM; K_R TEST 5000 uM), C=4 uM -> occupancy  h=0.08: 0.013; h=0.19: 0.030; h=0.36: 0.055; h=0.57: 0.084
+  carbamazepine (SOURCED K_I 25 uM; K_R TEST 5000 uM), C=8 uM -> occupancy  h=0.08: 0.026; h=0.19: 0.058; h=0.36: 0.104; h=0.57: 0.155
+  carbamazepine (SOURCED K_I 25 uM; K_R TEST 5000 uM), C=30 uM -> occupancy  h=0.08: 0.092; h=0.19: 0.189; h=0.36: 0.304; h=0.57: 0.407
+
+== F3. Available (non-inactivated) share against the settled potential (Q3 d) ==
+  Nav1.1 (Qiao 2014, SOURCED Vh -59.4, k 5.5): -82.6 mV: 0.985 (+7.5%); -77.6 mV: 0.965 (+5.2%); -72.6 mV: 0.917 (+0.0%); -70.6 mV: 0.885 (-3.5%); -67.6 mV: 0.816 (-11.0%); -62.6 mV: 0.641 (-30.0%)
+  Nav1.2 (SOURCED -60.5, 4.9): -82.6 mV: 0.989 (+7.3%); -77.6 mV: 0.970 (+5.3%); -72.6 mV: 0.922 (+0.0%); -70.6 mV: 0.887 (-3.8%); -67.6 mV: 0.810 (-12.2%); -62.6 mV: 0.606 (-34.3%)
+  Nav1.3 (SOURCED -58.6, 5.9): -82.6 mV: 0.983 (+7.5%); -77.6 mV: 0.962 (+5.1%); -72.6 mV: 0.915 (+0.0%); -70.6 mV: 0.884 (-3.3%); -67.6 mV: 0.821 (-10.2%); -62.6 mV: 0.663 (-27.5%)
+  Nav1.6 (SOURCED -64.3, 5.7): -82.6 mV: 0.961 (+18.5%); -77.6 mV: 0.912 (+12.4%); -72.6 mV: 0.811 (+0.0%); -70.6 mV: 0.751 (-7.4%); -67.6 mV: 0.641 (-21.0%); -62.6 mV: 0.426 (-47.5%)
+  T-type, from the registered share at -72.6 mV alone (SOURCED shares; slope k TEST 5 and 7 mV, the range the 37e check quotes):
+    Cav3.1 (Chemin 2002) 0.428, k=5: -10 mV: 0.847 (+97.9%); -5 mV: 0.670 (+56.6%); -2 mV: 0.527 (+23.2%); +2 mV: 0.334 (-22.0%); +5 mV: 0.216 (-49.6%); +10 mV: 0.092 (-78.5%)
+    Cav3.1 (Chemin 2002) 0.428, k=7: -10 mV: 0.757 (+77.0%); -5 mV: 0.605 (+41.2%); -2 mV: 0.499 (+16.6%); +2 mV: 0.360 (-15.9%); +5 mV: 0.268 (-37.4%); +10 mV: 0.152 (-64.5%)
+    Cav3.2 0.381, k=5: -10 mV: 0.820 (+115.2%); -5 mV: 0.626 (+64.3%); -2 mV: 0.479 (+25.6%); +2 mV: 0.292 (-23.3%); +5 mV: 0.185 (-51.5%); +10 mV: 0.077 (-79.8%)
+    Cav3.2 0.381, k=7: -10 mV: 0.720 (+88.9%); -5 mV: 0.557 (+46.2%); -2 mV: 0.450 (+18.2%); +2 mV: 0.316 (-17.0%); +5 mV: 0.232 (-39.2%); +10 mV: 0.129 (-66.3%)
+    Cav3.3 0.613, k=5: -10 mV: 0.921 (+50.3%); -5 mV: 0.812 (+32.4%); -2 mV: 0.703 (+14.6%); +2 mV: 0.515 (-16.0%); +5 mV: 0.368 (-39.9%); +10 mV: 0.177 (-71.2%)
+    Cav3.3 0.613, k=7: -10 mV: 0.869 (+41.7%); -5 mV: 0.764 (+24.6%); -2 mV: 0.678 (+10.6%); +2 mV: 0.543 (-11.3%); +5 mV: 0.437 (-28.8%); +10 mV: 0.275 (-55.1%)
+    Cav3.2 native DRG 0.47, k=5: -10 mV: 0.868 (+84.6%); -5 mV: 0.707 (+50.4%); -2 mV: 0.570 (+21.2%); +2 mV: 0.373 (-20.7%); +5 mV: 0.246 (-47.7%); +10 mV: 0.107 (-77.2%)
+    Cav3.2 native DRG 0.47, k=7: -10 mV: 0.787 (+67.5%); -5 mV: 0.644 (+37.1%); -2 mV: 0.541 (+15.2%); +2 mV: 0.400 (-14.9%); +5 mV: 0.303 (-35.6%); +10 mV: 0.175 (-62.7%)
+  local sensitivity d ln(a)/dV = -(1-a)/k, per mV: a=0.92,k=5.5: -0.015; a=0.81,k=5.7: -0.033; a=0.43,k=5: -0.114; a=0.43,k=7: -0.082
+
+== F4. Ion state and trapping against a pH shift (Q3 c) ==
+  base pKa 8.0: neutral fraction at pH 7.2 0.13681, at pH 7.02 0.09479 (-30.7%)
+  base pKa 8.0: neutral fraction at pH 7.4 0.20076, at pH 7.30 0.16634 (-17.1%)
+  base pKa 8.0: neutral fraction at pH 4.75 0.00056, at pH 5.25 0.00178 (+215.8%)
+  base pKa 9.5: neutral fraction at pH 7.2 0.00499, at pH 7.02 0.00330 (-33.8%)
+  base pKa 9.5: neutral fraction at pH 7.4 0.00788, at pH 7.30 0.00627 (-20.4%)
+  base pKa 9.5: neutral fraction at pH 4.75 0.00002, at pH 5.25 0.00006 (+216.2%)
+  base pKa 8.0: lysosome/cytosol ratio at cytosol pH 7.2, lysosome pH 4.75 (SOURCED resting 4.7-4.8): 243
+  base pKa 8.0: lysosome/cytosol ratio at cytosol pH 7.02, lysosome pH 4.75 (SOURCED resting 4.7-4.8): 169
+  base pKa 8.0: lysosome/cytosol ratio at cytosol pH 7.2, lysosome pH 5.25 (SOURCED resting 4.7-4.8): 77
+  base pKa 9.5: lysosome/cytosol ratio at cytosol pH 7.2, lysosome pH 4.75 (SOURCED resting 4.7-4.8): 280
+  base pKa 9.5: lysosome/cytosol ratio at cytosol pH 7.02, lysosome pH 4.75 (SOURCED resting 4.7-4.8): 186
+  base pKa 9.5: lysosome/cytosol ratio at cytosol pH 7.2, lysosome pH 5.25 (SOURCED resting 4.7-4.8): 89
+
+== F5. The membrane-potential row: what a sustained ion current does, from the repository's own constants (Q11) ==
+  RT/F 26.73 mV; E_Na +62.5, E_K -95.1, E_Cl -83.7 mV; 1/g_total 9.09 mV per uA/cm2
+  resting Na+ leak current -2.70 uA/cm2 (inward); a 3Na:2K pump returning it carries 0.90 uA/cm2 outward, worth -8.2 mV (the module's own -72.6 against -64.4 passive: -8.2 mV)
+  pool coefficients, mV per unit fractional change of the cytosolic pool: Na -4.86, K -17.01, Cl +4.86
+  1 uA/cm2 of sustained inward Na+ current: direct +9.09; own pool (the ruled diagonal edge) -0.48; cross-ion pools +0.85 (of which Cl- +0.66); pump current -2.44; sum +7.02 mV (decision 9.112 states +7.0 for Na+, +10.7 for K+). A carrier under the ruled row keeps the own-pool term alone: -6.9% of the sum
+  1 uA/cm2 of sustained inward K+ current: direct +9.09; own pool (the ruled diagonal edge) -0.06; cross-ion pools +1.09 (of which Cl- +0.97); pump current +0.61; sum +10.73 mV (decision 9.112 states +7.0 for Na+, +10.7 for K+). A carrier under the ruled row keeps the own-pool term alone: -0.6% of the sum
+  Partial loss of the pump (pump law J = P ([Na]i/[Na]o)^3, SOURCED in the 7 November record): to carry the same Na+ influx at a share s of the pumps,
+    s=0.5: [Na+]i rises +26.0%; the pump current at the new steady state equals a third of the Na+ influx as before, so its own term moves only with the influx; E_Na falls 6.2 mV, worth -1.12 mV at VM through the Na+ pool edge (first order, K+ and Cl- shifts not included)
+    s=0.25: [Na+]i rises +58.7%; the pump current at the new steady state equals a third of the Na+ influx as before, so its own term moves only with the influx; E_Na falls 12.4 mV, worth -2.25 mV at VM through the Na+ pool edge (first order, K+ and Cl- shifts not included)
+  Upper bound for neuronal glutamate uptake current (inference from Attwell and Laughlin 2001's budget, 3% of signalling energy on glutamate recycling against 13% on resting potentials):
+    if all of it were Na+ entry on the generic neuron: 0.62 uA/cm2, 4.4 mV; at the about 10% of EAAT2 found in hippocampal terminals: 0.062 uA/cm2, 0.44 mV

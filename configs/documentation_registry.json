@@ -1072,7 +1072,7 @@
       "class": "record",
       "recorded": "2026-12-02",
       "append_only": true,
-      "what": "a Fable check of Schwarz 1978 read in full from the article the owner supplied, against the price report's restatements of it, with its bibliography entry; the editors of the MIT Press volume holding Grünwald's MDL tutorial and what is stated of its review; and a repeated request for the full text of PMC1470914"
+      "what": "a Fable check of Schwarz 1978 read in full from the article the owner supplied, against the price report's restatements of it, with its bibliography entry; the editors of the MIT Press volume holding Gr\u00fcnwald's MDL tutorial and what is stated of its review; and a repeated request for the full text of PMC1470914"
     },
     "docs/records/2026-12/schwarz_grunwald_2026-12-02.progress.md": {
       "class": "record",
@@ -4945,6 +4945,1146 @@
       "recorded": "2026-12-02",
       "append_only": true,
       "what": "the filing note of the folder beside docs/records/2026-12/r_rules_37i_family_gates_2026-12-02.md: which files of the [R 6] family-gates pass were written on Fable and which on Opus 4.8 after its fallbacks (classification_130.csv, classification_130_by_drug.csv, family_tabulation.txt)"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md after its check"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass N59 (sheet No. 59, decision 9.97): whether a source names a G beta gamma dimer acting on adenylyl cyclase 3, from the 1991 type III test and the reviews that cite it, with options for the ADCY3 rows and questions for the owner; checked"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references) of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md, on Opus"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md, after its corrections, on Opus"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent verification of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/adcy3_type_iii_gbg_reading_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md after its check"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass N62 (sheet No. 62, decision 9.97): what Jiang et al. 2013 show about G beta gamma and adenylyl cyclase 7, proposing no edge, with questions for the owner; checked"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references) of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md, on Opus"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md, after its corrections, on Opus"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent verification of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/adcy7_jiang2013_reading_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.check1212.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of rounds 14 and 15 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md, 12 December 2026"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.check1212.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the check of rounds 14 and 15 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.fix1212.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made to rounds 14 and 15 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md after its check"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references) of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md, on Opus"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.recheck1212.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification of rounds 14 and 15 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md after their corrections"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.recheck1212.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of rounds 14 and 15 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.restructure.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the step that kept the committed text of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md as written and moved rounds 14 and 15 into a dated addition"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md after its check"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.fix2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second round of corrections made to docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass DEPL (amendment item 37a): whether a substrate-depleting edge on extracellular sodium is physiological, proposing that NEURON_MAM02519e is held fixed, with its reach and limits and questions for the owner; checked"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references) of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md, on Opus"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md, after its corrections, on Opus"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent verification of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.recheck2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second verification of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md after its further corrections"
+    },
+    "docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.recheck2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second verification of docs/records/2026-12/depletes_substrate_extracellular_sodium_2026-12-12.md"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md after its check"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass R9151-ROWS (exploration item 21, decision 9.151): the corrections rows for Human-GEM reactions MAR07634, MAR09886 and MAR09873, with their sources and questions for the owner; checked"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references) of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md, on Opus"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md, after its corrections, on Opus"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent verification of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made to docs/records/2026-12/nax_edge_physiology_2026-12-12.md after its check"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.fix2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second round of corrections made to docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass NAX (amendment item 37a (v)): the physiology of the Nax channel's edges, which cells carry it, what gates it and how glia pass its signal on, with questions for the owner; checked"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references) of docs/records/2026-12/nax_edge_physiology_2026-12-12.md, on Opus"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check of docs/records/2026-12/nax_edge_physiology_2026-12-12.md, after its corrections, on Opus"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent verification of docs/records/2026-12/nax_edge_physiology_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/nax_edge_physiology_2026-12-12.md after its corrections"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.recheck2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second verification of docs/records/2026-12/nax_edge_physiology_2026-12-12.md after its further corrections"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.recheck2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second verification of docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.trace.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the check of the trace of docs/records/2026-12/nax_edge_physiology_2026-12-12.md"
+    },
+    "docs/records/2026-12/nax_edge_physiology_2026-12-12.trace.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the trace of each claim of docs/records/2026-12/nax_edge_physiology_2026-12-12.md to the source it rests on"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass SAT-C, 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass SAT-B (decision 9.167's part (b)): brain resting concentrations S0 of the metabolite nodes a saturating edge reads, by compartment, with the table in the .tsv of the same name; tier 1 in part, 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass SAT-B, 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass settle_integrators_and_conserved_moieties_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass settle_loops_reversal_and_sign_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass SETTLE-PRODUCTS, 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass SAT-C (decision 9.167's part (c) and settle-point question Q17): whether a class median of Km can stand in for a missing pair, and which edges are single binding steps, 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the report of the Fable queue's pass SETTLE-INTEGRATORS, in progress on 12 December 2026 and not yet checked; append_only is set when it is filed, since the pass may still revise it"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the report of the Fable queue's pass SETTLE-LOOPS, in progress on 12 December 2026 and not yet checked; append_only is set when it is filed, since the pass may still revise it"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass settle_fixed_quantities_and_pools_2026-12-12, in progress on 12 December 2026; its report takes the same name without .progress; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the report of the Fable queue's pass SETTLE-FIXED, 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made after the checks to docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check, after its corrections, of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification after its corrections of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/settle_integrators_and_conserved_moieties_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made after the checks to docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check, after its corrections, of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification after its corrections of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made after the checks to docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check, after its corrections, of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification after its corrections of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made after the checks to docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check, after its corrections, of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification after its corrections of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_resting_concentrations_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/saturation_resting_concentrations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the corrections made after the checks to docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the Fable queue's pass SETTLE-PRODUCTS (settle-point question Q1): which steady-state relations are products or ratios, the evidence for draft decision 9.168's operator table, 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check, after its corrections, of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification after its corrections of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass P1-SAMEPORE (amendment item 37a's [P 1]), in progress on 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.fix2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second correction to docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.fix2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second correction to docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.recheck2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification of the second correction to docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_products_and_ratios_2026-12-12.recheck2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of the second correction to docs/records/2026-12/settle_products_and_ratios_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech3.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the third mechanical check, on Opus, after the second correction, of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.mech3.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the third mechanical check of docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.recheck2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification of the second correction to docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.recheck2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification of the second correction to docs/records/2026-12/saturation_km_class_and_binding_steps_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass DISP, 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the report of the Fable queue's pass P1-SAMEPORE, 12 December 2026, in progress; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12_inventory.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the inventory behind docs/records/2026-12/method_comparison_half_widths_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check, on Fable, of docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check, on Fable, of docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the round of corrections made after the checks to docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the report of the Fable queue's pass DISP (item 24 under the dispersion form of 37k), 12 December 2026, checked and not yet filed; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification after its corrections of docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification after its corrections of docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check, on Fable, of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check, on Fable, of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the round of corrections made after the checks to docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification after its corrections of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification after its corrections of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check, on Fable, of docs/records/2026-12/method_comparison_half_widths_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check, on Fable, of docs/records/2026-12/method_comparison_half_widths_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the round of corrections made after the checks to docs/records/2026-12/method_comparison_half_widths_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the report of the Fable queue's pass P25 (decision 9.154's method-comparison half-widths), 12 December 2026, checked and not yet filed; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/method_comparison_half_widths_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/method_comparison_half_widths_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/method_comparison_half_widths_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/method_comparison_half_widths_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass P25 (decision 9.154's method-comparison half-widths), 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification after its corrections of docs/records/2026-12/method_comparison_half_widths_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification after its corrections of docs/records/2026-12/method_comparison_half_widths_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/method_comparison_half_widths_2026-12-12_inventory.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the inventory, on Opus, of the values the repository already held for the Fable pass P25 (decision 9.154's method-comparison half-widths), made before the pass ran, 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/r_rules_37i_family_gates_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass R6 (amendment item 37i, [R 6]), 12 December 2026; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.check.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the independent check, on Fable, of docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.check.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the independent check, on Fable, of docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.fix.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the round of corrections made after the checks to docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.mech.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.mech.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.mech2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.mech2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.recheck.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the verification after its corrections of docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.recheck.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the verification after its corrections of docs/records/2026-12/settle_fixed_quantities_and_pools_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.fix2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second round of corrections made after the checks to docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.recheck2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second verification after its corrections of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.recheck2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second verification after its corrections of docs/records/2026-12/settle_loops_reversal_and_sign_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.fix2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second round of corrections made after the checks to docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.mech3.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the third mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.mech3.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the third mechanical check (citations, quotations and references), on Opus, of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.recheck2.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the second verification after its corrections of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/item37a_same_pore_populations_2026-12-12.recheck2.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the second verification after its corrections of docs/records/2026-12/item37a_same_pore_populations_2026-12-12.md; append_only is set when it is filed"
+    },
+    "docs/records/2026-12/metaboliser_status_9107c_2026-12-12.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-12",
+      "append_only": true,
+      "what": "the working log of the Fable pass P7 (decision 9.107 (c)), stopped on a fall back off Fable before any research, 12 December 2026; append_only is set when it is filed"
     }
   }
 }

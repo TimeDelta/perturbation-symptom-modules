@@ -1,0 +1,33 @@
+K1. Two-form moiety with a slow source and sink: which answer the settled state takes.
+  loss from A    eps=0.01: redistribution plateau yA=+0.623 yB=-0.187 total=0.9747 | settled yA=+0.000 yB=-0.500 total=0.6000
+  loss from A    eps=0.0001: redistribution plateau yA=+0.666 yB=-0.167 total=0.9997 | settled yA=-0.000 yB=-0.500 total=0.6000
+  loss from B    eps=0.01: redistribution plateau yA=+0.721 yB=-0.149 total=1.0250 | settled yA=+1.020 yB=-0.000 total=1.2040
+  loss from B    eps=0.0001: redistribution plateau yA=+0.667 yB=-0.166 total=1.0003 | settled yA=+1.000 yB=+0.000 total=1.2000
+  loss from both eps=0.01: redistribution plateau yA=+0.678 yB=-0.169 total=1.0000 | settled yA=+0.678 yB=-0.169 total=1.0000
+  loss from both eps=0.0001: redistribution plateau yA=+0.667 yB=-0.167 total=1.0000 | settled yA=+0.667 yB=-0.167 total=1.0000
+  conserved-total formula (A13): yA = -b*y1/(1+b*y1) = 0.667  yB = a*y1/(1+b*y1) = -0.167
+
+K2. A pool between a fixed inflow and one Michaelis-Menten consumer: flux adapts exactly, the pool takes the inverse law.
+  e=0.9: resting flux 0.10 of capacity; -5%: pool x1.06; -10%: pool x1.12; -50%: pool x2.25; -90%: pool x81064793292668944.00 ; linear estimate for -5%: x1.06
+  e=0.5: resting flux 0.50 of capacity; -5%: pool x1.11; -10%: pool x1.25; -50%: no steady state; -90%: no steady state ; linear estimate for -5%: x1.10
+  e=0.1: resting flux 0.90 of capacity; -5%: pool x2.00; -10%: no steady state; -50%: no steady state; -90%: no steady state ; linear estimate for -5%: x1.50
+
+K3. Compensating a blocked receptor by number alone: number needed against number measured.
+  blockade 0.20: number needed x1.25; with +20% and +40% number, signalling = 0.96 and 1.12 of rest
+  blockade 0.50: number needed x2.00; with +20% and +40% number, signalling = 0.60 and 0.70 of rest
+  blockade 0.65: number needed x2.86; with +20% and +40% number, signalling = 0.42 and 0.49 of rest
+  blockade 0.80: number needed x5.00; with +20% and +40% number, signalling = 0.24 and 0.28 of rest
+
+K4. Integral feedback with a leak and with a bound on the integrator (x = u - z; dz/dt = k*x - leak*z; z <= zmax).
+  k/leak=4: u=0.3 zmax=inf: residual x/u = 0.200
+  k/leak=4: u=0.3 zmax=0.2: residual x/u = 0.333
+  k/leak=4: u=0.8 zmax=0.5: residual x/u = 0.375
+  k/leak=9: u=0.3 zmax=inf: residual x/u = 0.100
+  k/leak=9: u=0.3 zmax=0.2: residual x/u = 0.333
+  k/leak=9: u=0.8 zmax=0.5: residual x/u = 0.375
+  k/leak=49: u=0.3 zmax=inf: residual x/u = 0.020
+  k/leak=49: u=0.3 zmax=0.2: residual x/u = 0.333
+  k/leak=49: u=0.8 zmax=0.5: residual x/u = 0.375
+  k/leak=inf: u=0.3 zmax=inf: residual x/u = 0.000
+  k/leak=inf: u=0.3 zmax=0.2: residual x/u = 0.333
+  k/leak=inf: u=0.8 zmax=0.5: residual x/u = 0.375

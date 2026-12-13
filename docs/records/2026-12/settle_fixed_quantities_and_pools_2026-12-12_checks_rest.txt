@@ -1,0 +1,59 @@
+F6. Shared pools (Q8)
+  equal weight per class 1/19 = 0.0526
+  glutamate uptake: neuronal share of EAAT2 0.10 -> astrocytic share of uptake 0.905; ratio to 1/19: 17.2; a non-astrocyte class holding the rest alone: 1.80
+  glutamate uptake: neuronal share of EAAT2 0.20 -> astrocytic share of uptake 0.810; ratio to 1/19: 15.4; a non-astrocyte class holding the rest alone: 3.61
+  astrocytic share 0.9: carrier halved -> pool +0.818 exact, +0.450 share-weighted linear, +0.0263 equal-weight linear
+  astrocytic share 0.8: carrier halved -> pool +0.667 exact, +0.400 share-weighted linear, +0.0263 equal-weight linear
+  5-HT striatum: het/wt 3.36, ko/wt 6.43; SERT share of clearance if release unchanged 0.84; that share predicts het/wt 1.73; log-log slope of level on carrier amount at the heterozygote -1.75
+  5-HT frontal cortex: het/wt 2.50, ko/wt 10.00; SERT share of clearance if release unchanged 0.90; that share predicts het/wt 1.82; log-log slope of level on carrier amount at the heterozygote -1.32
+  dopamine, carrier absent: lifetime x300 and release x0.25 would give level x75 by release x lifetime; measured x5 (so the two measures are not one first-order pool: stated, not resolved)
+  dopamine, prefrontal cortex (PMID 17881525): COMT absent -> removal twofold slower -> enzymatic share of removal 0.50; dorsal striatum 0
+
+F7. Class routing and the bottleneck (Q7)
+  one step cut to f of its activity, control coefficient C: J'/J (the limiting-step rule gives f; a product also f)
+   C=1.0  f=0.5: 0.500  f=0.2: 0.200  f=0.05: 0.050  f=0.02: 0.020
+   C=0.5  f=0.5: 0.667  f=0.2: 0.333  f=0.05: 0.095  f=0.02: 0.039
+   C=0.28 f=0.5: 0.781  f=0.2: 0.472  f=0.05: 0.158  f=0.02: 0.068
+   C=0.1  f=0.5: 0.909  f=0.2: 0.714  f=0.05: 0.345  f=0.02: 0.169
+   C=0.01 f=0.5: 0.990  f=0.2: 0.962  f=0.05: 0.840  f=0.02: 0.671
+  Tph2 at half: level kept 0.782 -> C <= 0.28 (level as proxy for flux; adaptation not excluded)
+  two series steps each cut to 0.5, their control coefficients C1 + C2 = c: J'/J = 1/(1+c)
+   c=1.0: 0.500   (limiting step 0.5; product 0.25)
+   c=0.5: 0.667   (limiting step 0.5; product 0.25)
+   c=0.2: 0.833   (limiting step 0.5; product 0.25)
+  parallel routes with resting flux shares s and remaining fractions f: J'/J = sum s f (max over routes gives max f)
+   s=(0.5, 0.5) f=(0.4, 0.4): 0.400  max 0.40
+   s=(0.5, 0.5) f=(1.0, 0.0): 0.500  max 1.00
+   s=(0.9, 0.1) f=(0.02, 1.0): 0.118  max 1.00
+   s=(0.1, 0.9) f=(0.02, 1.0): 0.902  max 1.00
+  operational model fitted to one number (half-maximal at 3.8% occupancy): tau = 24.3
+   q=0.37: predicted ED50 shift 2.53 (measured 2.8), maximum 94% (measured 100%), initial slope 0.370 of control
+   q=0.17: predicted ED50 shift 4.93 (measured 4.8), maximum 84% (measured 77%), initial slope 0.170 of control
+   q=0.058: predicted ED50 shift 10.50 (measured 11.3), maximum 61% (measured 58%), initial slope 0.058 of control
+  class A: route-weighted +0.60; share-normalised +0.60; limiting-step b = 0.8 times (w_X - w_Y) = 0 with equal w: +0.00
+  class B: route-weighted -0.60; share-normalised -0.60; limiting-step b = 0.8 times (w_X - w_Y) = 0 with equal w: +0.00
+
+F8. Slopes (Q20): d ln(output) / d ln(input) at rest
+  one binding step, input at S/K: 1/(1+S/K): S/K=0.01: 0.990  S/K=0.1: 0.909  S/K=1: 0.500  S/K=10: 0.091
+  Hill n, input at S/K: n/(1+(S/K)^n)
+   n=0.5: S/K=0.1: 0.38  S/K=0.5: 0.29  S/K=1: 0.25  S/K=2: 0.21
+   n=1.2: S/K=0.1: 1.13  S/K=0.5: 0.84  S/K=1: 0.60  S/K=2: 0.36
+   n=1.7: S/K=0.1: 1.67  S/K=0.5: 1.30  S/K=1: 0.85  S/K=2: 0.40
+   n=3.0: S/K=0.1: 3.00  S/K=0.5: 2.67  S/K=1: 1.50  S/K=2: 0.33
+   n=3.4: S/K=0.1: 3.40  S/K=0.5: 3.11  S/K=1: 1.70  S/K=2: 0.29
+   n=4.5: S/K=0.1: 4.50  S/K=0.5: 4.31  S/K=1: 2.25  S/K=2: 0.19
+  pool against a saturable consumer: rho=0.0: 1.00  rho=0.2: 1.25  rho=0.5: 2.00  rho=0.9: 10.00
+  availability of Nav1.6 at -72.6 mV: h = 0.811; d ln h / dV = -0.0332 per mV
+  activation at the limiting slope, 12 charges, kT/e = 26.7 mV at 37 C: d ln Po / dV = +0.449 per mV (e-fold per 2.23 mV); with a slope factor of 6 mV: +0.167 per mV
+  TSH 0.39 mU/L -> FT4I 135; d ln TSH / d ln FT4I = -6.8
+  TSH 1.5 mU/L -> FT4I 108; d ln TSH / d ln FT4I = -5.5
+  TSH 4.6 mU/L -> FT4I 86; d ln TSH / d ln FT4I = -4.4
+  extracellular 5-HT on SERT amount at the heterozygote: striatum -1.75, frontal cortex -1.32
+  response fraction per occupancy fraction at a receptor with reserve (tau 24.3): initial ratio 24.3 on a linear scale; log-log slope at most 1
+  loop gain 0.5: negative loop divides an edge's slope by 1.5; positive loop multiplies it by 2.0
+  loop gain 0.9: negative loop divides an edge's slope by 1.9; positive loop multiplies it by 10.0
+  loop gain 5.5: negative loop divides an edge's slope by 6.5; a positive loop of this gain has no steady state without a ceiling
+  extracellular dopamine on its own lifetime, carrier absent: ln 5 / ln 300 = 0.28
+  availability, Nav1.6: -0.0332 per mV = -2.4 per unit fractional change of a 72.6 mV rest (conditional on that unit)
+  activation, slope factor 6 mV: +0.1667 per mV = +12.1 per unit fractional change of a 72.6 mV rest (conditional on that unit)
+  activation, limiting slope: +0.4490 per mV = +32.6 per unit fractional change of a 72.6 mV rest (conditional on that unit)

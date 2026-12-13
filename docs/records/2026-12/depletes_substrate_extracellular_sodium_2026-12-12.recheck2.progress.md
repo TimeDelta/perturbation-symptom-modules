@@ -1,0 +1,10 @@
+# Recheck 2 progress log: depletes_substrate extracellular sodium, section 3 point 3
+
+- 12 December 2026. Model check: system prompt names Fable 5.2 (claude-fable-5-2). Proceeding. Scope: verify the second fix to section 3 point 3; write only the recheck2 report and this log. No commits.
+- Next: read the record, then re-read the abstract of PMID 6846578 through the PubMed connector.
+- Read record section 3 (lines 178-311). Re-read the abstract of Melton and Nattie 1983 through the PubMed connector (PMID 6846578, https://doi.org/10.1152/ajpregu.1983.244.5.R724); abstract text held in this pass's transcript and copied into the script check below. Abstract by compartment: CSF concentration (DH diluted, IH "little change"); brain content (IH: Na+ and Cl- content reduced, water unchanged; "Tissue Na+ and Cl- decreased by 21 and 28%" sits among the DH sentences, not itself marked DH); Cl space for DH only; no interstitial concentration.
+- Next: script check of every quoted fragment in point 3 against the abstract; then sections 1 (summary), 4, 6, 7, 8 for consistency.
+- Script check (`<scratchpad>/recheck2_depl/chk2.py`, abstract copy `<scratchpad>/recheck2_depl/abstract_connector.txt`): all eight Melton and Nattie fragments in the record are word for word in this pass's connector read, the fix pass's saved connector copy and the Europe PMC record. The tissue-content sentence is quoted in full at point 3.
+- Read sections 4, 6, 7, 8 and the D2 answer: compartment placement is consistent; withdrawn wording only at lines 471 and 515-516, quoted as withdrawn.
+- Substance: conclusions for the graph's pool follow from the measurements. Blocking: none. Non-blocking: (1) 21/28 per cent and Cl space assigned to DH by position; (2) parenthesis "which is what the abstract reports for DH" attaches to volume only; (3) "names the routes" against the abstract's "may result from"; (4) question 5 "would give"; (5) "osmolality held" rests on the label and CSF osmolality.
+- Report written: depletes_substrate_extracellular_sodium_2026-12-12.recheck2.md. Record not edited. No commit. No stop condition met (Fable 5.2 throughout). Done.
