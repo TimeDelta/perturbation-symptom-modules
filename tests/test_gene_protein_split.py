@@ -184,7 +184,7 @@ def test_interaction_rows_name_the_entry_of_each_end_and_both_directions_of_bind
 
 
 def test_an_edge_the_build_retyped_or_resigned_at_a_gene_with_two_entries_goes_to_the_entry_its_row_names() -> None:
-    """Before 4 December 2026 the split keyed an OmniPath row by the relation the row states alone, so an edge the
+    """Before 13 December 2026 the split keyed an OmniPath row by the relation the row states alone, so an edge the
     graph build retyped (decisions 9.86 and 9.97) or re-signed (decision 9.10(a)) matched no row, and its end at a gene
     with several entries went to every protein node of the gene. Here GNAS has two entries, told apart by two ChEMBL
     targets; a row naming P63092 states that GNAS activates ADCY5, which the build types g_alpha_regulates_effector, and
@@ -209,7 +209,7 @@ def test_an_edge_the_build_retyped_or_resigned_at_a_gene_with_two_entries_goes_t
         _, split_edges, _, summary = split_graph(nodes, edges, ["activates", "inhibits", "g_alpha_regulates_effector"], assignment, named)
         return named, assignment, set(zip(split_edges.source_id, split_edges.target_id, split_edges.relation_type)), summary
 
-    named, assignment, triples, summary = split_with(None)  # as the split did before 4 December 2026
+    named, assignment, triples, summary = split_with(None)  # as the split did before 13 December 2026
     assert set(named) == {("GENE:GNAS", "GENE:ADCY5", "activates", "OmniPath", "source"), ("GENE:GNAS", "GENE:X", "activates", "OmniPath", "source")}
     assert sorted(assignment[assignment.gene_node_id == "GENE:GNAS"].protein_node_id) == ["PROTEIN:GNAS:P63092", "PROTEIN:GNAS:Q5JWF2"]
     assert {("PROTEIN:GNAS:P63092", "PROTEIN:ADCY5", "g_alpha_regulates_effector"), ("PROTEIN:GNAS:Q5JWF2", "PROTEIN:ADCY5", "g_alpha_regulates_effector"),

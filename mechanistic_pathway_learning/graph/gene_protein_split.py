@@ -90,9 +90,9 @@ def entries_named_by_interaction_rows(rows, evidence_source: str, entries_of_sym
     relation the build can make of that statement between two members, since the build re-signs some edges (decision
     9.10(a)) and gives others an edge type of their own (decisions 9.86 and 9.97) after reading the row; the row's
     entries are keyed under each, so the edge is found whichever relation it carries. Without it, and for every member
-    pair the build neither re-signs nor retypes, the key is the stated relation alone, as it was before 4 December 2026,
-    when a retyped or re-signed edge matched no row and its end at a gene with several entries went to every protein
-    node of the gene. binds edges exist in both directions, as the build makes them."""
+    pair the build neither re-signs nor retypes, the key is the stated relation alone, as it was before 13 December
+    2026, when a retyped or re-signed edge matched no row and its end at a gene with several entries went to every
+    protein node of the gene. binds edges exist in both directions, as the build makes them."""
     named: dict[tuple[str, str, str, str, str], set[str]] = defaultdict(set)
     for row in rows:
         stated = relation_of_row(row)

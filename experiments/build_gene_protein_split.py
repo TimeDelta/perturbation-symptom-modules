@@ -14,14 +14,14 @@ Each --merged-descriptor-table pair writes a merged-graph copy of the source in 
 HGNC or an accession take their entries' protein descriptors, so a merged twin carries the same descriptors.
 
 A gene with several entries gets a protein node per group of entries the data tell apart (mechanistic_pathway_learning/
-graph/gene_protein_split.py, entry_groups_of_gene): the records are the graph's edge ends whose source names some of
-the gene's entries and not all (the accession columns of the OmniPath and CollecTRI files the graph was built from, the
+graph/gene_protein_split.py, entry_groups_of_gene): the records are the graph's edge ends whose source names some of the
+gene's entries and not all (the accession columns of the OmniPath and CollecTRI files the graph was built from, the
 member accessions of the Reactome entities) and the ChEMBL targets that do the same. An OmniPath row is matched to the
 edge the graph build made of it, whose relation can differ from the one the row states: the build re-signs some edges
 (decision 9.10(a), --curated-edge-sign-overrides) and gives others an edge type of their own (decisions 9.86 and 9.97,
---admitted-receptor-g-alpha-coupling); before 4 December 2026 such a row matched no edge. An edge end at a split gene goes to
-the groups its source names, and a drug acting on it seeds the groups its ChEMBL target components name. Gene symbols
-no reviewed entry lists are resolved through the HGNC table's previous symbols.
+--admitted-receptor-g-alpha-coupling); before 13 December 2026 such a row matched no edge. An edge end at a split gene
+goes to the groups its source names, and a drug acting on it seeds the groups its ChEMBL target components name. Gene
+symbols no reviewed entry lists are resolved through the HGNC table's previous symbols.
 
 Usage:
   python experiments/build_gene_protein_split.py --graph-dir data/processed/graph --output-dir data/processed/graph_split \\
@@ -90,8 +90,8 @@ def omnipath_relations_of_member_pair(curated_edge_sign_overrides_path: Path | N
                                       admitted_receptor_g_alpha_coupling_path: Path | None = DEFAULT_ADMITTED_RECEPTOR_G_ALPHA_COUPLING_PATH):
     """relations_of_member_pair for the OmniPath rows: every relation build_physiology_graph can give the edge a row
     states between two members (relations_a_built_edge_may_carry), read with the tables the graph build reads by
-    default: the curated sign overrides (decision 9.10(a)), decision 9.97's ruled G beta gamma edge and the admitted
-    receptor-to-G-alpha coupling whose transducer roles type the coupling edges (decision 9.86). Before 4 December 2026
+    default: the curated sign overrides (decision 9.10(a)), decision 9.97's ruled G beta gamma edges and the admitted
+    receptor-to-G-alpha coupling whose transducer roles type the coupling edges (decision 9.86). Before 13 December 2026
     the split keyed OmniPath rows by the stated relation alone, so the ends of the edges those rules re-sign or retype
     at a gene with several entries (GNAS among the G-alpha-to-cyclase edges) matched no row."""
     overrides = load_curated_edge_sign_overrides(curated_edge_sign_overrides_path)
@@ -105,7 +105,7 @@ def entries_named_by_sources(edges: pd.DataFrame, entries_of_symbol: dict[str, l
                              reactome_directory: Path, omnipath_relations=None) -> dict[tuple[str, str, str, str, str], set[str]]:
     """split_graph's named_entries from the raw files the graph was built from (only ends at genes with several entries).
     omnipath_relations is relations_of_member_pair for the OmniPath rows (omnipath_relations_of_member_pair); None keys
-    each row by the relation it states alone, which is what the split did before 4 December 2026."""
+    each row by the relation it states alone, which is what the split did before 13 December 2026."""
     named: dict[tuple[str, str, str, str, str], set[str]] = {}
     for path, evidence_source, relation_of_row, relations_of_member_pair in (
             (omnipath_path, "OmniPath", lambda row: interaction_sign(row)[0], omnipath_relations),

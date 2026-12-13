@@ -23,8 +23,9 @@ Layers and sources:
                  A_B_C are expanded to their member genes. G-protein edges take their own types
                  (typed_coupling_relation): receptor-to-G-alpha coupling and G alpha into a transmembrane
                  adenylyl cyclase (decision 9.86), and G beta gamma's conditional stimulation of ADCY2, 4, 5
-                 and 6 (decision 9.97), with GNG2 into ADCY5 written as that stimulation whatever sign the
-                 source states.
+                 and 6 (decision 9.97), with the four G beta gamma edges into ADCY5 and ADCY6 the owner
+                 ruled (G_BETA_GAMMA_STIMULATION_RULED_EDGES) written as that stimulation while the source
+                 states them as inhibition.
   small molecule OmniPath small_molecule_protein interactions joined to Human-GEM metabolites
                  by PubChem identifier (metabolites.tsv, read with configs/human_gem_corrections.csv applied): edges from a metabolite node
                  (its extracellular instance when present, else every compartment instance)
@@ -345,19 +346,33 @@ G_BETA_GAMMA_GENE_SYMBOLS = frozenset({"GNB1", "GNB2", "GNB3", "GNB4", "GNB5",
 # per-channel relation gain learns the weight from the data. So a positively signed edge from a G beta gamma gene into
 # one of these four becomes g_beta_gamma_conditionally_stimulates_effector, with sign +1 and one learned gain per
 # channel; it is not a conjunction relation in either encoder. AC7, "a Gβγ-sensitive isoform" in the review's prose only
-# (p. 111) and absent from its Table 3, is left out, as the record's "leave unsourced / mark" has it; whether to add it
-# is the owner's. G beta gamma's inhibition of AC1, AC3 and AC8 carries no Gs condition and stays a plain inhibits edge
-# at full weight, as the row has it; it is not retyped.
+# (p. 111) and absent from its Table 3, is left out: the owner ruled on 8 December 2026 that no G beta gamma edge goes
+# into ADCY7 or ADCY4 (row 9.97; for ADCY4, no gene chosen by analogy), and the source states none into either. G beta
+# gamma's inhibition of AC1, AC3 and AC8 carries no Gs condition and stays a plain inhibits edge at full weight, as the
+# row has it; it is not retyped. Not built: GNB1 and GNG2 into ADCY8 and RGS9 into ADCY5, both inhibits, ruled on
+# 8 December 2026 (sheet Nos. 60 and 58), which no source row states; the build has no route yet that adds an edge the
+# source lacks with this decision's evidence status on it.
 G_BETA_GAMMA_CONDITIONALLY_STIMULATED_CYCLASES = frozenset({"ADCY2", "ADCY4", "ADCY5", "ADCY6"})
 # The G beta gamma edges into a cyclase whose sign decision 9.97 changed, keyed (source, target) to the relation and sign
 # the source states. The owner, 8 November 2026, on GNG2 into ADCY5 stated as inhibits: "Why not change the edge to
 # stimulate instead?", so the edge becomes the conditional stimulation, as purified proteins show for AC5 and AC6
-# (Dessauer et al. 2017, p. 112), and is not removed. As with the curated sign overrides, the build applies the change
-# only while the source still states the sourced value, and counts a skip, so a refresh of the source that changes what
-# it states cannot be silently overwritten. The ruling names this one edge; the other G beta gamma edges OmniPath
-# states as inhibition of AC5 or AC6 (GNB1 into ADCY5, from the same GNB1_GNG2 complex row, and GNB5 into ADCY5, GNB1
-# and GNG2 into ADCY6) are not ruled and are left as the source states them.
-G_BETA_GAMMA_STIMULATION_RULED_EDGES: dict[tuple[str, str], tuple[str, float]] = {("GNG2", "ADCY5"): ("inhibits", -1.0)}
+# (Dessauer et al. 2017, p. 112), and is not removed. On 7 December 2026 the owner changed three more the same way ("D24
+# as recommended", and "ok" to that reading): GNB1 into ADCY5, from the same GNB1_GNG2 complex row, and GNB1 and GNG2
+# into ADCY6, from that complex's row into ADCY6. Both rows cite one paper, which reports inhibition on "transient
+# cotransfection into COS-7 cells" (Bayewitch et al. 1998, PMID 9707174, abstract), against the conditional stimulation
+# purified proteins show (Dessauer et al. 2017, p. 112). As with the curated sign overrides, the build applies each
+# change only while the source still states the sourced value, and counts a skip, so a refresh of the source that
+# changes what it states cannot be silently overwritten. GNB5 into ADCY5, which OmniPath also states as inhibition of
+# AC5, is not here: the owner ruled on 8 December 2026 (sheet No. 58) that it stays inhibits, re-sourced to Xie et al.
+# 2012 (PMID 22932702) and out of the G beta gamma class, as an effect of the RGS9-2/Gβ5 complex that needs no Gs. Its
+# status, and that of GNB5 into ADCY1 (sheet No. 64, contradicted), are rows of
+# configs/g_protein_cyclase_edge_evidence.csv.
+G_BETA_GAMMA_STIMULATION_RULED_EDGES: dict[tuple[str, str], tuple[str, float]] = {
+    ("GNG2", "ADCY5"): ("inhibits", -1.0),  # ruled 8 November 2026
+    ("GNB1", "ADCY5"): ("inhibits", -1.0),  # ruled 7 December 2026, as the three below
+    ("GNB1", "ADCY6"): ("inhibits", -1.0),
+    ("GNG2", "ADCY6"): ("inhibits", -1.0),
+}
 # Decision 9.86 (the owner, 21 October 2026: "build the suggested change"). Each edge type carries its own learned
 # gain in the linear-response encoder, so these separate what was one gain for every activates edge:
 #   couples_primary / couples_secondary: an annotated receptor's admitted, positively signed edge into a G alpha of a
@@ -1314,8 +1329,8 @@ def main() -> None:
                         help="GtoPdb primary and secondary transducers per receptor (decision 9.23); a signed edge from an annotated receptor into a G alpha the annotation does not list is dropped. Pass an absent path to keep every coupling edge")
     parser.add_argument("--no-typed-coupling-relations", dest="typed_coupling_relations", action="store_false",
                         help="leave receptor-to-G-alpha coupling, G-alpha-to-cyclase and G beta gamma-to-cyclase edges as activates and inhibits, the "
-                             "graph before decisions 9.86 and 9.97 typed them, for the ablation of the G-protein edge types; decision 9.97's sign change "
-                             "of GNG2 into ADCY5 is kept, as activates")
+                             "graph before decisions 9.86 and 9.97 typed them, for the ablation of the G-protein edge types; decision 9.97's sign changes "
+                             "of the G beta gamma edges into ADCY5 and ADCY6 are kept, as activates")
     arguments = parser.parse_args()
     summary = build_physiology_graph(arguments.model_path, arguments.output_dir, arguments.genes_table, arguments.degree_quantile_threshold,
                                      arguments.signaling, arguments.transcription, arguments.small_molecule, arguments.metabolites_table, arguments.model_yaml,

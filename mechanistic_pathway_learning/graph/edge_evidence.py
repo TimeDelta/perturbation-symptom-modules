@@ -81,12 +81,17 @@ estimation, and ruled, as row 9.97 records it, that the status enters the edge e
 the unsourced edges taking the measured precision of the rule that made them, 12 of the 18 tested Gi/o edges supported
 (the owner: "2 yes because most isomers tested were supported"), and that the 6 edges a stated negative contradicts
 stay, labelled contradicted with a low prior (the owner: "Contradicted"). configs/g_protein_cyclase_edge_evidence.csv
-gives each of the 63 G-alpha-to-cyclase edges its status, with the sources the Fable pass of 8 November 2026 read for
-it (docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md).
-Each signalling edge between a pair the table names carries the status in the cyclase_evidence_status column, takes
-the (g_protein_cyclase, status) row of the tier table in place of its kind's where the table has that row, and is
-never an edge label, since the family exists to estimate how reliable the edge is. A tier table without the row leaves
-the kind's prior in force, which is the behaviour before the decision; on 4 December 2026 configs/edge_prior_tiers.csv
+gives each of the 63 G-alpha-to-cyclase edges its status, with the sources the Fable pass of 8 November 2026 read for it
+(docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md), and two G beta 5 edges theirs, as the owner ruled on 8
+December 2026 on Fable's answers to sheet Nos. 58 and 64
+(docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md): GNB5 into ADCY5, supported on one laboratory's
+paper, and GNB5 into ADCY1, contradicted, both taken out of the G beta gamma class and left inhibits, with the tier of
+sheet No. 63 (the system each source tested in) in their notes. The other G beta gamma edges into a cyclase carry no
+status.
+Each signalling edge between a pair the table names carries the status in the cyclase_evidence_status column, takes the
+(g_protein_cyclase, status) row of the tier table in place of its kind's where the table has that row, and is never an
+edge label, since the family exists to estimate how reliable the edge is. A tier table without the row leaves the kind's
+prior in force, which is the behaviour before the decision; on 4 and on 13 December 2026 configs/edge_prior_tiers.csv
 holds no g_protein_cyclase row, because the ruling gives no value for a contradicted, supported, unresolved or weakly
 sourced edge and no unit strength for any status, and those are the owner's to set (an unsourced row's probability is
 the ruled 12 / 18, UNSOURCED_CYCLASE_EDGE_PRECISION). It bears on the edge-gate arm and not on the tested propagation.

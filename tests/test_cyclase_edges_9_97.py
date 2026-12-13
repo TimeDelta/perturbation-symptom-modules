@@ -1,19 +1,24 @@
-"""Decision 9.97, ruled 8 November 2026: the G-protein-to-adenylyl-cyclase edges.
+"""Decision 9.97, ruled 8 November, 7 December and 8 December 2026: the G-protein-to-adenylyl-cyclase edges.
 
 What the row rules and what is built here:
-- GNG2 into ADCY5, which OmniPath states as inhibition, becomes a conditional stimulation (the owner: "Why not change
-  the edge to stimulate instead?"), in the G beta gamma class of Q2, typed as a relation of its own whose per-channel
-  gain learns the weight (option C: "Option c"). build_physiology_graph.G_BETA_GAMMA_STIMULATION_RULED_EDGES and
-  G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION.
+- GNG2 into ADCY5, which OmniPath states as inhibition, becomes a conditional stimulation (the owner, 8 November 2026:
+  "Why not change the edge to stimulate instead?"), in the G beta gamma class of Q2, typed as a relation of its own
+  whose per-channel gain learns the weight (option C: "Option c"); so do GNB1 into ADCY5 and GNB1 and GNG2 into ADCY6,
+  which OmniPath states the same way (the owner, 7 December 2026: "D24 as recommended", and "ok" to that reading).
+  build_physiology_graph.G_BETA_GAMMA_STIMULATION_RULED_EDGES and G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION.
 - G beta gamma's inhibition of AC1, AC3 and AC8 stays plain inhibits at full weight: not retyped.
 - All 63 G-alpha-to-cyclase edges are kept, each with an evidence status (configs/g_protein_cyclase_edge_evidence.csv,
   from docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md): 23 supported, 6 contradicted, 1 unresolved,
   1 weakly sourced, 32 unsourced. The status enters the edge evidence of 9.57 as a family of its own
   (graph/edge_evidence.py), the unsourced edges at the measured precision 12 of 18.
+- GNB5 into ADCY5 and GNB5 into ADCY1 stay inhibits, taken out of the G beta gamma class, and take a status in the
+  same table (the owner, 8 December 2026, on sheet Nos. 58 and 64): supported (Xie et al. 2012, one laboratory) and
+  contradicted.
 
-What is not built, because the row leaves it to the owner: the tier values of the status family other than the
-unsourced probability, and any G beta gamma edge the source does not state (into ADCY3, ADCY4 or ADCY8), and the sign
-of the other G beta gamma edges OmniPath states as inhibition of AC5 or AC6 (the ruling names GNG2 into ADCY5 alone).
+What is not built: the tier values of the status family other than the unsourced probability (the owner's to set);
+GNB1 and GNG2 into ADCY8 and RGS9 into ADCY5, ruled on 8 December 2026 (sheet Nos. 60 and 58), since no source row
+states them and the build has no route that adds such an edge with its status; no G beta gamma edge into ADCY3 (held),
+ADCY4 or ADCY7 (ruled none).
 """
 import csv
 import inspect
@@ -63,6 +68,9 @@ OMNIPATH_INTERACTIONS_PATH = Path("data/raw/omnipath/omnipath_interactions.tsv")
 ADMITTED_COUPLING_PATH = Path("configs/admitted_receptor_g_alpha_coupling.csv")
 CURATED_OVERRIDES_PATH = Path("configs/curated_edge_sign_overrides.csv")
 G_ALPHA_INTO_CYCLASES = ("GNAS", "GNAL", "GNAI1", "GNAI2", "GNAI3", "GNAO1", "GNAZ")
+# the owner, 8 December 2026, on Fable's answers to sheet No. 58 (option (v): one laboratory, Xie et al. 2012) and No. 64
+# ("contradicted"); both edges stay inhibits, out of the G beta gamma class
+G_BETA_5_STATUSES = {("GNB5", "ADCY5"): "supported", ("GNB5", "ADCY1"): "contradicted"}
 FIELDS = ["source_genesymbol", "target_genesymbol", "is_stimulation", "is_inhibition", "consensus_stimulation", "consensus_inhibition"]
 
 
@@ -118,7 +126,7 @@ def test_a_positive_beta_gamma_edge_into_ac2_4_5_or_6_is_the_conditional_stimula
     assert typed_coupling_relation("GNG2", "ADCY5", "activates", 1.0, roles, annotated) == G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION
     for cyclase in ("ADCY1", "ADCY3", "ADCY8"):  # no Gs condition: plain inhibits at full weight
         assert typed_coupling_relation("GNB1", cyclase, "inhibits", -1.0, roles, annotated) == "inhibits"
-    assert typed_coupling_relation("GNB5", "ADCY5", "inhibits", -1.0, roles, annotated) == "inhibits", "not ruled: left as the source states it"
+    assert typed_coupling_relation("GNB5", "ADCY5", "inhibits", -1.0, roles, annotated) == "inhibits", "sheet No. 58: stays inhibits, out of the class"
     assert typed_coupling_relation("GNB1", "ADCY7", "activates", 1.0, roles, annotated) == "activates", "AC7 is outside the class (the owner's to add)"
     assert typed_coupling_relation("GNB2", "ADCY2", "binds", 0.0, roles, annotated) == "binds"
     assert typed_coupling_relation("GNB1", "PLCB2", "activates", 1.0, roles, annotated) == "activates", "only the cyclases"
@@ -126,15 +134,19 @@ def test_a_positive_beta_gamma_edge_into_ac2_4_5_or_6_is_the_conditional_stimula
     assert not G_BETA_GAMMA_GENE_SYMBOLS & G_ALPHA_GENE_SYMBOLS
 
 
-# --- GNG2 into ADCY5 ------------------------------------------------------------------------------------------------
+# --- the G beta gamma edges into ADCY5 and ADCY6 ---------------------------------------------------------------------
 
-def test_the_ruling_names_gng2_into_adcy5_as_the_source_states_it():
-    assert G_BETA_GAMMA_STIMULATION_RULED_EDGES == {("GNG2", "ADCY5"): ("inhibits", -1.0)}
+def test_the_rulings_name_the_four_beta_gamma_edges_into_ac5_and_ac6_as_the_source_states_them():
+    """GNG2 into ADCY5 (8 November 2026) and GNB1 into ADCY5, GNB1 and GNG2 into ADCY6 (7 December 2026). GNB5 into
+    ADCY5 is not among them: sheet No. 58 (8 December 2026) keeps it inhibits, out of the G beta gamma class."""
+    assert G_BETA_GAMMA_STIMULATION_RULED_EDGES == {("GNG2", "ADCY5"): ("inhibits", -1.0), ("GNB1", "ADCY5"): ("inhibits", -1.0),
+                                                    ("GNB1", "ADCY6"): ("inhibits", -1.0), ("GNG2", "ADCY6"): ("inhibits", -1.0)}
 
 
-def test_the_built_layer_writes_gng2_into_adcy5_as_the_conditional_stimulation(tmp_path):
+def test_the_built_layer_writes_the_ruled_edges_as_the_conditional_stimulation(tmp_path):
     interactions = write_interactions(tmp_path / "interactions.tsv", [
-        ("GNB1_GNG2", "ADCY5", "inhibits"), ("GNB2", "ADCY2", "activates"), ("GNB1", "ADCY1", "inhibits"), ("GNAS", "ADCY5", "activates")])
+        ("GNB1_GNG2", "ADCY5", "inhibits"), ("GNB1_GNG2", "ADCY6", "inhibits"), ("GNB5", "ADCY5", "inhibits"),
+        ("GNB2", "ADCY2", "activates"), ("GNB1", "ADCY1", "inhibits"), ("GNAS", "ADCY5", "activates")])
     nodes = pd.DataFrame([{"node_id": "GENE:GNAS", "node_type": "gene", "gene_symbol": "GNAS"}])
 
     _, typed, counts = build_signaling_layer(nodes, interactions, typed_coupling_relations=True,
@@ -143,16 +155,18 @@ def test_the_built_layer_writes_gng2_into_adcy5_as_the_conditional_stimulation(t
     _, unchanged, _ = build_signaling_layer(nodes, interactions)
 
     built = relation_of(typed)
-    assert built[("GNG2", "ADCY5")] == (G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION, 1.0)
-    assert built[("GNB1", "ADCY5")] == ("inhibits", -1.0), "the complex's other member is not named by the ruling"
+    for pair in G_BETA_GAMMA_STIMULATION_RULED_EDGES:
+        assert built[pair] == (G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION, 1.0), pair
+    assert built[("GNB5", "ADCY5")] == ("inhibits", -1.0), "sheet No. 58: out of the G beta gamma class, left inhibits"
     assert built[("GNB2", "ADCY2")] == (G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION, 1.0)
     assert built[("GNB1", "ADCY1")] == ("inhibits", -1.0)
     assert built[("GNAS", "ADCY5")] == (G_ALPHA_REGULATES_EFFECTOR_RELATION, 1.0)
-    assert counts["g_beta_gamma_edges_made_stimulatory"] == 1
-    assert counts[f"edges_typed_{G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION}"] == 2
+    assert counts["g_beta_gamma_edges_made_stimulatory"] == 4
+    assert counts[f"edges_typed_{G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION}"] == 5
     assert counts["g_beta_gamma_ruled_edges_never_matched"] == 0
-    # the ablation of the edge types keeps the ruling's sign, as activates
-    assert relation_of(ablated)[("GNG2", "ADCY5")] == ("activates", 1.0)
+    # the ablation of the edge types keeps the rulings' signs, as activates
+    for pair in G_BETA_GAMMA_STIMULATION_RULED_EDGES:
+        assert relation_of(ablated)[pair] == ("activates", 1.0), pair
     assert set(ablated.relation_type) <= {"activates", "inhibits"}
     # a caller that names neither builds the layer it always built
     assert relation_of(unchanged)[("GNG2", "ADCY5")] == ("inhibits", -1.0)
@@ -165,10 +179,10 @@ def test_a_ruled_edge_the_source_states_otherwise_is_skipped_and_counted(tmp_pat
                                              g_beta_gamma_stimulation_ruled_edges=G_BETA_GAMMA_STIMULATION_RULED_EDGES)
     assert relation_of(edges)[("GNG2", "ADCY5")] == ("binds", 0.0)
     assert counts["g_beta_gamma_ruled_edges_skipped_because_the_source_no_longer_agrees"] == 1
-    assert counts["g_beta_gamma_ruled_edges_never_matched"] == 1
+    assert counts["g_beta_gamma_ruled_edges_never_matched"] == len(G_BETA_GAMMA_STIMULATION_RULED_EDGES)
     absent = write_interactions(tmp_path / "absent.tsv", [("GNB2", "ADCY2", "activates")])
     _, _, counts = build_signaling_layer(nodes, absent, g_beta_gamma_stimulation_ruled_edges=G_BETA_GAMMA_STIMULATION_RULED_EDGES)
-    assert counts["g_beta_gamma_ruled_edges_never_matched"] == 1
+    assert counts["g_beta_gamma_ruled_edges_never_matched"] == len(G_BETA_GAMMA_STIMULATION_RULED_EDGES)
 
 
 class StopAfterTheSignallingLayer(Exception):
@@ -198,12 +212,15 @@ def test_the_graph_build_passes_the_ruled_edges_and_the_edge_types(tmp_path, mon
 
 # --- the evidence status table --------------------------------------------------------------------------------------
 
-def test_the_status_table_covers_the_63_edges_with_the_ruled_counts():
+def test_the_status_table_covers_the_63_g_alpha_edges_and_the_two_g_beta_5_edges_with_the_ruled_counts():
     statuses = read_cyclase_edge_evidence(DEFAULT_CYCLASE_EDGE_EVIDENCE_PATH)
-    assert set(statuses) == {(g_alpha, f"ADCY{number}") for g_alpha in G_ALPHA_INTO_CYCLASES for number in range(1, 10)}
-    counts = {status: sum(1 for value in statuses.values() if value == status) for status in CYCLASE_EVIDENCE_STATUSES}
+    g_alpha_pairs = {(g_alpha, f"ADCY{number}") for g_alpha in G_ALPHA_INTO_CYCLASES for number in range(1, 10)}
+    assert set(statuses) == g_alpha_pairs | set(G_BETA_5_STATUSES)
+    counts = {status: sum(1 for pair, value in statuses.items() if value == status and pair in g_alpha_pairs) for status in CYCLASE_EVIDENCE_STATUSES}
     assert counts == {"supported": 23, "contradicted": 6, "unresolved": 1, "weakly_sourced": 1, "unsourced": 32}
-    assert {pair for pair, status in statuses.items() if status == "contradicted"} == {
+    assert {pair: statuses[pair] for pair in G_BETA_5_STATUSES} == G_BETA_5_STATUSES
+    assert not set(statuses) & set(G_BETA_GAMMA_STIMULATION_RULED_EDGES), "a re-signed G beta gamma edge has no status (none ruled)"
+    assert {pair for pair, status in statuses.items() if status == "contradicted" and pair in g_alpha_pairs} == {
         ("GNAI1", "ADCY2"), ("GNAI2", "ADCY2"), ("GNAI3", "ADCY2"), ("GNAO1", "ADCY2"), ("GNAO1", "ADCY5"), ("GNAO1", "ADCY6")}
     assert {pair for pair, status in statuses.items() if status == "unresolved"} == {("GNAZ", "ADCY6")}
     assert {pair for pair, status in statuses.items() if status == "weakly_sourced"} == {("GNAI2", "ADCY3")}
@@ -212,7 +229,8 @@ def test_the_status_table_covers_the_63_edges_with_the_ruled_counts():
 
 
 def test_each_sourced_row_names_its_sources_and_each_unsourced_row_names_none():
-    """CLAUDE.md: each curated row names its sources."""
+    """CLAUDE.md: each curated row names its sources. The G beta 5 rows carry the class change and the tier of sheet
+    No. 63 in their notes, and the source row that does not state the edge."""
     with open(DEFAULT_CYCLASE_EDGE_EVIDENCE_PATH, newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
             if row["evidence_status"] == "unsourced":
@@ -220,6 +238,13 @@ def test_each_sourced_row_names_its_sources_and_each_unsourced_row_names_none():
             else:
                 assert "PMID " in row["sources"], row
             assert row["note"], row
+            if row["g_protein_symbol"] == "GNB5":
+                assert "out of the G beta gamma class" in row["note"] and "tier (sheet No. 63)" in row["note"], row
+                assert "PMID 21303898" in row["note"], row
+    sources = {(row["g_protein_symbol"], row["cyclase_symbol"]): row["sources"]
+               for row in csv.DictReader(open(DEFAULT_CYCLASE_EDGE_EVIDENCE_PATH, newline="", encoding="utf-8"))}
+    assert sources[("GNB5", "ADCY5")] == "Xie et al. 2012 (PMID 22932702)", "re-sourced to Xie et al. 2012 (sheet No. 58)"
+    assert "PMID 10521509" in sources[("GNB5", "ADCY1")] and "PMID 9442071" in sources[("GNB5", "ADCY1")]
 
 
 def test_a_status_outside_the_family_or_a_pair_named_twice_is_refused(tmp_path):
@@ -289,6 +314,15 @@ def test_a_status_takes_its_family_tier_only_where_the_tier_table_has_it_and_is_
     assert summary["contradicted"]["edges"] == 1 and summary["supported"]["edges"] == 1 and summary["unsourced"]["edges"] == 1
 
 
+def test_the_g_beta_5_edges_carry_their_status_and_the_other_beta_gamma_edges_none():
+    statuses = read_cyclase_edge_evidence(DEFAULT_CYCLASE_EDGE_EVIDENCE_PATH)
+    evidence = pd.DataFrame([{"family": "signalling", "source_id": source, "target_id": target, "relation_type": relation}
+                             for source, target, relation in (("PROTEIN:GNB5", "PROTEIN:ADCY5", "inhibits"), ("GENE:GNB5", "GENE:ADCY1", "inhibits"),
+                                                              ("GENE:GNG2", "GENE:ADCY5", G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION),
+                                                              ("GENE:GNB1", "GENE:ADCY1", "inhibits"))])
+    assert list(cyclase_evidence_status(evidence, statuses)) == ["supported", "contradicted", "", ""]
+
+
 def test_a_table_built_before_the_decision_reads_as_no_status():
     evidence = evidence_rows()
     assert curated_edge_labels(evidence)[[0, 1, 2, 5]].all()
@@ -300,8 +334,9 @@ def test_a_table_built_before_the_decision_reads_as_no_status():
 @pytest.mark.skipif(not OMNIPATH_INTERACTIONS_PATH.exists(), reason="the pinned OmniPath download is not present")
 def test_on_the_pinned_download_the_cyclase_edges_are_the_ones_the_ruling_and_the_status_table_name():
     """A refresh of OmniPath that adds, drops or re-signs a G protein edge into a cyclase fails here, so the change is
-    read against decision 9.97 before it is built. Measured on 4 December 2026 on the download of 23 November 2026:
-    63 G-alpha-to-cyclase edges, and ten G beta gamma ones, two of them the conditional stimulation."""
+    read against decision 9.97 before it is built. Measured on the download of 23 November 2026: 63 G-alpha-to-cyclase
+    edges, and ten G beta gamma ones (4 December 2026), five of them the conditional stimulation once the three edges
+    ruled on 7 December 2026 are built (13 December 2026), and the two G beta 5 ones inhibits with their status."""
     nodes = pd.DataFrame(columns=["node_id", "node_type", "display_name", "gene_symbol", "in_metabolic_layer", "degree"])
     _, edges, counts = build_signaling_layer(
         nodes, OMNIPATH_INTERACTIONS_PATH, curated_sign_overrides=load_curated_edge_sign_overrides(CURATED_OVERRIDES_PATH),
@@ -313,14 +348,16 @@ def test_on_the_pinned_download_the_cyclase_edges_are_the_ones_the_ruling_and_th
     statuses = read_cyclase_edge_evidence(DEFAULT_CYCLASE_EDGE_EVIDENCE_PATH)
     effector_pairs = list(zip(effector.source_id.str.removeprefix("GENE:"), effector.target_id.str.removeprefix("GENE:")))
     assert len(effector_pairs) == len(set(effector_pairs)) == 63
-    assert set(effector_pairs) == set(statuses), "a G-alpha-to-cyclase edge without a status, or a status without its edge"
+    assert set(effector_pairs) == set(statuses) - set(G_BETA_5_STATUSES), "a G-alpha-to-cyclase edge without a status, or a status without its edge"
     assert all(sign == (1.0 if g_alpha in ("GNAS", "GNAL") else -1.0) for (g_alpha, _), sign in zip(effector_pairs, effector.sign))
     source, target = signed.source_id.str.removeprefix("GENE:"), signed.target_id.str.removeprefix("GENE:")
     into_cyclase = signed[source.isin(G_BETA_GAMMA_GENE_SYMBOLS) & target.isin(ADENYLYL_CYCLASE_SYMBOLS)]
     beta_gamma = relation_of(into_cyclase)
     assert len(beta_gamma) == len(into_cyclase), "one signed edge per G beta gamma and cyclase pair"
     stimulation = (G_BETA_GAMMA_CONDITIONAL_STIMULATION_RELATION, 1.0)
-    assert beta_gamma == {("GNG2", "ADCY5"): stimulation, ("GNB2", "ADCY2"): stimulation,
+    assert beta_gamma == {("GNB2", "ADCY2"): stimulation, **{pair: stimulation for pair in G_BETA_GAMMA_STIMULATION_RULED_EDGES},
                           **{pair: ("inhibits", -1.0) for pair in (("GNB1", "ADCY1"), ("GNB2", "ADCY1"), ("GNB5", "ADCY1"), ("GNGT1", "ADCY1"),
-                                                                    ("GNB1", "ADCY5"), ("GNB5", "ADCY5"), ("GNB1", "ADCY6"), ("GNG2", "ADCY6"))}}
-    assert counts["g_beta_gamma_edges_made_stimulatory"] >= 1 and counts["g_beta_gamma_ruled_edges_never_matched"] == 0
+                                                                    ("GNB5", "ADCY5"))}}
+    assert set(G_BETA_5_STATUSES) <= set(beta_gamma), "a G beta 5 status without its edge"
+    assert counts["g_beta_gamma_edges_made_stimulatory"] >= len(G_BETA_GAMMA_STIMULATION_RULED_EDGES)
+    assert counts["g_beta_gamma_ruled_edges_never_matched"] == 0
