@@ -117,16 +117,18 @@ HYPERPOLARISATION_ACTIVATED_PATTERN = re.compile(r"^HCN[1-4]$")
 # concentration term is g_Ca / g_total whatever E_Ca is, and what keeps it small is calcium's small resting
 # conductance (graph/membrane_potential.py).
 #
-# Three builds of this layer exist and the sign of every edge is the same in all of them; what differs is the weight
-# and what else reaches the potential (membrane_potential_build below):
+# Four builds of this layer exist (MEMBRANE_POTENTIAL_BUILDS below). In the three listed here the sign of every edge is
+# the same; what differs is the weight and what else reaches the potential (membrane_potential_build below). The
+# fourth, pores_and_clamped_pools, described after NEURONAL_POOL_DRIVING_FORCE, also turns each conductive pore's
+# ions to the direction they flow at rest, so some of its pores' substrate_of and product_of edges are swapped:
 #   "learned_from_reactions", the build registered up to 12 October 2026 and still DEFAULT_MEMBRANE_POTENTIAL_BUILD:
 #     four pool edges of weight 1 (the ion pools with a nonzero driving force), and one edge of weight 1 from each of
 #     the R reactions that move net charge across the plasma membrane;
 #   "computed_from_the_pools": six pool edges carrying the weights of the linearised parallel-conductance equation
 #     (graph/membrane_potential.py: 0.318 for potassium on each side, 0.091 for sodium and for chloride, summing to 1),
 #     and no reaction edges. The reactions still reach the potential, through the pools they move;
-#   "computed_beside_the_reactions", the build amendment item 13 registers: the same six weighted pool edges, with the
-#     R reaction edges kept.
+#   "computed_beside_the_reactions", the build amendment item 13 registered until 26 October 2026: the same six weighted
+#     pool edges, with the R reaction edges kept.
 # R was 405 when item 13 was written and is 412 on the v5 rebuild of 20 October 2026, after the curated CaV1, CaV3,
 # ORAI and P2X reactions.
 #
