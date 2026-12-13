@@ -25,9 +25,9 @@
   },
   "04_graph_as_decided": {
     "widget": "236f9823-56fb",
-    "source_sha256": "9fddde894d4d72178a49258284786203c5c949f444df2378d4525454c0d632ac",
-    "png_sha256": "7b3aac1f056a170ea675e2e477ceca44abf2ab48408b999ed685467446e9edbe",
-    "rendered": "2026-12-08"
+    "source_sha256": "45b2d79afc896648a173e6fd095085fe60457a5b5af893728f420e2c7be3266a",
+    "png_sha256": "d891d59d4b823941192b7144bb1d5ad3d62b6b0d8e09e09529da27e5f8ae10c3",
+    "rendered": "2026-12-13"
   },
   "04b_drug_exposure_as_decided": {
     "widget": "a644aab5-1739",

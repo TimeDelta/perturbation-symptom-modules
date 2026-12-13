@@ -119,7 +119,8 @@
           "9.106",
           "9.112",
           "9.107",
-          "9.133"
+          "9.133",
+          "9.151"
         ],
         "files": [
           "mechanistic_pathway_learning/graph/drug_entry_nodes.py",
@@ -127,7 +128,8 @@
           "mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py",
           "mechanistic_pathway_learning/graph/membrane_potential.py",
           "experiments/build_neuronal_graph_variant.py",
-          "configs/drug_clearing_enzymes.csv"
+          "configs/drug_clearing_enzymes.csv",
+          "mechanistic_pathway_learning/graph/reactome_import.py"
         ],
         "items": [
           "37i",
@@ -142,6 +144,7 @@
         "decision:9.112": "8cda30da4683267e1933ec611c59efbd7eebb72e9ae56d4d63f57c5a8c0d3038",
         "decision:9.107": "4856033d98b2c5621e4ca6cb9bd066f81493d7391081439bea87452a6e42d96e",
         "decision:9.133": "b20acbaf93ab276fd3e70af30313b790a784d671f9659e19b35515de792e6f6b",
+        "decision:9.151": "67e6fc1120d97663afb79bf71c97d64c3fd9cc25d9055d896383c5e52925ad3e",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "item:37j": "5ff99353307ff5d80b3458a5b847d2f1f1bec623215078a2efdcdcbf77b877e2",
         "item:37k": "97b976128f950eda8b21d29c7bacf69707eea98279672e10b5a3d53fdc125d0f",
@@ -151,14 +154,15 @@
         "file:configs/neomorphic_alleles.csv": "dfa3bf20dbae061d4a788364ddf199f10c83820022f3af062c4ce63718e4effb",
         "file:mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py": "0409c5bc91200e8333c2086978510bb030a8c82bc9e82aa193f02138a2b40695",
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "a24217b9febb7317233f761262d69369d41fbb0e294c1f9e988826f52dc688f6",
-        "file:experiments/build_neuronal_graph_variant.py": "11ebf425791473653cdc3d8335daad18f5dcb405c1bbb538b4a442f19538ad3e",
-        "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
+        "file:experiments/build_neuronal_graph_variant.py": "ced6e99ae4bfc4b77ca0421001bd7d57b827c9c5a7a6435805716fe5b4b3237f",
+        "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09",
+        "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8"
       },
       "checked": "2026-12-13",
-      "checked_at_commit": "8089a940",
+      "checked_at_commit": "6718f14e",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
-      "source_sha256": "9fddde894d4d72178a49258284786203c5c949f444df2378d4525454c0d632ac",
+      "source_sha256": "45b2d79afc896648a173e6fd095085fe60457a5b5af893728f420e2c7be3266a",
       "revision": 280
     },
     "081c3c6e-6907": {
@@ -195,15 +199,15 @@
         "item:42": "8624cb74cfdfdbe1bdee659d9f49c51dad5dcbdce60b908c8a89a450a159c6c7",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "812c0eb45e119b9c31fa51fdc44d8a9fb3704cb6b1fe7e595415b2414c6b341d",
         "file:mechanistic_pathway_learning/models/forward_cone_divisor.py": "f0b02f592ce982abb0fbe2668a9836b67814ec4a8977737263c91c9c47ad52cc",
-        "file:mechanistic_pathway_learning/graph/compartment_ph.py": "fe8eee0c8058d30d2f347eac2cde7486e34e63cf96542db8bbe098ad0d18675c",
+        "file:mechanistic_pathway_learning/graph/compartment_ph.py": "eff7ed33e9847e1128936805fc2f960b2335b5d38414203127d919261af2aacf",
         "file:mechanistic_pathway_learning/models/root_finder.py": "3ebedb8771b4eb081fff04a601acb98d2970f23153e3f4d45c8751e757bbd5ef"
       },
-      "checked": "2026-12-12",
-      "checked_at_commit": "7948cb5d",
+      "checked": "2026-12-13",
+      "checked_at_commit": "6718f14e",
       "partner": "20cf5467-e80b",
       "figure": "05_encoder_as_built",
       "source_sha256": "38f6ec65827283b72f814d229e16aaba4e9678c0fdfa82521be224442ccd331d",
-      "revision": 278
+      "revision": 280
     },
     "20cf5467-e80b": {
       "title": "The encoder, as decided (9.81, item 37f)",
@@ -396,10 +400,10 @@
         "decision:9.87": "2f673c985cb0f855e65257c81fcf9011c75aed4632eca129550cd58b3408f4fb",
         "decision:9.112": "8cda30da4683267e1933ec611c59efbd7eebb72e9ae56d4d63f57c5a8c0d3038",
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "a24217b9febb7317233f761262d69369d41fbb0e294c1f9e988826f52dc688f6",
-        "file:mechanistic_pathway_learning/graph/reactome_import.py": "cbb2295e31659a639566c72bbdf978e5b99ba0fee900001c8ff9fa3a6c0f2228"
+        "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8"
       },
       "checked": "2026-12-13",
-      "checked_at_commit": "8089a940",
+      "checked_at_commit": "6718f14e",
       "figure": "14_membrane_potential_as_built",
       "source_sha256": "f7a7da32638c6c611c972030099285994270219e2cb7ec100d27b0d506ef20ad",
       "revision": 280
@@ -437,11 +441,11 @@
         "item:37c": "d8409edfc71cfc7a98245aa72a68ef0376770f4aa0065ca5727ad1b18afdd7a2",
         "item:37d": "4273d7aaefbc1b31b48ebacf0898d7b3d3933602173ad8a020c5ee9562b3461c",
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "a24217b9febb7317233f761262d69369d41fbb0e294c1f9e988826f52dc688f6",
-        "file:mechanistic_pathway_learning/graph/reactome_import.py": "cbb2295e31659a639566c72bbdf978e5b99ba0fee900001c8ff9fa3a6c0f2228",
+        "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8",
         "file:docs/item37_rulings_draft_2026-11-13.md": "befaf026c7e86aae5d2d61ebd9d4eb3b7129ca06236d386d400f70882ff1b0c9"
       },
       "checked": "2026-12-13",
-      "checked_at_commit": "8089a940",
+      "checked_at_commit": "6718f14e",
       "figure": "15_membrane_potential_as_decided",
       "source_sha256": "fcf713c1f9adba5e43170673c131e68fee033556c909ba339216c6ea444879d6",
       "revision": 280
@@ -689,10 +693,10 @@
         "decision:9.87": "2f673c985cb0f855e65257c81fcf9011c75aed4632eca129550cd58b3408f4fb",
         "file:mechanistic_pathway_learning/graph/drug_entry_nodes.py": "c34afe24bb0d93104f758a5486dbe017e44a699cda74829cc88937b6671e9d53",
         "file:mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py": "0409c5bc91200e8333c2086978510bb030a8c82bc9e82aa193f02138a2b40695",
-        "file:mechanistic_pathway_learning/graph/reactome_import.py": "cbb2295e31659a639566c72bbdf978e5b99ba0fee900001c8ff9fa3a6c0f2228"
+        "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8"
       },
       "checked": "2026-12-13",
-      "checked_at_commit": "8089a940",
+      "checked_at_commit": "6718f14e",
       "figure": "03_graph_as_built",
       "source_sha256": "ca70256406d9aae4aa82f648aae110329a6b229f57bb1a4ef2872abf273500f1",
       "revision": 280
@@ -816,11 +820,11 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
         "file:configs/registered_rules.json": "66eb8ca1195de93aa584007c91589822d98942412807839e6520d1c2738c942b",
-        "file:experiments/build_neuronal_graph_variant.py": "11ebf425791473653cdc3d8335daad18f5dcb405c1bbb538b4a442f19538ad3e",
+        "file:experiments/build_neuronal_graph_variant.py": "ced6e99ae4bfc4b77ca0421001bd7d57b827c9c5a7a6435805716fe5b4b3237f",
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
       },
       "checked": "2026-12-13",
-      "checked_at_commit": "8089a940",
+      "checked_at_commit": "6718f14e",
       "figure": "01b_pipeline_as_decided",
       "source_sha256": "961bb1365a825c213bcdb519bd6c95f37b18e9121993db09f27de82a7d7a5df1",
       "revision": 280
@@ -1283,11 +1287,11 @@
         "decision:9.81": "074dd42c44482a39eb9000362b71cc383249b119a1c447e4058e2f89fec21cab",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "812c0eb45e119b9c31fa51fdc44d8a9fb3704cb6b1fe7e595415b2414c6b341d",
-        "file:mechanistic_pathway_learning/graph/compartment_ph.py": "fe8eee0c8058d30d2f347eac2cde7486e34e63cf96542db8bbe098ad0d18675c"
+        "file:mechanistic_pathway_learning/graph/compartment_ph.py": "eff7ed33e9847e1128936805fc2f960b2335b5d38414203127d919261af2aacf"
       },
-      "checked": "2026-12-11",
-      "checked_at_commit": "cd089fb1",
-      "revision": 278
+      "checked": "2026-12-13",
+      "checked_at_commit": "6718f14e",
+      "revision": 280
     },
     "mtp7zsmsxgy.37414": {
       "title": "arms cannot change the verdict",
@@ -1522,14 +1526,14 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "812c0eb45e119b9c31fa51fdc44d8a9fb3704cb6b1fe7e595415b2414c6b341d",
         "file:mechanistic_pathway_learning/models/root_finder.py": "3ebedb8771b4eb081fff04a601acb98d2970f23153e3f4d45c8751e757bbd5ef",
         "file:mechanistic_pathway_learning/models/forward_cone_divisor.py": "f0b02f592ce982abb0fbe2668a9836b67814ec4a8977737263c91c9c47ad52cc",
-        "file:mechanistic_pathway_learning/graph/compartment_ph.py": "fe8eee0c8058d30d2f347eac2cde7486e34e63cf96542db8bbe098ad0d18675c",
+        "file:mechanistic_pathway_learning/graph/compartment_ph.py": "eff7ed33e9847e1128936805fc2f960b2335b5d38414203127d919261af2aacf",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:mechanistic_pathway_learning/models/positive_unlabelled_likelihood.py": "ebca2603d042c271fa9f20fdae4bc0430c5916093b8316870582ad7a36be8569",
         "file:mechanistic_pathway_learning/models/minimum_description_length_selection.py": "20eaeb3ca2c3e5a903fcd019917fc0f5aba9d658ec2913ba9c046f41ef990ea5"
       },
-      "checked": "2026-12-11",
-      "checked_at_commit": "cd089fb1",
-      "revision": 278
+      "checked": "2026-12-13",
+      "checked_at_commit": "6718f14e",
+      "revision": 280
     },
     "mtp7zsmsxgy.24431": {
       "title": "the word \"time scale\"",
@@ -1733,16 +1737,16 @@
       },
       "fingerprints": {
         "decision:9.81": "074dd42c44482a39eb9000362b71cc383249b119a1c447e4058e2f89fec21cab",
-        "decision:9.97": "e1c1a5c3edb636f758efe6d30ca6d1a4cf5cedfb7a03e97889206eefa9a7a43d",
+        "decision:9.97": "2e891eb228cf3d5362dd295d96a0ce6cc64866e459e455c4cbbbc83deef03041",
         "decision:9.110": "d05df7239d09a25c131a673d25e34da3e940acc4846c85be8a710a6e991766a0",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "decision:9.167": "e45a1fb3399b57b59f907bb35dd8245fd2a76ae42d635465983ce40f2a52c9d0",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:40": "75cafd31d2be46360b9071560430276105af4c32ae11dae09c81f804f9a97ecd",
-        "file:docs/nonlinearity_inventory.md": "e4a0bf43c3f7cfeede40b65eea3badbec01c57fca207c6a9ab56fd566cbb0ae6"
+        "file:docs/nonlinearity_inventory.md": "589b0b0acf4e9064351cac6559322fc96bb3b53b25e4fc342533cdad60c661c6"
       },
       "checked": "2026-12-13",
-      "checked_at_commit": "8089a940",
+      "checked_at_commit": "6718f14e",
       "revision": 280
     },
     "mtp7zsmsxgy.13809": {
