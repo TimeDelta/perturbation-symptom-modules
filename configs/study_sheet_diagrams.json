@@ -144,7 +144,7 @@
         "decision:9.133": "28d7072ab60163e9431944dea0471fbfa3cfdf43178ce222f3de57a60883a98a",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "item:37j": "5ff99353307ff5d80b3458a5b847d2f1f1bec623215078a2efdcdcbf77b877e2",
-        "item:37k": "0c2f731de340a14a2f7527f37634eb6aa7b162571b1eb4a80880645c56f6731d",
+        "item:37k": "97b976128f950eda8b21d29c7bacf69707eea98279672e10b5a3d53fdc125d0f",
         "item:37m": "1768d4708dea48aeeba85a5381ca1f74384b638208fa48bb724c0fe52e97e230",
         "item:37o": "d83bd590d5df2775cf391ef208dc752b1ab847e48d7d09e1acdc0fe8a1b7300f",
         "file:mechanistic_pathway_learning/graph/drug_entry_nodes.py": "c0b9a130c76c017b5e42ee67afeac3b5e1437b7461e17ccae2d4e0bf9badba96",
@@ -154,12 +154,12 @@
         "file:experiments/build_neuronal_graph_variant.py": "763af446ba7e2d76f1aa663d6821c391835fd2763aef91fc31996ed8c71726a7",
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
       },
-      "checked": "2026-12-12",
-      "checked_at_commit": "7948cb5d",
+      "checked": "2026-12-13",
+      "checked_at_commit": "dc12e69b",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
       "source_sha256": "9fddde894d4d72178a49258284786203c5c949f444df2378d4525454c0d632ac",
-      "revision": 278
+      "revision": 279
     },
     "081c3c6e-6907": {
       "title": "The encoder settles one linear field, then scales it",
@@ -802,7 +802,7 @@
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "item:37j": "5ff99353307ff5d80b3458a5b847d2f1f1bec623215078a2efdcdcbf77b877e2",
-        "item:37k": "0c2f731de340a14a2f7527f37634eb6aa7b162571b1eb4a80880645c56f6731d",
+        "item:37k": "97b976128f950eda8b21d29c7bacf69707eea98279672e10b5a3d53fdc125d0f",
         "item:37m": "1768d4708dea48aeeba85a5381ca1f74384b638208fa48bb724c0fe52e97e230",
         "item:37o": "d83bd590d5df2775cf391ef208dc752b1ab847e48d7d09e1acdc0fe8a1b7300f",
         "item:40": "75cafd31d2be46360b9071560430276105af4c32ae11dae09c81f804f9a97ecd",
@@ -819,11 +819,11 @@
         "file:experiments/build_neuronal_graph_variant.py": "763af446ba7e2d76f1aa663d6821c391835fd2763aef91fc31996ed8c71726a7",
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
       },
-      "checked": "2026-12-12",
-      "checked_at_commit": "7948cb5d",
+      "checked": "2026-12-13",
+      "checked_at_commit": "dc12e69b",
       "figure": "01b_pipeline_as_decided",
       "source_sha256": "961bb1365a825c213bcdb519bd6c95f37b18e9121993db09f27de82a7d7a5df1",
-      "revision": 278
+      "revision": 279
     },
     "a2c305c9-428b": {
       "title": "Robustness and exploratory arms, as decided (9.122)",
@@ -1015,7 +1015,7 @@
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "item:37j": "5ff99353307ff5d80b3458a5b847d2f1f1bec623215078a2efdcdcbf77b877e2",
-        "item:37k": "0c2f731de340a14a2f7527f37634eb6aa7b162571b1eb4a80880645c56f6731d",
+        "item:37k": "97b976128f950eda8b21d29c7bacf69707eea98279672e10b5a3d53fdc125d0f",
         "item:37m": "1768d4708dea48aeeba85a5381ca1f74384b638208fa48bb724c0fe52e97e230",
         "item:40": "75cafd31d2be46360b9071560430276105af4c32ae11dae09c81f804f9a97ecd",
         "file:mechanistic_pathway_learning/evaluation/experiment_data.py": "cea58e9823cddfd2f766d874e3dc2afe91ab84e97c1f26674c634324ef166aa1",
@@ -1025,11 +1025,11 @@
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09",
         "file:scripts/rebuild_data_layer.sh": "8f7f44989e692c0c166f0da4ab43502f00aba804d304048144c0f3efccd02b7a"
       },
-      "checked": "2026-12-12",
-      "checked_at_commit": "7948cb5d",
+      "checked": "2026-12-13",
+      "checked_at_commit": "dc12e69b",
       "figure": "04b_drug_exposure_as_decided",
       "source_sha256": "bbe87e23ed8fa29eb943fc9f2d2aec0fcc4f0610abb42cacaa85a44234c987fb",
-      "revision": 278
+      "revision": 279
     }
   },
   "records": {
