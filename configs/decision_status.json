@@ -712,8 +712,8 @@
   "9.151": {
    "class": "owner",
    "reason": "step (3): chloride ruled 5 December 2026 (option A); methylcobalamin's node and reaction restored, the ceramide rows confirmed and step (3)'s count taken on the rebuild's graph, ruled 7 December 2026; ruled 8 December 2026: MAR11311 takes no genes, of the removed reactions the rebuild waits on group 1 only, Fable's recommendations on sheet Nos. 5 to 36 accepted, MAR08441 and MAR06793 adopted and the reading at sheet No. 78 confirmed, so the builds and checks they call for are owed by a session before the rebuild; also ruled 8 December 2026: the nine proposed rows (GPX1, GPX2 or GPX4; MAR01389 held out; the other six curated on Fable), and each removed reaction counted only once adjudicated; waiting on the owner, not holding the rebuild: the Golgi pair (Nos. 72 to 77), the group 2 and 3 removals (Nos. 37 to 57), the GPX record's questions (Nos. 80 to 82 and 177) and the unread GitHub pages",
-   "row_sha256": "62d62ec400caa93ca219157d35eba8318892796fa05ea69f59346fd31de70d8a",
-   "checked": "2026-12-09"
+   "row_sha256": "83e292064ff39f12f89df80f801da17178d237bb0c23584395a84e47efecc6a0",
+   "checked": "2026-12-13"
   },
   "9.152": {
    "class": "session",
@@ -834,6 +834,12 @@
    "reason": "ruled and built 11 December 2026: 9.80 (a) on by default; nothing owed",
    "row_sha256": "6d3aac57e1d2fe00cbc6d2d49dcdf3cffe0e65fe61c181f02f26e10de59fe739",
    "checked": "2026-12-11"
+  },
+  "9.173": {
+   "class": "session",
+   "reason": "ruled 13 December 2026: the route definition of 9.151 step (3); owed by a session on the rebuild's graph: step (3)'s count under it",
+   "row_sha256": "bf223d63afe1d020ae1f76a474b38f00eb12979f51dfc09be4705422e1ce7560",
+   "checked": "2026-12-13"
   }
  }
 }
