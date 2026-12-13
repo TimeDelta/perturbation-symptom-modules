@@ -109,6 +109,8 @@ RUN_TIME_VARIABLES = ("graph", "suffix")
 #     alleles; the v5 assembler (evidence_full_v5, and evidence_full_v5_reliability, which holds the key) reads the
 #     mechanism adjudications as well as the neomorphic alleles under --allele-perturbations, and the fine crosswalk;
 #     and the OnSIDES, placebo-arm and FAERS steps of the fine stage read the fine crosswalk.
+#   edge_evidence: experiments/build_edge_evidence.py reads the G-protein-to-cyclase evidence status of decision
+#     9.97 (configs/g_protein_cyclase_edge_evidence.csv) for every graph whose per-edge evidence it builds.
 #   These are keyed to the outputs that read each input themselves. Only the inputs listed here are watched, each for
 #   the outputs whose path holds its key. A committed table a step reads that is not listed is not watched, and many are
 #   not (checked 6 December 2026 against the step command lines): the coarse crosswalk docs/symptom_crosswalk.csv; the
@@ -151,6 +153,7 @@ INPUTS_OF_OUTPUT: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("onsides_v5", ("docs/symptom_crosswalk_fine.csv",)),
     ("clinical_trials_v5", ("docs/symptom_crosswalk_fine.csv",)),
     ("faers_v5", ("docs/symptom_crosswalk_fine.csv",)),
+    ("edge_evidence", ("configs/g_protein_cyclase_edge_evidence.csv",)),
 )
 
 
