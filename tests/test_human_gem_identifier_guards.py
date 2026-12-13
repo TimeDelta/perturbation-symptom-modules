@@ -30,8 +30,13 @@ test_every_correction_finds_its_row_in_the_pinned_files checks that every row ap
 Q5d, 15(R)-HEPE, NAAA's other reactions and the transport: the corrected reactions are what the rulings say (MAR20093
 to MAR20097 wholly in the lysosome, MAR20096 and MAR20097 with ASAH1 beside NAAA, MAR05339 without NAAA; MAR02560 and
 MAR02571 the one-way glutathione-dependent reduction with the glutathione peroxidases; the added MAR90001 a reversible,
-gene-free palmitoylethanolamide transport from cytosol to lysosome), every reaction the corrections touch or add
-balances in elements and charge, and no reaction of the model is less balanced in charge than the pinned one is.
+gene-free palmitoylethanolamide transport from cytosol to lysosome; since 13 December 2026 MAR07634 the
+5-hydroxy-L-tryptophan and leucine exchange, MAR09886 and MAR09873 one-way, and methylcobalamin, MAM03322c, restored
+with MAR03138 as v2.0.1 held them, decision 9.151), every reaction the corrections touch or add balances in elements
+and charge but the one restored as held (RESTORED_AS_HELD, below), and no reaction of the model is less balanced in
+charge than the pinned one is. Decision 9.151 (sheet No. 21) keeps MAR07629 removed as v2.1.1 removed it, with the
+five SERCA and SPCA rows of HUMAN_GEM_CATALYSIS_REMOVED that went with it on 5 December 2026, and a guard checks that
+no SERCA or SPCA gene is on a plasma-membrane calcium reaction.
 
 The cases these guards find that no ruling has repaired yet are listed below by name, each with its reason, so the
 tests pass now and fail on any new case. A listed case that no longer occurs fails as well, so the list is shortened
@@ -111,9 +116,10 @@ NAME_DISAGREEMENTS_NOT_YET_ADJUDICATED: dict[str, str] = {}
 # added MAM20076l and MAR20096's substrate, written against MAM20076n, and the gene rules of MAR20096 and MAR20097,
 # written against NAAA alone), read the model through the table without them, and checked that the full table stopped
 # exactly at them. The adjudication of 5 December 2026 dropped the first and re-anchored the other four
-# (docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md, section 1), and the list went with it. Decision
-# 9.151 lists the two gene-rule rows (lines 74 and 79 of the table on v2.0.1) among the step (3) items the owner has
-# not ruled: the record holds them settled by the standing ruling, their effect on v2.1.1 now a removal of ASAH2 and ACER2.
+# (docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04.md, section 1), and the list went with it. The two
+# gene-rule rows (lines 74 and 79 of the table on v2.0.1), which the record holds settled by the standing ruling, their
+# effect on v2.1.1 now a removal of ASAH2 and ACER2, were confirmed by the owner on 7 December 2026 (decision 9.151,
+# step (3)).
 # 15(R)-HEPE. The nuclear and peroxisomal copies of "15(R)-HEPE hydrolysis", off by +2 in charge as MAR02560 and
 # MAR02571 were; the owner, 20 November 2026: they stay as pinned and are "flagged for follow-up". The model has no
 # GSSG in either compartment, so the rewrite of the other two would need species there.
@@ -135,7 +141,16 @@ SPECIES_IN_NO_REACTION_NOT_YET_ADJUDICATED = {
     "MAM20075c": "cytosolic N-dodecanoylsphingosine, whose only reaction MAR20097 moved to the lysosome; unadjudicated",
     "MAM20076c": "cytosolic N-hexadecanoylsphingosine, whose only reaction MAR20096 moved to the lysosome; unadjudicated",
 }
+# Methylcobalamin (decision 9.151, step (3), ruled 7 December 2026: "option c", restored as v2.0.1 held it, the owner
+# answering "yes" to restoring its reaction): MAR03138, SAM (+1) and cob(II)alamin (0) to SAH (0) and methylcobalamin
+# (-1), balances in elements and is off by -2 in charge, as v2.0.1 held it; restoring it as held is the ruling.
+RESTORED_AS_HELD = {"MAR03138": -2.0}
 NAAA, ASAH1, ACER2, ASAH2 = "ENSG00000138744", "ENSG00000104763", "ENSG00000177076", "ENSG00000188611"
+# The calcium ATPases by family (Human-GEM v2.1.1's genes.tsv): SERCA (ATP2A1 to ATP2A3), SPCA (ATP2C1, ATP2C2), PMCA
+# (ATP2B1 to ATP2B4)
+SERCA_GENES = {"ENSG00000196296", "ENSG00000174437", "ENSG00000074370"}
+SPCA_GENES = {"ENSG00000017260", "ENSG00000064270"}
+PMCA_GENES = {"ENSG00000070961", "ENSG00000157087", "ENSG00000067842", "ENSG00000058668"}
 GLUTATHIONE_PEROXIDASES = {"ENSG00000116157", "ENSG00000117592", "ENSG00000164294", "ENSG00000167468", "ENSG00000176153",
                            "ENSG00000198704", "ENSG00000211445", "ENSG00000224586", "ENSG00000233276"}
 
@@ -339,7 +354,8 @@ def test_every_correction_finds_its_row_in_the_pinned_files(corrected_sbml_text)
     sbml_text = SBML_PATH.read_text()
     assert corrections_without_their_row(pinned, sbml_text, read_human_gem_corrections()) == []
     rows = correction_rows()
-    species_rows = [row for row in rows if not row["kind"].startswith("reaction_")]
+    # a restored species goes with the added reaction it was restored for, which these per-reaction tables leave out
+    species_rows = [row for row in rows if not row["kind"].startswith("reaction_") and row["kind"] != "species_restored"]
     for reaction in sorted({row["row_id"] for row in rows if row["kind"].startswith("reaction_") and row["kind"] != "reaction_added"}):
         # a reaction's participant moves go together and may name an added species, so each reaction's rows are applied
         # with the species rows and without the other reactions'
@@ -360,6 +376,8 @@ def test_the_added_ids_are_unused_in_the_pinned_files():
     texts = [path.read_text() for path in (METABOLITES_PATH, SBML_PATH, YAML_PATH) if path.exists()]
     for new in list(corrections.species_ids.values()) + list(corrections.species_added) + list(corrections.reactions_added):
         assert all(new not in text for text in texts), f"{new} is already in a pinned Human-GEM file"
+    for restored in corrections.species_restored:  # a restored metabolite is in no compartment of the pinned files
+        assert all(restored[:-1] not in text for text in texts), f"{restored[:-1]} is already in a pinned Human-GEM file"
 
 
 @needs_model
@@ -533,7 +551,7 @@ def test_the_corrected_reactions_are_what_the_rulings_say(corrected_sbml_text, c
     assert rows.at["MAM03885l", "metHMR2ID"] == "" and rows.at["MAM01797l", "metRetired"] == ""
     # NAAA's other reactions: each wholly in the lysosome, on the added species, every coefficient as pinned. The ceramide
     # hydrolyses MAR20096 and MAR20097 take ASAH1 or NAAA, which on v2.1.1 removes ASAH2 and ACER2 from upstream's rule
-    # (re-anchored 5 December 2026, decision 9.151 (3), which lists these two rows as not ruled by the owner); ASAH2
+    # (re-anchored 5 December 2026, decision 9.151 (3); the owner confirmed the two rows on 7 December 2026); ASAH2
     # and ACER2 keep the generic ceramidase reactions
     pinned_text = SBML_PATH.read_text()
     pinned = reaction_participants(pinned_text)
@@ -567,12 +585,38 @@ def test_the_corrected_reactions_are_what_the_rulings_say(corrected_sbml_text, c
     for reaction in LEFT_AS_PINNED_FLAGGED_FOR_FOLLOW_UP:
         assert reactions[reaction] == pinned[reaction], f"{reaction} is to stay as pinned"
         assert reaction not in read_human_gem_corrections().corrected_reactions()
+    # decision 9.151, sheet Nos. 14 to 16 (rows added 13 December 2026): MAR07634 the 5-HTP and leucine exchange,
+    # reversible and gene-free; MAR09886 (GABA) and MAR09873 (betaine) BGT-1's 3 Na+ : 2 Cl- : 1, now one-way, SLC6A12
+    assert pinned["MAR07634"] == {"MAM01107c": -3.0, "MAM01371c": -2.0, "MAM02040c": -2.0, "MAM01107e": 3.0, "MAM01285c": 2.0,
+                                  "MAM02039c": 2.0, "MAM02751c": 2.0}
+    assert reactions["MAR07634"] == {"MAM01107e": -1.0, "MAM02360c": -1.0, "MAM01107c": 1.0, "MAM02360e": 1.0}
+    assert reaction_genes(corrected_sbml_text, "MAR07634") == set() == reaction_genes(pinned_text, "MAR07634")
+    assert 'fbc:lowerFluxBound="cobra_default_lb"' in reaction_opening(corrected_sbml_text, "MAR07634")
+    for reaction, substrate in (("MAR09886", "MAM00970"), ("MAR09873", "MAM01393")):
+        assert reactions[reaction] == pinned[reaction] == {f"{substrate}e": -1.0, "MAM01442e": -2.0, "MAM02519e": -3.0,
+                                                           f"{substrate}c": 1.0, "MAM01442c": 2.0, "MAM02519c": 3.0}
+        assert 'fbc:lowerFluxBound="cobra_0_bound"' in reaction_opening(corrected_sbml_text, reaction)
+        assert 'fbc:lowerFluxBound="cobra_default_lb"' in reaction_opening(pinned_text, reaction)
+        assert reaction_genes(corrected_sbml_text, reaction) == reaction_genes(pinned_text, reaction) == {"ENSG00000111181"}
+    # methylcobalamin (decision 9.151, step (3), ruled 7 December 2026): MAM03322c and MAR03138 as v2.0.1 held them
+    assert "MAM03322c" in names and names["MAM03322c"] == "Methylcobalamin" and "MAM03322c" not in model_names(pinned_text)
+    assert rows.at["MAM03322c", "metsNoComp"] == "MAM03322" and rows.at["MAM03322c", "metKEGGID"] == "C06453"
+    assert rows.at["MAM03322c", "metChEBIID"] == "" and rows.at["MAM03322c", "metRetired"] == "C06453_c"
+    assert species_properties(corrected_sbml_text)["MAM03322c"] == (-1, "C63CoH91N13O14P")
+    assert reactions["MAR03138"] == {"MAM01599c": -1.0, "MAM02877c": -1.0, "MAM02871c": 1.0, "MAM03322c": 1.0}
+    assert reactions_of(corrected_sbml_text, "MAM03322c") == {"MAR03138"} and reaction_genes(corrected_sbml_text, "MAR03138") == set()
+    opening = reaction_opening(corrected_sbml_text, "MAR03138")
+    assert 'reversible="false"' in opening and 'name="Methionine Synthase"' in opening and 'fbc:lowerFluxBound="cobra_0_bound"' in opening
+    assert "identifiers.org/ec-code/2.1.1.13" in re.search(r'<reaction [^>]*id="R_MAR03138".*?</reaction>', corrected_sbml_text, re.DOTALL).group(0)
+    from mechanistic_pathway_learning.evidence.laboratory_abnormality_labels import MANUAL_HUMAN_GEM_MAPPINGS
+    assert MANUAL_HUMAN_GEM_MAPPINGS["CHEBI:28115"] == frozenset({"MAM03322"}), "the label keeps its mapping to MAM03322"
 
 
 @needs_model
 def test_no_reaction_is_less_balanced_in_charge_after_the_corrections(corrected_sbml_text):
-    """Every reaction the corrections touch or add balances in elements and charge; no other reaction's charge balance
-    changes. The two copies of 15(R)-HEPE hydrolysis left as pinned keep their +2, listed with the owner's reason."""
+    """Every reaction the corrections touch or add balances in elements and charge, but MAR03138, restored as v2.0.1
+    held it and off by -2 in charge (RESTORED_AS_HELD); no other reaction's charge balance changes. The two copies of
+    15(R)-HEPE hydrolysis left as pinned keep their +2, listed with the owner's reason."""
     pinned_text = SBML_PATH.read_text()
     pinned, corrected = reaction_participants(pinned_text), reaction_participants(corrected_sbml_text)
     pinned_properties, corrected_properties = species_properties(pinned_text), species_properties(corrected_sbml_text)
@@ -582,7 +626,8 @@ def test_no_reaction_is_less_balanced_in_charge_after_the_corrections(corrected_
     touched = applied.corrected_reactions() | added
     for reaction in sorted(touched):
         charge, elements = imbalance(corrected[reaction], corrected_properties)
-        assert charge == 0 and elements == {}, f"{reaction} does not balance after its correction: charge {charge}, elements {elements}"
+        assert charge == RESTORED_AS_HELD.get(reaction, 0) and elements == {}, (
+            f"{reaction} does not balance after its correction: charge {charge}, elements {elements}")
     for reaction in pinned:
         before = imbalance(pinned[reaction], pinned_properties)[0]
         after = imbalance(corrected[reaction], corrected_properties)[0]
@@ -592,6 +637,24 @@ def test_no_reaction_is_less_balanced_in_charge_after_the_corrections(corrected_
             assert abs(after) <= abs(before), f"{reaction}: less balanced in charge after its correction"
     for reaction in LEFT_AS_PINNED_FLAGGED_FOR_FOLLOW_UP:
         assert imbalance(corrected[reaction], corrected_properties)[0] == 2.0
+
+
+@needs_model
+def test_no_serca_or_spca_gene_is_on_a_plasma_membrane_calcium_reaction(corrected_sbml_text):
+    """Decision 9.75 removed the five (gene, MAR07629) pairs, SERCA's ATP2A1 to ATP2A3 and SPCA's ATP2C1 and ATP2C2, from
+    the plasma-membrane calcium ATPase reaction MAR07629 on Human-GEM v2.0.1; v2.1.1 deprecated MAR07629 into MAR00119,
+    the PMCA reaction, so the five rows of HUMAN_GEM_CATALYSIS_REMOVED went on 5 December 2026, and the owner kept
+    MAR07629 removed on 8 December 2026 (decision 9.151, sheet No. 21). So no corrected reaction is MAR07629, and the
+    SERCA and SPCA genes catalyse only their store reactions, MAR20212 and MAR20213 (SERCA) and MAR20214 (SPCA), none of
+    which crosses the plasma membrane; MAR00119 keeps the PMCA genes alone."""
+    reactions = reaction_participants(corrected_sbml_text)
+    assert "MAR07629" not in reactions
+    genes_of = {reaction: reaction_genes(corrected_sbml_text, reaction) for reaction in reactions}
+    assert {reaction for reaction, genes in genes_of.items() if genes & SERCA_GENES} == {"MAR20212", "MAR20213"}
+    assert {reaction for reaction, genes in genes_of.items() if genes & SPCA_GENES} == {"MAR20214"}
+    for reaction in ("MAR20212", "MAR20213", "MAR20214"):
+        assert not {species[-1] for species in reactions[reaction]} & {"e"}, f"{reaction} crosses the plasma membrane"
+    assert genes_of["MAR00119"] == PMCA_GENES
 
 
 @needs_model

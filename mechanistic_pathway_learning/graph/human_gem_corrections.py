@@ -24,13 +24,16 @@ was dropped (v2.1.1 merged MAM03787 into MAM02387, linoleate, which carries an u
 MAM20076l and MAR20096's substrate were re-anchored from MAM20076n to MAM20076c (upstream's rename of the same
 species, PR #1088); and the gene rules of MAR20096 and MAR20097 were re-anchored to v2.1.1's ASAH1 or ACER2 or ASAH2
 or NAAA, so on v2.1.1 the rows remove ASAH2 and ACER2 from upstream's rule where on v2.0.1 they added ASAH1 to NAAA.
-The record holds those two rows settled by the standing ruling (their corrected value, ASAH1 or NAAA, is unchanged);
-decision 9.151 lists them (lines 74 and 79 of the table on v2.0.1) among the step (3) items the owner has not ruled,
-beside the calcium store reactions MAR20212 to MAR20216 and methylcobalamin's label; chloride is the step (3) item the
-owner ruled, on 5 December 2026 (option A). Since the re-anchoring every row of the table applies to the pinned files
+The record holds those two rows settled by the standing ruling (their corrected value, ASAH1 or NAAA, is unchanged),
+and the owner confirmed them on 7 December 2026 (decision 9.151, step (3)). The other step (3) items are ruled too:
+chloride on 5 December 2026 (option A), methylcobalamin's label on 7 December 2026 (restored here, below; built 13
+December 2026) and the calcium store reactions MAR20212 to MAR20216 on 8 December 2026 (sheet Nos. 24 to 27), which
+are folded into Reactome's nodes by the neuronal import, not here (experiments/build_neuronal_graph_variant.py,
+HUMAN_GEM_REACTIONS_MERGED), the Golgi pair MAR20213 and MAR20216 left as v2.1.1 gives it while sheet Nos. 72 to 77
+are open. Since the re-anchoring every row of the table applies to the pinned files
 (tests/test_human_gem_identifier_guards.py).
 
-The repairs in the table, by kind (as of 5 December 2026, on v2.1.1):
+The repairs in the table, by kind (as of 13 December 2026, on v2.1.1):
 
 - A cell of metabolites.tsv that holds the wrong value: an identifier naming the wrong compound. Q1: metabolites
   whose metChEBIID is a deuterated internal standard rather than the compound (diazepam carries diazepam-d8,
@@ -77,8 +80,20 @@ The repairs in the table, by kind (as of 5 December 2026, on v2.1.1):
   other eleven genes stay. MAR11311 (calcium entry through ion channels, extracellular to cytosol) takes no gene, as
   on v2.0.1: v2.1.1's fifteen (ten CaV alpha-1 genes, ORAI1 to ORAI3, TRPV5 and TRPV6) are removed, the CaV and ORAI
   genes being on the four calcium pores of item 37a and TRPV5 and TRPV6 kept out under 37a (v) (decision 9.151,
-  MAR11311's Q-A option (i), ruled 8 December 2026).
-- A reaction the pinned model lacks (the palmitoylethanolamide transport): MAR90001, MAM03885c <=> MAM03885l,
+  MAR11311's Q-A option (i), ruled 8 December 2026). Three transports of decision 9.151 (sheet Nos. 14 to 16, accepted
+  8 December 2026; rows drafted on 12 December 2026, docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md,
+  added 13 December 2026): MAR07634, v2.1.1's gene-less ATP-driven export of 5-hydroxy-L-tryptophan, becomes the
+  exchange 5-HTP[e] + leucine[c] <=> 5-HTP[c] + leucine[e], still without a gene; and MAR09886 and MAR09873, BGT-1's
+  (SLC6A12) GABA and betaine transports, keep their 3 Na+ : 2 Cl- : 1 equations and gene and run inward only.
+- A species the pinned release lacks in every compartment, restored as an earlier release held it (kind
+  "species_restored"; decision 9.151, step (3), methylcobalamin's label, ruled 7 December 2026, built 13 December
+  2026): MAM03322c, methylcobalamin, which v2.1.1 removed with MAR03138, the one reaction that made it (upstream pull
+  request 1104), and which the label CHEBI:28115 is mapped to. Its name, formula, charge and the non-empty cells of its
+  v2.0.1 metabolites.tsv row are restored, and MAR03138 with it, as a "reaction_added" row set that names the release
+  it is restored from and carries v2.0.1's EC number. As v2.0.1 held it MAR03138 balances in elements and not in
+  charge (off by -2), and tests/test_human_gem_identifier_guards.py lists it. A restored species is written only
+  beside the reaction it was restored for (restorable_species), so a partial table, text or model passes without it.
+- A reaction the pinned model lacks (the palmitoylethanolamide transport, and MAR03138, restored above): MAR90001, MAM03885c <=> MAM03885l,
   "transport of palmitoylethanolamide (cytosol to lysosome)", written as the pinned model writes its gene-free lipid
   transports across this membrane (MAR00798, sphingosine): reversible, bounds -1000 and 1000, no gene rule, subsystem
   "Transport reactions". MAR90001 is in neither the pinned files nor any branch of upstream Human-GEM read on 20
@@ -93,23 +108,29 @@ tests/test_config_csvs_parse.py reads each with pandas and csv.DictReader alike,
   kind             "value" (replace one cell of metabolites.tsv), "species_id" (rename a compartment row's species
                    id), "species_name" (replace the model name of a species: the SBML name attribute, which the
                    graph's display_name comes from; metabolites.tsv has no name column), "species_added" (add a
-                   compartment row of a metabolite the model has), "reaction_species" (replace one participant of a
+                   compartment row of a metabolite the model has), "species_restored" (one cell of a species the
+                   pinned release lacks in every compartment), "reaction_species" (replace one participant of a
                    reaction), "reaction_equation" (replace a reaction's participants and direction),
                    "reaction_gene_rule" (replace its gene rule), "reaction_name" (replace its name) or
                    "reaction_added" (one cell of a reaction the pinned model lacks).
   row_id           the species id as the pinned files give it (MAM03323c), compartment letter included, for the
                    species kinds; the reaction id (MAR20093) for the reaction kinds; the new species id for a
-                   "species_added" row; the new reaction id for a "reaction_added" row.
+                   "species_added" or "species_restored" row; the new reaction id for a "reaction_added" row.
   column           the metabolites.tsv column a "value" row replaces (metChEBIID, metSmiles, ...); "mets" for a
                    "species_id" row, whose metsNoComp follows from the new id; "name" for a "species_name" or
                    "reaction_name" row; "copy_of" for a "species_added" row; the participant's species id for a
                    "reaction_species" row; "equation" or "gene_reaction_rule" for those kinds. An added reaction
-                   takes three "reaction_added" rows, "equation", "name" and "subsystem", and no gene rule.
+                   takes three "reaction_added" rows, "equation", "name" and "subsystem", and no gene rule, and may
+                   take two more: "ec_code" (its EC numbers, ";" between two, written as the pinned reactions'
+                   identifiers.org annotation) and "restored_from" (the release a restored reaction is restored
+                   from, named in its rxnFrom note). A restored species takes "name", "formula", "charge" (a whole
+                   number) and "restored_from" rows, and one row for each other metabolites.tsv cell it fills.
   pinned_value     what the pinned file holds there. A correction applies only while the file still holds it: a row
                    that holds something else raises, so a move of the pin cannot pass a stale correction silently.
                    An empty cell is written empty. For "species_added" it is empty, the pinned files having no such
-                   species (one that has it raises), and so for "reaction_added" (a reaction id the files hold
-                   raises); for "reaction_species" it is the participant's species id. An equation is written as
+                   species (one that has it raises), and so for "species_restored" (a metabolite the files hold in
+                   any compartment raises) and "reaction_added" (a reaction id the files hold raises); for
+                   "reaction_species" it is the participant's species id. An equation is written as
                    Human-GEM's yml writes one, "MAM00373c + MAM02040c <=> MAM00375c + 2
                    MAM02039c", and compared as participants, coefficients and direction ("<=>" reversible, "->" one
                    way, as read from the SBML reversible attribute or the cobra lower bound); a gene rule is compared
@@ -117,7 +138,8 @@ tests/test_config_csvs_parse.py reads each with pandas and csv.DictReader alike,
   corrected_value  what replaces it. Empty for a value correction blanks the cell (on v2.0.1 the MAM01511
                    cholesterol-STAR rows did, since giving it cholesterol's CHEBI:16113 would have moved three HPO
                    cholesterol labels onto it; v2.1.1 holds the cell blank, so those rows were dropped).
-                   For "species_added", the pinned species of the same metabolite the new row copies. A
+                   For "species_added", the pinned species of the same metabolite the new row copies; for
+                   "species_restored", the cell's value as the release it is restored from held it. A
                    "reaction_species" participant must have the same formula and charge as the one it replaces, so
                    the move leaves the reaction's balance as it was. A "->" equation sets the lower flux bound to 0
                    (cobra_0_bound in the SBML) and "<=>" to the default lower bound; the upper bound is kept. An
@@ -128,17 +150,19 @@ tests/test_config_csvs_parse.py reads each with pandas and csv.DictReader alike,
   ruling           the ruling the row carries out.
   note             anything else the row needs read beside it, including a disagreement between sources.
 
-Every species id the species and reaction corrections name is a pinned id or an added one, so the kinds apply in
-this order: value cells and species names, then the added species (which copy their template as corrected), then the
-reaction corrections, then the renames, which reach every speciesReference, the rewritten ones included. On v2.0.1
+Every species id the species and reaction corrections name is a pinned id, an added one or a restored one, so the
+kinds apply in this order: value cells and species names, then the added species (which copy their template as
+corrected), then the restored species (each restored with the added reaction that names it), then the reaction
+corrections, then the renames, which reach every speciesReference, the rewritten ones included. On v2.0.1
 MAR20093's substrate was therefore written MAM03652c (pinned) -> MAM03885l (added), and the rename of MAM03652c to
 MAM03885c followed; on v2.1.1 it is MAM03885c (pinned) -> MAM03885l. The added reactions come after the renames, so
 their equations name species by the corrected ids (MAM03885c <=> MAM03885l), and a pinned id that a row renames is
 refused there. A reaction takes either "reaction_species" rows or one
-"reaction_equation" row, not both, and an added reaction takes no other kind.
+"reaction_equation" row, not both, and an added reaction takes no other kind. A restored species is named by an added
+reaction and by no row of another species kind.
 
 A correction whose row is not in the table it is applied to is skipped, because tests and partial tables pass through
-the same readers (an added reaction is skipped when a participant is absent); tests/test_human_gem_identifier_guards.py
+the same readers (an added reaction is skipped when a participant is absent, and a restored species with it); tests/test_human_gem_identifier_guards.py
 checks that every correction applies to the pinned files.
 
 Readers and what they read through here (20 November 2026):
@@ -158,11 +182,14 @@ Readers and what they read through here (20 November 2026):
                    experiments/measure_blocked_reactions.py and perturbation/flux_sampling_perturbation_features.py
                    through read_human_gem_cobra_model.
 Not routed through here, because no correction changes what they read: reactions.tsv (read by no code; it holds
-cross-references by reaction id, no reaction id changes, and the added reaction has no cross-reference, so it is not
-written there), the EC numbers graph/go_not_annotations.py reads from the SBML's reaction annotations (no correction
-changes an EC number, and the added reaction has none), and the yml, read for reaction subsystems
-(build_physiology_graph.subsystem_by_reaction, which takes an added reaction's from its note) and reaction references
-(experiments/fetch_record_identifier_crosswalk.py; the added reaction has none), both by reaction id. The SBML's own
+cross-references by reaction id, no reaction id changes, and the added and restored reactions carry no
+cross-reference, so they are not written there), the EC numbers graph/go_not_annotations.py reads from the pinned
+SBML's reaction annotations (no correction changes the EC number of a pinned reaction; the one EC number the table
+adds, restored MAR03138's 2.1.1.13, is in the corrected text graph/node_descriptors.py reads, and its absence from
+go_not_annotations' reading removes no edge, MAR03138 having no gene for a GO NOT annotation to remove), and the yml,
+read for reaction subsystems (build_physiology_graph.subsystem_by_reaction, which takes an added reaction's from its
+note) and reaction references (experiments/fetch_record_identifier_crosswalk.py; the added and restored reactions carry
+none, v2.0.1's PMID:10377254 on MAR03138 not being carried), both by reaction id. The SBML's own
 identifiers.org annotations are left as pinned: no reader takes an identifier from them.
 """
 from __future__ import annotations
@@ -190,14 +217,26 @@ PINNED_HUMAN_GEM_SHA256 = {
     "reactions.tsv": "fc24110e552538a88a0c40fbdcae4be4adc00485824b0d6c8773a08a3420405e",
 }
 CORRECTION_COLUMNS = ["kind", "row_id", "column", "pinned_value", "corrected_value", "source_1", "source_2", "ruling", "note"]
-CORRECTION_KINDS = ("value", "species_id", "species_name", "species_added", "reaction_species", "reaction_equation",
-                    "reaction_gene_rule", "reaction_name", "reaction_added")
+CORRECTION_KINDS = ("value", "species_id", "species_name", "species_added", "species_restored", "reaction_species",
+                    "reaction_equation", "reaction_gene_rule", "reaction_name", "reaction_added")
 REACTION_KINDS = ("reaction_species", "reaction_equation", "reaction_gene_rule", "reaction_name", "reaction_added")
-# the cells of an added reaction, each a row of its own; an added reaction has no gene rule
+# the cells of an added reaction, each a row of its own; an added reaction has no gene rule. The two optional cells
+# (13 December 2026): ec_code, the EC number(s) the reaction is annotated with, ";" between two; restored_from, the
+# earlier Human-GEM release that held the reaction, for one restored and not new
 ADDED_REACTION_COLUMNS = ("equation", "name", "subsystem")
+ADDED_REACTION_OPTIONAL_COLUMNS = ("ec_code", "restored_from")
 # how an added reaction is marked as this project's and not Human-GEM's: its rxnFrom note, the field the pinned
 # reactions use for their origin ("rxnFrom: HMRdatabase")
 ADDED_REACTION_ORIGIN = "configs/human_gem_corrections.csv, added by this project and not in Human-GEM"
+# how a restored reaction or species is marked, in its rxnFrom or metFrom note, with the release named by its
+# restored_from cell
+RESTORED_ORIGIN = "configs/human_gem_corrections.csv, restored by this project as {release} held it; not in the pinned release"
+# the cells of a restored species (13 December 2026) that are its SBML species and cobra metabolite, each a row of its
+# own and each required: the model name, fbc:chemicalFormula and fbc:charge, and the release it is restored from. Any
+# other column a row names is a metabolites.tsv column; the cells not named are left empty
+RESTORED_SPECIES_MODEL_COLUMNS = ("name", "formula", "charge")
+RESTORED_SPECIES_COLUMNS = RESTORED_SPECIES_MODEL_COLUMNS + ("restored_from",)
+SPECIES_SBO = "SBO:0000247"
 # Human-GEM's default flux bounds (the pinned SBML's cobra_default_lb and cobra_default_ub parameters)
 DEFAULT_FLUX_BOUND = 1000.0
 TRANSPORT_SBO, REACTION_SBO = "SBO:0000655", "SBO:0000176"
@@ -287,9 +326,10 @@ def canonical_gene_rule(tree) -> str:
 class HumanGemCorrections:
     """The table, split by kind. values: (pinned species id, column, pinned value, corrected value);
     species_ids: pinned species id -> corrected species id; species_names: pinned species id -> (pinned name, corrected
-    name); species_added: new species id -> the pinned species it copies; reaction_species: reaction id -> {pinned
-    participant: new participant}; reaction_equations, reaction_gene_rules, reaction_names: reaction id -> (pinned,
-    corrected); reactions_added: new reaction id -> {"equation", "name", "subsystem": corrected value}."""
+    name); species_added: new species id -> the pinned species it copies; species_restored: restored species id ->
+    {column: corrected value}; reaction_species: reaction id -> {pinned participant: new participant};
+    reaction_equations, reaction_gene_rules, reaction_names: reaction id -> (pinned, corrected); reactions_added: new
+    reaction id -> {"equation", "name", "subsystem" and the optional "ec_code" and "restored_from": corrected value}."""
     values: tuple[tuple[str, str, str, str], ...] = ()
     species_ids: dict[str, str] = field(default_factory=dict)
     species_names: dict[str, tuple[str, str]] = field(default_factory=dict)
@@ -299,10 +339,12 @@ class HumanGemCorrections:
     reaction_gene_rules: dict[str, tuple[str, str]] = field(default_factory=dict)
     reaction_names: dict[str, tuple[str, str]] = field(default_factory=dict)
     reactions_added: dict[str, dict[str, str]] = field(default_factory=dict)
+    species_restored: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def is_empty(self) -> bool:
-        return not (self.values or self.species_ids or self.species_names or self.species_added or self.reaction_species
-                    or self.reaction_equations or self.reaction_gene_rules or self.reaction_names or self.reactions_added)
+        return not (self.values or self.species_ids or self.species_names or self.species_added or self.species_restored
+                    or self.reaction_species or self.reaction_equations or self.reaction_gene_rules or self.reaction_names
+                    or self.reactions_added)
 
     def corrected_reactions(self) -> set[str]:
         """The pinned reactions a correction changes; the added reactions are reactions_added."""
@@ -318,6 +360,7 @@ def parse_corrections(rows: list[dict[str, str]]) -> HumanGemCorrections:
     species_ids: dict[str, str] = {}
     species_names: dict[str, tuple[str, str]] = {}
     species_added: dict[str, str] = {}
+    species_restored: dict[str, dict[str, str]] = {}
     reaction_species: dict[str, dict[str, str]] = {}
     reaction_cells: dict[str, dict[str, tuple[str, str]]] = {kind: {} for kind in ("reaction_equation", "reaction_gene_rule", "reaction_name")}
     reactions_added: dict[str, dict[str, str]] = {}
@@ -358,15 +401,25 @@ def parse_corrections(rows: list[dict[str, str]]) -> HumanGemCorrections:
             if not SPECIES_ID_PATTERN.fullmatch(corrected) or base_metabolite_id(corrected) != base_metabolite_id(row_id) or corrected[-1] == row_id[-1]:
                 raise ValueError(f"{where}: an added species copies a species of the same metabolite in another compartment, not {corrected!r}")
             species_added[row_id] = corrected
+        elif kind == "species_restored":
+            if pinned or not corrected or not column or column in SPECIES_ID_COLUMNS:
+                raise ValueError(f"{where}: a species_restored row has an empty pinned_value, a non-empty corrected_value and a column "
+                                 f"that is one of {RESTORED_SPECIES_COLUMNS} or a metabolites.tsv column other than {SPECIES_ID_COLUMNS}")
+            if column == "charge" and not re.fullmatch(r"[+-]?\d+", corrected):
+                raise ValueError(f"{where}: a restored species' charge is a whole number, not {corrected!r}")
+            species_restored.setdefault(row_id, {})[column] = corrected
         elif kind == "reaction_species":
             if not SPECIES_ID_PATTERN.fullmatch(column) or pinned != column or not SPECIES_ID_PATTERN.fullmatch(corrected):
                 raise ValueError(f"{where}: a reaction_species row names the pinned participant as column and pinned_value, and a species id as corrected_value")
             reaction_species.setdefault(row_id, {})[column] = corrected
         elif kind == "reaction_added":
-            if column not in ADDED_REACTION_COLUMNS or pinned or not corrected:
-                raise ValueError(f"{where}: a reaction_added row has column one of {ADDED_REACTION_COLUMNS}, an empty pinned_value and a non-empty corrected_value")
+            if column not in ADDED_REACTION_COLUMNS + ADDED_REACTION_OPTIONAL_COLUMNS or pinned or not corrected:
+                raise ValueError(f"{where}: a reaction_added row has column one of {ADDED_REACTION_COLUMNS + ADDED_REACTION_OPTIONAL_COLUMNS}, "
+                                 "an empty pinned_value and a non-empty corrected_value")
             if column == "equation":
                 parse_equation(corrected)
+            if column == "ec_code" and not all(re.fullmatch(r"\d+\.[\d-]+\.[\d-]+\.[\dn-]+", ec) for ec in corrected.split(";")):
+                raise ValueError(f"{where}: an ec_code cell holds EC numbers separated by ';', not {corrected!r}")
             reactions_added.setdefault(row_id, {})[column] = corrected
         else:
             expected = {"reaction_equation": "equation", "reaction_gene_rule": "gene_reaction_rule", "reaction_name": "name"}[kind]
@@ -386,6 +439,14 @@ def parse_corrections(rows: list[dict[str, str]]) -> HumanGemCorrections:
         raise ValueError("configs/human_gem_corrections.csv: a rename's new id is itself renamed")
     if set(species_added) & (set(targets) | set(species_ids)):
         raise ValueError("configs/human_gem_corrections.csv: an added species is also a rename's old or new id")
+    for species, cells in species_restored.items():
+        if missing := [column for column in RESTORED_SPECIES_COLUMNS if column not in cells]:
+            raise ValueError(f"configs/human_gem_corrections.csv: the restored species {species} has no {missing} row")
+    restored_bases = {base_metabolite_id(species) for species in species_restored}
+    if clash := sorted(species for species in set(species_added) | set(species_added.values()) | set(targets) | set(species_ids)
+                       if base_metabolite_id(species) in restored_bases):
+        raise ValueError(f"configs/human_gem_corrections.csv: {clash} belong to a restored metabolite; a restored species is one the "
+                         "pinned release lacks in every compartment, so no other kind of row names its metabolite")
     if both := sorted(set(reaction_species) & set(reaction_cells["reaction_equation"])):
         raise ValueError(f"configs/human_gem_corrections.csv: {both} take both reaction_species rows and a reaction_equation row")
     for reaction, moves in reaction_species.items():
@@ -397,11 +458,15 @@ def parse_corrections(rows: list[dict[str, str]]) -> HumanGemCorrections:
         if renamed := sorted(set(parse_equation(cells["equation"])[0]) & set(species_ids)):
             raise ValueError(f"configs/human_gem_corrections.csv: the added reaction {reaction} names {renamed} by the pinned id; "
                              "an added reaction is applied after the renames, so it names a species by its corrected id")
+    named = {species for cells in reactions_added.values() for species in parse_equation(cells["equation"])[0]}
+    if unnamed := sorted(set(species_restored) - named):
+        raise ValueError(f"configs/human_gem_corrections.csv: the restored species {unnamed} are in no added reaction; a species is "
+                         "restored with the reaction it was restored for, which its reaction_added rows write")
     if both := sorted(set(reactions_added) & (set(reaction_species) | {reaction for cells in reaction_cells.values() for reaction in cells})):
         raise ValueError(f"configs/human_gem_corrections.csv: {both} are added and also corrected; an added reaction is written whole by its reaction_added rows")
     return HumanGemCorrections(tuple(values), species_ids, species_names, species_added, reaction_species,
                                reaction_cells["reaction_equation"], reaction_cells["reaction_gene_rule"], reaction_cells["reaction_name"],
-                               reactions_added)
+                               reactions_added, species_restored)
 
 
 @lru_cache(maxsize=4)
@@ -416,16 +481,31 @@ def read_human_gem_corrections(path: Path | None = DEFAULT_CORRECTIONS_PATH) -> 
         return parse_corrections(list(reader))
 
 
+def restorable_species(corrections: HumanGemCorrections, present: set[str]) -> list[str]:
+    """The restored species to write into a table, a text or a model whose species are `present` (as the pinned files
+    hold them, the added species included or not): each one an added reaction names whose other participants the
+    corrected model will hold. A restored species thus comes with the reaction it was restored for, and a partial table
+    or text passes without it, as an added species whose template is absent does (corrections_without_their_row reports
+    it)."""
+    after = ((present - set(corrections.species_ids)) | {new for old, new in corrections.species_ids.items() if old in present}
+             | {new for new, template in corrections.species_added.items() if template in present} | set(corrections.species_restored))
+    equations = [parse_equation(cells["equation"])[0] for cells in corrections.reactions_added.values()]
+    return [species for species in corrections.species_restored
+            if any(species in stoichiometry and set(stoichiometry) <= after for stoichiometry in equations)]
+
+
 def _cell_text(value) -> str:
     return "" if value is None or (not isinstance(value, str) and pd.isna(value)) else str(value).strip()
 
 
 def correct_metabolites_table(table: pd.DataFrame, corrections: HumanGemCorrections, empty_cell=float("nan")) -> pd.DataFrame:
     """metabolites.tsv with the corrections applied: value cells first (keyed on the pinned ids), then the added
-    species (each a copy of its template's corrected row, placed after it), then the species renames, which set mets and
-    metsNoComp. A blanked cell takes empty_cell, which is to be the reader's own empty cell (NaN by default, "" for a
-    table read with keep_default_na=False), so the result equals reading a corrected file. The reaction kinds have no
-    cell here."""
+    species (each a copy of its template's corrected row, placed after it), then the restored species (each a row of its
+    own cells, the others empty, appended at the end, where restorable_species admits it; one whose metabolite the table
+    holds in any compartment raises, as does one that fills a column the table lacks), then the species renames, which
+    set mets and metsNoComp. A
+    blanked cell takes empty_cell, which is to be the reader's own empty cell (NaN by default, "" for a table read with
+    keep_default_na=False), so the result equals reading a corrected file. The reaction kinds have no cell here."""
     if corrections.is_empty() or "mets" not in table.columns:
         return table
     table = table.copy()
@@ -463,6 +543,24 @@ def correct_metabolites_table(table: pd.DataFrame, corrections: HumanGemCorrecti
                 pieces += [table.iloc[start:position + 1], pd.DataFrame(added_after[index], columns=table.columns)]
                 start = position + 1
         table = pd.concat(pieces + [table.iloc[start:]], ignore_index=True).astype(dtypes)
+        row_of = {species: index for index, species in zip(table.index, table["mets"].astype(str))}
+    restored_rows = []
+    held_bases = set(table["metsNoComp"].astype(str)) if "metsNoComp" in table.columns else {base_metabolite_id(species) for species in row_of}
+    for new in restorable_species(corrections, set(row_of)):
+        cells = corrections.species_restored[new]
+        if new in row_of or base_metabolite_id(new) in held_bases:
+            raise ValueError(f"Human-GEM restored species {new}: the table already holds {base_metabolite_id(new)} in some compartment; "
+                             "a species of a metabolite the model has is added with a species_added row")
+        if missing := [column for column in cells if column not in RESTORED_SPECIES_COLUMNS and column not in table.columns]:
+            raise ValueError(f"Human-GEM restored species {new}: the table has no column {missing}")
+        restored = {column: empty_cell for column in table.columns}
+        restored.update({column: value for column, value in cells.items() if column in table.columns})
+        restored["mets"] = new
+        if "metsNoComp" in table.columns:
+            restored["metsNoComp"] = base_metabolite_id(new)
+        restored_rows.append(restored)
+    if restored_rows:
+        table = pd.concat([table, pd.DataFrame(restored_rows, columns=table.columns)], ignore_index=True)
         row_of = {species: index for index, species in zip(table.index, table["mets"].astype(str))}
     present = set(row_of)
     for old, new in corrections.species_ids.items():
@@ -635,9 +733,59 @@ def added_reaction_sbo_term(stoichiometry: dict[str, float]) -> str:
     return TRANSPORT_SBO if sides[0] == sides[1] else REACTION_SBO
 
 
+def added_reaction_origin(cells: dict[str, str]) -> str:
+    """The rxnFrom note of an added reaction: ADDED_REACTION_ORIGIN, or RESTORED_ORIGIN for one restored from an
+    earlier release (its restored_from cell)."""
+    return RESTORED_ORIGIN.format(release=cells["restored_from"]) if cells.get("restored_from") else ADDED_REACTION_ORIGIN
+
+
+def restored_species_origin(cells: dict[str, str]) -> str:
+    """The metFrom note of a restored species."""
+    return RESTORED_ORIGIN.format(release=cells["restored_from"])
+
+
+def _restore_sbml_species(sbml_text: str, species: str, cells: dict[str, str]) -> str:
+    """sbml_text with the restored species written after the last species, in the form cobra writes the pinned ones:
+    its id, metaid, SBO term, name, compartment, charge and formula, and a metFrom note naming the release it is
+    restored from. It carries no identifiers.org annotation: no reader takes an identifier from the SBML (module
+    docstring), and its identifiers are its metabolites.tsv cells."""
+    end = sbml_text.rindex("</listOfSpecies>")
+    last = sbml_text.rfind("<species ", 0, end)
+    if last < 0:
+        raise ValueError(f"Human-GEM restored species {species}: the SBML has no species to place it after")
+    opening_end = sbml_text.index(">", last) + 1
+    closing = opening_end if sbml_text[opening_end - 2] == "/" else sbml_text.index("</species>", opening_end) + len("</species>")
+    line_start = sbml_text.rfind("\n", 0, last) + 1
+    opening_line = sbml_text[line_start:sbml_text.find("<", line_start)]
+    indent = opening_line if not opening_line.strip() else "      "
+    inner = indent + "  "
+    element = "\n".join([
+        f'{indent}<species metaid="meta_M_{species}" sboTerm="{SPECIES_SBO}" id="M_{species}" name={quoteattr(cells["name"])} '
+        f'compartment="{species[-1]}" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false" '
+        f'fbc:charge="{int(cells["charge"])}" fbc:chemicalFormula={quoteattr(cells["formula"])}>',
+        f"{inner}<notes>", f'{inner}  <html xmlns="http://www.w3.org/1999/xhtml">',
+        f"{inner}    <p>metFrom: {escape(restored_species_origin(cells))}</p>",
+        f"{inner}  </html>", f"{inner}</notes>", f"{indent}</species>"])
+    return sbml_text[:closing] + "\n" + element + sbml_text[closing:]
+
+
+def _ec_annotation(reaction: str, ec_numbers: list[str], indent: str) -> str:
+    """The identifiers.org EC annotation of a reaction, in the form the pinned reactions carry it."""
+    inner = indent + "  "
+    return "\n".join([
+        f"{indent}<annotation>",
+        f'{inner}<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/">',
+        f'{inner}  <rdf:Description rdf:about="#meta_R_{reaction}">', f"{inner}    <bqbiol:is>", f"{inner}      <rdf:Bag>",
+        *[f'{inner}        <rdf:li rdf:resource="https://identifiers.org/ec-code/{ec}"/>' for ec in ec_numbers],
+        f"{inner}      </rdf:Bag>", f"{inner}    </bqbiol:is>", f"{inner}  </rdf:Description>", f"{inner}</rdf:RDF>",
+        f"{indent}</annotation>"])
+
+
 def _add_sbml_reaction(sbml_text: str, reaction: str, cells: dict[str, str]) -> str:
     """sbml_text with the added reaction written after the last reaction, in the pinned reactions' form: default upper
-    bound, lower bound by the arrow, no gene association, and notes holding rxnFrom (this project) and its subsystem.
+    bound, lower bound by the arrow, no gene association, notes holding rxnFrom (this project, or the release a
+    restored reaction is restored from: added_reaction_origin) and its subsystem, and its EC numbers, when an ec_code
+    cell gives them, as the pinned reactions' identifiers.org annotation (which graph/node_descriptors.py reads).
     The subsystem goes in a lowercase "subsystem" note: cobra would turn a "SUBSYSTEM" note into an SBML group, and a
     model with groups takes no subsystem from the yml (build_physiology_graph.subsystem_by_reaction)."""
     stoichiometry, reversible = parse_equation(cells["equation"])
@@ -656,8 +804,10 @@ def _add_sbml_reaction(sbml_text: str, reaction: str, cells: dict[str, str]) -> 
         f'{indent}<reaction metaid="meta_R_{reaction}" sboTerm="{added_reaction_sbo_term(stoichiometry)}" id="R_{reaction}" name={quoteattr(cells["name"])} '
         f'reversible="{"true" if reversible else "false"}" fast="false" fbc:lowerFluxBound="{lower}" fbc:upperFluxBound="cobra_default_ub">',
         f"{inner}<notes>", f'{inner}  <html xmlns="http://www.w3.org/1999/xhtml">',
-        f"{inner}    <p>rxnFrom: {escape(ADDED_REACTION_ORIGIN)}</p>", f"{inner}    <p>subsystem: {escape(cells['subsystem'])}</p>",
-        f"{inner}  </html>", f"{inner}</notes>", _species_lists(stoichiometry, inner), f"{indent}</reaction>"])
+        f"{inner}    <p>rxnFrom: {escape(added_reaction_origin(cells))}</p>", f"{inner}    <p>subsystem: {escape(cells['subsystem'])}</p>",
+        f"{inner}  </html>", f"{inner}</notes>",
+        *([_ec_annotation(reaction, cells["ec_code"].split(";"), inner)] if cells.get("ec_code") else []),
+        _species_lists(stoichiometry, inner), f"{indent}</reaction>"])
     position = last + len("</reaction>")
     return sbml_text[:position] + "\n" + element + sbml_text[position:]
 
@@ -665,11 +815,13 @@ def _add_sbml_reaction(sbml_text: str, reaction: str, cells: dict[str, str]) -> 
 def correct_sbml_text(sbml_text: str, corrections: HumanGemCorrections) -> str:
     """The Human-GEM SBML with the corrections applied, in the order of the module docstring: the name attribute of
     each named species; each added species, a copy of its template's element (id, metaid, annotation anchor and
-    compartment its own) placed after it; each corrected reaction (name, participants, direction and lower flux bound,
-    gene association); then for each renamed species its id, its metaid, its annotation anchor and every
-    speciesReference to it; and last each added reaction, whose species are named by their corrected ids. An added
-    reaction a participant of which the text lacks is skipped (corrections_without_their_row reports it); one whose id
-    the text already holds raises."""
+    compartment its own) placed after it; each restored species, an element of its own after the last species; each
+    corrected reaction (name, participants, direction and lower flux bound, gene association); then for each renamed
+    species its id, its metaid, its annotation anchor and every speciesReference to it; and last each added reaction,
+    whose species are named by their corrected ids. An added reaction a participant of which the text lacks is skipped
+    (corrections_without_their_row reports it); one whose id the text already holds raises. A restored species whose
+    metabolite the text already holds in any compartment raises, as does one whose compartment the text lacks; one
+    whose reaction the text cannot take (restorable_species) is skipped."""
     if corrections.is_empty():
         return sbml_text
     for species, (pinned_name, corrected_name) in corrections.species_names.items():
@@ -697,6 +849,15 @@ def correct_sbml_text(sbml_text: str, corrections: HumanGemCorrections) -> str:
         copy = _set_attribute(opening, "compartment", new[-1]) + copy[len(opening):]
         line_start = sbml_text.rfind("\n", 0, element.start())
         sbml_text = sbml_text[:element.end()] + sbml_text[line_start:element.start()] + copy + sbml_text[element.end():]
+    held_species = set(re.findall(r'<species [^>]*?\bid="M_([^"]+)"', sbml_text)) if corrections.species_restored else set()
+    for new in restorable_species(corrections, held_species):
+        cells = corrections.species_restored[new]
+        if re.search(rf'<species [^>]*\bid="M_{re.escape(base_metabolite_id(new))}[a-z]"', sbml_text):
+            raise ValueError(f"Human-GEM restored species {new}: the SBML already holds {base_metabolite_id(new)} in some compartment; "
+                             "re-check it against the model now read")
+        if f'<compartment id="{new[-1]}"' not in sbml_text:
+            raise ValueError(f"Human-GEM restored species {new}: the SBML has no compartment {new[-1]}")
+        sbml_text = _restore_sbml_species(sbml_text, new, cells)
     for reaction in sorted(corrections.corrected_reactions()):
         element = _reaction_element(sbml_text, reaction)
         if element is None:
@@ -767,10 +928,11 @@ def _correct_cobra_reaction(model, reaction, corrections: HumanGemCorrections) -
 
 def correct_cobra_model(model, corrections: HumanGemCorrections):
     """A cobra model of Human-GEM with the corrections applied in place (and returned), in the order of the module
-    docstring: species names, added species (copies of their template in their own compartment), reaction corrections,
-    renames, then added reactions. The reactions hold the metabolite objects, so the stoichiometry follows the rename.
-    An added reaction takes the notes and SBO term its SBML element has (_add_sbml_reaction), so this model equals
-    cobra's reading of the corrected SBML text."""
+    docstring: species names, added species (copies of their template in their own compartment), restored species
+    (where restorable_species admits them), reaction corrections, renames, then added reactions. The reactions hold the metabolite objects, so the
+    stoichiometry follows the rename. A restored species and an added reaction take the notes, SBO term and EC
+    annotation their SBML elements have (_restore_sbml_species, _add_sbml_reaction), so this model equals cobra's
+    reading of the corrected SBML text."""
     if corrections.is_empty():
         return model
     import cobra
@@ -795,6 +957,17 @@ def correct_cobra_model(model, corrections: HumanGemCorrections):
         added.notes, added.annotation = dict(source.notes), dict(source.annotation)
         model.add_metabolites([added])
         present.add(new)
+    for new in restorable_species(corrections, present):
+        cells = corrections.species_restored[new]
+        if base_metabolite_id(new) in {base_metabolite_id(species) for species in present}:
+            raise ValueError(f"Human-GEM restored species {new}: the model already holds {base_metabolite_id(new)} in some compartment; "
+                             "re-check it against the model now read")
+        if model.compartments and new[-1] not in model.compartments:
+            raise ValueError(f"Human-GEM restored species {new}: the model has no compartment {new[-1]}")
+        restored = cobra.Metabolite(new, formula=cells["formula"], name=cells["name"], compartment=new[-1], charge=int(cells["charge"]))
+        restored.notes, restored.annotation = {"metFrom": restored_species_origin(cells)}, {"sbo": SPECIES_SBO}
+        model.add_metabolites([restored])
+        present.add(new)
     for identifier in sorted(corrections.corrected_reactions()):
         if identifier in model.reactions:
             _correct_cobra_reaction(model, model.reactions.get_by_id(identifier), corrections)
@@ -813,8 +986,11 @@ def correct_cobra_model(model, corrections: HumanGemCorrections):
             continue
         added = cobra.Reaction(identifier, name=cells["name"], lower_bound=-DEFAULT_FLUX_BOUND if reversible else 0.0, upper_bound=DEFAULT_FLUX_BOUND)
         added.add_metabolites({model.metabolites.get_by_id(species): amount for species, amount in stoichiometry.items()})
-        added.notes = {"rxnFrom": ADDED_REACTION_ORIGIN, "subsystem": cells["subsystem"]}
+        added.notes = {"rxnFrom": added_reaction_origin(cells), "subsystem": cells["subsystem"]}
         added.annotation = {"sbo": added_reaction_sbo_term(stoichiometry)}
+        if cells.get("ec_code"):  # as cobra reads the SBML annotation: one EC number as text, several as a list
+            ec_numbers = cells["ec_code"].split(";")
+            added.annotation["ec-code"] = ec_numbers[0] if len(ec_numbers) == 1 else ec_numbers
         model.add_reactions([added])
     return model
 
@@ -831,17 +1007,27 @@ def read_human_gem_cobra_model(path: Path, corrections_path: Path | None = DEFAU
 def corrections_without_their_row(table: pd.DataFrame, sbml_text: str | None, corrections: HumanGemCorrections) -> list[str]:
     """Each correction that the pinned table (or, for a species name or a reaction, the SBML) has no row for, so would
     be skipped. An added species whose template is absent counts, as does one the pinned files already hold, and an
-    added reaction a participant of which the corrected table would lack, or whose id the SBML already holds."""
+    added reaction a participant of which the corrected table would lack, or whose id the SBML already holds. A
+    restored species counts when the table would not take it (restorable_species: no added reaction naming it has its
+    other participants), when the table (or the SBML) already holds its metabolite in some compartment, when the table
+    lacks a column it fills, or when the SBML lacks its compartment; the last three would stop the readers."""
     present = set(table["mets"].astype(str))
     missing = [f"{kind} {row_id}" for kind, row_id in
                [("value", row_id) for row_id, *_ in corrections.values] + [("species_id", row_id) for row_id in corrections.species_ids]
                if row_id not in present]
     missing += [f"species_added {new}" for new, template in corrections.species_added.items() if template not in present or new in present]
+    held_bases = {base_metabolite_id(species) for species in present}
+    restorable = set(restorable_species(corrections, present))
+    missing += [f"species_restored {new}" for new, cells in corrections.species_restored.items()
+                if new not in restorable or base_metabolite_id(new) in held_bases
+                or any(column not in RESTORED_SPECIES_COLUMNS and column not in table.columns for column in cells)
+                or (sbml_text is not None and (re.search(rf'\bid="M_{re.escape(base_metabolite_id(new))}[a-z]"', sbml_text)
+                                               or f'<compartment id="{new[-1]}"' not in sbml_text))]
     if sbml_text is not None:
         missing += [f"species_name {species}" for species in corrections.species_names if f'id="M_{species}"' not in sbml_text]
         missing += [f"reaction {reaction}" for reaction in sorted(corrections.corrected_reactions()) if f'id="R_{reaction}"' not in sbml_text]
     after = ((present - set(corrections.species_ids)) | {new for old, new in corrections.species_ids.items() if old in present}
-             | {new for new, template in corrections.species_added.items() if template in present})
+             | {new for new, template in corrections.species_added.items() if template in present} | restorable)
     missing += [f"reaction_added {reaction}" for reaction, cells in corrections.reactions_added.items()
                 if not set(parse_equation(cells["equation"])[0]) <= after or (sbml_text is not None and f'id="R_{reaction}"' in sbml_text)]
     return missing

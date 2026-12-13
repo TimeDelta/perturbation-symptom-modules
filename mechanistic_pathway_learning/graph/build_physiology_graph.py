@@ -9,14 +9,15 @@ Layers and sources:
                  MAR20097 take ASAH1 or NAAA and NAAA leaves MAR05339, the added reaction MAR90001 transports
                  palmitoylethanolamide between cytosol and lysosome, and since 8 December 2026 MAR11311 takes no
                  gene, as on v2.0.1, its channel genes being on the pores of item 37a (decision 9.151, MAR11311's
-                 Q-A option (i)). The pin is Human-GEM v2.1.1 since 4 December
+                 Q-A option (i)); since 13 December 2026 MAR07634 is a 5-hydroxy-L-tryptophan and leucine exchange,
+                 MAR09886 and MAR09873 run inward only, and methylcobalamin, MAM03322c, is restored with its reaction
+                 MAR03138 as v2.0.1 held them (decision 9.151). The pin is Human-GEM v2.1.1 since 4 December
                  2026, which itself holds the renames the table made on v2.0.1, MAM03652c to MAM03885c and MAM20077m
                  to MAM20089m (rulings Q5a and Q5b). The rows moving MAR20096 and setting the rules of MAR20096 and
                  MAR20097 were re-anchored to v2.1.1 on 5 December 2026 (decision 9.151 (3)), so every row applies to
                  it; on v2.1.1 the two rule rows remove ASAH2 and ACER2 from upstream's rule where on v2.0.1 they
-                 added ASAH1 to NAAA, and 9.151 lists those two rows (lines 74 and 79 of the table on v2.0.1) among
-                 the step (3) items the owner has not ruled. From 4 to 5 December 2026 reading the model through the
-                 table raised at MAR20096):
+                 added ASAH1 to NAAA, and the owner confirmed those two rows on 7 December 2026 (decision 9.151,
+                 step (3)). From 4 to 5 December 2026 reading the model through the table raised at MAR20096):
                  metabolite nodes (compartment-specific), reaction nodes, gene nodes,
                  edges substrate_of (metabolite -> reaction), product_of (reaction -> metabolite),
                  catalyzed_by (gene -> reaction, from the gene-protein-reaction rule; the AND/OR
