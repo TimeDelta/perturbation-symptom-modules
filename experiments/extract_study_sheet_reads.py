@@ -11,7 +11,10 @@ repository exactly as the doc holds it, which the SHA-256 checks of experiments/
 - the latest view read of the sheet's prose node (payload kind "view") becomes the file given by --view-out, the
   XML that orders the embeds and names the doc revision;
 - the latest Markdown export (`mcp__Claude_Docs__export`, format "markdown") becomes the file given by
-  --export-out, decoded; an export too large for the transcript is read from the file the harness saved it to.
+  --export-out, decoded; an export too large for the transcript is read from the file the harness saved it to. Since
+  December 2026 the connector's answer carries the Markdown as a resource that the harness saves to a file of its own
+  (the result says "Binary content (...) saved to <path>") and leaves a placeholder where the base64 was, so the
+  export is then read from that file, and refused unless its length is the byte count the answer states.
 
 The export and the view must come from the same doc revision, or the script refuses to write either. Transcripts are
 the main session's `<session>.jsonl` and its subagents' `agent-*.jsonl`; by default every transcript under
@@ -26,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import binascii
 import datetime
 import hashlib
 import json
@@ -37,6 +41,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 SOURCES_DIRECTORY = REPOSITORY_ROOT / "docs" / "study_sheet_figures" / "sources"
 TRANSCRIPTS_ROOT = Path.home() / ".claude" / "projects"
 SAVED_OUTPUT = re.compile(r"Output has been saved to (\S+?\.txt)")
+SAVED_RESOURCE = re.compile(r"Binary content \([^)]*\) saved to (\S+)")
 VIEW_REVISION = re.compile(r"^<doc [^>]*\brev='(\d+)'")
 
 
@@ -60,9 +65,32 @@ def connector_payload(texts: list[str]) -> dict | None:
         if saved and Path(saved.group(1)).is_file():
             return connector_payload(result_texts({"content": json.loads(Path(saved.group(1)).read_text(encoding="utf-8"))}))
         stripped = text.strip()
-        if stripped.startswith('{"verdict"'):
-            payload, _ = json.JSONDecoder().raw_decode(stripped)
-            return payload
+        if stripped.startswith("{"):
+            # The answer's keys are not always in one order: since December 2026 a saved answer can open with
+            # "notesForClaude" before "verdict", so the object is decoded and then asked for its verdict.
+            try:
+                payload, _ = json.JSONDecoder().raw_decode(stripped)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(payload, dict) and "verdict" in payload:
+                return payload
+    return None
+
+
+def export_markdown(data: dict, texts: list[str]) -> str | None:
+    """The Markdown of an export answer: decoded from its base64 when the answer carries it, else read from the file the
+    harness saved the resource to, provided that file holds the byte count the answer states."""
+    try:
+        return base64.b64decode(data.get("bytes_b64", ""), validate=True).decode("utf-8") or None
+    except (binascii.Error, ValueError):
+        pass
+    for text in texts:
+        saved = SAVED_RESOURCE.search(text)
+        if saved and Path(saved.group(1)).is_file():
+            content = Path(saved.group(1)).read_bytes()
+            if data.get("bytes") is not None and len(content) != int(data["bytes"]):
+                return None
+            return content.decode("utf-8")
     return None
 
 
@@ -107,9 +135,9 @@ def latest_reads(transcripts: list[Path], since_text: str) -> tuple[dict, tuple 
                         if match and (view is None or view[0] <= timestamp):
                             view = (timestamp, int(match.group(1)), xml)
                     else:
-                        data = payload.get("data") or {}
-                        if data.get("bytes_b64") and (export is None or export[0] <= timestamp):
-                            export = (timestamp, int(payload.get("rev", -1)), base64.b64decode(data["bytes_b64"]).decode("utf-8"))
+                        markdown = export_markdown(payload.get("data") or {}, result_texts(block))
+                        if markdown is not None and (export is None or export[0] <= timestamp):
+                            export = (timestamp, int(payload.get("rev", -1)), markdown)
     return widget_code, view, export
 
 
