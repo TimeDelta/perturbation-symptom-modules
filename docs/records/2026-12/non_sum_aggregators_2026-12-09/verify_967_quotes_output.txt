@@ -1,0 +1,100 @@
+=== 1. Quotations in row 9.167 v3 ===
+ 1. OWNER  HOLDS (exact substring): messages [1]: "Per edge saturation and no saturation at integrator nodes makes sense. Those are accepted."
+ 2. REPO   HOLDS: ['docs/preregistration.md:3132']: "saturation inside the fixed-point loop, soft (Michaelis-Menten or Hill)"
+ 3. REPO   HOLDS: ['docs/open_decisions.md:201']: "Saturation belongs to the edge, not the node"
+ 4. REPO   HOLDS: ['docs/open_decisions.md:201', 'docs/open_decisions.md:201']: "at the nodes whose mechanism saturates"
+ 5. REPO   HOLDS: ['docs/open_decisions.md:201']: "on the edges whose binding step saturates"
+ 6. OWNER  HOLDS (exact message): messages [2]: "It can't be a separate param per edge though obviously"
+ 7. OWNER  HOLDS (exact message): messages [3]: "I meant no learned per edge"
+ 8. OWNER  HOLDS (exact message): messages [4]: "The edges could be grouped or something with learned params"
+ 9. OWNER  HOLDS (exact message): messages [8]: "i'm worried though about the extra params needed to learn per-edge saturation"
+10. OWNER  HOLDS (exact message): messages [9]: "but i mean the exact constants in the saturation function would be different per edge, physiologically"
+11. OWNER  HOLDS (exact message): messages [7, 10]: "yes please"
+12. REPO   HOLDS: ['docs/open_decisions.md:201']: "one extraction away"
+13. REPO   HOLDS: ['docs/open_decisions.md:201']: "S0 for brain tissue is not held"
+14. REPO   HOLDS: ['docs/study_sheet.md:345']: "a steady-state gain is an elasticity times a flux share"
+15. REPO   HOLDS: ['docs/open_decisions.md:238']: "slow adaptive state per receptor node driven by its integrated occupancy"
+16. REPO   HOLDS: ['docs/preregistration.md:3136', 'experiments/measure_saturation_counts.py:24']: "none where no ceiling exists"
+17. OWNER  HOLDS (exact substring): messages [1]: "So what about letting those errant aggregators be non-sum-based (multiply, divide, etc)?"
+
+=== 2. Row integrity (tests/test_decision_log_integrity.py rules) ===
+length 6079 (ceiling 19000): OK
+emphasis markers 18 paired
+cells 3 OK
+row starts '| 9.167 |': True
+word 'drug' (any case): []
+he/she/his/her/him: []
+double spaces: 0 ; non-ASCII chars: []
+
+=== 3. Repository claims ===
+9.81 row length: 18650
+  HOLDS  9.81: a saturating map inside the loop at the nodes whose mechanism saturates
+  HOLDS  9.81: **(3) Saturation belongs to the edge, not the node**, so option (a)'s "at the nodes whose mechanism saturates"
+  HOLDS  9.81: elasticity at rest e = K / (K + S0)
+  HOLDS  9.81: f(x) = e x / (1 + (1 - e) x)
+  HOLDS  9.81: f'(0) = e
+  HOLDS  9.81: f rises toward K / S0
+  HOLDS  9.81: Drug `targets` and `binds` already saturate through occupancy at the input (amendment item 29)
+  HOLDS  9.81: `encodes`, `regulates_transcription_of`, `member_of`, `product_of` and the electrical `driving_force` have no 
+  HOLDS  9.81: A saturation constant belongs to one ligand acting on one protein (BRENDA stores Km per enzyme-substrate pair)
+  HOLDS  9.81: Km is in the BRENDA release the project already holds
+  HOLDS  9.81: so it is one extraction away
+  HOLDS  9.81: S0 for brain tissue is not held.
+  HOLDS  9.81: Coverage will be partial, so unannotated edges keep the relation's shared linear gain, and the mixed model is 
+  HOLDS  9.81: per candidate operator, the (perturbation, node) pairs at which it fires
+  HOLDS  9.81: **Added 6 November 2026: training stability and which edges saturate
+  HOLDS  preregistration: (1) saturation inside the fixed-point loop, soft (Michaelis-Menten or Hill), so that a chain of saturated step
+  HOLDS  preregistration: (2) a floor at -1 for every node
+  HOLDS  preregistration: (3) a sourced upward headroom per node wherever one can be sourced, by 37e, which is `[P 13]`;
+  HOLDS  preregistration: (4) a learned headroom per relation type as the fallback where no value is sourced, and none where no ceiling 
+  HOLDS  preregistration: so the nine populations sourced as unbounded get no ceiling, which is what their measurements say
+  HOLDS  preregistration: a pair with no sourced value starts at the median of the sourced pairs of its class in log space, with a per-p
+  HOLDS  preregistration: what no source covers takes a learned fallback
+  HOLDS  preregistration: 37f (1) to (6) stand: saturation, the floor, the headroom and its fallback, the clamp removed, and the bottlen
+  HOLDS  9.118: an alternative in the form physiology states: a slow adaptive state per receptor node driven by its integrated occupancy
+  9.118 phrase sits under 'raised by the session (Opus) and not settled': True
+  study sheet: ['line 345']
+  measure_saturation_counts.py counts (perturbation, node) pairs: True
+  measure_saturation_counts.py mentions a per-edge operator or (perturbation, edge) pairs: False
+  its headroom table is per node (columns node_id and headroom): True
+
+=== 4. BRENDA Km: is it 'one extraction away' at this commit? ===
+  experiments/extract_brenda_kinetics.py exists: True
+  its history: 9166c568 2026-11-20 Add the extraction of BRENDA's kinetic constants, for the release the owner re-supplies (item 37, [P 16])
+  HOLDS  commit 9166c568: The release is not on this machine: decision 9.88 records that data/raw died with the earlier container.
+  HOLDS  commit 9166c568: So the extraction waits on the owner's copy, or on the owner accepting the licence again.
+  9.88: nhibition, so no human row of that page changes. **The derived table is not regenerated**: it is built from the owner's BRENDA JSON, which is not on this machine, and BRENDA's download page requires actively accepting the licence, which is the owner's to do; the mapping script no
+  committed BRENDA files: ['brenda_2026_1_human_regulation_subset.json.gz']
+  tests/test_brenda_human_subset.py:47: assert "km_value" not in subset  # a field the extraction does not read
+  full BRENDA release anywhere on this machine (pytest fixtures, scratch copies, the committed subset and the generated mapping page left out): none
+
+=== 5. Ids ===
+  highest id on local refs (no fetch made; read-only): 9.166
+
+=== 6. 'integrator' in the repository ===
+  mechanistic_pathway_learning: none
+  configs: none
+  docs: ['docs/records/2026-10/steady_state_readout_alternatives.md', 'docs/records/2026-12/chronic_exposure_design_2026-12-05.md']
+
+=== 7. Corrections: each old fragment occurs once; the corrected copy keeps the row's guards ===
+  C1: old fragment occurs 1 time(s) in the row OK
+  C2: old fragment occurs 1 time(s) in the row OK
+  C3: old fragment occurs 1 time(s) in the row OK
+  C4: old fragment occurs 1 time(s) in the row OK
+  C5: old fragment occurs 1 time(s) in the row OK
+  C6: old fragment occurs 1 time(s) in the row OK
+  C7: old fragment occurs 1 time(s) in the row OK
+  C8: old fragment occurs 1 time(s) in the row OK
+  C9: old fragment occurs 1 time(s) in the row OK
+  corrected length 6962 ; markers 18 paired ; cells 3
+  'drug' in corrected: []
+  corrected-row quote HOLDS ['docs/preregistration.md:3132'] "saturation inside the fixed-point loop, soft (Michaelis-Menten or Hill)"
+  corrected-row quote HOLDS ['docs/open_decisions.md:201'] "Saturation belongs to the edge, not the node"
+  corrected-row quote HOLDS ['docs/open_decisions.md:201', 'docs/open_decisions.md:201'] "at the nodes whose mechanism saturates"
+  corrected-row quote HOLDS ['docs/open_decisions.md:201'] "on the edges whose binding step saturates"
+  corrected-row quote HOLDS ['docs/open_decisions.md:201'] "one extraction away"
+  corrected-row quote HOLDS ['docs/open_decisions.md:201'] "S0 for brain tissue is not held"
+  corrected-row quote HOLDS ['docs/records/2026-10/steady_state_readout_alternatives.md'] "a self-edge of weight 1 at the integrating node"
+  corrected-row quote HOLDS ['docs/open_decisions.md:238'] "slow adaptive state per receptor node driven by its integrated occupancy"
+  corrected-row quote HOLDS ['docs/preregistration.md:3136', 'experiments/measure_saturation_counts.py:24'] "none where no ceiling exists"
+  corrected copy written to verify_967_corrected_row.txt (all of C1 to C9 applied)

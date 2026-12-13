@@ -1,0 +1,238 @@
+## CHEMBL2093872 GABA-A receptor; anion channel PROTEIN COMPLEX GROUP members 16 proxy drugs 26
+   all ligands: n=12 median range 0.60 IQR 0.26-1.60 max 2.53
+   family-row drugs: n=8 median range 0.45 IQR 0.16-0.78 max 2.39
+   one-PMID: n=9 median range 0.48 IQR 0.17-0.72 max 2.39
+     flumazenil pKi {'GABRA1': 9.1, 'GABRA2': 9.05, 'GABRA3': 8.98, 'GABRA5': 9.22, 'GABRA6': 6.83} range 2.39 PMID-common ['30275042']   proxy
+     alprazolam pEC50 {'GABRA1': 7.43, 'GABRA2': 7.92, 'GABRA3': 7.16, 'GABRA5': 8.0} range 0.84 PMID-common ['12408715']   proxy
+     clonazepam pKi {'GABRA1': 8.9, 'GABRA2': 8.77, 'GABRA3': 8.7} range 0.2 PMID-common ['2551039']   proxy
+     diazepam pKi {'GABRA1': 7.79, 'GABRA2': 7.77, 'GABRA3': 7.77} range 0.02 PMID-common ['2551039']   proxy
+     flunitrazepam pKi {'GABRA1': 8.28, 'GABRA2': 8.28, 'GABRA3': 7.8, 'GABRA5': 8.26} range 0.48 PMID-common ['8632757']   proxy
+     triazolam pKi {'GABRA1': 9.1, 'GABRA2': 9.23, 'GABRA3': 8.84, 'GABRA5': 8.81} range 0.42 PMID-common ['10633039']   proxy
+     triazolam pKd {'GABRA1': 9.0, 'GABRA5': 8.4} range 0.6 PMID-common ['18537233']   proxy
+     cenobamate pEC50 {'GABRA4': 4.38, 'GABRA6': 4.24} range 0.14 PMID-common ['32325146']   proxy
+## CHEMBL2331043 Sodium channel alpha subunit PROTEIN FAMILY members 10 proxy drugs 23
+   all ligands: n=19 median range 0.84 IQR 0.23-1.90 max 3.92
+   family-row drugs: n=0
+   one-PMID: n=14 median range 0.80 IQR 0.18-1.99 max 3.92
+## CHEMBL2331075 D2-like dopamine receptor PROTEIN FAMILY members 3 proxy drugs 13
+   all ligands: n=53 median range 0.97 IQR 0.40-1.77 max 2.96
+   family-row drugs: n=10 median range 1.05 IQR 0.43-1.93 max 2.96
+   one-PMID: n=39 median range 0.80 IQR 0.35-1.40 max 2.42
+     ropinirole pKi {'DRD2': 8.14, 'DRD3': 7.72} range 0.42 PMID-common ['9057850']   proxy
+     rotigotine pKi {'DRD2': 10.22, 'DRD3': 8.4, 'DRD4': 7.26} range 2.96 PMID-common []   proxy
+     bromocriptine pKi {'DRD2': 7.8, 'DRD3': 7.65, 'DRD4': 6.4} range 1.4 PMID-common ['12388666']  MIDRANGE(multi-paper) proxy
+     pramipexole pKi {'DRD2': 6.25, 'DRD3': 8.55} range 2.3 PMID-common ['7664822', '7756621']  MIDRANGE(multi-paper) proxy
+     apomorphine pKi {'DRD2': 6.6, 'DRD3': 6.85, 'DRD4': 8.4} range 1.8 PMID-common ['12388666']  MIDRANGE(multi-paper) proxy
+     chlorpromazine pKi {'DRD2': 7.3, 'DRD3': 7.35, 'DRD4': 7.8} range 0.5 PMID-common []  MIDRANGE(multi-paper) proxy
+     haloperidol pKi {'DRD2': 8.1, 'DRD3': 8.05, 'DRD4': 8.75} range 0.7 PMID-common ['7862709']  MIDRANGE(multi-paper) proxy
+     loxapine pKi {'DRD2': 8.11, 'DRD3': 7.68, 'DRD4': 8.11} range 0.43 PMID-common []  MIDRANGE(multi-paper) proxy
+     promazine pKi {'DRD2': 6.52, 'DRD3': 6.8} range 0.28 PMID-common ['16135699']   proxy
+     trifluoperazine pKi {'DRD2': 8.96, 'DRD4': 7.36} range 1.6 PMID-common ['9015795']  MIDRANGE(multi-paper) proxy
+## CHEMBL2094253 Cyclooxygenase PROTEIN FAMILY members 2 proxy drugs 10
+   all ligands: n=28 median range 1.34 IQR 0.51-2.33 max 4.45
+   family-row drugs: n=16 median range 0.78 IQR 0.33-1.46 max 2.37
+   one-PMID: n=22 median range 1.34 IQR 0.60-2.70 max 4.45
+     aspirin pIC50 {'PTGS1': 3.25, 'PTGS2': 5.62} range 2.37 PMID-common []   proxy
+     diclofenac pIC50 {'PTGS1': 7.92, 'PTGS2': 7.7} range 0.22 PMID-common []   proxy
+     flurbiprofen pIC50 {'PTGS1': 7.12, 'PTGS2': 8.0} range 0.88 PMID-common []   proxy
+     ibuprofen pIC50 {'PTGS1': 5.52, 'PTGS2': 5.87} range 0.35 PMID-common []   proxy
+     indomethacin pIC50 {'PTGS1': 6.59, 'PTGS2': 5.58} range 1.01 PMID-common ['29031075']   proxy
+     ketoprofen pIC50 {'PTGS1': 6.48, 'PTGS2': 6.16} range 0.32 PMID-common ['18667313']   proxy
+     ketorolac pIC50 {'PTGS1': 7.11, 'PTGS2': 5.57} range 1.54 PMID-common ['22091869']   
+     meclofenamic acid pIC50 {'PTGS1': 7.3, 'PTGS2': 7.4} range 0.1 PMID-common ['11844663']   
+     mefenamic acid pIC50 {'PTGS1': 4.6, 'PTGS2': 5.54} range 0.94 PMID-common ['23454516']   
+     naproxen pIC50 {'PTGS1': 5.49, 'PTGS2': 5.6} range 0.11 PMID-common ['9057869']   proxy
+     oxaprozin pIC50 {'PTGS1': 5.66, 'PTGS2': 4.44} range 1.22 PMID-common ['9650852']   
+     paracetamol pKi {'PTGS1': 3.94, 'PTGS2': 4.59} range 0.65 PMID-common ['17884974']   
+     phenylbutazone pIC50 {'PTGS1': 5.52, 'PTGS2': 3.55} range 1.97 PMID-common []   
+     piroxicam pIC50 {'PTGS1': 5.89, 'PTGS2': 3.66} range 2.23 PMID-common []   
+     sulindac pIC50 {'PTGS1': 5.92, 'PTGS2': 5.47} range 0.45 PMID-common ['20541701']   
+     suprofen pIC50 {'PTGS1': 6.25, 'PTGS2': 5.56} range 0.69 PMID-common ['18667313']   
+## CHEMBL2095229 Voltage-gated L-type calcium channel PROTEIN FAMILY members 4 proxy drugs 8
+   all ligands: n=7 median range 0.00 IQR 0.00-1.70 max 2.40
+   family-row drugs: n=4 median range 0.85 IQR 0.00-2.22 max 2.40
+   one-PMID: n=1 median range 0.00 IQR 0.00-0.00 max 0.00
+     nimodipine pIC50 {'CACNA1S': 6.0, 'CACNA1F': 6.0} range 0.0 PMID-common [] CENSORED  proxy
+     isradipine pIC50 {'CACNA1C': 8.65, 'CACNA1D': 8.65} range 0.0 PMID-common ['28592699']  MIDRANGE(multi-paper) proxy
+     nifedipine pIC50 {'CACNA1D': 7.7, 'CACNA1F': 6.0} range 1.7 PMID-common []   proxy
+     nitrendipine pIC50 {'CACNA1D': 8.4, 'CACNA1F': 6.0} range 2.4 PMID-common [] CENSORED  
+## CHEMBL2094124 Glutamate [NMDA] receptor PROTEIN COMPLEX GROUP members 7 proxy drugs 6
+   all ligands: n=1 median range 0.03 IQR 0.03-0.03 max 0.03
+   family-row drugs: n=0
+   one-PMID: n=1 median range 0.03 IQR 0.03-0.03 max 0.03
+## CHEMBL2095181 Opioid receptors; mu/kappa/delta PROTEIN FAMILY members 3 proxy drugs 5
+   all ligands: n=70 median range 1.69 IQR 1.03-2.26 max 3.92
+   family-row drugs: n=5 median range 1.70 IQR 1.42-2.33 max 2.56
+   one-PMID: n=66 median range 1.65 IQR 0.96-2.20 max 3.91
+     cebranopadol pKi {'OPRD1': 7.74, 'OPRK1': 8.59, 'OPRM1': 9.15} range 1.41 PMID-common ['24713140']   
+     nalbuphine pKi {'OPRD1': 6.24, 'OPRK1': 7.45, 'OPRM1': 8.8} range 2.56 PMID-common []  MIDRANGE(multi-paper) proxy
+     naloxone pKi {'OPRD1': 7.2, 'OPRK1': 8.1, 'OPRM1': 8.9} range 1.7 PMID-common ['9686407']  MIDRANGE(multi-paper) 
+     naltrexone pKi {'OPRD1': 8.0, 'OPRK1': 8.9, 'OPRM1': 9.42} range 1.42 PMID-common ['9686407']  MIDRANGE(multi-paper) proxy
+     hydrocodone pKi {'OPRK1': 6.59, 'OPRM1': 8.7} range 2.11 PMID-common ['22439881']   proxy
+## CHEMBL2095158 Adrenergic receptor alpha-2 PROTEIN FAMILY members 3 proxy drugs 4
+   all ligands: n=65 median range 0.90 IQR 0.47-1.23 max 2.35
+   family-row drugs: n=15 median range 0.95 IQR 0.45-1.15 max 1.70
+   one-PMID: n=63 median range 0.90 IQR 0.50-1.27 max 2.35
+     apraclonidine pKi {'ADRA2A': 8.5, 'ADRA2C': 7.52} range 0.98 PMID-common ['8784451']   
+     brimonidine (UK14304) pIC50 {'ADRA2A': 8.9, 'ADRA2B': 8.4, 'ADRA2C': 8.25} range 0.65 PMID-common ['36101495']  MIDRANGE(multi-paper) 
+     clonidine pIC50 {'ADRA2A': 8.2, 'ADRA2B': 8.6, 'ADRA2C': 7.6} range 1.0 PMID-common ['36101495']  MIDRANGE(multi-paper) proxy
+     clonidine pKi {'ADRA2A': 7.95, 'ADRA2B': 7.9, 'ADRA2C': 6.9} range 1.05 PMID-common ['36101495', '9605427', '9760042', '9824686']  MIDRANGE(multi-paper) proxy
+     dexmedetomidine pIC50 {'ADRA2A': 9.3, 'ADRA2B': 10.9, 'ADRA2C': 9.2} range 1.7 PMID-common ['36101495']   proxy
+     guanfacine pIC50 {'ADRA2A': 8.0, 'ADRA2B': 8.7, 'ADRA2C': 7.2} range 1.5 PMID-common ['36101495']   
+     lofexidine pKi {'ADRA2A': 8.36, 'ADRA2B': 7.17, 'ADRA2C': 7.16} range 1.2 PMID-common ['22341244']   proxy
+     tizanidine pKi {'ADRA2A': 6.0, 'ADRA2B': 5.8} range 0.2 PMID-common ['36101495']   
+     tizanidine pIC50 {'ADRA2A': 7.6, 'ADRA2B': 7.8} range 0.2 PMID-common ['36101495']   
+     brimonidine (UK14304) pKi {'ADRA2A': 7.55, 'ADRA2B': 6.9, 'ADRA2C': 6.65} range 0.9 PMID-common ['36101495', '9605427', '9760042', '9824686']  MIDRANGE(multi-paper) 
+     dexmedetomidine pKi {'ADRA2A': 8.6, 'ADRA2B': 8.6, 'ADRA2C': 8.15} range 0.45 PMID-common ['36101495', '9605427', '9760042', '9824686']  MIDRANGE(multi-paper) proxy
+     guanfacine pKi {'ADRA2A': 6.95, 'ADRA2B': 6.15, 'ADRA2C': 5.8} range 1.15 PMID-common ['36101495', '9605427']  MIDRANGE(multi-paper) 
+     idazoxan pKi {'ADRA2A': 7.6, 'ADRA2B': 7.0, 'ADRA2C': 7.15} range 0.6 PMID-common ['35224877']  MIDRANGE(multi-paper) 
+     mirtazapine pKi {'ADRA2A': 6.95, 'ADRA2B': 6.4, 'ADRA2C': 7.35} range 0.95 PMID-common ['35224877']  MIDRANGE(multi-paper) proxy
+     mirtazapine pIC50 {'ADRA2A': 7.1, 'ADRA2C': 6.7} range 0.4 PMID-common ['10636247']   proxy
+## CHEMBL2094268 Melatonin receptor PROTEIN FAMILY members 2 proxy drugs 4
+   all ligands: n=33 median range 0.80 IQR 0.40-1.77 max 2.41
+   family-row drugs: n=5 median range 0.35 IQR 0.10-0.80 max 0.90
+   one-PMID: n=32 median range 0.77 IQR 0.37-1.81 max 2.41
+     agomelatine pKi {'MTNR1A': 10.2, 'MTNR1B': 10.2} range 0.0 PMID-common ['12764576', '9618428']  MIDRANGE(multi-paper) proxy
+     melatonin pKi {'MTNR1A': 9.4, 'MTNR1B': 9.6} range 0.2 PMID-common ['12764576', '2991499', '9089668']  MIDRANGE(multi-paper) proxy
+     ramelteon pKi {'MTNR1A': 10.9, 'MTNR1B': 10.0} range 0.9 PMID-common ['15695169']   proxy
+     [<sup>3</sup>H]melatonin pKd {'MTNR1A': 9.65, 'MTNR1B': 9.3} range 0.35 PMID-common ['10696085']  MIDRANGE(multi-paper) 
+     tasimelteon pKi {'MTNR1A': 9.5, 'MTNR1B': 10.2} range 0.7 PMID-common ['19054552']   proxy
+## CHEMBL2096905 Dopamine receptor PROTEIN FAMILY members 5 proxy drugs 3
+   all ligands: n=71 median range 0.90 IQR 0.35-1.80 max 4.62
+   family-row drugs: n=2 median range 1.10 IQR -0.40-2.60 max 2.10
+   one-PMID: n=50 median range 0.60 IQR 0.27-1.52 max 2.42
+     pergolide pKi {'DRD1': 6.2, 'DRD2': 7.55, 'DRD3': 8.3, 'DRD4': 7.2, 'DRD5': 6.75} range 2.1 PMID-common ['12388666']  MIDRANGE(multi-paper) proxy
+     pimozide pKi {'DRD2': 7.9, 'DRD3': 7.8} range 0.1 PMID-common ['1354163', '8301582']  MIDRANGE(multi-paper) proxy
+## CHEMBL2362995 Voltage-gated T-type calcium channel PROTEIN FAMILY members 3 proxy drugs 3
+   all ligands: n=10 median range 0.72 IQR 0.49-0.87 max 1.10
+   family-row drugs: n=2 median range 0.79 IQR 0.73-0.85 max 0.83
+   one-PMID: n=9 median range 0.75 IQR 0.47-0.92 max 1.10
+     mibefradil pIC50 {'CACNA1G': 6.3, 'CACNA1H': 6.55, 'CACNA1I': 5.8} range 0.75 PMID-common ['10991994']  MIDRANGE(multi-paper) 
+     suvecaltamide pIC50 {'CACNA1G': 8.92, 'CACNA1H': 8.09, 'CACNA1I': 8.82} range 0.83 PMID-common ['27579577']   
+## CHEMBL2095205 Monoamine oxidase PROTEIN FAMILY members 2 proxy drugs 3
+   all ligands: n=7 median range 1.04 IQR 0.08-2.33 max 2.66
+   family-row drugs: n=1 median range 0.49 IQR 0.49-0.49 max 0.49
+   one-PMID: n=7 median range 1.04 IQR 0.08-2.33 max 2.66
+     tranylcypromine pIC50 {'MAOA': 4.7, 'MAOB': 4.72} range 0.02 PMID-common ['15110846']   proxy
+     phenelzine pKi {'MAOA': 7.33, 'MAOB': 7.82} range 0.49 PMID-common ['18426226']   proxy
+## CHEMBL1907589 Neuronal acetylcholine receptor; alpha4/beta2 PROTEIN COMPLEX members 2 proxy drugs 3
+   all ligands: n=0
+   family-row drugs: n=0
+   one-PMID: n=0
+## CHEMBL2111329 Adenosine receptor PROTEIN FAMILY members 4 proxy drugs 2
+   all ligands: n=82 median range 2.28 IQR 1.50-3.06 max 4.54
+   family-row drugs: n=3 median range 1.13 IQR 0.44-2.18 max 2.18
+   one-PMID: n=54 median range 2.29 IQR 1.50-3.06 max 4.54
+     adenosine pKi {'ADORA1': 7.0, 'ADORA2A': 6.51, 'ADORA2B': 4.82, 'ADORA3': 6.54} range 2.18 PMID-common ['14662005'] CENSORED  
+     caffeine pKi {'ADORA1': 4.66, 'ADORA2A': 5.1, 'ADORA2B': 4.72, 'ADORA3': 4.88} range 0.44 PMID-common []  MIDRANGE(multi-paper) proxy
+     theophylline pKi {'ADORA1': 5.05, 'ADORA2A': 5.49, 'ADORA2B': 4.59, 'ADORA3': 4.36} range 1.13 PMID-common []  MIDRANGE(multi-paper) proxy
+## CHEMBL2363032 Voltage-gated calcium channel PROTEIN COMPLEX GROUP members 26 proxy drugs 2
+   all ligands: n=19 median range 0.70 IQR 0.00-1.10 max 2.40
+   family-row drugs: n=0
+   one-PMID: n=11 median range 0.82 IQR 0.45-1.10 max 1.65
+## CHEMBL2111392 GABA A receptor alpha-1/beta-1/gamma-2 PROTEIN COMPLEX members 3 proxy drugs 2
+   all ligands: n=0
+   family-row drugs: n=0
+   one-PMID: n=0
+## CHEMBL3307226 Orexin receptor PROTEIN FAMILY members 2 proxy drugs 2
+   all ligands: n=48 median range 1.22 IQR 0.60-2.25 max 3.83
+   family-row drugs: n=7 median range 0.60 IQR 0.20-1.00 max 1.10
+   one-PMID: n=43 median range 1.34 IQR 0.60-2.50 max 3.83
+     almorexant pKB {'HCRTR1': 7.8, 'HCRTR2': 8.9} range 1.1 PMID-common ['24376396']   
+     almorexant pKi {'HCRTR1': 8.4, 'HCRTR2': 9.0} range 0.6 PMID-common ['19542319', '20404073', '28663311']  MIDRANGE(multi-paper) 
+     daridorexant pKB {'HCRTR1': 9.05, 'HCRTR2': 9.0} range 0.05 PMID-common ['28663311']  MIDRANGE(multi-paper) proxy
+     filorexant pKB {'HCRTR1': 8.7, 'HCRTR2': 9.7} range 1.0 PMID-common ['24376396']   
+     filorexant pKi {'HCRTR1': 8.8, 'HCRTR2': 9.35} range 0.55 PMID-common ['20565075', '22019562', '24376396', '31860301']  MIDRANGE(multi-paper) 
+     suvorexant pKi {'HCRTR1': 9.1, 'HCRTR2': 9.3} range 0.2 PMID-common ['20565075', '23692283', '24376396', '28663311', '31860301']  MIDRANGE(multi-paper) proxy
+     suvorexant pKB {'HCRTR1': 8.7, 'HCRTR2': 9.5} range 0.8 PMID-common []   proxy
+## CHEMBL2094255 DNA topoisomerase II PROTEIN FAMILY members 2 proxy drugs 1
+   all ligands: n=0
+   family-row drugs: n=0
+   one-PMID: n=0
+## CHEMBL1907594 Neuronal acetylcholine receptor; alpha3/beta4 PROTEIN COMPLEX members 2 proxy drugs 1
+   all ligands: n=0
+   family-row drugs: n=0
+   one-PMID: n=0
+## CHEMBL2363065 Mitochondrial complex I (NADH dehydrogenase) PROTEIN COMPLEX members 50 proxy drugs 1
+   all ligands: n=0
+   family-row drugs: n=0
+   one-PMID: n=0
+## CHEMBL2095173 Potassium-transporting ATPase PROTEIN COMPLEX members 2 proxy drugs 1
+   all ligands: n=0
+   family-row drugs: n=0
+   one-PMID: n=0
+## CHEMBL2094251 Adrenergic receptor alpha-1 PROTEIN FAMILY members 3 proxy drugs 1
+   all ligands: n=51 median range 1.30 IQR 0.90-1.85 max 3.60
+   family-row drugs: n=10 median range 0.80 IQR 0.15-1.50 max 1.85
+   one-PMID: n=48 median range 1.30 IQR 0.83-1.85 max 3.60
+     methoxamine pEC50 {'ADRA1A': 7.25, 'ADRA1B': 6.6, 'ADRA1D': 5.4} range 1.85 PMID-common ['34355529']  MIDRANGE(multi-paper) 
+     methoxamine pKi {'ADRA1A': 4.9, 'ADRA1B': 3.5, 'ADRA1D': 4.35} range 1.4 PMID-common ['34355529', '7651358']  MIDRANGE(multi-paper) 
+     phenylephrine pEC50 {'ADRA1A': 7.65, 'ADRA1B': 9.0, 'ADRA1D': 7.2} range 1.8 PMID-common ['34355529']  MIDRANGE(multi-paper) 
+     phenylephrine pKi {'ADRA1A': 5.15, 'ADRA1B': 3.9, 'ADRA1D': 4.7} range 1.25 PMID-common ['34355529']  MIDRANGE(multi-paper) 
+     alfuzosin pKi {'ADRA1A': 7.95, 'ADRA1B': 8.1, 'ADRA1D': 8.05} range 0.15 PMID-common ['32608144']  MIDRANGE(multi-paper) 
+     doxazosin pKi {'ADRA1A': 8.85, 'ADRA1B': 8.8, 'ADRA1D': 8.7} range 0.15 PMID-common ['32608144']  MIDRANGE(multi-paper) 
+     tamsulosin pKi {'ADRA1A': 10.2, 'ADRA1B': 8.9, 'ADRA1D': 9.7} range 1.3 PMID-common ['10369480', '32608144', '7651358', '9249248']  MIDRANGE(multi-paper) 
+     terazosin pKi {'ADRA1A': 8.05, 'ADRA1B': 8.35, 'ADRA1D': 8.15} range 0.3 PMID-common ['32608144', '9379432']  MIDRANGE(multi-paper) 
+     prazosin pKi {'ADRA1A': 9.45, 'ADRA1B': 9.3, 'ADRA1D': 9.65} range 0.35 PMID-common ['10369480', '32608144', '7651358', '9249248']  MIDRANGE(multi-paper) proxy
+     [<sup>3</sup>H]prazosin pKd {'ADRA1A': 9.1, 'ADRA1B': 9.1} range 0.0 PMID-common ['32608144']   
+## CHEMBL2093863 Phosphodiesterase 4 PROTEIN FAMILY members 4 proxy drugs 1
+   all ligands: n=11 median range 0.92 IQR 0.43-1.39 max 2.50
+   family-row drugs: n=3 median range 0.92 IQR 0.65-2.50 max 2.50
+   one-PMID: n=10 median range 1.01 IQR 0.60-1.52 max 2.50
+     apremilast pIC50 {'PDE4A': 7.85, 'PDE4B': 7.47, 'PDE4C': 6.93, 'PDE4D': 7.48} range 0.92 PMID-common ['24882690']  MIDRANGE(multi-paper) 
+     ibudilast pIC50 {'PDE4A': 7.27, 'PDE4B': 7.19, 'PDE4C': 6.62} range 0.65 PMID-common ['18686943']   
+     rolipram pIC50 {'PDE4A': 9.0, 'PDE4B': 9.0, 'PDE4C': 6.5, 'PDE4D': 7.2} range 2.5 PMID-common ['9177268']   
+## CHEMBL2094125 Phosphodiesterase 3 PROTEIN FAMILY members 2 proxy drugs 1
+   all ligands: n=5 median range 0.28 IQR 0.12-0.32 max 0.36
+   family-row drugs: n=0
+   one-PMID: n=4 median range 0.24 IQR 0.09-0.34 max 0.36
+## CHEMBL2095203 Adrenergic receptor alpha PROTEIN FAMILY members 6 proxy drugs 1
+   all ligands: n=110 median range 1.15 IQR 0.64-1.70 max 3.75
+   family-row drugs: n=10 median range 1.21 IQR 0.89-2.24 max 3.50
+   one-PMID: n=94 median range 1.10 IQR 0.57-1.52 max 3.60
+     naphazoline pKi {'ADRA1A': 6.5, 'ADRA2A': 7.0, 'ADRA2C': 6.4} range 0.6 PMID-common []   
+     oxymetazoline pKi {'ADRA1A': 7.7, 'ADRA1B': 5.85, 'ADRA1D': 5.85, 'ADRA2A': 7.95, 'ADRA2B': 5.6, 'ADRA2C': 6.55} range 2.35 PMID-common []  MIDRANGE(multi-paper) 
+     oxymetazoline pEC50 {'ADRA1A': 9.1, 'ADRA1B': 7.4, 'ADRA1D': 5.6} range 3.5 PMID-common ['34355529']  MIDRANGE(multi-paper) 
+     phentolamine pKi {'ADRA1A': 8.25, 'ADRA1B': 7.1, 'ADRA1D': 7.3, 'ADRA2A': 7.85, 'ADRA2B': 7.45, 'ADRA2C': 7.75} range 1.15 PMID-common []  MIDRANGE(multi-paper) 
+     phenoxybenzamine pKi {'ADRA1D': 8.4, 'ADRA2B': 7.45} range 0.95 PMID-common []   
+     naphazoline pIC50 {'ADRA2A': 7.8, 'ADRA2C': 7.1} range 0.7 PMID-common ['36101495']   
+     oxymetazoline pIC50 {'ADRA2A': 8.4, 'ADRA2B': 8.8, 'ADRA2C': 7.8} range 1.0 PMID-common ['36101495']  MIDRANGE(multi-paper) 
+     xylometazoline pKi {'ADRA2A': 7.6, 'ADRA2B': 5.4, 'ADRA2C': 7.0} range 2.2 PMID-common ['36101495']   
+     xylometazoline pIC50 {'ADRA2A': 8.1, 'ADRA2B': 8.8, 'ADRA2C': 7.2} range 1.6 PMID-common ['36101495']   
+     tolazoline pKi {'ADRA2A': 6.7, 'ADRA2B': 5.5, 'ADRA2C': 5.43} range 1.27 PMID-common ['9605427']   
+## CHEMBL2362996 Voltage-gated potassium channel PROTEIN FAMILY members 40 proxy drugs 1
+   all ligands: n=28 median range 1.00 IQR 0.46-1.89 max 2.80
+   family-row drugs: n=1 median range 0.80 IQR 0.80-0.80 max 0.80
+   one-PMID: n=7 median range 0.50 IQR 0.00-0.81 max 0.90
+     fampridine pIC50 {'KCNA10': 2.8, 'KCNB2': 2.8, 'KCND1': 2.0} range 0.8 PMID-common []   
+## CHEMBL2096904 Serotonin (5-HT) receptor PROTEIN FAMILY members 17 proxy drugs 1
+   all ligands: n=172 median range 1.80 IQR 0.82-2.65 max 4.80
+   family-row drugs: n=0
+   one-PMID: n=96 median range 1.50 IQR 0.70-2.40 max 4.10
+## CHEMBL2095169 Dopamine receptors; D2 & D3 SELECTIVITY GROUP members 2 proxy drugs 1
+   all ligands: n=49 median range 0.40 IQR 0.15-0.99 max 2.42
+   family-row drugs: n=0
+   one-PMID: n=42 median range 0.40 IQR 0.18-0.98 max 2.42
+## CHEMBL2111463 GABA-B receptor PROTEIN COMPLEX members 2 proxy drugs 1
+   all ligands: n=0
+   family-row drugs: n=0
+   one-PMID: n=0
+## CHEMBL2096670 Glutamate receptor ionotropic AMPA PROTEIN COMPLEX GROUP members 4 proxy drugs 1
+   all ligands: n=3 median range 0.98 IQR 0.93-1.57 max 1.57
+   family-row drugs: n=0
+   one-PMID: n=3 median range 0.98 IQR 0.93-1.57 max 1.57
+## CHEMBL2363063 KCNQ (Kv7) potassium channel PROTEIN FAMILY members 5 proxy drugs 1
+   all ligands: n=11 median range 0.80 IQR 0.40-1.62 max 2.40
+   family-row drugs: n=1 median range 1.20 IQR 1.20-1.20 max 1.20
+   one-PMID: n=4 median range 0.22 IQR 0.00-0.71 max 0.80
+     retigabine pEC50 {'KCNQ2': 5.6, 'KCNQ3': 6.2, 'KCNQ4': 5.2, 'KCNQ5': 5.0} range 1.2 PMID-common []   proxy
+## CHEMBL2095233 Cholinesterases; ACHE & BCHE SELECTIVITY GROUP members 2 proxy drugs 1
+   all ligands: n=4 median range 0.34 IQR 0.07-1.60 max 2.00
+   family-row drugs: n=2 median range 1.15 IQR -0.12-2.42 max 2.00
+   one-PMID: n=4 median range 0.34 IQR 0.07-1.60 max 2.00
+     rivastigmine pIC50 {'ACHE': 5.4, 'BCHE': 7.4} range 2.0 PMID-common ['16570913']   proxy
+     tacrine pKi {'ACHE': 7.5, 'BCHE': 7.2} range 0.3 PMID-common ['18479118']   
+## CHEMBL2109244 GABA-A receptor; agonist GABA site PROTEIN COMPLEX GROUP members 9 proxy drugs 1
+   all ligands: n=12 median range 0.60 IQR 0.26-1.60 max 2.53
+   family-row drugs: n=0
+   one-PMID: n=9 median range 0.48 IQR 0.17-0.72 max 2.39

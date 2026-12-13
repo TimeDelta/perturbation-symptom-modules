@@ -1,0 +1,38 @@
+[
+ {
+  "path": "docs/preregistration.md",
+  "line": 2938,
+  "work": "Salgado-Mozo et al. 2023, J Neurosci 43(49):8306-8316 (salgadomozo2023nax)",
+  "doi": "10.1523/jneurosci.1203-23.2023",
+  "pmid": "37783507",
+  "kind": "published_work",
+  "current_state": "'The article itself was read only as posted on its corresponding author's site ... its licence not verified on a licence sentence; whether that copy may be read is put to the owner (No. 70 ...)'",
+  "state_class": "unverified",
+  "second_source_recorded": "Not in label_source_review.md or data_sources.md. docs/references.bib salgadomozo2023nax note: 'LICENCE NOT VERIFIED on a licence sentence: the PDF prints \"Copyright (c) 2023 the authors\"; Europe PMC's record gives license \"cc by-nc-sa\" and isOpenAccess N, and Crossref's record gives one licence for the version of record from 6 June 2024, https://creativecommons.org/licenses/by-nc-sa/4.0/'",
+  "kind_of_file": "living_document"
+ },
+ {
+  "path": "docs/preregistration.md",
+  "line": 3424,
+  "work": "Kang et al. 2023 islet single-nucleus data (GEO GSE217837; three donors)",
+  "doi": "10.1186/s13073-023-01179-2",
+  "pmid": "",
+  "kind": "dataset_or_database",
+  "current_state": "'the islet class stays converted bulk rather than moving onto the nuclei it is calibrated against, those being three cultured, stress-marked, beta-rich donors of unverified licence'",
+  "state_class": "unverified",
+  "second_source_recorded": "docs/data_sources.md line 35 and docs/label_source_review.md section 48.1: 'Verified 28 November 2026 on Fable' - NCBI policy, and the Kang et al. 2023 article 'licensed under a Creative Commons Attribution 4.0 International License' with the CC0 waiver for the data (Europe PMC full text of PMC10150516)",
+  "kind_of_file": "living_document"
+ },
+ {
+  "path": "docs/preregistration.md",
+  "line": 3568,
+  "work": "GENCODE and GTEx licence rows of docs/data_sources.md",
+  "doi": "",
+  "pmid": "",
+  "kind": "dataset_or_database",
+  "current_state": "'What it owes ... the GENCODE licence row and GTEx recorded as unverified in docs/data_sources.md'",
+  "state_class": "pending_or_owed",
+  "second_source_recorded": "",
+  "kind_of_file": "living_document"
+ }
+]

@@ -1,0 +1,15 @@
+== R13b D22 mean of two n=2 Hill curves (K 0.3 and 3), best single Hill, amplitude free
+max abs err 0.0492, params [1.023 1.012 1.038]
+== R16b double-negative MM loop with a SOFT floor (softplus), rest stable, second stable state
+k=8.0, gains (12.350,2.0), e=0.2: from (0.0, 0.0) -> [-0.0063  0.0026], J_Phi eig [ 0.9966+0.j -0.9966+0.j], residual 2.1e-11
+k=8.0, gains (12.350,2.0), e=0.2: from (-1.0, 2.0) -> [-0.9999  1.9991], J_Phi eig [ 0.0523+0.j -0.0523+0.j], residual 8.9e-16
+k=8.0, gains (12.350,2.0), e=0.2: from (2.0, -1.0) -> [-0.0063  0.0026], J_Phi eig [ 0.9966+0.j -0.9966+0.j], residual 7.0e-11
+   rest state [-0.00634  0.00259], J_Phi at rest eig [ 0.9966+0.j -0.9966+0.j]
+k=20.0, gains (12.350,2.0), e=0.2: from (0.0, 0.0) -> [-0.  0.], J_Phi eig [ 0.994+0.j -0.994+0.j], residual 6.6e-24
+k=20.0, gains (12.350,2.0), e=0.2: from (-1.0, 2.0) -> [-1.  2.], J_Phi eig [ 0.0002+0.j -0.0002+0.j], residual 8.9e-16
+k=20.0, gains (12.350,2.0), e=0.2: from (2.0, -1.0) -> [-0.  0.], J_Phi eig [ 0.994+0.j -0.994+0.j], residual 5.5e-15
+   rest state [-0.  0.], J_Phi at rest eig [ 0.994+0.j -0.994+0.j]
+== R17b K3b with the stand-in H=1, n=1 on the reaction node only
+e=0.5: y_v=-0.3903
+e=0.9: y_v=-0.3453
+D18 rest J_Phi eig [-0.7459+0.j      0.3729+4.0175j  0.3729-4.0175j] max|eig| 4.035

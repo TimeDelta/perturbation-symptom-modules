@@ -1,0 +1,185 @@
+@@ENTRY
+id: pl.q1
+record: planted_treatment_differentiation_reading_2026-12-08
+label: question 1
+location: planted_treatment_differentiation_reading_2026-12-08.md, section 8 "Questions for the owner", lines 694-696; options spelled out in section 3.1 "Options for the owner (question 1)", lines 435-445
+question_verbatim: 1. **The construct weighting** (section 3.1). (a) Rule `joint` as the working weighting now, with its three limits recorded. (b) Keep it open until a planted world with two-module classes is built and read. (c) Keep it open and carry both through test 2, with the primary named before test 2 is scored.
+context: Row 9.162 leaves it open: "The construct weighting (`joint` or `mean_link`) and the opposition unit (`activation_fall` or `logit`) stay open." (lines 47-48). With potency varied "`mean_link` gives 1.88 / 1.80 where the planted truth gives 1.12 / 1.02 and `joint` 1.10 / 1.02" on the planted model (lines 390-392), but "Every world on the page still has one module per class and a construct that is that module's whole symptom set ... No world that could favour `mean_link` has been built." (lines 409-411). One class on seed 8 shows `joint` discounts harm through an overlapping module (lines 414-428).
+record_recommendation: On the 5 December recommendation ("`joint` as the working choice, not yet a ruling", to be confirmed "on a world that could favour `mean_link`"): "It stands, and both halves are untouched by the build" (lines 403-406). The record "proposes and does not rule" (line 7).
+options:
+- (a) "Rule `joint` as the working weighting now, recorded with its three limits: the lead is established only where one module makes one class; it stands in for the unbuilt inverse step; it discounts harm through overlapping modules. For single-symptom constructs (test 3) the two rank identically, so test 3 is untouched either way." (lines 437-439)
+- (b) "Keep it open until a planted world with two-module classes, and constructs that are not one module's whole symptom set, is built and read (an engineering build and a Fable reading). `joint` stays the page's primary reading meanwhile, as now." (lines 440-442)
+- (c) "Keep it open and carry both weightings through test 2, where multi-symptom constructs occur on real data. The cost: if the weighting is then chosen on test 2's outcome, test 2 no longer tests it; the primary would have to be named before test 2 is scored." (lines 443-445)
+blocks: Row 9.162's open choice of construct weighting (lines 47-48); under (c) "the primary would have to be named before test 2 is scored" (lines 444-445). Section 8 states: "None gates the rebuild." (line 692).
+blocks_v5_rebuild: no
+superseded_or_answered:
+@@ENTRY
+id: pl.q2
+record: planted_treatment_differentiation_reading_2026-12-08
+label: question 2
+location: planted_treatment_differentiation_reading_2026-12-08.md, section 8, lines 697-699; options in section 3.2 "Options for the owner (question 2)", lines 487-495
+question_verbatim: 2. **The opposition unit** (section 3.2). (a) Rule `activation_fall`, `logit` reported beside it, with the half-active convention recorded. (b) Keep it open. (c) First widen the page (a second potency set at 0.01 to 100 or a set at a training source's size, with every reading's agreement printed), then rule.
+context: "With potency varied, `activation_fall` is level with or ahead of `logit` in every cell of the table" (lines 465-466); "The margins are small and not uniform across worlds" (line 468). "The stronger evidence was at doses the page does not run (every dose times 100, and a training source's size ...)" and "the planted truth is itself 'a half-active module under a sigmoid', so agreement with it favours `activation_fall` by construction" (lines 477-482).
+record_recommendation: On the 5 December recommendation ("`activation_fall`, with `logit` kept as a reported second reading."): "It stands, mildly strengthened: the page now shows the direction the probe showed." (lines 475-476). The record does not rule (line 7).
+options:
+- (a) "Rule `activation_fall` as the opposition unit, `logit` reported beside it, recorded with the convention it rests on and the fact that the planted truth shares it." (lines 489-490)
+- (b) "Keep it open; the page keeps `activation_fall` as its primary reading and reports both, as now." (line 491)
+- (c) "Before ruling, widen what the page runs so that the page itself carries the evidence the 5 December probe had: a second potency set (the probe used a factor of 0.01 to 100) or a set at a training source's size, with the agreement statistics printed for every reading. This needs the owner's word because the range of 0.1 to 10 was ruled ("5.3: yes")." (lines 492-495)
+blocks: Row 9.162's open choice of opposition unit (lines 47-48); option (c) needs the owner's word to go past the ruled potency range (lines 494-495). "None gates the rebuild." (line 692).
+blocks_v5_rebuild: no
+superseded_or_answered:
+@@ENTRY
+id: pl.q3
+record: planted_treatment_differentiation_reading_2026-12-08
+label: question 3
+location: planted_treatment_differentiation_reading_2026-12-08.md, section 8, lines 700-703; pointed to from section 4, choice 2, lines 516-517
+question_verbatim: 3. **The module-free reading beyond test 1.** Should it be run beside derived relief in tests 2 and 3, so that a pass there can be read against a reading with no modules? If yes: (a) in the form on the page, frozen as it is before either test is scored; (b) in a form that can see dose (the page's form cannot), to be proposed and shown first. If no, tests 2 and 3 are reported with the sentence that a pass does not show the modules are responsible.
+context: Section 4, choice 2: the comparator "is ahead of the grown arm on the mean own rank, so it is not a straw man"; "it is free of scale, so it cannot see dose ... and it needs the training perturbations at hand whenever it reads a compound"; "Wants a ruling: its form does not, but whether it is frozen as it is and run beside tests 2 and 3 is the owner's (question 3)." (lines 510-517). Section 7: test 1 "bounds how tests 2 and 3 may be read (a pass there shows agreement of derived relief with guidelines or item effects, not that modules produce it, unless the comparator is run beside them)" (lines 686-688).
+record_recommendation:
+options:
+- yes, (a) "in the form on the page, frozen as it is before either test is scored"
+- yes, (b) "in a form that can see dose (the page's form cannot), to be proposed and shown first"
+- no: "tests 2 and 3 are reported with the sentence that a pass does not show the modules are responsible"
+blocks: How tests 2 and 3 are run and reported; under (a) the form is frozen "before either test is scored" (line 701). "None gates the rebuild." (line 692).
+blocks_v5_rebuild: no
+superseded_or_answered:
+@@ENTRY
+id: pl.q4
+record: planted_treatment_differentiation_reading_2026-12-08
+label: question 4
+location: planted_treatment_differentiation_reading_2026-12-08.md, section 8, lines 704-714; pointed to from section 0 point 7 (lines 92-95), section 4 choices 1 and 3 (lines 508-509, 528-529) and section 5 points 1-6 (lines 567-591)
+question_verbatim: 4. **Additions to the page** (engineering; each a yes or no). (i) The agreement statistics for every reading and for the sign-blind derivation, and a regret column. (ii) Seeds 0 to 9, or 0 to 14, on the page now that all run (ten more worlds for the first, twenty for the second; with four workers ten worlds took 179 s for the page on 7 December and 51 s and 80 s in this record's runs on 8 December, so about one to three minutes more for seeds 0 to 9 and two to six for seeds 0 to 14). (iii) Four sentences: the potency factors are the same at both couplings of a seed; the module-free reading does not see dose; the p printed for the reversed-sign set is the lower tail, with the upper tail beside it; and, in the list of what the run leaves out, that every class is one module and every construct that module's whole symptom set, so no world run could favour `mean_link`. (iv) The two carried-over notes of 5 December (the floor of the p values and the population standard deviation; the history of how the primary reading and the matched dose were chosen).
+context: Section 0 point 7: "One choice is worth the owner's eye: the agreement statistic is shown for the primary reading only, so the page cannot be used to compare the readings on it (section 4)." (lines 94-95). Section 5: "What the page does not say, or says less than a reader needs. None is a wrong number." (line 565), points 1-6 (lines 567-591). Section 4 choice 1: "Wants a ruling: no. A sentence on the page would do (question 4)." (lines 508-509).
+record_recommendation:
+options:
+- (i) yes / no: the agreement statistics for every reading and the sign-blind derivation, and a regret column
+- (ii) yes / no: seeds 0 to 9, or 0 to 14, on the page
+- (iii) yes / no: the four sentences
+- (iv) yes / no: the two carried-over notes of 5 December
+blocks: An engineering change to the page ("engineering; each a yes or no", line 704). "None gates the rebuild." (line 692).
+blocks_v5_rebuild: no
+superseded_or_answered: Reworded, not answered; the text above is the final form. (iii) gained its fourth sentence (the one-module cap) after the check's finding B3 (check lines 101-114; record section 10 item 3, lines 773-774, and line 792). (ii)'s timing replaced "about three to six minutes more" after recheck round 1 minor 3 (recheck lines 94-96; record section 10 round 2 item 4, lines 825-827). Recheck round 2 minor 2 (recheck lines 162-165) notes 51 s is the script's own figure and 80 s a wall time and that "The ranges 'one to three' and 'two to six' minutes hold either way"; not changed for it. Record line 829: "question 4 (ii) and question 6 changed in their figures only."
+@@ENTRY
+id: pl.q5
+record: planted_treatment_differentiation_reading_2026-12-08
+label: question 5
+location: planted_treatment_differentiation_reading_2026-12-08.md, section 8, lines 715-718
+question_verbatim: 5. **A compound set that can worsen.** The seed 8 class (section 3.1) is a compound that relieves its own module and raises an overlapping one, and every reading scores it as a reliever. Should the planted check gain a set built to do that on purpose (or rank the existing sets together), so that the weightings are compared on harm as well as relief? It bears on question 1 and could be built with the two-module world of option 1 (b).
+context: Section 3.1: on seed 8 at kappa 4, class 0's potency-varied compound (factor 3.4) "drives its own module by -9.8 logits and also drives module 1, which shares a node with module 0, by +8.4 ... In the planted truth the compound makes a class-0 patient worse (relief -0.113, ranked last of eight) ... No reading gets the sign." (lines 414-421). "This is one class of 160 and no claim about frequency follows; it is a kind of error the matched dose could not show, and it does not need a two-module world to appear." (lines 427-428).
+record_recommendation:
+options:
+- a set "built to do that on purpose"
+- "rank the existing sets together"
+- no addition (implied by the yes-or-no form)
+blocks: Not stated as a block; "It bears on question 1 and could be built with the two-module world of option 1 (b)." (line 718). "None gates the rebuild." (line 692).
+blocks_v5_rebuild: no
+superseded_or_answered:
+@@ENTRY
+id: pl.q6
+record: planted_treatment_differentiation_reading_2026-12-08
+label: question 6
+location: planted_treatment_differentiation_reading_2026-12-08.md, section 8, lines 719-729
+question_verbatim: 6. **The grown arm's sign misses.** Test 1 now says where the grown arm loses worst: in 9 of 160 classes over seeds 0 to 9 it calls the class's own reliever a worsening, and in 18 it ranks it fifth or worse. The sign-blind derivation closes 0.34 of the 0.93 (kappa 1) and 0.17 of the 0.81 (kappa 4; 0.175 of 0.8125) by which the grown arm's mean own rank falls short of the true modules', 36% and 22% (of the 0.39 and 0.29 by which it falls short of the module-free reading, the same 0.34 and 0.17), the net gain all in those 18 classes; of the other 24 misses it ranks the own compound first in 3, leaves 20 where they were and worsens 1. That the cause is the grown modules' member signs is an inference. Tests 2 and 3 will run on grown modules. (a) Have the signs of the grown modules looked at before tests 2 and 3 are read (a probe of which grown modules carry a reliever's sources with the wrong relative sign, then a reading; it belongs with the growth check of 9.161). (b) Leave it and record it as a known limit of the grown arm.
+context: Section 1.1 point 4: "So the grown arm's worst misses, about one class in nine, are sign misses in this sense: reading the sign turns the own compound's relief to zero or below. Most of its misses are not of that kind." (lines 153-154); "No probe of the grown modules' member signs was run; question 6 (a) proposes it." (lines 156-157). Section 7: "whether the grown modules' member signs are the cause has not been probed (question 6)" (lines 669-670).
+record_recommendation:
+options:
+- (a) "Have the signs of the grown modules looked at before tests 2 and 3 are read (a probe of which grown modules carry a reliever's sources with the wrong relative sign, then a reading; it belongs with the growth check of 9.161)."
+- (b) "Leave it and record it as a known limit of the grown arm."
+blocks: Under (a), the reading of tests 2 and 3 waits on the probe ("before tests 2 and 3 are read", line 726); it "belongs with the growth check of 9.161" (line 728). "None gates the rebuild." (line 692).
+blocks_v5_rebuild: no
+superseded_or_answered: Reworded twice, not answered; the text above is the final form. The first form said "the sign-blind reading recovers most of the gap" (quoted in the check, lines 73-75, 86-87); the check's B2 had it restated with the share and its reference (record section 10 item 2, lines 768-772). Recheck round 1 minors 1 and 2 (recheck lines 88-93) changed "the other 24 misses ... it does not mend" to the 3 / 20 / 1 counts and "0.18 of 0.81" to "0.17 ... (0.175 of 0.8125)" (record section 10 round 2 items 2 and 3, lines 818-824). Record line 829: "question 4 (ii) and question 6 changed in their figures only."
+@@ENTRY
+id: pl.persuades
+record: planted_treatment_differentiation_reading_2026-12-08
+label: unlabelled
+location: planted_treatment_differentiation_reading_2026-12-08.md, section 10 "Round 2", item 1, lines 816-817; raised by planted_treatment_differentiation_reading_2026-12-08.recheck.md round 1 finding N1, lines 83-84, and repeated in round 2 section 4, lines 185-186
+question_verbatim: Whether that still persuades is the owner's to judge.
+context: "What 'does not license' point 1 now rests on: no first-choice difference is separable in either direction over seeds 0 to 9 or 0 to 14, and the comparator cannot see dose." (record lines 815-816). Section 1.3: "So on the first choice neither reading is shown to be the better, and which is 'better' overall depends on whether a last place or a first choice is counted, and at which dose." (lines 304-305). The recheck's forms: "Whether the argument then still persuades is the owner's to judge; the record should not rest it on a uniformity the numbers do not have." (recheck lines 83-84); "Whether that argument persuades is the owner's to judge, as round 1 said." (recheck lines 185-186).
+record_recommendation: Section 1.3, "What it does not license", point 1: "Module-free is better than grown" is not licensed (line 293); "What can be said: on the mean own rank the module-free reading is ahead of this growth arm in these worlds." (lines 309-310).
+options:
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Final form is the record's line 816-817, written by the second fix pass in answer to the recheck's N1 (recheck lines 46-84); recheck round 2 (verdict "sound", line 132) leaves it with the owner (lines 185-186). Not answered.
+@@ENTRY
+id: pl.seeds
+record: planted_treatment_differentiation_reading_2026-12-08
+label: unlabelled
+location: planted_treatment_differentiation_reading_2026-12-08.check.md, section 2, finding B1, lines 68-69
+question_verbatim: Whether the fresh seeds go into the record is the session's and the owner's; I report them because they bear on the sentence.
+context: "Fresh seeds, run by this check (seeds 10 to 14, the unchanged script, commit `2961b5a5`, 8 December 2026, 65 s; neither the build nor the 5 December probe saw them): grown 2.15 / 1.43, module-free 1.55 / 1.40 at the matched dose" (check lines 57-58); over seeds 0 to 14 the matched-dose difference is separable at kappa 1 (check lines 59-62).
+record_recommendation:
+options:
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Acted on by the session's fix pass, not ruled by the owner: the fix pass reran seeds 10 to 14 itself and added them as the record's fourth source (record lines 30-33; section 10 item 7, lines 780-781; progress log lines 141-142). Nothing in the record says the owner was asked.
+@@ENTRY
+id: lv.q1
+record: label_view_audit_9165_2026-12-07
+label: question 1
+location: label_view_audit_9165_2026-12-07.md, section 7 "For the owner: questions and options", lines 636-647; announced in section 0.1, line 53
+question_verbatim: 1. **Row 9.165 says "none" and list 1 holds 14 entries the repository links to real-label scores or diagnostics** (two of them, 12 and 13, are history: removed, or registered and never applied). Options, as the passes see them: (a) the closure stands as written, the entries of list 1 not being what "such choices" meant (for instance because every run behind them is on the slice or an early table, on a graph before v4, and retired as evidence under 9.82 and 9.103); (b) the closure stands and the row gains a pointer to this record, so that a reader of "none" can see what was looked at; (c) the owner names particular entries to look at again. The entries that are settings of the tested model or its training and are still in force by the audit's reading are 3, 4 and 5 (the noisy-OR learning rates, the gate learning rate, the leak start) and 6 (the early-stopping validation set, which 9.165 (3) already reopens); entry 14 (50 swaps per edge) bears on H2's null.
+context: Row 9.165 point (6): "which choices already made with the training side's labels in view stand, since under cross-validation six of every seven scored rows were visible to them" (lines 42-43), now "(**closed 7 December 2026: none**; the owner: "i didn't think there were any such choices", and "for point (6) just close as none")" (lines 45-47). "So the decision log now records the point as closed with "none", and this record, in list 1 (section 2), shows choices that the repository links in its own words to real-label scores or to diagnostics of real-label training. The two texts sit side by side. Which of them the owner means is the owner's to say (section 7, question 1)" (lines 51-53). "Nothing in this section is a ruling or a recommendation to reopen anything." (line 628).
+record_recommendation:
+options:
+- (a) "the closure stands as written, the entries of list 1 not being what "such choices" meant (for instance because every run behind them is on the slice or an early table, on a graph before v4, and retired as evidence under 9.82 and 9.103)"
+- (b) "the closure stands and the row gains a pointer to this record, so that a reader of "none" can see what was looked at"
+- (c) "the owner names particular entries to look at again" (the record names entries 3, 4, 5 and 6 as settings still in force by the audit's reading, and 14 as bearing on H2's null)
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered. Point (6) was closed as "none" on 7 December 2026 (commit e52b25a8) before the record was written; the record puts the question against that closure and does not reopen it (lines 8-9). Section 7's note of 8 December 2026 (lines 631-634) and section 8 (lines 678-683, 699-700): no ruling on it at 5a6cd996. The check restates option (b) as the owner's ("Whether the row gains a pointer to this record (its option (b)) is the owner's to say.", check lines 127-129); the recheck calls question 1 "the one that matters" (recheck lines 102-105).
+@@ENTRY
+id: lv.q2
+record: label_view_audit_9165_2026-12-07
+label: question 2
+location: label_view_audit_9165_2026-12-07.md, section 7, lines 648-650
+question_verbatim: 2. **Does "in view" cover label statistics as well as scores?** List 3 holds choices set from rates, counts and agreement with the labels, computed over every row of the table of the time, with no prediction involved. The row's wording ("with the training side's labels in view") could cover them or not.
+context: List 3: "Rates, counts and overlaps of the labels themselves. All were computed over every row of the table in force at the time unless the entry says otherwise, so under cross-validation every scored row contributed to them." (lines 405-406). Section 6: "The label review holds many curation choices made with the label tables open; list 3 therefore under-counts label-statistic choices in curation." (lines 586-587).
+record_recommendation:
+options:
+- it covers them ("could cover them")
+- it does not ("or not")
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; section 8, lines 699-700: "no question of section 7 ... is re-answered here, because none has been ruled."
+@@ENTRY
+id: lv.q3
+record: label_view_audit_9165_2026-12-07
+label: question 3
+location: label_view_audit_9165_2026-12-07.md, section 7, lines 651-652
+question_verbatim: 3. **Does it cover choices that make the test harder?** List 1 entries 1, 7, 9 and 10 remove leakage, add a stronger comparator or widen the interval.
+context: Section 6: "Items of list 1 differ in direction. Entries 1, 7, 9 and 10 make the test harder or the interval wider; entries 3, 4, 5 and 6 are settings of the tested model or its training; entry 2 keeps the architecture after a negative pilot; entry 14 strengthens the null of H2, which makes the real-minus-rewired difference larger. The record does not say whether the owner's "such choices" was meant to cover all of these kinds, and this pass does not decide it." (lines 597-600).
+record_recommendation:
+options:
+- yes
+- no
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered (section 8, lines 699-700).
+@@ENTRY
+id: lv.q4
+record: label_view_audit_9165_2026-12-07
+label: question 4
+location: label_view_audit_9165_2026-12-07.md, section 7, lines 653-656
+question_verbatim: 4. **Decision 9.104 (c) asks a neighbouring question** for one registered rule ("Whether a registered rule that cited a retired number needs the number remeasured before it is relied on"). Whether the answer there is meant to carry to the entries of list 1 is not stated anywhere the passes read; under "Related decisions are decided one by one" it would not carry by itself.
+context: Section 5: "Under the owner's rulings of 21 and 27 October 2026 the numbers are history; those rulings retire the numbers as evidence and say nothing about choices that had already been taken from them (9.104 (c) raises the same question for one registered rule ...)" (lines 531-534). Row 9.104 is unchanged at 5a6cd996 (line 633).
+record_recommendation:
+options:
+- the answer to 9.104 (c) carries to the entries of list 1
+- it does not carry (the record: "under 'Related decisions are decided one by one' it would not carry by itself")
+blocks: not stated (relates to decision 9.104 (c), which is open)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered (section 7 note, lines 631-634; section 8, lines 699-700).
+@@ENTRY
+id: lv.q5
+record: label_view_audit_9165_2026-12-07
+label: question 5
+location: label_view_audit_9165_2026-12-07.md, section 7, lines 657-659
+question_verbatim: 5. **The untraced items of section 6** (the v4 membership file, the status of 50 swaps, the review sentence about development models on the 20 October build) can each be settled by a further reading of the repository if the owner wants them settled; none needs an outside source.
+context: Section 6, "Not traced by either pass: how `held_out_perturbations_v4.csv` was drawn and what else read it; whether 50 swaps per edge is still the registered value; whether the free-fraction choice survives the later carrier design; what was decided from the Genebass measurement of row 9.73; rows 9.91 and 9.94; the finer constructs of 9.58 and 9.61." (lines 607-610). On the review sentence ("Development models were also run on the 20 October build (9.106) ..."): "Either the sentence is wrong or a run exists that the repository does not describe." (lines 578-582).
+record_recommendation:
+options:
+- settle each by a further reading of the repository
+- leave them untraced
+blocks: A further reading of the repository, "if the owner wants them settled" (lines 658-659).
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; section 8, lines 699-700: "no question of section 7 and no item under "Not traced by either pass" is re-answered here, because none has been ruled." (The page the check's D3 called untraced, docs/generated/special_population_carrier_signal.md, was traced by the fix pass, lines 611-624, but it is not one of the items this question names.)

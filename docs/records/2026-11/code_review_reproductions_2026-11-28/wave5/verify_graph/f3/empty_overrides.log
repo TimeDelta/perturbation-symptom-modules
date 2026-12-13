@@ -1,0 +1,12 @@
+{
+ "date": "2026-11-28",
+ "annotated_receptors": 253,
+ "signed_receptor_to_g_alpha_edges": {
+  "before_the_filter": 976,
+  "after_the_filter": 666,
+  "dropped": 310
+ },
+ "signed_edge_before_and_none_after": 10,
+ "no_signed_edge_before_the_filter": 59,
+ "keeps_a_signed_edge_after_the_filter": 184
+}

@@ -1,0 +1,3 @@
+# Progress log: bib.md (nax bibliography entries), 8 December 2026
+- Step 0: model is Fable 5.2 (claude-fable-5-2). Created output directory. Next: read the record's sections 11, 12, recheck, references.bib tail, test.
+- Step 1: read record sections 11, 12, 13, 'Corrections after the check', recheck (points 3.1-3.8), tests/test_bibliography_check.py (unique keys, unique DOI case-insensitive, a locator, DOI shape 10.dddd/non-space), references.bib tail and 8 December section headers. Section 11 holds eight drafted entries. Next: item37a final.md corrections bearing on the bib; commit 8ad304c; key/DOI clash check.

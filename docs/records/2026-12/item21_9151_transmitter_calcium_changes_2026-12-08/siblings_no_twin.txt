@@ -1,0 +1,53 @@
+MAR04696 (PR #1106): MAR08441: choline[m] + ubiquinone[m] -> betaine aldehyde[m] + ubiquinol[m] | CHDH
+MAR04697 (PR #1106): MAR08440: betaine aldehyde[m] + H2O[m] + NAD+[m] -> betaine[m] + 2 H+[m] + NADH[m] | ALDH7A1
+MAR04698 (PR #1106): MAR08440: betaine aldehyde[m] + H2O[m] + NAD+[m] -> betaine[m] + 2 H+[m] + NADH[m] | ALDH7A1
+MAR01806 (PR #1090): no surviving copy with the same main participants
+MAR03209 (PR #1090): no surviving copy with the same main participants
+MAR20024 (PR #1090;#1094): MAR20023: EPA[r] + H+[r] + NADPH[r] + O2[r] -> H2O[r] + NADP+[r] + 19-hydroxy-(5Z,8Z,11Z,14Z,17Z)-eicosapentaenoate[r] | CYP2E1
+MAR20028 (PR #1090;#1094): MAR20027: H+[r] + lauric acid[r] + NADPH[r] + O2[r] -> H2O[r] + NADP+[r] + 11-hydroxydodecanoate[r] | CYP2E1
+MAR20030 (PR #1090;#1094): MAR20029: H+[r] + myristic acid[r] + NADPH[r] + O2[r] -> H2O[r] + NADP+[r] + 13-hydroxytetradecanoate[r] | CYP2E1
+MAR00117 (PR #1106): no surviving copy with the same main participants
+MAR00118 (PR #1106): no surviving copy with the same main participants
+MAR01578 (PR #1106): no surviving copy with the same main participants
+MAR01597 (PR #1106): MAR08023: [protein]-L-lysine[c] <=> [protein]-L-lysine[e] | (none) ; MAR08024: [protein]-L-lysine[c] -> [protein]-L-lysine[n] | IPO4 ; MAR09389: [protein]-L-lysine[e] <=>  | (none)
+MAR01781 (PR #1106): no surviving copy with the same main participants
+MAR01783 (PR #1106): no surviving copy with the same main participants
+MAR01785 (PR #1106): MAR01762: cholesterol[m] + H+[m] + NADPH[m] + O2[m] -> 26-hydroxycholesterol[m] + H2O[m] + NADP+[m] | CYP27A1
+MAR01787 (PR #1106): no surviving copy with the same main participants
+MAR02184 (PR #1106): no surviving copy with the same main participants
+MAR02302 (PR #1106): no surviving copy with the same main participants
+MAR02881 (PR #1106): no surviving copy with the same main participants
+MAR02895 (PR #1106): no surviving copy with the same main participants
+MAR03259 (PR #1106): no surviving copy with the same main participants
+MAR08193 (PR #1106): MAR08370: N-acetylgalactosamine[l] -> N-acetylgalactosamine[c] | (none) ; MAR11322: N-acetylgalactosamine[c] -> N-acetylgalactosamine[e] | (none) ; MAR11347: N-acetylgalactosamine[e] <=>  | (none)
+MAR08194 (PR #1106): no surviving copy with the same main participants
+MAR08195 (PR #1106): no surviving copy with the same main participants
+MAR08196 (PR #1106): no surviving copy with the same main participants
+MAR08197 (PR #1106): no surviving copy with the same main participants
+MAR08512 (PR #1106): MAR03859: D-lactate[m] + 2 ferricytochrome C[m] -> 2 ferrocytochrome C[m] + 2 H+[m] + pyruvate[m] | LDHD
+MAR10395 (PR #1106): no surviving copy with the same main participants
+MAR01518 (PR #1105): MAR09373: L-metanephrine[e] <=>  | (none) ; MAR10480: L-metanephrine[e] <=> L-metanephrine[c] | (none)
+MAR01857 (PR #1105): MAR01731: taurocholate[e] <=> taurocholate[c] | (none) ; MAR01732: taurocholate[x] <=> taurocholate[c] | (none) ; MAR01870: ATP[c] + H2O[c] + taurocholate[c] -> ADP[c] + H+[c] + Pi[c] + taurocholate[e] | ABCB11 or ABCC3 or ABCC4 or SLC51A or SLC51B or ABCC11
+MAR01861 (PR #1105): MAR01733: taurochenodeoxycholate[e] <=> taurochenodeoxycholate[c] | (none) ; MAR01734: taurochenodeoxycholate[x] <=> taurochenodeoxycholate[c] | (none) ; MAR01872: ATP[c] + H2O[c] + taurochenodeoxycholate[c] -> ADP[c] + H+[c] + Pi[c] + taurochenodeoxycholate[e] | ABCB11 or ABCC1 or ABCC3 or ABCC4 or SLC51A or SLC51B
+MAR03161 (PR #1105): no surviving copy with the same main participants
+MAR04840 (PR #1105): no surviving copy with the same main participants
+MAR08365 (PR #1105): MAR02222: acetone[m] <=> acetone[c] | (none) ; MAR08364: acetone[e] <=> acetone[c] | (none) ; MAR09243: acetone[e] <=>  | (none)
+MAR02290 (PR #1041): MAR01731: taurocholate[e] <=> taurocholate[c] | (none) ; MAR01732: taurocholate[x] <=> taurocholate[c] | (none) ; MAR01870: ATP[c] + H2O[c] + taurocholate[c] -> ADP[c] + H+[c] + Pi[c] + taurocholate[e] | ABCB11 or ABCC3 or ABCC4 or SLC51A or SLC51B or ABCC11
+MAR02298 (PR #1041): MAR01733: taurochenodeoxycholate[e] <=> taurochenodeoxycholate[c] | (none) ; MAR01734: taurochenodeoxycholate[x] <=> taurochenodeoxycholate[c] | (none) ; MAR01872: ATP[c] + H2O[c] + taurochenodeoxycholate[c] -> ADP[c] + H+[c] + Pi[c] + taurochenodeoxycholate[e] | ABCB11 or ABCC1 or ABCC3 or ABCC4 or SLC51A or SLC51B
+MAR08922 (PR #1041;#1105;#1106): MAR09373: L-metanephrine[e] <=>  | (none) ; MAR10480: L-metanephrine[e] <=> L-metanephrine[c] | (none)
+MAR02129 (PR #1121): MAR02130: calcidiol[m] + H+[m] + NADPH[m] + O2[m] -> 23s,25-dihydroxyvitamin D3[m] + H2O[m] + NADP+[m] | CYP24A1
+MAR02131 (PR #1121): MAR02132: 23s,25-dihydroxyvitamin D3[m] + H+[m] + NADPH[m] + O2[m] -> 23S,25,26-trihydroxyvitamin D3[m] + H2O[m] + NADP+[m] | CYP24A1
+MAR02133 (PR #1121): MAR02134: 23S,25,26-trihydroxyvitamin D3[m] + H+[m] + NADPH[m] + O2[m] -> 25-hydroxyvitamin D3-26,23-lactol[m] + 2 H2O[m] + NADP+[m] | CYP24A1
+MAR02135 (PR #1121): MAR02136: 25-hydroxyvitamin D3-26,23-lactol[m] + H+[m] + NADPH[m] + O2[m] -> 25-hydroxyvitamin D3-26,23-lactone[m] + 2 H2O[m] + NADP+[m] | CYP24A1
+MAR02137 (PR #1121): MAR02138: calcidiol[m] + H+[m] + NADPH[m] + O2[m] -> (24R)-24,25-dihydroxycalciol[m] + H2O[m] + NADP+[m] | CYP24A1
+MAR02139 (PR #1121): MAR02140: (24R)-24,25-dihydroxycalciol[m] + H+[m] + NADH[m] + O2[m] -> calcitetrol[m] + H2O[m] + NAD+[m] | CYP24A1 ; MAR08006: (24R)-24,25-dihydroxycalciol[m] + H+[m] + NADPH[m] + O2[m] -> calcitetrol[m] + H2O[m] + NADP+[m] | (none)
+MAR02142 (PR #1121): MAR02143: calcitetrol[m] + H+[m] + NADPH[m] + O2[m] -> 24-oxo-1alpha,25-dihydroxyvitamin D3[m] + 2 H2O[m] + NADP+[m] | CYP24A1
+MAR02144 (PR #1121): MAR02145: 24-oxo-1alpha,25-dihydroxyvitamin D3[m] + H+[m] + NADPH[m] + O2[m] -> 24-oxo-1alpha,23,25-trihydroxyvitamin D3[m] + H2O[m] + NADP+[m] | CYP24A1
+MAR08111 (PR #1028): MAR01922: DHAP[e] <=>  | (none) ; MAR04393: DHAP[c] <=> DHAP[x] | PXMP2 ; MAR09825: DHAP[e] <=> DHAP[c] | (none)
+MAR20022 (PR #1094): MAR20021: H+[r] + mead acid[r] + NADPH[r] + O2[r] -> H2O[r] + NADP+[r] + 19-hydroxy-(5Z,8Z,11Z)-eicosatrienoate[r] | CYP2E1
+MAR20026 (PR #1094): MAR20025: DHA[r] + H+[r] + NADPH[r] + O2[r] -> H2O[r] + NADP+[r] + 21-hydroxy-(4Z,7Z,10Z,13Z,16Z,19Z)-docosahexaenoate[r] | CYP2E1
+MAR20032 (PR #1094): MAR08034: H+[c] + NADPH[c] + O2[c] + PNP[c] -> 4-nitrocatechol[c] + H2O[c] + NADP+[c] | CYP2E1 or CYP3A4
+MAR08703 (PR #1044): no surviving copy with the same main participants
+MAR08706 (PR #1044): no surviving copy with the same main participants
+MAR08610 (PR #1081): MAR03833: 1-pyrroline-5-carboxylate[c] + 2 H+[c] + NADPH[c] -> NADP+[c] + proline[c] | PYCR3 or PYCR2 ; MAR03835: 1-pyrroline-5-carboxylate[c] + 2 H+[c] + NADH[c] -> NAD+[c] + proline[c] | PYCR3 or PYCR2 ; MAR03837: 1-pyrroline-5-carboxylate[m] + 2 H+[m] + NADH[m] -> NAD+[m] + proline[m] | PYCR2 or PYCR1
+MAR08514 (PR #1093): MAR04280: H+[m] + NADH[m] + pyruvate[m] <=> L-lactate[m] + NAD+[m] | LDHB or LDHAL6B ; MAR04281: H+[x] + NADH[x] + pyruvate[x] <=> L-lactate[x] + NAD+[x] | LDHB or LDHA ; MAR04388: H+[c] + NADH[c] + pyruvate[c] <=> L-lactate[c] + NAD+[c] | LDHB or LDHA or LDHC or LDHAL6A or LDHAL6B

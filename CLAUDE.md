@@ -53,6 +53,19 @@ against them before it is acted on.
   because this project IS the qualifying exam. i just need to make sure it doesn't go too far for me to be able to
   understand the project"). So work is not deferred until after the exam; the limit is that it does not go further
   than the owner can understand.
+- **No gene is chosen by analogy** (the owner, 8 December 2026: "no choosing genes by analogy", given for sheet No. 61,
+  and, asked whether it holds beyond No. 61, "general"; the reason: "the gene network is too chaotic to use that
+  poorly vetted of an analogy"). A gene is put on an edge or a reaction only where a source names it for that step; a
+  sibling isoform, a paralogue or another family member is not put in its place because a source names that one.
+  Where no source names a gene, the step takes no gene, or no edge, and says so: ADCY4 takes no G beta gamma edge
+  until a source names a dimer for AC4 (decision 9.97). The rows curated before the rule are swept for genes chosen
+  this way by a Fable pass, which does not hold the v5 rebuild (the owner: "yes, eventually but don't let this block
+  v5 rebuild").
+- **The owner's suggestions are read as specifying, not learning** (the owner, 9 December 2026: "for the future, i'm not
+  going to be suggesting learning that many extra things in an already data-sparse setting", after a session read their
+  proposal to specify aggregation operators by type as one to learn them). Where a suggestion can be read either way,
+  the session takes the reading that adds no learned parameter: the quantity is set by type or rule, or sourced. A
+  design of the session's own that adds learned parameters says so and states why.
 
 ## Code (21 October 2026)
 
@@ -93,8 +106,17 @@ against them before it is acted on.
 - **A licence is verified.** "No. You have to verify the license." When the provider's licence page cannot be
   read, read the terms where the provider also states them: the header of the data file, the provider's source
   repository, the data availability statement of the provider's paper. Quote the sentence and say where it was
-  read. When every such route is closed, name the licence as unverified, list the routes tried and give the address
-  for the owner to open.
+  read. For a published work, the licence entry Crossref's record holds for the version of record, or one whose
+  version is unspecified, once its start date has passed, verifies the work's licence alone, whatever licence it
+  names; the entry's licence address and start date and the Crossref record's address stand in place of the quoted
+  sentence (the owner, 8 December 2026: "Crossref field alone is enough"; asked whether for the Consensus route only
+  or for any source, "any source"; on the proposal that only the version-of-record entry counts and that a second
+  source already at hand is still recorded, "accept your suggestion"; and, shown the wording, "include unspecified
+  too"). An entry for text and data mining does not verify it, and a work whose record holds neither kind of entry
+  is verified by the routes above. A second source already at hand (the publisher's page, a PubMed Central licence
+  statement, the article's PDF) is recorded beside the entry, and a disagreement between them is recorded, not
+  settled silently. When every such route is closed, name the licence as unverified, list the routes tried and give
+  the address for the owner to open.
 - **Manual curation takes more than one source where possible** (the owner, 8 November 2026: "Can you please make
   sure to get multiple sources for the manual curation where possible?"). A value curated by hand (a label row, a drug
   target, an ATC code, a mechanism, an identifier) is checked against a second independent source even when the first
@@ -115,11 +137,19 @@ against them before it is acted on.
 - **A provider's documented API is paced by the provider's stated rate, not by a robots crawl delay** (the owner, 23
   November 2026: "General rule is fine", on the proposal that for a provider's documented API the provider's stated
   rate governs a search, not a robots crawl delay, which is a directive to crawlers). A search keeps a margin under
-  that rate and backs off when the service answers 429 or 503; the first case is Europe PMC's REST service on
-  `www.ebi.ac.uk`, run at one request a second, a tenth of the 10 a second its staff state (the owner: "1 a second
-  with backoff"; amendment item 38, `experiments/fetch_record_identifier_crosswalk.py`), with the host's crawl delay
-  of 10 seconds kept as the ceiling a backed-off pace slows to. Only the crawl delay gives way: a robots rule that
-  disallows a path, and a check that the visitor is human, stay refusals as the bullet above says.
+  that rate and backs off when the service answers 429, 500 or 503 (500 since 6 December 2026, decision 9.163); the
+  first case is Europe PMC's REST service on `www.ebi.ac.uk`, run at one request a second, a tenth of the 10 a second
+  its staff state (the owner: "1 a second with backoff"; amendment item 38,
+  `experiments/fetch_record_identifier_crosswalk.py`), with the host's crawl delay of 10 seconds kept as the ceiling a
+  backed-off pace slows to. Only the crawl delay gives way: a robots rule that disallows a path, and a check that the
+  visitor is human, stay refusals as the bullet above says.
+- **429, 503 and 500 are not refusals; the request is retried** (the owner, 17 November 2026: "429 and 503 status
+  codes should not count as refusals"; 18 November 2026: "i already ruled on the 429/503 error codes. they don't count
+  as blocks so retry them"; 6 December 2026: "retrying 503 also counts for 500"). Such an answer says the service is
+  busy or failed, not that it closed itself to this reader, so the same address on the same host is requested again
+  after a wait, never through a cache, a mirror or another host. A page that carries a check that the visitor is
+  human stays a refusal at any status. A request that times out is treated the same way in
+  `experiments/read_public_page.py`, on the item 37 rulings draft (section 13).
 - **Three hosts are exceptions to the robots rule, each on its own ruling.** The third is `pubchem.ncbi.nlm.nih.gov`,
   **for its measured pKa records only** (the owner, 19 November 2026, answering "yes" to extending the exception to
   them). PubChem's programmatic service refused `experiments/read_public_page.py` on 18 and 19 November 2026 during
@@ -155,6 +185,19 @@ against them before it is acted on.
   rule and `experiments/read_public_page.py`, and a check that the visitor is human or a login stays a refusal. The
   first case is the Siletti et al. 2023 cluster aggregate: the authors' README links it at a Dropbox address under
   `/scl/`, which Dropbox's robots file disallows for every reader (read 26 October 2026).
+- **The rebuild's trial and Reactome fetchers go past their hosts' robots rules** (the owner, 6 December 2026: "1 go
+  ahead", answering whether a session may register and start `scripts/rebuild_v5_job.sh` once the held branches have
+  landed, a question put with the note that starting the job also answers the two robots questions its stages raise).
+  ClinicalTrials.gov's robots file reads "User-agent: *" then "Disallow: /api/" (read 22 October 2026), and
+  `experiments/fetch_clinicaltrials_adverse_events.py` and `experiments/fetch_clinicaltrials_outcomes.py` query
+  `clinicaltrials.gov/api/v2/studies` (decision 9.92). reactome.org's robots file admits "User-agent: *" and disallows
+  every path for ClaudeBot, anthropic-ai and Claude-Web (read 7 November 2026), and
+  `experiments/fetch_reactome_pathways.py` fetches the SBML exports under `reactome.org/ContentService/exporter/sbml/`
+  and the release number at `/ContentService/data/database/version` (decision 9.111). The exception covers those three
+  scripts' requests to those paths and nothing else: pages of either site are read with
+  `experiments/read_public_page.py` under the robots rule, so its refusals of reactome.org's
+  `/ContentService/data/query/` pages on 7 November 2026 stand, and a check that the visitor is human or a login stays
+  a refusal.
 - **GtoPdb is read with the owner's API key, and its website login stays a refusal** (the owner, 28 October 2026).
   GtoPdb now puts its target pages behind a website login, which answer 302 to `/login.jsp`, and its REST API behind
   an API key: "To use an API Key we recommend passing the key in a request header", `GTP-API-Key`
@@ -201,8 +244,8 @@ against them before it is acted on.
 - **Papers are added to `docs/references.bib`, not to Zotero** (the owner, 27 October 2026: "just add papers to the
   repository's references.bib file instead of zotero from now on"). An entry follows the convention of commit
   `8ad304c`: every field read from the paper's PubMed record and confirmed against Europe PMC, with a `note` that says
-  what is held (the abstract only, or the full text and where it was read). Building an entry is research and is
-  done on Fable ("Models").
+  what is held (the abstract only, or the full text and where it was read). Building an entry runs on Opus
+  ("Models"; it was done on Fable until 8 December 2026).
   **A work PubMed does not hold** (a classic statistics paper, a proceedings chapter, a journal outside MEDLINE) takes
   its fields from Crossref, confirmed against OpenAlex, and its `note` names those two indexes (the owner, 24 November
   2026, "Item 15: yes to all", on that proposal from the Fable verification of item 15's literature pass).
@@ -213,6 +256,14 @@ against them before it is acted on.
   2026, "Item 15: yes to all", answering whether it counts as one after NCBI's E-utilities refused
   `experiments/read_public_page.py` by its robots file). The reader's other limits hold, and what is read is saved
   and cited as any full text is.
+- **The Consensus connector's full-text tool is a permitted route to a paper whose publisher's site refused the reader
+  only where the article's own licence is an open one that lets any host serve it** (the owner, 8 December 2026:
+  "accept all recommendations except 61", on Fable's answer to sheet No. 65, option (b); asked whether option (b) is
+  read by the copy's origin or by the article's licence: "licence"; decision 9.97). The licence is verified as "A
+  licence is verified" asks, not taken on the tool's word. A quotation taken from a Consensus text says so and is
+  checked against a second rendering where one exists (the abstract, a PubMed Central copy, the owner's PDF), since
+  the tool's texts are not the version of record. The reader's other limits hold, and what is read is saved and cited
+  as any full text is.
 
 The table of licences is `docs/data_sources.md`. The quotes and where each was read are in
 `docs/label_source_review.md`, section 11.
@@ -222,14 +273,34 @@ The table of licences is `docs/data_sources.md`. The quotes and where each was r
 - **Research is done on Fable.** The handoff of 24 October 2026 carried the rule "Fable only. If the session is on
   any other model, or falls back to one, stop and take no action."; the owner narrowed it on 25 October 2026: "That
   fable only rule is supposed to be for research", and asked for it here ("Sure. Put it in the Claude md").
-- **What counts as research.** Finding and reading sources, verifying a licence, appraising literature, and turning
-  what a source says into a claim, a decision entry or a curated edge. Engineering may run on any model: environment
-  setup, builds, tests, pins, graph and data-layer code, and running a measurement script. Interpreting a measurement
-  for a decision is research. (This line was proposed by the session of 25 October 2026 with the question "Tell me if
-  the line belongs elsewhere"; the owner's reply was the request above.)
+- **What counts as research.** Finding and reading sources, appraising literature, and turning what a source says
+  into a claim, a decision entry or a curated edge (verifying a licence was on this list until 8 December 2026).
+  Engineering may run on any model: environment setup, builds, tests, pins, graph and data-layer code, and running a
+  measurement script. Interpreting a measurement for a decision is research. (This line was proposed by the session
+  of 25 October 2026 with the question "Tell me if the line belongs elsewhere"; the owner's reply was the request
+  above.)
+- **Verifying a licence runs on Opus** (the owner, 8 December 2026: "change license verification in general to
+  opus", for the reason "i want to reduce my unnecessary fable usage"). Reading a provider's licence page or terms,
+  a Crossref licence entry or a PubMed Central licence statement, quoting it, and writing the licence cell, row or
+  note is done by the session or a pass on Opus, not sent to Fable; "A licence is verified" says how. A Fable pass
+  that meets a licence while reading a source for its content may record what it reads. Licences verified on Fable
+  before this keep their records as written.
+- **Four mechanical steps run on Opus, not on Fable** (the owner, 8 December 2026: "1-4 non-fable-work suggestions
+  accepted", on the session's list of steps that may not need Fable, given after "i want to reduce my unnecessary fable
+  usage"): (1) building a `docs/references.bib` entry, its fields copied from the record "Papers are added to
+  `docs/references.bib`" names and confirmed against the second index it names, by a script that compares them where one
+  can, while the note's account of what was read comes from the pass that read the work; (2) checking that a quotation
+  is word for word in the saved source it is cited from, or in a second rendering of that source as the Consensus line
+  asks (asked whether checking a Consensus quotation against a second rendering moves too: "1 yes"), while whether it
+  supports what it is cited for stays on Fable; (3) the mechanical part of a check or recheck round after a Fable pass
+  (that each cited work exists, each quotation is in its source and each line, section or page reference points where it
+  says), while the critique of substance stays on Fable; (4) compiling a question sheet for the owner from the records
+  the passes filed.
 - **Commits are not research.** The owner, 27 October 2026: "let's remove the requirement of fable doing the full
   commit. downgrade it to opus or better". A commit of code, data-layer changes, documents or decision entries may be
   made on Opus or better. Research steps behind a commit stay on Fable under the rules here.
+- **Commit messages are not written on Fable** (the owner, 8 December 2026: "don't use fable for commit messages any
+  more"). A pass on Fable returns its findings; the session writes the commit message, `Amends:` trailers included.
 - **A session on another model** hands each research step to a subagent started on Fable (the Agent tool's `model`
   set to `fable`), or leaves that step undone and says so. A research step whose model falls back from Fable is
   stopped and reported, not finished on the fallback model.
@@ -318,6 +389,21 @@ a session starts works this way, and its brief says so:
   overlapping, an arrow through a name) is fixed and published when it is found, and the reply says what was fixed.
   A line break that keeps every word is layout; rewording a label to make it fit is not. A change to what a diagram,
   passage or page says still goes in as a suggestion or waits for the owner.
+- **A text a landing makes untrue is corrected in the commit that lands it** (the owner, 7–8 December 2026). A
+  study-sheet diagram is always redrawn and re-stamped to the built or ruled fact — never flagged for the owner, never
+  left failing ("You always redraw and restamp"). A passage in a living document or a registration note is likewise
+  corrected directly to the built or ruled fact, with the reply naming what changed; it is shown to the owner before
+  the push **only when the correction is not clear-cut** ("only if it's unclear"). The correction states only the built
+  or registered fact. Any other change to what a diagram, passage or page *says* still goes in as a suggestion or waits
+  for the owner, as the layout bullet above says.
+- **A study-sheet line that lists something waiting on the owner is corrected in the turn that records the ruling
+  closing it** (the owner, 6 December 2026, to "May a session correct those lines, and in future correct a checklist
+  line in the turn that records the ruling closing it?": "yes, as long as that clearly follows from my intention,
+  which it does in this case"). It covers the Start-here checklist and the table of things only the owner can do.
+  The corrected line says what the recorded ruling says and no more, and the line is removed when nothing in it is
+  left open; `docs/study_sheet.md` is exported again in the same turn, as for any change to the doc. A correction
+  that would need the session to interpret the owner, rather than repeat a recorded ruling, waits for the owner as
+  before.
 - **A new decision id is the next one free on every branch, not only on the current one** (21 October 2026, after
   9.77 and 9.78 were given to different decisions on two open branches). Before taking an id, fetch and read the
   highest id any branch holds:
@@ -402,11 +488,14 @@ a session starts works this way, and its brief says so:
   after a `git pull --rebase`. When another session has pushed the same id first, the session pushing second
   renumbers its own, as the rule for branches merging second says.
 - **The old remote branches are left alone** (the owner, 25 October 2026: "just leave the branches alone. Just put a
-  note to ignore them in the future"). Every remote branch other than `main` predates direct pushing; on 25 October
+  note to ignore them in the future"). Every remote branch other than `main` on 25 October 2026 predated direct
+  pushing; on 25 October
   2026 all but `entmax-mixture-weighting` were checked to change nothing on `main` if merged, and that one held an
   entmax weighting of the cross-relation mixture that was not merged until its two commits were replayed onto `main`
   on 27 October 2026 (the branch itself is left as it is). Do not read them for current state, merge
-  them, rebase onto them or delete them; `main` is the state of the project.
+  them, rebase onto them or delete them; `main` is the state of the project. The `backup/2026-12-08/` branches are
+  copies of a session's local branches, pushed at the owner's request on 8 December 2026 so that work held for the
+  owner's answers is not lost with the container; they are not current state either.
 - **Parallel work** (an agent, a second session) is done in its own worktree on a local branch and lands by rebasing
   onto `origin/main` and pushing to `main`, under the same rules; it does not open a pull request.
 
@@ -430,3 +519,12 @@ a session starts works this way, and its brief says so:
 - **The owner's pronouns are they/them** ("Please use they/them pronouns for me"). Every living, record and draft
   document and every code comment was corrected on 16 October; `docs/preregistration_baseline_2026-10-15.md` is frozen
   by its hash and keeps the wording it had, which is read as they/them.
+
+## Wording in replies and briefs (5 December 2026)
+
+- **The word "drug" is not used in replies to the owner or in the briefs of passes and agents** (the owner, 5 December
+  2026: "Can you please add to the Claude.md not to use the word drug? I think it's tripping the safety filter
+  unnecessarily"). "Compound", "medication" or "treatment" is used instead, whichever is exact. Identifiers, file
+  names, code and committed documents keep the word, since renaming them would break references, and a brief that must
+  name such a file names it as it is. The classifier gives no reason when it stops a reply, so this is a precaution,
+  not a finding.

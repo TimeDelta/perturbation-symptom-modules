@@ -156,8 +156,10 @@ from mechanistic_pathway_learning.models.linear_response_encoder import (
     CLASS_WEIGHT_RULES,
     CONE_NORMALISATIONS,
     CROSS_RELATION_AGGREGATORS,
+    DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE,
     DEFAULT_FIXED_POINT_TOLERANCE,
     DEFAULT_MAX_PROPAGATION_STEPS,
+    DEFAULT_MAX_RELAXATION_STEPS,
     EDGE_SIGNS,
     INPUT_WEIGHT_FORMS,
     DEFAULT_MIXTURE_ENTMAX_EXPONENT,
@@ -165,6 +167,7 @@ from mechanistic_pathway_learning.models.linear_response_encoder import (
     MIXTURE_WEIGHTINGS,
     NORMALISATIONS,
     RELATION_GAINS,
+    SECONDARY_COUPLING_GAINS,
     LinearResponseEncoder,
     entmax_exponent_for_epoch,
 )
@@ -415,9 +418,13 @@ def recompute_reaction_expression(data, edges_before: np.ndarray, edges_after: n
     """--recompute-reaction-expression-on-rewired-graph: rewrite each reaction's gene rule onto its rewired catalysts,
     recompute the reaction_brain descriptor block and the reactions' cell-class weights from the rewritten rules, and
     recompute each protein complex's cell-class gate from its rewired members (graph/rewired_expression_features.py),
-    so a rewired run's node inputs follow its wiring (the user's decision of 8 October 2026, extended to the complex
+    so those inputs of a rewired run follow its wiring (the user's decision of 8 October 2026, extended to the complex
     gates by decision 4.2b on 13 October: "Rewire the complex gates for that control"). Gene and metabolite rows and
-    the intrinsic blocks stay as they are.
+    the intrinsic blocks stay as they are, and so do the reactions' structural brain-expression features
+    (ExperimentData.node_brain_expression and node_brain_expressed): since 12 December 2026 the base build and the
+    manganese and neuronal variants give each reaction of their finished tables the largest GTEx brain value over the
+    genes that catalyse it and brain_expressed when any of them carries it (decision 9.169), and a rewired run keeps
+    the real catalysts' value and flag. Whether this control recomputes them is open (decision 9.169).
 
     The flag keeps its name although it now reaches the complexes too, because experiments/
     evaluate_on_rewired_graph.py rebuilds a finished run from its recorded arguments and a rename would break that.
@@ -494,10 +501,22 @@ def tolerance_or_none(value: str) -> float | None:
     return tolerance
 
 
+# the registered settle tolerance differs by encoder since the owner's ruling of 7 December 2026: the linear-response
+# encoder uses DEFAULT_FIXED_POINT_TOLERANCE (1e-12, the root-finder's per-node rtol) and message passing keeps item 7's
+# registered 1e-3 (the relative change of the whole state). --fixed-point-tolerance defaults to this sentinel, which
+# resolve_registered_defaults fills with the chosen encoder's value; an explicit flag (a number or 'none') wins over it.
+MESSAGE_PASSING_FIXED_POINT_TOLERANCE = 1e-3
+FIXED_POINT_TOLERANCE_UNSET = object()
+
+
 def resolve_registered_defaults(arguments) -> None:
-    """Fill the arguments whose registered value depends on the rest of the run (left at None by the parser). Runs in
-    place and is idempotent, so a caller that builds a model without main() reaches the same model."""
+    """Fill the arguments whose registered value depends on the rest of the run (left at None, or the tolerance
+    sentinel, by the parser). Runs in place and is idempotent, so a caller that builds a model without main() reaches
+    the same model."""
     linear_response = getattr(arguments, "encoder", None) == "linear_response"
+    if getattr(arguments, "fixed_point_tolerance", None) is FIXED_POINT_TOLERANCE_UNSET:
+        # the linear-response encoder's ruled 1e-12, or message passing's registered 1e-3 (the owner, 7 December 2026)
+        arguments.fixed_point_tolerance = DEFAULT_FIXED_POINT_TOLERANCE if linear_response else MESSAGE_PASSING_FIXED_POINT_TOLERANCE
     if getattr(arguments, "descriptor_treatment", None) is None:
         masks = getattr(arguments, "node_descriptors", None) and getattr(arguments, "encoder", None) in ("message_passing", "linear_response")
         arguments.descriptor_treatment = "seed_masked" if masks else "plain"
@@ -514,6 +533,14 @@ def resolve_registered_defaults(arguments) -> None:
         # the linear-response encoder with the noisy-OR head, at 2; the message-passing encoder walks no such edge list
         # and the sigmoid head has no module supports, so both take 0, which leaves the rule off
         arguments.module_support_minimum_reach = 2 if linear_response and getattr(arguments, "head", None) == "noisy_or" else 0
+    if getattr(arguments, "secondary_coupling_gain", None) is None:
+        # decision 9.80, option (a), built on 7 December 2026 and on by default since 11 December 2026 (decision
+        # 9.172): unset resolves to "capped_by_primary" for the linear-response encoder and to "free" for any other
+        # encoder, which has no relation gains to cap; "free" turns the cap off. It is filled here rather than left at
+        # None so that a run's results.json records the setting it trained under, and a later change of this default
+        # cannot rebuild such a run under the other setting (the two settings have the same parameters, so its
+        # checkpoint would load without complaint)
+        arguments.secondary_coupling_gain = "capped_by_primary" if linear_response else "free"
     if getattr(arguments, "refit_on_validation", None) is None:
         not_implemented = getattr(arguments, "laboratory_label_weight", 0) > 0 or getattr(arguments, "time_split_cutoff", None) is not None
         arguments.refit_on_validation = not not_implemented
@@ -527,7 +554,12 @@ RESUME_CONTROL_ARGUMENTS = {"run_dir", "resume", "refit_on_validation", "max_epo
 ARGUMENTS_RECORDED_ONLY_WHEN_SET = {"start_at_weighted_optimum", "rewire_encodes", "equal_drug_shares", "normalise_drug_input", "drug_entry",
                                     "drug_mechanism_before_first_layer", "sequestration_carries", "permute_drug_targets", "placebo_negative_weight",
                                     "soft_prior_strength", "edge_prior_strength", "soft_prior_calibration_source_deviation_penalty",
-                                    "soft_prior_calibration_exclude_unlabelled_symptoms"}
+                                    "soft_prior_calibration_exclude_unlabelled_symptoms", "secondary_coupling_gain"}
+# and the value such a flag takes for the model before the flag existed, when that value is not falsy: left out of the
+# fingerprint as well, so a run under it keeps the fingerprint it had before the flag existed. For
+# secondary_coupling_gain that is "free", the default until 11 December 2026 (decision 9.172), when the default became
+# "capped_by_primary" for the linear-response encoder; a run under the new default is fingerprinted as changed
+RESOLVED_DEFAULTS_RECORDED_ONLY_WHEN_CHANGED = {"secondary_coupling_gain": "free"}
 # the settings of the soft prior mean nothing while its strength is 0, so they enter the fingerprint only when it is on
 SOFT_PRIOR_SETTINGS = {"soft_prior_tiers", "soft_prior_tempering", "soft_prior_count_cap", "soft_prior_record_grades", "soft_prior_reports", "permute_soft_priors",
                        "soft_prior_probability", "soft_prior_calibration_minimum_cases", "soft_prior_calibration_source_deviation_penalty",
@@ -654,6 +686,7 @@ def configuration_fingerprint(arguments, data, label_mask) -> dict:
     negative_evidence_on = edge_priors_on and bool(getattr(arguments, "edge_negative_evidence", None))
     fingerprint = {f"argument:{name}": str(value) for name, value in sorted(vars(arguments).items())
                    if name not in RESUME_CONTROL_ARGUMENTS and not (name in ARGUMENTS_RECORDED_ONLY_WHEN_SET and not value)
+                   and not (name in RESOLVED_DEFAULTS_RECORDED_ONLY_WHEN_CHANGED and value == RESOLVED_DEFAULTS_RECORDED_ONLY_WHEN_CHANGED[name])
                    and not (name in SOFT_PRIOR_SETTINGS and not soft_priors_on) and not (name in EDGE_PRIOR_SETTINGS and not edge_priors_on)
                    and not (name in CALIBRATION_SETTINGS and not (soft_priors_on and getattr(arguments, "soft_prior_probability", "tier") == "calibrated"))
                    and not ((name in LABEL_LIKELIHOOD_SETTINGS or name == "label_likelihood") and not positive_unlabelled)
@@ -731,6 +764,9 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
     resolve_registered_defaults(arguments)
     if getattr(data, "edge_prior_gated", None) is not None and arguments.encoder not in EDGE_GATED_ENCODERS:
         raise ValueError(f"the edge priors gate the edges an encoder propagates along; the {arguments.encoder} encoder reads none (use one of {EDGE_GATED_ENCODERS})")
+    if arguments.encoder != "linear_response" and arguments.secondary_coupling_gain != "free":
+        raise ValueError(f"--secondary-coupling-gain {arguments.secondary_coupling_gain} is defined for the linear-response encoder only "
+                         f"(the {arguments.encoder} encoder has no relation gains to cap)")
     if arguments.encoder == "none":
         encoder = ZeroFieldEncoder(len(data.node_ids), arguments.node_state_dim).to(device)
     elif arguments.encoder == "local_descriptors":
@@ -757,7 +793,10 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
                                                               if arguments.reversible_reactions and data.is_reversible_reaction is not None else None),
                                         num_propagation_steps=arguments.propagation_steps,
                                         fixed_point_tolerance=arguments.fixed_point_tolerance,
+                                        fixed_point_absolute_tolerance=arguments.fixed_point_absolute_tolerance,
                                         max_propagation_steps=arguments.max_propagation_steps,
+                                        max_relaxation_steps=arguments.max_relaxation_steps,
+                                        solve_dtype=None if arguments.solve_dtype == "parameters" else getattr(torch, arguments.solve_dtype),
                                 class_weight_rule=arguments.class_weight_rule, input_weights=arguments.input_weights,
                                         **(compartment_ph_encoder_inputs(data) if arguments.compartment_ph else {}),
                                         **(calcium_store_encoder_inputs(data) if arguments.calcium_stores else {}),
@@ -766,6 +805,7 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
                                         mixture_weighting=arguments.mixture_weighting, node_type_index=node_type_index,
                                         mixture_entmax_exponent=arguments.mixture_entmax_exponent,
                                         edge_signs=arguments.edge_signs, relation_gains=arguments.relation_gains,
+                                        secondary_coupling_gain=arguments.secondary_coupling_gain,
                                         cell_class_weights=cell_class_weights, channels_per_cell_class=arguments.channels_per_cell_class,
                                         extracellular_pool_nodes=pool_nodes, shared_pool_classes=shared_pool_classes,
                                         **descriptor_treatment_inputs(data, arguments),
@@ -795,7 +835,8 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
                  if arguments.cross_relation_aggregator == "softmax_mixture" and arguments.mixture_weighting == "entmax" else "")
               + f", {len(distinct_node_types)} node types ({', '.join(distinct_node_types)})"
               + {"all_positive": ", every edge sign +1", "permuted": ", edge signs permuted among edges"}.get(arguments.edge_signs, "")
-              + (", one gain shared by every relation" if arguments.relation_gains == "shared" else ""))
+              + (", one gain shared by every relation" if arguments.relation_gains == "shared" else "")
+              + (", the couples_secondary gain capped at the couples_primary gain" if encoder.capped_coupling_rows is not None else ""))
     elif getattr(arguments, "cell_class_weights", None):
         raise ValueError("--cell-class-weights is defined for the linear-response encoder only (other encoders read cell-class expression through --node-descriptors)")
     else:
@@ -1988,13 +2029,29 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--degree-offset", action="store_true",
                         help="give the head the standardised log degree of each perturbation: a degree-dependent leak (noisy-OR) or logit offset (sigmoid), so the field only has to explain what degree does not")
     parser.add_argument("--propagation-steps", type=int, default=8, help="linear-response encoder: steps of the shared transition (the reach in edges); ignored under --fixed-point-tolerance")
-    parser.add_argument("--fixed-point-tolerance", type=tolerance_or_none, default=DEFAULT_FIXED_POINT_TOLERANCE,
-                        help="run the propagation until the relative change of the state falls below this, in place of a fixed number of steps "
-                             "(amendment item 7 of 12 October 2026 registers 1e-3, the default). 'none' takes --propagation-steps rounds, which "
-                             "reproduces every run before that date")
+    parser.add_argument("--fixed-point-tolerance", type=tolerance_or_none, default=FIXED_POINT_TOLERANCE_UNSET,
+                        help="run the propagation to a fixed point, in place of a fixed number of steps (amendment item 7 of 12 October "
+                             "2026). Unset takes the chosen encoder's registered value (the owner, 7 December 2026): the linear-response "
+                             "encoder's 1e-12, or message passing's 1e-3. Linear-response encoder: the relative part of the root-finder's "
+                             "per-node settle test, every node within |change between rounds| <= this * |value| + "
+                             "--fixed-point-absolute-tolerance (decision 9.157). Message passing: the relative change of the whole state "
+                             "(kept at 1e-3). 'none' takes --propagation-steps rounds, which reproduces every run before 12 October 2026")
+    parser.add_argument("--fixed-point-absolute-tolerance", type=float, default=DEFAULT_FIXED_POINT_ABSOLUTE_TOLERANCE,
+                        help="linear-response encoder: the absolute part of the root-finder's per-node settle test, so a node whose settled "
+                             "value is zero can finish (decision 9.157 (a); 1e-12, the owner's ruling of 7 December 2026)")
     parser.add_argument("--max-propagation-steps", type=int, default=DEFAULT_MAX_PROPAGATION_STEPS,
-                        help="the cap on the rounds under --fixed-point-tolerance, so a graph that does not settle still terminates; a run that "
-                             "reaches it has not settled and the run record says so")
+                        help="the cap under --fixed-point-tolerance, so a graph that does not settle still terminates: the message-passing "
+                             "rounds, or the linear-response root-finder's evaluations of Anderson mixing; a run that reaches it has not "
+                             "settled and the run record says so")
+    parser.add_argument("--max-relaxation-steps", type=int, default=DEFAULT_MAX_RELAXATION_STEPS,
+                        help="linear-response encoder: the cap on the plain relaxation the root-finder falls back to for a perturbation "
+                             "Anderson mixing has not settled (decision 9.157)")
+    parser.add_argument("--solve-dtype", choices=["float64", "float32", "parameters"], default="float64",
+                        help="linear-response encoder: the number format the root-finder solves in, forward and backward, at least as "
+                             "fine as the parameters' format (a coarser one is refused); the response returns in the parameters' format. "
+                             "float64 is the default (the owner, 2 December 2026: \"(b) float64 and keep 1e-10\", so that a node whose "
+                             "exact value is zero settles below decision 9.158 (3)'s reach threshold); 'parameters' solves in the "
+                             "parameters' format, as every run before then did")
     parser.add_argument("--propagation-channels", type=int, default=4, help="linear-response encoder: channels propagated with their own gains (time scales), expanded linearly to --node-state-dim")
     parser.add_argument("--cofactor-relations", action=argparse.BooleanOptionalAction, default=None,
                         help="linear-response encoder: give carrier edges (cofactor_edges.py) relations of their own, so their coupling gets learned gains. "
@@ -2024,6 +2081,14 @@ def build_argument_parser() -> argparse.ArgumentParser:
                              "or the signs shuffled among edges with a fixed seed (the sign permutation)")
     parser.add_argument("--relation-gains", choices=RELATION_GAINS, default="per_relation",
                         help="linear-response encoder: a learned gain per relation, or one gain shared by every relation (the relation-typing ablation)")
+    parser.add_argument("--secondary-coupling-gain", choices=SECONDARY_COUPLING_GAINS, default=None,
+                        help="linear-response encoder: capped_by_primary makes the couples_secondary gain the couples_primary gain times sigmoid(theta) "
+                             "in each channel, so the secondary gain never exceeds the primary gain (each edge's in-degree share is unchanged), with no "
+                             "added parameter (decision 9.80, option (a), ruled 7 December 2026); under --relation-gains shared, which gives the two one "
+                             "gain, or on a graph without couples_secondary, it changes nothing. free learns the two apart, the model before decision "
+                             "9.80 (a). Unset resolves to capped_by_primary with the linear-response encoder (on by default since 11 December 2026, "
+                             "decision 9.172) and to free with any other encoder; free is left out of the run's fingerprint, which stays as it was "
+                             "before the flag existed. capped_by_primary is refused with any other encoder, which has no relation gains to cap")
     parser.add_argument("--cross-relation-aggregator", choices=CROSS_RELATION_AGGREGATORS, default="mean",
                         help="linear-response encoder: how the per-relation messages into a node combine; mean cancels exactly when a positive and a negative relation carry equal weight, softmax_mixture learns a weighting over order statistics instead")
     parser.add_argument("--mixture-weighting", choices=MIXTURE_WEIGHTINGS, default="sparsemax",
@@ -2035,7 +2100,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--mixture-entmax-anneal-epochs", type=int, default=0,
                         help="linear-response encoder, --mixture-weighting entmax: raise the exponent linearly to 2 (sparsemax) over this many epochs, so statistics keep a gradient "
                              "early and the kept model has sparsemax's exact zeros. Early stopping neither counts nor keeps an epoch before the anneal ends. 0 keeps the exponent fixed")
-    parser.add_argument("--propagation-damping", type=float, default=0.5, help="linear-response encoder: weight of the new state per step (sets the transient, not the fixed point)")
+    parser.add_argument("--propagation-damping", type=float, default=1.0, help="linear-response encoder: weight of the new state per step (sets the transient, not the fixed point); 1.0 is no damping, the owner's ruling of 7 December 2026 (0.5 before then)")
     parser.add_argument("--node-state-dim", type=int, default=32)
     parser.add_argument("--num-layers", type=int, default=3, help="message passing: layers; 3 on a graph that splits genes from proteins (registered)")
     parser.add_argument("--relation-parameterisation", choices=list(RELATION_PARAMETERISATIONS), default="shared_low_rank",
@@ -2986,12 +3051,21 @@ def main() -> None:
         "placebo_negative_weights": placebo_negative_weights_summary,
         "combined_perturbations": combined_perturbations_summary,
         "clamped_probabilities": clamped_probabilities,
+        # the linear-response encoder: its last call's map evaluations and settle flag, and its root-finder calls
+        # over the run and how many left a perturbation unsettled (decision 9.157)
         "propagation_steps_taken": getattr(encoder, "propagation_steps_taken", None),
+        "propagation_settled": getattr(encoder, "propagation_settled", None),
+        "propagation_calls": getattr(encoder, "propagation_calls", None),
+        "propagation_unsettled_calls": getattr(encoder, "propagation_unsettled_calls", None),
         "compartment_ph_sensitivity": getattr(encoder, "compartment_ph_sensitivity_report", None),
         "calcium_store_sensitivity": getattr(encoder, "calcium_store_sensitivity_report", None),
         "message_passing_rounds_taken": getattr(encoder, "rounds_taken", None),
-        "propagation_reached_the_cap": bool(getattr(encoder, "fixed_point_tolerance", None) is not None
-                                            and getattr(encoder, "propagation_steps_taken", 0) >= getattr(encoder, "max_propagation_steps", 0)),
+        # whether a cap stopped the propagation short of its fixed point: for the linear-response root-finder, any call
+        # of the run that left a perturbation unsettled; for message passing, its last call reaching the round cap
+        "propagation_reached_the_cap": bool(getattr(encoder, "propagation_unsettled_calls", 0))
+                                       if hasattr(encoder, "propagation_unsettled_calls")
+                                       else bool(getattr(encoder, "fixed_point_tolerance", None) is not None
+                                                 and getattr(encoder, "rounds_taken", 0) >= getattr(encoder, "max_message_passing_rounds", 0)),
         "laboratory_labels": laboratory_results,
         "lockbox": lockbox_summary, "rewiring": rewiring_summary, "refit": refit_summary,
         "soft_priors": None if soft_priors_summary is None else {**soft_priors_summary, "applied_in_fit": soft_priors_applied_in_fit, "applied_in_refit": soft_priors_applied_in_refit,

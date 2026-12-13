@@ -1,0 +1,83 @@
+docs/preregistration.md|3132|3133|saturation inside the fixed-point loop, soft (Michaelis-Menten or Hill)
+docs/preregistration.md|3133|3134|a floor at -1 for every node, activity not being able to fall below zero
+docs/preregistration.md|3134|3135|a sourced upward headroom per node wherever one can be sourced, by 37e
+docs/preregistration.md|3135|3136|a learned headroom per relation type as the fallback where no value is sourced, and none where no ceiling
+docs/preregistration.md|3137|3138|so the nine populations sourced as unbounded get no ceiling
+docs/preregistration.md|3139|3139|the 0.9 gain clamp removed
+docs/preregistration.md|3139|3139|the bottleneck and the pH ceiling inside the loop
+docs/preregistration.md|3141|3144|unclamped gains
+docs/preregistration.md|3090|3090|Headroom is (maximum - rest)/rest
+docs/preregistration.md|2184|2186|here nothing bounds it. That is the limit of the linear response everywhere
+docs/preregistration.md|2185|2185|nothing bounds it
+docs/preregistration.md|2196|2198|mass balance at a metabolite is a signed sum
+docs/preregistration.md|2196|2198|which is a numerical requirement
+docs/preregistration.md|2196|2197|cannot be justified as physiology
+docs/preregistration.md|2640|2640|the divisor is a numerical requirement for the contraction, not physiology
+docs/preregistration.md|2201|2202|exactly zero
+docs/preregistration.md|2216|2216|(5 - 1)/6
+docs/preregistration.md|2220|2223|a reaction consuming two molecules counts as one
+docs/preregistration.md|2220|2223|per-edge demand of item 20 stays unbuilt
+docs/preregistration.md|2166|2168|product_opposes
+docs/preregistration.md|2188|2191|a modifier edge
+docs/preregistration.md|2188|2191|Not built
+docs/preregistration.md|1339|1339|the update is bounded so that it is a contraction, without which the iteration has no fixed point
+docs/preregistration.md|4126|4127|In this build only, the 0.9 gain clamp and the normalisation divisor stay (9.157 (b)), because a linear map without them can have no stable state
+docs/preregistration.md|4123|4123|A fixed point of the encoder's round, h = P(sum_r gain_r S_r h + u), P being the extracellular pool's mean and the presence mask.
+docs/preregistration.md|4128|4128|The registered design is otherwise
+docs/preregistration.md|4129|4130|from the saturation commit on the solver does not assume uniqueness
+docs/preregistration.md|4143|4147|1e-12
+docs/preregistration.md|4147|4148|while the gain clamp stands one round contracts by at most q = 0.9
+docs/preregistration.md|4159|4160|This holds until the saturation commit
+docs/preregistration.md|4160|4160|holds until the saturation commit
+docs/preregistration.md|3167|3168|A learned parameter is clamped to whatever bound its own evidence supplies, and one with no bound of any kind stays fixed
+docs/preregistration.md|3168|3169|should probably apply to other param types too
+docs/preregistration.md|3167|3175|by a bounded transform rather than by projection
+docs/preregistration.md|3156|3156|R7 I'm just saying it's no longer needed so unregister it
+docs/preregistration.md|3161|3161|in the commit that puts saturation inside the loop
+docs/preregistration.md|3155|3162|R 7
+docs/preregistration.md|3061|3066|pores_and_clamped_pools
+docs/preregistration.md|3151|3152|the two-sided bound on `VM_c` in state units
+docs/preregistration.md|3151|3151|timescale
+docs/preregistration.md|3153|3154|Count 5
+docs/preregistration.md|3146|3146|symptoms show up for both steady states
+docs/preregistration.md|3070|3070|a sourcing limit and not a numerical choice
+docs/preregistration.md|3094|3095|Hill
+docs/preregistration.md|3102|3104|compute and sourcing
+docs/preregistration.md|2474|2474|Target occupancy is a model input
+docs/preregistration.md|2545|2546|occupancy is the magnitude
+docs/preregistration.md|2488|2488|C / (C + Kd)
+docs/preregistration.md|3206|3206|occupancy
+docs/preregistration.md|4004|4004|A drug perturbation is raised from 0 to its full exposure in levels evenly spaced in the input's own units
+docs/preregistration.md|4005|4006|The full exposure is the drug's therapeutic input under items 37h and 37k once they are built, and until then the input it enters with today
+docs/preregistration.md|4010|4011|the levels are k / N of the full exposure, k = 1..N
+docs/preregistration.md|4008|4009|lifelong and has no ramp: it is read at its full level alone, the steady state of 37f reached from rest
+docs/preregistration.md|4014|4016|Each symptom's prediction is its highest logit over the levels, taken hard
+docs/preregistration.md|4014|4016|labels not being dose-resolved
+docs/preregistration.md|3368|3369|dose
+docs/preregistration.md|4019|4022|The network is taken to settle quickly compared with how fast a drug's exposure changes
+docs/preregistration.md|4019|4022|It is weakest where the graph holds slow nodes, such as transcriptional and adaptive ones, whose timescales are not sourced
+docs/preregistration.md|4024|4026|the unclamped relaxation with saturation inside (37f (1) to (6)) runs from the previous level's state
+docs/preregistration.md|4026|4027|differentiates implicitly, with a matrix-free iterative solve, at the level where each symptom's maximum
+docs/preregistration.md|4029|4030|Stable means the relaxation settles on the state; that is stability under equal response rates, which is the criterion registered, and its dependence on unequal rates is disclosed
+docs/preregistration.md|4030|4032|kept and flagged as 37f's bifurcation flag
+docs/preregistration.md|4031|4032|kept and flagged
+docs/preregistration.md|4033|4033|at the centre of the oscillation
+docs/preregistration.md|4035|4035|The centre of a cycle is not a steady state
+docs/preregistration.md|4038|4043|continuous-time
+docs/preregistration.md|4040|4044|calls a state stable where every eigenvalue's real part is below one
+docs/preregistration.md|4040|4044|The session's reasoning from linear stability theory, not a source reading
+docs/preregistration.md|4045|4045|the branch from rest is read
+docs/preregistration.md|4045|4047|decision 9.138's search, deferred, becomes a robustness reading
+docs/preregistration.md|4050|4051|Left out is a state only another history reaches
+docs/preregistration.md|4050|4052|a registered limitation
+docs/preregistration.md|4048|4048|both steady states
+docs/preregistration.md|4052|4054|the noisy-OR across the stable ones
+docs/preregistration.md|3998|4002|This answers 37f's `[R 5]`
+docs/preregistration.md|3997|4001|round
+docs/preregistration.md|4061|4069|set by measured time
+docs/preregistration.md|1337|1338|equilibrium
+docs/preregistration.md|1341|1342|excitab
+docs/preregistration.md|3353|3356|fu
+docs/preregistration.md|3336|3337|healthy
+docs/preregistration.md|3375|3392|clears
+docs/preregistration.md|3355|3356|clearance

@@ -1,0 +1,49 @@
+commit bc91e55201c1680beaafdf8c75b7662b80aac384
+Author: Eduard Kerkhoven
+Date: Sat Sep 26 11:38:31 2026 +0200
+
+fix: one base id per metabolite, and correct cytochrome c and water MetaNetX ids (#1090)
+
+* fix: one base id per metabolite, and correct cytochrome c and water MetaNetX ids
+
+- 14 metabolites existed under two base ids in different compartments (same
+  name, structure and cross-references): biomass (MAM03971e -> MAM03970e) and
+  13 metabolites added in the MAM200xx range, e.g. 1,4-benzoquinone
+  (MAM20009c -> MAM20007c). Each second id is renamed to the first base id with
+  its own compartment and added to the deprecated metabolites.
+- Ferricytochrome c, ferrocytochrome c and cytochrome c all had MNXM5749, which
+  MetaNetX no longer has: now MNXM731952, MNXM731957 and MNXM731958, the
+  MetaNetX entries of their KEGG ids C00125, C00126 and C00524.
+- H2O gets MetaNetX's id WATER; annotationTest.py accepts it.
+
+* chore: update model QC results [skip ci]
+
+* fix: MetaNetX ids of glycogenin (apo) and hydrogen chloride
+
+* fix: merge 37 duplicate metabolites and the reactions they made identical
+
+* chore: update model QC results [skip ci]
+
+* chore: update model QC results [skip ci]
+
+* fix: MAR08607 is glutamine transaminase K, producing 2-oxoglutaramate (charge-imbalanced as glutamate)
+
+* revert: keep memoteSnapshot.py as on develop
+
+* ci: run model QC check groups as parallel jobs, all on GLPK
+
+Seven check groups (structural, annotation, MACAW, balance, model file,
+metabolic tasks, MEMOTE core subset) run as a matrix. A report job merges
+their result files and changed qc_status.tsv keys, commits once and posts
+the comment. The MEMOTE core subset now solves with GLPK, so model QC
+never uses a Gurobi licence session; the full suite keeps Gurobi.
+
+* chore: update model QC results [skip ci]
+
+* chore: update model QC results [skip ci]
+
+* chore: add gene essentiality test result [skip ci]
+
+---------
+
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>

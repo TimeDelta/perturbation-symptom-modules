@@ -1,0 +1,10 @@
+{
+ "address": "https://rest.kegg.jp/conv/chebi/cpd:C05443+cpd:C00379+cpd:C16525+cpd:C04230+cpd:C00698+cpd:C01595+cpd:C03196+cpd:C01087+cpd:C06340+cpd:C07599",
+ "read": true,
+ "requested_at": "2026-12-04T22:21:12Z",
+ "status_code": 200,
+ "content_type": "text/plain; charset=utf-8",
+ "bytes": 300,
+ "sha256": "9bfc9c6c2ed3f017c609da417a52df18cf0f8054ff053dac7ad517cdb15789e2",
+ "saved_as": "docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04/pages/9bfc9c6c2ed3f017.txt"
+}

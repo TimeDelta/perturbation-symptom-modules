@@ -79,7 +79,8 @@ SLICE_GATE_TIME_SCALES_LINEAR_RESPONSE = [argument for argument in SLICE_MODULE_
 # v4 and v5 tables are built, and the rebuild of decision 1.2 is still owed).
 # Message passing (a robustness model since 22 October 2026, decision 9.77) is at its registered form: amendment item 8
 # (one repeated layer, diagonal plus rank 2) is the --relation-parameterisation below, and it runs to a fixed point at
-# the trainer's default --fixed-point-tolerance (amendment item 7), so --num-layers 3 is read only when
+# the trainer's default --fixed-point-tolerance, which for message passing is 1e-3 (amendment item 7, kept by the owner's
+# ruling of 7 December 2026; the linear-response model below is at the ruled 1e-12), so --num-layers 3 is read only when
 # --fixed-point-tolerance none fixes the number of rounds.
 V4_SHARED_MODEL = ["--head", "noisy_or", "--field", "difference", "--pooling", "sum", "--group-by", "disease_cluster_and_targets",
                    "--label-grades", "A", "B", "--negative-weight", "0.2", "--placebo-negative-weight", "0.5",
@@ -91,7 +92,7 @@ V4_SHARED_MODEL = ["--head", "noisy_or", "--field", "difference", "--pooling", "
                    "--descriptor-treatment", "seed_masked"]
 V4_MESSAGE_PASSING_MODEL = [*V4_SHARED_MODEL, "--encoder", "message_passing", "--message-passing-edge-signs", "graph", "--num-layers", "3",
                             "--relation-parameterisation", "shared_low_rank", "--relation-factor-rank", "2"]
-V4_LINEAR_RESPONSE_MODEL = [*V4_SHARED_MODEL, "--encoder", "linear_response", "--fixed-point-tolerance", "0.001",
+V4_LINEAR_RESPONSE_MODEL = [*V4_SHARED_MODEL, "--encoder", "linear_response", "--fixed-point-tolerance", "1e-12",
                             "--normalisation", "forward_cone",
                             "--class-weight-rule", "limiting_step", "--input-weights", "positive", "--cofactor-relations",
                             "--extracellular-coupling", "--compartment-ph", "--reversible-reactions", "--channels-per-cell-class", "1",
@@ -266,7 +267,8 @@ CONFIGURATIONS: dict[str, list[str]] = {
     # the confirmatory family (docs/preregistration.md, specification of 8 October 2026): two encoders by two heads, every one
     # on graph_full_neuronal with the node descriptors (protein, metabolite and reaction properties, brain region and
     # cell-class expression) and the better_v1 selection of the expanded labels; the linear-response encoder also
-    # propagates once per cell class (the HPA classes, the dopaminergic class and all cells) with the extracellular
+    # propagates once per cell class (each class of the --cell-class-weights table, experiments/build_cell_class_weights.py,
+    # and all cells; when this comment was written, the HPA classes and the dopaminergic class) with the extracellular
     # metabolites shared between classes. Run with --group-by disease_cluster_and_targets --lockbox configs/lockbox_v1.json.
     "confirmatory_message_passing_noisy_or": ["--head", "noisy_or", "--field", "difference", "--pooling", "sum", *MESSAGE_PASSING_ENCODER,
                                               *FULL_GRAPH_ARGUMENTS, "--node-descriptors", FULL_GRAPH_NODE_PROPERTIES, *NOISY_OR_SETTINGS, *CONFIRMATORY_VALIDATION],

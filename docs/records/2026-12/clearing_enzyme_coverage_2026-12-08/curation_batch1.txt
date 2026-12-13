@@ -1,0 +1,167 @@
+# P5 curation, batch 1 (medications 1-97 of configs/drug_administration_routes_v4.csv), read by the pass on Fable, 8 Dec 2026.
+# Format: drug | gene | role | fraction or size stated | regex locating the label sentence in the extract ("-" = no label sentence) | other sources / note
+# role: main = the source calls it primary/major/main/principal/responsible; contributing = named among the enzymes, no rank;
+#       minor = "lesser extent"/"minor"; none = the source says not metabolised / excreted unchanged / not a CYP substrate.
+Lu | CYP2D6 | main | PM ~2x plasma concentration | CYP2D6 is the primary enzyme | ChEMBL (PMID 22496396); CPIC level A; FDA PGx page row (vortioxetine) missing from the committed table
+Lu | CYP3A4 | contributing |  | oxidation via cytochrome P450 isozymes | ChEMBL CYP3A4/CYP3A5 (PMID 22496396)
+Lu | CYP2C19 | contributing |  | oxidation via cytochrome P450 isozymes |
+Lu | CYP2C9 | contributing |  | oxidation via cytochrome P450 isozymes | ChEMBL (PMID 22496396)
+Lu | CYP2A6 | contributing |  | oxidation via cytochrome P450 isozymes | ChEMBL (PMID 22496396)
+Lu | CYP2C8 | contributing |  | oxidation via cytochrome P450 isozymes |
+Lu | CYP2B6 | contributing |  | oxidation via cytochrome P450 isozymes |
+Lumateperone | CYP3A4 | contributing | itraconazole raises AUC 3.8-fold | multiple enzymes, including |
+Lumateperone | CYP2C8 | contributing |  | multiple enzymes, including |
+Lumateperone | CYP1A2 | contributing |  | multiple enzymes, including |
+Lumateperone | UGT1A1 | contributing |  | multiple enzymes, including |
+Lumateperone | UGT1A4 | contributing |  | multiple enzymes, including |
+Lumateperone | UGT2B15 | contributing |  | multiple enzymes, including |
+Lumateperone | AKR1C1 | contributing |  | multiple enzymes, including |
+Lumateperone | AKR1B10 | contributing |  | multiple enzymes, including |
+Lumateperone | AKR1C4 | contributing |  | multiple enzymes, including |
+acamprosate | (none) | none | excreted unchanged | not metabolized by the liver |
+acetaminophen | CYP2E1 | contributing | principal P450 isoenzyme of the oxidative (minor) pathway | principal cytochrome P450 isoenzyme involved appears to be CYP2E1 | ChEMBL (PMID 23462933); label read is a combination product's
+acetaminophen | CYP1A2 | minor |  | principal cytochrome P450 isoenzyme involved appears to be CYP2E1 |
+acetaminophen | CYP3A4 | minor |  | principal cytochrome P450 isoenzyme involved appears to be CYP2E1 |
+acetaminophen | UGT1A6 | main | glucuronidation is a principal pathway; isoform from ChEMBL only | three principal separate pathways | ChEMBL (PMID 23462933) names UGT1A6 and UGT1A1; label names no isoform
+acetaminophen | UGT1A1 | contributing |  | three principal separate pathways | ChEMBL only for the isoform
+acetaminophen | SULT1A1 | main | sulfation is a principal pathway; isoform from ChEMBL only | three principal separate pathways | ChEMBL (PMID 23462933) names SULT1A1, SULT1A3, SULT1E1
+almotriptan | MAOA | main | ~27% of the dose | MAO-A is responsible |
+almotriptan | CYP3A4 | contributing | P450 oxidation ~12% of the dose (3A4 and 2D6 together) | MAO-A is responsible |
+almotriptan | CYP2D6 | contributing | P450 oxidation ~12% of the dose (3A4 and 2D6 together) | MAO-A is responsible |
+alprazolam | CYP3A4 | main |  | primarily by cytochrome P450 3A4 | ChEMBL (PMID 22159869); FDA examples table: 3A moderate sensitive substrate
+amantadine | (none) | none | primarily excreted unchanged in urine; N-acetylated metabolite 5-15% of dose, enzyme not named | primarily excreted unchanged |
+amifampridine | NAT2 | main |  | extensively metabolized by N-acetyltransferase 2 | FDA PGx row (kept); CPIC level B/C
+amisulpride | (none) | none | not metabolised by major CYPs | not metabolized by major cytochrome P450 |
+amitriptyline | CYP2D6 | contributing | label gives only the tricyclic class paragraph on P450 2D6 | Depending on the fraction of drug metabolized by P450 2D6 | CPIC level A (PMIDs 23486447, 27997040); FDA PGx row marked gives_an_edge False ("May alter systemic concentrations")
+amitriptyline | CYP2C19 | contributing |  | - | CPIC level A only (PMIDs 23486447, 27997040); label silent
+amoxapine | CYP2D6 | contributing | class paragraph only | Depending on the fraction of drug metabolized by P450 2D6 | CPIC level B/C; FDA PGx row marked False
+amphetamine | CYP2D6 | contributing | label: CYP2D6 inhibitors may increase exposure | CYP2D6 inhibitors may increase the exposure | CPIC level B/C; FDA PGx row marked False
+apomorphine | (none named) | none | sulfation and glucuronidation, isoforms not named; CYP minor; not COMT | cytochrome P450 enzymes play a minor role |
+aripiprazole | CYP2D6 | main |  | involving two P450 isozymes | FDA PGx row (kept); CPIC level B
+aripiprazole | CYP3A4 | main |  | involving two P450 isozymes |
+articaine | (plasma carboxyesterase, gene not named) | main | P450 metabolises ~5-10% | metabolized by plasma carboxyesterase |
+asenapine | UGT1A4 | main |  | direct glucuronidation by UGT1A4 and oxidative |
+asenapine | CYP1A2 | main |  | direct glucuronidation by UGT1A4 and oxidative |
+asenapine | CYP3A4 | minor |  | substrate for UGT1A4, CYP1A2 and to a lesser extent |
+asenapine | CYP2D6 | minor |  | substrate for UGT1A4, CYP1A2 and to a lesser extent |
+atogepant | CYP3A4 | main | itraconazole raises AUC 5.5-fold | primarily by CYP3A4 |
+atomoxetine | CYP2D6 | main |  | Atomoxetine is metabolized by CYP2D6 | FDA PGx row (kept); FDA examples table: 2D6 sensitive substrate; CPIC level A (PMID 30801677)
+benztropine | (label silent) | unknown |  | - | label names no enzyme
+brexpiprazole | CYP3A4 | main |  | metabolized primarily by CYP3A4 and CYP2D6 |
+brexpiprazole | CYP2D6 | main |  | metabolized primarily by CYP3A4 and CYP2D6 | FDA PGx row (kept); CPIC level B/C
+brivaracetam | CYP2C19 | contributing | hydroxylation is the secondary pathway (primary is amide hydrolysis, enzyme not named); PM raises level 42% | hydroxylation pathway is mediated primarily by CYP2C19 | FDA PGx row (kept); CPIC level B
+brivaracetam | CYP2C9 | minor |  | mainly by CYP2C9 |
+bromocriptine | CYP3A4 | main |  | Bromocriptine is a substrate of CYP3A4 |
+buprenorphine | CYP3A4 | main | N-dealkylation to norbuprenorphine | N-dealkylation pathway is mediated primarily by CYP3A4 | glucuronidation also; isoforms to be checked in the label
+bupropion | CYP2B6 | main |  | primarily metabolized to hydroxybupropion by CYP2B6 | FDA examples table: 2B6 sensitive substrate; FDA in-vitro marker reaction; CPIC level B/C (CYP2B6)
+buspirone | CYP3A4 | main |  | mediated by cytochrome P450 3A4 | FDA examples table: 3A sensitive substrate
+butorphanol | (label silent) | unknown |  | - |
+cabergoline | (none named) | none | CYP-mediated metabolism minimal; hydrolysis, enzyme not named | Cytochrome P-450 mediated metabolism appears to be minimal |
+caffeine | CYP1A2 | main |  | - | label read is a combination product's ("Caffeine is mainly metabolized by CYP1A2", set 1cab3106-1064-4b42-892b-39f405d9e02f); FDA examples table: 1A2 sensitive substrate; FDA index substrate
+cannabidiol | CYP2C19 | contributing |  | by CYP2C19 and CYP3A4 enzymes |
+cannabidiol | CYP3A4 | contributing |  | by CYP2C19 and CYP3A4 enzymes |
+cannabidiol | UGT1A7 | contributing |  | by CYP2C19 and CYP3A4 enzymes |
+cannabidiol | UGT1A9 | contributing |  | by CYP2C19 and CYP3A4 enzymes |
+cannabidiol | UGT2B7 | contributing |  | by CYP2C19 and CYP3A4 enzymes |
+carbamazepine | CYP3A4 | main |  | metabolized mainly by cytochrome P450 \(CYP\) 3A4 |
+carbamazepine | EPHX1 | contributing | hydrolyses the active 10,11-epoxide (label says "epoxide hydrolase"; gene is the pass's reading) | metabolized mainly by cytochrome P450 \(CYP\) 3A4 |
+cariprazine | CYP3A4 | main |  | extensively metabolized by CYP3A4 |
+cariprazine | CYP2D6 | minor |  | extensively metabolized by CYP3A4 |
+cenobamate | UGT2B7 | main |  | glucuronidation via UGT2B7 |
+cenobamate | UGT2B4 | minor |  | glucuronidation via UGT2B7 |
+cenobamate | CYP2E1 | contributing |  | glucuronidation via UGT2B7 |
+cenobamate | CYP2A6 | contributing |  | glucuronidation via UGT2B7 |
+cenobamate | CYP2B6 | contributing |  | glucuronidation via UGT2B7 |
+cenobamate | CYP2C19 | minor |  | glucuronidation via UGT2B7 |
+cenobamate | CYP3A4 | minor |  | glucuronidation via UGT2B7 |
+cevimeline | CYP2D6 | main |  | Isozymes CYP2D6 and CYP3A3/4 | FDA PGx row (kept); CPIC level B/C
+cevimeline | CYP3A4 | main | label writes "CYP3A3/4" | Isozymes CYP2D6 and CYP3A3/4 |
+chlordiazepoxide | (label silent) | unknown |  | - | label read is a combination product's
+chloroprocaine | BCHE | main | label says "pseudocholinesterase"; gene is the pass's reading | hydrolysis of the ester linkage by pseudocholinesterase |
+chlorpromazine | CYP2D6 | contributing |  | - | ChEMBL only (PMIDs 10901285, 8157044); label silent
+chlorpromazine | CYP1A2 | contributing |  | - | ChEMBL only (PMIDs 10901285, 8157044); label silent
+citalopram | CYP2C19 | main | PM: AUC +107% | CYP3A4 and CYP2C19 are the primary isozymes | FDA PGx row (kept); CPIC level A
+citalopram | CYP3A4 | main |  | CYP3A4 and CYP2C19 are the primary isozymes |
+clobazam | CYP3A4 | main | N-demethylation of the parent | primarily by CYP3A4 and to a lesser extent |
+clobazam | CYP2C19 | minor | minor for the parent; the main enzyme for the active metabolite N-desmethylclobazam | N-desmethylclobazam is extensively metabolized, mainly by CYP2C19 | FDA PGx row (kept) concerns the active metabolite; CPIC level B/C
+clobazam | CYP2B6 | minor |  | primarily by CYP3A4 and to a lesser extent |
+clomipramine | CYP2D6 | contributing | class paragraph only | Depending on the fraction of drug metabolized by P450 2D6 | CPIC level B (PMIDs 23486447, 27997040); FDA PGx row marked False
+clomipramine | CYP2C19 | contributing |  | - | CPIC level B only; label silent
+clonazepam | CYP3A4 | contributing | label: "CYP3A, may play an important role" | including CYP3A, may play an important role |
+clonidine | (label silent) | unknown |  | - |
+clozapine | CYP1A2 | main | label: "in particular CYP1A2, CYP2D6, and CYP3A4" | substrate for many cytochrome P450 isozymes, in particular CYP1A2, CYP2D6 | FDA examples table: 1A2 moderate sensitive substrate
+clozapine | CYP2D6 | contributing |  | substrate for many cytochrome P450 isozymes, in particular CYP1A2, CYP2D6 | FDA PGx row (kept); CPIC level B/C
+clozapine | CYP3A4 | contributing |  | substrate for many cytochrome P450 isozymes, in particular CYP1A2, CYP2D6 |
+cocaine | CES1 | main | to benzoylecgonine | by hepatic carboxylesterase-1 |
+cocaine | CES2 | main | to ecgonine methyl ester | hepatic carboxylesterase-2 |
+cocaine | BCHE | main | to ecgonine methyl ester | plasma butyrylcholinesterase |
+daridorexant | CYP3A4 | main | 89% | primarily metabolized by CYP3A4 \(89%\) |
+desipramine | CYP2D6 | main | class paragraph in the label | drug metabolizing isozyme cytochrome P450 2D6 | FDA examples table: 2D6 sensitive substrate; FDA index substrate; CPIC level B; FDA PGx row marked False
+desvenlafaxine | (UGT, isoforms not named) | main | conjugation | primarily metabolized by conjugation | CYP3A4 for the minor oxidative route to be checked in the label
+dexmedetomidine | CYP2A6 | main | aliphatic hydroxylation; direct N-glucuronidation is the other major pathway, isoform not named | mediated primarily by CYP2A6 |
+dexmedetomidine | CYP1A2 | minor |  | mediated primarily by CYP2A6 |
+dexmedetomidine | CYP2E1 | minor |  | mediated primarily by CYP2A6 |
+dexmedetomidine | CYP2D6 | minor |  | mediated primarily by CYP2A6 |
+dexmedetomidine | CYP2C19 | minor |  | mediated primarily by CYP2A6 |
+diazepam | CYP3A4 | main |  | N-demethylated by CYP3A4 and 2C19 |
+diazepam | CYP2C19 | main |  | N-demethylated by CYP3A4 and 2C19 | FDA examples table: 2C19 moderate sensitive substrate; CPIC level B/C; FDA PGx row marked False
+diflunisal | UGT2B7 | contributing |  | - | ChEMBL only (PMID 17200831, and an FDA label of 2007); label read is silent
+diphenhydramine | (label silent) | unknown |  | - |
+disulfiram | (label silent) | unknown |  | - |
+donepezil | CYP2D6 | main |  | metabolized by CYP450 isoenzymes 2D6 and 3A4 | CPIC level B/C; FDA PGx row marked False
+donepezil | CYP3A4 | main |  | metabolized by CYP450 isoenzymes 2D6 and 3A4 |
+droperidol | (label silent) | unknown |  | - |
+duloxetine | CYP1A2 | main |  | involving two P450 isozymes, CYP1A2 and CYP2D6 | FDA examples table: 1A2 sensitive substrate
+duloxetine | CYP2D6 | main |  | involving two P450 isozymes, CYP1A2 and CYP2D6 | CPIC level C (no recommendation)
+dyclonine | (label silent) | unknown |  | - |
+eletriptan | CYP3A4 | main |  | primarily metabolized by cytochrome P-450 enzyme CYP3A4 | FDA examples table: 3A sensitive substrate
+entacapone | (none named) | unknown | label describes isomerisation and glucuronidation; isoform not in the sentences read | - |
+eptinezumab | (none) | none | antibody; not metabolised by CYPs | not metabolized by cytochrome P450 enzymes |
+esketamine | CYP2B6 | main |  | CYP2B6 and CYP3A4 and to a lesser extent |
+esketamine | CYP3A4 | main |  | CYP2B6 and CYP3A4 and to a lesser extent |
+esketamine | CYP2C9 | minor |  | CYP2B6 and CYP3A4 and to a lesser extent |
+esketamine | CYP2C19 | minor |  | CYP2B6 and CYP3A4 and to a lesser extent |
+eslicarbazepine | (none named) | unknown | hydrolytic first-pass and glucuronidation; enzymes not named in the sentences read | - |
+estazolam | CYP3A4 | main | label says "CYP3A" | mediated by cytochrome P450 3A |
+ethosuximide | CYP3A4 | contributing |  | - | ChEMBL only "CYP3A" (PMIDs 12637244, 15931663); label silent
+ethosuximide | CYP2E1 | contributing |  | - | ChEMBL only (PMIDs 12637244, 15931663); label silent
+etomidate | (ester hydrolysis, enzyme not named) | unknown |  | resulting from hydrolysis of etomidate |
+felbamate | (label silent) | unknown |  | - |
+fenfluramine | CYP1A2 | main |  | primarily by CYP1A2, CYP2B6, and CYP2D6 |
+fenfluramine | CYP2B6 | main |  | primarily by CYP1A2, CYP2B6, and CYP2D6 |
+fenfluramine | CYP2D6 | main |  | primarily by CYP1A2, CYP2B6, and CYP2D6 |
+fenfluramine | CYP2C9 | minor |  | Other CYP enzymes involved to a minor extent |
+fenfluramine | CYP2C19 | minor |  | Other CYP enzymes involved to a minor extent |
+fenfluramine | CYP3A4 | minor |  | Other CYP enzymes involved to a minor extent |
+fentanyl | CYP3A4 | main |  | metabolized primarily via human cytochrome P450 3A4 |
+fluoxetine | CYP2D6 | main |  | Fluoxetine is primarily metabolized by CYP2D6 | CPIC level C (no recommendation)
+fluphenazine | (label silent) | unknown |  | - |
+flurazepam | (label silent) | unknown |  | - |
+fluvoxamine | CYP2D6 | contributing | "at least in part" | metabolized, at least in part, by CYP2D6 | FDA PGx row (kept); CPIC level B (PMIDs 25974703, 37032427)
+fosphenytoin | CYP2C9 | main | via phenytoin | cytochrome P450 enzyme CYP2C9 and to a lesser extent by CYP2C19 | FDA PGx row (kept); CPIC level A
+fosphenytoin | CYP2C19 | minor | via phenytoin | cytochrome P450 enzyme CYP2C9 and to a lesser extent by CYP2C19 |
+frovatriptan | CYP1A2 | main |  | cytochrome P450 1A2 appears to be the principal enzyme |
+gabapentin | (none) | none | renally excreted | primarily renally excreted |
+galantamine | CYP2D6 | main |  | CYP2D6 and CYP3A4 were the major enzymes | FDA PGx row (kept); CPIC level C
+galantamine | CYP3A4 | main |  | CYP2D6 and CYP3A4 were the major enzymes |
+ganaxolone | CYP3A4 | contributing | label "CYP3A4/5" | metabolized by CYP3A4/5, CYP2B6 |
+ganaxolone | CYP2B6 | contributing |  | metabolized by CYP3A4/5, CYP2B6 |
+ganaxolone | CYP2C19 | contributing |  | metabolized by CYP3A4/5, CYP2B6 |
+ganaxolone | CYP2D6 | contributing |  | metabolized by CYP3A4/5, CYP2B6 |
+ganaxolone | UGT1A3 | contributing |  | metabolized by CYP3A4/5, CYP2B6 |
+ganaxolone | UGT1A6 | contributing |  | metabolized by CYP3A4/5, CYP2B6 |
+ganaxolone | UGT1A9 | contributing |  | metabolized by CYP3A4/5, CYP2B6 |
+ganaxolone | UGT2B7 | contributing |  | metabolized by CYP3A4/5, CYP2B6 |
+ganaxolone | UGT2B15 | contributing |  | metabolized by CYP3A4/5, CYP2B6 |
+haloperidol | CYP3A4 | contributing |  | - | ChEMBL only (PMID 22028316); label read is silent
+haloperidol | CYP2D6 | contributing |  | - | ChEMBL (PMID 22028316); CPIC level B/C; label read is silent
+haloperidol | (UGT and carbonyl reductase, genes not named) | contributing |  | - | ChEMBL only (PMID 22028316)
+hydromorphone | (label silent in the sentences read) | unknown | glucuronidation; isoform to be checked | - |
+hydroxybutyrate | (none named) | unknown | not a CYP question in the label sentences read | - |
+hydroxyzine | (label silent) | unknown |  | - |
+iloperidone | CYP2D6 | main | hydroxylation | hydroxylation \(mediated by CYP2D6\) | FDA PGx row (kept); CPIC level B/C
+iloperidone | CYP3A4 | main | O-demethylation | hydroxylation \(mediated by CYP2D6\) |
+imipramine | CYP2D6 | contributing | class paragraph in the label | Depending on the fraction of drug metabolized by P450 2D6 | FDA examples table: 2D6 moderate sensitive substrate; CPIC level B; FDA PGx row marked False
+imipramine | CYP2C19 | contributing |  | - | CPIC level B only; label silent
+isocarboxazid | (label silent) | unknown |  | - |
+# Owed in batch 1 (no usable label in this round): agomelatine, alfentanil, aspirin (single-ingredient label), benperidol, betahistine, bromazepam, bupivacaine (single-ingredient label), deprenyl/selegiline (a label that names enzymes), dihydrocodeine, dihydroergotamine and ergotamine (the CYP3A4 boxed-warning sentence), dothiepin, doxepin (a label that names enzymes), ethotoin, flunitrazepam

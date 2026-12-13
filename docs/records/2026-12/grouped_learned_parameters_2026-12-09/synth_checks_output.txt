@@ -1,0 +1,84 @@
+
+====================================================================================================
+S1 the map's closed forms: f(-1,e) = -1; negative-sign factor 1 - f_e(x) = (1 + (1 - 2e) x)/(1 + (1 - e) x)
+====================================================================================================
+f(-1, e): [-1. -1. -1. -1. -1.]
+e 0.5: 1 - f at x 1, 3, 10 = [0.6667 0.4    0.1667]; closed form [0.6667 0.4    0.1667]; zero at x = 1/(2e - 1) = inf
+e 0.8: 1 - f at x 1, 3, 10 = [ 0.3333 -0.5    -1.6667]; closed form [ 0.3333 -0.5    -1.6667]; zero at x = 1/(2e - 1) = 1.6667
+e 0.95: 1 - f at x 1, 3, 10 = [ 0.0952 -1.4783 -5.3333]; closed form [ 0.0952 -1.4783 -5.3333]; zero at x = 1/(2e - 1) = 1.1111
+
+====================================================================================================
+S2 the same-pore table's count: 52 populations over 56 pore reactions; s single-pore populations need s + 2(52 - s) <= 56
+====================================================================================================
+smallest number of single-pore populations: 48; populations with two or more pores at most 4
+
+====================================================================================================
+S3 G1 (c): spread at x = -0.9 of four (g, e) pairs with g e = 0.5, F = (1 + f_e(x))^g
+====================================================================================================
+x +0.01: values [1.00498 1.00498 1.00499 1.00497]; spread 0.00002
+x -0.90: values [0.18182 0.26845 0.31623 0.09467]; spread 0.22155
+x +3.00: values [1.6     1.77302 2.      1.51479]; spread 0.48521
+
+====================================================================================================
+S4 identifiability fact 4: rank deficiency of log g_r + log e_G equals the components of the relation-group graph (own layouts)
+====================================================================================================
+deficiency == components in 300 of 300 random layouts
+
+====================================================================================================
+S5 ROUTES (refute R13): slopes pi_i e_i with pi from per-group logits (0, Delta); rank at rest of d(log slopes)/d(Delta, e_A, e_B)
+====================================================================================================
+node compositions [(2, 2)]: rank 2 of 3
+node compositions [(2, 2), (1, 3)]: rank 3 of 3
+node compositions [(2, 2), (4, 0), (0, 4)]: rank 3 of 3
+
+====================================================================================================
+S6 depth (refute R11): one group e on every edge, logistic head per module learned (slope, bias), gain known 0.5; chains s->a->b, module reads b only; seeds at a only (depth 1) or half at s, half at a (two depths); own design, 40 chains, 10 perturbations each
+====================================================================================================
+small    : SE(e) depth 1 30.12; two depths 4.542
+moderate : SE(e) depth 1 1.164; two depths 0.7284
+large    : SE(e) depth 1 0.2037; two depths 0.2504
+
+====================================================================================================
+S7 per-node gates (refute R15): depth 1, 100 edges, k 20 share e, the other 80 known (e 0.5); one logistic module reads sum_i gate_i t_i; n 10 perturbations per edge; gates fixed at 0.5 (head slope and bias learned) or learned one per node (head bias learned, slope fixed as the gauge, since a common gate scale and the slope are one parameter)
+====================================================================================================
+moderate : SE(e_G) gates fixed 0.5245; gates learned per node 2.461
+large    : SE(e_G) gates fixed 0.1154; gates learned per node 0.3897
+
+====================================================================================================
+S8 a group value against a sourced per-edge value (refute R14 / identifiability I8): RMS error of g f(x, e) at held-out x; group value by least squares over the training design (an approximation to the likelihood minimiser); test values
+====================================================================================================
+sigma 0.25: group e* 0.501; x 0.5: target RMS 0.1015, group 0.0144, sourced tau 0.35 0.0204, tau 0.7 0.0386; x 2.0: target RMS 0.2573, group 0.0457, sourced tau 0.35 0.0669, tau 0.7 0.1291
+sigma 0.5: group e* 0.499; x 0.5: target RMS 0.1050, group 0.0288, sourced tau 0.35 0.0196, tau 0.7 0.0371; x 2.0: target RMS 0.2762, group 0.0942, sourced tau 0.35 0.0658, tau 0.7 0.1295
+sigma 1.0: group e* 0.494; x 0.5: target RMS 0.1147, group 0.0503, sourced tau 0.35 0.0182, tau 0.7 0.0347; x 2.0: target RMS 0.3306, group 0.1771, sourced tau 0.35 0.0643, tau 0.7 0.1239
+
+====================================================================================================
+S9 refute_math Q18 / identifiability I5: one node, both inputs U(-0.5, 0.5), N 500, mixture lambda 1, logistic head b0 -1 known
+====================================================================================================
+b1  1.0: SE(lambda) head known, median over 50 draws 1.237
+b1  3.0: SE(lambda) head known, median over 50 draws 0.506
+b1 10.0: SE(lambda) head known, median over 50 draws 0.251
+one moving input: max |dy/dlambda| = 1.75e-16
+
+====================================================================================================
+S10 identifiability fact 2 and 3 closed forms: two observations at +-x, unit noise, continuous readout
+====================================================================================================
+x 0.1: SE(e) scale known 7.0889 (x SE 0.7089); scale free 141.2 (x^2 SE 1.4124)
+x 0.05: SE(e) scale known 14.1510 (x SE 0.7075); scale free 565.5 (x^2 SE 1.4138)
+
+====================================================================================================
+S11 learning g beside e multiplies SE(e) by (identifiability I6 table, small row): ratios
+====================================================================================================
+13.7/0.525 = 26.1
+26.6/0.519 = 51.3
+13.6/0.524 = 26.0
+23.4/0.843 = 27.8
+
+====================================================================================================
+S12 shrinkage weight on an edge's own data, sigma^2/(sigma^2 + SE^2) in logit units (identifiability 8), SE_logit = SE_e / (e(1-e))
+====================================================================================================
+sigma 0.5, SE(e) 1.11: weight on the edge's own data 0.013
+sigma 0.5, SE(e) 0.55: weight on the edge's own data 0.049
+sigma 1.0, SE(e) 1.11: weight on the edge's own data 0.048
+sigma 1.0, SE(e) 0.55: weight on the edge's own data 0.171
+
+all synthesis checks ran

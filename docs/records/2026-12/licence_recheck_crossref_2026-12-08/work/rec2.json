@@ -1,0 +1,122 @@
+[
+ {
+  "path": "docs/records/2026-10/exposure_sources/blood_to_plasma.md",
+  "line": 9,
+  "work": "Uchimura et al. 2010, Biopharm Drug Dispos 31:286-297",
+  "doi": "10.1002/bdd.711",
+  "pmid": "20549836",
+  "kind": "published_work",
+  "current_state": "'They were not compared with the articles, which are behind subscriptions'",
+  "state_class": "unverified",
+  "second_source_recorded": "docs/data_sources.md line 98: 'the two typed tables were not checked against their articles, which are not open access'",
+  "kind_of_file": "dated_record"
+ },
+ {
+  "path": "docs/records/2026-10/exposure_sources/blood_to_plasma.md",
+  "line": 9,
+  "work": "Paixao et al. 2012, Int J Pharm 429:84-98",
+  "doi": "10.1016/j.ijpharm.2012.03.019",
+  "pmid": "22449410",
+  "kind": "published_work",
+  "current_state": "'They were not compared with the articles, which are behind subscriptions'",
+  "state_class": "unverified",
+  "second_source_recorded": "docs/data_sources.md line 98",
+  "kind_of_file": "dated_record"
+ },
+ {
+  "path": "docs/records/2026-10/exposure_sources/blood_to_plasma.md",
+  "line": 74,
+  "work": "Uchimura et al. 2010, Biopharm Drug Dispos 31:286-297",
+  "doi": "10.1002/bdd.711",
+  "pmid": "20549836",
+  "kind": "published_work",
+  "current_state": "'the licences of the articles themselves were not verified (not looked up in this short pass). Addresses for the owner: https://doi.org/10.1002/bdd.711 ...'",
+  "state_class": "unverified",
+  "second_source_recorded": "docs/data_sources.md line 98",
+  "kind_of_file": "dated_record"
+ },
+ {
+  "path": "docs/records/2026-10/exposure_sources/blood_to_plasma.md",
+  "line": 74,
+  "work": "Paixao et al. 2012, Int J Pharm 429:84-98",
+  "doi": "10.1016/j.ijpharm.2012.03.019",
+  "pmid": "22449410",
+  "kind": "published_work",
+  "current_state": "'the licences of the articles themselves were not verified ... https://doi.org/10.1016/j.ijpharm.2012.03.019'",
+  "state_class": "unverified",
+  "second_source_recorded": "docs/data_sources.md line 98",
+  "kind_of_file": "dated_record"
+ },
+ {
+  "path": "docs/records/2026-10/exposure_sources/blood_to_plasma.md",
+  "line": 74,
+  "work": "Paixao et al. 2009, Eur J Pharm Sci 36:544-554 (the source the Paixao workbook names for its Rb values)",
+  "doi": "10.1016/j.ejps.2008.12.011",
+  "pmid": "",
+  "kind": "published_work",
+  "current_state": "workbook 'References' sheet: 'Rb values are from Paixao et al. (2009)'; the licence section says the articles' licences were not verified (2009 paper not named there)",
+  "state_class": "unverified",
+  "second_source_recorded": "",
+  "kind_of_file": "dated_record"
+ },
+ {
+  "path": "docs/records/2026-10/exposure_sources/hiemke2018_agnp.md",
+  "line": 7,
+  "work": "Hiemke et al. 2018, Pharmacopsychiatry 51:9-62 (AGNP consensus guidelines, update 2017)",
+  "doi": "10.1055/s-0043-116492",
+  "pmid": "28910830",
+  "kind": "published_work",
+  "current_state": "'Licence: not verified (no open licence was found on any route that could be read)'",
+  "state_class": "unverified",
+  "second_source_recorded": "docs/label_source_review.md line 957-958 says only that the guideline 'could not be read'; no licence recorded",
+  "kind_of_file": "dated_record"
+ },
+ {
+  "path": "docs/records/2026-10/exposure_sources/hiemke2018_agnp.md",
+  "line": 34,
+  "work": "Hiemke et al. 2018 (Crossref route)",
+  "doi": "10.1055/s-0043-116492",
+  "pmid": "28910830",
+  "kind": "published_work",
+  "current_state": "route 8, api.crossref.org/works/10.1055/s-0043-116492: '200. No license field. One link, to the Thieme PDF, \"intended-application: similarity-checking\"'",
+  "state_class": "no_crossref_licence_recorded",
+  "second_source_recorded": "",
+  "kind_of_file": "dated_record"
+ },
+ {
+  "path": "docs/records/2026-10/exposure_sources/hiemke2018_agnp.md",
+  "line": 35,
+  "work": "Hiemke et al. 2018 (OpenAlex; Gottingen submittedVersion)",
+  "doi": "10.1055/s-0043-116492",
+  "pmid": "28910830",
+  "kind": "published_work",
+  "current_state": "route 9: OpenAlex labels the Gottingen repository copy 'license: cc-by, version: submittedVersion'. 'That label was not verified (route 10)'",
+  "state_class": "unverified",
+  "second_source_recorded": "",
+  "kind_of_file": "dated_record"
+ },
+ {
+  "path": "docs/records/2026-10/exposure_sources/hiemke2018_agnp.md",
+  "line": 48,
+  "work": "Consensus Guidelines for TDM in Neuropsychopharmacology: Update 2026, Pharmacopsychiatry",
+  "doi": "10.1055/a-2860-7861",
+  "pmid": "42392224",
+  "kind": "published_work",
+  "current_state": "route 22: 'None of the AGNP guideline papers ... is open access or in PMC' ... 'Update 2026 ... isOpenAccess: N' (no licence read)",
+  "state_class": "unverified",
+  "second_source_recorded": "",
+  "kind_of_file": "dated_record"
+ },
+ {
+  "path": "docs/records/2026-10/exposure_sources/hiemke2018_agnp.md",
+  "line": 61,
+  "work": "Hiemke et al. 2018 (section 'Licence: not verified')",
+  "doi": "10.1055/s-0043-116492",
+  "pmid": "28910830",
+  "kind": "published_work",
+  "current_state": "'Licence: not verified. Routes tried ...: the Europe PMC record (none), the PubMed record (copyright line only ...), the PubMed connector (none), Crossref (none), OpenAlex (none for the publisher's copy ...)' ; addresses for the owner to open",
+  "state_class": "no_crossref_licence_recorded",
+  "second_source_recorded": "",
+  "kind_of_file": "dated_record"
+ }
+]

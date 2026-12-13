@@ -1,0 +1,143 @@
+
+======== R1 D1 ridge test; composite node-of-edge maps
+product (1+x)(1+y)-1: F_x/F_y = (1+y)/(1+x) at 5 points: [1.382 0.362 2.481 9.848 0.628]
+stand-in check S(.,1,2) == tanh: True
+ceiling of E*g(S) with H=1 at y_E=0: 1.00
+ceiling of E*g(S) with H=1 at y_E=0.5: 2.00
+ceiling of E*g(S) with H=1 at y_E=1.0: 3.00
+exp-node of log-edges equals product, max err: 4.440892098500626e-16
+stand-in node H=3,n=1: d2/dxdy of N^-1(product) at (-0.3,-0.2) = +0.3380 (0 needed for N(f1+f2))
+stand-in node H=3,n=1: d2/dxdy of N^-1(product) at (0.2,0.1) = +0.5569 (0 needed for N(f1+f2))
+stand-in node H=3,n=1: d2/dxdy of N^-1(product) at (-0.5,0.4) = +0.3673 (0 needed for N(f1+f2))
+
+======== R2 D2 complete loss in a reaction-substrate loop
+e=0.9, d=0.9: linear y_v=-0.5525, y_S=0.4972; exact -1, 0.9
+e=0.3, d=0.3: linear y_v=-0.9174, y_S=0.2752; exact -1, 0.3
+e=0.9, d=0.3: linear y_v=-0.7874, y_S=0.2362; exact -1, 0.3
+tanh on the reaction only: y_v=-0.5211, y_S=0.4690
+tanh on both nodes: y_v=-0.5351, y_S=0.4475
+tanh(-1)=-0.7616, tanh(-3)=-0.9951; MM f(-1) for e=0.3,0.75: -1.0000, -1.0000
+
+======== R3 D3/C17 parallel conductance: node map vs edge MM map
+V0 -58.5714 factors g_tot/(g_tot-g_k): [3.5    1.2727 1.0769]
+full block ch0: exact 78.5714, linear 22.4490
+full block ch1: exact -29.6104, linear -23.2653
+full block ch2: exact 0.8791, linear 0.8163
+same linear 0.8163: ch2 full exact 0.8791; ch0 at 0.0364 exact 0.8381
+ch0: edge MM e=0.2857, slope at rest w*e=-22.4490 vs 9.112 linear weight -22.4490; max err over blocks/openings 1.42e-14
+ch1: edge MM e=0.7857, slope at rest w*e=23.2653 vs 9.112 linear weight 23.2653; max err over blocks/openings 1.07e-14
+ch2: edge MM e=0.9286, slope at rest w*e=-0.8163 vs 9.112 linear weight -0.8163; max err over blocks/openings 5.88e-15
+two channels at once (ch0 full, ch1 half): exact 60.5714, sum of exact edge maps 65.5429, linear 10.8163
+C17 factor at share 0.3: 1.4286
+
+======== R4 D5 conserved moiety: exact, symmetric leak, asymmetric leak
+a=0.2, y1=-1.0: exact y_A=+4.0000; linearised exact -b*y1=+0.8000; symmetric leak +0.5000; asymmetric leak (1-eps*a, 1-eps*b) +0.8000, max|eig| 0.9999995; a*yA+b*yB asym +9.60e-08
+a=0.2, y1=-0.2: exact y_A=+0.1905; linearised exact -b*y1=+0.1600; symmetric leak +0.1000; asymmetric leak (1-eps*a, 1-eps*b) +0.1600, max|eig| 0.9999995; a*yA+b*yB asym +1.92e-08
+a=0.5, y1=-1.0: exact y_A=+1.0000; linearised exact -b*y1=+0.5000; symmetric leak +0.5000; asymmetric leak (1-eps*a, 1-eps*b) +0.5000, max|eig| 0.9999995; a*yA+b*yB asym -1.11e-11
+a=0.5, y1=-0.2: exact y_A=+0.1111; linearised exact -b*y1=+0.1000; symmetric leak +0.1000; asymmetric leak (1-eps*a, 1-eps*b) +0.1000, max|eig| 0.9999995; a*yA+b*yB asym -2.22e-12
+a=0.8, y1=-1.0: exact y_A=+0.2500; linearised exact -b*y1=+0.2000; symmetric leak +0.5000; asymmetric leak (1-eps*a, 1-eps*b) +0.2000, max|eig| 0.9999995; a*yA+b*yB asym -9.60e-08
+a=0.8, y1=-0.2: exact y_A=+0.0417; linearised exact -b*y1=+0.0400; symmetric leak +0.1000; asymmetric leak (1-eps*a, 1-eps*b) +0.0400, max|eig| 0.9999995; a*yA+b*yB asym -1.92e-08
+undamped round of exact gain-1 cycle, iterates: [[1.0, -1.0], [0.0, 0.0], [1.0, -1.0], [0.0, 0.0]] midrange [ 0.5 -0.5]
+
+======== R5 D6 integral feedback
+z<->w loop J_Phi eigenvalues [-0.+0.j  0.+0.j  0.-0.j]
+u=0.3: tanh on z,w -> x=0.0155; MM with e=1 (no ceiling, the identity) -> x=0.00e+00
+u=0.8: tanh on z,w -> x=0.1768; MM with e=1 (no ceiling, the identity) -> x=0.00e+00
+edge gains 0.9 (loop 0.8100): x/u = 0.1597
+edge gains 0.99 (loop 0.9801): x/u = 0.0195
+
+======== R6 D8 D9 D10 arithmetic
+D8 net flux 1 -> -1 fractional change -2.0
+D9 (1+h)w-1 vs hw: h=0,w=.5: -0.5 0.0 ; h=.4,w=.5: -0.30000000000000004 0.2
+D9 series 0.5*0.5 = 0.25 min 0.5; parallel 0.4+0.4 = 0.8 max 0.4
+D10 mean of tanh 0.4820; tanh of mean 0.7616; tanh of 0.9/0.1 weighted sum x2 0.9985; tanh(0.9*2) 0.9468
+
+======== R7 D12/C13 ring bounds
+rates (1, 1, 1): Hurwitz bound 8.0000; eig check at bound-0.1 -0.0042, +0.1 +0.0041
+rates (1, 1, 10): Hurwitz bound 24.2000; eig check at bound-0.1 -0.0030, +0.1 +0.0030
+rates (1, 3, 9): Hurwitz bound 17.7778; eig check at bound-0.1 -0.0065, +0.1 +0.0065
+rates (0.1, 1, 10): Hurwitz bound 122.2100; eig check at bound-0.1 -0.0004, +0.1 +0.0004
+reverse case (fresh seed): equal-rate max Re -0.841 rates [0.061 5.971 0.726] max Re 0.2484
+
+======== R8 D13 toggle landing by rates
+start (0.3, 0.27) landings at rates (1,1),(1,10),(10,1): [(np.float64(0.986), np.float64(-0.986)), (np.float64(0.986), np.float64(-0.986)), (np.float64(-0.986), np.float64(0.986))]
+start (0.3, 0.2) landings at rates (1,1),(1,10),(10,1): [(np.float64(0.986), np.float64(-0.986)), (np.float64(0.986), np.float64(-0.986)), (np.float64(-0.986), np.float64(0.986))]
+
+======== R9 D14 two-node negative loop
+steady state [0.0805 0.1597] J_Phi eig [0.+1.9679j 0.-1.9679j] continuous-time eig [-1.+1.9679j -1.-1.9679j]
+undamped round midrange [0.0355 0.0062] range [1.8891 1.9097]
+step 0.5: late range [0.7374 0.7562]
+step 0.2: late range [0. 0.]
+step 0.05: late range [0. 0.]
+flow at equal rates ends [0.0805 0.1597]
+
+======== R10 D16 planted mixed-sign system (sibling's W, u, H=10, n=2)
+flow from rest at full input (equal rates) ends [-0.995  -0.0309  0.2348]
+flow rates (1, 5, 1) ends [-0.995  -0.0309  0.2348]
+flow rates (5, 1, 1) ends [-0.995  -0.0309  0.2348]
+flow rates (1, 1, 5) ends [-0.995  -0.0309  0.2348]
+20-level ramp, each level relaxed at step 0.5: ends [10.      8.5556 -1.    ]
+20-level ramp, each level relaxed at step 0.05: ends [-0.995  -0.0309  0.2348]
+20-level ramp, each level by the continuous flow (solve_ivp): ends [-0.995  -0.0309  0.2348]
+
+======== R11 D17 falling ramp
+after rise x=20.000; after fall to u=0 x=20.000 (rest 0)
+
+======== R12 D19 D20 D21
+D19: push -0.5 from rest -0.4621; from baseline -0.5 -0.2815; push +0.5 from +0.5 0.2815
+D20 w=0.01: time-mean x = 1.6653; effective constant rate reproducing it for every u (linear in u): k_eff = 0.6005
+D20 w=1.0: time-mean x = 1.1762; effective constant rate reproducing it for every u (linear in u): k_eff = 0.8502
+D20 w=100.0: time-mean x = 1.0000; effective constant rate reproducing it for every u (linear in u): k_eff = 1.0000
+D20 slow limit analytic 1/sqrt(1-0.64) = 1.6667
+D21 occupancy mean 0.4545, at mean 0.5, peak 0.6429, trough 0.1667; tanh(2 occ): mean 0.6830, at mean 0.7616, max 0.8580
+D21 an effective concentration 0.8330 reproduces the mean occupancy exactly; second-step gap tanh(2*mean occ) 0.7206 vs mean 0.6830
+
+======== R13 D22
+tail shares P(N(1,0.1)>1.2)=0.0228, P(N(0.8,0.5)>1.2)=0.2119
+best single Hill to the mean of K=0.3 and K=3 curves (log grid): max abs err 0.0111
+
+======== R14 D23 D24 C11
+theta(1-theta) shares [0.3733 0.5159 0.1108] fixed shares [0.678  0.2797 0.0424]
+10% fall: shares of change [0.3862 0.5078 0.106 ]
+lambda 0.5: direction [0.7491 0.222  0.0288]
+lambda 0.1: direction [0.8456 0.1389 0.0155]
+C11 occupancy 0.9 at full, level 1/4: scaled 0.225, recomputed 0.692
+
+======== R15 D25/C14 conditioning near a fold (saddle-node normal form x <- x + mu - x^2 written as Phi)
+distance 0.01: 1/(1-J) = 5.0; residual 2e-12 -> distance 1.00e-11
+distance 0.0001: 1/(1-J) = 50.0; residual 2e-12 -> distance 1.00e-10
+distance 1e-06: 1/(1-J) = 500.0; residual 2e-12 -> distance 1.00e-09
+
+======== R16 C1: MM, Hill, stand-in; double-negative MM loop with the floor
+MM e=0.75: f(-1)=-1.0000, f'(0)=0.75, ceiling e/(1-e)=3.0000
+Hill n=2 theta=0.25: f(-1)=-1.0000, slope at rest 1.5000 (n(1-theta)=1.5)
+E1 stand-in(ln(1+x)) - Hill form, max err: 4.440892098500626e-16
+stand-in H=1,n=1 at -1: -0.4621; input for -0.99: -5.293
+stand-in two-node loop a=1.2,H=3,n=1: roots [-0.     0.396  2.456] loop slope at rest 0.81
+MM activating loop gains (0.9,1.2), e=0.6, loop slope 0.389: positive roots 0
+MM activating loop gains (1.3,1.3), e=0.6, loop slope 0.608: positive roots 0
+double-negative MM loop e=0.5, gains (2.06,1.9): loop slope at rest 0.9785 (<1: rest stable)
+  stepped flow from (0.0, 0.0): ends [0. 0.], residual 0.0e+00
+  stepped flow from (-1.0, 2.0): ends [-1.   1.9], residual 4.4e-16
+  stepped flow from (0.5, -0.5): ends [ 0. -0.], residual 7.6e-08
+  soft floor k=20.0: state [-0.  0.], J_Phi eig [ 0.9892+0.j -0.9892+0.j]; rest J eig [ 0.9892+0.j -0.9892+0.j]
+  soft floor k=8.0: state [-0.0001  0.0001], J_Phi eig [ 0.9888+0.j -0.9888+0.j]; rest J eig [ 0.9889+0.j -0.9889+0.j]
+consumer inverse slope at rest rho=0.2: 1.250
+consumer inverse slope at rest rho=0.5: 2.000
+consumer inverse slope at rest rho=0.9: 10.000
+
+======== R17 C2 C4 C5 C7 C8 C9
+(y_E,y_S)=(-1,0.5): exact -1.0000, edge-additive -0.7500, node sum floored -0.7000
+(y_E,y_S)=(-1,2.0): exact -1.0000, edge-additive -0.3333, node sum floored +0.2000
+(y_E,y_S)=(0.5,-0.5): exact -0.0625, edge-additive +0.1250, node sum floored +0.2000
+K3b stand-in H=3,n=1 on both nodes: y_v=-0.4367; hard floor linear -0.5525
+K5b: a=0.9, u=0.1 settles at u/(1-a^2)=0.5263; a=1.1 diverges geometrically (1.21^200 = 3.6e+16)
+K6 no divisor unit weights: [-0.4, -1.6, -16.0]
+K4 stand-in H=3,n=1: N(0.4*-5)=-0.8273, 0.4*N(-5)=-0.3964; chain inside 0.16, after 0.32
+K13 w=0.6960, dw/ddelta=1.4558
+
+======== R18 held-out: a wrong input weight is not a uniform scale once saturation is inside the loop
+linear loop, input weight 0.3 vs 1: h(0.3u)/h(u) over nodes and perturbations ranges 0.3000 to 0.3000
+saturating loop, input weight 0.3 vs 1: h(0.3u)/h(u) over nodes and perturbations ranges -0.2286 to 0.4313
+member signs changed by sign|x|^0.5 over 800 members: sign-of-mean rule 23, centroid rule 28
+tanh expansion: H tanh(z/H) vs z - z^3/(3H^2) at z=0.3,H=3: 0.299004 vs 0.299000

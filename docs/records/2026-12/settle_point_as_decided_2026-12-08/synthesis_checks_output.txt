@@ -1,0 +1,106 @@
+
+== S0 near-rest exactness: (I-G)^-1 u equals -J^-1 b when G = I + D^-1 J, D = -diag(J), u = D^-1 b
+diag(G) = [0. 0. 0. 0.]  max |(I-G)^-1 D^-1 b - (-J)^-1 b| = 1.1102230246251565e-16
+
+== S1 product (enzyme x substrate), fractional units: exact (1+x)(1+y)-1
+(0.5, -0.5) exact -0.25  node N(x+y) with N(0)=0 gives N( 0.0 )
+(-0.5, 0.5) exact -0.25  node N(x+y) with N(0)=0 gives N( 0.0 )
+(0.5, 0) exact 0.5  node N(x+y) with N(0)=0 gives N( 0.5 )
+(0, -0.5) exact -0.5  node N(x+y) with N(0)=0 gives N( -0.5 )
+edge-additive with exact single-input edges f1(x)=x, f2(y)=y: (0.5,-0.5) -> 0.0
+composite N(f1+f2) with N = exp-1, f = ln(1+.): (0.5,-0.5) -> -0.25
+node N(a x + b y) fitting both (0.5,-0.5) and (-0.5,0.5) to -0.25 needs a = b, then N(0) = -0.25, not 0: impossible
+
+== S2 complete loss inside a reaction-substrate loop (additive input -1)
+e=0.9, d=0.9: decided linear y_v=-0.5525, y_S=0.4972; exact y_v=-1, y_S=0.9
+e=0.3, d=0.3: decided linear y_v=-0.9174, y_S=0.2752; exact y_v=-1, y_S=0.3
+e=0.9, d=0.3: decided linear y_v=-0.7874, y_S=0.2362; exact y_v=-1, y_S=0.3
+
+== S3 parallel-conductance potential (test g=(1,0.3,0.1), E=(-90,50,-70) mV)
+V0 = -58.571
+single-channel changes: max |exact - edge MM| = 1.6e-14
+ch0 full block + ch1 half block: exact 60.57  sum of exact edge maps 65.54  linear 10.82
+
+== S4 net flux reversal and the floor
+v = vf - vr: vf=2, vr 1 -> 3: net 1 -> -1, fractional change -2.0
+
+== S5 pool shared by two classes, turnover shares 0.9 and 0.1; class A's release -50%
+mass balance (linear clearance): -0.45  equal-weight mean of lanes: -0.25
+
+== S6 three-node negative ring: critical loop gain k, closed form (sum d)(sum d_i d_j)/(prod d) - 1
+kc equal: 8.0  kc (1,1,10): 24.2
+loop gain 10 at rest: max Re at equal rates 0.0772 ; at rates (1,1,10) -0.5
+
+== S7 mutual inhibition pair x'=d1(tanh(-2.5y)-x), y'=d2(tanh(-2.5x)-y), start (0.30,0.27)
+rates (1, 1) -> lands at [ 0.986 -0.986]
+rates (1, 10) -> lands at [ 0.986 -0.986]
+rates (10, 1) -> lands at [-0.986  0.986]
+
+== S8 midrange against time mean: a level at 1 for 10% of each cycle, 0 otherwise
+midrange 0.5  time mean 0.1
+
+== S9 hysteresis (two-node positive loop, test values; flow relaxed per level)
+rise: jumps at u = 0.175  state at full [20. 20.] ; after fall to u=0: [20. 20.] ; rest is (0,0)
+
+== S10 reference rest against a shifted baseline (node map tanh)
+push -0.5 from rest: -0.4621 ; from baseline tanh(s0) = -0.5: -0.2815
+
+== S11 dosing swing: C alternates 0.5 and 2 (K=1), then a second saturating step tanh(3 theta)
+mean occupancy 0.5  occupancy at mean C 0.5556  at effective C=1: 0.5
+second step: time mean 0.8628  at the mean occupancy 0.9051
+
+== S12 heterogeneous subtypes: mean of (I-G_i)^-1 against one G on the same edges
+G_eff =
+ [[-0.0578 -0.105  -0.5182]
+ [ 0.5182 -0.0578 -0.105 ]
+ [ 0.105   0.5182 -0.0578]]
+entries where both G_i are zero (incl. diagonal): [-0.0578 -0.105  -0.0578 -0.105   0.105  -0.0578]
+mean of Hill(K=0.5) and Hill(K=2), n=2: best single Hill (amplitude, K, n free) max error 0.0142
+
+== S13 occupancy split fixed before the loop: theta = (0.9, 0.5, 0.1); a small fall of the free level
+decided shares theta/sum: [0.6    0.3333 0.0667]  physiological d theta/d ln C = theta(1-theta), shares: [0.2093 0.5814 0.2093]
+
+== S14 ramp direction: K = (1,10,100), full C = 10; a tenth of the exposure
+C=10.0: occupancy [0.9091 0.5    0.0909], shares [0.6061 0.3333 0.0606]
+C=1.0: occupancy [0.5    0.0909 0.0099], shares [0.8322 0.1513 0.0165]
+levels in input units keep shares [0.6061 0.3333 0.0606] ; renormalised to 1, a single-target compound at occupancy 0.9 or 0.09 enters at 1
+
+== S15 integral feedback: x = u - z, z = g w + x, w = z
+loop gain 1.0: x/u = 0.0000
+loop gain 0.98: x/u = 0.0196
+loop gain 0.81: x/u = 0.1597
+Jacobian of the round at loop gain 1, eigenvalues: [-0.+0.j  0.+0.j  0.-0.j]
+MM (e=0.9) on z and w, u=0.3: x = 0.0623
+
+== S16 plasma binding: fu = 0.1 at rest (KP = 9), carrier -50%, share 1
+decided edge -(1-fu) * y_P: 0.45 ; total held fixed: 0.8182 ; constant dosing, free-form elimination: 0
+
+== S17 clearance: E1 clears 80% of A, E2 clears all of B; complete loss of E1 at constant dosing
+A level x 5.0 (+4.0); B unchanged; one clearance node carries one number for both
+
+== S18 two compounds at one site (single-site competition): affinity ratios a = 9, b = 4
+summed occupancies 1.7000000000000002  joint 0.9286
+
+== S19 antagonist against the endogenous agonist: agonist l = 1, antagonist b = 9
+decided input -theta = -0.9 ; exact fractional change of agonist occupancy -0.8182
+
+== S20 threshold output r = max(0, V - 10) with V ~ Normal(settled, 5)
+settled +5 mV: r at settled 0, mean r 0.417
+settled +8 mV: r at settled 0, mean r 1.152
+settled +12 mV: r at settled 2, mean r 3.152
+
+== S21 position: receptor K = 0.5 on c(x) = exp(-x), release doubled
+at the site: 0.667 -> 0.800 (+20%)
+3 length constants: 0.091 -> 0.166 (+83%)
+well-mixed mean on [0,10]: 0.167 -> 0.286 (+71%)
+
+== S22 one structure for every perturbation: chain 1->2->3, edge 1->2 weakened 0.5 -> 0.1, edge 2->3 0.5
+fixed graph (1, 0.5, 0.25)? input u1 = 1: (1, 0.5, 0.25)  changed graph: (1, 0.1, 0.05)  input needed at node 2 on the fixed graph: -0.4
+
+== S23 class lanes: T = e_X - e_Y (product rule); decided T = b (w_X - w_Y), b > 0
+class with e = (0.8, 0.2) -> product rule 0.6
+class with e = (0.2, 0.8) -> product rule -0.6
+decided: sign(w_X - w_Y) is the same in every class
+
+== S24 non-monotone dependence: y = x - x^2 against y = N(w x), N increasing
+x=0.25: 0.1875  x=1.5: -0.75  (decided: same sign at both for every w and increasing N)

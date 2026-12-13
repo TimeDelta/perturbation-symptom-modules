@@ -116,7 +116,8 @@ Defects found:
    drawn (a test and the full-graph check below confirm it).
 5. **Descriptors** (the user's decision: the gene's descriptors "would be limited to only the brain expression
    columns"). Gene nodes carry the 27-column brain expression block (GTEx v10, HPA brain regions and HPA single-nucleus
-   cell classes, with the dopaminergic class) and the expression columns of nodes.parquet (log brain TPM, expressed
+   cell classes, with the dopaminergic class; since 4 December 2026 the 17 classes of decision 9.155, so the block's
+   width follows the rebuild) and the expression columns of nodes.parquet (log brain TPM, expressed
    flag). Protein nodes carry the protein block, each its own entry's row (experiments/build_protein_descriptors.py
    --per-entry-only), and no expression. Reactions keep their own blocks, including the expression carried onto them by
    the gene rule.

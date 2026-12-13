@@ -1,0 +1,58 @@
+K1. A pool cleared by an inhibited step: 1 + y_S = 1 / (1 - f*phi) for first-order clearance (phi = the step's share of clearance at rest);
+    the first-order (summed) value is f*phi. With one saturable (Michaelis-Menten) consumer of elasticity e: y_S = f / (e - f), no steady state for f >= e.
+    phi 1.0 [(0.2, 0.25, 0.2), (0.5, 1.0, 0.5), (0.8, 4.0, 0.8), (0.9, 9.0, 0.9), (1.0, 'none', 1.0)]
+    phi 0.8 [(0.2, 0.19, 0.16), (0.5, 0.667, 0.4), (0.8, 1.778, 0.64), (0.9, 2.571, 0.72), (1.0, 4.0, 0.8)]
+    phi 0.5 [(0.2, 0.111, 0.1), (0.5, 0.333, 0.25), (0.8, 0.667, 0.4), (0.9, 0.818, 0.45), (1.0, 1.0, 0.5)]
+    saturable consumer, e 1.0 [(0.2, 0.25), (0.5, 1.0), (0.8, 4.0)]
+    saturable consumer, e 0.9 [(0.2, 0.286), (0.5, 1.25), (0.8, 8.0)]
+    saturable consumer, e 0.5 [(0.2, 0.667), (0.5, 'none'), (0.8, 'none')]
+K2. Sum against product at a reaction v = E * g(S) with a linear substrate term (e = 1): product (1+x)(1+y)-1, sum x+y.
+    enzyme -0.5 substrate 1.0 product 0.0 sum 0.5
+    enzyme -0.8 substrate 1.0 product -0.6 sum 0.2
+    enzyme -0.8 substrate 4.0 product -0.0 sum 3.2
+    enzyme -1.0 substrate 1.0 product -1.0 sum 0.0
+    enzyme -0.5 substrate -0.5 product -0.75 sum -1.0
+    enzyme 0.5 substrate -0.5 product -0.25 sum 0.0
+K3. A two-member complex at binding equilibrium: [AB] = ((A+B+K) - sqrt((A+B+K)^2 - 4AB))/2, rest A = B = 1.
+    Kd/A0 0.001 {'A halved': -0.485, 'both halved': -0.507, 'A halved, B doubled': -0.484}
+    Kd/A0 1.0 {'A halved': -0.426, 'both halved': -0.649, 'A halved, B doubled': -0.178}
+    Kd/A0 1000.0 {'A halved': -0.5, 'both halved': -0.75, 'A halved, B doubled': -0.0}
+    minimum: {'A halved': -0.5, 'both halved': -0.5, 'A halved, B doubled': -0.5}  product: {'A halved': -0.5, 'both halved': -0.75, 'A halved, B doubled': 0.0}
+K4. A modulator that multiplies a ligand's affinity by alpha (allosteric ternary complex model, saturating modulator):
+    fold change of the ligand's occupancy = alpha / (1 + theta0 (alpha - 1)); a plain product would give alpha at every theta0.
+    alpha 3.0 [(0.01, 2.941), (0.1, 2.5), (0.5, 1.5), (0.9, 1.071)]
+    alpha 10.0 [(0.01, 9.174), (0.1, 5.263), (0.5, 1.818), (0.9, 1.099)]
+K5. Operational model (Black and Leff 1983): E/Em = tau*theta / (1 + tau*theta), tau = R0/KE. Receptor number halved, at full occupancy and at theta = 0.2:
+    tau 0.1 [(1.0, -0.476, 'elasticity', 0.909), (0.2, -0.495, 'elasticity', 0.98)]
+    tau 1.0 [(1.0, -0.333, 'elasticity', 0.5), (0.2, -0.455, 'elasticity', 0.833)]
+    tau 10.0 [(1.0, -0.083, 'elasticity', 0.091), (0.2, -0.25, 'elasticity', 0.333)]
+    tau 100.0 [(1.0, -0.01, 'elasticity', 0.01), (0.2, -0.045, 'elasticity', 0.048)]
+K6. Membrane potential, constants as held in membrane_potential.py (Duesterwald et al. 2018: g Na 20, K 70, Cl 20 uS/cm2; Vm -72.6, EK -95.1, ECl -83.8 mV):
+    E_Na from the held concentrations: 62.5 mV; conductance shares: {'Na+': 0.182, 'K+': 0.636, 'Cl-': 0.182}
+    block 50% of the Na+ conductance: exact -13.5 mV, linearised -12.3 mV, factor 1.10
+    block 80% of the Na+ conductance: exact -23.0 mV, linearised -19.6 mV, factor 1.17
+    block 100% of the Na+ conductance: exact -30.0 mV, linearised -24.6 mV, factor 1.22
+    block 50% of the K+ conductance: exact +10.5 mV, linearised +7.2 mV, factor 1.47
+    block 80% of the K+ conductance: exact +23.3 mV, linearised +11.5 mV, factor 2.04
+    block 100% of the K+ conductance: exact +39.4 mV, linearised +14.3 mV, factor 2.75
+    block 50% of the Cl- conductance: exact +1.1 mV, linearised +1.0 mV, factor 1.10
+    block 80% of the Cl- conductance: exact +1.9 mV, linearised +1.6 mV, factor 1.17
+    block 100% of the Cl- conductance: exact +2.5 mV, linearised +2.0 mV, factor 1.22
+    (the exact value uses dV = -f g_k (E_k - V) / (g_tot - f g_k), the other conductances and every E_k held; the pump current and pool changes are left out)
+K7. Two co-substrates, both required: random-order independent binding v ~ a/(1+a) * b/(1+b) against ping-pong v ~ ab/(a + b + ab) (a, b in units of their Km).
+    rest a = b = 0.1 (factors on a, b), random-order, ping-pong: [((0.5, 1.0), -0.476, -0.323), ((0.5, 2.0), -0.04, -0.192), ((0.0, 2.0), -1.0, -1.0)]
+    rest a = b = 1.0 (factors on a, b), random-order, ping-pong: [((0.5, 1.0), -0.333, -0.25), ((0.5, 2.0), -0.111, -0.143), ((0.0, 2.0), -1.0, -1.0)]
+    rest a = b = 10.0 (factors on a, b), random-order, ping-pong: [((0.5, 1.0), -0.083, -0.077), ((0.5, 2.0), -0.04, -0.04), ((0.0, 2.0), -1.0, -1.0)]
+K8. Independent regulator prefactors (Liebermeister and Klipp 2006, eqs 4 and 5) in fractional units: inhibitor factor 1/(1 + theta x), theta = d0/(kI + d0) in (0, 1);
+    it stays positive for every x >= -1 (pole at x = -1/theta <= -1). Two inhibitors at theta 0.5, each doubled (x = 1): product against a sum of their edge maps.
+    product -0.556 sum -0.667 ; each raised tenfold (x = 9): product -0.967 sum -1.636 (the sum is below the floor)
+K9. A competitive blocker against an endogenous ligand at one site (shared denominator): ligand occupancy a/(1 + a + b).
+    Blocker occupancy without the ligand B = b/(1+b); ligand's resting occupancy theta0 = a/(1+a). Change of the ligand's occupancy, ligand level unchanged, against -B (the product reading):
+    theta0 0.09 [(0.65, -0.628), (0.8, -0.784)]
+    theta0 0.19 [(0.65, -0.601), (0.8, -0.764)]
+    theta0 0.5 [(0.65, -0.481), (0.8, -0.667)]
+    theta0 0.9 [(0.65, -0.157), (0.8, -0.286)]
+    and with the ligand's level raised by y (feedback), at theta0 = 0.09, B = 0.8: ratio against product (1 - B)(1 + y) - 1:
+    y 0.5 ratio -0.68 product -0.7 sum -B + y: -0.3
+    y 1.0 ratio -0.577 product -0.6 sum -B + y: 0.2
+    y 2.5 ratio -0.281 product -0.3 sum -B + y: 1.7

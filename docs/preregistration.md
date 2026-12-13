@@ -720,6 +720,11 @@ pilots of the first family stay as they are and are reported as checks that each
   not nodes. They still carry some of the wiring (a protein's embedding predicts some of its partners), which can only
   make the rewired model better and the rewiring difference smaller, so it can cost H2 power but not confirm it
   wrongly. The scorer refuses a rewired run without either flag. runs/full/confirmatory_lockbox.sh passes both.
+  (Added 12 December 2026: a reaction's brain value and brain_expressed flag, which the base build and the manganese and
+  neuronal variants give it from the genes that catalyse it in their finished tables since 12 December 2026 (decision
+  9.169) and the loader reads as structural node features, are not recomputed by
+  --recompute-reaction-expression-on-rewired-graph, so a rewired run keeps the real catalysts' value and flag on each
+  reaction; whether the control recomputes them is open under decision 9.169.)
 -  Two tested models instead of four (one from 22 October 2026, item 34b): one head per encoder, chosen on the
   development set before any lockbox run by experiments/choose_heads.py, written before any run it reads existed. For
   each encoder, the noisy-OR and the sigmoid configuration run on the five grouped development folds with seed 0, and so
@@ -1568,7 +1573,15 @@ looked at, which is what keeps the drug set from being selected on the symptoms 
      include … vasomotor centers in the brain") appears on every beta blocker's label and says nothing about the drug
      in hand, and a combination-product label can put a drug's only match on a sentence about the other ingredient;
   b. **a mechanism target of the drug is a brain-expressed node** of the confirmatory graph, by the graph's own GTEx
-     annotation;
+     annotation; **amended 7 December 2026: by the graph's own brain-expression annotation, which follows item 37b**
+     (the owner, 7 December 2026: "D21 option a", asked whether part (b) follows item 37b or stays on GTEx alone).
+     GTEx was the graph's only annotation when this rule was approved. On GTEx alone the serotonin and noradrenaline
+     transporters would not count as brain-expressed nodes under this part, SLC6A4 and SLC6A2 having largest GTEx v10
+     brain medians of 0.45 and 0.02 TPM against 450 and 169 TPM in HPA's regional bulk (the pinned files, 7 December
+     2026, not a built graph), which is the sampling gap item 37b corrects; so GTEx alone is the less physiological
+     version, and no numerical reason is offered for it (the reason the question carried, from the Fable check of
+     7 December 2026). `experiments/apply_central_action_rule.py` reads the graph's `brain_expressed` column, so it
+     follows on the first graph built under item 37b with no change to the script;
   c. **the drug's measured Kp,uu,brain is at least 0.1.** The threshold is read off the measured distribution of the
      class this came up over rather than chosen: nothing measured lies between nadolol's 0.037 and oxprenolol's 0.20
      (docs/label_source_review.md 29.1).
@@ -1782,6 +1795,16 @@ registration without a test failing, and `VALUES_BEFORE_THE_V4_DEFAULTS` gives e
 before this date, so a finished run is rebuilt as the model it was trained as and not as the current default. Each
 choice can still be turned off by name. No data path is a default: the graph, evidence, label selection, descriptors,
 cell-class weights and combined perturbations are named per run and belong to the rebuild.
+**Amended 7 December 2026: the combined perturbations become a default once built** (decision 9.107 (a), ruled 7
+December 2026). The combined perturbation type (`mechanistic_pathway_learning/evidence/combined_perturbations.py`),
+which carries an enzyme allele and a medication in one labelled example, is a perturbation of the study and enters the
+confirmatory loss by default rather than per run: the combined perturbations move from a per-run data path to a
+default of `experiments/run_main_model.py`. When it is built the three item-23 safeguards are wired as for the other
+v4/v5 defaults: `experiments/run_main_model_batch.py` states it as an explicit flag, `tests/test_registered_defaults.py`
+holds the trainer default equal to that flag, and `VALUES_BEFORE_THE_V4_DEFAULTS` keeps `combined_perturbations` None
+so a finished earlier run rebuilds as it was trained; the default needs the v5 rebuild to produce the
+combined-perturbation file it points at (`experiments/build_combined_perturbations.py`). Not built:
+`--combined-perturbations` still defaults to None.
 
 **24. What the decisions of 13 October leave open, registered as open so it is not settled by default later.**
 - **23a. The channel axis becomes HPA's cluster types, which is the region-by-class cross already in the source**
@@ -2391,7 +2414,8 @@ word** - and reading them settles it the other way, because they state what the 
 acts centrally ("Verapamil hydrochloride is a calcium antagonist or slow-channel inhibitor"; "Celecoxib is a potent
 inhibitor of prostaglandin synthesis in vitro"). A calcium channel or a cyclo-oxygenase is not a central claim, and
 **whether a target is in the brain is what part (b) already tests**, from the graph's GTEx annotation rather than
-from sentence matching. So the filter stands: (a) carries a stated central effect, (b) carries the target, and the
+from sentence matching (since 7 December 2026 the graph's brain-expression annotation, which follows item 37b:
+item 14 (b) as amended). So the filter stands: (a) carries a stated central effect, (b) carries the target, and the
 two are not redundant. Codeine loses nothing by it - `OPRM1`, `OPRD1` and `OPRK1` are all recorded as mechanism
 targets and all three are brain-expressed. The fix is registered with the rule because it is the rule's input: openFDA's 404 is an answer
 and is cached; anything else is retried.
@@ -2854,7 +2878,10 @@ for c. confirm c split."), with TRPC1/4 and TRPC1/5 two populations rather than 
 and TRPC4AP, a scaffold rather than a pore subunit, removed; the six Kir2, Kir4 and Kir5 genes that Reactome's GIRK
 complex holds and that neither UniProt nor the Concise Guide supports leave that entity; K_ATP's three reactions are
 two populations, Kir6.1 (KCNJ8) and Kir6.2 (KCNJ11), Kir6.1 kept as its own population weighted by class expression
-with its reason corrected to mostly non-neuronal; `RCT_2684901` keeps ANO1, ANO2 and ANO6 as three populations and
+with its reason corrected to mostly non-neuronal (added 7 December 2026: the two K_ATP populations stand; the ruling's
+condition was "unless sources show the two co-assemble in neurons", and no source read shows co-assembly in a neuron or
+any central cell, `docs/records/2026-11/item37a_pass_check_2026-11-28.md` row 78; the owner confirmed: "a. 2
+populations"); `RCT_2684901` keeps ANO1, ANO2 and ANO6 as three populations and
 loses ANO3, ANO4, ANO5, ANO7, ANO8, ANO9 and ANO10, those genes staying in the graph (the owner: "use corrected
 8b"); SCN7A (Nax) is split out of `MAR_SODIUM_LEAK` as its own population, a different pore from NALCN, with its
 conductance flagged; `MAR06534` is split into a pore node carrying chloride alone and a carrier node carrying the
@@ -2862,6 +2889,98 @@ conductance flagged; `MAR06534` is split into a pore node carrying chloride alon
 accepted."); and TRPA1 stays, on rodent functional evidence from three laboratories and human mRNA only (the owner:
 "keep TRPA1 with the stated rodent-only plus human mRNA note"). TRPV5 and TRPV6 stay out until a pass shows one of
 them on a central cell class, a pore with no such evidence not being added (the owner, 20 November 2026: "Yea").
+**Amended 7 December 2026: part (iii)'s test reaches a pore from every source** (the owner, 6 December 2026: "i don't
+see why 37a wouldn't extend", asked whether the brain-expression gate that `reactome_import.py` applies to Human-GEM
+reactions alone, a catalyst at 1 TPM or more in a GTEx brain tissue, should also apply to the Reactome and curated
+pores; `docs/records/2026-12/item37a_pore_reactions_2026-12-06.md`, section 4, point 1). A pore none of whose catalysts
+passes the test is not added, whatever its source. TRPA1's reaction `RCT_9701055` stays, by the ruling of 16 November
+2026 above. Under the test as it stands before 37b, on the inputs of 6 December 2026, this removes three reactions,
+`RCT_975449` (GABRR1 to GABRR3), `RCT_1299338` (KCNK18) and `RCT_1299359` (KCNK16 and KCNK17), and leaves 53 of the 56.
+Once 37b is built the test is 37b's (any brain region of GTEx or of HPA's regional bulk), and under it the gate removes
+none of the 56: in HPA's regional bulk (the pinned version 26.0 file) a catalyst of each of the three reaches 1 under
+each of TPM, pTPM and nTPM (GABRR2 1.8 TPM in the cerebellum, KCNK18 1.2 in the hypothalamus, KCNK17 1.2 in the
+midbrain; TRPA1 2.2 in the hippocampal formation), a count made on the file on 7 December 2026 and not on a built
+graph, so it is taken again on the first graph built under 37b. Not built.
+**Amended 7 December 2026, a second time: Nax's conductance is sourced before it takes a class** (the owner, 7
+December 2026: "option d. physiology first not continuity", asked which pore class the node of Nax that part (v)'s
+split of SCN7A out of `MAR_SODIUM_LEAK` makes should take: NALCN's class as a flagged stand-in, a sodium-only pore,
+no conductance edge until Nax is sourced or a source first). Part (v)'s "with its conductance flagged" sets no class,
+and SCN7A matches no prefix of `MIXED_PORE_GENE_PREFIXES`
+(`mechanistic_pathway_learning/graph/membrane_potential.py`). A Fable pass reads Noland et al. 2022 (PMC8931054) and
+a second source for Nax's permeability and for whether it conducts at resting extracellular sodium; the node's class,
+or its having no conductance edge, follows from what they show, is recorded here with both sources and is built
+directly, without coming back to the owner first (the owner, 7 December 2026, asked whether the class the pass
+supports is built directly or brought back to them: "built"). NALCN's class kept for continuity, "so that its weight
+stays as it was" (the reason a held build gave on 4 December 2026), is not used. Not built.
+**Amended 8 December 2026: Nax takes no conductance edge** (the owner, 8 December 2026: "69 accepted suggestion of
+option c", answering No. 69 of `docs/records/2026-12/owner_question_sheet_2026-12-08.md`, which asked whether the node
+of Nax takes no conductance edge, option (c), or is treated as the build treats its other gated pores, option (b)). The
+pass the amendment above names is filed, with its check and recheck
+(`docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md`; where the recheck corrects the record this text follows the
+recheck, and the wording the record's section 10 offers is not used). The two sources, each read in full text
+(supplementary files not read), are Noland et al. 2022 (PMC8931054; the human channel in HEK293T cells, oocytes and
+Neuro-2a cells) and Matsumoto et al. 2015 (PMC4427406; the mouse channel in Neuro-2a and C6 cells, another laboratory).
+On permeability, neither gives a permeability ratio for the wild-type channel. Noland et al.'s "non-selective among
+monovalent cations" is said of an engineered triple mutant, NaX-QTT, made so that the pore conducts at all (its ratios
+are drawn in their Fig. 3f and are not held), and of the wild type they write that "future studies are required to
+define the biophysical properties of wild-type channels". Matsumoto et al. give the sequence "Na+ ≈ Li+ > Rb+ > Cs+" by
+current size, with potassium not tested and no ratios ("we could not measure precise reversal potentials because the
+currents were very small"). On conduction at resting extracellular sodium, neither measures it. Noland et al. "failed to
+reconstitute Na+-activated currents in cells expressing human NaX", and in their structure the gate residues form a
+barrier "defining a nonconductive state". Matsumoto et al. measure a current at 160 and 190 mM that is half-maximal near
+160 mM, see none on a step down ("No inward currents were observed when [Na+]o was lowered from the control amount of
+140 mM to 130 mM") and restate, citing their laboratory's first report (Hiyama et al. 2002, PMID 11992118, not read), "a
+threshold of ~150 mM". Both papers also restate, from that laboratory's Hiyama et al. 2013 (PMID 23541371, held as an
+abstract only), that endothelin signalling brings the opening into the physiological range (Matsumoto et al.: "A certain
+level of endothelins (ETs) has been shown to activate Nax under physiological [Na+]o conditions"); neither measures it.
+That is no measured current at rest and not a measurement that the channel is closed at rest: Noland et al.'s wild-type
+channel gave no current attributable to it under any condition tried (sodium stepped from 140 to 190 mM), and they
+"speculate that the described Na+-sensing mechanism must be contributed by an exogenous factor or pathway"; Matsumoto et
+al. do not isolate a standing current at their 140 mM baseline. A third source stands beside the two: Salgado-Mozo et
+al. 2023 (PMID 37783507; rat supraoptic neurons, a third laboratory), whose abstract reports "a cell-autonomous increase
+in Na+ conductance" on added sodium and that the evoked current was "significantly reduced by shRNA-mediated knockdown
+of Scn7A expression"; the abstract speaks only of the response to added sodium. The article itself was read only as
+posted on its corresponding author's site, after the journal and two other hosts refused, its licence not verified on a
+licence sentence; whether that copy may be read is put to the owner (No. 70 of the question sheet named below), and
+nothing in this text rests on it. A fourth line, held as abstracts only and contested (Grob et al. 2004, PMID 15102913;
+Tremblay et al. 2011, PMID 21084682; rat median preoptic neurons), is the only one that reports a standing sodium leak.
+Its abstracts tie the leak to Nax by expression and labelling and mention no knockdown, and Matsumoto et al. write that
+they "did not detect any Nax signals in the MnPO in the rat or mouse brain" (the legend of their S4 Fig is worded the
+other way; the record's section 2 and the recheck's 3.2 hold how it reads), so nothing is asserted from it. What the
+record states for the build, under the test the session's brief set for the pass (no conductance edge where the sources
+show Nax does not carry a standing conductance at resting sodium, or are too weak to support any conductance): the node
+of Nax keeps its own population and takes no conductance edge and no weight, flagged as sourced with no current at
+resting sodium shown in any source read (option (c) of No. 69 of
+`docs/records/2026-12/owner_question_sheet_2026-12-08.md`). That reading rests on the threshold Matsumoto et al.
+restate, on their half-maximal values near 160 mM and on the brief's rule for weak sources, not on a measurement of a
+closed channel. NALCN's class is not used, since its one support was the sentence about the mutant. If an edge is ever
+built for Nax, what the wild-type measurements give for its form is Matsumoto et al.'s sequence, in which rubidium and
+caesium also pass ("Nax passed certain amounts of Rb+ and Cs+") and potassium was not tested, and the rat abstract's
+"Na+ conductance"; against a sodium-only reading stands the mutant's non-selectivity (Noland et al.: "This finding
+challenges prior suggestions that NaX is Na+-selective"). No source read gives the potassium permeability of a wild-type
+channel. The owner chose option (c) over option (b), under which Nax would have been treated as item 37's build as coded
+(`pores_and_clamped_pools`, which no graph carries yet) treats its other gated pores closed at rest (the Nav, NMDA and
+nicotinic classes) and would have carried the sodium-only unit. So the population of Nax has neither the weight of part
+(iv) nor the counted unit of part (vii), which the amendment above foresaw ("or its having no conductance edge"), and it
+is built directly, the owner having answered "built" on 7 December 2026. Not built.
+**Amended 8 December 2026, later: Nax takes the sodium-only conductance unit, option (b), reversing the amendment
+above** (the owner, 8 December 2026, told that option (c) leaves the node of Nax with no conductance edge into `VM_c`:
+"that's insane. can't have a sodium channel with no membrane potential conductance"; then, asked which form the edge
+takes, choosing "Option (b) now", and, asked how the reversal is recorded, "Dated reversal"). The amendment above
+stands as history: option (c) was ruled on 8 December 2026, built that day on the held branch of this item and not
+landed, and is withdrawn the same day. The node of Nax is treated as item 37's build as coded treats its other gated
+pores closed at rest, which carry conductance edges although those pores are closed at rest (the Nav, NMDA and
+nicotinic classes; section 7.3 of `docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md`): a pore permeable to Na+
+alone, with the leak conductance every single-ion pore takes whatever gates it
+(`single_ion_pore_conductance_microsiemens_per_square_centimetre` in
+`mechanistic_pathway_learning/graph/membrane_potential.py`) and the counted unit of part (vii), and with no pore class.
+Three flags go on its edge, each resting on the amendment above: the sodium-only form is a choice and not a
+measurement, since no source read gives the potassium permeability of a wild-type channel and the mutant's
+non-selectivity stands against a sodium-only reading; the weight is the counted unit of part (vii), waiting on `[P 1]`;
+and nothing in the graph gates the edge, its gate (extracellular sodium, and endothelin-3 in one laboratory's line)
+taking no gating edge to the node. NALCN's class is not used, as above. A Fable reading of which form of the edge is
+closest to physiology was running when the owner ruled; the owner chose to build option (b) now, and what that reading
+finds goes to the owner. Not built.
 (vi) **A pore catalyst is classed by what TCDB's entry text and UniProt say it does, not by its TC class number** (the
 owner: "use functional description"), each disagreement between the two recorded beside its gene; the screen of the
 267 catalyst genes of the 56 pore reactions found one reaction mixing a channel and a carrier, which is the second
@@ -2870,6 +2989,28 @@ coverage, not preference**: a resting conductance in central neurons is well sou
 thin for 14 and absent for 29, and no conductance exists for either TRPC1 heteromer, so a scheme mixing sized and
 counted populations is not coherent at `VM_c` (the owner: "keep 1/4 and 1/5 as nodes since the proportions for
 splitting can't be sourced"). The same-pore table and the population list are `[P 1]`.
+**Added 12 December 2026 (built in part):** parts of this item are built on `main` as of 12 December 2026, read by the
+`pores_and_clamped_pools` build alone and ignored by the other three. (i): a reaction's classes are the ones its
+catalysts assemble (`mixed_pore_classes_assembled` in `mechanistic_pathway_learning/graph/membrane_potential.py`), so
+`reactome_import.py` no longer makes the choice by the first catalyst gene in sorted order that (i) says it still makes;
+a reaction assembling two or more classes with no split takes no conductance edge and is listed, and one class beside
+pore catalysts of no class is kept and listed. (ii) and (v): the splits of curated and Human-GEM reactions
+(`POPULATION_SPLITS` in `experiments/build_neuronal_graph_variant.py`), SCN7A out of `MAR_SODIUM_LEAK` as its own node
+`MAR_NAX_SODIUM`, `MAR06534` into its chloride pore node and its carrier node, and `MAR05433` into its Kir6.1 and Kir6.2
+populations; `MAR_NAX_SODIUM` takes the sodium-only unit with its edge flagged as the amendment "Amended 8 December
+2026, later" says, so that amendment's "Not built" no longer holds. (v): ANO3, ANO4, ANO5, ANO7, ANO8, ANO9 and ANO10
+leave the catalyst of `RCT_2684901`. (vi): SLC26A8 and SLC26A2 are out of the pore test as carriers. (The muscle-type
+subunits of (iii), and TRPC4AP, TRPV5 and TRPV6 of (v), left their entities on 27 November 2026, as decision 9.132
+records.) Not built: the splits of Reactome reactions (the alpha-7 split of `RCT_629595`, the TRP split of
+`RCT_3295579`, ANO1, ANO2 and ANO6 as three populations, and Reactome's two K_ATP reactions), which the build refuses,
+recording that this item does not say how a population node of a reaction catalysed through an entity takes its
+catalysts (`ReactionSplit` in `mechanistic_pathway_learning/graph/reactome_import.py`); the six Kir2, Kir4 and Kir5
+genes out of Reactome's GIRK entity; CHRNA7's curated override; a test that a class's obligate partners are present, a
+class counting as assembled when one of its subunits is a catalyst; one weight per population over the same-pore
+reactions and the shared unit of the three nicotinic reactions, (iv) and (vii), which wait on `[P 1]` and `[P 3]`, so
+that each pore node, a population node included, takes one unit of its class or ion; and the test of (iii) for a pore
+from every source, amended 7 December 2026. The build log is
+`docs/drafts/item37a_structural_build_2026-12-04.progress.md`.
 
 **37b. A gene is brain-expressed when it reaches the threshold in any brain region, the classes that rule needs are
 added, and the expression values are attached after the last stage that adds gene nodes.** The owner, on genes whose
@@ -2885,14 +3026,36 @@ cholinergic class becomes three, striatal, NGFR-negative basal forebrain and NGF
 owner: "accepted"); and the pituitary becomes six classes, one per HPA lineage (the owner, 19 November 2026: "use HPA
 directly", and, asked whether each lineage is a class, "separate classes"). The orexin neurons are not a class at
 cluster resolution, being about 9 per cent of one cluster, and the drugs that look like theirs act at HCRTR1 and
-HCRTR2 on the neurons orexin projects to. (Ruled 3 and 4 December 2026, under decision 9.155 on the release of HPA pinned since 27 November 2026, whose 48 single-nucleus cluster types each take a class; the amendment is the owner's: "2 yes". Histaminergic is HPA's own type, with cluster 432 recorded beside it. Purkinje is the plain mean of HPA's 11 Purkinje nuclei and the other 31 nuclei of cluster 314, each put through HPA's own normalisation (option E; the owner: "option E. uniform method matters less with such a highly contaminated source like option H and I just think option E is nicer to reason about than option B."). Serotonergic (397), medial habenula (334) and the three forebrain cholinergic classes stay atlas-derived (the owner: "yes on those classes staying atlas-derived"), and how such a class is put on HPA's scale is open under 9.155. Three classes are added: orexinergic, which reverses the sentence above, since HPA's release holds the orexin neurons as a type of their own (the owner: "37b.1 add"); a cholinergic class from HPA's pooled type, whose medullary motor group has no other class (the owner: "confirmed"); and neurosecretory (the owner: "neurosecretory confirmed"). The other types' classes are listed in 9.155.) **The annotation order is a code defect, and its repair is not a change of
+HCRTR2 on the neurons orexin projects to. (Ruled 3 and 4 December 2026, under decision 9.155 on the release of HPA pinned since 27 November 2026, whose 48 single-nucleus cluster types each take a class; the amendment is the owner's: "2 yes". Histaminergic is HPA's own type, with cluster 432 recorded beside it. Purkinje is the plain mean of HPA's 11 Purkinje nuclei and the other 31 nuclei of cluster 314, each put through HPA's own normalisation (option E; the owner: "option E. uniform method matters less with such a highly contaminated source like option H and I just think option E is nicer to reason about than option B."). Serotonergic (397), medial habenula (334) and the three forebrain cholinergic classes stay atlas-derived (the owner: "yes on those classes staying atlas-derived"), and such a class is put on HPA's scale by HPA's own method (decision 9.155, ruled 7 December 2026; built on `main` since 12 December 2026). Three classes are added: orexinergic, which reverses the sentence above, since HPA's release holds the orexin neurons as a type of their own (the owner: "37b.1 add"); a cholinergic class from HPA's pooled type, whose medullary motor group has no other class (the owner: "confirmed"); and neurosecretory (the owner: "neurosecretory confirmed"). The other types' classes are listed in 9.155.) **The annotation order is a code defect, and its repair is not a change of
 what brain-expressed means** (the owner: "yes"): of 357 gene nodes whose brain expression is unknown on the
 12 November build, 182 are nodes a later build stage adds after `annotate_brain_expression` has run and are in the
 GTEx file by symbol, while every step that gates on `brain_expressed` reads unknown as not expressed. The values are
 attached after the last stage that adds gene nodes, built together with the region rule in one rebuild, with a test
 that fails while a gene node whose symbol is in the expression table carries no value. The before-and-after counts
 come only from that build and the code is committable before them (the owner, 20 November 2026: "oh. then i don't
-need the counts before it's committed for 8c"); they are `[P 2]`.
+need the counts before it's committed for 8c"); they are `[P 2]`. (Added 9 December 2026: the "before" is a build of `main` from just before 37b lands, so that the counts isolate 37b's change, and not the graph of 12 November 2026; the owner, 6 December 2026: "isolate 37b".)
+(Added 9 December 2026: the "before" of these counts, a build of `main` from just before 37b lands, runs the graphs and
+fine stages of `scripts/rebuild_data_layer.sh`, and the "after" is the v5 job's stage-1 graphs, counted before the job's
+stage 3 deletes them, because the job builds its final graphs on the regenerated BRENDA table and comparing with those
+would mix that change with 37b's; taking the counts there needs a small edit to `scripts/rebuild_v5_job.sh` before it is
+registered. The owner ruled this on 7 December 2026: "option a".) (Added 9 December 2026: the two additions above are superseded. The counts are taken on the v5 job's final graphs alone, with no "before" build, so they do not isolate 37b's change; the owner, 9 December 2026: "Count on v5 only", after "v5 rebuild doesn't have to isolate the effects of item 37 any more"; decision 9.171 (3).) **Amended 7 December 2026: the HPA side of the
+threshold is the regional file's TPM column** (the owner, 7 December 2026, asked which of the file's TPM, pTPM and
+nTPM columns is compared with 1: "D17 suggestion?", and on the session's suggestion of TPM: "17 option a accepted").
+TPM is the value in GTEx's own unit, before HPA's rescaling (pTPM) and normalisation (nTPM), so the one threshold
+meets one kind of value on both sides of the rule (the uniform-method rule, `CLAUDE.md`, Modelling). On the pinned
+version 26.0 file (SHA-256 `a6cd5e14`) 17,583 of its 20,162 genes reach 1 TPM in some region; 5,277 of the 20,162 are
+not brain-expressed on GTEx v10 (matched by symbol, 558 of them absent from GTEx), and 2,834 of those become
+brain-expressed (3,238 under pTPM, 2,998 under nTPM). Of the 720 genes of the ChEMBL 37 mechanism targets on disk
+(`data/raw/chembl/targets.json`, fetched 27 November 2026, which the rebuild extends), 71 that GTEx does not call
+brain-expressed become so under every column, and two depend on the column, SCN4A and SERPINC1, which reach 1 only
+under pTPM (0.6 TPM) and stay out. These are counts on the files, made on 7 December 2026, and not on a built graph.
+**CHRNA9 stays out and ruling B stands**: its largest regional value is 0.8 TPM (medulla oblongata), under 1, so the
+brain-expression filter still removes it, which is the ground of ruling B ("record only that the brain-expression
+filter removes it"; the owner, 13 November 2026: "B. sure"; `docs/item37_rulings_draft_2026-11-13.md` section 3). The
+ground given for TPM is the session's; asked on 7 December 2026 whether this amendment records it, and that CHRNA9
+stays out so that ruling B stands, the owner answered "yes". The region rule and the attachment order are built on
+`main` since 12 December 2026, the build reading the TPM column (`HPA_BRAIN_REGION_THRESHOLD_COLUMN`,
+`graph/build_physiology_graph.py`); the six pituitary lineage classes of this item are not built.
 
 **37c. A non-selective pore's calcium share is its own fractional calcium current, derived where none is measured by
 the raw constant-field solution with no calibration factor.** The owner, on the four-part reading of their "use
@@ -3242,7 +3405,29 @@ ruling of 11 October 2026 that was never built: the build holds no `clears` edge
 drug-to-metabolite edge, so no drug's metabolism is represented today, which is what the owner suspected when they
 asked for it to be checked. The quantities the split needs beyond those two are sourced first (the owner:
 "accepted. please start the sourcing pass") and are `[P 15]`. Decision 9.133 records the ruling and is closed with
-its build owed.
+its build owed. (Ruled 7 December 2026: "the next build" is the v5 rebuild, and what it applies is this table with
+its coverage expanded first. Asked whether the v5 graph takes the `clears` edges of 11 October 2026, each from an
+enzyme to a medication it clears with sign -1, which so far only the v4 `_enzymes` graph read by the comparative
+checks has carried (so "never built" above means never built into a graph the registered model reads), the owner
+answered "D22 option a. i) yes. ii) yes": into the registered v5 graph; that answer is also their ruling on decision
+9.107 (b); and CPIC's 56 pairs (`docs/label_source_review.md` 15.5 and 16.2) are considered with it. Told that item 24
+of `docs/exploration_queue.md` finds the table "is not a table of which enzyme clears which drug" and finds no UGT and
+no CYP3A4 row in it, and that without decision 9.107 (a) every `clears` edge is silent, they added: "so try to expand
+coverage once fable is available". Read so by the session and confirmed by the owner on 7 December 2026 ("the first
+interpretation"): before the rebuild's fine stage builds `graph_full_neuronal_split_binders_drugs_v5`, a Fable pass
+under item 24 sources which enzymes clear each study medication, two sources per pair where possible, and the v5 graph
+takes a `clears` edge for each pair the pass sources; the rebuild waits for the pass (the owner: "the rebuild waits til
+then"). CPIC's pairs are a source the pass weighs, not edges of their own (the owner: "ok"). The edges of the 23 FDA
+rows marked `gives_an_edge` stay unless a source contradicts one; such a row is put to a Fable pass first and then to
+the owner, and the disagreement is recorded beside it (the owner: "bringing contradiction to me is fine as long as Fable
+is consulted first"). The rows, their sources and their count are added to this item when the pass is done. This item's
+own form, the universal clearance node, stays registered and not built (`[P 15]`); once it is built the `clears` edges
+are removed, as long as they are no longer needed (the owner: "removed as long as they aren't needed anymore"). Until
+the combined perturbations enter the confirmatory loss by default, as decision 9.107 (a) rules (7 December 2026; not
+yet built: `experiments/run_main_model.py` reads them only under `--combined-perturbations`, whose default is None),
+the edges are silent in every perturbation of the study, none of which moves an enzyme together with a medication. Not a
+registered-rules change, so no `Amends:` trailer: `configs/registered_rules.json` names no clearing table and no graph.
+Outcome-blind: the held-out set is not drawn and no lockbox run has been made.)
 
 **37l. The expression scales are reconciled by converting bulk TPM onto the nuclei nCPM scale with a measured
 per-gene term.** The owner, 18 November 2026: "for the TPM confounds, go with option D. record the numerical
@@ -3384,7 +3569,17 @@ as pinned and flagged for follow-up, those compartments carrying no oxidised glu
 factor this registration does not split, and the peptide receptor bands. Both were deferred by the owner on
 19 November 2026 and neither is filled here. The third deferral the owner made with them, how the calibrated
 regression scores a depletion study for a soft bound, is not item 37's and has moved to decision 9.59, where that
-regression lives.
+regression lives. (Ruled 6 December 2026: the Fable choice and recommendation of `docs/records/2026-12/r8_choice_2026-12-03.md` are
+accepted; the owner: "accept its R8 recommendation". Ambient serotonin takes option A: 1.4 nM, zero-net-flux
+microdialysis in the frontal cortex of awake mice (Mathews et al. 2004). **It is learned inside its evidence range,
+0.7 to 2.8 nM** (the four zero-net-flux values, two laboratories and two species), seeded at 1.4 nM; the owner:
+"learned serotonin only if it has known bounds, else fixed", and on the wording shown, "Yes for serotonin range learn",
+so an ambient value with no sourced range would be fixed at its value. The voltammetry values (40 to 77 nM) are
+recorded beside the row and not used, and a comparison of serotonin's ambient level with another transmitter's is
+marked method-dependent. The peptide receptor bands take option (b) per peptide, with (c) as its fallback: where a
+peptide's extracellular level is sourced, its ambient value is a band from the measured dialysate concentration to
+that concentration divided by the lowest sourced recovery for that peptide, learned inside the band under 37g; where
+none is sourced, the receptor takes 37f (4)'s learned per-relation-type fallback headroom.)
 
 **What this amendment changes in the registration, and what it does not.** It registers the rules above before they
 are built, which is what decision 9.129 left owed and what the owner asked for; every number a rule still needs is a
@@ -3405,7 +3600,7 @@ sensitivity rank, which the owner put after this registration ("should happen af
 records decision 9.129 and the draft's own list leave owed, among them the reading rules of 17 to 20 November 2026 as
 rows of their own and lines in `CLAUDE.md`, the three committed Kp,uu values of decision 9.123, the GENCODE licence
 row and GTEx recorded as unverified in `docs/data_sources.md`, and that document's single-cell-type row; and the
-drug-target screen's identifier-cache repair. Decision 9.132 holds that list in one place.
+drug-target screen's identifier-cache repair. Decision 9.132 holds that list in one place. (Added 9 December 2026: the dry run is rebuilt once the rest of item 37 is built, the owner, 6 December 2026: "dry run waits for rest of item 37"; and the measured sensitivity rank is exploration item 1's, the rank of the labelled outcomes' sensitivities to the sign-disputed edges, the owner, of that phrase: "was referring to item 1's label sensitivity but both would be nice", the other, the rank of the predictions' sensitivities to the parameters, being wanted and not owed.)
 
 Amendment, 23 November 2026 (second), written before any lockbox run and before the held-out set has been drawn
 (decision 1.1 is open).
@@ -3585,7 +3780,12 @@ file's crawl delay, a directive to crawlers; a staff post in a forum is a weaker
 terms page states a limit. A request the service refuses with HTTP 429 or 503 is retried after the delay its
 Retry-After header gives, or else after 10 seconds doubling with each attempt, and the spacing then doubles for the
 rest of the run, up to the 10 seconds the crawl delay states; `experiments/fetch_record_identifier_crosswalk.py`
-carries the same rule. At one second the search is estimated at about a day and a half of continuous running, with
+carries the same rule. **Amended 6 December 2026: a 500 is backed off as a 429 or a 503 is** (the owner: "yes, amend
+item 38 for 500", after ruling that "retrying 503 also counts for 500"; decision 9.163). A request answered with HTTP
+500 is retried after the delay its Retry-After header gives, or else after 10 seconds doubling with each attempt, and
+the spacing then doubles for the rest of the run up to the same ceiling of 10 seconds. Before this amendment a 500 was
+retried after 10, 20 and 30 seconds, as any other failure is, and did not slow the pace. None of the three answers is a
+refusal (`CLAUDE.md`, "Reading sources"). At one second the search is estimated at about a day and a half of continuous running, with
 the further counts `[P 23]` needs. The 10-second spacing and the 13 days above are superseded and kept as the record. The text-mined count of the released literature table
 (`data/releases/v0.4/literature/literature_reports.parquet`, distinct `pmid` per cell, as
 `experiments/rekey_literature_to_fine.py` re-keys it) is kept beside the search's count and does not replace it.
@@ -3868,7 +4068,12 @@ takes over one cycle (the owner: "middle point of the oscillation", then "R10 yo
 oscillating. The centre of a cycle is not a steady state, so implicit differentiation does not apply there: where a
 symptom's maximum falls on such a level, the gradient is taken by unrolling one cycle of the relaxation and
 backpropagating through its steps (the owner: "R12 i"), so it is the gradient of the value the model predicts. Its cost
-grows with the cycle's length.
+grows with the cycle's length. **Stability and the iteration** (added with item 42, 7 December 2026): the undamped
+iteration settles on a state only where every eigenvalue of the map's Jacobian has magnitude below one; while the gain
+clamp stands every eigenvalue is at most 0.9, so it always does. When the clamp is removed (37f (5)) the continuous-time
+system the encoder stands for calls a state stable where every eigenvalue's real part is below one, which the
+iteration's magnitude test does not match for a strong negative feedback loop; so (4)'s stability test, once built,
+reads the continuous-time condition. (The session's reasoning from linear stability theory, not a source reading.)
 
 (5) **Several steady states: the branch from rest is read** (the owner: "R11 yes, a"). It replaces 37f's noisy-OR
 over every stable state found. A state the system does not reach from rest as the exposure rises does not enter the
@@ -3896,6 +4101,149 @@ so once a finer sampling moves no maximum by more than the tolerance, more level
 
 It changes no label, split, baseline, threshold or level, and no code: the encoder of 37f is not built, and this item
 is built with it. It is outcome-blind: no held-out set has been drawn, decision 1.1 being open.
+
+Amendment, 7 December 2026, written before any lockbox run and before any confirmatory run; no held-out set has been
+drawn (decision 9.165 removed the single draw in favour of cross-validation, whose design is open).
+
+**41. A perturbation with no label-grade positive enters the perturbation set with its evidenced negatives alone
+(decision 9.92).** The owner, 7 December 2026, asked whether the evidenced negatives of a perturbation with no
+positive record of a label grade are used, with the options "No, as built", "Yes. It is added with its negatives
+alone" and "Only where it has grade C records": "D36 option b"; then, asked whether the change is registered as a
+dated amendment item, since it changes the perturbation set and so the leakage groups: "yes".
+
+(1) **What changes.** As built, `load_experiment_data` (`mechanistic_pathway_learning/evaluation/experiment_data.py`)
+takes the perturbation set from the evidence rows of the label grades (A and B, `DEFAULT_LABEL_GRADES`), and a row of
+the label selection that names its `evidenced_negative_source` is placed only on a perturbation of that set; every
+other such row is counted under `evidenced_negative_rows_whose_pair_is_not_in_the_table` and placed nowhere. Under
+this item a perturbation that carries such a row and has no positive record of a label grade is added to the
+perturbation set, whether the evidence table holds grade C records of it or no record at all, with its evidenced
+negatives as its only labels; a pair of it whose only evidence is grade C is masked, as on any perturbation
+(`--mask-grades C`), and every other pair of it is unlabelled.
+
+(2) **What it does not change.** On its own it admits no compound that the admission rules leave out (group N of the
+ATC code, or item 14 with item 31), which it does not amend (the owner, 7 December 2026, asked whether that is so:
+"correct"). Decision 9.50's sentence that "perturbations with soft evidence only are not added to the perturbation
+set", which concerns soft priors, is not changed by it. It changes no rule of `configs/registered_rules.json` and no
+hypothesis, baseline, threshold or level, and item 34d's likelihood is applied as registered.
+
+(3) **What follows from it.** The perturbation set grows, so the leakage groups change, by the reasoning item 12a
+registers ("That changes the perturbation set, so it changes the leakage groups, so it changes the held-out draw"),
+and with them the folds of the cross-validation that decision 9.165 puts in place of the single draw. Every pair of
+an added perturbation that is not masked is scored as a negative, as on any perturbation, so the added perturbations
+add negatives to every scored symptom; and item 34d's r(t, s), "the cell's labelled share on the fit rows", falls for
+the gene perturbations, each added perturbation bringing unlabelled pairs and no positive. These effects are read
+from the code and the registration, not measured. How a gene with no HPO disease entry is seeded and grouped is
+stated when it is built.
+
+(4) **When.** Not built. It is built before the perturbation set is fixed for the scored runs, and the perturbations
+and pairs it adds are counted on the rebuilt v5 tables and reported with the build and the date.
+
+Not a registered-rules change, so no `Amends:` trailer: `configs/registered_rules.json` holds no rule on the
+perturbation set or the label grades. It is outcome-blind: no held-out set has been drawn and no confirmatory result
+exists.
+
+**Added 9 December 2026 (built):** the item is built on `main` as of 9 December 2026, so (4)'s "Not built" no longer
+holds. `load_experiment_data` and `perturbations_with_evidenced_negatives_alone`
+(`mechanistic_pathway_learning/evaluation/experiment_data.py`) build it; the loader (1) describes as built is the one
+before 9 December 2026, kept as `enter_with_evidenced_negatives_alone=False` for comparisons, and no run passes it. A
+perturbation is brought in by a row of the label selection with `counts_as_negative` that names its
+`evidenced_negative_source`, on a symptom that is a column of the load, when the loader, after its relation, symptom,
+layer and combination filters, holds no positive of a label grade for it; a row that names no source, or one on a
+symptom that is not a column, brings nothing in. Its outcomes stay 0 and its evidenced negatives are its only labels.
+How it is seeded and grouped, which (3) left to the build ("How a gene with no HPO disease entry is seeded and grouped
+is stated when it is built"), follows the evidence assembler's own rules
+(`mechanistic_pathway_learning/evidence/assemble_evidence_table.py`, and `allele_of` in
+`mechanistic_pathway_learning/evidence/allele_mechanisms.py`), so it adds no new way of seeding:
+
+- when the evidence table holds any row of it, of any grade, relation or report count (a grade C record, a record with
+  no positive report), its seeds, label, leakage group, disease cluster and layer are read from its first row, as the
+  assembler wrote them;
+- when the table holds no row of it, a bare gene id (the assembler's id for a loss of function or an untyped allele)
+  is seeded -1, and a gain of function (`<gene>|gain_of_function`, a hypermorph) +1, on the graph's gene node of that
+  symbol, as the assembler seeds a monogenic report (decision 9.54). Its leakage group is its gene. Its disease cluster
+  is the one the evidence table gives the gene's other alleles (the assembler gives every allele of a gene one
+  cluster), and otherwise `cluster:<gene>`, the assembler's cluster for a gene no monogenic report links to a disease,
+  which holds the gene alone; on a table written before disease clusters existed it is the gene. Under
+  `disease_cluster_and_targets` it is joined, as any gene perturbation is, to a compound that targets its gene node.
+  Its layer is its gene node's, so `metabolic_layer_only` leaves it out when that node is outside the metabolic layer.
+  The Phenopacket Store diseases of its individuals are not read and join it to no cluster;
+- left out, each listed by reason in the loader's summary (`perturbations_with_evidenced_negatives_not_entered`): a
+  compound with no row of the evidence table, since only the admission rules (group N of the ATC code, or item 14 with
+  item 31) put a compound there; an allele with no row that is neither a bare gene nor a gain of function (a neomorph,
+  seeded on the targets of its curated mechanism edges in `configs/neomorphic_alleles.csv`, which the loader does not
+  read); and a gene that is not a gene node of the graph.
+
+The summary lists the perturbations entered (`perturbations_entered_with_evidenced_negatives_alone`) and those seeded
+from a gene node (`of_them_seeded_from_a_graph_gene_node`). Tests: `tests/test_label_negative_sources.py`,
+`test_a_perturbation_without_a_label_grade_positive_enters_with_its_evidenced_negatives_alone` and
+`test_what_brings_a_perturbation_in_with_its_evidenced_negatives_alone_and_how_it_is_grouped`. The counts (4) asks for
+on the rebuilt v5 tables are not yet taken; they are owed once those tables are built.
+
+**42. The linear-response encoder's steady state is solved by a root-finder, and a perturbation has settled when every
+node is within a per-node tolerance** (amends item 7; decision 9.157; builds the solver of 37f (7) and item 40 (4) on
+the linear encoder). Item 7 registered that "both encoders iterate until the relative change falls below 1e-3". For the
+linear-response encoder the iteration is replaced, as 37f (7) rules ("the damped iteration replaced by a root-finder
+with implicit differentiation, started from rest") and item 40 (4) specifies ("accelerated by Anderson mixing. The
+backward pass differentiates implicitly, with a matrix-free iterative solve"), and built first on the encoder as it
+stands, before 37f's saturation, floor and headroom (decision 9.157, 30 November 2026). (This amendment takes item 42;
+item 41, above, is decision 9.92's; the fine-symptom-list amendment,
+`docs/drafts/amendment_fine_symptom_list_draft.md`, which held 41 provisionally, takes the next free number when it is
+registered.)
+
+(1) **What is solved.** A fixed point of the encoder's round, h = P(sum_r gain_r S_r h + u), P being the extracellular
+pool's mean and the presence mask. The round is undamped since the owner's ruling of 7 December 2026 ("i don't want
+damping any more"); a damping d in (0, 1] is kept as a parameter for a transient reading and never moves the fixed
+point. **In this build only**, the 0.9 gain clamp and the `normalisation` divisor stay (9.157 (b)), because a linear
+map without them can have no stable state; with them the map is a contraction with one fixed point, the one item 7's
+iteration reached, so the solver can be checked against it. The registered design is otherwise: 37f (5) removes the
+clamp and item 40 (5) admits several stable states and reads the branch continued from rest, and from the saturation
+commit on the solver does not assume uniqueness.
+
+(2) **The solver.** From rest (the zero state; no state is carried from an earlier call or epoch, 9.157 (e)), by
+Anderson mixing of the undamped round h <- sum_r gain_r (S_r h) + u, then the extracellular pool and the presence mask,
+with coefficients per perturbation (per seed column under the registered `forward_cone` normalisation), so that no
+perturbation's result depends on the batch it shares. The solve runs in float64, forward and backward, whatever the
+parameters' format, and the response returns in the parameters' format (the owner, 2 December 2026: "(b) float64 and
+keep 1e-10"), so that a node exactly zero under the parameters settles below the reach threshold of 9.158 (3). A
+perturbation Anderson mixing has not settled within its cap is run by the plain undamped iteration from rest (9.157
+(d)). Damping is removed (the owner, 7 December 2026: "i don't want damping any more"); it never moved the fixed point.
+The backward pass differentiates the fixed point implicitly: the adjoint system w = g + J^T w is solved matrix-free by
+the same mixing, J^T applied by reverse-mode products, so no per-round graph is kept.
+
+(3) **The stopping rule.** A perturbation has settled when, at every node and channel, the residual is at most rtol
+times the node's value plus atol: |F(h) - h| <= rtol |h| + atol, F the undamped round, so F(h) - h is the steady-state
+residual (the owner, 30 November 2026: "shouldn't it be max relative change in node activation between rounds?"). rtol
+is **1e-12** and atol is **1e-12** (the owner, 7 December 2026: "originally i had the rtol around 1e-12 and 1e-10. what
+about using those?"; 1e-12 keeps the reach-threshold guarantee below and 1e-10 does not). The guarantee: while the gain
+clamp stands one round contracts by at most q = 0.9 in the max norm, so every node settles within (rtol M + atol)/(1 - q)
+of the fixed point, M the largest node; with rtol M + atol at most 1e-11 = 1e-10 (1 - q) no node crosses 9.158 (3)'s
+reach threshold of 1e-10. M is measured on `data/releases/v0.4/graph_full` (the graph on this machine, 7 December 2026:
+M = 0.50 at the untrained gains, `experiments/measure_root_finder.py --largest-node`), so rtol M + atol is 1.5e-12,
+inside the budget, which holds while M stays below about 10; M is re-checked on the v5 graph when it is built (CLAUDE.md,
+"A measurement carries the graph it was taken on"). atol lets a node whose settled value is zero finish, which a purely
+relative test never does and the negative edges allow (9.157 (a)). item 7's registered 1e-3, the Frobenius norm of the
+whole batch, is replaced for the linear-response encoder; message passing keeps 1e-3 as registered (clause (5)).
+
+(4) **When it does not settle.** A perturbation that has settled neither within Anderson mixing's cap nor within the
+fallback's is not returned silently: a warning gives the worst node's change against its allowance, the run record
+counts the calls that left one unsettled, and its last state is differentiated as though it were the fixed point. **This
+holds until the saturation commit**, after which item 40 (4) replaces it: a level that does not settle is read at the
+centre of its oscillation, flagged and its gradient taken by unrolling one cycle. An adjoint solve that does not settle
+stops the run.
+
+(5) **What does not change.** The message-passing encoder keeps item 7's rule as registered (the relative change of its
+whole state below 1e-3): 9.157 builds the root-finder on the linear-response encoder only, and item 24 records that
+message passing does not hold the perturbation on, so item 7 was met by the linear-response encoder only. The
+`normalisation` rule and the gain clamp stay until the commit that puts saturation inside the loop (9.157 (b)). The
+claim item 7 supports, the subthreshold steady state, stands. A set number of rounds from h(0) = u stays available as a
+transient reading at a chosen round; it solves no steady state and is not a registered prediction (item 40, "Why the
+peak over iteration rounds is not used").
+
+(6) **History.** The measurement item 7 quotes ("1e-3 is reached at 23 steps" at the contraction bound, and 14 and 11
+at gains of 0.7 and 0.5) is of the iteration this replaces; it stays as the record of that rule.
+
+It changes no label, split, baseline, head, threshold or level. It is outcome-blind: no held-out set has been drawn,
+decision 1.1 being open.
 
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the

@@ -1,0 +1,225 @@
+=== MAR08543
+  v2.0.1: thyroid peroxidase (3-iodo-L-tyrosine)
+    3-iodo-L-tyrosine[c] + iodine[c] -> 3,5-diiodo-L-tyrosine[c] + H+[c] + iodide[c]
+    genes: TPO
+    ec:  refs:  subsystem: ['Tyrosine metabolism'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_8543 kegg: R03973 recon3d: IDHPOXOX2b
+  v2.1.1: absent
+  twin(s) by rxnRetired: ['MAR06794']
+=== MAR08544
+  v2.0.1: thyroid peroxidase (iodine)
+    iodine[c] + tyrosine[c] -> 3-iodo-L-tyrosine[c] + H+[c] + iodide[c]
+    genes: TPO
+    ec:  refs:  subsystem: ['Tyrosine metabolism'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_8544 kegg: R03539 recon3d: IDHPOXOXb
+  v2.1.1: absent
+  twin(s) by rxnRetired: ['MAR06793']
+=== MAR10423
+  v2.0.1: Transport of Phenylacetylglycine, Extracellular
+    phenylacetylglycine[c] <=> phenylacetylglycine[e]
+    genes: (none)
+    ec:  refs:  subsystem: ['Transport reactions'] from: Recon3D
+    rhea:  master  spont: 0 retired: PHACGLYt kegg:  recon3d: PHACGLYt
+  v2.1.1: absent
+  twin(s) by rxnRetired: ['MAR08798']
+=== MAR10424
+  v2.0.1: Exchange of phenylacetylglycine
+    phenylacetylglycine[e] <=> 
+    genes: (none)
+    ec:  refs:  subsystem: ['Exchange/demand reactions'] from: Recon3D
+    rhea:  master  spont: 0 retired: EX_phacgly[e] kegg:  recon3d: EX_phacgly[e]
+  v2.1.1: absent
+  twin(s) by rxnRetired: ['MAR09449']
+=== MAR12221
+  v2.0.1: Exchange of Hyocholic acid, gamma-Muricholate
+    hyocholic acid[e] <=> 
+    genes: (none)
+    ec:  refs:  subsystem: ['Exchange/demand reactions'] from: Recon3D
+    rhea:  master  spont: 0 retired: EX_hyochol[e] kegg:  recon3d: EX_hyochol[e]
+  v2.1.1: absent
+  twin(s) by rxnRetired: ['MAR10087']
+=== MAR12230
+  v2.0.1: Exchange of Taurohyocholic acid
+    taurohyocholic acid[e] <=> 
+    genes: (none)
+    ec:  refs:  subsystem: ['Exchange/demand reactions'] from: Recon3D
+    rhea:  master  spont: 0 retired: EX_thyochol[e] kegg:  recon3d: EX_thyochol[e]
+  v2.1.1: absent
+  twin(s) by rxnRetired: ['MAR10083']
+=== MAR12262
+  v2.0.1: hyocholic acid ABC bile acid transporter
+    ATP[c] + H2O[c] + hyocholic acid[c] -> ADP[c] + H+[c] + Pi[c] + hyocholic acid[e]
+    genes: ABCC2 or ABCB11 or ABCC3
+    ec:  refs: PMID:25210150;PMID:26579438 subsystem: ['Transport reactions'] from: Recon3D
+    rhea:  master  spont: 0 retired: HYOCHOLabc kegg:  recon3d: HYOCHOLabc
+  v2.1.1: absent
+  twin(s) by rxnRetired: ['MAR10103']
+=== MAR12294
+  v2.0.1: taurohyocholic acid ABC bile acid transporter
+    ATP[c] + H2O[c] + taurohyocholic acid[c] -> ADP[c] + H+[c] + Pi[c] + taurohyocholic acid[e]
+    genes: ABCC2 or ABCB11 or ABCC3
+    ec:  refs: PMID:25210150;PMID:26579438 subsystem: ['Transport reactions'] from: Recon3D
+    rhea:  master  spont: 0 retired: THYOCHOLabc kegg:  recon3d: THYOCHOLabc
+  v2.1.1: absent
+  twin(s) by rxnRetired: ['MAR10101']
+=== MAR04696
+  v2.0.1: choline dehydrogenase (choline)
+    choline[c] + NAD+[c] -> betaine aldehyde[c] + H+[c] + NADH[c]
+    genes: CHDH
+    ec:  refs:  subsystem: ['Glycine, serine and threonine metabolism'] from: HMRdatabase
+    rhea: RHEA:33051 master RHEA:33051 spont: 0 retired: HMR_4696 kegg: R08557 recon3d: HMR_4696
+  v2.1.1: absent
+=== MAR04697
+  v2.0.1: p-cumic alcohol:NAD+ oxidoreductase
+    betaine aldehyde[c] + H2O[c] + NAD+[c] -> betaine[c] + 2 H+[c] + NADH[c]
+    genes: ALDH7A1
+    ec:  refs: PMID:10505788;PMID:7646513 subsystem: ['Glycine, serine and threonine metabolism'] from: HMRdatabase
+    rhea: RHEA:15305 master RHEA:15305 spont: 0 retired: HMR_4697 kegg: R02565 recon3d: r0552
+  v2.1.1: absent
+=== MAR04698
+  v2.0.1: p-Cumic alcohol:NADP+ oxidoreductase
+    betaine aldehyde[c] + H2O[c] + NADP+[c] -> betaine[c] + 2 H+[c] + NADPH[c]
+    genes: ALDH7A1
+    ec:  refs: PMID:10505788;PMID:7646513 subsystem: ['Glycine, serine and threonine metabolism'] from: HMRdatabase
+    rhea: RHEA:30067 master RHEA:30067 spont: 0 retired: HMR_4698 kegg: R02566 recon3d: r0553
+  v2.1.1: absent
+=== MAR00052
+  v2.0.1: 5-Hydroxy-L-Tryptophan Secretion via Secretory Vesicle (ATP Driven)
+    5-hydroxy-L-tryptophan[c] + ATP[c] + H2O[c] -> 5-hydroxy-L-tryptophan[e] + ADP[c] + H+[c] + Pi[c]
+    genes: SLC18A1 or SLC18A2
+    ec:  refs: PMID:12827358;PMID:15383652 subsystem: ['Transport reactions'] from: Recon3D
+    rhea:  master  spont: 0 retired: 5HTRPVESSEC kegg:  recon3d: 5HTRPVESSEC
+  v2.1.1: absent
+  twin(s) by rxnRetired: ['MAR07634']
+=== MAR06793
+  v2.0.1: thyroid peroxidase (iodine)
+    iodine[c] + tyrosine[c] -> 3-iodo-L-tyrosine[c] + H+[c] + hydroiodic acid[c]
+    genes: TPO
+    ec:  refs:  subsystem: ['Steroid metabolism'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_6793 kegg: R03539 recon3d: HMR_6793
+  v2.1.1: thyroid peroxidase (iodine)
+    iodine[c] + tyrosine[c] -> 3-iodo-L-tyrosine[c] + H+[c] + iodide[c]
+    genes: TPO
+    ec:  refs:  subsystem: ['Tyrosine metabolism'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_6793;MAR08544 kegg: R03539 recon3d: HMR_6793
+=== MAR06794
+  v2.0.1: thyroid peroxidase (3-iodo-L-tyrosine)
+    3-iodo-L-tyrosine[c] + iodine[c] -> 3,5-diiodo-L-tyrosine[c] + H+[c] + hydroiodic acid[c]
+    genes: TPO
+    ec:  refs:  subsystem: ['Steroid metabolism'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_6794 kegg: R03973 recon3d: HMR_6794
+  v2.1.1: thyroid peroxidase (3-iodo-L-tyrosine)
+    3-iodo-L-tyrosine[c] + iodine[c] -> 3,5-diiodo-L-tyrosine[c] + H+[c] + iodide[c]
+    genes: TPO
+    ec:  refs:  subsystem: ['Tyrosine metabolism'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_6794;MAR08543 kegg: R03973 recon3d: HMR_6794
+=== MAR07634
+  v2.0.1: transport of 5-hydroxy-L-tryptophan (cytosol to extracellular)
+    3 5-hydroxy-L-tryptophan[c] + 2 ATP[c] + 2 H2O[c] -> 3 5-hydroxy-L-tryptophan[e] + 2 ADP[c] + 2 H+[c] + 2 Pi[c]
+    genes: SLC18A1 or SLC18A2
+    ec:  refs:  subsystem: ['Transport reactions'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_7634 kegg:  recon3d: 
+  v2.1.1: transport of 5-hydroxy-L-tryptophan (cytosol to extracellular)
+    3 5-hydroxy-L-tryptophan[c] + 2 ATP[c] + 2 H2O[c] -> 3 5-hydroxy-L-tryptophan[e] + 2 ADP[c] + 2 H+[c] + 2 Pi[c]
+    genes: (none)
+    ec:  refs:  subsystem: ['Transport reactions'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_7634;MAR00052 kegg:  recon3d: 
+=== MAR08798
+  v2.0.1: Transport of phenylacetylglycine
+    phenylacetylglycine[c] <=> phenylacetylglycine[e]
+    genes: (none)
+    ec:  refs: PMID:19072164 subsystem: ['Transport reactions'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_8798 kegg:  recon3d: HMR_8798;PHEACGLYsec
+  v2.1.1: Transport of phenylacetylglycine
+    phenylacetylglycine[c] <=> phenylacetylglycine[e]
+    genes: (none)
+    ec:  refs: PMID:19072164 subsystem: ['Transport reactions'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_8798;MAR10423 kegg:  recon3d: HMR_8798;PHEACGLYsec
+=== MAR09449
+  v2.0.1: Exchange of phenylacetylglycine
+    phenylacetylglycine[e] <=> 
+    genes: (none)
+    ec:  refs:  subsystem: ['Exchange/demand reactions'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_9449 kegg:  recon3d: EX_pheacgly[e]
+  v2.1.1: Exchange of phenylacetylglycine
+    phenylacetylglycine[e] <=> 
+    genes: (none)
+    ec:  refs:  subsystem: ['Exchange/demand reactions'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_9449;MAR10424 kegg:  recon3d: EX_pheacgly[e]
+=== MAR10083
+  v2.0.1: Exchange of taurohyocholic acid
+    taurohyocholic acid[e] <=> 
+    genes: (none)
+    ec:  refs: PMID:17404808;PMID:19498215 subsystem: ['Exchange/demand reactions'] from: 
+    rhea:  master  spont: 0 retired: HMR_10083 kegg:  recon3d: 
+  v2.1.1: Exchange of taurohyocholic acid
+    taurohyocholic acid[e] <=> 
+    genes: (none)
+    ec:  refs: PMID:17404808;PMID:19498215 subsystem: ['Exchange/demand reactions'] from: 
+    rhea:  master  spont: 0 retired: HMR_10083;MAR12230 kegg:  recon3d: 
+=== MAR10087
+  v2.0.1: Exchange of hyocholic acid
+    hyocholic acid[e] <=> 
+    genes: (none)
+    ec:  refs: PMID:17404808;PMID:19498215 subsystem: ['Exchange/demand reactions'] from: 
+    rhea:  master  spont: 0 retired: HMR_10087 kegg:  recon3d: 
+  v2.1.1: Exchange of hyocholic acid
+    hyocholic acid[e] <=> 
+    genes: (none)
+    ec:  refs: PMID:17404808;PMID:19498215 subsystem: ['Exchange/demand reactions'] from: 
+    rhea:  master  spont: 0 retired: HMR_10087;MAR12221 kegg:  recon3d: 
+=== MAR10101
+  v2.0.1: transport of taurohyocholic acid (cytosol to extracellular)
+    ATP[c] + H2O[c] + taurohyocholic acid[c] -> ADP[c] + H+[c] + Pi[c] + taurohyocholic acid[e]
+    genes: ABCB11 or ABCC3
+    ec:  refs: PMID:17404808;PMID:19498215 subsystem: ['Transport reactions'] from: 
+    rhea:  master  spont: 0 retired: HMR_10101 kegg:  recon3d: 
+  v2.1.1: transport of taurohyocholic acid (cytosol to extracellular)
+    ATP[c] + H2O[c] + taurohyocholic acid[c] -> ADP[c] + H+[c] + Pi[c] + taurohyocholic acid[e]
+    genes: ABCC2 or ABCB11 or ABCC3
+    ec:  refs: PMID:17404808;PMID:19498215 subsystem: ['Transport reactions'] from: 
+    rhea:  master  spont: 0 retired: HMR_10101;MAR12294 kegg:  recon3d: 
+=== MAR10103
+  v2.0.1: transport of hyocholic acid (cytosol to extracellular)
+    ATP[c] + H2O[c] + hyocholic acid[c] -> ADP[c] + H+[c] + Pi[c] + hyocholic acid[e]
+    genes: ABCB11 or ABCC3
+    ec:  refs: PMID:17404808;PMID:19498215 subsystem: ['Transport reactions'] from: 
+    rhea:  master  spont: 0 retired: HMR_10103 kegg:  recon3d: 
+  v2.1.1: transport of hyocholic acid (cytosol to extracellular)
+    ATP[c] + H2O[c] + hyocholic acid[c] -> ADP[c] + H+[c] + Pi[c] + hyocholic acid[e]
+    genes: ABCC2 or ABCB11 or ABCC3
+    ec:  refs: PMID:17404808;PMID:19498215 subsystem: ['Transport reactions'] from: 
+    rhea:  master  spont: 0 retired: HMR_10103;MAR12262 kegg:  recon3d: 
+=== MAR08441
+  v2.0.1: choline dehydrogenase (choline)
+    choline[m] + FAD[m] -> betaine aldehyde[m] + FADH2[m]
+    genes: CHDH
+    ec:  refs:  subsystem: ['Glycine, serine and threonine metabolism'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_8441 kegg:  recon3d: CHOLD2m
+  v2.1.1: choline dehydrogenase (choline)
+    choline[m] + ubiquinone[m] -> betaine aldehyde[m] + ubiquinol[m]
+    genes: CHDH
+    ec:  refs: PMID:1218095;PMID:9630673;PMID:34428349 subsystem: ['Glycine, serine and threonine metabolism'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_8441 kegg:  recon3d: CHOLD2m
+=== MAR06793
+  v2.0.1: thyroid peroxidase (iodine)
+    iodine[c] + tyrosine[c] -> 3-iodo-L-tyrosine[c] + H+[c] + hydroiodic acid[c]
+    genes: TPO
+    ec:  refs:  subsystem: ['Steroid metabolism'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_6793 kegg: R03539 recon3d: HMR_6793
+  v2.1.1: thyroid peroxidase (iodine)
+    iodine[c] + tyrosine[c] -> 3-iodo-L-tyrosine[c] + H+[c] + iodide[c]
+    genes: TPO
+    ec:  refs:  subsystem: ['Tyrosine metabolism'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_6793;MAR08544 kegg: R03539 recon3d: HMR_6793
+=== MAR06794
+  v2.0.1: thyroid peroxidase (3-iodo-L-tyrosine)
+    3-iodo-L-tyrosine[c] + iodine[c] -> 3,5-diiodo-L-tyrosine[c] + H+[c] + hydroiodic acid[c]
+    genes: TPO
+    ec:  refs:  subsystem: ['Steroid metabolism'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_6794 kegg: R03973 recon3d: HMR_6794
+  v2.1.1: thyroid peroxidase (3-iodo-L-tyrosine)
+    3-iodo-L-tyrosine[c] + iodine[c] -> 3,5-diiodo-L-tyrosine[c] + H+[c] + iodide[c]
+    genes: TPO
+    ec:  refs:  subsystem: ['Tyrosine metabolism'] from: HMRdatabase
+    rhea:  master  spont: 0 retired: HMR_6794;MAR08543 kegg: R03973 recon3d: HMR_6794

@@ -1,0 +1,10 @@
+{
+ "address": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3AATP2A1+OR+gene_exact%3AATP2A2+OR+gene_exact%3AATP2A3+OR+gene_exact%3AATP2B1+OR+gene_exact%3AATP2B2+OR+gene_exact%3AATP2B3+OR+gene_exact%3AATP2B4+OR+gene_exact%3AATP2C1+OR+gene_exact%3AATP2C2+OR+gene_exact%3AITPR1+OR+gene_exact%3AITPR2+OR+gene_exact%3AITPR3+OR+gene_exact%3ARYR1+OR+gene_exact%3ARYR2+OR+gene_exact%3ARYR3+OR+gene_exact%3ATMCO1%29+AND+organism_id%3A9606+AND+reviewed%3Atrue&fields=accession%2Cgene_primary%2Ccc_subcellular_location%2Ccc_catalytic_activity&format=tsv&size=50",
+ "read": true,
+ "requested_at": "2026-12-04T22:20:00Z",
+ "status_code": 200,
+ "content_type": "text/plain;format=tsv",
+ "bytes": 12924,
+ "sha256": "fbfd0d943d5ff182ab4543d628e87925b19220c3b717350956285289bb62a5fd",
+ "saved_as": "docs/records/2026-12/human_gem_v2_1_1_adjudication_2026-12-04/pages/fbfd0d943d5ff182.txt"
+}

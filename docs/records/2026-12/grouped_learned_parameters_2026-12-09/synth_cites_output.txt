@@ -1,0 +1,90 @@
+ok   OD:201-201: fixed weight with no nonlinearity
+ok   OD:201-201: adding no learned parameter
+ok   RI:590-590: reversible=False, subsystem="Reactome"
+ok   CL:1-400: the closest version to physiology is used
+ok   OD:201-201: relation's shared linear gain
+ok   SS:160-160: one global ratio
+ok   OD:201-201: one extraction away
+ok   OD:201-201: S0 for brain tissue is not held
+ok   OD:201-201: unannotated edges keep the relation's shared linear gain
+ok   RI:506-507: 1 for every edge but the driving-force edges
+ok   SS:160-160: each shared by every edge of their relation
+ok   OD:201-201: encodes, regulates_transcription_of, member_of, product_of and the electrical driving_forc
+ok   OD:201-201: stay linear
+ok   PR:3219-3219: a per-pair offset shrunk toward the class value
+ok   PR:3226-3226: The fallback is not used for receptor ligands at all
+ok   PR:3227-3227: no value for receptor ligands: send to sourcing
+ok   LRE:56-56: losing one of k catalysts removes 1/k of the input
+ok   MP:492-492: the project holds no conductance for an individual channel
+ok   REC:116-117: 52 populations over the 56 pore reactions
+ok   REC:117-117: is held nowhere
+ok   MP:226-226: E_i already carries the valence through its 1/z
+ok   OD:217-217: whose existing per-channel relation gain learns the weight from the data (the owner: "Opti
+ok   PR:3094-3095: sourced and not assumed to be 1
+ok   PR:3095-3096: a population whose coefficient cannot be sourced keeps 1 with that stated in its row
+ok   OD:264-264: A value whose source states no spread stays fixed
+ok   PR:3134-3134: (3) a sourced upward headroom per node wherever one can be sourced
+ok   PR:3135-3135: (4) a learned headroom per relation type as the fallback where no value is sourced
+ok   OD:201-201: f(-1) = -1
+ok   LRE:614-614: torch.zeros(num_node_types, propagation_channels)
+ok   NI:78-78: is not in the registered model
+ok   OD:242-242: harvest more labels for localized perturbations of any two properties with a path between 
+ok   NOH:44-44: One learnable [0, 1] gate per (pathway module, graph node)
+ok   SS:160-160: Under 9.158 (adopted 30 November 2026, not built) the supports go
+ok   OD:268-268: Each module's readout weight of D entries becomes a scale and a bias
+ok   OD:268-268: an attention over the members
+ok   PR:3144-3145: several stable states combine by noisy-OR
+ok   PR:3135-3136: (4) a learned headroom per relation type as the fallback where no value is sourced, and no
+ok   PR:3137-3137: per-relation-type. and only for the unsourced values is good for that per-relation learned
+ok   PR:3134-3134: a sourced upward headroom per node
+ok   PR:4123-4123: h = P(sum_r gain_r S_r h + u)
+ok   PR:3167-3168: A learned parameter is clamped to whatever bound its own evidence supplies, and one with n
+ok   PR:3172-3173: the published range where only a range exists, a depletion null where one exists, and a me
+ok   PR:3175-3176: a bounded transform rather than by projection after each step
+ok   PR:3170-3171: leaving it unbounded leaves the amount of error it absorbs unbounded
+ok   PR:3170-3170: there's no data on its bounds
+ok   LRE:1303-1303: all below the contraction bound
+ok   PR:4126-4126: In this build only
+ok   OD:217-217: Ruled later on 8 November 2026
+ok   PR:3168-3168: The owner, 18 November 2026
+ok   PR:3187-3188: The affinities are learned from the first build, inside their clamps
+ok   PR:3195-3195: elsewhere a learned affinity is clamped to its own published range
+ok   PR:3197-3197: is learned inside its measured occupancy range the same way
+ok   PR:3218-3219: a pair with no sourced value starts at the median of the sourced pairs of its class in log
+ok   PR:3220-3221: the GtoPdb family of the protein, pinned release, crossed with the pair's mode of action
+ok   PR:3218-3218: 1-4. go with recommendations
+ok   OD:242-242: one categorical gate per contested pair
+ok   OD:200-200: already a learned per-edge multiplier of this kind (one logit per gated edge, pulled to it
+ok   PR:3306-3307: learned from the class median in log space with a per-[compound] offset and a soft clamp, 
+ok   OD:256-256: there are already per-edge parameters for certain relationships per the physiology so that
+ok   SS:160-160: was withdrawn on 7 December 2026 (9.135)
+ok   PR:3267-3268: whether one gate per [compound] shared across the central isoforms should replace the per-
+ok   PR:3269-3269: So the registered form is one binary gate per [compound]
+ok   PR:3274-3275: stay subject to its identifiability screen after the held-out draw
+ok   OD:200-200: the secondary coupling gain constrained to at most the primary
+ok   OD:200-200: couples_primary gain times sigmoid(theta)
+ok   OD:200-200: (c) per-edge strengths (668, or 668 C)
+ok   OD:264-264: one bounded offset per shared error source applied across every edge that source supplied
+ok   OD:264-264: apply each single param as a half width across applicable edges
+ok   OD:264-264: Yes please
+ok   OD:264-264: Recorded 27 November 2026 without the owner having read the row
+ok   OD:264-264: what counts as one source (a publication, a method within a publication, a laboratory acro
+ok   SS:160-160: The operator's 476 gains (28 relations × 17 channels) are each shared by every edge of the
+ok   OD:201-201: enters as a share
+ok   OD:201-201: only e relative to the node's other inputs would survive, not its absolute size
+ok   OD:201-201: Compiling the list is research and goes to a Fable pass
+ok   PR:3215-3216: no uniform fallback. it's too non-physiological
+ok   PR:3226-3226: not used for receptor ligands at all
+ok   PR:3217-3217: strict definition
+ok   OD:256-256: does not bar a per-protein parameter
+ok   PR:4123-4123: What is solved
+ok   ED:742-742: node_compartment=nodes.compartment
+ok   ED:715-715: node_types=nodes.node_type.to_numpy()
+ok   RMM:1988-1988: "--channels-per-cell-class", type=int, default=1
+ok   LRE:1307-1307: self.maximum_gain * torch.where(self.relation_is_unsigned[:, None], either_sign, positive)
+ok   LRE:1719-1719: row_messages.view(-1, num_columns, self.propagation_channels) * row_gain
+ok   LRE:1708-1708: torch.sigmoid(self.entry_gain_logit)[self.entry_edge_relation]
+ok   SS:345-345: a steady-state gain is an elasticity times a flux share
+ok   MP:233-233: what one pore of this ion and this conductance weighs at VM_c
+
+88 of 88 found at their cited lines

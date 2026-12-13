@@ -11,17 +11,22 @@ Columns, per gene (log1p of the expression value, standardised over the nodes of
     everywhere;
   - region_<name>: Human Protein Atlas consensus nTPM in each brain region of rna_brain_region_hpa (13 regions in the
     release read until 23 November 2026, 11 in the release used since, decision 9.155);
-  - class_<name>: Human Protein Atlas single-nucleus nCPM (rna_single_nuclei_cluster_type; in the release read until
-    23 November 2026, 34 cluster types from the adult human brain atlas of Siletti et al. 2023), the largest value over
-    the cluster types of each of 10 cell classes in CELL_CLASS_OF_CLUSTER_TYPE. The release used since (decision 9.155,
-    27 November 2026) names 48 cluster types, none of them a key of CELL_CLASS_OF_CLUSTER_TYPE, so hpa_cell_class_table
-    refuses it until each type is given a class, which that decision lists as owed. The 34 types were grouped to keep the column count low for 451 training
-    perturbations; the grouping follows the atlas's own superclusters, with striatal medium spiny neurons kept apart
-    from other inhibitory neurons because of their place in reward and motor circuits. Those 34 cluster types had no
-    dopaminergic one (SLC6A3 peaked at 0.6 nCPM), so an 11th class, class_dopaminergic_neuron, comes from the atlas's
-    own dopaminergic cluster (cluster 395, "DA VGLUT2", 998 nuclei, 93 percent midbrain), summed from the per-dissection
-    count files on CZ CELLxGENE (experiments/build_dopaminergic_expression.py) and put on HPA's nCPM scale by
-    trimmed_mean_scale_factor against HPA's splatter cluster type, the supercluster cluster 395 belongs to;
+  - class_<name>: Human Protein Atlas single-nucleus nCPM (rna_single_nuclei_cluster_type, the release pinned since
+    27 November 2026 under decision 9.155, whose 48 cluster types come from the adult human brain atlas of Siletti et al.
+    2023), the largest value over the cluster types of each of 17 cell classes in CELL_CLASS_OF_CLUSTER_TYPE: the
+    owner's rulings of 3 and 4 December 2026 under 9.155 (6) to (13), type by type in
+    docs/records/2026-12/hpa_cluster_type_classes_2026-12-03.md, section 7. 46 of the 48 types take a class and two take
+    none (CLUSTER_TYPES_IN_NO_CLASS). The types are pooled at all, where the version closest to physiology is one column
+    per type, for the numerical reason 9.155 records with its ruling: keeping the column count low for the training
+    perturbations. purkinje_neuron is the one class not built from HPA's types alone: hpa_cell_class_table gives it HPA's
+    11 Purkinje nuclei, and the class 9.155 (13) rules, the plain mean of those and the other 31 nuclei of atlas cluster
+    314, is formed from that column by siletti_cluster_classes.brain_cell_class_table, which the build scripts read.
+    Three classes are HPA types for which an atlas cluster stood before (ATLAS_CLUSTER_RECORDED_BESIDE_CLASS). History:
+    until 23 November 2026 the release read named 34 cluster types, grouped into 10 classes by the atlas's
+    superclusters, and an 11th, class_dopaminergic_neuron, came from atlas cluster 395 put on HPA's scale against HPA's
+    "splatter" type (experiments/build_dopaminergic_expression.py), because none of those 34 types was dopaminergic
+    (SLC6A3 peaked at 0.6 nCPM); since 4 December 2026 the class is HPA's "dopaminergic" type (9.155 (8)) and the build
+    no longer runs that step;
   - has_expression: 1 when the gene (or a gene in the reaction's rule) is in the HPA region table.
 
 Reactions take their value from the Human-GEM gene rule, minimum over "and" (every subunit is needed) and maximum over
@@ -33,8 +38,8 @@ several silent ones. The same survey found that "for many conditions, the predic
 analysis using growth maximization and parsimony criteria are as good or better than those obtained using methods that
 incorporate transcriptomic data", so expression is not assumed to help; the slice arm measures it. Genes absent from a
 table are skipped inside the rule; a rule with no known gene gives a missing value, which becomes 0 (the mean) with
-has_expression at 0. For genes expressed at a few nCPM, which cell class ranks first is noise: TH ranks medium spiny
-neurons first at low counts.
+has_expression at 0. For genes expressed at a few nCPM, which cell class ranks first is noise: in the release read until
+23 November 2026, TH ranked medium spiny neurons first among the HPA classes, at low counts.
 """
 from __future__ import annotations
 
@@ -48,29 +53,60 @@ import pandas as pd
 from mechanistic_pathway_learning.graph.node_descriptors import standardise
 
 GTEX_BRAIN_TISSUE_PREFIX = "Brain_"
-# The cluster types of the HPA release read until 23 November 2026. The release used since (decision 9.155) names 48
-# others, each owed a class under that decision; until then hpa_cell_class_table refuses it.
+# The class of each cluster type of the HPA release pinned since 27 November 2026 (decision 9.155, parts (6) to (13),
+# ruled 3 and 4 December 2026; the reasons type by type are in docs/records/2026-12/hpa_cluster_type_classes_2026-12-03.md,
+# section 7). Until 4 December 2026 the keys were the 34 cluster types of the release read until 23 November 2026.
 CELL_CLASS_OF_CLUSTER_TYPE = {
-    "amygdala excitatory": "excitatory_neuron", "deep-layer corticothalamic and 6b": "excitatory_neuron",
-    "deep-layer intratelencephalic": "excitatory_neuron", "deep-layer near-projecting": "excitatory_neuron",
-    "hippocampal CA1-3": "excitatory_neuron", "hippocampal CA4": "excitatory_neuron",
-    "hippocampal dentate gyrus": "excitatory_neuron", "thalamic excitatory": "excitatory_neuron",
-    "upper-layer intratelencephalic": "excitatory_neuron", "lower rhombic lip": "excitatory_neuron",
-    "upper rhombic lip": "excitatory_neuron", "mammillary body": "excitatory_neuron",
-    "CGE interneuron": "cortical_interneuron", "MGE interneuron": "cortical_interneuron",
-    "LAMP5-LHX6 and Chandelier": "cortical_interneuron",
-    "medium spiny neuron": "medium_spiny_neuron", "eccentric medium spiny neuron": "medium_spiny_neuron",
-    "cerebellar inhibitory": "other_inhibitory_neuron", "midbrain-derived inhibitory": "other_inhibitory_neuron",
-    "splatter": "other_neuron", "miscellaneous": "other_neuron",
-    "astrocyte": "astrocyte", "Bergmann glia": "astrocyte",
-    "oligodendrocyte": "oligodendrocyte_lineage", "oligodendrocyte precursor cell": "oligodendrocyte_lineage",
-    "committed oligodendrocyte precursor": "oligodendrocyte_lineage",
-    "central nervous system macrophage": "immune", "leukocyte": "immune",
-    "endothelial cell": "vascular", "pericyte": "vascular", "vascular associated smooth muscle cell": "vascular",
-    "fibroblast": "vascular",
-    "ependymal cell": "ependymal_choroid", "choroid plexus epithelial cell": "ependymal_choroid",
+    # glutamatergic: the ten types that continue the earlier release's keys, then the five of 9.155 (6), question A, by
+    # transmitter, then the vglut3 neuron of (7), which is atlas cluster 396
+    "forebrain projection neurons": "excitatory_neuron", "forebrain excitatory": "excitatory_neuron",
+    "ca1-3 excitatory": "excitatory_neuron", "ca4 excitatory": "excitatory_neuron",
+    "dentate gyrus excitatory": "excitatory_neuron", "thalamic projection neurons": "excitatory_neuron",
+    "cerebellar granular cells": "excitatory_neuron", "upper rhombic lip-derived neurons": "excitatory_neuron",
+    "lower rhombic lip-derived neurons": "excitatory_neuron", "hypothalamic vglut2+ neurons": "excitatory_neuron",
+    "subcortical vglut2+ excitatory": "excitatory_neuron", "brainstem vglut2+ excitatory": "excitatory_neuron",
+    "pvalb+ excitatory neurons": "excitatory_neuron", "spinal peptidergic excitatory neurons": "excitatory_neuron",
+    "other excitatory neurons": "excitatory_neuron",
+    "vglut3 neuron": "excitatory_neuron",
+    "mge derived interneuron": "cortical_interneuron", "cge derived interneurons": "cortical_interneuron",
+    # the msn-like neurons of (7) with the striatal medium spiny neurons
+    "medium spiny neurons (msn)": "medium_spiny_neuron", "msn-like neurons": "medium_spiny_neuron",
+    # GABAergic and glycinergic outside the cortex and the striatum: two continuing types, then the three of (6),
+    # question A. The 31 Purkinje nuclei of atlas cluster 314 that are not in HPA's Purkinje type sit, diluted, in
+    # "tfap2b+ inhibitory" and so in this class (9.155 (13), disclosed beside the class)
+    "midbrain derived inhibitory neurons": "other_inhibitory_neuron", "tfap2b+ inhibitory": "other_inhibitory_neuron",
+    "midbrain–hindbrain inhibitory neurons": "other_inhibitory_neuron",  # an en dash, as the file spells it
+    "lamp5+ glycinergic inhibitory": "other_inhibitory_neuron", "other inhibitory": "other_inhibitory_neuron",
+    # (13): HPA's part of the class; siletti_cluster_classes.brain_cell_class_table completes the class with the atlas
+    "cerebellar purkinje cells": "purkinje_neuron",
+    # (8) and (9): HPA's own types, the atlas cluster that stood for each recorded in ATLAS_CLUSTER_RECORDED_BESIDE_CLASS;
+    # "noradrenergic" is HPA's "LC Noradrenergic", so the class is the locus coeruleus
+    "dopaminergic": "dopaminergic_neuron", "noradrenergic": "noradrenergic_neuron", "monoaminergic": "histaminergic_neuron",
+    # (11): three classes new with this release
+    "cholinergic": "cholinergic_neuron", "orexinergic": "orexinergic_neuron", "neurosecretory": "neurosecretory_neuron",
+    # (7): the residual class, which holds this type alone
+    "other neuron": "other_neuron",
+    "astrocytes": "astrocyte", "bergmann glia": "astrocyte",
+    "oligodendrocytes": "oligodendrocyte_lineage", "oligodendrocyte progenitor cells": "oligodendrocyte_lineage",
+    "microglia": "immune", "macrophages & monocytes": "immune", "lymphocytes": "immune",
+    "vascular endothelial cells": "vascular", "pericytes": "vascular", "vascular smooth muscle cells": "vascular",
+    "fibroblasts": "vascular",
+    "ependymal cells": "ependymal_choroid", "choroid plexus epithelial cells": "ependymal_choroid",
 }
-DOPAMINERGIC_CLASS_COLUMN = "class_dopaminergic_neuron"
+# The two cluster types of that release pooled into no class, each with the part of 9.155 that rules it.
+# hpa_cell_class_table leaves their rows out; a type in neither mapping is refused.
+CLUSTER_TYPES_IN_NO_CLASS = {
+    "serotonergic": "9.155 (10): a third of HPA's type is an amygdala cluster that is not serotonergic; serotonergic_neuron "
+                    "stays atlas cluster 397 (siletti_cluster_classes)",
+    "schwann cells": "9.155 (12): Schwann cells are not a class (the owner: \"Schwann cells are peripheral only so not needed\")",
+}
+# The classes 9.155 (8) and (9) build from HPA's own type, each with the atlas cluster that stood for it before, recorded
+# and not read: dopaminergic cluster 395 (experiments/build_dopaminergic_expression.py, until 4 December 2026);
+# noradrenergic cluster 398 (siletti_cluster_classes, until 4 December 2026), no longer a member, so the medullary A1,
+# A2, C1 and C2 neurons it held are modelled in excitatory_neuron through "brainstem vglut2+ excitatory" and lose their
+# catecholaminergic identity, the less physiological version 9.155 (9) records with its justification; and
+# histaminergic cluster 432, which item 37b ruled the class until 9.155 (8).
+ATLAS_CLUSTER_RECORDED_BESIDE_CLASS = {"dopaminergic_neuron": 395, "noradrenergic_neuron": 398, "histaminergic_neuron": 432}
 RULE_TOKEN = re.compile(r"\(|\)|\band\b|\bor\b|[^\s()]+")
 
 
@@ -104,14 +140,27 @@ def hpa_region_table(region_table: pd.DataFrame) -> pd.DataFrame:
 
 
 def hpa_cell_class_table(cluster_table: pd.DataFrame) -> pd.DataFrame:
-    """Ensembl-indexed largest nCPM over the cluster types of each cell class, columns class_<class>."""
-    unknown = set(cluster_table["Cluster type"].unique()) - set(CELL_CLASS_OF_CLUSTER_TYPE)
+    """Ensembl-indexed largest nCPM over the cluster types of each cell class, columns class_<class>.
+
+    The rows of a type in CLUSTER_TYPES_IN_NO_CLASS are left out; a type in neither mapping is refused, naming it. The
+    purkinje_neuron column is HPA's 11 Purkinje nuclei alone, not yet the class 9.155 (13) rules
+    (siletti_cluster_classes.brain_cell_class_table forms that)."""
+    unknown = set(cluster_table["Cluster type"].unique()) - set(CELL_CLASS_OF_CLUSTER_TYPE) - set(CLUSTER_TYPES_IN_NO_CLASS)
     if unknown:
         raise ValueError(f"cluster types with no cell class: {sorted(unknown)}")
-    with_class = cluster_table.assign(cell_class=cluster_table["Cluster type"].map(CELL_CLASS_OF_CLUSTER_TYPE))
+    pooled = cluster_table[cluster_table["Cluster type"].isin(CELL_CLASS_OF_CLUSTER_TYPE)]
+    with_class = pooled.assign(cell_class=pooled["Cluster type"].map(CELL_CLASS_OF_CLUSTER_TYPE))
     wide = with_class.pivot_table(index="Gene", columns="cell_class", values="nCPM", aggfunc="max")
     wide.columns = ["class_" + str(name) for name in wide.columns]
     return wide.rename_axis("ensembl_gene_id")
+
+
+def cluster_types_not_held(cluster_table: pd.DataFrame) -> list[str]:
+    """The cluster types decision 9.155 rules on (a class each, or none) that the table does not hold, sorted. A release
+    that drops or renames one would otherwise build without it and with no error, since hpa_cell_class_table refuses only
+    a type it does not know."""
+    ruled = set(CELL_CLASS_OF_CLUSTER_TYPE) | set(CLUSTER_TYPES_IN_NO_CLASS)
+    return sorted(ruled - set(cluster_table["Cluster type"].unique()))
 
 
 def counts_per_million(counts: pd.Series) -> pd.Series:
@@ -139,12 +188,6 @@ def trimmed_mean_scale_factor(values: pd.Series, reference: pd.Series, log_ratio
     keep = (log_ratio.between(log_ratio.quantile(log_ratio_trim), log_ratio.quantile(1.0 - log_ratio_trim))
             & abundance.between(abundance.quantile(abundance_trim), abundance.quantile(1.0 - abundance_trim)))
     return float(2.0 ** log_ratio[keep].mean())
-
-
-def add_dopaminergic_class(cell_class_table: pd.DataFrame, dopaminergic_ncpm: pd.Series) -> pd.DataFrame:
-    """cell_class_table with DOPAMINERGIC_CLASS_COLUMN from an Ensembl-indexed profile already on the nCPM scale; a gene
-    absent from the profile gets a missing value, as a gene absent from the HPA table does."""
-    return cell_class_table.assign(**{DOPAMINERGIC_CLASS_COLUMN: dopaminergic_ncpm.reindex(cell_class_table.index).astype(float)})
 
 
 def evaluate_gene_rule(rule: str, values: dict[str, float]) -> float:

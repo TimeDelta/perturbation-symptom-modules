@@ -1,0 +1,53 @@
+10.1186/s12859-023-05277-1 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/5c04815876e9e665.txt"
+10.1093/bib/bbaf654 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/c1ca7a3cb4c14946.txt"
+10.1038/s41540-019-0118-z OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/1da24a2efec1900c.txt"
+10.15252/msb.20209730 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/50d0dc288c091644.txt"
+10.15252/msb.202211036 FAIL 
+10.15252/msb.202211036 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/e046d4c9b2fc15a1.txt"
+10.1038/s41467-022-30684-y OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/99af564bc33dbb3b.txt"
+10.1093/gigascience/giae001 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/3c42a03d5da6dde3.txt"
+10.1073/pnas.2416646122 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/229da8d91dd17591.txt"
+10.1093/bioadv/vbag344 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/1caf6607fb46866a.txt"
+10.1038/s41592-025-02772-6 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/e18a515f27b5af98.txt"
+10.1186/s13059-025-03840-y OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/8506dc98617ea796.txt"
+10.1038/s41587-025-02777-8 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/8c23e6caa60d9f02.txt"
+10.1038/s41587-026-03307-w FAIL 
+10.1038/s41587-026-03307-w OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/3035f913bdda6ad1.txt"
+10.1038/s41592-025-02980-0 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/714991ab01165248.txt"
+10.1371/journal.pcbi.1013194 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/eb96754032104d8a.txt"
+10.1093/bib/bbag425 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/cb8892f5db1f7337.txt"
+10.1038/s41540-023-00310-8 FAIL 
+10.1038/s41540-023-00310-8 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/9a220604cb5ea8bc.txt"
+10.3389/frai.2025.1595291 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/919b6bb1a77f4c15.txt"
+10.1093/bioinformatics/btag556 FAIL 
+10.1093/bioinformatics/btag556 FAIL 
+10.1093/bioinformatics/btag556 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/8766d3bbf9bd7f6d.txt"
+10.1073/pnas.1720589115 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/930d7ace3c090bfa.txt"
+10.1093/bioinformatics/btaf674 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/9d34b0676af413de.txt"
+10.1093/bioinformatics/btag608 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/8cc8f6b1b8cfca25.txt"
+10.1038/s41591-024-03233-x FAIL {"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/s41591-024-03233-x%22&resultType=core&format=json", "read": false, "requested_at": "2026-12-06T19:25:40Z", "st
+10.1038/s41591-024-03233-x OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/393fce861bdfcdd6.txt"
+10.1002/psp4.12478 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/3183f35e94452695.txt"
+10.1002/psp4.12607 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/a39dd5b7f027f2ad.txt"
+10.1016/j.xcrm.2025.102094 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/38bbc1f54a156712.txt"
+10.1002/jimd.12603 FAIL {"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1002/jimd.12603%22&resultType=core&format=json", "read": false, "requested_at": "2026-12-06T19:28:11Z", "status_cod
+10.1002/jimd.12603 FAIL {"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1002/jimd.12603%22&resultType=core&format=json", "read": false, "requested_at": "2026-12-06T19:28:16Z", "status_cod
+10.1002/jimd.12603 FAIL {"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1002/jimd.12603%22&resultType=core&format=json", "read": false, "requested_at": "2026-12-06T19:28:28Z", "status_cod
+10.1016/j.metabol.2023.155738 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/4522c4f0303a0a09.txt"
+10.1371/journal.pcbi.1011381 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/22d684f00b31b31c.txt"
+10.1038/s41467-021-21770-8 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/893ac762e690c007.txt"
+10.15252/msb.20209923 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/bfdc0598422549d8.txt"
+10.1093/nar/gkad841 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/c0931c35701ae33f.txt"
+10.1038/s41576-023-00618-5 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/54253e2f47b63d76.txt"
+10.1371/journal.pcbi.1007276 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/e46dab918d4c04f6.txt"
+10.1093/bib/bbab066 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/10d95f759731384f.txt"
+10.1016/j.bpsc.2024.10.011 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/84fa2d053b16c407.txt"
+10.1038/s41467-020-18305-y OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/5bfbb480ed69ff0a.txt"
+10.1016/j.ebiom.2020.102837 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/2676ae6dc73baf1c.txt"
+10.1093/bib/bbaa390 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/73add93baa1d4c8d.txt"
+10.1126/sciadv.aed3414 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/a298b6a44cea3ead.txt"
+10.1038/s41398-026-03971-1 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/0054d0b512a18229.txt"
+10.1002/psp4.13150 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/2bcf14c40f64c96a.txt"
+10.3389/fphar.2024.1470931 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/769e555f70936b57.txt"
+10.1002/jimd.12603 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/3fd26530026b0dad.txt"
+10.1093/bioinformatics/btaf661 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/epmc/85011e3f360c5fcd.txt"

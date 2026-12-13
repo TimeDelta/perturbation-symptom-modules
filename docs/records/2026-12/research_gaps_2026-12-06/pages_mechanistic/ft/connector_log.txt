@@ -1,0 +1,19 @@
+PMC12781092 41429577 35920 6bf3f7836f90ffe9 Signing protein–protein interaction networks
+PMC13520922 42623034 63809 3644d92cb6aa551c Benchmarking the impact of data leakage on the performance o
+PMC7979814 33741907 87634 995efe69966d2abe Identification of disease treatment mechanisms through the m
+PMC6142275 29925605 0 d02caac8ecd6961a Predicting perturbation patterns from the topology of biolog
+PMC11645266 39322717 73660 29de768d173439af A foundation model for clinician-centered drug repurposing
+PMC13457084 42502984 46688 9d5598cee41e5954 Biologically informed neural network models are robust to sp
+PMC12147853 40300598 54556 537c65c218bc5882 Developing algorithmic psychiatry via multi-level spanning c
+PMC13557097 42715312 86651 0fecb48eeeb3651d A systematic comparison of single-cell perturbation response
+PMC8129713 33719204 26953 fdd8f513093c2312 Quantitative systems pharmacology in neuroscience: Novel met
+PMC8294520 33378765 59451 a18741a553879514 The status of causality in biological databases: data resour
+PMC7983032 33749993 62499 310d8abe92a2f09d Integrated intra‐ and intercellular signaling knowledge for 
+PMC10914266 38386685 73812 b0d9b3eb52dbcae3 Genome scale metabolic network modelling for metabolic profi
+PMC7379147 32565027 71127 d5c550d70d13828e Machine learning guided association of adverse drug reaction
+PMC6743778 31479437 48931 c30679430da40e3d Benchmarking network propagation methods for disease gene id
+PMC10639077 37843125 66322 ceb31ef0b9eceb94 Expanding the coverage of regulons from high-confidence prio
+PMC11794328 39911831 49150 0d3abbcfb4babe76 Better understanding the phenotypic effects of drugs through
+PMC11247120 38736280 72496 b055a7c1a1a5ca57 Preclinical side effect prediction through pathway engineeri
+PMC13040068 41876492 56506 0dbbf9452249d529 Explainable drug side effect prediction in central neural sy
+PMC12790815 41385310 39842 72836afbb312490e Causal knowledge graph analysis identifies adverse drug effe

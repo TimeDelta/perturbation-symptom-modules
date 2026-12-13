@@ -32,24 +32,25 @@ How a tissue-level class is made commensurate with the single-nucleus classes. T
 Atlas single-nucleus pseudobulk nCPM, and a gene's weight in a class is its expression relative to its largest class
 with a half-saturation at HPA's detection threshold of 1 nCPM (brain_expression_weights.relative_expression_weights), so
 the peripheral columns have to sit on the nCPM scale before the maximum over classes is taken. Each source is placed
-there by the trimmed mean of M values (brain_expression_descriptors.trimmed_mean_scale_factor, the step the dopaminergic
-class already uses), with the source's own adult brain samples as the values and the mean over the HPA brain classes as
-the reference: for GTEx the mean of the thirteen brain tissue medians. The factor so found divides the source's
-peripheral columns. The GEO series has no brain sample, so the pineal's factor is estimated from the pineal profile
-itself against the HPA brain-class mean; that rests on most genes not differing between the pineal and the brain
-pseudobulk, which is the assumption the trimmed mean already makes for every bulk tissue here, and the pineal is brain
-tissue (the epithalamus), so the assumption is at least as defensible for it as for the thyroid. What the factor fixes
-is the scale: how many of a source's units make one nCPM. What it cannot fix is per gene. A bulk tissue is a mixture,
-so a product of one cell type is diluted by stroma, blood and, in the pituitary, the other endocrine lineages, and a
-stromal gene is counted that the specific cell does not express; RNA-seq TPM is normalised by transcript length and
-single-nucleus counts are not (the pineal column is CPM, which is not length-normalised either); and the nuclear
-transcriptome of a nucleus differs from the whole-cell transcriptome of a tissue. The limit, stated plainly: a
-peripheral class's weight is right to within the scale and wrong by the composition of the tissue, so it says whether
-the organ expresses a gene and roughly how strongly against the brain classes, and it does not resolve which of the
-organ's cells does. For the two uses the classes were added for this is enough: a gene at 0 in a tissue is at 0 in
-every cell of it, which is what the transcription gate asks, and a tissue-specific factor such as FOXE1 (164 TPM in
-thyroid, 0 in every brain class) takes a weight near 1 in its organ whatever the factor, since the weight is relative
-to the gene's own largest class.
+there by the trimmed mean of M values (brain_expression_descriptors.trimmed_mean_scale_factor, the step the
+atlas-derived classes of siletti_cluster_classes also took until 12 December 2026, when the build of decision 9.155
+(15), ruled 7 December 2026, put them on HPA's own normalisation), with the source's own adult brain samples as the
+values and the mean over the HPA brain classes as the reference: for GTEx the mean of the thirteen brain tissue medians.
+The factor so found divides the source's peripheral columns. The GEO series has no brain sample, so the pineal's factor
+is estimated from the pineal profile itself against the HPA brain-class mean; that rests on most genes not differing
+between the pineal and the brain pseudobulk, which is the assumption the trimmed mean already makes for every bulk
+tissue here, and the pineal is brain tissue (the epithalamus), so the assumption is at least as defensible for it as for
+the thyroid. What the factor fixes is the scale: how many of a source's units make one nCPM. What it cannot fix is per
+gene. A bulk tissue is a mixture, so a product of one cell type is diluted by stroma, blood and, in the pituitary, the
+other endocrine lineages, and a stromal gene is counted that the specific cell does not express; RNA-seq TPM is
+normalised by transcript length and single-nucleus counts are not (the pineal column is CPM, which is not
+length-normalised either); and the nuclear transcriptome of a nucleus differs from the whole-cell transcriptome of a
+tissue. The limit, stated plainly: a peripheral class's weight is right to within the scale and wrong by the composition
+of the tissue, so it says whether the organ expresses a gene and roughly how strongly against the brain classes, and it
+does not resolve which of the organ's cells does. For the two uses the classes were added for this is enough: a gene at
+0 in a tissue is at 0 in every cell of it, which is what the transcription gate asks, and a tissue-specific factor such
+as FOXE1 (164 TPM in thyroid, 0 in every brain class) takes a weight near 1 in its organ whatever the factor, since the
+weight is relative to the gene's own largest class.
 
 A gene absent from a source gets a missing value in that source's classes, as a gene absent from the HPA table does,
 which the weight builder reads as weight 1 (nothing is known, so nothing is blocked). Before 21 October 2026 the pineal
@@ -117,7 +118,20 @@ def geo_pineal_profile(directory: Path) -> pd.DataFrame:
 def hpa_brain_pseudobulk(cell_class_table: pd.DataFrame, excluded_classes: tuple[str, ...] = ()) -> pd.Series:
     """The mean nCPM over the brain cell classes per gene, the reference the scale factors are estimated against. The
     peripheral classes of this module and any class named in excluded_classes are left out, so a table that already
-    carries scaled classes gives the same reference as the HPA table alone."""
+    carries scaled classes gives the same reference as the HPA table alone.
+
+    Each HPA class column is the largest value over the class's cluster types, so this is a mean of class maxima and not
+    a pseudobulk of nuclei, whatever the name says. The Fable pass of 4 December 2026
+    (docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md, sections 6 and 7) measured that it
+    sits above a single cluster for most genes, so a profile scaled against it reads 26 to 31 per cent above HPA's own
+    normalisation of the same nuclei. Since 12 December 2026 (decision 9.155 (15), ruled 7 December 2026) the
+    atlas-derived classes are put on HPA's scale by HPA's own method (siletti_cluster_classes.hpa_method_ncpm) and use
+    this reference only under siletti_cluster_classes.SCALING_CLASS_MEAN_TRIMMED_MEAN, the route of before; the
+    peripheral classes of this module are still scaled against it, which 9.155 (15) does not rule on. purkinje_neuron
+    is one of the brain classes this mean takes, so the scale its atlas half takes under 9.155 (15) moves the peripheral
+    factors as a side effect (the GTEx factor by about 1 per cent, measured 7 December 2026 on the raw inputs, not on a
+    graph, and given in the commit message that added this sentence), and a build without HPA's per-cluster file leaves
+    purkinje_neuron out of the table and so out of this mean."""
     left_out = set(PERIPHERAL_CLASSES) | set(excluded_classes)
     columns = [column for column in cell_class_table.columns
                if column.startswith(CLASS_COLUMN_PREFIX) and column[len(CLASS_COLUMN_PREFIX):] not in left_out]
@@ -171,7 +185,8 @@ def add_peripheral_classes(cell_class_table: pd.DataFrame, gct_path: Path | None
                            geo_pineal_directory: Path | None = DEFAULT_GEO_PINEAL_DIRECTORY) -> tuple[pd.DataFrame, dict]:
     """The cell-class table (class_ columns, Ensembl-indexed) with the peripheral classes joined on over its own genes:
     a gene the brain table lacks stays unknown in every class, so the gene set the weights cover does not change, and a
-    gene a peripheral source lacks is missing in that class, as the dopaminergic join leaves a gene its profile lacks."""
+    gene a peripheral source lacks is missing in that class, as the join of an atlas-derived class leaves a gene its
+    profile lacks (siletti_cluster_classes)."""
     peripheral, summary = peripheral_class_table(cell_class_table, gct_path, geo_pineal_directory)
     if peripheral.empty:
         return cell_class_table, summary

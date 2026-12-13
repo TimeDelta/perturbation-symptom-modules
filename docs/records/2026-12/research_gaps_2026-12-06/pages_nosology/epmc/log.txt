@@ -1,0 +1,53 @@
+39480338 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/ae0f30e1439c8eeb.txt"
+41234426 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/2bc7c1b2f5b03a51.txt"
+35692384 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/acfc261e346cd9f0.txt"
+36841702 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/9e6955b0789bfc2e.txt"
+41372416 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/a1bfc543cdd01720.txt"
+32498707 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/e92cc4d6190fca0f.txt"
+39709070 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/5b7f6b6c9a6d3338.txt"
+40533548 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/404df21139a55497.txt"
+36681669 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/dc5ddbdcfc045941.txt"
+39230588 FAIL 
+39230588 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/0d3ca976a7cfbf00.txt"
+39911018 FAIL 
+39911018 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/2c3022043a68fa13.txt"
+38351173 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/c16d9a207d4d2553.txt"
+33798996 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/17d2c64bec78206d.txt"
+31724426 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/eb5106a14c30dce2.txt"
+29856539 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/e48346675a29e5c6.txt"
+37061079 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/2c9d85d3401f172b.txt"
+39568633 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/4d7ebdec2b158bab.txt"
+31059603 FAIL {"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31059603%20AND%20SRC:MED&resultType=core&format=json", "read": false, "request
+31059603 FAIL {"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31059603%20AND%20SRC:MED&resultType=core&format=json", "read": false, "request
+31059603 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/dbf07a07684bd044.txt"
+35812988 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/2eef0d001fe4cb41.txt"
+38402308 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/2bec449b728c3e74.txt"
+31059629 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/74fa06d9bff41bc4.txt"
+36073709 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/4e68c7ec7fcb2f4c.txt"
+30824865 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/da28d000d1664be6.txt"
+25879936 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/a9e8c993b249c822.txt"
+28873325 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/ea6ba7775a436c84.txt"
+31875792 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/360d53f0f8c710a6.txt"
+36073689 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/32738c88930b4f2c.txt"
+38733300 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/a2fec42e0142a9c0.txt"
+31548702 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/ddd622d0bededd8b.txt"
+35236119 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/4da1645658d3d208.txt"
+36192458 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/d4a2a62ebf57f7c2.txt"
+29317742 FAIL 
+29317742 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/36ef64c391a01780.txt"
+42699289 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/f07c3debd98d5ce9.txt"
+40720497 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/0d0b610c7bea11e7.txt"
+42218337 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/2639c8686ae5a40b.txt"
+38886626 FAIL 
+38886626 FAIL 
+38886626 FAIL {"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:38886626%20AND%20SRC:MED&resultType=core&format=json", "read": false, "request
+40531512 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/a9781c8e30793b61.txt"
+40340892 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/03b5feeacb131984.txt"
+42355997 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/6228737ba7783130.txt"
+33228401 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/b0212723368f842b.txt"
+DONE
+38886626 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/d87fa0206f1f5004.txt"
+39715409 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/f3fc69bae66b4ac2.txt"
+29106281 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/3f069ee8018eefad.txt"
+31835028 OK "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_nosology/epmc/4fdd9a1ab7c4dd9a.txt"
+DONE2

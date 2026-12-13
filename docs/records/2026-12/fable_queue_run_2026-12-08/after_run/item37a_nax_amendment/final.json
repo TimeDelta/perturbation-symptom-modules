@@ -1,0 +1,192 @@
+{
+ "amendment_text": "**Added 8 December 2026: what the sources show for Nax, and the choice about what is built that waits on the owner.**\nThe pass the amendment above names is filed, with its check and recheck\n(`docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md`; where the recheck corrects the record this text follows\nthe recheck, and the wording the record's section 10 offers is not used). The two sources, each read in full text\n(supplementary files not read), are Noland et al. 2022 (PMC8931054; the human channel in HEK293T cells, oocytes and\nNeuro-2a cells) and Matsumoto et al. 2015 (PMC4427406; the mouse channel in Neuro-2a and C6 cells, another\nlaboratory). On permeability, neither gives a permeability ratio for the wild-type channel. Noland et al.'s\n\"non-selective among monovalent cations\" is said of an engineered triple mutant, NaX-QTT, made so that the pore\nconducts at all (its ratios are drawn in their Fig. 3f and are not held), and of the wild type they write that \"future\nstudies are required to define the biophysical properties of wild-type channels\". Matsumoto et al. give the sequence\n\"Na+ ≈ Li+ > Rb+ > Cs+\" by current size, with potassium not tested and no ratios (\"we could not measure precise\nreversal potentials because the currents were very small\"). On conduction at resting extracellular sodium, neither\nmeasures it. Noland et al. \"failed to reconstitute Na+-activated currents in cells expressing human NaX\", and in their\nstructure the gate residues form a barrier \"defining a nonconductive state\". Matsumoto et al. measure a current at 160\nand 190 mM that is half-maximal near 160 mM, see none on a step down (\"No inward currents were observed when [Na+]o\nwas lowered from the control amount of 140 mM to 130 mM\") and restate, citing their laboratory's first report (Hiyama\net al. 2002, PMID 11992118, not read), \"a threshold of ~150 mM\". Both papers also restate, from that laboratory's\nHiyama et al. 2013 (PMID 23541371, held as an abstract only), that endothelin signalling brings the opening into the\nphysiological range (Matsumoto et al.: \"A certain level of endothelins (ETs) has been shown to activate Nax under\nphysiological [Na+]o conditions\"); neither measures it. That is no measured current at rest and not a measurement that\nthe channel is closed at rest: Noland et al.'s wild-type channel gave no current attributable to it under any\ncondition tried (sodium stepped from 140 to 190 mM), and they \"speculate that the described Na+-sensing mechanism must\nbe contributed by an exogenous factor or pathway\"; Matsumoto et al. do not isolate a standing current at their 140 mM\nbaseline. A third source stands beside the two: Salgado-Mozo et al. 2023 (PMID 37783507; rat supraoptic neurons, a\nthird laboratory), whose abstract reports \"a cell-autonomous increase in Na+ conductance\" on added sodium and that the\nevoked current was \"significantly reduced by shRNA-mediated knockdown of Scn7A expression\"; the abstract speaks only\nof the response to added sodium. The article itself was read only as posted on its corresponding author's site, after\nthe journal and two other hosts refused, its licence not verified on a licence sentence; whether that copy may be read\nis put to the owner (No. 70 of the question sheet named below), and nothing in this text rests on it. A fourth line,\nheld as abstracts only and contested (Grob et al. 2004, PMID 15102913; Tremblay et al. 2011, PMID 21084682; rat median\npreoptic neurons), is the only one that reports a standing sodium leak. Its abstracts tie the leak to Nax by\nexpression and labelling and mention no knockdown, and Matsumoto et al. write that they \"did not detect any Nax\nsignals in the MnPO in the rat or mouse brain\" (the legend of their S4 Fig is worded the other way; the record's\nsection 2 and the recheck's 3.2 hold how it reads), so nothing is asserted from it. What the record states for the\nbuild, under the test the session's brief set for the pass (no conductance edge where the sources show Nax does not\ncarry a standing conductance at resting sodium, or are too weak to support any conductance): the node of Nax would\nkeep its own population and take no conductance edge and no weight, flagged as sourced with no current at resting\nsodium shown in any source read (option (c) of No. 69 of `docs/records/2026-12/owner_question_sheet_2026-12-08.md`).\nThat reading rests on the threshold Matsumoto et al. restate, on their half-maximal values near 160 mM and on the\nbrief's rule for weak sources, not on a measurement of a closed channel. NALCN's class is not used under either\noption, since its one support was the sentence about the mutant. If an edge is built for Nax, under option (b) below\nor later, what the wild-type measurements give for its form is Matsumoto et al.'s sequence, in which rubidium and\ncaesium also pass (\"Nax passed certain amounts of Rb+ and Cs+\") and potassium was not tested, and the rat abstract's\n\"Na+ conductance\"; against a sodium-only reading stands the mutant's non-selectivity (Noland et al.: \"This finding\nchallenges prior suggestions that NaX is Na+-selective\"). No source read gives the potassium permeability of a\nwild-type channel. What stays open is the choice the test does not cover. Item 37's build as coded\n(`pores_and_clamped_pools`, which no graph carries yet) gives its other gated pores a conductance edge although they\nare closed at rest (the Nav, NMDA and nicotinic classes; and every single-ion pore takes its ion's unit whatever gates\nit). Treated the same way, Nax would be a sodium pore gated by extracellular sodium (and, in the line of Matsumoto et\nal.'s laboratory, by endothelin-3) and carry the sodium-only unit (option (b) of No. 69). Option (c) would leave one\npopulation without the weight of part (iv) and the counted unit of part (vii), which the amendment above foresaw (\"or\nits having no conductance edge\"). Which of the two is built is the owner's question and is not answered. The owner's\n\"built\" of 7 December 2026 was given before the pass raised this choice and is not read as settling it, so what is\nbuilt for Nax waits on that answer. Not built.",
+ "insert_after": "stays as it was\" (the reason a held build gave on 4 December 2026), is not used. Not built.",
+ "owner_readings": [
+  "That an interim recording may go into item 37a before No. 69 is answered. The sheet's No. 69 (\"What waits on it\" and \"Note for this sheet\") and the recheck's 3.8 say the amendment wording waits on the owner seeing section 7.3 first. This text is not the record's section 10 wording and leaves (c)/(b) open, and the 7 December text owes \"is recorded here with both sources\", but the owner has not said an interim recording may precede the answer. Show the text and No. 69 together before any commit; holding the recording until No. 69 is answered is the alternative.",
+  "\"The owner's \"built\" of 7 December 2026 was given before the pass raised this choice and is not read as settling it, so what is built for Nax waits on that answer.\" The registered 7 December text says the result \"is built directly, without coming back to the owner first\"; this reads \"built\" as not covering the choice between (c) and (b) that the pass brought back (the check: \"the session should not read 'built' as closing 7.3\"). The owner has not said so. The same reading stands behind the heading's \"the choice about what is built that waits on the owner\" and \"Which of the two is built is the owner's question and is not answered\" (No. 69 is unanswered: the sheet's answers section covers Nos. 1 to 4 and sends 5 to 36 and the cyclase questions to Fable; owner_answers_1208.md, read in full, has nothing on Nax, SCN7A or pores).",
+  "\"under the test the session's brief set for the pass\": the test is the session's wording of the owner's \"option d. physiology first not continuity\", not the owner's words; the text names it as the brief's so it is not taken for a ruling. Presenting option (c) as \"what the record states for the build\" rests on that test.",
+  "\"NALCN's class is not used under either option\": the 7 December text already registers that NALCN's class kept for continuity is not used; this extends it to say no option uses it, on the pass's finding that its one support was the sentence about the mutant. Under the brief's first branch a NALCN-like class could have been chosen on sources; the pass found none.",
+  "\"whether that copy may be read is put to the owner (No. 70 ...), and nothing in this text rests on it\": the text now carries nothing from the author-site copy, so no reading of the refusal rule is built into the registration; it does state that the question is the owner's, which is the record's framing.",
+  "\"The two sources\": that the 7 December amendment's \"both sources\" means Noland et al. 2022 and the second source the pass chose, Matsumoto et al. 2015.",
+  "The heading word \"Added\" (not \"Amended\"): the text carries no new ruling, and the file's bold \"Amended\" headings each quote the owner. It still changes what the 7 December amendment said happens next (built directly becomes waits on No. 69), which is the second reading above; once the owner confirms, the confirmation can be quoted in the file's form."
+ ],
+ "other_texts": [
+  {
+   "file": "mechanistic_pathway_learning/graph/membrane_potential.py",
+   "where": "lines 449-450 of the Nax comment (lines 448-453); the old text occurs exactly once",
+   "old": "# takes the NALCN class through the curated reaction MAR_SODIUM_LEAK it shares with NALCN, which is consistent with\n# Noland et al. 2022 (PMC8931054) finding the Nax construct \"non-selective among monovalent cations\". Since 23 November",
+   "new": "# takes the NALCN class through the curated reaction MAR_SODIUM_LEAK it shares with NALCN. Until 8 December 2026 this\n# comment gave Noland et al. 2022 (PMC8931054), \"non-selective among monovalent cations\", as consistent with that; the\n# words are said of an engineered mutant, NaX-QTT, and the paper reports no current attributable to the wild-type\n# channel (docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, sections 1.1 and 1.2). Since 23 November",
+   "why": "The comment gives Noland et al.'s sentence as support for the NALCN class; the recording states the sentence is about the mutant, so the code rule asks for the comment to be corrected in the same turn (or its staleness named in the commit, the session's choice). Comment-only, longest new line 118 characters. The file is fingerprinted whole by four registry entries, so this edit makes all four stale (not one, as the draft said). The lines after it stay true."
+  },
+  {
+   "file": "docs/records/2026-12/owner_question_sheet_2026-12-08.md",
+   "where": "No. 69, the \"Note for this sheet\" line (line 1189); the old text occurs exactly once. Only if the amendment lands before No. 69 is answered",
+   "old": "- **Note for this sheet:** The recheck asks that this go to the owner before the item 37a (v) amendment wording goes into the preregistration.",
+   "new": "- **Note for this sheet:** The recheck asks that this go to the owner before the item 37a (v) amendment wording goes into the preregistration. **Added 8 December 2026:** a recording went into item 37a of `docs/preregistration.md` on 8 December 2026 (\"Added 8 December 2026: what the sources show for Nax, and the choice about what is built that waits on the owner\"). It is not the record's section 10 wording: it states what the two sources show and both options, leaves this question open and says nothing is built for Nax until it is answered.",
+   "why": "The sheet says the amendment wording waits on No. 69; once a different wording lands with the choice left open, the sheet and the preregistration would otherwise contradict each other. A dated addition to a record, not a rewrite. No note is owed under No. 70, since the text now carries nothing from the author-site copy."
+  },
+  {
+   "file": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/questions1207/owner_answers_1208.md",
+   "where": "\"Still open (not answered this batch)\", first bullet; the old text occurs once in that file (scratch, not in the worktree)",
+   "old": "  pitavastatin (34, the BBB pass).",
+   "new": "  pitavastatin (34, the BBB pass), and Nax (sheet No. 69, option (c) or (b), brought back by P3; with it Nos. 70, 175, 176 and 204 to 207).",
+   "why": "The session's own summary of what of Part D waits on the owner omits Nax, though the P3 pass brought section 7.3 back as sheet No. 69. Nothing in the owner's quoted answers in that file bears on Nax. It is the note the session reads to tell the owner what is open."
+  },
+  {
+   "file": "docs/status.md, docs/registered_core.md, docs/file_index.md, docs/README.md, docs/decision_history.md",
+   "where": "whole pages",
+   "why": "Regenerate after the commit, in a commit of their own; no hand edit."
+  },
+  {
+   "file": "docs/references.bib",
+   "where": "the eight entries the record's section 11 offers (noland2022structure, matsumoto2015channel, salgadomozo2023nax, hiyama2024brain, tremblay2011neuronal, grob2004specific, hiyama2013endothelin, gautron2001genetic)",
+   "why": "Still owed; none of the works has an entry (no PMID of the six cited is in the file), so the amendment cites by PMCID or PMID. When added, the note of matsumoto2015channel should say the S4 legend sentence is in the original article (recheck 3.2), that the threshold sentence cites Hiyama et al. 2002, not read, and that the endothelin sentence cites references 18 and 40."
+  },
+  {
+   "file": "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md",
+   "where": "corrections owed, as a dated addition; none of the recheck's 3.1 to 3.8 has been applied: 3.1 (sections 7.1 item 3 (iii) and 7.3), 3.2 (section 2 and the bib note), 3.3 (section 3's list), 3.4 (section 7.2's opening sentence), 3.5 (section 5's bracket), 3.6 (section 12, Tremblay et al. 2011), 3.7 (section 2.1's new bullet), 3.8 (lines 258, 387, 556; the sidecar of c5a8fe3673543275.txt; section 10). Beyond the recheck: section 2.1's framing sentence; section 7.1 item 3 (i); section 7.1 item 2 with short answers 1 and 4; the note after section 4; section 2.1 or 2.4 on the endothelin sentence",
+   "why": "3.1: the parallel I-V curves are from isolated cells at a 60 mM baseline and the knockdown from slices at 147 mM, so \"open already at the 147 mM baseline\" is the pass's inference (bears on how No. 69 is put to the owner; this text does not carry it). 3.2: the legend sentence is also in the original article's saved XML (confirmed in 51afbe5f26349de8.txt). 3.3: four places resting on the PDF alone are missing from the list. 3.4: the choice stands on the stated threshold and the brief's stop rule. 3.5: data/raw/hpa/ is what is absent. 3.6: name the route and the publisher's robots refusal, with https://doi.org/10.1152/jn.00417.2010. 3.7: \"the zero from which the evoked currents are measured\" is the pass's reading. 3.8: section 10's wording (flat option (c), \"Built directly\") is superseded by this text, and short answer 4 is flat in the same way. New in this round, each confirmed on the saved pages: the \"~150 mM\" sentence is the Introduction's and cites reference 12, Hiyama et al. 2002, not read (the abstract has \"a gating threshold of ~150 mM\" with no reference); \"at any sodium concentration\" should be \"under any condition tried (140 to 190 mM)\"; the sodium-only support is given without Matsumoto et al.'s own words that rubidium and caesium pass and without section 3.2's caveat; the note after section 4 does not declare that XML markup is removed in quotations; Matsumoto et al.'s endothelin sentence cites their references 18 (Hiyama et al. 2013) and 40 (Unezaki et al. 2014, PMID 24730033, not read)."
+  },
+  {
+   "file": "docs/open_decisions.md",
+   "where": "no row; row 9.132 if the session chooses",
+   "why": "No change proposed. No row names Nax, SCN7A or MAR_NAX_SODIUM (the case-insensitive matches are \"ganaxolone\"), no ruling is taken, and the 7 December amendment took no row either. The open choice then lives in the preregistration and sheet No. 69 only, which docs/status.md does not list among open decisions; a dated addition to 9.132 is the session's and the owner's to choose, by uniquely-anchored replacement and shown first."
+  },
+  {
+   "file": "configs/registered_rules.json, configs/decision_status.json, docs/study_sheet.md, docs/research_summary.md, docs/exploration_queue.md, docs/membrane_potential_constants.md (line 603), docs/item37_rulings_draft_2026-11-13.md, docs/preregistration.md (part (v), the 7 December sentence, item 37i)",
+   "where": "whole files or the lines named",
+   "why": "No change. None holds a value or statement for Nax that the recording makes untrue; line 603 of the constants page and the comment's closing lines stay true while the split is not built; the 7 December sentence is left as registered and the new paragraph says what happened next."
+  }
+ ],
+ "study_sheet_entries_to_restamp": [
+  "88631e83-33d4 (diagram, \"Membrane potential, as decided (9.112, 9.113)\"): the only entry listing item 37a (items 37a, 37c, 37d; last checked 2026-12-08 at 26e4976f, revision 270). Goes stale on the amendment alone. No change to the diagram expected while No. 69 is open; under option (c) Nax would be a population without a unit, which belongs to the turn that records the ruling.",
+  "236f9823-56fb (diagram, \"What the graph holds, as decided (v5 and 9.112 additions dashed)\"): only if the membrane_potential.py comment is edited now (the file is fingerprinted whole).",
+  "7d950678-d77c (diagram, \"Membrane potential, as built\"): only if the comment is edited now.",
+  "mtp7zsmsxgy.37074 (passage, \"membrane potential terms\"): only if the comment is edited now. docs/study_sheet.md has no mention of Nax, SCN7A, NALCN or a sodium leak (grep, 8 December 2026); the session still looks at each entry before stamping."
+ ],
+ "findings_resolution": [
+  {
+   "finding": "Sources 1 (blocking): the draft never mentions endothelin",
+   "resolution": "applied",
+   "reason": "Confirmed in both saved XMLs: Matsumoto et al., \"A certain level of endothelins (ETs) has been shown to activate Nax under physiological [Na+]o conditions [18, 40]\" (18 = Hiyama et al. 2013); Noland et al., \"shifted into the physiological range (135-145 mM) through a mechanism involving the endothelin receptor\" (reference 17, the same paper). A sentence is added saying both restate it from the 2013 paper, held as an abstract only, and neither measures it; option (b)'s gate names endothelin-3."
+  },
+  {
+   "finding": "Sources 2 (blocking): the sodium-only sentence is stronger than the sources",
+   "resolution": "applied",
+   "reason": "Confirmed: Matsumoto et al. write \"Nax passed certain amounts of Rb+ and Cs+\", potassium was not tested, and the record's section 3.2 finds the rat reversal potential does not exclude a non-selective pore. The sentence now quotes the rubidium and caesium words, says potassium was not tested, drops the reversal potential (it rested on the author-site copy), quotes Noland et al.'s \"This finding challenges prior suggestions that NaX is Na+-selective\", and ends that no source gives the potassium permeability of a wild-type channel."
+  },
+  {
+   "finding": "Sources 3: \"a threshold of ~150 mM\" is not a result of the 2015 paper",
+   "resolution": "applied",
+   "reason": "Confirmed: the sentence is in the Introduction with \"[12]\", and reference 12 is Hiyama et al. 2002 (PMID 11992118), which the record lists as not read. The text now says \"restate, citing their laboratory's first report (... not read)\" and the grounds sentence names the restated threshold and the paper's own half-maximal values near 160 mM."
+  },
+  {
+   "finding": "Sources 4: \"gave no current at any sodium concentration\" is broader than the source",
+   "resolution": "applied",
+   "reason": "Confirmed: \"small and flickery inward currents were observed upon changes in [Na+]e from 140 to 190 mM, but cells expressing the human NaV1.7 channel showed similar behavior\". Now \"no current attributable to it under any condition tried (sodium stepped from 140 to 190 mM)\"."
+  },
+  {
+   "finding": "Sources 5: the authors' verb is \"speculate\"",
+   "resolution": "applied",
+   "reason": "Confirmed in the saved XML; the text now quotes \"speculate that the described Na+-sensing mechanism must be contributed by an exogenous factor or pathway\"."
+  },
+  {
+   "finding": "Sources 6: \"each read in full\" overlooks the supplements and Fig. 3f",
+   "resolution": "applied",
+   "reason": "The record's section 12 lists the supplementary files and the Fig. 3f numbers as not read. Now \"read in full text (supplementary files not read)\", and the mutant's ratios are said to be drawn in Fig. 3f and not held."
+  },
+  {
+   "finding": "Sources 7 and registration 5: the fourth line's ground and the S4 legend",
+   "resolution": "applied",
+   "reason": "Confirmed in the two saved abstracts (in situ hybridisation with a neuronal marker; \"A high correlation between the electrophysiological recordings and immunofluorescent labeling\") and in the Matsumoto XML, where the main text says no signal was detected and the S4 legend reads \"Neither rat nor mouse MnPO was negative for Nax (A)\". The text now says expression and labelling, no knockdown mentioned, quotes Matsumoto et al.'s sentence and notes the legend with a pointer to the record and the recheck."
+  },
+  {
+   "finding": "Sources 8: the knockdown reduced the evoked current, not the conductance increase",
+   "resolution": "applied",
+   "reason": "Confirmed in the abstract: \"The Na+-evoked current was ... significantly reduced by shRNA-mediated knockdown of Scn7A expression\". The text now says \"and that the evoked current was\"."
+  },
+  {
+   "finding": "Sources 9: no cited work has an entry in docs/references.bib",
+   "resolution": "rejected",
+   "reason": "True (no PMID of the six is in the file), but not a fault of the text: it cannot cite keys that do not exist, and adding entries is outside this read-only step. The entries stay owed and are listed in the other texts, with the corrections the matsumoto2015channel note needs."
+  },
+  {
+   "finding": "Sources 10 and registration 1 (blocking): the recording goes in before No. 69 is answered, against the sheet's note and the recheck's 3.8",
+   "resolution": "applied",
+   "reason": "Confirmed at sheet lines 1187-1189 and recheck 3.8. The text itself is kept (the 7 December amendment owes \"is recorded here with both sources\", and it leaves the choice open), but the reading is now the first of the phrases resting on the owner, and a dated addition for the sheet's No. 69 note is given for the case that the text lands first."
+  },
+  {
+   "finding": "Sources 11: the brief's test is paraphrased too weakly",
+   "resolution": "applied",
+   "reason": "Confirmed in the brief (lines 117-119 and 146-148). Now \"where the sources show Nax does not carry a standing conductance at resting sodium, or are too weak to support any conductance\"."
+  },
+  {
+   "finding": "Sources 12: quotations are exact only once XML markup is removed",
+   "resolution": "applied",
+   "reason": "Confirmed mechanically: all 16 quotations of the final text are found after markup is removed, none with a reference number inside. No change to the text; the declaration is owed to the record's note after section 4 and is listed there."
+  },
+  {
+   "finding": "Registration 2 (blocking): two clauses and a bracket rest on the author-site PDF alone while No. 70 is unanswered",
+   "resolution": "applied",
+   "reason": "The record's section 3 lists the reversal potential and the baseline statement as resting on that copy alone, and No. 70 is \"Not answered\". Both clauses and the bracket are out. The text keeps the abstract's two quotations, says the abstract speaks only of the response to added sodium (the abstract read whole), and says the article was read only from the author's posting, is put to the owner, and that nothing in the text rests on it."
+  },
+  {
+   "finding": "Registration 3: indicative wording leans toward option (c); the heading's \"the one choice\"",
+   "resolution": "applied",
+   "reason": "The sheet counts eight Nax questions (69, 70, 175, 176, 204-207). Now \"would keep ... and take\", \"That reading rests on\", \"If an edge is built for Nax, under option (b) below or later\", and the heading \"the choice about what is built that waits on the owner\"."
+  },
+  {
+   "finding": "Registration 4: \"The build gives its other gated pores a conductance edge\" is inexact",
+   "resolution": "applied",
+   "reason": "Confirmed at membrane_potential.py lines 74-77 and 308-309: the registered build is computed_from_the_pools, and only the pores_and_clamped_pools build of item 37 gives conductance edges, carried by no graph. Now \"Item 37's build as coded (`pores_and_clamped_pools`, which no graph carries yet)\", with a sentence that option (c) leaves one population without the weight of part (iv) and the unit of part (vii), foreseen by \"or its having no conductance edge\"."
+  },
+  {
+   "finding": "Registration 6: the heading \"Amended\"",
+   "resolution": "applied",
+   "reason": "Confirmed: every bold \"Amended\" heading quotes the owner; lines 1531 and 2727 use \"Added\" for an addition with no ruling. The heading is now \"Added 8 December 2026\"."
+  },
+  {
+   "finding": "Registration 7: the comment edit makes four registry entries stale, not one",
+   "resolution": "applied",
+   "reason": "Confirmed in configs/study_sheet_diagrams.json: membrane_potential.py is depicted by 236f9823-56fb, 7d950678-d77c, 88631e83-33d4 and passage mtp7zsmsxgy.37074; only 88631e83-33d4 lists item 37a. The re-stamp list gives all four, three of them conditional on the comment edit."
+  },
+  {
+   "finding": "Registration 8: the open choice has no row in docs/open_decisions.md",
+   "resolution": "rejected",
+   "reason": "No ruling is taken, no row names Nax, and the 7 December amendment took no row. An addition to row 9.132 would be one more reading of the owner in a long row. It is listed as the session's knowing choice, not proposed as a change."
+  },
+  {
+   "finding": "Registration 9: the session's \"Still open\" note omits Nax",
+   "resolution": "applied",
+   "reason": "Confirmed by reading owner_answers_1208.md whole: nothing in the owner's answers bears on Nax, and the first \"Still open\" bullet omits it. An old and new text is given for that scratch file."
+  },
+  {
+   "finding": "Registration 10: the record's short answer 4 states option (c) flatly",
+   "resolution": "applied",
+   "reason": "Confirmed at the record's section 13. Added to the corrections owed to the filed record, beside section 10 under the recheck's 3.8."
+  },
+  {
+   "finding": "Missed texts: build_neuronal_graph_variant.py lines 323-324 (the MAR_SODIUM_LEAK row and its evidence string); the 6 December pore list's row 50",
+   "resolution": "applied",
+   "reason": "Confirmed on the worktree: the CuratedReaction lists (\"NALCN\", \"SCN7A\") with \"sodium leak channel, not voltage-gated (PMID 33199904)\". Added to what is owed to the build; no change by this recording."
+  },
+  {
+   "finding": "The recheck's 3.1 to 3.8, where the recording rests on the passages they correct",
+   "resolution": "applied",
+   "reason": "The text follows 3.2 (the legend noted), 3.3 (nothing from the author-site copy), 3.4 (the grounds named as the restated threshold and the brief's rule), 3.7 (it says only that no standing current is isolated at 140 mM) and 3.8 (section 10's wording not used, no \"Built directly\"). 3.1, 3.5 and 3.6 do not touch the text. All eight are listed as corrections owed to the filed record."
+  }
+ ],
+ "owed_to_the_build": [
+  "Nothing is built for Nax until the owner answers sheet No. 69 (option (c), no conductance edge, or option (b), a sodium pore carrying the sodium-only unit). MAR_NAX_SODIUM is in no code on main.",
+  "Engineering point from the record's section 9 item 1: removing pore_class=\"NALCN\" alone builds option (b), since a node without a stated class takes the single-ion sodium weight; option (c) needs its own mechanism for a population with no conductance edge, and it is then an exception to parts (iv) and (vii) of item 37a.",
+  "experiments/build_neuronal_graph_variant.py on the held branch worktree-agent-abd4b2171043eaba3 at b78a239d: the MAR_NAX_SODIUM PopulationNode's pore_class=\"NALCN\" and its note; the comment above POPULATION_SPLITS (\"these splits add a unit at VM_c for Nax\"), untrue under option (c); the display name \"sodium leak into the cytosol through Nax (SCN7A)\" (sheet No. 176).",
+  "experiments/build_neuronal_graph_variant.py on main: line 278 (\"NALCN and the atypical SCN7A are a leak\") and lines 323-324, the MAR_SODIUM_LEAK row with catalysts (\"NALCN\", \"SCN7A\") and the evidence string \"sodium leak channel, not voltage-gated (PMID 33199904)\", which states for SCN7A what no source read shows; the split of SCN7A out of this reaction replaces it.",
+  "mechanistic_pathway_learning/graph/membrane_potential.py, the branch's \"is GIVEN the NALCN class by the split's row ... waiting on [P 1]\" comment; and on main the comment's closing lines (\"That split is not built, so on the current build SCN7A still takes the NALCN class as described here\") once the split is built.",
+  "docs/membrane_potential_constants.md: the branch's Nax paragraph (\"which the split's row gives the NALCN class\"), and line 603 on main once the split is built.",
+  "tests/test_item37a_structure.py::test_nax_keeps_the_nalcn_weight_it_carried_flagged_and_waiting_on_p1 on the branch: its name, docstring and three assertions assert the NALCN class.",
+  "The searches of the record's section 9 item 7 in the build's turn (git grep for nax, SCN7A, MAR_NAX_SODIUM), the NALCN-class edge count (two with no edge for Nax, not three), and row 50 of docs/records/2026-12/item37a_pore_reactions_2026-12-06.md (a record; a later list supersedes it).",
+  "The study-sheet diagram 88631e83-33d4 (\"one node and one unit per co-assembled population\") changes only if option (c) is ruled, in the turn that records the ruling.",
+  "For orientation only and as history (the 6 December 2026 scratch pore list on the 4 December Reactome v98 exports, not a current graph): the single-ion sodium unit was +24.560 mV and the NALCN class +19.194 mV."
+ ],
+ "report_path": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_queue_1208/after_run/item37a_nax_amendment/final.md"
+}

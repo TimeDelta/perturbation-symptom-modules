@@ -1,0 +1,230 @@
+@@ENTRY
+id: pred.q1
+record: ph_optimum_predictors_2026-12-07
+label: question 1 (section 6)
+location: ph_optimum_predictors_2026-12-07.md section 6, lines 637-647; restated in ph_optimum_predictors_2026-12-07.check.md 'Questions for the owner that this check raises' item 2 (lines 171-172); record section 9 'Still open after these corrections' item 2 (lines 847-848); recheck round 2 'For the owner' (lines 218-219)
+question_verbatim: Whether a predictor has any role for an enzyme with no measured optimum.
+context: Row 9.135 at 5a6cd996 rules for an enzyme with no measured human optimum "first, the same protein measured in another species. Failing that, an optimum and a width learned per protein", the learned optimum starting "at the mean resting pH of the compartments the protein appears in"; "So the ruled fallbacks leave a predictor no place unless the owner gives it one; whether to give it one is still the owner's question" (lines 676-682). Typical predictor error is 0.6 MAE / 0.85 RMSE on a random split; "As a prior for the centre a predictor is defensible" (section 5 point 2, lines 601-607).
+record_recommendation: None. "neither is proposed here, and no source scores the ruled starting value against a predictor" (lines 643-644). What the evidence says for each: "(b) fixes an error of the same size as the 0.7 floor of the width ...; (c) uses the predictor only where its error is tolerable; (a) loses nothing inside pH 6-8, where no model beats a constant by a meaningful margin" (lines 644-647).
+options:
+- (a) none, and the centre comes from whatever rule row 9.135 holds
+- (b) a predicted optimum as the centre
+- (c) a predicted optimum as the starting value of a centre that is then learned, so that its error costs a starting point and not a fixed parameter
+blocks: not stated ("Nothing below is decided", line 635; the question bears on decision 9.135's fallback for an enzyme with no measured optimum)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered. Reworded by the check as "Does a predictor have any place beside the fallbacks ruled on 7 December 2026 (C-1)? The record's options are a starting value or none; the row is silent." (check lines 171-172); record section 9 item 2 carries it as "whether a predictor has any place beside the fallbacks ruled on 7 December 2026 (this record's question 1; the row is silent)" (lines 847-848); recheck round 2 lists it as standing (lines 218-219). Mark of 8 December 2026 (lines 676-682): the row at 5a6cd996 names no predictor and the question is not ruled.
+@@ENTRY
+id: pred.q2
+record: ph_optimum_predictors_2026-12-07
+label: question 2 (section 6)
+location: ph_optimum_predictors_2026-12-07.md section 6, lines 648-655
+question_verbatim: If one is used, which.
+context: EpHod: "MIT code, CC BY data and weights, peer reviewed, the most examined, but its extreme predictions overshoot (slope 0.75) and it truncates at 1,022 residues". OphPred: "closest to calibrated on the one test set (slope 1.08) and the only model that beats a constant in the neutral band, but its licence is non-commercial, which the owner would need to weigh against the project's licence". pHoptNN: "MIT code, the lowest reported error (0.59), needs a structure per protein, four months old and unreplicated" (lines 648-653).
+record_recommendation:
+options:
+- EpHod
+- OphPred (non-commercial licence, PolyForm Noncommercial 1.0.0)
+- CatOpt (GPL-3.0)
+- pHoptNN (its data deposit lists CC BY 4.0, Apache 2.0 and MIT and names CC BY-NC-SA 4.0 for its AlphaFold3 models)
+- Seq2pHopt (GPL-3.0)
+- an ensemble ("a further option no source tests")
+blocks: not stated (asked only "If one is used", that is, if question 1 gives a predictor a role)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered: "Questions 2, 4 and 6: nothing in the row bears on them" (line 689). Its licence wording was corrected on 8 December 2026 (C-2; section 9 line 824).
+@@ENTRY
+id: pred.q3
+record: ph_optimum_predictors_2026-12-07
+label: question 3 (section 6)
+location: ph_optimum_predictors_2026-12-07.md section 6, lines 656-658
+question_verbatim: Whether the uncertainty of a predicted centre should be carried, for example by not letting the width of such an enzyme fall to its floor, since section 4.1 shows a predicted centre with a narrow width is the risky combination.
+context: "At the seed width of 1.5 a 0.85 error costs about a quarter of the weight at the true optimum; at the 0.7 floor it costs three quarters ... A fixed predicted centre combined with a narrow learned width is therefore the risky combination." (section 5 point 4, lines 620-624). "No source bears on how; this is the pass's inference from the scale comparison." (lines 657-658)
+record_recommendation:
+options:
+- carry the uncertainty, for example by not letting the width of such an enzyme fall to its floor
+- do not carry it
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; its premise changed: "the floor it refers to is no longer a ruled value for these enzymes: "The width's start and bounds wait for the curation pass" ... and the S3a start of 1.5 and bounds of 0.7 to 2.8 "was not taken". The question is not ruled." (mark of 8 December 2026, lines 682-684).
+@@ENTRY
+id: pred.q4
+record: ph_optimum_predictors_2026-12-07
+label: question 4 (section 6)
+location: ph_optimum_predictors_2026-12-07.md section 6, lines 659-662
+question_verbatim: Whether a neutral prediction is to be trusted less than an acidic one for proteins annotated to an acidic compartment.
+context: "The check's asymmetry (section 3.4) says a prediction near 7 does not rule out an extreme optimum." (line 660). Section 3.4: "an acidic prediction is fairly trustworthy (of enzymes predicted below 5, only 6-16% are measured in 6 to 8), while a neutral prediction does not rule out an extreme optimum, because many truly acid or alkaline enzymes are predicted near 7" (lines 486-488).
+record_recommendation: None; offered as "An option": "to flag proteins whose prediction is near 7 while their compartment is acidic or alkaline, for manual curation, instead of taking either number" (lines 661-662).
+options:
+- flag proteins whose prediction is near 7 while their compartment is acidic or alkaline, for manual curation, instead of taking either number
+- trust a neutral and an acidic prediction alike
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered: "Questions 2, 4 and 6: nothing in the row bears on them" (line 689).
+@@ENTRY
+id: pred.q5
+record: ph_optimum_predictors_2026-12-07
+label: question 5 (section 6)
+location: ph_optimum_predictors_2026-12-07.md section 6, lines 663-667
+question_verbatim: Whether the thin human evidence is enough, or a check is wanted first.
+context: "Human-specific accuracy rests on 133 rows"; "the test is a random split with duplicate sequences and many human relatives in training, and no one outside the authors has tested these models on new measurements" (section 5 point 5, lines 627-630).
+record_recommendation: None; two options are put, the first one that "needs no new source" (lines 663-664).
+options:
+- score the candidate predictors against the measured optima the project curates for row 9.135 (the sourced optima are owed before the build), the first test of these models on human enzymes chosen without regard to the benchmark
+- read the full text of zhang2025advancing and the licences marked unverified before any choice among models
+- take the existing evidence as enough
+blocks: not stated (the question says the sourced optima "are owed before the build", which is the curation's place, not the answer's)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered. Mark of 8 December 2026 (lines 685-688): row 9.135 now says "Curation is per protein, not per EC number" and lists as owed before the build "the curation pass on Fable (measured optima, localisations and pH-curve widths per protein)"; Seq2pHopt's and Venus-DREAM's licences were read on 8 December 2026; OpHReda's is still unverified.
+@@ENTRY
+id: pred.q6
+record: ph_optimum_predictors_2026-12-07
+label: question 6 (section 6)
+location: ph_optimum_predictors_2026-12-07.md section 6, lines 668-670; check 'Questions for the owner that this check raises' item 1 (check lines 168-170) and C-4 (check lines 108-116); record section 9 'Still open after these corrections' item 1 (lines 844-846); recheck round 1 line 118, round 2 lines 217-218
+question_verbatim: Whether the two items of undetermined review may carry the "six in 28" count in any later document, or whether that count is dropped and the label problem rests on `gado2025machine`, `talley2010ph` and the computed within-protein spread alone (section 0.5, point 1).
+context: zhou2026caution and qiu2026response are letters whose review is not determined; under the rule of 2 December 2026 "each is kept and never cited alone, and the other is not its second source"; "The specific finding of six inconsistent entries among 28 rests on those two items alone" (section 0.5 point 1, lines 192-198). The check: the rule "does not provide for a flagged exception ... This is a question of the rule's reach, which is the owner's" (check lines 110-116).
+record_recommendation: None. Interim handling applied (C-4): "until it is answered the count is kept only where the letters are described (section 0.5, point 1, and section 2) and is not used as a premise (sections 3.3 and 5)" (lines 690-692).
+options:
+- the two letters may carry the count in later documents, flagged as resting on them
+- the count is dropped and the label problem rests on gado2025machine, talley2010ph and the computed within-protein spread alone (check's form: dropped "until a refereed source or a check of the six entries carries it")
+blocks: the use of the count as a premise: "until it is answered the count is kept only where the letters are described ... and is not used as a premise (sections 3.3 and 5)" (lines 690-692)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; reworded by the check as "The rule of 2 December 2026 on works of undetermined review: may a count that rests on two such works alone ("six of 28 extreme entries inconsistent") stay in a record when it is flagged as resting on them, or is it dropped until a refereed source or a check of the six entries carries it (C-4; the record's own question 6)?" (check lines 168-170); record section 9 item 1 carries that form as "this record's question 6" (lines 844-846); the recheck lists it as standing (round 2 lines 217-218).
+@@ENTRY
+id: pred.venus
+record: ph_optimum_predictors_2026-12-07
+label: section 9 'Still open after these corrections', item 3 (raised by C-2)
+location: ph_optimum_predictors_2026-12-07.md section 9, lines 849-850; repeated at lines 891-892; recheck round 1 line 119 and round 2 line 219; fix log step 14 (line 113)
+question_verbatim: For the owner, raised by C-2: whether Venus-DREAM's README statement, with no licence text in the repository, counts as a verified licence.
+context: Venus-DREAM is "MIT by the README's statement only (`github.com/zhangliang-sys/Venus-DREAM`, commit `6ca05cf3`, README: "This project is licensed under the MIT License - see the LICENSE file for details."); the repository holds no licence file of its own, only the bundled EpHod baseline's (`baseline/EpHod/LICENSE`)" (section 1.1, line 224).
+record_recommendation: None; meanwhile "It is recorded here as "MIT by the README's statement only", not as verified." (line 850)
+options:
+- the README statement counts as a verified licence
+- it does not count; the licence stays "MIT by the README's statement only"
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; added by the pass that applied the check of 8 December 2026 (from C-2); the recheck lists it as standing in both rounds.
+@@ENTRY
+id: pred.b1
+record: ph_optimum_predictors_2026-12-07
+label: section 9 'Still open after the recheck's corrections', item 1 (recheck B1)
+location: ph_optimum_predictors_2026-12-07.md section 9, lines 885-887; recheck round 1 'For the owner (unchanged, plus one)' lines 119-120; recheck round 2 'For the owner' lines 217-218; fix log R2-7 lines 196-197
+question_verbatim: For the owner, added by the recheck (B1): whether a quotation found only in the Consensus text, and absent from the accepted manuscript, may stay in a record when it is marked so.
+context: "Eleven of the twelve EpHod quotations of this record are in that manuscript word for word ... The twelfth is not in it: "this is largely dominated by the abundant neutral pHopt values in the data"" (lines 244-249); the OSTI text is "the authors' peer-reviewed, accepted manuscript" (lines 243-244). "It is kept in section 2 only as the earlier wording, marked, and nothing rests on it; the option of removing it altogether is the owner's." (lines 886-887)
+record_recommendation: None; current handling keeps it in section 2 as the earlier wording, marked, with nothing resting on it (lines 316-319, 886-887).
+options:
+- keep it in section 2 as the earlier wording, marked (current handling)
+- remove it altogether
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; added by the recheck (round 1, B1: "Added by B1: whether a quotation found only in the Consensus text, and absent from the accepted manuscript, may stay when marked so."), listed as standing in round 2.
+@@ENTRY
+id: pred.osti
+record: ph_optimum_predictors_2026-12-07
+label: section 9 'Still open after the recheck's corrections', item 2 (addressed to the filing session)
+location: ph_optimum_predictors_2026-12-07.md section 9, lines 888-890; recheck round 2 'Notes for the session that files the record' lines 210-212; fix log R2-7 line 197
+question_verbatim: For the session that files this record: the accepted manuscript saved from OSTI states no reuse licence. It is in the pages folder as the provenance of eleven quotations; whether that folder's copy goes into the public repository with the record, or only its address, time and SHA-256 do, is not decided here.
+context: "The manuscript states no reuse licence: its only licence wording is that the US Government retains a licence "to publish or reproduce the published form of this work, or allow others to do so, for U.S. Government purposes"." (lines 250-252). Recheck: "Whether that file or only its address, time and SHA-256 goes into the public repository is left to the session and the owner, as the record says." (recheck lines 210-212)
+record_recommendation: None ("is not decided here")
+options:
+- the folder's copy of the OSTI manuscript goes into the public repository with the record
+- only its address, time and SHA-256 do
+blocks: what of the pages folder is committed when the record is filed (lines 888-890; recheck lines 210-212)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered. Addressee: the record puts it to the session that files the record; the recheck (round 2, lines 210-212) says it is "left to the session and the owner".
+@@ENTRY
+id: idc.q1
+record: ph_optimum_identifiability_controls_2026-12-07
+label: question 1 (section 7)
+location: ph_optimum_identifiability_controls_2026-12-07.md section 7, lines 509-511; reasoning in section 3.2 'What follows for the model (the pass's reasoning, for the owner to rule on)', lines 307-339; row 9.135's open point as quoted at lines 56-58 and 520-526
+question_verbatim: Whether the weight is normalised to 1 at rest.
+context: "It is the version with a physical referent in a deviation model (section 3.2), and it changes the registered form and the "(0, 1]" property. With it, the slope is still seen only through the compartment's sensitivity (item M2)." (lines 509-511). Costs of normalising: "(i) the weight is no longer in (0, 1] ... (ii) while the deviation is inert the normalised weight is identically 1 and the centre and width receive no gradient at all, so a "learned" optimum would stay at its seed" (lines 333-339).
+record_recommendation: None ("nothing here is decided", line 505). The record says normalising "is the version with a physical referent in a deviation model" (lines 509-510) and lists "Two costs of normalising, both to be stated if it is adopted" (line 333); the earlier check "reads this as strengthening the conclusion of this section and the case for normalising at rest" (lines 229-230).
+options:
+- normalise the weight to 1 at rest (w_norm(d) = w(d)/w(0))
+- keep the un-normalised form
+blocks: not stated (row 9.135 lists "whether the weight is rescaled to 1 at rest" among its open points, lines 56-58 and 520-526)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered: at 6c70cdfa and again at 5a6cd996 it is "still among the row's open points" (lines 520-526).
+@@ENTRY
+id: idc.q2
+record: ph_optimum_identifiability_controls_2026-12-07
+label: question 2 (section 7)
+location: ph_optimum_identifiability_controls_2026-12-07.md section 7, lines 512-514; row 9.135's open point "whether the deviation term is made live" as quoted at lines 56-58 and 520-526
+question_verbatim: Whether, while the deviation term is inert, anything about pH is learned at all: under the normalised form nothing can be, and under the un-normalised form what is learned is a gain, which the head's gates can already supply (item M1).
+context: "As built the deviation term is inert, so that static multiplier is the only thing a learned centre can do. For an enzyme at one resting pH the centre and width then collapse into one number ... it is a free per-enzyme gain in (0, 1], not an optimum." (lines 70-73). "as built, nothing in a run carries information about a pH optimum, and the un-normalised form only appears to learn one." (lines 338-339)
+record_recommendation:
+options:
+- learn nothing about pH while the deviation term is inert
+- keep a learned un-normalised pair, which learns a gain the head's gates can already supply
+- make the deviation term live (row 9.135's open point as the record quotes it)
+blocks: not stated (row 9.135 lists "whether the deviation term is made live" among its open points)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered: still among the row's open points at 5a6cd996 (lines 524-526).
+@@ENTRY
+id: idc.q3
+record: ph_optimum_identifiability_controls_2026-12-07
+label: question 3 (section 7)
+location: ph_optimum_identifiability_controls_2026-12-07.md section 7, lines 515-516; recheck '6. For the owner, carried and not answered here' item 2 (recheck line 118); fix log lines 87-88
+question_verbatim: Whether the learned fallback is restricted to enzymes at two or more sufficiently separated resting values, the rest frozen at rest.
+context: "the shared-across-compartments constraint pins the optimum, in principle, only for enzymes at three or more distinct resting pH values, and to a two-fold choice at two" (lines 207-209); 1,688 of 2,290 Human-GEM genes are at one resting value, and of the 602 others only 190 span 1.0 pH unit or more (lines 376, 386-387). Control C1 proposes that "a learned centre is kept, if at all, only for enzymes at two or more resting values at least some stated distance apart" (lines 436-438).
+record_recommendation: None in section 7. C1's "Freeze or drop when" line proposes freezing at rest, or normalising, when "the rank-one share is large (section 4 suggests about three quarters)" (lines 436-438); the check of the record calls those lines "proposals" (check line 89).
+options:
+- restrict the learned fallback to enzymes at two or more sufficiently separated resting values, the rest frozen at rest
+- do not restrict it
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered and not yet put to the owner: "questions 3 and 4 are in no row and have not been put to the owner" (lines 525-526, added from the check's E5); the recheck carries it for the owner as "Section 7's questions 3 and 4, which are in no decision row" (recheck line 118).
+@@ENTRY
+id: idc.q4
+record: ph_optimum_identifiability_controls_2026-12-07
+label: question 4 (section 7)
+location: ph_optimum_identifiability_controls_2026-12-07.md section 7, lines 517-518; recheck '6. For the owner' item 2 (recheck line 118); fix log lines 87-88
+question_verbatim: Whether the first fallback is scored by the curation-only comparison C5 before either fallback is relied on (added by the check of 7 December 2026, item M6).
+context: "C5. Other-species optima against human ones. No fit; reads no label; curation only ... The owner's ruling puts another species' measured optimum before the learned one. For enzymes that have both a human and an other-species measured optimum, compare the two." (lines 490-494). "C5 needs only the curation owed under 9.135" (line 503); "The check notes that this was not asked for under question E." (line 497)
+record_recommendation:
+options:
+- score the first fallback (another species' measured optimum) by C5 before either fallback is relied on
+- do not
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered and not yet put to the owner (lines 525-526); added by the check of 7 December 2026 (item M6); carried by the recheck (line 118).
+@@ENTRY
+id: idc.review
+record: ph_optimum_identifiability_controls_2026-12-07
+label: unlabelled (section 9 'Peer review'; from the check's E6)
+location: ph_optimum_identifiability_controls_2026-12-07.md section 9 'Peer review', lines 667-671; check E6 (check lines 168-176); recheck '6. For the owner, carried and not answered here' item 1 (recheck lines 115-117); fix log step 9 (lines 56-57) and 'Done' item (1) (lines 83-84)
+question_verbatim: Whether an unread review policy of an established journal makes a work one of undetermined review under the rule of 2 December 2026 is the owner's reading of their own rule and is not settled here
+context: "For *Econometrica*, *Econometrics* and *Current Opinion in Systems Biology* the journal's review policy was not read, as the bibliography draft says of `rothenberg1971identification`, `pacini2022identification` and `wieland2021structural`; Pacini's article itself records a referee" (lines 663-667). "Rothenberg's criterion is cited in section 5 together with Pacini's restatement of it, and the two are not independent of each other, so on that reading the sentence would need a third source or a written derivation" (lines 669-671).
+record_recommendation: None ("not settled here")
+options:
+- an unread review policy of an established journal makes the work one of undetermined review (then the Rothenberg sentence needs a third source or a written derivation)
+- it does not
+blocks: the citation of Rothenberg's criterion with Pacini's restatement in section 5: "on that reading the sentence would need a third source or a written derivation" (lines 669-671)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; raised by the check of the record (E6) and carried by the recheck in this form: "From E6: whether an unread review policy of an established journal (*Econometrica*, *Econometrics*, *Current Opinion in Systems Biology*) makes a work one of undetermined review under the rule of 2 December 2026; if so, Rothenberg's criterion with Pacini's restatement needs a third source or a written derivation." (recheck lines 115-117).
+@@ENTRY
+id: idc.pages
+record: ph_optimum_identifiability_controls_2026-12-07
+label: unlabelled (section 9 'Saved pages'; addressed to the filing session)
+location: ph_optimum_identifiability_controls_2026-12-07.md section 9 'Saved pages', lines 744-745; recheck R1 (recheck lines 79-87); check E8 (check lines 185-190, 'Proposed for the session'); fix log 'Done' item (2) (lines 85-86)
+question_verbatim: Whether the folder is committed with the record, and with it the 4.4 MB arXiv PDF of Wieland et al. (CC BY 4.0), is for the session that files the record.
+context: The folder ph_optimum_identifiability_controls_2026-12-07_pages/ holds 101 files, 7.6 MB (recheck line 36); Li and Janson's arXiv PDF is left out "because arXiv's non-exclusive licence grants a right to distribute it to arXiv alone" (lines 740-742); "The works held as abstracts were not checked" for licence (line 705). Recheck R1's proposed addition: "The folder also holds index records that carry abstracts of works Europe PMC marks as not open access (`writing_step/pages_epmc/`, `assembling_step/`) and the arXiv abstract page of Li and Janson, whose licences were not read; whether those are committed is for the session too."
+record_recommendation:
+options:
+- commit the folder with the record, with the Wieland arXiv PDF (CC BY 4.0)
+- commit it without the files whose licences were not read (the not-open-access abstracts and Li and Janson's abstract page, per the recheck)
+- do not commit it
+blocks: what of the pages folder is committed when the record is filed (lines 744-745; recheck lines 79-87)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered. Addressee: the record puts it to the session that files the record; the recheck's R1, not applied in the record, widens it to the abstracts and says "This is the session's choice, or the owner's; it is not ruled here."
+@@ENTRY
+id: idc.criteria
+record: ph_optimum_identifiability_controls_2026-12-07
+label: unlabelled (paragraph of 8 December 2026 under the Status; a statement, not put as a question)
+location: ph_optimum_identifiability_controls_2026-12-07.md, paragraph of 8 December 2026 under the Status paragraph, lines 45-46; cited by the check (lines 89-90, 94) and the recheck (lines 67-68, 74)
+question_verbatim: The criteria they are read against were committed before the first run, in `eb838355` (7 December 2026 15:25 UTC), and **have not been ruled by the owner**.
+context: "the controls this record proposes as C1 (the output Jacobian and mirror check) and C2 (planted recovery with a null world) were built and run the same day, as an engineering pass, on small planted worlds ... local branch `ph-controls-1207`, script `experiments/ph_optimum_planted_controls.py`" (lines 41-45). "No result of that run is stated in this record; reading it against the criteria is a separate Fable step (the record `ph_optimum_controls_reading_2026-12-08.md`)" (lines 50-52). Row 9.135 says the owner "on 7 December 2026 approved two label-blind controls on planted worlds" (lines 522-523).
+record_recommendation:
+options:
+blocks: not stated (the reading of the run against the criteria is left to ph_optimum_controls_reading_2026-12-08.md)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not put to the owner as a question by this record, its check or its recheck, which cite the sentence only as evidence that the record rules nothing (recheck lines 67-68). Included because it says the ruling is the owner's; the question itself belongs to the controls-reading record.

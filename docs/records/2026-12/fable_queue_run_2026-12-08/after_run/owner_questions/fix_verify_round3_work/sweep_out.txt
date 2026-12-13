@@ -1,0 +1,70 @@
+1: Section 12 (lines 891-892): || Section 8 (lines 748-749):
+9: Q-B. MAR11311's direction
+10: Section 2.2 (lines 84-87): || Section 12 (line 834):
+11: owner's)
+12: Section 18 (lines 1763-1766): || Section 12 (line 881): || ;
+13: Section 12 (line 835): || . Section 3.1 (lines 173-174): || apart)
+14: Section 12 (line 836): || . Section 3.1 (lines 196-197):
+15: Section 12 (line 837):
+16: Section 12 (line 838):
+17: Section 12 (line 849): || . Section 14.1 (lines 1089-1093):
+18: Section 12 (line 839): MAR00094, MAR07667, MAR01636, MAR08930 (SMVT)
+19: Section 12 (line 840): MAR06989 (NIS)
+20: Section 12 (line 841):
+21: Section 12 (line 842): MAR07629 . Section 3.6 (line 291): || here
+22: Section 12 (line 843): MAR09941
+23: Section 12 (line 844):
+24: Section 12 (line 845):
+25: Section 12 (line 846):
+26: Section 12 (line 847): || . Section 5.3 heading (line 420): || ; line 444: **Question M3 for the owner.**
+27: Section 12 (line 848): TMCO1 . Section 5.4 heading (line 458): Where TMCO1 belongs ; line 489:
+28: Section 12 (line 850): MAR07752 (GABA, cytosol to nucleus)
+29: Section 12 (line 851):
+30: Section 12 (line 852): MAR03848 (glycine to peroxisome gains PXMP2)
+31: Section 12 (line 853): MAR08433 (glycine cleavage product renamed)
+32: Section 12 (line 854):
+33: Section 12 (line 855): MAR10107, MAR12993
+34: Section 12 (line 856): MAR08671 (pendrin 1:1)
+35: Section 12 (line 857): || . Section 13.9 (lines 1042-1043):
+36: Section 12 (line 858):
+37: Section 12 (line 859):
+38: Section 12 (line 860):
+39: Section 12 (line 861):
+40: Section 12 (line 862):
+41: Section 12 (line 863): the six intermembrane-space CYP2E1 copies
+42: Section 12 (line 864):
+43: Section 12 (line 865):
+44: Section 12 (line 866): the five beta-GalNAc-globoside reactions
+45: Section 12 (line 867):
+46: Section 12 (line 868):
+47: Section 12 (line 869):
+48: Section 12 (line 870):
+49: Section 12 (line 871):
+50: Section 12 (line 872):
+51: Section 12 (line 873): twelve glycolipid duplicates
+52: Section 12 (line 874): MAR02283, MAR02300
+53: Section 12 (line 875):
+54: Section 12 (line 876): seven glycan and phenylpropionate duplicates
+55: Section 12 (line 877): five lipid peroxidation shortcuts
+56: Section 12 (line 878): MAR00449, MAR01169 (GPD2), MAR08611 (PRODH)
+57: Section 12 (line 879): MAR09553, MAR04132, MAR04414, MAR20031
+69: Section 7.3 (lines 463-464): || Section 13, short answer 5 (lines 734-736): || (b))
+70: Section 13, short answer 5 (lines 736-737): || Section 3 (lines 236-238):
+71: Section 12 (line 852): || Section 13.3 (lines 965-966):
+77: Section 10 (line 610): || Lines 620-622: || Section 9 (lines 573-574):
+78: Head (lines 33-35): || Section 13, after **Still open after both fixes:** (lines 742-743): || reading)
+83: Section 19.4 (lines 1835-1837):
+102: **If one is used, which.**
+125: here
+142: 3)
+169: C1)
+173: Section 3.1 (lines 150-152):
+174: Section 18 (lines 1767-1768): || Line 1771:
+199: Section 12 (line 880): MAR03138 with
+204: Section 3, Licence (lines 250-252): || Lines 258-259:
+205: Section 12 (lines 703-705):
+206: Section 12 (lines 711-712):
+207: Recheck 3.6 (lines 112-114):
+208: Section 9, item 10 (lines 952-955):
+209: Section 6, item 12 (lines 909-910): || Lines 911-913:
+210: Section 7 (lines 723-724): || Section 9, || (lines 893-894): || https://doi.org/10.1038/s42256-025-01026-6)

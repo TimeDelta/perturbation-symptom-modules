@@ -1,0 +1,34 @@
+genes in both by Ensembl id: 19706 | HPA regions 11 | GTEx brain tissues 13
+inside GTEx: 78 pairs, rho 0.8724 to 0.9974
+   lowest  0.8724  Brain_Cerebellum v Brain_Spinal_cord_cervical_c-1
+   lowest  0.8724  Brain_Cerebellar_Hemisphere v Brain_Spinal_cord_cervical_c-1
+   lowest  0.8902  Brain_Cerebellar_Hemisphere v Brain_Substantia_nigra
+   highest 0.9955  Brain_Cortex v Brain_Frontal_Cortex_BA9
+   highest 0.9962  Brain_Cerebellar_Hemisphere v Brain_Cerebellum
+   highest 0.9974  Brain_Caudate_basal_ganglia v Brain_Putamen_basal_ganglia
+inside HPA: 55 pairs, rho 0.9303 to 0.9855
+   lowest  0.9303  cerebellum v hypothalamus
+   lowest  0.9385  hippocampal formation v spinal cord
+   lowest  0.9385  cerebellum v midbrain
+   highest 0.9813  amygdala v basal ganglia
+   highest 0.9830  amygdala v hippocampal formation
+   highest 0.9855  medulla oblongata v pons
+across the sources: 143 pairs, rho 0.7588 to 0.8600
+   lowest  0.7588  spinal cord v Brain_Cerebellar_Hemisphere
+   lowest  0.7613  spinal cord v Brain_Cerebellum
+   lowest  0.7680  medulla oblongata v Brain_Cerebellar_Hemisphere
+   highest 0.8542  spinal cord v Brain_Spinal_cord_cervical_c-1
+   highest 0.8587  hippocampal formation v Brain_Hippocampus
+   highest 0.8600  hypothalamus v Brain_Hypothalamus
+largest across the sources minus smallest inside GTEx: -0.0124 | minus smallest inside HPA: -0.0704
+inside GTEx, neither tissue cerebellar: 55 pairs, 0.9052 to 0.9974 | one of the two cerebellar: 22 pairs, 0.8724 to 0.9211
+inside GTEx pairs under 0.90: [(np.float64(0.8724), 'Brain_Cerebellum', 'Brain_Spinal_cord_cervical_c-1'), (np.float64(0.8724), 'Brain_Cerebellar_Hemisphere', 'Brain_Spinal_cord_cervical_c-1'), (np.float64(0.8902), 'Brain_Cerebellar_Hemisphere', 'Brain_Substantia_nigra'), (np.float64(0.8927), 'Brain_Cerebellum', 'Brain_Substantia_nigra'), (np.float64(0.8959), 'Brain_Cerebellar_Hemisphere', 'Brain_Putamen_basal_ganglia'), (np.float64(0.8976), 'Brain_Caudate_basal_ganglia', 'Brain_Cerebellar_Hemisphere'), (np.float64(0.8996), 'Brain_Cerebellum', 'Brain_Putamen_basal_ganglia')]
+
+findings 4 and 5: the GTEx rows of the named genes, by HPA symbol and by HPA Ensembl id
+   NANOG ENSG00000111704 HPA 2.2 to 6.3 | GTEx rows under the symbol: [('ENSG00000111704.11', 0.021)] | under the id: [('ENSG00000111704.11', 'NANOG', 0.021)]
+   SHOX ENSG00000185960 HPA 3.2 to 18.9 | GTEx rows under the symbol: [('ENSG00000185960.15', 0.045), ('ENSG00000185960.15_PAR_Y', 0.0)] | under the id: [('ENSG00000185960.15', 'SHOX', 0.045), ('ENSG00000185960.15_PAR_Y', 'SHOX', 0.0)]
+   AQP7B ENSG00000259916 HPA 1.4 to 2.6 | GTEx rows under the symbol: [] | under the id: [('ENSG00000259916.1', 'ENSG00000259916', 0.081)]
+   CPHXL2 ENSG00000284484 HPA 1.6 to 3.9 | GTEx rows under the symbol: [] | under the id: [('ENSG00000284484.1', 'ENSG00000284484', 0.234)]
+   XNDC1N ENSG00000254469 HPA 9.5 to 17.2 | GTEx rows under the symbol: [] | under the id: [('ENSG00000254469.9', 'ENSG00000254469', 0.583)]
+   GATD3 ENSG00000160221 HPA 49.7 to 102.2 | GTEx rows under the symbol: [] | under the id: [('ENSG00000160221.18', 'GATD3A', 0.425)]
+GTEx rows whose Description is the Ensembl id itself: 19118

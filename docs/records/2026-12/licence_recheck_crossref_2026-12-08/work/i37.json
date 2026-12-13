@@ -1,0 +1,62 @@
+[
+ {
+  "path": "docs/item37_rulings_draft_2026-11-13.md",
+  "line": 877,
+  "work": "GENCODE annotation (transcript length)",
+  "doi": "",
+  "pmid": "",
+  "kind": "dataset_or_database",
+  "current_state": "'GENCODE, whose annotation gives the length, has no named licence found and no row in docs/data_sources.md'",
+  "state_class": "unverified",
+  "second_source_recorded": "",
+  "kind_of_file": "other"
+ },
+ {
+  "path": "docs/item37_rulings_draft_2026-11-13.md",
+  "line": 920,
+  "work": "GTEx (bulk and v9 snRNA-seq)",
+  "doi": "",
+  "pmid": "",
+  "kind": "dataset_or_database",
+  "current_state": "'GTEx is recorded as open access with no named licence found, unverified, with the routes tried ... and the portal's licence page left for the owner to open'",
+  "state_class": "unverified",
+  "second_source_recorded": "docs/data_sources.md line 28: 'GTEx open-access data; data-use terms of the GTEx portal apply'",
+  "kind_of_file": "other"
+ },
+ {
+  "path": "docs/item37_rulings_draft_2026-11-13.md",
+  "line": 1112,
+  "work": "PubChem measured pKa records (each depositor's licence)",
+  "doi": "",
+  "pmid": "",
+  "kind": "dataset_or_database",
+  "current_state": "'PubChem's records carry each depositor's own licence, so a record's licence is verified before its value is relied on'",
+  "state_class": "pending_or_owed",
+  "second_source_recorded": "",
+  "kind_of_file": "other"
+ },
+ {
+  "path": "docs/item37_rulings_draft_2026-11-13.md",
+  "line": 1135,
+  "work": "Kang et al. 2023 islet single-nucleus data (GEO GSE217837; three donors)",
+  "doi": "10.1186/s13073-023-01179-2",
+  "pmid": "",
+  "kind": "dataset_or_database",
+  "current_state": "'15. The islet class stays converted GTEx bulk, not the Kang nuclei: those are three donors ... and their licence is unverified'",
+  "state_class": "unverified",
+  "second_source_recorded": "docs/data_sources.md line 35 and docs/label_source_review.md section 48.1: verified 28 November 2026 (NCBI policy; Kang et al. 2023 article CC BY 4.0 with CC0 waiver for data)",
+  "kind_of_file": "other"
+ },
+ {
+  "path": "docs/item37_rulings_draft_2026-11-13.md",
+  "line": 2025,
+  "work": "GENCODE and GTEx licence rows",
+  "doi": "",
+  "pmid": "",
+  "kind": "dataset_or_database",
+  "current_state": "'Records. ... the GENCODE licence row and GTEx recorded as unverified'",
+  "state_class": "pending_or_owed",
+  "second_source_recorded": "",
+  "kind_of_file": "other"
+ }
+]

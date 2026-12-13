@@ -1,0 +1,89 @@
+
+== K1 forms: MM edge, Hill edge, pilot stand-in, as functions of the source's fractional change x
+MM closed form matches the direct rate ratio at x=-1,-0.5,0.5,3 (K=3,S0=1)
+MM: f(-1) = -1.0  f'(0) = 0.7500000000000006  e = 0.75  f(1e9) = 2.999999988  K/S0 = 3.0  e/(1-e) = 3.0
+MM: slope at rest e equals H/(1+H) with H = K/S0: 0.75 0.75
+Hill n=1.0, theta=0.25: f(-1)=-1.000000  f'(0)=0.750000  n(1-theta)=0.750000  ceiling f(1e6)=2.999988  H=(1-theta)/theta=3.000000  nH/(1+H)=0.750000
+Hill n=2.0, theta=0.25: f(-1)=-1.000000  f'(0)=1.500000  n(1-theta)=1.500000  ceiling f(1e6)=3.000000  H=(1-theta)/theta=3.000000  nH/(1+H)=1.500000
+Hill n=4.0, theta=0.5: f(-1)=-1.000000  f'(0)=2.000000  n(1-theta)=2.000000  ceiling f(1e6)=1.000000  H=(1-theta)/theta=1.000000  nH/(1+H)=2.000000
+stand-in H=1.0, n=1.0: S(0)=0  S'(0)=0.500000  nH/(1+H)=0.500000  S(-1)=-0.462117  S(-50)=-1.000000  S(50)=1.000000
+stand-in H=3.0, n=1.0: S(0)=0  S'(0)=0.750000  nH/(1+H)=0.750000  S(-1)=-0.563073  S(-50)=-1.000000  S(50)=3.000000
+stand-in H=3.0, n=4.0: S(0)=0  S'(0)=3.000000  nH/(1+H)=3.000000  S(-1)=-0.975727  S(-50)=-1.000000  S(50)=3.000000
+slope at rest > 1 possible?  MM: e<1 always (e=K/(K+S0)).  Hill n=2, theta=0.25: n(1-theta) = 1.5   stand-in n=4, H=3: 3.0
+
+== K2 node-level MM on a summed input below -1
+x=-1.0: node MM e=0.5 gives -1.0000 (pole at x=-1/(1-e)=-2.0)
+x=-1.2: node MM e=0.5 gives -1.5000 (pole at x=-1/(1-e)=-2.0)
+x=-1.5: node MM e=0.5 gives -3.0000 (pole at x=-1/(1-e)=-2.0)
+
+== K3 product of two states: rate = E * g(S); additive node forms against the exact form
+yE=-1.00 yS=+0.00: exact -1.0000 | edge-additive -1.0000 | node sum+floor -1.0000 | node stand-in -0.4073 | multiplicative -1.0000
+yE=-1.00 yS=+0.50: exact -1.0000 | edge-additive -0.7500 | node sum+floor -0.7000 | node stand-in -0.2885 | multiplicative -1.0000
+yE=-1.00 yS=+2.00: exact -1.0000 | edge-additive -0.3333 | node sum+floor +0.2000 | node stand-in +0.0782 | multiplicative -1.0000
+yE=-0.50 yS=+0.50: exact -0.3750 | edge-additive -0.2500 | node sum+floor -0.2000 | node stand-in -0.0814 | multiplicative -0.3750
+yE=+0.50 yS=-0.50: exact -0.0625 | edge-additive +0.1250 | node sum+floor +0.2000 | node stand-in +0.0782 | multiplicative -0.0625
+
+== K3b knockout of an enzyme in a reaction-substrate loop (depletion gain d), decided forms
+e=0.5, d=0.9: exact y_v=-1, y_S=0.9; additive+hard floor y_v=-0.6897; additive+stand-in y_v=-0.3903, y_S=+0.3513; linear -1/(1+ed)=-0.6897
+e=0.9, d=0.9: exact y_v=-1, y_S=0.9; additive+hard floor y_v=-0.5525; additive+stand-in y_v=-0.3453, y_S=+0.3108; linear -1/(1+ed)=-0.5525
+
+== K4 bottleneck b inside the loop: N(b x) against b N(x), and compounding along a chain
+x=-5.0: N(b x)=-0.8273   b N(x)=-0.3964
+x=-1.0: N(b x)=-0.2695   b N(x)=-0.2252
+x=2.0: N(b x)=+0.7036   b N(x)=+0.7380
+x=50.0: N(b x)=+3.0000   b N(x)=+1.2000
+limits: N(b x) -> -1 and H=3; b N(x) -> -b = -0.4  and b H = 1.2000000000000002
+chain 0->1->2, gains 0.8, b=(1,.5,.5): after the loop [1.   0.4  0.32]  inside the loop [1.   0.4  0.16]
+
+== K5 two-node positive loop h1=N(a h2 + u), h2=N(a h1): stable roots by loop gain
+a=0.9 (loop gain at rest (a*S'(0))^2=0.456), u=0: roots (h1, h2, stable) [(0.0, np.float64(0.0), True)]
+a=1.2 (loop gain at rest (a*S'(0))^2=0.810), u=0: roots (h1, h2, stable) [(-0.0, np.float64(-0.0), True), (0.3957, np.float64(0.3957), False), (2.4556, np.float64(2.4556), True)]
+a=2.0 (loop gain at rest (a*S'(0))^2=2.250), u=0: roots (h1, h2, stable) [(-0.6912, np.float64(-0.6912), True), (-0.0, np.float64(-0.0), False), (2.9686, np.float64(2.9686), True)]
+a=3.0 (loop gain at rest (a*S'(0))^2=5.062), u=0: roots (h1, h2, stable) [(-0.9165, np.float64(-0.9165), True), (-0.0, np.float64(0.0), False), (2.9985, np.float64(2.9985), True)]
+
+== K5b positive loop through nodes with no ceiling (identity above rest, floor -1): divergence
+a=0.9, u=0.1: after 400 rounds h1=0.5263 (fixed point exists only if a^2<1: u/(1-a^2)=0.5263)
+a=1.1, u=0.1: after 400 rounds h1=1.717e+16 (fixed point exists only if a^2<1: u/(1-a^2)=nan)
+
+== K6 a node with k in-edges all at fractional change x: response by adjacency scaling
+k=1: no divisor, unit weights: -0.400; total_in_degree (mean): -0.400; flux shares summing to 1: -0.400
+k=4: no divisor, unit weights: -1.600; total_in_degree (mean): -0.400; flux shares summing to 1: -0.400
+k=40: no divisor, unit weights: -16.000; total_in_degree (mean): -0.400; flux shares summing to 1: -0.400
+
+== K7 a knockout entered as an input -w at a seed with no feedback, floor -1 (hard) or stand-in N
+w=0.5: hard floor gives -0.500; stand-in N(-w) with H=1,n=1 gives -0.2449
+w=1.0: hard floor gives -1.000; stand-in N(-w) with H=1,n=1 gives -0.4621
+w=2.0: hard floor gives -1.000; stand-in N(-w) with H=1,n=1 gives -0.7616
+stand-in input needed for -0.99: -5.293304824724487
+
+== K8 three-node negative ring: Routh-Hurwitz bound against rates
+rates (1,1,1): bound k < 8.000
+   k=7.60: max Re eig of D(G-I) = -0.0170
+   k=8.40: max Re eig of D(G-I) = +0.0164
+rates (1,1,10): bound k < 24.200
+   k=23.80: max Re eig of D(G-I) = -0.0122
+   k=24.60: max Re eig of D(G-I) = +0.0121
+
+== K9 a two-pool moiety A + B = T: B = T - A as an edge
+edge weight dy_B/dy_A = -A0/B0 = -3.0 ; floor y_B >= -1 <=> y_A <= B0/A0 = 0.3333333333333333 (a headroom (max-rest)/rest for A of 0.3333333333333333 )
+
+== K10 midrange (item 40 (4)) against time average on a non-sinusoidal cycle
+x = sin t + 0.5 cos 2t: time average +0.0000, midrange -0.3750
+
+== K11 distance to the root per unit residual, ||(I-J)^-1||, as an eigenvalue of J approaches 1
+lambda=0.5: ||(I-J)^-1||_inf = 2.0
+lambda=0.9: ||(I-J)^-1||_inf = 10.0
+lambda=0.99: ||(I-J)^-1||_inf = 100.0
+lambda=0.999: ||(I-J)^-1||_inf = 1000.0
+
+== K12 levels k/N of the full occupancy against occupancy at concentration k/N of the therapeutic one
+k=1: scaled 0.225  recomputed 0.692
+k=2: scaled 0.450  recomputed 0.818
+k=3: scaled 0.675  recomputed 0.871
+k=4: scaled 0.900  recomputed 0.900
+
+== K13 pH gate inside the loop: d/d(delta) of w(delta) * x, the factor multiplying x
+delta=-0.5: w=0.6960, dw/ddelta=+1.4558; d(w x)/d(delta) = dw/ddelta * x grows with |x|
+delta=+0.0: w=1.0000, dw/ddelta=+0.0000; d(w x)/d(delta) = dw/ddelta * x grows with |x|
+delta=+0.5: w=0.8834, dw/ddelta=-0.3603; d(w x)/d(delta) = dw/ddelta * x grows with |x|
+delta=+2.0: w=0.4023, dw/ddelta=-0.2223; d(w x)/d(delta) = dw/ddelta * x grows with |x|

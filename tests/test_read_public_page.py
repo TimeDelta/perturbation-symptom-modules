@@ -69,8 +69,9 @@ def test_a_human_check_is_recognised_and_an_ordinary_page_is_not():
 
 def test_a_busy_or_unavailable_service_is_not_a_refusal():
     """429 and 503 say the service is busy or down, which is no statement about permission (the owner, 17 November
-    2026: "429 and 503 status codes should not count as refusals"); 500 goes with them (item 37 rulings draft,
-    section 13). A challenge marker in the body is still a refusal whatever the status."""
+    2026: "429 and 503 status codes should not count as refusals"); 500 goes with them (the owner, 6 December 2026:
+    "retrying 503 also counts for 500", decision 9.163). A challenge marker in the body is still a refusal whatever
+    the status."""
     assert not read_public_page.looks_like_challenge(429, "Too Many Requests")
     assert not read_public_page.looks_like_challenge(503, "Service Unavailable")
     assert not read_public_page.looks_like_challenge(500, "Internal Server Error")

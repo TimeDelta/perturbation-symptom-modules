@@ -1,0 +1,9 @@
+# Recheck 2 progress log, item 37a same-pore populations (12 December 2026)
+
+Model: claude-fable-5-2. Task: verify the second fix pass against three findings.
+
+- Step 1: started; listing files and reading the record. Next: grep 84/85/81/82 in the record.
+- Step 2: read the record (sections 1-4, 6, 8, 9, 11) and the fix2 log. All of 85->84 edits appear at lines 24, 48, 136, 152, 160, 162, 190, 446, 468. Next: saved Storch text, CSV counts, jbc pages.
+- Step 3: Storch quotation found once in /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_queue_1212/P1-SAMEPORE_pages/work/PMC3271006.plain.txt (abstract, authors' own result). CSV md5 e4ea395a..., unchanged in git status. CSV population ids: 99 distinct (to reconcile with 98), TRP/Kv/K2P/Kir/GABA/P2X populations support each step 98>95>94>91>90>89>88>87>86>85>84 and 81. Next: reconcile 99 vs 98; search full texts for other crossing statements; jbc pages.
+- Step 4: counts.json 'fine' holds 98 ids = CSV ids minus nAChR_a9 (excluded, record says so); 56 ruled. Storch full text searched for other cross-family statements (TRPV4, TRPV6, TRPP/PKD2): none; the Struebing 2003 mention (TRPC4/5-3/6 via TRPC1) is the same bridge. Europe PMC record 5f25b06a links jbc.org/article/S0021925819832787/pdf three times; robots 1efefe44 (read 21:29:47Z) lines 68-74 disallow / for anthropic-ai and ClaudeBot; read_public_page.py checks both agents. Finding 2 met in record lines 551-558 and section 6 row. Next: 37a (v) wording on TRPV1/TRPV3 for the fix pass's side observation; check reports' other findings not needed.
+- Step 5: 37a (v) read in docs/preregistration.md (line 2871: 'split into one node per co-assembled population'); TRPV1/TRPV3 vs TRPC3/6/7 classification noted as non-blocking question. All three findings met. Report written: item37a_same_pore_populations_2026-12-12.recheck2.md. No commit; nothing else edited. Done.

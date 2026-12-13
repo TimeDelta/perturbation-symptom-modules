@@ -49,8 +49,9 @@ scientific practice". So the binding restrictions on these identifiers are NLM's
 document states a rate limit; Europe PMC staff state one in the Europe PMC Developer Forum, a Google Group of the
 ebi.ac.uk organisation ("we can't increase the current rate limit of 10 requests per second (or 500 per minute)", 1
 October 2024), which is a weaker citation than a terms page. Since 23 November 2026 the script paces Europe PMC at one
-request a second, a tenth of that limit, and backs off when the service answers 429 or 503 (`EUROPEPMC_PAUSE_SECONDS`,
-`slowed_pause`). No API key and no registration are needed.
+request a second, a tenth of that limit, and backs off when the service answers 429, 500 or 503
+(`EUROPEPMC_PAUSE_SECONDS`, `slowed_pause`; 500 since 6 December 2026, amendment item 38 and decision 9.163). No API key
+and no registration are needed.
 
 Two measured limits that shape the batch sizes. A 200-id `EXT_ID:x OR EXT_ID:y` query is served; 500 ids answers HTTP
 414 (9 November 2026). And a 200-id query returned 208 records, because `EXT_ID` matches more than one record for some
@@ -90,14 +91,17 @@ EUROPEPMC_BATCH_SIZE = 200
 # stays well under it.
 PAUSE_SECONDS = 1.0
 # Europe PMC's REST service is paced at one request a second, a tenth of the rate limit Europe PMC staff state for it
-# in their Developer Forum (quoted in the docstring), with backoff when the service refuses: the owner, 23 November
+# in their Developer Forum (quoted in the docstring), with backoff when the service is busy or failing: the owner, 23 November
 # 2026, "1 a second with backoff" (amendment item 38). The robots file of www.ebi.ac.uk sets "Crawl-Delay: 10", a
 # directive to crawlers that the owner's ruling does not apply to a documented API; it serves as the ceiling the pace
 # slows to under repeated refusals. Earlier the same day the pace was ten seconds on the crawl-delay reading.
 EUROPEPMC_PAUSE_SECONDS = 1.0
 MAXIMUM_EUROPEPMC_PAUSE_SECONDS = 10.0
-# The statuses a service sends to ask a client to slow down or wait: too many requests, and temporarily unavailable.
-THROTTLING_STATUSES = (429, 503)
+# The statuses a run backs off on: too many requests and temporarily unavailable, which ask a client to slow down or
+# wait, and since 6 December 2026 an internal server error (the owner: "yes, amend item 38 for 500", after "retrying
+# 503 also counts for 500"; amendment item 38, decision 9.163). None of them is a refusal (CLAUDE.md, "Reading
+# sources"). Before that day a 500 was retried with the widening delay of any other failure and did not slow the pace.
+BACK_OFF_STATUSES = (429, 500, 503)
 # NCBI asks that "any series of more than 100 requests" run at a weekend or between 9 pm and 5 am Eastern.
 NCBI_OFF_PEAK_REQUEST_THRESHOLD = 100
 NCBI_OFF_PEAK_ZONE = ZoneInfo("America/New_York")
@@ -177,9 +181,10 @@ def fetch_europepmc_identifiers(pubmed_ids: list[str]) -> dict[str, dict]:
 
 
 def retry_delay_seconds(error: Exception, attempt: int) -> float:
-    """The wait before the next attempt. A throttling answer (429 or 503) is honoured: its Retry-After in seconds when
-    it gives one, else 10 seconds doubling with each attempt. Any other failure waits 10 seconds more per attempt."""
-    if isinstance(error, urllib.error.HTTPError) and error.code in THROTTLING_STATUSES:
+    """The wait before the next attempt. An answer in BACK_OFF_STATUSES (429, 500 or 503) is honoured: its Retry-After
+    in seconds when it gives one, else 10 seconds doubling with each attempt. Any other failure waits 10 seconds more per
+    attempt."""
+    if calls_for_back_off(error):
         retry_after = (error.headers.get("Retry-After") or "").strip() if error.headers is not None else ""
         if retry_after.isdigit():
             return float(retry_after)
@@ -187,26 +192,28 @@ def retry_delay_seconds(error: Exception, attempt: int) -> float:
     return 10.0 * (attempt + 1)
 
 
-def is_throttling(error: Exception) -> bool:
-    return isinstance(error, urllib.error.HTTPError) and error.code in THROTTLING_STATUSES
+def calls_for_back_off(error: Exception) -> bool:
+    return isinstance(error, urllib.error.HTTPError) and error.code in BACK_OFF_STATUSES
 
 
-def with_retries(fetch, batch: list[str], label: str, on_throttled=None) -> dict[str, dict] | None:
+def with_retries(fetch, batch: list[str], label: str, on_back_off=None) -> dict[str, dict] | None:
     """Three attempts, waiting retry_delay_seconds between them; None leaves the batch for the next run, as the iCite
-    fetch does. on_throttled, when given, is called on each throttling answer, so the caller can slow its pace."""
+    fetch does. on_back_off, when given, is called on each answer in BACK_OFF_STATUSES, so the caller can slow its
+    pace."""
     for attempt in range(3):
         try:
             return fetch(batch)
         except Exception as error:
             print(f"{label}: {error}; attempt {attempt + 1}", file=sys.stderr, flush=True)
-            if on_throttled is not None and is_throttling(error):
-                on_throttled()
+            if on_back_off is not None and calls_for_back_off(error):
+                on_back_off()
             time.sleep(retry_delay_seconds(error, attempt))
     return None
 
 
 def slowed_pause(pause: float) -> float:
-    """The Europe PMC pause after a throttling answer: doubled for the rest of the run, never above the ceiling."""
+    """The Europe PMC pause after an answer in BACK_OFF_STATUSES: doubled for the rest of the run, never above the
+    ceiling."""
     return min(pause * 2, MAXIMUM_EUROPEPMC_PAUSE_SECONDS)
 
 
@@ -225,7 +232,7 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=None, help="ask for at most this many missing ids")
     parser.add_argument("--pause", type=float, default=PAUSE_SECONDS, help="seconds after each NCBI batch")
     parser.add_argument("--europepmc-pause", type=float, default=EUROPEPMC_PAUSE_SECONDS,
-                        help="seconds after each Europe PMC request; doubled after each throttling answer, up to "
+                        help="seconds after each Europe PMC request; doubled after each 429, 500 or 503 answer, up to "
                              f"{MAXIMUM_EUROPEPMC_PAUSE_SECONDS:g}")
     parser.add_argument("--human-gem-only", action="store_true",
                         help="only the ids Human-GEM's reaction references name, which is a short enough series to "
@@ -271,10 +278,10 @@ def main() -> int:
             smaller = batch[inner : inner + EUROPEPMC_BATCH_SIZE]
             def slow_down() -> None:
                 arguments.europepmc_pause = slowed_pause(arguments.europepmc_pause)
-                print(f"Europe PMC asked this client to slow down; pausing {arguments.europepmc_pause:g} s from now on",
+                print(f"Europe PMC answered 429, 500 or 503; pausing {arguments.europepmc_pause:g} s from now on",
                       file=sys.stderr, flush=True)
             answered = with_retries(fetch_europepmc_identifiers, smaller, f"Europe PMC batch at {start + inner}",
-                                    on_throttled=slow_down)
+                                    on_back_off=slow_down)
             if answered is not None:
                 europepmc_answers.update(answered)
             time.sleep(arguments.europepmc_pause)

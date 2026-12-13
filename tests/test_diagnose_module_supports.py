@@ -30,8 +30,10 @@ def test_a_node_one_perturbation_reads_is_dominated_and_one_four_read_equally_is
 def test_the_readings_of_every_node_sum_to_the_modules_activation_logit(tmp_path: Path) -> None:
     data = toy_data(tmp_path)
     arguments = build_argument_parser().parse_args(["--graph-dir", str(tmp_path / "graph"), "--evidence-dir", str(tmp_path / "evidence"), "--encoder", "linear_response",
-                                                    # one batch on both sides: the encoder's fixed point stops on the batch's relative change, so
-                                                    # a perturbation's field moves by about 1e-4 with the company it is batched with
+                                                    # one batch on both sides, so both readings share one solve; before 2 December 2026 the fixed
+                                                    # point stopped on the batch's relative change and a perturbation's field moved by about 1e-4
+                                                    # with the company it was batched with, and the root-finder of decision 9.157 settles each
+                                                    # perturbation on its own
                                                     "--node-state-dim", "6", "--num-modules", "2", "--batch-size", "4"])
     torch.manual_seed(0)
     encoder, head = build_models(data, arguments, torch.device("cpu"))

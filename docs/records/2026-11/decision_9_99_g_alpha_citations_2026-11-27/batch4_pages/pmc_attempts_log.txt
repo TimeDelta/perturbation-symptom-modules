@@ -1,0 +1,16 @@
+== PMC1589991
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1589991/", "read": true, "requested_at": "2026-11-27T06:50:33Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 226182, "sha256": "ef79c0f2bd4dc43d55c12f7c40488043de3034d811ea195c7bc5c6ac011e8cce", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_a
+== PMC6672314
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6672314/", "read": true, "requested_at": "2026-11-27T06:50:38Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 159323, "sha256": "45c2ea3ca839348fd5d44bae5f53a60861c6d9cf50909d7f4a07659855375cf7", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_a
+== PMC3224640
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3224640/", "read": true, "requested_at": "2026-11-27T06:50:43Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 131589, "sha256": "f3692694d0bdbc17b8a7049dddd1238153bc05b582da470ecba5b9b1a83217c6", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_a
+== PMC525583
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC525583/", "read": false, "requested_at": "2026-11-27T06:50:49Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21400, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"}
+== PMC6578016
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6578016/", "read": true, "requested_at": "2026-11-27T06:50:54Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 92304, "sha256": "c392dc9e803cf775c23e771b43a96cab160302c80f4c24a869fd68b5233bd049", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_al
+== PMC1917575
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1917575/", "read": false, "requested_at": "2026-11-27T06:50:59Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21402, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"}
+== PMC392646
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC392646/", "read": true, "requested_at": "2026-11-27T06:51:04Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 124139, "sha256": "f2129675f872132b1ac054f3d51b3df6232b2e16fd957ce4cf34b4ffb9710479", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_al
+== PMC6793808
+{"address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6793808/", "read": false, "requested_at": "2026-11-27T06:51:10Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 21404, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 200)"}

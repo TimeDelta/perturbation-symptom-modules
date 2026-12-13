@@ -1,0 +1,21 @@
+== E1 the stand-in equals the Hill edge written in the log fold change L = ln(1+x) of its source
+n=1.0, theta=0.25, H=3.000: max |S(ln(1+x)) - Hill(x)| = 2.22e-16
+n=2.0, theta=0.5, H=1.000: max |S(ln(1+x)) - Hill(x)| = 0.00e+00
+n=3.0, theta=0.1, H=9.000: max |S(ln(1+x)) - Hill(x)| = 8.88e-16
+== E2 Hill inflection in the ligand at S = K((n-1)/(n+1))^(1/n); position relative to rest S0
+n=2.0, theta=0.25: inflection at x=+0.0000 (numerical +0.0000); above rest: False
+n=2.0, theta=0.75: inflection at x=-0.6667 (numerical -0.6667); above rest: False
+n=4.0, theta=0.5: inflection at x=-0.1199 (numerical -0.1199); above rest: False
+== E3 isozymes: a reaction with k catalysts, one lost (x=-1 on one edge, gain g=0.8)
+k=1: no divisor, unit weights: -0.800; divisor k (shares 1/k): -0.800
+k=2: no divisor, unit weights: -0.800; divisor k (shares 1/k): -0.400
+k=5: no divisor, unit weights: -0.800; divisor k (shares 1/k): -0.160
+== E4 Hill inflection above rest iff theta < (n-1)/(2n)
+n=2.0, theta=0.1: inflection x=+0.7321; theta<(n-1)/(2n)=True
+n=2.0, theta=0.24: inflection x=+0.0274; theta<(n-1)/(2n)=True
+n=2.0, theta=0.26: inflection x=-0.0260; theta<(n-1)/(2n)=False
+n=4.0, theta=0.3: inflection x=+0.0878; theta<(n-1)/(2n)=True
+== E5 two-node positive loop of Hill edges (n=2, theta=0.1), edge gain a, rest stable? second stable state?
+a=0.5: slope at rest (a e)^2 = 0.810; roots (h, stable as a scalar map): [(0.0, True), (0.5, False), (2.0, True)]
+a=0.6: slope at rest (a e)^2 = 1.166; roots (h, stable as a scalar map): [(-0.2209, True), (0.0, False), (3.6209, True)]
+a=0.7: slope at rest (a e)^2 = 1.588; roots (h, stable as a scalar map): [(-0.5375, True), (0.0, False), (4.8375, True)]

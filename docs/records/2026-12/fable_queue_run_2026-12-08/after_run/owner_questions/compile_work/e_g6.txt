@@ -1,0 +1,228 @@
+@@ENTRY
+id: cmp.q1
+record: ph_optimum_compartment_tracking_2026-12-07
+label: question 1
+location: ph_optimum_compartment_tracking_2026-12-07.md, section 7, lines 747-760 (question 747-753; dated note 754-760)
+question_verbatim: **The centre for an enzyme with no sourced optimum that sits in more than one compartment.** Options the evidence lets one state: (a) the compartment where it mainly works, which nothing found supports as a rule and which needs a definition of "mainly"; (b) one pooled centre for all non-acid compartments, with acid compartments keeping their own, which rests on one figure read by eye; (c) a broad profile spanning the compartments it sits in, which is what the one measured case shows and rests on one enzyme family; (d) no pH constraint for such an enzyme, which is what Persi et al. did for an enzyme with no profile. Under "the version closest to physiology is used", which of these is closest is the owner's to say; the evidence separates them only weakly.
+context: Section 6.2 (lines 702-707): "No source read gives a rule for which compartment a multi-compartment protein's optimum follows. Chan and Warwicker removed 534 such chains." Section 5.4 (lines 613-626): lu2008dual, mouse IDP2, "which partitions between cytosolic and peroxisomal compartments in mammalian cells, exhibits a broad pH optimum and an intermediate pI value"; "one enzyme family, five purified enzymes, yeast and mouse; a single study is not a rule". Section 6.3 (lines 726-730): a pooled centre near 7.4 to 7.5 "rests on one figure read by eye from one study ... an option for the decision to weigh, not a finding".
+record_recommendation: No recommendation (section 7, line 738: "Nothing in this section is a ruling or a recommendation that has been acted on."). The record's reading, section 0.2 point 6 (lines 172-176): ""one optimum per protein" is supported. "From the compartment where it mainly works" is not supported by anything found, and the one measured case points to a broad profile between the two compartments."
+options:
+- (a) the compartment where it mainly works
+- (b) one pooled centre for all non-acid compartments, with acid compartments keeping their own
+- (c) a broad profile spanning the compartments it sits in
+- (d) no pH constraint for such an enzyme
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Marked by the record's dated note of 8 December 2026 (lines 754-760) "Ruled 7 December 2026": "As this pass reads the row (a reading, put to the owner in question 7), it took none of options (a) to (d) as the fallback" (row 9.135: the same protein in another species first, then an optimum and width learned per protein shared across its compartments, starting at the mean resting pH); option (c)'s evidence "is not a choice still open". The reading itself is put to the owner in question 7 (question 1 named there per recheck finding R6). The recheck (rounds 2 and 3) lists for the owner "section 7, questions 2 (in part) and 4 to 8", not question 1.
+@@ENTRY
+id: cmp.q2
+record: ph_optimum_compartment_tracking_2026-12-07
+label: question 2
+location: ph_optimum_compartment_tracking_2026-12-07.md, section 7, lines 761-767 (question 761-763; dated note 764-767)
+question_verbatim: **Whether a homologue's or EC class's measured optimum comes before the compartment value** for an enzyme with no optimum of its own (section 6.3), and whether a sequence-based prediction is admitted at all, given that neither pass read the predictors' error sizes.
+context: Section 6.3 (lines 715-723): Persi et al.'s homologue imputation is "r = 0.759 with slope 0.777, predicted against experimental optima (Fig. 1b, read by the check); the further validation is in supplementary figures not read"; its limit is isoforms "having very different pH-activity profiles". Of the sequence-based predictors (gado2025machine, zaretckii2024approaching): "Their error sizes were not read; the training data share BRENDA's faults (section 5.3)."
+record_recommendation: Section 6.3 (lines 718-719): "This keeps the value a property of the enzyme and is closer to physiology than a compartment value where a homologue exists." Lines 732-734: "A compartment-derived value is then the last fallback, for an enzyme with no measurement, no measured homologue and no trusted prediction, and on this evidence it is defensible mainly for separating acid-compartment enzymes from the rest."
+options:
+- A homologue's or the EC class's measured optimum before the compartment value
+- A sequence-based predictor admitted (gado2025machine; zaretckii2024approaching)
+- Neither admitted
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Dated note of 8 December 2026 (lines 764-767), "Ruled in part, 7 December 2026": the row "puts first "the same protein measured in another species", and no compartment value follows it as a centre. The row does not name the measured optimum of a different protein (a paralogue, or the EC class), nor a sequence-based prediction; whether either is admitted is not in the row and stays the owner's". Still for the owner in part (section 10, open item 3, line 1005; recheck rounds 2 and 3). The reading is put to the owner in question 7.
+@@ENTRY
+id: cmp.q3
+record: ph_optimum_compartment_tracking_2026-12-07
+label: question 3
+location: ph_optimum_compartment_tracking_2026-12-07.md, section 7, lines 768-774 (question 768-770; dated note 771-774)
+question_verbatim: **Whether the near-neutral compartments keep separate centres.** On the one figure found they do not separate, and the mitochondrial median lies below the matrix pH. Keeping separate centres and pooling them are both open; the record does not choose.
+context: Section 2.3 (lines 352-356), Persi et al. Fig. 1c read by eye: "Nucleus, endoplasmic reticulum, extracellular, cytosol and mitochondrion medians all lie between 7.4 and 7.6; only the peroxisome (7.9) stands a little apart. The mitochondrial median is about 0.4 **below** the matrix pH marked". Section 6.2 (lines 696-701): the choice of "main" compartment among near-neutral ones "is not decidable from this literature, and it matters little under a width of 1.5".
+record_recommendation:
+options:
+- Keeping separate centres
+- Pooling them (section 6.3: one pooled centre near 7.4 to 7.5 for every non-acid compartment)
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Dated note of 8 December 2026 (lines 771-774), "Overtaken by the ruling of 7 December 2026": the fallback "replaces the compartment's resting pH as its centre", the compartment pH entering as the starting value of a learned optimum; "Whether that mean pools the near-neutral compartments is not in the row." Note reworded per recheck finding R5. The reading is put to the owner in question 7. Not in the recheck's list of questions for the owner (2 in part, 4 to 8).
+@@ENTRY
+id: cmp.q4
+record: ph_optimum_compartment_tracking_2026-12-07
+label: question 4
+location: ph_optimum_compartment_tracking_2026-12-07.md, section 7, lines 775-780 (question 775-777; dated note 778-780)
+question_verbatim: **How the fallback's uncertainty is recorded.** "About a unit" fits the tails; the typical spread on the one figure is a few tenths, understated by an unknown amount. Whether to record a spread at all before it has been measured (question 5) is open.
+context: Section 6.2, "Precision" (lines 686-695): "No source gives the error of "optimum = home compartment's pH" for individual enzymes." On Persi et al. Fig. 1c "interquartile widths are 0.3 to 0.9 units, and for the cytosol half of the enzymes lie within about 0.25 to 0.3 of the median with whiskers about 1.1 either side"; the boxes pool imputed values, "so the true scatter is wider than drawn by an amount the figure cannot give". Documented single-enzyme offsets: 0.8 (cathepsin B) and 1.2 to 1.5 (PRMT7, glucokinase, in vitro).
+record_recommendation: Section 6.2 (lines 694-695): "Whatever spread is stated, the fallback is a prior and not a sourced value."
+options:
+- A spread of about a unit
+- A spread of a few tenths
+- No spread recorded before it has been measured (question 5)
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Dated note of 8 December 2026 (lines 778-780), "Open": row 9.135 holds "The width's start and bounds wait for the curation pass" and lists "the learned width's start and bounds (after the curation pass)" as open; "It says nothing of a recorded uncertainty for the fallback." Still for the owner (section 10, open item 3; recheck rounds 2 and 3).
+@@ENTRY
+id: cmp.q5
+record: ph_optimum_compartment_tracking_2026-12-07
+label: question 5
+location: ph_optimum_compartment_tracking_2026-12-07.md, section 7, lines 781-787 (question 781-784; dated note 785-787)
+question_verbatim: **Whether the enzyme-by-enzyme error of "optimum = compartment pH" is measured on the project's own graph.** It does not exist in the literature found. It could be computed from BRENDA optima and the project's compartment assignments; that would be a measurement on the current graph, to be reported with the graph and the date, not a literature finding.
+context: Section 0.2 point 1 (lines 143-145): "No source found measures, enzyme by enzyme, how far a measured activity optimum sits from the pH of the enzyme's compartment and reports a correlation or an error." Section 9 item 3 (line 893): "No enzyme-by-enzyme measure of |activity optimum - compartment pH| exists in what was found".
+record_recommendation:
+options:
+- Measure it on the project's own graph (from BRENDA optima and the project's compartment assignments)
+- Do not measure it
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Dated note of 8 December 2026 (lines 785-787), "Open; not in the row": "The question was put when the compartment's pH was the fallback centre; on the row it is replaced as a centre and enters the fallback as the starting value of a learned optimum. Whether the measurement is still wanted is question 8 below." Note reworded per recheck finding R5.
+@@ENTRY
+id: cmp.q6
+record: ph_optimum_compartment_tracking_2026-12-07
+label: question 6
+location: ph_optimum_compartment_tracking_2026-12-07.md, section 7, lines 788-791 (question 788-789; dated note 790-791); also section 9 item 1, lines 884-886
+question_verbatim: **Whether the "15 of 31 non-lysosomal enzyme classes" count is recounted with its classes, optima and compartments listed before it is cited again**, since its derivation is not recorded (section 4.3).
+context: Section 4.3 (lines 482-491): row 9.135 and docs/item37_rulings_draft_2026-11-13.md state "15 of 31 non-lysosomal enzyme classes have a sourced optimum 0.5 pH units or more away from it"; "**Neither pass found a record of how the 15-of-31 was counted**: which 31 classes, which optimum for each (one row, a median, which organism), which compartment each was assigned to, and which resting pH it was compared with"; entered in commit fac771ef (20 November 2026) "with no list of the classes".
+record_recommendation: Section 9 item 1 (lines 884-886): "the classes, optima and compartment assignments need to be recovered or recounted before the figure is cited again."
+options:
+- Recount with classes, optima and compartments listed before citing again
+- Do not recount
+blocks: Citing the "15 of 31" figure again (section 9 item 1: "need to be recovered or recounted before the figure is cited again")
+blocks_v5_rebuild: not stated
+superseded_or_answered: Dated note of 8 December 2026 (lines 790-791), "Open; not in the row": row 9.135 "still carries "15 of 31 non-lysosomal enzyme classes have a sourced optimum 0.5 pH units or more away from it" at `5a6cd996`, and no other row holds a recount." Whether still wanted is question 8.
+@@ENTRY
+id: cmp.q7
+record: ph_optimum_compartment_tracking_2026-12-07
+label: question 7
+location: ph_optimum_compartment_tracking_2026-12-07.md, section 7, lines 793-802 (added from the check's question 1, ph_optimum_compartment_tracking_2026-12-07.check.md lines 230-232)
+question_verbatim: Do the notes above read row 9.135 as the owner means it, above all on questions 1, 2 and 3: that the row took none of options (a) to (d) of question 1 as the fallback (an optimum learned per protein and shared across its compartments not being option (c), a broad profile); that the row's first fallback is the same protein in another species only (not an EC class's or a paralogue's optimum); and that pooling the near-neutral compartments now bears on the starting value and not on a centre?
+context: Section 7 head (lines 741-745): the notes beside questions 1 to 6 set each "against row 9.135 as read on `origin/main` at `5a6cd996` on 8 December 2026 ... they rule nothing and answer nothing again. Whether the notes on questions 1, 2 and 3 read the row as the owner means it is the owner's to confirm (questions 7 and 8 below)." Recheck round 1 section 3 (lines 131-135): "Ruled", "Ruled in part", "Overtaken" and "Open" "are the pass's reading of the row, said to be so, and put to the owner as question 7."
+record_recommendation: The readings in the notes on questions 1 to 3, e.g. lines 754-755: "As this pass reads the row (a reading, put to the owner in question 7), it took none of options (a) to (d) as the fallback".
+options:
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Reworded, not answered. The check's original (check.md lines 230-232): "Do the marks proposed for section 7 (F1 (d)) read row 9.135 as you mean it, above all the marks on questions 2 and 3: that the row's first fallback is the same protein in another species only (not an EC class or a paralogue), and that pooling the near-neutral compartments now matters only for the starting value?" Question 1 named per recheck round 1 finding R6; "matters only for the starting value" replaced by "bears on the starting value and not on a centre" per recheck round 2 finding S2 (record lines 800-802; section 10.2 row S2). Final form as quoted; still for the owner (recheck rounds 2 and 3).
+@@ENTRY
+id: cmp.q8
+record: ph_optimum_compartment_tracking_2026-12-07
+label: question 8
+location: ph_optimum_compartment_tracking_2026-12-07.md, section 7, lines 803-808 (added from the check's question 2, ph_optimum_compartment_tracking_2026-12-07.check.md lines 233-235)
+question_verbatim: Questions 5 and 6 (measuring the error of "optimum = compartment pH" on the project's own graph; recounting "15 of 31") are not in the row. Are they still wanted, now that the row's fallback "replaces the compartment's resting pH as its centre" and the learned optimum "starts at the mean resting pH of the compartments the protein appears in"?
+context: Notes on questions 5 and 6 (lines 785-791): question 5 was put when the compartment's pH was the fallback centre; row 9.135 still carries "15 of 31" at 5a6cd996 and no row holds a recount. Lines 807-808: "The row also lists as open "whether the weight is rescaled to 1 at rest"."
+record_recommendation:
+options:
+- Still wanted
+- No longer wanted
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Reworded, not answered. The check's original (check.md lines 233-235) ended "now that the compartment's pH is only a starting value?"; reworded per recheck round 1 finding R5 ("only" is not the row's word), with a dated note (lines 806-808). Final form as quoted; still for the owner (recheck rounds 2 and 3).
+@@ENTRY
+id: cmp.files
+record: ph_optimum_compartment_tracking_2026-12-07
+label: unlabelled
+location: ph_optimum_compartment_tracking_2026-12-07.md, section 9, item 10, last paragraph, lines 961-965 (with item 11, lines 966-967)
+question_verbatim: Proposed, for the owner or the filing session to decide: the saved file of quotations from `talley2010ph` (no full text of it is saved), the saved full texts of `garciamoreno2009adaptations` and `jenkins2009roles` (for the latter the connector's text and the PMC page of 8 December 2026), and the Consensus result lists, carry no open licence that was read (wording corrected 8 December 2026, finding R2 of the recheck), so they would not be committed with this record, and item 11's "durable place" for them would be outside the repository.
+context: Section 9 item 10 (lines 940-951): talley2010ph "not an open licence" (Crossref's licence entry is Wiley's terms and conditions); garciamoreno2009adaptations "Copyright ©2009 BioMed Central Ltd" and no licence element; jenkins2009roles "no licence stated" (author manuscript). Item 11 (lines 966-967): "The saved pages are in the session's scratch directory, which can be cleared; they need a durable place before this record lands, and the Status paragraph's paths need changing with them."
+record_recommendation: "so they would not be committed with this record, and item 11's "durable place" for them would be outside the repository."
+options:
+- Not committed with the record; kept in a durable place outside the repository
+- Committed with the record (the check's F6: "unless the owner says otherwise")
+blocks: The landing of the record, by item 11 ("they need a durable place before this record lands")
+blocks_v5_rebuild: not stated
+superseded_or_answered: From the check's F6 (check.md lines 188-190: "are not to be committed with this record; item 11's "durable place" for them is outside the repository unless the owner says otherwise"), worded as a proposal by the first fix (section 10, row F6, line 988) and corrected per recheck round 1 finding R2 (no full text of talley2010ph is saved). Addressed to "the owner or the filing session". Not answered.
+@@ENTRY
+id: iso.q1
+record: ph_optimum_isozymes_and_brenda_2026-12-07
+label: question 1 (section 4.5)
+location: ph_optimum_isozymes_and_brenda_2026-12-07.md, section 4.5, lines 671-675 (question 671-672; mark 673-675)
+question_verbatim: Is the curated table keyed by protein (UniProt accession), with one row per (protein, reaction or substrate, direction), rather than by EC number?
+context: Section 0.2 point 1 (lines 84-89): "The EC number is the wrong key; the protein (UniProt accession) is the right one, and a row is needed per (protein, reaction or substrate, direction)"; in three human families proteins sharing one EC number "have optima about 2.5 to 5 pH units apart and sit in different compartments". Section 4.2 (lines 554-564): "One protein, one curve, in every compartment" is "an approximation and not a measured fact" (SMPD1; cathepsin B).
+record_recommendation: Section 4.1 (lines 534-535): "A curated optimum should be keyed by the gene product (UniProt accession)." Section 4.2 (lines 563-564): "The curated row is therefore (protein, reaction or substrate, direction), as item 4 of section 4.4 proposes."
+options:
+- Keyed by protein (UniProt accession), one row per (protein, reaction or substrate, direction)
+- Keyed by protein, one row per protein
+- Keyed by EC number
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Mark of 8 December 2026 (lines 673-675): "Ruled 7 December 2026 as to the key; the row: "Curation is per protein, not per EC number (the owner, 7 December 2026: "curate per protein")". The row does not say whether there is one row per protein or one per (protein, reaction or substrate, direction); that part is open." The open part is put again in section 7.4, question 1.
+@@ENTRY
+id: iso.q2
+record: ph_optimum_isozymes_and_brenda_2026-12-07
+label: question 2 (section 4.5)
+location: ph_optimum_isozymes_and_brenda_2026-12-07.md, section 4.5, lines 676-682 (question 676-677; mark 678-682); options in section 4.3, lines 602-622
+question_verbatim: For an enzyme with no sourced curve, which of the options of section 4.3 is used, and is a row that uses the compartment's resting pH flagged as such?
+context: Section 4.3 (lines 596-600): "the compartment's pH carries information about optima on average, and is unreliable for an individual enzyme ... how often the fallback is wrong, and by how much, remains unmeasured." Lines 602-604: "Choosing among these is the owner's decision and belongs with the other parts of this research; none of them is established as accurate by what either pass read." Sourced counter-cases: NEU2 (cytosol, optimum 5.6), ACER1 and ACER3 (endoplasmic reticulum, about 8 and 9.5).
+record_recommendation: Section 4.3 (lines 597-598): "That still argues against using it as an enzyme's centre without a flag"; and (lines 610-611) "A flag on the rows that use it is the addition the check's balanced statement points to."
+options:
+- Keep the compartment's resting pH as the centre
+- An orthologue's measured optimum, recorded with its species
+- A predicted optimum from a peer-reviewed predictor
+- One optimum per protein set from the protein's principal compartment
+- No pH modulation for an enzyme with no sourced curve
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Mark of 8 December 2026 (lines 678-682): "Ruled 7 December 2026; the row: "the fallback for an enzyme with no measured human optimum, which replaces the compartment's resting pH as its centre ...: first, the same protein measured in another species. Failing that, an optimum and a width learned per protein and shared across every compartment the protein acts in", and "The learned optimum starts at the mean resting pH of the compartments the protein appears in". The row says nothing of a flag." The check's proposed mark that the flag "has nothing to mark" was not carried, being "an inference the row does not state" (check.md lines 219-220; record section 7.1 row B1; recheck round 1 row B1 agrees).
+@@ENTRY
+id: iso.q3
+record: ph_optimum_isozymes_and_brenda_2026-12-07
+label: question 3 (section 4.5)
+location: ph_optimum_isozymes_and_brenda_2026-12-07.md, section 4.5, lines 683-687 (question 683-684; mark 685-687)
+question_verbatim: May an orthologue's measured optimum stand in for a missing human one, recorded with its species, and if so from which species?
+context: Section 3.1 (lines 452-453): orthologue substitution is used for kinetic constants in genome-scale models, but "neither pass found a source that describes it for pH optima specifically". Section 3.2 (lines 474-491): six single-enzyme comparisons split (three agree, two differ, one roughly); glycosylasparaginase "rodent against human differs by more than one unit". Section 3.4 (lines 517-518): "The claim "orthologue optima usually agree" is therefore not sourced, and neither is its opposite."
+record_recommendation: Section 3.2 (lines 487-488): "What they do support: a rodent value is usually the nearest available stand-in but is not safe to assume equal". Section 4.4 item 4 (line 652) lists among the table's columns "the species the measurement was made on".
+options:
+- An orthologue's measured optimum stands in, recorded with its species
+- No orthologue substitution
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Mark of 8 December 2026 (lines 685-687): "Ruled 7 December 2026 as to the first half; the row: "first, the same protein measured in another species" (the owner: "i prefer different species option as first fallback"). Which species, and whether the species is recorded on the row, are not in the row; that part is open." The open part is put again in section 7.4, question 2.
+@@ENTRY
+id: iso.q4
+record: ph_optimum_isozymes_and_brenda_2026-12-07
+label: question 4 (section 4.5)
+location: ph_optimum_isozymes_and_brenda_2026-12-07.md, section 4.5, lines 688-690 (question 688-689; mark 690)
+question_verbatim: For a reaction node on which more than one isozyme remains after the rule is resolved per compartment, how are the isozymes' curves weighted (item 2 of section 4.4)?
+context: Section 4.4 item 1 (lines 626-630): in Human-GEM 2.0.1 the cytosolic and lysosomal sphingomyelinase nodes carry the identical rule "SMPD3 or SMPD2 or SMPD4 or SMPD1 or ENPP7", so "The rule has to be resolved per compartment before any optimum is looked up". Item 2 (lines 636-638): "An "or" rule means alternative enzymes each carrying part of the flux, so the reaction's rate at a given pH is the sum of the isozymes' rates." Section 6 item 8 (lines 846-847): what the project's data can supply for the weights was not checked.
+record_recommendation: Section 4.4 item 2 (lines 635-641): "Where more than one isozyme remains, the node's pH weight is a combination of their curves, not a curve at the mean of their optima."; "The physiological weights of that sum are each isozyme's share of catalytic capacity in the cell type (abundance times turnover), which the pass did not check the project can supply; equal weights would be a numerical choice needing the stated justification the standing rule asks for."
+options:
+- Weights by each isozyme's share of catalytic capacity in the cell type (abundance times turnover)
+- Equal weights (a numerical choice needing a stated justification)
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Mark of 8 December 2026 (line 690): "Not in the row; open." Not answered.
+@@ENTRY
+id: iso.q5
+record: ph_optimum_isozymes_and_brenda_2026-12-07
+label: question 5 (section 4.5)
+location: ph_optimum_isozymes_and_brenda_2026-12-07.md, section 4.5, lines 691-696 (question 691-692; mark 693-696)
+question_verbatim: Is the full BRENDA release 2026.1 to be read for its `ph_optimum` and `ph_range` fields (section 2.3), and are the 71 rows behind the registered width bounds to be traced for "assay at" rows first (section 2.2)?
+context: Section 2.3 (lines 247-251): the committed subset holds six regulation fields and "no `ph_optimum`"; "Taking pH optima therefore needs the full release 2026.1 the owner supplied (not in the worktree read ...), a new derived table, and an addition to the row saying so. That is an engineering and record step, not a new licence question." Section 2.2 (lines 232-235): the width bounds come from "71 BRENDA rows over 25 EC numbers", and the draft line "does not say which BRENDA field the 71 rows came from or whether "assay at" rows were filtered out". Section 2.1: in a published sample about half of optimum entries reaching a sequence were "assay at" rows.
+record_recommendation: Section 2.2 (lines 234-235): "neither pass traced it further, and it should be checked before more is taken from these fields."
+options:
+- Read the full BRENDA release 2026.1 for its ph_optimum and ph_range fields
+- Trace the 71 rows behind the width bounds for "assay at" rows first
+blocks: Taking more from these BRENDA fields (section 2.2: "it should be checked before more is taken from these fields"). The mark (lines 693-695) notes the row names "the curation pass on Fable (measured optima, localisations and pH-curve widths per protein)" as owed before the build and that "The width's start and bounds wait for the curation pass".
+blocks_v5_rebuild: not stated
+superseded_or_answered: Mark of 8 December 2026 (lines 693-696): "Not in the row; open. ... it does not name the BRENDA release or the tracing of the 71 rows, and it still carries "the tenth to ninetieth percentile of 71 BRENDA rows over 25 EC numbers"." Not answered.
+@@ENTRY
+id: iso.c1
+record: ph_optimum_isozymes_and_brenda_2026-12-07
+label: question 1 (section 7.4; the check's question 1)
+location: ph_optimum_isozymes_and_brenda_2026-12-07.md, section 7.4, lines 1022-1026; the check's original at ph_optimum_isozymes_and_brenda_2026-12-07.check.md lines 202-204
+question_verbatim: Do the marks under the questions of section 4.5 read row 9.135 as the owner means it? Above all question 1: the row says "curate per protein", and this record proposes one row per (protein, reaction or substrate, direction). Is that finer key wanted?
+context: The marks of section 4.5 (lines 667-669) "repeat the row and rule nothing"; the mark on question 1 says the row "does not say whether there is one row per protein or one per (protein, reaction or substrate, direction)". Section 4.4 item 4 (lines 648-653): the table needs the substrate or reaction, the direction (ASAH1: "4.5 for hydrolysis, about 6 for synthesis"), whether the value is a measured optimum or an assay pH, the species and the sources.
+record_recommendation: Section 4.2 (lines 563-564): "The curated row is therefore (protein, reaction or substrate, direction), as item 4 of section 4.4 proposes."
+options:
+- One row per protein
+- One row per (protein, reaction or substrate, direction)
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Carried unanswered from the check (check.md lines 202-204: "Do the marks proposed for section 4.5 (B1 (c)) read row 9.135 as you mean it? Above all question 1: the row says "curate per protein"; the record proposes one row per (protein, reaction or substrate, direction). Is that finer key wanted?"), reworded slightly in the record. Recheck round 1 section 8 ("None new. The two the check raised (record, section 7.4) are still to be put") and round 2 section 5: still to be put to the owner. Not answered.
+@@ENTRY
+id: iso.c2
+record: ph_optimum_isozymes_and_brenda_2026-12-07
+label: question 2 (section 7.4; the check's question 2)
+location: ph_optimum_isozymes_and_brenda_2026-12-07.md, section 7.4, lines 1027-1029; the check's original at ph_optimum_isozymes_and_brenda_2026-12-07.check.md lines 205-206
+question_verbatim: The first fallback, "the same protein measured in another species": from which species, is the species recorded on the row, and is a value for the EC class or for a paralogue ever admitted? The six comparisons of section 3.2 split three to two with one rough, and the two lysosomal cases disagree with each other.
+context: Section 3.2 (lines 486-491): "Six cases found by search cannot give a rate"; "of the two lysosomal enzymes in the set one agrees between rabbit and human and the other is the case where mouse and rat differ most from human. Two residues can be enough to move a profile (the FMO5 case; and, between paralogues of one species, `tabata2026key` ...)". Section 4.1: optima of proteins sharing one EC number spread over about 2.5 to 5 pH units.
+record_recommendation: Section 3.2 (lines 487-488): "a rodent value is usually the nearest available stand-in but is not safe to assume equal". Section 4.4 item 4 (line 652) names "the species the measurement was made on" as a column of the table.
+options:
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Carried unanswered from the check (check.md lines 205-206: "The "different species" fallback: from which species, and is an EC-class or paralogue value ever admitted? The record's six comparisons split three to two with one rough, and the two lysosomal cases disagree with each other."); the record's version adds "is the species recorded on the row". Recheck round 1 section 8 and round 2 section 5: still to be put to the owner. Not answered.

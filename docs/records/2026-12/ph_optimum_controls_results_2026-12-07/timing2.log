@@ -1,0 +1,4 @@
+/usr/local/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+inside/normalised/live/edge 1.0 220.62 s; steps 477 unconverged 16 largest mirror unconverged 0 {'one': (0.96, 0.0, 0.0), 'two': (1.0, 0.0, 0.0), 'three_or_more': (1.0, 0.0, 0.0)}
+inside/normalised/live/edge 0.0 55.3 s; steps 102 unconverged 0 largest mirror unconverged 5 {'one': (1.0, 1.0, 0.0), 'two': (1.0, 0.0, 0.0), 'three_or_more': (1.0, 0.0, 0.0)}

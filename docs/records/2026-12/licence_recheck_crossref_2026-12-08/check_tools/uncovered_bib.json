@@ -1,0 +1,1853 @@
+[
+ {
+  "file": "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib",
+  "line": 8,
+  "note_line": 18,
+  "key": "olianas2013coincidence",
+  "doi": "10.1159/000335208",
+  "in_draft": true,
+  "lic": [
+   "Licence, sources disagree: Crossref's licence field is https://creativecommons.org/licenses/by-nc/3.0/ (content version vor;",
+   "PubMed's copyright tool gives \"Copyright \u00a9 2012 S.",
+   "Karger AG, Basel.\" and not open access;",
+   "Europe PMC isOpenAccess N."
+  ],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (PubMed connector). Mouse medial prefrontal cortex and primary cultures of frontal cortex neurons: {M1} receptors potentiated {D1}-like receptor-induced cyclic {AMP} formation \"through a mechanism involving activation of Gq/11 and the release of G protein \u03b2\u03b3 subunits\"; \"Suppression of AC4 expression with small interfering RNA transfection ... abolished the M1 potentiation, whereas knockdown of AC2 had no significant effects\". Names no G beta or G gamma subunit; how the release of \u03b2\u03b3 was shown is in the full text, unread. Electronic publication 28 March 2012. Licence, sources disagree: Crossref's licence field is https://creativecommons.org/licenses/by-nc/3.0/ (content version vor; saved 9e86b66187335096.txt); PubMed's copyright tool gives \"Copyright \u00a9 2012 S. Karger AG, Basel.\" and not open access; Europe PMC isOpenAccess N. The publisher's page (karger.com, reached from doi.org) answered HTTP 403 on 8 December 2026 17:10 UTC, a refusal, respected. Quotation only.} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib",
+  "line": 21,
+  "note_line": 31,
+  "key": "olianas1998role",
+  "doi": "10.1046/j.1471-4159.1998.70062620.x",
+  "in_draft": true,
+  "lic": [
+   "Licence: Wiley's terms on Crossref's record (http://onlinelibrary.wiley.com/termsAndConditions#vor;"
+  ],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (PubMed connector). Rat olfactory bulb membranes (native tissue) with added transducin \u03b2\u03b3: it \"potentiated the enzyme stimulations elicited by vasoactive intestinal peptide and corticotropin-releasing hormone\" and \"inhibited the Ca2+/calmodulin- and forskolin-stimulated enzyme activities\"; two \u03b2\u03b3 scavengers reduced both effects of carbachol. Assigns no effect to a named cyclase isoform (\"likely acting on distinct isoforms\"); mRNAs for types II and IV found. Licence: Wiley's terms on Crossref's record (http://onlinelibrary.wiley.com/termsAndConditions#vor; saved b4cba91380136393.txt); not open. Quotation only.} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib",
+  "line": 34,
+  "note_line": 43,
+  "key": "iniguezlluhi1992g",
+  "doi": "",
+  "in_draft": false,
+  "lic": [
+   "Licence: Crossref's licence field http://creativecommons.org/licenses/by/4.0/ (vor, from 4 November 2020;",
+   "Europe PMC isOpenAccess N."
+  ],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (PubMed connector). Purified recombinant dimers (beta 1 or beta 2 with gamma 1, gamma 2 or gamma 3; beta 2 gamma 1 not functional): \"When assayed for their ability to inhibit calmodulin-stimulated type-I adenylylcyclase activity or to potentiate Gs alpha-stimulated type-II adenylylcyclase, recombinant beta 1 gamma 1 and transducin beta gamma are approximately 10 and 20 times less potent, respectively, than the other complexes examined.\" Types I and II only; type IV not tested. PubMed gives no DOI; Crossref holds 10.1016/S0021-9258(18)50106-X. Licence: Crossref's licence field http://creativecommons.org/licenses/by/4.0/ (vor, from 4 November 2020; saved 7ea9cc6fb763c930.txt), verified on Crossref's record only; Europe PMC isOpenAccess N. The Gilman laboratory, as ueda1994g.} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib",
+  "line": 46,
+  "note_line": 55,
+  "key": "ueda1994g",
+  "doi": "",
+  "in_draft": false,
+  "lic": [
+   "Licence: Crossref's licence field http://creativecommons.org/licenses/by/4.0/ (vor, from 28 October 2020;",
+   "Europe PMC isOpenAccess N.} }"
+  ],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (PubMed connector). Purified recombinant beta 1 or beta 2 with gamma 5 or gamma 7, compared with beta 1 gamma 1 and beta 1 gamma 2 on type I and type II adenylyl cyclase among other effectors: \"The results emphasize the unique properties of beta 1 gamma 1. The properties of the complexes containing gamma 5 or gamma 7 were similar to each other and to those of beta 1 gamma 2.\" PubMed gives no DOI; Crossref holds 10.1016/S0021-9258(17)41792-3. Licence: Crossref's licence field http://creativecommons.org/licenses/by/4.0/ (vor, from 28 October 2020; saved 3d449fee91bbe275.txt), Crossref's record only; Europe PMC isOpenAccess N.} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib",
+  "line": 58,
+  "note_line": 69,
+  "key": "li2013heterotrimeric",
+  "doi": "10.1523/jneurosci.5563-12.2013",
+  "in_draft": true,
+  "lic": [
+   "Licence: Crossref's licence field https://creativecommons.org/licenses/by-nc-sa/4.0/ (vor, from 1 November 2013;",
+   "PubMed's copyright tool: \"Copyright \u00a9 2013 the authors\";",
+   "Europe PMC isOpenAccess N.} }"
+  ],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (PubMed connector); full text in PubMed Central not requested. Conditional knockout of G\u03b313 in mouse olfactory sensory neurons: G\u03b1olf and \u03b21 subunits were also absent \"whereas the presence of the effector enzyme adenylyl cyclase III remained largely unaltered\"; \"G\u03b1olf exclusively forms a functional heterotrimeric G-protein with G\u03b21 and G\u03b313 in OSNs\". Tests nothing of \u03b2\u03b3 on the cyclase. Licence: Crossref's licence field https://creativecommons.org/licenses/by-nc-sa/4.0/ (vor, from 1 November 2013; saved 0e121da3f7f1887e.txt), Crossref's record only; PubMed's copyright tool: \"Copyright \u00a9 2013 the authors\"; Europe PMC isOpenAccess N.} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib",
+  "line": 72,
+  "note_line": 83,
+  "key": "boran2011identification",
+  "doi": "10.1016/j.cellsig.2011.05.002",
+  "in_draft": true,
+  "lic": [
+   "Licence: \"Copyright \u00a9 2011 Elsevier Inc.",
+   "All rights reserved.\" (PubMed's copyright tool);",
+   "Crossref has Elsevier's text-mining licence only (saved 88cec452e94ff022.txt)."
+  ],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (PubMed connector). Cited only for its statement of the class, made on citation and not tested: \"its role as a conditional activator (AC2, AC4 and AC7) and an inhibitor (AC1, AC3 and AC8)\". The paper's experiments are on AC2. Licence: \"Copyright \u00a9 2011 Elsevier Inc. All rights reserved.\" (PubMed's copyright tool); Crossref has Elsevier's text-mining licence only (saved 88cec452e94ff022.txt). Quotation only.} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib",
+  "line": 86,
+  "note_line": 96,
+  "key": "mons1998immunological",
+  "doi": "10.1016/s0006-8993(98)00005-5",
+  "in_draft": true,
+  "lic": [
+   "Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives \"Copyright 1998 Elsevier Science B.V.\", not open access;"
+  ],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (PubMed connector). Rat brain, antibody: \"Labeling of Type VII adenylyl cyclase was observed in several areas, including cerebellum, caudate-putamen, nucleus accumbens, hippocampus and cerebral cortex.\" Its sentence on \u03b2\u03b3 sensitivity is a statement on citation. Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives \"Copyright 1998 Elsevier Science B.V.\", not open access; abstract sentence only. Quotation only.} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib",
+  "line": 99,
+  "note_line": 110,
+  "key": "belevych2001ach",
+  "doi": "10.1111/j.1469-7793.2001.00677.x",
+  "in_draft": true,
+  "lic": [
+   "Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives \"The Physiological Society 2001\", not open access;"
+  ],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (PubMed connector). Isolated guinea-pig ventricular myocytes: the \u03b2\u03b3-binding peptide QEHA \"selectively antagonized the stimulatory effect\"; AC4 detected by Western blot; \"We suggest that the stimulatory effect is due to a direct activation of AC4 by the betagamma subunits of a PTX-sensitive G protein\". The isoform is the authors' inference. Europe PMC's record lists no PMC id although PubMed does. Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives \"The Physiological Society 2001\", not open access; abstract sentences only. PubMed Central holds PMC2278900, not requested. Quotation only.} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib",
+  "line": 113,
+  "note_line": 122,
+  "key": "taussig1993regulation",
+  "doi": "",
+  "in_draft": false,
+  "lic": [
+   "Licence (read in the verification and re-read in the fix round, 8 December 2026): Crossref's licence field for 10.1016/S0021-9258(18)54106-5 is http://creativecommons.org/licenses/by/4.0/, content version \"vor\", from 14 October 2020 (saved D\\_verify1\\_pages/b0f2d2a3a97d8a39.txt);",
+   "PubMed's copyright tool has no statement.} }"
+  ],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (PubMed connector). Purified enzymes: \"Purified beta gamma inhibits Gs alpha-stimulated type I adenylylcyclase directly, while beta gamma activates type II adenylylcyclase and potentiates the Gs alpha-mediated stimulation of the enzyme.\" Likely the \"Taussig et al. (1993b)\" of Dessauer et al. 2017's Table 3, which is not checked here. PubMed gives no DOI; Europe PMC holds 10.1016/S0021-9258(18)54106-5. Licence (read in the verification and re-read in the fix round, 8 December 2026): Crossref's licence field for 10.1016/S0021-9258(18)54106-5 is http://creativecommons.org/licenses/by/4.0/, content version \"vor\", from 14 October 2020 (saved D\\_verify1\\_pages/b0f2d2a3a97d8a39.txt); verified on Crossref's record only; PubMed's copyright tool has no statement.} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib",
+  "line": 125,
+  "note_line": 136,
+  "key": "wang2017regulator",
+  "doi": "10.1096/fj.201700197rr",
+  "in_draft": true,
+  "lic": [
+   "Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives \"\u00a9 FASEB.\", not open access;"
+  ],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (PubMed connector). In Gnb5-/- MIN6 cells \"cAMP, diacylglycerol, or Ca2+ levels were not significantly affected\". An insulin-secreting cell line; no cyclase isoform is assigned. Cited only as the nearest thing to a native test found for GNB5 into ADCY1, which it is not. Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives \"\u00a9 FASEB.\", not open access; abstract sentence only. PubMed Central holds PMC5636707, not requested.} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib",
+  "line": 139,
+  "note_line": 150,
+  "key": "stewart2014regulator",
+  "doi": "10.1096/fj.13-235648",
+  "in_draft": true,
+  "lic": [
+   "Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives \"\u00a9 FASEB\", not open access;"
+  ],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (PubMed connector). RGS6-/- mice: \"decreased CREB phosphorylation in the hippocampus and cortex, implicating enhanced G\u03b1(i)-dependent adenylyl cyclase inhibition as a possible causative factor\". An effect through the alpha subunit; tests nothing of G beta 5 on a cyclase. Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives \"\u00a9 FASEB\", not open access; abstract sentence only. PubMed Central holds PMC3963013, not requested.} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib",
+  "line": 153,
+  "note_line": 164,
+  "key": "baker1999regulation",
+  "doi": "10.1523/jneurosci.19-01-00180.1999",
+  "in_draft": true,
+  "lic": [
+   "Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives \"Copyright \u00a9 1999 Society for Neuroscience\", not open access;"
+  ],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (PubMed connector). \"Gs-mediated stimulation of AC4 is potentiated by betagamma released from activated Gi-coupled receptors in intact human embryonic kidney (HEK) 293 cells\"; AC2 and AC4 proteins in the mouse hippocampal formation. The regulation is shown in transfected cells, so by the owner's standard on row 9.97 it does not by itself make an edge sourced. Not relied on in D_cyclase.md beyond the log. Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives \"Copyright \u00a9 1999 Society for Neuroscience\", not open access; abstract sentence only.} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 17,
+  "note_line": 27,
+  "key": "kempson2014betaine",
+  "doi": "10.3389/fphys.2014.00159",
+  "in_draft": true,
+  "lic": [
+   "Licence, read in the full text: 'This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY).' (CC BY 3.0 by its link);",
+   "Europe PMC licence field: cc by} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). FULL TEXT is held, read through the PubMed connector's full-text tool and through Europe PMC's fullTextXML (PMC4006062). A review. Decision 9.151 step (3), BGT1 (MAR09886, MAR09873): 'BGT1 is expressed at levels 2-3 orders of magnitude lower than those of GAT1 in mice (Lehre et al., 2011) and that most of BGT1 is located at the surface of the brain, in the leptomeninges, rather than in brain tissue proper'. It states no coupling ratio. Licence, read in the full text: 'This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY).' (CC BY 3.0 by its link); Europe PMC licence field: cc by} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 30,
+  "note_line": 40,
+  "key": "zhou2012betaine",
+  "doi": "10.1152/ajprenal.00464.2011",
+  "in_draft": true,
+  "lic": [
+   "Decision 9.151 step (3), BGT1: 'There is some BGT1 in the leptomeninges, but brain parenchyma, brain blood vessels, ependymal cells, the renal cortex, and the intestine are virtually BGT1 deficient in 1- to 3-mo-old mice.' Europe PMC licence field: none given;",
+   "isOpenAccess N."
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (no PMC copy). Mice, with BGT1-deficient littermates as negative controls. Decision 9.151 step (3), BGT1: 'There is some BGT1 in the leptomeninges, but brain parenchyma, brain blood vessels, ependymal cells, the renal cortex, and the intestine are virtually BGT1 deficient in 1- to 3-mo-old mice.' Europe PMC licence field: none given; isOpenAccess N. PubMed and Europe PMC print the pages as F316-28} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 43,
+  "note_line": 54,
+  "key": "lehre2011deletion",
+  "doi": "10.1016/j.eplepsyres.2011.02.014",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (PMC3376448 exists and was not read). Decision 9.151 step (3), BGT1: 'We confirm that BGT1 mRNA is present in the brain, but find that the levels are several hundred times lower than those of GAT1 mRNA'. Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 57,
+  "note_line": 67,
+  "key": "wang1999human",
+  "doi": "10.1074/jbc.274.21.14875",
+  "in_draft": true,
+  "lic": [
+   "Licence: Crossref's record of the DOI (api.crossref.org, read with experiments/read_public_page.py on 8 December 2026, saved B_verify1_pages/3d5b9077445ed8b6.txt) gives the version of record http://creativecommons.org/licenses/by/4.0/ from 8 October 2020, the publisher's deposited licence field;",
+   "Europe PMC licence field: cc by;",
+   "isOpenAccess N.",
+   "The licence line on the article page itself was not read} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (no PMC copy). Decision 9.151 step (3), the SMVT removals (MAR00094, MAR07667, MAR01636, MAR08930): 'The relationship between the cDNA-specific uptake rate of pantothenate or biotin and Na+ concentration is sigmoidal with a Na+:vitamin stoichiometry of 2:1.' UniProt Q9Y289 cites this paper for its 2:1 statement, so the two are one line of evidence. Licence: Crossref's record of the DOI (api.crossref.org, read with experiments/read_public_page.py on 8 December 2026, saved B_verify1_pages/3d5b9077445ed8b6.txt) gives the version of record http://creativecommons.org/licenses/by/4.0/ from 8 October 2020, the publisher's deposited licence field; Europe PMC licence field: cc by; isOpenAccess N. The licence line on the article page itself was not read} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 70,
+  "note_line": 80,
+  "key": "eskandari1997thyroid",
+  "doi": "10.1074/jbc.272.43.27230",
+  "in_draft": true,
+  "lic": [
+   "Decision 9.151 step (3), MAR06989 and its twin MAR08924: 'Stoichiometry of Na+/anion cotransport was 2:1.' Licence: Crossref's record of the DOI (api.crossref.org, read with experiments/read_public_page.py on 8 December 2026, saved B_fix1_pages/a983c6da195c6747.txt) gives the version of record http://creativecommons.org/licenses/by/4.0/ from 14 October 2020, the publisher's deposited licence field;",
+   "Europe PMC licence field: cc by;",
+   "isOpenAccess N.",
+   "The licence line on the article page itself was not read} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (no PMC copy). Rat NIS in Xenopus oocytes. Decision 9.151 step (3), MAR06989 and its twin MAR08924: 'Stoichiometry of Na+/anion cotransport was 2:1.' Licence: Crossref's record of the DOI (api.crossref.org, read with experiments/read_public_page.py on 8 December 2026, saved B_fix1_pages/a983c6da195c6747.txt) gives the version of record http://creativecommons.org/licenses/by/4.0/ from 14 October 2020, the publisher's deposited licence field; Europe PMC licence field: cc by; isOpenAccess N. The licence line on the article page itself was not read} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 83,
+  "note_line": 93,
+  "key": "grishin1998atp1al1",
+  "doi": "10.1074/jbc.273.43.27772",
+  "in_draft": true,
+  "lic": [
+   "Licence: Crossref's record of the DOI (api.crossref.org, read with experiments/read_public_page.py on 8 December 2026, saved B_fix1_pages/1b0d524e49492f14.txt) gives the version of record http://creativecommons.org/licenses/by/4.0/ from 1 October 2020, the publisher's deposited licence field;",
+   "Europe PMC licence field: cc by;",
+   "isOpenAccess N.",
+   "The licence line on the article page itself was not read} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (no PMC copy). Human ATP1AL1 (ATP12A) with the gastric beta subunit in HEK 293 cells. Decision 9.151 step (3), MAR01444: 'the enzyme formed by ATP1AL1 and the gastric H,K-ATPase beta subunit in HEK 293 cells mediates primarily Na+,K+ rather than H+,K+ exchange'. The abstract gives no Na+ : K+ ratio. Licence: Crossref's record of the DOI (api.crossref.org, read with experiments/read_public_page.py on 8 December 2026, saved B_fix1_pages/1b0d524e49492f14.txt) gives the version of record http://creativecommons.org/licenses/by/4.0/ from 1 October 2020, the publisher's deposited licence field; Europe PMC licence field: cc by; isOpenAccess N. The licence line on the article page itself was not read} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 96,
+  "note_line": 106,
+  "key": "adams2001catalytic",
+  "doi": "10.1021/bi010191y",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (no PMC copy). Decision 9.151 step (3), MAR01444: cited only for what its abstract does not hold, a transport ratio for ATP12A ('exhibits enzymatic properties of K(+)-dependent ATPase sensitive to ouabain, SCH 28080, and Na(+)'). Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 109,
+  "note_line": 119,
+  "key": "larsen1978red",
+  "doi": "10.1007/bf01872000",
+  "in_draft": true,
+  "lic": [
+   "Decision 9.151 step (3), MAR07629 and its twin MAR00119: 'It is concluded that the stoichiometry of the Ca2+-pump of the RBC plasma membrane is one Ca2+ pumped per ATP hydrolyzed.' Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (no PMC copy). Human red cell ghosts. Decision 9.151 step (3), MAR07629 and its twin MAR00119: 'It is concluded that the stoichiometry of the Ca2+-pump of the RBC plasma membrane is one Ca2+ pumped per ATP hydrolyzed.' Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 122,
+  "note_line": 133,
+  "key": "gong2018structure",
+  "doi": "10.1038/s41467-018-06075-7",
+  "in_draft": true,
+  "lic": [
+   "Licence, read in the full text: 'This article is licensed under a Creative Commons Attribution 4.0 International License';",
+   "Europe PMC licence field: cc by} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). FULL TEXT is held, read through Europe PMC's fullTextXML (PMC6127144; searched for the binding-site passages, not read end to end). Decision 9.151 step (3), MAR07629 and MAR00119: 'The Ca2+-binding site I is not preserved in PMCAs due to substitution of the essential acidic residue E771 in TM5 and E908 in TM8 of SERCA by A866 and Q983 in hPMCA1'. A structure: one site is an inference to one Ca2+ per ATP, which Larsen et al. 1978 measured. Licence, read in the full text: 'This article is licensed under a Creative Commons Attribution 4.0 International License'; Europe PMC licence field: cc by} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 136,
+  "note_line": 146,
+  "key": "gomes1999ldopa",
+  "doi": "10.1016/s0006-8993(99)01387-6",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (no PMC copy). Rat cell line. Decision 9.151 step (3), MAR07634 (5-HTP transport): 'RBE 4 and RBE 4B cells are endowed with the L-type amino acid transporter through which L-DOPA and L-5-HTP can be taken up'. One of three sources found for 5-HTP through system L (with neels2008manipulation and yamamoto2000diminished, added in fix round 2; this note said 'THE ONLY SOURCE' until then); none of the three names a gene, and UniProt Q01650 (SLC7A5) and Q9UHI5 (SLC7A8) do not name 5-HTP. L-DOPA uptake without sodium 'was similar to that observed in the presence of increasing concentrations of sodium'; the abstract spells the inhibitor BCH as 'BHC'. Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 149,
+  "note_line": 159,
+  "key": "tiedje2010betaalanine",
+  "doi": "10.1016/j.neuint.2010.06.001",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }  % Added in fix round 1 (8 December 2026, Fable 5.2), for the corrected answer to No."
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (no PMC copy). A review. Whether beta-alanine belongs on the transmitter list (sheet question 11 of 8 December 2026): 'beta-alanine occurs naturally in the CNS, is released by electrical stimulation through a Ca(2+) dependent process, has binding sites, and inhibits neuronal excitability'; and its limit, 'unique beta-alaninergic neurons with no GABAergic properties remain unidentified'. Europe PMC licence field: none given; isOpenAccess N} }  % Added in fix round 1 (8 December 2026, Fable 5.2), for the corrected answer to No. 14. Checked by PMID against % docs/references.bib on the worktree land-partD-1208: not there. Europe PMC core record saved in % B_fix1_pages/3aeb7839e68341e7.txt."
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 165,
+  "note_line": 176,
+  "key": "meier2002activation",
+  "doi": "10.1093/emboj/21.4.580",
+  "in_draft": true,
+  "lic": [
+   "Licence: PubMed connector copyright record 'Copyright (c) 2002 European Molecular Biology Organization', no open licence;",
+   "Europe PMC licence field empty;",
+   "isOpenAccess N} }  % Added in fix round 2 (8 December 2026, Fable 5.2), for the corrected answer to No."
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (core record read with experiments/read_public_page.py the same day). ABSTRACT ONLY was read (a PMC copy exists, PMC125871, and was not opened). Human LAT1-4F2hc and LAT2-4F2hc in Xenopus oocytes. Decision 9.151 step (3), MAR07634 (5-HTP transport), primary source that the L-type carrier exchanges (UniProt Q01650 cites this paper for its antiporter sentence, so the two are not independent; the independent second is simmonswillis2002transport): 'Quantification of amino acid influx and efflux by HPLC demonstrated an obligatory amino acid exchange with 1:1 stoichiometry.' It does not test 5-HTP. Licence: PubMed connector copyright record 'Copyright (c) 2002 European Molecular Biology Organization', no open licence; Europe PMC licence field empty; isOpenAccess N} }  % Added in fix round 2 (8 December 2026, Fable 5.2), for the corrected answer to No. 14. Checked by PMID against % docs/references.bib on the worktree land-partD-1208: none is there. Fields read from the PubMed record (PubMed % connector) and confirmed against the Europe PMC core record (read with experiments/read_public_page.py; saved in % B_fix2_pages/06e90d7bd5baed1f.txt, e9e1cd7af29081a9.txt and d3f2ce4744b37235.txt). None is a preprint."
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 183,
+  "note_line": 193,
+  "key": "neels2008manipulation",
+  "doi": "10.1158/0008-5472.can-08-0095",
+  "in_draft": true,
+  "lic": [
+   "Licence: no open licence found on three routes (PubMed connector copyright record: none;",
+   "Europe PMC licence field empty, isOpenAccess N;",
+   "Crossref: no licence field)} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (core record read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (no PMC copy; Europe PMC lists the publisher's copy as 'Free after 12 months', not requested). Human neuroendocrine tumour cell line BON. Decision 9.151 step (3), MAR07634 (5-HTP transport): 'Cellular transport of both tracers was inhibited by amino-2-norbornanecarboxylic acid' (the tracers are [11C]-5-hydroxytryptophan and [18F]FDOPA; the inhibitor is BCH). Names no gene and measures no exchange; a tumour line, not a neuron. Licence: no open licence found on three routes (PubMed connector copyright record: none; Europe PMC licence field empty, isOpenAccess N; Crossref: no licence field)} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 196,
+  "note_line": 206,
+  "key": "yamamoto2000diminished",
+  "doi": "10.1016/s0361-9230(99)00276-2",
+  "in_draft": true,
+  "lic": [
+   "Licence: no open licence found on three routes (PubMed connector copyright record: none;",
+   "Europe PMC licence field empty, isOpenAccess N;",
+   "Crossref: text-mining licence https://www.elsevier.com/tdm/userlicense/1.0/ only)} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (core record read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (no PMC copy). Rat (Nagase analbuminemic) striatal synaptosomes after exercise to fatigue. Decision 9.151 step (3), MAR07634 (5-HTP transport): branched-chain amino acids 'resulted in a post-fatigue decreased tryptophan uptake (-22\\%, p < 0.05) and 5-hydroxytryptophan (5-HTP) uptake (-29\\%, p < 0.01) into the synaptosomes'; BCH is called 'a specific inhibitor for the L-system transporter'. Indirect (treatment given to the animal, nerve endings measured afterwards); names no gene and measures no exchange. Licence: no open licence found on three routes (PubMed connector copyright record: none; Europe PMC licence field empty, isOpenAccess N; Crossref: text-mining licence https://www.elsevier.com/tdm/userlicense/1.0/ only)} }"
+ },
+ {
+  "file": "docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib",
+  "line": 209,
+  "note_line": 220,
+  "key": "simmonswillis2002transport",
+  "doi": "10.1042/bj20020841",
+  "in_draft": true,
+  "lic": [
+   "Licence: no open licence found on three routes (PubMed connector copyright record: none;",
+   "Europe PMC licence field empty, isOpenAccess N;",
+   "Crossref: no licence field)} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (core record read with experiments/read_public_page.py the same day). ABSTRACT ONLY was read (a PMC copy exists, PMC1222880, and was not opened). Human LAT1-4F2hc and LAT2-4F2hc in Xenopus oocytes. Decision 9.151 step (3), MAR07634 (5-HTP transport), second primary paper beside meier2002activation (another laboratory) that the L-type carrier exchanges: 'Uptake and efflux of [(3)H]methionine and [(14)C]MeHg-L-cysteine were trans -stimulated by leucine and phenylalanine, but not by glutamate'. One of the five papers UniProt Q01650 cites for its antiporter sentence, as Meier 2002 is. It does not test 5-HTP. Licence: no open licence found on three routes (PubMed connector copyright record: none; Europe PMC licence field empty, isOpenAccess N; Crossref: no licence field)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 11,
+  "note_line": 21,
+  "key": "bayewitch1998inhibition",
+  "doi": "10.1096/fasebj.12.11.1019",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 7 and 8 December 2026. Transient cotransfection into {COS}-7 cells: adenylyl cyclase {V} and {VI} \"are markedly inhibited by {G}betagamma\"; \"{G}beta5 produced less inhibition of these isozymes, and its activity was enhanced by the addition of {G}gamma2\". This is the 1998 Bayewitch paper Dessauer et al. 2017 cite (its Europe {PMC} reference list holds {PMID} 9707174 and not 9442071). The full text is not open by any route tried on 8 December 2026 (no {PMC} record; Consensus; OpenAlex closed; Wiley 403). Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 24,
+  "note_line": 34,
+  "key": "bayewitch1998differential",
+  "doi": "10.1074/jbc.273.4.2273",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026. Transfected {COS} cells: \"{AC} {I} activity was inhibited by both {G} beta 1/gamma 2 and {G} beta 5/gamma 2 combinations, {AC} {II} ... was stimulated by {G} beta 1/gamma 2 and inhibited by {G} beta 5/gamma 2\". Not the paper Dessauer et al. 2017 cite. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 37,
+  "note_line": 47,
+  "key": "federman1992hormonal",
+  "doi": "10.1038/356159a0",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 7 December 2026. \"adenylyl cyclases {II} and {IV}, are stimulated by beta gamma. This effect of beta gamma requires costimulation by alpha s-{GTP}.\" The receptor experiments are on adenylyl cyclase {II} in transfected cells. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 50,
+  "note_line": 60,
+  "key": "tang1991type",
+  "doi": "10.1126/science.1962211",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 7 December 2026. \"In the presence of {G}s alpha ... one form of adenylyl cyclase was inhibited by beta gamma, some forms were activated by beta gamma, and some forms were not affected by beta gamma.\" The abstract names no isoform. Gao and Gilman 1991, which cites this paper as in press, says type {III} is \"unaffected\" by the beta-gamma complex; the test of type {III} and its conditions are not read here, the full text being closed by every route tried on 8 December 2026 (no {PMC} id; Consensus blocked; OpenAlex closed; www.science.org refused the reader by its robots file). This bears on the proposed {ADCY3} rows, which rest on Diel et al. 2006. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 63,
+  "note_line": 73,
+  "key": "beaulieu2011physiology",
+  "doi": "10.1124/pr.110.002642",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 7 December 2026; a review. The abstract names no {G} beta subunit and no cyclase isoform. {SIGNOR} cites it for {GNB}5 down-regulating {ADCY}5 and {ADCY}1 ({SIGNOR}-264998, -264996) with the sentence \"The {D}2-class dopamine receptors ({D}2, {D}3, and {D}4) couple to the {G}i/o family of {G} proteins and thus induce inhibition of {AC}\", read in {SIGNOR}'s record on 8 December 2026 and not on the review's page: the full text is closed to the reader (no {PMC} record; ScienceDirect 403; the former journal host's robots file disallows the address). Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 76,
+  "note_line": 86,
+  "key": "diel2006gbetagamma",
+  "doi": "10.1074/jbc.m511045200",
+  "in_draft": true,
+  "lic": [
+   "Licence: Crossref's record gives creativecommons.org/licenses/by/4.0/ for the version of record from 2 October 2020;"
+  ],
+  "note": "{FULL TEXT read on Fable on 8 December 2026 through Consensus, which serves the journal's text (the body, legends and references 1-24; excerpts saved). Membranes of {Sf}9 cells expressing {ACIII}, with purified recombinant bovine {G}-beta-1-gamma-2: \"{ACIII} was not neutral but was inhibited by {G}-beta-gamma\", shown with calmodulin prestimulation (Fig. 5{B}) and stated for forskolin (not shown). No {G}s-alpha is in that assay. The paper says that \"at the time of construction, {ACIII} was not described to be regulated by {G}-beta-gamma\"; Gao and Gilman 1991 had called type {III} \"unaffected\" by the beta-gamma complex, and the disagreement is recorded, not settled (the 1991 test of type {III} is unread). Re-read at source on 8 December 2026 for this note. Licence: Crossref's record gives creativecommons.org/licenses/by/4.0/ for the version of record from 2 October 2020; the journal's page is closed to the reader by its robots file. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 89,
+  "note_line": 99,
+  "key": "gao2007conditional",
+  "doi": "10.1074/jbc.m607522200",
+  "in_draft": true,
+  "lic": [
+   "Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 21 September 2020."
+  ],
+  "note": "{FULL TEXT read on Fable on 8 December 2026 through Consensus (introduction to discussion; excerpts saved). {Sf}9 membranes expressing human, rat or canine {ACV} and {ACVI}, purified recombinant {G}-beta-1-gamma-2 and {G}s-alpha: \"{G}-beta-1-gamma-2 did not affect the basal activity ... increased the activation of h{ACV} and h{ACVI} by forskolin or {G}-alpha-s\"; {EC}50 about 10 n{M}. Only {G}-beta-1-gamma-2 was assayed; {G}-beta-5 is not mentioned. Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 21 September 2020. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 102,
+  "note_line": 112,
+  "key": "thomas1996isoform",
+  "doi": "10.1016/s0026-895x(25)09084-4",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (the {DOI} is Europe {PMC}'s; the {PubMed} reply gave none). Transfected {HEK} 293 cells, adenylyl cyclase types {I}, {II} and {VI} (not {V}): \"beta gamma subunits do not seem to directly activate type {VI} adenylyl cyclase ... seem to indirectly cause an increase in activity of type {VI} adenylyl cyclase\". No subunit is named. Dessauer et al. 2017 cite it beside gao2007conditional for the conditional stimulation of {AC}5 and {AC}6. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 115,
+  "note_line": 125,
+  "key": "xie2012complex",
+  "doi": "10.1126/scisignal.2002922",
+  "in_draft": true,
+  "lic": [
+   "No open licence ({PubMed} and Crossref give none): quotation only."
+  ],
+  "note": "{FULL TEXT read on Fable on 8 December 2026 ({PMC}3580943, the author manuscript, through the {PubMed} connector's full-text tool; excerpts saved). Mouse: {G}-beta-5 knockout raises striatal c{AMP} and basal cyclase activity; purified {RGS}9-2/{G}-beta-5 inhibits basal activity in striatal membranes and in {Sf}9 membranes expressing {AC}5, also with the {GAP}-deficient {N}364{H} mutant; {AC}5 pulls down {RGS}9-2 or its {C}-terminal domain \"but not ... the core {G}-beta-5-{GGL} module\"; purified {G}-beta-1-gamma-2 shifts the {G}s-alpha {EC}50 from 164 to 27 n{M}. No open licence ({PubMed} and Crossref give none): quotation only. Shares an author with dessauer2017iuphar. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 128,
+  "note_line": 138,
+  "key": "posner1999regulators",
+  "doi": "10.1074/jbc.274.43.31087",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026. Purified complexes from {Sf}9 cells: \"Neither {RGS}6/beta5 nor {RGS}7/beta5 altered the activity of adenylyl cyclases types {I}, {II}, or {V}\". {RGS}9 was not tested. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 141,
+  "note_line": 151,
+  "key": "witherow2000complexes",
+  "doi": "10.1074/jbc.m001535200",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026. \"Native {G}beta(5) and {RGS}7 from brain ... always co-purified as tightly associated dimers, and neither {RGS}-free {G}beta(5) nor {G}beta(5)-free {RGS} could be detected.\". Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 154,
+  "note_line": 164,
+  "key": "chen2003instability",
+  "doi": "10.1073/pnas.0631825100",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 ({PMC}164494 exists; not read). Mouse knockout: \"the levels of {GGL} domain-containing {RGS} proteins in retinas and in striatum are eliminated or reduced drastically, whereas the levels of {G}gamma2 and {RGS}4 proteins remain normal in the absence of {G}beta5\". Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 167,
+  "note_line": 177,
+  "key": "zimmermann1996protein",
+  "doi": "10.1074/jbc.271.43.27161",
+  "in_draft": true,
+  "lic": [
+   "Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 5 November 2020."
+  ],
+  "note": "{FULL TEXT read on Fable on 8 December 2026 through Consensus (the whole article; excerpts saved). {Sf}9 membranes expressing type {IV} adenylyl cyclase, beta-gamma \"purified from bovine brain\", bacterial recombinant {G}s-alpha: \"type {IV} is stimulated by beta-gamma in the presence of r{G}s-alpha ... no stimulation of type {IV} adenylyl cyclase at the beta-gamma concentrations tested when assayed in the absence of r{G}s-alpha\" (0.4 with {G}s-alpha, 0.03 with beta-gamma, 1.3 with both, nmol/min/mg). No beta or gamma isoform is named; the legend of Fig. 5 says \"varying amounts of recombinant beta-gamma\", which the methods do not describe (re-read on Fable on 8 December 2026 after the independent check). Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 5 November 2020. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 180,
+  "note_line": 190,
+  "key": "gao1991cloning",
+  "doi": "10.1073/pnas.88.22.10178",
+  "in_draft": true,
+  "lic": [
+   "No licence found: Crossref's record has no licence field."
+  ],
+  "note": "{FULL TEXT read on Fable on 8 December 2026 through Consensus (the whole article, a scan; excerpts saved, {G}reek letters restored). Membranes of {Sf}9 cells expressing type {IV} adenylyl cyclase (c{DNA} from a rat testis library) with bacterial recombinant {G}s-alpha: \"The beta-gamma subunit complex has no effect on type {IV} adenylyl cyclase when tested alone. However, in the presence of activating concentrations of {G}s-alpha, enzymatic activity is increased roughly 5-fold by nanomolar concentrations of beta-gamma.\" The beta-gamma is \"the bovine brain beta-gamma subunit complex\" (acknowledgments); no subunit is named. Its discussion states, without a reference and without assaying type {III}, that the cloned cyclases differ in \"their capacity to be inhibited (type {I}), unaffected (type {III}), or stimulated (in the presence of {G}s-alpha) (types {II} and {IV}) by the {G}-protein beta-gamma subunit complex\", which disagrees with Diel et al. 2006 on type {III}; recorded, not settled. The species of the tissue {RNA} in its distribution experiments is not stated; only the c{DNA} library is said to be rat. Type {IV} \"is apparently synthesized in a variety of peripheral tissues and in the central nervous system\". No licence found: Crossref's record has no licence field. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 193,
+  "note_line": 203,
+  "key": "warner1995cell",
+  "doi": "10.1006/abio.1995.9965",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026. Type {IV} adenylyl cyclase made by coupled transcription and translation: \"{G} beta gamma only enhanced stimulation in the presence of in vitro translated {GS} alpha\". No subunit is named. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 206,
+  "note_line": 216,
+  "key": "yoshimura1996mu",
+  "doi": "10.1016/s0026-895x(25)09152-7",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 (the {DOI} is Europe {PMC}'s). Transiently transfected {HEK} 293 cells only: the alpha subunit of transducin \"suppressed the stimulatory effect of morphine on type {VII} adenylyl cyclase\"; with \"{G} beta 1 and {G} gamma 2 c{DNA}s\" dopamine \"was more efficacious in stimulating type {VII} adenylyl cyclase activity\". Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 219,
+  "note_line": 229,
+  "key": "ehrlich2013prostaglandin",
+  "doi": "10.1124/mol.113.087288",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026. Transfected {HEK}-293{T} cells only: the facilitation \"was blocked by overexpression of {G}(t-alpha) as a {G}(beta-gamma) scavenger\" and abolished by \"depletion of adenylyl cyclase ({AC}) 7, a {G}(beta-gamma)-sensitive {AC} isoform\". The paper behind the {AC}7 sentence of dessauer2017iuphar (p. 111). Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 232,
+  "note_line": 242,
+  "key": "jiang2008regulation",
+  "doi": "10.1074/jbc.m803281200",
+  "in_draft": true,
+  "lic": [
+   "Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 2 October 2020."
+  ],
+  "note": "{FULL TEXT read on Fable on 8 December 2026 through Consensus (the whole article except references 1--30; excerpts saved). Bone marrow-derived macrophages of {AC}7 -/- mice lose the {G}s-dependent second c{AMP} peak to sphingosine 1-phosphate ({G}13), {C}5a ({G}i) and {UDP} ({G}q): \"these 2nd peak responses were all abolished in {AC}7-deficient {BMDM}s\"; \"integration of inputs from the non-{G}s pathways appears to depend totally on {AC}7.\" {G}-beta-gamma is not manipulated in the macrophages and no subunit is named; in transfected 293{T} cells \"sequestration of {G}-beta-gamma with the {G}rk-{PH} domain reduced the effect of {S}1{P} only in cells expressing {AC}2\". Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 2 October 2020. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 245,
+  "note_line": 255,
+  "key": "jiang2013regions",
+  "doi": "10.1124/mol.112.082446",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026 ({PMC}3583495: {PMC} sent the connector no text). \"we compared the regulation of {AC}7 with that of {AC}2 in bone marrow-derived macrophages devoid of {AC}7. Although both enzymes could fully restore regulation of c{AMP} by {G}-beta-gamma, activation of the {G}(13) pathway preferentially synergized with {AC}7.\" Not read in full after three routes on 8 December 2026: Consensus holds no text for it, and Europe {PMC}'s full-text service answered 500 (transient). Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 258,
+  "note_line": 268,
+  "key": "yen2024structure",
+  "doi": "10.1038/s41594-024-01263-0",
+  "in_draft": true,
+  "lic": [
+   "Copyright per {PubMed}: \"The Author(s), under exclusive licence to Springer Nature America, Inc.\"."
+  ],
+  "note": "{FULL TEXT read on Fable on 8 December 2026 ({PMC}11329361, the author manuscript, through the {PubMed} connector's full-text tool; excerpts saved). Purified human {AC}5 with human {G}-beta-1-gamma-2 purified from {Sf}9 cells: \"Human {G}-beta-1-gamma-2 could also enhance {AC}5 activity after incubation with {G}-alpha-s-{GTP}-gamma-{S}\"; abstract: \"Gain-of-function mutations in {AC}5 ... show reduced conditional activation by {G}-beta-gamma\". {G}-beta-5 does not appear in the text. Copyright per {PubMed}: \"The Author(s), under exclusive licence to Springer Nature America, Inc.\". Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 271,
+  "note_line": 281,
+  "key": "jiang2007use",
+  "doi": "10.1074/jbc.m609695200",
+  "in_draft": true,
+  "lic": [
+   "Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 2 October 2020."
+  ],
+  "note": "{FULL TEXT read on Fable on 8 December 2026 through Consensus, which serves the author manuscript of {PMC}2526465 (abstract to discussion and the legends of Figs. 1--4; excerpts saved). Mouse macrophage-like {RAW} 264.7 cells; no cyclase isoform is tested. Pertussis toxin \"effectively ablated the effect of {C}5a on c{AMP}\"; \"{RAW} 264.7 cells minimally express four adenylyl cyclases, {AC}2, {AC}3, {AC}7, and {AC}9, where {AC}2 could account for the {G}i-dependent effects of {C}5a via a beta-gamma mechanism and {AC}3 could respond to stimulation via calcium/calmodulin\", a proposal about {AC}2 and not {AC}7. Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 2 October 2020. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 284,
+  "note_line": 294,
+  "key": "duan2010distinct",
+  "doi": "10.4049/jimmunol.0903474",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT, and one full-text excerpt returned by a Consensus search, read on Fable on 8 December 2026 ({PMC}3040980 exists; not read in full). \"{AC} {VII} ({AC}7), which is highly expressed in the immune system\" (abstract); \"highly expressed in lymphocytes and macrophages\" (excerpt). Cited for expression only. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 297,
+  "note_line": 307,
+  "key": "simonds2000new",
+  "doi": "10.1016/s0031-6865(99)00043-6",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026; a review. \"The {G} beta 5 isoform exhibits much less homology with other {G} beta isoforms (approximately 50\\%) and is preferentially expressed in brain.\" The abstract also says {G} beta 5 \"exhibits novel properties in its activation of effector pathways such as {MAPK}, phospholipase {C}-beta, and adenylyl cyclase type {II} when compared to {G} beta 1\", and that native complexes of {G} beta 5 with {RGS}7 and of {G} beta 5{L} with {RGS}9 \"have been isolated from different retinal fractions\". Cited for expression and for these two statements; it tests nothing itself and shares an author with Bayewitch et al. 1998. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib",
+  "line": 310,
+  "note_line": 319,
+  "key": "elatiallah2024loss",
+  "doi": "10.1016/j.nbd.2024.106403",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY, read on Fable on 8 December 2026. Heterozygous {GNAL} rat striatum: \"altered levels of the {D}2{R} regulatory proteins, {RGS}9-2, spinophilin, {G}-beta-5 and beta-arrestin2\". It tests nothing on a cyclase with {G}-beta-5; cited only to say so. Fields read from the {PubMed} record (connector, 7 or 8 December 2026) and confirmed against Europe {PMC}'s record (search by {PMID}, read 8 December 2026, saved in docs/records/2026-12/cyclase\\_gnb5\\_and\\_ac3478\\_2026-12-08\\_pages/)} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 1,
+  "note_line": 11,
+  "key": "wang2016tmco1",
+  "doi": "10.1016/j.cell.2016.04.051",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (no PMC copy). Decision 9.151 step (3), question 29's ER release step: the paper Human-GEM v2.1.1 cites for TMCO1 on MAR20215. Quoted: 'TMCO1 undergoes reversible homotetramerization in response to ER Ca(2+) overloading and disassembly upon Ca(2+) depletion and forms a Ca(2+)-selective ion channel on giant liposomes'. Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 14,
+  "note_line": 25,
+  "key": "abbas2020structure",
+  "doi": "10.1126/science.aaz2924",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (PMC7324285 exists and was not read). Decision 9.151 step (3), the vesicular secretion removals: 'defining the enzyme's ATP:proton ratio as 3:10' (rat brain V-ATPase). Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 28,
+  "note_line": 38,
+  "key": "rasola1995molecular",
+  "doi": "10.1016/0014-5793(95)01052-g",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held (no PMC copy). Decision 9.151 step (3), MAR09886/MAR09604: 'a coupling to Na+ and Cl- with a stoichiometry 3 Na+:2 Cl-:1 GABA' (human BGT-1). UniProt P48065 writes one chloride for GABA; the disagreement is recorded in the pass's record. Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 41,
+  "note_line": 51,
+  "key": "uchida2015major",
+  "doi": "10.1111/jnc.13092",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). ABSTRACT ONLY is held. Decision 9.151 step (3), the SMVT removals: SLC5A6 'is a major contributor to luminal uptake of biotin and pantothenic acid at the human blood-brain barrier'; the abstract does not state the 2 Na+ : 1 substrate ratio upstream cites it for. Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 54,
+  "note_line": 64,
+  "key": "yu1995variable",
+  "doi": "10.1074/jbc.270.9.4361",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: cc by;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. ABSTRACT ONLY is held. SERCA: 'The observed ratio is commonly lower than the optimal value of 2'. Europe PMC licence field: cc by; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 67,
+  "note_line": 77,
+  "key": "toyoshima2004structural",
+  "doi": "10.1146/annurev.biochem.73.011303.073700",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. ABSTRACT ONLY is held; a review. Cited by Human-GEM v2.1.1 for MAR20212; the abstract does not state the Ca2+ per ATP ratio. Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 80,
+  "note_line": 90,
+  "key": "vanbaelen2004ca2",
+  "doi": "10.1016/j.bbamcr.2004.08.018",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. ABSTRACT ONLY is held; a review. Cited by Human-GEM v2.1.1 for MAR20214. Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 93,
+  "note_line": 103,
+  "key": "vanoevelen2005secretory",
+  "doi": "10.1074/jbc.m501026200",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: cc by;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. ABSTRACT ONLY is held. SPCA2: 'limited tissue expression pattern mainly confined to the gastrointestinal and respiratory tract, prostate, thyroid, salivary, and mammary glands'. Europe PMC licence field: cc by; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 106,
+  "note_line": 117,
+  "key": "lissandron2010unique",
+  "doi": "10.1073/pnas.1004702107",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. ABSTRACT ONLY is held (PMC2889052 exists; the full text is P6's to read). Trans-Golgi 'Ca(2+) uptake depends exclusively on the activity of the secretory pathway Ca(2+) ATPase1 (SPCA1)'. Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 120,
+  "note_line": 131,
+  "key": "mak2015inositol",
+  "doi": "10.1016/j.ceca.2014.12.008",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. ABSTRACT ONLY is held; a review. Cited by Human-GEM v2.1.1 for MAR20215. Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 134,
+  "note_line": 145,
+  "key": "bong2024tmco1",
+  "doi": "10.1038/s41420-024-02183-0",
+  "in_draft": true,
+  "lic": [
+   "licence sentence in the article: 'This article is licensed under a Creative Commons Attribution 4.0 International License'.",
+   "Europe PMC licence field: cc by;",
+   "isOpenAccess Y} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. FULL TEXT read through Europe PMC's REST service (PMC11445413, fullTextXML, saved in the pass's pages); licence sentence in the article: 'This article is licensed under a Creative Commons Attribution 4.0 International License'. Independent of the group that described TMCO1 as a channel: 'TMCO1 silencing also increased the endoplasmic reticulum Ca 2+ levels with CPA treatment' and 'TMCO1 silencing did not significantly increase peak Ca 2+ levels after ATP-mediated Ca 2+ store release' (MDA-MB-231 cells). Europe PMC licence field: cc by; isOpenAccess Y} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 148,
+  "note_line": 159,
+  "key": "mcgilvray2020er",
+  "doi": "10.7554/elife.56889",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: cc by;",
+   "isOpenAccess Y} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. FULL TEXT read through Europe PMC's REST service (PMC7505659, fullTextXML, 8 December 2026, saved in the pass's pages; searched by keyword). TMCO1 as an accessory factor of a Sec61 translocon for multi-pass membrane proteins; on the channel: 'Cells lacking TMCO1 show defects in Ca 2+ handling, which has led to the proposal that TMCO1 functions as a Ca 2+ -channel'. Europe PMC licence field: cc by; isOpenAccess Y} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 162,
+  "note_line": 173,
+  "key": "yang2022ca2",
+  "doi": "10.1038/s41419-022-05131-x",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: cc by;",
+   "isOpenAccess Y} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. FULL TEXT read through Europe PMC's REST service (PMC9352667, fullTextXML, 8 December 2026, saved in the pass's pages; searched by keyword, an end-to-end read is owed). Tmco1-/- mice, corpus callosum agenesis, glial migration; the one brain source found for TMCO1, developmental and glial. Europe PMC licence field: cc by; isOpenAccess Y} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft.bib",
+  "line": 176,
+  "note_line": 186,
+  "key": "baker2013role",
+  "doi": "10.1016/j.neubiorev.2013.04.011",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. ABSTRACT ONLY is held; a review. 'RyRs and IP3Rs have distinct roles in memory formation'. Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 2,
+  "note_line": 12,
+  "key": "musshoff1996formaldehyde",
+  "doi": "10.1016/0378-4347(96)00106-5",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). Abstract only (PubMed and Europe PMC). Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 15,
+  "note_line": 26,
+  "key": "rokka2009pxmp2",
+  "doi": "10.1371/journal.pone.0005090",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: cc by;",
+   "isOpenAccess Y} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). Abstract only (PubMed and Europe PMC). Europe PMC licence field: cc by; isOpenAccess Y} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 29,
+  "note_line": 39,
+  "key": "shcheynikov2008slc26a4",
+  "doi": "10.1113/jphysiol.2008.154468",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). Abstract only (PubMed and Europe PMC). Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 42,
+  "note_line": 52,
+  "key": "yoshida2004mechanism",
+  "doi": "10.1210/en.2004-0048",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). Abstract only (PubMed and Europe PMC). Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 55,
+  "note_line": 65,
+  "key": "hagos2008organic",
+  "doi": "10.1007/s00424-008-0489-2",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). Abstract only (PubMed and Europe PMC). Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 68,
+  "note_line": 79,
+  "key": "brauburger2011sodium",
+  "doi": "10.1007/s10545-010-9268-2",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: cc by-nc;",
+   "isOpenAccess Y} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). Abstract only (PubMed and Europe PMC). Europe PMC licence field: cc by-nc; isOpenAccess Y} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 82,
+  "note_line": 93,
+  "key": "barrett1975reaction",
+  "doi": "10.1042/bj1510677",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). Abstract only (PubMed and Europe PMC). Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 96,
+  "note_line": 106,
+  "key": "banerjee2022mitochondrial",
+  "doi": "10.1111/febs.16164",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: cc by-nc;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). Abstract only (PubMed and Europe PMC). Review. Europe PMC licence field: cc by-nc; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 109,
+  "note_line": 120,
+  "key": "brocker2010aldehyde",
+  "doi": "10.1074/jbc.m109.077925",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: cc by;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{Fields read from the PubMed record (PubMed connector, 8 December 2026) and confirmed against Europe PMC (read with experiments/read_public_page.py the same day). Abstract only (PubMed and Europe PMC). Europe PMC licence field: cc by; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 123,
+  "note_line": 134,
+  "key": "timney2016simple",
+  "doi": "10.1083/jcb.201601004",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: cc by-nc-sa;",
+   "isOpenAccess Y} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. Abstract only (Europe PMC). Europe PMC licence field: cc by-nc-sa; isOpenAccess Y} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 137,
+  "note_line": 147,
+  "key": "matskevitch1999functional",
+  "doi": "10.1074/jbc.274.24.16709",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: cc by;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. Abstract only (Europe PMC). Europe PMC licence field: cc by; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 150,
+  "note_line": 161,
+  "key": "juge2009vesicular",
+  "doi": "10.1074/jbc.m109.062414",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: cc by;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. Abstract only (Europe PMC). Europe PMC licence field: cc by; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 164,
+  "note_line": 175,
+  "key": "chen2023cryo",
+  "doi": "10.1126/sciadv.add9742",
+  "in_draft": true,
+  "lic": [
+   "licence sentence in the article: Creative Commons Attribution-NonCommercial.",
+   "Europe PMC licence field: cc by-nc;",
+   "isOpenAccess Y} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. Full text read through Europe PMC's REST service (PMC9984183, saved pages/europepmc_fulltext/000f5017176423f4.txt); licence sentence in the article: Creative Commons Attribution-NonCommercial. Europe PMC licence field: cc by-nc; isOpenAccess Y} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 178,
+  "note_line": 188,
+  "key": "maruyama2001inhibitory",
+  "doi": "10.1016/s0197-0186(00)00121-2",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. Abstract only (Europe PMC). Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08/references_draft_round2.bib",
+  "line": 191,
+  "note_line": 201,
+  "key": "cooper2004role",
+  "doi": "10.1016/j.neuint.2003.12.002",
+  "in_draft": true,
+  "lic": [
+   "Europe PMC licence field: none given;",
+   "isOpenAccess N} }"
+  ],
+  "note": "{DRAFT: fields are from the Europe PMC record alone (read with experiments/read_public_page.py, 8 December 2026); the PubMed record is still to be read before this entry is filed, as commit 8ad304c's convention requires. Abstract only (Europe PMC). Review. Europe PMC licence field: none given; isOpenAccess N} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 16,
+  "note_line": 27,
+  "key": "talley2010ph",
+  "doi": "10.1002/prot.22786",
+  "in_draft": true,
+  "lic": [],
+  "note": "{FULL TEXT read through the PubMed connector's full-text tool (PMC2911520) on 7 December 2026, by the Fable pass of the compartment-tracking record and its check and by the check of the predictors record; the isozymes record of the same day used the abstract only. Peer-reviewed journal article. Abstract: \"the pH-optimum of activity (the pH of maximal activity) is correlated with the pH-optimum of stability (the pH of maximal stability) on a set of 310 proteins\"; adaptation to the compartment's pH is asserted as a premise (\"they should be adapted to the biophysical characteristics of the corresponding environment, one of them being the characteristic pH\"), not tested against activity optima. From the full text, as the drafts of the compartment-tracking and predictors records recorded it (not re-read on 8 December 2026): BRENDA-derived, 380 proteins after manual purging, 310 with both optima. It correlates the pH optimum of activity with the pH optimum of STABILITY (R \"about 0.54, indicating some kind of correlation, but a weak one\" on interval midpoints, 0.83 with a best-fit treatment of the intervals), NOT with compartment pH: \"Our attempts to investigate the distribution of either pH-optima, of activity or stability, with respect to the subcellular localization failed. This is because the vast majority of the proteins in our dataset with available experimental data are extracellular proteins.\" Its 9.3\\% \"at cut-off of 1 pH\" is of gaps between reported intervals, counted as zero when they overlap. It also reports BRENDA optima that \"just reflected at what pH the experiment was done at\". Not to be cited for activity optima tracking compartment pH (docs/records/2026-12/ph\\_optimum\\_compartment\\_tracking\\_2026-12-07.md, section 2.1). Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda, ph\\_optimum\\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved c07fb8b0d66e9e61.txt). PubMed prints the pages as 2699-706.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 30,
+  "note_line": 40,
+  "key": "chan2009evidence",
+  "doi": "10.1186/1741-7007-7-69",
+  "in_draft": true,
+  "lic": [
+   "Licence, read on 8 December 2026 in the licence element of the XML that check saved: \"This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.\" From the full text, as the compartment-tracking record's draft entry recorded it (not re-read on 8 December 2026): PREDICTED pH of maximal folding stability for 2,021 protein chains, averaged per compartment, against compartment pH: R\\textasciicircum 2 = 0.84 over eight compartments;"
+  ],
+  "note": "{FULL TEXT read through the PubMed connector (PMC2770037) on 7 December 2026 for the compartment-tracking record, and by its check as Europe PMC's full-text XML; the isozymes record and the predictors record of the same day used the abstract only. Peer-reviewed research article. Licence, read on 8 December 2026 in the licence element of the XML that check saved: \"This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.\" From the full text, as the compartment-tracking record's draft entry recorded it (not re-read on 8 December 2026): PREDICTED pH of maximal folding stability for 2,021 protein chains, averaged per compartment, against compartment pH: R\\textasciicircum 2 = 0.84 over eight compartments; the authors deny it for individual proteins (\"it is only the average that gives the correlation, rather than the stability maxima for individual proteins\") and excluded 534 chains annotated with more than one location. Abstract: \"the predicted pH at which a protein is most stable, averaged over a location, gives a significantly better correlation with subcellular pH than does isoelectric point. This observation relates to the cumulative properties of proteins, since maximal stability for individual proteins follows the bimodal isoelectric point distribution.\" A compartment average of a PREDICTED STABILITY optimum, not a per-enzyme rule and not a measurement of activity optima. Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda, ph\\_optimum\\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved 369dfe544dc8a329.txt). PubMed and Europe PMC print the journal as \"BMC biology\".} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 43,
+  "note_line": 53,
+  "key": "chan2006subcellular",
+  "doi": "10.1002/pmic.200500534",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed; no PMC copy). The earlier, smaller version of chan2009evidence: \"The average pH of maximal stability generally follows organelle pH.\" Predicted stability, not measured activity. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 3494-501.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 56,
+  "note_line": 67,
+  "key": "persi2018systems",
+  "doi": "10.1038/s41467-018-05261-x",
+  "in_draft": true,
+  "lic": [
+   "CC BY per Europe PMC's licence field (not read as prose)."
+  ],
+  "note": "{FULL TEXT read through the PubMed connector (PMC6068141) on 7 December 2026; Fig. 1 read as an image from the publisher's figure file by the check the same day; Supplementary Figures 1 to 7 NOT read. Peer-reviewed journal article; CC BY per Europe PMC's licence field (not read as prose). BRENDA pH optima (all taxa, median where several records), gaps filled from homologues and by regression; profiles for 1444 of 1905 Recon1 metabolic genes. Fig. 1b prints predicted against experimental optimal pH: \"y = 0.777x + 1.648\", \"r = 0.759 (P = 1.48e-183)\". The text calls the optima \"concordant\" with compartment pH (Fig. 1c, a box plot per compartment) and gives no coefficient; per-compartment medians read by eye from Fig. 1c are this project's readings, not numbers the paper prints. One pH profile per enzyme; constraints applied to cytosolic enzymes only. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 70,
+  "note_line": 80,
+  "key": "brett2006does",
+  "doi": "10.1016/j.febslet.2005.12.103",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed). Yeast, computed isoelectric points: \"the distribution of computed isoelectric points in the yeast proteome matches experimentally derived organellar pH estimates across distinct subcellular compartments\". About pI, not activity optima. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 717-9.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 83,
+  "note_line": 94,
+  "key": "loell2018marginal",
+  "doi": "10.1073/pnas.1809098115",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed). The full text was not obtained: on 8 December 2026 the PubMed connector answered \"PMC sent no full text for PMC6243250\" and Europe PMC's full-text service answered HTTP 500 or timed out on each of five requests of that day (transient, to be requested again). Peer-reviewed journal article. Abstract: \"Proteins in the human lysosome-a highly acidic compartment in the cell-have a median pI of \u223c6.5, whereas proteins in the more basic mitochondria have a median pI of \u223c8.0.\"; the relation of proteome pI to compartment pH \"can be fully described by a neutral evolution process\"; \"The pI distributions of subcellular proteomes are likely not a direct result of functional adaptations to pH\". About pI; its remark that \"enzyme active site general acid/base residue pKs are likely evolved to match environmental pH\" is a supposition without data. The paper's table of compartment pH (ER 7.2, Golgi 6.4, lysosome 4.7, mitochondrion 8.0, cytosol 7.2, from an earlier compilation) was read only as a full-text excerpt a Consensus search returned on 7 December 2026 to the check of the isozymes record, which the tool does not save, and is NOT confirmed against the paper. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved b91710c6d2029634.txt).} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 97,
+  "note_line": 108,
+  "key": "garciamoreno2009adaptations",
+  "doi": "10.1186/jbiol199",
+  "in_draft": true,
+  "lic": [],
+  "note": "{PEER REVIEW NOT DETERMINED: a commissioned minireview on chan2009evidence; the pages read do not say whether it was refereed (PubMed types it \"Journal Article; Review\", Europe PMC \"review-article\"). Kept and NEVER CITED ALONE (CLAUDE.md, the rule of 2 December 2026): a claim citing it also cites a source of known peer review. FULL TEXT read through the PubMed connector (PMC2804283) on 7 December 2026. \"in practice the only correlations that have been found with intra-cellular pH are with electrostatic properties calculated with physical models, averaged over many different types of proteins in a given subcellular compartment\". Its statement that \"the pH optimum of enzymatic reactions is, in general, not correlated with the pH of maximum stability\" is contradicted by the measurement of talley2010ph a year later; the disagreement is recorded, not settled. The author is as PubMed and Europe PMC index the name, without an accent. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 111,
+  "note_line": 121,
+  "key": "butor1995colocalization",
+  "doi": "10.1242/jcs.108.6.2213",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed record, read 7 December 2026 for three records of that day and again on 8 December 2026). Peer-reviewed journal article. \"a sialic acid-specific 9-O-acetyl-esterase and a glycosyl-N-asparaginase, which degrade the outer- and inner-most linkages of N-linked oligosaccharides, respectively, both have pH optima in the neutral to alkaline range. By immunoelectron microscopy, these enzymes co-localize in lysosomes with several conventional acid hydrolases\"; \"the function of the enzymes with neutral pH optima must depend either upon their minimal residual activity at acidic pH, or upon the possibility that lysosomes are not always strongly acidic\". The abstract names no species; PubMed's subject headings include \"Animals\", \"Liver\", \"Macrophages\" and \"Rats\" and no \"Humans\", so the record does not show these to be the human enzymes. Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda, ph\\_optimum\\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved 7c828c41a6a7ba17.txt). PubMed and Europe PMC both print the volume as \"108 ( Pt 6)\" with no issue, written here as volume 108, number Pt 6; PubMed prints the pages as 2213-9.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 124,
+  "note_line": 135,
+  "key": "yoon2022cathepsin",
+  "doi": "10.1021/acs.biochem.2c00358",
+  "in_draft": true,
+  "lic": [
+   "Licence, read on 8 December 2026 in the licence element of the XML that check saved: \"Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/).\" Abstract: \"cathepsin B is also active under neutral pH conditions of the cytosol, nuclei, and extracellular locations."
+  ],
+  "note": "{FULL TEXT read through the PubMed connector (PMC9454093) on 7 December 2026 for the compartment-tracking record, and by its check also as Europe PMC's full-text XML; the isozymes record of the same day used the abstract only. Peer-reviewed journal article. Licence, read on 8 December 2026 in the licence element of the XML that check saved: \"Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/).\" Abstract: \"cathepsin B is also active under neutral pH conditions of the cytosol, nuclei, and extracellular locations. The dipeptidyl carboxypeptidase (DPCP) activity of cathepsin B, assayed with the Abz-GIVR\u2193AK(Dnp)-OH substrate, has been reported to display an acidic pH optimum. In contrast, the endopeptidase activity, monitored with Z-RR-\u2193AMC, has a neutral pH optimum.\" From the full text, as the compartment-tracking record's draft entry recorded it (not re-read on 8 December 2026): recombinant human cathepsin B, 40 uM substrate, room temperature: the pH optimum is 5.4 with Abz-GIVRAK(Dnp)-OH, 6.2 with Z-RR-AMC and 5.0 with Abz-GIERAK(Dnp)-OH, so one protein's optimum moves by 1.2 units with the substrate. Table 1, one substrate: kcat 4.2, 7.4, 2.3 per s and kcat/Km 280, 150, 15 per s per mM at pH 4.6, 5.5, 7.2. A figure legend gives 6.2 for a substrate the text places at 4.5 to 5.5; the legend value is not used. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved 4946557043ce6048.txt). PubMed and Europe PMC print the title with capitalised words (\"Cathepsin B Dipeptidyl Carboxypeptidase and Endopeptidase Activities Demonstrated across a Broad pH Range\").} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 138,
+  "note_line": 149,
+  "key": "yoon2021selective",
+  "doi": "10.1021/acschembio.1c00138",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed; the PMC copy was not read). Peer-reviewed journal article. \"Cathepsin B is active at both the neutral pH 7.2 of the cytosol and the acidic pH 4.6 within lysosomes.\" Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved cd31dc38011bd412.txt). PubMed and Europe PMC print the title with capitalised words (\"Selective Neutral pH Inhibitor of Cathepsin B Designed Based on Cleavage Preferences at Cytosolic and Lysosomal pH Conditions\") and the journal as \"ACS chemical biology\".} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 152,
+  "note_line": 163,
+  "key": "lieberman2009effects",
+  "doi": "10.1021/bi9002265",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed; the PMC copy was not read). Human acid-beta-glucosidase and acid-alpha-galactosidase: \"Both GCase and alpha-Gal A are more stable at lysosomal pH with and without their respective iminosugars bound\". Stability, not activity. The second author's name is as PubMed and Europe PMC print it. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 4816-27.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 166,
+  "note_line": 177,
+  "key": "bright2016endolysosomes",
+  "doi": "10.1016/j.cub.2016.06.046",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed; the PMC copy was not read). \"the terminal endocytic compartment is composed of acid-hydrolase-active, acidic endolysosomes and acid hydrolase-inactive, non-acidic, terminal storage lysosomes\": the lysosomal compartment's pH is not one number. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 2233-45.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 180,
+  "note_line": 191,
+  "key": "lowe2022human",
+  "doi": "10.1016/j.jbc.2022.102290",
+  "in_draft": false,
+  "lic": [],
+  "note": "{FULL TEXT read through the PubMed connector (PMC9418908) on 7 December 2026, by the Fable check; the first pass had read the abstract and excerpts as Consensus serves them. Peer-reviewed journal article. Recombinant human enzymes on peptide substrate: \"PRMT7 is most active at an alkaline pH of 8.5 but shows little activity at the physiological intracellular pH of about 7.2\" (abstract; the text gives the optimum as 8.4); PRMT1 about 7.7; PRMT5 flat from 6.5 to 8.5. The same GST-tagged PRMT7 has its temperature optimum at 15 degrees C and \"less than 10\\% activity\" at intracellular ionic strength, so the profile is evidence that a measured optimum can sit far from 7.2, not that the working enzyme's does. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 194,
+  "note_line": 205,
+  "key": "simcikova2019identification",
+  "doi": "10.1038/s41598-019-47883-1",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed; the PMC copy was not read). \"The pH optimum of human glucokinase is at pH 8.5-8.7\"; \"previously reported optimum of mammalian glucokinase was incorrect, affected by the ATP-induced pH shifts\". The abstract does not state the enzyme's compartment. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 208,
+  "note_line": 218,
+  "key": "ross1951alkaline",
+  "doi": "10.1016/s0021-9258(19)77778-3",
+  "in_draft": false,
+  "lic": [],
+  "note": "{NEITHER ABSTRACT NOR FULL TEXT is held from an index: PubMed and Europe PMC hold no abstract. The quotations used rest on the text as Consensus serves it, read 7 December 2026 and not confirmed against the publisher; a number from this paper needs its full text read first. Peer-reviewed journal (typed Journal Article). As served: lowering the substrate concentration moved the pH optima of alkaline phosphatase \"nearer neutral pH values\". PubMed gives no DOI, only the publisher identifier S0021-9258(19)77778-3; the DOI is as Europe PMC gives it. PubMed prints the authors in capitals and the pages as 561-8. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 221,
+  "note_line": 231,
+  "key": "golyshina2006ph",
+  "doi": "10.1111/j.1462-2920.2005.00907.x",
+  "in_draft": false,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed). An acidophilic archaeon: \"several intracellular or cell-bound enzymes, a carboxylesterase and three alpha-glucosidases\" \"had pH optima much lower than the mean intracellular pH of 5.6\". The authors read this as suggesting \"yet-undetected cellular compartmentalization providing cytoplasmic pH patchiness\", not as enzymes ignoring their surroundings. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 416-25.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 234,
+  "note_line": 245,
+  "key": "luzia2022ph",
+  "doi": "10.1111/febs.16459",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed; the PMC copy was not read). Yeast: \"glycolytic enzymes exhibit differential pH dependencies, and optima, in the pH range observed during carbon source transitions\", within one pathway in one compartment. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 248,
+  "note_line": 258,
+  "key": "ishikawa1990substrate",
+  "doi": "10.1021/bi00482a025",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed). Porcine pancreatic alpha-amylase: \"the optimum pH for the substrates is 6.9. The optimum pH, however, shifted to 5.2 for the hydrolytic reaction of low molecular weight oligosaccharide substrates\": a 1.7-unit shift of one enzyme's optimum with the substrate, with artificial small substrates. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 7119-23.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 261,
+  "note_line": 271,
+  "key": "ishikawa1991ph",
+  "doi": "10.1016/0003-9861(91)90451-n",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed). The follow-up to ishikawa1990substrate with linear maltooligosaccharides: optimum 5.2 for maltotriose, 6.9 for maltopentaose and maltohexaose; \"These results were independent of either buffer systems or substrate concentration.\" Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 124-9.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 274,
+  "note_line": 284,
+  "key": "schissel1998secretory",
+  "doi": "10.1074/jbc.273.5.2738",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed; no PMC copy). Peer-reviewed journal article. The secreted product of SMPD1 \"has a sharp acid pH optimum using a standard in vitro SM-micelle assay\"; it \"can hydrolyze and aggregate native plasma LDL at pH 5.5 but not at pH 7.4\", yet modified LDL \"is hydrolyzed readily by S-SMase at pH 7.4\", and LDL from human atherosclerotic lesions \"is hydrolyzed by S-SMase at pH 7.4 10-fold more than same donor plasma LDL\". One body sentence, that only the Km for sphingomyelin in micelles is pH-sensitive while Vmax is not, was read only as Consensus serves it on 7 December 2026 (for the compartment-tracking record) and is not confirmed against the publisher; the same point is stated independently in jenkins2009roles, read in full. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved c4c4a57f333f4b4c.txt). PubMed and Europe PMC print the journal as \"The Journal of biological chemistry\"; PubMed prints the pages as 2738-46.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 287,
+  "note_line": 298,
+  "key": "jenkins2009roles",
+  "doi": "10.1016/j.cellsig.2009.01.026",
+  "in_draft": true,
+  "lic": [
+   "Licence: the PMC copy is an author manuscript and neither PubMed's copyright record nor the PMC page (read 8 December 2026 by the fix step of the compartment-tracking record) states one."
+  ],
+  "note": "{FULL TEXT read through the PubMed connector (PMC3488588) on 7 December 2026 by the Fable check of the compartment-tracking record, which saved its copy. The passes of the isozymes record had the abstract and two sentences as a Consensus search returned them (Europe PMC's full-text service failed three times, timeout and HTTP 500); both sentences were found word for word in that saved full text on 8 December 2026. A review in a peer-reviewed journal (PubMed publication type Review); the article's own refereeing was not checked. \"the capacity of S-SMase to function outside its pH optimum\"; \"Callahan et al. first reported that the requirement for acid pH for proper function actually involved mediating substrate binding (K\\_m\\_), not catalytic velocity (V\\_max\\_)\" (the underscores are the connector's subscript markup; Callahan et al. is its reference 65, not read); \"While L-SMase seems well suited to operate at the low pH of the endolysosomal compartment, S-SMase is proposed to participate in SM hydrolysis at the neutral pH of the extracellular milieu\". Licence: the PMC copy is an author manuscript and neither PubMed's copyright record nor the PMC page (read 8 December 2026 by the fix step of the compartment-tracking record) states one. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved e7d8aa0a3c0d6cee.txt). PubMed and Europe PMC print the journal as \"Cellular signalling\"; PubMed prints the pages as 836-46.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 301,
+  "note_line": 312,
+  "key": "fernley1965kinetic",
+  "doi": "10.1042/bj0970095",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed; the PMC copy was not read). The fitted relation between Km and Vmax \"accounts satisfactorily for the well-known effect of varying substrate concentration on optimum pH and velocity\". The size of the shift is not in the abstract. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 315,
+  "note_line": 326,
+  "key": "qiu2026response",
+  "doi": "10.1093/bib/bbag537",
+  "in_draft": true,
+  "lic": [],
+  "note": "{PEER REVIEW NOT DETERMINED: a published response to a comment (PubMed types it \"Journal Article\", Europe PMC \"letter\"); whether it was refereed is not stated where it was read. Kept and NEVER CITED ALONE (CLAUDE.md, the rule of 2 December 2026). ABSTRACT ONLY is held (PubMed; the PMC copy was not read). The authors traced six questioned optimum-pH entries to the original literature and \"confirmed substantial discrepancies for several entries, including incorrect experimental values, misassigned protein identities, and proteins lacking the reported catalytic activity\". Published 1 September 2026; PubMed prints no page, Europe PMC gives bbag537. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 329,
+  "note_line": 340,
+  "key": "zaretckii2024approaching",
+  "doi": "10.1021/acssynbio.4c00465",
+  "in_draft": true,
+  "lic": [
+   "Licence, read on 8 December 2026 in the licence element of Europe PMC's full-text XML (saved 69699124f63a983f.txt): \"Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/).\" Found in that XML on 8 December 2026: \"the mean absolute error of \u223c0.7 for random and homology splits\";",
+   "Code licence PolyForm Noncommercial 1.0.0 (README, github.com/i-Molecule/optimalPh, commit e838ee46)."
+  ],
+  "note": "{OphPred. FULL TEXT read on Fable on 7 December 2026 as Europe PMC's full-text XML of PMC11421216 (experiments/read\\_public\\_page.py) by the research pass of the predictors record and its check, and through the PubMed connector by the check of the isozymes record; the compartment-tracking record of the same day used the abstract only and rests no claim on it. Peer-reviewed journal article. Licence, read on 8 December 2026 in the licence element of Europe PMC's full-text XML (saved 69699124f63a983f.txt): \"Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/).\" Found in that XML on 8 December 2026: \"the mean absolute error of \u223c0.7 for random and homology splits\"; \"5586 (56\\%) out of 10 031 sequences fall into the [6.0,8.0] pH range. As a consequence, a naive model that predicts 7.3 pH (the median value) for any protein sequence demonstrates a mean absolute error of \u223c0.9\"; BRENDA holds \"the protein name, EC number,[30] organism information, and, in rare cases, the UniProt accession identifier\" (the \"[30]\" is the reference marker as the connector's text writes it; the XML carries it as a superscript). As the predictors record's draft entry recorded it (not re-read on 8 December 2026): BRENDA, about 3,000 (November 2021) and about 10,000 (March 2023) proteins; random, homology, PFAM and EC splits; about 0.9 +- 0.4 on held-out PFAM families, 1.1 on hydrolases when trained without them; growth pH and enzyme optimum: Pearson -0.17 over 364 proteins. Code licence PolyForm Noncommercial 1.0.0 (README, github.com/i-Molecule/optimalPh, commit e838ee46). Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda, ph\\_optimum\\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved 6a6639e98f5ef3b9.txt). PubMed and Europe PMC print the title with capitalised words (\"Approaching Optimal pH Enzyme Prediction with Large Language Models\") and the journal as \"ACS synthetic biology\".} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 343,
+  "note_line": 354,
+  "key": "lu2008dual",
+  "doi": "10.1016/j.abb.2008.01.025",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed). The body was read only as Consensus serves it on 7 December 2026 and is not confirmed against the publisher: the connector returned no full text for PMC2295207 and Europe PMC's full-text XML timed out (transient, to be repeated). Peer-reviewed journal article. Abstract: \"Analyses of purified IDP isozymes from yeast and from mouse suggest a general correspondence of pH optima for catalysis and pI values with pH values reported for resident cellular compartments. However, mouse IDP2, which partitions between cytosolic and peroxisomal compartments in mammalian cells, exhibits a broad pH optimum and an intermediate pI value.\" The one measured case found of a protein that sits in two compartments: one broad profile, not two optima. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 357,
+  "note_line": 367,
+  "key": "irie1970distribution",
+  "doi": "10.1093/oxfordjournals.jbchem.a129233",
+  "in_draft": false,
+  "lic": [],
+  "note": "{NEITHER ABSTRACT NOR FULL TEXT is held from an index: PubMed and Europe PMC hold no abstract. A LEAD: the one sentence used, that three partially purified rat-liver pyrophosphatases (one cytosolic, two mitochondrial) \"had pH optima at 8\", rests on the text as Consensus serves it, read 7 December 2026 and not confirmed against the publisher. Journal article in a refereed journal. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 370,
+  "note_line": 380,
+  "key": "gonzalezvillasenor1986multilocus",
+  "doi": "10.1016/s0021-9258(18)67268-0",
+  "in_draft": false,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed, read 7 December 2026). Fish cytoplasmic (IDH-B2) and mitochondrial (IDH-C2) isozymes: \"Whereas Vfmax and KmISOCm (where ISOC is isocitrate) were pH-independent, the Km for NADP was pH-dependent for both isozymes\", the cytoplasmic one having the smaller Km for NADP between pH 7.0 and 8.0; the authors conclude the two isozymes \"are adapted to the tissues and cellular compartments in which they are expressed\". PubMed gives no DOI, only the publisher identifier S0021-9258(18)67268-0; the DOI is as Europe PMC gives it. The first author's surname is as PubMed prints it, without the accent on the first syllable. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026; PubMed prints the pages as 11471-7.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 383,
+  "note_line": 394,
+  "key": "rogers1966mevalonate",
+  "doi": "10.1042/bj1000014c",
+  "in_draft": true,
+  "lic": [],
+  "note": "{PEER REVIEW NOT DETERMINED: a short communication (pages 14C to 17C) whose review status is not stated where it was read. Kept and NEVER CITED ALONE (CLAUDE.md, the rule of 2 December 2026). NEITHER ABSTRACT NOR FULL TEXT is held from an index: PubMed and Europe PMC hold no abstract, and the PMC copy was not read. A LEAD: the two sentences used (\"Commonly, however, pH optima of isoenzymes differ very little\", and a 0.5-unit difference of rat-liver beta-glucuronidase between two fractions attributed, after de Duve et al. 1955, to the microsomal enzyme's combination with ribonucleic acids) rest on an excerpt as Consensus serves it, read 7 December 2026, which Consensus files under another paper's title (doi 10.1042/bj1000017c). PubMed and Europe PMC print the pages as \"14contd-17c\". Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 397,
+  "note_line": 408,
+  "key": "bolivar2019microenvironment",
+  "doi": "10.3390/molecules24193460",
+  "in_draft": true,
+  "lic": [
+   "CC BY per Europe PMC's licence field (not read as prose)."
+  ],
+  "note": "{ABSTRACT ONLY is held (PubMed, read 7 December 2026; the PMC copy was not read). A review in a peer-reviewed journal (typed Review); CC BY per Europe PMC's licence field (not read as prose). \"The liquid milieu in which enzymes operate when they are immobilized in solid materials can be quite different from the milieu in bulk solution. Important differences are in the substrate and product concentration but also in pH and ionic strength.\" About industrial carriers; its bearing on a membrane-bound enzyme in a cell is an analogy. PubMed prints no page; 3460 is the article number, which Europe PMC gives as E3460. Fields read from the PubMed record (connector) and compared with Europe PMC on 7 December 2026.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib",
+  "line": 411,
+  "note_line": 420,
+  "key": "gado2025machine",
+  "doi": "10.1038/s42256-025-01026-6",
+  "in_draft": true,
+  "lic": [
+   "Code MIT (LICENSE, github.com/beckham-lab/EpHod, commit e823cd2f);",
+   "data and weights \"Creative Commons Attribution 4.0 International\" on both Zenodo versions (10.5281/zenodo.8011249 and v2, 10.5281/zenodo.14252615).",
+   "The manuscript states no reuse licence (its only licence wording is the US Government's retained licence)."
+  ],
+  "note": "{EpHod. Not in PubMed (DOI search, 7 December 2026) and not in Europe PMC (DOI search, hitCount 0, 7 December 2026); fields from Crossref (type journal-article, published 29 April 2025, relation has-preprint 10.1101/2023.06.22.544776), confirmed against OpenAlex (W4409952824, which prints two authors as \"Debora Susan Marks\" and \"Nicholas Paul Gauthier\"), both read 7 December 2026 by each of three records' steps and again on 8 December 2026 when the three drafts of this entry were settled into one (saved c23a0d9c2392f180.txt and 00a94118f2d2f098.txt); neither index carries an abstract. Peer-reviewed journal article. HELD, for the predictors record: the full text as Consensus serves it (70,100 characters), read on Fable on 7 December 2026 by a research pass and again by its check; that text is three layers (a revised author manuscript, a short typeset block of the version of record, and the bioRxiv preprint of 22 June 2023), nearly every quotation used is in the first layer, and it is NOT confirmed that the typeset article words each sentence identically; the publisher's page and the supplementary figures were not read, and the text could not be saved to disk. For the compartment-tracking record and the isozymes record: the abstract and excerpts of the Methods as Consensus searches returned them on 7 December 2026, which the tool does not save and which are not confirmed against the publisher. The isozymes record quotes: \"Enzyme optimum pH data were retrieved from BRENDA for 49,227 entries on May 25, 2022. Protein sequences could be downloaded from UniProt for 11,174 of these entries. Multiple pHopt entries for the same sequence were replaced with the average value, if the range was less than 1.0 pH unit, or else the sequence was discarded\"; \"those entries in the testing set that were annotated as \"assay at\" in BRENDA were removed to form a smaller \"clean\" testing set of 993 sequences\" (of 1,971). Trained on 9,855 BRENDA enzymes (retrieved 25 May 2022), random 20\\% test set of 1,971; headline \"a root mean squared error (RMSE) of 1.25 pH units on the held-out test set\" (the accepted manuscript's wording; this note read \"RMSE of 1.25 pH units\" until 8 December 2026) is sample-weighted, plain RMSE on the same set 0.895 as later papers report it. Nothing in what was read relates optima to compartments. Code MIT (LICENSE, github.com/beckham-lab/EpHod, commit e823cd2f); data and weights \"Creative Commons Attribution 4.0 International\" on both Zenodo versions (10.5281/zenodo.8011249 and v2, 10.5281/zenodo.14252615). Its released code truncates sequences longer than 1,022 residues. The bioRxiv version (posted 22 June 2023; Europe PMC PPR679815; the open copy OpenAlex points to) is superseded by this article and is not cited. Statements carried from the three drafts were not re-read on 8 December 2026. Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda, ph\\_optimum\\_predictors). ADDED 8 December 2026 (the recheck of the predictors record and the pass that applied it): the authors' peer-reviewed accepted manuscript is now HELD AS A SAVED COPY, served by OSTI, the US Department of Energy's repository (www.osti.gov/servlets/purl/2566783; OSTI ID 2566783, \"article\\_type\":\"Accepted Manuscript\"; read with experiments/read\\_public\\_page.py at 07:43 and 08:00 UTC, SHA-256 9abd662474c52cc8ee9b3246f486130b2bc1cbd127d0c59cac2a6b40a6212350, saved in the predictors record's pages folder). Each of its pages says \"Pursuant to the DOE Public Access Plan, this document represents the authors' peer-reviewed, accepted manuscript.\" Eleven of the predictors record's twelve quotations are in it word for word, as are the two quoted above for the isozymes record (the manuscript has a reference number after \"2022.\" and after \"entries.\"); a twelfth, which the predictors record had read in the Consensus text only (\"this is largely dominated by the abundant neutral pHopt values in the data\"), is NOT in it and is no longer used. The manuscript states no reuse licence (its only licence wording is the US Government's retained licence). The typeset wording is still NOT confirmed (the publisher's page is closed to automated readers by its robots file), and the Consensus text itself is still not saved.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 15,
+  "note_line": 25,
+  "key": "schissel1998secretory",
+  "doi": "10.1074/jbc.273.5.2738",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed; no PMC copy). Peer-reviewed journal article. The secreted product of SMPD1 \"has a sharp acid pH optimum using a standard in vitro SM-micelle assay\"; it \"can hydrolyze and aggregate native plasma LDL at pH 5.5 but not at pH 7.4\", yet modified LDL \"is hydrolyzed readily by S-SMase at pH 7.4\", and LDL from human atherosclerotic lesions \"is hydrolyzed by S-SMase at pH 7.4 10-fold more than same donor plasma LDL\". One body sentence, that only the Km for sphingomyelin in micelles is pH-sensitive while Vmax is not, was read only as Consensus serves it on 7 December 2026 (for the compartment-tracking record) and is not confirmed against the publisher; the same point is stated independently in jenkins2009roles, read in full. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved c4c4a57f333f4b4c.txt). PubMed and Europe PMC print the journal as \"The Journal of biological chemistry\"; PubMed prints the pages as 2738-46.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 28,
+  "note_line": 38,
+  "key": "hofmann2000cloning",
+  "doi": "10.1073/pnas.97.11.5895",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026); the full text (PMC18530) was not obtained by either pass of 7 December 2026 (PubMed connector: no full text sent; Europe PMC full-text service HTTP 500). \"The sphingomyelinase activity of nSMase2 has a neutral pH optimum, depends on Mg(2+) ions\"; \"colocalizes with a Golgi marker\". The abstract speaks of \"a second mammalian nSMase\" and does not say which species' enzyme was assayed, so it is not shown to be a source for the human SMPD3 optimum. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 0c339579b0167379.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 41,
+  "note_line": 51,
+  "key": "tomiuk1998cloned",
+  "doi": "10.1073/pnas.95.7.3638",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026); the full text (PMC19888) was not obtained by either pass of 7 December 2026. Names the cloned murine and human enzyme (SMPD2) a \"neutral sphingomyelinase\" with no pH value. Contrary evidence on its location and role: tomiuk2000characterization and sawai1999function. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 64f3ed2f619ce315.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 54,
+  "note_line": 64,
+  "key": "tomiuk2000characterization",
+  "doi": "10.1074/jbc.275.8.5710",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). \"Cell fractionation combined with immunoprecipitation studies localized the nSMase1 protein predominantly in the microsomal fraction. The enzyme colocalized with marker proteins of the endoplasmic reticulum and the Golgi apparatus in immunocytochemistry. Anti-nSMase1 antibodies did not affect the nSMase activity in the plasma membrane fraction and membrane extracts from murine brain.\" Disagrees with UniProt's by-similarity \"Cell membrane\" for SMPD2 (O60906); the disagreement is recorded, not settled. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 891d46204cb0f59e.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 67,
+  "note_line": 77,
+  "key": "sawai1999function",
+  "doi": "10.1074/jbc.274.53.38131",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). \"The metabolism of ceramide and SM was not apparently affected in overexpressing cells\"; \"These results suggest that the protein acts as lyso-PAF-PLC rather than lyso-PC-PLC or N-SMase in cells.\" Disputes that SMPD2 carries sphingomyelinase flux in cells. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved ee2352b8cc52d9db.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 80,
+  "note_line": 90,
+  "key": "krut2006novel",
+  "doi": "10.1074/jbc.m511306200",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). Human nSMase3 (SMPD4) \"is Mg2+-dependent and shows optimal activity at pH 7\"; \"colocalization with markers of the endoplasmic reticulum as well as with Golgi markers\". The reference UniProt (Q9NXE4) gives for \"Optimum pH is 7.0\", so the two are one measurement read twice. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 4a9ef36430f93cfd.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 93,
+  "note_line": 102,
+  "key": "zhou2016human",
+  "doi": "10.1038/ncomms13082",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the full text, read in Europe PMC (PMC5062611) on 7 December 2026. \"its in vitro activity pH optimum is around 5 (ref. 11)\", a statement citing earlier work, not the authors' own measurement. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved cae882f08f7b6ed7.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 105,
+  "note_line": 114,
+  "key": "gorelik2016crystal",
+  "doi": "10.1038/ncomms12196",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the full text, read in Europe PMC (PMC4961792) on 7 December 2026 by the research pass; not re-opened by its check. Assays the enzyme at pH 5 and states no optimum; listed as read, not used for a value. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved bb84ed8541afa751.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 117,
+  "note_line": 128,
+  "key": "jenkins2009roles",
+  "doi": "10.1016/j.cellsig.2009.01.026",
+  "in_draft": true,
+  "lic": [
+   "Licence: the PMC copy is an author manuscript and neither PubMed's copyright record nor the PMC page (read 8 December 2026 by the fix step of the compartment-tracking record) states one."
+  ],
+  "note": "{FULL TEXT read through the PubMed connector (PMC3488588) on 7 December 2026 by the Fable check of the compartment-tracking record, which saved its copy. The passes of the isozymes record had the abstract and two sentences as a Consensus search returned them (Europe PMC's full-text service failed three times, timeout and HTTP 500); both sentences were found word for word in that saved full text on 8 December 2026. A review in a peer-reviewed journal (PubMed publication type Review); the article's own refereeing was not checked. \"the capacity of S-SMase to function outside its pH optimum\"; \"Callahan et al. first reported that the requirement for acid pH for proper function actually involved mediating substrate binding (K\\_m\\_), not catalytic velocity (V\\_max\\_)\" (the underscores are the connector's subscript markup; Callahan et al. is its reference 65, not read); \"While L-SMase seems well suited to operate at the low pH of the endolysosomal compartment, S-SMase is proposed to participate in SM hydrolysis at the neutral pH of the extracellular milieu\". Licence: the PMC copy is an author manuscript and neither PubMed's copyright record nor the PMC page (read 8 December 2026 by the fix step of the compartment-tracking record) states one. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved e7d8aa0a3c0d6cee.txt). PubMed and Europe PMC print the journal as \"Cellular signalling\"; PubMed prints the pages as 836-46.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 131,
+  "note_line": 141,
+  "key": "kornhuber2015secretory",
+  "doi": "10.1515/hsz-2015-0109",
+  "in_draft": true,
+  "lic": [],
+  "note": "{Held: the abstract (PubMed record, 7 December 2026) and two sentences of the full text as a Consensus search returned them on 7 December 2026, which the tool does not save; the two sentences are not confirmed against the paper. Review. Abstract: \"the expression of a single gene, SMPD1, results in two forms of the enzyme that differ in several characteristics\". Excerpt: \"Given the optimal reaction rate of the enzyme in an acidic range of pH 5.0-5.5 (Spence et al., 1989; M{\\\"u}hle et al., 2013), activity in the neutral pH of blood or CSF of 7.4 appears counterintuitive. Indeed, the ability of S-ASM to hydrolyze SM in a neutral milieu remains controversial\". A second source for the SMPD1 optimum beside zhou2016human. A review article in a peer-reviewed journal; the article's own refereeing was not checked. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved fcac686e571de02f.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 144,
+  "note_line": 153,
+  "key": "coant2017ceramidases",
+  "doi": "10.1016/j.jbior.2016.10.002",
+  "in_draft": true,
+  "lic": [],
+  "note": "{Held: the abstract and the full text, read through the PubMed connector (PMC5330250) on 7 December 2026; its Table 1 is not in the connector's text. Review. The five human ceramidases each \"with an Enzyme Commission number of 3.5.1.23\"; \"There are currently five known CDases genes which are distinguished by the pH required for optimal activity (acid, neutral, and alkaline)\"; \"AC has an optimal pH of 4.5\"; \"the optimal pH for this reaction is higher than the forward reaction at 6 instead of 4.5\"; ACER1: \"They identified the optimal pH being around 8.\". REVIEW STATUS NOT DETERMINED: the journal publishes invited reviews and neither pass found its review policy (one search each), so under the standing rule this work is kept and never cited alone; each use in the record is also backed by UniProt or by he2003purification. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 033af8103750861f.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 156,
+  "note_line": 166,
+  "key": "parveen2019role",
+  "doi": "10.3390/cells8121573",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). Review. Five human ceramidases \"encoded by five different genes (ASAH1, ASAH2, ACER1, ACER2, and ACER3, respectively)\"; \"the subcellular localization of ASAH2 remains controversial\". A review article in a peer-reviewed journal; the article's own refereeing was not checked. PubMed gives no page; the article number 1573 is from the DOI and from the Europe PMC record, which prints it E1573. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 103f0f0982a2f9ed.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 169,
+  "note_line": 179,
+  "key": "bernardo1995purification",
+  "doi": "10.1074/jbc.270.19.11098",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). One of the two references UniProt (Q13510) gives for the acid ceramidase pH optima; its abstract carries no pH number, so nothing is taken from it. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved e632aeb2ce389f5d.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 182,
+  "note_line": 192,
+  "key": "he2003purification",
+  "doi": "10.1074/jbc.m301936200",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). Recombinant human acid ceramidase \"had an acidic pH optimum (4.5)\"; \"also catalyzed ceramide synthesis in vitro\". One of UniProt's two references for ASAH1. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 829e1796fb2b22ef.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 195,
+  "note_line": 205,
+  "key": "elbawab2000molecular",
+  "doi": "10.1074/jbc.m002522200",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). The human neutral ceramidase (ASAH2) \"catalyzes the hydrolysis of ceramide in the neutral alkaline range\"; \"this novel ceramidase is a mitochondrial enzyme\", a localisation UniProt (Q9NR71) says \"could not be confirmed\" and later reviews place at the plasma membrane or call controversial. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved c92fbce21d48406c.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 208,
+  "note_line": 218,
+  "key": "milner1997identification",
+  "doi": "10.1074/jbc.272.7.4549",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). NEU1 (G9) expressed in insect cells \"shows optimal activity at pH 4.6\"; \"immunofluorescence staining of COS7 cells expressing recombinant G9 shows localization of this sialidase exclusively to the endoplasmic reticulum\", against UniProt's lysosomal placement of the enzyme in its complex. The reference UniProt (Q99519) gives for \"Optimum pH is 4.6\". Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 1cd5a6d44a406348.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 221,
+  "note_line": 231,
+  "key": "tringali2004properties",
+  "doi": "10.1074/jbc.m308381200",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). \"The optimal pH was 5.6\"; \"HsNEU2 worked at pH 7.0 with an efficiency (compared with that at pH 5.6) ranging from 4% (on GD1a) to 64% (on alpha(1)-acid glycoprotein)\". A cytosolic enzyme with an acid optimum. The reference UniProt (Q9Y3R4) gives for \"Optimum pH is 5.6\". Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved c8c500b46b95a71d.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 234,
+  "note_line": 244,
+  "key": "monti2004molecular",
+  "doi": "10.1016/j.ygeno.2003.08.019",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). NEU4 activity \"toward the artificial substrate 4MU-NeuAc in the acidic range of pH\", no number; UniProt (Q8WWR8) cites this paper for \"Optimum pH is 3.2\", a value not in the abstract. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved f8c2e3319702cb71.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 247,
+  "note_line": 256,
+  "key": "monti2010sialidases",
+  "doi": "10.1016/s0065-2318(10)64007-3",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). Review in a book series. \"they are the lysosomal (NEU1), the cytosolic (NEU2), and plasma membrane- and intracellular-associated sialidases (NEU3 and NEU4)\". REVIEW STATUS NOT DETERMINED: a chapter of a book series whose refereeing is not stated in the record read, so under the standing rule it is kept and never cited alone; the record backs the same statement with UniProt's location comments. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 365366149d39c0d8.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 259,
+  "note_line": 269,
+  "key": "fujimoto1976two",
+  "doi": "10.1016/0009-8981(76)90417-4",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). \"cultured amniotic fluid cells were found to have two major forms of alpha-glucosidase with somewhat overlapping acidic pH optima; one with pH optimum at 4.5 is deficient in Pompe's disease (type II glycogenosis), while one with pH optimum at 6.0 is not affected in this disease\". The pH 6.0 form is not assigned to a gene; the only human source read for the GAA optimum. Peer-reviewed journal article. PubMed's journal title is \"Clinica chimica acta; international journal of clinical chemistry\". Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 625c377d07c3f6aa.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 272,
+  "note_line": 282,
+  "key": "palmer1971substrate",
+  "doi": "10.1042/bj1240701",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). Rabbit muscle enzyme, an orthologue of human GAA: \"The pH optimum at 2mm-Na(+) was 4.5 (maltose) and 5.1 (glycogen)\"; \"At 200mm-Na(+), the pH optimum was 4.8 and activity was maximally stimulated in the range pH4.5-3.3\". Peer-reviewed journal article. PubMed and Europe PMC print the title as \"The substrate specificity of acid -glucosidase from rabbit muscle\", the Greek letter lost; the alpha is from the Crossref record, read 7 December 2026. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved abf09acd54d5e144.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 285,
+  "note_line": 295,
+  "key": "roigzamboni2017structure",
+  "doi": "10.1038/s41467-017-01263-3",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the full text, read in Europe PMC (PMC5653652) on 7 December 2026. Assays recombinant human GAA in \"100 mM Na-acetate pH 4.0\", an assay pH and not a measured optimum. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved b1b3ebf40eb16ba0.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 298,
+  "note_line": 307,
+  "key": "gabrisko2020silico",
+  "doi": "10.1016/j.gene.2019.144192",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). GANC \"is able to release the terminal glucose from maltotriose and glycogen at neutral pH. Its subcellular localization and its physiological function have not been reported in scientific literature yet\"; and from Human Protein Atlas data, \"Unlike GANAB, GANC seems to be expressed in the nucleoplasm and in the cytoplasm where it colocalizes with actin filaments\". Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 09c5330481e3fe92.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 310,
+  "note_line": 320,
+  "key": "hirschhorn2002computer",
+  "doi": "10.1073/pnas.202383599",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026); the full text (PMC129728) was not obtained by either pass of 7 December 2026 (PubMed connector: no full text sent; Europe PMC full-text service timed out). The cloning of GANC; the abstract states no pH optimum, so nothing is taken from it. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 865d230aa262aee8.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 323,
+  "note_line": 333,
+  "key": "hauenstein2026brenda",
+  "doi": "10.1093/nar/gkaf1113",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). Background on the database: \"The database now hosts \u223c5.8 million data points on 112 288 enzymes from 15 335 organisms and 173 164 references\". Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 06ce76ffd215385d.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 336,
+  "note_line": 346,
+  "key": "chang2021brenda",
+  "doi": "10.1093/nar/gkaa1025",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). Background on the database: data \"manually extracted from \u223c157 000 primary literature references\". Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 41f70bc6643065bd.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 349,
+  "note_line": 359,
+  "key": "escoffier2026wildkcat",
+  "doi": "10.1093/bioinformatics/btag510",
+  "in_draft": true,
+  "lic": [],
+  "note": "{Held: the abstract and the full text, read through the PubMed connector (PMC13450424) on 7 December 2026. On turnover numbers, not pH optima: \"genome-wide modelling approaches typically adopt \u2018fuzzy matching\u2019 strategies to recover k\\_cat\\_ values from homologous enzymes or related organisms\"; \"These approaches increase coverage but can assign imprecise values when exact matches are lacking.\" Applied to Human-GEM. Peer-reviewed journal article. PubMed gives no page; the article identifier btag510 is from the DOI. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 878a6dbf814d54c7.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 362,
+  "note_line": 372,
+  "key": "lecaille2020rat",
+  "doi": "10.1016/j.bbapap.2019.140318",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). Rat and human cathepsin K, 88% identical: \"The pH activity profile of both enzymes displayed a similar bell-shaped curve (optimal pH: 6.4)\". PubMed dates the issue February 2020 and the electronic publication 15 November 2019. Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 86395b9695350b42.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 375,
+  "note_line": 385,
+  "key": "tollersrud1992comparison",
+  "doi": "10.1042/bj2820891",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). Human, pig, cow, rat, mouse and chicken liver enzyme: \"The pH maximum was between 5.5 and 6 except for the rat and mouse enzymes which had a broad maximum between pH 7 and 8\". Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved f26deb6f82ed5239.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 388,
+  "note_line": 398,
+  "key": "motika2012ph",
+  "doi": "10.1016/j.bcp.2012.01.006",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). \"mFMO5 lost almost all functional activity at pH 6, while hFMO5 maintained almost normal enzyme activity\"; the residues responsible \"were located at positions 227 and 228 of the enzyme\". Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 4b00c5d0cadc241b.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 401,
+  "note_line": 411,
+  "key": "ghorbani2022optimal",
+  "doi": "10.1042/bcj20210529",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). \"AID's optimal pH was 7.3\"; \"AID from bony fish exhibited more basic optimal pH (pH 7.5-8.1)\"; and on adaptation to compartment: \"The APOBEC3 (A3) sub-branch mutates viral pathogens in the cytosol and acidic endosomal compartments. Accordingly, AID functions optimally near-neutral pH, while most A3s are acid-adapted (optimal pH 5.5-6.5).\". Peer-reviewed journal article. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved 5bd3bff1723187c4.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 414,
+  "note_line": 424,
+  "key": "tabata2026key",
+  "doi": "10.3390/molecules31060999",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Held: the abstract only (PubMed record, 7 December 2026). Chicken paralogues: \"Chia2 exhibits maximal activity at pH 2.0, whereas Chia3 peaks at pH 5.0 and displays broader activity\"; two residues identified \"as key contributors to pH-dependent activity differences\". Peer-reviewed journal article. PubMed gives no page; the article number 999 is from the DOI and the Europe PMC record. Fields read from the PubMed record (PubMed connector, 7 December 2026) and confirmed against the Europe PMC record on 7 December 2026 (saved a976487756a3b462.txt)} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 427,
+  "note_line": 438,
+  "key": "zaretckii2024approaching",
+  "doi": "10.1021/acssynbio.4c00465",
+  "in_draft": true,
+  "lic": [
+   "Licence, read on 8 December 2026 in the licence element of Europe PMC's full-text XML (saved 69699124f63a983f.txt): \"Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/).\" Found in that XML on 8 December 2026: \"the mean absolute error of \u223c0.7 for random and homology splits\";",
+   "Code licence PolyForm Noncommercial 1.0.0 (README, github.com/i-Molecule/optimalPh, commit e838ee46)."
+  ],
+  "note": "{OphPred. FULL TEXT read on Fable on 7 December 2026 as Europe PMC's full-text XML of PMC11421216 (experiments/read\\_public\\_page.py) by the research pass of the predictors record and its check, and through the PubMed connector by the check of the isozymes record; the compartment-tracking record of the same day used the abstract only and rests no claim on it. Peer-reviewed journal article. Licence, read on 8 December 2026 in the licence element of Europe PMC's full-text XML (saved 69699124f63a983f.txt): \"Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/).\" Found in that XML on 8 December 2026: \"the mean absolute error of \u223c0.7 for random and homology splits\"; \"5586 (56\\%) out of 10 031 sequences fall into the [6.0,8.0] pH range. As a consequence, a naive model that predicts 7.3 pH (the median value) for any protein sequence demonstrates a mean absolute error of \u223c0.9\"; BRENDA holds \"the protein name, EC number,[30] organism information, and, in rare cases, the UniProt accession identifier\" (the \"[30]\" is the reference marker as the connector's text writes it; the XML carries it as a superscript). As the predictors record's draft entry recorded it (not re-read on 8 December 2026): BRENDA, about 3,000 (November 2021) and about 10,000 (March 2023) proteins; random, homology, PFAM and EC splits; about 0.9 +- 0.4 on held-out PFAM families, 1.1 on hydrolases when trained without them; growth pH and enzyme optimum: Pearson -0.17 over 364 proteins. Code licence PolyForm Noncommercial 1.0.0 (README, github.com/i-Molecule/optimalPh, commit e838ee46). Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda, ph\\_optimum\\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved 6a6639e98f5ef3b9.txt). PubMed and Europe PMC print the title with capitalised words (\"Approaching Optimal pH Enzyme Prediction with Large Language Models\") and the journal as \"ACS synthetic biology\".} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 441,
+  "note_line": 452,
+  "key": "sinharoy2026predicting",
+  "doi": "10.1021/acs.jcim.6c01482",
+  "in_draft": true,
+  "lic": [
+   "Code MIT (LICENSE, github.com/kuenzelab/pHoptNN, commit 137effbe);",
+   "the licence of its data deposit (10.5281/zenodo.18405148) was not read.",
+   "ADDED 8 December 2026 (correction C-2 of the predictors record, carried into this note by the pass that applied its recheck): \"the licence of its data deposit [...] was not read\" above is superseded.",
+   "The deposit's record page (zenodo.org/records/18405148, read 8 December 2026 with experiments/read\\_public\\_page.py, SHA-256 1cf9aeb231b79ff6505a004a81ee28030373895ca9207aa3a075a387f3c7c290, saved in the predictors record's pages folder) lists under \"Rights\" three licences, \"Creative Commons Attribution 4.0 International\", \"Apache License 2.0\" and \"MIT License\", and its description says \"This dataset integrates data from multiple sources.",
+   "Please adhere to the respective licenses\", naming CC BY 4.0 for UniProt data and AlphaFold2 models, CC0 1.0 Universal for PDB structures and \"CC BY-NC-SA 4.0\" \"(Non-Commercial, ShareAlike)\" for AlphaFold3 models;",
+   "it does not say which of its files each of the three listed licences covers.} }"
+  ],
+  "note": "{pHoptNN. FULL TEXT read on Fable on 7 December 2026 as Europe PMC's full-text XML of PMC13508779, by the research pass of the predictors record and again by its check; the isozymes record of the same day used the abstract only (PubMed). Peer-reviewed journal article, published 24 August 2026; NO INDEPENDENT REPLICATION was found on 7 December 2026. Abstract: \"pHoptNN achieved a root-mean-square error (RMSE) of 0.588 pH units, substantially outperforming the sequence-based method EpHod (RMSE = 0.879)\". From the full text, as the predictors record's draft entry recorded it (not re-read on 8 December 2026): a structure-based model on EnzyBase12k (BRENDA 2023.1, 9,537, plus UniProt, 3,077; 11,615 enzymes with a PDB, AlphaFold2 or AlphaFold3 structure); random 70/10/20 split: RMSE 0.588; 0.611 at below 20\\% identity; 0.594 on held-out EC class 4; EpHod on the same sets 0.879, 0.883 and 0.878 in the abstract and 0.866 in the body. \"a median pHopt of 7.50 and a standard deviation of 1.24 pH units\". On bias, its own statement: residuals \"symmetrically distributed around zero\" and \"This indicates the absence of systematic over- or underestimation\" (pooled residuals, not by pH range). Code MIT (LICENSE, github.com/kuenzelab/pHoptNN, commit 137effbe); the licence of its data deposit (10.5281/zenodo.18405148) was not read. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_predictors, ph\\_optimum\\_isozymes\\_and\\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved 50636ee1b27e30c2.txt). PubMed and Europe PMC print the title with capitalised words (\"Predicting Enzyme pH Optima from Structure Using Equivariant Graph Neural Networks\"), the journal as \"Journal of chemical information and modeling\" and the names as \"Clau\u00df\" and \"K\u00fcnze\". ADDED 8 December 2026 (correction C-2 of the predictors record, carried into this note by the pass that applied its recheck): \"the licence of its data deposit [...] was not read\" above is superseded. The deposit's record page (zenodo.org/records/18405148, read 8 December 2026 with experiments/read\\_public\\_page.py, SHA-256 1cf9aeb231b79ff6505a004a81ee28030373895ca9207aa3a075a387f3c7c290, saved in the predictors record's pages folder) lists under \"Rights\" three licences, \"Creative Commons Attribution 4.0 International\", \"Apache License 2.0\" and \"MIT License\", and its description says \"This dataset integrates data from multiple sources. Please adhere to the respective licenses\", naming CC BY 4.0 for UniProt data and AlphaFold2 models, CC0 1.0 Universal for PDB structures and \"CC BY-NC-SA 4.0\" \"(Non-Commercial, ShareAlike)\" for AlphaFold3 models; it does not say which of its files each of the three listed licences covers.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 455,
+  "note_line": 466,
+  "key": "talley2010ph",
+  "doi": "10.1002/prot.22786",
+  "in_draft": true,
+  "lic": [],
+  "note": "{FULL TEXT read through the PubMed connector's full-text tool (PMC2911520) on 7 December 2026, by the Fable pass of the compartment-tracking record and its check and by the check of the predictors record; the isozymes record of the same day used the abstract only. Peer-reviewed journal article. Abstract: \"the pH-optimum of activity (the pH of maximal activity) is correlated with the pH-optimum of stability (the pH of maximal stability) on a set of 310 proteins\"; adaptation to the compartment's pH is asserted as a premise (\"they should be adapted to the biophysical characteristics of the corresponding environment, one of them being the characteristic pH\"), not tested against activity optima. From the full text, as the drafts of the compartment-tracking and predictors records recorded it (not re-read on 8 December 2026): BRENDA-derived, 380 proteins after manual purging, 310 with both optima. It correlates the pH optimum of activity with the pH optimum of STABILITY (R \"about 0.54, indicating some kind of correlation, but a weak one\" on interval midpoints, 0.83 with a best-fit treatment of the intervals), NOT with compartment pH: \"Our attempts to investigate the distribution of either pH-optima, of activity or stability, with respect to the subcellular localization failed. This is because the vast majority of the proteins in our dataset with available experimental data are extracellular proteins.\" Its 9.3\\% \"at cut-off of 1 pH\" is of gaps between reported intervals, counted as zero when they overlap. It also reports BRENDA optima that \"just reflected at what pH the experiment was done at\". Not to be cited for activity optima tracking compartment pH (docs/records/2026-12/ph\\_optimum\\_compartment\\_tracking\\_2026-12-07.md, section 2.1). Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda, ph\\_optimum\\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved c07fb8b0d66e9e61.txt). PubMed prints the pages as 2699-706.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 469,
+  "note_line": 479,
+  "key": "chan2009evidence",
+  "doi": "10.1186/1741-7007-7-69",
+  "in_draft": true,
+  "lic": [
+   "Licence, read on 8 December 2026 in the licence element of the XML that check saved: \"This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.\" From the full text, as the compartment-tracking record's draft entry recorded it (not re-read on 8 December 2026): PREDICTED pH of maximal folding stability for 2,021 protein chains, averaged per compartment, against compartment pH: R\\textasciicircum 2 = 0.84 over eight compartments;"
+  ],
+  "note": "{FULL TEXT read through the PubMed connector (PMC2770037) on 7 December 2026 for the compartment-tracking record, and by its check as Europe PMC's full-text XML; the isozymes record and the predictors record of the same day used the abstract only. Peer-reviewed research article. Licence, read on 8 December 2026 in the licence element of the XML that check saved: \"This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.\" From the full text, as the compartment-tracking record's draft entry recorded it (not re-read on 8 December 2026): PREDICTED pH of maximal folding stability for 2,021 protein chains, averaged per compartment, against compartment pH: R\\textasciicircum 2 = 0.84 over eight compartments; the authors deny it for individual proteins (\"it is only the average that gives the correlation, rather than the stability maxima for individual proteins\") and excluded 534 chains annotated with more than one location. Abstract: \"the predicted pH at which a protein is most stable, averaged over a location, gives a significantly better correlation with subcellular pH than does isoelectric point. This observation relates to the cumulative properties of proteins, since maximal stability for individual proteins follows the bimodal isoelectric point distribution.\" A compartment average of a PREDICTED STABILITY optimum, not a per-enzyme rule and not a measurement of activity optima. Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda, ph\\_optimum\\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved 369dfe544dc8a329.txt). PubMed and Europe PMC print the journal as \"BMC biology\".} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 482,
+  "note_line": 493,
+  "key": "loell2018marginal",
+  "doi": "10.1073/pnas.1809098115",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed). The full text was not obtained: on 8 December 2026 the PubMed connector answered \"PMC sent no full text for PMC6243250\" and Europe PMC's full-text service answered HTTP 500 or timed out on each of five requests of that day (transient, to be requested again). Peer-reviewed journal article. Abstract: \"Proteins in the human lysosome-a highly acidic compartment in the cell-have a median pI of \u223c6.5, whereas proteins in the more basic mitochondria have a median pI of \u223c8.0.\"; the relation of proteome pI to compartment pH \"can be fully described by a neutral evolution process\"; \"The pI distributions of subcellular proteomes are likely not a direct result of functional adaptations to pH\". About pI; its remark that \"enzyme active site general acid/base residue pKs are likely evolved to match environmental pH\" is a supposition without data. The paper's table of compartment pH (ER 7.2, Golgi 6.4, lysosome 4.7, mitochondrion 8.0, cytosol 7.2, from an earlier compilation) was read only as a full-text excerpt a Consensus search returned on 7 December 2026 to the check of the isozymes record, which the tool does not save, and is NOT confirmed against the paper. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved b91710c6d2029634.txt).} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 496,
+  "note_line": 507,
+  "key": "yoon2022cathepsin",
+  "doi": "10.1021/acs.biochem.2c00358",
+  "in_draft": true,
+  "lic": [
+   "Licence, read on 8 December 2026 in the licence element of the XML that check saved: \"Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/).\" Abstract: \"cathepsin B is also active under neutral pH conditions of the cytosol, nuclei, and extracellular locations."
+  ],
+  "note": "{FULL TEXT read through the PubMed connector (PMC9454093) on 7 December 2026 for the compartment-tracking record, and by its check also as Europe PMC's full-text XML; the isozymes record of the same day used the abstract only. Peer-reviewed journal article. Licence, read on 8 December 2026 in the licence element of the XML that check saved: \"Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/4.0/).\" Abstract: \"cathepsin B is also active under neutral pH conditions of the cytosol, nuclei, and extracellular locations. The dipeptidyl carboxypeptidase (DPCP) activity of cathepsin B, assayed with the Abz-GIVR\u2193AK(Dnp)-OH substrate, has been reported to display an acidic pH optimum. In contrast, the endopeptidase activity, monitored with Z-RR-\u2193AMC, has a neutral pH optimum.\" From the full text, as the compartment-tracking record's draft entry recorded it (not re-read on 8 December 2026): recombinant human cathepsin B, 40 uM substrate, room temperature: the pH optimum is 5.4 with Abz-GIVRAK(Dnp)-OH, 6.2 with Z-RR-AMC and 5.0 with Abz-GIERAK(Dnp)-OH, so one protein's optimum moves by 1.2 units with the substrate. Table 1, one substrate: kcat 4.2, 7.4, 2.3 per s and kcat/Km 280, 150, 15 per s per mM at pH 4.6, 5.5, 7.2. A figure legend gives 6.2 for a substrate the text places at 4.5 to 5.5; the legend value is not used. Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved 4946557043ce6048.txt). PubMed and Europe PMC print the title with capitalised words (\"Cathepsin B Dipeptidyl Carboxypeptidase and Endopeptidase Activities Demonstrated across a Broad pH Range\").} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 510,
+  "note_line": 521,
+  "key": "yoon2021selective",
+  "doi": "10.1021/acschembio.1c00138",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed; the PMC copy was not read). Peer-reviewed journal article. \"Cathepsin B is active at both the neutral pH 7.2 of the cytosol and the acidic pH 4.6 within lysosomes.\" Cited by two records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the two drafts of this entry were settled into one (Europe PMC copy saved cd31dc38011bd412.txt). PubMed and Europe PMC print the title with capitalised words (\"Selective Neutral pH Inhibitor of Cathepsin B Designed Based on Cleavage Preferences at Cytosolic and Lysosomal pH Conditions\") and the journal as \"ACS chemical biology\".} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 524,
+  "note_line": 534,
+  "key": "butor1995colocalization",
+  "doi": "10.1242/jcs.108.6.2213",
+  "in_draft": true,
+  "lic": [],
+  "note": "{ABSTRACT ONLY is held (PubMed record, read 7 December 2026 for three records of that day and again on 8 December 2026). Peer-reviewed journal article. \"a sialic acid-specific 9-O-acetyl-esterase and a glycosyl-N-asparaginase, which degrade the outer- and inner-most linkages of N-linked oligosaccharides, respectively, both have pH optima in the neutral to alkaline range. By immunoelectron microscopy, these enzymes co-localize in lysosomes with several conventional acid hydrolases\"; \"the function of the enzymes with neutral pH optima must depend either upon their minimal residual activity at acidic pH, or upon the possibility that lysosomes are not always strongly acidic\". The abstract names no species; PubMed's subject headings include \"Animals\", \"Liver\", \"Macrophages\" and \"Rats\" and no \"Humans\", so the record does not show these to be the human enzymes. Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda, ph\\_optimum\\_predictors). Fields read from the PubMed record (PubMed connector) and confirmed against the Europe PMC record on 7 December 2026 by each record's step, and both read again on 8 December 2026 when the three drafts of this entry were settled into one (Europe PMC copy saved 7c828c41a6a7ba17.txt). PubMed and Europe PMC both print the volume as \"108 ( Pt 6)\" with no issue, written here as volume 108, number Pt 6; PubMed prints the pages as 2213-9.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 537,
+  "note_line": 546,
+  "key": "gado2025machine",
+  "doi": "10.1038/s42256-025-01026-6",
+  "in_draft": true,
+  "lic": [
+   "Code MIT (LICENSE, github.com/beckham-lab/EpHod, commit e823cd2f);",
+   "data and weights \"Creative Commons Attribution 4.0 International\" on both Zenodo versions (10.5281/zenodo.8011249 and v2, 10.5281/zenodo.14252615).",
+   "The manuscript states no reuse licence (its only licence wording is the US Government's retained licence)."
+  ],
+  "note": "{EpHod. Not in PubMed (DOI search, 7 December 2026) and not in Europe PMC (DOI search, hitCount 0, 7 December 2026); fields from Crossref (type journal-article, published 29 April 2025, relation has-preprint 10.1101/2023.06.22.544776), confirmed against OpenAlex (W4409952824, which prints two authors as \"Debora Susan Marks\" and \"Nicholas Paul Gauthier\"), both read 7 December 2026 by each of three records' steps and again on 8 December 2026 when the three drafts of this entry were settled into one (saved c23a0d9c2392f180.txt and 00a94118f2d2f098.txt); neither index carries an abstract. Peer-reviewed journal article. HELD, for the predictors record: the full text as Consensus serves it (70,100 characters), read on Fable on 7 December 2026 by a research pass and again by its check; that text is three layers (a revised author manuscript, a short typeset block of the version of record, and the bioRxiv preprint of 22 June 2023), nearly every quotation used is in the first layer, and it is NOT confirmed that the typeset article words each sentence identically; the publisher's page and the supplementary figures were not read, and the text could not be saved to disk. For the compartment-tracking record and the isozymes record: the abstract and excerpts of the Methods as Consensus searches returned them on 7 December 2026, which the tool does not save and which are not confirmed against the publisher. The isozymes record quotes: \"Enzyme optimum pH data were retrieved from BRENDA for 49,227 entries on May 25, 2022. Protein sequences could be downloaded from UniProt for 11,174 of these entries. Multiple pHopt entries for the same sequence were replaced with the average value, if the range was less than 1.0 pH unit, or else the sequence was discarded\"; \"those entries in the testing set that were annotated as \"assay at\" in BRENDA were removed to form a smaller \"clean\" testing set of 993 sequences\" (of 1,971). Trained on 9,855 BRENDA enzymes (retrieved 25 May 2022), random 20\\% test set of 1,971; headline \"a root mean squared error (RMSE) of 1.25 pH units on the held-out test set\" (the accepted manuscript's wording; this note read \"RMSE of 1.25 pH units\" until 8 December 2026) is sample-weighted, plain RMSE on the same set 0.895 as later papers report it. Nothing in what was read relates optima to compartments. Code MIT (LICENSE, github.com/beckham-lab/EpHod, commit e823cd2f); data and weights \"Creative Commons Attribution 4.0 International\" on both Zenodo versions (10.5281/zenodo.8011249 and v2, 10.5281/zenodo.14252615). Its released code truncates sequences longer than 1,022 residues. The bioRxiv version (posted 22 June 2023; Europe PMC PPR679815; the open copy OpenAlex points to) is superseded by this article and is not cited. Statements carried from the three drafts were not re-read on 8 December 2026. Cited by three records of 7 December 2026 under docs/records/2026-12/ (ph\\_optimum\\_compartment\\_tracking, ph\\_optimum\\_isozymes\\_and\\_brenda, ph\\_optimum\\_predictors). ADDED 8 December 2026 (the recheck of the predictors record and the pass that applied it): the authors' peer-reviewed accepted manuscript is now HELD AS A SAVED COPY, served by OSTI, the US Department of Energy's repository (www.osti.gov/servlets/purl/2566783; OSTI ID 2566783, \"article\\_type\":\"Accepted Manuscript\"; read with experiments/read\\_public\\_page.py at 07:43 and 08:00 UTC, SHA-256 9abd662474c52cc8ee9b3246f486130b2bc1cbd127d0c59cac2a6b40a6212350, saved in the predictors record's pages folder). Each of its pages says \"Pursuant to the DOE Public Access Plan, this document represents the authors' peer-reviewed, accepted manuscript.\" Eleven of the predictors record's twelve quotations are in it word for word, as are the two quoted above for the isozymes record (the manuscript has a reference number after \"2022.\" and after \"entries.\"); a twelfth, which the predictors record had read in the Consensus text only (\"this is largely dominated by the abundant neutral pHopt values in the data\"), is NOT in it and is no longer used. The manuscript states no reuse licence (its only licence wording is the US Government's retained licence). The typeset wording is still NOT confirmed (the publisher's page is closed to automated readers by its robots file), and the Consensus text itself is still not saved.} }"
+ },
+ {
+  "file": "docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib",
+  "line": 549,
+  "note_line": 558,
+  "key": "brown1970asparaginase",
+  "doi": "10.1016/0020-711x(70)90080-7",
+  "in_draft": true,
+  "lic": [],
+  "note": "{Held: the abstract only, as a Consensus search returned it on 7 December 2026, which the tool does not save; the check of the same day confirmed the paper in Crossref and could not re-read the abstract, and Crossref and OpenAlex hold none, so the quotation is not confirmed. On 8 December 2026 Europe PMC held no record of the work (searches by DOI and by title) and the publisher's page (www.sciencedirect.com, reached from the DOI) refused the reader, HTTP 403, respected. Liver cytoplasmic fraction of calf, guinea-pig, mouse and rat: \"pH optima for each species were identical with a relatively broad range of 7.5-8.6\". A journal article; its peer review is taken as the journal's norm and was not checked. PubMed does not hold this work (a search by DOI on 7 December 2026 found nothing); fields from Crossref, confirmed against OpenAlex (W2061769165), 7 December 2026: both give volume 1, issue 3, pages 357-360, June 1970; Crossref prints the title \"l-Asparaginase activity in several mammalian species\" and the authors as initials, OpenAlex expands two given names (Sanjay Chattopadhyay, W. Stephen Matthews), which is not confirmed elsewhere} }"
+ },
+ {
+  "file": "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07_bib_drafts.bib",
+  "line": 15,
+  "note_line": 25,
+  "key": "ball2016efficacy",
+  "doi": "10.4088/jcp.14m09619",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Fields from PubMed, confirmed against Europe PMC, 8 December 2026. Abstract only held: read through the PubMed connector on Fable on 7 December 2026 by the check of pass G1.} }"
+ },
+ {
+  "file": "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07_bib_drafts.bib",
+  "line": 28,
+  "note_line": 37,
+  "key": "ball2014doubleblind",
+  "doi": "10.1016/j.jad.2014.06.006",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Fields from PubMed, confirmed against Europe PMC, 8 December 2026. Abstract only held: read through the PubMed connector on Fable on 7 December 2026 by the check of pass G1.} }"
+ },
+ {
+  "file": "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07_bib_drafts.bib",
+  "line": 40,
+  "note_line": 50,
+  "key": "oakes2015edivoxetine",
+  "doi": "10.1185/03007995.2015.1037732",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Fields from PubMed, confirmed against Europe PMC, 8 December 2026. Abstract only held: read through the PubMed connector on Fable on 7 December 2026 by the check of pass G1.} }"
+ },
+ {
+  "file": "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07_bib_drafts.bib",
+  "line": 53,
+  "note_line": 63,
+  "key": "ball2015longterm",
+  "doi": "10.1097/jcp.0000000000000302",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Fields from PubMed, confirmed against Europe PMC, 8 December 2026. Abstract only held: read through the PubMed connector on Fable on 7 December 2026 by the check of pass G1.} }"
+ },
+ {
+  "file": "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07_bib_drafts.bib",
+  "line": 66,
+  "note_line": 76,
+  "key": "stauffer2017noradrenergic",
+  "doi": "10.4088/jcp.15m09972",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Fields from PubMed, confirmed against Europe PMC, 8 December 2026. Abstract only held: read through the PubMed connector on Fable on 7 December 2026 by the check of pass G1.} }"
+ },
+ {
+  "file": "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07_bib_drafts.bib",
+  "line": 79,
+  "note_line": 89,
+  "key": "clayton2023zuranolone",
+  "doi": "10.4088/jcp.22m14445",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Fields from PubMed, confirmed against Europe PMC, 8 December 2026. Page or article number from Europe PMC only (absent from the PubMed record). Abstract only held: read through the PubMed connector on Fable on 7 December 2026 by the check of pass G1.} }"
+ },
+ {
+  "file": "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07_bib_drafts.bib",
+  "line": 92,
+  "note_line": 103,
+  "key": "deligiannidis2021effect",
+  "doi": "10.1001/jamapsychiatry.2021.1559",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Fields from PubMed, confirmed against Europe PMC, 8 December 2026. Abstract only held: read through the PubMed connector on Fable on 7 December 2026 by the check of pass G1.} }"
+ },
+ {
+  "file": "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07_bib_drafts.bib",
+  "line": 106,
+  "note_line": 116,
+  "key": "deligiannidis2023zuranolone",
+  "doi": "10.1176/appi.ajp.20220785",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Fields from PubMed, confirmed against Europe PMC, 8 December 2026. Abstract only held: read through the PubMed connector on Fable on 7 December 2026 by the check of pass G1.} }"
+ },
+ {
+  "file": "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07_bib_drafts.bib",
+  "line": 119,
+  "note_line": 129,
+  "key": "clayton2023zuranoloneb",
+  "doi": "10.1176/appi.ajp.20220459",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Fields from PubMed, confirmed against Europe PMC, 8 December 2026. Abstract only held: read through the PubMed connector on Fable on 7 December 2026 by the check of pass G1.} }  % Corrected on 8 December 2026 (Fable 5.2) after the recheck of the G1 record (its correction R-1): the note of % bourin2014lithium now states the work's review status, as CLAUDE.md asks of a work whose peer review cannot be % determined, and is brought into line with the note under the same key in % treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib (the two differ only in how they name the records' % questions). The key is in both drafts: append it once."
+ },
+ {
+  "file": "docs/records/2026-12/treatment_data_posted_item_results_2026-12-07_bib_drafts.bib",
+  "line": 137,
+  "note_line": 147,
+  "key": "bourin2014lithium",
+  "doi": "10.1186/s40345-014-0014-9",
+  "in_draft": false,
+  "lic": [],
+  "note": "{Fields from PubMed, confirmed against Europe PMC, 8 December 2026. Abstract only held: read through the PubMed connector on Fable on 8 December 2026 (the recheck of the G3 check); first read on 7 December 2026 by an Opus 5.5 check under the owner's waiver. Body also read at Europe PMC (PMC4224669) on 8 December 2026 for the correction after the G3 record's check. Not a MEDLINE record (PubMed search, 8 December 2026). PEER REVIEW NOT READ FROM THE JOURNAL: its own pages refused the reader (robots, 8 December 2026); DOAJ's record of the journal reads 'Single anonymous peer review'. Whether that settles it is with the owner (the G3 record's section 11, question 13; the G1 record's section 11, question 5); until then never cited alone.} }"
+ }
+]

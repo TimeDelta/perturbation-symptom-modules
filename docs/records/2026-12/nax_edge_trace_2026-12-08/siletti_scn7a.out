@@ -1,0 +1,5 @@
+row_attrs ['Accession', 'Gene', 'Valid']
+col_attrs ['Age_29.0', 'Age_42.0', 'Age_50.0', 'Age_60.0', 'Clusters', 'NCells', 'SampleID_10X145_1', 'SampleID_10X145_2', 'SampleID_10X145_3', 'SampleID_10X145_4', 'SampleID_10X145_5', 'SampleID_10X145_6', 'SampleID_10X145_7', 'SampleID_10X145_8', 'SampleID_10X146_2']
+matrix (59480, 461)
+SCN7A row index [847]
+clusters 461 nonzero 455 max 9.084471350133747

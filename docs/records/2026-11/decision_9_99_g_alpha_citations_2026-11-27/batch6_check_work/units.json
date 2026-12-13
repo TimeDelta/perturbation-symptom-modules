@@ -1,0 +1,1965 @@
+[
+ {
+  "unit": 1,
+  "receptor": "ADORA2B",
+  "pmid": "10496952",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "stably overexpressed (to >20,000 fmol/mg protein) in human embryonic kidney 293 cells (HEK-A(2B)) ... NECA or ... (IB-MECA) stimulate inositol trisphosphates and calcium accumulation in HEK-A(2B) or HEK-A(3) cells, respectively, but only the A(3) response is prevented by pertussis toxin. In human HMC-1 mast cells, A(2B)AR activation stimulates calcium mobilization and cAMP accumulation. We conclude that HEK-A(2B) cells and HMC-1 mast cells possess A(2B)AR glycoproteins that are coupled to both G(q/11) and G(s).",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   6
+  ],
+  "genes": [
+   "GNA15"
+  ],
+  "note": "Linden 1999. Gq/11 is the authors' conclusion from pertussis-toxin-insensitive IP3 and calcium in HEK cells overexpressing the receptor, and from calcium mobilization in HMC-1 cells; no G alpha is identified in the abstract. The heterologous density is the highest kind decision 9.109's caution names. Full text not open (no PMC copy, no DOI in the PubMed record).",
+  "held": "abstract",
+  "system": "both",
+  "species": "human (recombinant receptor in HEK 293; endogenous in the HMC-1 mast cell line)"
+ },
+ {
+  "unit": 2,
+  "receptor": "ADORA2B",
+  "pmid": "7560091",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "NECA, but not CGS21680, increases inositol phosphate formation and intracellular calcium mobilization through a cholera and pertussis toxin-insensitive mechanism. In conclusion, both A2a and A2b receptors are present in HMC-1 cells and are coupled to adenylate cyclase. In addition, A2b receptors are coupled to phospholipase C and evoke IL-8 release.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026); PMC page PMC185836 saved as batch6_pages/b2e89a4281c59f1e.html (scanned article: abstract and reference list only as text)",
+  "lines": [
+   11
+  ],
+  "genes": [
+   "GNAQ"
+  ],
+  "note": "Feoktistov & Biaggioni 1995. Inositol phosphates and calcium, insensitive to cholera and pertussis toxin; no G alpha named in the abstract. Endogenous receptor in a human tumour-derived mast cell line; the A2B identity rests on agonist and xanthine pharmacology.",
+  "held": "abstract",
+  "system": "native",
+  "species": "human (HMC-1 mast cell line, endogenous receptor)"
+ },
+ {
+  "unit": 3,
+  "receptor": "CHRM2",
+  "pmid": "7608168",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "We found that both the chick and human m2 mAChRs can couple to Gi alpha-1, Gi alpha-2, Gi alpha-3, and G(o)alpha ... Both the G(o)1 and G(o)2 forms of the G(o)alpha subunit were effective in reconstituting coupling of the m2 and m4 mAChRs to inhibit adenylyl cyclase activity.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   14,
+   16,
+   18,
+   30
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only. The paper is about inhibition of adenylyl cyclase through Gi and Go alpha subunits; nothing on phospholipase C or Gq/11. GtoPdb's secondary mechanism (Gs family, Gq/G11 family) cites 17065363 (Michal 2007) and 17392404 (Griffin 2007), neither in the table. Michal: \"intact Chinese hamster ovary (CHO) cells expressing human M(2) receptors\", Gs alpha siRNA abolished cAMP stimulation \"induced by 1 mM carbachol\" and \"Removal of the G(q),G(11), or both alpha subunits reduced this response by 78, 54, and 92%\"; Griffin: \"stimulation of phosphoinositide hydrolysis through G(alpha15) in HEK 293T cells\" and Gs \"in CHO cells treated with pertussis toxin\". Both heterologous; abstracts only.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human and chicken receptors"
+ },
+ {
+  "unit": 4,
+  "receptor": "CHRM2",
+  "pmid": "2841607",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "We show that the HM2 and HM3 mAChRs efficiently inhibit adenylyl cyclase activity but poorly activate PI hydrolysis. In contrast, the HM1 and HM4 mAChRs strongly activate PI hydrolysis, but do not inhibit adenylyl cyclase, and in fact can substantially elevate cAMP levels.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   19
+  ],
+  "genes": [
+   "GNA15"
+  ],
+  "note": "Peralta 1988. Effector only, and weak: HM2 \"poorly activate[s] PI hydrolysis\"; no G protein named and no toxin, so the abstract does not say that Gq/11 rather than a Gi/o beta-gamma route carries it. This is the only table citation with anything for a second family, and it is transfected-only. Full text (Nature) not open. GtoPdb's secondary mechanism (Gs family, Gq/G11 family) cites 17065363 (Michal 2007) and 17392404 (Griffin 2007), neither in the table. Michal: \"intact Chinese hamster ovary (CHO) cells expressing human M(2) receptors\", Gs alpha siRNA abolished cAMP stimulation \"induced by 1 mM carbachol\" and \"Removal of the G(q),G(11), or both alpha subunits reduced this response by 78, 54, and 92%\"; Griffin: \"stimulation of phosphoinositide hydrolysis through G(alpha15) in HEK 293T cells\" and Gs \"in CHO cells treated with pertussis toxin\". Both heterologous; abstracts only.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor \"expressed individually in a cell lacking endogenous mAChRs\" (cell line not named in the abstract)"
+ },
+ {
+  "unit": 5,
+  "receptor": "CHRM2",
+  "pmid": "7608168",
+  "family": "Gi/o",
+  "verdict": "supports",
+  "quotation": "We found that both the chick and human m2 mAChRs can couple to Gi alpha-1, Gi alpha-2, Gi alpha-3, and G(o)alpha ... Both the G(o)1 and G(o)2 forms of the G(o)alpha subunit were effective in reconstituting coupling of the m2 and m4 mAChRs to inhibit adenylyl cyclase activity.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   24
+  ],
+  "genes": [
+   "GNAI3"
+  ],
+  "note": "Migeon 1995. Reconstitution by co-expressed G alpha subunits: Gi alpha-1, -2, -3 and Go alpha named; GNAZ and the transducins not addressed.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human and chicken receptors (transfection with a CRE-luciferase reporter; cell line not named in the abstract)"
+ },
+ {
+  "unit": 6,
+  "receptor": "CHRM2",
+  "pmid": "7608168",
+  "family": "Gs",
+  "verdict": "does not support",
+  "quotation": "We found that both the chick and human m2 mAChRs can couple to Gi alpha-1, Gi alpha-2, Gi alpha-3, and G(o)alpha ... Both the G(o)1 and G(o)2 forms of the G(o)alpha subunit were effective in reconstituting coupling of the m2 and m4 mAChRs to inhibit adenylyl cyclase activity.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   26,
+   32
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "note": "Abstract only. Nothing on cyclase stimulation or Gs. GtoPdb's secondary mechanism (Gs family, Gq/G11 family) cites 17065363 (Michal 2007) and 17392404 (Griffin 2007), neither in the table. Michal: \"intact Chinese hamster ovary (CHO) cells expressing human M(2) receptors\", Gs alpha siRNA abolished cAMP stimulation \"induced by 1 mM carbachol\" and \"Removal of the G(q),G(11), or both alpha subunits reduced this response by 78, 54, and 92%\"; Griffin: \"stimulation of phosphoinositide hydrolysis through G(alpha15) in HEK 293T cells\" and Gs \"in CHO cells treated with pertussis toxin\". Both heterologous; abstracts only.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human and chicken receptors"
+ },
+ {
+  "unit": 7,
+  "receptor": "CHRM2",
+  "pmid": "2841607",
+  "family": "Gs",
+  "verdict": "does not support",
+  "quotation": "We show that the HM2 and HM3 mAChRs efficiently inhibit adenylyl cyclase activity but poorly activate PI hydrolysis. In contrast, the HM1 and HM4 mAChRs strongly activate PI hydrolysis, but do not inhibit adenylyl cyclase, and in fact can substantially elevate cAMP levels.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   27,
+   33
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "note": "TRAP: the cAMP elevation in this abstract is about HM1 and HM4, not HM2 (\"the HM1 and HM4 mAChRs ... can substantially elevate cAMP levels\"); for HM2 it reports only cyclase inhibition and weak PI hydrolysis. GtoPdb's secondary mechanism (Gs family, Gq/G11 family) cites 17065363 (Michal 2007) and 17392404 (Griffin 2007), neither in the table. Michal: \"intact Chinese hamster ovary (CHO) cells expressing human M(2) receptors\", Gs alpha siRNA abolished cAMP stimulation \"induced by 1 mM carbachol\" and \"Removal of the G(q),G(11), or both alpha subunits reduced this response by 78, 54, and 92%\"; Griffin: \"stimulation of phosphoinositide hydrolysis through G(alpha15) in HEK 293T cells\" and Gs \"in CHO cells treated with pertussis toxin\". Both heterologous; abstracts only.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor in a transfected cell line"
+ },
+ {
+  "unit": 8,
+  "receptor": "CHRM2",
+  "pmid": "7608168",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "We found that both the chick and human m2 mAChRs can couple to Gi alpha-1, Gi alpha-2, Gi alpha-3, and G(o)alpha ... Both the G(o)1 and G(o)2 forms of the G(o)alpha subunit were effective in reconstituting coupling of the m2 and m4 mAChRs to inhibit adenylyl cyclase activity.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   34
+  ],
+  "genes": [
+   "GNAT1"
+  ],
+  "note": "Migeon 1995. Reconstitution by co-expressed G alpha subunits: Gi alpha-1, -2, -3 and Go alpha named; GNAZ and the transducins not addressed.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human and chicken receptors (transfection with a CRE-luciferase reporter; cell line not named in the abstract)"
+ },
+ {
+  "unit": 9,
+  "receptor": "CHRM2",
+  "pmid": "2841607",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "We show that the HM2 and HM3 mAChRs efficiently inhibit adenylyl cyclase activity but poorly activate PI hydrolysis. In contrast, the HM1 and HM4 mAChRs strongly activate PI hydrolysis, but do not inhibit adenylyl cyclase, and in fact can substantially elevate cAMP levels.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   39
+  ],
+  "genes": [
+   "GNAT3"
+  ],
+  "note": "Peralta 1988. Effector only: cyclase inhibition; no G protein named, no toxin.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor \"expressed individually in a cell lacking endogenous mAChRs\" (cell line not named in the abstract)"
+ },
+ {
+  "unit": 10,
+  "receptor": "CRHR2",
+  "pmid": "9326293",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "EC50 values of 39.7 and 1.1 nM were found for sauvagine and for human/rat CRF or xenopus CRF, respectively, when the cyclic AMP production in HEK 293 cells stably transfected with xCRF-R1 was determined.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   42,
+   51,
+   60,
+   78
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only. Nothing on phospholipase C, inositol phosphates, calcium or Gq/11. GtoPdb's Gq/G11 mechanism for CRF2 cites one paper, 15450949 (Dautzenberg 2004), which is not in the table, with the curators' comment \"So far only conclusively shown for recombinant expression systems\"; its abstract: \"In SK-N-MC cells, neither CRF receptor stimulated calcium mobilization ... In contrast, intracellular calcium was strongly mobilized by agonist stimulation of hCRF1 and hCRF2(a) receptors in HEK293 cells\", both lines being stably transfected and \"highly expressed\", and no G alpha identified.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "Xenopus laevis receptors in HEK 293 cells"
+ },
+ {
+  "unit": 11,
+  "receptor": "CRHR2",
+  "pmid": "7846062",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "When expressed in mouse Ltk- cells, this receptor stimulates cAMP production in response to CRF and known CRF-like agonists.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026); PMC page PMC42715 saved as batch6_pages/b0771ca4bb932180.html (scanned article: abstract and reference list only as text)",
+  "lines": [
+   43,
+   52,
+   61,
+   79
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only. Nothing on phospholipase C, inositol phosphates, calcium or Gq/11. GtoPdb's Gq/G11 mechanism for CRF2 cites one paper, 15450949 (Dautzenberg 2004), which is not in the table, with the curators' comment \"So far only conclusively shown for recombinant expression systems\"; its abstract: \"In SK-N-MC cells, neither CRF receptor stimulated calcium mobilization ... In contrast, intracellular calcium was strongly mobilized by agonist stimulation of hCRF1 and hCRF2(a) receptors in HEK293 cells\", both lines being stably transfected and \"highly expressed\", and no G alpha identified.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat receptor in mouse Ltk- cells"
+ },
+ {
+  "unit": 12,
+  "receptor": "CRHR2",
+  "pmid": "7755719",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "These effects are elicited by binding to specific high-affinity receptors, which are coupled to guanine nucleotide stimulatory factor (Gs)-response pathways.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026); PMC page PMC42647 saved as batch6_pages/5db0bd7301ab5619.html (scanned article: abstract and reference list only as text)",
+  "lines": [
+   44,
+   53,
+   62,
+   80
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only. Nothing on phospholipase C, inositol phosphates, calcium or Gq/11. GtoPdb's Gq/G11 mechanism for CRF2 cites one paper, 15450949 (Dautzenberg 2004), which is not in the table, with the curators' comment \"So far only conclusively shown for recombinant expression systems\"; its abstract: \"In SK-N-MC cells, neither CRF receptor stimulated calcium mobilization ... In contrast, intracellular calcium was strongly mobilized by agonist stimulation of hCRF1 and hCRF2(a) receptors in HEK293 cells\", both lines being stably transfected and \"highly expressed\", and no G alpha identified.",
+  "held": "abstract",
+  "system": "not stated",
+  "species": "mouse receptor"
+ },
+ {
+  "unit": 13,
+  "receptor": "CRHR2",
+  "pmid": "11416224",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Comparisons of the binding affinities and potencies for stimulating cAMP accumulation in cells stably expressing the human CRF-R1, rat CRF-R2alpha, and mouse CRF-R2beta are shown in Table 1 ... Ucn II and Ucn III are able to activate endogenous CRF-R2beta at sub- or low nanomolar concentrations of ligand (Fig. 2A).",
+  "where_read": "PMC page PMC34709 read with experiments/read_public_page.py, saved batch6_pages/50afe6f6cd06ebb3.html (Results; cAMP Assay in Methods)",
+  "lines": [
+   45,
+   54,
+   63,
+   81
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Full text searched for phospholipase, inositol, calcium and Gq: no occurrence. The paper measures cAMP only. GtoPdb's Gq/G11 mechanism for CRF2 cites one paper, 15450949 (Dautzenberg 2004), which is not in the table, with the curators' comment \"So far only conclusively shown for recombinant expression systems\"; its abstract: \"In SK-N-MC cells, neither CRF receptor stimulated calcium mobilization ... In contrast, intracellular calcium was strongly mobilized by agonist stimulation of hCRF1 and hCRF2(a) receptors in HEK293 cells\", both lines being stably transfected and \"highly expressed\", and no G alpha identified.",
+  "held": "full text",
+  "system": "both",
+  "species": "rat and mouse receptors in CHO cells; endogenous CRF-R2beta in rat A7r5 aortic smooth muscle cells"
+ },
+ {
+  "unit": 14,
+  "receptor": "CRHR2",
+  "pmid": "7565810",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Functional studies using CRH-R2-transfected cells indicate that CRH and the CRH-related amphibian peptide, sauvagine, bind with high affinity to CRH-R2 and stimulate intracellular accumulation of cAMP.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   46,
+   55,
+   64,
+   82
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only. Nothing on phospholipase C, inositol phosphates, calcium or Gq/11. GtoPdb's Gq/G11 mechanism for CRF2 cites one paper, 15450949 (Dautzenberg 2004), which is not in the table, with the curators' comment \"So far only conclusively shown for recombinant expression systems\"; its abstract: \"In SK-N-MC cells, neither CRF receptor stimulated calcium mobilization ... In contrast, intracellular calcium was strongly mobilized by agonist stimulation of hCRF1 and hCRF2(a) receptors in HEK293 cells\", both lines being stably transfected and \"highly expressed\", and no G alpha identified.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "mouse receptor in transfected cells"
+ },
+ {
+  "unit": 15,
+  "receptor": "CRHR2",
+  "pmid": "8536644",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Cells transfected with the full-length human CRF2 receptor cDNA responded to rat/human CRF and sauvagine by increasing the intracellular cAMP level, with EC50 values of approximately 20 and 1 nM, respectively.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   47,
+   56,
+   65,
+   83
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only. Nothing on phospholipase C, inositol phosphates, calcium or Gq/11. GtoPdb's Gq/G11 mechanism for CRF2 cites one paper, 15450949 (Dautzenberg 2004), which is not in the table, with the curators' comment \"So far only conclusively shown for recombinant expression systems\"; its abstract: \"In SK-N-MC cells, neither CRF receptor stimulated calcium mobilization ... In contrast, intracellular calcium was strongly mobilized by agonist stimulation of hCRF1 and hCRF2(a) receptors in HEK293 cells\", both lines being stably transfected and \"highly expressed\", and no G alpha identified.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor in transfected cells"
+ },
+ {
+  "unit": 16,
+  "receptor": "CRHR2",
+  "pmid": "9199241",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Its functional response to human urocortin was demonstrated after stable expression in HEK-293 cells.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   48,
+   57,
+   66,
+   84
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only; it names no second messenger at all. GtoPdb's Gq/G11 mechanism for CRF2 cites one paper, 15450949 (Dautzenberg 2004), which is not in the table, with the curators' comment \"So far only conclusively shown for recombinant expression systems\"; its abstract: \"In SK-N-MC cells, neither CRF receptor stimulated calcium mobilization ... In contrast, intracellular calcium was strongly mobilized by agonist stimulation of hCRF1 and hCRF2(a) receptors in HEK293 cells\", both lines being stably transfected and \"highly expressed\", and no G alpha identified.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human CRF2beta in HEK-293 cells"
+ },
+ {
+  "unit": 17,
+  "receptor": "CRHR2",
+  "pmid": "9717834",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "When expressed in 293-EBNA (Epstein-Barr nuclear antigen) cells, the CRF2gamma receptor responds in a dose-dependent manner to CRF and related peptides",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   49,
+   58,
+   67,
+   85
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only; it names no second messenger at all. GtoPdb's Gq/G11 mechanism for CRF2 cites one paper, 15450949 (Dautzenberg 2004), which is not in the table, with the curators' comment \"So far only conclusively shown for recombinant expression systems\"; its abstract: \"In SK-N-MC cells, neither CRF receptor stimulated calcium mobilization ... In contrast, intracellular calcium was strongly mobilized by agonist stimulation of hCRF1 and hCRF2(a) receptors in HEK293 cells\", both lines being stably transfected and \"highly expressed\", and no G alpha identified.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human CRF2gamma in 293-EBNA cells"
+ },
+ {
+  "unit": 18,
+  "receptor": "CRHR2",
+  "pmid": "10336722",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "EC50 values were substantially lower for urocortin-and sauvagine-stimulated than for h/rCRF-and oCRF-stimulated cyclic AMP accumulation in HEK293 cells stably transfected with tCRF-R2alpha or tCRF-R2beta cDNAs.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   50,
+   59,
+   68,
+   86
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only. Nothing on phospholipase C, inositol phosphates, calcium or Gq/11. GtoPdb's Gq/G11 mechanism for CRF2 cites one paper, 15450949 (Dautzenberg 2004), which is not in the table, with the curators' comment \"So far only conclusively shown for recombinant expression systems\"; its abstract: \"In SK-N-MC cells, neither CRF receptor stimulated calcium mobilization ... In contrast, intracellular calcium was strongly mobilized by agonist stimulation of hCRF1 and hCRF2(a) receptors in HEK293 cells\", both lines being stably transfected and \"highly expressed\", and no G alpha identified.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "tree shrew (Tupaia belangeri) receptors in HEK293 cells"
+ },
+ {
+  "unit": 19,
+  "receptor": "CRHR2",
+  "pmid": "9326293",
+  "family": "Gs",
+  "verdict": "does not support",
+  "quotation": "EC50 values of 39.7 and 1.1 nM were found for sauvagine and for human/rat CRF or xenopus CRF, respectively, when the cyclic AMP production in HEK 293 cells stably transfected with xCRF-R1 was determined.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   69,
+   87
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "note": "Dautzenberg 1997. Abstract only. The receptors are Xenopus, and the abstract's cAMP assay is on the type 1 receptor (xCRF-R1); for xCRF-R2 it reports binding only. Whether the full text shows cAMP for xCRF-R2 is not known (not open).",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "Xenopus laevis receptors in HEK 293 cells"
+ },
+ {
+  "unit": 20,
+  "receptor": "CRHR2",
+  "pmid": "11416224",
+  "family": "Gs",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Comparisons of the binding affinities and potencies for stimulating cAMP accumulation in cells stably expressing the human CRF-R1, rat CRF-R2alpha, and mouse CRF-R2beta are shown in Table 1 ... Ucn II and Ucn III are able to activate endogenous CRF-R2beta at sub- or low nanomolar concentrations of ligand (Fig. 2A).",
+  "where_read": "PMC page PMC34709 read with experiments/read_public_page.py, saved batch6_pages/50afe6f6cd06ebb3.html (Results; cAMP Assay in Methods)",
+  "lines": [
+   72
+  ],
+  "genes": [
+   "GNAL"
+  ],
+  "note": "Lewis 2001. Effector only: cAMP accumulation; no G protein named.",
+  "held": "full text",
+  "system": "both",
+  "species": "rat and mouse receptors in CHO cells; endogenous CRF-R2beta in rat A7r5 aortic smooth muscle cells"
+ },
+ {
+  "unit": 21,
+  "receptor": "CRHR2",
+  "pmid": "10336722",
+  "family": "Gs",
+  "verdict": "supports the family but not the gene",
+  "quotation": "EC50 values were substantially lower for urocortin-and sauvagine-stimulated than for h/rCRF-and oCRF-stimulated cyclic AMP accumulation in HEK293 cells stably transfected with tCRF-R2alpha or tCRF-R2beta cDNAs.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   77
+  ],
+  "genes": [
+   "GNAL"
+  ],
+  "note": "Palchaudhuri 1999. Effector only; not the human receptor.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "tree shrew (Tupaia belangeri) receptors in HEK293 cells"
+ },
+ {
+  "unit": 22,
+  "receptor": "CRHR2",
+  "pmid": "8536644",
+  "family": "Gs",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Cells transfected with the full-length human CRF2 receptor cDNA responded to rat/human CRF and sauvagine by increasing the intracellular cAMP level, with EC50 values of approximately 20 and 1 nM, respectively.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   92
+  ],
+  "genes": [
+   "GNAS"
+  ],
+  "note": "Liaw 1996. Effector only.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor in transfected cells"
+ },
+ {
+  "unit": 23,
+  "receptor": "FFAR2",
+  "pmid": "12684041",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Upon ligand stimulation, the receptor mobilized intracellular calcium in both a recombinant system as well as in human granulocytes.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   97,
+   100,
+   103,
+   118
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Nilsson 2003. Abstract only. A calcium rise alone, with no toxin, no inositol phosphates and no G protein named; by the convention above it does not identify a family.",
+  "held": "abstract",
+  "system": "both",
+  "species": "human and mouse receptors (recombinant); human granulocytes"
+ },
+ {
+  "unit": 24,
+  "receptor": "FFAR2",
+  "pmid": "12711604",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "PTX abolished the response of GPR41 but not of GPR43 (Fig. 4, C and D). This suggested a unique G i/o coupling for GPR41 and a dual coupling through the G i/o and G q families for GPR43 ... transient expression of GPR43 in COS-7 cells led to the accumulation of inositol phosphate products in a PTX-independent mechanism ... [neutrophils] This calcium-mobilizing effect was not sensitive to PTX",
+  "where_read": "Consensus connector full text (chars 0-39,780 of 49,919; saved batch6_pages/consensus_lepoul2003_brown2003.txt; read by targeted search, the remainder not fetched), Results \"Intracellular Coupling of GPR41 and GPR43\"; abstract through the PubMed connector",
+  "lines": [
+   98
+  ],
+  "genes": [
+   "GNA11"
+  ],
+  "note": "Le Poul 2003. Gq is inferred from pertussis-toxin-insensitive inositol phosphates (COS-7) and calcium (CHO-K1; native neutrophils); no G alpha identified.",
+  "held": "full text",
+  "system": "both",
+  "species": "human receptor in CHO-K1 and COS-7 cells; human neutrophils"
+ },
+ {
+  "unit": 25,
+  "receptor": "FFAR2",
+  "pmid": "12496283",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "hGPR43 could activate Gpa1p/G alpha chimeras containing the C termini of mammalian G alpha 12, G alpha 13, G alpha 14, G alpha i1, and G alpha i3 (Fig. 1 B) ... we introduced hGPR43 into HEK293T cells by cotransfection in combination with the G i/o family protein G alpha o1. Acetate provoked dose-dependent increases in [35S]GTPgammaS binding in membranes prepared from these cells (Fig. 3). Acetate responses mediated by hGPR43 could also be detected in X. laevis oocytes upon coexpression with GIRK G protein-regulated potassium channels.",
+  "where_read": "Consensus connector full text (chars 0-39,558 of 46,419; saved batch6_pages/consensus_lepoul2003_brown2003.txt; read by targeted search, the remainder not fetched), Results",
+  "lines": [
+   105,
+   120
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAT1"
+  ],
+  "note": "Brown 2003. Every Gi/o observation is with the transducer supplied: yeast chimeras with the C-terminal five residues of G alpha i1 and i3, G alpha o1 co-transfected, GIRK co-injected. No native-tissue Gi/o observation. The same yeast panel also lit the G alpha 12 and 13 chimeras, a family the table has no FFAR2 row for.",
+  "held": "full text",
+  "system": "heterologous",
+  "species": "human receptor in yeast, HEK293T cells and Xenopus oocytes"
+ },
+ {
+  "unit": 26,
+  "receptor": "FFAR2",
+  "pmid": "12684041",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Upon ligand stimulation, the receptor mobilized intracellular calcium in both a recombinant system as well as in human granulocytes.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   106,
+   109,
+   112,
+   115,
+   121,
+   124,
+   127,
+   130
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "Abstract only. Nothing on cyclase inhibition, pertussis toxin or Gi/o.",
+  "held": "abstract",
+  "system": "both",
+  "species": "human and mouse receptors (recombinant); human granulocytes"
+ },
+ {
+  "unit": 27,
+  "receptor": "FFAR2",
+  "pmid": "12711604",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "investigated in CHO-K1 cells expressing the human receptors but devoid of aequorin or additional coupling proteins such as G alpha 16 (CHO/GPR43 and CHO/GPR41 cells). We first demonstrated that both receptors coupled negatively to adenylyl cyclase through a Pertussis toxin-sensitive G protein (G i/o class) ... A [35S]GTPgammaS binding assay was used alternatively ... PTX treatment inhibited the response to SCFAs for both receptors.",
+  "where_read": "Consensus connector full text (chars 0-39,780 of 49,919; saved batch6_pages/consensus_lepoul2003_brown2003.txt; read by targeted search, the remainder not fetched), Results \"Intracellular Coupling of GPR41 and GPR43\"; abstract through the PubMed connector",
+  "lines": [
+   113,
+   128
+  ],
+  "genes": [
+   "GNAI3",
+   "GNAT3"
+  ],
+  "note": "Le Poul 2003. Pertussis-toxin-sensitive cyclase inhibition, GTPgammaS binding and ERK1/2 in stably transfected CHO-K1 cells. In the part read, the one native observation (neutrophil calcium) is pertussis-toxin-insensitive, so it is not a native Gi/o observation.",
+  "held": "full text",
+  "system": "heterologous",
+  "species": "human receptor in CHO-K1 cells"
+ },
+ {
+  "unit": 28,
+  "receptor": "GALR2",
+  "pmid": "9578584",
+  "family": "Gq/11",
+  "verdict": "not about this receptor",
+  "quotation": "UV absorbance spectroscopy is the most common method for detecting nucleic acid structural transitions and obtaining thermodynamic parameters.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   133,
+   154,
+   161,
+   196
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "BROKEN REFERENCE. PMID 9578584 is Davis TM, McFail-Isom L, Keane E, Williams LD, \"Melting of a DNA hairpin without hyperchromism\", Biochemistry 37(19):6975-8 (1998), doi:10.1021/bi980047l - physical chemistry of an oligonucleotide, no receptor in it. GtoPdb's own reference 20476 for target 244 carries this PMID with these authors, so the error is GtoPdb's and GPCRdb and the table inherited it. The paper meant is almost certainly PMID 9578554, Wang S, Hashemi T, Fried S, Clemmons AL, Hawes BE, \"Differential intracellular signaling of the GalR1 and GalR2 galanin receptor subtypes\", Biochemistry 37(19):6711-7, doi:10.1021/bi9728405: same journal, same issue, one digit apart. Its abstract (CHO and COS-7 cells; nothing asserted from it for this row since it is not the table's citation): \"GalR2 is capable of stimulating signaling which is consistent with activation of Go, Gq/G11, and Gi\"; nothing on G12/13.",
+  "held": "abstract",
+  "system": "not stated",
+  "species": "not stated"
+ },
+ {
+  "unit": 29,
+  "receptor": "GALR2",
+  "pmid": "9427506",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Galanin increases intracellular inositol phosphate levels in HEK 293 cells expressing the rat GALR2 receptor via a pertussis toxin-insensitive G-protein.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   135
+  ],
+  "genes": [
+   "GNA11"
+  ],
+  "note": "Fathi 1997. Inferred from pertussis-toxin-insensitive inositol phosphates; no G alpha identified. Rat receptor.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat receptor in HEK 293 cells"
+ },
+ {
+  "unit": 30,
+  "receptor": "GALR2",
+  "pmid": "9880084",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "hGALR2, along with rGALR2, can be distinguished from the other cloned galanin receptors by ... a primary signaling mechanism involving phosphatidyl inositol hydrolysis and calcium mobilization.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   139,
+   146
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "note": "Abstract only. Nothing on G12/13 or Rho. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 9578584, 9685625 and 9281594 (Wang 1997, not in the table), and its comment calls the coupling \"somewhat controversial\".",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor (cloned and expressed; MeSH CHO Cells)"
+ },
+ {
+  "unit": 31,
+  "receptor": "GALR2",
+  "pmid": "9578584",
+  "family": "G12/13",
+  "verdict": "not about this receptor",
+  "quotation": "UV absorbance spectroscopy is the most common method for detecting nucleic acid structural transitions and obtaining thermodynamic parameters.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   140,
+   147
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "note": "BROKEN REFERENCE. PMID 9578584 is Davis TM, McFail-Isom L, Keane E, Williams LD, \"Melting of a DNA hairpin without hyperchromism\", Biochemistry 37(19):6975-8 (1998), doi:10.1021/bi980047l - physical chemistry of an oligonucleotide, no receptor in it. GtoPdb's own reference 20476 for target 244 carries this PMID with these authors, so the error is GtoPdb's and GPCRdb and the table inherited it. The paper meant is almost certainly PMID 9578554, Wang S, Hashemi T, Fried S, Clemmons AL, Hawes BE, \"Differential intracellular signaling of the GalR1 and GalR2 galanin receptor subtypes\", Biochemistry 37(19):6711-7, doi:10.1021/bi9728405: same journal, same issue, one digit apart. Its abstract (CHO and COS-7 cells; nothing asserted from it for this row since it is not the table's citation): \"GalR2 is capable of stimulating signaling which is consistent with activation of Go, Gq/G11, and Gi\"; nothing on G12/13.",
+  "held": "abstract",
+  "system": "not stated",
+  "species": "not stated"
+ },
+ {
+  "unit": 32,
+  "receptor": "GALR2",
+  "pmid": "9685625",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "In HEK-293 cells, human GALR2 couples both to Galphaq/11 to stimulate phospholipase C and increase intracellular calcium levels and to Galphai/o to inhibit forskolin-stimulated intracellular cAMP accumulation.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   141,
+   148
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "note": "Abstract only. Nothing on G12/13 or Rho. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 9578584, 9685625 and 9281594 (Wang 1997, not in the table), and its comment calls the coupling \"somewhat controversial\".",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor stably expressed in HEK-293 cells"
+ },
+ {
+  "unit": 33,
+  "receptor": "GALR2",
+  "pmid": "9427506",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "Galanin increases intracellular inositol phosphate levels in HEK 293 cells expressing the rat GALR2 receptor via a pertussis toxin-insensitive G-protein.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   142,
+   149
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "note": "Abstract only. Nothing on G12/13 or Rho. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 9578584, 9685625 and 9281594 (Wang 1997, not in the table), and its comment calls the coupling \"somewhat controversial\".",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat receptor in HEK 293 cells"
+ },
+ {
+  "unit": 34,
+  "receptor": "GALR2",
+  "pmid": "9832122",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "In binding studies utilizing membranes from COS-7 cells transfected with mouse GalR2 cDNA, the receptor displayed high affinity (K(D) = 0.47 nM) and saturable binding with 125I-galanin (Bmax = 670 fmol/mg). ... Receptor activation by galanin in COS-7 cells stimulated phosphoinositide metabolism, which was not reversed by pertussis toxin.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   143,
+   150
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "note": "Abstract only. Nothing on G12/13 or Rho. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 9578584, 9685625 and 9281594 (Wang 1997, not in the table), and its comment calls the coupling \"somewhat controversial\".",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "mouse receptor in COS-7 cells"
+ },
+ {
+  "unit": 35,
+  "receptor": "GALR2",
+  "pmid": "9305929",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "Activation of GALR2 receptors with porcine galanin and other galanin analogues increased inositol phospholipid turnover and intracellular calcium levels in stably transfected Chinese hamster ovary cells and generated calcium-activated chloride currents in Xenopus oocytes, suggesting that the rat GALR2 receptor is primarily coupled to the activation of phospholipase C.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   144,
+   151
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "note": "Abstract only. Nothing on G12/13 or Rho. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 9578584, 9685625 and 9281594 (Wang 1997, not in the table), and its comment calls the coupling \"somewhat controversial\".",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat receptor in CHO cells and Xenopus oocytes"
+ },
+ {
+  "unit": 36,
+  "receptor": "GALR2",
+  "pmid": "10980593",
+  "family": "G12/13",
+  "verdict": "supports the family but not the gene",
+  "quotation": "We identified the galanin receptor type 2 (GALR2) as the only galanin receptor expressed in H69 and H510 cells. Photoaffinity labeling of G proteins in H69 cell membranes revealed that GALR2 activates G proteins of three subfamilies: G(q), G(i), and G(12). In H69 cells, galanin-induced Ca2+ mobilization was pertussis toxin-insensitive. ... In H69 cells, galanin activated the monomeric GTPase RhoA and induced stress fiber formation in Swiss 3T3 cells expressing GALR2. Thus, we provide the first direct evidence that ... galanin, interacting with GALR2, simultaneously activates multiple classes of G proteins and signals through the G(q) phospholipase C/calcium sequence and a G(12)/Rho pathway.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   152
+  ],
+  "genes": [
+   "GNA13"
+  ],
+  "note": "Wittau 2000. The ONLY table citation for G12/13. Photoaffinity labelling and RhoA activation in H69 membranes and cells (endogenous receptor, human tumour line); stress fibres in transfected Swiss 3T3. The abstract says \"G(12)\" as a subfamily; which of G alpha 12 and 13 was labelled is not in the abstract. Full text (Oncogene) not open to the reader.",
+  "held": "abstract",
+  "system": "both",
+  "species": "human (endogenous receptor in H69 small cell lung cancer cells; transfected HEK293, COS-7 and Swiss 3T3 cells for the supporting assays)"
+ },
+ {
+  "unit": 37,
+  "receptor": "GALR2",
+  "pmid": "9305929",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Activation of GALR2 receptors with porcine galanin and other galanin analogues increased inositol phospholipid turnover and intracellular calcium levels in stably transfected Chinese hamster ovary cells and generated calcium-activated chloride currents in Xenopus oocytes, suggesting that the rat GALR2 receptor is primarily coupled to the activation of phospholipase C.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   158,
+   200
+  ],
+  "genes": [
+   "GNA14",
+   "GNAQ"
+  ],
+  "note": "Smith 1997. Effector only. Rat receptor.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat receptor in CHO cells and Xenopus oocytes"
+ },
+ {
+  "unit": 38,
+  "receptor": "GALR2",
+  "pmid": "9832122",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "In binding studies utilizing membranes from COS-7 cells transfected with mouse GalR2 cDNA, the receptor displayed high affinity (K(D) = 0.47 nM) and saturable binding with 125I-galanin (Bmax = 670 fmol/mg). ... Receptor activation by galanin in COS-7 cells stimulated phosphoinositide metabolism, which was not reversed by pertussis toxin.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   164
+  ],
+  "genes": [
+   "GNA15"
+  ],
+  "note": "Pang 1998. Inferred from pertussis-toxin-insensitive phosphoinositide metabolism. Mouse receptor.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "mouse receptor in COS-7 cells"
+ },
+ {
+  "unit": 39,
+  "receptor": "GALR2",
+  "pmid": "9880084",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "hGALR2, along with rGALR2, can be distinguished from the other cloned galanin receptors by ... a primary signaling mechanism involving phosphatidyl inositol hydrolysis and calcium mobilization.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   167,
+   174,
+   181,
+   188,
+   202,
+   209,
+   216,
+   223
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "Abstract only. Nothing on cyclase inhibition, pertussis-toxin-sensitive signalling or Gi/o. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 9578584, 9685625 and 9281594 (Wang 1997, not in the table), and its comment calls the coupling \"somewhat controversial\".",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor (cloned and expressed; MeSH CHO Cells)"
+ },
+ {
+  "unit": 40,
+  "receptor": "GALR2",
+  "pmid": "9578584",
+  "family": "Gi/o",
+  "verdict": "not about this receptor",
+  "quotation": "UV absorbance spectroscopy is the most common method for detecting nucleic acid structural transitions and obtaining thermodynamic parameters.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   168,
+   175,
+   182,
+   189,
+   203,
+   210,
+   217,
+   224
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "BROKEN REFERENCE. PMID 9578584 is Davis TM, McFail-Isom L, Keane E, Williams LD, \"Melting of a DNA hairpin without hyperchromism\", Biochemistry 37(19):6975-8 (1998), doi:10.1021/bi980047l - physical chemistry of an oligonucleotide, no receptor in it. GtoPdb's own reference 20476 for target 244 carries this PMID with these authors, so the error is GtoPdb's and GPCRdb and the table inherited it. The paper meant is almost certainly PMID 9578554, Wang S, Hashemi T, Fried S, Clemmons AL, Hawes BE, \"Differential intracellular signaling of the GalR1 and GalR2 galanin receptor subtypes\", Biochemistry 37(19):6711-7, doi:10.1021/bi9728405: same journal, same issue, one digit apart. Its abstract (CHO and COS-7 cells; nothing asserted from it for this row since it is not the table's citation): \"GalR2 is capable of stimulating signaling which is consistent with activation of Go, Gq/G11, and Gi\"; nothing on G12/13.",
+  "held": "abstract",
+  "system": "not stated",
+  "species": "not stated"
+ },
+ {
+  "unit": 41,
+  "receptor": "GALR2",
+  "pmid": "9427506",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Galanin increases intracellular inositol phosphate levels in HEK 293 cells expressing the rat GALR2 receptor via a pertussis toxin-insensitive G-protein.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   170,
+   177,
+   184,
+   191,
+   205,
+   212,
+   219,
+   226
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "Abstract only. Nothing on cyclase inhibition, pertussis-toxin-sensitive signalling or Gi/o. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 9578584, 9685625 and 9281594 (Wang 1997, not in the table), and its comment calls the coupling \"somewhat controversial\".",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat receptor in HEK 293 cells"
+ },
+ {
+  "unit": 42,
+  "receptor": "GALR2",
+  "pmid": "9832122",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Receptor activation by galanin in COS-7 cells stimulated phosphoinositide metabolism, which was not reversed by pertussis toxin.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   171,
+   178,
+   185,
+   192,
+   206,
+   213,
+   220,
+   227
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "Abstract only: nothing on cyclase inhibition. GtoPdb's own comment lists this paper (its reference 20466) among the \"Several studies [that] demonstrate no alterations in forskolin-stimulated cAMP accumulation following galanin exposure\", i.e. as a negative for Gi/o. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 9578584, 9685625 and 9281594 (Wang 1997, not in the table), and its comment calls the coupling \"somewhat controversial\".",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "mouse receptor in COS-7 cells"
+ },
+ {
+  "unit": 43,
+  "receptor": "GALR2",
+  "pmid": "9305929",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "suggesting that the rat GALR2 receptor is primarily coupled to the activation of phospholipase C.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   172,
+   179,
+   186,
+   193,
+   207,
+   214,
+   221,
+   228
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "Abstract only: nothing on cyclase inhibition. GtoPdb's own comment lists this paper (its reference 14067) among the \"Several studies [that] demonstrate no alterations in forskolin-stimulated cAMP accumulation following galanin exposure\", i.e. as a negative for Gi/o. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 9578584, 9685625 and 9281594 (Wang 1997, not in the table), and its comment calls the coupling \"somewhat controversial\".",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat receptor in CHO cells and Xenopus oocytes"
+ },
+ {
+  "unit": 44,
+  "receptor": "GALR2",
+  "pmid": "9685625",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "In HEK-293 cells, human GALR2 couples both to Galphaq/11 to stimulate phospholipase C and increase intracellular calcium levels and to Galphai/o to inhibit forskolin-stimulated intracellular cAMP accumulation.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   176
+  ],
+  "genes": [
+   "GNAI2"
+  ],
+  "note": "Fathi 1998. Inhibition of forskolin-stimulated cAMP in a transfected line; the abstract names G alpha i/o without a toxin or a G alpha measurement. No native-tissue observation. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 9578584, 9685625 and 9281594 (Wang 1997, not in the table), and its comment calls the coupling \"somewhat controversial\".",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor stably expressed in HEK-293 cells"
+ },
+ {
+  "unit": 45,
+  "receptor": "GALR2",
+  "pmid": "10980593",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "We identified the galanin receptor type 2 (GALR2) as the only galanin receptor expressed in H69 and H510 cells. Photoaffinity labeling of G proteins in H69 cell membranes revealed that GALR2 activates G proteins of three subfamilies: G(q), G(i), and G(12). In H69 cells, galanin-induced Ca2+ mobilization was pertussis toxin-insensitive. ... In support of G(i) coupling, stimulation of GALR2 expressed in HEK293 cells inhibited isoproterenol-induced cAMP accumulation and raised cAMP levels in COS-7 cells when coexpressed with a chimeric G alpha(S)-G alpha(i) protein",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   194,
+   215
+  ],
+  "genes": [
+   "GNAO1",
+   "GNAT2"
+  ],
+  "note": "Wittau 2000. The only table citation with a Gi/o observation outside a transfected line: photoaffinity labelling in H69 membranes (a human tumour cell line, not normal tissue). The cAMP evidence is in transfected HEK293 and with a chimeric G alpha in COS-7.",
+  "held": "abstract",
+  "system": "both",
+  "species": "human (endogenous receptor in H69 small cell lung cancer cells; transfected HEK293, COS-7 and Swiss 3T3 cells for the supporting assays)"
+ },
+ {
+  "unit": 46,
+  "receptor": "GPR55",
+  "pmid": "17876302",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "We also tested GPR55-expressing HEK293s cells using FLIPR to determine whether there was evidence of a calcium signal that could be indicative of Gq coupling. No agonist-mediated calcium signalling was detected when compared to untransfected cells suggesting that Gq was not coupling to GPR55.",
+  "where_read": "PMC page PMC2095107 read with experiments/read_public_page.py, saved batch6_pages/f828c30d78fdba2c.html (Results, \"G-protein coupling\" paragraph; Discussion)",
+  "lines": [
+   230,
+   233,
+   234,
+   235
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "THE PAPER ARGUES AGAINST THE ROW. It is the only citation on GPR55's four Gq/11 rows. GtoPdb's own comment credits Gq and G12 to another paper (\"Examination of its signaling pathway in HEK293 cells transiently expressing GPR55 found the calcium increase to involve Gq, G12, RhoA ...\"), which is Lauckner et al. 2008, PMID 18263732 (GtoPdb reference 11667; the comment's tag reads 11668, which is a 2007 review), heterologous and not in the table.",
+  "held": "full text",
+  "system": "heterologous",
+  "species": "human receptor in HEK293s cells"
+ },
+ {
+  "unit": 47,
+  "receptor": "GPR55",
+  "pmid": "17876302",
+  "family": "G12/13",
+  "verdict": "supports the family but not the gene",
+  "quotation": "the G13 peptide dose dependently inhibited GTPgammaS binding suggesting that this peptide makes a specific interaction with GPR55 and prevents the receptor coupling to and activating G13 (Figure 6a) ... anti-Galpha13 prevented GTPgammaS binding in a dose-dependent manner ... GPR55 appears to be G13 coupled at least in the recombinant systems we have tested.",
+  "where_read": "PMC page PMC2095107 read with experiments/read_public_page.py, saved batch6_pages/f828c30d78fdba2c.html (Results, \"G-protein coupling\" paragraph; Discussion)",
+  "lines": [
+   231
+  ],
+  "genes": [
+   "GNA12"
+  ],
+  "note": "Ryberg 2007. G alpha 13 identified by C-terminal peptide and antibody block of GTPgammaS binding, and by G alpha 13 co-transfection augmenting the signal. G alpha 12 was not among the peptides or antibodies (G alpha 13, i1/2, i3 and s), so the GNA12 row has the family only.",
+  "held": "full text",
+  "system": "heterologous",
+  "species": "human receptor transiently (and stably) expressed in HEK293s cells"
+ },
+ {
+  "unit": 48,
+  "receptor": "HTR2A",
+  "pmid": "7651356",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Second messenger coupling of the 5-hydroxytryptamine (5-HT)2A receptor endogenous to cultured rat glomerular mesangial cells was studied. 5-HT induced an increase in total inositol phosphate levels ... insensitive to pertussis toxin ... Inhibition of cAMP accumulation in intact cells and of adenylyl cyclase activity in washed membranes was (> 50%) sensitive to pertussis toxin, implicating Gi alpha or Go alpha subunits in the inhibitory signal.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   239
+  ],
+  "genes": [
+   "GNA14"
+  ],
+  "note": "Garnovskaya 1995. Inferred from pertussis-toxin-insensitive inositol phosphates; no G alpha identified.",
+  "held": "abstract",
+  "system": "native",
+  "species": "rat (cultured glomerular mesangial cells, endogenous receptor)"
+ },
+ {
+  "unit": 49,
+  "receptor": "HTR2A",
+  "pmid": "11976386",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "These findings argue that 5-HT(2) receptors couple through G(alphaq) proteins to trigger a phospholipase Cbeta/inositol trisphosphate signaling cascade",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   242,
+   244,
+   246,
+   248,
+   252,
+   254,
+   256,
+   258
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "Abstract only. Nothing on Gi/o, pertussis toxin or cyclase. GtoPdb cites this paper for Gq/G11 only; its Gi/Go ref is 7651356 alone.",
+  "held": "abstract",
+  "system": "native",
+  "species": "rat (prefrontal pyramidal neurons)"
+ },
+ {
+  "unit": 50,
+  "receptor": "HTR2A",
+  "pmid": "7651356",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Second messenger coupling of the 5-hydroxytryptamine (5-HT)2A receptor endogenous to cultured rat glomerular mesangial cells was studied. 5-HT induced an increase in total inositol phosphate levels ... insensitive to pertussis toxin ... Inhibition of cAMP accumulation in intact cells and of adenylyl cyclase activity in washed membranes was (> 50%) sensitive to pertussis toxin, implicating Gi alpha or Go alpha subunits in the inhibitory signal.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   247,
+   255
+  ],
+  "genes": [
+   "GNAI3",
+   "GNAT2"
+  ],
+  "note": "Garnovskaya 1995. The only citation for the Gi/o rows. Endogenous receptor in cultured rat cells; pertussis-toxin sensitivity was partial (\">50%\"), the 2A identity rests on antagonists (ketanserin, ritanserin, spiperone), and the authors' own wording is \"can be permissive in its coupling\". Not the human receptor. Full text (Mol Pharmacol, no DOI in the PubMed record) not open.",
+  "held": "abstract",
+  "system": "native",
+  "species": "rat (cultured glomerular mesangial cells, endogenous receptor)"
+ },
+ {
+  "unit": 51,
+  "receptor": "NPY4R",
+  "pmid": "10640301",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "the natural peptides hPP, hPYY, and hNPY inhibited forskolin-stimulated cAMP production in clone 29 cells",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   261,
+   264,
+   267,
+   282
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only. Nothing on phospholipase C, calcium or Gq. GtoPdb cites this paper for Gi/Go only.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor in CHO cells"
+ },
+ {
+  "unit": 52,
+  "receptor": "NPY4R",
+  "pmid": "9210181",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Structure-activity profiles derived from 125I-PP binding assays and [cAMP] radioimmunoassays",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   262,
+   265,
+   268,
+   283
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only. A cAMP assay; nothing on phospholipase C, calcium or Gq. GtoPdb cites this paper for Gi/Go only.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat and human receptor clones"
+ },
+ {
+  "unit": 53,
+  "receptor": "NPY4R",
+  "pmid": "15308651",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "All Y receptors activated preferentially Gi2, but only Y2 and Y4 receptors activated Gq. ... Contraction induced by Y2 and Y4 agonists was not affected by 0 Ca2+, Ca2+ channel blockers, or pertussis toxin (PTx), but it was abolished by thapsigargin, U73122 ... The study demonstrates coexpression of Y1, Y2, and Y4 receptors on smooth muscle negatively coupled to adenylyl cyclase via Gi2. Coupling of Y2 and Y4 receptors to Gq determines their ability to induce IP3-dependent Ca2+ release and initiate contraction.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   266
+  ],
+  "genes": [
+   "GNA15"
+  ],
+  "note": "Misra 2004. The only citation for the Gq/11 rows (and GtoPdb's only one). Native smooth muscle, not human; \"activated Gq\" is stated but the abstract does not give the method or say which of G alpha q and 11, and the Y4 response is defined by the agonist pancreatic polypeptide and selective receptor protection in cells co-expressing three Y receptors. Full text (JPET) not open to the reader.",
+  "held": "abstract",
+  "system": "native",
+  "species": "rabbit (smooth muscle cells; MeSH Rabbits)"
+ },
+ {
+  "unit": 54,
+  "receptor": "NPY4R",
+  "pmid": "10640301",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "one class of binding site was identified ... with a K(d) value of 0. 26 nM and a B(max) value of 1.44 pmol/mg protein ... The inhibitory effect of hPP was abolished when cells were incubated with pertussis toxin, indicating a pertussis toxin-sensitive G(i) protein-mediated event.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   273,
+   285
+  ],
+  "genes": [
+   "GNAI2",
+   "GNAT1"
+  ],
+  "note": "Voisin 2000. Pertussis-toxin-sensitive cyclase inhibition; no G alpha identified.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor in CHO cells"
+ },
+ {
+  "unit": 55,
+  "receptor": "NPY4R",
+  "pmid": "15308651",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "All Y receptors activated preferentially Gi2, but only Y2 and Y4 receptors activated Gq. ... Contraction induced by Y2 and Y4 agonists was not affected by 0 Ca2+, Ca2+ channel blockers, or pertussis toxin (PTx), but it was abolished by thapsigargin, U73122 ... The study demonstrates coexpression of Y1, Y2, and Y4 receptors on smooth muscle negatively coupled to adenylyl cyclase via Gi2. Coupling of Y2 and Y4 receptors to Gq determines their ability to induce IP3-dependent Ca2+ release and initiate contraction.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   278,
+   290
+  ],
+  "genes": [
+   "GNAO1",
+   "GNAT3"
+  ],
+  "note": "Misra 2004. Gi2 is named; the other Gi/o members are not addressed in the abstract. Y4 is addressed with pancreatic polypeptide in cells that co-express Y1, Y2 and Y4.",
+  "held": "abstract",
+  "system": "native",
+  "species": "rabbit (smooth muscle cells; MeSH Rabbits)"
+ },
+ {
+  "unit": 56,
+  "receptor": "NPY4R",
+  "pmid": "9210181",
+  "family": "Gi/o",
+  "verdict": "unread (the abstract reports \"[cAMP] radioimmunoassays\" without saying whether cAMP falls; full text not open)",
+  "quotation": "Structure-activity profiles derived from 125I-PP binding assays and [cAMP] radioimmunoassays reveal a selective receptor interaction with rat PP vs. neuropeptide Y (NPY) or peptide YY (PYY).",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   295
+  ],
+  "genes": [
+   "GNAZ"
+  ],
+  "note": "Walker 1997.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat and human receptor clones (expression system not named in the abstract)"
+ },
+ {
+  "unit": 57,
+  "receptor": "OPN4",
+  "pmid": "23554393",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Cells expressing human melanopsin also showed a small but reproducible decrease in luminescence in the first minute following light exposure ... suggesting that this pigment may be capable of interacting with a Gi family G-protein. ... pre-treatment with 100 ng ml-1 pertussis toxin for 18 h inhibited this light response in cells containing either melanopsin or rod opsin",
+  "where_read": "PMC page PMC3619500 read with experiments/read_public_page.py, saved batch6_pages/cd0d8985db8e5e8d.html (Results sections a-c; Discussion)",
+  "lines": [
+   300,
+   305
+  ],
+  "genes": [
+   "GNAI2",
+   "GNAT2"
+  ],
+  "note": "Bailes & Lucas 2013. A small pertussis-toxin-sensitive fall in forskolin-raised cAMP in transfected HEK293 cells; no G alpha identified. The authors' own weight: \"some ability to interact with Gi/o\" and \"as G-protein selectivity could be cell-type-dependent, it is safest simply to conclude that both Gq/11 than Gi/o are viable origins\". The row's role is primary in the table, but the paper ranks it below Gq/11; and it notes natively \"ipRGCs contain this pigment at very low density\". The transducin rows (GNAT1-3) get nothing specific here: the paper's Gt statement is about mouse melanopsin \"when purified in vitro [25]\", by citation.",
+  "held": "full text",
+  "system": "heterologous",
+  "species": "human melanopsin transiently expressed in HEK293 cells"
+ },
+ {
+  "unit": 58,
+  "receptor": "P2RY2",
+  "pmid": "17609252",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "The use of a specific pharmacological inhibitor (YM-254890), the depletion of G alpha(q/11) by siRNA, or the expression of a constitutively active G alpha(q/11) mutant (Q209L) show that activation of G alpha(q/11) is responsible for these ATP/UTP-induced effects.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   310,
+   312
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "note": "Abstract only. Nothing on G12/13 or Rho; GtoPdb cites this paper for Gq/G11 only. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 16186116 (Bagchi 2005) and 17452627 (Liao 2007), neither in the table; both are \"human P2Y(2)R expressed in 1321N1 astrocytoma cells\" (heterologous), reporting activation of Go and of G12 that requires the receptor's interaction with alpha v integrins; abstracts only (the PMC page for Liao 2007 answered with a check that the visitor is human).",
+  "held": "abstract",
+  "system": "native",
+  "species": "human keratinocytes (MeSH also lists a tumour cell line)"
+ },
+ {
+  "unit": 59,
+  "receptor": "P2RY2",
+  "pmid": "17291397",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "The activation of I(Cl.UTP) was sensitive to protein kinase C (PKC) inhibitor, phospholipase C (PLC) inhibitor, intracellular GDPbetaS (nonhydrolyzable GDP analogue) or anti-Gq/11 antibody. ... through Gq/11-coupled P2Y2 receptor-PLC-PKC signaling and ATP hydrolysis in mouse heart.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   311,
+   313
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "note": "Abstract only. Nothing on G12/13 or Rho; GtoPdb cites this paper for Gq/G11 only. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 16186116 (Bagchi 2005) and 17452627 (Liao 2007), neither in the table; both are \"human P2Y(2)R expressed in 1321N1 astrocytoma cells\" (heterologous), reporting activation of Go and of G12 that requires the receptor's interaction with alpha v integrins; abstracts only (the PMC page for Liao 2007 answered with a check that the visitor is human).",
+  "held": "abstract",
+  "system": "native",
+  "species": "mouse (ventricular myocytes)"
+ },
+ {
+  "unit": 60,
+  "receptor": "P2RY2",
+  "pmid": "17609252",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "The use of a specific pharmacological inhibitor (YM-254890), the depletion of G alpha(q/11) by siRNA, or the expression of a constitutively active G alpha(q/11) mutant (Q209L) show that activation of G alpha(q/11) is responsible for these ATP/UTP-induced effects.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   314
+  ],
+  "genes": [
+   "GNA14"
+  ],
+  "note": "Taboubi 2007. G alpha q/11 named as a pair and removed by siRNA; GNA14 and GNA15 not addressed.",
+  "held": "abstract",
+  "system": "native",
+  "species": "human keratinocytes (MeSH also lists a tumour cell line)"
+ },
+ {
+  "unit": 61,
+  "receptor": "P2RY2",
+  "pmid": "17609252",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "The use of a specific pharmacological inhibitor (YM-254890), the depletion of G alpha(q/11) by siRNA, or the expression of a constitutively active G alpha(q/11) mutant (Q209L) show that activation of G alpha(q/11) is responsible for these ATP/UTP-induced effects.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   318,
+   320,
+   322,
+   324,
+   328,
+   330,
+   332,
+   334
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "Abstract only. Nothing on Gi/o or pertussis toxin; GtoPdb cites this paper for Gq/G11 only. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 16186116 (Bagchi 2005) and 17452627 (Liao 2007), neither in the table; both are \"human P2Y(2)R expressed in 1321N1 astrocytoma cells\" (heterologous), reporting activation of Go and of G12 that requires the receptor's interaction with alpha v integrins; abstracts only (the PMC page for Liao 2007 answered with a check that the visitor is human).",
+  "held": "abstract",
+  "system": "native",
+  "species": "human keratinocytes (MeSH also lists a tumour cell line)"
+ },
+ {
+  "unit": 62,
+  "receptor": "P2RY2",
+  "pmid": "17291397",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "The activation of I(Cl.UTP) was sensitive to protein kinase C (PKC) inhibitor, phospholipase C (PLC) inhibitor, intracellular GDPbetaS (nonhydrolyzable GDP analogue) or anti-Gq/11 antibody. ... through Gq/11-coupled P2Y2 receptor-PLC-PKC signaling and ATP hydrolysis in mouse heart.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   319,
+   321,
+   323,
+   325,
+   329,
+   331,
+   333,
+   335
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "Abstract only. Nothing on Gi/o or pertussis toxin; GtoPdb cites this paper for Gq/G11 only. GtoPdb's secondary mechanism (Gi/Go family, G12/G13 family) cites 16186116 (Bagchi 2005) and 17452627 (Liao 2007), neither in the table; both are \"human P2Y(2)R expressed in 1321N1 astrocytoma cells\" (heterologous), reporting activation of Go and of G12 that requires the receptor's interaction with alpha v integrins; abstracts only (the PMC page for Liao 2007 answered with a check that the visitor is human).",
+  "held": "abstract",
+  "system": "native",
+  "species": "mouse (ventricular myocytes)"
+ },
+ {
+  "unit": 63,
+  "receptor": "P2RY2",
+  "pmid": "17291397",
+  "family": "Gq/11",
+  "verdict": "supports",
+  "quotation": "The activation of I(Cl.UTP) was sensitive to protein kinase C (PKC) inhibitor, phospholipase C (PLC) inhibitor, intracellular GDPbetaS (nonhydrolyzable GDP analogue) or anti-Gq/11 antibody. ... through Gq/11-coupled P2Y2 receptor-PLC-PKC signaling and ATP hydrolysis in mouse heart.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   327
+  ],
+  "genes": [
+   "GNAQ"
+  ],
+  "note": "Yamamoto 2007. Anti-Gq/11 antibody in the pipette; G alpha q/11 as a pair, GNA14 and GNA15 not addressed. The P2Y2 identity rests on agonist potency order and suramin, not on a knockout. Mouse.",
+  "held": "abstract",
+  "system": "native",
+  "species": "mouse (ventricular myocytes)"
+ },
+ {
+  "unit": 64,
+  "receptor": "PTGER3",
+  "pmid": "7981210",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "When stably expressed in CHO cell transfectants, all isoforms exhibited similar EP3-specific binding ... The EP3-selective agonist M&B 28767 both decreased the intracellular cAMP concentration ([cAMP]i) and increased the intracellular concentration of calcium ([Ca2+]i) ... Pertussis toxin treatment completely blocked the decrease in [cAMP]i, but not the increase in [Ca2+]i evoked by M&B 28767.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   336,
+   340,
+   344,
+   364
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "An 1994. The abstract reports a pertussis-toxin-insensitive calcium rise in transfected CHO cells and nothing else for a second transducer: no inositol phosphates, no G protein named. By the convention above a calcium rise alone does not identify a family, so the line reads \"does not support\"; a reader who accepts a toxin-insensitive calcium rise as Gq/11 evidence would read it as family-level, heterologous support. Full text (Biochemistry) not open. This is the only table citation with any second-pathway observation. GtoPdb's Gq/G11 mechanism for EP3 cites 7981210 (An 1994) and 19769944 (Yamaoka 2009, not in the table); Yamaoka: COS-7 cells, \"an EP3 agonist stimulated IP(3) formation and intracellular Ca(2+) mobilization, which was blocked by U73122, but not by pertussis toxin ... suggest that EP3 elicits adenylyl cyclase superactivation via G(q)/phospholipase C activation\" (abstract; heterologous).",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor isoforms in CHO cells"
+ },
+ {
+  "unit": 65,
+  "receptor": "PTGER3",
+  "pmid": "7532011",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Sulprostone stimulated high-affinity GTPase in HEL membranes in a pertussis toxin (PTX)-sensitive manner. ... PGE2, sulprostone, iloprost and cicaprost stimulated cholera toxin-catalysed ADP-ribosylation as well as labelling with GTP azidoanilide of membrane proteins comigrating with immunologically identified Gi protein alpha subunits. ... We suggest that in HEL cells (1) EP1 and EP3 receptor subtypes activate G1 [sic] proteins",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   337,
+   341,
+   345,
+   365
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only. The paper studies Gs and Gi; nothing on Gq/11 or phospholipase C. GtoPdb's Gq/G11 mechanism for EP3 cites 7981210 (An 1994) and 19769944 (Yamaoka 2009, not in the table); Yamaoka: COS-7 cells, \"an EP3 agonist stimulated IP(3) formation and intracellular Ca(2+) mobilization, which was blocked by U73122, but not by pertussis toxin ... suggest that EP3 elicits adenylyl cyclase superactivation via G(q)/phospholipase C activation\" (abstract; heterologous).",
+  "held": "abstract",
+  "system": "native",
+  "species": "human (HEL cell membranes)"
+ },
+ {
+  "unit": 66,
+  "receptor": "PTGER3",
+  "pmid": "10082673",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "the Gi-coupled mouse prostaglandin EP3 receptor ... The wild-type and EP3-D318N receptors but not EP3-D318L receptor associated with Gi in guanine nucleotide- and pertussis toxin-sensitive manners. On the other hand, the wild-type receptor but not two mutant receptors had the ability to stimulate GTPase activity and to inhibit the adenylate cyclase.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   338,
+   342,
+   346,
+   366
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "Abstract only. Nothing on Gq/11, phospholipase C or calcium. GtoPdb's Gq/G11 mechanism for EP3 cites 7981210 (An 1994) and 19769944 (Yamaoka 2009, not in the table); Yamaoka: COS-7 cells, \"an EP3 agonist stimulated IP(3) formation and intracellular Ca(2+) mobilization, which was blocked by U73122, but not by pertussis toxin ... suggest that EP3 elicits adenylyl cyclase superactivation via G(q)/phospholipase C activation\" (abstract; heterologous).",
+  "held": "abstract",
+  "system": "not stated",
+  "species": "mouse receptor"
+ },
+ {
+  "unit": 67,
+  "receptor": "PTGER3",
+  "pmid": "9013884",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "EP1R are coupled to Gq, EP2 and EP4R to Gs and EP3R to Gi.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   339,
+   343,
+   347,
+   367
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "note": "TRAP: the abstract's only \"Gq\" is about EP1 (\"EP1R are coupled to Gq\"). Its other second-transducer sentence, \"Different C-terminal splice variants of the bovine EP3R are coupled to different G-proteins\", is background about the bovine receptor and names no family. GtoPdb's Gq/G11 mechanism for EP3 cites 7981210 (An 1994) and 19769944 (Yamaoka 2009, not in the table); Yamaoka: COS-7 cells, \"an EP3 agonist stimulated IP(3) formation and intracellular Ca(2+) mobilization, which was blocked by U73122, but not by pertussis toxin ... suggest that EP3 elicits adenylyl cyclase superactivation via G(q)/phospholipase C activation\" (abstract; heterologous).",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat EP3beta receptor and hybrid"
+ },
+ {
+  "unit": 68,
+  "receptor": "PTGER3",
+  "pmid": "7981210",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "When stably expressed in CHO cell transfectants, all isoforms exhibited similar EP3-specific binding ... The EP3-selective agonist M&B 28767 both decreased the intracellular cAMP concentration ([cAMP]i) and increased the intracellular concentration of calcium ([Ca2+]i) ... Pertussis toxin treatment completely blocked the decrease in [cAMP]i, but not the increase in [Ca2+]i evoked by M&B 28767.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   352,
+   376
+  ],
+  "genes": [
+   "GNAI2",
+   "GNAT3"
+  ],
+  "note": "An 1994. Pertussis-toxin-sensitive fall in cAMP; no G alpha identified.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "human receptor isoforms in CHO cells"
+ },
+ {
+  "unit": 69,
+  "receptor": "PTGER3",
+  "pmid": "7532011",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Sulprostone stimulated high-affinity GTPase in HEL membranes in a pertussis toxin (PTX)-sensitive manner. ... PGE2, sulprostone, iloprost and cicaprost stimulated cholera toxin-catalysed ADP-ribosylation as well as labelling with GTP azidoanilide of membrane proteins comigrating with immunologically identified Gi protein alpha subunits. ... We suggest that in HEL cells (1) EP1 and EP3 receptor subtypes activate G1 [sic] proteins",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   357,
+   381
+  ],
+  "genes": [
+   "GNAI3",
+   "GNAZ"
+  ],
+  "note": "Schwaner 1995. Gi alpha subunits labelled, not resolved to a gene in the abstract. Sulprostone is an EP1 and EP3 agonist, so the paper's own conclusion is for \"EP1 and EP3\", not EP3 alone.",
+  "held": "abstract",
+  "system": "native",
+  "species": "human (HEL erythroleukaemia cell membranes, endogenous receptors)"
+ },
+ {
+  "unit": 70,
+  "receptor": "PTGER3",
+  "pmid": "10082673",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "the Gi-coupled mouse prostaglandin EP3 receptor ... The wild-type and EP3-D318N receptors but not EP3-D318L receptor associated with Gi in guanine nucleotide- and pertussis toxin-sensitive manners. On the other hand, the wild-type receptor but not two mutant receptors had the ability to stimulate GTPase activity and to inhibit the adenylate cyclase.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   362
+  ],
+  "genes": [
+   "GNAO1"
+  ],
+  "note": "Satoh 1999. A mutagenesis study; Gi association, GTPase and cyclase inhibition for the wild type.",
+  "held": "abstract",
+  "system": "not stated",
+  "species": "mouse receptor (expression system not named in the abstract)"
+ },
+ {
+  "unit": 71,
+  "receptor": "PTGER3",
+  "pmid": "9013884",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "In HepG2 cells stably transfected with the chimeric rEP3hEP4R cDNA PGE2 did not increase cAMP formation characteristic of Gs coupling but attenuated the forskolin-stimulated cAMP synthesis characteristic of Gi coupling. This effect was inhibited by pre-treatment of the cells with pertussis toxin. Thus, the hybrid receptor behaved both in binding and in functional coupling characteristics as the native rat EP(3beta)R.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   371
+  ],
+  "genes": [
+   "GNAT1"
+  ],
+  "note": "Neuschaefer-Rube 1997. The functional result in the abstract is for a hybrid receptor (rat EP3beta body, human EP4 C-terminus), said to behave as the rat EP3beta receptor. Not the human EP3 receptor.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat EP3beta receptor and a rat EP3 / human EP4 hybrid in HEK293 and HepG2 cells"
+ },
+ {
+  "unit": 72,
+  "receptor": "RXFP2",
+  "pmid": "15649866",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "INSL3 was found to exhibit characteristics of a partial agonist at the RXFP2 and chimeric RXFP1/2 receptors, with low maximal cAMP responses but high potency in coupling to this pathway.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   385,
+   391,
+   397,
+   409,
+   421,
+   427,
+   433,
+   439
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "Abstract only. Nothing on cyclase inhibition, pertussis toxin or Gi/o.",
+  "held": "abstract",
+  "system": "not stated",
+  "species": "not stated in the abstract"
+ },
+ {
+  "unit": 73,
+  "receptor": "RXFP2",
+  "pmid": "11809971",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "two orphan heterotrimeric guanine nucleotide binding protein (G protein)-coupled receptors, LGR7 and LGR8, are capable of mediating the action of relaxin through an adenosine 3',5'-monophosphate (cAMP)-dependent pathway",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   386,
+   392,
+   398,
+   410,
+   422,
+   428,
+   434,
+   440
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "Abstract only. Nothing on cyclase inhibition or Gi/o.",
+  "held": "abstract",
+  "system": "not stated",
+  "species": "not stated in the abstract"
+ },
+ {
+  "unit": 74,
+  "receptor": "RXFP2",
+  "pmid": "12114498",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "treatment with INSL3 stimulated cAMP production in cells expressing recombinant LGR8 but not LGR7 ... treatment of cultured gubernacular cells with INSL3 stimulated cAMP production and thymidine incorporation.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   388,
+   394,
+   400,
+   412,
+   424,
+   430,
+   436,
+   442
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "Abstract only. Nothing on cyclase inhibition or Gi/o.",
+  "held": "abstract",
+  "system": "both",
+  "species": "recombinant LGR8; cultured gubernacular cells"
+ },
+ {
+  "unit": 75,
+  "receptor": "RXFP2",
+  "pmid": "12506116",
+  "family": "Gi/o",
+  "verdict": "not about this receptor",
+  "quotation": "Here, we demonstrate that H3 relaxin activates LGR7 but not LGR8. ... chimeric receptors were generated to elucidate the mechanism of ligand activation of LGR7.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   389,
+   395,
+   401,
+   413,
+   425,
+   431,
+   437,
+   443
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "note": "Sudo 2003. The paper is about ligand activation of LGR7 (RXFP1); LGR8 (RXFP2) enters as the receptor H3 relaxin does not activate and as the donor of a transmembrane region in chimeras. The abstract reports no signalling of LGR8 itself.",
+  "held": "abstract",
+  "system": "not stated",
+  "species": "not stated"
+ },
+ {
+  "unit": 76,
+  "receptor": "RXFP2",
+  "pmid": "16569707",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "In HEK293T cells stably transfected with RXFP2, the cAMP response involved Galphas and was modulated by inhibition mediated by GalphaoB and release of inhibitory G-betagamma subunits. Thus, initially both RXFP1 and RXFP2 couple to Galphas and an inhibitory GalphaoB pathway. Differences in cAMP accumulation stem from the ability of RXFP1 to recruit coupling to Galphai3",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   390,
+   426
+  ],
+  "genes": [
+   "GNAI2",
+   "GNAT2"
+  ],
+  "note": "Halls 2006. G alpha oB named for RXFP2 (a GNAO1 product). TRAP for the GNAI3 row: the abstract's G alpha i3 is RXFP1's, given as the difference between the two receptors, and GtoPdb's comment says \"RXFP2 couples to Gs and GOB but unlike RXFP1 does not couple to Gi3\". The other Gi/o members are not addressed.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "receptor stably transfected in HEK293T cells"
+ },
+ {
+  "unit": 77,
+  "receptor": "RXFP2",
+  "pmid": "16569707",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "In HEK293T cells stably transfected with RXFP2, the cAMP response involved Galphas and was modulated by inhibition mediated by GalphaoB and release of inhibitory G-betagamma subunits. Thus, initially both RXFP1 and RXFP2 couple to Galphas and an inhibitory GalphaoB pathway. Differences in cAMP accumulation stem from the ability of RXFP1 to recruit coupling to Galphai3",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   396
+  ],
+  "genes": [
+   "GNAI3"
+  ],
+  "note": "Halls 2006. G alpha oB named for RXFP2 (a GNAO1 product). TRAP for the GNAI3 row: the abstract's G alpha i3 is RXFP1's, given as the difference between the two receptors, and GtoPdb's comment says \"RXFP2 couples to Gs and GOB but unlike RXFP1 does not couple to Gi3\". The other Gi/o members are not addressed.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "receptor stably transfected in HEK293T cells"
+ },
+ {
+  "unit": 78,
+  "receptor": "RXFP2",
+  "pmid": "11809971",
+  "family": "Gs",
+  "verdict": "supports the family but not the gene",
+  "quotation": "two orphan heterotrimeric guanine nucleotide binding protein (G protein)-coupled receptors, LGR7 and LGR8, are capable of mediating the action of relaxin through an adenosine 3',5'-monophosphate (cAMP)-dependent pathway",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   404
+  ],
+  "genes": [
+   "GNAL"
+  ],
+  "note": "Hsu 2002. Effector only: a cAMP-dependent pathway; no G protein named.",
+  "held": "abstract",
+  "system": "not stated",
+  "species": "not stated in the abstract"
+ },
+ {
+  "unit": 79,
+  "receptor": "RXFP2",
+  "pmid": "15123806",
+  "family": "Gs",
+  "verdict": "does not support",
+  "quotation": "INSL3, in turn, binds a G protein-coupled receptor, LGR8 (leucine-rich repeat-containing G protein-coupled receptor 8), expressed in germ cells to activate the inhibitory G protein, thus leading to decreases in cAMP production.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026); PMC page PMC409917 answered with a check that the visitor is human and the PubMed connector returned no full text",
+  "lines": [
+   405,
+   417
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "note": "Kawamura 2004. The paper reports a fall in cAMP through the inhibitory G protein, the opposite of a Gs response.",
+  "held": "abstract",
+  "system": "native",
+  "species": "mammalian germ cells (species not named in the abstract)"
+ },
+ {
+  "unit": 80,
+  "receptor": "RXFP2",
+  "pmid": "12506116",
+  "family": "Gs",
+  "verdict": "not about this receptor",
+  "quotation": "Here, we demonstrate that H3 relaxin activates LGR7 but not LGR8. ... chimeric receptors were generated to elucidate the mechanism of ligand activation of LGR7.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   407,
+   419
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "note": "Sudo 2003. The paper is about ligand activation of LGR7 (RXFP1); LGR8 (RXFP2) enters as the receptor H3 relaxin does not activate and as the donor of a transmembrane region in chimeras. The abstract reports no signalling of LGR8 itself.",
+  "held": "abstract",
+  "system": "not stated",
+  "species": "not stated"
+ },
+ {
+  "unit": 81,
+  "receptor": "RXFP2",
+  "pmid": "15649866",
+  "family": "Gs",
+  "verdict": "supports the family but not the gene",
+  "quotation": "INSL3 was found to exhibit characteristics of a partial agonist at the RXFP2 and chimeric RXFP1/2 receptors, with low maximal cAMP responses but high potency in coupling to this pathway.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   415
+  ],
+  "genes": [
+   "GNAS"
+  ],
+  "note": "Halls 2005. Effector only: cAMP accumulation; a binding-site study.",
+  "held": "abstract",
+  "system": "not stated",
+  "species": "not stated in the abstract (native and chimeric receptors, expressed)"
+ },
+ {
+  "unit": 82,
+  "receptor": "RXFP2",
+  "pmid": "15123806",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "INSL3, in turn, binds a G protein-coupled receptor, LGR8 (leucine-rich repeat-containing G protein-coupled receptor 8), expressed in germ cells to activate the inhibitory G protein, thus leading to decreases in cAMP production.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026); PMC page PMC409917 answered with a check that the visitor is human and the PubMed connector returned no full text",
+  "lines": [
+   441
+  ],
+  "genes": [
+   "GNAZ"
+  ],
+  "note": "Kawamura 2004. The only table citation with a native Gi/o observation. \"the inhibitory G protein\" is named as a class; how it was shown (toxin or otherwise) and which alpha subunit are not in the abstract.",
+  "held": "abstract",
+  "system": "native",
+  "species": "mammalian germ cells (oocytes and male germ cells; species not named in the abstract)"
+ },
+ {
+  "unit": 83,
+  "receptor": "S1PR5",
+  "pmid": "10799507",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "When HEK293T cells were co-transfected with Edg-8 and G protein DNAs, prepared membranes showed sphingosine 1- phosphate-dependent increases in [(35)S]guanosine 5'-(3-O-thio)triphosphate binding ... In a rat hepatoma Rh7777 cell line ... this lipid mediator inhibited forskolin-driven rises in cAMP by greater than 90% when the cells were transfected with Edg-8 DNA (IC(50) 0.7 nm). This response is blocked fully by prior treatment of cultures with pertussis toxin, thus implicating signaling through G(i/o)alpha proteins.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   444,
+   446
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "note": "Abstract only. Nothing on G12/13 or Rho; the abstract's conclusion is \"couples to G(i/o)alpha proteins\". Full text (JBC) not read: www.jbc.org is closed to the reader by its robots file (batch 4's log).",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat receptor in HEK293T and Rh7777 cells and Xenopus oocytes"
+ },
+ {
+  "unit": 84,
+  "receptor": "S1PR5",
+  "pmid": "10799507",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "When HEK293T cells were co-transfected with Edg-8 and G protein DNAs, prepared membranes showed sphingosine 1- phosphate-dependent increases in [(35)S]guanosine 5'-(3-O-thio)triphosphate binding ... In a rat hepatoma Rh7777 cell line ... this lipid mediator inhibited forskolin-driven rises in cAMP by greater than 90% when the cells were transfected with Edg-8 DNA (IC(50) 0.7 nm). This response is blocked fully by prior treatment of cultures with pertussis toxin, thus implicating signaling through G(i/o)alpha proteins.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   450,
+   460
+  ],
+  "genes": [
+   "GNAI2",
+   "GNAT3"
+  ],
+  "note": "Im 2000. Pertussis-toxin-sensitive cyclase inhibition; which G protein DNAs were co-transfected is not in the abstract. Rat receptor.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat receptor in HEK293T and Rh7777 cells and Xenopus oocytes"
+ },
+ {
+  "unit": 85,
+  "receptor": "S1PR5",
+  "pmid": "11069896",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "In Chinese hamster ovary cells heterologously expressing EDG-8 ... Treatment with pertussis toxin ... blocked S1P-mediated inhibition of cAMP accumulation ... A subunit selective [35S] guanosine 5'-3-O-(thio)triphosphate binding assay demonstrates that EDG-8 activated G(i/o) and G12 but not Gs and G(q/11) in response to S1P.",
+  "where_read": "PubMed abstract (PubMed connector, 27 Nov 2026)",
+  "lines": [
+   455
+  ],
+  "genes": [
+   "GNAO1"
+  ],
+  "note": "Malek 2001. Subunit-selective GTPgammaS assay and pertussis toxin; \"G(i/o)\" as a class in the abstract. Rat receptor.",
+  "held": "abstract",
+  "system": "heterologous",
+  "species": "rat receptor in CHO cells"
+ }
+]

@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from mechanistic_pathway_learning.evaluation.experiment_data import EVIDENCED_NEGATIVE_ARRAYS, load_experiment_data, restrict_to_perturbations
+from mechanistic_pathway_learning.evaluation.experiment_data import EVIDENCED_NEGATIVE_ARRAYS, gene_seed_of_perturbation_id, load_experiment_data, restrict_to_perturbations
 from mechanistic_pathway_learning.evidence.load_monogenic_phenotype_annotations import load_hpo_is_a_parents_from_obo
 from mechanistic_pathway_learning.evidence.phenopacket_store import (
     ABSENT_ANCESTOR_EXCLUSION,
@@ -337,6 +337,136 @@ def test_a_counts_as_negative_row_without_a_source_still_needs_a_positive(tmp_pa
     assert not data.evidenced_negative.any() and data.label_selection_summary["selection_rows_not_matching_a_positive"] == 1
 
 
+def test_gene_seed_of_perturbation_id_follows_the_assemblers_alleles():
+    assert gene_seed_of_perturbation_id("LITAF") == ("LITAF", -1.0, "LITAF")
+    assert gene_seed_of_perturbation_id("SETD2|gain_of_function") == ("SETD2", 1.0, "SETD2 (gain of function)")
+    assert gene_seed_of_perturbation_id("HTT|CAG_repeat_expansion") is None  # a neomorph: its curated targets, not its gene
+
+
+def test_a_perturbation_without_a_label_grade_positive_enters_with_its_evidenced_negatives_alone(tmp_path: Path):
+    """Decision 9.92, ruled by the owner on 7 December 2026 (option (b), "Yes. It is added with its negatives alone":
+    "D36 option b"), built on 9 December 2026. Until then the loader placed an evidenced negative only on a perturbation
+    with a positive of a label grade, so every perturbation named below was left out and its negatives were counted as
+    placed nowhere; this test fails there.
+
+    GENEB has a grade C record only, GENEE a record with no positive report, GENEC no record at all, and the allele
+    GENED|gain_of_function no record while its gene's loss of function has one. GENEZ is not a gene of the graph,
+    HTT|CAG_repeat_expansion a neomorph with no record, and pitavastatin a compound the evidence table does not hold,
+    which the admission rules alone put there: none of the three enters."""
+    graph_directory, evidence_directory = tmp_path / "graph", tmp_path / "evidence"
+    graph_directory.mkdir()
+    evidence_directory.mkdir()
+    genes = ["GENEA", "GENEB", "GENEC", "GENED", "GENEE", "HTT", "HMGCR"]
+    pd.DataFrame({"node_id": [f"GENE:{gene}" for gene in genes] + ["R1"], "node_type": ["gene"] * len(genes) + ["reaction"], "degree": [1] * len(genes) + [3],
+                  "gene_symbol": genes + [None], "in_metabolic_layer": [True, False, True, False, False, False, True, True]}).to_parquet(graph_directory / "nodes.parquet")
+    pd.DataFrame({"source_id": [f"GENE:{gene}" for gene in genes], "target_id": ["R1"] * len(genes), "relation_type": ["catalyzed_by"] * len(genes)}).to_parquet(graph_directory / "edges.parquet")
+    (graph_directory / "relation_types.json").write_text(json.dumps(["catalyzed_by"]))
+
+    def row(perturbation_id, perturbation_type, symptom, grade, cluster, node, positive_reports=1, sign=-1.0):
+        return {"perturbation_id": perturbation_id, "perturbation_type": perturbation_type, "perturbation_label": perturbation_id, "group_id": perturbation_id.split("|")[0],
+                "disease_cluster_id": cluster, "symptom": symptom, "relation": "induces", "grade": grade, "weight": 0.8, "in_metabolic_layer": True,
+                "label_frequency": 0.5, "source": "HPO-OMIM", "positive_report_count": positive_reports, "perturbation_nodes": json.dumps([[node, sign, 1.0]])}
+    pd.DataFrame([
+        row("GENEA", "gene", "anxiety", "A", "cluster:GENEA", "GENE:GENEA"),
+        row("GENEB", "gene", "insomnia", "C", "cluster:GENEA", "GENE:GENEB"),
+        row("GENEE", "gene", "fatigue", "A", "cluster:GENEE", "GENE:GENEE", positive_reports=0),
+        row("GENED", "gene", "anxiety", "A", "cluster:GENED_DISEASE", "GENE:GENED"),
+        row("CID100002250", "drug", "depressed_mood", "B", "CHEMBL1", "GENE:HMGCR"),
+    ]).to_parquet(evidence_directory / "evidence_records.parquet")
+    count_rows = [("GENEB", "GENEB", "depressed_mood", 4), ("GENEC", "GENEC", "anxiety", 3), ("GENED|gain_of_function", "GENED", "insomnia", 2),
+                  ("GENEE", "GENEE", "fatigue", 2), ("GENEZ", "GENEZ", "anxiety", 2), ("HTT|CAG_repeat_expansion", "HTT", "anxiety", 2)]
+    counts = tmp_path / "counts.parquet"
+    pd.DataFrame([{"perturbation_id": p, "gene": g, "symptom": s, INDIVIDUALS_OBSERVED_COLUMN: 0, INDIVIDUALS_ASSESSED_COLUMN: n, "individuals_absent_root_exclusion": n,
+                   "individuals_absent_study_complete": 0, "individuals_absent_ancestor_exclusion": 0, "individuals_narrow_exclusion_not_counted": 0,
+                   "individuals_observed_in_carved_out_descendant": 0, "individuals_exclusion_below_minimum_age": 0, "individuals_exclusion_age_unknown": 0,
+                   "studies": "PMID:1", "exclusion_rule": "root_or_study_complete"} for p, g, s, n in count_rows]).to_parquet(counts)
+    path, _, _ = build(tmp_path, evidence_directory, "negatives", "--mask-grades", "C", "--phenopacket-counts", str(counts), "--phenopacket-exclusions-as-negative",
+                       "--statin-trial-negatives-as-negative", "--statin-trial-negatives", str(statin_table(tmp_path / "statins.csv")), "--admit-class-extrapolation")
+    symptoms = ["anxiety", "depressed_mood", "fatigue", "insomnia"]
+    data = load_experiment_data(graph_directory, evidence_directory, label_selection=path, symptoms=symptoms, group_by="disease_cluster")
+    entered = ["GENEB", "GENEC", "GENED|gain_of_function", "GENEE"]
+    assert sorted(data.perturbation_ids) == sorted(["CID100002250", "GENEA", "GENED", *entered])
+    column = {symptom: index for index, symptom in enumerate(data.symptoms)}
+    for perturbation_id, symptom in (("GENEB", "depressed_mood"), ("GENEC", "anxiety"), ("GENED|gain_of_function", "insomnia"), ("GENEE", "fatigue")):
+        position = data.perturbation_ids.index(perturbation_id)
+        assert not data.outcomes[position].any()  # its evidenced negatives are its only labels
+        assert data.evidenced_negative[position].tolist() == [name == symptom for name in data.symptoms]
+        assert data.evidenced_negative_source[position, column[symptom]] == "Phenopacket-Store" and data.label_mask[position, column[symptom]]
+    geneb = data.perturbation_ids.index("GENEB")  # the grade C pair is masked, as on any perturbation; the rest are unlabelled
+    assert not data.label_mask[geneb, column["insomnia"]] and data.masked_for_soft_evidence[geneb, column["insomnia"]]
+    assert data.label_mask[geneb, column["anxiety"]] and not data.evidenced_negative[geneb, column["anxiety"]]
+    seeded = {perturbation_id: ([data.node_ids[node] for node in data.perturbation_seeds[position]], data.perturbation_signs[position].tolist(), data.group_ids[position],
+                                bool(data.in_metabolic_layer[position]), data.perturbation_labels[position])
+              for position, perturbation_id in enumerate(data.perturbation_ids)}
+    assert seeded["GENEB"][:3] == (["GENE:GENEB"], [-1.0], "cluster:GENEA")  # from its own grade C record, so it joins that record's cluster
+    assert seeded["GENEE"][:3] == (["GENE:GENEE"], [-1.0], "cluster:GENEE")  # from its record with no positive report
+    assert seeded["GENEC"] == (["GENE:GENEC"], [-1.0], "cluster:GENEC", True, "GENEC")  # no record: its gene node, a cluster of its own
+    assert seeded["GENED|gain_of_function"] == (["GENE:GENED"], [1.0], "cluster:GENED_DISEASE", False, "GENED (gain of function)")  # its gene's cluster
+    summary = data.label_selection_summary
+    assert summary["perturbations_entered_with_evidenced_negatives_alone"] == sorted(entered)
+    assert summary["of_them_seeded_from_a_graph_gene_node"] == ["GENEC", "GENED|gain_of_function"]
+    assert summary["perturbations_with_evidenced_negatives_not_entered"] == {
+        "compound_not_in_the_evidence_table": ["CID100132804"], "allele_without_a_record_not_seeded_here": ["HTT|CAG_repeat_expansion"], "gene_not_in_the_graph": ["GENEZ"]}
+    # GENEZ, the neomorph and pitavastatin's two rows (the statin table's rows for it, depressed mood and insomnia, entered by class
+    # extrapolation) are placed nowhere
+    assert summary["evidenced_negative_rows_whose_pair_is_not_in_the_table"] == 4
+    before = load_experiment_data(graph_directory, evidence_directory, label_selection=path, symptoms=symptoms, group_by="disease_cluster",
+                                  enter_with_evidenced_negatives_alone=False)
+    assert sorted(before.perturbation_ids) == ["CID100002250", "GENEA", "GENED"]
+    assert before.label_selection_summary["evidenced_negative_rows_whose_pair_is_not_in_the_table"] == 8
+    assert "perturbations_entered_with_evidenced_negatives_alone" not in before.label_selection_summary
+    in_the_layer = load_experiment_data(graph_directory, evidence_directory, label_selection=path, symptoms=symptoms, metabolic_layer_only=True)
+    assert "GENEC" in in_the_layer.perturbation_ids and "GENED|gain_of_function" not in in_the_layer.perturbation_ids
+
+
+def test_what_brings_a_perturbation_in_with_its_evidenced_negatives_alone_and_how_it_is_grouped(tmp_path: Path):
+    """The edges of decision 9.92's rule of 7 December 2026 that the test above does not reach. A compound the table
+    holds (the admission rules admitted it) with no positive of a label grade enters, seeded from its own row and held
+    out with the gene it targets under disease_cluster_and_targets. A gain-of-function allele with no row takes its
+    gene's leakage group under group_by "gene" (decision 9.54). A negative on a symptom that is not a column of the
+    load brings nothing in (GENEF would enter with no label at all), and neither does a counts_as_negative row that
+    names no source (GENEG: a never-above-placebo row acts on a positive only)."""
+    graph_directory, evidence_directory = tmp_path / "graph", tmp_path / "evidence"
+    graph_directory.mkdir()
+    evidence_directory.mkdir()
+    genes = ["GENEA", "GENEF", "GENEG", "HMGCR"]
+    pd.DataFrame({"node_id": [f"GENE:{gene}" for gene in genes] + ["R1"], "node_type": ["gene"] * len(genes) + ["reaction"], "degree": [1] * len(genes) + [3],
+                  "gene_symbol": genes + [None], "in_metabolic_layer": [False] * len(genes) + [True]}).to_parquet(graph_directory / "nodes.parquet")
+    pd.DataFrame({"source_id": [f"GENE:{gene}" for gene in genes], "target_id": ["R1"] * len(genes), "relation_type": ["catalyzed_by"] * len(genes)}).to_parquet(graph_directory / "edges.parquet")
+    (graph_directory / "relation_types.json").write_text(json.dumps(["catalyzed_by"]))
+
+    def row(perturbation_id, perturbation_type, symptom, grade, group, cluster, node):
+        return {"perturbation_id": perturbation_id, "perturbation_type": perturbation_type, "perturbation_label": perturbation_id, "group_id": group,
+                "disease_cluster_id": cluster, "symptom": symptom, "relation": "induces", "grade": grade, "weight": 0.8 if grade in ("A", "B") else 0.0,
+                "in_metabolic_layer": False, "label_frequency": 0.5, "source": "s", "positive_report_count": 1, "perturbation_nodes": json.dumps([[node, -1.0, 1.0]])}
+    pd.DataFrame([row("GENEA", "gene", "anxiety", "A", "GENEA", "cluster:GENEA", "GENE:GENEA"), row("HMGCR", "gene", "insomnia", "A", "HMGCR", "cluster:HMGCR", "GENE:HMGCR"),
+                  row("CID1", "drug", "fatigue", "E", "CHEMBL9", "CHEMBL9", "GENE:HMGCR")]).to_parquet(evidence_directory / "evidence_records.parquet")
+    selection = tmp_path / "selection.parquet"
+    pd.DataFrame([{"perturbation_id": p, "symptom": s, "perturbation_type": t, "label_frequency": float("nan"), "keep": keep, "reason": "x", "counts_as_negative": negative,
+                   "evidenced_negative_source": source} for p, s, t, keep, negative, source in (
+        ("GENEA", "anxiety", "gene", True, False, ""), ("HMGCR", "insomnia", "gene", True, False, ""),
+        ("CID1", "depressed_mood", "drug", False, True, "CTT-statin-placebo-trials-2026"),
+        ("GENEA|gain_of_function", "depressed_mood", "gene", False, True, "Phenopacket-Store"),
+        ("GENEF", "cognitive_impairment", "gene", False, True, "Phenopacket-Store"),
+        ("GENEG", "anxiety", "gene", False, True, ""))]).to_parquet(selection)
+    symptoms = ["anxiety", "depressed_mood", "fatigue", "insomnia"]
+    by_gene = load_experiment_data(graph_directory, evidence_directory, label_selection=selection, symptoms=symptoms, group_by="gene")
+    assert by_gene.perturbation_ids == ["CID1", "GENEA", "GENEA|gain_of_function", "HMGCR"]
+    group = dict(zip(by_gene.perturbation_ids, by_gene.group_ids))
+    assert group["GENEA|gain_of_function"] == group["GENEA"] == "GENEA"
+    summary = by_gene.label_selection_summary
+    assert summary["perturbations_entered_with_evidenced_negatives_alone"] == ["CID1", "GENEA|gain_of_function"]
+    assert summary["of_them_seeded_from_a_graph_gene_node"] == ["GENEA|gain_of_function"]
+    assert summary["perturbations_with_evidenced_negatives_not_entered"] == {}
+    assert summary["evidenced_negative_rows_whose_pair_is_not_in_the_table"] == 1  # GENEF; GENEG's row names no source
+    drug = by_gene.perturbation_ids.index("CID1")
+    assert [by_gene.node_ids[node] for node in by_gene.perturbation_seeds[drug]] == ["GENE:HMGCR"] and by_gene.perturbation_types[drug] == "drug"
+    assert not by_gene.outcomes[drug].any() and by_gene.evidenced_negative[drug].tolist() == [name == "depressed_mood" for name in by_gene.symptoms]
+    with_targets = load_experiment_data(graph_directory, evidence_directory, label_selection=selection, symptoms=symptoms, group_by="disease_cluster_and_targets")
+    group = dict(zip(with_targets.perturbation_ids, with_targets.group_ids))
+    assert group["CID1"] == group["HMGCR"] == "cluster:HMGCR" and group["GENEA|gain_of_function"] == group["GENEA"] == "cluster:GENEA"
+
+
 def test_the_curated_statin_table_and_the_minimum_ages_cover_what_they_must():
     table = pd.read_csv("configs/statin_trial_negatives.csv", dtype={"pmid": str})
     assert set(table.symptom) == {"cognitive_impairment", "depressed_mood", "insomnia"} and (table.pmid == "41655587").all()
@@ -372,3 +502,49 @@ def test_the_trial_arm_measurement_reads_the_cache_only_and_splits_absences_by_a
     check = result["development_label_check"]
     assert check["absence_pairs"] == {"pairs": 2, "label_positive": 1, "percent": 50.0}
     assert check["absence_pairs_not_systematically_assessed"] == {"pairs": 1, "label_positive": 1, "percent": 100.0}
+
+
+def test_the_rebuild_passes_the_ruled_flags_to_the_v5_selections_and_no_other():
+    """Decision 9.92 (a) to (c), ruled 4 December 2026, switch on the three Phenopacket flags under the narrow
+    exclusion rule, approve the minimum ages, and switch on the statin flag with class extrapolation; the ruled text
+    names no version of the tables. Passing them to the two v5 label selections of scripts/rebuild_data_layer.sh alone,
+    with counts the rebuild writes itself under that rule and those ages, is the rebuild's own choice since 6 December
+    2026, and the v3 and v4 selections take none of them; this test holds the script to the rulings and to that
+    choice. Until 6 December 2026 no selection of the rebuild took any, and nothing checked the rulings against the
+    script, which is the drift this guards (as tests/test_registration_matches_the_code.py guards the membrane-potential
+    build)."""
+    import re
+
+    script = (Path(__file__).resolve().parents[1] / "scripts" / "rebuild_data_layer.sh").read_text()
+    logical_lines = script.replace("\\\n", " ").splitlines()
+    variables = dict(re.findall(r'^\s*(\w+)="([^"]*)"\s*$', script, flags=re.MULTILINE))
+    expand = lambda line: re.sub(r"\$(\w+)", lambda match: variables.get(match.group(1), match.group(0)), line)
+    selection_indices = [index for index, line in enumerate(logical_lines)
+                         if re.search(r"python\s+experiments/build_label_selection\.py", line) and not line.lstrip().startswith("#")]
+    # bash reads a variable when the line runs, so every variable a v5 selection names (the one carrying (a)'s flags
+    # among them) must be assigned on an earlier line, or the selection runs with it empty; the expansion below reads
+    # every assignment in the file wherever it sits, so it would not see a variable assigned too late
+    for index in selection_indices:
+        if "evidence_full_v5" not in logical_lines[index]:
+            continue
+        for name in set(re.findall(r"\$\{?(\w+)", logical_lines[index])):
+            assigned = [earlier for earlier, line in enumerate(logical_lines)
+                        if re.match(rf"\s*(?:local\s+)?{name}=", line)]
+            assert assigned and min(assigned) < index, (name, logical_lines[index])
+    selections = [expand(logical_lines[index]) for index in selection_indices]
+    v5 = [line for line in selections if "evidence_full_v5" in line]
+    assert len(v5) == 2 and len(selections) > len(v5)
+    ruled = ("--phenopacket-exclusions-as-negative", "--phenopacket-frequency", "--statin-trial-negatives-as-negative", "--admit-class-extrapolation")
+    for line in v5:
+        assert all(flag in line.split() for flag in ruled), line
+        assert "--phenopacket-counts $processed/phenopacket_store_v5/phenopacket_pair_counts.parquet" in line, line
+    for line in selections:
+        if line not in v5:
+            assert not any(flag in line for flag in (*ruled, "--phenopacket-counts")), line
+    counts_steps = [line for line in logical_lines if re.search(r"python\s+experiments/build_phenopacket_counts\.py", line)
+                    and not line.lstrip().startswith("#")]
+    assert len(counts_steps) == 1
+    assert re.search(r"--exclusion-rule\s+root_or_study_complete\b", counts_steps[0])
+    assert re.search(r"--minimum-ages\s+configs/symptom_minimum_assessment_age\.csv\b", counts_steps[0])
+    assert re.search(r'--output-dir\s+"\$processed/phenopacket_store_v5"', counts_steps[0])
+    assert script.index("build_phenopacket_counts.py") < script.index("better_v2_full_v5.parquet")

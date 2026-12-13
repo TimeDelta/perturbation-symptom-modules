@@ -1,0 +1,15 @@
+missing: contrasts 2, ties 1, conflicting contrasts 0 (keys 0), informative 1, pairs 1, graph rank 1, informative with no silence-filled cell 1
+    ('bipolar_depression', 'mania') 1 ['nice_cg185']
+    contrast: aasm_hypersomnolence_2021 idiopathic_hypersomnia narcolepsy modafinil pitolisant 1.0
+    contrast: nice_cg185 bipolar_depression mania olanzapine quetiapine -1.0
+below_every_listed: contrasts 102, ties 1, conflicting contrasts 9 (keys 4), informative 92, pairs 8, graph rank 7, informative with no silence-filled cell 1
+    ('alzheimers_cognition', 'lewy_body_dementia_cognition') 2 ['nice_ng97']
+    ('bipolar_depression', 'mania') 57 ['canmat_isbd_2018', 'nice_cg185', 'vadod_bd_2023']
+    ('daytime_sleepiness_in_parkinsons_disease', 'parkinsons_disease_motor') 7 ['nice_ng71']
+    ('daytime_sleepiness_in_parkinsons_disease', 'psychosis_in_parkinsons_disease') 9 ['nice_ng71']
+    ('mood_disorder_with_suicide_risk', 'schizophrenia_with_suicide_risk') 1 ['vadod_suicide_2024']
+    ('parkinsons_disease_motor', 'psychosis_in_parkinsons_disease') 9 ['nice_ng71']
+    ('psychotic_depression', 'unipolar_depression') 1 ['nice_ng222']
+    ('ptsd', 'ptsd_nightmares') 6 ['vadod_ptsd_2023']
+missing: informative contrasts (T, C, ng97 set aside) 1; linear rank over R[p,t] 1
+below_every_listed: informative contrasts (T, C, ng97 set aside) 90; linear rank over R[p,t] 27

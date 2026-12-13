@@ -4,7 +4,9 @@
 # data/raw, data/processed and runs/ are not in git, so a new container starts with none of them. This is the chain
 # that was run on 10 October 2026 to get the confirmatory inputs back, with the commands the documents left out
 # (docs/data_layer_rebuild.md gives what each step reproduced and what it did not). Every step is skipped when its
-# output exists, so the script can be rerun after a stop. Run it from the repository root:
+# output exists, so the script can be rerun after a stop. The one exception, since 12 December 2026, is an output
+# that predates amendment item 37b's region rule, which step() below sets aside and builds again. Run it from the
+# repository root:
 #
 #   bash scripts/rebuild_data_layer.sh            # graphs, evidence tables, label selections, drug entry nodes, and the
 #                                                   # evidence sources that record absences (trial arms, FAERS, IMPC)
@@ -35,12 +37,17 @@
 # docs/generated/build_exclusions.md from whatever the stages have written so far: what was left out, how many, and why.
 # A stage stopped earlier (under set -e, a failed step) does not reach it.
 #
-# Since 27 November 2026 the raw fetch, the first shared step, stops every stage: the HPA release decision 9.155
-# pinned names 48 single-nucleus cluster types that CELL_CLASS_OF_CLUSTER_TYPE
-# (mechanistic_pathway_learning/graph/brain_expression_descriptors.py) does not map, so experiments/check_hpa_downloads.py
-# fails, scripts/fetch_raw_sources.sh exits 1 and, under set -e, the rebuild stops there, before the base graph, whose
-# hpa_cell_class_table would raise on the same file. It runs past that step once those cluster types have a cell class
-# (owed under 9.155 (1)).
+# From 27 November to 4 December 2026 the raw fetch, the first shared step, stopped every stage: the HPA release
+# decision 9.155 pinned names 48 single-nucleus cluster types that CELL_CLASS_OF_CLUSTER_TYPE
+# (mechanistic_pathway_learning/graph/brain_expression_descriptors.py) did not map, so experiments/check_hpa_downloads.py
+# failed, scripts/fetch_raw_sources.sh exited 1 and, under set -e, the rebuild stopped there, before the base graph.
+# Since 4 December 2026 each of the 48 types has a class or is ruled into none (9.155 (6) to (13)), so the check and the
+# base graph read the release. The brain classes are then 17 (graph/siletti_cluster_classes.brain_cell_class_table),
+# purkinje_neuron among them, which reads the atlas aggregate the raw fetch brings; the descriptors stage no longer
+# builds a dopaminergic class from the atlas (the class is HPA's own type, 9.155 (8)) and its cell-class weights add
+# the classes that stay atlas-derived, which since 12 December 2026 are put on HPA's scale by HPA's own normalisation
+# from HPA's per-cluster file, a build input the raw fetch brings (9.155 (15), ruled 7 December 2026); until then they
+# were scaled against the mean over the HPA brain classes.
 #
 # Library versions matter for the file hashes: the tables of data/releases/v0.4 were written by pandas 2.3.3 and
 # pyarrow 25.0.1, and with those two the rebuilt tables that have a recorded hash and no fitted column match it
@@ -55,7 +62,8 @@ log_directory="$processed/rebuild_logs"
 mkdir -p "$log_directory"
 
 # The preflight (experiments/check_rebuild_inputs.py): lists the step outputs that already exist and so will be
-# skipped, and refuses to start when one of them is older than a table that builds it. Both traps have cost a build:
+# skipped (and the graphs among them that predate item 37b's region rule, which step() sets aside and rebuilds), and
+# refuses to start when one of them is older than a table that builds it. Both traps have cost a build:
 # decision 9.106 records that an unasked build of 20 October 2026 wrote the directory names the real v5 will write, so
 # a rebuild on that disk keeps its graphs; and the derived BRENDA table feeds build_neuronal_graph_variant.py, so
 # regenerating it after a neuronal graph is built leaves that graph describing the old table while the skip rule keeps
@@ -71,6 +79,15 @@ step() {
   # step OUTPUT_PATH DESCRIPTION COMMAND...   runs the command unless OUTPUT_PATH exists
   local output_path="$1" description="$2"
   shift 2
+  # Since 12 December 2026 an existing output under data/processed is first checked for amendment item 37b's region
+  # rule: a graph whose nodes carry brain_expression_known but not hpa_brain_region_max was built before it, and an
+  # output built from a graph set aside for that reason is stale with it. Such an output is moved to
+  # $processed/predates_region_rule (kept, not deleted, as the rebuild deletes nothing itself) and the step builds it
+  # again; anything else is kept as before. experiments/set_aside_predating_graphs.py has the rules.
+  if [ -e "$output_path" ] && [ "${output_path#"$processed"/}" != "$output_path" ]; then
+    python experiments/set_aside_predating_graphs.py --processed-dir "$processed" "$output_path" -- "$@" \
+      || { echo "FAILED   the region-rule check of $description ($output_path); see above" >&2; exit 1; }
+  fi
   if [ -e "$output_path" ]; then
     echo "present  $description ($output_path)"
     return 0
@@ -200,8 +217,9 @@ step data/raw/fda_labels/.complete "FDA label protein-binding sentences" bash -c
 step data/raw/fda_labels/.complete_v4 "FDA label protein-binding sentences for the drugs v4 adds" bash -c "python experiments/fetch_fda_label_protein_binding.py --evidence-dir $processed/evidence_full_v4 && touch data/raw/fda_labels/.complete_v4"
 # configs/drug_plasma_carriers.csv and configs/drug_plasma_carriers_v4.csv are committed. experiments/scope_label_plasma_binder_coverage.py rewrites
 # each from the label sentences and the fraction-unbound database, with --evidence-dir naming the table whose drugs are read (the label cache holds
-# more drugs than any one table). The variant holds the drug nodes, their mechanism edges and the carriers' sequestration edges;
-# both arms of the ablation are read from it (run_main_model.py --drug-entry nodes or targets).
+# more drugs than any one table). The v5 table is written by the same two scripts in two steps of the fine stage, below, since 6 December
+# 2026; until then the v5 drug graph read the v4 table. The variant holds the drug nodes, their mechanism edges and the carriers'
+# sequestration edges; both arms of the ablation are read from it (run_main_model.py --drug-entry nodes or targets).
 if [ "$stage" = "graphs" ]; then
   step "$processed/graph_full_neuronal_split_binders_drugs/nodes.parquet" "drug entry nodes on the confirmatory graph" \
     python experiments/build_drug_entry_node_variant.py --graph-dir "$processed/graph_full_neuronal_split_binders" --evidence-dir "$processed/evidence_full_v3_parkinsonism"
@@ -272,10 +290,9 @@ if [ "$stage" = "descriptors" ]; then
     env OMP_NUM_THREADS=2 python experiments/build_complex_descriptors.py --report "$log_directory/complex_descriptors.md"
   step "$processed/graph_full_neuronal/node_descriptors.parquet" "node descriptors of the merged neuronal graph (84 columns)" \
     python experiments/build_node_descriptors.py --graph-dir "$processed/graph_full_neuronal" --complex-descriptors "$descriptors/complex_descriptors.parquet"
-  atlas="data/raw/siletti_cellxgene"
-  step "$processed/brain_expression/dopaminergic_siletti_cluster395.parquet" "dopaminergic class from the brain atlas (872 nuclei of cluster 395)" \
-    python experiments/build_dopaminergic_expression.py --h5ad "$atlas/dissection_sn_rn.h5ad" "$atlas/dissection_sn.h5ad" "$atlas/dissection_pag_dr.h5ad" "$atlas/dissection_pag.h5ad" \
-      --output "$processed/brain_expression/dopaminergic_siletti_cluster395.parquet"
+  # Until 4 December 2026 a step here built the dopaminergic class from atlas cluster 395
+  # (experiments/build_dopaminergic_expression.py); the class is HPA's own type since decision 9.155 (8), so the
+  # descriptors and the weights read it from the HPA table and the step is not run.
   step "$descriptors/full_neuronal_descriptors_brain_expression.parquet" "brain expression descriptors of the merged neuronal graph" \
     python experiments/build_brain_expression_descriptors.py --graph-dir "$processed/graph_full_neuronal" --output "$descriptors/full_neuronal_descriptors_brain_expression.parquet"
   weights="$processed/cell_class_weights"
@@ -339,6 +356,20 @@ if [ "$stage" = "fine" ]; then
       --onsides-bridge data/raw/onsides/v3.1.1/ingredient_identifier_bridge.json --max-drug-targets 0 --allele-perturbations \
       --rejected-indications configs/rejected_sider_indications.csv --curated-label-events configs/curated_label_events.csv \
       --open-targets-scoped-rows "$open_targets_rows" --open-targets-fine-constructs configs/open_targets_fine_constructs.csv $drug_wiring
+  # The plasma carriers of the v5 table's drugs, which its drug graph below reads to give a drug its carrier's
+  # sequestration edge (the edge amendment item 37j weighs). Written by the method of the v3 and v4 tables, so that one
+  # carrier is read one way across the tables (CLAUDE.md, the uniform-method rule): openFDA's label protein-binding
+  # sentences for each drug of evidence_full_v5 the label cache does not hold yet, then
+  # experiments/scope_label_plasma_binder_coverage.py over the cached labels of this table's drugs and the pinned
+  # fraction-unbound database. The table and its page are written into the tree, as v4's are, and committed by a session
+  # after the rebuild. Until 6 December 2026 the v5 drug graph read the v4 table, so a drug that table does not hold took
+  # no carrier. The rows read here for the drugs v5 adds are the reader's own; item 37j registers every carrier identity
+  # still to be sourced as [P 14].
+  step data/raw/fda_labels/.complete_v5 "FDA label protein-binding sentences for the drugs v5 adds" \
+    bash -c "python experiments/fetch_fda_label_protein_binding.py --evidence-dir $processed/evidence_full_v5 && touch data/raw/fda_labels/.complete_v5"
+  step configs/drug_plasma_carriers_v5.csv "plasma carriers of the v5 table's drugs, from the labels and the fraction-unbound database" \
+    python experiments/scope_label_plasma_binder_coverage.py --evidence-dir "$processed/evidence_full_v5" \
+      --carrier-table configs/drug_plasma_carriers_v5.csv --document docs/generated/label_plasma_binders_v5.md
   # The same table with --weighting reliability: each pair's weight is the global scale times its Dawid-Skene posterior,
   # the registered default of configs/evidence_assembly.yaml (mode: learned_reliability) and of amendment item 12d
   # ("Under the registered default weighting the class's weight comes from the fit"). Since decision 9.90 the
@@ -352,15 +383,40 @@ if [ "$stage" = "fine" ]; then
       --onsides-bridge data/raw/onsides/v3.1.1/ingredient_identifier_bridge.json --max-drug-targets 0 --allele-perturbations \
       --rejected-indications configs/rejected_sider_indications.csv --curated-label-events configs/curated_label_events.csv \
       --open-targets-scoped-rows "$open_targets_rows" --open-targets-fine-constructs configs/open_targets_fine_constructs.csv --weighting reliability $drug_wiring
+  # Phenopacket Store's case-level counts for the v5 tables (decision 9.92 (a) and (b), ruled 4 December 2026; the
+  # owner: "9.92 switch on with narrow rule only" and "min ages approved"): k observed of n assessed per (allele,
+  # construct), keyed as the v5 assembler keys monogenic labels (--key allele, the script's default) on graph_full's
+  # gene nodes, under the narrow exclusion rule root_or_study_complete (broader ancestors not counted), an exclusion
+  # counting only at or above the minimum ages of configs/symptom_minimum_assessment_age.csv. Both are the script's
+  # defaults and are passed so the rebuild states them. The summary is written last, so it marks the step done.
+  step "$processed/phenopacket_store_v5/phenopacket_summary.json" "Phenopacket Store counts at the fine level (decision 9.92)" \
+    python experiments/build_phenopacket_counts.py --graph-dir "$processed/graph_full" --crosswalk docs/symptom_crosswalk_fine.csv \
+      --exclusion-rule root_or_study_complete --minimum-ages configs/symptom_minimum_assessment_age.csv \
+      --output-dir "$processed/phenopacket_store_v5"
+  phenopacket_flags="--phenopacket-counts $processed/phenopacket_store_v5/phenopacket_pair_counts.parquet --phenopacket-exclusions-as-negative --phenopacket-frequency"
+  # Both v5 selections take the counts (9.92 (a)): k and n beside each gene pair they cover; a pair with assessed
+  # individuals, none observed, none observed in a carved-out descendant and no positive record of any grade becomes an
+  # evidenced negative; and a gene pair HPO gives no frequency takes k/n and the 0.30 rule.
+  # The statin-placebo negatives of decision 9.92 (c), ruled 4 December 2026 (the owner: "then turn on statins.
+  # pitavastatin is included."): every (statin, symptom) of configs/statin_trial_negatives.csv becomes an evidenced
+  # negative, and --admit-class-extrapolation lets in the statins none of the trials used (pitavastatin, cerivastatin),
+  # each such row at the registered fallback power of 0.5 (9.92 (d)). UNTIL PITAVASTATIN IS WIRED AS A PERTURBATION
+  # THESE FLAGS ENTER NOTHING ON V5: no statin is a perturbation of the v5 tables, so the selection carries the table's
+  # rows and load_experiment_data places none of them (it counts them as named rows not placed); pitavastatin's wiring,
+  # which 9.92 (c) also rules, is a separate step. OPEN TO THE OWNER under 9.92: whether a row entered by class
+  # extrapolation may relabel the drug's own label positive for the same symptom, which apply_statin_trial_negatives in
+  # experiments/build_label_selection.py does for every row of the table, extrapolated or not.
   step "$processed/label_selection/better_v2_full_v5.parquet" "label selection better_v2 on v5, never-above-placebo pairs set aside" \
     python experiments/build_label_selection.py --evidence-dir "$processed/evidence_full_v5" --crosswalk docs/symptom_crosswalk_fine.csv --mask-grades C --mask-never-above-placebo \
+      --statin-trial-negatives-as-negative --admit-class-extrapolation $phenopacket_flags \
       --output "$processed/label_selection/better_v2_full_v5.parquet"
   step "$processed/label_selection/better_v2_full_v5_placebo_negative.parquet" "label selection better_v2 on v5, never-above-placebo pairs as negatives" \
     python experiments/build_label_selection.py --evidence-dir "$processed/evidence_full_v5" --crosswalk docs/symptom_crosswalk_fine.csv --mask-grades C --never-above-placebo-as-negative \
+      --statin-trial-negatives-as-negative --admit-class-extrapolation $phenopacket_flags \
       --output "$processed/label_selection/better_v2_full_v5_placebo_negative.parquet"
   step "$processed/graph_full_neuronal_split_binders_drugs_v5/nodes.parquet" "drug entry nodes and neomorphic allele nodes for the v5 table" \
     python experiments/build_drug_entry_node_variant.py --graph-dir "$processed/graph_full_neuronal_split_binders" --evidence-dir "$processed/evidence_full_v5" \
-      --carrier-table configs/drug_plasma_carriers_v4.csv --neomorphic-alleles configs/neomorphic_alleles.csv \
+      --carrier-table configs/drug_plasma_carriers_v5.csv --neomorphic-alleles configs/neomorphic_alleles.csv \
       --output-dir "$processed/graph_full_neuronal_split_binders_drugs_v5"
   step data/raw/icite/.complete_v5 "species of the papers behind the v5 graph's curated edges (NIH iCite)" \
     bash -c "python experiments/fetch_icite_species.py && touch data/raw/icite/.complete_v5"
@@ -398,9 +454,16 @@ if [ "$stage" = "fine" ]; then
       --drug-tables "$processed/evidence_full_v5/evidence_reports.parquet" --output-root "$processed" --suffix _v5
   step "$processed/literature_v5/literature_reports.parquet" "literature reports re-keyed to the fine namesakes" \
     python experiments/rekey_literature_to_fine.py --input data/releases/v0.4/literature/literature_reports.parquet --output "$processed/literature_v5/literature_reports.parquet"
-  # trial outcome measures (decision 9.60): the per-drug cache under data/raw/clinicaltrials_outcomes is reused; fine constructs
+  # Trial outcome measures (decision 9.60) at the fine constructs, for the compounds of the v5 table: the fetcher
+  # queries each drug of evidence_full_v5 that has no file in the per-drug cache under data/raw/clinicaltrials_outcomes
+  # and reads a cached drug from its file. Until 6 December 2026 this step read evidence_full_v4, so it queried v4's
+  # drugs while naming the fine constructs, where the fetcher's own usage gives v4 only with --symptom-level coarse
+  # (tests/test_clinical_trial_outcomes.py now holds every --evidence-dir of this stage to v5). Its queries go to
+  # ClinicalTrials.gov's /api/v2/studies (the address it imports from the placebo-arm fetcher above), which the site's
+  # robots file disallows for every reader; the owner allowed the trial fetchers' queries of /api/ on 6 December 2026
+  # (CLAUDE.md, Reading sources; decision 9.92), for this step and the placebo-arm step alike.
   step "$processed/clinical_trial_outcomes/clinical_trial_outcome_reports.parquet" "trial outcome measures on crosswalked scales" \
-    python experiments/fetch_clinicaltrials_outcomes.py --evidence-dir "$processed/evidence_full_v4"
+    python experiments/fetch_clinicaltrials_outcomes.py --evidence-dir "$processed/evidence_full_v5"
 fi
 
 # --- the derived BRENDA table (decision 9.88) -------------------------------------------------------------------------
@@ -417,8 +480,20 @@ fi
 # describe a table nobody regenerated.
 #
 # So: the graphs stage builds through the split graph on the committed table; this stage regenerates the table from that
-# split graph; and when the table changes it prints the directories to delete, so that a rerun of the graphs stage builds
-# the neuronal graph and everything below it on the new table. It deletes nothing itself.
+# split graph; and when the table changes it prints what to delete, so that reruns of the graphs, descriptors and fine
+# stages build the neuronal graph and everything below it on the new table. It deletes nothing itself. The list is every
+# step output whose path holds "neuronal", the key under which experiments/check_rebuild_inputs.py watches the table:
+# the six graphs the graphs stage builds, the v5 drug graph of the fine stage, and the per-node tables under
+# node_descriptors/full_neuronal_* and cell_class_weights/full_neuronal_* that the descriptors and fine stages write
+# (the merged graph's node_descriptors.parquet sits inside graph_full_neuronal), with the slice stage's graph_neuronal,
+# which reads the table too, named apart. It also lists the two expression tables of the descriptors stage,
+# brain_expression/gene_expression_for_descriptors.parquet and class_expression_for_weights.parquet, which
+# experiments/write_expression_tables.py builds from the merged graph and its per-node tables: their paths do not hold
+# the key, so the preflight does not watch them, but the first is their step's marker and the script refuses to
+# overwrite either, so a rerun left with them would keep tables describing the deleted per-node tables
+# (docs/data_layer_rebuild.md records that the build of 12 November 2026 deleted them by hand for this reason). Until
+# 6 December 2026 the list named the six graphs alone, so after a deletion by it the preflight refused the next run on
+# the outputs it left and the expression tables were kept.
 #
 # The extraction reads the cut-down human subset rather than the 709,658,292-byte release, which gives byte-identical
 # records (tests/test_brenda_human_subset.py holds that property; decision 9.88, 1 November 2026).
@@ -455,12 +530,26 @@ if [ "$stage" = "brenda" ]; then
   else
     cat <<DOWNSTREAM
 the derived BRENDA table CHANGED. The copy taken before this stage is $table_before.
-experiments/build_neuronal_graph_variant.py read the old table, so the neuronal graph and every variant built from it
-describe it. Delete them and rerun the graphs stage, which rebuilds them on the new table:
+experiments/build_neuronal_graph_variant.py read the old table, so the neuronal graph, every graph built from it and
+their per-node tables describe it, and the preflight refuses the next run while any of them is older than the table.
+The two expression tables experiments/write_expression_tables.py builds from those per-node tables describe it too,
+and their step is skipped while they exist. Delete them all:
   rm -rf $processed/graph_full_neuronal $processed/graph_full_neuronal_split \\
          $processed/graph_full_neuronal_split_binders $processed/graph_full_neuronal_split_binders_drugs \\
-         $processed/graph_full_neuronal_split_binders_drugs_v4 $processed/graph_full_neuronal_split_binders_drugs_v4_enzymes
+         $processed/graph_full_neuronal_split_binders_drugs_v4 $processed/graph_full_neuronal_split_binders_drugs_v4_enzymes \\
+         $processed/graph_full_neuronal_split_binders_drugs_v5 \\
+         $processed/node_descriptors/full_neuronal_* $processed/cell_class_weights/full_neuronal_* \\
+         $processed/brain_expression/gene_expression_for_descriptors.parquet $processed/brain_expression/class_expression_for_weights.parquet
+and rerun, of these stages, each that had been run, in this order: the graphs stage (the graphs), the descriptors stage
+(the per-node tables and the expression tables) and the fine stage (the v5 drug graph and its per-node tables), which
+rebuild them on the new table:
   bash scripts/rebuild_data_layer.sh
+  bash scripts/rebuild_data_layer.sh descriptors
+  bash scripts/rebuild_data_layer.sh fine
+A slice graph $processed/graph_neuronal, if the slice stage built one, read the old table too; delete it, and rerun
+that stage if the slice is wanted:
+  rm -rf $processed/graph_neuronal
+  bash scripts/rebuild_data_layer.sh slice
 Then commit the regenerated table, regenerate the generated pages and run the suite. Decision 9.88 owes the owner the
 count of absence rows that also exist as edges; docs/generated/brenda_regulation_mapping.json holds it.
 DOWNSTREAM

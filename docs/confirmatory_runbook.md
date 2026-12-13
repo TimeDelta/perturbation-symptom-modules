@@ -80,9 +80,11 @@ steps are kept as written and a step that one of these changes touches says so w
   without it, a disclosed limitation of item 39 (g); every run before that date was made without the rule".
 - Items 37, 38 and 40 were also registered after 7 November 2026. They are cited here by number, date and the status
   their rows give; what each changes in the steps below is not stated here.
-  - Item 37 (amendment of 23 November 2026, sub-items 37a to 37o). Decision 9.132's status: "registered 23 Nov 2026;
-    open: the eight `[R n]` rules (`[R 7]` withdrawn), the nineteen `[P n]` values, and the records and rebuild listed
-    here".
+  - Item 37 (amendment of 23 November 2026, sub-items 37a to 37o). Decision 9.132's status, as its row reads on
+    6 December 2026 ("here" being the row): "registered 23 Nov 2026; open: `[R 8]` (`[R 1]` filled 2 December 2026 by
+    a line in CLAUDE.md, `[R 2]`, `[R 3]`, `[R 4]` and `[R 6]` ruled 3 December 2026, `[R 5]` answered by item 40,
+    `[R 7]` withdrawn), the nineteen `[P n]` values, and the records and rebuild listed here, except the ChEMBL
+    identifier-cache repair, built 20 November 2026 (commit `f71a3aa`; listed here as owed until 5 December 2026)".
   - Item 38 (amendment of 23 November 2026 (second)). The part of decision 9.131's status dated that day: "23 Nov, the
     owner: hypothesis mining and the recovery of causal hypotheses are not claimed for now and need a separate
     experiment with its own held-out draw; the date a pair was established is not irrelevant and is reported apart,
@@ -92,12 +94,15 @@ steps are kept as written and a step that one of these changes touches says so w
     `mechanistic_pathway_learning/evaluation/research_strata_and_eras.py`); that commit lists as not built "a step for
     these scripts in docs/confirmatory_runbook.md", and item 38 says "The search of (g) is owed after the rebuild and
     before the draw."
-  - Item 40 (amendment of 24 November 2026 (second); it amends 37f (7)). Decision 9.153's status: "ruled 24 November
-    2026 and registered as item 40; not built: it is built with 37f's encoder; owed before the build: the pilot of
-    item 40 (7), which proposes the tolerance and the time budget for the owner". The planted-network part of that
-    pilot was built and run on 27 November 2026 (commits `23aef69` and `d637572`,
-    `docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md`); its confirmatory-graph part, and the tolerance and time
-    budget it proposes, are not done.
+  - Item 40 (amendment of 24 November 2026 (second); it amends 37f (7)). Decision 9.153's status, as its row reads on 6
+    December 2026: "ruled 24 November 2026 and registered as item 40; not built: it is built with 37f's encoder; owed
+    before the build: the rest of the pilot of item 40 (7), the timing of a level and a cycle on the confirmatory graph,
+    which waits on the v5 rebuild and with which the tolerance and the time budget are proposed for the owner; its
+    planted-network half ran on 27 November 2026 (`docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md`), with six
+    results not as item 40 writes them (corrected 5 December 2026 by the status sweep,
+    `docs/drafts/status_cell_sweep_2026-12-05.md`)". The planted-network part of that pilot was built and run on 27
+    November 2026 (commits `23aef69` and `d637572`, `docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md`); its
+    confirmatory-graph part, and the tolerance and time budget it proposes, are not done.
 
 ## Steps
 

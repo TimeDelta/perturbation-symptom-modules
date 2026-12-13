@@ -1,0 +1,19 @@
+LRE:1486-1487 input
+LRE:1106-1107 weight
+LRE:102-103 holds its own input at every step
+ER:45-50 without the flag
+ER:38-39 can converge on a fixed point the relaxation itself moves away from
+PR:4147-4149 contracts by at most q = 0.9
+PR:4160-4160 holds until the saturation commit
+LRE:125-131 runs in reverse against its baseline
+LRE:35-37 currency
+PR:3365-3366 The seed split is the occupancy split of 37h
+PR:2488-2488 occupancy = C / (C + Kd)
+OD:263-263 equal response rates
+PR:3390-3395 Until the combined perturbations enter the confirmatory loss by default
+OD:268-268 centroid
+PR:3093-3097 can open without first hyperpolarising
+PR:3152-3153 the generic floor at -1 lying below E_K on every reading
+OD:259-259 9.138
+OD:256-256 pH optimum
+LRE:1302-1307 tanh

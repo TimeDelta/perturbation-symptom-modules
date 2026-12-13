@@ -1,0 +1,23 @@
+PMC10111792 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/15107dd9e9adaf1f.txt
+PMC12703490 FAIL {"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12703490/fullTextXML", "read": false, "requested_at": "2026-12-06T19:27:49Z", "status_code": 503, "content_type": "text/html", "bytes":
+PMC12703490 FAIL {"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12703490/fullTextXML", "read": false, "requested_at": "2026-12-06T19:28:25Z", "status_code": 503, "content_type": "text/html", "bytes":
+PMC12703490 FAIL {"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12703490/fullTextXML", "read": false, "requested_at": "2026-12-06T19:28:37Z", "status_code": 503, "content_type": "text/html", "bytes":
+PMC9316933 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/8c1f2c5213919e51.txt
+PMC7838823 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/c2ed3f6d6f3a3819.txt
+PMC9163072 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/aaac21224052d73c.txt
+PMC6848167 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/b66f47a540cbb03f.txt
+PMC10848215 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/eedc0da6b8c27940.txt
+PMC12184500 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/2017bda35dc76376.txt
+PMC13817455 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/2c74688c7d325728.txt
+PMC12328236 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/dc5ccf62cb51d301.txt
+PMC12621394 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/28cb128e87f6ecfc.txt
+PMC13271886 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/597ce0b4679c4e38.txt
+PMC12885384 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/61d2575117a83897.txt
+PMC13446513 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/6ad36a9ed2901cf9.txt
+PMC10564878 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/60991a2adbab16db.txt
+PMC12310660 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/853eb67c2ead72cc.txt
+PMC12703490 FAIL {"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12703490/fullTextXML", "read": false, "requested_at": "2026-12-06T19:36:03Z", "reason": "the request timed out, which is not a refusal 
+PMC12703490 FAIL {"address": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12703490/fullTextXML", "read": false, "requested_at": "2026-12-06T19:37:08Z", "reason": "the request timed out, which is not a refusal 
+PMC12703490 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/325bb11bd2f84ec3.txt
+PMC6966183 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/3345159f908898a1.txt
+PMC8129713 OK /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gaps/pages_mechanistic/ft/29a8875fac34c4d6.txt

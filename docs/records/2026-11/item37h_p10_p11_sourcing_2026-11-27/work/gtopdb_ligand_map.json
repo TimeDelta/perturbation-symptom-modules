@@ -1,0 +1,1030 @@
+{
+ "CHEMBL26": [
+  "5501",
+  "ChEMBL id"
+ ],
+ "CHEMBL967": [
+  "7300",
+  "ChEMBL id"
+ ],
+ "CHEMBL117785": [
+  "4834",
+  "ChEMBL id"
+ ],
+ "CHEMBL1237021": [
+  "7461",
+  "ChEMBL id"
+ ],
+ "CHEMBL441": [
+  "2579",
+  "ChEMBL id"
+ ],
+ "CHEMBL479": [
+  "100",
+  "ChEMBL id"
+ ],
+ "CHEMBL1201": [
+  "212",
+  "ChEMBL id"
+ ],
+ "CHEMBL1066": [
+  "8286",
+  "INN/name"
+ ],
+ "CHEMBL1179": [
+  "5281",
+  "INN/name"
+ ],
+ "CHEMBL621": [
+  "213",
+  "ChEMBL id"
+ ],
+ "CHEMBL646": [
+  "7313",
+  "ChEMBL id"
+ ],
+ "CHEMBL422": [
+  "214",
+  "ChEMBL id"
+ ],
+ "CHEMBL1490": [
+  "7315",
+  "ChEMBL id"
+ ],
+ "CHEMBL644": [
+  "7317",
+  "ChEMBL id"
+ ],
+ "CHEMBL439849": [
+  "7427",
+  "ChEMBL id"
+ ],
+ "CHEMBL54976": [
+  "717",
+  "ChEMBL id"
+ ],
+ "CHEMBL41355": [
+  "2601",
+  "ChEMBL id"
+ ],
+ "CHEMBL53904": [
+  "7559",
+  "ChEMBL id"
+ ],
+ "CHEMBL1286": [
+  "6826",
+  "ChEMBL id"
+ ],
+ "CHEMBL708": [
+  "59",
+  "ChEMBL id"
+ ],
+ "CHEMBL25": [
+  "4139",
+  "ChEMBL id"
+ ],
+ "CHEMBL887": [
+  "6641",
+  "ChEMBL id"
+ ],
+ "CHEMBL502": [
+  "6599",
+  "ChEMBL id"
+ ],
+ "CHEMBL1214124": [
+  "7050",
+  "ChEMBL id"
+ ],
+ "CHEMBL1185": [
+  "60",
+  "ChEMBL id"
+ ],
+ "CHEMBL297302": [
+  "9215",
+  "ChEMBL id"
+ ],
+ "CHEMBL1278": [
+  "45",
+  "ChEMBL id"
+ ],
+ "CHEMBL1201203": [
+  "7601",
+  "ChEMBL id"
+ ],
+ "CHEMBL2104993": [
+  "7351",
+  "ChEMBL id"
+ ],
+ "CHEMBL315985": [
+  "7350",
+  "ChEMBL id"
+ ],
+ "CHEMBL89598": [
+  "4821",
+  "ChEMBL id"
+ ],
+ "CHEMBL2103822": [
+  "7393",
+  "ChEMBL id"
+ ],
+ "CHEMBL24441": [
+  "11937",
+  "ChEMBL id"
+ ],
+ "CHEMBL2103837": [
+  "8378",
+  "ChEMBL id"
+ ],
+ "CHEMBL1083659": [
+  "2890",
+  "ChEMBL id"
+ ],
+ "CHEMBL654": [
+  "7241",
+  "ChEMBL id"
+ ],
+ "CHEMBL112": [
+  "5239",
+  "ChEMBL id"
+ ],
+ "CHEMBL2105760": [
+  "7672",
+  "ChEMBL id"
+ ],
+ "CHEMBL2028019": [
+  "7671",
+  "ChEMBL id"
+ ],
+ "CHEMBL607400": [
+  "9041",
+  "ChEMBL id"
+ ],
+ "CHEMBL493": [
+  "35",
+  "ChEMBL id"
+ ],
+ "CHEMBL2111101": [
+  "8423",
+  "ChEMBL id"
+ ],
+ "CHEMBL1098": [
+  "2397",
+  "ChEMBL id"
+ ],
+ "CHEMBL511142": [
+  "1670",
+  "INN/name"
+ ],
+ "CHEMBL49": [
+  "36",
+  "ChEMBL id"
+ ],
+ "CHEMBL636": [
+  "6602",
+  "ChEMBL id"
+ ],
+ "CHEMBL33986": [
+  "7591",
+  "ChEMBL id"
+ ],
+ "CHEMBL1059": [
+  "5484",
+  "ChEMBL id"
+ ],
+ "CHEMBL113": [
+  "407",
+  "ChEMBL id"
+ ],
+ "CHEMBL290916": [
+  "11994",
+  "INN/name"
+ ],
+ "CHEMBL1482": [
+  "297",
+  "ChEMBL id"
+ ],
+ "CHEMBL294199": [
+  "2486",
+  "ChEMBL id"
+ ],
+ "CHEMBL108": [
+  "5339",
+  "ChEMBL id"
+ ],
+ "CHEMBL190461": [
+  "4150",
+  "ChEMBL id"
+ ],
+ "CHEMBL3833329": [
+  "9250",
+  "INN/name"
+ ],
+ "CHEMBL3989987": [
+  "13611",
+  "ChEMBL id"
+ ],
+ "CHEMBL1983350": [
+  "5469",
+  "ChEMBL id"
+ ],
+ "CHEMBL4297756": [
+  "9208",
+  "INN/name"
+ ],
+ "CHEMBL3707328": [
+  "8967",
+  "INN/name"
+ ],
+ "CHEMBL1179047": [
+  "7145",
+  "ChEMBL id"
+ ],
+ "CHEMBL4297770": [
+  "13543",
+  "ChEMBL id"
+ ],
+ "CHEMBL354077": [
+  "8032",
+  "ChEMBL id"
+ ],
+ "CHEMBL395091": [
+  "9152",
+  "ChEMBL id"
+ ],
+ "CHEMBL4297620": [
+  "10342",
+  "INN/name"
+ ],
+ "CHEMBL70418": [
+  "7149",
+  "ChEMBL id"
+ ],
+ "CHEMBL462605": [
+  "8924",
+  "ChEMBL id"
+ ],
+ "CHEMBL431770": [
+  "5608",
+  "ChEMBL id"
+ ],
+ "CHEMBL3039520": [
+  "3928",
+  "ChEMBL id"
+ ],
+ "CHEMBL3989949": [
+  "10773",
+  "ChEMBL id"
+ ],
+ "CHEMBL2364638": [
+  "10176",
+  "ChEMBL id"
+ ],
+ "CHEMBL3545367": [
+  "9302",
+  "ChEMBL id"
+ ],
+ "CHEMBL3306803": [
+  "9099",
+  "INN/name"
+ ],
+ "CHEMBL2178422": [
+  "10704",
+  "ChEMBL id"
+ ],
+ "CHEMBL3833320": [
+  "10694",
+  "INN/name"
+ ],
+ "CHEMBL1279": [
+  "7191",
+  "ChEMBL id"
+ ],
+ "CHEMBL1595": [
+  "7594",
+  "ChEMBL id"
+ ],
+ "CHEMBL1510": [
+  "40",
+  "ChEMBL id"
+ ],
+ "CHEMBL451": [
+  "3370",
+  "ChEMBL id"
+ ],
+ "CHEMBL1089318": [
+  "8988",
+  "INN/name"
+ ],
+ "CHEMBL1201217": [
+  "7173",
+  "ChEMBL id"
+ ],
+ "CHEMBL4297526": [
+  "8442",
+  "INN/name"
+ ],
+ "CHEMBL1342": [
+  "4711",
+  "ChEMBL id"
+ ],
+ "CHEMBL76": [
+  "5535",
+  "ChEMBL id"
+ ],
+ "CHEMBL71": [
+  "83",
+  "ChEMBL id"
+ ],
+ "CHEMBL920": [
+  "4551",
+  "ChEMBL id"
+ ],
+ "CHEMBL1094": [
+  "5473",
+  "ChEMBL id"
+ ],
+ "CHEMBL940": [
+  "5483",
+  "ChEMBL id"
+ ],
+ "CHEMBL43064": [
+  "9072",
+  "ChEMBL id"
+ ],
+ "CHEMBL549": [
+  "4621",
+  "ChEMBL id"
+ ],
+ "CHEMBL3991065": [
+  "9730",
+  "INN/name"
+ ],
+ "CHEMBL4297590": [
+  "11648",
+  "ChEMBL id"
+ ],
+ "CHEMBL1201193": [
+  "7211",
+  "ChEMBL id"
+ ],
+ "CHEMBL415": [
+  "2398",
+  "ChEMBL id"
+ ],
+ "CHEMBL452": [
+  "6963",
+  "ChEMBL id"
+ ],
+ "CHEMBL134": [
+  "13162",
+  "ChEMBL id"
+ ],
+ "CHEMBL4594511": [
+  "13616",
+  "ChEMBL id"
+ ],
+ "CHEMBL1568698": [
+  "11942",
+  "ChEMBL id"
+ ],
+ "CHEMBL42": [
+  "38",
+  "ChEMBL id"
+ ],
+ "CHEMBL370805": [
+  "2286",
+  "ChEMBL id"
+ ],
+ "CHEMBL1200733": [
+  "7156",
+  "ChEMBL id"
+ ],
+ "CHEMBL1505": [
+  "7110",
+  "ChEMBL id"
+ ],
+ "CHEMBL741": [
+  "2622",
+  "ChEMBL id"
+ ],
+ "CHEMBL17860": [
+  "9868",
+  "ChEMBL id"
+ ],
+ "CHEMBL22097": [
+  "7553",
+  "ChEMBL id"
+ ],
+ "CHEMBL1373": [
+  "7555",
+  "ChEMBL id"
+ ],
+ "CHEMBL982": [
+  "1628",
+  "ChEMBL id"
+ ],
+ "CHEMBL623": [
+  "7247",
+  "ChEMBL id"
+ ],
+ "CHEMBL1027": [
+  "4818",
+  "ChEMBL id"
+ ],
+ "CHEMBL1508": [
+  "7177",
+  "ChEMBL id"
+ ],
+ "CHEMBL72": [
+  "2399",
+  "ChEMBL id"
+ ],
+ "CHEMBL1068": [
+  "7254",
+  "ChEMBL id"
+ ],
+ "CHEMBL612": [
+  "2147",
+  "ChEMBL id"
+ ],
+ "CHEMBL490": [
+  "4790",
+  "ChEMBL id"
+ ],
+ "CHEMBL12": [
+  "3364",
+  "ChEMBL id"
+ ],
+ "CHEMBL898": [
+  "7162",
+  "ChEMBL id"
+ ],
+ "CHEMBL1732": [
+  "121",
+  "ChEMBL id"
+ ],
+ "CHEMBL398707": [
+  "7082",
+  "ChEMBL id"
+ ],
+ "CHEMBL657": [
+  "1224",
+  "ChEMBL id"
+ ],
+ "CHEMBL827": [
+  "7554",
+  "ChEMBL id"
+ ],
+ "CHEMBL964": [
+  "7168",
+  "ChEMBL id"
+ ],
+ "CHEMBL744": [
+  "2326",
+  "ChEMBL id"
+ ],
+ "CHEMBL85": [
+  "96",
+  "ChEMBL id"
+ ],
+ "CHEMBL1077896": [
+  "7602",
+  "ChEMBL id"
+ ],
+ "CHEMBL1628227": [
+  "1225",
+  "INN/name"
+ ],
+ "CHEMBL809": [
+  "4798",
+  "ChEMBL id"
+ ],
+ "CHEMBL1200694": [
+  "7296",
+  "ChEMBL id"
+ ],
+ "CHEMBL128": [
+  "54",
+  "ChEMBL id"
+ ],
+ "CHEMBL641": [
+  "7118",
+  "ChEMBL id"
+ ],
+ "CHEMBL220492": [
+  "6849",
+  "ChEMBL id"
+ ],
+ "CHEMBL1257": [
+  "7175",
+  "ChEMBL id"
+ ],
+ "CHEMBL637": [
+  "7321",
+  "ChEMBL id"
+ ],
+ "CHEMBL911": [
+  "4348",
+  "ChEMBL id"
+ ],
+ "CHEMBL750": [
+  "7047",
+  "ChEMBL id"
+ ],
+ "CHEMBL135400": [
+  "7430",
+  "ChEMBL id"
+ ],
+ "CHEMBL442": [
+  "149",
+  "ChEMBL id"
+ ],
+ "CHEMBL285674": [
+  "7550",
+  "ChEMBL id"
+ ],
+ "CHEMBL696": [
+  "7182",
+  "ChEMBL id"
+ ],
+ "CHEMBL681": [
+  "5463",
+  "ChEMBL id"
+ ],
+ "CHEMBL894": [
+  "7135",
+  "ChEMBL id"
+ ],
+ "CHEMBL814": [
+  "7189",
+  "ChEMBL id"
+ ],
+ "CHEMBL87493": [
+  "4613",
+  "ChEMBL id"
+ ],
+ "CHEMBL596": [
+  "1626",
+  "ChEMBL id"
+ ],
+ "CHEMBL168815": [
+  "9658",
+  "ChEMBL id"
+ ],
+ "CHEMBL41": [
+  "203",
+  "ChEMBL id"
+ ],
+ "CHEMBL726": [
+  "204",
+  "ChEMBL id"
+ ],
+ "CHEMBL968": [
+  "7188",
+  "ChEMBL id"
+ ],
+ "CHEMBL1522": [
+  "7429",
+  "ChEMBL id"
+ ],
+ "CHEMBL243712": [
+  "963",
+  "ChEMBL id"
+ ],
+ "CHEMBL659": [
+  "6693",
+  "ChEMBL id"
+ ],
+ "CHEMBL1201087": [
+  "37",
+  "ChEMBL id"
+ ],
+ "CHEMBL697": [
+  "7228",
+  "ChEMBL id"
+ ],
+ "CHEMBL634": [
+  "7108",
+  "ChEMBL id"
+ ],
+ "CHEMBL778": [
+  "521",
+  "ChEMBL id"
+ ],
+ "CHEMBL54": [
+  "86",
+  "ChEMBL id"
+ ],
+ "CHEMBL716": [
+  "50",
+  "ChEMBL id"
+ ],
+ "CHEMBL896": [
+  "7199",
+  "ChEMBL id"
+ ],
+ "CHEMBL658": [
+  "3534",
+  "ChEMBL id"
+ ],
+ "CHEMBL11": [
+  "357",
+  "ChEMBL id"
+ ],
+ "CHEMBL252923": [
+  "7436",
+  "INN/name"
+ ],
+ "CHEMBL1076903": [
+  "5459",
+  "INN/name"
+ ],
+ "CHEMBL661": [
+  "7111",
+  "ChEMBL id"
+ ],
+ "CHEMBL1218": [
+  "1356",
+  "ChEMBL id"
+ ],
+ "CHEMBL1201168": [
+  "7204",
+  "ChEMBL id"
+ ],
+ "CHEMBL1256": [
+  "2505",
+  "ChEMBL id"
+ ],
+ "CHEMBL953": [
+  "6647",
+  "ChEMBL id"
+ ],
+ "CHEMBL742": [
+  "4233",
+  "ChEMBL id"
+ ],
+ "CHEMBL715": [
+  "47",
+  "INN/name"
+ ],
+ "CHEMBL1303": [
+  "941",
+  "ChEMBL id"
+ ],
+ "CHEMBL660": [
+  "4128",
+  "ChEMBL id"
+ ],
+ "CHEMBL58323": [
+  "7472",
+  "ChEMBL id"
+ ],
+ "CHEMBL1009": [
+  "3639",
+  "ChEMBL id"
+ ],
+ "CHEMBL79": [
+  "2623",
+  "ChEMBL id"
+ ],
+ "CHEMBL580": [
+  "5884",
+  "ChEMBL id"
+ ],
+ "CHEMBL831": [
+  "205",
+  "ChEMBL id"
+ ],
+ "CHEMBL45": [
+  "1357",
+  "ChEMBL id"
+ ],
+ "CHEMBL807": [
+  "4253",
+  "ChEMBL id"
+ ],
+ "CHEMBL607": [
+  "7221",
+  "ChEMBL id"
+ ],
+ "CHEMBL1087": [
+  "7224",
+  "ChEMBL id"
+ ],
+ "CHEMBL979": [
+  "7225",
+  "ChEMBL id"
+ ],
+ "CHEMBL1621": [
+  "7258",
+  "ChEMBL id"
+ ],
+ "CHEMBL651": [
+  "5458",
+  "ChEMBL id"
+ ],
+ "CHEMBL1201201": [
+  "4803",
+  "INN/name"
+ ],
+ "CHEMBL7413": [
+  "7233",
+  "ChEMBL id"
+ ],
+ "CHEMBL4594214": [
+  "2536",
+  "ChEMBL id"
+ ],
+ "CHEMBL290634": [
+  "7236",
+  "INN/name"
+ ],
+ "CHEMBL1201754": [
+  "7470",
+  "ChEMBL id"
+ ],
+ "CHEMBL6437": [
+  "135",
+  "ChEMBL id"
+ ],
+ "CHEMBL655": [
+  "3342",
+  "ChEMBL id"
+ ],
+ "CHEMBL1201222": [
+  "7213",
+  "ChEMBL id"
+ ],
+ "CHEMBL460": [
+  "207",
+  "ChEMBL id"
+ ],
+ "CHEMBL629": [
+  "200",
+  "ChEMBL id"
+ ],
+ "CHEMBL70": [
+  "1627",
+  "ChEMBL id"
+ ],
+ "CHEMBL1113": [
+  "201",
+  "ChEMBL id"
+ ],
+ "CHEMBL589": [
+  "7295",
+  "ChEMBL id"
+ ],
+ "CHEMBL895": [
+  "1663",
+  "ChEMBL id"
+ ],
+ "CHEMBL19019": [
+  "1639",
+  "ChEMBL id"
+ ],
+ "CHEMBL405": [
+  "4804",
+  "ChEMBL id"
+ ],
+ "CHEMBL1175": [
+  "202",
+  "ChEMBL id"
+ ],
+ "CHEMBL1324": [
+  "6646",
+  "ChEMBL id"
+ ],
+ "CHEMBL1005": [
+  "7292",
+  "ChEMBL id"
+ ],
+ "CHEMBL278020": [
+  "8993",
+  "ChEMBL id"
+ ],
+ "CHEMBL14376": [
+  "87",
+  "ChEMBL id"
+ ],
+ "CHEMBL3": [
+  "2585",
+  "ChEMBL id"
+ ],
+ "CHEMBL1521": [
+  "4345",
+  "ChEMBL id"
+ ],
+ "CHEMBL301265": [
+  "953",
+  "ChEMBL id"
+ ],
+ "CHEMBL445": [
+  "2404",
+  "ChEMBL id"
+ ],
+ "CHEMBL900": [
+  "7251",
+  "ChEMBL id"
+ ],
+ "CHEMBL568": [
+  "7253",
+  "ChEMBL id"
+ ],
+ "CHEMBL656": [
+  "7093",
+  "ChEMBL id"
+ ],
+ "CHEMBL963": [
+  "7094",
+  "ChEMBL id"
+ ],
+ "CHEMBL3187365": [
+  "22",
+  "INN/name"
+ ],
+ "CHEMBL1201776": [
+  "7477",
+  "ChEMBL id"
+ ],
+ "CHEMBL560": [
+  "1606",
+  "ChEMBL id"
+ ],
+ "CHEMBL448": [
+  "5480",
+  "ChEMBL id"
+ ],
+ "CHEMBL567": [
+  "209",
+  "ChEMBL id"
+ ],
+ "CHEMBL1089": [
+  "7266",
+  "ChEMBL id"
+ ],
+ "CHEMBL40": [
+  "2804",
+  "ChEMBL id"
+ ],
+ "CHEMBL16": [
+  "2624",
+  "ChEMBL id"
+ ],
+ "CHEMBL1201293": [
+  "7106",
+  "ChEMBL id"
+ ],
+ "CHEMBL550": [
+  "305",
+  "ChEMBL id"
+ ],
+ "CHEMBL1423": [
+  "90",
+  "ChEMBL id"
+ ],
+ "CHEMBL1194": [
+  "7276",
+  "ChEMBL id"
+ ],
+ "CHEMBL856": [
+  "5338",
+  "ChEMBL id"
+ ],
+ "CHEMBL728": [
+  "7279",
+  "ChEMBL id"
+ ],
+ "CHEMBL86715": [
+  "7280",
+  "ChEMBL id"
+ ],
+ "CHEMBL564": [
+  "7281",
+  "ChEMBL id"
+ ],
+ "CHEMBL1213351": [
+  "7593",
+  "ChEMBL id"
+ ],
+ "CHEMBL905": [
+  "51",
+  "ChEMBL id"
+ ],
+ "CHEMBL668": [
+  "7285",
+  "ChEMBL id"
+ ],
+ "CHEMBL1112": [
+  "34",
+  "ChEMBL id"
+ ],
+ "CHEMBL284348": [
+  "2416",
+  "ChEMBL id"
+ ],
+ "CHEMBL1115": [
+  "8994",
+  "ChEMBL id"
+ ],
+ "CHEMBL424": [
+  "4306",
+  "ChEMBL id"
+ ],
+ "CHEMBL569713": [
+  "330",
+  "ChEMBL id"
+ ],
+ "CHEMBL447": [
+  "7615",
+  "ChEMBL id"
+ ],
+ "CHEMBL972": [
+  "6639",
+  "ChEMBL id"
+ ],
+ "CHEMBL96": [
+  "5410",
+  "ChEMBL id"
+ ],
+ "CHEMBL53": [
+  "33",
+  "ChEMBL id"
+ ],
+ "CHEMBL965": [
+  "298",
+  "ChEMBL id"
+ ],
+ "CHEMBL1108": [
+  "7172",
+  "ChEMBL id"
+ ],
+ "CHEMBL1095": [
+  "7183",
+  "ChEMBL id"
+ ],
+ "CHEMBL13280": [
+  "4360",
+  "ChEMBL id"
+ ],
+ "CHEMBL1764": [
+  "7603",
+  "ChEMBL id"
+ ],
+ "CHEMBL157138": [
+  "43",
+  "ChEMBL id"
+ ],
+ "CHEMBL21731": [
+  "2402",
+  "ChEMBL id"
+ ],
+ "CHEMBL861": [
+  "7223",
+  "ChEMBL id"
+ ],
+ "CHEMBL1065": [
+  "134",
+  "ChEMBL id"
+ ],
+ "CHEMBL86304": [
+  "7428",
+  "ChEMBL id"
+ ],
+ "CHEMBL531": [
+  "48",
+  "ChEMBL id"
+ ],
+ "CHEMBL569": [
+  "4291",
+  "ChEMBL id"
+ ],
+ "CHEMBL526": [
+  "5464",
+  "ChEMBL id"
+ ],
+ "CHEMBL1200472": [
+  "7288",
+  "ChEMBL id"
+ ],
+ "CHEMBL695": [
+  "7316",
+  "ChEMBL id"
+ ],
+ "CHEMBL1201336": [
+  "7190",
+  "ChEMBL id"
+ ],
+ "CHEMBL14370": [
+  "4808",
+  "INN/name"
+ ],
+ "CHEMBL10878": [
+  "198",
+  "ChEMBL id"
+ ],
+ "CHEMBL1118": [
+  "7158",
+  "ChEMBL id"
+ ]
+}

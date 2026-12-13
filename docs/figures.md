@@ -46,7 +46,10 @@ rows are cocaine's dopamine, serotonin and noradrenaline transporters), which po
 of typed messages, the relations shared through a rank-2 factorisation (amendment item 8), until the relative change of
 its state falls below 0.001 (amendment item 7; its `--num-layers 3` is read only under `--fixed-point-tolerance none`);
 the drawing of 17 October 2026 reads "3 layers of typed messages". The linear-response encoder propagates to a fixed
-point (tolerance 0.001, at most 60 rounds) over the signed adjacency of each relation, with a learned gain per
+point over the signed adjacency of each relation, found with no damping by the root-finder of decision 9.157 (Anderson
+mixing from rest, implicit differentiation backward) until every node's residual is at most 1e-12 times its value plus
+1e-12 (amendment item 42, the owner's ruling of 7 December 2026; before that landing, a damped iteration to a relative
+change of 0.001, at most 60 rounds, which is what the drawing of 17 October 2026 states), with a learned gain per
 relation, positive input weights, cofactor relations, reversible reactions and compartment pH; each cell class reads
 the settled state scaled by its limiting step
 (figure 2). The registered normalisation is the per-seed forward cone (`--normalisation forward_cone`, decision 9.16,
@@ -117,6 +120,10 @@ hundreds of nCPM and GAD1 and AQP4 below 3. Data: CC BY 4.0 (Siletti et al. 2023
 **Added 27 November 2026.** Decision 9.155 moves the build to the HPA release fetched on 23 November 2026, whose
 cluster-type file has 48 types, one of them named `dopaminergic`, none yet mapped to a cell class
 (`docs/data_layer_rebuild.md`, addition of 27 November 2026). The figure has not been drawn on that release.
+
+**Added 4 December 2026.** Since decision 9.155 (8) the dopaminergic class is HPA's own `dopaminergic` type, with
+cluster 395 recorded beside it, and the build no longer runs `experiments/build_dopaminergic_expression.py`; the
+figure above still draws the class the build used until that date, and is not redrawn here.
 
 ## 5. Slice pilot: one-change comparisons
 

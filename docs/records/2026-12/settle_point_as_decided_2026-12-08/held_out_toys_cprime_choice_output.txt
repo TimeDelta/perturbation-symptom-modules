@@ -1,0 +1,2 @@
+chosen H per world: [3.0, 3.0, 0.1, 3.0, 3.0, 0.1, 3.0, 3.0, 3.0, 0.1, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 0.1, 0.1, 3.0, 3.0]
+max over worlds of (max - min training NLL over the grid): 0.004656275042179914 nats; median 0.001209536867463612

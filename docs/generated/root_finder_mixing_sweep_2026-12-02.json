@@ -1,0 +1,722 @@
+[
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 0,
+  "reg": 0.0,
+  "evaluations": 45,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 2,
+  "reg": 0.0,
+  "evaluations": 41,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 2,
+  "reg": 1e-08,
+  "evaluations": 42,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 2,
+  "reg": 1e-06,
+  "evaluations": 42,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 5,
+  "reg": 0.0,
+  "evaluations": 54,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 5,
+  "reg": 1e-08,
+  "evaluations": 53,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 5,
+  "reg": 1e-06,
+  "evaluations": 50,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 10,
+  "reg": 0.0,
+  "evaluations": 85,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 10,
+  "reg": 1e-08,
+  "evaluations": 70,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 10,
+  "reg": 1e-06,
+  "evaluations": 74,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 0,
+  "reg": 0.0,
+  "evaluations": 40,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 2,
+  "reg": 0.0,
+  "evaluations": 30,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 2,
+  "reg": 1e-08,
+  "evaluations": 32,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 2,
+  "reg": 1e-06,
+  "evaluations": 31,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 5,
+  "reg": 0.0,
+  "evaluations": 29,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 5,
+  "reg": 1e-08,
+  "evaluations": 31,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 5,
+  "reg": 1e-06,
+  "evaluations": 31,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 10,
+  "reg": 0.0,
+  "evaluations": 32,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 10,
+  "reg": 1e-08,
+  "evaluations": 36,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 10,
+  "reg": 1e-06,
+  "evaluations": 39,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 0,
+  "reg": 0.0,
+  "evaluations": 45,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 2,
+  "reg": 0.0,
+  "evaluations": 28,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 2,
+  "reg": 1e-08,
+  "evaluations": 28,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 2,
+  "reg": 1e-06,
+  "evaluations": 28,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 5,
+  "reg": 0.0,
+  "evaluations": 22,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 5,
+  "reg": 1e-08,
+  "evaluations": 22,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 5,
+  "reg": 1e-06,
+  "evaluations": 25,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 10,
+  "reg": 0.0,
+  "evaluations": 21,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 10,
+  "reg": 1e-08,
+  "evaluations": 28,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 10,
+  "reg": 1e-06,
+  "evaluations": 33,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 0,
+  "reg": 0.0,
+  "evaluations": 40,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 2,
+  "reg": 0.0,
+  "evaluations": 24,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 2,
+  "reg": 1e-08,
+  "evaluations": 24,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 2,
+  "reg": 1e-06,
+  "evaluations": 24,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 5,
+  "reg": 0.0,
+  "evaluations": 19,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 5,
+  "reg": 1e-08,
+  "evaluations": 19,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 5,
+  "reg": 1e-06,
+  "evaluations": 20,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 10,
+  "reg": 0.0,
+  "evaluations": 18,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 10,
+  "reg": 1e-08,
+  "evaluations": 24,
+  "settled": true
+ },
+ {
+  "gains": "init",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 10,
+  "reg": 1e-06,
+  "evaluations": 29,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 0,
+  "reg": 0.0,
+  "evaluations": 51,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 2,
+  "reg": 0.0,
+  "evaluations": 46,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 2,
+  "reg": 1e-08,
+  "evaluations": 47,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 2,
+  "reg": 1e-06,
+  "evaluations": 50,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 5,
+  "reg": 0.0,
+  "evaluations": 49,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 5,
+  "reg": 1e-08,
+  "evaluations": 52,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 5,
+  "reg": 1e-06,
+  "evaluations": 55,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 10,
+  "reg": 0.0,
+  "evaluations": 76,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 10,
+  "reg": 1e-08,
+  "evaluations": 68,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-12,
+  "memory": 10,
+  "reg": 1e-06,
+  "evaluations": 74,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 0,
+  "reg": 0.0,
+  "evaluations": 46,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 2,
+  "reg": 0.0,
+  "evaluations": 34,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 2,
+  "reg": 1e-08,
+  "evaluations": 34,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 2,
+  "reg": 1e-06,
+  "evaluations": 34,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 5,
+  "reg": 0.0,
+  "evaluations": 32,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 5,
+  "reg": 1e-08,
+  "evaluations": 28,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 5,
+  "reg": 1e-06,
+  "evaluations": 31,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 10,
+  "reg": 0.0,
+  "evaluations": 28,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 10,
+  "reg": 1e-08,
+  "evaluations": 29,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float32",
+  "atol": 1e-10,
+  "memory": 10,
+  "reg": 1e-06,
+  "evaluations": 34,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 0,
+  "reg": 0.0,
+  "evaluations": 51,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 2,
+  "reg": 0.0,
+  "evaluations": 34,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 2,
+  "reg": 1e-08,
+  "evaluations": 34,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 2,
+  "reg": 1e-06,
+  "evaluations": 34,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 5,
+  "reg": 0.0,
+  "evaluations": 28,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 5,
+  "reg": 1e-08,
+  "evaluations": 28,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 5,
+  "reg": 1e-06,
+  "evaluations": 29,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 10,
+  "reg": 0.0,
+  "evaluations": 25,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 10,
+  "reg": 1e-08,
+  "evaluations": 29,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-12,
+  "memory": 10,
+  "reg": 1e-06,
+  "evaluations": 34,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 0,
+  "reg": 0.0,
+  "evaluations": 46,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 2,
+  "reg": 0.0,
+  "evaluations": 30,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 2,
+  "reg": 1e-08,
+  "evaluations": 30,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 2,
+  "reg": 1e-06,
+  "evaluations": 30,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 5,
+  "reg": 0.0,
+  "evaluations": 25,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 5,
+  "reg": 1e-08,
+  "evaluations": 25,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 5,
+  "reg": 1e-06,
+  "evaluations": 25,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 10,
+  "reg": 0.0,
+  "evaluations": 22,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 10,
+  "reg": 1e-08,
+  "evaluations": 24,
+  "settled": true
+ },
+ {
+  "gains": "fixed:0.85",
+  "dtype": "float64",
+  "atol": 1e-10,
+  "memory": 10,
+  "reg": 1e-06,
+  "evaluations": 30,
+  "settled": true
+ }
+]

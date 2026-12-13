@@ -6,7 +6,8 @@ value or what a build, a measurement or a run writes. Wave 5 reviewed the code c
 (bfbc3a7..c24727c); wave 6 reviewed the older code of the confirmatory path at 7d0003c. The bugs whose fix changes no
 output were fixed with tests and are on main in the commits of 28 November 2026 that name them. Each entry gives the
 reviewer's statement, the failure scenario, the verifier's reasoning and the minimal fix proposed; the reproductions
-are in the session's scratchpad, outside the repository. This is engineering work: no outside source was read, and
+are filed in `docs/records/2026-11/code_review_reproductions_2026-11-28/` (index:
+`docs/records/2026-11/code_review_reproductions_2026-11-28.md`). This is engineering work: no outside source was read, and
 nothing here has been ruled. Severity is the reviewer's.
 
 There are 27 findings: 4 high, 10 medium, 13 low.
@@ -113,6 +114,12 @@ catalysis.target_id.where(source_is_gene, catalysis.source_id). Turn the test fi
 reaction. This changes nodes.parquet (reaction brain_median_tpm_max and brain_expression_known), so it is left for the
 owner.
 
+**Added 9 December 2026:** the owner ruled this finding on 7 and 8 December 2026 (decision 9.169: fixed on `main`
+before 37b's "before" build, and a reaction takes `brain_expressed` when any gene that catalyses it is flagged). The
+fix is built on the branch `d5-brain-flag-1208`, not yet on `main`.
+
+**Added 12 December 2026:** the fix and the flag are on `main` since 12 December 2026, landed under decision 9.171 (4).
+
 ## 4. High: experiments/score_confirmatory.py:467 (wave 6, the confirmatory scorer and baselines, F1-seeds-not-resampled)
 
 **What is wrong.** The bootstrap that decides H1 resamples only rows. In every resample it averages all five seeds, so
@@ -213,7 +220,7 @@ the gene is seeded with. assemble() line 931 passes it the gene ids only. seed_m
 reports is Orphanet's gain-of-function type and seed_gain_of_function_genes_positive is set. The v4 step
 (scripts/rebuild_data_layer.sh:176-181) passes --seed-gain-of-function-genes-positive together with
 --open-targets-scoped-rows. Reproduction script:
-/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/wave5_2026-11-28/verify_evidence/f1_end_to_end_assemble.py.
+`docs/records/2026-11/code_review_reproductions_2026-11-28/wave5/verify_evidence/f1_end_to_end_assemble.py`.
 It runs the real assemble() with v4's flags, the current coarse crosswalk and the raw HPO and Orphadata files. It uses
 the v0.4 release graph_full nodes, because data/processed/graph_full is not on this disk. It leaves out the drug
 sources: they are absent, and Open Targets joins gene perturbations only. The scoped rows are built in memory from

@@ -19,6 +19,7 @@ from experiments.report_build_exclusions import (
     NOT_RECORDED,
     RecordedDifference,
     RecordedKey,
+    RecordedPrefix,
     SummarySource,
     all_sections,
     assembler_section,
@@ -182,7 +183,8 @@ def test_the_graph_and_report_source_sections_read_the_keys_their_stages_write(t
     write_json(tmp_path / "graph_full" / "graph_summary.json", {
         "brain_expression": {"transcription_edges_dropped_factor_unexpressed": 12, "transcription_factors_dropped": 3},
         "signaling_layer_counts": {"receptor_g_alpha_edges_dropped_as_unlisted": 7, "overrides_skipped_because_the_source_no_longer_agrees": 0,
-                                   "overrides_never_matched": 1}})
+                                   "overrides_never_matched": 1, "self_loops_skipped": 4},
+        "edges_dropped_without_a_node_at_an_end": {"edges": 9, "by_evidence_source": {"OmniPath": 5, "CollecTRI": 4}}})
     write_json(tmp_path / "graph_full_neuronal" / "neuronal_variant_summary.json", {
         "nodes_deleted": 2, "release_regulation": {"conflicting_signs_left_out": ["A on B"], "rows_without_a_release_reaction": ["r"]},
         "brenda_enzyme_regulation": {"skipped": {"metabolite_absent": 4, "enzyme_absent": 6}}})
@@ -193,8 +195,11 @@ def test_the_graph_and_report_source_sections_read_the_keys_their_stages_write(t
     sections = {section.identifier: section for section in (summary_section(tmp_path, source) for source in report.SUMMARY_SOURCES)}
     base = rows_of(sections["base_graph"])
     assert base[("transcription edges", next(reason for left_out, reason in base if left_out == "transcription edges"))] == 12
-    assert sorted(count for count in base.values()) == [0, 1, 3, 7, 12]
-    assert sections["base_graph"].gaps == list(report.GRAPH_GAPS)
+    assert sorted(count for count in base.values()) == [0, 1, 3, 4, 4, 5, 7, 9, 12]
+    assert base[("signaling edges", next(reason for left_out, reason in base if left_out == "signaling edges"))] == 4
+    assert base[("edges, when the layers are joined", "an end is not a node of the graph")] == 9
+    assert base[("of them, by the layer's source", "an end is not a node of the graph; source `OmniPath`")] == 5
+    assert sections["base_graph"].gaps == []
     neuronal = rows_of(sections["neuronal_variant"])
     assert neuronal[("BRENDA regulation rows", "skipped: `enzyme_absent`")] == 6
     assert neuronal[("release-regulation pairs", "conflicting signs: left out")] == 1
@@ -203,7 +208,8 @@ def test_the_graph_and_report_source_sections_read_the_keys_their_stages_write(t
     assert drug_entry[("drugs of the evidence table", "no seed node of the drug is in this graph: no drug node")] == 1
     assert drug_entry[("drugs of the carrier table", "not a drug of this evidence table")] == 2
     assert drug_entry[("neomorphic allele edges", "the target is absent from this graph")] == 1
-    assert rows_of(sections["wormbase_rnai_v5"]) == {("rows", "no one-to-one human orthologue in the graph"): 11}
+    assert rows_of(sections["wormbase_rnai_v5"]) == {("rows", "no one-to-one human orthologue in the graph"): 11,
+                                                     ("absences", "a call of the same gene on the symptom"): 0}
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -313,11 +319,19 @@ def test_the_onsides_route_without_the_evidence_table_counts_drugs_but_not_which
     assert section.missing_inputs == [str(tmp_path / "evidence_full_v5" / "evidence_records.parquet")]
 
 
-def test_the_assembler_counts_unmapped_drugs_and_records_its_gaps(tmp_path):
+def test_the_assembler_counts_unmapped_drugs_and_what_each_route_left_out(tmp_path):
     directory = tmp_path / "evidence_full_v5"
     write_json(directory / "evidence_summary.json", {"unmapped": 4, "reports": {"reports_dropped_unknown_provenance": 6},
                                                      "excluded_drug_perturbations": {"file": "x", "perturbations": {"CID1": "outside", "CID2": "outside"}},
-                                                     "chembl_action_conflicts": {"drug_target_pairs_withheld": 0}})
+                                                     "chembl_action_conflicts": {"drug_target_pairs_withheld": 0},
+                                                     "left_out": {
+                                                         "sider_route": {"events_left_out_by_reason": {"excluded_by_curation": 30, "no_atc_code": 12, "rejected_indication": 2},
+                                                                         "drugs_left_out_by_reason": {"excluded_by_curation": 2, "no_atc_code": 3}},
+                                                         "hpo_gene_route": {"annotations_gene_not_in_graph": 40, "genes_not_in_graph": 11},
+                                                         "curated_label_rows": {"rows_without_graph_nodes": 5, "drugs_without_graph_nodes": 1},
+                                                         "open_targets": {"curated_statements": 20, "reports_appended": 8,
+                                                                          "statement_constructs_skipped_by_reason": {"no_positive_report_on_the_item": 9,
+                                                                                                                     "no_perturbation_for_the_target_and_direction": 3}}}})
     pd.DataFrame({"perturbation_id": ["S1", "S1", "S2", "S3"], "perturbation_type": ["drug"] * 4}).to_parquet(directory / "unmapped_records.parquet")
     pd.DataFrame({"perturbation_id": ["S9", "G1", "G1"], "perturbation_type": ["drug", "gene", "gene"]}).to_parquet(directory / "evidence_records.parquet")
     section = assembler_section(tmp_path, "v5")
@@ -326,8 +340,26 @@ def test_the_assembler_counts_unmapped_drugs_and_records_its_gaps(tmp_path):
     assert counts[("drugs (SIDER route)", "the drug's mechanism targets have no graph node")] == 3
     assert counts[("HPO gene-phenotype rows", "the disease identifier is neither OMIM: nor ORPHA:")] == 6
     assert counts[("drugs", "listed in `configs/excluded_drug_perturbations.csv`: their SIDER events skipped")] == 2
-    assert section.gaps == list(report.ASSEMBLER_GAPS)
+    assert counts[("SIDER drug-symptom events", "`no_atc_code`")] == 12 and counts[("SIDER drug-symptom events", "`rejected_indication`")] == 2
+    assert counts[("drugs (SIDER route), every event left out", "`excluded_by_curation`")] == 2
+    assert counts[("HPO gene-phenotype annotations on a target symptom (gene, disease, term)", "the gene is not a graph gene")] == 40
+    assert counts[("genes with annotations on a target symptom", "not a graph gene")] == 11
+    assert counts[("curated label rows (`--curated-label-events`)", "the drug's curated targets have no graph node")] == 5
+    assert counts[("Open Targets statements, per construct (`--open-targets-scoped-rows`), not appended", "`no_positive_report_on_the_item`")] == 9
+    assert section.gaps == []
+    assert any(note.startswith("Open Targets statements read 20, reports appended 8") for note in section.notes)
     assert any(note.startswith("Perturbations the table holds, by type: drug 1, gene 1") for note in section.notes)
+
+
+def test_an_assembler_summary_written_before_the_counts_says_each_is_not_in_the_file(tmp_path):
+    """A table assembled before 5 December 2026 has no left_out block: the rows the build always writes say so, and the
+    blocks written only under a flag give no row."""
+    write_json(tmp_path / "evidence_full_v4" / "evidence_summary.json", {"unmapped": 0, "reports": {"reports_dropped_unknown_provenance": 0}})
+    section = assembler_section(tmp_path, "v4")
+    not_in_the_file = {(row.left_out, row.reason) for row in section.counts if row.count is None}
+    assert not_in_the_file == {("SIDER drug-symptom events", "by reason"), ("drugs (SIDER route), every event left out", "by reason"),
+                               ("HPO gene-phenotype annotations on a target symptom (gene, disease, term)", "the gene is not a graph gene"),
+                               ("genes with annotations on a target symptom", "not a graph gene")}
 
 
 def test_a_v4_assembler_summary_without_the_curated_exclusions_gives_no_row_for_them(tmp_path):
@@ -370,7 +402,8 @@ def test_a_label_selection_reads_its_reasons_and_the_blocks_its_flags_wrote(tmp_
     assert counts[("statin-symptom pairs", "no trial of the meta-analysis used that statin and `--admit-class-extrapolation` is off")] == 1
     assert counts[("statin-symptom pairs entered", "the statin is not a perturbation of this evidence table")] == 3
     assert sum(1 for left_out, _ in counts if left_out == "pairs with assessed individuals and none observed, not made evidenced negatives") == 2
-    assert not any("never-above" in note or "--phenopacket-counts" in note for note in section.notes)
+    assert sum(count for (left_out, _), count in counts.items() if left_out == "drug pairs the frequency rule keeps, set aside (masked)") == 3
+    assert not any("--phenopacket-counts" in note for note in section.notes)
 
 
 def test_a_selection_the_rebuild_writes_says_it_carries_no_phenopacket_or_statin_counts(tmp_path):
@@ -415,9 +448,14 @@ def test_the_page_names_each_shared_note_once_and_gathers_every_gap_once(tmp_pat
     page = render_page(sections, STAMP, tmp_path / "absent")
     assert page.count(report.ONSIDES_REASONS_NOTE) == 1
     assert page.count("The notes and gaps given under \"The OnSIDES label route, table v5\" hold here too.") == len(report.EVIDENCE_TABLE_NAMES) - 1
+    assert every_gap(sections) == [] and page.rstrip().endswith("None listed.")
+    # every gap the generator listed was closed on 5 December 2026, so two sections sharing a planted gap stand in
+    sections[0].gaps.append("a planted gap")
+    sections[1].gaps.append("a planted gap")
+    page = render_page(sections, STAMP, tmp_path / "absent")
     gaps_part = page.split("## Gaps: what a stage drops without recording a reason or a count", 1)[1]
-    for gap in every_gap(sections):
-        assert gaps_part.count(gap) == 1
+    assert every_gap(sections) == ["a planted gap"] and gaps_part.count("- a planted gap") == 1
+    assert page.count("- a planted gap") == 2  # under its first section and in the closing list
     assert page.splitlines()[0] == f"<!-- {STAMP} -->" and page.splitlines()[4] == STAMP
     assert json.loads(json.dumps(report_as_data(sections, STAMP, tmp_path)))["sections"][0]["identifier"] == "drug_admission_configs"
 
@@ -435,8 +473,14 @@ def test_every_summary_key_the_report_reads_is_written_somewhere_in_the_code():
     code = "\n".join(path.read_text(encoding="utf-8") for directory in ("mechanistic_pathway_learning", "experiments")
                      for path in (REPOSITORY_ROOT / directory).rglob("*.py") if path.name != "report_build_exclusions.py")
     keys = set()
-    recorded = [entry for source in report.SUMMARY_SOURCES for entry in source.recorded] + list(report.LABEL_SELECTION_RECORDED)
+    recorded = ([entry for source in report.SUMMARY_SOURCES for entry in source.recorded] + list(report.LABEL_SELECTION_RECORDED)
+                + list(report.ASSEMBLER_LEFT_OUT_RECORDED))
+    prefixes = set()
     for entry in recorded:
+        if isinstance(entry, RecordedPrefix):
+            keys.update(entry.parent_path)
+            prefixes.add(entry.prefix)
+            continue
         for path in ((entry.key_path,) if isinstance(entry, RecordedKey) else (entry.total_path, entry.kept_path)):
             keys.update(path)
     keys |= {"disqualified", "ingredients_without_bridge", "qualifying_perturbations", "drug_target_pairs_withheld", "unmapped",
@@ -445,6 +489,7 @@ def test_every_summary_key_the_report_reads_is_written_somewhere_in_the_code():
              "pairs_with_assessed_absent_only_and_a_carved_out_observation", "disqualified_reason", "qualifies"}
     unwritten = sorted(key for key in keys if not re.search(rf"[\"']{re.escape(key)}[\"']|\b{re.escape(key)}=", code))
     assert not unwritten, unwritten
+    assert not sorted(prefix for prefix in prefixes if not re.search(rf"counts\[f?[\"']{re.escape(prefix)}", code))
 
 
 def test_the_rebuild_runs_the_report_after_its_last_step_and_not_as_a_step():
@@ -459,3 +504,133 @@ def test_the_rebuild_runs_the_report_after_its_last_step_and_not_as_a_step():
     last_stage_block = max(index for index, line in enumerate(lines) if line.startswith("if [ \"$stage\" = "))
     assert invocations[0] > last_step and invocations[0] > last_stage_block
     assert lines[-1].strip() == 'echo "done: $stage"' or 'echo "done: $stage"' in "\n".join(lines[invocations[0]:])
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# the code review of 5 December 2026
+
+
+def test_a_count_kept_as_a_defaultdict_reads_an_absent_key_as_zero_and_a_missing_mapping_as_not_recorded():
+    recorded = (RecordedKey(("counts", "never_occurred"), "rows", "a reason that never occurred", zero_when_absent=True),
+                RecordedKey(("counts", "occurred"), "rows", "a reason that occurred", zero_when_absent=True))
+    rows = {row.reason: row.count for row in counts_recorded_in({"counts": {"occurred": 4}}, "s.json", recorded)}
+    assert rows == {"a reason that never occurred": 0, "a reason that occurred": 4}
+    missing = counts_recorded_in({}, "s.json", recorded)
+    assert [row.count for row in missing] == [None, None] and missing[0].read_from == "`s.json`: counts.never_occurred is not in the file"
+
+
+def test_a_reason_recorded_as_a_key_prefix_gives_one_row_per_reason():
+    entry = RecordedPrefix(("counts",), "not_read:", "rows", "not read: ")
+    rows = counts_recorded_in({"counts": {"rows": 10, "not_read:IEA": 3, "not_read:qualifier NOT": 2, "calls": 1}}, "s.json", (entry,))
+    assert {row.reason: row.count for row in rows} == {"not read: `IEA`": 3, "not read: `qualifier NOT`": 2}
+    assert rows[0].read_from == '`s.json`: counts["not_read:IEA"]'
+    assert counts_recorded_in({"counts": {"rows": 1}}, "s.json", (entry,)) == []
+    assert [row.count for row in counts_recorded_in({}, "s.json", (entry,))] == [None]
+
+
+def test_the_mouse_and_cross_species_sections_show_zero_counts_and_per_reason_skips(tmp_path):
+    """Review C, F4 and F5 (5 December 2026): an MGI summary whose defaultdict never counted a reason printed it as
+    "not recorded", the cross-species sections dropped a zero, and none of the per-reason skips was shown."""
+    write_json(tmp_path / "mgi_screen_v5" / "mgi_screen_summary.json", {
+        "counts": {"annotation_rows": 9, "no_one_to_one_human_gene": 2, "human_gene_not_in_graph": 1, "allele_not_read:untyped, left out": 4}})
+    write_json(tmp_path / "sfari_v5" / "sfari_summary.json", {
+        "counts": {"models": 5, "genes_not_in_graph": 1, "model_not_read:more than one gene": 2, "row_dropped:restored": 3, "row_not_read:mixed": 1}})
+    write_json(tmp_path / "chembl_rat_in_vivo_v5" / "chembl_rat_in_vivo_summary.json", {"counts": {"activities": 4}})
+    write_json(tmp_path / "fenckova_2019_v5" / "fenckova_2019_summary.json", {"counts": {"genes": 7, "not_read:lethal": 2}})
+    sections = {section.identifier: section for section in (summary_section(tmp_path, source) for source in report.SUMMARY_SOURCES)}
+    mgi = rows_of(sections["mgi_screen_v5"])
+    assert mgi[("genotype annotation rows", "not one gene, or the allele is unresolved")] == 0
+    assert mgi[("absences", "a call of the same genotype on the symptom")] == 0
+    assert mgi[("genotype annotation rows", "allele not read: `untyped, left out`")] == 4
+    assert all(row.count is not None for row in sections["mgi_screen_v5"].counts)
+    sfari = rows_of(sections["sfari_v5"])
+    assert sfari[("genes", "no one-to-one mouse orthologue")] == 0 and sfari[("models", "not read: `more than one gene`")] == 2
+    assert sfari[("model rows", "a rescue or treatment result, dropped: change `restored`")] == 3
+    assert sfari[("model rows", "neither a call nor an absence: change `mixed`")] == 1
+    assert sections["chembl_rat_in_vivo_v5"].built and sections["chembl_rat_in_vivo_v5"].counts == []
+    assert rows_of(sections["fenckova_2019_v5"]) == {("genes", "the human gene is not a graph gene"): 0, ("genes", "not read: `lethal`"): 2}
+
+
+def test_each_cross_species_source_reads_only_the_keys_its_builder_writes():
+    code = (REPOSITORY_ROOT / "mechanistic_pathway_learning" / "evidence" / "cross_species_reports.py").read_text(encoding="utf-8")
+    builder_of_source = {"rgd_rat": "build_rgd_rat", "chembl_rat_in_vivo": "build_chembl_rat", "flybase_classical": "build_flybase",
+                         "flybase_rnai": "build_flybase", "fenckova_2019": "build_fenckova", "zfin_mutant": "build_zfin",
+                         "zfin_morpholino": "build_zfin", "wormbase_variation": "build_wormbase", "wormbase_rnai": "build_wormbase"}
+    bodies = dict(re.findall(r"^def (build_\w+)\((.*?)(?=^def |\Z)", code, flags=re.S | re.M))
+    for name, (_, keys) in report.CROSS_SPECIES_KEYS_OF_SOURCE.items():
+        body = bodies[builder_of_source[name]]
+        assert {key for key in report.CROSS_SPECIES_RECORDED if f'counts["{key}"]' in body} == set(keys), name
+        assert 'counts["not_read:' in body or 'counts[f"not_read:' in body, name
+
+
+def test_the_drug_entry_and_base_graph_rows_say_which_counts_overlap():
+    """Review C, F1 and F2 (5 December 2026): a drug none of whose seeds is present is in both drug-entry lists, and an
+    override the source disagrees with is counted once per edge and again among the overrides applied to no edge."""
+    source = next(source for source in report.SUMMARY_SOURCES if source.identifier == "drug_entry_graph_full_neuronal_split_binders_drugs_v5")
+    reasons = {entry.key_path[-1]: (entry.left_out, entry.reason) for entry in source.recorded}
+    assert "(kept)" not in reasons["drugs_with_a_seed_absent_from_this_graph"][0]
+    assert "includes the drugs of the row above" in reasons["drugs_with_a_seed_absent_from_this_graph"][1]
+    base = next(source for source in report.SUMMARY_SOURCES if source.identifier == "base_graph")
+    reasons = {entry.key_path[-1]: (entry.left_out, entry.reason) for entry in base.recorded}
+    assert reasons["overrides_skipped_because_the_source_no_longer_agrees"][0].startswith("signaling edges")
+    assert "includes the overrides of the row above" in reasons["overrides_never_matched"][1]
+    assert "an interaction of a gene with itself" in reasons["self_loops_skipped"][1]
+
+
+def test_the_faers_section_prints_no_difference_of_counts_over_different_sets(tmp_path):
+    """Review C, F3 (5 December 2026): reactions_on_a_symptom counts the crosswalk background as well as the drug's
+    listed reactions, so reactions_with_drug minus it is not the listed reactions on no symptom (negative here)."""
+    from mechanistic_pathway_learning.evidence.faers_disproportionality import build_reports
+
+    terms = ("headache", "nausea", "dizziness", "somnolence", "fatigue")
+    _, counts = build_reports("drug", {"perturbation_id": "D", "perturbation_label": "drug"}, {"HEADACHE": 5, "NAUSEA": 3, "INSOMNIA": 2}, 100,
+                              {term.upper(): 50 for term in terms}, 100000, {term: term for term in terms}, set(), "2026-12-05")
+    assert counts["reactions_with_drug"] - counts["reactions_on_a_symptom"] < 0
+    write_json(tmp_path / "faers_v5" / "faers_summary.json", {"totals": counts})
+    source = next(source for source in report.SUMMARY_SOURCES if source.identifier == "faers_faers_v5")
+    section = summary_section(tmp_path, source)
+    assert section.counts and all(row.count is not None and row.count >= 0 for row in section.counts)
+    assert not any("derived" in row.read_from for row in section.counts)
+    assert source.notes == (report.FAERS_REACTIONS_NOTE,)
+
+
+def test_the_stage_lines_quote_the_step_names_the_rebuild_uses():
+    """Review C, F6 (5 December 2026): the v5 steps are named "... v5 (fine constructs)" in the rebuild."""
+    rebuild = (REPOSITORY_ROOT / "scripts" / "rebuild_data_layer.sh").read_text(encoding="utf-8")
+    for table_name in ("v5", "v4"):
+        step_name = report.STEP_NAME_OF_TABLE.get(table_name, table_name)
+        assert f'"OnSIDES reports {step_name}"' in rebuild and f'"evidence table {step_name}"' in rebuild
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# construction (c) of decision 9.112 (6 December 2026)
+
+
+def test_a_difference_reads_an_absent_kept_key_as_zero_only_when_told_to():
+    zero = RecordedDifference(("total",), ("turned",), "edges", "read as zero", optional=True, kept_zero_when_absent=True)
+    plain = RecordedDifference(("total",), ("turned",), "edges", "plain", optional=True)
+    rows = counts_recorded_in({"total": 7}, "s.json", (zero, plain))
+    assert [(row.reason, row.count) for row in rows] == [("read as zero", 7)]
+    assert rows[0].read_from == "`s.json`: total minus turned (derived; turned is not in the file and reads as 0)"
+    assert counts_recorded_in({"turned": 2}, "s.json", (zero,)) == [], "an absent total still gives no row"
+    present = counts_recorded_in({"total": 7, "turned": 2}, "s.json", (zero,))
+    assert [row.count for row in present] == [5] and present[0].read_from == "`s.json`: total minus turned (derived)"
+
+
+def test_the_neuronal_variant_does_not_count_a_turned_pore_edge_as_removed(tmp_path):
+    """Under pores_and_clamped_pools a Human-GEM pore edge turned round to the flux at rest is in edges_removed as
+    written though the graph still holds it, turned; the import counts those under human_gem_pore_edges_turned, and
+    the report subtracts them. A summary written before 6 December 2026 has no such key and turned no edge."""
+    source = next(source for source in report.SUMMARY_SOURCES if source.identifier == "neuronal_variant")
+    summary_path = tmp_path / "graph_full_neuronal" / "neuronal_variant_summary.json"
+
+    def edges_row(summary: dict):
+        write_json(summary_path, summary)
+        return next(row for row in summary_section(tmp_path, source).counts if row.left_out == "edges")
+
+    turned = edges_row({"edges_removed": 10, "human_gem_pore_edges_turned": 4})
+    assert turned.count == 6 and "edges_removed minus human_gem_pore_edges_turned" in turned.read_from
+    assert "human_gem_pore_edges_turned" in turned.reason
+    assert edges_row({"edges_removed": 10, "human_gem_pore_edges_turned": 0}).count == 10
+    older = edges_row({"edges_removed": 10})
+    assert older.count == 10 and "is not in the file and reads as 0" in older.read_from

@@ -1,0 +1,29 @@
+# P5 curation, batch 7: the remaining medications, and those for which no source read names an enzyme. Same format.
+perampanel | CYP3A4 | main | in vitro; label "CYP3A4/5" | primarily mediated by CYP3A4/5 and to a lesser extent by CYP1A2 and CYP2B6 |
+perampanel | CYP1A2 | minor |  | primarily mediated by CYP3A4/5 and to a lesser extent by CYP1A2 and CYP2B6 |
+perampanel | CYP2B6 | minor |  | primarily mediated by CYP3A4/5 and to a lesser extent by CYP1A2 and CYP2B6 |
+aspirin | UGT1A6 | contributing |  | - | ChEMBL only (two DOIs and a textbook); the single-ingredient label read (set 0058175f-3474-40c3-a046-6cfaec86d84b) names no enzyme; ChEMBL also names "Esterases" without a member; CPIC CYP2C9 level C (no recommendation)
+bupivacaine | (label silent) | unknown |  | - | single-ingredient label read (set 0e6a55f0-5107-4ea9-9ee1-5c6c09bbe4a6) names no enzyme
+dihydrocodeine | (label silent) | unknown |  | - | only a combination label exists on openFDA; it names no enzyme for this ingredient
+retigabine | (N-glucuronidation and N-acetylation, enzymes not named) | unknown | EMA Trobalt product information: "A substantial fraction of the retigabine dose is converted to inactive N-glucuronides ... There is no evidence for hepatic oxidative metabolism of retigabine or NAMR by cytochrome P450 enzymes" | - | no FDA label on openFDA (withdrawn); EMA read
+benperidol | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row; not an EMA centrally authorised product; not in FDA's tables or CPIC
+betahistine | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row; not in FDA's tables or CPIC
+bromazepam | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row; not in FDA's tables or CPIC
+dothiepin | (no source read) | unknown |  | - | openFDA: no label (queried as dosulepin and dothiepin); ChEMBL: no metabolism row; not in FDA's tables or CPIC
+ethotoin | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+flunitrazepam | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+maprotiline | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+methysergide | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+moclobemide | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+pergolide | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+procyclidine | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+promazine | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+propoxyphene | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no molecule matched the name queried
+reboxetine | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+secobarbital | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+sulpiride | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+thiopental | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+thiothixene | (label silent) | unknown |  | - | label found on the second request (set 313e893c-a6d0-46ae-e063-6294a90a6025) names no enzyme
+trifluoperazine | (label silent) | unknown |  | - | label found on the second request (set 069d3469-138b-4e4f-a7bb-6acac5f86abb) names no enzyme
+trimethadione | (no source read) | unknown |  | - | openFDA: no label (two queries); ChEMBL: no metabolism row
+zopiclone | (no source read) | unknown |  | - | openFDA: no label (two queries; eszopiclone is a different product); ChEMBL: no metabolism row

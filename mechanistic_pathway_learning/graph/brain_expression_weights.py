@@ -15,7 +15,8 @@ Protein Atlas detection threshold of 1 nCPM:
     w_k(g) = x_k(g) / (max_j x_j(g) + 1)
 
 so a gene's own top class gets nearly 1 (TH in dopaminergic neurons: 388 / 389), a class at a fiftieth of the top gets
-about 0.02 (MBP in dopaminergic neurons, where its 112 nCPM is likely ambient RNA against 5,606 in oligodendrocytes), and
+about 0.02 (MBP in dopaminergic neurons, where its 112 nCPM is likely ambient RNA against 5,606 in oligodendrocytes;
+both examples are the classes built before 4 December 2026, the dopaminergic one then atlas cluster 395), and
 a gene at a few nCPM everywhere stays below 1 everywhere (2 nCPM in every class gives 2 / 3). The relative form follows
 the specificity of a gene across classes rather than its absolute level, because pseudobulk single-nucleus profiles
 carry ambient RNA that gives most genes a few nCPM in every class. Ambient RNA in brain single-nucleus data is
@@ -28,7 +29,7 @@ SNAP25 reads 43 to 118 nCPM in oligodendrocytes, astrocytes and microglia, and 6
 
 A class's value for a gene is its largest nCPM over the class's cluster types (brain_expression_descriptors
 .hpa_cell_class_table), taken gene by gene. A ratio of two genes' class values can therefore pair different cluster
-types: the excitatory VAMP1 share reads 0.166 that way (VAMP1 from the lower rhombic lip, VAMP2 from thalamic
+types: in the release read until 23 November 2026 the excitatory VAMP1 share read 0.166 that way (VAMP1 from the lower rhombic lip, VAMP2 from thalamic
 neurons), against a median of 0.047 over the forebrain excitatory cluster types (decision 9.68). Complex gates are
 barely affected: the minimum over subunits of class maxima exceeds the maximum over cluster types of the minimum by
 more than 1.5 times in 0.4 percent of Human-GEM "and"-rule and class pairs (24 October 2026, on a scratch graph).

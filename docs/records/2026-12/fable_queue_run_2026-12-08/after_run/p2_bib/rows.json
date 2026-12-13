@@ -1,0 +1,260 @@
+[
+ [
+  "wang2016tmco1",
+  "27212239",
+  "re-confirmed",
+  [],
+  []
+ ],
+ [
+  "abbas2020structure",
+  "32165585",
+  "re-confirmed",
+  [],
+  []
+ ],
+ [
+  "rasola1995molecular",
+  "7589472",
+  "re-confirmed",
+  [],
+  []
+ ],
+ [
+  "uchida2015major",
+  "25809983",
+  "re-confirmed",
+  [],
+  []
+ ],
+ [
+  "yu1995variable",
+  "7876199",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement"
+  ],
+  []
+ ],
+ [
+  "toyoshima2004structural",
+  "15189143",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement",
+   "empty number field dropped"
+  ],
+  []
+ ],
+ [
+  "vanoevelen2005secretory",
+  "15831496",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement",
+   "DOI letter case set to PubMed's (10.1074/jbc.M501026200)"
+  ],
+  [
+   "DOI letter case: PubMed 10.1074/jbc.M501026200, Europe PMC 10.1074/jbc.m501026200"
+  ]
+ ],
+ [
+  "mak2015inositol",
+  "25555684",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement"
+  ],
+  []
+ ],
+ [
+  "bong2024tmco1",
+  "39353922",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement",
+   "saved full-text file named",
+   "accented letters in author names written as TeX escapes"
+  ],
+  []
+ ],
+ [
+  "mcgilvray2020er",
+  "32820719",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement",
+   "DOI letter case set to PubMed's (10.7554/eLife.56889)",
+   "saved full-text file named",
+   "empty number field dropped"
+  ],
+  [
+   "DOI letter case: PubMed 10.7554/eLife.56889, Europe PMC 10.7554/elife.56889",
+   "pages: PubMed gives none, Europe PMC e56889 (used)"
+  ]
+ ],
+ [
+  "yang2022ca2",
+  "35927240",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement",
+   "saved full-text file named",
+   "duplicate last author removed (12 authors, as PubMed)",
+   "title markup written Ca2+"
+  ],
+  [
+   "author list: Europe PMC lists Tang Tie-Shan twice (13 names), PubMed once (12)",
+   "title markup: PubMed Ca^2+^, Europe PMC HTML sup tags"
+  ]
+ ],
+ [
+  "baker2013role",
+  "23639769",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement"
+  ],
+  []
+ ],
+ [
+  "musshoff1996formaldehyde",
+  "8891913",
+  "re-confirmed",
+  [],
+  []
+ ],
+ [
+  "rokka2009pxmp2",
+  "19352492",
+  "re-confirmed",
+  [
+   "accented letters in author names written as TeX escapes"
+  ],
+  []
+ ],
+ [
+  "shcheynikov2008slc26a4",
+  "18565999",
+  "re-confirmed, corrected",
+  [
+   "pmcid PMC2538934 added from PubMed"
+  ],
+  [
+   "PMC id: PubMed PMC2538934, Europe PMC none"
+  ]
+ ],
+ [
+  "yoshida2004mechanism",
+  "15155570",
+  "re-confirmed",
+  [],
+  []
+ ],
+ [
+  "hagos2008organic",
+  "18365245",
+  "re-confirmed",
+  [
+   "accented letters in author names written as TeX escapes"
+  ],
+  []
+ ],
+ [
+  "brauburger2011sodium",
+  "21264516",
+  "re-confirmed",
+  [],
+  []
+ ],
+ [
+  "barrett1975reaction",
+  "1218095",
+  "re-confirmed",
+  [],
+  []
+ ],
+ [
+  "banerjee2022mitochondrial",
+  "34428349",
+  "re-confirmed",
+  [
+   "accented letters in author names written as TeX escapes"
+  ],
+  []
+ ],
+ [
+  "brocker2010aldehyde",
+  "20207735",
+  "re-confirmed, corrected",
+  [
+   "DOI letter case set to PubMed's (10.1074/jbc.M109.077925)"
+  ],
+  [
+   "DOI letter case: PubMed 10.1074/jbc.M109.077925, Europe PMC 10.1074/jbc.m109.077925"
+  ]
+ ],
+ [
+  "timney2016simple",
+  "27697925",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement"
+  ],
+  []
+ ],
+ [
+  "matskevitch1999functional",
+  "10358010",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement",
+   "accented letters in author names written as TeX escapes"
+  ],
+  []
+ ],
+ [
+  "juge2009vesicular",
+  "19843525",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement",
+   "DOI letter case set to PubMed's (10.1074/jbc.M109.062414)"
+  ],
+  [
+   "DOI letter case: PubMed 10.1074/jbc.M109.062414, Europe PMC 10.1074/jbc.m109.062414"
+  ]
+ ],
+ [
+  "chen2023cryo",
+  "36867705",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement",
+   "title markup written Ca2+/Mn2+"
+  ],
+  [
+   "title markup only: PubMed Ca^2+^/Mn^2+^, Europe PMC HTML sup tags"
+  ]
+ ],
+ [
+  "maruyama2001inhibitory",
+  "11290381",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement"
+  ],
+  []
+ ],
+ [
+  "cooper2004role",
+  "15016471",
+  "settled from DRAFT",
+  [
+   "DRAFT sentence replaced by the PubMed and Europe PMC statement"
+  ],
+  [
+   "no field differs; Europe PMC alone lists an erratum (Neurochem Int. 2004 Oct;45(5):783)"
+  ]
+ ]
+]

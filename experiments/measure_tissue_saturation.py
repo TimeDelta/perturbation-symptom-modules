@@ -17,14 +17,15 @@ has no gene of its own and takes the mean of the shares of the genes in its Huma
 metabolite node takes the mean over the reactions it takes part in. A node that none of these reaches carries no
 weight and does not enter any tissue's mean.
 
-Propagation. The recurrence is the linear-response encoder's, h(t+1) = (1 - damping) h(t) + damping (A h(t) + u)
-with the registered damping of 0.5, but every relation's gain is 1 and the adjacency is the mean over incoming
+Propagation. The recurrence is the linear-response encoder's, h(t+1) = A h(t) + u, undamped since the owner's ruling
+of 7 December 2026 (damping 0.5 before then), but every relation's gain is 1 and the adjacency is the mean over incoming
 edges. This is a structural measurement of where a perturbation goes, not a model: the gains are learned and no
 model has been trained on this table, so reading peak steps off untrained gains would measure the initialisation.
 The script runs past the 8 steps every run before 12 October 2026 ran on purpose, because 13.8 recorded that the
-propagation was cut off before it settles and a peak can only be seen if the window reaches it. Since 02cc15b (12
-October 2026) the registered encoder iterates to a fixed point (tolerance 1e-3, at most 60 steps), so the 8-step
-readings this script prints are a comparison with the earlier window and not a statement about the registered encoder.
+propagation was cut off before it settles and a peak can only be seen if the window reaches it. From 02cc15b (12
+October 2026) the registered encoder iterated to a fixed point (tolerance 1e-3, at most 60 steps), and since 2 December
+2026 it solves for the fixed point by the root-finder of decision 9.157, so the 8-step readings this script prints are
+a comparison with the earlier window and not a statement about the registered encoder.
 
 Nothing here changes a label, a graph, a model or a model input; it writes a document and a table of curves.
 
@@ -48,12 +49,13 @@ GTEX_MEDIAN_TPM = Path("data/raw/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_media
 OUTPUT_DOCUMENT = Path("docs/generated/tissue_saturation.md")
 OUTPUT_CURVES = Path("data/processed/tissue_saturation/curves.csv")
 RULE_TOKEN = re.compile(r"[A-Za-z0-9_.-]+")
-# History: every run before 12 October 2026 propagated a fixed 8 steps. Since commit 02cc15b the registered encoder
-# iterates to DEFAULT_FIXED_POINT_TOLERANCE (1e-3) within DEFAULT_MAX_PROPAGATION_STEPS (60), both in
-# mechanistic_pathway_learning/models/linear_response_encoder.py, so the 8-step readings below are a comparison with
-# that earlier window, not with the registered encoder.
+# History: every run before 12 October 2026 propagated a fixed 8 steps. From commit 02cc15b the registered encoder
+# iterated to DEFAULT_FIXED_POINT_TOLERANCE (1e-3) within DEFAULT_MAX_PROPAGATION_STEPS (60), both in
+# mechanistic_pathway_learning/models/linear_response_encoder.py, and since 2 December 2026 it solves for the fixed
+# point by the root-finder of decision 9.157, so the 8-step readings below are a comparison with that earlier window,
+# not with the registered encoder.
 STEPS_BEFORE_FIXED_POINT = 8
-REGISTERED_DAMPING = 0.5
+REGISTERED_DAMPING = 1.0  # no damping, the owner's ruling of 7 December 2026 (0.5 before then); mirrors the registered encoder
 REGISTERED_CONTRACTION = 0.9  # the encoder bounds every relation gain by this, which is what makes the iteration converge
 
 
@@ -142,7 +144,9 @@ def main() -> None:
     parser.add_argument("--graph-dir", type=Path, default=Path("data/processed/graph_full_neuronal_split_binders"))
     parser.add_argument("--evidence-dir", type=Path, default=Path("data/processed/evidence_full_v4"))
     parser.add_argument("--perturbation-type", default="drug", choices=("drug", "gene", "both"))
-    parser.add_argument("--steps", type=int, default=24, help="propagation steps; every run before 12 October 2026 ran 8, the registered encoder iterates to a fixed point")
+    parser.add_argument("--steps", type=int, default=24,
+                        help="propagation steps; every run before 12 October 2026 ran 8, the registered encoder solves for its fixed point "
+                             "(decision 9.157)")
     parser.add_argument("--damping", type=float, default=REGISTERED_DAMPING)
     parser.add_argument("--contraction", type=float, default=REGISTERED_CONTRACTION,
                         help="the gain given to every relation; the encoder bounds its learned gains by this")
@@ -255,7 +259,8 @@ def main() -> None:
              f"({arguments.perturbation_type}) from `{arguments.evidence_dir}`. "
              f"{arguments.steps} propagation steps at damping {arguments.damping} with every relation gain at "
              f"{arguments.contraction}, the encoder's contraction bound. Every run before 12 October 2026 ran {STEPS_BEFORE_FIXED_POINT} steps; "
-             "since commit 02cc15b the registered encoder iterates to a fixed point (tolerance 1e-3, at most 60 steps), so the "
+             "from commit 02cc15b the registered encoder iterated to a fixed point (tolerance 1e-3, at most 60 steps), and "
+             "since 2 December 2026 it solves for the fixed point by the root-finder of decision 9.157, so the "
              f"{STEPS_BEFORE_FIXED_POINT}-step readings below compare with that earlier window.",
              "A structural measurement: every relation's gain is 1, because the gains are learned and no model has "
              "been trained on this table. Nothing here changes a label, a graph or a model input.", "",

@@ -1,0 +1,21 @@
+113 Tissue_ attributes
+Tissue_Hypothalamus (HTH) - mammillary region of HTH (HTHma)
+Tissue_Hypothalamus (HTH) - mammillary region of HTH (HTHma) - mammillary nucleus - MN
+Tissue_Hypothalamus (HTH) - mammillary region of HTH (HTHma) - tuberal region of HTH - HTHtub
+Tissue_Hypothalamus (HTH) - preoptic region of HTH - HTHpo
+Tissue_Hypothalamus (HTH) - preoptic region of HTH - HTHpo (medial preoptic nucleus, MPN) - supraoptic region of HTH - HTHso (paraventricular nucleus, PV)
+Tissue_Hypothalamus (HTH) - supraoptic region of HTH - HTHso
+Tissue_Hypothalamus (HTH) - supraoptic region of HTH - HTHso (anterior hypothalamic nucleus, AHN) - tuberal region of HTH - HTHtub (ventromedial and dorsomedial hypothalamic nucleic nuclei, VMH, DMH)
+Tissue_Hypothalamus (HTH) - supraoptic region of HTH - HTHso (anterior hypothalamic nucleus, AHN) - tuberal region of HTH - HTHtub (ventromedial hypothalamic nucleus, VMH)
+Tissue_Hypothalamus (HTH) - tuberal region of hypothalamus - HTHtub
+Tissue_Myelencephalon (medulla oblongata) (Mo) - afferent nuclei of cranial nerves in medulla oblongata - MoAN
+Tissue_Myelencephalon (medulla oblongata) (Mo) - medullary reticular formation (MoRF) & efferent nuclei of cranial nerves in the medulla oblongata (MoEN) - MoRF-MoEN
+Tissue_Myelencephalon (medulla oblongata) (Mo) - precerebellar nuclei (PrCbN) - inferior olive - IO
+Tissue_Myelencephalon (medulla oblongata) (Mo) - sensory relay nuclei in medulla oblongata - MoSR
+Tissue_Pons (Pn) - Pontine Nucleus - PN
+Tissue_Pons (Pn) - Pontine reticular formation (PnRF) - parabrachial nuclei - PB
+Tissue_Pons (Pn) - Pontine reticular formation - PnRF
+Tissue_Pons (Pn) - afferent nuclei of cranial nerves in pons - PnAN
+Tissue_Pons (Pn) - efferent nuclei of cranial nerves in pons - PnEN
+Tissue_Pons (Pn) - other nuclei in pontine tegmentum (XPnTg) - dorsal tegmental nucleus - DTg
+any CVO name: []

@@ -1,0 +1,17 @@
+# The saved pages of docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.md, its checks and its correction rounds, which cite them in the session's scratch folder as A_mar11311_pages/ (here pass/), A_mar11311_verify1_pages/ (here check_round1/), A_mar11311_fix1_pages/ (here fix_round1/), A_mar11311_fix2_pages/ (here fix_round2/), filed under docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08_pages/. Not committed (docs/records/2026-12/.gitignore); a copy is kept at data/raw/public_pages/fable_queue_2026-12-08/answers_mar11311_sheet_5_to_9_2026-12-08_pages/ (gitignored, as data/raw/ is) on the machine where the passes ran. Filed 8 December 2026.
+path	bytes	sha256
+pass/2367f4b132a2ea9b.txt	11018	2367f4b132a2ea9b41a458801de92eb0ddad93f3fd8f42d32f527ad4c4ca3d04
+pass/2367f4b132a2ea9b.txt.json	678	7da0319534ac107db16b0626af87f0effc0a140da13c4c91d1427cf5f134e498
+pass/f4e9881acc80ff3b.txt	5165	f4e9881acc80ff3b752f133460a2e735b54af2b98049fb510e5c13eb9d31b84b
+pass/f4e9881acc80ff3b.txt.json	562	c13e1cdb086137e97b81f2c988a1274c9938386b4a6b580147cdb271a095bafd
+pass/fd53e814810b7274.txt	4940	fd53e814810b72743afe605c7b102a966e5b94187262e46d1ca155448c1f34dd
+pass/fd53e814810b7274.txt.json	563	71b1a5912f5c9271d7b5e9b3d736d6918080f6d87128f00e27b997476cd4df6e
+check_round1/0acd1e25d935e829.txt	8277	0acd1e25d935e8297cb2bd000ef315ef9eb935d491440ede020acdc9e071b351
+check_round1/0acd1e25d935e829.txt.json	496	604b087f540a985ee85ab25c3b470dcb83434531402e4a6e48eb723f7c93a5ea
+check_round1/c27403183b5bdb90.txt	2452	c27403183b5bdb90a3f794450bde493ce5e088cd97fdf21f421252a7dda44ecc
+check_round1/c27403183b5bdb90.txt.json	339	9d1d9eb9e60ce61c7b65318da13c420d27b4145e6c4aaac4e2e514e7f7d2b25a
+fix_round1/34d426cff98aae42.html	2720	34d426cff98aae4205c163a726ad865a1b7ee61ea916b6fe4f06bfe6fd9c3531
+fix_round1/34d426cff98aae42.html.json	752	07c47a6b5817625fb9fec11803d1d5f20f1f38bd7cdadabc82d7f508373c2f8b
+fix_round1/5135c0763afc7995.html	2707	5135c0763afc7995402d3eb1aa7bc8c8627dcdc11e19d946fffb06bd8ea74bed
+fix_round1/5135c0763afc7995.html.json	742	6059be9f083c741964bd78c865a752914d39a6dbbe7cc70faf89f70b3d25783e
+fix_round2/sciencedirect_S0014483596901864_reader_output.txt	430	99c6b68adc758c405f5ad32130de7d4a1c51f6abcbba614f11a48543ea4a94d3

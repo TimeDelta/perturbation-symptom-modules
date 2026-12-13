@@ -74,6 +74,19 @@ def test_the_weighted_median_follows_the_weights():
     assert weighted_statistic(values, mask, torch.tensor([[[0.1, 0.1, 0.1, 5.0]]]), "median").item() == 10.0
 
 
+def test_equal_weights_give_the_unweighted_median_only_at_an_odd_count():
+    """weighted_statistic's docstring (corrected 5 December 2026): at an even count of reached members the weighted
+    median with equal weights is the lower middle value, the unweighted median the mean of the two middle values."""
+    even = torch.tensor([[[-3.0, 1.0, 2.0, 10.0]]])
+    even_mask = torch.ones_like(even, dtype=torch.bool)
+    assert masked_statistic(even, even_mask, "median").item() == 1.5
+    assert weighted_statistic(even, even_mask, torch.ones_like(even), "median").item() == 1.0
+    odd = torch.tensor([[[-3.0, 1.0, 2.0, 10.0]]])
+    odd_mask = torch.tensor([[[True, True, True, False]]])
+    assert masked_statistic(odd, odd_mask, "median").item() == 1.0
+    assert weighted_statistic(odd, odd_mask, torch.ones_like(odd), "median").item() == 1.0
+
+
 @pytest.mark.parametrize("statistic", MIXTURE_STATISTICS)
 def test_a_module_reached_at_no_member_has_value_zero(statistic):
     values, mask = random_members()
@@ -155,3 +168,18 @@ def test_the_reached_offset_applies_only_where_a_member_is_reached_and_not_in_th
     control = ModuleReadout("menu_without_reached_offset", num_modules=1, num_node_types=4, settings=TrainingSettings())
     assert control.reached_offset is None
     assert torch.all(control.activation_logit(values, reached, member_type, adjacency) == 0.0)
+
+
+def test_the_page_reads_the_planted_ceiling_whichever_readouts_were_run():
+    """render with --readouts leaving out READOUTS[0] and `menu` (fixed 5 December 2026): the planted ceiling, which does
+    not depend on the readout, is read from the readout that was run instead of printing nan, and the mixture table of
+    the `menu` readout is left out instead of printing nan%."""
+    from experiments.run_planted_module_readout_test import render
+
+    modules = [{"kind": kind, "spearman_with_planted_value": 0.5, "auroc": 0.7, "planted_auroc": 0.8,
+                "largest_mixture_statistic": "mean"} for kind in MODULE_KINDS]
+    runs = [{"num_training": 10, "readout": READOUTS[-1], "churn_rate": 0.0, "modules": modules}]
+    page = render(runs, SMALL_WORLD, TrainingSettings(), [0], [10], [0.0],
+                  {"module_reached_fraction": 0.5, "reached_member_fraction": 0.5}, "stamp", 1.0)
+    assert "| mean | 0.800 |" in page
+    assert "nan%" not in page and "Menu modules under the `menu` readout" not in page

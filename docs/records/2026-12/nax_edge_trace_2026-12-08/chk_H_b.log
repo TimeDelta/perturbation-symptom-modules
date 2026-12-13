@@ -1,0 +1,367 @@
+ion charges read from the ChEBI term Reactome names: {'MAM02519': 1, 'MAM02200': 1, 'MAM01413': 2, 'MAM01442': -1, 'MAM02482': 2, 'MAM02144': -1}
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/nax_edge_challenge_1208/chk_src_b/mechanistic_pathway_learning/graph/neurotransmission_regulation.py:76: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  new_nodes = pd.concat([nodes, pd.DataFrame(new_rows, columns=nodes.columns)], ignore_index=True)
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/nax_edge_challenge_1208/chk_src_b/mechanistic_pathway_learning/graph/redox_pools.py:111: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  new_nodes = pd.concat([nodes, pd.DataFrame(new_rows, columns=nodes.columns)], ignore_index=True)
+{
+ "membrane_potential_build": "pores_and_clamped_pools",
+ "conductance_edges": {
+  "5-HT3": 2,
+  "AMPA": 4,
+  "Ca2+": 7,
+  "Cl-": 11,
+  "HCN": 2,
+  "K+": 17,
+  "NALCN": 2,
+  "NMDA": 1,
+  "Na+": 4,
+  "Nav": 1,
+  "P2X": 1,
+  "TRPM4/5": 1,
+  "kainate": 2,
+  "nicotinic, neuronal": 3
+ },
+ "pores_without_a_conductance_edge": [
+  "MAR01529 (Na+/Ca2+-NH4+ Antiport): moves ['Ca2+', 'Na+']",
+  "MAR04932 (transport of glutamate (cytosol to extracellular)): moves ['K+', 'Na+']",
+  "MAR05447 (transport of aspartate (cytosol to extracellular)): moves ['K+', 'Na+']",
+  "MAR07631 (transport of Ca2+ and K+ (cytosol to extracellular)): moves ['Ca2+', 'K+', 'Na+']",
+  "MAR07632 (transport of Ca2+ and Na+ (cytosol to extracellular)): moves ['Ca2+', 'Na+']",
+  "MAR07639 (transport of D-aspartate (cytosol to extracellular)): moves ['K+', 'Na+']",
+  "RCT_210404 (SLC1A1-3,6,7 exchange L-Glu, H+ and 3Na+ for K+): moves ['K+', 'Na+']",
+  "RCT_444008 (SLC6A4 co-transports 5HT, Cl-, Na+ from extracellular region to cytosol): moves ['Cl- (Reactome)', 'Na+']",
+  "RCT_936897 (ATP1A:ATP1B:FXYD exchanges 3Na+ for 2K+): moves ['K+', 'Na+']"
+ ],
+ "excluded_by_the_ion_matched_test": [
+  "MAR04910 (transport of Na+ and Pi (cytosol to extracellular)): moves Na+, catalysed by SLC17A3",
+  "MAR05305 (transport of alanine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05328 (transport of aspartate (cytosol to extracellular)): moves Na+, catalysed by SLC1A1",
+  "MAR05330 (transport of glutamate (cytosol to extracellular)): moves Na+, catalysed by SLC1A1, SLC1A7",
+  "MAR05604 (transport of alanine and serine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05609 (transport of alanine and cysteine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05614 (transport of alanine and threonine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05633 (transport of alanine and serine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05639 (transport of cysteine and serine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05644 (transport of serine and threonine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05708 (transport of alanine and cysteine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05709 (transport of cysteine and glutamine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05710 (transport of cysteine and serine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05717 (transport of asparagine and cysteine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05719 (transport of cysteine and threonine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05783 (transport of alanine and threonine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05785 (transport of serine and threonine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR05790 (transport of cysteine and threonine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR06377 (transport of cysteine (cytosol to extracellular)): moves Na+, catalysed by SLC1A4",
+  "MAR07753 (Transport of Hydroxy-Proline): moves Na+, catalysed by SLC1A4",
+  "RCT_2872463 (SLC9C1 exchanges Na+ for H+): moves Na+, catalysed by SLC9C1"
+ ],
+ "pores_assembling_several_classes": [],
+ "classes_assembled_beside_unclassed_pore_catalysts": [
+  "RCT_2730664 (UNC79:UNC80:NALCN transports Na+ extracellular region to cytosol): NALCN (NALCN) beside UNC80"
+ ],
+ "population_nodes_with_a_flagged_conductance": [
+  "MAR_NAX_SODIUM (sodium leak into the cytosol through Nax (SCN7A)): the sodium-only unit, as the build treats its other gated pores closed at rest (the Nav, NMDA and nicotinic classes), with the wild-type potassium permeability unsourced; the weight is the counted unit of 37a (vii), unsourced and waiting on [P 1]; and no edge gates it, its gate (extracellular sodium; endothelin-3 in one laboratory's line) not being in the graph (amendment item 37a, \"Amended 8 December 2026, later: Nax takes the sodium-only conductance unit (option (b))\", option (b) of No. 69 of docs/records/2026-12/owner_question_sheet_2026-12-08.md; docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, section 7.3)"
+ ],
+ "population_splits": {
+  "MAR05433": [
+   "MAR05433_KIR6_1",
+   "MAR05433_KIR6_2"
+  ],
+  "MAR06534": [
+   "MAR06534",
+   "MAR06534_CHLORIDE_PORE"
+  ],
+  "MAR_SODIUM_LEAK": [
+   "MAR_SODIUM_LEAK",
+   "MAR_NAX_SODIUM"
+  ]
+ },
+ "pore_test_carriers": [
+  "SLC26A2 (not annotated with GO:0005216): a carrier, an anion exchanger by UniProt P50443 and TCDB 2.A.53.2.1 (amendment item 37a (vi); docs/item37_rulings_draft_2026-11-13.md, section 8; docs/records/2026-11/item37a_pass_check_2026-11-28.md, rows 99 and new13)",
+  "SLC26A8 (annotated with GO:0005216): a brain-expressed carrier, an anion exchanger by UniProt Q96RN1 and TCDB 2.A.53.2.14 (amendment item 37a (v) and (vi); docs/records/2026-11/item37a_pass_check_2026-11-28.md, rows 98 and new12)"
+ ],
+ "reaction_catalysts_removed": [
+  "ANO10 -> RCTE_2684894: not a chloride channel, by TCDB and UniProt (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "ANO3 -> RCTE_2684894: not a chloride channel, by TCDB and UniProt (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "ANO4 -> RCTE_2684894: TCDB calls it a cation channel as well as a scramblase, so it does not carry the chloride this reaction moves (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "ANO5 -> RCTE_2684894: TCDB calls it an intracellular calcium-activated chloride channel, not this plasma-membrane pore (its disagreement with UniProt recorded there) (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "ANO7 -> RCTE_2684894: a scramblase, by TCDB and UniProt (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "ANO8 -> RCTE_2684894: not a chloride channel, by TCDB and UniProt (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "ANO9 -> RCTE_2684894: neither source supports a function, and it is below the expression threshold (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)"
+ ],
+ "reactome_reactions": 919,
+ "reactome_species": 1930,
+ "curated_reactions": 24,
+ "nodes_added": 2892,
+ "nodes_deleted": 21,
+ "edges_added": 11231,
+ "edges_removed": 199,
+ "membrane_potential_edges": {},
+ "ion_pool_edges_from_human_gem": 802,
+ "voltage_gating_edges": {
+  "Reactome": 5,
+  "curated": 4
+ },
+ "release_reactions": {
+  "RCT_380869": [
+   "MAM01736"
+  ],
+  "RCT_372529": [
+   "MAM01260"
+  ],
+  "RCT_888589": [
+   "MAM00970"
+  ],
+  "RCT_210430": [
+   "MAM01974"
+  ],
+  "RCT_380901": [
+   "MAM02897"
+  ],
+  "RCT_374899": [
+   "MAM02617"
+  ],
+  "MAR_HISTAMINE_RELEASE": [
+   "MAM02124"
+  ],
+  "MAR_GLYCINE_RELEASE": [
+   "MAM01986"
+  ]
+ },
+ "vesicular_shortcut_reactions_deleted": [
+  "MAR00052 (5-Hydroxy-L-Tryptophan Secretion via Secretory Vesicle (ATP Driven)), catalysed by SLC18A1, SLC18A2",
+  "MAR00058 (Acetylcholine Secretion via Secretory Vesicle (ATP Driven)), catalysed by SLC18A3",
+  "MAR00065 (Adrenaline Secretion via Secretory Vesicle (ATP Driven)), catalysed by SLC18A1, SLC18A2",
+  "MAR00087 (B-Alanine Secretion via Secretory Vesicle (ATP Driven)), catalysed by SLC32A1",
+  "MAR00334 (Secretion of Dopamine via Secretory Vesicle (ATP Driven)), catalysed by SLC18A1, SLC18A2",
+  "MAR01314 (GABA Secretion via Secretory Vesicle (ATP Driven)), catalysed by SLC32A1",
+  "MAR01396 (Secretion of Glycine via Secretory Vesicle (ATP Driven)), catalysed by SLC32A1",
+  "MAR01442 (Histamine Secretion via Secretory Vesicle (ATP Driven)), catalysed by SLC18A1, SLC18A2",
+  "MAR01555 (Secretion of Noradrenaline via Secretory Vesicle (ATP Driven)), catalysed by SLC18A1, SLC18A2",
+  "MAR05332 (transport of glutamate (cytosol to extracellular)), catalysed by SLC17A6, SLC17A7, SLC17A8",
+  "MAR07633 (transport of histamine (cytosol to extracellular)), catalysed by SLC18A1, SLC18A2",
+  "MAR07634 (transport of 5-hydroxy-L-tryptophan (cytosol to extracellular)), catalysed by SLC18A1, SLC18A2",
+  "MAR07635 (transport of adrenaline (cytosol to extracellular)), catalysed by SLC18A1, SLC18A2",
+  "MAR07636 (transport of dopamine (cytosol to extracellular)), catalysed by SLC18A1, SLC18A2",
+  "MAR07637 (transport of noradrenaline (cytosol to extracellular)), catalysed by SLC18A1, SLC18A2",
+  "MAR07681 (transport of acetylcholine (cytosol to extracellular)), catalysed by SLC18A3",
+  "MAR07736 (transport of beta-alanine (cytosol to extracellular)), catalysed by SLC32A1",
+  "MAR07737 (transport of glycine (cytosol to extracellular)), catalysed by SLC32A1",
+  "MAR07738 (transport of 4-aminobutyrate (cytosol to extracellular)), catalysed by SLC32A1"
+ ],
+ "human_gem_reactions_replaced_by_curated_ones": {
+  "MAR01527": "Sodium Transport (Uniport) lumps the Nav, HCN, NALCN, ENaC and TPCN families, whose voltage dependence differs; split into MAR_NAV_SODIUM, MAR_HCN_CURRENT, MAR_SODIUM_LEAK and MAR_ENAC_SODIUM"
+ },
+ "vesicular_shortcut_catalysis_removed": [],
+ "calcium_store_pools": [
+  "NEURON_MAM01413i",
+  "NEURON_MAM01413l",
+  "NEURON_MAM01413m",
+  "NEURON_MAM01413r"
+ ],
+ "store_sensor_edges": 2,
+ "misplaced_catalysis_removed": [
+  "ATP2A1 -> MAR07629 (transport of Ca2+ (cytosol to extracellular)): SERCA pumps calcium into the SR and ER lumen (RCT_427910), not out of the cell",
+  "ATP2A2 -> MAR07629 (transport of Ca2+ (cytosol to extracellular)): SERCA pumps calcium into the SR and ER lumen (RCT_427910), not out of the cell",
+  "ATP2A3 -> MAR07629 (transport of Ca2+ (cytosol to extracellular)): SERCA pumps calcium into the SR and ER lumen (RCT_427910), not out of the cell",
+  "ATP2C1 -> MAR07629 (transport of Ca2+ (cytosol to extracellular)): SPCA pumps calcium into the Golgi lumen (RCT_936883), not out of the cell",
+  "ATP2C2 -> MAR07629 (transport of Ca2+ (cytosol to extracellular)): SPCA pumps calcium into the Golgi lumen (RCT_936883), not out of the cell",
+  "SLC8B1 -> MAR09580 (transport of Li+ (cytosol to extracellular)): NCLX is the mitochondrial Na+/Ca2+ exchanger (RCT_8949688), not a plasma-membrane one"
+ ],
+ "entity_members_removed": [
+  "CHRND -> RCTE_629590 (O-Acetylcholine bound to Acetylcholine receptor): a muscle-type nicotinic subunit: that receptor sits on no central cell class and its subunits leave the neuronal entities (amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)",
+  "CHRNE -> RCTE_629590 (O-Acetylcholine bound to Acetylcholine receptor): a muscle-type nicotinic subunit: that receptor sits on no central cell class and its subunits leave the neuronal entities (amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)",
+  "CHRNG -> RCTE_629590 (O-Acetylcholine bound to Acetylcholine receptor): a muscle-type nicotinic subunit: that receptor sits on no central cell class and its subunits leave the neuronal entities (amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)",
+  "CHRNA1 -> RCTE_629600 (0-acteylcholine bound to calcium permeable nictonic acteylcholine receptor complex): a muscle-type nicotinic subunit: that receptor sits on no central cell class and its subunits leave the neuronal entities (amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)",
+  "CHRNA1 -> RCTE_629581 (Highly calcium permeable postsynaptic  nicotinic acetylcholine receptors): a muscle-type nicotinic subunit: that receptor sits on no central cell class and its subunits leave the neuronal entities (amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)",
+  "CHRNA1 -> RCTE_629586 (Highly calcium permeable nicotinic acetylcholine receptors): a muscle-type nicotinic subunit: that receptor sits on no central cell class and its subunits leave the neuronal entities (amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)",
+  "CHRNA1 -> RCTE_629592 (O-acteylcholine bound to calcium permeable postsynaptic nicotinic acetylcholine receptors): a muscle-type nicotinic subunit: that receptor sits on no central cell class and its subunits leave the neuronal entities (amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)",
+  "CHRND -> RCTE_629576 (Highly sodium permeable nicotinic acetylcholine receptors): a muscle-type nicotinic subunit: that receptor sits on no central cell class and its subunits leave the neuronal entities (amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)",
+  "CHRNE -> RCTE_629576 (Highly sodium permeable nicotinic acetylcholine receptors): a muscle-type nicotinic subunit: that receptor sits on no central cell class and its subunits leave the neuronal entities (amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)",
+  "CHRNG -> RCTE_629576 (Highly sodium permeable nicotinic acetylcholine receptors): a muscle-type nicotinic subunit: that receptor sits on no central cell class and its subunits leave the neuronal entities (amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)",
+  "ANO10 -> RCTE_2684894 (ANOs): not a chloride channel, by TCDB and UniProt (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "ANO3 -> RCTE_2684894 (ANOs): not a chloride channel, by TCDB and UniProt (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "ANO4 -> RCTE_2684894 (ANOs): TCDB calls it a cation channel as well as a scramblase, so it does not carry the chloride this reaction moves (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "ANO5 -> RCTE_2684894 (ANOs): TCDB calls it an intracellular calcium-activated chloride channel, not this plasma-membrane pore (its disagreement with UniProt recorded there) (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "ANO7 -> RCTE_2684894 (ANOs): a scramblase, by TCDB and UniProt (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "ANO8 -> RCTE_2684894 (ANOs): not a chloride channel, by TCDB and UniProt (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "ANO9 -> RCTE_2684894 (ANOs): neither source supports a function, and it is below the expression threshold (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b) (resolved from RCT_2684901 to its catalyst RCTE_2684894)",
+  "MCOLN1 -> RCTE_3295582 (TRPs): the mucolipins release calcium from the endolysosome (MAR_TRPML_CALCIUM_RELEASE), not from outside the cell",
+  "MCOLN2 -> RCTE_3295582 (TRPs): the mucolipins release calcium from the endolysosome (MAR_TRPML_CALCIUM_RELEASE), not from outside the cell",
+  "MCOLN3 -> RCTE_3295582 (TRPs): the mucolipins release calcium from the endolysosome (MAR_TRPML_CALCIUM_RELEASE), not from outside the cell",
+  "TRPC4AP -> RCTE_3295582 (TRPs): a scaffold rather than a pore subunit (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 5, which records the ruling and no source read for it)",
+  "TRPV5 -> RCTE_3295582 (TRPs): no pass has shown it on a central cell class, and it stays out until one does (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 5, which records the ruling and no source read for it)",
+  "TRPV6 -> RCTE_3295582 (TRPs): no pass has shown it on a central cell class, and it stays out until one does (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 5, which records the ruling and no source read for it)"
+ ],
+ "currency_added_by_the_name_rule": [
+  "CHEBI15378c",
+  "CHEBI15378e",
+  "CHEBI15378i",
+  "CHEBI15378l",
+  "CHEBI15378m",
+  "CHEBI15378r",
+  "CHEBI15378v",
+  "MAM01413g",
+  "MAM01821v",
+  "MAM01828m",
+  "MAM02040v",
+  "MAM02041i",
+  "MAM02041v",
+  "MAM02144e",
+  "MAM02144l",
+  "MAM02144v",
+  "MAM02200l",
+  "MAM02200r",
+  "MAM02482m",
+  "MAM02519i",
+  "MAM02519m",
+  "MAM02630v",
+  "MAM02631i"
+ ],
+ "currency_removed_by_the_name_rule": [],
+ "base_graph": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/pores37a/build/graph_full_manganese",
+ "release_regulation": {
+  "receptors": 36,
+  "regulation_edges": 89,
+  "inhibitory_edges": 65,
+  "facilitatory_edges": 24,
+  "conflicting_signs_left_out": [],
+  "rows_without_a_release_reaction": []
+ },
+ "oxidative_regulation": {
+  "target_edges": 34,
+  "inactivating_edges": 22,
+  "activating_edges": 12,
+  "source_edges": 26,
+  "conflicting_signs_left_out": [],
+  "species_without_a_human_gem_metabolite": [
+   "ALOX15 -> lipid hydroperoxides",
+   "reactive oxygen species (unspecified oxidant) -> RYR2",
+   "reactive oxygen species (unspecified; thiol oxidant diamide / cadmium-induced oxidation) -> OGG1"
+  ],
+  "genes_absent_from_the_graph": []
+ },
+ "brenda_enzyme_regulation": {
+  "rows_read": 4132,
+  "edges_emitted_by_relation": {
+   "inhibits": 1543,
+   "activates": 479,
+   "cofactor_of": 2098
+  },
+  "edges_emitted": 4120,
+  "skipped": {
+   "metabolite_absent": 0,
+   "enzyme_absent": 1,
+   "relation_unknown": 0,
+   "already_present": 11,
+   "duplicate_within_brenda": 0
+  },
+  "distinct_metabolites": 501,
+  "distinct_enzymes": 1361,
+  "enzyme_nodes": [
+   "gene"
+  ],
+  "accession_resolution": "UniProt accession -> primary gene name -> gene node (before the split)",
+  "accessions_resolvable": 12693,
+  "compartment_policy": "one edge per pair from the c copy where present, else the first in sorted order",
+  "weighting": "none: every pair enters at sign alone, with the reference count and resolution route recorded in evidence_source",
+  "licence": "Creative Commons Attribution License CC BY 4.0, stated on the BRENDA download page and at copy.php"
+ },
+ "curated_dead_end_mechanisms": {
+  "edges_added": 7,
+  "by_relation": {
+   "activates": 4,
+   "catalyzed_by": 1,
+   "cofactor_of": 1,
+   "member_of": 1
+  },
+  "already_present": []
+ },
+ "curated_alternative_members": {
+  "edges_added": 16,
+  "rows": [
+   {
+    "alternative": "GENE:VAMP1",
+    "primary": "GENE:VAMP2",
+    "basis": "gtex_brain_median_tpm_mean",
+    "alternative_value": 47.683692307692304,
+    "primary_value": 281.1730769230769,
+    "share_of_alternative": 0.14499836028684923,
+    "entities_joined": [
+     "RCTE_210372",
+     "RCTE_210380",
+     "RCTE_210441",
+     "RCTE_210458",
+     "RCTE_264786",
+     "RCTE_264795",
+     "RCTE_372534",
+     "RCTE_374911",
+     "RCTE_374939",
+     "RCTE_380573",
+     "RCTE_380575",
+     "RCTE_380900",
+     "RCTE_380903",
+     "RCTE_917748",
+     "RCTE_917774",
+     "RCTE_9670771"
+    ],
+    "entities_already_holding_the_alternative": []
+   }
+  ]
+ },
+ "redox_pools": {
+  "pools": [
+   "REDOX_GSH_c",
+   "REDOX_NADPH_c",
+   "REDOX_GSH_m",
+   "REDOX_NADPH_m",
+   "REDOX_GSH_r",
+   "REDOX_NADPH_r",
+   "REDOX_NADPH_n",
+   "REDOX_GSH_x",
+   "REDOX_NADPH_x"
+  ],
+  "edges_by_role": {
+   "NADP+ reduced": 143,
+   "NADPH spent on reducing glutathione or thioredoxin": 7,
+   "antioxidant demand for NADPH": 7,
+   "glutathione consumed": 147,
+   "glutathione produced": 36,
+   "oxidant reduced by glutathione": 12
+  },
+  "largest_pool_out_degree": 8
+ },
+ "minimum_brain_tpm": 1.0,
+ "nodes_added_in_total": 2916,
+ "edges_added_in_total": 15748,
+ "nodes_by_type": {
+  "reaction": 13807,
+  "gene": 12817,
+  "metabolite": 8590,
+  "protein_entity": 1681,
+  "membrane_potential": 1
+ },
+ "edges_by_relation": {
+  "activates": 69190,
+  "regulates_transcription_of": 47622,
+  "binds": 31118,
+  "substrate_of": 29265,
+  "product_of": 28820,
+  "catalyzed_by": 24319,
+  "inhibits": 19680,
+  "member_of": 6757,
+  "cofactor_of": 2184,
+  "changes_ion_pool": 802,
+  "couples_primary": 580,
+  "changes_redox_pool": 333,
+  "regulates_release": 89,
+  "couples_secondary": 86,
+  "g_alpha_regulates_effector": 63,
+  "driving_force": 61,
+  "oxidatively_modifies": 34,
+  "produces_oxidant": 26,
+  "redox_capacity": 19,
+  "voltage_gates": 9,
+  "catalyzes_reverse_transport": 3
+ }
+}

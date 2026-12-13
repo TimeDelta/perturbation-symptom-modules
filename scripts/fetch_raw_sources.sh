@@ -13,8 +13,9 @@
 # SHORT, a body under SHORTEST_PLAUSIBLE_DOWNLOAD_BYTES whose SHA-256 is not the recorded one (an empty answer or a
 # short error message served with a success code), which is moved aside to DESTINATION.short so that no build reads it
 # and the next run fetches it again; and UNREADABLE, when experiments/check_hpa_downloads.py, which runs the build's own
-# HPA readers, cannot read the two HPA files. A hash pin does not catch the second, since proteinatlas.org serves the
-# current release at an unversioned address.
+# HPA readers, cannot read the HPA files (two until 12 December 2026, three since, with HPA's per-cluster file of decision
+# 9.155 (15)). A hash pin does not catch the second, since proteinatlas.org serves the current release at an
+# unversioned address.
 #
 # Sources with their own script are not fetched here: experiments/fetch_chembl_drug_targets.py,
 # fetch_node_descriptor_sources.py (UniProt proteome, GO, hp-base.owl, ChEBI), fetch_reactome_pathways.py,
@@ -27,11 +28,12 @@
 #
 # Usage: bash scripts/fetch_raw_sources.sh [--with-cellxgene]
 #   --with-cellxgene also fetches, from CZ CELLxGENE, the adult human brain atlas files of two cell clusters: the four
-#   dissections holding cluster 395 (1.24 GB), which the dopaminergic cell class needs
-#   (experiments/build_dopaminergic_expression.py), and, since 20 November 2026 (commit cb4f6c9), the twelve files
-#   holding cluster 400 (the Splatter supercluster file and eleven dissections, 8.39 GB), for the forebrain cholinergic
-#   classes of amendment item 37b, which no build script reads yet. Since 28 November 2026 it also has the HPA check ask
-#   for the cluster type the dopaminergic class is scaled against (the comment above the HPA fetch below).
+#   dissections holding cluster 395 (1.24 GB), which experiments/build_dopaminergic_expression.py reads and which no
+#   build step reads since 4 December 2026, when the dopaminergic class became HPA's own type (decision 9.155 (8));
+#   and, since 20 November 2026 (commit cb4f6c9), the twelve files holding cluster 400 (the Splatter supercluster file
+#   and eleven dissections, 8.39 GB), the first of which graph/siletti_cluster_classes.py reads, since 4 December 2026,
+#   for the three forebrain cholinergic classes of amendment item 37b. From 28 November to 4 December 2026 it also had
+#   the HPA check ask for the cluster type the dopaminergic class was scaled against.
 set -uo pipefail
 repository_root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$repository_root"
@@ -150,29 +152,50 @@ fetch "$raw_directory/omnipath/small_molecule_protein.tsv" "https://omnipathdb.o
 fetch "$raw_directory/omnipath/omnipath_interactions_evidences.json" "https://omnipathdb.org/interactions?datasets=omnipath,pathwayextra,ligrecextra&genesymbols=1&fields=evidences&organisms=9606&format=json"
 fetch "$raw_directory/omnipath/collectri_interactions_evidences.json" "https://omnipathdb.org/interactions?datasets=collectri&genesymbols=1&fields=evidences&organisms=9606&format=json"
 
-# GTEx v10 median gene TPM (8,846,936 bytes recorded in docs/alternative_sources.md).
-fetch "$raw_directory/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz" "https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz"
+# GTEx v10 median gene TPM (8,846,936 bytes recorded in docs/alternative_sources.md), pinned by its SHA-256 since
+# 8 December 2026: the hash of the copy on disk, file date 23 November 2026, which the Fable check of decision 9.166
+# (docs/records/2026-12/decision_9166_recount_check_2026-12-08.md) read and found unpinned here.
+fetch "$raw_directory/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz" "https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz" b951fd32aae5cad48435026e07225860596a411a75efd0519e00f330b7a98294
 
 # Human Protein Atlas: brain regions and single-nucleus cluster types, pinned since 27 November 2026 to the release
 # fetched on 23 November (zip members dated 10 November and 25 October 2026), which the owner ruled is used
 # (decision 9.155: "Just use the new one"); until then the pins were 108fb699 and a287c1ab, the release of 7 October.
 # The address serves the current release, so the files are then read with the build's own readers (experiments/check_hpa_downloads.py): a release whose cluster types
-# CELL_CLASS_OF_CLUSTER_TYPE does not name is reported UNREADABLE here rather than at the base graph of a rebuild.
-# Since 28 November 2026, under --with-cellxgene, which the descriptors stage of scripts/rebuild_data_layer.sh passes
-# before it runs experiments/build_dopaminergic_expression.py, the check also asks for the cluster type that step scales
-# against, so a release without it is reported here rather than at that step. The other stages fetch without the flag
-# and never run that step, so the check does not stop them for it.
-hpa_check_dopaminergic_reference_flag=""
-if [ "$with_cellxgene" = "yes" ]; then
-  hpa_check_dopaminergic_reference_flag="--with-dopaminergic-reference"
-fi
+# CELL_CLASS_OF_CLUSTER_TYPE does not name, that lacks a type decision 9.155 rules on, or whose Purkinje type cannot be
+# read back as one cluster's reads is reported UNREADABLE here rather than at the base graph of a rebuild. The 48 types
+# of the pinned release have had a class each, or none, since 4 December 2026 (9.155 (6) to (13)); from 27 November to
+# 4 December 2026 they had none, so this check failed and stopped every stage of scripts/rebuild_data_layer.sh. From 28
+# November to 4 December 2026, under --with-cellxgene, the check also asked for the cluster type
+# experiments/build_dopaminergic_expression.py scaled against; that step is no longer part of the build.
+# Not yet moved: row 9.155's addition of 7 December 2026 rules that the HPA inputs are those of HPA's latest released
+# version, 26.0, whose per-type file is rna_single_nuclei_cell_type.tsv.zip (SHA-256 e3b09b5d...be1c). That pin is not
+# built because hpa_type_reads (graph/siletti_cluster_classes.py) refuses 26.0's "cerebellar purkinje cells" type
+# (ENSG00000153250 at 894.7 nCPM is 0.50 of a 2.3089 step from a whole number of reads; measured 7 December 2026 on
+# e3b09b5d against the per-cluster file 6bf48035), so the per-type pin below stays b24e46d4 until that is settled.
 hpa_region_table_path="$raw_directory/hpa/rna_brain_region_hpa/rna_brain_region_hpa.tsv.zip"
 hpa_cluster_type_table_path="$raw_directory/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip"
 fetch "$hpa_region_table_path" "https://www.proteinatlas.org/download/tsv/rna_brain_region_hpa.tsv.zip" a6cd5e1423085c56f673ee4771f5dbca9a0ef4ecb257d7efa3f06b7887b4340d
 fetch "$hpa_cluster_type_table_path" "https://www.proteinatlas.org/download/tsv/rna_single_nuclei_cluster_type.tsv.zip" b24e46d48e12a8c2944cfe3c48191d62b1c93f207cd8f78d6a942d5ed7870edf
 if [ -s "$hpa_region_table_path" ] && [ -s "$hpa_cluster_type_table_path" ] \
-  && ! PYTHONPATH=. python experiments/check_hpa_downloads.py --region-table "$hpa_region_table_path" --cluster-type-table "$hpa_cluster_type_table_path" $hpa_check_dopaminergic_reference_flag; then
+  && ! PYTHONPATH=. python experiments/check_hpa_downloads.py --region-table "$hpa_region_table_path" --cluster-type-table "$hpa_cluster_type_table_path"; then
   printf '%s\t-\t-\t-\tUNREADABLE\n' "$hpa_cluster_type_table_path" >> "$report_path"
+fi
+# Human Protein Atlas: the single-nucleus brain data per cluster (832 clusters, read counts and nCPM), a build input since
+# 12 December 2026 (decision 9.155 (15), ruled 7 December 2026): graph/siletti_cluster_classes.py takes HPA's own
+# normalisation from it (the gene-wise median of the clusters' counts per million and the constant of the factor) to
+# put the atlas-derived classes on HPA's scale. Pinned to HPA version 26.0, the file that version's data page lists
+# under "Cluster data" (href /download/tsv/rna_single_nuclei_brain_cluster.tsv.zip on
+# www.proteinatlas.org/humanproteome/brain/cell+type/data, read 7 December 2026; zip member dated 10 November 2026;
+# 137,418,840 bytes). The site's robots file disallows only staining and intensity images (read 7 December 2026), so
+# the download needs no exception. The reader refuses any other bytes
+# (siletti_cluster_classes.HPA_BRAIN_CLUSTER_SHA256): a later release needs HPA's method reproduced on it first (row
+# 9.155), so the class step would refuse a DRIFT here; the check below reports it UNREADABLE at once, so this script
+# exits 1 at its end and scripts/rebuild_data_layer.sh stops at the raw fetch, before the class step.
+hpa_brain_cluster_table_path="$raw_directory/hpa/rna_single_nuclei_brain_cluster/rna_single_nuclei_brain_cluster.tsv.zip"
+fetch "$hpa_brain_cluster_table_path" "https://www.proteinatlas.org/download/tsv/rna_single_nuclei_brain_cluster.tsv.zip" 6bf4803512ab8cd39d851b11e938ff2d9bc16ca2f1e9b9934968b6dba4bbc1d6
+if [ -s "$hpa_brain_cluster_table_path" ] \
+  && ! PYTHONPATH=. python experiments/check_hpa_downloads.py --brain-cluster-table "$hpa_brain_cluster_table_path"; then
+  printf '%s\t-\t-\t-\tUNREADABLE\n' "$hpa_brain_cluster_table_path" >> "$report_path"
 fi
 
 # GEO GSE100472, six human pineal glands (RNA-seq; Bozinoski, Klein, Mason and Coon, NICHD): the pineal class of
@@ -198,7 +221,10 @@ fetch "$raw_directory/geo/GSE217837/GSE217837_graft_vivo_snRNA_count_matrix.csv.
 
 # The adult human brain atlas's genes x clusters aggregate (Siletti et al. 2023, PMID 37824663; the authors' Dropbox link
 # from the README of github.com/linnarsson-lab/adult-human-brain): mean UMI per nucleus for 59,480 genes in the 461
-# clusters, the source of the noradrenergic_neuron class (cluster 398; graph/siletti_cluster_classes.py, decision 9.76).
+# clusters, read by graph/siletti_cluster_classes.py for the classes that stay atlas-derived under decision 9.155 (15):
+# serotonergic (cluster 397) and medial habenula (334) of amendment item 37b, and the 31 nuclei of cluster 314 that
+# purkinje_neuron takes beside HPA's 11 (9.155 (13)). From 21 October to 4 December 2026 it was the source of the
+# noradrenergic_neuron class (cluster 398, decision 9.76), which is HPA's own type since 9.155 (9).
 # 307,900,862 bytes. The file states no licence of its own; the same data on CZ CELLxGENE is CC BY 4.0 (docs/data_sources.md).
 # Dropbox's robots file disallows /scl/ for every reader it does not name (read 26 October and 28 November 2026); the
 # file is fetched under the exception in CLAUDE.md "Reading sources" for a data file its provider published for
@@ -387,7 +413,8 @@ fi
 
 if [ "$with_cellxgene" = "yes" ]; then
   # Adult human brain atlas dissections holding cluster 395 (Siletti et al. 2023; CELLxGENE collection
-  # 283d65eb-dd53-496d-adb7-7570c7caa443). The identifiers docs/data_sources.md lists are dataset version ids, which
+  # 283d65eb-dd53-496d-adb7-7570c7caa443), read by experiments/build_dopaminergic_expression.py, which no build step runs
+  # since 4 December 2026 (the dopaminergic class is HPA's own type, decision 9.155 (8)). The identifiers docs/data_sources.md lists are dataset version ids, which
   # name one immutable file each, and the file is served under that id. docs/data_sources.md records the first 16 hex
   # digits of each SHA-256, so those are compared here and printed, since fetch() compares whole digests only.
   declare -A dissection_versions=(
@@ -412,8 +439,9 @@ if [ "$with_cellxgene" = "yes" ]; then
   # The files holding cluster 400, the forebrain cholinergic neurons, for the cholinergic classes split from it: two
   # (striatal and basal forebrain) as the owner ruled on 16 November 2026, three since (striatal, NGFR-negative basal
   # forebrain and NGFR-positive basal forebrain; amendment item 37b, docs/preregistration.md): the Splatter supercluster file, which holds all 769 of the
-  # cluster's nuclei, and the eleven dissections that hold any of them, for the cross-check of the subcluster split
-  # against anatomy ("use all eleven"). Served from datasets.cellxgene.cziscience.com by immutable dataset version id.
+  # cluster's nuclei and which graph/siletti_cluster_classes.py sums the three classes from (since 4 December 2026),
+  # and the eleven dissections that hold any of them, for the cross-check of the subcluster split against anatomy
+  # ("use all eleven"). Served from datasets.cellxgene.cziscience.com by immutable dataset version id.
   # The ids were read on 16 November 2026 from the collection listing of api.cellxgene.cziscience.com, a host the owner
   # ruled a requested block later that day (experiments/read_public_page.py, REQUESTED_BLOCK_HOSTS); the files are
   # data files the provider publishes for download, so CLAUDE.md's exception for a pinned script download covers them.

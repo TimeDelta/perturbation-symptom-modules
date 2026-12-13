@@ -1,0 +1,151 @@
+MISS L4:  says what was read and where. Quotations are verbatim from the place named. 
+MISS L4:  says whether the statistic is on fu, on percent bound or on log fu. A line beginning 
+MISS L14: agitated in a shaking water bath set at 100 rpm and 37°C for 4 hours
+MISS L14: incubated along with the Centrifree® device at 37°C, 5% CO2 for 20 min
+MISS L14: spun at 1000 × g for 5 min at RT
+MISS L14: The starting pH of the plasma used for the experiments reported here was pH 7.8. A minimal shift to pH 7.9 was noted after incubation of the Centrifree device at 37°C, 5% CO2; however, a more significant change was noted in the pH of the plasma in the RED device after four hour incubation at 37°C atmospheric CO2 to pH 8.2 (data not shown)
+MISS L15: In general, similar values were reported using both methods (Fig. 2)
+MISS L15: PPB values reported in the literature vary widely because of the use of different methods and variations in those methods
+MISS L19: Only 22% of RMT5265, 29% of vinblastine, and 42% of verapamil had reached the opposite side of the membrane after four hours of incubation (data not shown)
+OK   L25: obtained from conventional methods <- a1e2eabfc8f7e5ca.txt
+OK   L26: ranging from 0.000013 to 0.22 <- a1e2eabfc8f7e5ca.txt
+MISS L27: typical lots consisted of a pool from 25 male donors
+MISS L28: at 37 °C in a 5% CO2 atmosphere with shaking at 150 rpm for up to 120 hours
+OK   L29: The flux dialysis f u values for the 11 compounds were in good agreeme <- a1e2eabfc8f7e5ca.txt
+MISS L29: Flux dialysis f u values were highly correlated with ( r 2 = 0.980) and in good agreement (within ± 2.5-fold) with cited literature values obtained from other methods (Fig. 3)
+MISS L29: ). In the Kalvass quotations of this report the extraction artefacts are restored: 
+MISS L29: All cited literature and flux dialysis f u values were also similar (i.e., discrete f u values within ~2-fold) to AbbVie historical equilibrium dialysis f u values (data not shown
+MISS L30: R slope estimates were obtained with a median interday %CV (95%ile range) of 13% (2% -32%) (Table 3)
+MISS L30: %CV values for flux dialysis f u are identical to Rslope %CV
+MISS L33: The average P mem constant (95% prediction interval) estimated from 11 compounds with known f u was 75.2 (32 -150) × 10-6 cm/s
+OK   L37: blocked: not open access <- consensus_fulltext_jager2024_lynn2025.txt
+OK   L39: 10 highly bound drugs (fu < 0.01) <- a1e2eabfc8f7e5ca.txt
+OK   L41: The results show that the 2 very different methods yield comparable fu <- a1e2eabfc8f7e5ca.txt
+OK   L47: blocked: not open access <- consensus_fulltext_jager2024_lynn2025.txt
+OK   L49: 20 compounds highly bound to plasma proteins with fu values <1% <- a1e2eabfc8f7e5ca.txt
+OK   L51: 100% within 3-fold; 90% within 2.1-fold; r2 >= 0.947 <- references.bib
+MISS L52: , under 1.25-fold for 14 of 20 compounds, but for six compounds HTD values run 
+OK   L59: Results demonstrated strong correlation between methods (R2 = 0.95), w <- aaeae5b14ef85820.txt
+OK   L65: Compared to RED or UF, UC resulted in a generally higher fu of lipophi <- a1e2eabfc8f7e5ca.txt
+OK   L72: Omitting the 8 PFAS where fup was unmeasurable and/or equilibrium was  <- consensus_fulltext_ferguson2019_smeltz2023_toma2021.txt
+OK   L73: over half of the PFAS showing PPB exceeding 99.5% (fup < 0.005) <- consensus_fulltext_ferguson2019_smeltz2023_toma2021.txt
+OK   L79: Human plasma protein binding ratios of 10 drugs estimated by this meth <- a1e2eabfc8f7e5ca.txt
+OK   L81: Contamination of albumin was 0.13% of that in plasma. Simulation analy <- a1e2eabfc8f7e5ca.txt
+MISS L86: good concordance (1.1-fold to 2.7-fold difference) between the methods evaluated
+OK   L87: comparable results over the range of 0.005%-4% free, with a slope of 1 <- a1e2eabfc8f7e5ca.txt
+OK   L88: average protein binding across three concentrations by RED and SPME wa <- consensus_search_1_method_comparison.txt
+OK   L89: for permethrin, SPME yielded Fub of near to 70%, while the RED device  <- consensus_fulltext_ferguson2019_smeltz2023_toma2021.txt
+OK   L89: many high LogKOW non-pharmaceuticals fail to equilibrate in RED in pro <- aaeae5b14ef85820.txt
+OK   L90: robust and accurate methodology <- a1e2eabfc8f7e5ca.txt
+OK   L92: in agreement <- a1e2eabfc8f7e5ca.txt
+OK   L93: linear correlation with literature values <- a1e2eabfc8f7e5ca.txt
+OK   L94: The difficulty is not mostly assay sensitivity but rather experimental <- consensus_search_1_method_comparison.txt
+OK   L95: The results ... are identical <- consensus_fulltext_wambaugh2019_metsu2020_punt2023.txt
+OK   L96: very similar <- consensus_fulltext_wambaugh2019_metsu2020_punt2023.txt
+OK   L97: The fold differences ranged from 97.9% to 113.8%, with an average of 1 <- consensus_search_1_method_comparison.txt
+OK   L98: reproducibility differs only slightly within the four methods <- consensus_search_1_method_comparison.txt
+OK   L104: 37 degrees C and pH 7.45 <- a1e2eabfc8f7e5ca.txt
+OK   L104: The HPLC procedure yielded a percentage of free warfarin by ultrafiltr <- a1e2eabfc8f7e5ca.txt
+OK   L104: 1.01 +/- 0.69 by ultrafiltration and 0.44 +/- 0.34 by equilibrium dial <- a1e2eabfc8f7e5ca.txt
+OK   L105: 9500 g at 37°C for 30 minutes <- consensus_search_1_method_comparison.txt
+OK   L105: 37°C for 4 hours <- consensus_search_1_method_comparison.txt
+OK   L105: Bland-Altman analysis, with a mean relative bias of 43.3% and wide agr <- consensus_search_1_method_comparison.txt
+OK   L106: ultrafiltration vs ultracentrifugation, y = 0.94x + 0.60%; ultrafiltra <- consensus_search_1_method_comparison.txt
+OK   L106: The mean value of the results obtained by ultracentrifugation was sign <- consensus_search_1_method_comparison.txt
+OK   L107: Free fractions of phenytoin were 18.1 +/- 1.1, 17.0 +/- 2.1, and 19.4  <- consensus_search_1_method_comparison.txt
+OK   L107: 58.7 +/- 1.8, 58.3 +/- 1.5, and 55.1 +/- 1.7% <- consensus_search_1_method_comparison.txt
+OK   L108: Results by ultracentrifugation differed from those by equilibrium dial <- consensus_search_1_method_comparison.txt
+OK   L109: only in the case of propranolol the actual binding values obtained by  <- a1e2eabfc8f7e5ca.txt
+OK   L110: The median fu after ED was 72.5% [interquartile range (IQR), 68.7%-75. <- a1e2eabfc8f7e5ca.txt
+OK   L111: There were no systematic or proportional differences between UF at 4°C <- a1e2eabfc8f7e5ca.txt
+OK   L112: no statistically significant difference between UF and ED at 37°C <- consensus_fulltext_wambaugh2019_metsu2020_punt2023.txt
+OK   L119: The in vitro f[u] values generally showed good intralab precision (CV  <- references.bib
+OK   L120: 10 of 11 companies achieved >80% reported values within 3-fold of the  <- references.bib
+OK   L123: >2-fold increase in f[u] upon plasma dilution <- references.bib
+OK   L124: All rights reserved, including those for text and data mining <- references.bib
+OK   L129: In total, 576 measurements were obtained for each compound <- references.bib
+OK   L130: data consistency across and within sites was extremely high <- references.bib
+OK   L131: NOT STATED BY THE PAPER <- references.bib
+OK   L133: generally the most popular and mathematically rigorous proposed range  <- references.bib
+OK   L134: The most significant contributor to variability in PPB determinations  <- references.bib
+OK   L139: Our analysis of over 2000 Pfizer drug discovery compounds showed no sy <- a1e2eabfc8f7e5ca.txt
+OK   L145: a cross-company data comparison of PPB for warfarin and itraconazole,  <- a1e2eabfc8f7e5ca.txt
+OK   L152: Corresponding estimates for lab variability (ratio between max and min <- aaeae5b14ef85820.txt
+OK   L158: samples were run in duplicate <- consensus_fulltext_wambaugh2019_metsu2020_punt2023.txt
+OK   L158: incubated in a 37 °C incubator with gentle rotating shaking for 4 hour <- consensus_fulltext_wambaugh2019_metsu2020_punt2023.txt
+OK   L158: pH adjusted to pH 7.4 ±0.1 <- consensus_fulltext_wambaugh2019_metsu2020_punt2023.txt
+OK   L159: Uncertainty in fup was also reduced, with the median coefficient of va <- consensus_fulltext_wambaugh2019_metsu2020_punt2023.txt
+OK   L159: This protocol reduced the occurrence of chemicals with fup too low to  <- consensus_fulltext_wambaugh2019_metsu2020_punt2023.txt
+OK   L160: a minimum of 0.0001 <- consensus_fulltext_wambaugh2019_metsu2020_punt2023.txt
+MISS L165: median interday %CV (95%ile range) of 13% (2% -32%)
+OK   L166: The largest experimental variation is observed for diclofenac (36) wit <- consensus_fulltext_wambaugh2019_metsu2020_punt2023.txt
+OK   L167: the mean reported unbound fraction was 49% lower for sample A ultrafil <- consensus_fulltext_jager2024_lynn2025.txt
+MISS L168: Interlaboratory comparison demonstrated strong concordance, with >90% of samples differing by <±25.0%
+OK   L169: between-days coefficient of variation, 11.7% <- consensus_search_1_method_comparison.txt
+OK   L170: 0.09 ± 0.02 for phenytoin <- a1e2eabfc8f7e5ca.txt
+OK   L170: less than 11.06%, 11.45% and 13.67% <- a1e2eabfc8f7e5ca.txt
+OK   L171: A consortium of pharmaceutical companies recommends a precision fu CV< <- consensus_fulltext_wambaugh2019_metsu2020_punt2023.txt
+OK   L172: chemicals with log Kow > 4.5 will be highly bound (fup ≤ 0.0001), diff <- consensus_fulltext_jager2024_lynn2025.txt
+OK   L179: a large set of structurally diverse compounds <- aaeae5b14ef85820.txt
+OK   L179: temperature has little effect on plasma protein binding and tissue bin <- aaeae5b14ef85820.txt
+OK   L180: the unbound drug fraction at physiological temperature (37°C) could be <- a1e2eabfc8f7e5ca.txt
+OK   L181: From 4 to 37 degrees C ... protein binding expressed as unbound fracti <- a1e2eabfc8f7e5ca.txt
+OK   L182: binding affinity for PHT-serum protein interaction is approximately 45 <- a1e2eabfc8f7e5ca.txt
+OK   L182: approximately 44% lower <- a1e2eabfc8f7e5ca.txt
+MISS L183: Performing UF at a temperature of 37 °C compared to 20 °C significantly increased (p < 0.05) the measured unbound fractions for both PHT (range 14.8-26.3%) and VPA (range 5.7-16.0%)
+OK   L184: The unbound fractions in the samples that were ultrafiltrated at room  <- consensus_fulltext_jager2024_lynn2025.txt
+OK   L185: consistently lower levels of unbound cloxacillin (median: -23%, IQR: - <- consensus_search_1_method_comparison.txt
+OK   L185: minimal differences between 22°C and 37°C ... for cefotaxime and piper <- consensus_search_1_method_comparison.txt
+OK   L185: Maintenance of 37°C during high-centrifugal UF may lead to overestimat <- consensus_search_1_method_comparison.txt
+OK   L186: Vancomycin fu after UF at 4°C was on average 30.6% lower than that aft <- a1e2eabfc8f7e5ca.txt
+OK   L187: on average 8% higher at 37°C (91%) than at 4°C (83%) <- a1e2eabfc8f7e5ca.txt
+MISS L188: the unbound fraction of moxifloxacin in plasma from healthy volunteers was 84%. In contrast, the unbound fraction of moxifloxacin was 77% at 4°C and 66-68% in unbuffered plasma or at pH 8.5
+OK   L189: Temperature variations yielded statistically different free fraction ( <- consensus_fulltext_wambaugh2019_metsu2020_punt2023.txt
+MISS L190: The HT-ED assay can be performed at 37 °C or 25 °C (p = 0.44)
+MISS L191: The binding was less at 37° C. than at [r]oom temperature
+MISS L191: wom temperature
+OK   L192: studies conducted at room temperature can give results of even 50% of  <- consensus_fulltext_ferguson2019_smeltz2023_toma2021.txt
+OK   L196: 37 degrees C under an air or 10% CO 2 atmosphere for 22 h resulted in  <- a1e2eabfc8f7e5ca.txt
+OK   L197: statistically significant differences in fup values obtained with a pH <- a1e2eabfc8f7e5ca.txt
+OK   L197: 10% CO(2) could be too high ... (pH 7.40 decreased to pH 6.90 after a  <- a1e2eabfc8f7e5ca.txt
+MISS L198: 92±3 (pH8.7), 73±1 (pH7.4)
+MISS L198: 82±3 (pH8.7), 74±3 (pH7.4)
+MISS L200: Adjusting the pH to physiological pH only had a minimal impact on the measured unbound fraction
+MISS L203: Incubation times <6 hours underestimated % unbound (up to 6-fold), particularly for highly bound compounds. Equilibrium was typically reached by 16-24 hours in all matrices.
+OK   L204: for highly bound compounds may be poor, should equilibrium not be full <- a1e2eabfc8f7e5ca.txt
+OK   L209: when equilibrium was fully established in the dialysis assay, low reco <- a1e2eabfc8f7e5ca.txt
+MISS L209: the time to reach equilibrium increases proportionally
+OK   L210: Severe NSB was observed for etoposide, hydrocortisone, propranolol, an <- a1e2eabfc8f7e5ca.txt
+OK   L210: decreased the NSB from 87-95% to 13-64% <- a1e2eabfc8f7e5ca.txt
+OK   L210: When NSB was below 50% as a result of pretreating agents, PB data of m <- a1e2eabfc8f7e5ca.txt
+MISS L211: Forty percent of the compounds showed NSB in excess of 25% in the PBS solution
+OK   L212: flucloxacillin, 0.25 ± 0.13 (Centrifree) versus 0.18 ± 0.13 (Amicon);  <- consensus_search_1_method_comparison.txt
+OK   L215: volume shifts (average 31%) <- aaeae5b14ef85820.txt
+OK   L215: reported binding constants obtained by equilibrium dialysis may be in  <- aaeae5b14ef85820.txt
+OK   L216: The plasma (serum) protein binding of the basic drugs lidocaine, disop <- aaeae5b14ef85820.txt
+OK   L217: Volume shift during equilibrium dialysis produces errors in estimating <- aaeae5b14ef85820.txt
+OK   L221: >2-fold increase in f[u] upon plasma dilution <- references.bib
+MISS L222: UCN-01 f u values showed concentration-dependent changes consistent with saturable protein binding
+MISS L222: still exceeded the observed 2 μM undiluted plasma value by ~20- to ~120-fold
+OK   L223: A rise of the unbound phenytoin fraction was observed with increasing  <- consensus_search_1_method_comparison.txt
+OK   L223: In their therapeutic range ... the free fractions of phenobarbital and <- consensus_search_1_method_comparison.txt
+OK   L227: The nonspecific technique gave percentage of free warfarin values of 1 <- a1e2eabfc8f7e5ca.txt
+OK   L228: the error due to sedimentation of the drug can be as large as 10% for  <- consensus_search_1_method_comparison.txt
+OK   L238: intralab precision (CV < 30%) <- references.bib
+OK   L238: interlab precision ... (average CV about 70%) <- references.bib
+OK   L238: >80% reported values within 3-fold <- references.bib
+OK   L238: 100% within 3-fold; 90% within 2.1-fold <- references.bib
+OK   L239: generally within 2-fold of each other <- a1e2eabfc8f7e5ca.txt
+OK   L240: all within 2.5-fold <- a1e2eabfc8f7e5ca.txt
+MISS L242: 1.1-fold to 2.7-fold difference
+MISS L249: an uncontrolled condition against a quicker method
+OK   L254: more than 5 times <- a1e2eabfc8f7e5ca.txt
+MISS L255: up to 6-fold
+OK   L262: fold differences <- consensus_search_1_method_comparison.txt
+OK   L280: blocked: not open access <- consensus_fulltext_jager2024_lynn2025.txt
+MISS L280:  stub of about 2.7 kB carrying `<meta name=
+MISS L281: Some publishers do not let PMC give out their full text as XML
+MISS L284: important_legal_notice
+MISS L284:  attribute information to PubMed and give DOIs as links, and to refuse requests to omit them; (b) each Consensus search result ends with 
+OK   L285: All rights reserved, including those for text and data mining <- references.bib
+150 41

@@ -1,0 +1,14 @@
+[
+ {
+  "path": "docs/membrane_potential_constants.md",
+  "line": 262,
+  "work": "Hodgkin & Katz 1949, J Physiol 108(1):37-77",
+  "doi": "10.1113/jphysiol.1949.sp004310",
+  "pmid": "18128147",
+  "kind": "published_work",
+  "current_state": "'Hodgkin & Katz 1949 (J. Physiol.): licence not verified ... no licence statement was read in it, so the licence stays unverified'",
+  "state_class": "unverified",
+  "second_source_recorded": "docs/data_sources.md line 107: 'licence unverified ... No licence sentence has been found'; PMC landing page PMC1392331 carries no licence of its own (read 14 October 2026)",
+  "kind_of_file": "living_document"
+ }
+]

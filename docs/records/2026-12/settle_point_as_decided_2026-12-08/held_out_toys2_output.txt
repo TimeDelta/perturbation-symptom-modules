@@ -1,0 +1,20 @@
+== A4 with disjoint modules (overlap allowed by 9.158 (9) is what breaks the exact case) ==
+A4' one scale per module, disjoint modules                             AUPRC oracle 0.4360 model 0.4360 diff +0.0000 (sd over worlds 0.0000) | spearman oracle 1.000 model 1.000 | state_err 0.498
+A2' per-node scale, disjoint modules (control)                         AUPRC oracle 0.4360 model 0.3921 diff -0.0438 (sd over worlds 0.0132) | spearman oracle 1.000 model 0.904 | state_err 0.688
+A3 flip check: members whose assigned sign differs between x* and sign(x*)|x*|^0.5: 121 of 800
+
+== C with the headroom at its training fit ==
+C' H at the training fit (target split)                                AUPRC oracle 0.4068 model 0.3990 diff -0.0078 (sd over worlds 0.0053) | spearman oracle 1.000 model 0.960 | state_err 0.432
+C' H at the training fit (random split)                                AUPRC oracle 0.4745 model 0.4744 diff -0.0001 (sd over worlds 0.0004) | spearman oracle 1.000 model 0.999 | state_err 0.019
+C'' strong feed: training NLL(H_init) - NLL(H_true) mean 0.000 nats (max 0.001)
+C'' unread saturating targets feeding every module member, H left at H_init AUPRC oracle 0.4574 model 0.4037 diff -0.0537 (sd over worlds 0.0132) | spearman oracle 1.000 model 0.950 | state_err 0.688
+
+== G: a better fit to physiology is not sufficient for a better label score ==
+G  labels with a reporting path; settle point x* exp(0.0 rho)          AUPRC oracle 0.4452 model 0.4452 diff +0.0000 (sd over worlds 0.0000) | spearman oracle 0.410 model 0.410 | state_err 0.000
+G  labels with a reporting path; settle point x* exp(0.5 rho)          AUPRC oracle 0.4452 model 0.4169 diff -0.0283 (sd over worlds 0.0214) | spearman oracle 0.410 model 0.272 | state_err 0.607
+G  labels with a reporting path; settle point x* exp(1.0 rho)          AUPRC oracle 0.4452 model 0.3949 diff -0.0503 (sd over worlds 0.0202) | spearman oracle 0.410 model 0.171 | state_err 2.236
+G  labels with a reporting path; settle point x* exp(2.0 rho)          AUPRC oracle 0.4452 model 0.3786 diff -0.0666 (sd over worlds 0.0230) | spearman oracle 0.410 model 0.080 | state_err 38.233
+
+real	3m13.032s
+user	12m18.700s
+sys	0m0.881s

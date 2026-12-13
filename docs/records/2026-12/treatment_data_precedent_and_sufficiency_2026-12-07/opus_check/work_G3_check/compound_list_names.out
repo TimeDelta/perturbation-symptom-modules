@@ -1,0 +1,34 @@
+configs/centrally_acting_drugs.csv at worktree land-1204 HEAD 2d8cb701; 924 rows; exact lower-case match on `drug`
+sertraline | present | verdict=no brain-expressed target | already_admitted=True | id=CID100005203
+fluoxetine | present | verdict=no brain-expressed target | already_admitted=True | id=CID100003386
+paroxetine | present | verdict=no brain-expressed target | already_admitted=True | id=CID100004691
+citalopram | present | verdict=no brain-expressed target | already_admitted=True | id=CID100002771
+escitalopram | ABSENT
+fluvoxamine | present | verdict=no brain-expressed target | already_admitted=True | id=CID100003404
+duloxetine | present | verdict=no brain-expressed target | already_admitted=True | id=CID100060834
+lamotrigine | present | verdict=admitted | already_admitted=True | id=CID100003878
+lumateperone | present | verdict=target only, no measured Kp,uu,brain | already_admitted=True | id=RXCUI:2275602
+asenapine | present | verdict=target only, no measured Kp,uu,brain | already_admitted=True | id=CID100156326
+olanzapine | present | verdict=admitted | already_admitted=True | id=CID100004585
+risperidone | present | verdict=admitted | already_admitted=True | id=CID100005073
+paliperidone | present | verdict=admitted | already_admitted=True | id=CID100115237
+brexanolone | ABSENT
+zuranolone | ABSENT
+bupropion | present | verdict=admitted | already_admitted=True | id=CID100000444
+edivoxetine | ABSENT
+eszopiclone | ABSENT
+zopiclone | present | verdict=target only, no measured Kp,uu,brain | already_admitted=True | id=CID100005735
+lithium | present | verdict=target only, no measured Kp,uu,brain | already_admitted=False | id=CID100011125
+esketamine | present | verdict=target only, no measured Kp,uu,brain | already_admitted=True | id=RXCUI:2119365
+ketamine | present | verdict=target only, no measured Kp,uu,brain | already_admitted=True | id=CID100003821
+mirtazapine | present | verdict=admitted | already_admitted=True | id=CID100004205
+venlafaxine | present | verdict=no brain-expressed target | already_admitted=True | id=CID100005656
+amitriptyline | present | verdict=no brain-expressed target | already_admitted=True | id=CID100002160
+quetiapine | present | verdict=admitted | already_admitted=True | id=CID100005002
+desvenlafaxine | present | verdict=no brain-expressed target | already_admitted=True | id=CID100125017
+trazodone | present | verdict=admitted | already_admitted=True | id=CID100005533
+cariprazine | present | verdict=target only, no measured Kp,uu,brain | already_admitted=True | id=RXCUI:1667655
+lurasidone | present | verdict=target only, no measured Kp,uu,brain | already_admitted=True | id=CID100213046
+vortioxetine | ABSENT
+aripiprazole | present | verdict=admitted | already_admitted=True | id=CID100060795
+brexpiprazole | present | verdict=target only, no measured Kp,uu,brain | already_admitted=True | id=RXCUI:1658314

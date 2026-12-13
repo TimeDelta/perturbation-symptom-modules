@@ -1,0 +1,30 @@
+commit b95a29513898c149e45565c058807f48b9681fd7
+Author: Eduard Kerkhoven
+Date: Tue Sep 29 08:38:02 2026 +0200
+
+fix: separate the Ca2+ ATPases by membrane and add ER and Golgi Ca2+ release (#1116)
+
+* fix: separate the Ca2+ ATPases by membrane and add ER and Golgi Ca2+ release (#1000)
+
+MAR07629 exported 2 Ca2+ per ATP with the GPR of all Ca2+ ATPase
+families; it is deprecated into the PMCA reaction MAR00119, which gets
+its ATP-hydrolysis proton in the cytosol and EC 7.2.2.10. SERCA pumps
+Ca2+ into the ER and Golgi, SPCA into the Golgi, and IP3 receptors,
+ryanodine receptors and TMCO1 release it again (new Ca2+[r], Ca2+[g],
+MAR20212-MAR20216 and seven genes).
+
+* chore: update model QC results [skip ci]
+
+* chore: update model QC results [skip ci]
+
+* ci: halve the ftINIT time limit in the gene-essentiality test
+
+* fix: keep develop's reinstated vesicle-transport reactions out of the deprecated list
+
+* chore: update model QC results [skip ci]
+
+* chore: add gene essentiality test result [skip ci]
+
+---------
+
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>

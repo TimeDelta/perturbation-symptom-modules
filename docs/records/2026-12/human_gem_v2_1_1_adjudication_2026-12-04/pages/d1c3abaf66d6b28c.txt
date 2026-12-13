@@ -1,0 +1,12 @@
+cpd:C16534	chebi:80549
+cpd:C13713	chebi:34461
+cpd:C15610	chebi:17703
+cpd:C05587	chebi:1582
+cpd:C05643	chebi:2198
+cpd:C00187	chebi:16113
+cpd:C00010	chebi:15346
+cpd:C10858	chebi:176716
+cpd:C10858	chebi:4743
+cpd:C02059	chebi:18067
+cpd:C05584	chebi:20106
+cpd:C05584	chebi:27622

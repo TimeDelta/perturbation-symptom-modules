@@ -1,0 +1,31 @@
+**One question the session must put, not this pass:** whether the rebuild waits for the owner's rulings on all 155 or on group 1 and the changed reactions only.
+----
+Whether the rebuild waits for the owner's rulings on all 155 or on group 1 alone is not this pass's to decide; the session asks the owner.
+----
+**Question L1 for the owner (a revision of the transmitter list is the owner's):** should step (3)'s "transmitter node" also cover the immediate precursors the Reactome layer's synthesis steps start from (5-HTP, L-DOPA, choline, tyrosine, tryptophan)?
+----
+Does step (3)'s transmitter list also cover the transmitters' immediate precursors?
+----
+**Question U1 for the owner (new):** for the reactions pull request 1177 changes again, does "upstream's form" mean v2.1.1 as tagged (the pin decision 9.151 names), or may the pass or the session read 1177's diff and put its form beside v2.1.1's as a further option, reaction by reaction? This pass did not read the diff and proposes nothing from it.
+----
+Upstream changed v2.1.1 again in pull request 1177 (in no release): MAR07634, MAR11311, MAR00035 and others
+----
+does "upstream's form" mean v2.1.1 as tagged, or is 1177's form put beside it reaction by reaction?
+----
+MAR00058, MAR00065, MAR00334, MAR01442, MAR01555, MAR01314, MAR01396: vesicular secretion removals
+----
+**Options, the same for each of MAR00058, MAR00065, MAR00334, MAR01442, MAR01555, MAR01314 and MAR01396** (each is its own question; the owner may answer them together or apart)
+----
+BGT1 again, after finding F4: Reactome reaction 352029 already carries the step
+----
+**A further option for R9 and R10 (section 12), put to the owner:** (iv) one node for the step, as the owner ruled for the calcium stores on 8 December 2026 ("one node based on the two sources"): keep the Reactome reaction and delete MAR09886 and MAR09873 in the build, or keep the Human-GEM pair (which separates GABA from betaine, where Reactome uses one "ligands" set) and drop the Reactome reaction. The ruling of 8 December was about the three calcium-store steps and is not precedent here; the question is the owner's.
+----
+MAR07629
+----
+No ruling of the owner on `main` covers MAR07629 by name, so it is proposed here
+----
+**For the owner to open:** `https://reactome.org/license`. Whether the record's use of Reactome may stand on row 69 until then is the owner's or the session's to say, not this pass's.
+----
+the twin's 1 ATP per 3 GABA or glycine **rests on upstream alone**; the primary literature on VGAT's coupling (proton antiport against chloride cotransport) was not read this round and is owed if the owner wants the number checked.
+----
+**Wang et al. 2016's full text is closed to the reader.** `https://www.cell.com/cell/fulltext/S0092-8674(16)30496-2` was requested on 8 December 2026 (03:31 UTC) and refused by the site's robots file; the refusal is respected. ... If the owner wants the full text read, the address above is the one to open.

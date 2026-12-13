@@ -1,0 +1,54 @@
+K1. Linear unbranched chain (Kacser-Burns kinetics v_i = E_i (S_{i-1} - S_i / K_i), fixed ends): flux against one enzyme's amount
+   largest |exact - C x / (1 + (1 - C) x)| over 200 random chains and 5 changes: 2.11e-06 (C by a finite difference of 1e-6)
+   so the exact response to an enzyme change x is the hyperbola with the control coefficient C as its slope at rest; at x = -1 it is -1
+   C = 0.05: 50 per cent loss exact -0.0476, linear -0.0250; complete loss exact -1.0000, linear -0.0500
+   C = 0.2: 50 per cent loss exact -0.1667, linear -0.1000; complete loss exact -1.0000, linear -0.2000
+   C = 0.5525: 50 per cent loss exact -0.3559, linear -0.2762; complete loss exact -1.0000, linear -0.5525
+   C = 0.917: 50 per cent loss exact -0.4784, linear -0.4585; complete loss exact -1.0000, linear -0.9170
+K2. The reaction-substrate loop of the encoder: y_v = y_E + e y_S, y_S = -d y_v  =>  y_v = y_E / (1 + e d); C = 1 / (1 + e d)
+   e = 0.9, d = 0.9: C = 0.5525
+   e = 0.3, d = 0.3: C = 0.9174
+   e = 0.9, d = 0.3: C = 0.7874
+   e = 0.33, d = 1.0: C = 0.7519
+   e = 0.33, d = 3.0: C = 0.5025
+   e = 0.05, d = 1.0: C = 0.9524
+K3. Mass balance at a pool with consumers i (flux shares phi_i, elasticities e_i) and fixed supply: y_S = phi_k / sum(phi e) per unit loss at k
+   shares [1.], elasticities [0.5]: linear y_S = 2.000, linear y_v(k) = +0.000 (the control coefficient of k on its own flux is 0.000)
+   shares [0.5 0.5], elasticities [0.5 0.5]: linear y_S = 1.000, linear y_v(k) = -0.500 (the control coefficient of k on its own flux is 0.500)
+   shares [0.1 0.9], elasticities [0.5 0.5]: linear y_S = 0.200, linear y_v(k) = -0.900 (the control coefficient of k on its own flux is 0.900)
+   shares [0.1 0.9], elasticities [0.9 0.1]: linear y_S = 0.556, linear y_v(k) = -0.500 (the control coefficient of k on its own flux is 0.500)
+K4. Continuous-time stability of loops: h' = D (W h - h)
+   two-node negative loop, 2000 random gains up to 50 and rates over six decades: largest real part -1.202e-03 (never positive)
+   negative ring of 3 nodes, equal rates: unstable above loop gain 8.000; sec(pi/n)^n = 8.000
+   negative ring of 4 nodes, equal rates: unstable above loop gain 4.000; sec(pi/n)^n = 4.000
+   negative ring of 5 nodes, equal rates: unstable above loop gain 2.885; sec(pi/n)^n = 2.885
+   negative ring of 8 nodes, equal rates: unstable above loop gain 1.884; sec(pi/n)^n = 1.884
+   negative ring of 3 nodes, rates 1, 1, 10: unstable above loop gain 24.20
+   positive ring, 2000 random sizes, gains and rates: cases where instability differs from 'loop gain > 1': 0
+   random 3-node W, equal against random rates: classification differs in 701 of 20000; cases where the number of unstable directions changes parity: 0
+   (det(D (W - I)) = det(D) det(W - I): the parity of the number of unstable directions does not depend on the rates, so a state with an odd
+    number of them, such as the middle state of a switch, is unstable at any rates, and the rates can change a verdict only through a complex pair)
+K5. A reversible mass-action step v = v_f - v_r, rho = v_r / v_f at rest = exp(dG / RT); RT at 310 K = 2.577 kJ/mol
+   dG =   -0.3 kJ/mol (Park 2016: 'roughly 10 to 9'): rho = 0.8901; elasticity to substrate     9.10, to product    -8.10; product fold-rise that reverses the net flux (substrate fixed)        1.1
+   dG =   -1.0 kJ/mol (test value): rho = 0.6784; elasticity to substrate     3.11, to product    -2.11; product fold-rise that reverses the net flux (substrate fixed)        1.5
+   dG =   -3.8 kJ/mol (Park 2016: pyruvate kinase, iBMK): rho = 0.2289; elasticity to substrate     1.30, to product    -0.30; product fold-rise that reverses the net flux (substrate fixed)        4.4
+   dG =   -5.0 kJ/mol (Park 2016: 'substantially forward driven' threshold): rho = 0.1437; elasticity to substrate     1.17, to product    -0.17; product fold-rise that reverses the net flux (substrate fixed)        7.0
+   dG =  -13.0 kJ/mol (Park 2016: PFK, upper): rho = 0.0064; elasticity to substrate     1.01, to product    -0.01; product fold-rise that reverses the net flux (substrate fixed)      155.0
+   dG =  -25.0 kJ/mol (Park 2016: PFK, lower): rho = 0.0001; elasticity to substrate     1.00, to product    -0.00; product fold-rise that reverses the net flux (substrate fixed)    16307.6
+   worked example of the analysis (S4): v_f = 2, v_r 1 -> 3: net 1 -> -1, fractional change -2.0
+K6. Partial agonist D (efficacy eps relative to the endogenous agonist A = 1) against endogenous tone; response = (a + eps d) / (1 + a + d), a = A/K_A, d = D/K_D
+   eps = 0.25: fractional change of receptor activation at d = 9: tone 0.05: +3.58; tone 0.2: +0.22; tone 0.4: -0.32; tone 0.6: -0.46; tone 0.95: -0.23
+   eps = 0.45: fractional change of receptor activation at d = 9: tone 0.05: +7.16; tone 0.2: +1.10; tone 0.4: +0.11; tone 0.6: -0.20; tone 0.95: -0.16
+   eps = 0.9: fractional change of receptor activation at d = 9: tone 0.05: +15.22; tone 0.2: +3.07; tone 0.4: +1.05; tone 0.6: +0.39; tone 0.95: -0.02
+   the sign is that of (eps - E0): the response moves towards eps from either side
+K7. One metabolite acting on one reaction through an activating site (K) and an inhibiting site (Ki): product law against a sum of two edge maps
+   S0 = 20.0: e = 0.714, i = 0.048; exact peak at S = 141.4 (sqrt(K Ki) = 141.4); product of edge maps differs from exact by at most 1.6e-15; sum of edge maps peaks at S = 420.0, slope at rest +0.667, value at 3 S0: exact +0.743, sum +0.822
+   S0 = 100.0: e = 0.333, i = 0.200; exact peak at S = 141.4 (sqrt(K Ki) = 141.4); product of edge maps differs from exact by at most 7.8e-16; sum of edge maps peaks at S = 171.2, slope at rest +0.133, value at 3 S0: exact -0.082, sum -0.000
+   S0 = 300.0: e = 0.143, i = 0.429; exact peak at S = 141.4 (sqrt(K Ki) = 141.4); product of edge maps differs from exact by at most 1.2e-15; sum of edge maps peaks at S = 92.0, slope at rest -0.286, value at 3 S0: exact -0.405, sum -0.356
+K8. Three-node negative ring with rates k1, k2, k3: the loop gain above which rest is unstable is (k1 + k2)(k2 + k3)(k3 + k1) / (k1 k2 k3)
+   rates [1.0, 1.0, 1.0]: bisection 8, formula 8
+   rates [1.0, 1.0, 10.0]: bisection 24.2, formula 24.2
+   rates [1.0, 10.0, 100.0]: bisection 122.2, formula 122.2
+   rates [1.0, 27.0, 10000.0]: bisection 1.04e+04, formula 1.04e+04
+   rates [1.0, 1.0, 10000.0]: bisection 2e+04, formula 2e+04
+   (27 is the ratio of a protein lifetime of 8.12 days to an mRNA half-life of 7.1 h, the two medians quoted in the record; 1e4 stands for a step of minutes against days)

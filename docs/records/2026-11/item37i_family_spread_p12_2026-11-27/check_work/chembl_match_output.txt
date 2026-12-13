@@ -1,0 +1,106 @@
+ALL | GABA-A receptor; anion channel | flumazenil | pKi | GtoPdb spread 2.39 | ChEMBL doc CHEMBL4837182 (J Nat Prod 2021) spread 2.40 | GABRA1: GtoPdb 9.10, ChEMBL =0.7943 nM = 9.10, activity 23282401, assay CHEMBL4837570; GABRA2: GtoPdb 9.05, ChEMBL =0.7943 nM = 9.10, activity 23282402, assay CHEMBL4837571; GABRA3: GtoPdb 8.98, ChEMBL =1.0 nM = 9.00, activity 23282403, assay CHEMBL4837572; GABRA5: GtoPdb 9.22, ChEMBL =0.631 nM = 9.20, activity 23282400, assay CHEMBL4837569; GABRA6: GtoPdb 6.83, ChEMBL =158.49 nM = 6.80, activity 23282404, assay CHEMBL4837573
+ALL | GABA-A receptor; anion channel | alprazolam | pEC50 | GtoPdb spread 0.84 | ChEMBL doc CHEMBL1135642 (J Med Chem 2002) spread 0.84 | GABRA1: GtoPdb 7.43, ChEMBL =37.0 nM = 7.43, activity 350411, assay CHEMBL823141; GABRA2: GtoPdb 7.92, ChEMBL =12.0 nM = 7.92, activity 350413, assay CHEMBL678889; GABRA3: GtoPdb 7.16, ChEMBL =69.0 nM = 7.16, activity 350415, assay CHEMBL678894; GABRA5: GtoPdb 8.00, ChEMBL =10.0 nM = 8.00, activity 350417, assay CHEMBL680330
+NONE | GABA-A receptor; anion channel | clonazepam | pKi | ChEMBL records of that type in harvest: 0
+ALL | GABA-A receptor; anion channel | diazepam | pKi | GtoPdb spread 0.02 | ChEMBL doc CHEMBL4402545 (J Med Chem 2020) spread 0.03 | GABRA1: GtoPdb 7.79, ChEMBL =16.0 nM = 7.80, activity 19259362, assay CHEMBL4403718; GABRA2: GtoPdb 7.77, ChEMBL =17.0 nM = 7.77, activity 19259380, assay CHEMBL4403717; GABRA3: GtoPdb 7.77, ChEMBL =17.0 nM = 7.77, activity 19259408, assay CHEMBL4403719
+NONE | GABA-A receptor; anion channel | flunitrazepam | pKi | ChEMBL records of that type in harvest: 17
+NONE | GABA-A receptor; anion channel | triazolam | pKi | ChEMBL records of that type in harvest: 5
+ALL | GABA-A receptor; anion channel | triazolam | pKd | GtoPdb spread 0.60 | ChEMBL doc CHEMBL1157475 (J Med Chem 2008) spread 0.60 | GABRA1: GtoPdb 9.00, ChEMBL =1.0 nM = 9.00, activity 2461330, assay CHEMBL991886; GABRA5: GtoPdb 8.40, ChEMBL =4.0 nM = 8.40, activity 2461351, assay CHEMBL991887
+NONE | GABA-A receptor; anion channel | cenobamate | pEC50 | ChEMBL records of that type in harvest: 0
+ALL | D2-like dopamine receptor | ropinirole | pKi | GtoPdb spread 0.42 | ChEMBL doc CHEMBL1130416 (J Med Chem 1997) spread 0.42 | DRD2: GtoPdb 8.14, ChEMBL =7.2 nM = 8.14, activity 136461, assay CHEMBL672313; DRD3: GtoPdb 7.72, ChEMBL =19.0 nM = 7.72, activity 136462, assay CHEMBL673828
+ALL | D2-like dopamine receptor | rotigotine | pKi | GtoPdb spread 2.96 | ChEMBL doc CHEMBL1129692 (J Med Chem 1996) spread 2.96 | DRD2: GtoPdb 10.22, ChEMBL =0.06 nM = 10.22, activity 863324, assay CHEMBL670173; DRD3: GtoPdb 8.40, ChEMBL =3.99 nM = 8.40, activity 863322, assay CHEMBL675667; DRD4: GtoPdb 7.26, ChEMBL =55.0 nM = 7.26, activity 863323, assay CHEMBL670689
+PART | D2-like dopamine receptor | bromocriptine | pKi | ChEMBL records of that type in harvest: 11 | partial doc CHEMBL3286112: DRD2 7.80~7.82 act 14723045 assay CHEMBL3294602
+PART | D2-like dopamine receptor | pramipexole | pKi | ChEMBL records of that type in harvest: 51 | partial doc CHEMBL1133651: DRD3 8.55~8.56 act 991472 assay CHEMBL676637
+PART | D2-like dopamine receptor | apomorphine | pKi | ChEMBL records of that type in harvest: 28 | partial doc CHEMBL1157594: DRD2 6.60~6.61 act 3116190 assay CHEMBL1066831
+NONE | D2-like dopamine receptor | chlorpromazine | pKi | ChEMBL records of that type in harvest: 25
+PART | D2-like dopamine receptor | haloperidol | pKi | ChEMBL records of that type in harvest: 205 | partial doc CHEMBL1133592: DRD2 8.10~8.15 act 285303 assay CHEMBL671376; DRD4 8.75~8.70 act 285304 assay CHEMBL671696
+NONE | D2-like dopamine receptor | loxapine | pKi | ChEMBL records of that type in harvest: 5
+NONE | D2-like dopamine receptor | promazine | pKi | ChEMBL records of that type in harvest: 3
+NONE | D2-like dopamine receptor | trifluoperazine | pKi | ChEMBL records of that type in harvest: 3
+PART | Cyclooxygenase | aspirin | pIC50 | ChEMBL records of that type in harvest: 33 | partial doc CHEMBL1156146: PTGS2 5.62~5.62 act 2986826 assay CHEMBL1040774
+PART | Cyclooxygenase | diclofenac | pIC50 | ChEMBL records of that type in harvest: 52 | partial doc CHEMBL1140711: PTGS1 7.92~7.92 act 2065658 assay CHEMBL926596
+PART | Cyclooxygenase | flurbiprofen | pIC50 | ChEMBL records of that type in harvest: 10 | partial doc CHEMBL1131913: PTGS2 8.00~8.00 act 929376 assay CHEMBL763084
+PART | Cyclooxygenase | ibuprofen | pIC50 | ChEMBL records of that type in harvest: 51 | partial doc CHEMBL1131303: PTGS1 5.52~5.52 act 343962 assay CHEMBL767828
+ALL | Cyclooxygenase | indomethacin | pIC50 | GtoPdb spread 1.01 | ChEMBL doc CHEMBL1149776 (Eur J Med Chem 2008) spread 1.00 | PTGS1: GtoPdb 6.59, ChEMBL =260.0 nM = 6.59, activity 2219854, assay CHEMBL970164; PTGS2: GtoPdb 5.58, ChEMBL =2630.0 nM = 5.58, activity 2219809, assay CHEMBL970163
+ALL | Cyclooxygenase | ketoprofen | pIC50 | GtoPdb spread 0.32 | ChEMBL doc CHEMBL1156585 (Bioorg Med Chem Lett 2008) spread 0.32 | PTGS1: GtoPdb 6.48, ChEMBL =330.0 nM = 6.48, activity 2242266, assay CHEMBL997884; PTGS2: GtoPdb 6.16, ChEMBL =690.0 nM = 6.16, activity 2242268, assay CHEMBL997885
+NONE | Cyclooxygenase | ketorolac | pIC50 | ChEMBL records of that type in harvest: 7
+PART | Cyclooxygenase | meclofenamic acid | pIC50 | ChEMBL records of that type in harvest: 6 | partial doc CHEMBL1135055: PTGS2 7.40~7.40 act 859774 assay CHEMBL771918
+ALL | Cyclooxygenase | mefenamic acid | pIC50 | GtoPdb spread 0.94 | ChEMBL doc CHEMBL2331317 (Eur J Med Chem 2013) spread 0.94 | PTGS1: GtoPdb 4.60, ChEMBL =25000.0 nM = 4.60, activity 12667374, assay CHEMBL2346180; PTGS2: GtoPdb 5.54, ChEMBL =2900.0 nM = 5.54, activity 12667371, assay CHEMBL2346178
+ALL | Cyclooxygenase | naproxen | pIC50 | GtoPdb spread 0.11 | ChEMBL doc CHEMBL1129962 (J Med Chem 1997) spread 0.11 | PTGS1: GtoPdb 5.49, ChEMBL =3200.0 nM = 5.49, activity 909384, assay CHEMBL772917; PTGS2: GtoPdb 5.60, ChEMBL =2500.0 nM = 5.60, activity 909385, assay CHEMBL766723
+ALL | Cyclooxygenase | oxaprozin | pIC50 | GtoPdb spread 1.22 | ChEMBL doc CHEMBL5370523 (Eur J Med Chem 2023) spread 1.21 | PTGS1: GtoPdb 5.66, ChEMBL =2200.0 nM = 5.66, activity 25650362, assay CHEMBL5370738; PTGS2: GtoPdb 4.44, ChEMBL =36000.0 nM = 4.44, activity 25650363, assay CHEMBL5370739
+NONE | Cyclooxygenase | paracetamol | pKi | ChEMBL records of that type in harvest: 2
+PART | Cyclooxygenase | phenylbutazone | pIC50 | ChEMBL records of that type in harvest: 4 | partial doc CHEMBL1128445: PTGS2 3.55~3.55 act 562105 assay CHEMBL769654
+PART | Cyclooxygenase | piroxicam | pIC50 | ChEMBL records of that type in harvest: 8 | partial doc CHEMBL1128445: PTGS2 3.66~3.66 act 585395 assay CHEMBL769654
+NONE | Cyclooxygenase | sulindac | pIC50 | ChEMBL records of that type in harvest: 3
+ALL | Cyclooxygenase | suprofen | pIC50 | GtoPdb spread 0.69 | ChEMBL doc CHEMBL1156585 (Bioorg Med Chem Lett 2008) spread 0.69 | PTGS1: GtoPdb 6.25, ChEMBL =560.0 nM = 6.25, activity 2242275, assay CHEMBL997884; PTGS2: GtoPdb 5.56, ChEMBL =2750.0 nM = 5.56, activity 2242285, assay CHEMBL997885
+NONE | Voltage-gated L-type calcium channel | nimodipine | pIC50 | ChEMBL records of that type in harvest: 1
+PART | Voltage-gated L-type calcium channel | isradipine | pIC50 | ChEMBL records of that type in harvest: 1 | partial doc CHEMBL3436046: CACNA1C 8.65~8.66 act 15373248 assay CHEMBL3436093
+NONE | Voltage-gated L-type calcium channel | nifedipine | pIC50 | ChEMBL records of that type in harvest: 5
+NONE | Voltage-gated L-type calcium channel | nitrendipine | pIC50 | ChEMBL records of that type in harvest: 0
+PART | Opioid receptors; mu/kappa/delta | cebranopadol | pKi | ChEMBL records of that type in harvest: 1 | partial doc CHEMBL4428025: OPRM1 9.15~9.15 act 19426881 assay CHEMBL4428205
+PART | Opioid receptors; mu/kappa/delta | nalbuphine | pKi | ChEMBL records of that type in harvest: 20 | partial doc CHEMBL1153960: OPRD1 6.24~6.24 act 2407511 assay CHEMBL955070; OPRM1 8.80~8.80 act 2407530 assay CHEMBL955069
+PART | Opioid receptors; mu/kappa/delta | naloxone | pKi | ChEMBL records of that type in harvest: 66 | partial doc CHEMBL3745681: OPRM1 8.90~8.90 act 16427813 assay CHEMBL3748906
+PART | Opioid receptors; mu/kappa/delta | naltrexone | pKi | ChEMBL records of that type in harvest: 115 | partial doc CHEMBL1134717: OPRD1 8.00~7.96 act 152202 assay CHEMBL754176
+PART | Opioid receptors; mu/kappa/delta | hydrocodone | pKi | ChEMBL records of that type in harvest: 2 | partial doc CHEMBL2046406: OPRK1 6.59~6.59 act 10949028 assay CHEMBL2050633
+ALL | Adrenergic receptor alpha-2 | apraclonidine | pKi | GtoPdb spread 0.98 | ChEMBL doc CHEMBL1129794 (J Med Chem 1996) spread 1.01 | ADRA2A: GtoPdb 8.50, ChEMBL =2.9 nM = 8.54, activity 70025, assay CHEMBL647722; ADRA2C: GtoPdb 7.52, ChEMBL =30.0 nM = 7.52, activity 70027, assay CHEMBL648624
+NONE | Adrenergic receptor alpha-2 | brimonidine (UK14304) | pIC50 | ChEMBL records of that type in harvest: 3
+NONE | Adrenergic receptor alpha-2 | clonidine | pIC50 | ChEMBL records of that type in harvest: 3
+PART | Adrenergic receptor alpha-2 | clonidine | pKi | ChEMBL records of that type in harvest: 25 | partial doc CHEMBL5543140: ADRA2B 7.90~7.91 act 25982803 assay CHEMBL5547465
+NONE | Adrenergic receptor alpha-2 | dexmedetomidine | pIC50 | ChEMBL records of that type in harvest: 0
+NONE | Adrenergic receptor alpha-2 | guanfacine | pIC50 | ChEMBL records of that type in harvest: 3
+ALL | Adrenergic receptor alpha-2 | lofexidine | pKi | GtoPdb spread 1.20 | ChEMBL doc CHEMBL1955818 (Bioorg Med Chem 2012) spread 1.20 | ADRA2A: GtoPdb 8.36, ChEMBL =4.365 nM = 8.36, activity 8056273, assay CHEMBL1960286; ADRA2B: GtoPdb 7.17, ChEMBL =67.61 nM = 7.17, activity 8056293, assay CHEMBL1960287; ADRA2C: GtoPdb 7.16, ChEMBL =69.18 nM = 7.16, activity 8056313, assay CHEMBL1960288
+NONE | Adrenergic receptor alpha-2 | tizanidine | pKi | ChEMBL records of that type in harvest: 0
+NONE | Adrenergic receptor alpha-2 | tizanidine | pIC50 | ChEMBL records of that type in harvest: 0
+NONE | Adrenergic receptor alpha-2 | brimonidine (UK14304) | pKi | ChEMBL records of that type in harvest: 8
+PART | Adrenergic receptor alpha-2 | dexmedetomidine | pKi | ChEMBL records of that type in harvest: 5 | partial doc CHEMBL3813687: ADRA2A 8.60~8.60 act 16610357 assay CHEMBL3815853
+NONE | Adrenergic receptor alpha-2 | guanfacine | pKi | ChEMBL records of that type in harvest: 3
+PART | Adrenergic receptor alpha-2 | idazoxan | pKi | ChEMBL records of that type in harvest: 9 | partial doc CHEMBL1139117: ADRA2B 7.00~7.00 act 2020365 assay CHEMBL903399
+NONE | Adrenergic receptor alpha-2 | mirtazapine | pKi | ChEMBL records of that type in harvest: 2
+ALL | Adrenergic receptor alpha-2 | mirtazapine | pIC50 | GtoPdb spread 0.40 | ChEMBL doc CHEMBL1132860 (Bioorg Med Chem Lett 2000) spread 0.37 | ADRA2A: GtoPdb 7.10, ChEMBL =85.11 nM = 7.07, activity 983880, assay CHEMBL640335; ADRA2C: GtoPdb 6.70, ChEMBL =199.53 nM = 6.70, activity 983882, assay CHEMBL649240
+PART | Melatonin receptor | agomelatine | pKi | ChEMBL records of that type in harvest: 23 | partial doc CHEMBL1136735: MTNR1A 10.20~10.22 act 202831 assay CHEMBL714104
+PART | Melatonin receptor | melatonin | pKi | ChEMBL records of that type in harvest: 126 | partial doc CHEMBL1146812: MTNR1A 9.40~9.40 act 72946 assay CHEMBL713115
+ALL | Melatonin receptor | ramelteon | pKi | GtoPdb spread 0.90 | ChEMBL doc CHEMBL4834409 (J Med Chem 2021) spread 0.90 | MTNR1A: GtoPdb 10.90, ChEMBL =0.014 nM = 10.85, activity 23270156, assay CHEMBL4835156; MTNR1B: GtoPdb 10.00, ChEMBL =0.112 nM = 9.95, activity 23270157, assay CHEMBL4835157
+NONE | Melatonin receptor | [<sup>3</sup>H]melatonin | pKd | ChEMBL records of that type in harvest: 2
+PART | Melatonin receptor | tasimelteon | pKi | ChEMBL records of that type in harvest: 1 | partial doc CHEMBL5335811: MTNR1B 10.20~10.15 act 25521263 assay CHEMBL5337402
+PART | Dopamine receptor | pergolide | pKi | ChEMBL records of that type in harvest: 16 | partial doc CHEMBL3286112: DRD2 7.55~7.59 act 14723044 assay CHEMBL3294602
+PART | Dopamine receptor | pimozide | pKi | ChEMBL records of that type in harvest: 5 | partial doc CHEMBL1145042: DRD2 7.90~7.92 act 927110 assay CHEMBL671484
+PART | Voltage-gated T-type calcium channel | mibefradil | pIC50 | ChEMBL records of that type in harvest: 34 | partial doc CHEMBL3091381: CACNA1G 6.30~6.25 act 13849378 assay CHEMBL3095579
+ALL | Voltage-gated T-type calcium channel | suvecaltamide | pIC50 | GtoPdb spread 0.83 | ChEMBL doc CHEMBL3853331 (J Med Chem 2016) spread 0.83 | CACNA1G: GtoPdb 8.92, ChEMBL =1.2 nM = 8.92, activity 16671003, assay CHEMBL3855331; CACNA1H: GtoPdb 8.09, ChEMBL =8.2 nM = 8.09, activity 16671002, assay CHEMBL3855324; CACNA1I: GtoPdb 8.82, ChEMBL =1.5 nM = 8.82, activity 16671001, assay CHEMBL3855322
+NONE | Monoamine oxidase | tranylcypromine | pIC50 | ChEMBL records of that type in harvest: 0
+NONE | Monoamine oxidase | phenelzine | pKi | ChEMBL records of that type in harvest: 4
+PART | Adenosine receptor | adenosine | pKi | ChEMBL records of that type in harvest: 5 | partial doc CHEMBL5126601: ADORA3 6.54~6.54 act 24781677 assay CHEMBL5129736
+PART | Adenosine receptor | caffeine | pKi | ChEMBL records of that type in harvest: 72 | partial doc CHEMBL1135439: ADORA3 4.88~4.88 act 579591 assay CHEMBL644953
+PART | Adenosine receptor | theophylline | pKi | ChEMBL records of that type in harvest: 85 | partial doc CHEMBL1155686: ADORA1 5.05~5.07 act 2180252 assay CHEMBL972850
+NONE | Orexin receptor | almorexant | pKB | ChEMBL records of that type in harvest: 0
+NONE | Orexin receptor | almorexant | pKi | ChEMBL records of that type in harvest: 5
+NONE | Orexin receptor | daridorexant | pKB | ChEMBL records of that type in harvest: 0
+NONE | Orexin receptor | filorexant | pKB | ChEMBL records of that type in harvest: 0
+NONE | Orexin receptor | filorexant | pKi | ChEMBL records of that type in harvest: 12
+NONE | Orexin receptor | suvorexant | pKi | ChEMBL records of that type in harvest: 12
+NONE | Orexin receptor | suvorexant | pKB | ChEMBL records of that type in harvest: 0
+NONE | Adrenergic receptor alpha-1 | methoxamine | pEC50 | ChEMBL records of that type in harvest: 1
+NONE | Adrenergic receptor alpha-1 | methoxamine | pKi | ChEMBL records of that type in harvest: 0
+NONE | Adrenergic receptor alpha-1 | phenylephrine | pEC50 | ChEMBL records of that type in harvest: 5
+NONE | Adrenergic receptor alpha-1 | phenylephrine | pKi | ChEMBL records of that type in harvest: 0
+PART | Adrenergic receptor alpha-1 | alfuzosin | pKi | ChEMBL records of that type in harvest: 7 | partial doc CHEMBL1129998: ADRA1A 7.95~8.00 act 300801 assay CHEMBL643754
+NONE | Adrenergic receptor alpha-1 | doxazosin | pKi | ChEMBL records of that type in harvest: 16
+PART | Adrenergic receptor alpha-1 | tamsulosin | pKi | ChEMBL records of that type in harvest: 30 | partial doc CHEMBL1129998: ADRA1B 8.90~8.90 act 268556 assay CHEMBL645567
+NONE | Adrenergic receptor alpha-1 | terazosin | pKi | ChEMBL records of that type in harvest: 35
+PART | Adrenergic receptor alpha-1 | prazosin | pKi | ChEMBL records of that type in harvest: 60 | partial doc CHEMBL1131601: ADRA1A 9.45~9.41 act 991883 assay CHEMBL647048; ADRA1D 9.65~9.70 act 991885 assay CHEMBL646107
+NONE | Adrenergic receptor alpha-1 | [<sup>3</sup>H]prazosin | pKd | ChEMBL records of that type in harvest: 0
+PART | Phosphodiesterase 4 | apremilast | pIC50 | ChEMBL records of that type in harvest: 15 | partial doc CHEMBL4033796: PDE4B 7.47~7.52 act 18172478 assay CHEMBL4038082
+ALL | Phosphodiesterase 4 | ibudilast | pIC50 | GtoPdb spread 0.65 | ChEMBL doc CHEMBL1157355 (J Med Chem 2008) spread 0.65 | PDE4A: GtoPdb 7.27, ChEMBL =54.0 nM = 7.27, activity 2234509, assay CHEMBL1003881; PDE4B: GtoPdb 7.19, ChEMBL =65.0 nM = 7.19, activity 2234510, assay CHEMBL1003882; PDE4C: GtoPdb 6.62, ChEMBL =239.0 nM = 6.62, activity 2234511, assay CHEMBL1003883
+PART | Phosphodiesterase 4 | rolipram | pIC50 | ChEMBL records of that type in harvest: 147 | partial doc CHEMBL1157355: PDE4D 7.20~7.22 act 2234374 assay CHEMBL999599
+NONE | Adrenergic receptor alpha | naphazoline | pKi | ChEMBL records of that type in harvest: 1
+PART | Adrenergic receptor alpha | oxymetazoline | pKi | ChEMBL records of that type in harvest: 14 | partial doc CHEMBL1135421: ADRA1D 5.85~5.87 act 550454 assay CHEMBL642984
+NONE | Adrenergic receptor alpha | oxymetazoline | pEC50 | ChEMBL records of that type in harvest: 12
+PART | Adrenergic receptor alpha | phentolamine | pKi | ChEMBL records of that type in harvest: 18 | partial doc CHEMBL1909046: ADRA2C 7.75~7.80 act 7734417 assay CHEMBL1909090
+NONE | Adrenergic receptor alpha | phenoxybenzamine | pKi | ChEMBL records of that type in harvest: 0
+NONE | Adrenergic receptor alpha | naphazoline | pIC50 | ChEMBL records of that type in harvest: 0
+NONE | Adrenergic receptor alpha | oxymetazoline | pIC50 | ChEMBL records of that type in harvest: 4
+NONE | Adrenergic receptor alpha | xylometazoline | pKi | ChEMBL records of that type in harvest: 1
+NONE | Adrenergic receptor alpha | xylometazoline | pIC50 | ChEMBL records of that type in harvest: 0
+NONE | Adrenergic receptor alpha | tolazoline | pKi | ChEMBL records of that type in harvest: 0
+NONE | Voltage-gated potassium channel | fampridine | pIC50 | ChEMBL records of that type in harvest: 3
+PART | KCNQ (Kv7) potassium channel | retigabine | pEC50 | ChEMBL records of that type in harvest: 17 | partial doc CHEMBL4382285: KCNQ4 5.20~5.23 act 19173108 assay CHEMBL4385396
+ALL | Cholinesterases; ACHE & BCHE | rivastigmine | pIC50 | GtoPdb spread 2.00 | ChEMBL doc CHEMBL1135547 (J Med Chem 2002) spread 2.05 | ACHE: GtoPdb 5.40, ChEMBL =4150.0 nM = 5.38, activity 839077, assay CHEMBL644832; BCHE: GtoPdb 7.40, ChEMBL =37.0 nM = 7.43, activity 839078, assay CHEMBL654402
+PART | Cholinesterases; ACHE & BCHE | tacrine | pKi | ChEMBL records of that type in harvest: 23 | partial doc CHEMBL1141710: ACHE 7.50~7.44 act 2261657 assay CHEMBL997710

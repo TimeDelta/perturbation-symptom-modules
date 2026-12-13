@@ -1,0 +1,9 @@
+import json
+P="docs/preregistration.md"
+L=[]
+def a(line, work, doi, kind, cur, cls, second="", pmid="", kf="living_document"):
+    L.append(dict(path=P,line=line,work=work,doi=doi.lower(),pmid=pmid,kind=kind,current_state=cur,state_class=cls,second_source_recorded=second,kind_of_file=kf))
+a(2938,"Salgado-Mozo et al. 2023, J Neurosci 43(49):8306-8316 (salgadomozo2023nax)","10.1523/JNEUROSCI.1203-23.2023","published_work","'The article itself was read only as posted on its corresponding author's site ... its licence not verified on a licence sentence; whether that copy may be read is put to the owner (No. 70 ...)'","unverified",second="Not in label_source_review.md or data_sources.md. docs/references.bib salgadomozo2023nax note: 'LICENCE NOT VERIFIED on a licence sentence: the PDF prints \"Copyright (c) 2023 the authors\"; Europe PMC's record gives license \"cc by-nc-sa\" and isOpenAccess N, and Crossref's record gives one licence for the version of record from 6 June 2024, https://creativecommons.org/licenses/by-nc-sa/4.0/'",pmid="37783507")
+a(3424,"Kang et al. 2023 islet single-nucleus data (GEO GSE217837; three donors)","10.1186/s13073-023-01179-2","dataset_or_database","'the islet class stays converted bulk rather than moving onto the nuclei it is calibrated against, those being three cultured, stress-marked, beta-rich donors of unverified licence'","unverified",second="docs/data_sources.md line 35 and docs/label_source_review.md section 48.1: 'Verified 28 November 2026 on Fable' - NCBI policy, and the Kang et al. 2023 article 'licensed under a Creative Commons Attribution 4.0 International License' with the CC0 waiver for the data (Europe PMC full text of PMC10150516)")
+a(3568,"GENCODE and GTEx licence rows of docs/data_sources.md","", "dataset_or_database","'What it owes ... the GENCODE licence row and GTEx recorded as unverified in docs/data_sources.md'","pending_or_owed")
+json.dump(L,open("prereg.json","w"),indent=1)
