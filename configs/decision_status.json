@@ -418,8 +418,8 @@
   "9.81": {
    "class": "owner",
    "reason": "the definition of count 3; the four counts and the positive-feedback cycle count are owed on the rebuild (the per-edge normalisation question has no object since 20 November 2026, corrected 7 December)",
-   "row_sha256": "074dd42c44482a39eb9000362b71cc383249b119a1c447e4058e2f89fec21cab",
-   "checked": "2026-12-09"
+   "row_sha256": "df123ee3b35510d0f5df12f5fb363a8ac0c3ab27ca0bcb34575ec9868b0d1fe7",
+   "checked": "2026-12-13"
   },
   "9.83": {
    "class": "record",
@@ -490,7 +490,7 @@
   "9.97": {
    "class": "session",
    "reason": "ruled 8 November and 7 December 2026; ruled 8 December 2026 on Fable's answers to the cyclase record's questions (sheet No. 2 and Nos. 58 to 65; docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md): the v5 rebuild does not wait for them, no edge into ADCY4 (no choosing genes by analogy, a general rule in CLAUDE.md) or ADCY7, the ADCY3 rows held, the Consensus tool by option (b) read by the article's licence, which Crossref's entry for the version of record or of unspecified version, once in force, verifies alone (CLAUDE.md, \"A licence is verified\"); built in code 13 December 2026: three more G beta gamma edges re-signed and the status rows of sheet Nos. 58 and 64; owed by a session: the batched rebuild, then the sign sweep of 9.86 (whether it is still rerun, 9.80 having been ruled, is open), and for the next build new code for RGS9 into ADCY5 and GNB1 and GNG2 into ADCY8 (sheet Nos. 58 and 60); owed on Fable: the search for a later description of the 1991 test of type III, Europe PMC asked again for Jiang et al. 2013, and the sweep of rows curated before the analogy rule, which does not hold the v5 rebuild; owed on Opus (CLAUDE.md, \"Models\"): the quotations taken from Consensus texts marked and checked against a second rendering, and those articles' licences verified; from the owner: the copies of Sunahara et al. 1996, Tang and Gilman 1991 and Jiang et al. 2013, the 7 December record's other questions (B13 ruled 8 December 2026: a description only, nothing built); Option A is counted under 9.81",
-   "row_sha256": "2e891eb228cf3d5362dd295d96a0ce6cc64866e459e455c4cbbbc83deef03041",
+   "row_sha256": "ccd5dabaee6b8c12a50fd2938a874283d320b29629d1bcb28605095a86dd6253",
    "checked": "2026-12-13"
   },
   "9.98": {
