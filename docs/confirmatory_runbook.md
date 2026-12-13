@@ -66,11 +66,16 @@ steps are kept as written and a step that one of these changes touches says so w
   MAR07629, MAM02144 and MAM00653 entries brought to v2.1.1.
   `configs/brenda_metabolite_enzyme_regulation.csv` is not yet regenerated on v2.1.1: its generator reads a
   gene-and-protein split graph, so the rebuild's `brenda` stage regenerates it after the graphs stage, and until then a
-  build skips its 25 rows on ids v2.1.1 no longer has (MAM02144, MAM00625, MAM01391, MAM03322) as metabolites the graph
-  does not hold. Still open in step (3), as 9.151 lists what the owner has not ruled: the calcium store reactions
-  MAR20212 to MAR20216, methylcobalamin's label, the two gene-rule rows of MAR20096 and MAR20097 (lines 74 and 79 of the
-  table on v2.0.1; built as the record re-anchored them, their effect on v2.1.1 now a removal of ASAH2 and ACER2) and
-  the GitHub pages the pass could not read; and the counts on a v2.1.1 graph. Until 4 December 2026 the pin was v2.0.1 (commit `93e8d292a0cb`). The row's steps: "**Before the draw, in order:** (1) the pin moves to the latest
+  build skips its 24 rows on ids v2.1.1 no longer has (MAM02144, MAM00625, MAM01391) as metabolites the graph does not
+  hold (measured 13 December 2026 on a scratch build of branch `v5-land-humangem-v211`, commit `51dd4c36`, with the
+  Reactome release 98 exports of 4 December 2026); methylcobalamin's row, `MAM03322,Q99707,cofactor_of`, lands again
+  since MAM03322c is restored. In step (3), the owner has since ruled methylcobalamin's label and confirmed the two
+  gene-rule rows of MAR20096 and MAR20097 (7 December 2026; lines 74 and 79 of the table on v2.0.1, built as the record
+  re-anchored them, their effect on v2.1.1 a removal of ASAH2 and ACER2) and ruled the calcium store reactions MAR20212
+  to MAR20216 (8 December 2026); methylcobalamin's restoration and the merged store nodes were built on 13 December
+  2026, and the Golgi pair MAR20213 and MAR20216 is left as v2.1.1 gives it. Still open in step (3), as 9.151 lists:
+  the Golgi pair (sheet Nos. 72 to 77) and the GitHub pages the pass could not read; and the counts on the rebuild's
+  graph. Until 4 December 2026 the pin was v2.0.1 (commit `93e8d292a0cb`). The row's steps: "**Before the draw, in order:** (1) the pin moves to the latest
   upstream release then published, not `develop`; (2) the corrections table is re-anchored to it, a row upstream now
   agrees with dropped and a row it still differs on kept, so the owner's earlier rulings (NAAA's compartment, MAR20093
   under Q5d) stand against upstream; (3) a graph is built on the new release, and the changes that touch transmitter or

@@ -300,10 +300,10 @@ def test_the_repository_table_parses():
     four-gene rule (their corrected value unchanged; the owner confirmed the two rows on 7 December 2026, decision
     9.151, step (3)). MAR11311's gene rule is emptied, as v2.0.1 had it: its 13 CaV and ORAI genes are on the four
     pores of item 37a and TRPV5 and TRPV6 stay out (decision 9.151, MAR11311's Q-A, option (i), ruled 8 December 2026).
-    MAR07634 is the choline exchange and MAR09886 and MAR09873 run inward only (decision 9.151, the rows drafted on 12
-    December 2026 in docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md, added 13 December 2026), and
-    methylcobalamin, MAM03322c, is restored with its reaction MAR03138 as v2.0.1 held them (decision 9.151, step (3),
-    methylcobalamin's label, ruled 7 December 2026; built 13 December 2026)."""
+    MAR07634 is the 5-hydroxy-L-tryptophan and leucine exchange and MAR09886 and MAR09873 run inward only (decision
+    9.151, the rows drafted on 12 December 2026 in docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md,
+    added 13 December 2026), and methylcobalamin, MAM03322c, is restored with its reaction MAR03138 as v2.0.1 held them
+    (decision 9.151, step (3), methylcobalamin's label, ruled 7 December 2026; built 13 December 2026)."""
     corrections = read_human_gem_corrections(DEFAULT_CORRECTIONS_PATH)
     assert corrections.species_ids == {} and corrections.species_names == {}
     chebi = {row_id: corrected for row_id, column, _, corrected in corrections.values if column == "metChEBIID"}
