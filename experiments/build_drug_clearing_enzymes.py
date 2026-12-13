@@ -1,10 +1,17 @@
-"""Which enzyme clears which study drug, from the FDA Table of Pharmacogenetic Associations.
+"""The rows of the FDA Table of Pharmacogenetic Associations naming a study drug, each marked for whether it gives a clearance edge.
+
+What the table is. The FDA's table lists gene-drug pairs in which genetic variation changes a drug's exposure or
+response; it is not a table of which enzyme clears which drug (docs/exploration_queue.md, item 24). So a row's gene is a
+pharmacogenetic marker, an immune gene among them (HLA-A, HLA-B), the main clearing enzyme of a drug is often missing
+(configs/drug_clearing_enzymes.csv holds no CYP3A4 and no UGT row), and a drug the table does not name, or names only
+with an immune gene, gets no clearance edge. Until 13 December 2026 the line above read "Which enzyme clears which study
+drug, from the FDA Table of Pharmacogenetic Associations", which is what the table does not say.
 
 Why. The user, 11 October 2026: "Add the enzyme labels as the carrier twin instead then". A plasma carrier and a clearing
 enzyme stand in the same relation to a drug: more of either leaves less free drug. The carrier's statement holds for few
 drugs (docs/generated/drug_exposure_table.md) and has four to six sources (docs/label_source_review.md, section 2). The
 enzyme's holds whatever the route, and a regulator has reviewed each row. This script reads the regulator's table and
-writes one row per study drug and enzyme, with the table's own sentence, for two uses:
+writes one row per row of it that names a study drug, with the table's own sentence, for two uses:
 
   - the graph builder adds a clearance edge, relation clears and sign -1, from the enzyme to the drug's node
     (mechanistic_pathway_learning/graph/drug_entry_nodes.py);
