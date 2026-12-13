@@ -37,7 +37,7 @@ the current graph or encoders (the owner, 27 October 2026: "ANY numbers from tha
 decision 9.103); exactly which measurements "that time" covers is open (9.104). And the v5 graph the registration
 names is `graph_full_neuronal_split_binders_drugs_v5`: a graph of that name was built on 5 November 2026 (49,834 nodes
 and 275,006 edges, decision 9.106) and rebuilt on 12 November 2026 from `graph_full_neuronal` down (49,864 nodes and
-275,194 edges, docs/data_layer_rebuild.md), both times with the registered `--membrane-potential computed_from_the_pools`; decision
+275,194 edges, docs/data_layer_rebuild.md), both times with the then-registered `--membrane-potential computed_from_the_pools`; decision
 9.112's change to that layer is not yet built, and the graph is rebuilt again when it is (decision 9.106). The
 directories of that name written in October came from a build the owner had not asked for and are not v5 (decision
 9.106, 28 October 2026).

@@ -2346,7 +2346,8 @@ its own `driving_force` conductance edge, the cytosolic pool edges carry the pum
 (`pore_ion_flux_sign`; construction (c) of 9.112, as corrected by 9.129 (iii)); before that date the code of this build,
 like every other, loaded a pore's pools in the direction its source writes. None of it is built: no graph carries it
 until the registered `membrane_potential_build` is switched to `pores_and_clamped_pools`, which row 9.112 holds open,
-and the graph is rebuilt.
+and the graph is rebuilt. (Added 13 December 2026: the registered `membrane_potential_build` is `pores_and_clamped_pools`
+since 13 December 2026, decisions 9.112 and 9.113; no graph carries it until the graph is rebuilt.)
 
 The other 8 reactions that change an ion pool and not the potential are chloride co-transporters and neurotransmitter
 symporters, which carry no net charge, so their having no voltage edge is correct and is a small check that the
