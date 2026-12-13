@@ -1,0 +1,197 @@
+[
+ {
+  "draft_line": 191,
+  "cells": [
+   "65",
+   "`docs/label_source_review.md:2778`",
+   "Lombardo et al. 2018: the journal host and the permissions route (dmd.aspetjournals.org; ...",
+   "10.1124/dmd.118.082966",
+   "'Refused and still unread, for the user to open: ... every address on dmd.aspetjournals.org ... and marketplace.copyright.com/.../1521009X'",
+   "tdm only: https://www.elsevier.com/legal/tdmrep-license, https://www.elsevier.com/tdm/userlicense/1.0/",
+   "unchanged: tdm entry only; other routes",
+   "docs/data_sources.md line 95 (permissions route marketplace.copyright.com, journal 1521009X; request not sent); **not compared: no verifying Crossref entry**"
+  ]
+ },
+ {
+  "draft_line": 367,
+  "cells": [
+   "241",
+   "`docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.check_round1.progress.md:19`",
+   "Taussig 1993, Mons 1998, Belevych 2001, Wang 2017, Stewart 2014, Baker 1999",
+   "-",
+   "PubMed copyright tool: Taussig 1993 \"no statement, not open access\"; Mons \"Copyright 1998 Elsevier Science B.V.\"; Belevych \"The Physiological Society 2001\"; Wang \"\u00a9 FASEB.\"; Stewart \"\u00a9 FASEB\"; Baker \"Copyright \u00a9 1999 ...",
+   "-",
+   "unchanged: no DOI found; other routes (section 4)",
+   "-"
+  ]
+ },
+ {
+  "draft_line": 469,
+  "cells": [
+   "343",
+   "`docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.check_round1.md:133`",
+   "Wang et al. 1999, J Biol Chem",
+   "10.1074/jbc.274.21.14875",
+   "\"Named \"cc by\" from Europe PMC's field and not verified, with no routes listed. A route exists: Crossref's record for Wang 1999 ... gives the version of record `http://creativecommons.org/licenses/by/4.0/` from 8 ...",
+   "http://creativecommons.org/licenses/by/4.0/ (vor, from 2020-10-08)",
+   "VERIFIED (vor)",
+   "Europe PMC licence field \"cc by\"; **second source: agrees; the place's own wording: agrees**"
+  ]
+ },
+ {
+  "draft_line": 606,
+  "cells": [
+   "480",
+   "`docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib:112`",
+   "Cohen et al. 1972, Science (cohen1972dihydroxytetrahydroisoquinoline)",
+   "10.1126/science.175.4027.1269",
+   "\"Licence unverified.\" ... \"Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available);\" ... \"Crossref's record holds no licence field; www.science.org ...",
+   "no licence entry",
+   "unchanged: no licence entry; other routes",
+   "**not compared: no verifying Crossref entry**"
+  ]
+ },
+ {
+  "draft_line": 775,
+  "cells": [
+   "649",
+   "`docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.check.md:13,66,78`",
+   "Reactome v98 SBML exports (pathway data licence)",
+   "-",
+   "\"two licences relied on with no sentence quoted\" (blocking finding D)",
+   "-",
+   "unchanged: a dataset or database, not re-checked by this route",
+   "data_sources.md row 69 names CC0 (name only) \\| docs/data_sources.md row 69: 'CC0' (name only, no sentence)"
+  ]
+ },
+ {
+  "draft_line": 874,
+  "cells": [
+   "748",
+   "`docs/records/2026-12/owner_question_sheet_2026-12-08.md:2877`",
+   "McGoldrick et al. 2018, Nature, opening of TRPV6 (author manuscript PMC5854407)",
+   "10.1038/nature25182",
+   "No. 171: \"Licence left unverified, with the address for the owner\"; context l.88 \"Unverified\"; Europe PMC fullTextXML to repeat",
+   "tdm only: http://www.springer.com/tdm",
+   "unchanged: tdm entry only; other routes",
+   "Europe PMC isOpenAccess Y 'is not a licence sentence' \\| references.bib mcgoldrick2018opening note: Licence not verified (the connector's copyright ...; **not compared: no verifying Crossref entry**"
+  ]
+ },
+ {
+  "draft_line": 1044,
+  "cells": [
+   "918",
+   "`docs/records/2026-12/ph_optimum_predictors_2026-12-07.md:850`",
+   "Venus-DREAM code (github.com/zhangliang-sys/Venus-DREAM; software licence)",
+   "-",
+   "For the owner: \"whether Venus-DREAM's README statement, with no licence text in the repository, counts as a verified licence. It is recorded here as \"MIT by the README's statement only\", not as verified.\"",
+   "-",
+   "unchanged: a dataset or database, not re-checked by this route",
+   "none in docs/data_sources.md or docs/label_source_review.md (searched by DOI, PMID, PMCID and key)"
+  ]
+ },
+ {
+  "draft_line": 1173,
+  "cells": [
+   "1047",
+   "`docs/references.bib:6927`",
+   "Hammarlund-Udenaes et al. 2008, Pharmaceutical Research (hammarlundudenaes2008rateextent)",
+   "10.1007/s11095-007-9502-2",
+   "\"Open access (Europe PMC isOpenAccess Y, PMC2469271)\"",
+   "https://creativecommons.org/licenses/by-nc/2.0 (vor, from 2007-12-05)",
+   "VERIFIED (vor)",
+   "**second source: none recorded; the place's own wording: names none**"
+  ]
+ },
+ {
+  "draft_line": 1188,
+  "cells": [
+   "1062",
+   "`docs/references.bib:7189`",
+   "Alexander et al. 2025, British Journal of Pharmacol. (alexander2025conciseguidegpcr)",
+   "10.1111/bph.70230",
+   "\"Licence verified by quotation from the article's own permissions block: \"This is an open access article under the terms of the Creative Commons Attribution License, which permits use, distribution and reproduction in ...",
+   "DOI not fetched",
+   "unchanged: already verified (DOI not fetched)",
+   "docs/label_source_review.md lines 4219-4220: \"Licence, verified by quotation from each article's own permissions block\"; agrees; **not re-checked**"
+  ]
+ },
+ {
+  "draft_line": 1207,
+  "cells": [
+   "1081",
+   "`docs/references.bib:7644`",
+   "Davies et al. 1999, Nature (davies1999ht3b)",
+   "10.1038/16941",
+   "\"Not open access\"",
+   "tdm only: http://www.springer.com/tdm",
+   "unchanged: tdm entry only; other routes",
+   "**not compared: no verifying Crossref entry**"
+  ]
+ },
+ {
+  "draft_line": 1224,
+  "cells": [
+   "1098",
+   "`docs/references.bib:7940`",
+   "Ludwig et al. 1998, Nature (ludwig1998family)",
+   "10.1038/31255",
+   "\"Not open access\"",
+   "tdm only: http://www.springer.com/tdm",
+   "unchanged: tdm entry only; other routes",
+   "**not compared: no verifying Crossref entry**"
+  ]
+ },
+ {
+  "draft_line": 1357,
+  "cells": [
+   "1231",
+   "`docs/references.bib:10738`",
+   "Bae et al. 2013, The Korean Journal of Physio. (bae2013mutant)",
+   "10.4196/kjpp.2013.17.4.291",
+   "\"Open access (Europe PMC isOpenAccess Y, PMC3741485)\"",
+   "tdm only: http://creativecommons.org/licenses/by-nc/3.0/",
+   "unchanged: tdm entry only; other routes",
+   "**not compared: no verifying Crossref entry**"
+  ]
+ },
+ {
+  "draft_line": 1390,
+  "cells": [
+   "1264",
+   "`docs/references.bib:11918`",
+   "Selfe et al. 2024, Nature Communications (selfe2024alloptical)",
+   "10.1038/s41467-024-53074-y",
+   "\"...(read with experiments/read_public_page.py, SHA-256 3e03a9334d51d475...); isOpenAccess Y. This is dusterwald2018chloride, the project's own registered constants source, extended to bicarbonate and pH: \"For details ...",
+   "https://creativecommons.org/licenses/by/4.0 (vor, from 2024-10-16)",
+   "VERIFIED (vor)",
+   "**second source: none recorded; the place's own wording: names none**"
+  ]
+ },
+ {
+  "draft_line": 1505,
+  "cells": [
+   "1379",
+   "`docs/references.bib:17996`",
+   "Wood et al. 1979, Clinical Pharmacology and Th. (wood1979altered)",
+   "10.1002/cpt1979251103",
+   "\"Europe PMC gives it as not open access).\"",
+   "http://onlinelibrary.wiley.com/termsAndConditions#vor (vor, from 2016-01-04)",
+   "VERIFIED (vor)",
+   "**second source: none recorded; the place's own wording: consistent**"
+  ]
+ },
+ {
+  "draft_line": 1509,
+  "cells": [
+   "1383",
+   "`docs/references.bib:18047`",
+   "Calvo et al. 1989, International Journal of Cli. (calvo1989effect)",
+   "-",
+   "\"Europe PMC gives it as not open access).\"",
+   "-",
+   "unchanged: no DOI found; other routes (section 4)",
+   "-"
+  ]
+ }
+]

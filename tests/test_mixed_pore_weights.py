@@ -12,7 +12,7 @@ import pytest
 
 from mechanistic_pathway_learning.graph.membrane_potential import (
     LEAK_CONDUCTANCE_MICROSIEMENS_PER_SQUARE_CENTIMETRE, MIXED_PORE_PERMEABILITIES,
-    chord_conductance_per_unit_permeability, mixed_pore_conductance_microsiemens_per_square_centimetre,
+    chord_conductance_per_unit_permeability, conductance_edge_for_a_pore, mixed_pore_conductance_microsiemens_per_square_centimetre,
     mixed_pore_reversal_potential_millivolts, mixed_pore_weight_millivolts, pore_conductance_weight_millivolts)
 
 # (pore, recorded reversal potential in mV, recorded weight in mV), from the reconciliation table of 6 November 2026,
@@ -95,6 +95,17 @@ def test_a_single_ion_pore_is_the_rules_endpoint_and_returns_that_ions_leak_cond
         pore_conductance_weight_millivolts(ion, LEAK_CONDUCTANCE_MICROSIEMENS_PER_SQUARE_CENTIMETRE[ion]))
 
 
+@pytest.mark.parametrize("ion", ["Na+", "K+", "Cl-"])
+def test_the_edge_of_a_single_ion_pore_weighs_that_ions_leak_conductance(ion):
+    """What the build gives a pore permeable to one ion alone (conductance_edge_for_a_pore with no class, through
+    single_ion_pore_conductance_microsiemens_per_square_centimetre) is the weight of that ion's leak conductance, the
+    ruled single-ion term the test below pins. The test below reaches the term without that function, so a change to
+    the function alone, which every single-ion pore's edge takes (Nax's population node among them), would otherwise
+    pass unseen (the review of 8 December 2026)."""
+    assert conductance_edge_for_a_pore(ion, None)[1] == pytest.approx(
+        pore_conductance_weight_millivolts(ion, LEAK_CONDUCTANCE_MICROSIEMENS_PER_SQUARE_CENTIMETRE[ion]))
+
+
 def test_the_registered_single_ion_terms_are_the_ones_the_record_states():
     """"the ruled single-ion terms for comparison are Na+ 24.6, K+ 14.3 and Cl- 2.0 mV" (section 3 of the document)."""
     leak = LEAK_CONDUCTANCE_MICROSIEMENS_PER_SQUARE_CENTIMETRE
@@ -174,10 +185,11 @@ def test_grina_is_not_an_nmda_receptor_though_the_grin_prefix_would_take_it():
 
 def test_chrna1_is_left_in_the_neuronal_class_on_purpose():
     """CHRNA1 assembles the muscle receptor, so taxonomically it belongs in "nicotinic, muscle". Until 27 November 2026
-    it was left neuronal because graph/reactome_import.py picks a reaction's class from its first sorted catalyst
-    gene, and on the v5 graph RCT_622326 and RCT_629595 were each decided by CHRNA1 while every other member of each is
-    neuronal, so moving it would have flipped two overwhelmingly neuronal reactions to the muscle weight on an
-    alphabetical accident. Since then the owner's ruling of 13 November 2026 is coded (amendment item 37a (iii)):
+    it was left neuronal because graph/reactome_import.py then picked a reaction's class from its first sorted catalyst
+    gene (replaced on 12 December 2026 by 37a (i)'s classes by assembly), and on the v5 graph RCT_622326 and RCT_629595
+    were each decided by CHRNA1 while every other member of each is neuronal, so moving it would have flipped two
+    overwhelmingly neuronal reactions to the muscle weight on an alphabetical accident. Since then the owner's ruling
+    of 13 November 2026 is coded (amendment item 37a (iii)):
     REACTOME_ENTITY_MEMBERS_REMOVED in experiments/build_neuronal_graph_variant.py takes CHRNA1, CHRND, CHRNE and
     CHRNG out of the six neuronal entities they were found in, so on a build that applies it CHRNA1 decides no
     reaction and its filing here changes no weight. The filing is still pinned so that moving it, which the ruling

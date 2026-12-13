@@ -1,0 +1,139 @@
+Compiled on 8 December 2026 and corrected the same day after a check of the sheet. This sheet holds the 210 questions that the 19 Fable research records of 7 and 8 December 2026, filed on `main` in commit `fee608e3` under `docs/records/2026-12/`, put to the owner or leave to the owner. Each question is quoted as its record words it, emphasis marks included; nothing is reworded, merged or answered here. Where the sheet names the section and lines of a quoted passage, that label stands outside the quotation marks. Numbers run across the sheet, so an answer can name a number. Section 2 holds 65 questions placed with the v5 rebuild: the records tie 23 to it and row 9.151 or an open condition places the other 42. Section 3 holds the 104 that block a decision or a build, section 4 the 37 that block nothing named (with one notice that asks nothing) and section 5 the 4 that a recorded ruling already answers. Section 6 lists, by number, the questions that more than one record asks. Placement rests on what each record says waits on its question and on the decision rows of `docs/open_decisions.md` read at `a7c4d4f8`; where this sheet adds a reason or a ruling, the entry carries it as a note.
+
+Nos. 204 to 210 were added after that check (at the end of sections 4.1 and 4.3) and No. 201 moved from section 5 to section 3.4, being answered only in part. No number given before the check has changed.
+
+Line numbers are those of the records as filed in `fee608e3`. The item 21 record has since gained a dated note of 9 lines after its line 795 (commit `523e7cd9`; `main` is at `df43906c`), so a line of that record that the sheet gives after 795 is 9 lines further down in the current file: the sheet's line 891 is line 900 there.
+- Nax record: `nax_scn7a_pore_class_2026-12-08`, 8
+- pH compartment record: `ph_optimum_compartment_tracking_2026-12-07`, 10
+- pH isozymes record: `ph_optimum_isozymes_and_brenda_2026-12-07`, 8
+- pH predictors record: `ph_optimum_predictors_2026-12-07`, 10
+## 2. Placed with the v5 rebuild: 23 by their records, 42 by row 9.151 or on a condition
+The records tie 23 of these questions to the rebuild. The MAR11311 record says that Q-A blocks it (No. 3) and that Q-B does if Q-A is answered (ii) or (iv) (No. 9). Nos. 1 and 2 ask what the rebuild waits for. Nos. 13 to 23 and 28 to 35 are the group 1 removals and the changed reactions of the item 21 record, which both options of No. 1 include; the record calls No. 14 "a finding the session needs before the rebuild". The other 42 are placed here by row 9.151 of `docs/open_decisions.md` (line 261) or held only on a condition. On MAR11311 the row records "**MAR11311 is read before it is ruled, and the rebuild waits for it** (the owner, 7 December 2026: "option c")", which places Nos. 4 to 8. On the transmitter and calcium changes of step (3) it records "the rebuild waits for the pass and for the owner's rulings on what it proposes (the owner, asked whether it waits for the pass alone or for their rulings too: "my rulings")", which places Nos. 10 to 12, 24 to 27 and 36. Nos. 37 to 57 are held only if No. 1 is answered "all 155" and Nos. 58 to 65 only if No. 2 is answered that the v5 rebuild waits. `docs/status.md` (generated at `fee608e3`) lists 9.151 among the 58 rows waiting on the owner and names no gate of the v5 rebuild. The records say "the rebuild"; row 9.151 calls it "the v5 rebuild". Where a record states no block for a question by itself, the entry says why it is placed here.
+Row 9.135 (line 256), status: "owed before the build: the curation pass on Fable (measured optima, localisations and pH-curve widths per protein); open: the learned width's start and bounds (after the curation pass), whether the weight is rescaled to 1 at rest, whether the deviation term is made live". The controls-reading record says "it does not gate the v5 rebuild" (its lines 7-8); the others state nothing on the rebuild. In order: the curation pass (Nos. 87 to 97); the fallback for an enzyme with no measured optimum (Nos. 98 to 107, with No. 201); the width and the form of the weight (Nos. 108 to 114); the planted controls (Nos. 115 to 122); what the pH records may cite (Nos. 123 to 125).
+#### 201. pH compartment record: question 3
+
+Record: `ph_optimum_compartment_tracking_2026-12-07`. Where: ph_optimum_compartment_tracking_2026-12-07.md, section 7, lines 768-774 (question 768-770; dated note 771-774).
+
+Question:
+
+
+Open part, put again as a question in the record's words (section 7, the dated note to question 3, lines 771-774):
+
+
+- **Context:** Section 2.3 (lines 352-356), Persi et al. Fig. 1c read by eye: "Nucleus, endoplasmic reticulum, extracellular, cytosol and mitochondrion medians all lie between 7.4 and 7.6; only the peroxisome (7.9) stands a little apart. The mitochondrial median is about 0.4 **below** the matrix pH marked". Section 6.2 (lines 696-701): the choice of "main" compartment among near-neutral ones "is not decidable from this literature, and it matters little under a width of 1.5".
+- **The record's recommendation:** None stated.
+- **Options:**
+  - Keeping separate centres
+  - Pooling them (section 6.3: one pooled centre near 7.4 to 7.5 for every non-acid compartment)
+- **What waits on it:** not stated (The v5 rebuild, as collected: not stated.)
+- **Since it was asked:** Dated note of 8 December 2026 (lines 771-774), "Overtaken by the ruling of 7 December 2026": the fallback "replaces the compartment's resting pH as its centre", the compartment pH entering as the starting value of a learned optimum; "Whether that mean pools the near-neutral compartments is not in the row." Note reworded per recheck finding R5. The reading is put to the owner in question 7. Not in the recheck's list of questions for the owner (2 in part, 4 to 8).
+- **Note for this sheet:** Answered in part; moved here from section 5 on 8 December 2026, after the sheet's check. Row 9.135 (line 256): the fallback "replaces the compartment's resting pH as its centre", and "**The learned optimum starts at the mean resting pH of the compartments the protein appears in** (the owner, 7 December 2026: "starting value: mean pH across compartments in which it appears")". So no compartment centre is left to pool or separate. Whether that mean pools the near-neutral compartments is not in the row; that part is open and is quoted above as the open part. The record's reading that pooling "now bears on the starting value and not on a centre" is put to the owner as No. 100.
+
+The records name nothing that waits on these: pages or copies for the owner to open, licences left unverified, readings with no stated consequence, optional additions and what of a pass's saved pages is committed. Section 4.5 holds one notice that asks nothing and so has no number.
+#### 204. Nax record: unlabelled (licence address for the owner)
+
+Record: `nax_scn7a_pore_class_2026-12-08`. Where: nax_scn7a_pore_class_2026-12-08.md, section 3, "Licence", lines 249-259 (the address at lines 258-259); section 12, "Not read", lines 694-697.
+
+Question:
+
+
+- **Context:** Salgado-Mozo et al. 2023 (J Neurosci 43(49):8306-8316), the third source on Nax. Lines 249-250: "The PDF prints only "Copyright © 2023 the authors". Europe PMC's core record gives `license` "cc by-nc-sa" and `isOpenAccess` N. The journal's own licence page was not read (the journal's site refused)." `www.jneurosci.org/content/43/49/8306` answered HTTP 403 (line 231). Crossref's record of the DOI lists one licence, for the version of record from 6 June 2024, `https://creativecommons.org/licenses/by-nc-sa/4.0/`: "It is still metadata and not a licence sentence on the article, so "not verified on a licence sentence" stays. Quotation only; the PDF is saved as provenance and is not for redistribution." (lines 252-258). Section 12 lists among what was not read "the journal's licence page for Salgado-Mozo et al. 2023" (line 697).
+- **The record's recommendation:** None stated.
+- **Options:** none listed by the record.
+- **What waits on it:** not stated (The v5 rebuild, as collected: not stated.)
+- **Since it was asked:** The Crossref record was added after the independent check ("A second metadata source, found by the independent check and re-read by the fix pass", line 252); the licence stays "not verified on a licence sentence". Not answered.
+- **Note for this sheet:** No. 70 asks whether reading this paper from its author's site was within the refusal rule.
+
+#### 205. Nax record: unlabelled (address for the owner)
+
+Record: `nax_scn7a_pore_class_2026-12-08`. Where: nax_scn7a_pore_class_2026-12-08.md, section 12, "Routes tried for each work not read in full", lines 698-705; "Not read", line 694.
+
+Question:
+
+
+- **Context:** Hiyama et al. 2002 (Nat Neurosci) is the first item under "**Not read**" (line 694). Lines 700-703: "*Hiyama et al. 2002*: PubMed's record through the connector (no abstract, no PMCID); Europe PMC's core record, read with `experiments/read_public_page.py` at 2026-12-08T06:45:25Z, saved as `39b67b94f3a47097.txt`, ... (no abstract, no PMCID, `inEPMC` N, `inPMC` N, `isOpenAccess` N, one full-text link marked "Subscription required" at the DOI)." Line 716: "Nothing in this record is asserted from any of these alone."
+- **The record's recommendation:** None stated.
+- **Options:** none listed by the record.
+- **What waits on it:** not stated; "Nothing in this record is asserted from any of these alone" (line 716) (The v5 rebuild, as collected: not stated.)
+- **Since it was asked:** The routes were added after the check: "the first pass listed none for the first two; the routes below for them were tried by the independent check and the fix pass on 8 December 2026" (lines 698-699). Not answered.
+
+#### 206. Nax record: unlabelled (address for the owner)
+
+Record: `nax_scn7a_pore_class_2026-12-08`. Where: nax_scn7a_pore_class_2026-12-08.md, section 12, "Routes tried for each work not read in full", lines 706-712; "Not read", lines 694-695; recheck 3.6, lines 115-116.
+
+Question:
+
+
+- **Context:** Grob et al. 2004 is held at the abstract only ("abstracts only, marked so wherever quoted", lines 694-695). Lines 706-711: "*Grob et al. 2004*: the PubMed connector's full-text tool for PMC6729411 returned no text ... Europe PMC's full-text XML for PMC6729411 answered HTTP 500 at 06:45:46Z and 06:47:05Z (transient, not a refusal; ...). The PMC page and the journal's site were not requested for this paper: both hosts refused the reader for the 2023 paper the same day." The recheck, 3.6 (lines 115-116): "For Grob et al. 2004 the saved core record also lists Europe PMC's own page and PDF as "Free"; the record's reason for not requesting them (the same hosts refused the reader for the 2023 paper) is stated and stands."
+- **The record's recommendation:** None stated.
+- **Options:** none listed by the record.
+- **What waits on it:** not stated; "Nothing in this record is asserted from any of these alone" (line 716) (The v5 rebuild, as collected: not stated.)
+- **Since it was asked:** The routes were added after the check (lines 698-699, as for Hiyama et al. 2002). The Europe PMC retry stays open. Not answered.
+
+#### 207. Nax record: unlabelled (address for the owner, from the recheck)
+
+Record: `nax_scn7a_pore_class_2026-12-08`. Where: nax_scn7a_pore_class_2026-12-08.recheck.md, section 3.6, lines 106-116; record section 12, lines 694-695 and 713-714.
+
+Question:
+
+
+- **Context:** Tremblay et al. 2011 (J Neurophysiol 105(2):650-660). Recheck 3.6 (lines 108-112): ""no full-text route was tried by any pass" is true, but the saved Europe PMC core record `97acd1be6472e7e9.txt` lists a full-text link marked "Free after 12 months" (`http://intl-jn.physiology.org/cgi/content/full/105/2/650`). This recheck tried it: the reader does not request http addresses ("only https addresses are read", 2026-12-08T07:31:42Z), and the publisher's https page `https://journals.physiology.org/doi/full/10.1152/jn.00417.2010` was refused by the site's robots file (2026-12-08T07:31:47Z; respected, not read another way)." The record, section 12 (lines 713-714): "*Hiyama et al. 2013, Tremblay et al. 2011, Gautron et al. 2001*: no full-text route was tried by any pass; each has no PMCID in its PubMed record and `isOpenAccess` N in its saved Europe PMC core record." Short answer 2 (line 730): "A standing leak is claimed by one disputed line only."
+- **The record's recommendation:** None stated.
+- **Options:** none listed by the record.
+- **What waits on it:** not stated; the recheck says the paper "bears on 7.3" (line 114) (The v5 rebuild, as collected: not stated.)
+- **Since it was asked:** Raised by the recheck. The filed record does not carry the route, the refusal or the address (section 12, lines 713-714, still reads "no full-text route was tried by any pass"). Not answered.
+- **Note for this sheet:** Section 7.3 of the record is No. 69.
+
+#### 208. pH compartment record: unlabelled (licence addresses for the owner)
+
+Record: `ph_optimum_compartment_tracking_2026-12-07`. Where: ph_optimum_compartment_tracking_2026-12-07.md, section 9, item 10, lines 952-955; recheck lines 146-148, 268-269 and 388-389.
+
+Question:
+
+
+- **Context:** `lu2008dual` is the one measured case of section 5.4 ("A protein in two compartments, measured", heading line 605). Section 9, item 4 (lines 895-898): its body sentences are among those "resting on text as Consensus serves it" ("its abstract is confirmed"). Item 10 (lines 959-960): "A licence field of an index is not the article's own statement, and nothing in this record relies on one." The recheck (lines 146-148): "The licence of `lu2008dual` is unverified (routes tried, by three passes now: the connector's copyright tool and full-text tool; PMC's page, a check that the visitor is human, respected; Europe PMC's XML, transient)."
+- **The record's recommendation:** None stated.
+- **Options:** none listed by the record.
+- **What waits on it:** not stated (The v5 rebuild, as collected: not stated.)
+- **Since it was asked:** Carried unchanged by the recheck's rounds (lines 146-148, 268-269 and 388-389: "The licence of `lu2008dual` is unverified; for the owner to open: https://doi.org/10.1016/j.abb.2008.01.025 and https://pmc.ncbi.nlm.nih.gov/articles/PMC2295207/ ."). Not answered.
+
+#### 209. pH isozymes record: unlabelled (licence address for the owner)
+
+Record: `ph_optimum_isozymes_and_brenda_2026-12-07`. Where: ph_optimum_isozymes_and_brenda_2026-12-07.md, section 6, item 12, lines 909-913; section 7.3, lines 1012-1013; recheck round 1, section 3, lines 92-98.
+
+Question:
+
+
+- **Context:** Section 6, item 9 (lines 857-859): "`kornhuber2015secretory`, the two excerpt sentences: there is no PMC copy; the publisher's page (`https://doi.org/10.1515/hsz-2015-0109`, redirecting to `www.degruyterbrill.com`) answered HTTP 202 with no article, twice for the check and twice more for the step, and was not pursued by another route." Section 7.3 lists among what stays unconfirmed "the licences of `jenkins2009roles` and `kornhuber2015secretory` (item 12)" (lines 1012-1013). Recheck round 1 (lines 97-98): "Item 12 is right as written; the two works named unverified stay so, with the routes and the address for the owner."
+- **The record's recommendation:** None stated.
+- **Options:** none listed by the record.
+- **What waits on it:** not stated (The v5 rebuild, as collected: not stated.)
+- **Since it was asked:** Added after the check (item 12, "added 8 December 2026, B8", line 892); confirmed by recheck round 1 (lines 97-98). Not answered.
+
+#### 210. pH predictors record: unlabelled (typeset wording, address for the owner)
+
+Record: `ph_optimum_predictors_2026-12-07`. Where: ph_optimum_predictors_2026-12-07.md, section 7, lines 716-728; section 9, "Still open after the recheck's corrections", item 4, lines 893-894; check C-5, lines 122-124; recheck lines 124-125 and 223-224.
+
+Question:
+
+
+- **Context:** Section 7 (line 716): "EpHod's version of record is not in PMC; it was read through Consensus. The publisher's page was not read." The publisher's page "is closed to automated readers by the site's robots file, a refusal that is respected" (lines 718-719); Europe PMC holds only the 2023 preprint, "and the preprint is not the typeset article in any case" (line 722). Lines 725-728: OSTI serves the authors' "peer-reviewed accepted manuscript"; "Eleven of the twelve quotations are confirmed on it; it is not the typeset article, and it states no reuse licence (section 1.1)." Section 9, item 5 (lines 899-900): "the Consensus text of `gado2025machine` is still not saved."
+- **The record's recommendation:** None stated.
+- **Options:** none listed by the record.
+- **What waits on it:** not stated (The v5 rebuild, as collected: not stated.)
+- **Since it was asked:** Added by the check (C-5, check lines 122-124: "Proposed addition to section 7: "Requested again on 8 December 2026 by the check of this record: the publisher's page is closed to automated readers by its robots file; the address for the owner to open is https://doi.org/10.1038/s42256-025-01026-6.""); carried by the recheck (lines 124-125 and 223-224). Not answered.
+- **Note for this sheet:** No. 186 asks whether a quotation found only in the Consensus text may stay; No. 189 asks what of the saved accepted manuscript is committed.
+
+### 4.5 A notice, not a question: one page read outside the reader
+
+The pH curation record passes this to the owner through the session. Section 13, minor finding M1 (`ph_optimum_curation_9135_2026-12-08.md`, lines 670-674): "**M1, the licence page read outside the reader.** Real, and already flagged in section 12. ... **For the session to tell the owner:** one page was read by a plain shell request and not through `experiments/read_public_page.py`; the UniProt licence does not rest on it." The record's check names the page (`ph_optimum_curation_9135_2026-12-08.check.md`, lines 95-98): "`rest.uniprot.org/help/license` was read by a plain shell request after five HTTP 500 answers to the reader. The standing rule names `experiments/read_public_page.py`. The UniProt licence does not depend on it: the flat-file footer, read through the reader, already carries the sentence." The check (line 180) and the recheck (line 90) say that M1 and M2 are for the session to pass to the owner; M2, the UniProt release that rests on unsaved headers, is the subject of No. 181.
+
+Each of these is answered by a ruling already recorded in `docs/open_decisions.md` (read at `a7c4d4f8`). They are listed so that the owner can confirm nothing is left in them; where a part of the question was not answered, that part is put again as a later question of the same record, named in the entry. Three more questions are answered in part and stay above for their open part: Nos. 99, 184 and 201.
+- **Note for this sheet:** Answered by row 9.135. Row 9.135 (line 256): "**Ruled 7 December 2026, the fallback for an enzyme with no measured human optimum, which replaces the compartment's resting pH as its centre** (the owner: "i don't like the idea of using the resting pH of the compartment as the optimum. that implies multiple optimal pH if the enzyme is in multiple compartments"): first, the same protein measured in another species. Failing that, an optimum and a width learned per protein and shared across every compartment the protein acts in (the owner: "i prefer different species option as first fallback with jointly learned optimum and width across all compartments where that isn't available", and "i meant per protein")." That the ruling took none of options (a) to (d) is the record's reading, which it puts to the owner as No. 100, so this question is answered only if the owner confirms that reading there.
+- **No. 124** (pH predictors record, question 6 (section 6)): "**Whether the two items of undetermined review may carry the "six in 28" count** in any later document, or whether that count is dropped and the label problem rests on `gado2025machine`, `talley2010ph` and the computed within-protein spread alone (section 0.5, point 1)."
+- **No. 78** (Golgi pair record, unlabelled (session's reading of the owner's 8 December words)): "Head (lines 33-35): ""One merged reaction node per shared step", with the merge curated by P2, is **the session's reading of those words** (that file's own "Recorded as"), and stays a reading, not a recorded ruling, until the row is recorded." Section 13, after "Still open after both fixes:" (lines 742-743): "the owner's words of 8 December on the three shared steps are not yet recorded in `docs/open_decisions.md` (t [...]"
+- **No. 17** (Item 21 transmitter and calcium record, R9, R10 (addition)): "Section 12 (line 849): "BGT1 again, after finding F4: Reactome reaction 352029 already carries the step". Section 14.1 (lines 1089-1093): "**A further option for R9 and R10 (section 12), put to the owner:** (iv) one node for the step, as the owner ruled for the calcium stores on 8 December 2026 ("one node based on the two sources"): keep the Reactome reaction and delete MAR09886 and MAR09873 in the build, or keep the [...]"
+- **No. 12** (Item 21 transmitter and calcium record, U1): "Section 18 (lines 1763-1766): "**Question U1 for the owner (new):** for the reactions pull request 1177 changes again, does "upstream's form" mean v2.1.1 as tagged (the pin decision 9.151 names), or may the pass or the session read 1177's diff and put its form beside v2.1.1's as a further option, reaction by reaction? [...]"
+- **No. 103** (pH predictors record, question 3 (section 6)): "**Whether the uncertainty of a predicted centre should be carried**, for example by not letting the width of such an enzyme fall to its floor, since section 4.1 shows a predicted centre with a narrow width is the risky combination."
+- **No. 70** (Nax record, unlabelled): "Section 13, short answer 5 (lines 736-737): "and whether reading the 2023 paper from its author's site after three refusals elsewhere is within the refusal rule (section 3, which lists everything that rests on that copy alone)." Section 3 (lines 236-238): "**For the session to judge:** this is the author's posting of the paper and not a cache or mirror of a refusing site, which is why it was read; [...]"
+- **No. 1** (Item 21 transmitter and calcium record, unlabelled): "Section 12 (lines 891-892): "**One question the session must put, not this pass:** whether the rebuild waits for the owner's rulings on all 155 or on group 1 and the changed reactions only." Section 8 (lines 748-749): "Whether the rebuild waits for the owner's rulings on all 155 or on group 1 alone is not this pass's to decide; the session asks the owner.""

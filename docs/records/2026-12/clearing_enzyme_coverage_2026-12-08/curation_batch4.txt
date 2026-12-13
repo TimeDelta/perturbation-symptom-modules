@@ -1,0 +1,65 @@
+# P5 curation, batch 4 (medications 185-222) and the rows settled by the targeted look-up of owed sentences. Same format.
+scopolamine | (label names no enzyme) | unknown | "metabolized and conjugated", <5% unchanged | Scopolamine is metabolized and conjugated |
+sertraline | CYP2C19 | contributing | no label sentence on its own metabolism in the label read | - | CPIC level A only (PMIDs 25974703, 37032427); one source, resting on CPIC
+sertraline | CYP2B6 | contributing |  | - | CPIC level B only (PMID 37032427); one source, resting on CPIC
+sufentanil | CYP3A4 | contributing | label: CYP3A4 inhibitors "can increase the plasma concentration of sufentanil" | CYP3A4 inhibitors can increase the plasma concentration of sufentanil |
+sumatriptan | MAOA | main | in vitro; "predominantly the A isoenzyme" | metabolized by MAO, predominantly the A isoenzyme |
+suvorexant | CYP3A4 | main | label "CYP3A" | primarily by CYP3A with a minor contribution from CYP2C19 |
+suvorexant | CYP2C19 | minor |  | primarily by CYP3A with a minor contribution from CYP2C19 |
+tapentadol | (UGT, isoform not named in the label) | main | "The major pathway ... is conjugation with glucuronic acid" | major pathway of tapentadol metabolism is conjugation |
+tapentadol | CYP2C9 | minor | N-desmethyl tapentadol 13% (2C9 and 2C19 together) | \(13%\) by CYP2C9 and CYP2C19 |
+tapentadol | CYP2C19 | minor | N-desmethyl tapentadol 13% (2C9 and 2C19 together) | \(13%\) by CYP2C9 and CYP2C19 |
+tapentadol | CYP2D6 | minor | hydroxy tapentadol 2% | \(13%\) by CYP2C9 and CYP2C19 |
+tasimelteon | CYP1A2 | main |  | CYP1A2 and CYP3A4 are the major isozymes | FDA examples table: 1A2 sensitive substrate
+tasimelteon | CYP3A4 | main |  | CYP1A2 and CYP3A4 are the major isozymes |
+temazepam | (label silent) | unknown |  | - |
+tetrabenazine | CBR1 | main | parent: "rapid and extensive hepatic metabolism of tetrabenazine by carbonyl reductase"; gene is the pass's reading and is not established by the label | hepatic metabolism of tetrabenazine by carbonyl reductase |
+tetrabenazine | CYP2D6 | main | for the active metabolites alpha-HTBZ and beta-HTBZ, not the parent | HTBZ are metabo | FDA PGx row (kept) concerns the active metabolites; CPIC level A/B
+tetracaine | BCHE | main | "plasma pseudocholinesterases"; gene is the pass's reading | metabolized by plasma pseudocholinesterases |
+thioridazine | CYP2D6 | main | slow hydroxylators: AUC 4.5-fold | Reduced cytochrome P450 2D6 isozyme activity | FDA PGx row (kept); ChEMBL (PMIDs 16272405, 19482014); CPIC level B/C
+thioridazine | CYP1A2 | contributing |  | - | ChEMBL only (PMIDs 16272405, 19482014)
+thioridazine | CYP3A4 | contributing |  | - | ChEMBL only (PMID 16272405)
+tiagabine | CYP3A4 | main | in vitro; "likely"; label "CYP 3A" | likely to be metabolized primarily by the 3A isoform |
+tolcapone | CYP3A4 | minor | oxidation, in vitro "may be catalyzed" | may be catalyzed by cytochrome P450 3A4 and P450 2A6 | glucuronidation is the main route in the label; isoform not named
+tolcapone | CYP2A6 | minor |  | may be catalyzed by cytochrome P450 3A4 and P450 2A6 |
+tramadol | CYP2D6 | main | O-demethylation to the active M1 | mediated by CYP3A4 and CYP2D6 | FDA examples table: 2D6 moderate sensitive substrate; CPIC level A (PMID 33387367); FDA PGx rows marked False
+tramadol | CYP3A4 | contributing | N-demethylation | mediated by CYP3A4 and CYP2D6 |
+tranylcypromine | (label silent) | unknown |  | - |
+trazodone | CYP3A4 | main | to mCPP (in vitro) | by CYP3A4 |
+triazolam | CYP3A4 | main | label "CYP 3A" | cytochrome P450 3A \(CYP 3A\)-mediated hydroxylation | FDA examples table: 3A sensitive substrate; FDA index substrate
+trihexyphenidyl | (label silent) | unknown |  | - |
+ubrogepant | CYP3A4 | main |  | primarily by CYP3A4 |
+valproate | (UGT, isoform not named in the label) | main | 30 to 50% of the dose as glucuronide (urinary recovery); mitochondrial beta-oxidation is the other major route; CYP oxidation "a relatively minor secondary metabolic pathway" | 30 to 50% of an administered dose appears in urine as a glucuronide |
+valproate | UGT2B7 | main | in vitro, recombinant enzyme | - | Ethell et al. 2003 (PMID 12732356); Chatzistefanidis et al. 2012 review (PMID 22838952: "UGT1A6 and UGT2B7 being the most prominent"); the label names no isoform
+valproate | UGT1A6 | main | in vitro, recombinant enzyme | - | Ethell et al. 2003; Chatzistefanidis et al. 2012; ChEMBL (PMID 18838507)
+valproate | UGT1A9 | contributing | in vitro | - | Ethell et al. 2003; Chatzistefanidis et al. 2012
+valproate | UGT1A4 | contributing | in vitro | - | Argikar and Remmel 2009 (PMID 18838507, title); Chatzistefanidis et al. 2012; ChEMBL
+valproate | UGT1A3 | contributing | in vitro | - | Chatzistefanidis et al. 2012; ChEMBL (as UniProt P35503)
+valproate | CYP2C9 | minor | CYP oxidation is the minor route | - | ChEMBL only (PMIDs 1600371, 16945988)
+valproate | CYP2A6 | minor |  | - | ChEMBL only (PMIDs 1600371, 16945988)
+valproate | CYP2B6 | minor |  | - | ChEMBL only (PMIDs 1600371, 16945988)
+varenicline | (none) | none | metabolism is <10% of clearance | metabolism of varenicline represents less than 10% of its clearance |
+venlafaxine | CYP2D6 | main | to the active ODV | CYP2D6 and CYP3A4, the primary metabolizing enzymes for venlafaxine | FDA examples table: R-venlafaxine 2D6 sensitive, S-venlafaxine moderate sensitive; CPIC level B; FDA PGx row marked False
+venlafaxine | CYP3A4 | main |  | CYP2D6 and CYP3A4, the primary metabolizing enzymes for venlafaxine |
+vigabatrin | (none) | none | not significantly metabolised; renal | Vigabatrin is not significantly metabolized |
+vilazodone | CYP3A4 | main |  | CYP3A4 is primarily responsible for its metabolism |
+vilazodone | CYP2C19 | minor |  | CYP3A4 is primarily responsible for its metabolism |
+vilazodone | CYP2D6 | minor |  | CYP3A4 is primarily responsible for its metabolism |
+zaleplon | AOX1 | main | label "aldehyde oxidase"; gene is the pass's reading | primarily metabolized by aldehyde oxidase, and to a lesser extent by CYP3A4 |
+zaleplon | CYP3A4 | minor |  | primarily metabolized by aldehyde oxidase, and to a lesser extent by CYP3A4 |
+ziconotide | (none) | none | a peptide degraded by peptidases; not CYPs | completely degraded by endopeptidases |
+ziprasidone | AOX1 | main | about two-thirds via reduction (glutathione, chemical, plus aldehyde oxidase) | Approximately two-thirds of ziprasidone is metabolized |
+ziprasidone | CYP3A4 | contributing | "Less than one-third of ziprasidone metabolic clearance is mediated by cytochrome P450" | CYP3A4 is the major CYP contributing to the oxidative metabolism of ziprasidone |
+zolmitriptan | MAOA | contributing | acts on the active N-desmethyl metabolite: moclobemide raises its AUC 3-fold | a specific MAO-A inhibitor |
+zolpidem | CYP3A4 | contributing | ketoconazole raises AUC 70% | ketoconazole, a potent CYP3A4 inhibitor |
+zonisamide | CYP3A4 | main | reduction to SMAP | mediated by cytochrome P450 isozyme 3A4 |
+# rows settled by the targeted look-up (batches 1-3)
+buprenorphine | (UGT, isoform not named in the label) | contributing | glucuronidation of parent and of norbuprenorphine | undergoes both N-dealkylation to norbuprenorphine and glucuronidation |
+desvenlafaxine | CYP3A4 | minor | the oxidative (minor) route | CYP3A4 mediates the oxidative metabolism |
+hydromorphone | (UGT, isoform not named in the label) | main | >95% of the dose to hydromorphone-3-glucuronide | extensively metabolized via glucuronidation |
+olanzapine | CYP1A2 | main | label: fluvoxamine, "a CYP1A2 inhibitor, decreases the clearance of olanzapine" | CYP1A2 inhibitor, decreases the clearance of olanzapine | ChEMBL
+doxepin | CYP2D6 | main | label: "According to the literature, doxepin is primarily metabolized by CYP2D6 and/or CYP2C19" (use_in_specific_populations, set 03cef3a6-a63d-4082-a491-451b24227d9d) | primarily metabolized by CYP2D6 and/or CYP2C19 | FDA PGx row (kept); CPIC level B
+doxepin | CYP2C19 | main | same label sentence | primarily metabolized by CYP2D6 and/or CYP2C19 | FDA PGx row (kept); CPIC level B; label sentence is in use_in_specific_populations, quoted in the fraction column
+methamphetamine | CYP2D6 | contributing | label: CYP2D6 inhibitors "may increase the exposure of methamphetamine" | CYP2D6 inhibitors may increase the exposure of methamphetamine |
+ergotamine | CYP3A4 | contributing | label contraindicates CYP3A4 inhibitors | CYP 3A4 Inhibitors |
+# Owed (no FDA label found with the query used; to be re-requested without the clinical_pharmacology filter): secobarbital, sulpiride, thiopental, thiothixene, trifluoperazine, trimethadione, zopiclone, and those listed in batches 1-3.

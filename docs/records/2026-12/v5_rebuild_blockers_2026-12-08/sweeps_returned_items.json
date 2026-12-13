@@ -1,0 +1,922 @@
+{
+ "source": "the session's workflow journal wf_2379da60-1f0.json (workflow v5-rebuild-blockers, 8 December 2026), field result.gathered",
+ "extracted": "2026-12-09",
+ "gathered": [
+  {
+   "key": "main",
+   "result": {
+    "items": [
+     {
+      "what": "The owner's go-ahead to register and start the v5 job once the held branches have landed",
+      "kind": "owner_ruling",
+      "holds_rebuild": "yes",
+      "evidence": "CLAUDE.md:183-185 \"(the owner, 6 December 2026: \"1 go ahead\", answering whether a session may register and start `scripts/rebuild_v5_job.sh` once the held branches have landed\"; docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:26-28 \"The job is registered and started once the held branches of item 2 have landed.\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "This answer also settled the ClinicalTrials.gov /api/ and Reactome ContentService robots questions. The job header (scripts/rebuild_v5_job.sh:97-101) still reads \"It is not registered yet\"."
+     },
+     {
+      "what": "Land the 9.112 switch branch: the Amends: switch of membrane_potential_build to pores_and_clamped_pools",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:232 (status) \"open: switching the registered `membrane_potential_build` to `pores_and_clamped_pools` (an `Amends:` trailer), then the rebuild\"; configs/registered_rules.json:80 \"value\": \"computed_from_the_pools\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The switch is on branch worktree-agent-a2e095203a58a21f3 (d5ba757f \"Register pores_and_clamped_pools as the membrane-potential build\", 4 Dec). It has 9 commits not on HEAD. The owner confirmed construction (c) and the switch text on 7 Dec (row 9.112: \"those are fine\"; \"i don't care\"), so no question remains open; only the landing is owed. 9.113 (L233) reaches a graph only through this switch. decision_status.json:564 says the same."
+     },
+     {
+      "what": "37k: wire the clears edges into the v5 drug-graph step (rebuild_data_layer.sh passes --clearing-enzymes to v5)",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/preregistration.md:3384-3387 \"before the rebuild's fine stage builds `graph_full_neuronal_split_binders_drugs_v5`, a Fable pass under item 24 sources ... the v5 graph takes a `clears` edge for each pair the pass sources; the rebuild waits for the pass\"; scripts/rebuild_data_layer.sh:215-219 passes --clearing-enzymes only to the v4 _enzymes graph",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The wiring is a4414199 on the same unlanded branch worktree-agent-a2e095203a58a21f3. It has to be on main before the job starts, because rebuild_data_layer.sh cannot be edited while the job runs (CLAUDE.md:481). The expanded table from the Fable pass has to be committed first. The commit message of 5fb9f9cd also asks that the stale line 1 of experiments/build_drug_clearing_enzymes.py be corrected in that code commit."
+     },
+     {
+      "what": "Exploration item 24: the Fable pass that sources which enzymes clear each study medication, expanding configs/drug_clearing_enzymes.csv",
+      "kind": "fable_pass",
+      "holds_rebuild": "yes",
+      "evidence": "docs/exploration_queue.md:1471 \"**Not started.** The sourcing is research and runs on Fable.\"; docs/exploration_queue.md:3-4 \"item 24's sourcing pass runs before the v5 rebuild, by the dated note of amendment item 37k\"; docs/preregistration.md:3386-3387 \"the rebuild waits for the pass (the owner: \\\"the rebuild waits til then\\\")\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Strictly, it is due before stage 6 (fine). The rows are owed as follows. An FDA row that a source contradicts goes to Fable first and then to the owner (prereg L3388-3390). The rows, their sources and their count are then added to item 37k. 9.107 (L227) and 9.133 (L254, struck) say the same."
+     },
+     {
+      "what": "The owner opens CPIC's data-usage policy page before any CPIC row enters a build",
+      "kind": "owner_action",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/exploration_queue.md:1465-1466 \"is \\\"Unread and the owner's to open\\\" (`docs/data_sources.md`); it is read before a CPIC row enters a build\"; docs/data_sources.md:94 \"**Unread and the owner's to open**\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "This holds the rebuild only if the item-24 pass turns a CPIC pair into an edge. CPIC's 56 pairs are \"a source the pass weighs, not edges of their own\" (prereg L3387-3388)."
+     },
+     {
+      "what": "9.151: the builds owed before the rebuild on humangem-v211-ready (methylcobalamin restored; MAR07634, MAR09886 and MAR09873 rows; merged SERCA/SPCA/release nodes and TMCO1 leak node; a way to leave out Reactome 352029; the MAR00334 fixture; a test applying MAR11311's emptied rule)",
+      "kind": "session_build",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:261 (status) \"owed before the rebuild, by a session, on the held branch `humangem-v211-ready`: methylcobalamin's restoration; the corrections rows for MAR07634 (the exchange) and for MAR09886 and MAR09873 (inward only), drafted on Fable; the merged SERCA, SPCA and release nodes and the TMCO1 leak node ...\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Only MAR11311's emptied gene rule and its table-test line are built on the branch (68ef14da, 8 Dec 16:41). The status was written later (0025a912, 19:48) and still lists \"a test that applies MAR11311's emptied rule\". git grep on the branch finds no MAR07634, MAR09886, MAR09873 or 352029, no MAR03138 restore, and TMCO1 only in a comment. Commit 0025a912 says: \"The rebuild now waits only on the builds and checks the status names.\" Items placed after the rebuild are left out of this list: step (3)'s count, the chloride arithmetic, and the checks of Nos. 6 and 17."
+     },
+     {
+      "what": "Land humangem-v211-ready (the Human-GEM v2.1.1 move), after merging main into it",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:32 \"Human-GEM v2.1.1 (`humangem-v211-ready`: 9.151 step (3))\"; L36 \"`humangem-v211-ready` will need `main` merged into it, since 37o's merge landed on `main` first.\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "8 commits not on HEAD (tip 68ef14da). This branch carries the 9.151 builds of the item above."
+     },
+     {
+      "what": "9.151 owner rulings the rebuild waited on (MAR11311, group 1 removals and changed reactions, sheet Nos. 5-36, 78)",
+      "kind": "owner_ruling",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:261 (status) \"ruled 8 December 2026: MAR11311 takes no genes ..., of the removed reactions the rebuild waits on group 1 only, Fable's recommendations on sheet Nos. 5 to 36 accepted\"; docs/records/2026-12/owner_question_sheet_2026-12-08.md:3720 \"accept all recommendations except 61\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "Answered and recorded 8 Dec (commit 0025a912, on origin/main). configs/decision_status.json:714 lists as \"waiting on the owner, not holding the rebuild\": the Golgi pair, the group 2 and 3 removals (Nos. 37-57), the counting of removed reactions, the nine proposed rows, and the GitHub pages."
+     },
+     {
+      "what": "Two unanswered conditions on ruled 9.151 sheet numbers: No. 25 follows No. 72 (Golgi pair); No. 30 is read with No. 71 (whether a peroxisomal PXMP2 pore is a pore under 9.112)",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/records/2026-12/owner_question_sheet_2026-12-08.md:3734-3735 \"Two conditions still point at numbers of this sheet that are not answered: No. 25 follows No. 72; No. 30 is read with No. 71.\"; configs/decision_status.json:714 \"waiting on the owner, not holding the rebuild: the Golgi pair (Nos. 72 to 77)\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The status says the Golgi pair does not hold the rebuild. No. 25's option (a) keeps SPCA's product on the currency sink until No. 72 is ruled, so the build can proceed. No. 71 (sheet L1207-1222) has no recommendation, and its record says the 9.112 switch \"will meet\" 40 reversible PXMP2 transports."
+     },
+     {
+      "what": "Land item 37b (item37b-ready): the region rule, the HPA TPM column, item 14 (b), with 9.166",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/preregistration.md:3024-3026 \"Not yet built on `main`; the prepared 37b build reads TPM by default, and its comments are corrected when it lands.\"; docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:31-32 \"37b (`item37b-ready`: the HPA column, the lanes diagrams, rule 14 (b))\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The branch's questions were answered on 7 Dec (commit 5fb9f9cd: \"17 option a accepted\", \"D21 option a\"). 7 commits are not on HEAD. Row 9.166 (L276) is \"built on `item37b-ready` ...; on `main` once that branch lands\". Its owner questions (the wording, and GTEx's older symbols) are not stated as holding the rebuild."
+     },
+     {
+      "what": "Land the 37a pore-splits branch (structural parts of 37a, the pore list, Nax option (b))",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:31 \"37a's pore splits\"; docs/preregistration.md:2976-2978 \"the owner chose to build option (b) now, and what that reading finds goes to the owner. Not built.\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Branch worktree-agent-abd4b2171043eaba3: 13 commits not on HEAD. The latest is 2605bdda (8 Dec), after option (b)'s review was applied (b6c235c8). The Nax reversal (option (b)) is recorded on main (prereg L2961). Draft section 3 lists 37a's TRPV5/TRPV6 question as not gating."
+     },
+     {
+      "what": "Land the 9.97 cyclase branch with the 7 December edge rulings (GNB2 into ADCY2; three G beta gamma edges into AC5/AC6 re-signed)",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:217 (status) \"The edge changes and the evidence family wait for the batched rebuild ... Owed besides: the three edges on the branch.\"; configs/decision_status.json:492 \"owed by a session: the branch's landing with three more G beta gamma edges re-signed\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Branch worktree-agent-ad1bb3625b6b60fc4: 5 commits not on HEAD (4 Dec). It still has to take the three re-signed edges. Sheet Nos. 58, 60 and 64 go in only where the branch takes them without new code, \"else the next build\". The same cell says of the 8 Dec Fable answers that \"the v5 rebuild does not wait for them\"."
+     },
+     {
+      "what": "Land 9.155 (15): atlas-derived classes scaled by HPA's method and HPA's per-cluster file pinned",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:265 (status) \"(15)'s atlas-derived classes are scaled by HPA's own method and HPA's per-cluster file becomes a build input, pinned by SHA-256, not built\"; docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:32-33 \"9.155's per-type file and point (15)\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Built on branch hpa-scaling-9155 (e0d3a12e, b1073f94, 7 Dec): 2 commits not on HEAD. The branch touches scripts/rebuild_data_layer.sh and scripts/fetch_raw_sources.sh, so it has to land before the job starts. b1073f94 says the decision row, the generated pages and the study-sheet stamps are still owed."
+     },
+     {
+      "what": "9.155: move the HPA per-type pin to version 26.0's listed file (blocked: hpa_type_reads refuses 26.0's 'cerebellar purkinje cells' type)",
+      "kind": "session_build",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:265 (status) \"the per-type pin moves to version 26.0's listed `rna_single_nuclei_cell_type.tsv.zip` ... not built\"; commit b1073f94 (branch hpa-scaling-9155) \"is not built, because hpa_type_reads refuses 26.0's \\\"cerebellar purkinje cells\\\" type\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "The requirement is on main, but the refusal is recorded only on the unlanded branch (its commit message and a comment in fetch_raw_sources.sh). The fix may need a ruling or a code change. The draft's held-branch list names \"9.155's per-type file\"."
+     },
+     {
+      "what": "9.155: the five pituitary lineages' HPA table, which no script pins",
+      "kind": "session_build",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/open_decisions.md:265 (status) \"not built: the five pituitary lineages, whose HPA table no script pins\"; configs/decision_status.json:738 \"the five pituitary lineages' HPA table is still unpinned\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Neither text says whether the rebuild waits for it."
+     },
+     {
+      "what": "Pitavastatin: the correction under rule 14 (a), its wiring as a perturbation, and the owner's open question whether it enters at all",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:33 \"and the pitavastatin correction under rule 14 (a)\"; docs/open_decisions.md:212 (status) \"pitavastatin's wiring as a perturbation is not built ... whether pitavastatin enters at all, and on what ground (put to the owner 7 December 2026)\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Only the 6 Dec draft lists it among the held branches. Row 9.92 does not say the rebuild waits for it, and no branch or record names a 'rule 14 (a)' correction for pitavastatin. The 9.92 (a)-(c) wiring is on main."
+     },
+     {
+      "what": "Blockers question 1.4: which graph is the 'before' of 37b's [P 2] counts (12 Nov v5 graph, or a build of main from just before 37b lands)",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:45-47 \"Which graph is the \\\"before\\\" of 37b's counts ([P 2]): the 12 November v5 graph ... or a build of `main` from just before 37b lands, which isolates 37b but takes hours?\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "No recorded answer was found. If the answer is a build of main from just before 37b lands, that build must run before 37b lands, and so before the job. The counts themselves are taken after. Prereg L3565-3566 places \"the rebuild of the dry run and the measured sensitivity rank\" after item 37 is pushed."
+     },
+     {
+      "what": "Blockers question 1.5: is the BRENDA table regenerated only on the v2.1.1 graph, or also on the v2.0.1 graph",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:50-51 \"Is the BRENDA table regenerated only on the v2.1.1 graph, or also on the v2.0.1 graph `main` builds today? (The job regenerates it on whatever `main` builds.)\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "No recorded answer was found. It does not matter if v2.1.1 lands first. The BRENDA human subset the stage needs is committed (data/brenda/brenda_2026_1_human_regulation_subset.json.gz), so the owner does not need to supply a file."
+     },
+     {
+      "what": "9.80 (a): the secondary coupling gain capped at the primary, built on branch coupling-cap-980",
+      "kind": "session_landing",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/open_decisions.md:200 (status) \"The row stays open until (a) is built in the rebuild.\"; configs/decision_status.json:414 \"the constraint is owed to the rebuild\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The branch (2 commits, 7 Dec) changes only linear_response_encoder.py and run_main_model.py, plus a comment in build_physiology_graph.py. No job stage runs these, so the data-layer graph does not depend on it. Whether 'in the rebuild' means before the job starts is unclear."
+     },
+     {
+      "what": "Commit, on main, all the code the job runs before starting it",
+      "kind": "job_start",
+      "holds_rebuild": "yes",
+      "evidence": "CLAUDE.md:485 \"**Commit code before starting a job that depends on it.**\"; scripts/rebuild_v5_job.sh:105-106 \"Commit the code it runs before starting it, and never edit this script or scripts/rebuild_data_layer.sh while it runs\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "This covers every landing above that touches rebuild_data_layer.sh, fetch_raw_sources.sh or the graph code."
+     },
+     {
+      "what": "Register rebuild_v5 with scripts/resume_jobs.sh and create the four check-in routines bound to the registering session",
+      "kind": "job_start",
+      "holds_rebuild": "yes",
+      "evidence": "scripts/rebuild_v5_job.sh:102-105 \"bash scripts/resume_jobs.sh --register rebuild_v5 \\\"bash scripts/rebuild_v5_job.sh\\\" ... and the session that registers it enables the check-in routines bound to itself\"; docs/job_harness.md:61 \"It creates its own four routines with `create_trigger`\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "/home/user/perturbation-symptom-modules/runs/jobs has no rebuild_v5 job. During the run, the check-ins still wait for the owner's go-ahead before each next stage (docs/job_harness.md:111); that comes after the start."
+     },
+     {
+      "what": "On a disk holding an earlier build, delete the v5 label selections, phenopacket_store_v5 and clinical_trial_outcomes before starting",
+      "kind": "job_start",
+      "holds_rebuild": "yes",
+      "evidence": "scripts/rebuild_v5_job.sh:73-83 \"The job does not delete them; on such a disk, delete them before starting it: rm -f data/processed/label_selection/better_v2_full_v5.parquet ...\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "This applies only if the job runs on a disk holding an earlier build. /home/user/perturbation-symptom-modules/data/processed does not exist on this container, so here it does not apply."
+     },
+     {
+      "what": "Keep a copy of the four GEO GSE100472 files and put them on the job's disk (the pineal class of 9.76)",
+      "kind": "owner_action",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/study_sheet.md:323 \"Keep a copy of GEO GSE100472 (four files, 6.1 MB) outside the container | NCBI refuses automated readers | pineal class of 9.76 on every rebuild\"; scripts/fetch_raw_sources.sh:186-187 \"A container without them builds the classes without the pineal\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The job does not fail without the files: it builds the classes without the pineal. On this container /home/user/perturbation-symptom-modules/data/raw/geo holds only GSE217837. The files are needed before stage 5 if the v5 build is to carry the pineal class."
+     },
+     {
+      "what": "9.39: whether to commit the tier rule's form before the rebuild or defer the tier question",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/open_decisions.md:159 (status) \"Needs the owner's call on whether to commit the rule before the rebuild or defer the whole tier question\"; configs/decision_status.json:204",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "This is an old row, and \"the rebuild\" may mean an earlier one. It is not in the 6 Dec draft's gating section."
+     },
+     {
+      "what": "Study-sheet 'Rebuild' checklist lines: 9.81 count 3, 9.154 [R 9], 9.156 pineal reading",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/study_sheet.md:13-15 \"**Rebuild · 9.81, the definition of count 3.**\" / \"**Rebuild · 9.154, the grouping rule `[R 9]`,**\" / \"**Rebuild · 9.156, how the pineal class is read:**\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The rows themselves place these elsewhere. 9.81 (L201): \"owed before the build, on the v5 rebuild: this row's four counts\", i.e. counts taken on the rebuilt graph before the 37f encoder build. 9.154 (L264): \"it is built with 37g\". 9.156 (L266): \"Nothing is built or changed by this row\". None of them is in the 6 Dec gating list."
+     },
+     {
+      "what": "The analogy-rule sweep and the 8 December cyclase Fable work, and the draft's section 3 questions (ruled not to hold the rebuild)",
+      "kind": "fable_pass",
+      "holds_rebuild": "no",
+      "evidence": "CLAUDE.md:61-63 \"by a Fable pass, which does not hold the v5 rebuild (the owner: \\\"yes, eventually but don't let this block v5 rebuild\\\")\"; docs/open_decisions.md:217 \"Owed from these rulings, none of it before the rebuild.\"; docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:87 \"not gating the rebuild itself\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Listed only to show what is ruled out. Draft section 3 covers 9.99, item 37's values, 9.58 and item 41, PR1-PR3, [R 8], 9.28, the timeout and JAPIC questions, and OmniPath (9.164: the per-resource licence check is owed but not gating)."
+     }
+    ],
+    "unread_or_uncertain": [
+     "The predecessor pass (log sections 1-16 of /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/v5_blockers_1208/main.progress.md) read every source. This pass re-checked the key quotes and branch states at HEAD b2e857f7 (origin/main 1c2a6aee, unchanged per git ls-remote). Not every open row's whole status cell was re-read in this pass: 132 open rows were parsed, and rows were scanned by phrase.",
+     "9.135 (docs/open_decisions.md:256) 'owed before the build: the curation pass on Fable ... from which the build cannot start yet'. The build is probably the compartment-pH term in the encoder (linear_response_encoder.py, run_main_model.py), not a job stage, but the wording does not name which build.",
+     "9.154 [P 25] 'Owed before the build' (L264) is 'built with 37g' (encoder side). 9.153 (L263) 'owed before the build' concerns 37f's encoder. Both are read as after the job.",
+     "9.81's four counts and the positive-feedback cycle count are 'owed before the build, on the v5 rebuild' (L201): taken on the rebuilt graph, so after the job starts.",
+     "The 9.112 construction (c) build 'stops with an error naming the reaction for a reversible pore' (docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:64-67), and v2.1.1 puts PXMP2 on 40 reversible peroxisomal transports (sheet No. 71, L1213-1219). Whether these reach the electrical pass and would stop the job was not established.",
+     "37o's compartment-v pH gap (draft L71-73: 'a value for it needs a source, which is research (Fable)') is not stated as before or after the rebuild.",
+     "Draft section 2.4: the v5 carrier rows the fine stage writes owe a Fable check under [P 14] 'before it is relied on', which is after the build.",
+     "Item 41 (prereg L4075-4111) is 'built before the perturbation set is fixed for the scored runs' (evaluation side), read as after the job.",
+     "9.107 (a): the combined perturbations entering the confirmatory loss by default is 'not yet built' in run_main_model.py, which is run side, after the job.",
+     "9.151's 'methylcobalamin's node and its reaction restored (option (b) flagged for sourcing)': whether the flag needs a Fable sourcing pass before the restoration is built is not stated.",
+     "9.76 (L196), open: whether an HPA-only factor keeps the lowered prior. 9.117 (L237), open: dextromethorphan and valbenazine. Neither says whether the rebuild waits.",
+     "The parent session's task list mentions a Fable limit until 12 Dec 15:00 UTC, and a plan to build 37b 'before' graphs on main-before-37b. Neither is recorded in the repository files read, so neither is used as evidence.",
+     "Which checkout and disk the job will run on is not stated. The disk-state preconditions (earlier-build deletions, GSE100472) depend on it."
+    ]
+   }
+  },
+  {
+   "key": "scratch",
+   "result": {
+    "items": [
+     {
+      "what": "Q8: a session may correct a registered diagram or passage that a landing makes untrue",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "CLAUDE.md:369 \"A text a landing makes untrue is corrected in the commit that lands it (the owner, 7–8 December 2026)\"; scratch draft_partC_answers_1207.md:3 \"c8 yes / c9 yes\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "This rule governs how each landing is made. The texts it covers (the switch's \"coded, not passed\" and \"seven amendments\", 236f9823/64d7b2e6 \"coded, not built\", the built-lanes caption) are corrected inside the landing commits listed below."
+     },
+     {
+      "what": "Q9: a session may correct living-document and registration-note passages that a landing makes untrue",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "CLAUDE.md:369 \"A passage in a living document or a registration note is likewise corrected directly to the built or ruled fact\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "Covered by the same rule as Q8. The texts it covers are the switch's notes to items 13, 35 and 37d, experiment_design 124/411, exploration_queue 1499-1500, label_source_review 23 and nonlinearity_inventory case 9. They are corrected in the landing commits."
+     },
+     {
+      "what": "Q10: the 9.112 switch's registered `means` text names construction (c) and drops the list of what is not built",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/open_decisions.md:232 (row 9.112) \"names construction (c) and leaves the list of what is not built to item 37 (the session's choice; the owner ... \\\"i don't care\\\")\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "The ruling is recorded. The `means` text on the held switch branch land-1207 (configs/registered_rules.json:81 there) still has to be rewritten to match when that branch lands. That work belongs to the switch-landing item below."
+     },
+     {
+      "what": "Q11: K_ATP stays two populations (Kir6.1 and Kir6.2)",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/preregistration.md:2876 \"added 7 December 2026: the two K_ATP populations stand ... the owner confirmed: \\\"a. 2 populations\\\"\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "This is already what the 37a branch built on 4 December, so nothing new is built for it."
+     },
+     {
+      "what": "Q12: MAR11311 is read on Fable before it is ruled; then ruled Q-A option (i), no genes",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/open_decisions.md:261 (9.151 status) \"ruled 8 December 2026: MAR11311 takes no genes (built with the move to v2.1.1)\"; docs/records/2026-12/owner_question_sheet_2026-12-08.md:3693 \"Asked whether 'accept suggestions' is Q-A option (i) ...: 'Yes, option (i)'\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "The Part C answer was \"c12 option c\". The Fable pass (P1) is done. The emptied gene rule is built on humangem-v211-ready at commit 68ef14da, which has not landed. Row 9.151 still lists \"a test that applies MAR11311's emptied rule\" as owed before the rebuild; that test is in the v2.1.1 build item below. The check that MAR11311 is inert is taken on the rebuilt graph."
+     },
+     {
+      "what": "Q13: 9.151 step (3)'s count is taken on the rebuild's own graph",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/open_decisions.md:261 (9.151 status) \"step (3)'s count taken on the rebuild's graph\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "The answer was \"c13 after\". The count itself comes after the rebuild, so it is left out."
+     },
+     {
+      "what": "Q14: fix the reaction brain-expression defect on main before 37b's \"before\" build; a reaction takes brain_expressed when any gene catalysing it is flagged",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "scratch questions1207/owner_answers_1208.md:10 \"Recorded as: (a) the reaction brain-expression defect is fixed on main before 37b's 'before' build, plus a reaction takes the brain_expressed flag when any of its catalysing genes is flagged\"; branch d5-brain-flag-1208 tip e2c68efd \"A reaction takes brain_expressed when any gene that catalyses it is flagged\" (3 commits, not on main)",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "Answered \"c14 option a\" and \"C yes\", and the code is built. Two things are still undone: the branch has not landed, and the decision row drafted as 9.167 (scratch batch3_drafts_1208.md:10-34) is not on main. Main's highest row is 9.166. The draft also holds two [ask] consequences for the owner (expression_below_detection is False on reactions; the rewiring control recomputes neither the value nor the flag). This lands before 37b's \"before\" build (landing-order step 7)."
+     },
+     {
+      "what": "Q15: 37b [P 2]'s \"before\" is a build of main before 37b (graphs and fine stages); \"after\" is the job's stage-1 graphs, counted before stage 3 deletes them, which needs a small job edit",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "scratch draft_partC_answers_1207.md:58-61 \"its 'after' the job's stage-1 graphs, counted before the job's stage 3 deletes them (the owner, 7 December 2026: 'option a')\"; branch job-37b-counts-1207 commit 8289d8fb \"Take item 37b's counts in the v5 job after stage 1, before stage 3 deletes the graphs\" (not on main)",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "Answered \"c15 option a\" and the job edit is built. The edit is not on main, and scripts/rebuild_v5_job.sh on main still deletes at stage 3 with no count step. The answer itself is not on main either: the draft records it together with Part B Q6's edits E1-E18, which are unrecorded. Per the sheet, this edit must be on main before the job is registered."
+     },
+     {
+      "what": "Q16: the three choices of 9.112 (c) as coded are confirmed",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/open_decisions.md:232 \"Construction (c) as coded, confirmed 7 December 2026 (the owner: \\\"those are fine\\\" ...)\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": ""
+     },
+     {
+      "what": "Q17: 37b compares HPA's TPM column with 1",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/preregistration.md:3009-3011 \"Amended 7 December 2026: the HPA side of the threshold is the regional file's TPM column ... '17 option a accepted'\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "item37b-ready already reads TPM, so it reaches the graph when that branch lands. The branch's comments are to be corrected at that landing."
+     },
+     {
+      "what": "Q18: the transcription gate does not read 37b's region rule (such a factor's regulon is dropped)",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/open_decisions.md:196 (9.76 status) \"Added 7 December 2026: the gate does not read item 37b's region rule (ruled; nothing to build ...)\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": ""
+     },
+     {
+      "what": "Q19: whether an HPA-region-only factor keeps 9.76's lowered prior (deferred: first 37b build runs without it, then a Fable pass P8)",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "scratch questions1207/owner_answers_1208.md:20-30 \"DEFER ACCEPTED ... Not a graph input, so it does not gate the rebuild\"; docs/open_decisions.md:196 still \"open: whether such a factor keeps the lowered prior\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "The deferral is answered but not recorded on main (draft at scratch batch3_drafts_1208.md:36-43). P8 runs after the first 37b build."
+     },
+     {
+      "what": "Q20: the continuous brain-expression feature stays GTEx's value (row 9.166)",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/open_decisions.md:276 (9.166) \"ruled 7 December 2026; built on item37b-ready, where the value already stays GTEx's; on main once that branch lands\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "Two questions on 9.166 are still the owner's: which wording goes into the row, and older-symbol gene nodes (8 Dec sheet Nos. 84-86). The 8 Dec sheet places them under \"Blocks a decision or a build, not the rebuild\"."
+     },
+     {
+      "what": "Q21: rule 14 (b) follows 37b's brain-expression annotation",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/preregistration.md:1572 \"(the owner, 7 December 2026: \\\"D21 option a\\\" ...)\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "No script change is needed: apply_central_action_rule.py reads the graph's brain_expressed column."
+     },
+     {
+      "what": "Q22: the v5 graph takes `clears` edges once a Fable pass under exploration item 24 expands the clearing-enzyme table; the rebuild waits for it",
+      "kind": "owner_ruling",
+      "holds_rebuild": "yes",
+      "evidence": "docs/preregistration.md:3384-3387 \"before the rebuild's fine stage builds graph_full_neuronal_split_binders_drugs_v5, a Fable pass under item 24 sources which enzymes clear each study medication ... the rebuild waits for the pass (the owner: \\\"the rebuild waits til then\\\")\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The answers (\"D22 option a. i) yes. ii) yes\" and \"13 the first interpretation\") are recorded. The pass and the build they call for are not done; see the P5 and clears-edge items."
+     },
+     {
+      "what": "Fable pass P5: item 24 / 37k clearing-enzyme coverage (CYP3A4, CYP1A2, UGTs; CPIC weighed; contradicted FDA rows to Fable then owner)",
+      "kind": "fable_pass",
+      "holds_rebuild": "yes",
+      "evidence": "scratch fable_queue_1208/P5_clearing_enzyme_coverage.progress.md (last entry, 8 Dec 13:29) \"STILL UNWRITTEN ... Section 9 ... Section 11 (owner questions O1-O10) ... Section 0 ... Batch F itself (the eight medications above): still blocked by the classifier\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "The pass stopped on a model fallback (Opus 4.8). It is being finished on Opus 5.5 under the owner's waiver (owner_answers_1208.md:87-94). Its data product holds 420 rows and 336 candidate edges, but no record is on main. After it: the owner's questions O1-O10, and any FDA row a source contradicts goes to Fable and then the owner. Whether a later Fable recheck of the waived work is owed is still the owner's call."
+     },
+     {
+      "what": "Build the `clears` edges the P5 pass sources into the v5 drug graph (fine stage) before the job",
+      "kind": "session_build",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:254 (9.133) \"the enzyme table's application (since 7 December 2026, to the v5 graph once item 24's Fable pass has expanded the table ...) ... are owed\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Code commit after the pass (clearance.md section 5, per partD_drafts/final_wording.md:621). Wiring 9.107 (a) by default in run_main_model.py is model-run side, not graph build (prereg 3396-3398)."
+     },
+     {
+      "what": "Q23: GNB2→ADCY2 goes in the conditional-stimulation relation",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/open_decisions.md:217 (9.97 status) \"ruled 7 December 2026: GNB2 into ADCY2 in the conditional-stimulation relation\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "Built by class on the 9.97 branch (see the 9.97 landing item)."
+     },
+     {
+      "what": "Q24: GNB1→ADCY5, GNB1→ADCY6 and GNG2→ADCY6 re-signed to conditional stimulation; GNB5→ADCY5 later re-sourced out of the class (8 Dec No. 58)",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/open_decisions.md:217 \"three more G beta gamma edges into AC5 and AC6 changed to it ... Owed besides: the three edges on the branch\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The ruling is recorded, but the three re-signed edges are not built on the 9.97 branch, whose tip d15faa79 is from 4 Dec. See the 9.97 landing item for whether this holds the rebuild."
+     },
+     {
+      "what": "Q25: edges into ADCY3, ADCY4, ADCY7 and ADCY8 only where sourced (transfected cells alone do not count); Fable pass P4, then 8 Dec rulings Nos. 58-65",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/open_decisions.md:217 \"Ruled 8 December 2026, later, on Fable's answers to the cyclase record's questions ...: the v5 rebuild does not wait for them ... Owed from these rulings, none of it before the rebuild.\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "The P4 record is filed on main (docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md)."
+     },
+     {
+      "what": "Q26: 9.97's \"driven by Gi/o-derived G beta gamma\" is a description only",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "scratch questions1207/owner_answers_1208.md:77-78 \"D2: 'Option a'. Sheet question 26 ... is a description only; nothing is built for it\"; docs/open_decisions.md:217 still \"Open for the owner besides: B13\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "Answered, but not on main (draft at scratch batch3_drafts_1208.md:45-52). Nothing is built for it."
+     },
+     {
+      "what": "Q27: do TRPV5 or TRPV6 meet 37a (v)'s test?",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/records/2026-12/owner_question_sheet_2026-12-08.md:1126 \"#### 66. MAR11311 record: Q-C (sheet question 27)\" under line 1118 \"## 3. Blocks a decision or a build, not the rebuild\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "Not answered (owner_answers_1208.md:82 lists it as waiting on Fable P1). MAR11311's Q-A (i) keeps both out of MAR11311, and the 8 Dec sheet places it outside the rebuild."
+     },
+     {
+      "what": "Q28: Nax (SCN7A) is sourced first, then (after No. 69's reversal) takes the sodium-only conductance unit, option (b)",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/preregistration.md:2961 \"Amended 8 December 2026, later: Nax takes the sodium-only conductance unit, option (b)\" and :2978 \"Not built.\"; branch worktree-agent-abd4b2171043eaba3 commit e2c66679 \"Build option (b) of sheet No. 69\" (13 ahead, not on main)",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The ruling is recorded and the code is built on the held 37a branch (review applied in b6c235c8). It reaches the graph only when the 37a branch lands."
+     },
+     {
+      "what": "Q29: the three shared calcium-store steps become one merged node each (No. 78 reading confirmed, \"B1 yes\"; Nos. 24-27 accepted); the Golgi pair stays open",
+      "kind": "owner_ruling",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:261 \"the reading at sheet No. 78 confirmed (Nos. 24 to 27 rest on it); owed before the rebuild ...: the merged SERCA, SPCA and release nodes and the TMCO1 leak node\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The answer is recorded and the build is owed (see the v2.1.1 build items). The Golgi pair (Nos. 72-77) stays open and does not hold the rebuild: No. 25's build takes option (a) meanwhile."
+     },
+     {
+      "what": "Q30: methylcobalamin's node MAM03322 and its reaction MAR03138 restored against upstream (option (b) flagged for later sourcing)",
+      "kind": "session_build",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:261 \"owed before the rebuild, by a session, on the held branch humangem-v211-ready: methylcobalamin's restoration\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Ruled 7 Dec (\"option c with a flag\" and \"8 yes\"). It needs a new correction kind (scratch final.md:92)."
+     },
+     {
+      "what": "Q31: the two ceramide rows keep ASAH1 or NAAA",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/open_decisions.md:261 \"the two ceramide rows confirmed\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "Built on the held v2.1.1 branch and reaches the graph when that branch lands."
+     },
+     {
+      "what": "Q32: nine proposed GPX rows: gene rule GPX1 or GPX2 or GPX4; MAR01389 held out; MAR02559/MAR02545 rows by Fable curation",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "scratch questions1207/owner_answers_1208.md:70-72 \"D4: 'hold out'. MAR01389 ... is held out\"; docs/open_decisions.md:261 status still lists under open \"and the nine proposed rows\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "Answered but not recorded on main. Row 9.151 and the 8 Dec sheet (section 3.2, \"not the rebuild\") place it outside the rebuild. The 7 Dec sheet, however, had put it in Part D (\"changes the v5 graph\")."
+     },
+     {
+      "what": "Q33: transmitter and calcium changes read on Fable before the rebuild, \"my rulings\"; 33 i lists accepted; 33 ii \"All 155\", then No. 1 \"group 1 and the changed reactions only\"; Nos. 10-36 accepted",
+      "kind": "owner_ruling",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:261 \"So the rebuild no longer waits for the owner's rulings on sheet Nos. 10 to 36; it waits for the builds and checks in the status cell.\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "The answers are done and recorded. It still holds the rebuild through the owed v2.1.1 builds below. The group 2 and 3 removals (Nos. 37-57) are open and do not hold the rebuild."
+     },
+     {
+      "what": "Q34: pitavastatin: owner said keep it (lipophilic, crosses the BBB), then \"leave to fable\" (pass P9)",
+      "kind": "fable_pass",
+      "holds_rebuild": "unclear",
+      "evidence": "scratch questions1207/owner_answers_1208.md:73-76 \"D6: 'leave to fable' ... the pass reads the evidence and brings its finding back as a short yes/no for the owner to rule\"; docs/open_decisions.md:212 still \"whether pitavastatin enters at all, and on what ground (put to the owner 7 December 2026)\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "P9 is unfinished (its progress log lists steps 2-4 as owed), and the owner's words are not on main. The fable_queue README says P9 \"Does not gate the rebuild\". The 7 Dec sheet (line 467) instead says an answer after the rebuild \"reruns the label stages and probably the compound graph\"."
+     },
+     {
+      "what": "Q35: correct row 9.92 and exploration item 29's claim that a registered rule admits pitavastatin",
+      "kind": "session_landing",
+      "holds_rebuild": "no",
+      "evidence": "scratch questions1207/owner_answers_1208.md:76 \"35 follows 34\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "A text correction that waits on Q34."
+     },
+     {
+      "what": "Q36: a perturbation with no label-grade positive enters with its evidenced negatives alone (amendment item 41)",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/preregistration.md:4075 \"41. A perturbation with no label-grade positive enters the perturbation set with its evidenced negatives alone\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "Not built. The item says it is built \"before the perturbation set is fixed for the scored runs\" and counted on the rebuilt v5 tables, so it falls after the rebuild."
+     },
+     {
+      "what": "Q37 and Q38: extrapolated statin row vs label positive; pitavastatin's identity and affinity",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "scratch questions1207/owner_answers_1208.md:60-61 \"sheet questions 37 and 38 come back into scope\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "Not answered. Both apply only if pitavastatin is wired (Q34)."
+     },
+     {
+      "what": "Part B Q6 (iv): may a session start 37b's \"before\" build and register it as a job (\"isolate 37b\")? Also (i)-(iii) and recording the 6 Dec words",
+      "kind": "owner_ruling",
+      "holds_rebuild": "yes",
+      "evidence": "scratch questions1207/owner_answers_1208.md:85 \"Part B: question 6 (i), (ii), (iii) and the BRENDA-stage guard; question 7.\"; draft_partC_answers_1207.md:60-61 \"Whether a session may start the 'before' build and register it as a job is question 6 (iv), still open.\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "The \"before\" build comes before the job in the sheet's landing order (sheet lines 246-256). The 6 Dec words \"isolate 37b\", \"only on 2.1.1\" and \"dry run waits for rest of item 37\" are not on main: a grep of preregistration and open_decisions found no hit."
+     },
+     {
+      "what": "Part B Q6 guard (E12-E18): should the BRENDA stage refuse any Human-GEM pin but v2.1.1?",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "scratch questions1207/owner_question_sheet_2026-12-07.md:112-113 \"Without it, a job started before the v2.1.1 branch lands would regenerate the table on v2.0.1, which goes against 'only on 2.1.1'\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "Not answered. If v2.1.1 lands first, as the landing order puts it, the job does not strictly need the guard."
+     },
+     {
+      "what": "Part B Q7: does the v5 carrier table go into configs/ or data/processed/, and where is the [P 14] check filed?",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "scratch questions1207/owner_answers_1208.md:85 \"question 7\" still open; owner_question_sheet_2026-12-07.md:121-125 options a-c",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "The job writes to configs/ today. Option (b) would change that before the job runs."
+     },
+     {
+      "what": "Land Human-GEM v2.1.1 (humangem-v211-ready) on main first in the landing order, with the 8 Dec builds below and the full suite passing",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "scratch record_answers_1208/final.md:104 \"the builds above on humangem-v211-ready, two corrections rows drafted on Fable first, then the branch landing on main with the full suite passing\"; branch humangem-v211-ready tip 68ef14da, 10 commits not on main",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The sheet notes `main` must be merged into it because 37o's merge landed on main first (_blockers.md:36). Part F item 7, the MAR20093 re-anchor, is shown to the owner before it goes in. Row 9.151's status (open_decisions.md:261) records what is owed."
+     },
+     {
+      "what": "Fable drafting, then build: corrections rows for MAR07634 (5-HTP/leucine exchange, no gene) and for MAR09886/MAR09873 (inward only, 3 Na+ : 2 Cl- : 1)",
+      "kind": "fable_pass",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:261 \"the corrections rows for MAR07634 (the exchange) and for MAR09886 and MAR09873 (inward only), drafted on Fable\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Ruled 8 Dec (Nos. 14-16). The rows must carry the last check's two points (scratch final.md:93)."
+     },
+     {
+      "what": "Build on humangem-v211-ready: merged SERCA, SPCA and ER-release nodes plus the TMCO1 leak node; Human-GEM's Ca2+[r] sent to the 9.75 store pool",
+      "kind": "session_build",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:261 \"the merged SERCA, SPCA and release nodes and the TMCO1 leak node, with Human-GEM's Ca2+[r] sent to the 9.75 store pool\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "From Nos. 24-27, whose condition (the No. 78 reading) is confirmed. The scratch final.md:95 also asks whether these need a study-sheet diagram."
+     },
+     {
+      "what": "Build on humangem-v211-ready: a conditional switch to leave Reactome 352029 out of the import; the MAR00334 test fixture; a test of MAR11311's emptied rule",
+      "kind": "session_build",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:261 \"a way to leave Reactome reaction 352029 out of the import, used if the importer brings it in as a reaction; the test fixture that uses MAR00334; a test that applies MAR11311's emptied rule\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "scratch final.md:95 adds three more: confirming the five (gene, MAR07629) pairs are removed, the stale comments at build_neuronal_graph_variant.py 115-116, human_gem_corrections.py 29 and reactome_import.py 180 on the branch, and the notes Nos. 25, 27, 30 and 36 ask for."
+     },
+     {
+      "what": "Land the membrane-potential switch (land-1207 / 9.112): Amends: trailer, `means` text naming construction (c), commit messages and status-cell wording rewritten and shown to the owner, two small fixes ported, texts the switch makes untrue corrected",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:232 (9.112 status) \"open: switching the registered membrane_potential_build to pores_and_clamped_pools (an Amends: trailer), then the rebuild\"; scratch owner_question_sheet_2026-12-07.md:686-690 (Part F items 1-2)",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "land-1207 (98e0d264) is 2 commits ahead and not on main. It is step 2 of the sheet's landing order."
+     },
+     {
+      "what": "Land the 9.97 cyclase branch (worktree-agent-ad1bb3625b6b60fc4) with the three G beta gamma edges re-signed and GNB2→ADCY2 conditional",
+      "kind": "session_landing",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:26-31 \"The job is registered and started once the held branches of item 2 have landed ... 9.97's cyclase edges\"; vs scratch record_answers_1208/final.md:97 \"BUILD on the 9.97 branch ..., none of it holding the v5 rebuild: its landing with the three G beta gamma edges re-signed\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The texts conflict. The 6 Dec go-ahead names this branch among those that must land before the job. The 8 Dec settled recording says its landing does not hold the rebuild, and 9.97's status (open_decisions.md:217) says the edge changes \"wait for the batched rebuild\". Branch tip d15faa79 (4 Dec)."
+     },
+     {
+      "what": "Land the 37a structural build (worktree-agent-abd4b2171043eaba3: pore splits, K_ATP two populations, Nax option (b))",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:30 \"The held branches ... 37a's pore splits\"; branch tip 2605bdda (8 Dec 20:28), 13 commits not on main",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "Step 4 (C) of the sheet's landing order. Step 6, \"the 37a gate\" (Part B Q4: \"It is built with 37b\"), is recorded at ebd7f8a2. I did not check where the gate is built."
+     },
+     {
+      "what": "Land 9.155's unbuilt changes before 37b's \"before\" build: the atlas-class scaling and per-cluster pin (built on hpa-scaling-9155) and the per-type pin moved to the 26.0 file (not built)",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "scratch owner_question_sheet_2026-12-07.md:694-696 \"9.155's three unbuilt changes ... These land before the 'before' build\"; hpa-scaling-9155 commit b1073f94 \"So 9.155 (15) is built for the scaling and the per-cluster pin only, and the per-type pin stays b24e46d4\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "The per-type 26.0 pin is blocked: hpa_type_reads refuses 26.0's Purkinje type. Still owed: the decision-row update, the generated pages and five study-sheet stamps (b1073f94 body). The licence row is already verified."
+     },
+     {
+      "what": "Run 37b's \"before\" build (graphs and fine stages on main just before 37b lands)",
+      "kind": "session_build",
+      "holds_rebuild": "yes",
+      "evidence": "scratch owner_question_sheet_2026-12-07.md:239-240 \"The 'before' build runs graphs and fine\" and landing order :254-256 \"8. the 'before' build 9. D (37b) 10. the job\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "Waits on Part B Q6 (iv), the D5 fix, the 9.155 changes and the earlier landings. Disk: 24 GB free, and the size of a v5 layer is unmeasured (sheet line 244)."
+     },
+     {
+      "what": "Land item37b-ready after the \"before\" build: merge main (three code-file and three page conflicts), fix about ten \"4 December 2026\" comments, correct item 37b's \"open under 9.155\" paragraph",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "scratch owner_question_sheet_2026-12-07.md:691-693 (Part F item 3) and :708-709 (item 8); branch item37b-ready tip 9aa2b720, 9 commits not on main",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "This landing carries Q17's TPM comments, 9.166's build and Q21's rule into the graph."
+     },
+     {
+      "what": "Register and start scripts/rebuild_v5_job.sh: commit the code it runs, pass the full suite, delete earlier-build outputs if the disk holds any, register with resume_jobs.sh, enable the check-in routines",
+      "kind": "job_start",
+      "holds_rebuild": "yes",
+      "evidence": "scripts/rebuild_v5_job.sh:98-100 \"It is not registered yet. The owner's go-ahead of 6 December 2026 ('1 go ahead') lets a session register it ... and start it once the held branches ... have landed\"; :78 \"on such a disk, delete them before starting it\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The go-ahead is recorded on main (docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:26). The harness's check-ins still need the owner's own go-ahead before each next stage (header :101-103). If Q15's edit lands, the job edit must be on main before registration."
+     },
+     {
+      "what": "Part A Q1: is the allowed rebuild the same as item 37's \"dry run\"?",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "scratch owner_question_sheet_2026-12-07_with_status.md:5 \"Set aside by you for later: question 1 and Part E (39 to 58)\"; docs/preregistration.md:3565 \"the rebuild of the dry run and the measured sensitivity rank\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "Under options (b) or (c) the rebuild would wait for the rest of item 37 ([P 1], 37a's Reactome splits, 37c, 37d, the pituitary lineages, and possibly 37f-h). The owner has set it aside."
+     },
+     {
+      "what": "HPA 26.0 single-cell-type table for the pituitary lineages: pin, data_sources row, Fable licence check",
+      "kind": "session_build",
+      "holds_rebuild": "unclear",
+      "evidence": "scratch owner_question_sheet_2026-12-07.md:697-699 (Part F item 5) \"It still needs the pin, the docs/data_sources.md row ... and a Fable licence check\"; docs/open_decisions.md:265 \"not built: the five pituitary lineages, whose HPA table no script pins\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "No text read says whether it must come before the job. The lineages appear in Q1 (b)'s list of the graph-side rest of item 37."
+     }
+    ],
+    "unread_or_uncertain": [
+     "Q1 is set aside by the owner, so the \"dry run\" vs \"rebuild\" question is open. If the answer is (b) or (c), the rest of item 37 (including [P 1], 37a's Reactome splits, 37c, 37d and the pituitary lineages) would come before the job.",
+     "The 9.97 branch landing conflicts between texts. The 6 Dec go-ahead (docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:26-31) lists 9.97's cyclase edges among the branches to land before the job. Scratch final.md:97 says \"none of it holding the v5 rebuild\". 9.97's status on main says the edges \"wait for the batched rebuild\".",
+     "Pitavastatin (Q34-Q38) conflicts too. The fable_queue README says P9 \"Does not gate the rebuild\". The 7 Dec sheet says an answer after the rebuild \"reruns the label stages and probably the compound graph\".",
+     "Q32 (GPX rows) and the Golgi pair (Q29 / 8 Dec Nos. 72-77) were in the 7 Dec sheet's Part D (\"changes the v5 graph\"). Row 9.151 and the 8 Dec sheet now list them as open and not before the rebuild.",
+     "After the rebuild (left out of items): step (3)'s count, the chloride arithmetic of 9.4, the checks of 8 Dec Nos. 6 and 17 on the rebuilt graph, 37b's [P 2] counts on the job's stage-1 graphs, item 41's counts, P8 (the 9.76 tier after the first 37b build), whether the 9.86 sign sweep is rerun (Q46), and the 9.111 Reactome pin \"owed at the lockbox draw\".",
+     "Part B Q6 (i)-(ii): the parameter rank and item 1's label-rank tolerance belong to the \"measured sensitivity rank\". It is unclear whether this is before or after the rebuild.",
+     "I did not verify whether the 37a gate (Part B Q4, \"built with 37b\", step 6 of the landing order) is built on item37b-ready or the 37a branch.",
+     "I did not check whether the MAR20093 re-anchor (Part F item 7) is already on humangem-v211-ready.",
+     "The waived passes (P5 and P9 on Opus 5.5): whether a later Fable recheck is owed before their results are relied on is the owner's call (owner_answers_1208.md:92-94). This could add a step before the rebuild.",
+     "Engineering builds 9.80 (a) (coupling-cap-980) and 4.12b (sign-bottleneck-412b) are unlanded branches. I did not read whether either is graph-side and must precede the job; they are not in the Part C/D answers.",
+     "Read outside the named sources, to judge done or not done: fable_queue_1208/README.md, after_run/queue_result_overview.md, the P5/P7/P9 progress logs, and git branch state. _owed.md (28 Nov rechecks) holds nothing stated as gating the rebuild.",
+     "Progress log: /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/v5_blockers_1208/scratch.progress.md"
+    ]
+   }
+  },
+  {
+   "key": "branches",
+   "result": {
+    "items": [
+     {
+      "what": "Land the membrane-potential switch to pores_and_clamped_pools (9.112/9.113): land-1207 replays d5ba757f as eaa7dad4 plus text corrections 98e0d264",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "configs/registered_rules.json:80 on main: \"value\": \"computed_from_the_pools\"; configs/decision_status.json:562 (9.112): \"the Amends: switch of membrane_potential_build, then the rebuild\"; scratch questions1207/owner_question_sheet_2026-12-07.md:228 Q15: \"The pore count means something only if the switch is in both builds\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The ruling is on main. The switch itself is on no branch that has landed. land-1207 is 2 commits, 90 behind origin/main, and no suite run is recorded for it. The source branch worktree-agent-a2e095203a58a21f3 last ran the full suite on 4 Dec at f8c21d5: '15 failed, 2686 passed', all study-sheet guards (its docs/drafts/rebuild_wiring_2026-12-04.progress.md:229-233). The scratch 7 Dec sheet:686 (Part F 1) says both land-1207 commits quote the owner's withdrawn 'Go ahead with the held branches and rebuild', which also appears in 9.112's status edit. They are to be rewritten and the switch dated to the landing day. Part F 2 says two fixes are ported from a2e0952 first: the dated test docstrings (ec370c4) and the sort key of the registered_core page (f8c21d5). ORDER: this must land before 37a's branch, which reads pores_and_clamped_pools only, and before the 37b 'before' build (Q15)."
+     },
+     {
+      "what": "Wire the clearing-enzyme table into the v5 compound-graph step (item 37k): a4414199, found only on worktree-agent-a2e095203a58a21f3",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "worktree-agent-a2e095203a58a21f3:scripts/rebuild_data_layer.sh:403 \"--clearing-enzymes configs/drug_clearing_enzymes.csv\"; on main scripts/rebuild_data_layer.sh:215-218 passes it only to the v4 _enzymes graph; docs/preregistration.md:3386 \"the rebuild waits for the pass (the owner: \\\"the rebuild waits til then\\\")\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "land-1207 does not carry this commit. The ruling of 7 Dec (D22) needs the table's coverage expanded by a Fable pass first, so the wiring lands with the expanded table. main 5fb9f9cd also says build_drug_clearing_enzymes.py line 1 is stale and is corrected in that code commit."
+     },
+     {
+      "what": "Fable pass under exploration item 24: source which enzymes clear each study medication, then add those rows to the clearing-enzyme table",
+      "kind": "fable_pass",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/preregistration.md:3386 \"before the rebuild's fine stage builds graph_full_neuronal_split_binders_drugs_v5, a Fable pass under item 24 sources which enzymes clear each study medication ... the rebuild waits for the pass\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "No branch holds it. The text says both 'before the fine stage' (stage 6) and 'the rebuild waits', so it is unclear whether it must be done before the job starts or only before stage 6. A contradicted FDA row goes to Fable and then to the owner."
+     },
+     {
+      "what": "Land item 37a's structural build with Nax option (b) (branch worktree-agent-abd4b2171043eaba3, tip 2605bdda)",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:30-31 \"The held branches ... 37a's pore splits\"; worktree-agent-abd4b2171043eaba3:docs/drafts/item37a_structural_build_2026-12-04.progress.md:125-126 \"5 failed, 2724 passed, 51 skipped\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "13 commits ahead, 278 behind. The last full suite is from 4 Dec at e789337: 5 failed, all study-sheet stamps (7d950678-d77c, 88631e83-33d4, 236f9823-56fb, a7538790-dcbd, passage mtp7zsmsxgy.37074). No suite is recorded after the 8 Dec Nax commits (7a6ea038, e2c66679, b6c235c8). It is read under pores_and_clamped_pools alone, so it lands after the switch. It shares reactome_import.py, membrane_potential.py and build_neuronal_graph_variant.py with land-1207, a2e0952 and humangem-v211-ready. b6c235c8 and the log at :191 call 3735c701 'not yet on main', but it is on origin/main now, so that text is stale. Pieces left unbuilt on [P 1] and [P 3] are listed at log :94-114."
+     },
+     {
+      "what": "Build item 37a's brain-expression gate for pores from every source (amended 7 Dec, af21b81a)",
+      "kind": "session_build",
+      "holds_rebuild": "unclear",
+      "evidence": "docs/preregistration.md:2894 \"Once 37b is built the test is 37b's ... the gate removes none of the 56 ... Not built.\"; main commit af21b81a: \"Not built: on main and on item37b-ready the gate in reactome_import.py still reaches Human-GEM reactions alone.\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "No branch builds it, including abd4b2, which predates the amendment. Under 37b's region rule it removes none of the 56 reactions by the file count, which is why its effect on the rebuild is uncertain."
+     },
+     {
+      "what": "Land the reaction brain-expression fix and the reaction brain_expressed flag (d5-brain-flag-1208) on main before the 37b 'before' build",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "d5-brain-flag-1208 commit ae92ac28: \"Fixed on main before the \\\"before\\\" build, as the owner ruled on 7 December 2026 (question 14, option a), so both builds of the 37b isolation carry it.\"; e2c68efd: \"The decision row recording the ruling is added when this lands.\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "3 commits, 44 behind. d5-reaction-expression-1207 is an earlier version of the first two commits and is superseded. The scratch log /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/d5_brain_flag_1208.progress.md:60-66 records targeted tests only ('135 passed / 5 skipped'); no full suite. It shares build_physiology_graph.py, gene_protein_split.py and experiment_data.py with item37b-ready, hpa-scaling-9155, humangem-v211-ready and the 9.97 branch."
+     },
+     {
+      "what": "Record the owner's Part C answers 14 and 15 of 7 Dec ('c14 option a', 'c15 option a') and the 8 Dec 'C yes' in the decision log",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "main commit b4167733: \"c13 after / c14 option a / c15 option a / c16 those are fine\" ... \"14 and 15 are not recorded here.\"",
+      "recorded_on_main": false,
+      "already_done": true,
+      "notes": "Answered but not recorded. Q14 = fix D5 on main before the 'before' build. Q15 = the 'before' build runs the graphs and fine stages, and the counts are taken on the job's stage-1 graphs (job-37b-counts-1207 8289d8fb). Under CLAUDE.md the session shows its reading to the owner before pushing it."
+     },
+     {
+      "what": "Run the 37b 'before' build: the graphs and fine stages of the code before 37b, into a data/processed other than the job's",
+      "kind": "session_build",
+      "holds_rebuild": "yes",
+      "evidence": "job-37b-counts-1207:scripts/rebuild_v5_job.sh:51 \"The before build is the job's first argument, else the environment variable BEFORE_37B_BUILD_DIR\"; docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:45-47 \"a build of `main` from just before 37b lands, which isolates 37b\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "The container has no data/processed and no before build. Without the before build the job still runs, but the count step skips, and the counts cannot be taken later because stage 3 deletes the stage-1 graphs. ORDER: d5 fix, membrane switch (Q15) and the 9.155 changes ('These land before the \"before\" build', scratch 7 Dec sheet:697, Part F 4) land on main first. Then the before build. Then 37b lands. Then the job starts with the before dir as its argument. Inference, not stated: for isolation, the 37a, v2.1.1 and 9.97 branches would also land before it."
+     },
+     {
+      "what": "Land job-37b-counts-1207 (the item 37b count step in rebuild_v5_job.sh, plus take_item37b_counts.sh)",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "job-37b-counts-1207:scripts/rebuild_v5_job.sh:38 \"(the owner, 7 December 2026, choosing \\\"option a\\\" for which graphs\"; CLAUDE.md:485 \"Commit code before starting a job that depends on it.\"",
+      "recorded_on_main": false,
+      "already_done": false,
+      "notes": "3 commits, 73 behind. It edits the job script, so it lands before registration. No full suite is recorded in its commits. The registration command changes: it takes BEFORE_BUILD_DIR as an argument, as an absolute path with no spaces. How the v5 compound graph's third count is taken is 'left to the owner' (header :70)."
+     },
+     {
+      "what": "Land item37b-ready (37b region rule, expression after the last gene stage, set-aside of graphs that predate it, 9.166) after the before build",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/preregistration.md:3009-3011 \"Amended 7 December 2026: the HPA side of the threshold is the regional file's TPM column\"; item37b-ready:docs/drafts/held_branches_ready_2026-12-05.progress.md:115-116 \"3 failed, 2759 passed, 52 skipped\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Its open questions are now ruled on main: TPM (the branch's default), 14 (b) 'D21 option a', 9.76 Q18 option a, 9.166 'built on item37b-ready'. 248 behind. It needs main merged again: the held_branches log :118-120 says 'whichever lands second merges main again' with humangem-v211-ready, and Part F 3 adds conflicts in three code files plus about ten comments dated 4 December. Stale comment: build_physiology_graph.py:535-537 on the branch still calls TPM 'default of a question still open, not a ruling'. The last suite failures were 3 stamps (64d7b2e6-81e2, d282955a-f81a, a644aab5-1739)."
+     },
+     {
+      "what": "Land humangem-v211-ready (Human-GEM v2.1.1 pin, corrections table, chloride option A, 37o on v2.1.1, MAR11311 empty gene rule)",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "configs/decision_status.json:712-714 (9.151): \"ruled 8 December 2026: MAR11311 takes no genes ... the builds and checks they call for are owed by a session before the rebuild\"; main e3eec057: \"built on humangem-v211-ready, which lands with the move to v2.1.1\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "248 behind. It must merge main: 37o landed on main first (d2f49c97) and this branch has its own 16201d7d, as the draft :36 notes. The last full suite was at c926094 on 5 Dec: 5 failed (stamps 081c3c6e-6907, mtp7zsmsxgy.20783, mtp7zsmsxgy.28782, 7d950678-d77c, a7538790-dcbd). No suite after 68ef14da. The BRENDA table is not regenerated on the branch; the job's brenda stage does that. Part F 7 says the MAR20093 re-anchor is shown to the owner."
+     },
+     {
+      "what": "Build the 9.151 step (3) rulings of 7-8 Dec that no branch carries yet: sheet Nos. 5-36 accepted, MAR08441 and MAR06793 adopted, methylcobalamin's node and reaction MAR03138 restored",
+      "kind": "session_build",
+      "holds_rebuild": "yes",
+      "evidence": "configs/decision_status.json:713 (9.151): \"methylcobalamin's node and reaction restored ... ruled 7 December 2026; ... Fable's recommendations on sheet Nos. 5 to 36 accepted, MAR08441 and MAR06793 adopted ... the builds and checks they call for are owed by a session before the rebuild\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "humangem-v211-ready holds only MAR11311 (68ef14da) of these. 1b98e2e7 left methylcobalamin untouched as the owner's. The status says the Golgi pair (Nos. 72-77), the group 2/3 removals, the nine proposed rows and the unread GitHub pages do not hold the rebuild."
+     },
+     {
+      "what": "Land the 9.97 cyclase branch (worktree-agent-ad1bb3625b6b60fc4) with the three more G beta gamma edges into AC5/AC6 re-signed (ruled 7 Dec)",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "docs/open_decisions.md:217 (9.97 status): \"The edge changes and the evidence family wait for the batched rebuild ... Owed besides: the three edges on the branch.\"; configs/decision_status.json:490 \"owed by a session: the branch's landing with three more G beta gamma edges re-signed\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "5 commits, 281 behind. Full suite passed on 4 Dec: '2716 passed, 53 skipped' exit 0 (branch docs/drafts/cyclase_edges_9_97_build_2026-12-04.progress.md:200-201). The three edges are not built on it. Nos. 58, 60 and 64 go in only where the branch takes them without new code; the rest wait for the next build ('none of it before the rebuild'). It shares build_physiology_graph.py and gene_protein_split.py with d5, 37b, hpa-scaling and v2.1.1."
+     },
+     {
+      "what": "Land hpa-scaling-9155 (9.155 (15): atlas-derived classes scaled by HPA's method, HPA per-cluster file pinned)",
+      "kind": "session_landing",
+      "holds_rebuild": "yes",
+      "evidence": "configs/decision_status.json:736 (9.155): \"the scaling change, the pins and the licence row are owed to a build\"; hpa-scaling-9155 commit b1073f94: \"Still owed elsewhere: the decision row and the generated pages, and the study-sheet entries ...\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "2 commits, 73 behind. No full suite is recorded. Stamps owed: d282955a-f81a, 64d7b2e6-81e2, c642a74c-b09e, 098c9a09-8f0f, mtp7zsmsxgy.36327. It touches rebuild_data_layer.sh and fetch_raw_sources.sh, shared with 37b, v2.1.1 and the switch. Scratch 7 Dec sheet:697 (Part F 4) says these 'land before the \"before\" build'."
+     },
+     {
+      "what": "Move HPA's per-type pin to version 26.0 (third 9.155 change), which the build refuses",
+      "kind": "session_build",
+      "holds_rebuild": "unclear",
+      "evidence": "hpa-scaling-9155 commit b1073f94: \"moving the per-type pin to 26.0's rna_single_nuclei_cell_type.tsv.zip (e3b09b5d...be1c), is not built, because hpa_type_reads refuses 26.0's \\\"cerebellar purkinje cells\\\" type\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "Ruled 7 Dec. Part F 4 counts it among the changes landing before the before build. It needs an engineering fix or an owner choice; no branch has one."
+     },
+     {
+      "what": "Pin HPA's single-cell-type table for the pituitary lineages (pin, data_sources row, Fable licence check)",
+      "kind": "session_build",
+      "holds_rebuild": "unclear",
+      "evidence": "configs/decision_status.json:736 (9.155): \"the five pituitary lineages' HPA table is still unpinned\"; scratch questions1207/owner_question_sheet_2026-12-07.md Part F 5: \"It still needs the pin, the docs/data_sources.md row ... and a Fable licence check\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "No branch holds it. Part F 6 also asks whether it is five lineages or six, against item 37b."
+     },
+     {
+      "what": "Owner question 34: does pitavastatin enter at all, and on what ground (9.92)",
+      "kind": "owner_ruling",
+      "holds_rebuild": "unclear",
+      "evidence": "configs/decision_status.json:466 (9.92): \"whether pitavastatin enters at all, and on what ground (put to the owner 7 December 2026)\"; main 5fb9f9cd: \"The status cell names question 34 as put to the owner; 35's correction waits on 34\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "The scratch 7 Dec sheet puts Q34 under Part D 'Before the rebuild starts'. No branch wires pitavastatin. The job header says the statin flags 'enter nothing on v5' until it is wired."
+     },
+     {
+      "what": "Register rebuild_v5 with scripts/resume_jobs.sh (with the before-build argument) and enable the check-in routines",
+      "kind": "job_start",
+      "holds_rebuild": "yes",
+      "evidence": "scripts/rebuild_v5_job.sh:97-101 \"It is not registered yet. The owner's go-ahead of 6 December 2026 (\\\"1 go ahead\\\") lets a session register it ... once the held branches of docs/drafts/v5_blockers_for_the_owner_2026-12-06.md (section 1, item 2) have landed\"",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "runs/jobs on the container has no rebuild_v5 entry. The go-ahead '1 go ahead' is recorded (draft :26). Each landing passes the full suite first (CLAUDE.md:458) and stamps the study-sheet entries its files name."
+     },
+     {
+      "what": "Owner's go-ahead to register and start the job ('1 go ahead', 6 Dec)",
+      "kind": "owner_ruling",
+      "holds_rebuild": "no",
+      "evidence": "docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:26 \"Answered 6 December 2026: \\\"1 go ahead\\\".\"",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "The owner's 7 Dec 'Go ahead with the held branches and rebuild' was later withdrawn (scratch 7 Dec sheet:686, 'your withdrawn'). The withdrawal is in scratch only, not on main."
+     },
+     {
+      "what": "Already landed on main (no action left): 9.112 (c) pore flux, 37o on v2.0.1, v5 small fixes, build-exclusion report, 9.92 Phenopacket and statin flags, HPA 48-type Fable record, pitavastatin Fable record, Part D/Part C recordings",
+      "kind": "session_landing",
+      "holds_rebuild": "no",
+      "evidence": "origin/main 450fa62c \"Orient each pore's ions by their flux at rest\"; d2f49c97 (37o); 72855127 (build exclusions); 169bc642 and 7c203575 (9.92 wiring); 5e61ae84 (hpa-9155); eada4151 (pitavastatin record)",
+      "recorded_on_main": true,
+      "already_done": true,
+      "notes": "The branches v5-pore-flux-9112c, v5-proton-merge-37o, v5-small-fixes, build-exclusion-report, hpa-9155, worktree-agent-a8761775cdea7184d, records-partD-1207 and land-partD-1208-before-fixes are replayed or patch-equal on main. Their leftover commits are regenerations or logs."
+     },
+     {
+      "what": "Encoder and loader branches that the data-layer job does not run: coupling-cap-980 (9.80 (a)), sign-bottleneck-412b (4.12), negatives-only-36b (item 41)",
+      "kind": "session_landing",
+      "holds_rebuild": "no",
+      "evidence": "configs/decision_status.json:412 (9.80): \"the constraint is owed to the rebuild\"; coupling-cap-980 e5e4e6ef: \"The default stays \\\"free\\\" ... the amendment that registers the cap is drafted for the owner\"; scripts/rebuild_data_layer.sh names run_main_model/experiment_data only in comments (:208, :391)",
+      "recorded_on_main": true,
+      "already_done": false,
+      "notes": "All three change linear_response_encoder.py, run_main_model.py or experiment_data.py; none changes a graph-building step. 9.80's 'owed to the rebuild' is ambiguous. coupling-cap and sign-bottleneck share the encoder files, so the second to land will conflict. Their amendments (the cap and item 20) wait for the owner. None records a full-suite pass. The study-sheet entries are unstamped: 11 diagrams and 17 passages, and 28 entries for 4.12."
+     }
+    ],
+    "unread_or_uncertain": [
+     "Item 37k's Fable pass (docs/preregistration.md:3386): the text says it comes 'before the rebuild's fine stage' and also that 'the rebuild waits til then'. It is unclear whether it must finish before the job starts or only before stage 6.",
+     "How the third 37b count, taken on the v5 compound graph, is to be taken. That graph is built in stage 6, after stage 3 deletes the stage-1 graphs. job-37b-counts-1207:scripts/rebuild_v5_job.sh:70 leaves it to the owner. It is a count on rebuilt graphs, so it is excluded here.",
+     "9.80's status 'the constraint is owed to the rebuild' (configs/decision_status.json:412). The rebuild job runs no encoder, so it is unclear whether this means before the job or before training on its graph.",
+     "Questions 6 and 7 of the 7 Dec sheet (recording of answers 1.1, 1.4, 1.5; the v5 carrier table and its [P 14] check) were open at the sheet's 7 Dec evening header (scratch questions1207/owner_question_sheet_2026-12-07_with_status.md:5). Their current status was not read on main.",
+     "Blockers draft item 5 (docs/drafts/v5_blockers_for_the_owner_2026-12-06.md:50-51), BRENDA regenerated on v2.1.1 only or also on v2.0.1. No answer was found in the branches. Main was not read for it.",
+     "Part F 7 of the scratch 7 Dec sheet (the MAR20093 re-anchor on the v2.1.1 branch, to be shown to the owner): whether it has been shown and confirmed was not found.",
+     "Whether the 37a, v2.1.1 and 9.97 branches must also land before the 37b 'before' build for isolation. The draft says 'a build of main from just before 37b lands, which isolates 37b', but no branch text states it.",
+     "The owner's withdrawal of 'Go ahead with the held branches and rebuild' is evidenced only in scratch (questions1207/owner_question_sheet_2026-12-07.md:686). The words of the withdrawal were not found.",
+     "The 37b [P 2] counts, the 9.151 step (3) count, the sign sweep of 9.86 and the v5 carrier-table Fable checks are measured on or after the rebuilt graph, so they are excluded."
+    ]
+   }
+  }
+ ]
+}

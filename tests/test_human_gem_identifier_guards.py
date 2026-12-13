@@ -35,7 +35,11 @@ balances in elements and charge, and no reaction of the model is less balanced i
 
 The cases these guards find that no ruling has repaired yet are listed below by name, each with its reason, so the
 tests pass now and fail on any new case. A listed case that no longer occurs fails as well, so the list is shortened
-when its ruling lands rather than left stale.
+when its ruling lands rather than left stale. One case is listed while Human-GEM annotates H+ as CHEBI:24636 rather
+than until a ruling lands (LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT, below): ruling Q4 merges the duplicate node that
+annotation caused, where Reactome is imported, and leaving the annotation itself as Human-GEM gives it is a choice of
+the session that first built the merge, on 4 December 2026, kept on main, not a ruling. A pinned release that
+annotates H+ otherwise makes the listed case disappear, and the test then fails until the list is shortened.
 
 The tests read gitignored raw data and skip when it is not on disk (scripts/fetch_raw_sources.sh fetches it).
 """
@@ -88,9 +92,10 @@ ABSENT_FROM_CHEBI_NOT_YET_ADJUDICATED: dict[tuple[str, str], str] = {}
 # Q2. H+ is annotated as CHEBI:24636 "proton", the 1H ion, whose InChI and SMILES are isotopic by construction, where
 # Reactome uses hydron, CHEBI:15378. Ruling Q4 (amendment item 37o) is that the duplicate proton is merged into one
 # node per compartment, and since 4 December 2026 the merge is built where Reactome is imported
-# (REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM in experiments/build_neuronal_graph_variant.py), not by changing this
-# annotation: no row of configs/human_gem_corrections.csv gives MAM02039 another ChEBI id, which would be a curated
-# identifier, so the guard still finds the proton and exempts it here.
+# (REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM in experiments/build_neuronal_graph_variant.py; on main since 6 December 2026),
+# not by changing this annotation: no row of configs/human_gem_corrections.csv gives MAM02039 another ChEBI id, which
+# would be a curated identifier, so the guard still finds the proton and exempts it here. Leaving the annotation is a
+# choice of the session that first built the merge (4 December 2026), not part of the ruling.
 LABELLED_LEFT_AS_HUMAN_GEM_GIVES_IT = {
     ("MAM02039", "CHEBI:24636"): "H+ annotated as proton rather than hydron; the duplicate node it caused is merged in the Reactome "
                                  "import (Q4, item 37o)",
@@ -602,7 +607,6 @@ def test_every_species_is_in_a_reaction_but_the_listed_ones(corrected_sbml_text)
 def test_both_readers_of_metchebiid_split_the_two_id_cell_of_pristanic_acid():
     """MAM02766 carries "CHEBI:761004;CHEBI:77268" (the owner, 20 November 2026: "Pristanic acid accept"). Every reader of
     the column goes through one of these two, and each id reaches the base."""
-    from mechanistic_pathway_learning.evidence.laboratory_abnormality_labels import human_gem_metabolites_by_chebi
     from mechanistic_pathway_learning.graph.chembl_activity_negatives import chebi_of_base
 
     table = read_human_gem_metabolites(METABOLITES_PATH)

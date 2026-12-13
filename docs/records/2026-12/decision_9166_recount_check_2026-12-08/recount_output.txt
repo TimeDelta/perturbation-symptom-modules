@@ -1,0 +1,92 @@
+FILE rna_brain_region_hpa.tsv.zip bytes 2096025 sha256 a6cd5e1423085c56f673ee4771f5dbca9a0ef4ecb257d7efa3f06b7887b4340d
+FILE GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz bytes 8846936 sha256 b951fd32aae5cad48435026e07225860596a411a75efd0519e00f330b7a98294
+HPA columns ['Gene', 'Gene name', 'Brain region', 'TPM', 'pTPM', 'nTPM'] rows 221782
+HPA regions 11 ['amygdala', 'basal ganglia', 'cerebellum', 'cerebral cortex', 'hippocampal formation', 'hypothalamus', 'medulla oblongata', 'midbrain', 'pons', 'spinal cord', 'thalamus']
+HPA distinct Ensembl ids 20162 distinct symbols 20151 rows with missing symbol 0 rows with missing TPM 0
+Ensembl ids with >1 symbol 0 | symbols on >1 Ensembl id: {'HERC3': np.int64(2), 'MATR3': np.int64(2), 'MKKS': np.int64(3), 'NOX5': np.int64(2), 'NPIPA9': np.int64(2), 'PINX1': np.int64(2), 'POLR2J3': np.int64(2), 'PRODH': np.int64(2), 'TBCE': np.int64(2), 'TMSB15B': np.int64(2)}
+   duplicated symbol HERC3 {'ENSG00000138641': {'min': 23.4, 'max': 59.7, 'count': 11}, 'ENSG00000287542': {'min': 2.5, 'max': 5.4, 'count': 11}}
+   duplicated symbol MATR3 {'ENSG00000015479': {'min': 117.1, 'max': 274.7, 'count': 11}, 'ENSG00000280987': {'min': 23.1, 'max': 69.2, 'count': 11}}
+   duplicated symbol MKKS {'ENSG00000125863': {'min': 9.4, 'max': 21.9, 'count': 11}, 'ENSG00000285508': {'min': 0.0, 'max': 0.0, 'count': 11}, 'ENSG00000285723': {'min': 14.1, 'max': 32.0, 'count': 11}}
+   duplicated symbol NOX5 {'ENSG00000255346': {'min': 0.1, 'max': 0.3, 'count': 11}, 'ENSG00000290203': {'min': 0.0, 'max': 0.2, 'count': 11}}
+   duplicated symbol NPIPA9 {'ENSG00000183889': {'min': 45.4, 'max': 150.1, 'count': 11}, 'ENSG00000233024': {'min': 37.4, 'max': 132.9, 'count': 11}}
+   duplicated symbol PINX1 {'ENSG00000254093': {'min': 4.9, 'max': 9.9, 'count': 11}, 'ENSG00000258724': {'min': 0.0, 'max': 0.5, 'count': 11}}
+   duplicated symbol POLR2J3 {'ENSG00000168255': {'min': 0.9, 'max': 1.8, 'count': 11}, 'ENSG00000285437': {'min': 53.4, 'max': 75.3, 'count': 11}}
+   duplicated symbol PRODH {'ENSG00000100033': {'min': 11.5, 'max': 26.4, 'count': 11}, 'ENSG00000277196': {'min': 30.5, 'max': 72.4, 'count': 11}}
+   duplicated symbol TBCE {'ENSG00000284770': {'min': 1.7, 'max': 4.0, 'count': 11}, 'ENSG00000285053': {'min': 3.2, 'max': 5.8, 'count': 11}}
+   duplicated symbol TMSB15B {'ENSG00000158427': {'min': 4.1, 'max': 16.3, 'count': 11}, 'ENSG00000269226': {'min': 2.8, 'max': 7.6, 'count': 11}}
+regions per Ensembl id:  {11: np.int64(20162)}
+GTEx rows 59033 brain tissues 13 all tissues 68
+GTEx distinct Ensembl ids (version removed) 58988 distinct symbols 57853 symbols on >1 row 96 ids on >1 row 45
+
+===== HPA genes counted per Ensembl id: 20162 =====
+HPA >=1 TPM in some region: 17583
+not brain-expressed on GTEx by SYMBOL (under 1 in all 13, or no row): 5277 | no GTEx row under the symbol: 558
+A. turned brain-expressed by the region rule (TPM), symbol match: 2834
+B. of A, >=1 in all 11 HPA regions: 1284 | of A with fewer than 11 regions: 0
+C. of B, GTEx row(s) under the symbol and under 1 in all 13 brain tissues: 1052 | of these with >1 GTEx row under the symbol: 4
+D. of B, no GTEx row under the HPA symbol: 232
+E. of D, GTEx row under the Ensembl id: 66 | at >=1 in a GTEx brain tissue (renamed, agree): 51 | under 1 in all 13: 15 | no GTEx row by either key: 166
+F. of C, GTEx row under the HPA Ensembl id too: 1052 | of these at >=1 under the Ensembl id: 0 | under 1: 1052 | C with no GTEx row under the Ensembl id: 0
+G. of A, no GTEx row under symbol: 371 | of these at >=1 under Ensembl id: 57 | under 1 under Ensembl id: 25 | no row by either key: 289
+H. match by Ensembl id only: not expressed on GTEx 5228 (no row 456); turned on 2785; all 11 regions 1240; of those under 1 in all 13 GTEx 1068, no GTEx row 172
+H. match by Ensembl id, else symbol (the build's order for a node with an id): not expressed on GTEx 5219 (no row 445); turned on 2778; all 11 regions 1234; of those under 1 in all 13 GTEx 1068, no GTEx row 166
+H. match by symbol, else Ensembl id: not expressed on GTEx 5218 (no row 445); turned on 2777; all 11 regions 1233; of those under 1 in all 13 GTEx 1067, no GTEx row 166
+
+===== HPA genes counted per symbol: 20151 =====
+HPA >=1 TPM in some region: 17575
+not brain-expressed on GTEx by SYMBOL (under 1 in all 13, or no row): 5275 | no GTEx row under the symbol: 558
+A. turned brain-expressed by the region rule (TPM), symbol match: 2833
+B. of A, >=1 in all 11 HPA regions: 1283 | of A with fewer than 11 regions: 0
+C. of B, GTEx row(s) under the symbol and under 1 in all 13 brain tissues: 1051 | of these with >1 GTEx row under the symbol: 3
+D. of B, no GTEx row under the HPA symbol: 232
+E. of D, GTEx row under the Ensembl id: 66 | at >=1 in a GTEx brain tissue (renamed, agree): 51 | under 1 in all 13: 15 | no GTEx row by either key: 166
+F. of C, GTEx row under the HPA Ensembl id too: 1051 | of these at >=1 under the Ensembl id: 0 | under 1: 1051 | C with no GTEx row under the Ensembl id: 0
+G. of A, no GTEx row under symbol: 371 | of these at >=1 under Ensembl id: 57 | under 1 under Ensembl id: 25 | no row by either key: 289
+H. match by Ensembl id only: not expressed on GTEx 5219 (no row 449); turned on 2779; all 11 regions 1234; of those under 1 in all 13 GTEx 1066, no GTEx row 168
+H. match by Ensembl id, else symbol (the build's order for a node with an id): not expressed on GTEx 5216 (no row 445); turned on 2776; all 11 regions 1232; of those under 1 in all 13 GTEx 1066, no GTEx row 166
+H. match by symbol, else Ensembl id: not expressed on GTEx 5216 (no row 445); turned on 2776; all 11 regions 1232; of those under 1 in all 13 GTEx 1066, no GTEx row 166
+
+===== the one-gene difference =====
+per-id turned on 2834 distinct symbols among them 2833 | per-symbol turned on 2833
+                  symbol  hmin  hmax  nreg     g_sym     g_ens
+Gene                                                          
+ENSG00000158427  TMSB15B   4.1  16.3    11  0.734836  0.667700
+ENSG00000269226  TMSB15B   2.8   7.6    11  0.734836  0.734836
+symbols in per-id set but not per-symbol set: [] | reverse: []
+
+===== examples =====
+NANOG: HPA id ENSG00000111704, regions 11, TPM min 2.20 max 6.30 (cerebellum); regions>=1: 11 | GTEx rows by symbol 1: brain max [0.021] | GTEx by Ensembl id: [('NANOG', 0.021)]
+SHOX: HPA id ENSG00000185960, regions 11, TPM min 3.20 max 18.90 (midbrain); regions>=1: 11 | GTEx rows by symbol 2: brain max [0.045, 0.0] | GTEx by Ensembl id: [('SHOX', 0.045), ('SHOX', 0.0)]
+BLTP2: HPA id ENSG00000007202, regions 11, TPM min 43.20 max 65.60 (pons); regions>=1: 11 | GTEx rows by symbol 0: brain max [] | GTEx by Ensembl id: [('KIAA0100', 50.904)]
+KIAA0100: no HPA row; GTEx rows by symbol [('ENSG00000007202.15', 50.904)]
+SLC6A4: HPA id ENSG00000108576, regions 11, TPM min 0.50 max 450.40 (midbrain); regions>=1: 4 | GTEx rows by symbol 1: brain max [0.454] | GTEx by Ensembl id: [('SLC6A4', 0.454)]
+SLC6A2: HPA id ENSG00000103546, regions 11, TPM min 0.00 max 169.30 (pons); regions>=1: 2 | GTEx rows by symbol 1: brain max [0.021] | GTEx by Ensembl id: [('SLC6A2', 0.021)]
+   log1p(GTEx brain max) SLC6A4: log1p(0.4542) = 0.3744
+   log1p(GTEx brain max) SLC6A2: log1p(0.0213) = 0.0211
+   log1p(GTEx brain max) NANOG: log1p(0.0213) = 0.0211
+   log1p(GTEx brain max) SHOX: log1p(0.0452) = 0.0442
+
+===== rank agreement over the genes both files hold (Ensembl-id match) =====
+genes in both by Ensembl id: 19706 of 20162 | by symbol: 19604
+max over regions (HPA) v max over brain tissues (GTEx), all genes in both: n 19706  Spearman rho 0.8256  Kendall tau-b 0.6459  Pearson of log1p 0.8385
+mean over regions v mean over brain tissues, all genes in both: n 19706  Spearman rho 0.8524  Kendall tau-b 0.6749  Pearson of log1p 0.8551
+max v max, genes at >=1 in either source: n 17423  Spearman rho 0.7603  Kendall tau-b 0.5748  Pearson of log1p 0.7811
+max v max, genes at >=1 in both sources: n 14798  Spearman rho 0.6918  Kendall tau-b 0.5114  Pearson of log1p 0.7321
+max v max, symbol match (symbol with several GTEx rows takes its largest): n 19604  Spearman rho 0.8254  Kendall tau-b 0.6459  Pearson of log1p 0.8386
+2x2 at 1 TPM, Ensembl-id match (HPA some region >=1 x GTEx some brain tissue >=1):
+GTEx>=1  False  True 
+HPA>=1               
+False     2283    136
+True      2489  14798
+log10((HPA max+0.1)/(GTEx max+0.1)): quantiles 1,5,25,50,75,95,99 %: [-0.87, -0.44, -0.03, 0.24, 0.59, 1.28, 1.89]
+genes whose two values differ more than 10-fold (pseudo-count 0.1): 2001 of 19706 | HPA higher: 1876 | GTEx higher: 125
+genes at >=1 in all 11 HPA regions and under 1 in all 13 GTEx brain tissues, Ensembl-id match: 1068 | HPA min-over-regions quantiles 25,50,75,95 %: [1.4, 2.1, 3.9, 14.59] | GTEx max quantiles 25,50,75,95 %: [0.049, 0.258, 0.59, 0.909] | GTEx max exactly 0: 158 | HPA max >=10: 286
+the reverse: >=1 in a GTEx brain tissue and under 1 in every HPA region: 136 | at >=1 in all 13 GTEx brain tissues and under 1 in every HPA region: 25
+   same-region Spearman, HPA amygdala v GTEx Brain_Amygdala: 0.8527 (n 19706)
+   same-region Spearman, HPA hippocampal formation v GTEx Brain_Hippocampus: 0.8587 (n 19706)
+   same-region Spearman, HPA hypothalamus v GTEx Brain_Hypothalamus: 0.8600 (n 19706)
+   same-region Spearman, HPA cerebellum v GTEx Brain_Cerebellum: 0.8223 (n 19706)
+   same-region Spearman, HPA cerebellum v GTEx Brain_Cerebellar_Hemisphere: 0.8220 (n 19706)
+   same-region Spearman, HPA spinal cord v GTEx Brain_Spinal_cord_cervical_c-1: 0.8542 (n 19706)
+   within GTEx, Brain_Cortex v Brain_Frontal_Cortex_BA9: 0.9955 | Brain_Cortex v Brain_Cerebellum: 0.9211
+   within HPA, cerebral cortex v cerebellum: 0.9447

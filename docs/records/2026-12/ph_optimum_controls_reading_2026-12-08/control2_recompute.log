@@ -1,0 +1,41 @@
+configurations 216, code 185088ff, run 2026-12-07 20:02:49 UTC
+cells (head, seed, arm, group): 216
+per-world group values differing from the JSON's by_group: 0
+page cells checked: 4104; differing: 0
+cells whose criterion share at 1e-2 exceeds that at 1e-7 by 0.25 or more: 36 of 216
+  moves: planted   -1 inside/normalised/live/edge            one            0.00 / 0.00 / 0.51
+  moves: planted   +1 inside/normalised/live/edge            one            0.01 / 0.04 / 0.61
+  moves: planted   -1 inside/raw/live/edge                   one            0.00 / 0.00 / 0.39
+  moves: planted   +1 inside/raw/live/edge                   one            0.00 / 0.00 / 0.43
+  moves: planted   -1 inside/raw/live/node                   one            0.00 / 0.00 / 0.37
+  moves: planted   +1 inside/raw/live/node                   one            0.00 / 0.00 / 0.40
+  moves: planted   -1 post_loop/raw/inert/own_field          two            0.00 / 0.00 / 0.39
+  moves: planted   +1 post_loop/raw/inert/own_field          two            0.00 / 0.00 / 0.33
+  moves: planted   -1 post_loop/raw/live/own_field           one            0.00 / 0.00 / 0.31
+  moves: planted   +1 post_loop/raw/live/own_field           one            0.00 / 0.00 / 0.33
+  moves: untrained -1 inside/normalised/live/edge            one            0.00 / 0.00 / 0.47
+  moves: untrained +1 inside/normalised/live/edge            one            0.01 / 0.04 / 0.60
+  moves: untrained -1 inside/raw/inert/edge                  three_or_more  0.00 / 0.17 / 1.00
+  moves: untrained +0 inside/raw/inert/edge                  three_or_more  0.00 / 0.03 / 0.83
+  moves: untrained +1 inside/raw/inert/edge                  three_or_more  0.00 / 0.27 / 1.00
+  moves: untrained -1 inside/raw/inert/edge                  two            0.00 / 0.44 / 0.94
+  moves: untrained +0 inside/raw/inert/edge                  two            0.00 / 0.00 / 0.56
+  moves: untrained +1 inside/raw/inert/edge                  two            0.00 / 0.42 / 0.94
+  moves: untrained -1 inside/raw/inert/node                  three_or_more  0.00 / 0.00 / 0.30
+  moves: untrained +1 inside/raw/inert/node                  three_or_more  0.00 / 0.00 / 0.33
+  moves: untrained -1 inside/raw/inert/node                  two            0.00 / 0.00 / 0.44
+  moves: untrained +1 inside/raw/inert/node                  two            0.00 / 0.00 / 0.50
+  moves: untrained -1 inside/raw/live/edge                   one            0.00 / 0.00 / 0.40
+  moves: untrained +1 inside/raw/live/edge                   one            0.00 / 0.00 / 0.41
+  moves: untrained -1 inside/raw/live/edge                   three_or_more  0.00 / 0.00 / 0.37
+  moves: untrained +1 inside/raw/live/edge                   three_or_more  0.00 / 0.00 / 0.27
+  moves: untrained -1 inside/raw/live/edge                   two            0.00 / 0.00 / 0.42
+  moves: untrained +1 inside/raw/live/edge                   two            0.00 / 0.00 / 0.31
+  moves: untrained -1 inside/raw/live/node                   one            0.00 / 0.00 / 0.37
+  moves: untrained +1 inside/raw/live/node                   one            0.00 / 0.00 / 0.40
+  moves: untrained -1 post_loop/raw/inert/own_field          three_or_more  0.00 / 0.00 / 0.27
+  moves: untrained +1 post_loop/raw/inert/own_field          three_or_more  0.00 / 0.00 / 0.33
+  moves: untrained -1 post_loop/raw/inert/own_field          two            0.00 / 0.00 / 0.31
+  moves: untrained +1 post_loop/raw/inert/own_field          two            0.00 / 0.00 / 0.31
+  moves: untrained -1 post_loop/raw/live/own_field           one            0.00 / 0.00 / 0.31
+  moves: untrained +1 post_loop/raw/live/own_field           one            0.00 / 0.00 / 0.32

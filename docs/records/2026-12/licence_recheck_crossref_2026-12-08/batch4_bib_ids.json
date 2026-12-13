@@ -1,0 +1,980 @@
+{
+ "atkinson1997cytosolic": {
+  "doi": "10.1016/s0076-6879(97)81019-1",
+  "pmid": "9250977"
+ },
+ "baricos1988kidney": {
+  "doi": "10.1042/bj2520301",
+  "pmid": "2844149",
+  "pmcid": "PMC1149139"
+ },
+ "bernardo1995purification": {
+  "doi": "10.1074/jbc.270.19.11098",
+  "pmid": "7744740"
+ },
+ "chen1996purification": {
+  "doi": "10.1074/jbc.271.22.13077",
+  "pmid": "8662720"
+ },
+ "cho1998enzymatic": {
+  "doi": "10.1046/j.1471-4159.1998.71010323.x",
+  "pmid": "9648881"
+ },
+ "cho2000vitro": {
+  "doi": "10.1002/(sici)1097-4547(20000101)59:1<32::aid-jnr5>3.0.co;2-a",
+  "pmid": "10658183"
+ },
+ "clarke1987liver": {
+  "doi": "10.1016/0003-9861(87)90616-3",
+  "pmid": "3619447"
+ },
+ "fagerlund2006effects": {
+  "doi": "10.1016/j.abb.2006.03.010",
+  "pmid": "16620768"
+ },
+ "fairhead2008heavy": {
+  "doi": "10.2174/092986608783330468",
+  "pmid": "18221013"
+ },
+ "frigon1978plasma": {
+  "doi": "10.1016/s0021-9258(17)37987-5",
+  "pmid": "567644"
+ },
+ "gao2005identification": {
+  "doi": "10.1111/j.0022-202x.2005.23761.x",
+  "pmid": "15955102"
+ },
+ "gassler2007regulation": {
+  "doi": "10.1053/j.gastro.2007.06.005",
+  "pmid": "17681178"
+ },
+ "hashimoto2015active": {
+  "doi": "10.1371/journal.pone.0145067",
+  "pmid": "26674348",
+  "pmcid": "PMC4684495"
+ },
+ "hayman1989purification": {
+  "doi": "10.1042/bj2610601",
+  "pmid": "2775236",
+  "pmcid": "PMC1138867"
+ },
+ "he2003purification": {
+  "doi": "10.1074/jbc.M301936200",
+  "pmid": "12815059"
+ },
+ "hinkovskagalcheva2018determinants": {
+  "doi": "10.1194/jlr.m084012",
+  "pmid": "29724779",
+  "pmcid": "PMC6027918"
+ },
+ "hofinger2007recombinant": {
+  "doi": "10.1093/glycob/cwm003",
+  "pmid": "17227790"
+ },
+ "simcikova2019identification": {
+  "doi": "10.1038/s41598-019-47883-1",
+  "pmid": "31388064",
+  "pmcid": "PMC6684659"
+ },
+ "janckila2002stable": {
+  "doi": "10.1016/s0009-8981(02)00280-2",
+  "pmid": "12417102"
+ },
+ "kelson1997liver": {
+  "doi": "10.1016/s0304-4165(96)00126-2",
+  "pmid": "9133646"
+ },
+ "kurys1989aldehyde": {
+  "doi": "10.1016/s0021-9258(18)83802-9",
+  "pmid": "2925663"
+ },
+ "leone2019hidden": {
+  "doi": "10.1016/j.ijbiomac.2019.07.138",
+  "pmid": "31351152"
+ },
+ "li1996expression": {
+  "doi": "10.1042/bj3130057",
+  "pmid": "8546710",
+  "pmcid": "PMC1216909"
+ },
+ "li2011identifying": {
+  "doi": "10.1039/c0mb00244e",
+  "pmid": "21206954",
+  "pmcid": "PMC3114945"
+ },
+ "liao1996cloning": {
+  "doi": "10.1074/jbc.271.45.28348",
+  "pmid": "8910458"
+ },
+ "lin2001cloning": {
+  "doi": "10.1074/jbc.m011084200",
+  "pmid": "11278832"
+ },
+ "lloyd2007characterisation": {
+  "doi": "10.1080/14756360701425360",
+  "pmid": "18035827"
+ },
+ "malmstrom1982biosynthesis": {
+  "doi": "10.1042/bj2010489",
+  "pmid": "7092807",
+  "pmcid": "PMC1163673"
+ },
+ "mao2001cloning": {
+  "doi": "10.1074/jbc.m102818200",
+  "pmid": "11356846"
+ },
+ "mason1986elastinolytic": {
+  "doi": "10.1042/bj2330925",
+  "pmid": "3518704",
+  "pmcid": "PMC1153120"
+ },
+ "matzner2009saposin": {
+  "doi": "10.1074/jbc.m809457200",
+  "pmid": "19224915",
+  "pmcid": "PMC2666589"
+ },
+ "monti2004molecular": {
+  "doi": "10.1016/j.ygeno.2003.08.019",
+  "pmid": "14962670"
+ },
+ "morena2014analytical": {
+  "doi": "10.1021/ac4023555",
+  "pmid": "24294900"
+ },
+ "murtas2017biochemical": {
+  "doi": "10.3389/fmolb.2017.00088",
+  "pmid": "29326945",
+  "pmcid": "PMC5737116"
+ },
+ "nomura1996characterization": {
+  "doi": "10.1006/bbrc.1996.1733",
+  "pmid": "8941355"
+ },
+ "orlacchio2001alpha": {
+  "doi": "10.1007/pl00007827",
+  "pmid": "12013588"
+ },
+ "park2005characterization": {
+  "doi": "10.1074/jbc.m508930200",
+  "pmid": "16115860",
+  "pmcid": "PMC1351102"
+ },
+ "porter1972cerebroside": {
+  "doi": "10.1016/0005-2744(72)90178-7",
+  "pmid": "5017701"
+ },
+ "reitinger2009designed": {
+  "doi": "10.1074/jbc.c109.004358",
+  "pmid": "19478093",
+  "pmcid": "PMC2740539"
+ },
+ "schenk2009interaction": {
+  "doi": "10.1007/s10719-008-9222-9",
+  "pmid": "19381802"
+ },
+ "sopelsa2000characterization": {
+  "doi": "10.1016/s0009-9120(00)00049-7",
+  "pmid": "10751590"
+ },
+ "soyombo1997molecular": {
+  "doi": "10.1074/jbc.272.43.27456",
+  "pmid": "9341199"
+ },
+ "stairnawy1999hyaluronidase": {
+  "doi": "10.1006/bbrc.1999.1802",
+  "pmid": "10581201"
+ },
+ "stevens1975purification": {
+  "doi": "10.1016/s0021-9258(19)41628-1",
+  "pmid": "804474"
+ },
+ "stinshoff1975comparison": {
+  "doi": "10.1016/0005-2744(75)90293-4",
+  "pmid": "235289"
+ },
+ "takata2006polymerase": {
+  "doi": "10.1074/jbc.m604317200",
+  "pmid": "16787914"
+ },
+ "torchetti2011synthase": {
+  "doi": "10.1111/j.1742-4658.2011.08368.x",
+  "pmid": "21951714"
+ },
+ "tringali2004properties": {
+  "doi": "10.1074/jbc.M308381200",
+  "pmid": "14613940"
+ },
+ "uyama2009characterization": {
+  "doi": "10.1016/j.bbalip.2009.07.001",
+  "pmid": "19615464"
+ },
+ "venkatesan2009lysosomal": {
+  "doi": "10.1002/pro.235",
+  "pmid": "19722277",
+  "pmcid": "PMC2788279"
+ },
+ "verkruyse1996lysosomal": {
+  "doi": "10.1074/jbc.271.26.15831",
+  "pmid": "8663305"
+ },
+ "wei2006second": {
+  "doi": "10.1074/jbc.m606646200",
+  "pmid": "17015445"
+ },
+ "wu1993expression": {
+  "doi": "10.1016/s0021-9258(18)31480-7",
+  "pmid": "8099587"
+ },
+ "xu1995sugar": {
+  "doi": "10.1021/bi00018a011",
+  "pmid": "7742312"
+ },
+ "yi2022alkaline": {
+  "doi": "10.1371/journal.pone.0271540",
+  "pmid": "36048828",
+  "pmcid": "PMC9436119"
+ },
+ "koncitikova2019kinetic": {
+  "doi": "10.1042/BSR20190558",
+  "pmid": "30914451",
+  "pmcid": "PMC6487263"
+ },
+ "korenc2015human": {
+  "doi": "10.1111/febs.13499",
+  "pmid": "26306868"
+ },
+ "malmstrom1984biosynthesis": {
+  "doi": "10.1016/s0021-9258(17)43635-0",
+  "pmid": "6706927"
+ },
+ "paciotti2017lysosomal": {
+  "doi": "10.2741/4478",
+  "pmid": "27814608"
+ },
+ "talley2010ph": {
+  "doi": "10.1002/prot.22786",
+  "pmid": "20589630",
+  "pmcid": "PMC2911520"
+ },
+ "chan2009evidence": {
+  "doi": "10.1186/1741-7007-7-69",
+  "pmid": "19849832",
+  "pmcid": "PMC2770037"
+ },
+ "chan2006subcellular": {
+  "doi": "10.1002/pmic.200500534",
+  "pmid": "16705750"
+ },
+ "persi2018systems": {
+  "doi": "10.1038/s41467-018-05261-x",
+  "pmid": "30065243",
+  "pmcid": "PMC6068141"
+ },
+ "brett2006does": {
+  "doi": "10.1016/j.febslet.2005.12.103",
+  "pmid": "16413548"
+ },
+ "loell2018marginal": {
+  "doi": "10.1073/pnas.1809098115",
+  "pmid": "30385634",
+  "pmcid": "PMC6243250"
+ },
+ "garciamoreno2009adaptations": {
+  "doi": "10.1186/jbiol199",
+  "pmid": "20017887",
+  "pmcid": "PMC2804283"
+ },
+ "butor1995colocalization": {
+  "doi": "10.1242/jcs.108.6.2213",
+  "pmid": "7673341"
+ },
+ "yoon2022cathepsin": {
+  "doi": "10.1021/acs.biochem.2c00358",
+  "pmid": "35981509",
+  "pmcid": "PMC9454093"
+ },
+ "yoon2021selective": {
+  "doi": "10.1021/acschembio.1c00138",
+  "pmid": "34416110",
+  "pmcid": "PMC9104225"
+ },
+ "lieberman2009effects": {
+  "doi": "10.1021/bi9002265",
+  "pmid": "19374450",
+  "pmcid": "PMC2699628"
+ },
+ "bright2016endolysosomes": {
+  "doi": "10.1016/j.cub.2016.06.046",
+  "pmid": "27498570",
+  "pmcid": "PMC5026700"
+ },
+ "lowe2022human": {
+  "doi": "10.1016/j.jbc.2022.102290",
+  "pmid": "35868559",
+  "pmcid": "PMC9418908"
+ },
+ "ross1951alkaline": {
+  "doi": "10.1016/s0021-9258(19)77778-3",
+  "pmid": "14907648"
+ },
+ "golyshina2006ph": {
+  "doi": "10.1111/j.1462-2920.2005.00907.x",
+  "pmid": "16478448"
+ },
+ "luzia2022ph": {
+  "doi": "10.1111/febs.16459",
+  "pmid": "35429225",
+  "pmcid": "PMC9790636"
+ },
+ "ishikawa1990substrate": {
+  "doi": "10.1021/bi00482a025",
+  "pmid": "2223766"
+ },
+ "ishikawa1991ph": {
+  "doi": "10.1016/0003-9861(91)90451-n",
+  "pmid": "1898059"
+ },
+ "schissel1998secretory": {
+  "doi": "10.1074/jbc.273.5.2738",
+  "pmid": "9446580"
+ },
+ "jenkins2009roles": {
+  "doi": "10.1016/j.cellsig.2009.01.026",
+  "pmid": "19385042",
+  "pmcid": "PMC3488588"
+ },
+ "fernley1965kinetic": {
+  "doi": "10.1042/bj0970095",
+  "pmid": "16749130",
+  "pmcid": "PMC1264548"
+ },
+ "qiu2026response": {
+  "doi": "10.1093/bib/bbag537",
+  "pmid": "42806278",
+  "pmcid": "PMC13619335"
+ },
+ "zaretckii2024approaching": {
+  "doi": "10.1021/acssynbio.4c00465",
+  "pmid": "39197156",
+  "pmcid": "PMC11421216"
+ },
+ "lu2008dual": {
+  "doi": "10.1016/j.abb.2008.01.025",
+  "pmid": "18275837",
+  "pmcid": "PMC2295207"
+ },
+ "irie1970distribution": {
+  "doi": "10.1093/oxfordjournals.jbchem.a129233",
+  "pmid": "5416893"
+ },
+ "gonzalezvillasenor1986multilocus": {
+  "doi": "10.1016/s0021-9258(18)67268-0",
+  "pmid": "3745152"
+ },
+ "rogers1966mevalonate": {
+  "doi": "10.1042/bj1000014c",
+  "pmid": "5968528",
+  "pmcid": "PMC1265175"
+ },
+ "bolivar2019microenvironment": {
+  "doi": "10.3390/molecules24193460",
+  "pmid": "31554193",
+  "pmcid": "PMC6803829"
+ },
+ "gado2025machine": {
+  "doi": "10.1038/s42256-025-01026-6"
+ },
+ "heuett2008linear": {
+  "doi": "10.1186/1752-0509-2-44",
+  "pmid": "18482450",
+  "pmcid": "PMC2435235"
+ },
+ "acerenza1990enzyme": {
+  "doi": "10.1042/bj2690697",
+  "pmid": "2390063",
+  "pmcid": "PMC1131644"
+ },
+ "morenosanchez2008metabolic": {
+  "doi": "10.1155/2008/597913",
+  "pmid": "18629230",
+  "pmcid": "PMC2447884"
+ },
+ "small1993responses": {
+  "doi": "10.1111/j.1432-1033.1993.tb17802.x",
+  "pmid": "8477733"
+ },
+ "kholodenko1988how": {
+  "doi": "10.1016/0014-5793(88)80775-0",
+  "pmid": "3378629"
+ },
+ "zakhartsev2019sensitivity": {
+  "doi": "10.1016/j.jtherbio.2019.05.017",
+  "pmid": "31331519"
+ },
+ "brocklehurst1976ph": {
+  "doi": "10.1042/bj1550061",
+  "pmid": "7241",
+  "pmcid": "PMC1172802"
+ },
+ "fell1992metabolic": {
+  "doi": "10.1042/bj2860313",
+  "pmid": "1530563",
+  "pmcid": "PMC1132899"
+ },
+ "wilson2019ten": {
+  "doi": "10.7554/eLife.49547",
+  "pmid": "31769410",
+  "pmcid": "PMC6879303"
+ },
+ "gutenkunst2007universally": {
+  "doi": "10.1371/journal.pcbi.0030189",
+  "pmid": "17922568",
+  "pmcid": "PMC2000971"
+ },
+ "raue2009structural": {
+  "doi": "10.1093/bioinformatics/btp358",
+  "pmid": "19505944"
+ },
+ "kreutz2018easy": {
+  "doi": "10.1093/bioinformatics/bty035",
+  "pmid": "29365095"
+ },
+ "vinnakota2006dynamics": {
+  "doi": "10.1529/biophysj.105.073296",
+  "pmid": "16617075",
+  "pmcid": "PMC1518652"
+ },
+ "wu2026pet": {
+  "doi": "10.1016/j.ymben.2025.12.003",
+  "pmid": "41386341"
+ },
+ "rothenberg1971identification": {
+  "doi": "10.2307/1913267"
+ },
+ "pacini2022identification": {
+  "doi": "10.3390/econometrics10010010"
+ },
+ "wieland2021structural": {
+  "doi": "10.1016/j.coisb.2021.03.005"
+ },
+ "li2024optimal": {
+  "doi": "10.52202/079017-3468"
+ },
+ "sheikholeslami2025utilizing": {
+  "doi": "10.1145/3721146.3721957"
+ },
+ "hofmann2000cloning": {
+  "doi": "10.1073/pnas.97.11.5895",
+  "pmid": "10823942"
+ },
+ "tomiuk1998cloned": {
+  "doi": "10.1073/pnas.95.7.3638",
+  "pmid": "9520418"
+ },
+ "tomiuk2000characterization": {
+  "doi": "10.1074/jbc.275.8.5710",
+  "pmid": "10681556"
+ },
+ "sawai1999function": {
+  "doi": "10.1074/jbc.274.53.38131",
+  "pmid": "10608884"
+ },
+ "krut2006novel": {
+  "doi": "10.1074/jbc.M511306200",
+  "pmid": "16517606"
+ },
+ "zhou2016human": {
+  "doi": "10.1038/ncomms13082",
+  "pmid": "27725636"
+ },
+ "gorelik2016crystal": {
+  "doi": "10.1038/ncomms12196",
+  "pmid": "27435900"
+ },
+ "kornhuber2015secretory": {
+  "doi": "10.1515/hsz-2015-0109",
+  "pmid": "25803076"
+ },
+ "coant2017ceramidases": {
+  "doi": "10.1016/j.jbior.2016.10.002",
+  "pmid": "27771292"
+ },
+ "parveen2019role": {
+  "doi": "10.3390/cells8121573",
+  "pmid": "31817238"
+ },
+ "elbawab2000molecular": {
+  "doi": "10.1074/jbc.M002522200",
+  "pmid": "10781606"
+ },
+ "milner1997identification": {
+  "doi": "10.1074/jbc.272.7.4549",
+  "pmid": "9020182"
+ },
+ "monti2010sialidases": {
+  "doi": "10.1016/S0065-2318(10)64007-3",
+  "pmid": "20837202"
+ },
+ "fujimoto1976two": {
+  "doi": "10.1016/0009-8981(76)90417-4",
+  "pmid": "4249"
+ },
+ "palmer1971substrate": {
+  "doi": "10.1042/bj1240701",
+  "pmid": "5131728"
+ },
+ "roigzamboni2017structure": {
+  "doi": "10.1038/s41467-017-01263-3",
+  "pmid": "29061980"
+ },
+ "gabrisko2020silico": {
+  "doi": "10.1016/j.gene.2019.144192",
+  "pmid": "31669635"
+ },
+ "hirschhorn2002computer": {
+  "doi": "10.1073/pnas.202383599",
+  "pmid": "12370436"
+ },
+ "hauenstein2026brenda": {
+  "doi": "10.1093/nar/gkaf1113",
+  "pmid": "41206471"
+ },
+ "chang2021brenda": {
+  "doi": "10.1093/nar/gkaa1025",
+  "pmid": "33211880"
+ },
+ "escoffier2026wildkcat": {
+  "doi": "10.1093/bioinformatics/btag510",
+  "pmid": "42435408"
+ },
+ "lecaille2020rat": {
+  "doi": "10.1016/j.bbapap.2019.140318",
+  "pmid": "31740411"
+ },
+ "tollersrud1992comparison": {
+  "doi": "10.1042/bj2820891",
+  "pmid": "1554372"
+ },
+ "motika2012ph": {
+  "doi": "10.1016/j.bcp.2012.01.006",
+  "pmid": "22266355"
+ },
+ "ghorbani2022optimal": {
+  "doi": "10.1042/BCJ20210529",
+  "pmid": "34870314"
+ },
+ "tabata2026key": {
+  "doi": "10.3390/molecules31060999",
+  "pmid": "41900098"
+ },
+ "sinharoy2026predicting": {
+  "doi": "10.1021/acs.jcim.6c01482",
+  "pmid": "42670846",
+  "pmcid": "PMC13508779"
+ },
+ "brown1970asparaginase": {
+  "doi": "10.1016/0020-711x(70)90080-7"
+ },
+ "qiu2025seq2topt": {
+  "doi": "10.1093/bib/bbaf114",
+  "pmid": "40079266",
+  "pmcid": "PMC11904407"
+ },
+ "zhang2025deep": {
+  "doi": "10.1021/acs.jcim.4c02291",
+  "pmid": "40127128",
+  "pmcid": "PMC12005191"
+ },
+ "qiu2025deep": {
+  "doi": "10.1021/acssynbio.5c00679",
+  "pmid": "41269167",
+  "pmcid": "PMC12723737"
+ },
+ "zhang2025advancing": {
+  "doi": "10.1021/acs.jcim.5c00526",
+  "pmid": "40418030"
+ },
+ "song2024accurately": {
+  "doi": "10.1038/s41467-024-52533-w",
+  "pmid": "39294165",
+  "pmcid": "PMC11411130"
+ },
+ "qiu2026machine": {
+  "doi": "10.1093/bib/bbag002",
+  "pmid": "41581118",
+  "pmcid": "PMC12832030"
+ },
+ "zhou2026caution": {
+  "doi": "10.1093/bib/bbag543",
+  "pmid": "42806276",
+  "pmcid": "PMC13619333"
+ },
+ "zhou2026leveraging": {
+  "doi": "10.3389/fmicb.2026.1788098",
+  "pmid": "42131207",
+  "pmcid": "PMC13160805"
+ },
+ "zhang2026model": {
+  "doi": "10.1016/j.bbrc.2026.154159",
+  "pmid": "42314541"
+ },
+ "cai2026joint": {
+  "doi": "10.1093/bioinformatics/btag764",
+  "pmid": "42865019",
+  "pmcid": "PMC13716482"
+ },
+ "tao2026structure": {
+  "doi": "10.1021/acssynbio.6c00421",
+  "pmid": "42916601"
+ },
+ "wan2024discovery": {
+  "doi": "10.1186/s13068-024-02566-6",
+  "pmid": "39261970",
+  "pmcid": "PMC11391777"
+ },
+ "li2020sequence": {
+  "doi": "10.1186/s12859-020-03851-5",
+  "pmid": "33167861",
+  "pmcid": "PMC7653822"
+ },
+ "wang2026learning": {
+  "doi": "10.1109/JBHI.2026.3729250",
+  "pmid": "42672019"
+ },
+ "wang2025deepph": {
+  "doi": "10.1145/3765612.3767252"
+ },
+ "song2026asphopt": {
+  "doi": "10.1002/aidi.202600002"
+ },
+ "yan2019predicting": {
+  "doi": "10.4236/jbise.2019.127027"
+ },
+ "gao2026enzoracle": {
+  "doi": "10.64898/2026.06.02.729708"
+ },
+ "hu2026acenet": {
+  "doi": "10.64898/2026.03.11.711222"
+ },
+ "ball2016efficacy": {
+  "doi": "10.4088/JCP.14m09619",
+  "pmid": "27035159"
+ },
+ "ball2014doubleblind": {
+  "doi": "10.1016/j.jad.2014.06.006",
+  "pmid": "24995890"
+ },
+ "oakes2015edivoxetine": {
+  "doi": "10.1185/03007995.2015.1037732",
+  "pmid": "25894953"
+ },
+ "ball2015longterm": {
+  "doi": "10.1097/JCP.0000000000000302",
+  "pmid": "25815754"
+ },
+ "stauffer2017noradrenergic": {
+  "doi": "10.4088/JCP.15m09972",
+  "pmid": "27685842"
+ },
+ "clayton2023zuranolone": {
+  "doi": "10.4088/JCP.22m14445",
+  "pmid": "36811520"
+ },
+ "deligiannidis2021effect": {
+  "doi": "10.1001/jamapsychiatry.2021.1559",
+  "pmid": "34190962",
+  "pmcid": "PMC8246337"
+ },
+ "deligiannidis2023zuranolone": {
+  "doi": "10.1176/appi.ajp.20220785",
+  "pmid": "37491938"
+ },
+ "clayton2023zuranoloneb": {
+  "doi": "10.1176/appi.ajp.20220459",
+  "pmid": "37132201"
+ },
+ "bourin2014lithium": {
+  "doi": "10.1186/s40345-014-0014-9",
+  "pmid": "25505693",
+  "pmcid": "PMC4224669"
+ },
+ "chekroud2017reevaluating": {
+  "doi": "10.1001/jamapsychiatry.2017.0025",
+  "pmid": "28241180",
+  "pmcid": "PMC5863470"
+ },
+ "bondar2020symptom": {
+  "doi": "10.1016/S2215-0366(20)30060-2",
+  "pmid": "32199509"
+ },
+ "uher2012depression": {
+  "doi": "10.1017/S0033291711001905",
+  "pmid": "21929846",
+  "pmcid": "PMC3787526"
+ },
+ "arnow2015depression": {
+  "doi": "10.1176/appi.ajp.2015.14020181",
+  "pmid": "25815419"
+ },
+ "rush2008selecting": {
+  "doi": "10.1001/archpsyc.65.8.870",
+  "pmid": "18678792"
+ },
+ "swann1997depression": {
+  "doi": "10.1001/archpsyc.1997.01830130041008",
+  "pmid": "9006398"
+ },
+ "greil1999comparative": {
+  "doi": "10.1097/00004850-199909000-00002",
+  "pmid": "10529070"
+ },
+ "greil1999lithium": {
+  "doi": "10.1097/00004850-199909000-00003",
+  "pmid": "10529071"
+ },
+ "krause2018antipsychotic": {
+  "doi": "10.1007/s00406-018-0869-3",
+  "pmid": "29368205"
+ },
+ "drysdale2017restingstate": {
+  "doi": "10.1038/nm.4246",
+  "pmid": "27918562",
+  "pmcid": "PMC5624035"
+ },
+ "dinga2019evaluating": {
+  "doi": "10.1016/j.nicl.2019.101796",
+  "pmid": "30935858",
+  "pmcid": "PMC6543446"
+ },
+ "tozzi2024personalized": {
+  "doi": "10.1038/s41591-024-03057-9",
+  "pmid": "38886626",
+  "pmcid": "PMC11271415"
+ },
+ "uher2014inflammatory": {
+  "doi": "10.1176/appi.ajp.2014.14010094",
+  "pmid": "25017001"
+ },
+ "jha2017can": {
+  "doi": "10.1016/j.psyneuen.2017.01.023",
+  "pmid": "28187400",
+  "pmcid": "PMC6080717"
+ },
+ "rolle2020cortical": {
+  "doi": "10.1001/jamapsychiatry.2019.3867",
+  "pmid": "31895437",
+  "pmcid": "PMC6990859"
+ },
+ "demjaha2012dopamine": {
+  "doi": "10.1176/appi.ajp.2012.12010144",
+  "pmid": "23034655"
+ },
+ "clementz2025cognitive": {
+  "doi": "10.1016/j.bionps.2024.100117",
+  "pmid": "40353045",
+  "pmcid": "PMC12061035"
+ },
+ "clementz2024categorical": {
+  "doi": "10.1007/978-3-031-69491-2_23",
+  "pmid": "39562461",
+  "pmcid": "PMC12054367"
+ },
+ "hou2016genetic": {
+  "doi": "10.1016/S0140-6736(16)00143-4",
+  "pmid": "26806518",
+  "pmcid": "PMC4814312"
+ },
+ "maslej2021individual": {
+  "doi": "10.1001/jamapsychiatry.2020.4564",
+  "pmid": "33595620",
+  "pmcid": "PMC7890446"
+ },
+ "winkelbeiner2019evaluation": {
+  "doi": "10.1001/jamapsychiatry.2019.1530",
+  "pmid": "31158853",
+  "pmcid": "PMC6547253"
+ },
+ "chekroud2024illusory": {
+  "doi": "10.1126/science.adg8538",
+  "pmid": "38207039"
+ },
+ "huhn2019comparative": {
+  "doi": "10.1016/S0140-6736(19)31135-3",
+  "pmid": "31303314",
+  "pmcid": "PMC6891890"
+ },
+ "thase1995maois": {
+  "doi": "10.1016/0893-133X(94)00058-8",
+  "pmid": "7612154"
+ },
+ "anderson2000selective": {
+  "doi": "10.1016/s0165-0327(99)00092-0",
+  "pmid": "10760555"
+ },
+ "henkel2006treatment": {
+  "doi": "10.1016/j.psychres.2005.07.012",
+  "pmid": "16321446"
+ },
+ "oliva2024pharmacological": {
+  "doi": "10.1016/S2215-0366(24)00006-3",
+  "pmid": "38360024"
+ },
+ "mccutcheon2023datadriven": {
+  "doi": "10.1016/j.biopsych.2023.04.004",
+  "pmid": "37061079",
+  "pmcid": "PMC10914668"
+ },
+ "mccutcheon2025psychotropic": {
+  "doi": "10.1016/j.biopsych.2024.12.004",
+  "pmid": "39709070",
+  "pmcid": "PMC7617853"
+ },
+ "langeasschenfeldt2025comparative": {
+  "doi": "10.1016/j.euroneuro.2025.07.011",
+  "pmid": "40850230"
+ },
+ "liebowitz1984phenelzine": {
+  "doi": "10.1001/archpsyc.1984.01790180039005",
+  "pmid": "6375621"
+ },
+ "quitkin1988phenelzine": {
+  "doi": "10.1176/ajp.145.3.306",
+  "pmid": "3278631"
+ },
+ "quitkin1990atypical": {
+  "doi": "10.1001/archpsyc.1990.01810220051006",
+  "pmid": "2222132"
+ },
+ "mcgrath1993doubleblind": {
+  "doi": "10.1176/ajp.150.1.118",
+  "pmid": "8417553"
+ },
+ "stewart1993chronic": {
+  "pmid": "8120152"
+ },
+ "uher2011melancholic": {
+  "doi": "10.1016/j.jad.2011.02.014",
+  "pmid": "21411156"
+ },
+ "uher2009differential": {
+  "doi": "10.1192/bjp.bp.108.057554",
+  "pmid": "19252156"
+ },
+ "friedman2012baseline": {
+  "doi": "10.1016/j.euroneuro.2011.07.010",
+  "pmid": "21920711",
+  "pmcid": "PMC3273676"
+ },
+ "papakostas2007relative": {
+  "doi": "10.1097/YIC.0b013e32819f8400",
+  "pmid": "17519646"
+ },
+ "papakostas2008efficacy": {
+  "doi": "10.4088/jcp.v69n0812",
+  "pmid": "18605812"
+ },
+ "papakostas2008efficacyb": {
+  "doi": "10.1016/j.jpsychires.2007.05.012",
+  "pmid": "17631898"
+ },
+ "dunlop2018differential": {
+  "doi": "10.1016/j.jad.2017.12.035",
+  "pmid": "29306690",
+  "pmcid": "PMC5807140"
+ },
+ "dunlop2012predictors": {
+  "doi": "10.1186/1745-6215-13-106",
+  "pmid": "22776534",
+  "pmcid": "PMC3539869"
+ },
+ "collins2022affective": {
+  "doi": "10.1016/j.jad.2021.12.046",
+  "pmid": "34952119"
+ },
+ "beckett2026symptoms": {
+  "doi": "10.1016/j.jad.2025.120731",
+  "pmid": "41274420"
+ },
+ "he2026machine": {
+  "doi": "10.2196/89352",
+  "pmid": "42126586",
+  "pmcid": "PMC13170422"
+ },
+ "jha2017interleukin": {
+  "doi": "10.1016/j.bbi.2017.07.005",
+  "pmid": "28698115",
+  "pmcid": "PMC5699207"
+ },
+ "arns2016eeg": {
+  "doi": "10.1016/j.clinph.2015.05.032",
+  "pmid": "26189209"
+ },
+ "williams2015amygdala": {
+  "doi": "10.1038/npp.2015.89",
+  "pmid": "25824424",
+  "pmcid": "PMC4538354"
+ },
+ "cooper2019cerebral": {
+  "doi": "10.1016/j.eclinm.2019.04.007",
+  "pmid": "31193824",
+  "pmcid": "PMC6543260"
+ },
+ "webb2019personalized": {
+  "doi": "10.1017/S0033291718001708",
+  "pmid": "29962359",
+  "pmcid": "PMC6314923"
+ },
+ "drysdale2017erratum": {
+  "doi": "10.1038/nm0217-264d",
+  "pmid": "28170383",
+  "pmcid": "PMC5639473"
+ },
+ "wu2020electroencephalographic": {
+  "doi": "10.1038/s41587-019-0397-3",
+  "pmid": "32042166",
+  "pmcid": "PMC7145761"
+ },
+ "jakubovski2015prognostic": {
+  "doi": "10.4088/JCP.14m09320",
+  "pmid": "26581028"
+ },
+ "levine2012treatment": {
+  "doi": "10.1016/j.schres.2012.01.014",
+  "pmid": "22316567"
+ },
+ "naber2009catie": {
+  "doi": "10.2165/00023210-200923080-00002",
+  "pmid": "19594194"
+ },
+ "weiden2007discontinuing": {
+  "pmid": "17286523"
+ },
+ "cipriani2018comparative": {
+  "doi": "10.1016/S0140-6736(17)32802-7",
+  "pmid": "29477251",
+  "pmcid": "PMC5889788"
+ },
+ "peters2021lamotrigine": {
+  "doi": "10.1002/brb3.2222",
+  "pmid": "34124858",
+  "pmcid": "PMC8413740"
+ },
+ "thase2026efficacy": {
+  "doi": "10.2147/NDT.S594893",
+  "pmid": "42344568",
+  "pmcid": "PMC13289650"
+ },
+ "cazorla2013asenapine": {
+  "doi": "10.2147/NDT.S38390",
+  "pmid": "23569381",
+  "pmcid": "PMC3616130"
+ },
+ "mcintyre2009threeweek": {
+  "doi": "10.1111/j.1399-5618.2009.00748.x",
+  "pmid": "19839993"
+ },
+ "durgam2025lumateperone": {
+  "doi": "10.4088/JCP.25m15848",
+  "pmid": "40875502"
+ }
+}

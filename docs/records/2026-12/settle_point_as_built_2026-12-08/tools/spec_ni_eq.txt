@@ -1,0 +1,50 @@
+docs/nonlinearity_inventory.md|23|23|competition is saturable and so cannot be a relation inside a linear propagation
+docs/nonlinearity_inventory.md|24|24|A pure PAM does nothing without its orthosteric ligand
+docs/nonlinearity_inventory.md|25|25|not told apart
+docs/nonlinearity_inventory.md|26|26|a product of two states
+docs/nonlinearity_inventory.md|27|27|5
+docs/nonlinearity_inventory.md|29|29|7
+docs/nonlinearity_inventory.md|30|30|clock
+docs/nonlinearity_inventory.md|31|31|9
+docs/nonlinearity_inventory.md|32|32|10
+docs/nonlinearity_inventory.md|46|49|contraction
+docs/nonlinearity_inventory.md|53|55|bottleneck
+docs/nonlinearity_inventory.md|60|60|carries nowhere
+docs/exploration_queue.md|200|202|a saturation or a product of states
+docs/exploration_queue.md|266|271|a first-order (linear) response cannot show it
+docs/exploration_queue.md|245|246|drop
+docs/exploration_queue.md|206|208|collapse
+docs/exploration_queue.md|239|240|34
+docs/exploration_queue.md|241|241|v5 has no symptom nodes
+docs/exploration_queue.md|387|389|2 h
+docs/exploration_queue.md|398|398|a conserved total has a relaxation rate of exactly zero
+docs/exploration_queue.md|399|400|being able to raise tetrahydrobiopterin and quinonoid dihydrobiopterin together, which conservation forbids
+docs/exploration_queue.md|402|402|needs no literature sourcing
+docs/exploration_queue.md|414|416|42.9
+docs/exploration_queue.md|419|419|signalling, transcription and binding get none
+docs/exploration_queue.md|424|424|no decision id yet
+docs/exploration_queue.md|428|428|Parked
+docs/exploration_queue.md|449|450|atom
+docs/exploration_queue.md|453|456|breaks the max-norm contraction
+docs/exploration_queue.md|453|456|non-isolated roots and a zero eigenvalue
+docs/exploration_queue.md|454|454|so it does need sourcing
+docs/exploration_queue.md|765|765|Parked
+docs/exploration_queue.md|779|780|DRD2
+docs/exploration_queue.md|801|802|SIDER and OnSIDES carry little
+docs/exploration_queue.md|809|810|clearance
+docs/exploration_queue.md|1157|1157|Not started
+docs/exploration_queue.md|1177|1178|the energy sensors
+docs/exploration_queue.md|1177|1178|receive nothing from the state they sense
+docs/exploration_queue.md|1182|1182|stops at the ATP node
+docs/exploration_queue.md|1219|1221|complete knockout
+docs/exploration_queue.md|1266|1266|Not started
+docs/exploration_queue.md|1405|1406|unknown
+docs/exploration_queue.md|1409|1410|spatial and suprathreshold
+docs/exploration_queue.md|1415|1415|Not started
+docs/exploration_queue.md|1429|1431|a pharmacogenomic biomarker
+docs/exploration_queue.md|1471|1471|Not started
+docs/exploration_queue.md|1500|1501|couples two perturbations
+docs/exploration_queue.md|1507|1507|Not started
+docs/exploration_queue.md|1625|1627|0.1
+docs/exploration_queue.md|1627|1628|beta blockers
+docs/exploration_queue.md|1665|1665|stopped by an automated check

@@ -1,0 +1,30 @@
+== 9.167 v3
+  9.167 E1a: old fragment occurs 1 time(s)
+  9.167 E1b: old fragment occurs 1 time(s)
+  9.167 E2: old fragment occurs 1 time(s)
+  9.167 E2b: old fragment occurs 1 time(s)
+  9.167 E4: old fragment occurs 1 time(s)
+  9.167 E5: old fragment occurs 1 time(s)
+  9.167 E6: old fragment occurs 1 time(s)
+  9.167 E7: old fragment occurs 1 time(s)
+  9.167 E8: old fragment occurs 1 time(s)
+  9.167 E9: old fragment occurs 1 time(s)
+  9.167 E10: old fragment occurs 1 time(s)
+  9.167 E12: old fragment occurs 1 time(s)
+  9.167 E13: old fragment occurs 1 time(s)
+  9.167 E14: old fragment occurs 1 time(s)
+  9.167 E15: old fragment occurs 1 time(s)
+  9.167 applied: length 7291 (ok), markers 18 (paired), cells 3 (ok), the word: absent
+== 9.168
+  9.168 F1a: old fragment occurs 1 time(s)
+  9.168 F1b: old fragment occurs 1 time(s)
+  9.168 F2: old fragment occurs 1 time(s)
+  9.168 F3: old fragment occurs 1 time(s)
+  9.168 F4: old fragment occurs 1 time(s)
+  9.168 F5: old fragment occurs 1 time(s)
+  9.168 F6: old fragment occurs 1 time(s)
+  9.168 F7: old fragment occurs 1 time(s)
+  9.168 applied: length 4726 (ok), markers 12 (paired), cells 3 (ok), the word: absent
+== 9.81 pointer
+  pointer old fragment occurs 1 time(s) in the draft pointer
+  9.81 with the longer pointer: length 18869 (ok), markers 68 (paired), cells 3 (ok), the word: ['Drug']

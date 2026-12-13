@@ -1,0 +1,2 @@
+EDITS = [("5. **Huhn 2019's licence is verified, by three routes: CC BY 4.0.**",
+ "5. **Huhn 2019's licence is verified, by three routes: CC BY 4.0.** **[corrected 8 December 2026, after the independent\n   check of the G3 record]** By two independent routes (the article XML; Crossref's field for the version of record);\n   the third, the PubMed statement, sits beside a licence field that reads \"All rights reserved\" (section 7).")]

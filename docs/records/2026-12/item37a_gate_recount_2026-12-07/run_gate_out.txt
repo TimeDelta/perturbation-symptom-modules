@@ -1,0 +1,22 @@
+module file: /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/gate_recount_tools/code37b/mechanistic_pathway_learning/graph/build_physiology_graph.py
+BRAIN_EXPRESSION_MINIMUM_TPM 1.0 HPA default column TPM
+GTEx-only set size 20706 ; seven genes in it: []
+  pre-37b (GTEx only) RCT_975449: catalysts in set [] -> would be removed if gated
+  pre-37b (GTEx only) RCT_1299338: catalysts in set [] -> would be removed if gated
+  pre-37b (GTEx only) RCT_1299359: catalysts in set [] -> would be removed if gated
+  pre-37b (GTEx only) RCT_9701055: catalysts in set [] -> would be removed if gated
+column TPM: set size 23539; HPA max {'GABRR1': [0.6], 'GABRR2': [1.8], 'GABRR3': [0.5], 'KCNK16': [0.3], 'KCNK17': [1.2], 'KCNK18': [1.2], 'TRPA1': [2.2]}; seven genes in set: ['GABRR2', 'KCNK17', 'KCNK18', 'TRPA1']
+  RCT_975449: catalysts in set ['GABRR2'] -> kept
+  RCT_1299338: catalysts in set ['KCNK18'] -> kept
+  RCT_1299359: catalysts in set ['KCNK17'] -> kept
+  RCT_9701055: catalysts in set ['TRPA1'] -> kept
+column pTPM: set size 23943; HPA max {'GABRR1': [1.0], 'GABRR2': [3.0], 'GABRR3': [0.9], 'KCNK16': [0.5], 'KCNK17': [1.7], 'KCNK18': [1.7], 'TRPA1': [3.2]}; seven genes in set: ['GABRR1', 'GABRR2', 'KCNK17', 'KCNK18', 'TRPA1']
+  RCT_975449: catalysts in set ['GABRR1', 'GABRR2'] -> kept
+  RCT_1299338: catalysts in set ['KCNK18'] -> kept
+  RCT_1299359: catalysts in set ['KCNK17'] -> kept
+  RCT_9701055: catalysts in set ['TRPA1'] -> kept
+column nTPM: set size 23703; HPA max {'GABRR1': [0.8], 'GABRR2': [2.1], 'GABRR3': [0.6], 'KCNK16': [0.3], 'KCNK17': [1.3], 'KCNK18': [1.6], 'TRPA1': [2.5]}; seven genes in set: ['GABRR2', 'KCNK17', 'KCNK18', 'TRPA1']
+  RCT_975449: catalysts in set ['GABRR2'] -> kept
+  RCT_1299338: catalysts in set ['KCNK18'] -> kept
+  RCT_1299359: catalysts in set ['KCNK17'] -> kept
+  RCT_9701055: catalysts in set ['TRPA1'] -> kept

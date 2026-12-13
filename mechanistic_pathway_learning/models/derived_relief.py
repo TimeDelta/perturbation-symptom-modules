@@ -1,5 +1,5 @@
-"""Relief derived from a model trained on `induces` alone: route (b) of decision 9.131, ruled by the owner on 5 December
-2026 ("derived, no relief labels trained").
+"""Relief derived from a model trained on `induces` alone: route (b) of decision 9.131, derived with no relief label
+trained, which the owner chose on 5 December 2026 ("3 b", recorded in decision 9.162).
 
 The rule as ruled: a compound relieves a symptom construct when its predicted effect opposes the modules that induce
 that construct. Nothing here is trained and no `relieves` label is read; the noisy-OR head's `relieves` link matrix

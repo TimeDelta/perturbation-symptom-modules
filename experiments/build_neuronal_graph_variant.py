@@ -7,10 +7,24 @@ Inputs: the Reactome exports of the release experiments/fetch_reactome_pathways.
 data/raw/reactome/current (the latest release until the lockbox is drawn, decision 9.111), UniProt for
 accession -> gene symbol, ChEBI for the ChEBI -> Human-GEM bridge of the laboratory labels (after the merges of
 REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM, amendment item 37o, ruling Q4), Human-GEM's SBML for ion charges and transport
-stoichiometry, GTEx median TPM for the brain-expressed catalysts, and the curated tables
-docs/curated_presynaptic_receptors.csv, docs/curated_oxidant_targets.csv and docs/curated_oxidant_sources.csv. The
-organelle channel reactions of decision 9.75 rest on UniProt's catalytic activities, pinned by
-experiments/fetch_organelle_channel_annotations.py and checked by tests/test_organelle_channel_annotations.py.
+stoichiometry, GTEx median TPM and the Human Protein Atlas regional bulk for the brain-expressed catalysts (amendment
+item 37b's region rule, build_physiology_graph.brain_expressed_symbols; GTEx alone until 12 December 2026), and the
+curated tables docs/curated_presynaptic_receptors.csv, docs/curated_oxidant_targets.csv and
+docs/curated_oxidant_sources.csv. The organelle channel reactions of decision 9.75 rest on UniProt's catalytic
+activities, pinned by experiments/fetch_organelle_channel_annotations.py and checked by
+tests/test_organelle_channel_annotations.py.
+
+This is the last build stage that adds gene nodes (the gene and protein split after it adds protein nodes, the drug
+entry variant drug and allele nodes), so once every layer is added it attaches the expression values again to the
+finished table (build_physiology_graph.attach_expression_values, from the same inputs and with the same defaults as the
+base build, the cell-class inputs included). Every reaction of that table then takes its brain expression value and flag
+from the catalysis edges the table holds (decision 9.169), a reaction this stage adds among them and MAR08613, whose one
+catalyst is the curated GENE:MMACHC edge, while an edge HUMAN_GEM_CATALYSIS_REMOVED removes no longer counts. It refuses
+to write a table on which a gene node whose symbol is in an expression table carries no value
+(build_physiology_graph.gene_nodes_missing_expression). Amendment item 37b: until 12 December 2026 the values were
+attached by the base build only, so the gene nodes the manganese variant and this stage added carried none. A base graph
+that carries no expression columns (the slice lineage, copied from data/releases/v0.4) is written without them, as
+before.
 
 Usage:
   python experiments/build_neuronal_graph_variant.py --base-graph-dir data/processed/graph_manganese --output-dir data/processed/graph_neuronal
@@ -30,8 +44,25 @@ from mechanistic_pathway_learning.evidence.laboratory_abnormality_labels import 
     map_definition_to_metabolites,
     read_chebi_relations,
 )
-from mechanistic_pathway_learning.graph.build_physiology_graph import load_brain_expression
+from mechanistic_pathway_learning.graph.build_physiology_graph import (
+    BRAIN_EXPRESSION_MINIMUM_TPM,
+    DEFAULT_CELL_CLASS_EXPRESSION_PATH,
+    DEFAULT_GEO_PINEAL_DIRECTORY,
+    DEFAULT_GTEX_MEDIAN_TPM_PATH,
+    DEFAULT_HPA_BRAIN_REGION_PATH,
+    DEFAULT_SILETTI_AGGREGATE_PATH,
+    DEFAULT_SILETTI_SPLATTER_PATH,
+    DETECTION_THRESHOLD_NCPM,
+    HPA_BRAIN_REGION_THRESHOLD_COLUMN,
+    HPA_BRAIN_REGION_VALUE_COLUMNS,
+    ExpressionTables,
+    attach_expression_values,
+    brain_expressed_symbols,
+    gene_nodes_missing_expression,
+    load_expression_tables,
+)
 from mechanistic_pathway_learning.graph.human_gem_corrections import read_human_gem_metabolites, read_human_gem_sbml_text
+from mechanistic_pathway_learning.graph.siletti_cluster_classes import DEFAULT_HPA_BRAIN_CLUSTER_PATH
 from mechanistic_pathway_learning.graph.neurotransmission_regulation import add_release_regulation
 from mechanistic_pathway_learning.graph.node_descriptors import metabolite_charges_from_sbml
 from mechanistic_pathway_learning.graph.brenda_enzyme_regulation import (
@@ -55,6 +86,8 @@ from mechanistic_pathway_learning.graph.reactome_import import (
     DEFAULT_MEMBRANE_POTENTIAL_BUILD,
     MEMBRANE_POTENTIAL_BUILDS,
     CuratedReaction,
+    PopulationNode,
+    ReactionSplit,
     import_reactome_layer,
     reactome_export_paths,
     read_human_gem_participants,
@@ -135,18 +168,30 @@ HUMAN_GEM_CATALYSIS_REMOVED = {
 #   13 November 2026 found them in on the Reactome v98 export R-HSA-112316.sbml, the muscle composition being read in
 #   UniProt P11230 and in the Concise Guide 2023/24 (PMC11339754), whose "(alpha1)2beta1deltaepsilon" is transliterated
 #   here; CHRNB1 is a member of no entity (docs/item37_rulings_draft_2026-11-13.md, appendix).
-# - 37a (v): TRPC4AP, "a scaffold rather than a pore subunit", leaves the TRP set (the owner, on the proposal that
-#   removed it: "that makes way more sense for c. confirm c split."), and TRPV5 and TRPV6 stay out of it "until a
-#   pass shows one of them on a central cell class" (the owner, 20 November 2026: "Yea"; the draft, section 5). The
-#   repository records these rulings and their grounds but not the sources read for them, so these three rows rest
-#   on the rulings and are owed to a Fable check.
+# - 37a (v): TRPC4AP, "a scaffold rather than a pore subunit", leaves the TRP set (the owner, 13 November 2026, on the
+#   proposal that removed it: "that makes way more sense for c. confirm c split."), and TRPV5 and TRPV6 stay out of it
+#   "until a pass shows one of them on a central cell class" (the owner, 20 November 2026: "Yea"; the draft, section 5).
+#   A Fable pass of 27 November 2026 read sources for these rows and an independent Fable check of 28 November 2026
+#   checked it (docs/records/2026-11/item37a_pass_check_2026-11-28.md; the pass's quotations are in its values table
+#   under data/raw/, which git does not track). TRPC4AP's removal was ruled on 13 November 2026; the pass of 27 November
+#   then read UniProt Q8TEL6 for its row, whose value in the values table is that TRPC4AP is not a pore subunit but an
+#   E3 ubiquitin ligase component, and the check of 28 November found the row's quotation of that entry in the saved
+#   copy and the row holding (section 3, row 13). For TRPV5 and TRPV6 the two found rodent evidence, and it splits
+#   (sections 1, 5 and 8): TRPV5 has one laboratory for it in brain (Kumar et al. 2017 in rat and 2018 in mouse) and one
+#   that did not detect it in mouse olfactory bulb (Dong et al. 2012); TRPV6 has two laboratories in mouse hippocampus
+#   (Kumar et al. 2017, Jeong et al. 2024), neither with a recorded current, and Dong et al. 2012 found its mRNA in bulb
+#   tissue but in none of three identified bulb neuron types; neither has human tissue. Whether that meets 37a (v) is
+#   the owner's question (section 8, question 3), so both stay out as ruled. Until 6 December 2026 this comment said the
+#   three rows rested on the rulings alone and were owed to a Fable check.
 # The importer raises when the release it reads does not give an entity a member named here, so a release that
 # renumbers or regroups these entities stops the build instead of leaving a subunit in place, and every gene keeps
 # its gene node and its other edges. The table is applied under every --membrane-potential build, so these removals
-# change the member_of edges of the registered computed_from_the_pools build as well as of pores_and_clamped_pools.
-# Owed and not here: the seven anoctamins RCT_2684901 loses under 37a (v), ANO3, ANO4, ANO5, ANO7, ANO8, ANO9 and
-# ANO10, whose catalyst entity id needs a Reactome export this commit did not read; and the six Kir2, Kir4 and Kir5
-# genes that leave Reactome's GIRK entity, which the repository does not yet name.
+# change the member_of edges of the computed_from_the_pools build as well as of pores_and_clamped_pools.
+# The seven anoctamins RCT_2684901 loses under 37a (v) are not here: since 12 December 2026 they are
+# REACTOME_REACTION_CATALYSTS_REMOVED below, keyed by the reaction because the repository records no id for its
+# catalyst entity, and applied under pores_and_clamped_pools alone. Owed and not anywhere: the six Kir2, Kir4 and Kir5
+# genes that leave Reactome's GIRK entity, which the repository names neither by gene nor by entity or reaction id,
+# and which no Reactome export on the machine of 4 December 2026 could supply.
 NEURONAL_ENTITIES_HOLDING_A_MUSCLE_NICOTINIC_SUBUNIT = {
     "CHRNA1": ("RCTE_629600", "RCTE_629592", "RCTE_629586", "RCTE_629581"),
     **{gene: ("RCTE_629590", "RCTE_629576") for gene in ("CHRND", "CHRNE", "CHRNG")},
@@ -158,12 +203,156 @@ REACTOME_ENTITY_MEMBERS_REMOVED = {
                        "(amendment item 37a (iii)); the entity read on the Reactome v98 export and the muscle composition in UniProt P11230 and the "
                        "Concise Guide 2023/24, PMC11339754 (docs/item37_rulings_draft_2026-11-13.md, appendix)"
        for gene, entities in NEURONAL_ENTITIES_HOLDING_A_MUSCLE_NICOTINIC_SUBUNIT.items() for entity in entities},
-    ("TRPC4AP", "RCTE_3295582"): "a scaffold rather than a pore subunit (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, "
-                                 "section 5, which records the ruling and no source read for it)",
-    **{(gene, "RCTE_3295582"): "no pass has shown it on a central cell class, and it stays out until one does (amendment item 37a (v); "
-                               "docs/item37_rulings_draft_2026-11-13.md, section 5, which records the ruling and no source read for it)"
-       for gene in ("TRPV5", "TRPV6")},
+    ("TRPC4AP", "RCTE_3295582"): "a scaffold rather than a pore subunit (amendment item 37a (v), ruled on 13 November 2026; the ruling in "
+                                 "docs/item37_rulings_draft_2026-11-13.md, section 5). The Fable pass of 27 November 2026 read UniProt "
+                                 "Q8TEL6 for its row, whose value is that TRPC4AP is not a pore subunit but an E3 ubiquitin ligase "
+                                 "component, and its independent Fable check of 28 November 2026 found the row holding "
+                                 "(docs/records/2026-11/item37a_pass_check_2026-11-28.md, section 3, row 13)",
+    ("TRPV5", "RCTE_3295582"): "out until a pass shows it on a central cell class (amendment item 37a (v); the ruling in "
+                               "docs/item37_rulings_draft_2026-11-13.md, section 5). The Fable pass of 27 November 2026 and its "
+                               "independent Fable check of 28 November 2026 found rodent evidence that splits: one laboratory for it in "
+                               "rat and mouse brain, one not detecting it in mouse olfactory bulb, no recorded current and no human "
+                               "tissue. Whether that meets 37a (v) is the owner's question, so it stays out as ruled "
+                               "(docs/records/2026-11/item37a_pass_check_2026-11-28.md, sections 1, 5 and 8)",
+    ("TRPV6", "RCTE_3295582"): "out until a pass shows it on a central cell class (amendment item 37a (v); the ruling in "
+                               "docs/item37_rulings_draft_2026-11-13.md, section 5). The Fable pass of 27 November 2026 and its "
+                               "independent Fable check of 28 November 2026 found rodent evidence: two laboratories in mouse hippocampus, "
+                               "neither with a recorded current, one finding its mRNA in mouse olfactory bulb tissue but in none of three "
+                               "identified bulb neuron types, and no human tissue. Whether that meets 37a (v) is the owner's question, so "
+                               "it stays out as ruled (docs/records/2026-11/item37a_pass_check_2026-11-28.md, sections 1, 5 and 8)",
 }
+
+# The structural parts of amendment item 37a that the repository records enough to build, coded on 4 December 2026
+# on a branch and on main since 12 December 2026, and read by mechanistic_pathway_learning/graph/reactome_import.py
+# under --membrane-potential pores_and_clamped_pools
+# alone (the other three builds ignore them, so their graphs are reproduced unchanged). Engineering only: each row
+# carries the ruling and the record it rests on, and no source was read for it.
+#
+# 37a (v): RCT_2684901 "keeps ANO1, ANO2 and ANO6 as three populations and loses ANO3, ANO4, ANO5, ANO7, ANO8, ANO9 and
+# ANO10, those genes staying in the graph" (the owner: "use corrected 8b"). The grounds are the corrected 8b of
+# docs/item37_rulings_draft_2026-11-13.md, section 8. The importer resolves each row to the catalyst entity of
+# RCT_2684901 that holds the gene, and stops the build if that entity takes part in any other reaction, since a
+# binding reaction forming it would keep the gene on the route into it; that could not be checked here, the Reactome
+# export not being on the machine of 4 December 2026. ANO1, ANO2 and ANO6 as three populations (a split of a Reactome
+# reaction, which is not built) is not here; the check of 28 November 2026 also asks whether they are two
+# (docs/drafts/item37_pass_checks_for_the_owner_2026-11-28.md, 37a).
+ANOCTAMINS_THAT_ARE_NOT_THIS_PORE = {
+    "ANO3": "not a chloride channel, by TCDB and UniProt",
+    "ANO4": "TCDB calls it a cation channel as well as a scramblase, so it does not carry the chloride this reaction moves",
+    "ANO5": "TCDB calls it an intracellular calcium-activated chloride channel, not this plasma-membrane pore (its disagreement with UniProt recorded there)",
+    "ANO7": "a scramblase, by TCDB and UniProt",
+    "ANO8": "not a chloride channel, by TCDB and UniProt",
+    "ANO9": "neither source supports a function, and it is below the expression threshold",
+    "ANO10": "not a chloride channel, by TCDB and UniProt",
+}
+REACTOME_REACTION_CATALYSTS_REMOVED = {
+    (gene, "RCT_2684901"): f"{grounds} (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 8, corrected 8b)"
+    for gene, grounds in ANOCTAMINS_THAT_ARE_NOT_THIS_PORE.items()
+}
+# 37a (vi): "A pore catalyst is classed by what TCDB's entry text and UniProt say it does, not by its TC class
+# number"; and (v): "SLC26A8 being kept as a carrier and excluded from the pore test (the owner: "SLC26A8
+# accepted.")". SLC26A2 is the second carrier the functional-description screen found on MAR06534
+# (docs/item37_rulings_draft_2026-11-13.md, section 8). Both rest on UniProt and TCDB's entry text, which the check of
+# 28 November 2026 found to agree (docs/records/2026-11/item37a_pass_check_2026-11-28.md, rows 98, 99, new12 and
+# new13, and its table of second sources).
+PORE_TEST_CARRIERS = {
+    "SLC26A8": "a brain-expressed carrier, an anion exchanger by UniProt Q96RN1 and TCDB 2.A.53.2.14 (amendment item 37a (v) and (vi); "
+               "docs/records/2026-11/item37a_pass_check_2026-11-28.md, rows 98 and new12)",
+    "SLC26A2": "a carrier, an anion exchanger by UniProt P50443 and TCDB 2.A.53.2.1 (amendment item 37a (vi); "
+               "docs/item37_rulings_draft_2026-11-13.md, section 8; docs/records/2026-11/item37a_pass_check_2026-11-28.md, rows 99 and new13)",
+}
+# 37a (ii) and (v): the reactions split into one node per population, each node taking the catalysts that assemble it.
+# Only reactions their genes catalyse directly are split (graph/reactome_import.ReactionSplit says why the Reactome ones
+# are not); the importer stops the build when a row's catalysts are not exactly the reaction's. WEIGHTS WAIT ON [P 1].
+# Each population node takes one unit of its class or ion, the per-node rule of the build, so these splits add a unit at
+# VM_c for Nax (MAR_NAX_SODIUM takes the sodium-only unit beside MAR_SODIUM_LEAK's one NALCN-class unit) and for K_ATP
+# (MAR05433's one becomes two), and none for MAR06534 (its carrier node takes none). What the branch that built these
+# splits had before it landed on main on 12 December 2026, as history: from 4 to 8 December 2026 Nax took the NALCN
+# class by its row, its unit a second NALCN-class unit beside MAR_SODIUM_LEAK's; from 8 December 2026 until the reversal
+# the same day Nax took no conductance edge and added no unit (option (c)). 37a (iv) and (vii) give one weight per
+# population over the reactions that are the same pore, by the curated same-pore table, which is [P 1] and not filled:
+# the K_ATP populations on Reactome's two K_ATP reactions and NALCN on Reactome's RCT_2730664 are not merged with these
+# nodes.
+#
+# Nax takes the sodium-only unit: amendment item 37a of docs/preregistration.md, "Amended 8 December 2026, later" (Nax
+# takes the sodium-only conductance unit, option (b); the owner, 8 December 2026, reversing the answer of the same day:
+# "that's insane. can't have a sodium channel with no membrane potential conductance", and "Option (b) now", answering
+# No. 69 of docs/records/2026-12/owner_question_sheet_2026-12-08.md), on the record
+# docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, section 7.3. Option (b) treats Nax as the build treats its
+# other gated pores: every single-ion pore takes its ion's leak conductance whatever gates it (graph/membrane_potential.
+# single_ion_pore_conductance_microsiemens_per_square_centimetre), and the Nav, NMDA and nicotinic classes carry edges
+# although those pores are closed at rest. Read by that convention, in the record's words, "Nax would be a sodium pore
+# gated by extracellular sodium (and, in the Noda laboratory's line, by endothelin-3), carrying the sodium-only
+# unit". The row states no class, so, SCN7A passing the ion-matched test of decision 9.129 (2) by its GO annotation,
+# the build's rule gives the node the unit of a pore permeable to Na+ alone (graph/membrane_potential.
+# conductance_edge_for_a_pore("Na+", None)). Should SCN7A leave GO's pore set or its sodium set, the node would take
+# no conductance edge, the outcome the reversal withdrew, so the importer then stops the build rather than return it
+# (graph/reactome_import.import_reactome_layer refuses a flagged population node left without its edge). The flag its
+# edge carries (NAX_CONDUCTANCE_FLAG, by PopulationNode.conductance_flag) gives the three flags of the amendment, in its
+# words where it has them: the sodium-only form is a choice and not a measurement, since no source read gives the
+# potassium permeability of a wild-type channel and the mutant's non-selectivity stands against a sodium-only reading;
+# the weight is the counted unit of 37a (vii), waiting on [P 1]; and nothing in the graph gates the edge, its gate
+# taking no gating edge to the node: SCN7A matches no pattern of graph/reactome_import.voltage_gating_sign, no gating
+# edge carries extracellular sodium or endothelin-3 to it, and the extracellular pools take weight 0 at VM_c
+# (graph/membrane_potential.clamped_pool_edge_weights). What that branch built from 8 December 2026 until the reversal
+# the same day, as history, never on main: option (c), the owner's first answer to No. 69 ("69 accepted suggestion of
+# option c";
+# amendment item 37a, "Amended 8 December 2026: Nax takes no conductance edge"), under which the node took no
+# conductance edge. The node's display name below is unchanged: whether it is reworded (it says "leak") is No. 176 of
+# the same question sheet, which the owner has not answered.
+NAX_CONDUCTANCE_FLAG = (
+    "a pore permeable to Na+ alone with the sodium-only unit, by the convention under which the build's other gated "
+    "pores closed at rest (the Nav, NMDA and nicotinic classes) carry conductance edges; the sodium-only form is a choice "
+    "and not a measurement, since no source read gives the potassium permeability of a wild-type channel and the "
+    "mutant's non-selectivity stands against a sodium-only reading; the weight is the counted unit of 37a (vii), waiting "
+    "on [P 1]; and nothing in the graph gates the edge, its gate (extracellular sodium, and endothelin-3 in one "
+    "laboratory's line) taking no gating edge to the node (amendment item 37a, \"Amended 8 December 2026, later\", "
+    "option (b) of No. 69 of docs/records/2026-12/owner_question_sheet_2026-12-08.md; "
+    "docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, section 7.3)")
+POPULATION_SPLITS = (
+    ReactionSplit(
+        "MAR_SODIUM_LEAK",
+        (PopulationNode("MAR_SODIUM_LEAK", ("NALCN",), "NALCN keeps the leak reaction"),
+         PopulationNode("MAR_NAX_SODIUM", ("SCN7A",),
+                        "Nax, its own population and a different pore from NALCN; with no class stated it takes the sodium-only "
+                        "unit, its conductance flagged (amendment item 37a, \"Amended 8 December 2026, later\", option (b))",
+                        display_name="sodium leak into the cytosol through Nax (SCN7A)",
+                        conductance_flag=NAX_CONDUCTANCE_FLAG)),
+        "SCN7A (Nax) is split out of MAR_SODIUM_LEAK as its own population, a different pore from NALCN, with its conductance flagged "
+        "(amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, section 11, item 3), and takes the sodium-only unit "
+        "(amendment item 37a, \"Amended 8 December 2026, later\", option (b)); "
+        "one source for Nax's subunit composition (docs/records/2026-11/item37a_pass_check_2026-11-28.md, table of second "
+        "sources), with Noland et al. 2022 a second since 8 December 2026 (docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, "
+        "section 8)"),
+    ReactionSplit(
+        "MAR06534",
+        (PopulationNode("MAR06534", ("SLC26A2", "SLC26A8"),
+                        "the carrier node, keeping Human-GEM's 1 Cl- : 2 HCO3- exchange; both catalysts are carriers by their functional "
+                        "description (PORE_TEST_CARRIERS), so it takes no conductance edge"),
+         PopulationNode("MAR06534_CHLORIDE_PORE", ("SLC26A7", "SLC26A9"),
+                        "the pore node, carrying chloride alone; SLC26A7 and SLC26A9 are channels by UniProt and TCDB's entry text "
+                        "(docs/records/2026-11/item37a_pass_check_2026-11-28.md, rows 93 to 97 and new14, new15). The record reads them "
+                        "as homodimers and not a heteromer (row 97), so this one node holds two populations, whose units wait on [P 1]",
+                        display_name="transport of chloride (extracellular to cytosol) through SLC26A7 and SLC26A9, the pore node of MAR06534",
+                        ions_kept=("Cl-",))),
+        "MAR06534 is split into a pore node carrying chloride alone and a carrier node carrying the 1 Cl- : 2 HCO3- stoichiometry, "
+        "SLC26A8 being kept as a carrier and excluded from the pore test (amendment item 37a (v); docs/item37_rulings_draft_2026-11-13.md, "
+        "sections 8 and 11, item 5)"),
+    ReactionSplit(
+        "MAR05433",
+        (PopulationNode("MAR05433_KIR6_1", ("KCNJ8", "ABCC8", "ABCC9"),
+                        "Kir6.1 (KCNJ8) with the sulfonylurea receptors Human-GEM pairs it with, its own population weighted by class "
+                        "expression, its reason corrected to mostly non-neuronal (the weighting waits on [P 1])",
+                        display_name="potassium efflux through K_ATP channels of Kir6.1 (KCNJ8), a population of MAR05433"),
+         PopulationNode("MAR05433_KIR6_2", ("KCNJ11", "ABCC8", "ABCC9"),
+                        "Kir6.2 (KCNJ11) with the sulfonylurea receptors Human-GEM pairs it with",
+                        display_name="potassium efflux through K_ATP channels of Kir6.2 (KCNJ11), a population of MAR05433")),
+        "K_ATP's three reactions are two populations, Kir6.1 (KCNJ8) and Kir6.2 (KCNJ11) (amendment item 37a (v); "
+        "docs/item37_rulings_draft_2026-11-13.md, section 11, item 1). Human-GEM's rule for MAR05433 is (ABCC8 and KCNJ8) or "
+        "(ABCC9 and KCNJ8) or (ABCC8 and KCNJ11) or (ABCC9 and KCNJ11) (data/raw/Human-GEM/model/Human-GEM.xml; "
+        "docs/records/2026-11/item37a_pass_check_2026-11-28.md, section 2.2), so each population takes its Kir6 subunit and both "
+        "receptors. Reactome's two K_ATP reactions are not split here: a Reactome split is not built, and their ids are not recorded"),
+)
 # The charge guard the owner approved on 14 October 2026 ("good call on prophylactically changing the mapper to
 # ChEBl term Reactome names"). On Human-GEM v2.0.1 it turned out to be the substantive fix rather than a precaution,
 # because NEITHER Human-GEM entity Reactome's chloride could land on was chloride by its own annotation: MAM02144 was
@@ -195,16 +384,22 @@ MANGANESE_CHEBI = "CHEBI:29035"
 # Reactome small molecules merged into the Human-GEM metabolite of the same species, taken before the ChEBI bridge is
 # tried (amendment item 37o, ruling Q4; the owner: "i thought they NEEDED to be merged ... no other valid options
 # exist"). The import gives each the Human-GEM base id and keeps Reactome's compartment letter, so a species has one
-# node per compartment; a compartment Human-GEM does not describe gets a node of the Human-GEM base id there. Hydron is
-# the one the bridge cannot reach: Human-GEM annotates H+ (MAM02039) as CHEBI:24636, proton, where Reactome names
-# CHEBI:15378, hydron. Until 4 December 2026 every build gave hydron a second node in each compartment Reactome names
-# it in, 7 nodes and 90 Reactome edges beside Human-GEM's H+ (measured on Human-GEM v2.0.1, ChEBI 258 and Reactome v98
-# on 4 December 2026, docs/drafts/human_gem_update_2026-12-04.progress.md). 3-methoxytyramine (Reactome's "3MT", one
-# node and 3 edges) and coenzyme A ("CoA-SH", two nodes and 4 edges) had second nodes on v2.0.1 as well, because
-# MAM00821 and MAM01597 carried ChEBI ids absent from ChEBI (ruling Q3); v2.1.1 annotates them CHEBI:192089 and
-# CHEBI:57287 and the bridge reaches both, and their rows keep the merge from resting on upstream's identifiers. Each
-# target is the one Human-GEM base id with its KEGG and BiGG ids in both releases (the comments give them). A target
-# the Human-GEM metabolite table does not hold stops the build (reactome_small_molecule_mapper).
+# node per compartment; a compartment Human-GEM does not describe gets a node of the Human-GEM base id there. Hydron
+# the bridge reaches on neither the v2.1.1 release scripts/fetch_raw_sources.sh pins nor the v2.0.1 release pinned
+# before 13 December 2026: Human-GEM annotates H+ (MAM02039) as CHEBI:24636, proton, where Reactome names CHEBI:15378,
+# hydron. 3-methoxytyramine and coenzyme A it did not reach on v2.0.1, because MAM00821 and MAM01597 carried ChEBI ids
+# absent from ChEBI (ruling Q3); v2.1.1 annotates the two CHEBI:192089 and CHEBI:57287, which the bridge reaches, so
+# these two rows keep the merge from resting on upstream's identifiers. Every build before this merge landed on main on
+# 6 December 2026 gave hydron a second node in each compartment Reactome names it in: 7 nodes and 90 Reactome edges
+# beside Human-GEM's H+, measured on 4 December 2026 on Human-GEM v2.0.1, ChEBI 258 and Reactome v98, when Reactome's
+# "3MT" (one node and 3 edges) and "CoA-SH" (two nodes, c and n, and 4 edges) had second nodes too (the counts are held
+# as history in docs/drafts/v5_proton_merge_37o_2026-12-06.progress.md). Two consequences of the merge, on that
+# measurement: a node Human-GEM does not describe appears, MAM02039v, the vesicle lumen's proton, currency like the
+# other nine proton nodes and carrying 14 of the 90 hydron edges; and coenzyme A's 4 Reactome edges move from
+# CHEBI57287c and CHEBI57287n, which were not currency, onto MAM01597c and MAM01597n, which are (the name list of
+# tag_currency_metabolites holds "coa"), so the coenzyme A of those Reactome reactions receives and no longer sends.
+# Each target is the one Human-GEM base id with its KEGG and BiGG ids in v2.0.1 and in v2.1.1 (the comments give
+# them). A target the Human-GEM metabolite table does not hold stops the build (reactome_small_molecule_mapper).
 REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM = {
     "CHEBI:15378": "MAM02039",  # hydron -> H+ (KEGG C00080, BiGG h)
     "CHEBI:1582": "MAM00821",  # 3-methoxytyramine (KEGG C05587, BiGG 3moxtyr)
@@ -269,7 +464,11 @@ CURATED_REACTIONS = [
     # channels carry the sodium current that generates the action potential (Catterall et al. 2020, PMID 33199904) and
     # open on depolarisation; the HCN channels carry I_h, open on hyperpolarisation and set the resting potential and
     # rhythmic firing (Biel et al. 2009, PMID 19584315), so their entry of sodium is depolarising while their gating is
-    # not; NALCN and the atypical SCN7A are a leak; the ENaC subunits are epithelial and not voltage-gated. HCN conducts
+    # not; NALCN is a leak, and the atypical SCN7A (Nax) was filed with it as one; the ENaC subunits are epithelial and not
+    # voltage-gated. The sources read on 8 December 2026 show no Nax current at resting extracellular sodium, so Nax is
+    # not shown to be a leak open at rest; under pores_and_clamped_pools its population takes the sodium-only unit all
+    # the same, by the convention under which the build's other gated pores closed at rest carry conductance edges, with
+    # its edge flagged (NAX_CONDUCTANCE_FLAG), and MAR_SODIUM_LEAK's row is left as it is for the other builds. HCN conducts
     # potassium as well as sodium, which this reaction leaves out. TPCN1 and TPCN2 are lysosomal and keep Reactome's
     # lysosomal calcium reaction instead of a plasma-membrane sodium one
     # Products are the neuronal pool nodes, so these currents reach the pools as Reactome's ion species do.
@@ -314,6 +513,10 @@ CURATED_REACTIONS = [
     CuratedReaction("MAR_HCN_CURRENT", "mixed sodium and potassium current through HCN channels", ("MAM02519e", "NEURON_MAM02200c"),
                     ("NEURON_MAM02519c", "NEURON_MAM02200e"), ("HCN1", "HCN2", "HCN3", "HCN4"),
                     "hyperpolarisation-activated cation channel, I_h (PMID 19584315)", membrane_potential_sign=1.0),
+    # Under --membrane-potential pores_and_clamped_pools this reaction is split by POPULATION_SPLITS (amendment item
+    # 37a (v)): NALCN keeps it and SCN7A (Nax) catalyses MAR_NAX_SODIUM, which takes the sodium-only unit, flagged
+    # (amendment item 37a, "Amended 8 December 2026, later", option (b));
+    # the other builds keep it whole.
     CuratedReaction("MAR_SODIUM_LEAK", "sodium leak into the cytosol", ("MAM02519e",), ("NEURON_MAM02519c",), ("NALCN", "SCN7A"),
                     "sodium leak channel, not voltage-gated (PMID 33199904)"),
     CuratedReaction("MAR_ENAC_SODIUM", "sodium entry through epithelial sodium channels", ("MAM02519e",), ("NEURON_MAM02519c",),
@@ -398,6 +601,41 @@ def reactome_small_molecule_mapper(names, neighbours, children, metabolites_by_c
     return map_chebi_to_human_gem
 
 
+def attach_expression_after_the_last_gene_node(nodes: pd.DataFrame, edges: pd.DataFrame, tables: ExpressionTables, base_is_annotated: bool,
+                                               minimum_tpm: float, detection_threshold_ncpm: float) -> tuple[pd.DataFrame, dict | str]:
+    """(the nodes with every expression column attached, a record of what that did) for the finished table of this
+    variant (amendment item 37b; module docstring).
+
+    The gene nodes a later stage added are those whose brain_expression_known is missing: the manganese variant and this
+    stage build a new row from a blank one. The record counts them and what they now carry, and counts the gene nodes
+    the base build had annotated whose brain_expressed changes here, which is 0 when the base graph was built on the
+    same tables and rule (a base graph built before item 37b's region rule changes on the genes the rule adds). It
+    raises rather than write a table on which a gene node whose symbol is in an expression table carries no value.
+    A base graph with no expression columns is returned as it is, with a record that says so."""
+    if not base_is_annotated:
+        return nodes, "not attached: the base graph carries no expression columns (the slice lineage), so this variant carries none either"
+    is_gene = (nodes.node_type == "gene").to_numpy()
+    added_later = is_gene & nodes["brain_expression_known"].isna().to_numpy()
+    flag_before = nodes["brain_expressed"].where(nodes["brain_expressed"].notna(), False).astype(bool).to_numpy()
+    annotated = attach_expression_values(nodes, edges, tables, minimum_tpm, detection_threshold_ncpm)
+    missing = gene_nodes_missing_expression(annotated, tables)
+    if any(missing.values()):
+        raise RuntimeError(f"gene nodes in an expression table carry no value after the expression values were attached: "
+                           f"{ {column: genes[:20] for column, genes in missing.items() if genes} }")
+    flag_after = annotated["brain_expressed"].astype(bool).to_numpy()
+    later = annotated[added_later]
+    return annotated, {
+        "attached_after_the_last_stage_that_adds_gene_nodes": True,
+        "gene_nodes": int(is_gene.sum()),
+        "gene_nodes_added_after_the_base_annotation": int(added_later.sum()),
+        "of_which_brain_expression_known": int(later.brain_expression_known.sum()),
+        "of_which_brain_expressed": int(later.brain_expressed.sum()),
+        "of_which_cell_class_expression_known": int(later.cell_class_expression_known.sum()),
+        "base_gene_nodes_whose_brain_expressed_changed": int((is_gene & ~added_later & (flag_before != flag_after)).sum()),
+        "gene_nodes_brain_expressed": int(flag_after[is_gene].sum()),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base-graph-dir", type=Path, default=Path("data/processed/graph_manganese"))
@@ -407,8 +645,23 @@ def main() -> None:
     parser.add_argument("--chebi-obo", type=Path, default=Path("data/raw/chebi/chebi_core.obo.gz"))
     parser.add_argument("--human-gem-metabolites", type=Path, default=Path("data/raw/Human-GEM/model/metabolites.tsv"))
     parser.add_argument("--human-gem-sbml", type=Path, default=Path("data/raw/Human-GEM/model/Human-GEM.xml"))
-    parser.add_argument("--brain-expression", type=Path, default=Path("data/raw/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz"))
-    parser.add_argument("--minimum-brain-tpm", type=float, default=1.0)
+    parser.add_argument("--brain-expression", type=Path, default=DEFAULT_GTEX_MEDIAN_TPM_PATH)
+    parser.add_argument("--hpa-brain-region", type=Path, default=DEFAULT_HPA_BRAIN_REGION_PATH,
+                        help="the Human Protein Atlas regional bulk, the second table of amendment item 37b's region rule, read for the "
+                             "brain-expressed catalysts and for the expression values attached at the end; refused when absent")
+    parser.add_argument("--hpa-brain-region-column", choices=HPA_BRAIN_REGION_VALUE_COLUMNS, default=HPA_BRAIN_REGION_THRESHOLD_COLUMN,
+                        help="which of the regional file's columns meets the threshold: TPM by the owner's ruling of 7 December 2026 (item 37b), "
+                             "build_physiology_graph.HPA_BRAIN_REGION_THRESHOLD_COLUMN, the default, as in the base build")
+    parser.add_argument("--minimum-brain-tpm", type=float, default=BRAIN_EXPRESSION_MINIMUM_TPM,
+                        help="the brain expression threshold of the region rule, the base build's --brain-expression-minimum-tpm")
+    parser.add_argument("--cell-class-expression", type=Path, default=DEFAULT_CELL_CLASS_EXPRESSION_PATH,
+                        help="the base build's cell-class inputs (this and the four below), read only to attach the cell-class values to "
+                             "the finished table; build_physiology_graph's options of the same names say what each is")
+    parser.add_argument("--geo-pineal-dir", type=Path, default=DEFAULT_GEO_PINEAL_DIRECTORY)
+    parser.add_argument("--siletti-aggregate", type=Path, default=DEFAULT_SILETTI_AGGREGATE_PATH)
+    parser.add_argument("--siletti-splatter", type=Path, default=DEFAULT_SILETTI_SPLATTER_PATH)
+    parser.add_argument("--hpa-brain-cluster", type=Path, default=DEFAULT_HPA_BRAIN_CLUSTER_PATH)
+    parser.add_argument("--cell-class-detection-threshold-ncpm", type=float, default=DETECTION_THRESHOLD_NCPM)
     parser.add_argument("--receptor-table", type=Path, default=Path("docs/curated_presynaptic_receptors.csv"))
     parser.add_argument("--oxidant-target-table", type=Path, default=Path("docs/curated_oxidant_targets.csv"))
     parser.add_argument("--oxidant-source-table", type=Path, default=Path("docs/curated_oxidant_sources.csv"))
@@ -439,8 +692,10 @@ def main() -> None:
                              "computed_from_the_pools, which amendment item 35 registers (decision 9.87). "
                              "pores_and_clamped_pools, which amendment item 37 registers (decisions 9.112 and 9.113): a conductance "
                              "edge from each conductive pore joins the pool edges, the pool edges carry the same unit with the "
-                             "pump-clamped pool sensitivities (decision 9.129) and the three extracellular pools take weight 0. That build "
-                             "reads --go-annotations "
+                             "pump-clamped pool sensitivities (decision 9.129), the three extracellular pools take weight 0, each "
+                             "such pore's ions are turned to the direction they flow at rest (decision 9.112 (c), as corrected by "
+                             "9.129 (iii)), and the structural parts of amendment item 37a that are built apply (POPULATION_SPLITS, "
+                             "PORE_TEST_CARRIERS, REACTOME_REACTION_CATALYSTS_REMOVED). That build reads --go-annotations "
                              "and --go-ontology to find the pores "
                              "(mechanistic_pathway_learning/graph/membrane_potential.py, docs/membrane_potential_constants.md)")
     arguments = parser.parse_args()
@@ -475,8 +730,15 @@ def main() -> None:
             charges_taken_from_chebi[base] = chebi_charges[chebi_term]
             ion_charges[base] = chebi_charges[chebi_term]
     print(f"ion charges read from the ChEBI term Reactome names: {charges_taken_from_chebi}")
-    expression = load_brain_expression(arguments.brain_expression)
-    brain_expressed_genes = set(expression.loc[expression.brain_median_tpm_max >= arguments.minimum_brain_tpm, "gene_symbol"])
+    # the base graph carries expression columns when build_physiology_graph annotated it; only then are the values
+    # attached to the finished table below, so the cell-class inputs are read only then
+    base_is_annotated = "brain_expression_known" in nodes.columns
+    expression_tables = load_expression_tables(
+        arguments.brain_expression, arguments.hpa_brain_region, arguments.hpa_brain_region_column,
+        arguments.cell_class_expression if base_is_annotated else None, arguments.geo_pineal_dir, arguments.siletti_aggregate, arguments.siletti_splatter,
+        arguments.hpa_brain_cluster)
+    expression = expression_tables.gtex  # GTEx's table, which the alternative members' share reads (curated_mechanisms.alternative_share)
+    brain_expressed_genes = brain_expressed_symbols(expression_tables, arguments.minimum_brain_tpm)
     sbml_texts = [path.read_text() for path in reactome_export_paths(arguments.reactome_dir)]
     # The conductive pores, read only for the build that needs them: propagating the ontology and scanning the
     # annotations costs seconds that the other three builds would pay for nothing. GO:0005216 admits a reaction to the
@@ -493,7 +755,10 @@ def main() -> None:
         read_human_gem_participants(human_gem_sbml, set(INORGANIC_IONS.values())), brain_expressed_genes, set(TRANSMITTER_BASES),
         VESICULAR_TRANSPORTER_GENES, CURATED_REACTIONS, REPLACED_HUMAN_GEM_REACTIONS, arguments.membrane_potential,
         ion_pool_aliases=ION_POOL_ALIASES, catalysis_removed=HUMAN_GEM_CATALYSIS_REMOVED, entity_members_removed=REACTOME_ENTITY_MEMBERS_REMOVED,
-        pore_genes=pore_genes, pore_genes_by_ion=pore_genes_by_ion)
+        pore_genes=pore_genes, pore_genes_by_ion=pore_genes_by_ion,
+        # amendment item 37a's structure: read by the importer under pores_and_clamped_pools alone
+        reaction_splits=POPULATION_SPLITS, pore_test_carriers=PORE_TEST_CARRIERS,
+        reaction_catalysts_removed=REACTOME_REACTION_CATALYSTS_REMOVED)
 
     release_reactions_of_transmitter: dict[str, list[str]] = {}
     for reaction, released in summary["release_reactions"].items():
@@ -520,6 +785,11 @@ def main() -> None:
         rows = new_nodes.base_metabolite_id.eq(base) & (new_nodes.compartment.isin(compartments) if compartments else True)
         new_nodes.loc[rows, "is_currency"] = False
 
+    # Amendment item 37b: the expression values are attached after the last stage that adds gene nodes, which is this
+    # one, so nothing that adds a node may come after this block.
+    new_nodes, expression_annotation = attach_expression_after_the_last_gene_node(
+        new_nodes, new_edges, expression_tables, base_is_annotated, arguments.minimum_brain_tpm, arguments.cell_class_detection_threshold_ncpm)
+
     arguments.output_dir.mkdir(parents=True, exist_ok=True)
     new_nodes.to_parquet(arguments.output_dir / "nodes.parquet")
     new_edges.to_parquet(arguments.output_dir / "edges.parquet")
@@ -529,6 +799,7 @@ def main() -> None:
                    release_regulation=receptor_summary, oxidative_regulation=oxidative_summary, brenda_enzyme_regulation=brenda_summary,
                    curated_dead_end_mechanisms=curated_mechanisms_summary, curated_alternative_members=alternative_members_summary,
                    redox_pools=redox_summary, minimum_brain_tpm=arguments.minimum_brain_tpm,
+                   expression_tables_read=expression_tables.summary, expression_annotation=expression_annotation,
                    nodes_added_in_total=len(new_nodes) - len(nodes), edges_added_in_total=len(new_edges) - len(edges),
                    nodes_by_type=new_nodes.node_type.value_counts().to_dict(), edges_by_relation=new_edges.relation_type.value_counts().to_dict())
     (arguments.output_dir / "neuronal_variant_summary.json").write_text(json.dumps(summary, indent=1) + "\n")

@@ -1,0 +1,11 @@
+Done on Opus 5.5 under the owner's waiver of 7 December 2026 ("finish the G3 check yourself"), not on Fable; whether a Fable recheck follows is the owner's to say.
+
+# Consensus search q1, 7 Dec 2026: "validation of depression subtypes or symptom clusters against differential response to different antidepressants" (page_size 30; full output saved beside this file). All 30 titles read; 6 records read in full in the saved output. Verbatim from Consensus abstracts:
+
+- Uher et al. 2011 J Affect Disord, doi 10.1016/j.jad.2011.02.014 (GENDEP, n = 811): "Melancholic, atypical or anxious depression, are not sufficiently robust differential predictors of outcome to help clinician choose between SSRI and tricyclic antidepressants."
+- Collins et al. 2021 J Affect Disord, doi 10.1016/j.jad.2021.12.046 (STAR*D level 1, n = 1491): cluster with prominent somatic symptoms "exhibited less reduction in depression severity with citalopram treatment"; one compound only (prognostic). "Replication is indicated."
+- Beijers et al. 2019 Mol Psychiatry, doi 10.1038/s41380-019-0385-5 (systematic review, 29 studies): "Two studies compared subtypes based on medication response." ... "results have not sufficiently been replicated."
+- Beckett and Lawson 2025 J Affect Disord, doi 10.1016/j.jad.2025.120731 (review): "classifying patients by symptom profile (for example melancholic, anxious or atypical) and symptom seasonality (seasonal affective disorder) has less clear prognostic utility." and subtypes by "overall severity, the absence/presence of psychotic symptoms and proximal aetiologies (e.g. pregnancy), have some utility in informing treatment guidelines."
+- He et al. 2026 JMIR Ment Health, doi 10.2196/89352 (systematic review, 19 ML studies, 2+ medications): "Only 7 studies conducted external validation"; "Most studies did not formally distinguish between prognostic features predicting general outcomes and predictive features identifying differential medication responses".
+- Bayes and Parker 2019 Acta Psychiatr Scand, doi 10.1111/acps.13001 (narrative review): "precision psychiatry prediction ... currently has limited clinical utility".
+No record among the 30 validated a grouping against differential response using aggregate or published data.

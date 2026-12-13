@@ -1,0 +1,132 @@
+SEC 201 5 3
+===== 1
+BEFORE:
+Section 12 (lines 891-892): "One question the session must put, not this pass: whether the rebuild waits for the owner's rulings on all 155 or on group 1 and the changed reactions only." Section 8 (lines 748-749): "Whether the rebuild waits for the owner's rulings on all 155 or on group 1 alone is not this pass's to decide; the session asks the owner."
+NOW:
+Section 12 (lines 891-892): "**One question the session must put, not this pass:** whether the rebuild waits for the owner's rulings on all 155 or on group 1 and the changed reactions only." Section 8 (lines 748-749): "Whether the rebuild waits for the owner's rulings on all 155 or on group 1 alone is not this pass's to decide; the session asks the owner."
+===== 10
+BEFORE:
+Section 2.2 (lines 84-87): "Question L1 for the owner (a revision of the transmitter list is the owner's): should step (3)'s "transmitter node" also cover the immediate precursors the Reactome layer's synthesis steps start from (5-HTP, L-DOPA, choline, tyrosine, tryptophan)?" Section 12 (line 834): "Does step (3)'s transmitter list also cover the transmitters' immediate precursors?"
+NOW:
+Section 2.2 (lines 84-87): "**Question L1 for the owner (a revision of the transmitter list is the owner's):** should step (3)'s "transmitter node" also cover the immediate precursors the Reactome layer's synthesis steps start from (5-HTP, L-DOPA, choline, tyrosine, tryptophan)?" Section 12 (line 834): "Does step (3)'s transmitter list also cover the transmitters' immediate precursors?"
+===== 12
+BEFORE:
+Section 18 (lines 1763-1766): "Question U1 for the owner (new): for the reactions pull request 1177 changes again, does "upstream's form" mean v2.1.1 as tagged (the pin decision 9.151 names), or may the pass or the session read 1177's diff and put its form beside v2.1.1's as a further option, reaction by reaction? This pass did not read the diff and proposes nothing from it." Section 12 (line 881): "Upstream changed v2.1.1 again in pull request 1177 (in no release): MAR07634, MAR11311, MAR00035 and others"; "does "upstream's form" mean v2.1.1 as tagged, or is 1177's form put beside it reaction by reaction?"
+NOW:
+Section 18 (lines 1763-1766): "**Question U1 for the owner (new):** for the reactions pull request 1177 changes again, does "upstream's form" mean v2.1.1 as tagged (the pin decision 9.151 names), or may the pass or the session read 1177's diff and put its form beside v2.1.1's as a further option, reaction by reaction? This pass did not read the diff and proposes nothing from it." Section 12 (line 881): "Upstream changed v2.1.1 again in pull request 1177 (in no release): MAR07634, MAR11311, MAR00035 and others"; "does "upstream's form" mean v2.1.1 as tagged, or is 1177's form put beside it reaction by reaction?"
+===== 13
+BEFORE:
+Section 12 (line 835): "MAR00058, MAR00065, MAR00334, MAR01442, MAR01555, MAR01314, MAR01396: vesicular secretion removals". Section 3.1 (lines 173-174): "Options, the same for each of MAR00058, MAR00065, MAR00334, MAR01442, MAR01555, MAR01314 and MAR01396 (each is its own question; the owner may answer them together or apart)"
+NOW:
+Section 12 (line 835): "MAR00058, MAR00065, MAR00334, MAR01442, MAR01555, MAR01314, MAR01396: vesicular secretion removals". Section 3.1 (lines 173-174): "**Options, the same for each of MAR00058, MAR00065, MAR00334, MAR01442, MAR01555, MAR01314 and MAR01396** (each is its own question; the owner may answer them together or apart)"
+===== 17
+BEFORE:
+Section 12 (line 849): "BGT1 again, after finding F4: Reactome reaction 352029 already carries the step". Section 14.1 (lines 1089-1093): "A further option for R9 and R10 (section 12), put to the owner: (iv) one node for the step, as the owner ruled for the calcium stores on 8 December 2026 ("one node based on the two sources"): keep the Reactome reaction and delete MAR09886 and MAR09873 in the build, or keep the Human-GEM pair (which separates GABA from betaine, where Reactome uses one "ligands" set) and drop the Reactome reaction. The ruling of 8 December was about the three calcium-store steps and is not precedent here; the question is the owner's."
+NOW:
+Section 12 (line 849): "BGT1 again, after finding F4: Reactome reaction 352029 already carries the step". Section 14.1 (lines 1089-1093): "**A further option for R9 and R10 (section 12), put to the owner:** (iv) one node for the step, as the owner ruled for the calcium stores on 8 December 2026 ("one node based on the two sources"): keep the Reactome reaction and delete MAR09886 and MAR09873 in the build, or keep the Human-GEM pair (which separates GABA from betaine, where Reactome uses one "ligands" set) and drop the Reactome reaction. The ruling of 8 December was about the three calcium-store steps and is not precedent here; the question is the owner's."
+===== 21
+BEFORE:
+Section 12 (line 842): "MAR07629". Section 3.6 (lines 290-291): "No ruling of the owner on main covers MAR07629 by name, so it is proposed here"
+NOW:
+Section 12 (line 842): "MAR07629". Section 3.6 (line 291): "No ruling of the owner on `main` covers MAR07629 by name, so it is proposed here"
+===== 26
+BEFORE:
+Section 12 (line 847): "ER release: two nodes by channel family, or one". Section 5.3 heading (line 420): "ER release: one node or two (put to the owner, not chosen)"; line 444: "Question M3 for the owner."
+NOW:
+Section 12 (line 847): "ER release: two nodes by channel family, or one". Section 5.3 heading (line 420): "ER release: one node or two (put to the owner, not chosen)"; line 444: "**Question M3 for the owner.**"
+===== 27
+BEFORE:
+Section 12 (line 848): "TMCO1". Section 5.4 heading (line 458): "Where TMCO1 belongs"; line 489: "Question M4 for the owner (options, not chosen)."
+NOW:
+Section 12 (line 848): "TMCO1". Section 5.4 heading (line 458): "Where TMCO1 belongs"; line 489: "**Question M4 for the owner (options, not chosen).**"
+===== 35
+BEFORE:
+Section 12 (line 857): "MAR00035, MAR07029, MAR07092, MAR07093, MAR07097 (chloride + H+)". Section 13.9 (line 1042): "Options (C12, one answer for the five unless the owner splits them)"
+NOW:
+Section 12 (line 857): "MAR00035, MAR07029, MAR07092, MAR07093, MAR07097 (chloride + H+)". Section 13.9 (lines 1042-1043): "*Options (C12, one answer for the five unless the owner splits them):*"
+===== 69
+BEFORE:
+whether the owner wants Nax treated as the other gated pores are, option (b), is the owner's. [Full sentence, lines 463-465: "The brief's test gives option (c) and that is what this record states for the build; whether the owner wants Nax treated as the other gated pores are, option (b), is the owner's." Short answer 5, lines 734-736: "Whether Nax should instead be treated as the build treats other gated pores that are closed at rest (section 7.3, which also carries the rat paper's driving-force reading, the strongest thing the sources say for option (b))"]
+NOW:
+Section 7.3 (lines 463-464): "The brief's test gives option (c) and that is what this record states for the build; whether the owner wants Nax treated as the other gated pores are, option (b), is the owner's." Section 13, short answer 5 (lines 734-736): "Whether Nax should instead be treated as the build treats other gated pores that are closed at rest (section 7.3, which also carries the rat paper's driving-force reading, the strongest thing the sources say for option (b))"
+===== 70
+BEFORE:
+and whether reading the 2023 paper from its author's site after three refusals elsewhere is within the refusal rule (section 3, which lists everything that rests on that copy alone). [Section 3, lines 236-238: "**For the session to judge:** this is the author's posting of the paper and not a cache or mirror of a refusing site, which is why it was read; if the session reads the refusal rule more strictly, section 3 falls back to the abstract (PubMed record), which carries the main claims but not the reversal potential or the solutions."]
+NOW:
+Section 13, short answer 5 (lines 736-737): "and whether reading the 2023 paper from its author's site after three refusals elsewhere is within the refusal rule (section 3, which lists everything that rests on that copy alone)." Section 3 (lines 236-238): "**For the session to judge:** this is the author's posting of the paper and not a cache or mirror of a refusing site, which is why it was read; if the session reads the refusal rule more strictly, section 3 falls back to the abstract (PubMed record), which carries the main claims but not the reversal potential or the solutions."
+===== 73
+BEFORE:
+Q1. Does an undifferentiated human neuroblastoma line (SH-SY5Y) count as the "neuronal source" of option (iii)?
+NOW:
+**Q1. Does an undifferentiated human neuroblastoma line (SH-SY5Y) count as the "neuronal source" of option (iii)?**
+===== 74
+BEFORE:
+Q2. If the pair is kept in any form, are its gene lists to be narrowed to what a source supports?
+NOW:
+**Q2. If the pair is kept in any form, are its gene lists to be narrowed to what a source supports?**
+===== 75
+BEFORE:
+Q3. If a Golgi pool is chosen (option i), which sub-compartment does the one node stand for?
+NOW:
+**Q3. If a Golgi pool is chosen (option i), which sub-compartment does the one node stand for?**
+===== 77
+BEFORE:
+Q4. Is the unread material wanted before the ruling? [...] Under the ruling of 6 December 2026 a 500 is still not a refusal, so the record carries the retry as owed; whether sessions go on retrying it, or the owner opens the scanned PDF instead, is the owner's choice. (Section 9: "Whether to go on retrying, or to treat this route as one that will not answer, is the owner's to say (Q4).")
+NOW:
+Section 10 (line 610): "**Q4. Is the unread material wanted before the ruling?**" Lines 620-622: "Under the ruling of 6 December 2026 a 500 is still not a refusal, so the record carries the retry as owed; whether sessions go on retrying it, or the owner opens the scanned PDF instead, is the owner's choice." Section 9 (lines 573-574): "Whether to go on retrying, or to treat this route as one that will not answer, is the owner's to say (Q4)."
+===== 78
+BEFORE:
+"One merged reaction node per shared step", with the merge curated by P2, is **the session's reading of those words** (that file's own "Recorded as"), and stays a reading, not a recorded ruling, until the row is recorded. [Still open, l.742-743:] the owner's words of 8 December on the three shared steps are not yet recorded in `docs/open_decisions.md` (the session's to do, after the owner confirms the reading)
+NOW:
+Head (lines 33-35): ""One merged reaction node per shared step", with the merge curated by P2, is **the session's reading of those words** (that file's own "Recorded as"), and stays a reading, not a recorded ruling, until the row is recorded." Section 13, after "**Still open after both fixes:**" (lines 742-743): "the owner's words of 8 December on the three shared steps are not yet recorded in `docs/open_decisions.md` (the session's to do, after the owner confirms the reading)"
+===== 83
+BEFORE:
+Section 19.4 (lines 1835-1837): "For the owner to open: `https://reactome.org/license`. Whether the record's use of Reactome may stand on row 69 until then is the owner's or the session's to say, not this pass's."
+NOW:
+Section 19.4 (lines 1835-1837): "**For the owner to open:** `https://reactome.org/license`. Whether the record's use of Reactome may stand on row 69 until then is the owner's or the session's to say, not this pass's."
+===== 101
+BEFORE:
+Whether a predictor has any role for an enzyme with no measured optimum.
+NOW:
+**Whether a predictor has any role for an enzyme with no measured optimum.**
+===== 102
+BEFORE:
+If one is used, which.
+NOW:
+**If one is used, which.**
+===== 103
+BEFORE:
+Whether the uncertainty of a predicted centre should be carried, for example by not letting the width of such an enzyme fall to its floor, since section 4.1 shows a predicted centre with a narrow width is the risky combination.
+NOW:
+**Whether the uncertainty of a predicted centre should be carried**, for example by not letting the width of such an enzyme fall to its floor, since section 4.1 shows a predicted centre with a narrow width is the risky combination.
+===== 104
+BEFORE:
+Whether a neutral prediction is to be trusted less than an acidic one for proteins annotated to an acidic compartment.
+NOW:
+**Whether a neutral prediction is to be trusted less than an acidic one for proteins annotated to an acidic compartment.**
+===== 105
+BEFORE:
+Whether the thin human evidence is enough, or a check is wanted first.
+NOW:
+**Whether the thin human evidence is enough, or a check is wanted first.**
+===== 124
+BEFORE:
+Whether the two items of undetermined review may carry the "six in 28" count in any later document, or whether that count is dropped and the label problem rests on `gado2025machine`, `talley2010ph` and the computed within-protein spread alone (section 0.5, point 1).
+NOW:
+**Whether the two items of undetermined review may carry the "six in 28" count** in any later document, or whether that count is dropped and the label problem rests on `gado2025machine`, `talley2010ph` and the computed within-protein spread alone (section 0.5, point 1).
+===== 173
+BEFORE:
+Section 3.1 (lines 150-152): "the twin's 1 ATP per 3 GABA or glycine rests on upstream alone; the primary literature on VGAT's coupling (proton antiport against chloride cotransport) was not read this round and is owed if the owner wants the number checked."
+NOW:
+Section 3.1 (lines 150-152): "the twin's 1 ATP per 3 GABA or glycine **rests on upstream alone**; the primary literature on VGAT's coupling (proton antiport against chloride cotransport) was not read this round and is owed if the owner wants the number checked."
+===== 174
+BEFORE:
+Section 18 (lines 1767-1771): "Wang et al. 2016's full text is closed to the reader. `https://www.cell.com/cell/fulltext/S0092-8674(16)30496-2` was requested on 8 December 2026 (03:31 UTC) and refused by the site's robots file; the refusal is respected. ... If the owner wants the full text read, the address above is the one to open."
+NOW:
+Section 18 (lines 1767-1768): "**Wang et al. 2016's full text is closed to the reader.** `https://www.cell.com/cell/fulltext/S0092-8674(16)30496-2` was requested on 8 December 2026 (03:31 UTC) and refused by the site's robots file; the refusal is respected." Line 1771: "If the owner wants the full text read, the address above is the one to open."
+===== 201
+BEFORE:
+**Whether the near-neutral compartments keep separate centres.** On the one figure found they do not separate, and the mitochondrial median lies below the matrix pH. Keeping separate centres and pooling them are both open; the record does not choose.
+NOW:
+**Whether the near-neutral compartments keep separate centres.** On the one figure found they do not separate, and the mitochondrial median lies below the matrix pH. Keeping separate centres and pooling them are both open; the record does not choose.
+Whether that mean pools the near-neutral compartments is not in the row.

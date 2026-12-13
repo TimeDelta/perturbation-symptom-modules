@@ -36,10 +36,18 @@ Commits, not modification times, because on a fresh clone every tracked file car
 modification-time comparison between two tracked files says nothing. In a shallow clone the table's last commit may lie
 beyond the clone's boundary, so the comparison is not made there and the script says so.
 
-What it does not do: it does not check that an input's *contents* are current, only its modification time, so a table
-edited and restored looks unchanged. On a fresh clone every tracked file carries the checkout time, which is earlier
-than anything built afterwards, so the comparison is only ever triggered by a regeneration during or after a build,
-which is the case that matters. It changes nothing and runs no step.
+**A graph built before amendment item 37b's region rule is not skipped.** Since 12 December 2026 step() in the rebuild
+script sets aside a graph whose nodes carry brain_expression_known but not hpa_brain_region_max, and every output built
+from it, and builds them again (experiments/set_aside_predating_graphs.py). This script lists those graphs apart from the
+outputs that will be skipped, so its count of what is kept stays true; which other outputs follow them is decided as the
+rebuild runs, from the commands that name them.
+
+What it does not do: it watches only the inputs INPUTS_OF_OUTPUT lists, and a committed table a step reads that the list
+leaves out is not watched (the comment above it names those left out on 6 December 2026). It does not check that an
+input's *contents* are current, only its modification time, so a table edited and restored looks unchanged. On a fresh
+clone every tracked file carries the checkout time, which is earlier than anything built afterwards, so the comparison
+is only ever triggered by a regeneration during or after a build, which is the case that matters. It changes nothing
+and runs no step.
 
 Usage, from the repository root:
   PYTHONPATH=. python experiments/check_rebuild_inputs.py            # report, and fail on a stale output
@@ -53,6 +61,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from experiments.set_aside_predating_graphs import SET_ASIDE_DIRECTORY, graph_directory_of, graph_predates_region_rule
+
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 REBUILD_SCRIPT = REPOSITORY_ROOT / "scripts" / "rebuild_data_layer.sh"
 # The shell variables the rebuild script sets, so a step's output path can be read without running it. Read from the
@@ -63,17 +73,84 @@ SHELL_VARIABLES = {"processed": "data/processed", "log_directory": "data/process
                    "descriptors": "data/processed/node_descriptors", "weights": "data/processed/cell_class_weights",
                    "atlas": "data/raw/siletti_cellxgene"}
 STEP_LINE = re.compile(r"^\s*step\s+(?P<output>\"[^\"]+\"|\S+)\s")
+# The two forms of a step output the script builds at run time, read from the script's own text (since 6 December
+# 2026; before then both were reported as unchecked): `$graph` takes each word of the `for graph in ...; do` loop
+# around the step, and `$suffix`, inside the evidence_build function, takes the first argument of each
+# `evidence_build "<suffix>" ...` call, the function's steps being read at each call in the order the script runs them.
+GRAPH_LOOP = re.compile(r"^\s*for\s+graph\s+in\s+(?P<words>[^;$]*);\s*do\s*$")
+LOOP_START = re.compile(r"^\s*for\s.*;\s*do\s*$")  # any loop whose body is on the lines that follow
+LOOP_END = re.compile(r"^\s*done\s*$")
+EVIDENCE_BUILD_DEFINITION = re.compile(r"^evidence_build\(\)\s*\{\s*$")
+EVIDENCE_BUILD_CALL = re.compile(r'^\s*evidence_build\s+"(?P<suffix>[^"$]*)"(?:\s|$)')
+RUN_TIME_VARIABLES = ("graph", "suffix")
 
 # Which committed tables each kind of output is built from. The key is a substring of the output path, so one entry
-# covers every variant whose name holds it; the values are the inputs whose regeneration makes that output stale.
-# Taken from the defaults of experiments/build_neuronal_graph_variant.py, which is what the rebuild calls.
+# covers every output whose path holds it; the values are the inputs whose regeneration makes that output stale. Each
+# is read from the defaults or the flags of the script the rebuild calls for that output (checked 6 December 2026):
+#   graph_full: mechanistic_pathway_learning/graph/build_physiology_graph.py reads the Human-GEM corrections, the
+#     curated edge sign overrides and the admitted receptor-G-alpha couplings, and every graph built on graph_full
+#     holds the key in its path, so its variants are stale with it. Until 6 December 2026 the couplings sat under
+#     "neuronal", which experiments/build_neuronal_graph_variant.py does not read, and the other two were not watched;
+#   neuronal: experiments/build_neuronal_graph_variant.py reads the BRENDA table, the presynaptic receptors, the
+#     oxidant targets and sources, the curated dead-end mechanisms and the alternative members (the last two watched
+#     since 6 December 2026); experiments/build_cell_class_weights.py, whose output's path holds the key, also reads the
+#     alternative members;
+#   the drug graphs: experiments/build_drug_entry_node_variant.py reads the carrier table its step names, the default
+#     configs/drug_plasma_carriers.csv for the v3 graph (the key's slash keeps it to that directory) and the v4 table
+#     for the two v4 graphs, and the neomorphic alleles for the v5 graph; the v5 assembler reads the neomorphic alleles
+#     too, under --allele-perturbations. The v5 carrier table is not listed: the fine stage writes it, so it is in the
+#     tree only once a session commits it, and the test that every input named here exists would fail before then.
+#     The clearing enzymes stay under the coarser "drugs", as they were before 6 December 2026;
+#   the v5 label tables (watched since 6 December 2026, when the fine stage began passing decision 9.92's flags): the
+#     two v5 label selections (key better_v2_full_v5) read the statin-trial negatives under
+#     --statin-trial-negatives-as-negative (9.92 (c)) and the fine crosswalk under their placebo flags;
+#     experiments/build_phenopacket_counts.py (phenopacket_store_v5, 9.92 (a) and (b)) reads the minimum assessment
+#     ages, the fine crosswalk, and under its default --key allele the mechanism adjudications and the neomorphic
+#     alleles; the v5 assembler (evidence_full_v5, and evidence_full_v5_reliability, which holds the key) reads the
+#     mechanism adjudications as well as the neomorphic alleles under --allele-perturbations, and the fine crosswalk;
+#     and the OnSIDES, placebo-arm and FAERS steps of the fine stage read the fine crosswalk.
+#   These are keyed to the outputs that read each input themselves. Only the inputs listed here are watched, each for
+#   the outputs whose path holds its key. A committed table a step reads that is not listed is not watched, and many are
+#   not (checked 6 December 2026 against the step command lines): the coarse crosswalk docs/symptom_crosswalk.csv; the
+#   IMPC crosswalks, configs/impc_symptom_crosswalk_fine.csv among them; on the v5 assembler's command lines,
+#   configs/rejected_sider_indications.csv, configs/curated_label_events.csv and
+#   configs/open_targets_fine_constructs.csv; on those lines and the v5 OnSIDES step's, the drug wiring of decisions
+#   9.117 and 9.121 (the script's $drug_wiring: configs/admitted_atc_prefixes.csv, configs/atc_code_supplements.csv,
+#   configs/perturbation_identity_overrides.csv, configs/excluded_drug_perturbations.csv,
+#   configs/psychiatric_drug_additions_v4_draft.csv and configs/curated_drug_targets.csv); and
+#   configs/trial_outcome_scale_crosswalk.csv, which the trial outcome step reads by default. The drug wiring, the
+#   rejected indications, the curated label events, the fine IMPC crosswalk and the scale crosswalk are among the
+#   configs docs/data_layer_rebuild.md names as the reason every v5 table was rebuilt on 12 November 2026. An edit to a
+#   table not listed here after a build is not reported, and the skip rule keeps the outputs built on the old version.
+#   Staleness is also followed from one output to another only where a path holds the key of what it is built on, as the
+#   graphs built on graph_full and on the neuronal graph do: the v5 selections, built from the Phenopacket counts and
+#   the v5 evidence table, and the v5 drug graph, built from that table, are not reported when only those are stale.
 INPUTS_OF_OUTPUT: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("graph_full", ("configs/human_gem_corrections.csv",
+                    "configs/curated_edge_sign_overrides.csv",
+                    "configs/admitted_receptor_g_alpha_coupling.csv")),
     ("neuronal", ("configs/brenda_metabolite_enzyme_regulation.csv",
                   "docs/curated_presynaptic_receptors.csv",
                   "docs/curated_oxidant_targets.csv",
                   "docs/curated_oxidant_sources.csv",
-                  "configs/admitted_receptor_g_alpha_coupling.csv")),
+                  "docs/curated_dead_end_mechanisms.csv",
+                  "docs/curated_alternative_members.csv")),
+    ("binders_drugs/", ("configs/drug_plasma_carriers.csv",)),
+    ("binders_drugs_v4", ("configs/drug_plasma_carriers_v4.csv",)),
+    ("binders_drugs_v5", ("configs/neomorphic_alleles.csv",)),
+    ("evidence_full_v5", ("configs/neomorphic_alleles.csv",
+                          "configs/allele_mechanism_adjudications.csv",
+                          "docs/symptom_crosswalk_fine.csv")),
     ("drugs", ("configs/drug_clearing_enzymes.csv",)),
+    ("better_v2_full_v5", ("configs/statin_trial_negatives.csv",
+                           "docs/symptom_crosswalk_fine.csv")),
+    ("phenopacket_store_v5", ("configs/symptom_minimum_assessment_age.csv",
+                              "docs/symptom_crosswalk_fine.csv",
+                              "configs/allele_mechanism_adjudications.csv",
+                              "configs/neomorphic_alleles.csv")),
+    ("onsides_v5", ("docs/symptom_crosswalk_fine.csv",)),
+    ("clinical_trials_v5", ("docs/symptom_crosswalk_fine.csv",)),
+    ("faers_v5", ("docs/symptom_crosswalk_fine.csv",)),
 )
 
 
@@ -189,24 +266,83 @@ def expand(path_text: str) -> str:
     return expanded
 
 
+def substitute(path_text: str, variable: str, value: str) -> str:
+    """A path with one shell variable, `$name` or `${name}`, replaced by a value."""
+    return re.sub(r"\$(?:\{" + variable + r"\}|" + variable + r"\b)", lambda _: value, path_text)
+
+
 def step_outputs(script_text: str) -> list[str]:
     """Every output path the rebuild script's steps name, in the order the script runs them, with the script's own
-    variables filled in. A path still holding a `$` is one the script builds at run time; dynamic_outputs separates
-    those, because this parser cannot resolve them and must not look as though it had."""
-    outputs = []
-    for line in script_text.splitlines():
+    variables filled in, and the two run-time forms expanded from the script's own text: a step inside a
+    `for graph in ...; do` loop gives one path per word of the loop, and the steps of the evidence_build function give
+    one path each per `evidence_build "<suffix>" ...` call, at the call. Raises ValueError when either form can no
+    longer be read (a loop or a call written another way, a function with steps and no call read, or a `$graph` or
+    `$suffix` left in a path), because a path this parser silently left out would be a step the preflight never checks.
+    A path still holding another `$` is reported by resolved_and_dynamic as built at run time."""
+    lines = script_text.splitlines()
+    function_steps, outside_the_function, in_function = [], [], False
+    for line in lines:
+        if EVIDENCE_BUILD_DEFINITION.match(line):
+            in_function = True
+        elif in_function and line.rstrip() == "}":
+            in_function = False
+        elif in_function:
+            match = STEP_LINE.match(line)
+            if match:
+                function_steps.append(match.group("output"))
+        else:
+            outside_the_function.append(line)
+    if in_function:
+        raise ValueError("scripts/rebuild_data_layer.sh: the evidence_build function has no closing brace this parser can read")
+
+    # the open loops around the current line, innermost last: the words of a `for graph` loop, None for any other loop
+    outputs, loops, calls = [], [], 0
+    for line in outside_the_function:
+        if re.match(r"^\s*for\s+graph\b", line):
+            graph_loop = GRAPH_LOOP.match(line)
+            if not graph_loop or not graph_loop.group("words").split():
+                raise ValueError(f"a `for graph` loop whose words this parser cannot read, so the paths of its steps cannot be expanded: {line.strip()}")
+            loops.append(graph_loop.group("words").split())
+            continue
+        if LOOP_START.match(line):
+            loops.append(None)
+            continue
+        if LOOP_END.match(line):
+            if not loops:
+                raise ValueError("a `done` with no loop this parser read open")
+            loops.pop()
+            continue
+        call = EVIDENCE_BUILD_CALL.match(line)
+        if call:
+            calls += 1
+            outputs.extend(expand(substitute(output, "suffix", call.group("suffix"))) for output in function_steps)
+            continue
+        if re.match(r"^\s*evidence_build\s", line):
+            raise ValueError(f"an evidence_build call whose suffix is not a quoted literal, so its paths cannot be expanded: {line.strip()}")
         match = STEP_LINE.match(line)
         if match:
-            outputs.append(expand(match.group("output")))
+            paths = [match.group("output")]
+            for words in loops:
+                if words is not None:
+                    paths = [substitute(path, "graph", word) for path in paths for word in words]
+            outputs.extend(expand(path) for path in paths)
+    if loops:
+        raise ValueError("a loop this parser read open is never closed by a `done` line")
+    if function_steps and calls == 0:
+        raise ValueError("the evidence_build function writes steps but no evidence_build \"<suffix>\" call was read")
+    unexpanded = [output for output in outputs if any(re.search(r"\$(?:\{" + name + r"\}|" + name + r"\b)", output) for name in RUN_TIME_VARIABLES)]
+    if unexpanded:
+        raise ValueError(f"step outputs that still hold $graph or $suffix after expansion: {unexpanded}")
     return outputs
 
 
 def resolved_and_dynamic(outputs: list[str]) -> tuple[list[str], list[str]]:
-    """(the paths this script can check, the paths it cannot). A path is dynamic when the rebuild builds it from a
-    function argument or a loop variable rather than a fixed name: `$suffix` is an argument of the function that
-    writes the OnSIDES and evidence tables (line 82 on 2 November 2026) and `$graph` is the variable of the loop over
-    four graph directories (line 147), so neither has one value to resolve. Those steps are reported and not checked,
-    rather than dropped, so the report never understates how much of the rebuild it covers."""
+    """(the paths this script can check, the paths it cannot). A path is dynamic when it still holds a `$` after
+    step_outputs has filled in the script's variables and expanded `$graph` and `$suffix`, that is a variable the rebuild
+    sets at run time that this parser does not know. On the script of 6 December 2026 there is none: until that date
+    `$suffix` (an argument of the evidence_build function) and `$graph` (the variable of the loop over the graph
+    directories whose edge evidence is built) were reported here. Any such step is reported and not checked, rather than
+    dropped, so the report never understates how much of the rebuild it covers."""
     resolved = [output for output in outputs if "$" not in output]
     dynamic = [output for output in outputs if "$" in output]
     return resolved, dynamic
@@ -239,6 +375,14 @@ def stale_outputs(root: Path = REPOSITORY_ROOT) -> list[tuple[str, str]]:
     return stale
 
 
+def predating_graphs(existing: list[str], root: Path = REPOSITORY_ROOT) -> list[str]:
+    """The existing step outputs that are a graph's nodes.parquet built before item 37b's region rule, which the rebuild
+    does not skip (module docstring)."""
+    processed = root / SHELL_VARIABLES["processed"]
+    return [output for output in existing
+            if graph_directory_of(root / output, processed) is not None and graph_predates_region_rule(root / output)]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--quiet", action="store_true", help="print the failures only, for a call from the rebuild script")
@@ -246,16 +390,25 @@ def main() -> None:
 
     outputs = step_outputs(REBUILD_SCRIPT.read_text())
     resolved, dynamic = resolved_and_dynamic(outputs)
-    present = [output for output in resolved if (REPOSITORY_ROOT / output).exists()]
+    existing = [output for output in resolved if (REPOSITORY_ROOT / output).exists()]
+    predating = predating_graphs(existing)
+    present = [output for output in existing if output not in predating]
     if not arguments.quiet:
-        print(f"{len(outputs)} steps, of which {len(resolved)} have a path this check can resolve: "
+        # a step inside the graph loop or the evidence_build function is counted once per path it writes
+        print(f"{len(outputs)} step outputs, of which {len(resolved)} have a path this check can resolve: "
               f"{len(present)} of those already exist and would be SKIPPED, {len(resolved) - len(present)} would be built")
         for output in present:
             print(f"   skipped  {output}")
-        if not present:
+        if not existing:
             print("   (none of the resolvable outputs exists: this is a clean rebuild)")
+        if predating:
+            print(f"{len(predating)} existing graphs predate amendment item 37b's region rule (no hpa_brain_region_max); "
+                  f"the rebuild sets each aside in {SHELL_VARIABLES['processed']}/{SET_ASIDE_DIRECTORY} and builds it again, "
+                  "with the outputs built from it:")
+            for output in predating:
+                print(f"   rebuilt  {output}")
         if dynamic:
-            print(f"{len(dynamic)} steps build their output path at run time and are NOT checked here:")
+            print(f"{len(dynamic)} step outputs are built at run time from a variable this check does not know and are NOT checked here:")
             for output in dynamic:
                 print(f"   unchecked  {output}")
 

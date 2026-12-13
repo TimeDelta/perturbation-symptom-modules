@@ -1,0 +1,8 @@
+PMC6721843 False 500 287  the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host
+PMC4370311 True 200 108404 05d75a96033f4082.txt 
+PMC3364461 False None None  the request timed out, which is not a refusal (The read operation timed out); wait and request this same address on this same host again, rather than a cache, a mirror or another host
+PMC11131856 False 500 287  the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host
+PMC1574197 False 500 287  the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host
+PMC1134986 False 500 287  the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host
+PMC6674737 False 500 287  the service was busy or unavailable, which is not a refusal (HTTP 500); wait and request this same address on this same host again, rather than a cache, a mirror or another host
+PMC1571615 

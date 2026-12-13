@@ -69,12 +69,16 @@ denominator exists as a node, GSSG included.
 
 The graph describes some species twice, from two sources, with no edge between the copies.
 
-- **Protons.** Until 4 December 2026, Human-GEM's `MAM02039*` against Reactome's `CHEBI15378*`, the Human-GEM copy
+- **Protons.** Until 6 December 2026, Human-GEM's `MAM02039*` against Reactome's `CHEBI15378*`, the Human-GEM copy
   holding 50 to 100 times the reactions in every compartment both describe. For the pH weight item 22a settled which
-  governs: the Human-GEM node in the nine compartments it describes, and Reactome's in the vesicle lumen (`v`), which
-  only Reactome names. Since 4 December 2026 the Reactome import maps hydron onto `MAM02039` (amendment item 37o,
-  ruling Q4), so a graph built since has one proton node per compartment, the vesicle lumen's being `MAM02039v`; a
-  graph built before keeps both copies and item 22a's rule.
+  governs: the Human-GEM node in the nine compartments it describes, and Reactome's in compartment `v`, which only
+  Reactome names. Registered item 22a calls `v` the vacuole; the importer's `v` is a vesicle lumen
+  (`reactome_import.compartment_letter`: "vesicle lumens become v"), and this section uses the importer's meaning.
+  Since 6 December 2026 the Reactome import on main maps hydron onto `MAM02039` (amendment item 37o, ruling Q4; first
+  built on 4 December 2026 on the Human-GEM v2.1.1 branch, whose counts on Human-GEM v2.0.1
+  `docs/drafts/v5_proton_merge_37o_2026-12-06.progress.md` holds as history), so a graph built from main since has one
+  proton node per compartment, the vesicle lumen's being `MAM02039v`; a graph built before keeps both copies and item
+  22a's rule.
 - **Ions.** The membrane potential reads `NEURON_`-prefixed pools — `NEURON_MAM02519c` (Na+, 369 edges), K+ cytosolic
   and extracellular, Cl-, Ca2+ — which are not currency and do propagate. The metabolic pools are different nodes:
   `MAM02519c` (Na+, 601 edges), currency. **Zero edges join them.** So a perturbation that changes sodium through

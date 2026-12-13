@@ -13,8 +13,9 @@
 # SHORT, a body under SHORTEST_PLAUSIBLE_DOWNLOAD_BYTES whose SHA-256 is not the recorded one (an empty answer or a
 # short error message served with a success code), which is moved aside to DESTINATION.short so that no build reads it
 # and the next run fetches it again; and UNREADABLE, when experiments/check_hpa_downloads.py, which runs the build's own
-# HPA readers, cannot read the two HPA files. A hash pin does not catch the second, since proteinatlas.org serves the
-# current release at an unversioned address. A row with status SUPERSEDED (since 4 December 2026, Human-GEM only) is a
+# HPA readers, cannot read the HPA files (two until 12 December 2026, three since, with HPA's per-cluster file of decision
+# 9.155 (15)). A hash pin does not catch the second, since proteinatlas.org serves the current release at an
+# unversioned address. A row with status SUPERSEDED (since 4 December 2026, Human-GEM only) is a
 # held file of another release that was moved aside before the pinned one was fetched; it does not stop the script.
 #
 # Sources with their own script are not fetched here: experiments/fetch_chembl_drug_targets.py,
@@ -179,8 +180,10 @@ fetch "$raw_directory/omnipath/small_molecule_protein.tsv" "https://omnipathdb.o
 fetch "$raw_directory/omnipath/omnipath_interactions_evidences.json" "https://omnipathdb.org/interactions?datasets=omnipath,pathwayextra,ligrecextra&genesymbols=1&fields=evidences&organisms=9606&format=json"
 fetch "$raw_directory/omnipath/collectri_interactions_evidences.json" "https://omnipathdb.org/interactions?datasets=collectri&genesymbols=1&fields=evidences&organisms=9606&format=json"
 
-# GTEx v10 median gene TPM (8,846,936 bytes recorded in docs/alternative_sources.md).
-fetch "$raw_directory/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz" "https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz"
+# GTEx v10 median gene TPM (8,846,936 bytes recorded in docs/alternative_sources.md), pinned by its SHA-256 since
+# 8 December 2026: the hash of the copy on disk, file date 23 November 2026, which the Fable check of decision 9.166
+# (docs/records/2026-12/decision_9166_recount_check_2026-12-08.md) read and found unpinned here.
+fetch "$raw_directory/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz" "https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz" b951fd32aae5cad48435026e07225860596a411a75efd0519e00f330b7a98294
 
 # Human Protein Atlas: brain regions and single-nucleus cluster types, pinned since 27 November 2026 to the release
 # fetched on 23 November (zip members dated 10 November and 25 October 2026), which the owner ruled is used
@@ -192,6 +195,11 @@ fetch "$raw_directory/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.g
 # 4 December 2026 they had none, so this check failed and stopped every stage of scripts/rebuild_data_layer.sh. From 28
 # November to 4 December 2026, under --with-cellxgene, the check also asked for the cluster type
 # experiments/build_dopaminergic_expression.py scaled against; that step is no longer part of the build.
+# Not yet moved: row 9.155's addition of 7 December 2026 rules that the HPA inputs are those of HPA's latest released
+# version, 26.0, whose per-type file is rna_single_nuclei_cell_type.tsv.zip (SHA-256 e3b09b5d...be1c). That pin is not
+# built because hpa_type_reads (graph/siletti_cluster_classes.py) refuses 26.0's "cerebellar purkinje cells" type
+# (ENSG00000153250 at 894.7 nCPM is 0.50 of a 2.3089 step from a whole number of reads; measured 7 December 2026 on
+# e3b09b5d against the per-cluster file 6bf48035), so the per-type pin below stays b24e46d4 until that is settled.
 hpa_region_table_path="$raw_directory/hpa/rna_brain_region_hpa/rna_brain_region_hpa.tsv.zip"
 hpa_cluster_type_table_path="$raw_directory/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip"
 fetch "$hpa_region_table_path" "https://www.proteinatlas.org/download/tsv/rna_brain_region_hpa.tsv.zip" a6cd5e1423085c56f673ee4771f5dbca9a0ef4ecb257d7efa3f06b7887b4340d
@@ -199,6 +207,23 @@ fetch "$hpa_cluster_type_table_path" "https://www.proteinatlas.org/download/tsv/
 if [ -s "$hpa_region_table_path" ] && [ -s "$hpa_cluster_type_table_path" ] \
   && ! PYTHONPATH=. python experiments/check_hpa_downloads.py --region-table "$hpa_region_table_path" --cluster-type-table "$hpa_cluster_type_table_path"; then
   printf '%s\t-\t-\t-\tUNREADABLE\n' "$hpa_cluster_type_table_path" >> "$report_path"
+fi
+# Human Protein Atlas: the single-nucleus brain data per cluster (832 clusters, read counts and nCPM), a build input since
+# 12 December 2026 (decision 9.155 (15), ruled 7 December 2026): graph/siletti_cluster_classes.py takes HPA's own
+# normalisation from it (the gene-wise median of the clusters' counts per million and the constant of the factor) to
+# put the atlas-derived classes on HPA's scale. Pinned to HPA version 26.0, the file that version's data page lists
+# under "Cluster data" (href /download/tsv/rna_single_nuclei_brain_cluster.tsv.zip on
+# www.proteinatlas.org/humanproteome/brain/cell+type/data, read 7 December 2026; zip member dated 10 November 2026;
+# 137,418,840 bytes). The site's robots file disallows only staining and intensity images (read 7 December 2026), so
+# the download needs no exception. The reader refuses any other bytes
+# (siletti_cluster_classes.HPA_BRAIN_CLUSTER_SHA256): a later release needs HPA's method reproduced on it first (row
+# 9.155), so the class step would refuse a DRIFT here; the check below reports it UNREADABLE at once, so this script
+# exits 1 at its end and scripts/rebuild_data_layer.sh stops at the raw fetch, before the class step.
+hpa_brain_cluster_table_path="$raw_directory/hpa/rna_single_nuclei_brain_cluster/rna_single_nuclei_brain_cluster.tsv.zip"
+fetch "$hpa_brain_cluster_table_path" "https://www.proteinatlas.org/download/tsv/rna_single_nuclei_brain_cluster.tsv.zip" 6bf4803512ab8cd39d851b11e938ff2d9bc16ca2f1e9b9934968b6dba4bbc1d6
+if [ -s "$hpa_brain_cluster_table_path" ] \
+  && ! PYTHONPATH=. python experiments/check_hpa_downloads.py --brain-cluster-table "$hpa_brain_cluster_table_path"; then
+  printf '%s\t-\t-\t-\tUNREADABLE\n' "$hpa_brain_cluster_table_path" >> "$report_path"
 fi
 
 # GEO GSE100472, six human pineal glands (RNA-seq; Bozinoski, Klein, Mason and Coon, NICHD): the pineal class of

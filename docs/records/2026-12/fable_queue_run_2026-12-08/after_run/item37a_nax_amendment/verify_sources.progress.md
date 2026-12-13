@@ -1,0 +1,16 @@
+# Progress log: verify_sources (checker of the item 37a Nax recording draft), 8 December 2026
+Model: Fable 5.2 (claude-fable-5-2), so the pass proceeds.
+Step 0: directory created. Next: read the Nax record, its check, recheck, manifest.
+Step 1: read the Nax record in full (768 lines), its recheck (148 lines) and the pages manifest (14 pages + sidecars). Record sections 1-7, 10, 11, corrections table noted. Next: verify each quotation of the draft byte-exact in the saved pages; hash the pages; read check.md, the 7 December amendment, the sheet Nos. 69/70, owner answers, references.bib.
+Step 2: all 28 manifest files hash-match. Ten quotations of the draft checked in the saved copies (work/vq.py): b0789f1605c116e4.txt (Noland XML), 51afbe5f26349de8.txt (Matsumoto XML), 69aa8fa3f595fe29.txt (Europe PMC core record with the Salgado-Mozo abstract). All ten present once XML/HTML markup (<sup>, <sub>, <i>) is removed and &gt; unescaped; five are byte-exact in the raw file. No reference number falls inside any quotation of the draft.
+ Found: Matsumoto's "a threshold of ~150 mM" sentence in the Introduction ends "in vitro [12]"; ref 12 = Hiyama et al. 2002 (PMID 11992118), which the record says was NOT read. The abstract has "a gating threshold of ~150 mM" without a reference. So the threshold is a restatement, not a result of the 2015 paper.
+ Found: Matsumoto (read in full) also says "A certain level of endothelins (ETs) has been shown to activate Nax under physiological [Na+]o conditions [18, 40]" - the draft has no word on endothelin.
+ Found: Noland "speculate ... exogenous factor or pathway" (draft: "suggest"); sodium tested 140 to 190 mM only as quoted in the record.
+ Grob 2004 abstract: in situ hybridization + NeuN, not co-labelling with a recording; Tremblay 2011: correlation of recording with immunofluorescence. PMIDs/PMCIDs of the five works match saved core records.
+ Salgado PDF (own pdftotext): ERev passage and "Because there are no selective blockers" present; "Copyright © 2023 the authors".
+Next: sheet Nos. 69/70, prereg 7 Dec amendment and anchor, check.md, owner answers, references.bib, code comment.
+Step 3: read the sheet (Nos. 69, 70, section 6.24, the answers section at line 3689), owner_answers_1208.md (94 lines; no word on Nax, SCN7A, sodium leak, No. 69 or No. 70), docs/preregistration.md lines 2880-2915 (7 December amendment; the insert anchor occurs once, line 2910), the check lines 50-59, docs/references.bib (no entry for any of the eight works), membrane_potential.py lines 440-453 (old text as the drafter quotes it), the brief P3_nax_scn7a_pore_class.md lines 117 and 146-147 (the test and the stop rule).
+ Found in the saved Matsumoto XML: "Nax passed certain amounts of Rb+ and Cs+ (Fig 4B), while the permeability of Nav for Rb+ and Cs+ was nearly negligible [26]" and "the relatively larger permeability to Rb+ and Cs+ in Nax"; Noland XML: "Na+-sensitivity can be shifted into the physiological range (135-145 mM) through a mechanism involving the endothelin receptor17".
+ Found: experiments/build_neuronal_graph_variant.py lines 323-324 on main, the curated reaction's evidence string, not in the drafter's list.
+Next: write the report. 
+Step 4: report written (verify_sources.md): 2 blocking, 9 minor findings; one missed text plus the sheet note. CHECK COMPLETE.

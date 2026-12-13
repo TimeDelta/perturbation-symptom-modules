@@ -1,0 +1,14 @@
+{
+ "10.1021/cr400695p": [
+  "docs/data_sources.md:101: | Resting pH per compartment (Casey, Grinstein and Orlowski, Nat Rev Mol Cell Biol 11(1):50-61, 2010, doi:10.1038/nrm2820; also cited by the entry: Theillet et al., Chem Rev 114(13):6661-714, 2014, do"
+ ],
+ "10.1038/nrm2820": [
+  "docs/data_sources.md:101: | Resting pH per compartment (Casey, Grinstein and Orlowski, Nat Rev Mol Cell Biol 11(1):50-61, 2010, doi:10.1038/nrm2820; also cited by the entry: Theillet et al., Chem Rev 114(13):6661-714, 2014, do"
+ ],
+ "10.3389/fncel.2015.00419": [
+  "docs/data_sources.md:104: | Raimondo et al. 2015, *Front. Cell. Neurosci.* 9:419, Table 1 (doi 10.3389/fncel.2015.00419; PMID 26539081) | the second, independent set of resting intracellular and extracellular Na+, K+ and Cl- c"
+ ],
+ "26539081": [
+  "docs/data_sources.md:104: | Raimondo et al. 2015, *Front. Cell. Neurosci.* 9:419, Table 1 (doi 10.3389/fncel.2015.00419; PMID 26539081) | the second, independent set of resting intracellular and extracellular Na+, K+ and Cl- c"
+ ]
+}

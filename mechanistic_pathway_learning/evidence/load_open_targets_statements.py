@@ -52,6 +52,11 @@ SIGN_OF_CURATED_DIRECTION = {"inhibition": -1.0, "activation": 1.0}
 DROPPED_DIRECTION = "inhibition"  # the gene knockout already represents it, and it is scored
 ROW_OF_ITS_OWN_DIRECTION = "activation"
 ACTIVATION_PERTURBATION_PREFIX = "ACTIVATION:"
+# why reliability_reports emits no report for a (statement, construct), the reasons its skipped counts carry
+NO_PERTURBATION_REASON = "no_perturbation_for_the_target_and_direction"
+NO_POSITIVE_REPORT_REASON = "no_positive_report_on_the_item"
+EVIDENCED_NEGATIVE_REASON = "evidenced_negative_pair"
+SKIP_REASONS = (NO_PERTURBATION_REASON, NO_POSITIVE_REPORT_REASON, EVIDENCED_NEGATIVE_REASON)
 
 
 def activation_perturbation_id(target: str) -> str:
@@ -213,7 +218,8 @@ def load_fine_construct_map(path: Path = FINE_CONSTRUCT_MAP_PATH) -> dict[tuple[
 def reliability_reports(statements: list[CuratedStatement], items_with_a_positive_report: set[tuple[str, str, str]],
                         perturbation_of_target: dict[tuple[str, str], str],
                         evidenced_negative_pairs: set[tuple[str, str]] | None = None,
-                        fine_constructs_of_statement: dict[tuple[str, str, str], tuple[str, ...]] | None = None) -> list[dict]:
+                        fine_constructs_of_statement: dict[tuple[str, str, str], tuple[str, ...]] | None = None,
+                        skipped: dict[str, int] | None = None) -> list[dict]:
     """Report rows for the Dawid-Skene reliability fit (amendment item 12d; the owner, 13 October 2026: "add it to
     the Dawid-Skene fit estimates").
 
@@ -243,6 +249,10 @@ def reliability_reports(statements: list[CuratedStatement], items_with_a_positiv
     Joining such an item creates nothing: the grade ignores reports of another evidence class, so this class
     reaches the reliability fit and not the grade - the same route the literature class takes.
 
+    skipped, when a dict is given, counts each (statement, construct) the guards skip by its reason (SKIP_REASONS:
+    no perturbation of the table for the target and direction, no positive report on the item, an evidenced-negative
+    pair); the assembler writes it to evidence_summary.json. Counting changes no report.
+
     The identifiability this buys is also its limit, and it is the one item 12 already registers: the statements
     with an overlapping item are by construction not the statements that train, so the sensitivity is estimated on
     one subset and applied to a disjoint one. The fit makes that extrapolation explicit rather than hiding it in a
@@ -260,7 +270,8 @@ def reliability_reports(statements: list[CuratedStatement], items_with_a_positiv
             symptoms = fine_constructs_of_statement[key]
         for symptom in symptoms:
             report = _reliability_report(statement, symptom, perturbation_of_target, items_with_a_positive_report,
-                                         evidenced_negative_pairs, several_constructs=fine_constructs_of_statement is not None)
+                                         evidenced_negative_pairs, several_constructs=fine_constructs_of_statement is not None,
+                                         skipped=skipped)
             if report is not None:
                 reports.append(report)
     return reports
@@ -268,16 +279,25 @@ def reliability_reports(statements: list[CuratedStatement], items_with_a_positiv
 
 def _reliability_report(statement: CuratedStatement, symptom: str, perturbation_of_target: dict[tuple[str, str], str],
                         items_with_a_positive_report: set[tuple[str, str, str]],
-                        evidenced_negative_pairs: set[tuple[str, str]], several_constructs: bool) -> dict | None:
-    """The one report a statement makes on one construct, or None where reliability_reports' guards skip it.
+                        evidenced_negative_pairs: set[tuple[str, str]], several_constructs: bool,
+                        skipped: dict[str, int] | None = None) -> dict | None:
+    """The one report a statement makes on one construct, or None where reliability_reports' guards skip it, the
+    reason then counted in skipped when a dict is given.
 
     On a fine-construct table the report id carries the construct, since one statement can name two (HTR2A activation
     names psychosis and hallucinations); the statement's own coarse symptom stays in source_term_id."""
     perturbation_identifier = perturbation_of_target.get((statement.target, statement.direction))
     item = (perturbation_identifier, symptom, "induces")
-    if perturbation_identifier is None or item not in items_with_a_positive_report:
-        return None
-    if (perturbation_identifier, symptom) in evidenced_negative_pairs:
+    reason = None
+    if perturbation_identifier is None:
+        reason = NO_PERTURBATION_REASON
+    elif item not in items_with_a_positive_report:
+        reason = NO_POSITIVE_REPORT_REASON
+    elif (perturbation_identifier, symptom) in evidenced_negative_pairs:
+        reason = EVIDENCED_NEGATIVE_REASON
+    if reason is not None:
+        if skipped is not None:
+            skipped[reason] = skipped.get(reason, 0) + 1
         return None
     references = [reference.strip() for reference in statement.references.split(";") if reference.strip()]
     report_id = f"{SOURCE_NAME}|{statement.target}|{statement.direction}|{statement.symptom}"

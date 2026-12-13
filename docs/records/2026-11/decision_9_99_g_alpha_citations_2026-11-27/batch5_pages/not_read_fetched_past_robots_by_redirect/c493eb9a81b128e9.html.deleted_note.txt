@@ -1,0 +1,1 @@
+Page body deleted by the session on 27 November 2026: it was reached through a redirect to an address the destination's robots file disallows (found by scratchpad/reader_redirect_audit after commit cdd1a49). This record of the request is kept; the page was not used as a source.

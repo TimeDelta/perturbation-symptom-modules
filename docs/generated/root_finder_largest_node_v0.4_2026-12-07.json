@@ -1,0 +1,25 @@
+{
+ "what": "M, the largest absolute node of the settled response at the untrained gains, for the settle-tolerance guarantee of item 7's amendment (decision 9.157); experiments/measure_root_finder.py --largest-node",
+ "date": "2026-12-07",
+ "graph": {
+  "dir": "data/releases/v0.4/graph_full",
+  "nodes": 33964,
+  "edges": 255367,
+  "note": "v0.4 (6 October 2026 release), the project graph on this machine; the current graph is the v5 rebuild, not on this machine, so M is re-checked there when it is built (CLAUDE.md, 'A measurement carries the graph it was taken on')"
+ },
+ "encoder": "forward_cone, 4 propagation channels, no damping, no cell classes, gates, entry nodes or descriptors; currency metabolites non-propagating",
+ "batch": {
+  "size": 8,
+  "seeds": "one gene loss each, drawn at --seed",
+  "seed": 0
+ },
+ "settled": true,
+ "map_evaluations": 34,
+ "largest_absolute_node_M": 0.5025237142787552,
+ "rtol": 1e-12,
+ "atol": 1e-12,
+ "rtol_M_plus_atol": 1.502523714278755e-12,
+ "budget_1e-11": 1e-11,
+ "within_budget": true,
+ "code": "abbebb30"
+}

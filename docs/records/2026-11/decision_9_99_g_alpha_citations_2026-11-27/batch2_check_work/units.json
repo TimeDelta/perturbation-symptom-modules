@@ -1,0 +1,2156 @@
+[
+ {
+  "receptor": "ADGRG1",
+  "pmid": "21768377",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Abstract reports G12/13 only and is silent on Gq/11. Abstract-level verdict: full text not read (as for the G12/13 rows).",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   2,
+   8,
+   10,
+   12
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "ADGRG1",
+  "pmid": "23001883",
+  "family": "G12/13",
+  "verdict": "supports",
+  "quotation": "Taken together, GPR56 likely couples to Galpha12/13 to activate RhoA. Indeed, the expression of the dominant negative mutant of Galpha13 blunted the activation of RhoA by recombinant collagen III [58].",
+  "where": "PubMed connector full text, PMC3538897; section 'Collagen III mediated GPR56 signaling' and legend of Fig. 5",
+  "held": "full text",
+  "note": "Dominant-negative Galpha13; described secondhand from ref. 58 = PMID 21768377. 'likely couples'.",
+  "system": "native (endogenous receptor in the NIH 3T3 cell line)",
+  "species": "mouse",
+  "density": "not stated",
+  "lines": [
+   7
+  ],
+  "genes": [
+   "GNA13"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "ADRB1",
+  "pmid": "12106601",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "The paper is about beta1AR-Gs-alpha fusion proteins; the abstract is silent on Gi/o. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "heterologous (Sf9, fusion protein)",
+  "species": "human receptor",
+  "density": "not stated",
+  "lines": [
+   14,
+   16,
+   18,
+   22,
+   26,
+   28,
+   30,
+   32
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "ADRB1",
+  "pmid": "6143332",
+  "family": "Gi/o",
+  "verdict": "unread (PubMed holds no abstract for this 1984 review, 'Abstract not available'; no PMC or Europe PMC copy; journals.physiology.org closed by its robots file)",
+  "quotation": "",
+  "where": "PubMed connector, record without abstract",
+  "held": "abstract",
+  "note": "As for the Gs rows. No claim made about whether a 1984 review can speak to beta1 Gi/o coupling.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   17,
+   33
+  ],
+  "genes": [
+   "GNAI2",
+   "GNAZ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "ADRB1",
+  "pmid": "12106601",
+  "family": "Gs",
+  "verdict": "supports",
+  "quotation": "we analyzed coupling of the Gly389-beta1AR to the G(s(alpha)) splice variants Gs(alpha)L and Gs(alpha)S using beta1AR-Gs(alpha) fusion proteins expressed in Sf9 cells",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Gs-alpha L and S are the splice variants of GNAS (gene mapping stated by this pass, no quotation). The transducer is fused to the receptor. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "heterologous (Sf9 insect cells, receptor-G-alpha fusion protein)",
+  "species": "human receptor",
+  "density": "not stated as sites; 'Fusion ensures defined receptor/G-protein stoichiometry'",
+  "lines": [
+   24
+  ],
+  "genes": [
+   "GNAS"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "CXCR1",
+  "pmid": "9915816",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "HEK293 cells were stably cotransfected with the Gi-coupled receptor for interleukin-8, CXCR1, and with a chimeric Galpha, Galphaqz5, which resembles Galphai in susceptibility to activation by Gi-coupled receptors but cannot regulate the Galphai effector, adenylyl cyclase.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Trap: Galphaqz5 is a Gq chimera built to be activated like Gi ('resembles Galphai in susceptibility to activation by Gi-coupled receptors'); CXCR1 activating it is not CXCR1 coupling to Gq/11. The abstract contrasts Gi-coupled receptors with 'receptors coupled to two other G proteins, Gs and Gq'. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (HEK293, stable, chimeric G-alpha co-transfected)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   34,
+   37,
+   40,
+   55
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "CXCR1",
+  "pmid": "12627953",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Abstract reports a G-alpha-i-dependent response and is silent on Gq/11. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   36,
+   39,
+   42,
+   57
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "CXCR1",
+  "pmid": "10188995",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "All of the functional responses at both receptors were inhibited by pertussis toxin (PTX), suggesting coupling to a Gi/Go protein.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Hall et al. 1999. Family by pertussis toxin. Abstract-level verdict: full text not read (connector: PMC sent no full text for PMC1565838; europepmc.org render closed by robots; pmc.ncbi.nlm.nih.gov answered with a human check).",
+  "system": "heterologous (recombinant CHO cells, HA-tagged receptor)",
+  "species": "not stated in abstract",
+  "density": "not stated in abstract",
+  "lines": [
+   44
+  ],
+  "genes": [
+   "GNAI1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "CXCR1",
+  "pmid": "9915816",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "HEK293 cells were stably cotransfected with the Gi-coupled receptor for interleukin-8, CXCR1, and with a chimeric Galpha, Galphaqz5, which resembles Galphai in susceptibility to activation by Gi-coupled receptors but cannot regulate the Galphai effector, adenylyl cyclase.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Neptune, Iiri, Bourne 1999. Pertussis toxin 'prevents activation of endogenous Galphai'; no Gi/o gene resolved in the abstract (MeSH carries Gi2). Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (HEK293, stable)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   49,
+   61
+  ],
+  "genes": [
+   "GNAI3",
+   "GNAT2"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "CXCR1",
+  "pmid": "12627953",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "The stimulation of CXCR1 and CXCR2 by IL-8 concentrations that result in migratory activation induced focal adhesion kinase (FAK) phosphorylation in a G(alpha)i-dependent manner.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Feniger-Barish et al. 2003. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "heterologous ('CXCR1-RBL cells'; MeSH Transfection, Rats)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   54,
+   66
+  ],
+  "genes": [
+   "GNAO1",
+   "GNAT3"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "FZD6",
+  "pmid": "16936075",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Here, we report that the Wnt signal is transduced in muscle progenitor cells by at least two Frizzled (Fz) receptors (Fz1 and/or Fz6), through the canonical beta-catenin pathway, in the epaxial domain of newly formed somites.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Borello et al. 2006, Development 133:3723-32. The abstract concerns canonical Wnt/beta-catenin signalling and Myf5 in mouse somites and names no G protein of any family. Abstract-level verdict: full text not read (journals.biologists.com and the DOI answered HTTP 403; no PMC or Europe PMC copy). GtoPdb's comment for target 234 rests on other references (ids 25108, 24857, 14341) and its secondary Gi/o record on PMID 21128903, none in the table.",
+  "system": "native tissue (mouse embryo somites), per abstract",
+  "species": "mouse",
+  "density": "not stated",
+  "lines": [
+   70,
+   71,
+   72,
+   77
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "FZD6",
+  "pmid": "16936075",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Here, we report that the Wnt signal is transduced in muscle progenitor cells by at least two Frizzled (Fz) receptors (Fz1 and/or Fz6), through the canonical beta-catenin pathway, in the epaxial domain of newly formed somites.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Borello et al. 2006, Development 133:3723-32. The abstract concerns canonical Wnt/beta-catenin signalling and Myf5 in mouse somites and names no G protein of any family. Abstract-level verdict: full text not read (journals.biologists.com and the DOI answered HTTP 403; no PMC or Europe PMC copy). GtoPdb's comment for target 234 rests on other references (ids 25108, 24857, 14341) and its secondary Gi/o record on PMID 21128903, none in the table.",
+  "system": "native tissue (mouse embryo somites), per abstract",
+  "species": "mouse",
+  "density": "not stated",
+  "lines": [
+   73,
+   74,
+   75,
+   76,
+   78,
+   79,
+   80,
+   81
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GPR6",
+  "pmid": "12574419",
+  "family": "Gi/o",
+  "verdict": "not about this receptor",
+  "quotation": "SPC- and S1P-induced GIRK currents were abolished in oocytes pretreated with pertussis toxin, confirming the notion that signal transduction is mediated by Gi or Go",
+  "where": "pmc.ncbi.nlm.nih.gov/articles/PMC6741930/ read with experiments/read_public_page.py, saved batch2_pages/7463129cc987dcf3.html; Results",
+  "held": "full text",
+  "note": "Ignatov et al. 2003 is a GPR12 paper. GPR6 occurs only as a relative ('GPR12 shares only 24% sequence identity with OGR1 and GPR4, 34% with S1P5, but 57% and 58% with the orphan receptors GPR3 and GPR6, respectively'); no GPR6 experiment. The quoted sentence is about GPR12 in Xenopus oocytes.",
+  "system": "heterologous (GPR12 in Xenopus oocytes and CHO)",
+  "species": "not GPR6",
+  "density": "not stated",
+  "lines": [
+   82,
+   84,
+   86,
+   90,
+   94,
+   96,
+   98,
+   100
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GPR6",
+  "pmid": "19059244",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Abstract describes GPR6 as Gs-coupled and is silent on Gi/o. Abstract-level verdict: full text not read (febs.onlinelibrary.wiley.com answered HTTP 403; no PMC or Europe PMC copy).",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   83,
+   85,
+   87,
+   91,
+   95,
+   97,
+   99,
+   101
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GPR6",
+  "pmid": "12574419",
+  "family": "Gs",
+  "verdict": "not about this receptor",
+  "quotation": "",
+  "where": "pmc.ncbi.nlm.nih.gov/articles/PMC6741930/ read with experiments/read_public_page.py, saved batch2_pages/7463129cc987dcf3.html; Results",
+  "held": "full text",
+  "note": "Ignatov et al. 2003 is a GPR12 paper. GPR6 occurs only as a relative ('GPR12 shares only 24% sequence identity with OGR1 and GPR4, 34% with S1P5, but 57% and 58% with the orphan receptors GPR3 and GPR6, respectively'); no GPR6 experiment. The quoted sentence is about GPR12 in Xenopus oocytes.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   88,
+   92
+  ],
+  "genes": [
+   "GNAL",
+   "GNAS"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "GPR6",
+  "pmid": "19059244",
+  "family": "Gs",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Confirmation of Gs-mediated constitutive activity in HEK293 cells and striatal neurons led us to conclude that GPR6 can signal from intracellular compartments.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Padmanabhan et al. 2009. 'GPR6, a constitutively active Gs-coupled receptor'. No Gs gene (GNAS or GNAL) resolved in the abstract. Abstract-level verdict: full text not read (febs.onlinelibrary.wiley.com answered HTTP 403; no PMC or Europe PMC copy).",
+  "system": "both per abstract (HEK293 expressing tagged rat GPR6; striatal neurons, 'where endogenous GPR6 is expressed', carrying the tagged receptor)",
+  "species": "rat receptor",
+  "density": "not stated",
+  "lines": [
+   93
+  ],
+  "genes": [
+   "GNAS"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "GRM1",
+  "pmid": "9974152",
+  "family": "Gq/11",
+  "verdict": "unread (review; its abstract does not describe transduction by G-protein family; full text closed: no PMC or Europe PMC copy; publisher full text not open)",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Anwyl 1999, Brain Res Rev 29:83-120.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   106
+  ],
+  "genes": [
+   "GNA14"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "GRM1",
+  "pmid": "9131252",
+  "family": "Gq/11",
+  "verdict": "unread (review; its abstract does not describe transduction by G-protein family; full text closed: no PMC or Europe PMC copy; publisher full text not open)",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Conn and Pin 1997, Annu Rev Pharmacol Toxicol 37:205-37.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   111
+  ],
+  "genes": [
+   "GNA15"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "GRM1",
+  "pmid": "19112153",
+  "family": "Gi/o",
+  "verdict": "unread (review; its abstract does not describe transduction by G-protein family; full text closed: pharmrev.aspetjournals.org closed by its robots file; www.sciencedirect.com 403; no PMC or Europe PMC copy)",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Ferraguti, Crepaldi, Nicoletti 2008, Pharmacol Rev 60:536-81. GtoPdb's secondary record for target 289 cites these same four reviews and comments: 'Activation of the mGlu1 triggers the PTX-sensitive Gi/o signaling pathway in transfected cell lines, but its physiological role is unclear'.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   116,
+   156
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAZ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "GRM1",
+  "pmid": "7623957",
+  "family": "Gi/o",
+  "verdict": "unread (review; its abstract does not describe transduction by G-protein family; full text closed: no PMC or Europe PMC copy; publisher full text not open)",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Pin and Duvoisin 1995, Neuropharmacology 34:1-26. GtoPdb's secondary record for target 289 cites these same four reviews and comments: 'Activation of the mGlu1 triggers the PTX-sensitive Gi/o signaling pathway in transfected cell lines, but its physiological role is unclear'.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   121
+  ],
+  "genes": [
+   "GNAI2"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "GRM1",
+  "pmid": "9974152",
+  "family": "Gs",
+  "verdict": "unread (review; its abstract does not describe transduction by G-protein family; full text closed: no PMC or Europe PMC copy; publisher full text not open)",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Anwyl 1999, Brain Res Rev 29:83-120. GtoPdb's secondary record for target 289 comments: 'Stimulation of adenylyl cyclase via mGlu1 has been reported in transfected cell lines <Reference id=20427/> and suggested in neuronal cells <Reference id=20429/>'.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   126
+  ],
+  "genes": [
+   "GNAL"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "GRM1",
+  "pmid": "9131252",
+  "family": "Gi/o",
+  "verdict": "unread (review; its abstract does not describe transduction by G-protein family; full text closed: no PMC or Europe PMC copy; publisher full text not open)",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Conn and Pin 1997, Annu Rev Pharmacol Toxicol 37:205-37. GtoPdb's secondary record for target 289 cites these same four reviews and comments: 'Activation of the mGlu1 triggers the PTX-sensitive Gi/o signaling pathway in transfected cell lines, but its physiological role is unclear'.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   131,
+   151
+  ],
+  "genes": [
+   "GNAO1",
+   "GNAT3"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "GRM1",
+  "pmid": "19112153",
+  "family": "Gq/11",
+  "verdict": "unread (review; its abstract does not describe transduction by G-protein family; full text closed: pharmrev.aspetjournals.org closed by its robots file; www.sciencedirect.com 403; no PMC or Europe PMC copy)",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Ferraguti, Crepaldi, Nicoletti 2008, Pharmacol Rev 60:536-81. Its abstract says 'Together with subtype 5, mGlu1 receptors constitute a subgroup of receptors that couple to phospholipase C and mobilize Ca(2+) from intracellular stores', which names the effector and not the transducer.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   136
+  ],
+  "genes": [
+   "GNAQ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "GRM1",
+  "pmid": "7623957",
+  "family": "Gs",
+  "verdict": "unread (review; its abstract does not describe transduction by G-protein family; full text closed: no PMC or Europe PMC copy; publisher full text not open)",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Pin and Duvoisin 1995, Neuropharmacology 34:1-26. GtoPdb's secondary record for target 289 comments: 'Stimulation of adenylyl cyclase via mGlu1 has been reported in transfected cell lines <Reference id=20427/> and suggested in neuronal cells <Reference id=20429/>'.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   141
+  ],
+  "genes": [
+   "GNAS"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "GRM1",
+  "pmid": "9974152",
+  "family": "Gi/o",
+  "verdict": "unread (review; its abstract does not describe transduction by G-protein family; full text closed: no PMC or Europe PMC copy; publisher full text not open)",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Anwyl 1999, Brain Res Rev 29:83-120. GtoPdb's secondary record for target 289 cites these same four reviews and comments: 'Activation of the mGlu1 triggers the PTX-sensitive Gi/o signaling pathway in transfected cell lines, but its physiological role is unclear'.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   146
+  ],
+  "genes": [
+   "GNAT2"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "LPAR4",
+  "pmid": "12724320",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Several experiments have demonstrated that they can mediate adenylyl cyclase inhibition, mitogen-activated protein kinase activation, phospholipase C activation, and Ca2+ mobilization through pertussis toxin-sensitive (Gi/o) and -insensitive G proteins (G12/13 and Gq/11/14) (2, 3).",
+  "where": "Consensus connector full text of doi:10.1074/jbc.M302648200 (body through Discussion and figure legends)",
+  "held": "full text",
+  "note": "Trap: the quoted sentence, the paper's only mention of Gq/11, is about Edg-2/LPA1, Edg-4/LPA2 and Edg-7/LPA3 ('they'), not p2y9/GPR23. For p2y9/GPR23 the paper shows a Ca2+ rise ('enhanced ~2-fold by the stable expression of p2y9/GPR23' over mock CHO cells that respond themselves) and identifies no transducer for it.",
+  "system": "heterologous (CHO stable clones for Ca2+ and cAMP; RH7777, B103, PC-12 transient)",
+  "species": "human receptor",
+  "density": "Bmax 37.2 pmol/mg of protein in transiently transfected RH7777 membranes (binding only); CHO clones used for signalling: 'clones highly expressing p2y9/GPR23', flow cytometry, no Bmax",
+  "lines": [
+   158,
+   161,
+   162,
+   168
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "LPAR4",
+  "pmid": "12724320",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "Several experiments have demonstrated that they can mediate adenylyl cyclase inhibition, mitogen-activated protein kinase activation, phospholipase C activation, and Ca2+ mobilization through pertussis toxin-sensitive (Gi/o) and -insensitive G proteins (G12/13 and Gq/11/14) (2, 3).",
+  "where": "Consensus connector full text of doi:10.1074/jbc.M302648200 (body through Discussion and figure legends)",
+  "held": "full text",
+  "note": "Trap: the only mention of G12/13 is this sentence about the Edg receptors. Nothing on Rho or G12/13 for p2y9/GPR23.",
+  "system": "heterologous (CHO stable clones for Ca2+ and cAMP; RH7777, B103, PC-12 transient)",
+  "species": "human receptor",
+  "density": "Bmax 37.2 pmol/mg of protein in transiently transfected RH7777 membranes (binding only); CHO clones used for signalling: 'clones highly expressing p2y9/GPR23', flow cytometry, no Bmax",
+  "lines": [
+   159,
+   160
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "LPAR4",
+  "pmid": "12724320",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Conversely, at lower concentrations of LPA, p2y9/GPR23 might inhibit the production of cAMP via Gi, like Edg-2/LPA1, Edg-4/LPA2, and Edg-7/LPA3 (2,3).",
+  "where": "Consensus connector full text of doi:10.1074/jbc.M302648200 (body through Discussion and figure legends)",
+  "held": "full text",
+  "note": "A conjecture in the Discussion with no observation behind it. The pertussis-toxin-sensitive cAMP decrease in the paper is in MOCK-transfected CHO cells ('suggesting the existence of endogenous LPA receptors coupling with pertussis toxin-sensitive G protein (Gi/o)'); in the receptor-expressing cells the toxin 'further increased the cAMP levels'.",
+  "system": "heterologous (CHO stable clones for Ca2+ and cAMP; RH7777, B103, PC-12 transient)",
+  "species": "human receptor",
+  "density": "Bmax 37.2 pmol/mg of protein in transiently transfected RH7777 membranes (binding only); CHO clones used for signalling: 'clones highly expressing p2y9/GPR23', flow cytometry, no Bmax",
+  "lines": [
+   163,
+   164,
+   165,
+   167,
+   170,
+   171,
+   172,
+   173
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "MRGPRX2",
+  "pmid": "12915402",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "In MrgX2-expressing cells, cortistatin-stimulated increases in intracellular Ca2+ but had no effect on basal or forskolin-stimulated cAMP levels, suggesting that this receptor is Gq-coupled.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Robas, Mead, Fidock 2003. Inferred from Ca2+; no gene. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous ('MrgX2-expressing cells'; MeSH Transfection)",
+  "species": "human receptor (MeSH Humans)",
+  "density": "not stated",
+  "lines": [
+   175,
+   196
+  ],
+  "genes": [
+   "GNA11",
+   "GNAQ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "MRGPRX2",
+  "pmid": "16979137",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Here, we report that the basic molecules activate G proteins through the Mas-related gene (Mrg) receptors on mast cells, leading to mast cell degranulation.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Tatemoto et al. 2006. The abstract says G proteins are activated through Mrg receptors on mast cells and names no G-protein family. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "native per abstract (mast cells; MeSH Humans, Rats)",
+  "species": "human and rat (MeSH)",
+  "density": "not stated",
+  "lines": [
+   176,
+   179,
+   182,
+   197
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "MRGPRX2",
+  "pmid": "15823563",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "These findings suggest that MrgX2 couples with not only G(alpha q) but also G(alpha i), consistent with previous reports on the pharmacological profile of PAMP signaling.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "From 'inhibition of the forskolin-elevated cAMP accumulation' and [35S]GTPgammaS binding; no Gi/o gene resolved. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "heterologous per MeSH (Cell Line; Cricetulus); abstract does not name the cells",
+  "species": "human receptor",
+  "density": "not stated",
+  "lines": [
+   183
+  ],
+  "genes": [
+   "GNAI1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "MRGPRX2",
+  "pmid": "12915402",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "In MrgX2-expressing cells, cortistatin-stimulated increases in intracellular Ca2+ but had no effect on basal or forskolin-stimulated cAMP levels, suggesting that this receptor is Gq-coupled.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Reports a negative for the Gi/o read-out: 'no effect on basal or forskolin-stimulated cAMP levels'. Disagrees with PMID 15823563 on Gi/o. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous ('MrgX2-expressing cells'; MeSH Transfection)",
+  "species": "human receptor (MeSH Humans)",
+  "density": "not stated",
+  "lines": [
+   184,
+   187,
+   190,
+   193,
+   199,
+   202,
+   205,
+   208
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "MRGPRX2",
+  "pmid": "16979137",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Here, we report that the basic molecules activate G proteins through the Mas-related gene (Mrg) receptors on mast cells, leading to mast cell degranulation.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Tatemoto et al. 2006. The abstract says G proteins are activated through Mrg receptors on mast cells and names no G-protein family. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "native per abstract (mast cells; MeSH Humans, Rats)",
+  "species": "human and rat (MeSH)",
+  "density": "not stated",
+  "lines": [
+   185,
+   188,
+   191,
+   194,
+   200,
+   203,
+   206,
+   209
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "9030567",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Silent on Gq/11. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (transfected COS-7)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   210,
+   227,
+   244,
+   329
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8643659",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Silent on Gq/11. Abstract-level verdict: full text not read (pmc.ncbi.nlm.nih.gov answered with a human check; connector: PMC sent no full text).",
+  "system": "heterologous (Xenopus oocytes)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   211,
+   228,
+   245,
+   330
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8097884",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Silent on Gq/11. Abstract-level verdict: full text not read (pmc.ncbi.nlm.nih.gov answered with a human check; connector: PMC sent no full text).",
+  "system": "native (SH-SY5Y; rat striatum)",
+  "species": "human and rat",
+  "density": "not stated",
+  "lines": [
+   212,
+   229,
+   246,
+   331
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "7595566",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "The opioid-induced response became pertussis toxin-insensitive and was enhanced significantly upon co-expression with the alpha subunit of Gz, whereas those of Gq, G12, or G13 inhibited the opioid response.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Reads against the row: co-expressed Gq 'inhibited the opioid response'; no Gq/11 coupling reported. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open; PubMed's abstract is truncated at 250 words).",
+  "system": "heterologous (HEK293, transient, G-alpha subunits co-transfected)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   213,
+   230,
+   247,
+   332
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "10323586",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "This study indicates that mu-opioid receptors, but not delta- or kappa-opioid receptors, modulate somatic calcium channel currents in mouse PAG neurons.",
+  "where": "pmc.ncbi.nlm.nih.gov/articles/PMC1565931/ read with experiments/read_public_page.py, saved batch2_pages/651ac953d341517a.html",
+  "held": "full text",
+  "note": "Connor et al. 1999. Shows the effect is through the mu receptor (absent in MOR-1-deficient mice) and identifies no transducer: no pertussis toxin and no G-alpha measurement in the full text; its G-protein sentences cite other groups' work.",
+  "system": "native (mouse PAG neurons)",
+  "species": "mouse",
+  "density": "not stated",
+  "lines": [
+   214,
+   231,
+   248,
+   333
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8752140",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Trap: the abstract involves protein kinase C, but assigns the responses to Gi or Go by pertussis toxin. Silent on Gq/11. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "heterologous (CHO, stable)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   215,
+   232,
+   249,
+   334
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8637576",
+  "family": "Gq/11",
+  "verdict": "not about this receptor",
+  "quotation": "Here we report that G beta gamma subunits can modulate Ca2+ channels.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Herlitze et al. 1996 (Nature 380:258-62) is about G-beta-gamma modulation of Ca2+ channels, with noradrenaline in sympathetic ganglion neurons; neither the abstract nor the MeSH terms mention an opioid receptor. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   216,
+   233,
+   250,
+   335
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "12519790",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "The DAMGO-mediated PLD2 activation was inhibited by brefeldin A, an inhibitor of ADP-ribosylation factor (ARF) but not by the protein kinase C (PKC) inhibitor calphostin C indicating that opioid receptor-mediated activation of PLD2 is ARF- but not PKC-dependent.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Koch et al. 2003. About PLD2 and ARF in mu-receptor endocytosis (HEK293, rat MOR1); the abstract names no G-alpha family. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (HEK293)",
+  "species": "rat receptor",
+  "density": "not stated",
+  "lines": [
+   217,
+   234,
+   251,
+   336
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "12496346",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "pmc.ncbi.nlm.nih.gov/articles/PMC140949/ read with experiments/read_public_page.py, saved batch2_pages/0867c505030143dc.html",
+  "held": "full text",
+  "note": "Mitrovic et al. 2003. GIRK2-null mice and morphine antinociception. Gi/o appears only as framing (the quoted Introduction sentence, about GIRK2-null mice in general and citing its ref. 18, and the abstract's 'inhibitory G protein-coupled receptor agonists'); no transducer experiment on the mu receptor.",
+  "system": "native (mouse, behavioural)",
+  "species": "mouse",
+  "density": "not stated",
+  "lines": [
+   218,
+   235,
+   252,
+   337
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "7643119",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Silent on Gq/11. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "heterologous (NG108-15)",
+  "species": "rat receptor",
+  "density": "not stated",
+  "lines": [
+   219,
+   236,
+   253,
+   338
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8863832",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "The delta, mu, and kappa receptor agonists stimulated the binding of guanosine-5'-O-(3-thio)triphosphate to the alpha subunits of Gi2 and G(o) but not to the alpha subunits of other G proteins. We conclude that opioid mu, delta, and kappa receptors are selectively coupled to Gi2 and G(o) in intestinal smooth muscle.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Reads against the row, in native tissue: binding 'not to the alpha subunits of other G proteins'. Trap: the abstract contains 'phospholipase C-beta 3', which it assigns to 'the beta gamma subunits of both G proteins' (Gi2 and Go), not to Gq/11. Abstract-level verdict: full text not read (molpharm.aspetjournals.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "native (dispersed intestinal smooth muscle cells and membranes)",
+  "species": "not stated in abstract (MeSH: Guinea Pigs)",
+  "density": "not stated",
+  "lines": [
+   220,
+   237,
+   254,
+   339
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "2440052",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Experiments with intracellular application of guanosine 5'-[gamma-thio]triphosphate indicated that a guanine nucleotide-binding regulatory protein was involved in the coupling between opioid receptor and potassium channel",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "North et al. 1987. The abstract shows a G protein is involved and does not name its family. Abstract-level verdict: full text not read (pmc.ncbi.nlm.nih.gov answered with a human check; connector: PMC sent no full text).",
+  "system": "native (rat locus coeruleus neurons)",
+  "species": "rat",
+  "density": "not stated",
+  "lines": [
+   221,
+   238,
+   255,
+   340
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8863841",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Silent on Gq/11. Abstract-level verdict: full text not read (molpharm.aspetjournals.org closed by its robots file).",
+  "system": "heterologous (GH3)",
+  "species": "rat receptor",
+  "density": "not stated",
+  "lines": [
+   222,
+   239,
+   256,
+   341
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "7746271",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Silent on Gq/11. Abstract-level verdict: full text not read (molpharm.aspetjournals.org closed by its robots file).",
+  "system": "heterologous (GH3)",
+  "species": "rat receptor",
+  "density": "not stated",
+  "lines": [
+   223,
+   240,
+   257,
+   342
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "7996199",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Perfusion of GTP-gamma-S into the cells produced a rapid rundown of the Ca2+ current and occluded further effects of the opioid agonists, suggesting the involvement of a G-protein in the coupling mechanism.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Rhim and Miller 1994. The abstract shows a G protein is involved and does not name its family. The PMC page for PMC6576891 was read (batch2_pages/51927be3c83f9c72.html) and holds the abstract only. Abstract-level verdict: full text not read (www.jneurosci.org answered HTTP 403; PMC serves a scan).",
+  "system": "native (rat NTS neurons)",
+  "species": "rat",
+  "density": "not stated",
+  "lines": [
+   224,
+   241,
+   258,
+   343
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "7494457",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "These findings suggest that the mu- and kappa-receptors mediate phospholipase C activation through Gi1 alpha, and that these receptor mechanisms including downstream signalings might be inhibited by phosphorylation in vivo in the Xenopus oocyte.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Trap: phospholipase C activation here is 'through Gi1 alpha', seen only with Gi1-alpha RNA co-injected; it is not Gq/11 coupling. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "heterologous (Xenopus oocytes, Gi1-alpha RNA co-injected)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   225,
+   242,
+   259,
+   344
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8700117",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Silent on Gq/11. Abstract-level verdict: full text not read (molpharm.aspetjournals.org closed by its robots file).",
+  "system": "heterologous (HEK 293)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   226,
+   243,
+   260,
+   345
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "9030567",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "acute activation of the mu-opioid receptor inhibited the activity of adenylyl cyclases I, V, VI, and VIII, while types II, IV, and VII were stimulated and type III was not affected",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Avidor-Reiss et al. 1997. The abstract frames the receptor among 'inhibitory Gi/o-coupled receptors'; no toxin or G-alpha experiment in the abstract. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (transfected COS-7)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   261,
+   363
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAT2"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "10323586",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "This study indicates that mu-opioid receptors, but not delta- or kappa-opioid receptors, modulate somatic calcium channel currents in mouse PAG neurons.",
+  "where": "pmc.ncbi.nlm.nih.gov/articles/PMC1565931/ read with experiments/read_public_page.py, saved batch2_pages/651ac953d341517a.html",
+  "held": "full text",
+  "note": "Connor et al. 1999. Shows the effect is through the mu receptor (absent in MOR-1-deficient mice) and identifies no transducer: no pertussis toxin and no G-alpha measurement in the full text; its G-protein sentences cite other groups' work.",
+  "system": "native (acutely dissociated periaqueductal grey neurons)",
+  "species": "mouse",
+  "density": "not stated",
+  "lines": [
+   265,
+   282,
+   299,
+   316,
+   350,
+   367,
+   384,
+   401
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8637576",
+  "family": "Gi/o",
+  "verdict": "not about this receptor",
+  "quotation": "Here we report that G beta gamma subunits can modulate Ca2+ channels.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Herlitze et al. 1996 (Nature 380:258-62) is about G-beta-gamma modulation of Ca2+ channels, with noradrenaline in sympathetic ganglion neurons; neither the abstract nor the MeSH terms mention an opioid receptor. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   267,
+   284,
+   301,
+   318,
+   352,
+   369,
+   386,
+   403
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "12519790",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "The DAMGO-mediated PLD2 activation was inhibited by brefeldin A, an inhibitor of ADP-ribosylation factor (ARF) but not by the protein kinase C (PKC) inhibitor calphostin C indicating that opioid receptor-mediated activation of PLD2 is ARF- but not PKC-dependent.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Koch et al. 2003. About PLD2 and ARF in mu-receptor endocytosis (HEK293, rat MOR1); the abstract names no G-alpha family. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (HEK293)",
+  "species": "rat receptor",
+  "density": "not stated",
+  "lines": [
+   268,
+   285,
+   302,
+   319,
+   353,
+   370,
+   387,
+   404
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "12496346",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Most striking in these mice is the complete disruption of slow inhibitory postsynaptic potentials induced by receptors coupled to Gi/o (18).",
+  "where": "pmc.ncbi.nlm.nih.gov/articles/PMC140949/ read with experiments/read_public_page.py, saved batch2_pages/0867c505030143dc.html",
+  "held": "full text",
+  "note": "Mitrovic et al. 2003. GIRK2-null mice and morphine antinociception. Gi/o appears only as framing (the quoted Introduction sentence, about GIRK2-null mice in general and citing its ref. 18, and the abstract's 'inhibitory G protein-coupled receptor agonists'); no transducer experiment on the mu receptor.",
+  "system": "native (mouse, behavioural)",
+  "species": "mouse",
+  "density": "not stated",
+  "lines": [
+   269,
+   286,
+   303,
+   320,
+   354,
+   371,
+   388,
+   405
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "7643119",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "These results indicate that the mu-opioid receptor expressed from cDNA functionally couples with omega-contoxin-sensitive N-type Ca2+ channels through the action of pertussis toxin-sensitive G proteins in NG108-15 cells.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Morikawa et al. 1995. Quoted as PubMed prints it ('contoxin'). Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "heterologous (NG108-15 cells transformed to express the receptor)",
+  "species": "rat receptor",
+  "density": "not stated",
+  "lines": [
+   270,
+   372
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAT2"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "2440052",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Experiments with intracellular application of guanosine 5'-[gamma-thio]triphosphate indicated that a guanine nucleotide-binding regulatory protein was involved in the coupling between opioid receptor and potassium channel",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "North et al. 1987. The abstract shows a G protein is involved and does not name its family. Abstract-level verdict: full text not read (pmc.ncbi.nlm.nih.gov answered with a human check; connector: PMC sent no full text).",
+  "system": "native (rat locus coeruleus neurons)",
+  "species": "rat",
+  "density": "not stated",
+  "lines": [
+   272,
+   289,
+   306,
+   323,
+   357,
+   374,
+   391,
+   408
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "7996199",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Perfusion of GTP-gamma-S into the cells produced a rapid rundown of the Ca2+ current and occluded further effects of the opioid agonists, suggesting the involvement of a G-protein in the coupling mechanism.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Rhim and Miller 1994. The abstract shows a G protein is involved and does not name its family. The PMC page for PMC6576891 was read (batch2_pages/51927be3c83f9c72.html) and holds the abstract only. Abstract-level verdict: full text not read (www.jneurosci.org answered HTTP 403; PMC serves a scan).",
+  "system": "native (neurons acutely isolated from rat nucleus tractus solitarius)",
+  "species": "rat",
+  "density": "not stated",
+  "lines": [
+   275,
+   292,
+   309,
+   326,
+   360,
+   377,
+   394,
+   411
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8700117",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Both the inhibitory and stimulatory effects of morphine were blocked by naloxone or pretreatment of the transfected HEK 293 cells with pertussis toxin.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Yoshimura, Ikeda, Tabakoff 1996. Trap for the GNAT rows: 'the alpha subunit of transducin, which is considered to be the putative scavenger of the beta gamma subunits' is used as a scavenger, not as a transducer of the receptor. Abstract-level verdict: full text not read (molpharm.aspetjournals.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (HEK 293, transfected)",
+  "species": "not stated in abstract (MeSH Mice, Humans)",
+  "density": "not stated",
+  "lines": [
+   277,
+   379
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAT2"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8752140",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Both MAPK activation and increase in arachidonate release mediated by the opioid receptors were abolished by pretreatment with pertussis toxin, suggesting that these responses are mediated by Gi or Go types of GTP-binding regulatory proteins.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Fukuda et al. 1996. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "heterologous (CHO, stable)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   283,
+   385
+  ],
+  "genes": [
+   "GNAI2",
+   "GNAT3"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "7494457",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "These findings suggest that the mu- and kappa-receptors mediate phospholipase C activation through Gi1 alpha, and that these receptor mechanisms including downstream signalings might be inhibited by phosphorylation in vivo in the Xenopus oocyte.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Ueda et al. 1995. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "heterologous (Xenopus oocytes, Gi1-alpha RNA co-injected)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   293,
+   395
+  ],
+  "genes": [
+   "GNAI2",
+   "GNAT3"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "7595566",
+  "family": "Gi/o",
+  "verdict": "supports",
+  "quotation": "When pertussis toxin-sensitive G protein alpha subunits were tested under similar conditions, all three forms of alpha i and both forms of alpha o were able to enhance the opioid response to various extents.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Chan, Chiu, Wong 1995. Coupling seen with the transducer co-transfected, the qualification row 9.99 records for HRH2's GNA14 and GNA15. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open; PubMed's abstract is truncated at 250 words).",
+  "system": "heterologous (HEK293, transient, G-alpha subunits co-transfected)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   298
+  ],
+  "genes": [
+   "GNAI3"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "7746271",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Ba2+ current inhibitions by DAMGO and SRIF were attenuated by pertussis toxin pretreatment.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Piros et al. 1995. Family by pertussis toxin. Abstract-level verdict: full text not read (molpharm.aspetjournals.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (GH3 cells, stable)",
+  "species": "rat receptor",
+  "density": "not stated",
+  "lines": [
+   308,
+   410
+  ],
+  "genes": [
+   "GNAI3",
+   "GNAZ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8097884",
+  "family": "Gi/o",
+  "verdict": "supports",
+  "quotation": "Two separate antibodies raised against distinct regions of the Go alpha sequence attenuated the effect of DAMGO by 50-60%, whereas antibodies to Gi alpha 1,2 or Gi alpha 3 reduced the mu-opioid signal insignificantly or to a lesser extent.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Also: 'Addition of Go, purified from bovine brain, to membranes from pertussis toxin-treated SH-SY5Y cells restored the inhibition of adenylyl cyclase by DAMGO to 70%'. Abstract-level verdict: full text not read (pmc.ncbi.nlm.nih.gov answered with a human check; connector: PMC sent no full text).",
+  "system": "native (membranes of SH-SY5Y human neuroblastoma cells; rat brain striatum membranes)",
+  "species": "human and rat",
+  "density": "not stated in abstract",
+  "lines": [
+   314
+  ],
+  "genes": [
+   "GNAO1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8863841",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "In summary, cloned mu- and delta-opioid receptors expressed in GH3 cells voltage-dependently couple through Gi/G(o) proteins to L-type Ca2+ channels.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Piros et al. 1996. The pertussis-toxin experiment in the abstract is on the delta agonist DPDPE; the conclusion covers both receptors. Abstract-level verdict: full text not read (molpharm.aspetjournals.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (GH3 cells, stable)",
+  "species": "rat receptor",
+  "density": "not stated",
+  "lines": [
+   324
+  ],
+  "genes": [
+   "GNAO1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8643659",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "The opioid-induced effects on alpha1A and alpha1B currents were blocked by pertussis toxin and the GTP analogue guanosine 5'-[beta-thio]diphosphate.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Bourinet et al. 1996. Family by pertussis toxin. Abstract-level verdict: full text not read (pmc.ncbi.nlm.nih.gov answered with a human check; connector: PMC sent no full text).",
+  "system": "heterologous (Xenopus oocytes, coexpressed receptor and channels)",
+  "species": "not stated in abstract (MeSH Rats)",
+  "density": "not stated",
+  "lines": [
+   347
+  ],
+  "genes": [
+   "GNAT1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "8863832",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "The delta, mu, and kappa receptor agonists stimulated the binding of guanosine-5'-O-(3-thio)triphosphate to the alpha subunits of Gi2 and G(o) but not to the alpha subunits of other G proteins. We conclude that opioid mu, delta, and kappa receptors are selectively coupled to Gi2 and G(o) in intestinal smooth muscle.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Murthy and Makhlouf 1996. 'selectively coupled to Gi2 and G(o)'; which other alpha subunits were tested is not in the abstract. Abstract-level verdict: full text not read (molpharm.aspetjournals.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "native (dispersed intestinal smooth muscle cells and membranes)",
+  "species": "not stated in abstract (MeSH: Guinea Pigs)",
+  "density": "not stated",
+  "lines": [
+   356
+  ],
+  "genes": [
+   "GNAT1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OPRM1",
+  "pmid": "7595566",
+  "family": "Gi/o",
+  "verdict": "supports",
+  "quotation": "The opioid-induced response became pertussis toxin-insensitive and was enhanced significantly upon co-expression with the alpha subunit of Gz, whereas those of Gq, G12, or G13 inhibited the opioid response.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Chan, Chiu, Wong 1995. Coupling seen with the transducer co-transfected, the qualification row 9.99 records for HRH2's GNA14 and GNA15. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open; PubMed's abstract is truncated at 250 words).",
+  "system": "heterologous (HEK293, transient, G-alpha subunits co-transfected)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   400
+  ],
+  "genes": [
+   "GNAZ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OXTR",
+  "pmid": "9575824",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "In the present work we have demonstrated that OTRs are coupled to both Gi and Gq/11, using immunoprecipitation of solubilized OTR complexes and ADP ribosylation.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Strakova et al. 1998. 'Gq/11' at antibody level; no gene resolved in the abstract. Abstract-level verdict: full text not read (journals.physiology.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (CHO cells stably transfected with the rat oxytocin receptor)",
+  "species": "rat receptor",
+  "density": "not stated in abstract",
+  "lines": [
+   416
+  ],
+  "genes": [
+   "GNA14"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OXTR",
+  "pmid": "10795906",
+  "family": "Gi/o",
+  "verdict": "unread (review; abstract silent on Gi/o; full text closed: physoc.onlinelibrary.wiley.com answered HTTP 403; no PMC or Europe PMC copy)",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Soloff et al. 2000.",
+  "system": "not stated",
+  "species": "not stated",
+  "density": "not stated",
+  "lines": [
+   421,
+   431
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAT1"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "OXTR",
+  "pmid": "9575824",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "In the present work we have demonstrated that OTRs are coupled to both Gi and Gq/11, using immunoprecipitation of solubilized OTR complexes and ADP ribosylation.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Also 'partially inhibited by pertussis toxin (PTX), consistent with OTR-Gi coupling'. The only citation in the table that supports the Gi/o rows; rat receptor, heterologous, density not given in the abstract. GtoPdb's secondary Gi/o record cites it with PMID 9176188 (not in the table). Abstract-level verdict: full text not read (journals.physiology.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (CHO cells stably transfected with the rat oxytocin receptor)",
+  "species": "rat receptor",
+  "density": "not stated in abstract",
+  "lines": [
+   426,
+   436
+  ],
+  "genes": [
+   "GNAO1",
+   "GNAZ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "PTAFR",
+  "pmid": "11309383",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "Finally, PAFR mutants that could not couple to G-proteins were found to effectively mediate Tyk2 activation and signaling.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Lukashova et al. 2001. The paper reports a G-protein-INDEPENDENT pathway (Tyk2/Jak2) and names no G-alpha family; it is the source of GtoPdb's 'G protein independent mechanism' and 'Janus kinase/STAT', which the table has no row for. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "both per abstract (monocytic cell lines; transfected COS-7)",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   440,
+   445,
+   450,
+   475
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PTAFR",
+  "pmid": "14500680",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "The use of a G protein-uncoupled PAFR (D289A) mutant indicated that Jak2 activation was G protein independent.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Lukashova et al. 2003. The paper reports a G-protein-INDEPENDENT pathway (Tyk2/Jak2) and names no G-alpha family; it is the source of GtoPdb's 'G protein independent mechanism' and 'Janus kinase/STAT', which the table has no row for. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; journals.aai.org not open to this reader).",
+  "system": "both per abstract (monocytic cell lines; transfected COS-7)",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   441,
+   446,
+   451,
+   476
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PTAFR",
+  "pmid": "22570732",
+  "family": "Gq/11",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "Europe PMC fullTextXML for PMC3343035 read with experiments/read_public_page.py, saved batch2_pages/c233373fc0686554.txt; Results",
+  "held": "full text",
+  "note": "No Gq/11 statement in the full text.",
+  "system": "native (human monocytes/macrophages)",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   442,
+   447,
+   452,
+   477
+  ],
+  "genes": [
+   "GNA11",
+   "GNA14",
+   "GNA15",
+   "GNAQ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PTAFR",
+  "pmid": "14617636",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "We show that PAF activated pertussis toxin-insensitive G alpha(q) protein upon binding to its seven transmembrane receptor.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Deo, Bazan, Hunt 2004. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "native (human umbilical vein endothelial cells)",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   444
+  ],
+  "genes": [
+   "GNA14"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "PTAFR",
+  "pmid": "14617636",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "We show that PAF activated pertussis toxin-insensitive G alpha(q) protein upon binding to its seven transmembrane receptor.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Abstract reports a pertussis toxin-insensitive G-alpha-q and is silent on Gi/o. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "native (human umbilical vein endothelial cells)",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   454,
+   459,
+   464,
+   469,
+   479,
+   484,
+   489,
+   494
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PTAFR",
+  "pmid": "11309383",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "Finally, PAFR mutants that could not couple to G-proteins were found to effectively mediate Tyk2 activation and signaling.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Lukashova et al. 2001. The paper reports a G-protein-INDEPENDENT pathway (Tyk2/Jak2) and names no G-alpha family; it is the source of GtoPdb's 'G protein independent mechanism' and 'Janus kinase/STAT', which the table has no row for. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "both per abstract (monocytic cell lines; transfected COS-7)",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   455,
+   460,
+   465,
+   470,
+   480,
+   485,
+   490,
+   495
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PTAFR",
+  "pmid": "14500680",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "The use of a G protein-uncoupled PAFR (D289A) mutant indicated that Jak2 activation was G protein independent.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Lukashova et al. 2003. The paper reports a G-protein-INDEPENDENT pathway (Tyk2/Jak2) and names no G-alpha family; it is the source of GtoPdb's 'G protein independent mechanism' and 'Janus kinase/STAT', which the table has no row for. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; journals.aai.org not open to this reader).",
+  "system": "both per abstract (monocytic cell lines; transfected COS-7)",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   456,
+   461,
+   466,
+   471,
+   481,
+   486,
+   491,
+   496
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "PTAFR",
+  "pmid": "16920964",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Altogether, the data indicate that G(i) exclusively mediates chemotactic and cross-regulatory signals of the PAFR, but both G(i) and G(q) activate PI hydrolysis and exocytosis by this receptor.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Brown et al. 2006. Coupling shown with the transducer fused to the receptor; the abstract adds as background 'PAFR couples to both pertussis toxin-sensitive and pertussis toxin-insensitive G proteins'. Abstract-level verdict: full text not read (journals.aai.org answered HTTP 403; no PMC or Europe PMC copy).",
+  "system": "heterologous (RBL-2H3 rat cell line, stable; receptor-G-alpha fusion proteins)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   458,
+   483
+  ],
+  "genes": [
+   "GNAI2",
+   "GNAT2"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "PTAFR",
+  "pmid": "22570732",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "We found that pre-treatment with a PAFR antagonist and PTX inhibited the Akt phosphorylation (90% and 86% inhibition respectively) induced by oxLDL",
+  "where": "Europe PMC fullTextXML for PMC3343035 read with experiments/read_public_page.py, saved batch2_pages/c233373fc0686554.txt; Results",
+  "held": "full text",
+  "note": "Rios et al. 2012. Family by pertussis toxin; the stimulus is oxidized LDL acting through PAFR and CD36, and for PAF itself: 'When the agonist PAF was added to the macrophages, it increased the expression of CD36 and this effect was also abrogated by PTX treatment'. No Gi/o gene resolved.",
+  "system": "native (adherent human monocytes/macrophages)",
+  "species": "human",
+  "density": "not stated",
+  "lines": [
+   472,
+   497
+  ],
+  "genes": [
+   "GNAO1",
+   "GNAZ"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "PTGER4",
+  "pmid": "9013884",
+  "family": "Gi/o",
+  "verdict": "does not support",
+  "quotation": "In HepG2 cells stably transfected with the chimeric rEP3hEP4R cDNA PGE2 did not increase cAMP formation characteristic of Gs coupling but attenuated the forskolin-stimulated cAMP synthesis characteristic of Gi coupling.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Trap: the Gi coupling reported is that of the rat EP3beta portion of the hybrid ('the hybrid receptor behaved both in binding and in functional coupling characteristics as the native rat EP(3beta)R'), not of EP4. The title's 'confers agonist-dependent coupling control to Gi' would be misattributed by a keyword sweep. GtoPdb's Gi/o record for target 343 cites other papers (12566441, 15855407, 22002714, 22012553), none in the table. Abstract-level verdict: full text not read (no PMC or Europe PMC copy; publisher full text not open).",
+  "system": "heterologous (HEK293 transient for binding; HepG2 stable for cAMP), chimeric receptor",
+  "species": "rat EP3beta receptor body with the human EP4 C-terminal domain",
+  "density": "not stated",
+  "lines": [
+   498,
+   499,
+   500,
+   502,
+   504,
+   505,
+   506,
+   507
+  ],
+  "genes": [
+   "GNAI1",
+   "GNAI2",
+   "GNAI3",
+   "GNAO1",
+   "GNAT1",
+   "GNAT2",
+   "GNAT3",
+   "GNAZ"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "S1PR3",
+  "pmid": "10383399",
+  "family": "G12/13",
+  "verdict": "does not support",
+  "quotation": "",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Abstract silent on G12/13. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (Xenopus oocytes, receptor mRNA injected; G-alpha co-injected)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   510,
+   512
+  ],
+  "genes": [
+   "GNA12",
+   "GNA13"
+  ],
+  "fifth": false
+ },
+ {
+  "receptor": "S1PR3",
+  "pmid": "10488065",
+  "family": "G12/13",
+  "verdict": "supports the family but not the gene",
+  "quotation": "It is quite clear that although Edg-1 couples strictly to Gi, Edg-3 and Edg-5 couple to Gi, Gq, and G13.",
+  "where": "Consensus connector full text of doi:10.1074/jbc.274.39.27351 (Introduction through Discussion and figure legends); Results and Fig. 7",
+  "held": "full text",
+  "note": "Windh et al. 1999. Direct [35S]GTPgammaS binding to immunoprecipitated G-alpha, with the transducer supplied by co-expression. For Edg-3 only Gi2, Gq and G13 were tested (Fig. 7). Trap: 'other members of the Gi family (Gi1, Gi3, Go, and Gz; not shown)' and the 650 fmol/10^5 cells density are about Edg-1. G12 is not reported for Edg-3.",
+  "system": "heterologous, reconstituted (Sf9 insect cells co-infected with baculoviruses for the receptor and mammalian G-alpha, beta1, gamma2)",
+  "species": "human receptor",
+  "density": "not measured: 'Expression of Edg-3 and Edg-5 was not quantified, as the receptors were not epitope-tagged'",
+  "lines": [
+   511
+  ],
+  "genes": [
+   "GNA12"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "S1PR3",
+  "pmid": "10488065",
+  "family": "Gq/11",
+  "verdict": "supports the family but not the gene",
+  "quotation": "It is quite clear that although Edg-1 couples strictly to Gi, Edg-3 and Edg-5 couple to Gi, Gq, and G13.",
+  "where": "Consensus connector full text of doi:10.1074/jbc.274.39.27351 (Introduction through Discussion and figure legends); Results and Fig. 7",
+  "held": "full text",
+  "note": "Windh et al. 1999. Direct [35S]GTPgammaS binding to immunoprecipitated G-alpha, with the transducer supplied by co-expression. For Edg-3 only Gi2, Gq and G13 were tested (Fig. 7). Trap: 'other members of the Gi family (Gi1, Gi3, Go, and Gz; not shown)' and the 650 fmol/10^5 cells density are about Edg-1.",
+  "system": "heterologous, reconstituted (Sf9 insect cells co-infected with baculoviruses for the receptor and mammalian G-alpha, beta1, gamma2)",
+  "species": "human receptor",
+  "density": "not measured: 'Expression of Edg-3 and Edg-5 was not quantified, as the receptors were not epitope-tagged'",
+  "lines": [
+   517
+  ],
+  "genes": [
+   "GNA15"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "S1PR3",
+  "pmid": "10383399",
+  "family": "Gi/o",
+  "verdict": "supports the family but not the gene",
+  "quotation": "Galphaqi or Galphaq co-injection also potentiated the EDG-5 and EDG-3 mediated responses to SPP. These data suggest that SPP receptors couple differentially to the Gq and Gi pathway.",
+  "where": "PubMed connector, abstract of the PubMed record",
+  "held": "abstract",
+  "note": "Weak for EDG-3: the Gi inference rests on potentiation by a chimeric Galphaqi; the abstract's clear Gi case is EDG-1. Abstract-level verdict: full text not read (www.jbc.org closed by its robots file; no PMC or Europe PMC copy).",
+  "system": "heterologous (Xenopus oocytes, receptor mRNA injected; G-alpha co-injected)",
+  "species": "not stated in abstract",
+  "density": "not stated",
+  "lines": [
+   522,
+   532
+  ],
+  "genes": [
+   "GNAI3",
+   "GNAT3"
+  ],
+  "fifth": true
+ },
+ {
+  "receptor": "S1PR3",
+  "pmid": "10488065",
+  "family": "Gq/11",
+  "verdict": "supports",
+  "quotation": "Gq was additionally activated by Edg-3 and Edg-5 but only in the presence of S1P",
+  "where": "Consensus connector full text of doi:10.1074/jbc.274.39.27351 (Introduction through Discussion and figure legends); Results and Fig. 7",
+  "held": "full text",
+  "note": "Windh et al. 1999. Direct [35S]GTPgammaS binding to immunoprecipitated G-alpha, with the transducer supplied by co-expression. For Edg-3 only Gi2, Gq and G13 were tested (Fig. 7). Trap: 'other members of the Gi family (Gi1, Gi3, Go, and Gz; not shown)' and the 650 fmol/10^5 cells density are about Edg-1.",
+  "system": "heterologous, reconstituted (Sf9 insect cells co-infected with baculoviruses for the receptor and mammalian G-alpha, beta1, gamma2)",
+  "species": "human receptor",
+  "density": "not measured: 'Expression of Edg-3 and Edg-5 was not quantified, as the receptors were not epitope-tagged'",
+  "lines": [
+   527
+  ],
+  "genes": [
+   "GNAQ"
+  ],
+  "fifth": true
+ }
+]

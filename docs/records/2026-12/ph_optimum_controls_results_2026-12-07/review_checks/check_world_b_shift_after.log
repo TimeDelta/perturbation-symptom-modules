@@ -1,0 +1,12 @@
+0 A own sensitivity largest fraction per compartment [0.9, 0.9, 0.9, 0.9, 0.9] perturbations with a shift >= 0.1 pH somewhere 59
+0 B own sensitivity largest fraction per compartment [0.9, 0.9, 0.9, 0.9, 0.9] perturbations with a shift >= 0.1 pH somewhere 62
+0 B A's sensitivity largest fraction per compartment [0.173, 0.295, 0.107, 0.199, 0.215] perturbations with a shift >= 0.1 pH somewhere 9
+0 B_clean own sensitivity largest fraction per compartment [0.9, 0.9, 0.9, 0.9, 0.9] perturbations with a shift >= 0.1 pH somewhere 59
+1 A own sensitivity largest fraction per compartment [0.9, 0.9, 0.9, 0.9, 0.9] perturbations with a shift >= 0.1 pH somewhere 93
+1 B own sensitivity largest fraction per compartment [0.9, 0.9, 0.9, 0.9, 0.9] perturbations with a shift >= 0.1 pH somewhere 86
+1 B A's sensitivity largest fraction per compartment [0.148, 0.24, 0.373, 0.166, 0.275] perturbations with a shift >= 0.1 pH somewhere 26
+1 B_clean own sensitivity largest fraction per compartment [0.9, 0.9, 0.9, 0.9, 0.9] perturbations with a shift >= 0.1 pH somewhere 93
+2 A own sensitivity largest fraction per compartment [0.9, 0.9, 0.9, 0.9, 0.9] perturbations with a shift >= 0.1 pH somewhere 74
+2 B own sensitivity largest fraction per compartment [0.9, 0.9, 0.9, 0.9, 0.9] perturbations with a shift >= 0.1 pH somewhere 82
+2 B A's sensitivity largest fraction per compartment [0.157, 0.17, 0.08, 0.355, 0.22] perturbations with a shift >= 0.1 pH somewhere 8
+2 B_clean own sensitivity largest fraction per compartment [0.9, 0.9, 0.9, 0.9, 0.9] perturbations with a shift >= 0.1 pH somewhere 74

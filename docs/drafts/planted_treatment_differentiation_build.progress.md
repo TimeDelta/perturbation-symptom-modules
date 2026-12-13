@@ -135,3 +135,173 @@ Appended after each step.
   regenerated status page differs only by its stamp and a "Register defects: unregistered ..." line naming the same
   two pages; regenerated to check, then restored) and `test_the_file_index_is_current`. Left for the session that
   registers the pages and regenerates the index pages. No study-sheet stamp test fails.
+
+## 7 December 2026: the changes ruled on 7 December
+
+Engineering on any model; the numbers are reported, not interpreted. Worktree `.claude/worktrees/test1-1207`, local
+branch `test1-rulings-1207` from `6f9a41db` (where decision 9.162 records the owner's 7 December rulings on test 1:
+the paragraph "Test 1 was read on Fable on 5 December 2026"). Nothing pushed. What is to be built, from 9.162 and
+section 5 of `docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-05.md`: (1) a potency-varied
+reliever set (matched dose times a factor in 0.1 to 10) with agreement with the planted truth beside the own rank;
+(2) the module-free reading as a comparator; (3) reversed-sign compounds; (4) the sign-blind derivation as a
+deliberately broken one; (5) fault 1, `calibrated_dose` searching up from dose zero for the first crossing; (6) fault
+2, the negative control's description; (7) the page saying what its rows establish and what test 1 is said to show.
+Not ruled and not changed: the construct weighting, the opposition unit, the primary reading, the default seeds and
+couplings.
+
+### Step 7.1: read
+
+- Read row 9.162's paragraph of 7 December, sections 1.2 to 1.6, 3.1 to 3.3, 4 and 5 of the reading, and the probes
+  `world_probe.py` and `refused_pattern.py` (the potency draw there: factor 10 ** uniform(-1, 1) per reliever, one
+  stream per world; the module-free reading: minus the sum over training rows of cosine(compound's scaled field, the
+  row's) times the row's centred mean label over the construct; the sign-blind derivation: `derived_relief(-|drive|)`;
+  the reversed-sign compounds: minus the relievers' sources).
+- Next: implement in `experiments/run_planted_treatment_differentiation.py`; `derived_relief.py` needs no new option
+  (the sign-blind derivation passes `-|drive|` to it).
+
+### Step 7.2: the code (uncommitted)
+
+- `experiments/run_planted_treatment_differentiation.py`:
+  - fault 1: new `first_crossing_dose` (a log grid of 10 points per decade over [1e-12, 1e6], evaluated in one
+    call; the first grid step on which the value goes from above the target to at or below it is the bracket; 60
+    bisections on log t inside it); `calibrated_dose` now calls it, its docstring no longer states monotonicity and
+    says what the bisection over the whole range did until 7 December 2026.
+  - new compound sets in `RELIEVER_SETS`, appended after the two of 5 December so that their pooled nulls keep their
+    streams: `potency_varied` (`potency_varied_relievers`: factor 10 ** uniform(-1, 1) per reliever on the new
+    `POTENCY_STREAM` = 46,000; `TreatmentSettings.potency_factor_span` = 10) and `reversed_sign`
+    (`reversed_sign_compounds`).
+  - new rows: `module_free` (`module_free_relief`) and the sign-blind derivation (`sign_blind_relief`, key
+    `SIGN_BLIND`, primary reading, every arm and set); `agreement_with_truth` (mean Spearman over classes; share of
+    classes whose top compound is among the truth's top) on every row and set; `control_drive_range` recorded per
+    world as `negative_control_planted_drive`.
+  - fault 2: the module docstring, `every_module_relievers`' docstring, the CHOICES entry and the page's text on the
+    control rewritten (each module's three sources dosed to give beta alone; added, they reach other modules; the
+    null valid because compound d has no tie to class d); LEFT_OUT updated.
+  - item 7: page sections "What test 1 is said to show" (the 7 December wording of 9.162) and "What the rows
+    establish"; new tables "Direction", "Agreement with the planted truth", "The negative control's planted drive";
+    a "Ruled on 7 December 2026" list (also in the JSON as `ruled_on_7_december_2026`). The module docstring's first
+    paragraph now carries the ruled description of what test 1 shows.
+- Smoke run (seed 0, kappa 2, 120 nodes, 80 training, 5 epochs) writes the page: 11 s.
+- A scratch comparison of the old calibration (bisection over the whole range, copied from 6f9a41db) against the
+  new one on every pattern of seeds 0 to 4, 5 and 8 at both couplings is running.
+- Next: tests, then the comparison's result.
+
+### Step 7.3: does the chosen dose change at seeds 0 to 4? (7 December 2026)
+
+- Scratch script (not kept): for every pattern the run calibrates (8 relievers and 64 control patterns per world),
+  the dose by the old calibration (the bisection over [1e-12, 1e6] of commit 6f9a41db, 80 steps) against the new
+  one, at seeds 0 to 4, 5 and 8, kappa 1 and 4, 1000 training perturbations, 600 nodes. Measured on synthetic worlds
+  only. 16 min.
+- Printed: at every world of seeds 0 to 4 and both couplings, the largest relative difference between the two doses
+  is 0.0 (the same floating-point dose for all 72 patterns of each world), so no reliever's or control pattern's dose
+  changes and no number of the page's cells of 5 December can move through the calibration. The old calibration
+  refuses one pattern at seed 5, kappa 1 (`one_module_each`, module 0) and one at seed 8, kappa 4
+  (`every_module_equally`, compound 5, module 0); the new one calibrates both. Seed 5 kappa 4 and seed 8 kappa 1:
+  no refusal and no difference.
+- Tests: `tests/test_planted_treatment_differentiation.py` extended (first crossing of a non-monotone value against
+  the old bisection, which converges on the last falling crossing; refusals; the calibrated dose is the first on a
+  fine grid below it; seeds 5 and 8 at full size no longer raise; the control's drive range; the potency-varied set;
+  the reversed-sign set; the sign-blind derivation; the module-free reading; agreement with the truth; the tiny run's
+  new sections and JSON keys). 27 passed in 127 s (the two full-size worlds take 18 s and 62 s, while the comparison
+  ran beside them). ruff: all checks passed.
+- Next: `tests/test_derived_relief.py` and `tests/test_documentation_process.py`; commit the code; run the script.
+
+### Step 7.4: the page regenerated (7 December 2026)
+
+- Code committed at `75e9b324` (on `test1-rulings-1207`), then the page's own command,
+  `PYTHONPATH=. python experiments/run_planted_treatment_differentiation.py --workers 4`: seeds 0 to 4, kappa 1 and
+  4, 1000 training and 1000 test perturbations, 600 nodes, 10 worlds; stamp at commit 75e9b324 (clean). 324 s, against
+  73 s for the page of 5 December (57 s for the first run at e888a50): the machine was shared (load average 18 on 4 cores from other sessions' jobs); a profile of one
+  world alone (seed 3, kappa 4) took 30 s, of which 17.7 s is the calibration's 4,392 field evaluations. Wrote
+  `docs/generated/planted_treatment_differentiation.md` and `.json`. Synthetic worlds only; nothing on v5.
+- Against the page of 5 December (its JSON kept in scratch before the run): all 260 own-rank lists and relief
+  matrices of the two old compound sets are bit-identical, every exact p is equal, and all 52 old pooled cells have
+  the same mean rank, normalised score and pooled p. Every reliever and control source size is identical. So no
+  number of the old page moved; what changed is the text and the added rows.
+- New rows, primary reading, mean own rank over 5 worlds (kappa 1 / kappa 4), reported, not interpreted:
+  potency-varied set: planted truth 1.12 / 1.02, planted 1.10 / 1.02, true modules 1.10 / 1.05, grown 2.20 / 2.10,
+  module-free 1.73 / 1.68. Reversed-sign set: planted truth 8.00 / 8.00, planted 8.00 / 8.00, true modules
+  8.00 / 7.97, grown 6.95 / 7.03, module-free 7.25 / 7.33. Module-free on the relievers 1.75 / 1.68 (grown 2.05 /
+  1.98), on the control 4.70 / 4.72. Sign-blind derivation on the relievers and on the reversed-sign set alike:
+  planted 1.00 / 1.02, true modules 1.00 / 1.05, grown 1.80 / 1.85; on the control 4.62 to 5.05.
+- Agreement with the planted truth (mean Spearman over classes, then over worlds; kappa 1 / 4): relievers: planted
+  0.88 / 0.91, true modules 0.84 / 0.83, grown 0.53 / 0.66, module-free 0.72 / 0.69; potency-varied: planted
+  0.87 / 0.90, true modules 0.85 / 0.80, grown 0.51 / 0.66, module-free 0.65 / 0.64. Top compound is the truth's
+  (share of classes), potency-varied: planted 0.97 / 1.00, true modules 0.97 / 0.97, grown 0.68 / 0.65, module-free
+  0.55 / 0.62.
+- The negative control's planted drive over the five worlds: -9.1 to -1.3 at kappa 1, -5.35 to +3.19 at kappa 4
+  (each module's sources alone: -2.944); sd across the modules within a compound 0.534 and 0.375.
+- Next: seeds 0 to 9 at both couplings as a check, written to the scratchpad only (running); then the test files
+  and the commit of the page.
+
+### Step 7.5: seeds 0 to 9 at both couplings, a check (7 December 2026; numbers here only, not on the page)
+
+- `PYTHONPATH=. python experiments/run_planted_treatment_differentiation.py --workers 4 --seeds 0 1 2 3 4 5 6 7 8 9`
+  with `--markdown-output` and `--json-output` in the session's scratchpad (not kept), code at 75e9b324 (the stamp
+  reads `-dirty` only because this log was being appended to): all 20 worlds ran, 501 s on the shared machine,
+  exit 0. Seeds 5 (kappa 1) and 8 (kappa 4), where the run stopped before 7 December, now run. Synthetic worlds
+  only; nothing on v5.
+- Seeds 5 to 9, primary reading, mean own rank over 5 worlds (kappa 1 / kappa 4), reported, not interpreted:
+  relievers: planted truth 1.00 / 1.00, planted 1.00 / 1.00, true modules 1.00 / 1.02, grown 1.80 / 1.70,
+  module-free 1.32 / 1.43; every one of the 5 worlds at exact p <= 0.05 for each of these rows at both couplings.
+  Negative control: 4.28 to 4.67 at kappa 1, 4.47 to 5.30 at kappa 4; no world at p <= 0.05 except the module-free
+  reading at kappa 4 (1 of 5). Potency-varied: planted truth 1.02 / 1.18, planted 1.02 / 1.00, true modules
+  1.02 / 1.10, grown 1.93 / 1.73, module-free 1.32 / 1.45. Reversed-sign: planted truth 8.00 / 8.00, planted
+  8.00 / 8.00, true modules 8.00 / 7.97, grown 7.20 / 7.30, module-free 7.67 / 7.58. Sign-blind derivation (relievers
+  and reversed-sign alike): planted 1.00 / 1.00, true modules 1.00 / 1.07, grown 1.38 / 1.48.
+- Seeds 5 to 9, mean Spearman with the planted truth (kappa 1 / 4), relievers: planted 0.92 / 0.93, true modules
+  0.87 / 0.80, grown 0.57 / 0.65, module-free 0.82 / 0.82; potency-varied: planted 0.89 / 0.91, true modules
+  0.88 / 0.81, grown 0.57 / 0.65, module-free 0.77 / 0.76.
+- Seeds 5 to 9, the negative control's planted drive: -4.68 to -1.99 at kappa 1, -4.83 to +1.99 at kappa 4.
+- Pooled over seeds 0 to 9, relievers, primary reading: grown 1.925 / 1.837, module-free 1.538 / 1.550. The
+  module-free 1.538 at kappa 1 differs from the record's and decision 9.162's 1.56 (the probe's 1.5625) only through
+  seed 5, kappa 1, whose relievers the probe redrew after a refused calibration while this script keeps the first
+  crossing: 1.25 here against 1.5 in the probe (world_probe.json); the other nine worlds agree. At seed 8, kappa 4
+  the negative control is likewise not the probe's (the probe redrew it): module-free 3.62 (exact p 0.049) against
+  the probe's 4.25; that is the one control world at p <= 0.05 above. Reported, not interpreted.
+- The three test files after the regeneration: `tests/test_planted_treatment_differentiation.py`,
+  `tests/test_derived_relief.py`, `tests/test_documentation_process.py`: 112 passed in 420 s.
+- Next: commit the page, its JSON and this log on `test1-rulings-1207`. Not pushed; the regenerated pages of the
+  decision log are not this build's. When the build lands on `main`, the landing session updates row 9.162's status
+  cell (which says the 7 December items are "ruled 7 December 2026, not built") and the 9.162 entry of
+  `configs/decision_status.json` (its reason, "test 1's changes ruled on 7 December 2026 are owed as a build", and its
+  `row_sha256`) to say the build landed, at the landed commit, with the page; then regenerates the pages in a commit
+  of their own (the two-commit rule).
+
+### Step 7.6: the review's findings checked and fixed (7 December 2026)
+
+- Eighteen findings from three reviewers of `bd7d9d2b`, each checked against the code, `git log` or a run before it
+  was acted on. All held; none changes a number. Fixed in `experiments/run_planted_treatment_differentiation.py`:
+  the module docstring's quotes (the sign-blind derivation "2 yes", the module-free reading "that's a good control";
+  "5.3: yes" is the potency arm's); the dated history of the control's description (`git log -S "opposes every
+  module equally"`: removed by 632ae087 on 5 December 2026, not 7 December; the page of 5 December still said "in
+  which no differentiation exists"), in the module docstring and the RULED_ON_7_DECEMBER item; the potency factors'
+  stream (only the log-uniform distribution is the probe's; the stream is POTENCY_STREAM, not the probe's
+  `[seed, 91000, 2]`, so the potency-varied numbers are not section 3.3's), in the docstring and CHOICES; the cause of
+  the non-monotone dose response marked as the reading's inference in calibrated_dose's docstring; the page's gloss
+  of the module-free reading (minus the cosine-weighted centred labels, so a compound relieves what the
+  perturbations it is the opposite of induce); "own compound" and "by the row's relief" in the primary-table and
+  per-class headers; the Run bullet's matched dose given its antecedent; the "Ruled on 7 December 2026" list
+  introduced as "built here, with what stays unruled" and pointing to the section "What test 1 is said to show".
+- In this log: 73 s for the page of 5 December (57 s was the first run at e888a50); the 1.538 against 1.56 note and
+  the landing session's 9.162 status update added to step 7.5.
+- Run to check the 1.538 finding: `PYTHONPATH=. python experiments/run_planted_treatment_differentiation.py --workers 2
+  --seeds 5 8` into the session's scratchpad (not kept), code as at `bd7d9d2b` plus text-only edits: 4 worlds, exit
+  0, 65 s. Module-free on the relievers at seed 5, kappa 1: 1.25 (exact p 2.5e-05); module-free on the control at
+  seed 8, kappa 4: 3.62 (exact p 0.049). Synthetic worlds only; nothing on v5.
+- Next: ruff, the three test files, commit the code and this log, regenerate the page with its own command
+  (`PYTHONPATH=. python experiments/run_planted_treatment_differentiation.py --workers 4`), check that only text,
+  stamp and run time moved, commit the page.
+
+### Step 7.7: the page regenerated after the review's fixes (7 December 2026)
+
+- Text fixes committed at `6a24f4e4`. ruff: all checks passed. `tests/test_planted_treatment_differentiation.py` and
+  `tests/test_derived_relief.py`: 47 passed in 98 s; `tests/test_documentation_process.py`: 65 passed in 196 s.
+- `PYTHONPATH=. python experiments/run_planted_treatment_differentiation.py --workers 4` (the page's own command):
+  seeds 0 to 4, kappa 1 and 4, 10 worlds, exit 0, 216 s; stamp at commit 6a24f4e4 (clean). Synthetic worlds only;
+  nothing on v5.
+- Against the page at `bd7d9d2b` (JSON compared key by key): 16 differences, all in the stamp, the commit, the run
+  times and the three changed text entries (two of RULED_ON_7_DECEMBER, one of CHOICES); no measured number moved.
+  The Markdown differs in the same text and in the headers and bullets edited in step 7.6.
+- Next: commit the page, its JSON and this log on `test1-rulings-1207`. Not pushed; on landing, the 9.162 status
+  update of step 7.5 is owed.

@@ -1,0 +1,21 @@
+seed 5 kappa 1: the script's one_module_relievers raises: the pattern cannot take module 0 to minus its half-way value
+   module 0: target -0.151; value at dose 1e-7 -4.11e-06, lowest -0.895 at dose 1, at dose 1e6 1.65; steps of the dose grid on which the value rises: 12 of 26; crossings of the target: 2
+      dose: value  1e-07: -4.11e-06  1e-06: -4.11e-05  1e-05: -0.00041  1e-04: -0.00408  1e-03: -0.0384  1e-02: -0.254  1e-01: -0.716  1e+00: -0.895  1e+01: -0.62  1e+02: -0.186  1e+03: 0.272  1e+04: 0.732  1e+05: 1.19  1e+06: 1.65
+seed 0 kappa 1: the script's one_module_relievers runs
+   module 0: target -0.1046; value at dose 1e-7 -5.54e-06, lowest -17.5 at dose 1e+06, at dose 1e6 -17.5; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 1: target -0.1416; value at dose 1e-7 -3.74e-06, lowest -6.92 at dose 1e+06, at dose 1e6 -6.92; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 2: target -0.01909; value at dose 1e-7 -6.13e-06, lowest -17.5 at dose 1e+06, at dose 1e6 -17.5; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 3: target -0.189; value at dose 1e-7 -4.45e-06, lowest -13.8 at dose 1e+06, at dose 1e6 -13.8; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 4: target -0.07634; value at dose 1e-7 -5.04e-06, lowest -14.4 at dose 1e+06, at dose 1e6 -14.4; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 5: target -0.2075; value at dose 1e-7 -6.16e-06, lowest -11.5 at dose 1e+06, at dose 1e6 -11.5; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 6: target -0.1167; value at dose 1e-7 -3.7e-06, lowest -10.4 at dose 1e+06, at dose 1e6 -10.4; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 7: target -0.1625; value at dose 1e-7 -5e-06, lowest -10.3 at dose 1e+06, at dose 1e6 -10.3; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+seed 0 kappa 4: the script's one_module_relievers runs
+   module 0: target -0.01836; value at dose 1e-7 -5.12e-06, lowest -17.4 at dose 1e+06, at dose 1e6 -17.4; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 1: target -0.04268; value at dose 1e-7 -4.5e-06, lowest -7.85 at dose 1e+06, at dose 1e6 -7.85; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 2: target -0.0009686; value at dose 1e-7 -6.72e-06, lowest -17.7 at dose 1e+06, at dose 1e6 -17.7; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 3: target -0.03598; value at dose 1e-7 -4.64e-06, lowest -17.1 at dose 1e+06, at dose 1e6 -17.1; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 4: target -0.002542; value at dose 1e-7 -5.14e-06, lowest -14.7 at dose 1e+06, at dose 1e6 -14.7; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 5: target -0.02999; value at dose 1e-7 -6.45e-06, lowest -11.3 at dose 1e+06, at dose 1e6 -11.3; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 6: target -0.007615; value at dose 1e-7 -3.02e-06, lowest -6.99 at dose 1e+06, at dose 1e6 -6.99; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1
+   module 7: target -0.02743; value at dose 1e-7 -5.73e-06, lowest -16.5 at dose 1e+06, at dose 1e6 -16.5; steps of the dose grid on which the value rises: 0 of 26; crossings of the target: 1

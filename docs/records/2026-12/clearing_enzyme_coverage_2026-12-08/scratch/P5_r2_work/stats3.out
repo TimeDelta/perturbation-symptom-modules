@@ -1,0 +1,78 @@
+srcset [('FDA label', 143), ('none read', 63), ('FDA label; EMA product information', 40), ('FDA label; primary literature', 36), ('ChEMBL (literature-referenced)', 14), ('primary literature', 11), ('FDA label; ChEMBL (literature-referenced)', 9), ('FDA label; FDA examples table (same agency as the label, a different document)', 9), ('EMA product information', 7), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document)', 6), ('FDA label; EMA product information; FDA examples table (same agency as the label, a different document)', 4), ('EMA product information; primary literature', 3), ('CPIC level B (rests on the unopened ClinPGx policy)', 3), ('FDA label; FDA examples table (same agency as the label, a different document); CPIC level B (rests on the unopened ClinPGx policy)', 3), ('FDA label; primary literature; FDA examples table (same agency as the label, a different document)', 3), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document); CPIC level B (rests on the unopened ClinPGx policy)', 3), ('FDA label; EMA product information; ChEMBL (literature-referenced)', 3), ('primary literature; FDA examples table (same agency as the label, a different document)', 2), ('CPIC level A (rests on the unopened ClinPGx policy)', 2), ('FDA label; CPIC level A (rests on the unopened ClinPGx policy)', 2), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document); EMA product information; CPIC level B (rests on the unopened ClinPGx policy)', 2), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document); FDA examples table (same agency as the label, a different document); CPIC level A (rests on the unopened ClinPGx policy)', 2), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document); primary literature', 2), ('FDA label; CPIC level B (rests on the unopened ClinPGx policy)', 2), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document); CPIC level A (rests on the unopened ClinPGx policy)', 2), ('FDA label; FDA examples table (same agency as the label, a different document); CPIC level A (rests on the unopened ClinPGx policy)', 2), ('ChEMBL (literature-referenced); primary literature', 2), ('FDA label; ChEMBL (literature-referenced); FDA examples table (same agency as the label, a different document)', 1), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document); EMA product information', 1), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document); primary literature; CPIC level A (rests on the unopened ClinPGx policy)', 1), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document); EMA product information; ChEMBL (literature-referenced); CPIC level A (rests on the unopened ClinPGx policy)', 1), ('EMA product information; FDA examples table (same agency as the label, a different document)', 1), ("an earlier FDA label, through ChEMBL's citation of it (the sentence was not located in the label read)", 1), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document); FDA examples table (same agency as the label, a different document)', 1), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document); FDA examples table (same agency as the label, a different document); CPIC level A/B (rests on the unopened ClinPGx policy)', 1), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document); CPIC level A/B (rests on the unopened ClinPGx policy)', 1), ('FDA label; FDA Table of Pharmacogenetic Associations (same agency as the label, a different document); ChEMBL (literature-referenced)', 1)]
+cpic alone [('amitriptyline', 'CYP2C19', 'A', 'contributing', 'Yes'), ('clomipramine', 'CYP2C19', 'B', 'contributing', 'Yes'), ('imipramine', 'CYP2C19', 'B', 'contributing', 'Yes'), ('sertraline', 'CYP2B6', 'B', 'contributing', 'Yes'), ('sertraline', 'CYP2C19', 'A', 'contributing', 'Yes')]
+NONE ['acamprosate', 'amantadine', 'amisulpride', 'apomorphine', 'cabergoline', 'eptinezumab', 'gabapentin', 'levetiracetam', 'lisdexamfetamine', 'memantine', 'milnacipran', 'paliperidone', 'pramipexole', 'pregabalin', 'varenicline', 'vigabatrin', 'ziconotide']
+NOEDGE 74
+  articaine |  | main | FDA label | 0b0cbbec |  | 
+  benperidol |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row; not an EMA centrally authorised product; not in FD
+  benztropine |  | unknown | none read |  |  | label names no enzyme
+  betahistine |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row; not in FDA's tables or CPIC
+  bromazepam |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row; not in FDA's tables or CPIC
+  bupivacaine |  | unknown | none read |  |  | single-ingredient label read (set 0e6a55f0-5107-4ea9-9ee1-5c6c09bbe4a6) names no enzyme
+  butorphanol |  | unknown | none read |  |  | 
+  chlordiazepoxide |  | unknown | none read |  |  | label read is a combination product's
+  clonidine |  | unknown | none read |  |  | 
+  dihydrocodeine |  | unknown | none read |  |  | only a combination label exists on openFDA; it names no enzyme for this ingredient
+  diphenhydramine |  | unknown | none read |  |  | 
+  disulfiram |  | unknown | none read |  |  | 
+  dothiepin |  | unknown | none read |  |  | openFDA: no label (queried as dosulepin and dothiepin); ChEMBL: no metabolism row; not in FDA's tables or CPIC
+  droperidol |  | unknown | none read |  |  | 
+  dyclonine |  | unknown | none read |  |  | 
+  entacapone |  | unknown | none read |  |  | 
+  eslicarbazepine |  | unknown | none read |  |  | 
+  ethotoin |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  etomidate |  | unknown | FDA label | 0820f15a |  | 
+  felbamate |  | unknown | none read |  |  | 
+  flunitrazepam |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  fluphenazine |  | unknown | none read |  |  | 
+  flurazepam |  | unknown | none read |  |  | 
+  hydromorphone |  | main | FDA label | 18f6f54e |  | 
+  hydroxybutyrate |  | unknown | none read |  |  | 
+  hydroxyzine |  | unknown | none read |  |  | 
+  isocarboxazid |  | unknown | none read |  |  | 
+  lasmiditan |  | unknown | FDA label | aea3358c |  | 
+  lidocaine |  | unknown | none read |  |  | 
+  maprotiline |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  mepivacaine |  | unknown | none read |  |  | 
+  meprobamate |  | unknown | none read |  |  | 
+  methohexital |  | unknown | none read |  |  | 
+  methsuximide |  | unknown | none read |  |  | 
+  methysergide |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  moclobemide |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  molindone |  | unknown | none read |  |  | 
+  nalbuphine |  | unknown | none read |  |  | 
+  naltrexone |  | unknown | none read |  |  | 
+  naratriptan |  | unknown | FDA label | 41c29652 |  | 
+  neostigmine |  | unknown | none read |  |  | 
+  nicotine |  | unknown | none read |  |  | ChEMBL names FMO3, aldehyde oxidase and "Cytochrome P450s" (PMID 15734728); CYP2A6 to be sourced
+  oxcarbazepine |  | unknown | none read |  |  | 
+  oxymorphone |  | main | FDA label | 06af7dff |  | 
+  pentazocine |  | unknown | none read |  |  | label read is a combination product's
+  pentobarbital |  | unknown | none read |  |  | 
+  pergolide |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  phenelzine |  | main | FDA label | 40483372 |  | 
+  pilocarpine |  | unknown | none read |  |  | 
+  prilocaine |  | unknown | none read |  |  | label read is a combination product's
+  primidone |  | unknown | none read |  |  | 
+  procaine |  | unknown | none read |  |  | the only label found is a penicillin combination
+  prochlorperazine |  | unknown | none read |  |  | 
+  procyclidine |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  promazine |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  propoxyphene |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no molecule matched the name queried
+  pyridostigmine |  | contributing | FDA label | 0b296555 |  | 
+  quazepam |  | unknown | none read |  |  | to check in the label
+  reboxetine |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  remifentanil |  | main | FDA label | 4dbcb8f9 |  | 
+  retigabine |  | unknown | none read |  |  | no FDA label on openFDA (withdrawn); EMA read
+  rivastigmine |  | main | FDA label | 0044f1d7 |  | 
+  rufinamide |  | main | FDA label | 0a3fa925 |  | 
+  scopolamine |  | unknown | FDA label | 163accb7 |  | 
+  secobarbital |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  sulpiride |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  temazepam |  | unknown | none read |  |  | 
+  thiopental |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  thiothixene |  | unknown | none read |  |  | label found on the second request (set 313e893c-a6d0-46ae-e063-6294a90a6025) names no enzyme
+  tranylcypromine |  | unknown | none read |  |  | 
+  trifluoperazine |  | unknown | none read |  |  | label found on the second request (set 069d3469-138b-4e4f-a7bb-6acac5f86abb) names no enzyme
+  trihexyphenidyl |  | unknown | none read |  |  | 
+  trimethadione |  | unknown | none read |  |  | openFDA: no label (two queries); ChEMBL: no metabolism row
+  zopiclone |  | unknown | none read |  |  | openFDA: no label (two queries; eszopiclone is a different product); ChEMBL: no metabolism row

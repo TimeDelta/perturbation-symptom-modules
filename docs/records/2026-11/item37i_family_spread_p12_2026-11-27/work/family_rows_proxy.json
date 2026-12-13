@@ -1,0 +1,2249 @@
+{
+ "fam": {
+  "CHEMBL2094253": [
+   "acetaminophen",
+   "aspirin",
+   "diclofenac",
+   "diflunisal",
+   "flurbiprofen",
+   "ibuprofen",
+   "indomethacin",
+   "ketoprofen",
+   "naproxen",
+   "sulfasalazine"
+  ],
+  "CHEMBL2093872": [
+   "acamprosate",
+   "alprazolam",
+   "cenobamate",
+   "chlordiazepoxide",
+   "clobazam",
+   "clonazepam",
+   "diazepam",
+   "estazolam",
+   "etomidate",
+   "flumazenil",
+   "flunitrazepam",
+   "flurazepam",
+   "ganaxolone",
+   "lorazepam",
+   "meprobamate",
+   "methohexital",
+   "midazolam",
+   "oxazepam",
+   "pentobarbital",
+   "primidone",
+   "propofol",
+   "quazepam",
+   "secobarbital",
+   "temazepam",
+   "thiopental",
+   "triazolam"
+  ],
+  "CHEMBL2094124": [
+   "acamprosate",
+   "amantadine",
+   "esketamine",
+   "felbamate",
+   "ketamine",
+   "memantine"
+  ],
+  "CHEMBL2096905": [
+   "amoxapine",
+   "pergolide",
+   "pimozide"
+  ],
+  "CHEMBL2331075": [
+   "apomorphine",
+   "bromocriptine",
+   "chlorpromazine",
+   "droperidol",
+   "haloperidol",
+   "loxapine",
+   "olanzapine",
+   "pramipexole",
+   "promazine",
+   "ropinirole",
+   "rotigotine",
+   "thioridazine",
+   "trifluoperazine"
+  ],
+  "CHEMBL2111329": [
+   "caffeine",
+   "theophylline"
+  ],
+  "CHEMBL2331043": [
+   "articaine",
+   "carbamazepine",
+   "cenobamate",
+   "chloroprocaine",
+   "cocaine",
+   "dyclonine",
+   "eslicarbazepine",
+   "ethotoin",
+   "fosphenytoin",
+   "lacosamide",
+   "lamotrigine",
+   "lidocaine",
+   "mephenytoin",
+   "mepivacaine",
+   "oxcarbazepine",
+   "phenytoin",
+   "prilocaine",
+   "primidone",
+   "procaine",
+   "riluzole",
+   "ropivacaine",
+   "rufinamide",
+   "zonisamide"
+  ],
+  "CHEMBL2095158": [
+   "clonidine",
+   "dexmedetomidine",
+   "lofexidine",
+   "mirtazapine"
+  ],
+  "CHEMBL2095181": [
+   "codeine",
+   "hydrocodone",
+   "nalbuphine",
+   "naltrexone",
+   "oxymorphone"
+  ],
+  "CHEMBL2095229": [
+   "diltiazem",
+   "felodipine",
+   "isradipine",
+   "nicardipine",
+   "nifedipine",
+   "nimodipine",
+   "nisoldipine",
+   "verapamil"
+  ],
+  "CHEMBL2362995": [
+   "ethosuximide",
+   "methsuximide",
+   "trimethadione"
+  ],
+  "CHEMBL2094255": [
+   "etoposide"
+  ],
+  "CHEMBL2363032": [
+   "gabapentin",
+   "pregabalin"
+  ],
+  "CHEMBL2095205": [
+   "isocarboxazid",
+   "phenelzine",
+   "tranylcypromine"
+  ],
+  "CHEMBL1907594": [
+   "mecamylamine"
+  ],
+  "CHEMBL1907589": [
+   "mecamylamine",
+   "nicotine",
+   "varenicline"
+  ],
+  "CHEMBL2094268": [
+   "agomelatine",
+   "melatonin",
+   "ramelteon",
+   "tasimelteon"
+  ],
+  "CHEMBL2363065": [
+   "metformin"
+  ],
+  "CHEMBL2095173": [
+   "omeprazole"
+  ],
+  "CHEMBL2094251": [
+   "prazosin"
+  ],
+  "CHEMBL2093863": [
+   "theophylline"
+  ],
+  "CHEMBL2094125": [
+   "theophylline"
+  ],
+  "CHEMBL2111392": [
+   "zaleplon",
+   "zolpidem"
+  ],
+  "CHEMBL2095203": [
+   "ergotamine"
+  ],
+  "CHEMBL2362996": [
+   "amifampridine"
+  ],
+  "CHEMBL2096904": [
+   "amisulpride"
+  ],
+  "CHEMBL2095169": [
+   "amisulpride"
+  ],
+  "CHEMBL3307226": [
+   "daridorexant",
+   "suvorexant"
+  ],
+  "CHEMBL2111463": [
+   "hydroxybutyrate"
+  ],
+  "CHEMBL2096670": [
+   "perampanel"
+  ],
+  "CHEMBL2363063": [
+   "retigabine"
+  ],
+  "CHEMBL2095233": [
+   "rivastigmine"
+  ],
+  "CHEMBL2109244": [
+   "zopiclone"
+  ]
+ },
+ "T": {
+  "CHEMBL2094253": {
+   "acc": [
+    "P35354",
+    "P23219"
+   ],
+   "name": "Cyclooxygenase",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2093872": {
+   "acc": [
+    "P14867",
+    "P47870",
+    "P18507",
+    "P28472",
+    "P48169",
+    "Q99928",
+    "Q9UN88",
+    "P34903",
+    "O00591",
+    "O14764",
+    "Q8N1C3",
+    "P18505",
+    "P78334",
+    "P47869",
+    "P31644",
+    "Q16445"
+   ],
+   "name": "GABA-A receptor; anion channel",
+   "type": "PROTEIN COMPLEX GROUP"
+  },
+  "CHEMBL2094124": {
+   "acc": [
+    "Q05586",
+    "Q12879",
+    "Q13224",
+    "O15399",
+    "O60391",
+    "Q14957",
+    "Q8TCU5"
+   ],
+   "name": "Glutamate [NMDA] receptor",
+   "type": "PROTEIN COMPLEX GROUP"
+  },
+  "CHEMBL2096905": {
+   "acc": [
+    "P14416",
+    "P35462",
+    "P21918",
+    "P21917",
+    "P21728"
+   ],
+   "name": "Dopamine receptor",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2331075": {
+   "acc": [
+    "P14416",
+    "P35462",
+    "P21917"
+   ],
+   "name": "D2-like dopamine receptor",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2111329": {
+   "acc": [
+    "P30542",
+    "P29275",
+    "P0DMS8",
+    "P29274"
+   ],
+   "name": "Adenosine receptor",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2331043": {
+   "acc": [
+    "P35498",
+    "Q14524",
+    "P35499",
+    "Q01118",
+    "Q99250",
+    "Q15858",
+    "Q9NY46",
+    "Q9UI33",
+    "Q9UQD0",
+    "Q9Y5Y9"
+   ],
+   "name": "Sodium channel alpha subunit",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2095158": {
+   "acc": [
+    "P08913",
+    "P18825",
+    "P18089"
+   ],
+   "name": "Adrenergic receptor alpha-2",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2095181": {
+   "acc": [
+    "P41145",
+    "P41143",
+    "P35372"
+   ],
+   "name": "Opioid receptors; mu/kappa/delta",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2095229": {
+   "acc": [
+    "Q13936",
+    "Q13698",
+    "Q01668",
+    "O60840"
+   ],
+   "name": "Voltage-gated L-type calcium channel",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2362995": {
+   "acc": [
+    "O95180",
+    "O43497",
+    "Q9P0X4"
+   ],
+   "name": "Voltage-gated T-type calcium channel",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2094255": {
+   "acc": [
+    "P11388",
+    "Q02880"
+   ],
+   "name": "DNA topoisomerase II",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2363032": {
+   "acc": [
+    "O95180",
+    "P54289",
+    "Q13936",
+    "Q8IZS8",
+    "Q13698",
+    "Q9NY47",
+    "Q01668",
+    "O00555",
+    "Q00975",
+    "O43497",
+    "Q7Z3S7",
+    "Q9P0X4",
+    "O60840",
+    "Q15878",
+    "O00305",
+    "Q08289",
+    "Q02641",
+    "P54284",
+    "P62955",
+    "Q9UF02",
+    "Q9Y698",
+    "Q9UBN1",
+    "Q8WXS5",
+    "O60359",
+    "Q9BXT2",
+    "Q06432"
+   ],
+   "name": "Voltage-gated calcium channel",
+   "type": "PROTEIN COMPLEX GROUP"
+  },
+  "CHEMBL2095205": {
+   "acc": [
+    "P21397",
+    "P27338"
+   ],
+   "name": "Monoamine oxidase",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL1907594": {
+   "acc": [
+    "P30926",
+    "P32297"
+   ],
+   "name": "Neuronal acetylcholine receptor; alpha3/beta4",
+   "type": "PROTEIN COMPLEX"
+  },
+  "CHEMBL1907589": {
+   "acc": [
+    "P17787",
+    "P43681"
+   ],
+   "name": "Neuronal acetylcholine receptor; alpha4/beta2",
+   "type": "PROTEIN COMPLEX"
+  },
+  "CHEMBL2094268": {
+   "acc": [
+    "P48039",
+    "P49286"
+   ],
+   "name": "Melatonin receptor",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2363065": {
+   "acc": [
+    "P03923",
+    "O95299",
+    "O00217",
+    "P03901",
+    "P56556",
+    "P03886",
+    "O95139",
+    "O00483",
+    "Q86Y39",
+    "P17568",
+    "P03891",
+    "O75306",
+    "P03915",
+    "P51970",
+    "O43674",
+    "P03905",
+    "P03897",
+    "O14561",
+    "O15239",
+    "O43181",
+    "O43676",
+    "O43677",
+    "O43678",
+    "O43920",
+    "O75251",
+    "O75380",
+    "O75438",
+    "O75489",
+    "O95167",
+    "O95168",
+    "O95169",
+    "O95178",
+    "O95182",
+    "O95298",
+    "O96000",
+    "P19404",
+    "P28331",
+    "P49821",
+    "P56181",
+    "Q16718",
+    "Q16795",
+    "Q8N183",
+    "Q9BU61",
+    "Q9NRX3",
+    "Q9NX14",
+    "Q9P032",
+    "Q9P0J0",
+    "Q9UI09",
+    "Q9Y375",
+    "Q9Y6M9"
+   ],
+   "name": "Mitochondrial complex I (NADH dehydrogenase)",
+   "type": "PROTEIN COMPLEX"
+  },
+  "CHEMBL2095173": {
+   "acc": [
+    "P20648",
+    "P51164"
+   ],
+   "name": "Potassium-transporting ATPase",
+   "type": "PROTEIN COMPLEX"
+  },
+  "CHEMBL2094251": {
+   "acc": [
+    "P35348",
+    "P25100",
+    "P35368"
+   ],
+   "name": "Adrenergic receptor alpha-1",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2093863": {
+   "acc": [
+    "P27815",
+    "Q08499",
+    "Q07343",
+    "Q08493"
+   ],
+   "name": "Phosphodiesterase 4",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2094125": {
+   "acc": [
+    "Q14432",
+    "Q13370"
+   ],
+   "name": "Phosphodiesterase 3",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2111392": {
+   "acc": [
+    "P14867",
+    "P18507",
+    "P18505"
+   ],
+   "name": "GABA A receptor alpha-1/beta-1/gamma-2",
+   "type": "PROTEIN COMPLEX"
+  },
+  "CHEMBL2095203": {
+   "acc": [
+    "P35348",
+    "P08913",
+    "P18825",
+    "P25100",
+    "P35368",
+    "P18089"
+   ],
+   "name": "Adrenergic receptor alpha",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2362996": {
+   "acc": [
+    "P51787",
+    "Q9UK17",
+    "Q12809",
+    "P16389",
+    "Q09470",
+    "O43526",
+    "O43525",
+    "Q96RP8",
+    "Q9NR82",
+    "P56696",
+    "O95259",
+    "P22459",
+    "P22460",
+    "P22001",
+    "P17658",
+    "P48547",
+    "Q9NZV8",
+    "Q92953",
+    "Q03721",
+    "Q14003",
+    "Q14721",
+    "Q16322",
+    "Q6PIU1",
+    "Q8NCM2",
+    "Q8TAE7",
+    "Q8TDN1",
+    "Q8TDN2",
+    "Q96KK3",
+    "Q96L42",
+    "Q96PR1",
+    "Q9BQ31",
+    "Q9H252",
+    "Q9H3M0",
+    "Q9NS40",
+    "Q9NSA2",
+    "Q9UIX4",
+    "Q9UJ96",
+    "Q9ULD8",
+    "Q9ULS6",
+    "Q9UQ05"
+   ],
+   "name": "Voltage-gated potassium channel",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2096904": {
+   "acc": [
+    "P30939",
+    "P41595",
+    "Q13639",
+    "P28222",
+    "P46098",
+    "P08908",
+    "P28221",
+    "P28223",
+    "P28335",
+    "P28566",
+    "P34969",
+    "P50406",
+    "P47898",
+    "A5X5Y0",
+    "O95264",
+    "Q70Z44",
+    "Q8WXA8"
+   ],
+   "name": "Serotonin (5-HT) receptor",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2095169": {
+   "acc": [
+    "P14416",
+    "P35462"
+   ],
+   "name": "Dopamine receptors; D2 & D3",
+   "type": "SELECTIVITY GROUP"
+  },
+  "CHEMBL3307226": {
+   "acc": [
+    "O43614",
+    "O43613"
+   ],
+   "name": "Orexin receptor",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2111463": {
+   "acc": [
+    "Q9UBS5",
+    "O75899"
+   ],
+   "name": "GABA-B receptor",
+   "type": "PROTEIN COMPLEX"
+  },
+  "CHEMBL2096670": {
+   "acc": [
+    "P48058",
+    "P42263",
+    "P42262",
+    "P42261"
+   ],
+   "name": "Glutamate receptor ionotropic AMPA",
+   "type": "PROTEIN COMPLEX GROUP"
+  },
+  "CHEMBL2363063": {
+   "acc": [
+    "P51787",
+    "O43526",
+    "O43525",
+    "Q9NR82",
+    "P56696"
+   ],
+   "name": "KCNQ (Kv7) potassium channel",
+   "type": "PROTEIN FAMILY"
+  },
+  "CHEMBL2095233": {
+   "acc": [
+    "P06276",
+    "P22303"
+   ],
+   "name": "Cholinesterases; ACHE & BCHE",
+   "type": "SELECTIVITY GROUP"
+  },
+  "CHEMBL2109244": {
+   "acc": [
+    "P14867",
+    "P47870",
+    "P28472",
+    "P48169",
+    "P34903",
+    "P18505",
+    "P47869",
+    "P31644",
+    "Q16445"
+   ],
+   "name": "GABA-A receptor; agonist GABA site",
+   "type": "PROTEIN COMPLEX GROUP"
+  }
+ },
+ "rows": [
+  [
+   "acetaminophen",
+   "CHEMBL112",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1172
+  ],
+  [
+   "alprazolam",
+   "CHEMBL661",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1597
+  ],
+  [
+   "amantadine",
+   "CHEMBL660",
+   "CHEMBL2094124",
+   "Glutamate [NMDA] receptor",
+   "PROTEIN COMPLEX GROUP",
+   "ANTAGONIST",
+   1128
+  ],
+  [
+   "amoxapine",
+   "CHEMBL1113",
+   "CHEMBL2096905",
+   "Dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   1152
+  ],
+  [
+   "apomorphine",
+   "CHEMBL53",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   2020
+  ],
+  [
+   "caffeine",
+   "CHEMBL113",
+   "CHEMBL2111329",
+   "Adenosine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   1213
+  ],
+  [
+   "caffeine",
+   "CHEMBL113",
+   "CHEMBL2111329",
+   "Adenosine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   1214
+  ],
+  [
+   "carbamazepine",
+   "CHEMBL108",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1972
+  ],
+  [
+   "chlorpromazine",
+   "CHEMBL71",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2005
+  ],
+  [
+   "chlorpromazine",
+   "CHEMBL71",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2006
+  ],
+  [
+   "clonidine",
+   "CHEMBL134",
+   "CHEMBL2095158",
+   "Adrenergic receptor alpha-2",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1142
+  ],
+  [
+   "clonidine",
+   "CHEMBL134",
+   "CHEMBL2095158",
+   "Adrenergic receptor alpha-2",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1145
+  ],
+  [
+   "cocaine",
+   "CHEMBL370805",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   8842
+  ],
+  [
+   "codeine",
+   "CHEMBL485",
+   "CHEMBL2095181",
+   "Opioid receptors; mu/kappa/delta",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1090
+  ],
+  [
+   "codeine",
+   "CHEMBL485",
+   "CHEMBL2095181",
+   "Opioid receptors; mu/kappa/delta",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1093
+  ],
+  [
+   "codeine",
+   "CHEMBL485",
+   "CHEMBL2095181",
+   "Opioid receptors; mu/kappa/delta",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1094
+  ],
+  [
+   "dexmedetomidine",
+   "CHEMBL778",
+   "CHEMBL2095158",
+   "Adrenergic receptor alpha-2",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1139
+  ],
+  [
+   "diazepam",
+   "CHEMBL12",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1592
+  ],
+  [
+   "diclofenac",
+   "CHEMBL139",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1175
+  ],
+  [
+   "diclofenac",
+   "CHEMBL139",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1176
+  ],
+  [
+   "diclofenac",
+   "CHEMBL139",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1189
+  ],
+  [
+   "diclofenac",
+   "CHEMBL139",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   2254
+  ],
+  [
+   "diltiazem",
+   "CHEMBL23",
+   "CHEMBL2095229",
+   "Voltage-gated L-type calcium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1272
+  ],
+  [
+   "diltiazem",
+   "CHEMBL23",
+   "CHEMBL2095229",
+   "Voltage-gated L-type calcium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1277
+  ],
+  [
+   "ethosuximide",
+   "CHEMBL696",
+   "CHEMBL2362995",
+   "Voltage-gated T-type calcium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   2099
+  ],
+  [
+   "etoposide",
+   "CHEMBL44657",
+   "CHEMBL2094255",
+   "DNA topoisomerase II",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1209
+  ],
+  [
+   "felodipine",
+   "CHEMBL1480",
+   "CHEMBL2095229",
+   "Voltage-gated L-type calcium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1282
+  ],
+  [
+   "flumazenil",
+   "CHEMBL407",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "ALLOSTERIC ANTAGONIST",
+   1588
+  ],
+  [
+   "flurbiprofen",
+   "CHEMBL563",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1186
+  ],
+  [
+   "flurbiprofen",
+   "CHEMBL563",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1194
+  ],
+  [
+   "gabapentin",
+   "CHEMBL940",
+   "CHEMBL2363032",
+   "Voltage-gated calcium channel",
+   "PROTEIN COMPLEX GROUP",
+   "MODULATOR",
+   1921
+  ],
+  [
+   "haloperidol",
+   "CHEMBL54",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "INVERSE AGONIST",
+   2026
+  ],
+  [
+   "haloperidol",
+   "CHEMBL54",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "INVERSE AGONIST",
+   2027
+  ],
+  [
+   "hydrocodone",
+   "CHEMBL1457",
+   "CHEMBL2095181",
+   "Opioid receptors; mu/kappa/delta",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1089
+  ],
+  [
+   "hydrocodone",
+   "CHEMBL1457",
+   "CHEMBL2095181",
+   "Opioid receptors; mu/kappa/delta",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1099
+  ],
+  [
+   "ibuprofen",
+   "CHEMBL521",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1171
+  ],
+  [
+   "ibuprofen",
+   "CHEMBL521",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1180
+  ],
+  [
+   "ibuprofen",
+   "CHEMBL521",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1203
+  ],
+  [
+   "indomethacin",
+   "CHEMBL6",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1192
+  ],
+  [
+   "indomethacin",
+   "CHEMBL6",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1199
+  ],
+  [
+   "isocarboxazid",
+   "CHEMBL1201168",
+   "CHEMBL2095205",
+   "Monoamine oxidase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1243
+  ],
+  [
+   "isradipine",
+   "CHEMBL1648",
+   "CHEMBL2095229",
+   "Voltage-gated L-type calcium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1271
+  ],
+  [
+   "ketoprofen",
+   "CHEMBL571",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1208
+  ],
+  [
+   "lamotrigine",
+   "CHEMBL741",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1991
+  ],
+  [
+   "lidocaine",
+   "CHEMBL79",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1992
+  ],
+  [
+   "lidocaine",
+   "CHEMBL79",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1993
+  ],
+  [
+   "loxapine",
+   "CHEMBL831",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2003
+  ],
+  [
+   "loxapine",
+   "CHEMBL831",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2013
+  ],
+  [
+   "loxapine",
+   "CHEMBL831",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2021
+  ],
+  [
+   "mecamylamine",
+   "CHEMBL2103881",
+   "CHEMBL1907594",
+   "Neuronal acetylcholine receptor; alpha3/beta4",
+   "PROTEIN COMPLEX",
+   "NEGATIVE ALLOSTERIC MODULATOR",
+   1291
+  ],
+  [
+   "mecamylamine",
+   "CHEMBL2103881",
+   "CHEMBL1907589",
+   "Neuronal acetylcholine receptor; alpha4/beta2",
+   "PROTEIN COMPLEX",
+   "ANTAGONIST",
+   5425
+  ],
+  [
+   "melatonin",
+   "CHEMBL45",
+   "CHEMBL2094268",
+   "Melatonin receptor",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   7514
+  ],
+  [
+   "memantine",
+   "CHEMBL807",
+   "CHEMBL2094124",
+   "Glutamate [NMDA] receptor",
+   "PROTEIN COMPLEX GROUP",
+   "NEGATIVE ALLOSTERIC MODULATOR",
+   1129
+  ],
+  [
+   "meprobamate",
+   "CHEMBL979",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "AGONIST",
+   1595
+  ],
+  [
+   "metformin",
+   "CHEMBL1431",
+   "CHEMBL2363065",
+   "Mitochondrial complex I (NADH dehydrogenase)",
+   "PROTEIN COMPLEX",
+   "INHIBITOR",
+   1570
+  ],
+  [
+   "midazolam",
+   "CHEMBL655",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1613
+  ],
+  [
+   "midazolam",
+   "CHEMBL655",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   7284
+  ],
+  [
+   "mirtazapine",
+   "CHEMBL654",
+   "CHEMBL2095158",
+   "Adrenergic receptor alpha-2",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   1141
+  ],
+  [
+   "naltrexone",
+   "CHEMBL19019",
+   "CHEMBL2095181",
+   "Opioid receptors; mu/kappa/delta",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   1092
+  ],
+  [
+   "naltrexone",
+   "CHEMBL19019",
+   "CHEMBL2095181",
+   "Opioid receptors; mu/kappa/delta",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   1095
+  ],
+  [
+   "naproxen",
+   "CHEMBL154",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1173
+  ],
+  [
+   "naproxen",
+   "CHEMBL154",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1174
+  ],
+  [
+   "nicardipine",
+   "CHEMBL1484",
+   "CHEMBL2095229",
+   "Voltage-gated L-type calcium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1279
+  ],
+  [
+   "nifedipine",
+   "CHEMBL193",
+   "CHEMBL2095229",
+   "Voltage-gated L-type calcium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1276
+  ],
+  [
+   "nimodipine",
+   "CHEMBL1428",
+   "CHEMBL2095229",
+   "Voltage-gated L-type calcium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1280
+  ],
+  [
+   "nisoldipine",
+   "CHEMBL1726",
+   "CHEMBL2095229",
+   "Voltage-gated L-type calcium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1281
+  ],
+  [
+   "olanzapine",
+   "CHEMBL715",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2008
+  ],
+  [
+   "olanzapine",
+   "CHEMBL715",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2023
+  ],
+  [
+   "omeprazole",
+   "CHEMBL1503",
+   "CHEMBL2095173",
+   "Potassium-transporting ATPase",
+   "PROTEIN COMPLEX",
+   "INHIBITOR",
+   1080
+  ],
+  [
+   "omeprazole",
+   "CHEMBL1503",
+   "CHEMBL2095173",
+   "Potassium-transporting ATPase",
+   "PROTEIN COMPLEX",
+   "INHIBITOR",
+   1082
+  ],
+  [
+   "oxymorphone",
+   "CHEMBL963",
+   "CHEMBL2095181",
+   "Opioid receptors; mu/kappa/delta",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1091
+  ],
+  [
+   "pergolide",
+   "CHEMBL531",
+   "CHEMBL2096905",
+   "Dopamine receptor",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1151
+  ],
+  [
+   "phenelzine",
+   "CHEMBL1089",
+   "CHEMBL2095205",
+   "Monoamine oxidase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1241
+  ],
+  [
+   "phenytoin",
+   "CHEMBL16",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1967
+  ],
+  [
+   "phenytoin",
+   "CHEMBL16",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1987
+  ],
+  [
+   "prazosin",
+   "CHEMBL2",
+   "CHEMBL2094251",
+   "Adrenergic receptor alpha-1",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   1168
+  ],
+  [
+   "pregabalin",
+   "CHEMBL1059",
+   "CHEMBL2363032",
+   "Voltage-gated calcium channel",
+   "PROTEIN COMPLEX GROUP",
+   "MODULATOR",
+   1920
+  ],
+  [
+   "primidone",
+   "CHEMBL856",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1615
+  ],
+  [
+   "primidone",
+   "CHEMBL856",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1960
+  ],
+  [
+   "sulfasalazine",
+   "CHEMBL421",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1179
+  ],
+  [
+   "temazepam",
+   "CHEMBL967",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1622
+  ],
+  [
+   "theophylline",
+   "CHEMBL190",
+   "CHEMBL2093863",
+   "Phosphodiesterase 4",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1063
+  ],
+  [
+   "theophylline",
+   "CHEMBL190",
+   "CHEMBL2093863",
+   "Phosphodiesterase 4",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1066
+  ],
+  [
+   "theophylline",
+   "CHEMBL190",
+   "CHEMBL2094125",
+   "Phosphodiesterase 3",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1135
+  ],
+  [
+   "theophylline",
+   "CHEMBL190",
+   "CHEMBL2094125",
+   "Phosphodiesterase 3",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1136
+  ],
+  [
+   "theophylline",
+   "CHEMBL190",
+   "CHEMBL2111329",
+   "Adenosine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   1212
+  ],
+  [
+   "theophylline",
+   "CHEMBL190",
+   "CHEMBL2111329",
+   "Adenosine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   1216
+  ],
+  [
+   "theophylline",
+   "CHEMBL190",
+   "CHEMBL2093863",
+   "Phosphodiesterase 4",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   2388
+  ],
+  [
+   "theophylline",
+   "CHEMBL190",
+   "CHEMBL2094125",
+   "Phosphodiesterase 3",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   2389
+  ],
+  [
+   "theophylline",
+   "CHEMBL190",
+   "CHEMBL2111329",
+   "Adenosine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2390
+  ],
+  [
+   "thiopental",
+   "CHEMBL441",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1624
+  ],
+  [
+   "thioridazine",
+   "CHEMBL479",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2018
+  ],
+  [
+   "thioridazine",
+   "CHEMBL479",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2019
+  ],
+  [
+   "trifluoperazine",
+   "CHEMBL422",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2028
+  ],
+  [
+   "varenicline",
+   "CHEMBL1076903",
+   "CHEMBL1907589",
+   "Neuronal acetylcholine receptor; alpha4/beta2",
+   "PROTEIN COMPLEX",
+   "AGONIST",
+   1045
+  ],
+  [
+   "varenicline",
+   "CHEMBL1076903",
+   "CHEMBL1907589",
+   "Neuronal acetylcholine receptor; alpha4/beta2",
+   "PROTEIN COMPLEX",
+   "PARTIAL AGONIST",
+   8912
+  ],
+  [
+   "verapamil",
+   "CHEMBL6966",
+   "CHEMBL2095229",
+   "Voltage-gated L-type calcium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1275
+  ],
+  [
+   "zaleplon",
+   "CHEMBL1521",
+   "CHEMBL2111392",
+   "GABA A receptor alpha-1/beta-1/gamma-2",
+   "PROTEIN COMPLEX",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1633
+  ],
+  [
+   "zolpidem",
+   "CHEMBL911",
+   "CHEMBL2111392",
+   "GABA A receptor alpha-1/beta-1/gamma-2",
+   "PROTEIN COMPLEX",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1632
+  ],
+  [
+   "ergotamine",
+   "CHEMBL442",
+   "CHEMBL2095203",
+   "Adrenergic receptor alpha",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1233
+  ],
+  [
+   "acamprosate",
+   "CHEMBL1201293",
+   "CHEMBL2094124",
+   "Glutamate [NMDA] receptor",
+   "PROTEIN COMPLEX GROUP",
+   "ANTAGONIST",
+   1127
+  ],
+  [
+   "acamprosate",
+   "CHEMBL1201293",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE MODULATOR",
+   1606
+  ],
+  [
+   "agomelatine",
+   "CHEMBL10878",
+   "CHEMBL2094268",
+   "Melatonin receptor",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   6445
+  ],
+  [
+   "amifampridine",
+   "CHEMBL354077",
+   "CHEMBL2362996",
+   "Voltage-gated potassium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   7311
+  ],
+  [
+   "amifampridine",
+   "CHEMBL354077",
+   "CHEMBL2362996",
+   "Voltage-gated potassium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   7346
+  ],
+  [
+   "amisulpride",
+   "CHEMBL243712",
+   "CHEMBL2096904",
+   "Serotonin (5-HT) receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   6452
+  ],
+  [
+   "amisulpride",
+   "CHEMBL243712",
+   "CHEMBL2095169",
+   "Dopamine receptors; D2 & D3",
+   "SELECTIVITY GROUP",
+   "ANTAGONIST",
+   6889
+  ],
+  [
+   "articaine",
+   "CHEMBL1093",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1973
+  ],
+  [
+   "aspirin",
+   "CHEMBL25",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1187
+  ],
+  [
+   "bromocriptine",
+   "CHEMBL1200503",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   2004
+  ],
+  [
+   "cenobamate",
+   "CHEMBL3989949",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   7441
+  ],
+  [
+   "cenobamate",
+   "CHEMBL3989949",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   7442
+  ],
+  [
+   "chlordiazepoxide",
+   "CHEMBL451",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1590
+  ],
+  [
+   "chlordiazepoxide",
+   "CHEMBL451",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1591
+  ],
+  [
+   "chloroprocaine",
+   "CHEMBL1179047",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1954
+  ],
+  [
+   "clobazam",
+   "CHEMBL70418",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1596
+  ],
+  [
+   "clonazepam",
+   "CHEMBL452",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1600
+  ],
+  [
+   "daridorexant",
+   "CHEMBL4297590",
+   "CHEMBL3307226",
+   "Orexin receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   8020
+  ],
+  [
+   "diflunisal",
+   "CHEMBL898",
+   "CHEMBL2094253",
+   "Cyclooxygenase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1178
+  ],
+  [
+   "droperidol",
+   "CHEMBL1108",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2011
+  ],
+  [
+   "dyclonine",
+   "CHEMBL1201217",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1964
+  ],
+  [
+   "esketamine",
+   "CHEMBL395091",
+   "CHEMBL2094124",
+   "Glutamate [NMDA] receptor",
+   "PROTEIN COMPLEX GROUP",
+   "NEGATIVE ALLOSTERIC MODULATOR",
+   5581
+  ],
+  [
+   "esketamine",
+   "CHEMBL395091",
+   "CHEMBL2094124",
+   "Glutamate [NMDA] receptor",
+   "PROTEIN COMPLEX GROUP",
+   "NEGATIVE ALLOSTERIC MODULATOR",
+   5758
+  ],
+  [
+   "eslicarbazepine",
+   "CHEMBL315985",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   5647
+  ],
+  [
+   "estazolam",
+   "CHEMBL285674",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1602
+  ],
+  [
+   "ethotoin",
+   "CHEMBL1095",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1961
+  ],
+  [
+   "etomidate",
+   "CHEMBL23731",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE MODULATOR",
+   1625
+  ],
+  [
+   "felbamate",
+   "CHEMBL1094",
+   "CHEMBL2094124",
+   "Glutamate [NMDA] receptor",
+   "PROTEIN COMPLEX GROUP",
+   "ANTAGONIST",
+   1131
+  ],
+  [
+   "flunitrazepam",
+   "CHEMBL13280",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   6251
+  ],
+  [
+   "flurazepam",
+   "CHEMBL968",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1626
+  ],
+  [
+   "fosphenytoin",
+   "CHEMBL1201336",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1989
+  ],
+  [
+   "ganaxolone",
+   "CHEMBL1568698",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   5887
+  ],
+  [
+   "hydroxybutyrate",
+   "CHEMBL1342",
+   "CHEMBL2111463",
+   "GABA-B receptor",
+   "PROTEIN COMPLEX",
+   "AGONIST",
+   1305
+  ],
+  [
+   "hydroxybutyrate",
+   "CHEMBL1342",
+   "CHEMBL2111463",
+   "GABA-B receptor",
+   "PROTEIN COMPLEX",
+   "AGONIST",
+   7733
+  ],
+  [
+   "hydroxybutyrate",
+   "CHEMBL1342",
+   "CHEMBL2111463",
+   "GABA-B receptor",
+   "PROTEIN COMPLEX",
+   "AGONIST",
+   7734
+  ],
+  [
+   "hydroxybutyrate",
+   "CHEMBL1342",
+   "CHEMBL2111463",
+   "GABA-B receptor",
+   "PROTEIN COMPLEX",
+   "AGONIST",
+   7735
+  ],
+  [
+   "ketamine",
+   "CHEMBL742",
+   "CHEMBL2094124",
+   "Glutamate [NMDA] receptor",
+   "PROTEIN COMPLEX GROUP",
+   "NEGATIVE ALLOSTERIC MODULATOR",
+   1132
+  ],
+  [
+   "lacosamide",
+   "CHEMBL58323",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1975
+  ],
+  [
+   "lofexidine",
+   "CHEMBL17860",
+   "CHEMBL2095158",
+   "Adrenergic receptor alpha-2",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   7368
+  ],
+  [
+   "lorazepam",
+   "CHEMBL580",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1607
+  ],
+  [
+   "mephenytoin",
+   "CHEMBL861",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1971
+  ],
+  [
+   "mepivacaine",
+   "CHEMBL1087",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1976
+  ],
+  [
+   "methohexital",
+   "CHEMBL7413",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1611
+  ],
+  [
+   "methsuximide",
+   "CHEMBL697",
+   "CHEMBL2362995",
+   "Voltage-gated T-type calcium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   2098
+  ],
+  [
+   "nalbuphine",
+   "CHEMBL895",
+   "CHEMBL2095181",
+   "Opioid receptors; mu/kappa/delta",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1096
+  ],
+  [
+   "nicotine",
+   "CHEMBL3",
+   "CHEMBL1907589",
+   "Neuronal acetylcholine receptor; alpha4/beta2",
+   "PROTEIN COMPLEX",
+   "AGONIST",
+   1043
+  ],
+  [
+   "nicotine",
+   "CHEMBL3",
+   "CHEMBL1907589",
+   "Neuronal acetylcholine receptor; alpha4/beta2",
+   "PROTEIN COMPLEX",
+   "AGONIST",
+   1044
+  ],
+  [
+   "oxazepam",
+   "CHEMBL568",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1594
+  ],
+  [
+   "oxcarbazepine",
+   "CHEMBL1068",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1986
+  ],
+  [
+   "pentobarbital",
+   "CHEMBL448",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1618
+  ],
+  [
+   "pentobarbital",
+   "CHEMBL448",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1619
+  ],
+  [
+   "perampanel",
+   "CHEMBL1214124",
+   "CHEMBL2096670",
+   "Glutamate receptor ionotropic AMPA",
+   "PROTEIN COMPLEX GROUP",
+   "ANTAGONIST",
+   1038
+  ],
+  [
+   "pimozide",
+   "CHEMBL1423",
+   "CHEMBL2096905",
+   "Dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   1153
+  ],
+  [
+   "pramipexole",
+   "CHEMBL301265",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   2009
+  ],
+  [
+   "prilocaine",
+   "CHEMBL1194",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1966
+  ],
+  [
+   "prilocaine",
+   "CHEMBL1194",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1988
+  ],
+  [
+   "procaine",
+   "CHEMBL569",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1970
+  ],
+  [
+   "promazine",
+   "CHEMBL564",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2014
+  ],
+  [
+   "propofol",
+   "CHEMBL526",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1616
+  ],
+  [
+   "quazepam",
+   "CHEMBL1200472",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1617
+  ],
+  [
+   "ramelteon",
+   "CHEMBL1218",
+   "CHEMBL2094268",
+   "Melatonin receptor",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   1137
+  ],
+  [
+   "retigabine",
+   "CHEMBL41355",
+   "CHEMBL2363063",
+   "KCNQ (Kv7) potassium channel",
+   "PROTEIN FAMILY",
+   "OPENER",
+   9051
+  ],
+  [
+   "riluzole",
+   "CHEMBL744",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1956
+  ],
+  [
+   "rivastigmine",
+   "CHEMBL636",
+   "CHEMBL2095233",
+   "Cholinesterases; ACHE & BCHE",
+   "SELECTIVITY GROUP",
+   "INHIBITOR",
+   1285
+  ],
+  [
+   "rivastigmine",
+   "CHEMBL636",
+   "CHEMBL2095233",
+   "Cholinesterases; ACHE & BCHE",
+   "SELECTIVITY GROUP",
+   "INHIBITOR",
+   1286
+  ],
+  [
+   "ropinirole",
+   "CHEMBL589",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   2015
+  ],
+  [
+   "ropivacaine",
+   "CHEMBL1077896",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1951
+  ],
+  [
+   "rotigotine",
+   "CHEMBL104383",
+   "CHEMBL2331075",
+   "D2-like dopamine receptor",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   2025
+  ],
+  [
+   "rufinamide",
+   "CHEMBL1201754",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1985
+  ],
+  [
+   "secobarbital",
+   "CHEMBL447",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1620
+  ],
+  [
+   "suvorexant",
+   "CHEMBL1083659",
+   "CHEMBL3307226",
+   "Orexin receptor",
+   "PROTEIN FAMILY",
+   "ANTAGONIST",
+   2285
+  ],
+  [
+   "tasimelteon",
+   "CHEMBL2103822",
+   "CHEMBL2094268",
+   "Melatonin receptor",
+   "PROTEIN FAMILY",
+   "AGONIST",
+   2269
+  ],
+  [
+   "tranylcypromine",
+   "CHEMBL313833",
+   "CHEMBL2095205",
+   "Monoamine oxidase",
+   "PROTEIN FAMILY",
+   "INHIBITOR",
+   1244
+  ],
+  [
+   "triazolam",
+   "CHEMBL646",
+   "CHEMBL2093872",
+   "GABA-A receptor; anion channel",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   1598
+  ],
+  [
+   "trimethadione",
+   "CHEMBL695",
+   "CHEMBL2362995",
+   "Voltage-gated T-type calcium channel",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   2100
+  ],
+  [
+   "zonisamide",
+   "CHEMBL750",
+   "CHEMBL2331043",
+   "Sodium channel alpha subunit",
+   "PROTEIN FAMILY",
+   "BLOCKER",
+   1995
+  ],
+  [
+   "zopiclone",
+   "CHEMBL135400",
+   "CHEMBL2109244",
+   "GABA-A receptor; agonist GABA site",
+   "PROTEIN COMPLEX GROUP",
+   "POSITIVE ALLOSTERIC MODULATOR",
+   8463
+  ]
+ ]
+}

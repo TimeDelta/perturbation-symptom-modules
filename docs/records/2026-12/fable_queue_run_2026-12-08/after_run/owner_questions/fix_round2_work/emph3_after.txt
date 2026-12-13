@@ -1,0 +1,6 @@
+N70 sheet (1, 0, 0) record (0, 0, 0)
+   SHEET :  "**For the session to judge
+   RECORD:  "For the session to judge
+N201 sheet (2, 0, 0) record (2, 1, 0)
+   SHEET : **Whether the near-neutral compartments keep separate centres.** On the one figure found they do not separate, and the mitochondrial median lies below the matrix pH. Keeping separate centres and pooling them are both ope
+   RECORD: **Whether the near-neutral compartments keep separate centres.** On the one figure found they do not separate, and the mitochondrial median lies below the matrix pH. Keeping separate centres and pooling them are both ope

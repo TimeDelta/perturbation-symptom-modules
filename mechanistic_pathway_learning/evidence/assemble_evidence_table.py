@@ -36,7 +36,10 @@ Joins the monogenic records (HPO x Human-GEM) and the pharmacological records
 The table is an aggregation of evidence_reports.parquet, one row per report (evidence_reports.py), written
 next to it: a pair is present when it has at least one explicit report, positive or negative, and absent
 otherwise (unobserved pairs are unlabelled, not negative). Rows whose perturbation has no node in the
-graph are written to a separate unmapped table so the gap is visible rather than silently dropped.
+graph are written to a separate unmapped table so the gap is visible rather than silently dropped. What the routes
+skip before that point (a SIDER drug that fails the qualification or is excluded, a rejected indication row, an HPO
+annotation whose gene is not a graph gene, a curated label row whose drug has no node, an Open Targets statement that
+joins no item) is counted in evidence_summary.json's "left_out" block (left_out_counts).
 """
 from __future__ import annotations
 
@@ -107,6 +110,7 @@ from mechanistic_pathway_learning.evidence.gene_disease_association_types import
 from mechanistic_pathway_learning.evidence.curated_drug_wiring import (read_atc_code_supplements, read_curated_mechanism_targets_from, read_excluded_drug_perturbations,
                                                                     read_rejected_sider_indications, supplemented_atc_codes)
 from mechanistic_pathway_learning.evidence.load_drug_label_events import NERVOUS_SYSTEM_ATC_PREFIXES, drug_label_reports, has_admitted_atc_code, load_sider_events, read_admitted_atc_prefixes, read_two_column_tsv
+from mechanistic_pathway_learning.evidence.load_onsides_label_events import ACTION_CONFLICT_REASON
 from mechanistic_pathway_learning.evidence.sider_drug_names import corrected_drug_names
 from mechanistic_pathway_learning.evidence.load_monogenic_phenotype_annotations import (
     load_hpo_annotation_rows,
@@ -200,6 +204,65 @@ class AssembledEvidence:
     complex_target_narrowing: dict | None = None  # decision 8.11: per drug, the ChEMBL complex targets narrowed to GtoPdb's subunits
     # rows of chembl_action_conflicts.csv (map_drug_targets_to_graph_nodes.action_conflict_report_rows, route SIDER), one per drug and target
     chembl_action_conflicts: list[dict] = field(default_factory=list)
+    # what the routes leave out, counted where it is skipped (left_out_counts); evidence_summary.json's "left_out"
+    left_out: dict = field(default_factory=dict)
+
+
+# Why the SIDER route leaves an event out. The drug-level reasons are the OnSIDES route's own names
+# (load_onsides_label_events.qualify_ingredient), so the two routes can be read side by side; a rejected indication
+# is the SIDER route's alone and leaves out one row, not the drug.
+EXCLUDED_BY_CURATION_REASON = "excluded_by_curation"  # the drug is in excluded_perturbations (configs/excluded_drug_perturbations.csv)
+REJECTED_INDICATION_REASON = "rejected_indication"  # the indication row is in rejected_indications (configs/rejected_sider_indications.csv)
+SIDER_DRUG_LEVEL_REASONS = (EXCLUDED_BY_CURATION_REASON, ACTION_CONFLICT_REASON, "no_single_mechanism_target", "no_atc_code",
+                            "atc_not_nervous_system", "atc_not_admitted")
+
+
+def sider_disqualification_reason(drug_targets: list, withheld: int, atc_codes: list[str], max_drug_targets: int | None,
+                                  admitted_atc_prefixes: tuple[str, ...]) -> str | None:
+    """Why a SIDER drug fails the qualification, or None when it passes. None exactly when has_dominant_target and
+    has_admitted_atc_code both hold, the one expression the route tested until 5 December 2026, when the reasons began
+    to be counted (tests/test_build_exclusion_counts.py checks the equivalence). The reason is the first that applies, in the order
+    and with the names of the OnSIDES route: every target withheld for an unresolved action conflict, then the target
+    rule, then no ATC code, then an ATC code under no admitted prefix."""
+    if not has_dominant_target(drug_targets, max_drug_targets, withheld):
+        return ACTION_CONFLICT_REASON if not drug_targets and withheld else "no_single_mechanism_target"
+    if not atc_codes:
+        return "no_atc_code"
+    if not has_admitted_atc_code(atc_codes, admitted_atc_prefixes):
+        return "atc_not_nervous_system" if tuple(admitted_atc_prefixes) == NERVOUS_SYSTEM_ATC_PREFIXES else "atc_not_admitted"
+    return None
+
+
+def left_out_counts(sider_events_left_out: dict[str, int] | None, sider_drugs_left_out: dict[str, set[str]] | None,
+                    hpo_dropped_gene_not_in_graph: list[dict], curated_rows_dropped: list[dict] | None,
+                    open_targets: dict | None) -> dict:
+    """The "left_out" block of evidence_summary.json: what the assembler's routes skip that no other key of the summary
+    counts (experiments/report_build_exclusions.py reads it). Counting changes no row of any table.
+
+    - sider_route, when the SIDER route ran: events_left_out_by_reason, the SIDER events skipped, by reason, and
+      drugs_left_out_by_reason, the distinct drugs a drug-level reason (SIDER_DRUG_LEVEL_REASONS) skipped; such a
+      reason skips every event of the drug, while a rejected indication skips one row and leaves the drug in;
+    - hpo_gene_route: the distinct (gene, disease, HPO term) annotations on a target symptom whose gene is not a graph
+      gene (monogenic_evidence_reports, dropped_gene_not_in_graph), and those genes;
+    - curated_label_rows, with curated_label_events_path: the rows whose drug has no graph node, and those drugs;
+    - open_targets, with open_targets_scoped_rows_path: the statements read, the reports appended, and each
+      (statement, construct) reliability_reports skips, by reason.
+    """
+    counts: dict = {}
+    if sider_events_left_out is not None:
+        counts["sider_route"] = {
+            "events_left_out_by_reason": dict(sorted(sider_events_left_out.items())),
+            "drugs_left_out_by_reason": {reason: len(drugs) for reason, drugs in sorted((sider_drugs_left_out or {}).items())}}
+    counts["hpo_gene_route"] = {
+        "annotations_gene_not_in_graph": len(hpo_dropped_gene_not_in_graph),
+        "genes_not_in_graph": len({row.get("gene_symbol", "") for row in hpo_dropped_gene_not_in_graph})}
+    if curated_rows_dropped is not None:
+        counts["curated_label_rows"] = {
+            "rows_without_graph_nodes": len(curated_rows_dropped),
+            "drugs_without_graph_nodes": len({row["perturbation_id"] for row in curated_rows_dropped})}
+    if open_targets is not None:
+        counts["open_targets"] = open_targets
+    return counts
 
 
 def disease_cluster_ids_from_reports(reports: pd.DataFrame, max_genes_per_linking_entry: int | None = DEFAULT_DISEASE_CLUSTER_MAX_GENES) -> dict[str, str]:
@@ -797,7 +860,12 @@ def assemble(
     target whose ChEMBL rows carry more than one action type; a conflict without a row withholds that target (the
     ruling of 20 November 2026, map_drug_targets_to_graph_nodes.mechanism_targets), the withheld target counting
     against max_drug_targets and keeping the drug from the curated-target fallback, and every conflict met is listed in
-    chembl_action_conflicts. None resolves none. Every table before 20 November 2026 kept the action of the last row read."""
+    chembl_action_conflicts. None resolves none. Every table before 20 November 2026 kept the action of the last row read.
+
+    left_out (left_out_counts) counts what each route skips: the SIDER events and drugs by reason
+    (sider_disqualification_reason, an excluded drug, a rejected indication row), the HPO annotations whose gene is not
+    a graph gene, the curated label rows whose drug has no node and the Open Targets statements that join no item.
+    The counting changes no row; tables built before 5 December 2026 have no left_out block in their summary."""
     if allele_perturbations and seed_gain_of_function_genes_positive:
         raise ValueError("allele_perturbations replaces seed_gain_of_function_genes_positive; pass one of them")
     if weighting not in WEIGHTINGS:
@@ -832,8 +900,10 @@ def assemble(
         orphanet_types = load_orphanet_association_types(orphadata_product6_path) if orphadata_product6_path is not None and orphadata_product6_path.exists() else None
         association_types = {key: association_type_for(key[0], key[1], omim_types, orphanet_types) for key in set(omim_types) | set(orphanet_types or {})}
     dropped_unknown_provenance: list[dict] = []
+    dropped_gene_not_in_graph: list[dict] = []
     report_list: list[EvidenceReport] = monogenic_evidence_reports(parse_genes_to_phenotype(hpo_annotations_path), symptom_to_hpo, parents, set(node_by_symbol), symptom_to_excluded,
-                                                                   hpoa_rows_by_key, publication_dates, dropped_unknown_provenance, association_types=association_types)
+                                                                   hpoa_rows_by_key, publication_dates, dropped_unknown_provenance, association_types=association_types,
+                                                                   dropped_gene_not_in_graph=dropped_gene_not_in_graph)
     allele_assignment: dict[str, tuple[str, str, str]] = {}
     allele_summary = None
     if allele_perturbations:
@@ -865,7 +935,10 @@ def assemble(
     drug_targets_by_perturbation: dict[str, str] = {}
     narrowing_by_perturbation: dict[str, dict] = {}
     conflict_rows_by_perturbation: dict[str, list[dict]] = {}
+    sider_events_left_out: dict[str, int] | None = None  # reason -> SIDER events skipped; None when the route does not run
+    sider_drugs_left_out: dict[str, set[str]] = defaultdict(set)  # drug-level reason -> the drugs it skipped
     if sider_directory is not None and chembl_directory is not None and (chembl_directory / "targets.json").exists():
+        sider_events_left_out = defaultdict(int)
         caches = load_chembl_caches(chembl_directory, action_resolutions_path=action_resolutions_path)
         bridge_parents_by_cid = bridge_chembl_parents_by_sider_cid(onsides_bridge_path, identity_overrides_path, sider_directory)
         compounds_by_pubchem_cid, compounds_by_chembl_id = load_drugs_acting_as_graph_compounds(drugs_acting_as_graph_compounds_path) if drugs_acting_as_graph_compounds_path else ({}, {})
@@ -875,8 +948,11 @@ def assemble(
         check_graph_compounds_have_no_mechanism(compounds_by_chembl_id, caches.mechanisms_by_molecule, moving_compounds=moving_compounds)
         for event in load_sider_events(sider_directory, crosswalk_path):
             if excluded_perturbations and event.stitch_flat_id in excluded_perturbations:
+                sider_events_left_out[EXCLUDED_BY_CURATION_REASON] += 1
+                sider_drugs_left_out[EXCLUDED_BY_CURATION_REASON].add(event.stitch_flat_id)
                 continue
             if rejected_indications and event.relation == "relieves" and (event.stitch_flat_id, event.meddra_preferred_term.lower()) in rejected_indications:
+                sider_events_left_out[REJECTED_INDICATION_REASON] += 1
                 continue
             event_conflicts: list[ActionConflict] = []
             drug_targets = sider_drug_targets(event.pubchem_cid, caches, bridge_parents_by_cid, compounds_by_pubchem_cid, compounds_by_chembl_id, event_conflicts,
@@ -888,7 +964,11 @@ def assemble(
             if not drug_targets and not withheld and curated_targets_by_perturbation and event.stitch_flat_id in curated_targets_by_perturbation:
                 drug_targets, target_source = list(curated_targets_by_perturbation[event.stitch_flat_id]), "curated"
             atc_codes = supplemented_atc_codes(event.stitch_flat_id, event.atc_codes, atc_code_supplements or {})
-            if not (has_dominant_target(drug_targets, max_drug_targets, withheld) and has_admitted_atc_code(atc_codes, admitted_atc_prefixes)):
+            # the qualification, has_dominant_target and has_admitted_atc_code, with the reason of a failure counted
+            disqualification = sider_disqualification_reason(drug_targets, withheld, atc_codes, max_drug_targets, admitted_atc_prefixes)
+            if disqualification is not None:
+                sider_events_left_out[disqualification] += 1
+                sider_drugs_left_out[disqualification].add(event.stitch_flat_id)
                 continue
             if complex_target_narrowing is not None:
                 drug_targets, narrowing_record = complex_target_narrowing.narrow(drug_targets, event.pubchem_cid, event.drug_name)
@@ -914,6 +994,7 @@ def assemble(
             model_description = ("human; drug indication; " if event.relation == "relieves" else "human; drug label; ") + f"{target_source} targets " + targets
             report_list.extend(drug_label_reports(event, model_description, json.dumps(perturbation_nodes)))
 
+    curated_rows_dropped: list[dict] | None = None  # the curated rows whose drug has no graph node; None without the file
     if curated_label_events_path is not None:
         from mechanistic_pathway_learning.evidence.curated_label_events import curated_label_reports, read_curated_label_events
 
@@ -923,7 +1004,8 @@ def assemble(
             if nodes:
                 curated_nodes[perturbation_id] = json.dumps(nodes)
                 drug_targets_by_perturbation.setdefault(perturbation_id, drug_target_description(list(targets)))
-        report_list.extend(curated_label_reports(read_curated_label_events(Path(curated_label_events_path)), curated_nodes))
+        curated_rows_dropped = []
+        report_list.extend(curated_label_reports(read_curated_label_events(Path(curated_label_events_path)), curated_nodes, dropped_rows=curated_rows_dropped))
 
     reports = reports_to_dataframe(report_list)
     if allele_perturbations:
@@ -955,6 +1037,7 @@ def assemble(
     # --allele-perturbations, v4 among them; SLC6A4 anxiety, an inhibition statement, still joins the bare gene. The
     # count a build appends is the "Open Targets target safety: ... reliability reports appended" line printed below.
     open_targets_report_count = 0
+    open_targets_counts = None  # left_out_counts' open_targets block; None without the class
     if open_targets_scoped_rows_path is not None:
         items_with_a_positive_report = {
             (row.perturbation_id, row.symptom, row.relation)
@@ -964,8 +1047,9 @@ def assemble(
         statements = human_worded_statements(pd.read_parquet(open_targets_scoped_rows_path))
         fine_constructs_of_statement = (load_fine_construct_map(open_targets_fine_constructs_path)
                                         if open_targets_fine_constructs_path is not None else None)
+        open_targets_skipped: dict[str, int] = {}
         open_targets_rows = reliability_reports(statements, items_with_a_positive_report, perturbation_of_target,
-                                                fine_constructs_of_statement=fine_constructs_of_statement)
+                                                fine_constructs_of_statement=fine_constructs_of_statement, skipped=open_targets_skipped)
         if open_targets_rows:
             open_targets_frame = pd.DataFrame(open_targets_rows)
             open_targets_frame["rubric_weight"] = rubric_weights_for_table(open_targets_frame, rubric_weight_defaults)
@@ -973,6 +1057,8 @@ def assemble(
             open_targets_report_count = len(open_targets_frame)
         print(f"Open Targets target safety: {open_targets_report_count} reliability reports appended "
               f"from {len(statements)} curated statements (evidenced-negative guard inactive; decision 8.5 option a)")
+        open_targets_counts = {"curated_statements": len(statements), "reports_appended": open_targets_report_count,
+                               "statement_constructs_skipped_by_reason": dict(sorted(open_targets_skipped.items()))}
 
     cluster_by_gene = disease_cluster_ids_from_reports(reports, disease_cluster_max_genes)
     observations = aggregate_reports_to_observations(reports, grade_a_policy, cluster_by_gene, metabolic_node_ids, drug_targets_by_perturbation)
@@ -987,7 +1073,8 @@ def assemble(
         narrowing_summary = {**complex_target_narrowing.provenance, "drugs_narrowed": sum(1 for record in narrowing_by_perturbation.values() if record["narrowed"]),
                              "by_drug": dict(sorted(narrowing_by_perturbation.items()))}
     return AssembledEvidence(observations, pd.DataFrame(unmapped), reports, reliability_fit, len(dropped_unknown_provenance), tuple(sorted(gain_of_function_genes)), allele_summary,
-                             narrowing_summary, [row for perturbation_id in sorted(conflict_rows_by_perturbation) for row in conflict_rows_by_perturbation[perturbation_id]])
+                             narrowing_summary, [row for perturbation_id in sorted(conflict_rows_by_perturbation) for row in conflict_rows_by_perturbation[perturbation_id]],
+                             left_out_counts(sider_events_left_out, sider_drugs_left_out, dropped_gene_not_in_graph, curated_rows_dropped, open_targets_counts))
 
 
 def summarize_observations(observations: pd.DataFrame, unmapped: pd.DataFrame) -> dict:
@@ -1167,12 +1254,15 @@ def main() -> None:
         summary["curated_drug_targets"] = {"files": [str(path) for path in arguments.curated_drug_targets], "perturbations": sorted(read_curated_mechanism_targets_from(arguments.curated_drug_targets))}
     if arguments.excluded_drug_perturbations is not None:
         summary["excluded_drug_perturbations"] = {"file": str(arguments.excluded_drug_perturbations), "perturbations": read_excluded_drug_perturbations(arguments.excluded_drug_perturbations)}
+    if arguments.rejected_indications is not None:
+        summary["rejected_indications"] = {"file": str(arguments.rejected_indications), "rows": len(read_rejected_sider_indications(arguments.rejected_indications))}
     if arguments.curated_label_events is not None:
         from mechanistic_pathway_learning.evidence.curated_label_events import read_curated_label_events
         curated_events = read_curated_label_events(arguments.curated_label_events)
         summary["curated_label_events"] = {"file": str(arguments.curated_label_events), "rows": len(curated_events),
                                            "drugs": sorted({row["drug"] for row in curated_events})}
     summary.update(summarize_reports(assembled.reports, assembled.reliability_fit, rubric_weight_defaults, assembled.observations, assembled.reports_dropped_unknown_provenance))
+    summary["left_out"] = assembled.left_out  # left_out_counts: the SIDER, HPO gene, curated-label and Open Targets skips
     (arguments.output_dir / "evidence_summary.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary, indent=1))
 

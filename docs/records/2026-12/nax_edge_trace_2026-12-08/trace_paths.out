@@ -1,0 +1,201 @@
+
+===== head 4c764622: ruled row (option (c), no_conductance_edge) =====
+Edges entering VM_c (graph edges; no derived relation targets VM_c):
+       source_id relation_type  sign    weight  normalised
+NEURON_MAM02519c driving_force  -1.0  1.306232   -0.029515
+NEURON_MAM02200c driving_force  -1.0  0.093796   -0.002119
+NEURON_MAM01442c driving_force   1.0  0.895943    0.020244
+         RCT_500 driving_force   1.0 22.766705    0.514429
+ MAR_SODIUM_LEAK driving_force   1.0 19.193628    0.433693
+sum of weights entering VM_c (total_in_degree divisor): 44.2563
+conductance_edges summary: {'NALCN': 1, 'Nav': 1}
+population_nodes_without_a_conductance_edge: ['MAR_NAX_SODIUM (sodium leak into the cytosol through Nax (SCN7A)): sourced, with no current at resting sodium shown in any source read: no conductance edge into VM_c, so neither the weight of 37a (iv) nor the counted unit of 37a (vii) (amendment item 37a, "Amended 8 December 2026: Nax takes no conductance edge", option (c) of No. 69 of docs/records/2026-12/owner_question_sheet_2026-12-08.md; docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md, section 7.2)']
+
+-- simple directed paths GENE:SCN7A -> VM_c: 5
+  PATH (3 edges): product of sign*weight = -1.3062; product of total_in_degree-normalised values = -0.002952
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0295]-> VM_c
+  PATH (4 edges): product of sign*weight = -22.7667; product of total_in_degree-normalised values = -0.017148
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.3333]-> RCT_500
+     RCT_500 -[driving_force, sign +1, w 22.7667, norm +0.5144]-> VM_c
+  PATH (4 edges): product of sign*weight = -19.1936; product of total_in_degree-normalised values = -0.021685
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.5000]-> MAR_SODIUM_LEAK
+     MAR_SODIUM_LEAK -[driving_force, sign +1, w 19.1936, norm +0.4337]-> VM_c
+  PATH (5 edges): product of sign*weight = +1.3062; product of total_in_degree-normalised values = +0.000197
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.3333]-> RCT_500
+     RCT_500 -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0295]-> VM_c
+  PATH (5 edges): product of sign*weight = +1.3062; product of total_in_degree-normalised values = +0.000295
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.5000]-> MAR_SODIUM_LEAK
+     MAR_SODIUM_LEAK -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0295]-> VM_c
+
+-- simple directed paths MAR_NAX_SODIUM -> VM_c: 5
+  PATH (2 edges): product of sign*weight = -1.3062; product of total_in_degree-normalised values = -0.005903
+     MAR_NAX_SODIUM -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0295]-> VM_c
+  PATH (3 edges): product of sign*weight = -22.7667; product of total_in_degree-normalised values = -0.034295
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.3333]-> RCT_500
+     RCT_500 -[driving_force, sign +1, w 22.7667, norm +0.5144]-> VM_c
+  PATH (3 edges): product of sign*weight = -19.1936; product of total_in_degree-normalised values = -0.043369
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.5000]-> MAR_SODIUM_LEAK
+     MAR_SODIUM_LEAK -[driving_force, sign +1, w 19.1936, norm +0.4337]-> VM_c
+  PATH (4 edges): product of sign*weight = +1.3062; product of total_in_degree-normalised values = +0.000394
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.3333]-> RCT_500
+     RCT_500 -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0295]-> VM_c
+  PATH (4 edges): product of sign*weight = +1.3062; product of total_in_degree-normalised values = +0.000590
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.5000]-> MAR_SODIUM_LEAK
+     MAR_SODIUM_LEAK -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0295]-> VM_c
+
+===== history: the row of 4 December 2026 (b78a239d, NALCN class) =====
+Edges entering VM_c (graph edges; no derived relation targets VM_c):
+       source_id relation_type  sign    weight  normalised
+NEURON_MAM02519c driving_force  -1.0  1.306232   -0.020587
+NEURON_MAM02200c driving_force  -1.0  0.093796   -0.001478
+NEURON_MAM01442c driving_force   1.0  0.895943    0.014120
+         RCT_500 driving_force   1.0 22.766705    0.358814
+ MAR_SODIUM_LEAK driving_force   1.0 19.193628    0.302500
+  MAR_NAX_SODIUM driving_force   1.0 19.193628    0.302500
+sum of weights entering VM_c (total_in_degree divisor): 63.4499
+conductance_edges summary: {'NALCN': 2, 'Nav': 1}
+population_nodes_without_a_conductance_edge: []
+
+-- simple directed paths GENE:SCN7A -> VM_c: 6
+  PATH (2 edges): product of sign*weight = +19.1936; product of total_in_degree-normalised values = +0.151250
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[driving_force, sign +1, w 19.1936, norm +0.3025]-> VM_c
+  PATH (3 edges): product of sign*weight = -1.3062; product of total_in_degree-normalised values = -0.002059
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0206]-> VM_c
+  PATH (4 edges): product of sign*weight = -22.7667; product of total_in_degree-normalised values = -0.011960
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.3333]-> RCT_500
+     RCT_500 -[driving_force, sign +1, w 22.7667, norm +0.3588]-> VM_c
+  PATH (4 edges): product of sign*weight = -19.1936; product of total_in_degree-normalised values = -0.015125
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.5000]-> MAR_SODIUM_LEAK
+     MAR_SODIUM_LEAK -[driving_force, sign +1, w 19.1936, norm +0.3025]-> VM_c
+  PATH (5 edges): product of sign*weight = +1.3062; product of total_in_degree-normalised values = +0.000137
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.3333]-> RCT_500
+     RCT_500 -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0206]-> VM_c
+  PATH (5 edges): product of sign*weight = +1.3062; product of total_in_degree-normalised values = +0.000206
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.5000]-> MAR_SODIUM_LEAK
+     MAR_SODIUM_LEAK -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0206]-> VM_c
+
+-- simple directed paths MAR_NAX_SODIUM -> VM_c: 6
+  PATH (1 edges): product of sign*weight = +19.1936; product of total_in_degree-normalised values = +0.302500
+     MAR_NAX_SODIUM -[driving_force, sign +1, w 19.1936, norm +0.3025]-> VM_c
+  PATH (2 edges): product of sign*weight = -1.3062; product of total_in_degree-normalised values = -0.004117
+     MAR_NAX_SODIUM -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0206]-> VM_c
+  PATH (3 edges): product of sign*weight = -22.7667; product of total_in_degree-normalised values = -0.023921
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.3333]-> RCT_500
+     RCT_500 -[driving_force, sign +1, w 22.7667, norm +0.3588]-> VM_c
+  PATH (3 edges): product of sign*weight = -19.1936; product of total_in_degree-normalised values = -0.030250
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.5000]-> MAR_SODIUM_LEAK
+     MAR_SODIUM_LEAK -[driving_force, sign +1, w 19.1936, norm +0.3025]-> VM_c
+  PATH (4 edges): product of sign*weight = +1.3062; product of total_in_degree-normalised values = +0.000274
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.3333]-> RCT_500
+     RCT_500 -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0206]-> VM_c
+  PATH (4 edges): product of sign*weight = +1.3062; product of total_in_degree-normalised values = +0.000412
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.5000]-> MAR_SODIUM_LEAK
+     MAR_SODIUM_LEAK -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0206]-> VM_c
+
+===== option (b): no class, no ruling (sodium-only unit) =====
+Edges entering VM_c (graph edges; no derived relation targets VM_c):
+       source_id relation_type  sign    weight  normalised
+NEURON_MAM02519c driving_force  -1.0  1.306232   -0.018982
+NEURON_MAM02200c driving_force  -1.0  0.093796   -0.001363
+NEURON_MAM01442c driving_force   1.0  0.895943    0.013019
+         RCT_500 driving_force   1.0 22.766705    0.330835
+ MAR_SODIUM_LEAK driving_force   1.0 19.193628    0.278912
+  MAR_NAX_SODIUM driving_force   1.0 24.559684    0.356889
+sum of weights entering VM_c (total_in_degree divisor): 68.816
+conductance_edges summary: {'NALCN': 1, 'Na+': 1, 'Nav': 1}
+population_nodes_without_a_conductance_edge: []
+
+-- simple directed paths GENE:SCN7A -> VM_c: 6
+  PATH (2 edges): product of sign*weight = +24.5597; product of total_in_degree-normalised values = +0.178445
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[driving_force, sign +1, w 24.5597, norm +0.3569]-> VM_c
+  PATH (3 edges): product of sign*weight = -1.3062; product of total_in_degree-normalised values = -0.001898
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0190]-> VM_c
+  PATH (4 edges): product of sign*weight = -22.7667; product of total_in_degree-normalised values = -0.011028
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.3333]-> RCT_500
+     RCT_500 -[driving_force, sign +1, w 22.7667, norm +0.3308]-> VM_c
+  PATH (4 edges): product of sign*weight = -19.1936; product of total_in_degree-normalised values = -0.013946
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.5000]-> MAR_SODIUM_LEAK
+     MAR_SODIUM_LEAK -[driving_force, sign +1, w 19.1936, norm +0.2789]-> VM_c
+  PATH (5 edges): product of sign*weight = +1.3062; product of total_in_degree-normalised values = +0.000127
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.3333]-> RCT_500
+     RCT_500 -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0190]-> VM_c
+  PATH (5 edges): product of sign*weight = +1.3062; product of total_in_degree-normalised values = +0.000190
+     GENE:SCN7A -[catalyzed_by, sign +1, w 1.0000, norm +0.5000]-> MAR_NAX_SODIUM
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.5000]-> MAR_SODIUM_LEAK
+     MAR_SODIUM_LEAK -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0190]-> VM_c
+
+-- simple directed paths MAR_NAX_SODIUM -> VM_c: 6
+  PATH (1 edges): product of sign*weight = +24.5597; product of total_in_degree-normalised values = +0.356889
+     MAR_NAX_SODIUM -[driving_force, sign +1, w 24.5597, norm +0.3569]-> VM_c
+  PATH (2 edges): product of sign*weight = -1.3062; product of total_in_degree-normalised values = -0.003796
+     MAR_NAX_SODIUM -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0190]-> VM_c
+  PATH (3 edges): product of sign*weight = -22.7667; product of total_in_degree-normalised values = -0.022056
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.3333]-> RCT_500
+     RCT_500 -[driving_force, sign +1, w 22.7667, norm +0.3308]-> VM_c
+  PATH (3 edges): product of sign*weight = -19.1936; product of total_in_degree-normalised values = -0.027891
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.5000]-> MAR_SODIUM_LEAK
+     MAR_SODIUM_LEAK -[driving_force, sign +1, w 19.1936, norm +0.2789]-> VM_c
+  PATH (4 edges): product of sign*weight = +1.3062; product of total_in_degree-normalised values = +0.000253
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.3333]-> RCT_500
+     RCT_500 -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0190]-> VM_c
+  PATH (4 edges): product of sign*weight = +1.3062; product of total_in_degree-normalised values = +0.000380
+     MAR_NAX_SODIUM -[depletes_substrate, sign -1, w 1.0000, norm -0.2000]-> NEURON_MAM02519e
+     NEURON_MAM02519e -[substrate_of, sign +1, w 1.0000, norm +0.5000]-> MAR_SODIUM_LEAK
+     MAR_SODIUM_LEAK -[product_of, sign +1, w 1.0000, norm +0.2000]-> NEURON_MAM02519c
+     NEURON_MAM02519c -[driving_force, sign -1, w 1.3062, norm -0.0190]-> VM_c

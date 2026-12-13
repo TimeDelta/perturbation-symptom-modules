@@ -6,20 +6,25 @@ reactions that produce or consume them: on graph_full_neuronal_split_binders_dru
 1,281 consuming reactions at the cytosolic proton alone. So a perturbation's effect on a compartment's proton balance
 is already computed. Two things stopped it being used, and the first still does.
 
-- **It goes nowhere.** The Human-GEM proton nodes carry `is_currency` (nine, and ten in a graph built since 4 December
-  2026, which adds the vesicle lumen's `MAM02039v`), and a currency node's outgoing edges are
-  dropped (linear_response_encoder.signed_stacked_adjacency), so the node still *receives* and its deviation is
-  computed, but it sends nothing. That is the right call for a message: a node touching 3,329 reactions that sent
-  freely would couple the graph to itself through H+ and make every pair of reactions neighbours.
-- **There were two pools for one species, until 4 December 2026.** Human-GEM contributed `MAM02039*` and Reactome
+- **It goes nowhere.** The Human-GEM proton nodes carry `is_currency`: nine in the base graph, and a tenth, the
+  vesicle lumen's `MAM02039v`, only in a graph that goes through the Reactome import
+  (reactome_import.import_reactome_layer, which experiments/build_neuronal_graph_variant.py runs) from main since
+  6 December 2026, and only while the chosen Reactome pathways name hydron in a vesicle lumen (those of Reactome v98
+  did, measured on 4 December 2026). A currency node's outgoing edges are dropped
+  (linear_response_encoder.signed_stacked_adjacency), so the node still *receives* and its deviation is computed, but
+  it sends nothing. That is the right call for a message: a node touching 3,329 reactions that sent freely would
+  couple the graph to itself through H+ and make every pair of reactions neighbours.
+- **There were two pools for one species, until 6 December 2026.** Human-GEM contributed `MAM02039*` and Reactome
   `CHEBI15378*` (Human-GEM annotates H+ as proton, CHEBI:24636, where Reactome names hydron, CHEBI:15378), with
   different base metabolite ids, so they never merged, and the Human-GEM copy held 50 to 100 times the reactions of
   the Reactome copy in every compartment both describe. Since then the Reactome import maps hydron onto `MAM02039`
-  (amendment item 37o, ruling Q4; REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM in experiments/build_neuronal_graph_variant.py),
-  so a graph built since has one proton node per compartment. What this paragraph said on 13 October 2026, that only
-  the Reactome copy propagated, stopped holding once the name rule of tag_currency_metabolites was applied over the
-  completed import: the Reactome copy is named "H+", and all seven of its nodes were currency on an import over
-  Human-GEM v2.0.1 and Reactome v98 measured on 4 December 2026.
+  (amendment item 37o, ruling Q4; REACTOME_CHEBI_MERGED_INTO_HUMAN_GEM in experiments/build_neuronal_graph_variant.py,
+  first built on 4 December 2026 on the Human-GEM v2.1.1 branch (commit 16201d7d), on main since 6 December 2026;
+  the 4 December counts are held as history in docs/drafts/v5_proton_merge_37o_2026-12-06.progress.md), so a graph
+  built from main since has one proton node per compartment. What this paragraph said on 13 October 2026, that only the Reactome copy
+  propagated, stopped holding once the name rule of tag_currency_metabolites was applied over the completed import:
+  the Reactome copy is named "H+", and all seven of its nodes were currency on an import over Human-GEM v2.0.1 and
+  Reactome v98 measured on 4 December 2026.
 
 What this module does instead. A proton deviation is read **after** the propagation has settled, at whichever pool
 node governs each compartment, and becomes a multiplier on the throughput of every node in that compartment:
@@ -49,7 +54,10 @@ defensible simplification is that each reaction's optimum is its own compartment
 compartment sits when nothing is perturbed. The weight is then a function of the deviation from rest alone, the
 resting value cancels out of the form, and no compartment pH constant enters. This is also why the module claims
 nothing about absolute pH: it says that moving a compartment away from its resting proton balance costs throughput,
-and how much is learned.
+and how much is learned. Decision 9.135 ruled on 6 December 2026 that this simplification is a defect to repair (the
+owner: "how can that not be a defect?"), and on 7 December 2026 set what replaces it: a measured optimum per protein,
+else the same protein's in another species, else an optimum and width learned per protein. None of that is built yet,
+so the weight here is still centred on rest.
 
 The constants would be needed for a different question, the ionisation of a drug against a compartment's pH and so
 the trapping of bases in the lysosome, which is not this module.
@@ -58,8 +66,8 @@ from __future__ import annotations
 
 import numpy as np
 
-# the pool to prefer where a compartment has more than one proton node, as on a graph built before the hydron merge of
-# 4 December 2026 (amendment item 37o, Q4): the one that the reactions actually use
+# the pool to prefer where a compartment has more than one proton node, as on a graph built before the hydron merge
+# reached main on 6 December 2026 (amendment item 37o, Q4): the one that the reactions actually use
 PROTON_DISPLAY_NAME = "H+"
 PREFERRED_PROTON_PREFIX = "MAM"  # Human-GEM, 50 to 100 times the reaction count of the Reactome copy per compartment
 
@@ -67,9 +75,9 @@ PREFERRED_PROTON_PREFIX = "MAM"  # Human-GEM, 50 to 100 times the reaction count
 def proton_node_of_compartment(node_ids, node_display_names, node_compartments, node_degrees=None) -> dict[str, int]:
     """compartment -> the index of the proton node that governs it.
 
-    Where both pools describe a compartment, as on a graph built before the hydron merge of 4 December 2026, the
-    Human-GEM node wins, because the reactions are there; where only one does, that one governs. A compartment named
-    by a transport reaction ("c;m") is not a compartment of its own and never appears here."""
+    Where both pools describe a compartment, as on a graph built before the hydron merge reached main on 6 December
+    2026, the Human-GEM node wins, because the reactions are there; where only one does, that one governs. A
+    compartment named by a transport reaction ("c;m") is not a compartment of its own and never appears here."""
     candidates: dict[str, list[int]] = {}
     for index, (node_id, display_name, compartment) in enumerate(zip(node_ids, node_display_names, node_compartments)):
         if str(display_name).strip() != PROTON_DISPLAY_NAME or ";" in str(compartment) or not str(compartment):

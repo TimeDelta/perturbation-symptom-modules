@@ -1,0 +1,68 @@
+============================== (c) head nodes 40 edges 35
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/nax_edge_challenge_1208/chk_F.py:21: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  reversible = torch.tensor(nodes.reversible.fillna(False).astype(bool).values) if "reversible" in nodes else None
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/nax_edge_challenge_1208/chk_F.py:33: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  rev = dict(zip(nodes.node_id, nodes.reversible.fillna(False).astype(bool)))
+own derivation == encoder entries: False 40 40
+VM_c entering: [('NEURON_MAM02519c', 'driving_force', -1.0, 1.3062), ('NEURON_MAM02200c', 'driving_force', -1.0, 0.0938), ('NEURON_MAM01442c', 'driving_force', 1.0, 0.8959), ('RCT_500', 'driving_force', 1.0, 22.7667), ('MAR_SODIUM_LEAK', 'driving_force', 1.0, 19.1936)] divisor 44.2563
+Nax out: [('NEURON_MAM02519c', 'product_of', 1.0, 1.0), ('NEURON_MAM02519e', 'depletes_substrate', -1.0, 1.0)]
+Nax in: [('NEURON_MAM02519e', 'substrate_of', 1.0, 1.0), ('GENE:SCN7A', 'catalyzed_by', 1.0, 1.0)]
+Na e -> VM_c edge? False
+simple paths SCN7A -> VM_c (<=8 edges): 5
+  len 3 raw -1.3062 norm -0.002952 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -product_of(+1,1.0000)-> | NEURON_MAM02519c -driving_force(-1,1.3062)-> VM_c
+  len 4 raw -22.7667 norm -0.017148 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -depletes_substrate(-1,1.0000)-> | NEURON_MAM02519e -substrate_of(+1,1.0000)-> | RCT_500 -driving_force(+1,22.7667)-> VM_c
+  len 4 raw -19.1936 norm -0.021685 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -depletes_substrate(-1,1.0000)-> | NEURON_MAM02519e -substrate_of(+1,1.0000)-> | MAR_SODIUM_LEAK -driving_force(+1,19.1936)-> VM_c
+  len 5 raw +1.3062 norm +0.000197 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -depletes_substrate(-1,1.0000)-> | NEURON_MAM02519e -substrate_of(+1,1.0000)-> | RCT_500 -product_of(+1,1.0000)-> | NEURON_MAM02519c -driving_force(-1,1.3062)-> VM_c
+  len 5 raw +1.3062 norm +0.000295 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -depletes_substrate(-1,1.0000)-> | NEURON_MAM02519e -substrate_of(+1,1.0000)-> | MAR_SODIUM_LEAK -product_of(+1,1.0000)-> | NEURON_MAM02519c -driving_force(-1,1.3062)-> VM_c
+  uniform g=0.1: h(VM_c) total_in_degree -0.000007 cone -0.000017  h(Na c) +0.000997 h(Na e) -0.000997
+  uniform g=0.5: h(VM_c) total_in_degree -0.002734 cone -0.007278  h(Na c) +0.023395 h(Na e) -0.023395
+  uniform g=0.9: h(VM_c) total_in_degree -0.025930 cone -0.062616  h(Na c) +0.065460 h(Na e) -0.065460
+  random per-relation gains (20000 draws, total_in_degree): positive 0, negative 20000; min -2.217e-02 max -2.731e-09
+   gains at max: {'activates': 0.892, 'catalyzed_by': 0.008, 'changes_ion_pool': 0.121, 'depletes_substrate': 0.67, 'driving_force': 0.001, 'inhibits': 0.654, 'member_of': 0.754, 'product_of': 0.049, 'substrate_of': 0.015, 'voltage_gates': 0.577}
+   gains at min: {'activates': 0.194, 'catalyzed_by': 0.897, 'changes_ion_pool': 0.858, 'depletes_substrate': 0.897, 'driving_force': 0.894, 'inhibits': 0.007, 'member_of': 0.605, 'product_of': 0.449, 'substrate_of': 0.831, 'voltage_gates': 0.633}
+============================== NALCN row b78a239d nodes 40 edges 36
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/nax_edge_challenge_1208/chk_F.py:21: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  reversible = torch.tensor(nodes.reversible.fillna(False).astype(bool).values) if "reversible" in nodes else None
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/nax_edge_challenge_1208/chk_F.py:33: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  rev = dict(zip(nodes.node_id, nodes.reversible.fillna(False).astype(bool)))
+own derivation == encoder entries: False 41 41
+VM_c entering: [('NEURON_MAM02519c', 'driving_force', -1.0, 1.3062), ('NEURON_MAM02200c', 'driving_force', -1.0, 0.0938), ('NEURON_MAM01442c', 'driving_force', 1.0, 0.8959), ('RCT_500', 'driving_force', 1.0, 22.7667), ('MAR_SODIUM_LEAK', 'driving_force', 1.0, 19.1936), ('MAR_NAX_SODIUM', 'driving_force', 1.0, 19.1936)] divisor 63.4499
+Nax out: [('NEURON_MAM02519c', 'product_of', 1.0, 1.0), ('VM_c', 'driving_force', 1.0, 19.1936), ('NEURON_MAM02519e', 'depletes_substrate', -1.0, 1.0)]
+Nax in: [('NEURON_MAM02519e', 'substrate_of', 1.0, 1.0), ('GENE:SCN7A', 'catalyzed_by', 1.0, 1.0)]
+Na e -> VM_c edge? False
+simple paths SCN7A -> VM_c (<=8 edges): 6
+  len 2 raw +19.1936 norm +0.151250 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -driving_force(+1,19.1936)-> VM_c
+  len 3 raw -1.3062 norm -0.002059 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -product_of(+1,1.0000)-> | NEURON_MAM02519c -driving_force(-1,1.3062)-> VM_c
+  len 4 raw -22.7667 norm -0.011960 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -depletes_substrate(-1,1.0000)-> | NEURON_MAM02519e -substrate_of(+1,1.0000)-> | RCT_500 -driving_force(+1,22.7667)-> VM_c
+  len 4 raw -19.1936 norm -0.015125 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -depletes_substrate(-1,1.0000)-> | NEURON_MAM02519e -substrate_of(+1,1.0000)-> | MAR_SODIUM_LEAK -driving_force(+1,19.1936)-> VM_c
+  len 5 raw +1.3062 norm +0.000137 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -depletes_substrate(-1,1.0000)-> | NEURON_MAM02519e -substrate_of(+1,1.0000)-> | RCT_500 -product_of(+1,1.0000)-> | NEURON_MAM02519c -driving_force(-1,1.3062)-> VM_c
+  len 5 raw +1.3062 norm +0.000206 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -depletes_substrate(-1,1.0000)-> | NEURON_MAM02519e -substrate_of(+1,1.0000)-> | MAR_SODIUM_LEAK -product_of(+1,1.0000)-> | NEURON_MAM02519c -driving_force(-1,1.3062)-> VM_c
+  uniform g=0.1: h(VM_c) total_in_degree +0.001508 cone +0.001525  h(Na c) +0.000998 h(Na e) -0.000998
+  uniform g=0.5: h(VM_c) total_in_degree +0.036112 cone +0.033622  h(Na c) +0.024002 h(Na e) -0.024002
+  uniform g=0.9: h(VM_c) total_in_degree +0.107171 cone +0.085732  h(Na c) +0.071371 h(Na e) -0.071371
+  random per-relation gains (20000 draws, total_in_degree): positive 20000, negative 0; min +7.409e-07 max +1.309e-01
+   gains at max: {'activates': 0.27, 'catalyzed_by': 0.9, 'changes_ion_pool': 0.394, 'depletes_substrate': 0.069, 'driving_force': 0.892, 'inhibits': 0.56, 'member_of': 0.541, 'product_of': 0.839, 'substrate_of': 0.424, 'voltage_gates': 0.862}
+   gains at min: {'activates': 0.039, 'catalyzed_by': 0.011, 'changes_ion_pool': 0.227, 'depletes_substrate': 0.55, 'driving_force': 0.0, 'inhibits': 0.593, 'member_of': 0.862, 'product_of': 0.119, 'substrate_of': 0.479, 'voltage_gates': 0.74}
+============================== (b) Na-only nodes 40 edges 36
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/nax_edge_challenge_1208/chk_F.py:21: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  reversible = torch.tensor(nodes.reversible.fillna(False).astype(bool).values) if "reversible" in nodes else None
+/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/nax_edge_challenge_1208/chk_F.py:33: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  rev = dict(zip(nodes.node_id, nodes.reversible.fillna(False).astype(bool)))
+own derivation == encoder entries: False 41 41
+VM_c entering: [('NEURON_MAM02519c', 'driving_force', -1.0, 1.3062), ('NEURON_MAM02200c', 'driving_force', -1.0, 0.0938), ('NEURON_MAM01442c', 'driving_force', 1.0, 0.8959), ('RCT_500', 'driving_force', 1.0, 22.7667), ('MAR_SODIUM_LEAK', 'driving_force', 1.0, 19.1936), ('MAR_NAX_SODIUM', 'driving_force', 1.0, 24.5597)] divisor 68.816
+Nax out: [('NEURON_MAM02519c', 'product_of', 1.0, 1.0), ('VM_c', 'driving_force', 1.0, 24.5597), ('NEURON_MAM02519e', 'depletes_substrate', -1.0, 1.0)]
+Nax in: [('NEURON_MAM02519e', 'substrate_of', 1.0, 1.0), ('GENE:SCN7A', 'catalyzed_by', 1.0, 1.0)]
+Na e -> VM_c edge? False
+simple paths SCN7A -> VM_c (<=8 edges): 6
+  len 2 raw +24.5597 norm +0.178445 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -driving_force(+1,24.5597)-> VM_c
+  len 3 raw -1.3062 norm -0.001898 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -product_of(+1,1.0000)-> | NEURON_MAM02519c -driving_force(-1,1.3062)-> VM_c
+  len 4 raw -22.7667 norm -0.011028 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -depletes_substrate(-1,1.0000)-> | NEURON_MAM02519e -substrate_of(+1,1.0000)-> | RCT_500 -driving_force(+1,22.7667)-> VM_c
+  len 4 raw -19.1936 norm -0.013946 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -depletes_substrate(-1,1.0000)-> | NEURON_MAM02519e -substrate_of(+1,1.0000)-> | MAR_SODIUM_LEAK -driving_force(+1,19.1936)-> VM_c
+  len 5 raw +1.3062 norm +0.000127 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -depletes_substrate(-1,1.0000)-> | NEURON_MAM02519e -substrate_of(+1,1.0000)-> | RCT_500 -product_of(+1,1.0000)-> | NEURON_MAM02519c -driving_force(-1,1.3062)-> VM_c
+  len 5 raw +1.3062 norm +0.000190 :: GENE:SCN7A -catalyzed_by(+1,1.0000)-> | MAR_NAX_SODIUM -depletes_substrate(-1,1.0000)-> | NEURON_MAM02519e -substrate_of(+1,1.0000)-> | MAR_SODIUM_LEAK -product_of(+1,1.0000)-> | NEURON_MAM02519c -driving_force(-1,1.3062)-> VM_c
+  uniform g=0.1: h(VM_c) total_in_degree +0.001780 cone +0.001800  h(Na c) +0.000999 h(Na e) -0.000999
+  uniform g=0.5: h(VM_c) total_in_degree +0.042987 cone +0.040742  h(Na c) +0.024109 h(Na e) -0.024109
+  uniform g=0.9: h(VM_c) total_in_degree +0.129796 cone +0.110126  h(Na c) +0.072376 h(Na e) -0.072376
+  random per-relation gains (20000 draws, total_in_degree): positive 20000, negative 0; min +8.835e-07 max +1.538e-01
+   gains at max: {'activates': 0.27, 'catalyzed_by': 0.9, 'changes_ion_pool': 0.394, 'depletes_substrate': 0.069, 'driving_force': 0.892, 'inhibits': 0.56, 'member_of': 0.541, 'product_of': 0.839, 'substrate_of': 0.424, 'voltage_gates': 0.862}
+   gains at min: {'activates': 0.039, 'catalyzed_by': 0.011, 'changes_ion_pool': 0.227, 'depletes_substrate': 0.55, 'driving_force': 0.0, 'inhibits': 0.593, 'member_of': 0.862, 'product_of': 0.119, 'substrate_of': 0.479, 'voltage_gates': 0.74}

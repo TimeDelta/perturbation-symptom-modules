@@ -7,6 +7,7 @@ handoff of 26 October 2026, live again because decision 9.88's no-activation rul
 """
 import ast
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -55,16 +56,117 @@ def test_the_real_rebuild_scripts_steps_are_all_read():
     outputs = step_outputs(Path(real_script).read_text())
     resolved, dynamic = resolved_and_dynamic(outputs)
     assert len(outputs) > 50, len(outputs)
-    assert all(output.startswith(("data/raw/", "data/processed/")) for output in resolved), resolved
-    # the only paths the parser may leave unresolved are the ones the rebuild builds at run time, from a function
-    # argument or a loop variable; anything else means a variable assignment was added and SHELL_VARIABLES not updated,
-    # which would silently shrink what the guard covers
-    assert sorted(dynamic) == sorted([
-        "data/processed/onsides_v3$suffix/onsides_reports.parquet",
-        "data/processed/evidence_full_v3$suffix/evidence_records.parquet",
-        "data/processed/label_selection/better_v2_full_v3$suffix.parquet",
-        "data/processed/$graph/edge_evidence.parquet",
-    ]), dynamic
+    # every step writes under data/, but for the one committed table a step writes into the tree: the v5 carrier table,
+    # which the fine stage writes as the v3 and v4 tables were written by hand (since 6 December 2026)
+    written_into_the_tree = {"configs/drug_plasma_carriers_v5.csv"}
+    assert all(output.startswith(("data/raw/", "data/processed/")) or output in written_into_the_tree for output in resolved), resolved
+    # Since 6 December 2026 the parser expands the two run-time forms from the script's own text, so nothing is left
+    # unresolved; a path left now means a variable assignment was added and SHELL_VARIABLES not updated, which would
+    # silently shrink what the guard covers. Until that date the three evidence_build steps and the loop's step were
+    # reported here as unchecked.
+    assert dynamic == [], dynamic
+    for suffix in ("", "_parkinsonism"):
+        for path in (f"data/processed/onsides_v3{suffix}/onsides_reports.parquet",
+                     f"data/processed/evidence_full_v3{suffix}/evidence_records.parquet",
+                     f"data/processed/label_selection/better_v2_full_v3{suffix}.parquet"):
+            assert path in resolved, path
+    for graph in ("graph_full_neuronal", "graph_full_neuronal_split_binders_drugs", "graph_full_neuronal_split_binders_drugs_v4",
+                  "graph_full_neuronal_split_binders_drugs_v4_enzymes"):
+        assert f"data/processed/{graph}/edge_evidence.parquet" in resolved, graph
+    # the evidence_build steps are read at each call, in the order the script runs them
+    assert resolved.index("data/processed/label_selection/better_v2_full_v3.parquet") < resolved.index(
+        "data/processed/onsides_v3_parkinsonism/onsides_reports.parquet")
+
+
+def test_a_loop_over_graphs_and_the_evidence_build_calls_are_expanded_from_the_scripts_text():
+    script = ('processed="data/processed"\n'
+              'evidence_build() {\n'
+              '  local suffix="$1"\n'
+              '  step "$processed/evidence_v3$suffix/records.parquet" "evidence" python a.py\n'
+              '}\n'
+              'evidence_build "" crosswalk.csv\n'
+              'for pass in 1 2; do python b.py; done\n'
+              'if [ "$stage" = "graphs" ]; then\n'
+              '  evidence_build "_x" other.csv\n'
+              '  for graph in one two; do\n'
+              '    step "$processed/$graph/edge_evidence.parquet" "edges of $graph" python c.py --graph-dir "$processed/$graph"\n'
+              '  done\n'
+              '  step "$processed/after/out.parquet" "after the loop" python d.py\n'
+              'fi\n')
+    assert step_outputs(script) == ["data/processed/evidence_v3/records.parquet", "data/processed/evidence_v3_x/records.parquet",
+                                    "data/processed/one/edge_evidence.parquet", "data/processed/two/edge_evidence.parquet",
+                                    "data/processed/after/out.parquet"]
+
+
+@pytest.mark.parametrize("script", [
+    # a loop whose words are built at run time
+    'for graph in $(ls data); do\n  step "$processed/$graph/x.parquet" "x" python x.py\ndone\n',
+    # a step that names $graph outside any loop
+    'step "$processed/$graph/x.parquet" "x" python x.py\n',
+    # an evidence_build call whose suffix is a variable
+    'evidence_build() {\n  step "$processed/e$suffix/r.parquet" "e" python e.py\n}\nevidence_build "$name" c.csv\n',
+    # the function with steps and no call read
+    'evidence_build() {\n  step "$processed/e$suffix/r.parquet" "e" python e.py\n}\n',
+    # a loop never closed
+    'for graph in one two; do\n  step "$processed/$graph/x.parquet" "x" python x.py\n',
+])
+def test_a_run_time_form_the_parser_cannot_read_fails_loudly(script):
+    with pytest.raises(ValueError):
+        step_outputs('processed="data/processed"\n' + script)
+
+
+@pytest.mark.parametrize("marker, inputs", INPUTS_OF_OUTPUT)
+def test_every_key_of_the_guard_matches_an_output_of_the_real_script(marker, inputs):
+    """A key is a substring of an output path, so one that matches no step output (a renamed directory, a typo) would
+    silently stop the guard watching its inputs."""
+    from experiments.check_rebuild_inputs import REBUILD_SCRIPT as real_script
+
+    resolved, _ = resolved_and_dynamic(step_outputs(Path(real_script).read_text()))
+    assert any(marker in output for output in resolved), marker
+
+
+def test_the_v5_label_tables_are_watched_for_every_committed_table_their_steps_read():
+    """Since 6 December 2026 the fine stage passes decision 9.92's flags: the two v5 label selections read the
+    statin-trial negatives (9.92 (c), the flag's default table), and their labels take the Phenopacket counts of a step
+    that reads the minimum assessment ages (9.92 (a) and (b)) and, under its default --key allele, the mechanism
+    adjudications and the neomorphic alleles. Each committed table those steps name on their command lines or read by
+    default is watched for the step's own output, so an edit to one after a build reports the output stale rather than
+    leaving the skip rule to keep it. Read from the script and the readers' defaults, so a table added to either and not
+    to the guard fails here."""
+    import re
+
+    from experiments.build_label_selection import DEFAULT_STATIN_TRIAL_NEGATIVES
+    from experiments.check_rebuild_inputs import REBUILD_SCRIPT as real_script, STEP_LINE, expand
+    from mechanistic_pathway_learning.evidence.phenopacket_store import DEFAULT_MINIMUM_AGE_TABLE
+
+    command_of_output = {}
+    for line in Path(real_script).read_text().replace("\\\n", " ").splitlines():
+        match = STEP_LINE.match(line)
+        if match:
+            command_of_output[expand(match.group("output"))] = line
+    named_tables = lambda line: set(re.findall(r"(?:configs|docs)/[\w./-]+\.csv", line))
+    watched = lambda output: {name for marker, inputs in INPUTS_OF_OUTPUT if marker in output for name in inputs}
+
+    selections = [f"data/processed/label_selection/better_v2_full_v5{suffix}.parquet" for suffix in ("", "_placebo_negative")]
+    for output in selections:
+        command = command_of_output[output]
+        assert "--statin-trial-negatives-as-negative" in command.split() and "--statin-trial-negatives " not in command, command
+        expected = named_tables(command) | {DEFAULT_STATIN_TRIAL_NEGATIVES.as_posix()}
+        assert expected <= watched(output), (output, expected - watched(output))
+
+    counts = "data/processed/phenopacket_store_v5/phenopacket_summary.json"
+    command = command_of_output[counts]
+    assert "--key" not in command.split() or "--key allele" in command, command
+    counts_source = (REPOSITORY_ROOT / "experiments" / "build_phenopacket_counts.py").read_text()
+    defaults = set(re.findall(r'default=Path\("((?:configs|docs)/[^"]+\.csv)"\)', counts_source))
+    assert {"configs/allele_mechanism_adjudications.csv", "configs/neomorphic_alleles.csv"} <= defaults, defaults
+    expected = named_tables(command) | defaults | {DEFAULT_MINIMUM_AGE_TABLE.as_posix()}
+    assert expected <= watched(counts), expected - watched(counts)
+
+    # the v3 and v4 selections take no statin flag, so the statin table is not watched for them
+    for output in command_of_output:
+        if "label_selection/" in output and output not in selections:
+            assert "configs/statin_trial_negatives.csv" not in watched(output), output
 
 
 def test_an_output_older_than_an_input_that_builds_it_is_stale(tmp_path):
@@ -314,3 +416,129 @@ def test_the_brenda_stage_regenerates_the_table_the_neuronal_step_reads():
         assert required in brenda_stage, required
     # the stage must not delete the downstream graphs itself; it prints what to delete and leaves the choice
     assert "rm -rf" in brenda_stage and "DOWNSTREAM" in brenda_stage
+
+
+def brenda_delete_list(script_text):
+    """The paths the brenda stage's DOWNSTREAM message tells an operator to delete, with the script's variables filled
+    in: every word after `rm -rf` on the message's lines, a line continued with a backslash read as one."""
+    from experiments.check_rebuild_inputs import expand
+
+    message = script_text.split("cat <<DOWNSTREAM\n", 1)[1].split("\nDOWNSTREAM\n", 1)[0]
+    return [expand(word) for line in message.replace("\\\\\n", " ").splitlines() if line.strip().startswith("rm -rf")
+            for word in line.split()[2:]]
+
+
+def is_deleted_by(path, deleted):
+    """True when a path is one of the deleted paths, lies inside a deleted directory or matches a deleted glob."""
+    import fnmatch
+
+    return any(path == name or path.startswith(name + "/") or fnmatch.fnmatch(path, name) for name in deleted)
+
+
+DEFAULT_PATH_ARGUMENT = re.compile(r'add_argument\(\s*"(?P<flag>--[\w-]+)"[^\n]*?default=Path\("(?P<path>data/processed/[^"]+)"\)')
+
+
+def outputs_built_by_default_from(script_text, deleted):
+    """The outputs of every step whose script reads a deleted path by its own default: the step's output and each
+    default of a flag naming an output (`--...output...`) that the step's command line does not set. A flag's default is
+    read where the script writes it as `default=Path("data/processed/...")` on the add_argument line, which is how
+    experiments/write_expression_tables.py names the per-node tables it reads; a default held in a constant or written
+    on another line is not read here. A step whose command line sets the flag reads what the line names instead."""
+    from experiments.check_rebuild_inputs import STEP_LINE, expand
+
+    built = set()
+    for line in script_text.replace("\\\n", " ").splitlines():
+        match = STEP_LINE.match(line)
+        if not match:
+            continue
+        command = line[match.end():]
+        scripts = re.findall(r"experiments/\w+\.py", command)
+        scripts += [module.replace(".", "/") + ".py" for module in re.findall(r"-m\s+([\w.]+)", command)]
+        inputs, outputs = [], [expand(match.group("output"))]
+        for script in scripts:
+            for default in DEFAULT_PATH_ARGUMENT.finditer((REPOSITORY_ROOT / script).read_text()):
+                if default.group("flag") in command.split():
+                    continue
+                (outputs if "output" in default.group("flag") else inputs).append(default.group("path"))
+        if any(is_deleted_by(path, deleted) for path in inputs):
+            built.update(outputs)
+    return built
+
+
+def test_the_brenda_stage_lists_every_output_the_preflight_watches_the_table_for():
+    """When the derived BRENDA table changes, the brenda stage prints what to delete (its DOWNSTREAM message). Every step
+    output the preflight watches the table for must be on that list, or the next run is refused on what the list left.
+    Until 6 December 2026 it named the six graphs of the graphs stage alone, leaving the v5 drug graph and the per-node
+    tables under node_descriptors/full_neuronal_* and cell_class_weights/full_neuronal_*. And nothing the table does not
+    feed is on it: a path on the list either holds the key the preflight watches the table under or is built, by its
+    step's defaults, from a path on the list (the next test)."""
+    script_text = Path(REBUILD_SCRIPT).read_text()
+    deleted = brenda_delete_list(script_text)
+    markers = [marker for marker, inputs in INPUTS_OF_OUTPUT if "configs/brenda_metabolite_enzyme_regulation.csv" in inputs]
+    assert markers and deleted
+    resolved, _ = resolved_and_dynamic(step_outputs(script_text))
+    watched = [output for output in resolved if any(marker in output for marker in markers)]
+    for output in ("data/processed/graph_full_neuronal_split_binders_drugs_v5/nodes.parquet",
+                   "data/processed/cell_class_weights/full_neuronal_split_drugs_v5_cell_class_weights.parquet",
+                   "data/processed/node_descriptors/full_neuronal_descriptors_brain_expression.parquet"):
+        assert output in watched, output
+    for output in watched:
+        assert is_deleted_by(output, deleted), output
+    built_from_the_list = outputs_built_by_default_from(script_text, deleted)
+    for path in deleted:
+        assert any(marker in path for marker in markers) or path in built_from_the_list, path
+
+
+def test_the_brenda_stage_lists_what_a_step_builds_by_default_from_a_path_it_deletes():
+    """A step whose script reads a deleted path by its own default, and not on its command line, is invisible to the
+    preflight when its output's path does not hold the key, and the skip rule keeps its output. That is
+    experiments/write_expression_tables.py: it reads the merged neuronal graph and its brain-expression descriptors and
+    cell-class weights, which the list deletes, and writes brain_expression/gene_expression_for_descriptors.parquet (its
+    step's marker) and class_expression_for_weights.parquet, refusing to overwrite either. The build of 12 November 2026
+    deleted the two by hand for this reason (docs/data_layer_rebuild.md); until 6 December 2026 the list left them out."""
+    script_text = Path(REBUILD_SCRIPT).read_text()
+    deleted = brenda_delete_list(script_text)
+    built_from_the_list = outputs_built_by_default_from(script_text, deleted)
+    for table in ("gene_expression_for_descriptors", "class_expression_for_weights"):
+        assert f"data/processed/brain_expression/{table}.parquet" in built_from_the_list, (table, built_from_the_list)
+    for output in built_from_the_list:
+        assert is_deleted_by(output, deleted), output
+
+
+def test_the_v5_drug_graph_reads_the_v5_carrier_table_the_fine_stage_writes_before_it():
+    """Since 6 December 2026 the fine stage writes configs/drug_plasma_carriers_v5.csv from the label sentences of the
+    v5 evidence table's drugs and the fraction-unbound database, and the v5 drug graph's step reads it; until then that
+    step read the v4 table, so a drug the v4 table does not hold took no carrier. The graph step must name the table the
+    fine stage writes, and the step writing it must run after the v5 evidence table whose drugs it reads, after the
+    label fetch for those drugs, and before the graph, all within the fine stage. Read from the script's text in the
+    order the steps run."""
+    from experiments.check_rebuild_inputs import STEP_LINE, expand
+
+    lines = Path(REBUILD_SCRIPT).read_text().replace("\\\n", " ").splitlines()
+    fine_start = lines.index('if [ "$stage" = "fine" ]; then')
+    fine_end = next(index for index in range(fine_start, len(lines)) if lines[index] == "fi")
+    steps = []
+    for index, line in enumerate(lines):
+        match = STEP_LINE.match(line)
+        if match:
+            steps.append((index, expand(match.group("output")), line[match.end():]))
+    index_of = lambda output: next(index for index, step_output, _ in steps if step_output == output)
+    command_of = lambda output: next(command for _, step_output, command in steps if step_output == output)
+
+    graph = "data/processed/graph_full_neuronal_split_binders_drugs_v5/nodes.parquet"
+    carrier_tables = re.findall(r"--carrier-table\s+(\S+)", command_of(graph))
+    assert carrier_tables == ["configs/drug_plasma_carriers_v5.csv"], carrier_tables
+    table = carrier_tables[0]
+    writers = [step for step in steps if step[1] == table]
+    assert len(writers) == 1, writers
+    writer_command = command_of(table)
+    assert "experiments/scope_label_plasma_binder_coverage.py" in writer_command, writer_command
+    assert re.search(r"--carrier-table\s+" + re.escape(table) + r"(\s|$)", writer_command), writer_command
+    assert re.search(r'--evidence-dir\s+"\$processed/evidence_full_v5"(\s|$)', writer_command), writer_command
+    label_fetch = "data/raw/fda_labels/.complete_v5"
+    assert re.search(r"fetch_fda_label_protein_binding\.py\s+--evidence-dir\s+\$processed/evidence_full_v5(\s|$)",
+                     command_of(label_fetch)), command_of(label_fetch)
+    evidence = "data/processed/evidence_full_v5/evidence_records.parquet"
+    order = [index_of(output) for output in (evidence, label_fetch, table, graph)]
+    assert order == sorted(order) and len(set(order)) == 4, order
+    assert all(fine_start < index < fine_end for index in order), (fine_start, order, fine_end)

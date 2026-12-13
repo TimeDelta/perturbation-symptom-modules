@@ -5,6 +5,15 @@ Input: data/raw/uniprot/uniprot_human_manganese_cofactor.tsv.gz, the reviewed hu
 annotation names Mn(2+) (pinned beside it). Node descriptors of the variant, when needed, are built with
 experiments/build_node_descriptors.py --graph-dir <graph-dir>_manganese.
 
+On a graph whose nodes carry the brain expression columns, every reaction of the finished table takes its brain
+expression value and flag again from the catalysis edges that table holds
+(build_physiology_graph.propagate_brain_expression_to_reactions, decision 9.169), so a transport reaction added here
+takes them from its transporter genes, as experiments/build_neuronal_graph_variant.py does on its own finished table.
+A gene node added here (manganese_extension.GENES_ADDED_WHEN_ABSENT: SLC30A10, when the graph lacks it) carries no
+expression value in this table, so MAR_MN2_EXPORT, which SLC30A10 alone catalyses, then takes none here; the neuronal
+variant attaches the values to every gene node of its table (amendment item 37b). A graph without those columns (the
+slice lineage, copied from data/releases/v0.4) is written without them.
+
 Usage:
   python experiments/build_manganese_graph_variant.py --graph-dirs data/processed/graph data/processed/graph_full
 """
@@ -16,6 +25,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from mechanistic_pathway_learning.graph.build_physiology_graph import propagate_brain_expression_to_reactions
 from mechanistic_pathway_learning.graph.manganese_extension import add_manganese, manganese_enzymes
 
 
@@ -31,6 +41,8 @@ def main() -> None:
         nodes, edges = pd.read_parquet(graph_directory / "nodes.parquet"), pd.read_parquet(graph_directory / "edges.parquet")
         relation_types = json.loads((graph_directory / "relation_types.json").read_text())
         new_nodes, new_edges, new_relations, summary = add_manganese(nodes, edges, relation_types, required)
+        if {"brain_median_tpm_max", "brain_expressed"} <= set(new_nodes.columns):  # decision 9.169's rule on the finished table
+            new_nodes = propagate_brain_expression_to_reactions(new_nodes, new_edges)
         new_nodes.to_parquet(output_directory / "nodes.parquet")
         new_edges.to_parquet(output_directory / "edges.parquet")
         (output_directory / "relation_types.json").write_text(json.dumps(new_relations, indent=1) + "\n")

@@ -1,0 +1,123 @@
+Family-target tabulation, scratch 257-drug build at HEAD 0d032be, 2 Dec 2026 (Fable).
+UNNAMED = no repository source (ChEMBL single-protein row / GtoPdb narrowing) names a member.
+
+GABA-A receptor; anion channel | CHEMBL2093872 | PROTEIN COMPLEX GROUP | 16 members
+  UNNAMED (26): amobarbital, brexanolone, cenobamate, chlordiazepoxide, clorazepate, desflurane, enflurane, eszopiclone, etomidate, ganaxolone, isoflurane, lormetazepam, meprobamate, methohexital, nitrazepam, pentobarbital, phenobarbital, primidone, propofol, remimazolam, secobarbital, sevoflurane, stiripentol, thiopental, topiramate, zuranolone
+  NAMED (14): alprazolam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], clobazam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], clonazepam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], diazepam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], estazolam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], flunitrazepam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], flurazepam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], lorazepam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], midazolam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], oxazepam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], quazepam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], temazepam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], triazolam[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2], zopiclone[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5;GABRG2]
+
+Sodium channel alpha subunit | CHEMBL2331043 | PROTEIN FAMILY | 10 members
+  UNNAMED (22): articaine, carbamazepine, cenobamate, chloroprocaine, cocaine, dyclonine, eslicarbazepine, ethotoin, fosphenytoin, lamotrigine, mephenytoin, mepivacaine, orphenadrine, oxcarbazepine, prilocaine, primidone, procaine, riluzole, rufinamide, tetracaine, topiramate, zonisamide
+  NAMED (4): lacosamide[gtopdb_one:SCN9A], lidocaine[gtopdb_one:SCN5A], phenytoin[gtopdb_one:SCN2A], ropivacaine[gtopdb_one:SCN5A]
+
+Glutamate [NMDA] receptor | CHEMBL2094124 | PROTEIN COMPLEX GROUP | 7 members
+  UNNAMED (6): acamprosate, esketamine, felbamate, ketamine, memantine, orphenadrine
+  NAMED (1): amantadine[gtopdb_one:GRIN2A;GRIN2B;GRIN2C;GRIN2D]
+
+D2-like dopamine receptor | CHEMBL2331075 | PROTEIN FAMILY | 3 members
+  UNNAMED (4): droperidol, levomepromazine, promazine, thioridazine
+  NAMED (10): apomorphine[gtopdb_narrowed:DRD2;DRD3;DRD4], bromocriptine[gtopdb_narrowed:DRD2;DRD3;DRD4], chlorpromazine[gtopdb_narrowed:DRD2;DRD3;DRD4], haloperidol[gtopdb_narrowed:DRD2;DRD3;DRD4], loxapine[gtopdb_narrowed:DRD2;DRD3;DRD4], olanzapine[gtopdb_one:DRD2], pramipexole[gtopdb_narrowed:DRD2;DRD3], ropinirole[gtopdb_narrowed:DRD2;DRD3], rotigotine[gtopdb_narrowed:DRD2;DRD3;DRD4], trifluoperazine[gtopdb_narrowed:DRD2;DRD4]
+
+Glycine receptor (alpha-1/beta) | CHEMBL2363052 | PROTEIN COMPLEX | 2 members
+  UNNAMED (4): desflurane, enflurane, isoflurane, sevoflurane
+  NAMED (0): 
+
+Voltage-gated T-type calcium channel | CHEMBL2362995 | PROTEIN FAMILY | 3 members
+  UNNAMED (3): ethosuximide, methsuximide, trimethadione
+  NAMED (0): 
+
+Voltage-gated calcium channel | CHEMBL2363032 | PROTEIN COMPLEX GROUP | 26 members
+  UNNAMED (2): gabapentin, pregabalin
+  NAMED (0): 
+
+Adrenergic receptor alpha-1 | CHEMBL2094251 | PROTEIN FAMILY | 3 members
+  UNNAMED (2): sertindole, trimipramine
+  NAMED (1): prazosin[gtopdb_narrowed:ADRA1A;ADRA1B;ADRA1D]
+
+Glutamate receptor ionotropic AMPA | CHEMBL2096670 | PROTEIN COMPLEX GROUP | 4 members
+  UNNAMED (2): perampanel, topiramate
+  NAMED (0): 
+
+Neuronal acetylcholine receptor; alpha4/beta2 | CHEMBL1907589 | PROTEIN COMPLEX | 2 members
+  UNNAMED (1): nicotine
+  NAMED (1): varenicline[gtopdb_one:CHRNA4]
+
+Monoamine transporter | CHEMBL2363064 | PROTEIN FAMILY | 3 members
+  UNNAMED (1): methamphetamine
+  NAMED (0): 
+
+Voltage-gated potassium channel | CHEMBL2362996 | PROTEIN FAMILY | 40 members
+  UNNAMED (1): amifampridine
+  NAMED (1): 4-AP[gtopdb_one:KCNA10;KCNA5;KCNB2;KCND1]
+
+Cyclooxygenase | CHEMBL2094253 | PROTEIN FAMILY | 2 members
+  UNNAMED (1): diflunisal
+  NAMED (2): acetaminophen[gtopdb_narrowed:PTGS1;PTGS2], aspirin[gtopdb_narrowed:PTGS1;PTGS2]
+
+Serotonin (5-HT) receptor | CHEMBL2096904 | PROTEIN FAMILY | 17 members
+  UNNAMED (1): amisulpride
+  NAMED (0): 
+
+Dopamine receptor | CHEMBL2096905 | PROTEIN FAMILY | 5 members
+  UNNAMED (1): amoxapine
+  NAMED (2): pergolide[gtopdb_narrowed:DRD1;DRD2;DRD3;DRD4;DRD5], pimozide[gtopdb_narrowed:DRD2;DRD3]
+
+Adrenergic receptor alpha-2 | CHEMBL2095158 | PROTEIN FAMILY | 3 members
+  UNNAMED (1): lofexidine
+  NAMED (3): clonidine[gtopdb_narrowed:ADRA2A;ADRA2B;ADRA2C], dexmedetomidine[gtopdb_narrowed:ADRA2A;ADRA2B;ADRA2C], mirtazapine[gtopdb_narrowed:ADRA2A;ADRA2B;ADRA2C]
+
+Opioid receptors; mu/kappa/delta | CHEMBL2095181 | PROTEIN FAMILY | 3 members
+  UNNAMED (1): oxymorphone
+  NAMED (4): codeine[gtopdb_one:OPRM1], hydrocodone[gtopdb_narrowed:OPRK1;OPRM1], nalbuphine[gtopdb_narrowed:OPRD1;OPRK1;OPRM1], naltrexone[gtopdb_narrowed:OPRD1;OPRK1;OPRM1]
+
+Adrenergic receptor alpha | CHEMBL2095203 | PROTEIN FAMILY | 6 members
+  UNNAMED (1): ergotamine
+  NAMED (0): 
+
+Monoamine oxidase | CHEMBL2095205 | PROTEIN FAMILY | 2 members
+  UNNAMED (1): isocarboxazid
+  NAMED (2): phenelzine[gtopdb_narrowed:MAOA;MAOB], tranylcypromine[gtopdb_narrowed:MAOA;MAOB]
+
+Glutamate receptor ionotropic kainate | CHEMBL2109241 | PROTEIN COMPLEX GROUP | 5 members
+  UNNAMED (1): topiramate
+  NAMED (0): 
+
+GABA A receptor alpha-1/beta-1/gamma-2 | CHEMBL2111392 | PROTEIN COMPLEX | 3 members
+  UNNAMED (1): zaleplon
+  NAMED (1): zolpidem[gtopdb_narrowed:GABRA1;GABRG2]
+
+Glycogen synthase kinase-3 | CHEMBL2095188 | PROTEIN FAMILY | 2 members
+  UNNAMED (1): lithium
+  NAMED (0): 
+
+Orexin receptor | CHEMBL3307226 | PROTEIN FAMILY | 2 members
+  UNNAMED (1): daridorexant
+  NAMED (1): suvorexant[gtopdb_narrowed:HCRTR1;HCRTR2]
+
+Dopamine receptors; D2 & D3 | CHEMBL2095169 | SELECTIVITY GROUP | 2 members
+  UNNAMED (0): 
+  NAMED (1): amisulpride[gtopdb_one:DRD2]
+
+Adenosine receptor | CHEMBL2111329 | PROTEIN FAMILY | 4 members
+  UNNAMED (0): 
+  NAMED (1): caffeine[gtopdb_narrowed:ADORA1;ADORA2A;ADORA2B;ADORA3]
+
+Cholinesterases; ACHE & BCHE | CHEMBL2095233 | SELECTIVITY GROUP | 2 members
+  UNNAMED (0): 
+  NAMED (1): rivastigmine[gtopdb_narrowed:ACHE;BCHE]
+
+GABA-A receptor; agonist GABA site | CHEMBL2109244 | PROTEIN COMPLEX GROUP | 9 members
+  UNNAMED (0): 
+  NAMED (1): zopiclone[gtopdb_narrowed:GABRA1;GABRA2;GABRA3;GABRA5]
+
+GABA-B receptor | CHEMBL2111463 | PROTEIN COMPLEX | 2 members
+  UNNAMED (0): 
+  NAMED (1): hydroxybutyrate[gtopdb_one:GABBR1;GABBR2]
+
+Melatonin receptor | CHEMBL2094268 | PROTEIN FAMILY | 2 members
+  UNNAMED (0): 
+  NAMED (3): agomelatine[gtopdb_narrowed:MTNR1A;MTNR1B], ramelteon[gtopdb_narrowed:MTNR1A;MTNR1B], tasimelteon[gtopdb_narrowed:MTNR1A;MTNR1B]
+
+KCNQ (Kv7) potassium channel | CHEMBL2363063 | PROTEIN FAMILY | 5 members
+  UNNAMED (0): 
+  NAMED (1): retigabine[gtopdb_one:KCNQ2;KCNQ3;KCNQ4;KCNQ5]
+

@@ -642,9 +642,16 @@ def test_edge_wise_propagation_equals_the_stacked_product_with_gradients():
                 assert torch.allclose(edge_wise_gradient, reference_gradient, atol=1e-5, rtol=1e-4)
 
 
-def test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took():
-    """Amendment item 7 of 12 October 2026: both encoders iterate until the relative change falls below 1e-3, in place
-    of the fixed eight steps (the owner: "8 steps is arbitrary, not physiological")."""
+def test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took(monkeypatch):
+    """Amendment item 7 of 12 October 2026: the encoder iterates to a fixed point in place of the fixed eight steps (the
+    owner: "8 steps is arbitrary, not physiological"). Since the build of decision 9.157 (2 December 2026) the
+    linear-response encoder finds that fixed point by a root-finder from rest whose per-node settle test,
+    |F(h) - h| <= rtol |h| + atol with F the undamped round, uses rtol and atol 1e-12 (the owner's ruling of 7 December
+    2026; message passing keeps item 7's 1e-3, the relative change of the whole state). So settled means that one more
+    round applied to the settled state moves no node by more than its allowance, and here the solver over-converges well
+    below it. A set number of rounds (num_steps) runs from h(0) = u: it is a transient reading, not further rounds of the
+    solve, so it is not what the settled state is checked against."""
+    from mechanistic_pathway_learning.models import linear_response_encoder as encoder_module
     from mechanistic_pathway_learning.models.linear_response_encoder import (
         DEFAULT_FIXED_POINT_TOLERANCE,
         LinearResponseEncoder,
@@ -666,25 +673,42 @@ def test_the_propagation_runs_to_a_fixed_point_and_reports_the_rounds_it_took():
     assert fixed.propagation_steps_taken == 8  # a fixed count when the tolerance is turned off explicitly
     assert encoder_with().fixed_point_tolerance == DEFAULT_FIXED_POINT_TOLERANCE  # the fixed point is the default
 
+    # the root-finder hands its settled state and the round (undamped by default) to attach_implicit_gradient; record both
+    solved = {}
+    attach = encoder_module.attach_implicit_gradient
+
+    def recording(fixed_point_map, fixed_point, *arguments, **keywords):
+        solved["round"], solved["state"] = fixed_point_map, fixed_point
+        return attach(fixed_point_map, fixed_point, *arguments, **keywords)
+
+    monkeypatch.setattr(encoder_module, "attach_implicit_gradient", recording)
     settling = encoder_with(fixed_point_tolerance=DEFAULT_FIXED_POINT_TOLERANCE, max_propagation_steps=60)
     with torch.no_grad():
         settled = settling.response(node_index, sign_and_magnitude)
+        state = solved["state"]  # [N, B, C]
+        one_more = solved["round"](state)
+    assert settling.propagation_settled is True
     assert 1 < settling.propagation_steps_taken < 60  # it settles, and does so before the cap
-    # another round changes the state by less than the tolerance, which is what settled means
-    with torch.no_grad():
-        one_more = settling.response(node_index, sign_and_magnitude, num_steps=settling.propagation_steps_taken + 1)
-    change = torch.linalg.vector_norm(one_more - settled) / torch.linalg.vector_norm(settled)
+    assert state.dtype == torch.float64  # the solve's format, whatever the parameters' (DEFAULT_SOLVE_DTYPE)
+    # the response is the round applied to the settled state, cast back to the parameters' format
+    assert torch.equal(settled.permute(1, 0, 2), one_more.to(settled.dtype))
+    # another round changes the state by less than the tolerance, which is what settled means: at every node
+    allowance = DEFAULT_FIXED_POINT_TOLERANCE * state.abs() + settling.fixed_point_absolute_tolerance
+    assert bool(((one_more - state).abs() <= allowance).all())
+    # the solver over-converges, so the whole-state relative change sits well below the tolerance here too
+    change = torch.linalg.vector_norm(one_more - state) / torch.linalg.vector_norm(state)
     assert float(change) < DEFAULT_FIXED_POINT_TOLERANCE
 
-    # a cap of one round stops after one, so a graph that does not settle still terminates
-    capped = encoder_with(fixed_point_tolerance=DEFAULT_FIXED_POINT_TOLERANCE, max_propagation_steps=1)
-    with torch.no_grad():
+    # caps on Anderson mixing and on the plain relaxation after it, so a graph that does not settle still terminates,
+    # and says so rather than returning silently
+    capped = encoder_with(fixed_point_tolerance=DEFAULT_FIXED_POINT_TOLERANCE, max_propagation_steps=1, max_relaxation_steps=1)
+    with torch.no_grad(), pytest.warns(RuntimeWarning, match="did not reach its fixed point"):
         capped.response(node_index, sign_and_magnitude)
-    assert capped.propagation_steps_taken == 1
+    assert capped.propagation_steps_taken == 2 and capped.propagation_settled is False
     # num_steps overrides both, for the measurements that read a chosen round
     with torch.no_grad():
         settling.response(node_index, sign_and_magnitude, num_steps=3)
-    assert settling.propagation_steps_taken == 3
+    assert settling.propagation_steps_taken == 3 and settling.propagation_settled is None
     with pytest.raises(ValueError, match="fixed_point_tolerance must be positive"):
         encoder_with(fixed_point_tolerance=0.0)
     with pytest.raises(ValueError, match="max_propagation_steps must be at least 1"):
@@ -1006,7 +1030,7 @@ def test_the_weight_is_centred_on_rest_and_the_resting_ph_docstring_does_not_cal
     """The weight already centres every pH-activity curve on its compartment's resting state (1 at rest, with no resting
     value read), so that centring needs none of the constants. The docstring of 27 November 2026 listed it as an
     unbuilt use of them (corrected 28 November 2026); the unbuilt use that needs them is the sourced per-enzyme optimum
-    decision 9.135 puts to the owner."""
+    that decision 9.135 chose on 6 December 2026."""
     import mechanistic_pathway_learning.graph.compartment_resting_ph as compartment_resting_ph_module
 
     encoder = build_ph_encoder(sensitivity=1.0)
@@ -1116,7 +1140,8 @@ def test_an_encoder_without_ph_inputs_has_no_ph_width_parameter():
 
 
 def test_the_governing_proton_node_is_the_pool_the_reactions_use():
-    """Two pools describe one species: Human-GEM's node carries 50 to 100 times the reactions of Reactome's in every
+    """On a graph built before the hydron merge reached main on 6 December 2026 (amendment item 37o, ruling Q4), two
+    pools describe one species: Human-GEM's node carries 50 to 100 times the reactions of Reactome's in every
     compartment both describe, so it governs; a compartment only Reactome names is governed by its node."""
     from mechanistic_pathway_learning.graph.compartment_ph import compartment_index_per_node, proton_node_of_compartment
 
@@ -1124,7 +1149,7 @@ def test_the_governing_proton_node_is_the_pool_the_reactions_use():
     display = ["H+", "H+", "H+", "H+", "A", "r1"]
     compartments = ["c", "c", "v", "e", "", "c;e"]
     governing = proton_node_of_compartment(node_ids, display, compartments, [3329, 44, 14, 719, 2, 2])
-    assert governing == {"c": 0, "v": 2, "e": 3}  # Human-GEM wins in c; the vacuole is Reactome's alone
+    assert governing == {"c": 0, "v": 2, "e": 3}  # Human-GEM wins in c; the vesicle lumen is Reactome's alone
     order = sorted(governing)
     assert list(compartment_index_per_node(compartments, order)) == [0, 0, 2, 1, -1, -1]  # the transport reaction has none
 
@@ -1255,3 +1280,178 @@ def test_the_store_inputs_name_the_release_reactions_of_each_store_pool():
     with pytest.raises(ValueError, match="given together"):
         LinearResponseEncoder(6, ["activates"], torch.tensor([0]), torch.tensor([1]), torch.zeros(1, dtype=torch.long), torch.ones(1), torch.eye(6), 4,
                               store_pool_node_index=torch.tensor([5]))
+
+
+# Decision 9.80, option (a): receptor 0 couples to a Gs alpha (1) as its primary transducer and to a Gi alpha (2) as its
+# secondary one; both G alphas regulate the cyclase 3 (+1 Gs, -1 Gi/o), which activates node 4 (cAMP)
+COUPLING_RELATION_TYPES = ["activates", "couples_primary", "couples_secondary", "g_alpha_regulates_effector"]
+COUPLING_EDGES = [
+    (0, 1, "couples_primary", 1.0),
+    (0, 2, "couples_secondary", 1.0),
+    (1, 3, "g_alpha_regulates_effector", 1.0),
+    (2, 3, "g_alpha_regulates_effector", -1.0),
+    (3, 4, "activates", 1.0),
+]
+COUPLING_NODE_TYPES = [0, 0, 0, 0, 1]
+
+
+def build_coupling_encoder(secondary_coupling_gain=None, relation_gains="per_relation", edges=COUPLING_EDGES,
+                           relation_types=COUPLING_RELATION_TYPES, propagation_channels=4) -> LinearResponseEncoder:
+    torch.manual_seed(0)
+    node_features = torch.nn.functional.one_hot(torch.tensor(COUPLING_NODE_TYPES), num_classes=2).float()
+    keywords = {} if secondary_coupling_gain is None else {"secondary_coupling_gain": secondary_coupling_gain}
+    return LinearResponseEncoder(
+        len(COUPLING_NODE_TYPES), relation_types,
+        edge_source=torch.tensor([edge[0] for edge in edges]), edge_target=torch.tensor([edge[1] for edge in edges]),
+        edge_relation=torch.tensor([relation_types.index(edge[2]) for edge in edges]), edge_sign=torch.tensor([edge[3] for edge in edges]),
+        node_features=node_features, node_state_dim=4, num_propagation_steps=16, propagation_channels=propagation_channels,
+        relation_gains=relation_gains, **keywords)
+
+
+def test_the_coupling_relation_names_are_the_graph_builds():
+    from mechanistic_pathway_learning.graph import build_physiology_graph
+    from mechanistic_pathway_learning.models import linear_response_encoder
+    assert linear_response_encoder.COUPLES_PRIMARY_RELATION == build_physiology_graph.COUPLES_PRIMARY_RELATION
+    assert linear_response_encoder.COUPLES_SECONDARY_RELATION == build_physiology_graph.COUPLES_SECONDARY_RELATION
+
+
+def test_the_capped_secondary_coupling_gain_never_exceeds_the_primary_for_any_theta():
+    encoder = build_coupling_encoder("capped_by_primary", propagation_channels=5)
+    primary, secondary = (encoder.relation_names.index(name) for name in ("couples_primary", "couples_secondary"))
+    assert encoder.capped_coupling_rows == (primary, secondary)
+    logits = torch.tensor([-40.0, -8.0, -1.0, 0.0, 1.0, 8.0, 40.0])
+    for primary_logit in logits:
+        for theta in logits:
+            with torch.no_grad():
+                encoder.gain_logit[primary] = primary_logit + torch.linspace(-0.5, 0.5, 5)  # each channel its own primary gain
+                encoder.gain_logit[secondary] = theta - torch.linspace(-0.5, 0.5, 5)  # and its own theta
+                gain = encoder.relation_gain()
+            assert torch.all(gain[secondary] <= gain[primary]), (float(primary_logit), float(theta))
+            assert torch.all(gain[secondary] >= 0)
+            assert torch.allclose(gain[secondary], gain[primary] * torch.sigmoid(encoder.gain_logit[secondary].detach()))
+    # every other relation keeps the gain it had
+    with torch.no_grad():
+        uncapped = encoder.maximum_gain * torch.sigmoid(encoder.gain_logit)
+    others = [row for row in range(len(encoder.relation_names)) if row != secondary]
+    assert torch.equal(gain[others], uncapped[others])
+
+
+def test_gradients_reach_theta_and_the_primary_gain_in_every_channel():
+    encoder = build_coupling_encoder("capped_by_primary")
+    primary, secondary = encoder.capped_coupling_rows
+    # through the secondary gain alone, theta and the primary logit both receive a gradient
+    encoder.relation_gain()[secondary].sum().backward()
+    assert torch.all(encoder.gain_logit.grad[primary] != 0)
+    assert torch.all(encoder.gain_logit.grad[secondary] != 0)
+    encoder.zero_grad()
+    # and through the field at the cyclase, the node the two arms meet at
+    encoder.response(*perturb(0, 1.0))[0, 3].sum().backward()
+    assert torch.all(encoder.gain_logit.grad[primary] != 0)
+    assert torch.all(encoder.gain_logit.grad[secondary] != 0)
+
+
+def test_the_cap_keeps_the_parameter_count_and_the_parameters():
+    free, capped = build_coupling_encoder("free"), build_coupling_encoder("capped_by_primary")
+    assert sum(parameter.numel() for parameter in capped.parameters()) == sum(parameter.numel() for parameter in free.parameters())
+    assert {name: parameter.shape for name, parameter in capped.named_parameters()} == {name: parameter.shape for name, parameter in free.named_parameters()}
+    for (name, parameter), (_, other) in zip(free.named_parameters(), capped.named_parameters()):
+        assert torch.equal(parameter, other), name  # the same draws under either setting
+    capped.load_state_dict(free.state_dict())  # a checkpoint of one loads into the other
+
+
+def test_the_cap_is_the_default_and_free_leaves_the_relation_gains_as_they_were_bit_for_bit():
+    """Decision 9.172 (11 December 2026): the cap of 9.80 (a) is on by default; "free" is the model before it."""
+    default, free, capped = build_coupling_encoder(), build_coupling_encoder("free"), build_coupling_encoder("capped_by_primary")
+    assert default.secondary_coupling_gain == "capped_by_primary" and default.capped_coupling_rows == capped.capped_coupling_rows is not None
+    assert free.capped_coupling_rows is None
+    with torch.no_grad():
+        # the expression relation_gain evaluated before decision 9.80 (a) was built
+        before = free.maximum_gain * torch.where(free.relation_is_unsigned[:, None], torch.tanh(free.gain_logit), torch.sigmoid(free.gain_logit))
+        assert torch.equal(free.relation_gain(), before)
+        assert torch.equal(default.relation_gain(), capped.relation_gain())
+        assert torch.equal(default.response(*perturb(0, 1.0)), capped.response(*perturb(0, 1.0)))
+        assert not torch.equal(capped.response(*perturb(0, 1.0)), free.response(*perturb(0, 1.0)))
+
+
+def test_the_cap_is_not_applied_where_there_is_nothing_to_cap():
+    with torch.no_grad():
+        # one gain shared by every relation already gives the two the same gain
+        shared_free, shared_capped = build_coupling_encoder("free", relation_gains="shared"), build_coupling_encoder("capped_by_primary", relation_gains="shared")
+        assert shared_capped.capped_coupling_rows is None
+        assert torch.equal(shared_capped.relation_gain(), shared_free.relation_gain())
+        # a graph without the coupling relations (built before decision 9.86)
+        plain = [(0, 1, "activates", 1.0), (1, 3, "activates", 1.0), (3, 4, "activates", 1.0)]
+        old_free = build_coupling_encoder("free", edges=plain, relation_types=["activates"])
+        old_capped = build_coupling_encoder("capped_by_primary", edges=plain, relation_types=["activates"])
+        assert old_capped.capped_coupling_rows is None
+        assert torch.equal(old_capped.response(*perturb(0, 1.0)), old_free.response(*perturb(0, 1.0)))
+
+
+def test_an_unknown_secondary_coupling_rule_or_a_secondary_without_a_primary_is_refused():
+    with pytest.raises(ValueError, match="secondary_coupling_gain must be one of"):
+        build_coupling_encoder("bounded")
+    without_primary = [(0, 2, "couples_secondary", 1.0), (2, 3, "g_alpha_regulates_effector", -1.0)]
+    with pytest.raises(ValueError, match="needs couples_primary"):
+        build_coupling_encoder("capped_by_primary", edges=without_primary, relation_types=["couples_secondary", "g_alpha_regulates_effector"])
+
+
+def test_the_trainer_flag_resolves_by_encoder_and_free_leaves_the_fingerprint_as_it_was():
+    """Unset, the flag resolves (resolve_registered_defaults) to "capped_by_primary" with the linear-response encoder,
+    on by default since decision 9.172, and to "free" with any other, so results.json records the setting a run
+    trained under; "free", like an unset flag, is left out of the fingerprint, so a run under the model before the
+    flag existed keeps the fingerprint it had."""
+    from argparse import Namespace
+
+    import numpy as np
+
+    from experiments.run_main_model import build_argument_parser, configuration_fingerprint, resolve_registered_defaults
+    parsed = build_argument_parser().parse_args(["--graph-dir", "g", "--evidence-dir", "e"])
+    assert parsed.secondary_coupling_gain is None
+    resolve_registered_defaults(parsed)
+    assert parsed.secondary_coupling_gain == "free"  # the parser's default encoder is message passing
+    linear = build_argument_parser().parse_args(["--graph-dir", "g", "--evidence-dir", "e", "--encoder", "linear_response"])
+    resolve_registered_defaults(linear)
+    assert linear.secondary_coupling_gain == "capped_by_primary"
+    named = build_argument_parser().parse_args(["--graph-dir", "g", "--evidence-dir", "e", "--secondary-coupling-gain", "capped_by_primary"])
+    resolve_registered_defaults(named)
+    assert named.secondary_coupling_gain == "capped_by_primary"
+    data = Namespace(outcomes=np.zeros((2, 2)), weights=np.zeros((2, 2)), edge_source=np.array([0]), edge_target=np.array([1]), edge_relation=np.array([0]),
+                     perturbation_seeds=[np.array([0])], perturbation_signs=[np.array([-1.0])], perturbation_magnitudes=[np.array([1.0])])
+    before = configuration_fingerprint(Namespace(relation_gains="per_relation"), data, None)
+    unset = configuration_fingerprint(Namespace(relation_gains="per_relation", secondary_coupling_gain=None), data, None)
+    free = configuration_fingerprint(Namespace(relation_gains="per_relation", secondary_coupling_gain="free"), data, None)
+    capped = configuration_fingerprint(Namespace(relation_gains="per_relation", secondary_coupling_gain="capped_by_primary"), data, None)
+    assert unset == before and free == before
+    assert capped["argument:secondary_coupling_gain"] == "capped_by_primary"
+
+
+def test_the_trainer_passes_the_flag_to_the_encoder_and_refuses_it_for_other_encoders(tmp_path, monkeypatch):
+    """build_models hands the resolved setting to LinearResponseEncoder: "free" when the flag names it,
+    "capped_by_primary" when it is unset (decision 9.172), so a run's recorded setting is the one its encoder trained under. Any other encoder has no
+    relation gains, so a cap asked of it is refused rather than recorded and ignored."""
+    import experiments.run_main_model as training_script
+    from tests.test_comparative_checks import toy_data
+    from tests.test_module_support_reach import trainer_arguments
+
+    received = []
+
+    class RecordingEncoder(LinearResponseEncoder):
+        def __init__(self, *arguments, **keywords):
+            received.append(keywords.get("secondary_coupling_gain"))
+            super().__init__(*arguments, **keywords)
+
+    monkeypatch.setattr(training_script, "LinearResponseEncoder", RecordingEncoder)
+    data = toy_data(tmp_path)
+    free_arguments = trainer_arguments(tmp_path, "--secondary-coupling-gain", "free")
+    free_encoder, _ = training_script.build_models(data, free_arguments, torch.device("cpu"))
+    unset_arguments = trainer_arguments(tmp_path)
+    capped_encoder, _ = training_script.build_models(data, unset_arguments, torch.device("cpu"))
+    assert received == ["free", "capped_by_primary"]
+    assert capped_encoder.secondary_coupling_gain == "capped_by_primary" and free_encoder.secondary_coupling_gain == "free"
+    assert unset_arguments.secondary_coupling_gain == "capped_by_primary"  # as results.json will record it
+    for encoder in ("message_passing", "none"):
+        with pytest.raises(ValueError, match="defined for the linear-response encoder only"):
+            training_script.build_models(data, trainer_arguments(tmp_path, "--encoder", encoder, "--secondary-coupling-gain", "capped_by_primary"),
+                                         torch.device("cpu"))
+    # unset, the other encoders build as before
+    training_script.build_models(data, trainer_arguments(tmp_path, "--encoder", "message_passing"), torch.device("cpu"))

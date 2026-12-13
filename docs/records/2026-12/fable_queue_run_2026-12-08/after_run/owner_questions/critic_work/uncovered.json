@@ -1,0 +1,2440 @@
+{
+"mar11311_calcium_channels_2026-12-08.md": [
+[
+1,
+"# MAR11311, the plasma-membrane calcium entry reaction of Human-GEM v2.1.1 (sheet question 12), with TRPV5 and TRPV6 against item 37a (question 27)"
+],
+[
+15,
+"one blocking finding, on question 27's tissue evidence, and minor ones) and corrected again in place; section 13"
+],
+[
+59,
+"5. **Question 27: new evidence since the 28 November check, none of it a recorded current.** One paper adds human"
+],
+[
+74,
+"6. **The questions for the owner** are in section 7, with options and the row each needs; proposed rows are drafted"
+],
+[
+75,
+"   with the ruling cell \"PROPOSED 8 December 2026, not ruled\"."
+],
+[
+94,
+"No page read carried text addressed to an AI assistant. Nothing of the owner's went into any request."
+],
+[
+188,
+"reference or the review, and UniProt). That is not the question for this graph. No reference of the seven places any"
+],
+[
+436,
+"## 7. The questions for the owner, as options"
+],
+[
+542,
+"- **Unanswered permission requests: none.** No request waited on the owner."
+],
+[
+631,
+"filed. No option of section 7 and no conclusion changed; question 27 gained rows (M\u00fcller et al. 2000, and the two"
+],
+[
+635,
+"**Blocking, the question 27 search (section 6).** The first version read: \"75 hits, of which the records of 65"
+],
+[
+647,
+"hits that bear on question 27 and had not been carried into the tables: Hirnet et al. 2003 (PMID 12765696; no TRPV6"
+],
+[
+656,
+"options in Q-C; the evidence listed under options (a), (b) and (c) had a line each added, and those lines were"
+],
+[
+705,
+"**Blocking: screened hits that bear on question 27 were not in the record, and they point the other way from the"
+],
+[
+724,
+"  evidence lines of Q-C (a), (b) and (c); section 12's \"Found by the correction pass\" paragraph. Withdrawn wordings:"
+],
+[
+727,
+"  tested and negative for its message\" standing alone (Q-C (b)); \"they add tissue-level evidence against TRPV6 and"
+],
+[
+732,
+"  added rows are tissue-level message or protein. The options of Q-C and what blocks the rebuild are as they were."
+],
+[
+751,
+"6. The owner's quotations (header, section 9): the record now says that the sheet answers of 7 December and the D3"
+]
+],
+"mar11311_calcium_channels_2026-12-08.check.md": [
+[
+13,
+"checked holds or is minor (section 2). The record rules nothing, carries the owner's rulings as its brief gives"
+],
+[
+19,
+"## 1. Blocking: the question 27 search is not what the record says it is (section 6, second paragraph)"
+],
+[
+38,
+"  owner's ruling on question 27."
+],
+[
+69,
+"So the record's conclusion for question 27 stands on the completed screen (still no recorded current; the evidence"
+],
+[
+127,
+"    read show that they assemble with each other, not that they assemble with nothing else). Section 7, Q-B (a):"
+],
+[
+195,
+"`configs/human_gem_corrections.csv`, three rows, each ruling cell \"PROPOSED 8 December 2026, not ruled\". The"
+],
+[
+196,
+"bibliography drafts' fields match PubMed for all 16. Every section the brief asks for is present, question 29's"
+],
+[
+230,
+"question 27 and were not in the record's tables, PMID 12765696 (Hirnet et al. 2003, [doi"
+]
+],
+"mar11311_calcium_channels_2026-12-08.recheck.md": [
+[
+15,
+"nothing and still answers every question of its brief (section 4)."
+],
+[
+17,
+"### 1. Blocking: four screened hits that bear on question 27 are still not in the record, and they point the other way from the rows the correction added"
+],
+[
+36,
+"- The lines the correction added to the options of Q-C are now one-sided. Q-C (a) lists \"two tissue surveys finding no"
+],
+[
+37,
+"  TRPV6 message in brain (Hirnet et al. 2003; Hoenderop et al. 2001)\", and Q-C (b) says \"Against TRPV6: two"
+],
+[
+43,
+"- For TRPV5 the added lines lean the other way. Q-C (c) cites M\u00fcller 2000 and Hoenderop 2001 for TRPV5 message in"
+],
+[
+46,
+"- These lines are what the owner reads to rule question 27. The statement that carries the record's conclusion (no"
+],
+[
+53,
+"rewrite section 0 item 5, the reading under the tables, and the evidence lines of Q-C (a), (b) and (c) so that each"
+],
+[
+120,
+"**Proposed rows.** Four lines of nine cells; every ruling cell reads \"PROPOSED 8 December 2026, not ruled\"; rows 1"
+],
+[
+134,
+"   the same cell and in Q-C, so no change is needed, only care when the four rows above are added."
+],
+[
+138,
+"### 4. Rulings, the brief, and the rules on reading"
+],
+[
+146,
+"  `questions1207/owner_answers_1208.md` (D3), also scratch. Item 37a (v) with the owner's \"Yea\", and step (2) of"
+],
+[
+149,
+"- **The brief's questions** (genes, direction, one reaction or the populations, question 27, the relation to"
+],
+[
+150,
+"  question 29, the corrections owed elsewhere) each have their section."
+],
+[
+241,
+"5. **The owner's words.** \"c16 those are fine\" is in `questions1207/draft_partC_answers_1207.md` (line 4), \"D27 i"
+],
+[
+242,
+"   think i already answered this with 12\" in `questions1207/partD_drafts/pores_humangem.md` (line 15), and the D3"
+],
+[
+243,
+"   sentence in `questions1207/owner_answers_1208.md` (line 34): each exact. `git grep -F` of each on `origin/main`:"
+],
+[
+289,
+"- **For the session when filing** (not defects of the record): the three owner answers are in scratch only and"
+]
+],
+"golgi_calcium_pair_2026-12-08.md": [
+[
+19,
+"first two versions said the three shared steps \"were ruled on 8 December 2026\". `main` does not hold such a ruling,"
+],
+[
+20,
+"and the paragraph below now gives the owner's words and where they stand. Nothing in the reading of the Golgi pair"
+],
+[
+145,
+"search for an open copy (none). So the brief's question for this paper, \"which primary sources it rests on and whether"
+],
+[
+375,
+"## 5. The answer to the one question"
+],
+[
+559,
+"\"02:39 twice\", which the first pass's log does not bear out. Under the owner's ruling of 6 December 2026 a 500 is"
+],
+[
+718,
+"| M10 | No address for the owner beside licences named unverified | A table of addresses under section 8 | none (form) |"
+]
+],
+"golgi_calcium_pair_2026-12-08.check.md": [
+[
+11,
+"identifiers and bibliography fields are right, the owner's rulings are carried correctly, nothing is ruled, and every"
+],
+[
+89,
+"  under \"routes that did not\"; by the 6 December ruling a 500 is retried, so the record should carry it as a retry"
+],
+[
+113,
+"| the owner | scratch `questions1207/owner_answers_1208.md`, D3 | \"I don't mean have two nodes in the graph. I meant have one node based on the two sources obviously.\" and \"idk what to do about the golgi pair\" present, and carried as the brief carries them |"
+],
+[
+167,
+"  its section 2, lists the routes, and does not answer the brief's question for Van Baelen 2004 (\"which primary"
+]
+],
+"golgi_calcium_pair_2026-12-08.recheck.md": [
+[
+14,
+"where the record says it is. One blocking finding remains, and it is not about a source: the record states a ruling"
+],
+[
+15,
+"of the owner that `origin/main` does not hold, without the owner's words (R1). It needs one sentence in three"
+],
+[
+202,
+"- **Quotations.** The owner's two sentences, row 9.151, Pavlikova's two sentences and Brunello's third sentence are"
+]
+],
+"nax_scn7a_pore_class_2026-12-08.md": [
+[
+9,
+"**The question** (amendment item 37a (v); sheet question 28, ruled by the owner on 7 December 2026 \"option d."
+],
+[
+63,
+"(\"NaX-QTT (F724Q-I1189T-I1492T)\", Results) in which three hydrophobic S6-gate"
+],
+[
+259,
+"  owner to open: `https://www.jneurosci.org/content/43/49/8306`."
+],
+[
+541,
+"   `docs/item37_rulings_draft_2026-11-13.md` section 11 and 12, the study-sheet registry"
+],
+[
+549,
+"and show the owner; this pass did not edit the preregistration."
+],
+[
+561,
+"> Built directly (the owner, 7 December 2026, answer 7: \"built\")."
+],
+[
+582,
+"  note    = {The source amendment item 37a (v) names for Nax (SCN7A). FULL TEXT read on Fable 8 December 2026: the PubMed connector's full-text tool, and Europe PMC's full-text XML saved as docs/records/2026-12/nax_scn7a_pore_class_2026-12-08_pages/b0789f1605c116e4.txt (SHA-256 b0789f1605c116e4fc4c2eb3f73f2c5cae93a53f98147dbc1faa88456fd48f12). Fields from the PubMed record, confirmed against the Europe PMC core record (saved b4a63b2e7883fcb5.txt). Wild-type human Nax gave no current: \"failed to reconstitute Na+-activated currents in cells expressing human NaX\"; the structure is \"a nonconductive state\". \"non-selective among monovalent cations\" is said of the engineered mutant NaX-QTT (F724Q-I1189T-I1492T), whose \"selectivity filter does not effectively discriminate between Na+, K+, Cs+, or Li+ ions\"; \"Ca2+ does not permeate through NaX-QTT, but 1 mM extracellular Ca2+ inhibited ~70% of the Na+ current\"; \"future studies are required to define the biophysical properties of wild-type channels\". The permeability ratios are in Fig. 3f only and are NOT held. Licence, on the article: \"This article is licensed under a Creative Commons Attribution 4.0 International License\". Record: docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md}"
+],
+[
+704,
+"    full text exists; the publisher's subscription page was not requested. For the owner to open:"
+],
+[
+711,
+"    reader for the 2023 paper the same day. A later retry of the Europe PMC address is open. For the owner to open:"
+],
+[
+746,
+"conductance edge) is unchanged; what changed is how strongly its ground is worded, and what the question of 7.3"
+]
+],
+"nax_scn7a_pore_class_2026-12-08.check.md": [
+[
+9,
+"its article, every identifier resolves, the counts reproduce, the brief's questions are all answered, and the record"
+],
+[
+10,
+"brings the one choice the brief does not cover to the owner as a question. Nine minor findings follow in section 3;"
+],
+[
+39,
+"| The owner's rulings as the brief carries them | `questions1207/partD_drafts/final_wording.md` P1 | \"option d. physiology first not continuity\" and \"built\" are there as the brief and the record quote them |"
+],
+[
+47,
+"## 2. Does the record rule anything the owner has not ruled?"
+],
+[
+50,
+"is what answer 7 (\"built\") asks of the pass, and it does not present that test as the owner's general rule: section"
+],
+[
+117,
+"The record names the licence unverified, lists the routes and gives the address for the owner, as the rule asks. One"
+]
+],
+"nax_scn7a_pore_class_2026-12-08.recheck.md": [
+[
+11,
+"section 3. Two of them (3.1 and 3.2) touch what is put to the owner in the question of section 7.3 and in the reading"
+],
+[
+47,
+"| The owner's rulings, on `origin/main` at `5a6cd996` | `docs/preregistration.md`, item 37a (v), second amendment of 7 December 2026: \"option d. physiology first not continuity\" and \"built\" are there as the record quotes them, with \"is built directly, without coming back to the owner first\". The record adds no ruling |"
+],
+[
+113,
+"unread; the record can name the route and the refusal, and give `https://doi.org/10.1152/jn.00417.2010` for the owner"
+]
+],
+"item21_gpx_rows_question32_2026-12-08.md": [
+[
+1,
+"# Item 21: the glutathione peroxidase rows of sheet question 32 (MAR02559 and MAR02545), sourced enzyme by enzyme"
+],
+[
+6,
+"`item21_gpx_rows_question32_2026-12-08_rows.csv` beside this record. Saved pages are in"
+],
+[
+7,
+"`item21_gpx_rows_question32_2026-12-08_pages/`; the progress log is"
+],
+[
+22,
+"the owner anything the sources contradict."
+],
+[
+95,
+"   contributed data than those provided by the data owner, unless otherwise specified in these Terms of Use\" and"
+],
+[
+200,
+"corrected_value, source_1, source_2, ruling, note). The file `item21_gpx_rows_question32_2026-12-08_rows.csv` is the"
+],
+[
+208,
+"reaction_gene_rule,MAR02545,gene_reaction_rule,,ENSG00000167468 or ENSG00000176153 or ENSG00000233276,\"Schwarz et al. 2023, Redox Biol 59:102593, PMID 36608588, doi 10.1016/j.redox.2022.102593 (CC BY 4.0, read in the article's licence element on Europe PMC and matched by Crossref; full text PMC9827380 read through the PubMed connector 24 November and again 8 December 2026, and Figs. 3, 4, S3 and S4 read on 8 December 2026 from Europe PMC's supplementary-files service; recombinant human GPX1, GPX2 and GPX4, glutathione-reductase-coupled NADPH assay, each hydroperoxide at 50 uM), enzyme by enzyme on 5(S)-HpEPE (Table 1, Cayman 42210). GPX1 and GPX4: \"\"both GPX1 and GPX4 were able to reduce these five substrates, and GPX1 again showed higher efficiency\"\"; Fig. 4, read by eye from the bars: GPX1 about 70 and GPX4 about 15 U/mg, both drawn solid. GPX2: \"\"The activity of GPX2 against all three hydroperoxides derived from eicosapentaenoic acid (5S-, 12S-, and 15S-HpEPE) ... was very low\"\"; Fig. 4B: about 4 U/mg, drawn in the transparent colour the legend defines as \"\"very low basal changes in NADPH consumption compared to blank values (< two times higher than blank)\"\". For GPX2 on this substrate the paper offers one general sentence: \"\"all of them could be reduced to a certain extent by any of the three GPX enzymes\"\" (Discussion, of the 16 hydroperoxides other than PCOOH). No product was identified for this substrate with any enzyme\",\"None independent on this substrate: the searches of 8 December 2026 (three PubMed, two Consensus) found no second measurement of any glutathione peroxidase on an EPA hydroperoxide. BY ANALOGY ONLY, from other laboratories, both read as ABSTRACTS: Sutherland et al. 2001, Biochem J 353:91-100, PMID 11115402 (human platelets and UT7 cells, 12-HpETE): \"\"In selenium-deficient UT7 cells, which were devoid of GPx-1 but not of PHGPx, the reduction of 12-HPETE was retained, albeit with a lower rate than in control cells containing GPx-1\"\", for GPX1 and GPX4; and Chu, Doroshow and Esworthy 1993, J Biol Chem 268:2571-2576, PMID 8428933 (GPX2 expressed in MCF-7 cells): \"\"Similar substrate specificities are found for GSHPx-1 and GSHPx-GI; they both catalyze the reduction of H2O2, tert-butyl hydroperoxide, cumene hydroperoxide, and linoleic acid hydroperoxide with glutathione\"\", for GPX2. Curated reading of source_1, not a second source: UniProt gives this reaction to GPX1 (P07203) and GPX4 (P36969) and NOT to GPX2 (P18283, entry version 216, flat file read 8 December 2026), whose fatty-acid reactions stop at 13(S)-HpODE, 5(S)-HpETE, 12(R)-HpETE and 15(S)-HpETE with the class reaction RHEA:19057\",\"Question 32 (the owner, 8 December 2026: \"\"option b\"\", the gene rule GPX1 or GPX2 or GPX4; and for MAR01389 \"\"hold out\"\", so none of its three rows is proposed)\",\"Rests on one source (CLAUDE.md, manual curation), and that source disagrees with itself on this substrate: TWO DISCREPANCIES in source_1 on this substrate. (1) Its Table 1 gives the row abbreviated 5(S)-HpEPE the full name \"\"15S-hydroperoxy-5Z,8Z,11Z,13E,17Z-eicosapentaenoic acid\"\", the same name as the 15(S)-HpEPE row; the order number settles it: Cayman's insert for item 42210 (read 8 December 2026) reads \"\"5(S)-HpEPE ... Formal Name: 5S-hydroperoxy-6E,8Z,11Z,14Z,17Z-eicosapentaenoic acid\"\", so the name in the table is a copying error. (2) NOT SETTLED: in Fig. S3G, the only traces shown for 5S-HpEPE, the curve in the blank's colour falls fastest (about 0.99 to 0.77 in 5 min), the GPX2 curve next, then GPX4's, and the GPX1 curve least. The traces are raw extinction at unequal enzyme amounts, \"\"10 nM GPX1, 115 nM GPX2 or 120 nM GPX4\"\" (the Fig. S3 legend), so a GPX1 trace that falls less than GPX4's is what Fig. 4's per-milligram activities (GPX1 about 70, GPX4 about 15, GPX2 about 4 U/mg) predict at those amounts, as in Fig. 3G for 15S-HpEPE. What cannot be squared with Fig. 4 is the blank-coloured trace falling fastest and GPX2's falling faster than GPX1's and GPX4's; either the panel's colours are mislabelled or the traces shown do not show reduction above the blank. The text and Fig. 4 are what the row rests on. GPX1 and GPX4 rest on the text and Fig. 4. GPX2'S PART IS NOT SUPPORTED BY A MEASUREMENT ABOVE THE BLANK ON THIS SUBSTRATE: source_1's Fig. 4B puts it under twice the blank, no product was identified, and UniProt's curators, reading the same paper, did not give GPX2 this reaction; it is in the rule on the owner's ruling of option b, on the one general sentence quoted in source_1 and on the class reaction. Identifiers, each confirmed on three sources read 8 December 2026: ENSG00000233276 = GPX1 (HGNC:4553, UniProt P07203), ENSG00000176153 = GPX2 (HGNC:4554, UniProt P18283), ENSG00000167468 = GPX4 (HGNC:4556, UniProt P36969), on the UniProt flat files, HGNC REST and Ensembl REST. A ruling here is not precedent for MAR02560 and MAR02571 (CLAUDE.md, related decisions are decided one by one), which carry the nine-gene rule of MAR00988; the difference is recorded so the rows can be read together.\""
+],
+[
+209,
+"reaction_name,MAR02545,name,5(S)-HEPE hydrolysis,Glutathione: 5(S)-HpEPE oxidoreductase,\"Schwarz et al. 2023, Redox Biol 59:102593, PMID 36608588, doi 10.1016/j.redox.2022.102593 (CC BY 4.0, read in the article's licence element on Europe PMC and matched by Crossref; full text PMC9827380 read through the PubMed connector 24 November and again 8 December 2026, and Figs. 3, 4, S3 and S4 read on 8 December 2026 from Europe PMC's supplementary-files service; recombinant human GPX1, GPX2 and GPX4, glutathione-reductase-coupled NADPH assay, each hydroperoxide at 50 uM): 5(S)-HpEPE (Table 1, Cayman 42210) was a substrate; \"\"both GPX1 and GPX4 were able to reduce these five substrates, and GPX1 again showed higher efficiency\"\" (the five: 5S-, 12S- and 15S-HpEPE, 15S-HpEDE, 17S-HpDHA). The measurement is NADPH consumption; 5-HEPE was NOT among the products confirmed by UPLC (those were 9- and 13-HODE, 12-HETE, 15-HEPE, 17-HDHA). UniProt P07203 GPX1 (entry version 251) and P36969 GPX4 (entry version 236), flat files read 8 December 2026, carry the reaction as RHEA:76699, \"\"(5S)-hydroperoxy-(6E,8Z,11Z,14Z,17Z)-eicosapentaenoate + 2 glutathione = (5S)-hydroxy-(6E,8Z,11Z,14Z,17Z)-eicosapentaenoate + glutathione disulfide + H2O\"\", PhysiologicalDirection left-to-right, on the evidence of this paper alone, so UniProt and Rhea are a curated reading of source_1 and not a second source\",\"Powell, Gravel and Gravelle 1995, J Lipid Res 36:2590-2598, PMID 8847485 (another laboratory; ABSTRACT ONLY, PubMed record re-read through the PubMed connector 8 December 2026, no PMC full text): \"\"The two major eicosanoids formed by neutrophils incubated with EPA in the presence of A23187 were 5-hydroxy-6,8,11,14,17-eicosapentaenoic acid (5-HEPE) and 5-oxo-EPE\"\"; \"\"5-oxo-EPE is readily formed from EPA via 5-HEPE\"\": the hydroxy acid is what human neutrophils make from EPA, downstream of the 5-lipoxygenase, so it is the product of the step. The abstract names neither the hydroperoxide nor its reductant; the reductant rests on source_1\",\"Question 32 (the owner, 8 December 2026: \"\"option b\"\", the gene rule GPX1 or GPX2 or GPX4; and for MAR01389 \"\"hold out\"\", so none of its three rows is proposed)\",\"No water is split; the name follows MAR00960 and MAR00988, as the accepted MAR02560 row does\""
+],
+[
+274,
+"- Nothing of the owner's went into any request."
+],
+[
+278,
+"The independent check (`item21_gpx_rows_question32_2026-12-08.check.md`) found the record sound, with seven minor"
+],
+[
+314,
+"   `docs/references.bib`, no registry entry for this record. Section 9 now lists both, with the `ruling` cell's wait"
+],
+[
+315,
+"   on the owner's confirmation."
+]
+],
+"item21_gpx_rows_question32_2026-12-08.check.md": [
+[
+1,
+"# Check of the record \"Item 21: the glutathione peroxidase rows of sheet question 32\" (pass P10)"
+],
+[
+4,
+"`docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.md`, with its rows file and saved pages. Progress log of"
+],
+[
+5,
+"this check: `item21_gpx_rows_question32_2026-12-08.check.progress.md` beside this file. This check wrote only these two"
+],
+[
+13,
+"- **The owner's rulings.** Section 1 and the `ruling` cell carry \"option b\" (GPX1 or GPX2 or GPX4) and \"hold out\" for"
+],
+[
+14,
+"  MAR01389 as the brief and `questions1207/owner_answers_1208.md` (D4 and the third batch) give them. The record says"
+],
+[
+16,
+"  four choices it meets are put as questions in section 8."
+],
+[
+49,
+"- Every question of the brief has its section; the record uses \"compound\" throughout."
+],
+[
+86,
+"- No permission request went unanswered. No text addressed to an AI assistant was met. Nothing of the owner's went"
+]
+],
+"item21_gpx_rows_question32_2026-12-08.recheck.md": [
+[
+1,
+"# Recheck of the record \"Item 21: the glutathione peroxidase rows of sheet question 32\" (pass P10)"
+],
+[
+6,
+"`docs/records/2026-12/item21_gpx_rows_question32_2026-12-08.md` as it stands after the fix round, its rows file, the"
+],
+[
+9,
+"`item21_gpx_rows_question32_2026-12-08.recheck.progress.md` beside this file. This round wrote only these two files;"
+],
+[
+14,
+"before the questions go to the owner."
+],
+[
+28,
+"   about 0.89, blue to about 0.94. Fig. 3G: green lowest, blue next, red on black. Section 2, section 4, question 2 and"
+],
+[
+41,
+"5. **Rows and the figure route: resolved.** Question 4's list of cells was compared with the six rows: every cell it"
+],
+[
+102,
+"- No permission request went unanswered. No text addressed to an AI assistant was met. Nothing of the owner's went"
+]
+],
+"decision_9166_recount_check_2026-12-08.md": [
+[
+47,
+"ids under 20,151 symbols, 11 regions, every id with all 11 regions and no missing TPM, so the question of a gene with"
+],
+[
+60,
+"of 7 December (`questions1207/Dv_tools/recount.py`, behind item 37b's 2,834) differs in one thing: it counts HPA's"
+],
+[
+241,
+"- `questions1207/partD_drafts/expression.md` (line 276) already asked for the 2,833 against 2,834 difference to be"
+]
+],
+"decision_9166_recount_check_2026-12-08.check.md": [
+[
+21,
+"| quotations of row 9.166 and of the owner | each against the row on `origin/main`, fetched during the check and still `5a6cd996`; the saved copy `S6_row9166.txt` is byte-identical to that row | all present as quoted (section 3) |"
+],
+[
+22,
+"| the statements about code and earlier counts | `item37b-ready` (`9aa2b720`) `build_physiology_graph.py` and `experiment_data.py`; `verify_1283/count.py`; `questions1207/Dv_tools/recount.py`, `Dv/recount.txt`, `Dv/regions_split.txt`, `D.md`, `partD_drafts/expression.md` | hold (section 4) |"
+],
+[
+24,
+"| the brief's questions | each of the brief's four tasks and its list of what the record must hold | all answered; no section missing |"
+],
+[
+25,
+"| rulings | whether the record rules anything, and whether it carries the owner's words correctly | it rules nothing; the owner's words are the row's |"
+],
+[
+65,
+"gene:\". The brief's third quotation of the owner (\"which principle do you think is more important? i'm leaning"
+]
+],
+"decision_9166_recount_check_2026-12-08.recheck.md": [
+[
+22,
+"| 2. Option (c) | yes, correctly | section 7 question 1 now says (c) \"leaves no wrong number in the row\" and names the two inexact points; both agree with sections 1 and 5.1 |"
+],
+[
+41,
+"  files\") and the status clause, occurs once in row 9.166 on `origin/main` (`5a6cd996`). The owner's words \"20"
+]
+],
+"cyclase_gnb5_and_ac3478_2026-12-08.md": [
+[
+13,
+"2.4, question 5); a quotation from Jiang et al. 2007 that had been cut so that it read as a statement about AC7 is"
+],
+[
+14,
+"given whole (it is about AC2); question 6 now says how the decision log already applies the ruling of 2 November; four"
+],
+[
+22,
+"AC3 is now stated beside the two proposed ADCY3 rows** (2.1, 2.2, 2.3, question 2): a 1991 paper from the laboratory"
+],
+[
+24,
+"owner is asked in question 2 is. A question on the route by which six papers were read in full is added (section 5,"
+],
+[
+25,
+"question 9). Smaller corrections are in 0, 1.4, 2.1, 2.5 and 5. Every correction of this round is listed in the last"
+],
+[
+30,
+"code. Every choice below is put to the owner as a question with the options the sources support."
+],
+[
+34,
+"- **Pass 1.** Does G beta 5 inhibit, or conditionally stimulate, adenylyl cyclase 5, and in what system? The owner's"
+],
+[
+50,
+"  record rests on an answer that is the session's note of the owner's words until it is filed."
+],
+[
+122,
+"  mutant\". So G\u03b21\u03b32 sensitises the striatal cyclase to G\u03b1s (the conditional stimulation the owner ruled for the other"
+],
+[
+332,
+"  enhancements by a G13-coupled receptor (S1P) and a Gq-coupled one (UDP), so \"the non-Gs pathways\" of the sentence"
+],
+[
+570,
+"  (the owner's PDFs are not on this disk; Dessauer's full text failed to load today)."
+],
+[
+672,
+"| Minor 4 | Section 0 took the owner's D2 answer as given without saying where it is recorded | `docs/open_decisions.md` on `origin/main` at `5a6cd996` (no such line); `questions1207/owner_answers_1208.md` line 77; the queue's `README.md` line 153 | Section 0 now says where the answer is and that it is not yet on `main` |"
+],
+[
+673,
+"| Minor 5 | The route question was in the first fixer's summary and not in the record | CLAUDE.md, \"Reading sources\" (the refusal rule; the PubMed connector's full-text tool); the Consensus tool's description of what it blocks; section 5's own list of routes. The count is six papers, five of them J Biol Chem | A paragraph in section 5 and question 9 in section 6, with three options; the dependence of the ADCY3 rows on the answer is stated |"
+]
+],
+"cyclase_gnb5_and_ac3478_2026-12-08.check.md": [
+[
+16,
+"reproduce, and the options are put to the owner without a ruling. Pass 2 has two blocking findings, both in the"
+],
+[
+19,
+"route the pass itself used for three other papers, and what they say changes what the record puts to the owner. The"
+],
+[
+159,
+"**The owner's rulings and the brief.** The owner's words are carried exactly (\"D24 as recommended\", \"5 ok\", \"only if"
+],
+[
+160,
+"they can be sourced\", \"6 i lean toward transfected-only not counting as sourced here\", the 2 November ruling, D2"
+],
+[
+162,
+"get no gene, the session's \"genes only where a source names them\" is labelled a default and not a ruling, and the"
+],
+[
+163,
+"rebuild is named as the owner's question. Every item of the brief has its section: the SIGNOR sentence and the"
+]
+],
+"cyclase_gnb5_and_ac3478_2026-12-08.recheck.md": [
+[
+94,
+"### 4. Rulings and the brief"
+],
+[
+96,
+"The owner's words in the record match `origin/main`: \"D24 as recommended\" and the \"ok\" that left GNB5 into ADCY5"
+],
+[
+98,
+"2 November ruling (row 9.97). The record still rules nothing: 1.6 and 2.3 are unchanged, ADCY4 and ADCY7 get no gene,"
+],
+[
+99,
+"the session's default is labelled as one, the rebuild is the owner's question. Every item of the brief keeps its"
+],
+[
+189,
+"- **Rulings and the brief.** `origin/main` is still `5a6cd996`, so round 1's check of the owner's words stands. The"
+],
+[
+190,
+"  new text rules nothing: question 2's \"suggestion on order only\" is labelled as one, question 9 is left open, and"
+],
+[
+214,
+"   153 to 155 hold the D2 mention. In `owner_answers_1208.md` the D2 answer runs over lines 77 and 78."
+]
+],
+"ph_optimum_curation_9135_2026-12-08.md": [
+[
+402,
+"## 10. Questions for the owner"
+],
+[
+496,
+"  connector or the PubMed connector). **Text addressed to an AI assistant: none met.** Nothing of the owner's went"
+],
+[
+693,
+"- **M9, the owner's words.** Real. Section 5 now quotes only \"sourced localization is fine\" as the owner's and gives"
+],
+[
+758,
+"unanswered. No text addressed to an AI assistant was met. Nothing of the owner's went into a request. The round ran on"
+]
+],
+"ph_optimum_curation_9135_2026-12-08.check.md": [
+[
+22,
+"- **The owner's words.** All 17 quoted strings of the brief and the record are in row 9.135 on `origin/main` at"
+],
+[
+41,
+"- **The brief's questions.** All five the brief requires are asked (questions 1 to 5), with five more. Every section"
+],
+[
+43,
+"- **Rules nothing.** I found no choice presented as settled that the owner has not made; the pass's own choices (the"
+],
+[
+125,
+"- **M9. Quotation of the owner in section 5.** \"sourced localization ... Human-GEM's placements only where no source"
+],
+[
+126,
+"  localises it\" is set in quotation marks as \"the owner's rule\". Only \"sourced localization\" (and \"sourced"
+],
+[
+127,
+"  localization is fine\") are the owner's words; the rest is the row's, which reads \"Human-GEM's placements of its"
+],
+[
+165,
+"or left unanswered; no text addressed to an AI assistant was met; nothing of the owner's went into a request."
+],
+[
+172,
+"   section 2 and question 7 (B2)."
+],
+[
+178,
+"   gives a width, and correct the sentence under Widths in section 12 and question 4 (B5)."
+],
+[
+180,
+"The minor findings can be corrected in the same edit; M1 and M2 are for the session to pass to the owner."
+]
+],
+"ph_optimum_curation_9135_2026-12-08.recheck.md": [
+[
+13,
+"minor points are listed in section 3. The record rules nothing, quotes the owner correctly against `origin/main` at"
+],
+[
+14,
+"`5a6cd996`, and still asks the five questions its brief requires."
+],
+[
+33,
+"| M9, the owner's words | Yes | Row 9.135 on `origin/main`: \"sourced localization is fine\" is the owner's; \"Human-GEM's placements of its reactions only where no source localises it\" is the row's own sentence, and the record now says so. |"
+],
+[
+98,
+"addressed to an AI assistant was met. Nothing of the owner's went into a request."
+]
+],
+"ph_optimum_controls_reading_2026-12-08.md": [
+[
+28,
+"**The row this reading serves** (row 9.135, `origin/main` `5a6cd996`; the sentences quoted are the row's, and the owner's own words are the ones the row itself puts in quotation marks): an enzyme with no measured optimum in"
+],
+[
+46,
+"owner ruled the learned optimum starts. **Head**: the readout from the field to symptom probabilities, either"
+],
+[
+730,
+"  localises it\" (the row's sentence; the owner's words in it are \"sourced localization is fine\"). That removes"
+],
+[
+1004,
+"8. **The header, sections 4 and 5.1**: two sentences given as what \"the owner ruled\" are row 9.135's summary"
+],
+[
+1005,
+"   sentences; the owner's words are now beside them."
+]
+],
+"ph_optimum_controls_reading_2026-12-08.check.md": [
+[
+20,
+"| Quotations of the results page, report E and its verification | searched in `ph_controls_1207/results.md`, `label_audit_ph_control_1207/E_identifiability_control.md` and `.verify.md` | found: the page's sentence about itself; both criteria; \"not ruled by the owner\"; \"36 of the 216\"; \"0.702-0.764\"; \"35 with the gates on\" (line 1112); the unmoved start 0.45 / 0.71 / 0.76; median of 11 against 5; report E's \"under the normalised form nothing can be\", \"removes the gain leak\", the \"(0, 1]\" property, questions 7.1 and 7.3, C3; the verification's M1 sentence (the bold markers aside), M2, M6 |"
+],
+[
+25,
+"| The brief's questions | section by section | all present: short answers; control 2 and control 3 at the three tolerances; by construction; fairness; faults; the row's two open questions; ten questions for the owner, the five the brief requires among them |"
+],
+[
+72,
+"   - Two sentences quote row 9.135's summary as what \"the owner ruled\" (\"starts at the mean resting pH of the"
+],
+[
+74,
+"     words are the row's; the owner's are \"starting value: mean pH across compartments in which it appears\" and"
+],
+[
+84,
+"## 3. Rulings and the owner's words"
+],
+[
+87,
+"brief's quotations of the owner correctly, states that the criteria are \"not ruled by the owner\", and puts every"
+],
+[
+88,
+"open choice to the owner in section 8. The exception is the wording under finding 1."
+]
+],
+"ph_optimum_controls_reading_2026-12-08.recheck.md": [
+[
+25,
+"| 6c: two sentences given as what \"the owner ruled\" | yes | Both are now given as row 9.135's sentences with the owner's words beside them; all four strings are in the row on `origin/main` (section 4). |"
+],
+[
+47,
+"| The owner's words \"starting value: mean pH across compartments in which it appears\" (7 December 2026) and \"sourced localization is fine\" | row 9.135 on `origin/main` | both word for word, the first dated 7 December 2026 in the row |"
+],
+[
+81,
+"### 4. Rulings and the owner's words"
+],
+[
+85,
+"  row word for word. The header now says which words are the row's and which the owner's, and that is how the"
+],
+[
+88,
+"  are not ruled by the owner\". Sections 2.7 and 3.6 and short answer 5 give each outcome under a named reading,"
+],
+[
+93,
+"### 5. The brief's questions"
+],
+[
+100,
+"questions in the arms (7); the questions for the owner, the five the brief requires among them (8)."
+]
+],
+"ph_optimum_compartment_tracking_2026-12-07.md": [
+[
+8,
+"of questions and options for the owner, not a decision. The repository was read at commit `f79c98c4` (worktree"
+],
+[
+10,
+"`docs/open_decisions.md` is the same at both, and `docs/item37_rulings_draft_2026-11-13.md` and"
+],
+[
+20,
+"`docs/open_decisions.md` took the owner's rulings of 7 December 2026 (commits `6c70cdfa` and `65da9464`; read on"
+],
+[
+34,
+"  no source localises it** (the owner, 7 December 2026, asking \"what about taking compartments from sourced"
+],
+[
+40,
+"It also records that the owner \"doubts that the sharing pins the pair (\"even i'm skeptical of it\"), and on 7 December"
+],
+[
+132,
+"compartment's resting pH as the centre (the ruling of 6 December 2026, replaced on 7 December 2026; see the Status"
+],
+[
+133,
+"paragraph's addition of 8 December 2026). The question put to the pass concerns that last clause: for an enzyme with no"
+],
+[
+135,
+"works**. The pass's brief quoted an objection of the owner's to a per-compartment optimum, \"that implies multiple"
+],
+[
+138,
+"commit `6c70cdfa`, in the owner's words as the Status paragraph quotes them; the report's quotation is the second"
+],
+[
+227,
+"## 1. The question"
+],
+[
+494,
+"phrase \"15 of 31\" is still only in those two documents there, and the comment now also describes the rulings of 6 and"
+],
+[
+602,
+"  `talley2010ph`; **AB**, confirmed in the PubMed abstract by the check) traced six questioned entries and \"confirmed"
+],
+[
+661,
+"mainly works**. This section is a reading for the owner to check, with the check's reading (item M6) merged in."
+],
+[
+663,
+"(Added 8 December 2026: the owner ruled on this choice on 7 December 2026, after this section was written. The row's"
+],
+[
+669,
+"section is kept as the reading of the evidence on 7 December; it is evidence under that ruling, not a competing"
+],
+[
+954,
+"      the owner to open: https://doi.org/10.1016/j.abb.2008.01.025 and"
+],
+[
+983,
+"| F1 | The record does not say what row 9.135 has ruled since `f79c98c4`; section 7 reads as open | Row 9.135 on `origin/main` at `5a6cd996`, whole; `git show` of `docs/open_decisions.md` at `f79c98c4`, `6c70cdfa^`, `6c70cdfa` and `65da9464` (the owner's sentence has 0, 0, 1 and 1 matches) | Dated addition to the Status paragraph quoting the row; dated additions in sections 0.1 and 0.2 (point 6), at the head of sections 6 and 7, and a dated note beside each of questions 1 to 6 of section 7. The text of 7 December is kept. The notes use the row's own words; where the check's proposed wording had \"those compartments being its sourced localisation\", the row's fuller sentence is quoted (\"and Human-GEM's placements of its reactions only where no source localises it\"). The check's two questions for the owner are added as questions 7 and 8 of section 7 |"
+],
+[
+1025,
+"| R5 | \"only\" in \"enters only the starting value\", \"a starting value only\" and \"is only a starting value\" is the pass's word | The same row: \"replaces the compartment's resting pH as its centre\", \"starts at the mean resting pH of the compartments the protein appears in\", and, among the open items, \"whether the weight is rescaled to 1 at rest\"; \"only a starting\" and \"starting value only\" do not occur in it | The notes on questions 3 and 5 of section 7 reworded in place; question 8 reworded to quote the row, with a dated note of its earlier wording |"
+],
+[
+1026,
+"| R6 | (a) \"The row now holds, in its own words\" lists five passages only; (b) a second in-place change was not counted; (c) two lines broken mid-sentence; (d) the note on question 1 is a reading that question 7 did not name | (a) the row: \"even i'm skeptical of it\", the two label-blind controls, the open items of its status cell; (b) and (c) the record against its copy of 06:53 UTC; (d) section 7 | (a) \"among its additions of 7 December 2026\" and a dated paragraph after the five passages; (b) named in the line under the table above; (c) the \"Saved pages\" paragraph and the Ross bullet of section 4.1 rewrapped, every word kept; (d) the note on question 1 marked as a reading, and question 1 named in question 7 and at the head of section 7 |"
+],
+[
+1047,
+"7. Question 7 of section 7 now also asks the owner about the note on question 1."
+],
+[
+1062,
+"| S2 | Question 7 kept \"only\" in \"matters only for the starting value\" | Row 9.135 on `origin/main` at `5a6cd996`: \"only a starting\" and \"starting value only\" occur 0 times; \"whether the weight is rescaled to 1 at rest\" once | Question 7 of section 7 reworded to \"bears on the starting value and not on a centre\", the earlier wording noted beside it |"
+]
+],
+"ph_optimum_compartment_tracking_2026-12-07.check.md": [
+[
+6,
+"Step 2. Repository state. Worktree land-1204 is now at HEAD 3d0af15e on local branch owner-drafts-1207 (origin/main is"
+],
+[
+8,
+"protein and starting value (the owner, 7 December 2026)\"), 12b44b32, 3d0af15e. Row 9.135 at HEAD now carries a ruling of"
+],
+[
+13,
+"questions must be marked against the recorded ruling. Next: read the first-pass report, compare."
+],
+[
+36,
+"- **Steps 0 to 2 and F1 re-checked.** At `origin/main` (`5a6cd996`, read 8 December 2026) row 9.135 holds the owner's"
+],
+[
+38,
+"  optimal pH if the enzyme is in multiple compartments\" and the rulings of 7 December 2026. At `f79c98c4` the sentence"
+],
+[
+40,
+"  stands. `ebd7f8a2` is an ancestor of `f79c98c4`; the rulings draft and the encoder file do not differ between them,"
+],
+[
+57,
+"    are at `f79c98c4` where the record says (rulings draft line 1835; row 9.135; the encoder comment at line 317,"
+],
+[
+93,
+"> owner's rulings of 7 December 2026 (commits `6c70cdfa` and `65da9464`; on `main` at `5a6cd996`). The row now quotes"
+],
+[
+106,
+"as the report quoted it\": add \"(Added 8 December 2026: it is in row 9.135 on `main` since `6c70cdfa`, in the owner's"
+],
+[
+109,
+"(c) Section 0.1, \"an enzyme with none keeps its compartment's resting pH as the centre\": add \"(the ruling of 6"
+],
+[
+114,
+"> Row 9.135 as ruled on 6 December 2026 was unchanged by this record at `f79c98c4`. Since then the owner has ruled on"
+],
+[
+115,
+"> the row (7 December 2026); each question below is marked against that ruling, as read at `5a6cd996` on 8 December"
+],
+[
+118,
+"and add after each question:"
+],
+[
+136,
+"Whether the marks for 2 to 6 read the row as the owner means it is the owner's to confirm (questions 1 and 2 below)."
+],
+[
+206,
+"`f79c98c4`; at `5a6cd996` the sentence is at line 1839 of the rulings draft and the comment at line 413 of the"
+]
+],
+"ph_optimum_compartment_tracking_2026-12-07.recheck.md": [
+[
+22,
+"R6). No ruling of the owner is misquoted, the record rules nothing, and no finding of the record changes."
+],
+[
+28,
+"| F1 | Yes | `git fetch`; `origin/main` is still `5a6cd996`. Row 9.135 there read whole (5,173 bytes, byte-identical to the copy the fixing pass saved). Every fragment of the row and every sentence of the owner quoted in the Status addition, the notes on questions 1 to 6 and sections 0.1, 0.2 and 6 was searched in the row by a script written for this pass: all are word for word, the five bold passages complete, the Human-GEM clause included. The owner's sentence \"i don't like the idea ...\" has 0, 0, 1, 1 matches at `f79c98c4`, `6c70cdfa^`, `6c70cdfa`, `65da9464`; \"sourced localization is fine\" 0, 0, 0, 1; both commits are ancestors of `origin/main` (7 December 2026, 15:48:38 and 16:07:47 UTC). The report's quotation is the second sentence of the owner's, as section 0.1 now says. No other row of `docs/open_decisions.md` on `origin/main` speaks of a pH optimum (rows 9.68 and 9.90 use \"optimum\" for other things), so questions 4 to 6 are in no row, as marked. |"
+],
+[
+35,
+"| F8 | Yes | `f79c98c4`: rulings draft line 1835; encoder comment at lines 313 to 324, the 71 rows at 317. `5a6cd996`: line 1839; the comment begins at 409, the 71 rows at 413, and it now reads \"Still not built (decision 9.135 ...)\" with the rulings of 6 and 7 December. `git grep \"15 of 31\"` at `5a6cd996`: the rulings draft and row 9.135 only. |"
+],
+[
+104,
+"**R5 (minor). \"enters only the starting value\" (note on question 3), \"a starting value only\" (note on question 5) and"
+],
+[
+105,
+"\"is only a starting value\" (question 8).** \"Only\" is the pass's word, not the row's. The row says the fallback"
+],
+[
+108,
+"compartment's pH stays the pH at which each curve is evaluated. The reading is already put to the owner (question 7"
+],
+[
+109,
+"covers the note on question 3). Proposed: in the two notes, \"as a centre it is replaced, and it enters the fallback"
+],
+[
+110,
+"as the starting value of a learned optimum\", and question 8 worded as a question about the centre."
+],
+[
+114,
+"  December holds more that bears on a reader of this record: the owner's doubt that the sharing pins the pair (\"even"
+],
+[
+123,
+"### 3. The owner's rulings, and what the record rules"
+],
+[
+125,
+"- Every sentence of the owner's in the new text is in row 9.135 on `origin/main` at `5a6cd996` word for word:"
+],
+[
+138,
+"  bibliography draft; the dated statement of what the row has ruled since, with the questions marked) are each"
+],
+[
+148,
+"   owner to open: https://doi.org/10.1016/j.abb.2008.01.025 and https://pmc.ncbi.nlm.nih.gov/articles/PMC2295207/ ."
+],
+[
+150,
+"5. Questions 2 (in part) and 4 to 8 of the record's section 7 are for the owner."
+],
+[
+171,
+"was re-opened and holds; three small points follow (S2 to S4). The record rules nothing, misquotes no ruling of the"
+],
+[
+172,
+"owner, and no finding of the record changes."
+],
+[
+182,
+"| R5 | Yes | \"replaces the compartment's resting pH as its centre\" and \"starts at the mean resting pH of the compartments the protein appears in\" each occur once in the row; \"only a starting\" and \"starting value only\" occur in neither the row nor, any longer, the notes on questions 3 and 5. Question 8 keeps its earlier wording only inside the dated note that says what was changed. |"
+],
+[
+183,
+"| R6 | Yes | (a) Both added quotations occur once in the row, word for word, the inner quotation \"even i'm skeptical of it\" included; the lead-in reads \"among its additions of 7 December 2026\". (b) The second in-place change is named under the table of section 10. (c) A word-by-word comparison of the record with the `fix2/` copy shows no word lost in the two rewrapped paragraphs. (d) The note on question 1 says it is a reading, and question 1 is named at the head of section 7 and in question 7. |"
+],
+[
+230,
+"value\".** R5 removed the word from the notes because it is the pass's and not the row's. In question 7 it is inside"
+],
+[
+231,
+"a question to the owner about whether the reading is right, which is where a reading belongs, so nothing is ruled."
+],
+[
+245,
+"### 3. The owner's rulings, and what the record rules"
+],
+[
+247,
+"- Every sentence of the owner's and every fragment of row 9.135 in the text added by the second fix is in the row on"
+],
+[
+248,
+"  `origin/main` at `5a6cd996` word for word (section 1 above). No new sentence of the owner's is quoted other than"
+],
+[
+250,
+"- The record rules nothing. The second fix made the readings more plainly readings: the note on question 1 now says"
+],
+[
+252,
+"  to the owner. The added paragraph after the five passages says the row \"is to be read whole in"
+],
+[
+268,
+"4. The licence of `lu2008dual` is unverified; for the owner to open: https://doi.org/10.1016/j.abb.2008.01.025 and"
+],
+[
+270,
+"5. For the owner: section 7, questions 2 (in part) and 4 to 8."
+],
+[
+289,
+"no ruling of the owner."
+],
+[
+296,
+"| S2 | Yes | Row 9.135 on `origin/main` after `git fetch` at 08:3x UTC (`5a6cd996`; the row 5,173 bytes, byte-identical to round 2's copy): \"only a starting\" and \"starting value only\" 0 times, \"whether the weight is rescaled to 1 at rest\" once. Question 7 now reads \"bears on the starting value and not on a centre\", inside a question to the owner, the earlier wording noted beside it |"
+],
+[
+301,
+"third fix replaced seven earlier lines (the S4 clause, the last line of question 7, row R1, the end of open item 5"
+],
+[
+309,
+"  quotation of an article, no licence sentence and no sentence of the owner's was added."
+],
+[
+370,
+"### 4. The owner's rulings, and what the record rules"
+],
+[
+372,
+"- No sentence of the owner's was added by the third fix. Row 9.135 on `origin/main` is unchanged since rounds 1 and"
+],
+[
+374,
+"- The record rules nothing. The one change to a question (question 7) removes a word of the pass's own and leaves"
+],
+[
+375,
+"  the reading as a question for the owner."
+],
+[
+388,
+"4. The licence of `lu2008dual` is unverified; for the owner to open: https://doi.org/10.1016/j.abb.2008.01.025 and"
+],
+[
+390,
+"5. For the owner: section 7, questions 2 (in part) and 4 to 8."
+]
+],
+"ph_optimum_isozymes_and_brenda_2026-12-07.md": [
+[
+8,
+"questions for the owner, not a decision. The repository was read at commit `f79c98c4` (`origin/main`, worktree"
+],
+[
+16,
+"before the owner's rulings of 7 December 2026 reached row 9.135 of `docs/open_decisions.md`. On `origin/main` at"
+],
+[
+28,
+"(the owner, 7 December 2026, asking \"what about taking compartments from sourced localization?\", then \"sourced"
+],
+[
+30,
+"source, as every hand-curated value is\"; and \"The width's start and bounds wait for the curation pass (the owner, 7"
+],
+[
+72,
+"### 0.1 The question"
+],
+[
+76,
+"clause was replaced by the owner's ruling of 7 December 2026, quoted under Status; the sentence is the row as it stood"
+],
+[
+101,
+"   fallback\" is the one ruled on 6 December 2026; the ruling of 7 December 2026 quoted under Status replaced it.)"
+],
+[
+273,
+"Two further facts from the same family bear directly on the owner's objection to an enzyme having \"multiple optimal"
+],
+[
+280,
+"  acid optimum in one place and a near-neutral one in the other, which is the \"multiple optimal pH\" the owner objects"
+],
+[
+366,
+"as ruled on 6 December 2026; added 8 December 2026: replaced by the ruling of 7 December 2026 quoted under Status). It"
+],
+[
+396,
+"Read by the pass from `data/raw/Human-GEM/model/Human-GEM.yml` in the owner's checkout (model `version: 2.0.1`, `date:"
+],
+[
+425,
+"Neither case is a metabolic isozyme family, and both bear on the owner's objection."
+],
+[
+522,
+"This section is a reading for the owner, with options and questions; nothing in it is ruled."
+],
+[
+546,
+"### 4.2 A protein key answers the owner's objection for an enzyme with a sourced curve, as an approximation"
+],
+[
+549,
+"contributes only the pH at which the curve is read. That removes the \"multiple optimal pH\" the owner objects to. SMPD1"
+],
+[
+760,
+"| Human-GEM model file, version 2.0.1, dated 2026-03-26 | `data/raw/Human-GEM/model/Human-GEM.yml` in the owner's checkout, that checkout at `e7dfc488` | measured 7 December 2026 by the pass and recomputed by the check |"
+],
+[
+912,
+"   `kornhuber2015secretory` the publisher's page was not served (item 9), and the address for the owner to open is"
+],
+[
+935,
+"| B1 | The record reads row 9.135 as ruled on 6 December 2026 only; the owner's rulings of 7 December answer several of its questions | Row 9.135 on `origin/main` at `5a6cd996` after `git fetch`, read whole (saved in scratch as `fable_queue_1208/S5-B_row9135.txt`); row 9.165 also read, and it does not bear on this record, which nowhere mentions the held-out draw | A dated paragraph under Status quoting the row; dated notes beside the text of the time in sections 0.1, 0.2 (point 4), 1.3, 4.3 (the first two options) and 4.4 (item 1); a mark in italics under each of the five questions of section 4.5, each quoting the row. The text of 7 December is left as history and no question is answered again. The check's proposed mark for question 2 added that a flag \"has nothing to mark\"; that inference is not in the row and is not carried: the mark says only that the row says nothing of a flag |"
+],
+[
+943,
+"| B9 | The owner's checkout, named at `e7dfc488` in sections 1.5 and 5, was at `2961b5a5` on 8 December with the Human-GEM file unchanged | Not re-read by this step (the check's reading of the file's size and date is taken as it stands) | None, as the check says: `e7dfc488` is the commit as of 7 December 2026 |"
+],
+[
+1056,
+"requests on 8 December 2026, all transient, and is to be requested again on a later day. The two questions of section"
+]
+],
+"ph_optimum_isozymes_and_brenda_2026-12-07.check.md": [
+[
+16,
+"report, and every quotation that can be opened is in its source. Ten corrections follow. B1 (the rulings since) and"
+],
+[
+33,
+"    (`5a6cd996`); \"71 BRENDA rows over 25 EC numbers\" is at line 1866 of the rulings draft and in row 9.135 at"
+],
+[
+39,
+"- **Human-GEM rules**, spot-checked on `data/raw/Human-GEM/model/Human-GEM.yml` in the owner's checkout (version"
+],
+[
+58,
+"December 2026 only. On `main` (`5a6cd996`, read 8 December 2026) the row carries the owner's rulings of 7 December"
+],
+[
+59,
+"2026, several of which answer this record's questions."
+],
+[
+63,
+"> Added 8 December 2026: this record is dated. After it was written the owner ruled on row 9.135 (7 December 2026;"
+],
+[
+74,
+"optimum; ...)\": add \"replaced by the ruling of 7 December 2026, under which the resting pH is only the starting"
+],
+[
+78,
+"marks repeat the row and rule nothing:\" and after each question:"
+],
+[
+177,
+"**B9. Section 1.5 and section 5 say the Human-GEM file was read \"in the owner's checkout ... at `e7dfc488`\".** On 8"
+]
+],
+"ph_optimum_isozymes_and_brenda_2026-12-07.recheck.md": [
+[
+28,
+"| B1 | Yes | Row 9.135 read whole on `origin/main` at `5a6cd996` (after `git fetch`; saved `S5-B_recheck_work/row9135.txt`, byte-identical to the fix step's copy). Every quotation of the row in the Status paragraph, in 0.1, 0.2 (point 4), 1.3, 4.3, 4.4 (item 1), in the five marks of 4.5 and in 7.4 is in the row word for word, with the emphasis dropped as the record says. The owner's words quoted (\"curate per protein\"; \"i don't like the idea of using the resting pH of the compartment as the optimum. that implies multiple optimal pH if the enzyme is in multiple compartments\"; \"i prefer different species option as first fallback with jointly learned optimum and width across all compartments where that isn't available\"; \"i meant per protein\"; \"starting value: mean pH across compartments in which it appears\"; \"what about taking compartments from sourced localization?\"; \"sourced localization is fine\"; \"3 yes\"; \"4 wait for the curation pass\") are as the row holds them. The marks say what the row says and where it is silent (\"The row says nothing of a flag\"; \"Not in the row; open\"); none answers a question. The fix step was right not to carry the check's clause that a flag \"has nothing to mark\": the row does not say it |"
+],
+[
+98,
+"address for the owner."
+],
+[
+174,
+"  section 10, F7: \"The `.bib` beside this record is not changed\"); 7.4 carries the check's two questions unanswered."
+],
+[
+179,
+"### 6. Rulings, and the brief"
+],
+[
+181,
+"The record rules nothing: sections 4 and 6 remain findings, options and questions; the notes and marks of 8"
+],
+[
+182,
+"December repeat row 9.135 and say where it is silent. The owner's words are quoted from the row, not paraphrased"
+],
+[
+183,
+"into rulings. Against the brief's list for this record: the corrections and missed items of the 7 December check"
+],
+[
+205,
+"### 8. Questions for the owner"
+],
+[
+218,
+"owner's went into a request."
+],
+[
+299,
+"### 4. Rulings, the owner's words, and the brief"
+],
+[
+302,
+"quotations of the owner the record carries are in it word for word (checked again by script). Round 2 changed no"
+],
+[
+303,
+"passage that quotes the owner or describes a ruling. Sections 4 and 6 remain findings, options and questions; 7.4"
+],
+[
+304,
+"carries its two questions unanswered and 7.5 raises none and answers none. Round 2 removed nothing the brief asks"
+],
+[
+315,
+"the Brown refusal 7 December are wrong and are not to be repeated; the two questions of 7.4 are still to be put to"
+],
+[
+322,
+"reservation tag, reported). Nothing of the owner's went into a request."
+]
+],
+"ph_optimum_predictors_2026-12-07.md": [
+[
+8,
+"of questions and options for the owner, not a decision. The repository was read at commit `f79c98c4` (worktree"
+],
+[
+12,
+"session as `6c70cdfa` (\"Record 9.135's fallback, curation per protein and starting value (the owner, 7 December"
+],
+[
+20,
+"record's questions are marked against it in section 6. The text of 7 December 2026 about the row is left as it was"
+],
+[
+94,
+"The question put to the pass concerns the enzyme with no sourced curve: whether a published predictor of the pH"
+],
+[
+96,
+"gave an objection of the owner's to the compartment rule, that a protein acting in several compartments would be"
+],
+[
+100,
+"What the later commit changes (read at `12b44b32`, not relied on in sections 1 to 5). Row 9.135 there carries a ruling"
+],
+[
+104,
+"compartments the protein appears in. The owner's objection is quoted there. So the question a predictor now bears on"
+],
+[
+456,
+"question is how far the truth is from that number. Measured by the check, 7 December 2026, on the CatOpt authors'"
+],
+[
+592,
+"This is the pass's reading with the check's corrections applied; it is not a ruling."
+],
+[
+673,
+"questions is ruled there, and none is answered here.** The marks below repeat the row and rule nothing; the"
+],
+[
+724,
+"  for the owner to open is https://doi.org/10.1038/s42256-025-01026-6."
+],
+[
+819,
+"a ruling, and no question of section 6 is answered."
+],
+[
+827,
+"| C-5 | What was tried for the typeset wording of `gado2025machine` | Requested again with `experiments/read_public_page.py`: the publisher's page is disallowed by the site's robots file (a refusal, respected); Europe PMC's search for the article's DOI returns no record; the full-text address of the preprint's record PPR679815 answered HTTP 500 to the check and twice to this pass, and then timed out (all transient; that record is marked `\"inEPMC\":\"N\"`) | Section 7 (the EpHod bullet, with the address for the owner). The first item of \"Not confirmed\" stands |"
+],
+[
+829,
+"| C-7 | (a) the constant's RMSE is 1.15 in two places and 1.16 in one; (b) \"about 1.0-1.3 for predictions below 6 or above 9\" does not match the table of section 3.4 | Same script: training mean 7.2148, constant RMSE 1.1550; by predicted value the cells are 0.89 to 1.31 below 6 and 0.92 to 1.39 at 9 and above on 36, 12, 9 and 1 enzymes; every cell of the table of section 3.4 reproduces | (a) \"1.155\" in section 0.2, point 2, and in the table of section 3.3; the \"1.15\" of sections 0.3 and 3.2 is the test-set SD derived from the papers' R2 (1.154) and is left. (b) Section 5, point 4, and the same range in section 6, question 1, which the check did not list |"
+],
+[
+867,
+"`before_fix1/`). No correction changes a finding of section 0.2 (point 3 gains one clause), nothing here is a ruling,"
+],
+[
+868,
+"and no question of section 6 is answered. No number below was measured on a graph build: the figures are from the"
+],
+[
+874,
+"| B2 | Section 5, point 4, still said \"about 0.8 RMSE for predictions near 7\" while this section reported about 1.0 for predictions of 6 to 7; the table of section 3.4 had no such row; \"wider at the extremes\" needed qualifying | A third script, standard library only (`fix2_by_predicted.py` and its output in the pages folder), on the CatOpt clone at `b1484efa`: every cell of the table of section 3.4 reproduces; predictions of 6 to 7: n = 330, 315, 378, 265, mean measured 6.85, 6.56, 6.67, 6.57 (predicted 6.66, 6.60, 6.60, 6.56), RMSE 0.98, 1.08, 1.05, 1.03; predictions of 7 to 8: 0.76, 0.78, 0.80, 0.75; below 6 pooled: 1.16, 0.90, 1.01, 0.95; within 1.0 of the prediction 66-70% for 6 to 7 and 83-85% for 7 to 8 | Section 5, point 4; section 3.4 (the sentence before the table, the row \"6 to 7\", the bullet reworded with its earlier heading quoted); section 0.2, point 3, and section 6, question 1 (the 6-to-7 figure added beside \"7 to 8\"); the paragraph on predictions of 6 to 7 above (what it said of sections 0.2 and 6, and \"one script\") |"
+],
+[
+878,
+"| m3 | Section 5, point 4, and question 1 speak of \"the seed width of 1.5\" and \"the 0.7 floor\" with no pointer to the note of section 4.1 | Row 9.135 on `origin/main` at `5a6cd996`, as the note of section 4.1 quotes it (\"was not taken\") | A pointer to that note in section 5, point 4, and in section 6, question 1. The questions are otherwise as written |"
+],
+[
+881,
+"| m6 | Two lines outside tables exceed 120 characters | The record's line lengths | The line in question 1 of section 6 is wrapped, with the paragraphs these corrections touched (words unchanged, asserted by script). The title is a heading, which cannot be wrapped, and is left |"
+]
+],
+"ph_optimum_predictors_2026-12-07.check.md": [
+[
+74,
+"2026; the row does not mention a predictor)\". Section 6, question 1: replace \"Against the row as it stands at"
+],
+[
+75,
+"`12b44b32`\" with \"Against the row as it stands at `5a6cd996`\", and add after the six questions: \"Marked 8 December"
+],
+[
+77,
+"learned pair starting at the mean resting pH) leave a predictor no place unless the owner gives it one.\" These marks"
+],
+[
+124,
+"owner to open is https://doi.org/10.1038/s42256-025-01026-6.\""
+]
+],
+"ph_optimum_predictors_2026-12-07.recheck.md": [
+[
+16,
+"the source. The record rules nothing, quotes the owner's rulings word for word, and still answers its brief. Three"
+],
+[
+23,
+"  the four bold rulings with the owner's words (\"curate per protein\"; \"starting value: mean pH across compartments in"
+],
+[
+27,
+"  anywhere in the log. The marks after the six questions repeat the row and rule nothing; \"the ruled fallbacks leave"
+],
+[
+28,
+"  a predictor no place unless the owner gives it one\" follows from the row and leaves the question with the owner."
+],
+[
+41,
+"- **C-4.** Sections 3.3 and 5 no longer use the count as a premise; it stands in sections 0.5 and 2 and in question"
+],
+[
+56,
+"- **Scope.** Nothing in the new text rules; no question is answered; the word the brief forbids does not occur."
+],
+[
+106,
+"3. Section 5 point 4 and question 1 still speak of \"the seed width of 1.5\" and \"the 0.7 floor\" without a pointer to"
+],
+[
+107,
+"   the note of section 4.1 (question 3 has one)."
+],
+[
+124,
+"The typeset wording of `gado2025machine` (publisher's page refused by robots; the address for the owner is"
+],
+[
+170,
+"  section 5 point 4, question 1 of section 6 and the paragraph of section 9 agree with one another; \"near 7\" survives"
+],
+[
+183,
+"  PPR679815 with `\"inEPMC\":\"N\"`. The pointers to the note of section 4.1 are in section 5 point 4 and question 1."
+],
+[
+188,
+"- **Rulings and scope.** Every passage the record quotes from row 9.135 is in the row at `5a6cd996` word for word;"
+],
+[
+189,
+"  the row names no predictor. The new text rules nothing, answers no question of section 6, and the five items it"
+],
+[
+190,
+"  leaves open are put as questions or as unconfirmed. The word the brief forbids does not occur. Peer-review"
+],
+[
+223,
+"The typeset wording of `gado2025machine` (publisher's page closed by robots; the address for the owner is"
+]
+],
+"ph_optimum_identifiability_controls_2026-12-07.md": [
+[
+4,
+"pass (question E of that day's passes on decision 9.135), an independent Fable check of it the same day whose verdict"
+],
+[
+9,
+"and section 7 is questions and options for the owner, not a decision. The repository was read at `f79c98c4`"
+],
+[
+12,
+"record was written the worktree stood one commit further, at `6c70cdfa`, which records the owner's rulings of 7"
+],
+[
+18,
+"The question, as put to the pass: the owner's ruling of 7 December 2026 on decision 9.135 gives an enzyme with no"
+],
+[
+20,
+"compartment the protein acts in, and the owner doubts that the sharing pins the pair (\"even i'm skeptical of it\", as"
+],
+[
+126,
+"| M6 | The first fallback (another species' measured optimum) is outside every control proposed | section 6, C5; section 7, question 4 |"
+],
+[
+152,
+"  `w = exp(-((pH - centre)/width)^2)` in the question is the form the build would take, not one that can be read off"
+],
+[
+169,
+"  compartment's resting pH as the centre, with S3a's learned width\". The 7 December ruling (another species' optimum"
+],
+[
+172,
+"  holds the 7 December ruling, per protein, with the learned optimum started at the mean resting pH of the"
+],
+[
+472,
+"  and no pH parameters. Kreutz's radial penalty (`kreutz2018easy`) on the first arm is the same question for one"
+],
+[
+769,
+"| E5 | Section 7 is marked against `6c70cdfa` for questions 1 and 2 only | Row 9.135 on `origin/main` at `5a6cd996`: \"open: the learned width's start and bounds (after the curation pass), whether the weight is rescaled to 1 at rest, whether the deviation term is made live\" | Section 7, one sentence at the end: questions 1 and 2 are still among the row's open points; questions 3 and 4 are in no row and have not been put to the owner |"
+],
+[
+770,
+"| E6 | The \"Peer review\" paragraph does not carry the draft's \"the journal's review policy was not read\" | The bibliography draft's three notes; note 3 of Pacini's article on the saved MDPI page | Section 9, \"Peer review\": the sentence on the three journals, Pacini's note 3, and the question the check leaves to the owner (whether an unread policy makes a work one of undetermined review), stated as a question |"
+]
+],
+"ph_optimum_identifiability_controls_2026-12-07.check.md": [
+[
+22,
+"earlier check is applied where tables 0.2 and 0.3 say, the owner's words are carried as row 9.135 holds them, the"
+],
+[
+162,
+"**E5. Section 7 is marked against `6c70cdfa` for questions 1 and 2 only.** At `5a6cd996` the row's status cell lists"
+],
+[
+165,
+"2026) questions 1 and 2 are still among the row's open points; questions 3 and 4 are in no row and have not been put"
+],
+[
+181,
+"them\"), and row 9.135 quotes the owner on \"per-edge parameters for certain relationships per the physiology\"."
+]
+],
+"ph_optimum_identifiability_controls_2026-12-07.recheck.md": [
+[
+21,
+"record rules nothing, quotes the owner as row 9.135 holds the words on `origin/main`, states no result of the run of"
+],
+[
+33,
+"| E5 | Yes | Row 9.135 at `5a6cd996`: \"open: the learned width's start and bounds (after the curation pass), whether the weight is rescaled to 1 at rest, whether the deviation term is made live\". No row of `docs/open_decisions.md` there holds question 3 (the restriction to two or more separated resting values) or question 4 (the curation-only comparison C5). The added sentence states that and rules nothing. |"
+]
+],
+"planted_treatment_differentiation_reading_2026-12-08.md": [
+[
+19,
+"graph or labels: as the owner put it, test 1 \"will only validate the method not the model\". Four sources of numbers,"
+],
+[
+42,
+"The owner's rulings this reading keeps to (row 9.162): \"5.3: yes\"; \"a module-free prediction does as well as grown?!"
+],
+[
+525,
+"   of section 1.3) is not on the page. The page prints both statistics for the primary reading only. Wants a ruling:"
+],
+[
+526,
+"   the owner's words are \"5.3: yes\", to the 5 December recommendation to \"Report agreement with the planted truth (the"
+],
+[
+528,
+"   ruling is \"reported beside the own rank\"). That names both statistics and chooses neither; adding every reading's"
+],
+[
+529,
+"   agreement and a regret column is put as question 4."
+],
+[
+597,
+"| 5 December recommendation | the owner | state after the build, on this reading |"
+],
+[
+623,
+"  2) and not for the added rows, whose forms and rulings came from the probe on seeds 0 to 9. Seeds 10 to 14, which"
+],
+[
+760,
+"on `origin/main` and the 5 December reading where a quotation was in question. All hold. No number the record"
+]
+],
+"planted_treatment_differentiation_reading_2026-12-08.check.md": [
+[
+25,
+"| The owner's words in the record's header | Row 9.162 read from `origin/main` (identical to the worktree's row), each quotation searched verbatim | All found verbatim: \"5.3: yes\", the module-free control sentence, \"2 yes\", \"1 yes\", \"5.5: yes to both fixes\", \"5.6 correct\", \"will only validate the method not the model\", the narrowing sentence, the \"stay open\" sentence. One phrase in section 4 is attributed to the owner and is the page's (minor 1). |"
+],
+[
+38,
+"| The brief's six points and the record's required contents | Read against the brief | All present: short answers (0), rows with cells (1), fixes (2), the two open choices with options (3), the session's choices with lean and whether a ruling is wanted (4), faults with a recomputed sample (5), against 5 December recommendation by recommendation (6), the nosology plan (7), questions (8). |"
+],
+[
+39,
+"| Does the record rule anything | Read sections 3, 4 and 8 | No. The two open choices are put as options; \"stands\" answers the brief's question about the 5 December recommendations; additions to the page and new sets are questions. |"
+],
+[
+86,
+"  0.18 of 0.29. \"The gap\" in question 6 is not defined, and on the natural reading (the gap to correct modules) \"most\""
+],
+[
+94,
+"a missing link, is an inference (the record's own question 6 (a) proposes the probe that would show it). The header"
+],
+[
+95,
+"promises \"A sentence that goes beyond a number is marked as inference\"; sections 0 and 7 and question 6 state it"
+],
+[
+98,
+"What needs changing: sections 0 and 7 say what section 1.1 supports and mark the mechanism as inference; question"
+],
+[
+118,
+"1. Section 4, choice 3: \"the owner ruled that agreement be \"reported beside the own rank\"\". The quoted words are"
+],
+[
+120,
+"   has \"reporting agreement with the planted truth ... beside the own rank (\"5.3: yes\")\". The owner's words are \"5.3:"
+],
+[
+129,
+"   forms of the added rows and the rulings came from that probe. So the built script reproduces the probe there;"
+],
+[
+145,
+"options under questions 1 to 5; the faults section's \"no number on the page is unsupported by its JSON\" (680 stored"
+]
+],
+"planted_treatment_differentiation_reading_2026-12-08.recheck.md": [
+[
+30,
+"| B2, \"misses are sign errors\", \"most of the gap\" | Sections 0 (point 2), 1.1 (point 4), 1.3, 6.2, 7 and question 6 say \"worst misses\", give 36% / 22% with its reference, and mark the cause as inference | My own class-by-class count, grown arm, matched dose | Resolved. 42 of 160 not first; 18 fifth or worse (largest own relief 0.0014); 24 at ranks 2 to 4, all with positive own relief; 9 last, sign-blind ranks 1, 1, 2, 2, 4, 4, 5, 5, 5; sign-blind first in 5 of the 42 and loses 7 of the 118; net +41 = +45 - 4; 0.3375 of 0.925 (36.5%) and 0.175 of 0.8125 (21.5%). No \"sign errors\" or \"most of the gap\" remains outside section 10's quotations. One loose clause: minor 1. |"
+],
+[
+31,
+"| B3, the page said to list the one-module cap | Section 3.1 sentence replaced; section 5 point 6 added; question 4 (iii) carries the sentence | The page's lines 34 to 43 and `left_out` in its JSON | Resolved. Eight items, none on one module per class; the quoted item \"the constructs are the planted symptom sets, not sets the method finds\" is line 43; \"3 sources on members of one module\" is line 63, as section 10 says. |"
+],
+[
+32,
+"| minor 1, the page's phrase quoted as the owner's | Section 4, choice 3 | Row 9.162 on `origin/main`; the page's lines 25 and 49; the 5 December reading's lines 568 to 569 | Resolved; the owner's words are given as \"5.3: yes\", the recommendation's sentence and the page's phrase are both verbatim. |"
+],
+[
+101,
+"  and 4), 1.3, 3.1, 3.2, 4 (choice 3), 5 (points 5 and 6), 6.2, 7, 8 (questions 4 and 6), 9 and 10 were found by a"
+],
+[
+104,
+"- **Owner's words.** Every quotation in the record is verbatim in row 9.162 on `origin/main` (`5a6cd996`); \"will only"
+],
+[
+107,
+"- **Rules nothing.** The two open choices stay options; questions 4 (iii) and 6 gained text and still ask. The fix"
+],
+[
+108,
+"  added no ruling."
+],
+[
+141,
+"| minor 1, \"the other 24 misses it does not mend\" | Section 0 point 2, question 6, section 7, section 10 | Own class-by-class count, grown arm, matched dose, seeds 0 to 9 | Resolved: 24 at ranks 2 to 4, sign-blind first in 3, unchanged 20, worse 1 (net +3); 18 fifth or worse net +45 (first in 2); 118 first as built, 7 lost (net -7); 41 in all. |"
+],
+[
+142,
+"| minor 2, \"0.18 of 0.81\" | Section 1.1 point 4, question 6 | `fix2_check.txt` section C, rerun | Resolved: 0.1750 of 0.8125 (21.5%), written 0.17 with the unrounded figures; 0.3875 and 0.2875 to the module-free reading match \"0.39 and 0.29\". |"
+],
+[
+143,
+"| minor 3, \"about three to six minutes more\" | Question 4 (ii) | The `seconds` field of each JSON and the two run logs | Resolved; the ranges follow from the timings given. One detail: minor 2 below. |"
+],
+[
+159,
+"   fix pass and is closer to the numbers and to the owner's own \"does as well as grown\". This sentence was written by"
+],
+[
+176,
+"  section 1.3 (three passages), section 7 (two passages), questions 4 (ii) and 6, section 9's added files, the two"
+],
+[
+181,
+"- **Owner's words.** The fix added and changed no quotation of the owner. The eight quotations in the header and"
+]
+],
+"label_view_audit_9165_2026-12-07.md": [
+[
+64,
+"on the current (v5) graph, none on the registered encoder as now ruled, and the owner retired every number from"
+],
+[
+71,
+"several of them are still in the registered model or the registered scoring (section 2). Whether the owner counts"
+],
+[
+72,
+"those as \"choices made with the labels in view\" was the question of 9.165 (6); the repository alone does not show"
+],
+[
+84,
+"| C6 | List 2 entry 9: \"the ruling quotes no score\" was narrower than row 9.35, whose proposal is anchored on measured real-label half-widths | list 2, entry 9 |"
+],
+[
+119,
+"`f79c98c4` (`6c70cdfa` and `12b44b32`, recording rulings of decision 9.135 and regenerating the pages). They touch"
+],
+[
+124,
+"carries further rulings of 7 December 2026, which begin \"**Ruled 7 December 2026, the fallback for an enzyme with no"
+],
+[
+169,
+"trained anything and paused\". The owner then held all reruns (research summary line 312: \"don't rerun the same"
+],
+[
+203,
+"  status cell calls that ruling \"registered as amendment item 41, not built\". A ruling on which rows are labels, not"
+],
+[
+308,
+"   \"Closed 13 October (the owner: \"4.6: sure, more comparator baselines is better\")\". Run: development rows of"
+],
+[
+378,
+"   448-450: the owner's objection that \"the baselines fit on every development perturbation while the models leave"
+],
+[
+391,
+"   was measured. The ruling quotes no score of the adversary, but the row's proposal is anchored on real-label"
+],
+[
+398,
+"10. **Every modelling ruling from 13 October 2026 onward** (items 20 to 40; decisions 9.16, 9.81, 9.112, 9.119,"
+],
+[
+511,
+"label in view ... 9.124 began with the owner's levodopa and parkinsonism challenge, and the audit checks chains"
+],
+[
+512,
+"against the graph\"). That review is marked \"Run on Opus at the owner's request; unconfirmed; needs verification on"
+],
+[
+688,
+"  ruling added to it) and cites 9.81, 9.112, 9.157 and 9.162 by number only. A search of every row at `5a6cd996` for"
+],
+[
+695,
+"  perturbation would be scored. None bears on a question of section 7. The first changed line is line 1568, so the"
+]
+],
+"label_view_audit_9165_2026-12-07.check.md": [
+[
+17,
+"to the owner in its section 7."
+],
+[
+48,
+"   baseline (189 match, 13 of them among the 65 commits after `f79c98c4`); the 13 are records of rulings, the"
+],
+[
+69,
+"**Does anything found bear on \"close as none\"?** Nothing beyond what the record itself puts in section 7, question"
+],
+[
+72,
+"question for the owner; this check adds no new case to it and proposes no change to the row."
+],
+[
+110,
+"None is in question: the record quotes the repository only."
+]
+],
+"label_view_audit_9165_2026-12-07.recheck.md": [
+[
+16,
+"Three minor points follow; none touches a finding or a question for the owner."
+],
+[
+53,
+"  (6) and status cell; row 9.135's heading of 7 December 2026 (line 256); row 9.92's ruling and its status-cell"
+],
+[
+73,
+"### 3. Rulings and the brief"
+],
+[
+75,
+"The record rules nothing: section 7 keeps its five questions as questions, and its note of 8 December 2026 says none"
+],
+[
+76,
+"has been ruled, which is so on `origin/main` at `5a6cd996`. The owner's two sentences on point (6) are quoted as the"
+],
+[
+79,
+"questions are marked against the row as it now stands, and the absence claims were searched again on `origin/main`."
+],
+[
+83,
+"1. **Section 8, last bullet of the rulings list: \"The registration gained 194 lines\".** `git diff --numstat f79c98c4"
+]
+],
+"item21_9151_transmitter_calcium_changes_2026-12-08.md": [
+[
+6,
+"owner's to choose; every drafted row reads \"PROPOSED 2026-12-08, not ruled\"."
+],
+[
+21,
+"section 12 every question for the owner."
+],
+[
+336,
+"| MAR00035, MAR07029, MAR07092, MAR07093, MAR07097 | Cl- | \"hydrochloride\" (MAM02144) replaced by chloride (MAM01442) + H+ | 1106 | yes (round 2), section 13.9 (the chloride retirement is ruled in row 9.151, 5 December 2026; these five follow from it and are listed so the owner sees them) |"
+],
+[
+556,
+"**Group 2 (12 removals) is an ordering proxy and not a reading of sheet question 56.** The rule used"
+],
+[
+739,
+"| removed, group 3 (by pull request) | 125 | **125** (section 16: 50 with no twin; section 17: 75 with a twin, of which MAR03138 is already ruled by the owner and has no new option) | 0 |"
+],
+[
+742,
+"| the three merged calcium-store steps | 3 | **3**, with M1 to M4 put to the owner; SPCA's 1 Ca2+ per ATP rests on the two curated models and one structural paper (an inference from one binding site, not a transport measurement; UniProt's line is not a source for it; section 14.3) | the full text of Wang et al. 2016; an end-to-end read of Yang et al. 2022 |"
+],
+[
+805,
+"- **Permission requests left unanswered:** none in either round; no request was put to the owner (every address"
+],
+[
+830,
+"## 12. The questions for the owner, in one place (nothing here is ruled)"
+],
+[
+1134,
+"Group 2 is the ordering proxy of section 6, not a reading of sheet question 56. Forms are in `show_group2.txt`"
+]
+],
+"item21_9151_transmitter_calcium_changes_2026-12-08.check.md": [
+[
+12,
+"what a saved source or the model file says, each feeding an option or a drafted row put to the owner, and two"
+],
+[
+144,
+"  (compared on letters and digits); the others are the owner's words, the brief, code, model names or the record's"
+]
+],
+"item21_9151_transmitter_calcium_changes_2026-12-08.recheck.md": [
+[
+52,
+"  So \"unverified, routes tried, address for the owner\" is the right state, and the routes CLAUDE.md names (file"
+],
+[
+81,
+"- **Rulings and brief.** The record still rules nothing: L1 (c) and R29 (iii) are put as options, the weakened basis"
+],
+[
+82,
+"  of M2 is flagged for the owner, and whether Reactome's use may stand on row 69 is left to the owner or the"
+],
+[
+84,
+"  sources obviously.\" are as `questions1207/owner_answers_1208.md` (D5, D3) holds them and are not on `origin/main`,"
+]
+],
+"treatment_data_posted_item_results_2026-12-07.md": [
+[
+10,
+"5.5 check of pass G3 (done under the owner's waiver) and was confirmed on Fable on 8 December 2026: that lithium added"
+],
+[
+61,
+"| G1-12 | \"the requests here were the sanctioned script's own, under the owner's ruling\" | the facts of the run, and a question for the owner | this record (the brief's part C) | 6; 9.1 |"
+],
+[
+62,
+"| G1-13 | (the check) lithium add-on: \"no analysis posted for it; the publication was not read\" | it separated: -2.69, p < 0.001 (Bourin et al. 2014). **[corrected after the recheck, R-1]** One article, not a MEDLINE record, whose peer review was not read from the journal; kept and not cited alone, so the \"yes\" stands beside the registry's posted means only and waits on question 5 of section 11 | the Opus counts check of G3 (flagged); confirmed on Fable, 8 December 2026 | 10.1; 9.4 |"
+],
+[
+84,
+"**The question.** `docs/records/2026-12/item_level_trial_effects_2026-12-05.md` left one public route unread: results"
+],
+[
+102,
+"  posted means (sections 9.4 and 10.1; question 5 of section 11), and one of zuranolone's three trials did not"
+],
+[
+118,
+"sent**; CLAUDE.md's ruling of 6 December 2026 covers \"those three scripts' requests to those paths and nothing else\","
+],
+[
+136,
+"3. **Registry-wide cross-checks** through the owner's Clinical Trials connector (not limited to my 141 names; study-level"
+],
+[
+140,
+"   - any title with \"individual item(s)\", \"each item\", \"each question\", \"single item(s)\", \"item score(s)\" or \"item"
+],
+[
+400,
+"**What this means for the owner's worry.** The registry does not supply the data for a powered test of treatment"
+],
+[
+417,
+"## 8. Not done, and open points for the owner"
+],
+[
+447,
+"the script above. No permission request to the owner was made, so none went unanswered. The refused driver is a denial"
+],
+[
+517,
+"- **Second sources** (the owner, 8 November 2026): no per-item value has a second source. The totals and designs of"
+],
+[
+547,
+"- **Nothing of the owner's** went into a request."
+],
+[
+577,
+"  undetermined peer review beside the registry's posted means (section 9.4). If the owner's answer to question 5 of"
+],
+[
+605,
+"## 11. Questions for the owner"
+],
+[
+669,
+"| R-1 | blocking B1 | Bourin et al. 2014 was cited as settling that lithium added to quetiapine XR separated from placebo, with no statement of its review status; 9.4 spoke of \"the nine journal reports\" only; the bibliography note said only \"Abstract only held\". The G3 record holds the same work as one whose peer review was not read from the journal | lithium's \"yes\" is marked as resting on one article of undetermined peer review beside the registry's posted means, and as not established under the rule until the owner answers: header, 0.1, 0.2 row G1-13, the brief answer, 7 (tier table and closing paragraph), 9.4 (both bullets), 10.1 (intro, lithium row, second bullet of \"What follows\"), section 11 question 5 (a cross-reference to question 13 of the G3 record, not a new question). The bibliography note of `bourin2014lithium` now carries the G3 draft's wording | According to PubMed (the connector, 8 December 2026): the ten PMIDs with `medline[sb]` return nine, without 25505693; the record of PMID 25505693, [10.1186/s40345-014-0014-9](https://doi.org/10.1186/s40345-014-0014-9), whose abstract has the quoted sentence word for word, 173 and 183 randomised, -22.8 against -20.1; a search for other reports of the trial returns that article alone. Europe PMC's search for \"NCT00931723\" OR \"D144AC00003\" (shell reader; HTTP 502 at 07:50 UTC and a timeout at 07:51, both retried on the same address; read at 07:53 UTC, saved `_pages/c8df80f2355a3900.txt`): one record, the same article. The G3 record's saved Europe PMC XML of the body (`788421e50cc77016.txt`: \"a significant between-group difference of \u22122.69 (95% CI, \u22124.09 to \u22121.29; p < 0.001)\"; received 9 June, accepted 20 October 2014) and saved DOAJ record (`80a285481ba0e836.txt`: \"Single anonymous peer review\"). The G3 record's lines on the work (its sections 7.5, 8.2 row 13, 10, 11 question 13) and its bibliography note. The cache: NCT00931723, -22.8 (n 173) against -20.1 (n 176), no analysis posted. The journal's own pages were not requested again: the G3 correction met robots refusals there |"
+],
+[
+676,
+"| R-8 | minor 7 | 9.4 gave \"MEDLINE-indexed, taken as peer reviewed\" for the nine with no pointer to the open question on that basis | a cross-reference to part (c) of question 13 of the G3 record, in 9.4 and in question 5 of section 11 | the PubMed search of R-1; the G3 record's question 13 |"
+],
+[
+693,
+"was made, so none went unanswered. Nothing of the owner's went into a request."
+]
+],
+"treatment_data_posted_item_results_2026-12-07.recheck.md": [
+[
+50,
+"  those paths and nothing else\"; the heading of the 6 December ruling; \"use the connectors and the providers'"
+],
+[
+51,
+"  programmatic services where they exist\") are word for word. The finding is put to the owner with three readings"
+],
+[
+70,
+"- **The owner.** The record quotes no ruling of the owner beyond CLAUDE.md's text and rules nothing; row 9.162 on"
+],
+[
+71,
+"  `origin/main` names test 3 as the record uses it. Every question of the brief that falls to G1 is answered (route"
+],
+[
+72,
+"  per record, the registry peer-review question kept as the owner's, licence with routes, bibliography draft, saved"
+],
+[
+86,
+"  to 873, 921, 1032 to 1049, question 13), holds this work as one whose peer review was not read from the journal"
+],
+[
+87,
+"  (robots refusal; DOAJ reads \"Single anonymous peer review\"), \"never cited alone\" until the owner answers its"
+],
+[
+88,
+"  question 13, and notes that PubMed holds no other report of the trial. Its bibliography note says so; the G1"
+],
+[
+94,
+"  standing is the record's own open question 2. The record's headline count (\"three ... from trials that separated\","
+],
+[
+98,
+"  status is with the owner (G3 record, question 13) beside the registry's posted means; add Bourin to 9.4's"
+],
+[
+131,
+"   the nine; whether that basis suffices is part of the G3 record's question 13 and a cross-reference would keep the"
+],
+[
+146,
+"- One web search. No permission request was made, so none went unanswered. Nothing of the owner's went into a"
+],
+[
+174,
+"| Minor 7 / R-8, basis for the nine | yes, 9.4 and question 5 | the PubMed search above; part (c) of the G3 record's question 13 reads as cross-referenced |"
+],
+[
+178,
+"### 2. The new text, the owner, the brief"
+],
+[
+181,
+"  never cited alone\"; \"an independent source of known peer review\") are word for word. No ruling of the owner is"
+],
+[
+183,
+"- **Nothing is ruled.** The record says how it treats the article \"until the owner answers\" (as in option (b), the"
+],
+[
+188,
+"  known peer review\", and the tie to question 2 is stated. A second report was looked for in two indexes before"
+],
+[
+190,
+"- **Licence.** \"Not verified\" stands on five routes named; the address for the owner is given."
+],
+[
+191,
+"- **The brief.** What round 1 found answered is still answered (route per record, the registry question kept as the"
+],
+[
+192,
+"  owner's, licence with routes, bibliography draft, saved pages, logs, models, no graph); the fix added to these and"
+],
+[
+204,
+"3. **0.1, \"Three rule questions stand with the owner\":** section 11 lists five questions. The three named are the"
+],
+[
+205,
+"   rule questions and the other two (licence; how null and add-on rows are read) are of another kind, but a reader"
+],
+[
+226,
+"- No permission request was made, so none went unanswered. Nothing of the owner's went into a request. No request"
+]
+],
+"treatment_data_posted_item_results_2026-12-07:G1_posted_item_results.verify.md": [
+[
+139,
+"| Whether registry tables fall under the no-peer-review rule is the owner's question | properly flagged, not assumed |"
+],
+[
+141,
+"**For the owner's worry, in one line:** the public registry adds per-item numbers for eight compounds, but only three"
+]
+],
+"treatment_data_participant_level_access_2026-12-07.md": [
+[
+6,
+"of section 9 are things the owner may or may not do."
+],
+[
+34,
+"The owner's worry (7 December 2026): \"i'm just worried i don't have the data needed for the treatment differentiation"
+],
+[
+35,
+"case\". **[fix, 8 December]** This is the whole of the owner's message of 7 December 2026, 15:28 UTC, in the session's"
+],
+[
+62,
+"| G2-7 | step 3: \"The owner and the faculty member each create an archive account\" | the owner need not create one first | 9 step 3 |"
+],
+[
+94,
+"   agreement, and whether the owner's institution lets a student be the named investigator is its own rule. Participant-level data with one column per scale item are held at the NIMH Data Archive"
+],
+[
+135,
+"  nothing of the owner's went into a request."
+],
+[
+205,
+"| Question | What the archive says | Where |"
+],
+[
+207,
+"| Proposal | A title and a \"Research Data Use Statement\": \"Describe the purpose of the scientific investigation ... Describe how NDA data will be accessed by all recipients on this DUC. If data will be downloaded, describe how the data will be managed throughout the course of the proposed research, including the plan for data deletion.\" The tutorial lists \"Your research question or interest\", \"The general data you are interested in\", \"How the data will be accessed\". The form's own burden estimate: \"15 min to 1.5 hours per response\". | DUC section 3; tutorial p. 4 |"
+],
+[
+215,
+"| Adding a recipient later | An updated certification \"newly signed by the lead recipient and the institutional Signing Official\", sent to the Help Desk. So the owner is better listed from the start. | tutorial p. 10 |"
+],
+[
+218,
+"A point for the owner's institution, not settled here: the certification binds where the data may sit and who may"
+],
+[
+219,
+"touch them. Whether a cloud coding session may hold the downloaded files is a question for the signing official under"
+],
+[
+222,
+"has a notice that bears on this, NOT-OD-25-081; what it says, how it was read and why it is a question and not a"
+],
+[
+327,
+"So the question the test 3 record left open is closed: for the duloxetine, paroxetine, bupropion and lamotrigine trials"
+],
+[
+334,
+"| Question | What Vivli says | Where (all vivli.org; saved under `pages/vivli/` and `pages/vivli2/`) |"
+],
+[
+374,
+"effects computed inside the environment. How a reviewer classes that under the clauses above is theirs to decide; the"
+],
+[
+384,
+"| Question | What YODA says | Where |"
+],
+[
+418,
+"  Board where validity is questioned and a steering committee's final decision. No time is stated."
+],
+[
+432,
+"| Can the owner be the named requester? | No (lead recipient must not be a trainee); yes as an Other Recipient | No rank stated; degree may be \"in progress\"; a faculty co-investigator strengthens the qualifications review (this pass's judgement) | No rank stated | No rank stated; \"qualified researchers\" |"
+],
+[
+433,
+"| Who else must sign | Faculty lead recipient; signing official (eRA Commons SO role) | Institution official, on a non-negotiable agreement | The owner's institution | A data sharing agreement with MSD |"
+],
+[
+537,
+"### 12.1 NIH notice NOT-OD-25-081: what was found, how it was read, and why it is a question"
+],
+[
+652,
+"- No permission request to the owner was made by the pass or the check, so none went unanswered. No account was"
+],
+[
+653,
+"  created, nothing was submitted, and nothing of the owner's went into a request."
+],
+[
+682,
+"## 14. Questions for the owner"
+],
+[
+739,
+"| Minor 6, header: the owner's sentence is in no committed file | The header says where it is from and that it is not in the repository | The session transcript: the owner's message of 2026-12-07T15:28:42Z, word for word |"
+]
+],
+"treatment_data_participant_level_access_2026-12-07.recheck.md": [
+[
+18,
+"saved page, the owner's words and rows 9.131 and 9.162 are carried correctly, and the record rules nothing. Six minor"
+],
+[
+26,
+"| \"none of the five routes is closed to a graduate student's project\" too strong (correction 2) | G2-2: section 1 item 1 rewritten with the check's four-part statement | Matches the check's wording. Section 7's row \"Can the owner be the named requester?\" is consistent with it. Resolved. |"
+],
+[
+31,
+"| The owner need not create an account first (correction 7) | G2-7: 9 step 3 | Both tutorial sentences are in the April 2024 tutorial, on pages 5 and 9 as cited (pdftotext, page by page). Resolved. |"
+],
+[
+36,
+"| NIH notice NOT-OD-25-081 (7.1) | 3.3 pointer; 12.1; question 3 | Carried as the check gave it, flagged as an unverified rendering, with the route put to the owner. Correctly cautious, but see section 4: no second source was tried. **Open.** |"
+],
+[
+65,
+"  notice as \"Not shown ... a question for the signing official or the archive, not a finding\", and"
+],
+[
+76,
+"quotation\"; section 14 question 5 lists the notice among \"pages only a browser can open\". CLAUDE.md: \"Always try to"
+],
+[
+106,
+"  question for the Help Desk or the signing official, as the record has it; the news item, like the notice's title,"
+],
+[
+134,
+"6. **The owner's sentence in the header** is in no committed file. It is word for word the owner's message of 7"
+],
+[
+137,
+"### 6. Whether the record rules, quotes the owner correctly, and answers its brief"
+],
+[
+139,
+"- **Rules nothing.** Section 9 is a list of steps the owner may take; 12.1 puts the route question to the owner and"
+],
+[
+140,
+"  leaves the notice's reach to the Help Desk or the signing official; section 14 is questions. The estimates are"
+],
+[
+151,
+"  stricter reading of the NIH notice left as the owner's question: all present."
+],
+[
+160,
+"- Nothing of the owner's went into a request."
+],
+[
+174,
+"what the record says to the owner."
+],
+[
+188,
+"| Minor 2: reginfo.gov is not the notice's issuer | 12.2 names it as the Office of Management and Budget's clearance site; question 3 puts both route steps to the owner | The address `https://www.reginfo.gov/public/do/DownloadDocument?objectID=169475601` is the one in the reader's record of `check_pages/d/36f211dabb3c7d8d.pdf` | Resolved; both steps are left to the owner, neither is ruled |"
+],
+[
+192,
+"| Minor 6: the owner's sentence | Header says it is the whole of the owner's message of 7 December 2026, 15:28 UTC, in the transcript and in no committed file | The session transcript: the user message of 2026-12-07T15:28:42Z is exactly that sentence | Resolved |"
+],
+[
+209,
+"  no further than the news item. The reach of the notice to the archive's clinical ratings is left a question for the"
+],
+[
+249,
+"### R2.5 Still open, for the owner or a browser, and stated as such in the record"
+],
+[
+253,
+"- Question 3: the two route steps (the fetch-tool reading of the notice; the Federal Register notice's copy read on"
+],
+[
+260,
+"owner's went into a request. No text addressed to an assistant was met."
+]
+],
+"treatment_data_participant_level_access_2026-12-07:G2_participant_level_access.verify.md": [
+[
+12,
+"the role of lead recipient, not the owner's access, and the first step is a faculty lead recipient at the owner's own"
+],
+[
+23,
+"   bears directly on how this project would work with the files (section 7.1). G2 raised the cloud-session question as"
+],
+[
+161,
+"   terms were not read. On the last three, the institution signs the agreement, and whether the owner's institution"
+],
+[
+168,
+"7. **Section 9 step 3:** the owner need not create an account first. The tutorial (p. 5): the lead recipient \"can"
+],
+[
+190,
+"has addressed the nearer question. Notice NOT-OD-25-081, \"Protecting Human Genomic Data when Developing Generative"
+],
+[
+270,
+"- No provider was contacted, no account was created, and nothing of the owner's went into a request."
+]
+],
+"treatment_data_precedent_and_sufficiency_2026-12-07.md": [
+[
+14,
+"| The rest of the check: precedent, counts, conclusions, and a critic of the three | **Opus 5.5, under the owner's waiver** (\"finish the G3 check yourself\", 7 December 2026) | 7 December 2026 | four reports, copied into this record's folder with their own flag line |"
+],
+[
+43,
+"The owner (7 December 2026): \"i'm just worried i don't have the data needed for the treatment differentiation case\"."
+],
+[
+57,
+"2. **Test 1** is the narrow statement the owner ruled on 7 December 2026 and is not confirmatory; a module-free reading"
+],
+[
+94,
+"| G3-15 | test 1 \"Confirmatory **for the method**\" for \"The method recovers classes [...]\" | the owner's narrow statement; not confirmatory | K1, X | holds with a change (the changes are now built) | 1 point 6; 4 |"
+],
+[
+98,
+"| G3-19 | option C names one question with the owner | two: digitised figures, and registry tables under the peer-review rule | K8 | holds | 5 C |"
+],
+[
+106,
+"| G3-27 | option E without its conditions | the conditions, from the G2 record | K (its section 3), X | holds; the NIH notice is a question, not a finding | 5 E |"
+],
+[
+107,
+"| G3-28 | option F: the fallback of 9.131 \"in reserve\" | not available: the owner set it aside on 23 November 2026 | F step 6, K4 | holds | 5 F |"
+],
+[
+144,
+"| C-5 | The 7 December page quoted as \"On the stricter reading, the files stay off assistant sessions\" | \"On the stricter reading of an NIH notice, the files stay off assistant sessions\" | 5 | `treatment_data_summary_for_owner.md`, line 21 | 9 row 8 |"
+],
+[
+196,
+"6. **What the data support (section 4), as options and not a ruling:** descriptive for both tests now; supporting"
+],
+[
+197,
+"   for either after specific, bounded work (section 5); test 1 is not confirmatory either: the owner ruled on 7 December 2026 what it is said to show, and that it does not"
+],
+[
+383,
+"ruling. **[corrected, G3-25]** It counts the record's table, not the input: the CSV holds 20 presentations, and rows 12,"
+],
+[
+440,
+"  does not test whether presentations are separated, which is test 2's question."
+],
+[
+480,
+"an analysis, and why the informative question is the next one."
+],
+[
+710,
+"  plans the reading and never records it); it checked no option against the owner's earlier rulings (option F); it"
+],
+[
+816,
+"So the Opus precedent check's line for the owner, that the data in hand \"can carry a claim about compounds of the kind"
+],
+[
+935,
+"- **The row count with no open question** is two (asenapine, olanzapine), from the same two trials and one placebo"
+],
+[
+958,
+"inhibitors on one scale), so nothing measured says s is near 0.8 in general. On the owner's bound of 27 October 2026"
+],
+[
+984,
+"  full-text tool, a permitted route by the owner's ruling of 24 November 2026). The Opus check also ran three queries"
+],
+[
+985,
+"  on the Consensus connector. Addresses that came from neither a search nor the owner were read with"
+],
+[
+1080,
+"- **Nothing of the owner's** went into a request."
+],
+[
+1082,
+"## 11. Questions for the owner"
+],
+[
+1164,
+"  Consensus results). Left out on purpose: the guideline CSV and record (the branch is held on the owner's question"
+]
+],
+"treatment_data_precedent_and_sufficiency_2026-12-07.check.md": [
+[
+19,
+"| Every other quotation (owner, decision rows, harness code, the 5 December reading, the Opus reports, the 7 December page, licence pages), 100 distinct strings | `all_quotes.py` and by hand, against `origin/main` `5a6cd996` and the saved copies | four are not as quoted (findings 2, 5, 6) |"
+],
+[
+22,
+"| The owner's rulings | rows 9.131, 9.162 and 9.165 read on `origin/main` `5a6cd996` | carried correctly; the record rules nothing |"
+],
+[
+23,
+"| The brief's questions | each item of the brief's parts B and C against the record | all answered; no section missing |"
+],
+[
+42,
+"Owner's words: \"5.6 correct\", \"And yes to 1-3. Let's do that\", \"3 b\", the DALY sentence (row 9.162); \"Not claimed for"
+],
+[
+47,
+"row 9.162 attaches to test 1 a sentence the owner said in 9.131 of another experiment, is accurate and is left with the"
+],
+[
+54,
+"**1. The fluphenazine count does not reproduce; a \"difference\" the record sends to the owner is wrong.**"
+],
+[
+66,
+"the same correction into the recheck record and section 11 question 7."
+],
+[
+68,
+"**2. A quotation that is in no source.** Section 11, question 7 (c): three-domain rows \"are not \"items of one scale in"
+],
+[
+162,
+"## 5. Rulings, the brief, and the source rules"
+],
+[
+171,
+"  with my PubMed copies, page ranges written out in full); the logs under headings; the questions (two on the waiver,"
+],
+[
+176,
+"  recorded as retried four times and not as a refusal or an absence. The ClinicalTrials.gov and NIH-notice questions"
+],
+[
+177,
+"  are relayed from the sibling records as questions, as the brief asks; the request counts (233 and 4) match the G1"
+]
+],
+"treatment_data_precedent_and_sufficiency_2026-12-07.recheck.md": [
+[
+25,
+"| 1 (blocking): fluphenazine count | yes, correctly (C-1) | `configs/centrally_acting_drugs.csv` taken from `origin/main` `5a6cd996`; `fix/huhn32_recount.py` rerun on it and on the saved article XML, output identical to the saved one; own recount agrees: 23 of the 32 under the paper's spelling, thiotixene a 24th as \"thiothixene\" (`CID100005454`), each of the 24 with a row `already_admitted` True (15 \"admitted\", 8 \"target only, no measured Kp,uu,brain\", 1 \"below the Kp,uu,brain threshold\"); two fluphenazine rows (`CID100003372` True, `CID100003388` False); 8 absent, none under another spelling. Corrected in 0.2 row G3-20, 5 D, 9 row 2, 11 question 7 and in the recheck record |"
+],
+[
+29,
+"| 5: four words dropped from the 7 December page | yes (C-5) | `treatment_data_summary_for_owner.md` lines 21 to 22: \"On the stricter reading of an NIH notice, the files stay off assistant sessions.\" |"
+],
+[
+34,
+"| 10: Spearman critical values | **disputed by the fixer; the dispute holds at n = 10 and 11** | `fix/spearman_exact11.py` rerun here (full enumeration): n = 10, 0.5636 has tail 0.04814 and 0.5515 has 0.05244; n = 11, 0.5364 has 0.04696 and 0.5273 has 0.05016. The record's 0.56 and 0.54 stand. At n = 17 the question stays unsettled by simulation, as the record says; nothing rests on it. See minor point 5 |"
+],
+[
+101,
+"   are not a source of known peer review either, under question 5). It says of Cooper et al. 2019 that \"nothing rests"
+],
+[
+107,
+"   undetermined until question 13, and another work of undetermined review is not a second source."
+],
+[
+141,
+"  extracted, the bibliography drafts, the logs under headings (the fix's log is copied in), the questions (the waiver,"
+]
+],
+"treatment_data_g3_check_recheck_2026-12-08.md": [
+[
+223,
+"- Its section 8 line for the owner, that the data in hand \"can carry a claim about compounds of the kind a published"
+],
+[
+311,
+"| The harness cannot represent an add-on contrast except by assuming relief adds; the firm count of single, separated, add-on-free rows the readout can certainly score is two (asenapine, olanzapine), from the same two trials and one placebo arm | **holds with a change**: the input format is as the critic says. \"Two\" follows only if duloxetine is set aside for its verdict; whether a verdict in the compound list stops a compound being scored was not examined by anyone and needs a build. As a count of rows with no open question, two is right |"
+],
+[
+316,
+"| On the owner's bound of 27 October 2026: the power grid over s and f and the graph rank are machinery whose conclusions rest on assumed parameters; if they reach the owner that should be said with them | agreed; the G3 record marks them so |"
+],
+[
+318,
+"The critic's combined verdict (\"G3 holds with corrections. Its answer to the owner stands in direction and is somewhat"
+],
+[
+441,
+"  the owner, 24 November 2026). Five addresses that came from neither a search result nor the owner were read with"
+],
+[
+477,
+"  publisher's own statements; Bourin 2014 and Cooper 2019 are of undetermined review until the owner answers that"
+],
+[
+478,
+"  record's question 13, kept and not cited alone. Here Cooper 2019 stands in row P4 among five works; Bourin 2014 stood"
+],
+[
+486,
+"- **Nothing of the owner's** went into a request."
+],
+[
+505,
+"here, since its branch is held on the owner's question about NICE's terms: take it with"
+],
+[
+512,
+"the supplement states no terms of its own, so whether its copy is committed is the session's to decide). No bibliography draft is beside this record: the works it cites are in"
+]
+],
+"treatment_data_g3_check_recheck_2026-12-08.check.md": [
+[
+20,
+"| Rows 9.131, 9.162, 9.165 | extracted from `origin/main` (`5a6cd996`, fetched now) | byte-identical to the record's `rows/*.main_5a6cd996.txt`; 9.162 differs from the `2d8cb701` copy in the status cell only, as the record says; every sentence of the owner the record carries is in the rows word for word |"
+],
+[
+28,
+"| The brief's part A | item by item | every item is answered: the four reports, the critic's \"not re-read\" list, the reruns, step 7's three remaining records, the licence's version, second route and appendix terms, the waiver question left to the owner, the model named, no graph |"
+],
+[
+29,
+"| Rulings | read against the rows | the record rules nothing; grades, the waiver rule, the 9.162 wording and Huhn's use are each left to the owner |"
+],
+[
+40,
+"sibling record and left unmarked here; and the question it hedges is settled by a page neither record read.**"
+],
+[
+67,
+"the owner answers its question 13, \"kept and not cited alone\", and names the registry's posted results as the only"
+],
+[
+68,
+"second source, themselves waiting on the owner's question about registry tables. In this record C8 reads \"**holds**\""
+],
+[
+71,
+"named and the question it waits on, as the G3 record's section 7.5 does."
+],
+[
+106,
+"  (robots allowed); one timed out once and was requested again on the same host. Nothing of the owner's went into a"
+]
+],
+"treatment_data_g3_check_recheck_2026-12-08.recheck.md": [
+[
+19,
+"| B2 | R-2 | Bourin et al. 2014 (PMID 25505693, [10.1186/s40345-014-0014-9](https://doi.org/10.1186/s40345-014-0014-9)) fetched again; the G3 record's sections 7.5, 10 and 11; the G1 record's section 8 | **resolved.** \"n = 173\", \"n = 183\" and \"a statistically significant treatment group difference of -2.69 (p < 0.001)\" are in the abstract; the record has no MeSH terms. Rows C8 and K6 carry the mark, the second source (the registry's posted results for NCT00931723) and the two questions (the G3 record's 13 and 5), in that record's own words (\"kept and not cited alone\"; DOAJ \"Single anonymous peer review\"). No ruling is made |"
+],
+[
+50,
+"- Rulings: rows 9.131, 9.162 and 9.165 on `origin/main` (fetched now, `5a6cd996`) are byte-identical to the record's"
+],
+[
+51,
+"  saved rows, and the fix changed no quotation of the owner. The new text rules nothing: C8 and K6 wait on the G3"
+],
+[
+52,
+"  record's questions 13 and 5, and \"nothing should rest on this row until\" one is answered is a caution, not a ruling."
+],
+[
+66,
+"4. **For the session, not the record**: besides section 7.2, the G3 record's question 7 (section 11) says Huhn 2019 \"is"
+],
+[
+75,
+"  was a saved copy or the connector. Nothing of the owner's went into a request."
+]
+]
+}

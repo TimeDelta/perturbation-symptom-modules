@@ -1,0 +1,2982 @@
+[
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 1,
+"text": "% Bibliography drafts for the Fable answers to sheet Nos. 24 to 36 (C_item21_M_C.md), prepared on Fable 5.2"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 2,
+"text": "% (claude-fable-5-2) on 8 December 2026. DRAFTS for the session to file after its check; not appended to"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 3,
+"text": "% docs/references.bib by this pass. Convention of commit 8ad304c: every author list, journal, year, volume, issue"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 4,
+"text": "% and page range was read from the PubMed record (PubMed connector, get_article_metadata, 8 December 2026) and"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 5,
+"text": "% confirmed against the Europe PMC record (www.ebi.ac.uk/europepmc/webservices/rest/search, one request for the 15"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 6,
+"text": "% PMIDs, read with experiments/read_public_page.py on 8 December 2026, saved"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 7,
+"text": "% C_item21_M_C_pages/public/a73056d49e9c4a3f.txt, SHA-256 a73056d4...9537). The two records agree on every field"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 8,
+"text": "% below. Where the PubMed record held no DOI and Europe PMC's did, the DOI is Europe PMC's and the note says so."
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 9,
+"text": "% None of the keys below is in docs/references.bib on the land-partD-1208 worktree or in the item 21 record's"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 10,
+"text": "% two draft files (searched 8 December 2026). Sources the item 21 and Golgi records already drafted (Rokka 2009,"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 11,
+"text": "% Timney 2016, Musshoff 1996, Maruyama 2001, Chen 2023, Wang 2016, Bong 2024, McGilvray 2020, Yang 2022,"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 12,
+"text": "% Sepulveda 2009, Lissandron 2010, Wong 2013, Cooper 2004, Shcheynikov 2008, Hagos 2008, Brauburger 2011 and the"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 13,
+"text": "% others) are not repeated."
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 14,
+"text": "%"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 15,
+"text": "% Correction round of 8 December 2026 (after verification round 1, on Fable 5.2): the licence part of each note now"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 16,
+"text": "% gives the routes tried (PubMed connector copyright tool; Crossref's record of the DOI, whose licence field is an"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 17,
+"text": "% address the publisher deposited and not a sentence of the article; Europe PMC fullTextXML where a PMC copy is"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 18,
+"text": "% served; the publisher's page by DOI), and four entries are added at the end (paine1975nuclear,"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 19,
+"text": "% babaaissa1998distribution, singh2020hansenula, charton2019plant), their fields read from the PubMed records"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 20,
+"text": "% (PubMed connector, get_article_metadata, 8 December 2026) and confirmed against Europe PMC's records (one REST"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 21,
+"text": "% search request for the four PMIDs, saved C_fix1_pages/9196801c58266b11.txt, SHA-256 9196801c...); the two agree"
+},
+{
+"file": "docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib",
+"line": 22,
+"text": "% on every field below. The first version is kept as C_item21_M_C.before_fix_round1.bib."
+},
+{
+"file": "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08_bib_drafts.bib",
+"line": 1,
+"text": "% Bibliography drafts of the Fable answers pass A (sheet Nos. 5 to 9, MAR11311), 8 December 2026."
+},
+{
+"file": "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08_bib_drafts.bib",
+"line": 2,
+"text": "% Convention of commit 8ad304c: every field read from the PubMed record (PubMed connector, get_article_metadata) and"
+},
+{
+"file": "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08_bib_drafts.bib",
+"line": 3,
+"text": "% confirmed against Europe PMC (REST search, pages saved under A_mar11311_pages/ beside this file). Drafts; not appended"
+},
+{
+"file": "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08_bib_drafts.bib",
+"line": 4,
+"text": "% to docs/references.bib by this pass. Notes corrected 8 December 2026 after verification round 2 (four licence routes;"
+},
+{
+"file": "docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08_bib_drafts.bib",
+"line": 5,
+"text": "% the jilka1977effect note narrowed); no bibliographic field changed. The earlier file is A_mar11311.before_fix_round2.bib."
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 1,
+"text": "% Bibliography drafts of the P6 pass (decision 9.151 step (3), sheet question 29, the Golgi calcium pair),"
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 2,
+"text": "% 8 December 2026, Fable 5.2."
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 3,
+"text": "% Drafts for docs/references.bib by the convention of commit 8ad304c; NOT yet in docs/references.bib."
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 4,
+"text": "% Fields are read from each paper's PubMed record (PubMed connector, 8 December 2026) and agree, for all eleven, with"
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 5,
+"text": "% Europe PMC's record (REST search by PMID or DOI, read 8 December 2026 with experiments/read_public_page.py, saved in"
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 6,
+"text": "% golgi_calcium_pair_2026-12-08_pages/): author list, journal, year, volume, issue and pages."
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 7,
+"text": "% Record: golgi_calcium_pair_2026-12-08.md."
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 8,
+"text": "% Journal fields give the full title (second fix pass, 8 December 2026, recheck finding m8), in the form"
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 9,
+"text": "% docs/references.bib on origin/main already uses for the same journal. PubMed's and Europe PMC's records agree on"
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 10,
+"text": "% each full title; they give \"The Journal of neuroscience : the official journal of the Society for Neuroscience\""
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 11,
+"text": "% (written here without the subtitle, as the 35 existing entries have it) and \"Neuro-Signals\" (written \"Neurosignals\","
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 12,
+"text": "% the journal's own spelling and that of the one existing entry). \"Cell Calcium\" and \"Neurosignals\" were already full."
+},
+{
+"file": "docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib",
+"line": 133,
+"text": "% The two entries below were added by the fix pass after the independent check (8 December 2026, Fable 5.2)."
+},
+{
+"file": "docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib",
+"line": 1,
+"text": "% Drafts for docs/references.bib from the Fable pass P1 of 8 December 2026 (MAR11311; question 27). Not yet in the"
+},
+{
+"file": "docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib",
+"line": 2,
+"text": "% bibliography. Fields from each paper's PubMed record (PubMed connector, 8 December 2026), confirmed against Europe PMC"
+},
+{
+"file": "docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib",
+"line": 3,
+"text": "% (REST search saved as mar11311_calcium_channels_pages/europepmc/c75ece025069f2ee.txt). Convention of commit 8ad304c."
+},
+{
+"file": "docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib",
+"line": 4,
+"text": "% Corrected 8 December 2026 after the independent check: licence notes of four entries, the Park 2025 and Kunert-Keil"
+},
+{
+"file": "docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib",
+"line": 5,
+"text": "% notes, and three entries added (muller2000molecular, confirmed against Europe PMC in"
+},
+{
+"file": "docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib",
+"line": 6,
+"text": "% mar11311_calcium_channels_pages/europepmc/a23589ccdd202a15.txt; hirnet2003trpv6 and hoenderop2001function, in"
+},
+{
+"file": "docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib",
+"line": 7,
+"text": "% 98d6813e4da8f22a.txt)."
+},
+{
+"file": "docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib",
+"line": 8,
+"text": "% Corrected again 8 December 2026 after the second check: five entries added (peng1999molecular, peng2000rat,"
+},
+{
+"file": "docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib",
+"line": 9,
+"text": "% barley2001epithelial, nijenhuis2003localization, wang2021effect; fields from PubMed, confirmed against Europe PMC in"
+},
+{
+"file": "docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib",
+"line": 10,
+"text": "% mar11311_calcium_channels_pages/europepmc/f33035b15ff088a4.txt and cafb71129c0f8341.txt), and the notes of"
+},
+{
+"file": "docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib",
+"line": 11,
+"text": "% hirnet2003trpv6 and hoenderop2001function extended. peng2000rat (PMID 10875938, rat CaT2) is not peng2000human"
+},
+{
+"file": "docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib",
+"line": 12,
+"text": "% (PMID 11097838, human CaT1)."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 1,
+"text": "% Bibliography drafts of pass S1 (decision 9.135, the per-protein pH-optimum curation), 8 December 2026, Fable 5.2."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 2,
+"text": "% Drafts for docs/references.bib; NOT yet in docs/references.bib:"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 3,
+"text": "% every field below is read from Europe PMC's record (REST search, read 8 December 2026 with"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 4,
+"text": "% experiments/read_public_page.py, saved in ph_optimum_curation_9135_2026-12-08_pages/) and was confirmed against each"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 5,
+"text": "% paper's PubMed record in the pass's second round (PubMed connector, 8 December 2026; the connector keeps no copy)."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 6,
+"text": "% Still not by the convention in one respect: most entries hold the abstract or only BRENDA's reading, as each note says. Each note says what is held and how the paper is known."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 7,
+"text": "% Not in this file because Europe PMC returned no record for the title searched: Linke, Lansmann and Sandhoff 1999,"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 8,
+"text": "% Methods Enzymol 311:201-207 (acid ceramidase from placenta), and Shane et al. 1993 (a book chapter), both known"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 9,
+"text": "% only through BRENDA; and the four papers read through the PubMed connector only (Maccarrone 1998, Shiozaki 2014,"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 10,
+"text": "% Shayman 2004, Bouley 2019), whose DOIs are in the record, section 11."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 11,
+"text": "% Fix round of 8 December 2026 (after the independent check): four entries added at the end of the file for papers the"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 12,
+"text": "% rows cite as sources (Koncitikova 2019, Korenc 2015, Malmstrom 1984, Paciotti 2017), their fields read from the"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 13,
+"text": "% PubMed record (PubMed connector) and confirmed against Europe PMC (saved 7523cb749998d2a5.txt), which is the"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 14,
+"text": "% convention's order; the key malmstrm1982biosynthesis, mangled by the accent, is now malmstrom1982biosynthesis; the"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 15,
+"text": "% notes of atkinson1997cytosolic and orlacchio2001alpha now state that their peer review is undetermined. 59 entries."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 16,
+"text": "% Record: ph_optimum_curation_9135_2026-12-08.md."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib",
+"line": 744,
+"text": "% --- Added in the fix round of 8 December 2026 ---"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 1,
+"text": "% New docs/references.bib entries for docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.md"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 2,
+"text": "% (decision 9.135; built on Fable 5.2 on 7 December 2026). docs/references.bib was searched at f79c98c4 by DOI, PMID,"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 3,
+"text": "% author and title for every work the record cites. Two were already there and are reused, with no entry here:"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 4,
+"text": "% ref32_kacser1973 (Kacser and Burns 1973, PMID 4148886) and ref33_heinrich1974 (Heinrich and Rapoport 1974, PMID"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 5,
+"text": "% 4830198). The 19 entries below were not there. 14 are records PubMed holds (fields read from the PubMed record"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 6,
+"text": "% through the connector and compared with Europe PMC's core record on 7 December 2026); 5 PubMed does not hold"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 7,
+"text": "% (fields from Crossref, confirmed against OpenAlex, both read with experiments/read_public_page.py on 7 December"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 8,
+"text": "% 2026). No preprint is among them. One is of undetermined peer review and is relied on by nothing:"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 9,
+"text": "% sheikholeslami2025utilizing."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 10,
+"text": "%"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 11,
+"text": "% DUPLICATE TO RESOLVE WHEN LANDING: luzia2022ph is also in the staged file"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 12,
+"text": "% ph_optimum_compartment_tracking_2026-12-07.bib (same key, same fields). Only one entry may land; the note below"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib",
+"line": 13,
+"text": "% adds what this record quotes from the work, to be merged into the one entry."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 1,
+"text": "% New docs/references.bib entries for docs/records/2026-12/ph_optimum_predictors_2026-12-07.md"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 2,
+"text": "% (decision 9.135; built on Fable 5.2 on 7 December 2026). None of these 27 works was in docs/references.bib at"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 3,
+"text": "% f79c98c4 (searched by DOI, PMID, title words and first author), so no existing key is reused."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 4,
+"text": "% SEVEN KEYS ARE ALSO STAGED, for the same works, by ph_optimum_compartment_tracking_2026-12-07.bib of the same day:"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 5,
+"text": "% gado2025machine, zaretckii2024approaching, qiu2026response, talley2010ph, chan2009evidence, butor1995colocalization,"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 6,
+"text": "% golyshina2006ph. The keys are the same on purpose. The landing commit keeps ONE entry per key and merges the two"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 7,
+"text": "% notes, because each note says what its own record held (this record read zaretckii2024approaching and"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 8,
+"text": "% qiu2026response in full; the sibling read chan2009evidence in full)."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 9,
+"text": "% 21 works are held by PubMed (fields from the PubMed record, PubMed connector, confirmed against the Europe PMC core"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 10,
+"text": "% record read with experiments/read_public_page.py, 7 December 2026; saved in records_1207/bib_pages_C/). Four are not"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 11,
+"text": "% in PubMed (fields from Crossref confirmed against OpenAlex). Two are recent preprints, marked for follow-up."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 12,
+"text": "% Quotations in the notes write the sources' symbols in plain characters, as the record does: \"~\" for the tilde"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 13,
+"text": "% operator, \"+-\" for the plus-minus sign, \">=\" and \"<=\" (not spot-checked) for the inequality signs."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 14,
+"text": "% Of undetermined peer review and never cited alone: zhou2026caution, qiu2026response, zhou2026leveraging,"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 15,
+"text": "% yan2019predicting, song2026asphopt, wang2025deepph."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 16,
+"text": "% 8 December 2026: for six of the seven shared keys above, and for sinharoy2026predicting (shared with"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 17,
+"text": "% ph_optimum_isozymes_and_brenda_2026-12-07.bib), the entry below is the settled one, identical in every draft that"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 18,
+"text": "% holds the key (butor1995colocalization, chan2009evidence, gado2025machine, sinharoy2026predicting, talley2010ph,"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 19,
+"text": "% zaretckii2024approaching): fields as PubMed and Europe PMC give them (Crossref and OpenAlex for gado2025machine),"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 20,
+"text": "% re-read 8 December 2026, written in the form of commit 8ad304c (journal names with capitals, sentence-case titles"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 21,
+"text": "% with braces, a full stop after each initial, LaTeX accents), the drafts' notes merged; these six notes keep the"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 22,
+"text": "% sources' own symbols where they quote. qiu2026response and golyshina2006ph differ from their twins in the note only"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 23,
+"text": "% and are unchanged. See the corrections section of ph_optimum_isozymes_and_brenda_2026-12-07.md."
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 24,
+"text": "% 8 December 2026, later (the pass that applied the recheck of the predictors record, B3 and its fifth minor point):"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 25,
+"text": "% dated additions to five notes, each marked \"ADDED 8 December 2026\" inside the note, so that no note states what the"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 26,
+"text": "% record has since corrected: qiu2025seq2topt and zhang2025deep (code licences read, C-2), zhou2026caution (text saved"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 27,
+"text": "% and the inequality signs confirmed, C-3; so \"(not spot-checked)\" above no longer holds for that letter),"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 28,
+"text": "% sinharoy2026predicting (the licences of its data deposit, C-2) and gado2025machine (the accepted manuscript saved"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 29,
+"text": "% from OSTI; the headline quotation corrected to the manuscript's wording). The last two are shared entries: the same"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 30,
+"text": "% text was written into ph_optimum_isozymes_and_brenda_2026-12-07.bib (both) and"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 31,
+"text": "% ph_optimum_compartment_tracking_2026-12-07.bib (gado2025machine), so each is still identical in every draft that"
+},
+{
+"file": "docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib",
+"line": 32,
+"text": "% holds it. No field of any entry is changed."
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 1,
+"text": "% Bibliography drafts for docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md"
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 2,
+"text": "% Written on Fable 5.2 (claude-fable-5-2), 8 December 2026, for the session to append to docs/references.bib after its own check."
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 3,
+"text": "%"
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 4,
+"text": "% Convention of commit 8ad304c: every author list, title, journal, year, volume, issue and page range below was read"
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 5,
+"text": "% from the work's PubMed record (PubMed connector, get_article_metadata; saved batches beside the records) and confirmed"
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 6,
+"text": "% against its Europe PMC record (www.ebi.ac.uk/europepmc/webservices/rest/search, read with"
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 7,
+"text": "% experiments/read_public_page.py on 8 December 2026; three requests). Where the"
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 8,
+"text": "% two disagree the note says on what. No field is completed from inference: a field the records did not supply is absent."
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 9,
+"text": "% Each note says what is held. Journal titles are PubMed's full titles. Keys are draft keys."
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 10,
+"text": "% Non-ASCII letters in names are as PubMed gives them (convert to TeX escapes on appending). The Europe PMC records"
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 11,
+"text": "% are saved in treatment_data_g3_check_recheck_2026-12-08_pages/bib_epmc/; the generator is make_bib.py in the recheck"
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 12,
+"text": "% record's folder. PubMed abbreviates the last page of a range (635-42); the full form, as Europe PMC gives it, is used."
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 13,
+"text": "% 62 works: the 23 pass G3 read, and the 39 its checks added (record section 7); and 2 added on 8 December 2026 by the"
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 14,
+"text": "% correction after the record's check (at the end of this file), 64 entries in all."
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 835,
+"text": "% Added on 8 December 2026 (Fable 5.2) by the correction after the record's independent check (record section 0.5, C-3):"
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 836,
+"text": "% two second sources, read as abstracts. Fields from PubMed (connector, get_article_metadata), confirmed against Europe"
+},
+{
+"file": "docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib",
+"line": 837,
+"text": "% PMC (REST search, read with experiments/read_public_page.py; saved as 30f4c7aa45fc8fb6.txt in the record's _pages folder)."
+},
+{
+"file": "docs/references.bib",
+"line": 1,
+"text": "% References of docs/experiment_design.md, in citation order. Generated by the reference-list parser in this repository;"
+},
+{
+"file": "docs/references.bib",
+"line": 2,
+"text": "% DOIs and PMIDs are as given in the design document so a reference manager can complete the records."
+},
+{
+"file": "docs/references.bib",
+"line": 678,
+"text": "% Sources appraised in docs/literature_appraisal_staging.md, added 7 October 2026 at the author's request. The records"
+},
+{
+"file": "docs/references.bib",
+"line": 679,
+"text": "% are from PubMed (bioRxiv for the preprint). Only the records were copied here; the appraisals are unreviewed."
+},
+{
+"file": "docs/references.bib",
+"line": 680,
+"text": "% silverbush2019orient and huang2024txgnn above are two more of the appraised sources."
+},
+{
+"file": "docs/references.bib",
+"line": 1876,
+"text": "% Human evidence for the 58 target safety claims the Open Targets curation records only as rodent behavioural"
+},
+{
+"file": "docs/references.bib",
+"line": 1877,
+"text": "% readouts; retrieved from PubMed, records in docs/generated/rodent_readout_human_evidence_references.json."
+},
+{
+"file": "docs/references.bib",
+"line": 2545,
+"text": "% Added 10 October 2026 for docs/records/2026-10/drug_entry_nodes.md: whether plasma protein binding changes a drug's effect, and how"
+},
+{
+"file": "docs/references.bib",
+"line": 2546,
+"text": "% graph models place a drug. Every quoted sentence was read in the abstract PubMed or arXiv serves or in the article"
+},
+{
+"file": "docs/references.bib",
+"line": 2547,
+"text": "% text, as each note says; records retrieved from PubMed are cited with the article DOI."
+},
+{
+"file": "docs/references.bib",
+"line": 3852,
+"text": "% Sources of docs/records/2026-10/knowledge_graph_practices_review.md (17 October 2026) not already above, and of decisions 9.68 and 9.69."
+},
+{
+"file": "docs/references.bib",
+"line": 3853,
+"text": "% Article metadata from the PubMed API (PubMed is the source, with each record's DOI); web pages by address."
+},
+{
+"file": "docs/references.bib",
+"line": 5371,
+"text": "%% ---------------------------------------------------------------------------"
+},
+{
+"file": "docs/references.bib",
+"line": 5372,
+"text": "%% References of the two readout records, added 24 October 2026:"
+},
+{
+"file": "docs/references.bib",
+"line": 5373,
+"text": "%%   docs/records/2026-10/steady_state_readout_alternatives.md                     (20 October 2026)"
+},
+{
+"file": "docs/references.bib",
+"line": 5374,
+"text": "%%   docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md      (21 October 2026)"
+},
+{
+"file": "docs/references.bib",
+"line": 5375,
+"text": "%% Each note names its record and that record's own reference number. Entries the"
+},
+{
+"file": "docs/references.bib",
+"line": 5376,
+"text": "%% file already held are not repeated: flobak2015discovery and liu2019expression were"
+},
+{
+"file": "docs/references.bib",
+"line": 5377,
+"text": "%% already present under these keys, Kacser and Burns is ref32_kacser1973 and Heinrich"
+},
+{
+"file": "docs/references.bib",
+"line": 5378,
+"text": "%% and Rapoport is ref33_heinrich1974."
+},
+{
+"file": "docs/references.bib",
+"line": 5379,
+"text": "%% Four records carry no DOI; PubMed was asked for each on 24 October 2026 and returned"
+},
+{
+"file": "docs/references.bib",
+"line": 5380,
+"text": "%% none, so their locator is the PubMed record. Three are not PubMed records at all and"
+},
+{
+"file": "docs/references.bib",
+"line": 5381,
+"text": "%% their notes say where each field was read."
+},
+{
+"file": "docs/references.bib",
+"line": 5382,
+"text": "%% Model: the PubMed queries of 24 October 2026 and the two arXiv records and the"
+},
+{
+"file": "docs/references.bib",
+"line": 5383,
+"text": "%% Trefethen and Embree ISBN read the same day were read on claude-opus-5, not on"
+},
+{
+"file": "docs/references.bib",
+"line": 5384,
+"text": "%% Fable. Under CLAUDE.md \"Models\" (25 October 2026) that is research done on"
+},
+{
+"file": "docs/references.bib",
+"line": 5385,
+"text": "%% another model before the rule was recorded, so a Fable recheck was owed before"
+},
+{
+"file": "docs/references.bib",
+"line": 5386,
+"text": "%% they were relied on. RECHECKED ON FABLE, 6 NOVEMBER 2026, all 73 entries: every"
+},
+{
+"file": "docs/references.bib",
+"line": 5387,
+"text": "%% work exists and every locator identifies it, nothing was not found, and 66 of"
+},
+{
+"file": "docs/references.bib",
+"line": 5388,
+"text": "%% the 73 stand exactly as written. Each PubMed-indexed entry was checked field by"
+},
+{
+"file": "docs/references.bib",
+"line": 5389,
+"text": "%% field against PubMed and confirmed against Europe PMC (one query carrying all 66"
+},
+{
+"file": "docs/references.bib",
+"line": 5390,
+"text": "%% PMIDs); the three non-PubMed journal records against Crossref; the two arXiv"
+},
+{
+"file": "docs/references.bib",
+"line": 5391,
+"text": "%% records against arXiv and the NeurIPS proceedings; the two books against Open"
+},
+{
+"file": "docs/references.bib",
+"line": 5392,
+"text": "%% Library, NACSIS-CAT and Crossref; the label against DailyMed. Three corrections"
+},
+{
+"file": "docs/references.bib",
+"line": 5393,
+"text": "%% came out of it: bowden1997effect carried the wrong author list (twelve names for"
+},
+{
+"file": "docs/references.bib",
+"line": 5394,
+"text": "%% seven), sztainberg2015reversal had Xue, M. for Rigo, F., and the Trefethen and"
+},
+{
+"file": "docs/references.bib",
+"line": 5395,
+"text": "%% Embree note quoted the J. Fluid Mech. review's title with normalized punctuation."
+},
+{
+"file": "docs/references.bib",
+"line": 5396,
+"text": "%% Four locators the October pass could not get are now in: DOIs for"
+},
+{
+"file": "docs/references.bib",
+"line": 5397,
+"text": "%% pippig1995sequestration, vonzastrow1992ligand and porchet1988pharmacodynamic,"
+},
+{
+"file": "docs/references.bib",
+"line": 5398,
+"text": "%% found on Crossref and matched to each entry's own fields, and the ISBN of the Kokotovic et al. printing. Of the"
+},
+{
+"file": "docs/references.bib",
+"line": 5399,
+"text": "%% thirteen quoted fragments in the notes, twelve are verbatim in the source each"
+},
+{
+"file": "docs/references.bib",
+"line": 5400,
+"text": "%% names and the thirteenth is the Trefethen review title above. No entry in this"
+},
+{
+"file": "docs/references.bib",
+"line": 5401,
+"text": "%% block is a preprint: the two arXiv-numbered records are NeurIPS conference"
+},
+{
+"file": "docs/references.bib",
+"line": 5402,
+"text": "%% papers, which decision 9.101 counts as peer reviewed. One trap recorded for the"
+},
+{
+"file": "docs/references.bib",
+"line": 5403,
+"text": "%% next pass: Europe PMC returns DOI 10.1159/000350910 for liu1996hyponatremia's"
+},
+{
+"file": "docs/references.bib",
+"line": 5404,
+"text": "%% PMID 8804257, and that DOI belongs to another paper, so this entry stays without"
+},
+{
+"file": "docs/references.bib",
+"line": 5405,
+"text": "%% one. The deduplication against this file, the register entry and the generated"
+},
+{
+"file": "docs/references.bib",
+"line": 5406,
+"text": "%% pages are engineering, which that rule allows on any model."
+},
+{
+"file": "docs/references.bib",
+"line": 5407,
+"text": "%% ---------------------------------------------------------------------------"
+},
+{
+"file": "docs/references.bib",
+"line": 5468,
+"text": "% ===== Receptor desensitisation, supersensitivity and trafficking ====="
+},
+{
+"file": "docs/references.bib",
+"line": 5545,
+"text": "% ===== Therapeutic onset, tolerance and withdrawal ====="
+},
+{
+"file": "docs/references.bib",
+"line": 5656,
+"text": "% ===== Multistability, oscillation and non-normal amplification ====="
+},
+{
+"file": "docs/references.bib",
+"line": 5753,
+"text": "% ===== Developmental reversibility ====="
+},
+{
+"file": "docs/references.bib",
+"line": 5779,
+"text": "% ===== Pharmacokinetics and pharmacodynamics ====="
+},
+{
+"file": "docs/references.bib",
+"line": 5840,
+"text": "% ===== Adverse-event onset times ====="
+},
+{
+"file": "docs/references.bib",
+"line": 5898,
+"text": "% ===== Relaxation rates: transmitters, metabolites, transcripts, proteins, lipids ====="
+},
+{
+"file": "docs/references.bib",
+"line": 6006,
+"text": "% ===== Metabolic control analysis and timescale separation ====="
+},
+{
+"file": "docs/references.bib",
+"line": 6057,
+"text": "% ===== Frequency response and signal filtering ====="
+},
+{
+"file": "docs/references.bib",
+"line": 6095,
+"text": "% ===== Walk sums, Boolean dynamics and constraint-based dynamics ====="
+},
+{
+"file": "docs/references.bib",
+"line": 6168,
+"text": "% ===== Also consulted in docs/records/2026-10/steady_state_readout_alternatives.md, cited by path rather than number ====="
+},
+{
+"file": "docs/references.bib",
+"line": 6181,
+"text": "% ===== Added here, not in either report's PubMed pass ====="
+},
+{
+"file": "docs/references.bib",
+"line": 6182,
+"text": "% Report 1 flagged these three as gaps the owner should fill from arXiv."
+},
+{
+"file": "docs/references.bib",
+"line": 6183,
+"text": "% Bibliographic details were confirmed by web lookup on 24 October 2026 for the two"
+},
+{
+"file": "docs/references.bib",
+"line": 6184,
+"text": "% arXiv records, and the Trefethen and Embree book was written from general"
+},
+{
+"file": "docs/references.bib",
+"line": 6185,
+"text": "% knowledge, the one entry here with nothing checked against a source that day."
+},
+{
+"file": "docs/references.bib",
+"line": 6186,
+"text": "% RECHECKED ON FABLE, 6 NOVEMBER 2026: the two arXiv records are confirmed on their"
+},
+{
+"file": "docs/references.bib",
+"line": 6187,
+"text": "% own arXiv abstract pages and on proceedings.neurips.cc, which also shows that each"
+},
+{
+"file": "docs/references.bib",
+"line": 6188,
+"text": "% is a NeurIPS conference paper and so peer reviewed, not a preprint; the Trefethen"
+},
+{
+"file": "docs/references.bib",
+"line": 6189,
+"text": "% and Embree book is confirmed against the Open Library edition record OL3424097M"
+},
+{
+"file": "docs/references.bib",
+"line": 6190,
+"text": "% and the J. Fluid Mech. review record (doi 10.1017/s0022112006008718), with its"
+},
+{
+"file": "docs/references.bib",
+"line": 6191,
+"text": "% note's quotation corrected to the review's own wording, so no entry here now rests"
+},
+{
+"file": "docs/references.bib",
+"line": 6192,
+"text": "% on general knowledge."
+},
+{
+"file": "docs/references.bib",
+"line": 6340,
+"text": "% Entries for the nine publisher PDFs the owner supplied on 26 October 2026, read in full by the Fable pass of"
+},
+{
+"file": "docs/references.bib",
+"line": 6341,
+"text": "% that day. The files are pinned in data/raw/supplied_papers/, which is gitignored; they are not redistributed."
+},
+{
+"file": "docs/references.bib",
+"line": 6342,
+"text": "% Each note says what the entry is cited for and what was quoted, and names the licence as read on the file's own"
+},
+{
+"file": "docs/references.bib",
+"line": 6343,
+"text": "% page or as unverified (docs/label_source_review.md section 37)."
+},
+{
+"file": "docs/references.bib",
+"line": 6344,
+"text": "% No key collides with an existing key in docs/references.bib (checked 26 October 2026; kuhn1955hungarian,"
+},
+{
+"file": "docs/references.bib",
+"line": 6345,
+"text": "% kuhn2013systematic and hill2016inferring are unrelated)."
+},
+{
+"file": "docs/references.bib",
+"line": 6736,
+"text": "% Bibliography entries for the assay-comparability research pass of 26 October 2026"
+},
+{
+"file": "docs/references.bib",
+"line": 6737,
+"text": "% (/tmp/.../scratchpad/kpuu_assay_comparability_fable.md), prepared on Fable 5.1 on 27 October 2026"
+},
+{
+"file": "docs/references.bib",
+"line": 6738,
+"text": "% for appending to docs/references.bib. 23 entries; four sources of that pass were already in the file"
+},
+{
+"file": "docs/references.bib",
+"line": 6739,
+"text": "% and are NOT repeated here: friden2009structure, loryan2022kpuu, sato2021translational, zou2025formula."
+},
+{
+"file": "docs/references.bib",
+"line": 6740,
+"text": "%"
+},
+{
+"file": "docs/references.bib",
+"line": 6741,
+"text": "% Every author list, journal, year, volume, issue and page range below was read from the PubMed record"
+},
+{
+"file": "docs/references.bib",
+"line": 6742,
+"text": "% (PubMed MCP get_article_metadata) and confirmed against the Europe PMC record"
+},
+{
+"file": "docs/references.bib",
+"line": 6743,
+"text": "% (ebi.ac.uk/europepmc/webservices/rest/search, read with experiments/read_public_page.py on 27 October 2026)."
+},
+{
+"file": "docs/references.bib",
+"line": 6744,
+"text": "% Where the two disagreed on the year, the journal-issue year of the Europe PMC record is used and the"
+},
+{
+"file": "docs/references.bib",
+"line": 6745,
+"text": "% discrepancy is stated in the note. No field is completed from inference: a field the records did not"
+},
+{
+"file": "docs/references.bib",
+"line": 6746,
+"text": "% supply is absent."
+},
+{
+"file": "docs/references.bib",
+"line": 7113,
+"text": "% Two entries for the HRH2 transducer question of docs/open_decisions.md 9.79, added 27 October 2026 on Fable 5.1"
+},
+{
+"file": "docs/references.bib",
+"line": 7114,
+"text": "% to docs/references.bib rather than to Zotero (the owner, 27 October 2026: \"just add papers to the repository's"
+},
+{
+"file": "docs/references.bib",
+"line": 7115,
+"text": "% references.bib file instead of zotero from now on\"). Every author list, journal, year, volume, issue, page range"
+},
+{
+"file": "docs/references.bib",
+"line": 7116,
+"text": "% and DOI below was read from the PubMed record (PubMed MCP get_article_metadata, 27 October 2026) and confirmed"
+},
+{
+"file": "docs/references.bib",
+"line": 7117,
+"text": "% against the Europe PMC record (ebi.ac.uk/europepmc/webservices/rest/search, read with"
+},
+{
+"file": "docs/references.bib",
+"line": 7118,
+"text": "% experiments/read_public_page.py on 27 October 2026); the two records agree on every field for both papers."
+},
+{
+"file": "docs/references.bib",
+"line": 7119,
+"text": "% Both are typed \"Journal Article\" by both records; neither is a preprint."
+},
+{
+"file": "docs/references.bib",
+"line": 7222,
+"text": "% Bibliography entries for the VAMP1 share and Human-GEM gene-rule review of 20 to 25 October 2026 (decision 9.68)"
+},
+{
+"file": "docs/references.bib",
+"line": 7223,
+"text": "% and the ambient RNA check of 24 October 2026, added 27 October 2026 under the owner's rule that sources are"
+},
+{
+"file": "docs/references.bib",
+"line": 7224,
+"text": "% recorded in the repository. The passes of 20 and 24 October ran on Opus 5.5; on 25 October 2026 a Fable 5.1 pass"
+},
+{
+"file": "docs/references.bib",
+"line": 7225,
+"text": "% re-read every entry below except lee2015cytoplasmic through the PubMed connector (PMC full text where it exists,"
+},
+{
+"file": "docs/references.bib",
+"line": 7226,
+"text": "% otherwise the PubMed record) and found each quoted claim to hold. Quotes are copied from that Fable pass."
+},
+{
+"file": "docs/references.bib",
+"line": 7227,
+"text": "% lee2015cytoplasmic was rechecked on Fable on 7 November 2026; its note says what that found."
+},
+{
+"file": "docs/references.bib",
+"line": 7228,
+"text": "% Bibliographic fields are from the PubMed records (get_article_metadata). Author lists longer than ten are"
+},
+{
+"file": "docs/references.bib",
+"line": 7229,
+"text": "% shortened to the first author and \"others\"."
+},
+{
+"file": "docs/references.bib",
+"line": 7413,
+"text": "% Four entries for the papers that docs/open_decisions.md 9.79 cites in its text without a bibliography entry, added"
+},
+{
+"file": "docs/references.bib",
+"line": 7414,
+"text": "% 27 October 2026 on Fable 5.1 to docs/references.bib rather than to Zotero (the owner, 27 October 2026: \"add the"
+},
+{
+"file": "docs/references.bib",
+"line": 7415,
+"text": "% others too please and mark them as needing sourced by me if you can't access them\"). Every author list, journal,"
+},
+{
+"file": "docs/references.bib",
+"line": 7416,
+"text": "% year, volume, issue, page range and DOI below was read from the PubMed record (PubMed MCP get_article_metadata,"
+},
+{
+"file": "docs/references.bib",
+"line": 7417,
+"text": "% 27 October 2026) and confirmed against the Europe PMC record (ebi.ac.uk/europepmc/webservices/rest/search, read"
+},
+{
+"file": "docs/references.bib",
+"line": 7418,
+"text": "% with experiments/read_public_page.py on 27 October 2026). The records agree on every author (count and order),"
+},
+{
+"file": "docs/references.bib",
+"line": 7419,
+"text": "% year, volume, issue and page range for all four; Europe PMC writes two page ranges in full where PubMed abbreviates"
+},
+{
+"file": "docs/references.bib",
+"line": 7420,
+"text": "% them, and it writes the Wang DOI in lower case, which is the same identifier. Two papers carry a DOI in Europe PMC"
+},
+{
+"file": "docs/references.bib",
+"line": 7421,
+"text": "% and none in PubMed (Mitsuhashi 1989, Zhu 1994); each note says so. All four are typed \"Journal Article\" by both"
+},
+{
+"file": "docs/references.bib",
+"line": 7422,
+"text": "% records; none is a preprint. None is in PMC or Europe PMC (inPMC N, inEPMC N for all four), and every publisher"
+},
+{
+"file": "docs/references.bib",
+"line": 7423,
+"text": "% route tried with experiments/read_public_page.py on 27 October 2026 was refused (an HTTP 403 or a robots"
+},
+{
+"file": "docs/references.bib",
+"line": 7424,
+"text": "% disallow), so ONLY THE ABSTRACT IS HELD for each and the FULL TEXT NEEDS SOURCING BY THE OWNER."
+},
+{
+"file": "docs/references.bib",
+"line": 8048,
+"text": "% Bibliography entries for the PubMed re-read of the seven \"Consensus only\" sources of"
+},
+{
+"file": "docs/references.bib",
+"line": 8049,
+"text": "% docs/records/2026-10/relation_timescale_ordering_2026-10-26.md, prepared on Fable 5.1 on 6 November 2026."
+},
+{
+"file": "docs/references.bib",
+"line": 8050,
+"text": "% Every author list, journal, year, volume, issue and page range was read from the PubMed record"
+},
+{
+"file": "docs/references.bib",
+"line": 8051,
+"text": "% (PubMed MCP get_article_metadata) and confirmed against the Europe PMC record"
+},
+{
+"file": "docs/references.bib",
+"line": 8052,
+"text": "% (ebi.ac.uk/europepmc/webservices/rest/search, read with experiments/read_public_page.py on 6 November 2026)."
+},
+{
+"file": "docs/references.bib",
+"line": 8053,
+"text": "% No field is completed from inference: a field the records did not supply is absent."
+},
+{
+"file": "docs/references.bib",
+"line": 8377,
+"text": "% Bibliography entries for the Fable recheck of item 5 of docs/exploration_queue.md (\"Occupancy as the drug seed"
+},
+{
+"file": "docs/references.bib",
+"line": 8378,
+"text": "% magnitude\"), prepared on Fable 5.1 on 7 November 2026. Three entries; the item's fourth source, Kapur et al. 2000,"
+},
+{
+"file": "docs/references.bib",
+"line": 8379,
+"text": "% is already in this file as kapur2000relationship and is NOT repeated here."
+},
+{
+"file": "docs/references.bib",
+"line": 8380,
+"text": "%"
+},
+{
+"file": "docs/references.bib",
+"line": 8381,
+"text": "% Every author list, journal, year, volume, issue and page range below was read from the PubMed record"
+},
+{
+"file": "docs/references.bib",
+"line": 8382,
+"text": "% (PubMed MCP get_article_metadata) and confirmed against the Europe PMC record"
+},
+{
+"file": "docs/references.bib",
+"line": 8383,
+"text": "% (ebi.ac.uk/europepmc/webservices/rest/search, read with experiments/read_public_page.py on 7 November 2026)."
+},
+{
+"file": "docs/references.bib",
+"line": 8384,
+"text": "% The two records agreed on every field. No field is completed from inference: a field the records did not supply"
+},
+{
+"file": "docs/references.bib",
+"line": 8385,
+"text": "% is absent."
+},
+{
+"file": "docs/references.bib",
+"line": 8426,
+"text": "% Bibliography entries for the Krebs-cycle / oxidative-burden literature pass of 7 November 2026"
+},
+{
+"file": "docs/references.bib",
+"line": 8427,
+"text": "% (item 9 of docs/exploration_queue.md), prepared on Fable 5.1 for appending to docs/references.bib."
+},
+{
+"file": "docs/references.bib",
+"line": 8428,
+"text": "% 24 entries; none of them was already in the file."
+},
+{
+"file": "docs/references.bib",
+"line": 8429,
+"text": "%"
+},
+{
+"file": "docs/references.bib",
+"line": 8430,
+"text": "% Every author list, journal, year, volume, issue and page range below was read from the PubMed record"
+},
+{
+"file": "docs/references.bib",
+"line": 8431,
+"text": "% (PubMed MCP get_article_metadata) and confirmed against the Europe PMC core record"
+},
+{
+"file": "docs/references.bib",
+"line": 8432,
+"text": "% (ebi.ac.uk/europepmc/webservices/rest/search, read with experiments/read_public_page.py on 7 November 2026)."
+},
+{
+"file": "docs/references.bib",
+"line": 8433,
+"text": "% Four entries carry a year discrepancy between PubMed's electronic publication date and Europe PMC's"
+},
+{
+"file": "docs/references.bib",
+"line": 8434,
+"text": "% journal-issue year; in each the journal-issue year is used and the discrepancy is stated in the note."
+},
+{
+"file": "docs/references.bib",
+"line": 8435,
+"text": "% One entry (zhang1990oxidativeinactivation) has no DOI in PubMed; its DOI is from Europe PMC."
+},
+{
+"file": "docs/references.bib",
+"line": 8436,
+"text": "% Every entry holds the ABSTRACT ONLY unless its note says otherwise."
+},
+{
+"file": "docs/references.bib",
+"line": 8750,
+"text": "% Sixteen entries for docs/exploration_queue.md item 7, the endosomal Na+/H+ exchangers, added 7 November 2026 on"
+},
+{
+"file": "docs/references.bib",
+"line": 8751,
+"text": "% Fable 5.1. Every author list, journal, year, volume, issue, page range and DOI was read from the PubMed record and"
+},
+{
+"file": "docs/references.bib",
+"line": 8752,
+"text": "% confirmed against Europe PMC (resultType=core); the three year corrections Europe PMC made are named in the notes."
+},
+{
+"file": "docs/references.bib",
+"line": 8753,
+"text": "% All sixteen are peer-reviewed journal articles, so decision 9.101 raises no flag and no follow-up note falls due."
+},
+{
+"file": "docs/references.bib",
+"line": 8997,
+"text": "% Bibliography entries for the shunting-inhibition pass of item 10, 7 November 2026, prepared on Fable 5.1."
+},
+{
+"file": "docs/references.bib",
+"line": 8998,
+"text": "% Every field read from the PubMed record and confirmed against the Europe PMC core record on 7 November 2026."
+},
+{
+"file": "docs/references.bib",
+"line": 8999,
+"text": "% Page ranges are Europe PMC's unabbreviated form. Where PubMed's electronic-publication year and Europe PMC's"
+},
+{
+"file": "docs/references.bib",
+"line": 9000,
+"text": "% journal-issue year disagree, the journal-issue year is used and the discrepancy is stated in the note."
+},
+{
+"file": "docs/references.bib",
+"line": 9298,
+"text": "% **31 entries. Keys checked against all 705 keys in `docs/references.bib`: none of these 31 papers is present**"
+},
+{
+"file": "docs/references.bib",
+"line": 9299,
+"text": "% (checked both by key and by PMID \u2014 no `pmid` field in `docs/references.bib` matches any of the 31). Every author"
+},
+{
+"file": "docs/references.bib",
+"line": 9300,
+"text": "% list, journal, year, volume, issue and page range was read from the PubMed record (PubMed MCP"
+},
+{
+"file": "docs/references.bib",
+"line": 9301,
+"text": "% `get_article_metadata`, 7 November 2026) and confirmed against the Europe PMC record"
+},
+{
+"file": "docs/references.bib",
+"line": 9302,
+"text": "% (`ebi.ac.uk/europepmc/webservices/rest/search`, read with `experiments/read_public_page.py` the same day). The"
+},
+{
+"file": "docs/references.bib",
+"line": 9303,
+"text": "% check found **no discrepancies** between the two for any of the 31. Following the convention of commit `8ad304c`:"
+},
+{
+"file": "docs/references.bib",
+"line": 9304,
+"text": "% no field is completed from inference, a field the records did not supply is absent, and each `note` states what"
+},
+{
+"file": "docs/references.bib",
+"line": 9305,
+"text": "% is held (abstract only, or full text and where it was read)."
+},
+{
+"file": "docs/references.bib",
+"line": 9306,
+"text": "% "
+},
+{
+"file": "docs/references.bib",
+"line": 9307,
+"text": "% Three of the PubMed publication years disagree with the journal-issue year, as `8ad304c` warned they can; per"
+},
+{
+"file": "docs/references.bib",
+"line": 9308,
+"text": "% that commit's rule the **journal-issue year of the Europe PMC record is used and the discrepancy is stated in the"
+},
+{
+"file": "docs/references.bib",
+"line": 9309,
+"text": "% note**: Katayama et al. (PubMed 2003-12-14, journal issue 2004), Hsueh et al. (PubMed 2012-11-28, journal issue"
+},
+{
+"file": "docs/references.bib",
+"line": 9310,
+"text": "% 2013), Luo et al. (PubMed 2008-12-21, journal issue 2009), Laulajainen et al. (PubMed 2007-12-10, journal issue"
+},
+{
+"file": "docs/references.bib",
+"line": 9311,
+"text": "% 2008), Chen et al. 1999 (PubMed 1999-02, journal issue 1999 \u2014 no disagreement), Goto et al. (PubMed 2002-01,"
+},
+{
+"file": "docs/references.bib",
+"line": 9312,
+"text": "% journal issue 2002 \u2014 no disagreement), Feng et al. (PubMed 2013-02-27, journal issue 2013 \u2014 no disagreement),"
+},
+{
+"file": "docs/references.bib",
+"line": 9313,
+"text": "% Wijnker et al. (PubMed 2014-02-28, journal issue 2014 \u2014 no disagreement)."
+},
+{
+"file": "docs/references.bib",
+"line": 9757,
+"text": "% CollecTRI disputed-sign recuration, second sample of 7 November 2026 (exploration item 2); read on Fable 5.1."
+},
+{
+"file": "docs/references.bib",
+"line": 9758,
+"text": "% Every field from the PubMed record, confirmed against Europe PMC. 108 entries."
+},
+{
+"file": "docs/references.bib",
+"line": 9759,
+"text": "% Bibliography entries for batch 1 of the reading pass of 7 November 2026 on the disputed CollecTRI regulation signs"
+},
+{
+"file": "docs/references.bib",
+"line": 9760,
+"text": "% (item 2 of docs/exploration_queue.md), prepared on Fable 5.1 for appending to docs/references.bib."
+},
+{
+"file": "docs/references.bib",
+"line": 9761,
+"text": "% 13 entries: every paper whose quote decides a verdict or that a release cites behind the opposite of what it reports."
+},
+{
+"file": "docs/references.bib",
+"line": 9762,
+"text": "% None of the 13 keys or PMIDs was in docs/references.bib on 7 November 2026 (checked with grep)."
+},
+{
+"file": "docs/references.bib",
+"line": 9763,
+"text": "%"
+},
+{
+"file": "docs/references.bib",
+"line": 9764,
+"text": "% Every author list, title, journal, year, volume, issue and page range was read from the PubMed record (PubMed MCP"
+},
+{
+"file": "docs/references.bib",
+"line": 9765,
+"text": "% get_article_metadata) and confirmed against the Europe PMC record (ebi.ac.uk/europepmc/webservices/rest/search, read"
+},
+{
+"file": "docs/references.bib",
+"line": 9766,
+"text": "% with experiments/read_public_page.py on 7 November 2026). Page ranges are the Europe PMC full form where PubMed"
+},
+{
+"file": "docs/references.bib",
+"line": 9767,
+"text": "% abbreviates them (3080-5 is 3080--3085). Where the two records disagree on the year (one case, amin2011nhe2) the"
+},
+{
+"file": "docs/references.bib",
+"line": 9768,
+"text": "% journal-issue year of the Europe PMC record is used and the discrepancy is stated in the note. No field is completed"
+},
+{
+"file": "docs/references.bib",
+"line": 9769,
+"text": "% from inference: a field the records did not supply is absent."
+},
+{
+"file": "docs/references.bib",
+"line": 9940,
+"text": "% Bibliography entries for batch 2 of the CollecTRI disputed-sign recuration (item 2 of docs/exploration_queue.md),"
+},
+{
+"file": "docs/references.bib",
+"line": 9941,
+"text": "% prepared on Fable 5.1 on 7 November 2026 for appending to docs/references.bib. 15 entries: the papers whose"
+},
+{
+"file": "docs/references.bib",
+"line": 9942,
+"text": "% quote decides a verdict, or that a release cites behind the opposite of what their abstract reports. None of"
+},
+{
+"file": "docs/references.bib",
+"line": 9943,
+"text": "% these keys existed in docs/references.bib on 7 November 2026 (checked with grep -n \"^@.*{<key>,\")."
+},
+{
+"file": "docs/references.bib",
+"line": 9944,
+"text": "%"
+},
+{
+"file": "docs/references.bib",
+"line": 9945,
+"text": "% Every author list, title, journal, year, volume, issue and page range was read from the PubMed record (PubMed MCP"
+},
+{
+"file": "docs/references.bib",
+"line": 9946,
+"text": "% get_article_metadata) and confirmed against the Europe PMC record (www.ebi.ac.uk/europepmc/webservices/rest/search,"
+},
+{
+"file": "docs/references.bib",
+"line": 9947,
+"text": "% read with experiments/read_public_page.py on 7 November 2026. Only the abstract is held for every entry. Where the two records disagree on the year, the"
+},
+{
+"file": "docs/references.bib",
+"line": 9948,
+"text": "% journal-issue year of the Europe PMC record is used and the discrepancy is stated in the note (one case,"
+},
+{
+"file": "docs/references.bib",
+"line": 9949,
+"text": "% mitchell2010ap2). A field the records do not give is absent."
+},
+{
+"file": "docs/references.bib",
+"line": 10146,
+"text": "% Bibliography entries for batch 3 of the CollecTRI sign recuration (item 2 of docs/exploration_queue.md),"
+},
+{
+"file": "docs/references.bib",
+"line": 10147,
+"text": "% prepared on Fable 5.1 on 7 November 2026 for appending to docs/references.bib. 12 entries. None of the keys"
+},
+{
+"file": "docs/references.bib",
+"line": 10148,
+"text": "% existed in docs/references.bib on 7 November 2026 (grep -n \"^@.*{<key>,\" over its 694 entries)."
+},
+{
+"file": "docs/references.bib",
+"line": 10149,
+"text": "%"
+},
+{
+"file": "docs/references.bib",
+"line": 10150,
+"text": "% Every author list, title, journal, year, volume, issue and page range was read from the PubMed record (PubMed MCP"
+},
+{
+"file": "docs/references.bib",
+"line": 10151,
+"text": "% get_article_metadata, 7 November 2026) and confirmed against the Europe PMC record"
+},
+{
+"file": "docs/references.bib",
+"line": 10152,
+"text": "% (www.ebi.ac.uk/europepmc/webservices/rest/search, read with experiments/read_public_page.py on 7 November 2026; the"
+},
+{
+"file": "docs/references.bib",
+"line": 10153,
+"text": "% read 7 November 2026). Where the two disagree on the year, the journal-issue year of"
+},
+{
+"file": "docs/references.bib",
+"line": 10154,
+"text": "% the Europe PMC record is used and the discrepancy is stated in the note. A field the records do not give is absent."
+},
+{
+"file": "docs/references.bib",
+"line": 10155,
+"text": "% Only the abstract of each paper is held."
+},
+{
+"file": "docs/references.bib",
+"line": 10313,
+"text": "% Bibliography entries for batch 4 of the CollecTRI sign recuration (item 2 of docs/exploration_queue.md), prepared on"
+},
+{
+"file": "docs/references.bib",
+"line": 10314,
+"text": "% Fable 5.1 on 7 November 2026 for appending to docs/references.bib. 21 entries: every paper whose quote decides a"
+},
+{
+"file": "docs/references.bib",
+"line": 10315,
+"text": "% verdict in batch_4_verdicts.csv, or that a release cites behind the opposite of what its abstract reports. None of"
+},
+{
+"file": "docs/references.bib",
+"line": 10316,
+"text": "% the keys exists in docs/references.bib (checked with grep on 7 November 2026)."
+},
+{
+"file": "docs/references.bib",
+"line": 10317,
+"text": "%"
+},
+{
+"file": "docs/references.bib",
+"line": 10318,
+"text": "% Every author list, title, journal, year, volume, issue and page range was read from the PubMed record (PubMed MCP"
+},
+{
+"file": "docs/references.bib",
+"line": 10319,
+"text": "% get_article_metadata, 7 November 2026) and confirmed against the Europe PMC record"
+},
+{
+"file": "docs/references.bib",
+"line": 10320,
+"text": "% (www.ebi.ac.uk/europepmc/webservices/rest/search, read with experiments/read_public_page.py on 7 November 2026,"
+},
+{
+"file": "docs/references.bib",
+"line": 10321,
+"text": "%. Where the two disagreed on the year, the journal-issue year of the"
+},
+{
+"file": "docs/references.bib",
+"line": 10322,
+"text": "% Europe PMC record is used and the discrepancy is stated in the note. Europe PMC lists \"Kim, Soojin\" twice in the"
+},
+{
+"file": "docs/references.bib",
+"line": 10323,
+"text": "% author lists of kim2019peg10 and akamatsu2015placental; PubMed lists the author once, and once is used. A field the"
+},
+{
+"file": "docs/references.bib",
+"line": 10324,
+"text": "% records did not supply is absent (Cancer Research 2003 and Annals of Clinical and Laboratory Science records carry"
+},
+{
+"file": "docs/references.bib",
+"line": 10325,
+"text": "% no DOI; two journals carry no issue number). Only the abstract is held for every entry."
+},
+{
+"file": "docs/references.bib",
+"line": 10598,
+"text": "% Bibliography entries for batch 5 of the reading pass of 7 November 2026 on the disputed CollecTRI regulation signs"
+},
+{
+"file": "docs/references.bib",
+"line": 10599,
+"text": "% (item 2 of docs/exploration_queue.md), prepared on Fable 5.1 for appending to docs/references.bib."
+},
+{
+"file": "docs/references.bib",
+"line": 10600,
+"text": "% 28 entries: every paper whose quote decides a verdict or that a release cites behind the opposite of what it reports."
+},
+{
+"file": "docs/references.bib",
+"line": 10601,
+"text": "% None of the 28 keys or PMIDs was in docs/references.bib on 7 November 2026 (checked with grep)."
+},
+{
+"file": "docs/references.bib",
+"line": 10602,
+"text": "%"
+},
+{
+"file": "docs/references.bib",
+"line": 10603,
+"text": "% Every author list, title, journal, year, volume, issue and page range was read from the PubMed record (PubMed MCP"
+},
+{
+"file": "docs/references.bib",
+"line": 10604,
+"text": "% get_article_metadata) and confirmed against the Europe PMC record (ebi.ac.uk/europepmc/webservices/rest/search, read"
+},
+{
+"file": "docs/references.bib",
+"line": 10605,
+"text": "% with experiments/read_public_page.py on 7 November 2026). Page ranges are the Europe PMC full form where PubMed"
+},
+{
+"file": "docs/references.bib",
+"line": 10606,
+"text": "% abbreviates them (46406-14 is 46406--46414). Where the two records disagree on the year (two cases, haussler2021vitamin"
+},
+{
+"file": "docs/references.bib",
+"line": 10607,
+"text": "% and kiela2003transcriptional) the journal-issue year of the Europe PMC record is used and the discrepancy is stated in"
+},
+{
+"file": "docs/references.bib",
+"line": 10608,
+"text": "% the note. Two titles (kuang2019snp) and one DOI (yang1998sp1) come from the Europe PMC record alone, each said so in its"
+},
+{
+"file": "docs/references.bib",
+"line": 10609,
+"text": "% note. No field is completed from inference: a field the records did not supply is absent."
+},
+{
+"file": "docs/references.bib",
+"line": 10974,
+"text": "% Batch 6 of the CollecTRI disputed-sign recuration (item 2 of docs/exploration_queue.md), prepared on"
+},
+{
+"file": "docs/references.bib",
+"line": 10975,
+"text": "% Fable 5.1 on 7 November 2026. 19 entries: every paper whose quote decides a verdict in"
+},
+{
+"file": "docs/references.bib",
+"line": 10976,
+"text": "% batch_6_verdicts.csv or that a release cites behind the opposite of what it reports."
+},
+{
+"file": "docs/references.bib",
+"line": 10977,
+"text": "% Every field was read from the PubMed record (PubMed MCP get_article_metadata) and confirmed against"
+},
+{
+"file": "docs/references.bib",
+"line": 10978,
+"text": "% the Europe PMC core record (ebi.ac.uk/europepmc/webservices/rest/search, read with"
+},
+{
+"file": "docs/references.bib",
+"line": 10979,
+"text": "% experiments/read_public_page.py on 7 November 2026). Page ranges are the Europe PMC expanded form."
+},
+{
+"file": "docs/references.bib",
+"line": 10980,
+"text": "% Where the two records disagreed on the year, the Europe PMC journal-issue year is used and the"
+},
+{
+"file": "docs/references.bib",
+"line": 10981,
+"text": "% discrepancy is stated in the note. No field is completed by inference: a field the records do not"
+},
+{
+"file": "docs/references.bib",
+"line": 10982,
+"text": "% give is absent. Quotations are ASCII, so Greek letters in an abstract are spelled out, which the"
+},
+{
+"file": "docs/references.bib",
+"line": 10983,
+"text": "% note says wherever it was done. None of these keys is in docs/references.bib (checked 7 November 2026;"
+},
+{
+"file": "docs/references.bib",
+"line": 10984,
+"text": "% the only near miss is cheng2006alpha5, a different paper)."
+},
+{
+"file": "docs/references.bib",
+"line": 13067,
+"text": "% One entry built on Fable on 28 November 2026 for docs/exploration_queue.md item 8 (the licence and bibliography"
+},
+{
+"file": "docs/references.bib",
+"line": 13068,
+"text": "% pass recorded in docs/label_source_review.md section 47). Every field read from the PubMed record and confirmed"
+},
+{
+"file": "docs/references.bib",
+"line": 13069,
+"text": "% against the Europe PMC record; docs/references.bib held no entry for its DOI or PMID."
+},
+{
+"file": "docs/references.bib",
+"line": 13085,
+"text": "% Sources of the dated addition of 28 November 2026 to docs/drafts/held_out_draw_methods_2026-11-28.md, read on Fable"
+},
+{
+"file": "docs/references.bib",
+"line": 13086,
+"text": "% by the passes draw_literature_a, b and c and merged by the pass draw_literature_synthesis (62 entries, from"
+},
+{
+"file": "docs/references.bib",
+"line": 13087,
+"text": "% data/raw/public_pages/fable_2026-11-28/draw_literature_synthesis/bib_entries.bib). Keys already above are not"
+},
+{
+"file": "docs/references.bib",
+"line": 13088,
+"text": "% repeated. Corrected on commit after the independent quote check of that day: four pmcid fields restored, Abadie"
+},
+{
+"file": "docs/references.bib",
+"line": 13089,
+"text": "% et al. dated 2022 (key abadie2022clustering), the Saeb et al. quotation placed in the Introduction; and Cawley and"
+},
+{
+"file": "docs/references.bib",
+"line": 13090,
+"text": "% Talbot given the url its note names, since it had no locator."
+},
+{
+"file": "docs/references.bib",
+"line": 14540,
+"text": "% Sources of the independent Fable checks of 28 November 2026 of the item 37 passes of 27 November 2026 (37a, 37c,"
+},
+{
+"file": "docs/references.bib",
+"line": 14541,
+"text": "% 37d, 37e, 37g, 37j, 37k) and of the item 37n pass (continued on 28 November 2026), recorded in"
+},
+{
+"file": "docs/references.bib",
+"line": 14542,
+"text": "% docs/records/2026-11/item37*_2026-11-28.md and merged from the bib_entries.bib of each folder under"
+},
+{
+"file": "docs/references.bib",
+"line": 14543,
+"text": "% data/raw/public_pages/fable_passes_2026-11-27/. No key, DOI or PMID of these entries was already in this file; the"
+},
+{
+"file": "docs/references.bib",
+"line": 14544,
+"text": "% entries the checks reuse are above (alexander2023conciseguideionchannels, egan2004contribution, launay2002trpm4,"
+},
+{
+"file": "docs/references.bib",
+"line": 14545,
+"text": "% traynelis2010glutamate, jahr1990voltage, mayer1987permeation, caravaggio2019endogenousdopamine, man2019unbound,"
+},
+{
+"file": "docs/references.bib",
+"line": 14546,
+"text": "% siletti2023transcriptomic) and are not changed. burnashev1995fractional (37a, 37c, 37d) and garaschuk1996fractional"
+},
+{
+"file": "docs/references.bib",
+"line": 14547,
+"text": "% (37c, 37d) are each one entry with every item's use. Corrected on commit after the independent quote checks: the"
+},
+{
+"file": "docs/references.bib",
+"line": 14548,
+"text": "% notes of tien2013identification (a failed request, not \"no XML\"; the published erratum), roberts1986correlation"
+},
+{
+"file": "docs/references.bib",
+"line": 14549,
+"text": "% (Calvier et al. 2018 cites it for 0.17), wlodarczyk2013gaba and serrano1999state (the copy that holds the abstract"
+},
+{
+"file": "docs/references.bib",
+"line": 14550,
+"text": "% sentence), the typography of four quotations, two quotations cut short (williams1998widespread,"
+},
+{
+"file": "docs/references.bib",
+"line": 14551,
+"text": "% gaspar1989catecholamine) completed, and the year of mortensen2012gaba, 2011 as PubMed and Europe PMC date the issue;"
+},
+{
+"file": "docs/references.bib",
+"line": 14552,
+"text": "% the note of kuner1996multiple gains the figure legend the quote check of 37d points to. The three entries with no"
+},
+{
+"file": "docs/references.bib",
+"line": 14553,
+"text": "% DOI (altmayer1995propofol, naritomi2001prediction, zimmer2003mppfdepletion) carry their PubMed address as the"
+},
+{
+"file": "docs/references.bib",
+"line": 14554,
+"text": "% locator, as the earlier DOI-less entries of this file do (added on commit)."
+},
+{
+"file": "docs/references.bib",
+"line": 16429,
+"text": "% Sources of docs/records/2026-11/decision_9_28_epar_reading_2026-11-28.md (decision 9.28: one EMA assessment document"
+},
+{
+"file": "docs/references.bib",
+"line": 16430,
+"text": "% for each of the 23 drugs of configs/ema_assessment_reports.csv), read on Fable on 27 and 28 November 2026 and taken"
+},
+{
+"file": "docs/references.bib",
+"line": 16431,
+"text": "% from data/raw/public_pages/fable_passes_2026-11-27/decision_9_28/bib_entries.bib: 7 papers, each field read, as the"
+},
+{
+"file": "docs/references.bib",
+"line": 16432,
+"text": "% pass states, from the PubMed record and confirmed against the saved Europe PMC record (no PubMed record is saved), and"
+},
+{
+"file": "docs/references.bib",
+"line": 16433,
+"text": "% 17 EMA documents in the @techreport form of ich2024m12. None of their keys, DOIs, PMIDs, PMCIDs, addresses or EMA"
+},
+{
+"file": "docs/references.bib",
+"line": 16434,
+"text": "% document numbers was in this file on 28 November 2026 (checked with grep). Corrected on commit after the independent"
+},
+{
+"file": "docs/references.bib",
+"line": 16435,
+"text": "% quote check of that day: the source's \u2265, \u223c and \u00b1 restored in the notes of gyertyan2011cariprazine, ema2017reagila,"
+},
+{
+"file": "docs/references.bib",
+"line": 16436,
+"text": "% girgis2016cariprazine and girgis2020brexpiprazole, and the saved full text's copyright line added to"
+},
+{
+"file": "docs/references.bib",
+"line": 16437,
+"text": "% girgis2016cariprazine. The six EMA documents read only for what they do not say (Dynastat for valdecoxib, Onsenal,"
+},
+{
+"file": "docs/references.bib",
+"line": 16438,
+"text": "% Diractin, Actos, Rebetol, Pedea) have no entry; their addresses, dates and hashes are rows of"
+},
+{
+"file": "docs/references.bib",
+"line": 16439,
+"text": "% docs/records/2026-11/decision_9_28_epar_readings_2026-11-28.csv."
+},
+{
+"file": "docs/references.bib",
+"line": 16701,
+"text": "% Sources of the three Fable passes of 28 November 2026 on the open points of the item 37a, 37d and 37k checks (the"
+},
+{
+"file": "docs/references.bib",
+"line": 16702,
+"text": "% erratum to Tien et al. 2013; Plutino et al. 2019 and the species of the Kuner and Schoepfer 1996 clones; the origin"
+},
+{
+"file": "docs/references.bib",
+"line": 16703,
+"text": "% of the dispersion number 0.17), recorded as dated additions to docs/records/2026-11/item37a_pass_check_2026-11-28.md,"
+},
+{
+"file": "docs/references.bib",
+"line": 16704,
+"text": "% item37d_pass_check_2026-11-28.md and item37k_pass_check_2026-11-28.md, and merged from the bib_entries.bib of each"
+},
+{
+"file": "docs/references.bib",
+"line": 16705,
+"text": "% pass's folder under data/raw/public_pages/fable_2026-11-28/. No key, DOI or PMID of them was in this file (grep, 28"
+},
+{
+"file": "docs/references.bib",
+"line": 16706,
+"text": "% November 2026). The note of tien2013identification above takes the erratum's reading. Corrections after each pass's"
+},
+{
+"file": "docs/references.bib",
+"line": 16707,
+"text": "% independent quote check are marked in the notes. Hollmann et al. 1993, which the 37d addition cites for NR1-1a, has"
+},
+{
+"file": "docs/references.bib",
+"line": 16708,
+"text": "% no entry: the pass built none."
+},
+{
+"file": "docs/references.bib",
+"line": 16837,
+"text": "% Sources of the Fable recheck of items 36 to 40 of docs/preregistration.md, 28 November 2026 (report, log and"
+},
+{
+"file": "docs/references.bib",
+"line": 16838,
+"text": "% pages under data/raw/public_pages/fable_2026-11-28/recheck_prereg_36_40/). No key, DOI or PMID of them was in"
+},
+{
+"file": "docs/references.bib",
+"line": 16839,
+"text": "% this file (grep, 28 November 2026); the other papers the recheck relied on already have keys here."
+},
+{
+"file": "docs/references.bib",
+"line": 16869,
+"text": "% Sources of the Fable recheck of line 254 of docs/research_summary.md (question Q1 of"
+},
+{
+"file": "docs/references.bib",
+"line": 16870,
+"text": "% docs/literature_appraisal_staging.md), 28 November 2026 (under"
+},
+{
+"file": "docs/references.bib",
+"line": 16871,
+"text": "% data/raw/public_pages/fable_2026-11-28/recheck_research_summary_q1/). No key, DOI or PMID of them was in this"
+},
+{
+"file": "docs/references.bib",
+"line": 16872,
+"text": "% file (grep, 28 November 2026). Corrected after the independent quote check of that day: the PubMed connector's"
+},
+{
+"file": "docs/references.bib",
+"line": 16873,
+"text": "% replies were not saved, so the notes say that the fields were confirmed on the saved Europe PMC records."
+},
+{
+"file": "docs/references.bib",
+"line": 16957,
+"text": "% The one new source of the Fable recheck of docs/membrane_potential_constants.md, 28 November 2026 (under"
+},
+{
+"file": "docs/references.bib",
+"line": 16958,
+"text": "% data/raw/public_pages/fable_2026-11-28/recheck_membrane_constants/); every other paper it relied on already has a"
+},
+{
+"file": "docs/references.bib",
+"line": 16959,
+"text": "% key here. Not in this file before (grep, 28 November 2026). The note names the saved Europe PMC record, the"
+},
+{
+"file": "docs/references.bib",
+"line": 16960,
+"text": "% PubMed record not having been saved (the quote check of that day)."
+},
+{
+"file": "docs/references.bib",
+"line": 16975,
+"text": "% Sources of the Fable pass on the study sheet's R0 and cyclase-table questions, 28 November 2026 (under"
+},
+{
+"file": "docs/references.bib",
+"line": 16976,
+"text": "% data/raw/public_pages/fable_2026-11-28/study_sheet_r0_cyclase/), recorded in the addition of that day to"
+},
+{
+"file": "docs/references.bib",
+"line": 16977,
+"text": "% docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md. The fields were read from the PubMed connector,"
+},
+{
+"file": "docs/references.bib",
+"line": 16978,
+"text": "% whose replies were not saved except the two full texts, and confirmed against the saved Europe PMC records"
+},
+{
+"file": "docs/references.bib",
+"line": 16979,
+"text": "% (pages/76338968e25948b8.txt; Kozasa: pages/8e2108649d1477af.txt). No key, DOI or PMID of them was in this file"
+},
+{
+"file": "docs/references.bib",
+"line": 16980,
+"text": "% (grep, 28 November 2026; PMID 8389756 appears only inside the dessauer2017iuphar note). Corrected after the"
+},
+{
+"file": "docs/references.bib",
+"line": 16981,
+"text": "% independent quote check of that day: the Sadana page gives a NIHMSID and does not say \"author manuscript\", and"
+},
+{
+"file": "docs/references.bib",
+"line": 16982,
+"text": "% the unsaved replies are named. The settling pass and the AEMPS pass of the same day added no entries."
+},
+{
+"file": "docs/references.bib",
+"line": 17180,
+"text": "% Sources of the Fable pass q1_queue, 28 November 2026 (under data/raw/public_pages/fable_2026-11-28/q1_queue/),"
+},
+{
+"file": "docs/references.bib",
+"line": 17181,
+"text": "% which read the queue of Q1 in docs/literature_appraisal_staging.md. Fields from the PubMed record (only the fields"
+},
+{
+"file": "docs/references.bib",
+"line": 17182,
+"text": "% used were re-typed from the connector's reply, pages/pubmed_connector_metadata_FIELDS.txt), confirmed against the"
+},
+{
+"file": "docs/references.bib",
+"line": 17183,
+"text": "% saved Europe PMC records. Thiele 2015 is thiele2015extended above. No key, DOI or PMID of them was in this file"
+},
+{
+"file": "docs/references.bib",
+"line": 17184,
+"text": "% (grep, 28 November 2026). Corrected after the independent quote check of that day: the Macaulay note records where"
+},
+{
+"file": "docs/references.bib",
+"line": 17185,
+"text": "% the sources disagree on its author order and the ground for calling the PMLR volume peer reviewed. The"
+},
+{
+"file": "docs/references.bib",
+"line": 17186,
+"text": "% q1_owed_readings pass of the same day added no entries: its six sources have keys above, whose notes it updated."
+},
+{
+"file": "docs/references.bib",
+"line": 17317,
+"text": "% Sources of the Fable pass steiner_and_superseded, 28 November 2026 (under"
+},
+{
+"file": "docs/references.bib",
+"line": 17318,
+"text": "% data/raw/public_pages/fable_2026-11-28/steiner_and_superseded/), recorded in the second addition of that day to"
+},
+{
+"file": "docs/references.bib",
+"line": 17319,
+"text": "% docs/records/2026-11/dessauer2017_cyclase_edges_2026-11-08.md and in docs/literature_appraisal_staging.md. The"
+},
+{
+"file": "docs/references.bib",
+"line": 17320,
+"text": "% PubMed connector's replies were not saved, so the notes say the fields were confirmed on the saved Europe PMC"
+},
+{
+"file": "docs/references.bib",
+"line": 17321,
+"text": "% records. No key, DOI or PMID of them was in this file (grep, 28 November 2026). Corrected after the independent"
+},
+{
+"file": "docs/references.bib",
+"line": 17322,
+"text": "% quote check of that day: Krishnan's year, where Crossref and OpenAlex disagree, and the four authors Ostrom 2022"
+},
+{
+"file": "docs/references.bib",
+"line": 17323,
+"text": "% shares with dessauer2017iuphar. Steiner et al. 2005 (PMIDs 16186630 and 15537392), which that addition cites, have"
+},
+{
+"file": "docs/references.bib",
+"line": 17324,
+"text": "% no entry: building one is research and was not done when these were added."
+},
+{
+"file": "docs/references.bib",
+"line": 17428,
+"text": "% Entries from the Fable pass of 29 November 2026 on dilated graph kernels for grown and merging module supports"
+},
+{
+"file": "docs/references.bib",
+"line": 17429,
+"text": "% (docs/records/2026-11/module_supports_reformed_and_grown_2026-11-29.md, part 1). UNREVIEWED by the owner."
+},
+{
+"file": "docs/references.bib",
+"line": 17547,
+"text": "% Entries from the Fable pass of 29 November 2026 on keeping training stable when modules are re-formed each epoch"
+},
+{
+"file": "docs/references.bib",
+"line": 17548,
+"text": "% (docs/records/2026-11/module_supports_reformed_and_grown_2026-11-29.md, part 2). UNREVIEWED by the owner. The"
+},
+{
+"file": "docs/references.bib",
+"line": 17549,
+"text": "% url of six entries with no DOI is the locator their note names (the journal page or the arXiv record)."
+},
+{
+"file": "docs/references.bib",
+"line": 17945,
+"text": "% Draft entries of the Fable pass of 2 December 2026 on [R 2], [R 3], [R 4] of amendment item 37j. NOT in docs/references.bib."
+},
+{
+"file": "docs/references.bib",
+"line": 17946,
+"text": "% Convention of commit 8ad304c: fields from the PubMed record, confirmed against Europe PMC; the note says what is held."
+},
+{
+"file": "docs/references.bib",
+"line": 17947,
+"text": "% spector1975fatty is already in docs/references.bib (line 2468) and is not redrafted; the sentence this pass quotes from its abstract is in report.md."
+},
+{
+"file": "docs/references.bib",
+"line": 18583,
+"text": "% R6 family-gate literature sample. Fields CONFIRMED against Europe PMC REST (src:med) on Fable, 2 Dec 2026."
+},
+{
+"file": "docs/references.bib",
+"line": 18584,
+"text": "% Saved EPMC records under data/raw/public_pages/fable_2026-12-02/r_rules_family_gates/."
+},
+{
+"file": "docs/references.bib",
+"line": 18585,
+"text": "% These are the FIRST source for each finding; the owed INDEPENDENT SECOND source was NOT obtained"
+},
+{
+"file": "docs/references.bib",
+"line": 18586,
+"text": "% (pass fell back to Opus mid-step). Do not treat any finding as second-sourced yet. Entries follow"
+},
+{
+"file": "docs/references.bib",
+"line": 18587,
+"text": "% references.bib convention: fields from PubMed, confirmed against Europe PMC."
+},
+{
+"file": "docs/references.bib",
+"line": 18634,
+"text": "% Added 3 December 2026 by the Fable pass on decision 9.155 (docs/records/2026-12/hpa_cluster_type_classes_2026-12-03.md):"
+},
+{
+"file": "docs/references.bib",
+"line": 18635,
+"text": "% the independent second sources for what twelve of HPA's cluster types are. Every field is read from the PubMed record"
+},
+{
+"file": "docs/references.bib",
+"line": 18636,
+"text": "% (PubMed connector) and confirmed against Europe PMC's REST record on that day. Abstracts only were read; each note"
+},
+{
+"file": "docs/references.bib",
+"line": 18637,
+"text": "% gives the sentence relied on."
+},
+{
+"file": "docs/references.bib",
+"line": 18834,
+"text": "% Bibliography entries for docs/records/2026-12/item37o_vesicle_lumen_ph_2026-12-06.md, prepared for appending to"
+},
+{
+"file": "docs/references.bib",
+"line": 18835,
+"text": "% docs/references.bib. Assembled on Fable 5.2 on 6 December 2026 from the passes' own files (source_synaptic.bib,"
+},
+{
+"file": "docs/references.bib",
+"line": 18836,
+"text": "% source_phagocytic.bib, gaps.bib) with the verification passes' corrections applied, and with 22 entries built at"
+},
+{
+"file": "docs/references.bib",
+"line": 18837,
+"text": "% assembly for works the record cites that the passes had left as comment lines or had not entered."
+},
+{
+"file": "docs/references.bib",
+"line": 18838,
+"text": "% None of the 65 works had an entry in docs/references.bib on 6 December 2026 (checked by PMID and by DOI, and each key"
+},
+{
+"file": "docs/references.bib",
+"line": 18839,
+"text": "% checked for a collision)."
+},
+{
+"file": "docs/references.bib",
+"line": 18840,
+"text": "% Convention of commit 8ad304c: every field was read from the work's PubMed record through the PubMed connector and"
+},
+{
+"file": "docs/references.bib",
+"line": 18841,
+"text": "% confirmed against Europe PMC; each note names the saved confirmation and says what is held (the abstract only, or the"
+},
+{
+"file": "docs/references.bib",
+"line": 18842,
+"text": "% full text and the route). A work read only second-hand, or not read, says so in capitals. Forenames PubMed gives as"
+},
+{
+"file": "docs/references.bib",
+"line": 18843,
+"text": "% initials stay initials. A DOI that only Europe PMC carries is named in the note and is not a field (johnson1978internal,"
+},
+{
+"file": "docs/references.bib",
+"line": 18844,
+"text": "% carty1981serotonin, cech1984phagolysosomal, lukacs1990phagosomal)."
+},
+{
+"file": "docs/references.bib",
+"line": 18845,
+"text": "% Saved copies: data/raw/public_pages/fable_2026-12-06/item37o_vesicle_ph/ in the main checkout, which the repository"
+},
+{
+"file": "docs/references.bib",
+"line": 18846,
+"text": "% does not track. The assembly's own Europe PMC answer is beside this file in"
+},
+{
+"file": "docs/references.bib",
+"line": 18847,
+"text": "% item37o_vesicle_lumen_ph_2026-12-06_bib_pages/ and belongs with those copies."
+},
+{
+"file": "docs/references.bib",
+"line": 18848,
+"text": "% No entry is given to a work the record names only as an item of another paper's reference list (Schapiro and"
+},
+{
+"file": "docs/references.bib",
+"line": 18849,
+"text": "% Grinstein 2000, Llopis et al. 1998, Demaurex 2002, Dzianova 2020, Orci 1987, Kambe 2021), since the record asserts"
+},
+{
+"file": "docs/references.bib",
+"line": 18850,
+"text": "% nothing from them, nor to the abstracts the gaps pass screened and found without a value, which the record leaves to"
+},
+{
+"file": "docs/references.bib",
+"line": 18851,
+"text": "% the progress log."
+},
+{
+"file": "docs/references.bib",
+"line": 20204,
+"text": "% Entries for docs/references.bib, for the works cited by docs/records/2026-12/primary_coupling_definition_2026-12-06.md"
+},
+{
+"file": "docs/references.bib",
+"line": 20205,
+"text": "% that the repository's bibliography did not hold on 6 December 2026 (checked by PMID and DOI). The Concise Guide"
+},
+{
+"file": "docs/references.bib",
+"line": 20206,
+"text": "% 2025/26 (PMID 41461581) is already held as alexander2025conciseguidegpcr and is not repeated."
+},
+{
+"file": "docs/references.bib",
+"line": 20207,
+"text": "% Every field was read from the work's PubMed record (PubMed connector, 6 December 2026) and confirmed against Europe"
+},
+{
+"file": "docs/references.bib",
+"line": 20208,
+"text": "% PMC (REST search by PMID, 6 December 2026)."
+},
+{
+"file": "docs/references.bib",
+"line": 20534,
+"text": "% Entries for docs/references.bib, for the works cited by docs/records/2026-12/mar11311_calcium_channels_2026-12-08.md"
+},
+{
+"file": "docs/references.bib",
+"line": 20535,
+"text": "% (drafts in docs/records/2026-12/mar11311_calcium_channels_2026-12-08_bib_drafts.bib, checked on Fable, appended 8"
+},
+{
+"file": "docs/references.bib",
+"line": 20536,
+"text": "% December 2026). Every field was read from the work's PubMed record (PubMed connector, 8 December 2026) and confirmed"
+},
+{
+"file": "docs/references.bib",
+"line": 20537,
+"text": "% against Europe PMC (REST search, pages pinned in docs/records/2026-12/mar11311_calcium_channels_pages_manifest.tsv)."
+},
+{
+"file": "docs/references.bib",
+"line": 20844,
+"text": "% Entries for docs/references.bib, for the works cited by docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md"
+},
+{
+"file": "docs/references.bib",
+"line": 20845,
+"text": "% (drafts in docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08_bib_drafts.bib, checked on Fable, appended 8"
+},
+{
+"file": "docs/references.bib",
+"line": 20846,
+"text": "% December 2026). Every entry's author list, journal, year, volume, issue and pages agree between the PubMed record and"
+},
+{
+"file": "docs/references.bib",
+"line": 20847,
+"text": "% Europe PMC's record (search by PMID, 24 of 24 found, read 8 December 2026)."
+},
+{
+"file": "docs/references.bib",
+"line": 21161,
+"text": "% Entries for docs/references.bib, for the works cited by docs/records/2026-12/golgi_calcium_pair_2026-12-08.md (drafts"
+},
+{
+"file": "docs/references.bib",
+"line": 21162,
+"text": "% in docs/records/2026-12/golgi_calcium_pair_2026-12-08_bib_drafts.bib, checked on Fable, appended 8 December 2026)."
+},
+{
+"file": "docs/references.bib",
+"line": 21163,
+"text": "% Fields were read from each paper's PubMed record (PubMed connector, 8 December 2026) and agree, for all eleven, with"
+},
+{
+"file": "docs/references.bib",
+"line": 21164,
+"text": "% Europe PMC's record (REST search by PMID or DOI, read 8 December 2026, pages pinned in"
+},
+{
+"file": "docs/references.bib",
+"line": 21165,
+"text": "% docs/records/2026-12/golgi_calcium_pair_2026-12-08_pages_manifest.tsv)."
+},
+{
+"file": "docs/references.bib",
+"line": 21314,
+"text": "% Entries for docs/references.bib, for the works cited by docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md"
+},
+{
+"file": "docs/references.bib",
+"line": 21315,
+"text": "% (drafts in docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_bib_drafts.bib, checked on Fable, appended 8"
+},
+{
+"file": "docs/references.bib",
+"line": 21316,
+"text": "% December 2026). Every field was read from Europe PMC's record (REST search, 8 December 2026, pages pinned in"
+},
+{
+"file": "docs/references.bib",
+"line": 21317,
+"text": "% docs/records/2026-12/ph_optimum_curation_9135_2026-12-08_pages_manifest.tsv) and confirmed against the paper's PubMed"
+},
+{
+"file": "docs/references.bib",
+"line": 21318,
+"text": "% record (PubMed connector, 8 December 2026). Most entries hold the abstract or only BRENDA's reading, as each note"
+},
+{
+"file": "docs/references.bib",
+"line": 21319,
+"text": "% says. Settled on Fable on 8 December 2026 from two drafts that held the key with different text:"
+},
+{
+"file": "docs/references.bib",
+"line": 21320,
+"text": "% bernardo1995purification, he2003purification, simcikova2019identification, monti2004molecular, tringali2004properties."
+},
+{
+"file": "docs/references.bib",
+"line": 22102,
+"text": "% Entries for docs/references.bib, for the works cited by"
+},
+{
+"file": "docs/references.bib",
+"line": 22103,
+"text": "% docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.md (drafts in"
+},
+{
+"file": "docs/references.bib",
+"line": 22104,
+"text": "% docs/records/2026-12/ph_optimum_compartment_tracking_2026-12-07.bib, checked on Fable, appended 8 December 2026). 29"
+},
+{
+"file": "docs/references.bib",
+"line": 22105,
+"text": "% are held by PubMed (fields from the PubMed record, confirmed against Europe PMC); gado2025machine is not (fields from"
+},
+{
+"file": "docs/references.bib",
+"line": 22106,
+"text": "% Crossref, confirmed against OpenAlex). Of undetermined peer review and never cited alone: garciamoreno2009adaptations,"
+},
+{
+"file": "docs/references.bib",
+"line": 22107,
+"text": "% qiu2026response, rogers1966mevalonate. Also cited by this record and entered above under an earlier record:"
+},
+{
+"file": "docs/references.bib",
+"line": 22108,
+"text": "% simcikova2019identification. Settled on Fable on 8 December 2026 from two drafts that held the key with different"
+},
+{
+"file": "docs/references.bib",
+"line": 22109,
+"text": "% text: golyshina2006ph, luzia2022ph, qiu2026response."
+},
+{
+"file": "docs/references.bib",
+"line": 22505,
+"text": "% Entries for docs/references.bib, for the works cited by"
+},
+{
+"file": "docs/references.bib",
+"line": 22506,
+"text": "% docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.md (drafts in"
+},
+{
+"file": "docs/references.bib",
+"line": 22507,
+"text": "% docs/records/2026-12/ph_optimum_isozymes_and_brenda_2026-12-07.bib, checked on Fable, appended 8 December 2026)."
+},
+{
+"file": "docs/references.bib",
+"line": 22508,
+"text": "% Fields of the PubMed-held works were read from the PubMed record (PubMed connector) and compared by script with the"
+},
+{
+"file": "docs/references.bib",
+"line": 22509,
+"text": "% Europe PMC record; the two others take Crossref confirmed against OpenAlex. Each note says what is held. Also cited by"
+},
+{
+"file": "docs/references.bib",
+"line": 22510,
+"text": "% this record and entered above under an earlier record: schissel1998secretory, jenkins2009roles,"
+},
+{
+"file": "docs/references.bib",
+"line": 22511,
+"text": "% bernardo1995purification, he2003purification, tringali2004properties, monti2004molecular, zaretckii2024approaching,"
+},
+{
+"file": "docs/references.bib",
+"line": 22512,
+"text": "% talley2010ph, chan2009evidence, loell2018marginal, yoon2022cathepsin, yoon2021selective, butor1995colocalization,"
+},
+{
+"file": "docs/references.bib",
+"line": 22513,
+"text": "% gado2025machine."
+},
+{
+"file": "docs/references.bib",
+"line": 22875,
+"text": "% Entries for docs/references.bib, for the works cited by docs/records/2026-12/ph_optimum_predictors_2026-12-07.md"
+},
+{
+"file": "docs/references.bib",
+"line": 22876,
+"text": "% (drafts in docs/records/2026-12/ph_optimum_predictors_2026-12-07.bib, checked on Fable, appended 8 December 2026). 21"
+},
+{
+"file": "docs/references.bib",
+"line": 22877,
+"text": "% works are held by PubMed (fields from the PubMed record, confirmed against the Europe PMC core record, 7 December"
+},
+{
+"file": "docs/references.bib",
+"line": 22878,
+"text": "% 2026); four are not (fields from Crossref, confirmed against OpenAlex); two are recent preprints, cited with \"not peer"
+},
+{
+"file": "docs/references.bib",
+"line": 22879,
+"text": "% reviewed\" and marked for follow-up in their notes. Of undetermined peer review and never cited alone: zhou2026caution,"
+},
+{
+"file": "docs/references.bib",
+"line": 22880,
+"text": "% qiu2026response, zhou2026leveraging, yan2019predicting, song2026asphopt, wang2025deepph. Also cited by this record and"
+},
+{
+"file": "docs/references.bib",
+"line": 22881,
+"text": "% entered above under an earlier record: gado2025machine, zaretckii2024approaching, sinharoy2026predicting,"
+},
+{
+"file": "docs/references.bib",
+"line": 22882,
+"text": "% qiu2026response, talley2010ph, chan2009evidence, butor1995colocalization, golyshina2006ph."
+},
+{
+"file": "docs/references.bib",
+"line": 23124,
+"text": "% Entries for docs/references.bib, for the works cited by"
+},
+{
+"file": "docs/references.bib",
+"line": 23125,
+"text": "% docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.md (drafts in"
+},
+{
+"file": "docs/references.bib",
+"line": 23126,
+"text": "% docs/records/2026-12/ph_optimum_identifiability_controls_2026-12-07.bib, checked on Fable, appended 8 December 2026)."
+},
+{
+"file": "docs/references.bib",
+"line": 23127,
+"text": "% 14 are held by PubMed (fields from the PubMed record, compared with Europe PMC's core record, 7 December 2026); 5 are"
+},
+{
+"file": "docs/references.bib",
+"line": 23128,
+"text": "% not (fields from Crossref, confirmed against OpenAlex). Reused and not repeated: ref32_kacser1973 and"
+},
+{
+"file": "docs/references.bib",
+"line": 23129,
+"text": "% ref33_heinrich1974. Of undetermined peer review and relied on by nothing: sheikholeslami2025utilizing. Also cited by"
+},
+{
+"file": "docs/references.bib",
+"line": 23130,
+"text": "% this record and entered above under an earlier record: luzia2022ph."
+},
+{
+"file": "docs/references.bib",
+"line": 23375,
+"text": "% Entries for docs/references.bib, for the works cited by"
+},
+{
+"file": "docs/references.bib",
+"line": 23376,
+"text": "% docs/records/2026-12/treatment_data_posted_item_results_2026-12-07.md (drafts in"
+},
+{
+"file": "docs/references.bib",
+"line": 23377,
+"text": "% docs/records/2026-12/treatment_data_posted_item_results_2026-12-07_bib_drafts.bib, checked on Fable, appended 8"
+},
+{
+"file": "docs/references.bib",
+"line": 23378,
+"text": "% December 2026). Every author list, title, journal, year, volume, issue and page range was read from the work's PubMed"
+},
+{
+"file": "docs/references.bib",
+"line": 23379,
+"text": "% record (PubMed connector) and confirmed against its Europe PMC record (REST search, 8 December 2026, pages pinned in"
+},
+{
+"file": "docs/references.bib",
+"line": 23380,
+"text": "% docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08_pages_manifest.tsv). Where the two disagree the note"
+},
+{
+"file": "docs/references.bib",
+"line": 23381,
+"text": "% says on what. Settled on Fable on 8 December 2026 from two drafts that held the key with different text:"
+},
+{
+"file": "docs/references.bib",
+"line": 23382,
+"text": "% bourin2014lithium."
+},
+{
+"file": "docs/references.bib",
+"line": 23515,
+"text": "% Entries for docs/references.bib, for the works cited by"
+},
+{
+"file": "docs/references.bib",
+"line": 23516,
+"text": "% docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md (drafts in"
+},
+{
+"file": "docs/references.bib",
+"line": 23517,
+"text": "% docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07_bib_drafts.bib, checked on Fable, appended 8"
+},
+{
+"file": "docs/references.bib",
+"line": 23518,
+"text": "% December 2026). Every author list, title, journal, year, volume, issue and page range was read from the work's PubMed"
+},
+{
+"file": "docs/references.bib",
+"line": 23519,
+"text": "% record (PubMed connector) and confirmed against its Europe PMC record (REST search, 8 December 2026, pages pinned in"
+},
+{
+"file": "docs/references.bib",
+"line": 23520,
+"text": "% docs/records/2026-12/treatment_data_g3_check_recheck_2026-12-08_pages_manifest.tsv). Where the two disagree the note"
+},
+{
+"file": "docs/references.bib",
+"line": 23521,
+"text": "% says on what. Also cited by this record and entered above under an earlier record: bourin2014lithium."
+},
+{
+"file": "docs/references.bib",
+"line": 24358,
+"text": "% Entries for docs/references.bib, for the works cited by"
+},
+{
+"file": "docs/references.bib",
+"line": 24359,
+"text": "% docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08.md (the P2 pass; drafts in that record's"
+},
+{
+"file": "docs/references.bib",
+"line": 24360,
+"text": "% folder, references_draft.bib and references_draft_round2.bib), appended 8 December 2026. Settled on Fable on 8"
+},
+{
+"file": "docs/references.bib",
+"line": 24361,
+"text": "% December 2026 and checked by an independent Fable verification the same day (verdict sound, minor points applied):"
+},
+{
+"file": "docs/references.bib",
+"line": 24362,
+"text": "% every author list, title, journal, year, volume, issue, page range, DOI, PMID and PMC id was read from the work's"
+},
+{
+"file": "docs/references.bib",
+"line": 24363,
+"text": "% PubMed record (PubMed connector) and compared with its Europe PMC core record (REST search, read by the pass with"
+},
+{
+"file": "docs/references.bib",
+"line": 24364,
+"text": "% experiments/read_public_page.py; the saved copies the notes name under pages/europepmc/ are pinned in"
+},
+{
+"file": "docs/references.bib",
+"line": 24365,
+"text": "% docs/records/2026-12/item21_9151_transmitter_calcium_changes_2026-12-08_pages_manifest.tsv and are not in git; the"
+},
+{
+"file": "docs/references.bib",
+"line": 24366,
+"text": "% connector's answers were not saved as files). Fourteen were drafts from Europe PMC alone and are settled here;"
+},
+{
+"file": "docs/references.bib",
+"line": 24367,
+"text": "% thirteen had been confirmed by the pass and were read again. Where the two records disagree the note says on what:"
+},
+{
+"file": "docs/references.bib",
+"line": 24368,
+"text": "% yang2022ca2 (author list), shcheynikov2008slc26a4 (PMC id), mcgilvray2020er (page), and the letter case of four DOIs,"
+},
+{
+"file": "docs/references.bib",
+"line": 24369,
+"text": "% where PubMed's form is used. Last pages are written in full, as Europe PMC gives them, where PubMed abbreviates them."
+},
+{
+"file": "docs/references.bib",
+"line": 24370,
+"text": "% Two drafted works are not repeated, being entered above under the golgi_calcium_pair record of the same day:"
+},
+{
+"file": "docs/references.bib",
+"line": 24371,
+"text": "% lissandron2010unique (same key) and vanbaelen2004pumps (drafted by the pass as vanbaelen2004ca2, same DOI)."
+},
+{
+"file": "docs/references.bib",
+"line": 24736,
+"text": "% Entries for docs/references.bib, for the works cited by docs/records/2026-12/nax_scn7a_pore_class_2026-12-08.md"
+},
+{
+"file": "docs/references.bib",
+"line": 24737,
+"text": "% (drafted on Fable in that record's section 11 and checked with it, appended 8 December 2026). Fields were read from"
+},
+{
+"file": "docs/references.bib",
+"line": 24738,
+"text": "% each paper's PubMed record and confirmed against the Europe PMC core record, as that section says. Where the record's"
+},
+{
+"file": "docs/references.bib",
+"line": 24739,
+"text": "% recheck (nax_scn7a_pore_class_2026-12-08.recheck.md, point 3.2) corrects the note of matsumoto2015channel, the"
+},
+{
+"file": "docs/references.bib",
+"line": 24740,
+"text": "% recheck holds."
+},
+{
+"file": "docs/references.bib",
+"line": 24852,
+"text": "% Entries for docs/references.bib, for the works cited by"
+},
+{
+"file": "docs/references.bib",
+"line": 24853,
+"text": "% docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08.md (drafts in"
+},
+{
+"file": "docs/references.bib",
+"line": 24854,
+"text": "% docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08_bib_drafts.bib, checked on Fable, appended 8 December"
+},
+{
+"file": "docs/references.bib",
+"line": 24855,
+"text": "% 2026). Every field was read from the work's PubMed record (PubMed connector, get_article_metadata, 8 December 2026)"
+},
+{
+"file": "docs/references.bib",
+"line": 24856,
+"text": "% and confirmed against Europe PMC (REST search, pages pinned in"
+},
+{
+"file": "docs/references.bib",
+"line": 24857,
+"text": "% docs/records/2026-12/answers_mar11311_sheet_5_to_9_2026-12-08_pages_manifest.tsv)."
+},
+{
+"file": "docs/references.bib",
+"line": 24886,
+"text": "% Entries for docs/references.bib, for the works cited by"
+},
+{
+"file": "docs/references.bib",
+"line": 24887,
+"text": "% docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08.md (drafts in"
+},
+{
+"file": "docs/references.bib",
+"line": 24888,
+"text": "% docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_bib_drafts.bib, checked on Fable, appended 8 December"
+},
+{
+"file": "docs/references.bib",
+"line": 24889,
+"text": "% 2026). Every author list, journal, year, volume, issue and page range was read from the work's PubMed record (PubMed"
+},
+{
+"file": "docs/references.bib",
+"line": 24890,
+"text": "% connector, get_article_metadata, 8 December 2026) and confirmed against the Europe PMC core record (REST search, pages"
+},
+{
+"file": "docs/references.bib",
+"line": 24891,
+"text": "% pinned in docs/records/2026-12/answers_item21_sheet_10_to_23_2026-12-08_pages_manifest.tsv); PubMed prints abbreviated"
+},
+{
+"file": "docs/references.bib",
+"line": 24892,
+"text": "% last pages and the full range is Europe PMC's."
+},
+{
+"file": "docs/references.bib",
+"line": 25094,
+"text": "% Entries for docs/references.bib, for the works cited by"
+},
+{
+"file": "docs/references.bib",
+"line": 25095,
+"text": "% docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08.md (drafts in"
+},
+{
+"file": "docs/references.bib",
+"line": 25096,
+"text": "% docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_bib_drafts.bib, checked on Fable, appended 8 December"
+},
+{
+"file": "docs/references.bib",
+"line": 25097,
+"text": "% 2026). Every author list, journal, year, volume, issue and page range was read from the work's PubMed record (PubMed"
+},
+{
+"file": "docs/references.bib",
+"line": 25098,
+"text": "% connector, get_article_metadata, 8 December 2026) and confirmed against Europe PMC's record (REST search, pages pinned"
+},
+{
+"file": "docs/references.bib",
+"line": 25099,
+"text": "% in docs/records/2026-12/answers_item21_sheet_24_to_36_2026-12-08_pages_manifest.tsv). Where the PubMed record held no"
+},
+{
+"file": "docs/references.bib",
+"line": 25100,
+"text": "% DOI and Europe PMC's did, the DOI is Europe PMC's and the note says so."
+},
+{
+"file": "docs/references.bib",
+"line": 25349,
+"text": "% Entries for docs/references.bib, for the works cited by"
+},
+{
+"file": "docs/references.bib",
+"line": 25350,
+"text": "% docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md (drafts in"
+},
+{
+"file": "docs/references.bib",
+"line": 25351,
+"text": "% docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_bib_drafts.bib, checked on Fable, appended 8 December"
+},
+{
+"file": "docs/references.bib",
+"line": 25352,
+"text": "% 2026). Every field was read from the work's PubMed record (PubMed connector) and agrees with Europe PMC's record"
+},
+{
+"file": "docs/references.bib",
+"line": 25353,
+"text": "% (search by PMID, 12 of 12 found, read 8 December 2026, pages pinned in"
+},
+{
+"file": "docs/references.bib",
+"line": 25354,
+"text": "% docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08_pages_manifest.tsv). Every entry is ABSTRACT ONLY."
+}
+]

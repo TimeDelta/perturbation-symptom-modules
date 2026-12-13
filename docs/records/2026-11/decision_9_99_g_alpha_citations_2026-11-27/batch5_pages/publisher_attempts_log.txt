@@ -1,0 +1,48 @@
+== 15312648 10.1016/j.neuron.2004.08.005
+{"address": "https://doi.org/10.1016/j.neuron.2004.08.005", "read": true, "requested_at": "2026-11-27T07:07:19Z", "status_code": 200, "content_type": "text/html;charset=UTF-8", "bytes": 2908, "sha256": "9f800597ac11e84d10c9cb350bf2bbf13f0602a242b1ea8c1e4a5da06e4bcc17", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch5_pages/9f800597ac11e84d.html"}
+== 14742685 10.1124/mol.65.2.426
+{"address": "https://doi.org/10.1124/mol.65.2.426", "read": true, "requested_at": "2026-11-27T07:07:22Z", "status_code": 200, "content_type": "text/html;charset=UTF-8", "bytes": 2657, "sha256": "cfc45b7acd540d07dbfa47953c4f0e4683b2c9f07e2c811383ffb8def39009ce", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch5_pages/cfc45b7acd540d07.html"}
+== 15221007 10.1038/sj.onc.1207838
+{"address": "https://doi.org/10.1038/sj.onc.1207838", "read": true, "requested_at": "2026-11-27T07:07:27Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 233483, "sha256": "c493eb9a81b128e91a37c9ad5221959bea70917fe06f316e23111673e8e1753a", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch5_pages/c493eb9a81b128e9.html"}
+== 12629551 10.1038/nature01478
+{"address": "https://doi.org/10.1038/nature01478", "read": true, "requested_at": "2026-11-27T07:07:31Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 325687, "sha256": "16c41da97b8f0b47114302d89d2e1eb30dc9aa8f6bca24bcacfa6bc511431b0a", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch5_pages/16c41da97b8f0b47.html"}
+== 12865333 10.1210/en.2002-0004
+{"address": "https://doi.org/10.1210/en.2002-0004", "read": false, "requested_at": "2026-11-27T07:07:35Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5681, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== 11042263 10.1016/s0014-5793(00)02095-0
+{"address": "https://doi.org/10.1016/s0014-5793(00)02095-0", "read": false, "requested_at": "2026-11-27T07:07:37Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5796, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== 12761884 10.1002/jcb.10537
+{"address": "https://doi.org/10.1002/jcb.10537", "read": false, "requested_at": "2026-11-27T07:07:39Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5700, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== 12875654 10.1046/j.1365-2443.2003.00667.x
+{"address": "https://doi.org/10.1046/j.1365-2443.2003.00667.x", "read": false, "requested_at": "2026-11-27T07:07:42Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5766, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== 14711933 10.1124/jpet.103.060145
+{"address": "https://doi.org/10.1124/jpet.103.060145", "read": true, "requested_at": "2026-11-27T07:07:44Z", "status_code": 200, "content_type": "text/html;charset=UTF-8", "bytes": 2717, "sha256": "fd6cbc5147ab32131cbe63471bfd1765a89242f56fbc5097921b886776f2d35e", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch5_pages/fd6cbc5147ab3213.html"}
+== 11108264 10.1210/endo.141.12.7833
+{"address": "https://doi.org/10.1210/endo.141.12.7833", "read": false, "requested_at": "2026-11-27T07:07:46Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5753, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== 15509659 10.1152/ajpcell.00401.2004
+{"address": "https://doi.org/10.1152/ajpcell.00401.2004", "read": false, "requested_at": "2026-11-27T07:07:49Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5748, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== 8536612 10.1210/endo.137.1.8536612
+{"address": "https://doi.org/10.1210/endo.137.1.8536612", "read": false, "requested_at": "2026-11-27T07:07:51Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5759, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== 11711031 10.1016/s0014-2999(01)01391-7
+{"address": "https://doi.org/10.1016/s0014-2999(01)01391-7", "read": true, "requested_at": "2026-11-27T07:07:53Z", "status_code": 200, "content_type": "text/html;charset=UTF-8", "bytes": 2718, "sha256": "165e3b892998f9bddd39b0a5439f3b9d604ea10031871640f42c4d555f1c6ab7", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch5_pages/165e3b892998f9bd.html"}
+== 8274282 10.1016/0896-6273(93)90230-o
+{"address": "https://doi.org/10.1016/0896-6273(93)90230-o", "read": true, "requested_at": "2026-11-27T07:07:56Z", "status_code": 200, "content_type": "text/html;charset=UTF-8", "bytes": 3009, "sha256": "50a82e75b6a3732de0cabaabc0ecdd84179ceb714e050e25115b635f0555ffdb", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch5_pages/50a82e75b6a3732d.html"}
+== 8243652 10.1016/0014-5793(93)80427-v
+{"address": "https://doi.org/10.1016/0014-5793(93)80427-v", "read": false, "requested_at": "2026-11-27T07:07:58Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5793, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== 9131252 10.1146/annurev.pharmtox.37.1.205
+{"address": "https://doi.org/10.1146/annurev.pharmtox.37.1.205", "read": false, "requested_at": "2026-11-27T07:08:01Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5746, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== 7623957 10.1016/0028-3908(94)00129-g
+{"address": "https://doi.org/10.1016/0028-3908(94)00129-g", "read": true, "requested_at": "2026-11-27T07:08:03Z", "status_code": 200, "content_type": "text/html;charset=UTF-8", "bytes": 2673, "sha256": "f073112f0b12f09d65f91a4066d11464a9cba2ac73809645f8115f0a28dc70a8", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch5_pages/f073112f0b12f09d.html"}
+== 12565875 10.1016/s0006-291x(02)03064-4
+{"address": "https://doi.org/10.1016/s0006-291x(02)03064-4", "read": true, "requested_at": "2026-11-27T07:08:05Z", "status_code": 200, "content_type": "text/html;charset=UTF-8", "bytes": 2703, "sha256": "ea86013905395b2449cef4d459ce3f5fd1922b55130e4251df696ffbd614bcd6", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch5_pages/ea86013905395b24.html"}
+== 11708774 10.1006/bbrc.2001.5926
+{"address": "https://doi.org/10.1006/bbrc.2001.5926", "read": true, "requested_at": "2026-11-27T07:08:08Z", "status_code": 200, "content_type": "text/html;charset=UTF-8", "bytes": 2704, "sha256": "37b7c2affc7f709f9afcca69047dfe6051f9582163f424270545103d66a4da9e", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch5_pages/37b7c2affc7f709f.html"}
+== 10421368 10.1038/22321
+{"address": "https://doi.org/10.1038/22321", "read": true, "requested_at": "2026-11-27T07:08:10Z", "status_code": 200, "content_type": "text/html; charset=utf-8", "bytes": 299066, "sha256": "16f2aee1b7a943f7a820ef85d70d9811d785af3c0ad24c5ffd1078dd00825ce3", "saved_as": "/tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/fable_passes_2026-11-27/g_alpha_9_99/batch5_pages/16f2aee1b7a943f7.html"}
+== 17696420 10.1021/jm0706822
+{"address": "https://doi.org/10.1021/jm0706822", "read": false, "requested_at": "2026-11-27T07:08:14Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5625, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== 3040912 10.1111/j.1471-4159.1987.tb09986.x
+{"address": "https://doi.org/10.1111/j.1471-4159.1987.tb09986.x", "read": false, "requested_at": "2026-11-27T07:08:17Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5772, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== 1328536 10.1111/j.1471-4159.1992.tb11035.x
+{"address": "https://doi.org/10.1111/j.1471-4159.1992.tb11035.x", "read": false, "requested_at": "2026-11-27T07:08:19Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5772, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}
+== 6143332 10.1152/physrev.1984.64.2.661
+{"address": "https://doi.org/10.1152/physrev.1984.64.2.661", "read": false, "requested_at": "2026-11-27T07:08:21Z", "status_code": 403, "content_type": "text/html; charset=UTF-8", "bytes": 5757, "reason": "the site answered with a refusal or a check that the visitor is human (HTTP 403)"}

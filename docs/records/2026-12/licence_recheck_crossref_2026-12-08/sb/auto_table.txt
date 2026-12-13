@@ -1,0 +1,650 @@
+unverified     answer    34 yu1993countertransport :: No licence sentence read. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record of the DOI holds the deposited licence address https://www.elsevier.com/open-access/use
+unverified     answer    47 levy1990evidence :: No licence sentence read. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds the deposited licence address http://creativecommons.org/licenses/by/4.0/ for the
+SKIPverified   answer    60 chenengerer2019two :: Licence sentence in the article: "This article is licensed under a Creative Commons Attribution 4.0 International License".
+unverified     answer    73 sharp1993differential :: Rights line from the PubMed connector's copyright tool: "\copyright{} 1993 by Society for Neuroscience"; no licence sentence read. | Crossref's record holds the deposited licence address https://creativecommons.org/licenses/by-nc-sa/4.0/ for the version of rec
+no_crossref_li answer    86 abdulghani1996metabotropic :: Licence unverified. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds no licence field; journals.physiology.org refused the reader by its robots file (respec
+no_crossref_li answer    99 cohen1970alkaloids :: Licence unverified. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds no licence field; www.science.org refused the reader by its robots file (respected).
+no_crossref_li answer   112 cohen1972dihydroxytetrahydroisoquinoline :: Licence unverified. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds no licence field; www.science.org refused the reader by its robots file (respected).
+unverified     answer   125 collins1983catecholamine :: No licence sentence read. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds the deposited address http://onlinelibrary.wiley.com/termsAndConditions\#vor (the
+tdm_only_recor answer   138 tandler1986further :: Licence unverified. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds a text-mining entry only; link.springer.com refused the reader by its robots file (resp
+SKIPother      answer   151 kikuchi2008glycine :: Abstract read (PubMed record); the full text XML is held (Europe PMC REST, saved d4fa643feb4eb5fd.txt) and was read only for its licence sentence: "This is an open access article distributed under the terms of the Creative Commons Attribution License".
+unverified     answer   164 hanna2019mercapturic :: No licence sentence read. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds the deposited licence address http://creativecommons.org/licenses/by-nc-nd/4.0/ f
+no_crossref_li answer   177 wang2000structure :: Licence unverified. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds no licence field; journals.physiology.org refused the reader by its robots file (respec
+tdm_only_recor answer   190 huang2000transport :: Licence unverified. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds a text-mining entry only; the DOI led to linkinghub.elsevier.com, which served a redire
+SKIPverified   answer   202 cooper2022ketoglutaramate :: Licence sentence in the article: "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY)".
+unverified     answer   215 antonenkov2006peroxisomal :: No licence sentence read. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds the deposited licence address https://www.elsevier.com/open-access/userlicense/1.
+tdm_only_recor answer   228 paine1975nuclear :: Licence unverified. | Routes of 8 December 2026: the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds a text-mining entry only; www.nature.com refused the reader by its robots file (respected).
+tdm_only_recor answer   241 babaaissa1998distribution :: Licence unverified. | Routes of 8 December 2026: the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds a text-mining entry only; link.springer.com refused the reader by its robots file (respected).
+SKIPverified   answer   254 singh2020hansenula :: Abstract read (PubMed record); the full text was fetched (Europe PMC REST fullTextXML, 8 December 2026, saved C_fix1_pages/93713fd431e68782.txt) and searched for PXMP2 and for its licence, not read end to end. | Licence sentence in the article: "This is an ope
+SKIPverified   answer   267 charton2019plant :: Abstract read (PubMed record); the full text was fetched (Europe PMC REST fullTextXML, 8 December 2026, saved C_fix1_pages/e718ab9ad14b2dca.txt) and searched for PXMP2 and for its licence, not read end to end. | Licence sentence in the article: "This is an ope
+tdm_only_recor answer    17 zeng1997calcium :: Licence unverified after four routes: the connector's copyright tool returns "not_available"; | Europe PMC gives isOpenAccess N and no licence; | Crossref gives publisher "Elsevier BV" and one licence entry, content-version tdm, https://www.elsevier.com/tdm/us
+tdm_only_recor answer    30 jilka1977effect :: Licence unverified after the same routes: the connector's copyright tool returns "not_available"; | Europe PMC gives isOpenAccess N and no licence; | Crossref gives publisher "Elsevier BV" and two licence entries, both content-version tdm, https://www.elsevier
+SKIPverified   golgi_    25 lissandron2010unique :: Licence line on the page: "Freely available online through the {PNAS} open access option." Fields from the {PubMed} record, confirmed against Europe {PMC}'s record (author list, journal, year, volume, issue, pages agree).
+unverified     golgi_    39 pinton1998golgi :: No licence stated on the page.
+SKIPother      golgi_    52 vanbaelen2004pumps :: No cell type and no neuron in its {MeSH} terms.
+SKIPverified   golgi_    66 sepulveda2009silencing :: Rights line in the article: "Copyright (c) 2009 Society for Neuroscience"; | Europe {PMC}'s record gives the licence field "cc by-nc-sa".
+SKIPother      golgi_    79 wong2013heterogeneity :: All rights reserved." Fields from the {PubMed} record, confirmed against Europe {PMC}'s record.
+SKIPother      golgi_   104 greotti2019familial :: Europe {PMC}'s record gives the licence field "cc by-nc-nd".
+SKIPother      golgi_   117 aulestia2015differential :: ABSTRACT ONLY, read on Fable on 8 December 2026. {HeLa} cells (by the {MeSH} terms), aequorin probes: the cis-{Golgi} "accumulates {Ca2+} ... through the ... {SERCA}"; the trans-{Golgi} has an {SPCA}-1 part that inositol trisphosphate does not mobilise and a {
+SKIPother      golgi_   130 li2013golgi :: Europe {PMC}'s record gives the licence field "cc by-nc".
+unverified     golgi_   145 zatti2006presenilin :: ABSTRACT ONLY, read on Fable on 8 December 2026; the full text was not reached (not open access; the publisher's site refused the reader).
+unverified     golgi_   159 brunello2009presenilin :: Rights line "(c) 2009 The Authors Journal compilation (c) 2009 Foundation for Cellular and Molecular Medicine/Blackwell Publishing Ltd"; licence unverified.
+SKIPverified   mar113    23 bordbar2011iabrbc283 :: CC BY 2.0 as PubMed Central records it ("Copyright (c)2011 Bordbar et al; licensee BioMed Central Ltd.", creativecommons.org/licenses/by/2.0/). | Second source, the article's permissions element in Europe PMC's full-text XML, read 8 December 2026: "This is an 
+unverified     mar113    88 mcgoldrick2018opening :: Licence not verified (the connector's copyright tool returns none;
+SKIPverified   mar113   126 zheng2015timeresolved :: CC BY 4.0, read in the article's permissions element in Europe PMC's full-text XML on 8 December 2026: "This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/)." (PubMed's record reads "Copyright (c) 2015 The Author
+SKIPverified   mar113   139 park2025suppression :: CC BY 4.0, read in the article's permissions element in Europe PMC's full-text XML on 8 December 2026: "This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License, which permits use, distribution and reproduction 
+SKIPverified   mar113   176 kunertkeil2006tissue :: CC BY 2.0 as PubMed Central records it ("Copyright (c) 2006 Kunert-Keil et al; licensee BioMed Central Ltd."). | Second source, the article's permissions element in Europe PMC's full-text XML, read 8 December 2026: "This is an Open Access article distributed u
+SKIPother      mar113   251 hoenderop2001function :: For TRPV5 and against TRPV6 in brain tissue; the abstract does not name the species of the tissue (PubMed's MeSH terms for the record include "Mice" and no other animal, an indexer's term).
+SKIPother      ph_opt   253 simcikova2019identification :: ABSTRACT ONLY is held (the article is open access, CC BY per Europe PMC; full text not read).
+unverified     ph_opt   757 koncitikova2019kinetic :: Fields from the PubMed record (PubMed connector, 8 December 2026, fix round), confirmed against Europe PMC (saved 7523cb749998d2a5.txt), which gives the licence field "cc by"; the licence was not verified at the publisher.
+SKIPother      ph_opt    52 morenosanchez2008metabolic :: Quoted in docs/records/2026-12/ph\_optimum\_identifiability\_controls\_2026-12-07.md: "overexpression of only one 'limiting' step leads to a flux control redistribution, a condition at which other steps now become rate limiting";
+unverified     ph_opt   235 pacini2022identification :: Crossref's licence link is CC BY 4.0; the licence was not verified on the article. | Added 8 December 2026: the licence is read on the saved publisher's page: "Licensee MDPI, Basel, Switzerland. | This article is an open access article distributed under the te
+unverified     ph_opt   246 wieland2021structural :: However, fixing parameters can decrease the interpretative relevance of the model's predictions." Crossref's licence link is CC BY 4.0; the licence was not verified on the article. | Added 8 December 2026: the arXiv abstract page of version 2, the version read
+unverified     ph_opt    43 gado2025machine :: Code MIT (LICENSE, github.com/beckham-lab/EpHod, commit e823cd2f); data and weights "Creative Commons Attribution 4.0 International" on both Zenodo versions (10.5281/zenodo.8011249 and v2, 10.5281/zenodo.14252615). | The manuscript states no reuse licence (its
+SKIPverified   ph_opt    57 zaretckii2024approaching :: Licence, read on 8 December 2026 in the licence element of Europe PMC's full-text XML (saved 69699124f63a983f.txt): "Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://c
+unverified     ph_opt    71 qiu2025seq2topt :: Code licence NOT verified (the clone of github.com/SizheQiu/Seq2Topt timed out). [ADDED 8 December 2026, correction C-2 of the predictors record: since verified. | The repository was cloned on 8 December 2026 and its LICENSE file at commit 47536787 opens "GNU 
+unverified     ph_opt    85 zhang2025deep :: Code licence not read. [ADDED 8 December 2026, correction C-2 of the predictors record: since read. github.com/zhangliang-sys/Venus-DREAM, cloned on 8 December 2026 at commit 6ca05cf3, holds no licence file of its own (the only one among its 42 tracked files i
+SKIPother      ph_opt    99 qiu2025deep :: Its repository (github.com/SizheQiu/CatOpt, GPL-3.0 per LICENSE at commit b1484efa) holds the EpHod test set with organism names and the per-enzyme predictions of four models, the files the record's own measurements were taken on.
+unverified     ph_opt   112 zhang2025advancing :: ABSTRACT ONLY is held (PubMed; no PMC copy, Europe PMC isOpenAccess N). | Code licence not read.
+SKIPother      ph_opt   126 sinharoy2026predicting :: Code MIT (LICENSE, github.com/kuenzelab/pHoptNN, commit 137effbe); the licence of its data deposit (10.5281/zenodo.18405148) was not read. | ADDED 8 December 2026 (correction C-2 of the predictors record, carried into this note by the pass that applied its rec
+unverified     ph_opt   140 song2024accurately :: Code licence not read.
+SKIPverified   ph_opt   209 chan2009evidence :: Licence, read on 8 December 2026 in the licence element of the XML that check saved: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricte
+unverified     ph_opt   347 song2026asphopt :: Crossref registers a CC BY 4.0 licence URL (not read as prose).
+unverified     ph_opt   359 yan2019predicting :: Crossref registers a CC BY 4.0 licence URL (not read as prose).
+SKIPother      ph_opt   368 gao2026enzoracle :: Licence per the bioRxiv record: cc\_by\_nc\_nd.
+SKIPother      ph_opt   377 hu2026acenet :: Licence per the bioRxiv record: cc\_by.
+unverified     treatm   321 huhn2019comparative :: CC BY 4.0, verified by three routes on 8 December 2026 (Europe PMC article XML, Crossref licence field for the version of record, PubMed copyright statement) and first on 4 December 2026. | The supplementary appendix states no licence of its own.
+unverified     treatm   387 mccutcheon2023datadriven :: PubMed copyright record: 'Copyright (c) 2023 Society of Biological Psychiatry. | All rights reserved.'; licence in PMC not verified by a second route.
+unverified     refere    14 needham2019darkphosphoproteome :: Rights: "Copyright © 2019 The Authors, some rights reserved; exclusive licensee American Association for the Advancement of Science" (page 1), no Creative Commons licence, Europe PMC isOpenAccess N, no PMC record: quotation only, and no figure, table or data f
+unverified     refere   325 ref26_welling2018 :: SHA-256 c79a1983800d9fa143689fa83c833a098a42f906c4d2280859a66c858877f6db; not in the repository, its licence not established), and arXiv's HTML of v2 (22 June 2018), read 1 December 2026 (sections 2.1, 2.2 eq. 12 and 13, 4, 4.1); the authors' code file l0_laye
+SKIPother      refere   396 davis2025ctd :: "All aspects of CTD are freely available to non-commercial users; commercial users are asked to purchase a license in order to download CTD data files to their systems" (data availability). | The data file's terms ask for this citation, links to CTD and a noti
+SKIPother      refere   416 ref31_orphadata2026product6 :: Release 2026-06-23, CC BY 4.0.
+SKIPother      refere   732 pan2024csgdn :: PubMed dates the issue 22 November 2024; the article carries a 2025 copyright
+SKIPother      refere   863 mellinaandreu2025phenolinker :: Held: the PubMed abstract of the version of record, and the full text of the authors' manuscript (arXiv:2402.01809v1, 2 February 2024, CC BY 4.0), read 28 November 2026 at arxiv.org/html/2402.01809v1 and saved under data/raw/public_pages/fable_2026-11-28/q1_ow
+SKIPother      refere  1263 levi2021domino :: "We observed that GO terms enriched in modules detected on the real data were often also enriched on modules found on randomly permuted data." (abstract).
+unverified     refere  1276 lazareva2021limits :: ABSTRACT ONLY is held; the full text was not read (Europe PMC isOpenAccess N, inPMC N).
+unverified     refere  1316 haynes2018gene :: Open access, CC BY (Europe PMC isOpenAccess Y, license cc by).
+unverified     refere  1329 stoeger2018large :: Open access, CC BY (Europe PMC isOpenAccess Y, license cc by).
+SKIPverified   refere  1392 karczewski2022genebass :: Decision 9.73 and docs/label_source_review.md section 33.3: licence read 17 October 2026 in the terms text of the Genebass site's script, "The association results data produced by genebass are available under the Creative Commons Attribution 4.0 International 
+unverified     refere  1758 harding2026iuphar :: "The IUPHAR/BPS Guide to PHARMACOLOGY (GtoPdb, https://www.guidetopharmacology.org) is an open-access database of expert-curated, high-quality pharmacological data ... | Pinned at data/raw/supplied\_papers/pmid41160876\_harding2026.pdf ({SHA}-256 9baaa3d5..., 
+SKIPother      refere  1771 harding2024iuphar :: "an open-access, expert-curated, online database that provides succinct overviews and key references for pharmacological targets and their recommended experimental ligands.
+SKIPother      refere  2400 alqassabi2024database :: CC BY 4.0.
+unverified     refere  2838 zou2025kpuu :: The Author(s), under exclusive licence to American Association of Pharmaceutical Scientists." (PubMed copyright record); no PubMed Central record.
+SKIPother      refere  2850 zou2026correction :: PubMed holds no copyright metadata for it.
+SKIPother      refere  2864 wanat2023chromatographic :: CC BY 4.0 ("© 2023 by the authors.", PubMed Central record).
+SKIPother      refere  2926 morales2024unbound :: A compilation of Kp,uu,brain for 157 compounds with the method, species and reference of each (supplementary data sheet 2, CC BY 4.0); counted in docs/generated/effect_site_data_coverage.md.
+SKIPverified   refere  2939 sato2021translational :: Licence CC BY 4.0, read in the article's permissions block: "Open Access This article is licensed under a Creative Commons Attribution 4.0 International License"
+SKIPother      refere  2965 yates2024g2p :: The data licence, CC BY 4.0, was read on the resource's own page on 11 October 2026 (section 11.2 of that document)
+SKIPother      refere  3004 foreman2022decipher :: Terms of DECIPHER's bulk data: "The openly consented patient data is available for bulk download for research purposes, subject to a data access agreement" (docs/label_source_review.md, section 11.2)
+SKIPverified   refere  3017 wilson2026impc :: Licence read on the portal on 11 October 2026: "The IMPC makes this dataset publicly available under the Creative Commons Attribution 4.0 International license"
+SKIPother      refere  3040 rehm2015clingen :: ClinGen's terms (page dated January 26, 2018, read by the repository owner on 11 October 2026): "All curated content published by ClinGen is available free of restriction under the CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
+unverified     refere  3142 benet2011bddcs :: Source of the percent excreted unchanged in urine in docs/generated/drug_exposure_table.md; not open access, table read from PubMed Central (docs/records/2026-10/exposure_sources/benet2011_bddcs.md)
+tdm_only_recor refere  3194 hiemke2018consensus :: "Therapeutic drug monitoring (TDM) is the quantification and interpretation of drug concentrations in blood to optimize pharmacotherapy" (abstract, PubMed 28910830).
+SKIPverified   refere  3295 dusterwald2018chloride :: CC BY 4.0, verified from the article's permissions block.
+SKIPverified   refere  3307 raimondo2015ion :: CC BY, verified from the article's permissions block.
+SKIPverified   refere  3319 um2021trpc3 :: CC BY 4.0, verified from the article's permissions block.
+SKIPverified   refere  3332 alvarez2017constantfield :: CC BY-NC-SA 4.0 after the first six months, verified from the article's permissions block: non-commercial and share-alike, so quoting is within it and redistributing the article is not.
+unverified     refere  3345 hodgkin1949sodium :: Until 28 November 2026 this note still said "Not read in this repository", which was true only until 13 October 2026: when the note was written on 12 October 2026 (commit 84cc176) the PubMed Central copy, a page scan with no text layer, could not be read (Euro
+SKIPverified   refere  3449 westerhout2013pgp :: CC BY, verified from the article's permissions block
+SKIPverified   refere  3462 saleh2021lumbar :: CC BY 4.0, verified from the article's permissions block
+SKIPverified   refere  3475 harkanen2023buprenorphine :: CC BY 4.0, verified from the article's permissions block
+SKIPverified   refere  3488 boinpally2026atogepant :: CC BY-NC-ND 4.0, verified from the article's permissions block; non-commercial and no-derivatives, so quoting the ratios is within it and reworking the article is not
+unverified     refere  3497 fagerholm2022human :: CC BY-ND per the provider's machine-readable field ("license":"cc_by_nd"), not read as prose because bioRxiv's robots file disallows the article page to automated readers; the per-drug tables are the owner's to open
+unverified     refere  3509 hariba2025forensic :: Licence UNVERIFIED: not open access and not in PubMed Central (Europe PMC isOpenAccess N, inPMC N); the owner's to open at the doi. | Caveats before spending access: postmortem specimens, so postmortem redistribution and no steady state, and the drug set is wh
+unverified     refere  3522 zou2025formula :: Size, provenance and overlap with the 34 files already read are unknown; licence unverified.
+unverified     refere  3535 grimwood2009targetsite :: Whether it contains per-drug occupancy tables is unknown; licence unverified.
+SKIPverified   refere  3545 budda2026brainecf :: CC BY-NC-ND 4.0, verified from the article's permissions block.
+SKIPverified   refere  3558 takano2016eanmoccupancy :: CC BY 4.0, verified from the article's permissions block.
+SKIPverified   refere  3571 varrone2022pettranslational :: CC BY-NC 4.0, verified from the article's permissions block.
+SKIPverified   refere  3584 marstrandjoergensen2024sv2a :: CC BY 4.0, verified from the article's permissions block.
+SKIPverified   refere  3597 chiuccariello2015maoa :: CC BY 3.0, verified from the article's permissions block.
+SKIPverified   refere  3609 deutschlaender2016pramipexole :: CC BY-NC-ND, verified from the article's permissions block.
+unverified     refere  3622 degreef2011d2biomarker :: Read 13 October 2026 from pmc.ncbi.nlm.nih.gov/articles/PMC3032087/ with experiments/read_public_page.py, because Europe PMC holds no full-text XML (HTTP 500) and the PubMed MCP full-text tool returned an empty string; saved as data/raw/public_pages/b91c73f377
+unverified     refere  3635 sybirska1993benzodiazepinereserve :: Not open access; licence not applicable to a quoted abstract and not verified.
+unverified     refere  3648 varnas2013zolmitriptan :: Not open access; licence not verified.
+unverified     refere  3661 salmi2004flumazenilanaesthesia :: Not open access; licence not verified.
+unverified     refere  3674 hostetler2013cgrpoccupancy :: Not open access; licence not verified.
+unverified     refere  3687 ibrahimy2025ec50images :: Licence unverified.
+unverified     refere  3699 caravaggio2019endogenousdopamine :: Not open access; licence not verified.
+unverified     refere  3709 aboukaoud2026netoccupancy :: Not open access; licence not verified.
+unverified     refere  3723 bart2005carvedilolpgp :: Open access in PubMed Central (PMC1576233); licence not verified, no licence sentence read.
+unverified     refere  3805 barber1982guanfacine :: Wiley holds the abstract only for this article (total_chunks 1, not open access), so the methods could not be checked for perfusion, n or assay.
+SKIPverified   refere  3828 meng2021b3db :: Decision 9.40, the largest openly licensed logBB compilation and the candidate rejected for the exposure chain. 1,058 rows with a numerical logBB, 948 distinct PubChem CIDs, from 50 published resources. | Licence CC0 1.0 Universal, verified twice in the provid
+SKIPother      refere  4868 turei2026omnipath :: Quoted: "Causality of interactions is represented by three columns (is_directed, is_stimulation, is_inhibition); in addition, "consensus" alternatives of these columns provide a majority vote across all resources." Licence: "This is an Open Access article dist
+unverified     refere  6288 torpy2001cbgnull :: The tables are still unread: Europe PMC isOpenAccess N with no PMC copy, and the Unpaywall route academic.oup.com answered HTTP 403, for its robots file as well.
+unverified     refere  6357 kuehn1996hrh2gq :: Licence unverified: the page states "Copyright \copyright{} 1996 by The Endocrine Society" and no licence
+unverified     refere  6399 leopoldt1997sf9gproteins :: Licence unverified: the page states "\copyright{} Springer-Verlag 1997" and no licence
+unverified     refere  6426 hill1997iupharhistamine :: Licence unverified: the page states "Copyright \copyright{} 1997 by The American Society for Pharmacology and Experimental Therapeutics" and no licence
+no_crossref_li refere  6452 sunahara1996complexity :: Pinned at data/raw/supplied\_papers/pmid8725398\_sunahara1996.pdf ({SHA}-256 a11ceaf5..., 1,268,126 bytes, 20 pages, printed 461-480, gitignored and not redistributed). | Not open access. | LICENCE READ ON THE PAPER AND RESTRICTIVE: "Copyright \copyright{} 199
+SKIPother      refere  6538 taussig1994bidirectional :: Licence {CC} {BY}, read on the foot of p. 6093 of the publisher's own page, "This is an Open Access article under the {CC} {BY} license"; no version number is stated there
+unverified     refere  6573 hermans2003multiplicity :: The review that states the owner's objection of docs/open\_decisions.md 9.20 in the field's own terms. | Licence read and it is not open: "\copyright{} 2003 Elsevier Science Inc. | All rights reserved"
+unverified     refere  6603 kenakin1997stoichiometry :: Licence read and it is not open: "Copyright \copyright{} 1997, Elsevier Science Ltd. | All rights reserved"
+SKIPother      refere  6633 schoneberg2021gpcrmutations :: Read in full from the owner's supplied {PDF}, 26 October 2026; the earlier pass had only the abstract, the article having no {PMC} identifier despite its open licence. | Licence {CC} {BY-NC} 4.0, read on p. 89 of the publisher's own page: "This is an open acce
+unverified     refere  6669 fukami2018gpcrgof :: Licence unverified: the page states "\copyright{} 2017 John Wiley \& Sons Ltd" and no licence. | The per-page Wiley download stamp that ends "{OA} articles are governed by the applicable Creative Commons License" is boilerplate on every Wiley download and is n
+unverified     refere  6701 parma1995tshrsomatic :: Licence unverified: the page states "Copyright \copyright{} 1995 by The Endocrine Society" and no licence
+SKIPother      refere  6733 langthaler2023minipig :: CC BY-NC-ND 4.0, read on its own first page.
+unverified     refere  6758 gustafsson2019regional :: Open access (Scientific Reports); | Europe PMC isOpenAccess Y
+unverified     refere  6771 friden2011phpartition :: Not open access (Europe PMC isOpenAccess N, inPMC N); year 2011 is the journal-issue year, PubMed records the electronic publication as 13 December 2010
+unverified     refere  6784 friden2010residualblood :: Europe PMC isOpenAccess N but inPMC Y (PMC2949109)
+unverified     refere  6797 mateus2014cellbased :: Europe PMC isOpenAccess Y (PMC3985417)
+unverified     refere  6810 longhi2011transil :: Not open access (Europe PMC isOpenAccess N, inPMC N); year 2011 is the journal-issue year, PubMed records the electronic publication as 11 November 2010
+unverified     refere  6823 wan2007pooled :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere  6836 fagerholm2021labvariability :: Not open access (Europe PMC isOpenAccess N)
+unverified     refere  6849 kazmi2026iqconsortium :: LICENCE VERIFIED AND RESTRICTIVE: "0090-9556/(c) 2026 American Society for Pharmacology and Experimental Therapeutics. | All rights reserved, including those for text and data mining, AI training, and similar technologies" (page 1 footer, repeated on page 2); 
+tdm_only_recor refere  6862 wang2014ppbvariability :: LICENCE VERIFIED AND RESTRICTIVE: "(c) 2014 Wiley Periodicals, Inc. and the American Pharmacists Association" - the publisher's own copyright line, carried in the article's abstract text and read there in two places on 27 October 2026, PubMed 25116691 and Euro
+tdm_only_recor refere  6875 ryu2019orthogonalppb :: LICENCE VERIFIED AND RESTRICTIVE: "Copyright (c) 2019 American Pharmacists Association(R). | All rights reserved." (PubMed copyright record for PMID 31419399, read 27 October 2026, which types it "All rights reserved"), corroborated by Crossref, which register
+tdm_only_recor refere  6888 lynn2025crossspeciesplasma :: THE GOVERNMENT-AUTHORED CROSS-SPECIES PLASMA-BINDING SOURCE, and the one of the three that bears on BOTH error terms of amendment item 36 - the species translation and the measurement noise. | ABSTRACT ONLY: THE FULL TEXT WAS NOT REACHED, and the brief that co
+unverified     refere  6901 di2017proteinbinding :: Not open access (Europe PMC isOpenAccess N)
+unverified     refere  6914 riccardi2015challenging :: Not open access (Europe PMC isOpenAccess N)
+unverified     refere  6927 hammarlundudenaes2008rateextent :: Open access (Europe PMC isOpenAccess Y, PMC2469271)
+unverified     refere  6940 nicolai2020llcpk1 :: Not open access (Europe PMC isOpenAccess N)
+unverified     refere  6953 storelli2021ref :: Open access (Europe PMC isOpenAccess Y, PMC8360000)
+unverified     refere  6966 summerfield2008prediction :: Not open access (Europe PMC isOpenAccess N)
+unverified     refere  6979 summerfield2016uptake :: Not open access (Europe PMC isOpenAccess N)
+unverified     refere  6992 syvanen2009speciesdifferences :: Not open access (Europe PMC isOpenAccess N, inPMC N); year 2009 is the journal-issue year, PubMed records the electronic publication as 1 December 2008
+unverified     refere  7005 uchida2020transporters :: Not open access (Europe PMC isOpenAccess N)
+unverified     refere  7018 bao2020glioblastoma :: Europe PMC isOpenAccess N but inPMC Y (PMC7167337)
+unverified     refere  7031 zhang2023abctransporters :: Open access (Europe PMC isOpenAccess Y, PMC10221359)
+unverified     refere  7044 verscheijden2021pgpactivity :: Open access (Europe PMC isOpenAccess Y, PMC8380243)
+unverified     refere  7057 shannon2013microdialysis :: Open access (Europe PMC isOpenAccess Y, PMC3663257)
+unverified     refere  7070 granerud2025microdialysis :: Open access (Europe PMC isOpenAccess Y, PMC11889025)
+unverified     refere  7083 dolgikh2016qsar :: Not open access (Europe PMC isOpenAccess N)
+SKIPother      refere  7096 kondapalli2014endosomalnhe :: Two isoforms, NHE6 and NHE9 are highly expressed in brain, including hippocampus and cortex." Licence CC BY, read on the publisher's page on Fable on 28 November 2026: "This is an open-access article distributed under the terms of the Creative Commons Attribut
+unverified     refere  7110 gilfillan2008slc9a6 :: Quoted: "identified a deletion in the SLC9A6 gene encoding the Na(+)/H(+) exchanger NHE6" and "Subsequently, other mutations were found in a male with mental retardation (MR) who had been investigated for Angelman syndrome and in two XLMR families with epileps
+unverified     refere  7133 alexander2013conciseguidegpcr :: Licence verified by quotation from the article's own permissions block: "Copyright \copyright{} 2013 The British Pharmacological Society This is an open access article under the terms of the Creative Commons Attribution License, which permits use, distribution
+unverified     refere  7169 alexander2025conciseguidegpcr :: Licence verified by quotation from the article's own permissions block: "This is an open access article under the terms of the Creative Commons Attribution License, which permits use, distribution and reproduction in any medium, provided the original work is p
+unverified     refere  7206 panula2015iupharhistamine :: In {PMC} (Europe {PMC} inPMC Y, {PMC4485016}) but NOT in Europe {PMC}'s open-access subset (isOpenAccess N); the {PMC} record states "Copyright \copyright{} 2015 by The American Society for Pharmacology and Experimental Therapeutics" and names no licence, so t
+unverified     refere  7219 mondillo2005leydig :: Not open access at the publisher (Europe {PMC} isOpenAccess N, inPMC N, no {PMC} identifier); year 2005 is the journal-issue year, and the Europe {PMC} record gives the electronic publication as 25 May 2005 and the issue as November 2005, as does the repositor
+SKIPother      refere  7410 lee2015cytoplasmic :: Whether Vamp1 is among the 109 targets is in the supplementary table NIHMS745298-supplement-3.xls, NOT READ: Elsevier's ars.els-cdn.com robots file disallows it, Europe PMC serves no supplementary files for this non-open-access article, and PMC's download answ
+unverified     refere  7436 wellnerkienitz2003atrialh2 :: Not open access (Europe {PMC} isOpenAccess N, inPMC N; its full-text link is marked "Subscription required"); licence UNVERIFIED, no licence statement read
+unverified     refere  7449 wang1996parietalh2 :: Not open access (Europe {PMC} isOpenAccess N, inPMC N, full-text link "Subscription required"); licence UNVERIFIED, no licence statement read
+unverified     refere  7462 mitsuhashi1989hl60h2 :: Licence UNVERIFIED: Europe {PMC}'s record holds a license field reading "cc by" beside isOpenAccess N and inPMC N, and no licence statement was read on the paper, so the field is recorded here and not relied on
+unverified     refere  7475 zhu1994dualsignaling :: No transducer is identified for the second arm: pertussis toxin insensitive by citation (pp. 467-468), {Gq}-family alpha subunits and free beta-gamma both left open (p. 467), and "Caution should be used when interpreting dual coupling results in physiological 
+unverified     refere  7488 karnik2017mas1 :: Pinned at data/raw/supplied\_papers/mas1\_iuphar\_review\_22\_karnik2017.pdf ({SHA}-256 7ce3a7fb981bbfd5..., 936,379 bytes, 17 pages, printed 737-753, gitignored and not redistributed); the {PDF}-to-printed offset is 736. | LICENCE, read on the paper, p. 737: 
+SKIPother      refere  7502 antonopoulos2026zeroshot :: Licence {CC} {BY} 4.0, read on p. 1 ("distributed under the terms of the Creative Commons Attribution License"), the version from the Europe {PMC} {XML} license\_ref.
+unverified     refere  7515 rivera1999kcc2 :: Europe {PMC} records isOpenAccess N (checked on Fable, 4 November 2026); every field read from the PubMed record and confirmed against Europe {PMC}.
+unverified     refere  7528 benari2002excitatory :: Europe {PMC} records isOpenAccess N (checked on Fable, 4 November 2026); every field read from the PubMed record and confirmed against Europe {PMC}.
+unverified     refere  7541 staley1992shunting :: Europe {PMC} records isOpenAccess N (checked on Fable, 4 November 2026); every field read from the PubMed record and confirmed against Europe {PMC}.
+unverified     refere  7554 kager2000simulated :: Abstract only; not open access (Europe {PMC} isOpenAccess N, checked on Fable 4 November 2026); every field read from the PubMed record and confirmed against Europe {PMC}.
+unverified     refere  7568 hubel2014dynamics :: FULL TEXT read on Fable in PubMed Central on 4 November 2026; open access (Europe {PMC} isOpenAccess Y); every field read from the PubMed record and confirmed against Europe {PMC}.
+unverified     refere  7580 mayer1987permeation :: Not open access (Europe PMC isOpenAccess N)
+unverified     refere  7592 jonas1992glutamate :: Not open access
+SKIPother      refere  7605 haghighi2000molecular :: Europe PMC inPMC Y, licence cc by-nc-sa
+unverified     refere  7618 yang1990ion :: Europe PMC isOpenAccess Y, licence cc by-nc-sa (PMC2229030); the full-text XML service returned the front matter only
+unverified     refere  7631 brown1998ion :: Not open access
+unverified     refere  7644 davies1999ht3b :: Not open access
+unverified     refere  7657 evans1996ionic :: Not open access
+unverified     refere  7670 virginio1998calcium :: Not open access
+SKIPother      refere  7683 egan2004contribution :: Europe PMC inPMC Y, licence cc by-nc-sa
+unverified     refere  7695 macri2012architecture :: Licence not verified in this pass (Scientific Reports; the article page was not read)
+unverified     refere  7708 wollmuth1992ionic :: Europe PMC isOpenAccess Y, licence cc by-nc-sa (PMC2229118); the full-text XML service returned the front matter only
+unverified     refere  7721 launay2002trpm4 :: Not open access
+unverified     refere  7734 hofmann2003trpm5 :: Not open access
+unverified     refere  7747 lu2007neuronal :: Full text read on Fable 6 November 2026 in the PDF the owner supplied, data/raw/supplied_papers/pmid17448995_lu2007.pdf, SHA-256 a23f4f2fa5ecbcd3213661fd0fdce0a30c7109b084ba33803183107a34b55fa1 (13 pages; data/raw is gitignored, so it is not redistributed). | 
+unverified     refere  7772 bormann1987mechanism :: "The permeability sequence for large polyatomic anions was formate greater than bicarbonate greater than acetate" (abstract, {PubMed} 2443667, read 5 November 2026). **FULL TEXT NOW HELD, read on Fable on 7 November 2026** in the {PDF} the owner supplied that 
+unverified     refere  7837 ma2011twik1 :: Not open access
+unverified     refere  7850 hille1972permeability :: Europe PMC isOpenAccess Y, licence cc by-nc-sa
+SKIPother      refere  7876 jahr1990voltage :: Europe PMC inPMC Y, licence cc by-nc-sa
+unverified     refere  7888 ascher1988role :: Not open access
+unverified     refere  7901 vernino1992calcium :: Not open access
+unverified     refere  7914 adams1980permeability :: Europe PMC isOpenAccess Y, licence cc by-nc-sa
+unverified     refere  7927 waldmann1997proton :: Not open access
+unverified     refere  7940 ludwig1998family :: Not open access
+unverified     refere  7953 silver1990intracellular :: TYPESET PAGE HELD AND READ: the owner supplied the publisher's scan on 6 November 2026 as data/raw/supplied_papers/pmid2163431_silver1990.pdf (SHA-256 dc7186fa3d95dbec674b637d90a173ae9ebd1cb8471da21ebfad5aa442931c1b, 30 pages, pinned beside it; data/raw is git
+unverified     refere  7966 dreyfus2010selective :: FULL TEXT, read on Fable on 6 November 2026 as the author manuscript (UKMS28537, PMC2880440) through NCBI's PMC BioC text-mining service on www.ncbi.nlm.nih.gov (robots allowed; | HTTP 200, 87,366 bytes, SHA-256 0800ba7a...bb19d4392), whose licence line reads 
+unverified     refere  7979 hughes1999thalamocortical :: FULL TEXT, all 12 of its 12 text passages read on Fable on 6 November 2026 through the Wiley Scholar Gateway (search_wiley_fulltext, which returns the article's text in passages; its record says isOpenAccess false; the gateway's extraction drops the signs +/-,
+unverified     refere  7992 crunelli2005window :: FULL TEXT, 12 of its 13 text passages read on Fable on 6 November 2026 through the Wiley Scholar Gateway (search_wiley_fulltext; its record says isOpenAccess false; passage 5, the opening of "Physiological expression of I(Twindow)", was not returned by three q
+unverified     refere  8005 nutter1995monovalent :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by-nc-sa
+unverified     refere  8018 sacchi2011changes :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by
+unverified     refere  8031 chua2020nalcn :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by-nc
+unverified     refere  8045 lu2010extracellular :: Full text read on Fable 6 November 2026 in the owner-supplied NIH author manuscript (file name nihms-240231) data/raw/supplied_papers/pmid21040849_lu2010.pdf, SHA-256 bbd9af11d6dfbbea27cefdb2b4f0c093415781881db618fc75d30ecda52ec39b (24 pages; data/raw is gitig
+unverified     refere  8065 darrigo2024tauramd :: Open access: Europe PMC license field "cc by", isOpenAccess Y; | PubMed copyright statement "© 2024.
+unverified     refere  8078 nooren2003transient :: Not open access (Europe PMC isOpenAccess N, inPMC N); publisher copyright (Elsevier)
+unverified     refere  8091 choi2004dynamic :: Europe PMC isOpenAccess N, inPMC Y, no licence field; publisher copyright (Wiley / International Society for Neurochemistry)
+unverified     refere  8104 sharp1991cfos :: Europe PMC license field "cc by-nc-sa", isOpenAccess N, inPMC Y; | PMC copyright statement "© 1991 by Society for Neuroscience"; the journal's own licence page was not read
+unverified     refere  8117 ziada2022residence :: Not open access (Europe PMC isOpenAccess N, inPMC N); publisher copyright (ACS).
+unverified     refere  8130 halnes2013electrodiffusive :: CC BY 4.0, verified: PMC record via the PubMed server's copyright tool, "license": "CC BY 4.0", statement "© 2013 Halnes et al"; | Europe PMC license field "cc by", isOpenAccess Y
+unverified     refere  8143 chang1997gsh :: Not open access (Europe PMC isOpenAccess N, inPMC N); publisher copyright (Springer / Humana)
+SKIPverified   refere  8156 wu2018celltype :: FULL TEXT read on Fable on 6 November 2026 (PubMed Central PMC6199353, and the Europe PMC fullTextXML of the same record for the licence). | CC BY 4.0, read in the article's own permissions block: "This is an open-access article distributed under the terms of 
+SKIPverified   refere  8170 hay2011models :: CC BY, read in the article's own permissions block: "This is an open-access article distributed under the terms of the Creative Commons Attribution License".
+SKIPother      refere  8184 almog2009characterization :: Open access, PLoS ONE.
+unverified     refere  8197 isope2005low :: ABSTRACT, RESULTS, DISCUSSION AND TABLE 1 ONLY, read on Fable on 6 November 2026 through the Wiley Scholar Gateway full-text service (the article is not open access: Europe PMC lists no PMCID and isOpenAccess N).
+unverified     refere  8211 avery1996multiple :: OpenAlex lists the jneurosci.org PDF as cc-by-nc-sa, which is the address answering 403.
+unverified     refere  8224 magee1996dihydropyridine :: Europe PMC lists no PMCID and isOpenAccess N; the Wiley Scholar Gateway does not cover Journal of Neurophysiology).
+unverified     refere  8238 puopolo2007roles :: OpenAlex lists the jneurosci.org PDF as cc-by-nc-sa, which is the address answering 403.
+unverified     refere  8266 lynagh2020asicselectivity :: Open access, Europe PMC isOpenAccess Y, licence CC BY-NC-SA
+unverified     refere  8290 bobkov2011trpa1pore :: Not open access (Europe PMC isOpenAccess N, inPMC Y, no licence recorded); the PMC copy is the NIH author manuscript, and Europe PMC's own fullTextXML service answered HTTP 500 for it
+unverified     refere  8318 perszyk2020nmdabiased :: Europe PMC isOpenAccess Y, inPMC Y, no licence recorded
+unverified     refere  8339 vallee2021enacdegselectivity :: Open access, Europe PMC isOpenAccess Y, licence CC BY
+unverified     refere  8361 alexander2023conciseguideionchannels :: Open access, Europe PMC isOpenAccess Y, licence CC BY.
+unverified     refere  8397 meyer2004serotonin :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere  8410 ludden1991nonlinear :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere  8423 ghabrial1994product :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere  8448 starkov2004kgdhcros :: Europe PMC isOpenAccess N
+unverified     refere  8461 tretter2004kgdhros :: Europe PMC isOpenAccess N
+unverified     refere  8474 tretter2000krebsinhibition :: Europe PMC isOpenAccess N
+unverified     refere  8487 quinlan2014oxoaciddehydrogenases :: Europe PMC isOpenAccess N
+unverified     refere  8500 quinlan2012complexii :: Europe PMC isOpenAccess N
+unverified     refere  8513 orr2012mgpdh :: Europe PMC isOpenAccess N
+unverified     refere  8526 mracek2014mgpdhros :: Europe PMC isOpenAccess N
+unverified     refere  8539 treberg2011twositescomplexi :: Europe PMC isOpenAccess N
+unverified     refere  8552 goncalves2015sitesrestexercise :: Europe PMC isOpenAccess N
+unverified     refere  8565 robb2018retcomplexi :: Europe PMC isOpenAccess Y
+unverified     refere  8578 chouchani2014succinateret :: Europe PMC isOpenAccess Y
+unverified     refere  8591 korshunov1997protonicpotential :: Europe PMC isOpenAccess N
+unverified     refere  8604 nultonpersson2001modulation :: Europe PMC isOpenAccess N
+unverified     refere  8617 moser2009complexiioxaloacetate :: Europe PMC isOpenAccess N
+unverified     refere  8630 humphries1998lipoicacidhne :: Europe PMC isOpenAccess N
+unverified     refere  8643 applegate2008kgdhglutathionylation :: Europe PMC isOpenAccess N
+unverified     refere  8656 yan2013dldhinactivation :: Europe PMC isOpenAccess N
+unverified     refere  8669 horvath2022kgdhcsubunitret :: Open access; | Europe PMC isOpenAccess Y
+unverified     refere  8682 chalifoux2023pdhkgdhperoxide :: Open access; | Europe PMC isOpenAccess Y
+unverified     refere  8695 radi1994peroxynitriteelectrontransport :: Europe PMC isOpenAccess N
+unverified     refere  8708 cassina1996nitricoxideperoxynitrite :: Europe PMC isOpenAccess N
+unverified     refere  8721 ferrersueta2006manganeseporphyrins :: Europe PMC isOpenAccess N
+unverified     refere  8734 powell2003mnsodenzymeactivities :: Europe PMC isOpenAccess N
+unverified     refere  8747 zhang1990oxidativeinactivation :: Europe PMC isOpenAccess N
+unverified     refere  8765 nakamura2005fournhe :: Licence "cc by" by Europe PMC's metadata but isOpenAccess N, a combination not reconciled, so treat the licence as unverified until read on the publisher's page.
+unverified     refere  8778 ohgaki2008rack1 :: These results indicate that RACK1 plays a role in regulating the distribution of NHE6 between endosomes and the plasma membrane and contributes to maintaining luminal pH of the endocytic recycling compartments." Licence "cc by" by Europe PMC's metadata but isO
+unverified     refere  8792 morrow2008autismloci :: No licence metadata in PubMed or PMC.
+unverified     refere  8806 garbern2010slc9a6tau :: Not open: "All rights reserved" by PMC's copyright record (Oxford University Press on behalf of the Guarantors of Brain).
+unverified     refere  8820 deane2013nhe6spines :: Significantly, NHE6-containing vesicles exhibited enhanced translocation to dendritic spine heads during NMDA receptor (NMDAR)-dependent long-term potentiation." Licence "cc by-nc-sa" by Europe PMC's metadata but isOpenAccess N, and PMC records only "Copyright
+unverified     refere  8834 ouyang2013nhe6trkb :: Not open: "Copyright (c) 2013 Elsevier Inc. | All rights reserved." by PMC's copyright record.
+unverified     refere  8847 kondapalli2013nhe9 :: Open access by Europe PMC's isOpenAccess flag; no licence type in the metadata, so the licence itself is unverified.
+unverified     refere  8861 kucharava2020nhe6hearing :: Open access, licence CC BY by Europe PMC's metadata, not read on the page.
+unverified     refere  8875 lizarraga2021csipscneurons :: No licence metadata in Europe PMC and isOpenAccess N.
+unverified     refere  8889 pescosolido2021nhe6lysosome :: Open access, licence CC BY by Europe PMC's metadata, not read on the page.
+unverified     refere  8903 lee2022nhe6ratlysosome :: Not open: "All rights reserved" by PubMed's copyright record (Oxford University Press on behalf of the Guarantors of Brain).
+unverified     refere  8915 ilie2019slc9a6gain :: Not open: "Copyright (c) 2018 Elsevier Inc. | All rights reserved." Read through the PubMed API on Fable, 7 November 2026
+unverified     refere  8928 gao2025nhe6trkbagonist :: Licence "cc by-nc" by Europe PMC's metadata but isOpenAccess N, so unverified.
+unverified     refere  8941 laskysu2008adhdgwas :: No licence metadata; | "Copyright 2008 Wiley-Liss, Inc." by PubMed's copyright record.
+unverified     refere  8955 markunas2010slc9a9adhd :: No licence metadata; | "(c) 2010 Wolters Kluwer Health | Lippincott Williams & Wilkins." by PMC's copyright record.
+unverified     refere  8968 zhangjames2019slc9a9network :: No licence metadata in PubMed or Europe PMC.
+unverified     refere  8981 losurdo2026signor :: Open access; | Europe PMC isOpenAccess Y
+unverified     refere  8994 hornbeck2015phosphositeplus :: The full text carries no licence sentence; the licence (CC BY-NC-SA 3.0) is known to the project only from OmniPath's resources listing, read 7 November 2026. | Open access; | Europe PMC isOpenAccess Y
+unverified     refere  9012 ulrich2003differential :: Europe {PMC} records isOpenAccess N and no {PMCID} (checked on Fable, 7 November 2026).
+unverified     refere  9025 mitchell2003shunting :: Europe {PMC} records isOpenAccess N and no {PMCID} (checked on Fable, 7 November 2026).
+unverified     refere  9038 farrant2005variations :: Europe {PMC} records isOpenAccess N and no {PMCID} (checked on Fable, 7 November 2026).
+unverified     refere  9051 nusser2002selective :: Europe {PMC} records isOpenAccess N and no {PMCID} (checked on Fable, 7 November 2026).
+unverified     refere  9064 bieda2004major :: Europe {PMC} records isOpenAccess N and no {PMCID} (checked on Fable, 7 November 2026).
+unverified     refere  9078 caraiscos2004selective :: Europe {PMC} gives license cc by-nc-sa with isOpenAccess N (checked on Fable, 7 November 2026), and the {DOI} is recorded there in lower case, normalised here to the journal's own capitalisation.
+unverified     refere  9092 cheng2006alpha5 :: Europe {PMC} gives license cc by-nc-sa with isOpenAccess N (checked on Fable, 7 November 2026), and records the {DOI} in lower case, normalised here.
+unverified     refere  9106 stell2003neuroactive :: Europe {PMC} records isOpenAccess N (checked on Fable, 7 November 2026).
+unverified     refere  9120 maguire2014extrasynaptic :: ABSTRACT ONLY is held: the {PMC} record PMC3957119 returned an empty full-text body through the PubMed {MCP} on 7 November 2026, and Europe {PMC} records isOpenAccess N.
+unverified     refere  9134 pavlov2009outwardly :: Europe {PMC} gives license cc by-nc-sa with isOpenAccess N (checked on Fable, 7 November 2026), records the {DOI} in lower case, normalised here, and lists "Pavlov I" twice in its author list, which is a Europe {PMC} duplication: the five-author list above is 
+unverified     refere  9147 milenkovic2011development :: Europe {PMC} records isOpenAccess N and no {PMCID} (checked on Fable, 7 November 2026).
+unverified     refere  9160 martiszus2021enhanced :: Europe PMC isOpenAccess Y, inPMC Y, licence cc0
+unverified     refere  9174 forsberg2025evaluation :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by-nc
+unverified     refere  9188 lee2019methylation :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by
+unverified     refere  9202 chen2010presynaptic :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by
+unverified     refere  9215 smith2004recordings :: ONLY THE ABSTRACT IS HELD: Europe PMC reports isOpenAccess N and inPMC N, and no PMCID exists, so the full text was not read.
+unverified     refere  9229 kang2022structure :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by
+unverified     refere  9243 zhou2022architecture :: Europe PMC isOpenAccess Y, inPMC Y, licence cc by
+unverified     refere  9256 carlyle2017multiregional :: Europe PMC isOpenAccess Y, no licence field)
+unverified     refere  9269 kim2014draft :: Europe PMC isOpenAccess Y, PMC4403737)
+unverified     refere  9282 wang2019deep :: Europe PMC isOpenAccess Y, licence CC BY, PMC6379049)
+unverified     refere  9295 samaras2020proteomicsdb :: Europe PMC isOpenAccess Y, licence CC BY-NC)
+SKIPother      refere  9350 slee2013requirement :: CC BY-NC-ND per the Europe PMC licence field.
+SKIPother      refere  9471 chen2023pin1 :: CC BY per the Europe PMC licence field.
+SKIPother      refere  9525 yu2011chk2 :: CC BY-NC per the Europe PMC licence field.
+unverified     refere  9781 hu2008notch :: Europe PMC isOpenAccess N, inPMC Y (PMC2585039)
+unverified     refere  9794 sugita2015hes1 :: Europe PMC isOpenAccess N, inPMC Y (PMC4364241)
+unverified     refere  9807 mishra2016fra1 :: Europe PMC isOpenAccess N, inPMC Y (PMC5105182)
+unverified     refere  9820 zhong2012mcl1 :: Open access (Europe PMC isOpenAccess Y, PMC3256233)
+unverified     refere  9833 takeshita2004tlr9 :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere  9846 wang1999adrenomedullin :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere  9859 ozawa2004adrenomedullin :: Not open access (Europe PMC isOpenAccess N, inPMC N);
+unverified     refere  9872 pastorcic2003elk1 :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere  9885 lovell2016amyloid :: Europe PMC isOpenAccess N, inPMC Y (PMC6025774)
+unverified     refere  9898 hou2007upa :: Not open access (Europe PMC isOpenAccess N, inPMC N);
+unverified     refere  9911 alfano2010upa :: Europe PMC isOpenAccess N, inPMC Y (PMC2838082)
+unverified     refere  9924 zhong2011gata6 :: Open access (Europe PMC isOpenAccess Y, PMC3139620)
+unverified     refere  9937 amin2011nhe2 :: Europe PMC isOpenAccess N, inPMC Y (PMC2990806); year 2011 is the journal-issue year (volume 17, issue 3), PubMed records the electronic publication as 18 August 2010
+unverified     refere 10167 oakley2003basal :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10180 wu2014monoamine :: Europe PMC isOpenAccess N, inPMC Y (PMC4071401)
+unverified     refere 10193 yang20224sc202 :: Open access (Europe PMC isOpenAccess Y, PMC10184781)
+unverified     refere 10206 farkas2013wild :: Open access (Europe PMC isOpenAccess Y, PMC3765348)
+unverified     refere 10219 johnsen2002transcriptional :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10232 hyder2009regulation :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10245 perez1993repression :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10258 noti2000structural :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10271 panda2001sox9 :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10284 coskun2012tnf :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10297 lee2001cd99 :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10310 lee2011nuclear :: Europe PMC isOpenAccess N, inPMC Y (PMC3887681)
+unverified     refere 10452 ye2021lncrna :: Open access (Europe PMC isOpenAccess Y).
+unverified     refere 10556 zhao2012nfkb1 :: Open access (Europe PMC isOpenAccess Y)
+unverified     refere 10621 hines2004dihydroxyvitamin :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10634 haussler2021vitamin :: Open access (Europe PMC isOpenAccess Y, PMC7839824)
+unverified     refere 10647 fang2008p300 :: In PMC (PMC2596376), Europe PMC isOpenAccess N
+unverified     refere 10660 ashida2002effects :: In PMC (PMC12164406), Europe PMC isOpenAccess N
+unverified     refere 10673 nakagawa2001role :: Cited by CollecTRI2 behind VHL-CA9 repression; its own data concern promoter methylation and the VHL statement is background: "Wild-type VHL was recently described to down-regulate MN/CA9 in RCC cell lines, and the molecular mechanism of MN/CA9 and VHL in rena
+unverified     refere 10686 staehler2005targeted :: A review cited by CollecTRI2 behind VHL-CA9 repression, consistent with its text: "Carbonic anhydrase IX and signaling via the epidermal growth factor receptor (EGFR) are involved in tumor cell proliferation and are also up regulated by mutation in the VHL gen
+unverified     refere 10699 yugawa2007regulation :: In PMC (PMC1899981), Europe PMC isOpenAccess N
+unverified     refere 10712 yugawa2010deltanp63alpha :: TP53-NOTCH1; cited by both releases, by the 2023 release behind repression, but the repressor it reports is DeltaNp63alpha, and p53's own effect is induction: "Conversely, overexpression of DeltaNp63alpha decreased basal levels of Notch1, increased proliferati
+unverified     refere 10725 lion2013interaction :: In PMC (PMC3674086), Europe PMC isOpenAccess N
+unverified     refere 10738 bae2013mutant :: Open access (Europe PMC isOpenAccess Y, PMC3741485)
+unverified     refere 10751 laws2004p53 :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10764 desplats2012synuclein :: TP53-NOTCH1, repression in rat hippocampal neurons; cited by both releases, by CollecTRI2 behind activation: "In vivo binding of p53 represses the transcription of Notch1 in neurons." In PMC (PMC3442504), Europe PMC isOpenAccess N
+unverified     refere 10777 desdouets1996atf :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10790 kothapalli2003prostacylin :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10803 kamiya2007phosphorylation :: CREB1-CCNA2, the one repression report, by phosphorylated CREB in vascular smooth muscle cells; cited by both releases, by CollecTRI2 behind activation: "Conversely, inhibition of CREB phosphorylation with a CREB mutant in which the phosphorylation site at ser
+unverified     refere 10816 yoshizumi1997down :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10829 yang1998sp1 :: Sp3 moderately repressed Sp1-mediated LPL promoter activation when both were co-expressed in SL2 cells." Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10842 hughes2002novel :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10855 harris2008interferon :: Open access (Europe PMC isOpenAccess Y, PMC2586094)
+unverified     refere 10868 wang2013nuclear :: RELA-TRPC6, repression in human mesangial cells, with p65 ChIP at the TRPC6 promoter; cited by both releases, by CollecTRI2 behind activation: "Furthermore, specific knockdown of p65, but not p50, prevented an H2O2 inhibitory effect on TRPC6 protein expression
+unverified     refere 10880 kuang2019snp :: Open access (Europe PMC isOpenAccess Y, PMC6590578)
+unverified     refere 10893 kiela2003transcriptional :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10906 malakooti2006transcriptional :: In PMC (PMC1462713), Europe PMC isOpenAccess N
+unverified     refere 10919 amin2006ifn :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10932 dey1994repression :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10945 jin1999transcriptional :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10958 lou2022osi :: Not open access (Europe PMC isOpenAccess N, inPMC N)
+unverified     refere 10971 amente2011myc :: The one id the 2023 release cites for MYC-FOXO3, behind its default activation; the paper concerns Myc antagonising FOXO3a at FOXO3a's own target genes, not FOXO3 transcription, so it is classed indirect: "We observed that following activation, Myc is rapidly 
+unverified     refere 11396 bergman2018anticholinergic :: Europe PMC isOpenAccess N, in PMC as PMC6491293;
+unverified     refere 11409 avillach2014coprescription :: Abstract only; not open access (Europe PMC isOpenAccess N).
+unverified     refere 11422 shaffer2004tardive :: Abstract only; not open access (Europe PMC isOpenAccess N).
+unverified     refere 11435 fusaroli2026pitfalls :: Open access (Europe PMC isOpenAccess Y, PMC12860863).
+SKIPother      refere 11448 leiserson2015pancancer :: "The insulated heat model can also described in terms of a random walk with restart"; undirected diffusion gives "'hot' stars determined by a single high-scoring node and the immediate neighbors of this node" and "HotNet2 returns >80% fewer hot stars/spiders t
+no_crossref_li refere 11743 goldbeter1981amplified :: Licence unverified: no statement on the pages, PMC and Crossref carry none, OpenAlex oa\_status green via PMC; quotation only
+unverified     refere 11770 cressman2009influence :: Europe {PMC} isOpenAccess N, inPMC Y; every field read from the PubMed record and confirmed against Europe {PMC}.
+unverified     refere 11784 ullah2009influence :: Europe {PMC} isOpenAccess N, inPMC Y; every field read from the PubMed record and confirmed against Europe {PMC}.
+unverified     refere 11797 nicholson1998extracellular :: Abstract only (not open access; | Europe {PMC} isOpenAccess N, checked on Fable 7 November 2026); every field read from the PubMed record and confirmed against Europe {PMC}.
+unverified     refere 11810 jones1987control :: Europe {PMC} isOpenAccess N, checked on Fable 7 November 2026); every field read from the PubMed record and confirmed against Europe {PMC}.
+unverified     refere 11823 heinemann1977ceiling :: Abstract only (not open access; | Europe {PMC} isOpenAccess N, checked on Fable 7 November 2026); every field read from the PubMed record and confirmed against Europe {PMC}.
+unverified     refere 11837 ransom2000activity :: Abstract only (Europe {PMC} isOpenAccess N, checked on Fable 7 November 2026); every field read from the PubMed record and confirmed against Europe {PMC}.
+unverified     refere 11851 larsen2014contributions :: Abstract only (Europe {PMC} isOpenAccess N, checked on Fable 7 November 2026); every field read from the PubMed record and confirmed against Europe {PMC}.
+unverified     refere 11863 kaila1989influence :: Europe {PMC} records isOpenAccess N. **The primary source of the {P\_HCO3}/{P\_Cl} range decision 9.112 had been taking from kaila2014cation**, and the only primary paper found that states the ratio in its abstract.
+unverified     refere 11889 kaila1993role :: ABSTRACT ONLY is held, for the same reason as kaila1989influence: {PMC1175385} is a page scan and Europe {PMC}'s {fullTextXML} answers {HTTP} 500 (tried on Fable, 7 November 2026); isOpenAccess N. **The measurement of {E\_GABA} - {V\_rest} in a mature mammalia
+unverified     refere 11917 selfe2024alloptical :: FULL TEXT HELD AND READ on Fable on 7 November 2026, in Europe {PMC}'s {fullTextXML} of {PMC11484818} (read with experiments/read\_public\_page.py, {SHA-256} 3e03a9334d51d475...); isOpenAccess Y. **This is dusterwald2018chloride, the project's own registered c
+unverified     refere 11959 lombardi2019interactions :: FULL TEXT HELD AND READ on Fable on 7 November 2026, in Europe {PMC}'s {fullTextXML} of {PMC6471822} (experiments/read\_public\_page.py, {SHA-256} 3ca39791e89975d5...); isOpenAccess Y, {MDPI} {CC BY}.
+unverified     refere 11989 boffi2018kcc2 :: FULL TEXT HELD AND READ on Fable on 7 November 2026, in Europe {PMC}'s {fullTextXML} of {PMC5788967} (experiments/read\_public\_page.py, {SHA-256} e93171eb325214c1...); isOpenAccess Y, Frontiers {CC BY}. **The best-matched {pH\_i} source for decision 9.112's b
+unverified     refere 12020 kintner1999invivo :: Europe {PMC} records isOpenAccess N, inPMC N, so no full text was available on 7 November 2026. **The single most useful source for decision 9.112's bicarbonate question: the only one found that measures intracellular and interstitial {pH} IN THE SAME ANIMALS 
+unverified     refere 12049 korzowski2020volumetric :: Europe {PMC} records isOpenAccess N, inPMC N (checked 7 November 2026).
+unverified     refere 12074 kjallquist1969regulation :: Europe {PMC} records isOpenAccess N, inPMC N. **The only direct measurement of a brain INTRACELLULAR bicarbonate concentration this pass found**, and so the corroboration of the Henderson-Hasselbalch route decision 9.112's bicarbonate question needs.
+unverified     refere 12102 arnold1986invivo :: Europe {PMC} records isOpenAccess N, inPMC N.
+unverified     refere 12124 langer2022cerebrospinal :: Europe {PMC} records isOpenAccess Y, {PMC9283163}, so the full text is available if the owner wants it.
+unverified     refere 12151 amos1996role :: Europe {PMC} records isOpenAccess N, inPMC N.
+unverified     refere 12175 mitchell1965acidbase :: NOTHING IS HELD BUT THE {PubMed} RECORD: {PubMed} carries no abstract for this 1965 article ("[Abstract not available]") and Europe {PMC} records isOpenAccess N, inPMC N, so neither abstract nor full text was read on 7 November 2026. | Its {MeSH} terms (Carbon
+unverified     refere 12201 chesler1994determination :: ABSTRACT ONLY is held. {PMC2807131} exists but Europe {PMC}'s {fullTextXML} for it answers {HTTP} 500 (tried on Fable, 7 November 2026) and Europe {PMC} records isOpenAccess N, so the numeric extracellular bicarbonate values this paper measured in brain slices
+unverified     refere 12227 jun2016pore :: Europe {PMC}'s {fullTextXML} for it answers {HTTP} 500 and records isOpenAccess N; pmc.ncbi.nlm.nih.gov/articles/PMC4887682/ answered with a check that the visitor is human, which experiments/read\_public\_page.py reports as a refusal and which was respected.
+unverified     refere 12260 ruusuvuori2010spontaneous :: ABSTRACT ONLY is held: {PMC6633692} exists but Europe {PMC}'s {fullTextXML} for it answers {HTTP} 500 (tried on Fable, 7 November 2026) and Europe {PMC} records isOpenAccess N.
+unverified     refere 12287 fatimashad1993anion :: FULL TEXT HELD, read on Fable on 7 November 2026 in the {PDF} the owner supplied that day (a {JSTOR} copy, stable id 49704, pinned under data/raw/supplied\_papers/, which is gitignored and so not redistributed; the pin file carries its {SHA}-256). **This is th
+unverified     refere 12406 gulacsi2003celltype :: The publisher's page (jneurosci.org) answered HTTP 403, which experiments/read_public_page.py reports as a refusal and which was respected; the second source, PubMed Central PMC6740695, returns an empty body (the 2003 volume is a page scan) and Europe PMC repo
+unverified     refere 12487 dessauer2017iuphar :: Pinned at data/raw/supplied\_papers/pmid28255005\_dessauer2017.pdf; the 8 November copy is {SHA}-256 ceec8456..., 3,743,366 bytes, the 2 November copy was {SHA}-256 3c35fb0f..., 3,705,262 bytes; 47 pages, printed 93-139, gitignored and not redistributed. | LIC
+SKIPverified   refere 12561 tsuboi2005naaa :: Licence read on the PDF, p. 11082: "This is an Open Access article under the CC BY license." Full text supplied by the owner, read 20 November 2026 (PDF, 11 pages, sha256 762af18df5326426c5204d9da224da39b4573ce37642dab2b45fe25f8018ea24).
+SKIPverified   refere 12574 ueda2001acidamidase :: Licence read on the PDF, p. 35552: "This is an Open Access article under the CC BY license." Full text supplied by the owner, read 20 November 2026 (PDF, 6 pages, sha256 8298ae1f717e1154d62030a6867b5c39bca67a3d00fe702e6680e2f95ccf082d).
+unverified     refere 12597 vansteveninck1994effects :: All rights reserved: "Copyright 1994 by Mosby-Year Book, Inc." (p. 535); | Europe PMC gives it as not open access.
+unverified     refere 12610 pogodin2019improving :: Europe PMC isOpenAccess N, inPMC N).
+unverified     refere 12623 cro2020sensitivity :: ABSTRACT ONLY is held; the full text was not read (Europe PMC isOpenAccess N and inPMC N, though its record carries license cc by; the publisher's copy was not tried).
+unverified     refere 12636 leacy2017analyses :: Europe PMC isOpenAccess Y, license cc by) and was not read.
+unverified     refere 12649 copas2000metaanalysis :: ABSTRACT ONLY is held; the full text was not read (Europe PMC isOpenAccess N, inPMC N).
+unverified     refere 12662 kone2019heckmantype :: Europe PMC isOpenAccess Y, license cc by) and was not read.
+unverified     refere 12675 gomes2020estimating :: ABSTRACT ONLY is held; the full text was not read (Europe PMC isOpenAccess N, inPMC N).
+unverified     refere 12688 seaman2013review :: ABSTRACT ONLY is held; the full text was not read (Europe PMC isOpenAccess N, inPMC N).
+unverified     refere 12700 schaefer2015correcting :: Open access, CC BY (Europe PMC isOpenAccess Y, license cc by).
+unverified     refere 12713 sarkar2023online :: Europe PMC isOpenAccess Y, license cc by) and was not read.
+unverified     refere 12726 luck2020reference :: FULL TEXT READ, COPY NOT HELD: the reading pass saved the Europe PMC XML outside the repository, and it is not kept; it is the PubMed Central copy (Europe PMC isOpenAccess Y, no licence stated in the record).
+unverified     refere 12739 oprea2018unexplored :: Europe PMC isOpenAccess N, inPMC Y), but Europe PMC's full-text service answered HTTP 500 on every try of the Fable verification of 24 November 2026, a transient failure and not a refusal, so the full text is still to be read.
+unverified     refere 12752 santos2017comprehensive :: Europe PMC isOpenAccess N, inPMC Y), but Europe PMC's full-text service answered HTTP 500 on every try of that verification, a transient failure and not a refusal, so the full text is still to be read.
+unverified     refere 12765 isigkeit2022consensus :: Open access, CC BY (Europe PMC isOpenAccess Y, license cc by).
+unverified     refere 12778 an2025inertdb :: Open access, CC BY (Europe PMC isOpenAccess Y, license cc by).
+unverified     refere 12791 smajic2025data :: Europe PMC isOpenAccess Y, license cc by) and was not read.
+unverified     refere 12804 kramer2012experimental :: Europe PMC isOpenAccess N, inPMC N).
+unverified     refere 12817 schiebroek2026balancing :: Open access, CC BY (Europe PMC isOpenAccess Y, license cc by).
+unverified     refere 12830 watanabe2018predicting :: Europe PMC isOpenAccess N, inPMC N).
+unverified     refere 12843 ingle2016informing :: "The diverse pharmaceutical and environmental chemical sets exhibit similarities in terms of chemical space (99-82% overlap)"; | Europe PMC isOpenAccess N, inPMC N).
+unverified     refere 12927 hayatirezvan2018sensitivity :: ABSTRACT ONLY is held, from the OpenAlex index; the full text was not read (OpenAlex open-access status bronze).
+unverified     refere 13001 svensson2025enhancing :: ABSTRACT ONLY is held, from the OpenAlex index; the full text was not read, though the article is open access (OpenAlex: gold, cc-by).
+unverified     refere 13010 kaye1989review :: No copyright or licence line on the scanned pages; | Europe PMC gives it as not open access and Crossref gives the publisher's (Wiley) standard terms.
+unverified     refere 13024 vanderlee2007interaction :: "Copyright © 2007, American Society for Microbiology" on the PMC page; | Europe PMC gives it as not open access, with no licence.
+unverified     refere 13037 kariv2001development :: ABSTRACT ONLY; closed access (Europe PMC lists no PMCID, inEPMC N and isOpenAccess N, read 27 November 2026); named in ruling C9 of item 37 as a paper to request.
+SKIPother      refere 13051 kang2023islet :: FULL TEXT HELD: read on Fable on 28 November 2026 as Europe PMC's full-text XML of PMC10150516 (www.ebi.ac.uk/europepmc/webservices/rest/PMC10150516/fullTextXML; saved copy data/raw/public\_pages/fable\_2026-11-28/licences\_b/pages/PMC10150516\_europepmc\_full
+unverified     refere 13082 yao2021taxonomy :: The article is not open access: "Copyright © 2021 Elsevier Inc. | All rights reserved." (PubMed's copyright record; | Europe PMC isOpenAccess N, no licence). | The data are under the Allen Institute's Terms of Use, read 28 November 2026 at alleninstitute.org/l
+SKIPother      refere 13103 pahikkala2015realistic :: FULL TEXT HELD: Europe PMC fullTextXML of PMC4364066 (CC BY), read in full on Fable on 28 November 2026 (saved under data/raw/public\_pages/fable\_2026-11-28/draw\_literature\_a/pages, 1da72bd71eeabbbb).
+SKIPother      refere 13175 nguyen2019phenotypes :: FULL TEXT HELD: Europe PMC fullTextXML of PMC6450952 (CC BY), read on Fable on 28 November 2026 (pages/4d635b090d60dd51).
+SKIPother      refere 13203 minikel2025sideeffects :: FULL TEXT HELD: Europe PMC fullTextXML of PMC11977994 (CC BY), read on Fable on 28 November 2026 (pages/f324c75e2e606d22).
+SKIPother      refere 13227 duffy2020tissue :: FULL TEXT HELD: Europe PMC fullTextXML of PMC11206454 (CC BY-NC), saved 28 November 2026 (pages/18948341d27f015e); only the abstract and the passages on the headline result were read, on Fable.
+SKIPother      refere 13252 minikel2020lof :: FULL TEXT HELD: Europe PMC fullTextXML of PMC7272226 (CC BY), read on Fable on 28 November 2026 (pages/0140d1aca6f47e16; the Discussion read in full, the rest searched).
+unverified     refere 13274 weiss2007rnai :: Europe PMC isOpenAccess N: quotation only.
+SKIPother      refere 13339 kapoor2023leakage :: FULL TEXT HELD: read in full on Fable on 28 November 2026 by the PubMed connector's full-text tool (PMC10499856, CC BY), and saved from Europe PMC's fullTextXML (pages/aab2d4bcc58efe6f). | Open access, CC BY per Europe PMC's licence field.
+SKIPother      refere 13374 joeres2025datasail :: FULL TEXT HELD: read on Fable on 28 November 2026 by the PubMed connector's full-text tool (PMC11978981, CC BY; pages/PMC11978981\_joeres2025\_datasail.txt); the main text read, the NP-hardness proof and Methods not. | Open access, CC BY per Europe PMC's licen
+SKIPother      refere 13412 saeb2017usecase :: FULL TEXT HELD: Europe PMC fullTextXML of PMC5441397 (CC BY), saved 28 November 2026 (pages/0aa8040872f142e4); the abstract and the Introduction (which the pass called Background) read on Fable, the rest searched.
+unverified     refere 13435 moulton2004constrained :: Europe PMC isOpenAccess N).
+unverified     refere 13468 li2016constrained :: Europe PMC isOpenAccess N: quotation only. | Not open access (Europe PMC isOpenAccess N).
+unverified     refere 13600 ying2022roc :: Europe PMC isOpenAccess N: quotation only.
+SKIPother      refere 13647 varma2006biascv :: Open access, CC BY per Europe PMC's licence field.
+unverified     refere 13743 li2018asymptoticrerandomization :: Not open access (Europe PMC isOpenAccess N).
+SKIPother      refere 13773 ivers2012allocation :: Open access, CC BY per Europe PMC's licence field.
+SKIPother      refere 13814 bernett2024cracking :: Open access, CC BY per Europe PMC's licence field.
+unverified     refere 13845 sheridan2013timesplit :: Europe PMC isOpenAccess N).
+unverified     refere 13866 sundar2020debiasing :: Europe PMC isOpenAccess N).
+unverified     refere 13888 wallach2018memorization :: Europe PMC isOpenAccess N).
+unverified     refere 13916 martin2012rationalselection :: Europe PMC isOpenAccess N).
+unverified     refere 13956 sheridan2004similarity :: Europe PMC isOpenAccess N).
+unverified     refere 13976 sheridan2012threedimensions :: Europe PMC isOpenAccess N).
+unverified     refere 13996 hanczar2010smallsampleroc :: ABSTRACT ONLY is held; the full text was not reached (Europe PMC isOpenAccess N, no PubMed Central copy).
+SKIPother      refere 14015 burke2015subgroup :: Open access, CC BY-NC per Europe PMC's licence field.
+SKIPother      refere 14248 hutcheson2011serotonin :: Held: the abstract only (in PubMed Central as PMC3179857 but outside the open-access subset;
+SKIPother      refere 14518 orphadata2025productdescription :: Section IV: "The Orphanet inventory of rare diseases is annotated with Human Phenotype Ontology (HPO) terms".
+SKIPother      refere 15043 kuner1996multiple :: Europe PMC inPMC Y, licence cc by-nc-sa
+SKIPother      refere 15068 chiu2022synaptic :: Europe PMC inPMC Y, open access, licence cc by
+SKIPother      refere 15081 huang2014mg :: Europe PMC inPMC Y, open access, licence cc by
+SKIPother      refere 15146 lyckenvik2025ion :: Europe PMC inPMC Y, open access, licence cc by
+SKIPother      refere 15159 hansen2021structure :: Europe PMC inPMC Y, open access
+SKIPother      refere 15185 weaver2025dynamic :: Europe PMC inPMC Y, open access, licence cc by-nc-nd
+SKIPother      refere 15877 banis2017binding :: FULL TEXT READ (Europe PMC, open access, CC BY, 28 November 2026).
+SKIPother      refere 15933 calvier2017allometric :: Full text read, Europe PMC fullTextXML PMC5315734, 28 November 2026 (CC BY-NC 4.0).
+SKIPother      refere 15946 kim2022time :: Full text read, Europe PMC fullTextXML PMC9780873, 27 November 2026 (CC BY 4.0).
+SKIPother      refere 15959 roberts2010structure :: Full text read, Europe PMC fullTextXML PMC3005109, 27 November 2026 (CC BY-NC).
+SKIPother      refere 15984 wang2025rketamine :: Full text read, Europe PMC fullTextXML PMC12678371, 27 November 2026 (CC BY).
+SKIPother      refere 15997 choi2019interpretation :: Full text read, Europe PMC fullTextXML PMC6523982, 27 November 2026 (CC BY 4.0).
+SKIPother      refere 16010 gaohua2023interplay :: Full text read, Europe PMC fullTextXML PMC10671645, 27 November 2026 (CC BY 4.0).
+SKIPother      refere 16400 lin2023wholebrain :: Full text read (Europe PMC fullTextXML of PMC10083611, 27 November 2026; open access).
+unverified     refere 16452 girgis2016cariprazine :: Europe PMC marks it open access, licence "cc by"; the licence sentence was not located in the saved XML. | The XML's only <permissions> element reads "© Springer-Verlag Berlin Heidelberg 2016": the CC BY reading rests only on Europe PMC's license field, and th
+unverified     refere 16732 plutino2019extracellular :: Europe PMC inPMC N, isOpenAccess N
+unverified     refere 16745 monyer1992heteromeric :: Europe PMC inPMC N, isOpenAccess N
+unverified     refere 16758 monyer1994developmental :: Europe PMC inPMC N, isOpenAccess N
+unverified     refere 16770 weaver2024estimating :: Europe PMC inPMC Y, isOpenAccess N
+SKIPother      refere 16783 dandrea2024selective :: Europe PMC inPMC Y, open access; the article's licence statement: "licensed under a Creative Commons Attribution 4.0 International License"
+SKIPother      refere 16795 dandrea2025reduction :: Europe PMC inPMC Y, open access
+SKIPother      refere 16808 yoshida2022prediction :: Full text read, Europe PMC fullTextXML PMC8742647, 28 November 2026 (CC BY-NC-ND by the Europe PMC record).
+SKIPverified   refere 16821 calvier2019scaling :: Full text read, Europe PMC fullTextXML PMC6505506, 28 November 2026 (CC BY 4.0, read in the XML).
+SKIPother      refere 16834 vanrongen2025changes :: Full text read, Europe PMC fullTextXML PMC12592267, 28 November 2026 (CC BY by the Europe PMC record).
+SKIPverified   refere 16852 ancuceanu2025insilico :: Open access, CC BY 4.0, read in the article's own permissions block: "Licensee MDPI, Basel, Switzerland. | This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativeco
+SKIPverified   refere 16866 rosonovski2024europepmc :: Open access, CC BY 4.0, read in the article's own permissions block: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (https://creativecommons.org/licenses/by/4.0/), which permits unrestricted reuse, distr
+SKIPverified   refere 16885 yu2016pdod :: Licence, read in the article's XML: "Open Access This article is distributed under the terms of the Creative Commons Attribution 4.0 International License"; | Europe PMC licence field "cc by"
+unverified     refere 16918 paull2013tiedie :: All rights reserved." (PMC page), Europe PMC isOpenAccess N: quotation only
+unverified     refere 16946 zhang2012signednp :: Licence not verified (closed; | ACM copyright presumed, not read): quotation of the abstract only
+SKIPverified   refere 16972 schleifer2012pyrazole :: Licence as printed in the article: "Re-use of this article is permitted in accordance with the Creative Commons Deed, Attribution 2.5, which does not permit commercial exploitation" (Europe {PMC}'s record field says "cc by")
+SKIPother      refere 16995 sadana2009physiological :: Copyright S. | Karger {AG} 2009; quotation only
+SKIPother      refere 17018 baldwin2019insights :: Copyright {ASPET} 2019; quotation only
+tdm_only_recor refere 17088 steiner2006adenylyl :: ADDED 28 November 2026: the FULL TEXT IS NOT OPEN by any route a second Fable pass tried that day (Europe {PMC}: isOpenAccess {N}, not in {PMC}, full-text service 404; no {PMC} record for the {PubMed} connector's full-text tool; | Crossref: Elsevier text-minin
+SKIPother      refere 17199 hu2026enhancing :: CC BY.
+SKIPother      refere 17241 hu2025heterogeneous :: CC BY.
+SKIPother      refere 17257 bang2023biomedical :: CC BY.
+SKIPother      refere 17312 lebars2023predicting :: CC BY.
+SKIPverified   refere 17336 khanppnavar2024regulatory :: Licence read in the article: "licensed under a Creative Commons Attribution 4.0 International License".
+unverified     refere 17357 ostrom2022physiological :: Europe {PMC}: isOpenAccess {N}; licence not verified, quotation only.
+unverified     refere 17376 krishnan2026network :: Licence on the paper: "distributed under the terms of the Creative Commons Attribution Non-Commercial ({CC} {BY}-{NC}) 4.0 License". | Crossref (issued December 2025), OpenAlex (1 December 2025) and the {PDF}'s copyright line give 2025.
+unverified     refere 17397 gomezambrosi2026unified :: OpenAlex gives the journal version's licence as cc-by, not read on the article.
+SKIPother      refere 17507 reyna2018hierarchical :: FULL TEXT HELD (Europe PMC fullTextXML of PMC6129270, SHA-256 eb44f6aa..., open access).
+SKIPother      refere 17521 zheng2021hidef :: Open access (PMC7789082)
+no_crossref_li refere 17775 schwarz1978estimating :: Full text read on Fable on 2 December 2026, all four pages, as a scan of the published article that the owner supplied on 2 December 2026 after Project Euclid answered the reader with a check that the visitor is human (SHA-256 f9c38022b31af7c44920ebe7d87c0f524
+SKIPverified   refere 17839 urbut2019flexible :: Licence, from the manuscript's own permissions statement: "Users may view, print, copy, and download text and data-mine the content in such documents, for the purposes of academic research, subject always to the full Conditions of use" (not a Creative Commons 
+SKIPverified   refere 17847 stephens2017false :: Licence CC BY 4.0, from the article: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/4.0/), which permits unrestricted reuse, distribution, and reproduction in any 
+SKIPverified   refere 17855 ignatiadis2016data :: Licence, from the manuscript's own permissions statement: "Users may view, print, copy, and download text and data-mine the content in such documents, for the purposes of academic research, subject always to the full Conditions of use" (not a Creative Commons 
+unverified     refere 17863 galeano2020predicting :: Licence CC BY 4.0, from the article: "This article is licensed under a Creative Commons Attribution 4.0 International License"; | PubMed's copyright record agrees.
+unverified     refere 17871 fedorov2009consequences :: The article is subscription-only and no open copy was found on 2 December 2026: Europe PMC holds no full text ("Subscription required"), OpenAlex gives oa_status closed with no repository copy, the publisher's page answered 403, Consensus holds no open-access 
+SKIPother      refere 17880 polyanskiy2024information :: Not for redistribution, resale or use in derivative works" and "while this version has matching equation numbers, theorems etc, the printed version will have many typos corrected".
+SKIPother      refere 17888 sason2016f :: "1/4 |P - Q|^2 <= 1 - exp(-D_{1/2}(P||Q))" (eq. 271), "a classical inequality [55, (99)], usually given in the context of bounding the error probability of Bayesian binary hypothesis testing in terms of the Bhattacharyya distance", [55] being Kailath 1967, not
+unverified     refere 17904 gelman2014beyond :: Europe PMC lists it as not open access; no licence statement was read.
+no_crossref_li refere 17916 lecam1973convergence :: SHA-256 b17bd2ba9eb4244e341d8e6e479c046e74ddb69a00ca7b0e576251f4f47ee5b4; not kept in the repository, its licence not being established: Crossref gives none and OpenAlex gives licence null, oa_status bronze).
+no_crossref_li refere 17930 yu1997assouad :: SHA-256 4c249a134089d13d86d2f093418af9d278ea21937be644a8779b63a54309168e; not kept in the repository, its licence not being established: Crossref gives none and OpenAlex gives licence null, oa_status closed).
+unverified     refere 17942 tsybakov2009introduction :: Not in PubMed; fields from Crossref, confirmed against OpenAlex (W1511694993, which gives 2008, the online date 21 October 2008) and against the book's own title and copyright pages ("(c) Springer Science+Business Media, LLC 2009", where the DOI is printed as 
+unverified     refere 17956 brown1981artifactual :: Europe PMC gives it as not open access).
+unverified     refere 17966 naranjo1980variability :: Europe PMC gives it as not open access).
+unverified     refere 17986 naranjo1982nonfatty :: Europe PMC gives it as not open access).
+unverified     refere 17996 wood1979altered :: Europe PMC gives it as not open access).
+unverified     refere 18016 dube1989dissociation :: Europe PMC gives it as not open access).
+unverified     refere 18026 abel1979inter :: Europe PMC gives it as not open access).
+unverified     refere 18036 patwardhan1980effects :: Europe PMC gives it as not open access).
+unverified     refere 18047 calvo1989effect :: Europe PMC gives it as not open access).
+unverified     refere 18057 divoll1981effect :: Europe PMC gives it as not open access).
+unverified     refere 18077 janssen1985ph :: Europe PMC gives it as not open access).
+unverified     refere 18087 aki1994thermodynamic :: Europe PMC gives it as not open access).
+unverified     refere 18107 ryu2018impact :: Europe PMC gives it as not open access).
+unverified     refere 18117 kodama1999temperature :: Europe PMC gives it as not open access).
+unverified     refere 18127 temme2025influence :: Europe PMC gives it as not open access).
+unverified     refere 18148 berezhkovskiy2008temperature :: Europe PMC gives it as not open access).
+unverified     refere 18158 patel1982diurnal :: Europe PMC gives it as not open access).
+unverified     refere 18168 albani1983free :: Europe PMC gives it as not open access).
+unverified     refere 18178 borga1978plasma :: Europe PMC gives it as not open access).
+unverified     refere 18188 bhattacharya2000crystallographic :: Europe PMC gives it as not open access).
+SKIPother      refere 18405 landrum2024combining :: ABSTRACT ONLY was read (open access; full text not fetched).
+SKIPother      refere 18419 kramer2020crosssite :: ABSTRACT ONLY was read (open access; full text not fetched). 12 drugs, 4 currents, 5 platforms, 17 sites; within-platform variance predominated for 4 of 12 hERG and 4 of 6 hNav1.5 drugs.
+SKIPother      refere 18488 gregoire2026protein :: ABSTRACT ONLY was read (open access; full text not fetched).
+SKIPother      refere 18543 turner2009bias :: ABSTRACT ONLY was read (open access).
+unverified     refere 18714 yu2015wakefulness :: Europe PMC isOpenAccess Y
+unverified     refere 18863 casey2010sensors :: NOT READ in full text by any permitted route on 6 December 2026: no PMC record and Europe PMC marks it not open access and not in Europe PMC; www.nature.com/articles/nrm2820 is disallowed for automated readers by the site's robots file (experiments/read\_publi
+unverified     refere 18908 paroutis2004ph :: NOT READ in full text by any permitted route: no PMC record, Europe PMC marks it not open access and not in Europe PMC; journals.physiology.org refused the reader by its robots file on 6 December 2026 (19:09:08Z, critic pass), respected and not re-requested.
+unverified     refere 18932 freeman2023determinants :: NOT READ in full text: no PMC record, Europe PMC marks it not open access, and journals.physiology.org refused the reader by its robots file on 6 December 2026 (for another article; not re-requested).
+SKIPverified   refere 18952 hu2024ion :: Held: the full text, read 6 December 2026 as XML from Europe PMC's REST service (PMC11381013; data/raw/public\_pages/fable\_2026-12-06/item37o\_vesicle\_ph/pages\_gaps/PMC11381013.xml); licence read in the XML: "Creative Commons Attribution CC-BY 4.0".
+SKIPverified   refere 18972 zhao2019phluorin :: Held: the full text, read 6 December 2026 as XML from Europe PMC's REST service (PMC6562731; saved data/raw/public\_pages/fable\_2026-12-06/item37o\_vesicle\_ph/pages\_gaps/PMC6562731.xml); licence read in the XML: "an open access article distributed under the
+SKIPverified   refere 19000 toledo2023condensation :: Held: the full text, read 6 December 2026 as XML from Europe PMC's REST service (PMC10201709; data/raw/public\_pages/fable\_2026-12-06/item37o\_vesicle\_ph/pages\_gaps/PMC10201709.xml); licence read in the XML: CC BY-NC-ND 4.0.
+SKIPverified   refere 19023 linders2022fluorescence :: Licence as the XML states it: non-commercial, no adaptations; short quotations only.
+SKIPverified   refere 19215 pizzi2025robust :: Licence read in the XML: "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY)." Peer-reviewed journal article (PubMed type "Journal Article"), published 15 October 2025.
+unverified     refere 19416 wilkins1981participation :: PMC1163217 exists but the PubMed connector's full-text tool answered "PMC sent no full text for PMC1163217" and Europe PMC marks it not open access; pmc.ncbi.nlm.nih.gov was not requested.
+SKIPverified   refere 19526 pejler2017acidic :: Licence read in the XML: "This work is licensed under a Creative Commons Attribution 4.0 International License." Mouse bone-marrow-derived mast cells; granule pH followed only relatively (Lysosensor Blue DND-167, flow cytometry;
+SKIPverified   refere 20548 bordbar2011iabrbc283 :: CC BY 2.0 as PubMed Central records it ("Copyright (c)2011 Bordbar et al; licensee BioMed Central Ltd.", creativecommons.org/licenses/by/2.0/). | Second source, the article's permissions element in Europe PMC's full-text XML, read 8 December 2026: "This is an 
+unverified     refere 20613 mcgoldrick2018opening :: Licence not verified (the connector's copyright tool returns none;
+SKIPverified   refere 20651 zheng2015timeresolved :: CC BY 4.0, read in the article's permissions element in Europe PMC's full-text XML on 8 December 2026: "This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/)." (PubMed's record reads "Copyright (c) 2015 The Author
+SKIPverified   refere 20664 park2025suppression :: CC BY 4.0, read in the article's permissions element in Europe PMC's full-text XML on 8 December 2026: "This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License, which permits use, distribution and reproduction 
+SKIPverified   refere 20701 kunertkeil2006tissue :: CC BY 2.0 as PubMed Central records it ("Copyright (c) 2006 Kunert-Keil et al; licensee BioMed Central Ltd."). | Second source, the article's permissions element in Europe PMC's full-text XML, read 8 December 2026: "This is an Open Access article distributed u
+SKIPother      refere 20776 hoenderop2001function :: For TRPV5 and against TRPV6 in brain tissue; the abstract does not name the species of the tissue (PubMed's MeSH terms for the record include "Mice" and no other animal, an indexer's term).
+unverified     refere 20924 diel2006gbetagamma :: Licence: Crossref's record gives creativecommons.org/licenses/by/4.0/ for the version of record from 2 October 2020; the journal's page is closed to the reader by its robots file.
+SKIPother      refere 20937 gao2007conditional :: Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 21 September 2020.
+no_crossref_li refere 20963 xie2012complex :: No open licence ({PubMed} and Crossref give none): quotation only.
+SKIPother      refere 21015 zimmermann1996protein :: Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 5 November 2020.
+no_crossref_li refere 21028 gao1991cloning :: No licence found: Crossref's record has no licence field.
+SKIPother      refere 21080 jiang2008regulation :: Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 2 October 2020.
+SKIPother      refere 21106 yen2024structure :: Copyright per {PubMed}: "The Author(s), under exclusive licence to Springer Nature America, Inc.".
+SKIPother      refere 21119 jiang2007use :: Licence: Crossref's record gives {CC} {BY} 4.0 for the version of record from 2 October 2020.
+SKIPverified   refere 21178 lissandron2010unique :: Licence line on the page: "Freely available online through the {PNAS} open access option." Fields from the {PubMed} record, confirmed against Europe {PMC}'s record (author list, journal, year, volume, issue, pages agree).
+unverified     refere 21192 pinton1998golgi :: No licence stated on the page.
+SKIPother      refere 21205 vanbaelen2004pumps :: No cell type and no neuron in its {MeSH} terms.
+SKIPverified   refere 21219 sepulveda2009silencing :: Rights line in the article: "Copyright (c) 2009 Society for Neuroscience"; | Europe {PMC}'s record gives the licence field "cc by-nc-sa".
+SKIPother      refere 21232 wong2013heterogeneity :: All rights reserved." Fields from the {PubMed} record, confirmed against Europe {PMC}'s record.
+SKIPother      refere 21257 greotti2019familial :: Europe {PMC}'s record gives the licence field "cc by-nc-nd".
+SKIPother      refere 21270 aulestia2015differential :: ABSTRACT ONLY, read on Fable on 8 December 2026. {HeLa} cells (by the {MeSH} terms), aequorin probes: the cis-{Golgi} "accumulates {Ca2+} ... through the ... {SERCA}"; the trans-{Golgi} has an {SPCA}-1 part that inositol trisphosphate does not mobilise and a {
+SKIPother      refere 21283 li2013golgi :: Europe {PMC}'s record gives the licence field "cc by-nc".
+unverified     refere 21296 zatti2006presenilin :: ABSTRACT ONLY, read on Fable on 8 December 2026; the full text was not reached (not open access; the publisher's site refused the reader).
+unverified     refere 21310 brunello2009presenilin :: Rights line "(c) 2009 The Authors Journal compilation (c) 2009 Foundation for Cellular and Molecular Medicine/Blackwell Publishing Ltd"; licence unverified.
+SKIPother      refere 21557 simcikova2019identification :: "previously reported optimum of mammalian glucokinase was incorrect, affected by the ATP-induced pH shifts"; the abstract does not state the enzyme's compartment. docs/records/2026-12/ph\_optimum\_curation\_9135\_2026-12-08.md held the abstract only in its fir
+unverified     refere 22059 koncitikova2019kinetic :: Fields from the PubMed record (PubMed connector, 8 December 2026, fix round), confirmed against Europe PMC (saved 7523cb749998d2a5.txt), which gives the licence field "cc by"; the licence was not verified at the publisher.
+SKIPverified   refere 22135 chan2009evidence :: Licence, read on 8 December 2026 in the licence element of the XML that check saved: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricte
+unverified     refere 22162 persi2018systems :: CC BY per Europe PMC's licence field (not read as prose).
+SKIPverified   refere 22230 yoon2022cathepsin :: Licence, read on 8 December 2026 in the licence element of the XML that check saved: "Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://creativecommons.org/licenses/by/
+unverified     refere 22379 jenkins2009roles :: Licence: the PMC copy is an author manuscript and neither PubMed's copyright record nor the PMC page (read 8 December 2026 by the fix step of the compartment-tracking record) states one.
+SKIPverified   refere 22421 zaretckii2024approaching :: Licence, read on 8 December 2026 in the licence element of Europe PMC's full-text XML (saved 69699124f63a983f.txt): "Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (https://c
+unverified     refere 22489 bolivar2019microenvironment :: CC BY per Europe PMC's licence field (not read as prose).
+unverified     refere 22501 gado2025machine :: Code MIT (LICENSE, github.com/beckham-lab/EpHod, commit e823cd2f); data and weights "Creative Commons Attribution 4.0 International" on both Zenodo versions (10.5281/zenodo.8011249 and v2, 10.5281/zenodo.14252615). | The manuscript states no reuse licence (its
+SKIPother      refere 22859 sinharoy2026predicting :: Code MIT (LICENSE, github.com/kuenzelab/pHoptNN, commit 137effbe); the licence of its data deposit (10.5281/zenodo.18405148) was not read. | ADDED 8 December 2026 (correction C-2 of the predictors record, carried into this note by the pass that applied its rec
+unverified     refere 22895 qiu2025seq2topt :: Code licence NOT verified (the clone of github.com/SizheQiu/Seq2Topt timed out). [ADDED 8 December 2026, correction C-2 of the predictors record: since verified. | The repository was cloned on 8 December 2026 and its LICENSE file at commit 47536787 opens "GNU 
+unverified     refere 22909 zhang2025deep :: Code licence not read. [ADDED 8 December 2026, correction C-2 of the predictors record: since read. github.com/zhangliang-sys/Venus-DREAM, cloned on 8 December 2026 at commit 6ca05cf3, holds no licence file of its own (the only one among its 42 tracked files i
+SKIPother      refere 22923 qiu2025deep :: Its repository (github.com/SizheQiu/CatOpt, GPL-3.0 per LICENSE at commit b1484efa) holds the EpHod test set with organism names and the per-enzyme predictions of four models, the files the record's own measurements were taken on.
+unverified     refere 22936 zhang2025advancing :: ABSTRACT ONLY is held (PubMed; no PMC copy, Europe PMC isOpenAccess N). | Code licence not read.
+unverified     refere 22950 song2024accurately :: Code licence not read.
+unverified     refere 23090 song2026asphopt :: Crossref registers a CC BY 4.0 licence URL (not read as prose).
+unverified     refere 23102 yan2019predicting :: Crossref registers a CC BY 4.0 licence URL (not read as prose).
+SKIPother      refere 23111 gao2026enzoracle :: Licence per the bioRxiv record: cc\_by\_nc\_nd.
+SKIPother      refere 23120 hu2026acenet :: Licence per the bioRxiv record: cc\_by.
+SKIPother      refere 23169 morenosanchez2008metabolic :: Quoted in docs/records/2026-12/ph\_optimum\_identifiability\_controls\_2026-12-07.md: "overexpression of only one 'limiting' step leads to a flux control redistribution, a condition at which other steps now become rate limiting";
+unverified     refere 23338 pacini2022identification :: Crossref's licence link is CC BY 4.0; the licence was not verified on the article. | Added 8 December 2026: the licence is read on the saved publisher's page: "Licensee MDPI, Basel, Switzerland. | This article is an open access article distributed under the te
+unverified     refere 23349 wieland2021structural :: However, fixing parameters can decrease the interpretative relevance of the model's predictions." Crossref's licence link is CC BY 4.0; the licence was not verified on the article. | Added 8 December 2026: the arXiv abstract page of version 2, the version read
+unverified     refere 23828 huhn2019comparative :: CC BY 4.0, verified by three routes on 8 December 2026 (Europe PMC article XML, Crossref licence field for the version of record, PubMed copyright statement) and first on 4 December 2026. | The supplementary appendix states no licence of its own.
+unverified     refere 23894 mccutcheon2023datadriven :: PubMed copyright record: 'Copyright (c) 2023 Society of Biological Psychiatry. | All rights reserved.'; licence in PMC not verified by a second route.
+unverified     refere 24383 wang2016tmco1 :: Europe PMC licence field: none given; isOpenAccess N
+unverified     refere 24397 abbas2020structure :: Europe PMC licence field: none given; isOpenAccess N
+unverified     refere 24410 rasola1995molecular :: Europe PMC licence field: none given; isOpenAccess N PubMed prints the pages as 229-33; the full range is Europe PMC's.
+unverified     refere 24423 uchida2015major :: Europe PMC licence field: none given; isOpenAccess N
+unverified     refere 24436 yu1995variable :: Europe PMC licence field: cc by; isOpenAccess N
+unverified     refere 24448 toyoshima2004structural :: Europe PMC licence field: none given; isOpenAccess N
+unverified     refere 24461 vanoevelen2005secretory :: Europe PMC licence field: cc by; isOpenAccess N
+unverified     refere 24475 mak2015inositol :: Europe PMC licence field: none given; isOpenAccess N The PubMed Central copy (PMC4458407) exists and was not read.
+unverified     refere 24489 bong2024tmco1 :: FULL TEXT read through Europe PMC's REST service (PMC11445413, fullTextXML, saved as pages/europepmc_fulltext/cb7376a6b3ed00e1.txt); licence sentence in the article: 'This article is licensed under a Creative Commons Attribution 4.0 International License'. | E
+unverified     refere 24502 mcgilvray2020er :: Europe PMC licence field: cc by; isOpenAccess Y
+unverified     refere 24516 yang2022ca2 :: Europe PMC licence field: cc by; isOpenAccess Y
+unverified     refere 24529 baker2013role :: Europe PMC licence field: none given; isOpenAccess N
+unverified     refere 24542 musshoff1996formaldehyde :: Europe PMC licence field: none given; isOpenAccess N PubMed prints the pages as 163-76; the full range is Europe PMC's.
+unverified     refere 24556 rokka2009pxmp2 :: Europe PMC licence field: cc by; isOpenAccess Y
+unverified     refere 24570 shcheynikov2008slc26a4 :: Europe PMC licence field: none given; isOpenAccess N PubMed prints the pages as 3813-24; the full range is Europe PMC's.
+unverified     refere 24583 yoshida2004mechanism :: Europe PMC licence field: none given; isOpenAccess N PubMed prints the pages as 4301-8; the full range is Europe PMC's.
+unverified     refere 24596 hagos2008organic :: Europe PMC licence field: none given; isOpenAccess N PubMed prints the pages as 223-31; the full range is Europe PMC's.
+unverified     refere 24610 brauburger2011sodium :: Europe PMC licence field: cc by-nc; isOpenAccess Y PubMed prints the pages as 477-82; the full range is Europe PMC's.
+unverified     refere 24624 barrett1975reaction :: Europe PMC licence field: none given; isOpenAccess N PubMed prints the pages as 677-83; the full range is Europe PMC's.
+unverified     refere 24637 banerjee2022mitochondrial :: Europe PMC licence field: cc by-nc; isOpenAccess N
+unverified     refere 24651 brocker2010aldehyde :: Europe PMC licence field: cc by; isOpenAccess N PubMed prints the pages as 18452-63; the full range is Europe PMC's.
+unverified     refere 24665 timney2016simple :: Europe PMC licence field: cc by-nc-sa; isOpenAccess Y
+unverified     refere 24678 matskevitch1999functional :: Europe PMC licence field: cc by; isOpenAccess N
+unverified     refere 24692 juge2009vesicular :: Europe PMC licence field: cc by; isOpenAccess N
+unverified     refere 24706 chen2023cryo :: Full text read through Europe PMC's REST service (PMC9984183, saved pages/europepmc_fulltext/000f5017176423f4.txt); licence sentence in the article: Creative Commons Attribution-NonCommercial. | Europe PMC licence field: cc by-nc; isOpenAccess Y
+unverified     refere 24719 maruyama2001inhibitory :: Europe PMC licence field: none given; isOpenAccess N
+unverified     refere 24732 cooper2004role :: Europe PMC licence field: none given; isOpenAccess N
+SKIPverified   refere 24753 noland2022structure :: Licence, on the article: "This article is licensed under a Creative Commons Attribution 4.0 International License".
+SKIPverified   refere 24767 matsumoto2015channel :: Licence, on the article: "This is an open-access article distributed under the terms of the Creative Commons Attribution License" (CC BY 4.0)
+unverified     refere 24781 salgadomozo2023nax :: LICENCE NOT VERIFIED on a licence sentence: the PDF prints "Copyright (c) 2023 the authors"; | Europe PMC's record gives license "cc by-nc-sa" and isOpenAccess N, and Crossref's record gives one licence for the version of record from 6 June 2024, https://creat
+SKIPverified   refere 24795 hiyama2024brain :: Licence, on the article: "This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License"
+unverified     refere 24808 tremblay2011neuronal :: Europe PMC core record saved as docs/records/2026-12/nax_scn7a_pore_class_2026-12-08_pages/97acd1be6472e7e9.txt, isOpenAccess N).
+unverified     refere 24822 grob2004specific :: Europe PMC core record saved as docs/records/2026-12/nax_scn7a_pore_class_2026-12-08_pages/d10b1df509b2df5f.txt, license "cc by-nc-sa", isOpenAccess N; the paper has a PMCID, but the PubMed connector's full-text tool returned no text for it and Europe PMC's fu
+unverified     refere 24835 hiyama2013endothelin :: Europe PMC core record saved as docs/records/2026-12/nax_scn7a_pore_class_2026-12-08_pages/54e000722651e6c6.txt, isOpenAccess N).
+unverified     refere 24848 gautron2001genetic :: Europe PMC core record saved as docs/records/2026-12/nax_scn7a_pore_class_2026-12-08_pages/3fac7570b5131875.txt, isOpenAccess N; both records give initials only for the authors).
+tdm_only_recor refere 24869 zeng1997calcium :: Licence unverified after four routes: the connector's copyright tool returns "not_available"; | Europe PMC gives isOpenAccess N and no licence; | Crossref gives publisher "Elsevier BV" and one licence entry, content-version tdm, https://www.elsevier.com/tdm/us
+tdm_only_recor refere 24882 jilka1977effect :: Licence unverified after the same routes: the connector's copyright tool returns "not_available"; | Europe PMC gives isOpenAccess N and no licence; | Crossref gives publisher "Elsevier BV" and two licence entries, both content-version tdm, https://www.elsevier
+SKIPverified   refere 24904 kempson2014betaine :: Licence, read in the full text: 'This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY).' (CC BY 3.0 by its link); | Europe PMC licence field: cc by
+unverified     refere 24917 zhou2012betaine :: Decision 9.151 step (3), BGT1: 'There is some BGT1 in the leptomeninges, but brain parenchyma, brain blood vessels, ependymal cells, the renal cortex, and the intestine are virtually BGT1 deficient in 1- to 3-mo-old mice.' Europe PMC licence field: none given;
+unverified     refere 24931 lehre2011deletion :: Europe PMC licence field: none given; isOpenAccess N
+unverified     refere 24944 wang1999human :: Licence: Crossref's record of the DOI (api.crossref.org, read with experiments/read_public_page.py on 8 December 2026, saved B_verify1_pages/3d5b9077445ed8b6.txt) gives the version of record http://creativecommons.org/licenses/by/4.0/ from 8 October 2020, the 
+unverified     refere 24957 eskandari1997thyroid :: Decision 9.151 step (3), MAR06989 and its twin MAR08924: 'Stoichiometry of Na+/anion cotransport was 2:1.' Licence: Crossref's record of the DOI (api.crossref.org, read with experiments/read_public_page.py on 8 December 2026, saved B_fix1_pages/a983c6da195c674
+unverified     refere 24970 grishin1998atp1al1 :: Licence: Crossref's record of the DOI (api.crossref.org, read with experiments/read_public_page.py on 8 December 2026, saved B_fix1_pages/1b0d524e49492f14.txt) gives the version of record http://creativecommons.org/licenses/by/4.0/ from 1 October 2020, the pub
+unverified     refere 24983 adams2001catalytic :: Europe PMC licence field: none given; isOpenAccess N
+unverified     refere 24996 larsen1978red :: Decision 9.151 step (3), MAR07629 and its twin MAR00119: 'It is concluded that the stoichiometry of the Ca2+-pump of the RBC plasma membrane is one Ca2+ pumped per ATP hydrolyzed.' Europe PMC licence field: none given; isOpenAccess N
+SKIPverified   refere 25010 gong2018structure :: Licence, read in the full text: 'This article is licensed under a Creative Commons Attribution 4.0 International License'; | Europe PMC licence field: cc by
+unverified     refere 25023 gomes1999ldopa :: Europe PMC licence field: none given; isOpenAccess N
+unverified     refere 25036 tiedje2010betaalanine :: Europe PMC licence field: none given; isOpenAccess N
+unverified     refere 25050 meier2002activation :: Licence: PubMed connector copyright record 'Copyright (c) 2002 European Molecular Biology Organization', no open licence; | Europe PMC licence field empty; isOpenAccess N
+no_crossref_li refere 25063 neels2008manipulation :: Licence: no open licence found on three routes (PubMed connector copyright record: none; | Europe PMC licence field empty, isOpenAccess N; | Crossref: no licence field)
+tdm_only_recor refere 25076 yamamoto2000diminished :: Licence: no open licence found on three routes (PubMed connector copyright record: none; | Europe PMC licence field empty, isOpenAccess N; | Crossref: text-mining licence https://www.elsevier.com/tdm/userlicense/1.0/ only)
+no_crossref_li refere 25090 simmonswillis2002transport :: Licence: no open licence found on three routes (PubMed connector copyright record: none; | Europe PMC licence field empty, isOpenAccess N; | Crossref: no licence field)
+unverified     refere 25112 yu1993countertransport :: No licence sentence read. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record of the DOI holds the deposited licence address https://www.elsevier.com/open-access/use
+unverified     refere 25125 levy1990evidence :: No licence sentence read. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds the deposited licence address http://creativecommons.org/licenses/by/4.0/ for the
+SKIPverified   refere 25138 chenengerer2019two :: Licence sentence in the article: "This article is licensed under a Creative Commons Attribution 4.0 International License".
+unverified     refere 25151 sharp1993differential :: Rights line from the PubMed connector's copyright tool: "\copyright{} 1993 by Society for Neuroscience"; no licence sentence read. | Crossref's record holds the deposited licence address https://creativecommons.org/licenses/by-nc-sa/4.0/ for the version of rec
+no_crossref_li refere 25164 abdulghani1996metabotropic :: Licence unverified. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds no licence field; journals.physiology.org refused the reader by its robots file (respec
+no_crossref_li refere 25177 cohen1970alkaloids :: Licence unverified. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds no licence field; www.science.org refused the reader by its robots file (respected).
+no_crossref_li refere 25190 cohen1972dihydroxytetrahydroisoquinoline :: Licence unverified. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds no licence field; www.science.org refused the reader by its robots file (respected).
+unverified     refere 25203 collins1983catecholamine :: No licence sentence read. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds the deposited address http://onlinelibrary.wiley.com/termsAndConditions\#vor (the
+tdm_only_recor refere 25216 tandler1986further :: Licence unverified. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds a text-mining entry only; link.springer.com refused the reader by its robots file (resp
+SKIPother      refere 25229 kikuchi2008glycine :: Abstract read (PubMed record); the full text XML is held (Europe PMC REST, saved d4fa643feb4eb5fd.txt) and was read only for its licence sentence: "This is an open access article distributed under the terms of the Creative Commons Attribution License".
+unverified     refere 25242 hanna2019mercapturic :: No licence sentence read. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds the deposited licence address http://creativecommons.org/licenses/by-nc-nd/4.0/ f
+no_crossref_li refere 25255 wang2000structure :: Licence unverified. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds no licence field; journals.physiology.org refused the reader by its robots file (respec
+tdm_only_recor refere 25268 huang2000transport :: Licence unverified. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds a text-mining entry only; the DOI led to linkinghub.elsevier.com, which served a redire
+SKIPverified   refere 25280 cooper2022ketoglutaramate :: Licence sentence in the article: "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY)".
+unverified     refere 25293 antonenkov2006peroxisomal :: No licence sentence read. | Routes of 8 December 2026 (correction round): the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds the deposited licence address https://www.elsevier.com/open-access/userlicense/1.
+tdm_only_recor refere 25306 paine1975nuclear :: Licence unverified. | Routes of 8 December 2026: the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds a text-mining entry only; www.nature.com refused the reader by its robots file (respected).
+tdm_only_recor refere 25319 babaaissa1998distribution :: Licence unverified. | Routes of 8 December 2026: the PubMed connector's copyright tool holds no licence (source not_available); | Crossref's record holds a text-mining entry only; link.springer.com refused the reader by its robots file (respected).
+SKIPverified   refere 25332 singh2020hansenula :: Abstract read (PubMed record); the full text was fetched (Europe PMC REST fullTextXML, 8 December 2026, saved C_fix1_pages/93713fd431e68782.txt) and searched for PXMP2 and for its licence, not read end to end. | Licence sentence in the article: "This is an ope
+SKIPverified   refere 25345 charton2019plant :: Abstract read (PubMed record); the full text was fetched (Europe PMC REST fullTextXML, 8 December 2026, saved C_fix1_pages/e718ab9ad14b2dca.txt) and searched for PXMP2 and for its licence, not read end to end. | Licence sentence in the article: "This is an ope
+unverified     refere 25366 olianas2013coincidence :: Licence, sources disagree: Crossref's licence field is https://creativecommons.org/licenses/by-nc/3.0/ (content version vor; saved 9e86b66187335096.txt); | PubMed's copyright tool gives "Copyright © 2012 S. | Karger AG, Basel." and not open access; | Europe PM
+unverified     refere 25379 olianas1998role :: Licence: Wiley's terms on Crossref's record (http://onlinelibrary.wiley.com/termsAndConditions#vor; saved b4cba91380136393.txt); not open. | Quotation only.
+unverified     refere 25392 iniguezlluhi1992g :: Licence: Crossref's licence field http://creativecommons.org/licenses/by/4.0/ (vor, from 4 November 2020; saved 7ea9cc6fb763c930.txt), verified on Crossref's record only; | Europe PMC isOpenAccess N.
+unverified     refere 25405 ueda1994g :: Licence: Crossref's licence field http://creativecommons.org/licenses/by/4.0/ (vor, from 28 October 2020; saved 3d449fee91bbe275.txt), Crossref's record only; | Europe PMC isOpenAccess N.
+unverified     refere 25419 li2013heterotrimeric :: Licence: Crossref's licence field https://creativecommons.org/licenses/by-nc-sa/4.0/ (vor, from 1 November 2013; saved 0e121da3f7f1887e.txt), Crossref's record only; | PubMed's copyright tool: "Copyright © 2013 the authors"; | Europe PMC isOpenAccess N.
+tdm_only_recor refere 25433 boran2011identification :: Licence: "Copyright © 2011 Elsevier Inc. | All rights reserved." (PubMed's copyright tool); | Crossref has Elsevier's text-mining licence only (saved 88cec452e94ff022.txt). | Quotation only.
+unverified     refere 25446 mons1998immunological :: Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives "Copyright 1998 Elsevier Science B.V.", not open access; abstract sentence only. | Quotation only.
+unverified     refere 25460 belevych2001ach :: Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives "The Physiological Society 2001", not open access; abstract sentences only. | Quotation only.
+unverified     refere 25473 taussig1993regulation :: Licence (read in the verification and re-read in the fix round, 8 December 2026): Crossref's licence field for 10.1016/S0021-9258(18)54106-5 is http://creativecommons.org/licenses/by/4.0/, content version "vor", from 14 October 2020 (saved D\_verify1\_pages/b0
+unverified     refere 25487 wang2017regulator :: Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives "© FASEB.", not open access; abstract sentence only.
+unverified     refere 25501 stewart2014regulator :: Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives "© FASEB", not open access; abstract sentence only.
+unverified     refere 25515 baker1999regulation :: Licence (read in the fix round, 8 December 2026): PubMed's copyright tool gives "Copyright © 1999 Society for Neuroscience", not open access; abstract sentence only.

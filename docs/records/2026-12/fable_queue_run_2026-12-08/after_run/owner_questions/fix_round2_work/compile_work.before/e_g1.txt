@@ -1,0 +1,289 @@
+@@ENTRY
+id: mar.QA
+record: mar11311_calcium_channels_2026-12-08
+label: Q-A (sheet question 12)
+location: mar11311_calcium_channels_2026-12-08.md, section 7, l.442-471 (heading l.442); header l.10-11
+question_verbatim: Q-A. MAR11311's genes (sheet question 12)
+context: Header l.10-11: "Sheet question 12 (MAR11311's genes, direction and form) and question 27 (TRPV5 and TRPV6 under item 37a (v)) are the owner's." Section 4 l.225-228: "every one of the 13 genes would catalyse two calcium-entry reaction nodes with the same equation"; table l.203-209 puts the CaV2, CaV1, CaV3 and ORAI genes on four existing pores. l.231-233: the curated pores write NEURON_MAM01413c while MAR11311 writes MAM01413c.
+record_recommendation: No option recommended ("This record proposes and does not rule", l.10). Section 4 l.236: "Which representation is closer to physiology. For this graph, 37a's". Proposed rows file drafts row 1 for option (i) and row 2 for option (ii), each "PROPOSED 8 December 2026, not ruled".
+options:
+- (i) No genes, as in v2.0.1 (row 1: reaction_gene_rule corrected to empty)
+- (ii) Keep upstream's genes without TRPV5 and TRPV6 (13 genes; row 2; also needs a direction ruling (Q-B), a split under 37a (ii) or same-pore table entries under 37a (iv), and a ruling on which calcium pool it feeds)
+- (iii) Take MAR11311 out of the graph (needs a new correction kind or another mechanism; no row)
+- (iv) Keep all 15 as upstream has them (contrary to 37a (v) unless question 27 is ruled (b) or (c) first)
+blocks: Record l.534-536: "What blocks the rebuild / Q-A, and Q-B if Q-A is (ii) or (iv)." Under (i) "the rebuild does not stop on it" (l.448). The record says "the rebuild" and does not use the word v5.
+blocks_v5_rebuild: yes, stated
+superseded_or_answered: Not answered; recheck round 2 s.4 (l.283) "Nothing is ruled". The check (l.191-192) and recheck (l.143) list an owner answer "c12 option c" from the brief among the owner's words quoted exactly; neither says it answers Q-A, and the record does not quote it.
+@@ENTRY
+id: mar.QAi_reading
+record: mar11311_calcium_channels_2026-12-08
+label: unlabelled (Q-A option (i), reading to confirm)
+location: mar11311_calcium_channels_2026-12-08.md, section 7, Q-A (i), l.449-450
+question_verbatim: It rests on a reading the owner must confirm: that the pores are the project's representation of these channels and upstream's flux-balance union is not.
+context: l.444-447: "the four pores of the 6 December list already carry all 13 CaV and ORAI genes, one population per co-assembly as 37a (ii) requires, and TRPV5 and TRPV6 stay out under 37a (v) unless question 27 admits them". l.146-148: upstream's union "is correct for flux balance and says nothing about whether the channels are one physiological population."
+record_recommendation:
+options:
+blocks: Option Q-A (i) rests on it; Q-A blocks the rebuild (l.534-536).
+blocks_v5_rebuild: yes, by the decision it blocks
+superseded_or_answered:
+@@ENTRY
+id: mar.QAi_open
+record: mar11311_calcium_channels_2026-12-08
+label: unlabelled (open under Q-A option (i))
+location: mar11311_calcium_channels_2026-12-08.md, section 7, Q-A (i), l.450-451
+question_verbatim: *Open under this option:* whether a gene-less, catalyst-less calcium route across the plasma membrane should stay in the graph at all (see (iii)).
+context: Section 4 l.244-249: gene-less MAR11311 "never enter[s] the electrical pass"; upstream's reason for adding genes "is also a reason to doubt a gene-less calcium route across the plasma membrane: there is no channel-free diffusion of calcium through a bilayer"; "Whether a gene-less MAR11311 is in the built graph at all, and what it does there, was not checked on a graph."
+record_recommendation:
+options:
+- keep it (option (i) as written)
+- remove it (option (iii))
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: mar.QAiii_mech
+record: mar11311_calcium_channels_2026-12-08
+label: unlabelled (Q-A option (iii), engineering to be put to the owner)
+location: mar11311_calcium_channels_2026-12-08.md, section 7, Q-A (iii), l.464-468
+question_verbatim: `configs/human_gem_corrections.csv` has no kind that removes a reaction (`CORRECTION_KINDS` in `graph/human_gem_corrections.py`), so this needs a new kind or another mechanism, which is engineering to be put to the owner.
+context: Option (iii) "Rests on upstream's own statement that "uncoupled Ca2+ entry is channel-mediated" ... and "This diffusion is not passive" (issue 1001)" (l.462-464). l.467-468: "No row drafted. Not measured: what, if anything, in the current graph depends on gene-less MAR11311". Check l.182 confirms CORRECTION_KINDS has no removal kind.
+record_recommendation:
+options:
+- a new correction kind
+- another mechanism
+blocks: Needed only if Q-A (iii) is chosen; not stated further.
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: mar.step2_reading
+record: mar11311_calcium_channels_2026-12-08
+label: unlabelled (9.151 step (2) reading)
+location: mar11311_calcium_channels_2026-12-08.md, section 7 after Q-A, l.473-476; mar11311_calcium_channels_2026-12-08_proposed_rows.csv, row 2 note
+question_verbatim: Whether step (2) of 9.151's order ("a row upstream now agrees with dropped and a row it still differs on kept") already extends the TRPV ruling of 37a (v) to MAR11311 without a new ruling is a reading of the owner and theirs to confirm (`E.verify.md` C1)
+context: Item 37a (v), quoted l.314-315: "TRPV5 and TRPV6 stay out until a pass shows one of them on a central cell class, a pore with no such evidence not being added". Proposed row 2 note: "Whether 9.151 step (2) already extends the 37a (v) ruling to this reaction is the owner's to confirm".
+record_recommendation: None; the record notes "options (i) and (ii) both keep TRPV5 and TRPV6 off MAR11311 and so are consistent with either answer" (l.475-476).
+options:
+blocks: not stated; under Q-A (i) or (ii) either answer is consistent (l.475-476)
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: mar.QB
+record: mar11311_calcium_channels_2026-12-08
+label: Q-B
+location: mar11311_calcium_channels_2026-12-08.md, section 7, l.478-496; section 5 l.251-310
+question_verbatim: Q-B. MAR11311's direction
+context: l.480: "Needed only if MAR11311 keeps genes ((ii) or (iv)); under (i) and (iii) it never reaches the electrical pass." Section 5 l.274-277: E_Ca is +137.1 mV with the registered concentrations (about +129 mV with astroglial 130 nM), so net calcium movement through any open calcium-selective channel of central cells is inward. l.303-306: the importer refuses MAR11311 only because no ruling says how to orient a pore declared reversible, a refusal the owner confirmed ("c16 those are fine").
+record_recommendation: Section 5 l.292: "Reversible or one-way: which form is closer to physiology. One-way inward." Option (c), l.495-496: "not proposed over (a), which is one row and touches nothing already confirmed." Proposed row 3 drafts (a).
+options:
+- (a) One-way inward, by a corrections row (row 3: "MAM01413e <=> MAM01413c" to "MAM01413e -> MAM01413c")
+- (b) Left reversible, kept out of the electrical pass (contradicts the confirmed "c16" choice, "so it would need that answer revisited")
+- (c) A general rule instead of a row: orient every reversible pore by sign of z (V_rest - E) (again against "c16")
+blocks: Record l.534-536: "Q-A, and Q-B if Q-A is (ii) or (iv)" block the rebuild; l.457 under Q-A (ii): "a ruling on direction (Q-B), without which the build stops". The record says "the rebuild" and does not use the word v5.
+blocks_v5_rebuild: yes, stated
+superseded_or_answered: Option (a) wording corrected after check minor 10 ("The next upstream release will agree" replaced by the conditional; rec s.12 item 10, l.684-686); the question and options otherwise unchanged.
+@@ENTRY
+id: mar.QC
+record: mar11311_calcium_channels_2026-12-08
+label: Q-C (sheet question 27)
+location: mar11311_calcium_channels_2026-12-08.md, section 7, l.498-524; section 6 l.312-317
+question_verbatim: Q-C. Question 27 (the sheet's options)
+context: Section 6 l.315-317: "This table records what each source reports; whether any of it "shows" the channel on a class is the owner's call and is not decided here." Registered test l.314-315: "TRPV5 and TRPV6 stay out until a pass shows one of them on a central cell class". l.358-359: no hit reports a recorded TRPV5 or TRPV6 current or calcium imaging attributed to either in a central cell. l.420-421: "the older tissue surveys settle neither channel at tissue level, in either direction".
+record_recommendation:
+options:
+- (a) Neither yet: nothing changes; both stay out of RCTE_3295582 and off MAR11311
+- (b) TRPV6 only: its removal row leaves REACTOME_ENTITY_MEMBERS_REMOVED; it becomes a population of the TRP split with a calcium share owed under 37c
+- (c) Both, as one population: both removal rows leave; one population
+blocks: Record l.536-537: "Q-C does not (it changes removal rows and, later, the population list and a calcium share)"; l.529-531: "question 27 does not have to be settled before question 12".
+blocks_v5_rebuild: no
+superseded_or_answered: Not answered. The evidence lines under (a), (b), (c) were rewritten after the check (rec s.12) and after recheck round 1 (rec s.13, l.723-728) to state both sides; recheck round 2 (l.211-221, l.283-285) confirms the options are unchanged and "question 27 is carried as the owner's".
+@@ENTRY
+id: mar.glial
+record: mar11311_calcium_channels_2026-12-08
+label: unlabelled (activated glial state, under Q-C)
+location: mar11311_calcium_channels_2026-12-08.md, section 7, Q-C, l.525-527
+question_verbatim: A reading the owner may want to rule on separately, raised by Park 2025: whether a channel reported only in an **activated** glial state (disease or lipopolysaccharide), and absent from the resting state of the same cell class in human tissue, counts as "on a central cell class" for a graph of the resting and medicated brain.
+context: Park et al. 2025 row (l.378), human hippocampus: "In histologically normal hippocampi (no HS), Iba1-positive microglia appeared to be in a resting state and did not co-localize with TRPV5 expression ... TRPV5 expression was increased in activated microglia in the hippocampal tissues from TLE patients with HS"; "The state is disease or stimulation, not rest"; no current and no calcium measurement in the full text.
+record_recommendation:
+options:
+- counts as on a central cell class
+- does not count
+blocks: not stated; raised under Q-C, which the record says does not block the rebuild (l.536-537)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; recheck round 2 l.283-284 lists it as still carried ("the separate reading on an activated glial state").
+@@ENTRY
+id: mar.D27
+record: mar11311_calcium_channels_2026-12-08
+label: unlabelled (reading of the owner's D27 answer)
+location: mar11311_calcium_channels_2026-12-08.md, section 7 after Q-C, l.529-532
+question_verbatim: So question 27 does not have to be settled before question 12, and the owner's "D27 i think i already answered this with 12" can stand as "MAR11311 does not carry them" without ruling 27; that reading is the owner's to confirm.
+context: l.529-531: "Under every answer to Q-C the channels' place is the TRP entity under 37a, not MAR11311: if either is admitted, 37a (ii) makes it its own population, and option Q-A (i) or (ii) still applies to MAR11311." Header l.18-25: the D27 answer is recorded only in scratch (questions1207/partD_drafts/pores_humangem.md), not on origin/main at 5a6cd996.
+record_recommendation: The reading proposed: D27 "can stand as "MAR11311 does not carry them" without ruling 27".
+options:
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; recheck round 1 s.4 (l.141-142) and round 2 s.4 (l.284-285): still put as "the owner's to confirm".
+@@ENTRY
+id: mar.repr
+record: mar11311_calcium_channels_2026-12-08
+label: unlabelled (section 4, which representation is closer to physiology)
+location: mar11311_calcium_channels_2026-12-08.md, section 4, l.236-241
+question_verbatim: *Which representation is closer to physiology.* For this graph, 37a's: the populations differ in voltage dependence, gating (ORAI is store-operated and not voltage-gated), cell distribution (CACNA1S "Skeletal muscle specific", CACNA1F retina and muscle, CACNA1I "Brain specific") and auxiliary subunits, and a perturbation of one gene should reach its own population's current. Upstream's single reaction is the right form for flux balance, by its own stated reason, and loses exactly those distinctions. This is a physiological reading, not a numerical one; the owner rules it.
+context: l.216-224: MAR11311's 15 genes are five co-assembly groups; "under 37a (ii) a pore holding them would be split into one node per group. Four of those five nodes would repeat, gene for gene, the pore-forming catalysts of the four pores above."
+record_recommendation: "For this graph, 37a's" (l.236)
+options:
+- 37a's separate populations
+- upstream's single union reaction
+blocks: not stated separately; it underlies Q-A
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered. The same choice as the option (i) reading at l.449-450, in other words.
+@@ENTRY
+id: mar.q29rel
+record: mar11311_calcium_channels_2026-12-08
+label: unlabelled (relation to question 29)
+location: mar11311_calcium_channels_2026-12-08.md, section 9, l.589-594
+question_verbatim: if the owner wants MAR11311 treated the same way (one node per population drawing on both sources), that is option Q-A (ii) with the split, and the "both sources" would be Human-GEM's gene list and the existing pore's.
+context: l.585-589: question 29's three shared store steps "were ruled on 8 December 2026 as one merged node per step drawing on both sources" (D3: "I don't mean have two nodes in the graph. I meant have one node based on the two sources obviously"; scratch only, not on origin/main at 5a6cd996). l.590-592: "By CLAUDE.md ("Related decisions are decided one by one") that ruling is not precedent for MAR11311: the store steps are the same step written by two sources, while MAR11311 is one source's union of several different channel populations that the graph already holds separately."
+record_recommendation: The record states the question 29 ruling "is not precedent for MAR11311" (l.590-591); no recommendation on the choice.
+options:
+- treat MAR11311 the same way (= Q-A (ii) with the split)
+- decide MAR11311 on its own under Q-A
+blocks: not stated (maps onto Q-A)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; recheck round 2 l.285-286: "Section 9 keeps question 29's ruling apart from MAR11311".
+@@ENTRY
+id: mar.recheck3
+record: mar11311_calcium_channels_2026-12-08
+label: unlabelled (added by recheck round 2, minor 3)
+location: mar11311_calcium_channels_2026-12-08.recheck.md, Round 2, section 3, minor 3, l.266-271
+question_verbatim: So the laboratory's later paper contradicts the 2001 RT-PCR result for kidney as well as for brain, in the same sentence of the 2001 abstract. The record lists "species, primers and sensitivity" as candidates and could add this, since it bears on how much weight the 2001 negative for brain carries. It is the owner's to weigh; the record should only state it.
+context: Recheck l.266-269: "the 2001 abstract says "kidney and brain only express ECaC1", and the 2003 paper detects TRPV6 in mouse kidney by immunohistochemistry and reports its renal mRNA and protein." Record l.404 (Nijenhuis 2003 row): "the abstracts do not say why the two differ (species, primers and sensitivity are candidates, none stated)". Record l.758-760: the unread full texts "bear on how much weight the owner gives tissue-level message under Q-C".
+record_recommendation:
+options:
+blocks: not stated; bears on the evidence weighed under Q-C (question 27)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not carried into the record: the Nijenhuis row (record l.404) still lists only "species, primers and sensitivity"; recheck round 2 verdict is "sound" with this as a minor, non-blocking point.
+@@ENTRY
+id: mar.licence
+record: mar11311_calcium_channels_2026-12-08
+label: unlabelled (licence address for the owner)
+location: mar11311_calcium_channels_2026-12-08.md, section 1 McGoldrick row l.88; section 8 l.577-581
+question_verbatim: **Licence left unverified**, with the address for the owner: McGoldrick et al. 2018 (author manuscript, PMC5854407; `doi.org/10.1038/nature25182`).
+context: l.88: "Licence not returned ("not_available"); an author manuscript in PubMed Central. **Unverified**; short quotations only." Routes tried: the connector's copyright tool; Europe PMC fullTextXML for PMC5854407 (HTTP 500 or timed out, transient, to repeat). l.579-580: Europe PMC's isOpenAccess Y "is not a licence sentence".
+record_recommendation:
+options:
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Still open; recheck round 2 l.277-278.
+@@ENTRY
+id: golgi.q29
+record: golgi_calcium_pair_2026-12-08
+label: question 29 (Golgi pair), options (i)-(iii)
+location: golgi_calcium_pair_2026-12-08.md, head l.23-27; section 1 l.50-51; section 6 l.407-444
+question_verbatim: Question 29's Golgi-pair options (i) a new Golgi store pool, (ii) the currency node as the branch builds it, (iii) out until a neuronal source is read, stay the owner's.
+context: l.50-51: "The question the owner's ruling needs: **is there a neuronal source for a Golgi calcium store with both an uptake step and a release step?**" Section 5 (l.379-392): for a neuron or other central cell "no" (Zatti 2006 unread); for the human neuroblastoma line SH-SY5Y "yes, from one laboratory". The owner's words on the pair, from scratch: "idk what to do about the golgi pair" (l.36-38; dated 7 December by the brief, whose full line is "D29 why not keep both and mix them into a single reaction in the graph? idk what to do about the golgi pair", per the fix progress log step 1).
+record_recommendation: None: "This record proposes nothing for the graph and rules nothing" (l.23); section 6 l.409: "The record does not choose among these."
+options:
+- (i) A new Golgi store pool
+- (ii) Leave them on the currency node, as the branch builds them
+- (iii) Leave the pair out until a neuronal source is read
+blocks: not stated (the record serves decision 9.151 step (3), l.3; it states no block)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; check l.159 and recheck round 2 l.216-218: "Options (i), (ii), (iii) and Q1 to Q4 remain questions".
+@@ENTRY
+id: golgi.Q1
+record: golgi_calcium_pair_2026-12-08
+label: Q1
+location: golgi_calcium_pair_2026-12-08.md, section 10 l.595-597; section 5 l.394-395; section 6 l.413-415
+question_verbatim: Q1. Does an undifferentiated human neuroblastoma line (SH-SY5Y) count as the "neuronal source" of option (iii)?
+context: l.596-597: "If yes, the condition of (iii) is met for MAR20213 and for the IP3-receptor genes of MAR20216, on one laboratory's work (Wong 2013; Greotti 2019). If no, the read found no neuronal source and (iii) keeps the pair out." l.394-395: "Whether an undifferentiated neuroblastoma line counts as "a neuronal source" for question 29 (iii) is the owner's to say (question Q1, section 10). The record does not decide it." l.213-214: SH-SY5Y "is a tumour line of neural-crest origin, not a neuron".
+record_recommendation:
+options:
+- yes: the condition of (iii) is met, thinly, on one laboratory's work
+- no: the read found no neuronal source and (iii) keeps the pair out
+blocks: Option (iii) of question 29: "What (iii) needs from the owner is that reading (Q1)" (l.414-415).
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: golgi.Q2
+record: golgi_calcium_pair_2026-12-08
+label: Q2
+location: golgi_calcium_pair_2026-12-08.md, section 10, l.598-605
+question_verbatim: Q2. If the pair is kept in any form, are its gene lists to be narrowed to what a source supports?
+context: l.598-603: "No source read names a SERCA isoform at the Golgi of a neuron or neuronal-lineage cell. **ATP2A2 for MAR20213 is this record's inference** ... so options (b) and (c) below rest on that inference for the SERCA side, and the owner may not accept it. For MAR20216 the read supports ITPR (isoform unnamed) plus, in cardiac cells only, RYR2. It found nothing for ATP2A1, ATP2A3, RYR1 or RYR3 at a Golgi."
+record_recommendation: None: "Each is a corrections-table row for the owner to rule, and none is proposed here as the choice" (l.604-605).
+options:
+- (a) upstream's lists as they come
+- (b) ATP2A2 alone for MAR20213 and ITPR1-3 alone for MAR20216
+- (c) as (b) with RYR2 kept on MAR20216
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Reworded by the first fix after check finding M2 (check l.51-56: the first version read "The read supports ATP2A2 for MAR20213"); the final form marks ATP2A2 as the record's inference (record s.13 M2 row l.711; recheck round 1 l.143-144: "Q2 now says its options (b) and (c) rest on the record's own inference").
+@@ENTRY
+id: golgi.Q3
+record: golgi_calcium_pair_2026-12-08
+label: Q3
+location: golgi_calcium_pair_2026-12-08.md, section 10, l.606-609; section 7 l.446-471
+question_verbatim: Q3. If a Golgi pool is chosen (option i), which sub-compartment does the one node stand for?
+context: l.607-609: "The sources support a medial-like node (SERCA and SPCA in, IP3 receptors out) or a trans-like node (SPCA in, nothing out in cells without abundant ryanodine receptors, which is 9.75's one-edge sink with its edge now sourced in neurons). They do not support one node that is both." Section 7 l.457-460: a single node with all four routes "matches the **medial** row. It is wrong for the trans row ... it lets IP3 empty a compartment that IP3 in fact fills".
+record_recommendation:
+options:
+- a medial-like node (SERCA and SPCA in, IP3 receptors out)
+- a trans-like node (SPCA in, nothing out in cells without abundant ryanodine receptors)
+blocks: not stated (asked only if option (i) is chosen)
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: golgi.Q4
+record: golgi_calcium_pair_2026-12-08
+label: Q4
+location: golgi_calcium_pair_2026-12-08.md, section 10, l.610-622; section 9 l.573-574
+question_verbatim: Section 10 (lines 610 and 620-622): "**Q4. Is the unread material wanted before the ruling?** ... Under the ruling of 6 December 2026 a 500 is still not a refusal, so the record carries the retry as owed; whether sessions go on retrying it, or the owner opens the scanned PDF instead, is the owner's choice." Section 9 (lines 573-574): "Whether to go on retrying, or to treat this route as one that will not answer, is the owner's to say (Q4)."
+context: l.610-614: "Three papers need the owner to open them, or a library copy. **Zatti et al. 2006** (https://doi.org/10.1016/j.ceca.2006.03.002; Cell Calcium 39(6):539-550) is the one that bears on section 5's answer: what to look for in it is which cells carried the Golgi-targeted aequorin (its methods and the Golgi figure), and whether any was a rat primary neuron." Pinton 1998 (https://pmc.ncbi.nlm.nih.gov/articles/PMC1170857/pdf/005298.pdf) and Van Baelen 2004 (https://doi.org/10.1016/j.bbamcr.2004.08.018) "bear on the HeLa numbers and not on the answer in section 5". l.618-620: the Europe PMC retry for Pinton 1998 "may never answer" (seven failures while an open-access article was served in between; an inference).
+record_recommendation: None on whether the material is wanted; the record carries the Europe PMC retry as owed (l.620-621) and says Zatti 2006 is "unlikely to turn the "no" into "yes"" (l.385).
+options:
+- unread material wanted before the ruling (owner or library opens Zatti 2006, Pinton 1998, Van Baelen 2004)
+- not wanted
+- for Pinton 1998: sessions go on retrying Europe PMC
+- for Pinton 1998: the owner opens the scanned PDF instead
+- for Pinton 1998: treat the Europe PMC route as one that will not answer
+blocks: The ruling on question 29's Golgi part, conditionally: "If none was, section 5's "no" stands with nothing named and unread against it; if one was, the record needs a further section before the ruling" (l.613-614).
+blocks_v5_rebuild: not stated
+superseded_or_answered: Extended twice. Zatti 2006 was added by the first fix after check finding B1 (check l.37-40: "carry it as unread under Q4 with its address"; record s.13 B1 row l.709). The retry observation and the retry choice were added by the second fix after recheck round 1 m2 (recheck l.116-123: "Whether to go on retrying is the owner's"; record s.13 m2 row l.734); recheck round 2 l.187 and l.218 ("Q4's new text puts the retry choice to the owner") confirm the final form. Recheck round 2 n2 (l.230-233) logs one more time-out for PMC1170857; the retry stays owed.
+@@ENTRY
+id: golgi.singlepool
+record: golgi_calcium_pair_2026-12-08
+label: unlabelled (section 7, single pool)
+location: golgi_calcium_pair_2026-12-08.md, section 7, l.473-477
+question_verbatim: Whether (b) is enough to make a single Golgi pool the more physiological choice, or whether a single pool asserts for the whole organelle what holds for one part of it, is for the owner to weigh.
+context: l.473-475: "the read did not find "a functional Golgi calcium store with both an uptake and a release step" in neurons. It found (a) a neuronal SPCA1-filled store with no release shown, and (b) in a neuroblastoma line, a medial-Golgi store with SERCA and SPCA1 uptake and IP3 release." l.448-449: "Not faithfully. Three sources that resolve the organelle ... agree that the Golgi is not one calcium compartment".
+record_recommendation: None as a choice; the section's answer to "Can one Golgi node carry what the sources state?" is "Not faithfully" (l.448).
+options:
+- (b) is enough to make a single Golgi pool the more physiological choice
+- a single pool asserts for the whole organelle what holds for one part of it
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: golgi.reading
+record: golgi_calcium_pair_2026-12-08
+label: unlabelled (session's reading of the owner's 8 December words)
+location: golgi_calcium_pair_2026-12-08.md, head l.29-38; section 12 l.685-692; section 13 'Still open' l.742-743
+question_verbatim: Head (lines 33-35): ""One merged reaction node per shared step", with the merge curated by P2, is **the session's reading of those words** (that file's own "Recorded as"), and stays a reading, not a recorded ruling, until the row is recorded." Section 13, after "Still open after both fixes:" (lines 742-743): "the owner's words of 8 December on the three shared steps are not yet recorded in `docs/open_decisions.md` (the session's to do, after the owner confirms the reading)"
+context: The owner, 8 December 2026: "I don't mean have two nodes in the graph. I meant have one node based on the two sources obviously." (scratch questions1207/owner_answers_1208.md, D3); not in docs/open_decisions.md on main at 5a6cd996, where 9.151 reads "The record's other step (3) items are not ruled: the five calcium-store reactions MAR20212 to MAR20216" (l.29-33). l.36-37: "nothing in the read of the Golgi pair depends on it." The MAR11311 record, section 9 (its l.586-589), describes the same D3 words as a ruling ("were ruled on 8 December 2026 as one merged node per step"), while also noting they are not yet on origin/main.
+record_recommendation: The reading proposed: "one merged reaction node per shared step", the merge curated by P2.
+options:
+blocks: Recording the owner's words in docs/open_decisions.md: "the session's to do, after the owner confirms the reading" (l.743). Not the read of the pair (l.36-37).
+blocks_v5_rebuild: not stated
+superseded_or_answered: Added by the second fix after recheck round 1 R1 (recheck l.22-43: earlier versions said the three steps "were ruled on 8 December 2026"); record s.13 R1 row l.732; recheck round 2 l.185 marks R1 resolved.
+@@ENTRY
+id: golgi.licence
+record: golgi_calcium_pair_2026-12-08
+label: unlabelled (licence addresses for the owner)
+location: golgi_calcium_pair_2026-12-08.md, section 8, l.496-511
+question_verbatim: **Addresses for the owner to open**, for each licence named unverified above (the routes tried are in the table; the publisher's page is the one place left where the terms would be stated, and each of these resolves to it). No licence here is relied on for anything entering the repository.
+context: Ten DOI addresses: Lissandron 2010 ("the terms of the PNAS open access option in 2010"), Pinton 1998, Sepulveda 2009 ("which of the rights line and the "cc by-nc-sa" field holds"), Van Baelen 2004, Cifuentes 2001, Aulestia 2015, Greotti 2019 ("cc by-nc-nd" field), Li 2013 ("cc by-nc" field), Zatti 2006, Brunello 2009.
+record_recommendation:
+options:
+blocks: none stated; "No licence here is relied on for anything entering the repository" (l.497-498)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Added by the first fix after check finding M10 (check l.83-86; record s.13 M10 row l.718); recheck round 1 table l.58 marks it resolved.

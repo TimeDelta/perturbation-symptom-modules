@@ -1,0 +1,36 @@
+Verbatim passages from full texts the PubMed connector full-text tool returned inline (not as a file) on 6 December 2026. Each was read in full in the tool result.
+
+== Ahlmann-Eltze, Huber, Anders 2025, Nat Methods, PMID 40759747, PMC12328236, doi 10.1038/s41592-025-02772-6
+"None of the deep learning models was able to consistently outperform the mean prediction or the linear model (Fig. 2a and Extended Data Fig. 8)."
+"As our deliberately simple baselines are incapable of representing realistic biological complexity, yet were not outperformed by the foundation models, we conclude that the latter's goal of providing a generalizable representation of cellular states and predicting the outcome of not-yet-performed experiments is still elusive."
+"Some of these comparisons may have happened to be particularly 'easy'. ... The linear model used in scGPT's benchmark appears to have been set up such that it reverts to predicting no change over the control condition for any unseen perturbation."
+"However, prediction of perturbation effects still remains an open challenge, as our present work shows. We expect that increased focus on performance metrics and benchmarking will be instrumental to facilitate eventual success in applying transfer learning to perturbation data."
+"One limitation of our benchmark is that we used only four datasets. ... all datasets are from cancer cell lines"
+
+== Kapoor and Narayanan 2023, Patterns, PMID 37720327, PMC10499856, doi 10.1016/j.patter.2023.100804
+"However, leakage occurring in ML-based science has not been comprehensively investigated. As a result, mitigations for data leakage in scientific applications of ML remain understudied."
+"we find 22 papers across 17 fields where leakage has been found, collectively affecting 294 papers"
+"[L3.2] Nonindependence between training and test samples. ... Handling nonindependence between the training and test sets in general (i.e., without any assumptions about independence in the data) is a hard problem, because we might not know the underlying dependency structure of the task in many cases."
+"[L3] Test set is not drawn from the distribution of scientific interest."
+"Second, despite the urgency of addressing reproducibility failures, there are no systemic solutions that have been deployed for these failures. Scientific communities are discovering the same failure modes across disciplines but have yet to converge on best practices for avoiding reproducibility failures."
+"We found that 9 of the 12 papers for which complete code and data were available included no significance tests or uncertainty quantification for classifier performance comparison"
+"[R1] Understand and communicate limits to prediction. A research agenda that investigates the efficacy of ML models in tasks across scientific fields would increase our understanding of the limits to prediction."
+"In contrast, in most ML-based science, the researcher has access to the entire dataset while creating the ML models. Leakage often occurs because of the researcher having access to the entire dataset during the modeling process."
+"When the errors are corrected, complex ML models perform no better than baseline LR models in each case except Wang"
+
+== Ramola, Jain, Radivojac 2019, Pac Symp Biocomput, PMID 30864316, PMC6417800 (no DOI in the PubMed record; Consensus gives 10.1142/9789813279827_0012)
+"Although the unlabeled set contains an unknown fraction of positive examples, the standard practice ignores this fact and considers all unlabeled examples to be negative."
+"We provide evidence that such estimates can be wildly inaccurate, depending on the fraction of positive examples in the unlabeled data and the fraction of negative examples mislabeled as positives in the labeled data." (abstract)
+"The typical, positive-unlabeled assumption made about the labeler is that the examples from D are selected independently of x, given y"
+"Non-traditionally estimated (without correction) bacc_max, F_max and mcc_max significantly underestimate the traditional performance, whereas acc_max significantly overestimates it."
+"Estimating the performance of machine learning models is one of the critical yet understudied research directions in the biomedical sciences."
+"As a practical guideline, we suggest that the deployment of machine learning models should be accompanied with both non-traditional and recovered traditional performance estimates along with the estimated values of α and β."
+
+== Buchka, Hapfelmeier, Gardner, Wilson, Boulesteix 2021, Genome Biol, PMID 33975646, PMC8111726, doi 10.1186/s13059-021-02365-4
+"Yet despite the frequency of these types of papers, there is a surprising lack of guidance on the appropriate design and reporting of studies presenting and evaluating new computational methods"
+"the new method was ranked better than the older in 94.7% (18 of 19) of the comparisons from non-neutral papers introducing the new method ... In neutral comparisons ... these same new methods outperformed 64.3% of their paired competitors"
+"Computational scientists must thus redouble efforts in developing appropriate designs and reporting strategies for their comparison studies"
+"There is no unique or gold-standard procedure for performing a high-quality benchmark study on a given set of methods for a given question"
+
+== Kapoor and Narayanan 2023, further passage (same inline full text)
+"Nonindependence between training and test samples constitutes leakage, unless the scientific claim is about a distribution that has the same dependence structure."

@@ -1,9 +1,10 @@
 # Exploration queue
 
 Ideas parked for later so they stop taking up working memory. Nothing here is registered or required for the
-confirmatory analysis. When this page was written on 26 October 2026 nothing on it was started; passes have run on
-several items since, each recorded under its item with its date. An item names what it would change, what it would
-cost and the limits that must not be overstated when it is written up.
+confirmatory analysis, with one exception since 7 December 2026: item 24's sourcing pass runs before the v5 rebuild,
+by the dated note of amendment item 37k. When this page was written on 26 October 2026 nothing on it was started;
+passes have run on several items since, each recorded under its item with its date. An item names what it would
+change, what it would cost and the limits that must not be overstated when it is written up.
 
 This document moved into the repository on 26 October 2026 from the Project note `claude/exploration_queue.md`
 (**that note was deleted on 27 October 2026**, when the owner ruled the repository the single source of truth: "Everything should rely on the repo moving forward"; it is named here as the provenance of this page and not as a document to read),
@@ -72,7 +73,8 @@ ordering. you can just overwrite existing order").
     by occupancy (R3); what remains is to be re-read against that ruling.
 14. **Item 24, the clearing-enzyme table** (new, 21 November 2026, at the owner's request): placed here by the
     session because it is sourcing, not design, and because the drug-interaction framing the project is for
-    rests on it; it has no dependency on the rebuild.
+    rests on it; it has no dependency on the rebuild, and since 7 December 2026 the v5 rebuild waits for its sourcing
+    pass (amendment item 37k).
 15. **Item 25, competition for a shared clearing enzyme** (new, 21 November 2026, at the owner's request):
     straight after item 24, which it depends on, and ahead of the rest because it is the drug-interaction
     mechanism the project is for; its design half needs no sourcing to begin.
@@ -101,6 +103,12 @@ Item 13 (co-prescription in FAERS) stays parked by the owner's ruling and is not
 ## 1. Sensitivity-matrix rank as a bound on multiverse degrees of freedom
 
 Tagged 2026-10-22.
+
+*Added 9 December 2026*: this rank is the "measured sensitivity rank" that amendment item 37 of
+`docs/preregistration.md` owes after its dry run (decision 9.132); the owner, 6 December 2026, of that phrase: "was
+referring to item 1's label sensitivity but both would be nice", the other being the rank of the predictions'
+sensitivities to the parameters, wanted and not owed. The 3,795 below is decision 9.72's count of 17 October 2026, so
+the rank is taken with the count of sign-disputed edges on the graph it is measured on (CLAUDE.md, Modelling).
 
 **The idea.** Build the matrix of first-order sensitivities of each labeled outcome node to each of the 3,795
 sign-disputed edges (the count of decision 9.72, measured 17 October 2026), one adjoint solve per labeled outcome
@@ -539,9 +547,10 @@ GWAS. **The premise of this item is corrected: Reactome release 98 is current an
 SLC9A7, a membership question like 9.68's) on the early endosome and SLC9A9 on the late endosome, with the early
 endosome, late endosome and plasma membrane as separate compartments. So no later release is needed; what is missing
 is fetching that pathway, keeping its plasma-membrane reaction distinct from the endosomal ones, and a pH node. Two
-frictions the record names: reactome.org's robots file blocks the reader (the SBML export route was used, respected),
-so a fetch needs its hash pinned; and Reactome's late-endosome compartment for NHE9 follows a 2005 reading that a 2013
-astrocyte study puts on recycling endosomes instead, a disagreement to rule on rather than import unseen.
+frictions the record names: reactome.org's robots file blocks the reader (the SBML export route was used, respected), so
+a fetch needed its hash pinned until the owner allowed the export fetch past the robots rule on 6 December 2026; and
+Reactome's late-endosome compartment for NHE9 follows a 2005 reading that a 2013 astrocyte study puts on recycling
+endosomes instead, a disagreement to rule on rather than import unseen.
 
 **What fetching `R-HSA-425986` as the importer stands would do (engineering, on Opus, 7 November 2026; code and v5
 read, the pathway's SBML export parsed from the pass's scratchpad copy, sha256 `5bc23c49...c33f6e`).** The export
@@ -810,7 +819,7 @@ reduce the module supports symptom parameters bears on this though".
 tardive dyskinesia is the held mechanism, not the only one proposed, and the pass should say which accounts the
 literature holds before a design is chosen for one of them.
 
-**Status.** Queued for a Fable pass; not started.
+**Status.** Fable design pass done on 5 December 2026: `docs/records/2026-12/chronic_exposure_design_2026-12-05.md`, a recommendation (plateau readings), not a ruling; the design is the owner's (decision 9.118). Until 5 December 2026 this line read "Queued for a Fable pass; not started."
 
 ---
 
@@ -838,7 +847,7 @@ to that receptor does: a change of gain, as the shunt of item 10 is, rather than
 most nodes, so a design that needs it per node needs a prior or a default, and the pass should say which nodes have any
 measurement at all.
 
-**Status.** Queued for a Fable pass; not started.
+**Status.** Fable design pass done on 5 December 2026, in three passes, the first two stopped at a fallback from Fable: `docs/records/2026-12/receptor_plasticity_design_2026-12-05.md`, a recommendation (an amount node acting as the product of number and occupancy), not a ruling; the design is the owner's (decision 9.118). Until 5 December 2026 this line read "Queued for a Fable pass; not started."
 
 ---
 
@@ -1452,6 +1461,24 @@ framing of decision 9.133 and its one universal clearance node, registered on 23
 item 37k (the placeholder this sentence carried until then, written while that decision had no id yet, was
 filled the same day).
 
+**Wanted before the v5 rebuild (7 December 2026).** Asked whether the v5 graph takes the `clears` edges from this
+table, the owner answered "D22 option a. i) yes. ii) yes", and, told what this item finds, added "so try to expand
+coverage once fable is available". Read so by the session and confirmed by the owner the same day (amendment item
+37k, its dated note of 7 December 2026): the sourcing above runs on Fable before the v5 rebuild builds the medication
+graph, the rebuild waiting for it, and that graph takes a `clears` edge for each enzyme-medication pair the pass
+sources, beside the edges of the 23 FDA rows marked `gives_an_edge`; an FDA row a source contradicts is put to a
+Fable pass first and then to the owner. The pass records the fractional contribution where a source states it; how
+one enzyme's capacity is shared among its substrates (this item's second step and item 25) is not part of the pass.
+CPIC's 56 pairs, over 45 of the 222 study medications of the table of 12 October 2026 (`docs/label_source_review.md`
+15.5 and 16.2), are a source the pass weighs, not edges of their own, the owner having answered "yes" to considering
+them. They were counted for CYP2D6, CYP2C19, CYP2C9 and NAT2 alone, so they widen what those four enzymes reach and
+add no UGT and no CYP3A4; 15.5 gives no count for other clearing enzymes. Their CC0 licence is verified; the further
+data-usage policy CPIC binds its database to (`www.clinpgx.org/page/dataUsagePolicy`) declines automated readers and
+is "Unread and the owner's to open" (`docs/data_sources.md`); it is read before a CPIC row enters a build. The pass
+covers the study medications of the v5 table, which the build of 12 November 2026 counted at 260
+(`docs/data_layer_rebuild.md`; a count on an earlier build) against the 222 of the table of 12 October 2026 (15.5),
+so the FDA rows, read against the v4 table, cannot reach every medication.
+
 **Not started.** The sourcing is research and runs on Fable.
 
 ## 25. Competition for a shared clearing enzyme: the drug interaction the project is for
@@ -1618,7 +1645,8 @@ of item 5 already uses Kp,uu,brain as a multiplier, so the weight form has a pre
 **Piece b, dropped.** A region-resolved exposure (a Kp,uu,bbb per target region in place of one whole-brain scalar)
 was considered and dropped on a Fable check of 3 December 2026 (the pass started on Fable 5.2 and stopped on a
 fallback to Opus; what follows was gathered and quote-verified on Fable before the stop; its progress log and saved
-full texts are under `data/raw/public_pages/fable_2026-12-03/kp_uu_regional/`, which git does not track). The check's
+full texts are filed with `docs/records/2026-12/kp_uu_regional_coverage_2026-12-03.md` (the log as its `.progress.md`;
+the texts are listed, not committed, in its `_pages_manifest.tsv`). The check's
 reading: a region-resolved unbound brain-to-plasma ratio is rare, almost entirely preclinical (rat), and produced at
 scale by essentially one group (Uppsala, by the Combinatory Mapping Approach for Regions of Interest and later
 mass-spectrometry imaging); the pass found no human region-resolved value for any drug, and about fourteen CNS drugs
@@ -1634,8 +1662,9 @@ no data for many drugs and the outcome-imputation risk — piece b is not carrie
 **A first step that costs little**, if piece a is taken up: over the admitted drugs, plot the measured Kp,uu,brain
 distribution against the 0.1 threshold to see how many drugs sit near the cut and would move under a graded form, and
 how many are admitted on a value far above it; this reads `configs/centrally_acting_drugs.csv` and needs no rebuild.
-The Fable follow-ups the check left open (licence sentences for the rat regional papers, the Svane 2024 full text,
-and second-source confirmation of two abstract-only hits) are owed only if piece b is ever revisited.
+The follow-ups the check left open (licence sentences for the rat regional papers, on Opus since 8 December 2026;
+and on Fable the Svane 2024 full text and second-source confirmation of two abstract-only hits) are owed only if
+piece b is ever revisited.
 
 
 ## 29. A measured Kp,uu,brain for the drugs that have none, and the statin search

@@ -1,0 +1,11 @@
+[
+ {"file": "docs/open_decisions.md", "decision_id": "9.97",
+  "old": "Owed besides: the three edges on the branch, two Fable passes (GNB5 into ADCY5; the four cyclases), and bibliography entries for Federman et al. 1992 and Bayewitch et al. 1998, which the 7 December rulings cite (Fable).",
+  "new": "Owed besides: the three edges on the branch. Filed on 8 December 2026: the two Fable passes (GNB5 into ADCY5; the four cyclases), `docs/records/2026-12/cyclase_gnb5_and_ac3478_2026-12-08.md`, which rules nothing and puts its questions to the owner (its section 6), and the bibliography entries for Federman et al. 1992 and Bayewitch et al. 1998 (`federman1992hormonal`, `bayewitch1998inhibition`)."},
+ {"file": "docs/open_decisions.md", "decision_id": "9.135",
+  "old": "owed before the build: the curation pass on Fable (measured optima, localisations and pH-curve widths per protein);",
+  "new": "owed before the build: the curation pass on Fable (measured optima, localisations and pH-curve widths per protein), whose first return (coverage, and a first tranche of 29 proteins from which the build cannot start yet) was filed on 8 December 2026 as `docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md`, how far the curation goes being among its questions for the owner (its section 10);"},
+ {"file": "docs/open_decisions.md", "decision_id": "9.131",
+  "old": "Not established: the access terms of CAN-BIND, GENDEP, iSPOT-D, YODA and UK Biobank, several refused by robots files or a human check and respected.",
+  "new": "Not established: the access terms of CAN-BIND, GENDEP, iSPOT-D, YODA and UK Biobank, several refused by robots files or a human check and respected (YODA's were read on 7 December 2026 by pass G2, `docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.md`, section 5, filed 8 December 2026)."}
+]

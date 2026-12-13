@@ -1,0 +1,84 @@
+@@ENTRY
+id: nax.salgado
+record: nax_scn7a_pore_class_2026-12-08
+label: unlabelled (licence address for the owner)
+location: nax_scn7a_pore_class_2026-12-08.md, section 3, "Licence", lines 249-259 (the address at lines 258-259); section 12, "Not read", lines 694-697
+question_verbatim: Section 3, "Licence" (lines 250-252): "So the licence is **recorded from Europe PMC's metadata and not verified on a licence sentence**; routes tried are those listed above." Lines 258-259: "The address for the owner to open: `https://www.jneurosci.org/content/43/49/8306`."
+context: Salgado-Mozo et al. 2023 (J Neurosci 43(49):8306-8316), the third source on Nax. Lines 249-250: "The PDF prints only "Copyright © 2023 the authors". Europe PMC's core record gives `license` "cc by-nc-sa" and `isOpenAccess` N. The journal's own licence page was not read (the journal's site refused)." `www.jneurosci.org/content/43/49/8306` answered HTTP 403 (line 231). Crossref's record of the DOI lists one licence, for the version of record from 6 June 2024, `https://creativecommons.org/licenses/by-nc-sa/4.0/`: "It is still metadata and not a licence sentence on the article, so "not verified on a licence sentence" stays. Quotation only; the PDF is saved as provenance and is not for redistribution." (lines 252-258). Section 12 lists among what was not read "the journal's licence page for Salgado-Mozo et al. 2023" (line 697).
+record_recommendation:
+options:
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: The Crossref record was added after the independent check ("A second metadata source, found by the independent check and re-read by the fix pass", line 252); the licence stays "not verified on a licence sentence". Not answered.
+@@ENTRY
+id: nax.hiyama
+record: nax_scn7a_pore_class_2026-12-08
+label: unlabelled (address for the owner)
+location: nax_scn7a_pore_class_2026-12-08.md, section 12, "Routes tried for each work not read in full", lines 698-705; "Not read", line 694
+question_verbatim: Section 12 (lines 703-705): "Two indexes agree that no open full text exists; the publisher's subscription page was not requested. For the owner to open: `https://doi.org/10.1038/nn0602-856`."
+context: Hiyama et al. 2002 (Nat Neurosci) is the first item under "**Not read**" (line 694). Lines 700-703: "*Hiyama et al. 2002*: PubMed's record through the connector (no abstract, no PMCID); Europe PMC's core record, read with `experiments/read_public_page.py` at 2026-12-08T06:45:25Z, saved as `39b67b94f3a47097.txt`, ... (no abstract, no PMCID, `inEPMC` N, `inPMC` N, `isOpenAccess` N, one full-text link marked "Subscription required" at the DOI)." Line 716: "Nothing in this record is asserted from any of these alone."
+record_recommendation:
+options:
+blocks: not stated; "Nothing in this record is asserted from any of these alone" (line 716)
+blocks_v5_rebuild: not stated
+superseded_or_answered: The routes were added after the check: "the first pass listed none for the first two; the routes below for them were tried by the independent check and the fix pass on 8 December 2026" (lines 698-699). Not answered.
+@@ENTRY
+id: nax.grob
+record: nax_scn7a_pore_class_2026-12-08
+label: unlabelled (address for the owner)
+location: nax_scn7a_pore_class_2026-12-08.md, section 12, "Routes tried for each work not read in full", lines 706-712; "Not read", lines 694-695; recheck 3.6, lines 115-116
+question_verbatim: Section 12 (lines 711-712): "A later retry of the Europe PMC address is open. For the owner to open: `https://doi.org/10.1523/JNEUROSCI.3720-03.2004`."
+context: Grob et al. 2004 is held at the abstract only ("abstracts only, marked so wherever quoted", lines 694-695). Lines 706-711: "*Grob et al. 2004*: the PubMed connector's full-text tool for PMC6729411 returned no text ... Europe PMC's full-text XML for PMC6729411 answered HTTP 500 at 06:45:46Z and 06:47:05Z (transient, not a refusal; ...). The PMC page and the journal's site were not requested for this paper: both hosts refused the reader for the 2023 paper the same day." The recheck, 3.6 (lines 115-116): "For Grob et al. 2004 the saved core record also lists Europe PMC's own page and PDF as "Free"; the record's reason for not requesting them (the same hosts refused the reader for the 2023 paper) is stated and stands."
+record_recommendation:
+options:
+blocks: not stated; "Nothing in this record is asserted from any of these alone" (line 716)
+blocks_v5_rebuild: not stated
+superseded_or_answered: The routes were added after the check (lines 698-699, as for Hiyama et al. 2002). The Europe PMC retry stays open. Not answered.
+@@ENTRY
+id: nax.tremblay
+record: nax_scn7a_pore_class_2026-12-08
+label: unlabelled (address for the owner, from the recheck)
+location: nax_scn7a_pore_class_2026-12-08.recheck.md, section 3.6, lines 106-116; record section 12, lines 694-695 and 713-714
+question_verbatim: Recheck 3.6 (lines 112-114): "So the full text stays unread; the record can name the route and the refusal, and give `https://doi.org/10.1152/jn.00417.2010` for the owner to open. This paper is the fuller of the two behind the one line that reports a standing leak, which bears on 7.3."
+context: Tremblay et al. 2011 (J Neurophysiol 105(2):650-660). Recheck 3.6 (lines 108-112): ""no full-text route was tried by any pass" is true, but the saved Europe PMC core record `97acd1be6472e7e9.txt` lists a full-text link marked "Free after 12 months" (`http://intl-jn.physiology.org/cgi/content/full/105/2/650`). This recheck tried it: the reader does not request http addresses ("only https addresses are read", 2026-12-08T07:31:42Z), and the publisher's https page `https://journals.physiology.org/doi/full/10.1152/jn.00417.2010` was refused by the site's robots file (2026-12-08T07:31:47Z; respected, not read another way)." The record, section 12 (lines 713-714): "*Hiyama et al. 2013, Tremblay et al. 2011, Gautron et al. 2001*: no full-text route was tried by any pass; each has no PMCID in its PubMed record and `isOpenAccess` N in its saved Europe PMC core record." Short answer 2 (line 730): "A standing leak is claimed by one disputed line only."
+record_recommendation:
+options:
+blocks: not stated; the recheck says the paper "bears on 7.3" (line 114)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Raised by the recheck. The filed record does not carry the route, the refusal or the address (section 12, lines 713-714, still reads "no full-text route was tried by any pass"). Not answered.
+@@ENTRY
+id: cmp.lu2008
+record: ph_optimum_compartment_tracking_2026-12-07
+label: unlabelled (licence addresses for the owner)
+location: ph_optimum_compartment_tracking_2026-12-07.md, section 9, item 10, lines 952-955; recheck lines 146-148, 268-269 and 388-389
+question_verbatim: Section 9, item 10 (lines 952-955): "`lu2008dual`: **unverified.** Routes tried: PubMed's and PMC's records through the connector (no statement); PMC's page (a check that the visitor is human, respected); Europe PMC's XML (transient failures, item 5). For the owner to open: https://doi.org/10.1016/j.abb.2008.01.025 and https://pmc.ncbi.nlm.nih.gov/articles/PMC2295207/ ."
+context: `lu2008dual` is the one measured case of section 5.4 ("A protein in two compartments, measured", heading line 605). Section 9, item 4 (lines 895-898): its body sentences are among those "resting on text as Consensus serves it" ("its abstract is confirmed"). Item 10 (lines 959-960): "A licence field of an index is not the article's own statement, and nothing in this record relies on one." The recheck (lines 146-148): "The licence of `lu2008dual` is unverified (routes tried, by three passes now: the connector's copyright tool and full-text tool; PMC's page, a check that the visitor is human, respected; Europe PMC's XML, transient)."
+record_recommendation:
+options:
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Carried unchanged by the recheck's rounds (lines 146-148, 268-269 and 388-389: "The licence of `lu2008dual` is unverified; for the owner to open: https://doi.org/10.1016/j.abb.2008.01.025 and https://pmc.ncbi.nlm.nih.gov/articles/PMC2295207/ ."). Not answered.
+@@ENTRY
+id: iso.kornhuber
+record: ph_optimum_isozymes_and_brenda_2026-12-07
+label: unlabelled (licence address for the owner)
+location: ph_optimum_isozymes_and_brenda_2026-12-07.md, section 6, item 12, lines 909-913; section 7.3, lines 1012-1013; recheck round 1, section 3, lines 92-98
+question_verbatim: Section 6, item 12 (lines 909-913): "`jenkins2009roles` and `kornhuber2015secretory`: no statement through PubMed or PMC; **unverified**. ... for `kornhuber2015secretory` the publisher's page was not served (item 9), and the address for the owner to open is https://doi.org/10.1515/hsz-2015-0109 ."
+context: Section 6, item 9 (lines 857-859): "`kornhuber2015secretory`, the two excerpt sentences: there is no PMC copy; the publisher's page (`https://doi.org/10.1515/hsz-2015-0109`, redirecting to `www.degruyterbrill.com`) answered HTTP 202 with no article, twice for the check and twice more for the step, and was not pursued by another route." Section 7.3 lists among what stays unconfirmed "the licences of `jenkins2009roles` and `kornhuber2015secretory` (item 12)" (lines 1012-1013). Recheck round 1 (lines 97-98): "Item 12 is right as written; the two works named unverified stay so, with the routes and the address for the owner."
+record_recommendation:
+options:
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Added after the check (item 12, "added 8 December 2026, B8", line 892); confirmed by recheck round 1 (lines 97-98). Not answered.
+@@ENTRY
+id: pred.gado
+record: ph_optimum_predictors_2026-12-07
+label: unlabelled (typeset wording, address for the owner)
+location: ph_optimum_predictors_2026-12-07.md, section 7, lines 716-728; section 9, "Still open after the recheck's corrections", item 4, lines 893-894; check C-5, lines 122-124; recheck lines 124-125 and 223-224
+question_verbatim: Section 7 (lines 723-724): "The address for the owner to open is https://doi.org/10.1038/s42256-025-01026-6." Section 9, "Still open after the recheck's corrections" (lines 893-894): "Not confirmed, as before: the typeset wording of `gado2025machine` (the address for the owner is https://doi.org/10.1038/s42256-025-01026-6)"
+context: Section 7 (line 716): "EpHod's version of record is not in PMC; it was read through Consensus. The publisher's page was not read." The publisher's page "is closed to automated readers by the site's robots file, a refusal that is respected" (lines 718-719); Europe PMC holds only the 2023 preprint, "and the preprint is not the typeset article in any case" (line 722). Lines 725-728: OSTI serves the authors' "peer-reviewed accepted manuscript"; "Eleven of the twelve quotations are confirmed on it; it is not the typeset article, and it states no reuse licence (section 1.1)." Section 9, item 5 (lines 899-900): "the Consensus text of `gado2025machine` is still not saved."
+record_recommendation:
+options:
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Added by the check (C-5, check lines 122-124: "Proposed addition to section 7: "Requested again on 8 December 2026 by the check of this record: the publisher's page is closed to automated readers by its robots file; the address for the owner to open is https://doi.org/10.1038/s42256-025-01026-6.""); carried by the recheck (lines 124-125 and 223-224). Not answered.

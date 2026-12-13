@@ -12,21 +12,29 @@ from __future__ import annotations
 
 import json
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
 
 from experiments.run_planted_growth_check import (
+    ADMISSION_ARMS,
+    FLOOR_ARMS,
+    PRUNING_ARMS,
+    SEED_ARMS,
     GrowthWorld,
     GrownModule,
     PlantSettings,
+    RatioRule,
     admission_profiles,
     candidate_nodes,
+    copied_columns_world,
     first_world,
     flip_signs_from_largest,
     floors_for,
     grow_connected_set,
     grow_modules,
+    grow_ratio_rule_arms,
     growth_measures,
     growth_seeds,
     in_training_rms_units,
@@ -39,12 +47,20 @@ from experiments.run_planted_growth_check import (
     normalised_propagation,
     participation_ratio,
     plant_modules,
+    planted_mean,
     prune_by_description_length,
+    ratio_rule_decision,
+    ratio_rules,
+    ratio_sequence,
     reach_counts,
     resample_agreement,
+    residual_profiles,
+    run_first_world,
+    run_second_world,
     second_world,
     similarity_floor,
     spectral_radius,
+    unrelated_ratio,
 )
 from experiments.run_planted_module_readout_test import WorldSettings
 
@@ -472,6 +488,194 @@ def test_resample_agreement_compares_modules_of_two_or_more_and_the_planted_best
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# The follow-up of 9.161 (g): the ratio rule
+# ---------------------------------------------------------------------------------------------------------------------
+
+PROBE = Path(__file__).resolve().parents[1] / "docs" / "records" / "2026-12" / "growth_reading_2026-12-04_median_rule_probe.json"
+FOLLOW_UP = RatioRule(1.25, "limit", "n_over_ratio")
+GUARDED = RatioRule(1.25, "no_decrease", "n_over_ratio")
+ADOPTED = RatioRule(1.25, "limit", "remove_to_limit")
+
+
+def shared_factor_profiles(seed: int = 0) -> np.ndarray:
+    """300 nodes x 100 independent columns plus three strong factors every node carries, with its own loadings."""
+    generator = np.random.default_rng(seed)
+    factors = np.linalg.qr(generator.standard_normal((100, 3)))[0].T
+    return generator.standard_normal((300, 100)) + 3.0 * generator.standard_normal((300, 3)) @ factors * 10.0
+
+
+def test_the_ratio_divides_the_median_squared_cosine_by_the_beta_median_of_independent_profiles():
+    from scipy.stats import beta
+    rows = np.array([[1.0, 0.0, 0.0], [1.0, 1.0, 0.0], [0.0, 1.0, 1.0], [1.0, 1.0, 1.0]])
+    unit = rows / np.linalg.norm(rows, axis=1, keepdims=True)
+    squared = [(unit[i] @ unit[j]) ** 2 for i in range(4) for j in range(i + 1, 4)]
+    assert unrelated_ratio(rows, 3) == pytest.approx(np.median(squared) / beta.median(0.5, 1.0))
+    # a zero row has cosine 0 with every row rather than failing
+    assert np.isfinite(unrelated_ratio(np.vstack([rows, np.zeros(3)]), 3))
+
+
+def test_the_ratio_is_about_one_for_independent_profiles_and_counts_repeated_columns():
+    generator = np.random.default_rng(0)
+    assert unrelated_ratio(generator.standard_normal((300, 100)), 100) == pytest.approx(1.0, abs=0.05)
+    repeated = np.tile(generator.standard_normal((300, 25)), (1, 4))  # 25 distinct columns, each four times
+    assert 100 / unrelated_ratio(repeated, 100) == pytest.approx(25.0, rel=0.1)
+
+
+def test_ratio_rule_decision_takes_each_branch():
+    # within the threshold at R_0: nothing removed, (10) unchanged
+    assert ratio_rule_decision([1.1, 0.9], 100, FOLLOW_UP) == {"removed": 0, "floor_columns": 100.0, "branch": "within_threshold"}
+    # the first k at or below the threshold is removed, the floor at n
+    assert ratio_rule_decision([5.0, 3.0, 1.25, 1.0], 100, FOLLOW_UP) == {"removed": 2, "floor_columns": 100.0, "branch": "removed"}
+    # never reached: the follow-up removes nothing and uses n / R_0; (g) as adopted removes to the limit
+    never = [4.0, 4.1, 4.2, 4.3]
+    assert ratio_rule_decision(never, 100, FOLLOW_UP) == {"removed": 0, "floor_columns": 25.0, "branch": "fell_back_limit"}
+    assert ratio_rule_decision(never, 100, ADOPTED) == {"removed": 3, "floor_columns": 100.0, "branch": "limit_reached"}
+    # R rising before it falls: the limit test removes to the threshold, the no_decrease test falls back at the rise
+    rising = [8.0, 9.0, 10.0, 1.0]
+    assert ratio_rule_decision(rising, 100, FOLLOW_UP)["removed"] == 3
+    assert ratio_rule_decision(rising, 100, GUARDED) == {"removed": 0, "floor_columns": 12.5, "branch": "fell_back_no_decrease"}
+    # a step that leaves R equal counts as not lowering it
+    assert ratio_rule_decision([3.0, 3.0, 1.0], 30, GUARDED)["branch"] == "fell_back_no_decrease"
+
+
+def test_the_threshold_and_the_largest_removal_set_where_the_rule_stops():
+    ratios = [3.0, 1.2, 1.1, 1.0]
+    assert ratio_rule_decision(ratios, 50, RatioRule(1.25))["removed"] == 1
+    assert ratio_rule_decision(ratios, 50, RatioRule(1.15))["removed"] == 2
+    # only the first largest_removal removals are looked at, however many ratios were computed
+    assert ratio_rule_decision(ratios, 50, RatioRule(1.15, largest_removal=1))["branch"] == "fell_back_limit"
+    assert ratio_rule_decision(ratios, 50, RatioRule(1.15, "limit", "remove_to_limit", largest_removal=1))["removed"] == 1
+
+
+def test_a_ratio_rule_is_one_of_the_settings_run():
+    with pytest.raises(ValueError):
+        RatioRule(1.25, "no_decrease", "remove_to_limit")  # (g) as adopted has no near-copy test
+    with pytest.raises(ValueError):
+        RatioRule(1.25, "nearest", "n_over_ratio")
+    with pytest.raises(ValueError):
+        RatioRule(0.9)
+    names = [rule.name for rule in ratio_rules([1.25, 1.15], ["limit", "no_decrease"], [1.25], 12)]
+    assert len(names) == len(set(names)) == 5
+    assert names[-1] == "remove_to_limit, threshold 1.25"
+
+
+def test_removal_takes_out_the_shared_factors_and_the_residual_is_orthogonal_to_what_is_removed():
+    profiles = shared_factor_profiles()
+    candidates = np.ones(len(profiles), dtype=bool)
+    ratios, components = ratio_sequence(profiles, candidates, 12)
+    assert len(ratios) == 13 and components.shape == (12, 100)
+    assert ratios[0] > 10 and ratios[3] == pytest.approx(1.0, abs=0.05)
+    for rule in (FOLLOW_UP, ADOPTED):
+        assert ratio_rule_decision(ratios, 100, rule) == {"removed": 3, "floor_columns": 100.0, "branch": "removed"}
+    residual = residual_profiles(profiles, components, 3)
+    assert np.abs(residual @ components[:3].T).max() < 1e-9
+    assert residual_profiles(profiles, components, 0) is profiles
+
+
+def test_removal_does_not_lower_the_ratio_of_repeated_columns_and_the_follow_up_falls_back_to_n_over_r():
+    generator = np.random.default_rng(1)
+    repeated = np.tile(generator.standard_normal((300, 25)), (1, 4))
+    ratios, _ = ratio_sequence(repeated, np.ones(300, dtype=bool), 12)
+    assert min(ratios[1:]) > 1.25
+    for rule in (FOLLOW_UP, GUARDED):
+        decision = ratio_rule_decision(ratios, 100, rule)
+        assert decision["removed"] == 0 and decision["branch"].startswith("fell_back")
+        assert decision["floor_columns"] == pytest.approx(100 / ratios[0])
+    assert ratio_rule_decision(ratios, 100, ADOPTED) == {"removed": 12, "floor_columns": 100.0, "branch": "limit_reached"}
+
+
+def test_the_ratio_is_measured_on_the_candidates_only():
+    profiles = shared_factor_profiles()
+    candidates = np.zeros(len(profiles), dtype=bool)
+    candidates[:150] = True
+    profiles_changed = profiles.copy()
+    profiles_changed[150:] = 1.0  # non-candidates made identical to each other: R on every node would rise
+    assert ratio_sequence(profiles_changed, candidates, 4)[0] == pytest.approx(ratio_sequence(profiles, candidates, 4)[0])
+
+
+def test_rules_that_decide_alike_share_one_growth_and_the_floor_follows_the_decision():
+    world = first_world(0, 1.0, 30, 0.0, SMALL_GRAPH, PlantSettings())
+    repeated, _ = copied_columns_world(0, 1.0, 40, 0.0, 4, SMALL_GRAPH, PlantSettings())
+    for growth_world in (world, repeated):
+        grown, decisions, ratios = grow_ratio_rule_arms(growth_world, ["local_peaks", "every_node"], [FOLLOW_UP, GUARDED, ADOPTED])
+        candidates = int(growth_world.candidates.sum())
+        for name, decision in decisions.items():
+            assert decision["floor_s2"] == pytest.approx(similarity_floor(candidates, decision["floor_columns"]))
+            for seed_arm in ("local_peaks", "every_node"):
+                modules, _ = grown[(seed_arm, name)]
+                assert all(is_connected(module.members, growth_world.neighbours) for module in modules)
+        for seed_arm in ("local_peaks", "every_node"):
+            if decisions[FOLLOW_UP.name] == decisions[GUARDED.name]:
+                assert grown[(seed_arm, FOLLOW_UP.name)] is grown[(seed_arm, GUARDED.name)]
+
+
+def test_with_nothing_removed_and_the_floor_at_n_the_rule_grows_what_the_ruled_rule_grows():
+    world = first_world(0, 1.0, 30, 0.0, SMALL_GRAPH, PlantSettings())
+    rule = RatioRule(1000.0)  # R_0 is always within this threshold, so nothing is removed and the floor stays at n
+    grown, decisions, _ = grow_ratio_rule_arms(world, ["local_peaks"], [rule])
+    assert decisions[rule.name]["branch"] == "within_threshold"
+    seeds = growth_seeds("local_peaks", world.profiles, world.neighbours, world.candidates)
+    ruled, _ = grow_modules(world.profiles, world.neighbours, world.candidates, seeds, similarity_floor(120, 30))
+    assert [module.members for module in grown[("local_peaks", rule.name)][0]] == [module.members for module in ruled]
+
+
+def test_copied_columns_world_repeats_the_distinct_columns_of_the_same_world():
+    repeated, distinct = copied_columns_world(1, 1.0, 40, 0.5, 4, SMALL_GRAPH, PlantSettings())
+    plain = first_world(1, 1.0, 10, 0.5, SMALL_GRAPH, PlantSettings())
+    assert np.array_equal(distinct.profiles, plain.profiles)
+    assert np.array_equal(repeated.profiles, np.tile(plain.profiles, (1, 4)))
+    assert all(np.array_equal(a, b) for a, b in zip(repeated.planted_members, plain.planted_members))
+    with pytest.raises(ValueError):
+        copied_columns_world(1, 1.0, 30, 0.5, 4, SMALL_GRAPH, PlantSettings())
+
+
+def test_the_rule_reproduces_the_4_december_probe():
+    # docs/records/2026-12/growth_reading_2026-12-04_median_rule_probe.json: R_0 ... R_12 and the removal and recovery
+    # of its median_rule_125 (9.161 (g) as adopted) on two of its cheaper worlds, at its 600 nodes
+    probe = {(run["seed"], run["noise"], run["columns"], run["column_correlation"]): run
+             for run in json.loads(PROBE.read_text())["runs"]}
+    for key in ((0, 1.0, 30, 0.0), (0, 1.0, 30, 0.5), (3, 0.5, 100, 0.9)):
+        world = first_world(*key, WorldSettings(num_nodes=600), PlantSettings())
+        grown, decisions, ratios = grow_ratio_rule_arms(world, ["local_peaks"], [ADOPTED])
+        assert ratios == pytest.approx(probe[key]["ratios"], abs=1e-9)
+        assert decisions[ADOPTED.name]["removed"] == probe[key]["removed"]["1.25"]
+        measures = growth_measures(world, grown[("local_peaks", ADOPTED.name)][0])
+        assert measures["planted_recovered"] == probe[key]["arms"]["median_rule_125"]["planted_recovered"]
+        assert planted_mean(measures, "precision") == pytest.approx(probe[key]["arms"]["median_rule_125"]["precision"])
+
+
+def test_the_rule_reproduces_the_4_december_near_copy_world():
+    # docs/records/2026-12/growth_reading_2026-12-04_replicate_columns.txt, seed 0: 75 distinct columns repeated 4 times
+    repeated, _ = copied_columns_world(0, 1.0, 300, 0.0, 4, WorldSettings(num_nodes=600), PlantSettings())
+    grown, decisions, ratios = grow_ratio_rule_arms(repeated, ["local_peaks"], [FOLLOW_UP])
+    assert round(ratios[0], 2) == 4.04 and round(300 / ratios[0], 1) == 74.2
+    assert decisions[FOLLOW_UP.name]["branch"] == "fell_back_limit"
+    measures = growth_measures(repeated, grown[("local_peaks", FOLLOW_UP.name)][0])
+    assert (measures["planted_recovered"], measures["largest_module"], measures["spurious_of_two_or_more"]) == (8, 10, 0)
+    assert planted_mean(measures, "precision") == pytest.approx(1.0)
+
+
+def strip_seconds(run: dict) -> dict:
+    return {key: value for key, value in run.items() if key not in ("seconds", "ratio_rule")}
+
+
+def test_adding_the_ratio_rule_leaves_the_other_arms_unchanged():
+    settings = PlantSettings(resamples=2, head_epochs=5)
+    rules = ratio_rules([1.25], ["limit", "no_decrease"], [1.25], 12)
+    first = (1, 0, 1.0, 30, 0.5, SMALL_GRAPH, settings, list(SEED_ARMS), list(FLOOR_ARMS), list(ADMISSION_ARMS))
+    without, with_rule = run_first_world(first + ([], 1)), run_first_world(first + (rules, 1))
+    assert strip_seconds(without) == strip_seconds(with_rule)
+    assert without["ratio_rule"]["arms"] == [] and len(with_rule["ratio_rule"]["arms"]) == 2 * len(rules)
+    assert len(with_rule["ratio_rule"]["resamples"]) == 2
+    second = (2, 0, 2.0, 60, 60, SMALL_GRAPH, settings, list(SEED_ARMS), list(FLOOR_ARMS), list(PRUNING_ARMS))
+    without, with_rule = run_second_world(second + ([],)), run_second_world(second + (rules,))
+    assert strip_seconds(without) == strip_seconds(with_rule)
+    arms = with_rule["ratio_rule"]["arms"]
+    assert len(arms) == 2 * len(rules) and all(arm["connected"] and len(arm["auroc"]) == 8 for arm in arms)
+    assert all(arm["random_groups"] == arm["modules"] for arm in arms)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # A smoke run on a tiny grid
 # ---------------------------------------------------------------------------------------------------------------------
 
@@ -495,3 +699,21 @@ def test_a_tiny_run_writes_the_page_and_the_json(tmp_path):
     for run in record["world1_runs"] + record["world2_runs"]:
         assert all(arm["connected"] for arm in run["arms"])
     assert record["commit"] in record["stamp"] and record["date"] in record["stamp"]
+    # the ratio rule (the follow-up of 9.161 (g)): its section, its proposals, the near-copy worlds and its records
+    for heading in ("## The follow-up of 9.161 (g): the ratio rule as an arm of the check",
+                    "### Proposals for the owner: the rule's open choices and the values run",
+                    "### World 1: the rule's decisions", "### Near-copy columns, each column repeated 4 times: the rule's decisions",
+                    "### World 2: the rule's decisions", "### World 2, ratio rule `n_over_ratio, test no_decrease, threshold 1.15`, seeds `every_node`",
+                    "### Near-copy columns (4 copies), seeds `local_peaks`, the distinct columns alone"):
+        assert heading in page
+    names = [rule["name"] for rule in record["ratio_rule"]["rules"]]
+    assert names == ["n_over_ratio, test limit, threshold 1.25", "n_over_ratio, test no_decrease, threshold 1.25",
+                     "n_over_ratio, test limit, threshold 1.15", "n_over_ratio, test no_decrease, threshold 1.15",
+                     "remove_to_limit, threshold 1.25"]
+    assert len(record["world1_copy_runs"]) == 2 * 3  # two column correlations, three near-copy column counts
+    for run in record["world1_runs"] + record["world1_copy_runs"] + record["world2_runs"]:
+        assert set(run["ratio_rule"]["decisions"]) == set(names)
+        assert {(arm["seed_arm"], arm["rule"]) for arm in run["ratio_rule"]["arms"]} == {
+            (seed_arm, name) for seed_arm in ("local_peaks", "every_node") for name in names}
+        assert all(arm["connected"] for arm in run["ratio_rule"]["arms"])
+        assert len(run["ratio_rule"]["resamples"]) == 2

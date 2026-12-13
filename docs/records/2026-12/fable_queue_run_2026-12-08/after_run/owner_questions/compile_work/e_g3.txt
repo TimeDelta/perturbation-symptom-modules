@@ -1,0 +1,172 @@
+@@ENTRY
+id: nax.b
+record: nax_scn7a_pore_class_2026-12-08
+label: unlabelled
+location: nax_scn7a_pore_class_2026-12-08.md section 7.3 (heading line 456, question lines 463-464); restated in section 13 short answer 5, lines 734-736
+question_verbatim: Section 7.3 (lines 463-464): "The brief's test gives option (c) and that is what this record states for the build; whether the owner wants Nax treated as the other gated pores are, option (b), is the owner's." Section 13, short answer 5 (lines 734-736): "Whether Nax should instead be treated as the build treats other gated pores that are closed at rest (section 7.3, which also carries the rat paper's driving-force reading, the strongest thing the sources say for option (b))"
+context: Lines 458-463: "The build's convention for other gated pores is not 'closed at rest, so no edge'. Every single-ion pore takes its ion's leak conductance whatever gates it ... and the Nav, NMDA and nicotinic classes carry edges although those pores are closed at rest. Read by that convention, Nax would be a sodium pore gated by extracellular sodium (and, in the Noda laboratory's line, by endothelin-3), carrying the sodium-only unit." Lines 465-474: in rat neurosecretory neurons the Scn7a-dependent current is graded from +3 mM over a 147 mM baseline; in mouse it needs more than about 150 mM or endothelin-3; for the human channel no opening condition is known; the rat paper's driving-force passage is "the strongest thing the sources say for option (b)", read as the conductance "open already at the 147 mM baseline", which the authors do not settle on and which rests on the author-site PDF alone.
+record_recommendation: "The brief's test gives option (c) and that is what this record states for the build" (lines 463-464); section 7.2, line 434: "`MAR_NAX_SODIUM` takes no conductance edge into the membrane potential." If an edge is built, "the form the sources support is the sodium-only pore, not the NALCN class" (lines 450-451).
+options:
+- (c) no conductance edge for MAR_NAX_SODIUM: the node stays its own population with no pore_class and no weight (section 7.2)
+- (b) treat Nax as the build treats other gated pores closed at rest: a sodium pore gated by extracellular sodium carrying the single-ion sodium (sodium-only) unit (section 7.3)
+blocks: What is built for MAR_NAX_SODIUM, (c) or (b): check section 2, check lines 57-59 ("7.3 is an open question whose answer changes what is built ((c) or (b)) ... the session should not read 'built' as closing 7.3"); and the section 10 amendment wording for item 37a (v) going into the preregistration: recheck 3.8, recheck lines 131-134 ("the session should put 7.3 to the owner before the wording goes into the preregistration").
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered. The fix pass after check finding 3.2 (check lines 72-83; record corrections table line 752) added the driving-force reading to 7.3. Recheck finding 3.1 (recheck lines 56-68) asks that 7.3, "the text put to the owner", say the parallel I-V curves came from isolated cells at a 60 mM baseline and the knockdown from slices at 147 mM, so that joining them is the pass's inference; the filed record (line 471) does not carry that rewording (no second fix log exists).
+@@ENTRY
+id: nax.pdf
+record: nax_scn7a_pore_class_2026-12-08
+label: unlabelled
+location: nax_scn7a_pore_class_2026-12-08.md section 13 short answer 5, lines 736-737; section 3 "Where read", lines 236-248 (put there to the session)
+question_verbatim: Section 13, short answer 5 (lines 736-737): "and whether reading the 2023 paper from its author's site after three refusals elsewhere is within the refusal rule (section 3, which lists everything that rests on that copy alone)." Section 3 (lines 236-238): "**For the session to judge:** this is the author's posting of the paper and not a cache or mirror of a refusing site, which is why it was read; if the session reads the refusal rule more strictly, section 3 falls back to the abstract (PubMed record), which carries the main claims but not the reversal potential or the solutions."
+context: Lines 224-235: the PubMed connector returned no full text for PMC10711705; Europe PMC's full-text XML answered HTTP 500 and timed out twice; three addresses refused the reader and were respected (europepmc.org PDF by robots, pmc.ncbi.nlm.nih.gov refusal or human check, www.jneurosci.org HTTP 403); a web search returned the corresponding author's laboratory site and the PDF there was read with experiments/read_public_page.py after its robots file. Lines 239-248 list everything resting on the PDF alone (the reversal potential and section 3.2 arithmetic, "Na+ selective ion channels", the solutions and 147 mM baseline, the steps and slope, the driving-force passage, the knockdown figures and others).
+record_recommendation: "this is the author's posting of the paper and not a cache or mirror of a refusing site, which is why it was read" (lines 236-237)
+options:
+- within the refusal rule: keep what section 3 reads from the author-site PDF
+- read the refusal rule more strictly: section 3 falls back to the PubMed abstract
+blocks: What rests on the PDF alone, listed at lines 239-248. The record states: "The conductance choice of section 7.2 rests on Noland et al. and Matsumoto et al. and does not change either way." (lines 247-248)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered. The list of what rests on the PDF was added by the fix after check finding 3.7 (check lines 126-134, "if the owner reads the refusal rule strictly"). Recheck finding 3.3 (recheck lines 81-88) says the list leaves out four places, first the section 10 amendment clause "that reverses at the sodium equilibrium potential"; not applied in the filed record. Check section 2 (lines 53-54) and recheck section 4 (lines 138-139) confirm it is put to the session and the owner and not decided.
+@@ENTRY
+id: nax.fig3f
+record: nax_scn7a_pore_class_2026-12-08
+label: unlabelled
+location: nax_scn7a_pore_class_2026-12-08.md section 7.4, lines 480-482
+question_verbatim: The numbers of Noland et al.'s Fig. 3f (the mutant) could be read from the figure or its source-data file if the owner wants them recorded.
+context: Lines 74-78: "The ratios themselves are not in the text. Fig. 3f's legend says 'Right, summary of reversal potentials and permeability ratios measured from three independent experiments' ... the numbers are drawn in the figure and are in neither the body text nor the XML. So this pass holds no numeric P_K/P_Na for Nax-QTT; the text supports only 'close to 1'." Section 7.4 lists it under "What would settle what stays open", beside wild-type permeability ratios, of which "none exists in the sources read".
+record_recommendation:
+options:
+- read and record the Fig. 3f numbers from the figure or its source-data file
+- leave them unrecorded
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: nax.display
+record: nax_scn7a_pore_class_2026-12-08
+label: unlabelled
+location: nax_scn7a_pore_class_2026-12-08.md section 9 item 3, lines 520-524
+question_verbatim: Whether a display name is reworded is the session's and the owner's; it is listed because the comment rule asks that a comment not state what a closed decision no longer holds.
+context: Lines 520-523: "The same file, the node's `display_name`, 'sodium leak into the cytosol through Nax (SCN7A)', and the comment at line 322, 'NALCN and the atypical SCN7A are a leak': the sources read do not show Nax to be a leak open at rest (section 7.1, finding 3); Noland et al. offer it only as 'may operate as a Ca2+-modulated Na+ leak channel', of the mutant." The file is experiments/build_neuronal_graph_variant.py on held branch worktree-agent-abd4b2171043eaba3 at b78a239d (lines 509-510).
+record_recommendation:
+options:
+- reword the display name
+- keep it
+blocks: not stated (listed among "The texts the build corrects when it takes this finding", section 9)
+blocks_v5_rebuild: not stated
+superseded_or_answered:
+@@ENTRY
+id: gpx.q1
+record: item21_gpx_rows_question32_2026-12-08
+label: question 1 (section 8)
+location: item21_gpx_rows_question32_2026-12-08.md section 8 "Questions for the owner", lines 218-223
+question_verbatim: **GPX2 in these two rules.** The ruling is option b and the rows carry it. The sources now show GPX2's reading on both substrates is under the paper's own twice-the-blank mark, and UniProt left GPX2 off both reactions. Options the sources support: (a) keep option b as ruled, with the note the rows carry; (b) GPX1 or GPX4 for both reactions, the sweep's original proposal, which is what was measured above the blank and what UniProt holds; (c) keep GPX2 on MAR02559 only, where the paper at least says the product was seen with each isoform, and not on MAR02545, where nothing but the general sentence speaks for it. Each reaction is its own decision.
+context: Section 2 item 1 (lines 28-35): GPX2's part "is not supported by a measurement above the blank on either substrate"; Schwarz et al. 2023 draws GPX2's HpEPE bars in the colour its legend reserves for "very low basal changes in NADPH consumption compared to blank values (< two times higher than blank)" (Fig. 4B), the GPX2 curve lies on the blank in Fig. 3G, and "UniProt's curators, reading the same paper, gave both reactions to GPX1 and GPX4 and not to GPX2." Section 4 (lines 130-132): "it is the same question of what a row may rest on, so it is put to the owner in section 8 and not decided here." The owner's ruling of 8 December 2026 on sheet question 32 was "option b", GPX1 or GPX2 or GPX4 (lines 15-16).
+record_recommendation: None among the options. The record states: "The rows carry the rule the owner ruled, with this stated in the note." (line 35)
+options:
+- (a) keep option b as ruled, with the note the rows carry
+- (b) GPX1 or GPX4 for both reactions, the sweep's original proposal
+- (c) keep GPX2 on MAR02559 only, and not on MAR02545
+blocks: not stated (the question concerns the gene_reaction_rule rows of MAR02559 and MAR02545, which carry option b)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; the fix changed no option (record line 282; recheck lines 60-61). Recheck minor point 3 (recheck lines 84-87): upstream's develop branch gives MAR02559 the nine-gene rule of MAR00960, GPX2 among the nine, which "bears on questions 1 and 3"; the recheck says the session may want this in the rows' note "before the questions go to the owner" (lines 13-14). Not applied in the filed record.
+@@ENTRY
+id: gpx.q2
+record: item21_gpx_rows_question32_2026-12-08
+label: question 2 (section 8)
+location: item21_gpx_rows_question32_2026-12-08.md section 8, lines 224-230
+question_verbatim: **MAR02545 at all.** Its enzyme row rests on one paper whose only traces for this substrate cannot be squared with its bar chart (the blank-coloured trace falls fastest and GPX2's faster than GPX1's and GPX4's; finding 2), with no product identified. Options: (a) propose it as written, the discrepancy in the note; (b) hold MAR02545's gene-rule row, or all three of its rows, until the figure is explained or a second measurement is found; the equation and name rows could stand without the gene rule, since the direction rests on Powell 1995 and on the pinned model's own arachidonate twin, but then the reaction would be one-way with no enzyme. A question to the paper's corresponding author about Fig. S3G would settle it and is the owner's to send, not a session's.
+context: Section 2 item 2 (lines 36-44): in Fig. S3G, the only traces for 5(S)-HpEPE, "the curve in the blank's colour falls fastest, the GPX2 curve next, then GPX4's, and the GPX1 curve least"; at the unequal amounts ("10 nM GPX1, 115 nM GPX2 or 120 nM GPX4") GPX1 falling less than GPX4 is expected, but "What cannot be squared with Fig. 4 is the blank-coloured trace falling fastest and GPX2's falling faster than both others. Either the panel's colours are mislabelled or the traces shown do not show reduction above the blank." Section 2 item 3 (lines 45-46): no second measurement exists for any of the three enzymes on either substrate.
+record_recommendation: None among the options (section 7 proposes MAR02545's three rows as written, with the discrepancy in the note).
+options:
+- (a) propose it as written, the discrepancy in the note
+- (b) hold MAR02545's gene-rule row, or all three of its rows, until the figure is explained or a second measurement is found (equation and name rows could stand without the gene rule, one-way with no enzyme)
+- a question to the paper's corresponding author about Fig. S3G, which the record says is the owner's to send, not a session's
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Reworded by the fix round after check finding 3 (check lines 62-66; record corrections item 3, lines 292-300, "Corrected in ... question 2 of section 8"): the earlier reading of GPX1's trace as "the reverse of Fig. 4" was dropped and the enzyme amounts stated. The text quoted is the final form. Not answered.
+@@ENTRY
+id: gpx.q3
+record: item21_gpx_rows_question32_2026-12-08
+label: question 3 (section 8)
+location: item21_gpx_rows_question32_2026-12-08.md section 8, lines 231-234
+question_verbatim: **Whether MAR02560 and MAR02571 should be read again beside these.** They carry the nine-gene rule by analogy to the 15(S) substrate; six of those genes have no measurement on any EPA hydroperoxide in anything read, and GPX2's measurement on the 15(S) analogue is the under-twice-the-blank one. Not a precedent either way; recorded so the rows can be read together.
+context: The gene-rule rows' note (record lines 205 and 208): "A ruling here is not precedent for MAR02560 and MAR02571 (CLAUDE.md, related decisions are decided one by one), which carry the nine-gene rule of MAR00988; the difference is recorded so the rows can be read together." Section 6 (lines 182-184): the names follow the accepted "Glutathione: 15(R)-HpEPE oxidoreductase" (MAR02560).
+record_recommendation:
+options:
+- read MAR02560 and MAR02571 again beside these rows
+- leave them as they are
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered. Recheck minor point 3 (recheck lines 84-87): upstream gives MAR02559 the nine-gene rule of MAR00960, which "bears on questions 1 and 3"; not applied in the filed record.
+@@ENTRY
+id: gpx.q4
+record: item21_gpx_rows_question32_2026-12-08
+label: question 4 (section 8)
+location: item21_gpx_rows_question32_2026-12-08.md section 8, lines 235-244
+question_verbatim: **The route to the figures.** `europepmc.org`'s robots file refused the figure addresses and the reader left them unread. The same provider's documented REST service on `www.ebi.ac.uk` (the supplementary-files call) is allowed by that host's robots file and returned the figures. This pass read that as the provider's programmatic service, which CLAUDE.md prefers, and not as a mirror; if the owner reads it otherwise, findings 1 and 2 rest on figures that should not have been opened, and the text-only evidence for them is: "very low" (twice), the Fig. 4 legend's definition of the transparent bars, and UniProt's omission. The rows depend on the route as the findings do: the `source_1` cell of all six rows names Figs. 3, 4, S3 and S4 as read; the `source_1` cells of the two gene-rule rows give values read from Fig. 3G and Fig. 4, and those of the MAR02559 equation and name rows the Fig. S4D amounts; the `note` cells of the two gene-rule rows and of the MAR02545 equation row rest on Fig. 4B and Fig. S3G. If the owner reads the route as closed, those cells are reworded to the text-only evidence before the rows are used.
+context: Section 9 (line 248): refused by robots and respected: europepmc.org/articles/PMC9827380/bin/*.jpg (four figure addresses) and ars.els-cdn.com (one figure address). Section 3 source 1 (lines 55-57): figures 3, 4, S3 and S4 read as images from Europe PMC's supplementary-files service (pages/4b709c6539674383.txt, a zip). The pass's progress log (line 25): "same provider's API, not a cache or mirror of another site, but the path-level refusal on europepmc.org is recorded so the owner can say if this route should not be used."
+record_recommendation: "This pass read that as the provider's programmatic service, which CLAUDE.md prefers, and not as a mirror" (lines 237-238)
+options:
+- the supplementary-files call is the provider's programmatic service: the route is open and the findings and cells stand
+- the owner reads it otherwise: the route is closed, findings 1 and 2 fall back to the text-only evidence and the listed cells are reworded before the rows are used
+blocks: The wording of the listed row cells before the rows are used: "If the owner reads the route as closed, those cells are reworded to the text-only evidence before the rows are used." (lines 243-244); record corrections item 5 (line 309): "The rows themselves are not reworded: that waits on the owner's answer."; recheck minor point 5 (line 95): "Question 4 (the figure route) still governs the wording of the cells it lists."
+blocks_v5_rebuild: not stated
+superseded_or_answered: Extended by the fix round after check finding 5 (check lines 70-72, "The route to the figures is the owner's to rule, and the rows depend on it too"; record corrections item 5, lines 307-309): the sentences naming the dependent cells were added. The text quoted is the final form. Not answered.
+@@ENTRY
+id: gpx.ruling
+record: item21_gpx_rows_question32_2026-12-08
+label: unlabelled
+location: item21_gpx_rows_question32_2026-12-08.md section 9 "For the session at filing", lines 270-271; section 7, lines 212-214; check finding 7 (check lines 76-79); recheck minor point 5 (recheck lines 94-95)
+question_verbatim: The `ruling` cell waits on the owner's confirmation of the session's reading (end of section 7).
+context: Section 7 (lines 212-214): "The `ruling` cell repeats the owner's words as the session's record of 8 December gives them. That record is the session's reading and was not yet on `main` when this pass ran; the cell should be checked against the row as it lands." The cell reads: "Question 32 (the owner, 8 December 2026: "option b", the gene rule GPX1 or GPX2 or GPX4; and for MAR01389 "hold out", so none of its three rows is proposed)". Recheck (lines 58-61): row 9.151 on origin/main still lists the nine rows as not ruled.
+record_recommendation:
+options:
+- confirm the session's reading of the owner's answer ("option b"; "hold out" for MAR01389)
+- correct it
+blocks: The `ruling` cell of all six rows ("the cell should be checked against the row as it lands", lines 213-214)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered. Listed in section 9 as an item for the session at filing; carried by check finding 7 and recheck point 5 unchanged.
+@@ENTRY
+id: d9166.q1
+record: decision_9166_recount_check_2026-12-08
+label: question 1 (section 7)
+location: decision_9166_recount_check_2026-12-08.md section 7 "Questions for the owner", lines 211-218; the wording it chooses among is section 6, lines 174-207
+question_verbatim: **Which wording goes into row 9.166?** (a) the fuller passage of section 6, with the rank correlation as the support for the sentence; (b) the shorter correction (the TMSB15B clause and the 15 and 166); (c) the row as it stands, with only the status changed to say the figures were reproduced on Fable. Every figure now in the row is right as worded under its stated rule, so (c) leaves no wrong number in the row. It does leave two things this record found inexact: the parenthesis "one gene matching differently", where the difference is the unit HPA's genes are counted in (section 1), and the other 181 of the 232, which the row leaves the reader to take as disagreements when 15 are and 166 are undetermined (section 5.1). (a) and (b) correct both, and differ in whether the row says that the threshold counts include a shift of scale.
+context: Lines 3-6: row 9.166's status on origin/main says its justification's counts, "reworded on 8 December 2026 (recounted on Opus) are owed a Fable check before they are relied on"; the owner's ruling ("20 option a"; "record a with the infeasibility justification", 7 December 2026) is not reopened. Section 1 (lines 22-36): every figure is reproduced under the stated matching rule; "one gene matching differently" is not exact (TMSB15B is on two Ensembl ids in HPA's file); of the 1,283, 1,066 are disagreements, 51 agree, 166 are undetermined; the sentence "so the bias is not plainly a common monotone transform" holds, the ranking being the better evidence. Section 6 (lines 197-199): the status clause "would become 'the justification's counts checked on Fable on 8 December 2026'" with the record's path.
+record_recommendation: None among the options. Section 6 heading (line 174): "Proposed wording (a draft for the owner; the session files it only on the owner's confirmation)".
+options:
+- (a) the fuller passage of section 6, with the rank correlation as the support for the sentence
+- (b) the shorter correction (the TMSB15B clause and the 15 and 166)
+- (c) the row as it stands, with only the status changed to say the figures were reproduced on Fable
+blocks: Filing any wording into row 9.166 and the change of its status clause: "the session files it only on the owner's confirmation" (line 174)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Option (c) reworded by the fix after check finding 2 (check lines 90-94; record corrections row 2, line 255): it had said (c) "records nothing false" and now says it "leaves no wrong number in the row" and names the two inexact points. The section 6 passage was also reworded after check findings 3-5 (corrections rows 3-5, lines 256-258). The text quoted is the final form. Not answered.
+@@ENTRY
+id: d9166.q2
+record: decision_9166_recount_check_2026-12-08
+label: question 2 (section 7)
+location: decision_9166_recount_check_2026-12-08.md section 7, lines 219-228
+question_verbatim: **A consequence for the feature the ruling keeps, found while counting and not checked on a graph.** Under 9.166 the encoders' value is GTEx's. Where a gene node is matched by symbol and GTEx v10 holds the gene under an older symbol, the lookup finds no row and the loader's feature becomes log1p(0), although GTEx has a value: BLTP2 would read 0 where GTEx's KIAA0100 row says 50.9. Over the whole HPA file 113 Ensembl ids have a GTEx row under the Ensembl id and none under the HPA symbol, 59 of them at 1 or more in a GTEx brain tissue (33 at 10 or more). How many gene nodes this touches depends on which symbol a node carries and whether it has an Ensembl id, which only a built graph shows. Options the files support: (i) the session counts the affected nodes on the first build with item 37b and brings the number back; (ii) the build also tries the Ensembl id HPA gives for the symbol before it reports a gene as missing from GTEx, which stays one method for the feature; (iii) nothing, the rows staying missing. This is not ruled here and (ii) would be a change to the build.
+context: Check section 4 (check lines 71-74): "The loader: `experiment_data.py` on `item37b-ready`, line 750, is log1p of `brain_median_tpm_max` with a missing value filled with 0, so a gene node with no GTEx match reads log1p(0), as question 2 of the record says"; "`gene_node_values` matches a gene node by Ensembl id when the node has one and by symbol otherwise." Record section 4 (line 89): HPA's BLTP2 is ENSG00000007202; GTEx holds ENSG00000007202.15 as KIAA0100, brain maximum 50.904, and has no row named BLTP2. Every figure is a count on the two files of section 2, 8 December 2026, not on a built graph (lines 9-11).
+record_recommendation:
+options:
+- (i) the session counts the affected nodes on the first build with item 37b and brings the number back
+- (ii) the build also tries the Ensembl id HPA gives for the symbol before it reports a gene as missing from GTEx
+- (iii) nothing, the rows staying missing
+blocks: not stated (the record says only "This is not ruled here and (ii) would be a change to the build", line 228)
+blocks_v5_rebuild: not stated
+superseded_or_answered: Not answered; unchanged by the check and fix (fix log lines 33-34: "the owner's two questions of section 7 stand"; check section 6, lines 120-121: the record "leaves the row's wording and the lookup of renamed genes to the owner as two questions with options").
+@@ENTRY
+id: d9166.words
+record: decision_9166_recount_check_2026-12-08
+label: unlabelled
+location: decision_9166_recount_check_2026-12-08.md section 6, last paragraph, lines 201-207; record corrections row 5, line 258; recheck section 3, recheck lines 52-54
+question_verbatim: It also leaves the row's "renamed genes" for the 51 (4 of them are unnamed in GTEx, not renamed) and its "the pinned files" (the fetch script pins HPA's file and not GTEx's); whether either is worth a word in the row is the owner's.
+context: Lines 201-205: the shorter correction "changes two things only" (the TMSB15B clause; the 15 and 166) and "leaves the examples where the row has them". Corrections row 5 (line 258): of the 51, 47 are under another name in GTEx and 4 (MSANTD7, PANO1, SYT15B, TUBA3FP) are unnamed; "The row on `origin/main` calls the 51 'renamed genes'; that is exact for 47 of them, and section 6 leaves the word to the owner". Sections 2 (line 44) and 8 (line 232): scripts/fetch_raw_sources.sh pins no SHA-256 for the GTEx file (line 155); the HPA file is pinned (line 169).
+record_recommendation: None. The fuller passage of section 6 (option (a) of question 1) already says "renamed or unnamed in GTEx" (line 184) and "the two files, hashes in the record" (corrections row 4, line 257).
+options:
+- give either or both a word in the row
+- leave the row's "renamed genes" and "the pinned files" as they are
+blocks: not stated
+blocks_v5_rebuild: not stated
+superseded_or_answered: Added by the fix round (following check findings 4 and 5, check lines 102-108, and the fixer's count of the 51 "beyond the finding", line 258); recheck section 3 (lines 52-54) says it "is left to the owner in so many words". Not answered. Recheck minor point 4 (recheck lines 71-74) adds that "renamed" for the 12 and the 47 includes pseudogene or non-coding symbols and that "Under another symbol in GTEx" would cover all; not applied in the filed record.

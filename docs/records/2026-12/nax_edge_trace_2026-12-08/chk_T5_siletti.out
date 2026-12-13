@@ -1,0 +1,9 @@
+top keys ['attrs', 'col_attrs', 'col_graphs', 'layers', 'matrix', 'row_attrs', 'row_graphs']
+row_attrs ['Accession', 'Gene', 'Valid']
+n col_attrs 725
+SCN7A row index [847]
+matrix shape (59480, 461)
+nonzero 455 max 9.084471350133747 min 0.0
+Tissue_ attrs 113
+matches: ['Tissue_Extended amygdala (EXA) - Bed nucleus of stria terminalis and nearby - BNST', 'Tissue_Thalamus (THM) - intralaminar nuclear complex (ILN) - posterior group of intralaminar nuclei (PILN) - centromedian and parafasicular nuclei - CM and Pf', 'Tissue_Thalamus (THM) - intralaminar nuclear complex (ILN) - posterior group of intralaminar nuclei (PILN) - centromedian nucleus of thalamus - CM']
+sample tissue names: ['Tissue_Amygdaloid complex (AMY) - Basolateral nuclear group (BLN) - lateral nucleus - La', 'Tissue_Amygdaloid complex (AMY) - Central nuclear group - CEN', 'Tissue_Amygdaloid complex (AMY) - Corticomedial nuclear group (CMN) - anterior cortical nucleus - CoA', 'Tissue_Amygdaloid complex (AMY) - basolateral nuclear group (BLN) - basolateral nucleus (basal nucleus) - BL', 'Tissue_Amygdaloid complex (AMY) - basolateral nuclear group (BLN) - basomedial nucleus (accessory basal nucleus) - BM', 'Tissue_Amygdaloid complex (AMY) - corticomedial nuclear group - CMN', 'Tissue_Basal forebrain (BF) - septal nuclei - SEP', 'Tissue_Basal forebrain (BF) - substantia innominata and nearby nuclei - SI', 'Tissue_Basal nuclei (BN) - Body of the Caudate - CaB', 'Tissue_Basal nuclei (BN) - Globus pallidus (GP) - External segment of globus pallidus - GPe', 'Tissue_Basal nuclei (BN) - Globus pallidus (GP) - Internal segment of globus pallidus - GPi', 'Tissue_Basal nuclei (BN) - Nucleus Accumbens - NAC', 'Tissue_Basal nuclei (BN) - Putamen - Pu', 'Tissue_Body of hippocampus (HiB) - Rostral CA1-2', 'Tissue_Body of hippocampus (HiB) - Rostral CA1-CA3']

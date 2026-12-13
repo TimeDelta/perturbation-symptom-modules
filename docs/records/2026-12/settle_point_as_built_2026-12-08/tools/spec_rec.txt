@@ -1,0 +1,40 @@
+docs/records/2026-12/chronic_exposure_design_2026-12-05.md|50|51|the infinitely-chronic reading of every process the graph holds
+docs/records/2026-12/chronic_exposure_design_2026-12-05.md|34|34|timescale
+docs/records/2026-12/chronic_exposure_design_2026-12-05.md|34|40|dose
+docs/records/2026-12/chronic_exposure_design_2026-12-05.md|55|64|acute
+docs/records/2026-12/chronic_exposure_design_2026-12-05.md|63|64|testable without symptom labels first
+docs/records/2026-12/chronic_exposure_design_2026-12-05.md|65|66|cannot overshoot while the exposure is held
+docs/records/2026-12/chronic_exposure_design_2026-12-05.md|67|67|the sign at the receptor flips
+docs/records/2026-12/chronic_exposure_design_2026-12-05.md|69|70|need something a reversible slow state cannot give
+docs/records/2026-12/receptor_plasticity_design_2026-12-05.md|43|48|per cent
+docs/records/2026-12/receptor_plasticity_design_2026-12-05.md|49|53|no default sign is safe
+docs/records/2026-12/receptor_plasticity_design_2026-12-05.md|64|67|five times too generous
+docs/records/2026-12/receptor_plasticity_design_2026-12-05.md|64|67|0.27
+docs/records/2026-12/receptor_plasticity_design_2026-12-05.md|78|79|5 to 10 per cent of an 80 per cent blockade
+docs/records/2026-12/receptor_plasticity_design_2026-12-05.md|696|698|One slow state cannot pass through its set point
+docs/records/2026-12/receptor_plasticity_design_2026-12-05.md|723|724|no test with any power
+docs/records/2026-12/receptor_plasticity_design_2026-12-05.md|738|738|A withdrawal term is a syndrome, not a construct
+docs/records/2026-12/receptor_plasticity_design_2026-12-05.md|739|740|not taken
+docs/records/2026-12/receptor_plasticity_design_2026-12-05.md|741|744|the registered limitation of item 40 (5)
+docs/records/2026-12/receptor_plasticity_design_2026-12-05.md|759|775|node
+docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md|17|17|evidence
+docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md|27|27|would not measure the registered model
+docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md|37|37|untested
+docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md|60|60|with the swing between doses removed
+docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md|178|178|periodic
+docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md|291|291|the mixture, the extracellular pool averaging, the presence mask and the bottleneck multiply
+docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md|293|293|needs code that does not exist
+docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md|299|299|R2
+docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md|301|301|2.6
+docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md|305|305|R5
+docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md|320|320|no sign check exists on the current graph
+docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md|332|332|h* is the settling of a subset of the physiology
+docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md|45|47|test values, not sourced, registered or physiological
+docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md|45|47|S(x) = (1 + H) / (1 + H exp(-n x)) - 1
+docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md|80|86|Anderson mixing did not make the jump
+docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md|143|143|Where the oscillation starts depends on the step size
+docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md|146|147|0.876, 0.475, 0.194 and 0.097
+docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md|148|150|although the ODE's rest is stable
+docs/records/2026-11/exposure_ramp_pilot_2026-11-27.md|191|192|does **not** match finite differences
+docs/label_source_review.md|2208|2210|parameter
+docs/records/2026-10/drug_entry_nodes.md|409|410|a knockout is not small

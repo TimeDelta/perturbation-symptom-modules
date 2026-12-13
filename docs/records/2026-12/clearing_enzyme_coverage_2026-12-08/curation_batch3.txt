@@ -1,0 +1,41 @@
+# P5 curation, batch 3 (medications 151-187). Same format as curation_batch1.txt.
+perphenazine | CYP2D6 | main | label: pharmacokinetics "covary with the hydroxylation of debrisoquine which is mediated by cytochrome P450 2D6" | covary with the hydroxylation of debrisoquine | FDA PGx row (kept); FDA examples table: 2D6 sensitive substrate; CPIC level B/C
+phenelzine | (monoamine oxidase, isoform not named) | main |  | primarily by oxidation via monoamine oxidase |
+phenytoin | CYP2C9 | main | saturable | primarily metabolized by the hepatic cytochrome P450 enzyme CYP2C9 and to a lesser extent by CYP2C19 | FDA PGx row (kept); FDA examples table: 2C9 moderate sensitive substrate; CPIC level A
+phenytoin | CYP2C19 | minor |  | primarily metabolized by the hepatic cytochrome P450 enzyme CYP2C9 and to a lesser extent by CYP2C19 |
+pilocarpine | (label silent) | unknown |  | - |
+pimavanserin | CYP3A4 | main |  | predominantly metabolized by CYP3A4 and CYP3A5 |
+pimavanserin | CYP3A5 | main |  | predominantly metabolized by CYP3A4 and CYP3A5 |
+pimavanserin | CYP2J2 | minor |  | predominantly metabolized by CYP3A4 and CYP3A5 |
+pimavanserin | CYP2D6 | minor |  | predominantly metabolized by CYP3A4 and CYP3A5 |
+pimozide | CYP3A4 | main |  | catalyzed mainly by the cytochrome P450 3A4 | FDA examples table: "2D6 and 3A moderately sensitive substrate"
+pimozide | CYP2D6 | minor | "to a lesser extent"; yet poor metabolisers "exhibit higher pimozide concentrations" | catalyzed mainly by the cytochrome P450 3A4 | FDA PGx row (kept); FDA examples table; CPIC level A/B
+pimozide | CYP1A2 | minor |  | catalyzed mainly by the cytochrome P450 3A4 |
+pitolisant | CYP2D6 | main | PM: AUC 2.4x | primarily metabolized by CYP2D6 and to a lesser extent by CYP3A4 | FDA PGx row (kept); CPIC level A
+pitolisant | CYP3A4 | minor |  | primarily metabolized by CYP2D6 and to a lesser extent by CYP3A4 |
+pramipexole | (none) | none | not appreciably metabolised by CYPs; renal | not appreciably metabolized by these enzymes |
+pregabalin | (none) | none | excreted unchanged; <2% of dose as metabolites | negligible metabolism in humans |
+prilocaine | (label silent) | unknown | not metabolised by plasma esterases | - | label read is a combination product's
+primidone | (label silent) | unknown |  | - |
+procaine | (label silent) | unknown |  | - | the only label found is a penicillin combination
+prochlorperazine | (label silent) | unknown |  | - |
+propofol | UGT1A9 | contributing | in vitro: "UGT1A9 catalyzed propofol glucuronidation" | - | Ethell et al. 2003 (PMID 12732356) only; label read is silent; one source
+protriptyline | CYP2D6 | contributing | label carries only the tricyclic class sentence | Poor metabolizers have higher than expected plasma concentrations of tricyclic | FDA PGx row (kept); CPIC level B/C; the label names P450 2D6 for the class, not for this medication by name
+pyridostigmine | (cholinesterases, gene not named) | contributing | hydrolysis | undergoes hydrolysis by cholinesterases |
+quazepam | (label sentences read name no clearing enzyme) | unknown |  | - | to check in the label
+quetiapine | CYP3A4 | main | in vitro | cytochrome P450 3A4 isoenzyme is involved in the metabolism of quetiapine | FDA examples table: 3A sensitive substrate
+ramelteon | CYP1A2 | main |  | CYP1A2 is the major isozyme involved in the hepatic metabolism of ramelteon | FDA examples table: 1A2 sensitive substrate
+ramelteon | CYP3A4 | minor |  | CYP1A2 is the major isozyme involved in the hepatic metabolism of ramelteon | label also names "the CYP2C subfamily" without a member
+rasagiline | CYP1A2 | main | in vitro | CYP1A2 being the major isoenzyme involved in rasagiline metabolism |
+remifentanil | (nonspecific esterases, gene not named) | main | >95%; not plasma cholinesterase | principal metabolic pathway for remifentanil |
+remimazolam | CES1 | main | label: "tissue carboxylesterases (primarily type 1A)"; gene is the pass's reading | mediated by tissue carboxylesterases |
+riluzole | CYP1A2 | main | in vitro; "at least 88%" of the dose metabolised overall | Oxidation: CYP1A2 | label also names "UGT-HP4" for glucuronidation, a legacy name not mapped here
+risperidone | CYP2D6 | main | to 9-hydroxyrisperidone | by the enzyme, CYP 2D6 | CPIC level B; FDA PGx row marked False
+rivastigmine | (cholinesterases, its own targets) | main | hydrolysis; CYPs minimally involved | primarily via cholinesterase-mediated hydrolysis |
+rizatriptan | MAOA | main |  | principally metabolized via monoamine oxidase, 'A' subtype |
+ropinirole | CYP1A2 | main | in vitro | CYP1A2\) is the major enzyme responsible for the metabolism of ropinirole |
+ropivacaine | CYP1A2 | main | to 3-hydroxy ropivacaine, the major metabolite | Cytochrome P4501A2 is involved in the formation of 3-hydroxy ropivacaine |
+rotigotine | UGT1A9 | contributing |  | two UDP-glucuronosyltransferases \(UGT1A9 and UGT2B15\) | "multiple sulfotransferases" not named
+rotigotine | UGT2B15 | contributing |  | two UDP-glucuronosyltransferases \(UGT1A9 and UGT2B15\) |
+rufinamide | (carboxylesterases, gene not named) | main | hydrolysis of the carboxamide | carboxylesterase\(s\) mediated hydrolysis |
+# Owed in batch 3: procyclidine, promazine, propoxyphene, reboxetine, retigabine (no FDA label found); quazepam sentence

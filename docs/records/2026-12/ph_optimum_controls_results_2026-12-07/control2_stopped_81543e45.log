@@ -1,0 +1,66 @@
+/usr/local/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+control 2: world 1 head untrained post_loop/raw/inert/own_field seed +0: 15.52 s
+control 2: world 0 head untrained post_loop/raw/inert/own_field seed +0: 17.77 s
+control 2: world 0 head planted post_loop/raw/inert/own_field seed +0: 17.33 s
+control 2: world 0 head planted post_loop/raw/inert/own_field seed +1: 8.39 s
+control 2: world 1 head untrained post_loop/raw/inert/own_field seed +1: 12.26 s
+control 2: world 0 head untrained post_loop/raw/inert/own_field seed +1: 13.03 s
+control 2: world 0 head planted post_loop/raw/inert/own_field seed -1: 13.63 s
+control 2: world 1 head untrained post_loop/raw/inert/own_field seed -1: 13.66 s
+control 2: world 0 head untrained post_loop/raw/inert/own_field seed -1: 14.19 s
+control 2: world 0 head planted post_loop/raw/live/own_field seed +0: 15.06 s
+control 2: world 1 head untrained post_loop/raw/live/own_field seed +0: 15.06 s
+control 2: world 0 head untrained post_loop/raw/live/own_field seed +0: 14.51 s
+control 2: world 0 head planted post_loop/raw/live/own_field seed +1: 13.9 s
+control 2: world 1 head untrained post_loop/raw/live/own_field seed +1: 13.65 s
+control 2: world 0 head untrained post_loop/raw/live/own_field seed +1: 13.34 s
+control 2: world 0 head planted post_loop/raw/live/own_field seed -1: 15.91 s
+control 2: world 1 head untrained post_loop/raw/live/own_field seed -1: 16.21 s
+control 2: world 0 head untrained post_loop/raw/live/own_field seed -1: 15.5 s
+control 2: world 0 head planted post_loop/normalised/inert/own_field seed +0: 17.41 s
+control 2: world 1 head untrained post_loop/normalised/inert/own_field seed +0: 18.53 s
+control 2: world 0 head untrained post_loop/normalised/inert/own_field seed +0: 19.11 s
+control 2: world 0 head planted post_loop/normalised/inert/own_field seed +1: 19.02 s
+control 2: world 1 head untrained post_loop/normalised/inert/own_field seed +1: 17.78 s
+control 2: world 0 head untrained post_loop/normalised/inert/own_field seed +1: 19.05 s
+control 2: world 0 head planted post_loop/normalised/inert/own_field seed -1: 14.42 s
+control 2: world 1 head untrained post_loop/normalised/inert/own_field seed -1: 18.62 s
+control 2: world 0 head untrained post_loop/normalised/inert/own_field seed -1: 17.76 s
+control 2: world 0 head planted post_loop/normalised/live/own_field seed +0: 23.14 s
+control 2: world 1 head untrained post_loop/normalised/live/own_field seed +0: 20.15 s
+control 2: world 0 head untrained post_loop/normalised/live/own_field seed +0: 23.98 s
+control 2: world 0 head planted post_loop/normalised/live/own_field seed +1: 22.94 s
+control 2: world 1 head untrained post_loop/normalised/live/own_field seed +1: 22.73 s
+control 2: world 0 head untrained post_loop/normalised/live/own_field seed +1: 23.78 s
+control 2: world 0 head planted post_loop/normalised/live/own_field seed -1: 23.6 s
+control 2: world 1 head untrained post_loop/normalised/live/own_field seed -1: 22.31 s
+control 2: world 0 head untrained post_loop/normalised/live/own_field seed -1: 17.96 s
+control 2: world 0 head planted inside/raw/inert/edge seed +0: 23.71 s
+control 2: world 1 head untrained inside/raw/inert/edge seed +0: 23.82 s
+control 2: world 0 head untrained inside/raw/inert/edge seed +0: 23.71 s
+control 2: world 0 head planted inside/raw/inert/edge seed +1: 23.71 s
+control 2: world 1 head untrained inside/raw/inert/edge seed +1: 24.48 s
+control 2: world 0 head untrained inside/raw/inert/edge seed +1: 23.22 s
+control 2: world 0 head planted inside/raw/inert/edge seed -1: 22.18 s
+control 2: world 1 head untrained inside/raw/inert/edge seed -1: 22.92 s
+control 2: world 0 head untrained inside/raw/inert/edge seed -1: 23.78 s
+control 2: world 0 head planted inside/raw/live/edge seed +0: 129.53 s
+control 2: world 0 head untrained inside/raw/live/edge seed +0: 128.49 s
+control 2: world 1 head untrained inside/raw/live/edge seed +0: 146.7 s
+control 2: world 0 head untrained inside/raw/live/edge seed +1: 153.98 s
+control 2: world 0 head planted inside/raw/live/edge seed +1: 165.93 s
+control 2: world 0 head untrained inside/raw/live/edge seed -1: 148.72 s
+control 2: world 1 head untrained inside/raw/live/edge seed +1: 287.57 s
+control 2: world 0 head untrained inside/normalised/inert/edge seed +0: 15.17 s
+control 2: world 0 head planted inside/raw/live/edge seed -1: 159.29 s
+control 2: world 0 head untrained inside/normalised/inert/edge seed +1: 13.36 s
+control 2: world 0 head planted inside/normalised/inert/edge seed +0: 15.33 s
+control 2: world 0 head untrained inside/normalised/inert/edge seed -1: 16.55 s
+control 2: world 0 head planted inside/normalised/inert/edge seed +1: 15.58 s
+/usr/local/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-gu45e84i', '/mp-55zeokrl', '/mp-05ew2jmm', '/mp-9kogd0f9', '/mp-t0iwrwae', '/mp-jrcvfd2p'}
+  warnings.warn(

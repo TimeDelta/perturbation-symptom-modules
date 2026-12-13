@@ -1,0 +1,185 @@
+# A. Grown minus module-free, mean own rank per world, primary reading (finding B1)
+  seeds 0 to 4 (page) | one_module_each | kappa 1: grown 2.05, module-free 1.75; mean +0.30, n 5; >0 in 2, =0 in 2, <0 in 1; paired t p 0.324, Wilcoxon p 0.500
+  seeds 0 to 4 (page) | one_module_each | kappa 4: grown 1.98, module-free 1.68; mean +0.30, n 5; >0 in 2, =0 in 1, <0 in 2; paired t p 0.398, Wilcoxon p 0.625
+  seeds 0 to 4 (page) | potency_varied | kappa 1: grown 2.20, module-free 1.73; mean +0.47, n 5; >0 in 3, =0 in 2, <0 in 0; paired t p 0.166, Wilcoxon p 0.250
+  seeds 0 to 4 (page) | potency_varied | kappa 4: grown 2.10, module-free 1.68; mean +0.42, n 5; >0 in 4, =0 in 1, <0 in 0; paired t p 0.198, Wilcoxon p 0.125
+  seeds 0 to 9 | one_module_each | kappa 1: grown 1.93, module-free 1.54; mean +0.39, n 10; >0 in 5, =0 in 2, <0 in 3; paired t p 0.064, Wilcoxon p 0.102
+  seeds 0 to 9 | one_module_each | kappa 4: grown 1.84, module-free 1.55; mean +0.29, n 10; >0 in 6, =0 in 1, <0 in 3; paired t p 0.113, Wilcoxon p 0.070
+  seeds 0 to 9 | potency_varied | kappa 1: grown 2.06, module-free 1.52; mean +0.54, n 10; >0 in 6, =0 in 4, <0 in 0; paired t p 0.016, Wilcoxon p 0.031
+  seeds 0 to 9 | potency_varied | kappa 4: grown 1.91, module-free 1.56; mean +0.35, n 10; >0 in 7, =0 in 3, <0 in 0; paired t p 0.037, Wilcoxon p 0.016
+  seeds 10 to 14 | one_module_each | kappa 1: grown 2.15, module-free 1.55; mean +0.60, n 5; >0 in 5, =0 in 0, <0 in 0; paired t p 0.024, Wilcoxon p 0.062
+  seeds 10 to 14 | one_module_each | kappa 4: grown 1.43, module-free 1.40; mean +0.03, n 5; >0 in 2, =0 in 0, <0 in 3; paired t p 0.917, Wilcoxon p 0.938
+  seeds 10 to 14 | potency_varied | kappa 1: grown 2.17, module-free 1.62; mean +0.55, n 5; >0 in 4, =0 in 1, <0 in 0; paired t p 0.097, Wilcoxon p 0.125
+  seeds 10 to 14 | potency_varied | kappa 4: grown 1.62, module-free 1.40; mean +0.23, n 5; >0 in 3, =0 in 1, <0 in 1; paired t p 0.338, Wilcoxon p 0.375
+  seeds 0 to 14 | one_module_each | kappa 1: grown 2.00, module-free 1.54; mean +0.46, n 15; >0 in 10, =0 in 2, <0 in 3; paired t p 0.004, Wilcoxon p 0.010
+  seeds 0 to 14 | one_module_each | kappa 4: grown 1.70, module-free 1.50; mean +0.20, n 15; >0 in 8, =0 in 1, <0 in 6; paired t p 0.152, Wilcoxon p 0.114
+  seeds 0 to 14 | potency_varied | kappa 1: grown 2.10, module-free 1.56; mean +0.54, n 15; >0 in 10, =0 in 5, <0 in 0; paired t p 0.002, Wilcoxon p 0.005
+  seeds 0 to 14 | potency_varied | kappa 4: grown 1.82, module-free 1.51; mean +0.31, n 15; >0 in 10, =0 in 4, <0 in 1; paired t p 0.017, Wilcoxon p 0.012
+
+# A2. First-choice statistics, grown against module-free (primary reading)
+  seeds 0 to 4 (page) | one_module_each | kappa 1: grown: first 27 of 40, top is the truth's 0.68, Spearman 0.53, regret 0.101; module_free: first 25 of 40, top is the truth's 0.62, Spearman 0.72, regret 0.124
+  seeds 0 to 4 (page) | one_module_each | kappa 4: grown: first 28 of 40, top is the truth's 0.70, Spearman 0.66, regret 0.097; module_free: first 25 of 40, top is the truth's 0.62, Spearman 0.69, regret 0.127
+  seeds 0 to 4 (page) | potency_varied | kappa 1: grown: first 24 of 40, top is the truth's 0.68, Spearman 0.51, regret 0.050; module_free: first 25 of 40, top is the truth's 0.55, Spearman 0.65, regret 0.089
+  seeds 0 to 4 (page) | potency_varied | kappa 4: grown: first 25 of 40, top is the truth's 0.65, Spearman 0.66, regret 0.067; module_free: first 25 of 40, top is the truth's 0.62, Spearman 0.64, regret 0.085
+    paired, seeds 0 to 4 (page) | top | one_module_each | kappa 1: grown minus module-free mean +0.05, n 5; >0 in 2, =0 in 2, <0 in 1; paired t p 0.477, Wilcoxon p 0.750
+    paired, seeds 0 to 4 (page) | top | potency_varied | kappa 1: grown minus module-free mean +0.12, n 5; >0 in 3, =0 in 2, <0 in 0; paired t p 0.142, Wilcoxon p 0.250
+    paired, seeds 0 to 4 (page) | regret | one_module_each | kappa 1: grown minus module-free mean -0.02, n 5; >0 in 2, =0 in 0, <0 in 3; paired t p 0.467, Wilcoxon p 0.625
+    paired, seeds 0 to 4 (page) | regret | potency_varied | kappa 1: grown minus module-free mean -0.04, n 5; >0 in 0, =0 in 0, <0 in 5; paired t p 0.041, Wilcoxon p 0.062
+    paired, seeds 0 to 4 (page) | top | one_module_each | kappa 4: grown minus module-free mean +0.07, n 5; >0 in 3, =0 in 1, <0 in 1; paired t p 0.305, Wilcoxon p 0.500
+    paired, seeds 0 to 4 (page) | top | potency_varied | kappa 4: grown minus module-free mean +0.03, n 5; >0 in 2, =0 in 0, <0 in 3; paired t p 0.799, Wilcoxon p 0.625
+    paired, seeds 0 to 4 (page) | regret | one_module_each | kappa 4: grown minus module-free mean -0.03, n 5; >0 in 1, =0 in 0, <0 in 4; paired t p 0.261, Wilcoxon p 0.188
+    paired, seeds 0 to 4 (page) | regret | potency_varied | kappa 4: grown minus module-free mean -0.02, n 5; >0 in 3, =0 in 0, <0 in 2; paired t p 0.555, Wilcoxon p 0.812
+  seeds 0 to 9 | one_module_each | kappa 1: grown: first 58 of 80, top is the truth's 0.72, Spearman 0.55, regret 0.087; module_free: first 57 of 80, top is the truth's 0.71, Spearman 0.77, regret 0.096
+  seeds 0 to 9 | one_module_each | kappa 4: grown: first 60 of 80, top is the truth's 0.75, Spearman 0.65, regret 0.089; module_free: first 54 of 80, top is the truth's 0.68, Spearman 0.75, regret 0.108
+  seeds 0 to 9 | potency_varied | kappa 1: grown: first 52 of 80, top is the truth's 0.70, Spearman 0.54, regret 0.053; module_free: first 57 of 80, top is the truth's 0.66, Spearman 0.71, regret 0.063
+  seeds 0 to 9 | potency_varied | kappa 4: grown: first 55 of 80, top is the truth's 0.69, Spearman 0.65, regret 0.072; module_free: first 54 of 80, top is the truth's 0.68, Spearman 0.70, regret 0.076
+    paired, seeds 0 to 9 | top | one_module_each | kappa 1: grown minus module-free mean +0.01, n 10; >0 in 4, =0 in 2, <0 in 4; paired t p 0.823, Wilcoxon p 0.883
+    paired, seeds 0 to 9 | top | potency_varied | kappa 1: grown minus module-free mean +0.04, n 10; >0 in 3, =0 in 5, <0 in 2; paired t p 0.434, Wilcoxon p 0.750
+    paired, seeds 0 to 9 | regret | one_module_each | kappa 1: grown minus module-free mean -0.01, n 10; >0 in 5, =0 in 0, <0 in 5; paired t p 0.687, Wilcoxon p 0.846
+    paired, seeds 0 to 9 | regret | potency_varied | kappa 1: grown minus module-free mean -0.01, n 10; >0 in 4, =0 in 0, <0 in 6; paired t p 0.469, Wilcoxon p 0.492
+    paired, seeds 0 to 9 | top | one_module_each | kappa 4: grown minus module-free mean +0.07, n 10; >0 in 6, =0 in 2, <0 in 2; paired t p 0.193, Wilcoxon p 0.273
+    paired, seeds 0 to 9 | top | potency_varied | kappa 4: grown minus module-free mean +0.01, n 10; >0 in 4, =0 in 1, <0 in 5; paired t p 0.811, Wilcoxon p 0.699
+    paired, seeds 0 to 9 | regret | one_module_each | kappa 4: grown minus module-free mean -0.02, n 10; >0 in 3, =0 in 1, <0 in 6; paired t p 0.312, Wilcoxon p 0.359
+    paired, seeds 0 to 9 | regret | potency_varied | kappa 4: grown minus module-free mean -0.00, n 10; >0 in 7, =0 in 0, <0 in 3; paired t p 0.818, Wilcoxon p 0.846
+  seeds 10 to 14 | one_module_each | kappa 1: grown: first 28 of 40, top is the truth's 0.70, Spearman 0.62, regret 0.100; module_free: first 28 of 40, top is the truth's 0.70, Spearman 0.75, regret 0.101
+  seeds 10 to 14 | one_module_each | kappa 4: grown: first 33 of 40, top is the truth's 0.82, Spearman 0.81, regret 0.050; module_free: first 30 of 40, top is the truth's 0.75, Spearman 0.81, regret 0.076
+  seeds 10 to 14 | potency_varied | kappa 1: grown: first 26 of 40, top is the truth's 0.68, Spearman 0.58, regret 0.082; module_free: first 26 of 40, top is the truth's 0.65, Spearman 0.69, regret 0.101
+  seeds 10 to 14 | potency_varied | kappa 4: grown: first 27 of 40, top is the truth's 0.70, Spearman 0.73, regret 0.053; module_free: first 30 of 40, top is the truth's 0.78, Spearman 0.78, regret 0.049
+    paired, seeds 10 to 14 | top | one_module_each | kappa 1: grown minus module-free mean +0.00, n 5; >0 in 3, =0 in 0, <0 in 2; paired t p 1.000, Wilcoxon p 1.000
+    paired, seeds 10 to 14 | top | potency_varied | kappa 1: grown minus module-free mean +0.03, n 5; >0 in 1, =0 in 2, <0 in 2; paired t p 0.854, Wilcoxon p 1.000
+    paired, seeds 10 to 14 | regret | one_module_each | kappa 1: grown minus module-free mean -0.00, n 5; >0 in 2, =0 in 0, <0 in 3; paired t p 0.967, Wilcoxon p 0.812
+    paired, seeds 10 to 14 | regret | potency_varied | kappa 1: grown minus module-free mean -0.02, n 5; >0 in 2, =0 in 0, <0 in 3; paired t p 0.632, Wilcoxon p 0.625
+    paired, seeds 10 to 14 | top | one_module_each | kappa 4: grown minus module-free mean +0.07, n 5; >0 in 2, =0 in 2, <0 in 1; paired t p 0.374, Wilcoxon p 0.500
+    paired, seeds 10 to 14 | top | potency_varied | kappa 4: grown minus module-free mean -0.07, n 5; >0 in 0, =0 in 2, <0 in 3; paired t p 0.070, Wilcoxon p 0.250
+    paired, seeds 10 to 14 | regret | one_module_each | kappa 4: grown minus module-free mean -0.03, n 5; >0 in 3, =0 in 0, <0 in 2; paired t p 0.371, Wilcoxon p 0.812
+    paired, seeds 10 to 14 | regret | potency_varied | kappa 4: grown minus module-free mean +0.00, n 5; >0 in 4, =0 in 0, <0 in 1; paired t p 0.802, Wilcoxon p 0.625
+  seeds 0 to 14 | one_module_each | kappa 1: grown: first 86 of 120, top is the truth's 0.72, Spearman 0.58, regret 0.092; module_free: first 85 of 120, top is the truth's 0.71, Spearman 0.77, regret 0.098
+  seeds 0 to 14 | one_module_each | kappa 4: grown: first 93 of 120, top is the truth's 0.78, Spearman 0.71, regret 0.076; module_free: first 84 of 120, top is the truth's 0.70, Spearman 0.77, regret 0.098
+  seeds 0 to 14 | potency_varied | kappa 1: grown: first 78 of 120, top is the truth's 0.69, Spearman 0.55, regret 0.062; module_free: first 83 of 120, top is the truth's 0.66, Spearman 0.70, regret 0.076
+  seeds 0 to 14 | potency_varied | kappa 4: grown: first 82 of 120, top is the truth's 0.69, Spearman 0.68, regret 0.066; module_free: first 84 of 120, top is the truth's 0.71, Spearman 0.73, regret 0.067
+    paired, seeds 0 to 14 | top | one_module_each | kappa 1: grown minus module-free mean +0.01, n 15; >0 in 7, =0 in 2, <0 in 6; paired t p 0.849, Wilcoxon p 0.856
+    paired, seeds 0 to 14 | top | potency_varied | kappa 1: grown minus module-free mean +0.03, n 15; >0 in 4, =0 in 7, <0 in 4; paired t p 0.512, Wilcoxon p 0.667
+    paired, seeds 0 to 14 | regret | one_module_each | kappa 1: grown minus module-free mean -0.01, n 15; >0 in 7, =0 in 0, <0 in 8; paired t p 0.708, Wilcoxon p 0.847
+    paired, seeds 0 to 14 | regret | potency_varied | kappa 1: grown minus module-free mean -0.01, n 15; >0 in 6, =0 in 0, <0 in 9; paired t p 0.380, Wilcoxon p 0.421
+    paired, seeds 0 to 14 | top | one_module_each | kappa 4: grown minus module-free mean +0.07, n 15; >0 in 8, =0 in 4, <0 in 3; paired t p 0.095, Wilcoxon p 0.091
+    paired, seeds 0 to 14 | top | potency_varied | kappa 4: grown minus module-free mean -0.02, n 15; >0 in 4, =0 in 3, <0 in 8; paired t p 0.653, Wilcoxon p 0.675
+    paired, seeds 0 to 14 | regret | one_module_each | kappa 4: grown minus module-free mean -0.02, n 15; >0 in 6, =0 in 1, <0 in 8; paired t p 0.153, Wilcoxon p 0.221
+    paired, seeds 0 to 14 | regret | potency_varied | kappa 4: grown minus module-free mean -0.00, n 15; >0 in 11, =0 in 0, <0 in 4; paired t p 0.934, Wilcoxon p 0.639
+
+# B. Grown arm, matched dose: the derivation as built against the sign-blind one, class by class (finding B2)
+  seeds 0 to 4 (page) | kappa 1: classes 40; not first as built 13 (own relief <= 0 in 3, > 0 in 10; ranks 2 to 4: 8, of which own relief > 0: 8); sign-blind first in 0 of those; sign-blind loses 2 of the 27 first as built
+      last as built: 3 (own relief < 0 in 3); their sign-blind ranks [2.0, 4.0, 5.0]
+      net gain of sign-blind in rank units: all +10.0; the 5 fifth or worse +12.0; the other 35 -2.0
+      mean own rank: built 2.05, sign-blind 1.80, true modules 1.00, module-free 1.75; sign-blind closes 0.25 of 1.05 to true modules (24%), of 0.30 to module-free
+  seeds 0 to 4 (page) | kappa 4: classes 40; not first as built 12 (own relief <= 0 in 3, > 0 in 9; ranks 2 to 4: 7, of which own relief > 0: 7); sign-blind first in 0 of those; sign-blind loses 2 of the 28 first as built
+      last as built: 2 (own relief < 0 in 2); their sign-blind ranks [5.0, 5.0]
+      net gain of sign-blind in rank units: all +5.0; the 5 fifth or worse +7.0; the other 35 -2.0
+      mean own rank: built 1.98, sign-blind 1.85, true modules 1.02, module-free 1.68; sign-blind closes 0.12 of 0.95 to true modules (13%), of 0.30 to module-free
+  seeds 0 to 4 (page) | kappa 1+4: classes 80; not first as built 25 (own relief <= 0 in 6, > 0 in 19; ranks 2 to 4: 15, of which own relief > 0: 15); sign-blind first in 0 of those; sign-blind loses 4 of the 55 first as built
+      last as built: 5 (own relief < 0 in 5); their sign-blind ranks [2.0, 4.0, 5.0, 5.0, 5.0]
+      net gain of sign-blind in rank units: all +15.0; the 10 fifth or worse +19.0; the other 70 -4.0
+      mean own rank: built 2.01, sign-blind 1.82, true modules 1.01, module-free 1.71; sign-blind closes 0.19 of 1.00 to true modules (19%), of 0.30 to module-free
+  seeds 0 to 9 | kappa 1: classes 80; not first as built 22 (own relief <= 0 in 7, > 0 in 15; ranks 2 to 4: 13, of which own relief > 0: 13); sign-blind first in 4 of those; sign-blind loses 2 of the 58 first as built
+      last as built: 5 (own relief < 0 in 5); their sign-blind ranks [1.0, 1.0, 2.0, 4.0, 5.0]
+      net gain of sign-blind in rank units: all +27.0; the 9 fifth or worse +26.0; the other 71 +1.0
+      mean own rank: built 1.93, sign-blind 1.59, true modules 1.00, module-free 1.54; sign-blind closes 0.34 of 0.93 to true modules (36%), of 0.39 to module-free
+  seeds 0 to 9 | kappa 4: classes 80; not first as built 20 (own relief <= 0 in 5, > 0 in 15; ranks 2 to 4: 11, of which own relief > 0: 11); sign-blind first in 1 of those; sign-blind loses 5 of the 60 first as built
+      last as built: 4 (own relief < 0 in 4); their sign-blind ranks [2.0, 4.0, 5.0, 5.0]
+      net gain of sign-blind in rank units: all +14.0; the 9 fifth or worse +19.0; the other 71 -5.0
+      mean own rank: built 1.84, sign-blind 1.66, true modules 1.02, module-free 1.55; sign-blind closes 0.17 of 0.81 to true modules (22%), of 0.29 to module-free
+  seeds 0 to 9 | kappa 1+4: classes 160; not first as built 42 (own relief <= 0 in 12, > 0 in 30; ranks 2 to 4: 24, of which own relief > 0: 24); sign-blind first in 5 of those; sign-blind loses 7 of the 118 first as built
+      last as built: 9 (own relief < 0 in 9); their sign-blind ranks [1.0, 1.0, 2.0, 2.0, 4.0, 4.0, 5.0, 5.0, 5.0]
+      net gain of sign-blind in rank units: all +41.0; the 18 fifth or worse +45.0; the other 142 -4.0
+      mean own rank: built 1.88, sign-blind 1.62, true modules 1.01, module-free 1.54; sign-blind closes 0.26 of 0.87 to true modules (29%), of 0.34 to module-free
+  seeds 10 to 14 | kappa 1: classes 40; not first as built 12 (own relief <= 0 in 5, > 0 in 7; ranks 2 to 4: 6, of which own relief > 0: 6); sign-blind first in 3 of those; sign-blind loses 1 of the 28 first as built
+      last as built: 3 (own relief < 0 in 3); their sign-blind ranks [1.0, 1.0, 2.0]
+      net gain of sign-blind in rank units: all +21.0; the 6 fifth or worse +20.0; the other 34 +1.0
+      mean own rank: built 2.15, sign-blind 1.62, true modules 1.00, module-free 1.55; sign-blind closes 0.52 of 1.15 to true modules (46%), of 0.60 to module-free
+  seeds 10 to 14 | kappa 4: classes 40; not first as built 7 (own relief <= 0 in 2, > 0 in 5; ranks 2 to 4: 5, of which own relief > 0: 5); sign-blind first in 0 of those; sign-blind loses 1 of the 33 first as built
+      last as built: 0 (own relief < 0 in 0); their sign-blind ranks []
+      net gain of sign-blind in rank units: all -3.0; the 2 fifth or worse -2.0; the other 38 -1.0
+      mean own rank: built 1.43, sign-blind 1.50, true modules 1.00, module-free 1.40; sign-blind closes -0.07 of 0.43 to true modules (-18%), of 0.03 to module-free
+  seeds 10 to 14 | kappa 1+4: classes 80; not first as built 19 (own relief <= 0 in 7, > 0 in 12; ranks 2 to 4: 11, of which own relief > 0: 11); sign-blind first in 3 of those; sign-blind loses 2 of the 61 first as built
+      last as built: 3 (own relief < 0 in 3); their sign-blind ranks [1.0, 1.0, 2.0]
+      net gain of sign-blind in rank units: all +18.0; the 8 fifth or worse +18.0; the other 72 +0.0
+      mean own rank: built 1.79, sign-blind 1.56, true modules 1.00, module-free 1.48; sign-blind closes 0.23 of 0.79 to true modules (29%), of 0.31 to module-free
+  seeds 0 to 14 | kappa 1: classes 120; not first as built 34 (own relief <= 0 in 12, > 0 in 22; ranks 2 to 4: 19, of which own relief > 0: 19); sign-blind first in 7 of those; sign-blind loses 3 of the 86 first as built
+      last as built: 8 (own relief < 0 in 8); their sign-blind ranks [1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 4.0, 5.0]
+      net gain of sign-blind in rank units: all +48.0; the 15 fifth or worse +46.0; the other 105 +2.0
+      mean own rank: built 2.00, sign-blind 1.60, true modules 1.00, module-free 1.54; sign-blind closes 0.40 of 1.00 to true modules (40%), of 0.46 to module-free
+  seeds 0 to 14 | kappa 4: classes 120; not first as built 27 (own relief <= 0 in 7, > 0 in 20; ranks 2 to 4: 16, of which own relief > 0: 16); sign-blind first in 1 of those; sign-blind loses 6 of the 93 first as built
+      last as built: 4 (own relief < 0 in 4); their sign-blind ranks [2.0, 4.0, 5.0, 5.0]
+      net gain of sign-blind in rank units: all +11.0; the 11 fifth or worse +17.0; the other 109 -6.0
+      mean own rank: built 1.70, sign-blind 1.61, true modules 1.02, module-free 1.50; sign-blind closes 0.09 of 0.68 to true modules (13%), of 0.20 to module-free
+  seeds 0 to 14 | kappa 1+4: classes 240; not first as built 61 (own relief <= 0 in 19, > 0 in 42; ranks 2 to 4: 35, of which own relief > 0: 35); sign-blind first in 8 of those; sign-blind loses 9 of the 179 first as built
+      last as built: 12 (own relief < 0 in 12); their sign-blind ranks [1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 4.0, 4.0, 5.0, 5.0, 5.0]
+      net gain of sign-blind in rank units: all +59.0; the 26 fifth or worse +63.0; the other 214 -4.0
+      mean own rank: built 1.85, sign-blind 1.60, true modules 1.01, module-free 1.52; sign-blind closes 0.25 of 0.84 to true modules (29%), of 0.33 to module-free
+
+# C. Upper tail of the reversed-sign set, every row of the table of section 1.1 (minor finding 3), seeds 0 to 4 and 0 to 9
+  seeds 0 to 4 (page) | planted_patient : upper-tail p <= 0.05 in 10 of 10 worlds; smallest 0.0000, largest 0.0000
+  seeds 0 to 4 (page) | planted joint/activation_fall: upper-tail p <= 0.05 in 10 of 10 worlds; smallest 0.0000, largest 0.0000
+  seeds 0 to 4 (page) | planted sign_blind: upper-tail p <= 0.05 in 0 of 10 worlds; smallest 1.0000, largest 1.0000
+  seeds 0 to 4 (page) | true_modules joint/activation_fall: upper-tail p <= 0.05 in 10 of 10 worlds; smallest 0.0000, largest 0.0000
+  seeds 0 to 4 (page) | true_modules sign_blind: upper-tail p <= 0.05 in 0 of 10 worlds; smallest 1.0000, largest 1.0000
+  seeds 0 to 4 (page) | grown joint/activation_fall: upper-tail p <= 0.05 in 10 of 10 worlds; smallest 0.0000, largest 0.0111
+  seeds 0 to 4 (page) | grown sign_blind: upper-tail p <= 0.05 in 0 of 10 worlds; smallest 0.9992, largest 1.0000
+  seeds 0 to 4 (page) | module_free : upper-tail p <= 0.05 in 10 of 10 worlds; smallest 0.0000, largest 0.0004
+  seeds 0 to 9 | planted_patient : upper-tail p <= 0.05 in 20 of 20 worlds; smallest 0.0000, largest 0.0000
+  seeds 0 to 9 | planted joint/activation_fall: upper-tail p <= 0.05 in 20 of 20 worlds; smallest 0.0000, largest 0.0000
+  seeds 0 to 9 | planted sign_blind: upper-tail p <= 0.05 in 0 of 20 worlds; smallest 1.0000, largest 1.0000
+  seeds 0 to 9 | true_modules joint/activation_fall: upper-tail p <= 0.05 in 20 of 20 worlds; smallest 0.0000, largest 0.0000
+  seeds 0 to 9 | true_modules sign_blind: upper-tail p <= 0.05 in 0 of 20 worlds; smallest 1.0000, largest 1.0000
+  seeds 0 to 9 | grown joint/activation_fall: upper-tail p <= 0.05 in 20 of 20 worlds; smallest 0.0000, largest 0.0111
+  seeds 0 to 9 | grown sign_blind: upper-tail p <= 0.05 in 0 of 20 worlds; smallest 0.9922, largest 1.0000
+  seeds 0 to 9 | module_free : upper-tail p <= 0.05 in 20 of 20 worlds; smallest 0.0000, largest 0.0004
+
+# D. The opposition unit at the matched dose, joint weighting (minor finding 8), seeds 0 to 4
+  planted | kappa 1: joint/activation_fall: own rank 1.00, top 1.00, Spearman 0.879, regret 0.000; joint/logit: own rank 1.00, top 1.00, Spearman 0.885, regret 0.000; logit's Spearman higher in 2 of 5 worlds (mean difference +0.006)
+  planted | kappa 4: joint/activation_fall: own rank 1.00, top 1.00, Spearman 0.908, regret 0.000; joint/logit: own rank 1.00, top 1.00, Spearman 0.920, regret 0.000; logit's Spearman higher in 3 of 5 worlds (mean difference +0.012)
+  true_modules | kappa 1: joint/activation_fall: own rank 1.00, top 1.00, Spearman 0.842, regret 0.000; joint/logit: own rank 1.00, top 1.00, Spearman 0.836, regret 0.000; logit's Spearman higher in 1 of 5 worlds (mean difference -0.007)
+  true_modules | kappa 4: joint/activation_fall: own rank 1.02, top 0.97, Spearman 0.832, regret 0.009; joint/logit: own rank 1.05, top 0.97, Spearman 0.837, regret 0.009; logit's Spearman higher in 2 of 5 worlds (mean difference +0.005)
+  grown | kappa 1: joint/activation_fall: own rank 2.05, top 0.68, Spearman 0.533, regret 0.101; joint/logit: own rank 2.15, top 0.65, Spearman 0.509, regret 0.110; logit's Spearman higher in 2 of 5 worlds (mean difference -0.024)
+  grown | kappa 4: joint/activation_fall: own rank 1.98, top 0.70, Spearman 0.657, regret 0.097; joint/logit: own rank 1.98, top 0.70, Spearman 0.652, regret 0.097; logit's Spearman higher in 0 of 5 worlds (mean difference -0.005)
+
+# E. The planted truth's relief at the matched dose (minor finding 8)
+  seeds 0 to 4 (page): own relief mean 0.353, min 0.324, max 0.373; the truth's best mean 0.353; median size over the other seven 0.0070; others below 0.01 in size: 4.9 of 7 per class
+  seeds 0 to 9: own relief mean 0.353, min 0.179, max 0.373; the truth's best mean 0.353; median size over the other seven 0.0068; others below 0.01 in size: 5.3 of 7 per class
+
+# F. Seeds 10 to 14 and 0 to 14: mean own rank by row (kappa 1 / kappa 4), control cells
+  seeds 10 to 14 | planted_patient  | one_module_each: 1.00 / 1.00
+  seeds 10 to 14 | planted joint/activation_fall | one_module_each: 1.00 / 1.00
+  seeds 10 to 14 | true_modules joint/activation_fall | one_module_each: 1.00 / 1.00
+  seeds 10 to 14 | grown joint/activation_fall | one_module_each: 2.15 / 1.43
+  seeds 10 to 14 | grown sign_blind | one_module_each: 1.62 / 1.50
+  seeds 10 to 14 | module_free  | one_module_each: 1.55 / 1.40
+  seeds 10 to 14 | true_modules joint/activation_fall | reversed_sign: 8.00 / 8.00
+  seeds 10 to 14 | grown joint/activation_fall | reversed_sign: 6.85 / 7.58
+  seeds 10 to 14 | planted_patient  | potency_varied: 1.02 / 1.02
+  seeds 10 to 14 | planted joint/activation_fall | potency_varied: 1.02 / 1.02
+  seeds 10 to 14 | true_modules joint/activation_fall | potency_varied: 1.02 / 1.05
+  seeds 10 to 14 | grown joint/activation_fall | potency_varied: 2.17 / 1.62
+  seeds 10 to 14 | module_free  | potency_varied: 1.62 / 1.40
+  seeds 10 to 14: negative-control cells at p <= 0.05: 2 of 170
+  seeds 10 to 14 | kappa 1: grown as built minus sign-blind mean +0.53, n 5; >0 in 5, =0 in 0, <0 in 0; paired t p 0.005, Wilcoxon p 0.062
+  seeds 10 to 14 | kappa 1: module-free minus true modules mean +0.55, n 5; >0 in 4, =0 in 1, <0 in 0; paired t p 0.077, Wilcoxon p 0.125
+  seeds 10 to 14 | kappa 4: grown as built minus sign-blind mean -0.07, n 5; >0 in 0, =0 in 3, <0 in 2; paired t p 0.208, Wilcoxon p 0.500
+  seeds 10 to 14 | kappa 4: module-free minus true modules mean +0.40, n 5; >0 in 5, =0 in 0, <0 in 0; paired t p 0.016, Wilcoxon p 0.062
+  seeds 0 to 14 | planted_patient  | one_module_each: 1.00 / 1.00
+  seeds 0 to 14 | planted joint/activation_fall | one_module_each: 1.00 / 1.00
+  seeds 0 to 14 | true_modules joint/activation_fall | one_module_each: 1.00 / 1.02
+  seeds 0 to 14 | grown joint/activation_fall | one_module_each: 2.00 / 1.70
+  seeds 0 to 14 | grown sign_blind | one_module_each: 1.60 / 1.61
+  seeds 0 to 14 | module_free  | one_module_each: 1.54 / 1.50
+  seeds 0 to 14 | true_modules joint/activation_fall | reversed_sign: 8.00 / 7.98
+  seeds 0 to 14 | grown joint/activation_fall | reversed_sign: 7.00 / 7.30
+  seeds 0 to 14 | planted_patient  | potency_varied: 1.06 / 1.07
+  seeds 0 to 14 | planted joint/activation_fall | potency_varied: 1.05 / 1.02
+  seeds 0 to 14 | true_modules joint/activation_fall | potency_varied: 1.05 / 1.07
+  seeds 0 to 14 | grown joint/activation_fall | potency_varied: 2.10 / 1.82
+  seeds 0 to 14 | module_free  | potency_varied: 1.56 / 1.51
+  seeds 0 to 14: negative-control cells at p <= 0.05: 9 of 510
+  seeds 0 to 14 | kappa 1: grown as built minus sign-blind mean +0.40, n 15; >0 in 11, =0 in 3, <0 in 1; paired t p 0.001, Wilcoxon p 0.004
+  seeds 0 to 14 | kappa 1: module-free minus true modules mean +0.54, n 15; >0 in 13, =0 in 2, <0 in 0; paired t p 0.001, Wilcoxon p 0.001
+  seeds 0 to 14 | kappa 4: grown as built minus sign-blind mean +0.09, n 15; >0 in 5, =0 in 5, <0 in 5; paired t p 0.257, Wilcoxon p 0.280
+  seeds 0 to 14 | kappa 4: module-free minus true modules mean +0.48, n 15; >0 in 14, =0 in 0, <0 in 1; paired t p 0.000, Wilcoxon p 0.001

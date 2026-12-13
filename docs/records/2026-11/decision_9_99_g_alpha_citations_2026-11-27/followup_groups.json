@@ -1,0 +1,51 @@
+[
+ [
+  "ADCYAP1R1 (Gq/11 primary)",
+  "PTGER1 (Gq/11 primary, Gi/o secondary)",
+  "PTGER4 (Gi/o secondary)",
+  "LPAR1 (Gq/11 primary, G12/13 primary)",
+  "GPR39 (Gs secondary)",
+  "CCKAR (Gs secondary)",
+  "CHRM2 (Gs secondary)",
+  "PTGER3 (Gq/11 secondary)",
+  "FZD1 (Gq/11 secondary)",
+  "PROKR2 (Gi/o secondary)",
+  "PTGFR (Gs secondary)"
+ ],
+ [
+  "ADRA2C (Gs secondary)",
+  "FZD6 (Gq/11 primary, Gi/o primary)",
+  "GHSR (G12/13 secondary, Gi/o secondary)",
+  "ADRA2B (Gs secondary)",
+  "HTR4 (G12/13 secondary)",
+  "MCHR1 (Gs primary)",
+  "CRHR2 (Gq/11 secondary)",
+  "BDKRB2 (Gs primary)",
+  "HTR5A (Gq/11 secondary)",
+  "ADORA2A (Gq/11 secondary)"
+ ],
+ [
+  "CALCR (Gq/11 secondary)",
+  "GPR6 (Gi/o primary)",
+  "OPRM1 (Gq/11 secondary)",
+  "GPER1 (Gs secondary)",
+  "PROKR1 (Gs secondary)",
+  "CNR1 (Gs secondary)",
+  "MAS1 (Gi/o primary)",
+  "P2RY1 (Gi/o secondary)",
+  "GPR55 (Gq/11 primary)",
+  "CYSLTR1 (Gi/o secondary)",
+  "HTR6 (Gq/11 secondary)",
+  "C5AR1 (Gq/11 secondary)"
+ ],
+ [
+  "GPR18 (Gq/11 primary)",
+  "LPAR4 (Gq/11 primary, G12/13 primary, Gi/o primary)",
+  "PTGIR (Gq/11 secondary)",
+  "GNRHR (Gi/o secondary)",
+  "VIPR1 (Gq/11 secondary, Gi/o secondary)",
+  "P2RY2 (G12/13 secondary, Gi/o secondary)",
+  "OPRK1 (G12/13 secondary)",
+  "CYSLTR2 (Gi/o secondary)"
+ ]
+]

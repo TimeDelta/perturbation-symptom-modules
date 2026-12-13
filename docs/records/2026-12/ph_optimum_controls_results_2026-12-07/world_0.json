@@ -1,0 +1,105 @@
+{
+ "code_version": "81543e45",
+ "run_date": "2026-12-07 16:12:00 UTC",
+ "world_seed": 0,
+ "nodes": {
+  "gene": 53,
+  "metabolite": 40,
+  "protein": 53,
+  "proton": 5,
+  "reaction": 93
+ },
+ "stated_edges": 460,
+ "propagating_entries": 595,
+ "proteins_with_a_ph_weight": 47,
+ "proteins_by_group": {
+  "one": 25,
+  "two": 12,
+  "three_or_more": 10
+ },
+ "proteins_by_role": {
+  "pump": 5,
+  "enzyme": 38,
+  "isozyme": 4
+ },
+ "catalysis_slots": 85,
+ "isozyme_reactions": 4,
+ "perturbations": 240,
+ "single_gene": 106,
+ "two_gene": 134,
+ "perturbations_by_largest_abs_shift_ph_over_compartments": {
+  "below 1e-9 (numerically none)": 0,
+  "[1e-9, 0.01)": 104,
+  "[0.01, 0.1)": 77,
+  "[0.1, 0.5)": 43,
+  ">= 0.5": 16
+ },
+ "compartments": {
+  "c": {
+   "resting_ph": 7.2,
+   "sensitivity": 5.079408916258895,
+   "perturbations_by_abs_shift_ph": {
+    "below 1e-9 (numerically none)": 0,
+    "[1e-9, 0.01)": 220,
+    "[0.01, 0.1)": 7,
+    "[0.1, 0.5)": 10,
+    ">= 0.5": 3
+   },
+   "largest_acidifying_shift": -0.278753600952829,
+   "largest_alkalinising_shift": 0.9999998948082374
+  },
+  "m": {
+   "resting_ph": 8.0,
+   "sensitivity": 15.413257987458927,
+   "perturbations_by_abs_shift_ph": {
+    "below 1e-9 (numerically none)": 11,
+    "[1e-9, 0.01)": 138,
+    "[0.01, 0.1)": 67,
+    "[0.1, 0.5)": 22,
+    ">= 0.5": 2
+   },
+   "largest_acidifying_shift": -0.2787536009528289,
+   "largest_alkalinising_shift": 1.0
+  },
+  "l": {
+   "resting_ph": 4.7,
+   "sensitivity": 7.6068782199868785,
+   "perturbations_by_abs_shift_ph": {
+    "below 1e-9 (numerically none)": 5,
+    "[1e-9, 0.01)": 199,
+    "[0.01, 0.1)": 21,
+    "[0.1, 0.5)": 11,
+    ">= 0.5": 4
+   },
+   "largest_acidifying_shift": -0.2787535606226966,
+   "largest_alkalinising_shift": 1.0
+  },
+  "g": {
+   "resting_ph": 6.4,
+   "sensitivity": 5.910587813848602,
+   "perturbations_by_abs_shift_ph": {
+    "below 1e-9 (numerically none)": 7,
+    "[1e-9, 0.01)": 201,
+    "[0.01, 0.1)": 29,
+    "[0.1, 0.5)": 1,
+    ">= 0.5": 2
+   },
+   "largest_acidifying_shift": -0.2787536009528289,
+   "largest_alkalinising_shift": 1.0
+  },
+  "x": {
+   "resting_ph": 7.0,
+   "sensitivity": 4.162250515103442,
+   "perturbations_by_abs_shift_ph": {
+    "below 1e-9 (numerically none)": 15,
+    "[1e-9, 0.01)": 185,
+    "[0.01, 0.1)": 30,
+    "[0.1, 0.5)": 5,
+    ">= 0.5": 5
+   },
+   "largest_acidifying_shift": -0.2786147385235537,
+   "largest_alkalinising_shift": 1.0000000000000007
+  }
+ },
+ "seconds": 0.0
+}

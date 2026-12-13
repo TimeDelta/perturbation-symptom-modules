@@ -1,0 +1,119 @@
+OK  [D] SS:345-345: a steady-state gain is an elasticity times a flux share
+OK  [D] OD:264-264: apply each single param as a half width across applicable edges
+OK  [D] OD:264-264: one offset per error source
+OK  [D] OD:264-264: one bounded offset per shared error source applied across every edge that source supplied
+OK  [D] OD:264-264: Yes please
+OK  [D] PR:3094-3095: sourced and not assumed to be 1
+OK  [D] PR:3095-3096: a population whose coefficient cannot be sourced keeps 1 with that stated in its row
+OK  [D] LRE:1307-1307: self.maximum_gain * torch.where(self.relation_is_unsigned[:, None], either_sign, positive)
+OK  [D] LRE:1064-1064: self.maximum_gain = contraction
+OK  [D] PR:3139-3139: (5) the 0.9 gain clamp removed
+OK  [D] OD:201-201: unannotated edges keep the relation's shared linear gain
+OK  [D] OD:201-201: encodes, regulates_transcription_of, member_of, product_of and the electrical driving_forc
+OK  [D] OD:201-201: stay linear
+OK  [D] MP:494-494: every single-ion pore of one ion carries the same weight
+OK  [D] ED:722-722: edge_relation=edges.relation_type.map(relation_index)
+OK  [D] BPG:227-227: "stoichiometric_coefficient": abs(float(coefficient))
+OK  [D] RI:591-591: for species_id, _ in reaction.reactants
+OK  [D] ED:688-689: Absent column, or an absent value in it, means weight 1
+OK  [D] ED:715-715: node_types=nodes.node_type.to_numpy()
+OK  [D] BPG:14-15: the AND/OR structure of the rule is kept as a reaction attribute, not expanded
+OK  [D] RMM:1988-1988: "--channels-per-cell-class", type=int, default=1
+OK  [D] RMM:2031-2031: "--propagation-channels", type=int, default=4
+OK  [D] PR:2864-2864: One weight per pore population, with a curated, sourced table of which reactions are the s
+OK  [D] MDT:69-69: occupancy weighting of amendment item 37 (37h, 37i), which is not built and which nothing 
+OK  [D] DEN:94-94: ("perturbation_id", "drug_node_id", "target_node_id", "sign", "magnitude")
+OK  [D] PR:3167-3168: one with no bound of any kind
+OK  [D] PR:3170-3171: there's no data on its bounds and leaving it unbounded leaves the amount of error it absor
+OK  [D] PR:2474-2474: computed where its inputs exist, calibrated where they do not
+OK  [D] PR:3300-3300: (1 - fu) times the carrier's share
+OK  [D] RI:506-507: is 1 for every edge but the driving-force edges
+OK  [D] PR:4126-4126: the 0.9 gain clamp and the normalisation divisor stay
+OK  [D] PR:4126-4126: In this build only
+OK  [D] LRE:56-56: losing one of k catalysts removes 1/k
+OK  [D] MP:492-492: the project holds no conductance for an individual channel
+OK  [D] MP:226-226: E_i already carries the valence through its 1/z
+OK  [D] OD:217-217: whose existing per-channel relation gain learns the weight from the data (the owner: "Opti
+OK  [D] LRE:1708-1708: torch.sigmoid(self.entry_gain_logit)[self.entry_edge_relation]
+OK  [D] NI:78-78: is not in the registered model
+OK  [D] PR:3135-3135: a learned headroom per relation type as the fallback where no value is sourced
+OK  [D] PR:3135-3135: [P 13]
+OK  [D] SS:232-232: a marker for processes of different speed
+OK  [D] OD:200-200: the secondary coupling gain constrained to at most the primary
+OK  [D] OD:200-200: couples_primary gain times sigmoid(theta)
+OK  [D] MP:233-233: g_i |E_i - V_rest| / g_total in millivolts: what one pore of this ion and this conductance
+OK  [D] PR:3137-3137: per-relation-type. and only for the unsourced values is good for that per-relation learned
+OK  [D] PR:4123-4123: h = P(sum_r gain_r S_r h + u)
+OK  [D] LRE:1303-1303: below the contraction bound
+OK  [D] PR:3175-3175: enforced by a bounded transform rather than by projection after each step
+OK  [D] PR:3218-3219: a pair with no sourced value starts at the median of the sourced pairs of its class in log
+OK  [D] PR:3218-3218: 1-4. go with recommendations
+OK  [D] DEN:7-7: one mechanism edge, relation targets, from the drug node to each node the drug would other
+OK  [D] PR:3306-3307: from the class median in log space with a per-drug offset and a soft clamp, as 37h has it
+OK  [D] OD:200-200: already a learned per-edge multiplier of this kind (one logit per gated edge, pulled to it
+OK  [D] OD:177-177: | built;
+OK  [D] OD:256-256: there are already per-edge parameters for certain relationships per the physiology so that
+OK  [D] SS:160-160: 476 gains (28 relations × 17 channels)
+OK  [D] PR:3217-3218: needs a strict definition that should be addressed by a fable pass
+OK  [D] SS:56-56: −1 for a loss
+OK  [D] LRE:196-196: with a learned exponent per node type
+OK  [D] LRE:614-614: log_power_mean_exponent = nn.Parameter
+OK  [I] OD:201-201: f rises toward K / S0
+OK  [I] OD:201-201: f(-1) = -1
+OK  [I] OD:201-201: For a Michaelis-Menten edge with elasticity at rest e = K / (K + S0), the fractional chang
+OK  [I] OD:201-201: Compiling the list
+OK  [I] LRE:1302-1307: self.maximum_gain * torch.where(self.relation_is_unsigned[:, None], either_sign, positive)
+OK  [I] LRE:195-196: with a learned exponent per node type
+OK  [I] PR:3167-3168: is clamped to whatever bound its own evidence supplies, and one with no bound of any kind 
+BAD [I] PR:3167-3167: one with no bound of any kind stays fixed  (found at lines starting [3166, 3167])
+OK  [I] PR:3170-3171: leaving it unbounded leaves the amount of error it absorbs unbounded
+OK  [I] PR:3218-3219: starts at the median of the sourced pairs of its class in log space, with a per-pair offse
+OK  [I] PR:3219-3219: a per-pair offset shrunk toward the class value
+OK  [I] PR:3306-3307: learned from the class median in log space with a per-drug offset and a soft clamp
+OK  [I] PR:3307-3307: per-drug offset
+OK  [I] NOH:16-17: P(symptom s | perturbation p) = 1 - (1 - leak_s) * prod_k (1 - link_{k,s} * activation_k(p
+OK  [I] NOH:232-233: torch.sigmoid(activation_logit)
+OK  [I] PR:1875-1875: a drug is held out whole when any of its targets is in it
+OK  [I] PR:3608-3608: no label of a held-out perturbation enters training
+OK  [I] RI:506-507: 1 for every edge but the driving-force edges of the computed membrane-potential build
+OK  [I] LRE:701-704: sum_r m_r |m_r|^(p-1) / sum_r |m_r|^(p-1)
+OK  [I] LRE:701-704: clamp_min(1e-30)
+OK  [I] PR:3144-3145: several stable states combine by noisy-OR
+OK  [I] PR:3135-3135: learned headroom per relation type
+OK  [R] PR:3187-3188: The affinities are learned from the first build, inside their clamps
+OK  [R] PR:3194-3195: elsewhere a learned affinity is clamped to its own published range
+OK  [R] PR:3226-3227: The fallback is not used for receptor ligands at all
+OK  [R] PR:3227-3227: no value for receptor ligands: send to sourcing
+OK  [R] PR:3215-3215: no uniform fallback. it's too
+OK  [R] RI:590-590: reversible=False, subsystem="Reactome"
+OK  [R] ED:742-742: node_compartment=nodes.compartment
+OK  [R] NOH:44-44: One learnable [0, 1] gate per (pathway module, graph node)
+OK  [R] SS:160-160: Under 9.158 (adopted 30 November 2026, not built) the supports go
+OK  [R] SS:160-160: The design rule that once ruled out every per-node parameter was withdrawn on 7 December 2
+OK  [R] OD:256-256: The rule against per-node parameters does not bar a per-protein parameter
+OK  [R] OD:264-264: A value whose source states no spread stays fixed
+OK  [R] OD:264-264: what counts as one source (a publication, a method within a publication, a laboratory acro
+OK  [R] OD:264-264: Recorded 27 November 2026 without the owner having read the row
+OK  [R] OD:200-200: (c) per-edge strengths
+OK  [R] LRE:140-140: UNSIGNED_RELATIONS = ("binds",)
+OK  [R] LRE:614-614: torch.zeros(num_node_types, propagation_channels)
+OK  [R] PR:3134-3135: (3) a sourced upward headroom per node wherever one can be sourced
+OK  [R] OD:268-268: Each module's readout weight of D entries becomes a scale and a bias
+OK  [R] OD:268-268: replaced on 1 December 2026 by an attention over the members
+OK  [R] PR:3267-3268: asked whether one gate per drug shared across the central isoforms should replace the per-
+OK  [R] PR:3269-3269: So the registered form is one binary gate per drug
+OK  [R] PR:3274-3275: stay subject to its identifiability screen after the held-out draw
+OK  [R] OD:242-242: one categorical gate per contested pair
+OK  [R] OD:242-242: which will improve the identifiability of the gates
+OK  [R] REC:116-117: 52 populations over the 56 pore reactions
+OK  [R] REC:117-117: is held nowhere either
+OK  [R] PR:3220-3221: Class is the GtoPdb family of the protein, pinned release, crossed with the pair's mode of
+OK  [R] NI:78-78: The mixture is not in the registered model
+OK  [R] OD:217-217: Ruled later on 8 November 2026
+OK  [R] PR:3168-3168: The owner, 18 November 2026
+OK  [R] PR:3172-3173: the published range where only a range exists, a depletion null where one exists, and a me
+OK  [R] PR:3215-3216: no uniform fallback. it's too non-physiological
+OK  [R] NOH:56-56: In eval mode the gate is the mean of the training gate distribution
+OK  [R] BEW:15-15: w_k(g) = x_k(g) / (max_j x_j(g) + 1)
+
+116 of 117 found at their cited lines

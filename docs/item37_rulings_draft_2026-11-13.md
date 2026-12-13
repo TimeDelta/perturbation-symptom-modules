@@ -51,6 +51,10 @@ The Fable-drafted addition to 9.129 that records this, as the owner last saw it,
 Proposal: record only that the brain-expression filter removes it (brain maximum 0.07 TPM), which agrees with the
 source the 13 November pass read. The owner: "B. sure".
 
+(Added 7 December 2026.) Under item 37b's region rule, read on HPA's TPM column (item 37b, amended 7 December 2026),
+CHRNA9's largest regional value is 0.8 TPM (medulla oblongata), under 1, so the filter still removes it and this
+ruling's ground holds.
+
 ## 4. The divalent-permeability question, a decision of its own
 
 The owner: "use option 3 with the individual potency factors, right? though i would like it if the Ca2+ ion pool
@@ -775,7 +779,10 @@ Köhler et al. 1993), waits on a Fable reading of Köhler et al. 1993, which the
   confounding.
 
 - **The v5 rebuild of the dry run and the measured sensitivity rank come after item 37 is pushed.** The owner, 18
-  November 2026: "should happen after item 37 is pushed remote".
+  November 2026: "should happen after item 37 is pushed remote". (Added 9 December 2026: the owner, 6 December
+  2026: the dry run waits for the rest of item 37, "dry run waits for rest of item 37", and the rank is
+  exploration item 1's, of "measured sensitivity rank": "was referring to item 1's label sensitivity but both
+  would be nice"; 9.132 records both.)
 
 - **A pore is added when it sits on any central cell class.** The owner, 18 November 2026, correcting section 1's part
   (iii), which admitted only pores on a central neuron: "yes, that's the correct way: cell central class is the rule".
@@ -961,6 +968,8 @@ commit. Graph counts are on the build directory `graph_full_neuronal_split_binde
 - **429 and 503 are not refusals.** The owner: "i already ruled on the 429/503 error codes. they don't count as blocks
   so retry them". The session treats 500 and a timeout the same way. Still to be written as its own decision row and a
   line in `CLAUDE.md`, with the reader's missed case (PubMed's HTTP 203 human check is reported as a plain status).
+  (Added 6 December 2026: written as decision 9.163 and a line in `CLAUDE.md`, "Reading sources", after the owner's
+  "retrying 503 also counts for 500"; the timeout stays as this draft reads it.)
 
 ## 14. Rulings of 19 November 2026 on the class for the occupancy split's learned fallback
 

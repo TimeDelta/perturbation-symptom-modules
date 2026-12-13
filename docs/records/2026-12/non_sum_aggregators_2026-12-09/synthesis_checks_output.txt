@@ -1,0 +1,157 @@
+
+== Y1 S1: rate = enzyme x substrate term; product against sum
+e_S 1.0, enzyme +0.5, substrate -0.5: exact -0.2500; product -0.2500; sum of edge maps +0.0000
+e_S 1.0, enzyme -0.5, substrate +0.5: exact -0.2500; product -0.2500; sum of edge maps +0.0000
+e_S 0.5, enzyme +0.5, substrate -0.5: exact +0.0000; product +0.0000; sum of edge maps +0.1667
+e_S 0.5, enzyme -0.5, substrate +0.5: exact -0.4000; product -0.4000; sum of edge maps -0.3000
+
+== Y2 S2: complete loss of the enzyme inside its reaction-substrate loop (substrate y_S = -d y_v)
+(e, d) = (0.9, 0.9): decided -0.5525; sum with MM substrate edge -0.5647; product -1.0000
+(e, d) = (0.3, 0.3): decided -0.9174; sum with MM substrate edge -0.9300; product -1.0000
+(e, d) = (0.9, 0.3): decided -0.7874; sum with MM substrate edge -0.7913; product -1.0000
+
+== Y3 S3: parallel-conductance potential, conductances (1, 0.3, 0.1), E (-90, 50, -70) mV
+V0 -58.571 mV; exact 60.57; R2 60.57; sum of exact single-channel maps 65.54; linearised 10.82
+R2 identity, 5000 random cases: largest error 7.1e-14 mV
+edge constants e = 1 - s: [0.2857 0.7857 0.9286]
+s from W/(E - V0): [0.7143 0.2143 0.0714] (s = [0.7143 0.2143 0.0714])
+
+== Y4 S18: two compounds, occupancies alone 0.9 and 0.8
+one site (R1): 0.9286; independent sites: 0.9800; summed: 1.70
+
+== Y5 identities: P1 rate law, R1 competition, competitive inhibition (random)
+P1 vs rate law 1.8e-14; R1 vs one-site competition 1.8e-15; R1 vs competitive inhibition 1.1e-14
+
+== Y6 S19 / N5: blocker occupancy 0.9 against an endogenous agonist at resting occupancy 0.5; first-order slope
+SITE at the agonist's site -0.818; blocker as a factor -0.900
+  theta0 0.2: SITE slope / decided slope 0.8000 (1 - theta0 = 0.80)
+  theta0 0.5: SITE slope / decided slope 0.5000 (1 - theta0 = 0.50)
+  theta0 0.8: SITE slope / decided slope 0.2000 (1 - theta0 = 0.20)
+
+== Y7 Shunt (design Z2's rows, re-derived): input channel doubled, 'GABA' channel at its reversal potential
+GABA x = +0: exact +10.286 mV; R2 +10.286; sum of exact per-edge maps +10.286; linear +14.400
+GABA x = +1: exact +6.000 mV; R2 +6.000; sum of exact per-edge maps +6.286; linear +9.600
+GABA x = +3: exact +0.000 mV; R2 -0.000; sum of exact per-edge maps +1.286; linear -0.000
+
+== Y8 F1: ALL-OF minimum has no linear first-order term at rest; R3 balance vs decided pool at first order
+D(1,0) +0.000; D(0,1) +0.000; D(1,1) +1.000
+balance 0.004008; decided pool 0.001333; ratio 0.3327
+any-member maximum: D(-1,0) +0.000 against the decided share sum -0.500
+
+== Y9 F2: log-slope of an MM factor in (0, 1]; a two-factor node's log-row sum near complete loss
+e 0.05: log-slope range [0.0003, 1.000000]
+e 0.5: log-slope range [0.0050, 1.000000]
+e 1.0: log-slope range [1.0000, 1.000000]
+two factors at x = -0.999, e = 0.1: log-row sum 1.9822
+linear-coordinate slope at x = -1: 1/e = 14.925 at e = 0.067; 2.000 at e = 0.5
+
+== Y10 M10 / F3: node 1 requires nodes 2 and 3, each requires node 1 (e = 0.5)
+rest eigenvalues, product: [-0.7071  0.      0.7071]
+rest eigenvalues, unit-weight sum: [-0.7071  0.      0.7071]
+third (unstable) root y1 = -0.8889
+flow from -0.5: product -> [-0. -0. -0.]; sum with clip floor -> [-0. -0. -0.]
+flow from -0.7: product -> [-0. -0. -0.]; sum with clip floor -> [-1. -1. -1.]
+flow from -0.95: product -> [-1. -1. -1.]; sum with clip floor -> [-1. -1. -1.]
+
+== Y11 F4: positive loop, gain 0.8 at rest, through a product node with an e = 1 catalyst factor (activator e 0.5)
+u_A 0.2: F 0.091; product loop gain 0.873; product state 0.7143; decided sum 0.4545
+u_A 0.5: F 0.200; product loop gain 0.960; product state 5.0; decided sum 1.0000
+u_A 1.0: F 0.333; product loop gain 1.067; product state None; decided sum 1.6667
+u_A 3.0: F 0.600; product loop gain 1.280; product state None; decided sum 3.0000
+
+== Y12 F5: the log form of a balance pool scales its row of J - I by delta = lambda (1 + y_M)/(1 + y_p)
+root y_M 0.333333; ratio of rows [0.33333 0.33333 0.33333]; delta 0.33333
+J - I max Re -0.2556; uniform rate 0.2: -0.0511; node 0's rate 0.2 only: -0.2650
+
+== Y13 Integrators (S15 device x = u - z, z = g w + x, w = z): exactness and where saturation sits
+additive, gain 1.0: x/u = 0.0000
+additive, gain 0.98: x/u = 0.0196
+MM on the path edges only, u 0.3, e 0.9: x = 0.0553
+MM on the sensor edge only: the fixed point needs f(x) = 0, so x = 0.0000
+MM on node z's whole sum and on w (math.md's M15 setup): x = 0.0623
+
+== Y14 Pool with a first-order sink (lambda 0.1, e 0.2, y_p -0.5, y_E +0.4): the sum form's two roots
+root in the domain -0.887514; root beyond the pole (-1/(1-e) = -1.25) -12.112486; loop slope at the root -29.97
+lambda 0, sole consumer lost: consumption (1 + y_E)(1 + f) = 0 for every y_M, so production 1 + y_p > 0 never balances
+
+== Y15 Bottleneck placement b = 0.4 against a catalyst factor of 0 (I4, the placement that needs no loop)
+b times the node deviation: -0.4000; b on the activity (1 + y) = b prod + (1 - b): -0.4000
+
+== Y16 Case 9 (row 6): Gs group -1 with G beta gamma +0.8
+product -1.000; plain positive edges -0.200
+
+== Y17 Z1: plasma binding as a SITE, fu 0.1, carrier halved (total held)
+free fraction change +0.8182; SITE with s = 1 - fu: +0.8182; linear edge +0.4500
+
+== Y18 Z9: the seed as a factor with 37k's share renormalised to 1, single-target blocker
+occupancy 0.09: absolute -0.09; renormalised share -1.00
+occupancy 0.5: absolute -0.50; renormalised share -1.00
+
+== Y19 Headroom onto edges (Z10 / FD9)
+H 0.5: e 0.3333; edge ceiling 0.5000
+H 2.0: e 0.6667; edge ceiling 2.0000
+H 9.0: e 0.9000; edge ceiling 9.0000
+factors e = (0.5, 0.75): node ceiling 7.00
+factors e = (0.6, 0.6875): node ceiling 7.00
+H 1, saturable input -> inf, linear input +0.5: SUM 1.5000; product 2.0000
+Hill n 2 with ceiling 1: slope at rest 1.0000 against e = H/(1+H) = 0.5000
+
+== Y20 FD2: a Complex with a curated alternative member (A 0.5; B 0.4; B' 0.1); the alternative lost
+ALL-OF (min or product) -1.000; pair grouped as one member (B' share 0.2 of the pair) -0.200; decided share sum -0.100
+
+== Y21 N2 / X7a: the ligand read twice at RCPT_ (row 5 amount x activity, then row 8)
+ligand -0.5: read twice -0.750; once -0.500
+ligand +1.0: read twice +3.000; once +1.000
+
+== Y22 N8 / X1: SUM groups below zero inside a product (w = -1, e 0.8, source +4)
+1 group(s): group -0.7778; node -1.7778; node floor -1.0000; group floor -1.0000
+2 group(s): group -0.7778; node -0.3951; node floor -0.3951; group floor -1.0000
+3 group(s): group -0.7778; node -1.4705; node floor -1.0000; group floor -1.0000
+
+== Y23 P7 / X1(b): where a shared gain of 1.5 sits in a factor at complete loss (e 0.5)
+multiplier -1.5000; inside the map -3.0000; exponent -1.0000
+
+== Y24 P1 / X2: Hill factor log-slope reaches n; MM recovery fails above slope 1; steep inhibitor pole
+Hill n 1, theta 0.2: slope at rest 0.8000; largest log-slope 0.9944
+Hill n 2, theta 0.2: slope at rest 1.6000; largest log-slope 1.9999
+Hill n 3, theta 0.2: slope at rest 2.4000; largest log-slope 3.0000
+inhibitor 1/(1 + theta x) with theta = 1.5: pole at x = -0.6667; factor at x = -0.6: 10.0000
+
+== Y25 R4 / X7b: a binds pair under amount x activity, gain 0.9, e 1
+amounts +0.00: loop gain 0.8100
+amounts +0.10: loop gain 0.9801
+amounts +0.12: loop gain 1.0161
+
+== Y26 N5 / X10: a complex target's magnitude 1 spread over k subunits, ALL-OF product
+k 2: product -0.7500; minimum -0.5000
+k 3: product -0.7037; minimum -0.3333
+k 5: product -0.6723; minimum -0.2000
+k 8: product -0.6564; minimum -0.1250
+
+== Y27 N6 / X11: store content read by row 2 and by 9.75's multiplier (s = 1)
+store -0.5: row 2 alone 0.500; with the multiplier 0.250
+store +0.5: row 2 alone 1.500; with the multiplier 2.250
+
+== Y28 X12: tests/test_combined_perturbations.py cases as factors
+opposite: summed +0.750; factors +0.500
+cancelling: summed +0.000; factors -1.000
+both inhibit: summed -0.750; factors -0.625
+
+== Y29 F6 / Q24: reversible one-site law against signed ROUTES (rho 0.5, S -50%, P +100%, sigma = pi = 1)
+one-site law -1.8571; routes with linear factors -2.0000
+
+== Y30 Z2c: the build's per-pore shares (g_total 110, K+ 70 per pore as built)
+K+ pore s 0.636; two K+ pores blocked: R2 denominator -0.273
+
+== Y31 F7 / Q22 setup check: the Nernst change is a log, which no MM map equals
+inside change -0.5: ln(1/(1+x)) = +0.6931; linearised -x = +0.5000
+inside change +1.0: ln(1/(1+x)) = -0.6931; linearised -x = -1.0000
+
+== Y32 FD1 / R6: a blocker on the receptor protein reaches RCPT_ through member_of
+protein -0.900 -> RCPT_ expression factor (1 - 0.9) x ligand factor 1 - 1 = -0.900; SITE at RCPT_ would give -0.818
+
+all synthesis checks ran
+
+== Y12b F5 re-derived on a reduced pool-consumer pair: slowing the pool's row by delta = lambda flips the verdict
+lambda 0.5: sum form max Re -0.3500; log form max Re -0.1000; uniform rate lambda on both rows -0.1750
+lambda 0.2: sum form max Re -0.3500; log form max Re +0.0500; uniform rate lambda on both rows -0.0700

@@ -1,0 +1,8 @@
+SOURCE: PubMed connector full-text tool, read 6 December 2026 (returned inline, not persisted; the quotes below were copied from the returned text)
+PMCID: PMC9187047 PMID: 35692384 DOI: 10.1177/09637214211051363
+Cuthbert BN. Research Domain Criteria (RDoC): Progress and Potential. Curr Dir Psychol Sci 2022.
+Section "Challenges": "The appropriate level of granularity for understanding real-world dysfunction or treatment interventions is not obvious, and likely varies across different domains/constructs, types of psychopathology, contexts, level of development, and other variables."
+Section "Measurement and Assessment": "The original goals of RDoC to conduct integrative analyses across multiple units of measurement were in some respects aspirational due to the lack of appropriate analytic methodologies."
+Section "Challenges": "many behavioral tasks and neuroimaging results demonstrate rather modest test-retest reliability (Hedge et al., 2018)."
+Section "Summary and Conclusion": "In the longer term, the crystal ball is yet cloudier in terms of revisions to diagnostic manuals and corresponding alterations in approved indications for regulatory agencies."
+Section "Clinical Applications": "Constructs that attempt to link psychological aspects of disorders (anhedonia, cognitive impairment) with biological systems offer potential new, precision-medicine targets for compounds and medical devices"

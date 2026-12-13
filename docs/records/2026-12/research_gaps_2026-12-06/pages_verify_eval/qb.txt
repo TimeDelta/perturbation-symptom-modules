@@ -1,0 +1,3 @@
+there is a surprising lack of guidance on the appropriate design and reporting of studies presenting and evaluating new computational methods
+94.7% (18 of 19)
+64.3%

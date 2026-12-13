@@ -1,0 +1,15 @@
+tests/test_diagnose_module_supports.py::test_end_to_end_a_run_trained_under_the_rule_records_it_and_its_supports_hold_none_of_the_nodes_it_excluded
+  /home/user/perturbation-symptom-modules/mechanistic_pathway_learning/models/linear_response_encoder.py:1554: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+    if float(change) < self.fixed_point_tolerance:
+
+tests/test_hard_edge_gates.py::test_the_limiting_step_bottleneck_walks_only_the_open_edges
+  /home/user/perturbation-symptom-modules/mechanistic_pathway_learning/models/linear_response_encoder.py:1371: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/TensorAdvancedIndexing.cpp:1522.)
+    arriving[:, start : start + chunk] = arriving[:, start : start + chunk].index_reduce(
+
+tests/test_label_negative_sources.py::test_a_counts_as_negative_row_without_a_source_still_needs_a_positive
+  /home/user/perturbation-symptom-modules/mechanistic_pathway_learning/evaluation/experiment_data.py:642: UserWarning: 4 positive pairs have no row in /tmp/pytest-of-root/pytest-992/test_a_counts_as_negative_row_0/selection.parquet and are kept unjudged
+    warnings.warn(f"{without_a_row} positive pairs have no row in {label_selection} and are kept unjudged")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2225 passed, 27 skipped, 4 warnings in 171.33s (0:02:51)

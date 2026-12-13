@@ -1,0 +1,3 @@
+labelled shares [0.1, 0.5]  weighted-loss optimum [0.3571, 0.8333]
+derived          pi_0 [0.28, 0.6]  constant optimum [0.3571, 0.8333]
+derived_by_type  pi_0 [0.6, 0.6]  constant optimum [0.1667, 0.8333]

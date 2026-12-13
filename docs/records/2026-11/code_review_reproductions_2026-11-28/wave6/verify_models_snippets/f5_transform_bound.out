@@ -1,0 +1,4 @@
+largest induced norm over every relation: 0.45  relation_transform_norm_bound(): 0.9
+largest self-weight norm: 0.45
+test's assertion (bound 0.9) at a nonzero diagonal: False ; with half the bound: True
+relation_diagonal at construction is all zero: True

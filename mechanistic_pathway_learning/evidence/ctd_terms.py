@@ -83,7 +83,7 @@ def ctd_terms_notice(report_created: str | None, file_sha256: str | None, rows_d
         "2. **Links.** Every row names its CTD chemical in `chemical_mesh_id` and its CTD disease in `mesh_descriptor`. Their CTD pages are",
         f"   `{ctd_chemical_page('<chemical_mesh_id>')}` and `{ctd_disease_page('<mesh_descriptor>')}`,",
         f"   for example {ctd_chemical_page('D000077443')} and {ctd_disease_page('D001008')}.",
-        "3. **Notice to CTD.** Sent by the repository's owner through CTD's contact form; `docs/data_sources.md` records the date, or that it has not been sent yet.",
+        "3. **Notice to CTD.** Sent by the repository's owner through CTD's contact form; `docs/data_sources.md` records whether it has been sent and, where it is known, the date.",
         "4. **Access.** The repository is public, and the notice gives CTD its address.",
         "",
         "## What was not read",

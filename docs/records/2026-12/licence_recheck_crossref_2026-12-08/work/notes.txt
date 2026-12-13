@@ -1,0 +1,23 @@
+Batch 1 of the licence re-check sort, run on Opus 5.5 on 8 December 2026 (by the owner's instruction of that day), read-only in the record-answers-1208 worktree. All 15 assigned files were read in full (open_decisions.md through windows extracted around every licence word, since its rows are single long lines). 194 locations: 146 published_work, 43 dataset_or_database, 5 web_page_or_other. By state: unverified 146, pending_or_owed 20, verified_already 20 (kept as false hits so the next pass need not re-read them), tdm_only_recorded 5, no_crossref_licence_recorded 3. Per file: label_source_review 40, open_decisions 38, data_sources 31, relation_timescale_ordering 26, endosomal_nhe_literature 20, exploration_queue 10, development_sessions 6, item37 draft 5, blood_to_plasma 5, hiemke2018_agnp 5, preregistration 3, pathway_test_options 2, membrane_potential_constants 1, allele_perturbations 1 (a verified false hit: G2P), steady_state_readout_alternatives 1.
+
+No licence was fetched or verified in this pass; it is a sort only. Second sources were searched by DOI and PMID in docs/label_source_review.md and docs/data_sources.md, and for several works in docs/references.bib notes.
+
+A disagreement to report, not settled here: Yamamoto et al. 2017 (doi 10.1002/psp4.12250, PMID 28891201). docs/label_source_review.md line 4675 says CC BY-NC-ND 4.0 and that the wrong PMID was used; docs/open_decisions.md row 9.123 (line 243) records 'CC BY' from Europe PMC's licence field under PMID 27864744.
+
+Works whose docs/references.bib notes already record a Crossref version-of-record licence entry, while a file in this batch still calls them unverified or owed. The next pass should confirm the dates and decide whether the earlier passages need correcting:
+- Salgado-Mozo 2023 (preregistration line 2938): bib note records Crossref vor CC BY-NC-SA 4.0 from 6 June 2024.
+- Diel 2006, Gao 2007 and Zimmermann 1996, J Biol Chem (open_decisions row 9.98, line 217): bib notes record Crossref vor CC BY 4.0 entries dated 2020.
+
+Goldbeter & Koshland 1981 (exploration_queue line 273) and Gilfillan 2008 (exploration_queue line 506) have bib notes, but those notes record no verifying vor licence. Lombardo 2018 and Lynn 2025 are TDM-only by Crossref, so they cannot be verified by this route. Hiemke 2018 (lines 34 and 61) and Sunahara 1996 (label_source_review line 4115) are recorded as having no Crossref licence entry, so other routes are needed.
+
+Exclusions:
+- Passages where 'unverified' concerns peer review, a quotation, a value or matched expression, not a licence, were left out. These are open_decisions rows 9.20 (Parma 1995 expression levels), 9.68 (Torpy 2001 values), 9.101 (ICLR peer review), 9.102 (SCIE indexing), 9.131 (references from memory) and 9.160 (Grünwald chapter review).
+- 'Paywalled' passages at label_source_review lines 4660-4668 (Uchida, Summerfield) concern values, not licences.
+- Datasets, databases and downloads (G2P, IntAct, RGD, Negatome, Siletti loom, HPA, OmniPath, GENCODE/GTEx, Pan-UKB, gnomAD, Genebass, nSIDES, DrugBank, iPTMnet, CPIC, BioNumbers, UniProt, Reactome, Kang islet nuclei) are recorded with kind dataset_or_database, which this pass does not change.
+
+Where a PMID could not be read from the repository's text, the pmid field is left empty. The Fagerholm 2022 preprint (data_sources 112, open_decisions 220) is excluded under decision 9.100, and its licence is recorded from the bioRxiv API field only.
+
+Outputs:
+- JSON: /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/licence_recheck_1208/sort_batch1.json
+- Progress log: /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/licence_recheck_1208/sort_batch1.progress.md
+- Per-file scripts and sections: /tmp/claude-0/-home-user-perturbation-symptom-modules/bb4ac276-3385-5b5c-bac0-09d70d6ba1f5/scratchpad/licence_recheck_1208/work/

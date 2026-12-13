@@ -1,0 +1,8 @@
+These three files are NOT read and nothing in batch5 rests on them (27 November 2026).
+They were saved when experiments/read_public_page.py was given https://doi.org/<doi> for PMIDs 15221007 (Sin 2004),
+12629551 (Itoh 2003) and 10421368 (Saito 1999). The reader checked doi.org's robots file only and then followed the
+redirect to www.nature.com, whose robots file disallows these article addresses for this reader (confirmed the same
+minute by asking the reader for https://www.nature.com/articles/1207838, /nature01478 and /22321 directly: "the site's
+robots file disallows this address for automated readers"). Under CLAUDE.md "A refusal by the site is respected" a page
+behind a robots rule is not read by another route, so the files were moved here unopened. Whether to delete them is the
+session's and the owner's call.

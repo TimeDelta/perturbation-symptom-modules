@@ -1,0 +1,10 @@
+D1 prod_frac(0,0) = 0.0 ; prod_frac(0.3, 0) = 0.30000000000000004
+D2 prod_frac(0.3,0.2) = 0.5600; -prod_frac(-0.3,-0.2) = 0.4400
+D3 min_frac(0.3,0.2) = 0.2000; -min_frac(-0.3,-0.2) = 0.3000
+D4 d prod_frac / d x at y = -0.5: 0.500000
+D4 d prod_frac / d x at y = +0.0: 1.000000
+D4 d prod_frac / d x at y = +0.5: 1.500000
+D4 d prod_frac / d x at y = +1.0: 2.000000
+D5 x=+0.5, y=-0.5: column sum +0.0000, joint -0.2500
+D5 x=-0.5, y=+0.5: column sum +0.0000, joint -0.2500
+D5 x=+0.3, y=+0.3: column sum +0.6000, joint +0.6900

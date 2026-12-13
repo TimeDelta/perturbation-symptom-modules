@@ -409,3 +409,9 @@ entry for the erratum, `tien2016correction`, is in the pass's
 commit: by this record's rule for relative paths the bare name is the check's own `bib_entries.bib`, which does not
 hold it), with a proposed replacement for the
 last sentence of the note of `tien2013identification`.
+
+**Added 6 December 2026: item 1 of section 7 is done.** The owner asked "for 37a, list the 56 pore reactions" from the
+Reactome release-98 exports of 4 December 2026. The list, with each reaction's class, conductance edge and catalyst
+genes, is `docs/records/2026-12/item37a_pore_reactions_2026-12-06.md`, from a scratch build at commit `4fc91c9c` (56
+reactions, 260 catalyst genes after the 37a (iii) and (v) removals, against 267 before). Items 3 to 6 of section 7 can
+now be read against it; this record's text above is unchanged.

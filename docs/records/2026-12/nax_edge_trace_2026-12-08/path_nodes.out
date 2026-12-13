@@ -1,0 +1,33 @@
+57 MAR_NAX_SODIUM sodium leak into the cytosol through Nax (SCN7A)
+55 NEURON_MAM02519e Na+ (neuronal pool, extracellular)
+29 NEURON_MAM02519c Na+ (neuronal pool, cytosol)
+7 NEURON_MAM01442c Cl- (neuronal pool, cytosol)
+6 NEURON_MAM02200c K+ (neuronal pool, cytosol)
+3 RCT_975311 HTR3 pentamers:5HT transport Na+,K+,Ca2+
+3 RCT_9648983 HTR3A pentamer:5HT transports Na+,K+,Ca2+
+3 RCT_426086 SLC12A1,2 cotransports Na+, K+, 2Cl- from extracellular region to cytosol
+3 MAR_HCN_CURRENT mixed sodium and potassium current through HCN channels
+2 RCT_399711 Activation of Ca impermeable AMPA receptors
+2 RCT_420980 Activation of Ca permeable AMPA receptors
+2 RCT_444008 SLC6A4 co-transports 5HT, Cl-, Na+ from extracellular region to cytosol
+2 RCT_438037 Membrane depolarization upon activation of Ca impermeable AMPA receptors
+2 RCT_379393 SLC6A3 cotransports DA, Na+, Cl- from extracellular region to cytosol
+2 RCT_451310 Activation of Edited Kainate receptors
+2 RCT_429594 SLC5A7 cotransports Cho, Cl-, Na+ from extracellular region to cytosol
+2 RCT_352029 SLC6A12 (BGT-1)-mediated uptake of GABA and betaine
+2 RCT_622325 Activation of highly sodium permeable postsynaptic nicotinic acetylcholine receptors
+2 RCT_444007 GAT1-3 mediate Na+/Cl- dependent GABA transport
+2 RCT_210404 SLC1A1-3,6,7 exchange L-Glu, H+ and 3Na+ for K+
+2 RCT_426130 SLC12A3 cotransports Cl-, Na+ from extracellular region to cytosol
+2 RCT_3295580 TRPM4,5 transport extracellular Na+ to cytosol
+2 RCT_2730664 UNC79:UNC80:NALCN transports Na+ extracellular region to cytosol
+2 RCT_2671885 ASIC trimers:H+ transport extracellular Na+ to cytosol
+2 RCT_2672334 SCNN channels transport extracellular Na+ to cytosol
+2 MAR_NAV_SODIUM sodium entry through voltage-gated sodium channels
+2 MAR_P2X_CATION_ENTRY cation entry through ATP-gated P2X receptors
+2 MAR_SODIUM_LEAK sodium leak into the cytosol
+2 MAR_ENAC_SODIUM sodium entry through epithelial sodium channels
+1 RCT_936897 ATP1A:ATP1B:FXYD exchanges 3Na+ for 2K+
+1 RCT_212642 L-Glutamine transport into neurons
+1 RCT_2872463 SLC9C1 exchanges Na+ for H+
+1 RCT_2872444 SLC9B1/C2 exchange Na+ for H+

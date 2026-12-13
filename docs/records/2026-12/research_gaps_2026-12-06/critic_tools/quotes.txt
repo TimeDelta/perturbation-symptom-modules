@@ -1,0 +1,37 @@
+We could not find an independent study that benchmarked the methods described in this Review
+performance attributable to factors other than degree is often only a small portion of overall performance
+a simple predictive model that uses bias as the only feature outperforms sophisticated models
+current benchmarking practices may overestimate how well KGE models generalize to practical applications
+most evaluations are negative, with very simple baselines often performing at least as well as the benchmarked methods
+can outperform uninformative baselines
+randomized models achieved performance statistically indistinguishable from biologically informed counterparts
+None is yet fit for purpose
+the impact of alternative diagnostic systems on objective criteria such as treatment outcomes
+are tied to traditional disorders
+mostly focus on the poles of this multilevel approach, namely molecular level targets at one end and clinical disorders at the other
+has remained connected to existing diagnostic categories
+rebuilding of syndromes and symptoms, starting from biological processes
+predict out-of-sample clinical effects
+have rarely performed so far
+more research is needed on the reliability and validity of assessing individual symptoms with separate items
+remains unclear whether true symptom-specific treatment differences exist
+we only know the function (e.g., activatory or inhibitory) of less than 5% of the known phosphorylations that occur in human cells
+contradictory information
+does not account for direction of effect
+primarily due to a lack of annotations in the source databases
+the precise mechanisms by which specific metabolic deficits contribute to distinct psychiatric phenotypes remain largely unknown
+structural brain damage occurred in approximately 93% of IEM cases with psychiatric manifestations
+often hampers recognition by psychiatrists
+only the BIOS model was trained in replicates
+clustering algorithms present partitions in almost any case
+almost no agreement between the resulting subtypes of the 6 approaches
+classifies clinical phenomena without specifying their etiology or mechanisms
+for most children with NDDs is unknown, and is a recognized clinical and research priority
+One obstacle, often minimized
+is often adopted without proper justifications
+less than 10% of publications provided details regarding neuropsychiatric diagnoses
+has enough degrees of freedom to show many methods as the best performer
+are frequently miscalibrated
+incorporate systematic comparisons between their approach and alternative/previous approaches
+None of the deep learning models was able to consistently outperform the mean prediction or the linear model
+not well grounded
