@@ -11,7 +11,7 @@ below): two cases are added, 9 and 10, both of which the owner has since ruled o
 October 2026 are left as they are because the build they were taken on is not the current graph and the real v5 was
 not built then (decision 9.106), so they are history and are not restated as current. A graph named
 `graph_full_neuronal_split_binders_drugs_v5` has since been built, on 5 November 2026, and rebuilt on 12 November 2026
-from `graph_full_neuronal` down (`docs/data_layer_rebuild.md`), still with the registered `computed_from_the_pools`,
+from `graph_full_neuronal` down (`docs/data_layer_rebuild.md`), still with the then-registered `computed_from_the_pools`,
 and decision 9.112's rebuild is owed (decision 9.106); this document's counts are restated on neither build.
 
 ## 1. The cases

@@ -115,9 +115,12 @@ def baseline_lines(text: str) -> list[str]:
 
 
 def origin_of(rule_text: str) -> dict:
-    decisions = sorted(decision_references(rule_text), key=lambda identifier: [int(part) for part in
-                                                                              re.findall(r"\d+", identifier)])
-    items = sorted(item_references(rule_text), key=lambda identifier: int(re.match(r"\d+", identifier).group()))
+    # Sorted by number and then by the whole id, so that an item and its sub-item (37 and 37d) or a decision and its
+    # lettered sub-decision come out in one order on every run; until 13 December 2026 the number alone was the key,
+    # which left such a pair in set order and the page differing between runs once a rule named both.
+    decisions = sorted(decision_references(rule_text), key=lambda identifier: ([int(part) for part in
+                                                                               re.findall(r"\d+", identifier)], identifier))
+    items = sorted(item_references(rule_text), key=lambda identifier: (int(re.match(r"\d+", identifier).group()), identifier))
     return {"decisions": decisions, "items": items, "baseline": baseline_lines(rule_text),
             "date": dated_registration(rule_text)}
 
@@ -154,7 +157,7 @@ def render_page(rules: dict, known_decision_ids: set[str], known_items: set[str]
         "This is the short way into the registration: it restates `configs/registered_rules.json` and resolves its "
         "references, and it adds nothing of its own, so where it is thin the configuration is thin. The references "
         "are the ones the rule's own text names, which can include an item the rule replaced rather than the one "
-        "that set it: `membrane_potential_build` names item 13 because item 35 superseded it.",
+        "that set it: `membrane_potential_build` names item 35, whose build it replaced on 13 December 2026.",
         "",
         "`configs/registered_rules.json` is the single place each value is written; "
         "`tests/test_registration_matches_the_code.py` asserts the code still holds it; `docs/amendment_history.md` "

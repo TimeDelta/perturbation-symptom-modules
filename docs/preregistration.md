@@ -1553,7 +1553,7 @@ because no measured permeability ratio for a mammalian central neuron could be v
 conductances, which substituted into GHK miss its own -72.6 mV by 39 mV. The build registered is
 `computed_beside_the_reactions`: the 405 `changes_membrane_potential` edges are kept, because deleting them was measured
 to lower the field at `VM_c` and not raise it. **This sentence states the superseded rule: the
-build registered since 26 October 2026 is `computed_from_the_pools` and the reaction edges are not made (item 35).** Registered with it, as 23.3 required: the seven reactions `VM_c` gates
+build registered from 26 October 2026 was `computed_from_the_pools` and the reaction edges are not made (item 35); since 13 December 2026 it is `pores_and_clamped_pools` (decisions 9.112 and 9.113, item 37).** Registered with it, as 23.3 required: the seven reactions `VM_c` gates
 all feed charge back into it, an excitable membrane is not contractive, and a model run to a fixed point under the
 contraction bound represents where the membrane settles under a sustained perturbation and not an action potential. It
 must not be read as showing excitability.
@@ -2691,7 +2691,11 @@ The reactions still reach the potential, through the pools whose contents they m
 drawn, so no confirmatory result existed to see. What item 13 registers about the law itself is unchanged, including
 why it is the parallel-conductance equation and not Goldman-Hodgkin-Katz, and so is its registered claim, the
 subthreshold steady state. Still owed, and not settled by this item: the field at `VM_c` measured under item 28 and the
-cone divisor for all three builds, which decision 4.1 and decision 9.87 (b) both owe.
+cone divisor for all three builds, which decision 4.1 and decision 9.87 (b) both owe. **Added 13 December 2026: this
+item's build is superseded. The registered `membrane_potential_build` is `pores_and_clamped_pools` since 13 December
+2026 (decisions 9.112 and 9.113, with the parts of 9.129 that item 37d registers): a conductance edge from each
+conductive pore beside the three cytosolic pools at the pump-clamped weights, the extracellular pools at 0. Item 35's
+build carries the opposite of the electrical sign for nearly every charge-moving reaction (decision 9.112).**
 
 **36. The species-translation disclosure of item 15 is re-justified without the Fagerholm preprint** (the owner, 25
 October 2026: "Exclude the Fagerholm preprint unless you find a peer reviewed version", quoted in a session note, and
@@ -2841,8 +2845,8 @@ built, as fifteen sub-items** (the owner, 13 November 2026: "Let's rule on the r
 Decision 9.129 ruled on 12 November 2026 that item 37's draft be amended rather than registered as drafted, and left
 four things owed: its three design questions, a second source for the carrier split, the carrier clause's figures,
 "then registering item 37". The rulings that answer them are kept with the owner's words in
-`docs/item37_rulings_draft_2026-11-13.md`, which is the authority for what this item registers; nothing of it is
-built. Decision 9.132 holds, in one place, what this registration leaves owed.
+`docs/item37_rulings_draft_2026-11-13.md`, which is the authority for what this item registers; nothing of it was
+built when it was registered on 23 November 2026. Decision 9.132 holds, in one place, what this registration leaves owed.
 
 **How to read the placeholders.** Much of item 37 is a rule whose number is not yet measured, and the registration
 says which is which rather than leaving a reader to work it out. A value a rule still needs is written `[P n]`; the
@@ -3096,7 +3100,9 @@ corrected permeability ratios, and the magnesium block modelled in full.** The t
 12 November 2026 are registered here: each cytosolic pool edge carries a conductance edge's unit rather than a share
 of one, and a single-ion conductance edge is given only where a catalyst of the reaction carries the channel-activity
 term of the ion that reaction moves, descendants included. Both are coded in the `pores_and_clamped_pools` build
-alone, so no committed graph carries them and the registered build's weights are unchanged (decision 9.129). Two of
+alone, the registered `membrane_potential_build` since 13 December 2026 (decisions 9.112 and 9.113); no committed graph
+carries them until the rebuild, and the weights of `computed_from_the_pools`, the build registered when they were
+coded, were unchanged by them (decision 9.129). Two of
 the build's permeability ratios are corrected on the owner's rulings of 17 November 2026: the neuronal nicotinic
 P_K/P_Na is the native-neuron 1.23 rather than the oocyte 1.2 (the owner: "yes. native 1.23 instead of oocytes"), and
 NALCN's is 0.92 rather than a review's rounded 1.0 (the owner: "yes to 0.92"); each moves a weight by under 2 per

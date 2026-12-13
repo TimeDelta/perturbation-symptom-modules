@@ -24,7 +24,7 @@ been redrawn on it, and since 9.112 will change the membrane-potential layer and
 waits for that build.
 
 **Added 27 November 2026.** The graph of that name was rebuilt on 12 November 2026 from `graph_full_neuronal` down
-(`docs/data_layer_rebuild.md`: 49,864 nodes and 275,194 edges), still with the registered `computed_from_the_pools`;
+(`docs/data_layer_rebuild.md`: 49,864 nodes and 275,194 edges), still with the then-registered `computed_from_the_pools`;
 decision 9.112's rebuild is still owed (decision 9.106). No figure has been drawn on either November build.
 
 ## 1. The model
