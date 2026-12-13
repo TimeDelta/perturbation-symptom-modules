@@ -27,9 +27,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from mechanistic_pathway_learning.graph.brain_expression_descriptors import CELL_CLASS_OF_CLUSTER_TYPE, read_zipped_table
+from mechanistic_pathway_learning.graph.brain_expression_descriptors import CELL_CLASS_OF_CLUSTER_TYPE, DEFAULT_HPA_CELL_TYPE_PATH, read_hpa_cell_type_table
 
-DEFAULT_CLUSTER_TYPE_TABLE = Path("data/raw/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip")
+DEFAULT_CLUSTER_TYPE_TABLE = DEFAULT_HPA_CELL_TYPE_PATH
 NEURON_CLASSES = ("excitatory_neuron", "cortical_interneuron", "medium_spiny_neuron", "other_inhibitory_neuron", "other_neuron")
 # marker gene -> the cluster type it belongs to, or None for "the cluster type where it is highest"
 MARKER_ON_TARGET_CLUSTER_TYPE = {
@@ -50,7 +50,7 @@ def main() -> None:
     parser.add_argument("--cluster-type-table", type=Path, default=DEFAULT_CLUSTER_TYPE_TABLE)
     arguments = parser.parse_args()
 
-    long_table = read_zipped_table(arguments.cluster_type_table)
+    long_table = read_hpa_cell_type_table(arguments.cluster_type_table)
     ncpm_by_cluster_type = long_table.pivot_table(index="Gene name", columns="Cluster type", values="nCPM", aggfunc="max")
     cluster_types = list(ncpm_by_cluster_type.columns)
     neuron_cluster_types = [name for name in cluster_types if CELL_CLASS_OF_CLUSTER_TYPE[name] in NEURON_CLASSES]

@@ -25,7 +25,7 @@ the dopaminergic class is HPA's own type since 9.155 (8), the build no longer ru
 Usage:
   PYTHONPATH=. python experiments/check_hpa_downloads.py \
     --region-table data/raw/hpa/rna_brain_region_hpa/rna_brain_region_hpa.tsv.zip \
-    --cluster-type-table data/raw/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip
+    --cluster-type-table data/raw/hpa/rna_single_nuclei_cell_type/rna_single_nuclei_cell_type.tsv.zip
   PYTHONPATH=. python experiments/check_hpa_downloads.py \
     --brain-cluster-table data/raw/hpa/rna_single_nuclei_brain_cluster/rna_single_nuclei_brain_cluster.tsv.zip
 """
@@ -36,7 +36,7 @@ import sys
 from pathlib import Path
 
 from mechanistic_pathway_learning.graph.brain_expression_descriptors import (
-    cluster_types_not_held, hpa_cell_class_table, hpa_region_table, read_zipped_table)
+    cluster_types_not_held, hpa_cell_class_table, hpa_region_table, read_hpa_cell_type_table, read_zipped_table)
 from mechanistic_pathway_learning.graph.siletti_cluster_classes import PURKINJE_CLUSTER_TYPE, hpa_type_reads, read_hpa_normalisation
 
 
@@ -50,7 +50,7 @@ def problems_reading_hpa_downloads(region_table_path: Path, cluster_type_table_p
     except Exception as error:  # the build's own reader failed: report its message as it is
         problems.append(f"{region_table_path}: {type(error).__name__}: {error}")
     try:
-        cluster_table = read_zipped_table(cluster_type_table_path)
+        cluster_table = read_hpa_cell_type_table(cluster_type_table_path)
     except Exception as error:
         return problems + [f"{cluster_type_table_path}: {type(error).__name__}: {error}"]
     try:
@@ -83,7 +83,7 @@ def problems_reading_hpa_brain_clusters(brain_cluster_table_path: Path, **reader
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--region-table", type=Path, help="rna_brain_region_hpa.tsv.zip (with --cluster-type-table)")
-    parser.add_argument("--cluster-type-table", type=Path, help="rna_single_nuclei_cluster_type.tsv.zip (with --region-table)")
+    parser.add_argument("--cluster-type-table", type=Path, help="rna_single_nuclei_cell_type.tsv.zip, HPA's per-type table (with --region-table)")
     parser.add_argument("--brain-cluster-table", type=Path, help="rna_single_nuclei_brain_cluster.tsv.zip, HPA version 26.0 (decision 9.155 (15))")
     arguments = parser.parse_args()
     if (arguments.region_table is None) != (arguments.cluster_type_table is None):

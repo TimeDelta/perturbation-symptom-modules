@@ -11,9 +11,10 @@ Columns, per gene (log1p of the expression value, standardised over the nodes of
     everywhere;
   - region_<name>: Human Protein Atlas consensus nTPM in each brain region of rna_brain_region_hpa (13 regions in the
     release read until 23 November 2026, 11 in the release used since, decision 9.155);
-  - class_<name>: Human Protein Atlas single-nucleus nCPM (rna_single_nuclei_cluster_type, the release pinned since
-    27 November 2026 under decision 9.155, whose 48 cluster types come from the adult human brain atlas of Siletti et al.
-    2023), the largest value over the cluster types of each of 17 cell classes in CELL_CLASS_OF_CLUSTER_TYPE: the
+  - class_<name>: Human Protein Atlas single-nucleus nCPM (rna_single_nuclei_cell_type of HPA version 26.0, pinned since
+    13 December 2026 under decision 9.155, and from 27 November to 13 December 2026 the unlisted
+    rna_single_nuclei_cluster_type of the same release, whose 48 types it shares and which come from the adult human
+    brain atlas of Siletti et al. 2023), the largest value over the cluster types of each of 17 cell classes in CELL_CLASS_OF_CLUSTER_TYPE: the
     owner's rulings of 3 and 4 December 2026 under 9.155 (6) to (13), type by type in
     docs/records/2026-12/hpa_cluster_type_classes_2026-12-03.md, section 7. 46 of the 48 types take a class and two take
     none (CLUSTER_TYPES_IN_NO_CLASS). The types are pooled at all, where the version closest to physiology is one column
@@ -114,6 +115,28 @@ def read_zipped_table(path: Path) -> pd.DataFrame:
     with zipfile.ZipFile(path) as archive:
         with archive.open(archive.namelist()[0]) as handle:
             return pd.read_csv(handle, sep="\t")
+
+
+# HPA's single-nucleus per-type table, pinned since 13 December 2026 to version 26.0's listed file (decision 9.155's
+# addition of 7 December 2026); until then the pin was the unlisted rna_single_nuclei_cluster_type.tsv.zip (b24e46d4).
+DEFAULT_HPA_CELL_TYPE_PATH = Path("data/raw/hpa/rna_single_nuclei_cell_type/rna_single_nuclei_cell_type.tsv.zip")
+HPA_TYPE_COLUMN = "Cluster type"  # the name the build reads the type column by
+HPA_TYPE_COLUMN_OF_VERSION_26 = "Cell type"
+
+
+def read_hpa_cell_type_table(path: Path) -> pd.DataFrame:
+    """HPA's single-nucleus per-type table with its type column named "Cluster type", the name the build reads.
+
+    Version 26.0's file (rna_single_nuclei_cell_type.tsv.zip, pinned since 13 December 2026) calls the column
+    "Cell type"; the file pinned before it (rna_single_nuclei_cluster_type.tsv.zip) called it "Cluster type". The two
+    hold the same 48 types and 19,580 genes (docs/data_sources.md). A table with both columns, or with neither, is
+    refused."""
+    table = read_zipped_table(path)
+    has_old, has_new = HPA_TYPE_COLUMN in table.columns, HPA_TYPE_COLUMN_OF_VERSION_26 in table.columns
+    if has_old == has_new:
+        raise ValueError(f"{path}: expected exactly one of the columns {HPA_TYPE_COLUMN!r} and {HPA_TYPE_COLUMN_OF_VERSION_26!r}, "
+                         f"found {list(table.columns)}")
+    return table.rename(columns={HPA_TYPE_COLUMN_OF_VERSION_26: HPA_TYPE_COLUMN})
 
 
 def gtex_brain_and_other_maximum(gct_path: Path) -> pd.DataFrame:

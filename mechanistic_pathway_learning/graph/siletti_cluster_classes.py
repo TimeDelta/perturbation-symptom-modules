@@ -144,6 +144,7 @@ PURKINJE_CLUSTER_TYPE = "cerebellar purkinje cells"
 PURKINJE_ATLAS_CLUSTER = 314
 PURKINJE_HPA_NUCLEI = 11  # HPA's cerebellum cluster c-16 (the 3 December record, source C)
 PURKINJE_ATLAS_DONOR_NUCLEI = (9, 29, 4)  # cluster 314's nuclei per donor, the authors' cluster_annotation.xlsx (the 4 December record)
+HPA_TYPE_READS_FIRST_RANGE = 5.0  # hpa_type_reads fits the step alone over the genes of fewer than this many reads first
 # Every class with an atlas part, which the scale reference of the class-mean route leaves out (module docstring).
 ATLAS_SCALED_CLASSES = ATLAS_CLASSES + (PURKINJE_CLASS,)
 SCALING_STATUS = {
@@ -508,16 +509,26 @@ def add_atlas_subcluster_classes(cell_class_table: pd.DataFrame, h5ad_path: Path
     return joined, summary
 
 
-def hpa_type_reads(cluster_table: pd.DataFrame, cluster_type: str, refusal_distance: float = 0.25) -> tuple[pd.Series, float]:
-    """(Ensembl-indexed read count per gene, the nCPM of one read) of a cluster type of HPA's table that is one cluster.
+def hpa_type_reads(cluster_table: pd.DataFrame, cluster_type: str, refusal_distance: float = 0.25) -> tuple[pd.Series, float, float]:
+    """(Ensembl-indexed read count per gene, the nCPM of one read, the shift in nCPM the published values carry) of a
+    cluster type of HPA's table that is one cluster.
 
     Such a type is the cluster's counts times one factor, published to 0.1 nCPM, so every value is a whole number of
-    one-read steps and the smallest published value is that step rounded. The step is fitted by least squares over the
-    non-zero values, first over the genes of a few reads, where the rounded step still gives the right count, then over
-    growing ranges up to every gene. A value farther than refusal_distance of a step from a whole number of reads is
-    refused, naming the gene, since the type is then not one cluster's counts as published. The 4 December 2026 record
-    (hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md, section 5, point 3) found the Purkinje type's reads
-    recoverable this way."""
+    one-read steps plus at most a constant shift and the rounding. The shift is there because HPA's version 26.0 file
+    (rna_single_nuclei_cell_type.tsv.zip, SHA-256 e3b09b5d...) publishes the values of the per-type file pinned before
+    it (rna_single_nuclei_cluster_type.tsv.zip, b24e46d4...) or 0.1 nCPM below them: measured 13 December 2026 on the
+    Purkinje type, 12,624 of its 19,580 values are the same and the other 6,956 are 0.1 lower, so one read of 2.386 nCPM
+    is published as 2.3 where the earlier file had 2.4. So the fit has two parameters. The step alone is first fitted by
+    least squares over the genes of fewer than five reads, starting from the smallest published value, where a start up
+    to 0.1 nCPM off still gives the right counts; then the step and the shift together over growing ranges up to every
+    gene. A value farther than refusal_distance of a step from a whole number of reads, once the shift is taken off, is
+    refused, naming the gene, since the type is then not one cluster's counts as published. Measured 13 December 2026:
+    on the earlier file the fit gives a step of 2.385997 nCPM and a shift of 0.0017, on 26.0's a step of 2.385999 and a
+    shift of -0.0533, and on both the same reads gene for gene (565,070 in all), the largest distance 0.022 of a step.
+    Until 13 December 2026 the fit took the step alone, from 20 reads up, which recovers the earlier file's reads but
+    on 26.0's file locked onto a step of 2.3089 from the start of 2.3 and refused the type (ENSG00000153250 at 0.50 of
+    a step). The 4 December 2026 record (hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md, section 5, point 3)
+    found the Purkinje type's reads recoverable from the earlier file."""
     rows = cluster_table[cluster_table["Cluster type"] == cluster_type]
     if rows.empty:
         raise ValueError(f"the cluster-type table has no row of {cluster_type!r}")
@@ -526,17 +537,26 @@ def hpa_type_reads(cluster_table: pd.DataFrame, cluster_type: str, refusal_dista
     if len(nonzero) == 0:
         raise ValueError(f"{cluster_type!r} has no non-zero value")
     step = float(nonzero.min())
+    first_range = nonzero[nonzero < HPA_TYPE_READS_FIRST_RANGE * step]
+    first_reads = np.round(first_range / step)
+    step = float((first_range * first_reads).sum() / (first_reads * first_reads).sum())
+    shift = 0.0
     for bound in (20.0, 100.0, 1000.0, float("inf")):
         fitted = nonzero[nonzero < bound * step]
-        reads = np.round(fitted / step)
-        step = float((fitted * reads).sum() / (reads * reads).sum())
-    reads = np.round(values / step)
-    distance = (values - reads * step).abs() / step
+        reads = np.round((fitted - shift) / step)
+        if len(np.unique(reads)) < 2:
+            step, shift = float((fitted * reads).sum() / (reads * reads).sum()), 0.0
+            continue
+        design = np.column_stack([reads, np.ones_like(reads)])
+        (step, shift), *_ = np.linalg.lstsq(design, fitted, rcond=None)
+        step, shift = float(step), float(shift)
+    reads = np.round((values - shift) / step).where(values > 0, 0.0)
+    distance = ((values - shift - reads * step).abs() / step).where(values > 0, 0.0)
     if (distance > refusal_distance).any():
         gene = distance.idxmax()
         raise ValueError(f"{cluster_type!r}: {gene} at {values[gene]} nCPM is {float(distance[gene]):.2f} of a step of {step:.4f} "
-                         "from a whole number of reads, so the type is not one cluster's counts as published")
-    return reads.astype(int).rename("reads"), step
+                         f"from a whole number of reads after a shift of {shift:.4f}, so the type is not one cluster's counts as published")
+    return reads.astype(int).rename("reads"), step, shift
 
 
 def purkinje_class(cluster_table: pd.DataFrame, mean_umi: pd.DataFrame, nuclei: pd.Series, reference: pd.Series | None = None,
@@ -552,7 +572,7 @@ def purkinje_class(cluster_table: pd.DataFrame, mean_umi: pd.DataFrame, nuclei: 
     less H's (hpa_type_reads), as counts per million over HPA's genes put on the nCPM scale. A gene of HPA's table that
     the aggregate lacks, or a gene where H has more reads than the cluster, is refused: either means HPA's nuclei are not
     a subset of the cluster's in these files."""
-    hpa_reads, step = hpa_type_reads(cluster_table, PURKINJE_CLUSTER_TYPE)
+    hpa_reads, step, shift = hpa_type_reads(cluster_table, PURKINJE_CLUSTER_TYPE)
     hpa_ncpm = cluster_table[cluster_table["Cluster type"] == PURKINJE_CLUSTER_TYPE].groupby("Gene")["nCPM"].max().astype(float)
     if PURKINJE_ATLAS_CLUSTER not in mean_umi.columns:
         raise ValueError(f"the atlas aggregate has no cluster {PURKINJE_ATLAS_CLUSTER}")
@@ -578,7 +598,8 @@ def purkinje_class(cluster_table: pd.DataFrame, mean_umi: pd.DataFrame, nuclei: 
         "nuclei": {"hpa": PURKINJE_HPA_NUCLEI, "atlas_cluster": atlas_nuclei, "atlas_remainder": atlas_nuclei - PURKINJE_HPA_NUCLEI},
         "atlas_cluster_donor_nuclei": list(PURKINJE_ATLAS_DONOR_NUCLEI),
         "reads": {"hpa": int(hpa_reads.sum()), "atlas_remainder": int(remainder_reads.sum())},
-        "hpa_one_read_step_ncpm": step, "hpa_factor_ncpm_per_cpm": step * float(hpa_reads.sum()) / 1e6,
+        "hpa_one_read_step_ncpm": step, "hpa_published_shift_ncpm": shift,
+        "hpa_factor_ncpm_per_cpm": step * float(hpa_reads.sum()) / 1e6,
         "atlas_remainder_factor": remainder_factor, "atlas_remainder_scaling": atlas_scaling_summary(scaling, hpa_normalisation),
         "genes": int(len(combined)),
     }

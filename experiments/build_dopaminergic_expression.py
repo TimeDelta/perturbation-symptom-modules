@@ -46,7 +46,8 @@ import h5py
 import numpy as np
 import pandas as pd
 
-from mechanistic_pathway_learning.graph.brain_expression_descriptors import counts_per_million, read_zipped_table, trimmed_mean_scale_factor
+from mechanistic_pathway_learning.graph.brain_expression_descriptors import (
+    DEFAULT_HPA_CELL_TYPE_PATH, counts_per_million, read_hpa_cell_type_table, trimmed_mean_scale_factor)
 
 DOPAMINERGIC_CLUSTER_ID = "395"
 REFERENCE_CLUSTER_TYPE = "splatter"
@@ -109,13 +110,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--h5ad", type=Path, nargs="+", required=True)
     parser.add_argument("--cluster-id", default=DOPAMINERGIC_CLUSTER_ID)
-    parser.add_argument("--hpa-cluster-type", type=Path, default=Path("data/raw/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip"))
+    parser.add_argument("--hpa-cluster-type", type=Path, default=DEFAULT_HPA_CELL_TYPE_PATH)
     parser.add_argument("--reference-cluster-type", default=REFERENCE_CLUSTER_TYPE)
     parser.add_argument("--output", type=Path, default=Path("data/processed/brain_expression/dopaminergic_siletti_cluster395.parquet"))
     arguments = parser.parse_args()
 
     # the HPA table first, so a release without the reference cluster type is refused before the count files are read
-    hpa = read_zipped_table(arguments.hpa_cluster_type)
+    hpa = read_hpa_cell_type_table(arguments.hpa_cluster_type)
     reference = reference_cluster_type_profile(hpa, arguments.reference_cluster_type)
     total_counts, descriptions, symbols = None, [], {}
     for path in arguments.h5ad:

@@ -46,7 +46,7 @@ def test_cell_class_table_takes_the_largest_value_in_each_class_and_rejects_unkn
 
 # --- Decision 9.155 (6) to (13), ruled 3 and 4 December 2026: the class of each of the pinned release's 48 types ---
 
-PINNED_RELEASE_CLUSTER_TYPES = [  # the 48 types of rna_single_nuclei_cluster_type.tsv.zip, SHA-256 b24e46d4..., read 4 December 2026
+PINNED_RELEASE_CLUSTER_TYPES = [  # the 48 types of rna_single_nuclei_cluster_type.tsv.zip (b24e46d4..., read 4 December 2026), the same in 26.0's rna_single_nuclei_cell_type.tsv.zip (e3b09b5d..., read 13 December 2026)
     "astrocytes", "bergmann glia", "brainstem vglut2+ excitatory", "ca1-3 excitatory", "ca4 excitatory", "cerebellar granular cells",
     "cerebellar purkinje cells", "cge derived interneurons", "cholinergic", "choroid plexus epithelial cells", "dentate gyrus excitatory",
     "dopaminergic", "ependymal cells", "fibroblasts", "forebrain excitatory", "forebrain projection neurons", "hypothalamic vglut2+ neurons",

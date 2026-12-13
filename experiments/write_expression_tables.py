@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 from experiments.build_cell_class_weights import assemble_class_expression
-from mechanistic_pathway_learning.graph.brain_expression_descriptors import gtex_brain_and_other_maximum, hpa_region_table, read_zipped_table
+from mechanistic_pathway_learning.graph.brain_expression_descriptors import DEFAULT_HPA_CELL_TYPE_PATH, gtex_brain_and_other_maximum, hpa_region_table, read_zipped_table
 from mechanistic_pathway_learning.graph.brain_expression_weights import ALL_CELLS_CLASS
 from mechanistic_pathway_learning.graph.peripheral_cell_classes import DEFAULT_GEO_PINEAL_DIRECTORY
 from mechanistic_pathway_learning.graph.siletti_cluster_classes import DEFAULT_HPA_BRAIN_CLUSTER_PATH, DEFAULT_SILETTI_AGGREGATE_PATH, DEFAULT_SILETTI_SPLATTER_PATH
@@ -37,7 +37,7 @@ def main() -> None:
     parser.add_argument("--graph-dir", type=Path, default=Path("data/processed/graph_full_neuronal"))
     parser.add_argument("--gtex", type=Path, default=Path("data/raw/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz"))
     parser.add_argument("--hpa-region", type=Path, default=Path("data/raw/hpa/rna_brain_region_hpa/rna_brain_region_hpa.tsv.zip"))
-    parser.add_argument("--hpa-cluster-type", type=Path, default=Path("data/raw/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip"))
+    parser.add_argument("--hpa-cluster-type", type=Path, default=DEFAULT_HPA_CELL_TYPE_PATH)
     parser.add_argument("--geo-pineal-dir", type=Path, default=DEFAULT_GEO_PINEAL_DIRECTORY, help="the pineal class's source, GEO GSE100472 (decision 9.76)")
     parser.add_argument("--siletti-aggregate", type=Path, default=DEFAULT_SILETTI_AGGREGATE_PATH,
                         help="the atlas aggregate: the atlas half of purkinje_neuron (decision 9.155 (13)) and the serotonergic and medial habenula classes")

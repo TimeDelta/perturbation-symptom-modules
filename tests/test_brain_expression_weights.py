@@ -507,10 +507,64 @@ def write_purkinje_aggregate(path: Path, cluster_reads: list[float], nuclei: int
 
 
 def test_hpa_type_reads_recovers_one_clusters_reads_from_rounded_values():
-    reads, step = siletti_cluster_classes.hpa_type_reads(purkinje_cluster_table(step=2.386), "cerebellar purkinje cells")
-    assert reads.tolist() == [1, 0, 3, 5, 1] and abs(step - 2.386) < 0.005, "the step is fitted, not the rounded smallest value 2.4"
+    reads, step, shift = siletti_cluster_classes.hpa_type_reads(purkinje_cluster_table(step=2.386), "cerebellar purkinje cells")
+    # With four non-zero values the fitted shift takes up part of the rounding, so the step is held to 0.01 here; the
+    # tests below hold it to 0.001 over a profile of many genes, as HPA's are.
+    assert reads.tolist() == [1, 0, 3, 5, 1] and abs(step - 2.386) < 0.01, "the step is fitted, not the rounded smallest value 2.4"
     with pytest.raises(ValueError, match="no row of 'no such type'"):
         siletti_cluster_classes.hpa_type_reads(purkinje_cluster_table(), "no such type")
+
+
+def one_type_table(values: list[float], cluster_type: str = "cerebellar purkinje cells") -> pd.DataFrame:
+    return pd.DataFrame({"Gene": [f"ENSG{index:011d}" for index in range(len(values))], "Gene name": "G",
+                         "Cluster type": cluster_type, "nCPM": values})
+
+
+ONE_CLUSTER_READS = [0, 1, 1, 2, 3, 4, 5, 6, 7, 9, 11, 14, 18, 23, 30, 41, 55, 76, 103, 140, 192, 260, 355, 480, 655, 890,
+                     1210, 1650, 2240, 3050, 4150, 5650]
+
+
+def test_hpa_type_reads_recovers_the_reads_of_values_published_below_whole_reads():
+    """HPA version 26.0's per-type file publishes the earlier file's values or 0.1 nCPM below them, so one read of 2.386
+    nCPM reads 2.3 (measured 13 December 2026); a fit of the step alone from that smallest value locks onto a wrong
+    step, and the fit of a step and a shift recovers the counts."""
+    one_read_step, published_shift = 2.386, -0.045
+    values = [round(count * one_read_step + published_shift, 1) if count else 0.0 for count in ONE_CLUSTER_READS]
+    assert values[1] == 2.3
+    reads, step, shift = siletti_cluster_classes.hpa_type_reads(one_type_table(values), "cerebellar purkinje cells")
+    assert reads.tolist() == ONE_CLUSTER_READS
+    assert abs(step - one_read_step) < 0.001 and abs(shift - published_shift) < 0.05
+
+
+def test_hpa_type_reads_refuses_a_type_that_is_not_one_clusters_counts():
+    """The mean of two clusters whose one-read steps differ is not a whole number of either step."""
+    second_cluster_reads = [0, 2, 0, 1, 5, 3, 3, 9, 2, 8, 12, 9, 25, 17, 33, 38, 61, 70, 111, 135, 201, 249, 371, 466, 671, 877,
+                            1233, 1632, 2271, 3033, 4180, 5622]
+    values = [round((first * 2.386 + second * 3.117) / 2, 1) for first, second in zip(ONE_CLUSTER_READS, second_cluster_reads)]
+    with pytest.raises(ValueError, match="not one cluster's counts as published"):
+        siletti_cluster_classes.hpa_type_reads(one_type_table(values), "cerebellar purkinje cells")
+
+
+def test_the_per_type_reader_takes_the_type_column_of_either_release(tmp_path: Path):
+    """Version 26.0's file names the type column "Cell type", the earlier file "Cluster type"; the build reads it as
+    "Cluster type", and a table with both or neither is refused."""
+    import zipfile
+
+    from mechanistic_pathway_learning.graph.brain_expression_descriptors import read_hpa_cell_type_table
+
+    def zipped(name: str, table: pd.DataFrame) -> Path:
+        path = tmp_path / f"{name}.tsv.zip"
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr(f"{name}.tsv", table.to_csv(sep="\t", index=False))
+        return path
+
+    rows = {"Gene": ["ENSG00000000001"], "Gene name": ["G"], "nCPM": [2.3]}
+    version_26 = read_hpa_cell_type_table(zipped("cell_type", pd.DataFrame({**rows, "Cell type": ["astrocytes"]})))
+    earlier = read_hpa_cell_type_table(zipped("cluster_type", pd.DataFrame({**rows, "Cluster type": ["astrocytes"]})))
+    assert version_26.equals(earlier) and "Cluster type" in version_26.columns
+    for name, extra in (("both", {"Cell type": ["astrocytes"], "Cluster type": ["astrocytes"]}), ("neither", {})):
+        with pytest.raises(ValueError, match="expected exactly one of the columns"):
+            read_hpa_cell_type_table(zipped(name, pd.DataFrame({**rows, **extra})))
 
 
 def test_purkinje_neuron_is_the_plain_mean_of_hpas_nuclei_and_the_clusters_other_nuclei(tmp_path: Path):
@@ -591,7 +645,7 @@ def test_the_graph_build_hands_each_class_source_to_its_reader(monkeypatch, tmp_
         return normalisation
 
     monkeypatch.setattr(siletti_cluster_classes, "read_hpa_normalisation", read_normalisation)
-    monkeypatch.setattr(brain_expression_descriptors, "read_zipped_table", lambda path: cluster_table)
+    monkeypatch.setattr(brain_expression_descriptors, "read_hpa_cell_type_table", lambda path: cluster_table)
     monkeypatch.setattr(siletti_cluster_classes, "brain_cell_class_table", brain_classes)
     monkeypatch.setattr(peripheral_cell_classes, "add_peripheral_classes", recording_reader(calls, "peripheral"))
     monkeypatch.setattr(siletti_cluster_classes, "add_atlas_cluster_classes", recording_reader(calls, "cluster"))
@@ -627,7 +681,7 @@ def test_the_weight_builder_hands_each_class_source_to_its_reader(monkeypatch, t
             return normalisation
 
         monkeypatch.setattr(build_cell_class_weights, "read_hpa_normalisation", read_normalisation)
-        monkeypatch.setattr(build_cell_class_weights, "read_zipped_table", lambda path: None)
+        monkeypatch.setattr(build_cell_class_weights, "read_hpa_cell_type_table", lambda path: None)
         monkeypatch.setattr(build_cell_class_weights, "brain_cell_class_table", brain_classes)
         monkeypatch.setattr(build_cell_class_weights, "add_peripheral_classes", recording_reader(calls, "peripheral"))
         monkeypatch.setattr(build_cell_class_weights, "add_atlas_cluster_classes", recording_reader(calls, "cluster"))

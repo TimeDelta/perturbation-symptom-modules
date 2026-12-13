@@ -34,7 +34,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from mechanistic_pathway_learning.graph.brain_expression_descriptors import gene_node_ensembl_ids, read_zipped_table, unambiguous_symbol_to_ensembl
+from mechanistic_pathway_learning.graph.brain_expression_descriptors import (
+    DEFAULT_HPA_CELL_TYPE_PATH, gene_node_ensembl_ids, read_hpa_cell_type_table, read_zipped_table, unambiguous_symbol_to_ensembl)
 from mechanistic_pathway_learning.graph.brain_expression_weights import (
     DETECTION_THRESHOLD_NCPM, extracellular_pool_nodes, node_cell_class_weights)
 from mechanistic_pathway_learning.graph.curated_mechanisms import (
@@ -65,7 +66,7 @@ def assemble_class_expression(hpa_cluster_type: Path, gtex: Path | None, geo_pin
     atlas_sources = [path for path in (siletti_aggregate, siletti_splatter if atlas_derived_classes else None)
                      if path is not None and Path(path).exists()]
     hpa_normalisation = read_hpa_normalisation(hpa_brain_cluster) if atlas_sources else None
-    class_expression, purkinje_stored, brain_summary = brain_cell_class_table(read_zipped_table(hpa_cluster_type), siletti_aggregate, hpa_normalisation)
+    class_expression, purkinje_stored, brain_summary = brain_cell_class_table(read_hpa_cell_type_table(hpa_cluster_type), siletti_aggregate, hpa_normalisation)
     class_expression, summary = add_peripheral_classes(class_expression, gtex, geo_pineal_directory)
     summary = {"brain_classes": brain_summary, "peripheral_classes": summary}
     class_expression, summary["atlas_cluster_classes"] = add_atlas_cluster_classes(
@@ -81,7 +82,7 @@ def main() -> None:
     parser.add_argument("--graph-dir", type=Path, default=Path("data/processed/graph"))
     parser.add_argument("--hpa-region", type=Path, default=Path("data/raw/hpa/rna_brain_region_hpa/rna_brain_region_hpa.tsv.zip"),
                         help="only its symbol-to-Ensembl table is used, to place gene nodes named by symbol")
-    parser.add_argument("--hpa-cluster-type", type=Path, default=Path("data/raw/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip"))
+    parser.add_argument("--hpa-cluster-type", type=Path, default=DEFAULT_HPA_CELL_TYPE_PATH)
     parser.add_argument("--gtex", type=Path, default=DEFAULT_GTEX_PATH, help="GTEx median TPM: the thyroid, pancreatic islet and pituitary classes")
     parser.add_argument("--geo-pineal-dir", type=Path, default=DEFAULT_GEO_PINEAL_DIRECTORY,
                         help="GEO GSE100472 raw counts and NCBI annotation (owner-supplied): the pineal class; an absent path builds without it")

@@ -531,7 +531,7 @@ BRAIN_EXPRESSION_MINIMUM_TPM = 1.0
 # experiments/build_neuronal_graph_variant.py, which attaches the same values again after it adds gene nodes.
 DEFAULT_GTEX_MEDIAN_TPM_PATH = Path("data/raw/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz")
 DEFAULT_HPA_BRAIN_REGION_PATH = Path("data/raw/hpa/rna_brain_region_hpa/rna_brain_region_hpa.tsv.zip")
-DEFAULT_CELL_CLASS_EXPRESSION_PATH = Path("data/raw/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip")
+DEFAULT_CELL_CLASS_EXPRESSION_PATH = Path("data/raw/hpa/rna_single_nuclei_cell_type/rna_single_nuclei_cell_type.tsv.zip")  # HPA 26.0's per-type table, pinned since 13 December 2026
 DEFAULT_GEO_PINEAL_DIRECTORY = Path("data/raw/geo/GSE100472")
 DEFAULT_SILETTI_AGGREGATE_PATH = Path("data/raw/siletti_cluster_aggregate/adult_human_20221007_Pool_Clean.agg.loom")
 DEFAULT_SILETTI_SPLATTER_PATH = Path("data/raw/siletti_cellxgene/supercluster_splatter.h5ad")
@@ -669,13 +669,13 @@ def load_cell_class_expression(hpa_cluster_type_path: Path, gct_path: Path | Non
     fresh disk, reads no cholinergic class and its summary says so. Until 4 December 2026 the weight builder also added a
     dopaminergic class from atlas cluster 395 that this function did not read; the class is HPA's own type since 9.155
     (8), so it is read here like the others."""
-    from mechanistic_pathway_learning.graph.brain_expression_descriptors import read_zipped_table, unambiguous_symbol_to_ensembl
+    from mechanistic_pathway_learning.graph.brain_expression_descriptors import read_hpa_cell_type_table, unambiguous_symbol_to_ensembl
     from mechanistic_pathway_learning.graph.peripheral_cell_classes import add_peripheral_classes
     from mechanistic_pathway_learning.graph.siletti_cluster_classes import (
         CLUSTER_IDS_OF_CLASS, SUBCLUSTER_IDS_OF_CLASS, add_atlas_cluster_classes, add_atlas_subcluster_classes, brain_cell_class_table,
         read_hpa_normalisation)
 
-    cluster_table = read_zipped_table(hpa_cluster_type_path)
+    cluster_table = read_hpa_cell_type_table(hpa_cluster_type_path)
     atlas_sources = [path for path in (siletti_aggregate_path, siletti_splatter_path) if path is not None and Path(path).exists()]
     hpa_normalisation = read_hpa_normalisation(hpa_brain_cluster_path) if atlas_sources else None
     brain_table, _, brain_summary = brain_cell_class_table(cluster_table, siletti_aggregate_path, hpa_normalisation)

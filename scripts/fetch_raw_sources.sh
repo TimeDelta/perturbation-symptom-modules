@@ -157,9 +157,10 @@ fetch "$raw_directory/omnipath/collectri_interactions_evidences.json" "https://o
 # (docs/records/2026-12/decision_9166_recount_check_2026-12-08.md) read and found unpinned here.
 fetch "$raw_directory/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz" "https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz" b951fd32aae5cad48435026e07225860596a411a75efd0519e00f330b7a98294
 
-# Human Protein Atlas: brain regions and single-nucleus cluster types, pinned since 27 November 2026 to the release
-# fetched on 23 November (zip members dated 10 November and 25 October 2026), which the owner ruled is used
-# (decision 9.155: "Just use the new one"); until then the pins were 108fb699 and a287c1ab, the release of 7 October.
+# Human Protein Atlas: brain regions and single-nucleus cell types. The region file is pinned since 27 November 2026 to
+# the release fetched on 23 November (zip member dated 10 November 2026), which the owner ruled is used (decision 9.155:
+# "Just use the new one"), and the per-type file as the paragraph below says; until 27 November 2026 the pins were
+# 108fb699 and a287c1ab, the release of 7 October.
 # The address serves the current release, so the files are then read with the build's own readers (experiments/check_hpa_downloads.py): a release whose cluster types
 # CELL_CLASS_OF_CLUSTER_TYPE does not name, that lacks a type decision 9.155 rules on, or whose Purkinje type cannot be
 # read back as one cluster's reads is reported UNREADABLE here rather than at the base graph of a rebuild. The 48 types
@@ -167,15 +168,17 @@ fetch "$raw_directory/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.g
 # 4 December 2026 they had none, so this check failed and stopped every stage of scripts/rebuild_data_layer.sh. From 28
 # November to 4 December 2026, under --with-cellxgene, the check also asked for the cluster type
 # experiments/build_dopaminergic_expression.py scaled against; that step is no longer part of the build.
-# Not yet moved: row 9.155's addition of 7 December 2026 rules that the HPA inputs are those of HPA's latest released
-# version, 26.0, whose per-type file is rna_single_nuclei_cell_type.tsv.zip (SHA-256 e3b09b5d...be1c). That pin is not
-# built because hpa_type_reads (graph/siletti_cluster_classes.py) refuses 26.0's "cerebellar purkinje cells" type
-# (ENSG00000153250 at 894.7 nCPM is 0.50 of a 2.3089 step from a whole number of reads; measured 7 December 2026 on
-# e3b09b5d against the per-cluster file 6bf48035), so the per-type pin below stays b24e46d4 until that is settled.
+# The per-type file is HPA's latest released version, 26.0, since 13 December 2026: row 9.155's addition of 7 December
+# 2026 rules that the HPA inputs are those of that version, whose data page lists rna_single_nuclei_cell_type.tsv.zip.
+# From 27 November to 13 December 2026 the pin was the unlisted rna_single_nuclei_cluster_type.tsv.zip (b24e46d4...),
+# which holds the same 48 types and 19,580 genes; the move waited from 7 to 13 December 2026 because hpa_type_reads
+# (graph/siletti_cluster_classes.py) refused 26.0's "cerebellar purkinje cells" type, whose values are the earlier
+# file's or 0.1 nCPM below them, until it fitted a shift beside the step. The type column is "Cell type" in 26.0's file
+# and "Cluster type" in the earlier one; read_hpa_cell_type_table (graph/brain_expression_descriptors.py) reads either.
 hpa_region_table_path="$raw_directory/hpa/rna_brain_region_hpa/rna_brain_region_hpa.tsv.zip"
-hpa_cluster_type_table_path="$raw_directory/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip"
+hpa_cluster_type_table_path="$raw_directory/hpa/rna_single_nuclei_cell_type/rna_single_nuclei_cell_type.tsv.zip"
 fetch "$hpa_region_table_path" "https://www.proteinatlas.org/download/tsv/rna_brain_region_hpa.tsv.zip" a6cd5e1423085c56f673ee4771f5dbca9a0ef4ecb257d7efa3f06b7887b4340d
-fetch "$hpa_cluster_type_table_path" "https://www.proteinatlas.org/download/tsv/rna_single_nuclei_cluster_type.tsv.zip" b24e46d48e12a8c2944cfe3c48191d62b1c93f207cd8f78d6a942d5ed7870edf
+fetch "$hpa_cluster_type_table_path" "https://www.proteinatlas.org/download/tsv/rna_single_nuclei_cell_type.tsv.zip" e3b09b5d8feab271eb4e82489f6d20d91ef515295bdbdd6ebb33983a4784be1c
 if [ -s "$hpa_region_table_path" ] && [ -s "$hpa_cluster_type_table_path" ] \
   && ! PYTHONPATH=. python experiments/check_hpa_downloads.py --region-table "$hpa_region_table_path" --cluster-type-table "$hpa_cluster_type_table_path"; then
   printf '%s\t-\t-\t-\tUNREADABLE\n' "$hpa_cluster_type_table_path" >> "$report_path"

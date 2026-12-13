@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 from mechanistic_pathway_learning.graph.brain_expression_descriptors import (
-    brain_expression_blocks, gene_node_ensembl_ids, gtex_brain_and_other_maximum, hpa_region_table, read_zipped_table,
+    brain_expression_blocks, gene_node_ensembl_ids, gtex_brain_and_other_maximum, hpa_region_table, read_hpa_cell_type_table, read_zipped_table,
     unambiguous_symbol_to_ensembl)
 from mechanistic_pathway_learning.graph.siletti_cluster_classes import (
     DEFAULT_HPA_BRAIN_CLUSTER_PATH, DEFAULT_SILETTI_AGGREGATE_PATH, PURKINJE_CLASS, brain_cell_class_table, read_hpa_normalisation)
@@ -45,7 +45,7 @@ def main() -> None:
     parser.add_argument("--no-base-descriptors", action="store_true")
     parser.add_argument("--gtex", type=Path, default=Path("data/raw/gtex/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz"))
     parser.add_argument("--hpa-region", type=Path, default=Path("data/raw/hpa/rna_brain_region_hpa/rna_brain_region_hpa.tsv.zip"))
-    parser.add_argument("--hpa-cluster-type", type=Path, default=Path("data/raw/hpa/rna_single_nuclei_cluster_type/rna_single_nuclei_cluster_type.tsv.zip"))
+    parser.add_argument("--hpa-cluster-type", type=Path, default=DEFAULT_HPA_CELL_TYPE_PATH)
     parser.add_argument("--siletti-aggregate", type=Path, default=DEFAULT_SILETTI_AGGREGATE_PATH,
                         help="the adult human brain atlas's genes x clusters aggregate: the 31 nuclei of cluster 314 that purkinje_neuron "
                              "takes beside HPA's 11 (decision 9.155 (13)); an absent path leaves the Purkinje column out")
@@ -58,7 +58,7 @@ def main() -> None:
     nodes = pd.read_parquet(arguments.graph_dir / "nodes.parquet")
     region_table = read_zipped_table(arguments.hpa_region)
     hpa_normalisation = read_hpa_normalisation(arguments.hpa_brain_cluster) if arguments.siletti_aggregate.exists() else None
-    cell_class_table, purkinje_stored, class_summary = brain_cell_class_table(read_zipped_table(arguments.hpa_cluster_type), arguments.siletti_aggregate,
+    cell_class_table, purkinje_stored, class_summary = brain_cell_class_table(read_hpa_cell_type_table(arguments.hpa_cluster_type), arguments.siletti_aggregate,
                                                                               hpa_normalisation)
     gene_expression = pd.concat([
         gtex_brain_and_other_maximum(arguments.gtex),
