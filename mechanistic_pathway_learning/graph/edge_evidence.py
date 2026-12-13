@@ -24,9 +24,10 @@ variant is served by one table:
                                record on an isoform, a processed chain or an unreviewed entry contests no edge, since IntAct
                                accepts one only where another isoform does interact (decision 9.88)
 
-What does not enter: Human-GEM's metabolic edges (its reaction confidence score is 0 for 12,828 of 12,877 reactions,
-so it discriminates nothing), the definitional and derived edges (encodes, the membrane-potential and ion-pool
-layers, drug mechanism edges with their own magnitude, the plasma carriage edges from UniProt binding sites, the
+What does not enter: Human-GEM's metabolic edges (its reaction confidence score is 0 for 12,699 of 12,748 reactions
+in v2.1.1, the pin since 4 December 2026, and was for 12,828 of 12,877 in v2.0.1, so it discriminates nothing), the
+definitional and derived edges (encodes, the membrane-potential and ion-pool layers, drug mechanism edges with their
+own magnitude, the plasma carriage edges from UniProt binding sites, the
 manganese extension's UniProt cofactor edges, Reactome's neuronal layer). A family without a row in the tier table is
 ungated: its edges carry exactly what they carry today. Until 28 November 2026 this paragraph said "plasma binders,
 cofactors" here without naming the edges' source. Of the plasma binders, it never held for the curated carriage edges

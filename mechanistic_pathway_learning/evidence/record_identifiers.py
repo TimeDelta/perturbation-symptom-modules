@@ -43,8 +43,9 @@ CROSSWALK_PATH = Path("data/raw/record_identifiers/record_identifier_crosswalk.p
 
 PUBMED_ID_KIND, DOI_KIND, PMC_ID_KIND = "pubmed", "doi", "pmcid"
 
-# Human-GEM writes "PMID:123" and, in nine tokens of release 2.0.1, "PubMed:123"; OmniPath and CollecTRI write bare
-# digits in a separator-joined field; this project's curated rows write "PMID 123" inside a prose evidence_source.
+# Human-GEM writes "PMID:123" and, in nine tokens of release 2.0.1 and of 2.1.1 (the pin since 4 December 2026),
+# "PubMed:123"; OmniPath and CollecTRI write bare digits in a separator-joined field; this project's curated rows write
+# "PMID 123" inside a prose evidence_source.
 PUBMED_ID_PATTERN = re.compile(r"\b(?:PMID|PubMed|pubmed)\s*[:=]?\s*(\d{1,9})\b")
 # A DOI is "10." then a registrant code, a slash and a suffix. The suffix may hold almost anything, so the pattern
 # stops at whitespace, a comma, a quote, a semicolon, a closing bracket or an angle bracket, and trailing sentence

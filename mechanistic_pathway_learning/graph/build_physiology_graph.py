@@ -3,12 +3,21 @@
 Layers and sources:
   metabolic      Human-GEM (SBML from github.com/SysBioChalmers/Human-GEM) via cobra, with the species and reaction
                  corrections of configs/human_gem_corrections.csv applied (graph/human_gem_corrections.py; since
-                 20 November 2026 MAM03652c is MAM03885c and MAM20077m is MAM20089m, rulings Q5a and Q5b, MAR20093
-                 runs in the lysosome on the added species MAM03885l and MAM01797l, ruling Q5d, MAR02560 and
-                 MAR02571 are one-way glutathione-dependent reductions with the glutathione peroxidases, NAAA's other
-                 reactions MAR20094 to MAR20097 run in the lysosome too, ASAH1 joins NAAA on MAR20096 and MAR20097
-                 and NAAA leaves MAR05339, and the added reaction MAR90001 transports palmitoylethanolamide between
-                 cytosol and lysosome):
+                 20 November 2026 MAR20093 runs in the lysosome on the added species MAM03885l and MAM01797l, ruling
+                 Q5d, MAR02560 and MAR02571 are one-way glutathione-dependent reductions with the glutathione
+                 peroxidases, NAAA's other reactions MAR20094 to MAR20097 run in the lysosome too, MAR20096 and
+                 MAR20097 take ASAH1 or NAAA and NAAA leaves MAR05339, the added reaction MAR90001 transports
+                 palmitoylethanolamide between cytosol and lysosome, and since 8 December 2026 MAR11311 takes no
+                 gene, as on v2.0.1, its channel genes being on the pores of item 37a (decision 9.151, MAR11311's
+                 Q-A option (i)); since 13 December 2026 MAR07634 is a 5-hydroxy-L-tryptophan and leucine exchange,
+                 MAR09886 and MAR09873 run inward only, and methylcobalamin, MAM03322c, is restored with its reaction
+                 MAR03138 as v2.0.1 held them (decision 9.151). The pin is Human-GEM v2.1.1 since 4 December
+                 2026, which itself holds the renames the table made on v2.0.1, MAM03652c to MAM03885c and MAM20077m
+                 to MAM20089m (rulings Q5a and Q5b). The rows moving MAR20096 and setting the rules of MAR20096 and
+                 MAR20097 were re-anchored to v2.1.1 on 5 December 2026 (decision 9.151 (3)), so every row applies to
+                 it; on v2.1.1 the two rule rows remove ASAH2 and ACER2 from upstream's rule where on v2.0.1 they
+                 added ASAH1 to NAAA, and the owner confirmed those two rows on 7 December 2026 (decision 9.151,
+                 step (3)). From 4 to 5 December 2026 reading the model through the table raised at MAR20096):
                  metabolite nodes (compartment-specific), reaction nodes, gene nodes,
                  edges substrate_of (metabolite -> reaction), product_of (reaction -> metabolite),
                  catalyzed_by (gene -> reaction, from the gene-protein-reaction rule; the AND/OR

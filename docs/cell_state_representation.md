@@ -75,7 +75,7 @@ The graph describes some species twice, from two sources, with no edge between t
   Reactome names. Registered item 22a calls `v` the vacuole; the importer's `v` is a vesicle lumen
   (`reactome_import.compartment_letter`: "vesicle lumens become v"), and this section uses the importer's meaning.
   Since 6 December 2026 the Reactome import on main maps hydron onto `MAM02039` (amendment item 37o, ruling Q4; first
-  built on 4 December 2026 on a branch main does not hold, whose counts
+  built on 4 December 2026 on the Human-GEM v2.1.1 branch, whose counts on Human-GEM v2.0.1
   `docs/drafts/v5_proton_merge_37o_2026-12-06.progress.md` holds as history), so a graph built from main since has one
   proton node per compartment, the vesicle lumen's being `MAM02039v`; a graph built before keeps both copies and item
   22a's rule.

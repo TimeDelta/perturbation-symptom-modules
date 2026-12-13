@@ -100,9 +100,18 @@ HUMAN_GEM_SBML = """<?xml version="1.0" encoding="UTF-8"?>
    <speciesReference species="M_MAM02519c" stoichiometry="1" constant="true"/>
   </listOfProducts>
  </reaction>
- <reaction id="R_MAR00334" name="dopamine secretion via secretory vesicle" reversible="false">
-  <listOfReactants><speciesReference species="M_MAM01736c" stoichiometry="1" constant="true"/></listOfReactants>
-  <listOfProducts><speciesReference species="M_MAM01736e" stoichiometry="1" constant="true"/></listOfProducts>
+ <reaction id="R_MAR07636" name="transport of dopamine (cytosol to extracellular)" reversible="false">
+  <listOfReactants>
+   <speciesReference species="M_MAM01371c" stoichiometry="2" constant="true"/>
+   <speciesReference species="M_MAM01736c" stoichiometry="3" constant="true"/>
+   <speciesReference species="M_MAM02040c" stoichiometry="2" constant="true"/>
+  </listOfReactants>
+  <listOfProducts>
+   <speciesReference species="M_MAM01285c" stoichiometry="2" constant="true"/>
+   <speciesReference species="M_MAM01736e" stoichiometry="3" constant="true"/>
+   <speciesReference species="M_MAM02039c" stoichiometry="2" constant="true"/>
+   <speciesReference species="M_MAM02751c" stoichiometry="2" constant="true"/>
+  </listOfProducts>
  </reaction>
 </model></sbml>
 """
@@ -114,13 +123,16 @@ EDGE_COLUMNS = ["source_id", "target_id", "relation_type", "sign", "evidence_sou
 
 def base_graph() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     """A graph with the ions in both compartments, cytosolic and extracellular dopamine, the pump, the cotransporter and
-    Human-GEM's vesicular shortcut catalysed by VMAT2."""
+    Human-GEM's vesicular shortcut catalysed by VMAT2: MAR07636, "transport of dopamine (cytosol to extracellular)",
+    which Human-GEM v2.1.1 writes 3 dopamine[c] + 2 ATP + 2 H2O -> 3 dopamine[e] + 2 ADP + 2 H+ + 2 Pi with SLC18A1 or
+    SLC18A2 (the fixture carries SLC18A2 alone). Until 13 December 2026 the fixture used MAR00334, "dopamine secretion
+    via secretory vesicle", which v2.1.1 removed and the owner kept removed (decision 9.151, sheet No. 13)."""
     rows = []
     for base, name in ((SODIUM, "Na+"), (POTASSIUM, "K+"), (CALCIUM, "Ca2+"), (CHLORIDE, "Cl-"), ("MAM01736", "dopamine")):
         for letter in ("c", "e"):
             rows.append({"node_id": f"{base}{letter}", "node_type": "metabolite", "display_name": name, "compartment": letter, "base_metabolite_id": base,
                          "is_currency": base != "MAM01736", "in_metabolic_layer": True, "degree": 0})
-    for reaction in ("MAR05429", "MAR04956", "MAR00334"):
+    for reaction in ("MAR05429", "MAR04956", "MAR07636"):
         rows.append({"node_id": reaction, "node_type": "reaction", "display_name": reaction, "compartment": "c;e", "is_transport": True, "reversible": False,
                      "subsystem": "Transport reactions", "is_currency": False, "degree": 0})
     for gene in ("ATP1A3", "SLC12A2", "SLC18A2"):
@@ -128,7 +140,7 @@ def base_graph() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     nodes = pd.DataFrame(rows).reindex(columns=NODE_COLUMNS)
     edges = pd.DataFrame([{"source_id": "GENE:ATP1A3", "target_id": "MAR05429", "relation_type": "catalyzed_by", "sign": 1.0, "evidence_source": "Human-GEM"},
                           {"source_id": "GENE:SLC12A2", "target_id": "MAR04956", "relation_type": "catalyzed_by", "sign": 1.0, "evidence_source": "Human-GEM"},
-                          {"source_id": "GENE:SLC18A2", "target_id": "MAR00334", "relation_type": "catalyzed_by", "sign": 1.0, "evidence_source": "Human-GEM"}],
+                          {"source_id": "GENE:SLC18A2", "target_id": "MAR07636", "relation_type": "catalyzed_by", "sign": 1.0, "evidence_source": "Human-GEM"}],
                          columns=EDGE_COLUMNS)
     return nodes, edges, ["catalyzed_by", "substrate_of", "product_of"]
 
@@ -236,8 +248,8 @@ def test_release_takes_the_vesicle_lumen_transmitter_and_calcium():
 def test_vesicular_shortcut_reaction_is_deleted_outright():
     nodes, edges, _, summary = run_import()
     # dropping the catalysis alone would leave an uncatalysed cytosol-to-extracellular route that still skips the vesicle
-    assert "MAR00334" not in set(nodes.node_id)
-    assert not ((edges.source_id == "MAR00334") | (edges.target_id == "MAR00334")).any()
+    assert "MAR07636" not in set(nodes.node_id)
+    assert not ((edges.source_id == "MAR07636") | (edges.target_id == "MAR07636")).any()
     assert summary["nodes_deleted"] == 1 and len(summary["vesicular_shortcut_reactions_deleted"]) == 1
     assert "SLC18A2" in summary["vesicular_shortcut_reactions_deleted"][0]
     # the transmitter keeps no route out of the cytosol other than the vesicle cycle
@@ -250,12 +262,12 @@ def test_vesicular_shortcut_reaction_is_deleted_outright():
 def test_shortcut_shared_with_another_transporter_keeps_the_reaction():
     """A reaction a non-vesicular transporter also carries loses only the vesicular catalysis."""
     nodes, edges, relation_types = base_graph()
-    edges = pd.concat([edges, pd.DataFrame([{"source_id": "GENE:ATP1A3", "target_id": "MAR00334", "relation_type": "catalyzed_by", "sign": 1.0,
+    edges = pd.concat([edges, pd.DataFrame([{"source_id": "GENE:ATP1A3", "target_id": "MAR07636", "relation_type": "catalyzed_by", "sign": 1.0,
                                              "evidence_source": "Human-GEM"}], columns=EDGE_COLUMNS)], ignore_index=True)
     node_table, edge_table, _, summary = run_import(nodes=nodes, edges=edges)
-    assert "MAR00334" in set(node_table.node_id) and summary["nodes_deleted"] == 0
-    assert not ((edge_table.source_id == "GENE:SLC18A2") & (edge_table.target_id == "MAR00334")).any()
-    assert ((edge_table.source_id == "GENE:ATP1A3") & (edge_table.target_id == "MAR00334")).any()
+    assert "MAR07636" in set(node_table.node_id) and summary["nodes_deleted"] == 0
+    assert not ((edge_table.source_id == "GENE:SLC18A2") & (edge_table.target_id == "MAR07636")).any()
+    assert ((edge_table.source_id == "GENE:ATP1A3") & (edge_table.target_id == "MAR07636")).any()
     assert len(summary["vesicular_shortcut_catalysis_removed"]) == 1
 
 
@@ -289,7 +301,7 @@ def test_read_human_gem_participants_keeps_stoichiometry():
     participants = read_human_gem_participants(HUMAN_GEM_SBML, {SODIUM, POTASSIUM, CHLORIDE})
     assert ("in", SODIUM, "c", 3.0) in participants["MAR05429"]
     assert ("out", SODIUM, "e", 3.0) in participants["MAR05429"]
-    assert "MAR00334" not in participants  # no ion among its participants
+    assert "MAR07636" not in participants  # no ion among its participants
 
 
 # The built variant the two tests below read: the neuronal variant of the confirmatory graph, which the graphs stage of
@@ -691,15 +703,27 @@ STORE_SBML = """<?xml version="1.0" encoding="UTF-8"?>
  </model>
 </sbml>
 """
-REACTOME_CHLORIDE = "MAM02144"
+# An ion entity with no pool of its own, for the alias mechanism of decision 9.75 (ion_pool_aliases). Reactome's chloride
+# was this base id on Human-GEM v2.0.1 (hydrogen chloride's, reached through the conjugate relation); since 5 December
+# 2026 it maps to Human-GEM's chloride itself (decision 9.151 (3), option A), as run_store_import maps it, and the build
+# passes no alias.
+ALIASED_CHLORIDE_ENTITY = "MAM02144"
 
 
 def run_store_import(**overrides):
     arguments = dict(sbml_texts=[STORE_SBML], gene_of_uniprot={"P21817": "RYR1", "Q9GZU1": "MCOLN1"},
-                     map_chebi_to_human_gem={"CHEBI:29108": CALCIUM, "CHEBI:17996": REACTOME_CHLORIDE}.get,
-                     ion_bases={**ION_BASES, "Cl- (Reactome)": REACTOME_CHLORIDE}, ion_charges={**ION_CHARGES, REACTOME_CHLORIDE: -1})
+                     map_chebi_to_human_gem={"CHEBI:29108": CALCIUM, "CHEBI:17996": CHLORIDE}.get)
     arguments.update(overrides)
     return run_import(**arguments)
+
+
+def run_aliased_chloride_import(**overrides):
+    """The Human-GEM v2.0.1 arrangement: Reactome's chloride a second entity, with chloride's charge and no pool of its own."""
+    arguments = dict(map_chebi_to_human_gem={"CHEBI:29108": CALCIUM, "CHEBI:17996": ALIASED_CHLORIDE_ENTITY}.get,
+                     ion_bases={**ION_BASES, "Cl- (Reactome)": ALIASED_CHLORIDE_ENTITY},
+                     ion_charges={**ION_CHARGES, ALIASED_CHLORIDE_ENTITY: -1})
+    arguments.update(overrides)
+    return run_store_import(**arguments)
 
 
 def test_the_dense_tubular_network_is_the_platelets_endoplasmic_reticulum():
@@ -730,17 +754,40 @@ def test_a_fuller_er_store_inhibits_the_stim_sensors():
     assert summary["store_sensor_edges"] == 2
 
 
-def test_reactomes_chloride_loads_the_chloride_pool_without_being_merged_into_it():
-    nodes, edges, _, _ = run_store_import(ion_pool_aliases={REACTOME_CHLORIDE: CHLORIDE})
+def test_reactomes_chloride_is_human_gems_chloride_and_fills_the_pool_through_its_own_edges():
+    """Decision 9.151 (3), option A (the owner, 5 December 2026: "I accept fix A for chloride"): Reactome's chloride maps
+    to Human-GEM's, so the GABA-A reaction's cytosolic chloride is the chloride pool itself, filled by the reaction's
+    product edge as Reactome's Na+ and K+ reactions fill theirs, with no alias and no changes_ion_pool edge. Its current
+    is -1, the arithmetic decision 9.4 fixed. Under the computed build the extracellular side is a pool as well, and the
+    reaction draws on it."""
+    nodes, edges, _, _ = run_store_import()
+    pool = neuronal_pool_id(CHLORIDE, "c")
+    assert ((edges.source_id == "RCT_602") & (edges.target_id == pool) & (edges.relation_type == "product_of")).any()
+    assert ((edges.source_id == f"{CHLORIDE}e") & (edges.target_id == "RCT_602") & (edges.relation_type == "substrate_of")).any()
+    assert not ((edges.source_id == "RCT_602") & (edges.relation_type == "changes_ion_pool")).any()
+    membrane = edges[(edges.source_id == "RCT_602") & (edges.target_id == MEMBRANE_POTENTIAL_NODE)]
+    assert membrane.relation_type.tolist() == ["changes_membrane_potential"] and membrane.sign.tolist() == [-1.0]
+    assert not nodes.node_id.astype(str).str.startswith(ALIASED_CHLORIDE_ENTITY).any(), "one chloride, no second entity"
+    _, computed, _, _ = run_store_import(membrane_potential_build="computed_from_the_pools")
+    assert ((computed.source_id == neuronal_pool_id(CHLORIDE, "e")) & (computed.target_id == "RCT_602") & (computed.relation_type == "substrate_of")).any()
+    assert ((computed.source_id == "RCT_602") & (computed.target_id == pool) & (computed.relation_type == "product_of")).any()
+    assert not ((computed.source_id == "RCT_602") & computed.relation_type.isin(["changes_ion_pool", "changes_membrane_potential"])).any()
+
+
+def test_an_ion_entity_without_a_pool_of_its_own_loads_the_pool_it_shares():
+    """The alias mechanism of decision 9.75, on the arrangement it was written for: Reactome's chloride as a second
+    entity, kept apart as decision 9.4 ruled (Human-GEM v2.0.1). The build passes no alias since 5 December 2026; the
+    mechanism stays in graph/reactome_import.py and is held here."""
+    nodes, edges, _, _ = run_aliased_chloride_import(ion_pool_aliases={ALIASED_CHLORIDE_ENTITY: CHLORIDE})
     pool_edge = edges[(edges.source_id == "RCT_602") & (edges.relation_type == "changes_ion_pool")]
     assert pool_edge.target_id.tolist() == [neuronal_pool_id(CHLORIDE, "c")] and pool_edge.sign.tolist() == [1.0]
     assert ((edges.source_id == "RCT_602") & (edges.target_id == MEMBRANE_POTENTIAL_NODE) & (edges.sign == -1.0)).any()
-    assert f"{REACTOME_CHLORIDE}c" in set(nodes.node_id), "the Reactome entity keeps its own node (decision 9.4)"
+    assert f"{ALIASED_CHLORIDE_ENTITY}c" in set(nodes.node_id), "the aliased entity keeps its own node (decision 9.4)"
     # without the alias the current tells the potential and the pool hears nothing, which was the state before 9.75
-    _, edges_before, _, _ = run_store_import()
+    _, edges_before, _, _ = run_aliased_chloride_import()
     assert not ((edges_before.source_id == "RCT_602") & (edges_before.relation_type == "changes_ion_pool")).any()
     with pytest.raises(ValueError, match="must be ion bases"):
-        run_store_import(ion_pool_aliases={"MAM00001": CHLORIDE})
+        run_aliased_chloride_import(ion_pool_aliases={"MAM00001": CHLORIDE})
 
 
 def test_a_misplaced_human_gem_catalysis_is_removed_before_the_electrical_pass():
@@ -781,10 +828,13 @@ def test_the_lysosomal_release_of_the_curated_set_draws_on_the_lysosomal_store()
     organelle = [curated for curated in CURATED_REACTIONS
                  if curated.reaction_id in ("MAR_TRPML_CALCIUM_RELEASE", "MAR_TRIC_A_POTASSIUM", "MAR_TRIC_B_POTASSIUM", "MAR_TMEM175_POTASSIUM")]
     assert len(organelle) == 4
-    assert ION_POOL_ALIASES == {"MAM02144": "MAM01442"}
+    # one chloride since 5 December 2026 (decision 9.151 (3), option A); {"MAM02144": "MAM01442"} on Human-GEM v2.0.1
+    assert ION_POOL_ALIASES == {}
     assert {(gene, entity) for gene, entity in REACTOME_ENTITY_MEMBERS_REMOVED if gene.startswith("MCOLN")} == {
         ("MCOLN1", "RCTE_3295582"), ("MCOLN2", "RCTE_3295582"), ("MCOLN3", "RCTE_3295582")}
-    assert {reaction for _, reaction in HUMAN_GEM_CATALYSIS_REMOVED} == {"MAR07629", "MAR09580"}
+    # MAR07629's five SERCA and SPCA rows went with v2.1.1, which deprecated MAR07629 into the PMCA reaction MAR00119
+    # (decision 9.151 (3)); NCLX's row stays
+    assert set(HUMAN_GEM_CATALYSIS_REMOVED) == {("SLC8B1", "MAR09580")}
     # the ER release reactions the TRIC currents activate are Reactome's, absent from this small graph, so only the lysosomal one is imported here
     _, edges, _, _ = run_store_import(curated_reactions=[curated for curated in organelle if curated.reaction_id == "MAR_TRPML_CALCIUM_RELEASE"])
     assert ((edges.source_id == neuronal_pool_id(CALCIUM, "l")) & (edges.target_id == "MAR_TRPML_CALCIUM_RELEASE") & (edges.relation_type == "substrate_of")).any()
@@ -1115,10 +1165,12 @@ OTHER_MEMBRANE_POTENTIAL_BUILDS = ("learned_from_reactions", "computed_from_the_
 
 
 def run_pore_flux_import(chloride_alias: bool = True, extra_reactions: str = "", **overrides):
-    """The pore fixture through the importer. With chloride_alias, Reactome's chloride is its own entity sharing the
-    Human-GEM pool, as the build gives it (ION_POOL_ALIASES); without it, the chloride species are the pool nodes
-    themselves, as Reactome's sodium and potassium are."""
-    chloride_base = REACTOME_CHLORIDE if chloride_alias else CHLORIDE
+    """The pore fixture through the importer. With chloride_alias, the chloride is an entity of its own sharing the
+    Human-GEM pool through ion_pool_aliases, as the build gave Reactome's chloride on Human-GEM v2.0.1 (ION_POOL_ALIASES,
+    empty since 5 December 2026), so the alias path stays covered; without it, the chloride species are the pool nodes
+    themselves, as Reactome's sodium and potassium are, and as Reactome's chloride is since one chloride (decision 9.151
+    (3), option A)."""
+    chloride_base = ALIASED_CHLORIDE_ENTITY if chloride_alias else CHLORIDE
     arguments = dict(sbml_texts=[REACTOME_SBML, pore_flux_sbml(extra_reactions)],
                      gene_of_uniprot={"P35498": "SCN1A", "P21579": "SYT1", "FIXTURECLCN2": "CLCN2", "FIXTUREKCNJ2": "KCNJ2",
                                       "FIXTURESLC4A3": "SLC4A3", "FIXTUREHCN1": "HCN1"},
@@ -1127,8 +1179,8 @@ def run_pore_flux_import(chloride_alias: bool = True, extra_reactions: str = "",
                      membrane_potential_build="pores_and_clamped_pools", pore_genes={"SCN1A", "CLCN2", "KCNJ2", "HCN1"},
                      pore_genes_by_ion=PORE_FLUX_CHANNEL_GENES)
     if chloride_alias:
-        arguments.update(ion_bases={**ION_BASES, "Cl- (Reactome)": REACTOME_CHLORIDE},
-                         ion_charges={**ION_CHARGES, REACTOME_CHLORIDE: -1}, ion_pool_aliases={REACTOME_CHLORIDE: CHLORIDE})
+        arguments.update(ion_bases={**ION_BASES, "Cl- (Reactome)": ALIASED_CHLORIDE_ENTITY},
+                         ion_charges={**ION_CHARGES, ALIASED_CHLORIDE_ENTITY: -1}, ion_pool_aliases={ALIASED_CHLORIDE_ENTITY: CHLORIDE})
     arguments.update(overrides)
     return run_import(**arguments)
 
@@ -1165,7 +1217,7 @@ def test_a_chloride_pore_written_as_efflux_loads_the_cytosolic_pool_inward(chlor
     substrate; under the alias the changes_ion_pool edges take the same direction."""
     _, edges, _, summary = run_pore_flux_import(chloride_alias=chloride_alias)
     cytosolic_pool, extracellular_pool = neuronal_pool_id(CHLORIDE, "c"), neuronal_pool_id(CHLORIDE, "e")
-    inside, outside = ((f"{REACTOME_CHLORIDE}c", f"{REACTOME_CHLORIDE}e") if chloride_alias
+    inside, outside = ((f"{ALIASED_CHLORIDE_ENTITY}c", f"{ALIASED_CHLORIDE_ENTITY}e") if chloride_alias
                        else (cytosolic_pool, extracellular_pool))
     assert is_substrate(edges, outside, "RCT_700") and is_product(edges, "RCT_700", inside)
     assert not is_substrate(edges, inside, "RCT_700") and not is_product(edges, "RCT_700", outside)
@@ -1204,7 +1256,7 @@ def test_a_pore_written_the_way_its_ion_flows_and_every_non_pore_reaction_keep_t
     Human-GEM Na+/K+-ATPase moves potassium in, against a potassium pore's flux, and keeps that too."""
     _, edges, _, summary = run_pore_flux_import()
     assert is_substrate(edges, neuronal_pool_id(SODIUM, "e"), "RCT_500") and is_product(edges, "RCT_500", neuronal_pool_id(SODIUM, "c"))
-    assert is_substrate(edges, f"{REACTOME_CHLORIDE}c", "RCT_702") and is_product(edges, "RCT_702", f"{REACTOME_CHLORIDE}e")
+    assert is_substrate(edges, f"{ALIASED_CHLORIDE_ENTITY}c", "RCT_702") and is_product(edges, "RCT_702", f"{ALIASED_CHLORIDE_ENTITY}e")
     assert pool_edge_signs(edges, "RCT_702") == {neuronal_pool_id(CHLORIDE, "c"): -1.0, neuronal_pool_id(CHLORIDE, "e"): 1.0}
     assert pool_edge_signs(edges, "MAR05429")[neuronal_pool_id(POTASSIUM, "c")] == 1.0
     listed = {entry.split(" ")[0] for entry in summary[PORE_FLUX_SUMMARY_KEY]}
@@ -1216,7 +1268,7 @@ def test_the_other_builds_keep_every_pore_as_written(build):
     """The re-orientation belongs to pores_and_clamped_pools alone: under every other build the chloride and potassium
     pores keep the direction Reactome writes, nothing is listed, and the pore arguments change nothing."""
     _, edges, _, summary = run_pore_flux_import(membrane_potential_build=build)
-    assert is_substrate(edges, f"{REACTOME_CHLORIDE}c", "RCT_700") and is_product(edges, "RCT_700", f"{REACTOME_CHLORIDE}e")
+    assert is_substrate(edges, f"{ALIASED_CHLORIDE_ENTITY}c", "RCT_700") and is_product(edges, "RCT_700", f"{ALIASED_CHLORIDE_ENTITY}e")
     assert pool_edge_signs(edges, "RCT_700")[neuronal_pool_id(CHLORIDE, "c")] == -1.0
     assert is_substrate(edges, neuronal_pool_id(POTASSIUM, "e"), "RCT_701") and is_product(edges, "RCT_701", neuronal_pool_id(POTASSIUM, "c"))
     assert summary[PORE_FLUX_SUMMARY_KEY] == []
@@ -1449,3 +1501,209 @@ def test_a_population_node_of_a_reversible_pore_is_refused(kept_id):
     refusal whether or not MARK0002 itself is kept."""
     with pytest.raises(ValueError, match=r"MARK0002_KCNJ12 .*reversible"):
         run_split_pore_flux_import(kept_id=kept_id, reversible=True)
+
+
+# Decision 9.151 (ruled 8 December 2026; built 13 December 2026): the calcium-store steps Human-GEM v2.1.1 and Reactome
+# both state made one node each (sheet Nos. 24 to 27), Human-GEM's Ca2+[r] on the ER store (No. 24, finding F3), and
+# Reactome's BGT-1 uptake left out where Human-GEM's pair states the step (No. 17). The exports below hold the four
+# Reactome store reactions as the v98 export writes them (R-HSA-983712 and R-HSA-418594, reduced to one gene per
+# catalyst) and BGT-1's uptake (R-HSA-112316).
+
+def simple(species_id, name, compartment, chebi):
+    return (f'   <species id="{species_id}" name="{name}" compartment="{compartment}"><notes><p>Derived from a Reactome SimpleEntity</p></notes>'
+            f'<annotation><rdf:RDF xmlns:rdf="x"><bqbiol:is xmlns:bqbiol="y">chebiId={chebi}</bqbiol:is></rdf:RDF></annotation></species>')
+
+
+def protein(species_id, name, compartment, *accessions, kind="DefinedSet"):
+    parts = "".join(f'<bqbiol:hasPart xmlns:bqbiol="y">identifiers.org/uniprot:{accession}</bqbiol:hasPart>' for accession in accessions)
+    return (f'   <species id="{species_id}" name="{name}" compartment="{compartment}"><notes><p>Derived from a Reactome {kind}</p></notes>'
+            f'<annotation><rdf:RDF xmlns:rdf="x">{parts}</rdf:RDF></annotation></species>')
+
+
+def reaction(number, name, reactants, products, catalysts=(), stimulators=(), inhibitors=()):
+    def references(pairs):
+        return "".join(f'<speciesReference species="{species}" stoichiometry="{amount}" constant="true"/>' for species, amount in pairs)
+    modifiers = "".join(f'<modifierSpeciesReference species="{species}" sboTerm="{term}"/>' for term, group in
+                        (("SBO:0000013", catalysts), ("SBO:0000459", stimulators), ("SBO:0000020", inhibitors)) for species in group)
+    return (f'   <reaction id="reaction_{number}" name="{name}" reversible="false"><listOfReactants>{references(reactants)}</listOfReactants>'
+            f'<listOfProducts>{references(products)}</listOfProducts><listOfModifiers>{modifiers}</listOfModifiers></reaction>')
+
+
+CALCIUM_STEP_SBML = "\n".join([
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" level="3" version="1"><model id="calcium_steps"><listOfCompartments>',
+    '<compartment id="C" name="cytosol"/><compartment id="R" name="endoplasmic reticulum lumen"/><compartment id="G" name="Golgi lumen"/>',
+    '<compartment id="E" name="extracellular region"/><compartment id="RM" name="endoplasmic reticulum membrane"/>',
+    '<compartment id="GM" name="Golgi membrane"/><compartment id="PM" name="plasma membrane"/></listOfCompartments><listOfSpecies>',
+    simple("species_1", "Ca2+ [cytosol]", "C", "CHEBI:29108"), simple("species_2", "Ca2+ [endoplasmic reticulum lumen]", "R", "CHEBI:29108"),
+    simple("species_3", "Ca2+ [Golgi lumen]", "G", "CHEBI:29108"), simple("species_4", "H+ [cytosol]", "C", "CHEBI:15378"),
+    simple("species_5", "H+ [endoplasmic reticulum lumen]", "R", "CHEBI:15378"), simple("species_6", "ATP [cytosol]", "C", "CHEBI:30616"),
+    simple("species_7", "H2O [cytosol]", "C", "CHEBI:15377"), simple("species_8", "ADP [cytosol]", "C", "CHEBI:456216"),
+    simple("species_9", "Pi [cytosol]", "C", "CHEBI:43474"), simple("species_10", "I(1,4,5)P3 [cytosol]", "C", "CHEBI:203600"),
+    simple("species_11", "Na+ [extracellular region]", "E", "CHEBI:29101"), simple("species_12", "Na+ [cytosol]", "C", "CHEBI:29101"),
+    simple("species_13", "Cl- [extracellular region]", "E", "CHEBI:17996"), simple("species_14", "Cl- [cytosol]", "C", "CHEBI:17996"),
+    protein("species_20", "ATP2A1-3 [endoplasmic reticulum membrane]", "RM", "P16615"),
+    protein("species_21", "SRI [endoplasmic reticulum membrane]", "RM", "P30626", kind="EntityWithAccessionedSequence"),
+    protein("species_22", "ATP2C1/2:Mg2+ [Golgi membrane]", "GM", "P98194", kind="Complex"),
+    protein("species_23", "ITPR:I(1,4,5)P3 tetramer [endoplasmic reticulum membrane]", "RM", "Q14643", kind="Complex"),
+    protein("species_24", "RYR tetramer [endoplasmic reticulum membrane]", "RM", "P21817", kind="Complex"),
+    protein("species_25", "SLC6A12 [plasma membrane]", "PM", "P48065", kind="EntityWithAccessionedSequence"),
+    '   <species id="species_26" name="ligands of SLC6A12 (BGT-1) [extracellular region]" compartment="E"><notes><p>Derived from a Reactome DefinedSet</p></notes></species>',
+    '   <species id="species_27" name="ligands of SLC6A12 (BGT-1) [cytosol]" compartment="C"><notes><p>Derived from a Reactome DefinedSet</p></notes></species>',
+    '  </listOfSpecies><listOfReactions>',
+    reaction(427910, "ATP2A1-3 transport Ca2+ from cytosol to ER lumen", [("species_1", 2), ("species_5", 2)], [("species_4", 2), ("species_2", 2)],
+             catalysts=["species_20"], stimulators=["species_21"]),
+    reaction(936883, "ATP2C1/2:Mg2+ transport cytosolic Ca2+ to Golgi lumen", [("species_1", 1), ("species_7", 1), ("species_6", 1)],
+             [("species_9", 1), ("species_3", 1), ("species_8", 1)], catalysts=["species_22"]),
+    reaction(169683, "IP3R:I(1,4,5)P3 tetramer transports Ca2+ from ER lumen to cytosol", [("species_2", 1)], [("species_1", 1)],
+             catalysts=["species_23"], stimulators=["species_10"]),
+    reaction(2855020, "RYR tetramers transport Ca2+ from sarcoplasmic reticulum lumen to cytosol", [("species_2", 1)], [("species_1", 1)],
+             catalysts=["species_24"], stimulators=["species_1"]),
+    reaction(352029, "SLC6A12 (BGT-1)-mediated uptake of GABA and betaine", [("species_26", 1), ("species_13", 2), ("species_11", 3)],
+             [("species_12", 3), ("species_14", 2), ("species_27", 1)], catalysts=["species_25"]),
+    '  </listOfReactions></model></sbml>'])
+ATP, WATER, ADP, PHOSPHATE, PROTON = "MAM01371", "MAM02040", "MAM01285", "MAM02751", "MAM02039"
+CALCIUM_STEP_CHEBI = {"CHEBI:29108": CALCIUM, "CHEBI:15378": PROTON, "CHEBI:30616": ATP, "CHEBI:15377": WATER, "CHEBI:456216": ADP,
+                      "CHEBI:43474": PHOSPHATE, "CHEBI:29101": SODIUM, "CHEBI:17996": CHLORIDE}
+# Human-GEM v2.1.1's store reactions (MAR20213, SERCA into the Golgi, stays as it gives it), BGT-1's GABA transport, and
+# MAR29999, a reaction of no release that makes Ca2+[r], to show the store taking every edge left on Human-GEM's Ca2+[r]
+CALCIUM_STEP_REACTIONS = {
+    "MAR20212": ({f"{ATP}c": 1, f"{CALCIUM}c": 2, f"{WATER}c": 1}, {f"{ADP}c": 1, f"{CALCIUM}r": 2, f"{PROTON}c": 1, f"{PHOSPHATE}c": 1}, ("ATP2A2",)),
+    "MAR20213": ({f"{ATP}c": 1, f"{CALCIUM}c": 2, f"{WATER}c": 1}, {f"{ADP}c": 1, f"{CALCIUM}g": 2, f"{PROTON}c": 1, f"{PHOSPHATE}c": 1}, ("ATP2A2",)),
+    "MAR20214": ({f"{ATP}c": 1, f"{CALCIUM}c": 1, f"{WATER}c": 1}, {f"{ADP}c": 1, f"{CALCIUM}g": 1, f"{PROTON}c": 1, f"{PHOSPHATE}c": 1}, ("ATP2C1",)),
+    "MAR20215": ({f"{CALCIUM}r": 1}, {f"{CALCIUM}c": 1}, ("ITPR1", "RYR1", "TMCO1")),
+    "MAR09886": ({"MAM00970e": 1, f"{CHLORIDE}e": 2, f"{SODIUM}e": 3}, {"MAM00970c": 1, f"{CHLORIDE}c": 2, f"{SODIUM}c": 3}, ("SLC6A12",)),
+    "MAR29999": ({f"{ATP}c": 1}, {f"{CALCIUM}r": 1}, ()),
+}
+TMCO1_LEAK = CuratedReaction("MAR_TMCO1_CALCIUM_LEAK", "ER calcium leak through TMCO1", (f"{CALCIUM}r",), (neuronal_pool_id(CALCIUM, "c"),), ("TMCO1",),
+                             "test: the TMCO1 leak of decision 9.151, sheet No. 27")
+MERGED = {"MAR20212": (("RCT_427910",), "SERCA, No. 24"), "MAR20214": (("RCT_936883",), "SPCA, No. 25"),
+          "MAR20215": (("RCT_169683", "RCT_2855020", "MAR_TMCO1_CALCIUM_LEAK"), "release, Nos. 26 and 27")}
+
+
+def calcium_step_graph(reactions=CALCIUM_STEP_REACTIONS):
+    metabolites = {species for substrates, products, _ in reactions.values() for species in list(substrates) + list(products)}
+    rows = [{"node_id": species, "node_type": "metabolite", "display_name": species, "compartment": species[-1], "base_metabolite_id": species[:-1],
+             "is_currency": True, "in_metabolic_layer": True, "degree": 0} for species in sorted(metabolites)]
+    rows += [{"node_id": identifier, "node_type": "reaction", "display_name": identifier, "compartment": "c", "is_transport": True, "reversible": False,
+              "subsystem": "Transport reactions", "is_currency": False, "degree": 0} for identifier in reactions]
+    genes = sorted({gene for _, _, catalysts in reactions.values() for gene in catalysts})
+    rows += [{"node_id": f"GENE:{gene}", "node_type": "gene", "display_name": gene, "gene_symbol": gene, "in_metabolic_layer": True, "degree": 0} for gene in genes]
+    edges = []
+    for identifier, (substrates, products, catalysts) in reactions.items():
+        edges += [{"source_id": species, "target_id": identifier, "relation_type": "substrate_of", "sign": 1.0, "evidence_source": "Human-GEM",
+                   "stoichiometric_coefficient": float(amount)} for species, amount in substrates.items()]
+        edges += [{"source_id": identifier, "target_id": species, "relation_type": "product_of", "sign": 1.0, "evidence_source": "Human-GEM",
+                   "stoichiometric_coefficient": float(amount)} for species, amount in products.items()]
+        edges += [{"source_id": f"GENE:{gene}", "target_id": identifier, "relation_type": "catalyzed_by", "sign": 1.0, "evidence_source": "Human-GEM GPR",
+                   "stoichiometric_coefficient": 1.0} for gene in catalysts]
+    return pd.DataFrame(rows).reindex(columns=NODE_COLUMNS), pd.DataFrame(edges, columns=EDGE_COLUMNS + ["stoichiometric_coefficient"])
+
+
+def run_calcium_step_import(reactions=CALCIUM_STEP_REACTIONS, **overrides):
+    nodes, edges = calcium_step_graph(reactions)
+    arguments = dict(sbml_texts=[CALCIUM_STEP_SBML], nodes=nodes, edges=edges, relation_types=["substrate_of", "product_of", "catalyzed_by"],
+                     gene_of_uniprot={"P16615": "ATP2A2", "P30626": "SRI", "P98194": "ATP2C1", "Q14643": "ITPR1", "P21817": "RYR1", "P48065": "SLC6A12"},
+                     map_chebi_to_human_gem=CALCIUM_STEP_CHEBI.get, ion_bases=ION_BASES, ion_charges=ION_CHARGES, human_gem_participants={},
+                     brain_expressed_genes=set(), transmitter_bases=set(), curated_reactions=[TMCO1_LEAK], membrane_potential_build="computed_from_the_pools",
+                     human_gem_reactions_merged=MERGED, human_gem_species_on_a_store={("Ca2+", "r"): "test, No. 24"},
+                     reactome_reactions_left_out={"352029": (("MAR09886",), "test, No. 17")})
+    arguments.update(overrides)
+    return import_reactome_layer(**arguments)
+
+
+def participants_of(edges, reaction_node):
+    substrates = set(edges.source_id[(edges.target_id == reaction_node) & (edges.relation_type == "substrate_of")])
+    products = set(edges.target_id[(edges.source_id == reaction_node) & (edges.relation_type == "product_of")])
+    return substrates, products
+
+
+def test_the_merged_serca_spca_and_release_nodes_are_one_node_from_both_sources():
+    nodes, edges, _, summary = run_calcium_step_import()
+    store, cytosol = neuronal_pool_id(CALCIUM, "r"), neuronal_pool_id(CALCIUM, "c")
+    for folded in ("MAR20212", "MAR20214", "MAR20215"):
+        assert folded not in set(nodes.node_id) and not ((edges.source_id == folded) | (edges.target_id == folded)).any()
+    assert set(summary["human_gem_reactions_merged"]) == {"MAR20212", "MAR20214", "MAR20215"}
+    # SERCA (No. 24): 2 Ca2+[c] + ATP + H2O + 2 H+[r] -> 2 Ca2+[r] + ADP + Pi + 3 H+[c], the luminal side the ER store
+    assert participants_of(edges, "RCT_427910") == ({cytosol, f"{PROTON}r", f"{ATP}c", f"{WATER}c"}, {store, f"{PROTON}c", f"{ADP}c", f"{PHOSPHATE}c"})
+    added = edges[(edges.target_id == "RCT_427910") & (edges.source_id == f"{ATP}c")].evidence_source.item()
+    assert added.startswith("Human-GEM MAR20212, folded into RCT_427910")
+    shared = edges[(edges.source_id == cytosol) & (edges.target_id == "RCT_427910")].evidence_source.item()
+    assert shared.startswith("Reactome") and "also Human-GEM MAR20212, folded into this node" in shared
+    catalysis = edges[(edges.target_id == "RCT_427910") & (edges.relation_type == "catalyzed_by")].evidence_source.item()
+    assert "Human-GEM MAR20212, which names ATP2A2 for this step" in catalysis
+    assert ((edges.source_id == "RCTE_21") & (edges.target_id == "RCT_427910") & (edges.relation_type == "activates")).any(), "Reactome's regulators stay"
+    # SPCA (No. 25): gains the hydrolysis proton; its product stays the Golgi currency calcium, no Golgi pool
+    assert participants_of(edges, "RCT_936883") == ({cytosol, f"{ATP}c", f"{WATER}c"}, {f"{CALCIUM}g", f"{ADP}c", f"{PHOSPHATE}c", f"{PROTON}c"})
+    assert neuronal_pool_id(CALCIUM, "g") not in set(nodes.node_id)
+    assert "MAR20213" in set(nodes.node_id), "the Golgi pair stays as Human-GEM gives it"
+    # ER release (No. 26, option A) and TMCO1 (No. 27, T1): two release nodes and the leak, each store -> cytosolic pool
+    for node in ("RCT_169683", "RCT_2855020", "MAR_TMCO1_CALCIUM_LEAK"):
+        assert participants_of(edges, node) == ({store}, {cytosol})
+    catalysts = {node: set(edges.source_id[(edges.target_id == node) & (edges.relation_type == "catalyzed_by")]) for node in ("RCT_169683", "RCT_2855020")}
+    assert catalysts == {"RCT_169683": {"RCTE_23"}, "RCT_2855020": {"RCTE_24"}}
+    assert "names ITPR1 for this step" in edges[(edges.target_id == "RCT_169683") & (edges.relation_type == "catalyzed_by")].evidence_source.item()
+    assert "names RYR1 for this step" in edges[(edges.target_id == "RCT_2855020") & (edges.relation_type == "catalyzed_by")].evidence_source.item()
+    leak = edges[edges.target_id == "MAR_TMCO1_CALCIUM_LEAK"]
+    assert set(leak.source_id) == {store, "GENE:TMCO1"} and not (leak.relation_type == "activates").any(), "no IP3 and no calcium gating edge"
+
+
+def test_human_gem_calcium_in_the_er_is_the_store_pool():
+    nodes, edges, _, summary = run_calcium_step_import()
+    store = neuronal_pool_id(CALCIUM, "r")
+    assert f"{CALCIUM}r" not in set(nodes.node_id) and not ((edges.source_id == f"{CALCIUM}r") | (edges.target_id == f"{CALCIUM}r")).any()
+    moved = edges[(edges.source_id == "MAR29999") & (edges.target_id == store)]
+    assert moved.relation_type.tolist() == ["product_of"] and moved.stoichiometric_coefficient.tolist() == [1.0]
+    assert "on the store pool (test, No. 24)" in moved.evidence_source.item()
+    assert summary["human_gem_species_on_a_store"] == {f"{CALCIUM}r": f"onto {store}, {{'product_of': 1}}: test, No. 24"}
+    assert summary["human_gem_species_on_a_store_not_in_the_graph"] == []
+
+
+def test_reactome_bgt1_uptake_is_left_out_where_human_gem_states_it():
+    nodes, edges, _, summary = run_calcium_step_import()
+    assert "RCT_352029" not in set(nodes.node_id) and summary["reactome_reactions_left_out"][0].startswith("352029 (SLC6A12 (BGT-1)")
+    assert not {"RCTE_25", "RCTE_26", "RCTE_27"} & set(nodes.node_id), "the species only the left-out reaction names go with it"
+    assert "MAR09886" in set(nodes.node_id)
+    _, _, _, absent = run_calcium_step_import(reactome_reactions_left_out={"999": (("MAR09886",), "test")})
+    assert absent["reactome_reactions_left_out_not_in_the_exports"] == ["999"] and absent["reactome_reactions_left_out"] == []
+    with pytest.raises(ValueError, match="stated by neither source"):
+        run_calcium_step_import(reactome_reactions_left_out={"352029": (("MAR09873",), "test")})
+
+
+def test_a_graph_without_the_store_reactions_is_built_as_before():
+    """The slice lineage builds on Human-GEM v2.0.1, which has none of MAR20212 to MAR20216 and no Ca2+[r]: the tables
+    then change nothing and the summary lists them as not in the graph."""
+    v201 = {identifier: value for identifier, value in CALCIUM_STEP_REACTIONS.items() if identifier in ("MAR09886",)}
+    nodes, edges, _, summary = run_calcium_step_import(reactions=v201)
+    with_tables = (set(nodes.node_id), len(edges))
+    nodes, edges, _, without = run_calcium_step_import(reactions=v201, human_gem_reactions_merged={}, human_gem_species_on_a_store={})
+    assert with_tables == (set(nodes.node_id), len(edges))
+    assert summary["human_gem_reactions_merged_not_in_the_graph"] == ["MAR20212", "MAR20214", "MAR20215"]
+    assert summary["human_gem_species_on_a_store_not_in_the_graph"] == [f"{CALCIUM}r"]
+
+
+@pytest.mark.parametrize("merged, message", [
+    ({"MAR20212": (("RCT_169683",), "wrong target")}, "none of them is catalysed by"),
+    ({"MAR20212": (("RCT_999",), "absent target")}, "not a Reactome or curated reaction"),
+    ({"MAR20215": (("RCT_169683", "RCT_2855020"), "TMCO1 left on no node")}, r"catalysed by \['TMCO1'\]"),
+    ({"MAR20214": (("RCT_427910",), "SPCA's Golgi calcium on SERCA")}, "none of them is catalysed by|opposite sides|not a"),
+    ({"MAR20213": (("RCT_936883",), "SERCA's Golgi uptake on SPCA")}, "none of them is catalysed by"),
+])
+def test_a_merge_that_does_not_fit_its_target_is_refused(merged, message):
+    with pytest.raises(ValueError, match=message):
+        run_calcium_step_import(human_gem_reactions_merged=merged)
+
+
+def test_the_build_passes_the_ruled_merges_and_the_left_out_reaction():
+    from experiments.build_neuronal_graph_variant import (CURATED_REACTIONS, HUMAN_GEM_REACTIONS_MERGED, HUMAN_GEM_SPECIES_ON_A_STORE,
+                                                          REACTOME_REACTIONS_LEFT_OUT)
+
+    assert {reaction: targets for reaction, (targets, _) in HUMAN_GEM_REACTIONS_MERGED.items()} == {
+        "MAR20212": ("RCT_427910",), "MAR20214": ("RCT_936883",), "MAR20215": ("RCT_169683", "RCT_2855020", "MAR_TMCO1_CALCIUM_LEAK")}
+    assert "MAR20213" not in HUMAN_GEM_REACTIONS_MERGED and "MAR20216" not in HUMAN_GEM_REACTIONS_MERGED, "the Golgi pair is open (sheet Nos. 72 to 77)"
+    assert set(HUMAN_GEM_SPECIES_ON_A_STORE) == {("Ca2+", "r")}
+    assert {reaction: stated_by for reaction, (stated_by, _) in REACTOME_REACTIONS_LEFT_OUT.items()} == {"352029": ("MAR09886", "MAR09873")}
+    leak = next(curated for curated in CURATED_REACTIONS if curated.reaction_id == "MAR_TMCO1_CALCIUM_LEAK")
+    assert (leak.substrates, leak.products, leak.catalysts, leak.activators, leak.activates_reactions) == (
+        ("MAM01413r",), ("NEURON_MAM01413c",), ("TMCO1",), (), ())
+    assert "Ca(2+)-selective ion channel on giant liposomes" in leak.evidence and "biogenesis defects in hundreds" in leak.evidence

@@ -293,47 +293,77 @@ def test_the_small_molecule_layer_writes_the_relation_and_sign_of_interaction_si
 
 
 def test_the_repository_table_parses():
+    """The table as re-anchored to Human-GEM v2.1.1 on 4 December 2026 (decision 9.151 (2)): the rows v2.1.1 agrees with
+    are dropped, so it renames no species, names none and corrects no structure. The five rows left written against
+    v2.0.1 that day were adjudicated on 5 December 2026 (decision 9.151 (3)): MAM03787c's ChEBI row is dropped, MAM20076l
+    copies MAM20076c and MAR20096 moves it, and the gene rules of MAR20096 and MAR20097 are written against v2.1.1's
+    four-gene rule (their corrected value unchanged; the owner confirmed the two rows on 7 December 2026, decision
+    9.151, step (3)). MAR11311's gene rule is emptied, as v2.0.1 had it: its 13 CaV and ORAI genes are on the four
+    pores of item 37a and TRPV5 and TRPV6 stay out (decision 9.151, MAR11311's Q-A, option (i), ruled 8 December 2026).
+    MAR07634 is the 5-hydroxy-L-tryptophan and leucine exchange and MAR09886 and MAR09873 run inward only (decision
+    9.151, the rows drafted on 12 December 2026 in docs/records/2026-12/item21_9151_corrections_rows_2026-12-12.md,
+    added 13 December 2026), and methylcobalamin, MAM03322c, is restored with its reaction MAR03138 as v2.0.1 held them
+    (decision 9.151, step (3), methylcobalamin's label, ruled 7 December 2026; built 13 December 2026)."""
     corrections = read_human_gem_corrections(DEFAULT_CORRECTIONS_PATH)
-    assert corrections.species_ids == {"MAM03652c": "MAM03885c", "MAM20077m": "MAM20089m"}
-    assert corrections.species_names == {"MAM03652c": ("Hexadecenoyl Ethanolamide, C16:1-Ethanolamide (Delta 9)", "Palmitoylethanolamide"),
-                                         "MAM02766r": ("pristanic acid", "(2S)-pristanic acid")}
+    assert corrections.species_ids == {} and corrections.species_names == {}
     chebi = {row_id: corrected for row_id, column, _, corrected in corrections.values if column == "metChEBIID"}
     assert chebi == {"MAM03323c": "CHEBI:49575", "MAM03323r": "CHEBI:49575", "MAM02505c": "CHEBI:27410", "MAM02973c": "CHEBI:84634",
-                     "MAM02973m": "CHEBI:84634", "MAM02973r": "CHEBI:84634", "MAM03787c": "CHEBI:30245", "MAM03796e": "CHEBI:71466",
-                     "MAM01511c": "", "MAM01511m": "",
+                     "MAM02973m": "CHEBI:84634", "MAM02973r": "CHEBI:84634", "MAM03796e": "CHEBI:71466",
                      "MAM00373c": "CHEBI:90819", "MAM00373n": "CHEBI:90819", "MAM00373r": "CHEBI:90819", "MAM00373x": "CHEBI:90819",
                      "MAM02766c": "CHEBI:761004;CHEBI:77268", "MAM02766e": "CHEBI:761004;CHEBI:77268",
                      "MAM02766r": "CHEBI:761004;CHEBI:77268", "MAM02766x": "CHEBI:761004;CHEBI:77268"}
-    pristanate = "CC(C)CCC[C@@H](C)CCC[C@@H](C)CCC[C@H](C)C(=O)[O-]"
-    assert {row_id for row_id, column, _, corrected in corrections.values if column == "metSmiles" and corrected == pristanate} == {
-        "MAM02766c", "MAM02766e", "MAM02766r", "MAM02766x"}
+    assert {column for _, column, _, _ in corrections.values} == {"metChEBIID"}, "v2.1.1 holds every structure the table corrected"
     # Q5d: MAR20093 moves to the lysosome, on two added species; NAAA's other reactions: MAR20094 to MAR20097 move there
     # too, on four more added species and the added MAM01797l; 15(R)-HEPE: MAR02560 and MAR02571 are rewritten, and
     # their nuclear and peroxisomal copies MAR02567 and MAR02577 are left as pinned, flagged for follow-up
     assert corrections.species_added == {"MAM03885l": "MAM03885e", "MAM01797l": "MAM01797c", "MAM03550l": "MAM03550c", "MAM03977l": "MAM03977c",
-                                         "MAM20076l": "MAM20076n", "MAM20075l": "MAM20075c"}
+                                         "MAM20076l": "MAM20076c", "MAM20075l": "MAM20075c"}
     water = {"MAM02040c": "MAM02040l"}
+    # MAR20093's substrate is MAM03885c in v2.1.1, the id ruling Q5a gave it; MAR20096's is MAM20076c, which v2.0.1
+    # called MAM20076n (upstream PR #1088; re-anchored 5 December 2026)
     assert corrections.reaction_species == {
-        "MAR20093": {"MAM03652c": "MAM03885l", **water, "MAM01797c": "MAM01797l", "MAM02674c": "MAM02674l"},
+        "MAR20093": {"MAM03885c": "MAM03885l", **water, "MAM01797c": "MAM01797l", "MAM02674c": "MAM02674l"},
         "MAR20094": {"MAM03550c": "MAM03550l", **water, "MAM01797c": "MAM01797l", "MAM02344c": "MAM02344l"},
         "MAR20095": {"MAM03977c": "MAM03977l", **water, "MAM01797c": "MAM01797l", "MAM02494c": "MAM02494l"},
-        "MAR20096": {"MAM20076n": "MAM20076l", **water, "MAM02674c": "MAM02674l", "MAM02929c": "MAM02929l"},
+        "MAR20096": {"MAM20076c": "MAM20076l", **water, "MAM02674c": "MAM02674l", "MAM02929c": "MAM02929l"},
         "MAR20097": {"MAM20075c": "MAM20075l", **water, "MAM02344c": "MAM02344l", "MAM02929c": "MAM02929l"}}
-    assert "MAM20076n" not in corrections.species_ids, "the alternative rename MAM20076n -> MAM20076c was not chosen"
     assert corrections.reaction_equations == {
         "MAR02560": ("MAM00373c + MAM02040c <=> MAM00375c + 2 MAM02039c", "MAM00375c + 2 MAM02026c -> MAM00373c + MAM02027c + MAM02040c"),
-        "MAR02571": ("MAM00373r + MAM02040r <=> MAM00375r + 2 MAM02039r", "MAM00375r + 2 MAM02026r -> MAM00373r + MAM02027r + MAM02040r")}
+        "MAR02571": ("MAM00373r + MAM02040r <=> MAM00375r + 2 MAM02039r", "MAM00375r + 2 MAM02026r -> MAM00373r + MAM02027r + MAM02040r"),
+        "MAR07634": ("3 MAM01107c + 2 MAM01371c + 2 MAM02040c -> 3 MAM01107e + 2 MAM01285c + 2 MAM02039c + 2 MAM02751c",
+                     "MAM01107e + MAM02360c <=> MAM01107c + MAM02360e"),
+        "MAR09886": ("MAM00970e + 2 MAM01442e + 3 MAM02519e <=> MAM00970c + 2 MAM01442c + 3 MAM02519c",
+                     "MAM00970e + 2 MAM01442e + 3 MAM02519e -> MAM00970c + 2 MAM01442c + 3 MAM02519c"),
+        "MAR09873": ("MAM01393e + 2 MAM01442e + 3 MAM02519e <=> MAM01393c + 2 MAM01442c + 3 MAM02519c",
+                     "MAM01393e + 2 MAM01442e + 3 MAM02519e -> MAM01393c + 2 MAM01442c + 3 MAM02519c")}
     peroxidases = " or ".join(["ENSG00000116157", "ENSG00000117592", "ENSG00000164294", "ENSG00000167468", "ENSG00000176153",
                                "ENSG00000198704", "ENSG00000211445", "ENSG00000224586", "ENSG00000233276"])
-    naaa, asah1 = "ENSG00000138744", "ENSG00000104763"
+    naaa, asah1, acer2, asah2 = "ENSG00000138744", "ENSG00000104763", "ENSG00000177076", "ENSG00000188611"
+    pinned_ceramidases = f"{asah1} or {naaa} or {acer2} or {asah2}"  # v2.1.1's rule of MAR20096 and MAR20097, as its yml writes it
+    # v2.1.1's rule of MAR11311: ten CaV alpha-1 genes, ORAI1 to ORAI3, TRPV5 and TRPV6 (upstream pull requests 1033 and 1105)
+    mar11311_pinned = " or ".join(["ENSG00000006283", "ENSG00000081248", "ENSG00000100346", "ENSG00000102001", "ENSG00000127412",
+                                   "ENSG00000141837", "ENSG00000148408", "ENSG00000151067", "ENSG00000157388", "ENSG00000160991",
+                                   "ENSG00000165125", "ENSG00000175938", "ENSG00000196557", "ENSG00000198216", "ENSG00000276045"])
     mar05339_rest = ["ENSG00000068903", "ENSG00000077463", "ENSG00000096717", "ENSG00000124523", "ENSG00000124596", "ENSG00000132744",
                      "ENSG00000133315", "ENSG00000142082", "ENSG00000157045", "ENSG00000172264", "ENSG00000187531"]
     assert corrections.reaction_gene_rules == {"MAR02560": ("", peroxidases), "MAR02571": ("", peroxidases),
-                                               "MAR20096": (naaa, f"{asah1} or {naaa}"), "MAR20097": (naaa, f"{asah1} or {naaa}"),
-                                               "MAR05339": (" or ".join(sorted(mar05339_rest + [naaa])), " or ".join(mar05339_rest))}
-    # the palmitoylethanolamide transport, the one added reaction
+                                               "MAR20096": (pinned_ceramidases, f"{asah1} or {naaa}"),
+                                               "MAR20097": (pinned_ceramidases, f"{asah1} or {naaa}"),
+                                               "MAR05339": (" or ".join(sorted(mar05339_rest + [naaa])), " or ".join(mar05339_rest)),
+                                               "MAR11311": (mar11311_pinned, "")}
+    # the palmitoylethanolamide transport, added, and methionine synthase's methylation of free cob(II)alamin, restored
     assert corrections.reactions_added == {"MAR90001": {"equation": "MAM03885c <=> MAM03885l", "name": "transport of palmitoylethanolamide (cytosol to lysosome)",
-                                                        "subsystem": "Transport reactions"}}
+                                                        "subsystem": "Transport reactions"},
+                                           "MAR03138": {"equation": "MAM01599c + MAM02877c -> MAM02871c + MAM03322c", "name": "Methionine Synthase",
+                                                        "subsystem": "Vitamin B12 metabolism", "ec_code": "2.1.1.13",
+                                                        "restored_from": "Human-GEM v2.0.1"}}
+    restored = corrections.species_restored["MAM03322c"]
+    assert set(corrections.species_restored) == {"MAM03322c"}
+    assert {column: restored[column] for column in ("name", "formula", "charge", "restored_from", "metKEGGID", "metMetaNetXID", "metRetired")} == {
+        "name": "Methylcobalamin", "formula": "C63CoH91N13O14P", "charge": "-1", "restored_from": "Human-GEM v2.0.1", "metKEGGID": "C06453",
+        "metMetaNetXID": "MNXM90852", "metRetired": "C06453_c"}
+    assert set(restored) == {"name", "formula", "charge", "restored_from", "metBiGGID", "metKEGGID", "metRecon3DID", "metMetaNetXID",
+                             "metSmiles", "metInChI", "metRetired"}, "the non-empty cells of v2.0.1's row, and no ChEBI id"
     assert corrections.reaction_names == {reaction: ("15(R)-HEPE hydrolysis", "Glutathione: 15(R)-HpEPE oxidoreductase") for reaction in ("MAR02560", "MAR02571")}
     assert not {"MAR02567", "MAR02577"} & corrections.corrected_reactions()
     with open(DEFAULT_CORRECTIONS_PATH, newline="", encoding="utf-8") as handle:
@@ -633,3 +663,147 @@ def test_a_one_way_added_reaction_takes_a_zero_lower_bound_and_a_reaction_sbo_te
 def test_malformed_added_reaction_rows_are_refused(rows, message):
     with pytest.raises(ValueError, match=message):
         parse_corrections(rows)
+
+
+# The species_restored kind and the optional cells of an added reaction (13 December 2026, for methylcobalamin, decision
+# 9.151 step (3)): a species the pinned release lacks in every compartment, restored with the reaction it was restored
+# for. MAM00070c is restored with MAR60, whose other participants the fixture model holds.
+
+RESTORED_ROWS = [
+    row("species_restored", "MAM00070c", "name", "", "restored acid"),
+    row("species_restored", "MAM00070c", "formula", "", "C2H3O2"),
+    row("species_restored", "MAM00070c", "charge", "", "-1"),
+    row("species_restored", "MAM00070c", "restored_from", "", "Human-GEM v2.0.1"),
+    row("species_restored", "MAM00070c", "metChEBIID", "", "CHEBI:70"),
+    row("reaction_added", "MAR60", "equation", "", "MAM00020c + MAM00050c -> MAM00070c + MAM00080c"),
+    row("reaction_added", "MAR60", "name", "", "a restored reaction"),
+    row("reaction_added", "MAR60", "subsystem", "", "Vitamin metabolism"),
+    row("reaction_added", "MAR60", "ec_code", "", "1.1.1.1;2.7.1.-"),
+    row("reaction_added", "MAR60", "restored_from", "", "Human-GEM v2.0.1"),
+]
+
+RESTORED_METABOLITES_TSV = (
+    "mets\tmetsNoComp\tmetChEBIID\tmetHMR2ID\tmetRetired\n"
+    "MAM00020c\tMAM00020\tCHEBI:20\tm00020c\tm00020c\n"
+    "MAM00050c\tMAM00050\tCHEBI:50\t\t\n"
+    "MAM00080c\tMAM00080\tCHEBI:80\t\t\n"
+)
+
+RESTORED_ORIGIN_NOTE = "configs/human_gem_corrections.csv, restored by this project as Human-GEM v2.0.1 held it; not in the pinned release"
+
+
+def test_a_restored_species_is_appended_with_its_own_cells_and_only_beside_its_reaction(tmp_path):
+    corrections = parse_corrections(RESTORED_ROWS)
+    assert corrections.species_restored == {"MAM00070c": {"name": "restored acid", "formula": "C2H3O2", "charge": "-1",
+                                                          "restored_from": "Human-GEM v2.0.1", "metChEBIID": "CHEBI:70"}}
+    assert corrections.reactions_added["MAR60"]["ec_code"] == "1.1.1.1;2.7.1.-"
+    path = tmp_path / "metabolites.tsv"
+    path.write_text(RESTORED_METABOLITES_TSV)
+    table = read_human_gem_metabolites(path, write_corrections(tmp_path / "corrections.csv", RESTORED_ROWS), dtype=str, keep_default_na=False)
+    assert list(table.mets) == ["MAM00020c", "MAM00050c", "MAM00080c", "MAM00070c"]
+    restored = table.set_index("mets").loc["MAM00070c"]
+    assert (restored.metsNoComp, restored.metChEBIID, restored.metHMR2ID, restored.metRetired) == ("MAM00070", "CHEBI:70", "", "")
+    assert corrections_without_their_row(pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False), None, corrections) == []
+    # without the reaction's other participants the species is not restored, and both rows are reported
+    partial = pd.DataFrame({"mets": ["MAM00020c"], "metsNoComp": ["MAM00020"], "metChEBIID": ["CHEBI:20"]})
+    assert list(correct_metabolites_table(partial, corrections).mets) == ["MAM00020c"]
+    assert corrections_without_their_row(partial, None, corrections) == ["species_restored MAM00070c", "reaction_added MAR60"]
+
+
+def test_the_sbml_and_the_cobra_model_take_the_restored_species_and_reaction_alike(fixture_sbml, tmp_path):
+    from cobra.io import read_sbml_model
+
+    from mechanistic_pathway_learning.graph.node_descriptors import metabolite_charges_from_sbml, reaction_enzyme_classes
+
+    corrections = parse_corrections(RESTORED_ROWS)
+    corrected = correct_sbml_text(fixture_sbml, corrections)
+    species = re.search(r'<species [^>]*id="M_MAM00070c".*?</species>', corrected, re.DOTALL).group(0)
+    assert 'compartment="c"' in species and 'fbc:charge="-1"' in species and 'fbc:chemicalFormula="C2H3O2"' in species
+    assert f"<p>metFrom: {RESTORED_ORIGIN_NOTE}</p>" in species and 'sboTerm="SBO:0000247"' in species
+    assert metabolite_charges_from_sbml(corrected)["MAM00070"] == -1
+    reaction = re.search(r'<reaction [^>]*id="R_MAR60".*?</reaction>', corrected, re.DOTALL).group(0)
+    assert f"<p>rxnFrom: {RESTORED_ORIGIN_NOTE}</p>" in reaction and 'fbc:lowerFluxBound="cobra_0_bound"' in reaction
+    assert "identifiers.org/ec-code/1.1.1.1" in reaction and "identifiers.org/ec-code/2.7.1.-" in reaction
+    classes = reaction_enzyme_classes(corrected).loc["MAR60"]
+    assert {column for column, value in classes.items() if value == 1.0} == {"ec_class_1", "ec_class_2", "has_ec"}
+    (tmp_path / "corrected.xml").write_text(corrected)
+    from_text = read_sbml_model(str(tmp_path / "corrected.xml"))
+    from_model = correct_cobra_model(reaction_fixture_model(), corrections)
+    for model in (from_text, from_model):
+        restored = model.metabolites.get_by_id("MAM00070c")
+        assert (restored.name, restored.formula, restored.charge, restored.compartment) == ("restored acid", "C2H3O2", -1, "c")
+        assert restored.notes == {"metFrom": RESTORED_ORIGIN_NOTE} and restored.annotation == {"sbo": "SBO:0000247"}
+        added = model.reactions.get_by_id("MAR60")
+        assert added.bounds == (0.0, 1000.0) and added.gene_reaction_rule == ""
+        assert added.notes == {"rxnFrom": RESTORED_ORIGIN_NOTE, "subsystem": "Vitamin metabolism"}
+        assert added.annotation == {"sbo": "SBO:0000176", "ec-code": ["1.1.1.1", "2.7.1.-"]}
+    one_ec = parse_corrections([entry if entry["column"] != "ec_code" else row("reaction_added", "MAR60", "ec_code", "", "1.1.1.1") for entry in RESTORED_ROWS])
+    (tmp_path / "one.xml").write_text(correct_sbml_text(fixture_sbml, one_ec))
+    assert read_sbml_model(str(tmp_path / "one.xml")).reactions.MAR60.annotation["ec-code"] == correct_cobra_model(
+        reaction_fixture_model(), one_ec).reactions.MAR60.annotation["ec-code"] == "1.1.1.1"
+
+
+def test_a_restored_species_whose_metabolite_the_files_hold_raises(fixture_sbml):
+    held = parse_corrections([row("species_restored", "MAM00050l", column, "", value) for column, value in
+                              (("name", "alcohol"), ("formula", "C20H29O3"), ("charge", "-1"), ("restored_from", "Human-GEM v2.0.1"))]
+                             + added_reaction_rows("MAR60", "MAM00050c -> MAM00050l"))
+    with pytest.raises(ValueError, match="already holds MAM00050"):
+        correct_metabolites_table(pd.DataFrame({"mets": ["MAM00050c"], "metsNoComp": ["MAM00050"]}), held)
+    with pytest.raises(ValueError, match="already holds MAM00050"):
+        correct_sbml_text(fixture_sbml, held)
+    with pytest.raises(ValueError, match="already holds MAM00050"):
+        correct_cobra_model(reaction_fixture_model(), held)
+    assert "species_restored MAM00050l" in corrections_without_their_row(pd.DataFrame({"mets": ["MAM00050c"]}), fixture_sbml, held)
+
+
+@pytest.mark.parametrize("rows, message", [
+    ([row("species_restored", "MAM00070c", "name", "old name", "restored acid")], "empty pinned_value"),
+    ([row("species_restored", "MAM00070c", "mets", "", "MAM00070c")], "column"),
+    ([row("species_restored", "MAM00070c", "charge", "", "-1.5")], "whole number"),
+    ([entry for entry in RESTORED_ROWS if entry["column"] != "restored_from" or entry["kind"] != "species_restored"], r"has no \['restored_from'\] row"),
+    (RESTORED_ROWS[:5], "in no added reaction"),
+    (RESTORED_ROWS + [row("species_added", "MAM00070l", "copy_of", "", "MAM00070c")], "belong to a restored metabolite"),
+    ([entry if entry["column"] != "ec_code" else row("reaction_added", "MAR60", "ec_code", "", "1.1.1") for entry in RESTORED_ROWS], "ec_code cell"),
+    ([row("reaction_added", "MAR60", "references", "", "PMID:1")], "column one of"),
+])
+def test_malformed_restored_species_and_optional_reaction_cells_are_refused(rows, message):
+    with pytest.raises(ValueError, match=message):
+        parse_corrections(rows)
+
+
+def test_the_repository_table_restores_methylcobalamin_beside_its_reaction_only(fixture_sbml):
+    """The repository table on a model that lacks MAR03138's other participants restores nothing, so a partial model
+    or text read through the default corrections is left without MAM03322c, as without an added species whose template
+    is absent."""
+    corrections = read_human_gem_corrections(DEFAULT_CORRECTIONS_PATH)
+    assert "MAM03322c" not in correct_cobra_model(reaction_fixture_model(), corrections).metabolites
+    assert "MAM03322" not in correct_sbml_text(fixture_sbml, corrections)
+
+
+def test_mar11311_takes_no_gene_in_a_graph_built_through_the_repository_table(tmp_path):
+    """MAR11311's gene rule as v2.1.1 writes it (ten CaV alpha-1 genes, ORAI1 to ORAI3, TRPV5 and TRPV6) is emptied by
+    the repository table's row (decision 9.151, MAR11311's Q-A, option (i), ruled 8 December 2026), so the reaction
+    built from the corrected model has its two calcium participants and no catalyzed_by edge."""
+    cobra = pytest.importorskip("cobra")
+    from cobra.io import write_sbml_model
+
+    from mechanistic_pathway_learning.graph.build_physiology_graph import build_metabolic_layer
+
+    corrections = read_human_gem_corrections(DEFAULT_CORRECTIONS_PATH)
+    pinned_rule, corrected_rule = corrections.reaction_gene_rules["MAR11311"]
+    assert corrected_rule == "" and len(pinned_rule.split(" or ")) == 15
+    model = cobra.Model("calcium")
+    outside, inside = (cobra.Metabolite(f"MAM01413{letter}", name="Ca2+", formula="Ca", charge=2, compartment=letter) for letter in "ec")
+    entry = cobra.Reaction("MAR11311", name="calcium entry", lower_bound=-1000.0, upper_bound=1000.0)
+    entry.add_metabolites({outside: -1, inside: 1})
+    entry.gene_reaction_rule = pinned_rule
+    model.add_reactions([entry])
+    write_sbml_model(model, str(tmp_path / "pinned.xml"))
+    corrected = read_human_gem_cobra_model(tmp_path / "pinned.xml", DEFAULT_CORRECTIONS_PATH)
+    assert corrected.reactions.MAR11311.gene_reaction_rule == ""
+    nodes, edges = build_metabolic_layer(corrected, {})
+    assert not ((edges.relation_type == "catalyzed_by") & (edges.target_id == "MAR11311")).any()
+    touching = edges[(edges.source_id == "MAR11311") | (edges.target_id == "MAR11311")]
+    assert set(touching.source_id) | set(touching.target_id) == {"MAM01413e", "MAM01413c", "MAR11311"} and len(touching) == 2
+    unpinned = read_human_gem_cobra_model(tmp_path / "pinned.xml", None)
+    assert len(unpinned.reactions.MAR11311.genes) == 15, "the pinned rule, read without the corrections, keeps the fifteen genes"

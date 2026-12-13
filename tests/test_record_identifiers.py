@@ -21,7 +21,7 @@ def test_a_pubmed_id_loses_its_leading_zeros_and_a_pmc_id_gains_its_prefix():
 
 
 def test_human_gems_two_prefix_spellings_and_its_empty_tokens_are_both_handled():
-    """Release 2.0.1 writes nine tokens as "PubMed:" rather than "PMID:", and some tokens carry no number."""
+    """Releases 2.0.1 and 2.1.1 write nine tokens as "PubMed:" rather than "PMID:", and some tokens carry no number."""
     parsed = parse_record_identifiers("PMID:16919238;PMID:;PubMed:10215651")
     assert parsed == [RecordIdentifier(PUBMED_ID_KIND, "16919238"), RecordIdentifier(PUBMED_ID_KIND, "10215651")]
 

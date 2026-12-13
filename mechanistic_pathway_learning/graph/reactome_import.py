@@ -28,10 +28,13 @@ the electrical layer:
     separate nodes NEURON_<base><compartment> (cytosolic Na+, K+, chloride and Ca2+; extracellular K+). Reactome ion
     species in those compartments map to the pools; a Human-GEM reaction that moves the ion across the plasma membrane
     reaches the pool through changes_ion_pool (+1 into the pool, -1 out of it, in the written direction except for a
-    pore under pores_and_clamped_pools, as above). Reactome's chloride is a second entity
-    (ion_pool_aliases), kept apart from Human-GEM's as decision 9.4 ruled, and a Reactome reaction that moves it across
-    the plasma membrane reaches the chloride pool through the same changes_ion_pool edge (decision 9.75): before that
-    the GABA-A and glycine receptor reactions told the potential and never loaded the pool.
+    pore under pores_and_clamped_pools, as above). A Reactome ion entity that maps to no pool's base can share a pool
+    through ion_pool_aliases, and a Reactome reaction that moves it across the plasma membrane then reaches that pool
+    through the same changes_ion_pool edge (decision 9.75). Reactome's chloride was such an entity on Human-GEM v2.0.1
+    (MAM02144, kept apart from Human-GEM's chloride as decision 9.4 ruled; before 9.75 the GABA-A and glycine receptor
+    reactions told the potential and never loaded the pool). Since 5 December 2026 it maps to Human-GEM's chloride,
+    MAM01442, and its species are the chloride pools themselves (decision 9.151 (3), option A), so the build passes no
+    alias.
   - Calcium stores (decision 9.75). The organelle sides of the intracellular calcium channels are pools of the same
     kind (ORGANELLE_CALCIUM_STORES): the endoplasmic and sarcoplasmic reticulum lumen, the mitochondrial matrix, the
     intermembrane space and the endolysosome. Before this each was a currency node, so the ryanodine and IP3 receptors,
@@ -205,7 +208,17 @@ POOLS_ADDED_BY_THE_COMPUTED_BUILD = {("Na+", "e"): 1.0, ("Cl-", "e"): -1.0}
 # The organelle calcium stores (decision 9.75): pools with no driving force on VM_c, built under every membrane
 # potential build. Reactome's luminal calcium species map to them as the cytosolic species map to the cytosolic pool,
 # so the intracellular channels consume and fill a store that propagates instead of a currency sink. The Golgi is left
-# out: the graph holds its uptake pump (ATP2C1/2) and no release from it, so a Golgi pool would be a sink with one edge.
+# out: when 9.75 was ruled, on Human-GEM v2.0.1, the graph held its uptake pump (ATP2C1/2, Reactome's) and no release
+# from it, so a Golgi pool would have been a sink with one edge. Human-GEM v2.1.1 (pinned 4 December 2026) adds store
+# reactions of its own, MAR20212 to MAR20216. Since 13 December 2026 (decision 9.151, sheet Nos. 24 to 27, ruled 8
+# December 2026) the three that state a step Reactome states are folded into Reactome's node for it
+# (human_gem_reactions_merged; the table is HUMAN_GEM_REACTIONS_MERGED in experiments/build_neuronal_graph_variant.py):
+# SERCA's MAR20212 into RCT_427910, SPCA's MAR20214 into RCT_936883, and ER release MAR20215 into RCT_169683 (the IP3
+# receptors), RCT_2855020 (the ryanodine receptors) and the curated TMCO1 leak; and Human-GEM's own Ca2+[r] goes to
+# the ER store pool (human_gem_species_on_a_store). The Golgi pair, SERCA's MAR20213 into Ca2+[g] and the IP3- and
+# ryanodine-receptor release MAR20216 out of it, stays in the metabolic layer as v2.1.1 gives it, on Human-GEM's Golgi
+# calcium, which is currency by name, while the owner's questions on it are open (sheet Nos. 72 to 77); so the Golgi has
+# no store pool here, and SPCA's product stays that currency node (sheet No. 25, option (a)).
 ORGANELLE_CALCIUM_STORES = {("Ca2+", "r"): 0.0, ("Ca2+", "m"): 0.0, ("Ca2+", "i"): 0.0, ("Ca2+", "l"): 0.0}
 # The store sensors (decision 9.75): (ion, compartment) of the store -> the genes whose product the store's content
 # inhibits, so that depletion activates them. STIM1 and STIM2 sense the ER store: "Depletion of Ca(2+) from the ER
@@ -593,7 +606,10 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                           pore_genes_by_ion: dict[str, set[str]] | None = None,
                           reaction_splits: tuple[ReactionSplit, ...] = (),
                           pore_test_carriers: dict[str, str] = (),
-                          reaction_catalysts_removed: dict[tuple[str, str], str] = ()) -> tuple[pd.DataFrame, pd.DataFrame, list[str], dict]:
+                          reaction_catalysts_removed: dict[tuple[str, str], str] = (),
+                          human_gem_reactions_merged: dict[str, tuple[tuple[str, ...], str]] = (),
+                          human_gem_species_on_a_store: dict[tuple[str, str], str] = (),
+                          reactome_reactions_left_out: dict[str, tuple[tuple[str, ...], str]] = ()) -> tuple[pd.DataFrame, pd.DataFrame, list[str], dict]:
     """The graph with the Reactome entities and reactions, the curated reactions, the neuronal ion pools, the calcium
     stores, the membrane potential node and their edges.
 
@@ -620,10 +636,12 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
 
     The three tables of decision 9.75, each {key: why}, and each raising on a key the graph does not hold so that a
     table cannot drift from its source silently. ion_pool_aliases: {base id: base id of the pool it shares}, for an ion
-    entity of Reactome's with no pool of its own (its chloride), whose Reactome reactions then reach the pool through
-    changes_ion_pool as Human-GEM's do. catalysis_removed: {(gene, Human-GEM reaction id): why}, a gene association
-    Human-GEM states for a membrane the protein does not sit on (SERCA on a plasma-membrane calcium efflux), removed
-    before the electrical pass so the reaction's current is not the gene's. entity_members_removed: {(gene, Reactome
+    entity of Reactome's with no pool of its own (its chloride on Human-GEM v2.0.1; the build passes none since 5
+    December 2026), whose Reactome reactions then reach the pool through changes_ion_pool as Human-GEM's do.
+    catalysis_removed: {(gene, Human-GEM reaction id): why}, a gene association Human-GEM states for a membrane the
+    protein does not sit on (NCLX, the mitochondrial Na+/Ca2+ exchanger, on a plasma-membrane efflux; on Human-GEM
+    v2.0.1 also SERCA and SPCA on a plasma-membrane calcium efflux), removed before the electrical pass so the
+    reaction's current is not the gene's. entity_members_removed: {(gene, Reactome
     entity node id): why}, a member Reactome gives a set whose reaction the protein does not carry at that membrane
     (the lysosomal mucolipins in the plasma-membrane TRP set), or, since 27 November 2026, a member amendment item 37a
     takes out of a pore (the muscle-type nicotinic subunits, the scaffold TRPC4AP, TRPV5 and TRPV6), which keeps the
@@ -642,7 +660,25 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     reaction loses under 37a (v) where the repository names the reaction and not its catalyst entity; each row is
     resolved at import to the reaction's catalyst entity that holds the gene and applied as an entity_members_removed
     row, and refused when that entity takes part in any other reaction, because removing the member there would reach
-    those reactions too, and a binding reaction that forms the entity would keep the gene on the route into it."""
+    those reactions too, and a binding reaction that forms the entity would keep the gene on the route into it.
+
+    The tables of decision 9.151 (sheet Nos. 17 and 24 to 27, ruled 8 December 2026; built 13 December 2026), read under
+    every build, each skipping a reaction or species the graph or the exports do not hold and listing it in the summary,
+    so that a graph built on Human-GEM v2.0.1, which has none of them, is made as before.
+    human_gem_reactions_merged: {Human-GEM reaction id: (target reaction node ids, why)}, a step Human-GEM and Reactome
+    (or the curated set) both state, made one node from the two sources: the Human-GEM reaction is folded into its
+    targets and deleted with its edges. Its catalysts must all be catalysts of a target; each participant on a neuronal
+    pool or store must be the target's on the same side; each other participant (ATP, water, ADP, phosphate, a proton)
+    is added to every target that lacks it, with an edge naming the reaction folded in; and the target's own edges for
+    the shared participants and its catalysis edges have the Human-GEM reaction added to their evidence, so the node
+    cites both sources. A target must be a Reactome or curated reaction of this import; anything else raises.
+    human_gem_species_on_a_store: {(ion name, store letter of ORGANELLE_CALCIUM_STORES): why}, a Human-GEM species
+    whose base and compartment are a store's (Human-GEM v2.1.1's Ca2+[r]): its node is deleted and every edge it still
+    carries, once the merges above have run, moves onto the store pool.
+    reactome_reactions_left_out: {Reactome reaction id: (Human-GEM reaction ids that state the step, why)}, a Reactome
+    reaction left out because Human-GEM states the step: it is dropped from the parsed exports with the species no kept
+    reaction names, and each Human-GEM reaction named must be a reaction node of the graph, so the step is not left
+    stated by neither source."""
     if membrane_potential_build not in MEMBRANE_POTENTIAL_BUILDS:
         raise ValueError(f"membrane_potential_build must be one of {MEMBRANE_POTENTIAL_BUILDS}, not {membrane_potential_build!r}")
     if membrane_potential_build == "pores_and_clamped_pools" and not pore_genes_by_ion:
@@ -684,6 +720,26 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
         file_species, file_reactions = parse_reactome_sbml(text)
         species.update(file_species)
         reactions.update({reaction.reaction_id: reaction for reaction in file_reactions})
+    # Decision 9.151, sheet No. 17: a Reactome reaction whose step a Human-GEM reaction states is left out, with the
+    # species only it names, so the step is stated once
+    reaction_node_ids = set(nodes.node_id[nodes.node_type == "reaction"])
+    reactions_left_out, reactions_left_out_not_in_the_exports, dropped = [], [], []
+    for reaction_id, (stated_by, why) in sorted(dict(reactome_reactions_left_out).items()):
+        if reaction_id not in reactions:
+            reactions_left_out_not_in_the_exports.append(reaction_id)
+            continue
+        if missing := sorted(set(stated_by) - reaction_node_ids):
+            raise ValueError(f"Reactome reaction {reaction_id} is left out because {sorted(stated_by)} state its step, and the graph "
+                             f"holds no reaction node {missing}; leaving it out would leave the step stated by neither source")
+        dropped.append(reactions.pop(reaction_id))
+        reactions_left_out.append(f"{reaction_id} ({dropped[-1].name}), stated by {', '.join(stated_by)}: {why}")
+    if dropped:
+        def named_by(reaction: ReactomeReaction) -> set[str]:
+            return ({species_id for species_id, _ in reaction.reactants + reaction.products}
+                    | set(reaction.catalysts) | set(reaction.stimulators) | set(reaction.inhibitors))
+        still_named = set().union(*(named_by(reaction) for reaction in reactions.values()))
+        for species_id in sorted(set().union(*(named_by(reaction) for reaction in dropped)) - still_named):
+            species.pop(species_id, None)
     catalysts_removed_from_reactions = resolve_reaction_catalysts_removed(reaction_catalysts_removed, species, reactions, gene_of_uniprot)
     for row, why in catalysts_removed_from_reactions.items():
         if row in entity_members_removed:
@@ -956,6 +1012,92 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                 removed_edges.add((f"GENE:{gene}", reaction_node, "catalyzed_by"))
                 shortcut_catalysis_removed.append(f"{gene} -> {reaction_node} ({name_of_node.get(reaction_node)})")
             catalysts_of[reaction_node] = genes - set(vesicular_transporter_genes)
+    # Decision 9.151, sheet Nos. 24 to 27 (the owner, 8 December 2026: "I don't mean have two nodes in the graph. I meant
+    # have one node based on the two sources obviously.", read as one merged reaction node per shared step, sheet No.
+    # 78): each Human-GEM reaction of human_gem_reactions_merged is folded into its targets (the docstring says how) and
+    # deleted, before the splits below, which refuse a reaction deleted here.
+    human_gem_participants = dict(human_gem_participants)
+    edge_index_of_new: dict[tuple[str, str, str], int] = {}
+    for index, edge in enumerate(new_edges):
+        edge_index_of_new.setdefault((edge["source_id"], edge["target_id"], edge["relation_type"]), index)
+
+    def cite_on_edge(key: tuple[str, str, str], citation: str) -> None:
+        index = edge_index_of_new.get(key)
+        if index is not None and citation not in new_edges[index]["evidence_source"]:
+            new_edges[index]["evidence_source"] = f"{new_edges[index]['evidence_source']}; {citation}"
+
+    human_gem_reactions_merged = dict(human_gem_reactions_merged)
+    merged_into, merged_not_in_the_graph, merged_participants_added = {}, [], []
+    for reaction_id, (targets, why) in sorted(human_gem_reactions_merged.items()):
+        if reaction_id not in existing:
+            merged_not_in_the_graph.append(reaction_id)
+            continue
+        if reaction_id not in reaction_node_ids or reaction_id in deleted_nodes:
+            raise ValueError(f"human_gem_reactions_merged names {reaction_id}, which is not a reaction node the import keeps")
+        for target in targets:
+            if target not in reaction_records or target in existing or target in deleted_nodes:
+                raise ValueError(f"{reaction_id} is folded into {target}, which is not a Reactome or curated reaction of this import")
+        genes = catalysts_of.get(reaction_id, set())
+        if unplaced := sorted(genes - set().union(*(reaction_records[target][1] for target in targets))):
+            raise ValueError(f"{reaction_id} is folded into {list(targets)}, and none of them is catalysed by {unplaced}")
+        citation = f"also Human-GEM {reaction_id}, folded into this node ({why})"
+        incident = [row for row in edges[(edges.source_id == reaction_id) | (edges.target_id == reaction_id)].to_dict("records")
+                    if (row["source_id"], row["target_id"], row["relation_type"]) not in removed_edges]
+        for row in incident:
+            relation = row["relation_type"]
+            if relation == "catalyzed_by" and str(row["source_id"]).startswith("GENE:"):
+                continue  # placed above; each target's own catalysis is cited below
+            if not ((relation == "substrate_of" and row["target_id"] == reaction_id) or (relation == "product_of" and row["source_id"] == reaction_id)):
+                raise ValueError(f"{reaction_id} carries a {relation} edge ({row['source_id']} -> {row['target_id']}), which a merge cannot place")
+            node = row["source_id"] if relation == "substrate_of" else row["target_id"]
+            base, letter = base_of_node.get(node), letter_of_node.get(node)
+            pool = neuronal_pool_id(base, letter) if (base, letter) in pools else None
+            for target in targets:
+                substrates, products = reaction_records[target][2], reaction_records[target][3]
+                same_side, other_side = (substrates, products) if relation == "substrate_of" else (products, substrates)
+                held = pool if pool is not None else node
+                if held in other_side:
+                    raise ValueError(f"{reaction_id} and {target} hold {held} on opposite sides")
+                key = (held, target, relation) if relation == "substrate_of" else (target, held, relation)
+                if held in same_side:
+                    cite_on_edge(key, citation)
+                elif pool is not None:
+                    raise ValueError(f"{reaction_id} moves {node}, whose pool {pool} is not a {'substrate' if relation == 'substrate_of' else 'product'} "
+                                     f"of {target}; a merge cannot place it")
+                else:
+                    if add_edge(*key[:2], relation, 1.0, f"Human-GEM {reaction_id}, folded into {target} ({why})"):
+                        same_side.append(node)
+                        edge_index_of_new.setdefault(key, len(new_edges) - 1)
+                        merged_participants_added.append(f"{node} {'->' if relation == 'substrate_of' else '<-'} {target} (from {reaction_id})")
+        for target in targets:
+            named = sorted(genes & reaction_records[target][1])
+            for key in [key for key in edge_index_of_new if key[1] == target and key[2] in ("catalyzed_by",)]:
+                cite_on_edge(key, f"also Human-GEM {reaction_id}, which names {', '.join(named) or 'none of its genes'} for this step ({why})")
+        deleted_nodes.add(reaction_id)
+        human_gem_participants.pop(reaction_id, None)
+        merged_into[reaction_id] = f"folded into {', '.join(targets)}: {why}"
+    # Decision 9.151, sheet No. 24 and the record's finding F3: a Human-GEM species on a store's compartment (Ca2+[r],
+    # which Human-GEM v2.1.1 adds) is the store pool, so its node goes and its remaining edges move onto the pool
+    store_species_moved, store_species_not_in_the_graph = {}, []
+    for (name, letter), why in sorted(dict(human_gem_species_on_a_store).items()):
+        if (name, letter) not in ORGANELLE_CALCIUM_STORES or name not in ion_bases:
+            raise ValueError(f"human_gem_species_on_a_store names {name}[{letter}], which is not a store of ORGANELLE_CALCIUM_STORES")
+        node, pool = f"{ion_bases[name]}{letter}", neuronal_pool_id(ion_bases[name], letter)
+        if node not in existing:
+            store_species_not_in_the_graph.append(node)
+            continue
+        moved_relations: dict[str, int] = defaultdict(int)
+        for row in edges[(edges.source_id == node) | (edges.target_id == node)].to_dict("records"):
+            key = (row["source_id"], row["target_id"], row["relation_type"])
+            if key in removed_edges or row["source_id"] in deleted_nodes or row["target_id"] in deleted_nodes:
+                continue
+            removed_edges.add(key)
+            moved = add_edge(pool if row["source_id"] == node else row["source_id"], pool if row["target_id"] == node else row["target_id"],
+                             row["relation_type"], row["sign"], f"{row['evidence_source']}; Human-GEM's {name}[{letter}] on the store pool ({why})",
+                             1.0 if pd.isna(row.get("weight", 1.0)) else row.get("weight", 1.0), carried=row)
+            moved_relations[row["relation_type"]] += moved
+        deleted_nodes.add(node)
+        store_species_moved[node] = f"onto {pool}, {dict(sorted(moved_relations.items())) or 'no edge left to move'}: {why}"
     # Amendment item 37a (ii) and (v), for a reaction of the base graph (Human-GEM's): each population node takes a
     # copy of every edge of the reaction except the catalysis of the genes that do not assemble it and, for a node
     # that keeps some ions only, the participants it does not carry. A population whose node_id is the reaction's own
@@ -976,7 +1118,6 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
     # The node's other columns are the reaction's (a new node copies them, its node_id and display_name aside, and the
     # degree of every node is counted again at the end). The rule (where the reaction has one) and the expression are
     # written over the node table at the end, for a population that keeps the reaction as for a new node.
-    human_gem_participants = dict(human_gem_participants)
     base_nodes = nodes.set_index("node_id", drop=False)
     split_node_values: dict[str, dict] = {}
     rule_tokens_of_gene = ({gene: {gene, ensembl} for gene, ensembl in zip(nodes.node_id, nodes.ensembl_gene_id) if isinstance(ensembl, str)}
@@ -1223,14 +1364,16 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                 classes_beside_unclassed_pore_catalysts.append(
                     f"{reaction_node} ({name_of_node.get(reaction_node)}): {pore_class} "
                     f"({', '.join(sorted(assembled[pore_class]))}) beside {', '.join(unclassed)}")
-            # The ion's alias is resolved BEFORE its name is looked up. Reactome's chloride entity has no pool of its
-            # own and shares Human-GEM's (ion_pool_aliases, decision 9.75), so ion_names renders it "Cl- (Reactome)",
-            # which is not in IONS_WITH_A_CONDUCTANCE_TERM. An earlier version of this test looked the name up first
-            # and so gave no conductance edge to any Reactome chloride pore: the dry run of 12 November 2026 found
-            # nine of them excluded, among them GABA_A (RCT_975340, RCT_975449), the glycine receptor (RCT_975389),
-            # CLCN1/2/KA/KB, the anoctamins, the tweetys and the bestrophins - the very pores decision 9.112 was
-            # opened on. Resolving over the whole set, rather than only a single entry, also keeps a reaction that
-            # moves both spellings of one ion from being read as moving two ions.
+            # The ion's alias is resolved BEFORE its name is looked up. An ion entity with no pool of its own that
+            # shares another's (ion_pool_aliases, decision 9.75) has a name of its own in ion_names, which is not in
+            # IONS_WITH_A_CONDUCTANCE_TERM. That was Reactome's chloride on Human-GEM v2.0.1 (MAM02144, "Cl-
+            # (Reactome)"), and an earlier version of this test looked the name up first and so gave no conductance
+            # edge to any Reactome chloride pore: the dry run of 12 November 2026 found nine of them excluded, among
+            # them GABA_A (RCT_975340, RCT_975449), the glycine receptor (RCT_975389), CLCN1/2/KA/KB, the anoctamins,
+            # the tweetys and the bestrophins - the very pores decision 9.112 was opened on. Since 5 December 2026
+            # Reactome's chloride is MAM01442 itself, "Cl-" (decision 9.151 (3), option A), and the build passes no
+            # alias. Resolving over the whole set, rather than only a single entry, also keeps a reaction that moves
+            # both spellings of one ion from being read as moving two ions.
             moved_ions = {ion_names[ion_pool_aliases.get(base, base)] for base in moved}
             single_ion = next(iter(moved_ions)) if len(moved_ions) == 1 else None
             if single_ion is not None and single_ion not in IONS_WITH_A_CONDUCTANCE_TERM:
@@ -1276,12 +1419,12 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                                           f"moves {sorted(ion_names[base] for base in moved)}")
         # The changes_ion_pool edges. Reactome and curated reactions reach the pools through their own substrate and
         # product edges, since their ion species are the pool nodes, so they need none. Two kinds of reaction do:
-        # Human-GEM's, whose ions are currency nodes, and those that move the Reactome ion entity that has no pool of
-        # its own and shares another's (its chloride, decision 9.75), whose substrate and product edges land on the
-        # entity's own nodes and not on the pool. Each edge is +1 into the side the ion arrives on and -1 out of the
-        # side it leaves. The direction is the written one, except for a pore under pores_and_clamped_pools, whose ion
-        # takes the direction pore_ion_flux_sign gives (construction (c) of decision 9.112, above), as its substrate
-        # and product edges were turned to.
+        # Human-GEM's, whose ions are currency nodes, and those that move a Reactome ion entity that has no pool of its
+        # own and shares another's (ion_pool_aliases, decision 9.75; Reactome's chloride on Human-GEM v2.0.1, none since
+        # 5 December 2026), whose substrate and product edges land on the entity's own nodes and not on the pool. Each
+        # edge is +1 into the side the ion arrives on and -1 out of the side it leaves. The direction is the written
+        # one, except for a pore under pores_and_clamped_pools, whose ion takes the direction pore_ion_flux_sign gives
+        # (construction (c) of decision 9.112, above), as its substrate and product edges were turned to.
         for base, amount in moved.items():
             inward = flux_inward_sign.get(base, 1.0 if amount > 0 else -1.0)
             for letter, direction in (("c", 1.0), ("e", -1.0)):
@@ -1393,6 +1536,12 @@ def import_reactome_layer(sbml_texts: list[str], nodes: pd.DataFrame, edges: pd.
                "membrane_potential_edges": dict(membrane_edges), "ion_pool_edges_from_human_gem": pool_edges, "voltage_gating_edges": dict(gating_edges),
                "release_reactions": release_reactions, "vesicular_shortcut_reactions_deleted": shortcuts_deleted,
                "human_gem_reactions_replaced_by_curated_ones": {reaction: why for reaction, why in dict(replaced_human_gem_reactions).items() if reaction in deleted_nodes},
+               # decision 9.151, sheet Nos. 17 and 24 to 27 (built 13 December 2026); a name the graph or the exports
+               # do not hold is listed under its "not in" key and changes nothing
+               "human_gem_reactions_merged": merged_into, "human_gem_reactions_merged_not_in_the_graph": merged_not_in_the_graph,
+               "participants_added_by_the_merges": sorted(merged_participants_added),
+               "human_gem_species_on_a_store": store_species_moved, "human_gem_species_on_a_store_not_in_the_graph": store_species_not_in_the_graph,
+               "reactome_reactions_left_out": reactions_left_out, "reactome_reactions_left_out_not_in_the_exports": reactions_left_out_not_in_the_exports,
                "vesicular_shortcut_catalysis_removed": shortcut_catalysis_removed,
                "calcium_store_pools": sorted(neuronal_pool_id(base, letter) for base, letter in store_pools),
                "store_sensor_edges": sensor_edges,
