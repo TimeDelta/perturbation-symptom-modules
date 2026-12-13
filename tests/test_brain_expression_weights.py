@@ -545,6 +545,29 @@ def test_hpa_type_reads_refuses_a_type_that_is_not_one_clusters_counts():
         siletti_cluster_classes.hpa_type_reads(one_type_table(values), "cerebellar purkinje cells")
 
 
+def test_hpa_type_reads_refuses_a_value_more_than_one_published_unit_from_whole_reads():
+    """Decision 9.175: rounding to 0.1 nCPM puts a value at most 0.05 nCPM off, so a value of one cluster's counts moved
+    0.2 nCPM is refused, and one moved 0.04 nCPM, within the rounding, is kept."""
+    one_read_step = 2.386
+    exact_values = [count * one_read_step for count in ONE_CLUSTER_READS]
+    kept_values = [round(value, 1) for value in exact_values]
+    kept_values[5] = round(exact_values[5] + 0.04, 2)
+    reads, _, _ = siletti_cluster_classes.hpa_type_reads(one_type_table(kept_values), "cerebellar purkinje cells")
+    assert reads.tolist() == ONE_CLUSTER_READS
+    moved_values = [round(value, 1) for value in exact_values]
+    moved_values[5] = round(exact_values[5] + 0.2, 1)
+    with pytest.raises(ValueError, match="more than 0.1 nCPM"):
+        siletti_cluster_classes.hpa_type_reads(one_type_table(moved_values), "cerebellar purkinje cells")
+
+
+def test_hpa_type_reads_refuses_a_step_the_check_cannot_test():
+    """With a step of 0.2 nCPM or less no value can lie more than 0.1 nCPM from a whole number of reads, so the check
+    would pass anything; such a type is refused."""
+    values = [round(count * 0.15, 1) if count else 0.0 for count in ONE_CLUSTER_READS]
+    with pytest.raises(ValueError, match="cannot tell one cluster's counts"):
+        siletti_cluster_classes.hpa_type_reads(one_type_table(values), "cerebellar purkinje cells")
+
+
 def test_the_per_type_reader_takes_the_type_column_of_either_release(tmp_path: Path):
     """Version 26.0's file names the type column "Cell type", the earlier file "Cluster type"; the build reads it as
     "Cluster type", and a table with both or neither is refused."""

@@ -145,6 +145,9 @@ PURKINJE_ATLAS_CLUSTER = 314
 PURKINJE_HPA_NUCLEI = 11  # HPA's cerebellum cluster c-16 (the 3 December record, source C)
 PURKINJE_ATLAS_DONOR_NUCLEI = (9, 29, 4)  # cluster 314's nuclei per donor, the authors' cluster_annotation.xlsx (the 4 December record)
 HPA_TYPE_READS_FIRST_RANGE = 5.0  # hpa_type_reads fits the step alone over the genes of fewer than this many reads first
+# HPA publishes nCPM to one decimal place, so a value of one cluster's counts lies within 0.05 nCPM of a whole number of
+# reads after the shift; hpa_type_reads refuses one more than this, one publication unit, away (decision 9.175).
+HPA_PUBLISHED_UNIT_NCPM = 0.1
 # Every class with an atlas part, which the scale reference of the class-mean route leaves out (module docstring).
 ATLAS_SCALED_CLASSES = ATLAS_CLASSES + (PURKINJE_CLASS,)
 SCALING_STATUS = {
@@ -509,7 +512,8 @@ def add_atlas_subcluster_classes(cell_class_table: pd.DataFrame, h5ad_path: Path
     return joined, summary
 
 
-def hpa_type_reads(cluster_table: pd.DataFrame, cluster_type: str, refusal_distance: float = 0.25) -> tuple[pd.Series, float, float]:
+def hpa_type_reads(cluster_table: pd.DataFrame, cluster_type: str,
+                   refusal_ncpm: float = HPA_PUBLISHED_UNIT_NCPM) -> tuple[pd.Series, float, float]:
     """(Ensembl-indexed read count per gene, the nCPM of one read, the shift in nCPM the published values carry) of a
     cluster type of HPA's table that is one cluster.
 
@@ -521,10 +525,15 @@ def hpa_type_reads(cluster_table: pd.DataFrame, cluster_type: str, refusal_dista
     is published as 2.3 where the earlier file had 2.4. So the fit has two parameters. The step alone is first fitted by
     least squares over the genes of fewer than five reads, starting from the smallest published value, where a start up
     to 0.1 nCPM off still gives the right counts; then the step and the shift together over growing ranges up to every
-    gene. A value farther than refusal_distance of a step from a whole number of reads, once the shift is taken off, is
-    refused, naming the gene, since the type is then not one cluster's counts as published. Measured 13 December 2026:
-    on the earlier file the fit gives a step of 2.385997 nCPM and a shift of 0.0017, on 26.0's a step of 2.385999 and a
-    shift of -0.0533, and on both the same reads gene for gene (565,070 in all), the largest distance 0.022 of a step.
+    gene. A value farther than refusal_ncpm from a whole number of reads, once the shift is taken off, is refused, naming
+    the gene, since the type is then not one cluster's counts as published. The default is one publication unit, 0.1
+    nCPM: rounding to one decimal place puts a value at most 0.05 nCPM off, and the rest is margin for the fit (decision
+    9.175, the owner's ruling of 13 December 2026; until then the bound was a quarter of a step, chosen on 4 December
+    2026 in commit aa79d83f with no recorded reason). That test can refuse only when half a step exceeds refusal_ncpm,
+    so a step of twice refusal_ncpm or less is itself refused: no value could then fall outside the bound. Measured 13
+    December 2026: on the earlier file the fit gives a step of 2.385997 nCPM and a shift of 0.0017, on 26.0's a step of
+    2.385999 and a shift of -0.0533, and on both the same reads gene for gene (565,070 in all), the largest distance
+    0.022 of a step, 0.052 nCPM.
     Until 13 December 2026 the fit took the step alone, from 20 reads up, which recovers the earlier file's reads but
     on 26.0's file locked onto a step of 2.3089 from the start of 2.3 and refused the type (ENSG00000153250 at 0.50 of
     a step). The 4 December 2026 record (hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md, section 5, point 3)
@@ -550,12 +559,16 @@ def hpa_type_reads(cluster_table: pd.DataFrame, cluster_type: str, refusal_dista
         design = np.column_stack([reads, np.ones_like(reads)])
         (step, shift), *_ = np.linalg.lstsq(design, fitted, rcond=None)
         step, shift = float(step), float(shift)
+    if step <= 2 * refusal_ncpm:
+        raise ValueError(f"{cluster_type!r}: a step of {step:.4f} nCPM is no more than twice the bound of {refusal_ncpm} nCPM, so "
+                         "no published value could fall outside it and the check cannot tell one cluster's counts")
     reads = np.round((values - shift) / step).where(values > 0, 0.0)
-    distance = ((values - shift - reads * step).abs() / step).where(values > 0, 0.0)
-    if (distance > refusal_distance).any():
-        gene = distance.idxmax()
-        raise ValueError(f"{cluster_type!r}: {gene} at {values[gene]} nCPM is {float(distance[gene]):.2f} of a step of {step:.4f} "
-                         f"from a whole number of reads after a shift of {shift:.4f}, so the type is not one cluster's counts as published")
+    distance_ncpm = (values - shift - reads * step).abs().where(values > 0, 0.0)
+    if (distance_ncpm > refusal_ncpm).any():
+        gene = distance_ncpm.idxmax()
+        raise ValueError(f"{cluster_type!r}: {gene} at {values[gene]} nCPM is {float(distance_ncpm[gene]):.3f} nCPM from a whole "
+                         f"number of reads of {step:.4f} nCPM after a shift of {shift:.4f}, more than {refusal_ncpm} nCPM, so the "
+                         "type is not one cluster's counts as published")
     return reads.astype(int).rename("reads"), step, shift
 
 
