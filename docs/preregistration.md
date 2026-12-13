@@ -3428,6 +3428,9 @@ yet built: `experiments/run_main_model.py` reads them only under `--combined-per
 the edges are silent in every perturbation of the study, none of which moves an enzyme together with a medication. Not a
 registered-rules change, so no `Amends:` trailer: `configs/registered_rules.json` names no clearing table and no graph.
 Outcome-blind: the held-out set is not drawn and no lockbox run has been made.)
+(Added 13 December 2026: the first v5 build does not wait for the pass. Its compound graph takes the committed
+table's `clears` edges, and the compound graph alone is rebuilt once the pass has covered the medications v5 adds
+and the owner has ruled its questions; decision 9.174.)
 
 **37l. The expression scales are reconciled by converting bulk TPM onto the nuclei nCPM scale with a measured
 per-gene term.** The owner, 18 November 2026: "for the TPM confounds, go with option D. record the numerical
