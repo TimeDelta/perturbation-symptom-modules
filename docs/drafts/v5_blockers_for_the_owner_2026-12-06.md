@@ -43,6 +43,10 @@ by where they are written and not repeated in full.
    1088, 1090, 1104, 1106 and 1116 and issues 1000, 1085 and 1119): (a) you open them; (b) a session attaches the
    repository SysBioChalmers/Human-GEM so that a Fable pass reads them through the API; or (c) step (3) goes ahead
    on the merged pull-request descriptions in git.
+   **Answered 13 December 2026: "A yes / B yes"**, then "1 ii 2 yes" on the two questions applying it raised:
+   (a) both kinds of labelled node; (b) a directed path in `graph_full_neuronal` through no currency-tagged metabolite,
+   ending on none, running to a laboratory-label metabolite and from a perturbation's target. Recorded in decision
+   9.173. (c) was answered on 7 December 2026 ("after": the rebuild's own graph, 9.151). The GitHub pages stay open.
 4. **The dry run of item 37.** Which graph is the "before" of 37b's counts ([P 2]): the 12 November v5 graph on the
    earlier container's disk, whose counts include every change since then, or a build of `main` from just before
    37b lands, which isolates 37b but takes hours? What does "the measured sensitivity rank" measure (the predictions'
