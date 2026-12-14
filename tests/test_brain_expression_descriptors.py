@@ -129,6 +129,78 @@ def test_gene_nodes_without_an_ensembl_id_are_found_by_unambiguous_symbol():
     assert blocks.loc["GENE:B", "gene_brain_has_expression"] == 0.0
 
 
+def nodes_with_an_own_id_one_table_lacks():
+    """SLC37A4's case: the gene node's own id (E_OWN) is not the id the tables use (E_HELD); a second gene node is named
+    by a symbol that the first map lacks and the second map gives; a reaction's rule names the own id."""
+    return pd.DataFrame({
+        "node_id": ["GENE:S", "GENE:M", "GENE:X", "R1"],
+        "node_type": ["gene", "gene", "gene", "reaction"],
+        "gene_symbol": ["S", "M", "X", None],
+        "ensembl_gene_id": ["E_OWN", None, "E_X", None],
+        "gene_reaction_rule": [None, None, None, "E_OWN"],
+    })
+
+
+def test_a_gene_node_reads_a_table_by_its_own_id_when_held_and_else_by_the_first_map_whose_id_is_held():
+    from mechanistic_pathway_learning.graph.brain_expression_descriptors import gene_node_ensembl_ids
+    nodes = nodes_with_an_own_id_one_table_lacks()
+    first_map, second_map = {"S": "E_HELD", "X": "E_OTHER"}, {"M": "E_M", "S": "E_UNUSED"}
+    held = pd.Index(["E_HELD", "E_M", "E_X", "E_OTHER"])
+    resolved = gene_node_ensembl_ids(nodes, [first_map, second_map], held)
+    assert list(resolved[:3]) == ["E_HELD", "E_M", "E_X"]  # own id not held: symbol; no own id: second map; own id held: own
+    # without held ids, the behaviour before 14 December 2026: the own id, else the first map's
+    before = gene_node_ensembl_ids(nodes, first_map)
+    assert before[0] == "E_OWN" and pd.isna(before[1]) and before[2] == "E_X"
+    # a gene the table does not hold under any id keeps the id it took before, which reads nothing
+    assert gene_node_ensembl_ids(nodes, [first_map], pd.Index(["E_X"]))[0] == "E_OWN"
+
+
+def test_an_alias_row_lets_a_rule_naming_the_own_id_read_the_value_its_gene_node_reads():
+    from mechanistic_pathway_learning.graph.brain_expression_descriptors import add_identifier_aliases
+    nodes = nodes_with_an_own_id_one_table_lacks()
+    table = pd.DataFrame({"class_a": [7.0, 3.0, 1.0]}, index=pd.Index(["E_HELD", "E_X", "E_OTHER"], name="ensembl_gene_id"))
+    aliased, pairs = add_identifier_aliases(table, nodes, [{"S": "E_HELD", "X": "E_OTHER"}])
+    assert pairs == {"E_OWN": "E_HELD"}
+    assert aliased.loc["E_OWN", "class_a"] == 7.0
+    assert aliased.loc["E_X", "class_a"] == 3.0  # an own id the table holds is never replaced by its symbol's
+    assert aliased.index.is_unique and len(aliased) == 4
+    unchanged, none = add_identifier_aliases(table, nodes, None)
+    assert none == {} and unchanged.equals(table)
+
+
+def test_each_source_table_is_read_through_its_own_maps_and_the_rule_reads_the_alias_row():
+    from mechanistic_pathway_learning.graph.brain_expression_descriptors import add_identifier_aliases
+    nodes = nodes_with_an_own_id_one_table_lacks()
+    region_map, class_only_map = {"S": "E_HELD"}, {"M": "E_M"}
+    region, _ = add_identifier_aliases(pd.DataFrame({"region_amygdala": [10.0, 30.0]}, index=pd.Index(["E_HELD", "E_X"])), nodes, [region_map])
+    classes, _ = add_identifier_aliases(pd.DataFrame({"class_a": [5.0, 9.0, 2.0]}, index=pd.Index(["E_HELD", "E_M", "E_X"])), nodes,
+                                        [region_map, class_only_map])
+    expression = pd.concat([region, classes], axis=1)
+    blocks = brain_expression_blocks(nodes, expression, symbol_maps_of_source={"region_": [region_map], "class_": [region_map, class_only_map]})
+    raw = np.log1p(expression)
+    # GENE:M reads the class table through the second map, and the region table not at all, so its region value is the
+    # mean (0) and has_expression is 0
+    assert blocks.loc["GENE:M", "gene_brain_has_expression"] == 0.0
+    assert blocks.loc["GENE:M", "gene_brain_class_a"] != 0.0
+    assert blocks.loc["GENE:S", "gene_brain_has_expression"] == 1.0
+    # the rule names E_OWN, which only the alias rows hold, and reads GENE:S's values
+    assert blocks.loc["R1", "reaction_brain_has_expression"] == 1.0
+    genes_class = raw.loc[["E_HELD", "E_M", "E_X"], "class_a"]  # the class values the three gene nodes read
+    expected = (raw.loc["E_HELD", "class_a"] - genes_class.mean()) / genes_class.std(ddof=0)
+    assert blocks.loc["GENE:S", "gene_brain_class_a"] == pytest.approx(expected)
+
+
+def test_the_cell_class_weights_read_a_gene_by_its_symbol_when_the_table_lacks_its_own_id():
+    from mechanistic_pathway_learning.graph.brain_expression_weights import node_cell_class_weights
+    nodes = nodes_with_an_own_id_one_table_lacks()
+    table = pd.DataFrame({"a": [9.0, 0.0, 4.0], "b": [0.0, 4.0, 4.0]}, index=pd.Index(["E_HELD", "E_M", "E_X"]))
+    weights = node_cell_class_weights(nodes, table, [{"S": "E_HELD"}, {"M": "E_M"}], include_all_cells_class=False)
+    assert weights.loc["GENE:S", "a"] == pytest.approx(9.0 / 10.0) and weights.loc["GENE:S", "b"] == 0.0
+    assert weights.loc["GENE:M", "b"] == pytest.approx(4.0 / 5.0)
+    # the rule names E_OWN, which this table lacks: without the alias row the reaction stays flat at 1
+    assert weights.loc["R1", "a"] == 1.0
+
+
 def test_trimmed_mean_scale_factor_recovers_a_uniform_factor_despite_marker_genes():
     generator = np.random.default_rng(0)
     reference = pd.Series(np.exp(generator.normal(3.0, 1.5, 2000)), index=[f"g{index}" for index in range(2000)])

@@ -74,7 +74,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from mechanistic_pathway_learning.graph.brain_expression_descriptors import evaluate_gene_rule, gene_node_ensembl_ids
+from mechanistic_pathway_learning.graph.brain_expression_descriptors import SymbolMaps, evaluate_gene_rule, gene_node_ensembl_ids, held_identifiers
 
 DETECTION_THRESHOLD_NCPM = 1.0
 ALL_CELLS_CLASS = "all_cells"
@@ -92,7 +92,7 @@ MEMBER_RELATION = "member_of"
 
 
 def complex_limiting_member_expression(nodes: pd.DataFrame, member_edges: pd.DataFrame, class_expression: pd.DataFrame,
-                                       symbol_to_ensembl: dict[str, str] | None = None,
+                                       symbol_to_ensembl: SymbolMaps = None,
                                        alternative_groups: list[frozenset[str]] | None = None) -> pd.DataFrame:
     """Per complex node and class, the minimum raw nCPM over the members that have one. Decision 4.2.
 
@@ -106,10 +106,13 @@ def complex_limiting_member_expression(nodes: pd.DataFrame, member_edges: pd.Dat
 
     alternative_groups: sets of gene node ids that are alternatives for one member (decision 9.68 (a): VAMP1 beside
     VAMP2; graph/curated_mechanisms.py). Within a complex the members of one group count as one member whose raw
-    expression is the largest of theirs, the "or" of evaluate_gene_rule, before the minimum over members."""
+    expression is the largest of theirs, the "or" of evaluate_gene_rule, before the minimum over members.
+
+    A member gene node reads class_expression by gene_node_ensembl_ids with the table's held ids, as node_cell_class_weights
+    reads it."""
     classes = list(class_expression.columns)
     is_gene = (nodes.node_type == "gene").to_numpy()
-    gene_ensembl = gene_node_ensembl_ids(nodes, symbol_to_ensembl)
+    gene_ensembl = gene_node_ensembl_ids(nodes, symbol_to_ensembl, held_identifiers(class_expression))
     expression_of_gene_node = class_expression.reindex(gene_ensembl[is_gene].to_numpy())
     expression_of_gene_node.index = pd.Index(nodes.node_id[is_gene], name="node_id")
 
@@ -127,7 +130,7 @@ def complex_limiting_member_expression(nodes: pd.DataFrame, member_edges: pd.Dat
     return limiting.dropna(how="all")
 
 
-def node_cell_class_weights(nodes: pd.DataFrame, class_expression: pd.DataFrame, symbol_to_ensembl: dict[str, str] | None = None,
+def node_cell_class_weights(nodes: pd.DataFrame, class_expression: pd.DataFrame, symbol_to_ensembl: SymbolMaps = None,
                             half_saturation: float = DETECTION_THRESHOLD_NCPM, include_all_cells_class: bool = True,
                             member_edges: pd.DataFrame | None = None,
                             alternative_groups: list[frozenset[str]] | None = None) -> pd.DataFrame:
@@ -136,12 +139,18 @@ def node_cell_class_weights(nodes: pd.DataFrame, class_expression: pd.DataFrame,
 
     member_edges: the graph's edge table, used only for its `member_of` rows, which give each protein complex the
     expression of its limiting member (decision 4.2). Omitted, every complex keeps weight 1 in every class, which
-    is the behaviour before that decision. alternative_groups: see complex_limiting_member_expression."""
+    is the behaviour before that decision. alternative_groups: see complex_limiting_member_expression.
+
+    A gene node reads class_expression by gene_node_ensembl_ids with the table's held ids: its own Ensembl id when the
+    table holds it, else the first id its symbol resolves to through symbol_to_ensembl (one map or a sequence) that the
+    table holds. Reactions read the rows their rules name, alias rows included
+    (brain_expression_descriptors.add_identifier_aliases). Until 14 December 2026 a gene node whose own id the table
+    lacked read nothing, although the table might hold the gene under another id."""
     classes = list(class_expression.columns)
     weights = pd.DataFrame(1.0, index=pd.Index(nodes.node_id, name="node_id"), columns=classes)
 
     is_gene = (nodes.node_type == "gene").to_numpy()
-    gene_ensembl = gene_node_ensembl_ids(nodes, symbol_to_ensembl)[is_gene]
+    gene_ensembl = gene_node_ensembl_ids(nodes, symbol_to_ensembl, held_identifiers(class_expression))[is_gene]
     gene_weights = relative_expression_weights(class_expression, half_saturation).reindex(gene_ensembl.to_numpy())
     weights.loc[is_gene, classes] = gene_weights.fillna(1.0).to_numpy()
 

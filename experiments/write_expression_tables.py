@@ -6,8 +6,11 @@ The tables are assembled exactly as experiments/build_brain_expression_descripto
 assemble them (GTEx brain and other maxima, HPA brain regions, and the brain classes of decision 9.155 with purkinje_neuron
 completed from the atlas aggregate; the class table is build_cell_class_weights.assemble_class_expression itself, which
 adds the peripheral endocrine classes of decision 9.76 and the classes that stay atlas-derived under 9.155 (15) unless
---no-peripheral-classes). Until 4 December 2026 the class columns were HPA's earlier 10 classes and the dopaminergic class
-of experiments/build_dopaminergic_expression.py.
+--no-peripheral-classes). Both tables carry the alias rows the two builds add (brain_expression_descriptors.
+add_identifier_aliases: a row under a gene node's own Ensembl id that a table holds only under its symbol's id), so a
+rewritten rule naming that id reads what the real run read; until 14 December 2026 neither build added them. Until 4
+December 2026 the class columns were HPA's earlier 10 classes and the dopaminergic class of
+experiments/build_dopaminergic_expression.py.
 Before writing, the script recomputes the reaction rows of the descriptor table and of the weights from the graph's real
 rules and refuses to write unless both equal the stored files, so the recomputation in a rewired run starts from the
 inputs the real run read. Writes new files only; no file a running job reads is touched.
@@ -25,7 +28,9 @@ import numpy as np
 import pandas as pd
 
 from experiments.build_cell_class_weights import assemble_class_expression
-from mechanistic_pathway_learning.graph.brain_expression_descriptors import DEFAULT_HPA_CELL_TYPE_PATH, gtex_brain_and_other_maximum, hpa_region_table, read_zipped_table
+from mechanistic_pathway_learning.graph.brain_expression_descriptors import (
+    DEFAULT_HPA_CELL_TYPE_PATH, add_identifier_aliases, assemble_gene_expression, cell_class_symbol_maps, descriptor_symbol_maps,
+    read_hpa_cell_type_table, read_zipped_table)
 from mechanistic_pathway_learning.graph.brain_expression_weights import ALL_CELLS_CLASS
 from mechanistic_pathway_learning.graph.peripheral_cell_classes import DEFAULT_GEO_PINEAL_DIRECTORY
 from mechanistic_pathway_learning.graph.siletti_cluster_classes import DEFAULT_HPA_BRAIN_CLUSTER_PATH, DEFAULT_SILETTI_AGGREGATE_PATH, DEFAULT_SILETTI_SPLATTER_PATH
@@ -52,14 +57,20 @@ def main() -> None:
     arguments = parser.parse_args()
 
     nodes = pd.read_parquet(arguments.graph_dir / "nodes.parquet")
+    region_table = read_zipped_table(arguments.hpa_region)
+    cell_type_table = read_hpa_cell_type_table(arguments.hpa_cluster_type)
     class_expression, class_sources, _ = assemble_class_expression(
         arguments.hpa_cluster_type,
         None if arguments.no_peripheral_classes else arguments.gtex, None if arguments.no_peripheral_classes else arguments.geo_pineal_dir,
         arguments.siletti_aggregate, arguments.siletti_splatter, atlas_derived_classes=not arguments.no_peripheral_classes,
         hpa_brain_cluster=arguments.hpa_brain_cluster)
-    # the descriptors' class columns are the brain classes alone (experiments/build_brain_expression_descriptors.py)
+    # the descriptors' class columns are the brain classes alone (experiments/build_brain_expression_descriptors.py), taken
+    # before the weights' alias rows are added so that assemble_gene_expression adds the descriptors' own
     cell_class_table = class_expression[class_sources["brain_classes"]["classes"]].add_prefix("class_")
-    gene_expression = pd.concat([gtex_brain_and_other_maximum(arguments.gtex), hpa_region_table(read_zipped_table(arguments.hpa_region)), cell_class_table], axis=1)
+    cell_class_table = cell_class_table[cell_class_table.notna().any(axis=1)]
+    gene_expression, _ = assemble_gene_expression(nodes, arguments.gtex, region_table, cell_class_table,
+                                                  descriptor_symbol_maps(region_table, arguments.gtex, cell_type_table))
+    class_expression, _ = add_identifier_aliases(class_expression, nodes, cell_class_symbol_maps(region_table, cell_type_table))
 
     rules = pd.Series(nodes.gene_reaction_rule.fillna("").to_numpy(), index=pd.Index(nodes.node_id, name="node_id"))
     is_reaction = (nodes.node_type == "reaction").to_numpy()

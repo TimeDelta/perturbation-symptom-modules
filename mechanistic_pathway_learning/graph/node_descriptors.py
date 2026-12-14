@@ -54,9 +54,9 @@ DESCRIPTOR_BLOCK_PREFIXES = {
 # expression masking not acceptable for perturbations ... can we either find a way to incorporate brain expression
 # levels more like the cell types or just not block those specific channels in the descriptors?"). Whether the
 # perturbed gene is expressed in a region at all decides whether its loss matters there, which is mechanism and not a
-# lookup of which gene was hit. The per-cell-class columns are NOT here: they are the same eleven classes as the
-# cell-class weight table, which is already a propagation input and the better form of them, so unmasking them would
-# add only shortcut capacity. The columns below are the regional and whole-tissue ones, which the propagation does not
+# lookup of which gene was hit. The per-cell-class columns are NOT here: they are the 17 brain classes of decision 9.155,
+# each also a class of the cell-class weight table (which adds the peripheral and atlas-derived classes), and that table
+# is already a propagation input and the better form of them, so unmasking them would add only shortcut capacity. The columns below are the regional and whole-tissue ones, which the propagation does not
 # carry in any form until the cluster-type channels replace them.
 SEED_READS_THESE_DESCRIPTOR_PREFIXES = ("gene_brain_region_", "gene_brain_gtex_", "gene_brain_has_expression")
 

@@ -22,6 +22,12 @@ class, outside the graph directory, the table stored beside purkinje_neuron (<ou
 JSON summary with the weight distribution per class and per node type, the weights of a few anchor genes and the scale
 factors.
 
+A gene node reads the class table by its own Ensembl id when the table holds it, else by its symbol through the HPA
+region table's map and then the HPA cell-type table's (brain_expression_descriptors.cell_class_symbol_maps), and the
+table gets an alias row for a gene node's own id it lacks but holds under its symbol's id (add_identifier_aliases), so a
+Human-GEM rule naming that id reads the same value. Until 14 December 2026 a gene node took its own id, else its symbol's
+through the region map alone, and the table had no alias rows.
+
 Usage:
   python experiments/build_cell_class_weights.py --graph-dir data/processed/graph_full_neuronal \
       --output data/processed/cell_class_weights/full_neuronal_cell_class_weights.parquet
@@ -35,7 +41,8 @@ from pathlib import Path
 import pandas as pd
 
 from mechanistic_pathway_learning.graph.brain_expression_descriptors import (
-    DEFAULT_HPA_CELL_TYPE_PATH, gene_node_ensembl_ids, read_hpa_cell_type_table, read_zipped_table, unambiguous_symbol_to_ensembl)
+    DEFAULT_HPA_CELL_TYPE_PATH, add_identifier_aliases, cell_class_symbol_maps, gene_node_ensembl_ids, held_identifiers,
+    read_hpa_cell_type_table, read_zipped_table)
 from mechanistic_pathway_learning.graph.brain_expression_weights import (
     DETECTION_THRESHOLD_NCPM, extracellular_pool_nodes, node_cell_class_weights)
 from mechanistic_pathway_learning.graph.curated_mechanisms import (
@@ -81,7 +88,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--graph-dir", type=Path, default=Path("data/processed/graph"))
     parser.add_argument("--hpa-region", type=Path, default=Path("data/raw/hpa/rna_brain_region_hpa/rna_brain_region_hpa.tsv.zip"),
-                        help="only its symbol-to-Ensembl table is used, to place gene nodes named by symbol")
+                        help="only its symbol-to-Ensembl table is used, the first of the two maps a gene node's symbol is read through "
+                             "(brain_expression_descriptors.cell_class_symbol_maps)")
     parser.add_argument("--hpa-cluster-type", type=Path, default=DEFAULT_HPA_CELL_TYPE_PATH)
     parser.add_argument("--gtex", type=Path, default=DEFAULT_GTEX_PATH, help="GTEx median TPM: the thyroid, pancreatic islet and pituitary classes")
     parser.add_argument("--geo-pineal-dir", type=Path, default=DEFAULT_GEO_PINEAL_DIRECTORY,
@@ -112,12 +120,13 @@ def main() -> None:
 
     nodes = pd.read_parquet(arguments.graph_dir / "nodes.parquet")
     region_table = read_zipped_table(arguments.hpa_region)
-    symbol_to_ensembl = unambiguous_symbol_to_ensembl(region_table["Gene name"], region_table["Gene"])
+    symbol_to_ensembl = cell_class_symbol_maps(region_table, read_hpa_cell_type_table(arguments.hpa_cluster_type))
     class_expression, class_sources, purkinje_stored = assemble_class_expression(
         arguments.hpa_cluster_type,
         None if arguments.no_peripheral_classes else arguments.gtex, None if arguments.no_peripheral_classes else arguments.geo_pineal_dir,
         arguments.siletti_aggregate, arguments.siletti_splatter, atlas_derived_classes=not arguments.no_peripheral_classes,
         hpa_brain_cluster=arguments.hpa_brain_cluster)
+    class_expression, alias_rows = add_identifier_aliases(class_expression, nodes, symbol_to_ensembl)
     member_edges = None if arguments.no_complex_limiting_member else \
         pd.read_parquet(arguments.graph_dir / "edges.parquet", columns=["source_id", "target_id", "relation_type"])
     graph_nodes = set(nodes.node_id)
@@ -135,7 +144,7 @@ def main() -> None:
     node_type = nodes.set_index("node_id").node_type.reindex(weights.index)
     is_gene = (node_type == "gene").to_numpy()
     gene_symbols = nodes.set_index("node_id").gene_symbol.reindex(weights.index)
-    gene_ensembl = gene_node_ensembl_ids(nodes, symbol_to_ensembl)
+    gene_ensembl = gene_node_ensembl_ids(nodes, symbol_to_ensembl, held_identifiers(class_expression))
     anchors = {}
     for symbol in ANCHOR_GENES:
         rows = weights[is_gene & (gene_symbols == symbol).to_numpy()]
@@ -145,6 +154,7 @@ def main() -> None:
         "half_saturation_ncpm": arguments.half_saturation, "class_sources": class_sources,
         "purkinje_neuron_stored": None if purkinje_stored is None else str(purkinje_stored_path),
         "alternative_member_groups": [sorted(group) for group in alternative_groups],
+        "alias_rows": alias_rows,
         "gene_nodes": int(is_gene.sum()), "gene_nodes_with_expression": int(gene_ensembl[is_gene].isin(class_expression.index).sum()),
         "extracellular_pool_nodes": int(extracellular_pool_nodes(nodes).sum()),
         "mean_weight_by_node_type": {str(name): {column: round(float(value), 3) for column, value in group.mean().items()}

@@ -14,6 +14,12 @@ classes are not descriptor columns; they are cell-class weights only (experiment
 noradrenergic atlas class was until 4 December 2026. Until 4 December 2026 class_dopaminergic_neuron came from
 experiments/build_dopaminergic_expression.py (--dopaminergic-expression); it is HPA's own type since 9.155 (8).
 
+A gene node reads each source table by its own Ensembl id when the table holds it, else by its symbol through that
+table's maps in order (brain_expression_descriptors.descriptor_symbol_maps), and each table gets an alias row for a gene
+node's own id it lacks but holds under its symbol's id (add_identifier_aliases), so the Human-GEM rules naming that id
+read the same value; the summary lists the alias rows. Until 14 December 2026 a gene node took one id for every table
+and the tables had no alias rows.
+
 Usage:
   python experiments/build_brain_expression_descriptors.py --graph-dir data/processed/graph \
       --output data/processed/node_descriptors/slice_descriptors_brain_expression.parquet
@@ -28,8 +34,8 @@ import numpy as np
 import pandas as pd
 
 from mechanistic_pathway_learning.graph.brain_expression_descriptors import (
-    DEFAULT_HPA_CELL_TYPE_PATH, brain_expression_blocks, gene_node_ensembl_ids, gtex_brain_and_other_maximum, hpa_region_table,
-    read_hpa_cell_type_table, read_zipped_table, unambiguous_symbol_to_ensembl)
+    DEFAULT_HPA_CELL_TYPE_PATH, REGION_COLUMN_PREFIX, assemble_gene_expression, brain_expression_blocks, descriptor_symbol_maps,
+    gene_node_ensembl_ids, held_identifiers, read_hpa_cell_type_table, read_zipped_table)
 from mechanistic_pathway_learning.graph.siletti_cluster_classes import (
     DEFAULT_HPA_BRAIN_CLUSTER_PATH, DEFAULT_SILETTI_AGGREGATE_PATH, PURKINJE_CLASS, brain_cell_class_table, read_hpa_normalisation)
 
@@ -58,16 +64,15 @@ def main() -> None:
     nodes = pd.read_parquet(arguments.graph_dir / "nodes.parquet")
     region_table = read_zipped_table(arguments.hpa_region)
     hpa_normalisation = read_hpa_normalisation(arguments.hpa_brain_cluster) if arguments.siletti_aggregate.exists() else None
-    cell_class_table, purkinje_stored, class_summary = brain_cell_class_table(read_hpa_cell_type_table(arguments.hpa_cluster_type), arguments.siletti_aggregate,
-                                                                              hpa_normalisation)
-    gene_expression = pd.concat([
-        gtex_brain_and_other_maximum(arguments.gtex),
-        hpa_region_table(region_table),
-        cell_class_table,
-    ], axis=1)
-    symbol_to_ensembl = unambiguous_symbol_to_ensembl(region_table["Gene name"], region_table["Gene"])
-    blocks = brain_expression_blocks(nodes, gene_expression, symbol_to_ensembl)
-    gene_ensembl = gene_node_ensembl_ids(nodes, symbol_to_ensembl)[(nodes.node_type == "gene").to_numpy()]
+    cell_type_table = read_hpa_cell_type_table(arguments.hpa_cluster_type)
+    cell_class_table, purkinje_stored, class_summary = brain_cell_class_table(cell_type_table, arguments.siletti_aggregate, hpa_normalisation)
+    symbol_maps_of_source = descriptor_symbol_maps(region_table, arguments.gtex, cell_type_table)
+    gene_expression, alias_rows = assemble_gene_expression(nodes, arguments.gtex, region_table, cell_class_table, symbol_maps_of_source)
+    blocks = brain_expression_blocks(nodes, gene_expression, symbol_maps_of_source=symbol_maps_of_source)
+    # the id each gene node reads the region table by, for the counts and the anchors below
+    region_columns_of_table = [column for column in gene_expression.columns if column.startswith(REGION_COLUMN_PREFIX)]
+    region_ensembl = gene_node_ensembl_ids(nodes, symbol_maps_of_source["region_"], held_identifiers(gene_expression[region_columns_of_table]))
+    gene_ensembl = region_ensembl[(nodes.node_type == "gene").to_numpy()]
     if arguments.no_base_descriptors:
         table = blocks
     else:
@@ -81,7 +86,7 @@ def main() -> None:
     is_gene = (nodes.node_type == "gene").to_numpy()
     is_reaction = (nodes.node_type == "reaction").to_numpy()
     anchors = {}
-    node_symbol_to_ensembl = dict(zip(nodes.gene_symbol[is_gene], gene_node_ensembl_ids(nodes, symbol_to_ensembl)[is_gene]))
+    node_symbol_to_ensembl = dict(zip(nodes.gene_symbol[is_gene], gene_ensembl))
     for symbol in ANCHOR_GENES:
         ensembl = node_symbol_to_ensembl.get(symbol)
         if ensembl is None or ensembl not in gene_expression.index:
@@ -101,6 +106,10 @@ def main() -> None:
         "gene_nodes": int(is_gene.sum()), "gene_nodes_without_own_ensembl_id": int(nodes.ensembl_gene_id[is_gene].isna().sum()),
         "gene_nodes_resolved_by_symbol": int((nodes.ensembl_gene_id[is_gene].isna() & gene_ensembl.notna().to_numpy()).sum()),
         "gene_nodes_with_expression": int(blocks.loc[is_gene, "gene_brain_has_expression"].sum()),
+        "gene_nodes_with_a_value_per_source": {prefix: int((blocks.loc[is_gene, [f"gene_brain_{column}" for column in gene_expression.columns
+                                                                                  if column.startswith(prefix)]] != 0).any(axis=1).sum())
+                                               for prefix in symbol_maps_of_source},
+        "alias_rows": alias_rows,
         "reaction_nodes": int(is_reaction.sum()),
         "reaction_nodes_with_rule": int((nodes.gene_reaction_rule[is_reaction].fillna("") != "").sum()),
         "reaction_nodes_with_expression": int(blocks.loc[is_reaction, "reaction_brain_has_expression"].sum()),

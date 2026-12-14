@@ -49,7 +49,7 @@ CONFIRMATORY_VALIDATION = ["--keep-large-groups-in-training", "--refit-on-valida
 FULL_GRAPH_ARGUMENTS_V2 = ["--graph-dir", "data/processed/graph_full_neuronal_split_binders", "--evidence-dir", "data/processed/evidence_full_v2",
                            "--label-selection", "data/processed/label_selection/better_v2_full_v2.parquet"]
 # the split descriptor table: the 64 protein components on the protein nodes, the brain region and cell-class expression
-# columns on the gene nodes, the metabolite and reaction blocks unchanged (docs/generated/node_descriptor_columns.md, version 3)
+# columns on the gene nodes, the metabolite and reaction blocks unchanged (docs/generated/node_descriptor_columns.md, version 5)
 FULL_GRAPH_SPLIT_NODE_PROPERTIES = "data/processed/node_descriptors/full_neuronal_split_descriptors_brain_expression.parquet"
 FULL_GRAPH_SPLIT_CELL_CLASS_WEIGHTS = "data/processed/cell_class_weights/full_neuronal_split_cell_class_weights.parquet"
 # a perturbed gene node reaches its protein one hop later, so message passing gets one more layer (decision 9 of

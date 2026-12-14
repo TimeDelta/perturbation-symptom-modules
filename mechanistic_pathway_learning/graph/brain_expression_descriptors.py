@@ -1,9 +1,11 @@
 """Brain region and brain cell-class expression as node descriptors, for genes and for the reactions they catalyse.
 
-The slice graphs carry no brain expression (only graph_full and graph_full_neuronal have the GTEx column), and no graph
-carries regional or cell-type expression. This module gives both as two descriptor blocks in the convention of
-node_descriptors.py (one block per node type, zero outside it, so the encoder's input layer acts as one linear map per
-node type and nothing is learned per node). It adds no nodes and no edges; the cell-class layer copies are separate work.
+The graphs' own node tables carry the GTEx brain value and, on the full graphs, the largest cell-class value of each gene
+(cell_class_ncpm_max, build_physiology_graph.load_cell_class_expression), but no column per brain region or per cell
+class. This module gives both as two descriptor blocks in the convention of node_descriptors.py (one block per node type,
+zero outside it, so the encoder's input layer acts as one linear map per node type and nothing is learned per node). It
+adds no nodes and no edges. Cell classes enter propagation as per-node weights (brain_expression_weights.py), not as
+copies of the graph.
 
 Columns, per gene (log1p of the expression value, standardised over the nodes of the block's type that have a value):
   - gtex_brain_max and gtex_other_max: the largest GTEx v10 median TPM over the 13 brain tissues, and over every other
@@ -39,13 +41,24 @@ several silent ones. The same survey found that "for many conditions, the predic
 analysis using growth maximization and parsimony criteria are as good or better than those obtained using methods that
 incorporate transcriptomic data", so expression is not assumed to help; the slice arm measures it. Genes absent from a
 table are skipped inside the rule; a rule with no known gene gives a missing value, which becomes 0 (the mean) with
-has_expression at 0. For genes expressed at a few nCPM, which cell class ranks first is noise: in the release read until
+has_expression at 0.
+
+Which row of a source table a gene node reads (since 14 December 2026). Each source table (GTEx, the HPA regions, the
+HPA classes) is read on its own: a gene node takes its own Ensembl id when that table holds it, else the first id its
+symbol resolves to, through the symbol maps given in order, that the table holds (gene_node_ensembl_ids with held_ids).
+A gene node whose own id a table lacks under that id but holds under another (SLC37A4: ENSG00000281500 in Human-GEM,
+ENSG00000137700 in HPA) also gets an alias row in that table (add_identifier_aliases), so a Human-GEM rule naming the own
+id reads the value its gene node reads. Until 14 December 2026 a gene node took one id for every table, its own when it
+had one and else its symbol's through the HPA region table's map, so a gene whose own id one table lacked had no value
+there although the table held it under another id; the graph's cell_class_expression_known already fell back to the
+symbol (build_physiology_graph.gene_node_values), so the descriptors and the graph disagreed on SLC37A4, MKKS and NOX5. For genes expressed at a few nCPM, which cell class ranks first is noise: in the release read until
 23 November 2026, TH ranked medium spiny neurons first among the HPA classes, at low counts.
 """
 from __future__ import annotations
 
 import re
 import zipfile
+from collections.abc import Sequence
 from pathlib import Path
 
 import numpy as np
@@ -137,6 +150,12 @@ def read_hpa_cell_type_table(path: Path) -> pd.DataFrame:
         raise ValueError(f"{path}: expected exactly one of the columns {HPA_TYPE_COLUMN!r} and {HPA_TYPE_COLUMN_OF_VERSION_26!r}, "
                          f"found {list(table.columns)}")
     return table.rename(columns={HPA_TYPE_COLUMN_OF_VERSION_26: HPA_TYPE_COLUMN})
+
+
+def gtex_symbol_to_ensembl(gct_path: Path) -> dict[str, str]:
+    """Symbol to Ensembl id over GTEx's Description and Name columns (version suffix dropped), unambiguous symbols only."""
+    table = pd.read_csv(gct_path, sep="\t", skiprows=2, usecols=["Name", "Description"])
+    return unambiguous_symbol_to_ensembl(table["Description"], table["Name"].astype(str).str.split(".").str[0])
 
 
 def gtex_brain_and_other_maximum(gct_path: Path) -> pd.DataFrame:
@@ -269,41 +288,148 @@ def unambiguous_symbol_to_ensembl(symbols: pd.Series, ensembl_ids: pd.Series) ->
     return dict(zip(unique.symbol, unique.ensembl))
 
 
-def gene_node_ensembl_ids(nodes: pd.DataFrame, symbol_to_ensembl: dict[str, str] | None) -> pd.Series:
-    """The Ensembl id of each gene node: its own when given, else its symbol's through symbol_to_ensembl.
+SymbolMaps = dict[str, str] | Sequence[dict[str, str]] | None
+
+
+def symbol_map_list(symbol_to_ensembl: SymbolMaps) -> list[dict[str, str]]:
+    """The symbol maps in the order they are tried: none, one map, or a sequence of maps."""
+    if symbol_to_ensembl is None:
+        return []
+    if isinstance(symbol_to_ensembl, dict):
+        return [symbol_to_ensembl]
+    return list(symbol_to_ensembl)
+
+
+def held_identifiers(table: pd.DataFrame) -> pd.Index:
+    """The ids of an Ensembl-indexed table's rows that carry a value in at least one column."""
+    return table.index[table.notna().any(axis=1)]
+
+
+def gene_node_ensembl_ids(nodes: pd.DataFrame, symbol_to_ensembl: SymbolMaps, held_ids: pd.Index | None = None) -> pd.Series:
+    """The Ensembl id by which each gene node reads a source table (missing outside the gene nodes).
+
+    Without held_ids: its own when given, else its symbol's through the first map of symbol_to_ensembl. With held_ids,
+    the ids the source table holds (held_identifiers): its own when the table holds it, else the first id its symbol
+    resolves to, through the maps in order, that the table holds, else the id it would take without held_ids (which the
+    table does not hold, so it reads no value). symbol_to_ensembl is one map or a sequence of maps.
 
     The full graphs take most gene nodes from OmniPath and CollecTRI, which name genes by symbol only (9,962 of 12,810
-    gene nodes of graph_full_neuronal have no Ensembl id).
+    gene nodes of graph_full_neuronal have no Ensembl id), and some own ids are not the id a table uses for the same
+    gene (SLC37A4's ENSG00000281500 in Human-GEM is ENSG00000137700 in HPA and GTEx), which held_ids covers.
     """
     is_gene = nodes.node_type == "gene"
     own = nodes.ensembl_gene_id.where(is_gene)
-    if symbol_to_ensembl is None:
-        return own
-    from_symbol = nodes.gene_symbol.where(is_gene).map(symbol_to_ensembl)
-    return own.where(own.notna(), from_symbol)
+    maps = symbol_map_list(symbol_to_ensembl)
+    symbols = nodes.gene_symbol.where(is_gene) if maps else None  # a nodes table without symbols is read by own id alone
+    without_held = own if not maps else own.where(own.notna(), symbols.map(maps[0]))
+    if held_ids is None:
+        return without_held
+    resolved = own.where(own.isin(held_ids))
+    for mapping in maps:
+        from_symbol = symbols.map(mapping)
+        resolved = resolved.where(resolved.notna(), from_symbol.where(from_symbol.isin(held_ids)))
+    return resolved.where(resolved.notna(), without_held)
+
+
+def add_identifier_aliases(table: pd.DataFrame, nodes: pd.DataFrame, symbol_to_ensembl: SymbolMaps) -> tuple[pd.DataFrame, dict[str, str]]:
+    """(table with an alias row for each gene node's own Ensembl id that the table does not hold but holds under the id
+    the node's symbol resolves to, a copy of that row; {own id: the id copied}).
+
+    Human-GEM's gene rules name genes by Ensembl id, so a rule naming an own id the table lacks would read nothing where
+    the gene node itself reads a value (gene_node_ensembl_ids with held_ids). The alias row gives the rule the same value.
+    An own id the table holds is never replaced, and a row of the own id with no value is replaced by the alias."""
+    held = held_identifiers(table)
+    is_gene = nodes.node_type == "gene"
+    own = nodes.ensembl_gene_id.where(is_gene)
+    resolved = gene_node_ensembl_ids(nodes, symbol_to_ensembl, held)
+    needs_alias = own.notna() & ~own.isin(held) & resolved.isin(held)
+    pairs = pd.DataFrame({"own": own[needs_alias], "held": resolved[needs_alias]}).drop_duplicates("own")
+    if pairs.empty:
+        return table, {}
+    aliases = table.loc[pairs.held.to_numpy()].set_axis(pd.Index(pairs.own.to_numpy(), name=table.index.name))
+    return pd.concat([table.drop(index=aliases.index, errors="ignore"), aliases]), dict(zip(pairs.own, pairs.held))
+
+
+SOURCE_COLUMN_PREFIXES = ("gtex_", "region_", "class_")  # one source table each: GTEx, the HPA regions, the HPA classes
+REGION_COLUMN_PREFIX = "region_"
+
+
+def region_symbol_to_ensembl(region_table: pd.DataFrame) -> dict[str, str]:
+    """The HPA region table's unambiguous symbol map (columns "Gene name" and "Gene"), the map tried first for every table."""
+    return unambiguous_symbol_to_ensembl(region_table["Gene name"], region_table["Gene"])
+
+
+def cell_class_symbol_maps(region_table: pd.DataFrame, cell_type_table: pd.DataFrame) -> list[dict[str, str]]:
+    """The symbol maps a class table is read through, in order: the region table's, then the HPA cell-type table's (the
+    map the graph's cell_class_expression_known reads, build_physiology_graph.load_cell_class_expression)."""
+    return [region_symbol_to_ensembl(region_table), unambiguous_symbol_to_ensembl(cell_type_table["Gene name"], cell_type_table["Gene"])]
+
+
+def descriptor_symbol_maps(region_table: pd.DataFrame, gtex_path: Path, cell_type_table: pd.DataFrame) -> dict[str, list[dict[str, str]]]:
+    """The symbol maps of each source table of the descriptors, keyed by column prefix, in the order they are tried: GTEx
+    through the region map, then GTEx's own Description map; the regions through the region map alone; the classes
+    through cell_class_symbol_maps. Each table's own map comes after the region map, so a gene that read a value before
+    14 December 2026 reads the same one (measured on graph_full_neuronal of the v5 rebuild on 14 December 2026: GTEx read
+    through its own map alone would lose 27 genes the region map places, BMAL1 and GBA1 among them)."""
+    region_map = region_symbol_to_ensembl(region_table)
+    return {"gtex_": [region_map, gtex_symbol_to_ensembl(gtex_path)], "region_": [region_map],
+            "class_": cell_class_symbol_maps(region_table, cell_type_table)}
+
+
+def assemble_gene_expression(nodes: pd.DataFrame, gtex_path: Path, region_table: pd.DataFrame, cell_class_table: pd.DataFrame,
+                             symbol_maps_of_source: dict[str, list[dict[str, str]]]) -> tuple[pd.DataFrame, dict[str, dict[str, str]]]:
+    """(the Ensembl-indexed table of raw values the descriptors are built from: GTEx's brain and other maxima, the HPA
+    regions and cell_class_table, each with its alias rows (add_identifier_aliases); the alias pairs of each table).
+    experiments/build_brain_expression_descriptors.py and experiments/write_expression_tables.py both call this, so the
+    two assemble the same table."""
+    sources = {"gtex_": gtex_brain_and_other_maximum(gtex_path), "region_": hpa_region_table(region_table), "class_": cell_class_table}
+    parts, aliases = [], {}
+    for prefix, table in sources.items():
+        aliased, aliases[prefix] = add_identifier_aliases(table, nodes, symbol_maps_of_source[prefix])
+        parts.append(aliased)
+    return pd.concat(parts, axis=1), aliases
+
+
+def source_column_groups(columns: list[str]) -> dict[str, list[str]]:
+    """The columns of gene_expression grouped by source table (SOURCE_COLUMN_PREFIXES); a column with none of the prefixes
+    is a group of its own, keyed by its name."""
+    groups: dict[str, list[str]] = {}
+    for column in columns:
+        prefix = next((prefix for prefix in SOURCE_COLUMN_PREFIXES if column.startswith(prefix)), column)
+        groups.setdefault(prefix, []).append(column)
+    return groups
 
 
 def brain_expression_blocks(nodes: pd.DataFrame, gene_expression: pd.DataFrame,
-                            symbol_to_ensembl: dict[str, str] | None = None) -> pd.DataFrame:
+                            symbol_to_ensembl: SymbolMaps = None,
+                            symbol_maps_of_source: dict[str, SymbolMaps] | None = None) -> pd.DataFrame:
     """node_id-indexed gene_brain_* and reaction_brain_* blocks from an Ensembl-indexed table of raw expression values.
 
     gene_expression holds gtex_brain_max, gtex_other_max, region_* and class_* columns (raw TPM or nCPM). Values are
-    log1p transformed, then each block is standardised over its own node type. Gene nodes without an Ensembl id are
-    looked up by symbol in symbol_to_ensembl when given. Other node types (metabolites, the Reactome protein entities
-    and the membrane potential) get zeros.
+    log1p transformed, then each block is standardised over its own node type. A gene node reads each source table's
+    columns (source_column_groups) by gene_node_ensembl_ids with that table's held ids, its symbol resolved through
+    symbol_maps_of_source[prefix] when given for the table, else through symbol_to_ensembl. Reactions read the rows their
+    rules name, alias rows included (add_identifier_aliases). Other node types (metabolites, the Reactome protein
+    entities and the membrane potential) get zeros.
     """
     node_index = pd.Index(nodes.node_id, name="node_id")
     value_columns = list(gene_expression.columns)
     logged = np.log1p(gene_expression.astype(float).clip(lower=0.0))
-    known_genes = set(gene_expression.index[gene_expression.filter(like="region_").notna().any(axis=1)])
+    known_genes = set(gene_expression.index[gene_expression.filter(like=REGION_COLUMN_PREFIX).notna().any(axis=1)])
     blocks = []
 
     is_gene = (nodes.node_type == "gene").to_numpy()
-    gene_ensembl = gene_node_ensembl_ids(nodes, symbol_to_ensembl)[is_gene]
-    per_gene = logged.reindex(gene_ensembl.to_numpy())
+    per_gene = pd.DataFrame(np.nan, index=range(int(is_gene.sum())), columns=value_columns)
+    has_expression = np.zeros(int(is_gene.sum()))
+    for prefix, columns in source_column_groups(value_columns).items():
+        maps = (symbol_maps_of_source or {}).get(prefix, symbol_to_ensembl)
+        gene_ensembl = gene_node_ensembl_ids(nodes, maps, held_identifiers(logged[columns]))[is_gene]
+        per_gene[columns] = logged[columns].reindex(gene_ensembl.to_numpy()).to_numpy()
+        if prefix == REGION_COLUMN_PREFIX:
+            has_expression = gene_ensembl.isin(known_genes).astype(float).to_numpy()
     block = pd.DataFrame(0.0, index=node_index, columns=value_columns + ["has_expression"])
     block.loc[is_gene, value_columns] = standardise(per_gene).to_numpy()
-    block.loc[is_gene, "has_expression"] = gene_ensembl.isin(known_genes).astype(float).to_numpy()
+    block.loc[is_gene, "has_expression"] = has_expression
     blocks.append(block.add_prefix("gene_brain_"))
 
     is_reaction = (nodes.node_type == "reaction").to_numpy()
