@@ -21,7 +21,7 @@ import pandas as pd
 
 from mechanistic_pathway_learning.graph.node_descriptors import descriptor_blocks
 
-DOCUMENT_VERSION = 4
+DOCUMENT_VERSION = 5
 CHANGES = [
     (1, "2026-10-08", "First version: the 137 descriptor columns of the brain-expression tables and the 83 of the graph directories' own tables."),
     (2, "2026-10-08", "Only the final table (full neuronal graph with brain expression, used by the confirmatory configurations); "
@@ -32,6 +32,12 @@ CHANGES = [
                       "their own (the user's decisions of 9 October 2026: \"I like the separate annotation vector much better for "
                       "the complexes\" and \"I'm ok with regenerating the pre-registered input\"): 138 columns, 1,527 of the 1,681 "
                       "protein entity nodes filled."),
+    (5, "2026-12-14", "The v5 table (amendment item 43): 146 columns. The brain blocks take the Human Protein Atlas release 26 "
+                      "(11 regions) and the 17 cell classes of decision 9.155, and a gene node reads each source table by its "
+                      "own Ensembl id when the table holds it, else by its symbol's (brain_expression_descriptors."
+                      "gene_node_ensembl_ids), with alias rows for the Human-GEM rules. Versions 1 to 4 were not regenerated "
+                      "for the class and region changes of 23 November to 13 December 2026, so version 4 described 10 classes, "
+                      "the atlas dopaminergic class and 13 regions after the table had changed."),
 ]
 # The final descriptor table, the graph directory whose nodes it describes, and where it is used.
 FINAL_TABLE = "data/processed/node_descriptors/full_neuronal_split_descriptors_brain_expression.parquet"
@@ -54,7 +60,8 @@ METABOLITE_MEANINGS = {
 BRAIN_MEANINGS = {
     "gtex_brain_max": "largest GTEx v10 median TPM over the 13 brain tissues",
     "gtex_other_max": "largest GTEx v10 median TPM over every other tissue",
-    "has_expression": "1 when the gene (for a reaction: a gene in its rule) is in the Human Protein Atlas region table",
+    "has_expression": ("1 when the Human Protein Atlas region table holds the gene, under its own Ensembl id or its symbol's "
+                       "(for a reaction: a gene in its rule)"),
 }
 
 
@@ -139,6 +146,16 @@ def pole_text(entries: list[dict]) -> str:
     return "; ".join(f"{entry['name']} ({entry['block']}, {entry['correlation']:+.2f})" for entry in entries)
 
 
+def unnamed_component_section() -> list[str]:
+    return ["## Protein components", "",
+            "`protein_rrr_1` to `protein_rrr_64` are the reduced-rank regression of ESM-2 (esm2_t12_35M_UR50D) embeddings onto EC, "
+            "GO function, GO component, UniProt location and Pfam annotations (mechanistic_pathway_learning/graph/protein_descriptors.py, "
+            "docs/generated/protein_descriptor_report.md), averaged over a gene's reviewed entries and standardised. They are not named "
+            f"in this version: `{COMPONENT_NAMES}`, which experiments/name_protein_descriptor_components.py writes from the Pfam and "
+            "ExPASy name files, was not on the machine that generated it, and the names of an earlier version belong to an earlier fit "
+            "of the components.", ""]
+
+
 def component_section(component_names: dict, names_file: dict) -> list[str]:
     lines = ["## Protein components", "",
              "`protein_rrr_1` to `protein_rrr_64` are the reduced-rank regression of ESM-2 (esm2_t12_35M_UR50D) embeddings onto EC, "
@@ -188,8 +205,11 @@ def main() -> None:
     nodes = pd.read_parquet(Path(FINAL_GRAPH_DIR) / "nodes.parquet", columns=["node_id", "node_type", "compartment"])
     filled = columns_filled_per_node_type(table, nodes)
     unused = [column for column in table.columns if not any(column in columns for columns in filled.values())]
-    names_file = json.loads(COMPONENT_NAMES.read_text())
-    component_names = names_file["components"]
+    # The names are written by experiments/name_protein_descriptor_components.py from name sources no fetch script holds
+    # (Pfam-A.clans.tsv.gz, ExPASy enzclass.txt); without its file the components are listed by number and the document says
+    # why, rather than carrying names fitted to another fit (the protein components are refit with every rebuild).
+    names_file = json.loads(COMPONENT_NAMES.read_text()) if COMPONENT_NAMES.exists() else None
+    component_names = names_file["components"] if names_file else None
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 
     lines = [
@@ -211,7 +231,7 @@ def main() -> None:
         lines += [f"### {node_type} ({len(columns)} columns)", "", code_list(columns, component_names) if columns else "No descriptor column; all 0.", ""]
     if unused:
         lines += ["### Columns no node type fills", "", code_list(unused, component_names), ""]
-    lines += component_section(component_names, names_file)
+    lines += component_section(component_names, names_file) if names_file else unnamed_component_section()
     lines += ["## Structural features before the descriptors", "",
               "The encoders read the descriptors after the structural features of ExperimentData.structural_node_features() "
               "(experiments/run_main_model.py, node_feature_matrix). The code builds these by position, without names; the names "

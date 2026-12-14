@@ -542,3 +542,8 @@ The 27 that still skip: five ChEBI guards (`tests/test_chebi_charge_guard.py`, t
 `test_endogenous_drug_merge.py`, `test_one_hop_degree_strata.py` and `test_reactome_import.py`). No test depends on the
 Open Targets files, the OnSIDES parquet tables or the fraction-unbound database by itself; they are inputs of the
 rebuild.
+
+Added 14 December 2026: amendment item 43 of `docs/preregistration.md` pins the table the confirmatory configuration
+reads, the v5 table of 146 columns (SHA-256 `a00eab5cc8e68a6a`), with its cell-class weights and the expression tables
+of the rewired control, so the 138-column file this record compares the rebuild against (`df38d78c78ffe6d4`, under
+"The descriptor table is not the registered file") is no longer the registered one.

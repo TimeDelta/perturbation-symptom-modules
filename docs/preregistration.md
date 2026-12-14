@@ -4254,6 +4254,71 @@ at gains of 0.7 and 0.5) is of the iteration this replaces; it stays as the reco
 It changes no label, split, baseline, head, threshold or level. It is outcome-blind: no held-out set has been drawn,
 decision 1.1 being open.
 
+**43. The v5 node descriptor table is registered, and every gene node reads each expression table by the id that table
+holds it under** (the owner, 14 December 2026: "yes, fix the four stale comments and the mapping and register the v.5
+table please", choosing to fix the mapping in "All three blocks" and to "Rebuild, register new"; amends the amendment of
+9 October 2026 (fourth), which names the descriptor table at SHA-256 `df38d78c78ffe6d4`). (This amendment takes item 43;
+the fine-symptom-list draft still takes the next free number when it is registered.)
+
+(1) **What is registered.** `data/processed/node_descriptors/full_neuronal_split_descriptors_brain_expression.parquet`,
+written on 14 December 2026 from commit 3c813d38 for the v5 graph `graph_full_neuronal_split_binders` (rebuilt the same
+day by `scripts/rebuild_v5_job.sh`; its node ids are those of `graph_full_neuronal_split`, on which the table is
+placed): 49,392 rows, 146 columns, SHA-256 `a00eab5cc8e68a6a1287ad88ec685a2f2603056d04f853a1839f3918edc7b390`. Its
+blocks are metabolite 10, reaction_ec 8, protein 66 (the 64 components and two flags), gene_brain 31 and reaction_brain
+31. Each brain block is GTEx v10's brain and other maxima, the 11 regions of the Human Protein Atlas release 26
+(decision 9.155), the 17 cell classes of decision 9.155 (6) to (13) and (15), and has_expression
+(`docs/generated/node_descriptor_columns.md`, version 5). Registered beside it, as the inputs the confirmatory
+configuration reads with it: the cell-class weights
+`data/processed/cell_class_weights/full_neuronal_split_cell_class_weights.parquet` (49,392 rows, 26 columns, SHA-256
+`bf0c6d38eb550f7782f2e4ea8075a4f599d676fd35e60a2613906c013daab849`), and the two tables the rewired control recomputes
+its reactions from, `data/processed/brain_expression/gene_expression_for_descriptors.parquet` (SHA-256
+`f407905de706d583e43fa8b63174d291a395e4ee98ab72c6bf81b6d577d6e81a`) and `class_expression_for_weights.parquet` (SHA-256
+`b725a5b7a63d54ae861d20f2c7c1120b46a029541d4e7a5e7bd9595ca1576b0f`). The v5 compound graph
+`graph_full_neuronal_split_binders_drugs_v5` reads the same two tables with a row of zeros (descriptors) and of ones
+(weights) for each compound and allele node: `full_neuronal_split_drugs_v5_descriptors_brain_expression.parquet` (49,652
+rows, SHA-256 `37c93e18473d1dacc2da7a28d9665ec7706aff14a4b460dfb8d143e979c2cb8b`) and
+`full_neuronal_split_drugs_v5_cell_class_weights.parquet` (SHA-256
+`dfca46df9d5717429954233e0c4d9c07ee81a2e570d3c813219a11af02b99231`). The weights' 25 classes and all_cells are the 17
+brain classes, thyroid, pancreatic islet and pituitary of decision 9.76, and the five classes that stay atlas-derived
+under 9.155 (15). The pineal class of 9.76 is not among them: its source, GEO GSE100472, which the owner supplied, is
+not on the machine that built them, and `experiments/build_cell_class_weights.py` builds without a class whose source is
+absent.
+
+(2) **The mapping.** Until this amendment a gene node took one Ensembl id for every table: its own when it had one, else
+its symbol's through the HPA region table's unambiguous map. A table that held the gene under another id gave it no
+value: SLC37A4 is ENSG00000281500 in Human-GEM and ENSG00000137700 in HPA and GTEx. Now a gene node reads each source
+table by its own id when that table holds it, else by the first id its symbol resolves to, through that table's maps in
+order, that the table holds: GTEx through the region map, then GTEx's own Description map; the regions through the
+region map; the classes through the region map, then the HPA cell-type table's map, which the graph's
+`cell_class_expression_known` already read (`build_physiology_graph.load_cell_class_expression`). Each table also takes
+an alias row for a gene node's own id that it lacks but holds under its symbol's id, so a Human-GEM rule naming the own
+id reads what its gene node reads (`brain_expression_descriptors.add_identifier_aliases`). The region map comes first in
+every order, so no gene that read a value before reads another: GTEx read through its own map alone would lose 27 genes
+the region map places, BMAL1 and GBA1 among them, and GTEx's map added to the classes would give 4 genes a class value
+that `cell_class_expression_known` does not.
+
+(3) **What it changed**, measured on `graph_full_neuronal` of 14 December 2026: no gene or reaction loses a value and no
+gene's raw value changes. GTEx gains 48 gene nodes (12,620 to 12,668), the regions 3 (PPIAL4C, SLC37A4 and SOD2; 12,635
+to 12,638) and the classes 3 (MKKS, NOX5 and SLC37A4; 12,561 to 12,564), and the class block now agrees with
+`cell_class_expression_known` on all 12,819 gene nodes. Six reactions name an aliased id (MAR01621, MAR03960, MAR04856,
+MAR06386, MAR08410 and MAR09492): reactions with region expression go from 7,732 to 7,736, and an "or" rule that already
+had a value takes the aliased gene into its maximum. Each column is standardised over the nodes with a value, so the
+standardised values of every node move slightly. In the cell-class weights exactly seven of 36,674 rows of
+`graph_full_neuronal` change: SLC37A4, MKKS and NOX5, the reactions MAR01621, MAR04856 and MAR06386, and the complex
+RCTE_6809211, of which NOX5 is a member. The rewired control's tables reproduce the stored reaction rows with a largest
+difference of 0.0, and the graph files the rebuild rewrote are byte-identical.
+
+(4) **What it replaces.** The 138-column table of 9 October 2026 (SHA-256 `df38d78c78ffe6d4`), which the rebuild of 10
+October 2026 reproduced in shape and not in bytes (`docs/data_layer_rebuild.md`) and which no later build could
+reproduce: decision 9.155 replaced its 10 HPA classes and the atlas dopaminergic class with 17 classes, and HPA's
+release 26 replaced its 13 regions with 11, which is the 8 columns between 138 and 146. The table the v5 rebuild wrote
+earlier on 14 December 2026, before this mapping, is kept in `data/processed/predates_descriptor_mapping_2026-12-14/`
+and is not registered.
+
+It changes no label, split, baseline, head, threshold or level. has_expression keeps its meaning, a gene the HPA region
+table holds, and now counts a gene the table holds under its symbol's id. It is outcome-blind: no held-out set has been
+drawn, decision 1.1's draw waiting on the owner's go-ahead.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;
