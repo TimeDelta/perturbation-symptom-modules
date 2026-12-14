@@ -510,8 +510,9 @@ def test_the_v5_drug_graph_reads_the_v5_carrier_table_the_fine_stage_writes_befo
     v5 evidence table's drugs and the fraction-unbound database, and the v5 drug graph's step reads it; until then that
     step read the v4 table, so a drug the v4 table does not hold took no carrier. The graph step must name the table the
     fine stage writes, and the step writing it must run after the v5 evidence table whose drugs it reads, after the
-    label fetch for those drugs, and before the graph, all within the fine stage. Read from the script's text in the
-    order the steps run."""
+    label fetch for those drugs, and before the graph, all within the fine stage. Since 14 December 2026 the writer also
+    reads the other agencies' binding sentences of decision 9.176. Read from the script's text in the order the steps
+    run."""
     from experiments.check_rebuild_inputs import STEP_LINE, expand
 
     lines = Path(REBUILD_SCRIPT).read_text().replace("\\\n", " ").splitlines()
@@ -535,6 +536,7 @@ def test_the_v5_drug_graph_reads_the_v5_carrier_table_the_fine_stage_writes_befo
     assert "experiments/scope_label_plasma_binder_coverage.py" in writer_command, writer_command
     assert re.search(r"--carrier-table\s+" + re.escape(table) + r"(\s|$)", writer_command), writer_command
     assert re.search(r'--evidence-dir\s+"\$processed/evidence_full_v5"(\s|$)', writer_command), writer_command
+    assert re.search(r"--second-agency-sentences\s+configs/second_agency_binding_sentences\.csv(\s|$)", writer_command), writer_command
     label_fetch = "data/raw/fda_labels/.complete_v5"
     assert re.search(r"fetch_fda_label_protein_binding\.py\s+--evidence-dir\s+\$processed/evidence_full_v5(\s|$)",
                      command_of(label_fetch)), command_of(label_fetch)

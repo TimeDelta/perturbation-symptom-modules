@@ -2,12 +2,22 @@
 
 The plasma carriage edges of docs/generated/plasma_binder_graph.md need to know which plasma protein holds a drug. The pinned
 fraction-unbound database gives that for 27 of the 142 drugs of the table docs/generated/fraction_unbound_coverage.md
-counts and names orosomucoid for 11 of them; the page this script writes counts it for the table it reads. This script asks how much further the drug labels reach, and whether they agree
-with the database where both speak, which is the only check available on a new source of the same fact.
+counts and names orosomucoid for 11 of them; the page this script writes counts it for the table it reads. This script
+asks how much further the drug labels reach, and whether they agree with the database where both speak, which is the
+only check available on a new source of the same fact.
 
 A drug is assigned a carrier only when its label sentences name exactly one of albumin and orosomucoid, outside a
 negation. Sentences that name both are reported as "both" rather than resolved, and every assignment carries the
 sentence and the label's set_id so a reader can check the claim rather than take it.
+
+A drug openFDA serves no label for is read, with --second-agency-sentences, from the plasma-protein-binding sentences
+of another English-language medicines agency's label (Health Canada, EMA, HPRA, MHRA, Medsafe, the TGA's product
+information), collected verbatim by the research passes of 14 December 2026 (configs/second_agency_binding_sentences.csv;
+decision 9.176). The same reader reads them, so one carrier is read one way whichever agency's label states it
+(CLAUDE.md, the uniform-method rule). An agency's assessment report is read only when none of that drug's label
+sentences names a carrier (the owner's ruling of 14 December 2026, decision 9.176), and the table's source column says
+which kind of text the carrier rests on. A row with no sentence records a document that was not read or holds no binding
+sentence, and is not read.
 
 Reads the cache of experiments/fetch_fda_label_protein_binding.py and the pinned database. Writes
 docs/generated/label_plasma_binders.md and configs/drug_plasma_carriers.csv, the same readings as a table a graph build can
@@ -148,6 +158,43 @@ def carrier_of_drug(cached: dict, other_drugs: frozenset[str] = frozenset()) -> 
     return reading
 
 
+SECOND_AGENCY_LABEL = "label"
+SECOND_AGENCY_ASSESSMENT_REPORT = "assessment report"
+
+
+def second_agency_reading(drug: str, perturbation_id: str, sentence_rows: pd.DataFrame,
+                          other_drugs: frozenset[str] = frozenset()) -> dict | None:
+    """One drug's carrier reading from another agency's documents (module docstring), or None when no row holds a
+    sentence. Each document is one label for carrier_of_drug, its set_id "agency: identifier" and its effective time
+    the document's date. The label sentences are read first; the assessment-report sentences only when those name no
+    carrier. The reading's label_source says which, with the agencies whose documents name the carrier read."""
+    with_a_sentence = sentence_rows[sentence_rows.sentence.fillna("").str.strip() != ""]
+    if with_a_sentence.empty:
+        return None
+    reading = None
+    for kind in (SECOND_AGENCY_LABEL, SECOND_AGENCY_ASSESSMENT_REPORT):
+        of_kind = with_a_sentence[with_a_sentence.document_kind == kind]
+        documents = [{"set_id": f"{agency}: {identifier}", "effective_time": date, "sentences": list(group.sentence)}
+                     for (agency, identifier, date), group in of_kind.groupby(["agency", "document_identifier", "document_date"], sort=True)]
+        if not documents:
+            continue
+        cached = {"drug": drug, "perturbation_id": perturbation_id, "labels": documents}
+        reading = carrier_of_drug(cached, other_drugs)
+        if reading["carrier"]:
+            naming = sorted({document["set_id"].split(":")[0] for document in documents
+                             if carrier_of_drug({**cached, "labels": [document]}, other_drugs)["carrier"]})
+            reading["label_source"] = f"second-agency {kind} ({'; '.join(naming)})"
+            reading["second_agency_documents"] = len(documents)
+            return reading
+    return reading
+
+
+def label_version(set_id: str) -> str:
+    """How the page names a label: an openFDA set_id by its first eight characters, another agency's document
+    ("agency: identifier", second_agency_reading) in full."""
+    return set_id if ":" in set_id else set_id[:8]
+
+
 def quoted(sentence: str, width: int = 240) -> str:
     """The sentence, shortened around the carrier it names so the quote carries the claim it rests on.
 
@@ -184,7 +231,8 @@ def carrier_table(readings: pd.DataFrame) -> pd.DataFrame:
     """One row per drug with a carrier from the label, the database or both, the two agreeing where both speak.
 
     readings: the per-drug label readings with measured_carrier joined. The carrier column is what a carriage edge
-    takes; source says which of the two it rests on, and a drug the sources disagree on has no row."""
+    takes; source says which of the two it rests on, and a drug the sources disagree on has no row. A reading's
+    label_source names the label it rests on when that is not the US label (second_agency_reading)."""
     rows = []
     for reading in readings.sort_values("perturbation_id").itertuples(index=False):
         label_carrier, database_carrier = reading.carrier, reading.measured_carrier
@@ -193,8 +241,9 @@ def carrier_table(readings: pd.DataFrame) -> pd.DataFrame:
         if label_carrier and database_carrier and label_carrier != database_carrier:
             continue
         sentence = getattr(reading, "sentence", "")
+        label = getattr(reading, "label_source", "") or "label"
         rows.append({"perturbation_id": reading.perturbation_id, "drug": reading.drug, "carrier": label_carrier or database_carrier,
-                     "source": "label and database" if label_carrier and database_carrier else ("label" if label_carrier else "database"),
+                     "source": f"{label} and database" if label_carrier and database_carrier else (label if label_carrier else "database"),
                      "label_carrier": label_carrier, "database_carrier": database_carrier,
                      "label_names_the_drug": bool(reading.names_the_drug) if label_carrier else "",
                      "label_set_id": getattr(reading, "set_id", "") if label_carrier else "",
@@ -213,6 +262,9 @@ def main() -> int:
                         help="read the cached labels of this evidence table's drugs only. Without it every cached label is read, and the cache "
                              "grows whenever labels are fetched for a wider table, so a table is reproducible only with this set")
     parser.add_argument("--document", type=Path, default=OUTPUT_DOCUMENT, help="where the report is written")
+    parser.add_argument("--second-agency-sentences", type=Path, default=None,
+                        help="another agency's binding sentences (configs/second_agency_binding_sentences.csv), read for a drug "
+                             "openFDA serves no label for (module docstring); without it such a drug is read from the database alone")
     arguments = parser.parse_args()
 
     cached_labels = [json.loads(path.read_text()) for path in sorted(arguments.cache_dir.glob("*.json"))]
@@ -224,13 +276,30 @@ def main() -> int:
     drug_names = frozenset(name.lower() for cached in cached_labels for name in search_names_of(cached))
     readings = [carrier_of_drug(cached, (drug_names | COMBINATION_PARTNERS) - {name.lower() for name in search_names_of(cached)})
                 for cached in cached_labels]
+    second_agency_rows = (pd.read_csv(arguments.second_agency_sentences, dtype=str).fillna("")
+                          if arguments.second_agency_sentences is not None else pd.DataFrame(columns=["perturbation_id"]))
+    read_elsewhere = []
+    for position, (cached, reading) in enumerate(zip(cached_labels, readings)):
+        rows_of_the_drug = second_agency_rows[second_agency_rows.perturbation_id == cached.get("perturbation_id")]
+        if reading["labels"] or rows_of_the_drug.empty:
+            continue
+        other = second_agency_reading(reading["drug"], reading["perturbation_id"], rows_of_the_drug,
+                                      (drug_names | COMBINATION_PARTNERS) - {name.lower() for name in search_names_of(cached)})
+        read_elsewhere.append(reading["drug"])
+        if other is not None:
+            # "labels" keeps counting the US labels openFDA serves; the other agency's documents are counted apart
+            readings[position] = {**other, "labels": 0, "also_searched_as": reading["also_searched_as"]}
     table = pd.DataFrame(readings).sort_values("drug")
+    if "label_source" not in table.columns:
+        table["label_source"] = ""
+    table["label_source"] = table.label_source.fillna("")
     measured = measured_carriers(arguments.fraction_unbound_database) if arguments.fraction_unbound_database.exists() else {}
     # the database is read by the drug's search names too, the evidence table's name first
     table["measured_carrier"] = [next((measured[name] for name in [drug.lower(), *[other.lower() for other in also.split("; ") if other]]
                                        if name in measured), "")
                                  for drug, also in zip(table.drug, table.also_searched_as)]
     also_searched = table[table.also_searched_as != ""]
+    carried_elsewhere = table[(table.label_source != "") & (table.carrier != "")]
     with_a_carrier = table[table.carrier != ""]
     both_sources = with_a_carrier[with_a_carrier.measured_carrier != ""]
     agreeing = both_sources[both_sources.carrier == both_sources.measured_carrier]
@@ -245,7 +314,8 @@ def main() -> int:
         # written again
         provenance_stamp("experiments/scope_label_plasma_binder_coverage.py",
                          [f"the cached openFDA labels ({arguments.cache_dir})", str(arguments.fraction_unbound_database)]
-                         + ([str(arguments.evidence_dir)] if arguments.evidence_dir is not None else [])),
+                         + ([str(arguments.evidence_dir)] if arguments.evidence_dir is not None else [])
+                         + ([str(arguments.second_agency_sentences)] if arguments.second_agency_sentences is not None else [])),
         "",
         "The user, 9 October 2026: \"i just want better coverage and i think it's possible to obtain in a valid way\". "
         f"The pinned fraction-unbound database gives the carrier identity for {int((table.measured_carrier != '').sum())} of "
@@ -260,6 +330,11 @@ def main() -> int:
         f"- drugs queried: **{len(table)}**; drugs openFDA serves a label for: **{int((table.labels > 0).sum())}**",
         f"- drugs also searched under an RxNorm ingredient name: **{len(also_searched)}**"
         + ("" if also_searched.empty else " (" + ", ".join(f"{row.drug} as {row.also_searched_as}" for row in also_searched.itertuples(index=False)) + ")"),
+        *([] if arguments.second_agency_sentences is None else [
+            f"- drugs with no openFDA label read from another agency's documents "
+            f"({arguments.second_agency_sentences}): **{len(read_elsewhere)}**, of which **{len(carried_elsewhere)}** name a carrier"
+            + ("" if carried_elsewhere.empty else " (" + ", ".join(f"{row.drug}, {row.carrier}, from the {row.label_source}"
+                                                                  for row in carried_elsewhere.itertuples(index=False)) + ")")]),
         f"- drugs whose carrier sentence names the drug itself: **{int(with_a_carrier.names_the_drug.sum())}** of "
         f"{len(with_a_carrier)}; the others rest on a sentence about a class or a metabolite and are marked below",
         f"- drugs whose label names a carrier: **{len(with_a_carrier)}** "
@@ -279,11 +354,11 @@ def main() -> int:
     else:
         lines.append("Nowhere: every drug both sources name takes the same carrier from each.")
     lines += ["", "## The carrier each label names", "",
-              "| drug | carrier | database | names the drug | label set_id | effective | sentence |",
+              "| drug | carrier | database | names the drug | label (openFDA set_id, or agency: document) | effective | sentence |",
               "| --- | --- | --- | --- | --- | --- | --- |"]
     for row in with_a_carrier.itertuples(index=False):
         lines.append(f"| {row.drug} | {row.carrier} | {row.measured_carrier or '-'} | "
-                     f"{'yes' if row.names_the_drug else 'NO'} | `{getattr(row, 'set_id', '')[:8]}` | "
+                     f"{'yes' if row.names_the_drug else 'NO'} | `{label_version(getattr(row, 'set_id', ''))}` | "
                      f"{getattr(row, 'effective_time', '')} | {quoted(getattr(row, 'sentence', ''))} |")
     silent = table[table.carrier == ""]
     lines += ["", "## The drugs whose labels name no carrier", "",

@@ -387,7 +387,9 @@ if [ "$stage" = "fine" ]; then
   # also tries a drug's one RxNorm ingredient name and, for labels without harmonised openfda fields, their product data
   # (the fetch's docstring); a drug the earlier search found a label for is found by the same first query, so the v5 cache,
   # refetched that day for every v5 drug it held no label for (--refetch-without-a-label), holds one method's labels
-  # across the table (CLAUDE.md, the uniform-method rule). The v3 and v4 tables were read before and are history. The table and its page are written into the tree, as v4's are, and committed by a session
+  # across the table (CLAUDE.md, the uniform-method rule). A drug openFDA serves no label for is read from another
+  # agency's label sentences, and an assessment report's only where those name no carrier (--second-agency-sentences,
+  # decision 9.176, since 14 December 2026). The v3 and v4 tables were read before and are history. The table and its page are written into the tree, as v4's are, and committed by a session
   # after the rebuild. Until 6 December 2026 the v5 drug graph read the v4 table, so a drug that table does not hold took
   # no carrier. The rows read here for the drugs v5 adds are the reader's own; item 37j registers every carrier identity
   # still to be sourced as [P 14].
@@ -395,7 +397,8 @@ if [ "$stage" = "fine" ]; then
     bash -c "python experiments/fetch_fda_label_protein_binding.py --evidence-dir $processed/evidence_full_v5 && touch data/raw/fda_labels/.complete_v5"
   step configs/drug_plasma_carriers_v5.csv "plasma carriers of the v5 table's drugs, from the labels and the fraction-unbound database" \
     python experiments/scope_label_plasma_binder_coverage.py --evidence-dir "$processed/evidence_full_v5" \
-      --carrier-table configs/drug_plasma_carriers_v5.csv --document docs/generated/label_plasma_binders_v5.md
+      --carrier-table configs/drug_plasma_carriers_v5.csv --document docs/generated/label_plasma_binders_v5.md \
+      --second-agency-sentences configs/second_agency_binding_sentences.csv
   # The same table with --weighting reliability: each pair's weight is the global scale times its Dawid-Skene posterior,
   # the registered default of configs/evidence_assembly.yaml (mode: learned_reliability) and of amendment item 12d
   # ("Under the registered default weighting the class's weight comes from the fit"). Since decision 9.90 the

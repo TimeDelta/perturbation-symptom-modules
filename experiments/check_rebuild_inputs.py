@@ -98,8 +98,10 @@ RUN_TIME_VARIABLES = ("graph", "suffix")
 #   the drug graphs: experiments/build_drug_entry_node_variant.py reads the carrier table its step names, the default
 #     configs/drug_plasma_carriers.csv for the v3 graph (the key's slash keeps it to that directory) and the v4 table
 #     for the two v4 graphs, and the neomorphic alleles for the v5 graph; the v5 assembler reads the neomorphic alleles
-#     too, under --allele-perturbations. The v5 carrier table is not listed: the fine stage writes it, so it is in the
-#     tree only once a session commits it, and the test that every input named here exists would fail before then.
+#     too, under --allele-perturbations. The v5 carrier table was not listed until 14 December 2026, when it had been
+#     committed: the fine stage writes it, so it is in the tree only once a session commits it, and the test that every
+#     input named here exists would have failed before then. The v5 carrier table itself is written from the other
+#     agencies' binding sentences of decision 9.176 (configs/second_agency_binding_sentences.csv), watched since that day.
 #     The clearing enzymes stay under the coarser "drugs", as they were before 6 December 2026;
 #   the v5 label tables (watched since 6 December 2026, when the fine stage began passing decision 9.92's flags): the
 #     two v5 label selections (key better_v2_full_v5) read the statin-trial negatives under
@@ -139,7 +141,8 @@ INPUTS_OF_OUTPUT: tuple[tuple[str, tuple[str, ...]], ...] = (
                   "docs/curated_alternative_members.csv")),
     ("binders_drugs/", ("configs/drug_plasma_carriers.csv",)),
     ("binders_drugs_v4", ("configs/drug_plasma_carriers_v4.csv",)),
-    ("binders_drugs_v5", ("configs/neomorphic_alleles.csv",)),
+    ("binders_drugs_v5", ("configs/neomorphic_alleles.csv", "configs/drug_plasma_carriers_v5.csv")),
+    ("drug_plasma_carriers_v5", ("configs/second_agency_binding_sentences.csv",)),
     ("evidence_full_v5", ("configs/neomorphic_alleles.csv",
                           "configs/allele_mechanism_adjudications.csv",
                           "docs/symptom_crosswalk_fine.csv")),
