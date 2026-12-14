@@ -315,6 +315,13 @@ pin = {"url": "https://storage.googleapis.com/public-download-files/hgnc/archive
 PIN
 fi
 
+# HGNC gene-group tables, the group names and the parent-child hierarchy, for the node classes the graph explorer's
+# export writes (experiments/export_explorer_files.py); same provider and licence as the complete set above. These are
+# rolling addresses with no monthly archive copy, so the hashes are the files read on 14 December 2026 and a later file
+# is reported as DRIFT.
+fetch "$raw_directory/hgnc/genefamily/family.csv" "https://storage.googleapis.com/public-download-files/hgnc/csv/csv/genefamily_db_tables/family.csv" 919f6d3ea0cb990671fbe82cdd434837b044d9448e143f5d2edad9f9b619fd46
+fetch "$raw_directory/hgnc/genefamily/hierarchy.csv" "https://storage.googleapis.com/public-download-files/hgnc/csv/csv/genefamily_db_tables/hierarchy.csv" 66e806912544ec5cf398e4c1c40206caf6d4f7e78eecc89cefa1254acd3c0004
+
 # UniProt reviewed human proteins whose cofactor annotation names Mn(2+) (ChEBI 29035), for the manganese variant
 # (experiments/build_manganese_graph_variant.py). The old container held this file with no script behind it; the
 # query below returned 281 entries on release 2026_03, which is the 93 requiring manganese alone plus the 188
