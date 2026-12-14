@@ -471,7 +471,8 @@
     "docs/generated/label_plasma_binders_v5.md": {
       "class": "generated",
       "generator": "experiments/scope_label_plasma_binder_coverage.py",
-      "family": "label_plasma_binders"
+      "family": "label_plasma_binders",
+      "current": true
     },
     "docs/label_source_review.md": {
       "class": "record",
