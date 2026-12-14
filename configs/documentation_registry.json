@@ -1485,6 +1485,11 @@
       "recorded": "2026-11-28",
       "what": "what the independent Fable checks of 28 November 2026 of the item 37a, 37c, 37d, 37e, 37g, 37j and 37k passes, and the item 37n pass, found, with each one's contradictions with the rulings draft or the record and its questions for the owner verbatim, the independent quote checks' notes beneath them, and a link to each record; nothing ruled, the rulings draft not edited"
     },
+    "docs/drafts/planted_head_checks_build.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-01",
+      "what": "the working log of the engineering pass that built and ran experiments/run_planted_head_checks.py, the planted head checks of decision 9.158 (16) to (19): what was read and built, the gate tabulations and timings, the design choices no ruling fixes (among them the sensitivity link arm started half open), the full grid's run and the commits; committed on 14 December 2026 from the pass's worktree, with a dated note giving the hashes the commits landed under; no results interpreted"
+    },
     "docs/drafts/planted_head_checks_rerun_build.progress.md": {
       "class": "draft",
       "recorded": "2026-12-02",
