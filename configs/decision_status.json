@@ -846,6 +846,12 @@
    "reason": "ruled 13 December 2026: the v5 rebuild runs every stage without waiting for P5 or P9; owed by a session: P5's coverage of the 38 medications once the job has written the v5 list, then the owner's rulings on O1 to O12 and the compound graph rebuilt; P9 on Fable, then the label stages and the compound graph rerun if its answer changes them",
    "row_sha256": "9178b1e3db793f7c8326e7f9d1f12aa6e408fe4aba0a7719b27ac7eea1344c8b",
    "checked": "2026-12-13"
+  },
+  "9.176": {
+   "class": "session",
+   "reason": "ruled and built 14 December 2026: other agencies' labels and assessment reports for the carrier of a compound openFDA serves no label for; owed by a session: the MHRA retries (ten compounds' UK SmPCs, benperidol, the promazine syrup) once its service answers; then budipine's German label, a scope question for the owner",
+   "row_sha256": "24be6bb81f254f26224e2be6b675a3ee7d3a939810fe10a3f28916f856ac79ff",
+   "checked": "2026-12-14"
   }
  }
 }

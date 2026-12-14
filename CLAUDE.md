@@ -123,6 +123,12 @@ against them before it is acted on.
   answers. Two renderings of one document are one source (DailyMed and openFDA serving the same SPL; a mirror of a
   paper). Each curated row names its sources; a row resting on one source says so and says which second sources were
   tried, and a disagreement between sources is recorded beside the row, not settled silently.
+- **A label's sentences are quoted verbatim** (the owner, 14 December 2026: "Quote the sentences", for the binding
+  sentences of the second-agency passes of decision 9.176, and, asked whether that holds for the label and monograph
+  sentences later passes quote: "All label sentences"). A sentence of any medicines agency's label, product
+  monograph, data sheet or product information may be committed word for word, with its document's address, saved
+  copy and SHA-256. The agency's terms are still verified and recorded in `docs/data_sources.md`, and the saved
+  document stays out of git, as every third-party page does.
 - **A failed source is not a finished search.** "Always try to find a second reputable source when one fails.
   That's the best rule" (15 October 2026). When a source is missing a record, refuses, or cannot be read, name a
   second reputable source and try it before reporting absence. Absence is reported only after the second source,

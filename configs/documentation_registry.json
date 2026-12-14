@@ -6106,6 +6106,36 @@
       "class": "draft",
       "recorded": "2026-12-04",
       "what": "the working log of the engineering pass that built decision 9.97 as ruled on 8 November 2026: GNG2 into ADCY5 as G beta gamma's conditional stimulation, a relation type of its own, and the G-protein-to-cyclase evidence status as a family of the edge evidence of 9.57 (configs/g_protein_cyclase_edge_evidence.csv), with what the row leaves to the owner; engineering only, no source read or interpreted"
+    },
+    "docs/records/2026-12/second_agency_carriers_2026-12-14_a.md": {
+      "class": "record",
+      "recorded": "2026-12-14",
+      "append_only": true,
+      "what": "research pass A of decision 9.176 on Fable: the plasma-protein-binding sentences of eleven v5 compounds openFDA serves no label for, in the labels of Health Canada, HPRA, the MHRA, Medsafe and the TGA's product information, with its table second_agency_carriers_2026-12-14_a.csv"
+    },
+    "docs/records/2026-12/second_agency_carriers_2026-12-14_a.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-14",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/second_agency_carriers_2026-12-14_a.md"
+    },
+    "docs/records/2026-12/second_agency_carriers_2026-12-14_b.md": {
+      "class": "record",
+      "recorded": "2026-12-14",
+      "append_only": true,
+      "what": "research pass B of decision 9.176 on Fable: the plasma-protein-binding sentences of eleven v5 compounds openFDA serves no label for, in the labels and assessment reports of the EMA, Health Canada, HPRA, the MHRA, Medsafe, the TGA and the Swedish agency's English SmPC, with its table second_agency_carriers_2026-12-14_b.csv"
+    },
+    "docs/records/2026-12/second_agency_carriers_2026-12-14_b.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-14",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/second_agency_carriers_2026-12-14_b.md"
+    },
+    "docs/records/2026-12/second_agency_carriers_2026-12-14.filing.md": {
+      "class": "record",
+      "recorded": "2026-12-14",
+      "append_only": true,
+      "what": "the filing of the two second-agency passes of decision 9.176 on Opus: the merged table configs/second_agency_binding_sentences.csv, the quotation and SHA-256 check, the licences of Medsafe, medsinfo.com.au and the Swedish agency, and the owner's rulings of 14 December 2026"
     }
   }
 }

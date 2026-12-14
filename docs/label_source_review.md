@@ -4919,3 +4919,37 @@ member, with no archive or member comment, and neither file holds a licence text
 statement. **For the owner**, from the record's section 1.5: the pinned `rna_single_nuclei_cluster_type.tsv.zip` is
 not listed on HPA's version 26.0 data page, which documents `rna_single_nuclei_cell_type.tsv.zip` instead; the licence
 is the same for both, and which of the two is pinned is the owner's.
+
+## 50. The second-agency binding sentences and three further hosts (14 December 2026, decision 9.176)
+
+Two research passes on Fable on 14 December 2026 read the plasma-protein-binding sentences of the 22 v5 compounds
+openFDA serves no label for, in the labels of Health Canada, the EMA, HPRA, the MHRA, Medsafe and the TGA, and in one
+English mutual-recognition SmPC on the Swedish agency's host (`docs/records/2026-12/second_agency_carriers_2026-12-14_a.md`
+and `_b.md`; the merged table is `configs/second_agency_binding_sentences.csv`). The licences below were read on Opus
+that day; the filing record `docs/records/2026-12/second_agency_carriers_2026-12-14.filing.md` holds the checks.
+
+**50.1 Quotation.** Sections 48.2 and 48.3 left open, for the owner, whether a sentence of sponsor-held text may be
+quoted in a public repository on quotation alone. Asked what of these passes may be committed, with HPRA's terms and
+the TGA's reservation of rights named and the session recommending the readings without the sentences, the owner
+answered "Quote the sentences". The sentences of these passes are committed verbatim. Asked whether that holds for
+the label and monograph sentences later passes quote, the owner answered "All label sentences"; CLAUDE.md states it
+under "Reading sources".
+
+**50.2 Medsafe (New Zealand), verified.** "Data sheets and CMI published on the Medsafe web site remain the property
+of the sponsor (pharmaceutical company) who owns the rights to distribute the medicine. Reproduction of data sheets
+and CMI for personal, clinical, or academic use is encouraged provided the content is not changed in any way. Users
+should acknowledge the Medsafe web site as the source of the material, or include a link to the Medsafe web site."
+(www.medsafe.govt.nz/Other/siteinfo.asp, "Copyright", read 14 December 2026 with `experiments/read_public_page.py`;
+SHA-256 `ae0216b2d08b725f3ea4c201391af23146a0e02f6c91abb080c48ef20558274c`). No second statement of these terms was
+found: the saved text of the 16 data sheets read holds no copyright notice.
+
+**50.3 medsinfo.com.au, unverified.** A web search found no terms page; the home page (SHA-256 first 16
+`5d1d749dd79ff991`) is rendered by script and its saved text holds no terms; `/about` answered a check that the visitor
+is human and was not read; the saved text of the nine product information PDFs read there holds no copyright notice.
+The documents are the TGA-approved product information, so the TGA's notice of section 48.3 is the nearest statement
+of terms read. For the owner to open: https://medsinfo.com.au/.
+
+**50.4 Swedish Medical Products Agency (docetp.mpa.se), unverified.** Two web searches found no page stating the
+agency's reuse terms; its English home page (SHA-256 first 16 `88f2e86f4c657b61`) is rendered by script and its saved
+text holds no link to terms; the saved text of the one PDF read holds no copyright notice. For the owner to open:
+https://www.lakemedelsverket.se/en.
