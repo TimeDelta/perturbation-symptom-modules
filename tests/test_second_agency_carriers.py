@@ -12,7 +12,7 @@ import sys
 import pandas as pd
 
 from experiments.scope_label_plasma_binder_coverage import (SECOND_AGENCY_ASSESSMENT_REPORT, SECOND_AGENCY_LABEL,
-                                                             carrier_table, main, second_agency_reading)
+                                                             carrier_table, main, second_agency_reading, sources_agree)
 
 SENTENCE_TABLE = "configs/second_agency_binding_sentences.csv"
 
@@ -117,3 +117,20 @@ def test_every_committed_sentence_names_its_saved_copy():
     for column in ("agency", "host", "address", "saved_copy", "document_identifier"):
         assert (quoted[column] != "").all(), column
     assert quoted.sha256.str.fullmatch(r"[0-9a-f]{64}").all()
+
+
+def test_a_label_naming_both_proteins_agrees_with_a_database_naming_one():
+    """The owner, 14 December 2026, "Both", for reboxetine: its labels name both proteins, orosomucoid's affinity
+    "markedly higher", and its database row names orosomucoid. A label naming one protein against a database naming
+    both was not ruled on and stays a disagreement."""
+    assert sources_agree("both", "orosomucoid") and sources_agree("both", "albumin") and sources_agree("albumin", "albumin")
+    assert not sources_agree("albumin", "orosomucoid") and not sources_agree("albumin", "both")
+    readings = pd.DataFrame([
+        {"perturbation_id": pid, "drug": drug, "carrier": label, "measured_carrier": database, "names_the_drug": True,
+         "set_id": "HPRA (Ireland): PA1", "effective_time": "2020", "sentence": "s", "label_source": "second-agency label (HPRA (Ireland))"}
+        for pid, drug, label, database in [("CID1", "reboxetine", "both", "orosomucoid"), ("CID2", "one", "albumin", "orosomucoid"),
+                                           ("CID3", "two", "albumin", "both")]])
+    table = carrier_table(readings).set_index("drug")
+    assert list(table.index) == ["reboxetine"]
+    assert table.loc["reboxetine", ["carrier", "source", "label_carrier", "database_carrier"]].tolist() == [
+        "both", "second-agency label (HPRA (Ireland)) and database", "both", "orosomucoid"]

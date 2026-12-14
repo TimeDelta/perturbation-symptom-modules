@@ -23,8 +23,9 @@ Reads the cache of experiments/fetch_fda_label_protein_binding.py and the pinned
 docs/generated/label_plasma_binders.md and configs/drug_plasma_carriers.csv, the same readings as a table a graph build can
 read (experiments/build_drug_entry_node_variant.py): one row per drug either source names a carrier for, with the
 carrier each source gives, the label version and the sentence. A drug the two sources disagree on is left out of the
-table and listed in the document, because no rule resolves a disagreement yet (docs/research_summary.md, 10 October
-2026). Adds no edge and changes no graph.
+table and listed in the document (docs/research_summary.md, 10 October 2026), with one rule since 14 December 2026: a
+label that names both proteins and a database that names one of them agree, and the carrier is both (sources_agree;
+the owner's ruling for reboxetine, decision 9.176). Adds no edge and changes no graph.
 
 Usage:
   python experiments/scope_label_plasma_binder_coverage.py --evidence-dir data/processed/evidence_full_v3_parkinsonism
@@ -227,18 +228,28 @@ def measured_carriers(database_path: Path) -> dict[str, str]:
             for drug, binders in carriers.items()}
 
 
+def sources_agree(label_carrier: str, database_carrier: str) -> bool:
+    """Whether the label's carrier and the database's agree, both being named. They agree when they are the same, and
+    when the label names both proteins and the database one of them (the owner, 14 December 2026, "Both", for
+    reboxetine, whose labels name both proteins with orosomucoid's affinity "markedly higher" and whose database row
+    names orosomucoid; decision 9.176). A label naming one protein against a database naming both is not ruled on and
+    stays a disagreement."""
+    return label_carrier == database_carrier or (label_carrier == "both" and database_carrier in ("albumin", "orosomucoid"))
+
+
 def carrier_table(readings: pd.DataFrame) -> pd.DataFrame:
     """One row per drug with a carrier from the label, the database or both, the two agreeing where both speak.
 
     readings: the per-drug label readings with measured_carrier joined. The carrier column is what a carriage edge
-    takes; source says which of the two it rests on, and a drug the sources disagree on has no row. A reading's
-    label_source names the label it rests on when that is not the US label (second_agency_reading)."""
+    takes; source says which of the two it rests on, and a drug the sources disagree on (sources_agree) has no row.
+    Where the label reads both and the database one of the two, the carrier is both. A reading's label_source names the
+    label it rests on when that is not the US label (second_agency_reading)."""
     rows = []
     for reading in readings.sort_values("perturbation_id").itertuples(index=False):
         label_carrier, database_carrier = reading.carrier, reading.measured_carrier
         if not label_carrier and not database_carrier:
             continue
-        if label_carrier and database_carrier and label_carrier != database_carrier:
+        if label_carrier and database_carrier and not sources_agree(label_carrier, database_carrier):
             continue
         sentence = getattr(reading, "sentence", "")
         label = getattr(reading, "label_source", "") or "label"
@@ -302,7 +313,11 @@ def main() -> int:
     carried_elsewhere = table[(table.label_source != "") & (table.carrier != "")]
     with_a_carrier = table[table.carrier != ""]
     both_sources = with_a_carrier[with_a_carrier.measured_carrier != ""]
-    agreeing = both_sources[both_sources.carrier == both_sources.measured_carrier]
+    # a boolean Series, so that an empty frame is indexed by rows and not read as an empty list of columns
+    agreement = pd.Series([sources_agree(label, database) for label, database in zip(both_sources.carrier, both_sources.measured_carrier)],
+                          index=both_sources.index, dtype=bool)
+    agreeing = both_sources[agreement]
+    agreeing_as_both = agreeing[agreeing.carrier != agreeing.measured_carrier]
     new_to_the_study = with_a_carrier[with_a_carrier.measured_carrier == ""]
     orosomucoid = with_a_carrier[with_a_carrier.carrier == "orosomucoid"]
 
@@ -341,18 +356,23 @@ def main() -> int:
         f"({len(orosomucoid)} orosomucoid, {int((with_a_carrier.carrier == 'albumin').sum())} albumin, "
         f"{int((with_a_carrier.carrier == 'both').sum())} both)",
         f"- of those, drugs the fraction-unbound database does not hold: **{len(new_to_the_study)}**",
-        f"- drugs both sources name: **{len(both_sources)}**, agreeing on **{len(agreeing)}**",
+        f"- drugs both sources name: **{len(both_sources)}**, agreeing on **{len(agreeing)}**"
+        + ("" if agreeing_as_both.empty else
+           f", {len(agreeing_as_both)} of them because the label names both proteins and the database one of them, which "
+           "counts as agreement with the carrier both (decision 9.176: "
+           + ", ".join(f"{row.drug}, database {row.measured_carrier}" for row in agreeing_as_both.itertuples(index=False)) + ")"),
         "",
         "## Where the two sources disagree",
         "",
     ]
-    disagreeing = both_sources[both_sources.carrier != both_sources.measured_carrier]
+    disagreeing = both_sources[~agreement]
     if len(disagreeing):
         lines += ["| drug | label says | database says | the label sentence |", "| --- | --- | --- | --- |"]
         for row in disagreeing.itertuples(index=False):
             lines.append(f"| {row.drug} | {row.carrier} | {row.measured_carrier} | {quoted(getattr(row, 'sentence', ''))} |")
     else:
-        lines.append("Nowhere: every drug both sources name takes the same carrier from each.")
+        lines.append("Nowhere: every drug both sources name takes the same carrier from each, or the label names both proteins "
+                     "and the database one of them (sources_agree).")
     lines += ["", "## The carrier each label names", "",
               "| drug | carrier | database | names the drug | label (openFDA set_id, or agency: document) | effective | sentence |",
               "| --- | --- | --- | --- | --- | --- | --- |"]
