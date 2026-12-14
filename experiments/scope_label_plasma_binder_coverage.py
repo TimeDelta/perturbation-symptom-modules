@@ -1,8 +1,8 @@
 """Read the carrier identity out of the cached FDA label sentences, and check it against the pinned measurements.
 
 The plasma carriage edges of docs/generated/plasma_binder_graph.md need to know which plasma protein holds a drug. The pinned
-fraction-unbound database gives that for 27 of this study's drugs and names orosomucoid for 11 of them
-(docs/generated/fraction_unbound_coverage.md). This script asks how much further the drug labels reach, and whether they agree
+fraction-unbound database gives that for 27 of the 142 drugs of the table docs/generated/fraction_unbound_coverage.md
+counts and names orosomucoid for 11 of them; the page this script writes counts it for the table it reads. This script asks how much further the drug labels reach, and whether they agree
 with the database where both speak, which is the only check available on a new source of the same fact.
 
 A drug is assigned a carrier only when its label sentences name exactly one of albumin and orosomucoid, outside a
@@ -248,7 +248,8 @@ def main() -> int:
                          + ([str(arguments.evidence_dir)] if arguments.evidence_dir is not None else [])),
         "",
         "The user, 9 October 2026: \"i just want better coverage and i think it's possible to obtain in a valid way\". "
-        "The pinned fraction-unbound database gives the carrier identity for 27 of this study's drugs. This is the "
+        f"The pinned fraction-unbound database gives the carrier identity for {int((table.measured_carrier != '').sum())} of "
+        f"this table's {len(table)} drugs. This is the "
         "second source of the same fact: the plasma-protein-binding sentences of each drug's FDA label, served by "
         "openFDA with the `set_id` and `effective_time` of the label version that carries them. A drug is assigned a "
         "carrier only when its sentences name exactly one of albumin and orosomucoid outside a negation. Labels are "
