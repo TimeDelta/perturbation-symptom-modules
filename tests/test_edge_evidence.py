@@ -173,6 +173,15 @@ def test_pubmed_id_cells_are_numeric_order_and_read_back():
     assert split_pubmed_ids("9;12;x;101") == ["9", "12", "101"] and split_pubmed_ids("") == [] and split_pubmed_ids(float("nan")) == []
 
 
+def test_a_pubmed_id_written_with_a_leading_zero_is_the_same_id():
+    """OmniPath's CollecTRI table writes PMID 14966295 a second time as '014966295' (FOXO4 -> CCNG2): one paper, one id,
+    and the joined cell is the same whatever order the set gives."""
+    kept, _ = pmids_of("TFactS_CollecTRI:14966295;TfactS_CollecTRI2:014966295")
+    assert kept == {"14966295"}
+    assert joined_pubmed_ids(["014966295", "14966295"]) == joined_pubmed_ids(["14966295", "014966295"]) == "14966295"
+    assert split_pubmed_ids("14966295;014966295;0") == ["14966295", "14966295", "0"]
+
+
 def test_reference_tables_keep_the_pubmed_ids_they_count_and_the_resources():
     signalling = signalling_references(omnipath_rows()).set_index(["source_symbol", "target_symbol"])
     assert signalling.loc[("A", "B")].curated_pubmed_ids == "11;12" and signalling.loc[("A", "B")].resources == "SIGNOR"

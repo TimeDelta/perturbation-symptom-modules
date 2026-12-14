@@ -219,8 +219,16 @@ def pmids_of(references: str, excluded_resources: tuple[str, ...] = ()) -> tuple
         identifier = identifier.strip()
         if not PMID.match(identifier):
             continue
-        (excluded if resource.strip() in excluded_resources else kept).add(identifier)
+        (excluded if resource.strip() in excluded_resources else kept).add(canonical_pubmed_id(identifier))
     return kept, excluded
+
+
+def canonical_pubmed_id(identifier) -> str:
+    """A PubMed id as PubMed writes it, without leading zeros. OmniPath's CollecTRI table (read 14 December 2026)
+    writes PMID 14966295 a second time as '014966295' on FOXO4 -> CCNG2; kept as written, the two spellings were two ids
+    to every set of ids, so the edge cited the paper twice, and joined_pubmed_ids, which orders by the number, left the
+    two in an order that changed from one run to the next."""
+    return str(int(identifier))
 
 
 def resources_of(sources) -> set[str]:
@@ -230,12 +238,12 @@ def resources_of(sources) -> set[str]:
 
 def joined_pubmed_ids(pubmed_ids) -> str:
     """PubMed ids as one ';'-joined cell in numeric order ('' for none), the form edge_evidence.parquet stores."""
-    return ";".join(sorted({str(identifier) for identifier in pubmed_ids}, key=int))
+    return ";".join(sorted({canonical_pubmed_id(identifier) for identifier in pubmed_ids}, key=int))
 
 
 def split_pubmed_ids(cell) -> list[str]:
-    """The PubMed ids of a ';'-joined cell; anything that is not an id is dropped."""
-    return [identifier for identifier in cell.split(";") if PMID.match(identifier)] if isinstance(cell, str) and cell else []
+    """The PubMed ids of a ';'-joined cell, each as canonical_pubmed_id writes it; anything that is not an id is dropped."""
+    return [canonical_pubmed_id(identifier) for identifier in cell.split(";") if PMID.match(identifier)] if isinstance(cell, str) and cell else []
 
 
 def members(identifier: str) -> list[str]:
