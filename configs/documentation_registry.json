@@ -652,11 +652,7 @@
     },
     "docs/generated/node_descriptor_columns.md": {
       "class": "generated",
-      "generator": "experiments/write_descriptor_column_doc.py",
-      "names_absent_paths": {
-        "docs/complex_descriptors.md": "moved to `docs/generated/complex_descriptors.md` on 2026-11-20 (configs/moved_paths.json); this page predates the move and is not regenerated in the move commit, so it names the old path until its generator writes it again",
-        "docs/protein_descriptor_report.md": "moved to `docs/generated/protein_descriptor_report.md` on 2026-11-20 (configs/moved_paths.json); this page predates the move and is not regenerated in the move commit, so it names the old path until its generator writes it again"
-      }
+      "generator": "experiments/write_descriptor_column_doc.py"
     },
     "docs/nonlinearity_inventory.md": {
       "class": "living",
