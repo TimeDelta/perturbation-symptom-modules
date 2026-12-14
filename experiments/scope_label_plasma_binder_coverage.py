@@ -80,9 +80,13 @@ CARRIER_TABLE_COLUMNS = ["perturbation_id", "drug", "carrier", "source", "label_
 FRACTION_UNBOUND_SHEET_BINDERS = {"hsa": "albumin", "aag": "orosomucoid", "both": "both"}
 
 
-def binders_named(sentence: str, drug: str = "", other_drugs: frozenset[str] = frozenset()) -> set[str]:
-    """Which plasma carriers one sentence names, empty when it names none, negates the binding or is about another drug."""
+def binders_named(sentence: str, drug: str = "", other_drugs: frozenset[str] = frozenset(), also_named: tuple[str, ...] = ()) -> set[str]:
+    """Which plasma carriers one sentence names, empty when it names none, negates the binding or is about another drug.
+
+    also_named: the drug's other search names (the RxNorm ingredient name its labels were also searched under,
+    experiments/fetch_fda_label_protein_binding.py), which count as the drug's own name in the subject checks."""
     lowered = sentence.lower()
+    own_names = {name.lower() for name in (drug, *also_named) if name}
     if any(negation in lowered for negation in NEGATIONS) or any(phrase in lowered for phrase in ANOTHER_DRUG_S_BINDING):
         return set()
     if NEGATED_BINDING.search(lowered):
@@ -90,9 +94,9 @@ def binders_named(sentence: str, drug: str = "", other_drugs: frozenset[str] = f
     subjects = {match.group(1) for match in BINDING_SUBJECT.finditer(lowered)}
     for match in UNBOUND_SUBJECT.finditer(lowered):
         subjects.add(match.group(1) or match.group(2))
-    if subjects & other_drugs and drug.lower() not in subjects:
+    if subjects & other_drugs and not own_names & subjects:
         return set()
-    if subjects & ENDOGENOUS_CARRIER_LIGANDS and drug.lower() not in subjects:
+    if subjects & ENDOGENOUS_CARRIER_LIGANDS and not own_names & subjects:
         return set()
     if not STATES_BINDING.search(lowered):
         # a sentence that names a protein without a word for binding states no carrier: a dose-modification rule that
@@ -106,15 +110,23 @@ def binders_named(sentence: str, drug: str = "", other_drugs: frozenset[str] = f
     return named
 
 
+def search_names_of(cached: dict) -> list[str]:
+    """The names a drug's labels were searched under: the evidence table's name, then an RxNorm ingredient name where
+    the fetch added one. A cache file written before 14 December 2026 holds the evidence table's name alone."""
+    return [name for name in cached.get("search_names") or [cached.get("drug", "")] if name]
+
+
 def carrier_of_drug(cached: dict, other_drugs: frozenset[str] = frozenset()) -> dict:
-    """One drug's carrier reading from its cached label sentences."""
+    """One drug's carrier reading from its cached label sentences. A sentence names the drug when it holds any of the
+    drug's search names, so selegiline's label names deprenyl's carrier."""
     drug = cached.get("drug", "")
+    names = search_names_of(cached)
     named_by_sentence = []
     for label in cached.get("labels", []):
         for sentence in label.get("sentences", []):
-            named = binders_named(sentence, drug, other_drugs)
+            named = binders_named(sentence, drug, other_drugs, tuple(names[1:]))
             if named:
-                names_the_drug = drug.lower() in sentence.lower()
+                names_the_drug = any(name.lower() in sentence.lower() for name in names)
                 named_by_sentence.append((sorted(named), sentence, label.get("set_id", ""),
                                           label.get("effective_time", ""), names_the_drug,
                                           bool(BINDING_WORD.search(sentence.lower()))))
@@ -123,7 +135,7 @@ def carrier_of_drug(cached: dict, other_drugs: frozenset[str] = frozenset()) -> 
     # metabolite or another drug, so it is reported separately rather than mixed in
     used = naming_the_drug or named_by_sentence
     carriers = {binder for entry in used for binder in entry[0]}
-    reading = {"drug": drug, "perturbation_id": cached.get("perturbation_id", ""),
+    reading = {"drug": drug, "perturbation_id": cached.get("perturbation_id", ""), "also_searched_as": "; ".join(names[1:]),
                "labels": len(cached.get("labels", [])), "sentences_naming_a_carrier": len(named_by_sentence),
                "names_the_drug": bool(naming_the_drug),
                "carrier": "both" if len(carriers) > 1 else (next(iter(carriers)) if carriers else "")}
@@ -208,11 +220,17 @@ def main() -> int:
         records = pd.read_parquet(arguments.evidence_dir / "evidence_records.parquet", columns=["perturbation_id", "perturbation_type"])
         drugs_of_the_table = set(records[records.perturbation_type == "drug"].perturbation_id)
         cached_labels = [cached for cached in cached_labels if cached.get("perturbation_id") in drugs_of_the_table]
-    drug_names = frozenset(cached.get("drug", "").lower() for cached in cached_labels if cached.get("drug"))
-    readings = [carrier_of_drug(cached, (drug_names | COMBINATION_PARTNERS) - {cached.get("drug", "").lower()}) for cached in cached_labels]
+    # every study drug's search names, so a sentence about another study drug under its US name is caught as well
+    drug_names = frozenset(name.lower() for cached in cached_labels for name in search_names_of(cached))
+    readings = [carrier_of_drug(cached, (drug_names | COMBINATION_PARTNERS) - {name.lower() for name in search_names_of(cached)})
+                for cached in cached_labels]
     table = pd.DataFrame(readings).sort_values("drug")
     measured = measured_carriers(arguments.fraction_unbound_database) if arguments.fraction_unbound_database.exists() else {}
-    table["measured_carrier"] = table.drug.str.lower().map(measured).fillna("")
+    # the database is read by the drug's search names too, the evidence table's name first
+    table["measured_carrier"] = [next((measured[name] for name in [drug.lower(), *[other.lower() for other in also.split("; ") if other]]
+                                       if name in measured), "")
+                                 for drug, also in zip(table.drug, table.also_searched_as)]
+    also_searched = table[table.also_searched_as != ""]
     with_a_carrier = table[table.carrier != ""]
     both_sources = with_a_carrier[with_a_carrier.measured_carrier != ""]
     agreeing = both_sources[both_sources.carrier == both_sources.measured_carrier]
@@ -233,9 +251,14 @@ def main() -> int:
         "The pinned fraction-unbound database gives the carrier identity for 27 of this study's drugs. This is the "
         "second source of the same fact: the plasma-protein-binding sentences of each drug's FDA label, served by "
         "openFDA with the `set_id` and `effective_time` of the label version that carries them. A drug is assigned a "
-        "carrier only when its sentences name exactly one of albumin and orosomucoid outside a negation.",
+        "carrier only when its sentences name exactly one of albumin and orosomucoid outside a negation. Labels are "
+        "searched under the drug's name and, where the OnSIDES identifier bridge unifies exactly one RxNorm ingredient "
+        "of another name with it, under that name as well (experiments/fetch_fda_label_protein_binding.py), and a "
+        "sentence naming either name names the drug.",
         "",
         f"- drugs queried: **{len(table)}**; drugs openFDA serves a label for: **{int((table.labels > 0).sum())}**",
+        f"- drugs also searched under an RxNorm ingredient name: **{len(also_searched)}**"
+        + ("" if also_searched.empty else " (" + ", ".join(f"{row.drug} as {row.also_searched_as}" for row in also_searched.itertuples(index=False)) + ")"),
         f"- drugs whose carrier sentence names the drug itself: **{int(with_a_carrier.names_the_drug.sum())}** of "
         f"{len(with_a_carrier)}; the others rest on a sentence about a class or a metabolite and are marked below",
         f"- drugs whose label names a carrier: **{len(with_a_carrier)}** "

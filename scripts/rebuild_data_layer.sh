@@ -224,7 +224,8 @@ step data/raw/fda_labels/.complete_v4 "FDA label protein-binding sentences for t
 # configs/drug_plasma_carriers.csv and configs/drug_plasma_carriers_v4.csv are committed. experiments/scope_label_plasma_binder_coverage.py rewrites
 # each from the label sentences and the fraction-unbound database, with --evidence-dir naming the table whose drugs are read (the label cache holds
 # more drugs than any one table). The v5 table is written by the same two scripts in two steps of the fine stage, below, since 6 December
-# 2026; until then the v5 drug graph read the v4 table. The variant holds the drug nodes, their mechanism edges and the carriers'
+# 2026; until then the v5 drug graph read the v4 table. The committed v3 and v4 tables were read from labels found by the search
+# experiments/fetch_fda_label_protein_binding.py made before 14 December 2026, and are not rewritten. The variant holds the drug nodes, their mechanism edges and the carriers'
 # sequestration edges; both arms of the ablation are read from it (run_main_model.py --drug-entry nodes or targets).
 if [ "$stage" = "graphs" ]; then
   step "$processed/graph_full_neuronal_split_binders_drugs/nodes.parquet" "drug entry nodes on the confirmatory graph" \
@@ -380,11 +381,13 @@ if [ "$stage" = "fine" ]; then
       --rejected-indications configs/rejected_sider_indications.csv --curated-label-events configs/curated_label_events.csv \
       --open-targets-scoped-rows "$open_targets_rows" --open-targets-fine-constructs configs/open_targets_fine_constructs.csv $drug_wiring
   # The plasma carriers of the v5 table's drugs, which its drug graph below reads to give a drug its carrier's
-  # sequestration edge (the edge amendment item 37j weighs). Written by the method of the v3 and v4 tables, so that one
-  # carrier is read one way across the tables (CLAUDE.md, the uniform-method rule): openFDA's label protein-binding
-  # sentences for each drug of evidence_full_v5 the label cache does not hold yet, then
-  # experiments/scope_label_plasma_binder_coverage.py over the cached labels of this table's drugs and the pinned
-  # fraction-unbound database. The table and its page are written into the tree, as v4's are, and committed by a session
+  # sequestration edge (the edge amendment item 37j weighs). openFDA's label protein-binding sentences for each drug of
+  # evidence_full_v5 the label cache does not hold yet, then experiments/scope_label_plasma_binder_coverage.py over the
+  # cached labels of this table's drugs and the pinned fraction-unbound database. Since 14 December 2026 the label search
+  # also tries a drug's one RxNorm ingredient name and, for labels without harmonised openfda fields, their product data
+  # (the fetch's docstring); a drug the earlier search found a label for is found by the same first query, so the v5 cache,
+  # refetched that day for every v5 drug it held no label for (--refetch-without-a-label), holds one method's labels
+  # across the table (CLAUDE.md, the uniform-method rule). The v3 and v4 tables were read before and are history. The table and its page are written into the tree, as v4's are, and committed by a session
   # after the rebuild. Until 6 December 2026 the v5 drug graph read the v4 table, so a drug that table does not hold took
   # no carrier. The rows read here for the drugs v5 adds are the reader's own; item 37j registers every carrier identity
   # still to be sourced as [P 14].

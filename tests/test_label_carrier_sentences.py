@@ -116,3 +116,21 @@ def test_a_sentence_about_a_combination_partner_or_without_a_binding_word_names_
     reading = carrier_of_drug({"drug": "buprenorphine", "perturbation_id": "X", "labels": [{"set_id": "s", "effective_time": "2026", "sentences": [
         "Naloxone is approximately 45% protein bound, primarily to albumin.", "Buprenorphine is approximately 96% protein bound, primarily to alpha and beta globulin."]}]}, COMBINATION_PARTNERS)
     assert reading["carrier"] == ""
+
+
+def test_a_sentence_naming_the_drug_under_its_rxnorm_name_names_the_drug():
+    # deprenyl's labels are found under selegiline (experiments/fetch_fda_label_protein_binding.py), and a sentence
+    # about selegiline is about this drug, not a class or a metabolite
+    cached = {"drug": "deprenyl", "perturbation_id": "CID100005195", "search_names": ["deprenyl", "selegiline"],
+              "labels": [label(["Selegiline is approximately 94% bound to plasma proteins, mainly albumin."])]}
+    reading = carrier_of_drug(cached, frozenset({"rasagiline"}))
+    assert (reading["carrier"], reading["names_the_drug"], reading["also_searched_as"]) == ("albumin", True, "selegiline")
+    # the other-drug check counts the added name as the drug's own: a sentence whose subjects are the drug under its
+    # added name and another study drug is read, as it would be under the evidence table's name
+    both_subjects = "Selegiline is 94% bound to albumin, and the unbound fraction of rasagiline is not changed."
+    assert binders_named(both_subjects, "deprenyl", frozenset({"rasagiline"}), ("selegiline",)) == {"albumin"}
+    assert binders_named(both_subjects, "deprenyl", frozenset({"rasagiline"})) == set()
+    assert binders_named("Rasagiline is bound to albumin.", "deprenyl", frozenset({"rasagiline"}), ("selegiline",)) == set()
+    # a cache file written before 14 December 2026 holds no search names and is read under the evidence name alone
+    del cached["search_names"]
+    assert carrier_of_drug(cached)["names_the_drug"] is False
