@@ -468,6 +468,11 @@
       "generator": "experiments/scope_label_plasma_binder_coverage.py",
       "family": "label_plasma_binders"
     },
+    "docs/generated/label_plasma_binders_v5.md": {
+      "class": "generated",
+      "generator": "experiments/scope_label_plasma_binder_coverage.py",
+      "family": "label_plasma_binders"
+    },
     "docs/label_source_review.md": {
       "class": "record",
       "recorded": "2026-10-10",

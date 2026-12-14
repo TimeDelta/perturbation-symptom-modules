@@ -117,7 +117,12 @@ MAM01433,O00408,activates,1.0,2,3.1.4.17,2,accession stated by BRENDA,cGMP
 MAM01433,O76074,activates,1.0,1,3.1.4.35,1,accession stated by BRENDA,cGMP
 MAM01433,Q13976,activates,1.0,1,2.7.11.12,1,accession stated by BRENDA,cGMP
 MAM01435,P33527,activates,1.0,2,7.6.2.2;7.6.2.3,2,accession stated by BRENDA,chenodeoxycholic acid
+MAM01442,P04746,activates,1.0,1,3.2.1.1,1,accession stated by BRENDA,Cl-
 MAM01442,P05164,activates,1.0,1,1.11.2.2,1,EC class names exactly one human accession,chloride
+MAM01442,P09960,activates,1.0,1,3.3.2.6,1,EC class names exactly one human accession,Cl-
+MAM01442,P12821,activates,1.0,4,3.4.15.1,13,EC class names exactly one human accession;accession stated by BRENDA,Cl-
+MAM01442,P15289,activates,1.0,1,3.1.6.8,1,EC class names exactly one human accession,Cl-
+MAM01442,P28329,activates,1.0,1,2.3.1.6,1,EC class names exactly one human accession,Cl-
 MAM01445,Q99518,activates,1.0,1,1.14.13.8,1,accession stated by BRENDA,cholate
 MAM01450,O75908,activates,1.0,1,2.3.1.26,1,accession stated by BRENDA,cholesterol
 MAM01450,P04070,activates,1.0,1,3.4.21.69,1,EC class names exactly one human accession,cholesterol
@@ -304,11 +309,6 @@ MAM02125,P00918,activates,1.0,1,4.2.1.1,1,accession stated by BRENDA,histidine
 MAM02133,O43462,activates,1.0,1,3.4.24.85,1,EC class names exactly one human accession,homocysteine
 MAM02133,P42574,activates,1.0,1,3.4.22.56,1,EC class names exactly one human accession,homocysteine
 MAM02133,Q14790,activates,1.0,1,3.4.22.61,1,EC class names exactly one human accession,homocysteine
-MAM02144,P04746,activates,1.0,1,3.2.1.1,1,accession stated by BRENDA,Cl-
-MAM02144,P09960,activates,1.0,1,3.3.2.6,1,EC class names exactly one human accession,Cl-
-MAM02144,P12821,activates,1.0,4,3.4.15.1,13,EC class names exactly one human accession;accession stated by BRENDA,Cl-
-MAM02144,P15289,activates,1.0,1,3.1.6.8,1,EC class names exactly one human accession,Cl-
-MAM02144,P28329,activates,1.0,1,2.3.1.6,1,EC class names exactly one human accession,Cl-
 MAM02145,Q9Y6N5,activates,1.0,1,1.8.5.4,1,accession stated by BRENDA,cyanide
 MAM02184,P12955,activates,1.0,1,3.4.13.9,1,EC class names exactly one human accession,L-isoleucine
 MAM02184,P20933,activates,1.0,1,3.5.1.26,1,EC class names exactly one human accession,isoleucine
@@ -1017,7 +1017,15 @@ MAM01419,P22612,cofactor_of,0.0,1,2.7.11.11,20,accession stated by BRENDA,cAMP
 MAM01419,P22694,cofactor_of,0.0,1,2.7.11.11,20,accession stated by BRENDA,cAMP
 MAM01433,Q13237,cofactor_of,0.0,1,2.7.11.12,18,accession stated by BRENDA,cGMP
 MAM01433,Q13976,cofactor_of,0.0,2,2.7.11.12,31,accession stated by BRENDA,cGMP
+MAM01442,P00439,cofactor_of,0.0,1,1.14.16.1,1,EC class names exactly one human accession,Cl-
+MAM01442,P09960,cofactor_of,0.0,1,3.3.2.6,1,EC class names exactly one human accession,Cl-
+MAM01442,P12821,cofactor_of,0.0,1,3.4.15.1,1,EC class names exactly one human accession,Cl-
 MAM01442,P15848,cofactor_of,0.0,1,3.1.6.12,1,EC class names exactly one human accession,chloride
+MAM01442,P22033,cofactor_of,0.0,1,5.4.99.2,1,EC class names exactly one human accession,Cl-
+MAM01442,Q9BYF1,cofactor_of,0.0,4,3.4.17.23,4,accession stated by BRENDA,Cl-
+MAM01442,Q9GZT4,cofactor_of,0.0,2,4.3.1.17;5.1.1.18,2,accession stated by BRENDA,Cl-
+MAM01442,Q9H4A4,cofactor_of,0.0,3,3.4.11.6,15,EC class names exactly one human accession;accession stated by BRENDA,Cl-
+MAM01442,Q9UIQ6,cofactor_of,0.0,1,3.4.11.3,1,EC class names exactly one human accession,Cl-
 MAM01587,P52895,cofactor_of,0.0,1,1.1.1.213,1,accession stated by BRENDA,citrate
 MAM01597,P12694,cofactor_of,0.0,1,1.2.1.25,6,accession stated by BRENDA,CoA
 MAM01597,P21953,cofactor_of,0.0,1,1.2.1.25,6,accession stated by BRENDA,CoA
@@ -1103,6 +1111,7 @@ MAM01802,Q6QHF9,cofactor_of,0.0,2,1.5.3.13,3,EC class names exactly one human ac
 MAM01802,Q7L1T6,cofactor_of,0.0,1,1.6.2.2,27,accession stated by BRENDA,FAD
 MAM01802,Q7RTP6,cofactor_of,0.0,1,1.14.13.225,2,accession stated by BRENDA,FAD
 MAM01802,Q86WU2,cofactor_of,0.0,1,1.1.2.4,1,accession stated by BRENDA,FAD
+MAM01802,Q8N465,cofactor_of,0.0,1,1.1.99.39,3,accession stated by BRENDA,FAD
 MAM01802,Q8NFF5,cofactor_of,0.0,1,2.7.7.2,1,accession stated by BRENDA,FAD
 MAM01802,Q8TDZ2,cofactor_of,0.0,1,1.14.13.225,2,accession stated by BRENDA,FAD
 MAM01802,Q92947,cofactor_of,0.0,5,1.3.8.6,5,EC class names exactly one human accession;accession stated by BRENDA,FAD
@@ -1293,14 +1302,6 @@ MAM02049,Q99643,cofactor_of,0.0,1,1.3.5.1,1,accession stated by BRENDA,heme
 MAM02049,Q9UNU6,cofactor_of,0.0,1,1.14.14.139,5,accession stated by BRENDA,heme
 MAM02049,Q9Y6A2,cofactor_of,0.0,1,1.14.14.25,3,accession stated by BRENDA,heme
 MAM02080,P04070,cofactor_of,0.0,1,3.4.21.69,1,EC class names exactly one human accession,heparan sulfate
-MAM02144,P00439,cofactor_of,0.0,1,1.14.16.1,1,EC class names exactly one human accession,Cl-
-MAM02144,P09960,cofactor_of,0.0,1,3.3.2.6,1,EC class names exactly one human accession,Cl-
-MAM02144,P12821,cofactor_of,0.0,1,3.4.15.1,1,EC class names exactly one human accession,Cl-
-MAM02144,P22033,cofactor_of,0.0,1,5.4.99.2,1,EC class names exactly one human accession,Cl-
-MAM02144,Q9BYF1,cofactor_of,0.0,4,3.4.17.23,4,accession stated by BRENDA,Cl-
-MAM02144,Q9GZT4,cofactor_of,0.0,2,4.3.1.17;5.1.1.18,2,accession stated by BRENDA,Cl-
-MAM02144,Q9H4A4,cofactor_of,0.0,3,3.4.11.6,15,EC class names exactly one human accession;accession stated by BRENDA,Cl-
-MAM02144,Q9UIQ6,cofactor_of,0.0,1,3.4.11.3,1,EC class names exactly one human accession,Cl-
 MAM02175,P06681,cofactor_of,0.0,1,3.4.21.43,3,EC class names exactly one human accession,Iodine
 MAM02200,A6NDG6,cofactor_of,0.0,1,3.1.3.18,1,EC class names exactly one human accession,K+
 MAM02200,O00442,cofactor_of,0.0,1,6.5.1.4,2,EC class names exactly one human accession,K+
@@ -2373,6 +2374,7 @@ MAM02990,Q9UJ68,cofactor_of,0.0,2,1.8.4.11,120,EC class names exactly one human 
 MAM03103,P21912,cofactor_of,0.0,1,1.3.5.1,14,accession stated by BRENDA,ubiquinone
 MAM03103,Q16134,cofactor_of,0.0,1,1.5.5.1,5,accession stated by BRENDA,ubiquinone
 MAM03103,Q99643,cofactor_of,0.0,1,1.3.5.1,14,accession stated by BRENDA,ubiquinone
+MAM03103,Q9Y6N5,cofactor_of,0.0,1,1.8.5.8,1,accession stated by BRENDA,coenzyme Q10
 MAM03121,Q76LX8,cofactor_of,0.0,1,3.4.24.87,1,EC class names exactly one human accession,Urea
 MAM03130,P27707,cofactor_of,0.0,2,2.7.1.74,2,accession stated by BRENDA,UTP
 MAM03130,Q16854,cofactor_of,0.0,1,2.7.1.113,1,accession stated by BRENDA,UTP
@@ -2592,10 +2594,9 @@ CHEBI17632,P55211,inhibits,-1.0,1,3.4.22.62,1,EC class names exactly one human a
 MAM00008,P14902,inhibits,-1.0,1,1.13.11.52,1,EC class names exactly one human accession,"(11Z,14Z)-eicosadienoic acid"
 MAM00021,P14902,inhibits,-1.0,1,1.13.11.52,1,EC class names exactly one human accession,"(13Z,16Z)-docosadienoic acid"
 MAM00032,P07099,inhibits,-1.0,1,3.3.2.9,1,EC class names exactly one human accession,"naphthalene 1,2-oxide"
-MAM00075,P14174,inhibits,-1.0,1,5.3.2.1,1,EC class names exactly one human accession,3-hydroxybutyrate
-MAM00075,P15121,inhibits,-1.0,2,1.1.1.21,3,EC class names exactly one human accession,3-hydroxybutyric acid
-MAM00075,Q7Z4W1,inhibits,-1.0,1,1.1.1.10,1,accession stated by BRENDA,3-hydroxybutyric acid
-MAM00127,P00747,inhibits,-1.0,1,3.4.21.7,1,EC class names exactly one human accession,elaidic acid
+MAM00157,P14174,inhibits,-1.0,1,5.3.2.1,1,EC class names exactly one human accession,3-hydroxybutyrate
+MAM00157,P15121,inhibits,-1.0,2,1.1.1.21,3,EC class names exactly one human accession,3-hydroxybutyric acid
+MAM00157,Q7Z4W1,inhibits,-1.0,1,1.1.1.10,1,accession stated by BRENDA,3-hydroxybutyric acid
 MAM00164,Q15126,inhibits,-1.0,1,2.7.4.2,1,EC class names exactly one human accession,(R)-5-diphosphomevalonate
 MAM00169,P00480,inhibits,-1.0,1,2.1.3.3,3,EC class names exactly one human accession,L-2-aminobutyrate
 MAM00246,P14902,inhibits,-1.0,1,1.13.11.52,1,accession stated by BRENDA,"1,2-naphthoquinone"
@@ -2626,7 +2627,6 @@ MAM00538,Q9HAW9,inhibits,-1.0,1,2.4.1.17,1,accession stated by BRENDA,1-naphthol
 MAM00576,Q11130,inhibits,-1.0,1,2.4.1.65,1,accession stated by BRENDA,"2,5-dihydroxybenzoic acid"
 MAM00610,P13798,inhibits,-1.0,1,3.4.19.1,1,accession stated by BRENDA,24-hydroxycholesterol
 MAM00619,Q03426,inhibits,-1.0,1,2.7.1.36,1,EC class names exactly one human accession,25-hydroxycholesterol
-MAM00625,O60906,inhibits,-1.0,2,3.1.4.12,2,accession stated by BRENDA,27-Hydroxycholesterol
 MAM00637,P16662,inhibits,-1.0,1,2.4.1.17,1,accession stated by BRENDA,2-bromophenol
 MAM00637,P19224,inhibits,-1.0,1,2.4.1.17,1,accession stated by BRENDA,2-bromophenol
 MAM00648,Q9BY41,inhibits,-1.0,1,3.5.1.98,1,accession stated by BRENDA,2-hydroxybutyric acid
@@ -2854,7 +2854,6 @@ MAM01385,P14780,inhibits,-1.0,1,3.4.24.35,1,accession stated by BRENDA,beta-caro
 MAM01385,Q9HAY6,inhibits,-1.0,1,1.13.11.63,1,EC class names exactly one human accession,beta-carotene
 MAM01387,Q9NY33,inhibits,-1.0,1,3.4.14.4,1,accession stated by BRENDA,beta-casomorphin
 MAM01388,Q9H227,inhibits,-1.0,1,3.2.1.21,3,EC class names exactly one human accession,beta-D-glucose
-MAM01391,P55786,inhibits,-1.0,1,3.4.11.14,1,EC class names exactly one human accession,penicillin
 MAM01396,O60656,inhibits,-1.0,1,2.4.1.17,1,accession stated by BRENDA,bilirubin
 MAM01396,P16662,inhibits,-1.0,2,2.4.1.17,2,accession stated by BRENDA,bilirubin
 MAM01396,P22309,inhibits,-1.0,6,2.4.1.17,6,accession stated by BRENDA,bilirubin
@@ -2944,8 +2943,17 @@ MAM01435,P51857,inhibits,-1.0,1,1.3.1.3,1,EC class names exactly one human acces
 MAM01435,Q04828,inhibits,-1.0,1,1.3.1.20,1,accession stated by BRENDA,chenodeoxycholic acid
 MAM01435,Q14032,inhibits,-1.0,1,2.3.1.65,1,EC class names exactly one human accession,chenodeoxycholate
 MAM01440,P05091,inhibits,-1.0,1,1.2.1.3,6,accession stated by BRENDA,Chloral hydrate
+MAM01442,P04053,inhibits,-1.0,1,2.7.7.31,1,EC class names exactly one human accession,Cl-
+MAM01442,P05164,inhibits,-1.0,1,1.11.2.2,1,accession stated by BRENDA,Cl-
 MAM01442,P07451,inhibits,-1.0,1,4.2.1.1,10,accession stated by BRENDA,chloride
+MAM01442,P07902,inhibits,-1.0,1,2.7.7.12,1,EC class names exactly one human accession,Cl-
+MAM01442,P14679,inhibits,-1.0,1,1.14.18.1,1,EC class names exactly one human accession,Cl-
+MAM01442,P15121,inhibits,-1.0,1,1.1.1.21,1,EC class names exactly one human accession,Cl-
 MAM01442,P15848,inhibits,-1.0,1,3.1.6.12,1,accession stated by BRENDA,chloride
+MAM01442,P22304,inhibits,-1.0,1,3.1.6.13,1,EC class names exactly one human accession,Cl-
+MAM01442,P34059,inhibits,-1.0,1,3.1.6.4,1,EC class names exactly one human accession,Cl-
+MAM01442,Q76LX8,inhibits,-1.0,1,3.4.24.87,1,EC class names exactly one human accession,Cl-
+MAM01442,Q9BYF1,inhibits,-1.0,2,3.4.17.23,2,accession stated by BRENDA,Cl-
 MAM01442,Q9UJM8,inhibits,-1.0,1,1.1.3.15,1,accession stated by BRENDA,chloride
 MAM01445,Q14032,inhibits,-1.0,1,2.3.1.65,2,EC class names exactly one human accession,cholate
 MAM01447,P28845,inhibits,-1.0,1,1.1.1.146,1,accession stated by BRENDA,"7alpha,25-Dihydroxycholesterol"
@@ -2997,6 +3005,7 @@ MAM01596,P50440,inhibits,-1.0,1,2.1.4.1,1,EC class names exactly one human acces
 MAM01597,O14929,inhibits,-1.0,1,2.3.1.48,2,accession stated by BRENDA,CoA
 MAM01597,O60507,inhibits,-1.0,1,2.8.2.20,1,accession stated by BRENDA,CoA
 MAM01597,Q13085,inhibits,-1.0,1,6.4.1.2,4,accession stated by BRENDA,CoA
+MAM01597,Q68CP4,inhibits,-1.0,1,2.3.1.78,2,EC class names exactly one human accession,coenzyme A
 MAM01597,Q6XQN6,inhibits,-1.0,1,6.3.4.21,1,accession stated by BRENDA,CoA
 MAM01605,P08397,inhibits,-1.0,1,2.5.1.61,1,EC class names exactly one human accession,Coproporphyrinogen
 MAM01614,P00367,inhibits,-1.0,1,1.4.1.3,1,accession stated by BRENDA,corticosterone
@@ -3189,6 +3198,7 @@ MAM01754,P23919,inhibits,-1.0,1,2.7.4.9,1,EC class names exactly one human acces
 MAM01755,P32321,inhibits,-1.0,3,3.5.4.12,3,EC class names exactly one human accession,dUMP
 MAM01755,P33316,inhibits,-1.0,1,3.6.1.23,2,EC class names exactly one human accession,dUMP
 MAM01756,P32321,inhibits,-1.0,1,3.5.4.12,1,EC class names exactly one human accession,dUTP
+MAM01778,P00747,inhibits,-1.0,1,3.4.21.7,1,EC class names exactly one human accession,elaidic acid
 MAM01787,O60218,inhibits,-1.0,1,1.1.1.21,1,accession stated by BRENDA,17beta-estradiol
 MAM01787,P00367,inhibits,-1.0,1,1.4.1.3,1,accession stated by BRENDA,17beta-estradiol
 MAM01787,P07237,inhibits,-1.0,1,5.3.4.1,2,accession stated by BRENDA,estradiol
@@ -3438,15 +3448,6 @@ MAM02135,P32754,inhibits,-1.0,1,1.13.11.27,1,EC class names exactly one human ac
 MAM02141,P14410,inhibits,-1.0,1,3.2.1.48,1,accession stated by BRENDA,hyaluronic acid
 MAM02141,P34059,inhibits,-1.0,1,3.1.6.4,1,EC class names exactly one human accession,hyaluronic acid
 MAM02143,P07451,inhibits,-1.0,1,4.2.1.1,9,accession stated by BRENDA,bromide
-MAM02144,P04053,inhibits,-1.0,1,2.7.7.31,1,EC class names exactly one human accession,Cl-
-MAM02144,P05164,inhibits,-1.0,1,1.11.2.2,1,accession stated by BRENDA,Cl-
-MAM02144,P07902,inhibits,-1.0,1,2.7.7.12,1,EC class names exactly one human accession,Cl-
-MAM02144,P14679,inhibits,-1.0,1,1.14.18.1,1,EC class names exactly one human accession,Cl-
-MAM02144,P15121,inhibits,-1.0,1,1.1.1.21,1,EC class names exactly one human accession,Cl-
-MAM02144,P22304,inhibits,-1.0,1,3.1.6.13,1,EC class names exactly one human accession,Cl-
-MAM02144,P34059,inhibits,-1.0,1,3.1.6.4,1,EC class names exactly one human accession,Cl-
-MAM02144,Q76LX8,inhibits,-1.0,1,3.4.24.87,1,EC class names exactly one human accession,Cl-
-MAM02144,Q9BYF1,inhibits,-1.0,2,3.4.17.23,2,accession stated by BRENDA,Cl-
 MAM02145,O75845,inhibits,-1.0,1,1.14.19.20,2,accession stated by BRENDA,cyanide
 MAM02145,O95470,inhibits,-1.0,1,4.1.2.27,1,EC class names exactly one human accession,cyanide
 MAM02145,P05164,inhibits,-1.0,1,1.11.2.2,2,accession stated by BRENDA,cyanide

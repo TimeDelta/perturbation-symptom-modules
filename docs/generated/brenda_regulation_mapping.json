@@ -1,30 +1,30 @@
 {
  "regulation_records_read": 150173,
  "distinct_ligand_names": 116631,
- "ligand_names_resolved_to_a_metabolite": 696,
+ "ligand_names_resolved_to_a_metabolite": 698,
  "ligand_resolution": {
-  "no ChEBI term for the name": 112668,
+  "no ChEBI term for the name": 112666,
   "a ChEBI term but no Human-GEM metabolite (unmapped)": 3264,
-  "matched a Human-GEM display name": 462,
+  "matched a Human-GEM display name": 464,
   "a ChEBI term but no Human-GEM metabolite (class_term)": 3,
-  "ChEBI route, equivalent": 189,
-  "ChEBI route, specific_form": 41,
+  "ChEBI route, equivalent": 188,
+  "ChEBI route, specific_form": 42,
   "ChEBI route, manual": 4
  },
  "enzyme_resolution": {
-  "EC class names none or several human accessions": 3570,
+  "EC class names none or several human accessions": 3571,
   "accession stated by BRENDA": 3623,
   "EC class names exactly one human accession": 2398,
   "accession is not a graph protein node": 308
  },
- "pairs_written": 4132,
+ "pairs_written": 4133,
  "pairs_by_relation": {
-  "cofactor_of": 2109,
-  "inhibits": 1544,
+  "cofactor_of": 2111,
+  "inhibits": 1543,
   "activates": 479
  },
- "distinct_metabolites": 501,
- "distinct_enzymes": 1365,
+ "distinct_metabolites": 498,
+ "distinct_enzymes": 1366,
  "records_by_relation_and_note_class": {
   "activates: absence not unambiguously about this enzyme, kept": 4,
   "activates: activation and absence both stated": 41,
@@ -44,20 +44,20 @@
   "activates": {
    "before": 479,
    "after": 479,
-   "lost": 0,
-   "gained": 0
+   "lost": 5,
+   "gained": 5
   },
   "cofactor_of": {
    "before": 2109,
-   "after": 2109,
-   "lost": 0,
-   "gained": 0
+   "after": 2111,
+   "lost": 8,
+   "gained": 10
   },
   "inhibits": {
    "before": 1544,
-   "after": 1544,
-   "lost": 0,
-   "gained": 0
+   "after": 1543,
+   "lost": 15,
+   "gained": 14
   }
  }
 }
