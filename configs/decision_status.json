@@ -852,6 +852,18 @@
    "reason": "ruled and built 14 December 2026: other agencies' labels and assessment reports for the carrier of a compound openFDA serves no label for; owed by a session: the MHRA retries (ten compounds' UK SmPCs, benperidol, the promazine syrup) once its service answers",
    "row_sha256": "3d7ed279cb3a1b18182b4f956e670951a0d6ca900b6b89eb452ac083af555e38",
    "checked": "2026-12-14"
+  },
+  "9.177": {
+   "class": "session",
+   "reason": "(1) ACO1 flipped to -1 in the table on the owner's ruling of 14 December 2026, in the graph at the next build; (2) ADORA2A on GABA release kept at -1 on the owner's ruling; (3) owed by a session: the obligate-partner test read against the full graph for GABA-B, and the no-analogy sweep for three ADRA1A rows; no question is before the owner",
+   "row_sha256": "cd2e2a07e4ef7255bd18c26268517ba698648cf7ea8bbc3550ec1c7523138394",
+   "checked": "2026-12-14"
+  },
+  "9.178": {
+   "class": "session",
+   "reason": "ruled 14 December 2026: the G alpha edges into PLC beta are sourced as the cyclase edges were, then ruled; a first pass on abstracts is filed; owed by a session: the full texts, second sources, the pairs outside the slice on the full v5 graph and a check round; then the owner's ruling",
+   "row_sha256": "87e8cde913bbc438e59f84af1af3e0d310c672d3515495b6b650bafc8a7879b0",
+   "checked": "2026-12-14"
   }
  }
 }

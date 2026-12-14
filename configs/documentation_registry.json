@@ -6141,6 +6141,30 @@
       "recorded": "2026-12-14",
       "append_only": true,
       "what": "the filing of the two second-agency passes of decision 9.176 on Opus: the merged table configs/second_agency_binding_sentences.csv, the quotation and SHA-256 check, the licences of Medsafe, medsinfo.com.au and the Swedish agency, and the owner's rulings of 14 December 2026"
+    },
+    "docs/records/2026-12/g_protein_plc_beta_edges_2026-12-14.md": {
+      "class": "record",
+      "recorded": "2026-12-14",
+      "append_only": true,
+      "what": "a first sourcing pass on Fable, abstracts only, of the 27 G-alpha-to-phospholipase-C-beta edges a slice of the v5 graph of 14 December 2026 carries, with a status for each pair in the table beside it, on the owner's answer of that day that they get the treatment the cyclase edges got (decision 9.178)"
+    },
+    "docs/records/2026-12/g_protein_plc_beta_edges_2026-12-14.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-14",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/g_protein_plc_beta_edges_2026-12-14.md"
+    },
+    "docs/records/2026-12/v5_slice_physiology_audit_2026-12-14.md": {
+      "class": "record",
+      "recorded": "2026-12-14",
+      "append_only": true,
+      "what": "the v5 graph of 14 December 2026 checked against physiology on a slice of its edges by a claude.ai session on Fable: the findings, the corrections of the session's own earlier statements and the owner's four answers of that day (decisions 9.177 and 9.178)"
+    },
+    "docs/records/2026-12/v5_slice_physiology_audit_2026-12-14.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-14",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/v5_slice_physiology_audit_2026-12-14.md"
     }
   }
 }

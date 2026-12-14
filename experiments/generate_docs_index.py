@@ -148,7 +148,7 @@ TOPICS = (
                               "docs/curation_candidates_*.md", "docs/krebs_oxidant_*.md", "docs/endosomal_nhe_*.md", "docs/exploration_item*_design_*.md", "docs/phosphosite_*.md", "docs/shunting_inhibition_*.md", "docs/nalcn_extracellular_calcium_*.md", "docs/signor_disputed_signs_*.md", "docs/collectri_sign_recuration_*.md",
                               "docs/zero_coupling_receptors_*.md", "docs/nax_edge_*.md", "docs/item37a_same_pore_*.md", "docs/decision_9_99_g_alpha_citations_*.md",
                               "docs/adcy3_type_iii_gbg_*.md", "docs/adcy7_jiang2013_*.md", "docs/depletes_substrate_*.md", "docs/saturation_km_class_*.md",
-                              "docs/saturation_resting_*.md")),
+                              "docs/saturation_resting_*.md", "docs/v5_slice_physiology_audit_*.md", "docs/g_protein_plc_beta_*.md")),
     ("Drugs: targets, exposure and entry", ("docs/drug_*.md", "docs/central_action_rule.md", "docs/statin_kpuu_search_*.md", "docs/item931_second_agency_*.md", "docs/decision_9_28_epar_reading_*.md", "docs/prazosin_atc_*.md", "docs/ot_fine_construct_map_*.md", "docs/label_central_action*.md", "docs/effect_site_data_coverage.md",
                                             "docs/fraction_unbound_coverage.md", "docs/occupancy_*.md", "docs/target_occupancy_measured.md", "docs/off_target*.md",
                                             "docs/pet_occupancy_feasibility.md", "docs/pk_coverage_check_*.md", "docs/placeholder_concentration_calibration.md", "docs/orosomucoid_label_stake.md",
