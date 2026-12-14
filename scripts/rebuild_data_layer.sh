@@ -13,8 +13,9 @@
 #   bash scripts/rebuild_data_layer.sh slice        # the shared steps below, then the monogenic slice tables the
 #                                                   # slice-era tests read (the slice block takes minutes; the shared
 #                                                   # steps take hours where their outputs are missing)
-#   bash scripts/rebuild_data_layer.sh descriptors  # then the node descriptors and cell-class weights (about 3 hours
-#                                                   # of ESM-2 embeddings on 2 cores, and the 9.63 GB of brain atlas
+#   bash scripts/rebuild_data_layer.sh descriptors  # then the node descriptors and cell-class weights (the ESM-2
+#                                                   # embeddings are 103 batches of two to four minutes each on one
+#                                                   # core, run as one process per core, and the 9.63 GB of brain atlas
 #                                                   # files scripts/fetch_raw_sources.sh --with-cellxgene fetches)
 #   bash scripts/rebuild_data_layer.sh fine         # then the v5 tables on the fine symptom constructs (decision 9.58; an hour)
 #   bash scripts/rebuild_data_layer.sh brenda       # then the derived BRENDA table, from the split graph the
@@ -279,11 +280,28 @@ if [ "$stage" = "descriptors" ]; then
   # --- node descriptors and cell-class weights ------------------------------------------------------------------------
   bash scripts/fetch_raw_sources.sh --with-cellxgene
   if [ ! -e "$processed/protein_embeddings/.complete" ]; then
-    num_shards="$(nproc)"
+    # One embedding process per core. nproc is read with OMP_NUM_THREADS and OMP_THREAD_LIMIT cleared, because GNU
+    # nproc honours them and this script exports OMP_NUM_THREADS=1 at its top: read with it, nproc printed 1, so this
+    # stage computed the 103 batches in one process whatever the core count (docs/data_layer_rebuild.md, 15 October
+    # 2026: "103 batches a shard"), until it was found in the v5 rebuild on 14 December 2026. Each shard takes the
+    # batches whose index modulo the shard count is its own and skips a batch already on the disk, so the files
+    # written do not depend on the count.
+    num_shards="$(env -u OMP_NUM_THREADS -u OMP_THREAD_LIMIT nproc)"
+    shard_pids=()
     for shard in $(seq 0 $((num_shards - 1))); do
       OMP_NUM_THREADS=1 python experiments/compute_protein_embeddings.py --shard-index "$shard" --num-shards "$num_shards" > "$log_directory/esm_shard$shard.log" 2>&1 &
+      shard_pids+=("$!")
     done
-    wait
+    # A bare `wait` returns 0 whatever the shards returned, which would write the completion marker over a failed
+    # shard; so each shard is waited for by its pid, and a failure ends the stage once every shard has stopped.
+    failed_shards=0
+    for shard_pid in "${shard_pids[@]}"; do
+      wait "$shard_pid" || failed_shards=$((failed_shards + 1))
+    done
+    if [ "$failed_shards" -gt 0 ]; then
+      echo "$failed_shards of $num_shards ESM-2 embedding shards failed; see $log_directory/esm_shard*.log" >&2
+      exit 1
+    fi
     touch "$processed/protein_embeddings/.complete"
   fi
   descriptors="$processed/node_descriptors"
