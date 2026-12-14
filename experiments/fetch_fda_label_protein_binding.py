@@ -19,8 +19,11 @@ stereoisomer, deuterated form or other compound is searched in a drug's place. E
 can be checked. Each name is searched in openFDA's harmonised generic name (openfda.generic_name) first. Some labels carry no harmonised fields at all (daridorexant's, lumateperone's,
 secobarbital's and zuranolone's, checked on 14 December 2026), so when no name finds a label there, each is searched in
 the label's own product data (spl_product_data_elements, which lists the product, its active and its inactive
-ingredients), and a label found that way is kept only when its principal display panel (the carton text) names the
-drug, so that a product holding the drug as an inactive ingredient is not taken for its label. Until 14 December 2026
+ingredients), and a label found that way is kept only when its principal display panel (the carton text) or the first
+sentence of its Description section names the drug, so that a product holding the drug as an inactive ingredient is
+not taken for its label. Either alone loses labels that are the drug's own: some cartons carry no name ("LabelGraphics1"
+on procyclidine's, a stock number on thiopental's and pergolide's), and the barbiturate labels open the Description
+with a sentence about the class; an inactive ingredient is listed later in the Description. Until 14 December 2026
 only the evidence table's name was searched, and only in openfda.generic_name, so those labels were not found.
 
 What this writes. One JSON per drug under --cache-dir, holding the search names, every query with the field it searched
@@ -119,10 +122,23 @@ def names_the_drug_on_the_display_panel(result: dict, name: str) -> bool:
     return re.search(rf"\b{re.escape(name.lower())}\b", panel) is not None
 
 
+def names_the_drug_first_in_the_description(result: dict, name: str) -> bool:
+    """Whether the first sentence of a label's Description section names the drug, as a whole word."""
+    description = " ".join(" ".join(result.get("description", [])).split())
+    first_sentence = SENTENCE_BREAK.split(description, maxsplit=1)[0].lower()
+    return re.search(rf"\b{re.escape(name.lower())}\b", first_sentence) is not None
+
+
+def is_the_drug_s_own_label(result: dict, name: str) -> bool:
+    """Whether a label found by its product data is the drug's own: its carton or its Description's first sentence
+    names the drug (module docstring)."""
+    return names_the_drug_on_the_display_panel(result, name) or names_the_drug_first_in_the_description(result, name)
+
+
 def fetch_labels(names: list[str], limit: int) -> tuple[list[dict], list[dict], str]:
     """(every query made, the labels kept, the field they were found by) for one drug's search names: each name in
-    openfda.generic_name, then, when none finds a label, each in spl_product_data_elements, keeping the labels whose
-    display panel names it (module docstring)."""
+    openfda.generic_name, then, when none finds a label, each in spl_product_data_elements, keeping the labels that are
+    the drug's own by is_the_drug_s_own_label (module docstring)."""
     queries = []
     for name in names:
         url, payload = search_labels(f'openfda.generic_name:"{name}"', limit)
@@ -133,7 +149,7 @@ def fetch_labels(names: list[str], limit: int) -> tuple[list[dict], list[dict], 
     for name in names:
         url, payload = search_labels(f'spl_product_data_elements:"{name}"', limit)
         results = payload.get("results", [])
-        kept = [result for result in results if names_the_drug_on_the_display_panel(result, name)]
+        kept = [result for result in results if is_the_drug_s_own_label(result, name)]
         queries.append({"url": url, "field": "spl_product_data_elements", "name": name, "labels_found": len(results), "labels_kept": len(kept)})
         if kept:
             return queries, kept, "spl_product_data_elements"

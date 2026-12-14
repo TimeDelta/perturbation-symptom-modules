@@ -3,7 +3,8 @@
 The names searched: the evidence table's name and, only where the OnSIDES identifier bridge unifies exactly one RxNorm
 ingredient of another name with the drug, that name too, so that a STITCH flat id holding a drug and its enantiomer
 (zopiclone and eszopiclone) never has the enantiomer's labels taken for its own. And the fallback for labels that carry
-no harmonised openfda fields, which keeps a label only when its carton text names the drug.
+no harmonised openfda fields, which keeps a label only when its carton text or the first sentence of its Description
+names the drug.
 """
 import json
 
@@ -36,6 +37,21 @@ def test_the_display_panel_must_name_the_drug_as_a_whole_word():
     assert fetch.names_the_drug_on_the_display_panel(panel, "Zuranolone")
     assert not fetch.names_the_drug_on_the_display_panel(panel, "zuran")
     assert not fetch.names_the_drug_on_the_display_panel({}, "zuranolone")
+
+
+def test_a_label_whose_carton_carries_no_name_is_kept_by_its_description():
+    # procyclidine's label (set_id 4cfdbdbe, read 14 December 2026): the carton text is image placeholders
+    kemadrin = {"package_label_principal_display_panel": ["LabelGraphics1 LabelGraphics1"],
+                "description": ["DESCRIPTION KEMADRIN (procyclidine hydrochloride) is a synthetic antispasmodic compound. "
+                                "Inactive ingredients: lactose, magnesium stearate."]}
+    assert fetch.is_the_drug_s_own_label(kemadrin, "procyclidine")
+    # an ingredient listed after the first sentence does not make the label that ingredient's
+    assert not fetch.is_the_drug_s_own_label(kemadrin, "lactose")
+    # the barbiturate labels open the Description with the class, and their carton names the drug
+    seconal = {"package_label_principal_display_panel": ["SECONAL SODIUM (Secobarbital Sodium) Capsules, USP 100 mg"],
+               "description": ["DESCRIPTION The barbiturates are nonselective central nervous system (CNS) depressants."]}
+    assert fetch.is_the_drug_s_own_label(seconal, "secobarbital")
+    assert not fetch.is_the_drug_s_own_label({}, "secobarbital")
 
 
 def test_a_label_without_harmonised_fields_is_found_by_its_product_data(monkeypatch):
