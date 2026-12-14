@@ -39,11 +39,15 @@ in 50 of 116 multi-phenotype dominant genes and 55 of 112 mixed-inheritance gene
 project's own allele-level perturbation already answers.
 
 **The reading that follows.** The row frames the risk as the gain-of-function share, 23.8 to 32.5 percent, and that
-framing is right for this project rather than conservative, because of the third class. A dominant negative poisons the
-complex it joins, so what it does to a pathway's output is a fall, which is the sign the untyped default already gives
-it; the project's own reading of Gene2Phenotype, where "dominant negative" is read as a loss of function
-([Yates et al. 2024](https://doi.org/10.1186/s13073-024-01398-1), not read in full), is therefore right for a
-sign-only seed and wrong only in magnitude. So of a dominant phenotype's roughly 45 to 52 percent of non-loss
+framing is right for this project rather than conservative, because of the third class. A dominant-negative allele
+still makes a product that takes part in its normal process - assembling into a complex, binding a partner, being
+trafficked with it - but the product does not work and it stops the normal copy from working too, so a heterozygote
+loses more output than deleting one copy would cost. The mechanism is not always assembly into a complex: the source's
+own worked example is a CLCN7 variant that disrupts the channel's trafficking in a dominant-negative manner. The
+direction of the effect on a pathway's output is therefore a fall, which is the sign the untyped default already gives
+it, and the project's own reading of Gene2Phenotype, where "dominant negative" is read as a loss of function
+([Yates et al. 2024](https://doi.org/10.1186/s13073-024-01398-1), not read in full), is right for a sign-only seed and
+wrong only in magnitude. So of a dominant phenotype's roughly 45 to 52 percent of non-loss
 mechanisms, about 20 points are correctly signed anyway, and the genuinely mis-signed fraction is the quarter to third
 the row names.
 

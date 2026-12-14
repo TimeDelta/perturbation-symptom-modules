@@ -284,10 +284,10 @@
    "checked": "2026-12-02"
   },
   "9.54": {
-   "class": "owner",
-   "reason": "the untyped default for never-recessive pairs, and the neomorph candidates",
-   "row_sha256": "74541955beec6d2b055ef1a0355014d9ee09474f8c27d10f8d454e34fd2717c5",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "the untyped default ruled 14 December 2026: the pairs keep -1 with the dominant-negative reading recorded and the 549 never-recessive pairs flagged for a sensitivity ablation; owed by a session: the flag column and the ablation arm; the neomorph curation is still open",
+   "row_sha256": "80245ca32dc8909da6274b59c260d153bf6d226b7d34e5382a853a322bc24e54",
+   "checked": "2026-12-14"
   },
   "9.55": {
    "class": "owner",
