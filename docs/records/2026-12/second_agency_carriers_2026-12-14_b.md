@@ -215,3 +215,7 @@ them before quotations from these documents are relied on.
 6. **Sulpiride** has one agency; its UK SmPC is on eMC only as far as the searches showed.
 7. Several "two-agency" confirmations are one company's wording carried by two agencies (lormetazepam, sertindole,
    reboxetine, flupentixol). They are two agencies' approved labels but not two independent measurements.
+
+*Addition, 14 December 2026, on filing:* question 5 (budipine) had already been ruled. Decision 9.31 holds a source in
+another language out of scope (the owner, 14 October 2026), and the owner said so again on 14 December 2026: "I've
+already ruled before that other languages are out of scope due to additional sources of error that it brings".

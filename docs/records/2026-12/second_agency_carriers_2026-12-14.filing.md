@@ -99,3 +99,11 @@ Asked on 14 December 2026, through the question tool, with the answers as given:
 - Several two-agency confirmations carry one company's text in two countries (lormetazepam, sertindole, reboxetine,
   dothiepin, flupentixol, betahistine). They are separate approvals, not independent measurements; the carrier table
   names the agencies and the passes' reports name the lineage.
+
+## Addition, 14 December 2026: budipine is not open
+
+Section 5 lists budipine's German label as a question for the owner. It was not one: decision 9.31 had already ruled
+that a source in another language is out of scope (the owner, 14 October 2026: "i agree that it's too risky to include
+the Spanish route due to language barrier"), and the owner said so again on 14 December 2026: "I've already ruled before
+that other languages are out of scope due to additional sources of error that it brings". So budipine has no row in the
+carrier table, and pass B's question 5 is answered by that ruling.
