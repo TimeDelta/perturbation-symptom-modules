@@ -1,6 +1,7 @@
 """experiments/export_explorer_files.py, which writes the graph explorer's CSV files: the relation codes split a
-relation that carries both signs, and the constants table covers every mixed-cation pore class the code defines, places
-ion rows on a metabolite and its neuronal pool, and says whether the graph carries a pore's weight."""
+relation that carries both signs, the constants table covers every mixed-cation pore class the code defines, places
+ion rows on a metabolite and its neuronal pool, and says whether the graph carries a pore's weight, and an OmniPath edge
+is shown only when a resource behind it is under an open licence."""
 from __future__ import annotations
 
 import importlib.util
@@ -53,3 +54,45 @@ def test_constants_are_placed_and_a_pore_weight_is_checked_against_the_graph():
     assert "the weight of a driving_force edge into VM_c in test" in weight_rows.loc[row_of_node["GENE:SCN1A"], "source"]
     assert "no driving_force edge into VM_c in test carries it" in weight_rows.loc[row_of_node["PROTEIN:NALCN"], "source"]
     assert any("MAM" in note for note in notes)  # the other ions' metabolites are not in this graph, and say so
+
+
+def test_only_open_licences_let_an_omnipath_resource_be_shown():
+    record = lambda name, purpose="commercial", sharing="free": {"license": {"name": name, "purpose": purpose, "sharing": sharing}}
+    assert EXPORT.redistributable_omnipath_licence(record("CC BY 4.0"))[0]
+    assert EXPORT.redistributable_omnipath_licence(record("CC BY-NC-SA 3.0", "academic", "alike"))[0]
+    assert EXPORT.redistributable_omnipath_licence(record("GPLv3", sharing="alike"))[0]
+    assert not EXPORT.redistributable_omnipath_licence(record("CC BY-ND 3.0", sharing="noderiv"))[0]
+    assert not EXPORT.redistributable_omnipath_licence(record("CC BY-NC-ND 3.0", "nonprofit"))[0]
+    assert not EXPORT.redistributable_omnipath_licence(record("HPRD", "academic"))[0]
+    assert not EXPORT.redistributable_omnipath_licence(None)[0]
+
+
+def test_an_omnipath_edge_is_kept_when_one_of_its_resources_is_open(tmp_path, monkeypatch):
+    (tmp_path / "interactions.tsv").write_text(
+        "source_genesymbol\ttarget_genesymbol\tsources\n"
+        "A\tB\tSIGNOR;HPRD\n"       # an open resource beside a closed one: kept
+        "C\tD_E\tHPRD\n"            # a complex target, closed only: both member edges left out
+        "H4C9\tF\tDIP\n"            # a protein node standing for two genes, no derivatives: left out
+        "G\tF\tIntAct\n")           # written G to F, drawn as a binds edge F to G: kept
+    (tmp_path / "small.tsv").write_text("source\ttarget_genesymbol\tsources\n123\tB\tCancerDrugsDB\n")
+    monkeypatch.setattr(EXPORT, "read_human_gem_metabolites",
+                        lambda path, **options: pd.DataFrame({"mets": ["MAM1e"], "metPubChemID": ["123"]}))
+    edges = pd.DataFrame({
+        "source_id": ["PROTEIN:A", "PROTEIN:C", "PROTEIN:C", "PROTEIN:H4C14", "PROTEIN:F", "MAM1e", "PROTEIN:A", "RCT_1"],
+        "target_id": ["PROTEIN:B", "PROTEIN:D", "PROTEIN:E", "PROTEIN:F", "PROTEIN:G", "PROTEIN:B", "PROTEIN:Z", "MAM1e"],
+        "relation_type": ["activates", "inhibits", "inhibits", "binds", "binds", "binds", "activates", "substrate_of"],
+        "evidence_source": ["OmniPath"] * 5 + ["OmniPath small_molecule_protein", "OmniPath", "Human-GEM"],
+    })
+    gene_to_protein = pd.DataFrame({"gene_node_id": ["GENE:H4C9", "GENE:H4C14"], "protein_node_id": ["PROTEIN:H4C14"] * 2})
+    resources = EXPORT.omnipath_edge_resources(edges, gene_to_protein, tmp_path / "interactions.tsv", tmp_path / "small.tsv", tmp_path / "metabolites.tsv")
+    licences = {"SIGNOR": {"license": {"name": "CC BY 4.0", "purpose": "commercial", "sharing": "free"}},
+                "IntAct": {"license": {"name": "CC BY 4.0", "purpose": "commercial", "sharing": "free"}},
+                "HPRD": {"license": {"name": "HPRD", "purpose": "academic", "sharing": "free"}},
+                "DIP": {"license": {"name": "CC BY-ND 3.0", "purpose": "commercial", "sharing": "noderiv"}},
+                "CancerDrugsDB": {"license": {"name": "Unspecified NC-SA", "purpose": "academic", "sharing": "alike"}}}
+    keep, report = EXPORT.omnipath_redistribution_mask(resources, licences)
+
+    assert keep.tolist() == [True, False, False, False, True, False, False, True]
+    assert report["omnipath_edges"] == 7 and report["left_out"] == 5 and report["left_out_resources_not_found"] == 1
+    assert report["left_out_by_resource"]["HPRD"]["edges"] == 2
+    assert report["left_out_by_resource"]["DIP"]["edges"] == 1 and report["left_out_by_resource"]["CancerDrugsDB"]["edges"] == 1
