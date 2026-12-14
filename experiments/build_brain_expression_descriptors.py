@@ -28,8 +28,8 @@ import numpy as np
 import pandas as pd
 
 from mechanistic_pathway_learning.graph.brain_expression_descriptors import (
-    brain_expression_blocks, gene_node_ensembl_ids, gtex_brain_and_other_maximum, hpa_region_table, read_hpa_cell_type_table, read_zipped_table,
-    unambiguous_symbol_to_ensembl)
+    DEFAULT_HPA_CELL_TYPE_PATH, brain_expression_blocks, gene_node_ensembl_ids, gtex_brain_and_other_maximum, hpa_region_table,
+    read_hpa_cell_type_table, read_zipped_table, unambiguous_symbol_to_ensembl)
 from mechanistic_pathway_learning.graph.siletti_cluster_classes import (
     DEFAULT_HPA_BRAIN_CLUSTER_PATH, DEFAULT_SILETTI_AGGREGATE_PATH, PURKINJE_CLASS, brain_cell_class_table, read_hpa_normalisation)
 
