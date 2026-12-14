@@ -7,7 +7,8 @@ Three kinds of query, all cached under data/raw/faers (resumable; --refresh re-q
   the number of reports carrying each reaction the crosswalk names, over all drugs (the background; a term the
   cached background lacks is queried alone and merged, with its own query time under supplemented_at);
   the number of reports in the system.
-openFDA allows 40 requests a minute and 1,000 a day without a key, and refuses a count limit above 100 without one;
+openFDA allows 240 requests a minute and 1,000 a day without a key (open.fda.gov/apis/authentication/, read
+14 December 2026; until then this line said 40 a minute), and refuses a count limit above 100 without one;
 --pause keeps under the first, and a reaction outside a drug's 100 most reported enters at the smallest listed count
 as an upper bound. A connection the egress proxy drops is retried, since every request is idempotent.
 
