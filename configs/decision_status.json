@@ -350,10 +350,10 @@
    "checked": "2026-12-02"
   },
   "9.65": {
-   "class": "owner",
-   "reason": "(a) to (c) on the stoichiometric demand",
-   "row_sha256": "c9207f5f20b637938cb7e6d37172253c64251246ae56fc888db53c45c6c32f7c",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "ruled 14 December 2026: option (a), demand 1 on every product_of edge, as an erratum to item 32b; owed by a session: the amendment, the code change and the count retaken on the graph it lands on",
+   "row_sha256": "b92e668f89258599631a8691bc4689147678dfe8cddb25c5e293a81265cf8d2f",
+   "checked": "2026-12-14"
   },
   "9.66": {
    "class": "record",
@@ -374,10 +374,10 @@
    "checked": "2026-12-02"
   },
   "9.69": {
-   "class": "owner",
-   "reason": "re-deriving gabapentin's and pregabalin's targets, and the rest of (a)",
-   "row_sha256": "19df72c5162df7be02335ab65db44b000e35f146f4e06e1d5d15ebf339eb1aaa",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "the rest of (a) ruled 14 December 2026 at -1, not the sign-0 fallback; owed by a session: the alpha-2-delta-1 activator edge on the CaV2 reaction, no beta edge there, and the two compounds re-derived to CACNA2D1 and CACNA2D2 with the source disagreement recorded, before draw_lockbox.py",
+   "row_sha256": "c1e426f3253e60ec7cd40e7bffd76241e7dbfd157c4d3840fb64ea5692334932",
+   "checked": "2026-12-14"
   },
   "9.70": {
    "class": "owner",
@@ -494,10 +494,10 @@
    "checked": "2026-12-13"
   },
   "9.98": {
-   "class": "owner",
-   "reason": "(a), (b) or (c) on the two meanings of sign 0",
-   "row_sha256": "bd0f22f295b46501c5ba0e72c2ec396d53a5ceb90428589b1ed501e074ddf79c",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "ruled 14 December 2026: option (b), the known-or-unknown column filled in the loader; owed by a session: the column, the loaders, its line in the audit and the stale binds counts",
+   "row_sha256": "1b0498805565b2c26135a086c4916fa473ae59873aa829a6033cbe3e908ceaf3",
+   "checked": "2026-12-14"
   },
   "9.99": {
    "class": "session",
@@ -644,10 +644,10 @@
    "checked": "2026-12-02"
   },
   "9.128": {
-   "class": "owner",
-   "reason": "whether dalfampridine and amifampridine are excluded or admitted; the myelin layer is deferred",
-   "row_sha256": "4f4c98f3f2902958ba3e88b424c2bd010d5fdd059d297643c70f060661a9f334",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "ruled 14 December 2026: both compounds admitted with their indications rejected, the myelin layer deferred with its limitation registered; owed by a session: the two rejected-indication rows, the limitation and the Kp,uu check on amifampridine",
+   "row_sha256": "40ace0746edda4dba004a02b4952b5087fdc0e26c4851821012e49f78504dcf8",
+   "checked": "2026-12-14"
   },
   "9.130": {
    "class": "record",
