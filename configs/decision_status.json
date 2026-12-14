@@ -777,9 +777,9 @@
   },
   "9.162": {
    "class": "owner",
-   "reason": "test 1's build of 7 December 2026 read on Fable (docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md) and the records of the treatment-data passes G1 to G3 filed on 8 December 2026 (their questions gathered in section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md), none of them ruling anything; the owner's: the construct weighting and the opposition unit, with the reading's four other questions, the treatment-data records' questions, and NICE's terms, on which test 2's guideline record (commit 0d9e8533, not on main) is held",
-   "row_sha256": "a1efb056adc1beb6820a56e4926e58815d96398be9746016a7bcfba5e91edec0",
-   "checked": "2026-12-08"
+   "reason": "test 1's build of 7 December 2026 read on Fable (docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md) and the records of the treatment-data passes G1 to G3 filed on 8 December 2026 (their questions gathered in section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md), none of them ruling anything; the owner's: the construct weighting and the opposition unit, with the reading's four other questions and the treatment-data records' questions; NICE's terms answered 14 December 2026 (NICE cited in the graph explorer, the record off main), and what becomes of the copy on backup/2026-12-08/worktree-agent-a73345b3e4eebce00, which still holds the NICE extracts, put to the owner the same day",
+   "row_sha256": "60b378ffce8e5bb7d8f2332c8f60ac8646d33f72d01da8e5d987590d84167fce",
+   "checked": "2026-12-14"
   },
   "9.164": {
    "class": "session",

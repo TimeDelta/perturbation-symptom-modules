@@ -754,3 +754,64 @@ transcript address, then the dates of the session, then its summary.
   until the owner corrected it. **Still owed:** the Fable or PubMed recheck of the seven Consensus-only sources and of
   Kapur 2000, Meyer 2004, Ludden 1991 and Ghabrial 1994; wiring occupancy into the drug seeds; the three rulings of
   queue item 6. The session ran on Claude Opus 5 and Claude Sonnet 5.5, with its research in a Fable 5.1 subagent.
+- https://claude.ai/code/cshk_01RNHwqTkjjENH7yo98idnBUUVERzbpmkqr3pyvwwNK1K6 — 25 October to 14 December 2026. A
+  standing session that ran the project's engineering, its Fable research passes and the recording of the owner's
+  rulings for seven weeks: about 1,280 commits on `main` carry its session trailer; it recorded decisions 9.99 to 9.102,
+  9.106 to 9.139, 9.150 to 9.171 and 9.174 to 9.176, closed seventeen, nine of them recorded by earlier sessions, and
+  registered amendment items 37 to 42. **Rules for sources and models** (in `CLAUDE.md`): research runs on Fable
+  (`e42d8871`), and from 8 December licence verification, four mechanical steps and commit messages do not (`49b61418`,
+  `a317d31f`); a data file its provider published for download is fetched past a robots rule (`c52c5a90`), as are
+  dblp.org, the trial and Reactome fetchers and PubChem's pKa records, each on its own ruling (`f3e43f3b`, `fc821321`,
+  `d943b38e`); a paper with no peer review is excluded and a preprint under 18 months old kept and marked (9.101,
+  `befae6ff`, `b9ca8fab`), and one whose review cannot be determined is never cited alone (`7582a9dd`); GtoPdb is read
+  with the owner's API key (`93f33d58`); manual curation takes a second source (`15eb1680`); a documented API is paced
+  by its stated rate (`2f470777`) and a 500 is retried like a 429 or a 503 (9.163); no gene is chosen by analogy, the
+  Consensus route follows the article's licence and a Crossref licence entry verifies a work's licence (`f0ad2325`); a
+  quantity compared across populations is measured by one method (`d9e75334`); the owner's suggestions are read as
+  specifying, not learning (`8b0bd2ed`). The Fagerholm 2022 preprint was excluded (9.100). **The physiology of amendment
+  item 37**, registered on 23 November as sub-items 37a to 37o (`a0582b97`, 9.132): the pool route into `VM_c` carries
+  the opposite of the electrical sign for nearly every electrogenic reaction (9.112); calcium has no conductance term
+  (9.113); each plasma-membrane ion has two cytosolic nodes (9.114); transporter reversal (9.127); clearance through one
+  universal node on the dispersion model (9.133, 37k); plasma binding (37j); a minimal regional structure (37n), with
+  more left to 9.136; the Human-GEM identifier repairs (37o); and the pH optimum as a decision of its own (9.135).
+  Myelin was deferred (9.128); saturation acts on the edge, with a sourced constant (9.167, ruled); reaction nodes take
+  the brain-expression flag of their catalysts (9.169, built 12 December). **The model and its claims**: the primary
+  claim is held-out prediction (item 38, `ccb90e27`), read by cross-validation instead of one held-out draw (9.165); no
+  module holds a node fewer than two training perturbations reach (item 39, 9.150); the prediction is each symptom's
+  highest logit along an exposure ramp (item 40, 9.153); the steady state is solved by a root-finder (9.157, item 42,
+  built 7 December, `8e5c17e6`); module supports are grown from seeds (9.119), and a module's reduce became an attention
+  over its members (9.158); contested sources become a fitted categorical choice (9.122). Planted checks were built and
+  run for the head (9.158 (16) to (19); neither settled its question as built, and both were rerun, 9.159), the price of
+  an open link (9.160) and the growth rule (9.161). Raised and left open: the genome's part in a medication's effect
+  (9.107, 9.108), chronic exposure and receptor plasticity (9.118), aggregation other than a sum (9.168) and when an
+  edge parameter may be learned (9.170, ruled, not built). **Medications, labels and symptoms**: why valbenazine,
+  flupentixol and zuclopenthixol are not perturbations and metoclopramide is not wired in (9.117), and a sweep for
+  others lost the same way (9.121); the Kp,uu,brain values taken through ChEMBL are not brain-to-plasma ratios (9.123);
+  labels that list the treated condition as an adverse event (9.124); tardive, orofacial and extrapyramidal dyskinesia
+  as constructs of their own (9.115, 9.116); the crosswalk rulings of 24 November (9.152); a compound with no openFDA
+  label takes its plasma carrier from another agency's label (9.176). **The qualifying exam**: GCH1 is the worked
+  disorder, HMBS the backup (9.120); the nosology's objective (9.131) gave way to the claim that a mechanism-driven
+  nosology differentiates treatment, tested three ways (9.162), with test 1 built on 5 December (`4aa058d7`). **The v5
+  rebuild**: Human-GEM v2.1.1 with the cyclase changes (`82521e81`) and Human Protein Atlas 26 (`a395836f`, 9.155)
+  landed before it; it became one resumable job, `scripts/rebuild_v5_job.sh` (`5a358d30`, 6 December), started on 13
+  December. 9.171 dropped the isolation of item 37's effects and landed the held branches, and 9.174 let the job start
+  without passes P5 and P9. Its rerun of stages 3 to 6 on `1ccb5236` wrote `graph_full_neuronal_split_binders` at 03:53
+  UTC on 14 December (49,392 nodes, 273,126 edges; not a numbered release). **Documents and tools**: the study sheet's
+  diagrams were tied to the decisions they depict by a registry and a test (`f18e4d67`), extended to its prose
+  (`715a1f99`), and its repository copy guarded by a test and a Stop hook (`9f4ce7f8`, `482efec7`); the code review of
+  28 November left its unfixed findings in `docs/drafts/code_review_findings_for_the_owner_2026-11-28.md`; the Fable
+  queue of 8 to 12 December is recorded in `docs/records/2026-12/fable_queue_run_2026-12-08.md` and was filed on `main`
+  (`34f029d2`); local branches were backed up under `backup/2026-12-08/` at the owner's request; the v5 graph was
+  exported to the owner's graph explorer as v0.5 (`a19ce2f9`), with an option to leave out the 1,802 OmniPath edges that
+  no open-licence resource supports (`c0fc4c75`, under 9.164), and the NICE guidelines read for test 2 of 9.162 are
+  cited there and not quoted, approved by the owner on 14 December as exempt from exact quotation for licensing reasons;
+  an audit export of the v5 graph was built on 14 December and not pushed, no private repository having been named.
+  **Process faults**: commits that acted on a misreading of the owner, which led to the rule that such a commit waits
+  for the owner's confirmation (13 November, `90e24261`); a Fable pass that stopped with nothing saved, which led to the
+  progress-log rule (18 November); a diagram guard that missed the pipeline diagrams (24 November) and diagrams drawn in
+  the doc but missing from the repository copy (3 December); three review rounds that kept finding scope errors in
+  comments about the max-norm contraction, dropped under 9.171; reading the owner's suggestion on aggregation as one to
+  learn it (9 December); the explorer naming the wrong build commit, corrected on 14 December. **Still owed**: building
+  9.167 and 9.170, and 37f's saturation with the contraction comments rewritten (9.171 (1)); a ruling on 9.168; P5's
+  coverage, the owner's rulings O1 to O12 and P9 on Fable (9.174); the per-resource OmniPath licence ruling (9.164); a
+  destination for the audit export. The session ran on Opus, with its research in Fable subagents.
