@@ -6171,6 +6171,16 @@
       "class": "draft",
       "recorded": "2026-12-14",
       "what": "the working log of docs/drafts/bio_decision_recommendations_2026-12-14.md"
+    },
+    "docs/drafts/bio_decision_recommendations_batch2_2026-12-14.md": {
+      "class": "draft",
+      "recorded": "2026-12-14",
+      "what": "recommendations for the owner on a second batch of open biology-heavy decisions (9.72, 9.88, 9.122 and 9.123), with the sources behind each and what it would cost; written on Opus 5.5 and owed a Fable recheck; nothing is ruled or built by it"
+    },
+    "docs/drafts/bio_decision_recommendations_batch2_2026-12-14.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-14",
+      "what": "the working log of docs/drafts/bio_decision_recommendations_batch2_2026-12-14.md"
     }
   }
 }

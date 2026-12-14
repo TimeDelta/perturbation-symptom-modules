@@ -131,7 +131,7 @@ TOPICS = (
                                              "docs/exploration_queue.md", "docs/hypothesis_mining_amendment_*.md", "docs/research_gaps_*.md", "docs/code_review_reproductions_*.md",
                                              "docs/item37a_gate_recount_*.md", "docs/item37h_p10_p11_sourcing_*.md", "docs/item37i_family_spread_p12_*.md", "docs/item37m_p17_sourcing_*.md",
                                              "docs/comparative_checks.md", "docs/open_decision_triage_*.md", "docs/status_cell_sweep_*.md", "docs/land_wave7_sweep_*.md", "docs/development_sessions.md",
-                                             "docs/reconstruction_errata.md", "docs/research_summary.md", "docs/exam_real_world_problems_*.md", "docs/bio_decision_recommendations_*.md", "README.md", "CLAUDE.md")),
+                                             "docs/reconstruction_errata.md", "docs/research_summary.md", "docs/exam_real_world_problems_*.md", "docs/bio_decision_recommendations_*.md", "docs/bio_decision_recommendations_batch*.md", "README.md", "CLAUDE.md")),
     ("Documentation and jobs", ("docs/documentation_process.md", "docs/job_harness.md", "docs/held_branches_ready_*.md", "docs/figures.md", "docs/data_layer_rebuild.md", "docs/build_exclusion*.md", "docs/v5_rebuild_research_*.md",
                                 "docs/v5_small_items_*.md", "docs/v5_small_fixes_*.md", "docs/v5_rebuild_wiring_*.md", "docs/v5_blockers_for_the_owner_*.md", "docs/technology_audit.md", "docs/living_document_reviews_*.md",
                                 "docs/v5_rebuild_blockers_*.md", "docs/session_only_inventory_*.md", "docs/fable_queue_run_*.md", "docs/c9_reference_entries_*.md", "docs/reader_redirect_audit_*.md", "docs/licence_recheck_crossref_*.md")),
