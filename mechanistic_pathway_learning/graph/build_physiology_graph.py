@@ -900,8 +900,9 @@ def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataF
     the gene node, so the result does not depend on which way the edge runs (every writer stores a catalysis edge as
     catalyst -> reaction); a catalyst that is not a gene node (a complex of the Reactome import, a protein_entity node)
     does not count. The base build calls this on the merged graph, through attach_expression_values, and both variant
-    builders call it again on their finished tables: experiments/build_manganese_graph_variant.py directly, and
-    experiments/build_neuronal_graph_variant.py through attach_expression_values (amendment item 37b). So every reaction
+    builders call it again on their finished tables through attach_expression_values (amendment item 37b), by way of
+    build_neuronal_graph_variant.attach_expression_after_the_last_gene_node (until 14 December 2026
+    experiments/build_manganese_graph_variant.py called this directly and attached no gene values). So every reaction
     of those tables takes its value and flag from the catalysis edges the table holds, read as the finished graph holds
     them: a reaction the manganese extension or the neuronal variant adds, a catalysis edge the neuronal variant adds
     (GENE:MMACHC -> MAR08613, docs/curated_dead_end_mechanisms.csv), and a population node of amendment item 37a's split
@@ -1025,7 +1026,9 @@ def attach_expression_values(nodes: pd.DataFrame, edges: pd.DataFrame, tables: E
     Item 37b rules that the values are attached after the last build stage that adds gene nodes. The base build calls
     this once its layers are built, and experiments/build_neuronal_graph_variant.py, the last stage that adds gene nodes
     (the gene and protein split adds protein nodes, the drug entry variant drug and allele nodes), calls it again on
-    its finished table, so a gene node the manganese or neuronal stage added takes its values like any other. Every
+    its finished table, so a gene node the manganese or neuronal stage added takes its values like any other; since 14
+    December 2026 experiments/build_manganese_graph_variant.py also calls it on its own finished table, so the
+    manganese graph carries them too. Every
     gene node is annotated afresh, so with the same tables a node the base build annotated keeps its values, and every
     reaction takes its value and flag again from the catalysis edges of the table it is called on."""
     nodes = annotate_brain_expression(nodes, tables.gtex, minimum_tpm, tables.hpa_brain_region)

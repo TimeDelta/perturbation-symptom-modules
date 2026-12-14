@@ -663,10 +663,12 @@ def reactome_small_molecule_mapper(names, neighbours, children, metabolites_by_c
 def attach_expression_after_the_last_gene_node(nodes: pd.DataFrame, edges: pd.DataFrame, tables: ExpressionTables, base_is_annotated: bool,
                                                minimum_tpm: float, detection_threshold_ncpm: float) -> tuple[pd.DataFrame, dict | str]:
     """(the nodes with every expression column attached, a record of what that did) for the finished table of this
-    variant (amendment item 37b; module docstring).
+    variant, or of the manganese variant, whose builder (experiments/build_manganese_graph_variant.py) calls it too since
+    14 December 2026 (amendment item 37b; module docstring).
 
     The gene nodes a later stage added are those whose brain_expression_known is missing: the manganese variant and this
-    stage build a new row from a blank one. The record counts them and what they now carry, and counts the gene nodes
+    stage build a new row from a blank one. Since the manganese variant attaches the values to its own table, the gene
+    nodes this stage counts are its own. The record counts them and what they now carry, and counts the gene nodes
     the base build had annotated whose brain_expressed changes here, which is 0 when the base graph was built on the
     same tables and rule (a base graph built before item 37b's region rule changes on the genes the rule adds). It
     raises rather than write a table on which a gene node whose symbol is in an expression table carries no value.

@@ -2,11 +2,13 @@
 brain region of GTEx or of HPA's regional bulk) and the annotation order (the expression values are attached after the
 last build stage that adds gene nodes, with a test that fails while a gene node whose symbol is in the expression table
 carries no value). graph/build_physiology_graph.py and experiments/build_neuronal_graph_variant.py hold the code. Also
-decision 9.169's reaction value and flag on the finished tables of the two variant stages, which
-experiments/build_manganese_graph_variant.py and the neuronal builder's attachment give every reaction."""
+decision 9.169's reaction value and flag on the finished tables of the two variant stages, which the attachment gives
+every reaction: experiments/build_manganese_graph_variant.py calls the neuronal builder's attachment on its own finished
+table since 14 December 2026, so SLC30A10, the gene node it adds, carries its values there."""
 from __future__ import annotations
 
 import ast
+import json
 import zipfile
 from pathlib import Path
 
@@ -124,7 +126,8 @@ def test_the_build_refuses_a_missing_regional_table_rather_than_apply_the_rule_b
 def test_a_gene_node_a_later_stage_adds_carries_no_value_until_the_values_are_attached_after_it(tables: ExpressionTables) -> None:
     """The test item 37b asks for, on the stages of the build: the base build attaches the values, the manganese variant
     then adds GENE:SLC30A10 and the neuronal stage GENE:KCNK1 from blank rows, and the check fails on both until the
-    neuronal stage attaches the values to its finished table."""
+    values are attached to the finished table. Here the two additions are attached once; in the build each variant stage
+    attaches them to its own table (the manganese variant since 14 December 2026)."""
     nodes = pd.DataFrame([gene("DPM1", "ENSG00000000419"), gene("GCLC"), gene("HPAONLY"),
                           {"node_id": "MAR00001", "node_type": "reaction", "display_name": "r", "degree": 2}])
     edges = pd.DataFrame([{"source_id": "GENE:DPM1", "target_id": "MAR00001", "relation_type": "catalyzed_by", "sign": 1.0, "evidence_source": "Human-GEM GPR"},
@@ -226,7 +229,7 @@ def test_no_stage_adds_a_node_after_the_values_are_attached() -> None:
 def test_no_catalysis_edge_changes_after_the_reactions_take_their_values() -> None:
     """Decision 9.169's rule on the finished tables, in the two variant builders' code: in the neuronal builder no
     assignment of the edge table follows the attachment (which ends by giving every reaction its value and flag), and the
-    manganese builder gives its reactions theirs after it adds its edges and before it writes the table."""
+    manganese builder calls the same attachment after it adds its edges and before it writes the table."""
     neuronal = function_named(REPOSITORY_ROOT / "experiments" / "build_neuronal_graph_variant.py", "main")
     attachment = [line for line, called in assignment_lines(neuronal, "new_nodes").items() if called == "attach_expression_after_the_last_gene_node"]
     edges_assigned = assignment_lines(neuronal, "new_edges")
@@ -234,12 +237,12 @@ def test_no_catalysis_edge_changes_after_the_reactions_take_their_values() -> No
 
     manganese = function_named(REPOSITORY_ROOT / "experiments" / "build_manganese_graph_variant.py", "main")
     assigned = assignment_lines(manganese, "new_nodes")
-    propagation = [line for line, called in assigned.items() if called == "propagate_brain_expression_to_reactions"]
+    manganese_attachment = [line for line, called in assigned.items() if called == "attach_expression_after_the_last_gene_node"]
     extension = [line for line, called in assigned.items() if called == "add_manganese"]
-    assert len(propagation) == 1 and len(extension) == 1 and extension[0] < propagation[0], assigned
-    assert max(assignment_lines(manganese, "new_edges")) < propagation[0]
+    assert len(manganese_attachment) == 1 and len(extension) == 1 and extension[0] < manganese_attachment[0], assigned
+    assert max(assignment_lines(manganese, "new_edges")) < manganese_attachment[0]
     writes = [node.lineno for node in ast.walk(manganese) if isinstance(node, ast.Call) and ast.unparse(node.func) == "new_nodes.to_parquet"]
-    assert writes and min(writes) > propagation[0]
+    assert writes and min(writes) > manganese_attachment[0]
 
 
 def write_catalyst_gct(path: Path) -> None:
@@ -286,15 +289,21 @@ def test_every_reaction_of_the_variants_finished_tables_takes_its_catalysts_valu
     edges.to_parquet(graph / "edges.parquet")
     (graph / "relation_types.json").write_text('["catalyzed_by"]')
     (tmp_path / "cofactors.tsv").write_text("Gene Names (primary)\tCofactor\tSubcellular location [CC]\n")
-    monkeypatch.setattr("sys.argv", ["build_manganese_graph_variant.py", "--graph-dirs", str(graph), "--cofactor-table", str(tmp_path / "cofactors.tsv")])
+    # the builder reads the expression tables from their default paths; here it takes the test's
+    monkeypatch.setattr(build_manganese_graph_variant, "load_expression_tables", lambda *arguments, **options: tables)
+    monkeypatch.setattr("sys.argv", ["build_manganese_graph_variant.py", "--graph-dirs", str(graph), "--cofactor-table", str(tmp_path / "cofactors.tsv"),
+                                     "--minimum-brain-tpm", "1.0", "--cell-class-detection-threshold-ncpm", "1.0"])
     build_manganese_graph_variant.main()
     manganese_nodes = pd.read_parquet(tmp_path / "graph_full_manganese" / "nodes.parquet")
     manganese_edges = pd.read_parquet(tmp_path / "graph_full_manganese" / "edges.parquet")
     by_id = manganese_nodes.set_index("node_id")
     assert by_id.loc["MAR_MN2_UPTAKE", "brain_median_tpm_max"] == 5.0 and by_id.loc["MAR_MN2_UPTAKE", "brain_expressed"]  # SLC39A14's, the larger
     assert by_id.loc["MAR_MN2_UPTAKE", "brain_expression_known"] and not by_id.loc["MAR_MN2_UPTAKE", "expression_below_detection"]
-    # SLC30A10 is added here from a blank row and carries no value until the neuronal stage attaches the values
-    assert pd.isna(by_id.loc["MAR_MN2_EXPORT", "brain_median_tpm_max"]) and not by_id.loc["MAR_MN2_EXPORT", "brain_expressed"]
+    # SLC30A10 is added here from a blank row and takes its values when the builder attaches them to its finished table
+    assert by_id.loc["GENE:SLC30A10", "brain_median_tpm_max"] == 6.0 and by_id.loc["GENE:SLC30A10", "brain_expressed"]
+    assert by_id.loc["MAR_MN2_EXPORT", "brain_median_tpm_max"] == 6.0 and by_id.loc["MAR_MN2_EXPORT", "brain_expressed"], "SLC30A10's"
+    manganese_summary = json.loads((tmp_path / "graph_full_manganese" / "manganese_extension_summary.json").read_text())
+    assert manganese_summary["expression_annotation"]["gene_nodes_added_after_the_base_annotation"] == 1
     assert by_id.loc["MAR09580", "brain_median_tpm_max"] == 11.97, "the manganese variant keeps the base graph's catalysis"
 
     # the neuronal stage: a curated reaction from a blank row with its catalysts' edges (reactome_import), the curated
@@ -324,7 +333,7 @@ def test_every_reaction_of_the_variants_finished_tables_takes_its_catalysts_valu
     assert by_id.loc["MAR08613", "brain_expressed"] and by_id.loc["MAR08613", "brain_expression_known"]
     assert by_id.loc["MAR_NAV_SODIUM", "brain_median_tpm_max"] == 20.0 and by_id.loc["MAR_NAV_SODIUM", "brain_expressed"]  # SCN2A's, the largest
     assert by_id.loc["MAR_DOPAMINE_EFFLUX", "brain_median_tpm_max"] == 2.5 and by_id.loc["MAR_DOPAMINE_EFFLUX", "brain_expressed"]
-    assert by_id.loc["MAR_MN2_EXPORT", "brain_median_tpm_max"] == 6.0 and by_id.loc["MAR_MN2_EXPORT", "brain_expressed"], "SLC30A10's, attached here"
+    assert by_id.loc["MAR_MN2_EXPORT", "brain_median_tpm_max"] == 6.0 and by_id.loc["MAR_MN2_EXPORT", "brain_expressed"], "SLC30A10's, attached in the manganese stage and again here"
     assert pd.isna(by_id.loc["MAR09580", "brain_median_tpm_max"]) and not by_id.loc["MAR09580", "brain_expressed"]
     assert not by_id.loc["MAR09580", "brain_expression_known"], "the removed edge no longer counts"
     reactions = attached[attached.node_type == "reaction"]
