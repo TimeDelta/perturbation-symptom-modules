@@ -870,6 +870,18 @@
    "reason": "whether protein nodes take compartments at all, and by which route; the gene label follows from that answer",
    "row_sha256": "3b75e47c54eb463fb11edd4a77f3c4a392ac79c3ac9e88843e2d36f9c51a4faf",
    "checked": "2026-12-15"
+  },
+  "9.180": {
+   "class": "session",
+   "reason": "ruled 15 December 2026; a session builds it with the modules of 9.158 and writes it into the amendment 9.158 owes before the lockbox draw; nothing is before the owner",
+   "row_sha256": "5d9cafc526fd7b27371d8df13c49fb0536cb4e455e3546fe245c6a5aedd1a602",
+   "checked": "2026-12-15"
+  },
+  "9.181": {
+   "class": "owner",
+   "reason": "whether the frozen comparison is added, and (a) to (d): what the frozen arm trains, how it is read, the seeds and the rewired-graph arm",
+   "row_sha256": "855dd9b42f6bfd940f3a7f350c99106d33f9bc2dee32273ef123a99bc94ac24a",
+   "checked": "2026-12-15"
   }
  }
 }
