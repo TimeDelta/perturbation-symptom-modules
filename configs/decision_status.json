@@ -882,6 +882,12 @@
    "reason": "whether the frozen comparison is added, and (a) to (d): what the frozen arm trains, how it is read, the seeds and the rewired-graph arm",
    "row_sha256": "855dd9b42f6bfd940f3a7f350c99106d33f9bc2dee32273ef123a99bc94ac24a",
    "checked": "2026-12-15"
+  },
+  "9.182": {
+   "class": "owner",
+   "reason": "whether the descriptor report is adopted at all and where it sits, whether it stays descriptive and item-level only, whether genotype is included, and whether a faculty lead recipient is asked now",
+   "row_sha256": "44da0728b37925c2d6af5a1e519fcdbd415e234504901d284a224a07a9c5aa75",
+   "checked": "2026-12-15"
   }
  }
 }
