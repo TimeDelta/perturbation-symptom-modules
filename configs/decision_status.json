@@ -387,9 +387,9 @@
   },
   "9.72": {
    "class": "owner",
-   "reason": "(a) to (e) on the CollecTRI signs",
-   "row_sha256": "f71debe93be57c5ba6f2778d25485a2e448dd1f1b1be188cd4ce73881738448f",
-   "checked": "2026-12-02"
+   "reason": "option (a) ruled 15 December 2026, carried by the known-or-unknown column of 9.98; still the owner's whether (c) is recorded as superseded by 9.122 and whether the paper-by-paper recuration of (d) begins and where",
+   "row_sha256": "21c83e5db5c0219f7d585594fa3ccb5efffa91352ed85cdca83b169b3063f105",
+   "checked": "2026-12-15"
   },
   "9.73": {
    "class": "owner",
@@ -447,9 +447,9 @@
   },
   "9.88": {
    "class": "owner",
-   "reason": "the four BRENDA absences beside an edge, and the sign-off on eight activator rows; (c) is also owed by a session; the table is regenerated next on the Human-GEM v2.1.1 graph alone, once the pin's move lands (answered 6 December 2026), the four absences counted again then",
-   "row_sha256": "12f8f42c921b4479267a787fe215b6a1cfe6ccf3968b2a155550604e5bfff32c",
-   "checked": "2026-12-09"
+   "reason": "the four BRENDA absences and six of the eight activator rows ruled 15 December 2026; the owner's confirmation is owed that W18 and W19 also take no row, the check of that day having found the cyclohydrolase reaction reversible and neither compound able to reach a live edge",
+   "row_sha256": "7e24e82929aa4e43daa9cbd778719f0bbe0ee6decab70ad9ed3b679e43c5e902",
+   "checked": "2026-12-15"
   },
   "9.90": {
    "class": "owner",
@@ -608,16 +608,16 @@
    "checked": "2026-12-05"
   },
   "9.122": {
-   "class": "owner",
-   "reason": "whether the presynaptic edges join the curated family, among the open parts; the build and its amendment are also owed",
-   "row_sha256": "19c7402a97786136f018ba2e4d8959f4ebac0ee4d0465eae3a74f181f0fac71a",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "the presynaptic edges ruled 15 December 2026 to join the curated family on three conditions, all owed by a session: the named rows corrected, the string-prefix test replaced by a source-to-family table, and the oxidant substring match fixed first; the build, the contested-set reading and the amendment are still owed too",
+   "row_sha256": "ff844202ba2b14d9b6734e3ec6ab0187afc032cbb1086b7d19461b5cbfed637a",
+   "checked": "2026-12-15"
   },
   "9.123": {
-   "class": "owner",
-   "reason": "warfarin, nifedipine's arms, the species the chain takes, and the two bibliography corrections",
-   "row_sha256": "9ad166bb53ced738457a8576b84ecf610a1beca943af53bda982d57c819c4506",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "all five parts ruled 15 December 2026; owed by a session at the rebuild, the container holding no data/raw/label_review: the reader change, the regenerated table and rule 14's admissions recomputed",
+   "row_sha256": "37d28401fe8f847d1c9886c9580de4c8e6f5cb9c40e3e7b8f1ccf8a0d552178b",
+   "checked": "2026-12-15"
   },
   "9.124": {
    "class": "owner",
