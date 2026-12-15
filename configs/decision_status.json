@@ -864,6 +864,12 @@
    "reason": "ruled 14 December 2026: the G alpha edges into PLC beta are sourced as the cyclase edges were, then ruled; a first pass on abstracts is filed; owed by a session: the full texts, second sources, the pairs outside the slice on the full v5 graph and a check round; then the owner's ruling",
    "row_sha256": "87e8cde913bbc438e59f84af1af3e0d310c672d3515495b6b650bafc8a7879b0",
    "checked": "2026-12-14"
+  },
+  "9.179": {
+   "class": "owner",
+   "reason": "whether protein nodes take compartments at all, and by which route; the gene label follows from that answer",
+   "row_sha256": "3b75e47c54eb463fb11edd4a77f3c4a392ac79c3ac9e88843e2d36f9c51a4faf",
+   "checked": "2026-12-15"
   }
  }
 }
