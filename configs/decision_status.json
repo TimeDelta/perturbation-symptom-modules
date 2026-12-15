@@ -615,8 +615,8 @@
   },
   "9.123": {
    "class": "session",
-   "reason": "all five parts ruled 15 December 2026; owed by a session at the rebuild, the container holding no data/raw/label_review: the reader change, the regenerated table and rule 14's admissions recomputed",
-   "row_sha256": "37d28401fe8f847d1c9886c9580de4c8e6f5cb9c40e3e7b8f1ccf8a0d552178b",
+   "reason": "all five parts ruled 15 December 2026, the draft's section 4 holding the grounds; owed by a session at the rebuild: the reader change, the regenerated table and rule 14's admissions recomputed; the row is at the log's line ceiling",
+   "row_sha256": "444b6e3974e25e7d911fe588e90206db90967603fdf22ca160461e6fd480e372",
    "checked": "2026-12-15"
   },
   "9.124": {
