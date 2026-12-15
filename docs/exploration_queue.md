@@ -11,7 +11,7 @@ This document moved into the repository on 26 October 2026 from the Project note
 under the owner's standing rule that sources are recorded in the repository. Items 1 to 4 are carried over as they
 were tagged; items 5 and 6 are new, both added on 26 October 2026, items 7 and 8 were added on 27 October 2026, item 9 on 28 October 2026, item 10 on 4 November 2026, and items 11, 12 and 13 on 7 November 2026.
 Since then item 14 was added on 9 November 2026, item 15 on 18 November, item 16 on 19 November, items 17 to 23 on
-20 November, items 24 and 25 on 21 November, item 26 on 22 November, item 27 on 23 November, item 28 on 3 December and item 29 on 4 December 2026.
+20 November, items 24 and 25 on 21 November, item 26 on 22 November, item 27 on 23 November, item 28 on 3 December, item 29 on 4 December and item 30 on 15 December 2026.
 
 Checked against `main` at `0b976bf` on 26 October 2026, and again at `0fd0139` on 4 November 2026; reviewed against
 the repository at `aa35ab0` on 7 November 2026 and at `eec6e85` on 27 November 2026 (the register,
@@ -1687,3 +1687,38 @@ stopped when its model fell back from Fable, correctly leaving its work on disk
 `data/raw/public_pages/fable_2026-12-04/statin_kpuu/`, which git does not track). It confirmed no whole-brain Kp,uu for
 any of the five; its open leads and the sources still to read are in the progress log. A value at or above 0.1 for one
 of them would let that statin enter with its own trial negatives rather than by class extrapolation to pitavastatin.
+
+## 30. A vesicular compartment in the physiology graph
+
+Tagged 15 December 2026 at the owner's request: "Can you please add a queue item to consider modeling the vesicular
+compartment?" Nothing here is started, read on Fable or ruled; it is a question to consider, and its scope is the
+owner's to set.
+
+**The question.** Whether the graph should model the lumen of synaptic and secretory vesicles as a compartment of its
+own, with the vesicular transporters (VMAT1 `SLC18A1`, VMAT2 `SLC18A2`, VGLUT1 `SLC17A7`, VGAT `SLC32A1` and their
+relatives) moving their substrates between the cytosol and that lumen, and what such a compartment would need: which
+metabolite pools it holds, its resting pH and how release and refilling would be represented.
+
+**What the repository holds that bears on it** (read on `main` at `139a755`, not researched further):
+
+- The Reactome importer already writes a compartment `v`: `reactome_import.compartment_letter` maps every Reactome
+  compartment whose name holds "vesicle" and not "membrane" to it ("vesicle lumens become v"). Human-GEM names no such
+  compartment, so `v` holds only what Reactome's exports put there (`docs/cell_state_representation.md`, Protons).
+  Registered item 22a calls `v` the vacuole; that section records the importer's meaning as the one in use.
+- Since amendment item 37o the vesicle lumen's proton node is `MAM02039v`. The Fable pass of 6 December 2026
+  (`docs/records/2026-12/item37o_vesicle_lumen_ph_2026-12-06.md`) sourced the resting pH of the lumens in `v` and, by
+  its own record, chose no value; its section 1 lists what `v` held on the scratch build it counted.
+- The neuronal build deletes Human-GEM's vesicular shortcut reactions (`vesicular_shortcut_reactions_deleted` in
+  `docs/drafts/build_exclusion_report.progress.md`); VMAT1 loses its shortcut with no replacement, which was noted and
+  not changed (`docs/development_sessions.md`, the session that read pull request #3 on VGLUT2 and VGLUT3 loading).
+- VMAT2 is a curated target (valbenazine, `configs/curated_drug_targets.csv`; reserpine, tetrabenazine and the
+  amphetamines in `configs/centrally_acting_drugs.csv`), so how its substrates reach a vesicle lumen bears on those
+  compounds' paths.
+- Item 7 above (the endolysosome node and endosomal pH) and item 8 (VAMP1 and VAMP2's synaptic vesicle entities) touch
+  the same membranes from other sides, and a session that takes this item up reads them together with it.
+
+**What to settle first**, if the owner takes it up: whether `v` as the importer builds it already is that compartment
+or a mixture of vesicle kinds that should be split; which vesicle kinds (synaptic, dense-core, chromaffin, platelet
+dense granule) are in scope; and whether a vesicular transporter's edge should end in the lumen pool rather than the
+cytosolic one. Under the standing modelling rule the version closest to physiology is used, and a simpler choice made
+for a numerical reason is recorded with its justification in `docs/open_decisions.md`.
