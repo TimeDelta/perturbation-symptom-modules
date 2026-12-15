@@ -1,0 +1,34 @@
+{
+ "input": "data/releases/v0.4/literature/literature_reports.parquet",
+ "rows": 214375,
+ "rows_renamed": 5135,
+ "namesake_of_coarse": {
+  "depressed_mood": "depressed_mood",
+  "anhedonia": "anhedonia",
+  "anxiety": "anxiety",
+  "irritability_or_aggression": "irritability",
+  "insomnia": "insomnia",
+  "somnolence_or_hypersomnia": "somnolence_or_hypersomnia",
+  "fatigue": "fatigue",
+  "psychomotor_agitation": "agitation",
+  "psychomotor_retardation": "psychomotor_retardation",
+  "psychosis": "psychosis",
+  "cognitive_impairment": "cognitive_impairment",
+  "elevated_mood_or_mania": "elevated_mood_or_mania",
+  "apathy": "apathy",
+  "suicidality": "suicidal_ideation",
+  "self_injury": "self_injury",
+  "compulsive_behavior": "compulsive_behavior",
+  "disinhibition_or_impulsivity": "disinhibition_or_impulsivity",
+  "hyperactivity": "hyperactivity",
+  "emotional_lability": "emotional_lability",
+  "increased_appetite": "polyphagia",
+  "abnormal_dreams": "abnormal_dreams",
+  "decreased_libido": "decreased_libido",
+  "catatonia": "catatonia",
+  "parkinsonism": "parkinsonism"
+ },
+ "descriptors_moved_from_the_namesake": {
+  "D000374": "aggressive_behavior"
+ }
+}

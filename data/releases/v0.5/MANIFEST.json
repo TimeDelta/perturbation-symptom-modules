@@ -1,0 +1,792 @@
+{
+ "version": "v0.5",
+ "created": "2026-12-15",
+ "git_commit": "80274838be88172e30ceb422589e8d81cc1d92f0",
+ "license": "Derived data; non-commercial and share-alike (CC BY-NC-SA) because SIDER-derived rows are included; rows derived from the Comparative Toxicogenomics Database (CTD; the tables named ctd_relations_filtered and the report rows of source CTD-curated) are for non-commercial use under CTD's terms, which also ask for a citation, links to CTD and a notice to CTD (literature/CTD_TERMS.md); MedDRA term names removed from label-derived report rows; see docs/experiment_design.md section 4.4, docs/data_sources.md and docs/alternative_sources.md",
+ "licensed_term_labels_blanked": 19006,
+ "notes": "v5 rebuild of 14 December 2026. graph_full is the v5 compound graph (graph_full_neuronal_split_binders_drugs_v5); graph is graph_full_neuronal_split_binders; evidence_full is evidence_full_v5; onsides, literature and clinical_trials are the v5 tables. The node-descriptor, cell-class-weight and brain-expression tables are registered by SHA-256 in preregistration amendment item 43 and regenerate from code; they are not carried here.",
+ "source_pins": [
+  {
+   "source": "Human-GEM (github.com/SysBioChalmers/Human-GEM)",
+   "use": "base reconstruction (SBML for stoichiometry and gene rules; yml for reaction subsystems)",
+   "pinned_version": "2.1.1 since 4 December 2026: `scripts/fetch_raw_sources.sh` fetches the tag `v2.1.1` (commit 6812be2a5c15, 7 October 2026) with each file's SHA-256 (decision 9.151 (1)), and the 73 rows of `configs/human_gem_corrections.csv` (re-anchored to it on 4 and 5 December 2026, decision 9.151 (2) and (3); MAR11311's gene rule added on 8 December, and three reaction equations and methylcobalamin's restoration, as v2.0.1 held it, on 13 December 2026) are applied to the pinned model where it is read. History: 2.0.1 (model date 2026-03-26; main fetched 2026-10-02 and 2026-10-03), the tag `v2.0.1` (commit 93e8d292a0cb) fetched from 10 October to 4 December 2026, because main moved to 2.1.1 on 7 October 2026 and a build from it gave different reaction and metabolite counts; the corrections table, applied where the model is read since 20 November 2026 (commit `4c9ec11`), had 82 rows on it"
+  },
+  {
+   "source": "Recon3D (vmh.life; BiGG)",
+   "use": "identifier cross-reference",
+   "pinned_version": "to pin"
+  },
+  {
+   "source": "Human Phenotype Ontology (hpo.jax.org)",
+   "use": "E1 monogenic gene-phenotype annotations with frequency qualifiers and OMIM or Orphanet provenance; hp.obo for the is_a closure; phenotype.hpoa (frequency and provenance) and genes_to_disease.txt (disease clusters), which the evidence assembler reads when present",
+   "pinned_version": "release 2026-09-01 (genes_to_phenotype.txt, 333,983 rows), fetched by its release tag `v2026-09-01` in `scripts/fetch_raw_sources.sh`. Checked on 24 November 2026 to be the latest release still: v2026-09-01 is the highest tag of the repository (`git ls-remote --tags`) and `releases/latest/download/hp.obo` serves `data-version: hp/releases/2026-09-01`; the tag's commit is dated 2 September 2026. The script pins the four files by the tag and not by a hash; their SHA-256 at the tag, fetched again on 24 November 2026 and equal to the copies held: hp.obo (10,863,613 bytes) 93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22; genes_to_phenotype.txt (20,821,704 bytes) 507a17bff9c49e6329fbd88b1f91734fa7e9fdea5c06304044c0892eb6ab248c; phenotype.hpoa (35,816,037 bytes) e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72; genes_to_disease.txt (1,492,039 bytes) 7937a1b92779dc8614e39ace623b443c7c71dd15e4de11d5e52b14e331ab5978"
+  },
+  {
+   "source": "OMIM (omim.org)",
+   "use": "clinical synopses for the grade A bar",
+   "pinned_version": "to pin"
+  },
+  {
+   "source": "SIDER 4.1 (sideeffects.embl.de, HTTPS)",
+   "use": "E2 label events, 2015 time slice",
+   "pinned_version": "4.1 (files dated 2015-10-21; fetched 2026-10-02 and 2026-10-03)"
+  },
+  {
+   "source": "OnSIDES (github.com/tatonetti-lab/onsides)",
+   "use": "E2 label events, current slice",
+   "pinned_version": "pinned at v3.1.1, the release asset `scripts/fetch_raw_sources.sh` fetches: the row \"OnSIDES v3.1.1\" below (this cell read \"to pin\" until 27 November 2026)"
+  },
+  {
+   "source": "ChEMBL (ebi.ac.uk/chembl)",
+   "use": "drug mechanisms, targets, pChEMBL",
+   "pinned_version": "ChEMBL_37 (2026-05-01)"
+  },
+  {
+   "source": "ChEMBL web service through the session's ChEMBL MCP server (`get_mechanism`, `get_bioactivity`, `target_search`)",
+   "use": "the mechanism rows, gene symbols and affinities that the pinned `data/raw/chembl` cache does not hold, for the eighteen psychiatric drugs of `configs/psychiatric_drug_additions_v4_draft.csv` (docs/records/2026-10/missing_physiology_review.md section 8)",
+   "pinned_version": "queried 14 October 2026. **Release not pinned**: the server describes itself as \"the EMBL-EBI ChEMBL Database v34\", but it returned assays published in 2023 and 2024 (CHEMBL5291781, CHEMBL5609126) that postdate v34, so its release is unverified. Every value taken from it carries its ChEMBL assay or target id in the draft table so the owner can check it against ChEMBL_37"
+  },
+  {
+   "source": "OLIDA (olida.ibsquare.be), the successor to DIDA",
+   "use": "candidate multi-gene perturbation training examples, which decision 9.13 found the table has none of (the owner, 14 October 2026: \"Can you please look for sources of relevant multi gene perturbation training examples?\")",
+   "pinned_version": "v4 (March 2024) per the page's own Updates section; not yet downloaded"
+  },
+  {
+   "source": "GPCRdb / GproteinDb GPCR-G_protein_couplings.xlsx (files.gpcrdb.org; Pandy-Szekeres et al., GproteinDb in 2024)",
+   "use": "the per-receptor G-protein transducer coupling that decides which receptor-to-G-alpha edges the graph admits (decision 9.23). The derived table `configs/admitted_receptor_g_alpha_coupling.csv` departs from it where a decision says so: since 26 October 2026 a row's citation is to state the evidence for that row rather than GPCRdb's per-receptor `primary_PMID` field (decision 9.99, applied to HRH2, owed for 106 receptors), and since 4 November 2026 HRH2 couples primarily to Gs with no Gq/11 row (decision 9.79). Carries GtoPdb's Primary and Secondary Transducer annotation **and** five measured biosensor datasets (Bouvier-GEMTA, Inoue-NanoBiT, Inoue-TGFa, Lambert-RGB-GDP, Martemyanov-FreeGbg, Roth-TRUPATH)",
+   "pinned_version": "fetched 14 October 2026; 824,526 bytes; sha256 fd3a9e4d8b7dc5f181ae791073a20d0a290cdb3bd37a4acc8554aa24aad3bac7"
+  },
+  {
+   "source": "BRENDA release 2026.1, JSON download (brenda-enzymes.org/download.php; the owner accepted the licence and supplied both the JSON and the text release on 14 October 2026)",
+   "use": "the metabolite-to-enzyme regulation the graph almost lacks: inhibitor, activating-compound, Ki, IC50, cofactor and metals/ions fields, extracted for human proteins by `experiments/extract_brenda_enzyme_regulation.py` into `configs/brenda_metabolite_enzyme_regulation.csv` (decision 9.26). Since 22 October 2026 the extractor reads the notes of each human protein entry, so a note of no inhibition is no longer written as `inhibits` (decision 9.88 (2)); since 1 November 2026 an activating-compound note that denies an effect on the human enzyme and states no activation is written as a `no_activation` negative and kept out of the edges, by the conservative rule of decision 9.88 (two such notes in release 2026.1). The committed derived table was regenerated under those two rules by the rebuild's `brenda` stage on 4 November 2026 (`bash scripts/rebuild_data_layer.sh brenda`, commit `41598f4`), with 8 no-inhibition pairs in `configs/brenda_metabolite_enzyme_no_inhibition.csv` and no no-activation pair that maps to the graph; `experiments/check_rebuild_inputs.py` reports when it falls behind its generators",
+   "pinned_version": "release 2026.1 (March 2026); JSON archive 83,199,555 bytes as supplied, 709,658,292 bytes unpacked; 8,129 EC entries, 1,806 of them with a human protein entry (corrected 1 November 2026; the row had said all 8,129 carry one). **Committed human subset:** `data/brenda/brenda_2026_1_human_regulation_subset.json.gz`, 8,524,452 bytes, sha256 `3f98badfa901c7acc7fae9191bae956491c1cddd0ef3eb9d2df896d9782b9fd5`, written from the release by `experiments/make_brenda_human_subset.py` on 1 November 2026: the 1,806 EC entries with a human protein entry, their human protein entries, every record of the six regulation fields that names one (kept whole), and the references those cite. `experiments/extract_brenda_enzyme_regulation.py` gives the same rows from it as from the whole release (both outputs sha256 `2fac945a4b18d9309ab7f9dfb00dde1ffc11332cc3643196746952c836a488a5`, 150,173 rows). It is a part of BRENDA, redistributed under the same CC BY 4.0 with this row as its attribution"
+  },
+  {
+   "source": "European Medicines Agency public assessment reports (ema.europa.eu/en/documents/assessment-report/&lt;product&gt;-epar-public-assessment-report_en.pdf)",
+   "use": "the clinical pharmacology a modern US label omits, for the newer drugs item 31(a) cannot admit and the newer drugs that lack a Kp,uu,brain (decision 9.28), whose EPARs are **not yet read** (the work decision 9.28 leaves); `configs/ema_assessment_reports.csv` indexes the 55 EMA medicines of 23 of the study's drugs (`experiments/match_ema_assessment_reports.py`, 14 October 2026). EMA documents have been read since for other uses: the sertindole Article 36 referral opinion, read 8 November 2026, is the source of a row of `configs/curated_label_events.csv`; and as an English-language second agency (decision 9.31), the scientific discussions and product information of Onsenal (celecoxib), Actos (pioglitazone) and Rebetol (ribavirin), the Diractin withdrawal assessment report (ketoprofen, topical) and an Article 31 referral SmPC (intravenous nicardipine) were read on 24 November 2026 (`docs/records/2026-11/item931_second_agency_2026-11-24.md`); and on 14 December 2026 the agomelatine CHMP assessment report and the sertindole Article 36 opinion's product information, for the binding sentences of `configs/second_agency_binding_sentences.csv` (decision 9.176). Recorded here because the route and its terms are verified",
+   "pinned_version": "addresses follow one pattern per product; no bulk download identified"
+  },
+  {
+   "source": "Agencia Espanola de Medicamentos y Productos Sanitarios, CIMA (cima.aemps.es/cima/rest/medicamentos; the ficha tecnica of a product at cima.aemps.es/cima/dochtml/ft/&lt;nregistro&gt;/FT_&lt;nregistro&gt;.html)",
+   "use": "proposed on 14 October 2026 as the second medicines agency of item 31(b), for the drugs where no US pharmacology section exists at all (decision 9.29, closed), and **considered and declined the same day on the translation risk** (decision 9.31, the owner: \"i agree that it's too risky to include the Spanish route due to language barrier, especially given the small potential gain from it of only a few drugs\"): the second agency of item 31(b) is an English-language one, and this row stays because its licence work is done. Since 8 November 2026 its fichas tecnicas are one of the sources of hand-curated rows: of `configs/curated_drug_targets.csv` for lormetazepam, nefopam, periciazine, pizotifen, solriamfetol and stiripentol, of `configs/excluded_drug_perturbations.csv` for neostigmine and pyridostigmine, and of `configs/curated_label_events.csv` for tianeptine, where it is also the agreeing second source of a sertindole row. Open REST service, no login, no robots refusal",
+   "pinned_version": "queried 14 October 2026. **The fichas tecnicas are in Spanish**, so item 31(a)'s matcher would need Spanish patterns, which is a translation-fidelity question for a preregistered rule and not only an implementation cost"
+  },
+  {
+   "source": "Health Canada Drug Product Database (health-products.canada.ca/dpd-bdpp/; API health-products.canada.ca/api/drug/; dataset record open.canada.ca/data/en/dataset/bf55e42a-63cb-4556-bfd8-44f26e5a36fe)",
+   "use": "whether Canada markets a product under an ingredient, and its DIN, drug code and monograph address: the second-agency lookups of decisions 9.31 and 9.34 and the \"second source\" column of `configs/curated_label_events.csv`",
+   "pinned_version": "queried per drug; no pinned extract"
+  },
+  {
+   "source": "Health Canada product monographs (pdf.hres.ca/dpd_pm/&lt;number&gt;.PDF, reached through the Drug Product Database)",
+   "use": "hand-curated rows: `configs/curated_label_events.csv` (levomilnacipran, FETZIMA; zuranolone, ZURZUVAE) and `configs/admitted_atc_prefixes.csv` (prazosin, MINIPRESS; decision 9.31)",
+   "pinned_version": "each row carries its control number, DIN or address and the read date"
+  },
+  {
+   "source": "HPRA (Ireland; hpra.ie, SmPC PDFs on assets.hpra.ie), MHRA (United Kingdom; products.mhra.gov.uk, SmPC PDFs on its blob host) and TGA (Australia; AusPAR documents on tga.gov.au; the product-information repository www.ebs.tga.gov.au is closed by its robots file)",
+   "use": "English-language second agencies of item 31(b), read on 24 November 2026 for decision 9.31 (`docs/records/2026-11/item931_second_agency_2026-11-24.md`); since 14 December 2026 also the label sentences of `configs/second_agency_binding_sentences.csv`, from which the v5 carrier table reads the carrier of a compound openFDA serves no label for, and agomelatine's AusPAR (decision 9.176)",
+   "pinned_version": "none; each document is named in the record with its product and licence number; each row of `configs/second_agency_binding_sentences.csv` carries its address, saved copy and SHA-256"
+  },
+  {
+   "source": "Medsafe (New Zealand; data sheets at www.medsafe.govt.nz/profs/datasheet/)",
+   "use": "the label sentences of `configs/second_agency_binding_sentences.csv`, read on 14 December 2026 (decision 9.176; the owner counted Medsafe among the agencies that day); lormetazepam's second agency",
+   "pinned_version": "each row carries the data sheet's address, saved copy and SHA-256"
+  },
+  {
+   "source": "medsinfo.com.au (sponsors' distribution of TGA-approved Australian product information, read because the TGA's own repository www.ebs.tga.gov.au is closed by its robots file)",
+   "use": "the label sentences of `configs/second_agency_binding_sentences.csv` read there on 14 December 2026, marked TGA with this host (decision 9.176; the owner admitted the route that day); no carrier rests on this host alone",
+   "pinned_version": "each row carries the PDF's address, saved copy and SHA-256"
+  },
+  {
+   "source": "Swedish Medical Products Agency, English-language SmPC of an EU mutual-recognition procedure on docetp.mpa.se",
+   "use": "one product's label sentence in `configs/second_agency_binding_sentences.csv` (reboxetine, Edronax), read on 14 December 2026 (decision 9.176; the owner admitted the source that day); no carrier rests on it alone",
+   "pinned_version": "the row carries the PDF's address, saved copy and SHA-256"
+  },
+  {
+   "source": "ANSM, base de donnees publique des medicaments (base-donnees-publique.medicaments.gouv.fr; an RCP at /medicament/&lt;CIS&gt;/extrait, formerly /affichageDoc.php?specid=&lt;CIS&gt;&amp;typedoc=R, which now redirects there)",
+   "use": "hand-curated rows since 8 November 2026: the resume des caracteristiques du produit of a French product as the source or second source of rows of `configs/curated_label_events.csv` (10 rows; tianeptine among them)",
+   "pinned_version": "read per product; each row carries the CIS, the RCP date and the base's update date"
+  },
+  {
+   "source": "PMDA (Japan), English review reports (pmda.go.jp/english/review-services/reviews/approved-information/drugs/0001.html; a report at pmda.go.jp/files/&lt;number&gt;.pdf)",
+   "use": "hand-curated rows: the valbenazine \"Disinhibition\" row of `configs/curated_label_events.csv` (Dysval review report, Table 59), read 8 November 2026",
+   "pinned_version": "the row carries the file address, the report date and a sha256"
+  },
+  {
+   "source": "UniChem (ebi.ac.uk/unichem)",
+   "use": "PubChem to ChEMBL identifier mapping for SIDER drugs",
+   "pinned_version": "queried 2026-10-03; 1,177 of 1,430 SIDER drugs mapped; 7,561 ChEMBL mechanisms; 337 targets with gene symbols"
+  },
+  {
+   "source": "OmniPath (omnipathdb.org)",
+   "use": "signaling edges with signs (datasets omnipath, pathwayextra, ligrecextra) and small_molecule_protein interactions",
+   "pinned_version": "web service queried 2026-10-02 (first build) and 2026-10-03 (this build); 126,124 interaction rows, 6,553 small-molecule rows"
+  },
+  {
+   "source": "GTEx v10 median gene TPM (storage.googleapis.com/adult-gtex, public bucket)",
+   "use": "brain expression attribute on gene and reaction nodes and the whole-body maximum (`body_median_tpm_max`) the transcription gate reads (design 3.3, 4.1; decision 9.76); the thyroid, pancreatic islet and pituitary cell classes of `graph/peripheral_cell_classes.py` (tissues Thyroid, Pancreas_Islets, Pituitary, placed on the nCPM scale by a trimmed mean of M values of the brain tissue mean against the HPA brain classes)",
+   "pinned_version": "GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz, object date 2024-11-08, 59,033 genes, 13 brain tissues, 68 tissues in all; threshold median TPM 1.0; 8,846,936 bytes, sha256 b951fd32aae5cad48435026e07225860596a411a75efd0519e00f330b7a98294, pinned in `scripts/fetch_raw_sources.sh` since 8 December 2026"
+  },
+  {
+   "source": "Human Protein Atlas, brain regions (proteinatlas.org/download/tsv/rna_brain_region_hpa.tsv.zip)",
+   "use": "regional expression per gene: one `region_<name>` column per brain region of the file in the brain-expression descriptors (`hpa_region_table` in `mechanistic_pathway_learning/graph/brain_expression_descriptors.py`, read by `experiments/build_brain_expression_descriptors.py`), so the width follows the release: 13 columns on the release pinned until 27 November 2026, 11 on the one pinned since (decision 9.155 (2)); the symbol-to-Ensembl table that places gene nodes named by symbol in `experiments/build_cell_class_weights.py`; and the HPA half of amendment item 37b's regional-bulk rule, which reads this release (decision 9.155 (3)). First listed as candidate regional expression for a brain-region layer (user direction of 7 October 2026)",
+   "pinned_version": "**HPA version 26.0 (released 11 November 2026, Ensembl 109; proteinatlas.org/about/releases, read 4 December 2026)**; fetched 2026-11-23 (15:42 UTC) and pinned by `scripts/fetch_raw_sources.sh` since 27 November 2026 (decision 9.155, the owner: \"I don't have an old copy of HPA. Just use the new one.\"); 2,096,025 bytes; sha256 a6cd5e1423085c56f673ee4771f5dbca9a0ef4ecb257d7efa3f06b7887b4340d; zip member `rna_brain_region_hpa.tsv` dated 10 November 2026; 221,782 rows, 20,162 genes, 11 regions (amygdala, basal ganglia, cerebellum, cerebral cortex, hippocampal formation, hypothalamus, medulla oblongata, midbrain, pons, spinal cord, thalamus), with TPM, pTPM and nTPM (`docs/data_layer_rebuild.md`, addition of 27 November 2026). The address serves the current release unversioned, so the hash is the pin. The address served the same bytes on 4 December 2026. **History**: until 27 November 2026 the pin was the file fetched 2026-10-07, when HPA version 25.1 (released 25 May 2026) was current, sha256 108fb699eccc3f8611b475caa7968ad67f10ee47c4cc88db16d2fcaa0214a0f3, 20,162 genes, 13 regions (TPM, pTPM, nTPM); every measurement before that date was taken on it, and no archived copy of it is sought (decision 9.155)"
+  },
+  {
+   "source": "Human Protein Atlas, brain single-nucleus cell types (proteinatlas.org/download/tsv/rna_single_nuclei_cell_type.tsv.zip, version 26.0, since 13 December 2026; until then proteinatlas.org/download/tsv/rna_single_nuclei_cluster_type.tsv.zip)",
+   "use": "the brain cell classes of the cell-class weights and descriptors; since decision 9.76 also read by the base graph build (`--cell-class-expression`), whose transcription gate drops a factor's regulon only when the factor is at 0 in every class and below 1 TPM in every GTEx tissue, and which flags a factor under HPA's detection threshold of 1 nCPM in every class for the lowered edge prior. **The release pinned since 27 November 2026 is read since 4 December 2026, and since 13 December 2026 its per-type file is version 26.0's listed one, which holds the same 48 types** (`read_hpa_cell_type_table` reads its \"Cell type\" column as \"Cluster type\"): 46 of its 48 cluster types are keys of `CELL_CLASS_OF_CLUSTER_TYPE` (`mechanistic_pathway_learning/graph/brain_expression_descriptors.py`), in 17 classes, and the other two, \"serotonergic\" and \"schwann cells\", are held in `CLUSTER_TYPES_IN_NO_CLASS` (decision 9.155 (6) to (13)); `experiments/check_hpa_downloads.py` names a type in neither mapping, a ruled type the file lacks, and a Purkinje type whose reads cannot be recovered. From 27 November to 4 December 2026 it could not be read: none of its 48 types was a key of the mapping (34 keys then, the cluster types of the earlier release), so `hpa_cell_class_table` refused it, the base graph could not be built, and `scripts/fetch_raw_sources.sh` reported the file UNREADABLE",
+   "pinned_version": "**Pinned since 13 December 2026: version 26.0's listed `rna_single_nuclei_cell_type.tsv.zip`**, fetched 13 December 2026 with the SHA-256 below (5,246,206 bytes; member `rna_single_nuclei_cell_type.tsv` dated 10 November 2026), as decision 9.155 ruled on 7 December 2026; what follows to \"History\" describes the file pinned from 27 November to 13 December 2026. **That file was served by the HPA version 26.0 site (released 11 November 2026; proteinatlas.org/about/releases, read 4 December 2026), at an address version 26.0's data page does not list**: the page lists `rna_single_nuclei_cell_type.tsv.zip` (5,246,206 bytes, sha256 e3b09b5d8feab271eb4e82489f6d20d91ef515295bdbdd6ebb33983a4784be1c, member dated 10 November 2026, column \"Cell type\"), and the pinned file's member is dated 25 October 2026, before the release; the two hold the same 48 types and 19,580 genes and differ in 409,812 values, in substance only for lymphocytes (`docs/drafts/hpa_cluster_type_mapping_2026-11-28.md`, section 6, measured 28 November 2026). The owner ruled on 7 December 2026 that the pin moves to the listed `rna_single_nuclei_cell_type.tsv.zip` (decision 9.155); built 13 December 2026. From 7 to 13 December 2026 `hpa_type_reads` (`mechanistic_pathway_learning/graph/siletti_cluster_classes.py`) refused that file's \"cerebellar purkinje cells\" type, whose values are this file's or 0.1 nCPM below them; since it fits a constant shift beside the one-read step it recovers the same reads from either file (measured 13 December 2026, decision 9.155). Fetched 2026-11-23 (15:42 UTC) and pinned by `scripts/fetch_raw_sources.sh` from 27 November to 13 December 2026 (decision 9.155); 5,254,086 bytes; sha256 b24e46d48e12a8c2944cfe3c48191d62b1c93f207cd8f78d6a942d5ed7870edf; zip member `rna_single_nuclei_cluster_type.tsv` dated 25 October 2026; 939,840 rows, 19,580 genes, 48 cluster types (nCPM), written in lower case, one of them named `dopaminergic` (`docs/data_layer_rebuild.md`, addition of 27 November 2026); since 4 December 2026 that type is the dopaminergic class, with the atlas's cluster 395 (the per-dissection row below) recorded beside it (decision 9.155 (8)); until then the class was built from cluster 395 (`experiments/build_dopaminergic_expression.py`). The address served the same bytes on 4 December 2026. **History**: until 27 November 2026 the pin was the file fetched 2026-10-07, sha256 a287c1abab593c9d6802349a82f118efc0d4aea411be7d897b8feb0b31b02f2a, 19,580 genes, 34 cluster types (nCPM), in which dopaminergic neurons were not a cluster type of their own (SLC6A3 peaked at 0.6 nCPM); every count of cell-class weights or descriptors before that date was taken on it (decision 9.155 (5))"
+  },
+  {
+   "source": "Human Protein Atlas, brain single-nucleus clusters (proteinatlas.org/download/tsv/rna_single_nuclei_brain_cluster.tsv.zip)",
+   "use": "read count and nCPM per gene in each of the 832 clusters behind HPA's 48 single-nucleus cluster types (the row above). Read on 3 and 4 December 2026 as a source of facts about the mixed types and about HPA's normalisation (`docs/records/2026-12/hpa_cluster_type_classes_2026-12-03.md`, `docs/records/2026-12/hpa_siletti_monotone_2026-12-04.md`); a candidate input for a per-cluster normalisation factor until 7 December 2026. A build input under 9.155 (15), ruled 7 December 2026, and since 12 December 2026 fetched and pinned by `scripts/fetch_raw_sources.sh`: `graph/siletti_cluster_classes.py` (`read_hpa_normalisation`) takes HPA's own normalisation from it to put the atlas-derived classes and the atlas half of purkinje_neuron on HPA's scale",
+   "pinned_version": "saved 2026-12-03 (15:35 UTC) by a research pass; since 12 December 2026 (9.155 (15)) also fetched by `scripts/fetch_raw_sources.sh`, pinned by the SHA-256 below; HPA version 26.0; 137,418,840 bytes; sha256 6bf4803512ab8cd39d851b11e938ff2d9bc16ca2f1e9b9934968b6dba4bbc1d6; zip member `rna_single_nuclei_brain_cluster.tsv` dated 10 November 2026, 1,332,888,684 bytes; 16,290,560 rows, 19,580 genes, 832 clusters in 22 region datasets (11 regions, neuronal and non-neuronal), with read count and nCPM. The address serves the current release unversioned, so the hash is the pin"
+  },
+  {
+   "source": "Human Protein Atlas, single-cell types (proteinatlas.org/download/tsv/rna_single_cell_type.tsv.zip)",
+   "use": "candidate cell-type expression across the body; not a class source (the peripheral classes of decision 9.76 read GTEx tissues and GEO GSE100472). Refetched 21 October 2026 for the ALX3 check of decision 9.76: the table has one pancreatic islet type (no beta, alpha or delta split) in which ALX3 is 0.1 nCPM against INS 83,210 and SST 8,516, its largest value anywhere being oocytes at 13.8. Amendment item 37b (registered 23 November 2026) makes the pituitary six classes, one per HPA lineage, which the item 37 rulings draft records as read from this table (the owner, 19 November 2026: \"use HPA directly\", and, on whether each lineage is a class, \"separate classes\"; `docs/item37_rulings_draft_2026-11-13.md`); not built: no script fetches or reads this table",
+   "pinned_version": "fetched 2026-10-07 and again 2026-10-21 with the same sha256 2ddd3d90fb050a8efea508792ba7741c510fb5aa3d89f352aab99794ec2c9d64; 16,346,850 bytes; 20,162 genes, 154 cell types (nCPM), 10 of them brain cell types. Refetched 19 November 2026 for the pituitary ruling of item 37b: 155 cell types, sha256 beginning 2fdc5094, as the rulings draft records it (no fuller digest of it is in the repository)"
+  },
+  {
+   "source": "Expression Atlas E-MTAB-3358, the FANTOM5 CAGE tissues per gene (www.ebi.ac.uk/gxa/experiments/E-MTAB-3358)",
+   "use": "**Superseded 21 October 2026** by GEO GSE100472 (the row below) as the pineal class's source. Used on 20 October 2026 only: its gene-level table reported genes with processed pseudogenes near 0 in every tissue (GAPDH 0, ACTB 2, EEF1A1 0.3 tags per million), DDC at 0 in the pineal, and lacked 1,222 of the graph's genes, so routes through those genes were blocked in the pineal channel. No longer fetched by `scripts/fetch_raw_sources.sh`",
+   "pinned_version": "fetched 2026-10-20 23:04 UTC; 4,584,969 bytes; sha256 018fdc76e639dfa3199ee0f2c5733072d6922309ba33d13d0e8f7c01325d8aa3; 16,365 genes, 76 tissue columns; written on request with a timestamp, so a refetch drifts from the hash"
+  },
+  {
+   "source": "GEO GSE100472, \"Next Generation Sequencing Study of Circadian Changes in Transcriptome of Human Pineal Gland\" (ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100472; Bozinoski, Klein, Mason and Coon, NICHD; glands from the NDRI; no PubMed id in the series)",
+   "use": "the pineal class of `graph/peripheral_cell_classes.py` (decision 9.76): GEO's NCBI-generated raw counts of six glands, two from deaths at mid-day (GSM2684714, GSM2684715) and four at midnight (GSM2684716 to GSM2684719), as counts per million per sample averaged over the six, keyed by the Ensembl id of NCBI's annotation table (release 109.20190905), placed on the nCPM scale by a trimmed mean of M values of the pineal profile itself against the HPA brain-class mean (0.632 CPM per nCPM), since the series has no brain sample. Measured on 21 October 2026 against the HPA release pinned until 27 November 2026 (decision 9.155 (5)): 19,261 of the 19,580 HPA genes get a value, 788 at 0, none of the 3,278 genes above 100 nCPM in the HPA brain pseudobulk at 0. Cross-check against the submitters' own FPKM (`GSE100472_human_FPKM.csv.gz`, columns 37 to 42, the same six samples; STAR on GRCh37, featureCounts on Gencode 19): CRX 634 CPM against 140 FPKM, AANAT 195 against 83 (72 day, 89 night), ASMT 360 against 93, TPH1 6,960 against 1,455, DDC 122 against 33, GAPDH 1,039 against 164, ACTB 616 against 186, the ratio of 4 to 7 being the CPM-to-FPKM scale",
+   "pinned_version": "supplied 2026-10-21; `data/raw/geo/GSE100472/`: GSE100472_raw_counts_GRCh38.p13_NCBI.tsv.gz 435,990 bytes, sha256 6804056ec7807c0249d21ccab9c6ba4f300a6d1ac5bdca5ff35817880c708b43, 39,376 GeneIDs by six samples; Human.GRCh38.p13.annot.tsv.gz 4,417,321 bytes, sha256 a0b6ff49b0851334c709edbd52ae9c80ae998d66d9a30185de364ffb4a59efea; GSE100472_series_matrix.txt.gz 3,211 bytes, sha256 dcbad903a89dbc28fd4bf014eadcd67927a74520e612fa31da24411739ed3fa0; GSE100472_human_FPKM.csv.gz 1,459,006 bytes, sha256 503e971413eecc0545bd1a8d1f5f387beff477eae1a4c6d12b1e525db18efe6d (cross-check only)"
+  },
+  {
+   "source": "GEO GSE217837 (ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE217837; Kang et al. 2023, Genome Medicine 15:30, doi:10.1186/s13073-023-01179-2, `kang2023islet`)",
+   "use": "single-cell and single-nucleus RNA-seq of the same human islets, and islets grafted in vivo: the islet check of the TPM-to-nCPM conversion (item 37, 19 November 2026); three supplementary count matrices fetched by `scripts/fetch_raw_sources.sh` since `cb4f6c9`",
+   "pinned_version": "sha256 of the three files in `scripts/fetch_raw_sources.sh`: scRNA 7431fbad..., snRNA 6bb5bff5..., graft a85f71aa..."
+  },
+  {
+   "source": "Adult human brain atlas, per-dissection count files (CZ CELLxGENE collection 283d65eb-dd53-496d-adb7-7570c7caa443; datasets 0beb5c17-8951-4e94-a5d9-9b8e13784395 SN-RN, 2de1ee2f-d82a-4bea-9288-bae4ea063138 SN, 5b5716d6-8900-478c-824d-3cc7bf2c99ce PAG-DR, 0405d1d6-dd88-49d6-9aac-fdb6699612cd PAG)",
+   "use": "until 4 December 2026 the dopaminergic cell class (atlas cluster 395), summed by experiments/build_dopaminergic_expression.py. Since 4 December 2026 no build reads them: the class is HPA's \"dopaminergic\" type with cluster 395 recorded beside it (decision 9.155 (8)), and the script is kept but taken out of `scripts/rebuild_data_layer.sh` and the fetch check, whether it stays as a check being unruled; `scripts/fetch_raw_sources.sh --with-cellxgene` still fetches the four files",
+   "pinned_version": "fetched 2026-10-07; the ids are dataset version ids, each naming one immutable file, and `scripts/fetch_raw_sources.sh --with-cellxgene` checks the first 16 hex digits of each SHA-256: SN-RN 96b6f96d706317a6\u2026, SN b879112e04a3eedb\u2026, PAG-DR 4460667030694cd4\u2026, PAG 7be3ae310f3e70df\u2026. Full digests, read 27 November 2026 on files with those prefixes: SN-RN (`dissection_sn_rn.h5ad`, 384,782,997 bytes) 96b6f96d706317a6f1e67068fe39f77835520a31da9e3e52559bb631c0179ef0; SN (`dissection_sn.h5ad`, 416,169,008 bytes) b879112e04a3eedb0567a87fdb966d46ab4e9339388326c383312512a874fd6f; PAG-DR (`dissection_pag_dr.h5ad`, 123,551,150 bytes) 4460667030694cd4f42fa89d686c44c1e248b829c26a5350ee95f08f5dcfd00e; PAG (`dissection_pag.h5ad`, 313,628,612 bytes) 7be3ae310f3e70df7d17b621306c51717b44920604a095630e8dc268e6d37eca (until 27 November 2026 this cell pointed for them to `data/raw/siletti_cellxgene/*.sha256`, files no script writes); 1.24 GB; 872 of the cluster's 998 nuclei"
+  },
+  {
+   "source": "Adult human brain atlas, genes x clusters aggregate (adult_human_20221007_Pool_Clean.agg.loom, the authors' Dropbox link from the README of github.com/linnarsson-lab/adult-human-brain; Siletti et al. 2023, *Science* 382:eadd7046, PMID 37824663, doi:10.1126/science.add7046: \"Our analysis identified 461 clusters and 3313 subclusters organized largely according to developmental origins and revealing high diversity in midbrain and hindbrain neurons.\")",
+   "use": "since 4 December 2026, three classes of `graph/siletti_cluster_classes.py`: serotonergic_neuron and medial_habenula_neuron (clusters 397 and 334, amendment item 37b; put on HPA's scale by HPA's own method (9.155 (15)); from 4 to 12 December 2026 scaled to nCPM as cluster 398 was below) and the atlas half of purkinje_neuron (the reads of cluster 314 less those of HPA's 11 Purkinje nuclei, 9.155 (13)); cluster 398 is no longer read, the noradrenergic class being HPA's \"noradrenergic\" type with 398 recorded beside it (9.155 (9)). From 21 October to 4 December 2026, the noradrenergic_neuron class of `graph/siletti_cluster_classes.py` (decision 9.76, 21 October 2026): the loom's matrix is the mean UMI per nucleus of 59,480 genes in the 461 clusters, read with h5py; cluster 398 (Splat_398, 2,093 nuclei) is the one cluster where DBH, TH, SLC6A2 and PHOX2A/PHOX2B are jointly high (first in SLC6A2, PHOX2A and PHOX2B, first equal in DBH, third in TH behind the two dopaminergic clusters), and holds the locus coeruleus as its subcluster 872 (122 nuclei, NT-NOR, pons 96.7 percent) in the authors' subcluster table; its column as counts per million, scaled to nCPM by a trimmed mean of M values against the HPA brain-class mean. The authors' cluster and subcluster annotation tables (`tables/cluster_annotation.xlsx`, `tables/subcluster_annotation.xlsx` in the same repository, BSD 2-Clause) gave the ranking and the subcluster",
+   "pinned_version": "fetched 2026-10-21 14:31 UTC; 307,900,862 bytes; sha256 98e60952faecbdefd9d3461fef9930b1f158be2c8dc3dd0d8887243d213ae129; last_modified in the file 20221007T170754Z; pin beside it"
+  },
+  {
+   "source": "Adult human brain atlas, the files holding cluster 400, the forebrain cholinergic neurons (CZ CELLxGENE collection 283d65eb-dd53-496d-adb7-7570c7caa443; dataset version ids c4a41c58-06df-47a6-96cf-24c930d7de47 Splatter supercluster, b96a3b7a-fd57-4e6b-bbbb-d7472f5fab75 SI, 76b2a022-ee9e-486a-a1e8-9c694fc68d85 BNST, a7fa6631-1c0c-44b7-9acf-d096909223d6 HTHpo, 68668a7b-bf41-42ce-8756-41979eb8377b NAC, defe49cc-ccee-42ca-9251-a6ec33f11b65 CaB, 14a1aeeb-0b9f-48d1-b14d-a912f479e2fc GPe, 99a7f50b-40a2-4ac6-8d74-3b1cefe5dcfe Pu, d7f9e68a-e253-4ceb-ae6b-7870fdef7f07 AON, 087cb570-932a-4096-8b65-de6778dc29d9 CMN, 3fe49186-e665-4999-bc7b-2cff4d5bf817 CEN, 816e6677-96a8-4c9f-90cd-833c71c468c5 SEP)",
+   "use": "the forebrain cholinergic classes split from cluster 400 for amendment item 37b: two (striatal and basal forebrain) as the owner ruled on 16 November 2026, three since (striatal, NGFR-negative basal forebrain and NGFR-positive basal forebrain). The Splatter supercluster file holds all 769 of the cluster's nuclei; the eleven dissections that hold any of them are for the cross-check of the subcluster split against anatomy (\"use all eleven\"). **No build script read them until 4 December 2026**; since then `graph/siletti_cluster_classes.py` (`add_atlas_subcluster_classes`) sums the three classes from the Splatter supercluster file, put on HPA's scale by HPA's own method (9.155 (15)); from 4 to 12 December 2026 scaled to nCPM as the atlas clusters were then, and the eleven dissections are still read by no build script",
+   "pinned_version": "the script checks the first 16 hex digits of each SHA-256; full digests and sizes, read 27 November 2026 on files with those prefixes: `supercluster_splatter.h5ad` 3,726,629,323 bytes, 37d97ae58bb007a8baabe5e57be7c4e0917679f90f21fcc257e0aad35ca02fc0; `dissection_si.h5ad` 452,367,720, 36061e91bd1c04548ccc699aa23beee78afa7303795f15e8baa903f68ce50745; `dissection_bnst.h5ad` 403,663,172, 7121eb482bec8065031fbd7d1bfec542db5ad129b84f7d11d738b76048262784; `dissection_hthpo.h5ad` 212,541,394, a951a147f78e1e3a11aa4f6d266b3fddda724367428740e8a447b5d95b34def2; `dissection_nac.h5ad` 432,888,388, e755a5d197ad4c3776e142f553bd95f2543de4bec4753b0953589710167823a1; `dissection_cab.h5ad` 480,230,091, 44545219fd42802e24b9b7df3c79b4dc3c4adbe6ae24d45c382a7701f58802ba; `dissection_gpe.h5ad` 411,769,327, 2d73e6c3d721ba0343ab6c880140af16ba3b6e41fbbddc34a344cda3168b52fd; `dissection_pu.h5ad` 463,842,908, ebbabc190cf37d3be2e58040edbd17a1896ffbfb8cb0584d9bc53887a7ab4a59; `dissection_aon.h5ad` 408,341,399, 4a2f7e73f865e1598933654f480f215e11f3e85329230fe07e624bb7bcf55624; `dissection_cmn.h5ad` 471,192,365, 18d791d85921cddbf84df22bc50c6cc3a1a04e3afc3b69a8eea3e229a819fda4; `dissection_cen.h5ad` 535,117,705, 18c76e45cd12c4d911b7fcaa48bb8724f8f122a51aba67b464a5cb6a249b80fa; `dissection_sep.h5ad` 394,374,678, 2b50c5c139d20da148200edd05fb3c8696afdd179b686be7e27b3a57d85ec745; 8,392,958,470 bytes in all"
+  },
+  {
+   "source": "Orphadata product 6 (orphadata.com, en_product6.xml)",
+   "use": "gene-disease association types for Orphanet entries: disease-causing versus susceptibility, candidate, modifier, biomarker or fusion (grade A rule, section 4.3)",
+   "pinned_version": "JDBOR date 2026-06-23; 8,503 associations; downloaded 2026-10-03"
+  },
+  {
+   "source": "Orphadata product 1 (orphadata.com, en_product1.xml)",
+   "use": "how each Orphanet disorder aligns with OMIM (E, NTBT, BTNT, ND), which carries a typed gain or loss of function from an Orphanet disorder to the OMIM record of the same disease and to its narrower Orphanet forms (decision 9.54; `mechanistic_pathway_learning/evidence/allele_mechanisms.py`)",
+   "pinned_version": "JDBOR date 2026-06-23, the release of product 6; fetched 2026-10-16; 54,026,799 bytes; sha256 df8d562a0c6011af36a74eb4000ce81ca7d723e8031010819fb71727c0962bbb; 11,645 disorders, 5,074 aligned with OMIM (3,781 E, 797 NTBT, 4,138 BTNT and 29 ND alignments)"
+  },
+  {
+   "source": "Gene2Phenotype, all panels (www.ebi.ac.uk/gene2phenotype/api/panel/all/download, the endpoint G2P's Data Download page gives)",
+   "use": "the second source of a disease's mechanism where Orphanet types none: the curated molecular mechanism (loss of function, dominant negative, gain of function, undetermined) of each gene and OMIM disease, with its gene-disease confidence (decision 9.54)",
+   "pinned_version": "made on the fly, so not a release: fetched 2026-10-16 at 20:22 EDT; 2,598,433 bytes; sha256 6c93384ddec85532a6d0881756d31a45077fe2bda61a9d259a800a5c6125f5d9; 3,856 records, 3,042 of them with an OMIM disease"
+  },
+  {
+   "source": "Phenopacket Store (github.com/monarch-initiative/phenopacket-store; Danis et al. 2025, HGG Advances, doi 10.1016/j.xhgg.2024.100371)",
+   "use": "case-level phenotypes of individuals with a causal variant, each feature observed or excluded: k observed of n assessed per (perturbation, symptom), evidenced negatives where only exclusions exist and a frequency for unrated gene pairs (decision 9.92; `experiments/build_phenopacket_counts.py`)",
+   "pinned_version": "release 0.1.27 (tag of 9 June 2026), `all_phenopackets.zip`, 19,431,098 bytes, sha256 d0c70005bb09b87035087516252b6b539fbc0415be7c664b73c9cde7eedf205a; 10,377 phenopackets over 699 genes"
+  },
+  {
+   "source": "ClinicalTrials.gov API v2 (clinicaltrials.gov/api/v2/studies), read by `experiments/fetch_clinicaltrials_adverse_events.py`",
+   "use": "adverse-event tables of placebo-controlled trials (decision 9.48), with each term's assessment type from decision 9.92",
+   "pinned_version": "made on the fly: per-drug cache files under data/raw/clinicaltrials with the request address and time"
+  },
+  {
+   "source": "ClinicalTrials.gov API v2, the OutcomeMeasuresModule of the same drugs' trials, read by `experiments/fetch_clinicaltrials_outcomes.py`",
+   "use": "placebo-controlled comparisons on named scales as a therapeutic-direction source independent of SIDER's indication terms (decision 9.60, 16 October 2026; `mechanistic_pathway_learning/evidence/clinical_trial_outcomes.py`, scales mapped by `configs/trial_outcome_scale_crosswalk.csv`)",
+   "pinned_version": "made on the fly: per-drug cache files under data/raw/clinicaltrials_outcomes"
+  },
+  {
+   "source": "FDA Adverse Event Reporting System through openFDA (api.fda.gov/drug/event.json), read by `experiments/fetch_faers_disproportionality.py`",
+   "use": "disproportionality per drug and symptom (proportional reporting ratio, reporting odds ratio) as a source that records absences, entering the reliability fit as a soft class and never as a label (decision 9.48, 16 October 2026; `mechanistic_pathway_learning/evidence/faers_disproportionality.py`)",
+   "pinned_version": "made on the fly: per-query cache files under data/raw/faers with the request and time"
+  },
+  {
+   "source": "IMPC, International Mouse Phenotyping Consortium (ftp.ebi.ac.uk/pub/databases/impc/all-data-releases/release-24.0/results/: genotype-phenotype-assertions-ALL.csv.gz, statistical-results-ALL.csv.gz, README.md)",
+   "use": "knockout phenotypes as cross-species evidence, positive from the significant assertions and negative from tests run with no significant call, per human gene through HGNC's MGI identifiers (decision 9.48, 16 October 2026; `mechanistic_pathway_learning/evidence/impc_knockout_phenotypes.py`, `experiments/build_impc_reports.py`, crosswalk `configs/impc_symptom_crosswalk.csv`, and `configs/impc_symptom_crosswalk_fine.csv` for the fine constructs of the v5 evidence in `scripts/rebuild_data_layer.sh`); a soft class, never a label",
+   "pinned_version": "release 24.0, the files of 16 March 2026 (\"latest\" pointed at it on 16 October 2026 and moves), fetched by `scripts/fetch_raw_sources.sh` with no SHA-256 recorded"
+  },
+  {
+   "source": "Cholesterol Treatment Trialists' Collaboration, Lancet 2026, doi 10.1016/S0140-6736(25)01578-8, PMID 41655587 (PMC7619005)",
+   "use": "curated statin-placebo negatives for cognitive impairment, depressed mood and insomnia (`configs/statin_trial_negatives.csv`, decision 9.92)",
+   "pinned_version": "the appendix archive as served on 22 October 2026, sha256 2d0b56bd827778f5bdb4b94a45df84c55993297120baae6fcdb4ce059308b36a"
+  },
+  {
+   "source": "MGI genotype-phenotype annotations (www.informatics.jax.org/downloads/reports/: `MGI_PhenoGenoMP.rpt`, `MGI_PhenotypicAllele.rpt`)",
+   "use": "two mouse report sources of decision 9.93: `MGI-literature` (annotations with a PubMed id, consortium alleles left out) and `MGI-screen` (the Lexicon, Deltagen, Beutler Mutagenetix and JAX Neuroscience Mutagenesis Facility direct loads); allele attributes for the direction (`evidence/mgi_mouse_phenotypes.py`)",
+   "pinned_version": "rolling (MGI keeps no dated copy): the files of 24 October 2026, 16:26 UTC, sha256 952b04f1ba1bd588837559d7e6c4bac5c5082bbc5cab47e34d7b741191d599cc (PhenoGenoMP, 54,140,963 bytes) and ef322cdf1dab83ea33f7660683b7e60f91c5e4d31abb7595ee438ee038cbdb60 (PhenotypicAllele, 32,352,667 bytes), checked by `scripts/fetch_raw_sources.sh`"
+  },
+  {
+   "source": "Mammalian Phenotype ontology (github.com/mgijax/mammalian-phenotype-ontology, release asset `mp.obo`)",
+   "use": "the is_a closure under which an MGI annotation reaches a crosswalk term (decision 9.93)",
+   "pinned_version": "tag v2026-09-23 (`data-version: releases/2026-09-23/mp.obo`), sha256 93bacc7a9731aec917377cf8d8f95e22b12e61d7665d180ce2d2a17d195728d3, the same bytes as MGI's `MPheno_OBO.ontology` of 24 October 2026"
+  },
+  {
+   "source": "SFARI Gene animal-model module (gene.sfari.org/database/animal-models/genetic-animal-models/<GENE>/Mus+musculus)",
+   "use": "the mouse report source `SFARI-mouse-models` of decision 9.93: test-level calls (Increased, Decreased) and absences (No change) of 269 genes' mouse models (`evidence/sfari_mouse_models.py`)",
+   "pinned_version": "SFARI release 2026 Q2 as named on the pages; each page pinned by SHA-256 in `data/raw/sfari/manifest.tsv` (manifest sha256 51e7e6878b19aa85d085b57f6daa599a124fb946befdfbc6e4d2a5d52522c503 on 24 October 2026)"
+  },
+  {
+   "source": "Alliance of Genome Resources 9.0.0 orthology (fms.alliancegenome.org/download/ORTHOLOGY-ALLIANCE_COMBINED.tsv.gz)",
+   "use": "one-to-one human orthologues of rat, fly, zebrafish and worm genes for the report sources of decision 9.94 (stringent filter, one to one in both directions)",
+   "pinned_version": "Alliance 9.0.0, \"Date file generated (UTC): 2026-04-05 03:33\", sha256 977ad252878d25a6cf486a9054448feff0e308e83e2fe5d6e8b6ec31c45491d4"
+  },
+  {
+   "source": "RGD rat gene to MP annotations (download.rgd.mcw.edu/data_release/annotated_rgd_objects_by_ontology/rattus_genes_mp)",
+   "use": "the source `RGD-rat` of decision 9.94",
+   "pinned_version": "\"!date-generated: 2026-07-25\", sha256 5a7847e153878ecd018719bc033bcaddb9b1a72cd1f57e448cc6779eba0fa97b (rolling)"
+  },
+  {
+   "source": "ChEMBL web service, rat in vivo catalepsy assays (www.ebi.ac.uk/chembl/api/data)",
+   "use": "the source `ChEMBL-rat-in-vivo` of decision 9.94, read by `experiments/fetch_chembl_rat_behaviour.py` through `experiments/read_public_page.py`",
+   "pinned_version": "ChEMBL_37; 438 assays and 1,473 activities on 24 October 2026, each page pinned in `data/raw/chembl_rat_behaviour/manifest.json`. Since 5 November 2026 a re-fetch that fails because ChEMBL's API answers with an error keeps the copy already held and is reported KEPT, not FAILED, by `scripts/fetch_raw_sources.sh` (commit `2e85709`)"
+  },
+  {
+   "source": "FlyBase genotype to phenotype (s3ftp.flybase.org/releases/current/precomputed_files/alleles/genotype_phenotype_data_fb_2026_03.tsv.gz)",
+   "use": "the sources `FlyBase-classical` and `FlyBase-RNAi` of decision 9.94",
+   "pinned_version": "FB2026_03 (\"Generated: Mon Aug 31 12:49:12 2026\"), sha256 57468fbce2ad4a26809926041fc440c2b3e074a68f9804308fde364ea83f5aec"
+  },
+  {
+   "source": "ZFIN Fish with Abnormal and Normal Phenotypes and Fish Components (zfin.org/downloads/phenotype_fish.txt, fish_components_fish.txt)",
+   "use": "the sources `ZFIN-mutant` and `ZFIN-morpholino` of decision 9.94, normal rows as absences",
+   "pinned_version": "the downloads of 2026.10.23, sha256 a71bfd55b8774b218eb5d4c5dbd4865320b9a8d01eed4b2ec94acc137b61dd6b and 962f9ef4c0644b9a51a19fae04fc4e4e2a6733013d3c3d2cdb5bd81a9014b1dc (rolling)"
+  },
+  {
+   "source": "WormBase WS298 phenotype associations and phenotype ontology (ftp.ebi.ac.uk/pub/databases/wormbase/releases/WS298/ONTOLOGY/)",
+   "use": "the sources `WormBase-variation` and `WormBase-RNAi` of decision 9.94, NOT rows as absences",
+   "pinned_version": "WS298, sha256 3459ca02779b93557a5fde3c58c978036f0c5e0e943affebfe2b3b6b89b034ab and ac8fae2c31975d77b1b32b7e2a531df2d4d8491dd510b363b22ac3ec19668e85"
+  },
+  {
+   "source": "Fenckova et al. 2019, Biol Psychiatry 86:294, supplement mmc2 (sheets S1 to S5 and S7, no S6; doi 10.1016/j.biopsych.2019.04.029, PMID 31272685)",
+   "use": "the source `Fenckova-2019-RNAi` of decision 9.94: light-off jump habituation under pan-neuronal RNAi of 286 human intellectual disability genes",
+   "pinned_version": "sha256 f020b26750de9980b6d727e700664dc90d6b96a79a8eb4e33245c8b43dd7d913, 136,890 bytes"
+  },
+  {
+   "source": "OnSIDES v3.1.1 (github.com/tatonetti-lab/onsides, release asset)",
+   "use": "E2 later label slice: current-label adverse-event statements, one report per deduplicated statement",
+   "pinned_version": "data release 3.1.1-20260422; 6,928,666 mentions, 41,119 labels, 1,866 ingredients; bridge: RxNav and UniChem queried 2026-10-03; 1277 qualifying statements"
+  },
+  {
+   "source": "UniProtKB reviewed human proteome (rest.uniprot.org stream; accession, primary gene, HGNC, EC, subcellular location, Pfam, length, sequence)",
+   "use": "protein sequences for the ESM-2 embeddings; EC, location and Pfam targets of the protein descriptors (design section 5.2)",
+   "pinned_version": "release 2026_03 (02 September 2026); 20,431 entries; 8,292,240 bytes; sha256 35f4b89f7c355f8f70b161e2df128485d4abff606588c84be79e26041355afff; fetched 2026-10-07 (experiments/fetch_node_descriptor_sources.py). Since 4 November 2026, when the stream answered 503 for minutes at a time, a stream that stays unavailable is read through UniProt's paged search for the same query and checked against X-Total-Results, and the pin records which route served the file; the plasma-binder and organelle-channel rows below fetch the same way. Refetched 4 November 2026 by the data layer rebuild of November 2026, which the graphs of 12 November 2026 read: release 2026_04 (04-November-2026), 20,429 entries, 8,376,727 bytes, sha256 7314cf58cd55642aa30415dd796829f2ae458b89eee8f4747a7d41081ac48034, by paged search (41 pages), pinned in data/raw/uniprot/uniprot_human_reviewed.tsv.gz.pin.json (recorded 20 November 2026)"
+  },
+  {
+   "source": "UniProtKB plasma substrate binders (rest.uniprot.org stream; accession, gene names, protein name, binding-site features, function and subcellular location for ALB, ORM1, ORM2, SERPINA6, SERPINA7, TTR, AFP, SHBG, RBP4, APOA1, APOB)",
+   "use": "ligand ChEBI identifiers of the plasma binders' binding-site features, for the carriage edges of the plasma-binder graph variant (docs/records/2026-10/plasma_protein_binding.md; the pinned proteome file carries neither binding sites nor function text)",
+   "pinned_version": "release 2026_03 (02-September-2026); 12 entries returned for 11 genes asked for (FBF1 lists ALB among its synonyms and is dropped on the primary gene name); 2,989 bytes; sha256 eab6550251dd805619dee6a21e2123b75f6ea3fda786137af9f53618d1b6572d; fetched 2026-10-09 (experiments/fetch_plasma_binder_annotations.py). Refetched 4 November 2026 by the data layer rebuild of November 2026, which the graphs of 12 November 2026 read: release 2026_04 (04-November-2026), the same 12 entries, 3,022 bytes, sha256 081194629e89c7702d6cdaa524f1b3b51db05adc1dfcddb64e943b5a371afc9a, by paged search, pinned in data/raw/uniprot/uniprot_plasma_binders.tsv.gz.pin.json (recorded 20 November 2026)"
+  },
+  {
+   "source": "UniProtKB reviewed human proteins whose cofactor annotation names Mn(2+) (rest.uniprot.org stream; query `cc_cofactor_chebi:\"CHEBI:29035\"`, fields accession, primary gene, cofactor, subcellular location)",
+   "use": "the manganese variant of the base graph (experiments/build_manganese_graph_variant.py), which `scripts/rebuild_data_layer.sh` builds before the neuronal variant",
+   "pinned_version": "release 2026_03; 281 entries (93 requiring manganese alone, 188 accepting it among other metals); fetched by `scripts/fetch_raw_sources.sh` since 10 October 2026 into data/raw/uniprot/uniprot_human_manganese_cofactor.tsv.gz, with no SHA-256 recorded. The file the graphs of 12 November 2026 read was written on 2 November 2026: 281 entries, 23,588 bytes, sha256 7597de0255290ff4aa3d7871d2d80731dac21f8fa02691db1a3065eee1e7d3d7, its release not recorded (recorded 20 November 2026)"
+  },
+  {
+   "source": "UniProtKB organelle channel annotations (rest.uniprot.org stream; accession, primary gene, protein name, catalytic activity, Rhea identifiers and subcellular location for TMEM38A, TMEM38B, TMEM175, MCOLN1, MCOLN2, MCOLN3)",
+   "use": "the conductance and the membrane of each curated organelle channel reaction of decision 9.75 (MAR_TRIC_A_POTASSIUM, MAR_TRIC_B_POTASSIUM, MAR_TMEM175_POTASSIUM, MAR_TRPML_CALCIUM_RELEASE in experiments/build_neuronal_graph_variant.py); Rhea's \"(in)\" and \"(out)\" are nominal sides with no direction, so the membrane is the entry's location and the direction the stated physiological one",
+   "pinned_version": "release 2026_03 (02-September-2026); 6 entries; 14 catalytic activities, the two TRIC potassium activities by similarity (ECO:0000250) and the rest experimental; 1,480 bytes; sha256 800d66b671ef56bf36bad505c66fcad7db60e196ab7cfef72e607e339d77cfcd; fetched 2026-10-20 (experiments/fetch_organelle_channel_annotations.py). Refetched 20 November 2026 by the rebuild's new step: release 2026_04 (04-November-2026), byte-identical to the October file (same SHA-256), by the stream, pinned in data/raw/uniprot/uniprot_organelle_channels.tsv.gz.pin.json"
+  },
+  {
+   "source": "Database of fraction unbound in plasma (figshare 25243138, doi 10.48420/25243138.v1; the supplementary data of Al-Qassabi et al., J Pharm Sci 2024)",
+   "use": "stage 2 of docs/records/2026-10/plasma_protein_binding.md: the fraction unbound per drug in a reference and in a special population (hepatic or renal impairment, age, inflammatory disease, ethnicity), with albumin, orosomucoid or both named as the major binding protein",
+   "pinned_version": "556 measurement rows over 209 drugs, 27 of this study's 142 drugs and 2 of its 28 lockbox drugs (docs/generated/fraction_unbound_coverage.md); 48,117 bytes; sha256 9fe90e80100483caae3b6fe8de6e58e1c3a5253eaf4e895782b8a92b03e1f420; md5 checked against the one figshare publishes; fetched 2026-10-09 (experiments/fetch_fraction_unbound_database.py)"
+  },
+  {
+   "source": "Curated plasma carriage table (docs/curated_plasma_carriage.csv; PubMed abstracts and pinned UniProt function statements)",
+   "use": "the carriage the structural binding-site features miss: albumin's fatty acids, the sex and corticosteroid globulins' steroids, orosomucoid's progesterone, transthyretin's and retinol-binding protein's retinol, the apolipoproteins' lipids (graph/plasma_binding.py)",
+   "pinned_version": "22 rows, 10 binder genes, 6 PubMed records and 2 UniProt function statements"
+  },
+  {
+   "source": "Gene Ontology annotations, human (current.geneontology.org, goa_human.gaf.gz) and go-basic.obo",
+   "use": "GO function and component targets of the protein descriptors, without phenotype-derived evidence (IMP, IGI, HMP, HGI)",
+   "pinned_version": "GAF Last-Modified Thu, 28 May 2026 21:18:27 GMT, 15,041,996 bytes, sha256 db472faff1785878521693af62646546cea6af4a386609dd01c72c0554a46a30; go-basic.obo Last-Modified Sat, 08 Aug 2026 22:27:06 GMT, 32,227,785 bytes, sha256 b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc; fetched 2026-10-07"
+  },
+  {
+   "source": "HPO hp-base.owl (github.com/obophenotype/human-phenotype-ontology, release asset)",
+   "use": "logical definitions of laboratory-abnormality terms (direction, ChEBI entity, body fluid) for the auxiliary metabolite labels",
+   "pinned_version": "release v2026-09-01, the release of hp.obo; 48,335,979 bytes; sha256 42c7e775d590837d838701d264740c79c8f343fd67ef0f5a68d6569965445558; fetched 2026-10-07"
+  },
+  {
+   "source": "ChEBI chebi_core.obo.gz (ftp.ebi.ac.uk/pub/databases/chebi/ontology)",
+   "use": "conjugate acid and base, tautomer and is_a relations to bridge HPO compounds to Human-GEM metabolites",
+   "pinned_version": "Last-Modified Tue, 06 Oct 2026 10:54:32 GMT; 35,834,467 bytes; sha256 72a9574fc227d9a2fcde7575ff4b15cbab69bc06deffd0bf960396a02ab94e95; fetched 2026-10-07. The copy read for the rebuild of November 2026 is release chebi/257 (header date 04:11:2026 14:43), 35,848,423 bytes, sha256 0c2b406d8abc3e96217e3f798963422c7319ba0762dcad5d39591e6ac81a649e, supplied by the owner on 4 November 2026 from their own download of the same address, because ftp.ebi.ac.uk did not answer through the session's network that day; it was sent in two parts and rejoined, and its SHA-256 equals the one the owner computed on their copy"
+  },
+  {
+   "source": "ESM-2 esm2_t12_35M_UR50D (dl.fbaipublicfiles.com/fair-esm; fair-esm 2.0.0)",
+   "use": "protein language model embeddings (480 dimensions) for the protein descriptors",
+   "pinned_version": "weights Last-Modified Thu, 18 Aug 2022 13:16:42 GMT, 134,095,705 bytes, sha256 7f21e80e61d16a71735163ef555d3009afb0c98da74c48e29df08606973cc55e; contact regression 1,959 bytes, sha256 16641e05d830d0ce863dd152dbb8c2f3ddfa3c3ec2a66080152c8abad01d8585; fetched 2026-10-07 (a torch hub download arrived truncated; the pinned copy was fetched again and checked against Content-Length)"
+  },
+  {
+   "source": "Reactome pathway exports (reactome.org/ContentService/exporter/sbml)",
+   "use": "the neuronal and oxidative graph variant: vesicle cycle, ion channels, receptors, G proteins and redox signalling, which Human-GEM lacks (section 4.1; graph/reactome_import.py)",
+   "pinned_version": "release 97, 15 pathways, 12,086,097 bytes, pinned per file with SHA-256 in data/raw/reactome/v97/pathways.json, the release of every build before 4 November 2026. **Since 4 November 2026 the release is the latest Reactome serves, until the lockbox is drawn** (decision 9.111, the owner: \"Go with latest until the lockbox is drawn\"): `experiments/fetch_reactome_pathways.py` writes `data/raw/reactome/v<release>` and links `data/raw/reactome/current` to it, every reader defaults to that link, and the neuronal variant's summary records the release it read (`reactome_pathways`), which the graphs derived from it reach through the source each of their summaries records (`reactome_release_of_graph` in `mechanistic_pathway_learning/evaluation/leakage_ceiling.py`). Release 98 was the latest on 4 November 2026, 15 pathways, its pins in data/raw/reactome/v98/pathways.json. Reactome's content service serves only its current release, so release 97 cannot be fetched again; the release in use at the lockbox draw is pinned then, its exports committed (`docs/confirmatory_runbook.md`). Not among the 15: `R-HSA-425986` \"Sodium/Proton exchangers\", which holds the endosomal NHE6 and NHE9 reactions and their early and late endosome compartments (exploration item 7, `docs/records/2026-11/endosomal_nhe_literature_2026-11-07.md`); whether to fetch it is the owner's"
+  },
+  {
+   "source": "Curated presynaptic receptor table (docs/curated_presynaptic_receptors.csv; PubMed abstracts)",
+   "use": "signed regulation of transmitter release by auto- and heteroreceptors in the neuronal variant (graph/neurotransmission_regulation.py)",
+   "pinned_version": "95 rows, 36 receptor genes, 8 transmitter populations, 41 PubMed records; 28 candidates left unverified in docs/records/2026-11/curated_presynaptic_receptors_unverified.csv"
+  },
+  {
+   "source": "Curated dead-end mechanisms (docs/curated_dead_end_mechanisms.csv; PubMed abstracts)",
+   "use": "edges for gene perturbations whose established mechanism the imported sources leave without a route, in the neuronal variant (graph/curated_mechanisms.py; decision 9.68 (a)): DNAJC12 activating the four aromatic amino acid hydroxylases, MMACHC catalysing Human-GEM's aquacob(III)alamin reduction, adenosylcobalamin as the cofactor of methylmalonyl-CoA mutase, and (decision 9.71 (a)) GABRD as a member of the GABA-bound GABA-A receptor entity that catalyses chloride entry; the lysosomal release of cobalamin by LMBRD1 and ABCD4 is a curated reaction of experiments/build_neuronal_graph_variant.py",
+   "pinned_version": "7 rows, 12 PubMed records"
+  },
+  {
+   "source": "Curated alternative members (docs/curated_alternative_members.csv; PubMed abstracts; GTEx v10)",
+   "use": "a paralog that can do a member's job in a Reactome entity joins every entity its primary belongs to, in the neuronal variant (graph/curated_mechanisms.py, add_alternative_members; decision 9.68 (a), the owner on 20 October 2026): VAMP1 beside VAMP2 as the vesicle SNARE in VAMP2's 16 synaptic vesicle entities, the membership weight split by the two genes' mean GTEx brain median TPM (VAMP1 0.145, VAMP2 0.855), and the pair one member, the larger of the two, in the complex gate of decision 4.2",
+   "pinned_version": "1 row, 3 PubMed records"
+  },
+  {
+   "source": "Curated oxidant tables (docs/curated_oxidant_targets.csv and docs/curated_oxidant_sources.csv; PubMed abstracts)",
+   "use": "signed oxidative modification of proteins and the enzymes that make each oxidant, in the neuronal variant (graph/oxidative_regulation.py)",
+   "pinned_version": "38 target rows (30 genes) and 23 source rows (23 genes), 49 PubMed records (32 cited by the target rows and 18 by the source rows, one of them by both; until 28 November 2026 this cell said 50, counting that one twice); 10 candidates left unverified in docs/records/2026-11/curated_oxidant_edges_unverified.csv"
+  },
+  {
+   "source": "Curated edge species table (docs/curated_edge_species.csv; PubMed abstracts)",
+   "use": "the regulation edges whose every cited record is non-human, with the sentence of each paper that says so: ALX3 to INS (PMID 16825292 and 21104068, mouse islets and MIN6 cells, Alx3-knockout mice) and ALX3 to SST (PMID 15226305, the rat homologue on the somatostatin promoter). Such an edge takes the nonhuman_only_evidence tier of `configs/edge_prior_tiers.csv` and is never an edge label (decision 9.76, 21 October 2026; graph/edge_evidence.py). Curated rather than derived because MeSH and iCite read the HeLa transfections of 16825292 as human",
+   "pinned_version": "read 21 October 2026 through the session's PubMed server"
+  },
+  {
+   "source": "RxNav (rxnav.nlm.nih.gov)",
+   "use": "RxNorm ingredient to UNII and ATC classes",
+   "pinned_version": "queried 2026-10-03 for 1,866 ingredients"
+  },
+  {
+   "source": "HGNC complete set (storage.googleapis.com/public-download-files/hgnc)",
+   "use": "gene symbol to NCBI Gene and Ensembl identifiers for non-metabolic graph genes",
+   "pinned_version": "downloaded 2026-10-03; Last-Modified Fri, 02 Oct 2026 13:45:08 GMT; 16,963,116 bytes; 45,187 rows; sha256 2b4224ea847df2fc6982f5b2a52804c5d92fbb8810b134afb636f6029452dc03; 12,537 of 12,627 gene nodes carry an NCBI Gene id. The rolling address served a later file on 10 October 2026, so `scripts/fetch_raw_sources.sh` fetches the monthly archive copy `hgnc_complete_set_2026-10-02.txt`, which carries this hash"
+  },
+  {
+   "source": "HGNC gene-group tables (storage.googleapis.com/public-download-files/hgnc/csv/csv/genefamily_db_tables/: family.csv, hierarchy.csv)",
+   "use": "the names of HGNC gene groups and their parent-child hierarchy, for the node classes of the graph explorer's export (`experiments/export_explorer_files.py`); not read by any graph build",
+   "pinned_version": "read 14 December 2026: family.csv 1,033,724 bytes, sha256 919f6d3ea0cb990671fbe82cdd434837b044d9448e143f5d2edad9f9b619fd46; hierarchy.csv 23,133 bytes, sha256 66e806912544ec5cf398e4c1c40206caf6d4f7e78eecc89cefa1254acd3c0004. Rolling addresses with no archive copy, fetched by `scripts/fetch_raw_sources.sh`, which reports a later file as DRIFT"
+  },
+  {
+   "source": "CollecTRI (via OmniPath, dataset collectri)",
+   "use": "transcription factor regulons with signs",
+   "pinned_version": "queried 2026-10-03; 64,515 regulon rows"
+  },
+  {
+   "source": "OmniPath interactions with the `evidences` field (datasets omnipath, pathwayextra, ligrecextra)",
+   "use": "the PubMed ids behind each interaction's positive and negative sign, apart from those behind the pair (graph/sign_evidence.py, decision 9.70)",
+   "pinned_version": "queried 2026-10-17 03:59 to 04:04 UTC with experiments/read_public_page.py; 126,125 interactions; SHA-256 e121c5665fd8c8246c9347ad4bcab5bfdac2bf2e266a79a5a19bc9e8c721e813"
+  },
+  {
+   "source": "CollecTRI with the `evidences` field (via OmniPath, dataset collectri)",
+   "use": "CollecTRI's sign decision per regulation (\"PMID\", \"default activation\", \"regulon\") and the PubMed ids behind each sign",
+   "pinned_version": "queried 2026-10-17 03:59 UTC with experiments/read_public_page.py; 64,516 interactions; SHA-256 60b79abc6a0779caf4d07737917f6a1916cff2ebaca48b4db4351eeea2ebb1c0"
+  },
+  {
+   "source": "IntAct negative interactions, PSI-MITAB (`ftp.ebi.ac.uk/pub/databases/intact/current/psimitab/intact_negative.txt`; the owner's ruling of 22 October 2026, \"don't refuse FTP from EBI\")",
+   "use": "curated non-interacting protein pairs: the Beta update of the edge priors and the audit's contested edges, whole proteins only (decision 9.88), and since 4 November 2026 not a record IntAct cautions \"No direct evidence for expression of this isoform is given in the publication\", which stands for one unconfirmed isoform even between two canonical entries (decision 9.88 (a))",
+   "pinned_version": "the file of 14 January 2026, 5,178,956 bytes"
+  },
+  {
+   "source": "NIH iCite (icite.od.nih.gov/api/pubs; Office of Portfolio Analysis)",
+   "use": "the species of each paper behind a curated signalling or transcription edge, as iCite's human, animal and molecular/cellular scores (each the fraction of the paper's MeSH terms in that category), so that a curated edge becomes an edge label only with human evidence (decision 9.63 (b); `experiments/fetch_icite_species.py`)",
+   "pinned_version": "fetched 17 October 2026 (UTC): 159,509 PubMed ids asked, 159,390 found; cached at data/raw/icite/icite_species.parquet"
+  },
+  {
+   "source": "Human Protein Atlas; GTEx; GEO GSE100472; the atlas cluster aggregate; since 4 December 2026 the atlas's CELLxGENE Splatter supercluster file",
+   "use": "cell-class expression weights (`experiments/build_cell_class_weights.py`): since 4 December 2026 the 17 brain classes of decision 9.155 (purkinje_neuron with the 31 nuclei of atlas cluster 314 that HPA's type does not hold), the thyroid, pancreatic islet, pituitary and pineal classes of decision 9.76, the serotonergic and medial habenula classes (atlas clusters 397 and 334) and the three forebrain cholinergic classes of amendment item 37b, and all_cells. Until 4 December 2026, the eleven brain classes (the ten Human Protein Atlas classes and the dopaminergic class) and, since decision 9.76, the thyroid, pancreatic islet, pituitary, pineal and noradrenergic neuron classes",
+   "pinned_version": "the rows above"
+  },
+  {
+   "source": "PubTator3 (ncbi.nlm.nih.gov/research/pubtator3; bulk relation2pubtator3.gz)",
+   "use": "E3 literature relations, document species and years",
+   "pinned_version": "bulk file 299,925,917 bytes, 40,411,999 rows, Last-Modified Tue, 06 Oct 2026 15:44:13 GMT, sha256 ffde6b53c1798363547c2fdf351c3385c21a249fcd3fe4be8dfe8dad3203cd76, downloaded 2026-10-06 16:59 UTC; filtered 2026-10-06: 209,184 reports over 133,193 papers; documents for 32,647 papers (30,000 selected by the cap on 2026-10-06, 2,647 of them fetched that day, plus 2,647 kept from the 2026-10-03 selection); superseded: the 17 August 2026 file (297,478,945 bytes, 40,094,383 rows, sha256 6fca7a4c6a7b6fb9b727d564b1fc1aff1b04c0dfcadbc53aba188fb844e3ac42) behind the 2026-10-03 build, no longer served by NCBI"
+  },
+  {
+   "source": "CTD (ctdbase.org, CTD_chemicals_diseases.tsv.gz)",
+   "use": "E3 chemical-symptom associations with direction (DirectEvidence marker/mechanism or therapeutic)",
+   "pinned_version": "downloaded 2026-10-03; 162,343,480 bytes; 9,903,450 rows; Last-Modified Tue, 29 Sep 2026 17:21:06 GMT; report created Tue Sep 29 13:17:30 EDT 2026; sha256 e11e6dc36a27d36ed88576e529a92211186e3e0b3cea4271cc78dcf3d1b821ee; unchanged at the 2026-10-06 check; filtered 2026-10-06: 5,191 reports from 3,356 papers (5,607 on 2026-10-03, before one SIDER drug per MeSH chemical)"
+  },
+  {
+   "source": "SemMedDB (NLM)",
+   "use": "E3 predications with predicate types",
+   "pinned_version": "optional"
+  },
+  {
+   "source": "GWAS summary statistics (GWAS Catalog)",
+   "use": "E4 symptom-level genetics for validation",
+   "pinned_version": "to pin"
+  },
+  {
+   "source": "MAGMA (cncr.nl/research/magma)",
+   "use": "gene-set enrichment",
+   "pinned_version": "to pin"
+  },
+  {
+   "source": "openFDA drug labels (api.fda.gov/drug/label.json)",
+   "use": "per drug: the plasma carrier (configs/drug_plasma_carriers.csv and its v4 table, and since 6 December 2026 a v5 table that two steps of the fine stage of `scripts/rebuild_data_layer.sh` write by the same reading, for the v5 drug graph), the percentage bound to plasma proteins (configs/drug_label_protein_binding.csv), the route (configs/drug_administration_routes.csv and its v4 table) and the label sentences of the carrier and displacement checks",
+   "pinned_version": "queried 10 and 11 October 2026; every sentence used is stored with its label's set_id and effective_time; cache under data/raw/fda_labels (306 drugs) and data/raw/label_review/openfda_carrier_statements; the drugs the v5 table adds are queried by the fine stage of the rebuild"
+  },
+  {
+   "source": "DailyMed, National Library of Medicine (dailymed.nlm.nih.gov; an SPL at /dailymed/services/v2/spls/&lt;set id&gt;.xml)",
+   "use": "hand-curated rows: the label as the source of 80 of the 105 rows of `configs/curated_label_events.csv` (counted 28 November 2026 at `9a16108`), each with its set id, SPL version and read date",
+   "pinned_version": "each row carries the set id, SPL version, effective date and read date"
+  },
+  {
+   "source": "Drugs@FDA label PDFs (accessdata.fda.gov/drugsatfda_docs/label/&lt;year&gt;/&lt;application&gt;lbl.pdf)",
+   "use": "hand-curated rows: 7 rows of `configs/curated_label_events.csv` (brexanolone, ZULRESSO), where the FDA-approved label is cited and not the in-use SPL",
+   "pinned_version": "each row carries the PDF address and the read date"
+  },
+  {
+   "source": "FDA Table of Pharmacogenetic Associations (fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations)",
+   "use": "which enzyme clears which drug: the clearance edges and the enzyme checks (configs/drug_clearing_enzymes.csv; docs/label_source_review.md section 13.3). No label and no registered graph reads it",
+   "pinned_version": "page saved 10 October 2026, content current as of 09/10/2026; 147 rows; sha256 first 16 94b93d6dc36cfdd2"
+  },
+  {
+   "source": "CRESCENDDI (figshare, doi:10.6084/m9.figshare.14847093.v1 and 14847099.v1; Kontsioti et al. 2022)",
+   "use": "two-drug checks: 80 positive and 21 negative drug-drug-symptom triples on the study's drugs (configs/comparative_checks.csv). Never a label",
+   "pinned_version": "downloaded 10 October 2026; sha256 first 16 9a6f2ab3db42e2e6 (positive) and f66a06d89960f0e7 (negative)"
+  },
+  {
+   "source": "SIGNOR, `signor.uniroma2.it/getData.php?organism=9606`",
+   "use": "a confidence score per signed causal interaction, read to measure whether a per-edge weight exists for the signalling relations (docs/label_source_review.md 16.3). Not used by any build, and not a gain: the score is confidence, not transmission",
+   "pinned_version": "43,616 human rows, 21,180 protein to protein, 15,608 signed with a score; covers 11.0 percent of the graph's `activates` edges and 22.2 percent of its `inhibits` edges"
+  },
+  {
+   "source": "CPIC (Clinical Pharmacogenetics Implementation Consortium), API `api.cpicpgx.org`",
+   "use": "gene-drug pairs for the clearing enzymes with an evidence level and citations, and phenotype recommendations; surveyed for a CYP and NAT clearance table (docs/label_source_review.md 15.5). Not used by any build",
+   "pinned_version": "138 pairs for CYP2D6, CYP2C19, CYP2C9 and NAT2; 56 of them on a study drug"
+  },
+  {
+   "source": "Lombardo et al. 2018, supplementary Table S1",
+   "use": "intravenous clearance, volume of distribution, half-life and fraction unbound per drug (docs/generated/drug_exposure_table.md). Measurement only; no label or model input",
+   "pinned_version": "1,352 rows; transcription sha256 first 16 3d9e0507b284a61d"
+  },
+  {
+   "source": "Benet et al. 2011, Tables I to V; Hosey et al. 2016, Table 2",
+   "use": "percent of a dose excreted unchanged in urine, with four corrections (docs/generated/drug_exposure_table.md)",
+   "pinned_version": "927 rows; sha256 first 16 2954651b18411e46 and 1b8f2d5b07f95184"
+  },
+  {
+   "source": "Schulz et al. 2020, Additional file 1",
+   "use": "therapeutic total plasma concentrations and half-lives (docs/generated/drug_exposure_table.md)",
+   "pinned_version": "1,246 rows; transcription sha256 first 16 894eb5fa7864e350"
+  },
+  {
+   "source": "Blood-to-plasma ratios: the httk table of the US EPA, with its typed copies of Paix\u00e3o et al. 2012 and Uchimura et al. 2010",
+   "use": "converts plasma clearance to blood clearance for the extraction ratio",
+   "pinned_version": "sha256 first 16 c76374f08e3a74e6, 65f346225ce8301f, 400b368cd3cfaa19"
+  },
+  {
+   "source": "PubChem (pubchem.ncbi.nlm.nih.gov/rest/pug)",
+   "use": "molecular weight per drug, for the molar conversion of concentrations",
+   "pinned_version": "queried 11 October 2026 by compound identifier (193 drugs) and by name (28); cached under data/raw/exposure"
+  },
+  {
+   "source": "IUPHAR/BPS Guide to PHARMACOLOGY (guidetopharmacology.org/DATA: interactions.csv, ligands.csv, ligand_id_mapping.csv, targets_and_families.csv; Harding et al. 2024). **Since 14 October 2026 the database behind the flat files requires registration**: `/services/targets/{id}/transduction` answers HTTP 401 and the HTML detail pages answer with a login, \"The IUPHAR/BPS Guide to Pharmacology now requires all users to register and login in order to access the database\" (read 14 October 2026 with `experiments/read_public_page.py`). The flat files under /DATA are still served; the transduction field is not among their columns. **Added 2 November 2026**: the REST API answers with the owner's key, injected by the environment's proxy as the `GTP-API-Key` header (CLAUDE.md \"Reading sources\"), and `/services/targets/263/transduction` was read that way for decision 9.79 (`docs/label_source_review.md` section 42). The licence wording on about.jsp was re-read the same day and is unchanged. The attribution the curators ask for (citing.jsp, read 2 November 2026): \"For a general citation of the database please cite the article published in the Nucleic Acids Research Database Issue\", Harding SD et al. (2025) The IUPHAR/BPS Guide to PHARMACOLOGY in 2026, Nucleic Acids Res 2026;54(D1):D1446-D1456, doi 10.1093/nar/gkaf1067, PMID 41160876, which supersedes the 2024 paper this row names; and for \"the detailed target pages and family introductions\" the family's IUPHAR/BPS Guide to Pharmacology CITE reference, for histamine receptors doi 10.2218/gtopdb/F33/2025.3 (the latest Crossref registers on 2 November 2026)",
+   "use": "affinities, actions and modes of binding per drug and target (docs/off_target_scoping.md, docs/generated/target_occupancy_measured.md), and since 20 October 2026 a model input: a drug's ChEMBL complex targets are narrowed to the subunits GtoPdb's human rows name (decision 8.11, closed when the owner merged pull request #4; `mechanistic_pathway_learning/perturbation/gtopdb_drug_targets.py`, on by default as `--narrow-complex-targets` and `--narrow-by-site-structure` in `experiments/build_onsides_reports.py` and the evidence assembler). No committed table carries the narrowing yet; it reaches the tables at the rebuild of decision 1.2",
+   "pinned_version": "release 2026.3, published 16 September 2026; sha256 first 16 f574b999ee99c1ec and df691bb4859a56fd; targets_and_families.csv fetched 14 October 2026, 1,896,910 bytes, sha256 9e91ae4eed1e147f0c5b01dd2e0645c2d57edb39442114d3128c70232b0d39fb"
+  },
+  {
+   "source": "Resting pH per compartment (Casey, Grinstein and Orlowski, Nat Rev Mol Cell Biol 11(1):50-61, 2010, doi:10.1038/nrm2820; also cited by the entry: Theillet et al., Chem Rev 114(13):6661-714, 2014, doi:10.1021/cr400695p, figure 2B)",
+   "use": "the resting pH of ten compartments (`RESTING_PH_BY_COMPARTMENT` in `mechanistic_pathway_learning/graph/compartment_resting_ph.py`), kept for the uses that need an absolute pH: a drug's ionisation against a compartment's pH, and per-enzyme pH optima from sourced values, the physiological option decision 9.135 (ruling S3b of item 37) chose on 6 December 2026, not built until the optima are curated per protein (ruled 7 December 2026): the weight would then compare each enzyme's optimum with the compartment's absolute pH, its resting value plus the shift. Centring every curve on its compartment's resting state is what the weight already does and needs none of these values (until 28 November 2026 this cell listed that centring as the unbuilt use). **No code reads them** (only a test imports the module): the pH weight, `compartment_ph_weight` in `mechanistic_pathway_learning/models/linear_response_encoder.py`, is a function of the change in pH alone, and the resting value cancels out of it. Until 27 November 2026 this cell said the log-scale pH weight reads them, which it never did (commit `dfb0def` corrected the module's docstring the same day). Twelve constants, not a table",
+   "pinned_version": "BNID 115761, read 13 October 2026"
+  },
+  {
+   "source": "DrugCentral drug.target.interaction.tsv.gz (Avram et al. 2023)",
+   "use": "affinities per drug and target, with Guide to PHARMACOLOGY (the maximum per drug and gene)",
+   "pinned_version": "release 2021_09_01, the latest flat file; sha256 first 16 160d7b3827997442"
+  },
+  {
+   "source": "D\u00fcsterwald et al. 2018, *eLife* 7:e39575, Table 1 (doi 10.7554/eLife.39575; PMID 30260315)",
+   "use": "the physical constants of the membrane-potential node `VM_c`: temperature, R, F, the resting intracellular and extracellular Na+, K+ and Cl- concentrations, the ohmic leak conductances and the model's resting potential (docs/membrane_potential_constants.md, set A). Constants only and no label, and nothing learned from them; but its leak conductances set the fixed weights of the six ion-pool edges into `VM_c` (each pool's conductance share, `driving_force_edge_weights` in `mechanistic_pathway_learning/graph/membrane_potential.py`) under `computed_from_the_pools`, the registered `membrane_potential_build` from 26 October to 13 December 2026, so the graphs built under it carry them; under `pores_and_clamped_pools`, registered since 13 December 2026 (decisions 9.112 and 9.113), the same constants set the weights of the conductance edges and of the three cytosolic pool edges (`conductance_edge_for_a_pore` and `clamped_pool_edge_weights` in the same module) (until 27 November 2026 this cell said \"no model input\")",
+   "pinned_version": "read 12 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC6200395/fullTextXML` with experiments/read_public_page.py; sha256 first 16 7a14f70af1195232. T = 310.15 K; [Na+]o/[K+]o/[Cl-]o = 145/3.5/119 mM; [Na+]i/[K+]i/[Cl-]i = 14.0/122.9/5.2 mM; gK:gNa:gCl = 70:20:20 \u00b5S/cm2; Vm = -72.6 mV. The conductances are ohmic (\"Leak currents were calculated using Ohm's Law\"), **not** GHK permeabilities; substituted into the GHK voltage equation they miss the paper's own -72.6 mV by 39 mV"
+  },
+  {
+   "source": "Raimondo et al. 2015, *Front. Cell. Neurosci.* 9:419, Table 1 (doi 10.3389/fncel.2015.00419; PMID 26539081)",
+   "use": "the second, independent set of resting intracellular and extracellular Na+, K+ and Cl- concentrations with their reversal potentials, for a mammalian central neuron (docs/membrane_potential_constants.md, set B). Constants only",
+   "pinned_version": "read 12 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC4612498/fullTextXML`; sha256 first 16 b30c0c5932dbc705. [K+]i/[K+]e = 96/4 mM (E_K -85 mV); [Na+]i/[Na+]e = 10/145 mM (E_Na +71 mV); [Cl-]i/[Cl-]e = 7/145 mM (E_Cl -80 mV). **No temperature and no resting potential are stated**; the table's numbers are \"averages that have been derived from different cell-types, brain areas and seizure models\", and the superscript footnote markers 1 to 10 on individual cells are in neither the JATS nor the publisher HTML"
+  },
+  {
+   "source": "Um et al. 2021, *eLife* 10:e70920, Materials and methods (doi 10.7554/eLife.70920; PMID 34409942)",
+   "use": "the relative GHK membrane permeabilities pK:pNa:pCl = 1:0.05:0.45 for a mouse substantia nigra pars compacta dopaminergic neuron, the only mammalian CNS permeability ratio verified (docs/membrane_potential_constants.md, set C). Constants only",
+   "pinned_version": "read 12 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC8456572/fullTextXML`; sha256 first 16 b799319e8e8b800b. Slice recordings at 33 degrees C, mice postnatal day 18-26. The ratio is **used, not measured**, and is attributed by the authors to Goldman 1943 and Schleifer et al. 2012, the latter a pharmacology paper on pyrazole blockers, so that attribution looks doubtful and was not followed up"
+  },
+  {
+   "source": "Alvarez & Latorre 2017, *J. Gen. Physiol.* 149(10):911-920 (doi 10.1085/jgp.201711839; PMID 28931632)",
+   "use": "the classic squid giant axon resting permeability ratio of Hodgkin & Katz 1949, PK/PNa/PCl = 1:0.04:0.45, quoted second-hand because the 1949 article could not be read (docs/membrane_potential_constants.md, set D). Constants only, and labelled squid, not mammalian",
+   "pinned_version": "read 12 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC5688357/fullTextXML`; sha256 first 16 e1cb646de5273fab"
+  },
+  {
+   "source": "Hodgkin & Katz 1949, *J. Physiol.* 108(1):37-77 (doi 10.1113/jphysiol.1949.sp004310; PMID 18128147)",
+   "use": "the primary source of the squid resting permeability ratio. **Read in the original on 13 October 2026**, from a PDF the owner supplied, and two ratios are now taken from it directly: the refractory 1.8 : 0 : 0.45, which corrects a second-hand 1 : 0 : 0.45, and the peak 1 : 20 : 0.45. The resting 1 : 0.04 : 0.45 is confirmed verbatim. None of the three changes the registered model, which uses the parallel-conductance equation and no permeabilities (docs/membrane_potential_constants.md)",
+   "pinned_version": "the owner's to open: `pmc.ncbi.nlm.nih.gov/articles/PMC1392331/`, whose PDF link is `pdf/jphysiol01475-0050.pdf`. A human reader can check both ratios and the preparation against the original"
+  },
+  {
+   "source": "H\u00e4rk\u00e4nen et al. 2023, *Eur. J. Clin. Pharmacol.* 79(12):1709-1711 (doi 10.1007/s00228-023-03583-4; PMID 37864723)",
+   "use": "the only new human measurement found for one of the 59 drugs blocked solely by a missing Kp,uu,brain: steady-state lumbar CSF and plasma buprenorphine (docs/records/2026-10/brain_exposure_data_feasibility.md, evidence item 9). A CSF value, so **not** admitted to the Kp,uu,brain column, which `BRAIN_NOT_CEREBROSPINAL_FLUID` guards; held as the worked example of what the CSF route yields. Measurement only; no label and no model input",
+   "pinned_version": "read 13 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC10663223/fullTextXML`; sha256 first 16 2c401349bb01870c. n = 56 arthroplasty patients, 5 \u00b5g/h transdermal patch, CSF at spinal anaesthesia on day 14. Median plasma 54 pg/mL (8.6-167), CSF 1.6 pg/mL (0.30-7.3), **median CSF/plasma ratio 3% (range 0.35-16%)**. With this repository's fu,p of 0.04 that is a Kp,uu,CSF of 0.75 over a range 0.09 to 4.0, a 46-fold window, which is why the CSF route is reported as inaccurate"
+  },
+  {
+   "source": "Boinpally & Trugman 2026, *Clin. Transl. Sci.* 19(6):e70610 (doi 10.1111/cts.70610; PMID 42204439)",
+   "use": "human steady-state CSF and plasma atogepant, one of the 133 drugs lacking a Kp,uu,brain (docs/records/2026-10/brain_exposure_data_feasibility.md, evidence item 9). A CSF value, so not admitted to the Kp,uu,brain column. Measurement only",
+   "pinned_version": "read 13 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC13239918/fullTextXML`; sha256 first 16 03d9b8355814564b. n = 28, 60 mg once daily, CSF on day 6. **Kp,uu,CSF 1.4% at 2 h and 14.3% at 6 h** in the same study, a 10-fold difference from sampling time alone"
+  },
+  {
+   "source": "Saleh et al. 2021, *J. Pharmacokinet. Pharmacodyn.* (doi 10.1007/s10928-021-09768-7; PMID 34142308)",
+   "use": "the evidence that lumbar CSF is not a surrogate for brain extracellular fluid, used to justify keeping the CSF exclusion in `experiments/build_drug_exposure_table.py` (docs/records/2026-10/brain_exposure_data_feasibility.md, evidence item 8). **A different paper from the `saleh2021.csv` and `saleh2022.csv` PBPK model-input tables** already under `data/raw/label_review/effect_site_tables/kpuu/`. No per-drug Kp,uu is taken from it; evidence only",
+   "pinned_version": "read 13 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC8405486/fullTextXML`; sha256 first 16 53f650d32cb7580b. LeiCNS-PK3.0: human %AFE 92% for brain ECF against 56% for the subarachnoid (lumbar) compartment, %AAFE 109% against 179%; altered CSF volume and flow move the CSF profile and leave brain ECF unchanged"
+  },
+  {
+   "source": "Westerhout et al. 2013, *J. Pharmacokinet. Pharmacodyn.* 40(3):327-342 (doi 10.1007/s10928-013-9314-4; PMID 23539188)",
+   "use": "the quantitative size of CSF-to-brain-ECF discordance across the published P-gp substrates, and the demonstration that the 3-fold criterion is conditional on transporter activity (docs/records/2026-10/brain_exposure_data_feasibility.md, evidence item 7). Evidence only; no per-drug Kp,uu is taken from it",
+   "pinned_version": "read 13 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC4269305/fullTextXML`; sha256 first 16 cc1adbfe4e0ec2c5. \"24 % (21/89) of the P-gp substrates had a CSF-to-brain_ECF concentration ratio larger than 3\"; quinidine brain_ECF-to-CSF 0.72 \u00b1 0.20 rising 3.1-fold to 2.22 \u00b1 0.57 under tariquidar; the brain unbound fraction \"over 50 % different for 5 out of 7 compounds\" between homogenate and slice"
+  },
+  {
+   "source": "Fagerholm 2022, bioRxiv preprint (doi 10.1101/2022.11.14.516429)",
+   "use": "the only direct rat-to-human Kp,uu,brain comparison found, cited in docs/records/2026-10/brain_exposure_data_feasibility.md (route 3, qualification 2) for the finding that rat and human values do not correlate (R\u00b2 = 0.01, n = 13). **A preprint, not peer reviewed**, by an author at a company selling the prediction software used in it, on 13 compounds; reported, not relied on. No value is taken from it. **Excluded 26 October 2026: not peer reviewed, and a potential conflict of interest** (the owner, 26 October 2026: \"just say that the fagerholm paper was excluded because it was not peer-reviewed and had a potential conflict of interest\"; no peer-reviewed version exists, verified on Fable by three routes, and the author is at Prosilico AB, whose ANDROMEDA prediction software the preprint's own methods use, so the paper evaluates data against a product of its author's company; decision 9.100). Nothing moves: no value was ever taken from it. What rested on it was the species-translation disclosure of amendment item 15, re-justified by item 36 on the project's own species mix with Langthaler et al. 2023 and Sato et al. 2021 in its place",
+   "pinned_version": "read 13 October 2026 from `api.biorxiv.org/details/biorxiv/10.1101/2022.11.14.516429`; sha256 3e456a8d5c7b6fd5. Abstract only; the full text and its per-drug tables were refused by the robots file and are the owner's to open at `www.biorxiv.org/content/10.1101/2022.11.14.516429v1.full`"
+  },
+  {
+   "source": "Langthaler et al. 2023, Eur J Pharm Sci 190:106554 (doi 10.1016/j.ejps.2023.106554, PMID 37543065)",
+   "use": "the cross-species Kp,uu,brain evidence of amendment item 36, in place of the excluded Fagerholm preprint (decision 9.100): minipig against rat within 2-fold for 47 percent of 17 compounds on literature free fractions and 71 percent where both species' are measured in one assay. No value is taken from it; it is cited in the species-translation disclosure and nowhere else. It also holds minipig Kp,uu,brain for eight study drugs, which nothing uses",
+   "pinned_version": "supplied 2026-10-26; `data/raw/supplied_papers/pmid37543065_langthaler2023.pdf` 1,612,524 bytes, sha256 82818c685532db2fb47a3e8294305bf6 (first 32), 11 pages; the Supplementals were not supplied"
+  },
+  {
+   "source": "Kazmi et al. 2026, *Drug Metab. Dispos.* 54(9):100358 (doi 10.1016/j.dmd.2026.100358; PMID 42612543)",
+   "use": "**the interlaboratory noise floor for the plasma free fraction** registered in amendment item 36 (decision 9.102): intracompany precision CV under 30 percent against an average cross-company CV of about 70 percent, 11 companies, 20 compounds all below 1 percent unbound. The IQ Consortium protein-binding working group; the independent source sought under the second-source rule because the competing 2.0-fold figure of Fagerholm et al. 2021 carries a Prosilico conflict. No per-compound value is taken from it; it is cited in the disclosure and nowhere else",
+   "pinned_version": "supplied 2026-10-27; `data/raw/supplied_papers/pmid42612543_kazmi2026.pdf`, sha256 `9394aee8e3fb0f6c26e57902dd824234d78c8f0c659dc24fe8be1a74e98117c7` matching its pin, 13 pages; the Supplemental Tables were not supplied, so the per-company CV and AAFE tables are unread"
+  },
+  {
+   "source": "Wang et al. 2014, *J. Pharm. Sci.* 103(10):3302-3309 (doi 10.1002/jps.24119; PMID 25116691)",
+   "use": "the standardised within-company between-site case for the plasma free fraction, the lower rung of the ladder in amendment item 36 (decision 9.102), and the mechanistic account of where the spread comes from - membrane damage from pipetting, and standardisation as the remedy. Merck Research Laboratories; independent of Prosilico. **The paper states no between-site fold figure**; the 1.29-fold median site ratio and 1.61-fold median max-to-minimum the registration cites are computed from its Table 4 and reported as derived. No value is taken from it; cited in the disclosure and nowhere else",
+   "pinned_version": "read 27 October 2026 via the Wiley Scholar Gateway; passages `10.1002/jps.24119_0000`, `_0001`, `_0005`, `_0006`, `_0008`, `_0009`, `_0011`, `_0012`, holding the Abstract, Introduction, Results and Discussion, Conclusions and Tables 1 and 4"
+  },
+  {
+   "source": "Ryu et al. 2019, *J. Pharm. Sci.* 108(11):3745-3749 (doi 10.1016/j.xphs.2019.08.004; PMID 31419399)",
+   "use": "the method-against-method agreement inside one laboratory, cited in amendment item 36 (decision 9.102) as the demonstration that an independent \"within 2-fold\" is **not** the same quantity as Fagerholm et al. 2021's 2.0-fold between-laboratory median. Pfizer; independent of Prosilico but **not** of `riccardi2015challenging`, which shares two authors in the same group. No value is taken from it",
+   "pinned_version": "abstract read 27 October 2026; Europe PMC `resultType=core` for `EXT_ID:31419399`, saved copy sha256 first 16 `da794e1d56e9a66e`; Crossref record for the DOI, sha256 first 16 `1291ddf92e397df6`"
+  },
+  {
+   "source": "Lynn et al. 2025, *Toxicol. In Vitro* 106:106036 (doi 10.1016/j.tiv.2025.106036; PMID 40023338, PMC12933518)",
+   "use": "the government-authored cross-species plasma-binding source of amendment item 36 (decision 9.102), bearing on **both** of that item's error terms: the first directional rat-against-human difference for fu,plasma this repository holds (\"rat plasma generally demonstrated higher f[u,p] values ... than human\"), and a property-dependent reproducibility claim above a log Kow of 4.5. US EPA with NOAA and RTI International; wholly unconflicted. Environmental chemicals, not the project's drugs, so **no value enters any table**; cited in the disclosure and nowhere else",
+   "pinned_version": "abstract read 27 October 2026; Europe PMC `resultType=core` for `EXT_ID:40023338`, saved copy sha256 first 16 `21ba92c67a7f1f4f`; the dataset listing at `catalog.data.gov`, sha256 first 16 `2157a5d0c4445330`; the licence page, sha256 `5a92f2b7af009d5dea272a6701ad2a63f22e5f772d0f89f50255e994433fdd11`. The EPA xlsx itself was **not** downloaded by this pass"
+  },
+  {
+   "source": "Human PET receptor-occupancy studies as a direct source of target occupancy (docs/records/2026-10/pet_occupancy_feasibility.md)",
+   "use": "assessed as a replacement for the therapeutic-concentration \u00d7 fu \u00d7 Kp,uu,brain \u00d7 affinity chain of docs/generated/target_occupancy_measured.md for the 133 drugs that lack Kp,uu,brain. **Rejected as a replacement, kept as a validation sample**: a human occupancy number at a stated dose was read for 18 of the 133, of which 11 are a defensible fraction occupied at a therapeutic dose, and only 5 of the 59 drugs blocked only by Kp,uu. Measurement only; no label and no model input",
+   "pinned_version": "pass of 12-13 October 2026. Per-drug sweep of all 133 names against Europe PMC, `resultType=core`, 13 October 2026: **92 of 133 returned zero hits**. Classes with no validated human tracer for the target: voltage-gated sodium channels (8 local anaesthetics, 7 sodium-channel antiepileptics), the barbiturate and general-anaesthetic sites on GABA-A, GABA-transaminase, KCNQ, Cav2.2, melatonin MT1/MT2, human orexin OX1R/OX2R, brain COMT"
+  },
+  {
+   "source": "de Greef et al. 2011, *AAPS J.* 13(1):121-130, Table II (doi 10.1208/s12248-010-9247-4; PMID 21184291)",
+   "use": "the only multi-drug table of human dose-and-occupancy rows read in this repository: 15 rows of drug, dose, population, number of PET observations and D2 occupancy range. Supplies the asenapine rows (\"Asenapine 4-9.6 mg/day Schizophrenia patients 18 9-93\"; \"Asenapine 0.6 mg/day Healthy volunteers 24 0-45\"; \"Asenapine 0.1 mg Healthy volunteers 3 12-23\"). Only asenapine of its five drugs is in the 133. Measurement only",
+   "pinned_version": "read 13 October 2026; saved as data/raw/public_pages/b91c73f3773467a0.html, sha256 first 16 b91c73f3773467a0"
+  },
+  {
+   "source": "Budda et al. 2026, *Clin. Pharmacol. Ther.* (doi 10.1002/cpt.70453; PMID 42642789)",
+   "use": "the accuracy of an unbound-brain-concentration chain against PET occupancy, for eight human D2 ligand datasets (docs/records/2026-10/pet_occupancy_feasibility.md section 4.3). Evidence only; no per-drug value is taken from it",
+   "pinned_version": "read 13 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC13506964/fullTextXML`. Good agreement for remoxipride, brexpiprazole, risperidone and haloperidol (RMSE 1.6-8.7%, absolute bias 4.8% or less); clear discrepancies for raclopride, sulpiride and cariprazine (RMSE 23.4-27.9%, bias \u221210.7 to +27.9%); buprenorphine, the most lipophilic, \"deviated substantially from PET-RO\""
+  },
+  {
+   "source": "Marstrand-Joergensen et al. 2024, *Eur. J. Nucl. Med. Mol. Imaging* 51(11):3292-3304 (doi 10.1007/s00259-024-06759-x; PMID 38758370)",
+   "use": "the between-method and between-day reproducibility of a PET occupancy, and the width of the confidence interval on a concentration-occupancy curve, for levetiracetam at SV2A in 11 healthy people (docs/records/2026-10/pet_occupancy_feasibility.md section 4.2). Evidence only",
+   "pinned_version": "read 13 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC11369007/fullTextXML`. CV 14.6% and 17.3% against the Lassen plot; 90.9% of points within the limits of agreement; same-day 6.8% against different-day 19.4%; IC50 12.5 \u00b5g/mL (95% CI 5-25), 11.8 (4-25) and 6.3 (0.08-21) by three methods on the same data; levetiracetam Emax 88.4%, \"significantly different from 100%\""
+  },
+  {
+   "source": "Takano et al. 2016, *Eur. J. Nucl. Med. Mol. Imaging* 43(12):2255-2262 (doi 10.1007/s00259-016-3476-4; PMID 27514528)",
+   "use": "the EANM Drug Development Committee requirements an occupancy measurement must meet, used as the failure-mode checklist of docs/records/2026-10/pet_occupancy_feasibility.md section 4.1. **Contains no table of drugs.** Evidence only",
+   "pinned_version": "read 13 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC5047931/fullTextXML`"
+  },
+  {
+   "source": "Varrone et al. 2022, *Clin. Pharmacol. Ther.* 112(4):774-785 (doi 10.1002/cpt.2548; PMID 35201613)",
+   "use": "the Lassen-plot bias at low occupancy, and the DMPK-to-PET identity Kp,uu = f_ND/f_P \u00b7 V_ND (its Table 2), which points at PET as a possible source of the **missing Kp,uu itself** rather than of occupancy. Evidence only",
+   "pinned_version": "read 13 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC9305164/fullTextXML`. \"The method shows a tendency to overestimate fractional occupancy at low occupancy levels and becomes more accurate when high occupancy is measured\""
+  },
+  {
+   "source": "Chiuccariello et al. 2015, *Int. J. Neuropsychopharmacol.* 19(1):pyv078 (doi 10.1093/ijnp/pyv078; PMID 26316187)",
+   "use": "the moclobemide MAO-A occupancy value at a therapeutic dose, one of the 11 usable values of docs/records/2026-10/pet_occupancy_feasibility.md. Measurement only",
+   "pinned_version": "read 13 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC4772270/fullTextXML`. Moclobemide 300-600 mg/day \u2192 74% MAO-A occupancy; 900-1200 mg/day \u2192 at least 84%"
+  },
+  {
+   "source": "Deutschl\u00e4nder et al. 2016, *NeuroImage: Clinical* 12:41-46 (doi 10.1016/j.nicl.2016.06.007; PMID 27408789)",
+   "use": "the agonist, low-receptor-density and detection-limit failure modes of PET occupancy in one paper, and the pramipexole numbers (8% globus pallidus, 9% thalamus, 19% substantia nigra, nothing discernible in the striatum at 3 \u00d7 0.7 mg/day). Measurement and evidence only",
+   "pinned_version": "read 13 October 2026 from `www.ebi.ac.uk/europepmc/webservices/rest/PMC4925448/fullTextXML`. The authors' own caveats: the cortical occupancies \"are imprecise, in keeping with the relatively high covariance of our methods for quantitation of the low abundance cortical D2/3 receptors\", and \"present methods should be sensitive to a 10% change in dopamine D2/3 receptor availability in striatum\""
+  },
+  {
+   "source": "Grimwood & Hartig 2009, *Pharmacol. Ther.* 122(3):281-301 (doi 10.1016/j.pharmthera.2009.03.002; PMID 19306894)",
+   "use": "the only paper found whose purpose is to generalize required target occupancy across target classes; quoted for the antagonist 60-90% rule and the agonist exception. **Abstract only; no per-drug value was read and whether the paper has per-drug tables is unknown**",
+   "pinned_version": "abstract read 12 October 2026. \"In the case of antagonists, approximately 60-90% target occupancy is required for G protein-coupled receptors, neurotransmitter transporters, and ligand-gated ion channels\""
+  },
+  {
+   "source": "BRENDA enzyme information system, release 2026.1 (March 2026); `brenda-enzymes.org`",
+   "use": "the assessment of 14 October 2026, before the download: **candidate** source for the allosteric regulation absent from the graph: enzyme inhibitors and activators, which Reactome's `listOfModifiers` yields only 173 edges of (114 `activates`, 59 `inhibits`) against 60,838 edges into reactions. Nothing had been taken from it at that reading; the extraction made later that day is the BRENDA row above",
+   "pinned_version": "the owner accepts the licence checkbox and downloads; CC BY 4.0 permits redistribution with attribution, so a derived table may ship in this repository"
+  },
+  {
+   "source": "SABIO-RK (`sabio-old.h-its.org` terms page)",
+   "use": "assessed as the free alternative to BRENDA for enzyme effector data",
+   "pinned_version": "not fetched"
+  },
+  {
+   "source": "Negatome 2.0 (Blohm et al. 2014, *Nucleic Acids Res.* 42:D396-D400, doi 10.1093/nar/gkt1079; the manual and PDB-derived non-interacting protein pairs and their stringent subsets)",
+   "use": "negative observations on the graph's binds edges (decision 9.91; `mechanistic_pathway_learning/graph/negatome_negatives.py`)",
+   "pinned_version": "not fetched"
+  },
+  {
+   "source": "HuRI and Lit-BM (interactome-atlas.org/download; Luck et al. 2020, *Nature* 580:402-408, doi 10.1038/s41586-020-2188-x; HuRI 52,569 pairs, Lit-BM 13,441)",
+   "use": "HuRI's tested space as negative and positive observations on binds edges, and the precision of each OmniPath binds resource against it (decision 9.91; `graph/huri_tested_space.py`, `experiments/measure_binds_resource_precision.py`)",
+   "pinned_version": "files of 9 March 2020, fetched 2026-10-22; HuRI.tsv 1,681,536 bytes, sha256 4cdf94366ff6e23e71ef9ec81922e85b2b3a1fb08e938f7b00d86c027cf1ecd6; Lit-BM.tsv 430,112 bytes, sha256 f39c9c4b8a372286c3eca77d0ff651d837a643d32235eae866daae082663391d"
+  },
+  {
+   "source": "Genome-wide Perturb-seq in K562, pseudo-bulk (Replogle et al. 2022, *Cell* 185:2559-2575, doi 10.1016/j.cell.2022.05.013; figshare plus 20029387, doi 10.25452/figshare.plus.20029387.v1, file K562_gwps_normalized_bulk_01.h5ad)",
+   "use": "negative and positive observations on regulation edges: a confirmed knockdown of the factor with the target unchanged, or changed with its sign (decision 9.91; `graph/perturbseq_responses.py`). K562 is a chronic myeloid leukaemia line; every observation records it",
+   "pinned_version": "version 1 (2022-06-09); 374,587,922 bytes, provider md5 a3dfaa94ea8724217f5ecb1e14a5f0c8, sha256 37e48c474d8b5dead4151f96ea8f5fe7bbe6beb10eeea48685b740c3f74490a2; fetched 2026-10-22"
+  },
+  {
+   "source": "ChEMBL 37 activity records (ChEMBL web service `www.ebi.ac.uk/chembl/api/data/activity`, queried per parent compound and target for the graph's compound-to-protein edges by `experiments/fetch_chembl_edge_activities.py`), with the release's `chembl_uniprot_mapping.txt` and UniChem's ChEMBL-to-ChEBI mapping `src1src7.txt.gz` from the EBI FTP",
+   "use": "negative observations (Inactive or Not Active, or a \">\" value at a limit of at least 10 uM) and positive ones (pchembl of at least 5) on metabolite-to-enzyme, small-molecule and drug edges (decision 9.91; `graph/chembl_activity_negatives.py`)",
+   "pinned_version": "chembl_uniprot_mapping.txt 1,254,330 bytes, sha256 5b21436984a41e31bfe178d807544c7ece4649303c397d461c14a61f27f6d082; LICENSE sha256 f0c22ca33207ad8a85129a71f1454fcf8f2f71c99e68da5da01538210fa3ffba; src1src7.txt.gz 354,286 bytes (Last-Modified Sun, 18 Oct 2026 00:53:06 GMT, rolling), sha256 7974d208a415188f3190ac7cac5c976e35e4c8c59c4c88f607c4af4f5a3432c2; the activity cache carries its own pin (`data/raw/chembl_37/edge_activities.pin.json`)"
+  },
+  {
+   "source": "Gene Ontology NOT-qualified molecular functions (the GAF of the row \"Gene Ontology annotations, human\" above, with go-basic.obo; Human-GEM's SBML for each reaction's EC numbers)",
+   "use": "negative observations on the edge types a missing function rules out, by the rules of `configs/go_not_edge_rules.csv` (decision 9.91; `graph/go_not_annotations.py`). No published error rate of NOT annotations was found, so they move no prior",
+   "pinned_version": "as the rows above"
+  },
+  {
+   "source": "Open Targets target safety curation (github.com/opentargets/curation, directory `target_safety`)",
+   "use": "the curated target-safety statements (\"inhibition of X causes Y\", \"activation of X causes Y\") that `experiments/scope_open_targets_symptom_labels.py` matches to the study's symptoms and that enter the Dawid-Skene reliability fit as reports on items that already carry a positive report (amendment item 12d, decision 8.5; `--open-targets-scoped-rows`). Since 24 November 2026 a statement joins the perturbation that moves its target the same way, and on the v5 tables the fine construct or constructs its curated wording names (`configs/open_targets_fine_constructs.csv`, `--open-targets-fine-constructs`; decision 8.5); they reach no grade and no label",
+   "pinned_version": "commit 1ddf04e7c998bf599746777a3c022b97e1c6888f (17 September 2026): `adverse_effects.tsv`, 668,163 bytes, 4,939 rows, sha256 4dc79e2ede729feed3e913ee6a901a72ace55165ef903601bd45a8a09f821615; `secondary_pharmacology.json`, 83,542 bytes, 210 records, sha256 4a6dcf6b9d12b9d25c854b55cdf83c0cf25723c23002c74cf745ae76ece01844. Fetched by `scripts/fetch_raw_sources.sh` since 24 November 2026; before that no script fetched it"
+  }
+ ],
+ "files": {
+  "clinical_trials/clinical_trial_comparisons.csv": {
+   "sha256": "9181d37bea05de40ecf20e4cc6b0988dd78802f006a6f7a380a9b8e4323d046a",
+   "bytes": 1311889,
+   "rows": 4809
+  },
+  "clinical_trials/clinical_trial_comparisons.parquet": {
+   "sha256": "ec882cec20bdd2f33825f4c08afdc7c8e6800fccea5a5ad091cf55a3dda0c585",
+   "bytes": 239647,
+   "rows": 4809
+  },
+  "clinical_trials/clinical_trial_reports.csv": {
+   "sha256": "01a10ac1c9c009a2a8796a1c9fbc3370b6586dd441be83710f24123ae6475570",
+   "bytes": 4963905,
+   "rows": 3856
+  },
+  "clinical_trials/clinical_trial_reports.parquet": {
+   "sha256": "3e8d3d98b49d7efa9fc2e3bc5d2a6dea970a38582ca369ccb267e594696d7c82",
+   "bytes": 575119,
+   "rows": 3856
+  },
+  "clinical_trials/clinical_trial_summary.json": {
+   "sha256": "c17547787e7c1354628bd4168cf1ad463b30274aee78c218ca9bc14f354bbfbc",
+   "bytes": 120670,
+   "rows": null
+  },
+  "evidence_full/evidence_records.csv": {
+   "sha256": "6f81fbd34ae995291102949b1b0399480ec657aa9b8b5dad99736c2ac4015bbf",
+   "bytes": 3029604,
+   "rows": 9834
+  },
+  "evidence_full/evidence_records.parquet": {
+   "sha256": "0edbff8ce9e978a44bbc16d4b53818148eab2ec90aff7f0560e64682540c7e63",
+   "bytes": 320639,
+   "rows": 9834
+  },
+  "evidence_full/evidence_reports.parquet": {
+   "sha256": "13211221357583a25c8e23332659e50798773f731231661087d0016b1d7f8d95",
+   "bytes": 895911,
+   "rows": 21555
+  },
+  "evidence_full/evidence_summary.json": {
+   "sha256": "4b5e1f1aba39073307df1b0dae3019809a3afff508853ec61c42fc5f999c5567",
+   "bytes": 70122,
+   "rows": null
+  },
+  "evidence_full/unmapped_records.csv": {
+   "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "bytes": 1,
+   "rows": 0
+  },
+  "evidence_full/unmapped_records.parquet": {
+   "sha256": "8b67fb02ed63cfcf022800db6620efeab96f816e75acdf7d89e6642268562a66",
+   "bytes": 636,
+   "rows": 0
+  },
+  "graph/edges.parquet": {
+   "sha256": "03c78c71b973cd5686fb8ba675ab6a3315a497683d186ba323c04c65fbb0b3cb",
+   "bytes": 1519456,
+   "rows": 273126
+  },
+  "graph/graph_summary.json": {
+   "sha256": "25815bb33a756c78e55f4f35aa931d65efca05c1a69608e22b3655c2a8b3da14",
+   "bytes": 1253,
+   "rows": null
+  },
+  "graph/nodes.parquet": {
+   "sha256": "6b2e77258e6a32bf498de87ff268a1fc6200a32033dcd1e96a2b3cd487704c8e",
+   "bytes": 1502080,
+   "rows": 49392
+  },
+  "graph/relation_types.json": {
+   "sha256": "c678aa44c6e966b52853b13333fd200fe4e7bb65c5dbb519ae8f64416d991d71",
+   "bytes": 497,
+   "rows": null
+  },
+  "graph_full/edges.parquet": {
+   "sha256": "16ad562f4fd24faaaf5e1932cda0f7debd23dfd61f5310c4be6cefd3217eebb4",
+   "bytes": 1528190,
+   "rows": 274506
+  },
+  "graph_full/graph_summary.json": {
+   "sha256": "dac31213524f475cc65b25d118699b4e9e02f465ddb317aeed053b4b42928320",
+   "bytes": 1339,
+   "rows": null
+  },
+  "graph_full/nodes.parquet": {
+   "sha256": "e1279aa26d34d5fab2f915430ec2b3061ce5aab7da75ebe8e81265fb0cb045ee",
+   "bytes": 1507736,
+   "rows": 49652
+  },
+  "graph_full/relation_types.json": {
+   "sha256": "61fd9bb6afb79439a0c55b54349fa646d5bc902c6654596398eea72be836c5f4",
+   "bytes": 523,
+   "rows": null
+  },
+  "literature/literature_reports.parquet": {
+   "sha256": "23c4d78659af7c4e05656d65974e873dcbd94e133c4286e35d7d594170f2a3f7",
+   "bytes": 10407987,
+   "rows": 214375
+  },
+  "literature/rekey_summary.json": {
+   "sha256": "22e9a9d8aac2ddcab8526b4ca756baff755d28ba15bd455ec47f3f4f8033e880",
+   "bytes": 1168,
+   "rows": null
+  },
+  "onsides/chembl_action_conflicts.csv": {
+   "sha256": "ee6ae4597349cb3e608c2ff47e495bd6a0ca7066fc7ee99a2ec31ffa0d8343a0",
+   "bytes": 1770,
+   "rows": 7
+  },
+  "onsides/onsides_reports.csv": {
+   "sha256": "127109767e74c2cb979117d9d28568309fab39e3c64e3252b70291b684f4b71b",
+   "bytes": 6127162,
+   "rows": 7683
+  },
+  "onsides/onsides_reports.parquet": {
+   "sha256": "b660b3eb2861ca0c07390191e32d6b0c5ead84961fe8b892fe01ac5600730e8f",
+   "bytes": 523236,
+   "rows": 7683
+  },
+  "onsides/onsides_summary.json": {
+   "sha256": "45274f618cb9fe1b0b9caedb18a858692d2f9608be1e7ca0a9424750e3f19696",
+   "bytes": 55355,
+   "rows": null
+  }
+ }
+}
