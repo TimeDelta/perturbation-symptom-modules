@@ -657,19 +657,19 @@
         "decision:9.57": "e503678d8cd66706cb17a12b5735c34cb7207ffdf93a7abd2b68d18ecaf1fc29",
         "decision:9.62": "0df230af3831ea935acb135be0916610c4d7c8e92deab199150e6e2c61372764",
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
-        "decision:9.122": "19c7402a97786136f018ba2e4d8959f4ebac0ee4d0465eae3a74f181f0fac71a",
+        "decision:9.122": "ff844202ba2b14d9b6734e3ec6ab0187afc032cbb1086b7d19461b5cbfed637a",
         "item:7": "8084c468c854ea6fc64c054a521bc9f4aaca70cd87bc259e88a88c5a875ff278",
         "item:8": "39f13becda3758e73e12fffae12d49af7fd15ca8b9826120aa74fca7b7a21e2b",
         "file:mechanistic_pathway_learning/models/edge_gates.py": "7a51d15609e849a4f98c000233001500cdc3e088623adf12b849c7c29db3ca40",
         "file:configs/registered_rules.json": "66eb8ca1195de93aa584007c91589822d98942412807839e6520d1c2738c942b",
         "file:experiments/run_main_model_batch.py": "9204d32a45da847db7bb8217d7a41b7357dffb9336b0c73f42d23ff470dbdf79"
       },
-      "checked": "2026-12-14",
-      "checked_at_commit": "6d3f563b",
+      "checked": "2026-12-15",
+      "checked_at_commit": "f05e5a00",
       "partner": "a2c305c9-428b",
       "figure": "07_robustness_arms",
       "source_sha256": "9110af778739ce5a2c617ba89c39696caae604edf38c55769e81e8b3295862da",
-      "revision": 292
+      "revision": 280
     },
     "a7538790-dcbd": {
       "title": "What the graph holds, as built",
@@ -854,15 +854,15 @@
         "decision:9.57": "e503678d8cd66706cb17a12b5735c34cb7207ffdf93a7abd2b68d18ecaf1fc29",
         "decision:9.62": "0df230af3831ea935acb135be0916610c4d7c8e92deab199150e6e2c61372764",
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
-        "decision:9.122": "19c7402a97786136f018ba2e4d8959f4ebac0ee4d0465eae3a74f181f0fac71a",
+        "decision:9.122": "ff844202ba2b14d9b6734e3ec6ab0187afc032cbb1086b7d19461b5cbfed637a",
         "item:7": "8084c468c854ea6fc64c054a521bc9f4aaca70cd87bc259e88a88c5a875ff278",
         "item:8": "39f13becda3758e73e12fffae12d49af7fd15ca8b9826120aa74fca7b7a21e2b",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "file:mechanistic_pathway_learning/models/edge_gates.py": "7a51d15609e849a4f98c000233001500cdc3e088623adf12b849c7c29db3ca40",
         "file:configs/registered_rules.json": "66eb8ca1195de93aa584007c91589822d98942412807839e6520d1c2738c942b"
       },
-      "checked": "2026-12-13",
-      "checked_at_commit": "8089a940",
+      "checked": "2026-12-15",
+      "checked_at_commit": "f05e5a00",
       "figure": "07b_robustness_arms_as_decided",
       "source_sha256": "f341e9a1f45379bd5f7011cadab84fff057eca36081c4e6cc220c70c5bfbc11a",
       "revision": 280
@@ -1313,12 +1313,12 @@
         "decision:9.57": "e503678d8cd66706cb17a12b5735c34cb7207ffdf93a7abd2b68d18ecaf1fc29",
         "decision:9.62": "0df230af3831ea935acb135be0916610c4d7c8e92deab199150e6e2c61372764",
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
-        "decision:9.122": "19c7402a97786136f018ba2e4d8959f4ebac0ee4d0465eae3a74f181f0fac71a",
+        "decision:9.122": "ff844202ba2b14d9b6734e3ec6ab0187afc032cbb1086b7d19461b5cbfed637a",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "file:configs/registered_rules.json": "66eb8ca1195de93aa584007c91589822d98942412807839e6520d1c2738c942b"
       },
-      "checked": "2026-12-13",
-      "checked_at_commit": "8089a940",
+      "checked": "2026-12-15",
+      "checked_at_commit": "f05e5a00",
       "revision": 280
     },
     "mtp7zsmsxgy.31403": {
