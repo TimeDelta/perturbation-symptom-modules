@@ -777,9 +777,9 @@
   },
   "9.162": {
    "class": "owner",
-   "reason": "test 1's build of 7 December 2026 read on Fable (docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08.md) and the records of the treatment-data passes G1 to G3 filed on 8 December 2026 (their questions gathered in section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md), none of them ruling anything; the owner's: the construct weighting and the opposition unit, with the reading's four other questions and the treatment-data records' questions; NICE's terms answered 14 December 2026 (NICE cited in the graph explorer, the record off main, and the backup branch holding it to be deleted by the owner)",
-   "row_sha256": "3e9a2a5db0ef7ddebeb1289efe0e1326ed5108cf701ba1a883caf7484ec00081",
-   "checked": "2026-12-14"
+   "reason": "the exam's wording ruled 16 December 2026 (the combined wording: consistency reported descriptively, with the test in patients to come); still the owner's: how test 2 reads a guideline's silence and the nine contrasts that cancel, whether a faculty member is asked now to be lead recipient for STAR*D and CATIE (9.182), the construct weighting and the opposition unit, and the reading's four other questions with the treatment-data records' questions (section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md)",
+   "row_sha256": "54ffb468f78668ad5f68a47ff884a29e2ab3e8d9573d061c160f0f57bba81b84",
+   "checked": "2026-12-16"
   },
   "9.164": {
    "class": "session",

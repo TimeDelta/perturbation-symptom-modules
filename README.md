@@ -30,10 +30,14 @@ manifests by `experiments/generate_status.py`:
 - `data/releases/v0.5` (created 2026-12-15, commit 8027483, 25 files, 0 manifest amendments): `graph_full` 49,652 nodes and 274,506 edges; `graph` 49,392 nodes and 273,126 edges; `evidence_full` 9,834 observations over 2,805 perturbations and 42 symptoms.
 <!-- /generated:release_counts -->
 
-### The claim (decision 9.162, 5 December 2026)
+### The claim (decision 9.162, 5 and 16 December 2026)
 
-The qualifying exam claims that the mechanism-defined nosology differentiates treatment, tested three ways without a
-prospective or simulated study: (1) on planted worlds, whether the method tells apart classes that differ in treatment
+The qualifying exam claims that symptom classes derived from mechanism modules are consistent with how guidelines
+treat presentations differently and with published symptom-level trial effects, reported descriptively. Whether they
+differentiate treatment in patients is tested on participant-level data from STAR\*D and CATIE under an analysis
+fixed before access; on the published analyses of these trials a null is the likelier result, and a null will be
+reported as one (the owner, 16 December 2026). Three checks were set out on 5 December 2026, without a prospective
+or simulated study: (1) on planted worlds, whether the method tells apart classes that differ in treatment
 response, against a negative control in which no differentiation exists, which validates the method and not the
 model; (2) whether the modules separate presentations that current guidelines treat differently, a known-answer check
 against knowledge outside the training labels; and (3) whether each compound's predicted relief profile matches
