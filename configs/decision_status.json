@@ -754,8 +754,8 @@
   "9.158": {
    "class": "owner",
    "reason": "the profile, X and the stability test, the seeds, whether the reduce gains an even statistic or spread, and the others listed; 9.161 (g)'s follow-up is a session's to build first",
-   "row_sha256": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
-   "checked": "2026-12-04"
+   "row_sha256": "beb644b5c1840916b27a40c7142b799df94e5a007cb67c0db903c0da0cdbce66",
+   "checked": "2026-12-17"
   },
   "9.159": {
    "class": "session",
@@ -778,8 +778,8 @@
   "9.162": {
    "class": "owner",
    "reason": "the exam's wording ruled 16 December 2026 (the combined wording: consistency reported descriptively, with the test in patients to come); still the owner's: how test 2 reads a guideline's silence and the nine contrasts that cancel, whether a faculty member is asked now to be lead recipient for STAR*D and CATIE (9.182), the construct weighting and the opposition unit, and the reading's four other questions with the treatment-data records' questions (section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md)",
-   "row_sha256": "54ffb468f78668ad5f68a47ff884a29e2ab3e8d9573d061c160f0f57bba81b84",
-   "checked": "2026-12-16"
+   "row_sha256": "67a6bc86d5294621c27dd23d5f74ae53beb58fee6fccf93f6aa6a1ca1f68f7fa",
+   "checked": "2026-12-17"
   },
   "9.164": {
    "class": "session",
@@ -899,6 +899,12 @@
    "class": "record",
    "reason": "ruled on 17 December 2026 (no weight for now); nothing owed, kept as a record until a source for a weight per class and region exists",
    "row_sha256": "998445efe625bc598819e6a06a487db38d187138662bc198a0801067478f09f3",
+   "checked": "2026-12-17"
+  },
+  "9.185": {
+   "class": "owner",
+   "reason": "waits on the owner: whether the strata are assigned at the coarse or the fine construct level, and the four assignments he may move before any real relief is scored",
+   "row_sha256": "3b1f0988204129f130614d544a5642715a81acbdbf307ed3d77adae187382252",
    "checked": "2026-12-17"
   }
  }

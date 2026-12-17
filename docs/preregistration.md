@@ -2108,12 +2108,19 @@ The permuted-label runs are the null for both readings, as they are for the supp
 **Neither fold is evidence that the nosology is right.** Both say the structure is reproducible under a perturbation
 of the data. A stable grouping of the wrong thing is stable, which is what (e) is for.
 
-**The procedure is fixed now.** Distance: one minus the Pearson correlation between symptoms over the concatenated
-induces and relieves profile. Algorithm: hierarchical clustering with average linkage. Number of clusters: taken by
+**The procedure is fixed now.** Distance: one minus the Pearson correlation between symptoms over each symptom's
+induces profile. Algorithm: hierarchical clustering with average linkage. Number of clusters: taken by
 the stability criterion of (benhur2002stability), which also returns the absence of structure ("it provides a means
 of rationally defining an optimum number of clusters, and can also detect the lack of structure in data", abstract),
 so the readout is able to report that there is no grouping to report. The owner may change any of these before the
 first confirmatory run. None changes after it.
+
+**Amended 17 December 2026 (the amendment decision 9.158 (15) calls owed).** The distance read "the concatenated
+induces and relieves profile" until this amendment. Decision 9.158 (15) removed the `relieves` links and leaks from
+the head, and `run_main_model.py` had never fitted them, so the relieves half of each symptom's profile was one
+constant block shared by every symptom: it shifted every Pearson correlation without carrying information. The
+clustering reads the induces profile alone, which is what it read in fact, and this corrects the registered sentence
+to say so. Nothing in the procedure changes; the sentence was untrue, not the code.
 
 **e. The control that decides whether the readout says anything: label co-occurrence.** A symptom's link column is
 fitted only to reproduce which perturbations carry that symptom, so two symptoms reported for the same drugs get
@@ -3741,9 +3748,22 @@ readout of item 26 and under the same bound: they enter neither H1 nor H2 nor P1
 sequence. The expectations section 6.5 states per symptom are kept as stated in advance and are compared with what
 is found; neither outcome is a test at a level (the owner, 23 November 2026: "good").
 
-**f. Relief is not trained and nothing is claimed for it.** The `relieves` relation is not trained by the
-registered model, and no route to predicting what a drug relieves is built or validated (decision 9.131). Nothing
-about it is registered here.
+**f. Relief is derived, not trained, and one stratified prediction is registered for it.** The `relieves` relation
+is not trained by the registered model. Relief is derived under route (b) of decision 9.131, so no relief label
+enters training and test 3 of decision 9.162 scores derived relief against data outside it. Registered here, and
+fixed before any real relief is scored (the owner, 15 December 2026, on the framing: "ok. i like that framing.
+let's go with that"; on registering it, 17 December 2026: "register it as an amendment along with the one owed from
+9.158"): derived relief recovers published item-level relief more closely for constructs whose symptom is a direct
+pharmacodynamic consequence of a receptor or transporter action, at the same order of latency in both directions,
+than for constructs where adaptation or state dependence intervenes. The two strata, the rule that assigns them and
+the guards are in decision 9.185 and dated there. The comparison is one-sided in that direction; it is read
+descriptively and spends no alpha, test 3 being graded descriptive under the exam's combined wording of 16 December
+2026. The statistic is reported for every construct beside the stratum comparison, and the stratum comparison is
+reported again with the largest construct of each stratum dropped, because insomnia carries 65 of the direct
+stratum's 98 relief rows and depressed mood 83 of the adaptive stratum's 147
+(`docs/generated/clinical_trial_outcome_evidence.md`). Constructs with no relief row in that extraction are named in
+9.185 as untestable from that source. Moving a construct between strata after any real relief has been scored is
+reported as a departure.
 
 **g. A descriptive reading by the research available on the pair: every cell is searched first** (the owner, 23
 November 2026, asked "Do you want the per-pair research stratum registered as a descriptive reading?": "2 yes"; on
@@ -4318,6 +4338,54 @@ and is not registered.
 It changes no label, split, baseline, head, threshold or level. has_expression keeps its meaning, a gene the HPA region
 table holds, and now counts a gene the table holds under its symbol's id. It is outcome-blind: no held-out set has been
 drawn, decision 1.1's draw waiting on the owner's go-ahead.
+
+**44. The nosology clustering's distance reads each symptom's induces profile alone** (the owner, 17 December 2026:
+"ok. register it as an amendment along with the one owed from 9.158"; the amendment decision 9.158 (15) records as
+owed). (This amendment takes item 44.)
+
+(1) **What changes.** Section 26d's distance read "one minus the Pearson correlation between symptoms over the
+concatenated induces and relieves profile" from the freeze of 15 October 2026. It now reads "one minus the Pearson
+correlation between symptoms over each symptom's induces profile". The algorithm, average-linkage hierarchical
+clustering, and the stability rule for the number of clusters are unchanged.
+
+(2) **Why.** Decision 9.158 (15) removed the `relieves` links and leaks from the noisy-OR head, and the main model's
+run script had never read relation 1, so those parameters sat in no loss and never moved from their starting value. The
+relieves half of every symptom's profile was therefore one constant block, the same in every symptom: it shifted every
+Pearson correlation without carrying information. The clustering read the induces profile alone in fact, and this
+corrects the registered sentence to say so.
+
+(3) **What it does not change.** No clustering has been run on a held-out partition, so no reading is withdrawn or
+restated. The registered sentence was untrue, not the procedure.
+
+It changes no label, split, baseline, head, threshold or level. It is outcome-blind: no held-out set has been drawn,
+decision 1.1's draw waiting on the owner's go-ahead.
+
+**45. Relief is derived, not trained, and one stratified prediction is registered for it** (the owner, 15 December 2026,
+on the construct-by-construct framing: "ok. i like that framing. let's go with that. please put the test and the
+wording together", and 17 December 2026: "ok. register it as an amendment along with the one owed from 9.158"; amends
+limitation (f) of 15 October 2026, which registered nothing about relief; decision 9.185). (This amendment takes item
+45.)
+
+(1) **What is registered.** Route (b) of decision 9.131: a compound relieves a construct when its predicted effect
+opposes the modules that induce that construct. No `relieves` label is fitted, so test 3 compares against data outside
+training. The prediction registered for it is stratified by construct, in the direction stated in (2), one-sided, and
+read descriptively: test 3 is graded descriptive under the exam's combined wording of 16 December 2026 (decision 9.162),
+so it spends no alpha.
+
+(2) **The prediction.** The derived relief profile is expected to match the published per-item trial effects for the
+twelve constructs decision 9.185 assigns to the direct stratum, whose relief is the direct pharmacodynamic consequence
+of the same mechanism at matched latency, and not to match them for the twelve it assigns to the adaptive stratum, whose
+relief depends on adaptation or on the state the compound is given in. The assignment, its rule and the constructs are
+decision 9.185's; five of the direct twelve have no trial relief row and are untestable.
+
+(3) **How it is read.** Every construct's statistic is reported, and the reading is repeated with the largest construct
+of each stratum dropped: insomnia holds 65 of the direct stratum's 98 trial relief rows and depressed mood 83 of the
+adaptive stratum's 147. Moving a construct between strata after any real relief has been scored is reported as a
+departure.
+
+It changes no label, split, baseline, head, threshold or level: relief is still derived and still untrained, and nothing
+about the training set, the loss or the tested family moves. It is outcome-blind: no relief has been scored against
+trial data, and no held-out set has been drawn, decision 1.1's draw waiting on the owner's go-ahead.
 
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
