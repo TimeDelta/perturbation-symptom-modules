@@ -888,6 +888,18 @@
    "reason": "whether the descriptor report is adopted at all and where it sits, whether it stays descriptive and item-level only, whether genotype is included, and whether a faculty lead recipient is asked now",
    "row_sha256": "44da0728b37925c2d6af5a1e519fcdbd415e234504901d284a224a07a9c5aa75",
    "checked": "2026-12-15"
+  },
+  "9.183": {
+   "class": "session",
+   "reason": "the sourcing the 28 Nov pass left owed, then the build; the registration addition to item 37n and the diagram re-stamp come with it",
+   "row_sha256": "997bb7383aa4d4f3e46c49793d8d393627015c8f431aabd78562fa5f291e4490",
+   "checked": "2026-12-17"
+  },
+  "9.184": {
+   "class": "owner",
+   "reason": "what a region-by-class weight is and where it comes from, after 9.155 made three of the four projecting classes HPA types",
+   "row_sha256": "840c56f925e2a3fbbb985fdd75294ebaa26efaf60dfc6f08e1f5f7cf78692637",
+   "checked": "2026-12-17"
   }
  }
 }
