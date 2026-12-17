@@ -621,9 +621,9 @@
   },
   "9.124": {
    "class": "owner",
-   "reason": "the masking rule, the interval rows, dementia in the crosswalk, Parkinson's fan-out",
-   "row_sha256": "82e50d9185af00f5a6dad3a785ffdc08db8ff9c0f26e1a2a368a80a0568960b2",
-   "checked": "2026-12-02"
+   "reason": "registering the stratum, the interval rows, dementia in the crosswalk, Parkinson's fan-out",
+   "row_sha256": "c245e1f46066284adc2ed1569800374f0e577516f9a82e51706a9057125e063f",
+   "checked": "2026-12-17"
   },
   "9.125": {
    "class": "owner",
