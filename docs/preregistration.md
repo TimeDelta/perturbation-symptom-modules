@@ -3549,6 +3549,23 @@ connectivity even the pools need, since a projection neuron's mRNA sits at its s
 terminals - is decision 9.136, one decision outside item 37. The projection table and the region-by-class weights are
 `[P 18]`.
 
+**Five rulings on how the projection table is sourced, and one on its weights** (the owner, 17 December 2026, recorded
+as decisions 9.183 and 9.184: "Go with picks", "Record the five", "No weight for now"). **The dissections of each
+region**: dorsal striatum CaB and Pu; ventral striatum and nucleus accumbens NAC alone; prefrontal cortex A46, A44-A45,
+A32, A25, A14 and A13, the anterior cingulate and insula dissections left out; hypothalamus all nine HTH dissections.
+**A human tissue-content measurement counts as the second source of a row**, recorded on the row as tissue content and
+not as a tracing or fibre study. **A mouse source counts as a second source only where the first is human or primate.**
+**The histaminergic projection, which this item names without a terminal region, ends in prefrontal cortex and
+hypothalamus.** **Each row is built as a presence-only edge from the abstracts and flagged as abstract-only**, no edge
+weight being taken from them. **The region-by-class weights are not built**: decision 9.155 made three of the four
+projecting classes HPA types, HPA's per-type table carries no dissection labels, and so the cost recorded above of
+"region-by-class weights from the atlas's per-dissection files" is not met by a build made under these rulings; the
+regional structure carries only its projection edges until a source for a weight per class and region exists. **The
+table built under them is `configs/item37n_regional_projections.csv`**, held to the rulings by
+`tests/test_item37n_projections.py`: 13 of the 16 projections as presence-only edges with two independent sources each,
+and rows N3, S4 and D4 recorded as absent, no primate or human source naming their nucleus of origin after the sourcing
+passes of 28 November and 17 December 2026. `[P 18]` stays open for those three rows and for the weights.
+
 **37o. Human-GEM's identifiers are repaired where the model is read, with guard tests, and the duplicate proton is
 merged into one node per compartment.** The owner: "Q1-4 suggestions accepted", and, on the duplicate: "i thought
 they NEEDED to be merged ... no other valid options exist". So: a corrections table applied where the metabolite

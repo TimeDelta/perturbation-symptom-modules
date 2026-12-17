@@ -370,16 +370,16 @@
         "item:37b": "6e41d564d07b651a30bf29fc49fcc869050e2dd26af96e560280e33d823df441",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
         "item:37l": "7e7c1cb324abcdefd7186de2111405bf62a1d781ea9e4b75d758691ca308e973",
-        "item:37n": "24d9dc4bb3b1b78fcfd2320fc876a800f06a9e112a6a3763634b48b372904fc6",
+        "item:37n": "d70b795c3baed47b2120996e55710be2225532d3aacfec654179c8c7a60b7db5",
         "item:40": "75cafd31d2be46360b9071560430276105af4c32ae11dae09c81f804f9a97ecd",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "812c0eb45e119b9c31fa51fdc44d8a9fb3704cb6b1fe7e595415b2414c6b341d",
         "file:experiments/build_cell_class_weights.py": "ec43f192b2dbc8380c6eb026f9070eb2de03bfdff5e8fee510b0923d8339d01c",
         "file:mechanistic_pathway_learning/models/root_finder.py": "3ebedb8771b4eb081fff04a601acb98d2970f23153e3f4d45c8751e757bbd5ef"
       },
-      "checked": "2026-12-14",
-      "checked_at_commit": "6d3f563b",
+      "checked": "2026-12-17",
+      "checked_at_commit": "84f0f713",
       "figure": "13b_propagation_channels_as_decided",
-      "source_sha256": "55ff4e5571360aed7614c4be01b5f7dd8936c4d65cbfd7e5e765baa5e5eadab3",
+      "source_sha256": "6ad7523d7dd106036938349a093e5c55ece1f2eabac4b298fd7a6e6092c72db9",
       "revision": 292
     },
     "7d950678-d77c": {
