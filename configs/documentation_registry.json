@@ -1074,7 +1074,7 @@
       "class": "record",
       "recorded": "2026-12-02",
       "append_only": true,
-      "what": "a Fable check of Schwarz 1978 read in full from the article the owner supplied, against the price report's restatements of it, with its bibliography entry; the editors of the MIT Press volume holding Gr\u00fcnwald's MDL tutorial and what is stated of its review; and a repeated request for the full text of PMC1470914"
+      "what": "a Fable check of Schwarz 1978 read in full from the article the owner supplied, against the price report's restatements of it, with its bibliography entry; the editors of the MIT Press volume holding Grünwald's MDL tutorial and what is stated of its review; and a repeated request for the full text of PMC1470914"
     },
     "docs/records/2026-12/schwarz_grunwald_2026-12-02.progress.md": {
       "class": "record",
@@ -6187,6 +6187,12 @@
       "class": "draft",
       "recorded": "2026-12-14",
       "what": "the working log of docs/drafts/bio_decision_recommendations_batch2_2026-12-14.md"
+    },
+    "docs/records/2026-12/item37n_projection_pass_2026-12-17.md": {
+      "class": "record",
+      "recorded": "2026-12-17",
+      "append_only": true,
+      "what": "the Fable pass of 17 December 2026 on the four gaps section 5 of docs/records/2026-11/item37n_projection_pass_2026-11-28.md left owed for item 37n ([P 18]): the nucleus of origin for rows N2, N3, N4 and S4, row D4, a second human or primate source for row H3, and the full texts of Varnas et al. 2004 and Haber et al. 2000; written by the session from the pass's report, with every abstract quotation checked back in PubMed's own record and the two full-text quotations marked unverified, because PubMed Central serves no full text for either paper; the pass saved no pages; nothing ruled"
     }
   }
 }
