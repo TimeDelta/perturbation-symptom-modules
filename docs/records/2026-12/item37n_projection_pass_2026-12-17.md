@@ -169,3 +169,54 @@ mentions neither the hypothalamus nor the locus coeruleus nor the raphe, so it d
 
 Nothing here is ruled. The pass reports that no page, record or document it read carried an instruction addressed to
 it.
+
+## 7. The leads, checked the same day
+
+Appended 17 December 2026, after the owner chose to have the remaining leads of section 6 checked before anything is
+built ("check the remaining leads"). A second Fable pass took leads 1 to 5 of that section; this section is the
+session's account of what it returned, with the identifiers confirmed in PubMed. None of the leads carries a row.
+Two things in it change what sections 3 and 5 say, and both are corrections rather than additions, so they are stated
+here and the earlier sections are left as they were written.
+
+**Lead 1, Felten and Sladek 1983, PMID 6839182, [DOI](https://doi.org/10.1016/0361-9230(83)90045-x)**, Brain Res Bull
+10(2):171-284. Paywalled at Elsevier with no open copy found, so only the abstract was read, through an extraction of
+the publisher's abstract page. It names neither the accumbens nor the ventral striatum, and names the hypothalamus
+only as a fibre route for catecholamine axons through the medial forebrain bundle and as the site of the A11 to A14
+cell groups, not as a serotonergic terminal field. It carries neither N3 nor S4 on its abstract. Its 114-page body was
+not read. Routes tried: PubMed (no abstract, no PMC copy), the Elsevier linking hub, ScienceDirect, Consensus,
+Scilit, a library record and two web searches.
+
+**Lead 2, Del-Fava, Hasue, Ferreira and Shammah-Lagnado 2007, PMID 17270353,
+[DOI](https://doi.org/10.1016/j.neuroscience.2006.12.039)**, Neuroscience 145(3):1059-76. **This corrects section 3.**
+The paper is "Efferent connections of the rostral linear nucleus of the ventral tegmental area in the rat", and its
+PubMed abstract, read in full, does claim the projection: "The RLi also sends substantial projections to the
+magnocellular preoptic nucleus, lateral hypothalamus, central division of the mediodorsal thalamic nucleus, lateral
+part of the lateral habenula and supraoculomotor region". But it does not claim the projection is dopaminergic, and
+leans the other way: "Because the rat RLi reportedly contains a lower density of dopaminergic neurons as compared with
+most of the VTA, its unusual projections may reflect a non-dopaminergic, putative GABAergic, phenotype". The tracer is
+PHA-L, which does not identify transmitter. So row D4 has no rodent source either, not merely no primate one, and
+section 3's sentence attributing a lateral hypothalamic projection to the rostrolateral ventral tegmental area
+reports what the 2014 review says and not what its cited primary source claims. Full text not obtained; routes as for
+lead 1, with the São Paulo repository in place of the library record.
+
+**Leads 3 and 4, the two rhesus histamine papers.** Taylor, Gfeller and Snyder 1972, PMID 4624724,
+[DOI](https://doi.org/10.1016/0006-8993(72)90624-5), Brain Res 41(1):171-9, and Michaelson, Coffman and Vedral 1968,
+PMID 4976237, [DOI](https://doi.org/10.1016/0006-2952(68)90133-0), Biochem Pharmacol 17(12):2435-41. Both are
+paywalled at Elsevier with no open copy found, and both abstracts name the hypothalamus as the richest region without
+listing the rest. Whether either region table holds the nucleus accumbens is unresolved, so neither strengthens H3,
+which stands on the two human sources of section 4. Routes as above.
+
+**Lead 5, the two unverified quotations.** All five sentences came back as present in the paper, read again through
+an extraction of the PubMed Central page, since PubMed Central still served no full text and the page source could
+not be downloaded. They are therefore still unverified against the page itself, and character-level details such as
+the superscript in "[3H]" cannot be confirmed by this route. **One correction to section 5.** The Varnäs sentence
+"Intermediate levels of all examined binding sites were identified in caudate nucleus and putamen" is the first part
+of a longer sentence, not a sentence, and the paper continues "except for [3H]WAY-100635 binding to the 5-HT1A
+receptor subtype, which was very low to absent in these regions (Fig. 7)." Quoted with a full stop, as section 5
+quotes it, it drops that exception, so it is not to be carried into a table or a bibliography note in that form. The
+other four sentences came back word for word, with the section of the paper each sits in.
+
+**What this leaves.** Rows N3, S4 and D4 have no source that the project's rules admit, from either pass. The
+remaining routes for them are a copy of Felten and Sladek 1983's body, which needs a library with the Brain Research
+Bulletin back catalogue, and the paywalled tables of leads 3 and 4 for H3, which the row does not need. Nothing here
+is ruled.
