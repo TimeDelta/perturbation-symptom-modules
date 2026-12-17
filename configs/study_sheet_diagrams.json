@@ -98,18 +98,18 @@
         "decision:9.165": "b9cfdf8b4f952dc29c062dc889a90338bb0e7a2be77e7dbff17bd13c80c82f9c",
         "item:18": "abc6aeaca5904d02228a74615aaa15b8ffcc4c3e80ab044c0ca6684fc54c718f",
         "item:25": "d50aeab3f3fed752b2360fc87716fdef672fc48dea76637f7495ed1c0992cc9a",
-        "item:26": "eef717ea6f3b0aab4c6924210f7fe746bb2300fa3692593be349a3bcc6f5ccad",
-        "item:38": "f5a7c576ca3e98e1d6ddf27ae1b632957bb50fd15bfa8cd35300f3654c9b3f95",
+        "item:26": "502dbdfb6c5322e5fbe0cc72b61a340d3f0c798f60cf080471727696da74bdaf",
+        "item:38": "0f40169dd6b71f03c7d1110a0348976589ac22387f1a03e29a7aaf196b898a18",
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
         "file:experiments/run_main_model.py": "8e876956589fcb389798798522ded005c253d310b3de4a8efeb724fc0de10a53",
         "file:experiments/run_baselines.py": "ad05f3ed6f32a4b4c999cbea99872cdd127de6b6440d7206aeb5e307ae1b5e1d",
         "file:configs/registered_rules.json": "66eb8ca1195de93aa584007c91589822d98942412807839e6520d1c2738c942b"
       },
       "checked": "2026-12-17",
-      "checked_at_commit": "00d6b5ff",
+      "checked_at_commit": "fb855fa3",
       "figure": "02_fit_and_test",
       "source_sha256": "2ed0106acc2f6853b019a3c6037bbab2723455a3bdbc94a34a22b25ef02388b5",
-      "revision": 280
+      "revision": 292
     },
     "236f9823-56fb": {
       "title": "What the graph holds, as decided (v5 and 9.112 additions dashed)",
@@ -1168,12 +1168,12 @@
       },
       "fingerprints": {
         "decision:1.1": "57aadc2afe7a73cb0b68f522fb93bf42e6d6bc7e09296622d094ea2645635992",
-        "item:38": "f5a7c576ca3e98e1d6ddf27ae1b632957bb50fd15bfa8cd35300f3654c9b3f95",
+        "item:38": "0f40169dd6b71f03c7d1110a0348976589ac22387f1a03e29a7aaf196b898a18",
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09"
       },
-      "checked": "2026-12-06",
-      "checked_at_commit": "81e20905",
-      "revision": 233
+      "checked": "2026-12-17",
+      "checked_at_commit": "fb855fa3",
+      "revision": 292
     },
     "mtp7zsmsxgy.36818": {
       "title": "how genes and drugs seed",
@@ -1380,12 +1380,12 @@
       "fingerprints": {
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
         "decision:9.158": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
-        "item:38": "f5a7c576ca3e98e1d6ddf27ae1b632957bb50fd15bfa8cd35300f3654c9b3f95",
+        "item:38": "0f40169dd6b71f03c7d1110a0348976589ac22387f1a03e29a7aaf196b898a18",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
-      "checked": "2026-12-06",
-      "checked_at_commit": "81e20905",
-      "revision": 233
+      "checked": "2026-12-17",
+      "checked_at_commit": "fb855fa3",
+      "revision": 292
     },
     "mtp7zsmsxgy.32942": {
       "title": "where the parameters are",
