@@ -94,6 +94,13 @@ def aggregate_run_directory(run_directory: Path, data, num_bootstrap: int, label
     split_directories = [path for path in split_directories if json.loads((path / "results.json").read_text()).get("time_split") is None]
     if not split_directories:
         return None
+    run_variants = set()
+    for path in split_directories:
+        run_arguments = json.loads((path / "results.json").read_text()).get("arguments", {})
+        run_variants.add((run_arguments.get("seed"), bool(run_arguments.get("permute_labels"))))
+    if len(run_variants) > 1:
+        raise ValueError(f"{run_directory}: its splits mix seeds or permuted and real runs {sorted(run_variants)}; pooling them lets the "
+                         "last split in sorted order supply each row (permuted predictions scored against real labels). Aggregate one seed and variant at a time.")
     position_of = {perturbation_id: index for index, perturbation_id in enumerate(data.perturbation_ids)}
     pooled_predictions = np.zeros_like(data.outcomes)
     scored = np.zeros(len(data.perturbation_ids), dtype=bool)
@@ -147,7 +154,7 @@ def aggregate_run_directory(run_directory: Path, data, num_bootstrap: int, label
     return {
         "run_directory": str(run_directory), "num_splits": len(split_directories), "num_scored_perturbations": int(scored.sum()),
         "code_commits": sorted(code_commits),
-        "arguments": {key: first_results["arguments"].get(key) for key in ("head", "field", "pooling", "num_modules", "group_by", "description_length_coefficient", "learning_rate", "node_state_dim", "num_layers", "permute_labels")},
+        "arguments": {key: first_results["arguments"].get(key) for key in ("head", "field", "pooling", "num_modules", "group_by", "description_length_coefficient", "learning_rate", "node_state_dim", "num_layers", "permute_labels", "seed")},
         "per_symptom": per_symptom,
         "macro_auprc": float(np.mean([entry["auprc"]["point"] for entry in per_symptom.values()])) if per_symptom else float("nan"),
         "macro_auroc": float(np.mean([entry["auroc"]["point"] for entry in per_symptom.values()])) if per_symptom else float("nan"),
@@ -240,7 +247,12 @@ def within_degree_strata(aggregated: dict, predictions_by_name: dict, rows_by_na
     fold: pooled out-of-fold scores carry a fold effect (each fold's model learns its own training base rate, which runs
     opposite to its test fold's), and strata that cut across folds would score it (popularity, constant within a
     symptom and fold, reached a stratified AUROC of 0.419 with strata across folds). Runs and baselines share the
-    fold assignment (assign_grouped_folds, same seed), and strata come from all perturbations."""
+    fold assignment (assign_grouped_folds), under the seed the runs recorded so the strata folds match the runs' own
+    folds (the passed default is used only when no run records a seed), and strata come from all perturbations."""
+    recorded_seeds = {run["arguments"].get("seed") for run in aggregated.values() if run.get("arguments")}
+    recorded_seeds.discard(None)
+    if len(recorded_seeds) == 1:  # before 17 December 2026 the seed was hard-coded 0, so non-zero-seed runs got mismatched strata folds
+        seed = recorded_seeds.pop()
     fold_by_perturbation = assign_grouped_folds(data.perturbation_ids, data.group_ids, num_folds, seed)
     fold_of_row = np.array([fold_by_perturbation[p] for p in data.perturbation_ids])
     strata = fold_of_row * 1000 + degree_strata(data.perturbation_degrees_for_strata)

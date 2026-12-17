@@ -284,6 +284,11 @@ def two_sided_held_out_perturbations(perturbation_ids, perturbation_types, pertu
     (registered_two_sided_draw, which now calls it), so the measurement and experiments/draw_held_out_set.py draw by
     one implementation.
 
+    The reverse channel is not closed here and is not one of the options below. A held-out (lockbox) gene whose protein
+    is a training drug's target - channel 2r of docs/drafts/held_out_draw_methods_2026-11-28.md, open and on no list -
+    stays on the gene side, so the training drug's mechanism on that protein can inform the held-out gene; the draft's
+    M8 mirror closure would remove it. Named here 17 December 2026; nothing about the draw changed.
+
     options and proteins_encoded_by_gene are the opt-in options of the module docstring, off by default, under which
     this returns what it returned before they existed; two_sided_held_out_draw returns the same draw with what the
     options did (M1's forced groups and overshoot).

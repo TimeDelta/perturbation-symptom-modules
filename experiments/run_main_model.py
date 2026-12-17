@@ -622,6 +622,22 @@ def entry_node_inputs(data) -> dict:
     return {"entry_node_mask": torch.as_tensor(data.entry_node_mask)}
 
 
+def linear_response_edge_weight_and_entry_inputs(data) -> dict:
+    """The linear-response encoder's edge_weight and drug-entry keywords. edge_weight is passed whenever the graph
+    carries it, independent of the entry nodes; the entry keywords are added only where the graph has them.
+
+    Finding 2.1 (17 December 2026): edge_weight used to ride the entry-node keywords, so a graph without entry nodes
+    (the --drug-entry targets ablation, or any graph that has none) propagated at unit weight and undid decision 4.11
+    (the two encoders agree on edge_weight). The registered configuration uses entry nodes, so it was unaffected."""
+    inputs: dict = {}
+    if data.edge_weight is not None:
+        inputs["edge_weight"] = torch.as_tensor(data.edge_weight)
+    entry = entry_node_inputs(data)
+    if entry:
+        inputs.update(entry_relation_names=ENTRY_RELATIONS, **entry)
+    return inputs
+
+
 SEQUESTRATION_MODES = ("change", "presence")
 
 
@@ -809,8 +825,7 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
                                         cell_class_weights=cell_class_weights, channels_per_cell_class=arguments.channels_per_cell_class,
                                         extracellular_pool_nodes=pool_nodes, shared_pool_classes=shared_pool_classes,
                                         **descriptor_treatment_inputs(data, arguments),
-                                        **({"entry_relation_names": ENTRY_RELATIONS, "edge_weight": torch.as_tensor(data.edge_weight), **entry_node_inputs(data)}
-                                           if entry_node_inputs(data) else {}),
+                                        **linear_response_edge_weight_and_entry_inputs(data),
                                         edge_gates=linear_response_edge_gates(data, arguments)).to(device)
         # Item 20, built 14 October 2026: the stoichiometric demand of the limiting-step pass. Before this
         # bottleneck_edge_demand was None and every demand was 1, so a reaction consuming two molecules counted as one.
@@ -1838,6 +1853,8 @@ def split_indices(data, arguments, in_lockbox: np.ndarray | None = None) -> tupl
         safe_name = "".join(character if character.isalnum() else "_" for character in arguments.holdout_subsystem)
         split_name = f"subsystem_{safe_name}_seed{arguments.seed}"
     else:
+        if not 0 <= arguments.fold < arguments.num_folds:
+            raise ValueError(f"--fold {arguments.fold} is out of range for --num-folds {arguments.num_folds}; use 0 to {arguments.num_folds - 1}")
         fold_by_perturbation = assign_grouped_folds(data.perturbation_ids, data.group_ids, arguments.num_folds, arguments.seed)
         test_mask = np.array([fold_by_perturbation[p] == arguments.fold for p in data.perturbation_ids])
         split_name = f"fold{arguments.fold}_seed{arguments.seed}"

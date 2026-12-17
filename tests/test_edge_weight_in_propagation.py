@@ -8,9 +8,13 @@ equation the electrical layer linearises actually uses.
 """
 from __future__ import annotations
 
+from types import SimpleNamespace
+
+import numpy as np
 import pytest
 import torch
 
+from experiments.run_main_model import linear_response_edge_weight_and_entry_inputs
 from mechanistic_pathway_learning.models.linear_response_encoder import LinearResponseEncoder
 
 RELATIONS = ["activates", "inhibits"]
@@ -77,3 +81,24 @@ def test_a_derived_relation_inherits_its_parent_edges_weight():
     shares = sorted(abs(float(value)) for row, value in zip(coalesced.indices()[0], coalesced.values())
                     if int(row) == depletion_row)
     assert shares == pytest.approx([0.1, 0.9], abs=1e-6), f"shares must follow the parents' weights, got {shares}"
+
+
+def test_edge_weight_reaches_the_encoder_without_entry_nodes():
+    """Finding 2.1 (run_main_model.py): on a graph with no drug entry nodes (the --drug-entry targets ablation, or any
+    graph that has none) edge_weight must still be passed to the linear-response encoder, so its conductances are not
+    silently flattened to one. It used to ride the entry-node keywords and so was dropped whenever those were empty."""
+    inputs = linear_response_edge_weight_and_entry_inputs(SimpleNamespace(edge_weight=np.array([0.25, 3.5]), entry_node_mask=None))
+    assert inputs["edge_weight"].tolist() == pytest.approx([0.25, 3.5])
+    assert "entry_relation_names" not in inputs and "entry_node_mask" not in inputs
+
+
+def test_edge_weight_and_entry_keywords_travel_together_with_entry_nodes():
+    """With entry nodes the encoder still gets both, exactly as before the fix."""
+    inputs = linear_response_edge_weight_and_entry_inputs(SimpleNamespace(edge_weight=np.array([1.0, 2.0]), entry_node_mask=np.array([False, False, True])))
+    assert inputs["edge_weight"].tolist() == pytest.approx([1.0, 2.0])
+    assert "entry_relation_names" in inputs and "entry_node_mask" in inputs
+
+
+def test_a_graph_with_no_weight_column_passes_no_edge_weight():
+    """A graph that carries no weight builds exactly the keywords it always did (empty)."""
+    assert linear_response_edge_weight_and_entry_inputs(SimpleNamespace(edge_weight=None, entry_node_mask=None)) == {}
