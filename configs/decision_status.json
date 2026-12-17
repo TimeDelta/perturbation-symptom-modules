@@ -892,13 +892,13 @@
   "9.183": {
    "class": "session",
    "reason": "the sourcing the 28 Nov pass left owed, then the build; the registration addition to item 37n and the diagram re-stamp come with it",
-   "row_sha256": "997bb7383aa4d4f3e46c49793d8d393627015c8f431aabd78562fa5f291e4490",
+   "row_sha256": "6657e3edbb19476e2236eb80e35e181f8a653c2521365e67762a384c30d81812",
    "checked": "2026-12-17"
   },
   "9.184": {
-   "class": "owner",
-   "reason": "what a region-by-class weight is and where it comes from, after 9.155 made three of the four projecting classes HPA types",
-   "row_sha256": "840c56f925e2a3fbbb985fdd75294ebaa26efaf60dfc6f08e1f5f7cf78692637",
+   "class": "record",
+   "reason": "ruled on 17 December 2026 (no weight for now); nothing owed, kept as a record until a source for a weight per class and region exists",
+   "row_sha256": "998445efe625bc598819e6a06a487db38d187138662bc198a0801067478f09f3",
    "checked": "2026-12-17"
   }
  }
