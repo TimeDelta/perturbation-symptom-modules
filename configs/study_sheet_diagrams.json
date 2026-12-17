@@ -106,7 +106,7 @@
         "file:configs/registered_rules.json": "66eb8ca1195de93aa584007c91589822d98942412807839e6520d1c2738c942b"
       },
       "checked": "2026-12-17",
-      "checked_at_commit": "506d11ca",
+      "checked_at_commit": "5999f629",
       "figure": "02_fit_and_test",
       "source_sha256": "2ed0106acc2f6853b019a3c6037bbab2723455a3bdbc94a34a22b25ef02388b5",
       "revision": 292
@@ -1172,7 +1172,7 @@
         "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09"
       },
       "checked": "2026-12-17",
-      "checked_at_commit": "506d11ca",
+      "checked_at_commit": "5999f629",
       "revision": 292
     },
     "mtp7zsmsxgy.36818": {
@@ -1384,7 +1384,7 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
       "checked": "2026-12-17",
-      "checked_at_commit": "506d11ca",
+      "checked_at_commit": "5999f629",
       "revision": 292
     },
     "mtp7zsmsxgy.32942": {
