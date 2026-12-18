@@ -6,6 +6,20 @@ This project builds a signed, typed physiology graph (genes and the proteins the
 
 Each document has a class, which says how far to trust it as a statement of the present ([documentation process](documentation_process.md)): **living** documents are kept current and reviewed; **records** are dated and corrected only by dated additions; **generated** documents are written by the script they name and carry its stamp; **frozen** documents are pinned by their hash; **drafts** await the owner. What is current is in [status](status.md), not in memory.
 
+## Table of contents
+
+- [Read these first](#read-these-first)
+- [Reference](#reference)
+- [Where documents live](#where-documents-live)
+- [Contents](#contents)
+- [Design, registration and decisions](#design-registration-and-decisions)
+- [Documentation and jobs](#documentation-and-jobs)
+- [The physiology graph](#the-physiology-graph)
+- [Drugs: targets, exposure and entry](#drugs-targets-exposure-and-entry)
+- [Labels, evidence and symptoms](#labels-evidence-and-symptoms)
+- [Splits and leakage](#splits-and-leakage)
+- [Models, pilots and results](#models-pilots-and-results)
+
 ## Read these first
 
 - [Status](status.md): what is current: releases, registered rules, open decisions and documents due for review
