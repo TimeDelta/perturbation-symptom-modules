@@ -132,3 +132,35 @@ def test_the_builder_refuses_an_unregistered_widget():
     registry = {"doc": "https://example.org/doc", "diagrams": {}, "records": {}}
     with pytest.raises(ValueError, match="given no figure"):
         builder.build_copy(EXPORT, VIEW, registry, "3 December 2026")
+
+
+# Since December 2026 the export writes a placeholder of its own shape: one italic line carrying the widget's kind,
+# its title and its caption in parentheses, with Markdown escapes (experiments/build_study_sheet_copy.py).
+TITLED_VIEW = ("<doc node='d' rev='230' outline='true'>"
+               "<embed id='.1' h='x' caption='run_main_model.py, as built' ref='node/w-1'/></doc>")
+TITLED_EXPORT = ("# Perturbation-symptom modules: study sheet\n\nText.\n\n"
+                 "*Diagram: How the model is fit (run\\_main\\_model.py, as built)*\n\nMore text.\n")
+REGISTRY_OF_ONE = {"doc": "https://example.org/doc", "diagrams": {"w-1": {"figure": "01_example"}}, "records": {}}
+
+
+def test_the_builder_puts_each_figure_in_the_newer_placeholder():
+    copy = builder.build_copy(TITLED_EXPORT, TITLED_VIEW, REGISTRY_OF_ONE, "17 December 2026")
+    assert "![run_main_model.py, as built](study_sheet_figures/01_example.png)\n\n*run_main_model.py, as built*" in copy
+    assert "*Diagram:" not in copy
+
+
+def test_the_builder_refuses_a_placeholder_that_is_not_the_embeds():
+    export = TITLED_EXPORT.replace(r"run\_main\_model.py, as built", "a diagram of something else")
+    with pytest.raises(ValueError, match="disagree on a caption"):
+        builder.build_copy(export, TITLED_VIEW, REGISTRY_OF_ONE, "17 December 2026")
+
+
+def test_the_builder_names_the_placeholder_forms_it_found():
+    export = TITLED_EXPORT.replace(r"*Diagram: How the model is fit (run\_main\_model.py, as built)*", "No diagram.")
+    with pytest.raises(ValueError, match="forms found: none"):
+        builder.build_copy(export, TITLED_VIEW, REGISTRY_OF_ONE, "17 December 2026")
+
+
+def test_an_italic_line_of_prose_is_not_taken_for_a_placeholder():
+    assert builder.placeholders_in("*an aside, in italics*\n\n*Diagram: a title (a caption)*\n") == [
+        (r"*Diagram: a title (a caption)*", "kind, title and caption")]
