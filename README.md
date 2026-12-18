@@ -14,6 +14,15 @@ The full experiment design, including the assumptions it argues against, is in
 docs/experiment_design.md. Read that first. [docs/README.md](docs/README.md) is the map of every document, by topic,
 and the "Start here" section of [docs/study_sheet.md](docs/study_sheet.md) draws the model as built and as decided.
 
+## Table of contents
+
+- [Status](#status)
+- [Data releases and the data layer](#data-releases-and-the-data-layer)
+- [Setup](#setup)
+- [Layout](#layout)
+- [Development sessions](#development-sessions)
+- [Conventions](#conventions)
+
 ## Status
 
 What is current is generated, not written here: `docs/status.md` (data releases and their counts, the registered rules
