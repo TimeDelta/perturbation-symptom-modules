@@ -241,8 +241,18 @@ def anderson_fixed_point(fixed_point_map: Callable[[torch.Tensor], torch.Tensor]
         gram = flattened @ flattened.T
         gram = gram + regularization * float(gram.diagonal().max()) * torch.eye(len(residuals), dtype=gram.dtype, device=gram.device)
         ones = torch.ones(len(residuals), dtype=gram.dtype, device=gram.device)
-        weights = torch.linalg.solve(gram, ones)
-        coefficients = weights / weights.sum()
+        try:
+            weights = torch.linalg.solve(gram, ones)
+            coefficients = weights / weights.sum()
+        except torch.linalg.LinAlgError:
+            if regularization:
+                raise
+            # Dependent residuals make the unregularized Gram matrix singular. Eliminate the last
+            # coefficient by sum(a) = 1 and solve the same constrained problem in residual space.
+            # The minimum-norm solution gives the newest iterate all the weight for identical residuals.
+            differences = (flattened[:-1] - flattened[-1]).T
+            earlier = torch.linalg.pinv(differences) @ (-flattened[-1])
+            coefficients = torch.cat((earlier, 1 - earlier.sum(keepdim=True, dim=0)))
         mixed_iterates = torch.einsum("i,i...->...", coefficients, torch.stack(iterates))
         mixed_values = torch.einsum("i,i...->...", coefficients, torch.stack(map_values))
         iterate = (1.0 - step_size) * mixed_iterates + step_size * mixed_values

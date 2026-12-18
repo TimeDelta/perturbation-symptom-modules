@@ -144,6 +144,14 @@ def test_anderson_mixing_with_no_memory_is_the_plain_relaxation():
     assert torch.equal(mixed.state, plain.state)
 
 
+def test_linearly_dependent_residuals_can_still_give_an_exact_anderson_step():
+    # r(0) = 2 and r(1) = 1. The Gram matrix is singular, but -1 * 2 + 2 * 1 = 0 and -1 + 2 = 1.
+    start = torch.zeros(1, dtype=DTYPE)
+    result = anderson_fixed_point(lambda x: torch.full_like(x, 2.0), start, 0.5, 1, 0.0, 1e-12, 3)
+    assert result.converged and result.map_evaluations == 3
+    assert result.state.item() == pytest.approx(2.0)
+
+
 def test_anderson_mixing_settles_a_level_in_fewer_evaluations_than_the_plain_relaxation():
     network, exposure_input = switch(), 0.3 * switch().full_exposure
     mixed = anderson_fixed_point(lambda state: network.update_map(state, exposure_input), network.rest_state, 0.5, 3, 0.0,
