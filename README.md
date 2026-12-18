@@ -1,4 +1,4 @@
-# From Molecular Perturbations to Psychiatric Symptoms: Learning Mechanistic Pathways in a Physiological Graph
+# From Molecular Perturbations to Psychiatric Symptoms: Toward a Mechanistic Nosology Through Joint Modeling of Symptom Structure and Treatment Differentiation
 
 [![Decisions: how many open decisions wait on the owner, how many are owed by a session, and how many are open and closed](docs/generated/decisions_badge.svg)](docs/status.md#decisions)
 
