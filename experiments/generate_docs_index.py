@@ -376,6 +376,10 @@ def render_index(stamp: str, root: Path = REPOSITORY_ROOT) -> str:
                           f"- Mechanism cards of the run `{run}` ({label}), one per symptom: {links}."))
         lines += [line for _, _, line in sorted(items)]
     lines.append("")
+    headings = [line[3:] for line in lines if line.startswith("## ")]
+    contents = ["## Table of contents", ""] + [f"- [{heading}](#{anchor(heading)})" for heading in headings]
+    insertion = lines.index("## Read these first")
+    lines[insertion:insertion] = contents + [""]
     return "\n".join(lines)
 
 
