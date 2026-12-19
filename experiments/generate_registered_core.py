@@ -152,7 +152,7 @@ def render_page(rules: dict, known_decision_ids: set[str], known_items: set[str]
         "",
         stamp,
         "",
-        f"Every registered rule of this project, {len(rules)} of them, with the value in force, the reason the "
+        f"Every registered rule of this project, {len(rules)} of them, with its current value, the reason the "
         "configuration gives for it, the decisions and amendment items its text names and the code that holds it. "
         "This is the short way into the registration: it restates `configs/registered_rules.json` and resolves its "
         "references, and it adds nothing of its own, so where it is thin the configuration is thin. The references "
@@ -166,7 +166,7 @@ def render_page(rules: dict, known_decision_ids: set[str], known_items: set[str]
         "",
         "## The rules",
         "",
-        "| rule | value | decisions and items named | enforced at |",
+        "| rule | current value | decisions and items named | enforced at |",
         "|---|---|---|---|",
     ]
     for name, rule in rules.items():
@@ -204,7 +204,7 @@ def render_page(rules: dict, known_decision_ids: set[str], known_items: set[str]
             lines.append(f"- Origin: {origin['date'] or 'not stated in the rule'}, with no decision id, amendment "
                          "item or baseline passage named in the rule's text, so its origin has to be found by hand")
         if rule.get("superseded"):
-            lines.append("- Superseded values: " + ", ".join(f"`{value}`" for value in rule["superseded"]))
+            lines.append("- Earlier values (no longer used): " + ", ".join(f"`{value}`" for value in rule["superseded"]))
         lines.append("")
 
     lines += ["## What this page found", ""]
