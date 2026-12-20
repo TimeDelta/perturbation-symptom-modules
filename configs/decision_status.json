@@ -621,9 +621,9 @@
   },
   "9.124": {
    "class": "owner",
-   "reason": "registering the stratum, the interval rows, dementia in the crosswalk, Parkinson's fan-out",
-   "row_sha256": "c245e1f46066284adc2ed1569800374f0e577516f9a82e51706a9057125e063f",
-   "checked": "2026-12-17"
+   "reason": "the interval rows, dementia in the crosswalk, Parkinson's fan-out",
+   "row_sha256": "35ad81fc2d093c23cdc6aabc1f39b26891839aa27f741f06feb1eab9974b9905",
+   "checked": "2026-12-20"
   },
   "9.125": {
    "class": "owner",

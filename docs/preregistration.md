@@ -4404,6 +4404,35 @@ It changes no label, split, baseline, head, threshold or level: relief is still 
 about the training set, the loss or the tested family moves. It is outcome-blind: no relief has been scored against
 trial data, and no held-out set has been drawn, decision 1.1's draw waiting on the owner's go-ahead.
 
+**46. The indication-matching pairs are a registered descriptive stratum** (the owner, 20 December 2026, asked
+whether to register the indication-matching stratum: "Register it"; the stratum itself was ruled in decision 9.124 on
+17 December 2026, "Keep both, scored as their own stratum"). (This amendment takes item 46.)
+
+(1) **What is registered.** A drug-symptom pair whose label lists as an adverse event the condition the drug treats
+keeps both its `induces` and its `relieves` rows, and those pairs are scored apart as a stratum of their own,
+reported beside the rest and read descriptively, so the stratum spends no alpha. It is a reading and not a
+correction: no label is masked, dropped or relabelled for matching an indication. It replaces the masking rule
+decision 9.124 proposed, and it supersedes ruling (4) of decision 9.96 for indication-matching labels, which made
+removing such labels the only accepted bias correction.
+
+(2) **What fixes membership.** A pair is in the stratum when the evidence table holds, for the same perturbation and
+symptom construct, both a `relieves` row and an `induces` row, counting a relieves record on the construct's coarse
+family (Parkinson's disease covering parkinsonism and bradykinesia), after the misread indications of
+`configs/rejected_sider_indications.csv` are rejected. The rule reads the label-derived rows alone and no score, so
+membership cannot follow a result. On `data/releases/v0.5` (manifest commit 8027483, read 17 December 2026) it holds
+93 pairs over 59 perturbations and 14 symptoms; membership and its count are recomputed on the graph the confirmatory
+run uses and reported with the stratum.
+
+(3) **Why it is fixed here.** Item 25(c) fixes a secondary stratum before the draw "so it cannot be chosen after a
+result is seen", and the per-pair research stratum of item (g) was registered as a descriptive reading the same way.
+This stratum is fixed before the same draw, so that neither its membership nor the decision to report it can follow a
+score. Moving a pair into or out of the stratum after any held-out score has been read is reported as a departure.
+
+It changes no label, split, baseline, head, threshold or level: both rows stay in the label selection, and the
+training set, the loss and the tested family are untouched, the stratum being a reporting split in the scoring, which
+no scoring code separates yet. It is outcome-blind: no held-out set has been drawn, decision 1.1's draw waiting on
+the owner's go-ahead.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;
