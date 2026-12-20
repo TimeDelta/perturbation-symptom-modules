@@ -4433,6 +4433,60 @@ training set, the loss and the tested family are untouched, the stratum being a 
 no scoring code separates yet. It is outcome-blind: no held-out set has been drawn, decision 1.1's draw waiting on
 the owner's go-ahead.
 
+**47. The label-derived positives carry a measured false-report rate** (the owner, 20 December 2026, choosing
+correction 1 of the label-data plan: "Correction 1, the weighting", and its fallback: "Yes, per symptom"; amends
+amendment item d of 24 October 2026, which registered b = 0; decision 9.90 (c), "b for drug labels, measured or 0").
+(This amendment takes item 47.)
+
+(1) **What changes.** Item d registered the false-report rate of the labels' likelihood as b = 0, so a labelled
+positive cost -log(pi f): every label row was read as a real link that someone reported, and the leak, one number per
+symptom, was the only thing standing against a reported non-effect. b is now read per pair. A label-derived `induces`
+pair takes
+
+    b = 1 - P(excess),
+
+the median over the placebo-controlled comparisons that cover it, P(excess) being the comparison table's own posterior
+probability that the drug rate is above the placebo rate (`statistic_probability_of_excess` in a release's
+`clinical_trials/clinical_trial_comparisons.csv`). The rates are built by
+`experiments/build_label_false_report_rates.py` into `configs/label_false_report_rates.csv`, one row per covered pair,
+and read by `experiments/run_main_model.py --label-false-report-rates-file`, whose default is that file. A perturbation
+type the file does not reach, the genes among them, keeps `--false-report-rate`, 0 for a type not named, as before.
+
+(2) **The fallback, and why it is per symptom.** A pair no comparison covers takes its symptom's mean measured rate,
+pulled toward the mean over every measured rate, n / (n + 9) against it, with n that symptom's measured rows; a symptom
+with no measured row takes the overall mean. Both means are taken on the fit rows alone, as the labelling propensity's
+labelled shares are, so no held-out pair's trial data reaches the objective through the fallback. The 9 is the ratio of
+the within-symptom variance of the measured rates to the variance between symptom means, 8.996 by the method of moments
+on v0.5, rounded: a symptom with nine measured rows sits halfway between its own mean and the overall one, and a symptom
+resting on one or two rows does not carry that row's noise into the pairs that have none.
+
+(3) **What it comes to on v0.5** (manifest commit 8027483, measured 20 December 2026). Of the 3,160 label-derived
+`induces` pairs, 962 have a comparison that gives P(excess) and 2,198 do not; 347 of the 962 rest on a single
+comparison. The measured rates have mean 0.420 and median 0.409, with quartiles 0.239 and 0.600; one pair reaches 1 and
+three reach 0, so the rule needs no clipping. On the 557 covered pairs whose largest comparison has at least 200
+participants the mean is 0.384. By symptom the measured mean runs from 0.24 for akathisia to 0.57 for psychosis, with
+somnolence at 0.26 and fatigue at 0.36; after the shrinkage the fallbacks run from 0.28 to 0.52, and over the 2,198
+uncovered pairs the fallback averages 0.427 against 0.420 flat, the symptom accounting for about a tenth of the spread
+in b. On the indication-matching stratum of item 46 the measured mean is 0.577, so the weighting bites hardest there;
+it reaches 92 of that stratum's 93 pairs, the other one's `induces` row being a curated label rather than a
+label-derived one.
+
+(4) **Why this estimator.** The plan behind the ruling measured the excess fraction,
+(drug rate - placebo rate) / drug rate, and one minus it gives almost the same mean, 0.425, but degenerate per-row
+values: of the 855 pairs it covers, 155 sit at exactly 1, where the row costs nothing and carries no gradient, and 295
+at exactly 0. P(excess) carries the sample size already, so a pair resting on a small or weak trial sits near 0.5
+rather than at an extreme, which is the shrinkage item 3's power a gets from n_effective / (n_effective + 214.39). The
+two mappings correlate at 0.485 with a mean absolute difference of 0.306 on v0.5, so this is a choice and not a
+formality. b is an estimate of the probability that a label row reflects no drug effect; a small but real effect also
+lowers P(excess), so the rate over-discounts such a row, and the registration says so rather than claiming otherwise.
+
+(5) **What it does not change.** No label is dropped, masked or relabelled; the label selection, the splits, the
+baselines, the head, the thresholds and the tested family all stay as they are, and the rate enters the likelihood
+alone. An unlabelled pair's `-log(1 - b)` has no f in it, so b adds between 0.32 and 0.73 nats to such a pair's code
+length by symptom and leaves the optimum where it is; the reported description length therefore rises while the fit
+does not move. It is outcome-blind: no held-out set has been drawn, decision 1.1's draw waiting on the owner's
+go-ahead, and the rates are measured from trial arms that carry no held-out score.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;

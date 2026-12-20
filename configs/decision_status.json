@@ -453,9 +453,9 @@
   },
   "9.90": {
    "class": "owner",
-   "reason": "(b) to (h) on the positive-unlabelled likelihood",
-   "row_sha256": "ccce749f0ad03394723a3cb6df6ce9719e885bfeb071ab8f4668e8ea3b1ae0b7",
-   "checked": "2026-12-02"
+   "reason": "b ruled 20 Dec; (b) and (d) to (h) open",
+   "row_sha256": "af3439b8795051183d6e39e0da5468fbef15cac5ced7df10d8088a71b66973ee",
+   "checked": "2026-12-20"
   },
   "9.91": {
    "class": "owner",

@@ -383,3 +383,30 @@ def test_end_to_end_off_is_the_weighted_run_and_on_it_trains_counts_each_pair_on
     assert description["total_nats"] == pytest.approx(description["model_cost_nats"] + description["data_cost_nats"], abs=2e-3)
     assert description["summed_pair_weight"] == description["counted_pairs"] and description["data_cost_nats"] > 0
     assert len(on["results"]["configuration_fingerprint"]["file:propensity_popularity_reports"]) == 64
+
+
+def test_the_per_pair_false_report_rates_reach_the_fit(tmp_path):
+    """Amendment item 47: a pair the rate file names carries its own b, a pair it does not carries its symptom's
+    fallback, and the fit moves because of it. The owner ruled it on 20 December 2026 ("Correction 1, the weighting")."""
+    paths = toy_with_evidenced_negatives(tmp_path)
+    selection = pd.read_parquet(paths["selection"])
+    named = selection[selection.keep].iloc[::7]
+    rates_path = tmp_path / "false_report_rates.csv"
+    by_symptom = {symptom: rate for symptom, rate in zip(sorted(named.symptom.unique()), (0.2, 0.5, 0.8, 0.35, 0.65))}
+    pd.DataFrame({"perturbation_id": named.perturbation_id.values, "symptom": named.symptom.values,
+                  "rate": [by_symptom[symptom] for symptom in named.symptom.values],
+                  "comparisons": 2, "participants": 300}).to_csv(rates_path, index=False)
+
+    without = run_trainer(paths, tmp_path / "no_rates", "--label-likelihood", "positive_unlabelled", "--label-false-report-rates-file", "none")
+    with_rates = run_trainer(paths, tmp_path / "rates", "--label-likelihood", "positive_unlabelled",
+                             "--label-false-report-rates-file", str(rates_path))
+    record = with_rates["results"]["label_likelihood"]["false_report_rate"]
+    assert without["results"]["label_likelihood"]["false_report_rate"]["rule"] == "per type"
+    assert record["pairs_measured"] == with_rates["results"]["label_false_report_rates"]["pairs_matched"] > 0
+    assert record["pairs_on_a_symptom_fallback"] > record["pairs_measured"], "most pairs have no comparison of their own"
+    low, high = record["symptom_fallback_range"]
+    assert min(by_symptom.values()) <= low <= high <= max(by_symptom.values()), "a fallback lies inside the measured range"
+    assert 0 < record["measured_rows_on_the_fit_rows"] < record["pairs_measured"], \
+        "the fallback is taken on the fit rows alone, so the held-out pairs' own rates do not enter it"
+    assert not np.array_equal(without["predictions"], with_rates["predictions"]), "b changes what the fit learns"
+    assert len(with_rates["results"]["configuration_fingerprint"]["file:label_false_report_rates"]) == 64

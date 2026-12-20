@@ -57,8 +57,12 @@ pi_0(t) = w + (1 - w) max_s r(t, s) instead, one propensity per type (selected c
 which on v5 puts every gene symptom at 0.75 because of intellectual disability alone. Above the bound the choice is
 the owner's.
 
-The false-report rate b is 0 unless set per perturbation type (decision 9.90 gives the reasons). The power a of an
-evidenced negative is read from a per-pair matrix, ExperimentData.evidenced_negative_power, with a constant fallback.
+The false-report rate b is read per pair (amendment item 47, the owner's ruling of 20 December 2026 on correction 1
+of the label-data plan): a label-derived positive takes 1 - P(excess) from the placebo-controlled comparisons that
+cover it (configs/label_false_report_rates.csv), a pair no comparison covers takes its symptom's fallback, and a
+perturbation type the file does not reach keeps the rate of --false-report-rate, 0 for a type not named. The power a
+of an evidenced negative is read from a per-pair matrix, ExperimentData.evidenced_negative_power, with a constant
+fallback.
 """
 from __future__ import annotations
 
@@ -73,6 +77,7 @@ from mechanistic_pathway_learning.models.soft_constraint_losses import PROBABILI
 LABEL_LIKELIHOODS: tuple[str, ...] = ("weighted", "positive_unlabelled")
 DERIVED_PROPENSITY = "derived"  # --labelling-propensity: pi_0(t, s) = w + (1 - w) r(t, s) (module docstring)
 DERIVED_PROPENSITY_BY_TYPE = "derived_by_type"  # pi_0(t) = w + (1 - w) max_s r(t, s)
+FALSE_REPORT_SHRINKAGE_ROWS = 9.0  # b's symptom fallback: n / (n + 9) toward its own mean (amendment item 47)
 
 
 def log_one_minus_scaled(scale: Tensor, probability: Tensor, log_probability: Tensor | None = None,
@@ -274,6 +279,66 @@ def false_report_rates(perturbation_types: list[str], rates_by_type: dict[str, f
         if not 0.0 <= rate < 1.0:
             raise ValueError(f"the false-report rate of {kind} is {rate}; it lies in [0, 1)")
     return np.array([[float(rates_by_type.get(kind, 0.0))] for kind in perturbation_types], dtype=np.float32)
+
+
+def false_report_rate_matrix(measured: np.ndarray | None, perturbation_types: list[str], rates_by_type: dict[str, float],
+                             fit_rows: np.ndarray, num_symptoms: int,
+                             shrinkage_rows: float = FALSE_REPORT_SHRINKAGE_ROWS) -> tuple[np.ndarray, dict]:
+    """b per pair, [P, S] (amendment item 47): the pair's own measured rate where a placebo-controlled comparison gives
+    one (configs/label_false_report_rates.csv, NaN elsewhere), else its symptom's fallback for the perturbation types
+    that file covers, else the type's rate from --false-report-rate, else 0.
+
+    The symptom's fallback is that symptom's mean measured rate pulled toward the mean over every measured rate,
+    n / (n + 9) against it, n the symptom's measured rows; a symptom with no measured row takes the overall mean. The 9
+    is the ratio of the within-symptom variance of the measured rates to the variance between symptom means, 8.996 by
+    the method of moments on v0.5, rounded: a symptom with nine measured rows sits halfway between its own mean and the
+    overall one. Without it a symptom resting on one or two rows would carry that row's noise into 2,198 pairs, and the
+    symptom accounts for about a tenth of the spread in b (the within-symptom variance is 0.051 against 0.0056 between
+    symptoms).
+
+    Both means are taken on fit_rows alone, as the labelling propensity's labelled shares are, so a held-out pair's
+    trial data cannot reach the objective through the fallback. Its own measured rate is not held out: it is read from
+    the label, which the fit sees in any case, and the registration says so.
+
+    Returns the matrix and a record of how many pairs took each source and what the fallbacks came to."""
+    rate_of_row = false_report_rates(perturbation_types, rates_by_type)  # refuses a rate outside [0, 1)
+    matrix = np.broadcast_to(np.asarray(rate_of_row, dtype=float), (len(perturbation_types), num_symptoms)).copy()
+    record: dict = {"rule": "per type", "pairs_measured": 0, "pairs_on_a_symptom_fallback": 0, "shrinkage_rows": float(shrinkage_rows)}
+    if measured is None:
+        return matrix, record
+    measured = np.asarray(measured, dtype=float)
+    if measured.shape != matrix.shape:
+        raise ValueError(f"the measured false-report rates are {measured.shape}, not {matrix.shape}")
+    outside = np.isfinite(measured) & ((measured < 0.0) | (measured >= 1.0))
+    if outside.any():
+        raise ValueError(f"a false-report rate of {measured[outside][0]}; it lies in [0, 1)")
+    known = np.isfinite(measured)
+    if not known.any():
+        return matrix, record
+
+    fit_rows = np.asarray(fit_rows, dtype=int)
+    on_fit = np.zeros(matrix.shape, dtype=bool)
+    on_fit[fit_rows] = True
+    fitted = known & on_fit
+    overall = float(measured[fitted].mean()) if fitted.any() else float(measured[known].mean())
+    fallback = np.full(num_symptoms, overall)
+    for symptom in range(num_symptoms):
+        values = measured[fitted[:, symptom], symptom]
+        if len(values):
+            fallback[symptom] = (len(values) * float(values.mean()) + shrinkage_rows * overall) / (len(values) + shrinkage_rows)
+
+    covered_types = {kind for kind, row in zip(perturbation_types, known) if row.any()}
+    covered_rows = np.array([kind in covered_types for kind in perturbation_types], dtype=bool)
+    filled = covered_rows[:, None] & ~known
+    matrix[filled] = np.broadcast_to(fallback, matrix.shape)[filled]
+    matrix[known] = measured[known]
+    record.update({"rule": "measured per pair, else the symptom's fallback (amendment item 47)",
+                   "pairs_measured": int(known.sum()), "pairs_on_a_symptom_fallback": int(filled.sum()),
+                   "measured_rows_on_the_fit_rows": int(fitted.sum()),
+                   "overall_mean_on_the_fit_rows": round(overall, 4),
+                   "symptom_fallback_range": [round(float(fallback.min()), 4), round(float(fallback.max()), 4)],
+                   "perturbation_types_covered": sorted(covered_types)})
+    return matrix, record
 
 
 def constant_optimum(labelled_positive: np.ndarray, evidenced_negative: np.ndarray, pair_weight: np.ndarray, propensity: np.ndarray,

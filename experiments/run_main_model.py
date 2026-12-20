@@ -183,6 +183,7 @@ from mechanistic_pathway_learning.models.positive_unlabelled_likelihood import (
     assessment_power_matrix,
     constant_optimum,
     derived_propensity,
+    false_report_rate_matrix,
     false_report_rates,
     labelled_shares_by_type,
     group_weights,
@@ -722,6 +723,9 @@ def configuration_fingerprint(arguments, data, label_mask) -> dict:
             fingerprint[f"file:soft_prior_reports:{Path(path).name}"] = file_sha256(path) if Path(path).is_file() else None
     if positive_unlabelled and getattr(arguments, "propensity_popularity_reports", None):
         fingerprint["file:propensity_popularity_reports"] = file_sha256(arguments.propensity_popularity_reports)
+    if positive_unlabelled and getattr(arguments, "label_false_report_rates_file", None):  # amendment item 47
+        rates_file = arguments.label_false_report_rates_file
+        fingerprint["file:label_false_report_rates"] = file_sha256(rates_file) if Path(rates_file).is_file() else None
     if edge_priors_on:
         fingerprint["file:edge_prior_tiers"] = file_sha256(arguments.edge_prior_tiers)
         evidence_path = Path(arguments.graph_dir) / EDGE_EVIDENCE_FILE
@@ -1128,6 +1132,8 @@ def initialise_leaks_from_base_rates(head, data, fit_indices: np.ndarray, label_
 
 REGISTERED_PLACEBO_NEGATIVE_WEIGHTS = Path("configs/placebo_negative_weights.csv")
 PLACEBO_WEIGHT_FILE_COLUMNS = ("perturbation_id", "symptom", "weight")
+REGISTERED_LABEL_FALSE_REPORT_RATES = Path("configs/label_false_report_rates.csv")  # amendment item 47
+LABEL_FALSE_REPORT_RATE_FILE_COLUMNS = ("perturbation_id", "symptom", "rate")
 
 
 def placebo_negative_weight_matrix(path, perturbation_ids: list[str], symptoms: list[str]) -> tuple[np.ndarray, dict]:
@@ -1173,6 +1179,47 @@ def placebo_weight_pairs_in_force(matrix: np.ndarray, outcomes: np.ndarray, evid
     if evidenced_negative is None:
         return 0
     return int((np.isfinite(matrix) & (np.asarray(outcomes) <= 0) & np.asarray(evidenced_negative, dtype=bool)).sum())
+
+
+def label_false_report_rate_matrix(path, perturbation_ids: list[str], symptoms: list[str],
+                                   refuse_when_no_pair_matches: bool = True) -> tuple[np.ndarray | None, dict]:
+    """The per-pair false-report rates of amendment item 47, as a [perturbation, symptom] array of NaN except where the
+    file names the pair, with a record of what matched.
+
+    The file (configs/label_false_report_rates.csv, written by experiments/build_label_false_report_rates.py) holds one
+    row per label-derived positive that a placebo-controlled comparison covers: rate 1 - P(excess), the median over the
+    pair's comparisons. A pair it does not name keeps NaN and takes its symptom's fallback in the likelihood. As with
+    the placebo weights, a row naming a perturbation or a symptom this evidence table does not hold is counted rather
+    than applied, so a file gone stale against a rebuild is visible in the run record; a file matching no pair at all is
+    refused, since that is the wrong file rather than a stale one. The registered default is read against toy tables and
+    rebuilt ones too, where no pair of it can match, so main reads it with refuse_when_no_pair_matches False and takes
+    None for "not read"; a file named on the command line is refused."""
+    table = pd.read_csv(path)
+    missing_columns = [column for column in LABEL_FALSE_REPORT_RATE_FILE_COLUMNS if column not in table.columns]
+    if missing_columns:
+        raise ValueError(f"{path} has no column {missing_columns[0]}; it is not a label false-report rate file")
+    outside = table[(table.rate < 0) | (table.rate >= 1)]
+    if len(outside):
+        raise ValueError(f"{path} gives {outside.iloc[0].perturbation_id} / {outside.iloc[0].symptom} a rate of "
+                         f"{outside.iloc[0].rate}; a false-report rate lies in [0, 1)")
+    row_of_perturbation = {perturbation_id: row for row, perturbation_id in enumerate(perturbation_ids)}
+    column_of_symptom = {symptom: column for column, symptom in enumerate(symptoms)}
+    matrix = np.full((len(perturbation_ids), len(symptoms)), np.nan)
+    matched, unmatched = 0, []
+    for entry in table.itertuples():
+        row, column = row_of_perturbation.get(entry.perturbation_id), column_of_symptom.get(entry.symptom)
+        if row is None or column is None:
+            unmatched.append(f"{entry.perturbation_id}/{entry.symptom}")
+            continue
+        matrix[row, column] = float(entry.rate)
+        matched += 1
+    if matched == 0 and refuse_when_no_pair_matches:
+        raise ValueError(f"{path} names {len(table)} pairs and none is in this evidence table; it is the wrong file")
+    if matched == 0:
+        return None, {"file": str(path), "sha256": file_sha256(path), "pairs_in_file": int(len(table)), "pairs_matched": 0,
+                      "pairs_not_in_this_evidence_table_count": len(unmatched)}
+    return matrix, {"file": str(path), "sha256": file_sha256(path), "pairs_in_file": int(len(table)), "pairs_matched": matched,
+                    "pairs_not_in_this_evidence_table": unmatched[:20], "pairs_not_in_this_evidence_table_count": len(unmatched)}
 
 
 def genes_with_several_alleles(perturbation_ids) -> set[str]:
@@ -1355,12 +1402,17 @@ def labelling_propensity(data, label_mask, arguments, log_popularity: np.ndarray
     return LabellingPropensity(anchor, log_popularity, float(np.median(np.asarray(log_popularity)[fit_rows]))), record
 
 
-def label_likelihood_labels(data, label_mask, arguments, fit_rows: np.ndarray, placebo_weights: np.ndarray | None = None
+def label_likelihood_labels(data, label_mask, arguments, fit_rows: np.ndarray, placebo_weights: np.ndarray | None = None,
+                            measured_false_report_rates: np.ndarray | None = None
                             ) -> tuple[PositiveUnlabelledLabels | None, np.ndarray | None, dict | None]:
     """What --label-likelihood positive_unlabelled reads (decision 9.90): the labelled positives, the evidenced
-    negatives with the power of each one's assessment, each row's false-report rate and a fresh propensity for a fit on
+    negatives with the power of each one's assessment, each pair's false-report rate and a fresh propensity for a fit on
     fit_rows; with the log popularity the refit's propensity is centred on, and the run record's summary. None three
     times under the weighted loss.
+
+    The false-report rate b is per pair under amendment item 47: the pair's measured 1 - P(excess) where the rate file
+    covers it, else its symptom's fallback over the fit rows, else --false-report-rate for the row's perturbation type
+    (0 for a type not named), which is what every run before 20 December 2026 used for every pair.
 
     The power of an evidenced negative is ExperimentData.evidenced_negative_power where a source states it, else the
     pair's n_effective / (n_effective + 214.39) from the placebo weight file (placebo_weights, amendment item 3), else
@@ -1376,6 +1428,8 @@ def label_likelihood_labels(data, label_mask, arguments, fit_rows: np.ndarray, p
     power, power_sources = assessment_power_matrix(evidenced, getattr(data, "evidenced_negative_power", None), placebo_weights,
                                                    arguments.placebo_negative_weight)
     rates = parse_false_report_rates(getattr(arguments, "false_report_rate", []))
+    false_report_rate, false_report_record = false_report_rate_matrix(measured_false_report_rates, list(data.perturbation_types), rates,
+                                                                     fit_rows, len(data.symptoms))
     log_popularity, popularity_record = None, None
     if getattr(arguments, "propensity_popularity_reports", None) is not None:
         reports = pd.read_parquet(arguments.propensity_popularity_reports)
@@ -1387,12 +1441,13 @@ def label_likelihood_labels(data, label_mask, arguments, fit_rows: np.ndarray, p
     labels = PositiveUnlabelledLabels(labelled_positive=torch.as_tensor(positive, dtype=torch.float32),
                                       evidenced_negative=torch.as_tensor(evidenced, dtype=torch.float32),
                                       assessment_power=torch.as_tensor(power, dtype=torch.float32),
-                                      false_report_rate=torch.as_tensor(false_report_rates(list(data.perturbation_types), rates)),
+                                      false_report_rate=torch.as_tensor(false_report_rate, dtype=torch.float32),
                                       propensity=propensity)
     weighted = loss_pair_weights(data, label_mask, argparse.Namespace(**{**vars(arguments), "label_likelihood": "weighted"}), fit_rows)
     counted = loss_pair_weights(data, label_mask, arguments, fit_rows)
     on_negatives = power[evidenced]
-    summary = {"likelihood": POSITIVE_UNLABELLED, "false_report_rate_by_type": rates, "propensity_anchor": anchor_record,
+    summary = {"likelihood": POSITIVE_UNLABELLED, "false_report_rate_by_type": rates, "false_report_rate": false_report_record,
+               "propensity_anchor": anchor_record,
                "evidenced_negative_power": {**power_sources, "mean": float(on_negatives.mean()) if len(on_negatives) else None,
                                             "range": [float(on_negatives.min()), float(on_negatives.max())] if len(on_negatives) else None},
                "popularity": popularity_record,
@@ -2167,6 +2222,10 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--placebo-negative-weights-file", type=path_or_none, default=REGISTERED_PLACEBO_NEGATIVE_WEIGHTS,
                         help="per-pair weights for those negatives (amendment item 3): n_effective / (n_effective + 214) where the drug's label states both arm "
                              "sizes, the default above where it does not. 'none' falls back to --placebo-negative-weight for every pair")
+    parser.add_argument("--label-false-report-rates-file", type=path_or_none, default=REGISTERED_LABEL_FALSE_REPORT_RATES,
+                        help="per-pair false-report rates b of the label-derived positives (amendment item 47): 1 - P(excess) from the placebo-controlled "
+                             "comparisons that cover the pair, its symptom's fallback where none does. Read only under --label-likelihood "
+                             "positive_unlabelled, which is the only loss b enters; 'none' puts every pair back on --false-report-rate")
     parser.add_argument("--label-likelihood", choices=LABEL_LIKELIHOODS, default="positive_unlabelled",
                         help="weighted: the evidence-weighted cross-entropy above, a positive at its evidence weight, an unlabelled pair at --negative-weight and an "
                              "evidenced negative at its placebo weight (every run before 22 October 2026, and the arms with soft priors or frequency targets). "
@@ -2432,6 +2491,20 @@ def main() -> None:
             raise ValueError("--normalise-drug-input rescales seed magnitudes, and a drug seeded on its entry node has one seed of magnitude 1; "
                              "its targets' shares are the mechanism edges' weights. Use --drug-entry targets with it")
         print(f"drug entry: {int(np.asarray(data.entry_node_mask).sum())} drug nodes in the graph, each drug perturbation seeded on its own")
+    label_false_report_rates_summary = None
+    if (getattr(arguments, "label_false_report_rates_file", None) is not None
+            and getattr(arguments, "label_likelihood", "weighted") == POSITIVE_UNLABELLED):
+        data.label_false_report_rate_matrix, label_false_report_rates_summary = label_false_report_rate_matrix(
+            arguments.label_false_report_rates_file, list(data.perturbation_ids), list(data.symptoms),
+            refuse_when_no_pair_matches=arguments.label_false_report_rates_file != REGISTERED_LABEL_FALSE_REPORT_RATES)
+        if data.label_false_report_rate_matrix is None:
+            print(f"--label-false-report-rates-file {arguments.label_false_report_rates_file} is not read: none of its "
+                  f"{label_false_report_rates_summary['pairs_in_file']} pairs is in this evidence table, so b falls back to "
+                  "--false-report-rate for every pair (amendment item 47)")
+        else:
+            print(f"label false-report rates: {label_false_report_rates_summary['pairs_matched']} of "
+                  f"{label_false_report_rates_summary['pairs_in_file']} pairs of {arguments.label_false_report_rates_file} are in this evidence "
+                  "table (amendment item 47)")
     placebo_negative_weights_summary = None
     if getattr(arguments, "placebo_negative_weights_file", None) is not None:
         if data.evidenced_negative is None:
@@ -2488,6 +2561,7 @@ def main() -> None:
                  f"{', '.join(edge_priors_summary['negative_evidence']['sources'])} (decision 9.91)"))
     permutation_source_rows_sha256 = None
     placebo_weights_of_the_rows = getattr(data, "placebo_negative_weight_matrix", None)  # what the likelihood reads as a power (decision 9.90)
+    false_report_rates_of_the_rows = getattr(data, "label_false_report_rate_matrix", None)  # b per pair (amendment item 47)
     if arguments.permute_labels:  # rows move whole, so a pair keeps its weight, frequency and label-mask entry
         source_row = degree_stratified_row_permutation(data.perturbation_degrees_for_strata, random_seed=arguments.seed, partition=in_lockbox)
         permutation_source_rows_sha256 = array_sha256(source_row)  # experiments/score_confirmatory.py checks it against its own draw
@@ -2504,6 +2578,8 @@ def main() -> None:
             data.evidenced_negative_power = data.evidenced_negative_power[source_row]
         if placebo_weights_of_the_rows is not None:  # the likelihood's copy moves with its rows; the weighted loss reads the matrix as it always has
             placebo_weights_of_the_rows = placebo_weights_of_the_rows[source_row]
+        if false_report_rates_of_the_rows is not None:  # b belongs to the label row, so it moves with it
+            false_report_rates_of_the_rows = false_report_rates_of_the_rows[source_row]
         for name in EVIDENCED_NEGATIVE_ARRAYS:  # decision 9.92: each source's per-pair strength moves with its row
             if getattr(data, name, None) is not None:
                 setattr(data, name, getattr(data, name)[source_row])
@@ -2577,7 +2653,8 @@ def main() -> None:
         split_name += "_rewired"
     # decision 9.90: the labels of the positive-unlabelled likelihood and a propensity for a fit on the training rows
     label_likelihood, log_popularity, label_likelihood_summary = label_likelihood_labels(data, label_mask, arguments, train_indices,
-                                                                                         placebo_weights_of_the_rows)
+                                                                                         placebo_weights_of_the_rows,
+                                                                                         false_report_rates_of_the_rows)
     if label_likelihood is not None:
         label_likelihood.propensity.to(device)
         print(f"label likelihood: positive-unlabelled, every pair counted once; {json.dumps(label_likelihood_summary['groups_on_the_fit_rows'])}; "
@@ -3066,6 +3143,7 @@ def main() -> None:
         "cell_class_weights_sha256": file_sha256(getattr(arguments, "cell_class_weights", None)),
         "label_selection": data.label_selection_summary, "label_selection_sha256": file_sha256(getattr(arguments, "label_selection", None)),
         "placebo_negative_weights": placebo_negative_weights_summary,
+        "label_false_report_rates": label_false_report_rates_summary,
         "combined_perturbations": combined_perturbations_summary,
         "clamped_probabilities": clamped_probabilities,
         # the linear-response encoder: its last call's map evaluations and settle flag, and its root-finder calls

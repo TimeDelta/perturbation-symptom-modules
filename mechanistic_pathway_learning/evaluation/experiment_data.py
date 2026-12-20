@@ -92,6 +92,11 @@ class ExperimentData:
     # --label-likelihood positive_unlabelled the trainer therefore gives every evidenced negative the placebo weight
     # file's value where the file has one, else --placebo-negative-weight (run_main_model.label_likelihood_labels).
     evidenced_negative_power: np.ndarray | None = None
+    # [num_perturbations, num_symptoms] the false-report rate b of each label-derived positive, 1 - P(excess) from the
+    # placebo-controlled comparisons that cover the pair (amendment item 47; configs/label_false_report_rates.csv), NaN
+    # where no comparison covers it, which the likelihood fills with the pair's symptom fallback. No loader writes it:
+    # run_main_model.py reads the file, as it does the placebo negative weights.
+    label_false_report_rate_matrix: np.ndarray | None = None
     label_mask: np.ndarray | None = None  # [num_perturbations, num_symptoms] True where a pair is labelled; False for a positive pair a label selection set aside (neither positive nor negative); None when no selection was given
     masked_for_soft_evidence: np.ndarray | None = None  # [num_perturbations, num_symptoms] True where label_mask is False only because the pair's evidence is below the label grade (a selection's masks_a_negative rows); a soft prior may apply there (evidence/soft_priors.py)
     label_selection_summary: dict | None = None
@@ -236,6 +241,7 @@ EVIDENCED_NEGATIVE_ARRAYS = ("evidenced_negative_source", "phenopacket_individua
 PER_PERTURBATION_ARRAYS = ("outcomes", "weights", "in_metabolic_layer", "frequencies", "evidence_dates",
                            "evidence_date_is_publication", "label_mask", "evidenced_negative",
                            "placebo_negative_weight_matrix", "masked_for_soft_evidence", "evidenced_negative_power",
+                           "label_false_report_rate_matrix",
                            *EVIDENCED_NEGATIVE_ARRAYS)
 
 
