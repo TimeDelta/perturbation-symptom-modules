@@ -4623,9 +4623,9 @@ proposed for release.
 (5) **Timing, and what stands until then.** The owner ruled that the tables ride the next release rather than a point
 release of their own, and that rebuild is already owed twice over: for item 49's frequency bounds and for item 48's
 recount of the 61 never-above-placebo negatives. Until it is cut, no release carries the directory, the guard above
-skips, and test 3 is reproducible only from the three hashes. The files are held by the owner's
-Perturbation-symptom-modules session, whose working tree holds `data/processed`, so that session cuts the release;
-this session has no `data/processed` at all and cannot reach ClinicalTrials.gov.
+skips, and test 3 is reproducible only from the three hashes. The files are held in the owner's
+Perturbation-symptom-modules working tree, which is where `data/processed` exists, so the release is cut from that
+tree; `data/processed` is gitignored, so none of it reaches the repository until a release carries it.
 
 
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
