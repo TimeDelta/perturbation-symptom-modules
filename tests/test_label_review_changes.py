@@ -322,9 +322,13 @@ def test_the_loader_marks_the_relabelled_pairs_as_evidenced_negatives(tmp_path: 
 
 def test_a_qualitative_band_does_not_enter_an_arm_of_the_placebo_comparison() -> None:
     """Decision 9.124: entacapone's parkinsonism entry gave the drug arm 13.9 percent and "common" (0.01 to 1.0, midpoint
-    0.505) against 14.8 percent on placebo; averaged, the drug arm read 32 percent and the pair as above placebo."""
+    0.505) against 14.8 percent on placebo; averaged, the drug arm read 32 percent and the pair as above placebo.
+
+    Since amendment item 48 (the owner, 21 December 2026) a numeric interval is left out of an arm as well, so the
+    row's own bounds decide: "<1%" is 0 to 0.01 and states no measured frequency, while "13.9%" is 0.139 to 0.139.
+    """
     from mechanistic_pathway_learning.evidence.load_drug_label_events import SiderFrequencyRow
-    from mechanistic_pathway_learning.evidence.placebo_arm_comparison import states_a_number
+    from mechanistic_pathway_learning.evidence.placebo_arm_comparison import states_a_number, states_a_point_estimate
 
     def row(placebo: str, text: str, lower: float, upper: float, ordinal: int) -> SiderFrequencyRow:
         return SiderFrequencyRow("CID100000001", "C1", placebo, text, lower, upper, "C2", "Parkinsonism", ordinal)
@@ -333,5 +337,15 @@ def test_a_qualitative_band_does_not_enter_an_arm_of_the_placebo_comparison() ->
     comparison = compare_drug_arm_with_placebo_arm(rows, {"parkinsonism": "parkinsonism"})[("CID100000001", "parkinsonism")]
     assert comparison.never_above_placebo
     assert not states_a_number(row("", "postmarketing", 0.0, 0.001, 1)) and states_a_number(row("", "<1%", 0.0, 0.01, 1))
+    assert states_a_point_estimate(row("", "13.9%", 0.139, 0.139, 1)), "one measured frequency enters an arm"
+    for text, lower, upper in (("<1%", 0.0, 0.01), ("1-10%", 0.01, 0.1), ("24-65%", 0.24, 0.65), ("common", 0.01, 1.0)):
+        assert not states_a_point_estimate(row("", text, lower, upper, 1)), f"{text} states a range, not a frequency"
     only_bands = {("CID100000001", "parkinsonism"): [row("", "common", 0.01, 1.0, 1), row("placebo", "14.8%", 0.148, 0.148, 1)]}
     assert compare_drug_arm_with_placebo_arm(only_bands, {"parkinsonism": "parkinsonism"}) == {}  # no numeric drug arm, not judged
+    # amendment item 48: an interval no longer carries an arm either, so this entry is not judged
+    only_intervals = {("CID100000001", "parkinsonism"): [row("", "1-10%", 0.01, 0.1, 1), row("placebo", "14.8%", 0.148, 0.148, 1)]}
+    assert compare_drug_arm_with_placebo_arm(only_intervals, {"parkinsonism": "parkinsonism"}) == {}
+    # and an interval beside a point estimate no longer pulls the arm's mean toward the middle of its range
+    with_interval = {("CID100000001", "parkinsonism"): [row("", "13.9%", 0.139, 0.139, 1), row("", "24-65%", 0.24, 0.65, 2),
+                                                        row("placebo", "14.8%", 0.148, 0.148, 1)]}
+    assert compare_drug_arm_with_placebo_arm(with_interval, {"parkinsonism": "parkinsonism"})[("CID100000001", "parkinsonism")].never_above_placebo

@@ -621,9 +621,9 @@
   },
   "9.124": {
    "class": "owner",
-   "reason": "the interval rows, dementia in the crosswalk, Parkinson's fan-out",
-   "row_sha256": "35ad81fc2d093c23cdc6aabc1f39b26891839aa27f741f06feb1eab9974b9905",
-   "checked": "2026-12-20"
+   "reason": "the frequency column, dementia in the crosswalk, Parkinson's fan-out",
+   "row_sha256": "9d9a8a23a64d442e1d3091433caab42d1985f07a603619cb4eaba56e4bb4dc01",
+   "checked": "2026-12-21"
   },
   "9.125": {
    "class": "owner",

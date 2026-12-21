@@ -4487,6 +4487,42 @@ length by symptom and leaves the optimum where it is; the reported description l
 does not move. It is outcome-blind: no held-out set has been drawn, decision 1.1's draw waiting on the owner's
 go-ahead, and the rates are measured from trial arms that carry no held-out score.
 
+**48. Only a measured frequency enters an arm of the never-above-placebo comparison** (the owner, 21 December 2026,
+choosing correction 4 of the label-data plan, the frequency band midpoints, and ruling the amendment the same day:
+"Yes, write and build"; amends item 1(d) of 12 October 2026 and the ruling of decision 9.124 of 8 November 2026, which
+took the qualitative bands out and left the numeric intervals in). (This amendment takes item 48.)
+
+(1) **What changes.** Item 1(d) makes a kept drug pair a labelled negative when its frequency never exceeds its
+placebo arm. Decision 9.124's ruling of 8 November 2026 let a row into an arm when its frequency text holds a digit, so
+a qualitative band ("common", 0.01 to 1.0) was kept out but a numeric interval was not: `<1%`, stored as 0 to 0.01,
+entered at 0.005 and `1-10%` at 0.055. Those midpoints are the middle of a range the label never measured. A row now
+enters an arm only where it states one measured frequency, which in SIDER's own fields means its lower and upper
+bounds are the same number (`states_a_point_estimate` in
+`mechanistic_pathway_learning/evidence/placebo_arm_comparison.py`). An interval is left out of both arms exactly as a
+band is. Nothing else about the comparison changes: the entry key, the mean over an arm's rows and the test that no
+entry puts the drug arm above placebo all stay as they are.
+
+(2) **Why.** An interval's midpoint is not a frequency, for the same reason a band's is not: the label states a range,
+and the middle of it is the comparison's invention. Decision 9.124's row recorded this when the band fix was made, in
+its own words that the fix "does not cover every interval", naming SIDER's `<1%` (1,874 rows), `1-10%` (118) and
+`24-65%`, and the owner left "the interval rows" on that row's open list until now.
+
+(3) **What it moves, and what is not measured yet.** This changes which pairs item 1(d) makes negatives, so the
+amendment comes before the recount and not after it. Decision 9.124's row holds the only measurement, taken on
+8 November 2026 on SIDER 4.1 and the fine crosswalk: the band fix changed the never-above-placebo set by 49 pairs (23
+newly never above, 26 no longer, 166 in all against 169) and comparing exact values only would change 6 more, so the
+expected effect is about six pairs. It could not be recomputed when this item was written: SIDER's `meddra_freq.tsv.gz`
+is in neither the repository nor the v0.5 release, so the recount, and any change to the 61 pairs of
+`configs/placebo_negative_weights.csv`, runs at the next rebuild of the evidence table, which reads SIDER. Until then
+the registered 61 stand, and the item says so rather than claim a count it cannot take.
+
+(4) **What it does not change.** The evidence table's `label_frequency` column still carries range midpoints, and the
+`--frequency-target` arms still read them: on v0.5, 5,623 of the 7,469 `induces` rows with a numeric frequency sit at
+eight values, of which 4,925 are gene rows carrying HPO frequency classes, which are bands by design, and 656 are
+drug-label rows. That column is left for its own ruling, and decision 9.124's open list keeps it. No label is dropped
+or masked here, no split, baseline, head or threshold moves, and the likelihood is untouched. It is outcome-blind: no
+held-out set has been drawn, decision 1.1's draw waiting on the owner's go-ahead.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;

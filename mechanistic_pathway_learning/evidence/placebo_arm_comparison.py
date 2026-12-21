@@ -21,11 +21,13 @@ owner's to decide, so the key is unchanged. A (drug, symptom) pair is "never abo
 (label concept, preferred term) entries gives both arms and in none of them the drug arm's mean frequency is above
 the placebo arm's. A pair with no placebo arm anywhere is not judged.
 
-Only rows that state a number enter an arm (decision 9.124, the owner, 8 November 2026: "Non-numeric bands exclusion
-accepted"). SIDER gives a qualitative band a range ("common" 0.01 to 1.0, "rare" 0 to 0.001), and its midpoint is not a
+Only rows that state one measured frequency enter an arm (decision 9.124, the owner, 8 November 2026:
+"Non-numeric bands exclusion accepted", and 21 December 2026 on the intervals, choosing correction 4 of the label-data
+plan). SIDER gives a qualitative band a range ("common" 0.01 to 1.0, "rare" 0 to 0.001), and its midpoint is not a
 frequency: "common" entered an arm as 0.505, so entacapone's parkinsonism arm, 13.9 percent beside a "common" row,
-averaged 32 percent against placebo's 14.8 and was read as above placebo. Numeric rows that are themselves intervals
-("<1%", stored as 0 to 0.01; "1-10%") still enter at their midpoints.
+averaged 32 percent against placebo's 14.8 and was read as above placebo. A numeric interval ("<1%", stored as 0 to
+0.01; "1-10%") is a range the label never measured either, and since amendment item 48 it is left out of both arms as
+a band is; before that it entered at its midpoint.
 """
 from __future__ import annotations
 
@@ -41,6 +43,18 @@ def states_a_number(frequency_row: SiderFrequencyRow) -> bool:
     """True when the row's frequency text holds a digit ("13.9%", "<1%", "1-10%"); False for a qualitative band
     ("common", "rare", "postmarketing"), whose range is a category and not a measured frequency."""
     return re.search(r"\d", frequency_row.frequency_text) is not None
+
+
+def states_a_point_estimate(frequency_row: SiderFrequencyRow) -> bool:
+    """True when the row states one measured frequency, which is what an arm's mean is made of (amendment item 48).
+
+    A point estimate is a row that holds a digit and whose two bounds, SIDER's own columns, are the same number
+    ("13.9%" is 0.139 to 0.139). It is False for a qualitative band, which states no number at all, and for a numeric
+    interval ("<1%", stored as 0 to 0.01; "1-10%"), whose midpoint is the middle of a range the label never measured.
+    Before 21 December 2026 the comparison used states_a_number, which let an interval in at its midpoint; the owner
+    ruled that out on that day, choosing correction 4 of the label-data plan.
+    """
+    return states_a_number(frequency_row) and frequency_row.frequency_lower == frequency_row.frequency_upper
 
 
 @dataclass(frozen=True)
@@ -65,8 +79,9 @@ def compare_drug_arm_with_placebo_arm(
     frequency_rows_by_pair is load_sider_frequency_rows' result, keyed by (STITCH flat id, preferred term lowercase);
     preferred_term_to_symptom is read_preferred_term_to_target_symptom's. An entry is (STITCH flat id, label concept,
     preferred term), as the module docstring says, and pools the compound's stereo ids. An arm's frequency in an entry
-    is the mean of the range midpoints of its rows that state a number (states_a_number); an entry whose rows in one
-    arm are all qualitative has no frequency in that arm and is not compared.
+    is the mean of its rows that state one measured frequency (states_a_point_estimate, amendment item 48); an entry
+    whose rows in one arm are all qualitative bands or numeric intervals has no frequency in that arm and is not
+    compared.
     """
     arm_midpoints: dict[tuple[str, str, str, str], tuple[list[float], list[float]]] = defaultdict(lambda: ([], []))
     for (stitch_flat_id, preferred_term), frequency_rows in frequency_rows_by_pair.items():
@@ -74,7 +89,7 @@ def compare_drug_arm_with_placebo_arm(
         if target_symptom is None:
             continue
         for frequency_row in frequency_rows:
-            if not states_a_number(frequency_row):
+            if not states_a_point_estimate(frequency_row):
                 continue
             drug_arm, placebo_arm = arm_midpoints[(stitch_flat_id, target_symptom, frequency_row.label_cui, preferred_term)]
             (placebo_arm if frequency_row.is_placebo else drug_arm).append(frequency_row.midpoint)
