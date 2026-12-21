@@ -22,7 +22,7 @@ The design's learned weighting (section 4.3) is tested in evidence_reliability_m
 
 ## 1. The report table: data/processed/<evidence-dir>/evidence_reports.parquet
 
-One row per report. A report is one phenotype.hpoa row behind one (gene, target symptom) or one SIDER frequency statement, label mention or indication behind one (drug, target symptom). Column names are final. The set as specified here was extended three times on 3 October 2026, after the first implementation (the three rows at the end of the table, commits 6bb4f13 and 1185958); `REPORT_COLUMNS` in evidence_reports.py is the 35-column set as built, and external report tables (OnSIDES, literature) carry those columns first.
+One row per report. A report is one phenotype.hpoa row behind one (gene, target symptom) or one SIDER frequency statement, label mention or indication behind one (drug, target symptom). Column names are final. The set as specified here was extended three times on 3 October 2026, after the first implementation (the three rows at the end of the table, commits 6bb4f13 and 1185958), and twice more on 21 December 2026 (the two frequency bounds of amendment item 49, at the end of the table again); `REPORT_COLUMNS` in evidence_reports.py is the 37-column set as built, and external report tables (OnSIDES, literature) carry those columns first.
 
 | column | type | HPO-OMIM and HPO-Orphanet reports | SIDER-label and SIDER-indication reports |
 |---|---|---|---|
@@ -59,6 +59,8 @@ One row per report. A report is one phenotype.hpoa row behind one (gene, target 
 | association_type (added 3 October 2026, commit 6bb4f13) | str | the gene-disease association type behind the report: MENDELIAN or POLYGENIC from genes_to_disease.txt, an Orphadata product 6 type for an Orphanet entry, "unknown" when neither file types it | "" |
 | rubric_causal_association (added 3 October 2026, commit 6bb4f13) | float | 1.0 when the association is disease-causing (MENDELIAN or an Orphanet disease-causing type), else 0.0; a pair with typed associations none of which is causal is grade C (assign_evidence_grades.py) | 0.0 |
 | evidence_date_source (added 3 October 2026, commit 1185958) | str | "publication" when evidence_date is a cited PubMed publication date, "biocuration" when it is the HPO curation date, "" when undated (hpoa_row_availability_date_and_source) | "" ("release" is the value for a date that is a data release date, written by the later external report tables such as the trial-arm, FAERS, IMPC, MGI and SFARI sources; the OnSIDES table leaves it empty) |
+| frequency_lower (added 21 December 2026, amendment item 49) | float or null | the lower bound of the HPO frequency column: the qualifier's band (Obligate 1.0 to 1.0, Very frequent 0.80 to 0.99, Frequent 0.30 to 0.79, Occasional 0.05 to 0.29, Very rare 0.01 to 0.04, Excluded 0.0 to 0.0) or, for a patient fraction or a percentage, the value itself; null when no frequency is reported | frequency_lower of the treatment row; null for label_text |
+| frequency_upper (added 21 December 2026, amendment item 49) | float or null | the upper bound of the same band or value, so the two are equal exactly when the annotation states one measured frequency | frequency_upper of the treatment row; null for label_text |
 
 Rows whose perturbation has no graph node go to unmapped_records.parquet as today and produce no report.
 

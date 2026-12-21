@@ -114,6 +114,8 @@ def curated_label_reports(rows: list[dict], perturbation_nodes_by_id: dict[str, 
             rubric_evidence_code_pcs=0.0, rubric_evidence_code_tas=0.0, rubric_evidence_code_iea=0.0,
             rubric_placebo_controlled=1.0 if placebo_controlled else 0.0, rubric_curated_synopsis=0.0,
             perturbation_nodes=perturbation_nodes,
+            # the curator enters one number for the drug arm, so the bounds are equal: a measured frequency (amendment item 49)
+            frequency_lower=frequency, frequency_upper=frequency,
         )
         report.limitations = "; ".join(filter(None, [
             limitations_text(report),

@@ -4517,11 +4517,64 @@ is in neither the repository nor the v0.5 release, so the recount, and any chang
 the registered 61 stand, and the item says so rather than claim a count it cannot take.
 
 (4) **What it does not change.** The evidence table's `label_frequency` column still carries range midpoints, and the
-`--frequency-target` arms still read them: on v0.5, 5,623 of the 7,469 `induces` rows with a numeric frequency sit at
-eight values, of which 4,925 are gene rows carrying HPO frequency classes, which are bands by design, and 656 are
-drug-label rows. That column is left for its own ruling, and decision 9.124's open list keeps it. No label is dropped
+`--frequency-target` arms still read them: on v0.5, 5,581 of the 7,469 `induces` rows with a numeric frequency sit at
+the eight band midpoints, of which 4,925 are gene rows carrying HPO frequency classes, which are bands by design, and
+656 are drug-label rows. **Corrected 21 December 2026: this count read 5,623, and that was wrong.** 5,623 is the
+total of the eight *commonest* values, which is not the same set: it counts 125 gene rows at 0.5, a one-of-two patient
+fraction and so a counted frequency, and it leaves out the 83 drug rows at 0.505, the band 1 to 100 percent. 5,581 is
+this item's own split of 4,925 and 656, which were right as written. That column is left for its own ruling, and
+decision 9.124's open list keeps it. No label is dropped
 or masked here, no split, baseline, head or threshold moves, and the likelihood is untouched. It is outcome-blind: no
 held-out set has been drawn, decision 1.1's draw waiting on the owner's go-ahead.
+
+**49. A label's frequency bounds travel with it, and only a measured frequency sets a target** (the owner, 21 December
+2026, choosing the frequency column as the next correction of the label-data plan and ruling the amendment the same
+day: "Yes, write and build"; carries item 48's reason of the same day from the never-above-placebo comparison into the
+`label_frequency` column itself). (This amendment takes item 49.)
+
+(1) **What changes.** The evidence table gains two columns beside `label_frequency`: `label_frequency_lower` and
+`label_frequency_upper`, written at assembly from the SIDER frequency row's own bounds (`load_drug_label_events`) and
+from the HPO frequency qualifier's band (`load_monogenic_phenotype_annotations.FREQUENCY_QUALIFIER_BOUNDS`: Obligate
+1.0 to 1.0, Very frequent 0.80 to 0.99, Frequent 0.30 to 0.79, Occasional 0.05 to 0.29, Very rare 0.01 to 0.04). They
+travel on the report table first (`frequency_lower`, `frequency_upper`, appended to `REPORT_COLUMNS`), and the pair's
+bounds are the bounds behind the midpoint the pair already carries: for a drug pair the mean lower and mean upper of
+the preferred term that won the maximum, for a gene pair the band of the annotation whose midpoint is the largest. A
+report that states one measured frequency has the two equal, a band has them apart, and no frequency leaves both null.
+`label_frequency` itself is unchanged, so nothing that reads it moves. `--positive-target-from-frequency` then takes a
+target only where the two are equal (`run_main_model.measured_frequencies_only`); a band row's positive keeps
+`--positive-target`, as it does when the frequency mode is off.
+
+(2) **Why.** A band states a range, and its midpoint is a number the label never states, so an arm that reads it as a
+rate trains against a figure nobody measured. This is item 48's reason, which took the same midpoints out of the
+never-above-placebo comparison on 21 December. The sharpest case is SIDER's word "frequent", whose bounds are 1 to 100
+percent (docs/evidence_reports_spec.md, from SIDER 4.1's own vocabulary) and whose midpoint is therefore 50.5 percent:
+453 of the 6,304 treatment-arm SIDER frequency reports of v0.5 carry it, and 80 of the release's drug pairs are kept by
+the better_v1 selection on a band midpoint alone. HPO's classes are bands by design, and 4,925 of v0.5's gene rows
+carry one.
+
+(3) **What it does not change.** No pair enters or leaves the better_v1 selection, so the pinned selection files
+(ffb06fb4… for better_v1_full, c691a9aa… for better_v1_full_v2) stand and no full-graph run is refused. Each registered
+threshold is itself a band bound, so no band straddles one: 0.30 is the lower bound of HPO Frequent and 1 percent the
+lower bound of SIDER common or frequent, and every band therefore lies wholly above its threshold, wholly below it, or
+begins at it (fixed in tests/test_label_frequency_bounds.py). The gene positive's frequency-scaled weight still reads
+`max_annotation_frequency`, the midpoint, and does not move. No split, baseline, head, threshold or likelihood moves,
+and no confirmatory configuration reads `--positive-target-from-frequency`: the flag belongs to the slice
+configuration b6_frequency_target alone, as the earlier amendment on its early-stopping loss records. It is outcome-blind: no held-out set has been drawn,
+decision 1.1's draw waiting on the owner's go-ahead.
+
+(4) **What it refuses rather than guesses.** Every evidence table written before these two columns, v0.5 included,
+records the midpoint alone, so a band and a measurement cannot be told apart in it: `frequency_is_measured` is False
+for every one of its rows, and `run_main_model.check_frequency_targets_are_measurable` refuses a run that asks for
+frequency targets on such a table, naming the reassembly, rather than letting the arm fall quietly back to
+`--positive-target` and report itself as a frequency-target run. A run on a reassembled table records both counts in
+`results.json` under `frequency_targets`.
+
+(5) **What stays unmeasured until the rebuild.** The released table keeps the midpoint alone, so a range written into
+the label ("1-10%", midpoint 0.055) cannot be told from a stated 5.5 percent, and only the five word bands can be
+counted today (2,243 of the 6,304 treatment-arm SIDER frequency reports: very rare 52, postmarketing or rare 918,
+infrequent or uncommon 776, common or frequent 453, very common 44). The exact split of band against measurement, like
+item 48's recount of the 61 negatives, comes at the next rebuild of the evidence table, which reads SIDER and HPO.
+
 
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the

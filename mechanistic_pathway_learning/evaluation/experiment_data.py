@@ -63,6 +63,11 @@ class ExperimentData:
     in_metabolic_layer: np.ndarray
     node_subsystem: np.ndarray | None = None  # reconstruction subsystem per node ("" for non-reactions or when absent)
     frequencies: np.ndarray | None = None  # [num_perturbations, num_symptoms] reported frequency of a positive pair, NaN when unknown or negative
+    # [num_perturbations, num_symptoms] True when that frequency came from a label stating one measured frequency, meaning
+    # label_frequency_lower and label_frequency_upper are equal; False for a band ("frequent", HPO Occasional), for a pair
+    # with no frequency, and for every pair of an evidence table written before those two columns existed. Amendment item 49
+    # lets only a measured frequency set a positive's target, so the frequency-target arms read this beside frequencies.
+    frequency_is_measured: np.ndarray | None = None
     evidence_dates: np.ndarray | None = None  # [num_perturbations, num_symptoms] proleptic Gregorian ordinal of the earliest dated evidence behind a positive pair, 0 when undated or negative
     evidence_date_is_publication: np.ndarray | None = None  # [num_perturbations, num_symptoms] True when the earliest date is a cited publication date rather than an HPO curation date (review v0.4, finding 7)
     node_compartment: np.ndarray | None = None  # compartment string per node ("" when none; "c;m" for a transport reaction)
@@ -238,7 +243,21 @@ EVIDENCED_NEGATIVE_ARRAYS = ("evidenced_negative_source", "phenopacket_individua
 # keeps its full length while outcomes is cut to the development rows, and the first loss that multiplies the two
 # raises a broadcast error: evidenced_negative and placebo_negative_weight_matrix were both missing until
 # 13 October 2026, which broke every development run that used a placebo-negative label selection.
-PER_PERTURBATION_ARRAYS = ("outcomes", "weights", "in_metabolic_layer", "frequencies", "evidence_dates",
+def states_one_measured_frequency(lower, upper) -> bool:
+    """True when a label's two frequency bounds are present and equal, which is a measured frequency rather than a band.
+
+    A band ("frequent", HPO Occasional) has them apart, and a table written before those columns existed has them
+    absent, so neither can set a positive's target (amendment item 49).
+    """
+    if lower is None or upper is None:
+        return False
+    lower_value, upper_value = float(lower), float(upper)
+    if np.isnan(lower_value) or np.isnan(upper_value):
+        return False
+    return lower_value == upper_value
+
+
+PER_PERTURBATION_ARRAYS = ("outcomes", "weights", "in_metabolic_layer", "frequencies", "frequency_is_measured", "evidence_dates",
                            "evidence_date_is_publication", "label_mask", "evidenced_negative",
                            "placebo_negative_weight_matrix", "masked_for_soft_evidence", "evidenced_negative_power",
                            "label_false_report_rate_matrix",
@@ -676,8 +695,10 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
     outcomes = np.zeros((len(perturbation_ids), len(symptoms)))
     weights = np.zeros_like(outcomes)
     frequencies = np.full_like(outcomes, np.nan)
+    frequency_is_measured = np.zeros(outcomes.shape, dtype=bool)
     evidence_dates = np.zeros(outcomes.shape, dtype=np.int64)
     has_frequency_column = "label_frequency" in evidence.columns
+    has_frequency_bound_columns = {"label_frequency_lower", "label_frequency_upper"} <= set(evidence.columns)
     has_date_column = "evidence_date" in evidence.columns
     has_date_source_column = "evidence_date_source" in evidence.columns
     evidence_date_is_publication = np.zeros(outcomes.shape, dtype=bool)
@@ -721,7 +742,11 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
         outcomes[position, symptom_index[row.symptom]] = 1.0
         weights[position, symptom_index[row.symptom]] = max(weights[position, symptom_index[row.symptom]], float(row.weight))
         if has_frequency_column and row.label_frequency is not None and not (isinstance(row.label_frequency, float) and np.isnan(row.label_frequency)):
-            frequencies[position, symptom_index[row.symptom]] = np.nanmax([frequencies[position, symptom_index[row.symptom]], float(row.label_frequency)])
+            current_frequency = frequencies[position, symptom_index[row.symptom]]
+            frequencies[position, symptom_index[row.symptom]] = np.nanmax([current_frequency, float(row.label_frequency)])
+            # the row that sets the frequency also says whether it was measured: equal bounds, as item 49 registers it
+            if has_frequency_bound_columns and (np.isnan(current_frequency) or float(row.label_frequency) >= current_frequency):
+                frequency_is_measured[position, symptom_index[row.symptom]] = states_one_measured_frequency(row.label_frequency_lower, row.label_frequency_upper)
         if has_date_column and isinstance(row.evidence_date, str) and row.evidence_date:
             ordinal = date.fromisoformat(row.evidence_date).toordinal()
             current = evidence_dates[position, symptom_index[row.symptom]]
@@ -762,6 +787,7 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
                 named_rows_not_placed += bool(source)
                 continue
             outcomes[position, column], weights[position, column], frequencies[position, column] = 0.0, 0.0, np.nan
+            frequency_is_measured[position, column] = False  # a pair turned into a labelled negative carries no positive's target
             evidenced_negative[position, column] = True  # the trainer may weigh it above an unlabelled pair (--placebo-negative-weight)
             evidenced_negative_source[position, column] = source
             relabelled_as_negative += 1
@@ -870,6 +896,7 @@ def load_experiment_data(graph_directory: Path, evidence_directory: Path, relati
         in_metabolic_layer=np.array([metabolic[p] for p in perturbation_ids]),
         node_subsystem=nodes.subsystem.fillna("").to_numpy().astype(str) if "subsystem" in nodes.columns else None,
         frequencies=frequencies,
+        frequency_is_measured=frequency_is_measured,
         evidence_dates=evidence_dates,
         evidence_date_is_publication=evidence_date_is_publication if has_date_source_column else None,
         node_compartment=nodes.compartment.fillna("").to_numpy().astype(str) if "compartment" in nodes.columns else None,

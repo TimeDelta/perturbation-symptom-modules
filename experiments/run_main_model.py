@@ -1307,6 +1307,32 @@ def fit_targets_with_soft_priors(outcomes: torch.Tensor, weights: torch.Tensor, 
     return targets, applied
 
 
+def measured_frequencies_only(data) -> np.ndarray:
+    """data.frequencies with every band blanked to NaN, so only a measured frequency can set a positive's target.
+
+    Amendment item 49: a label that states a band ("frequent", HPO Occasional) states a range, and its midpoint is
+    a number no label states, so a band row's positive keeps --positive-target. An evidence table written before
+    label_frequency_lower and label_frequency_upper existed cannot tell the two apart, and every one of its rows is
+    blanked; check_frequency_targets_are_measurable refuses such a run rather than letting the arm go quiet.
+    """
+    if getattr(data, "frequency_is_measured", None) is None:
+        return np.full_like(data.frequencies, np.nan)
+    return np.where(data.frequency_is_measured, data.frequencies, np.nan)
+
+
+def check_frequency_targets_are_measurable(data, arguments) -> None:
+    """Refuse --positive-target-from-frequency on an evidence table that carries no frequency bounds (amendment item 49)."""
+    if not getattr(arguments, "positive_target_from_frequency", False):
+        return
+    if np.isfinite(measured_frequencies_only(data)).any():
+        return
+    reported = int(np.isfinite(np.asarray(data.frequencies)).sum())
+    raise ValueError(
+        f"--positive-target-from-frequency has no measured frequency to read: {reported} pairs of this evidence table report one, "
+        "and none states equal label_frequency_lower and label_frequency_upper, so every one of them may be a band. Amendment item 49 "
+        "lets only a measured frequency set a target. Reassemble the evidence table so it carries those two columns, or drop the flag")
+
+
 def loss_pair_weights(data, label_mask, arguments, fit_indices: np.ndarray, frequency_targets: bool = False) -> np.ndarray:
     """The loss's weight per (perturbation, symptom): a positive at its evidence weight (at 1 when the frequency is the
     target), a negative at --negative-weight, a pair set aside by the selection at zero; under --equal-drug-shares each
@@ -1751,7 +1777,7 @@ def weighted_constant_optimum(data, fit_indices: np.ndarray, label_mask, argumen
     outcomes = data.outcomes[fit_indices]
     positive = outcomes > 0
     if arguments.positive_target_from_frequency:
-        frequencies = data.frequencies[fit_indices]
+        frequencies = measured_frequencies_only(data)[fit_indices]
         targets = np.where(positive, np.where(np.isnan(frequencies), arguments.positive_target, np.maximum(frequencies, arguments.minimum_frequency_target)), 0.0)
     else:
         targets = np.where(positive, arguments.positive_target, 0.0)
@@ -2491,6 +2517,17 @@ def main() -> None:
             raise ValueError("--normalise-drug-input rescales seed magnitudes, and a drug seeded on its entry node has one seed of magnitude 1; "
                              "its targets' shares are the mechanism edges' weights. Use --drug-entry targets with it")
         print(f"drug entry: {int(np.asarray(data.entry_node_mask).sum())} drug nodes in the graph, each drug perturbation seeded on its own")
+    check_frequency_targets_are_measurable(data, arguments)
+    frequency_targets_summary = None
+    if getattr(arguments, "positive_target_from_frequency", False):
+        measured_matrix = measured_frequencies_only(data)
+        frequency_targets_summary = {  # what item 49 changed: a band no longer sets a target
+            "pairs_reporting_a_frequency": int(np.isfinite(np.asarray(data.frequencies)).sum()),
+            "pairs_with_a_measured_frequency": int(np.isfinite(measured_matrix).sum()),
+        }
+        print(f"frequency targets: {frequency_targets_summary['pairs_with_a_measured_frequency']} of "
+              f"{frequency_targets_summary['pairs_reporting_a_frequency']} pairs that report a frequency state a measured one and set a target; "
+              "the rest state a band and keep --positive-target (amendment item 49)")
     label_false_report_rates_summary = None
     if (getattr(arguments, "label_false_report_rates_file", None) is not None
             and getattr(arguments, "label_likelihood", "weighted") == POSITIVE_UNLABELLED):
@@ -2753,7 +2790,8 @@ def main() -> None:
     weights = torch.as_tensor(loss_pair_weights(data, label_mask, arguments, train_indices, frequency_targets=arguments.positive_target_from_frequency), dtype=torch.float32)
     positive_targets = None
     if arguments.positive_target_from_frequency:
-        frequency = np.where(np.isnan(data.frequencies), arguments.positive_target, np.maximum(data.frequencies, arguments.minimum_frequency_target))
+        measured = measured_frequencies_only(data)
+        frequency = np.where(np.isnan(measured), arguments.positive_target, np.maximum(measured, arguments.minimum_frequency_target))
         positive_targets = torch.as_tensor(np.where(data.outcomes > 0, frequency, 0.0), dtype=torch.float32)
     node_cost = float(np.log(len(data.node_ids)))
     soft_prior_eligible, soft_prior_permutation = None, None
@@ -3144,6 +3182,7 @@ def main() -> None:
         "label_selection": data.label_selection_summary, "label_selection_sha256": file_sha256(getattr(arguments, "label_selection", None)),
         "placebo_negative_weights": placebo_negative_weights_summary,
         "label_false_report_rates": label_false_report_rates_summary,
+        "frequency_targets": frequency_targets_summary,
         "combined_perturbations": combined_perturbations_summary,
         "clamped_probabilities": clamped_probabilities,
         # the linear-response encoder: its last call's map evaluations and settle flag, and its root-finder calls

@@ -21,6 +21,9 @@ Joins the monogenic records (HPO x Human-GEM) and the pharmacological records
                          with no such row, and 0 under reliability weighting for a pair with no positive report
   perturbation_nodes     JSON list of [node_id, sign, magnitude] in the graph
   label_frequency        SIDER frequency midpoint (E2) or largest HPO frequency midpoint (E1) when reported
+  label_frequency_lower, label_frequency_upper  the bounds that midpoint came from: equal when the label states one
+                         measured frequency, apart when it states a band ("frequent", HPO Occasional), both null
+                         when none is reported (amendment item 49, which lets only an equal pair set a frequency target)
   evidence_date          earliest availability date behind a monogenic pair: publication date of the cited PubMed
                          reference when docs/hpo_reference_publication_dates.json has it, else the OMIM biocuration
                          date (ISO string; null when Orphanet-only); the time-split axis of design section 6.1
@@ -423,6 +426,49 @@ def pharmacological_label_frequency(positive: pd.DataFrame) -> float | None:
     return max(term_means) if term_means else None
 
 
+def pharmacological_label_frequency_bounds(positive: pd.DataFrame) -> tuple[float | None, float | None]:
+    """The (lower, upper) bounds behind pharmacological_label_frequency: the mean lower and mean upper of the term that won.
+
+    The mean of midpoints is the midpoint of the mean bounds, so the pair's bounds are equal exactly when every
+    treatment report behind the winning term states one measured frequency (amendment item 49). (None, None) when
+    the report table predates the bound columns, so a caller cannot tell a band from a measurement.
+    """
+    if not {"frequency_lower", "frequency_upper"} <= set(positive.columns):
+        return (None, None)
+    best: tuple[float, float, float] | None = None  # mean midpoint, mean lower, mean upper
+    for _, term_reports in positive.groupby("source_term_id", sort=False):
+        frequency_reports = term_reports[term_reports.evidence_code.isin(SIDER_FREQUENCY_EVIDENCE_CODES)]
+        # an external report table carries the two columns as empty strings, which are no bounds at all
+        midpoints = [float(value) for value in pd.to_numeric(frequency_reports.frequency, errors="coerce") if not pd.isna(value)]
+        lowers = [float(value) for value in pd.to_numeric(frequency_reports.frequency_lower, errors="coerce") if not pd.isna(value)]
+        uppers = [float(value) for value in pd.to_numeric(frequency_reports.frequency_upper, errors="coerce") if not pd.isna(value)]
+        if not midpoints or len(lowers) != len(midpoints) or len(uppers) != len(midpoints):
+            continue
+        candidate = (sum(midpoints) / len(midpoints), sum(lowers) / len(lowers), sum(uppers) / len(uppers))
+        if best is None or candidate[0] > best[0]:
+            best = candidate
+    return (None, None) if best is None else (best[1], best[2])
+
+
+def monogenic_label_frequency_bounds(graded: pd.DataFrame) -> tuple[float | None, float | None]:
+    """The (lower, upper) bounds of the annotation whose midpoint is the pair's label_frequency (the largest).
+
+    A qualifier names a band and a patient fraction or percentage states one measured frequency, so the pair's
+    bounds are equal exactly when the annotation that set its frequency measured one (amendment item 49).
+    """
+    if not {"frequency_lower", "frequency_upper"} <= set(graded.columns):
+        return (None, None)
+    # an external report table carries the two columns as empty strings, which are no bounds at all
+    midpoints = pd.to_numeric(graded.frequency, errors="coerce")
+    lowers = pd.to_numeric(graded.frequency_lower, errors="coerce")
+    uppers = pd.to_numeric(graded.frequency_upper, errors="coerce")
+    stated = midpoints.notna() & lowers.notna() & uppers.notna()
+    if not stated.any():
+        return (None, None)
+    largest = midpoints[stated].idxmax()
+    return (float(lowers[largest]), float(uppers[largest]))
+
+
 def aggregate_reports_to_observations(
     reports: pd.DataFrame,
     grade_a_policy: str,
@@ -465,9 +511,11 @@ def aggregate_reports_to_observations(
             denominators = graded.frequency_denominator.dropna()
             other_sources = sorted(set(pair_reports.loc[pair_reports.evidence_class != "monogenic", "source"]))
             gene = gene_of_perturbation(perturbation_id)  # an allele's leakage group is its gene's (decision 9.54)
+            monogenic_bounds = monogenic_label_frequency_bounds(graded)
             row.update({
                 "group_id": gene, "disease_cluster_id": cluster_by_gene.get(gene, "cluster:" + gene),
                 "label_frequency": record.max_annotation_frequency,
+                "label_frequency_lower": monogenic_bounds[0], "label_frequency_upper": monogenic_bounds[1],
                 "source": ("HPO genes_to_phenotype; diseases=" + ";".join(all_disease_ids) if all_disease_ids else "")
                           + ("; " if all_disease_ids and other_sources else "") + ("; ".join(other_sources) if other_sources else ""),
                 "omim_entry_count": sum(1 for disease_id in all_disease_ids if disease_id.startswith("OMIM:")),
@@ -482,9 +530,11 @@ def aggregate_reports_to_observations(
         else:
             targets = (drug_targets_by_perturbation or {}).get(perturbation_id, "") or targets_from_report_descriptions(pair_reports)
             group_id = "|".join(part.split(":")[0] for part in targets.split(";") if part) if targets else perturbation_id
+            pharmacological_bounds = pharmacological_label_frequency_bounds(graded)
             row.update({
                 "group_id": group_id, "disease_cluster_id": group_id,
                 "label_frequency": pharmacological_label_frequency(graded),
+                "label_frequency_lower": pharmacological_bounds[0], "label_frequency_upper": pharmacological_bounds[1],
                 "source": pharmacological_source_label(pair_reports.source) + "; targets " + targets,
                 "omim_entry_count": None, "orpha_entry_count": None, "annotation_row_count": None, "annotation_patient_count": None, "disease_identifiers": None,
                 "distinct_reference_count": None, "distinct_pubmed_reference_count": None, "evidence_date": None, "evidence_date_source": None,
@@ -494,7 +544,7 @@ def aggregate_reports_to_observations(
             row["allele_class"] = ";".join(classes)
         rows.append(row)
     column_order = ["perturbation_id", "perturbation_type", "perturbation_label", "group_id", "disease_cluster_id", "symptom", "relation", "evidence_class", "grade", "weight",
-                    "label_frequency", "source", "in_metabolic_layer", "omim_entry_count", "orpha_entry_count", "annotation_row_count", "annotation_patient_count", "disease_identifiers",
+                    "label_frequency", "label_frequency_lower", "label_frequency_upper", "source", "in_metabolic_layer", "omim_entry_count", "orpha_entry_count", "annotation_row_count", "annotation_patient_count", "disease_identifiers",
                     "distinct_reference_count", "distinct_pubmed_reference_count", "evidence_date", "evidence_date_source", "perturbation_nodes", "report_count", "positive_report_count", "negative_report_count"]
     if "allele_class" in reports.columns:
         column_order.append("allele_class")

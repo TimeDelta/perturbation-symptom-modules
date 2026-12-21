@@ -79,6 +79,14 @@ FREQUENCY_QUALIFIER_MIDPOINTS: dict[str, float] = {
     "HP:0040285": 0.0,  # Excluded, 0%
 }
 EXCLUDED_FREQUENCY_QUALIFIER = "HP:0040285"
+FREQUENCY_QUALIFIER_BOUNDS: dict[str, tuple[float, float]] = {  # the band each qualifier names, whose midpoint is the entry above (amendment item 49)
+    "HP:0040280": (1.0, 1.0),  # Obligate, 100%
+    "HP:0040281": (0.80, 0.99),  # Very frequent, 80-99%
+    "HP:0040282": (0.30, 0.79),  # Frequent, 30-79%
+    "HP:0040283": (0.05, 0.29),  # Occasional, 5-29%
+    "HP:0040284": (0.01, 0.04),  # Very rare, 1-4%
+    "HP:0040285": (0.0, 0.0),  # Excluded, 0%
+}
 
 
 def load_hpo_is_a_parents_from_obo(obo_path: Path) -> dict[str, set[str]]:
@@ -188,6 +196,20 @@ def parse_frequency_qualifier(raw_frequency: str | None) -> float | None:
     except ValueError:
         return None
     return None
+
+
+def parse_frequency_qualifier_bounds(raw_frequency: str | None) -> tuple[float, float] | None:
+    """HPO frequency column -> the (lower, upper) bounds it states, or None when not reported.
+
+    A qualifier names a band, so its bounds differ (Frequent is 0.30 to 0.79); a patient fraction and a
+    percentage state one measured frequency, so both bounds equal the value parse_frequency_qualifier returns.
+    Registered as amendment item 49: only an equal pair may set a frequency target.
+    """
+    raw_frequency = (raw_frequency or "").strip()
+    if raw_frequency in FREQUENCY_QUALIFIER_BOUNDS:
+        return FREQUENCY_QUALIFIER_BOUNDS[raw_frequency]
+    midpoint = parse_frequency_qualifier(raw_frequency)
+    return None if midpoint is None else (midpoint, midpoint)
 
 
 def is_zero_patient_fraction(raw_frequency: str | None) -> bool:
@@ -531,6 +553,7 @@ def evidence_report_from_hpoa_row(
     """
     unjoined = hpoa_row.evidence == UNJOINED_EVIDENCE_CODE
     frequency = 0.0 if hpoa_row.frequency.strip() == EXCLUDED_FREQUENCY_QUALIFIER else parse_frequency_qualifier(hpoa_row.frequency)
+    frequency_bounds = (0.0, 0.0) if hpoa_row.frequency.strip() == EXCLUDED_FREQUENCY_QUALIFIER else parse_frequency_qualifier_bounds(hpoa_row.frequency)
     denominator = parse_frequency_denominator(hpoa_row.frequency)
     references = ";".join(hpoa_row.references)
     availability_date, date_source = (None, "") if unjoined else hpoa_row_availability_date_and_source(hpoa_row, publication_dates_by_pmid=publication_dates_by_pmid)
@@ -558,6 +581,8 @@ def evidence_report_from_hpoa_row(
         rubric_curated_synopsis=1.0 if entry_reference in hpoa_row.references else 0.0,
         association_type=association_label, rubric_causal_association=1.0 if association_causal else 0.0,
         evidence_date_source=date_source,
+        frequency_lower=None if frequency_bounds is None else frequency_bounds[0],
+        frequency_upper=None if frequency_bounds is None else frequency_bounds[1],
     )
     report.limitations = limitations_text(report)
     return report

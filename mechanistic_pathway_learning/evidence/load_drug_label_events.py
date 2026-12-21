@@ -241,7 +241,8 @@ def drug_label_reports(event: DrugLabelEvent, model_description: str, perturbati
     treatment_rows = [frequency_row for frequency_row in event.frequency_rows if not frequency_row.is_placebo]
     has_placebo_row = any(frequency_row.is_placebo for frequency_row in event.frequency_rows)
 
-    def report(evidence_code: str, frequency: float | None, ordinal: int) -> EvidenceReport:
+    def report(evidence_code: str, frequency: float | None, ordinal: int,
+               frequency_lower: float | None = None, frequency_upper: float | None = None) -> EvidenceReport:
         placebo_controlled = evidence_code == "placebo_controlled_frequency"
         built = EvidenceReport(
             report_id=f"{source}|{event.stitch_flat_id}|{event.stitch_flat_id}|{meddra_cui}|{event.target_symptom}|{ordinal}",
@@ -255,10 +256,12 @@ def drug_label_reports(event: DrugLabelEvent, model_description: str, perturbati
             rubric_evidence_code_pcs=0.0, rubric_evidence_code_tas=0.0, rubric_evidence_code_iea=0.0,
             rubric_placebo_controlled=1.0 if placebo_controlled else 0.0, rubric_curated_synopsis=0.0,
             perturbation_nodes=perturbation_nodes_json,
+            frequency_lower=frequency_lower, frequency_upper=frequency_upper,
         )
         built.limitations = limitations_text(built)
         return built
 
     if event.relation == "induces" and treatment_rows:
-        return [report("placebo_controlled_frequency" if has_placebo_row else "frequency", frequency_row.midpoint, frequency_row.ordinal) for frequency_row in treatment_rows]
+        return [report("placebo_controlled_frequency" if has_placebo_row else "frequency", frequency_row.midpoint, frequency_row.ordinal,
+                       frequency_row.frequency_lower, frequency_row.frequency_upper) for frequency_row in treatment_rows]
     return [report("label_text", None, 0)]

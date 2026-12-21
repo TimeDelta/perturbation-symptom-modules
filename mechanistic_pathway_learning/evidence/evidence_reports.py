@@ -74,6 +74,8 @@ class EvidenceReport:
     association_type: str = ""  # gene-disease association type behind a monogenic report (MENDELIAN, POLYGENIC, an Orphadata product 6 type, unknown); "" for other classes
     rubric_causal_association: float = 0.0  # 1.0 when the association is disease-causing (MENDELIAN or an Orphanet disease-causing type)
     evidence_date_source: str = ""  # "publication" when evidence_date is a cited PubMed publication date, "biocuration" when it is the HPO curation date, "release" for a data release date, "" when undated
+    frequency_lower: float | None = None  # the reported range's lower bound; equal to frequency_upper when the report states one measured frequency (amendment item 49)
+    frequency_upper: float | None = None  # the reported range's upper bound; both None when the report states no frequency
 
 
 REPORT_COLUMNS: tuple[str, ...] = tuple(report_field.name for report_field in fields(EvidenceReport))
@@ -85,6 +87,8 @@ def reports_to_dataframe(reports: list[EvidenceReport]) -> pd.DataFrame:
     table["report_value"] = table.report_value.astype("int64")
     table["pubmed_reference_count"] = table.pubmed_reference_count.astype("int64")
     table["frequency"] = pd.to_numeric(table.frequency, errors="coerce").astype("float64")
+    for bound_column in ("frequency_lower", "frequency_upper"):
+        table[bound_column] = pd.to_numeric(table[bound_column], errors="coerce").astype("float64")
     table["frequency_denominator"] = pd.array([None if value is None or (isinstance(value, float) and math.isnan(value)) else int(value) for value in table.frequency_denominator], dtype="Int64")
     table["placebo_flag"] = table.placebo_flag.astype(bool)
     for column in ("rubric_log_sample_size", "rubric_frequency_known", "rubric_evidence_code_pcs", "rubric_evidence_code_tas", "rubric_evidence_code_iea", "rubric_placebo_controlled", "rubric_curated_synopsis"):
