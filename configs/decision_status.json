@@ -322,8 +322,8 @@
   "9.60": {
    "class": "record",
    "reason": "built; the cell names nothing open",
-   "row_sha256": "e5501d9e7344c9431f37427d75f7869cb7629a091165dd375c55722277a13cac",
-   "checked": "2026-12-02"
+   "row_sha256": "098293b5ff354cb7400bf61269230f3c6abfed596a5952a2435dafea8008beda",
+   "checked": "2026-12-21"
   },
   "9.61": {
    "class": "owner",

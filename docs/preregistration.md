@@ -4576,6 +4576,58 @@ infrequent or uncommon 776, common or frequent 453, very common 44). The exact s
 item 48's recount of the 61 negatives, comes at the next rebuild of the evidence table, which reads SIDER and HPO.
 
 
+**50. The trial relief comparisons are pinned by hash and carried by a release** (the owner, 21 December 2026,
+choosing correction 3 of the label-data plan, "Correction 3, the relief comparisons", ruling the timing the same day,
+"Wait for the next release", and then the amendment, "Yes, write and build"; adds to amendment item 45 and decision
+9.185, which register these same rows as test 3's evaluation data, and to decision 9.60, which built the source).
+(This amendment takes item 50.)
+
+(1) **What changes.** The three tables behind `docs/generated/clinical_trial_outcome_evidence.md` become release
+data: the next release carries them as its own directory, `clinical_trial_outcomes/`, beside `evidence_full` and
+`clinical_trials`, added by `experiments/make_data_release.py --extra
+clinical_trial_outcomes=data/processed/clinical_trial_outcomes`, which writes each file's SHA-256, byte count and row
+count into `MANIFEST.json` as it does for `onsides` and `literature`. Their hashes are registered here before the
+files land, as the selection files' hashes already are, so that the extraction test 3 is scored against is fixed now:
+
+- `clinical_trial_outcome_reports.parquet`, 120,066 bytes, SHA-256 `ffb3e8045cb525ee7fd3d50fd2c9281f7bc9662634cab2a8ca4ed28d5a5838cd`
+- `clinical_trial_outcome_comparisons.parquet`, 247,987 bytes, SHA-256 `c7b278c531375308abdaa16d8aa5ba879cba491bf3d26dd22bf155c3fbbc2867`
+- `clinical_trial_outcome_summary.json`, 54,941 bytes, SHA-256 `7a7a319d9a5613e938230775a60a28a392607c44225a373d37b20fcfaaed37a9`
+
+They were generated on 14 December 2026 at commit `82368b95-dirty`: 245 relief, 83 worsening and 11 no effect over
+261 study compounds, with 678 undecided carried in the comparisons table at report_value -1. The three figures and
+the three hashes are held against the page and against any release that carries the directory by
+`tests/test_clinical_trial_outcome_release.py`.
+
+(2) **Why.** Test 3's comparison data is registered by item 45 and decision 9.185 and lives only in a generated page,
+whose commit is dirty. The release carries no relief comparison at all: its `clinical_trials/` directory is the
+adverse-event fetch, 3,856 reports and 4,809 comparisons from the source `ClinicalTrials-arms`, every one of them
+`induces` (measured on v0.5, 21 December 2026; the same guard file states it). So test 3 cannot be run from the
+release as it stands, and that is the whole of what correction 3 can honestly fix.
+
+(3) **What it does not change.** The tables enter the release, not the evidence table. They are not rows of
+`evidence_records.parquet`, so they never pass through `experiment_data.DEFAULT_LABEL_GRADES`, take no grade, and
+cannot be read as the negatives that a grade C row would be. No relief label enters training, which is decision
+9.185's guard and what keeps the claim zero-shot, and the better_v1 selection does not see them. No split, head,
+weight, threshold or likelihood moves, and nothing in the loaded data changes, so no run of any configuration gives a
+different number because of this item. It is outcome-blind: no held-out set has been drawn, decision 1.1's draw
+waiting on the owner's go-ahead.
+
+(4) **What the dirty commit means, and what a re-fetch would not fix.** The tables were generated at
+`82368b95-dirty`, so the code state behind them cannot be recovered from the commit alone: these hashes pin the
+outputs, not the code that made them, and the item says so rather than claim a provenance it does not have.
+Re-fetching would not repair it and would make it worse, because ClinicalTrials.gov moves and a fetch today would
+give a different set of comparisons under the same name, while item 45 and decision 9.185 are registered against
+these 245 rows. The raw cache of the 14 December fetch (261 files, 438 MB) is held outside the repository and is not
+proposed for release.
+
+(5) **Timing, and what stands until then.** The owner ruled that the tables ride the next release rather than a point
+release of their own, and that rebuild is already owed twice over: for item 49's frequency bounds and for item 48's
+recount of the 61 never-above-placebo negatives. Until it is cut, no release carries the directory, the guard above
+skips, and test 3 is reproducible only from the three hashes. The files are held by the owner's
+Perturbation-symptom-modules session, whose working tree holds `data/processed`, so that session cuts the release;
+this session has no `data/processed` at all and cannot reach ClinicalTrials.gov.
+
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;
