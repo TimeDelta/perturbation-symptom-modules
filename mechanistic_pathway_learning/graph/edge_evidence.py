@@ -118,8 +118,58 @@ DEFAULT_COUNT_CAP = 2
 PMID = re.compile(r"^\d{1,9}$")
 BRENDA_REFERENCES = re.compile(r"\((\d+) references?")
 CURATED_PMID = re.compile(r"PMID[ :]?(\d{4,9})")
+class UndeclaredEvidenceSource(KeyError):
+    """An evidence source whose kind no row of FAMILY_OF_EVIDENCE_SOURCE declares (decision 9.122, condition (2))."""
+
+
+# Condition (2) of decision 9.122's ruling of 15 December 2026: "the string-prefix test is replaced by an explicit
+# source-to-family table, a source in no row of it failing loudly rather than falling into 'other'". So every kind of
+# evidence source the build emits is declared below and family_of raises on one that no row declares, instead of
+# returning "other" and taking the edge out of the running for a label without saying so. The rows that read "other"
+# give those sources the family they already had on 21 December 2026, when the table was written from the 395 distinct
+# source strings of data/releases/v0.5/graph_full: the condition changes the mechanism and no edge's family, and
+# tests/test_edge_evidence.py pins that every one of those 395 resolves as it did before. A kind whose prefix another
+# row already covers with the same family is left out, so "Reactome regulator" is covered by "Reactome".
+# Whether the three presynaptic-receptor kinds ("autoreceptor", "heteroreceptor" and "endogenous ligand (curated
+# presynaptic receptors)") move to the curated family is the admission of the same ruling, which waits on the owner:
+# the row describes them as "the 161 presynaptic-receptor edges, whose source string reads 'endogenous ligand (curated
+# presynaptic receptors)'", which names one of the three kinds the build emits and a count no graph on disk holds
+# (v0.5 carries 125 such edges, 36 of them under that string, and v0.4 carried none).
 FAMILY_OF_EVIDENCE_SOURCE = (("OmniPath small_molecule_protein", "small_molecule"), ("OmniPath", "signalling"), ("CollecTRI", "transcription"),
-                             ("BRENDA", "enzyme_regulation"), ("curated", "curated"))
+                             ("BRENDA", "enzyme_regulation"), ("curated", "curated"),
+                             # the metabolic and reaction layers, and the identifiers their edges are built from
+                             ("Human-GEM", "other"), ("Reactome", "other"), ("UniProt binding site", "other"),
+                             ("UniProt cofactor Mn", "other"), ("manganese extension", "other"), ("gene_protein_split", "other"),
+                             # the membrane-potential layer: one row per pore class, and the pool-sensitivity coefficient
+                             ("conductance of a mixed-cation pore at its own reversal potential", "other"),
+                             ("conductance of a pore permeable to Ca2+ alone", "other"), ("conductance of a pore permeable to Cl- alone", "other"),
+                             ("conductance of a pore permeable to K+ alone", "other"), ("conductance of a pore permeable to Na+ alone", "other"),
+                             ("pump-clamped pool sensitivity times the linearised parallel-conductance coefficient", "other"),
+                             ("ion moved across the plasma membrane", "other"), ("voltage-gated pore", "other"),
+                             # channels and transporters named by what they do
+                             ("ATP-gated cation channel", "other"), ("ER K+ counter-ion channel", "other"),
+                             ("ER calcium leak through TMCO1", "other"), ("ER store depletion activates STIM", "other"),
+                             ("L-type voltage-gated calcium channel", "other"), ("T-type voltage-gated calcium channel", "other"),
+                             ("SR K+ counter-ion channel", "other"), ("endolysosomal K+ channel", "other"),
+                             ("endolysosomal calcium release channel", "other"), ("epithelial sodium channel", "other"),
+                             ("hyperpolarisation-activated cation channel", "other"), ("sodium leak channel", "other"),
+                             ("store-operated calcium channel", "other"), ("voltage-gated sodium channel", "other"),
+                             ("reverse transport through the transporter", "other"), ("VMAT2 substrate", "other"),
+                             ("shared vesicular inhibitory amino acid transporter", "other"),
+                             ("vesicular glutamate transporters 2 and 3", "other"), ("lysosomal release of cobalamin", "other"),
+                             # vesicle filling and release
+                             ("Ca2+-triggered exocytosis", "other"), ("vesicle lumen content released by exocytosis", "other"),
+                             ("dopamine beta-hydroxylase inside the storage vesicle", "other"),
+                             # the redox layer's accounting edges
+                             ("NADP+ reduced", "other"), ("NADPH spent on reducing glutathione or thioredoxin", "other"),
+                             ("antioxidant demand for NADPH", "other"), ("glutathione consumed", "other"),
+                             ("glutathione produced", "other"), ("oxidant reduced by glutathione", "other"),
+                             # the compound layer and the allele mechanisms
+                             ("plasma carrier of the drug", "other"), ("enzyme that clears the drug", "other"),
+                             ("drug mechanism", "other"), ("neomorphic allele mechanism", "other"), ("receptor expression", "other"),
+                             # the presynaptic-receptor kinds, whose admission waits on the owner (see above)
+                             ("autoreceptor", "other"), ("heteroreceptor", "other"),
+                             ("endogenous ligand", "other"))
 LABEL_FAMILIES = ("signalling", "transcription", "curated")  # the families whose curated kind can become an edge label (decision 9.63)
 DEFAULT_LABEL_MINIMUM_RECORDS = 2  # "two or more independent records" (decision 9.63 (b))
 DEFAULT_LABEL_MINIMUM_HUMAN_RECORDS = 1  # "corroborating evidence from humans" (the owner, 16 October 2026)
@@ -174,11 +224,26 @@ def read_edge_tiers(path: Path = DEFAULT_TIERS_PATH) -> dict[tuple[str, str], Ed
 
 
 def family_of(evidence_source: str) -> str:
+    """The evidence family of a source string, by the longest prefix FAMILY_OF_EVIDENCE_SOURCE declares for it.
+
+    Raises UndeclaredEvidenceSource for a source no row declares, which is condition (2) of decision 9.122's ruling of
+    15 December 2026: a kind of source nobody has classified stops the build rather than becoming "other" quietly, since
+    "other" is outside LABEL_FAMILIES and so withholds the edge from the labels without any record that it did. A new
+    kind is declared in the table above, beside the kinds it belongs with; a kind that belongs in no evidence family is
+    declared "other" there, which says so on purpose and is not the same as falling through to it.
+
+    The longest matching prefix wins, so a kind may be declared beside a narrower one without regard to the order of the
+    rows ("OmniPath small_molecule_protein" before or after "OmniPath" gives small_molecule either way). Until 21
+    December 2026 the first matching row won and an unmatched source returned "other".
+    """
     text = str(evidence_source)
-    for prefix, family in FAMILY_OF_EVIDENCE_SOURCE:
-        if text.startswith(prefix):
-            return family
-    return "other"
+    matched = [(len(prefix), family) for prefix, family in FAMILY_OF_EVIDENCE_SOURCE if text.startswith(prefix)]
+    if not matched:
+        raise UndeclaredEvidenceSource(
+            f"no row of FAMILY_OF_EVIDENCE_SOURCE declares a family for the evidence source {text[:200]!r}; declare the "
+            "kind in mechanistic_pathway_learning/graph/edge_evidence.py, with \"other\" where it belongs in no "
+            "evidence family (decision 9.122, condition (2) of the ruling of 15 December 2026)")
+    return max(matched)[1]
 
 
 UNIPROT_ACCESSION = re.compile(r"^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})(?:-\d+)?$")

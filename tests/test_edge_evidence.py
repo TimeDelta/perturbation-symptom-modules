@@ -5,9 +5,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from pathlib import Path
+
 from mechanistic_pathway_learning.graph.edge_evidence import (
     INTACT_ABSENCE_PSEUDO_COUNT,
     EdgeTier,
+    UndeclaredEvidenceSource,
     accession_of,
     curated_edge_labels,
     edge_evidence_table,
@@ -27,6 +30,50 @@ from mechanistic_pathway_learning.graph.edge_evidence import (
     tempered,
     transcription_references,
 )
+
+
+def test_every_evidence_source_of_the_release_has_a_declared_family_and_keeps_the_one_it_had():
+    """Condition (2) of decision 9.122's ruling of 15 December 2026, both halves at once: FAMILY_OF_EVIDENCE_SOURCE
+    declares a family for every kind of source the build emits, so none of them reaches the raise, and declaring them
+    moved no edge between families. The reference is the table as it stood until 21 December 2026, when the first
+    matching row won and a source no row matched fell through to "other"; it is written out here rather than imported
+    so that a later edit to the table cannot quietly carry this test with it.
+    """
+    table_before = (("OmniPath small_molecule_protein", "small_molecule"), ("OmniPath", "signalling"),
+                    ("CollecTRI", "transcription"), ("BRENDA", "enzyme_regulation"), ("curated", "curated"))
+
+    def family_before(text: str) -> str:
+        for prefix, family in table_before:
+            if text.startswith(prefix):
+                return family
+        return "other"
+
+    checked = 0
+    for variant in ("graph", "graph_full"):
+        edges_path = Path("data/releases/v0.5") / variant / "edges.parquet"
+        sources = pd.read_parquet(edges_path, columns=["evidence_source"]).evidence_source.dropna().astype(str).unique()
+        assert len(sources) > 300, f"{edges_path} holds only {len(sources)} distinct evidence sources"
+        for source in sources:
+            assert family_of(source) == family_before(source), f"the family of {source[:160]!r} changed"
+            checked += 1
+    assert checked > 700, f"only {checked} source strings were read, so the release was not what this pins"
+
+
+def test_a_source_no_row_declares_fails_loudly():
+    """The second half of condition (2): "a source in no row of it failing loudly rather than falling into 'other'".
+    A kind declared "other" is a classification and not a fall-through, so it still answers.
+    """
+    for undeclared in ("IntAct negative interaction", "SomeNewCuratorsTable 2027", ""):
+        with pytest.raises(UndeclaredEvidenceSource):
+            family_of(undeclared)
+    assert family_of("Human-GEM GPR for MAR00001") == "other"
+    assert family_of("heteroreceptor, somatodendritic (PMID 21248720)") == "other", (
+        "the presynaptic kinds keep the family they have until the admission of 9.122's ruling is settled")
+
+
+def test_the_longest_declared_prefix_wins_whatever_the_order_of_the_rows():
+    """So a narrower kind may be declared beside a wider one without the order of the table deciding the answer."""
+    assert family_of("OmniPath small_molecule_protein") == "small_molecule" and family_of("OmniPath") == "signalling"
 
 
 def test_families_symbols_and_accessions_are_read_from_the_edge_itself():
