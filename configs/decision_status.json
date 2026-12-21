@@ -609,9 +609,9 @@
   },
   "9.122": {
    "class": "session",
-   "reason": "the presynaptic edges ruled 15 December 2026 to join the curated family on three conditions, all owed by a session: the named rows corrected, the string-prefix test replaced by a source-to-family table, and the oxidant substring match fixed first; the build, the contested-set reading and the amendment are still owed too",
-   "row_sha256": "ff844202ba2b14d9b6734e3ec6ab0187afc032cbb1086b7d19461b5cbfed637a",
-   "checked": "2026-12-15"
+   "reason": "the presynaptic edges ruled 15 December 2026 to join the curated family on three conditions; (3) the oxidant substring match was already fixed on 9 and 20 November 2026 and (2) the explicit source-to-family table landed 21 December 2026, every source keeping its family and an undeclared one raising; owed: (1) the named rows on a Fable pass, then the admission itself, which waits on the owner because the row's 161 edges under one source string are the curation pass's count and the v5 build emits 125 under three; also still open from 8 November: the build, the context reading of the contested sets, how winning claims enter source reliability, and defects (2) to (7)",
+   "row_sha256": "b3dda87ea4c95cd456bafa4ac95040780476f42f1d03c07923c8e7399409fb56",
+   "checked": "2026-12-21"
   },
   "9.123": {
    "class": "session",
