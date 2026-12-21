@@ -446,10 +446,10 @@
    "checked": "2026-12-02"
   },
   "9.88": {
-   "class": "owner",
-   "reason": "the four BRENDA absences and six of the eight activator rows ruled 15 December 2026; the owner's confirmation is owed that W18 and W19 also take no row, the check of that day having found the cyclohydrolase reaction reversible and neither compound able to reach a live edge",
-   "row_sha256": "7e24e82929aa4e43daa9cbd778719f0bbe0ee6decab70ad9ed3b679e43c5e902",
-   "checked": "2026-12-15"
+   "class": "session",
+   "reason": "the four BRENDA absences and six of the eight activator rows ruled 15 December 2026; W18 and W19 confirmed by the owner on 21 December 2026 to take no row, the v0.4 check repeated that day on the released v5 graph with the same reading (docs/records/2026-12/brenda_activator_w18_w19_v5_recheck_2026-12-21.md); owed by a session: (c), the rebuilds, and the four absences counted again when the BRENDA table is regenerated on the Human-GEM v2.1.1 graph",
+   "row_sha256": "6465ede1a06d081791cebd21a7ae56d82962fd834549831eaa8f0835d411048d",
+   "checked": "2026-12-21"
   },
   "9.90": {
    "class": "owner",
