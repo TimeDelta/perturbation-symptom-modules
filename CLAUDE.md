@@ -436,6 +436,15 @@ a session starts works this way, and its brief says so:
   line, so the practice is the guard: replace a uniquely-anchored fragment and verify the result, rather than
   reproducing a row of thousands of characters. `tests/test_decision_log_integrity.py` checks every row's emphasis
   markers pair and holds a ceiling on line length; a lost `**` is a two-character loss of exactly this kind.
+- **The decision log's line-length ceiling is not raised; the reasoning moves to a record instead** (the owner, 21
+  December 2026, asked whether to raise the ceiling, split the long rows or keep moving reasoning into records: "just
+  keep moving reasoning to records"). The ceiling in `tests/test_decision_log_integrity.py` is 19,000 characters and
+  the comment on it calls raising it a decision to take knowingly; the owner has now taken the other way, so it stays
+  where it is and a row is not split to make room either. A ruling that would carry its row past the ceiling is
+  recorded in the row as the ruling, its date and the owner's words, with the grounds, the measurements and the
+  working in a record or draft under `docs/records/` or `docs/drafts/` that the row names. On 21 December 2026 ten
+  rows sat within 500 characters of the ceiling and eight within 150, 9.156 exactly at it, so this is the usual case
+  for a long row and not the exception.
 - **Deepen a shallow clone before running the generators** (27 October 2026). All three read `git log`, so a
   truncated history writes a plausible page that is wrong while nothing fails: in a depth-1 clone
   `generate_amendment_history.py` reported "0 amendments" where there are 6 and `generate_decision_history.py`

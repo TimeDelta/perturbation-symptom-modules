@@ -657,7 +657,7 @@
         "decision:9.57": "e503678d8cd66706cb17a12b5735c34cb7207ffdf93a7abd2b68d18ecaf1fc29",
         "decision:9.62": "0df230af3831ea935acb135be0916610c4d7c8e92deab199150e6e2c61372764",
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
-        "decision:9.122": "b3dda87ea4c95cd456bafa4ac95040780476f42f1d03c07923c8e7399409fb56",
+        "decision:9.122": "ae6f7fe6f89e19aba42718312603123f90450bfb4ddb50a8fcf5b8348f79316c",
         "item:7": "8084c468c854ea6fc64c054a521bc9f4aaca70cd87bc259e88a88c5a875ff278",
         "item:8": "39f13becda3758e73e12fffae12d49af7fd15ca8b9826120aa74fca7b7a21e2b",
         "file:mechanistic_pathway_learning/models/edge_gates.py": "7a51d15609e849a4f98c000233001500cdc3e088623adf12b849c7c29db3ca40",
@@ -665,7 +665,7 @@
         "file:experiments/run_main_model_batch.py": "9204d32a45da847db7bb8217d7a41b7357dffb9336b0c73f42d23ff470dbdf79"
       },
       "checked": "2026-12-21",
-      "checked_at_commit": "14fb4b6a",
+      "checked_at_commit": "8fd81477",
       "partner": "a2c305c9-428b",
       "figure": "07_robustness_arms",
       "source_sha256": "9110af778739ce5a2c617ba89c39696caae604edf38c55769e81e8b3295862da",
@@ -854,7 +854,7 @@
         "decision:9.57": "e503678d8cd66706cb17a12b5735c34cb7207ffdf93a7abd2b68d18ecaf1fc29",
         "decision:9.62": "0df230af3831ea935acb135be0916610c4d7c8e92deab199150e6e2c61372764",
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
-        "decision:9.122": "b3dda87ea4c95cd456bafa4ac95040780476f42f1d03c07923c8e7399409fb56",
+        "decision:9.122": "ae6f7fe6f89e19aba42718312603123f90450bfb4ddb50a8fcf5b8348f79316c",
         "item:7": "8084c468c854ea6fc64c054a521bc9f4aaca70cd87bc259e88a88c5a875ff278",
         "item:8": "39f13becda3758e73e12fffae12d49af7fd15ca8b9826120aa74fca7b7a21e2b",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
@@ -862,7 +862,7 @@
         "file:configs/registered_rules.json": "415bb24b86d7293cebf1b25cd655673fee47b2849167878343c442ea1b409629"
       },
       "checked": "2026-12-21",
-      "checked_at_commit": "14fb4b6a",
+      "checked_at_commit": "8fd81477",
       "figure": "07b_robustness_arms_as_decided",
       "source_sha256": "f341e9a1f45379bd5f7011cadab84fff057eca36081c4e6cc220c70c5bfbc11a",
       "revision": 297
@@ -1313,12 +1313,12 @@
         "decision:9.57": "e503678d8cd66706cb17a12b5735c34cb7207ffdf93a7abd2b68d18ecaf1fc29",
         "decision:9.62": "0df230af3831ea935acb135be0916610c4d7c8e92deab199150e6e2c61372764",
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
-        "decision:9.122": "b3dda87ea4c95cd456bafa4ac95040780476f42f1d03c07923c8e7399409fb56",
+        "decision:9.122": "ae6f7fe6f89e19aba42718312603123f90450bfb4ddb50a8fcf5b8348f79316c",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "file:configs/registered_rules.json": "415bb24b86d7293cebf1b25cd655673fee47b2849167878343c442ea1b409629"
       },
       "checked": "2026-12-21",
-      "checked_at_commit": "14fb4b6a",
+      "checked_at_commit": "8fd81477",
       "revision": 297
     },
     "mtp7zsmsxgy.31403": {
