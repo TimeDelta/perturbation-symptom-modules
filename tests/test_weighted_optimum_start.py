@@ -11,13 +11,17 @@ from mechanistic_pathway_learning.models.noisy_or_pathway_module_model import No
 from mechanistic_pathway_learning.models.soft_constraint_losses import evidence_weighted_binary_cross_entropy
 
 
-def small_data() -> tuple[Namespace, np.ndarray]:
+def small_data(measured: np.ndarray | None = None) -> tuple[Namespace, np.ndarray]:
     random_numbers = np.random.default_rng(0)
     outcomes = (random_numbers.random((40, 3)) < np.array([0.05, 0.2, 0.5])).astype(float)
     weights = np.where(outcomes > 0, random_numbers.uniform(0.3, 1.0, outcomes.shape), 0.0)
     frequencies = np.where(outcomes > 0, random_numbers.uniform(0.0, 1.0, outcomes.shape), np.nan)
     label_mask = random_numbers.random(outcomes.shape) > 0.1
-    return Namespace(outcomes=outcomes, weights=weights, frequencies=frequencies), label_mask
+    # every reported frequency here stands for a measured one unless the caller says otherwise; a band sets no
+    # target at all (amendment item 49), so frequency_is_measured is what the frequency-target arms read
+    frequency_is_measured = np.isfinite(frequencies) if measured is None else measured
+    return Namespace(outcomes=outcomes, weights=weights, frequencies=frequencies,
+                     frequency_is_measured=frequency_is_measured), label_mask
 
 
 def arguments_for(head: str, start: bool = True, from_frequency: bool = False) -> Namespace:
@@ -55,6 +59,20 @@ def test_frequency_targets_give_the_weighted_mean_of_the_frequencies() -> None:
     targets = np.where(positive, np.maximum(np.nan_to_num(data.frequencies, nan=0.99), 0.05), 0.0)
     weights = np.where(positive, 1.0, 0.2) * label_mask
     assert np.allclose(optimum, (weights * targets).sum(0) / weights.sum(0))
+
+
+def test_a_band_sets_no_frequency_target_and_the_positive_keeps_the_default() -> None:
+    """Amendment item 49: a band's midpoint is a number no label states, so its positive takes --positive-target."""
+    data, label_mask = small_data()
+    banded, _ = small_data(measured=np.zeros_like(data.outcomes, dtype=bool))
+    rows = np.arange(40)
+    from_measurements = weighted_constant_optimum(data, rows, label_mask, arguments_for("sigmoid", from_frequency=True))
+    from_bands = weighted_constant_optimum(banded, rows, label_mask, arguments_for("sigmoid", from_frequency=True))
+    positive = data.outcomes > 0
+    weights = np.where(positive, 1.0, 0.2) * label_mask  # the frequency mode's own pair weights, unchanged by item 49
+    plain_targets = np.where(positive, 0.99, 0.0)
+    assert np.allclose(from_bands, (weights * plain_targets).sum(0) / weights.sum(0))  # every positive took --positive-target
+    assert not np.allclose(from_measurements, from_bands)
 
 
 def test_the_flag_sets_the_noisy_or_leak_and_the_sigmoid_bias() -> None:
