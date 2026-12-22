@@ -393,3 +393,69 @@ copies (all in `data/raw/public_pages/fable_2026-12-21_presynaptic_row_correctio
   are listed at the end of step 11.
 - Nothing was committed, no CSV was touched, and the report's closing section still says Groups C and D are owed,
   which remains true.
+
+## Step 13 (fourth Fable pass, Group C only: read)
+
+- Fourth Fable pass, 21 December 2026, deliberately narrow: write the Group C section of the report (rows 8 to 11) and
+  stop. No new search, no second source, no other group, as the session asked after three passes fell back from Fable.
+- Read, and nothing else: steps 5 and 7 of this log; rows 8 to 11 of `docs/curated_presynaptic_receptors.csv`; and the
+  saved full text `exley2012_fulltext_from_pmc_page.txt` for the sentences the log does not already quote.
+- Re-ran `check_quotes.py` from the checkout's root before writing anything: 90 quotations from 2 documents against 18
+  texts, 0 pieces not found, as the session said it stands.
+- Checked step 5's per-gene summary against step 7's verbatim sentences and against the saved text itself: it holds.
+  Rows 8 to 11 all carry `effect_on_release` = 1, mechanism "ionotropic cation", PMID 22396410 and one shared quote,
+  which is the abstract's alpha5 sentence; for CHRNA4, CHRNA6 and CHRNB3 that quote says nothing about the row's own
+  gene, and for CHRNA5 it states a negative in NAc core and a requirement only in dorsal CPu.
+- Sentences taken from the saved text for the write-up, beyond those step 7 already quotes (Greek letters, the spacing
+  of units and the subscript of [DA]o as the saved copy writes them):
+  - "In dorsal CPu, we show that, in contrast to NAc core, no single type of subunit (of α4-α6, β3) is necessary to support nAChR regulation of DA release by ACh/nicotine."
+  - "We reveal that α5 subunits are essential to α4* nAChR function in CPu but not in NAc core, regions respectively associated with instrumental and habitual behaviors versus pavlovian associations."
+  (Both are quoted into the report with the Greek letters of the saved copy, which is what the checker reads.)
+- Nothing on permeation in the saved text: no sentence states the current carried by these receptors, so the mechanism
+  cell "ionotropic cation" rests on nothing in this source for any of the four rows.
+
+## Step 14 (STOPPED a fourth time: the model changed from Fable to Opus, as in steps 6, 8 and 12)
+
+- Immediately after step 13 was written to this log, this pass's model changed from Fable 5.2 to Opus 5, the same
+  fallback that stopped the three earlier passes. CLAUDE.md, Models: research is done on Fable, and a research step
+  whose model falls back from Fable is stopped and reported, not finished on the fallback model. Turning what the
+  source says into the corrected rows is research, so this pass writes no Group C section in the report, and the
+  report's closing section is left as it stands (it still says Groups C and D are owed, which remains true).
+- Done on Fable in this pass and safe to rely on: step 13, that is the reading of steps 5 and 7, of rows 8 to 11 of
+  the curated table, and of the saved full text, with the two further sentences quoted verbatim there.
+- Done on Opus after the fallback, and only what CLAUDE.md's Models section allows there: re-running the quotation
+  check, and correcting step 13's two quotations, which had been written with the Greek letters spelled out, to the
+  saved copy's own characters. The check now reports 94 quotations from 2 documents against 18 texts, 0 pieces not
+  found (90 before this pass, 4 added by step 13). `check_quotes.py` itself needed no change: the Group C quotations
+  stay in this log for now, which the checker already reads from step 11 onwards, and the saved full text is already
+  in its corpus.
+- Flushed here at the session's request, established on Fable in step 13 and written into this log after the fallback
+  rather than into the report, so that the next Fable pass starts from it instead of re-reading. Per row, what the
+  source supports and what the correction would have to say:
+  - Row 8, CHRNA4: supported, but only with a subregion and a frequency restriction. In NAc core the alpha4 subunit is
+    one of the three the regulation depends strongly on; in dorsal CPu no single subunit is necessary and the
+    normally dominant alpha4-mediated control requires alpha5. The quote the row should carry is the NAc core
+    dependence sentence of step 7, not the shared alpha5 abstract sentence, which says nothing about this gene.
+  - Row 9, CHRNA5: the paper does not support this row as it stands. For NAc core it states a negative, and the
+    requirement it does establish is confined to dorsal CPu. Either the row is restricted to CPu with the sentence
+    that alpha4 function critically requires alpha5 (step 7) or with the essential-to-alpha4-in-CPu-but-not-NAc-core
+    sentence (step 13), or it goes; it cannot be a general striatal `+1`.
+  - Row 10, CHRNA6: supported in NAc core, and this is the subunit whose selective antagonist carries the frequency
+    reversal: the alpha6-selective antagonist lowered evoked dopamine at low frequencies and raised it at 100 Hz
+    (step 7), so an unrestricted `+1` misstates the paper. In CPu alpha6 function requires beta3.
+  - Row 11, CHRNB3: supported in NAc core by the same dependence sentence; in CPu its support is indirect, through
+    alpha6 function requiring beta3.
+  - All four rows: the shared quote is the abstract's alpha5 sentence and has to be replaced on rows 8, 10 and 11,
+    which it does not speak to at all. `effect_on_release` = `1` needs two restrictions on every row, a subregion (NAc
+    core versus dorsal CPu) and a stimulation frequency (the sign at 100 Hz is the opposite of the sign at 10 Hz and
+    below); the table has no column for either, so this is the same missing-column problem as Group B's restriction.
+    The mechanism cell `ionotropic cation` rests on no sentence of this source, which states nothing about
+    permeation, so it is unsourced on all four rows and should either be emptied or carried from a second source.
+    `species_evidence` = `rodent` is right: striatal slices from knockout mice, read by fast-scan cyclic voltammetry.
+- Still owed, needing a pass on Fable: the Group C section of the report (rows 8 to 11), now a write-up from the
+  findings above and in steps 5, 7 and 13, plus the per-row second source Group C still lacks; and the Group D
+  section (rows 21, 86, 95), whose sources are read and quoted in step 11.
+- What Group C is not doing in this pass, and still owes: a second, independent source per row, under the owner's rule
+  that manual curation takes more than one source where possible. The candidates already noted and still unread are
+  Exley et al. 2008 and 2011, Cui et al. 2003, Salas et al. 2003, Grady et al. 2010 and Champtiaux et al. 2003.
+- Nothing was committed, no CSV was touched, nothing was measured on the graph and no licence was verified.
