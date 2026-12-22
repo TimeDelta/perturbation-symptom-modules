@@ -977,16 +977,16 @@
         "decision:9.158": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
         "decision:9.159": "2af4a5eae3ea15c9d1f1f40e951738cb5ff5663c4205ecda2b4116623a74b756",
         "decision:9.160": "97d5b12bbf4d0ed9114868d0c66fd5bc7b48bb73ccf2f58fbd9d83f8f98d2941",
-        "decision:9.161": "06cfe41d386306ad6eaa2e42521102575ab42a743532602ef9393ed3b84ba5b0",
+        "decision:9.161": "716d0bd265e9ed0e254ce6d1d7a922f0b65800cd6df3baca78110ada67f4c8e5",
         "item:40": "75cafd31d2be46360b9071560430276105af4c32ae11dae09c81f804f9a97ecd",
         "file:experiments/run_planted_module_readout_test.py": "d6d18367ea9078d22e6ced97b74ac77f7db689655b1fbb26ec4dffeccb45b17b",
         "file:experiments/run_planted_head_checks.py": "e69e0138fadefa1980eb9f5d16801a71bb63920ca0f292718ca86a2f904d4715"
       },
-      "checked": "2026-12-07",
-      "checked_at_commit": "4ea1f3ed",
+      "checked": "2026-12-22",
+      "checked_at_commit": "4522096e",
       "figure": "09d_planted_checks",
       "source_sha256": "62e11480a335b07d1d37689947c98f5d6d8015ba2f3a85d085d2c1dfaf015f56",
-      "revision": 265
+      "revision": 297
     },
     "a644aab5-1739": {
       "title": "Drug exposure, occupancy and clearance as decided (items 37h, 37i, 37j, 37k, 37m and 40 (1); decisions 9.107 and 9.133), with the built drug seeding in one line",
