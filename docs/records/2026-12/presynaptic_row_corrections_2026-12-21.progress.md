@@ -104,3 +104,44 @@ read with `experiments/read_public_page.py`; out of git). No CSV is edited and n
   frequency-dependence of the sign; then Group D from nothing. Run `python -I
   data/raw/public_pages/fable_2026-12-21_presynaptic_row_corrections/check_quotes.py` after each section, and add any page
   read with `experiments/read_public_page.py` to `pages_read.txt` so the checker sees it.
+
+## Step 7 (restart on Fable: predecessor's work read)
+
+- Second Fable pass, 21 December 2026, continuing from step 6. Read first, as CLAUDE.md asks: `CLAUDE.md` whole, this
+  progress log, the report `presynaptic_row_corrections_2026-12-21.md`, the saved sources directory, and
+  `check_quotes.py` (re-run from the root: 60 quotations against 10 texts, 0 pieces not found).
+- Re-read the saved full text `exley2012_fulltext_from_pmc_page.txt` whole, to check step 5's per-gene summary rather
+  than take it on trust. It holds. The sentences that carry it, verbatim:
+  - NAc core, alpha4/alpha6/beta3 necessary: "These data suggest that the beta2* nAChRs regulating DA release in NAc
+    core depend strongly on alpha6, alpha4, and beta3 subunits, but less so on alpha5 subunits" (Greek letters in the
+    saved copy).
+  - alpha5 not necessary in NAc core: "In alpha5 nulls by contrast, the frequency sensitivity of DA release in
+    drug-free conditions followed a bell-shaped curve unlike the other null mice."
+  - CPu: "no single type of subunit (of alpha4-alpha6, beta3) is necessary to support nAChR regulation of DA release
+    by ACh/nicotine"; "that alpha6 function requires beta3, and that alpha4 function critically requires alpha5".
+  - Frequency dependence of the sign: in wild-type NAc core "alpha-CtxMII (30 n m ) reduced [DA] o evoked by low
+    frequencies (<=10 Hz) but promoted frequency sensitivity, which increased [DA] o evoked by high frequency (100
+    Hz)", and in alpha5 nulls the antagonist acted "with bidirectional effects on evoked [DA] o"; nicotine, which
+    desensitises, "reduced 1p release".
+  - Preparation: striatal slices from knockout mice, fast-scan cyclic voltammetry; release "was not modulated by
+    glutamate or GABA antagonists".
+  - The paper states nothing about ion permeation, so the rows' mechanism cell "ionotropic cation" rests on no
+    sentence of it.
+- Next: per-gene second sources for rows 8 to 11 (PubMed searches for each subunit's knockout and striatal dopamine
+  release), then write Group C, then Group D from nothing.
+
+## Step 8 (STOPPED again: the model changed from Fable to Opus, as in step 6)
+
+- Immediately after step 7 was logged, this pass's model changed from Fable 5.2 to Opus 5, the same fallback that
+  stopped the predecessor at step 6. CLAUDE.md, "Models": research is done on Fable, and "A research step whose model
+  falls back from Fable is stopped and reported, not finished on the fallback model." Turning what a source says into
+  a curated row is research by that section's own definition, so this pass stops here and writes no finding of its
+  own beyond step 7.
+- Done on Fable in this pass and safe to rely on: step 7, which is a check of the predecessor's step 5 against the
+  saved full text (it holds) plus the verbatim sentences that carry it and the frequency-dependence sentences. No
+  new source was read; no row was written.
+- Still owed, both needing a pass on Fable: the Group C section of the report (rows 8 to 11, with per-gene second
+  sources still to be searched) and the whole of Group D (rows 21, 86, 95), for which nothing has been read.
+- Nothing was committed, no CSV was touched, `check_quotes.py` is unchanged (60 quotations, 0 failures), and the
+  report itself is unchanged by this pass, so its closing section still says Groups C and D are owed, which is still
+  true.

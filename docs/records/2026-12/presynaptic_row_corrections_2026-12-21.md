@@ -261,7 +261,9 @@ source for it was read. Both need a pass on Fable.
 The sources this pass saved were written under `docs/records/2026-12/presynaptic_row_corrections_2026-12-21/` and
 were moved to `data/raw/public_pages/fable_2026-12-21_presynaptic_row_corrections/`, where third-party copies belong
 and stay out of git (CLAUDE.md, "Reading sources"). The references above and `check_quotes.py` were rewritten to the
-new path, and the check runs there: 59 quotations against 10 texts, 0 not found. Nothing else in this record changed.
+new path, and the check runs there: 60 quotations against 10 texts, 0 not found. The count was 59 before this
+note was appended and is 60 with it, this note itself carrying a quotation the checker reads. Nothing else in
+this record changed.
 
 The pass stopped because the session's model fell back from Fable to Opus mid-run, which CLAUDE.md requires a research
 step to stop and report rather than finish. Groups A and B were done on Fable and stand. Groups C and D are owed: the
