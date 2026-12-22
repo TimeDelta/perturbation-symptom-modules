@@ -15,9 +15,9 @@
   },
   "1.2": {
    "class": "session",
-   "reason": "the rebuild and the redraw",
-   "row_sha256": "59ba7757bcf2e1b7889df0e9ed9a704955ecebcd25631db27062b59b3efeb94d",
-   "checked": "2026-12-02"
+   "reason": "the redraw, which waits on the owner's go-ahead under 1.1; the rebuild has run, release v0.5 of 15 December 2026 carrying orphenadrine with its label rows",
+   "row_sha256": "28d95c929b87b59e0785141bdba30d23c515c4d8ccc0d302aa196b88d6ec30d1",
+   "checked": "2026-12-22"
   },
   "4.1": {
    "class": "session",
@@ -237,9 +237,9 @@
   },
   "9.46": {
    "class": "record",
-   "reason": "its open question is 9.42 step 1, counted there; the name-resolution test is built",
-   "row_sha256": "1d57383ff46e0f189887d68b10d0c4859292afed0ed6ea78d0c55d177d467870",
-   "checked": "2026-12-02"
+   "reason": "its open question is 9.42 step 1, counted there, though release v0.5 of 15 December 2026 already carries five of the six drugs under curated-label, so that gate no longer reaches them; the name-resolution test is built; raised on 22 December 2026 and assigned to no one: whether the curated rows cover each label as fully as a fetch would",
+   "row_sha256": "22eaa6dc5f52a1d04625b8c18de1f8c5e75affba5d1ad0fcae27846e0788c0a1",
+   "checked": "2026-12-22"
   },
   "9.47": {
    "class": "session",
@@ -278,10 +278,10 @@
    "checked": "2026-12-02"
   },
   "9.53": {
-   "class": "session",
-   "reason": "the v0.5 cut, once the descriptors stage of the rebuild is done",
-   "row_sha256": "345ece6d528afecebff66441b99e0ad0e13e673138192e312b0bca2a1a62a975",
-   "checked": "2026-12-02"
+   "class": "record",
+   "reason": "the cut is ruled and made: release v0.5 of 15 December 2026, cut from the built v5 compound graph, with the descriptor table pinned as amendment item 43; nothing owed on the row",
+   "row_sha256": "2eaaee54672feb3f76b62849cc8e93f0380a3d7be3faa1d1a4736b7bd18dbd4c",
+   "checked": "2026-12-22"
   },
   "9.54": {
    "class": "session",
@@ -310,8 +310,8 @@
   "9.58": {
    "class": "session",
    "reason": "the amendment of the registered symptom list, and the literature cache per construct",
-   "row_sha256": "7e5bdaeeb40b96e80ae46cad34633ab857b09d5ff9bd6d43377c3502f30b0b7a",
-   "checked": "2026-12-05"
+   "row_sha256": "4d26e1fad4e05a89fd3f0dc152548521956e37e70eb580b43c414228483a8d0d",
+   "checked": "2026-12-22"
   },
   "9.59": {
    "class": "owner",
@@ -388,8 +388,8 @@
   "9.72": {
    "class": "owner",
    "reason": "option (a) ruled 15 December 2026, carried by the known-or-unknown column of 9.98; still the owner's whether (c) is recorded as superseded by 9.122 and whether the paper-by-paper recuration of (d) begins and where",
-   "row_sha256": "21c83e5db5c0219f7d585594fa3ccb5efffa91352ed85cdca83b169b3063f105",
-   "checked": "2026-12-15"
+   "row_sha256": "8ca6e231e7ba5986d4f572cf3685e642c3a6088be9df10c7b646eca1568b718c",
+   "checked": "2026-12-22"
   },
   "9.73": {
    "class": "owner",
@@ -484,14 +484,14 @@
   "9.96": {
    "class": "owner",
    "reason": "(a) malformation terms and the questions after it",
-   "row_sha256": "532e20f44d0d5316b78462412fff707fd8ff56f38e7c7feebcf91ead62e63f46",
-   "checked": "2026-12-02"
+   "row_sha256": "491e0f7362a5b4e43af26264273b0c7f3c7d5f39c34c22ceec2283a3507ec3b7",
+   "checked": "2026-12-22"
   },
   "9.97": {
    "class": "session",
-   "reason": "ruled 8 November and 7 December 2026; ruled 8 December 2026 on Fable's answers to the cyclase record's questions (sheet No. 2 and Nos. 58 to 65; docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md): the v5 rebuild does not wait for them, no edge into ADCY4 (no choosing genes by analogy, a general rule in CLAUDE.md) or ADCY7, the ADCY3 rows held, the Consensus tool by option (b) read by the article's licence, which Crossref's entry for the version of record or of unspecified version, once in force, verifies alone (CLAUDE.md, \"A licence is verified\"); built in code 13 December 2026: three more G beta gamma edges re-signed and the status rows of sheet Nos. 58 and 64; owed by a session: the batched rebuild, then the sign sweep of 9.86 (whether it is still rerun, 9.80 having been ruled, is open), and for the next build new code for RGS9 into ADCY5 and GNB1 and GNG2 into ADCY8 (sheet Nos. 58 and 60); owed on Fable: the search for a later description of the 1991 test of type III, Europe PMC asked again for Jiang et al. 2013, and the sweep of rows curated before the analogy rule, which does not hold the v5 rebuild; owed on Opus (CLAUDE.md, \"Models\"): the quotations taken from Consensus texts marked and checked against a second rendering, and those articles' licences verified; from the owner: the copies of Sunahara et al. 1996, Tang and Gilman 1991 and Jiang et al. 2013, the 7 December record's other questions (B13 ruled 8 December 2026: a description only, nothing built); Option A is counted under 9.81",
-   "row_sha256": "ccd5dabaee6b8c12a50fd2938a874283d320b29629d1bcb28605095a86dd6253",
-   "checked": "2026-12-13"
+   "reason": "ruled 8 November and 7 December 2026; ruled 8 December 2026 on Fable's answers to the cyclase record's questions (sheet No. 2 and Nos. 58 to 65; docs/records/2026-12/answers_cyclase_sheet_2_58_to_65_2026-12-08.md): the v5 rebuild does not wait for them, no edge into ADCY4 (no choosing genes by analogy, a general rule in CLAUDE.md) or ADCY7, the ADCY3 rows held, the Consensus tool by option (b) read by the article's licence, which Crossref's entry for the version of record or of unspecified version, once in force, verifies alone (CLAUDE.md, \"A licence is verified\"); built in code 13 December 2026: three more G beta gamma edges re-signed and the status rows of sheet Nos. 58 and 64; owed by a session: the sign sweep of 9.86, the batched rebuild having run in release v0.5 of 15 December 2026, which carries the re-signed edges (whether it is still rerun, 9.80 having been ruled, is open), and for the next build new code for RGS9 into ADCY5 and GNB1 and GNG2 into ADCY8 (sheet Nos. 58 and 60); owed on Fable: the search for a later description of the 1991 test of type III, Europe PMC asked again for Jiang et al. 2013, and the sweep of rows curated before the analogy rule, which does not hold the v5 rebuild; owed on Opus (CLAUDE.md, \"Models\"): the quotations taken from Consensus texts marked and checked against a second rendering, and those articles' licences verified; from the owner: the copies of Sunahara et al. 1996, Tang and Gilman 1991 and Jiang et al. 2013, the 7 December record's other questions (B13 ruled 8 December 2026: a description only, nothing built); Option A is counted under 9.81",
+   "row_sha256": "d772d1e89f63d7364337cb8d6fbb3c92c9836dc54d89d4824d605e881ef625f6",
+   "checked": "2026-12-22"
   },
   "9.98": {
    "class": "session",
@@ -532,8 +532,8 @@
   "9.106": {
    "class": "owner",
    "reason": "(a) whether measurements on the 20 October build are history",
-   "row_sha256": "b865a9598cea1a1acdb4be44fa4981aaf9b4f7a80a4cb8074e13b66976f71032",
-   "checked": "2026-12-05"
+   "row_sha256": "3d62b8fd1e088c61c418a0504a9d8032b683a96fe6b0f23fabe1698a13340789",
+   "checked": "2026-12-22"
   },
   "9.107": {
    "class": "session",
@@ -560,16 +560,16 @@
    "checked": "2026-12-06"
   },
   "9.112": {
-   "class": "session",
-   "reason": "the rebuild; membrane_potential_build switched to pores_and_clamped_pools on 13 December 2026, construction (c) included",
-   "row_sha256": "8cda30da4683267e1933ec611c59efbd7eebb72e9ae56d4d63f57c5a8c0d3038",
-   "checked": "2026-12-13"
+   "class": "record",
+   "reason": "ruled, registered and rebuilt: the pores_and_clamped_pools build is in release v0.5 of 15 December 2026, 61 driving_force edges into VM_c and no changes_membrane_potential edge; nothing owed on the row",
+   "row_sha256": "7fafe5b75b16584ce37d7d604abe24a644dcce3302d9e4fa0276025cb1dce2ec",
+   "checked": "2026-12-22"
   },
   "9.113": {
-   "class": "session",
-   "reason": "coded, in the registered build since 13 December 2026 (9.112); reaches a graph at the batched rebuild",
-   "row_sha256": "1074759fda7ab3e9f1cb9177705c3c0c9fc1cb21b88e8fcd3d4e18c239cda2b5",
-   "checked": "2026-12-13"
+   "class": "record",
+   "reason": "ruled, coded, and in the registered build since 13 December 2026 (9.112); release v0.5 of 15 December 2026 carries its seven calcium conductance edges into VM_c; nothing owed on the row",
+   "row_sha256": "f24943aa777c5cc228745aa5d4b9e226cdd808606adbb8730c62fee6bb1b451d",
+   "checked": "2026-12-22"
   },
   "9.114": {
    "class": "session",
@@ -580,8 +580,8 @@
   "9.117": {
    "class": "owner",
    "reason": "dextromethorphan's reading, valbenazine's identifier and targets, deutetrabenazine and sodium oxybate",
-   "row_sha256": "735ff143504fe1dadf92e3a3ea06b6476a377d7a11513702a25618ba9f96f822",
-   "checked": "2026-12-05"
+   "row_sha256": "7e85ebffdd0568b02e4d390a28c3936c750e966763d0325e80d70bdb66750ece",
+   "checked": "2026-12-22"
   },
   "9.118": {
    "class": "owner",
@@ -604,8 +604,8 @@
   "9.121": {
    "class": "owner",
    "reason": "lisuride, aspirin, diflunisal, C1 and the wrong targets; C2 waits on the own-indication pass",
-   "row_sha256": "3ddf6f4b72a47511b6c7c864bbe3d20eaa3b44276cac47a8ec95e087eb431417",
-   "checked": "2026-12-05"
+   "row_sha256": "ee900eadf7718be3b01c0832408d2579ead3c26313a345c4588147c837c667a9",
+   "checked": "2026-12-22"
   },
   "9.122": {
    "class": "session",
@@ -716,10 +716,10 @@
    "checked": "2026-12-13"
   },
   "9.152": {
-   "class": "session",
-   "reason": "built; the fine rebuild",
-   "row_sha256": "93c3428df38845d7b89c0937d2fd6632b9e66231860d471b261d6c53ee6d839e",
-   "checked": "2026-12-02"
+   "class": "record",
+   "reason": "ruled and built (1) to (6) on 24 November 2026; the fine rebuild has run in release v0.5 of 15 December 2026, which covers 42 symptoms and carries every construct the row rules on; nothing owed on the row",
+   "row_sha256": "b3e87f71dcfb456543c48545bc98efe0599adbf3561eddafa4d12abf04efee40",
+   "checked": "2026-12-22"
   },
   "9.153": {
    "class": "session",

@@ -1367,6 +1367,11 @@ the relation index already carried; the change affects the eight whose sign vari
 of which 7,321 are negative and were read as positive, 7,087 of them transcriptional repressions among
 `regulates_transcription_of`'s 41,638 edges. One consequence is registered with it: with signs in the values the
 in-degree mean can cancel, so a node with one activator and one repressor of equal weight receives zero.
+**Added 22 December 2026: the counts above are the v4 graph's, measured 16 October 2026.** On release v0.5 of
+15 December 2026 `regulates_transcription_of` holds 47,622 edges against the 41,638 counted here (read from the
+release tables on 22 December 2026). The registered rule is unchanged, since `sign / in_degree` does not depend on
+the count; what is owed is the share of edges whose sign varies, and the repression count, remeasured on the graph
+the confirmatory run reads.
 
 **10. The Open Targets statements are their own evidence class**, kept apart from gene loss (user, 11 October: "I
 accept all the suggestions under section 8 of the label review", whose row 7 states it). The weight that class
