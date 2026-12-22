@@ -772,14 +772,14 @@
   "9.161": {
    "class": "owner",
    "reason": "the follow-up of (g) was built, run and read on Fable on 5 December 2026 (docs/records/2026-12/growth_9161g_reading_2026-12-05.md), which recommends further arms before a rule is relied on; its nine questions are yours, as is how (i)'s one admission rule is chosen before the held-out evaluation",
-   "row_sha256": "06cfe41d386306ad6eaa2e42521102575ab42a743532602ef9393ed3b84ba5b0",
-   "checked": "2026-12-05"
+   "row_sha256": "716d0bd265e9ed0e254ce6d1d7a922f0b65800cd6df3baca78110ada67f4c8e5",
+   "checked": "2026-12-22"
   },
   "9.162": {
    "class": "owner",
-   "reason": "the exam's wording ruled 16 December 2026 (the combined wording: consistency reported descriptively, with the test in patients to come) and test 2's reading of a guideline's silence ruled 17 December 2026 (only what a guideline states); still the owner's: what test 2 does with contrasts where guidelines disagree, whether a faculty member is asked now to be lead recipient for STAR*D and CATIE (9.182), the construct weighting and the opposition unit, and the reading's four other questions with the treatment-data records' questions (section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md)",
-   "row_sha256": "ef50d132379bc9812c05c4b41f450f631099d93a5e6e627ec0c4acea93e85664",
-   "checked": "2026-12-17"
+   "reason": "the exam's wording ruled 16 December 2026 (the combined wording) and test 2's reading of a guideline's silence ruled 17 December 2026 (only what a guideline states); all six questions of the 8 December reading of test 1 ruled 22 December 2026 and none of them built; still the owner's: what test 2 does with contrasts where guidelines disagree, whether a faculty member is asked now to be lead recipient for STAR*D and CATIE (9.182), and the treatment-data records' questions (section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md)",
+   "row_sha256": "79f8324f59dfdb65a16a0c1e331c8a6ea313760496e31a27a8c0419e48082b96",
+   "checked": "2026-12-22"
   },
   "9.164": {
    "class": "session",
@@ -904,8 +904,8 @@
   "9.185": {
    "class": "owner",
    "reason": "waits on the owner: whether the strata are assigned at the coarse or the fine construct level, and the four assignments he may move before any real relief is scored",
-   "row_sha256": "da321b76d398f408b289b14a0dce9f19ae8c0f8c244936bec637ff61b83ff65e",
-   "checked": "2026-12-17"
+   "row_sha256": "df9fe8accd272699f8100bac96d19d1bb6ec3497f0390035dae454048d2d0c48",
+   "checked": "2026-12-22"
   }
  }
 }
