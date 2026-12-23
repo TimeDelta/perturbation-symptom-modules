@@ -1,0 +1,102 @@
+resource,sharing_class,edges_behind,edges_resting_on_it_alone
+Wang,sharing not stated,44907,25837
+SIGNOR,sharing allowed at source,43873,30657
+SPIKE_LC,sharing not stated,13788,2813
+HPRD,sharing barred or no derivatives,13085,31
+KEA,sharing not stated,11307,0
+ProtMapper,sharing allowed at source,11197,0
+HINT,sharing not stated,7659,13
+iPTMnet,sharing allowed at source,7491,23
+Cellinker,sharing not stated,7189,1560
+NetworKIN_KEA,sharing not stated,7165,0
+SPIKE,sharing not stated,7148,0
+PhosphoSite_ProtMapper,sharing allowed at source,6964,0
+CellTalkDB,sharing allowed at source,6164,248
+ConnectomeDB2025,sharing allowed at source,6147,966
+MIMP,partial evidence only,5948,0
+LRdb,sharing allowed at source,5836,0
+CellChatDB,sharing allowed at source,5755,250
+PhosphoSite_MIMP,partial evidence only,5671,0
+CellPhoneDB,sharing not stated,5229,107
+PhosphoSite,partial evidence only,5130,20
+SIGNOR_ProtMapper,sharing allowed at source,4765,0
+iTALK,partial evidence only,4568,2
+PhosphoPoint,sharing not stated,4472,0
+KEGG-MEDICUS,sharing allowed at source,4437,2142
+HPRD_MIMP,partial evidence only,4406,0
+Fantom5_LRdb,sharing allowed at source,4339,0
+talklr,partial evidence only,4284,0
+phosphoELM_MIMP,partial evidence only,4232,0
+connectomeDB2020,sharing allowed at source,3889,46
+Cui2007,sharing barred or no derivatives,3640,3
+Lit-BM-17,sharing allowed at source,3607,3
+ICELLNET,sharing allowed at source,3424,124
+REACH_ProtMapper,sharing allowed at source,3365,0
+PhosphoSite_KEA,sharing not stated,3339,0
+Ramilowski2015,sharing not stated,3249,0
+Sparser_ProtMapper,sharing allowed at source,2996,0
+IntAct,sharing allowed at source,2966,0
+InnateDB,sharing allowed at source,2907,11
+BioGRID,sharing allowed at source,2589,2
+STRING_talklr,partial evidence only,2545,0
+PhosphoSite_noref,partial evidence only,2494,0
+ACSN,partial evidence only,2492,15
+Baccin2019,partial evidence only,2238,64
+HPRD_LRdb,sharing allowed at source,2225,0
+HPRD_KEA,sharing not stated,2212,0
+EMBRACE,partial evidence only,2178,32
+SignaLink3,sharing not stated,2174,210
+hprd_ProtMapper,sharing allowed at source,2167,0
+NetPath,sharing allowed at source,2134,1
+HPRD-phos,sharing barred or no derivatives,2132,10
+HPRD_talklr,partial evidence only,2127,0
+Ramilowski2015_Baccin2019,partial evidence only,1923,0
+PhosphoNetworks,sharing not stated,1902,0
+phosphoELM_KEA,sharing not stated,1654,0
+RLIMS-P_ProtMapper,sharing allowed at source,1557,0
+CellCall,partial evidence only,1505,3
+HPMR_LRdb,sharing allowed at source,1442,0
+Reactome_LRdb,sharing allowed at source,1378,0
+HPMR_talklr,partial evidence only,1376,0
+HPMR_Cellinker,sharing not stated,1356,0
+phosphoELM,sharing barred or no derivatives,1335,6
+DIP,sharing barred or no derivatives,1279,0
+Adhesome,sharing not stated,1241,112
+DEPOD,sharing barred or no derivatives,1223,554
+Kinexus_KEA,sharing not stated,1122,0
+Guide2Pharma,sharing allowed at source,1112,26
+dbPTM,sharing not stated,1110,128
+CA1,sharing not stated,986,76
+HPMR,sharing not stated,936,0
+NCI-PID_ProtMapper,sharing allowed at source,884,0
+Wojtowicz2020,sharing allowed at source,821,0
+DLRP_talklr,partial evidence only,809,0
+CancerCellMap,sharing not stated,728,0
+DLRP_Cellinker,sharing not stated,720,0
+Macrophage,partial evidence only,715,295
+scConnect,partial evidence only,710,5
+CellChatDB-cofactors,sharing allowed at source,671,342
+CellPhoneDB_Cellinker,sharing not stated,602,0
+ELM,sharing allowed at source,584,0
+UniProt_LRdb,sharing allowed at source,532,0
+DOMINO,partial evidence only,524,0
+Reactome_ProtMapper,sharing allowed at source,495,0
+Guide2Pharma_LRdb,sharing allowed at source,468,0
+Guide2Pharma_talklr,partial evidence only,453,0
+Guide2Pharma_Cellinker,sharing not stated,446,0
+LMPID,sharing allowed at source,391,3
+BEL-Large-Corpus_ProtMapper,sharing allowed at source,384,0
+HuRI,sharing allowed at source,353,0
+TCRcuration_SignaLink3,sharing not stated,341,0
+Kirouac2010,sharing barred or no derivatives,273,25
+Li2012,partial evidence only,231,0
+PDZBase,sharing not stated,184,10
+MPPI,partial evidence only,152,0
+NRF2ome,sharing not stated,148,87
+TRIP,partial evidence only,144,83
+ARN,sharing not stated,133,74
+AlzPathway,partial evidence only,55,1
+ACSN_SignaLink3,sharing not stated,43,0
+InnateDB_SignaLink3,sharing not stated,43,0
+Reactome_SignaLink3,sharing not stated,35,0
+DeathDomain,sharing not stated,14,2

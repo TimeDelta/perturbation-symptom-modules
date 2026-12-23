@@ -144,7 +144,7 @@ TOPICS = (
                               "docs/knowledge_graph_practices_review.md", "docs/channel_conduction_audit.md", "docs/regulation_sign_recuration.md",
                               "docs/node_descriptor_columns.md", "docs/protein_descriptor_report.md", "docs/brain_expression_descriptors.md", "docs/brain_expression_pipeline_map.md", "docs/item37b_region_rule_build*.md", "docs/hpa_siletti_monotone_*.md", "docs/hpa_per_cluster_file_licence_*.md", "docs/hpa_purkinje_combination_and_atlas_scaling_*.md", "docs/hpa_latest_release_*.md",
                               "docs/item37o_vesicle_lumen_ph_*.md", "docs/primary_coupling_definition_*.md",
-                              "docs/linear_response_sign_check.md", "docs/tissue_saturation.md", "docs/data_sources.md", "docs/alternative_sources.md",
+                              "docs/linear_response_sign_check.md", "docs/tissue_saturation.md", "docs/data_sources.md", "docs/alternative_sources.md", "docs/omnipath_licences_*.md",
                               "docs/curation_candidates_*.md", "docs/krebs_oxidant_*.md", "docs/endosomal_nhe_*.md", "docs/exploration_item*_design_*.md", "docs/phosphosite_*.md", "docs/shunting_inhibition_*.md", "docs/nalcn_extracellular_calcium_*.md", "docs/signor_disputed_signs_*.md", "docs/collectri_sign_recuration_*.md",
                               "docs/zero_coupling_receptors_*.md", "docs/nax_edge_*.md", "docs/item37a_same_pore_*.md", "docs/decision_9_99_g_alpha_citations_*.md",
                               "docs/adcy3_type_iii_gbg_*.md", "docs/adcy7_jiang2013_*.md", "docs/depletes_substrate_*.md", "docs/saturation_km_class_*.md",

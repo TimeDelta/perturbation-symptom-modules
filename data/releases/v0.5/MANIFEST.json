@@ -2,7 +2,7 @@
  "version": "v0.5",
  "created": "2026-12-15",
  "git_commit": "80274838be88172e30ceb422589e8d81cc1d92f0",
- "license": "Derived data; non-commercial and share-alike (CC BY-NC-SA) because SIDER-derived rows are included; rows derived from the Comparative Toxicogenomics Database (CTD; the tables named ctd_relations_filtered and the report rows of source CTD-curated) are for non-commercial use under CTD's terms, which also ask for a citation, links to CTD and a notice to CTD (literature/CTD_TERMS.md); MedDRA term names removed from label-derived report rows; see docs/experiment_design.md section 4.4, docs/data_sources.md and docs/alternative_sources.md",
+ "license": "Derived data; non-commercial and share-alike (CC BY-NC-SA) because SIDER-derived rows are included; rows derived from the Comparative Toxicogenomics Database (CTD; the tables named ctd_relations_filtered and the report rows of source CTD-curated) are for non-commercial use under CTD's terms, which also ask for a citation, links to CTD and a notice to CTD (literature/CTD_TERMS.md); edges from OmniPath are not covered by this statement and stay under the terms of the resources behind them, some of which do not allow sharing (README.md, \"Data releases and the data layer\"; decision 9.164); MedDRA term names removed from label-derived report rows; see docs/experiment_design.md section 4.4, docs/data_sources.md and docs/alternative_sources.md",
  "licensed_term_labels_blanked": 19006,
  "notes": "v5 rebuild of 14 December 2026. graph_full is the v5 compound graph (graph_full_neuronal_split_binders_drugs_v5); graph is graph_full_neuronal_split_binders; evidence_full is evidence_full_v5; onsides, literature and clinical_trials are the v5 tables. The node-descriptor, cell-class-weight and brain-expression tables are registered by SHA-256 in preregistration amendment item 43 and regenerate from code; they are not carried here.",
  "source_pins": [
@@ -788,5 +788,12 @@
    "bytes": 55355,
    "rows": null
   }
- }
+ },
+ "amendments": [
+  {
+   "date": "2026-12-23",
+   "change": "named the terms of OmniPath's resources in the licence sentence (decision 9.164); no table changed",
+   "previous_license": "Derived data; non-commercial and share-alike (CC BY-NC-SA) because SIDER-derived rows are included; rows derived from the Comparative Toxicogenomics Database (CTD; the tables named ctd_relations_filtered and the report rows of source CTD-curated) are for non-commercial use under CTD's terms, which also ask for a citation, links to CTD and a notice to CTD (literature/CTD_TERMS.md); MedDRA term names removed from label-derived report rows; see docs/experiment_design.md section 4.4, docs/data_sources.md and docs/alternative_sources.md"
+  }
+ ]
 }

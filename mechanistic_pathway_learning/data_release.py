@@ -40,6 +40,8 @@ MANIFEST_NAME = "MANIFEST.json"
 RELEASE_LICENSE = ("Derived data; non-commercial and share-alike (CC BY-NC-SA) because SIDER-derived rows are included; "
                    "rows derived from the Comparative Toxicogenomics Database (CTD; the tables named ctd_relations_filtered and the report rows of source CTD-curated) "
                    "are for non-commercial use under CTD's terms, which also ask for a citation, links to CTD and a notice to CTD (literature/CTD_TERMS.md); "
+                   "edges from OmniPath are not covered by this statement and stay under the terms of the resources behind them, some of which do not allow sharing "
+                   "(README.md, \"Data releases and the data layer\"; decision 9.164); "
                    "MedDRA term names removed from label-derived report rows; see docs/experiment_design.md section 4.4, docs/data_sources.md and docs/alternative_sources.md")
 
 

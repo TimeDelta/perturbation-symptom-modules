@@ -782,10 +782,10 @@
    "checked": "2026-12-23"
   },
   "9.164": {
-   "class": "session",
-   "reason": "the per-resource licence check of OmniPath (on Opus since 8 December 2026, CLAUDE.md, \"Models\"); then, for any restricted resource, a ruling on what the repository publishes",
-   "row_sha256": "b4a67de208314c2db1578a44286830341f9f616a61221d72904f6eb420555abb",
-   "checked": "2026-12-08"
+   "class": "record",
+   "reason": "nothing owed: the per-resource licence check was made and the owner ruled on 23 December 2026 to keep every edge with a notice (docs/records/2026-12/omnipath_licences_2026-12-23.md)",
+   "row_sha256": "1e12d12da3dae36d361dec4b107e38de5af73fa8e44a879a50c91d29f859b34d",
+   "checked": "2026-12-23"
   },
   "9.165": {
    "class": "owner",

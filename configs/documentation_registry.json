@@ -6150,6 +6150,12 @@
       "append_only": true,
       "what": "the working log of the Fable pass that rechecked docs/records/2026-12/second_agency_carriers_uk_smpc_2026-12-23.md"
     },
+    "docs/records/2026-12/omnipath_licences_2026-12-23.md": {
+      "class": "record",
+      "recorded": "2026-12-23",
+      "append_only": true,
+      "what": "what each of 68 OmniPath resources says about sharing its data, the v0.5 edges that rest only on resources that refuse it or state nothing, the explorer's 811 edges recounted, and the owner's ruling of 23 December 2026 to keep every edge with a notice (decision 9.164)"
+    },
     "docs/records/2026-12/g_protein_plc_beta_edges_2026-12-14.md": {
       "class": "record",
       "recorded": "2026-12-14",
