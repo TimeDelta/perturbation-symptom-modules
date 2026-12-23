@@ -906,6 +906,12 @@
    "reason": "waits on the owner: whether the strata are assigned at the coarse or the fine construct level, and the four assignments he may move before any real relief is scored",
    "row_sha256": "df9fe8accd272699f8100bac96d19d1bb6ec3497f0390035dae454048d2d0c48",
    "checked": "2026-12-22"
+  },
+  "9.186": {
+   "class": "owner",
+   "reason": "the comparator is built but held: clearing it means changing six mutation tests of run_baselines.py or weakening the counts-coverage refusal, which is the owner's design choice",
+   "row_sha256": "072dd63a2b673a2fd0b610accdc51886e3eb9a077f2169cc0c32ff8556a13a3e",
+   "checked": "2026-12-23"
   }
  }
 }
