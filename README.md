@@ -170,8 +170,8 @@ in that decision's row, not there. The release counts below are rendered from th
 manifests by `experiments/generate_status.py`:
 
 <!-- generated:release_counts -->
-- `data/releases/v0.4` (created 2026-10-06, commit b1c9d02, 44 files, 1 manifest amendment): `graph_full` 33,964 nodes and 255,367 edges; `graph` 24,185 nodes and 94,786 edges; `evidence_full` 3,910 observations over 1,655 perturbations and 11 symptoms; `evidence_slice_sweeps` 861 observations over 451 perturbations and 10 symptoms; `evidence_two_entries` 861 observations over 451 perturbations and 10 symptoms.
-- `data/releases/v0.5` (created 2026-12-15, commit 8027483, 25 files, 0 manifest amendments): `graph_full` 49,652 nodes and 274,506 edges; `graph` 49,392 nodes and 273,126 edges; `evidence_full` 9,834 observations over 2,805 perturbations and 42 symptoms.
+- `data/releases/v0.4` (created 2026-10-06, commit b1c9d02, 44 files, 2 manifest amendments): `graph_full` 33,964 nodes and 255,367 edges; `graph` 24,185 nodes and 94,786 edges; `evidence_full` 3,910 observations over 1,655 perturbations and 11 symptoms; `evidence_slice_sweeps` 861 observations over 451 perturbations and 10 symptoms; `evidence_two_entries` 861 observations over 451 perturbations and 10 symptoms.
+- `data/releases/v0.5` (created 2026-12-15, commit 8027483, 25 files, 1 manifest amendment): `graph_full` 49,652 nodes and 274,506 edges; `graph` 49,392 nodes and 273,126 edges; `evidence_full` 9,834 observations over 2,805 perturbations and 42 symptoms.
 <!-- /generated:release_counts -->
 
 ### Supporting evidence
