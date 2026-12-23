@@ -385,3 +385,85 @@ fallback model." So this restart stops here, as its predecessor did.
   restated in a section of this restart's own.
 - **Done after the switch, as clerical work only**: this stop note and the status note in the record. No source was
   judged, no row written or changed and no claim made after the switch.
+
+---
+
+# Second restart (third Fable pass), 23 December 2026
+
+- **Model.** The system prompt of this pass names the model Fable 5.2 (`claude-fable-5-2`). The work is research and
+  runs on Fable. If a notice changes the model, the pass stops and says so here.
+- **Scope**, as its brief sets it and nothing else: read the 42 medications of `epmc_wide_digest.txt` whose parts no
+  pass has read (all but betahistine, bromazepam, moclobemide, sulpiride and hydroxybutyrate); follow a promising hit
+  to its abstract through Europe PMC; add a row through `rows_build.py` where the evidence supports one; candidates
+  that an owner question decides are named, not written as rows. Out of scope: batch F (the eight of section 9.1,
+  not retried), the 38 v5 medications, AGNP, CPIC's policy, licences and bibliography entries, the UK eMC, items 3
+  and 5 of section 12.2. No commit, no push.
+- The digest is read at `data/raw/public_pages/fable_2026-12-23_p5resume/epmc_wide_digest.txt` (moved out of git at
+  filing).
+
+## S-step 0. Read the predecessors' work (no source re-read)
+
+Read: both blocks of this log with their stop notes, the record, the rows file, the tools. Next: check the digest's
+SHA-256, list its medications, read them in the digest's order.
+
+## S-step 1. The 42 unread digest parts, read in the digest's order
+
+Digest SHA-256 checked: 8bede96690fb199d01534ce29fe3bffbfaa4093b94c13308133db1db74387207, as the filing note gives it.
+Read with a copy of `digest_view.py` whose path points at the moved digest (the tool beside this log is unchanged),
+and, where a part is long or a hit promising, the abstract itself from the saved Europe PMC response. "Nothing"
+below means: no hit names a member enzyme as clearing the medication; it is not a finding that none clears it.
+
+- **articaine** (A 1, B 1; one paper): PMID 9241093 (Vree et al., Br J Clin Pharmacol 1997): "55% of articaine was
+  hydrolysed by plasma (20%) and tissue (35%) esterase activity to the metabolite articainic acid". An activity,
+  no member. Nothing; the family row stands. Next: etomidate.
+- **etomidate** (A 32, B 20): the hits concern its effects (steroidogenic P450s it inhibits, pseudocholinesterase it
+  does not inhibit, PMID 7377532, 7377533, 493334), a pharmacogenetic association study of anaesthetic depth
+  (PMID 36246646: CYP2C9 and UGT1A9 variants associated with depth scores, no clearance measured), and analogues
+  (ET-26, methoxycarbonyl etomidate). None names the esterase that hydrolyses it. Nothing. Next: naratriptan.
+- **naratriptan** (A 1, B 3): receptor pharmacology only. Nothing. Next: lasmiditan.
+- **lasmiditan** (A 1, B 0): PMID 33287305, a review of interactions; its one sentence lists CYP3A4 inhibitors among
+  the interactions discussed and attributes nothing. Nothing. Next: oxcarbazepine.
+- **oxcarbazepine** (A 48, B 44): most hits are about what it induces or inhibits in other medications, or about
+  variant associations with the active metabolite's concentration (UGT2B7, UGT1A9, ABCC2; association studies, no
+  reaction phenotype). Two hits do name members for the reduction that clears the parent: PMID 36310032 (Ichida et
+  al., Drug Metab Dispos 2023) measures the contribution of each cytosolic reductase in human liver and puts this
+  medication among those "predominantly catalyzed by cytosolic isoforms"; a follow-up search found
+  **PMID 25063510** (Malatkova et al., Chem Biol Interact 2014), human liver subcellular fractions and recombinant
+  enzymes, naming AKR1C1, AKR1C2, AKR1C3, AKR1C4 as the highest activities with CBR1 and CBR3 significant. The US
+  label names "cytosolic reductases" with no member, so these papers name the members the label leaves open.
+  **Candidate rows**, two human in-vitro sources. Next: oxymorphone.
+- **oxymorphone** (A 10, B 45): nearly every hit treats this medication as the metabolite of another opioid, so the
+  enzymes named (CYP2D6, CYP3A) are those forming it, not clearing it. For its own clearance the label names UGT with
+  no member. A follow-up search (`ABSTRACT:"oxymorphone" AND (UGT2B7 OR glucuronosyltransferase)`, saved
+  `b707718426bd4b24.txt`, 3 hits) returned no reaction-phenotyping study of this medication's own glucuronidation:
+  PMID 27692933 phenotypes the parent opioid's glucuronidation (UGT2B7, UGT2B4), not this one's, and PMID 38171419 is
+  a simulation whose UGT2B7 phenotype is applied to this medication without measuring it. **Nothing** that names a
+  member for this medication's own clearance; the family row stands. Next: phenelzine.
+
+## STOP (twice over). A safety classifier stopped one reply, and the model then fell back from Fable 5.2 to Opus 5
+
+Two things ended this third pass, in this order, both on 23 December 2026:
+
+1. **A safety classifier stopped a reply** mid-way through the oxymorphone step (the reply that was about to log
+   oxcarbazepine's and oxymorphone's findings and to read the next medications). The pass did not reproduce that
+   reply's content; it wrote the two findings to this log in a fresh, shorter reply instead, which is why the
+   oxcarbazepine and oxymorphone entries above are compressed. The same classifier has stopped the batch-F step of the
+   8 December record on every model that tried it (section 12.2, item 1); this is the second kind of step it has
+   stopped in this line of work.
+2. **A system notice then changed this session's model to Opus 5** (`claude-opus-5`). CLAUDE.md, "Models": research
+   runs on Fable and "A research step whose model falls back from Fable is stopped and reported, not finished on the
+   fallback model." So the pass stops here, as both of its predecessors did.
+
+- **Done on Fable 5.2 (S-step 0 and S-step 1 as far as it got): 6 of the 42** digest parts read - articaine,
+  etomidate, naratriptan, lasmiditan, oxcarbazepine, oxymorphone - with two follow-up Europe PMC searches
+  (oxcarbazepine's reductases, saved `a79d6c8fcec4abdf.txt`; oxymorphone's glucuronidation, saved
+  `b707718426bd4b24.txt`), both answered 200 at one request a second. Every reading is logged above.
+- **Not done**: the remaining **36** digest parts (phenelzine onward in the digest's order: phenelzine,
+  pyridostigmine, remifentanil, rivastigmine, scopolamine, benztropine, butorphanol, chlordiazepoxide, disulfiram,
+  droperidol, dyclonine, fluphenazine, flurazepam, hydroxyzine, isocarboxazid, mepivacaine, meprobamate,
+  methohexital, methsuximide, molindone, neostigmine, pentazocine, primidone, procaine, prochlorperazine,
+  thiothixene, tranylcypromine, trihexyphenidyl, benperidol, dothiepin, ethotoin, methysergide, pergolide,
+  procyclidine, secobarbital, thiopental); and **the two oxcarbazepine rows were not written** - the reading that
+  supports them is above, and a later Fable pass can write them from the two saved responses without refetching.
+- **No row was written or changed by this pass**, so the rows file still holds the restart's five rows. **Nothing was
+  judged after the switch**: this stop note and the record's closing block are the only text written on Opus 5.

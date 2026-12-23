@@ -340,3 +340,38 @@ this block says what the restart did and where it stopped.*
   betahistine, bromazepam, moclobemide and sulpiride); the grouping correction of the brief's scope item 3, which
   stands in section 1.1 above and was not restated in a section of the restart's own; and everything the first pass
   listed as owed, items 3 and 5 of section 12.2 included.
+
+## Added 23 December 2026 by the third Fable pass (stopped by a classifier, then by a model switch)
+
+*Its log is the block headed "Second restart (third Fable pass)" in
+`clearing_enzyme_coverage_resume_2026-12-23.progress.md`. Its scope was the 42 digest parts no pass had read. The
+sections above are left as their passes wrote them.*
+
+- **Model.** The pass ran on Fable 5.2 (`claude-fable-5-2`), as its system prompt stated. Two things ended it: a
+  safety classifier stopped one reply mid-way through the oxymorphone step (the content was not reproduced; the
+  findings were rewritten more briefly into the log), and a system notice then changed the model to **Opus 5**
+  (`claude-opus-5`), so the pass stopped by CLAUDE.md "Models". Only this block and the log's stop note were written
+  after the switch; no source was judged and no row written or changed.
+- **Six of the 42 were read**: articaine, etomidate, naratriptan, lasmiditan, oxcarbazepine, oxymorphone, with two
+  follow-up Europe PMC searches (one request a second, both answered 200). **No row was written** - the pass stopped
+  before it reached `rows_build.py` - so the rows file still holds the restart's five rows.
+- **Two candidate rows stand ready to be written, for oxcarbazepine.** Its US label names "cytosolic reductases" with
+  no member; two human in-vitro studies name the members. **PMID 25063510** (Malatkova, Havlikova and Wsol,
+  *Chemico-Biological Interactions* 2014, DOI 10.1016/j.cbi.2014.07.005; Europe PMC response saved
+  `a79d6c8fcec4abdf.txt`, read today) worked in human liver subcellular fractions and with recombinant carbonyl
+  reducing enzymes: the reduction "was shown to occur largely in the liver cytosol rather than liver microsomes", and
+  of eight enzymes tested "six reductases were identified to contribute", with "The highest activities ... demonstrated
+  by AKR1C1, AKR1C2, AKR1C3, and AKR1C4" and the contribution of CBR1 and CBR3 "also significant, although their role
+  in oxcarbazepine metabolism in vivo is unclear". **PMID 36310032** (Ichida et al., *Drug Metabolism and Disposition*
+  2023, DOI 10.1124/dmd.122.001037; saved in the wide sweep, `7d024aa9976f5d1d.txt`, and again today) quantified each
+  isoform's contribution in human liver and puts this medication among those whose reductase activities "were
+  predominantly catalyzed by cytosolic isoforms, and the sum of the contributions of individual cytosolic reductases
+  was almost 100%". Two independent human in-vitro sources, so the rows would not be single-source. A later Fable pass
+  can write them from those two saved responses without refetching; the pass names the candidates and wrote no row.
+- **The other four gave nothing** (no hit names a member enzyme clearing the medication; not a finding that none
+  does): articaine (one paper, an esterase activity with no member), etomidate (hits concern enzymes it inhibits and
+  an association study of anaesthetic depth), naratriptan (receptor pharmacology), lasmiditan (one review, which
+  attributes nothing). For oxymorphone every hit treats it as another opioid's metabolite, so the enzymes named form
+  it rather than clear it, and a follow-up search found no reaction-phenotyping study of its own glucuronidation.
+- **Still owed after this pass**: **36 of the 42** digest parts, listed in the log's stop note; oxcarbazepine's two
+  rows; and everything the earlier passes list as owed.
