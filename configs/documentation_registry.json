@@ -6221,6 +6221,16 @@
       "recorded": "2026-12-21",
       "append_only": true,
       "what": "item (3) of decision 9.88 rechecked on the released v5 graph (data/releases/v0.5/graph, the rebuild of 14 December 2026) on 21 December 2026, after the check of 15 December was taken on data/releases/v0.4/graph_full: MAR04503 still cytosolic and reversible, no metabolite node for 2',5'-ADP or 5'-ADP, and 5'-ADP still mapping to the currency metabolite ADP, so the v0.4 reading carries over and neither W18 nor W19 takes a row, which the owner confirmed that day; nothing built, item (c) still owed"
+    },
+    "docs/drafts/item_48_recount_reconciliation_2026-12-23.md": {
+      "class": "draft",
+      "recorded": "2026-12-23",
+      "what": "the Fable reading that reconciles amendment item 48's recount against the v5 rebuild of 22-23 December 2026: which population each of 72, 61 and 166 counts, why 61 to 72 does not test item 48's \"about six pairs\", and the five questions left for the owner"
+    },
+    "docs/drafts/item_48_recount_reconciliation_2026-12-23.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-23",
+      "what": "the progress log of that reading, appended after each source read"
     }
   }
 }
