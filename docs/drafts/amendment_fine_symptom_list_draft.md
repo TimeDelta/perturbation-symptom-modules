@@ -1,8 +1,11 @@
-# Draft amendment item 41: the fine symptom list (for the owner; not registered)
+# Amendment item 51: the fine symptom list (drafted 27 November 2026, registered 23 December 2026)
 
 **Status.** DRAFT, written 27 November 2026 for the owner to read, and committed to `docs/drafts/` the same day
 at the owner's request ("Just merge and push everything. I'll review it later"), before the owner had read it.
-Nothing here is registered: `docs/preregistration.md` is unchanged and no `Amends:` trailer has been written. Under the
+**Registered on 23 December 2026 as item 51** of `docs/preregistration.md`, after the owner ruled its one open
+reading ("coarse as secondary descriptive") and decision 9.61 as (c). No `Amends:` trailer: none of the thirteen
+registered rules names a crosswalk file or lists the constructs, re-checked on 23 December 2026 rather than
+assumed (three mention a symptom in passing, and `membrane_potential_build` only matches on "construction"). Under the
 rule of 13 November 2026 ("don't automatically push to origin unless you're sure you actually understood me"), this
 draft rests on my reading of the owner's rulings in several places, so registering it waits for the owner to confirm
 those readings.
@@ -33,6 +36,8 @@ free number when it is registered.
 **Added 8 December 2026:** item 41 is registered on `main` as decision 9.92's amendment of 7 December 2026, so this
 draft takes the next free number when it is registered; the title and the paragraph that says `docs/preregistration.md`
 holds no item 41 describe 27 November 2026.
+**Added 23 December 2026:** `docs/preregistration.md` now holds 51 items, the last numbered 50, so the next free
+number is 51 and this draft is renumbered to it. The paragraphs above describe 27 November and 8 December 2026.
 
 ---
 
@@ -41,10 +46,12 @@ holds no item 41 describe 27 November 2026.
 Amendment, [date of registration], written before any lockbox run and before the held-out set has been drawn
 (decision 1.1 is open).
 
-**41. The registered symptom list is the fine construct list of `docs/symptom_crosswalk_fine.csv`: 42 constructs
+**51. The registered symptom list is the fine construct list of `docs/symptom_crosswalk_fine.csv`: 42 constructs
 derived from the 24 registered coarse constructs and four additions, one per HPO root and named by it, with
-merging left to the model as an output and not an input (decision 9.58, with the crosswalk as decisions 9.74, 9.115,
-9.116 and 9.152 left it)** (the owner, 16 October 2026: "Intellectual disability should be separate from cognitive
+merging left to the model as an output and not an input; the coarse list of `docs/symptom_crosswalk.csv` stays
+registered beside it as a secondary descriptive reading, reported and not scored (decision 9.58, with the crosswalk
+as decisions 9.74, 9.115, 9.116 and 9.152 left it; the owner, 23 December 2026: "coarse as secondary
+descriptive")** (the owner, 16 October 2026: "Intellectual disability should be separate from cognitive
 impairment, preferably with the ability for them to merge based on the data because I don't want to risk inheriting
 the existing nosology ... the whole point of this project is creating the basis for a new psych nosology" and "Do it.
 Finely grained symptoms is the goal"). Decision 9.58 holds the ruling and is the authority for this item. It recorded
@@ -219,7 +226,8 @@ where a coarse construct is scored)". Under this item that parenthesis has nothi
 **f. What this item supersedes in the earlier text, which is kept as the record.**
 - The opening line's frozen "symptom set ... (docs/symptom_crosswalk.csv ...)". The scored list is now the fine list
   of (c). The coarse crosswalk stays registered as the source the fine list is derived from, with its HPO term
-  exclusions, which the fine constructs inherit. **[Reading R1]**
+  exclusions, which the fine constructs inherit, and in its own right as a secondary descriptive reading, reported
+  and not scored. **[R1, ruled by the owner 23 December 2026]**
 - The 7 October 2026 "Not added" bullet, for intellectual disability alone ("intellectual disability and speech
   delay (developmental, not a symptom state)"). Speech delay and the bullet's other exclusions stand until decision
   9.96's candidate pool is built. **[Reading R8]**
@@ -233,8 +241,10 @@ where a coarse construct is scored)". Under this item that parenthesis has nothi
   changed by decisions 9.61 and 9.96. **[Reading R11]**
 
 **g. What stays open, and is deliberately not registered here.**
-- **The intellectual disability scale, decision 9.61**, which is the owner's: options (a) to (d). This item
-  registers intellectual_disability as a construct of the list. It does not choose between (a) keeping all 734 genes
+- **The intellectual disability scale, decision 9.61, ruled by the owner on 23 December 2026 as (c)**: keep every
+  gene and weight the construct's loss share to a median construct's. That weight is a registered quantity, so it
+  needs its own amendment item beside this one, registered before the draw while it is outcome-blind; this item
+  registers only the list. What it does not choose between was (a) keeping all 734 genes
   whose only label it is, (b) admitting only genes with a second, state-construct label, (c) weighting its loss share
   to a median construct's, or (d) holding it out of training and reading it as a held-out construct. Option (d) would
   change it from a trained and scored construct into a read-only one, so the scored list waits on 9.61 for this one
@@ -278,12 +288,14 @@ set has been drawn, decision 1.1 being open, so no confirmatory result existed t
 
 ## The readings, for the owner to confirm
 
-- **R1. What "the registered symptom list" is, and what amending it does.** 9.58 says only "the registered symptom
-  list is amended before v0.5". I read the list as the one the registration's opening freezes, extended on 7 October
-  2026 and by item 1. I read "amended" as: the fine list replaces the coarse list as the list scored, and the coarse
-  crosswalk stays registered as the source the fine list is derived from. The alternative is to register both levels
-  side by side, with the coarse list scored as a secondary reading. Nothing in 9.58 asks for that, and "merging is an
-  output of the model, not an input" argues against it.
+- **R1. Ruled by the owner, 23 December 2026: "coarse as secondary descriptive".** 9.58 says only "the registered
+  symptom list is amended before v0.5". This draft had read "amended" as the fine list replacing the coarse list as
+  the list scored, and had rejected registering both levels side by side with the coarse list **scored** as a
+  secondary reading, because "merging is an output of the model, not an input" argues against it. The owner's ruling
+  is neither: both levels are registered, the fine list is the one scored, and the coarse list is reported
+  descriptively and not scored. So the argument against a scored coarse reading stands as written, and the item now
+  registers a descriptive one beside it. What "descriptive" commits to is not settled here: it carries no alpha, no
+  floor and no bootstrap, because nothing is tested on it.
 - **R2. The list "as the rulings left it" is today's 42, not 9.58's 38.** The draft registers the crosswalk as it
   stands on `main` (last changed `72dcf89`). That includes 9.74, 9.115, 9.116 and 9.152, each cited for what it
   changed.
@@ -325,7 +337,7 @@ set has been drawn, decision 1.1 being open, so no confirmatory result existed t
 - It is a commit that acts on the session's reading of the owner. Under the rule of 13 November 2026 it is shown to
   the owner and pushed only after they confirm.
 - The status cell of 9.58 ("owed by a session before v0.5: the amendment of the registered symptom list ...") needs a
-  uniquely anchored replacement, not a rewrite of the row, saying the amendment is registered as item 41. The
+  uniquely anchored replacement, not a rewrite of the row, saying the amendment is registered as item 51. The
   literature cache stays owed.
 - The generators under "Documents" in `CLAUDE.md`, run in a second commit after the change to
   `docs/open_decisions.md`, then `pytest tests/test_documentation_process.py -q` and the full suite.

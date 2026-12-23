@@ -310,8 +310,8 @@
   "9.58": {
    "class": "session",
    "reason": "the amendment of the registered symptom list, and the literature cache per construct",
-   "row_sha256": "4d26e1fad4e05a89fd3f0dc152548521956e37e70eb580b43c414228483a8d0d",
-   "checked": "2026-12-22"
+   "row_sha256": "f4c5575c794ae3dd008dd0cb99fc269f9190c8af4fc44dc8b445e61e9a6e5c3c",
+   "checked": "2026-12-23"
   },
   "9.59": {
    "class": "owner",
@@ -326,10 +326,10 @@
    "checked": "2026-12-21"
   },
   "9.61": {
-   "class": "owner",
-   "reason": "(a) to (d) on intellectual disability",
-   "row_sha256": "419ea86a3d3f0f3f666a33b2d74a24ff8291ee3ad4fb2525646a4454655ff7f4",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "ruled 23 December 2026 as (c): keep all 848 genes and weight the construct's loss share to a median construct's, about 0.09 of its current share; owed by a session is its own amendment item, since a construct's loss weight is a registered quantity as items 12 and 12a register the Open Targets class weight, and it has to be registered before the draw under 1.1 while it is outcome-blind",
+   "row_sha256": "5c6cab7b4046ceb8029ee764e075ba59f2f0ea9736f4209e1a4f62179f9a1b18",
+   "checked": "2026-12-23"
   },
   "9.62": {
    "class": "owner",
