@@ -37,9 +37,9 @@
       },
       "fingerprints": {
         "decision:1.1": "57aadc2afe7a73cb0b68f522fb93bf42e6d6bc7e09296622d094ea2645635992",
-        "decision:9.106": "b865a9598cea1a1acdb4be44fa4981aaf9b4f7a80a4cb8074e13b66976f71032",
-        "decision:9.117": "735ff143504fe1dadf92e3a3ea06b6476a377d7a11513702a25618ba9f96f822",
-        "decision:9.121": "3ddf6f4b72a47511b6c7c864bbe3d20eaa3b44276cac47a8ec95e087eb431417",
+        "decision:9.106": "3d62b8fd1e088c61c418a0504a9d8032b683a96fe6b0f23fabe1698a13340789",
+        "decision:9.117": "7e85ebffdd0568b02e4d390a28c3936c750e966763d0325e80d70bdb66750ece",
+        "decision:9.121": "ee900eadf7718be3b01c0832408d2579ead3c26313a345c4588147c837c667a9",
         "decision:9.16": "5ea908dc33e97c3369abb50eaf2d334c729aa4778ecd7d53f82640220e36ce4e",
         "decision:9.78": "7791147af80ca5f00d53f87da3efdda4086c376d3e6aca620d58ac106bf731d2",
         "decision:9.81": "df123ee3b35510d0f5df12f5fb363a8ac0c3ab27ca0bcb34575ec9868b0d1fe7",
@@ -59,11 +59,11 @@
         "file:mechanistic_pathway_learning/models/root_finder.py": "3ebedb8771b4eb081fff04a601acb98d2970f23153e3f4d45c8751e757bbd5ef",
         "file:mechanistic_pathway_learning/evaluation/experiment_data.py": "a92835b4331b9135623432b1552a05ee4cb9202f3053a685d25b5c726a0f6426"
       },
-      "checked": "2026-12-21",
-      "checked_at_commit": "bdbd173e",
+      "checked": "2026-12-23",
+      "checked_at_commit": "49336593",
       "partner": "64d7b2e6-81e2",
       "figure": "01_pipeline",
-      "source_sha256": "b431210982feeedb5fc777d7e998a3d7056ac1e905c796b7c81178e2fbae0b59",
+      "source_sha256": "60132688905e7c562586812a6d9f967f3343db7c7842a6e8e3b4fd35661b26ca",
       "revision": 297
     },
     "2d0e94ac-2bbc": {
@@ -92,7 +92,7 @@
       },
       "fingerprints": {
         "decision:1.1": "57aadc2afe7a73cb0b68f522fb93bf42e6d6bc7e09296622d094ea2645635992",
-        "decision:1.2": "59ba7757bcf2e1b7889df0e9ed9a704955ecebcd25631db27062b59b3efeb94d",
+        "decision:1.2": "28d95c929b87b59e0785141bdba30d23c515c4d8ccc0d302aa196b88d6ec30d1",
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
         "decision:9.78": "7791147af80ca5f00d53f87da3efdda4086c376d3e6aca620d58ac106bf731d2",
         "decision:9.165": "b9cfdf8b4f952dc29c062dc889a90338bb0e7a2be77e7dbff17bd13c80c82f9c",
@@ -105,14 +105,14 @@
         "file:experiments/run_baselines.py": "ad05f3ed6f32a4b4c999cbea99872cdd127de6b6440d7206aeb5e307ae1b5e1d",
         "file:configs/registered_rules.json": "415bb24b86d7293cebf1b25cd655673fee47b2849167878343c442ea1b409629"
       },
-      "checked": "2026-12-21",
-      "checked_at_commit": "bdbd173e",
+      "checked": "2026-12-23",
+      "checked_at_commit": "49336593",
       "figure": "02_fit_and_test",
       "source_sha256": "2ed0106acc2f6853b019a3c6037bbab2723455a3bdbc94a34a22b25ef02388b5",
       "revision": 297
     },
     "236f9823-56fb": {
-      "title": "What the graph holds, as decided (v5 and 9.112 additions dashed)",
+      "title": "What the graph holds, as decided (v5 built, what is ruled and not yet built listed)",
       "state": "decided",
       "depicts": {
         "decisions": [
@@ -140,8 +140,8 @@
         ]
       },
       "fingerprints": {
-        "decision:9.106": "b865a9598cea1a1acdb4be44fa4981aaf9b4f7a80a4cb8074e13b66976f71032",
-        "decision:9.112": "8cda30da4683267e1933ec611c59efbd7eebb72e9ae56d4d63f57c5a8c0d3038",
+        "decision:9.106": "3d62b8fd1e088c61c418a0504a9d8032b683a96fe6b0f23fabe1698a13340789",
+        "decision:9.112": "7fafe5b75b16584ce37d7d604abe24a644dcce3302d9e4fa0276025cb1dce2ec",
         "decision:9.107": "4856033d98b2c5621e4ca6cb9bd066f81493d7391081439bea87452a6e42d96e",
         "decision:9.133": "b20acbaf93ab276fd3e70af30313b790a784d671f9659e19b35515de792e6f6b",
         "decision:9.151": "67e6fc1120d97663afb79bf71c97d64c3fd9cc25d9055d896383c5e52925ad3e",
@@ -158,12 +158,12 @@
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09",
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8"
       },
-      "checked": "2026-12-14",
-      "checked_at_commit": "37341460",
+      "checked": "2026-12-23",
+      "checked_at_commit": "49336593",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
-      "source_sha256": "45b2d79afc896648a173e6fd095085fe60457a5b5af893728f420e2c7be3266a",
-      "revision": 280
+      "source_sha256": "6ce03759f6cade84e92ef0340e4e096d569e56b84d0dd4b7910b7d437f4e1476",
+      "revision": 297
     },
     "081c3c6e-6907": {
       "title": "The encoder settles one linear field, then scales it",
@@ -398,15 +398,15 @@
       },
       "fingerprints": {
         "decision:9.87": "2f673c985cb0f855e65257c81fcf9011c75aed4632eca129550cd58b3408f4fb",
-        "decision:9.112": "8cda30da4683267e1933ec611c59efbd7eebb72e9ae56d4d63f57c5a8c0d3038",
+        "decision:9.112": "7fafe5b75b16584ce37d7d604abe24a644dcce3302d9e4fa0276025cb1dce2ec",
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "a24217b9febb7317233f761262d69369d41fbb0e294c1f9e988826f52dc688f6",
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8"
       },
-      "checked": "2026-12-13",
-      "checked_at_commit": "6718f14e",
+      "checked": "2026-12-23",
+      "checked_at_commit": "49336593",
       "figure": "14_membrane_potential_as_built",
-      "source_sha256": "f7a7da32638c6c611c972030099285994270219e2cb7ec100d27b0d506ef20ad",
-      "revision": 280
+      "source_sha256": "92ae45ec32ccb9ce6d7c97f064cfb1e38e6621b96402dfa5fb5e425e7a601ea7",
+      "revision": 297
     },
     "88631e83-33d4": {
       "title": "Membrane potential, as decided (9.112, 9.113)",
@@ -432,8 +432,8 @@
         ]
       },
       "fingerprints": {
-        "decision:9.112": "8cda30da4683267e1933ec611c59efbd7eebb72e9ae56d4d63f57c5a8c0d3038",
-        "decision:9.113": "1074759fda7ab3e9f1cb9177705c3c0c9fc1cb21b88e8fcd3d4e18c239cda2b5",
+        "decision:9.112": "7fafe5b75b16584ce37d7d604abe24a644dcce3302d9e4fa0276025cb1dce2ec",
+        "decision:9.113": "f24943aa777c5cc228745aa5d4b9e226cdd808606adbb8730c62fee6bb1b451d",
         "decision:9.129": "4eef0bc91f4c6b84914a899576f6076e3b93e289d9dab6ae993d8fce9941b47d",
         "decision:9.132": "8e87bf4fe3fe650eedea2eac32e93a11f53a1b70f213198c9235ec3ae44d6234",
         "decision:9.118": "5842a97273cfac3059a9dcbd157626b2b7013ca4f194405572a6b87497397d2b",
@@ -444,11 +444,11 @@
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8",
         "file:docs/item37_rulings_draft_2026-11-13.md": "befaf026c7e86aae5d2d61ebd9d4eb3b7129ca06236d386d400f70882ff1b0c9"
       },
-      "checked": "2026-12-13",
-      "checked_at_commit": "6718f14e",
+      "checked": "2026-12-23",
+      "checked_at_commit": "49336593",
       "figure": "15_membrane_potential_as_decided",
-      "source_sha256": "fcf713c1f9adba5e43170673c131e68fee033556c909ba339216c6ea444879d6",
-      "revision": 280
+      "source_sha256": "d6b124e1230ee69240809c0b422eb08fd1c38c368ad549bc44318f1e577eb31e",
+      "revision": 297
     },
     "15dbd45a-f218": {
       "title": "The head reads the field through sparse modules",
@@ -688,18 +688,18 @@
         ]
       },
       "fingerprints": {
-        "decision:9.106": "b865a9598cea1a1acdb4be44fa4981aaf9b4f7a80a4cb8074e13b66976f71032",
+        "decision:9.106": "3d62b8fd1e088c61c418a0504a9d8032b683a96fe6b0f23fabe1698a13340789",
         "decision:9.114": "c7455954987cf3dd7d8d9603e11e630ff5812f61d16ab1f6823378bdacf23adb",
         "decision:9.87": "2f673c985cb0f855e65257c81fcf9011c75aed4632eca129550cd58b3408f4fb",
         "file:mechanistic_pathway_learning/graph/drug_entry_nodes.py": "c34afe24bb0d93104f758a5486dbe017e44a699cda74829cc88937b6671e9d53",
         "file:mechanistic_pathway_learning/graph/brenda_enzyme_regulation.py": "0409c5bc91200e8333c2086978510bb030a8c82bc9e82aa193f02138a2b40695",
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8"
       },
-      "checked": "2026-12-13",
-      "checked_at_commit": "6718f14e",
+      "checked": "2026-12-23",
+      "checked_at_commit": "49336593",
       "figure": "03_graph_as_built",
-      "source_sha256": "ca70256406d9aae4aa82f648aae110329a6b229f57bb1a4ef2872abf273500f1",
-      "revision": 280
+      "source_sha256": "6703006dc6b4c3bafb88dd306d5bcecf266fa41c3b24ef143678b0b614f68e3e",
+      "revision": 297
     },
     "713638b8-497a": {
       "title": "Modules, as decided (9.158)",
@@ -791,10 +791,10 @@
         "decision:9.78": "7791147af80ca5f00d53f87da3efdda4086c376d3e6aca620d58ac106bf731d2",
         "decision:9.81": "df123ee3b35510d0f5df12f5fb363a8ac0c3ab27ca0bcb34575ec9868b0d1fe7",
         "decision:9.90": "af3439b8795051183d6e39e0da5468fbef15cac5ced7df10d8088a71b66973ee",
-        "decision:9.106": "b865a9598cea1a1acdb4be44fa4981aaf9b4f7a80a4cb8074e13b66976f71032",
+        "decision:9.106": "3d62b8fd1e088c61c418a0504a9d8032b683a96fe6b0f23fabe1698a13340789",
         "decision:9.107": "4856033d98b2c5621e4ca6cb9bd066f81493d7391081439bea87452a6e42d96e",
-        "decision:9.117": "735ff143504fe1dadf92e3a3ea06b6476a377d7a11513702a25618ba9f96f822",
-        "decision:9.121": "3ddf6f4b72a47511b6c7c864bbe3d20eaa3b44276cac47a8ec95e087eb431417",
+        "decision:9.117": "7e85ebffdd0568b02e4d390a28c3936c750e966763d0325e80d70bdb66750ece",
+        "decision:9.121": "ee900eadf7718be3b01c0832408d2579ead3c26313a345c4588147c837c667a9",
         "decision:9.138": "46f8df368e63b35f6d0d00ae85bb5fbf5bc9a3a48b8fe1f6d9271f629fdc4c44",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "decision:9.157": "812f83c30672e1694991b2ae881e0b3a67885870e97ce77579167e412b3f09e1",
@@ -823,8 +823,8 @@
         "file:experiments/build_neuronal_graph_variant.py": "e51cfe8a2c06a2a7fe30ab0cd8af45984a35df8a06b5d76251ed620736401154",
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
       },
-      "checked": "2026-12-21",
-      "checked_at_commit": "bdbd173e",
+      "checked": "2026-12-23",
+      "checked_at_commit": "49336593",
       "figure": "01b_pipeline_as_decided",
       "source_sha256": "961bb1365a825c213bcdb519bd6c95f37b18e9121993db09f27de82a7d7a5df1",
       "revision": 297
@@ -1190,14 +1190,14 @@
         ]
       },
       "fingerprints": {
-        "decision:9.106": "b865a9598cea1a1acdb4be44fa4981aaf9b4f7a80a4cb8074e13b66976f71032",
+        "decision:9.106": "3d62b8fd1e088c61c418a0504a9d8032b683a96fe6b0f23fabe1698a13340789",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
         "item:37m": "1768d4708dea48aeeba85a5381ca1f74384b638208fa48bb724c0fe52e97e230",
         "file:mechanistic_pathway_learning/graph/drug_entry_nodes.py": "c34afe24bb0d93104f758a5486dbe017e44a699cda74829cc88937b6671e9d53"
       },
-      "checked": "2026-12-13",
-      "checked_at_commit": "8089a940",
-      "revision": 280
+      "checked": "2026-12-23",
+      "checked_at_commit": "49336593",
+      "revision": 297
     },
     "mtp7zsmsxgy.20142": {
       "title": "architecture lead",
@@ -1602,14 +1602,14 @@
         ]
       },
       "fingerprints": {
-        "decision:9.112": "8cda30da4683267e1933ec611c59efbd7eebb72e9ae56d4d63f57c5a8c0d3038",
+        "decision:9.112": "7fafe5b75b16584ce37d7d604abe24a644dcce3302d9e4fa0276025cb1dce2ec",
         "decision:9.129": "4eef0bc91f4c6b84914a899576f6076e3b93e289d9dab6ae993d8fce9941b47d",
         "item:37d": "4273d7aaefbc1b31b48ebacf0898d7b3d3933602173ad8a020c5ee9562b3461c",
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "a24217b9febb7317233f761262d69369d41fbb0e294c1f9e988826f52dc688f6"
       },
-      "checked": "2026-12-13",
-      "checked_at_commit": "8089a940",
-      "revision": 280
+      "checked": "2026-12-23",
+      "checked_at_commit": "49336593",
+      "revision": 297
     },
     "mtp7zsmsxgy.2802": {
       "title": "why the linear encoder",
@@ -1737,7 +1737,7 @@
       },
       "fingerprints": {
         "decision:9.81": "df123ee3b35510d0f5df12f5fb363a8ac0c3ab27ca0bcb34575ec9868b0d1fe7",
-        "decision:9.97": "ccd5dabaee6b8c12a50fd2938a874283d320b29629d1bcb28605095a86dd6253",
+        "decision:9.97": "d772d1e89f63d7364337cb8d6fbb3c92c9836dc54d89d4824d605e881ef625f6",
         "decision:9.110": "d05df7239d09a25c131a673d25e34da3e940acc4846c85be8a710a6e991766a0",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
         "decision:9.167": "e45a1fb3399b57b59f907bb35dd8245fd2a76ae42d635465983ce40f2a52c9d0",
@@ -1745,9 +1745,9 @@
         "item:40": "75cafd31d2be46360b9071560430276105af4c32ae11dae09c81f804f9a97ecd",
         "file:docs/nonlinearity_inventory.md": "589b0b0acf4e9064351cac6559322fc96bb3b53b25e4fc342533cdad60c661c6"
       },
-      "checked": "2026-12-13",
-      "checked_at_commit": "d083c50c",
-      "revision": 280
+      "checked": "2026-12-23",
+      "checked_at_commit": "49336593",
+      "revision": 297
     },
     "mtp7zsmsxgy.13809": {
       "title": "concept 4, forward-cone normalisation",

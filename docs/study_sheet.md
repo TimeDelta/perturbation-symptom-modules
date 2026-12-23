@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 297, 20 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 297, 23 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Oct 25, 2026 · @Bryan Nova
 
@@ -18,7 +18,7 @@ Of the decisions waiting on you (63 of the 143 open on 14 December 2026, by `doc
 - [ ] **Head · 9.90 (b) to (h), the positive-unlabelled likelihood,** which is both the training objective and the test's score: π₀, b for drug labels, the power for evidenced negatives, and whether a test is scored on f or on π·f.
 - [ ] **Head · 9.158's open items,** among them the profile's representation, X and the stability test of (12) and the seeds (the pruning was dropped on 4 December). 9.160: whether (7)'s remainder R is kept beside the price ruled on 4 December.
 - [ ] **Labels · 9.92, what is left after the flags, the exclusion rule and the minimum ages were ruled on 4 December:** whether an extrapolated statin row may relabel that statin's own label positive; and whether pitavastatin enters at all, which you left to a Fable pass on its blood-brain-barrier evidence that has not finished (9.174).
-- [ ] **Labels · 9.124, what is left on the label selection.** You ruled the masking rule on 17 December 2026: a drug-symptom pair whose label lists the condition the drug treats keeps both its rows and is scored as a stratum of its own, with a misread indication still rejected case by case. The stratum went into the preregistration as item 46 on 20 December 2026, on your word, and no scoring code separates it yet. Still open on this row: SIDER's interval frequencies, dementia missing from the cognitive-impairment crosswalk, and SIDER's fan-out of Parkinson's disease to parkinsonism.
+- [ ] **Labels · 9.124, what is left on the label selection.** You ruled the masking rule on 17 December 2026: a drug-symptom pair whose label lists the condition the drug treats keeps both its rows and is scored as a stratum of its own, with a misread indication still rejected case by case. The stratum went into the preregistration as item 46 on 20 December 2026, on your word, and no scoring code separates it yet. Still open on this row: SIDER’s interval frequencies, dementia missing from the cognitive-impairment crosswalk, and SIDER’s fan-out of Parkinson’s disease to parkinsonism.
 - [ ] **One physical action.** Keep a copy of the four GEO GSE100472 files outside the container; no session can refetch them.
 
 The cheapest experiment nobody has run is **R0**, the rate-invariance check: minutes on a CPU, no training and no new labels (`docs/records/2026-10/fixed_point_against_pharmacological_steady_state.md`, section 5).
@@ -31,9 +31,30 @@ A perturbation enters as a signed seed, settles, as built, through one linear op
 
 *registered pipeline, as built · 7 stages · from registered_rules.json and the rebuild chain; v5 graph of 12 Nov 2026, with decisions 9.117 and 9.121, before 9.112*
 
+As built: v5 drug graph of 12 Nov (49,864 nodes), with 9.117 and 9.121, before 9.112\
+settled field\
+1\. Sources · Signalling and regulation: OmniPath, CollecTRI · Metabolism: Human-GEM. Drug targets: ChEMBL, GtoPdb, curated · Cell classes: HPA, GTEx, Siletti atlas\
+2\. Graph build, six steps · full, manganese, neuronal, gene/protein split, · plasma binders, drug entry and neomorphic allele nodes (v5)\
+3\. Seeds · Genes: loss or untyped −1, hypermorph +1, neomorph via its allele · Drugs: +1 on the drug's own node; signed targets edges carry it\
+4\. Linear-response encoder (the tested model) · Undamped update to a fixed point by a root-finder, forward-cone divisor · After the loop: limiting-step bottleneck, pH weight\
+5\. Noisy-OR head · Field to probability · per symptom\
+6\. Labels · Drug, monogenic, curated labels · Counted-once PU loss\
+7\. Confirmatory score · 1/7 held out; paired bootstrap over leakage groups · One-sided 0.05, no floor, 4,000 resamples
+
 ![registered pipeline, as decided · decisions 9.117 and 9.121 ruled 8 Nov 2026 (targets curated from DrugCentral, GtoPdb, labels and reviews where ChEMBL has none) and the encoder of decision 9.81 and amendment items 37e, 37f and 37g, registered 23 Nov 2026; 9.117 and 9.121 are in the v5 tables of 12 Nov 2026, and of the encoder only item 37f's root-finder is built (decision 9.157)](study_sheet_figures/01b_pipeline_as_decided.png)
 
 *registered pipeline, as decided · decisions 9.117 and 9.121 ruled 8 Nov 2026 (targets curated from DrugCentral, GtoPdb, labels and reviews where ChEMBL has none) and the encoder of decision 9.81 and amendment items 37e, 37f and 37g, registered 23 Nov 2026; 9.117 and 9.121 are in the v5 tables of 12 Nov 2026, and of the encoder only item 37f's root-finder is built (decision 9.157)*
+
+Ruled 8 Nov to 7 Dec, not built. Underlined: curated targets and labels, in the v5 tables of 12 Nov\
+highest logit along the ramp\
+1\. Sources · Signalling and regulation: OmniPath, CollecTRI · Cell classes: HPA, GTEx, Siletti atlas\
+2\. Graph build, six steps · full, manganese, neuronal, gene/protein split, · plasma binders, drug entry and neomorphic allele nodes (v5)\
+3\. Seeds · Genes: loss or untyped −1, hypermorph +1, neomorph via its allele · Drugs: split over targets by occupancy θ = C/(C+K) (37h)\
+4\. Encoder, as decided (9.81; items 37e to 37g, 40) · Steady states along an exposure ramp; no 0.9 gain clamp · Inside it: saturation, headroom, bottleneck, pH ceiling\
+5\. Noisy-OR head · Field to probability · per symptom\
+6\. Labels · Drug, monogenic, curated labels · Counted-once PU loss\
+7\. Confirmatory score · 1/7 held out; paired bootstrap over leakage groups · One-sided 0.05, no floor, 4,000 resamples\
+Stage 4 is decision 9.81, items 37e to 37g and item 40 (9.153): each symptom's highest logit along · an exposure ramp, branch from rest only (9.138 deferred); forward-cone rule goes with saturation · Also decided in amendment item 37, registered 23 Nov and 7 Dec, not built: the drug seed is split · across its targets by occupancy (item 37h); the screen's relative affinity line (item 37i); an · endogenous drug seeds on its compound (item 37m); plasma carriage weighs a sequesters edge · (item 37j); clearance through one universal node with dose by concentration (item 37k); clears · edges, enzyme → medication, in the v5 graph from the 23 FDA pharmacogenetic rows that give an edge · and queue item 24's sourcing, which is owed (37k's note of 7 Dec); H+ merged per compartment · (item 37o, coded); methylphenidate split into its two enantiomers (item 37m). Its ChEMBL parent · fix (9.121 A2) is in the v5 tables of 12 Nov.
 
 As built, the nonlinearities switched on by default (bottleneck, pH weight) sit after the loop; the in-loop aggregators and edge gates are off, so none of them can change the route a signal takes, only its size at the end. As decided (item 37f, not built), saturation, the bottleneck and the pH ceiling sit inside the loop, where a root-finder solves for the fixed point with them in it.
 
@@ -43,6 +64,20 @@ As built, the nonlinearities switched on by default (bottleneck, pH weight) sit 
 
 *fit and test · docs/preregistration.md, run_main_model.py, score_confirmatory.py on main at e6ea5f5; built and decided agree*
 
+docs/preregistration.md, experiments/run\_main\_model.py and score\_confirmatory.py on main at e6ea5f5\
+only if H1 is confirmed\
+1\. Split the perturbations · Lockbox: held out whole by leakage group, on item 25's target partition; not drawn yet (decisions 1.1, 1.2) · Development: the rest; one grouped seventh is the validation set, fold seed % 7 (rotated\_stratified draw) · Five seeds, 0 to 4, each one full run, so folds 0 to 4 serve as validation\
+2\. Fit each seed · Start at the weighted optimum; minimise the positive-unlabelled loss + 1e-6 × description length · Select on validation loss: stop after 8 epochs without improvement, 60 epochs at most · Refit on every development perturbation for the chosen number of epochs: that model is scored\
+3\. Controls, run for every seed\
+Permuted labels · within degree quintiles, · lockbox and development · permuted apart\
+Rewired graph · 50 swaps per edge, within · each relation; encodes and · drug entry edges held fixed\
+Six baselines · popularity: plain, by degree, · by type, by type and degree; · random walk with restart, TransE · best baseline chosen per reading\
+4\. Score the lockbox once · Readings: macro and micro AUPRC, both again within degree strata, and the two rewiring differences · Paired bootstrap over leakage groups, 4,000 resamples, the same rows for every model; one-sided p\
+5\. H1: the model beats the best baseline on all four non-rewiring readings · p(H1) = the largest of the four p-values, at one-sided 0.05 (decision 9.78); no magnitude floor · One tested model (tested\_models), so no correction across models\
+6\. Then Holm over H2 and P1 at the same level · H2, graph content: H1 and both rewiring readings above zero · P1, the pathway test, claimed only behind its stability and faithfulness gates G1 and G2 · The two permuted-label readings are reported with their intervals, outside both hypotheses\
+Descriptive, outside H1, H2 and P1 (amendment item 38): the equifinality indices and sufficiency test of design 6.5, · the nosology readout (item 26), and the readings by first-report era and by the research available on a pair\
+Ruled 6 Dec (9.165): the single held-out draw is removed, so the decided design has no lockbox; · its cross-validation design is open (9.165 (1) to (5) and (7)), and none of it is built.
+
 The lockbox is touched once, after every seed and control has run; until the owner's go-ahead (decision 1.1) it is not even drawn.
 
 ### What the graph holds
@@ -51,15 +86,75 @@ The lockbox is touched once, after every seed and control has run; until the own
 
 *graph schema, as built · graph_full_neuronal_split_binders_drugs_v5 of 5 Nov 2026 (49,834 nodes, 275,006 edges), before decision 9.112*
 
+Counts are of the v5 graph in release v0.5 of 15 Dec 2026: 49,652 nodes, 274,506 edges. Edge counts are per relation.\
+Read from data/releases/v0.5 on 23 Dec 2026. It supersedes the 5 Nov 2026 graph, whose counts this figure carried before.\
+protein → protein: activates, inhibits, binds, G-protein coupling (116,095)\
+encodes 12,745 · regulates\_transcription\_of 47,622 · member\_of · 6,760 · targets 1,232 · sequesters 121, back · catalyzed\_by 23,919 · metabolite → protein: cofactor\_of 2,186; · activates, inhibits 2,038 · substrate\_of 28,964 · product\_of 28,513 · changes\_ion\_pool 1,029 · driving\_force 61 · targets 4 · voltage\_gates 9: the potential gates channel reactions\
+gene · 12,819\
+protein · 12,718\
+protein\_entity · 1,678 complexes, sets\
+drug · 259 entry nodes\
+allele · 1: HTT CAG expansion\
+reaction · 13,686\
+metabolite · 8,490, ion pools among them\
+membrane potential · 1 node, VM\_c\
+Also: changes\_redox\_pool 321, oxidatively\_modifies 34, produces\_oxidant 26, redox\_capacity 19, regulates\_release 89,\
+catalyzes\_reverse\_transport 3, clears 23. The encoder derives 4 more relations from these:\
+depletes\_substrate, product\_opposes, cosubstrate\_of and coproduct\_of.\
+Limit (9.114, open): BRENDA's Ca2+, Na+ and K+ regulation sits on currency copies that send nothing.
+
 ![graph schema, as decided · solid: the v5 graph of 5 Nov 2026; dashed: decision 9.112, ruled 4 Nov 2026 and not built](study_sheet_figures/04_graph_as_decided.png)
 
 *graph schema, as decided · solid: the v5 graph of 5 Nov 2026; dashed: decision 9.112, ruled 4 Nov 2026 and not built*
+
+The built graph above, with what 9.112 adds and has not yet built drawn dashed;\
+the other ruled additions are listed below.\
+protein → protein: activates, inhibits, binds, G-protein coupling (116,095)\
+encodes 12,743 · regulates\_transcription\_of 47,630 · member\_of · 6,781 · targets 1,071 · sequesters 101, back · catalyzed\_by 23,923 · metabolite → protein: cofactor\_of 2,184; · activates, inhibits 2,028 · targets 4 · substrate\_of 28,040 · product\_of 27,964 · changes\_ion\_pool 798 · driving\_force 6 · reweighted by · the pumps (9.112) · voltage\_gates 9: the potential gates channel reactions · decided (9.112): pore reactions → membrane potential, the conductance term, under driving\_force\
+gene · 12,817\
+protein · 12,716\
+protein\_entity · 1,681 complexes, sets\
+drug · 230 entry nodes\
+allele (v5) · built 12 Nov (v5) · HTT CAG expansion\
+reaction · 13,803\
+metabolite · 8,585, ion pools among them\
+membrane potential · 1 node, VM\_c\
+Also: changes\_redox\_pool 331, oxidatively\_modifies 41, produces\_oxidant 28, redox\_capacity 19, regulates\_release 89,\
+catalyzes\_reverse\_transport 3. The encoder derives 4 more relations from these:\
+depletes\_substrate, product\_opposes, cosubstrate\_of and coproduct\_of.\
+Solid: built (the v5 drug graph of 12 Nov; counts of its 5 Nov build). Dashed: ruled in 9.112 and not yet built.\
+Also decided, not built: one universal clearance node with dose entering by concentration · (item 37k); in the v5 graph, clears edges, enzyme → medication, from the 23 FDA pharmacogenetic rows · that give an edge and queue item 24's sourcing, which is owed (37k's note of 7 Dec; 9.107 (b)), · removed once the clearance node is built, as long as they are no longer needed; the duplicate H+ · merged into one node per compartment (item 37o, coded); an endogenous drug seeds on its own compound · (item 37m); the drug-target screen's relative affinity line (item 37i) and the sequesters weight · from the carrier's share (item 37j). All registered as amendment item 37, on 23 Nov and 7 Dec\
+Coded 13 Dec, not yet in a built graph (9.151): Human-GEM v2.1.1, its SERCA, SPCA and calcium-release · reactions folded into Reactome's and a curated TMCO1 leak node, and its ER Ca2+ placed on the store pool (9.75)
 
 A gene perturbation seeds its gene node (−1 for a loss or untyped allele, +1 for a hypermorph); a drug seeds its own node at +1 and reaches its targets through signed `targets` edges, which skip the divisor. That is as built. As decided in item 37 (not built), a drug's seed is split across its targets by occupancy (37h), and a drug the body makes seeds on the compound it already is (37m).
 
 ![drug exposure, occupancy and clearance · items 37h to 37m, 40 (1) and 9.107, as decided, not built; values illustrative](study_sheet_figures/04b_drug_exposure_as_decided.png)
 
 *drug exposure, occupancy and clearance · items 37h to 37m, 40 (1) and 9.107, as decided, not built; values illustrative*
+
+Items 37h, 37i, 37j, 37k, 37m (23 Nov) and 40 (1) (24 Nov); 37k's note and 9.107 (7 Dec):\
+not built. Values are illustrative.\
+clears, v5\
+(37k; 9.107)\
+D · ① drug at C\
+② seed split by θ\
+T1 · θ = 0.80 · seed 0.68\
+T2 · θ = 0.33 · seed 0.28\
+T3 · θ = 0.05 · seed 0.04\
+Alb · ③ sequesters\
+E · clearing enzyme · CL · ④ clearance node · for D · for X\
+⑤ is not drawn; ⑥ is the ramp below\
+① Concentration, not a dose scale (37k) · C: the unbound concentration at the target's own · site. Labels are not dose-resolved, so a sweep of · concentration gives the readouts (the ramp, ⑥)\
+② Occupancy splits the seed (37h) · θ = C/(C + K) per target, from Ki, Kd, IC50 or · EC50 with no Cheng–Prusoff conversion; shares · renormalised to 1 per drug. An unsourced pair · starts at its class median (GtoPdb family × mode); · receptor ligands get none and go to sourcing\
+③ Plasma binding sequesters the drug (37j) · Edge weight (1 − fu) × the carrier's share; fu a · constant (\[R 4\]); share class: ion state at the · compartment's in vivo pH, arterial 7.40 in plasma\
+④ One universal clearance node (37k) · An edge from each clearing enzyme to the node for · every substrate it clears (D, X), the enzymes being · shared with endogenous metabolism; dispersion form · of hepatic clearance. The v5 build adds clears · edges, enzyme → medication, from the 23 FDA · pharmacogenetic rows that give an edge and queue · item 24's pass, owed (37k, 7 Dec), drawn dashed · E → D; once ④ is built the clears edges are · removed, as long as they are no longer needed\
+⑤ Entry nodes (37m), families (37i) · A drug the body makes seeds on its own compound; · an active metabolite is a node formed from the · parent by its enzyme, weighted by relative · occupancy. A family-level mechanism is one class · annotation at reduced weight; sodium: one gate\
+⑥ The exposure ramp (item 40 (1)) · rest, not read · full exposure (37h, 37k) · Levels k/N of the full exposure, k = 1 to N, each solved from the previous level's steady state; · each symptom reads its highest logit over the levels. N is set by measured time (40 (7)).\
+Ruled 7 Dec (9.107): (a) a clearing enzyme's allele seeded with a medication, in one example, is\
+a perturbation of the study and enters the confirmatory loss by default; (b) the clears edges make\
+the registered v5 graph the enzymes variant, once queue item 24's Fable pass has expanded the table.\
+As built: a drug seeds its own node at +1 and reaches its targets through signed targets edges;\
+the registered graph holds no clears, drug-to-enzyme or drug-to-metabolite edge (9.133).
 
 As decided, a drug's seed lands on its targets in proportion to their occupancy at the drug's concentration, plasma carriers sequester part of it, and every clearing enzyme feeds one clearance node through an edge per substrate. None of this is built: today a drug enters at +1 on its own node.
 
@@ -71,15 +166,52 @@ As built, the model is four learned transforms around one linear loop: input wei
 
 *encoder, as built · linear_response_encoder.py, root_finder.py and forward_cone_divisor.py on main with decision 9.157; before decision 9.81 and amendment item 37f*
 
+As built on main with decision 9.157; what decision 9.81 and item 37f change is in the next diagram\
+Fixed structure: no learned parameters, cached per graph or seed\
+Signed normalised adjacency S · Each edge: sign × weight ÷ total weight entering its target · Adds depletes\_substrate, product\_opposes (−1), cosubstrate\_of, coproduct\_of · Currency metabolites receive but do not send · in: graph edges · out: S, sparse \[R·N, N\]\
+Forward-cone rescale · Per seed: the nodes it can reach; divisors count in-cone edges only · out: total ÷ cone divisor, per adjacency row and seed column\
+Limiting-step bottleneck b · Per class: max over routes of the min of w and b(source) ÷ demand · in: seeds, class weights w \[N, Q\] · out: b in \[0, 1\], \[N, B, Q\]\
+S, the cone rescale and b\
+Per perturbation: learned\
+Sustained input u · Seed sign × magnitude × a · positive weight per channel, · re-added every round · out: u \[B, N, C\]\
+Relation gains · One per relation and channel: · 0.9·sigmoid if signed, · 0.9·tanh for binds · learns: logits \[R, C\]\
+Fixed-point loop, solved by a root-finder (the only place signals travel) · h ← Σ\_r gain\_r · cone rescale · S\_r h + drug edges + u, with no damping · Drug edges: sign × weight × sigmoid(entry gain) × h, no divisor · Each round: share the extracellular pool; unseeded drug and allele nodes held at 0 · Settles when every node has \|F(h) − h\| ≤ 1e-12·\|h\| + 1e-12, F one round · Anderson mixing from rest, ≤ 60 rounds; fallback: plain iteration, ≤ 300; float64 · Backward: implicit differentiation, no per-round graph kept (decision 9.157) · out: h \[N, B, C\], seed columns summed into their perturbation\
+Post-loop multipliers (change size, never route) · h × b, the limiting-step bottleneck from the fixed structure · h × exp(−(ΔpH / width)²), ΔpH = −log10(1 + s · proton deviation) · Learns s, and width in 0.7–2.8 (seed 1.5), per compartment; s uncalibrated, ≈ 1 · Calcium store multiplier and signed log: off by default\
+Channel expansion and node gate · field = (h · W) ⊙ sigmoid(node features · G + g) · W widens C propagation channels to D state channels · At seed rows the gate reads structural columns only (seed\_masked) · learns: W \[C, D\], G \[F, D\], g \[D\] · out: field \[B, N, D\]
+
 ![encoder, as decided · decision 9.81 and amendment items 37e, 37f, 37g and 40, registered 23 and 24 Nov 2026, not built except the root-finder (decision 9.157, item 42); the search for other steady states is decision 9.138, deferred](study_sheet_figures/05b_encoder_as_decided.png)
 
 *encoder, as decided · decision 9.81 and amendment items 37e, 37f, 37g and 40, registered 23 and 24 Nov 2026, not built except the root-finder (decision 9.157, item 42); the search for other steady states is decision 9.138, deferred*
+
+Decision 9.81, items 37e, 37f, 37g and 40 (23 and 24 Nov 2026); only the root-finder is built\
+Fixed structure: no learned parameters\
+Signed normalised adjacency S · Edge signs and weights as in the built encoder · The forward-cone rule is withdrawn in the commit that adds saturation (9.157)\
+Upward headroom per node (37e) · (maximum − rest) ÷ rest, each gating curve read at −72.6 mV · Sourced where it can be; no ceiling where the measurements give none · The values are placeholder \[P 13\], filled by measurement\
+S and the headroom\
+Per perturbation: learned\
+Sustained input u · Seed sign × magnitude × a · positive weight per channel, · as built · out: u \[B, N, C\]\
+Relation gains, unclamped · The 0.9 gain clamp goes (37f) · A learned parameter is clamped · only by its own evidence (37g), · or stays fixed if it has none · Secondary coupling ≤ primary (9.80)\
+Steady state at each exposure level, from rest (37f, 40) · Solves the saturating update at rising exposure levels, each warm-started · Inside: soft saturation (Michaelis-Menten or Hill) on the edges whose binding · step saturates (9.167 (1)); K and S0 sourced, not learned · No saturation at integrator nodes (9.167 (2)); floor at −1 for every node · Inside: headroom, sourced per node, learned per relation type where unsourced · Inside: the limiting-step bottleneck and the pH ceiling (after the loop as built) · pH centre: measured optimum (human, else another species), · else learned per protein (9.135) · The root-finder as built (9.157): Anderson mixing, float64, implicit gradients · Settles when no node moves more than 1e-12·\|h\| + 1e-12 in one round (item 42) · Stable: every eigenvalue of the map's Jacobian has real part below 1 (40 (4)) · Other steady states: decision 9.138, deferred to a robustness reading\
+The branch from rest · Only states reached from rest · enter a prediction (40) · a fold jump is kept and flagged\
+Unclamped iteration, beside it · Same inputs, saturation inside; · gives a reading at each round · its readings are not a prediction (40)\
+Channel expansion and node gate · field = (h · W) ⊙ sigmoid(node features · G + g) · not changed by item 37\
+Highest logit over the exposure levels · Each symptom's prediction is its highest logit along the ramp (40) · an oscillating level is read at the centre of its cycle
 
 Key: B perturbations, P seeds per perturbation, N nodes, R relations, Q cell classes, C propagation channels (Q × channels per class), D state channels, F node feature columns, M pathway modules, S symptoms. Under `forward_cone` each seed is propagated as its own column with its own divisor; that is exact only because everything inside the loop is linear in the input. That holds as built. Under item 37f (not built) saturation sits inside the loop, and the forward\_cone rule is withdrawn in the commit that puts saturation inside the loop (decision 9.157).
 
 ![models/noisy_or_pathway_module_model.py and configs/registered_rules.json on main at f54e3e9](study_sheet_figures/06_noisy_or_head.png)
 
 *models/noisy_or_pathway_module_model.py and configs/registered_rules.json on main at f54e3e9*
+
+Noisy-OR pathway module head and the training objective\
+Encoder field · The settled, gated response · at every node · field \[B, N, D\]\
+Module supports z · A hard-concrete gate per · module and node (relaxed L0) · learns: log α \[M, N\]\
+Module activation a · a = sigmoid(Σ\_n z\_mn · field\_n · r\_m + c\_m), sum pooling over the support · A support nothing reaches reads zero; a few reached nodes read in full · learns: r \[M, D\], c \[M\] · out: a \[B, M\] in \[0, 1\]\
+Noisy-OR combination · P(s) = 1 − (1 − leak\_s) · Π\_m (1 − link\_ms · a\_m) · Any one module can explain a symptom on its own · Links and leaks exist for induces and relieves; only induces is fit · learns: links \[2, M, S\], leaks \[2, S\] · out: P \[B, S\]\
+Training objective · Positive-unlabelled likelihood, each kept pair counted once: · positive, unlabelled or evidenced negative, with propensity π · Plus 1e-6 × description length: expected active nodes + Σ links · in: P, labels · out: one scalar loss\
+Dashed: 9.158 (adopted 30 Nov, not built) drops these supports: modules grow from response profiles\
+Decided (items 37f and 40, not built): the head reads each level of a rising exposure; a symptom takes its highest logit\
+Decided (9.158, 1 Dec): an attention reads each module; links can be exactly zero; relieves half goes
 
 Two things in the code are worth knowing for the nonlinearity question. The bottleneck b uses no learned parameter and runs under no gradient, so it cannot be fitted. The pH multiplier has learned parameters, but its sensitivity starts at 1 and `calibrate_ph_sensitivity` is never called, so against deviations of order 1e-11 it stays at 1 with no gradient.
 
@@ -89,9 +221,23 @@ Two things in the code are worth knowing for the nonlinearity question. The bott
 
 *robustness and exploratory arms, as built · registered_rules.json, run_main_model_batch.py, models/edge_gates.py on main; before decision 9.122*
 
+As built: registered\_rules.json and run\_main\_model\_batch.py on main, before 9.122\
+Tested model: linear-response encoder and noisy-OR head (tested\_models)\
+swap the encoder\
+add edge gates\
+Message-passing encoder · robustness model (robustness\_models), decision 9.77 · one repeated layer, diagonal plus rank 2 per relation, · repeated to a fixed point (amendment items 7, 8) · sees cell classes only as node descriptors · reported with intervals, outside the tested family; · a disagreement is reported and cannot withdraw · the tested model's result\
+Edge-gate arms (decisions 9.57, 9.62) · exploratory: prior strength 1; the registered model is 0 · a presence gate per evidenced edge, prior · π\_e = sigmoid(n · logit p), n its pseudo-count · hard-concrete samples while training, KL to π\_e; · open when q ≥ ½, then 8 epochs on the gates alone · control: the priors permuted within each relation · no gate on the membrane-potential or ion-pool layers
+
 ![robustness and exploratory arms, as decided · decision 9.122 ruled 8 Nov 2026, not built: one categorical gate per contested pair](study_sheet_figures/07b_robustness_arms_as_decided.png)
 
 *robustness and exploratory arms, as decided · decision 9.122 ruled 8 Nov 2026, not built: one categorical gate per contested pair*
+
+9.122 ruled 8 Nov, not built; item 37i (23 Nov) puts per-drug gates in the registered model with its gates\
+Tested model: linear-response encoder and noisy-OR head (tested\_models)\
+swap the encoder\
+add edge gates\
+Message-passing encoder · robustness model (robustness\_models), decision 9.77 · one repeated layer, diagonal plus rank 2 per relation, · repeated to a fixed point (amendment items 7, 8) · sees cell classes only as node descriptors · reported with intervals, outside the tested family; · a disagreement is reported and cannot withdraw · the tested model's result\
+Edge-gate arms (decisions 9.57, 9.62, 9.122) · exploratory: prior strength 1; the registered model is 0 · a presence gate per evidenced edge, prior · π\_e = sigmoid(n · logit p), n its pseudo-count · a contested pair: one categorical gate, at most · one claim open or none, one choice for all classes · hard-concrete samples while training, KL to π\_e; · open when q ≥ ½, then 8 epochs on the gates alone · control: the priors permuted within each relation · no gate on the membrane-potential or ion-pool layers
 
 Neither arm can change the confirmatory verdict: the message-passing reading is reported beside it, and the edge-gate arms are not part of the registered model.
 
@@ -103,6 +249,47 @@ The block diagram above names the transforms; this one shows what they do to a s
 
 *linear_response_encoder.py, root_finder.py and forward_cone_divisor.py on main; the toy graph and the convergence curve are illustrative, not measured*
 
+A knockout travels through reaction nodes as signed shares\
+Toy subgraph; each number is that edge's share of its destination's in-weight\
+seed −1\
+GENE\
+deleted\
+ENZYME\
+protein falls\
+R\
+reaction: flux falls\
+P\
+product falls\
+S\
+substrate rises\
+ISO\
+an isozyme,\
+resting\
+R2\
+another producer of P, resting\
+R0\
+makes S, resting\
+encodes · catalyzed\_by · +1 · 0.33 · product\_of · +1 · 0.50 · substrate\_of +1 · 0.33 · depletes\_substrate −1 · 0.50 · catalyzed\_by · 0.33 · product\_of · 0.50 · 0.50\
+Dashed: resting inputs. They move nothing, but they hold a share of their target, so they dilute the change;\
+under forward\_cone, inputs the seed cannot reach leave the divisor and the moved inputs' shares grow.\
+Why the graph needs reaction nodes\
+An enzyme acts on a reaction, not on a metabolite: the reaction node joins its catalysts, substrates and products.\
+Isozymes become partial redundancy: losing one of k catalysts removes 1/k of the reaction's catalytic input.\
+One flux change moves its products one way and its substrates the other, through depletes\_substrate (−1).\
+A direct enzyme-to-metabolite edge carries one sign, so it could not lower the product and raise the substrate.\
+From the module docstring of linear\_response\_encoder.py;\
+Human-GEM and Reactome reactions are nodes, 13,803 on the v5 drug graph of 5 Nov 2026.\
+Every round, all at once, until nothing moves\
+h ← signed shares × gains × h + u, with no damping\
+u is re-added every round: the gene stays deleted, so the push never lets go.\
+Gains are capped at 0.9 and each row of shares sums to at most 1, so the map contracts to one fixed point;\
+a root-finder finds it from rest, stopping when one round moves no node by more than 1e-12·\|h\| + 1e-12.\
+size of the change at P (illustrative) · round · settles\
+Only then is the settled value scaled\
+× b, the weakest expression step on the route · × the pH weight of P's compartment\
+Each multiplies P's own number, so neither can change where the signal went.\
+Decided (9.81, items 37f and 40), registered 23 and 24 Nov 2026, not built: the 0.9 cap goes, and the root-finder · solves at each level of a rising exposure, not once at full exposure; a symptom takes its highest logit; · b and the pH weight move inside the loop; the forward\_cone rule is withdrawn with saturation (9.157)
+
 The resting input is the part worth dwelling on. Under the old `total_in_degree` divisor it still took its share, so an input that never moves diluted the one that did. `forward_cone` counts only the edges the seed can reach, which is decision 9.16 and what PR #8 landed on 22 October.
 
 ### How the modules work
@@ -113,19 +300,85 @@ A module is a set of nodes the fit chooses, through a gate per node pushed towar
 
 *noisy_or_pathway_module_model.py on main, --num-modules default 8; sufficiency from docs/records/2026-10/physiological_adherence_review.md section 13*
 
+A module is a learned set of nodes, not a pathway from a database\
+As built: 8 modules by default (--num-modules); under 9.158 their number is not fixed.\
+Settled field\
+Modules\
+Symptoms\
+49,834 nodes (v5)\
+most in no module\
+support z: an L0 gate per node\
+link\
+P(symptom) = 1 − (1 − leak)·Π(1 − link·a): any one module can explain it alone.\
+On the slice pilot of 7 Oct 2026 (pre-v4 graph, history under 9.103) none did; on v5 it is unmeasured.\
+Built 20 Nov: drug and allele nodes are never module support; their gates are held at 0
+
 ![modules, as decided · decision 9.158, adopted 30 Nov 2026 in place of 9.119's option 2, not built; pruning dropped 4 Dec 2026 (9.161 (h)); seeds, matching and the stopping window open](study_sheet_figures/09b_modules_as_decided.png)
 
 *modules, as decided · decision 9.158, adopted 30 Nov 2026 in place of 9.119's option 2, not built; pruning dropped 4 Dec 2026 (9.161 (h)); seeds, matching and the stopping window open*
 
+Adopted 30 Nov 2026, replacing 9.119’s seed gates; head ruled 1, 2 and 4 Dec (9.159); not built. Each epoch runs top to bottom\
+Node profiles: each node’s response h across the training perturbations · From responses only, not descriptors (7); over training rows only (4) · A drug’s columns: the states behind its winning symptom logits, weighted (5) · Smoothed by a moving average across epochs (1); no gradient runs through them (5)\
+Growth: from each seed, add the most similar connected node, one at a time (9) · Absolute similarity; profiles flipped to agree in sign (8); a module’s own sign kept from its match (9.159) · Stops at the floor s² ≥ 1 − N^(−2/n), n profile columns (10); shared factors removed first (9.161 (g)) · Modules may share nodes and may be one node; their number is not fixed (9) · Proposed: seeds at the nodes whose profile norm exceeds every neighbour’s\
+Proposed: match each module to last epoch’s · No pruning (dropped 4 Dec, 9.161 (h)): the modules are what growth leaves · Costs: members and open links (11, 16); an open link ln(K S) plus the activation price (9.160 (19)) · A matched module keeps its links and its query\
+Each module’s value: an attention over its reached members (18, 19) · Members read through a pointwise layer per node type, no bias (14), and flipped as in (8) (17) · Query of two numbers: one on \|v\| over its type’s RMS (9.159 (18)); one on a learned key per node type, · read from the signed state before the flip (9.159) · Reached: \|h\| exceeds 1e-10, kept with a float64 solve (9.157); none reached reads 0 (3) · Reported per drug: each member’s share of the weight (17). Replaces the five-statistic menu (2)\
+Head: module activation, then the noisy-OR links to symptoms · Per module, a scale and a bias (14); each link a gate that can be exactly zero (16), started half open (9.159) · P(symptom) = 1 − (1 − leak)·Π(1 − link·a); induces only, the relieves links and leaks removed (15)\
+Training stops once performance and membership have both settled for X epochs (12) · Not set: X, what counts as stable, and which epoch’s model is kept\
+Blue dashed: ruled in 9.158 and 9.159 (adopted 30 Nov, head ruled 1, 2 and 4 Dec), not built. Grey dotted: proposed, not ruled.\
+The as-built module diagram above has one L0 gate per module and node; 9.158 replaces 9.119’s seed gates.\
+Proposed, not ruled: each fitted module is reported with whether it holds a path from an input to its own signal.\
+Ruled 20 Nov, not built: drug and allele nodes are never seeds or members of a module\
+Ruled 22 Nov (9.150), not built: a node fewer than two training perturbations can reach is never a seed or member\
+Ruled 2 Dec (9.160), not built: each link is reported open, closed or not determinable from these labels
+
 ![how a module grows · 9.158 rulings 8 to 10, as decided, not built; values illustrative](study_sheet_figures/09c_module_growth_as_decided.png)
 
 *how a module grows · 9.158 rulings 8 to 10, as decided, not built; values illustrative*
+
+As decided (9.158, rulings 8 to 10), not built. A worked example on 12 nodes; values illustrative, not measured\
+A\
+B\
+C, flipped\
+D\
+E\
+F\
+G\
+H\
+I\
+J\
+K\
+L\
+module 1\
+module 2\
+module 3\
+Module 1, from seed A · Floor: \|s\| ≥ 0.65, taking N = 49,834 (v5 nodes) · and n = 40 profile columns, both illustrative · step · node · \|s\| · result · 1 · B · 0.91 · joins · 2 · C · 0.84 · joins, flipped (s = −0.84) · 3 · D · 0.77 · joins · 4 · G · 0.66 · joins · 5 · E · 0.31 · below the floor: stops · \|s\|: absolute cosine to the module centroid, · recomputed after each join · Each module grows on its own (9)\
+Module 2, from seed H: I 0.86, J 0.80, G 0.70, then nothing clears the floor. G sits in both modules (9). · Module 3, seed K alone: its best neighbour, C, scores 0.41, under the floor. A one-node module is allowed (9); · it stays, since the pruning was dropped on 4 December 2026 (9.161 (h)). · F would score 0.88 with module 1 but is never a candidate: its only path to the module runs through E. · C runs opposite to the module, so its profile is flipped to agree in sign before it enters the centroid (8). · Floor (10): a node joins while the bits saved, (n/2)·log2(1/(1 − s²)), reach the bits naming it costs, log2 N, · so s² ≥ 1 − N^(−2/n). Columns sharing common factors have them removed first (9.161 (g), 4 December 2026). · Never seeds or members: drug and allele nodes (20 Nov); nodes fewer than two training perturbations reach (9.150). · Proposed, not ruled: seeds at the nodes whose profile norm exceeds that of every neighbour. · Every member touches the module, so a module stays connected, as a pathway is; a node like E blocks growth past it. · As built, modules are not grown: each module has a gate on every node (the as-built module diagram above).\
+seed · member · below the floor, not joined · not in a module
 
 Under 9.158 each module grows on its own: from its seed it takes the most similar connected node, one at a time, until the description-length floor stops it, so a module stays connected, may share nodes with another and may be a single node.
 
 ![planted checks · 9.158 (2), (16), (18), 9.159, 9.160 and item 40 (7); synthetic worlds only](study_sheet_figures/09d_planted_checks.png)
 
 *planted checks · 9.158 (2), (16), (18), 9.159, 9.160 and item 40 (7); synthetic worlds only*
+
+Graph, fields, modules and labels are all synthetic, so what was planted is known\
+How a world is built: build\_world in experiments/run\_planted\_module\_readout\_test.py\
+1\. A signed graph · Watts–Strogatz ring, 600 nodes · 6 neighbours each, 5% rewired · 30% of edges inhibitory (−) · 4 node types, one per node\
+2\. Perturbation fields · Each: 3 signed sources, u · h = Σ (gA)ᵗ u for t = 0 to 5 · 0 beyond 5 hops: not reached · x = sign(h) log(1 + \|h\|/s)\
+3\. Planted modules · 12 members grown along edges · from a seed, at random · ≥ 2 members of types 0 and 1 · z: a function of the members\
+4\. Planted labels · Activation a = sigmoid(4 (z − q75) / sd), q75 and sd over the perturbations that reach the module · P(yes) = 1 − (1 − leak) Π (1 − link · a), leak 0.05; each label is drawn yes or no from it · 1 Dec: every link 0.9, and a × reach. Rerun: links 0.9 or 0.3 (9.159 (2)), no reach step (9.160 (11))\
+the head is fitted to these labels\
+What each check asks of the head\
+Readout test · 30 Nov · 9.158 (2) · Can a module's pooled value · recover its planted z? · 8 kinds of z: the menu's 5 · statistics and 3 by node type · Run; history since 9.158 (19) · replaced the menu\
+Check A: links · 9.158 (16) · 9.159 · 9.160 · Are the open links the · planted ones? · Hard-concrete links; the rerun · adds 9.160's prices as arms · 1 Dec: run, did not settle it · (9.159); rerun 2–3 Dec, read 3 Dec\
+Check B: attention · 9.158 (18) · 9.159 · Does the attention over the · members recover z? · Rerun: z planted on unflipped · and on flipped responses · 1 Dec: run, did not settle it · (9.159); rerun 2–3 Dec, read 3 Dec\
+Dynamics check, item 40 (7): its planted half built and run. Growth check, 9.161: built and run\
+Ramp pilot on a small planted network · Run 27 Nov; the timing half waits on the v5 rebuild · It holds one branch of a bistable switch and one oscillating loop, and asks whether the exposure ramp, · the fold jump and the oscillation rule behave as written. · It needs a network of its own: build\_world's fields are a finite linear sum and cannot switch or oscillate.\
+Growth check (9.161): does 9.158's rule find the modules? · World 1: members share a driver, each with its own sign; tests the flip (8), overlap (9) and floor (10). · World 2: modules coupled more tightly inside, so members co-move by propagation, beside an uncoupled copy. · Run and rerun 3 Dec. Arms: seeds, the floor's n, min-to-members (pre-confirmatory only, (i)); pruning dropped (h).\
+Churn: each module is read with 0, 20 or 40% of its members swapped each epoch for neighbours outside it;\
+module k stays module k, which assumes that the matching across epochs proposed under 9.158 works.\
+The head checks take modules as given, grown at random; only the growth check tests 9.158's rule.\
+A result says what an arm recovers in these worlds, not what it does on v5.
 
 The planted checks test the head on synthetic worlds where each module's function and each link are known. They take the modules as given, so the growth rule above gets a planted check of its own, decided as 9.161 and not built, and the dynamics pilot of item 40 (7) needs a network that can switch and oscillate, which these worlds cannot.
 
@@ -147,6 +400,15 @@ The learned ones are a different story, and this is the part worth knowing befor
 
 *docs/generated/module_names.md, generated by experiments/measure_module_name_availability.py; ten development pilot runs, which the document does not tie to a graph build*
 
+What the learned modules actually came out as\
+400 module supports over ten development pilot runs, 40 each; monogenic slice, pre-v4 graphs, 9 Oct 2026\
+Can the support be named from biology?\
+Does anything switch it on?\
+The two sets do not overlap.\
+All 8 biologically named supports are inert: each varies by 0.021 or less, seven of them by exactly 0.000.\
+Named ones were sterol/lysosomal lipid (1), urea cycle (2) and heme/porphyrin (5) — cofactor and clearance routes,\
+never a transmitter module. 335 of 400 have a link profile indistinguishable from the other modules in their run.
+
 So the honest answer to "what is each module" is that, on the pilots, almost none of them is anything yet. 314 of 400 supports are mixed, with no subsystem holding even a quarter of them. Eight take a curated module's name, and every one of those eight is inert: its activation varies by 0.021 or less across the held-out perturbations, six of them by exactly 0.000. A module that never changes cannot explain a symptom, so nothing yet occupies the overlap the nosology needs, where a module is both nameable and responsive.
 
 Three caveats on reading that. These are development pilots, and `docs/generated/module_names.md` does not say which graph build they ran on, so under decision 9.82 they are history rather than evidence about the current graph. The naming rule is strict by design, and "mixed support" is a real result rather than a failure to label. And each run had 8 modules, the current default, over 5 folds: 40 supports a run.
@@ -159,17 +421,103 @@ Counting the defaults makes the model's shape plain: the physiology is almost pa
 
 *counts derived from the argument defaults in experiments/run_main_model.py and the shapes in models/; not read off a trained run*
 
+The registered linear-response model at its defaults, counted from the shapes, not off a trained run\
+N 49,834 (v5 drug graph, 5 Nov) · R 28 · C 17 · D 32 · M 8 · S 39 · F 162\
+R = 24 graph relations + 4 derived; F = 138 descriptors + 24 structural columns, read from the code\
+Learned\
+count, log scale\
+Module supports z\
+M × N = 8 × 49,834\
+Node gate G, g\
+F × D + D = 162 × 32 + 32\
+Links and leaks\
+2MS + 2S; the relieves half is never fit\
+Channel expansion W\
+C × D = 17 × 32\
+Relation gains\
+R × C = 28 × 17\
+Module readout r, c\
+M × D + M = 8 × 32 + 8\
+Entry gains\
+1 entry relation (targets) × C\
+Input weights\
+C = 17, positive\
+Also learned, not counted: pH sensitivity and width, 2 per compartment with a proton node\
+Fixed, and deliberately so\
+Signed adjacency S and forward-cone divisors: from the graph · Bottleneck b: no gradient reaches it · π₀: set from each cell's labelled share; the propensity slope is off by default · No damping, gain cap 0.9; a root-finder settles every node within 1e-12·\|h\| + 1e-12 (9.157)\
+The operator carries 476 numbers: one gain per relation per channel, shared by every edge of that relation.\
+Per-node, per-edge and per-relation rates are all unidentifiable at a fixed point, so none is learned.\
+As decided (9.158, not built): the supports go; the chart after the next paragraph counts the model as decided\
+Decided (items 37f, 37g; not built): the gain cap goes; a headroom is learned per relation type\
+where unsourced, and affinities are learned inside clamps
+
 Two things follow. The operator's 476 gains (28 relations × 17 channels) are each shared by every edge of their relation, which is the "one global ratio" problem of the adherence review: one elasticity per relation cannot raise one metabolite and lower another through the same relation pair. The module supports are per-node parameters, as each protein's learned pH optimum and width under 9.135 will be once built; the edge gates of 9.57 are per-edge ones. The design rule that once ruled out every per-node parameter was withdrawn on 7 December 2026 (9.135). The held-out split is over perturbations rather than nodes, so a node's gate is still trained by every other perturbation that reaches it; the owner, withdrawing the rule, said that "proteins get trained by more perturbations than just the gene associated with it". Under 9.158 (adopted 30 November 2026, not built) the supports go; 9.135's learned pH optima and widths, once built, are per-node parameters.
 
 ![parameters, as decided · 9.158 (6) to (19), ruled 30 Nov and 1 Dec 2026, and items 37f to 37h, registered 23 Nov; not built; counted from the shapes at 8 modules on the sizes of the as-built chart](study_sheet_figures/12a_parameter_count_as_decided.png)
 
 *parameters, as decided · 9.158 (6) to (19), ruled 30 Nov and 1 Dec 2026, and items 37f to 37h, registered 23 Nov; not built; counted from the shapes at 8 modules on the sizes of the as-built chart*
 
+Once every ruled decision is built; counted from the shapes, at 8 modules\
+Same sizes and log scale as the as-built chart: N 49,834 (v5) · 8 node types · C 17 · D 32 · S 39\
+Rulings: 9.158 (6) to (19), 30 Nov and 1 Dec; items 37f to 37h, 23 Nov. Not built, but for 37f's root-finder (9.157).\
+Learned\
+count, log scale\
+0 (398,672 as built) · Module supports z · gone: modules grow from profiles (9.158)\
+Node gate G, g\
+F × D + D = 162 × 32 + 32, unchanged\
+Channel expansion W\
+C × D = 17 × 32, unchanged\
+Module attention, readout\
+8 types × (32 + 32) + 8 × 4 (14, 18)\
+Relation gains\
+R × C = 28 × 17; the 0.9 cap goes (37f)\
+Links and leaks\
+K × S + S = 8 × 39 + 39; no relieves half\
+Headrooms, affinity fallbacks\
+at most 22 + 45; the class count is open\
+Entry gains\
+1 entry relation (targets) × C\
+Input weights\
+C = 17, positive\
+Each further module adds 43: a two-number query, a scale, a bias and 39 links; their number is not fixed (9)\
+Learned only for a protein with no measured optimum (human or another species): a pH optimum and width,\
+2 per such protein; counted once the optima are curated\
+The node gate is now the largest block. (11) charges only the links whose gate is open (16).\
+Assumes the pointwise layer reads the 32-wide node state. The as-built recount waits on a v5 rebuild.\
+9.170 (ruled 9 Dec, not built): an edge parameter of the physiology graph is learned only where a source\
+bounds it and its support from the training perturbations, scaled by that bound's width, stays at least X\
+once the other learned parameters' and the edge gates' changes are projected out (X open). The readout head\
+is outside it. Open: whether it tests 37g's, 37h's and 37j's learned values, and admits 9.167's saturation constants.
+
 As decided, the supports go and the head's module part, the attention and the links, comes to 895 at 8 modules, with 43 more for each further module; the node gate's 5,216 becomes the largest block, and the total is about 7,232 against 405,908 as built.
 
 ![effective parameters, as built with the decided changes in its key · counted from the code on main at e170c31f and the v5 graph of 5 Nov 2026; no fitted model; methods from the Fable pass of 17 Nov 2026](study_sheet_figures/12b_effective_parameters.png)
 
 *effective parameters, as built with the decided changes in its key · counted from the code on main at e170c31f and the v5 graph of 5 Nov 2026; no fitted model; methods from the Fable pass of 17 Nov 2026*
+
+Counted from the code at main e170c31f on the v5 graph of 5 Nov 2026, with no fit\
+No fitted model exists yet, so each count that needs one is an empty slot\
+Upper bounds on the identifiable dimension · today, no fit needed\
+count, log scale\
+Nominal count · every learned number; the trivial bound\
+Structurally reduced · less what nothing can identify, below\
+Prediction-space bound · 8 modules × 2,447 perturbations + 351\
+not run yet: exploration-queue item 1 · Measured sensitivity rank · no fit needed: 2,447 encoder passes\
+What the structural reduction removes, counted from the code\
+never read by the likelihood: the head’s relieves half (relation\_index is always 0) · exact symmetries: 32 expansion–readout rescalings, 2 input-weight rescalings · module-support gates on the 7,445 nodes no perturbation reached on v5 of 5 Nov · (7 Nov count, not reproduced), 8 × 7,445\
+Needs a fit · empty until one exists, and not comparable with the bounds\
+Expected open gates · description length: the count · the model selection charges · start value, not a result: · (Louizos et al. 2018, eq. 12)\
+Learning coefficient 2λ · predictive complexity, valid · for singular models like this · estimated by SGLD at a fitted · point (Lau et al. 2025) · empty: no fitted model yet\
+MacKay’s γ, for contrast · assumes a regular model and · a Gaussian posterior; it breaks · down below N/k of 3, and N/k · is 0.23 here (MacKay 1992) · zero eigenvalues on symmetries\
+Not used, and why\
+DIC’s p\_D: not defined for singular models and can be negative (Vehtari et al. 2017) · Fisher effective dimension (Abbas et al. 2021): its large-sample limit is the rank above · Moody’s p\_eff: the same regular, second-order setting as MacKay’s γ · WAIC and PSIS-LOO: valid here, but need a posterior; the left-out unit would be a perturbation\
+The bounds and the fitted counts answer different questions: an open gate can be unidentifiable,\
+and 2λ can lie far below the identifiable dimension, so they are never compared or averaged.\
+Decided, not built: 9.158 drops the supports and the relieves half (1 Dec); registered 23 Nov as\
+items 37f, 37g and 37h: learned affinities (45, or 2–3 per family, open), a fallback of ≤ 22, no gain cap\
+Built 20 Nov, not counted above: gates on 261 drug and allele nodes held at 0, removing 8 × 261 = 2,088\
+Built 24 Nov (9.150, item 39): reach below 2 excludes 8,791 nodes (7,882 unreached),\
+v5 rebuild of 12 Nov, fold 0, 22 Nov
 
 The labels reach the encoder only through the module activations, so whatever the parameter values, the predictions can move in at most 19,927 independent directions of the 405,908 nominal parameters. The two counts a fit would give, the open gates and the learning coefficient, wait on a trained run, and they answer a different question from the bounds. The nominal count predates the reach rule switched on 24 November 2026 (decision 9.150, amendment item 39), which holds at 0 the supports of nodes fewer than two training seeds can reach (8 × 8,791 on the v5 training rows of fold 0); the bound of 19,927 does not depend on it, and the nominal count is recounted at the next measurement. Under 9.158 (adopted 30 November 2026, not built) the 398,672 support gates go and the number of modules is no longer fixed, so the nominal count and the bound are both recounted once it is built. Under its rulings of 1 December 2026 a module then costs a query of two numbers, a scale and a bias plus its open links, and the relieves half goes.
 
@@ -239,9 +587,36 @@ A note on the word "time scale", which the encoder's docstring uses of the chann
 
 *propagation channels, as built · linear_response_encoder.py and run_main_model.py defaults on main at e14b969; 17 classes as experiments/build_cell_class_weights.py writes them; before amendment item 37*
 
+As built, with --cell-class-weights, 1 channel per class (the default), so C = Q = 27; item 37 changes it, next diagram\
+Sustained input u at each seed, the same push in every channel up to a scale · sign × magnitude × a\_c at each seeded node, held for the whole run · a\_c = exp(free parameter): positive, one per channel, all starting equal (input weights "positive")\
+Inside the fixed-point loop: one lane per channel, all on the same graph S\
+all\_cells · own relation gains · settles to its h\_c · b = 1 after the loop\
+dopaminergic · own relation gains · settles to its h\_c · neuron class\
+astrocyte · own relation gains · settles to its h\_c · an HPA brain class\
+\+ 24 more lanes · 15 more HPA classes · 4 endocrine glands · 5 atlas-derived\
+not in the pool: · the unweighted · reference lane\
+Shared extracellular pool, every round · extracellular metabolites take the mean over the 26 expression classes, · so a transmitter released in one class reaches every other\
+After the loop: × b, once per class (limiting-step rule) · b = the weakest expression weight on the best route from the seeds to a node, in that class · so expression sets how much of a class's response gets through, never which route it takes\
+Channel expansion W \[C, D\]: the second place the channels combine · field = (h · W) ⊙ node gate: the 27 class channels become 32 state channels for the head · each state channel is a learned mix of the class channels\
+"Time scale" in the code means a gain ratio, not a duration: a gain is coupling ÷ relaxation rate, so larger\
+gains stand for a slower-relaxing subsystem. Without cell-class weights the encoder runs 4 channels on one graph.
+
 ![propagation channels, as decided · amendment items 37b, 37f, 37l and 37n, registered 23 Nov 2026; built of them: 37b's region rule and attachment order, 37f's root-finder (decision 9.157); the fuller regional structure is decision 9.136, open](study_sheet_figures/13b_propagation_channels_as_decided.png)
 
 *propagation channels, as decided · amendment items 37b, 37f, 37l and 37n, registered 23 Nov 2026; built of them: 37b's region rule and attachment order, 37f's root-finder (decision 9.157); the fuller regional structure is decision 9.136, open*
+
+Amendment items 37b, 37f, 37l and 37n, registered 23 Nov 2026 (37b amended 7 Dec), and decision 9.155;\
+built: 9.155's lanes and atlas-class scaling, 37b's region rule and attachment order, 37f's root-finder (decision 9.157)\
+Class weights: which genes count, and on what scale · 37b: a gene counts as brain-expressed when it reaches the threshold in any brain region · of GTEx or of HPA's regional bulk (its TPM column); values attached after the last stage that adds gene nodes · 37l: bulk TPM is converted onto the nuclei nCPM scale with a measured per-gene term\
+Inside the loop: one lane per class, 32 as decided, where 27 are built · 32 = 17 earlier + 7 new + 3 forebrain cholinergic + 5 more pituitary; all but the 5 pituitary built 4 Dec\
+The 17 earlier lanes · all\_cells, 10 HPA classes, · dopaminergic, LC noradrenergic, · 4 endocrine glands\
+Seven new classes · histaminergic, cholinergic, · orexinergic, neurosecretory, · serotonergic, habenula, Purkinje\
+Cholinergic and pituitary · forebrain cholinergic: 3 lanes; · pituitary: 6 lanes, one per · HPA lineage, where 1 is built\
+Region-by-class channel groups for the regions the labels hold (37n) · Dorsal striatum; ventral striatum and accumbens; prefrontal cortex; hypothalamus; brainstem and · midbrain source nuclei; the histaminergic projection. Presence-only edges, no region weight (9.184) · Monoamine and histaminergic projection edges; regional copies of fast-cleared pools; receptors shared\
+Limiting-step bottleneck b, inside the loop (37f) · As built, b multiplies each class's response once, after the loop · Item 37f, part 6: the bottleneck and the pH ceiling go inside the loop\
+The shared extracellular pool is as built; the loop is solved to a steady state at each exposure level (the encoder, as decided)\
+Channel expansion and node gate · not changed by item 37\
+Beyond item 37: the fuller regional structure is decision 9.136, open · Regional pools in general, channel groups beyond these regions, a readout per region (VM\_c at least), · and the connectivity between regions. For the owner after 37n is built; nothing of it is built
 
 As built, under the limiting-step rule expression leaves the loop, so inside it the 27 lanes differ only in their learned gains. One lane's response reaches another only through the shared extracellular pool and the expansion W. As decided and not built: item 37f moves the bottleneck inside the loop, and the five pituitary lineages of item 37b that are not built yet bring the lanes to 32.
 
@@ -251,9 +626,31 @@ As built, under the limiting-step rule expression leaves the loop, so inside it 
 
 *membrane potential, as built · membrane_potential.py and reactome_import.py on main at e6ea5f5; counts from the 4 Nov graph*
 
+pores\_and\_clamped\_pools (9.112, 9.113), registered 13 Dec 2026; release v0.5 of 15 Dec, built 14 Dec\
+conductance edge, under driving\_force: sign(E\_K − V\_rest) = −, weight g\_K \|E\_K − V\_rest\| / g\_total = 14.3 mV\
+K+ pore reaction · flux direction set by · sign(z(V\_rest−E\_K)): out\
+−1\
++1\
+Na+ inside · Na+ outside · K+ inside · K+ outside · Cl− inside · Cl− outside\
+1.306 mV · 0 · 0.094 mV · 0 · 0.896 mV · 0\
+VM\_c · membrane potential\
+voltage\_gates 9, unchanged\
+K+ efflux now hyperpolarises: the conductance edge sets the sign the pool-only build reversed · VM\_c takes 61 driving\_force edges: 3 cytosolic pool edges at the pump-clamped weights and 58 conductance edges · The 58, one per pore reaction: K+ 17, Cl− 11, Ca2+ 7, Na+ 4, and 19 mixed-cation pores at their own E\_rev · (AMPA 4, nicotinic 3, HCN 2, kainate 2, 5-HT3 2, NALCN 2, NMDA, TRPM4, Nav, P2X); 31 edges +, 30 − · No changes\_membrane\_potential edge is made; the v4 graph carried 408 of them · Outside pools weigh 0 (7 Nov); KCC2 and NKCC1 keep the pool route, now with the right signs · Counts read from data/releases/v0.5 on 22 Dec 2026; the next figure shows what is decided and not yet built · Stated limits: electrogenic carriers reach VM\_c at about zero; the shunt (exploration item 10); · the pump's own current, cross-ion chloride shift, volume, transients; Ca2+ a pore at 0.01 mV, thalamic 3.3 mV stated · Superseded: computed\_from\_the\_pools (9.87), the 4 Nov 2026 graph, · where 376 of 382 electrogenic reactions came out opposite in sign
+
 ![membrane potential, as decided · decisions 9.112 and 9.113, ruled 4, 7 and 8 Nov 2026, not built; constants from the Fable reviews of those days](study_sheet_figures/15_membrane_potential_as_decided.png)
 
 *membrane potential, as decided · decisions 9.112 and 9.113, ruled 4, 7 and 8 Nov 2026, not built; constants from the Fable reviews of those days*
+
+Ruled 4 to 20 Nov, registered 23 Nov; coded, passed 13 Dec. GABA\_A and glycine keep E\_Cl, bicarbonate a limit\
+conductance edge, under driving\_force: sign(E\_K − V\_rest) = −, weight g\_K \|E\_K − V\_rest\| / g\_total = 14.3 mV\
+K+ pore reaction · flux direction set by · sign(z(V\_rest−E\_K)): out\
+−1\
++1\
+Na+ inside · Na+ outside · K+ inside · K+ outside · Cl− inside · Cl− outside\
+1.306 mV · 0 · 0.094 mV · 0 · 0.896 mV · 0\
+VM\_c · membrane potential\
+voltage\_gates 9, unchanged\
+The conductance edge sets the sign: K+ and Cl− pores hyperpolarise, Na+ pores depolarise · Pool edges in mV like the conductance edges (9.129): S × old coefficient × g\_i \|E\_i − V\_rest\| · KCC2 and NKCC1 keep the pool route, now with the right signs: hyperpolarising and depolarising · Outside pools (7 Nov): 0 from neuronal currents at steady state; kept as inputs; transients kept for 9.118 · Mixed pores: one edge at their own E\_rev (7 Nov); E\_rev from a read permeability ratio, else ideal (Nav +47.9 mV) · Pores (9.129): a catalyst carries the channel term of the ion the reaction moves; carriers get no edge · Pore populations (item 37a): one node and one unit per co-assembled population, from a curated same-pore table · Nax (SCN7A): its own node and one sodium-only unit; form unsourced, no gating edge (37a (v), 8 Dec) · Ca2+ share = own Pf (37c); NMDA Mg2+ block per GluN2 class (37d); GRIN1 glycine site (rulings draft, Matsui M1-M4) · Registered 23 Nov as item 37, which closes 9.129; 9.112 and 9.113 are built, in v0.5 of 15 Dec; what is owed is 9.132 · Stated limits: electrogenic carriers reach VM\_c at about zero; the shunt (exploration item 10); · the pump's own current, cross-ion chloride shift, volume, transients; Ca2+ a pore at 0.01 mV, thalamic 3.3 mV stated
 
 "Gradient" in these two diagrams is the transmembrane ion concentration gradient, not the gradient of the training loss. The pool shares in the decided version are the pump-clamped pool sensitivities, carried in millivolts like the conductance edges and not rescaled to sum to 1 (decision 9.129, ruled 12 November 2026); the outside pools take weight 0 at the steady-state readout (ruled 7 November 2026).
 
@@ -286,6 +683,20 @@ In ten days the project went from draft pull requests awaiting review to one reg
 
 *session notes of 17, 21, 24 and 25 October 2026 (Project notes deleted on 27 October 2026) and the git log of main*
 
+16 to 25 October 2026, days placed to scale\
+Overnight research; bugs 9.66 and 9.67 fixed\
+Drafts #2 to #5: calcium entry, VGLUT2/3, 8.11 narrowing\
+\#2 to #4 merged; 9.75 rules on store content\
+Organelle calcium stores built as PR #7\
+\#5 merged; 9.76 gate rulings, built as PR #9\
+Gate drops 10 edges from 1 factor (was 6,002 from 215)\
+One tested model; alpha back to 0.05\
+9.77 and 9.78: message passing moves to robustness\
+\#7 to #21 merged; pushing straight to main\
+Forward cone and counted-once likelihood registered\
+9.96 symptom bound; 9.97 cyclase order\
+Fagerholm checked; research now on Fable only
+
 Two rules changed how work happens: since 24 October work is pushed to `main` once the full suite passes, and since 25 October research runs on Fable only, with engineering on any model.
 
 ## Labels and evidence on v5
@@ -296,11 +707,32 @@ The v5 label table holds 2,705 perturbations by 39 symptoms; 4,446 positives are
 
 *session_2026-10-22_to_24.md (Project note deleted on 27 Oct 2026; docs/development_sessions.md lists the transcript that holds it), label table better_v2_full_v5_placebo_negative, 22 Oct v5 build (lost)*
 
+Unlabelled silence (about)\
+Kept positives\
+Set-aside positives\
+Evidenced negatives (drugs)\
+Phenopacket negatives\
+Label pairs, log scale
+
 Soft reports are priors, never labels. Their absences are dominated by one species, which matters because 9.94 calibrates mouse on its own fit (139 positive and 2,848 negative cells) and pools fly, rat and zebrafish with the human cells.
 
 ![session_2026-10-22_to_24.md (Project note deleted on 27 Oct 2026; docs/development_sessions.md lists the transcript that holds it), soft absence reports on the 22 Oct v5 build (lost)](study_sheet_figures/18_soft_absences.png)
 
 *session_2026-10-22_to_24.md (Project note deleted on 27 Oct 2026; docs/development_sessions.md lists the transcript that holds it), soft absence reports on the 22 Oct v5 build (lost)*
+
+positive reports · absence reports · no absences\
+Trial arms\
+FAERS\
+IMPC (mouse)\
+RGD (rat)\
+ChEMBL rat in vivo\
+FlyBase classical\
+FlyBase RNAi\
+ZFIN mutant\
+ZFIN morpholino\
+Worm (off by default)\
+Fenckova 2019 (off)\
+Report counts, log scale
 
 Edges carry their own negatives: HuRI tested-not-detected on 5,218 `binds` edges, Perturb-seq no response on 13,900 (143 with the edge's sign, 171 against), ChEMBL 96 negative against 400 positive, GO NOT on 127 and IntAct on 16. Negatome contributes none; you stated on 24 October that its data is not available.
 
@@ -311,6 +743,26 @@ Three paths need a rebuilt v5 graph, so ordering them saves work: if the cyclase
 ![handoff_g_alpha_cyclase_2026-10-25.md, handoff_v5_session_2026-10-24.md, readout_and_timescales_2026-10-24.md (Project notes deleted on 27 Oct 2026; docs/development_sessions.md lists the transcripts that hold the two handoffs)](study_sheet_figures/19_critical_paths.png)
 
 *handoff_g_alpha_cyclase_2026-10-25.md, handoff_v5_session_2026-10-24.md, readout_and_timescales_2026-10-24.md (Project notes deleted on 27 Oct 2026; docs/development_sessions.md lists the transcripts that hold the two handoffs)*
+
+Plan of 25 Oct 2026, a dated record; blue boxes waited on you\
+A. Cyclase fix\
+B. Lockbox\
+C. Steady-state tests\
+Fable recheck of the · cyclase isoform table\
+You: two questions · under 9.97\
+Build correction, · tests, ablation flag\
+9.87 ruled 26 Oct; · keep the GEO copy, · BRENDA redone 4 Nov\
+Needs a built graph;\
+the v5 build was lost\
+Rebuild v5 once, into a fresh data/processed · Record node and edge counts and the sha256 of edges.parquet\
+Rerun coupling-gain · sweep, before and after\
+You decide 9.80: · cap the secondary gain?\
+1.2: orphenadrine and · item 25's partition\
+You: lockbox · go-ahead\
+1.1: draw the · held-out set\
+R0: rate-invariance · check, minutes on CPU\
+R1 gain ratios, · R5 elasticities\
+Score against the · 1,067 HPO pairs
 
 The order is my suggestion, not a ruling: the handoffs of 24 and 25 October 2026 (Project notes deleted on 27 October 2026) listed the rebuild separately under each path. Two traps apply whatever the order. `scripts/rebuild_data_layer.sh` skips every step whose output exists, so it must build into an empty directory. In the coupling sweep, unsigned `binds` must stay at gain 0, because a negative base logit through 0.9 tanh reverses signs across the graph.
 
@@ -381,7 +833,7 @@ Each edge is divided by its destination's in-degree over all relations, counting
 
 ### 5. The counted-once positive-unlabelled likelihood
 
-Every kept pair enters once. With f the probability the link is real, π the labelling propensity (0.2 floor plus the cell's labelled share), b the false-report rate of a label row, 1 − P(excess) from the comparisons that cover the pair and its symptom's fallback where none does (item 47), and a the power of a never-above-placebo negative:
+Every kept pair enters once. With f the probability the link is real, π the labelling propensity (0.2 floor plus the cell's labelled share), b the false-report rate of a label row, 1 - P(excess) from the comparisons that cover the pair and its symptom’s fallback where none does (item 47), and a the power of a never-above-placebo negative:
 
 ```latex
 \ell_{+} = -\log\!\big(b + (1-b)\,\pi f\big),\quad \ell_{0} = -\log(1-b) - \log(1-\pi f),\quad \ell_{-} = -\log(1 - a f)
