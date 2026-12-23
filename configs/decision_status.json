@@ -237,9 +237,9 @@
   },
   "9.46": {
    "class": "record",
-   "reason": "its open question is 9.42 step 1, counted there, though release v0.5 of 15 December 2026 already carries five of the six drugs under curated-label, so that gate no longer reaches them; the name-resolution test is built; raised on 22 December 2026 and assigned to no one: whether the curated rows cover each label as fully as a fetch would",
-   "row_sha256": "22eaa6dc5f52a1d04625b8c18de1f8c5e75affba5d1ad0fcae27846e0788c0a1",
-   "checked": "2026-12-22"
+   "reason": "its open question is 9.42 step 1, counted there, though release v0.5 of 15 December 2026 already carries five of the six drugs under curated-label, so that gate no longer reaches them; the name-resolution test is built; the question raised on 22 December 2026, whether the curated rows cover each label as fully as a fetch would, was answered on 23 December 2026 and the owner ruled the three missing indication rows in, so nothing is owed on the row",
+   "row_sha256": "77f6aaecb2a804d78a9eba4bd62642bfca1e8f4f338de8bb321a761d754bf69d",
+   "checked": "2026-12-23"
   },
   "9.47": {
    "class": "session",
