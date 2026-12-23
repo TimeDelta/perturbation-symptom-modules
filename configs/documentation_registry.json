@@ -6243,6 +6243,18 @@
       "class": "draft",
       "recorded": "2026-12-23",
       "what": "the progress log of that reading, appended after each source read"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_resume_2026-12-23.md": {
+      "class": "record",
+      "recorded": "2026-12-23",
+      "append_only": true,
+      "what": "the resumed pass P5 of 23 December 2026 (exploration item 24, amendment item 37k): section 12.2 items 6, 3 and 5 of docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md, in two Fable passes that each stopped when the model fell back from Fable; it sources moclobemide, bromazepam, sulpiride and hydroxybutyrate, writes five proposed rows, leaves betahistine-MAOB and hydroxybutyrate-ADHFE1 as questions for the owner, and leaves 42 medications of its own search unread; no check"
+    },
+    "docs/records/2026-12/clearing_enzyme_coverage_resume_2026-12-23.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-23",
+      "append_only": true,
+      "what": "the working log of the two passes that wrote docs/records/2026-12/clearing_enzyme_coverage_resume_2026-12-23.md, steps 1 to 6 and the restart's R-steps 0 to 3, each with its stop note"
     }
   }
 }
