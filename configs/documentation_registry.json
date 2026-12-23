@@ -6168,6 +6168,18 @@
       "append_only": true,
       "what": "the working log of docs/records/2026-12/g_protein_plc_beta_edges_2026-12-14.md"
     },
+    "docs/records/2026-12/g_protein_plc_beta_full_text_pass_2026-12-23.md": {
+      "class": "record",
+      "recorded": "2026-12-23",
+      "append_only": true,
+      "what": "a Fable worker session's pass of 23 December 2026 over what decision 9.178 left owed on the 27 G-alpha-to-phospholipase-C-beta pairs: the full texts it could read, a second source for each pair where one exists, a proposed grade for GNA12 and GNA13 into PLCB1 from Ushio-Fukai et al. 1998, and the routes that did not give Hepler et al. 1993's full text; nothing in the graph, a build table or the code is changed and no grade is ruled"
+    },
+    "docs/records/2026-12/g_protein_plc_beta_second_sources_2026-12-23.md": {
+      "class": "record",
+      "recorded": "2026-12-23",
+      "append_only": true,
+      "what": "an Opus session's complement to the Fable pass of the same day on decision 9.178: the three sources that pass does not hold, chiefly Moriarty et al. 1990's positive for an activated Go alpha subunit on a phospholipase C readout in Xenopus oocytes, which the owner ruled stays out of the rows for naming no isozyme, with draft references.bib entries and the Europe PMC answers that close the full-text routes"
+    },
     "docs/records/2026-12/v5_slice_physiology_audit_2026-12-14.md": {
       "class": "record",
       "recorded": "2026-12-14",

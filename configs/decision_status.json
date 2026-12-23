@@ -861,9 +861,9 @@
   },
   "9.178": {
    "class": "session",
-   "reason": "ruled 14 December 2026: the G alpha edges into PLC beta are sourced as the cyclase edges were, then ruled; a first pass on abstracts is filed; owed by a session: the full texts, second sources, the pairs outside the slice on the full v5 graph and a check round; then the owner's ruling",
-   "row_sha256": "87e8cde913bbc438e59f84af1af3e0d310c672d3515495b6b650bafc8a7879b0",
-   "checked": "2026-12-14"
+   "reason": "ruled 14 December 2026, and sourced further by two passes on 23 December 2026, with the owner's ruling that day that the Moriarty 1990 Xenopus positive stays out of the rows; owed by a session: a check round on both records, the pairs outside the slice on the full v5 graph, and second sources for the rows still resting on one; Hepler et al. 1993's full text needs the owner's own copy or a host that is not allowed, Europe PMC having been opened and found not to hold it; then the owner's ruling on the questions of the record's section 6",
+   "row_sha256": "cda8ab9b1ee8d0d3736b24760eacd1c7428b04894ca75497ff6a13cfb2521fe5",
+   "checked": "2026-12-23"
   },
   "9.179": {
    "class": "owner",
