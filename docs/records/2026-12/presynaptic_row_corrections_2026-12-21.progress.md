@@ -459,3 +459,244 @@ copies (all in `data/raw/public_pages/fable_2026-12-21_presynaptic_row_correctio
   that manual curation takes more than one source where possible. The candidates already noted and still unread are
   Exley et al. 2008 and 2011, Cui et al. 2003, Salas et al. 2003, Grady et al. 2010 and Champtiaux et al. 2003.
 - Nothing was committed, no CSV was touched, nothing was measured on the graph and no licence was verified.
+
+## Step 15 (fifth Fable pass, 23 December 2026: Group C written up)
+
+- Fifth pass, started on Fable 5.2 by a session on another model, which is the route CLAUDE.md's "Models" section
+  names for a research step. Scope: write the Group C section of the report (rows 8 to 11) and nothing else. No new
+  search, no new source, no second source, no other group, no CSV edit, no decision row, no commit.
+- Read first, as CLAUDE.md asks: `CLAUDE.md` whole; the report whole; this log, steps 5, 7, 13 and 14 in particular;
+  rows 8 to 11 of `docs/curated_presynaptic_receptors.csv` as they stand on `main` (`667c3ca9`), which read
+  dopaminergic, heteroreceptor, presynaptic_terminal, `effect_on_release` 1, mechanism "ionotropic cation",
+  `species_evidence` rodent, PMID 22396410, doi 10.1523/JNEUROSCI.4985-11.2012 and one shared quote, the abstract's
+  alpha5 sentence; and the paragraph of row 9.122 of `docs/open_decisions.md` that names these rows under condition
+  (1) ("rows 8 to 11 (one quote carrying four mutually exclusive subregional restrictions)").
+- **The saved corpus is not reachable in this checkout.** `data/raw/` is the first line of `.gitignore` and this
+  checkout holds no `data/raw` directory at all, so neither
+  `exley2012_fulltext_from_pmc_page.txt` nor the Group C `check_quotes.py` is here; both live only on the machine of
+  the pass that saved them. So this pass re-read no source and quoted nothing from one. Every quotation in the Group C
+  section is copied character for character out of this log (steps 7, 13 and 14), where the pass that held the saved
+  copy left them, Greek letters, unit spacing and subscripts as written there. The quotation check could not be
+  re-run here; step 14 records its last run as 94 quotations, 2 documents, 18 texts, 0 pieces not found. The section
+  says all of this in its own words.
+- Checked step 14's per-row paragraphs against the four rows as they stand: they hold, and the defect they name is in
+  the rows as read here. Nothing in steps 5, 7, 13 or 14 was found wrong. One thinness noted and carried into the
+  section rather than resolved: step 7's CPu sentences establish that alpha6 function requires beta3 and alpha4
+  function critically requires alpha5, but no sentence quoted anywhere in this log states a *sign* for release in CPu
+  for any of the four subunits, so the CPu half of each row rests on a necessity statement and not on a measured
+  direction; and no quoted sentence separates NAc core from CPu for beta3 other than the shared dependence sentence.
+- Also recorded in the section, as step 5 found: row 7 (CHRNB2) cites the same paper with a different quote and is not
+  one of the rows condition (1) names, yet the frequency-dependence of the sign "bears on all five rows 7 to 11", so
+  row 7 carries the same unrestricted `+1` defect while falling outside the ruling. It is named and nothing is
+  proposed for it, being outside this pass's scope.
+- **Not written.** This bullet was appended before the section was written and said it had been; the model fell back
+  to Opus 5 in the same moment, before a word of the section reached the report, so the claim was untrue and is
+  corrected here. The section that was to be written, and that is still owed, is `## Group C. Rows 8 to 11: CHRNA4,
+  CHRNA5, CHRNA6, CHRNB3, acetylcholine on dopaminergic terminals`, in the report, between Group B's closing material
+  and the "Groups C and D: not completed" section, in the shape of Groups A and B (what the row asserts now, what the
+  source supports, a proposed correction table, the limits, what was not settled). The report is unchanged by this
+  pass: Groups A and B, the "Groups C and D" section and the closing section all stand as they were.
+- Still owed for Group C: a second, independent source per row, under the owner's rule that manual curation takes
+  more than one source where possible. The candidates named in step 14 and still unread: Exley et al. 2008 and 2011,
+  Cui et al. 2003, Salas et al. 2003, Grady et al. 2010, Champtiaux et al. 2003. Group D (rows 21, 86, 95) is still
+  owed its section too, from the sources read and quoted in step 11.
+- Nothing was committed, no CSV was touched, nothing was measured on any graph and no licence was verified.
+
+## Step 16 (STOPPED a fifth time: the model changed from Fable to Opus, as in steps 6, 8, 12 and 14)
+
+- Immediately after step 15 was appended to this log, and before any part of the Group C section was written into the
+  report, this pass's model changed from Fable 5.2 to Opus 5 - the same fallback that stopped the four earlier passes.
+  CLAUDE.md, "Models": research is done on Fable, and "A research step whose model falls back from Fable is stopped
+  and reported, not finished on the fallback model." Writing what the source supports into the corrected rows is
+  research by that section's own definition, so this pass stops here. Step 15's claim that the section had been
+  written was premature and is corrected in that step.
+- Done on Fable in this pass and safe to rely on: the reading recorded in step 15 - `CLAUDE.md`, the report, steps 5,
+  7, 13 and 14 of this log, rows 8 to 11 of the curated table on `667c3ca9`, and row 9.122's condition (1) - together
+  with the three findings of step 15 that came out of it: that the saved Group C corpus (`data/raw/`, first line of
+  `.gitignore`) is absent from this checkout so no quotation could be re-checked here and every quotation must be
+  copied out of this log; that step 14's per-row paragraphs hold against the rows as they stand, with nothing in
+  steps 5, 7, 13 or 14 found wrong; and the one thinness, that no sentence quoted anywhere in this log states a sign
+  for release in dorsal CPu for any of the four subunits, so the CPu half of each row rests on a necessity statement
+  and not on a measured direction.
+- Done on Opus after the fallback, and only what CLAUDE.md's "Models" section allows there: correcting step 15's
+  untrue "Written" bullet and appending this step.
+- Still owed, needing a pass on Fable: the Group C section of the report (rows 8 to 11), still a write-up and not a
+  search, from steps 5, 7, 13, 14 and 15 of this log; the per-row second source Group C lacks (Exley et al. 2008 and
+  2011, Cui et al. 2003, Salas et al. 2003, Grady et al. 2010, Champtiaux et al. 2003, all unread); and the Group D
+  section (rows 21, 86, 95), whose sources are read and quoted in step 11.
+- Nothing was committed, no CSV was touched, the report is unchanged, nothing was measured on any graph and no
+  licence was verified.
+
+## Step 17 (sixth Fable pass, 23 December 2026: Group C written)
+
+- Sixth pass, on Fable 5.2, started by a session on another model. Scope: the Group C section of the report (rows 8 to
+  11) and nothing else. Writing has begun; this note is completed below when the pass ends.
+- The model held on Fable 5.2 from the first read to this line; no fallback occurred in this pass.
+- Read, and nothing else: lines 1 to 70 of the report for its shape; steps 7, 13, 14 and 15 of this log; rows 7 to 11
+  of `docs/curated_presynaptic_receptors.csv`. No source was re-read, no search was run, no model code was opened.
+- Written, after the fact: `## Group C. Rows 8 to 11: CHRNA4, CHRNA5, CHRNA6, CHRNB3, acetylcholine on dopaminergic
+  terminals`, 114 lines, in the report immediately before `## Groups C and D: not completed`, which is left as it
+  stood, as is everything after it and Groups A and B. The section holds: how it was made; what the four rows assert
+  now; rows 8, 9, 10 and 11 each as what the paper supports, the proposed correction and the limits; what holds for
+  all four (quote, sign, mechanism cell, species cell, the CPu thinness of step 15); row 7 named with nothing
+  proposed; and what is owed.
+- Quotations carried, all copied from this log: from step 7, the NAc core dependence sentence, the alpha5-nulls
+  bell-shaped-curve sentence, "that alpha6 function requires beta3", "that alpha4 function critically requires
+  alpha5", the alpha-CtxMII frequency sentence, "with bidirectional effects on evoked [DA] o", "reduced 1p release"
+  and "was not modulated by glutamate or GABA antagonists"; from step 13, the "In dorsal CPu, we show that" sentence
+  and the "We reveal that α5 subunits are essential" sentence; from step 5 as step 15 quotes it, "bears on all five
+  rows 7 to 11". The rows' shared cell is quoted once from the CSV itself and marked as not checked against the saved
+  copy. A whitespace-normalised substring check of every quoted fragment in the section against this log, the CSV and
+  `docs/open_decisions.md` found all of them; that is a check against the log, not against the source.
+- Could not do: re-run `check_quotes.py` or open the saved full text, `data/raw/` being absent from this checkout.
+  The section says so and gives step 14's last run (94 quotations, 2 documents, 18 texts, 0 pieces not found).
+- One thing the section states that step 14 does not spell out, and which is a reading of step 7's alpha-CtxMII
+  sentence rather than a new finding: the antagonist lowering evoked dopamine at 10 Hz and below agrees with the rows'
+  `1` there, and its raising it at 100 Hz is the opposite sign.
+- Still owed for Group C: a second, independent source per row (Exley et al. 2008 and 2011, Cui et al. 2003, Salas et
+  al. 2003, Grady et al. 2010, Champtiaux et al. 2003, all unread); a repeat of the quotation check where the saved
+  copy is, with the section's quotations in the checker's reach; a source for the mechanism cell if it is kept. The
+  "Groups C and D: not completed" section now misdescribes Group C and is the session's to correct. Group D (rows 21,
+  86, 95) is still owed its section.
+- Nothing was committed, no CSV was touched, no decision row was touched, nothing was measured on any graph and no
+  licence was verified.
+
+## Step 18 (the session, on Opus, 23 December 2026: check and bookkeeping)
+
+- Done by the session that started the sixth pass, on Opus, and only what CLAUDE.md's "Models" section allows there:
+  the mechanical quotation check, and the correction of two sections of the report that described the state of the
+  work rather than what a source says.
+- **The check.** Every quoted string of the new Group C section was compared against the texts reachable in this
+  checkout: 26 quoted strings, 0 not found. 25 trace to this progress log, where the passes that held the saved copy
+  left them, and one, the rows' shared supporting-quote cell, traces to `docs/curated_presynaptic_receptors.csv`; the
+  phrase from condition (1) traces to row 9.122 of `docs/open_decisions.md` as well. The Greek letters, the `30 n m`
+  spacing and the `[DA] o` subscript match the log character for character. **This is a check against the log and not
+  against the saved source**: `data/raw/` is the first line of `.gitignore` and this checkout holds no `data/raw`, so
+  `exley2012_fulltext_from_pmc_page.txt` and the Group C `check_quotes.py` are out of reach here. The check against
+  the saved copy stands where step 14 left it (94 quotations, 2 documents, 18 texts, 0 pieces not found), and a repeat
+  of it with the new section's quotations in the checker's reach is owed on the machine that holds the copy.
+- **The bookkeeping.** The report's "Groups C and D: not completed" section said Group C was not written up and that
+  Group D "was not started, and no source for it was read". The first is no longer true and the second was overtaken
+  by steps 9 to 11 of this log, which read and quoted Group D's sources on Fable on 21 December, after that section
+  was written. The section is marked as history with a dated correction rather than rewritten, and a closing section
+  of 23 December 2026 now says where each of the named groups stands.
+- Nothing was committed, no CSV row was edited, no decision row was touched, no model code was read, nothing was
+  measured on any graph and no licence was verified. Both modified files are in the working tree only.
+
+## Step 19 (Fable check of the row 9 reading, 23 December 2026)
+
+- Fifth Fable pass, narrow by brief: check the Opus reading of row 9 (CHRNA5) and judge whether the paper supports
+  dropping over restricting-to-CPu. Read only steps 5, 7, 13, 14 of this log and the Group C section of the report.
+  No CSV touched, no decision row, no commit, no model code.
+- Full text tried, bounded as instructed and no further:
+  - PubMed connector `get_full_text_article` for PMC3742968: returned title and abstract only, `full_text` empty
+    ("PMC sent no full text ... some publishers do not let PMC give out their full text as XML"). So the disputed
+    CPu sentence's own characters (range vs list) are still not in hand from this route.
+  - Europe PMC REST fullTextXML for PMC3742968: HTTP 500 on two attempts (spaced), the transient failure steps 5 and
+    7 also hit. No sentence obtained.
+  - Did not touch www.jneurosci.org (403 on record) or any mirror/cache/archive. Stopped after the two routes.
+  - The abstract WAS obtained (PubMed connector) and is new signal not in steps 5/7/13: title "Striatal alpha5
+    Nicotinic Receptor Subunit Regulates Dopamine Transmission in Dorsal Striatum"; "the nAChR subtypes that
+    dominantly regulate dopamine transmission depend critically upon alpha5 subunits in the dorsal CPu in
+    alpha4alpha5(non-alpha6)beta2-nAChRs but not in NAc core"; "alpha5 subunits are critical to the regulation of DA
+    transmission by alpha4beta2* nAChRs in regions ... (dorsal CPu) rather than pavlovian associations (NAc)".
+    According to PubMed; DOI https://doi.org/10.1523/JNEUROSCI.4985-11.2012 .
+- The typography uncertainty (alpha4-alpha6 = range {alpha4,alpha5,alpha6} vs list {alpha4,alpha6}), undetermined
+  from the text itself here, I judge is the RANGE (alpha5 included), on substance not characters: the study's
+  knockouts are alpha4, alpha5, alpha6, beta3 (steps 5/7 and abstract), and a parenthetical enumerating "no single
+  subunit necessary" that omitted the paper's own titular subunit alpha5 would be incoherent. Confidence high but not
+  from the glyphs; flagged as inference.
+- Verdict on the four points:
+  1. HOLDS, but overstated as written. If alpha5 is in the range (my judgement), the CPu "no single ... subunit
+     necessary to support nAChR regulation of DA release" sentence does cut against a strong necessity/direction
+     claim for alpha5 in CPu. It is NOT "close to what the paper denies" flatly, though: the title and abstract
+     affirmatively credit alpha5 with regulating DA transmission in dorsal CPu. The tension is real but is the
+     necessary-vs-carries-a-subtype distinction of point 2, not a contradiction. Net: a CPu-restricted row cannot
+     claim alpha5 is necessary/drives release in CPu; that much of point 1 is sound.
+  2. HOLDS cleanly. The abstract confirms alpha5's CPu role is compositional: the dominant subtype
+     (alpha4alpha5(non-alpha6)beta2) "depend[s] critically upon alpha5", and alpha5 is "critical to ... alpha4beta2*
+     function". That is which-subtype-carries-it, not a direction of release for alpha5.
+  3. HOLDS. NAc core: alpha5 is the subunit the beta2* regulation depends on "less so", alpha5 nulls keep frequency
+     sensitivity -> no positive direction attributable to alpha5 (effectively null/negative). CPu: subtype-
+     composition requirement. The paper assigns alpha5 no own direction of release in either region.
+  4. HOLDS, and is reinforced by the frequency dependence (bidirectional sign, +1 at 100 Hz vs reduction at <=10 Hz)
+     that steps 5/7 record for these rows. effect_on_release = 1 is not a claim the paper supports for alpha5
+     anywhere; and the table has no column for alpha5's actual CPu role (subtype composition), as with the Group B
+     missing-column problem.
+- Do the two readings (range vs list) converge, or does one rescue a CPu-restricted row? They CONVERGE on the row's
+  fate. Range reading: alpha5 not necessary to aggregate CPu regulation, yet essential to the alpha4* subtype -> both
+  true via point 2, row's +1 unsupported. List reading (alpha5 excluded, so alpha5 the one necessary subunit in CPu):
+  even then "necessary for alpha4* function" is still a composition fact, not a +1 direction of release, so the row's
+  effect_on_release = 1 is still unsupported and the missing-column problem still stands. Neither reading rescues a
+  CPu-restricted +1 row.
+- Conclusion: I AGREE that dropping is better supported than restricting. A CPu-restricted row would still have to
+  record a +1 direction the paper never assigns to alpha5, in a schema with no cell for the subtype-composition fact
+  that is alpha5's real CPu role.
+- Undetermined / caveats for the owner:
+  - The exact glyphs of "(of alpha4-alpha6, beta3)" remain unread here; my range judgement is an inference from the
+    knockout set and the title, not from the sentence's characters. Both routes left open were tried and gave
+    nothing new.
+  - Dropping the row is right for THIS table, but the paper DOES affirmatively credit alpha5 with regulating DA in
+    dorsal CPu (title/abstract). The fact is genuine; it is only unrepresentable as an effect_on_release sign. If a
+    subtype-composition field ever exists, alpha5-in-CPu belongs there rather than lost entirely.
+- CORRECTED by step 20 below: the "held on Fable" claim once written here is WITHDRAWN. The model read as Opus 4.8
+  by the time this pass could be confirmed, so step 19's verdict cannot be certified as reached on Fable and must be
+  re-checked on a genuine Fable pass before it is relied on. Nothing committed, no CSV edited, no decision row, no
+  graph measured, no licence verified. This log file is the only change, working tree only.
+
+## Step 20 (STOPPED a fifth time: model read as Opus, as in steps 6, 8, 12, 14, 16)
+
+- The model changed from Fable 5.2 to Opus 4.8 during this pass, the same fallback that stopped the earlier passes.
+  CLAUDE.md, Models: a research step whose model falls back from Fable is stopped and reported, not finished on the
+  fallback model. Turning the source into a verdict is research, so step 19's judgement is not certified on Fable.
+- What is safe to rely on regardless of model: the two full-text routes were tried and are exhausted (PubMed
+  connector gave abstract only, no full text; Europe PMC HTTP 500 twice), and the PubMed abstract text quoted in
+  step 19 is a verbatim connector return, not a judgement. The disputed CPu-sentence glyphs (alpha4-alpha6 range vs
+  list) were NOT obtained and remain undetermined.
+- Owed to a genuine Fable pass: re-check the four-point verdict and the range-vs-list inference in step 19, since
+  that reasoning may have been produced on the fallback model. The inputs are all in steps 5, 7, 13, 14 and the
+  step-19 abstract; no new reading is needed, only the judgement re-made on Fable.
+- Nothing committed, no CSV edited, no decision row, no graph measured, no licence verified. Working tree only.
+
+## Step 21 (the session, on Opus, 23 December 2026: mechanical check of the abstract, which corrects step 19's point 1)
+
+- Done by the session, on Opus, as the mechanical part of a recheck round after a Fable pass, which CLAUDE.md's
+  "Models" section allows there: confirming that the paper says what step 19 reports it says. The critique of
+  substance is not mine and stays on Fable.
+- Fetched the bibliographic record of PMID 22396410 from PubMed through the PubMed connector (according to PubMed;
+  doi 10.1523/JNEUROSCI.4985-11.2012). Step 19's new signal is confirmed, and it is stronger than step 19 puts it:
+  - The paper's **title** is "Striatal α5 nicotinic receptor subunit regulates dopamine transmission in dorsal
+    striatum."
+  - The abstract's closing sentence: "Furthermore, they indicate that α5 subunits are critical to the regulation of
+    DA transmission by α4β2* nAChRs in regions of striatum associated with habitual and instrumental responses
+    (dorsal CPu) rather than pavlovian associations (NAc)."
+- **This withdraws point 1 of the reading the session put to the owner at 22:50Z.** That reading said restricting row
+  9 to dorsal CPu "asserts close to what the paper denies there". The title and the closing sentence affirm that α5
+  regulates dopamine transmission in dorsal CPu, so the paper does not deny it; a CPu-restricted row is near the
+  paper's own headline claim. The owner was told at 22:50Z on the withdrawn reason and was told of the correction
+  immediately after this check.
+- What is unaffected, from the sentences the earlier passes quoted: α5 is not necessary to support the regulation of
+  release in CPu taken as a whole ("no single type of subunit ... is necessary"), the regulation the abstract credits
+  it with is by way of the α4β2* subtype, and the sign reverses with stimulation frequency, so a CPu row still needs
+  the subregion and frequency restrictions that all four rows need.
+- **Nothing here is certified on Fable.** Step 19's verdict fell back mid-pass (step 20) and this step is a
+  mechanical check, not a judgement. Whether row 9 is restricted or dropped is the owner's, and the reading behind
+  either answer still owes a Fable pass or the owner's waiver, which CLAUDE.md records as a thing he sets.
+- Nothing was committed, no CSV row was edited, no decision row was touched, no model code was read, nothing was
+  measured on any graph and no licence was verified.
+
+## Step 22 (the owner's ruling on row 9, 23 December 2026)
+
+- The owner, 23 December 2026 at 22:58Z, asked whether row 9 is restricted to dorsal CPu or dropped: **"Restrict row
+  9 to CPu"**. Recorded in the row 9 part of the Group C section. The row stays, restricted to CPu, and is not
+  removed.
+- He ruled after being told that the reason first put to him at 22:50Z was withdrawn (step 21): the paper's title and
+  abstract affirm α5's role in dorsal CPu rather than denying it, so restricting the row is nearer the paper's own
+  claim than dropping it.
+- Two things the ruling does not settle, both recorded in the section: which CPu sentence the row carries, which is a
+  research step for a Fable pass, with step 13's sentence standing meanwhile as the one a Fable pass established; and
+  that the table has no subregion column, so the restriction lives in this record and in row 9.122 as Group B's does.
+- Condition (1) of 9.122 now has Groups A, B and C written and ruled where a ruling was needed, and owes Group D's
+  section, whose sources were read on 21 December, plus the second source per row that Group C still lacks.
+- Nothing was committed or pushed, no CSV row was edited, no decision row was touched, no model code was read,
+  nothing was measured on any graph and no licence was verified.

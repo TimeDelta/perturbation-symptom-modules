@@ -269,3 +269,167 @@ The pass stopped because the session's model fell back from Fable to Opus mid-ru
 step to stop and report rather than finish. Groups A and B were done on Fable and stand. Groups C and D are owed: the
 Group C source is read and saved, with what it shows per gene in step 5 of the progress log, so that group is a
 write-up rather than a fresh search; Group D was not started.
+
+## Correction to the section above, 23 December 2026
+
+Records here are append-only, so the two sections above are left exactly as they were written and are corrected
+by this addition rather than by an edit. Group C is written above, by the Fable pass of 23
+December 2026. Group D's sources were read on Fable on 21 December 2026, after this section was written, and are
+quoted in step 11 of the progress log, so the sentence below that no source for it was read was true when written and
+is not true now. What that leaves owed is Group D's write-up, not its reading. The last section of this record says
+where each group stands.
+
+## Group C, written 23 December 2026 and appended here
+
+This section belongs with Groups A and B above, before the two closing sections, and is appended at the end
+because a record is not rewritten. Read it as the third of the four groups.
+
+## Group C. Rows 8 to 11: CHRNA4, CHRNA5, CHRNA6, CHRNB3, acetylcholine on dopaminergic terminals
+
+How this section was made, which differs from Groups A and B. It was written by a Fable pass of 23 December 2026,
+started by a session on another model, and it is a write-up of a source read on Fable on 21 December 2026, not a fresh
+reading. The one source is the paper all four rows cite: PMID 22396410, Exley et al. 2012, J Neurosci, doi
+10.1523/JNEUROSCI.4985-11.2012. Its full text was saved on 21 December as `exley2012_fulltext_from_pmc_page.txt`
+under `data/raw/`, which is ignored by git, so the checkout this section was written in holds neither that saved copy
+nor the quotation checker. Every quotation of the paper below is therefore copied character for character out of the
+progress log (steps 7 and 13), where the passes that held the saved copy left them. The quotation check was last run,
+and passed, on the machine that held the copy (step 14 of the log: 94 quotations from 2 documents against 18 texts, 0
+pieces not found); this pass could not repeat it. Step 7's quotations spell the Greek letters out ("alpha6", "beta2")
+where the saved copy has the letters themselves, and write the concentration unit and the subscript of [DA]o with the
+saved copy's spacing ("30 n m", "[DA] o"); step 13's two carry the saved copy's own Greek letters. Both are
+reproduced as the log has them.
+
+**What the four rows assert now.** Each reads `<gene>, acetylcholine, dopaminergic, heteroreceptor,
+presynaptic_terminal, 1, "ionotropic cation", rodent, PMID 22396410, doi 10.1523/JNEUROSCI.4985-11.2012`, and all four
+carry one and the same supporting quote, the abstract's alpha5 sentence. The cell reads, copied from the CSV and not
+checked by this pass against the saved copy: "We show that the nAChR subtypes that dominantly regulate dopamine
+transmission depend critically upon alpha5 subunits in the dorsal CPu in alpha4alpha5(non-alpha6)beta2-nAChRs but not
+in NAc core, where alpha4alpha6beta2beta3-nAChRs are required." Decision 9.122 names these rows under condition (1)
+as "rows 8 to 11 (one quote carrying four mutually exclusive subregional restrictions)".
+
+**Row 8, CHRNA4.**
+
+- What the cited paper supports. A dependence of the nicotinic regulation of dopamine release on alpha4, in nucleus
+  accumbens core: "These data suggest that the beta2* nAChRs regulating DA release in NAc core depend strongly on
+  alpha6, alpha4, and beta3 subunits, but less so on alpha5 subunits" (Greek letters in the saved copy). In dorsal
+  caudate-putamen the paper says the opposite of a simple dependence: "In dorsal CPu, we show that, in contrast to NAc
+  core, no single type of subunit (of α4-α6, β3) is necessary to support nAChR regulation of DA release by
+  ACh/nicotine.", and there the alpha4-mediated control itself depends on another subunit, "that alpha4 function
+  critically requires alpha5".
+- Proposed correction. Keep the row; replace its quote with the NAc core dependence sentence above, since the shared
+  alpha5 sentence says nothing about this gene's own role. The sign `1` stands only with a subregion (NAc core) and a
+  stimulation frequency attached; see the paragraph on all four rows.
+- Limits. One source. For CPu the paper gives a necessity relation (alpha4 function requires alpha5), not a measured
+  direction of release for alpha4, so the row is supported for NAc core and not shown for CPu.
+
+**Row 9, CHRNA5.**
+
+- What the cited paper supports. Not the row as it stands. For NAc core the paper states a negative: the regulation
+  there depends "strongly on alpha6, alpha4, and beta3 subunits, but less so on alpha5 subunits", and "In alpha5 nulls
+  by contrast, the frequency sensitivity of DA release in drug-free conditions followed a bell-shaped curve unlike the
+  other null mice." The requirement it does establish for alpha5 is confined to dorsal CPu: "that alpha4 function
+  critically requires alpha5", and "We reveal that α5 subunits are essential to α4* nAChR
+  function in CPu but not in NAc core, regions respectively associated with instrumental and habitual behaviors versus
+  pavlovian associations."
+- Proposed correction. One of two, and the choice is the owner's. Either the row is restricted to dorsal CPu and
+  carries one of the two CPu sentences just quoted in place of the shared quote, or the row is removed. It cannot stay
+  as a general striatal `1`: for NAc core the paper's own finding is that the regulation depends less on alpha5
+  than on the other three.
+- **Ruled 23 December 2026, the owner: "Restrict row 9 to CPu".** So the row stays, restricted to dorsal CPu, and is
+  not removed. Two things follow, and neither is settled by the ruling itself. **The quote**: the row carries a CPu
+  sentence in place of the shared alpha5 sentence, and the candidate established on Fable is step 13's "We reveal that
+  α5 subunits are essential to α4* nAChR function in CPu but not in NAc core, regions respectively associated with
+  instrumental and habitual behaviors versus pavlovian associations." A second candidate, read from the paper's
+  PubMed record on Opus during the check of 23 December and therefore not established on Fable, is the abstract's
+  closing sentence, which names the gene, the region and the regulation together: "Furthermore, they indicate that α5
+  subunits are critical to the regulation of DA transmission by α4β2* nAChRs in regions of striatum associated with
+  habitual and instrumental responses (dorsal CPu) rather than pavlovian associations (NAc)." Which of the two the
+  row carries is a research step and waits on a Fable pass; the first stands in the meantime, being the one a Fable
+  pass established. **The restriction itself**: the table has no subregion column, so until it has one the
+  restriction lives in this record and in row 9.122, exactly as Group B's restriction does. Adding a column is an
+  engineering change for the session and is not what the ruling asked for.
+- Limits. One source. Even restricted to CPu, the support is that alpha4-containing receptors need alpha5 to
+  function, which is a necessity statement about a partner subunit; no quoted sentence gives a direction of release
+  for alpha5 in CPu. The shared quote is at least about this gene, alone among the four rows, but it is the sentence
+  that states the NAc core negative.
+
+**Row 10, CHRNA6.**
+
+- What the cited paper supports. A strong dependence in NAc core, by the same sentence as row 8 ("depend strongly on
+  alpha6, alpha4, and beta3 subunits"). This is also the subunit whose selective antagonist carries the paper's
+  frequency reversal: in wild-type NAc core "alpha-CtxMII (30 n m ) reduced [DA] o evoked by low frequencies (<=10 Hz)
+  but promoted frequency sensitivity, which increased [DA] o evoked by high frequency (100 Hz)". So blocking
+  alpha6-containing receptors lowers evoked dopamine at 10 Hz and below, which agrees with the row's `1` there, and
+  raises it at 100 Hz, which is the opposite sign. In dorsal CPu the paper's statement is "that alpha6 function
+  requires beta3", within its finding that no single subunit is necessary there.
+- Proposed correction. Keep the row; replace its quote with the NAc core dependence sentence, or with the
+  alpha-CtxMII sentence if the row is to carry its own frequency restriction in the quote. An unrestricted `1`
+  misstates the paper for this gene more directly than for the others, because the reversal was shown with the
+  antagonist selective for it.
+- Limits. One source. The frequency sentence is about wild-type NAc core; no quoted sentence gives the frequency
+  dependence, or any direction of release, for alpha6 in CPu.
+
+**Row 11, CHRNB3.**
+
+- What the cited paper supports. A strong dependence in NAc core, by the same sentence ("depend strongly on alpha6,
+  alpha4, and beta3 subunits"). In dorsal CPu its support is indirect: beta3 enters only as what alpha6 function
+  needs, "that alpha6 function requires beta3".
+- Proposed correction. Keep the row; replace its quote with the NAc core dependence sentence, with the same subregion
+  and frequency restriction as rows 8 and 10.
+- Limits. One source, and the thinnest of the four: nothing quoted in the log separates NAc core from CPu for beta3
+  beyond the shared dependence sentence, and its CPu role is stated only through alpha6.
+
+**What holds for all four rows.**
+
+- The quote. The shared quote is the abstract's alpha5 sentence. It has to be replaced on rows 8, 10 and 11, whose
+  genes it does not speak to at all, and on row 9 it supports only a CPu-restricted row.
+- The sign. `effect_on_release` = `1` needs two restrictions on every row: a subregion (NAc core versus dorsal CPu)
+  and a stimulation frequency, the sign at 100 Hz being the opposite of the sign at 10 Hz and below. The table has no
+  column for either, which is the same missing-column problem Group B recorded for its restriction. The paper also
+  reports that in alpha5 nulls the antagonist acted "with bidirectional effects on evoked [DA] o", and that nicotine,
+  which desensitises, "reduced 1p release", so the direction depends on the state of the receptor as well as on the
+  firing pattern.
+- The mechanism cell. "ionotropic cation" rests on no sentence of this source, which states nothing about ion
+  permeation. It is unsourced on all four rows and should be emptied or carried from a second source.
+- The species cell. `rodent` is right: striatal slices from knockout mice, read by fast-scan cyclic voltammetry, with
+  release that "was not modulated by glutamate or GABA antagonists".
+- What is thin. No sentence quoted anywhere in the progress log states a sign for release in dorsal CPu for any of the
+  four subunits. The CPu half of each row rests on a necessity statement ("requires beta3", "critically requires
+  alpha5"), not on a measured direction, and this section does not imply one. Whether the saved full text holds such a
+  sentence was not checked here, the copy being out of reach.
+
+**Row 7, CHRNB2, which the ruling does not name.** Row 7 cites the same paper with a different quote and is not one of
+the rows condition (1) of 9.122 lists, yet step 5 of the progress log found that the frequency dependence of the sign
+"bears on all five rows 7 to 11". So row 7 carries the same unrestricted `1` while falling outside the ruling's scope.
+It is named here so that it is not lost; nothing is proposed for it, since it is outside this pass's scope.
+
+**What Group C still owes.** A second, independent source for each row, under the owner's rule that manual curation
+takes more than one source where possible. Every proposal above rests on the one paper the rows already cite. The
+candidates noted on 21 December and still unread are Exley et al. 2008 and 2011, Cui et al. 2003, Salas et al. 2003,
+Grady et al. 2010 and Champtiaux et al. 2003. Also owed: a repeat of the quotation check on a machine that holds the
+saved copy, with this section's quotations in the checker's reach; and a source for the mechanism cell if it is to be
+kept. Nothing here was measured on any graph, no licence was verified, no CSV row was edited and nothing was
+committed.
+
+## Added by the session, 23 December 2026
+
+Where the three conditions of decision 9.122 stand after this pass, for condition (1), the named rows:
+
+- Row 18 (Group A) and rows 28 and 89 (Group B): written on Fable on 21 December 2026, unchanged here.
+- Rows 8 to 11 (Group C): written above on 23 December 2026 by a Fable pass started by a session on another model,
+  which is the route CLAUDE.md's "Models" section names for a session that is not itself on Fable. Five earlier
+  passes stopped at this point, each after its model fell back from Fable mid-pass (steps 6, 8, 12, 14 and 16 of the
+  progress log); the sixth held. The section is a write-up of the source read on 21 December, not a fresh reading.
+- Rows 21, 86 and 95 (Group D): sources read and quoted on Fable on 21 December 2026 in step 11 of the progress log,
+  section not written. Its remaining searches are listed at the end of that step.
+
+So condition (1) is met for four of the five named groups of rows and Group D's section is what it now waits on,
+together with the second source per row that Group C still owes under the owner's multi-source rule.
+
+The quotations of the Group C section were checked on Opus against the progress log they were copied from: 26 quoted
+strings, 0 not found, of which 25 trace to the progress log and one, the rows' shared supporting-quote cell, to
+`docs/curated_presynaptic_receptors.csv`, as that section says. **This is a check against the log and not against the
+saved source**, which is under git-ignored `data/raw/` and is not in this checkout; the check against the saved copy
+was last run and passed on the machine that holds it (step 14: 94 quotations, 2 documents, 18 texts, 0 pieces not
+found). Nothing in this record was committed, no CSV row was edited, nothing was measured on any graph and no licence
+was verified.
