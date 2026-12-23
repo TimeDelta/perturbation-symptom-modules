@@ -5,8 +5,14 @@ Decision 9.176's open list has held "ten compounds' UK SmPCs are unread" since 1
 23 December 2026 for the retry and then for this record ("please put this in the repo"), and asked for a
 second MHRA retry once this record had been written. The reads were made that day. **One of the 25 UK labels
 names a plasma protein**: reboxetine's gives α1 acid glycoprotein and albumin, and names the first as the
-stronger binder. The other 24 name none, so the item does not close as "no UK label supplies a carrier",
-which is what this record said before the second retry corrected it.
+stronger binder. The other 24 name none.
+
+**The carrier table is unchanged all the same**, because reboxetine's carrier was already settled. Row 9.176
+item (5) quotes that same sentence from the Irish, New Zealand and Swedish labels and records the owner's
+ruling of 14 December 2026, "Both", so `configs/drug_plasma_carriers_v5.csv` already carries reboxetine as
+both. The UK label is a fourth source saying what three already said. This record said twice before that the
+item does not close and that a carrier ruling waits on the owner; both were wrong, and the paragraphs below
+replace them.
 
 ## Models
 
@@ -135,10 +141,21 @@ MHRA's service did not answer". Flupentixol's >95%, zuclopenthixol's 98%, agomel
 and promazine's qualitative phrase are that same shape, and benperidol's label gives not even a figure. For
 those compounds the reads pending since 14 December would not have changed the carrier table.
 
-**Reboxetine is the exception, and it is the reason the item does not close.** Its UK label names both
-carriers and ranks them, which is more than a percentage: α1 acid glycoprotein is orosomucoid, the protein
-`docs/orosomucoid_label_stake.md` already gives this project a stake in. Whether that sentence enters the
-carrier table, and under which of the registered grades, is the owner's ruling and is not made here.
+**Reboxetine is the exception among the labels, and it changes nothing.** Its UK label names both carriers
+and ranks them, which is more than a percentage: α1 acid glycoprotein is orosomucoid, the protein
+`docs/orosomucoid_label_stake.md` already gives this project a stake in. But item (5) of this row already
+quotes that sentence from the HPRA, Medsafe and Swedish-agency labels, and the owner was asked there what
+reboxetine should take and answered "Both" on 14 December 2026. The v5 carrier table carries reboxetine with
+carrier "both" and source "second-agency label (HPRA (Ireland); Medsafe (New Zealand); Swedish Medical
+Products Agency) and database". So no carrier ruling is open here and no row moves.
+
+**What the reads do settle** is the other half of the row's open list. Benperidol was carried as "benperidol,
+with no document read"; its Anquil Tablets label is now read and names no protein and gives no bound fraction,
+so it keeps no carrier row. Sertindole's UK absence is confirmed from both UK sources. And the UK source is
+now read for the seven compounds in `configs/second_agency_binding_sentences.csv` that carried no MHRA row
+(agomelatine, flupenthixol, lormetazepam, pizotifen, reboxetine, sertindole, zuclopenthixol). What stays open
+on the row is unchanged by these reads: levomepromazine and periciazine, whose labels name no protein, and
+sulpiride, resting on one agency.
 
 The MHRA service itself remains unread. `medicines.api.mhra.gov.uk` answered HTTP 503 at every try including
 two more on 23 December after the owner's second network change, and `products.mhra.gov.uk` serves its pages
@@ -161,8 +178,16 @@ it for.
    pass had already declined to call reboxetine and benperidol absent, recording them as unread rather than as
    negative readings, which is what kept the error from reaching the carrier table.
 
-Corrections 1 and 2 left the finding standing. Correction 3 overturns it, and the record was rewritten rather
-than amended at the foot, with the superseded claim quoted above so the change is legible.
+4. **The consequence drawn from correction 3 was wrong too.** This record concluded that the item does not
+   close and that a carrier ruling waits on the owner. Neither holds: he ruled reboxetine's carrier on
+   14 December 2026 and the v5 table already carries it, so the UK reads change no row. Found on 23 December
+   2026 when the owner asked what the carrier-table question was, by reading row 9.176 and
+   `configs/drug_plasma_carriers_v5.csv` rather than this record's own account of them. The first pass's
+   conclusion that the carrier table is unchanged was therefore right, on a premise that was wrong.
+
+Corrections 1 and 2 left the finding standing. Correction 3 overturned the finding and correction 4 the
+consequence, and the record was rewritten rather than amended at the foot, with the superseded claims quoted
+above so the change is legible.
 
 ## Limits
 
