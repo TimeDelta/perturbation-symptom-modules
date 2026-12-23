@@ -139,9 +139,9 @@
   },
   "14_membrane_potential_as_built": {
     "widget": "7d950678-d77c",
-    "source_sha256": "f7a7da32638c6c611c972030099285994270219e2cb7ec100d27b0d506ef20ad",
-    "png_sha256": "eec0ffc82b4464717957aca10602b0ba9c35f6e6e77637294de68af6edff05ee",
-    "rendered": "2026-12-03"
+    "source_sha256": "7bcfa81c71b6685a1259ee3db6b230ad2a697549f5c2d3825c6a06340ed8e289",
+    "png_sha256": "29b2fe2ffe32a0ef184047e58d35902758bd0860448d48c4d8c7ac89cd08836d",
+    "rendered": "2026-12-23"
   },
   "15_membrane_potential_as_decided": {
     "widget": "88631e83-33d4",
