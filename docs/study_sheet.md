@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 297, 23 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 298, 23 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Oct 25, 2026 · @Bryan Nova
 
@@ -31,7 +31,7 @@ A perturbation enters as a signed seed, settles, as built, through one linear op
 
 *registered pipeline, as built · 7 stages · from registered_rules.json and the rebuild chain; v5 graph of 12 Nov 2026, with decisions 9.117 and 9.121, before 9.112*
 
-As built: v5 drug graph of 12 Nov (49,864 nodes), with 9.117 and 9.121, before 9.112\
+As built: v5 graph in release v0.5 of 15 Dec (49,652 nodes), with 9.117, 9.121 and 9.112\
 settled field\
 1\. Sources · Signalling and regulation: OmniPath, CollecTRI · Metabolism: Human-GEM. Drug targets: ChEMBL, GtoPdb, curated · Cell classes: HPA, GTEx, Siletti atlas\
 2\. Graph build, six steps · full, manganese, neuronal, gene/protein split, · plasma binders, drug entry and neomorphic allele nodes (v5)\
@@ -71,7 +71,7 @@ only if H1 is confirmed\
 3\. Controls, run for every seed\
 Permuted labels · within degree quintiles, · lockbox and development · permuted apart\
 Rewired graph · 50 swaps per edge, within · each relation; encodes and · drug entry edges held fixed\
-Six baselines · popularity: plain, by degree, · by type, by type and degree; · random walk with restart, TransE · best baseline chosen per reading\
+Seven baselines · popularity: plain, by degree, · by type, by type and degree; · random walk with restart, TransE, · study volume (the item 38(g) counts) · best baseline chosen per reading\
 4\. Score the lockbox once · Readings: macro and micro AUPRC, both again within degree strata, and the two rewiring differences · Paired bootstrap over leakage groups, 4,000 resamples, the same rows for every model; one-sided p\
 5\. H1: the model beats the best baseline on all four non-rewiring readings · p(H1) = the largest of the four p-values, at one-sided 0.05 (decision 9.78); no magnitude floor · One tested model (tested\_models), so no correction across models\
 6\. Then Holm over H2 and P1 at the same level · H2, graph content: H1 and both rewiring readings above zero · P1, the pathway test, claimed only behind its stability and faithfulness gates G1 and G2 · The two permuted-label readings are reported with their intervals, outside both hypotheses\
@@ -107,22 +107,22 @@ Limit (9.114, open): BRENDA's Ca2+, Na+ and K+ regulation sits on currency copie
 
 *graph schema, as decided · solid: the v5 graph of 5 Nov 2026; dashed: decision 9.112, ruled 4 Nov 2026 and not built*
 
-The built graph above, with what 9.112 adds and has not yet built drawn dashed;\
+The built graph above; 9.112's conductance edges and pump weights are now built;\
 the other ruled additions are listed below.\
 protein → protein: activates, inhibits, binds, G-protein coupling (116,095)\
-encodes 12,743 · regulates\_transcription\_of 47,630 · member\_of · 6,781 · targets 1,071 · sequesters 101, back · catalyzed\_by 23,923 · metabolite → protein: cofactor\_of 2,184; · activates, inhibits 2,028 · targets 4 · substrate\_of 28,040 · product\_of 27,964 · changes\_ion\_pool 798 · driving\_force 6 · reweighted by · the pumps (9.112) · voltage\_gates 9: the potential gates channel reactions · decided (9.112): pore reactions → membrane potential, the conductance term, under driving\_force\
-gene · 12,817\
-protein · 12,716\
-protein\_entity · 1,681 complexes, sets\
-drug · 230 entry nodes\
-allele (v5) · built 12 Nov (v5) · HTT CAG expansion\
-reaction · 13,803\
-metabolite · 8,585, ion pools among them\
+encodes 12,745 · regulates\_transcription\_of 47,622 · member\_of · 6,760 · targets 1,232 · sequesters 121, back · catalyzed\_by 23,919 · metabolite → protein: cofactor\_of 2,186; · activates, inhibits 2,038 · targets 4 · substrate\_of 28,964 · product\_of 28,513 · changes\_ion\_pool 1,029 · driving\_force 61 · reweighted by · the pumps (9.112) · voltage\_gates 9: the potential gates channel reactions · built (9.112): pore reactions → membrane potential, the conductance term, under driving\_force\
+gene · 12,819\
+protein · 12,718\
+protein\_entity · 1,678 complexes, sets\
+drug · 259 entry nodes\
+allele (v5) · built in v0.5 · HTT CAG expansion\
+reaction · 13,686\
+metabolite · 8,490, ion pools among them\
 membrane potential · 1 node, VM\_c\
-Also: changes\_redox\_pool 331, oxidatively\_modifies 41, produces\_oxidant 28, redox\_capacity 19, regulates\_release 89,\
-catalyzes\_reverse\_transport 3. The encoder derives 4 more relations from these:\
+Also: changes\_redox\_pool 321, oxidatively\_modifies 34, produces\_oxidant 26, redox\_capacity 19, regulates\_release 89,\
+catalyzes\_reverse\_transport 3, clears 23. The encoder derives 4 more relations from these:\
 depletes\_substrate, product\_opposes, cosubstrate\_of and coproduct\_of.\
-Solid: built (the v5 drug graph of 12 Nov; counts of its 5 Nov build). Dashed: ruled in 9.112 and not yet built.\
+All drawn edges are built (release v0.5 of 15 Dec). In the accent colour below: ruled, not yet built.\
 Also decided, not built: one universal clearance node with dose entering by concentration · (item 37k); in the v5 graph, clears edges, enzyme → medication, from the 23 FDA pharmacogenetic rows · that give an edge and queue item 24's sourcing, which is owed (37k's note of 7 Dec; 9.107 (b)), · removed once the clearance node is built, as long as they are no longer needed; the duplicate H+ · merged into one node per compartment (item 37o, coded); an endogenous drug seeds on its own compound · (item 37m); the drug-target screen's relative affinity line (item 37i) and the sequesters weight · from the carrier's share (item 37j). All registered as amendment item 37, on 23 Nov and 7 Dec\
 Coded 13 Dec, not yet in a built graph (9.151): Human-GEM v2.1.1, its SERCA, SPCA and calcium-release · reactions folded into Reactome's and a curated TMCO1 leak node, and its ER Ca2+ placed on the store pool (9.75)
 
@@ -668,7 +668,7 @@ One model is tested: the noisy-OR linear-response encoder, at one-sided 0.05, wi
 | `floor_rule` | none: paired interval on model minus best baseline | 0.05 fixed and others | 15 Oct |
 | `held_out_fraction` | 1/7 of genes and of drugs | — | — |
 | `bootstrap_unit` / `num_bootstrap` | leakage group / 4,000 | — | — |
-| `minimum_positives_to_score` | 5 positives and 1 negative | — | — |
+| `minimum_positives_to_score` | 5 kept positives | — | — |
 | `validation_fold_rule` | `seed % 7` | "fold 0" | 15 Oct |
 
 The registered reason for keeping the linear encoder is that it alone has a closed-form steady state, so the sensitivity of a label to a sign-disputed edge can be read without a training run. Item 37f's root-finder (registered 23 November 2026; the root-finder is built, decision 9.157, the saturation is not) gives up that closed form; decision 9.81 records that changing the tested model goes through an amendment. Your words of 22 October: "Defer it to robustness. I don't want it constraining things because this is more about mechanistically identifiably predictive nosology".
