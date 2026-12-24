@@ -1647,6 +1647,11 @@ class LinearResponseEncoder(nn.Module):
         (items 22 and 27), and giving them their participant's coefficient is a further change that is not
         registered. What is registered is the demand of the relations the graph states.
 
+        A **`product_of`** edge keeps demand 1 as well, ruled by the owner on 14 December 2026 as an erratum to item
+        32b (decision 9.65). Its source is the reaction, which the step does not consume, and its coefficient is how
+        many copies of the product one turnover makes, so dividing by it would read a yield as a cost. The consumer
+        side, `substrate_of`, is what item 20 registers and keeps its coefficients.
+
         Returns counts for the run record."""
         number_of_nodes = self.num_graph_nodes
         coefficients = torch.as_tensor(stoichiometric_coefficient, dtype=torch.float32).reshape(-1)
@@ -1667,11 +1672,20 @@ class LinearResponseEncoder(nn.Module):
         # refuses a demand below 1, and rightly: a demand below 1 would raise availability across a step and take the
         # bottleneck out of [0, 1]. A fraction is therefore clamped to 1 and the count is reported, because clamping is
         # a deviation from the stoichiometry and not a reading of it.
+        # Decision 9.65, ruled 14 December 2026: a product_of edge's coefficient is a yield and not a cost, so the
+        # entry keeps demand 1. This runs before the clamp below, so such an entry is counted here and not as a
+        # fraction clamped up.
+        entry_reads_a_stated_yield = (self.bottleneck_edge_relation == self.relation_names.index(PRODUCT_RELATION)
+                                      if PRODUCT_RELATION in self.relation_names
+                                      else torch.zeros_like(stated, dtype=torch.bool))
+        entries_left_at_one_for_a_stated_yield = int(((stated != 1.0) & entry_reads_a_stated_yield).sum())
+        stated = torch.where(entry_reads_a_stated_yield, torch.ones_like(stated), stated)
         demand = stated.clamp(min=1.0)
         self.set_bottleneck_edge_demand(demand)
         return {"bottleneck_entries": int(len(demand)), "entries_with_a_stated_coefficient": int(matched.sum()),
                 "entries_above_one": int((demand > 1.0).sum()), "largest_demand": float(demand.max()),
-                "entries_clamped_up_from_a_fraction": int((stated < 1.0).sum())}
+                "entries_clamped_up_from_a_fraction": int((stated < 1.0).sum()),
+                "entries_left_at_one_for_a_stated_yield": entries_left_at_one_for_a_stated_yield}
 
     def set_bottleneck_edge_demand(self, demand: Tensor | None) -> None:
         """Per adjacency entry (bottleneck_edge_source, bottleneck_edge_target), how many copies of the source the step

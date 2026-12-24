@@ -2254,7 +2254,7 @@ tuples, and `tests/test_registered_defaults.py` now holds both.
 **b. Item 20's per-edge stoichiometric demand.** The graph build writes `stoichiometric_coefficient` on its reaction
 edges, where before it read the coefficient for `is_substrate = coefficient < 0` and discarded the magnitude;
 `LinearResponseEncoder.set_bottleneck_edge_demand_from_edges` maps it onto the bottleneck adjacency, keyed on
-(relation, target, source); and the trainer calls it and records the counts. Three things are registered with it:
+(relation, target, source); and the trainer calls it and records the counts. Four things are registered with it:
 
 - a **derived** relation keeps demand 1, because `depletes_substrate` and `product_opposes` are built by the
   encoder from `substrate_of` and `product_of` and have no coefficient of their own in the edge table;
@@ -2263,7 +2263,16 @@ edges, where before it read the coefficient for `is_substrate = coefficient < 0`
   `set_bottleneck_edge_demand` refuses. Clamping is a deviation from the stoichiometry rather than a reading of it,
   so it is reported;
 - the consumer side works now and the **coefficients arrive with the v4 rebuild**. A graph built without the column
-  keeps every demand at 1 and the trainer says so.
+  keeps every demand at 1 and the trainer says so;
+- a **`product_of`** edge keeps demand 1, an erratum of 24 December 2026 under decision 9.65 (ruled by the owner on
+  14 December 2026, "9.65 suggestion accepted", option (a)). On such an edge the source is the reaction, which the
+  step does not consume, and the coefficient says how many copies of the product one turnover makes, so dividing by
+  it would read a yield as a cost; item 20 registers the demand of "a step consuming two copies of its source",
+  which a `product_of` edge is not. The consumer side, `substrate_of`, is unchanged. On release v0.5 of 15 December
+  2026, 2,425 of the 28,513 `product_of` edges state a coefficient above 1, 1,285 of them to a product that is not a
+  currency metabolite and the largest 77,243 (lipoprotein lipase's chylomicron pool), against 1,690 on the
+  `substrate_of` side. No `Amends:` trailer carries this erratum: a trailer names a rule id of
+  `configs/registered_rules.json` and none of the thirteen covers the per-edge demand.
 
 **c. Decision 4.11, the linear-response encoder reads `edge_weight` in its propagation adjacency.** Before this the
 weight scaled a drug's mechanism (entry) edges only, so item 13's six conductance weights were inert in this

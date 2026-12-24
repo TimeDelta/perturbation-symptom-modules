@@ -843,7 +843,9 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
                   f"{stoichiometric_demand_counts['bottleneck_entries']} bottleneck entries carry a stated coefficient, "
                   f"{stoichiometric_demand_counts['entries_above_one']} above 1 (largest "
                   f"{stoichiometric_demand_counts['largest_demand']:.0f}), "
-                  f"{stoichiometric_demand_counts['entries_clamped_up_from_a_fraction']} clamped up from a fraction")
+                  f"{stoichiometric_demand_counts['entries_clamped_up_from_a_fraction']} clamped up from a fraction, "
+                  f"{stoichiometric_demand_counts['entries_left_at_one_for_a_stated_yield']} product_of entries left "
+                  "at 1 because their coefficient is a yield (decision 9.65)")
         elif data.edge_stoichiometric_coefficient is None:
             print("stoichiometric demand: the graph states no coefficients, so every demand stays 1 (item 20 unbuilt "
                   "for this graph; it needs the v4 rebuild)")

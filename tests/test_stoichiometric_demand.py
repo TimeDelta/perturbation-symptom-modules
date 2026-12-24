@@ -3,6 +3,9 @@
 Until now `bottleneck_edge_demand` was None and every demand was 1, so a reaction consuming two molecules counted
 as one - the owner's acetylcholine example. The graph build now writes `stoichiometric_coefficient` on its reaction
 edges and the encoder maps it onto the bottleneck adjacency.
+
+A `product_of` edge keeps demand 1 since decision 9.65, ruled by the owner on 14 December 2026 as an erratum to
+item 32b: its source is the reaction, which the step does not consume, so its coefficient is a yield and not a cost.
 """
 from __future__ import annotations
 
@@ -45,9 +48,10 @@ def test_a_stated_coefficient_reaches_the_bottleneck_entry():
         stated[key] = float(demand[position])
     assert stated[(0, 0, 2)] == 2.0, "node 0 is consumed twice per turnover"
     assert stated[(0, 1, 2)] == 1.0
-    assert stated[(1, 2, 3)] == 3.0
-    assert counts["entries_above_one"] == 2
-    assert counts["largest_demand"] == 3.0
+    assert stated[(1, 2, 3)] == 1.0, "the product_of edge states a yield of 3, which decision 9.65 does not charge"
+    assert counts["entries_above_one"] == 1
+    assert counts["largest_demand"] == 2.0
+    assert counts["entries_left_at_one_for_a_stated_yield"] == 1
 
 
 def test_a_derived_relation_keeps_demand_one():
@@ -59,6 +63,24 @@ def test_a_derived_relation_keeps_demand_one():
     for position in range(len(encoder.bottleneck_edge_demand)):
         if int(encoder.bottleneck_edge_relation[position]) not in stated_relations:
             assert float(encoder.bottleneck_edge_demand[position]) == 1.0
+
+
+def test_a_product_of_edge_keeps_demand_one_because_its_coefficient_is_a_yield():
+    """Decision 9.65, ruled 14 December 2026 (option (a)): on a `product_of` edge the source is the reaction, which
+    the step does not consume, and the coefficient says how many copies of the product one turnover makes. Dividing
+    by it would read a yield as a cost, so the entry keeps demand 1 whatever the graph states; the `substrate_of`
+    side is item 20's registered reading and keeps its coefficient."""
+    encoder, edges = small_encoder()
+    counts = encoder.set_bottleneck_edge_demand_from_edges(
+        edges["edge_source"], edges["edge_target"], edges["edge_relation"],
+        torch.tensor([2.0, 1.0, 77243.0]))
+    product_relation_row = encoder.relation_names.index("product_of")
+    for position in range(len(encoder.bottleneck_edge_demand)):
+        if int(encoder.bottleneck_edge_relation[position]) == product_relation_row:
+            assert float(encoder.bottleneck_edge_demand[position]) == 1.0, "a yield is not a demand"
+    assert counts["largest_demand"] == 2.0, "the lumped lipoprotein yield of decision 9.65 no longer sets the largest"
+    assert counts["entries_left_at_one_for_a_stated_yield"] == 1
+    assert counts["entries_clamped_up_from_a_fraction"] == 0, "a yield left at one was not clamped up"
 
 
 def test_a_mismatched_coefficient_count_is_refused():

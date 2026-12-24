@@ -351,9 +351,9 @@
   },
   "9.65": {
    "class": "session",
-   "reason": "ruled 14 December 2026: option (a), demand 1 on every product_of edge, as an erratum to item 32b; owed by a session: the amendment, the code change and the count retaken on the graph it lands on",
-   "row_sha256": "b92e668f89258599631a8691bc4689147678dfe8cddb25c5e293a81265cf8d2f",
-   "checked": "2026-12-14"
+   "reason": "ruled 14 December 2026: option (a), demand 1 on every product_of edge, as an erratum to item 32b; built 24 December 2026 with the erratum in item 32b and the count retaken on release v0.5; owed by a session: the Amends: trailer, which names a rule id of configs/registered_rules.json, where none of the thirteen covers the per-edge demand, so whether the demand takes a rule id of its own is a question for the owner",
+   "row_sha256": "2ee5234c250434e986e0006b0068b45b83868f267c64c3f7e998a8e2d53c290a",
+   "checked": "2026-12-24"
   },
   "9.66": {
    "class": "record",
