@@ -425,3 +425,74 @@ recollection rather than reading.
 Of all the citations flagged in sections 10 and 12, only three are the sole citation on
 their rows: the DRD4 paper, the OPN5 paper and the MRGPRX3 and MRGPRX4 paper. The rest leave
 their rows with something else cited, read or not.
+
+## 13. The citation list finished, 24 December 2026
+
+Entries 196 to 256 were read on 24 December, completing all 256 citations behind the 846
+rows outside the 106 receptors. Values over the 180 row-citations in this last tranche: 60
+heterologous, 20 `endogenous_line`, 20 native, 14 unknown and 14 heterologous by inference.
+The three per-row tables are outside the repository in
+`/mnt/project-files/decision-9-99-outside-106-2026-12-24/`.
+
+**GPR34 is confirmed closed.** PMID 22343749, which alone decides whether GPR34's eight rows
+have any support, was tried again through both routes: Consensus holds no open-access copy
+and PubMed lists no PMC identifier. The question it would answer, whether pertussis toxin
+was applied to the migration or shedding assays, cannot be reached from the abstract, which
+contains no pertussis or toxin term. Those eight rows stay undecided and the paper belongs
+on the owner's library list.
+
+### Four more citations that cannot support their rows, and each is the only one cited
+
+Checked in this session against PubMed's own records; article details according to PubMed.
+None appears in `docs/open_decisions.md` or `docs/decision_history.md`.
+
+- **GCGR, 2 rows, PMID 6309844.** "The subunits of the stimulatory regulatory component of
+  adenylate cyclase", J Biol Chem 1983 (PubMed lists no DOI). Purified Gs-alpha biochemistry
+  with no glucagon and no receptor anywhere in it. The wrong paper outright.
+- **MRGPRX1, 4 rows, PMID 12397184** ([doi](https://doi.org/10.1073/pnas.192565799)). A sound
+  Gq/11 study, but of the mouse receptors MrgA1 and MrgC11 in HEK293 cells and Gα knockout
+  fibroblasts, not of human MRGPRX1.
+- **MC1R, 2 rows, PMID 8187950** ([doi](https://doi.org/10.1016/0303-7207(94)90160-0)). ACTH
+  up-regulating ACTH receptor messenger RNA in adrenocortical lines. It is both the wrong
+  receptor and no coupling experiment at all, measuring transcript levels only.
+- **PTGDR, 2 rows, PMID 12649388** ([doi](https://doi.org/10.1124/jpet.102.046748)). An
+  antagonist study in which prostaglandin D2-stimulated eosinophil migration is reported as
+  mediated "exclusively through activation of CRTH2". The abstract names the prostaglandin
+  D2 receptor and CRTH2 as separate receptors, so its result does not reach PTGDR.
+
+Two further pairs were found whose rows cite nothing else that holds: FZD3's two Gs rows,
+whose citations PMIDs 17804197 and 18420933 report phosphoinositide-3-kinase, Akt and
+beta-catenin work with no G protein, and FZD4's two G12/13 rows, whose citations PMIDs
+17614820 and 16602827 are beta-catenin studies. Neither pair was checked against PubMed in
+this session.
+
+### Rows now resting on no support that anyone has read
+
+| Receptor | Rows | Why |
+|---|---|---|
+| DRD4 | 8 | its only citation is a D3 behavioural study (section 10) |
+| MRGPRX1 | 4 | its only citation is of mouse Mrg receptors |
+| GCGR | 2 | its only citation is Gs-alpha biochemistry with no receptor |
+| MC1R | 2 | its only citation measures transcript levels for another receptor |
+| PTGDR | 2 | its only citation attributes the response exclusively to CRTH2 |
+| FZD3 Gs | 2 | both citations report no G protein |
+| FZD4 G12/13 | 2 | both citations are beta-catenin studies |
+
+That is 22 rows, with GPR34's 8 undecided behind a closed paper on top of them. What to do
+with them is the owner's; nothing has been changed in the table.
+
+### A carried value that the tier ruling changes
+
+PMID 7532011 is recorded in the 27 November columns as `native`, on HEL cell membranes. HEL
+is an immortalised line, so under the owner's ruling of 24 December it is `endogenous_line`
+instead. That paper is cited on 28 rows of this table, across PTGER2, PTGER3 and PTGIR. It
+is a worked instance of what section 9 records as owed: the 794 lines the November pass
+marked native predate the ruling and have to be read again to separate tissue and primary
+cells from immortalised lines.
+
+### Identifications deliberately left out
+
+The reading pass named five receptors from its own recollection rather than from anything it
+read, and marked them as such: among them a reading that would move two MC4R rows onto MC3R.
+They are not recorded here and should not be relied on until checked. That it flagged them
+is the reason they can be set aside rather than quietly carried.
