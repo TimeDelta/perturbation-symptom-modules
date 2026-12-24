@@ -162,7 +162,11 @@ names what is resampled and not how many levels, so the suite passed either way.
 ## What was built
 
 First on branch `bootstrap-level-9-38` while the ruling was pending, with the default held at `row` so that no
-registered value moved; the default is `seed_and_row` from item 55.
+registered value moved; the default is `seed_and_row` from item 55. **Landed on `main` at `2e30d5ce` on
+24 December 2026 at 21:56Z**, read back off GitHub, the owner having waived his green-suite rule for the four
+study-sheet stamps below ("Push it, you will fix the sheet after"). Main took five pushes during the testing, decision
+9.189's carrier demand among them, which changes a registered rule of its own; the branch was rebased three times and
+every conflict was in a generated page, resolved by regenerating rather than by hand.
 
 - `experiments/score_confirmatory.py` takes `--bootstrap-level {row,seed_and_row}`. `row` is the default and is what
   the scorer does today; `seed_and_row` draws as many seed positions as there are seeds, with replacement, in each
@@ -185,7 +189,8 @@ scikit-learn, which is not in the container. The three new tests are unexecuted.
 ## What is owed
 
 - **Four lines of the study sheet, which are the owner's to write.** The suite was run on 24 December 2026 with the
-  owner's install ruling: **3,741 passed, 58 skipped, 4 failed**, the four being
+  owner's install ruling: **3,741 passed, 58 skipped, 4 failed** before the last rebase and 3,739 passed, 58 skipped
+  after it, the four failures being
   `tests/test_study_sheet_diagrams_current.py`. They are the stamp mechanism working: three diagrams and one passage
   depict the bootstrap or the registered rules and were checked before this change. Each needs a line about the seeds
   before it can honestly be stamped:
