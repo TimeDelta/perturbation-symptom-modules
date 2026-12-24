@@ -54,13 +54,13 @@
         "file:mechanistic_pathway_learning/evidence/curated_label_events.py": "a294fcf50b4484553a7b8fc7987b080a23c7696072eb63c658c5e74ac81a00e1",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "812c0eb45e119b9c31fa51fdc44d8a9fb3704cb6b1fe7e595415b2414c6b341d",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
-        "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
+        "file:experiments/score_confirmatory.py": "139052dba0e7486cdd07eef55291bfbab5c4e320b349a5b5e2c7a3782eb8e0ce",
         "file:configs/registered_rules.json": "f731d862f2f6f7ac9267c6e4103a1bbc43ad231455b92b0e971eb001d650197b",
         "file:mechanistic_pathway_learning/models/root_finder.py": "3ebedb8771b4eb081fff04a601acb98d2970f23153e3f4d45c8751e757bbd5ef",
         "file:mechanistic_pathway_learning/evaluation/experiment_data.py": "a92835b4331b9135623432b1552a05ee4cb9202f3053a685d25b5c726a0f6426"
       },
       "checked": "2026-12-24",
-      "checked_at_commit": "c02c7e8b",
+      "checked_at_commit": "366e795",
       "partner": "64d7b2e6-81e2",
       "figure": "01_pipeline",
       "source_sha256": "60132688905e7c562586812a6d9f967f3343db7c7842a6e8e3b4fd35661b26ca",
@@ -100,13 +100,13 @@
         "item:25": "813606606f8761c3f4b0672e7d99799e90ebdb3d05b5fa4613a44a1e918364c2",
         "item:26": "502dbdfb6c5322e5fbe0cc72b61a340d3f0c798f60cf080471727696da74bdaf",
         "item:38": "0f40169dd6b71f03c7d1110a0348976589ac22387f1a03e29a7aaf196b898a18",
-        "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
+        "file:experiments/score_confirmatory.py": "139052dba0e7486cdd07eef55291bfbab5c4e320b349a5b5e2c7a3782eb8e0ce",
         "file:experiments/run_main_model.py": "902baef879189486f45deb9fe738c045460d15823d9e4682f6f22b4faa9ab04c",
-        "file:experiments/run_baselines.py": "ad05f3ed6f32a4b4c999cbea99872cdd127de6b6440d7206aeb5e307ae1b5e1d",
+        "file:experiments/run_baselines.py": "dda04639702555c6518efac1b84bf5d393f1297b5774154354ad5b84172c4f44",
         "file:configs/registered_rules.json": "f731d862f2f6f7ac9267c6e4103a1bbc43ad231455b92b0e971eb001d650197b"
       },
       "checked": "2026-12-24",
-      "checked_at_commit": "c02c7e8b",
+      "checked_at_commit": "366e795",
       "figure": "02_fit_and_test",
       "source_sha256": "2ae82c5e0aa560a7e49e63249da8a9a8cbec6fd54157f11185e791e650a6263b",
       "revision": 300
@@ -818,13 +818,13 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "812c0eb45e119b9c31fa51fdc44d8a9fb3704cb6b1fe7e595415b2414c6b341d",
         "file:mechanistic_pathway_learning/models/root_finder.py": "3ebedb8771b4eb081fff04a601acb98d2970f23153e3f4d45c8751e757bbd5ef",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
-        "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09",
+        "file:experiments/score_confirmatory.py": "139052dba0e7486cdd07eef55291bfbab5c4e320b349a5b5e2c7a3782eb8e0ce",
         "file:configs/registered_rules.json": "f731d862f2f6f7ac9267c6e4103a1bbc43ad231455b92b0e971eb001d650197b",
         "file:experiments/build_neuronal_graph_variant.py": "e51cfe8a2c06a2a7fe30ab0cd8af45984a35df8a06b5d76251ed620736401154",
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
       },
       "checked": "2026-12-24",
-      "checked_at_commit": "c02c7e8b",
+      "checked_at_commit": "366e795",
       "figure": "01b_pipeline_as_decided",
       "source_sha256": "883a3822050addd16a1a9eda503830e36b886bc8f1ac5bb8e8abeb536a887dc1",
       "revision": 300
@@ -1169,11 +1169,11 @@
       "fingerprints": {
         "decision:1.1": "57aadc2afe7a73cb0b68f522fb93bf42e6d6bc7e09296622d094ea2645635992",
         "item:38": "0f40169dd6b71f03c7d1110a0348976589ac22387f1a03e29a7aaf196b898a18",
-        "file:experiments/score_confirmatory.py": "d7cc9bfbd4c297a7e5513ae80a7bfed1d6412e421f772ce4eede7600e5c96e09"
+        "file:experiments/score_confirmatory.py": "139052dba0e7486cdd07eef55291bfbab5c4e320b349a5b5e2c7a3782eb8e0ce"
       },
-      "checked": "2026-12-17",
-      "checked_at_commit": "5999f629",
-      "revision": 292
+      "checked": "2026-12-24",
+      "checked_at_commit": "366e795",
+      "revision": 300
     },
     "mtp7zsmsxgy.36818": {
       "title": "how genes and drugs seed",
