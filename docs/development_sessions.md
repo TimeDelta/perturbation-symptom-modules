@@ -815,3 +815,27 @@ transcript address, then the dates of the session, then its summary.
   9.167 and 9.170, and 37f's saturation with the contraction comments rewritten (9.171 (1)); a ruling on 9.168; P5's
   coverage, the owner's rulings O1 to O12 and P9 on Fable (9.174); the per-resource OmniPath licence ruling (9.164); a
   destination for the audit export. The session ran on Opus, with its research in Fable subagents.
+- https://claude.ai/code/project/thread/cshk_01JCWEKGoxdWLuPyjsZ6fr6WBqrX3zLFchXrH8mTmRNBse —
+  24 December 2026. The project thread "Assess pairing-invariant MDL suggestion": it assessed an outside assistant's
+  proposal to change the leaf code of the simulated nosology's class rule (`fit_nosology`), over three rounds the
+  owner forwarded, and recorded decision 9.187. **The problem, confirmed on toy data**: the existing code codes the
+  whole distribution of the paired contrast between two treatments, so it can buy a class from how a simulated case's
+  two responses are paired, which a randomised trial does not identify (Abadie and Cattaneo 2018, p. 471,
+  `abadie2018econometric`). When the pairing differed by an irrelevant symptom, it split on that symptom in 20 of 20
+  seeds. The pairing is the simulator's physiology, so the reason to leave it out of the class rule is that CATIE
+  cannot check it, not a numerical one. **The alternatives tried**: a Gaussian code on the mean contrast ignores the
+  pairing only with one scale shared by every candidate tree and cannot see a crossover in spread; a scale per class brings the
+  pairing dependence back; a rank-matched histogram misses the crossover and most mean reversals; an ordered
+  quantile-contrast code passed four worlds with its scale set from the two arms' variances and split in 68 of 80 null
+  fits at a scale of 0.03. None is adopted. **The ruling** (9.187, `c9fddce1`): five planted worlds are the acceptance
+  test for any leaf code of the class rule, under test (1) of 9.162, and the existing leaf code stays unchanged as the
+  comparator, which fails them. The worlds and their checker are in
+  `mechanistic_pathway_learning/evaluation/nosology_acceptance_worlds.py`; the measurements and what was not
+  reproduced of the outside record are in `docs/records/2026-12/pairing_invariance_four_worlds_2026-12-24.md`. **Found
+  on the way**: the existing code charges each new class about 60 bits for every outcome column, constant ones
+  included, at 1,000 simulated cases, so with a full symptom vocabulary it may never split. **Corrected in the
+  session**: its first wording of the variance scale ("within a class") was wrong, and its first two scripts used one
+  outcome column where `fit_nosology` requires as many as there are baseline symptoms. **Still owed**: testing an
+  ordered quantile-contrast leaf code against the worlds; the rule that fixes its scale; sparse baseline
+  presentations; and whether a class may rest on a difference in spread alone. The assessment ran on Fable, with the
+  bibliography entry and the commit messages on Opus.
