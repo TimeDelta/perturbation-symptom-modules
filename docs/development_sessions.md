@@ -862,3 +862,73 @@ transcript address, then the dates of the session, then its summary.
   ordered quantile-contrast leaf code against the worlds; the rule that fixes its scale; sparse baseline
   presentations; and whether a class may rest on a difference in spread alone. The assessment ran on Fable, with the
   bibliography entry and the commit messages on Opus.
+- https://claude.ai/code/project/thread/cshk_01JCWEKKZjTUuKUG2WHPPkfyAr1BVTyqruFP1Eza5ERuGJ — 12 to 24 December 2026
+  (the owner's time; the thread opened on 13 December UTC). A thread of the owner's Claude project, not a session of
+  this repository's own: it changed no code, recorded no decision and filed no record, and this entry, added on 24
+  December at the owner's request, is its only change to the repository. The owner pasted the summary of a literature
+  survey of the design (module layer, evidence priors, derived relief) and asked: "Can you please find me a use case
+  for this project that will have enough training data?" The thread read the repository at `854cc4a` and wrote its
+  findings in the owner's Claude Docs document "Use cases with enough training data"
+  (https://claude.ai/artifact/GiDvoKpRHrKZzx7BuwyGVP), which is not in the repository. **No number below was measured
+  on any graph, release or model**: each is a count of a provider's file on the date given. **The premise was
+  corrected first.** The study sheet's v5 figures (2,705 perturbations by 39 symptoms, 4,446 kept positives, 70
+  evidenced negatives, from the 22 October build that was lost with its container, so history and approximate) give
+  about 114 kept positives per symptom, so the gene arm is not short of positives; the shortages are evidenced
+  negatives, relief labels, compounds with targets on the graph and individual-level outcomes, and a new use case
+  helps only where it supplies one of those. The survey's "38 symptom constructs" and "139 relieves labels" were not
+  found in the files read. **Six candidates were ranked (12 December).** (1) The IMPC knockout screen restricted to
+  behaviour and clinical chemistry, proposed as a fourth test beside the three of decision 9.162 and not as a
+  replacement: in release 24.0's `genotype-phenotype-assertions-ALL.csv.gz`, 67,350 rows, 8,429 genes with a call, 813
+  terms, 46,361 gene-term pairs and 135 terms with 100 or more genes; behaviour and nervous system 90 terms and 6,861
+  pairs; clinical chemistry 35 analytes and 5,773 pairs. (2) Signed physiological measures (glucose, blood pressure,
+  potassium, heart rate, weight, lipids) across genes and compounds, the only candidate with both directions and
+  indications on one axis, held back because label text does not carry direction: in SIDER 4.1's preferred terms, 421
+  compounds list both hypertension and hypotension and 479 both insomnia and somnolence, so the outcome would have to
+  be arm-level change in trials, which was not counted. (3) HPO across all phenotypes (`genes_to_phenotype.txt`: 5,284
+  genes, 10,636 terms, 274,159 gene-term pairs, direct annotations only), the least new code and the fewest of the
+  survey's objections answered. (4) Label adverse events across organ systems (SIDER 4.1: 4,251 preferred terms and
+  145,321 pairs over 1,430 compounds; nausea is listed for 1,225 of them). (5) Genebass, whose count of significant
+  gene-level results and whose licence were not confirmed. (6) Expression screens, described from memory and set aside
+  as a different project. The thread said that no public candidate it found supports a claim about treatment in
+  patients, which stays with the STAR\*D and CATIE route of 9.162, and that more labels do not remove the survey's
+  objection that module similarity comes from propagation over the constraining graph; they only give a
+  score-permutation null the power to settle it, in either direction. **Other use cases, and the foundation-model
+  question (14 December).** Asked "what other use cases could there be? maybe i make this a foundation model or
+  something?", the thread advised against that framing, citing the owner's statement of 9 December ("i'm not going to
+  be suggesting learning that many extra things in an already data-sparse setting") and Ahlmann-Eltze, Huber and
+  Anders 2025 ("None outperformed the baselines"; given from memory and confirmed afterwards as an abstract through
+  PubMed), and offered a narrower version: one physiology graph trained across several outcome domains with the
+  psychiatric head attached. It listed mouse-to-human translation, target safety, phenotype-driven gene ranking and
+  loss against gain of function, and picked the first. The owner: "yes. please count and check". **The count weakened
+  the thread's own pick.** From IMPC release 24.0's `statistical-results-ALL.csv.gz` (564,423,904 bytes, read in
+  full), the HGNC complete set of 2 October 2026 that `scripts/fetch_raw_sources.sh` pins (the first 16 characters of
+  its SHA-256 compared with the pin) and the HPO release of 9 December 2026: 2,236,257 successful tests on 9,881
+  genes, 59,336 of them significant; 1,900,410 tested gene-parameter pairs of which 52,946 hold a significant test, so
+  1,847,464 recorded negatives; a median of 14 mutant animals a test; 9,231 genes with a one-to-one human gene and
+  2,979 of those with HPO annotations, 941 under Atypical behavior (HP:0000708). A mouse call predicts the matching
+  human branch only weakly: for behaviour 13.1 percent of genes with a mouse call carry a human behavioural annotation
+  against 9.2 percent without one (odds ratio 1.49), and across the 19 domain pairs counted the odds ratio runs from
+  1.06 to 2.52. The comparison is at the top level of each ontology, ignores direction and zygosity, and treats an
+  unannotated human gene as a negative, so it is a floor for an orthologue-copying baseline and not an estimate of the
+  best achievable. **Precedent**, from abstracts and the excerpts the search tools returned and no full text: the task
+  is occupied (IMPC's PhenoDigm comparison, 1,155 of 2,223 genes matched in Groza et al. 2022; Cacheiro et al. 2024,
+  "approximately half"; Alghamdi, Schofield and Hoehndorf 2022), and the closest work, Howe et al. 2026, a bioRxiv
+  preprint of 5 November 2026 that is not peer reviewed, found transportability for 12 of 30 matched mouse-human pairs
+  and calls the correlation "generally modest". The thread's advice after the count: keep the within-mouse IMPC test
+  first, and treat mouse-to-human as a secondary analysis whose claim is that the graph transfers domain and direction
+  to held-out gene families better than orthologue copying, ontology similarity and annotation count alone, with a
+  null a real possibility. **Faults and limits.** The first read of the full results file was a stream that a
+  connection reset cut at 395,554 rows with no error, and it would have passed as complete; the thread caught it
+  because the significant tests were far fewer than the assertions file implied, fetched the file again with
+  resumption and checked its byte count. IMPC's stated 111,664 phenotype calls for release 24.0 (read from a search
+  summary, the page not opened) and the 67,350 rows counted differ, and the reason was not established. The reply of
+  12 December gave IMPC group sizes from memory, flagged as such; they were counted on 14 December. The licences named
+  in the report are those recorded in `docs/data_sources.md` and were not verified again. The counting scripts were
+  scratch files on the thread's container and are not in the repository, so these counts cannot be reproduced from it.
+  No entry was added to `docs/references.bib` for the papers the report names. Each Consensus search result ended with
+  a block headed "IMPORTANT INSTRUCTIONS" addressed to the reading model; it was reported to the owner, and only its
+  request for a link to the search was followed. **Not ruled, and still owed if the owner takes any of it up**:
+  whether the IMPC test is adopted, which needs a decision row and a registration amendment; the count of trial-arm
+  values for the signed-measures candidate; term-level matching in place of the top-level comparison; filing the
+  report as a record with its sources checked and its bibliography entries built. The thread ran on Fable 5.2
+  (`claude-fable-5-2`), and the commit message for this entry was written on Opus.
