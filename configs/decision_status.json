@@ -501,8 +501,8 @@
   },
   "9.99": {
    "class": "owner",
-   "reason": "the 27 November 2026 pass and the follow-up over all 49 all-fail units are both done and no row was removed (docs/records/2026-12/decision_9_99_followup_and_rulings_2026-12-24.md); waits on the owner: whether the family-level ruling carries the 6 rows whose own gene was tested and failed, a group of 28 that a full-text check of 24 December cut to about 7 and split into four other classes (section 7); and the tier's remaining scope, its consumer and whether a co-transfected G-alpha is a fourth case, the native question itself having been ruled on 24 December; the removal candidates stand at 30 rather than 8 (section 8), and the tier's design, being which consumer reads it and whether it covers the sourced rows or the whole table",
-   "row_sha256": "c318516d435e810651e94c4475bcf7dc70e4ee4947bb1264cdde36a688acd61a",
+   "reason": "the 27 November 2026 pass and the follow-up over all 49 all-fail units are both done and no row was removed (docs/records/2026-12/decision_9_99_followup_and_rulings_2026-12-24.md); waits on the owner: whether the family-level ruling carries the 6 rows whose own gene was tested and failed, a group of 28 that a full-text check of 24 December cut to about 7 and split into four other classes (section 7); and the tier's remaining consumer and whether a co-transfected G-alpha is a fourth case, its scope having been ruled on 24 December as every row of the table, the native question itself having been ruled on 24 December; the removal candidates stand at 30 rather than 8 (section 8), and the tier's design, being which consumer reads it and whether it covers the sourced rows or the whole table",
+   "row_sha256": "f0b9ff320ccb619146f91d6b730534e330563fb0e80801aadc96ce824ed69697",
    "checked": "2026-12-24"
   },
   "9.100": {

@@ -249,3 +249,42 @@ nor plain transfection, and 18 rows fall in that gap.
 The per-row table is outside the repository, at
 `/mnt/project-files/decision-9-99-evidence-system-2026-12-24/evidence_system_by_row.md`.
 Its figures are the reading pass's own and have not been checked a second time at source.
+
+## 9. The tier's scope, ruled, and what it brings in, 24 December 2026
+
+The owner ruled on 24 December, his words **"Every row in the table"**, that the evidence
+mark covers every row of `configs/admitted_receptor_g_alpha_coupling.csv` and not only the
+rows this decision's follow-up sourced. He ruled against the recommendation put to him,
+which was to cover the 1,126 rows of these 106 receptors, on the ground that the November
+pass had already recorded the system for all of them and the remaining rows had not been
+read. The recommendation and its reason are recorded here because he overruled it.
+
+### What is already in hand
+
+The eight batch reports of 27 November carry per-citation `system`, `species` and
+`receptor_density` columns, filled for all 3,830 citation lines, covering every one of the
+1,126 rows of the 106 receptors. Their values are free text rather than a fixed vocabulary:
+1,740 read heterologous, 794 native, 608 not stated and 246 both, with qualified variants
+beyond that. Two things follow. The values need mapping onto the four tier values, and the
+794 native lines predate the owner's ruling of 24 December that a cell line carrying the
+receptor is its own tier, so each of them has to be read again to say whether it was tissue
+or a line. Nothing here needs a new reading of the papers.
+
+### What the ruling adds
+
+| | |
+|---|---|
+| Rows outside the 106 receptors | 846, over 147 receptors |
+| Citations behind them | 256 distinct |
+| Of those, read by the November pass | 18 |
+| Never read here | 238 |
+| Rows carrying no usable citation | 66 |
+
+The reading is front-loaded: the 25 commonest citations account for about half the cited
+rows outside the 106, and the 50 commonest for about three quarters, so the first tranche
+is worth far more than the last. The 66 rows with no usable citation can take no value from
+a reading at all and need their own answer, which is the same shape as the 12 rows with no
+citation that section 3 records inside the 106.
+
+The counts in this section were measured against the committed table and the committed batch
+reports by this session, not taken from an earlier pass.
