@@ -288,3 +288,41 @@ citation that section 3 records inside the 106.
 
 The counts in this section were measured against the committed table and the committed batch
 reports by this session, not taken from an earlier pass.
+
+## 10. Five citations that cannot support their rows, 24 December 2026
+
+Found while reading the first tranche of the rows outside the 106 receptors, and verified
+in this session against PubMed's own metadata rather than taken from the reading pass.
+None of the five appears anywhere in `docs/open_decisions.md` or
+`docs/decision_history.md`, so none has been ruled on. Article details are according to
+PubMed.
+
+| PMID | What the paper is | Cited on | Rows |
+|---|---|---|---|
+| 9578534 | Final report of the ILAE Commission on Economic Aspects of Epilepsy, 1994-1997, Epilepsia 1997 ([doi](https://doi.org/10.1111/j.1528-1157.1997.tb00076.x)) | GALR1 | 8 |
+| 17628210 | Discovery of urotensin II-related peptide in the rat brain, a GPR14 ligand paper, Peptides 2008 ([doi](https://doi.org/10.1016/j.peptides.2007.06.005)) | GPR34 | 8 |
+| 10432116 | Selective inhibition of cocaine-seeking behaviour by a partial dopamine D3 receptor agonist, Nature 1999 ([doi](https://doi.org/10.1038/22560)) | DRD4 | 8 |
+| 7499283 | Signal transduction by the formyl peptide receptor, J Biol Chem 1995 ([doi](https://doi.org/10.1074/jbc.270.47.28010)) | FPR1 Gi/o | 8 |
+| 15929991 | (D)-beta-hydroxybutyrate inhibits adipocyte lipolysis via the nicotinic acid receptor PUMA-G, J Biol Chem 2005 ([doi](https://doi.org/10.1074/jbc.C500213200)) | HCAR3 | 8 |
+
+They are not all the same kind of error, and the difference matters for what to do with them.
+
+Three are the wrong paper outright. The GALR1 citation is a health-economics commission
+report and can bear on no receptor at all. The GPR34 citation is about GPR14, the urotensin
+II receptor. The DRD4 citation is a behavioural study of a D3-selective agonist whose
+abstract carries nothing on D4 transduction.
+
+Two are closer to their rows and are the more interesting cases. The FPR1 citation is the
+right receptor: it reports ligand-dependent PI-PLC activation in COS cells transfected with
+the formyl peptide receptor and Gα16, and explicitly not with Gαq. Gα16 is GNA15 in this
+table's vocabulary and sits in the Gq family, so the paper supports a Gq-family coupling and
+cannot support the Gi/o rows it is cited on. The HCAR3 citation is the right pathway but the
+wrong paralogue: its subject is PUMA-G, the mouse orthologue of HCAR2, whose human
+counterpart it names as HM74a, so it does not reach HCAR3.
+
+This is the same failure 9.79 found for HRH2 in October, where a citation was attached to
+couplings it does not support, and these five were found by reading 107 of the 256 citations
+outside the 106 receptors. The remaining 149 citations have not been checked this way, so
+the count is a floor rather than a total.
+
+What to do with the 40 rows is the owner's. Nothing has been changed in the table.
