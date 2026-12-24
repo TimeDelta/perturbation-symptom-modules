@@ -463,6 +463,31 @@ def test_seed_and_row_widens_the_interval_the_default_level_collapses(synthetic_
     assert min(spread) <= macro["lower_95"] and macro["upper_95"] <= max(spread)
 
 
+def test_main_reports_effect_sizes_under_both_divisors_of_decision_9_38(scored_lockbox) -> None:
+    """Closed decision 9.38 registers effect sizes in standard errors "in two versions ... a shared divisor, the
+    largest median standard error over the closed registered baseline set and the tested models ... and a per-model
+    divisor, each model against its own. Neither version enters the decision." The shared divisor is the largest of
+    the medians, so it is at least every per-model divisor, and it is attributed to whatever it was taken from. The
+    effect sizes must not move the decision: p(H1), p(H2) and the confirmations are read from the p-values alone."""
+    world, output = scored_lockbox
+    divisors = output["effect_size_divisors"]
+    medians = divisors["median_standard_error_over_the_base_readings"]
+    assert set(medians) == {f"baseline:{name}" for name in BASELINE_NAMES} | {f"model:{TESTED_MODEL}", f"model:{ROBUSTNESS_MODEL}"}
+    assert divisors["shared"] == pytest.approx(max(medians.values()))
+    assert medians[divisors["shared_taken_from"]] == pytest.approx(divisors["shared"])
+    for model in (TESTED_MODEL, ROBUSTNESS_MODEL):
+        own = medians[f"model:{model}"]
+        assert own <= divisors["shared"] or own == pytest.approx(divisors["shared"])
+        for reading, values in output["models"][model]["readings"].items():
+            sizes = output["models"][model]["effect_sizes"][reading]
+            if np.isfinite(values["standard_error"]) and values["standard_error"] > 0:
+                assert sizes["in_own_standard_errors"] == pytest.approx(values["difference"] / values["standard_error"]), (model, reading)
+            if np.isfinite(divisors["shared"]) and divisors["shared"] > 0:
+                assert sizes["in_shared_standard_errors"] == pytest.approx(values["difference"] / divisors["shared"]), (model, reading)
+        entry = output["models"][model]
+        assert entry["p_h1"] == max(entry["readings"][reading]["p_one_sided"] for reading in score_confirmatory.H1_READINGS)
+
+
 def test_main_reads_every_reading_over_the_labelled_pairs_of_a_label_selection(tmp_path, monkeypatch) -> None:
     """With a label selection, "five or more kept positives" counts the kept pairs only, and a pair the selection set
     aside is neither a positive nor a negative in any reading, on the real labels or on the permuted ones (the mask

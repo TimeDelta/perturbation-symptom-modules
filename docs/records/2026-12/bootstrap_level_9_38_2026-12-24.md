@@ -101,10 +101,45 @@ reasonably raise.
   against the seed level that 126 would not.
 
 Decision 9.38 registers a second instrument for the same quantity that does not have either problem: effect sizes in
-standard errors of the available precision, under a shared divisor and a per-model divisor. The scorer computes
-neither (the 28 November review's side observation, confirmed here: no divisor is computed anywhere under
-`experiments/`). So there are three live readings of 9.38, not two: fold the seed variance into the deciding interval,
-report it beside the interval through the two divisors, or both.
+standard errors of the available precision, under a shared divisor and a per-model divisor. The scorer computed
+neither (the 28 November review's side observation, confirmed here: no divisor was computed anywhere under
+`experiments/`), although its own markdown said "the effect sizes below carry the question of size". So there are
+three live readings of 9.38, not two: fold the seed variance into the deciding interval, report it beside the
+interval through the two divisors, or both.
+
+## The two divisors, built
+
+This half of 9.38 is registered without contradiction and was simply missing, so it was built on the same branch
+rather than left for a ruling. Second commit:
+
+- the per-model divisor, taken as **that reading's own standard error**, not the model's median over readings,
+  because 9.38 says it is what "lets a reader see how well that particular effect is resolved" and the particular
+  effect is the reading's. The median enters only the shared maximum;
+- the shared divisor, "the largest median standard error over the closed registered baseline set and the tested
+  models". Each baseline's resampled seed-mean score is now kept so a baseline has a standard error at all;
+- both are written into `lockbox_scores.json` and into a new section of the markdown, and neither enters any decision.
+
+**Two readings in it are this session's, not the registration's**, and are open to the owner. The registration fixes
+neither:
+
+1. *What the median is over.* Taken here over the four base readings, following the projected-floors bullet, which
+   takes its medians over readings.
+2. *What a baseline's standard error is.* A baseline has no paired difference, so it is taken here as that of the
+   baseline's own seed-mean score under the same resamples. 9.38's body supports the spirit of this reading, since the
+   objection that produced the two-version answer was that "the noisiest-anywhere divisor can make a confirmed result
+   read as a failure", which only makes sense if the maximum ranges over everything measured.
+
+A third, smaller choice: 9.38 registers the unit as "a standard error, not the 95 percent half-width, since a bare
+ratio against a half-width reads as sigma when it is nearer 2 sigma", and the standard errors here are the standard
+deviations of the bootstrap distributions. The projected-floors bullet instead writes a standard error as a half-width
+over 1.96. The two agree when the resample distribution is symmetric and not otherwise; the output carries the
+standard error on every reading so the difference is visible.
+
+What the shared divisor costs, this session's own illustration and not a measurement: with four baselines at a
+standard error of about 0.012 to 0.016 and one noisier at 0.052, the shared divisor is 3.7 times the model's own, so a
+difference has to be about 3.7 times larger to read as resolved against it. That is the stress test 9.38 intends and
+also the reading that can make a confirmed result look like a failure, which is why 9.38 reports both and lets neither
+decide.
 
 ## What was built
 
@@ -139,3 +174,9 @@ scikit-learn, which is not in the container. The three new tests are unexecuted.
   qualifying exam of 21 January 2027.
 - If `seed_and_row` becomes the rule, `tests/test_registration_matches_the_code.py` should assert the level as well as
   the unit, so the next rewrite cannot drop it silently.
+- The owner's word on the two readings inside the shared divisor above, which are this session's. They change what the
+  divisor is, not what any decision is, since neither version enters a decision.
+- Nothing here touches amendment item 52 or decision 9.165, which settle the bootstrap's **unit** and are silent on its
+  level. Item 52's `num_bootstrap` entry says "the same 4,000 resamples, the same groups for every model, seed and
+  baseline", which presupposes every seed present in every resample, so it reads as having assumed the one-level form
+  without recording that 9.38 says otherwise.

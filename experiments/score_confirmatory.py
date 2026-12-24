@@ -497,10 +497,11 @@ def main() -> None:
     group_of_row = np.array([data.group_ids[i] for i in rows])
     members_of_group = [np.flatnonzero(group_of_row == group) for group in sorted(set(group_of_row.tolist()))]
     bootstrap_units = [arguments.bootstrap_unit] + [unit for unit in ("group", "perturbation") if unit != arguments.bootstrap_unit]
-    resampled_by_unit = {}
+    resampled_by_unit, resampled_baselines_by_unit = {}, {}
     for unit_index, unit in enumerate(bootstrap_units):  # the deciding unit first, then the sensitivity reading
         generator = np.random.default_rng(arguments.bootstrap_seed + unit_index)
         resampled_by_unit[unit] = {model: {reading: [] for reading in ALL_READINGS} for model in complete_models}
+        resampled_baselines_by_unit[unit] = {name: {reading: [] for reading in base_readings} for name in arguments.baselines}
         for _ in range(arguments.num_bootstrap if complete_models else 0):
             scored = reading_scores(bootstrap_rows(unit, members_of_group, len(rows), generator))
             # the second level, drawn only under seed_and_row so that row leaves the generator's stream untouched
@@ -509,21 +510,68 @@ def main() -> None:
             for model in complete_models:
                 for reading, value in differences(scored, model, drawn_seeds).items():
                     resampled_by_unit[unit][model][reading].append(value)
+            for name in arguments.baselines:  # the baseline's own score, for the shared divisor of decision 9.38
+                for reading in base_readings:
+                    resampled_baselines_by_unit[unit][name][reading].append(
+                        float(np.mean([scored["baselines"]["real"][name][seed][reading]
+                                       for seed in (drawn_seeds if drawn_seeds is not None else arguments.seeds)])))
     resampled = resampled_by_unit[arguments.bootstrap_unit]
+    resampled_baselines = resampled_baselines_by_unit[arguments.bootstrap_unit]
 
     def interval_and_p(values: list[float]) -> dict:
         values = np.array(values, dtype=float)
         finite = values[np.isfinite(values)]
         return {"p_one_sided": one_sided_p(values), "lower_95": float(np.quantile(finite, 0.025)) if finite.size else float("nan"),
-                "upper_95": float(np.quantile(finite, 0.975)) if finite.size else float("nan"), "num_resamples_defined": int(finite.size)}
+                "upper_95": float(np.quantile(finite, 0.975)) if finite.size else float("nan"), "num_resamples_defined": int(finite.size),
+                "standard_error": standard_error(values)}
+
+    def standard_error(values) -> float:
+        """The standard error of a resampled statistic: the standard deviation of its bootstrap distribution. Decision
+        9.38 registers the unit as "a standard error, not the 95 percent half-width, since a bare ratio against a
+        half-width reads as sigma when it is nearer 2 sigma". The registration's projected-floors bullet instead takes
+        a half-width over 1.96, which agrees with this under a symmetric resample distribution and not otherwise; which
+        of the two the divisor uses is open, and the output carries both so the reader can see the difference."""
+        finite = np.asarray(values, dtype=float)
+        finite = finite[np.isfinite(finite)]
+        return float(finite.std(ddof=1)) if finite.size > 1 else float("nan")
+
+    def effect_sizes(readings: dict, shared: float) -> dict:
+        """Effect sizes in multiples of the available precision, registered by closed decision 9.38 and by
+        docs/preregistration.md of 15 October 2026 in two versions, neither of which enters the decision: a per-model
+        divisor, "each model against its own, which is what lets a reader see how well that particular effect is
+        resolved", taken here as that reading's own standard error, since it is that effect whose resolution is being
+        read; and a shared divisor, "the largest median standard error over the closed registered baseline set and the
+        tested models", which makes the models comparable and states that the effect exceeds any precision in the
+        study, one number for the whole run."""
+        return {reading: {"in_own_standard_errors": float(values["difference"] / values["standard_error"])
+                          if np.isfinite(values["standard_error"]) and values["standard_error"] > 0 else float("nan"),
+                          "in_shared_standard_errors": float(values["difference"] / shared)
+                          if np.isfinite(shared) and shared > 0 else float("nan")}
+                for reading, values in readings.items()}
 
     pathway_test_results = json.loads(arguments.pathway_test.read_text())["models"] if arguments.pathway_test and arguments.pathway_test.exists() else {}
+
+    # The shared divisor of decision 9.38: "the largest median standard error over the closed registered baseline set
+    # and the tested models". The median is over the four base readings, following the registration's projected-floors
+    # bullet, which takes its medians over readings. A baseline has no paired difference, so its standard error here is
+    # that of its own seed-mean score under the same resamples; the registration does not say what a baseline's
+    # standard error is, and this reading is the session's, recorded in
+    # docs/records/2026-12/bootstrap_level_9_38_2026-12-24.md and open to the owner.
+    median_standard_error = {
+        **{f"baseline:{name}": float(np.median([standard_error(resampled_baselines[name][reading]) for reading in base_readings]))
+           for name in arguments.baselines},
+        **{f"model:{model}": float(np.median([standard_error(resampled[model][reading]) for reading in base_readings]))
+           for model in complete_models}}
+    shared_divisor = float(max(median_standard_error.values())) if median_standard_error else float("nan")
+    shared_divisor_from = max(median_standard_error, key=median_standard_error.get) if median_standard_error else None
+
     entries = {}
     for model in arguments.models:
         entry = {"complete": model in complete_models, "missing_runs": missing_runs[model]}
         if model in complete_models:
             readings = {reading: {"difference": point[model][reading], **interval_and_p(resampled[model][reading])} for reading in ALL_READINGS}
             entry["readings"] = readings
+            entry["effect_sizes"] = effect_sizes(readings, shared_divisor)
             sensitivity_unit = bootstrap_units[1]
             entry["sensitivity_bootstrap"] = {"unit": sensitivity_unit, "readings": {reading: interval_and_p(resampled_by_unit[sensitivity_unit][model][reading]) for reading in ALL_READINGS}}
             entry["sensitivity_bootstrap"]["p_h1"] = max(entry["sensitivity_bootstrap"]["readings"][reading]["p_one_sided"] for reading in H1_READINGS)
@@ -553,6 +601,12 @@ def main() -> None:
         "floor_rule": arguments.floor_rule, "floor_margin": arguments.floor_margin,
         "minimum_macro_difference": arguments.minimum_macro_difference, "minimum_micro_difference": arguments.minimum_micro_difference, "runs_without_refit_allowed": arguments.allow_runs_without_refit,
         "best_baseline": best_baseline,
+        "effect_size_divisors": {"shared": shared_divisor, "shared_taken_from": shared_divisor_from,
+                                 "median_standard_error_over_the_base_readings": median_standard_error,
+                                 "what_this_is": "closed decision 9.38, effect sizes in standard errors of the available precision under a shared and a "
+                                                 "per-model divisor; neither enters the decision. The median is over the four base readings and a "
+                                                 "baseline's standard error is that of its own seed-mean score: the registration fixes neither, and both "
+                                                 "readings are the session's, open to the owner."},
         "baseline_scores": {labelling: {name: {reading: seed_mean(by_seed, reading) for reading in base_readings} for name, by_seed in by_name.items()}
                             for labelling, by_name in observed["baselines"].items()},
         "models": entries,
@@ -595,6 +649,27 @@ def main() -> None:
                         f" | {pathway['p_one_sided']:.4f} | {'passed' if entry['pathway_gates_passed'] else 'failed'} | {'yes' if entry['P1_confirmed'] else 'no'} |"))
     lines += ["", f"Sensitivity reading, resampling {bootstrap_units[1]}s instead: "
               + "; ".join(f"{model} p(H1) {entry['sensitivity_bootstrap']['p_h1']:.4f}" for model, entry in entries.items() if entry["complete"]) + "."]
+    # Effect sizes in standard errors, registered by closed decision 9.38; neither divisor enters the decision.
+    if any(entry["complete"] for entry in entries.values()):
+        lines += ["", "## Effect sizes in standard errors of the available precision", "",
+                  f"Registered by closed decision 9.38, in two versions, neither of which enters the decision. The shared divisor is "
+                  f"{shared_divisor:.4f}, the largest median standard error over the closed baseline set and the tested models, taken from "
+                  f"{shared_divisor_from}. The per-model divisor is that reading's own standard error, since it is that effect whose resolution is "
+                  f"being read; the median below enters only the shared maximum. The median is over the four base readings and a baseline's standard error "
+                  f"is that of its own seed-mean score: the registration fixes neither, so both readings are this script's and are recorded in "
+                  f"docs/records/2026-12/bootstrap_level_9_38_2026-12-24.md.", "",
+                  "| model | median own standard error | " + " | ".join(ALL_READINGS) + " |",
+                  "|---|---|" + "---|" * len(ALL_READINGS)]
+        for model, entry in entries.items():
+            if not entry["complete"]:
+                continue
+            cells = [f"{entry['effect_sizes'][reading]['in_own_standard_errors']:+.2f} own, "
+                     f"{entry['effect_sizes'][reading]['in_shared_standard_errors']:+.2f} shared" for reading in ALL_READINGS]
+            lines.append(f"| {model} | {median_standard_error[f'model:{model}']:.4f} | " + " | ".join(cells) + " |")
+        lines += ["", "Each cell: the difference in multiples of that model's own standard error, then in multiples of the shared divisor. Decision 9.38 "
+                  "registers the unit as a standard error and not the 95 percent half-width, \"since a bare ratio against a half-width reads as sigma when "
+                  "it is nearer 2 sigma\"; the standard errors here are the standard deviations of the bootstrap distributions, which the registration's "
+                  "projected-floors bullet instead writes as a half-width over 1.96. The two agree when the resample distribution is symmetric."]
     lines += ["", "Each cell: seed-mean difference with the 2.5 and 97.5 percentiles of its bootstrap distribution. H1 takes the first four readings, H2 adds "
               "the two rewiring readings. Rewiring: the model on the real graph minus the same model on its rewired graph. Permutation (secondary, in neither "
               "hypothesis): the advantage on the real labels minus the advantage when model and baseline are trained and scored on labels permuted within "
