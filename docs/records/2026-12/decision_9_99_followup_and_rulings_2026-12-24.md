@@ -326,3 +326,34 @@ outside the 106 receptors. The remaining 149 citations have not been checked thi
 the count is a floor rather than a total.
 
 What to do with the 40 rows is the owner's. Nothing has been changed in the table.
+
+## 11. Where cultured primary cells sit, ruled 24 December 2026
+
+The reading of the rows outside the 106 receptors kept meeting a case the four values did
+not cleanly cover: cells taken from an animal and grown in culture, such as neonatal
+cardiomyocytes, umbilical vein endothelial cells, aortic smooth muscle and cultured
+neurons. They are not tissue, and they are not an immortalised line either.
+
+Asked whether they count as tissue, get their own tier or go with the cell lines, the
+owner's words were **"Count them as tissue"**. So `native` covers tissue, freshly isolated
+cells and cultured primary cells alike, and the line between `native` and `endogenous_line`
+is whether the cells are an immortalised line, not whether they sit in a dish.
+
+This confirms what the first tranche had already assumed, so no value assigned so far has
+to be revisited.
+
+### The tier's four values, as they now stand
+
+| value | what it covers |
+|---|---|
+| `native` | tissue, freshly isolated cells, and primary cells grown in culture |
+| `endogenous_line` | an immortalised line that carries the receptor without it being transfected in |
+| `heterologous` | the receptor was transfected into the cell |
+| `transducer_supplied` | the G-alpha was purified, reconstituted or otherwise supplied |
+
+What remains open on the tier is which consumer reads it, and whether a G-alpha supplied by
+co-transfection belongs in the fourth value. On the strict reading only one row in the table
+reaches `transducer_supplied`, PMID 9407094 for GRM6, where the receptor was purified from
+COS membranes and reconstituted in vesicles with transducin and Go supplied; if
+co-transfection counts, the value takes the eleven rows named in section 8 and the further
+rows flagged in the first tranche's notes.
