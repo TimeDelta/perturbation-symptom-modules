@@ -7,15 +7,15 @@
   },
   "01b_pipeline_as_decided": {
     "widget": "64d7b2e6-81e2",
-    "source_sha256": "961bb1365a825c213bcdb519bd6c95f37b18e9121993db09f27de82a7d7a5df1",
-    "png_sha256": "c9f05d1f516a8a5c53e711a55a238714f21168dc98d4af6a55ad653d81f764c9",
-    "rendered": "2026-12-08"
+    "source_sha256": "883a3822050addd16a1a9eda503830e36b886bc8f1ac5bb8e8abeb536a887dc1",
+    "png_sha256": "8ff8446e14c2048e015042ee573b30d56b14da0f57f42aac3e3dd49461647658",
+    "rendered": "2026-12-24"
   },
   "02_fit_and_test": {
     "widget": "2d0e94ac-2bbc",
-    "source_sha256": "676db10aa8b7a3f3540d9f40195817fc92d79fc214b286e5d4683d458ca3fa57",
-    "png_sha256": "377a96b74db8e77f9ceb1618fba8081a87567654ac60aa1e04d8c09f7c5dd716",
-    "rendered": "2026-12-23"
+    "source_sha256": "a9a5aa4f961a892997b5ce1eb0d80c72d90c8ae49f4d84047b2ffad4c23d357b",
+    "png_sha256": "7801c1e2a14357650c6ef976a25c8ad7eb25e69837de7a425f336cf757605ea6",
+    "rendered": "2026-12-24"
   },
   "03_graph_as_built": {
     "widget": "a7538790-dcbd",
