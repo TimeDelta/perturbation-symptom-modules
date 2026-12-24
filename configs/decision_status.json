@@ -178,8 +178,8 @@
   "9.35": {
    "class": "session",
    "reason": "ruled 24 Nov; the amendment item, then the adversary computed on the graph of the draw",
-   "row_sha256": "2a620e5d82ee43ce49b88a55e97c0a60c73fc81f93e282979b3c9a85132ceecc",
-   "checked": "2026-12-05"
+   "row_sha256": "0bd43f1f338e74f2e55aa29db95918984388078c70be562b1f8c7452a4c85ac0",
+   "checked": "2026-12-24"
   },
   "9.35b": {
    "class": "record",
@@ -788,9 +788,9 @@
    "checked": "2026-12-23"
   },
   "9.165": {
-   "class": "owner",
-   "reason": "the cross-validation design, points (1) to (5) and (7), including what now triggers the input freezes of 9.111 and 9.151 and the end of 9.130's hold; point (6) closed 7 December 2026: none",
-   "row_sha256": "cbac42ba901177d7f61c9c56480e7bd25f565fb015cfab3e71f2e5d673bae47f",
+   "class": "session",
+   "reason": "ruled in full 24 December 2026 and registered as amendment item 52, the ceiling's calibration included; the build is what is left",
+   "row_sha256": "b543a2ff4de516b28d35ebde403b99b311ab42b2f3ab0a343e54fb94c8a3b9e2",
    "checked": "2026-12-24"
   },
   "9.166": {
