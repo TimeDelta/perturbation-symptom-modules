@@ -6429,6 +6429,12 @@
       "recorded": "2026-12-24",
       "append_only": true,
       "what": "the working log of sweep pass L, docs/records/2026-12/clearing_enzyme_coverage_resume_2026-12-23_sweep_l.md, written from its first step and holding its stop note"
+    },
+    "docs/records/2026-12/item37n_quotation_verification_2026-12-23.md": {
+      "class": "record",
+      "recorded": "2026-12-23",
+      "append_only": true,
+      "what": "the check of 23 December 2026 on the five quotations decision 9.183 recorded as read but unverified against the page, those of Varnas et al. 2004 (PMC6872082) and Haber et al. 2000 (PMC6772499), which closes that owed item: PubMed Central serves no full text as XML for either paper, as the pass of 17 December 2026 reported, and Europe PMC serves neither XML nor PDF because neither paper is in its open-access subset, so its HTTP 500 of 28 November 2026 was not a rate limit; PubMed Central's rendered article page does carry each body, and all five sentences are present there with the section of each named, though located on the page rather than read character-for-character, so an ASCII rendering of a typographic hyphen or a subscript is a transcription; the record confirms word for word section 7's correction that the Varnas sentence on caudate and putamen continues with an exception for 5-HT1A binding, confirms every Table III figure and adds the subject counts, and corrects that section's name for the table's fourth row, which the table labels Central gray area without pooling it with the dorsal raphe; it also corrects the one source of configs/item37n_regional_projections.csv never read back, Lin et al. 2023 at row H4, whose quotation is now searched directly in PubMed Central's full text and whose sentence holds only after the virus injection area is excluded, which is what makes it bear on the hypothalamus as a terminal field rather than as the site of the cell bodies; rows N3, S4 and D4 are unchanged, with one search finding no open copy of Felten and Sladek 1983 and the record stating why a regional concentration paper cannot close them; nothing ruled"
     }
   }
 }

@@ -891,9 +891,9 @@
   },
   "9.183": {
    "class": "session",
-   "reason": "the sourcing the 28 Nov pass left owed, then the build; the registration addition to item 37n and the diagram re-stamp come with it",
-   "row_sha256": "ee8457c97637779177d420fea2a751cb864431a0fbedfd0880ad4c25a6800f97",
-   "checked": "2026-12-17"
+   "reason": "the build of item 37n's regional structure from configs/item37n_regional_projections.csv, and the primate parcellation map; rows N3, S4 and D4 wait on a library copy of Felten and Sladek 1983. The quotations are checked (23 Dec), and the registration addition and the diagram re-stamp were made 17 Dec",
+   "row_sha256": "5a4510c4026e4d4de1ef4ef0c18a282808ab237b7501dd449ab01625e842cc5b",
+   "checked": "2026-12-24"
   },
   "9.184": {
    "class": "record",
