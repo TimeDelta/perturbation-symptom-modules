@@ -96,3 +96,48 @@ def test_an_omnipath_edge_is_kept_when_one_of_its_resources_is_open(tmp_path, mo
     assert report["omnipath_edges"] == 7 and report["left_out"] == 5 and report["left_out_resources_not_found"] == 1
     assert report["left_out_by_resource"]["HPRD"]["edges"] == 2
     assert report["left_out_by_resource"]["DIP"]["edges"] == 1 and report["left_out_by_resource"]["CancerDrugsDB"]["edges"] == 1
+
+
+def test_a_refused_resource_is_not_named_beside_an_edge_and_its_paper_is_not_carried(tmp_path, monkeypatch):
+    """The explorer shows the resources and papers behind an edge (the owner, 24 December 2026).
+
+    An OmniPath edge is kept when ONE of its resources is open, so a kept edge can still carry resources the licence
+    gate refused. Naming those, or citing the papers only they cite, would publish exactly what the gate withholds."""
+    from mechanistic_pathway_learning.graph.edge_evidence import pmids_of
+    (tmp_path / "interactions.tsv").write_text(
+        "source_genesymbol\ttarget_genesymbol\tsources\treferences\n"
+        "A\tB\tSIGNOR;HPRD\tSIGNOR:111;HPRD:222\n")
+    (tmp_path / "small.tsv").write_text("source\ttarget_genesymbol\tsources\n123\tB\tSIGNOR\n")
+    monkeypatch.setattr(EXPORT, "read_human_gem_metabolites",
+                        lambda path, **options: pd.DataFrame({"mets": ["MAM1e"], "metPubChemID": ["123"]}))
+    edges = pd.DataFrame({"source_id": ["PROTEIN:A"], "target_id": ["PROTEIN:B"],
+                          "relation_type": ["activates"], "sign": [1], "evidence_source": ["OmniPath"]})
+    files = (tmp_path / "interactions.tsv", tmp_path / "small.tsv", tmp_path / "metabolites.tsv")
+    resources = EXPORT.omnipath_edge_resources(edges, None, *files)
+    references = EXPORT.omnipath_edge_resources(edges, None, *files, column="references")
+    licences = {"SIGNOR": {"license": {"name": "CC BY 4.0", "purpose": "commercial", "sharing": "free"}},
+                "HPRD": {"license": {"name": "HPRD", "purpose": "academic", "sharing": "free"}}}
+    keep, report = EXPORT.omnipath_redistribution_mask(resources, licences)
+
+    assert keep.tolist() == [True]  # kept, because SIGNOR is open
+    allowed = set(report["redistributable_resources"])
+    assert allowed == {"SIGNOR"}
+    assert resources[0] & allowed == {"SIGNOR"}, "the refused resource must not be named"
+    kept_ids, excluded_ids = pmids_of("; ".join(sorted(references[0])), tuple(sorted(resources[0] - allowed)))
+    assert kept_ids == {"111"} and excluded_ids == {"222"}, "only the open resource's paper is carried"
+
+    table, _ = EXPORT.export_edges(edges, {"PROTEIN:A": 0, "PROTEIN:B": 1}, [resources[0] & allowed], [kept_ids])
+    assert table["res"].tolist() == ["SIGNOR"] and table["pmid"].tolist() == ["111"]
+
+
+def test_an_omnipath_file_without_a_references_column_still_exports(tmp_path, monkeypatch):
+    """A download made before references were asked for loses the links, not the page."""
+    (tmp_path / "interactions.tsv").write_text("source_genesymbol\ttarget_genesymbol\tsources\nA\tB\tSIGNOR\n")
+    (tmp_path / "small.tsv").write_text("source\ttarget_genesymbol\tsources\n123\tB\tSIGNOR\n")
+    monkeypatch.setattr(EXPORT, "read_human_gem_metabolites",
+                        lambda path, **options: pd.DataFrame({"mets": ["MAM1e"], "metPubChemID": ["123"]}))
+    edges = pd.DataFrame({"source_id": ["PROTEIN:A"], "target_id": ["PROTEIN:B"],
+                          "relation_type": ["activates"], "sign": [1], "evidence_source": ["OmniPath"]})
+    references = EXPORT.omnipath_edge_resources(edges, None, tmp_path / "interactions.tsv", tmp_path / "small.tsv",
+                                                tmp_path / "metabolites.tsv", column="references")
+    assert references == [set()]

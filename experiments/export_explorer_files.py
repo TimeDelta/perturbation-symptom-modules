@@ -18,7 +18,12 @@ What each file holds:
                     edges carry both signs is split into code+ and code- (transcription always, as T+ and T-). With
                     --omnipath-resources, an OmniPath edge (codes O and M) is written only when one of the OmniPath
                     resources behind it is under an open licence (redistributable_omnipath_licence); the graph itself
-                    keeps every edge (decision 9.164), and the classes and constants are computed on the whole graph
+                    keeps every edge (decision 9.164), and the classes and constants are computed on the whole graph.
+                    That flag also writes res and pmid: the OmniPath resources that assert the pair and the PubMed ids
+                    they cite, so the page can link the papers behind an edge (the owner, 24 December 2026). Both are
+                    cut to what the licence gate allows: an edge is kept when ONE of its resources is open, so a kept
+                    edge can carry refused ones, and those are named nowhere, nor are the papers only they cite.
+                    Without the flag neither column is written
   edge_codes.csv    the readable name of every relation and source code
   graph_info.csv    version label, graph name, a note for the page header and the node type counts
   node_classes.csv  the class that sets a node's shape, the rule that matched and, for Human-GEM reactions, EC numbers
@@ -55,6 +60,7 @@ import pandas as pd
 
 from mechanistic_pathway_learning.graph import compartment_resting_ph, membrane_potential
 from mechanistic_pathway_learning.graph.build_physiology_graph import expand_complex
+from mechanistic_pathway_learning.graph.edge_evidence import pmids_of
 from mechanistic_pathway_learning.graph.brain_expression_descriptors import evaluate_gene_rule, gtex_brain_and_other_maximum
 from mechanistic_pathway_learning.graph.node_descriptors import REACTION_PATTERN, metabolite_charges_from_sbml, physicochemical_properties
 from mechanistic_pathway_learning.graph.human_gem_corrections import read_human_gem_metabolites
@@ -209,7 +215,12 @@ def source_codes(edges: pd.DataFrame) -> dict[str, tuple[str, str]]:
     return codes
 
 
-def export_edges(edges: pd.DataFrame, row_of_node: dict[str, int]):
+def export_edges(edges: pd.DataFrame, row_of_node: dict[str, int],
+                 resources_by_edge: list[set[str]] | None = None,
+                 pubmed_by_edge: list[set[str]] | None = None):
+    """The edge table, and the code table that decodes its relation and source columns. With resources_by_edge and
+    pubmed_by_edge, aligned row for row to `edges`, two more columns name the OmniPath resources that assert the
+    pair and the PubMed ids they cite, both already cut to what the licence gate allows."""
     relation_code = relation_codes(edges)
     source_code = source_codes(edges)
     relation_column = [relation_code[(relation, sign)][0] for relation, sign in zip(edges["relation_type"], edges["sign"])]
@@ -219,6 +230,10 @@ def export_edges(edges: pd.DataFrame, row_of_node: dict[str, int]):
     if table[["s", "t"]].isna().any().any():
         raise ValueError("an edge names a node that is not in the node file")
     table[["s", "t"]] = table[["s", "t"]].astype(int)
+    if resources_by_edge is not None:
+        table["res"] = ["; ".join(sorted(entry)) for entry in resources_by_edge]
+    if pubmed_by_edge is not None:
+        table["pmid"] = ["; ".join(sorted(entry, key=int)) for entry in pubmed_by_edge]
     code_rows = [{"kind": "rel", "code": code, "name": name} for code, name in sorted(set(relation_code.values()))]
     code_rows += [{"kind": "src", "code": code, "name": name} for code, name in sorted(set(source_code.values()), key=lambda pair: (len(pair[0]) > 1, pair[0]))]
     return table, pd.DataFrame(code_rows)
@@ -238,10 +253,25 @@ def redistributable_omnipath_licence(record: dict | None) -> tuple[bool, str]:
     return False, f"terms of its own ({name}; OmniPath purpose {licence.get('purpose')})"
 
 
+def read_omnipath_columns(path: Path, keys: list[str], column: str) -> pd.DataFrame:
+    """`keys` and `column` of an OmniPath table, with `column` empty where the file does not carry it. A download made
+    before the explorer asked for references has the sources column and not the references one, and an export that
+    stops on that would lose the whole page rather than one of its links."""
+    present = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False, nrows=0).columns
+    table = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False,
+                        usecols=keys + ([column] if column in present else []))
+    if column not in present:
+        table[column] = ""
+    return table[keys + [column]]
+
+
 def omnipath_edge_resources(edges: pd.DataFrame, gene_to_protein: pd.DataFrame | None, interactions_path: Path,
-                            small_molecule_path: Path, metabolites_path: Path) -> list[set[str] | None]:
-    """The OmniPath resources behind each edge, read back from the interaction files the graph was built from (None for
-    an edge OmniPath did not give). build_signaling_layer makes one edge per pair of complex members, a binds edge in
+                            small_molecule_path: Path, metabolites_path: Path,
+                            column: str = "sources") -> list[set[str] | None]:
+    """The OmniPath `column` cell behind each edge, split on ";", read back from the interaction files the graph was
+    built from (None for an edge OmniPath did not give). `column` is "sources" for the resources that assert the
+    pair and "references" for its 'Resource:PMID' entries, which carry the resource so that a paper can be kept
+    or dropped with it. build_signaling_layer makes one edge per pair of complex members, a binds edge in
     both directions; the gene-protein split then moves them to protein nodes, which can stand for several genes (the
     histone H4 genes are PROTEIN:H4C14) and a gene node can name several symbols ("CCL3L1; CCL3L3"). So a protein
     edge collects the resources of every pair of its nodes' symbols. A pair found in neither direction stays empty."""
@@ -256,19 +286,17 @@ def omnipath_edge_resources(edges: pd.DataFrame, gene_to_protein: pd.DataFrame |
         return set(node.split(":", 1)[1].split("; ")) if ":" in node else {node}
 
     pair_resources: dict[tuple[str, str], set[str]] = defaultdict(set)
-    interactions = pd.read_csv(interactions_path, sep="\t", dtype=str, keep_default_na=False,
-                               usecols=["source_genesymbol", "target_genesymbol", "sources"])
-    for source_field, target_field, sources in interactions.itertuples(index=False):
-        resources = {resource for resource in sources.split(";") if resource}
+    interactions = read_omnipath_columns(interactions_path, ["source_genesymbol", "target_genesymbol"], column)
+    for source_field, target_field, cell in interactions.itertuples(index=False):
+        resources = {entry for entry in cell.split(";") if entry}
         for source in expand_complex(source_field):
             for target in expand_complex(target_field):
                 pair_resources[(source, target)] |= resources
     small_molecule_resources: dict[tuple[str, str], set[str]] = defaultdict(set)
-    small_molecules = pd.read_csv(small_molecule_path, sep="\t", dtype=str, keep_default_na=False,
-                                  usecols=["source", "target_genesymbol", "sources"])
-    for pubchem_id, target_field, sources in small_molecules.itertuples(index=False):
+    small_molecules = read_omnipath_columns(small_molecule_path, ["source", "target_genesymbol"], column)
+    for pubchem_id, target_field, cell in small_molecules.itertuples(index=False):
         for target in expand_complex(target_field):
-            small_molecule_resources[(pubchem_id, target)] |= {resource for resource in sources.split(";") if resource}
+            small_molecule_resources[(pubchem_id, target)] |= {entry for entry in cell.split(";") if entry}
     # As build_small_molecule_layer reads it: corrections applied, the PubChem id as text.
     metabolites = read_human_gem_metabolites(metabolites_path, dtype=str, keep_default_na=False)
     pubchem_of = {species: (pubchem or "").strip() for species, pubchem in
@@ -316,6 +344,9 @@ def omnipath_redistribution_mask(resources_by_edge: list[set[str] | None], licen
             left_out += 1
             left_out_by_resource.update(resources)
     report = {"omnipath_edges": omnipath_edges, "left_out": left_out + not_found, "left_out_resources_not_found": not_found,
+              # the explorer names only these beside an edge: a kept edge needs one open resource, so it can still
+              # carry resources the gate refused, and naming those would publish what the gate exists to withhold
+              "redistributable_resources": sorted(resource for resource, verdict in verdicts.items() if verdict[0]),
               "left_out_by_resource": {resource: {"edges": count, "licence": verdicts[resource][1]}
                                        for resource, count in left_out_by_resource.most_common()}}
     return keep, report
@@ -699,18 +730,31 @@ def main() -> None:
 
     node_table = export_nodes(nodes, hgnc)
     node_table.to_csv(arguments.out / "nodes.csv", index=False)
-    shown_edges = edges
+    shown_edges, shown_resources, shown_pubmed = edges, None, None
     if arguments.omnipath_resources is not None:
         licence_text = arguments.omnipath_resources.read_bytes()
         gene_to_protein_path = arguments.graph_dir / "gene_to_protein.parquet"
-        resources_by_edge = omnipath_edge_resources(
-            edges, pd.read_parquet(gene_to_protein_path) if gene_to_protein_path.exists() else None,
-            arguments.omnipath_interactions, arguments.omnipath_small_molecule, arguments.human_gem / "metabolites.tsv")
+        gene_to_protein = pd.read_parquet(gene_to_protein_path) if gene_to_protein_path.exists() else None
+        omnipath_files = (arguments.omnipath_interactions, arguments.omnipath_small_molecule,
+                          arguments.human_gem / "metabolites.tsv")
+        resources_by_edge = omnipath_edge_resources(edges, gene_to_protein, *omnipath_files)
         keep, licence_report = omnipath_redistribution_mask(resources_by_edge, json.loads(licence_text))
         licence_report["resource_record_sha256"] = hashlib.sha256(licence_text).hexdigest()
         report["omnipath_licences"] = licence_report
         shown_edges = edges[keep]
-    edge_table, edge_codes = export_edges(shown_edges, row_of_node)
+        # The papers behind an edge, for the explorer to link (the owner, 24 December 2026). OmniPath writes a
+        # reference as 'Resource:PMID', so a paper is kept or dropped with the resource that cites it, and only the
+        # resources the licence gate passed are named: a kept edge needs one open resource and may carry refused ones.
+        references_by_edge = omnipath_edge_resources(edges, gene_to_protein, *omnipath_files, column="references")
+        allowed = set(licence_report["redistributable_resources"])
+        shown_resources, shown_pubmed = [], []
+        for row in np.flatnonzero(keep):
+            resources = resources_by_edge[row] or set()
+            shown_resources.append(resources & allowed)
+            kept_ids, _ = pmids_of("; ".join(sorted(references_by_edge[row] or set())),
+                                   tuple(sorted(resources - allowed)))
+            shown_pubmed.append(kept_ids)
+    edge_table, edge_codes = export_edges(shown_edges, row_of_node, shown_resources, shown_pubmed)
     edge_table.to_csv(arguments.out / "edges.csv", index=False)
     edge_codes.to_csv(arguments.out / "edge_codes.csv", index=False)
     counts = nodes["node_type"].value_counts()
