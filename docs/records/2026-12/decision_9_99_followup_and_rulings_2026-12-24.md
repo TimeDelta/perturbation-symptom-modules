@@ -175,3 +175,77 @@ tier question is unaffected. Nothing in the table was changed by this pass.
 
 The figures in this section are the reading pass's own, quoted against the sentences it
 retrieved, and have not been checked a second time at source.
+
+## 8. The sourced count, and the reading behind the tier, 24 December 2026
+
+A second pass of 24 December read each sourced row for the kind of system its evidence
+came from, which is what the proposed evidence_system column would record. It corrected
+two more figures in section 4 along the way.
+
+### The 172 was a remainder, not a count
+
+Sections 4 and 6 report 172 of the 215 rows as having found a source. That figure was
+arrived at by subtracting the three other classes, so it swept in every row the earlier
+passes had not placed elsewhere, including rows they had already found no source for.
+Twenty-two such rows sit in five units, each of which the 23 December notes call not
+rescued in so many words:
+
+| Unit | Rows | What the candidate paper was |
+|---|---|---|
+| GNRHR Gi/o | 8 | a review, which this row's standard bars outright, and it names only Gq |
+| PTGER1 Gq/11 | 4 | does not support the family |
+| PTGIR Gq/11 | 4 | does not support the family |
+| VIPR1 Gq/11 | 4 | does not support the family |
+| GPER1 Gs | 2 | two papers, neither supporting |
+
+One further row, HTR4 against GNA12, was counted as sourced because a paper was found for
+its unit, but that paper (PMID 11923294, read in full) reports a negative for Gα12 in an
+assay it shows can detect Gα12. It belongs with the tested-and-failed rows.
+
+So the 215 divides as 149 sourced, 28 tested-and-failed, 8 turning on the batch convention
+and 30 with no source at any resolution, rather than 172, 27, 8 and 8. The 30 are the
+removal candidates, not 8, which is a larger set than the row has carried until now.
+
+### What the system reading found
+
+Of the 149, the pass assigns: 26 rows native in tissue or primary cells; 18 with the
+receptor endogenous in a cell line; 84 heterologous; 11 heterologous with the G-alpha also
+transfected; 10 unknown; and none at all resting on a purified or reconstituted G-alpha.
+Most values rest on abstracts, which usually do name the preparation; no paper was read end
+to end.
+
+Three things follow for the column itself, and they are the owner's to settle.
+
+**The two drafts define native differently.** The tier draft of 24 December counts a line
+expressing the receptor endogenously as native; a stricter reading counts only tissue and
+primary cells. Native is 44 rows under the wide definition and 26 under the strict one, and
+the 18 rows between them are real cases, among them CYSLTR1 in U937 and Intestine 407 cells
+and GHSR in RC-4B/C rat pituitary cells.
+
+**transducer_supplied is empty or 11 rows, on the same disagreement.** No row rests on a
+purified or reconstituted G-alpha. If co-transfecting the G-alpha counts, the value takes
+11 rows: CALCR Gq/11, FZD6 Gq/11, FZD6 against GNAI1, MAS1 against GNAI2 and HTR4 against
+GNA13.
+
+**A value may be missing.** The receptor-endogenous-in-a-line case is neither native tissue
+nor plain transfection, and 18 rows fall in that gap.
+
+### Cases where the plain value understates the caveat
+
+- Over-expressed G-alpha: the 11 rows above. MAS1 against GNAI2 is the clearest risk, a rat
+  Gαi2 construct over a human receptor at roughly thirty thousand times AT1R message, with a
+  constitutive effect only.
+- Over-expressed receptor as the likely cause of the coupling: ADRA2B and ADRA2C against Gs,
+  where the authors report no Gs response at 121 fmol/mg, and VIPR1 Gi/o, where the response
+  is proportional to receptor density.
+- The better heterologous rows, where the endogenous transducer was measured or removed
+  rather than supplied: P2RY2 G12/13 and Gi/o in 1321N1 cells, and CHRM2 Gs in CHO with
+  endogenous Gs-alpha knocked down.
+- The one knockout in native cells: GPR18 against GNAQ, in myeloid Gnaq-knockout mouse
+  macrophages.
+- LPAR1 Gq/11 is native at low confidence, on one abstract that does not say how Gq/11 was
+  shown. If that is not accepted, native falls by 4 rows.
+
+The per-row table is outside the repository, at
+`/mnt/project-files/decision-9-99-evidence-system-2026-12-24/evidence_system_by_row.md`.
+Its figures are the reading pass's own and have not been checked a second time at source.

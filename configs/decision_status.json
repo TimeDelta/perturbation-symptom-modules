@@ -501,8 +501,8 @@
   },
   "9.99": {
    "class": "owner",
-   "reason": "the 27 November 2026 pass and the follow-up over all 49 all-fail units are both done and no row was removed (docs/records/2026-12/decision_9_99_followup_and_rulings_2026-12-24.md); waits on the owner: whether the family-level ruling carries the 6 rows whose own gene was tested and failed, a group of 27 that a full-text check of 24 December cut to about 6 and split into four other classes (section 7 of that record), and the tier's design, being which consumer reads it and whether it covers the sourced rows or the whole table",
-   "row_sha256": "b8b992b726b2cdb499d77ccbee98379b598933c7c13e198ffca989e663565af2",
+   "reason": "the 27 November 2026 pass and the follow-up over all 49 all-fail units are both done and no row was removed (docs/records/2026-12/decision_9_99_followup_and_rulings_2026-12-24.md); waits on the owner: whether the family-level ruling carries the 6 rows whose own gene was tested and failed, a group of 28 that a full-text check of 24 December cut to about 7 and split into four other classes (section 7); and what counts as native evidence for the tier, on which the removal candidates stand at 30 rather than 8 (section 8), and the tier's design, being which consumer reads it and whether it covers the sourced rows or the whole table",
+   "row_sha256": "9a96163007db549a0c1da60731fb9ed0059e4b31b6253c4a962b317e02664f06",
    "checked": "2026-12-24"
   },
   "9.100": {
