@@ -6286,6 +6286,12 @@
       "append_only": true,
       "what": "the working log of the two passes that wrote docs/records/2026-12/clearing_enzyme_coverage_resume_2026-12-23.md, steps 1 to 6 and the restart's R-steps 0 to 3, each with its stop note"
     },
+    "docs/records/2026-12/pairing_invariance_four_worlds_2026-12-24.md": {
+      "class": "record",
+      "recorded": "2026-12-24",
+      "append_only": true,
+      "what": "the grounds and measurements behind decision 9.187 (Fable, 24 December 2026): how the categorical leaf code of fit_nosology and four tried alternatives respond when the responses to one treatment are re-paired within a baseline presentation, on toy data only, what was and was not reproduced of an outside record the owner supplied, and the planted worlds built as the acceptance test; scripts beside it"
+    },
     "docs/records/2026-12/drug_identity_merges_9_117_2026-12-24.md": {
       "class": "record",
       "recorded": "2026-12-24",
