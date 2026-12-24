@@ -433,3 +433,159 @@ saved source**, which is under git-ignored `data/raw/` and is not in this checko
 was last run and passed on the machine that holds it (step 14: 94 quotations, 2 documents, 18 texts, 0 pieces not
 found). Nothing in this record was committed, no CSV row was edited, nothing was measured on any graph and no licence
 was verified.
+
+## Group D, written 24 December 2026 and appended here
+
+Written by the session itself, on Fable 5.2, after the owner set the session's model to Fable on 24 December 2026
+because six passes started as Fable subagents had each fallen back to Opus mid-pass (steps 6, 8, 12, 14, 16 and 20 of
+the progress log). The sources were read on Fable on 21 December 2026 and are quoted in step 11; the fourth search
+this section rested on, and the remaining full-text attempts, were made on 24 December and are in step 23. No row of
+`docs/curated_presynaptic_receptors.csv` is edited here: as with Groups A, B and C, what follows is the proposed
+correction.
+
+### Row 21. ADRA1A, noradrenaline on serotonergic neurons, somatodendritic: no source names the gene
+
+What the row asserts now: ADRA1A on serotonergic neurons, somatodendritic, `effect_on_release` 1, mechanism
+"Gq (alpha1; subtype not resolved in cited study)", citing PMID 25547714.
+
+The row's own mechanism cell is accurate and is the problem. Its citation (Weber et al. 2015,
+Neuropsychopharmacology 40:1471-84, doi [10.1038/npp.2014.332](https://doi.org/10.1038/npp.2014.332); according to
+PubMed) is a study of a glutamate receptor subunit knockout, and its one sentence about this receptor is a control
+observation reporting no change: "Extracellular electrophysiological recordings of 5-HT neurons revealed that, while
+α1-adrenoceptor-mediated excitation was unchanged, excitatory responses to AMPA were enhanced and the 5-HT1A
+autoreceptor-mediated inhibitory response to 5-HT was attenuated in Gria1(5-HT-/-) mice." Its full text was not
+obtained: the PubMed connector returned none for PMC4397405, Europe PMC answered HTTP 500, www.nature.com is
+disallowed by its robots file, and the PubMed Central article page answered with a check that the visitor is human.
+
+Four PubMed searches (12 + 3 + 44 + 4 records, all read at abstract level and saved) find no source that ties the
+excitation of dorsal or median raphe serotonergic neurons, or raphe serotonin release, to the alpha-1A subtype. The
+subtype the sources name in those neurons is alpha-1B, and by expression: Day et al. 2004 (J Comp Neurol 474:364-78,
+doi [10.1002/cne.20138](https://doi.org/10.1002/cne.20138)) report, in dual in situ hybridisation, "Both 5HT-1A and
+alpha(1b) ADR mRNA were highly expressed throughout the DR, and the vast majority of serotonergic neurons expressed
+both receptors.", while the alpha-1A survey of Domyancic and Morilak 1997 (J Comp Neurol 386:358-78) names only
+"raphe magnus" among the raphe nuclei, a medullary nucleus and not the dorsal or median raphe this row is about.
+
+The fourth search, made on 24 December 2026, tested the one route that could still have named a subtype
+functionally: an alpha-1b knockout measured in the raphe. The alpha-1b knockout line exists and is used, but the
+papers it returns measure behaviour and cortical transmitter levels rather than raphe firing or raphe release.
+Salomon et al. 2006 (Proc Natl Acad Sci U S A 103:7476-81, doi
+[10.1073/pnas.0600839103](https://doi.org/10.1073/pnas.0600839103)) report that "knockout mice for alpha1b-adrenergic
+(alpha1b-AR KO) or 5-HT(2A) (5-HT(2A)-R KO) receptor, respectively, exhibit a behavioral and biochemical
+hyperreactivity to the acute injection of p-chloroamphetamine (alpha1b-AR KO; 5-HT levels) and d-amphetamine
+(5-HT(2A)-R KO; NE levels)", which is a cortical serotonin measurement after a releasing agent, not a measurement at
+the raphe. Its full text was not obtained either (PubMed Central sent none for PMC1464364, its article page answered
+with a check that the visitor is human, and Europe PMC answered HTTP 500 on two attempts spaced apart, which is
+transient and not a refusal).
+
+Every functional source for this row's sign is at the class level, with prazosin, phenylephrine or cirazoline, none
+of which separates the three subtypes; step 11 quotes five of them, and one of the five disagrees on the sign at the
+raphe itself (Hopwood and Stamford 2001, voltammetry in slices, where phenylephrine decreased release).
+
+**Proposed correction: row 21 takes no gene.** On the owner's rule of 8 December 2026, that no gene is chosen by
+analogy, ADRA1A is on this row because a source named the alpha-1 class and the row picked a family member.
+ADRA1B may not be substituted for it on this evidence either, because what names ADRA1B here is expression and not a
+source tying the firing or the release effect to that subtype. Because
+`mechanistic_pathway_learning/graph/neurotransmission_regulation.py` builds its nodes from `row.receptor_gene` and so
+requires a gene on every row, "no gene" means **the row is removed unless the loader changes**. That consequence is
+the owner's to rule on, not a session's, and nothing is removed here.
+
+### Rows 86 and 95. ADRA1A, noradrenaline on GABAergic and on glycinergic terminals: the gene is named for one of them
+
+What the rows assert now: ADRA1A, `effect_on_release` 1, presynaptic terminal, the same mechanism cell and the same
+citation, PMID 10691235 (Baba et al. 2000, Anesthesiology 92:473-84, doi
+[10.1097/00000542-200002000-00030](https://doi.org/10.1097/00000542-200002000-00030)), row 86 for the GABAergic
+population and row 95 for the glycinergic one.
+
+That citation supports everything on the rows except the gene. It reports that "norepinephrine (10-100 microM)
+dose-dependently increased the frequency of gamma-aminobutyric acid (GABA)ergic and glycinergic miniature inhibitory
+postsynaptic currents; miniature excitatory postsynaptic currents were unaffected", which is both transmitters, the
+sign, and, because miniature currents are recorded in tetrodotoxin, the terminal site. Its pharmacology is
+class-level, as the rows say: the effect was "mimicked by an alpha1-receptor agonist, phenylephrine (10-60 microM),
+and inhibited by alpha1-receptor antagonists prazosin (0.5 microM) and 2-(2,6-dimethoxyphenoxyethyl)
+amino-methyl-1,4-benzodioxane (0.5 microM)." Prazosin and WB-4101 do not separate alpha-1A from alpha-1B or
+alpha-1D. A caution from a third laboratory makes that more than a formality: Uta et al. 2017 (J Neurol Sci
+380:205-211) found an alpha-1 ligand acting in this very preparation "via a receptor other than an alpha-1
+adrenoceptor".
+
+**Row 86 (GABAergic): a source names the gene.** Uchiyama et al. 2022 (Mol Brain 15:6, doi
+[10.1186/s13041-021-00895-3](https://doi.org/10.1186/s13041-021-00895-3), PMC8721982, full text read through the
+PubMed connector) deletes the gene itself in the right cells: they "generated mice with conditional knockout (cKO)
+of α_1A_-ARs in inhibitory interneurons by crossing Vgat-Cre mice", confirmed that "Adra1a mRNA expression was almost
+absent in Vgat^+^ (Slc32a1) SDH neurons", and report that "The sIPSC frequency was not increased (even slightly
+decreased) in the Vgat-Cre;Adra1a^flox/flox^ mice. Similarly, acute blockade of α_1A_-ARs by silodosin, an
+α_1A_-AR-specific antagonist, inhibited the NA-induced increase in sIPSC frequency (Fig. 1d)." Same region, same
+sign, the gene named by deletion and by a subtype-specific antagonist. Proposed: row 86 keeps ADRA1A and its sign,
+and cites this paper, with the cited paper kept beside it as the source of the terminal site and of both
+transmitters.
+
+**Two limits recorded with it.** The currents are spontaneous, not miniature, so this paper alone does not separate
+the terminal from the soma; its authors read their own result as excitation of the inhibitory neurons, writing that
+"NA activates Vgat^+^ inhibitory neurons in the SDH via α_1A_-ARs." Reading its full text on 24 December 2026 for
+any statement about miniature currents, tetrodotoxin, glycine or the terminal found none: the only terminal
+statements it makes concern alpha-2 receptors on primary afferents and glutamate release. So the division of labour
+between the two citations is exact and should be stated on the row: the 2000 paper carries the site and the
+transmitters, the 2022 paper carries the gene.
+
+**Row 95 (glycinergic): the gene is named only in another lamina.** The knockout above is in Vgat-expressing cells,
+which is row 86's population; in the dorsal horn many inhibitory interneurons release both transmitters, but that is
+itself a claim needing a source and none was read. The one source that names the subtype with miniature currents and
+both transmitters is Ohashi, Ohashi and Baba 2019 (Neuroscience 408:214-225, doi
+[10.1016/j.neuroscience.2019.04.004](https://doi.org/10.1016/j.neuroscience.2019.04.004), abstract only), which
+reports that "NE-induced enhancement of mIPSCs was blocked by α1A-receptor antagonists" and concludes that "NE may
+act at presynaptic terminals of GABAergic and glycinergic interneurons on lamina X to facilitate
+inhibitory-transmitter release through α1A-receptor activation" - but in lamina X, not the lamina II substantia
+gelatinosa these rows are about, the authors calling their lamina X findings "similar to those obtained from SG
+neurons". Its full text was not obtained: the publisher's address redirects to Elsevier, whose article page answered
+HTTP 403, a refusal, and there is no PubMed Central copy. A search for alpha-1A with glycinergic terminals returned
+two records, neither of them a subtype-resolved source for lamina II.
+
+**Proposed correction: row 95 keeps ADRA1A, citing Ohashi et al. 2019 beside the cited paper, with the lamina
+recorded as a limit**; or, if the owner holds that a source in lamina X does not name the gene for a lamina II row,
+row 95 takes no gene and falls under the same loader consequence as row 21. This is the one place in Group D where
+the rule's application turns on how narrowly "names it for that step" is read, so it is put to the owner rather than
+settled here.
+
+### Group C's second sources, found 24 December 2026
+
+The owner's rule of 8 November 2026 is that manual curation takes more than one source where possible, and the Group
+C section recorded that all four rows rest on one. Three independent groups' knockout studies cover them, all read
+at abstract level and saved:
+
+- Rows 8 and 9 (CHRNA4, CHRNA5): Salminen et al. 2004 (Mol Pharmacol 65:1526-35, doi
+  [10.1124/mol.65.6.1526](https://doi.org/10.1124/mol.65.6.1526)), mouse striatal synaptosomes from the Boulder
+  group, independently of the Oxford group behind the cited paper: "the alpha-CtxMII-resistant release requires
+  alpha4 and is partially dependent upon alpha5 subunits, probably alpha4beta2 and alpha4alpha5beta2." That is the
+  same alpha4alpha5beta2 composition the cited paper credits in dorsal caudate-putamen, reached by a different method.
+- Row 10 (CHRNA6) and the terminal site: Champtiaux et al. 2003 (J Neurosci 23:7820-9, doi
+  [10.1523/JNEUROSCI.23-21-07820.2003](https://doi.org/10.1523/JNEUROSCI.23-21-07820.2003)) report that alpha6-containing
+  receptors "are mainly located on DA terminals", with somatodendritic control carried by another subtype.
+- Row 11 (CHRNB3): Cui et al. 2003 (J Neurosci 23:11045-53, doi
+  [10.1523/JNEUROSCI.23-35-11045.2003](https://doi.org/10.1523/JNEUROSCI.23-35-11045.2003)) made the null mutation and
+  "were thereby able to identify a population of beta3-dependent alpha-conotoxin MII-binding nAChRs that modulate
+  striatal dopamine release."
+
+None of the three changes a sign or a restriction proposed in the Group C section; each is a second source for the
+subunit's participation, and none of them resolves the subregion or the frequency dependence, which stay as that
+section records them.
+
+## Added by the session, 24 December 2026
+
+Where condition (1) of decision 9.122 stands after this pass. All five groups of the rows it names now have a
+section: Group A (row 18) and Group B (rows 28 and 89) written on Fable on 21 December, Group C (rows 8 to 11) on
+Fable on 23 December with the owner's ruling on row 9 recorded in it, and Group D (rows 21, 86 and 95) above.
+Group C's second source per row, which the owner's multi-source rule left owed, is also above.
+
+Two things are still the owner's, and no session should settle either:
+
+- **Row 21 takes no gene**, and the loader requires one, so the row is removed unless the loader changes.
+- **Row 95** keeps its gene if a source in lamina X names it for a lamina II row, and takes no gene if it does not.
+
+And one limit on this pass, stated plainly: the session was on Fable when the searches and the reading were made,
+and the model fell back to Opus immediately after the two sections were appended, so **neither section is certified
+as written on Fable** and both are flagged for a Fable recheck before anything rests on them, as step 24 of the
+progress log records. The reading is not in doubt; the judgement in each section is what a recheck owes. Every
+quotation in both sections was checked against the saved sources: 19 quotations, 0 not found.
+
+No row of `docs/curated_presynaptic_receptors.csv` has been edited by any pass in this record. The corrections are
+proposals, and the ones the owner has ruled on live here and in row 9.122 until the table has the subregion column
+that Groups B, C and D all need.
