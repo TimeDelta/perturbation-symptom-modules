@@ -114,18 +114,33 @@ class EndpointNotSearched(Exception):
         self.seconds_between_requests = seconds_between_requests
 
 
-def build_endpoint_query(query_terms: list[str], last_publication_date: date) -> str:
+def named_group(query_terms: list[str], gene_annotation_symbol: str | None) -> str:
+    """The OR group both queries match on: the endpoint's names in title or abstract, and,
+    where a gene symbol is given, Europe PMC's gene annotation for that symbol as well.
+
+    The annotation term is the owner's ruling of 24 December 2026 ("Just do it now so there's
+    not as much to add to the ceiling"), taken after being shown that it raises a gene's count
+    by between 1.00x and 8.73x unevenly and leaves drugs and symptom constructs untouched. It
+    is off unless --gene-annotation-field is given, so the counts of 20 December 2026 and their
+    registered hash stay reproducible by this same script.
+    """
+    if not query_terms:
+        raise ValueError("an endpoint needs at least one query term")
+    terms = [f'TITLE_ABS:"{term}"' for term in query_terms]
+    if gene_annotation_symbol:
+        terms.append(f'GENE_PROTEIN:"{gene_annotation_symbol}"')
+    return " OR ".join(terms)
+
+
+def build_endpoint_query(query_terms: list[str], last_publication_date: date,
+                         gene_annotation_symbol: str | None = None) -> str:
     """Build the Europe PMC query for one endpoint.
 
     The endpoint's names are ORed inside TITLE_ABS, which restricts the match to the title
     and the abstract. Book and report records are excluded by source and publication type.
     The upper bound on the publication date is fixed so that a count can be reproduced.
     """
-    if not query_terms:
-        raise ValueError("an endpoint needs at least one query term")
-    named_in_title_or_abstract = " OR ".join(
-        f'TITLE_ABS:"{term}"' for term in query_terms
-    )
+    named_in_title_or_abstract = named_group(query_terms, gene_annotation_symbol)
     return (
         f"({named_in_title_or_abstract})"
         f' AND (SRC:"MED" OR SRC:"PPR")'
@@ -248,6 +263,7 @@ def count_records_for_endpoint(
     query_terms: list[str],
     last_publication_date: date,
     seconds_between_requests: float,
+    gene_annotation_symbol: str | None = None,
 ) -> tuple[EndpointStudyVolume, float]:
     """Return one endpoint's counts and the pacing to use for the rest of the run.
 
@@ -256,7 +272,7 @@ def count_records_for_endpoint(
     either the journal or the preprint request cannot be completed after its retries, the
     endpoint is recorded as not searched (never as zero) and the run continues.
     """
-    query = build_endpoint_query(query_terms, last_publication_date)
+    query = build_endpoint_query(query_terms, last_publication_date, gene_annotation_symbol)
 
     try:
         journal_answer, seconds_between_requests = request_with_registered_retries(
@@ -284,7 +300,7 @@ def count_records_for_endpoint(
         days=int(PREPRINT_RECENCY_MONTHS * 30.44)
     )
     preprint_query = (
-        f"({' OR '.join(f'TITLE_ABS:\"{term}\"' for term in query_terms)})"
+        f"({named_group(query_terms, gene_annotation_symbol)})"
         f' AND SRC:"PPR"'
         f" AND (FIRST_PDATE:[{earliest_admitted_preprint_date.isoformat()}"
         f" TO {last_publication_date.isoformat()}])"
@@ -348,6 +364,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--seconds-between-requests", type=float,
                         default=SECONDS_BETWEEN_REQUESTS_AT_START)
+    parser.add_argument("--gene-annotation-field", action="store_true",
+                        help="also match Europe PMC's gene annotation (GENE_PROTEIN) for a gene endpoint, by its "
+                             "symbol, in both the journal and the preprint query. Off by default, so the counts of "
+                             "20 December 2026 stay reproducible by this script; on, it is the query form of the "
+                             "owner's ruling of 24 December 2026, which measures a gene partly by how well the "
+                             "annotation covers it")
     arguments = parser.parse_args(argv)
 
     last_publication_date = date.fromisoformat(arguments.last_publication_date)
@@ -392,6 +414,7 @@ def main(argv: list[str] | None = None) -> int:
             query_terms,
             last_publication_date,
             seconds_between_requests,
+            endpoint_id if arguments.gene_annotation_field and endpoint_kind == "gene" else None,
         )
         row = asdict(volume)
         counted_rows.append(row)
