@@ -146,7 +146,7 @@ TOPICS = (
                               "docs/item37o_vesicle_lumen_ph_*.md", "docs/primary_coupling_definition_*.md",
                               "docs/linear_response_sign_check.md", "docs/tissue_saturation.md", "docs/data_sources.md", "docs/alternative_sources.md", "docs/omnipath_licences_*.md",
                               "docs/curation_candidates_*.md", "docs/krebs_oxidant_*.md", "docs/endosomal_nhe_*.md", "docs/exploration_item*_design_*.md", "docs/phosphosite_*.md", "docs/shunting_inhibition_*.md", "docs/nalcn_extracellular_calcium_*.md", "docs/signor_disputed_signs_*.md", "docs/collectri_sign_recuration_*.md",
-                              "docs/zero_coupling_receptors_*.md", "docs/nax_edge_*.md", "docs/item37a_same_pore_*.md", "docs/decision_9_99_g_alpha_citations_*.md",
+                              "docs/zero_coupling_receptors_*.md", "docs/nax_edge_*.md", "docs/item37a_same_pore_*.md", "docs/decision_9_99_g_alpha_citations_*.md", "docs/decision_9_99_followup_and_rulings_*.md",
                               "docs/adcy3_type_iii_gbg_*.md", "docs/adcy7_jiang2013_*.md", "docs/depletes_substrate_*.md", "docs/saturation_km_class_*.md",
                               "docs/saturation_resting_*.md", "docs/v5_slice_physiology_audit_*.md", "docs/g_protein_plc_beta_*.md",
                               "docs/presynaptic_row_corrections_*.md")),
