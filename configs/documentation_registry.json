@@ -6218,6 +6218,12 @@
       "recorded": "2026-12-14",
       "what": "the working log of docs/drafts/bio_decision_recommendations_batch2_2026-12-14.md"
     },
+    "docs/records/2026-12/treatment_guideline_disagreement_2026-12-24.md": {
+      "class": "record",
+      "recorded": "2026-12-24",
+      "append_only": true,
+      "what": "the reading behind decision 9.162's ruling of 24 December 2026 on test 2's contrasts that two guidelines draw in opposite directions: why keeping both sides counts exactly half of such a pair as agreement whatever the model says, what the input holds under the ruled reading of a guideline's silence, what the scoring does today, and that the sourced guideline table of 5 December 2026 is on no reachable ref since the backup branch that held it was deleted"
+    },
     "docs/records/2026-12/dextromethorphan_part_a_2026-12-24.md": {
       "class": "record",
       "recorded": "2026-12-24",

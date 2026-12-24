@@ -777,8 +777,8 @@
   },
   "9.162": {
    "class": "owner",
-   "reason": "the exam's wording ruled 16 December 2026 (the combined wording) and test 2's reading of a guideline's silence ruled 17 December 2026 (only what a guideline states); all six questions of the 8 December reading of test 1 ruled 22 December 2026 and none of them built; still the owner's: what test 2 does with contrasts where guidelines disagree, whether a faculty member is asked now to be lead recipient for STAR*D and CATIE (9.182), and the treatment-data records' questions (section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md), other than question 3, the silence half of question 4 and question 9, which are ruled",
-   "row_sha256": "8a1ded58ea1322d677ef351aeecd0770e9b0966ae916d0a99aa9b004b9808ecf",
+   "reason": "the exam's wording ruled 16 December 2026 (the combined wording), test 2's reading of a guideline's silence ruled 17 December 2026 (only what a guideline states) and its rule for contrasts two guidelines draw in opposite directions ruled 24 December 2026 (left out of the score, the reading that keeps them reported beside it); all six questions of the 8 December reading of test 1 ruled 22 December 2026, and none of them nor the disagreement rule is built; still the owner's: whether a faculty member is asked now to be lead recipient for STAR*D and CATIE (9.182), whether the sourced guideline table is rebuilt and where it lives under the eMC and NICE terms, and the treatment-data records' questions (section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md), other than question 3, question 4 and question 9, which are ruled",
+   "row_sha256": "deaa49bb6cee1e44d62001e5e1760b968a9668fd69b409977c85a8cfb45b7b6e",
    "checked": "2026-12-24"
   },
   "9.164": {

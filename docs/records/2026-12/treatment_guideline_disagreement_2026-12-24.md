@@ -1,0 +1,90 @@
+# Test 2 where the guidelines disagree, 24 December 2026
+
+Status: the record behind decision 9.162's ruling of 24 December 2026 on contrasts that two guidelines draw in
+opposite directions. The ruling is the owner's, in his words in section 1; everything else here is this session's
+reading. It was read from a clone of `origin/main` at 4333c329, from the docs and configs alone, with no model
+source read, under the owner's standing rule of 15 December 2026. Section 3's counts are quoted from the
+7 December record and were not reproduced, for the reason section 5 gives.
+
+## 1. What was ruled
+
+On 24 December 2026 the owner ruled how test 2 of decision 9.162 scores a contrast that two
+guidelines draw in opposite directions: "Both, leave-out as the primary". The primary reading leaves
+such contrasts out of the score and reports their count; the reading that scores each against its
+own guideline is reported beside it. This answers the half of question 4 of section 11 of
+`treatment_data_precedent_and_sufficiency_2026-12-07.md` that the 17 December ruling on a
+guideline's silence left open.
+
+## 2. Why, in the terms the ruling rests on
+
+Keeping both sides of a conflict counts exactly half of it as agreement whatever the model says: the
+model's difference in differences for a contrast has one sign, so on a conflicting pair it agrees
+with one guideline and disagrees with the other. The conflicts therefore carry no information about
+the model and only dilute the score toward chance, and under the `per_guideline` aggregate the two
+halves do not fall evenly across guidelines, so they also shift weight between guidelines, which
+that aggregate exists to keep even. **This is a session's reading, from the definition of the unit;
+it is not a measurement and no run was made for it.**
+
+## 3. What the input holds, and why the ruling changes nothing today
+
+Counts in this section are quoted from the 7 December record, which reports them as the harness's
+own over three runs. **They were not reproduced here, because the file they were counted from is on
+no reachable ref (section 5).**
+
+On the 5 December input, 73 rows from 17 guidelines over 20 presentations and 35 treatments:
+
+| reading of a guideline's silence | contrasts | conflicting | informative |
+|---|---|---|---|
+| `missing` — only what a guideline states, **the ruled reading** | 2 | 0 | **1** |
+| `below_every_listed` — silence counts as not preferred | 102 | 9 | 90 on 7 presentation pairs |
+
+The one informative contrast under the ruled reading is NICE CG185, olanzapine against quetiapine,
+bipolar depression against mania. It comes from one guideline, and one guideline cannot disagree
+with itself, so no conflict arises. The nine conflicts of the wider reading are four keys, all
+bipolar depression against mania and all involving lithium, where CANMAT/ISBD, NICE CG185 and
+VA/DoD do not place lithium alike. They return only if the recoding of option B step 2 adds the
+stated "do not offer" rows.
+
+## 4. What the scoring does today
+
+`docs/generated/treatment_guideline_distinctions_synthetic.md`, generated 5 December at commit
+c2101477, gives the choice as: "each guideline's contrasts are scored as it draws them, and
+contrasts two guidelines draw in opposite directions are counted and reported", with "none built"
+in the alternatives column. So the reported reading of the ruling is built and the primary one is
+not. Neither that page nor the evaluation module has changed since 5 December (checked by
+`git log`), so the page is current for the format and the choices.
+
+## 5. What NICE's terms of 14 December left behind
+
+The owner ruled on 14 December that the guideline record stays off `main`, that the explorer cites
+the NICE guidelines without quoting NICE text, and that the exemption from exact quoting be stated;
+asked about the backup branch holding the NICE extracts, he answered "i'll delete the backup
+branch".
+
+**(a) The sourced input is on no reachable ref.** The CSV and its record were never on `main`
+(7 December record, section 11). The one pushed copy was
+`backup/2026-12-08/worktree-agent-a73345b3e4eebce00` at `ce21a0cd`. **Checked on the remote on
+24 December: that ref is gone, and neither `ce21a0cd` nor `0d9e8533` can be fetched.** The
+9 December session inventory records that "The record, CSV, logs and every page's sidecar are on
+origin (backup `ce21a0cd`). Only the page bodies are here", in that worktree at `0d9e8533`. So the
+record and the CSV survive only in that local worktree, if the machine that made it still holds
+it; containers on this project have been replaced since. If it is gone, the 5 December reading of
+17 guidelines is re-done before test 2 has any input.
+
+**(b) A sourced row needs a verbatim quote.** The input format makes `quote` required on every
+sourced row, rejects a row with an empty required cell, and refuses a file mixing sourced and
+synthetic rows. A NICE row cannot carry a quote on `main` under the 14 December ruling, so a sourced
+CSV holding NICE rows cannot sit on `main` unless the exemption reaches that column. Nothing on
+`main` records whether it does.
+
+**(c) The one answer rests on the source whose text cannot be shown.** The single informative
+contrast under the ruled reading of silence is NICE CG185's, so dropping NICE rows to escape (b)
+would leave test 2 with no informative contrast at all.
+
+## 6. What this record does not settle
+
+- Whether the 5 December CSV and record still exist. Only the machine holding that worktree can say.
+- Whether the sourced CSV is rebuilt, and where it lives given (b) and (c). The owner's.
+- The quoting terms of the sixteen non-NICE guidelines; only NICE's were put to him.
+- Whether tests 2 and 3 rest on some of the same trials, raised on 16 December and still unchecked.
+- No count in section 3 was reproduced here.
