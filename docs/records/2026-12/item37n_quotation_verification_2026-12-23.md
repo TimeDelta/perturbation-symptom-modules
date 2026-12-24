@@ -146,3 +146,18 @@ column also lists as owed, is **already in the registration** and is not owed. T
 corrected with this record.
 
 No page, record or document read for this record carried an instruction addressed to the session.
+
+## 7. Why Europe PMC served nothing, appended 24 December 2026
+
+Appended on the owner's "Correct it please" of 24 December 2026, after this record was committed. It corrects one
+sentence of `docs/records/2026-12/item37n_projection_pass_2026-12-17.md`, section 6, item 6, which reads that
+"Europe PMC answered a rate limit, as it answered HTTP 500 on 28 November". It was not a rate limit, and nothing
+about the refusal was transient.
+
+Europe PMC's host was allowed to this session on 23 December 2026, so both of its routes were tried again and both
+failed. Its own record says why. For PMC6772499 its search API gives `isOpenAccess` N and `inEPMC` Y with no
+`hasFullTextXML` field, and against that record `fullTextXML` answers HTTP 500 and `fullTextPDF` answers HTTP 404.
+Neither paper sits in Europe PMC's open-access subset, and the `hasPDF` Y it reports means PubMed Central holds a
+PDF, not that Europe PMC will serve one. So no XML or PDF route serves either paper on any day, and a later pass
+should not spend a try on one. PubMed Central's rendered article page, the route of section 2 above, is the only one
+that works, and it is what the five sentences were checked against.

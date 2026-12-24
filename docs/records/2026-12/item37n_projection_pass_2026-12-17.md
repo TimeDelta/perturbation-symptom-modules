@@ -220,3 +220,13 @@ other four sentences came back word for word, with the section of the paper each
 remaining routes for them are a copy of Felten and Sladek 1983's body, which needs a library with the Brain Research
 Bulletin back catalogue, and the paywalled tables of leads 3 and 4 for H3, which the row does not need. Nothing here
 is ruled.
+
+## 8. One correction, appended 24 December 2026
+
+Appended on the owner's word of 24 December 2026, by the session that checked the two full texts. Item 6 of
+section 6 above reads that "Europe PMC answered a rate limit". That is wrong. Neither Varnas 2004 nor Haber 2000
+sits in Europe PMC's open-access subset, so its full-text XML answers HTTP 500 and its PDF route answers HTTP 404
+by design and not by load, on any day. The figures behind that are in
+`docs/records/2026-12/item37n_quotation_verification_2026-12-23.md`, section 7, which also closes the check item 6
+asks for: all five sentences were read on PubMed Central's rendered article pages on 23 December 2026. Nothing else
+in this record changes.
