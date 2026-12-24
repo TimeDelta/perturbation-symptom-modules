@@ -1,0 +1,115 @@
+# Decision 9.99: the citation pass reconciled, the follow-up finished, and the owner's rulings (24 December 2026)
+
+The grounds and measurements behind the additions to row 9.99 of `docs/open_decisions.md` of this date, kept here
+under the rule of 21 December 2026 that reasoning moves to a record rather than lengthening a row.
+
+Measurements in sections 1 to 3 were taken by the session on the committed table at `667c3ca9`, which holds the
+same 1,972 rows as the table of 4 November 2026. Sections 4 and 5 report what five Fable passes read; those are
+their readings, not the session's, and most rest on abstracts rather than full texts.
+
+## 1. The pass the row called owed had already been run
+
+Row 9.99 read, until this date, that "106 receptors are owed a pass", and `configs/decision_status.json` gave its
+reason as "the Fable pass over the 106 receptors". That pass ran on **27 November 2026** and was filed on
+9 December as `docs/records/2026-11/decision_9_99_g_alpha_citations_2026-11-27.md`, with eight batch reports, eight
+independent Fable checks, a 302-line pages manifest and the batch tables. Its own filing note says the row still
+called the pass owed; the row had no entry after 4 November, so it stayed that way.
+
+Checked against the committed table:
+
+- The eight batches name **106 distinct receptors**, the same set the table gives.
+- The batch tables cover **exactly the 1,126 rows** the table holds for those 106. None uncovered, none extra.
+- Every batch's line count matches the number its record claims (534, 534, 460, 420, 454, 462, 502, 464; 3,830).
+
+Because the row said the pass was owed, it was started again twice on 23 December: an abstract-level tranche in the
+morning and a reconciliation in the evening. Anyone reading this row should treat the pass as done.
+
+## 2. The row's scope figures hold
+
+On the committed table (1,972 rows, 253 receptors): 83 receptors carry one multi-PMID citation list across two or
+more family or role groups, and 23 carry one single-PMID list across two or more groups. The union is **106**, and
+the 106 are exactly the receptors coupled to more than one family. Both claims the row makes are reproduced.
+
+The abstract-level tranche of 23 December reported 104 and asked which figure the row should carry. It is the same
+measurement: the two receptors are **MLNR and P2RY6**, which couple to two families but whose citation cell is
+empty, so they carry no list to copy. Under the row's own definition 106 is right, and those two are in scope with
+no citation to assess. The 84 of 26 October is the row's own superseded figure.
+
+## 3. What the 27 November pass found across all 1,126 rows
+
+Rows classified by the verdicts their citations carry; a citation counts as supporting where the verdict is
+"supports" or "supports the family but not the gene".
+
+| | rows | receptors |
+|---|---|---|
+| A citation supports the row at gene level | 191 | 47 |
+| Supported at family level only, not the gene | 584 | 88 |
+| Every citation read, and every one fails | **215** | **41** |
+| Nothing supports it, and some citation is unread | 64 | 12 |
+| Every citation unread | 60 | 7 |
+| The row carries no citation at all | 12 | 2 |
+| total | 1,126 | 106 |
+
+The 215 are identical, row for row, to the pass's own `all_citations_fail_rows_batches1to8.csv` (49 receptor
+units, 41 receptors), and all 215 are still in the table.
+
+The eight checks do not disturb that set. Six overturn no verdict. Check 6 corrects one label on RXFP2 and records
+that both Gs rows keep other support either way; check 7 corrects one BDKRB2 GNA11 line from "supports" to
+"supports the family but not the gene" and states that no row moves between supported and failing.
+
+An independent corroboration: the abstract-level tranche of 23 December covered ten of the 106 and reported 14 rows
+left sourceless — BDKRB2 Gs 2, CHRM2 Gs 2, GHSR Gi/o 8, GHSR G12/13 2. Restricting the 215 to those ten receptors
+gives **the same 14 rows, unit for unit**, one reading from abstracts alone and one with the open full texts.
+
+## 4. The follow-up the rule requires, finished 24 December
+
+The 27 November record says the follow-up on the all-fail rows — a search of other sources before any removal —
+"was stopped on 27 November 2026 and is not here". Five Fable passes on 23 and 24 December finished it for all 49
+units. Their findings are in the session's working files; the summary below is theirs.
+
+| | units | rows |
+|---|---|---|
+| A source was found, nearly all of it transfected or reconstituted | 38 | 172 |
+| The row's own gene was tested and **failed**, the family cover coming from a sibling gene | 6 | 27 |
+| The verdict flips on which batch convention is used for an effector response with no transducer test | 2 | 8 |
+| No source at any resolution | 3 | 8 |
+
+The three units with no source at any resolution are **MCHR1 Gs primary** (2 rows), **OPRK1 G12/13 secondary** (2)
+and **HTR6 Gq/11 secondary** (4). HTR6's is the strongest of the three: Dupuis 2008 reports GTPγS binding to Gαs
+rising "without affecting binding to Gi/o or Gq". MCHR1 Gs was searched and found genuinely empty, the nearest hits
+being a goldfish orthologue whose own authors distinguish it from the human receptor.
+
+Two particulars worth carrying. The MAS1 next step the row names — the Guide to Pharmacology entry, objectId=150 —
+was already read in batch 4 on 27 November: it holds one mechanism with Zhang 2011 as its only reference, its
+Gq/11 statement rests on Canals et al. 2006 (PMID 16611642, gene-resolved for GNA11 in HEK293 cells), and **its Gi
+statement has no reference at all**. What remains of MAS1 is the primary papers behind Karnik p. 744. Separately,
+the eight batches did not share one convention for an effector response with no transducer test — batch 3 called it
+"does not support", batches 4 to 6 called it family-level "effector only" — which is why 8 rows sit undecided.
+
+## 5. Where the saved Guide to Pharmacology pages are
+
+The 27 November pass saved transduction pages for 93 Guide to Pharmacology targets, listed by SHA-256 in
+`batch{1,3,4,5,6,7,8}_pages/gtopdb_sha256.txt` (98 lines in all: 93 target pages and 5 reference records, the five
+in batch 6, which is the one batch that had begun the reference search). Batch 2 saved no digest file. The 93 map
+through `iuphar_target_id` to 93 receptors; that column stores floats, which defeats an integer parse.
+
+The page bodies are not in the repository and no longer exist on the machine that made them: `data/raw` went with a
+container replacement on 23 December. The committed digests let any refetch be checked against what the pass
+actually read, so a mismatch would mean the page has changed since rather than that the fetch failed.
+
+## 6. What the rulings leave open
+
+- The **27 rows** where the row's own gene was tested and failed. Counting a gene that was tested and came back
+  negative, because a sibling gene passed, is a different claim from counting evidence that could not separate the
+  genes, which is what the ruling of 24 December was asked about. C5AR1's GNAQ and GNA11 both failed with the
+  family cover coming through Gα15; FZD1's GNA11 failed twice on full text in the table's own papers; OPRM1's GNAQ,
+  GNA11 and GNA14 were all negative in the same co-transfections.
+- The **8 convention-dependent rows** (HTR5A Gq/11, ADORA2A Gq/11).
+- The **8 rows with no source at any resolution**, which are the only removal candidates left. Nothing has been
+  removed, and `docs/removed_receptor_g_alpha_rows.md` still correctly does not exist.
+- The **124 rows whose citations could not be read** (the two unread classes of section 3). The rule speaks of a
+  source that fails, and an unread source has not been shown to fail.
+- **MLNR and P2RY6**, in scope with no citation at all.
+- The **97 corrected lines** in checks 1, 2, 6, 7 and 8, which the 27 November record says were deliberately not
+  applied to the batch reports.
+- The tier itself: which consumer reads it, and whether it covers the 172 rows or every row in the table.
