@@ -710,10 +710,10 @@
    "checked": "2026-12-02"
   },
   "9.151": {
-   "class": "owner",
-   "reason": "step (3): chloride ruled 5 December 2026 (option A); methylcobalamin's node and reaction restored, the ceramide rows confirmed and step (3)'s count taken on the rebuild's graph, ruled 7 December 2026; ruled 8 December 2026: MAR11311 takes no genes, of the removed reactions the rebuild waits on group 1 only, Fable's recommendations on sheet Nos. 5 to 36 accepted, MAR08441 and MAR06793 adopted and the reading at sheet No. 78 confirmed; the builds they call for before the rebuild were built 13 December 2026, and the checks they call for are owed on the rebuild's graph; also ruled 8 December 2026: the nine proposed rows (GPX1, GPX2 or GPX4; MAR01389 held out; the other six curated on Fable), and each removed reaction counted only once adjudicated; waiting on the owner, not holding the rebuild: the Golgi pair (Nos. 72 to 77), the group 2 and 3 removals (Nos. 37 to 57), the GPX record's questions (Nos. 80 to 82 and 177) and the unread GitHub pages",
-   "row_sha256": "67e6fc1120d97663afb79bf71c97d64c3fd9cc25d9055d896383c5e52925ad3e",
-   "checked": "2026-12-13"
+   "class": "session",
+   "reason": "steps (1) and (2) built; ruled 5, 7, 8 and 24 December 2026, the last being the 35 remaining adjudication items (the owner: \"Accept all\"; docs/records/2026-12/decision_9151_remaining_2026-12-24.md): every group 2 and 3 removal accepted with no gene-rule row, the Golgi pair left out with Q1 answered no, MAR02545's gene-rule row held and GPX2 kept on MAR02559 alone, the EBI figure route read as the provider's own service, and the five items the 8 December answers left open ruled; owed by a session: taking the Golgi pair out of the import, step (3)'s count (9.173), curating the nine proposed rows to the GPX rulings, the unread GitHub pages, and three readings (GAT1 to GAT3's double statement and the Chen-Engerer two-store question before the draw, MAR02560 and MAR02571 after the rebuild)",
+   "row_sha256": "bb8001ff34a0ceaf8b5ca23ea4f0ea435054b4fc4af8ab204067b5f5a623f02b",
+   "checked": "2026-12-24"
   },
   "9.152": {
    "class": "record",
