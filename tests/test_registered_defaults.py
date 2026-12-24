@@ -91,3 +91,19 @@ def test_the_type_aware_baselines_are_in_the_confirmatory_set():
     for name in TYPE_POPULARITY_NAMES:
         assert name in BASELINE_NAMES, f"{name} must be fitted by run_baselines.py"
         assert name in BASELINES, f"{name} must be reported by score_confirmatory.py"
+
+
+def test_the_study_volume_baseline_is_in_the_confirmatory_set():
+    """The user's ruling of 16 December 2026: the study-volume control joins the registered baseline set as its seventh.
+
+    The set was closed at six by preregistration item 38(b), so this changes what H1 tests and an amendment item is owed
+    before the lockbox draw of decision 1.1. What the test holds is the wiring: the name has to be in both tuples, or a
+    confirmatory score reports a maximum over six baselines while the registration names seven. The counts it is fitted
+    on are item 38(g)'s, which is why the default path points at that run's output rather than at the graph."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+    from run_baselines import BASELINE_NAMES, STUDY_VOLUME_NAME, endpoint_of
+    from score_confirmatory import BASELINES
+    assert STUDY_VOLUME_NAME in BASELINE_NAMES, f"{STUDY_VOLUME_NAME} must be fitted by run_baselines.py"
+    assert STUDY_VOLUME_NAME in BASELINES, f"{STUDY_VOLUME_NAME} must be reported by score_confirmatory.py"
+    assert endpoint_of("ADCY5|gain_of_function") == "ADCY5"  # counted under the gene, not one variation of it
+    assert endpoint_of("CID100000444") == "CID100000444"

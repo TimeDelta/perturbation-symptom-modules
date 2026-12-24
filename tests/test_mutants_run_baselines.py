@@ -121,12 +121,27 @@ def test_macro_scores_leave_out_a_symptom_with_four_positives() -> None:
 # main, on the synthetic lockbox
 # ---------------------------------------------------------------------------------------------------------------------
 
+def synthetic_study_volume_counts(world: SyntheticLockbox) -> Path:
+    """Item 38(g)'s endpoint counts for this synthetic world's own endpoints.
+
+    `study_volume_popularity` is a registered baseline (the owner, 16 December 2026), so every run of main fits it, and
+    it reads a committed counts file rather than the graph. A synthetic world has synthetic endpoints, which the real
+    file does not hold, so the fixture states counts for them as it states a graph and an evidence table. The counts
+    rise with the endpoint's position, which is enough for a fit to run; no test here reads what the baseline scores."""
+    path = world.root / "endpoint_study_volume.csv"
+    endpoints = sorted({identifier.split("|", 1)[0] for identifier in world.data.perturbation_ids} | set(world.data.symptoms))
+    path.write_text("endpoint_id,endpoint_kind,counted_records,not_searched_reason\n"
+                    + "".join(f"{endpoint},synthetic,{10 + position * 7},\n" for position, endpoint in enumerate(endpoints)))
+    return path
+
+
 def run_baselines_main(world: SyntheticLockbox, monkeypatch, output_directory: Path, *extra: str) -> dict:
     curated_modules = world.root / "curated_modules.csv"
     curated_modules.write_text("module_id,genes\n")
     monkeypatch.setattr(sys, "argv", ["run_baselines.py", "--graph-dir", str(world.graph_directory), "--evidence-dir", str(world.evidence_directory),
                                       "--group-by", GROUP_BY, "--lockbox", str(world.lockbox_path), "--num-bootstrap", "2", "--rewiring-swaps-per-edge", "2",
                                       "--rewiring-method", "integer_draws", "--curated-modules", str(curated_modules), "--output-dir", str(output_directory),
+                                      "--study-volume-counts", str(synthetic_study_volume_counts(world)),
                                       "--markdown-output", str(output_directory / "baselines.md"), "--no-fold-cache", *extra])
     run_baselines.main()
     return json.loads((output_directory / "results.json").read_text())
@@ -216,15 +231,19 @@ def test_the_permutation_control_moves_the_label_mask_with_the_permuted_rows(tmp
 
 def test_the_scorer_reads_what_run_baselines_writes_for_the_lockbox(synthetic_lockbox, monkeypatch) -> None:
     """The scorer reads run_baselines.py --lockbox ... --score-lockbox --seed <k> from <baseline-root>/seed<k>
-    (score_confirmatory.py, --baseline-root): its prediction files for the six baselines of item 38 (b), its
-    permutation, its perturbations and the lockbox it scored. Written here by run_baselines.main itself."""
+    (score_confirmatory.py, --baseline-root): its prediction files for the seven registered baselines, its
+    permutation, its perturbations and the lockbox it scored. Written here by run_baselines.main itself.
+
+    Six until 24 December 2026, the six of item 38 (b); the seventh is study_volume_popularity, which amendment item 53
+    registers (the owner, 16 December 2026: "Seventh baseline"). The count is asserted because H1 reads the model
+    against the best of this set, so a baseline dropped from either tuple would quietly lower the bar."""
     world = synthetic_lockbox
     for seed in (0, 1):
         run_baselines_main(world, monkeypatch, world.baseline_root / f"seed{seed}", "--score-lockbox", "--seed", str(seed), "--with-kg-embedding")
     monkeypatch.setattr(sys, "argv", [argument for argument in world.arguments("--num-bootstrap", "9") if argument not in ("--baselines", "popularity", "degree_popularity")])
     score_confirmatory.main()
     output = json.loads((world.output_directory / "lockbox_scores.json").read_text())
-    assert set(output["baseline_scores"]["real"]) == set(score_confirmatory.BASELINES) and len(score_confirmatory.BASELINES) == 6
+    assert set(output["baseline_scores"]["real"]) == set(score_confirmatory.BASELINES) and len(score_confirmatory.BASELINES) == 7
     assert set(output["best_baseline"].values()) <= set(score_confirmatory.BASELINES)
     assert all(output["models"][model]["complete"] for model in output["models"])
     assert output["num_lockbox_perturbations"] == len(LOCKBOX_IDS)

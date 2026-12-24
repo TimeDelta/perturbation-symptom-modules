@@ -5056,6 +5056,75 @@ the design, with the code they describe.
 `Amends:` trailers for `held_out_fraction`, `validation_fold_rule`, `bootstrap_unit`, `num_bootstrap`,
 `alpha_one_sided`, `floor_rule` and `module_support_minimum_reach`. It is outcome-blind in the sense (3) defines: no
 fold has been drawn, no fit of the cross-validated run has been made and no score of it exists.
+## Amendment, 24 December 2026 (the study-volume baseline)
+
+Amendment, 24 December 2026, written before any scored fit and before any fold or held-out set has been drawn
+(decision 1.1 is open); outcome-blind in the sense item 52 defines. Both items were written on the night of 23 to 24
+December and are numbered in one sequence, item 52 being the amendment of decision 9.165 and this one 53.
+
+**53. The registered baseline set holds a seventh baseline, `study_volume_popularity`: for each pair, the number of
+literature records held for the perturbation's endpoint and for the symptom construct, ranked into quantiles within
+endpoint kind, fitted as one logistic per perturbation kind that is flexible in the two quantiles (an intercept, both
+quantiles, both squares and their product). H1's reading, the model minus the best registered baseline, is from this
+item over seven baselines and not six** (the owner, 16 December 2026: "Seventh baseline", chosen over registering the
+measure as a descriptive reading of its own; the form, 17 December 2026: "Flexible fit in volume"; the set-aside
+convention, 17 December 2026: "Drop set-aside positives"; registered on his word of 24 December 2026).
+
+**a. Why.** Item 38(b) closed the baseline set at six: `popularity`, `degree_popularity`, the two per-type baselines
+of item 32a, random walk with restart and TransE. The objection this one answers is among none of them: that a model
+could score well by ranking the pairs whose two endpoints are the most written about, since a well studied gene and a
+well studied symptom are the more likely to have been reported together. `degree_popularity` carries graph degree,
+not study volume, and H2 is already the degree-sequence reading, so neither covers it. Adding a baseline changes what
+H1 tests, which is why this is an amendment and not a decision with a dated note. Under item 52 the deciding statistic
+is read within each fold, so the maximum this item widens is the within-fold maximum, in each of the seven folds.
+
+**b. The measure.** One count per endpoint, not per cell: the records Europe PMC holds for that gene, drug or symptom
+construct under item 38(g)'s counting rule, with item 38(g)'s query form (`[P 22]`), its abstract-less flag
+(`[P 24]`) and its name-alone rule for symbols that are ordinary English words (`[P 21]`, pinned to wordfreq 3.1.1 at
+zipf 3.0, 54 symbols, hashed before the run). `[P 20]`, the fixed last publication date, is the day the search ran,
+which the owner set on 17 December 2026 ("actually, set the counts when the study runs").
+
+**c. The counts this item registers.** `runs/study_volume_38g/endpoint_study_volume_2026-12-20.csv`, sha256
+`05df1a7d8495e2b178dd287ee2d9e756fc10a6b8e22dde70c9bd3aad8ff1eea0`, 2,783 endpoints (2,480 genes, 261 drugs, 42
+symptom constructs), no endpoint recorded as not searched, on main since 23 December 2026. Two things this item
+states rather than leave to a reader. The publication ceiling is 2026-12-20 while the collection finished on 22
+December, so the last two days of the run read a corpus two days older than the clock; that is the ceiling doing its
+work, and it is why a re-run on another date does not reproduce these counts. And three endpoints came back at zero
+records, MAX, SON and XK, all three searched by approved name alone under `[P 21]`; the grounds and the reading are
+in `docs/records/2026-12/study_volume_zero_counts.md`.
+
+**d. Why quantiles within endpoint kind.** The registration's own caution is that drugs "are named in far more
+records than most genes" and that "a count measures naming and not study". A pooled count would therefore read as the
+perturbation-type offset that item 32a's baselines already carry. Ranking within endpoint kind removes it, and the
+per-kind intercept carries that kind's base rate, so this baseline sits at the base rate rather than at chance when
+the counts carry nothing.
+
+**e. The form, and what it costs.** The fit is flexible in the two quantiles rather than the house form (a per-type
+base rate times a function of the measure, as `type_degree_popularity` is that rate times log(1 + degree)). The owner
+ruled the flexible form on 17 December 2026 and it is fixed from here, because weakening it after the draw would read
+as outcome-led. Two consequences follow and are registered with it. A six-parameter fit on a few hundred held-out
+pairs of one kind is noisy, and the maximum over a set of noisy estimates sits above the maximum of the true values,
+so part of the bar this comparator raises for H1 is sampling noise rather than study volume; under item 52 that
+maximum is taken in each fold, where the pairs of one kind are fewer still. The baseline is therefore reported on its
+own beside that maximum, so the two reasons can be told apart. And the fit drops a positive
+the label selection set aside (weight 0, neither a positive nor a negative), which is the trainer's own convention
+and not the one `popularity` and `degree_popularity` use, so the seven baselines inside one maximum do not all share
+a fitting convention. The quantile maps are still estimated over every training row, dropped ones included, because
+a count distribution carries no label and a label-dependent map would put label information into this baseline's only
+input.
+
+**f. What this item changes in the registration, and what it does not.** It changes what H1 tests, by widening the
+set its maximum is taken over. It changes no hypothesis, model, split, threshold or level, and no registered rule:
+`configs/registered_rules.json` holds the thirteen rules item 51 lists, and none of them names a baseline, so the
+commit that registers this item carries no `Amends:` trailer. Item 32a, which added the per-type pair the same way,
+appears in no entry of `docs/amendment_history.md`, which is the footing this follows. Decision 9.134's hold-out
+discipline for item 38(g)'s counts is reused unchanged: they enter no training, constraint, loss, prior or label
+selection, and this fit is the only thing that reads them. Decision 8.4 records that a comparator is not a
+confirmatory model variation, so the standing limit on extra confirmatory variations is untouched. The code is
+`mechanistic_pathway_learning/models/baselines/study_volume_baseline.py` with the name in `BASELINE_NAMES`
+(`experiments/run_baselines.py`) and `BASELINES` (`experiments/score_confirmatory.py`), which
+`tests/test_registered_defaults.py` and `tests/test_mutants_run_baselines.py` hold at seven. It is outcome-blind in the sense item 52 (3) defines: no
+fold has been drawn, no fit of the cross-validated run has been made and no score of it exists.
 
 
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after

@@ -53,6 +53,7 @@ Writes runs/baselines/results.json and docs/generated/phase2_baselines.md.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from datetime import date
 from functools import partial
@@ -96,9 +97,26 @@ from mechanistic_pathway_learning.models.baselines.random_walk_with_restart_base
     RandomWalkWithRestartBaseline,
     build_normalized_adjacency,
 )
+from mechanistic_pathway_learning.models.baselines.study_volume_baseline import StudyVolumeBaseline
 
 BASELINE_NAMES = ("popularity", "degree_popularity", "type_popularity", "type_degree_popularity",
-                  "random_walk_with_restart")  # the type-aware pair is decision 4.6, registered 13 October 2026
+                  "random_walk_with_restart", "study_volume_popularity")  # the type-aware pair is decision 4.6, registered 13 October 2026;
+# study_volume_popularity is the seventh registered baseline, the user's ruling of 16 December 2026, and the control for
+# the objection that a model is ranking the pairs whose endpoints are the most written about. It is the first registered
+# baseline that reads data collected outside the graph build (item 38(g)'s endpoint counts), so it is also the first
+# whose fit depends on a file that has to be present.
+STUDY_VOLUME_NAME = "study_volume_popularity"
+# the --study-volume-counts default, resolved against the repository and not the working directory, because the counts
+# are a committed file of the repository and a run started from anywhere must find the same ones
+STUDY_VOLUME_COUNTS_PATH = Path(__file__).resolve().parents[1] / "runs" / "study_volume_38g" / "endpoint_study_volume_2026-12-20.csv"
+_ACTIVE_STUDY_VOLUME_COUNTS_PATH: Path | None = None  # what this run was given, set by use_study_volume_counts
+_STUDY_VOLUME_MEMO: dict[tuple[str, int], tuple[np.ndarray, np.ndarray]] = {}
+
+
+def use_study_volume_counts(path) -> None:
+    """Point the study-volume baseline at the counts file this run was given (--study-volume-counts)."""
+    global _ACTIVE_STUDY_VOLUME_COUNTS_PATH
+    _ACTIVE_STUDY_VOLUME_COUNTS_PATH = Path(path)
 INPUT_SIZE_NAME = "input_size"  # the control for the input-size objection; --with-input-size, so no earlier run changes
 # decision 9.35, 14 October 2026. The leakage-only adversary is a baseline rather than a reading of its own, because in
 # this design the baselines are the controls: the registered reading is the model minus the best baseline, so putting
@@ -116,6 +134,44 @@ KG_EMBEDDING_NAME = "knowledge_graph_embedding_transe"
 TYPE_POPULARITY_NAMES = ("type_popularity", "type_degree_popularity")
 KG_EMBEDDING_SETTINGS = {"model_name": "TransE", "embedding_dim": 64, "num_epochs": 30, "batch_size": 4096, "learning_rate": 0.01, "margin": 1.0, "negatives_per_positive": 4}
 MINIMUM_POSITIVES_TO_SCORE = 5
+
+
+def endpoint_of(perturbation_id: str) -> str:
+    """The item 38(g) endpoint a perturbation is counted under: its seed, without the variation after the bar.
+
+    A gene perturbation is "ADCY5|gain_of_function" and is counted under ADCY5, because the literature count is of the
+    gene and not of one variation of it; a drug perturbation is already its compound identifier."""
+    return perturbation_id.split("|", 1)[0]
+
+
+def read_study_volume_counts(path: Path) -> dict[str, int]:
+    """endpoint_id -> counted_records from item 38(g)'s output. A row recorded as not searched is left out, so a
+    perturbation that rests on it raises below rather than entering the fit as a zero."""
+    with open(path, newline="") as handle:
+        return {row["endpoint_id"]: int(row["counted_records"]) for row in csv.DictReader(handle)
+                if not row.get("not_searched_reason")}
+
+
+def study_volume_features(data, counts_path: Path | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """The records per perturbation endpoint and per symptom construct, in the data's own order.
+
+    An endpoint with no count raises: item 38(g)'s rule is that a cell it could not search is not a zero, and a
+    registered baseline silently fitted on zeros would read as a baseline that scores nothing."""
+    path = Path(counts_path or _ACTIVE_STUDY_VOLUME_COUNTS_PATH or STUDY_VOLUME_COUNTS_PATH)
+    key = (str(path), id(data))
+    if key not in _STUDY_VOLUME_MEMO:
+        if not path.exists():
+            raise SystemExit(f"{STUDY_VOLUME_NAME} needs item 38(g)'s endpoint counts at {path}, which is absent. "
+                             "Pass --study-volume-counts, or leave the baseline out of a run by editing nothing: it is "
+                             "registered, so a run cannot drop it quietly.")
+        counts = read_study_volume_counts(path)
+        missing = sorted(({endpoint_of(p) for p in data.perturbation_ids} | set(data.symptoms)) - set(counts))
+        if missing:
+            raise SystemExit(f"{STUDY_VOLUME_NAME}: {len(missing)} endpoints have no count in {path} "
+                             f"(first few: {missing[:5]}). Item 38(g) counts every endpoint before the fit.")
+        _STUDY_VOLUME_MEMO[key] = (np.array([counts[endpoint_of(p)] for p in data.perturbation_ids], dtype=float),
+                                   np.array([counts[symptom] for symptom in data.symptoms], dtype=float))
+    return _STUDY_VOLUME_MEMO[key]
 
 
 def fit_and_predict(data, outcomes: np.ndarray, train: np.ndarray, test: np.ndarray, model_name: str, restart_probability: float, normalized_adjacency,
@@ -152,6 +208,12 @@ def fit_and_predict(data, outcomes: np.ndarray, train: np.ndarray, test: np.ndar
         features = input_size_features(data.perturbation_seeds if data.perturbation_target_seeds is None else data.perturbation_target_seeds, data.perturbation_magnitudes)
         model = InputSizeBaseline().fit(features[train], outcomes[train], None if label_mask is None else label_mask[train])
         return model.predict(features[test])
+    if model_name == STUDY_VOLUME_NAME:
+        perturbation_counts, symptom_counts = study_volume_features(data)
+        kinds = np.asarray(data.perturbation_types)
+        model = StudyVolumeBaseline().fit(perturbation_counts[train], symptom_counts, outcomes[train], kinds[train],
+                                          None if label_mask is None else label_mask[train])
+        return model.predict(perturbation_counts[test], kinds[test])
     if model_name == KG_EMBEDDING_NAME:
         model = KnowledgeGraphEmbeddingBaseline(**KG_EMBEDDING_SETTINGS, random_seed=random_seed).fit(
             len(data.node_ids), data.edge_source, data.edge_target, data.edge_relation, len(data.relation_types),
@@ -193,6 +255,8 @@ def fold_cache_key(data, training_outcomes: np.ndarray, train: np.ndarray, test:
             # the input-size baseline is the one fit that reads the seed magnitudes, which the graph digest leaves out
             "input_size_features": array_digest(input_size_features(data.perturbation_seeds if data.perturbation_target_seeds is None else data.perturbation_target_seeds,
                                                                     data.perturbation_magnitudes)) if model_name == INPUT_SIZE_NAME else None,
+            # the study-volume baseline is the one fit that reads item 38(g)'s endpoint counts, a file outside the graph
+            "study_volume_counts": array_digest(*study_volume_features(data)) if model_name == STUDY_VOLUME_NAME else None,
             "source": memoised_digest(BASELINE_SOURCES, lambda paths: source_digest(*paths))}
 
 
@@ -453,11 +517,16 @@ def main() -> None:
                              "(docs/generated/perturbation_type_offset.md), run without this flag: BASELINE_NAMES has held them since decision 4.6 "
                              "(14 October 2026). With it they are fitted a second time, to the same predictions, and results.json's type_popularity "
                              "records the flag rather than whether they ran. Until 14 October 2026 the flag was off by default and switched them on")
+    parser.add_argument("--study-volume-counts", type=Path, default=STUDY_VOLUME_COUNTS_PATH,
+                        help="item 38(g)'s endpoint literature counts, which the seventh registered baseline "
+                             "(study_volume_popularity) is fitted on. The run exits if the file is absent, because the "
+                             "baseline is registered and a run must not drop it quietly")
     parser.add_argument("--kg-embedding-all-splits", action="store_true", help="run B2 on the pathway hold-outs too (many fits)")
     parser.add_argument("--metabolic-layer-only", action="store_true")
     parser.add_argument("--output-dir", type=Path, default=Path("runs/baselines"))
     parser.add_argument("--markdown-output", type=Path, default=Path("docs/generated/phase2_baselines.md"))
     arguments = parser.parse_args()
+    use_study_volume_counts(arguments.study_volume_counts)
     data = load_experiment_data(arguments.graph_dir, arguments.evidence_dir, metabolic_layer_only=arguments.metabolic_layer_only, group_by=arguments.group_by, label_grades=tuple(arguments.label_grades) if arguments.label_grades else None,
                                 label_selection=arguments.label_selection)
     if data.label_selection_summary is not None:
