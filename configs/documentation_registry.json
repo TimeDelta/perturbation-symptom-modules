@@ -6474,6 +6474,12 @@
       "recorded": "2026-12-24",
       "append_only": true,
       "what": "how many levels the deciding bootstrap resamples, settled on 24 December 2026: that docs/preregistration.md line 221 and experiments/score_confirmatory.py averaged the five composite seeds inside each resample while lines 806 to 807 and closed decision 9.38 registered a two-level bootstrap that resamples the seeds with the leakage groups, and that amendment item 52 rewrote bootstrap_unit without settling the level; the variance identity SE_both = SE_row * sqrt(1 + rho) with rho = (sigma_seed / SE_row)^2 / S and what it costs, the floor (1 - 1/S)^S on the p-value when one seed carries the effect, and the two divisors of 9.38 that were also unbuilt; the owner's ruling of that day, \"Do both: resample them and add the divisors\", which amendment item 55 registers as the rule bootstrap_level; and how the disagreement arose, read at commit d3e3fbdd of 15 October 2026. The suite was not run in the session that wrote it"
+    },
+    "docs/records/2026-12/four_decisions_ruled_2026-12-24.md": {
+      "class": "record",
+      "recorded": "2026-12-24",
+      "append_only": true,
+      "what": "the measurements and the grounds behind the owner's rulings of 24 December 2026 on four decisions found by reading the rows classed session, which the recommendation pass of that day did not cover: 9.14's orphan layer recounted on release v0.5 (2,988 encodes-only proteins, 8,385 catalyzed_by edges, 3,849 reactions, 1,523 of them keeping no other catalyst) and held on \"Keep holding it\", with BRENDA shown not to be behind the fall from 3,447 (4,121 BRENDA edges against 4,134); 9.51's two audits ruled owed on v5 on \"It's owed on v5\", the physiology page being stamped 17 October 2026 on the v4 tables; 9.166's wording ruled as the fuller passage of the recount check's section 6; and 9.7a ruled \"Record only\", the drug table's affinity columns left empty with no flag column added, no such column existing in the config or in the released edge table"
     }
   }
 }

@@ -104,10 +104,10 @@
    "checked": "2026-12-02"
   },
   "9.14": {
-   "class": "session",
-   "reason": "the orphan layer re-counted on the rebuilt graph, then your ruling on paring it",
-   "row_sha256": "61386df08606b166a4af38df0e28448b50ae39c5cd26d73a217d8928a45408cc",
-   "checked": "2026-12-02"
+   "class": "record",
+   "reason": "held on the owner's ruling of 24 December 2026 (\"Keep holding it\"); the recount it owed was taken on release v0.5 that day (2,988 encodes-only proteins, 8,385 catalyzed_by edges, 3,849 reactions, 1,523 of them keeping no other catalyst) and BRENDA is not behind the fall from 3,447; nothing owed",
+   "row_sha256": "4dff81efcd63f2226881bea9a718f0e1d9e76b53d79a626e6a81314879bffcc4",
+   "checked": "2026-12-24"
   },
   "9.15": {
    "class": "record",
@@ -267,8 +267,8 @@
   },
   "9.51": {
    "class": "session",
-   "reason": "the audits ran on the rebuilt v4 tables on 16 and 17 October 2026, their findings in 9.52 onward; whether they are owed again on a later build was put to the owner on 5 December 2026 and is not answered",
-   "row_sha256": "f16b35fc9e8e1baf3567b46e496e2f9053b54486839af3bd0afb46ef3100debf",
+   "reason": "the owner ruled on 24 December 2026 that both audits are owed on v5 (\"It's owed on v5\"), answering the question of 5 December; the physiology page is stamped 17 October 2026 on the v4 tables, and the run needs the raw inputs under data/raw, so it belongs to a machine that holds them",
+   "row_sha256": "a2ca7fd5fb466a975128ad8249f2af4bda06cf308c8c2a4a4c8a46a5e8723df9",
    "checked": "2026-12-24"
   },
   "9.52": {
@@ -794,10 +794,10 @@
    "checked": "2026-12-24"
   },
   "9.166": {
-   "class": "session",
-   "reason": "ruled 7 December 2026; built on main since 12 December 2026 (item 37b's landing); the justification's counts reworded on 8 December 2026 (recounted on Opus) checked on Fable on 8 December 2026 (docs/records/2026-12/decision_9166_recount_check_2026-12-08.md: every figure reproduced, two points found inexact); open for the owner: which wording goes into the row, and gene nodes that GTEx holds under an older symbol (the record's questions 1 and 2)",
-   "row_sha256": "4fad5ee06d23cc9f4eed13ed2ad22e320be19f339a22c6273206f36e0c237b54",
-   "checked": "2026-12-12"
+   "class": "owner",
+   "reason": "the wording was ruled on 24 December 2026 (\"The fuller passage\"), so the row carries the record's section 6 draft; what remains is the record's question 2, what is done for gene nodes GTEx holds under an older symbol, whose options are the owner's and one of which would change the build",
+   "row_sha256": "20f361527ac898e82d1aa9e1347b6cc157389e03b4f6adef480f626edf53bac1",
+   "checked": "2026-12-24"
   },
   "9.167": {
    "class": "owner",
