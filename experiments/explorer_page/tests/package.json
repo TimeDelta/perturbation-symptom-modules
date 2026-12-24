@@ -1,0 +1,11 @@
+{
+  "name": "physiology-graph-explorer-checks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "jsdom checks over the physiology graph explorer's page source in ../files",
+  "license": "ISC",
+  "dependencies": {
+    "d3": "^7.9.2",
+    "jsdom": "^31.3.0"
+  }
+}

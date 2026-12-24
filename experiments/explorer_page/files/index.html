@@ -1,0 +1,737 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.pg { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.pg h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.pg h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.pg-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.pg-lede { margin: var(--cds-gap-xs) 0 0; }
+.pg-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.pg-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+.pg-tile-num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.pg-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--cds-gap-md); }
+.pg-chart { min-height: 240px; position: relative; }
+.pg-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.pg-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: flex-end; margin-bottom: var(--cds-gap-md); }
+.pg-field { display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pg-field[hidden] { display: none; }
+.pg-input { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background-color: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 8px; min-width: min(200px, 100%); max-width: 100%; box-sizing: border-box; }
+.pg-input.pg-num { min-width: 0; width: 80px; }
+.pg-field-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 22ch; }
+.pg-field-note[hidden] { display: none; }
+.pg-find { align-items: flex-end; margin: var(--cds-gap-xs) 0; }
+.pg-find .pg-muted { font-size: var(--cds-font-size-caption); }
+.pg-rel-item { display: inline-flex; align-items: center; gap: 2px; }
+.pg-rel-n { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; margin-left: 4px; }
+.pg-rel-only { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); background: none; border: 0; padding: 0 2px; text-decoration: underline; cursor: pointer; }
+.pg-rel-only:hover, .pg-rel-only:focus-visible { color: var(--color-fg); }
+.pg-graph svg.pg-hovering .pg-links line:not(.pg-near) { opacity: 0.06 !important; }
+.pg-graph svg.pg-hovering .pg-nodes path:not(.pg-near) { opacity: 0.18 !important; }
+.pg-graph svg.pg-hovering .pg-labels text:not(.pg-near) { opacity: 0.12 !important; }
+.pg-graph svg.pg-hovering .pg-labels text.pg-near { opacity: 1 !important; }
+.pg-path { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-sm); margin-bottom: var(--cds-gap-sm); }
+.pg-path .pg-controls { margin-bottom: var(--cds-gap-xs); }
+.pg-path-dir { display: inline-flex; gap: 4px; align-items: center; font-size: var(--cds-font-size-caption); cursor: pointer; }
+.pg-path > p { margin: 0 0 var(--cds-gap-xs); max-width: 80ch; }
+.pg-path-status p { margin: 0 0 var(--cds-gap-xs); }
+.pg-path-list { margin: 0 0 var(--cds-gap-xs); padding-left: 2.2em; max-width: 90ch; }
+.pg-path-list li { margin-bottom: 2px; overflow-wrap: anywhere; }
+.pg-path-show { font-size: var(--cds-font-size-caption); padding: 0 6px; }
+.pg-path-show[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
+.pg-openrow { cursor: pointer; }
+.pg-openrow:focus { outline: none; }
+.pg-openrow:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.pg-openrow:focus-visible text { fill: var(--color-fg); text-decoration: underline; }
+.pg-howto-body { margin-top: var(--cds-gap-xs); max-width: 80ch; }
+.pg-howto-body p { margin: var(--cds-gap-xs) 0; }
+.pg-howto-body ul { margin: 0 0 var(--cds-gap-xs); padding-left: 1.2em; }
+.pg-howto-body li { margin: 2px 0; }
+.pg-howto-body b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.pg-jump { margin-top: var(--cds-gap-md); padding-top: var(--cds-gap-sm); border-top: 1px solid var(--color-border-line); }
+.pg-jump p { margin: 0 0 var(--cds-gap-xs); }
+.pg-jump ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); }
+.pg-jump a { color: var(--color-fg); text-decoration: underline; text-underline-offset: 2px; }
+.pg-card { scroll-margin-top: var(--cds-gap-md); }
+.pg-rels { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); margin-bottom: var(--cds-gap-md); font-size: var(--cds-font-size-caption); }
+.pg-rels label, .pg-toggles label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
+.pg-swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.pg-swatch.pg-dashed { background: none !important; border-top: 2px dashed; height: 0; }
+.pg-status button { font: inherit; color: var(--color-fg); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.pg-toggles { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); margin-bottom: var(--cds-gap-sm); }
+.pg-matches { list-style: none; margin: 0 0 var(--cds-gap-sm); padding: 0; display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
+.pg-matches button { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.pg-graph { position: relative; min-height: 540px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; background: var(--color-bg); }
+.pg-graph svg { display: block; cursor: grab; }
+.pg-graph-frame { position: relative; }
+.pg-box { position: absolute; border: 1px dashed var(--color-fg); background: color-mix(in srgb, var(--color-fg) 8%, transparent); pointer-events: none; z-index: 3; }
+.pg-box[hidden] { display: none; }
+.pg-graph.pg-box-armed, .pg-graph.pg-box-armed svg, .pg-graph.pg-box-armed canvas { cursor: crosshair !important; touch-action: none; }
+.pg-graph.pg-box-armed > div { cursor: crosshair !important; }
+#pg-box-arm[aria-pressed="true"] { outline: 2px solid var(--color-fg); }
+.pg-box-note button, .pg-inspect-note button { margin: 2px 0; }
+.pg-inspect-note p { margin: 0 0 var(--cds-gap-xs); }
+.pg-graph .pg-label { fill: var(--color-fg); font-size: 11px; pointer-events: none; paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; }
+.pg-graph .pg-hull { fill: var(--color-fg); fill-opacity: 0.09; stroke: var(--color-fg-muted); stroke-opacity: 0.8; stroke-width: 1.2; vector-effect: non-scaling-stroke; pointer-events: none; }
+.pg-graph .pg-hull-label { fill: var(--color-fg-muted); font-size: 12px; font-style: italic; pointer-events: none; paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; }
+.pg-graph .pg-free { fill: none; stroke: var(--color-fg-muted); stroke-width: 1; stroke-dasharray: 1.5 2.5; pointer-events: none; }
+.pg-free-key { width: 12px; height: 12px; display: inline-block; border-radius: 50%; border: 1.5px dotted var(--color-fg-muted); }
+.pg-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); max-width: 280px; z-index: 2; }
+.pg-tip b { display: block; color: var(--color-fg); }
+.pg-tip span { color: var(--cds-text-secondary); display: block; }
+.pg-graph-note { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--cds-gap-sm); padding: var(--cds-pad-lg); text-align: center; background: var(--color-bg); color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+.pg-graph-note[hidden] { display: none; }
+.pg-graph-note p { margin: 0; max-width: 46ch; }
+.pg-graph-note button { font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 12px; cursor: pointer; }
+.pg-input:disabled { opacity: 0.5; }
+.pg-history { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; margin-bottom: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pg-examples button, .pg-history button { font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 4px 10px; cursor: pointer; }
+.pg-history button:disabled { opacity: 0.5; cursor: default; }
+.pg-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+.pg-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.pg-dot { width: 10px; height: 10px; display: inline-block; }
+.pg-comp-legend { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px var(--cds-gap-md); }
+.pg-comp-picker { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); align-items: center; margin-bottom: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pg-comp-picker button { font: inherit; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 2px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.pg-comp-picker button small { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.pg-comp-picker button[aria-pressed="true"] { border-color: var(--color-fg); outline: 1.5px solid var(--color-fg); }
+.pg-comp-swatch { width: 12px; height: 12px; display: inline-block; border-radius: 3px; border: 1.5px solid; opacity: 0.75; }
+.pg-shape-legend { display: flex; flex-direction: column; gap: 4px; flex-basis: 100%; }
+.pg-shape-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--cds-gap-md); }
+.pg-shape-row b { font-weight: 600; color: var(--color-fg); min-width: 6.5em; }
+.pg-shape-row span { display: inline-flex; align-items: center; gap: 4px; }
+.pg-legend-item { font: inherit; color: inherit; background: none; border: 0; padding: 0; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; border-radius: 3px; }
+.pg-legend-item:hover { text-decoration: underline; }
+.pg-legend-item:focus-visible, .pg-legend-clear:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.pg-legend-item[aria-pressed="true"] { color: var(--color-fg); outline: 1.5px solid var(--color-fg); outline-offset: 2px; }
+.pg-shape-legend.pg-picking .pg-legend-item[aria-pressed="false"] { opacity: 0.55; }
+.pg-legend-head b { min-width: 6.5em; text-align: left; }
+.pg-legend-clear { font: inherit; color: var(--color-fg); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.pg-detail dl { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 4px var(--cds-gap-md); margin: 0; font-size: var(--cds-font-size-caption); }
+.pg-detail dt { color: var(--color-fg-muted); }
+.pg-detail dd { margin: 0; word-break: break-word; }
+.pg-tablewrap { overflow: auto; max-height: 420px; }
+.pg-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+.pg-table th, .pg-table td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--color-border-line); }
+.pg-table th { position: sticky; top: 0; background: var(--color-panel); font-weight: var(--cds-font-weight-medium); }
+.pg-table td.pg-n { text-align: right; font-variant-numeric: tabular-nums; }
+.pg-table button { font: inherit; color: var(--color-fg); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; text-align: left; }
+.pg-input.pg-wide { min-width: min(260px, 100%); }
+.pg-table th button.pg-sort { font-weight: inherit; text-decoration: none; width: 100%; white-space: nowrap; }
+.pg-table th button.pg-sort:hover { text-decoration: underline; }
+.pg-table th[data-sort="degree"] button.pg-sort { text-align: right; }
+.pg-matches button small { color: var(--color-fg-muted); }
+.pg-try { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-xs); display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); align-items: baseline; }
+.pg-try button { font: inherit; color: var(--color-fg); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.pg-matches .pg-match-entity { border-color: var(--color-fg-muted); }
+.pg-matches button[data-first] { border-color: var(--color-fg); }
+.pg-matches button[data-first]::after { content: ' ↵ Enter'; color: var(--color-fg-muted); }
+.pg-card[hidden], .pg-jump[hidden], .pg-path[hidden], .pg-controls[hidden] { display: none; }
+.pg-graph-hint { margin: var(--cds-gap-xs) 0 0; max-width: 90ch; }
+.pg-top-jump { margin: 0; padding: 0; border-top: 0; }
+.pg-timing { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+.pg-timing summary { cursor: pointer; }
+#card-entity, #pg-graph-frame { scroll-margin-top: 12px; }
+#card-entity:focus-visible, #pg-graph-frame:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.pg-entity { border-top: 1px solid var(--color-border-line); padding: var(--cds-gap-sm) 0; }
+.pg-entity summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); padding: var(--cds-gap-xs) 0; }
+.pg-entity p { margin: 0 0 var(--cds-gap-xs); max-width: 90ch; }
+.pg-entity .pg-tablewrap { max-height: 240px; overflow: auto; }
+.pg-inline-link, .pg-entity-links button, .pg-entity-more { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.pg-edge-note dl { display: grid; grid-template-columns: minmax(110px, max-content) 1fr; gap: 2px 12px; margin: 0 0 var(--cds-gap-xs); }
+.pg-edge-note dt { color: var(--color-fg-muted); }
+.pg-edge-note dd { margin: 0; overflow-wrap: anywhere; }
+.pg-edge-note p { margin: 0 0 var(--cds-gap-xs); }
+.pg-detail dd a, .pg-edge-note a { color: var(--color-fg); }
+.pg-edge-row > td { background: var(--color-bg); }
+.pg-row-filter { margin-bottom: var(--cds-gap-xs); }
+.pg-entity-more { margin-top: var(--cds-gap-xs); }
+.pg-chart.pg-short { min-height: 160px; }
+.pg-two + .pg-two, #pg-parameters .pg-two { margin-top: 0; }
+#pg-parameters h2 + p { margin-bottom: var(--cds-gap-sm); }
+.pg-chart .pg-axis-label { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-style: italic; }
+.pg-chart .domain, .pg-chart .tick line { stroke: var(--cds-chart-axis); }
+.pg-chart .pg-ref { stroke: var(--cds-chart-reference); stroke-dasharray: 3 3; }
+.pg-chart .pg-mark { stroke: var(--color-fg); stroke-width: 2; }
+.pg-status { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+.pg-table th[aria-sort="ascending"] .pg-sort-mark::after { content: ' ▲'; }
+.pg-table th[aria-sort="descending"] .pg-sort-mark::after { content: ' ▼'; }
+.pg { position: relative; }
+.pg-pop { position: absolute; z-index: 5; width: min(600px, calc(100% - 16px)); max-height: min(80vh, 680px); overflow: auto; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.pg-pop h2 { padding-right: 4.5em; }
+.pg-pop h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 var(--cds-gap-xs); }
+.pg-pop-close { position: absolute; top: var(--cds-gap-sm); right: var(--cds-gap-sm); font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 2px 8px; cursor: pointer; }
+.pg-pop h4 { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg); margin: var(--cds-gap-sm) 8px 2px; }
+.pg-break-hint { margin: 0; }
+.pg-table.pg-break { table-layout: fixed; }
+.pg-break col.pg-break-num { width: 5.5em; }
+.pg-break-row { cursor: pointer; }
+.pg-break-row:hover > td { background: color-mix(in srgb, var(--color-fg) 6%, transparent); }
+.pg-table .pg-expand { display: flex; align-items: baseline; gap: 6px; width: 100%; text-decoration: none; overflow-wrap: anywhere; }
+.pg-expand::before { content: '\25B8'; flex: none; width: 0.8em; color: var(--color-fg-muted); transition: transform 0.15s; }
+.pg-expand[aria-expanded="true"]::before { transform: rotate(90deg); }
+.pg-table .pg-expand:hover { text-decoration: underline; }
+.pg-expand:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.pg-break-row:has(.pg-expand[aria-expanded="true"]) > td { border-bottom-color: transparent; font-weight: var(--cds-font-weight-medium); }
+.pg-table .pg-break-more > td { padding: 0 0 var(--cds-gap-sm) 1.2em; }
+.pg-break-scroll { max-height: 280px; overflow: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); }
+.pg-break-scroll .pg-table th { background: var(--color-bg); }
+.pg-table th.pg-n { text-align: right; }
+.pg-break-note { margin: 6px 8px; }
+#card-relations svg > g, #card-compartments svg > g, #card-reaction-flags svg > g, #card-evidence svg > g:not(:first-of-type) { cursor: pointer; }
+.pg-default-alert { position: sticky; top: 0; z-index: 6; display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; padding: var(--cds-gap-sm) var(--cds-gap-md); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); box-shadow: var(--cds-shadow-popover); font-size: var(--cds-font-size-caption); color: var(--color-fg); }
+.pg-default-alert[hidden], .pg-default-alert button[hidden] { display: none; }
+.pg-default-alert span { flex: 1 1 24ch; }
+.pg-default-alert button { font: inherit; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 4px 10px; cursor: pointer; }
+.pg-label-panel { margin-bottom: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pg-label-panel > summary { cursor: pointer; color: var(--color-fg); }
+.pg-label-panel[open] { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-gap-sm) var(--cds-gap-md); }
+.pg-label-panel > p { margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); max-width: 90ch; }
+.pg-label-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: var(--cds-gap-sm); }
+.pg-label-group .pg-comp-picker { margin-bottom: 0; }
+.pg-label-kinds { flex-direction: column; align-items: flex-start; }
+.pg-label-kind-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
+.pg-label-head { font-weight: 600; }
+.pg-label-panel .pg-history { margin-bottom: 0; }
+#card-relations svg > g:hover, #card-compartments svg > g:hover, #card-reaction-flags svg > g:hover, #card-evidence svg > g:not(:first-of-type):hover { opacity: 0.75; }
+
+/* On paper: the controls, the jump lists and the how-to go, since none of them can be used there, and what is left
+   is the drawing, the cards and the licence. A card is kept whole on one sheet where it fits. */
+@media print {
+  .pg-controls, .pg-jump, .pg-howto, .pg-label-panel, #pg-breakdown, .pg-tip, .pg-graph-note, .pg-default-alert { display: none !important; }
+  .pg-card { break-inside: avoid; border-color: #999; background: none; }
+  .pg { gap: var(--cds-gap-md); }
+  a { text-decoration: none; }
+  .pg-tablewrap { overflow: visible; }
+  table { break-inside: auto; }
+  tr { break-inside: avoid; }
+}
+</style>
+
+<div class="pg">
+  <header id="pg-header">
+    <h1>Physiology graph explorer</h1>
+    <p class="pg-lede">Metabolic reactions, the genes and proteins behind them, and the symptom evidence this project has gathered, in one graph. Search for a drug, a gene, a symptom or a PubMed number, or pick a subsystem, and the drawing shows what the files hold around it. Everything here is read from those files, listed with their licences at the <a href="#pg-licence">foot of the page</a>.</p>
+    <p class="pg-lede">The <code data-draw="graph-version" data-source="graph_info" data-info="graph">—</code> table, version <span data-draw="graph-version" data-source="graph_info" data-info="version">—</span>, holds <b data-draw="total-nodes" data-source="totals" data-field="nodes" data-row="0" class="dash-skeleton">—</b> nodes and <b data-draw="total-edges" data-source="totals" data-field="edges" data-row="0" class="dash-skeleton">—</b> edges.</p>
+    <p class="pg-muted pg-lede" data-draw="graph-version" data-source="graph_info" data-info="note">—</p>
+  </header>
+
+  <nav class="pg-jump pg-top-jump" aria-label="On this page">
+    <ul>
+      <li><a href="#pg-explorer"><b>Look up a drug, symptom, gene or metabolite</b></a></li>
+      <li><a href="#card-drugs">Every study drug</a>
+        <a href="#card-symptoms">The symptoms and how each is mapped</a></li>
+      <li><a href="#card-evidence">Symptom evidence in numbers</a></li>
+      <li><a href="#card-all-constants">Sourced constants</a></li>
+      <li><a href="#card-sources">Every edge source and its papers</a></li>
+      <li><a href="#pg-licence">Licence and sources</a></li>
+    </ul>
+  </nav>
+
+  <div class="pg-default-alert" id="pg-default-alert" role="status" aria-live="polite" hidden="">
+    <span data-draw="default-alert">—</span>
+    <button type="button" id="pg-default-skip" hidden="">Use the built-in settings this time</button>
+    <button type="button" id="pg-default-open" hidden="">Open the saved default anyway</button>
+    <button type="button" id="pg-default-clear" hidden="">Clear saved default</button>
+    <button type="button" id="pg-default-dismiss" hidden="">Dismiss</button>
+  </div>
+
+  <section id="pg-composition" class="pg-tiles">
+    <div class="pg-card" id="tile-metabolites" data-embeddable="">
+      <div class="pg-muted">Metabolite nodes (one per compartment)</div>
+      <div class="pg-tile-num dash-skeleton" data-draw="count-metabolite" data-source="node_counts" data-field="count" data-where="type=metabolite">—</div>
+    </div>
+    <div class="pg-card" id="tile-reactions" data-embeddable="">
+      <div class="pg-muted">Reaction nodes</div>
+      <div class="pg-tile-num dash-skeleton" data-draw="count-reaction" data-source="node_counts" data-field="count" data-where="type=reaction">—</div>
+    </div>
+    <div class="pg-card" id="tile-genes" data-embeddable="">
+      <div class="pg-muted">Gene nodes</div>
+      <div class="pg-tile-num dash-skeleton" data-draw="count-gene" data-source="node_counts" data-field="count" data-where="type=gene">—</div>
+    </div>
+    <div class="pg-card" id="tile-proteins" data-embeddable="">
+      <div class="pg-muted">Protein nodes</div>
+      <div class="pg-tile-num dash-skeleton" data-draw="count-protein" data-source="node_counts" data-field="count" data-where="type=protein">—</div>
+    </div>
+    <div class="pg-card" id="tile-complexes" data-embeddable="">
+      <div class="pg-muted">Reactome complexes and sets</div>
+      <div class="pg-tile-num dash-skeleton" data-draw="count-complex" data-source="node_counts" data-field="count" data-where="type=Reactome complex or set">—</div>
+    </div>
+  </section>
+
+  <section class="pg-two">
+    <div class="pg-card" id="card-relations" data-embeddable="">
+      <h2>Edges by relation</h2>
+      <p class="pg-muted" style="margin-top:0">Click a row, or Tab to it and press Enter, for its edges by evidence source and by the node types they join.</p>
+      <div class="pg-chart dash-skeleton" data-draw="relation-chart" data-source="relation_counts"></div>
+    </div>
+    <div class="pg-card" id="card-compartments" data-embeddable="">
+      <h2>Metabolite nodes by compartment</h2>
+      <p class="pg-muted" style="margin-top:0">Click a row, or Tab to it and press Enter, for its metabolites by class.</p>
+      <div class="pg-chart dash-skeleton" data-draw="compartment-chart" data-source="compartment_counts"></div>
+    </div>
+  </section>
+
+  <section class="pg-card" id="pg-explorer" data-embeddable="">
+    <h2>Neighbourhood explorer</h2>
+    <details class="pg-muted pg-howto" id="pg-howto" style="margin:0 0 8px">
+    <summary style="cursor:pointer">How to use the explorer</summary>
+    <div class="pg-howto-body">
+    <p><b>Picking.</b> Search for a drug, a symptom, a node, a Human-GEM subsystem, a PubMed number or a symptom's HPO id, or pick a subsystem or a node group such as the neurotransmitters from the list beside the box. A node is also found by its other names, such as a UniProt accession or an older gene symbol. A drug draws the nodes it acts on and a symptom the nodes its evidence records name, each with its records above the drawing. Click any node in the drawing to centre on it, or an edge to see its source and where to look it up.</p>
+    <p><b>Neighbourhood.</b> "Hops" (0 to 3) sets how far out from the picked node the drawing reaches, 0 drawing the picked nodes and the edges among them and nothing else, and "Edges followed" whether it follows edges both ways, only outward (from A to B in "A activates B") or only inward. At the node limit the nearest nodes are kept, and within a hop the best-connected; the line under the drawing then says how much of each hop is drawn. "Colour nodes by" "Hops from the picked node" shades each node by its distance.</p>
+    <p><b>Reading a crowded drawing.</b> Point at a node to fade everything not joined to it. "Find in the drawing" brings forward the drawn nodes that match a search. A picked paper, or a source drawn from the sources card, keeps its own edges clear in the same way, with the rest faded. "Edge types shown" is the key to the line colours, with an "only" button to keep one type.</p>
+    <p><b>Routes between two nodes.</b> "Shortest paths from the picked node to" draws only the nodes on shortest routes to a second node. The routes are written out under it, and "Show" brings one forward in the drawing.</p>
+    <p><b>Moving around.</b> Drag to pan, scroll or pinch to zoom. Shift and drag, or press "Select an area" and drag, to draw a box: the drawn node that ranks first inside it is picked, and the note under the drawing names the next five with a button each. "Rank the box by" sets the measure: degree in the whole graph, edges within the drawing, symptoms with evidence, or study drugs acting on it. The note also has a button that draws every node in the box, with their neighbours, in place of the picked node; Back returns to the drawing before. With "Clicking a node in the drawing" set to show details, a click shows the node under the drawing and leaves the drawing as it is, with buttons to recentre on it or to find the shortest paths to it. Back and Forward step through the views drawn here: each change of node, filter, colouring, grouping, opened group or legend pick is one step.</p>
+    <p><b>Overview.</b> "Group alike nodes" draws as one node every set of nodes of one class that have the same kinds of edges to the same groups of neighbours (colour refinement on the drawn nodes). Click a group to show its members.</p>
+    <p><b>Shape legend.</b> Click a kind in the shape legend below the drawing to pick out the nodes of that kind; click it again to let go.</p>
+    <p><b>Compartments.</b></p>
+    <ul>
+      <li>With "Outline compartments" ticked, each compartment's metabolites, and the reactions that lie wholly inside it, are drawn together inside an outline shaded in that compartment's colour (the key is under the drawing).</li>
+      <li>Each gene is drawn where its DNA is: in the nucleus, or in the mitochondrion for the 14 genes of the mitochondrial genome. The graph itself gives genes no compartment, so this placement is the drawing's only.</li>
+      <li>Proteins, and any other node the graph gives no compartment, float free outside the outlines, held only by their edges, and wear a dotted ring. Reactions that span compartments (transport) sit between them.</li>
+      <li>"Cell layout" places the compartments roughly as in a cell: a circle for the plasma membrane round the cytosol, the organelles inside it and extracellular nodes in a ring outside. The places are a schematic, not data.</li>
+      <li>"Separate compartments" gives each compartment a box of its own, side by side, with nodes in no compartment floating free between the boxes, so edges between compartments run between the boxes. Tick both to keep the membrane circle, with extracellular nodes outside it and each compartment inside it in a box of its own.</li>
+      <li>In the compartment layouts each transport reaction is held on the boundary between its compartments: on the membrane circle when one side is extracellular, in the gap where two compartment boxes face each other, and halfway between cytosol and an organelle in "Cell layout" alone. Reactions joining three or more compartments sit at the mean of their places.</li>
+      <li>A metabolite drawn in more than one compartment has the compartment's letter after its name.</li>
+    </ul>
+    <p><b>Compartment buttons.</b> The buttons above the drawing, each with its compartment's node count, pick which compartments are drawn. Click several to draw their union (their nodes and the edges within and across them), click one again to drop it, and "All" brings everything back. The left and right arrow keys step through the compartments one at a time. Genes count under the nucleus or the mitochondrion, where they are drawn. Nodes in no single compartment have two buttons: "No compartment", for proteins and any other node the graph gives no compartment, and "Transport across compartments", the reactions whose metabolites sit in two compartments.</p>
+    <p><b>From the keyboard.</b> The left and right arrow keys move the drawing from one compartment to the next, as the compartment buttons do, with nothing to click on first. Escape closes whatever is open over the page: the note about an edge, a chart's breakdown and an area selection that has been started. On a chart, Tab reaches each row and Enter or Space opens that row's breakdown, so no bar has to be clicked. Holding Shift while dragging over the drawing selects an area; "Select an area" does the same for a touch screen.</p>
+    <p><b>Labels and saving.</b> "Label filters and SVG download", under the checkboxes, chooses which drawn nodes carry a label, apart from which nodes are drawn, and saves the whole drawing with those labels as an SVG file.</p>
+    <p><b>What the page cannot tell you.</b> For an OmniPath or CollecTRI edge the file keeps the aggregating resource's name and not the databases or papers behind that pair, so the edge note links a query for the pair rather than its own sources. An evidence record carries no source of its own, so a record cannot be traced back from here. A drug is found by its generic name, and a brand name finds nothing. The learned parameters read "not trained yet", because no trained run has saved its values. Nothing drawn here is a claim that a path carries an effect: the drawing shows the edges in the file.</p>
+    </div>
+    </details>
+    <div class="pg-controls">
+      <label class="pg-field">Find a drug, symptom, gene, metabolite, subsystem, PubMed number or anything else
+        <input class="pg-input pg-wide" id="pg-search" type="search" placeholder="haloperidol, anhedonia, HTR2A, 33199904" autocomplete="off">
+      </label>
+      <p class="pg-muted pg-examples" style="margin:4px 0 0" data-draw="examples" data-source="nodes evidence drug_targets"></p>
+      <label class="pg-field">Or choose a symptom, study drug, subsystem or node group
+        <select class="dash-select" id="pg-subsystem" data-draw="subsystem-select" data-source="nodes node_classes evidence drug_targets" aria-label="Symptom, study drug, subsystem or node group"></select>
+      </label>
+      <label class="pg-field">Hops
+        <select class="dash-select" id="pg-hops" aria-label="Hops" aria-describedby="pg-hops-off">
+          <option value="0">0, the picked nodes alone</option>
+          <option value="1" selected="">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+        <span class="pg-field-note" id="pg-hops-off" hidden="">Not used with "All nodes": every node is already picked.</span>
+      </label>
+      <label class="pg-field">Edges followed
+        <select class="dash-select" id="pg-hop-dir" aria-label="Edges followed" aria-describedby="pg-hop-dir-help pg-hops-off">
+          <option value="both" selected="">Both ways</option>
+          <option value="out">Outward only</option>
+          <option value="in">Inward only</option>
+        </select>
+        <span class="pg-field-note pg-muted" id="pg-hop-dir-help">Outward goes from A to B in "A activates B", following each edge as it is written. Whether that is downstream depends on the edge type: "Which way each edge type is written", under the edge types, counts it.</span>
+      </label>
+      <label class="pg-field">Colour nodes by
+        <select class="dash-select" id="pg-color-by" aria-label="Colour nodes by">
+          <option value="type" selected="">Node type</option>
+          <option value="tpm">Gene brain expression (TPM)</option>
+          <option value="degree">Degree</option>
+          <option value="evidence">Symptoms with evidence</option>
+          <option value="drugs">Study drugs acting on it</option>
+          <option value="hop">Hops from the picked node</option>
+        </select>
+      </label>
+      <label class="pg-field">Group alike nodes
+        <select class="dash-select" id="pg-group-by" aria-label="Group alike nodes">
+          <option value="none" selected="">Off</option>
+          <option value="1">1 refinement step</option>
+          <option value="2">2 refinement steps</option>
+          <option value="stable">Until no group splits</option>
+        </select>
+      </label>
+      <label class="pg-field">Most nodes drawn (a group counts as one)
+        <input class="pg-input pg-num" id="pg-max" type="number" min="10" step="10" value="1000">
+      </label>
+    </div>
+    <div class="pg-try" data-draw="try-these" data-source="nodes edges evidence drug_targets edge_codes"></div>
+    <div class="pg-status" data-draw="match-count" aria-live="polite"></div>
+    <ul class="pg-matches" data-draw="matches"></ul>
+    <div class="pg-path" id="pg-path" hidden="">
+      <div class="pg-controls">
+        <label class="pg-field">Shortest paths from the picked node to
+          <input class="pg-input pg-wide" id="pg-path-search" type="search" placeholder="another node: dopamine, DRD2, SLC6A4" autocomplete="off" aria-describedby="pg-path-help">
+        </label>
+        <label class="pg-path-dir"><input type="checkbox" id="pg-path-directed" aria-describedby="pg-path-dir-help">Follow edge direction</label>
+        <button type="button" id="pg-path-clear" disabled="">Clear path</button>
+      </div>
+      <p class="pg-muted" id="pg-path-help">Pick an end node here and the drawing shows the shortest routes between it and the picked node, in place of the picked node's neighbourhood. A route counts edges and keeps to the filters below: it skips switched-off edge types, hidden currency metabolites and, with "Brain-expressed genes only", genes not expressed in brain. Clicking a node in the drawing makes it the new start.</p>
+      <p class="pg-muted" id="pg-path-dir-help">"Follow edge direction" takes each edge only from the node it is written from to the node it is written to; "Which way each edge type is written", under the edge types, says what that means for each type.</p>
+      <ul class="pg-matches" data-draw="path-matches" aria-label="Nodes matching the path search"></ul>
+      <div class="pg-status pg-path-status" data-draw="path-status" data-source="nodes edges" aria-live="polite"></div>
+    </div>
+    <details class="pg-rels-panel" id="pg-rels-panel" style="margin:6px 0" open="">
+      <summary style="cursor:pointer">Edge types shown, with their colours and their number of edges in the graph</summary>
+      <div class="pg-rels dash-skeleton" id="pg-rels" data-draw="relation-filters" data-source="nodes edges edge_codes" aria-label="Relations shown"></div>
+    </details>
+    <details class="pg-rels-panel" id="pg-rel-ends-panel" style="margin:6px 0">
+      <summary style="cursor:pointer">Which way each edge type is written</summary>
+      <p class="pg-muted">For every edge type, the node types its edges run from and to, counted from the edge file. "Outward only", "Inward only" and "Follow edge direction" follow edges this way round.</p>
+      <div class="pg-rel-ends" data-draw="relation-ends" data-source="nodes edges edge_codes" aria-live="polite"></div>
+    </details>
+    <div class="pg-toggles">
+      <label><input type="checkbox" id="pg-hide-currency" checked="">Hide currency metabolites (water, ATP, protons and the like)</label>
+      <label><input type="checkbox" id="pg-brain-only">Brain-expressed genes only</label>
+      <label><input type="checkbox" id="pg-labels" checked="">Show labels</label>
+      <label><input type="checkbox" id="pg-outline-comps" checked="">Outline compartments</label>
+      <label><input type="checkbox" id="pg-cell-view">Cell layout</label>
+      <label><input type="checkbox" id="pg-split-view">Separate compartments</label>
+      <label><input type="checkbox" id="pg-unlimited">No limit on nodes drawn</label>
+    </div>
+    <details class="pg-label-panel" id="pg-label-panel">
+      <summary>Label filters and SVG download</summary>
+      <p>Which drawn nodes carry a label, apart from which nodes are drawn: a node these filters leave out is still drawn, without its label. They work like the node filters above. "Default labels" are every node when 60 or fewer are drawn, and otherwise the picked node, groups and direct neighbours of degree above 20. With no kind and no compartment picked below, every kind and compartment passes; pick several to label their union. The picked node always keeps its label, and "Show labels" turns every label off.</p>
+      <div class="pg-controls">
+        <label class="pg-field">Start from
+          <select class="dash-select" id="pg-label-which" aria-label="Which nodes to start from">
+            <option value="auto" selected="">Default labels</option>
+            <option value="all">Every drawn node</option>
+          </select>
+        </label>
+        <label class="pg-field">Hops from the picked node or subsystem
+          <select class="dash-select" id="pg-label-hops" aria-label="Hops from the picked node or subsystem">
+            <option value="any" selected="">Any</option>
+            <option value="0">Picked only</option>
+            <option value="1">Up to 1</option>
+            <option value="2">Up to 2</option>
+            <option value="3">Up to 3</option>
+          </select>
+        </label>
+        <label class="pg-field">Most labels (blank: no limit)
+          <input class="pg-input pg-num" id="pg-label-max" type="number" min="1" step="10" placeholder="none">
+        </label>
+      </div>
+      <div class="pg-toggles">
+        <label><input type="checkbox" id="pg-label-currency">No labels on currency metabolites</label>
+        <label><input type="checkbox" id="pg-label-brain">Labels on brain-expressed genes only</label>
+        <label><input type="checkbox" id="pg-label-overlap">Let labels overlap (none hidden for crowding)</label>
+        <label><input type="checkbox" id="pg-export-caption" checked="">Caption the saved file with what the drawing shows (its title keeps that line either way, for a reader using a screen reader)</label>
+      </div>
+      <div class="pg-label-group">Node kinds to label
+        <div class="pg-comp-picker pg-label-kinds" data-draw="label-kinds" role="group" aria-label="Node kinds to label"></div>
+      </div>
+      <div class="pg-label-group">Compartments to label
+        <div class="pg-comp-picker" data-draw="label-comps" role="group" aria-label="Compartments to label"></div>
+      </div>
+      <div class="pg-history">
+        <button type="button" id="pg-label-clear">Reset label filters</button>
+        <button type="button" id="pg-export-svg" title="The whole drawing as laid out now, with these labels, the compartment outlines and any legend fading">Download the drawing as SVG</button>
+        <span data-draw="export-note" aria-live="polite"></span>
+      </div>
+    </details>
+    <div class="pg-history" role="group" aria-label="View history">
+      <button type="button" id="pg-back" disabled="" title="The view before this one">← Back</button>
+      <button type="button" id="pg-forward" disabled="" title="The view you went back from">Forward →</button>
+      <span id="pg-history-where" aria-live="polite" hidden="">View <span data-draw="history-at">—</span> of <span data-draw="history-count">—</span></span>
+      <button type="button" id="pg-save-default" title="Open the page with these settings from now on, in this browser (not the picked node)">Save as default view</button>
+      <button type="button" id="pg-reset-default" disabled="" title="Go back to the page's built-in settings next time">Clear saved default</button>
+      <span id="pg-default-note" data-draw="default-note" aria-live="polite"></span>
+    </div>
+    <div class="pg-comp-picker" data-draw="comp-picker" role="group" aria-label="Show one compartment"></div>
+    <div class="pg-controls pg-find">
+      <label class="pg-field">Find in the drawing
+        <input class="pg-input" id="pg-find-drawn" type="search" placeholder="a name or id among the drawn nodes" autocomplete="off" aria-describedby="pg-find-count">
+      </label>
+      <span class="pg-muted" id="pg-find-count" data-draw="find-count" aria-live="polite"></span>
+    </div>
+    <div class="pg-controls pg-box-controls" id="pg-box-controls" hidden="">
+      <button type="button" id="pg-box-arm" aria-pressed="false" aria-describedby="pg-box-help">Select an area</button>
+      <span class="pg-muted" id="pg-box-help">Or hold Shift and drag over the drawing: the drawn node that ranks first inside the box is picked. Esc cancels.</span>
+      <label class="pg-field" id="pg-box-rank-label" hidden="">Rank the box by
+        <select class="dash-select" id="pg-box-rank" aria-label="Rank the nodes in the box by" hidden="">
+          <option value="degree" selected="">Degree in the whole graph</option>
+          <option value="drawn">Edges within the drawing</option>
+          <option value="evidence">Symptoms with evidence</option>
+          <option value="drugs">Study drugs acting on it</option>
+        </select>
+      </label>
+      <label class="pg-field">Clicking a node in the drawing
+        <select class="dash-select" id="pg-click-does" aria-label="Clicking a node in the drawing">
+          <option value="recentre" selected="">Recentres the drawing on it</option>
+          <option value="details">Shows its details, drawing stays</option>
+        </select>
+      </label>
+    </div>
+    <div class="pg-entity" id="card-entity" tabindex="-1" aria-labelledby="pg-entity-title" hidden="">
+      <h2 id="pg-entity-title" data-draw="entity-title">—</h2>
+      <div class="pg-comp-picker" data-draw="entity-parts" role="group" aria-label="Which of the symptom's records are drawn"></div>
+      <div data-draw="entity-body" data-source="evidence drug_targets nodes">—</div>
+    </div>
+    <div class="pg-entity" id="card-paper" tabindex="-1" aria-labelledby="pg-paper-title" hidden="">
+      <h2 id="pg-paper-title" data-draw="paper-title">—</h2>
+      <div data-draw="paper-body" data-source="nodes edges edge_codes">—</div>
+    </div>
+    <div class="pg-graph-frame" id="pg-graph-frame" tabindex="-1">
+      <div class="pg-graph dash-skeleton" data-draw="graph" data-source="nodes edges evidence drug_targets node_classes edge_codes" id="pg-graph-box"></div>
+      <div class="pg-box" id="pg-box" hidden="" aria-hidden="true"></div>
+    </div>
+    <div class="pg-status pg-inspect-note" data-draw="edge-note" data-source="nodes edges edge_codes" aria-live="polite"></div>
+    <div class="pg-status pg-inspect-note" data-draw="inspect-note" data-source="nodes edges" aria-live="polite"></div>
+    <div class="pg-status pg-box-note" data-draw="box-note" aria-live="polite"></div>
+    <div class="pg-legend">
+      <span class="pg-shape-legend" data-draw="shape-legend" data-source="nodes node_classes"></span>
+      <span>Outlined node: the one you picked</span>
+      <span><i class="pg-free-key"></i>Dotted ring (with outlines): no compartment in the graph, drawn free</span>
+      <span class="pg-comp-legend" data-draw="comp-legend"></span>
+      <span data-draw="color-scale"></span>
+    </div>
+    <p class="pg-muted pg-graph-hint">Point at a node or an edge to see what it is. Click a node to centre the drawing on it, or an edge for its source and where to look that source up.</p>
+    <div class="pg-status" data-draw="graph-status" aria-live="polite"></div>
+    <details class="pg-timing">
+      <summary>How long the drawing took to load</summary>
+      <p data-draw="loading-times"></p>
+    </details>
+  </section>
+
+  <section class="pg-two">
+    <div class="pg-card pg-detail" id="card-selected" data-embeddable="">
+      <h2>Selected node</h2>
+      <div data-draw="detail" data-source="nodes edges node_classes edge_codes population_splits evidence" class="dash-skeleton">—</div>
+      <p class="pg-muted" id="pg-no-node" hidden="">Pick a single node, in the search or by clicking it in the drawing, and cards about it open below: its neighbours with the source of each edge, symptom evidence, brain cell-class expression, sourced constants, model inputs and study drugs.</p>
+      <nav class="pg-jump" id="pg-node-jump" aria-label="More on the picked node further down the page">
+        <p class="pg-muted">Further down the page, for the same node:</p>
+        <ul>
+          <li><a href="#card-node-cells">Brain cell-class expression</a></li>
+          <li><a href="#card-node-evidence">Symptom evidence</a></li>
+          <li><a href="#card-node-constants">Sourced constants</a></li>
+          <li><a href="#card-node-features">Model input features</a></li>
+          <li><a href="#card-node-descriptors">Descriptor values</a></li>
+          <li><a href="#card-node-drugs">Study drugs</a></li>
+          <li><a href="#card-node-chains">Validation chains</a></li>
+          <li><a href="#card-node-signs">Corrected edge signs</a></li>
+          <li><a href="#card-learned">Learned parameters</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pg-card" id="card-neighbours" data-embeddable="">
+      <h2>Direct neighbours shown</h2>
+      <p class="pg-muted" style="margin-top:0">The picked node's edges to nodes drawn in the explorer above, one row per edge (→ from the picked node, ← into it). Click a name to pick that node, a source to see what stands behind that edge or a heading to sort.</p>
+      <label class="pg-field pg-row-filter">Filter by name, type, relation or source
+        <input class="pg-input pg-wide" id="pg-neighbour-filter" type="search" placeholder="inhibits, G protein, CollecTRI" autocomplete="off">
+      </label>
+      <div class="pg-tablewrap">
+        <table class="pg-table" data-source="nodes" data-row-key="id">
+          <thead><tr><th data-sort="name" aria-sort="none"><button type="button" class="pg-sort">Name<span class="pg-sort-mark"></span></button></th><th data-sort="type" aria-sort="none"><button type="button" class="pg-sort">Type<span class="pg-sort-mark"></span></button></th><th data-sort="rel" aria-sort="none"><button type="button" class="pg-sort">Relation<span class="pg-sort-mark"></span></button></th><th data-sort="source" aria-sort="none"><button type="button" class="pg-sort">Source<span class="pg-sort-mark"></span></button></th><th data-sort="degree" aria-sort="descending"><button type="button" class="pg-sort">Degree<span class="pg-sort-mark"></span></button></th></tr></thead>
+          <tbody data-draw="neighbour-rows"></tbody>
+        </table>
+      </div>
+      <p data-draw="neighbour-save" data-source="nodes edges"></p>
+    </div>
+  </section>
+
+  <section class="pg-card" id="card-node-cells" data-embeddable="">
+    <h2>Brain cell-class expression of the picked node</h2>
+    <p class="pg-muted" style="margin-top:0">Raw single-nucleus expression (nCPM) from the Human Protein Atlas 26.0, in the 17 brain cell classes of the model's brain-expression descriptors. Each class takes the largest nCPM over the HPA cell types it pools; point at a bar to see them. A gene shows its own values, a protein those of the gene that encodes it, and a reaction its genes' values through the gene rule (the smallest over genes joined by and, the largest over alternatives joined by or). The Purkinje value adds the 31 other nuclei of atlas cluster 314, put on HPA's scale, so it is not a value HPA publishes.</p>
+    <div class="pg-chart" data-draw="node-cells" data-source="cell_classes cell_class_key"></div>
+  </section>
+
+  <section class="pg-card" id="card-node-evidence" data-embeddable="">
+    <h2>Symptom evidence on the picked node</h2>
+    <div data-draw="node-evidence" data-source="evidence drug_targets" class="dash-skeleton">—</div>
+  </section>
+
+  <section class="pg-card" id="card-node-constants" data-embeddable="">
+    <h2>Sourced constants on the picked node</h2>
+    <p class="pg-muted" style="margin-top:0">The physical constants the code attaches to this node, read from <code>graph/membrane_potential.py</code> and <code>graph/compartment_resting_ph.py</code> on main at commit 36b58156: resting pH for every metabolite and reaction by compartment, resting concentrations and conductances for the Na+, K+, Cl- and Ca2+ pools in cytosol and extracellular space, and permeability ratios for mixed-cation pore genes. Derived values are computed by the repository's own functions. Only mixed-cation pore genes and proteins carry permeability ratios here; single-ion pores are not matched.</p>
+    <div data-draw="node-constants" data-source="constants" class="dash-skeleton">—</div>
+  </section>
+
+  <section class="pg-two">
+    <div class="pg-card" id="card-node-features" data-embeddable="">
+      <h2>Model input features of the picked node</h2>
+      <p class="pg-muted" style="margin-top:0">The structural features <code>structural_node_features</code> builds, worked out here from the attached node file: one column per node type and per compartment in this graph, then degree and the flags. Unstandardised.</p>
+      <div data-draw="node-features" data-source="nodes"></div>
+    </div>
+    <div class="pg-card" id="card-descriptor-blocks" data-embeddable="">
+      <h2>Descriptor blocks the registered model adds</h2>
+      <p class="pg-muted" style="margin-top:0">From <code>docs/generated/node_descriptor_columns.md</code> (version 4, 138 columns). The table itself lives in <code>data/processed</code>, which is not committed, and was built on the split graph, so its standardised values are not shown here. The raw values for the picked node are in the next card. This list is the version 4 document's: the v5 descriptor table has 17 brain cell classes in place of the 11 classes and the dopaminergic class (see the cell-class card above).</p>
+      <div class="pg-tablewrap">
+      <table class="pg-table">
+        <thead><tr><th>Block</th><th>Columns</th><th>Node types</th><th>What it holds</th></tr></thead>
+        <tbody>
+          <tr><td><code>gene_brain</code></td><td class="pg-n">27</td><td>gene</td><td>GTEx brain and other-tissue maxima, 13 HPA brain regions, 11 HPA brain cell classes and a dopaminergic class</td></tr>
+          <tr><td><code>reaction_brain</code></td><td class="pg-n">27</td><td>reaction</td><td>the same columns read through the gene rule (minimum over and, maximum over or)</td></tr>
+          <tr><td><code>reaction_ec</code></td><td class="pg-n">8</td><td>reaction</td><td>EC classes 1 to 7 and whether any EC number is annotated</td></tr>
+          <tr><td><code>metabolite</code></td><td class="pg-n">10</td><td>metabolite</td><td>molecular weight, logP, net charge, polar surface area, hydrogen-bond donors and acceptors, rotatable bonds, rings, structure flags</td></tr>
+          <tr><td><code>protein</code></td><td class="pg-n">66</td><td>protein, protein entity</td><td>64 reduced-rank components of ESM-2 embeddings (regressed onto EC, GO, UniProt location and Pfam annotations), a has-embedding flag and a complex-descriptor flag</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <div class="pg-card" id="card-node-descriptors" data-embeddable="">
+      <h2>Descriptor values on the picked node</h2>
+      <p class="pg-muted" style="margin-top:0">For the v5 graph. Metabolite properties are worked out with RDKit from the Human-GEM v2.1.1 structures, and gene and reaction expression comes from GTEx v10; these are raw, in their units, and the model takes their logs and standardises them. The rows named after <code>bx_</code> columns (genes and reactions) and <code>px_</code> columns (proteins and Reactome complexes or sets) are the model's own standardised values, to 3 significant figures.</p>
+      <div data-draw="node-descriptors" data-source="nodes descriptors" class="dash-skeleton">—</div>
+    </div>
+  </section>
+
+  <section class="pg-card" id="card-node-drugs">
+    <h2>Study drugs on the picked node</h2>
+    <p class="pg-muted">Below the study drugs: curated drug targets, binding sites and drug-clearing enzymes from the repository's curated tables (commit a09cfe2f). For a drug node, its own rows.</p>
+    <div data-draw="node-study-drugs" data-source="drug_targets evidence"></div>
+    <div data-draw="node-drugs"></div>
+  </section>
+
+  <section class="pg-card" id="card-node-chains">
+    <h2>Validation chains through the picked node</h2>
+    <p class="pg-muted">Drug or gene, target and symptom chains from configs/physiology_validation_set.csv, with tier and quoted source. Pick "Validation chain targets" in the subsystem list to see every target in the graph.</p>
+    <div data-draw="node-chains"></div>
+    <details><summary>All 60 chains</summary><div data-draw="all-chains"></div></details>
+  </section>
+
+  <section class="pg-card" id="card-node-signs">
+    <h2>Corrected edge signs at the picked node</h2>
+    <p class="pg-muted">Edges whose sourced sign the repository overrides (configs/curated_edge_sign_overrides.csv), with the reason.</p>
+    <div data-draw="node-signs"></div>
+    <details><summary>All 33 corrected edges</summary><div data-draw="all-signs"></div></details>
+  </section>
+
+  <section class="pg-card" id="card-drugs">
+    <h2>Study drugs</h2>
+    <p class="pg-muted">Every medication the drug-target file names, with the graph nodes it acts on and the symptom records held under it. Press one to open it. Sorted by records, most first; click a heading to sort by it.</p>
+    <div data-draw="drug-list" data-source="drug_targets evidence nodes"></div>
+  </section>
+
+  <section class="pg-card" id="card-symptoms">
+    <h2>Symptoms</h2>
+    <p class="pg-muted">The 24 target symptoms and how each maps to HPO, MedDRA, questionnaire items and RDoC domains (docs/symptom_crosswalk.csv), with the number of validation chains for each.</p>
+    <div data-draw="symptom-view"></div>
+  </section>
+
+  <section class="pg-card" id="card-learned">
+    <h2>Learned parameters of the tested model</h2>
+    <p class="pg-muted">Every parameter that training fits in the registered model (noisy-OR modules over the linear-response encoder). No trained run has saved its values yet, so each one reads not trained yet.</p>
+    <h3>Which touch the picked node</h3>
+    <div data-draw="learned-node" data-source="nodes edges edge_codes"></div>
+    <h3>All learned parameters</h3>
+    <div data-draw="learned-global"></div>
+  </section>
+
+  <section class="pg-card" id="card-all-constants" data-embeddable="">
+    <h2>All sourced constants</h2>
+    <p class="pg-muted" style="margin-top:0">Every constant above in one list, with the nodes or compartments it applies to. Kind says whether a value was read from a source, derived from sourced values by the code, reasoned in the code or assumed.</p>
+    <div data-draw="all-constants" data-source="constants nodes" class="dash-skeleton">—</div>
+  </section>
+
+  <section id="pg-parameters">
+    <h2>Parameters</h2>
+    <p class="pg-muted" style="margin-top:0">The values the release and the registered configuration attach to nodes and edges. Charts that depend on the picked node mark it. Click a row of Symptom evidence records (by evidence class and grade, relation and perturbation type) or of Reaction properties (by reaction class and subsystem) for a further breakdown; in it, click a line to list the records or reactions behind it.</p>
+    <div class="pg-two">
+      <div class="pg-card" id="card-edge-priors" data-embeddable="">
+        <h2>Edge prior tiers</h2>
+        <p class="pg-muted" style="margin-top:0">Prior probability <i>p</i> and unit strength <i>w</i> for each evidence tier, from <code>configs/edge_prior_tiers.csv</code>. The edge file does not say which tier each signalling edge falls in.</p>
+        <div class="pg-chart dash-skeleton" data-draw="edge-priors" data-source="edge_priors"></div>
+      </div>
+      <div class="pg-card" id="card-brain-tpm" data-embeddable="">
+        <h2>Gene brain expression</h2>
+        <p class="pg-muted" style="margin-top:0">Genes by largest GTEx median TPM over brain tissues. Every gene at 1 TPM or more is marked brain-expressed, and 1,264 more are marked without reaching it, on HPA brain region or cell-class evidence instead.</p>
+        <div class="pg-chart dash-skeleton" data-draw="tpm-hist" data-source="brain_tpm_bins"></div>
+      </div>
+      <div class="pg-card" id="card-degree" data-embeddable="">
+        <h2>Degree <i>k</i> by node type</h2>
+        <p class="pg-muted" style="margin-top:0">Number of nodes <i>N</i>(<i>k</i>) in each logarithmic bin of degree <i>k</i>, both axes on log scales.</p>
+        <div class="pg-chart dash-skeleton" data-draw="degree-hist" data-source="degree_bins"></div>
+      </div>
+      <div class="pg-card" id="card-evidence" data-embeddable="">
+        <h2>Symptom evidence records</h2>
+        <p class="pg-muted" style="margin-top:0">Distinct records in <code>evidence_full_v5</code> per symptom: gene knockouts (monogenic) and drugs (pharmacological), shaded by grade A, B and C. Click a row, or Tab to it and press Enter, for its records by class and grade, by relation and by perturbation type.</p>
+        <div class="pg-chart dash-skeleton" data-draw="evidence-chart" data-source="evidence_by_symptom"></div>
+        <div data-draw="evidence-glossary" data-source="evidence"></div>
+      </div>
+      <div class="pg-card" id="card-reaction-flags" data-embeddable="">
+        <h2>Reaction properties</h2>
+        <p class="pg-muted" style="margin-top:0">"No catalyst edge": the reaction has no catalysed-by edge. In the v5 graph a catalysis edge comes from a protein or a Reactome complex or set, not from a gene, for 23,897 of its 23,919 catalysis edges; the other 22 start at a gene, LRTOMT or USP41. Click a row, or Tab to it and press Enter, for its reactions by class and by subsystem.</p>
+        <div class="pg-chart dash-skeleton" data-draw="reaction-flags" data-source="reaction_flags"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-card" id="card-sources" data-embeddable="">
+    <h2>Edge sources</h2>
+    <p class="pg-muted" style="margin-top:0">Every source the edge file names, with the number of edges that carry it and the papers its own text names. A paper opens the edges that rest on it, and a source of up to 4,000 edges can be drawn whole, with its own edges marked; where its nodes outnumber the limit on nodes drawn, the drawing keeps the best-connected of them and says so. The two aggregating resources, OmniPath and CollecTRI, stand for the databases behind each pair, which the edge file does not keep. <a href="#pg-licence">Data licence and sources</a>, at the foot of the page, lists each resource and its terms.</p>
+    <div data-draw="edge-sources" data-source="edges edge_codes nodes">—</div>
+  </section>
+
+  <details class="pg-muted">
+    <summary>What the graph holds</summary>
+    <p>Metabolites, reactions and the genes that catalyse them come from Human-GEM; each metabolite is one node per compartment (c cytosol, e extracellular, m mitochondrion, r endoplasmic reticulum, x peroxisome, l lysosome, g Golgi, n nucleus, i inner mitochondrial, and v, which this build does not name; 50 nodes sit in v alone and 27 more span v and another). Signalling edges (activates, inhibits, binds) come from OmniPath, 117,816 of 120,092, and the other 2,276 from 60 sources, mostly BRENDA, with 167 Reactome regulators and 36 curated presynaptic receptors; transcription edges come from CollecTRI, after the release dropped transcription factors not expressed in brain. The v5 graph also holds protein nodes, Reactome complexes and sets, and one node for the membrane potential; in it a catalysis edge comes from a protein or a Reactome complex or set, not from a gene, for 23,897 of 23,919; the other 22 start at a gene, LRTOMT or USP41. Degree is the count stored in the graph; it equals the number of edges in the edge file that touch the node. Gene descriptions, gene groups and aliases come from the HGNC complete set of 2 October 2026, the copy the build pins, and are matched by approved or previous symbol; they are for search and reading only and are not part of the graph. A reaction's compartment lists every compartment its metabolites sit in, for 13,190 of the 13,198 reactions that have one; the eight others, seven of them transmitter release, leave out v. Symptom evidence is the v5 evidence table (<code>evidence_full_v5</code>, 9,834 records); each record names the graph nodes its perturbation acts on, which is how a record reaches a node here. The licence and the sources are in the next section.</p>
+  </details>
+
+  <div class="pg-pop" id="pg-breakdown" role="dialog" aria-labelledby="pg-breakdown-title" hidden="">
+    <button type="button" class="pg-pop-close" id="pg-breakdown-close">Close</button>
+    <h2 id="pg-breakdown-title" data-draw="breakdown-title">—</h2>
+    <p class="pg-muted pg-break-hint">Click a line to see the records, nodes or edges behind it.</p>
+    <p data-draw="breakdown-open"></p>
+    <div data-draw="breakdown" data-source="relation_breakdown compartment_breakdown evidence_breakdown reaction_breakdown evidence drug_targets nodes edges node_classes edge_codes">—</div>
+  </div>
+
+  <section class="pg-card" id="pg-licence">
+    <h2>Data licence and sources</h2>
+    <p>You may use the data on this page for non-commercial purposes only, with credit to this project and to the sources below. The drug-target files are the one exception and have their own licence. Two licences are needed because SIDER and ChEMBL each require share-alike terms that cannot be combined.</p>
+    <ul>
+      <li><b>Drug-target files: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</b> These are <code>drug_targets.csv</code>, which lists the graph nodes each medication acts on, and <code>drug-target-tables.json</code>, which holds the curated drug targets and binding sites. They are derived from ChEMBL (CC BY-SA 3.0), the Guide to PHARMACOLOGY (Open Database License, contents CC BY-SA 4.0) and the labels and papers named in each row.</li>
+      <li><b>Everything else: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>,</b> except the OmniPath edges described at the end of this section, which keep their own terms. This part includes <code>symptom_records.csv</code>, whose medication records are derived in part from SIDER 4.1. SIDER's authors released it under CC BY-NC-SA 3.0 (Kuhn M et al. <i>Mol. Syst. Biol.</i> 2010;6:343. doi:10.1038/msb.2009.98). SIDER's own site shows no licence statement.</li>
+    </ul>
+    <p>The page joins the medication records to the drug targets in your browser to draw them, and it offers no combined file. The terms of each source below still apply to the part that comes from it.</p>
+    <p><b>Human Phenotype Ontology.</b> The gene evidence (monogenic records) is derived from the HPO annotation file <code>genes_to_phenotype.txt</code>, HPO release v2026-09-01 (<a href="https://hpo.jax.org">hpo.jax.org</a>). The symptom names shown here are this project's own symptom constructs, each mapped from HPO terms by the project; they are not HPO terms. The symptom table lists the HPO terms each one was mapped from. No HPO file is shown or altered. Gargano MA et al. The Human Phenotype Ontology in 2024: phenotypes around the world. <i>Nucleic Acids Res.</i> 2024;52. doi:10.1093/nar/gkad1005. Disease identifiers (OMIM numbers and ORPHA codes) are those the HPO annotations give.</p>
+    <p><b>Medication evidence.</b> SIDER 4.1 (CC BY-NC-SA, see above; Kuhn M, Letunic I, Jensen LJ, Bork P. <i>Nucleic Acids Res.</i> 2016;44. doi:10.1093/nar/gkv1075), OnSIDES v3.1.1 (CC BY 4.0; Tanaka Y et al. <i>Med</i> 2025;6(7):100642. doi:10.1016/j.medj.2025.100642) and 44 records the project read from medication labels itself. The graph nodes a medication record reaches are the medication's targets, which come from ChEMBL (CC BY-SA 3.0; Zdrazil B et al. <i>Nucleic Acids Res.</i> 2024;52. doi:10.1093/nar/gkad1004) and the project's curated targets. Some curated targets and binding sites come from the IUPHAR/BPS Guide to PHARMACOLOGY (<a href="https://www.guidetopharmacology.org">guidetopharmacology.org</a>). SIDER and OnSIDES code adverse events in MedDRA. The records show this project's symptom names, not MedDRA terms, and the symptom table lists 95 MedDRA preferred terms as examples of the mapping. The MedDRA® trademark is registered by ICH. Where Orphadata (CC BY 4.0) or Gene2Phenotype (CC BY 4.0) gives a disease's mechanism (loss or gain of function), the sign of the gene record's effect follows it. Six gene records also count a report from the Open Targets target safety curation (Apache License 2.0).</p>
+    <p><b>Graph and node data.</b></p>
+    <ul>
+      <li>Human-GEM v2.1.1 (CC BY 4.0): metabolites, reactions and gene rules. Robinson JL et al. <i>Sci. Signal.</i> 2020;13(624). doi:10.1126/scisignal.aaz1482</li>
+      <li>Reactome release 98 (CC0): complexes, sets and the neuronal reactions. Milacic M et al. <i>Nucleic Acids Res.</i> 2024;52(D1):D672–D678. doi:10.1093/nar/gkad1025</li>
+      <li>OmniPath (each resource under its own licence; see below): signalling edges. Türei D et al. <i>Nucleic Acids Res.</i> 2026;54(D1):D652–D660. doi:10.1093/nar/gkaf1126</li>
+      <li>CollecTRI, through OmniPath (CC BY 4.0): transcription edges. Müller-Dott S et al. <i>Nucleic Acids Res.</i> 2023;51(20). doi:10.1093/nar/gkad841</li>
+      <li>BRENDA release 2026.1 (CC BY 4.0): enzyme edges and their reference counts. Hauenstein J et al. <i>Nucleic Acids Res.</i> 2026;54(D1):D527–D534. doi:10.1093/nar/gkaf1113</li>
+      <li>UniProt release 2026_04 (CC BY 4.0): protein accessions and annotations. The UniProt Consortium, <a href="https://www.uniprot.org">uniprot.org</a></li>
+      <li>HGNC complete set of 2 October 2026 (CC0): gene names, groups and aliases. Seal RL et al. <i>Nucleic Acids Res.</i> 2023;51(D1):D1003–D1009. doi:10.1093/nar/gkac888</li>
+      <li>GTEx v10 open-access data: brain and body expression (TPM). We could not open the GTEx Portal's licence page, so its terms are not verified here; check them with the portal before reuse. The GTEx Consortium. <i>Science</i> 2020;369(6509):1318–1330. doi:10.1126/science.aaz1776</li>
+      <li>Human Protein Atlas version 26.0 (CC BY 4.0): brain region, brain cell class and single-cell type expression; data available from <a href="https://v26.proteinatlas.org">v26.proteinatlas.org</a>. The single-nucleus brain data were generated by Siletti K et al. <i>Science</i> 2023;382(6667):eadd7046. doi:10.1126/science.add7046. The Purkinje cell values also include 31 nuclei taken directly from that atlas and put on the Human Protein Atlas scale by this project, so they are not values the Human Protein Atlas publishes.</li>
+      <li>GPCRdb / GproteinDb (CC BY 4.0): which G proteins each receptor couples to; used to filter the OmniPath edges and mark each one primary or secondary, with changes by this project. Pándy-Szekeres G et al. <i>Nucleic Acids Res.</i> 2024;52(D1):D466–D475. doi:10.1093/nar/gkad1089</li>
+      <li>Gene Ontology (CC BY 4.0): manganese transport edges, and the function annotations used to derive the protein descriptor columns. Annotation file of 28 May 2026. Ashburner M et al. <i>Nat. Genet.</i> 2000. doi:10.1038/75556; The Gene Ontology Consortium. doi:10.1093/nar/gkaf1292</li>
+      <li>FDA Table of Pharmacogenetic Associations (public domain): the enzymes that clear each drug.</li>
+    </ul>
+    <p><b>OmniPath resources.</b> OmniPath combines resources that each carry their own licence, and the edge file holds all 118,550 of the graph's OmniPath edges. By OmniPath's resource record (<a href="https://omnipathdb.org/resources">omnipathdb.org/resources</a>, read 14 December 2026), 1,802 of them came only from resources recorded under none of a Creative Commons licence without the no-derivatives term, CC0 or an open-source licence. Those resources are credited here through OmniPath, and this page gives you no rights in their edges beyond what each resource allows. Counted under each resource behind them (an edge can have several):</p>
+    <ul>
+      <li><b>Non-commercial use, read on the resource's own site:</b> ConnectomeDB2025 991 (CC BY-NC 4.0) and ELM 8 ("ELM data can be downloaded &amp; distributed for non-commercial use according to the ELM Software License Agreement"; the agreement itself did not open for us).</li>
+      <li><b>Passing the data on is refused:</b> HPRD 374 and HPRD-phos 255 (free to academic users, commercial users need a licence; its download form asked users to "agree to not distribute the data to a third party") and phosphoELM 6 ("should not be distributed to a third party without prior consent"). Neither site opened for us. Both refusals are read as OmniPath's own source code quotes them.</li>
+      <li><b>Free to academic and non-profit organisations, read on the resource's own site:</b> PhosphoNetworks 4. Commercial users are asked to contact the authors. Whether the data may be passed on is not stated.</li>
+      <li><b>Read second-hand, not verified with the resource:</b> Kirouac2010 25 (CC BY-NC-ND 3.0, on a university repository's copy of the paper), DIP 5 (CC BY-ND 3.0 in OmniPath's record, while data.gov lists the Open Database License; DIP's own site was closed to us), and phosphoELM_KEA 56 (Phospho.ELM pairs as KEA carries them; see both).</li>
+      <li><b>No licence found on the pages we could read, so the terms are unknown:</b> CancerDrugsDB 228 (its paper calls it open access and names no licence; its database page did not open for us), dbPTM 152, HINT 64, KEA 56 and DeathDomain 3.</li>
+      <li><b>Terms unknown because the resource is offline:</b> PDZBase 44.</li>
+    </ul>
+    <p>For every resource in this list except ConnectomeDB2025 and ELM, we have not confirmed that the data may be passed on.</p>
+    <p><b>OmniPath's record is not always the resource's own statement.</b> We looked up 68 resources at their own source on 23 December 2026. By that reading, 888 of the edges here rest only on DEPOD, HPRD or Phospho.ELM, whose terms do not allow the data to be passed on without consent. DEPOD's page says: "Users are not allowed to copy, transmit and distribute derivative works". In all, at least 47,000 edges rest only on resources that refuse it or where we found no permission, among them the Wang lab's human signaling network (25,837 edges on it alone), SPIKE, Cellinker and SignaLink. These edges are shown here under their sources' terms, and this page cannot give you permission to reuse them. Ask the resource itself first. Terms were read from 21 to 23 December 2026.</p>
+  </section>
+</div>
+
+<script src="core.js"></script>
+<script src="ui.js"></script>
+<script src="graph.js"></script>
+<script src="canvas.js"></script>
+<script src="params.js"></script>
+<script src="evidence.js"></script>
+<script src="constants.js"></script>
+<script src="shapes.js"></script>
+<script src="descriptors.js"></script>
+<script src="breakdown.js"></script>
+<script src="cells.js"></script>
+<script src="learned.js"></script>
+<script src="repo-extras.js"></script>
+<script src="all-nodes.js"></script>
+<script src="path.js"></script>
+<script src="hopdir.js"></script>
+<script src="reldir.js"></script>
+<script src="boxpick.js"></script>
+<script src="boxrank.js"></script>
+<script src="boxgroup.js"></script>
+<script src="inspect.js"></script>
+<script src="entities.js"></script>
+<script src="edges.js"></script>
+<script src="find.js"></script>
+<script src="nodecards.js"></script>
+<script src="papers.js"></script>
+<script src="layout-cache.js"></script>
+<script src="defaults.js"></script>
+<script src="labels.js"></script>

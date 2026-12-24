@@ -1,0 +1,28 @@
+const load = require('./harness');
+const ms = (t) => Math.round(t) + ' ms';
+(async () => {
+  const t0 = Date.now();
+  const p = await load({ width: 1200 }), w = p.w;
+  await p.tick(1500);
+  console.log('load and first draw', ms(Date.now() - t0));
+  const time = (what, fn) => { const s = Date.now(); const out = fn(); console.log(what, ms(Date.now() - s)); return out; };
+  time('index build (cached after the first)', () => w.pgIndex());
+  const idx = w.pgIndex();
+  time('neighbourhood, 1 hop from a hub', () => w.pgNeighbourhood(idx, Object.assign({}, w.pgState, { seedMode: 'node', seedId: 'MAM02039c', hops: 1, max: 1000 })));
+  time('neighbourhood, 3 hops from a gene', () => w.pgNeighbourhood(idx, Object.assign({}, w.pgState, { seedMode: 'node', seedId: 'GENE:DRD2', hops: 3, max: 1000 })));
+  time('whole graph at the 1,000 limit', () => w.pgNeighbourhood(idx, Object.assign({}, w.pgState, { seedMode: 'subsystem', subsystem: 'all:nodes', hops: 1, max: 1000 })));
+  const hood = w.pgNeighbourhood(idx, Object.assign({}, w.pgState, { seedMode: 'subsystem', subsystem: 'all:nodes', hops: 1, max: 1000 }));
+  time('grouping 1,000 nodes (colour refinement)', () => w.pgGrouping(idx, Object.assign({}, w.pgState, { seedMode: 'subsystem', subsystem: 'all:nodes', groupBy: 'stable', max: 1000 }), hood));
+  time('paper index', () => (w.pgPaperOf ? w.pgPaperOf('24944211') : null));
+  time('source counts', () => (w.pgSourceEdgeCount ? w.pgSourceEdgeCount('O') : null));
+  time('evidence index', () => w.pgEvidenceIndex());
+  const s = Date.now();
+  w.pgSelectNode('GENE:DRD2');
+  await p.tick(1200);
+  console.log('pick a node and settle', ms(Date.now() - s));
+  const s2 = Date.now();
+  w.pgState.hops = 2; if (w.pgRedraw) w.pgRedraw();
+  await p.tick(2000);
+  console.log('two hops and settle', ms(Date.now() - s2), '| nodes', (w.pgGraphMade.lastNodes || []).length, '| canvas', w.pgGraphMade.usesCanvas);
+  process.exit(0);
+})();
