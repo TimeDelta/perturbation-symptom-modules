@@ -609,9 +609,9 @@
   },
   "9.122": {
    "class": "session",
-   "reason": "conditions (2) and (3) of the 15 December 2026 ruling are done; the owner ruled on 21 December 2026 that the admission covers all three presynaptic source kinds (125 edges in v0.5), and it lands when condition (1) does, the named rows being corrected by a Fable pass started that day; also still open from 8 November: the build, the context reading of the contested sets, how winning claims enter source reliability, and defects (2) to (7)",
+   "reason": "conditions (2) and (3) of the 15 December 2026 ruling are done; the owner ruled on 21 December 2026 that the admission covers all three presynaptic source kinds (125 edges in v0.5); condition (1) now has a section for all five groups of named rows, Group D written 24 December 2026, and Group C's second sources found, but two points are the owner's before the admission lands: row 21 takes no gene and the loader requires one, so the row is removed unless the loader changes, and row 95 keeps its gene only if a lamina X source names it for a lamina II row; the Group C and D sections are flagged for a Fable recheck, their model having fallen back mid-pass; also still open from 8 November: the build, the context reading of the contested sets, how winning claims enter source reliability, and defects (2) to (7)",
    "row_sha256": "ae6f7fe6f89e19aba42718312603123f90450bfb4ddb50a8fcf5b8348f79316c",
-   "checked": "2026-12-21"
+   "checked": "2026-12-24"
   },
   "9.123": {
    "class": "session",
