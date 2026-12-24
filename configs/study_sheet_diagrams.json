@@ -106,9 +106,9 @@
         "file:configs/registered_rules.json": "f731d862f2f6f7ac9267c6e4103a1bbc43ad231455b92b0e971eb001d650197b"
       },
       "checked": "2026-12-24",
-      "checked_at_commit": "366e795",
+      "checked_at_commit": "ab62b55e",
       "figure": "02_fit_and_test",
-      "source_sha256": "2ae82c5e0aa560a7e49e63249da8a9a8cbec6fd54157f11185e791e650a6263b",
+      "source_sha256": "efe5553a71c4e622acf5ed3705cf96748528f4e0447fdc9568e8f357a1613559",
       "revision": 300
     },
     "236f9823-56fb": {
