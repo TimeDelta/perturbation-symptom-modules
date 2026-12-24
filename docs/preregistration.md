@@ -5028,18 +5028,22 @@ search out. Seven folds give seven chances to fail where one draw gave one, so a
 rejected than a draw was; if no partition in the fixed seed order passes, nothing is scored and the owner rules what
 follows. No relaxation is registered here.
 
-**(7) Not settled by this item, and why it cannot be settled silently.** Decision 9.35 calibrates its ceiling on
+**(7) The ceiling's calibration, ruled 24 December 2026.** Decision 9.35 calibrates its ceiling on
 **development-set pseudo-draws**, so that "no lockbox label is read", and inverts the curve at the one-standard-error
 threshold to give a label-free seen-target share the draw is checked against. Under cross-validation there is no
 development set whose labels are never scored: every labelled row is scored in some fold, so any calibration reads
 labels of rows that are scored somewhere. The row's other requirement, that the adversary and the reading be "both
 computed on the graph the draw is made on and not on any graph before it", rules out reusing a threshold fitted on an
 earlier graph, and in any case none exists: row 9.35's ceiling was built on 27 November 2026 as an unreviewed draft
-and has not been run. So the two guarantees cannot both be kept, and the choice between them is the owner's. This
-item registers no calibration, and nothing is scored until it is ruled. The reading put to the owner on 24 December
-2026, and not yet answered, is to calibrate once on the whole labelled set's pseudo-draws before the folds are drawn
-and to disclose that the threshold was fitted on labels of rows later scored, the quantity the folds are checked
-against staying label-free.
+and has not been run. So the two guarantees cannot both be kept, and the owner ruled on 24 December 2026
+for the first: the ceiling is calibrated once, on the whole labelled set's pseudo-draws, before the folds are drawn,
+and that one threshold governs every fold. It is not refitted per fold, and it is not fitted or refitted after any
+fold has been scored. Registered with it is the disclosure the ruling costs: the threshold is fitted on labels of
+rows that are scored later, so row 9.35's claim that "no lockbox label is read" does not hold under this design and
+is superseded here. What the folds are checked against, the seen-target share, stays label-free, and nothing the
+model fits or chooses reads a score. The threshold itself is not registered by this item: it has never been
+computed, and row 9.35's own requirement that it be computed on the graph the draw is made on still stands, so the
+value is registered when it is computed, before the folds are drawn.
 
 **(8) When, and what this commit corrects.** Not built. The design is registered now, before the folds are drawn,
 and built before the first fit. A deadline worded "before the draw" stays true as it stands, because the folds are
