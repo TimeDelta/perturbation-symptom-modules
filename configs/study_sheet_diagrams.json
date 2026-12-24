@@ -661,11 +661,11 @@
         "item:7": "8084c468c854ea6fc64c054a521bc9f4aaca70cd87bc259e88a88c5a875ff278",
         "item:8": "39f13becda3758e73e12fffae12d49af7fd15ca8b9826120aa74fca7b7a21e2b",
         "file:mechanistic_pathway_learning/models/edge_gates.py": "7a51d15609e849a4f98c000233001500cdc3e088623adf12b849c7c29db3ca40",
-        "file:configs/registered_rules.json": "614abec20b0c1b92a90c626f21ec20a86430a49eebb5a47609706455efcb3a3d",
+        "file:configs/registered_rules.json": "a55a5ed445ac1b7ef29317aee7945cbe8c161045fe78bd3ce9734ccb939ec34a",
         "file:experiments/run_main_model_batch.py": "9204d32a45da847db7bb8217d7a41b7357dffb9336b0c73f42d23ff470dbdf79"
       },
       "checked": "2026-12-24",
-      "checked_at_commit": "e336fbda",
+      "checked_at_commit": "f6024ad7",
       "partner": "a2c305c9-428b",
       "figure": "07_robustness_arms",
       "source_sha256": "9110af778739ce5a2c617ba89c39696caae604edf38c55769e81e8b3295862da",
@@ -859,10 +859,10 @@
         "item:8": "39f13becda3758e73e12fffae12d49af7fd15ca8b9826120aa74fca7b7a21e2b",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "file:mechanistic_pathway_learning/models/edge_gates.py": "7a51d15609e849a4f98c000233001500cdc3e088623adf12b849c7c29db3ca40",
-        "file:configs/registered_rules.json": "614abec20b0c1b92a90c626f21ec20a86430a49eebb5a47609706455efcb3a3d"
+        "file:configs/registered_rules.json": "a55a5ed445ac1b7ef29317aee7945cbe8c161045fe78bd3ce9734ccb939ec34a"
       },
       "checked": "2026-12-24",
-      "checked_at_commit": "e336fbda",
+      "checked_at_commit": "f6024ad7",
       "figure": "07b_robustness_arms_as_decided",
       "source_sha256": "f341e9a1f45379bd5f7011cadab84fff057eca36081c4e6cc220c70c5bfbc11a",
       "revision": 300
@@ -1169,10 +1169,10 @@
       "fingerprints": {
         "decision:1.1": "57aadc2afe7a73cb0b68f522fb93bf42e6d6bc7e09296622d094ea2645635992",
         "item:38": "0f40169dd6b71f03c7d1110a0348976589ac22387f1a03e29a7aaf196b898a18",
-        "file:experiments/score_confirmatory.py": "139052dba0e7486cdd07eef55291bfbab5c4e320b349a5b5e2c7a3782eb8e0ce"
+        "file:experiments/score_confirmatory.py": "8ba9d1684c26d40ec8854228cdc0a2fecb64398a373921517571ecd9f47ab8a6"
       },
       "checked": "2026-12-24",
-      "checked_at_commit": "366e795",
+      "checked_at_commit": "f6024ad7",
       "revision": 300
     },
     "mtp7zsmsxgy.36818": {
@@ -1315,10 +1315,10 @@
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
         "decision:9.122": "ae6f7fe6f89e19aba42718312603123f90450bfb4ddb50a8fcf5b8348f79316c",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
-        "file:configs/registered_rules.json": "614abec20b0c1b92a90c626f21ec20a86430a49eebb5a47609706455efcb3a3d"
+        "file:configs/registered_rules.json": "a55a5ed445ac1b7ef29317aee7945cbe8c161045fe78bd3ce9734ccb939ec34a"
       },
       "checked": "2026-12-24",
-      "checked_at_commit": "e336fbda",
+      "checked_at_commit": "f6024ad7",
       "revision": 300
     },
     "mtp7zsmsxgy.31403": {
