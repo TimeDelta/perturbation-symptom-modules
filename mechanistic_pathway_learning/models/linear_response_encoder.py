@@ -127,6 +127,12 @@ PRODUCT_RELATION = "product_of"
 DEPLETES_SUBSTRATE_RELATION = "depletes_substrate"
 COSUBSTRATE_RELATION = "cosubstrate_of"
 COPRODUCT_RELATION = "coproduct_of"
+# The relations whose stated stoichiometric coefficient is a yield and not a cost, so that a bottleneck entry of one
+# keeps demand 1 whatever the graph states: registered rule `stoichiometric_demand_yield_relations` (decision 9.65,
+# the owner's ruling of 14 December 2026, an erratum to amendment item 32b). On a product_of edge the source is the
+# reaction, which the step does not consume. Every other relation stating a coefficient is charged as item 20
+# registers, the consumer side substrate_of and cosubstrate_of included.
+RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD = (PRODUCT_RELATION,)
 # A reversible reaction's net rate falls when its product rises (preregistration item 27; the owner, 13 October 2026:
 # "I don't want to accept a perturbation not being able to reverse the reaction"). Linearised mass action gives
 # dv = k_f dS - k_r dP: the product drives the net rate backwards, so a perturbation that accumulates the product
@@ -1647,8 +1653,9 @@ class LinearResponseEncoder(nn.Module):
         (items 22 and 27), and giving them their participant's coefficient is a further change that is not
         registered. What is registered is the demand of the relations the graph states.
 
-        A **`product_of`** edge keeps demand 1 as well, ruled by the owner on 14 December 2026 as an erratum to item
-        32b (decision 9.65). Its source is the reaction, which the step does not consume, and its coefficient is how
+        A relation of `RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD`, which is `product_of` alone, keeps demand 1 as
+        well, ruled by the owner on 14 December 2026 as an erratum to item 32b (decision 9.65; the registered rule
+        `stoichiometric_demand_yield_relations`). Its source is the reaction, which the step does not consume, and its coefficient is how
         many copies of the product one turnover makes, so dividing by it would read a yield as a cost. The consumer
         side, `substrate_of`, is what item 20 registers and keeps its coefficients.
 
@@ -1672,12 +1679,13 @@ class LinearResponseEncoder(nn.Module):
         # refuses a demand below 1, and rightly: a demand below 1 would raise availability across a step and take the
         # bottleneck out of [0, 1]. A fraction is therefore clamped to 1 and the count is reported, because clamping is
         # a deviation from the stoichiometry and not a reading of it.
-        # Decision 9.65, ruled 14 December 2026: a product_of edge's coefficient is a yield and not a cost, so the
-        # entry keeps demand 1. This runs before the clamp below, so such an entry is counted here and not as a
-        # fraction clamped up.
-        entry_reads_a_stated_yield = (self.bottleneck_edge_relation == self.relation_names.index(PRODUCT_RELATION)
-                                      if PRODUCT_RELATION in self.relation_names
-                                      else torch.zeros_like(stated, dtype=torch.bool))
+        # Decision 9.65, ruled 14 December 2026: the coefficient of a relation in
+        # RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD is a yield and not a cost, so the entry keeps demand 1. This
+        # runs before the clamp below, so such an entry is counted here and not as a fraction clamped up.
+        entry_reads_a_stated_yield = torch.zeros_like(stated, dtype=torch.bool)
+        for yield_relation_name in RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD:
+            if yield_relation_name in self.relation_names:
+                entry_reads_a_stated_yield |= self.bottleneck_edge_relation == self.relation_names.index(yield_relation_name)
         entries_left_at_one_for_a_stated_yield = int(((stated != 1.0) & entry_reads_a_stated_yield).sum())
         stated = torch.where(entry_reads_a_stated_yield, torch.ones_like(stated), stated)
         demand = stated.clamp(min=1.0)

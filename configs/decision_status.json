@@ -350,9 +350,9 @@
    "checked": "2026-12-02"
   },
   "9.65": {
-   "class": "session",
-   "reason": "ruled 14 December 2026: option (a), demand 1 on every product_of edge, as an erratum to item 32b; built 24 December 2026 with the erratum in item 32b and the count retaken on release v0.5; owed by a session: the Amends: trailer, which names a rule id of configs/registered_rules.json, where none of the thirteen covers the per-edge demand, so whether the demand takes a rule id of its own is a question for the owner",
-   "row_sha256": "2ee5234c250434e986e0006b0068b45b83868f267c64c3f7e998a8e2d53c290a",
+   "class": "record",
+   "reason": "ruled 14 December 2026: option (a), demand 1 on every product_of edge, as an erratum to item 32b; built 24 December 2026 with the erratum in item 32b, the count retaken on release v0.5 and the rule stoichiometric_demand_yield_relations registered on the owner's instruction of 24 December 2026, so the commit carries the Amends: trailer; nothing owed",
+   "row_sha256": "a6649fb9067f031204e56d1eec2e1f27248bbe1d5ed35cfffe6106937b2c3e78",
    "checked": "2026-12-24"
   },
   "9.66": {

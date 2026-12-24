@@ -2271,8 +2271,11 @@ edges, where before it read the coefficient for `is_substrate = coefficient < 0`
   which a `product_of` edge is not. The consumer side, `substrate_of`, is unchanged. On release v0.5 of 15 December
   2026, 2,425 of the 28,513 `product_of` edges state a coefficient above 1, 1,285 of them to a product that is not a
   currency metabolite and the largest 77,243 (lipoprotein lipase's chylomicron pool), against 1,690 on the
-  `substrate_of` side. No `Amends:` trailer carries this erratum: a trailer names a rule id of
-  `configs/registered_rules.json` and none of the thirteen covers the per-edge demand.
+  `substrate_of` side. The exempt relations are the registered rule `stoichiometric_demand_yield_relations`,
+  value `["product_of"]`, registered on 24 December 2026 so that the erratum's commit could carry the `Amends:`
+  trailer this mechanism needs (the owner, asked whether the demand should take a rule id of its own: "First option
+  please"); `tests/test_registration_matches_the_code.py` asserts it against the encoder's
+  `RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD`.
 
 **c. Decision 4.11, the linear-response encoder reads `edge_weight` in its propagation adjacency.** Before this the
 weight scaled a drug's mechanism (entry) edges only, so item 13's six conductance weights were inert in this
@@ -4881,7 +4884,9 @@ It changes no registered rule. `configs/registered_rules.json` holds thirteen ru
 `minimum_positives_to_score`, `normalisation`, `validation_fold_rule`, `label_likelihood`,
 `membrane_potential_build` and `module_support_minimum_reach`. None of them lists the constructs or names a
 crosswalk, so the commit that registers this item carries no `Amends:` trailer. This was checked on 27 November 2026
-rather than assumed.
+rather than assumed. **Corrected 24 December 2026:** the file holds a fourteenth rule,
+`stoichiometric_demand_yield_relations`, registered that day under decision 9.65; it lists no construct and names no
+crosswalk either, so this item's reading is unchanged.
 
 It changes no hypothesis, model, baseline, split, threshold or level, and no code. The crosswalk, its builder and
 its tests are already built, and items 25, 33, 34, 38 and 39 stand word for word. It is outcome-blind: no held-out
@@ -5129,7 +5134,9 @@ input.
 **f. What this item changes in the registration, and what it does not.** It changes what H1 tests, by widening the
 set its maximum is taken over. It changes no hypothesis, model, split, threshold or level, and no registered rule:
 `configs/registered_rules.json` holds the thirteen rules item 51 lists, and none of them names a baseline, so the
-commit that registers this item carries no `Amends:` trailer. Item 32a, which added the per-type pair the same way,
+commit that registers this item carries no `Amends:` trailer (**corrected 24 December 2026:** a fourteenth,
+`stoichiometric_demand_yield_relations`, was registered that day under decision 9.65 and names no baseline either, so
+this reading is unchanged). Item 32a, which added the per-type pair the same way,
 appears in no entry of `docs/amendment_history.md`, which is the footing this follows. Decision 9.134's hold-out
 discipline for item 38(g)'s counts is reused unchanged: they enter no training, constraint, loss, prior or label
 selection, and this fit is the only thing that reads them. Decision 8.4 records that a comparator is not a
