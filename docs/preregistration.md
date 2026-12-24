@@ -1899,6 +1899,8 @@ one-seventh only relocates the choice to one seventh, which is itself a conventi
   every held-out drug. Nothing about it is tunable.
 - **The size is a convention**, and no construction inside a one-shot lockbox design can make it otherwise. The
   lockbox is drawn once and scored once; only cross-validation removes the choice, and that is a different design.
+  (History from 24 December 2026: amendment item 52 registers that different design, the grouped cross-validation of
+  decision 9.165, so the one-shot reading this sentence describes is no longer the registered one.)
   What makes one seventh legitimate is not that it is derived but that it was fixed long before this split rule
   existed and is not tuned here.
 
@@ -4875,6 +4877,185 @@ rather than assumed.
 It changes no hypothesis, model, baseline, split, threshold or level, and no code. The crosswalk, its builder and
 its tests are already built, and items 25, 33, 34, 38 and 39 stand word for word. It is outcome-blind: no held-out
 set has been drawn, decision 1.1 being open, so no confirmatory result existed to see.
+
+
+## Amendment, 24 December 2026 (cross-validation in place of the single draw)
+
+Amendment, 24 December 2026, written before any scored fit of the cross-validated run and before its folds have been
+drawn (decisions 1.1 and 9.151 are open). The opening every amendment has carried since 24 October 2026, "before any
+lockbox run and before the held-out set has been drawn", does not fit a design with no single draw; (3) below says
+what takes its place and what it still guarantees.
+
+**52. The confirmatory reading is a grouped cross-validation over the existing seven folds in place of the single
+held-out draw: the folds redrawn by leakage group under the ceiling of decision 9.35, the deciding statistic the mean
+over folds of the within-fold difference between the tested model and the best baseline, read by the registered
+cluster bootstrap over leakage groups at one-sided 0.05 with the pooled reading reported beside it, early stopping on
+an inner fold of each fold's own training side rotating with the seed, and the cross-validated reading is the
+confirmatory test rather than a supporting reading beside the three treatment-differentiation tests (decision 9.165,
+ruled 6 December 2026 and its open points (1) to (5) and (7) ruled 24 December 2026; point (6) was closed on
+7 December 2026 as none).** The owner's words: 6 December 2026, "lockbox: confirm removal of single draw in favor of
+xval"; 24 December 2026, on the folds, "For 9.165, I agree that it should be existing plus the fold redraws", on the
+reading, "Confirmatory", and on early stopping, the statistic and the freezes together, "Yes, all three".
+
+**(1) What changes, rule by rule.** Six rules of `configs/registered_rules.json` are defined on a single held-out
+set, and a seventh is counted on a split's training rows. Each keeps its value or takes the value named here, and
+each takes an `Amends:` trailer in the commit that registers this item.
+
+- `held_out_fraction`, value `0.14285714285714285`, **unchanged in value, changed in meaning.** One seventh was the
+  share of each side held out once. It is now the share of each side in each of seven folds, every fold scored in
+  its turn, so the whole labelled set is scored and no part of it is withheld. The split rule it names is unchanged:
+  the genes by the registered disease-cluster grouping and the drugs by the item 25 target rule.
+- `validation_fold_rule`, **from** `seed % num_validation_folds` over the seven grouped folds of the whole set **to**
+  `seed % 6` over the six training folds of the fold being scored. Early stopping took its validation fold from the
+  same seven-fold partition that now supplies the scored folds, so under cross-validation it would have taken a fold
+  that is scored. The inner fold is drawn from the six folds on the training side of the fold being scored, rotating
+  with the seed, so no row scored in a fold is seen by the early stopping of that fold. The defect the old rule
+  carried, that "seeds 0 to 4 rotate over folds 0 to 4 and folds 5 and 6 never serve as validation", does not carry
+  over: the rotation runs over all six training folds. This is the one rule whose value moves, and the entry in
+  `configs/registered_rules.json` moves in the commit that builds the inner rotation, as amendment item 37f defers
+  its own entry to the commit that builds the solver, because
+  `tests/test_registration_matches_the_code.py` asserts each entry against the implementation its `code_location`
+  names. The value is registered here, dated and before any fold is drawn, which is what the registration is for.
+- `bootstrap_unit`, value `group`, **unchanged in value, changed in what it resamples.** The cluster bootstrap
+  resampled leakage groups of the held-out set. It now resamples leakage groups of the whole labelled set. Each
+  group lies in exactly one fold by construction, so a resample of groups is a resample within folds, and the
+  statistic of (2) is recomputed on each resample.
+- `num_bootstrap`, value `4000`, **unchanged.** The same 4,000 resamples, the same groups for every model, seed and
+  baseline. Its origin quote, "a paired bootstrap over lockbox perturbations", describes a set that no longer
+  exists; the resampled unit is the registered one, the leakage group.
+- `alpha_one_sided`, value `0.05`, **unchanged.** One-sided 0.05, H1 first and then H2 and P1 by Holm at the same
+  level, as item 34c and decision 9.78 left it. The owner ruled the level stays. What changes is only what the
+  p-value is computed from: the bootstrap distribution of the statistic of (2) rather than of the single-draw
+  difference. Calling the cross-validated reading confirmatory spends this alpha on it, which is the point of the
+  ruling: the registration otherwise carries no confirmatory test at all.
+- `floor_rule`, value `none`, **unchanged.** No magnitude floor; the decision rests on the paired interval on model
+  minus best baseline, and effect sizes are reported in standard errors of the available precision. The two
+  superseded forms in the code, `half_width_plus_margin` and `fixed`, were each defined as a half-width of the
+  lockbox's own interval; they stay in the code to reproduce an earlier reading and neither is the registered rule.
+- `module_support_minimum_reach`, value `2`, **unchanged in value.** It is counted "on the run's training rows",
+  which presupposes a split; those rows are now the six folds on the training side of the fold being scored. Row
+  9.165 does not name this rule and it is named here because of that wording.
+
+`minimum_positives_to_score` keeps its value of 5; (2) says where it is applied. `tested_models`,
+`robustness_models`, `normalisation`, `label_likelihood` and `membrane_potential_build` are untouched.
+
+**(2) The statistic, and how it is read.** For each of the four H1 readings (macro AUPRC, micro AUPRC and both after
+ranking every score inside degree strata):
+
+- the reading is computed within each fold, on that fold's rows, for the tested model and for every registered
+  baseline, over the same seeds;
+- the best baseline of a reading **within a fold** is the one with the highest seed-mean score in that fold, chosen
+  without reference to any model. This follows item 38g, which chooses the best baseline within each stratum and
+  applies `minimum_positives_to_score` within it, on the owner's "favor baselines is right" of 23 November 2026.
+  Choosing the rival fold by fold maximises it fold by fold, so the mean below is a mean of fold-wise worst cases
+  and not a mean against one rival chosen on the pooled reading;
+- `minimum_positives_to_score` is applied **within the fold**, and the symptoms that entered are listed per fold,
+  because the folds will not share one list, again as item 38g does for its strata. The owner's ruling of
+  24 December 2026 does not reach this point; it is registered here on item 38g's precedent, and it changes which
+  symptoms enter a fold's macro average, so it is recorded as a choice of the session's and not of the owner's;
+- the deciding statistic is the **mean over the seven folds** of the within-fold difference between the model and
+  that fold's best baseline;
+- its one-sided p-value comes from the registered cluster bootstrap: 4,000 resamples of the leakage groups of the
+  whole labelled set, the statistic recomputed on each resample, the same groups for every model, seed and baseline.
+  A hypothesis's p-value is the largest of its readings', the intersection-union test of Berger 1982, as registered;
+- the four direction conditions of H1 are the four means above zero, a sign condition and not a floor, as the
+  removal of the floor on 15 October 2026 left them;
+- the **pooled** reading, out-of-fold predictions pooled and scored once, is computed and reported beside the
+  deciding statistic and decides nothing. `docs/experiment_design.md` section 6.2 records why it cannot decide: for a
+  predictor that is constant within a fold, a fold with a low training base rate has a high test base rate, which
+  pulled the pooled AUROC of the popularity baseline to 0.44 in version 0.3 where 0.50 is the truth. The artifact
+  runs in the model's favour in a comparison against a baseline of that kind, so reading it as the test would flatter
+  the model. Section 6.2's sentence that out-of-fold predictions "are pooled for the bootstrap and the ranking
+  metrics" is corrected by this item for the bootstrap: the bootstrap resamples groups and recomputes the mean over
+  folds. The ranking metrics (mean reciprocal rank, hits-at-3) stay pooled and stay descriptive.
+
+**(3) What keeps the reading blind, now that every labelled row is scored.** Under the single draw the guarantee was
+that one seventh of the rows had never been looked at. That guarantee is gone and cannot be recovered under any
+cross-validation; what replaces it is three narrower ones, and this item states them rather than keep the old
+wording.
+
+- **No scored row enters the choices of the fold that scores it.** Early stopping takes its fold from the training
+  side ((1) above); `module_support_minimum_reach` counts the training rows of that fold; the baselines are fitted
+  on the training side as they were.
+- **The design is registered before the first scored fit.** Every value this item names is fixed here, before any
+  fold is drawn and before any fit whose score is read. Point (6) of decision 9.165 was closed on 7 December 2026 as
+  none: no choice already recorded was made with the labels in view, so there is nothing of the old design to
+  re-examine.
+- **No fold's score is read before every fold has been fit.** This does not follow from the owner's ruling and is
+  registered here because the design needs it: with seven fits per seed, a reader who saw fold 1's margin could let
+  it inform anything still unfixed when folds 2 to 7 were fit. The run is scored once, by
+  `experiments/score_confirmatory.py`, over the completed set of folds, and it writes the `SCORED` marker as it did
+  for the lockbox; a second scoring is listed in its output, as registered.
+
+What is given up, stated rather than dressed up: a cross-validated reading can be repeated, and the one-shot design
+could not. The marker and the single scoring are the whole of what now stops a second look, where before it was the
+set itself.
+
+**(4) The freezes, and what now triggers them.** The owner ruled the triggers together with the statistic.
+
+- **Decision 9.111, the Reactome pin.** "Go with latest until the lockbox is drawn", then pinned. The trigger
+  becomes the **first fit of the cross-validated run**: before it, the release in use is pinned, read from the
+  registered graph's summary, its exports committed (CC0), the readers pointed at the committed copy and the fetch
+  made to refuse any other release. The step stays where row 9.111 puts it, in `docs/confirmatory_runbook.md`. The
+  pin must precede the first fit and not merely the first score, because every fold is fit on one graph and a
+  rebuild between folds would put two graphs in one reading.
+- **Decision 9.151, the Human-GEM pin.** Its five steps stand in order; step (5), "the graph is rebuilt, and the
+  draw is made on it", becomes: the graph is rebuilt, the folds are drawn on it, and the first fit follows. The
+  owner's "B: Before the draw" of 24 November 2026 reads as before the folds are drawn.
+- **Decision 9.130, the interaction arm.** Its hold keeps the trigger it already has, the `runs/confirmatory/SCORED`
+  marker, and so needs no new one: the arm trains on the whole dataset, which under cross-validation is every scored
+  row, so it follows the scoring of the confirmatory test exactly as row 9.130 states it.
+- **Decision 9.134** keeps its order unchanged in substance: the local non-symptom label harvest follows the fixing
+  of the split, which is now the drawing of the folds. **Decision 9.122**'s screen likewise runs after the folds are
+  drawn, on training folds only, with its definition fixed beforehand.
+
+**(5) What it does not change.** No label, no evidence grade, no admission rule, no graph content, no encoder and no
+head. The tested model stays `confirmatory_v2_linear_response_noisy_or` and the robustness model stays where item 34
+put it. The order H1 then H2 and P1 by Holm stands, the absence of a magnitude floor stands, and the baselines are
+the registered ones. The three treatment-differentiation tests of decision 9.162 are unchanged and keep their own
+readings; this item settles only that the cross-validated reading is the confirmatory one beside them. Item 26's
+registered words of 13 October 2026, "not the full target xval because that's way too expensive", are not
+contradicted: that phrase rejects leave-one-target-out, and this item registers seven grouped folds, which is the
+"closest prefix" design the same sentence accepts. Item 25's sentence that "the lockbox is drawn once and scored
+once; only cross-validation removes the choice, and that is a different design" is now history, and the commit that
+registers this item marks it as such.
+
+**(6) What it costs.** Seven fits per seed per configuration where there was one, on the confirmatory graph. The
+compute statement of design section 8 is not re-estimated here. The ceiling of decision 9.35 is now asked of seven
+folds rather than one draw: the partition is accepted when **every** fold passes, in a seed order fixed in advance,
+which is the form that row's own reasoning requires, since accepting the first partition that passes is what keeps a
+search out. Seven folds give seven chances to fail where one draw gave one, so a partition is more likely to be
+rejected than a draw was; if no partition in the fixed seed order passes, nothing is scored and the owner rules what
+follows. No relaxation is registered here.
+
+**(7) Not settled by this item, and why it cannot be settled silently.** Decision 9.35 calibrates its ceiling on
+**development-set pseudo-draws**, so that "no lockbox label is read", and inverts the curve at the one-standard-error
+threshold to give a label-free seen-target share the draw is checked against. Under cross-validation there is no
+development set whose labels are never scored: every labelled row is scored in some fold, so any calibration reads
+labels of rows that are scored somewhere. The row's other requirement, that the adversary and the reading be "both
+computed on the graph the draw is made on and not on any graph before it", rules out reusing a threshold fitted on an
+earlier graph, and in any case none exists: row 9.35's ceiling was built on 27 November 2026 as an unreviewed draft
+and has not been run. So the two guarantees cannot both be kept, and the choice between them is the owner's. This
+item registers no calibration, and nothing is scored until it is ruled. The reading put to the owner on 24 December
+2026, and not yet answered, is to calibrate once on the whole labelled set's pseudo-draws before the folds are drawn
+and to disclose that the threshold was fitted on labels of rows later scored, the quantity the folds are checked
+against staying label-free.
+
+**(8) When, and what this commit corrects.** Not built. The design is registered now, before the folds are drawn,
+and built before the first fit. A deadline worded "before the draw" stays true as it stands, because the folds are
+drawn and the draw is now theirs: rows 1.1, 1.2, 9.35, 9.36, 9.68, 9.69, 9.111, 9.117, 9.122, 9.134, 9.150, 9.151,
+9.156, 9.158, 9.159, 9.160 and 9.161, the items of `docs/preregistration.md` that
+`docs/records/2026-12/held_out_draw_deadlines_2026-12-07.md` section 2.5 lists, and the exploration-queue entries of
+its section 2.6 keep their wording and their place in the order of work. What this commit corrects is the text that
+asserts a **single** draw or a **one-shot** scoring, which this item makes untrue: row 9.162's clause that whether
+the held-out test stays "is open"; item 25's sentence quoted in (5); section 6.2 of `docs/experiment_design.md` for
+the bootstrap, as (2) says; and the study sheet's line that the cross-validation design "is open", with the three
+diagrams that declare decision 9.165. `docs/confirmatory_runbook.md`'s steps are corrected in the commit that builds
+the design, with the code they describe.
+
+`Amends:` trailers for `held_out_fraction`, `validation_fold_rule`, `bootstrap_unit`, `num_bootstrap`,
+`alpha_one_sided`, `floor_rule` and `module_support_minimum_reach`. It is outcome-blind in the sense (3) defines: no
+fold has been drawn, no fit of the cross-validated run has been made and no score of it exists.
 
 
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
