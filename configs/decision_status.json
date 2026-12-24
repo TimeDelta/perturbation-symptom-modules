@@ -578,9 +578,9 @@
    "checked": "2026-12-06"
   },
   "9.117": {
-   "class": "owner",
-   "reason": "dextromethorphan's part (a) reading",
-   "row_sha256": "d9c1357b2ec9514c6e2a81077ca39e42f34ae2e2498d3ddbfa051939d5a63389",
+   "class": "record",
+   "reason": "every item ruled: part (a) on 24 December 2026, valbenazine and the two merges the same day",
+   "row_sha256": "3526d36ec8b99c3137b6bfeae97ebe0613afbfed045fee0ee211c1771a7b3ca5",
    "checked": "2026-12-24"
   },
   "9.118": {

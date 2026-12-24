@@ -150,7 +150,7 @@ TOPICS = (
                               "docs/adcy3_type_iii_gbg_*.md", "docs/adcy7_jiang2013_*.md", "docs/depletes_substrate_*.md", "docs/saturation_km_class_*.md",
                               "docs/saturation_resting_*.md", "docs/v5_slice_physiology_audit_*.md", "docs/g_protein_plc_beta_*.md",
                               "docs/presynaptic_row_corrections_*.md")),
-    ("Drugs: targets, exposure and entry", ("docs/drug_*.md", "docs/central_action_rule.md", "docs/statin_kpuu_search_*.md", "docs/item931_second_agency_*.md", "docs/decision_9_28_epar_reading_*.md", "docs/prazosin_atc_*.md", "docs/ot_fine_construct_map_*.md", "docs/label_central_action*.md", "docs/effect_site_data_coverage.md",
+    ("Drugs: targets, exposure and entry", ("docs/drug_*.md", "docs/central_action_rule.md", "docs/statin_kpuu_search_*.md", "docs/item931_second_agency_*.md", "docs/decision_9_28_epar_reading_*.md", "docs/dextromethorphan_part_a_*.md", "docs/prazosin_atc_*.md", "docs/ot_fine_construct_map_*.md", "docs/label_central_action*.md", "docs/effect_site_data_coverage.md",
                                             "docs/fraction_unbound_coverage.md", "docs/occupancy_*.md", "docs/target_occupancy_measured.md", "docs/off_target*.md",
                                             "docs/pet_occupancy_feasibility.md", "docs/pk_coverage_check_*.md", "docs/placeholder_concentration_calibration.md", "docs/orosomucoid_label_stake.md",
                                             "docs/special_population_carrier_signal.md", "docs/rodent_readout_human_evidence.md", "docs/owner_upload_paper_*.md",
