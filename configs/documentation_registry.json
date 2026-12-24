@@ -6462,6 +6462,12 @@
       "recorded": "2026-12-24",
       "append_only": true,
       "what": "the grounds behind amendment item 53's reading of the three endpoints that item 38(g)'s search returned at zero records, MAX, SON and XK: that all three were searched by approved name alone under [P 21], that the name alone returns nothing while the symbol returns 102,512 records for MAX, nearly all the English word, what the three readings open to the owner cost, and which of them this record recommends"
+    },
+    "docs/records/2026-12/carrier_demand_check_2026-12-24.md": {
+      "class": "record",
+      "recorded": "2026-12-24",
+      "append_only": true,
+      "what": "a check run on Fable on 24 December 2026 of what the owner was told that day about decision 9.65, the registered rule `stoichiometric_demand_yield_relations` and code-review finding 10 on carrier demand: what holds, the carrier count on release v0.5 and what it is made of (430 aminoacyl-tRNA edges into Protein assembly and 36 cofactor edges), the three errors found, one of them in the registered rule's own text, and the two questions put to the owner"
     }
   }
 }

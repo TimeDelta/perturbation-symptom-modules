@@ -396,7 +396,12 @@ registered is the demand of the relations the graph states'. Preregistration ite
 derived-relation exception and keying 'on (relation, target, source)'. A carrier relation is a stated edge moved to a
 relation of its own, not a derived one. Item 32b does not name carriers either way, and whether a recycled carrier
 should carry a demand is the owner's physiology call. Not measured: how many carrier edges on the current graph state
-a coefficient above 1, because data/processed is absent.
+a coefficient above 1, because data/processed is absent. **Measured 24 December 2026** on release v0.5 of 15 December 2026,
+through the trainer's own loader and the carrier rule `all`: 1,928 carrier edges, 954 on the consumer side with 466
+stating a coefficient above 1 (430 of them aminoacyl-tRNA species entering the 23 Protein assembly reactions, 36
+cofactor stoichiometry of 2 to 4) and 974 on the yield side with 458 above 1, the largest 533 on both.
+`docs/records/2026-12/carrier_demand_check_2026-12-24.md` holds the method, what a ruling would touch and a check of
+this finding against decision 9.65's erratum.
 
 **Proposed fix.** For the owner, not made. It changes the bottleneck of the tested linear-response model wherever a
 carrier edge states a coefficient above 1, and the stoichiometric_demand counts in the run record; no registered value
