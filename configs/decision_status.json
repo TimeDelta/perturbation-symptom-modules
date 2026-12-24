@@ -909,9 +909,9 @@
   },
   "9.186": {
    "class": "owner",
-   "reason": "the comparator is built but held: clearing it means changing six mutation tests of run_baselines.py or weakening the counts-coverage refusal, which is the owner's design choice",
-   "row_sha256": "072dd63a2b673a2fd0b610accdc51886e3eb9a077f2169cc0c32ff8556a13a3e",
-   "checked": "2026-12-23"
+   "reason": "a seventh comparator amends item 38(b), which names six baselines; the amendment is the owner's to rule, and the patch is held on claude/study-volume-comparator",
+   "row_sha256": "bed0d8ba50239a18dc6ae3b0f760fa7ee199a39939adfaff39e3067fab6b3ccc",
+   "checked": "2026-12-24"
   }
  }
 }
