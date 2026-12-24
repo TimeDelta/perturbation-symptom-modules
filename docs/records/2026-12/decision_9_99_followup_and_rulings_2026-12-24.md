@@ -357,3 +357,71 @@ reaches `transducer_supplied`, PMID 9407094 for GRM6, where the receptor was pur
 COS membranes and reconstituted in vesicles with transducin and Go supplied; if
 co-transfection counts, the value takes the eleven rows named in section 8 and the further
 rows flagged in the first tranche's notes.
+
+## 12. The second tranche, and what the bad citations leave standing, 24 December 2026
+
+Citations 108 to 195 of the 256 behind the rows outside the 106 receptors were read on
+24 December, 88 citations deciding 588 row-citations, nearly all at abstract level. Entries
+196 to 256 are not read. Values: 312 heterologous, 76 native, 68 unknown, 40
+`endogenous_line`, 16 `transducer_supplied`, with 48 recorded on two systems. The
+`transducer_supplied` rows are OPN5 with purified Gi added to membranes and CHRM1 with
+purified receptor and Gq/11 in vesicles, which with GRM6 are the only rows in the table that
+reach that value without counting co-transfection. The per-row tables are outside the
+repository in `/mnt/project-files/decision-9-99-outside-106-2026-12-24/`.
+
+### What the five bad citations of section 10 leave standing
+
+Four of the five sit on rows that carry a second citation, and those were read.
+
+| Receptor | Rows | Outcome |
+|---|---|---|
+| DRD4 | 8 | nothing else cited; the rows rest on no support at all |
+| GPR34 | 8 | undecided: the one other citation's full text is closed, and its abstract's only G-protein experiment is a co-transfected chimera for a calcium read-out |
+| FPR1 | 8 | supported at family level by PMID 8315346, pertussis-sensitive in human neutrophils, so native |
+| GALR1 | 8 | supported at family level by PMIDs 8750821 and 7524088, both heterologous |
+| HCAR3 | 8 | supported by PMIDs 12522134 and 16389067, both heterologous |
+
+Two caveats belong to the owner rather than to a pass. The FPR1 paper identifies its
+receptor by its ligand, as "fMLP receptors", rather than by a clone, and the 27 November
+pass marked a like paper for this receptor "not about this receptor" on exactly that ground,
+so the two readings apply different conventions to the same kind of evidence. And the HCAR3
+support rests in part on a co-transfected Gαo1, which is the co-transfection question
+section 11 leaves open.
+
+### Further citations that may not support their rows
+
+Checked in this session against PubMed's own records, with the article details according to
+PubMed. None appears in `docs/open_decisions.md` or `docs/decision_history.md`.
+
+- **BRS3, 4 rows, PMID 10689196** ([doi](https://doi.org/10.1016/s0378-1119(99)00563-6)).
+  A study of the mouse gastrin-releasing peptide receptor gene and its promoter. It names
+  BRS-3 only in a sequence-identity comparison and reports no signalling experiment.
+- **GPRC6A, 4 rows, PMID 15576628** ([doi](https://doi.org/10.1124/mol.104.007559)). The
+  functional work used a chimera carrying the ligand-binding domain of human GPRC6A on the
+  transmembrane and C-terminal domains of the goldfish 5.24 receptor, so the transducing
+  part of the molecule assayed is not this receptor's.
+- **S1PR1, 8 rows, PMID 16554657** ([doi](https://doi.org/10.1194/jlr.M500510-JLR200)).
+  Sphingosine 1-phosphate stimulating aldosterone secretion in zona glomerulosa cells. The
+  work is pertussis-sensitive and native, but the abstract identifies no receptor subtype,
+  concluding only that Gi-coupled receptors are involved.
+- **NMUR1 and NMUR2, 8 rows, PMID 10811630** ([doi](https://doi.org/10.1074/jbc.C000244200)).
+  Neuromedin U at the orphan receptor FM3, transiently expressed in HEK-293. It names a
+  single receptor, so it cannot support rows for both NMUR1 and NMUR2; which of the two FM3
+  corresponds to has not been checked here, and that decides which set it fails.
+- **MRGPRX3 and MRGPRX4, 8 rows, PMID 16284629**
+  ([doi](https://doi.org/10.1038/sj.bjp.0706448)). This is the sole citation on its rows.
+  Reading the abstract here corrects the pass's summary of it: the pertussis-insensitive
+  proliferative response is reported for rhesus MrgX3 only, but for **both** human and rhesus
+  MrgX4, so MRGPRX4 does have a human result and MRGPRX3 does not. Either way the assay is
+  cell proliferation with a toxin, which is effector-level rather than a transducer
+  measurement.
+
+The reading pass also flagged OPRD1, NMUR1, NMUR2 and ADGRL1 citations as showing the wrong
+G-protein family, and eight further citations as carrying no experiment of their row's family
+in the abstract. Those have not been checked in this session and are listed in its notes.
+Only its own name identifications were left out here, because it marked four of them as
+recollection rather than reading.
+
+Of all the citations flagged in sections 10 and 12, only three are the sole citation on
+their rows: the DRD4 paper, the OPN5 paper and the MRGPRX3 and MRGPRX4 paper. The rest leave
+their rows with something else cited, read or not.
