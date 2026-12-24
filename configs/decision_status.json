@@ -352,7 +352,7 @@
   "9.65": {
    "class": "record",
    "reason": "ruled 14 December 2026: option (a), demand 1 on every product_of edge, as an erratum to item 32b; built 24 December 2026 with the erratum in item 32b, the count retaken on release v0.5 and the rule stoichiometric_demand_yield_relations registered on the owner's instruction of 24 December 2026, so the commit carries the Amends: trailer; nothing owed",
-   "row_sha256": "a6649fb9067f031204e56d1eec2e1f27248bbe1d5ed35cfffe6106937b2c3e78",
+   "row_sha256": "c07b14d07b9db806cd907cc2b5e66759c932ec5f670353bec46c495c5cdc1a6c",
    "checked": "2026-12-24"
   },
   "9.66": {
@@ -923,6 +923,12 @@
    "class": "record",
    "reason": "built in the exporter; the published files change at the next export, which needs raw OmniPath tables absent from this container",
    "row_sha256": "8412355e4640038242fef136c8d15d86668ae529baa4c6afe052ac338e1b1c48",
+   "checked": "2026-12-24"
+  },
+  "9.189": {
+   "class": "session",
+   "reason": "ruled and built 24 December 2026: carriers take their stated demand and coproduct_of joins the yield rule; owed by a session when the cell-class weights are next built: the same bottleneck measurement in the other classes",
+   "row_sha256": "e5a48d73619b8e8bee443ec05badb894fb801a150e725cbe7f5c7b54ee57cea0",
    "checked": "2026-12-24"
   }
  }

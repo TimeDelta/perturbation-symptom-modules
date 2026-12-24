@@ -128,11 +128,12 @@ DEPLETES_SUBSTRATE_RELATION = "depletes_substrate"
 COSUBSTRATE_RELATION = "cosubstrate_of"
 COPRODUCT_RELATION = "coproduct_of"
 # The relations whose stated stoichiometric coefficient is a yield and not a cost, so that a bottleneck entry of one
-# keeps demand 1 whatever the graph states: registered rule `stoichiometric_demand_yield_relations` (decision 9.65,
-# the owner's ruling of 14 December 2026, an erratum to amendment item 32b). On a product_of edge the source is the
-# reaction, which the step does not consume. Every other relation stating a coefficient is charged as item 20
-# registers, the consumer side substrate_of and cosubstrate_of included.
-RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD = (PRODUCT_RELATION,)
+# keeps demand 1 whatever the graph states: registered rule `stoichiometric_demand_yield_relations`. product_of by
+# decision 9.65 (the owner's ruling of 14 December 2026, an erratum to amendment item 32b), and coproduct_of, the
+# relation this encoder gives a carrier's product_of edge, by decision 9.189 (24 December 2026). On both the source is
+# the reaction, which the step does not consume. A consumer edge is charged as item 20 registers: substrate_of and,
+# since decision 9.189, cosubstrate_of, the relation a carrier's substrate_of edge has here.
+RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD = (PRODUCT_RELATION, COPRODUCT_RELATION)
 # A reversible reaction's net rate falls when its product rises (preregistration item 27; the owner, 13 October 2026:
 # "I don't want to accept a perturbation not being able to reverse the reaction"). Linearised mass action gives
 # dv = k_f dS - k_r dP: the product drives the net rate backwards, so a perturbation that accumulates the product
@@ -859,6 +860,16 @@ class LinearResponseEncoder(nn.Module):
                 cofactor_edges = cofactor_edges[~is_entry_edge]
             if edge_weight is not None:  # the weight follows its edges out, so the adjacency still gets one per edge
                 edge_weight = edge_weight[~is_entry_edge]
+        # The carrier edges, keyed as set_bottleneck_edge_demand_from_edges keys a stated edge: (relation, target, source)
+        # under the graph's own relation. The stack holds a carrier edge under cosubstrate_of or coproduct_of
+        # (expanded_adjacency_entries), so the setter moves its stated coefficient to that relation (decision 9.189).
+        carrier_edge_stated_key = torch.empty(0, dtype=torch.long)
+        if cofactor_edges is not None and SUBSTRATE_RELATION in relation_types and PRODUCT_RELATION in relation_types:
+            is_carrier_edge = cofactor_edges.bool()
+            carrier_edge_stated_key = torch.unique(
+                (edge_relation.long()[is_carrier_edge] * num_graph_nodes + edge_target.long()[is_carrier_edge]) * num_graph_nodes
+                + edge_source.long()[is_carrier_edge])
+        self.register_buffer("carrier_edge_stated_key", carrier_edge_stated_key, persistent=False)
         self.register_buffer("entry_node_mask", None if entry_node_mask is None else entry_node_mask.bool(), persistent=False)
         self.register_buffer("entry_edge_source", None if entry_edges is None else entry_edges[0], persistent=False)
         self.register_buffer("entry_edge_target", None if entry_edges is None else entry_edges[1], persistent=False)
@@ -1653,11 +1664,16 @@ class LinearResponseEncoder(nn.Module):
         (items 22 and 27), and giving them their participant's coefficient is a further change that is not
         registered. What is registered is the demand of the relations the graph states.
 
-        A relation of `RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD`, which is `product_of` alone, keeps demand 1 as
-        well, ruled by the owner on 14 December 2026 as an erratum to item 32b (decision 9.65; the registered rule
-        `stoichiometric_demand_yield_relations`). Its source is the reaction, which the step does not consume, and its coefficient is how
-        many copies of the product one turnover makes, so dividing by it would read a yield as a cost. The consumer
-        side, `substrate_of`, is what item 20 registers and keeps its coefficients.
+        A relation of `RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD`, `product_of` and `coproduct_of`, keeps demand 1
+        as well (the registered rule `stoichiometric_demand_yield_relations`; decision 9.65, ruled by the owner on 14
+        December 2026 as an erratum to item 32b, and decision 9.189 of 24 December 2026 for `coproduct_of`). Its source
+        is the reaction, which the step does not consume, and its coefficient is how many copies of the product one
+        turnover makes, so dividing by it would read a yield as a cost.
+
+        A **carrier** edge's coefficient is moved to the relation the edge has in the stack, `cosubstrate_of` or
+        `coproduct_of`, before it is keyed, so a carrier's consumer edge is charged like any `substrate_of` edge
+        (decision 9.189, the owner's ruling of 24 December 2026). Until then it was keyed by the graph's relation,
+        found no entry and stayed at demand 1, which no ruling had set.
 
         Returns counts for the run record."""
         number_of_nodes = self.num_graph_nodes
@@ -1667,7 +1683,18 @@ class LinearResponseEncoder(nn.Module):
         relation = torch.as_tensor(edge_relation, dtype=torch.long).reshape(-1)
         if not (source.shape == target.shape == relation.shape == coefficients.shape):
             raise ValueError("edge_source, edge_target, edge_relation and stoichiometric_coefficient must be one per edge")
-        stated_key = (relation * number_of_nodes + target) * number_of_nodes + source
+        # A carrier edge sits in the stack under cosubstrate_of or coproduct_of, not under the graph's relation the
+        # caller passes, so its coefficient is keyed by the relation it has there (decision 9.189).
+        stack_relation = relation
+        if self.carrier_edge_stated_key.numel() and COSUBSTRATE_RELATION in self.relation_names:
+            is_carrier_edge = torch.isin((relation * number_of_nodes + target) * number_of_nodes + source,
+                                         self.carrier_edge_stated_key.to(relation.device))
+            stack_relation = relation.clone()
+            for graph_relation_name, carrier_relation_name in ((SUBSTRATE_RELATION, COSUBSTRATE_RELATION),
+                                                               (PRODUCT_RELATION, COPRODUCT_RELATION)):
+                stack_relation[is_carrier_edge & (relation == self.relation_names.index(graph_relation_name))] = \
+                    self.relation_names.index(carrier_relation_name)
+        stated_key = (stack_relation * number_of_nodes + target) * number_of_nodes + source
         order = torch.argsort(stated_key)
         sorted_key, sorted_coefficient = stated_key[order], coefficients[order]
         wanted_row = self.bottleneck_edge_relation * number_of_nodes + self.bottleneck_edge_target
@@ -1679,7 +1706,7 @@ class LinearResponseEncoder(nn.Module):
         # refuses a demand below 1, and rightly: a demand below 1 would raise availability across a step and take the
         # bottleneck out of [0, 1]. A fraction is therefore clamped to 1 and the count is reported, because clamping is
         # a deviation from the stoichiometry and not a reading of it.
-        # Decision 9.65, ruled 14 December 2026: the coefficient of a relation in
+        # Decisions 9.65 and 9.189: the coefficient of a relation in
         # RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD is a yield and not a cost, so the entry keeps demand 1. This
         # runs before the clamp below, so such an entry is counted here and not as a fraction clamped up.
         entry_reads_a_stated_yield = torch.zeros_like(stated, dtype=torch.bool)
@@ -1690,10 +1717,15 @@ class LinearResponseEncoder(nn.Module):
         stated = torch.where(entry_reads_a_stated_yield, torch.ones_like(stated), stated)
         demand = stated.clamp(min=1.0)
         self.set_bottleneck_edge_demand(demand)
+        carrier_consumer_entries_above_one = 0
+        if COSUBSTRATE_RELATION in self.relation_names:
+            carrier_consumer_entries_above_one = int(((demand > 1.0) & (
+                self.bottleneck_edge_relation == self.relation_names.index(COSUBSTRATE_RELATION))).sum())
         return {"bottleneck_entries": int(len(demand)), "entries_with_a_stated_coefficient": int(matched.sum()),
                 "entries_above_one": int((demand > 1.0).sum()), "largest_demand": float(demand.max()),
                 "entries_clamped_up_from_a_fraction": int((stated < 1.0).sum()),
-                "entries_left_at_one_for_a_stated_yield": entries_left_at_one_for_a_stated_yield}
+                "entries_left_at_one_for_a_stated_yield": entries_left_at_one_for_a_stated_yield,
+                "carrier_consumer_entries_above_one": carrier_consumer_entries_above_one}
 
     def set_bottleneck_edge_demand(self, demand: Tensor | None) -> None:
         """Per adjacency entry (bottleneck_edge_source, bottleneck_edge_target), how many copies of the source the step

@@ -174,14 +174,15 @@ def test_the_validation_fold_rotates_with_the_seed(registered_rules):
 def test_the_relations_whose_coefficient_is_a_yield_agree_between_the_rule_and_the_encoder(registered_rules):
     """Decision 9.65, ruled 14 December 2026 as an erratum to amendment item 32b: a `product_of` edge's coefficient is
     how many copies of the product one turnover makes, so the bottleneck entry keeps demand 1 instead of dividing by
-    it. The encoder names the exempt relations in one tuple and the rule holds the same list."""
+    it. Decision 9.189, ruled 24 December 2026, adds `coproduct_of`, the relation the encoder gives a carrier's
+    `product_of` edge. The encoder names the exempt relations in one tuple and the rule holds the same list."""
     from mechanistic_pathway_learning.models import linear_response_encoder
 
     registered = tuple(registered_rules["stoichiometric_demand_yield_relations"]["value"])
     assert registered == linear_response_encoder.RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD, (
         "the relations whose stated coefficient is read as a yield differ between configs/registered_rules.json and "
-        "the encoder; decision 9.65 registers product_of alone")
-    assert linear_response_encoder.PRODUCT_RELATION in registered
+        "the encoder; decisions 9.65 and 9.189 register product_of and coproduct_of")
+    assert registered == (linear_response_encoder.PRODUCT_RELATION, linear_response_encoder.COPRODUCT_RELATION)
 
 
 def test_the_registration_points_at_the_rule_file_rather_than_restating_the_rules():

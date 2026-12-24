@@ -2254,7 +2254,7 @@ tuples, and `tests/test_registered_defaults.py` now holds both.
 **b. Item 20's per-edge stoichiometric demand.** The graph build writes `stoichiometric_coefficient` on its reaction
 edges, where before it read the coefficient for `is_substrate = coefficient < 0` and discarded the magnitude;
 `LinearResponseEncoder.set_bottleneck_edge_demand_from_edges` maps it onto the bottleneck adjacency, keyed on
-(relation, target, source); and the trainer calls it and records the counts. Four things are registered with it:
+(relation, target, source); and the trainer calls it and records the counts. Five things are registered with it:
 
 - a **derived** relation keeps demand 1, because `depletes_substrate` and `product_opposes` are built by the
   encoder from `substrate_of` and `product_of` and have no coefficient of their own in the edge table;
@@ -2275,7 +2275,22 @@ edges, where before it read the coefficient for `is_substrate = coefficient < 0`
   value `["product_of"]`, registered on 24 December 2026 so that the erratum's commit could carry the `Amends:`
   trailer this mechanism needs (the owner, asked whether the demand should take a rule id of its own: "First option
   please"); `tests/test_registration_matches_the_code.py` asserts it against the encoder's
-  `RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD`.
+  `RELATIONS_WHOSE_STATED_COEFFICIENT_IS_A_YIELD`. **Extended 24 December 2026** (decision 9.189): the rule's value is
+  `["product_of", "coproduct_of"]`, `coproduct_of` being the relation the encoder gives a carrier's `product_of` edge.
+  Of the 2,425 edges above, 458 are such carrier edges and had sat at demand 1 through the key mismatch of the next
+  bullet, so this erratum changed the demand of the other 1,967;
+- a **carrier's consumer edge takes its stated coefficient**, an erratum of 24 December 2026 under decision 9.189
+  (ruled by the owner that day: asked "do you rule that carriers take their stated demand, so that I build the
+  change?", "Yes"). The encoder holds a carrier's `substrate_of` edge under `cosubstrate_of`, and until this erratum
+  the stated coefficient was keyed by the graph's relation and found no entry, so every carrier entry stayed at demand
+  1. No ruling had set that, and this list named only the derived relations as keeping 1. The setter now moves a
+  carrier edge's coefficient to the relation its edge has in the stack. On release v0.5, 466 of the 954 carrier
+  consumer edges state a coefficient above 1: 430 aminoacyl-tRNA species entering the 23 reactions of the Protein
+  assembly subsystem and 36 cofactor stoichiometry of 2 to 4. Measured before the change landed, in the `all_cells`
+  class: it lowers the bottleneck at the same 29 of about 40,700 reached nodes for 2,283 of the 2,493 perturbations, by
+  at most 7-fold; the other classes were not measured, their weights not being on the disk
+  (`docs/records/2026-12/carrier_demand_check_2026-12-24.md`). The commit carries an `Amends:` trailer for
+  `stoichiometric_demand_yield_relations`.
 
 **c. Decision 4.11, the linear-response encoder reads `edge_weight` in its propagation adjacency.** Before this the
 weight scaled a drug's mechanism (entry) edges only, so item 13's six conductance weights were inert in this

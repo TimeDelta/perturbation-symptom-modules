@@ -1,0 +1,228 @@
+{
+ "release": "v0.5",
+ "class": "all_cells",
+ "perturbations": 2493,
+ "perturbations_by_type": {
+  "gene": 2232,
+  "drug": 261
+ },
+ "reaching_a_newly_charged_carrier": 2283,
+ "with_a_changed_bottleneck": 2283,
+ "with_a_changed_bottleneck_by_type": {
+  "gene": 2022,
+  "drug": 261
+ },
+ "positive_labels_of_those": 8177,
+ "positive_labels_in_all": 8623,
+ "nodes_changed_per_affected_perturbation": {
+  "count": 2283.0,
+  "mean": 29.0,
+  "std": 0.1,
+  "min": 27.0,
+  "25%": 29.0,
+  "50%": 29.0,
+  "75%": 29.0,
+  "max": 29.0
+ },
+ "share_of_reached_nodes_changed_median": 0.0007127408572552104,
+ "smallest_ratio_per_affected_perturbation": {
+  "count": 2283.0,
+  "mean": 0.1429,
+  "std": 0.0,
+  "min": 0.1429,
+  "25%": 0.1429,
+  "50%": 0.1429,
+  "75%": 0.1429,
+  "max": 0.1429
+ },
+ "ratio_of_changed_pairs": {
+  "0.5 to 1": 18258,
+  "0.1 to 0.5": 47943
+ },
+ "distinct_nodes_changed_for_some_perturbation": 29,
+ "those_nodes_by_type": {
+  "metabolite": 9,
+  "reaction": 20
+ },
+ "changed_reactions_by_subsystem": {
+  "Protein assembly": 7,
+  "Transport reactions": 6,
+  "Protein degradation": 3,
+  "Exchange/demand reactions": 2,
+  "Nicotinate and nicotinamide metabolism": 1,
+  "Folate metabolism": 1
+ },
+ "nodes_changed_for_the_most_perturbations": [
+  {
+   "node": "haptoglobin",
+   "type": "metabolite",
+   "perturbations": 2283,
+   "smallest_ratio": 0.20000000298023224
+  },
+  {
+   "node": "GM2A",
+   "type": "metabolite",
+   "perturbations": 2283,
+   "smallest_ratio": 0.3333333432674408
+  },
+  {
+   "node": "LPL",
+   "type": "metabolite",
+   "perturbations": 2283,
+   "smallest_ratio": 0.1428571492433548
+  },
+  {
+   "node": "haptoglobin",
+   "type": "metabolite",
+   "perturbations": 2283,
+   "smallest_ratio": 0.20000000298023224
+  },
+  {
+   "node": "LPL",
+   "type": "metabolite",
+   "perturbations": 2283,
+   "smallest_ratio": 0.1428571492433548
+  },
+  {
+   "node": "LPL",
+   "type": "metabolite",
+   "perturbations": 2283,
+   "smallest_ratio": 0.1428571492433548
+  },
+  {
+   "node": "Exchange of haptoglobin",
+   "type": "reaction",
+   "perturbations": 2283,
+   "smallest_ratio": 0.20000000298023224
+  },
+  {
+   "node": "mitothioredoxin",
+   "type": "metabolite",
+   "perturbations": 2283,
+   "smallest_ratio": 0.5
+  },
+  {
+   "node": "glycyl-tRNA(gly) phosphorylation",
+   "type": "reaction",
+   "perturbations": 2283,
+   "smallest_ratio": 0.3333333432674408
+  },
+  {
+   "node": "glycyl-tRNA(gly) phosphorylation",
+   "type": "reaction",
+   "perturbations": 2283,
+   "smallest_ratio": 0.25
+  },
+  {
+   "node": "glycyl-tRNA(gly) phosphorylation",
+   "type": "reaction",
+   "perturbations": 2283,
+   "smallest_ratio": 0.20000000298023224
+  },
+  {
+   "node": "glycyl-tRNA(gly) phosphorylation",
+   "type": "reaction",
+   "perturbations": 2283,
+   "smallest_ratio": 0.5
+  }
+ ],
+ "most_affected_perturbations": [
+  {
+   "perturbation": "ZSCAN10",
+   "type": "gene",
+   "nodes_reached": 40688,
+   "nodes_changed": 29,
+   "smallest_ratio": 0.1428571492433548,
+   "positive_labels": 3
+  },
+  {
+   "perturbation": "AAAS",
+   "type": "gene",
+   "nodes_reached": 40689,
+   "nodes_changed": 29,
+   "smallest_ratio": 0.1428571492433548,
+   "positive_labels": 1
+  },
+  {
+   "perturbation": "AARS1",
+   "type": "gene",
+   "nodes_reached": 40690,
+   "nodes_changed": 29,
+   "smallest_ratio": 0.1428571492433548,
+   "positive_labels": 4
+  },
+  {
+   "perturbation": "AASS",
+   "type": "gene",
+   "nodes_reached": 40689,
+   "nodes_changed": 29,
+   "smallest_ratio": 0.1428571492433548,
+   "positive_labels": 3
+  },
+  {
+   "perturbation": "ABAT",
+   "type": "gene",
+   "nodes_reached": 40689,
+   "nodes_changed": 29,
+   "smallest_ratio": 0.1428571492433548,
+   "positive_labels": 1
+  },
+  {
+   "perturbation": "ABCB1",
+   "type": "gene",
+   "nodes_reached": 40688,
+   "nodes_changed": 29,
+   "smallest_ratio": 0.1428571492433548,
+   "positive_labels": 1
+  },
+  {
+   "perturbation": "ABCC2",
+   "type": "gene",
+   "nodes_reached": 40688,
+   "nodes_changed": 29,
+   "smallest_ratio": 0.1428571492433548,
+   "positive_labels": 1
+  },
+  {
+   "perturbation": "ABCC8",
+   "type": "gene",
+   "nodes_reached": 40688,
+   "nodes_changed": 29,
+   "smallest_ratio": 0.1428571492433548,
+   "positive_labels": 4
+  },
+  {
+   "perturbation": "ABCC9",
+   "type": "gene",
+   "nodes_reached": 40688,
+   "nodes_changed": 29,
+   "smallest_ratio": 0.1428571492433548,
+   "positive_labels": 2
+  },
+  {
+   "perturbation": "ABCC9 (gain of function)",
+   "type": "gene",
+   "nodes_reached": 40688,
+   "nodes_changed": 29,
+   "smallest_ratio": 0.1428571492433548,
+   "positive_labels": 1
+  },
+  {
+   "perturbation": "ABCD1",
+   "type": "gene",
+   "nodes_reached": 40690,
+   "nodes_changed": 29,
+   "smallest_ratio": 0.1428571492433548,
+   "positive_labels": 4
+  },
+  {
+   "perturbation": "WNT7B",
+   "type": "gene",
+   "nodes_reached": 40688,
+   "nodes_changed": 29,
+   "smallest_ratio": 0.1428571492433548,
+   "positive_labels": 1
+  }
+ ],
+ "seconds": 169
+}

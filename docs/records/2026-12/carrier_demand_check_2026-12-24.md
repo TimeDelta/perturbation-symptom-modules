@@ -79,3 +79,35 @@ carrier edges that already sat at demand 1 through the key mismatch, so the erra
   view, but the built reading already does the same to the main substrates of the same lumped reactions, so keeping
   carriers at 1 on that ground alone would treat one reaction's substrates in two ways. That last sentence is
   reasoning from the registration's own texts and the counts above, not from a source.
+
+## Added 24 December 2026: the bottleneck under both settings, and the ruling
+
+The owner asked for the measurement before ruling ("Sure. Why not?"). It was run the same day on release v0.5 with the
+code at `93a6f130`, through `experiments/run_main_model.build_models` and the tested model's registered flags, over
+all 2,493 perturbations. The script and its summary are beside this record, in `carrier_demand_check_2026-12-24/`.
+Two inputs differ from the registered run and neither enters the bottleneck of the class measured: the node
+descriptor table, which was not on the disk, and extracellular coupling, which pools every class but `all_cells`. The
+one class is `all_cells`, weight 1 at every node, which is a class of the real weight table; the other classes'
+weights were not on the disk.
+
+| | |
+|---|---|
+| perturbations reaching a carrier consumer edge that states a coefficient above 1 | 2,283 of 2,493 (2,022 genes and all 261 compounds) |
+| perturbations with a changed bottleneck | the same 2,283 |
+| nodes reached by such a perturbation, median | 40,688 of 49,652 |
+| nodes whose bottleneck changes | the same 29 for each (27 for three): 9 protein pools and 20 reactions |
+| largest reduction | 7-fold; 47,943 changed pairs between a tenth and a half, 18,258 between a half and one, none below a tenth |
+| the 20 reactions by subsystem | Protein assembly 7, Transport reactions 6, Protein degradation 3, Exchange/demand reactions 2, Nicotinate and nicotinamide metabolism 1, Folate metabolism 1 |
+| the 210 unchanged perturbations | genes reaching a median of 2 nodes |
+
+This withdraws two statements of the section "What the count is made of". The perturbations a ruling touches are
+2,283 and not the 41 seeded on a carrier's producer, because nearly every perturbation reaches nearly every node. And
+no route is divided by a carrier's whole coefficient, because the bottleneck takes the widest route and one with a
+smaller demand exists into each of those reactions. Still not measured: the other classes and any prediction.
+
+**Ruled by the owner on 24 December 2026**: asked "do you rule that carriers take their stated demand, so that I
+build the change?", "Yes". It is decision 9.189 of `docs/open_decisions.md`, built the same day: the setter keys a
+carrier edge's coefficient by the relation its edge has in the stack, and `coproduct_of` joins the registered rule
+`stoichiometric_demand_yield_relations`. Point 1 of "What was wrong" is corrected in that commit, and the reading of
+point 3 is the one built. After the change the script's assertion that no carrier entry is charged as built no longer
+holds; the script is kept as the measurement was run.

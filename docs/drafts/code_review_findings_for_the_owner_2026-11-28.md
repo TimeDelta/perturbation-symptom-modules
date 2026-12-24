@@ -401,7 +401,9 @@ through the trainer's own loader and the carrier rule `all`: 1,928 carrier edges
 stating a coefficient above 1 (430 of them aminoacyl-tRNA species entering the 23 Protein assembly reactions, 36
 cofactor stoichiometry of 2 to 4) and 974 on the yield side with 458 above 1, the largest 533 on both.
 `docs/records/2026-12/carrier_demand_check_2026-12-24.md` holds the method, what a ruling would touch and a check of
-this finding against decision 9.65's erratum.
+this finding against decision 9.65's erratum. **Ruled and built 24 December 2026** (decision 9.189): carriers take
+their stated demand, on the owner's "Yes". The stated edges are keyed by the relation they hold in the stack, the
+first of the two fixes proposed below, and `coproduct_of` joins the yield rule of decision 9.65.
 
 **Proposed fix.** For the owner, not made. It changes the bottleneck of the tested linear-response model wherever a
 carrier edge states a coefficient above 1, and the stoichiometric_demand counts in the run record; no registered value
