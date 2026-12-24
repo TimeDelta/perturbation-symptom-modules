@@ -932,3 +932,33 @@ transcript address, then the dates of the session, then its summary.
   values for the signed-measures candidate; term-level matching in place of the top-level comparison; filing the
   report as a record with its sources checked and its bibliography entries built. The thread ran on Fable 5.2
   (`claude-fable-5-2`), and the commit message for this entry was written on Opus.
+- https://claude.ai/code/project/thread/cshk_01JCWEKKy69TqRmUt4GW8SFFKwCvoQfP3qCfaQLyLT6EQu — 11 and 24 December
+  2026. A thread of the owner's project workspace, started by its coordinator to fix two things the coordinator had
+  flagged while importing the Code session's memory. Both landed on `main` at `7b93828f`, with the suite at 3,497
+  passed and 52 skipped. **Text addressed to an AI, removed from the repository**: the three Consensus search outputs
+  saved under `docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07/opus_check/opus_G3/consensus/`
+  (`q1_subtypes_differential.txt`, `q2_pharmacology_classification.json`, `q3_symptom_domain_nma.txt`) each ended with
+  the connector's block headed "IMPORTANT INSTRUCTIONS", which tells the assistant how to format citations, hyperlink
+  titles and report a preprint. The coordinator's note named only the q2 file; a sweep of `docs/records` found it in
+  three saved outputs and in about thirty reports that quote it while reporting it. The session first replaced the
+  block with a dated redaction note; the owner refused that ("don't just redact it. if this is injected text, then
+  remove it completely"), and it was deleted outright from all three, the q2 file left as valid JSON (`8ed51bb9`). The
+  reports that quote it are left as they are, since reporting such text is what `CLAUDE.md` asks for, and nothing in
+  the block was acted on. **Decision 9.172**: the owner's preference, given in the project chat that day ("i prefer new
+  behavior to be on by default otherwise it builds up over time with a bunch of flags needed to run the right
+  experiment"), met 9.80 (a), which 9.171 (2) had kept but which was built behind a switch that was off by default.
+  Asked to fix it, the session recorded 9.172 and switched it on: unset, `--secondary-coupling-gain` now resolves to
+  `capped_by_primary` with the linear-response encoder and to `free` with any other encoder, which has no relation
+  gains to cap, and the encoder's own default is `capped_by_primary` (`cd089fb1`). `free` stays as the way to turn the
+  cap off and is still left out of a run's fingerprint, so a run under the model before 9.80 (a) keeps the fingerprint
+  it had; a run under the new default is fingerprinted as changed. The cap adds no parameter and keeps the parameters'
+  draws, so a checkpoint of either setting loads into the other. The row records the general rule for later switches
+  and does not sweep the switches that were off by default before 11 December 2026. **Documents**: the study sheet's
+  passage on 9.80 said the cap was "built behind a switch that is off by default", which 9.172 makes untrue, so it was
+  corrected in the doc and the repository copy re-exported at revision 278, with the 29 diagrams and passages that
+  depict `linear_response_encoder.py`, `run_main_model.py` or row 9.80 re-stamped (`916d7563`); no diagram states the
+  switch's default. **Process notes**: the first pass redacted rather than removed, which the owner corrected; this
+  container had no PyTorch until it was installed, so the suite could not run at first; and
+  `experiments/extract_study_sheet_reads.py` cannot run in a project thread, which has no session transcripts on disk,
+  so the view and the export were taken from the saved tool-result files instead. **Still owed**: nothing from this
+  thread. The session ran on Opus 5.5, and on Opus 5 for this entry.
