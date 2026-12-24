@@ -184,11 +184,29 @@ scikit-learn, which is not in the container. The three new tests are unexecuted.
 
 ## What is owed
 
-- **The suite, which decides whether this lands.** Unrun here: no install ruling for this session and no scikit-learn
-  in the container. Flipping the default changes what the shared `scored_lockbox` fixture produces, so that fixture is
-  pinned to `--bootstrap-level row` and the tests about the unit, the percentiles, Holm and the readings keep their
-  meaning; the level has its own tests at the registered default. That surgery is unverified and is the part most
-  likely to need another pass.
+- **Four lines of the study sheet, which are the owner's to write.** The suite was run on 24 December 2026 with the
+  owner's install ruling: **3,741 passed, 58 skipped, 4 failed**, the four being
+  `tests/test_study_sheet_diagrams_current.py`. They are the stamp mechanism working: three diagrams and one passage
+  depict the bootstrap or the registered rules and were checked before this change. Each needs a line about the seeds
+  before it can honestly be stamped:
+  - `2d0e94ac-2bbc`, "How the model is fit and tested", panel `score-b`: "Paired bootstrap over leakage groups, 4,000
+    resamples, the same rows for every model; one-sided p".
+  - `64d7b2e6-81e2`, "Seven stages, as decided", panel `score-b`: "Mean over folds; bootstrap over groups, 0.05, no
+    floor, 4,000".
+  - `d282955a-f81a`, "From perturbation to symptom score in seven stages", panels `score-a` and `score-b`: "1/7 held
+    out; paired bootstrap over leakage groups", "One-sided 0.05, no floor, 4,000 resamples".
+  - `mtp7zsmsxgy.1602`, "the registered model (lead and table .1944)": the table needs a `bootstrap_level` row beside
+    `bootstrap_unit` / `num_bootstrap`.
+  Four others were checked one by one and stamped again, because none of them depicts the level or the rule count: the
+  two robustness-and-exploratory-arms diagrams, "arms cannot change the verdict" and "lockbox touched once" (the
+  SCORED marker and decision 1.1, neither touched here).
+- **A staleness that predates this change:** the study sheet's lead at line 659 reads "Thirteen rules ... sixteen
+  amendments", while `origin/main` carried fourteen and seventeen before this change and fifteen and eighteen after.
+  The count was already wrong; this makes it wrong by two.
+- The diagram sources carrying those panels are in the repository and are a session's to write
+  (`docs/study_sheet_figures/sources/`), but a source edit needs the PNG rendered again
+  (`tests/test_study_sheet_copy_current.py` checks the figure against its source) and the document exported at a new
+  revision, and the document is the owner's.
 - A decision row, if the owner wants one. It is no longer needed to make the finding visible, since item 55 and the
   registered rule now carry it, but the draft is in `/mnt/project-files/bootstrap-level-9-38-2026-12-24/`.
 - The owner's word on the two readings inside the shared divisor above, which are this session's. They change what the
