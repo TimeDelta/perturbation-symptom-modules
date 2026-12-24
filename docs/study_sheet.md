@@ -71,7 +71,7 @@ only if H1 is confirmed\
 3\. Controls, run for every seed\
 Permuted labels · within degree quintiles, · lockbox and development · permuted apart\
 Rewired graph · 50 swaps per edge, within · each relation; encodes and · drug entry edges held fixed\
-Six baselines · popularity: plain, by degree, · by type, by type and degree; · random walk with restart, TransE · + study volume (9.186), not built · best baseline chosen per reading\
+Seven baselines · popularity: plain, by degree, · by type, by type and degree; · random walk with restart, TransE, · study volume (the item 38(g) counts) · best baseline chosen per reading\
 4\. Score the lockbox once · Readings: macro and micro AUPRC, both again within degree strata, and the two rewiring differences · Paired bootstrap over leakage groups, 4,000 resamples, the same rows for every model; one-sided p\
 5\. H1: the model beats the best baseline on all four non-rewiring readings · p(H1) = the largest of the four p-values, at one-sided 0.05 (decision 9.78); no magnitude floor · One tested model (tested\_models), so no correction across models\
 6\. Then Holm over H2 and P1 at the same level · H2, graph content: H1 and both rewiring readings above zero · P1, the pathway test, claimed only behind its stability and faithfulness gates G1 and G2 · The two permuted-label readings are reported with their intervals, outside both hypotheses\
