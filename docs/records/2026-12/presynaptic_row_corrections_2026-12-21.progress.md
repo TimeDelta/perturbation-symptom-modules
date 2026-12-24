@@ -700,3 +700,57 @@ copies (all in `data/raw/public_pages/fable_2026-12-21_presynaptic_row_correctio
   section, whose sources were read on 21 December, plus the second source per row that Group C still lacks.
 - Nothing was committed or pushed, no CSV row was edited, no decision row was touched, no model code was read,
   nothing was measured on any graph and no licence was verified.
+
+## Step 23 (the session itself, on Fable, 24 December 2026: Group D's last searches and its section)
+
+- The owner set the session's model to Fable on 24 December 2026, having been offered that as one of three ways past
+  six subagent passes that each fell back from Fable (steps 6, 8, 12, 14, 16, 20). So this step was done by the
+  session and not by a subagent, which is what the owner chose.
+- Row 21, the fourth search that step 11 left as the next step: whether any functional source ties the excitation of
+  raphe serotonergic neurons to a subtype, by way of an alpha-1b knockout measured in the raphe. Four records, all
+  read at abstract level and saved as `pubmed_metadata_group_d_fourth_search.json` (8416ea20...). The knockout line
+  exists and is used, but what it is used for is behaviour and cortical transmitter levels: Salomon et al. 2006
+  (PMC1464364) measure cortical serotonin after a releasing agent, Tassin 2008 is a review of the same programme,
+  and Salomon et al. 2007 measures locomotion. None measures raphe firing or raphe release. So the search is
+  answered in the negative and row 21's gene has no functional subtype source.
+- Full-text routes tried for the two papers that could still have changed the reading, and now exhausted:
+  - PMC1464364 (Salomon 2006): the PubMed connector returned no full text ("PMC sent no full text for PMC1464364");
+    the PubMed Central article page answered with a check that the visitor is human, which is a refusal; Europe PMC's
+    `fullTextXML` answered HTTP 500 on two attempts spaced apart, which the owner's ruling treats as transient and
+    not a refusal, so it may be retried later.
+  - PMID 30981866 (Ohashi 2019, the lamina X paper): `https://doi.org/10.1016/j.neuroscience.2019.04.004` redirects
+    to Elsevier's linking hub, which served a 2,636-byte stub (saved as `pages/4620c8fdd4ce91aa.html`), and
+    www.sciencedirect.com answered HTTP 403, a refusal, which was not worked around. No PubMed Central copy exists.
+    So this row rests on its abstract, and is marked as such in the report.
+- Rows 86 and 95: the saved full text of PMID 34980215 was read again for any statement about miniature currents,
+  tetrodotoxin, glycine or the terminal. It makes none; its only terminal statements concern alpha-2 receptors on
+  primary afferents and glutamate release. That fixes the division of labour the report now states: the 2000 paper
+  carries the site and both transmitters, the 2022 paper carries the gene, and row 95's glycinergic population is
+  named by subtype only in lamina X.
+- Group C's second sources, which the owner's multi-source rule of 8 November 2026 leaves owed: three independent
+  groups' knockout studies found and saved as `pubmed_metadata_group_c_second_sources.json` (723ff678...), covering
+  alpha4 and alpha5 (Salminen et al. 2004, the Boulder group), alpha6 and the terminal site (Champtiaux et al. 2003)
+  and beta3 (Cui et al. 2003). None changes a sign or a restriction the Group C section proposes.
+- The Group D section and the Group C second-source section were written into the report in this step.
+
+## Step 24 (the model fell back from Fable to Opus, as in steps 6, 8, 12, 14, 16 and 20)
+
+- The model changed from Fable 5.2 to Opus 5 immediately after the report sections of step 23 were appended. Whether
+  the fallback happened during the writing or after it cannot be told from here, so, as step 20 did for step 19,
+  **the Group D section and the Group C second-source section are not certified as written on Fable** and are
+  flagged for a Fable recheck before they are relied on, which is what CLAUDE.md's "Research done on another model"
+  bullet asks of research whose model is in doubt. The searches and the reading of step 23 were made while the
+  session was on Fable.
+- What does not depend on the model, and stands either way: every quotation in the two new sections was checked
+  against the saved sources on Opus, which CLAUDE.md allows there as a mechanical step. 19 quotations, 0 not found.
+  The saved records and pages named in step 23 are on disk with their digests.
+- What a Fable recheck owes: the judgement in each section, not the reading. In particular whether row 95's lamina X
+  source names the gene for a lamina II row, which the section puts to the owner rather than settling, and whether
+  row 21's negative search result supports the proposal that the row takes no gene.
+- The checker reports 35 other pieces not found, none of them from the sections written on 24 December. They are of
+  two kinds, both pre-existing: the earlier steps of this log spell Greek letters out where their sources write them
+  as Greek, which the checker's own docstring records; and the report puts the session's own phrases and the owner's
+  ruling in straight double quotes ("Restrict row 9 to CPu", "Groups C and D: not completed"), which the checker then
+  reads as source quotations. Neither is a wrong quotation. Rewording another session's committed text to satisfy
+  the checker was not done here.
+- Nothing was measured on any graph, no CSV row was edited and no licence was verified.
