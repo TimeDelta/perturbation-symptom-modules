@@ -815,6 +815,28 @@ transcript address, then the dates of the session, then its summary.
   9.167 and 9.170, and 37f's saturation with the contraction comments rewritten (9.171 (1)); a ruling on 9.168; P5's
   coverage, the owner's rulings O1 to O12 and P9 on Fable (9.174); the per-resource OmniPath licence ruling (9.164); a
   destination for the audit export. The session ran on Opus, with its research in Fable subagents.
+- https://claude.ai/code/project/thread/cshk_01JCWEKJkRrtMt63pgU4KJCRT5g1xYAJXVULus2CRfBuKc — 15 and 24
+  December 2026. Whether gene nodes belong in the nucleus compartment, which became decision 9.179 on whether
+  protein nodes, and so gene nodes, carry a compartment at all. The session first answered from what reads the
+  column today: gene rows are written with no compartment field in either layer of
+  `graph/build_physiology_graph.py`, and item 22a registers that every gene, protein and compound node takes no
+  compartment pH weight. The owner rejected that framing - "right but what i'm saying is without the assumption
+  that compartments will always be only pH and a couple other tiny things" - and the general question was taken
+  up instead. Three findings came out of it: a blanket nucleus label is wrong for the 13 mitochondrially-encoded
+  genes, which the graph holds as gene nodes; `compartment` is not a neutral location field, because only
+  `is_transport` reactions join compartments, so a compartment on a gene while the regulating protein has none
+  makes every `regulates_transcription_of` edge a cross-compartment edge that is not a transport reaction; and
+  protein localisation is uncompartmentalised not by a ruling but because no source resolves it per interaction,
+  UniProt giving a set of locations per entry and OmniPath, CollecTRI and ChEMBL naming none, which the split
+  already refuses to divide on. Reactome-layer `protein_entity` nodes do carry a compartment, so the two routes
+  put to the owner are leaning the signalling layer on Reactome where it covers the same edges, or ruling how an
+  edge end is assigned where a UniProt entry names several locations. The owner first said to leave it as it was,
+  then asked for the decision row, which landed with the regenerated pages (`0e100364`, `80274838`; 3,667 tests
+  passed, 57 skipped). Their ruling on process: a change that only opens a decision row does not need the full
+  suite, but the row's markdown escaping is checked - this one is one physical line of 3,414 characters with four
+  pipes, three cells and balanced emphasis and backticks. Nothing is built, and 9.179 waits on the owner. The
+  session ran on Opus and needed no research pass: every citation is to code or documents already in the
+  repository.
 - https://claude.ai/code/project/thread/cshk_01JCWEKGoxdWLuPyjsZ6fr6WBqrX3zLFchXrH8mTmRNBse —
   24 December 2026. The project thread "Assess pairing-invariant MDL suggestion": it assessed an outside assistant's
   proposal to change the leaf code of the simulated nosology's class rule (`fit_nosology`), over three rounds the
