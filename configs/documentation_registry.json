@@ -6279,6 +6279,12 @@
       "recorded": "2026-12-24",
       "append_only": true,
       "what": "the detail behind the owner's ruling of 24 December 2026 on the two merged identities of decision 9.117's group (iii) that are not enantiomers, \"Keep them merged\": what each pair is read at ChEMBL and EBI's UniChem (sodium oxybate the sodium salt of gamma-hydroxybutyrate, deutetrabenazine tetrabenazine deuterated on both methoxy groups), that both merges already carried a justification and neither was open, what the merge pools and what it does not (presence only, since deutetrabenazine's statements arrive through OnSIDES alone and those rows carry no frequency), the one FDA pharmacogenetic row the merge discards, the cost it accepts on six scored constructs, whether 9.121 C5's revisit condition is met, and the split that was costed and not taken"
+    },
+    "docs/records/2026-12/valbenazine_identifier_and_targets_2026-12-24.md": {
+      "class": "record",
+      "recorded": "2026-12-24",
+      "append_only": true,
+      "what": "the check at source of valbenazine's identifier and its targets for decision 9.117, and the owner's ruling of 24 December 2026 on which VMAT2 affinity the row carries: what UniChem, ChEMBL and the INGREZZA and tetrabenazine labels say, why the target list stays at SLC18A2 alone, three corrections to the row's own account (an unhedged quotation of section 12.1, ChEMBL's hierarchy not joining valbenazine to tetrabenazine, and the two drugs' metabolite profiles differing), the departure from the affinity rule of 9 October 2026 that keeping the label's 6.82 leaves registered nowhere, and what was not read"
     }
   }
 }

@@ -579,8 +579,8 @@
   },
   "9.117": {
    "class": "owner",
-   "reason": "dextromethorphan's reading, valbenazine's identifier and targets",
-   "row_sha256": "8fd9f73453cf93fa8f216af23cd55e3d97bc3c10d52117bf6ba99ae8ed06f916",
+   "reason": "dextromethorphan's part (a) reading",
+   "row_sha256": "d9c1357b2ec9514c6e2a81077ca39e42f34ae2e2498d3ddbfa051939d5a63389",
    "checked": "2026-12-24"
   },
   "9.118": {
