@@ -159,7 +159,7 @@
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8"
       },
       "checked": "2026-12-24",
-      "checked_at_commit": "f16fa805",
+      "checked_at_commit": "46e48cd3",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
       "source_sha256": "6ce03759f6cade84e92ef0340e4e096d569e56b84d0dd4b7910b7d437f4e1476",
