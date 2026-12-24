@@ -4805,9 +4805,9 @@ slowed thought only and HPO has no term for slowed movement, so these gene label
 
 
 **e. What scoring does with the list, unchanged.** Each fine construct is a symptom for every registered rule. A
-construct enters the macro average with at least five positives and one negative (`minimum_positives_to_score` in
-`configs/registered_rules.json`, unchanged). The macro average takes the constructs with at least five positives in
-the held-out set, fixed in the lockbox file. The micro average takes every scored construct. Which constructs are
+construct enters the macro average with at least five kept positive pairs, and no negative is required for admission
+(`minimum_positives_to_score` in `configs/registered_rules.json`, unchanged). The macro average takes the constructs
+with at least five positives in the held-out set, fixed in the lockbox file. The micro average takes every scored construct. Which constructs are
 scored is a count on the rebuilt table and is not registered here. The constructs with no MedDRA term, or with no
 HPO root, may fall below the minimum. The rule handles that without a decision, as 9.116 noted. No coarse construct
 is scored in the confirmatory test: a merge of fine constructs is read from the fitted model (9.58: "the
