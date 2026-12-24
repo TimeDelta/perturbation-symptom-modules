@@ -263,21 +263,25 @@ class SyntheticLockbox:
         real = {name: self.seed_mean_scores(lambda seed, name=name: self.baseline_predictions(name, "real", seed)[self.rows], "real") for name in BASELINE_NAMES}
         return {reading: max(BASELINE_NAMES, key=lambda name: real[name][reading]) for reading in score_confirmatory.H1_READINGS}
 
-    def per_seed_scores(self, model: str, labelling: str, model_variant: str, rows: np.ndarray | None = None) -> dict:
+    def per_seed_scores(self, model: str, labelling: str, model_variant: str, rows: np.ndarray | None = None,
+                        seeds: list[int] | None = None) -> dict:
         """Per seed: the model's reading scores and every baseline's, on the labelling's labels and the rows given."""
         values = {}
-        for seed in SEEDS:
+        for seed in (SEEDS if seeds is None else seeds):
             labels, mask = self.labels_and_mask(labelling, seed)
             model_scores = self.reading_scores(self.model_predictions(model, model_variant, seed), labels, mask, rows)
             baseline_scores = {name: self.reading_scores(self.baseline_predictions(name, labelling, seed)[self.rows], labels, mask, rows) for name in BASELINE_NAMES}
             values[seed] = (model_scores, baseline_scores)
         return values
 
-    def h1_differences(self, model: str, rows: np.ndarray | None = None, best: dict[str, str] | None = None) -> dict[str, float]:
-        """The four readings of H1: the seed mean of the model minus the best baseline of each reading, on real labels."""
+    def h1_differences(self, model: str, rows: np.ndarray | None = None, best: dict[str, str] | None = None,
+                       seeds: list[int] | None = None) -> dict[str, float]:
+        """The four readings of H1: the seed mean of the model minus the best baseline of each reading, on real labels.
+        seeds is the multiset averaged over, which --bootstrap-level seed_and_row draws with replacement."""
         best = self.best_baselines() if best is None else best
-        real = self.per_seed_scores(model, "real", "real", rows)
-        return {reading: float(np.mean([real[seed][0][reading] - real[seed][1][best[reading]][reading] for seed in SEEDS])) for reading in score_confirmatory.H1_READINGS}
+        averaged = SEEDS if seeds is None else seeds
+        real = self.per_seed_scores(model, "real", "real", rows, sorted(set(averaged)))
+        return {reading: float(np.mean([real[seed][0][reading] - real[seed][1][best[reading]][reading] for seed in averaged])) for reading in score_confirmatory.H1_READINGS}
 
     def expected_differences(self, model: str) -> dict[str, float]:
         """Every reading of the module docstring, on the lockbox rows."""
@@ -401,6 +405,62 @@ def test_main_resamples_perturbations_for_the_sensitivity_reading_from_the_boots
         assert sensitivity["readings"][reading]["upper_95"] == pytest.approx(np.quantile(finite, 0.975)), reading
         assert sensitivity["readings"][reading]["p_one_sided"] == pytest.approx((1 + np.sum(finite <= 0)) / (finite.size + 1)), reading
     assert sensitivity["p_h1"] == max(sensitivity["readings"][reading]["p_one_sided"] for reading in score_confirmatory.H1_READINGS)
+
+
+def test_main_averages_the_seeds_inside_each_resample_under_the_default_bootstrap_level(scored_lockbox) -> None:
+    """--bootstrap-level row is the default, so nothing registered moves until the owner rules on decision 9.38. The
+    synthetic lockbox is one leakage group, so every group resample is the lockbox itself; with the seeds averaged
+    inside each resample every deciding interval collapses to its point difference, which is the behaviour this scorer
+    has always had and what docs/preregistration.md line 221 describes."""
+    world, output = scored_lockbox
+    assert output["bootstrap_level"] == "row"
+    for model in (TESTED_MODEL, ROBUSTNESS_MODEL):
+        for reading, values in output["models"][model]["readings"].items():
+            assert values["lower_95"] == values["upper_95"] == pytest.approx(values["difference"]), (model, reading)
+
+
+def test_main_resamples_the_seeds_with_the_rows_under_seed_and_row_and_keeps_the_point_estimate(synthetic_lockbox, monkeypatch) -> None:
+    """--bootstrap-level seed_and_row is the two-level bootstrap of closed decision 9.38 and of
+    docs/preregistration.md lines 806 to 807: "resamples the five composite seeds and the leakage groups in each
+    replicate, reusing per-seed predictions with no retraining". Recomputed draw by draw here, so the order of the two
+    draws inside a replicate (rows first, then as many seed positions as there are seeds, from the same generator) and
+    the percentiles are all checked. The point estimate stays the plain mean over the five seeds."""
+    world = synthetic_lockbox
+    output = world.score(monkeypatch, "--bootstrap-level", "seed_and_row")
+    assert output["bootstrap_level"] == "seed_and_row"
+    best = world.best_baselines()
+    generator = np.random.default_rng(BOOTSTRAP_SEED)
+    resampled = {reading: [] for reading in score_confirmatory.H1_READINGS}
+    for _ in range(NUM_BOOTSTRAP):
+        rows = np.concatenate([np.arange(len(world.rows))])            # one leakage group, so the draw is the lockbox
+        generator.integers(0, 1, 1)                                    # the group draw the scorer makes first
+        drawn = [SEEDS[i] for i in generator.integers(0, len(SEEDS), len(SEEDS))]
+        for reading, value in world.h1_differences(TESTED_MODEL, rows, best, drawn).items():
+            resampled[reading].append(value)
+    entry = output["models"][TESTED_MODEL]
+    for reading, values in resampled.items():
+        values = np.array(values)
+        finite = values[np.isfinite(values)]
+        assert entry["readings"][reading]["lower_95"] == pytest.approx(np.quantile(finite, 0.025)), reading
+        assert entry["readings"][reading]["upper_95"] == pytest.approx(np.quantile(finite, 0.975)), reading
+        assert entry["readings"][reading]["p_one_sided"] == pytest.approx((1 + np.sum(finite <= 0)) / (finite.size + 1)), reading
+    assert entry["readings"]["macro"]["difference"] == pytest.approx(world.h1_differences(TESTED_MODEL, best=best)["macro"])
+
+
+def test_seed_and_row_widens_the_interval_the_default_level_collapses(synthetic_lockbox, monkeypatch) -> None:
+    """The level, not the unit, is what puts the seed variance in the interval. The lockbox here is one leakage group,
+    so the group bootstrap on its own has nothing to resample and every interval is a point; resampling the seeds too
+    gives an interval with width wherever the seeds disagree, which is the variance docs/preregistration.md line 221
+    records as missing."""
+    world = synthetic_lockbox
+    both = world.score(monkeypatch, "--bootstrap-level", "seed_and_row")
+    per_seed = world.per_seed_scores(TESTED_MODEL, "real", "real")
+    best = world.best_baselines()
+    spread = [per_seed[seed][0]["macro"] - per_seed[seed][1][best["macro"]]["macro"] for seed in SEEDS]
+    assert max(spread) > min(spread), "the synthetic seeds must disagree for this test to mean anything"
+    macro = both["models"][TESTED_MODEL]["readings"]["macro"]
+    assert macro["lower_95"] < macro["upper_95"]
+    assert min(spread) <= macro["lower_95"] and macro["upper_95"] <= max(spread)
 
 
 def test_main_reads_every_reading_over_the_labelled_pairs_of_a_label_selection(tmp_path, monkeypatch) -> None:

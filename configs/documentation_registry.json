@@ -6468,6 +6468,12 @@
       "recorded": "2026-12-24",
       "append_only": true,
       "what": "a check run on Fable on 24 December 2026 of what the owner was told that day about decision 9.65, the registered rule `stoichiometric_demand_yield_relations` and code-review finding 10 on carrier demand: what holds, the carrier count on release v0.5 and what it is made of (430 aminoacyl-tRNA edges into Protein assembly and 36 cofactor edges), the three errors found, one of them in the registered rule's own text, and the two questions put to the owner"
+    },
+    "docs/records/2026-12/bootstrap_level_9_38_2026-12-24.md": {
+      "class": "record",
+      "recorded": "2026-12-24",
+      "append_only": true,
+      "what": "the state of the deciding bootstrap's level on 24 December 2026: that docs/preregistration.md line 221 and experiments/score_confirmatory.py average the five composite seeds inside each resample, while lines 806 to 807 and closed decision 9.38 register a two-level bootstrap that resamples the seeds with the leakage groups, and that amendment item 52 rewrote bootstrap_unit without settling the level; the variance identity SE_both = SE_row * sqrt(1 + rho) with rho = (sigma_seed / SE_row)^2 / S and what it costs, the floor (1 - 1/S)^S on the p-value when one seed carries the effect, the two divisors of 9.38 that are also unbuilt, and the --bootstrap-level flag built on branch bootstrap-level-9-38; nothing in it is ruled, the suite was not run and the scorer's default is unchanged"
     }
   }
 }

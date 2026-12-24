@@ -1,0 +1,141 @@
+# How many levels the deciding bootstrap resamples (closed decision 9.38), 24 December 2026
+
+Read at `origin/main` commit `e39de99`. Every figure below is this session's own and unchecked by the owner.
+
+## What is in contradiction
+
+Three statements about the deciding bootstrap of the confirmatory test, all of them current:
+
+1. **`docs/preregistration.md` line 221**, and the same line of the frozen baseline: "the seeds are averaged, not
+   resampled, so seed variance is not in it". This is what `experiments/score_confirmatory.py` does. Its
+   `bootstrap_rows` (lines 192 to 202 before this change) returns row indices only, and `differences()` averages over
+   every one of `arguments.seeds` inside each resample.
+2. **`docs/preregistration.md` lines 806 to 807**, and **closed decision 9.38**: "The free correction taken with it:
+   the two-level bootstrap resamples the five composite seeds **and** the leakage groups in each replicate, reusing
+   per-seed predictions with **no retraining**, which closes the registration's own caveat that 'the seeds are
+   averaged, not resampled, so seed variance is not in it'". Line 806 names line 221 and says it supersedes it; line
+   221 was never corrected.
+3. **`configs/registered_rules.json`, `bootstrap_unit`**, as amended on 24 December 2026 by amendment item 52
+   (decision 9.165): a cluster bootstrap over the leakage groups of the whole labelled set, each group in exactly one
+   fold. The entry says what is resampled and is silent on how many levels, so it leaves 1 and 2 standing against each
+   other while rewriting the unit underneath both.
+
+`tests/test_registration_matches_the_code.py` asserts only `bootstrap_unit == "group"` and the parser default, which
+is true under every one of the three, so the suite passes while the documents disagree. This is the defect
+`configs/registered_rules.json` exists to stop, in the direction the file's own note does not cover: not a code change
+with no amendment, but an amendment with no code.
+
+## What is new here, and why it has a deadline
+
+The 28 November 2026 code review found this (`docs/drafts/code_review_findings_for_the_owner_2026-11-28.md`,
+section 4) and left it to the owner, giving as its reason that "fixing it changes the measurement the scorer writes".
+The 24 December status reconciliation confirmed it and called it the most consequential finding of its batch.
+
+That reason has lapsed. There is no confirmatory measurement to change. Decision 1.1 is open and the held-out draw is
+still owed on it ("Drawn only on the owner's go-ahead ... Every confirmatory run hangs on 1.1 and nothing downstream
+can start"), so there is no lockbox to score; `docs/status.md` at commit `94162bc0` lists 1.1 among the rows owed by a
+session. No `lockbox_scores.json` is in the repository and none appears in the fetched history. (`runs/` is
+gitignored, so this is an argument from 1.1 and not a statement about any machine's disk.)
+
+So the choice is free today and stops being free the moment the draw is made. Decision 9.165 is assembling the
+blockers for exactly that build. Two consequences:
+
+- settling the level costs nothing now, and after the draw it means either changing a published measurement or
+  registering a contradiction into the confirmatory result;
+- none of the cross-validation code is written yet, so whichever level is chosen can be written in once rather than
+  retrofitted. If the rewrite is written with the seeds averaged again, the contradiction is baked in a second time.
+
+## What resampling the seeds does to the interval
+
+Write `S` for the number of composite seeds (five), `sigma_seed` for the plug-in standard deviation of the `S`
+per-seed readings inside a resample, `SE_row` for the standard error the scorer reports today, and
+`t = sigma_seed / SE_row` for the seed spread in units of that standard error.
+
+Drawing `S` seed positions with replacement, independently of the rows, gives by the law of total variance
+
+    Var_both = Var_row + E[sigma_seed^2] / S
+    SE_both  = SE_row * sqrt(1 + rho),      rho = (sigma_seed^2 / S) / SE_row^2 = t^2 / S
+    z_both   = z_row / sqrt(1 + rho)
+
+so the effect needed to confirm at a given level scales by `sqrt(1 + rho)`. The identity is exact and does not need
+the reading to be a mean over rows; it was confirmed numerically on a nonlinear reading as well as a linear one, to
+within the Monte Carlo error of 4,000 resamples (1.3 to 2.7 per cent). The simulation uses the scorer's own
+`bootstrap_rows` and `one_sided_p`, copied out so the measurement does not need the scorer's imports;
+`check_verbatim.py` compares their syntax trees against `origin/main` and reports them identical, docstrings
+aside.
+
+At `S = 5`:
+
+| `t = sigma_seed / SE_row` | `rho = t^2 / S` | `SE_both / SE_row` |
+| --- | --- | --- |
+| 0.5 | 0.05 | 1.03 |
+| 1.0 | 0.20 | 1.10 |
+| 2.0 | 0.80 | 1.34 |
+| 3.0 | 1.80 | 1.67 |
+| 5.0 | 5.00 | 2.45 |
+
+Inverted: the widening stays under 10 per cent only while `sigma_seed <= 1.02 * SE_row`, and under 25 per cent only
+while `sigma_seed <= 1.68 * SE_row`. The seed-to-seed spread has to be no larger than the row-bootstrap standard
+error for the fix to be a rounding change. On a simulated lockbox of 40 leakage groups with seeds in close agreement
+(across-seed standard deviation 0.004 on a point difference of 0.084) `rho` came to 1.58 and the standard error
+widened by 61 per cent, because the cluster bootstrap over 40 groups is already precise enough that `sigma_seed^2 / S`
+dominates it. On this evidence the fix is not a corner case: it will widen the confirmatory interval materially in
+most scenarios, which is a change to the study's power and not only to an edge case.
+
+The 28 November review's demonstration reproduces. With per-seed macro differences of -0.048, -0.046, -0.046, -0.048
+and +0.803, the review reported 32.6 per cent of resamples at or below zero; this session's independent simulation
+gave 33.9 per cent.
+
+## A caveat on the registered design that neither document records
+
+With `S = 5` the second level is a bootstrap of a mean of five items, and that has two consequences an examiner can
+reasonably raise.
+
+- **A floor on the p-value.** If one seed carries the effect and the other four sit at or below zero, every replicate
+  that misses that seed gives a statistic at or below zero, so `p >= (1 - 1/S)^S`, which is 0.3277 at `S = 5` and
+  rises towards `1/e` as `S` grows. The 32.6 and 33.9 per cent figures above are this floor, not a coincidence. This
+  is the registered design working as intended: it refuses to confirm an effect resting on one seed of five. It is
+  worth stating that way rather than discovering it on the run.
+- **Coarseness.** The resample mean takes at most `C(2S-1, S) = 126` values at `S = 5`, so the attainable tail masses
+  are chunky and cannot be refined by raising the number of resamples. The registered 4,000 resamples buy nothing
+  against the seed level that 126 would not.
+
+Decision 9.38 registers a second instrument for the same quantity that does not have either problem: effect sizes in
+standard errors of the available precision, under a shared divisor and a per-model divisor. The scorer computes
+neither (the 28 November review's side observation, confirmed here: no divisor is computed anywhere under
+`experiments/`). So there are three live readings of 9.38, not two: fold the seed variance into the deciding interval,
+report it beside the interval through the two divisors, or both.
+
+## What was built
+
+On branch `bootstrap-level-9-38`, not pushed, because the registration is in contradiction and nothing goes in until
+the owner rules.
+
+- `experiments/score_confirmatory.py` takes `--bootstrap-level {row,seed_and_row}`. `row` is the default and is what
+  the scorer does today; `seed_and_row` draws as many seed positions as there are seeds, with replacement, in each
+  replicate, reusing the per-seed predictions with no retraining, as 9.38 registers.
+- The seed draw is taken **only** under `seed_and_row`, so under the default the generator's stream is untouched and
+  every number the scorer writes today is unchanged. Checked away from the scorer's imports: under `row` no seed draw
+  is taken at all, and under `seed_and_row` the drawn positions index into `arguments.seeds` (checked with seeds 11,
+  22, 33, 44, 55, so an index-as-seed mistake would show).
+- The level is written into `lockbox_scores.json` and stated in the markdown, in both directions, because it decides
+  the interval.
+- The module docstring records the contradiction and that the default is held at `row` pending the ruling.
+- Three tests in `tests/test_mutants_score_confirmatory.py`: that the default averages the seeds and collapses every
+  interval on the one-group synthetic lockbox; that `seed_and_row` reproduces draw by draw, with the order of the two
+  draws inside a replicate checked and the point estimate still the plain mean over the five seeds; and that the level,
+  not the unit, is what gives the interval width when the seeds disagree.
+
+**The suite was not run.** This session has no install ruling, and `tests/test_mutants_score_confirmatory.py` imports
+scikit-learn, which is not in the container. The three new tests are unexecuted.
+
+## What is owed
+
+- The owner's ruling on which of the three readings of 9.38 is the rule.
+- An amendment item for it, and a correction to `docs/preregistration.md` line 221 whichever way it goes, since that
+  line is wrong under 2 and stale under 3 in any case.
+- A decision row. The finding is held only by an unruled draft: no open row names it, so `docs/status.md` does not
+  list it among the rows waiting on the owner, and it is invisible to the generated status five weeks before the
+  qualifying exam of 21 January 2027.
+- If `seed_and_row` becomes the rule, `tests/test_registration_matches_the_code.py` should assert the level as well as
+  the unit, so the next rewrite cannot drop it silently.

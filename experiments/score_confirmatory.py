@@ -30,7 +30,15 @@ The best baseline is chosen per reading by its seed-mean score on the lockbox, w
 Inference: a paired bootstrap over the lockbox's leakage groups (--bootstrap-unit group, the user's decision of 8 October
 2026: whole groups are drawn with replacement, the same resampled rows for every model, seed, baseline and labelling),
 one-sided p = (1 + #{resampled difference <= 0}) / (B + 1). The bootstrap over single perturbations, which understates
-the variance when perturbations of one group co-vary, is reported beside it as a sensitivity reading. Two hypotheses per model:
+the variance when perturbations of one group co-vary, is reported beside it as a sensitivity reading.
+How many levels it resamples is --bootstrap-level and is NOT settled: docs/preregistration.md line 221 says "the seeds
+are averaged, not resampled, so seed variance is not in it", which is what row does and what this scorer has always
+done, while the same document at lines 806 to 807 and closed decision 9.38 register the two-level bootstrap that
+seed_and_row does ("resamples the five composite seeds and the leakage groups in each replicate, reusing per-seed
+predictions with no retraining"). The contradiction was found on 28 November 2026
+(docs/drafts/code_review_findings_for_the_owner_2026-11-28.md section 4), confirmed on 24 December 2026 and left to the
+owner both times; the default stays at row so that no registered value moves without his ruling, and the output and the
+markdown both state which level produced the interval, because it decides it. Two hypotheses per model:
 - H1 (prediction): the macro, micro and both within-strata readings exceed zero, and the macro and the micro difference
   each reach their floor (minus infinity under the registered --floor-rule none, so only the sign conditions remain).
   Intersection-union test: p(H1) is the largest of the four p-values.
@@ -324,6 +332,13 @@ def main() -> None:
     parser.add_argument("--bootstrap-unit", choices=["group", "perturbation"], default="group",
                         help="what the paired bootstrap resamples for the p-values and intervals that decide: whole leakage groups of the lockbox (the "
                              "user's decision of 8 October 2026) or single perturbations; the other is reported beside it as a sensitivity reading")
+    parser.add_argument("--bootstrap-level", choices=["row", "seed_and_row"], default="row",
+                        help="how many levels the deciding bootstrap resamples. row: rows only, the seeds averaged inside every resample, which is what "
+                             "this scorer has always done and what docs/preregistration.md line 221 describes (\"the seeds are averaged, not resampled, "
+                             "so seed variance is not in it\"). seed_and_row: the registered two level bootstrap, which draws as many seed positions as "
+                             "there are seeds, with replacement, in each resample and reuses the per-seed predictions with no retraining (closed decision "
+                             "9.38 and docs/preregistration.md lines 806 to 807). The two registrations contradict each other and the default is left at "
+                             "row until the owner rules, so that no registered value moves under him; see docs/records/2026-12/bootstrap_level_9_38_2026-12-24.md")
     parser.add_argument("--allow-real-reaction-expression-in-rewired-runs", action="store_true",
                         help="accept rewired runs without --recompute-reaction-expression-on-rewired-graph (tests on older runs only; the user's decision of 8 October 2026)")
     parser.add_argument("--allow-asymmetric-rewiring", action="store_true",
@@ -461,16 +476,21 @@ def main() -> None:
     base_readings = ("macro", "micro", "macro_within_degree_strata", "micro_within_degree_strata")
     best_baseline = {reading: max(arguments.baselines, key=lambda name: seed_mean(observed["baselines"]["real"][name], reading)) for reading in base_readings}
 
-    def differences(scored: dict, model: str) -> dict[str, float]:
+    def differences(scored: dict, model: str, seeds: list[int] | None = None) -> dict[str, float]:
+        """The readings of one resample. seeds is the multiset of seed positions to average over, which is
+        arguments.seeds for the point estimate and for --bootstrap-level row, and a draw with replacement from it
+        under seed_and_row. The model and the baseline keep the same seed number in every term, so the difference
+        stays paired."""
+        seeds = arguments.seeds if seeds is None else seeds
         per_variant = scored["models"][model]
         real_baselines, permuted_baselines = scored["baselines"]["real"], scored["baselines"]["permuted"]
         values = {}
         for reading in base_readings:
-            values[reading] = float(np.mean([per_variant["real"][seed][reading] - real_baselines[best_baseline[reading]][seed][reading] for seed in arguments.seeds]))
+            values[reading] = float(np.mean([per_variant["real"][seed][reading] - real_baselines[best_baseline[reading]][seed][reading] for seed in seeds]))
         for reading in ("macro", "micro"):
-            permuted_advantage = np.mean([per_variant["permuted"][seed][reading] - permuted_baselines[best_baseline[reading]][seed][reading] for seed in arguments.seeds])
+            permuted_advantage = np.mean([per_variant["permuted"][seed][reading] - permuted_baselines[best_baseline[reading]][seed][reading] for seed in seeds])
             values[f"{reading}_permutation"] = float(values[reading] - permuted_advantage)
-            values[f"{reading}_rewiring"] = float(np.mean([per_variant["real"][seed][reading] - per_variant["rewired"][seed][reading] for seed in arguments.seeds]))
+            values[f"{reading}_rewiring"] = float(np.mean([per_variant["real"][seed][reading] - per_variant["rewired"][seed][reading] for seed in seeds]))
         return values
 
     point = {model: differences(observed, model) for model in complete_models}
@@ -483,8 +503,11 @@ def main() -> None:
         resampled_by_unit[unit] = {model: {reading: [] for reading in ALL_READINGS} for model in complete_models}
         for _ in range(arguments.num_bootstrap if complete_models else 0):
             scored = reading_scores(bootstrap_rows(unit, members_of_group, len(rows), generator))
+            # the second level, drawn only under seed_and_row so that row leaves the generator's stream untouched
+            drawn_seeds = ([arguments.seeds[i] for i in generator.integers(0, len(arguments.seeds), len(arguments.seeds))]
+                           if arguments.bootstrap_level == "seed_and_row" else None)
             for model in complete_models:
-                for reading, value in differences(scored, model).items():
+                for reading, value in differences(scored, model, drawn_seeds).items():
                     resampled_by_unit[unit][model][reading].append(value)
     resampled = resampled_by_unit[arguments.bootstrap_unit]
 
@@ -525,7 +548,7 @@ def main() -> None:
     output = {
         "scorings": previous_scorings + [scoring], "lockbox": str(arguments.lockbox), "lockbox_sha256": lockbox_sha256, "label_selection_sha256": selection_sha256,
         "num_lockbox_perturbations": int(len(rows)), "macro_symptoms": [data.symptoms[c] for c in macro_columns], "micro_symptoms": [data.symptoms[c] for c in scored_columns],
-        "seeds": arguments.seeds, "num_bootstrap": arguments.num_bootstrap, "bootstrap_unit": arguments.bootstrap_unit, "num_lockbox_groups": len(members_of_group),
+        "seeds": arguments.seeds, "num_bootstrap": arguments.num_bootstrap, "bootstrap_unit": arguments.bootstrap_unit, "bootstrap_level": arguments.bootstrap_level, "num_lockbox_groups": len(members_of_group),
         "alpha_one_sided_per_model": arguments.alpha,
         "floor_rule": arguments.floor_rule, "floor_margin": arguments.floor_margin,
         "minimum_macro_difference": arguments.minimum_macro_difference, "minimum_micro_difference": arguments.minimum_micro_difference, "runs_without_refit_allowed": arguments.allow_runs_without_refit,
@@ -540,7 +563,10 @@ def main() -> None:
 
     lines = ["# Confirmatory test on the lockbox (generated by experiments/score_confirmatory.py)", "",
              f"Lockbox {arguments.lockbox} ({len(rows)} perturbations, SHA-256 {lockbox_sha256[:12]}); label selection {str(selection_sha256)[:12]}; seeds {arguments.seeds}; "
-             f"{arguments.num_bootstrap} paired bootstrap resamples over lockbox {'leakage groups (' + str(len(members_of_group)) + ')' if arguments.bootstrap_unit == 'group' else 'perturbations'}; "
+             f"{arguments.num_bootstrap} paired bootstrap resamples over lockbox {'leakage groups (' + str(len(members_of_group)) + ')' if arguments.bootstrap_unit == 'group' else 'perturbations'}"
+             + (f", the {len(arguments.seeds)} seeds resampled with them (--bootstrap-level seed_and_row, closed decision 9.38), so the interval carries the seed variance; "
+                if arguments.bootstrap_level == "seed_and_row" else
+                f", the {len(arguments.seeds)} seeds averaged inside each resample (--bootstrap-level row), so the interval does NOT carry the seed variance; ") +
              f"each model tested on its own, H1 at one-sided {arguments.alpha} and then its second-stage family by Holm at the same level "
              f"({'H2 and P1' if any(model in pathway_test_results for model in entries) else 'H2 alone, no pathway test scored, so H2 faced the full level'}); "
              + ("no magnitude floor (registered 15 October 2026): the decision rests on the paired interval alone and the effect sizes below carry the "
