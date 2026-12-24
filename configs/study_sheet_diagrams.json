@@ -144,7 +144,7 @@
         "decision:9.112": "7fafe5b75b16584ce37d7d604abe24a644dcce3302d9e4fa0276025cb1dce2ec",
         "decision:9.107": "4856033d98b2c5621e4ca6cb9bd066f81493d7391081439bea87452a6e42d96e",
         "decision:9.133": "b20acbaf93ab276fd3e70af30313b790a784d671f9659e19b35515de792e6f6b",
-        "decision:9.151": "67e6fc1120d97663afb79bf71c97d64c3fd9cc25d9055d896383c5e52925ad3e",
+        "decision:9.151": "bb8001ff34a0ceaf8b5ca23ea4f0ea435054b4fc4af8ab204067b5f5a623f02b",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "item:37j": "5ff99353307ff5d80b3458a5b847d2f1f1bec623215078a2efdcdcbf77b877e2",
         "item:37k": "97b976128f950eda8b21d29c7bacf69707eea98279672e10b5a3d53fdc125d0f",
@@ -158,12 +158,12 @@
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09",
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8"
       },
-      "checked": "2026-12-23",
-      "checked_at_commit": "49336593",
+      "checked": "2026-12-24",
+      "checked_at_commit": "f16fa805",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
       "source_sha256": "6ce03759f6cade84e92ef0340e4e096d569e56b84d0dd4b7910b7d437f4e1476",
-      "revision": 297
+      "revision": 298
     },
     "081c3c6e-6907": {
       "title": "The encoder settles one linear field, then scales it",
