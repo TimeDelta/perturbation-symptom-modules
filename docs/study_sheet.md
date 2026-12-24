@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 300, 24 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 302, 24 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Oct 25, 2026 · @Bryan Nova
 
@@ -39,7 +39,7 @@ settled field\
 4\. Linear-response encoder (the tested model) · Undamped update to a fixed point by a root-finder, forward-cone divisor · After the loop: limiting-step bottleneck, pH weight\
 5\. Noisy-OR head · Field to probability · per symptom\
 6\. Labels · Drug, monogenic, curated labels · Counted-once PU loss\
-7\. Confirmatory score · 1/7 held out; paired bootstrap over leakage groups · One-sided 0.05, no floor, 4,000 resamples
+7\. Confirmatory score · 1/7 held out; paired bootstrap over groups and seeds · One-sided 0.05, no floor, 4,000 resamples
 
 ![registered pipeline, as decided · decisions 9.117 and 9.121 ruled 8 Nov 2026 (targets curated from DrugCentral, GtoPdb, labels and reviews where ChEMBL has none) and the encoder of decision 9.81 and amendment items 37e, 37f and 37g, registered 23 Nov 2026; 9.117 and 9.121 are in the v5 tables of 12 Nov 2026, and of the encoder only item 37f's root-finder is built (decision 9.157)](study_sheet_figures/01b_pipeline_as_decided.png)
 
@@ -53,7 +53,7 @@ highest logit along the ramp\
 4\. Encoder, as decided (9.81; items 37e to 37g, 40) · Steady states along an exposure ramp; no 0.9 gain clamp · Inside it: saturation, headroom, bottleneck, pH ceiling\
 5\. Noisy-OR head · Field to probability · per symptom\
 6\. Labels · Drug, monogenic, curated labels · Counted-once PU loss\
-7\. Confirmatory score · Seven grouped folds, each scored in turn (item 52) · Mean over folds; bootstrap over groups, 0.05, no floor, 4,000\
+7\. Confirmatory score · Seven grouped folds, each scored in turn (item 52) · Mean over folds; bootstrap over groups and seeds, 0.05, no floor, 4,000\
 Stage 4 is decision 9.81, items 37e to 37g and item 40 (9.153): each symptom's highest logit along · an exposure ramp, branch from rest only (9.138 deferred); forward-cone rule goes with saturation · Also decided in amendment item 37, registered 23 Nov and 7 Dec, not built: the drug seed is split · across its targets by occupancy (item 37h); the screen's relative affinity line (item 37i); an · endogenous drug seeds on its compound (item 37m); plasma carriage weighs a sequesters edge · (item 37j); clearance through one universal node with dose by concentration (item 37k); clears · edges, enzyme → medication, in the v5 graph from the 23 FDA pharmacogenetic rows that give an edge · and queue item 24's sourcing, which is owed (37k's note of 7 Dec); H+ merged per compartment · (item 37o, coded); methylphenidate split into its two enantiomers (item 37m). Its ChEMBL parent · fix (9.121 A2) is in the v5 tables of 12 Nov.
 
 As built, the nonlinearities switched on by default (bottleneck, pH weight) sit after the loop; the in-loop aggregators and edge gates are off, so none of them can change the route a signal takes, only its size at the end. As decided (item 37f, not built), saturation, the bottleneck and the pH ceiling sit inside the loop, where a root-finder solves for the fixed point with them in it.
@@ -72,7 +72,7 @@ only if H1 is confirmed\
 Permuted labels · within degree quintiles, · lockbox and development · permuted apart\
 Rewired graph · 50 swaps per edge, within · each relation; encodes and · drug entry edges held fixed\
 Seven baselines · popularity: plain, by degree, · by type, by type and degree; · random walk with restart, TransE, · study volume (item 38(g)) · best baseline chosen per reading\
-4\. Score the lockbox once · Readings: macro and micro AUPRC, both again within degree strata, and the two rewiring differences · Paired bootstrap over leakage groups, 4,000 resamples, the same rows for every model; one-sided p\
+4\. Score the lockbox once · Readings: macro and micro AUPRC, both again within degree strata, and the two rewiring differences · Paired bootstrap over groups and seeds, 4,000 resamples, the same rows for every model; one-sided p\
 5\. H1: the model beats the best baseline on all four non-rewiring readings · p(H1) = the largest of the four p-values, at one-sided 0.05 (decision 9.78); no magnitude floor · One tested model (tested\_models), so no correction across models\
 6\. Then Holm over H2 and P1 at the same level · H2, graph content: H1 and both rewiring readings above zero · P1, the pathway test, claimed only behind its stability and faithfulness gates G1 and G2 · The two permuted-label readings are reported with their intervals, outside both hypotheses\
 Descriptive, outside H1, H2 and P1 (amendment item 38): the equifinality indices and sufficiency test of design 6.5, · the nosology readout (item 26), and the readings by first-report era and by the research available on a pair\
@@ -656,7 +656,7 @@ The conductance edge sets the sign: K+ and Cl− pores hyperpolarise, Na+ pores 
 
 ## The registered model on main
 
-One model is tested: the noisy-OR linear-response encoder, at one-sided 0.05, with no magnitude floor. Thirteen rules in `configs/registered_rules.json` are asserted against the code by `tests/test_registration_matches_the_code.py`; sixteen amendments (docs/status.md, generated 24 December 2026) follow the frozen 15 October baseline. The four that changed between 20 and 24 October are marked.
+One model is tested: the noisy-OR linear-response encoder, at one-sided 0.05, with no magnitude floor. Fifteen rules in `configs/registered_rules.json` are asserted against the code by `tests/test_registration_matches_the_code.py`; nineteen amendments (docs/status.md, generated 24 December 2026) follow the frozen 15 October baseline. The four that changed between 20 and 24 October are marked.
 
 | Rule | Value now | Was | Changed |
 | --- | --- | --- | --- |
@@ -668,6 +668,7 @@ One model is tested: the noisy-OR linear-response encoder, at one-sided 0.05, wi
 | `floor_rule` | none: paired interval on model minus best baseline | 0.05 fixed and others | 15 Oct |
 | `held_out_fraction` | 1/7 of genes and of drugs | — | — |
 | `bootstrap_unit` / `num_bootstrap` | leakage group / 4,000 | — | — |
+| `bootstrap_level` | seed\_and\_row: each replicate draws the leakage groups and, with them, as many seed positions as there are seeds | the groups alone, the seeds averaged | 24 Dec (9.38, item 55) |
 | `minimum_positives_to_score` | 5 kept positives | — | — |
 | `validation_fold_rule` | `seed % 7` | "fold 0" | 15 Oct |
 
