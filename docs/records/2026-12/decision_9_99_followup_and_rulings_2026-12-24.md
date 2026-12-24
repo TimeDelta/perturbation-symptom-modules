@@ -113,3 +113,65 @@ actually read, so a mismatch would mean the page has changed since rather than t
 - The **97 corrected lines** in checks 1, 2, 6, 7 and 8, which the 27 November record says were deliberately not
   applied to the batch reports.
 - The tier itself: which consumer reads it, and whether it covers the 172 rows or every row in the table.
+
+## 7. Correction to the count of tested-and-failed rows, 24 December 2026
+
+**Sections 4 and 6 above overstate this group.** They put 27 rows in the class "the row's
+own gene was tested and failed, the family cover coming from a sibling gene". A Fable pass
+of 24 December went back to the full texts behind those 27 and found that the class holds
+for about 6 of them. This section records the correction; the sections above are left as
+they were written, because this record is append-only.
+
+Why the figure was wrong. The 27 was a unit-level tally. Six receptor units were classed
+as tested-and-failed, and every gene row inside each unit inherited that label, although
+the paper behind the unit had in most cases assayed only one or two of the member subunits.
+The label was therefore carried across genes that were never individually tested.
+
+How the 27 divides on the full texts:
+
+| What the papers actually show | Rows |
+|---|---|
+| The row's own gene was tested against this G-alpha and failed | 6 |
+| The paper reports the receptor **does** couple this gene, so the row is a positive | 2 |
+| The row's own gene was never assayed; the result covers other members of the family | 11 |
+| The negative rests on a curator's summary of a paper that could not be read | 4 |
+| A "not required" result from a functional or chimeric assay, not a coupling test | 2 |
+| Could not be read, and the 27 November record already called these not demonstrated | 2 |
+
+The 6 that stand are all C5AR1 and OPRM1 against Gq-family subunits, on co-transfection
+and over-expression evidence: C5AR1 against GNAQ, and OPRM1 against GNAQ, GNA11 and GNA14,
+read at full text; C5AR1 against GNA11 and GNA14 on abstracts and partial passages only.
+
+The 2 that are positives are C5AR1 and OPRM1 against GNA15, where the cited papers report
+that the receptor does activate Gα16/Gα15 at gene level in transfected cells. These should
+not appear in a tested-and-failed set at all.
+
+The 11 never assayed are GHSR against GNAI1, GNAI3, GNAO1, GNAZ, GNAT1, GNAT2 and GNAT3,
+and P2RY1 against GNAZ, GNAT1, GNAT2 and GNAT3. For GHSR only Gαi2 was purified and
+measured; the transducins and GNAZ were not touched.
+
+The 4 resting on a curator's summary are P2RY1 against GNAO1, GNAI1, GNAI2 and GNAI3. The
+negative is a Guide to Pharmacology sentence summarising Waldo and Harden 2004 (PMID
+14742685), which is paywalled, carries a published correction at Mol Pharmacol 65(3):811,
+and whose own abstract states only the positive Gq and G11 reconstitution and says nothing
+about Gi/o. The negative could not be confirmed.
+
+The 2 softened are GHSR against GNAI2 and FZD1 against GNA11. The GHSR result is a real
+reconstituted negative, but for one subunit, in a ligand-free constitutive-activity assay,
+and it is contradicted by positives the same pass found: M'Kadmi 2015 (PMID 26363071)
+reports ghrelin activating Gi1, Gi2, Gi3 and others by BRET, and Dezaki 2007 (PMID
+17575083) has ghrelin acting through Gαi2 in native rat beta cells. The FZD1 result shows
+that Gα11 is not required for Frizzled-1 and Wnt signalling, using a chimeric receptor and
+a knockdown control, which is not a test of whether FZD1 couples Gα11.
+
+The 2 unread are LPAR1 against GNA12 and GNA13.
+
+What this changes for the owner. The question section 6 put to him, what to do with rows
+whose own gene was tested and failed, now covers about 6 rows rather than 27, and the other
+21 fall into classes that need different answers: two are table errors in the opposite
+direction, eleven are simply untested and belong with the unsourced rows, four wait on a
+paper nobody here could read, and four are weaker evidence than the class name implies. The
+tier question is unaffected. Nothing in the table was changed by this pass.
+
+The figures in this section are the reading pass's own, quoted against the sentences it
+retrieved, and have not been checked a second time at source.
