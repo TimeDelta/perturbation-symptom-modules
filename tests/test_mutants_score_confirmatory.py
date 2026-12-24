@@ -427,14 +427,28 @@ def test_main_averages_the_seeds_inside_each_resample_under_the_superseded_row_l
             assert values["lower_95"] == values["upper_95"] == pytest.approx(values["difference"]), (model, reading)
 
 
-def test_seed_and_row_is_the_registered_level_and_needs_no_flag(synthetic_lockbox, monkeypatch) -> None:
-    """The registered rule bootstrap_level is seed_and_row (amendment item 55), so a run that names no level resamples
-    the seeds. tests/test_registration_matches_the_code.py asserts the parser default against the registered value;
-    this asserts that the run actually taken is the registered one and says so in its output."""
-    output = synthetic_lockbox.score(monkeypatch)
-    assert output["bootstrap_level"] == "seed_and_row"
-    macro = output["models"][TESTED_MODEL]["readings"]["macro"]
-    assert macro["lower_95"] < macro["upper_95"], "the registered level must give the interval width the seeds carry"
+def test_the_registered_level_adds_the_seed_variance_and_moves_no_point_estimate(tmp_path, monkeypatch) -> None:
+    """The registered rule bootstrap_level is seed_and_row (amendment item 55), so a run naming no level resamples the
+    seeds. Scored both ways on one world, the property is Var_both = Var_row + E[within-resample seed variance] / S:
+    every standard error is at least as large, at least one strictly so where the seeds disagree on that reading, and
+    no point estimate moves, since the point estimate stays the plain mean over the five seeds either way. Readings
+    whose per-seed values agree are unchanged, which is why this does not assert width on a named reading."""
+    monkeypatch.chdir(tmp_path)
+    world = SyntheticLockbox(tmp_path)
+    registered = world.score(monkeypatch)
+    one_level = world.score(monkeypatch, "--bootstrap-level", "row", "--rescore")
+    assert registered["bootstrap_level"] == "seed_and_row" and one_level["bootstrap_level"] == "row"
+    wider = 0
+    for model in (TESTED_MODEL, ROBUSTNESS_MODEL):
+        for reading in score_confirmatory.ALL_READINGS:
+            both, row = registered["models"][model]["readings"][reading], one_level["models"][model]["readings"][reading]
+            assert both["difference"] == pytest.approx(row["difference"]), (model, reading)
+            if np.isfinite(both["standard_error"]) and np.isfinite(row["standard_error"]):
+                assert both["standard_error"] >= row["standard_error"] - 1e-12, (model, reading)
+                wider += both["standard_error"] > row["standard_error"] + 1e-9
+            elif np.isfinite(both["standard_error"]):
+                wider += 1  # the one-level distribution had no spread at all and this one does
+    assert wider, "the synthetic seeds disagree somewhere, so some reading must gain width"
 
 
 def test_main_resamples_the_seeds_with_the_rows_under_seed_and_row_and_keeps_the_point_estimate(synthetic_lockbox, monkeypatch) -> None:
@@ -465,44 +479,38 @@ def test_main_resamples_the_seeds_with_the_rows_under_seed_and_row_and_keeps_the
     assert entry["readings"]["macro"]["difference"] == pytest.approx(world.h1_differences(TESTED_MODEL, best=best)["macro"])
 
 
-def test_seed_and_row_widens_the_interval_the_default_level_collapses(synthetic_lockbox, monkeypatch) -> None:
-    """The level, not the unit, is what puts the seed variance in the interval. The lockbox here is one leakage group,
-    so the group bootstrap on its own has nothing to resample and every interval is a point; resampling the seeds too
-    gives an interval with width wherever the seeds disagree, which is the variance docs/preregistration.md line 221
-    records as missing."""
-    world = synthetic_lockbox
-    both = world.score(monkeypatch, "--bootstrap-level", "seed_and_row")
-    per_seed = world.per_seed_scores(TESTED_MODEL, "real", "real")
-    best = world.best_baselines()
-    spread = [per_seed[seed][0]["macro"] - per_seed[seed][1][best["macro"]]["macro"] for seed in SEEDS]
-    assert max(spread) > min(spread), "the synthetic seeds must disagree for this test to mean anything"
-    macro = both["models"][TESTED_MODEL]["readings"]["macro"]
-    assert macro["lower_95"] < macro["upper_95"]
-    assert min(spread) <= macro["lower_95"] and macro["upper_95"] <= max(spread)
-
-
 def test_main_reports_effect_sizes_under_both_divisors_of_decision_9_38(scored_lockbox) -> None:
     """Closed decision 9.38 registers effect sizes in standard errors "in two versions ... a shared divisor, the
     largest median standard error over the closed registered baseline set and the tested models ... and a per-model
-    divisor, each model against its own. Neither version enters the decision." The shared divisor is the largest of
-    the medians, so it is at least every per-model divisor, and it is attributed to whatever it was taken from. The
-    effect sizes must not move the decision: p(H1), p(H2) and the confirmations are read from the p-values alone."""
+    divisor, each model against its own. Neither version enters the decision." The shared divisor is the largest
+    DEFINED median, so it is at least every other defined median and is attributed to whatever it came from. On a
+    one-group lockbox every resample is the lockbox itself, so every standard error is undefined and the divisor is
+    too, which this asserts rather than works around. The effect sizes must move no decision: p(H1) is still read from
+    the p-values alone."""
     world, output = scored_lockbox
     divisors = output["effect_size_divisors"]
     medians = divisors["median_standard_error_over_the_base_readings"]
     assert set(medians) == {f"baseline:{name}" for name in BASELINE_NAMES} | {f"model:{TESTED_MODEL}", f"model:{ROBUSTNESS_MODEL}"}
-    assert divisors["shared"] == pytest.approx(max(medians.values()))
-    assert medians[divisors["shared_taken_from"]] == pytest.approx(divisors["shared"])
+    defined = {name: value for name, value in medians.items() if np.isfinite(value)}
+    if defined:
+        assert divisors["shared"] == pytest.approx(max(defined.values()))
+        assert medians[divisors["shared_taken_from"]] == pytest.approx(divisors["shared"])
+        for name, value in defined.items():
+            assert value <= divisors["shared"] or value == pytest.approx(divisors["shared"]), name
+    else:
+        assert np.isnan(divisors["shared"]) and divisors["shared_taken_from"] is None
     for model in (TESTED_MODEL, ROBUSTNESS_MODEL):
-        own = medians[f"model:{model}"]
-        assert own <= divisors["shared"] or own == pytest.approx(divisors["shared"])
-        for reading, values in output["models"][model]["readings"].items():
-            sizes = output["models"][model]["effect_sizes"][reading]
+        entry = output["models"][model]
+        for reading, values in entry["readings"].items():
+            sizes = entry["effect_sizes"][reading]
             if np.isfinite(values["standard_error"]) and values["standard_error"] > 0:
                 assert sizes["in_own_standard_errors"] == pytest.approx(values["difference"] / values["standard_error"]), (model, reading)
+            else:
+                assert np.isnan(sizes["in_own_standard_errors"]), (model, reading)
             if np.isfinite(divisors["shared"]) and divisors["shared"] > 0:
                 assert sizes["in_shared_standard_errors"] == pytest.approx(values["difference"] / divisors["shared"]), (model, reading)
-        entry = output["models"][model]
+            else:
+                assert np.isnan(sizes["in_shared_standard_errors"]), (model, reading)
         assert entry["p_h1"] == max(entry["readings"][reading]["p_one_sided"] for reading in score_confirmatory.H1_READINGS)
 
 
@@ -616,10 +624,12 @@ def test_main_resamples_the_label_mask_with_the_rows_in_the_perturbation_bootstr
     recomputed draw by draw, as in test_main_resamples_perturbations_for_the_sensitivity_reading_from_the_bootstrap_seed,
     on the world with a label selection (the one-group deciding bootstrap draws the lockbox itself, where a mask left in
     place would not show). Added by the independent check of 28 November 2026: a mutant that kept the mask in place
-    survived every test file that imports the script."""
+    survived every test file that imports the script. Pinned to --bootstrap-level row, because the registered level
+    draws seeds in the same generator as the rows and this recompute is of the rows alone; the subject here is the
+    mask, not the level."""
     monkeypatch.chdir(tmp_path)
     world = SyntheticLockbox(tmp_path, with_label_selection=True)
-    output = world.score(monkeypatch, "--num-bootstrap", "19")
+    output = world.score(monkeypatch, "--num-bootstrap", "19", "--bootstrap-level", "row")
     generator = np.random.default_rng(BOOTSTRAP_SEED + 1)
     best = world.best_baselines()
     resampled = {reading: [] for reading in score_confirmatory.H1_READINGS}

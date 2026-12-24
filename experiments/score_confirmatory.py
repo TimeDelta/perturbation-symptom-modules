@@ -531,10 +531,21 @@ def main() -> None:
         9.38 registers the unit as "a standard error, not the 95 percent half-width, since a bare ratio against a
         half-width reads as sigma when it is nearer 2 sigma". The registration's projected-floors bullet instead takes
         a half-width over 1.96, which agrees with this under a symmetric resample distribution and not otherwise; which
-        of the two the divisor uses is open, and the output carries both so the reader can see the difference."""
+        of the two the divisor uses is open, and the output carries both so the reader can see the difference.
+
+        NaN when the resample distribution has no spread, which is not a small standard error but no standard error at
+        all: with one leakage group every resample is the lockbox itself, so the values differ only in the last bits of
+        the floating-point sum and a ratio against them is noise times 1e16 rather than a well-resolved effect. The
+        comparison is to the scale of the values, so it is a floating-point guard and not a threshold on the size of a
+        standard error; a real lockbox of many groups never reaches it."""
         finite = np.asarray(values, dtype=float)
         finite = finite[np.isfinite(finite)]
-        return float(finite.std(ddof=1)) if finite.size > 1 else float("nan")
+        if finite.size <= 1:
+            return float("nan")
+        spread = float(finite.max() - finite.min())
+        if spread <= 1e-12 * max(1.0, float(np.abs(finite).max())):
+            return float("nan")
+        return float(finite.std(ddof=1))
 
     def effect_sizes(readings: dict, shared: float) -> dict:
         """Effect sizes in multiples of the available precision, registered by closed decision 9.38 and by
@@ -563,8 +574,9 @@ def main() -> None:
            for name in arguments.baselines},
         **{f"model:{model}": float(np.median([standard_error(resampled[model][reading]) for reading in base_readings]))
            for model in complete_models}}
-    shared_divisor = float(max(median_standard_error.values())) if median_standard_error else float("nan")
-    shared_divisor_from = max(median_standard_error, key=median_standard_error.get) if median_standard_error else None
+    defined_medians = {name: value for name, value in median_standard_error.items() if np.isfinite(value)}
+    shared_divisor_from = max(defined_medians, key=defined_medians.get) if defined_medians else None
+    shared_divisor = float(defined_medians[shared_divisor_from]) if shared_divisor_from else float("nan")
 
     entries = {}
     for model in arguments.models:
