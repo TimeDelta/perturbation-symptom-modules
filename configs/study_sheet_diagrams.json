@@ -38,7 +38,7 @@
       "fingerprints": {
         "decision:1.1": "57aadc2afe7a73cb0b68f522fb93bf42e6d6bc7e09296622d094ea2645635992",
         "decision:9.106": "3d62b8fd1e088c61c418a0504a9d8032b683a96fe6b0f23fabe1698a13340789",
-        "decision:9.117": "7e85ebffdd0568b02e4d390a28c3936c750e966763d0325e80d70bdb66750ece",
+        "decision:9.117": "d9c1357b2ec9514c6e2a81077ca39e42f34ae2e2498d3ddbfa051939d5a63389",
         "decision:9.121": "ee900eadf7718be3b01c0832408d2579ead3c26313a345c4588147c837c667a9",
         "decision:9.16": "5ea908dc33e97c3369abb50eaf2d334c729aa4778ecd7d53f82640220e36ce4e",
         "decision:9.78": "7791147af80ca5f00d53f87da3efdda4086c376d3e6aca620d58ac106bf731d2",
@@ -59,8 +59,8 @@
         "file:mechanistic_pathway_learning/models/root_finder.py": "3ebedb8771b4eb081fff04a601acb98d2970f23153e3f4d45c8751e757bbd5ef",
         "file:mechanistic_pathway_learning/evaluation/experiment_data.py": "a92835b4331b9135623432b1552a05ee4cb9202f3053a685d25b5c726a0f6426"
       },
-      "checked": "2026-12-23",
-      "checked_at_commit": "b5b02cb6",
+      "checked": "2026-12-24",
+      "checked_at_commit": "68a8923b",
       "partner": "64d7b2e6-81e2",
       "figure": "01_pipeline",
       "source_sha256": "60132688905e7c562586812a6d9f967f3343db7c7842a6e8e3b4fd35661b26ca",
@@ -793,7 +793,7 @@
         "decision:9.90": "af3439b8795051183d6e39e0da5468fbef15cac5ced7df10d8088a71b66973ee",
         "decision:9.106": "3d62b8fd1e088c61c418a0504a9d8032b683a96fe6b0f23fabe1698a13340789",
         "decision:9.107": "4856033d98b2c5621e4ca6cb9bd066f81493d7391081439bea87452a6e42d96e",
-        "decision:9.117": "7e85ebffdd0568b02e4d390a28c3936c750e966763d0325e80d70bdb66750ece",
+        "decision:9.117": "d9c1357b2ec9514c6e2a81077ca39e42f34ae2e2498d3ddbfa051939d5a63389",
         "decision:9.121": "ee900eadf7718be3b01c0832408d2579ead3c26313a345c4588147c837c667a9",
         "decision:9.138": "46f8df368e63b35f6d0d00ae85bb5fbf5bc9a3a48b8fe1f6d9271f629fdc4c44",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
@@ -823,8 +823,8 @@
         "file:experiments/build_neuronal_graph_variant.py": "e51cfe8a2c06a2a7fe30ab0cd8af45984a35df8a06b5d76251ed620736401154",
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
       },
-      "checked": "2026-12-23",
-      "checked_at_commit": "b5b02cb6",
+      "checked": "2026-12-24",
+      "checked_at_commit": "68a8923b",
       "figure": "01b_pipeline_as_decided",
       "source_sha256": "961bb1365a825c213bcdb519bd6c95f37b18e9121993db09f27de82a7d7a5df1",
       "revision": 298
