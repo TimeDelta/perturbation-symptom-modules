@@ -579,9 +579,9 @@
   },
   "9.117": {
    "class": "owner",
-   "reason": "dextromethorphan's reading, valbenazine's identifier and targets, deutetrabenazine and sodium oxybate",
-   "row_sha256": "7e85ebffdd0568b02e4d390a28c3936c750e966763d0325e80d70bdb66750ece",
-   "checked": "2026-12-22"
+   "reason": "dextromethorphan's reading, valbenazine's identifier and targets",
+   "row_sha256": "8fd9f73453cf93fa8f216af23cd55e3d97bc3c10d52117bf6ba99ae8ed06f916",
+   "checked": "2026-12-24"
   },
   "9.118": {
    "class": "owner",
