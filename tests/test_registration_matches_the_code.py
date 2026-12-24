@@ -80,6 +80,15 @@ def test_the_bootstrap_is_a_cluster_bootstrap_over_leakage_groups(registered_rul
     assert argument_parser_default("score_confirmatory", "--bootstrap-unit") == "group"
 
 
+def test_the_deciding_bootstrap_resamples_the_seeds_with_the_groups(registered_rules):
+    """Registered 24 December 2026 by amendment item 55, the owner's "Do both: resample them and add the divisors".
+    This assertion exists because bootstrap_unit names what is resampled and not how many levels, so from 15 October
+    to 24 December 2026 the suite passed while docs/preregistration.md line 221 and lines 806 to 807 disagreed about
+    whether the seeds are resampled. A rewrite that averages the seeds again now fails here."""
+    assert registered_rules["bootstrap_level"]["value"] == "seed_and_row"
+    assert argument_parser_default("score_confirmatory", "--bootstrap-level") == "seed_and_row"
+
+
 def test_the_deciding_bootstrap_draws_four_thousand_resamples(registered_rules):
     assert registered_rules["num_bootstrap"]["value"] == 4000
     assert argument_parser_default("score_confirmatory", "--num-bootstrap") == 4000

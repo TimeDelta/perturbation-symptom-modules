@@ -304,12 +304,20 @@ def synthetic_lockbox(tmp_path, monkeypatch) -> SyntheticLockbox:
 
 @pytest.fixture(scope="module")
 def scored_lockbox(tmp_path_factory) -> tuple[SyntheticLockbox, dict]:
-    """One scoring of the synthetic lockbox, shared by the tests that only read its output."""
+    """One scoring of the synthetic lockbox, shared by the tests that only read its output.
+
+    Pinned to --bootstrap-level row, the superseded one-level bootstrap. The registered level is seed_and_row
+    (amendment item 55), which draws the seeds afresh in every replicate; the synthetic seeds disagree on purpose, so
+    under the registered level this lockbox's intervals have width and its confirmations move. The tests below that
+    are about the unit, the percentiles, Holm or the readings are not about the level, and pinning it keeps their seed
+    set fixed in every resample so they still assert what they were written to assert. The level has its own tests,
+    which score at the registered default.
+    """
     root = tmp_path_factory.mktemp("scored_lockbox")
     with pytest.MonkeyPatch.context() as monkeypatch:
         monkeypatch.chdir(root)
         world = SyntheticLockbox(root)
-        return world, world.score(monkeypatch)
+        return world, world.score(monkeypatch, "--bootstrap-level", "row")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -407,16 +415,26 @@ def test_main_resamples_perturbations_for_the_sensitivity_reading_from_the_boots
     assert sensitivity["p_h1"] == max(sensitivity["readings"][reading]["p_one_sided"] for reading in score_confirmatory.H1_READINGS)
 
 
-def test_main_averages_the_seeds_inside_each_resample_under_the_default_bootstrap_level(scored_lockbox) -> None:
-    """--bootstrap-level row is the default, so nothing registered moves until the owner rules on decision 9.38. The
-    synthetic lockbox is one leakage group, so every group resample is the lockbox itself; with the seeds averaged
-    inside each resample every deciding interval collapses to its point difference, which is the behaviour this scorer
-    has always had and what docs/preregistration.md line 221 describes."""
+def test_main_averages_the_seeds_inside_each_resample_under_the_superseded_row_level(scored_lockbox) -> None:
+    """--bootstrap-level row reproduces the reading this scorer wrote until 24 December 2026 and is not the registered
+    rule. The synthetic lockbox is one leakage group, so every group resample is the lockbox itself; with the seeds
+    averaged inside each resample every deciding interval collapses to its point difference, which is what
+    docs/preregistration.md line 221 described before amendment item 55 corrected it."""
     world, output = scored_lockbox
     assert output["bootstrap_level"] == "row"
     for model in (TESTED_MODEL, ROBUSTNESS_MODEL):
         for reading, values in output["models"][model]["readings"].items():
             assert values["lower_95"] == values["upper_95"] == pytest.approx(values["difference"]), (model, reading)
+
+
+def test_seed_and_row_is_the_registered_level_and_needs_no_flag(synthetic_lockbox, monkeypatch) -> None:
+    """The registered rule bootstrap_level is seed_and_row (amendment item 55), so a run that names no level resamples
+    the seeds. tests/test_registration_matches_the_code.py asserts the parser default against the registered value;
+    this asserts that the run actually taken is the registered one and says so in its output."""
+    output = synthetic_lockbox.score(monkeypatch)
+    assert output["bootstrap_level"] == "seed_and_row"
+    macro = output["models"][TESTED_MODEL]["readings"]["macro"]
+    assert macro["lower_95"] < macro["upper_95"], "the registered level must give the interval width the seeds carry"
 
 
 def test_main_resamples_the_seeds_with_the_rows_under_seed_and_row_and_keeps_the_point_estimate(synthetic_lockbox, monkeypatch) -> None:

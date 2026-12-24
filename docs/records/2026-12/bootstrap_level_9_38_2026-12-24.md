@@ -141,10 +141,28 @@ difference has to be about 3.7 times larger to read as resolved against it. That
 also the reading that can make a confirmed result look like a failure, which is why 9.38 reports both and lets neither
 decide.
 
+## Ruled
+
+**24 December 2026, 20:34Z, the owner: "Do both: resample them and add the divisors".** The two-level bootstrap is the
+rule and the two divisors are reported beside it. Registered the same day as amendment item 55, with `bootstrap_level`
+added as a fifteenth entry of `configs/registered_rules.json`, value `seed_and_row`, on the precedent of
+`stoichiometric_demand_yield_relations` of the same day; `tests/test_registration_matches_the_code.py` now asserts the
+level beside the unit, and the caveat at line 221 is withdrawn in place.
+
+**How it arose, read at source rather than taken from the November review.** Commit `d3e3fbdd`, 15 October 2026
+16:59Z, "Remove the magnitude floor: the paired interval carries the decision", touched three files: 31 lines added to
+`docs/preregistration.md`, 23 to `experiments/score_confirmatory.py`, one to `configs/head_choice.json`. It built the
+floor half of the ruling (`--floor-rule none` became the default, `model_floors` returns minus infinity), added the
+floors bullet carrying the two-level bootstrap and the two divisors as prose, and added the markdown sentence "the
+effect sizes below carry the question of size". It changed neither the scorer's bootstrap nor its effect sizes, and it
+did not edit line 221. So one commit took the ruling, built a third of it, wrote the rest down and left the old caveat
+standing. Nothing caught it for six weeks because `registered_rules.json` had no entry for the level: `bootstrap_unit`
+names what is resampled and not how many levels, so the suite passed either way. That is the gap item 55 (b) closes.
+
 ## What was built
 
-On branch `bootstrap-level-9-38`, not pushed, because the registration is in contradiction and nothing goes in until
-the owner rules.
+First on branch `bootstrap-level-9-38` while the ruling was pending, with the default held at `row` so that no
+registered value moved; the default is `seed_and_row` from item 55.
 
 - `experiments/score_confirmatory.py` takes `--bootstrap-level {row,seed_and_row}`. `row` is the default and is what
   the scorer does today; `seed_and_row` draws as many seed positions as there are seeds, with replacement, in each
@@ -166,14 +184,13 @@ scikit-learn, which is not in the container. The three new tests are unexecuted.
 
 ## What is owed
 
-- The owner's ruling on which of the three readings of 9.38 is the rule.
-- An amendment item for it, and a correction to `docs/preregistration.md` line 221 whichever way it goes, since that
-  line is wrong under 2 and stale under 3 in any case.
-- A decision row. The finding is held only by an unruled draft: no open row names it, so `docs/status.md` does not
-  list it among the rows waiting on the owner, and it is invisible to the generated status five weeks before the
-  qualifying exam of 21 January 2027.
-- If `seed_and_row` becomes the rule, `tests/test_registration_matches_the_code.py` should assert the level as well as
-  the unit, so the next rewrite cannot drop it silently.
+- **The suite, which decides whether this lands.** Unrun here: no install ruling for this session and no scikit-learn
+  in the container. Flipping the default changes what the shared `scored_lockbox` fixture produces, so that fixture is
+  pinned to `--bootstrap-level row` and the tests about the unit, the percentiles, Holm and the readings keep their
+  meaning; the level has its own tests at the registered default. That surgery is unverified and is the part most
+  likely to need another pass.
+- A decision row, if the owner wants one. It is no longer needed to make the finding visible, since item 55 and the
+  registered rule now carry it, but the draft is in `/mnt/project-files/bootstrap-level-9-38-2026-12-24/`.
 - The owner's word on the two readings inside the shared divisor above, which are this session's. They change what the
   divisor is, not what any decision is, since neither version enters a decision.
 - Nothing here touches amendment item 52 or decision 9.165, which settle the bootstrap's **unit** and are silent on its

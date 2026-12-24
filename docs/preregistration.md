@@ -218,7 +218,12 @@ confirmation.
   (experiments/estimate_holdout_precision.py). At Holm's smallest level, 0.025 / 8, the half-width grows by about 1.4
   (2.73 / 1.96 standard errors), so a macro difference near 0.06 and a micro difference near 0.04 are the smallest the
   lockbox can confirm. Two caveats: a model and a baseline may co-vary less than two baselines do, which widens the
-  interval, and the seeds are averaged, not resampled, so seed variance is not in it.
+  interval, and the seeds are averaged, not resampled, so seed variance is not in it. **CORRECTED 24 December 2026 by
+  amendment item 55:** the second caveat is withdrawn. It described the scorer as it stood, not the registration: the
+  floors bullet of 15 October 2026 already registered the two-level bootstrap that puts the seed variance in, and this
+  sentence was left standing by the commit that wrote it. The seeds are resampled with the leakage groups
+  (registered rule `bootstrap_level`), so seed variance is in the interval and the half-widths quoted above, measured
+  with the seeds averaged, understate it.
 - Compute. On this 4-core machine, at 3 threads and batch 16, a training step on a development fold takes 1.8 s
   (linear response, sigmoid), 2.1 s (linear response, noisy-OR), 2.5 s (message passing, sigmoid) and 2.7 s (message
   passing, noisy-OR), after both encoders were changed on 8 October to multiply only the 54,982 stacked adjacency rows that
@@ -4901,7 +4906,9 @@ It changes no registered rule. `configs/registered_rules.json` holds thirteen ru
 crosswalk, so the commit that registers this item carries no `Amends:` trailer. This was checked on 27 November 2026
 rather than assumed. **Corrected 24 December 2026:** the file holds a fourteenth rule,
 `stoichiometric_demand_yield_relations`, registered that day under decision 9.65; it lists no construct and names no
-crosswalk either, so this item's reading is unchanged.
+crosswalk either, so this item's reading is unchanged. **Corrected again 24 December 2026:** and a fifteenth,
+`bootstrap_level`, registered that day under amendment item 55; it lists no construct and names no crosswalk either,
+so this item's reading is unchanged.
 
 It changes no hypothesis, model, baseline, split, threshold or level, and no code. The crosswalk, its builder and
 its tests are already built, and items 25, 33, 34, 38 and 39 stand word for word. It is outcome-blind: no held-out
@@ -5150,8 +5157,8 @@ input.
 set its maximum is taken over. It changes no hypothesis, model, split, threshold or level, and no registered rule:
 `configs/registered_rules.json` holds the thirteen rules item 51 lists, and none of them names a baseline, so the
 commit that registers this item carries no `Amends:` trailer (**corrected 24 December 2026:** a fourteenth,
-`stoichiometric_demand_yield_relations`, was registered that day under decision 9.65 and names no baseline either, so
-this reading is unchanged). Item 32a, which added the per-type pair the same way,
+`stoichiometric_demand_yield_relations`, was registered that day under decision 9.65, and a fifteenth,
+`bootstrap_level`, under amendment item 55 the same day; neither names a baseline, so this reading is unchanged). Item 32a, which added the per-type pair the same way,
 appears in no entry of `docs/amendment_history.md`, which is the footing this follows. Decision 9.134's hold-out
 discipline for item 38(g)'s counts is reused unchanged: they enter no training, constraint, loss, prior or label
 selection, and this fit is the only thing that reads them. Decision 8.4 records that a comparator is not a
@@ -5161,7 +5168,81 @@ confirmatory model variation, so the standing limit on extra confirmatory variat
 `tests/test_registered_defaults.py` and `tests/test_mutants_run_baselines.py` hold at seven. It is outcome-blind in the sense item 52 (3) defines: no
 fold has been drawn, no fit of the cross-validated run has been made and no score of it exists.
 
+## Amendment, 24 December 2026 (the level of the deciding bootstrap)
 
+Amendment, 24 December 2026, written before any scored fit and before any fold or held-out set has been drawn
+(decision 1.1 is open); outcome-blind in the sense item 52 defines. Numbered 55 in the one sequence; 52 is decision
+9.165's, 53 the study-volume baseline's and 54 is held for decision 9.61's loss weight.
+
+**55. The deciding bootstrap resamples two levels: in each replicate it draws the leakage groups of `bootstrap_unit`
+and, with them, as many composite seed positions as there are seeds, with replacement, reusing the per-seed
+predictions with no retraining, so the interval and the p-value carry the variance across seeds. The point estimate
+stays the plain mean over the five seeds. The caveat at line 221, "the seeds are averaged, not resampled, so seed
+variance is not in it", is withdrawn. Effect sizes in standard errors of the available precision are computed and
+reported under both divisors closed decision 9.38 registers, the shared and the per-model, and neither enters the
+decision** (the owner, 24 December 2026: "Do both: resample them and add the divisors").
+
+**a. This builds what was already registered, and ends a contradiction.** Closed decision 9.38 registered on
+15 October 2026, in the owner's words of that day, both halves of this item: "the two-level bootstrap resamples the
+five composite seeds **and** the leakage groups in each replicate, reusing per-seed predictions with **no
+retraining**, which closes the registration's own caveat that 'the seeds are averaged, not resampled, so seed variance
+is not in it'", and effect sizes "in multiples of the available precision" under a shared and a per-model divisor.
+Neither was built. Commit `d3e3fbdd` of 15 October 2026 took the ruling, built its floor half, wrote the rest into
+this document as the floors bullet, and changed neither the scorer's bootstrap nor its effect sizes; the same commit
+added the markdown sentence "the effect sizes below carry the question of size", which the scorer did not then
+compute. The caveat at line 221 was not edited, so the document contradicted itself from that day: line 221 said the
+seed variance is out and the floors bullet said it is in. `configs/registered_rules.json` could not catch it, because
+`bootstrap_unit` names what is resampled and not how many levels, so `tests/test_registration_matches_the_code.py`
+passed under either reading. Amendment item 52 of 24 December 2026 rewrote `bootstrap_unit` and is silent on the
+level; its `num_bootstrap` entry reads "the same 4,000 resamples, the same groups for every model, seed and baseline",
+which presupposes every seed present in every resample, so that item reads as having assumed the one-level form
+without recording that 9.38 says otherwise. The disagreement was found on 28 November 2026
+(`docs/drafts/code_review_findings_for_the_owner_2026-11-28.md` section 4), left to the owner, and confirmed by the
+status reconciliation of 24 December 2026, which called it the most consequential finding of its batch.
+
+**b. A rule of its own, so it cannot be dropped again.** `bootstrap_level` is registered as a fifteenth entry of
+`configs/registered_rules.json`, value `seed_and_row`, `code_location`
+`experiments/score_confirmatory.py --bootstrap-level default`, on the precedent of
+`stoichiometric_demand_yield_relations` of the same day: a load-bearing quantity that no existing rule id covered
+takes one of its own. `tests/test_registration_matches_the_code.py` now asserts the level beside the unit, so a
+rewrite that averages the seeds again fails the suite. None of the cross-validation code of item 52 is written yet, so
+the level enters that rewrite registered rather than retrofitted.
+
+**c. What it costs the study's power.** Write `S` for the number of composite seeds, `sigma_seed` for the plug-in
+standard deviation of the `S` per-seed readings inside a resample and `SE_row` for the standard error under one level.
+Drawing the seeds independently of the rows gives, exactly, by the law of total variance,
+`SE_both = SE_row * sqrt(1 + rho)` with `rho = (sigma_seed / SE_row)^2 / S`, and the effect needed to confirm at a
+given level scales by the same `sqrt(1 + rho)`. The widening stays under 10 per cent only while
+`sigma_seed <= 1.02 * SE_row`. A simulation of 24 December 2026 on 40 leakage groups, with the seeds in close
+agreement, found the standard error widening by 61 per cent, because the cluster bootstrap is already precise enough
+that `sigma_seed^2 / S` dominates it. That figure is a session's simulation, not a measurement: no lockbox exists to
+measure it on. The half-widths quoted in the precision statement at line 221 were measured with the seeds averaged and
+so understate what this item registers.
+
+**d. The floor it puts under the p-value, stated rather than discovered.** If one seed carries the effect and the
+other `S - 1` sit at or below zero, every replicate missing that seed gives a statistic at or below zero, so
+`p >= (1 - 1/S)^S`, which is 0.3277 at `S = 5`. The design cannot confirm an effect resting on one seed of five, which
+is its intent. The resample mean also takes at most `C(2S-1, S) = 126` values at `S = 5`, so the registered 4,000
+resamples buy nothing against the seed level that 126 would not; `num_bootstrap` is unchanged because the row level
+still needs them.
+
+**e. The two divisors, and two readings in them that are a session's.** The per-model divisor is that reading's own
+standard error, since 9.38 says it is what "lets a reader see how well that particular effect is resolved" and the
+particular effect is the reading's. The shared divisor is "the largest median standard error over the closed
+registered baseline set and the tested models", one number for the run. Two things 9.38 does not fix were settled by
+the session that built it, are recorded as the session's in
+`docs/records/2026-12/bootstrap_level_9_38_2026-12-24.md`, and the owner may correct either in place: the median is
+taken over the four base readings, following the projected-floors bullet, which takes its medians over readings; and a
+baseline's standard error, a baseline having no paired difference, is that of its own seed-mean score under the same
+resamples, which is the reading 9.38's own objection presumes when it says "the noisiest-anywhere divisor can make a
+confirmed result read as a failure". A third, smaller choice: 9.38 registers the unit as "a standard error, not the
+95 percent half-width", and the standard errors here are the standard deviations of the bootstrap distributions, while
+the projected-floors bullet writes a standard error as a half-width over 1.96; the two agree when the resample
+distribution is symmetric, and the output carries the standard error on every reading so the difference is visible.
+Neither divisor enters any decision, so none of this moves a p-value or a confirmation.
+
+**f. Timing.** Registered before the draw of decision 1.1 and before any confirmatory run. No `lockbox_scores.json`
+exists, so no measurement changed and nothing was read out of a held-out set to choose the level.
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;
