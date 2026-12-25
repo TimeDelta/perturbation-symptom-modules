@@ -5131,7 +5131,9 @@ states rather than leave to a reader. The publication ceiling is 2026-12-20 whil
 December, so the last two days of the run read a corpus two days older than the clock; that is the ceiling doing its
 work, and it is why a re-run on another date does not reproduce these counts. And three endpoints came back at zero
 records, MAX, SON and XK, all three searched by approved name alone under `[P 21]`; the grounds and the reading are
-in `docs/records/2026-12/study_volume_zero_counts.md`.
+in `docs/records/2026-12/study_volume_zero_counts.md`. Superseded as the file this baseline reads by item 59 of
+25 December 2026, which repairs those three zeros and the rest of `[P 21]`'s 54 symbols; the counts and the
+figures above are the 20 December run's own and are left as that run's record.
 
 **d. Why quantiles within endpoint kind.** The registration's own caution is that drugs "are named in far more
 records than most genes" and that "a count measures naming and not study". A pooled count would therefore read as the
@@ -5250,7 +5252,9 @@ annotation alone. This amends the query form `[P 22]`, which was fixed and verif
 run of 20 December 2026** (the owner's ruling of 24 December 2026, taken after they were shown the measurement of (b).
 No verbatim wording of that ruling is in the repository: it is recorded in the message of commit `3157a441`, which
 built the flag that day, and it was relayed from another of the owner's own chats, with their allowance, on 24
-December 2026).
+December 2026). **Withdrawn by item 59 of 25 December 2026**, after a fuller reading of the field went against
+the measurement this item was registered on; the counts (c) names were never read by anything and stay on that
+branch as the record of what was tried.
 
 **a. What it changes, and what it leaves alone.** `[P 22]` fixes the query form before the first request, so a change
 to it is an amendment and not a correction: the counts of 20 December 2026 and those of 24 December are two
@@ -5538,6 +5542,88 @@ would need a different construction and is not registered here.
 **g. Outcome-blindness.** Registered before any lockbox run and before the draw, decision 1.1 being open, so no
 confirmatory result existed to see. This matters more here than for most items: the multiplier changes what the model
 is fitted to, so registering it after a draw would be outcome-aware.
+
+## Amendment, 25 December 2026 (item 38(g)'s query form after the annotation field)
+
+Amendment, 25 December 2026, written before any lockbox run and before the held-out set has been drawn
+(decision 1.1 is open); outcome-blind in the sense item 52 defines. Numbered 59 in the one sequence, 54 being the
+intellectual disability loss weight, which took its number while the items above were being written.
+
+**59. Item 38(g)'s query form `[P 22]` matches a gene endpoint on the title and abstract alone, as it did before
+item 56, and, for each of the 54 gene symbols `[P 21]` holds back as ordinary English words, it ORs that gene's
+long-form synonyms with the names `[P 21]` leaves it: that gene's HGNC `alias_name` and `prev_name` values, less any
+that name a disease, a phenotype, another molecule or a whole protein class. Item 56's `GENE_PROTEIN` clause is
+withdrawn, and no counts this project reads were collected with it. Drug and symptom-construct endpoints are
+untouched, so every one of the 2,783 endpoints is matched in one field** (the owner, 25 December 2026, in three
+rulings as the measurements reached them: "Repair the 54 another way", then "Drop them and re-query", then "Drop
+those three as well").
+
+**a. Why item 56 is withdrawn.** It was registered on a measurement over ten genes, which showed the annotation field
+raising a gene's count by between 1.00x and 8.73x unevenly. The fuller reading of 25 December went against it twice
+over, and both are recorded in `docs/records/2026-12/study_volume_zero_counts.md` and the record beside it. The field
+returns records that are not about the gene: HEXB counts 426 on its name and 437,334 with the field, and among the
+most-cited of those are a paper on SARS-CoV-2 cell entry and a Lancet dementia commission. Used the other way, as a
+filter on the symbol rather than a widening of it, it loses more than half the named records for nine of ten ordinary
+genes (TRPV4, 2,751 named against 2 annotated; CDC45, 632 against 1). A sample of 488 records across 52 of the 54
+held-back symbols found 92 of them about the gene and 374 not, and 147 of 487 carried a label on a span that does not
+contain the symbol at all. So the field is at once imprecise and incomplete, and the counts of 24 December that
+item 56 (c) names are worse than those of 20 December rather than a repair of them. They stay where they are, on the
+branch that item 56 (c) names, as the record of what was tried.
+
+**b. What replaces it.** A synonym searched in the title and abstract is the same kind of term, in the same field, as
+the approved name that `[P 21]` already allows, so the repair stays inside item 38(g)'s counting rule instead of
+adding a route beside it. The source is the HGNC set `scripts/fetch_raw_sources.sh` pins, read at its pinned sha256.
+Short alias symbols are left out: one would have to pass `[P 21]`'s own common-word test, pinned to wordfreq 3.1.1 at
+zipf 3.0, which is the test that produced the list of 54 in the first place. Two kinds of long form are dropped as
+well, each measured term by term before the owner was asked:
+
+- *disease and phenotype names*, because a disease name in a title and abstract counts a field and not a gene. 25
+  terms across 16 symbols, among them "Alzheimer disease" (20,406 records on its own, the whole of APP's first rise),
+  "Wiskott-Aldrich syndrome" (2,490 of WAS's 2,503) and "Bloom syndrome" (734 of BLM's 742).
+- *names of another molecule or of a whole class*: KL's "beta-glucuronidase" (9,512 on its own, nearly all GUSB's
+  literature), SI's "alpha-glucosidase" (4,540, mostly GAA's) and DES's "intermediate filament protein" (1,796, a
+  protein class rather than desmin).
+
+A term that names the protein or the gene entry stays even where a disease word sits inside it, so BLM keeps "Bloom
+syndrome RecQ like helicase" (2 records on its own) and XK keeps "Kell blood group precursor (McLeod phenotype)".
+All 117 added terms are counted one by one in
+`runs/study_volume_38g/synonym_repair_2026-12-25/per_term_counts_all_added_terms.json`, and the two lists of dropped
+terms with each term's own count are `disease_terms_dropped.json` and `cross_molecule_terms_dropped.json` beside it.
+Two terms of the same kind are kept and stated here rather than dropped, being too small to turn anything: SET's
+"chromatin remodelling factor" (78 on its own) and HELLS's "Senescence Associated Long Non-coding RNA" (4).
+
+**c. The counts this item registers, which replace item 53 (c)'s.**
+`runs/study_volume_38g/endpoint_study_volume_2026-12-25_gene_terms_only.csv`, sha256
+`5ae2f8df0974456374df0bb1898ae26aea7e91285a2396af18d2d24a058a6be1`, 2,783 endpoints (2,480 genes, 261 drugs, 42
+symptom constructs), none recorded as not searched, built from `endpoint_list_2026-12-25_gene_terms_only.csv`. It is
+the default the study-volume baseline reads, `STUDY_VOLUME_COUNTS_PATH` of `experiments/run_baselines.py`. Of the 54
+held-back symbols, 37 stand above their 20 December count, 17 are unchanged and none is below. The three zeros item
+53 (c) reports are gone: MAX 188, XK 34, SON 18. Five stay under ten records (WAS 2, NHS 2, NDP 4, TRIO 6, BLM 9),
+and the item states that rather than claim the defect is wholly repaired. The largest rises are each the gene's own
+protein name: ATM 84 to 3,882, APC 14 to 3,606, NSF 2 to 1,805, CP 7,036 to 8,255, MET 83 to 1,223. Eight symbols
+hold no long form in HGNC at all and are unchanged (ASL, CAT, GK, HAL, PC, PTS, TAT, TG), which costs little, each
+already counting on a specific approved name. The intermediate file of the first of the three rulings,
+`endpoint_study_volume_2026-12-25_protein_only.csv`, is in the repository as the record of that step and is read by
+nothing.
+
+**d. One file, two reading dates, and the drift measured rather than assumed.** The 46 repaired rows were read on 25
+December and the other 2,737 on 20 December, both under the same 2026-12-20 ceiling, so the publication window is
+identical and the service's indexing state is not. Eight of the corrected symbols ended with no added term at all, so
+their query reverts to December's exactly, which measures that drift instead of leaving it to be assumed: ESPN (115),
+NDP (4), NHS (2), SMS (289) and WAS (2) are unchanged five days on, DES is +0.02 per cent and IDS +0.22; INS, whose
+query also reverts, is +0.02. KL, which keeps one synonym worth four records, is +0.09. The overlap reading of
+`docs/records/2026-12/annotation_field_overlap_2026-12-25.md` found 0.5 per cent in the other direction on two drug
+endpoints. So the inconsistency inside this file is under about half a per cent, against the ten- and hundred-fold
+defects it repairs, and the count of every endpoint still carries the query it was read with.
+
+**e. No `Amends:` trailer.** `configs/registered_rules.json` holds fifteen rules and none of them names item 38(g)'s
+query form, its counts or a baseline, so the commit that registers this item carries no trailer, on the footing of
+items 51, 53 and 56.
+
+**f. Timing and the hold-out discipline.** Registered before the draw of decision 1.1 and before any confirmatory run.
+Decision 9.134's discipline for these counts is unchanged: they enter no training, no constraint, no loss, no prior
+and no label selection, and the negative-control reading of item 53 alone reads them.
+
 
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
