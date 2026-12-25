@@ -1625,6 +1625,18 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_per_cluster_file_licence_2026-12-04.md"
     },
+    "docs/records/2026-12/hgnc_synonym_terms_2026-12-25.md": {
+      "class": "record",
+      "recorded": "2026-12-25",
+      "append_only": true,
+      "what": "a pass on Fable of 25 December 2026 classifying all 117 HGNC alias and previous names the synonym repair added to item 38(g)'s 54 held-back gene endpoints: 78 name the gene or its product, 24 name a disease or phenotype and 15 name another gene or a generic activity, with the reason and source for each and the counts each verdict rests on; the mechanism it identifies is a phrase matched inside another gene's longer name, as in \"N-ethylmaleimide-sensitive factor attachment protein receptor\" for NSF and \"tyrosine 3-monooxygenase/tryptophan 5-monooxygenase activation protein\" for TH"
+    },
+    "docs/records/2026-12/hgnc_synonym_terms_2026-12-25.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-25",
+      "append_only": true,
+      "what": "the progress log of that classification, appended as each batch of terms was judged, including the method it settled on of sampling the words that follow each phrase in the records it returns"
+    },
     "docs/records/2026-12/hpa_purkinje_combination_and_atlas_scaling_2026-12-04.md": {
       "class": "record",
       "recorded": "2026-12-04",

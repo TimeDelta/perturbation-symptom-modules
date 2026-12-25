@@ -1,0 +1,375 @@
+{
+ "dropped_terms": [
+  "APP\tAlzheimer disease",
+  "AR\tKennedy disease",
+  "AR\tspinal and bulbar muscular atrophy",
+  "AR\ttesticular feminization",
+  "BLM\tBloom syndrome",
+  "COMP\tmultiple epiphyseal dysplasia",
+  "CP\tferroxidase",
+  "DES\tcardiomyopathy, dilated 1I",
+  "DES\tintermediate filament protein",
+  "ESPN\tdeafness, autosomal recessive 36",
+  "HELLS\tSenescence Associated Long Non-coding RNA",
+  "IDS\tHunter syndrome",
+  "INS\tinsulin-dependent diabetes mellitus 2",
+  "KIT\tpiebald trait",
+  "KL\tbeta-glucuronidase",
+  "NDP\texudative vitreoretinopathy 2 (X-linked)",
+  "NHS\tNance-Horan syndrome (congenital cataracts and dental anomalies)",
+  "NSF\tN-ethylmaleimide sensitive factor",
+  "NSF\tN-ethylmaleimide-sensitive factor",
+  "OTC\tornithine transcarbamylase deficiency",
+  "REL\tv-rel avian reticuloendotheliosis viral oncogene homolog",
+  "RET\tHirschsprung disease 1",
+  "RET\tmultiple endocrine neoplasia and medullary thyroid carcinoma 1",
+  "SET\tchromatin remodelling factor",
+  "SET\tprotein phosphatase type 2A inhibitor",
+  "SI\tAlpha-methylglucosidase",
+  "SI\tOligo-1,6-glucosidase",
+  "SI\tOligosaccharide alpha-1,6-glucosidase",
+  "SI\talpha-glucosidase",
+  "SMS\tSnyder-Robinson X-linked mental retardation syndrome",
+  "SON\tNRE-binding protein",
+  "TH\ttyrosine 3-monooxygenase",
+  "WAS\tWiskott-Aldrich syndrome",
+  "WAS\tWiskott-Aldrich syndrome (eczema-thrombocytopenia)",
+  "WAS\teczema-thrombocytopenia",
+  "WAS\tthrombocytopenia 1 (X-linked)",
+  "XK\tMcLeod syndrome",
+  "XK\tneuroacanthocytosis",
+  "XK\tneurocanthocytosis"
+ ],
+ "kept_terms": {
+  "AGA": [
+   "glycosylasparaginase",
+   "N(4)-(beta-N-acetylglucosaminyl)-L-asparaginase"
+  ],
+  "ANG": [
+   "ribonuclease A family member 5",
+   "Homo sapiens epididymis luminal protein 168",
+   "angiogenin, ribonuclease, RNase A family, 5"
+  ],
+  "APC": [
+   "protein phosphatase 1, regulatory subunit 46",
+   "APC regulator of WNT signaling pathway",
+   "adenomatosis polyposis coli",
+   "adenomatous polyposis coli",
+   "APC, WNT signaling pathway regulator"
+  ],
+  "APP": [
+   "peptidase nexin-II",
+   "amyloid beta (A4) precursor protein"
+  ],
+  "AR": [
+   "dihydrotestosterone receptor"
+  ],
+  "ATM": [
+   "TEL1, telomere maintenance 1, homolog (S. cerevisiae)",
+   "ataxia telangiectasia mutated (includes complementation groups A, C and D)",
+   "ataxia telangiectasia mutated"
+  ],
+  "BLM": [
+   "Bloom syndrome RecQ like helicase"
+  ],
+  "CBS": [
+   "cystathionine-beta-synthase"
+  ],
+  "COMP": [
+   "thrombospondin-5",
+   "cartilage oligomeric matrix protein (pseudoachondroplasia, epiphyseal dysplasia 1, multiple)"
+  ],
+  "CP": [
+   "caeruloplasmin",
+   "ceruloplasmin (ferroxidase)"
+  ],
+  "DES": [],
+  "ESPN": [],
+  "FAS": [
+   "TNF receptor superfamily member 6",
+   "tumor necrosis factor receptor superfamily, member 6",
+   "Fas (TNF receptor superfamily, member 6)"
+  ],
+  "FH": [
+   "fumarase hydratase",
+   "fumarase"
+  ],
+  "GALE": [
+   "short chain dehydrogenase/reductase family 1E, member 1",
+   "UDP-glucose 4-epimerase",
+   "galactose-4-epimerase, UDP-"
+  ],
+  "GAN": [
+   "kelch-like family member 16",
+   "giant axonal neuropathy (gigaxonin)"
+  ],
+  "HELLS": [
+   "SWI/SNF2-related, matrix-associated, actin-dependent regulator of chromatin, subfamily A, member 6",
+   "proliferation-associated SNF2-like protein"
+  ],
+  "IDS": [],
+  "INS": [],
+  "KIT": [
+   "mast/stem cell growth factor receptor Kit",
+   "v-kit Hardy-Zuckerman 4 feline sarcoma viral oncogene homolog"
+  ],
+  "KL": [
+   "alpha-klotho"
+  ],
+  "LYN": [
+   "v-yes-1 Yamaguchi sarcoma viral related oncogene homolog"
+  ],
+  "MAG": [
+   "sialic acid binding Ig-like lectin 4A"
+  ],
+  "MAX": [
+   "MYC associated factor X",
+   "MAX protein"
+  ],
+  "MET": [
+   "hepatocyte growth factor receptor",
+   "met proto-oncogene"
+  ],
+  "MUSK": [
+   "muscle, skeletal, receptor tyrosine kinase"
+  ],
+  "NDP": [
+   "Norrie disease (pseudoglioma)"
+  ],
+  "NHS": [],
+  "NSF": [
+   "N-ethylmaleimide-sensitive factor-like protein"
+  ],
+  "OTC": [
+   "ornithine carbamoyltransferase"
+  ],
+  "POLE": [
+   "DNA polymerase epsilon catalytic subunit A",
+   "polymerase (DNA directed), epsilon",
+   "polymerase (DNA) epsilon, catalytic subunit"
+  ],
+  "POR": [
+   "NADPH--hemoprotein reductase",
+   "P450 (cytochrome) oxidoreductase"
+  ],
+  "REL": [],
+  "RET": [
+   "cadherin-related family member 16",
+   "RET receptor tyrosine kinase",
+   "rearranged during transfection"
+  ],
+  "SET": [
+   "Template-Activating Factor-I",
+   "HLA-DR-associated protein II",
+   "inhibitor of granzyme A-activated DNase",
+   "SET translocation (myeloid leukemia-associated)"
+  ],
+  "SHH": [
+   "SHH signaling molecule",
+   "sonic hedgehog (Drosophila) homolog"
+  ],
+  "SI": [
+   "sucrase-isomaltase (alpha-glucosidase)"
+  ],
+  "SKI": [
+   "Sloan-Kettering Institute proto-oncogene",
+   "v-ski avian sarcoma viral oncogene homolog"
+  ],
+  "SMS": [],
+  "SON": [
+   "negative regulatory element-binding protein",
+   "Bax antagonist selected in Saccharomyces 1",
+   "SON DNA binding protein"
+  ],
+  "STAR": [
+   "StAR related lipid transfer (START) domain containing 1",
+   "steroidogenic acute regulator"
+  ],
+  "STS": [
+   "arylsulfatase C",
+   "steryl-sulfatase",
+   "steroid sulfatase (microsomal), arylsulfatase C, isozyme S",
+   "steroid sulfatase (microsomal), isozyme S"
+  ],
+  "TH": [],
+  "TRIO": [
+   "triple functional domain (PTPRF interacting)"
+  ],
+  "WAS": [],
+  "XK": [
+   "Kx antigen",
+   "Kell blood group precursor (McLeod phenotype)",
+   "XK, Kell blood group complex subunit (McLeod syndrome)",
+   "X-linked Kx blood group"
+  ]
+ },
+ "emptied": [
+  "DES",
+  "ESPN",
+  "IDS",
+  "INS",
+  "NHS",
+  "REL",
+  "SMS",
+  "TH",
+  "WAS"
+ ],
+ "spliced_sha256": "6300d6c22bdd7736cc546c987359a2d0f8000f83ff767b041db0d4d02b80c7af",
+ "changed": [
+  {
+   "symbol": "AGA",
+   "before": 125,
+   "after": 190
+  },
+  {
+   "symbol": "APC",
+   "before": 14,
+   "after": 3606
+  },
+  {
+   "symbol": "APP",
+   "before": 523,
+   "after": 556
+  },
+  {
+   "symbol": "AR",
+   "before": 26910,
+   "after": 26956
+  },
+  {
+   "symbol": "ATM",
+   "before": 84,
+   "after": 3882
+  },
+  {
+   "symbol": "BLM",
+   "before": 7,
+   "after": 9
+  },
+  {
+   "symbol": "COMP",
+   "before": 1418,
+   "after": 1440
+  },
+  {
+   "symbol": "CP",
+   "before": 7036,
+   "after": 7548
+  },
+  {
+   "symbol": "FAS",
+   "before": 106,
+   "after": 156
+  },
+  {
+   "symbol": "FH",
+   "before": 1056,
+   "after": 2003
+  },
+  {
+   "symbol": "GALE",
+   "before": 268,
+   "after": 456
+  },
+  {
+   "symbol": "HELLS",
+   "before": 29,
+   "after": 31
+  },
+  {
+   "symbol": "KIT",
+   "before": 74,
+   "after": 153
+  },
+  {
+   "symbol": "KL",
+   "before": 4330,
+   "after": 4334
+  },
+  {
+   "symbol": "LYN",
+   "before": 7,
+   "after": 12
+  },
+  {
+   "symbol": "MAX",
+   "before": 0,
+   "after": 188
+  },
+  {
+   "symbol": "MET",
+   "before": 83,
+   "after": 1223
+  },
+  {
+   "symbol": "MUSK",
+   "before": 2,
+   "after": 12
+  },
+  {
+   "symbol": "NDP",
+   "before": 4,
+   "after": 21
+  },
+  {
+   "symbol": "OTC",
+   "before": 1613,
+   "after": 2190
+  },
+  {
+   "symbol": "POLE",
+   "before": 16,
+   "after": 17
+  },
+  {
+   "symbol": "POR",
+   "before": 436,
+   "after": 447
+  },
+  {
+   "symbol": "RET",
+   "before": 1327,
+   "after": 2256
+  },
+  {
+   "symbol": "SET",
+   "before": 13,
+   "after": 40
+  },
+  {
+   "symbol": "SHH",
+   "before": 12,
+   "after": 19
+  },
+  {
+   "symbol": "SKI",
+   "before": 31,
+   "after": 39
+  },
+  {
+   "symbol": "SON",
+   "before": 0,
+   "after": 8
+  },
+  {
+   "symbol": "STAR",
+   "before": 2012,
+   "after": 2040
+  },
+  {
+   "symbol": "STS",
+   "before": 903,
+   "after": 946
+  },
+  {
+   "symbol": "TRIO",
+   "before": 5,
+   "after": 6
+  },
+  {
+   "symbol": "XK",
+   "before": 0,
+   "after": 34
+  }
+ ]
+}
