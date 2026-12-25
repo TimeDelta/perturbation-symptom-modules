@@ -85,8 +85,8 @@
   },
   "09c_module_growth_as_decided": {
     "widget": "28b5ac4a-e053",
-    "source_sha256": "b080c1bd45d16f2300c47998996b2f31350b2e6690ee16040ade54b915464896",
-    "png_sha256": "4a196ebb33931c15e9fb64dd41bd3386b4a2c8062cc9a30155e6ccac9c7cf54b",
+    "source_sha256": "86421bed5345830c11db51ae0675812e4b4f5cd4cd0a673a484133dde89afabb",
+    "png_sha256": "aaf48929b73521e94106cd160ce25f262851706f14d3c9fc8b9f5e1c296954b5",
     "rendered": "2026-12-25"
   },
   "09d_planted_checks": {

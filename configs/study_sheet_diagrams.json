@@ -986,10 +986,10 @@
         "file:mechanistic_pathway_learning/models/support_reach.py": "e2017488abed23e948fa963233246fab69417a05a6ed56f6c684a22f61c7a484"
       },
       "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
+      "checked_at_commit": "3d8377f8",
       "figure": "09c_module_growth_as_decided",
-      "source_sha256": "b080c1bd45d16f2300c47998996b2f31350b2e6690ee16040ade54b915464896",
-      "revision": 302
+      "source_sha256": "86421bed5345830c11db51ae0675812e4b4f5cd4cd0a673a484133dde89afabb",
+      "revision": 308
     },
     "e14e5c78-5ab9": {
       "title": "The planted checks fit the head where the right answer is known: build_world's planted worlds and what each check asks (the 1 December runs and the rerun of 2 and 3 December, as built), with item 40 (7)'s dynamics pilot (its planted half built and run on 27 November, its timing half not yet run) and 9.161's growth check, built and run",
