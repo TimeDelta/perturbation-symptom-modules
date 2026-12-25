@@ -88,3 +88,27 @@ would leave test 2 with no informative contrast at all.
 - The quoting terms of the sixteen non-NICE guidelines; only NICE's were put to him.
 - Whether tests 2 and 3 rest on some of the same trials, raised on 16 December and still unchecked.
 - No count in section 3 was reproduced here.
+
+## 7. Addition of 25 December 2026: where the sourced table lives
+
+Put the three options of section 5(b) and 5(c) to the owner, they ruled on 25 December 2026, in their own
+evening of 24 December: "Keep the table off main and cite it". So test 2's sourced guideline table is
+rebuilt off `main` and cited as the graph explorer cites the guidelines it reads, and the exemption
+from exact quoting they asked for on 14 December 2026 is not extended to the table's `quote` column.
+
+The two options they turned down, with what each would have bought, so that a later reader does not
+reopen the question. Exempting the `quote` column would have kept the table public at the price of
+the input format's own rule that every sourced row carries the words it was coded from; their ruling of
+04:31Z on 24 December about the eMC, "Anywhere, configs included", points that way for that
+publisher, so the two publishers are now handled differently on purpose. Dropping the NICE rows would
+have satisfied the terms and left test 2 with no informative contrast at all, NICE CG185's being the
+only one under their reading of a guideline's silence of 17 December 2026.
+
+**What it costs, and should be said rather than left to be noticed:** a reader of the repository can
+see test 2's score and not the rows behind it. That sits inside the descriptive grading the exam's
+combined wording of 16 December 2026 gives tests 2 and 3, and it is a limit of the test rather than a
+defect of the score.
+
+**Still open after this**, and the owner's: whether the table is rebuilt at all before the
+qualifying exam of 21 January 2027, which needs the 17 guidelines read again, since section 5(a) of
+this record finds the 5 December 2026 table on no reachable ref.

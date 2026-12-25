@@ -777,9 +777,9 @@
   },
   "9.162": {
    "class": "owner",
-   "reason": "the exam's wording ruled 16 December 2026 (the combined wording), test 2's reading of a guideline's silence ruled 17 December 2026 (only what a guideline states) and its rule for contrasts two guidelines draw in opposite directions ruled 24 December 2026 (left out of the score, the reading that keeps them reported beside it); all six questions of the 8 December reading of test 1 ruled 22 December 2026, and none of them nor the disagreement rule is built; still the owner's: whether a faculty member is asked now to be lead recipient for STAR*D and CATIE (9.182), whether the sourced guideline table is rebuilt and where it lives under the eMC and NICE terms, and the treatment-data records' questions (section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md), other than question 3, question 4 and question 9, which are ruled",
-   "row_sha256": "c33b886eb325fa5279d3dfd611600e77f43824e0d315c55b316d8ae820ebd876",
-   "checked": "2026-12-24"
+   "reason": "the exam's wording ruled 16 December 2026 (the combined wording), test 2's reading of a guideline's silence ruled 17 December 2026 (only what a guideline states), its rule for contrasts two guidelines draw in opposite directions ruled 24 December 2026 (left out of the score, the reading that keeps them reported beside it) and its sourced guideline table ruled off main and cited on 25 December 2026; all six questions of the 8 December reading of test 1 ruled 22 December 2026, and none of them nor the disagreement rule is built; still the owner's: whether a faculty member is asked now to be lead recipient for STAR*D and CATIE (9.182), whether test 2's guideline table is rebuilt at all before the exam, which needs the 17 guidelines read again, and the treatment-data records' questions (section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md), other than question 3, question 4 and question 9, which are ruled",
+   "row_sha256": "da5e269f43f09b04eccb3f44b2c701ac48bf65d4569173777ce38d739ddd5009",
+   "checked": "2026-12-25"
   },
   "9.164": {
    "class": "record",
