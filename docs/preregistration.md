@@ -5415,6 +5415,54 @@ rule: none of the fifteen entries of `configs/registered_rules.json` covers a te
 registers this item carries no `Amends:` trailer. Nothing is built. It is outcome-blind: no participant-level data of
 either trial has been requested or seen.
 
+**58. The three-row carrier gate is kept on the narrowing drawn under the well-stirred form, with its
+justification recorded, although the clearance model registered in item 37k is the dispersion form** (the owner,
+25 December 2026, on the four options of the research item 37k left owed: **"Keep the gate"**; decision 9.133). Item 37k
+registered clearance on the dispersion form and left open "whether that narrowing's conclusions survive the dispersion
+form", saying that under CLAUDE.md's rule that the version closest to physiology is used "the dispersion form needs no
+justification and the well-stirred form would have needed one". That research ran on 12 December 2026
+(`docs/records/2026-12/clearance_narrowing_dispersion_2026-12-12.md`) and found the oral row of the narrowing,
+"Orally dosed; hepatic elimination: No", fails as written for intermediate and high extraction under the dispersion
+form: there the unbound oral exposure falls as the unbound fraction rises, so more carrier gives more unbound exposure,
+the sign opposite to the carrier edge's. It holds at low extraction, and the two intravenous rows hold in every model.
+The owner was given the record's four options and kept the rows. This item is the justification that keeping them owes,
+and `docs/records/2026-12/decision_9133_gate_kept_2026-12-25.md` carries it in full with its sources.
+
+**(1) The case for the rows.** The one experiment that measured the deciding quantity directly, unbound outflow
+concentration against the unbound fraction by portal infusion in the isolated perfused rat liver, found no change over
+an almost 7-fold change of the unbound fraction (PMID 6716274). One observation in people, oral dosing with groups and
+enantiomers differing in binding, found unbound oral clearance unchanged (PMID 2328552), on the same side on its face
+though with binding differences too small to resolve what the dispersion form predicts. A review of the perfusion
+literature finds "no experimental data for high-clearance metabolized drugs that reasonably or unambiguously support
+preference for the dispersion and parallel-tube models versus the well-stirred model" (PMID 32305951). The one drug
+whose perfusion data had been read as favouring the dispersion form, a benzodiazepine, was re-examined at protein
+concentrations that discriminate the models, and those results "were not consistent with the dispersion and
+parallel-tube models" (PMID 31563869).
+
+**(2) The case against them, recorded with it.** For the compound of the direct measurement, two experiments that
+varied flow rather than binding disagree between laboratories, one rejecting the well-stirred form (PMID 6747843) and
+one supporting it (PMID 3379592). The arylacetic-acid experiments fit the dispersion form (PMIDs 1629795, 8229684) with
+dispersion numbers from 0.25 to 3.03, and PMID 31563869 does not address that fit. Nothing read was measured in human
+liver. Saturable albumin binding and uptake facilitated by albumin are named in the sources as reasons the measured
+relationship departs from every simple form (PMIDs 37188529, 8229684), and they bear on the oral row more than on the
+others. The three papers of (1) that are American Society for Pharmacology and Experimental Therapeutics copyright are
+read at their abstracts; their full texts are not open and are on the owner's access list.
+
+**(3) The cost, stated rather than resolved.** The gate on the carrier's sequestration edge now rests on conclusions
+drawn under the well-stirred form while the registered clearance model is the dispersion form. That is a mixed method
+inside one node's exposure, the kind CLAUDE.md's uniform-method rule warns about, and it is the recorded price of this
+item rather than an oversight: the owner was shown it in those terms before he ruled. The dispersion number that sets
+the oral row's size is itself unsettled, between the 0.17 the project adopted, 0.25 to 0.46 from rat measurements, 0.5
+in a modified model aimed at humans (Fagerholm 2009, *Xenobiotica* 39(1):57-71, which is not the excluded preprint of
+decision 9.100) and 3.03 fitted from a binding perturbation.
+
+**(4) What this item changes, and what it does not.** It records a justification and changes no hypothesis, model,
+baseline, split, label, threshold or level, and no registered rule: none of the fifteen entries of
+`configs/registered_rules.json` covers the carrier gate, so the commit that registers this item carries no `Amends:`
+trailer. Nothing is built and no parameter is added; the three rows stand as they already read. It is outcome-blind.
+Numbered 58 in the one sequence, 57 being the test in patients, which took that number while this was being written.
+
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;

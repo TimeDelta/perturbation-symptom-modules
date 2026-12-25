@@ -107,3 +107,12 @@ was shown it in those terms before he ruled.
 
 The readings of 25 December 2026 are this session's, through the PubMed connector, abstracts only, and are not
 checked by another session. Everything attributed to the 12 December 2026 record is that record's.
+
+## Addition, 25 December 2026: the justification is registered
+
+Asked whether the justification this ruling owes should also go into the registration, the owner answered that it
+should and that the commit carrying it should be pushed. It is **amendment item 58**. It was offered to him as 57,
+which was taken by the test in patients of decision 9.162 while this was being written, so the number here is 58 and
+the item says so. The item records the case for the rows, the case against them, and the cost: the gate rests on
+conclusions drawn under the well-stirred form while item 37k registers the dispersion form, a mixed method inside one
+node's exposure. It changes no registered rule, so its commit carries no `Amends:` trailer.
