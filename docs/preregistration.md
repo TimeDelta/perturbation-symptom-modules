@@ -5463,6 +5463,82 @@ trailer. Nothing is built and no parameter is added; the three rows stand as the
 Numbered 58 in the one sequence, 57 being the test in patients, which took that number while this was being written.
 
 
+## Amendment, 25 December 2026 (the intellectual disability loss weight)
+
+Amendment, 25 December 2026, written before any lockbox run and before the held-out set has been drawn
+(decision 1.1 is open).
+
+**54. Intellectual disability's contribution to the training objective is scaled to a median construct's, by a rule
+computed on the table each run trains on and not by a fixed number** (decision 9.61, the owner, 23 December 2026,
+choosing option (c) of that row: "keep them and weight the construct's loss share to that of a median construct").
+Decision 9.61 holds the ruling and is the authority for this item.
+
+**a. Why.** Intellectual disability was separated from cognitive impairment under decision 9.58 so that a merge of
+the two would be an output of the model and not an input. Separating it made it the largest construct in the table.
+Measured on release v0.5 on 23 December 2026: **1,815 kept label pairs of 9,834, 18.46 per cent of the table**, about
+twice cognitive impairment's 890, and **848 perturbations carry it as their only label, 30 per cent of the 2,805**.
+Decision 9.61 recorded 1,620 pairs and 734 genes on the v5 tables of 16 October 2026; the figures above replace those
+and are the ones the ruling was made on. The objective therefore takes nearly a fifth of its labelled signal from one
+construct, while the macro average gives that construct one share of forty-two. The owner ruled that the genes stay
+and the share is scaled, rather than the genes being dropped (option (b)) or the construct held out (option (d)).
+
+**b. The rule.** For intellectual disability, the per-record loss weight of every one of its labelled positive pairs
+is multiplied by
+
+> w = (the median kept-positive count over the other constructs) / (intellectual disability's kept-positive count)
+
+computed on the table the run trains on, taken over the constructs admitted by `minimum_positives_to_score`, and
+written into the run's provenance with the two counts it came from. On release v0.5 the median is 155 and the count
+1,815, so w is 0.0854, and the construct's share of the weighted objective falls from 18.46 per cent to 1.90 per cent.
+The multiplier applies to the construct's labelled positives only.
+
+**c. What this does not change.**
+- **The likelihood's form.** `label_likelihood` stays `positive_unlabelled` and every pair is still counted once at
+  its code length. This item reweights that objective for one construct; it does not alter how a pair's code length
+  is computed, and it is not a second likelihood.
+- **The per-record weights already registered.** The multiplier composes with the grade weights and with the Open
+  Targets class weight of items 12 and 12a, rather than replacing them. A pair keeps whatever weight its grade and
+  class give it, scaled by w.
+- **Scoring.** The macro average, `minimum_positives_to_score` and the floor rule are untouched. Intellectual
+  disability is still scored, still with one share of the macro average, and no scored row is reweighted. Item 12b's
+  distinction holds: this prices a construct in training and does nothing to how its labels are read in the lockbox.
+- **The perturbation set, the leakage groups and the draw.** All 848 perturbations stay in the set and stay trainable.
+  Nothing is withheld, so none of item 12c's "never scored" machinery applies, and decision 1.1's draw is not moved.
+- **The symptom list.** Item 51's list of forty-two constructs is unchanged, and the coarse list stays a secondary
+  descriptive reading.
+
+**d. Why a rule and not a number.** Item 12 registered a loss weight as a fixed 0.45 and item 12a records what
+happened: recomputed on a later table the agreement behind it fell from 0.7606 to 0.6418, which would have given 0.35,
+and item 12d records that four constructions were tried and none returned the original figure. A fixed multiplier for
+this construct would go the same way, because both of its inputs move with every rebuild: the fine rebuild owed under
+9.58 and the rebuilds owed under items 48 and 49 all change the counts. A rule recomputed per run states the intent
+the owner ruled on, which is parity with a median construct, and stays true across rebuilds; a number states a
+snapshot of the December table.
+
+**e. The limitation, registered with the rule.** This prices a construct by its size and not by the quality of its
+evidence. Intellectual disability's pairs are not weaker than another construct's, pair for pair: HP:0001249 is among
+the most annotated terms in HPO for monogenic disease, which is why the construct is large, and decision 9.61 records
+that this is the size of the construct and not a mapping error. So the rule down-weights good evidence for being
+plentiful, and it is registered as what it is: a guard on one construct dominating the objective, not a judgment that
+its labels are less reliable. The alternative reading, that a construct's share should follow its evidence quality,
+would need a different construction and is not registered here.
+
+**f. What stays open and is deliberately not registered here.**
+- **Any other construct.** The rule names intellectual disability alone. No general rule is registered for a
+  construct that becomes large later, and none for the opposite case: anhedonia holds one kept pair on release v0.5,
+  below the floor of five, so it is not scored at all, and nothing here up-weights a thin construct.
+- **The merge the construct exists to test.** Decision 9.58's question, whether the data merges intellectual
+  disability with cognitive impairment, is read from the fitted model's module-to-symptom structure. Scaling the
+  training share changes what the fit sees and so could change that reading; the item states this rather than
+  claiming the reading is unaffected.
+- **Whether the weight is needed at all once the fine rebuild has run.** The counts above are release v0.5's. If a
+  later table brings the construct closer to the median, w rises towards 1 by the rule itself and no decision is
+  needed.
+
+**g. Outcome-blindness.** Registered before any lockbox run and before the draw, decision 1.1 being open, so no
+confirmatory result existed to see. This matters more here than for most items: the multiplier changes what the model
+is fitted to, so registering it after a draw would be outcome-aware.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;

@@ -1,9 +1,10 @@
-# Draft amendment item 54: the intellectual disability loss weight (for the owner; not registered)
+# Amendment item 54: the intellectual disability loss weight (drafted 25 December 2026, registered 25 December 2026)
 
-**Status.** DRAFT, written 25 December 2026 on the owner's "Please draft it", for the owner to read. Nothing here is
-registered: `docs/preregistration.md` is unchanged. It rests on readings of the owner's ruling in the places marked
-**[Rn]** below, so registering it waits for the owner to confirm those readings, under the rule of 13 November 2026
-("don't automatically push to origin unless you're sure you actually understood me").
+**Status.** **Registered on 25 December 2026 as amendment item 54**, on the owner's "looks good. preregister it".
+The readings R1 to R6 below were put to the owner in this document and registering it took them as confirmed; R1,
+a rule recomputed per run rather than a fixed 0.0854, is the one that decides the item's form. No `Amends:`
+trailer and no entry in `configs/registered_rules.json`, following item 12, whose weight sits in the
+preregistration without one; whether it should gain one is still open for the owner.
 
 **What it was written from.** `main` at commit `0e5195d2`, fetched and read 25 December 2026. I read decision 9.61 in
 full, decisions 9.58 and 1.1, amendment items 12, 12a, 12b, 12c and 12d (the only registered loss weight and the

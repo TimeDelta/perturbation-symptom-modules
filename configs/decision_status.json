@@ -327,9 +327,9 @@
   },
   "9.61": {
    "class": "session",
-   "reason": "ruled 23 December 2026 as (c): keep all 848 genes and weight the construct's loss share to a median construct's, about 0.09 of its current share; owed by a session is its own amendment item, since a construct's loss weight is a registered quantity as items 12 and 12a register the Open Targets class weight, and it has to be registered before the draw under 1.1 while it is outcome-blind",
-   "row_sha256": "5c6cab7b4046ceb8029ee764e075ba59f2f0ea9736f4209e1a4f62179f9a1b18",
-   "checked": "2026-12-23"
+   "reason": "ruled 23 December 2026 as (c): keep all 848 genes and weight the construct's loss share to a median construct's; registered on 25 December 2026 as amendment item 54, as a rule recomputed per run (0.0854 on v0.5) rather than a fixed number; owed by a session is building it, and whether configs/registered_rules.json gains an entry for it is open for the owner",
+   "row_sha256": "1098dde156a687a36ef69922f50b1fd3daa707b8f3794f92664d14872d45b3e6",
+   "checked": "2026-12-25"
   },
   "9.62": {
    "class": "owner",
