@@ -35,9 +35,13 @@ Trailer format, one or more per commit:
     From: realised half-width plus 0.005
     To: none
 
-Each Amends: line opens an entry and the From:/To: lines that follow belong to it, so one commit may amend several
-rules. The rule id must appear in configs/registered_rules.json, which is how a typo becomes an error rather than a
-silent omission.
+Each Amends: line that names a registered rule opens an entry, and the From:/To: lines that follow belong to it, so
+one commit may amend several rules. The rule id must appear in configs/registered_rules.json, which is how a typo
+becomes an error rather than a silent omission: the entry is still written, so a typo shows in the output instead of
+vanishing, and it is listed under "Trailers that did not parse" as well. A line whose value is not a rule id at all,
+spaces or a full stop in it, is prose that a line wrap pushed to the start of a line: it opens no entry and is
+reported. On 25 December 2026, before that, this page asserted a rule called "trailer. Nothing is built." and
+counted it. Write the word in backticks in prose.
 
 Usage:
   python experiments/generate_amendment_history.py            # writes docs/amendment_history.md
@@ -48,6 +52,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -62,6 +67,9 @@ DEFAULT_OUTPUT_PATH = REPOSITORY_ROOT / "docs" / "amendment_history.md"
 # in-document amendment list of the baseline itself, which stands as the record for that period rather than being
 # reconstructed from commits that never carried trailers.
 BASELINE_COMMIT_DESCRIPTION = "the freeze of 15 October 2026"
+# A trailer's value is a rule id and nothing else, so a line whose value holds spaces or a full stop is prose
+# that a line wrap pushed to the start of a line, not a trailer.
+TRAILER_VALUE = re.compile(r"[A-Za-z0-9_]+")
 RECORD_SEPARATOR = "\x1e"
 FIELD_SEPARATOR = "\x1f"
 
@@ -89,6 +97,11 @@ def amendments_in_commit(commit: dict, known_rule_ids: set[str]) -> tuple[list[d
         stripped = line.strip()
         if stripped.lower().startswith("amends:"):
             rule_id = stripped.split(":", 1)[1].strip()
+            if not TRAILER_VALUE.fullmatch(rule_id):
+                complaints.append(f"{commit['sha'][:8]} begins a line with the trailer word, but {rule_id!r} is not a "
+                                  "rule id, so the line was read as prose and opened no entry")
+                current = None
+                continue
             if rule_id not in known_rule_ids:
                 complaints.append(f"{commit['sha'][:8]} amends {rule_id!r}, which is not in configs/registered_rules.json")
             current = {"rule_id": rule_id, "from": "", "to": "", "sha": commit["sha"],

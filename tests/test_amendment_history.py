@@ -80,6 +80,18 @@ def test_an_unknown_rule_id_is_an_error_rather_than_a_silent_omission(generator,
     assert len(entries) == 1, "the entry is still produced, so the typo shows in the output rather than vanishing"
 
 
+def test_a_wrapped_sentence_is_prose_rather_than_a_trailer(generator, known_rule_ids):
+    """A line wrap can put the trailer word at the start of a line inside a sentence, as commit e37a564a's message
+    did on 25 December 2026, when this page gained an entry for a rule called "trailer. Nothing is built." and
+    counted it as an amendment. A trailer's value is a rule id and nothing else, so prose opens no entry, and it is
+    reported rather than passed over."""
+    commit = {"sha": "f" * 40, "iso_date": "2026-12-25T00:00:00-05:00", "subject": "Ordinary work",
+              "body": "It changes no registered rule, so this commit carries no\nAmends: trailer. Nothing is built.\n"}
+    entries, complaints = generator.amendments_in_commit(commit, known_rule_ids)
+    assert entries == [], "prose must not be counted as an amendment"
+    assert len(complaints) == 1 and "prose" in complaints[0]
+
+
 def test_a_commit_with_no_trailer_produces_nothing(generator, known_rule_ids):
     commit = {"sha": "d" * 40, "iso_date": "2026-10-16T12:00:00-04:00", "subject": "Ordinary work",
               "body": "Fixes a broken join.\n\nCo-Authored-By: someone <x@example.com>\n"}
