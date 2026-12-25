@@ -1,0 +1,4 @@
+endpoint_id,endpoint_kind,counted_records,counted_journal_records,counted_recent_preprints,earliest_counted_publication_year,query_sent,not_searched_reason
+KL,gene,4334,4300,34,1997,"(TITLE_ABS:""klotho"" OR TITLE_ABS:""alpha-klotho"") AND (SRC:""MED"" OR SRC:""PPR"") AND PUB_TYPE:""Journal Article"" AND (FIRST_PDATE:[1946-01-01 TO 2026-12-20])",
+SI,gene,1025,1022,3,1955,"(TITLE_ABS:""sucrase-isomaltase"" OR TITLE_ABS:""Oligosaccharide alpha-1,6-glucosidase"" OR TITLE_ABS:""Oligo-1,6-glucosidase"" OR TITLE_ABS:""Alpha-methylglucosidase"" OR TITLE_ABS:""sucrase-isomaltase (alpha-glucosidase)"") AND (SRC:""MED"" OR SRC:""PPR"") AND PUB_TYPE:""Journal Article"" AND (FIRST_PDATE:[1946-01-01 TO 2026-12-20])",
+DES,gene,11428,11388,40,1976,"(TITLE_ABS:""desmin"") AND (SRC:""MED"" OR SRC:""PPR"") AND PUB_TYPE:""Journal Article"" AND (FIRST_PDATE:[1946-01-01 TO 2026-12-20])",

@@ -1,0 +1,37 @@
+{
+ "rule": "a term also goes when its words name another molecule or a whole protein class rather than this gene's own product",
+ "ruling": "owner, 25 December 2026: Drop those three as well",
+ "ceiling": "2026-12-20",
+ "dropped": [
+  {
+   "symbol": "KL",
+   "dropped_term": "beta-glucuronidase",
+   "own_record_count": 9512,
+   "why": "the activity klotho carries, but the literature under that name is nearly all GUSB's"
+  },
+  {
+   "symbol": "SI",
+   "dropped_term": "alpha-glucosidase",
+   "own_record_count": 4540,
+   "why": "an activity name whose literature is mostly GAA's"
+  },
+  {
+   "symbol": "DES",
+   "dropped_term": "intermediate filament protein",
+   "own_record_count": 1796,
+   "why": "names a whole protein class, not desmin"
+  }
+ ],
+ "still_kept_and_of_the_same_kind": [
+  {
+   "symbol": "SET",
+   "term": "chromatin remodelling factor",
+   "own_record_count": 78
+  },
+  {
+   "symbol": "HELLS",
+   "term": "Senescence Associated Long Non-coding RNA",
+   "own_record_count": 4
+  }
+ ]
+}
