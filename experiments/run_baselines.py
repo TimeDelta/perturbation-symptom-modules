@@ -108,7 +108,7 @@ BASELINE_NAMES = ("popularity", "degree_popularity", "type_popularity", "type_de
 STUDY_VOLUME_NAME = "study_volume_popularity"
 # the --study-volume-counts default, resolved against the repository and not the working directory, because the counts
 # are a committed file of the repository and a run started from anywhere must find the same ones
-STUDY_VOLUME_COUNTS_PATH = Path(__file__).resolve().parents[1] / "runs" / "study_volume_38g" / "endpoint_study_volume_2026-12-25_gene_terms_only.csv"
+STUDY_VOLUME_COUNTS_PATH = Path(__file__).resolve().parents[1] / "runs" / "study_volume_38g" / "endpoint_study_volume_2026-12-25_gene_specific.csv"
 _ACTIVE_STUDY_VOLUME_COUNTS_PATH: Path | None = None  # what this run was given, set by use_study_volume_counts
 _STUDY_VOLUME_MEMO: dict[tuple[str, int], tuple[np.ndarray, np.ndarray]] = {}
 

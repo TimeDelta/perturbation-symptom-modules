@@ -1,0 +1,45 @@
+{
+ "sha256": "fbf60b363fe0d1b6692b19eaf1552d282b39915b217b3a6a3854cdc6034c7f3d",
+ "changed": {
+  "CP": {
+   "december": 7036,
+   "item59": 8255,
+   "now": 7548
+  },
+  "HELLS": {
+   "december": 29,
+   "item59": 35,
+   "now": 31
+  },
+  "NSF": {
+   "december": 2,
+   "item59": 1805,
+   "now": 2
+  },
+  "REL": {
+   "december": 3,
+   "item59": 34,
+   "now": 3
+  },
+  "SET": {
+   "december": 13,
+   "item59": 121,
+   "now": 40
+  },
+  "SI": {
+   "december": 964,
+   "item59": 1025,
+   "now": 964
+  },
+  "SON": {
+   "december": 0,
+   "item59": 18,
+   "now": 8
+  },
+  "TH": {
+   "december": 20752,
+   "item59": 20992,
+   "now": 20756
+  }
+ }
+}

@@ -5625,6 +5625,78 @@ Decision 9.134's discipline for these counts is unchanged: they enter no trainin
 and no label selection, and the negative-control reading of item 53 alone reads them.
 
 
+**60. The fifteen long forms that name another gene, or an activity or class shared with other genes, are dropped
+from item 59's synonym lists on the same footing as the disease names, so a gene endpoint is matched only on terms
+that name that gene or its product** (the owner, 25 December 2026, shown the classification of all 117 added terms
+and asked whether the shared and generic names should go on the same footing as the disease names: "Yes"). Three of
+the fifteen had already gone, under the three rulings item 59 records, so twelve take effect: CP's "ferroxidase",
+HELLS's "Senescence Associated Long Non-coding RNA", NSF's two spellings of "N-ethylmaleimide-sensitive factor",
+REL's "v-rel avian reticuloendotheliosis viral oncogene homolog", SET's "chromatin remodelling factor" and "protein
+phosphatase type 2A inhibitor", SI's "Oligosaccharide alpha-1,6-glucosidase", "Oligo-1,6-glucosidase" and
+"Alpha-methylglucosidase", SON's "NRE-binding protein" and TH's "tyrosine 3-monooxygenase".
+
+**a. The evidence, and the mechanism item 59 did not state.** A pass on Fable of 25 December 2026 classified every one
+of the 117 terms item 59 adds, reading HGNC, UniProt and SNOMED CT and sampling the words that follow each phrase in
+the records it returns: 78 name the gene or its product, 24 a disease or phenotype, 15 another gene or a generic
+activity, none undetermined
+(`docs/records/2026-12/hgnc_synonym_terms_2026-12-25.md`, with its progress log beside it). The mechanism is that
+Europe PMC matches a phrase inside a longer phrase, so a term that is a run of words inside another gene's name
+returns that other gene's records. The term-by-term evidence for the twelve:
+
+- **NSF**, 1,241 of the 1,797 records for "N-ethylmaleimide-sensitive factor" continue "attachment protein", 1,151 of
+  them "attachment protein receptor(s)": the written-out SNAP and SNARE proteins, which are other genes. The
+  unhyphenated spelling is the same word sequence and the same 1,797 records.
+- **TH**, 143 of the 294 records for "tyrosine 3-monooxygenase" continue "/tryptophan 5-monooxygenase activation
+  protein", the written-out name of the 14-3-3 genes; of the 235 records the term adds beyond "tyrosine hydroxylase",
+  143 are 14-3-3. It is UniProt's recommended name for TH all the same, which is why the pass marked it borderline.
+- **CP**, 703 of the 1,175 records for "ferroxidase" do not name ceruloplasmin and 456 name ferritin, the activity
+  being shared with FTH1, HEPH and yeast Fet3.
+- **REL**, all 31 records for "v-rel avian reticuloendotheliosis viral oncogene homolog" continue "homolog A", which
+  is RELA's former name, and none is REL alone.
+- **SET**, "chromatin remodelling factor" returns 78 records of which none names SET, TAF-I or I2PP2A, and "protein
+  phosphatase type 2A inhibitor" returns 3, about small-molecule inhibitors.
+- **SON**, "NRE-binding protein" returns 11 records of which 3 name SON or NREBP, the others naming proteins that bind
+  other negative regulatory elements.
+- **SI**, "Oligo-1,6-glucosidase" returns 63 records of which 36 carry a bacterial marker and 10 name sucrase or
+  isomaltase; the other two terms return 0 and 2.
+- **HELLS**, "Senescence Associated Long Non-coding RNA" returns 4.
+
+**b. The counts this item registers, which replace item 59 (c)'s.**
+`runs/study_volume_38g/endpoint_study_volume_2026-12-25_gene_specific.csv`, sha256
+`fbf60b363fe0d1b6692b19eaf1552d282b39915b217b3a6a3854cdc6034c7f3d`, 2,783 endpoints, none recorded as not searched,
+built from `endpoint_list_2026-12-25_gene_specific.csv`. It is what the study-volume baseline reads,
+`STUDY_VOLUME_COUNTS_PATH` of `experiments/run_baselines.py`. Eight endpoints move from item 59's file, each
+re-queried with that directory's own fetcher at the same 2026-12-20 ceiling: CP 8,255 to 7,548, HELLS 35 to 31, NSF
+1,805 to 2, REL 34 to 3, SET 121 to 40, SI 1,025 to 964, SON 18 to 8, TH 20,992 to 20,756. Every other row is byte
+for byte what item 59 registered. Of the 54 symbols `[P 21]` searches by approved name alone, 34 now stand above
+their 20 December count, 20 are unchanged and none is below, where item 59 reported 37 and 17. The three zeros item
+53 (c) reports are still gone (MAX 188, XK 34, SON 8), and eight symbols now count under ten records rather than
+five: BLM 9, NDP 4, NHS 2, NSF 2, REL 3, SON 8, TRIO 6, WAS 2.
+
+**c. What this withdraws from item 59.** Item 59 (c) says of the repaired counts that "The largest rises are each the
+gene's own protein name: ATM 84 to 3,882, APC 14 to 3,606, NSF 2 to 1,805, CP 7,036 to 8,255, MET 83 to 1,223." NSF's
+and CP's rises are withdrawn from that sentence: NSF's rested on the SNARE phrase above and CP's partly on ferritin's.
+ATM's, APC's and MET's stand, and the same pass is the check: "ataxia telangiectasia mutated" is followed by "(ATM)"
+in 2,384 of its 3,797 records and "adenomatous polyposis coli" by "(APC)" in 2,270 of its 3,504. Item 59 (b) and (d)
+stand as written; (d)'s reading of the index drift gains three rows, since NSF, REL and SI now revert to December's
+query exactly and come back unchanged at 2, 3 and 964, while TH, which also reverts, is 20,752 to 20,756, four
+records in five days.
+
+**d. Two things this does not settle.** NSF's count of 2 is an undercount of its literature, not a correct figure:
+283 of the 1,797 records the dropped term returned continue "(NSF)", so a narrower term would find them, and none is
+registered here. And item 59 drops NDP's "Norrie disease (pseudoglioma)" as a disease name, while the same pass judged
+it the gene's own name, since the phrase is searched as "Norrie disease pseudoglioma" and the 17 records that carry
+it use it as the gene's name; NDP therefore stands at 4 where that term would give 21. Neither is changed here and
+both are the owner's.
+
+**e. No `Amends:` trailer.** `configs/registered_rules.json` holds fifteen rules and none of them names item 38(g)'s
+query form, its counts or a baseline, so the commit that registers this item carries no trailer, on the footing of
+items 51, 53, 56 and 59.
+
+**f. Timing and the hold-out discipline.** Registered before the draw of decision 1.1 and before any confirmatory run.
+Decision 9.134's discipline for these counts is unchanged: they enter no training, no constraint, no loss, no prior
+and no label selection, and the negative-control reading of item 53 alone reads them.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;
